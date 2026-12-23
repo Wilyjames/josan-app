@@ -32,11 +32,18 @@ const BEZUG = (() => {
 
   /* ---------- Annahmen der Probe ----------
      Der Stand der App ist Variante 1: Die Zusage kommt in der Probe, aber für die Schicht ist kein Fahrzeug eingetragen und keine Fahrzeit gelesen. */
-  const Zt = D.zeit, KA = D.kandidaten.filter(k => MA[k.ma]), HOF = D.hof || { bereit: [], frei: [], gesamt: 0 }, APP = { antwort: 'ja', fahrt: 'ohne', km: 'kurz', min: null }, HY = Object.assign({}, APP);
-  const zuMin = s => { const q = String(s).split(':'); return +q[0] * 60 + +q[1]; }, hm = m => String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+  /* Das Urteil der App über die Abfahrt (Bauer « bew »): offen oder gesperrt, mit den Gründen ; daneben: offene Punkte, die das Team nicht halten (Projekt) ; fahrt: bestätigt oder geschätzt.
+     Ist die Abfahrt offen, fährt schon Variante 1. Ohne dieses Urteil (ältere Daten) gilt wie bisher: keine Fahrt bestätigt. */
+  const URT = D.abfahrt || null, FA = URT && URT.offen && URT.fahrt ? URT.fahrt : null, REGEL = D.fahrtRegel || null, PUFFER = REGEL ? REGEL.puffer : 0;   /* Der Puffer gehört zur empfohlenen Abfahrt, nicht zur Fahrt: Die Ankunft rechnet ohne ihn. */
+  const zuGrund = () => (URT && !URT.offen && (URT.gruende || []).length ? URT.gruende.map(([a, b]) => a + ': ' + txt(b)).join(' · ') : (fz != null ? '' : 'Für die Schicht ist kein Fahrzeug eingetragen, ') + (fz != null ? 'Eine' : 'eine') + ' Fahrt ist nicht bestätigt');
+  const daneben = () => ((URT && URT.daneben) || []).map(([a, b]) => a + ': ' + txt(b)).join(' · '), S1W = FA ? 'Fahrt laut App' : 'ohne bestätigte Fahrt';
+  const fahrtApp = () => { const q = URT && URT.fahrt; return q ? `${q.text}, ${de(q.minuten)} Min.${URT.empfohlen ? `; empfohlene Abfahrt ${URT.empfohlen} Uhr${q.km != null && REGEL ? ' (mit ' + PUFFER + ' Min. Puffer)' : ''}` : ''}` : URT || (D.nichtGelesen || []).includes('Fahrzeiten') ? 'nicht gelesen' : 'gelesen'; };
+  const Zt = D.zeit, KA = D.kandidaten.filter(k => MA[k.ma]), HOF = D.hof || { bereit: [], frei: [], gesamt: 0 }, APP = { antwort: 'ja', fahrt: FA ? 'app' : 'ohne', km: 'kurz', min: null }, HY = Object.assign({}, APP);
+  const zuMin = s => { const q = String(s).split(':'); return +q[0] * 60 + +q[1]; }, hm = m0 => { const m = ((m0 % 1440) + 1440) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  const nah = m => (m - Zt.von < -720 ? m + 1440 : m - Zt.von > 720 ? m - 1440 : m);   /* eine Uhrzeit rund um den Schichtbeginn, auch über Mitternacht */
   const stdK = m => String(Math.round(m / 6) / 10).replace('.', ',') + ' Std.';   /* Stunden der Woche, geschrieben wie der Rechenkern: 1068,8 Std. */
   const dauerT = m => (m < 60 ? m + ' Min.' : m % 60 ? Math.floor(m / 60) + ' Std. ' + (m % 60) + ' Min.' : m / 60 + ' Std.');   /* genau, ohne Runden: 12 Min. · 15 Std. 48 Min. · 16 Std. */
-  const KONTROLLE = zuMin(U[6][1]), ENDUHR = zuMin(U[7][1]), MIN = Zt.minuten, kmh = () => (typeof AN !== 'undefined' && AN.kmh ? AN.kmh : 60), kmT = v => (Math.round(v * 10) / 10).toLocaleString('de-DE') + ' km';
+  const KONTROLLE = nah(zuMin(U[6][1])), ENDUHR = (m => (m <= Zt.von ? m + 1440 : m))(zuMin(U[7][1])), MIN = Zt.minuten, kmh = () => (typeof AN !== 'undefined' && AN.kmh ? AN.kmh : REGEL ? REGEL.kmh : null), kmT = v => (Math.round(v * 10) / 10).toLocaleString('de-DE') + ' km';
   const nMa = i => (MA[i] ? MA[i].n : 'eine Person'), ersB = KA[1] ? KA[1].ma : -1, LB = k => ((D.bruecken || []).find(q => q.key === k) || {}).label || (BRK[k] ? BRK[k][0] : k);
   /* Strecken zu dieser Baustelle (einfach): die gemeldeten Fahrten, als echte Sache in der Stadt, und der Wert, mit dem auch die Kosten rechnen */
   const FAHRTEN = ((D.bett && D.bett.fahrten) || []).map(q => ({ obj: q.obj, km: q.km / 2 })).sort((a, b) => a.km - b.km);
@@ -51,27 +58,28 @@ const BEZUG = (() => {
      h = die Annahmen. Heraus kommt: wer zusagt und wann, ob jemand abfahren kann, wann er ankommt (Abfahrt + Fahrt), wie viele Minuten der Rechenkern
      dann noch rettet (seine Tafel: je Minute Verspätung ein Lauf), und bei welcher Sekunde der Karte was geschieht. Nichts davon ist gesetzt. */
   function rechne(h) {
-    const b = h.antwort === 'b' && ersB >= 0 ? 1 : 0, p = b ? ersB : ers, S3 = strecken(p), wahl = h.fahrt === 'ohne' ? null : S3.find(q => q.k === h.km) || S3[0] || null, v = h.fahrt === 'fuss' ? Zt.fussKmh : kmh();
-    const N = h.fahrt === 'ohne' ? null : h.min != null ? h.min : wahl ? Math.max(1, Math.round(wahl.km / v * 60)) : null, machbar = N != null, eigen = machbar && h.min != null;
-    const zus = zuMin(b ? Zt.antwortB : Zt.antwortA), abf = machbar ? zus : null, ank = machbar ? abf + N : null, spaet = ank == null ? null : Math.max(0, ank - Zt.von), kommt = machbar && spaet < Zt.dauer && ank < ENDUHR;
+    const b = h.antwort === 'b' && ersB >= 0 ? 1 : 0, p = b ? ersB : ers, S3 = strecken(p), wahl = h.fahrt === 'ohne' || h.fahrt === 'app' ? null : S3.find(q => q.k === h.km) || S3[0] || null, v = h.fahrt === 'fuss' ? Zt.fussKmh : kmh();
+    const app = h.fahrt === 'app';
+    const N = h.fahrt === 'ohne' ? null : app ? (b ? null : FA.minuten) : h.min != null ? h.min : wahl && v ? Math.max(1, Math.round(wahl.km / v * 60)) : null, machbar = N != null, eigen = machbar && !app && h.min != null;
+    const zus = nah(zuMin(b ? Zt.antwortB : Zt.antwortA)), abf = machbar ? zus : null, ank = machbar ? abf + N : null, spaet = ank == null ? null : Math.max(0, ank - Zt.von), kommt = machbar && spaet < Zt.dauer && ank < ENDUHR;
     const gerettet = kommt ? Zt.gerettet[spaet] : 0, verloren = MIN - gerettet, ausgang = !kommt ? 'gescheitert' : b ? 'ausweich' : spaet > 0 ? 'verspaetet' : 'gelungen';
     /* die Karte: Sekunde der Zusage (Weg A 36 s, Weg B 45 s), der Ankunft, des Schichtbeginns und des Wechsels vom Auto auf die letzten Meter zu Fuß */
     const tZ = b ? ST[6] : ST[5], frueh = kommt && !b && ank <= KONTROLLE, tA = !kommt ? null : frueh ? 42 : spaet > 0 ? 51 : 49, tB = !kommt || frueh ? 49 : spaet > 0 ? 48 : 51.5, tG = tA == null ? null : tA - (tA - tZ > 6 ? 4 : 2);
     const mk = [...ST.map((t, i) => [t, U[i][1]]), [tB, hm(Zt.von)], ...(tA != null ? [[tA, hm(ank)]] : [])].sort((x, y) => x[0] - y[0]);
-    return { h: Object.assign({}, h), b, p, wahl, S3, v, N, eigen, machbar, zus, abf, ank, spaet, kommt, gerettet, verloren, ausgang, tZ, tA, tB, tG, frueh, mk };
+    return { h: Object.assign({}, h), b, p, wahl, S3, v, N, app, eigen, machbar, zus, abf, ank, spaet, kommt, gerettet, verloren, ausgang, tZ, tA, tB, tG, frueh, mk };
   }
   let LC = null;
   const kmVon = p => { const w = typeof KOSTEN !== 'undefined' && KOSTEN.strecke && p >= 0 ? KOSTEN.strecke(p, bsI) : null; return w && w.km != null ? w.km : ''; };
   const sig = () => [HY.antwort, HY.fahrt, HY.km, HY.min, kmh(), kmVon(ers), kmVon(ersB)].join('|');
   const lauf = () => { const k = sig(); if (!LC || LC.k !== k) { LC = rechne(HY); LC.k = k; } return LC; };
-  const variante = () => { const z = V2(); return HY.antwort === 'ja' && HY.fahrt === 'ohne' ? 1 : HY.antwort === 'ja' && HY.fahrt === 'auto' && HY.km === z.km && HY.min === z.min ? 2 : 0; };
+  const variante = () => { const z = V2(); return HY.antwort === 'ja' && HY.fahrt === APP.fahrt ? 1 : HY.antwort === 'ja' && HY.fahrt === 'auto' && HY.km === z.km && HY.min === z.min ? 2 : 0; };
   const AUSG = { gelungen: ['gelungen', 'mint'], verspaetet: ['verspätet', 'gelb'], ausweich: ['Ausweichlösung', 'blau'], gescheitert: ['gescheitert', 'rot'] };
-  const artW = (L, gross) => (L.h.fahrt === 'fuss' ? (gross ? 'Fußweg' : 'zu Fuß') : gross ? 'Fahrt mit dem Auto' : 'mit dem Auto');
+  const artW = (L, gross) => (L.app ? (gross ? 'Fahrt laut App' : 'laut App') : L.h.fahrt === 'fuss' ? (gross ? 'Fußweg' : 'zu Fuß') : gross ? 'Fahrt mit dem Auto' : 'mit dem Auto');
   /* die Fahrt der Probe in Worten: Dauer UND Herkunft */
-  const herkunft = L => (L.eigen ? 'eigene Dauer, von dir gesetzt' : L.wahl ? `${kmT(L.wahl.km)} einfach, ${L.wahl.her}, ${L.v} km/h angenommen` : 'keine Strecke bekannt');
-  const fahrtWort = L => `${artW(L, 1)} (Probe): ${L.N} Min. (${herkunft(L)}). Abfahrt ${hm(L.abf)} Uhr, Ankunft ${hm(L.ank)} Uhr.`;
-  const fahrtKurz = L => `${artW(L)}, ${L.N} Min. (Probe)`;
-  const ausgangSatz = L => (!L.machbar ? `Keine Fahrt ist bestätigt, niemand fährt ab. Um ${hm(Zt.von)} Uhr ist der Posten nicht besetzt: ${dauerT(MIN)} verloren.`
+  const herkunft = L => (L.app ? FA.text : L.eigen ? 'eigene Dauer, von dir gesetzt' : L.wahl ? `${kmT(L.wahl.km)} einfach, ${L.wahl.her}, ${L.h.fahrt === 'auto' && REGEL && L.v === REGEL.kmh ? 'geschätzt nach der Regel der App: ' + L.v + ' km/h' : L.v + ' km/h angenommen'}` : 'keine Strecke bekannt');
+  const fahrtWort = L => `${artW(L, 1)}${L.app ? '' : ' (Probe)'}: ${L.N} Min. (${herkunft(L)}). Abfahrt ${hm(L.abf)} Uhr, Ankunft geschätzt ${hm(L.ank)} Uhr.`;
+  const fahrtKurz = L => `${artW(L)}, ${L.N} Min.${L.app ? '' : ' (Probe)'}`;
+  const ausgangSatz = L => (!L.machbar ? `${URT ? 'Die Abfahrt ist gesperrt (' + zuGrund() + ')' : 'Keine Fahrt ist bestätigt'}, niemand fährt ab. Um ${hm(Zt.von)} Uhr ist der Posten nicht besetzt: ${dauerT(MIN)} verloren.`
     : !L.kommt ? `Abfahrt um ${hm(L.abf)} Uhr, ${L.N} Min. unterwegs: Das ist zu spät für diese Schicht. ${dauerT(MIN)} verloren.`
     : `Abfahrt um ${hm(L.abf)} Uhr, ${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min., Ankunft um ${hm(L.ank)} Uhr: ` + (L.spaet ? `${zahl(L.spaet, 'Minute', 'Minuten')} nach Schichtbeginn. Am Ende der Schicht: ${dauerT(L.gerettet)} geleistet, ${dauerT(L.verloren)} verloren.` : `${Zt.von - L.ank ? zahl(Zt.von - L.ank, 'Minute', 'Minuten') + ' vor' : 'genau zum'} Schichtbeginn. Am Ende der Schicht: ${dauerT(L.gerettet)} geleistet.`));
 
@@ -96,7 +104,7 @@ const BEZUG = (() => {
   ]; };
   const FZS = () => (fz != null ? 'Eingetragen ist das Fahrzeug ' + OBJ[fz].n + '.' : 'Für die Schicht ist kein Fahrzeug eingetragen.');
   const FUNKS = () => { const a = D.funk.baustelle.length, l = D.funk.lager.length; return (a ? zahl(a, 'Funkgerät ist', 'Funkgeräte sind') + ' schon auf der Baustelle' : 'Auf der Baustelle ist kein Funkgerät eingetragen') + (l ? ', ' + zahl(l, 'liegt', 'liegen') + ' im Lager bereit.' : ', im Lager liegt keins für sie bereit.'); };
-  const bettNoetig = L => { const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettRegel ? KOSTEN.bettRegel() : { km: 400, min: 180 }; return L.N >= g.min || (!L.eigen && !!L.wahl && L.wahl.km >= g.km); };
+  const bettNoetig = L => { const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettRegel ? KOSTEN.bettRegel() : { km: 400, min: 180 }; return L.N >= g.min || (L.app && FA.km != null && FA.km >= g.km) || (!L.eigen && !!L.wahl && L.wahl.km >= g.km); };
   const bettWort = () => { const L = lauf(); if (!L.machbar) return D.bett.stand === 'pruefen' ? 'zu prüfen (' + D.bett.gruende.join(', ') + ')' : D.bett.kandidat ? 'nach der Regel der App nötig' : 'nach der Regel der App nicht nötig';
     const g = typeof KOSTEN !== 'undefined' && KOSTEN.bettKurz ? KOSTEN.bettKurz() : 'Fahrt über 3 Std. oder 400 km'; return bettNoetig(L) ? `zu suchen (${g})` : `nicht nötig (${L.h.fahrt === 'fuss' ? 'Weg' : 'Fahrt'} ${L.N} Min. in der Probe; ein Bett braucht es erst bei: ${g})`; };
   const stdA = () => stdM(D.summe.minuten);
@@ -111,16 +119,16 @@ const BEZUG = (() => {
     const zn = spaetW ? 'Verloren' : 'In Gefahr', zv = spaetW ? dauerT(weg) : gefahr ? dauerT(gefahr) : '0 Std.', zc = spaetW ? 'gelb' : gefahr ? 'rot' : 'ink', ze = spaetW ? 'durch die Verspätung' : !gefahr ? '' : ende ? 'nicht geleistet' : tot ? 'Posten nicht besetzt' : 'eine Schicht';
     /* drei getrennte Dinge: die Zusage, die Abfahrt, die Stunden */
     const zs = !gefragt ? ['noch nicht angefragt', 'soft', ''] : zus ? ['da (Probe)', 'mint', (L.b ? 'Weg B: ' : '') + nP + ', ' + hm(L.zus) + ' Uhr'] : absage ? ['Absage (Probe)', 'gelb', 'Weg B ist angefragt: ' + nP] : ['angefragt', 'gelb', nA];
-    const ab = !zus ? ['noch offen', 'soft', 'entscheidet sich mit der Zusage'] : L.machbar ? ['ja (Probe)', 'mint', `${artW(L)}, ${L.N} Min., ab ${hm(L.abf)} Uhr`] : ['nein', 'rot', 'keine Fahrt bestätigt'];
+    const ab = !zus ? ['noch offen', 'soft', 'entscheidet sich mit der Zusage'] : L.machbar ? [L.app ? 'ja' : 'ja (Probe)', 'mint', `${artW(L)}, ${L.N} Min., ab ${hm(L.abf)} Uhr`] : ['nein', 'rot', URT ? [...new Set(URT.gruende.map(q => q[0]))].join(', ') || 'keine Fahrt bestätigt' : 'keine Fahrt bestätigt'];
     const sd = !aus ? ['geplant', 'ink', dauerT(MIN)] : da ? [ende ? 'geleistet' : 'gesichert', L.verloren ? 'gelb' : 'mint', dauerT(L.gerettet) + (L.verloren ? ' · ' + dauerT(L.verloren) + ' verloren' : '')] : ende && !L.kommt ? ['nicht geleistet', 'rot', dauerT(MIN)] : tot ? ['zugesagt, nicht machbar', 'rot', dauerT(MIN)] : los ? ['zugesagt, unterwegs', 'gelb', dauerT(MIN)] : zus ? ['zugesagt, noch nicht machbar', 'gelb', dauerT(MIN)] : ['in Gefahr', 'rot', dauerT(MIN)];
     /* die Bedingungen DIESER Schicht: Zustand, Herkunft (App oder Probe), ein Satz dazu */
-    const optP = D.optionen[L.b] || opt, zb = optP && optP.zuBestaetigen.length ? txt(optP.zuBestaetigen.join('; ')) : '', tr = L.machbar ? 'okP' : tot ? 'aus' : 'fehlt', nach = D.schichtBed.nach;
+    const optP = D.optionen[L.b] || opt, zb = optP && optP.zuBestaetigen.length ? txt(optP.zuBestaetigen.join('; ')) : '', tr = L.app && L.machbar ? 'ok' : L.machbar ? 'okP' : tot ? 'aus' : 'fehlt', nach = D.schichtBed.nach;
     const bed = [
       ['zusage', 'Zusage', zus ? 'okP' : 'offen', 'Probe', zus ? `${nP} sagt um ${hm(L.zus)} Uhr zu (Probe). In der App ist die Verfügbarkeit nicht erklärt.` : absage ? `${nA} hat abgesagt (Probe). ${nP} ist angefragt.` : gefragt ? 'Angefragt, die Antwort fehlt noch.' : 'Noch nicht angefragt.'],
       ['person_regel', LB('person_regel'), i >= 3 && zb ? 'offen' : 'ok', 'App', i >= 3 ? (zb ? zb + '.' : 'Der Rechenkern hat nichts zu bestätigen.') : aus && nach && nach.gruende.length ? 'Rechenkern: ' + nach.gruende.join('; ') + '.' : 'Für die geplante Schicht ist nichts offen.'],
       ['einweisung', LB('einweisung'), 'ng', 'App', 'Für diese Schicht liest der Rechenkern keine Einweisung.'],
-      ['fahrzeug', LB('fahrzeug'), tr, L.machbar ? 'Probe' : 'App', L.machbar ? (auto ? 'Eigenes Auto, Führerschein bestätigt (Probe). In der App ist für die Schicht kein Fahrzeug eingetragen.' : 'Zu Fuß: kein Fahrzeug nötig (Probe).') : `Für die Schicht ist kein Fahrzeug eingetragen. Führerschein von ${nP}: ${kand.schein === 'gueltig' ? 'gültig' : 'nicht eingetragen'}.`],
-      ['fahrt', LB('fahrt'), tr, L.machbar ? 'Probe' : 'App', L.machbar ? fahrtWort(L) : 'Die Fahrzeit ist nicht gelesen. Keine Fahrt ist bestätigt.'],
+      ['fahrzeug', LB('fahrzeug'), tr, L.machbar && !L.app ? 'Probe' : 'App', L.app && L.machbar ? 'Die App hat zum Fahrzeug nichts offen. ' + FZS() : L.machbar ? (auto ? 'Eigenes Auto, Führerschein bestätigt (Probe). In der App ist für die Schicht kein Fahrzeug eingetragen.' : 'Zu Fuß: kein Fahrzeug nötig (Probe).') : `${FZS()} Führerschein von ${nP}: ${kand.schein === 'gueltig' ? 'gültig' : 'nicht eingetragen'}.`],
+      ['fahrt', LB('fahrt'), tr, L.machbar && !L.app ? 'Probe' : 'App', L.machbar ? fahrtWort(L) : URT && URT.fahrt ? 'Fahrzeit: ' + fahrtApp() + '. Die Abfahrt ist trotzdem gesperrt: ' + zuGrund() + '.' : 'Die Fahrzeit ist nicht gelesen. Keine Fahrt ist bestätigt.'],
       ['unterkunft', LB('unterkunft'), L.machbar ? (bettNoetig(L) ? 'offen' : 'okP') : 'offen', L.machbar ? 'Probe' : 'App', 'Bett: ' + bettWort() + '.' + (kand.bett ? ' Rechenkern: ' + kand.bett.text + '.' : '')],
       ['material', LB('material'), 'ng', 'App', 'Für diese Schicht prüft der Rechenkern kein Material. ' + FUNKS()],
     ];
@@ -140,7 +148,7 @@ const BEZUG = (() => {
       : Q.ende ? 'Die Schicht ist nicht geleistet worden.'
       : Q.tot ? `Schichtbeginn ${hm(Zt.von)} Uhr: Der Posten ${D.rolle} ist nicht besetzt, niemand ist unterwegs.`
       : Q.los ? `${nP} ist seit ${hm(L.abf)} Uhr unterwegs (Probe). Ankunft um ${hm(L.ank)} Uhr gerechnet.`
-      : Q.zus ? `${nP} hat zugesagt (Probe). Abfahren kann niemand: Für die Schicht ist kein Fahrzeug eingetragen, eine Fahrt ist nicht bestätigt.`
+      : Q.zus ? `${nP} hat zugesagt (Probe). Abfahren kann niemand: ${zuGrund()}.`
       : `${nMa(ers)} hat abgesagt (Probe). Weg B ist angefragt: ${nP}. Die Antwort kommt um ${Zt.antwortB} Uhr.`; };
   const kontrollSatz = Q => { const L = Q.L, nP = nMa(L.p), K = 'Kontrolle um ' + U[6][1] + ' Uhr: ';
     return Q.da ? `${K}${nP} ist seit ${hm(L.ank)} Uhr da. Nichts ist mehr in Gefahr.`
@@ -155,10 +163,10 @@ const BEZUG = (() => {
     if (i === 1) return `Angenommen: ${nAus()} ist am ${TAGN} nicht einsetzbar. Am Bahnhof 3 „${O.g3.name}“ sind es ${D.summe.text}. Die Einsatzleitung muss handeln.`;
     if (i === 2) return `Der Rechenkern sucht Ersatz für den Posten ${D.rolle}. ${zahl(D.optionen.length, 'Weg ist', 'Wege sind')} gerechnet${D.suche && D.suche.vollstaendig ? ', die Suche ist vollständig' : ''}. Noch ist keine Stunde gewonnen.`;
     if (i === 3) return `Vorschlag: ${nA} springt ein. ${opt ? txt(opt.satz) : ''} Ein Vorschlag ist keine Zusage.`;
-    if (i === 4) return `Die Zusage von ${nA} ist angefragt. ${fz != null ? 'Das Fahrzeug ist vorgemerkt.' : 'Für die Schicht ist kein Fahrzeug eingetragen, die Fahrzeiten sind nicht gelesen.'} ${D.funk.lager.length ? 'Im Lager wird das Funkgerät bereitgestellt.' : 'Im Lager liegt kein Funkgerät für diese Baustelle bereit.'}`;
+    if (i === 4) return `Die Zusage von ${nA} ist angefragt. ${fz != null ? 'Das Fahrzeug ist vorgemerkt.' : 'Für die Schicht ist kein Fahrzeug eingetragen.'} Die Fahrzeit: ${fahrtApp()}. ${D.funk.lager.length ? 'Im Lager wird das Funkgerät bereitgestellt.' : 'Im Lager liegt kein Funkgerät für diese Baustelle bereit.'}`;
     if (i === 5) return Q.da ? ankunftSatz(L) : L.b ? `${lageKurz(Q)} ${stdA()} bleiben in Gefahr.`
       : L.machbar ? `${nA} hat zugesagt (Probe) und ${L.h.fahrt === 'fuss' ? 'geht zu Fuß los' : 'fährt mit dem Auto los'}. ${fahrtWort(L)}${D.funk.lager.length ? ' Das Funkgerät rollt zur Baustelle.' : ''} Das Bett: ${bettWort()}.`
-      : `${nA} hat zugesagt (Probe). Aber abfahren kann niemand: Für die Schicht ist kein Fahrzeug eingetragen, und eine Fahrt ist nicht bestätigt. ${stdA()} sind zugesagt, noch nicht machbar.`;
+      : `${nA} hat zugesagt (Probe). Aber abfahren kann niemand: ${zuGrund()}. ${stdA()} sind zugesagt, noch nicht machbar.`;
     if (i === 6) return Q.da ? `${ankunftSatz(L)} Geleistet sind die Stunden erst am Ende der Schicht.` : Q.tot ? `Schichtbeginn ${hm(Zt.von)} Uhr: Der Posten ${D.rolle} ist nicht besetzt, niemand ist unterwegs. Die ${stdA()} dieser Schicht gehen verloren.`
       : Q.beg ? `Schichtbeginn ${hm(Zt.von)} Uhr: Der Posten ${D.rolle} ist noch nicht besetzt. ${nP} ist unterwegs, ` + (L.kommt ? `Ankunft um ${hm(L.ank)} Uhr gerechnet.` : 'kommt aber zu spät für diese Schicht.') : kontrollSatz(Q);
     if (i === 7) return (L.kommt ? `${ECHTENDE ? `Schichtende um ${D.schicht.bis} Uhr. ` : ''}In der Probe sind ${dauerT(L.gerettet)} geleistet${L.verloren ? ', ' + dauerT(L.verloren) + ' sind verloren' : ''}. Der Nachweis ist unterwegs zum LN-Management.` : `Die Schicht ist nicht geleistet worden: ${stdA()} sind verloren. Es gibt keinen Nachweis.`) + endeNote();
@@ -167,7 +175,7 @@ const BEZUG = (() => {
   /* das Protokoll: jede Zeile mit ihrer Sekunde ; die Uhr dazu kommt aus der Rechnung. Jede Änderung der Zahlen hat hier ihre Zeile. */
   const annahmen = () => { const L = lauf(); return [L.b ? `Absage von ${nMa(ers)}, Zusage von ${nMa(L.p)} (Weg B)` : `Zusage von ${nMa(ers)}`, L.machbar ? fahrtKurz(L) : 'Fahrt nicht bestätigt (Stand der App)']; };
   const FAKTEN = () => { const L = lauf(), nA = nMa(ers), nP = nMa(L.p), fuss = L.h.fahrt === 'fuss', R = D.rolle;
-    const zusS = (n, um) => `Zusage von ${n} um ${um} Uhr (Probe). ` + (L.machbar ? `${fuss ? 'Abmarsch zu Fuß' : 'Abfahrt mit dem Auto'} um ${hm(L.abf)} Uhr (Probe). ${fuss ? 'Weg' : 'Fahrt'} ${L.N} Min.: Ankunft um ${hm(L.ank)} Uhr gerechnet.` : 'Abfahrt gesperrt: Für die Schicht ist kein Fahrzeug eingetragen, eine Fahrt ist nicht bestätigt.');
+    const zusS = (n, um) => `Zusage von ${n} um ${um} Uhr (Probe). ` + (L.machbar ? `${fuss ? 'Abmarsch zu Fuß' : L.app ? 'Abfahrt' : 'Abfahrt mit dem Auto'} um ${hm(L.abf)} Uhr (Probe). ${fuss ? 'Weg' : 'Fahrt'} ${L.N} Min.: Ankunft um ${hm(L.ank)} Uhr gerechnet.` : 'Abfahrt gesperrt: ' + zuGrund() + '.');
     const begS = `Schichtbeginn ${hm(Zt.von)} Uhr: ` + (L.tA != null && L.tA < L.tB ? `Der Posten ${R} ist besetzt, das Team arbeitet.` : L.machbar ? `Der Posten ${R} ist noch nicht besetzt. ${nP} ist unterwegs.` : `Der Posten ${R} ist nicht besetzt. Der Rechenkern zählt die ganze Schicht als offen (${stdA()}).`);
     const f = [
       [0, `Die Woche steht: ${D.lage.vor.text.gedeckt} gedeckt, ${D.lage.vor.text.offen} offen.`],
@@ -275,7 +283,7 @@ const BEZUG = (() => {
       i >= 2 && opt ? zeilen([['Gerechnet', zahl(D.optionen.length, 'Weg', 'Wege') + (D.suche && D.suche.vollstaendig ? ', Suche vollständig' : '')], ['Bester Weg', txt(opt.satz)], opt.zuBestaetigen.length ? ['Noch zu bestätigen', txt(opt.zuBestaetigen.join('; '))] : null, i >= 5 ? ['Ausgang der Probe', ausgangChip(L) + ' ' + ausgangSatz(L)] : null]) : ''];
     if (h === 'mitarbeiter') return [i === 0 ? 'In der Probe ist hier noch nichts passiert.' : i <= 2 ? `Angenommen: ${nAus()} ist am ${TAGN} nicht einsetzbar. Das ist eine Annahme für die Probe, keine Meldung über diese Person.` : i <= 4 ? `${E} hat den Vorschlag. Die Antwort fehlt noch.` : lageKurz(Q), ''];
     if (h === 'unterkunft') { const r = D.bett.regel, s = D.bett.standard; return [i < 4 ? 'In der Probe ist hier noch nichts angefragt.' : `Braucht ${L.b && Q.absage ? nP : E} ein Bett für diese Nacht? Das Bett ist ${bettWort()}.`,
-      zeilen([r ? ['In der App eingestellt', `ab ${de(r.km)} km ${r.verkn === 'und' ? 'und' : 'oder'} ${de(r.min)} Minuten Fahrt, an ${zahl(r.tage, 'Tag', 'Tagen')} in Folge${r.bestaetigtAm ? ' (bestätigt am ' + r.bestaetigtAm + ')' : ''}`] : null, s ? ['Standard der App', `ab ${de(s.km)} km oder ${de(s.min)} Minuten Fahrt, an ${zahl(s.tage, 'Tag', 'Tagen')} in Folge`] : null, ['Fahrzeiten', (D.nichtGelesen || []).includes('Fahrzeiten') ? 'nicht gelesen' : 'gelesen'], ['Unterkünfte im Rechenkern', D.bett.quelle === 'gelesen' ? (D.bett.unterkuenfte ? de(D.bett.unterkuenfte) + ' eingetragen' : 'keine eingetragen') : 'nicht gelesen'], D.bett.fahrten.length ? ['Gemeldete Fahrten zu dieser Baustelle', D.bett.fahrten.map(q => zumO(q.obj, de(q.km) + ' km hin und zurück')).join(' ')] : null, L.machbar ? ['Angenommen in der Probe', fahrtWort(L)] : null])]; }
+      zeilen([r ? ['In der App eingestellt', `ab ${de(r.km)} km ${r.verkn === 'und' ? 'und' : 'oder'} ${de(r.min)} Minuten Fahrt, an ${zahl(r.tage, 'Tag', 'Tagen')} in Folge${r.bestaetigtAm ? ' (bestätigt am ' + r.bestaetigtAm + ')' : ''}`] : null, s ? ['Standard der App', `ab ${de(s.km)} km oder ${de(s.min)} Minuten Fahrt, an ${zahl(s.tage, 'Tag', 'Tagen')} in Folge`] : null, ['Fahrzeit', fahrtApp()], ['Unterkünfte im Rechenkern', D.bett.quelle === 'gelesen' ? (D.bett.unterkuenfte ? de(D.bett.unterkuenfte) + ' eingetragen' : 'keine eingetragen') : 'nicht gelesen'], D.bett.fahrten.length ? ['Gemeldete Fahrten zu dieser Baustelle', D.bett.fahrten.map(q => zumO(q.obj, de(q.km) + ' km hin und zurück')).join(' ')] : null, L.machbar ? ['Angenommen in der Probe', fahrtWort(L)] : null])]; }
     if (h === 'material') { const F = D.funk; return [!F.lager.length ? 'Im Lager liegt kein Funkgerät für diese Baustelle bereit.' : t < 27 ? 'In der Probe ist hier noch nichts angefragt.' : t < 30 ? 'Der Lagerist stellt das Funkgerät bereit.' : t < 42 ? 'Das Funkgerät verlässt das Lager und rollt zur Baustelle.' : 'Das Funkgerät ist auf der Baustelle.',
       zeilen([['Im Lager bereit für diese Baustelle', F.lager.length ? F.lager.map(d => zumO(d, OBJ[d] ? OBJ[d].n : 'Funkgerät')).join(' ') : 'nichts'], ['Schon auf der Baustelle', zahl(F.baustelle.length, 'Funkgerät', 'Funkgeräte')], F.bestand != null ? ['Bestand des Artikels', `${de(F.imLager)} von ${de(F.bestand)} im Lager`] : null, ['Für die Schicht reserviert', F.reserviert ? de(F.reserviert) : 'nichts']])]; }
     if (h === 'fuhrpark') { const kand = KA[L.b] || {}, wq = (D.bruecken || []).find(q => q.key === 'fahrzeug'), fr = HOF.frei || [];
@@ -283,7 +291,7 @@ const BEZUG = (() => {
         zeilen([['Bereit zur Übergabe', D.fzBereit == null ? 'nicht gelesen' : `${de(D.fzBereit)} von ${de(D.fzGesamt)} Fahrzeugen` + ((HOF.bereit || []).length ? ' ' + HOF.bereit.map(d => zumO(d, OBJ[d] ? OBJ[d].n : 'Fahrzeug')).join(' ') : '')],
           HOF.gesamt ? ['In der Zeit der Schicht frei (Rechenkern)', fr.length ? `${de(fr.length)} von ${de(HOF.gesamt)}, davon bereit zur Übergabe: ${de(fr.filter(q => q.bereit).length)}` : 'keins'] : null,
           ['Für diese Schicht eingetragen', fz != null ? zumO(fz, OBJ[fz].n) : 'kein Fahrzeug'], ['Führerschein von ' + nP, kand.schein === 'gueltig' ? 'gültig' : 'nicht eingetragen'],
-          ['Fahrzeiten', (D.nichtGelesen || []).includes('Fahrzeiten') ? 'nicht gelesen' : 'gelesen'], ['Fahrgemeinschaften', HOF.fahrgemeinschaften || 'nicht gelesen'],
+          ['Fahrzeit', fahrtApp()], ['Fahrgemeinschaften', HOF.fahrgemeinschaften || 'nicht gelesen'],
           L.machbar ? ['Angenommen in der Probe', fahrtWort(L)] : ['Angenommen in der Probe', 'keine Fahrt (so steht es in der App)'],
           wq ? ['Bedingung „' + wq.label + '“ in der ganzen Woche', wocheWort(wq)] : null])]; }
     if (h === oBs) return [i <= 4 ? ['Die Schicht ist geplant.', `Der Posten ${D.rolle} ist offen. Die Tür „Besetzung“ bleibt zu.`, `Der Posten ${D.rolle} ist offen. Die Einsatzleitung sucht Ersatz.`, `Vorgeschlagen ist ${E}. Die Zusage fehlt noch.`, `Vorgeschlagen ist ${E}. Die Zusage ist angefragt.`][i]
@@ -301,9 +309,9 @@ const BEZUG = (() => {
     () => 'Die Suche hat begonnen. Der Ersatz ist noch zu bestätigen.',
     () => `Das Bett für diese Nacht ist ${bettWort()}.`,
     () => (D.funk.lager.length ? 'Der Lagerist stellt das Funkgerät bereit. Es rollt zur Baustelle.' : 'Im Lager liegt kein Funkgerät für diese Baustelle bereit.'),
-    () => { const Q = stand(D.halte[3][0]), L = Q.L, nP = nMa(L.p); return Q.absage && !Q.zus ? lageKurz(Q) + ' Für die Schicht ist kein Fahrzeug eingetragen.'
-      : L.machbar ? `${nP} hat zugesagt (Probe) und ${L.h.fahrt === 'fuss' ? 'geht um ' + hm(L.abf) + ' Uhr zu Fuß los' : 'fährt um ' + hm(L.abf) + ' Uhr mit dem eigenen Auto los'} (Probe): ${L.N} Min. bis zur Baustelle. Vom Hof fährt nichts ab, für die Schicht ist kein Fahrzeug eingetragen.`
-      : `${nP} hat zugesagt (Probe). Aber niemand fährt ab: Für die Schicht ist kein Fahrzeug eingetragen, und eine Fahrt ist nicht bestätigt.`; },
+    () => { const Q = stand(D.halte[3][0]), L = Q.L, nP = nMa(L.p); return Q.absage && !Q.zus ? lageKurz(Q) + ' ' + FZS()
+      : L.machbar ? `${nP} hat zugesagt (Probe) und ${L.h.fahrt === 'fuss' ? 'geht um ' + hm(L.abf) + ' Uhr zu Fuß los' : 'fährt um ' + hm(L.abf) + ' Uhr ' + (L.app ? 'los' : 'mit dem eigenen Auto los')} (Probe): ${L.N} Min. bis zur Baustelle. ${fz != null ? FZS() : 'Vom Hof fährt nichts ab, für die Schicht ist kein Fahrzeug eingetragen.'}`
+      : `${nP} hat zugesagt (Probe). Aber niemand fährt ab: ${zuGrund()}.`; },
     () => kontrollSatz(stand(D.halte[4][0])),
     () => { const L = lauf(); return L.kommt ? `Der Nachweis über ${dauerT(L.gerettet)} ist noch unterwegs. Der Eingang wird um ${U[8][1]} Uhr gezeigt.` : `Kein Nachweis: Die Schicht ist nicht geleistet worden. ${stdA()} sind verloren.`; },
   ];
@@ -311,7 +319,7 @@ const BEZUG = (() => {
   const halte = () => D.halte.filter(q => HAUS[q[1]]).map(([z, h, r], k) => ({ z, h, r, t: HAUS[h].n, get uhr() { return uhr(z) + ' Uhr'; }, get c() { return C[stand(z).X.p]; }, get s() { return (HALTS[k] || (() => ''))(); }, mehr: () => hausText(h)[1] }));
   const dauer = () => Math.round(TE - T0 + halte().length * HALTD);
   const kurz = () => `${WT} ${D.schicht.tag} · ${dauer()} Sekunden · ${zahl(halte().length, 'Halt', 'Halte')}`, titel = () => `Bezugsminute: der ${TAGN} als Probe`;
-  const varName = () => ['Eigene Annahmen', 'Variante 1 · ohne bestätigte Fahrt', 'Variante 2 · mit machbarer Fahrt'][variante()];
+  const varName = () => ['Eigene Annahmen', 'Variante 1 · ' + S1W, 'Variante 2 · mit machbarer Fahrt'][variante()];
 
   /* ---------- hinein und hinaus ---------- */
   function an(t, vor) { Object.assign(S, { modus: 2, sim: 0, live: null, folgen: 0, auto: 0, einst: '', haus: '', nah: 0, ding: '', karte: -1, merk: null }); S.bezug = { t: t == null || isNaN(t) ? T0 : Math.max(0, Math.min(TE, t)), vor: vor || null }; S.spielt = false; SZC = null; }
@@ -327,22 +335,22 @@ const BEZUG = (() => {
 
   /* ---------- Annahmen setzen und lösen: Jede steht im Protokoll, nach jeder wird alles neu gezeichnet ---------- */
   function setze(neu, wort) {
-    Object.assign(HY, neu); if (HY.fahrt === 'ohne') HY.min = null; LC = null; SZC = null; const L = lauf();
+    Object.assign(HY, neu); if (HY.fahrt === 'ohne' || HY.fahrt === 'app') HY.min = null; LC = null; SZC = null; const L = lauf();
     if (typeof PROT !== 'undefined') PROT.neu({ art: 'annahme', titel: `Bezugsminute · ${wort}. Ausgang der Probe: ${AUSG[L.ausgang][0]}`, grund: ausgangSatz(L), wer: 'du' });
     if (S.bezug) { malen({ alles: true }); stellen(true); wecken(); } if ($('fenster').open && $('fenster').querySelector('[data-bz="alles"]')) alles(); }
-  const variSetzen = n => { if (variante() === (n === 2 ? 2 : 1)) return; setze(n === 2 ? V2() : APP, n === 2 ? 'Variante 2 gesetzt: mit machbarer Fahrt (Probe)' : 'Variante 1 gesetzt: ohne bestätigte Fahrt, so steht es in der App'); };
-  const HWORT = { antwort: { ja: 'Weg A sagt zu (Probe)', b: 'Weg A sagt ab, Weg B sagt zu (Probe)' }, fahrt: { ohne: 'Fahrt nicht bestätigt, so steht es in der App', auto: 'mit dem Auto (Probe)', fuss: 'zu Fuß (Probe)' }, km: { kurz: 'kürzeste gemeldete Fahrt (Probe)', mittel: 'Mittel der gemeldeten Fahrten (Probe)', lang: 'längste gemeldete Fahrt (Probe)' } };
-  function hSetzen(k, v) { if (!HWORT[k] || !HWORT[k][v] || HY[k] === v && !(k === 'km' && HY.min != null)) return; const neu = { [k]: v }; if (k === 'km') neu.min = null; if (k === 'fahrt' && v !== 'ohne' && !strecken(ers).length && HY.min == null) neu.min = 10;
+  const variSetzen = n => { if (variante() === (n === 2 ? 2 : 1)) return; setze(n === 2 ? V2() : APP, n === 2 ? 'Variante 2 gesetzt: mit machbarer Fahrt (Probe)' : 'Variante 1 gesetzt: ' + S1W + ', so steht es in der App'); };
+  const HWORT = { antwort: { ja: 'Weg A sagt zu (Probe)', b: 'Weg A sagt ab, Weg B sagt zu (Probe)' }, fahrt: { app: 'Fahrt laut App', ohne: 'Fahrt nicht bestätigt' + (FA ? ' (Probe)' : ', so steht es in der App'), auto: 'mit dem Auto (Probe)', fuss: 'zu Fuß (Probe)' }, km: { kurz: 'kürzeste gemeldete Fahrt (Probe)', mittel: 'Mittel der gemeldeten Fahrten (Probe)', lang: 'längste gemeldete Fahrt (Probe)' } };
+  function hSetzen(k, v) { if (!HWORT[k] || !HWORT[k][v] || HY[k] === v && !(k === 'km' && HY.min != null)) return; const neu = { [k]: v }; if (k === 'km') neu.min = null; if (k === 'fahrt' && v !== 'ohne' && v !== 'app' && !strecken(ers).length && HY.min == null) neu.min = 10;
     setze(neu, 'Annahme gesetzt: ' + (k === 'km' ? 'Strecke, ' : '') + HWORT[k][v]); }
   /* eigene Dauer: 1 bis 300 Minuten. „x“ löst sie, dann gilt wieder die gewählte Strecke. */
-  function minSetzen(n, v) { if (HY.fahrt === 'ohne') return; if (v === 'x') { if (HY.min != null && strecken(ers).length) setze({ min: null }, 'Annahme gelöst: eigene Dauer'); return; } const m = Math.max(1, Math.min(300, (HY.min != null ? HY.min : lauf().N) + (+n || 0))); if (m !== HY.min) setze({ min: m }, `Annahme gesetzt: eigene Dauer ${m} Min. (Probe)`); }
+  function minSetzen(n, v) { if (HY.fahrt === 'ohne' || HY.fahrt === 'app') return; if (v === 'x') { if (HY.min != null && strecken(ers).length) setze({ min: null }, 'Annahme gelöst: eigene Dauer'); return; } const m = Math.max(1, Math.min(300, (HY.min != null ? HY.min : lauf().N) + (+n || 0))); if (m !== HY.min) setze({ min: m }, `Annahme gesetzt: eigene Dauer ${m} Min. (Probe)`); }
   /* die Ausgänge im Vergleich: dieselbe Rechnung mit anderen Annahmen, ohne sie zu setzen */
-  const FAELLE = () => { const s = strecken(ers), z = V2(), l = [[{ antwort: 'ja', fahrt: 'ohne' }, 'Variante 1 · ohne bestätigte Fahrt', 'so steht es in der App']];
+  const FAELLE = () => { const s = strecken(ers), z = V2(), l = [[{ antwort: 'ja', fahrt: APP.fahrt }, 'Variante 1 · ' + S1W, 'so steht es in der App']];
     s.forEach(q => l.push([{ antwort: 'ja', fahrt: 'auto', km: q.k }, (q.k === z.km ? 'Variante 2 · ' : '') + 'mit dem Auto, ' + kmT(q.km), q.her]));
     if (s.length) l.push([{ antwort: 'ja', fahrt: 'fuss', km: s[0].k }, 'zu Fuß, ' + kmT(s[0].km), s[0].her]);
     if (ersB >= 0) { const sb = strecken(ersB); if (sb.length) l.push([{ antwort: 'b', fahrt: 'auto', km: sb[0].k }, 'Weg B, mit dem Auto, ' + kmT(sb[0].km), 'Weg A sagt ab; ' + sb[0].her]); l.push([{ antwort: 'b', fahrt: 'ohne' }, 'Weg B, ohne bestätigte Fahrt', 'Weg A sagt ab']); }
     return l.map(([h, n, her]) => { const hh = Object.assign({}, APP, h); return { h: hh, n, her, L: rechne(hh) }; }); };
-  const gleichH = h => h.antwort === HY.antwort && h.fahrt === HY.fahrt && (h.fahrt === 'ohne' || (h.km === HY.km && HY.min == null));
+  const gleichH = h => h.antwort === HY.antwort && h.fahrt === HY.fahrt && (h.fahrt === 'ohne' || h.fahrt === 'app' || (h.km === HY.km && HY.min == null));
 
   /* ---------- Zeitleiste: 0 bis 60 Sekunden, Schritt 0,05, fünf Marken mit der Uhr des Montags ---------- */
   function leiste() {
@@ -379,14 +387,14 @@ const BEZUG = (() => {
       ? `<div class="tun">${kn('tourVor', T.fertig ? 'Fertig' : 'Weiter zum nächsten Halt', 'next')}<div class="paar">${tourKnopf2()}${kn('tourEnde', 'Tour beenden', 'close', 'neben')}</div></div>`
       : `<div class="tun">${kn('tourBezug', `Geführt ansehen (${dauer()} Sekunden)`, 'play')}<div class="paar">${kn('los', S.spielt ? 'Pause' : S.ruhig ? 'Nächster Schritt' : 'Abspielen', S.spielt ? 'pause' : S.ruhig ? 'next' : 'play', 'neben')}${kn('bezugEnde', 'Probe beenden', 'close', 'neben')}</div></div>`;
     /* woran die Probe hängt: zwei Varianten, die Bedingungen DIESER Schicht, die Annahmen */
-    h += teil(`<div class="split"><h3>Woran die Probe hängt</h3>${vn ? '' : chip('Eigene Annahmen', C.lila)}</div><div class="chips bzvar">${wk('bezugVar:1', 'Variante 1 · ohne bestätigte Fahrt', vn === 1, 'so steht es in der App')}${wk('bezugVar:2', 'Variante 2 · mit machbarer Fahrt', vn === 2, `Probe: ${artW(z2)}, ${z2.N} Min.`)}</div>
+    h += teil(`<div class="split"><h3>Woran die Probe hängt</h3>${vn ? '' : chip('Eigene Annahmen', C.lila)}</div><div class="chips bzvar">${wk('bezugVar:1', 'Variante 1 · ' + S1W, vn === 1, 'so steht es in der App')}${wk('bezugVar:2', 'Variante 2 · mit machbarer Fahrt', vn === 2, `Probe: ${artW(z2)}, ${z2.N} Min.`)}</div>
 <div class="bzbed">${Q.bed.map(([k, n, w, her, d]) => `<div style="--t:${C[BEDW[w][1]]}" data-bed="${k}" data-st="${w}"><i></i><b>${n}</b><em>${BEDW[w][0]}</em><u>${her}</u><small>${d}</small></div>`).join('')}</div>
 <div class="bzh"><small>Antwort der Person</small><div class="chips">${wk('bezugH:antwort:ja', 'Weg A sagt zu', HY.antwort === 'ja', 'Probe')}${ersB >= 0 ? wk('bezugH:antwort:b', 'Weg A sagt ab, Weg B sagt zu', HY.antwort === 'b', 'Probe') : ''}</div>
-<small>Fahrt zur Baustelle</small><div class="chips">${wk('bezugH:fahrt:ohne', 'nicht bestätigt', HY.fahrt === 'ohne', 'so steht es in der App')}${wk('bezugH:fahrt:auto', 'mit dem Auto', HY.fahrt === 'auto', 'Probe')}${wk('bezugH:fahrt:fuss', 'zu Fuß', HY.fahrt === 'fuss', 'Probe')}</div>
-${L.machbar ? `${S3.length ? `<small>Strecke, einfach (Probe)</small><div class="chips">${S3.map(q => wk('bezugH:km:' + q.k, kmT(q.km), !L.eigen && L.wahl && L.wahl.k === q.k, q.her)).join('')}</div>` : ''}<small>Dauer (Probe): ${L.N} Min. · ${herkunft(L)}</small><div class="bzmin">${wk('bezugMin:-10', '−10')}${wk('bezugMin:-1', '−1')}<b>${L.N} Min.</b>${wk('bezugMin:1', '+1')}${wk('bezugMin:10', '+10')}${L.eigen && S3.length ? wk('bezugMin:0:x', 'Eigene Dauer lösen') : ''}</div>${L.wahl && L.wahl.obj != null && !L.eigen ? `<p class="kleinp">${zumO(L.wahl.obj, 'die gemeldete Fahrt ansehen')}</p>` : ''}` : ''}</div>
-${vn === 1 ? '' : `<div class="paar bzzur">${kn('bezugApp', 'Zurück auf den Stand der App', 'undo', 'neben')}</div>`}<p class="kleinp">Die App kennt Kilometer, aber keine Fahrzeiten. Jede Annahme heißt „(Probe)“ und steht im Protokoll.</p>`, 'eng');
+<small>Fahrt zur Baustelle</small><div class="chips">${FA ? wk('bezugH:fahrt:app', 'laut App', HY.fahrt === 'app', 'so steht es in der App') : ''}${wk('bezugH:fahrt:ohne', 'nicht bestätigt', HY.fahrt === 'ohne', FA ? 'Probe' : 'so steht es in der App')}${wk('bezugH:fahrt:auto', 'mit dem Auto', HY.fahrt === 'auto', 'Probe')}${wk('bezugH:fahrt:fuss', 'zu Fuß', HY.fahrt === 'fuss', 'Probe')}</div>
+${L.machbar && !L.app ? `${S3.length ? `<small>Strecke, einfach (Probe)</small><div class="chips">${S3.map(q => wk('bezugH:km:' + q.k, kmT(q.km), !L.eigen && L.wahl && L.wahl.k === q.k, q.her)).join('')}</div>` : ''}<small>Dauer (Probe): ${L.N} Min. · ${herkunft(L)}</small><div class="bzmin">${wk('bezugMin:-10', '−10')}${wk('bezugMin:-1', '−1')}<b>${L.N} Min.</b>${wk('bezugMin:1', '+1')}${wk('bezugMin:10', '+10')}${L.eigen && S3.length ? wk('bezugMin:0:x', 'Eigene Dauer lösen') : ''}</div>${L.wahl && L.wahl.obj != null && !L.eigen ? `<p class="kleinp">${zumO(L.wahl.obj, 'die gemeldete Fahrt ansehen')}</p>` : ''}` : ''}</div>
+${vn === 1 ? '' : `<div class="paar bzzur">${kn('bezugApp', 'Zurück auf den Stand der App', 'undo', 'neben')}</div>`}<p class="kleinp">Eine Fahrzeit ist immer geschätzt oder kommt aus einer bestätigten Fahrgemeinschaft. Jede Annahme heißt „(Probe)“ und steht im Protokoll.</p>`, 'eng');
     h += teil(`<div class="split"><h3>Protokoll der Probe</h3><button class="mini" data-do="bezugAlles">Alles zeigen${ico('next')}</button></div><div class="bzj">${F.map(q => `<div><time>${uhr(q[0])}</time><span>${q[1]}</span></div>`).join('')}</div>`, 'eng');
-    h += teil('<h3>Was die App dazu weiß</h3>' + zeilen([['Schicht', `${D.schicht.wann}, Posten ${D.schicht.posten.map(q => q[0]).join(' und ')}`], ['Fahrzeug', (fz != null ? OBJ[fz].n : 'kein Fahrzeug eingetragen') + ((D.nichtGelesen || []).includes('Fahrzeiten') ? ' · Fahrzeiten nicht gelesen' : '')], ['Funkgeräte', FUNKS()], ['Bett', bettWort()], ['Nachweis', D.ln.blatt.length ? 'In der Kopie von heute liegt ein Blatt vor.' : 'In der Kopie von heute: noch kein Blatt für diese Schicht.']])
+    h += teil('<h3>Was die App dazu weiß</h3>' + zeilen([['Schicht', `${D.schicht.wann}, Posten ${D.schicht.posten.map(q => q[0]).join(' und ')}`], ['Fahrzeug', (fz != null ? OBJ[fz].n : 'kein Fahrzeug eingetragen')], ['Fahrzeit', fahrtApp()], URT ? ['Abfahrt laut App', URT.offen ? 'frei' : 'gesperrt: ' + zuGrund()] : null, daneben() ? ['Offen, hält die Abfahrt nicht auf', daneben()] : null, ['Funkgeräte', FUNKS()], ['Bett', bettWort()], ['Nachweis', D.ln.blatt.length ? 'In der Kopie von heute liegt ein Blatt vor.' : 'In der Kopie von heute: noch kein Blatt für diese Schicht.']])
       + `<h3 class="bzwt">Die ganze Woche${WB('fahrzeug') ? ': ' + zahl(WB('fahrzeug').schichten, 'Schicht', 'Schichten') : ''}</h3><p class="kleinp">Hier zählt der schlechteste Zustand der Woche. Für diese Schicht gilt die Liste oben.</p><div class="bedl bzb">${(D.bruecken || []).map(q => `<span style="--t:${C[(BW[q.danach] || [0, 'soft'])[1]]}"><i></i>${q.label} <small>${wocheWort(q)}</small></span>`).join('')}</div>`, 'eng');
     h += teil(`<p class="kleinp">${ico('info')} Das ist eine Probe, nichts davon ist passiert und nichts wird gespeichert. Angenommen ist, dass eine Person am ${TAGN} nicht einsetzbar ist. Ein Grund wird nicht gezeigt. Gerechnet hat der Rechenkern der App, als wäre es ${TAGN}, ${D.schicht.tag}, ${D.quelle.um} Uhr. Die Ankunft ist immer Abfahrt plus Fahrt.</p>`, 'eng fuell');
     return h + tun;   /* die Knöpfe zuletzt: Sie bleiben am unteren Rand der Tafel stehen */
@@ -403,13 +411,13 @@ ${ausgangTeil(L)}${dreiTeil(Q)}
 <h3 class="grp">Woher das kommt</h3>${zeilen([['Gerechnet für', `${TAGN}, ${D.schicht.tag}, ${D.quelle.um} Uhr`], ['Schicht', `„${nBs()}“, ${D.schicht.wann}`], ['Daten', 'Kopie der App vom ' + DATUM + ', ' + UM + ' Uhr'], ['Festgehalten am', D.stand], ['Nicht gelesen', (D.nichtGelesen || []).join(', ') || 'nichts'],
   ['Antwort', `Weg A um ${Zt.antwortA} Uhr, Weg B um ${Zt.antwortB} Uhr: je ${zahl(Zt.antwort, 'Minute', 'Minuten')} nach der Anfrage, wie in der festen Uhr (Probe).`],
   ['Strecken', FAHRTEN.length ? FAHRTEN.map(q => zumO(q.obj, kmT(q.km) + ' einfach')).join(' ') + ' aus den gemeldeten Fahrten zu dieser Baustelle. Für die vorgeschlagenen Personen selbst ist keine Fahrt gemeldet.' : 'Zu dieser Baustelle ist keine Fahrt gemeldet.'],
-  ['Fahrzeit', `mit dem Auto ${kmh()} km/h (die Annahme der Kosten), zu Fuß ${Zt.fussKmh} km/h. Die App kennt keine Fahrzeiten.`],
+  ['Fahrzeit', `mit dem Auto geschätzt: ${kmh() == null ? 'Regel nicht gelesen' : kmh() + ' km/h'}${REGEL && kmh() === REGEL.kmh ? ' (Regel der App)' : ' (Probe)'}, zu Fuß ${Zt.fussKmh} km/h (Probe).`],
   ['Ankunft', 'Abfahrt + Fahrt. Die Abfahrt ist frühestens die Minute der Zusage.'],
   ['Späte Ankunft', `Was dann noch gerettet wird, hat der Rechenkern für jede Minute Verspätung gerechnet (${zahl(Zt.gerettet.length - 1, 'Lauf', 'Läufe')}). ${G.length ? zahl(G.length, 'Fall', 'Fälle') + ' der Probe sind beim Bauen mit dem vollen Rechenkern nachgerechnet, mit Ankunft, verlorenen Minuten und Stand der Woche.' : ''}`],
   ['Uhr', ECHTENDE ? `${U[0][1]} bis ${U[4][1]} Uhr: die feste Uhr bis zur Anfrage. ${U[5][1]} Uhr Antwort, ${U[6][1]} Uhr Kontrolle. Schichtbeginn und Ankunft sind gerechnet. ${U[7][1]} und ${U[8][1]} Uhr aus dem Schichtende ${D.schicht.bis} Uhr.` : `${U[0][1]} bis ${U[4][1]} Uhr: die feste Uhr bis zur Anfrage. ${U[5][1]} Uhr Antwort, ${U[6][1]} Uhr Kontrolle. Schichtbeginn und Ankunft sind gerechnet. ${U[7][1]} und ${U[8][1]} Uhr sind die festen Marken der Probe für Leistung und Nachweis. Im Wochenplan steht diese Schicht von ${D.schicht.von} bis ${D.schicht.bis} Uhr.`]])}
 <p class="hinw">${ico('info')}${ENTW}</p><div class="paar" style="margin-top:14px">${S.bezug ? kn('zu', 'Schließen', 'check') : kn('tourBezug', 'Geführt ansehen', 'play')}</div>`);
   }
-  return { da: true, D, T0, TE, kurz, titel, dauer, an, frei, aus, zug, spiel, takt, szene, stufe, phase, sig, uhr, nach, haus, hausTeil, halte, leiste, uhrZeigen, zahlen, tafel, alles, lauf, stand, rechne, variante, varName, variSetzen, hSetzen, minSetzen, FAELLE, gleichH, setze, annahmen: () => Object.assign({}, HY), fakten: () => FAKTEN().map(q => [q[0], uhr(q[0]), q[1]]),
+  return { da: true, appFahrt: APP.fahrt, D, T0, TE, kurz, titel, dauer, an, frei, aus, zug, spiel, takt, szene, stufe, phase, sig, uhr, nach, haus, hausTeil, halte, leiste, uhrZeigen, zahlen, tafel, alles, lauf, stand, rechne, variante, varName, variSetzen, hSetzen, minSetzen, FAELLE, gleichH, setze, annahmen: () => Object.assign({}, HY), fakten: () => FAKTEN().map(q => [q[0], uhr(q[0]), q[1]]),
     zurueck: still => { if (variante() === 1) return false; if (still === true) { Object.assign(HY, APP); LC = null; SZC = null; return true; } setze(APP, 'Annahmen gelöst: Es gilt wieder der Stand der App (Variante 1)'); return true; } };
 })();
 window.BEZUG = BEZUG;   /* für die Abnahme-Proben (abnahme/test-06.mjs, abnahme/test-12-bezug.mjs): Sie lesen den Zustand der Probe mit */
@@ -436,7 +444,7 @@ if (BEZUG.da) {
     ACT.bezugVar = n => BEZUG.variSetzen(n === 2 ? 2 : 1);
     ACT.bezugH = (n, v, w) => BEZUG.hSetzen(v, w);
     ACT.bezugMin = (n, v, w) => BEZUG.minSetzen(n, w);
-    ACT.bezugSetz = n => { const f = BEZUG.FAELLE()[n]; if (f && !BEZUG.gleichH(f.h)) BEZUG.setze(f.h, 'Annahmen gesetzt: ' + f.n + (f.h.antwort === 'ja' && f.h.fahrt === 'ohne' ? ', so steht es in der App' : ' (Probe)')); };
+    ACT.bezugSetz = n => { const f = BEZUG.FAELLE()[n]; if (f && !BEZUG.gleichH(f.h)) BEZUG.setze(f.h, 'Annahmen gesetzt: ' + f.n + (f.h.antwort === 'ja' && f.h.fahrt === BEZUG.appFahrt ? ', so steht es in der App' : ' (Probe)')); };
     ACT.bezugApp = () => { if (BEZUG.zurueck()) toast('Annahmen gelöst. Es gilt wieder der Stand der App.'); };
     /* „Zurücksetzen“ im Band der Annahmen löst auch die Annahmen der Bezugsminute */
     befHuelle('anleer', () => { BEZUG.zurueck(); });
@@ -448,7 +456,7 @@ if (BEZUG.da) {
       ['Bezugsminute geführt: der Tag als Probe, ' + BEZUG.dauer() + ' Sekunden, ' + zahl(BEZUG.halte().length, 'Halt', 'Halte'), () => act('tourBezug')],
       ['Bezugsminute frei: Regler auf ' + BEZUG.uhr(45) + ' Uhr, dann Fuhrpark und Lager von Hand öffnen', () => BEZUG.frei(45)],
       ['Bezugsminute: alle Schritte, die Zeitfolge und woher die Zahlen kommen', () => { BEZUG.frei(BEZUG.T0); BEZUG.alles(); }],
-      ['Bezugsminute, Variante 1 (so steht es in der App): Kontrolle um ' + BEZUG.uhr(45) + ' Uhr ohne bestätigte Fahrt', () => { BEZUG.variSetzen(1); BEZUG.frei(46); }],
+      ['Bezugsminute, Variante 1 (so steht es in der App): Kontrolle um ' + BEZUG.uhr(45) + ' Uhr', () => { BEZUG.variSetzen(1); BEZUG.frei(46); }],
       ['Bezugsminute, Variante 2 (Probe): mit machbarer Fahrt, die Ankunft ist gerechnet', () => { BEZUG.variSetzen(2); BEZUG.frei(49); }],
       ['Tour „Dieser Fall“: Zähler und Dokument laufen mit derselben Uhr', () => { profil('gf'); tourStart('fall'); }],
       ['Tour „Alle Gebäude“: zu Fuß auf den Straßen von Gebäude zu Gebäude', () => { profil('gf'); tourStart('alle'); }],

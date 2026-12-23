@@ -136,7 +136,7 @@ const EINST = (() => {
   }
   const LUECKEN = () => { const l = [], G = typeof AN !== 'undefined' && AN.geld ? AN.geld : {}; const hl = EINST_HALT(), uk = (hl && hl.uk) || null;
     l.push(['Preis für eine Nacht in der Unterkunft', G.bett != null ? `In der Probe angenommen: ${komma(G.bett)} € je Nacht. In der App steht kein Preis.` : 'In der App steht kein Preis. Kosten mit Übernachtung bleiben deshalb „unvollständig“. In der Simulation „Geld“ kannst du einen Wert annehmen.', G.bett != null ? 'lila' : 'gelb']);
-    l.push(['Fahrzeit', 'Die App kennt Kilometer, aber keine Fahrzeit. Die Abfahrt rechnet der Zwilling mit einer angenommenen Geschwindigkeit, als Annahme gekennzeichnet.', 'gelb']);
+    l.push(['Fahrzeit', 'Eine Fahrzeit ist nie gemessen. Der Zwilling schätzt sie aus den gelesenen Kilometern (' + KOSTEN.tempoT() + ').', 'gelb']);
     l.push(['Entfernung zur Baustelle', 'Nur für einen Teil der Paare aus Person und Baustelle ist eine eigene Entfernung hinterlegt. Sonst gilt die Schätzung nach den Fahrten der Kollegen, als „geschätzt“ gekennzeichnet.', 'gelb']);
     l.push(['Unterkünfte', uk && uk.gelesen ? `${n0(uk.n)} Unterkünfte mit Belegung gelesen.${uk.n ? '' : ' Ob ein Bett frei ist, lässt sich deshalb nicht prüfen.'}` : hl ? 'nicht gelesen' : 'wird gerade gelesen …', uk && uk.n ? 'mint' : 'gelb']);
     l.push(['Arbeitskosten', 'Lohn ist geschlossen: Der Zwilling liest keinen einzelnen Lohn. Mehrkosten zeigt er deshalb „ohne Lohn“.', 'soft']);

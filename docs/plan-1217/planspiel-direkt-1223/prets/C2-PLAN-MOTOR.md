@@ -1,20 +1,34 @@
-PRÊT · szenen, motorenlesen, motoren, motoren2, motoren3 (→ MOTOREN) · c2/direkt-motoren-1223 @ bc8e90fbc67 · égalité 6036/6040 (22.12.) et 5731/5747 (29.12., KW 53), chaque écart voulu et dit ci-dessous · 25 ms, plus szenen 2 à 3 s
+PRÊT · szenen, motorenlesen, motoren, motoren2, motoren3 (→ MOTOREN) · c2/direkt-motoren-1223 @ 80ae77dab21 (remplace bc8e90fbc67) · égalité 6034/6040 (22.12.), 5804/5813 (vendredi 25.12.), 5730/5747 (29.12.), 5498/5516 (01.01.2027), chaque écart voulu · 0,2 à 0,3 s, plus szenen 2 à 3 s
+
+## Corrigé avant h96 (relevés de K9, K7, COORD4)
+| Relevé | Maintenant |
+|---|---|
+| `motoren3` tombe pour l'Einsatzleiter | finit, neuf moteurs, dit ce qui n'est pas lu. Joué au banc aussi en teamleiter, verwaltung, fuhrpark, lnb |
+| semaine suivante : 4 Schichten au lieu de 23 | 23, comptées dans les semaines du Leitstand par la règle du Rechenkern |
+| 7 jours : 9 au lieu de 26 (vendredi 25.12.) | 26 ; si la semaine suivante est annoncée mais pas lue : « nicht gelesen » |
+| deux semaines comptées en une dès vendredi | seules les Schichten de la semaine en cours comptent, et la phrase dit « Gerechnet bis … ». **Prouvé par le test seulement** : le Rechenkern de ma base ne rend encore qu'une semaine |
+| « (in 2 Schichten) » en double | une seule fois |
+| montants sans le droit | null pour contrats, coûts, recettes, résultat, verdict, prévision et coûts des variantes ; un montant écrit dans la phrase d'une autre maison devient « Betrag nicht sichtbar ». 0 « € » pour cinq profils au banc |
+| « noch keine Ausgangsrechnung » | le vrai nombre (3 au banc), sans les annulées ni les doubles ; non lu : dit |
+| semaine en cours annoncée mais absente | « nicht gelesen », aucun 0. « Kein Wochenplan » seulement si l'index est lu et ne la nomme pas |
+| K7 n° 5 à 8 | titre et phrase de la crise d'accord ; historique vide ≠ non lu ; scénario sans étape = non joué ; Baustelle avec Schichten bloquées : « geht noch nicht » |
+
+Contient c2/direkt-lauf-1223 @ bd67202eb52 et c2/direkt-rest-1223 @ f4f8d118b5d. Tests du dossier : 99 sur 99, UTC et Berlin, eslint 0. PGlite (4 sur 4) joués dans ce lot. Pas joué : la suite entière, la page à l'écran, un vrai login d'Einsatzleiter (au banc : session de la Chefin, profil passé au calcul).
+À savoir : `ohneBetraege` de K12 peut passer derrière sans dommage.
 
 **À poser avec : la migration 20261223020000** (fonction `planspiel_motoren_lesen_1223`, lecture seule, direction, des comptes seulement ; inverse fournie). Sans elle : « nicht gelesen » pour Vorschläge, réglages changés, cas résolus et règle par Bereich ; le reste marche.
 
-Contient c2/direkt-lauf-1223 @ 543ad47001c et c2/direkt-rest-1223 @ 08abb09be6a (pour `gern`).
-Tests : dossier `planspielFassung` vert en UTC et Berlin (60 sur 60 en UTC après le dernier correctif ; Berlin joué juste avant lui), 4 sur PGlite, eslint 0, `nichts-festes` de C2-PLAN-EINSTELLEN vert. Audits statiques du dépôt liés aux migrations : 3 rouges, aucun ne nomme un fichier de ce lot (Modi/Platz ; zimmer.js et baustellenJeKonto ; REFERENZEN-20). Pas joué : la suite entière, la page à l'écran.
 
 Besoins obligatoires : WERTE et MOTORENZ seulement. Tout le reste est `gern` : s'il manque, la partie dit « nicht gelesen » et les neuf moteurs restent (vérifié en retirant chaque livraison une à une, jusqu'au Bauer `rest`).
 
 Banc : monde inventé du 22.12., mémoire du Zwilling remplie à la main ; un Fall et les personnes par profil inventés ; m4 joué avec une personne de la semaine (véhicules non lus au banc : la crise n'a qu'un événement ; le titre à deux événements est prouvé par le test).
 
 Écarts voulus :
-- la semaine, la date, les horizons et le nombre de semaines mesurées suivent la lecture (les 12 autres écarts du 29.12.)
+- les nombres du tableau ci-dessus
+- la semaine, la date, les horizons et le nombre de semaines mesurées suivent la lecture
 - semaines suivantes : le script disait toujours « noch keinen Wochenplan » ; ici le plan présent est dit
 - titre de la crise tiré de ses événements, « ohne Person » au lieu de « abgelehnt » : la raison n'est pas dans KRISEECHT
 - « erst n Mal nachgerechnet » : compté, et dit quand ce n'est pas vrai à chaque Bahnhof
-- « noch keine Ausgangsrechnung » seulement si c'est vrai
 
 SZERG est livré ici (`szenen`) ; K1 peut le lire au lieu de recalculer (2 à 3 s, la plus longue scène fige 0,8 s dans Node : à mettre au Worker plus tard).
 
