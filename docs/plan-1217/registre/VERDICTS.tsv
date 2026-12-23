@@ -463,3 +463,5 @@ annonce	c4/app-a1-union-1223	À POSER	compte 4 : annoncé prêt après h98, entr
 annonce	c4/ma-union-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
 annonce	c4/z1-info-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
 annonce	c4/z1-rechte-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
+migration	20261223150700_sakra_recht_1223.sql	CHEF	Refusé par le Chef le 23.12.2026 à 20:27 : le Sakra ne doit plus avoir le droit de corriger son Leistungsnachweis. Ne jamais poser. Droit retiré de la préproduction, jamais posé en production.	COORD2	23.12.
+clé	ln:sakra_aendern	CHEF	Éteinte exprès dans les deux bases le 23.12.2026 à 20:28, mot du Chef : « il ne doit plus avoir ce droit ». Remplace la décision du 14.11.2026. Ne jamais rallumer sans un nouvel ordre.	COORD2	23.12.
