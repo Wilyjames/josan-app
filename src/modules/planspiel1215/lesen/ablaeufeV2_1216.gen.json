@@ -18255,7 +18255,7 @@
      "profil": "mitarbeiter",
      "gesteId": "ln.lnEinreichen",
      "geste": "src/modules/ln/hooks.js:108",
-     "schirm": "src/modules/ln/components/SakraLnBereich.jsx:37",
+     "schirm": "src/modules/ln/components/SakraLnBereich.jsx:40",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -18301,7 +18301,7 @@
      "profil": "mitarbeiter",
      "gesteId": "ln.lnEinreichungEntfernen",
      "geste": "src/modules/ln/hooks.js:125",
-     "schirm": "src/modules/ln/components/SakraLnBereich.jsx:37",
+     "schirm": "src/modules/ln/components/SakraLnBereich.jsx:40",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -20431,7 +20431,7 @@
      "gesteId": "notation.puenktlichkeitStornieren",
      "geste": "src/modules/notation/hooks.js:55",
      "schirm": "src/legacy/App.jsx:9693",
-     "rechtZeile": "src/modules/antraege/repository.js:1661",
+     "rechtZeile": "src/modules/antraege/repository.js:1663",
      "ausloeser": {
       "art": "folge",
       "von": "antraege.checkinKorrigieren"
@@ -20447,7 +20447,7 @@
        "art": "cloche",
        "typ": "checkin_korrigiert au Mitarbeiter (posée par antraege)",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1735"
+       "beleg": "src/modules/antraege/repository.js:1737"
       }
      ],
      "quelle": "D2",
@@ -26363,7 +26363,7 @@
      ],
      "gesteId": "kraftstoff.einreichen",
      "geste": "src/modules/kraftstoff/repository.js:2860",
-     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133",
+     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -26497,7 +26497,7 @@
      ],
      "gesteId": "kraftstoff.kraftstoffKorrektur.anfrageKorrigieren",
      "geste": "src/modules/kraftstoff/repository.js:3948",
-     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133",
+     "schirm": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -27105,7 +27105,7 @@
       "kraftstoff"
      ],
      "gesteId": "kraftstoff.chatSendenMa",
-     "geste": "src/modules/kraftstoff/hooks.js:59",
+     "geste": "src/modules/kraftstoff/hooks.js:60",
      "schirm": "src/modules/kraftstoff/components/TransaktionsChat.jsx:128",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
@@ -32804,7 +32804,7 @@
      "profil": "mitarbeiter",
      "gesteId": "unterkunft.problemMelden",
      "geste": "src/modules/unterkunft/repository.js:2573",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:414",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:415",
      "rechtZeile": "src/lib/roles.js:780",
      "ausloeser": {
       "art": "klick"
@@ -33580,7 +33580,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fuhrpark.fahrzeugAnfrageStellen",
      "geste": "src/modules/fuhrpark/repository.js:1813",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:400",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:401",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -33663,7 +33663,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fuhrpark.panneMelden",
      "geste": "src/modules/fuhrpark/repository.js:1820",
-     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:390",
+     "schirm": "src/modules/ma-profil/ProfilMaquette.jsx:391",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -33696,7 +33696,7 @@
      "profil": "mitarbeiter",
      "gesteId": "fuhrpark.schadenMelden",
      "geste": "src/modules/fuhrpark/repository.js:1820",
-     "schirm": "src/modules/fuhrpark/components/SchadenMelden.jsx:48",
+     "schirm": "src/modules/fuhrpark/components/SchadenMelden.jsx:52",
      "rechtZeile": "supabase/migrations/20261121051500_m8_schaden_handfahrt.sql:54",
      "ausloeser": {
       "art": "klick"
@@ -37327,7 +37327,7 @@
      "gesteId": "verwaltung.psaAusgabeAnlegen",
      "geste": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:49",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:3103",
-     "rechtZeile": "src/modules/verwaltung/psaAusgabe.js:127",
+     "rechtZeile": "src/modules/verwaltung/psaAusgabe.js:140",
      "ausloeser": {
       "art": "klick"
      },
@@ -37364,7 +37364,7 @@
      "gesteId": "verwaltung.psaAusgabeStornieren",
      "geste": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:75",
      "schirm": "src/modules/verwaltung/components/PsaAusgabeErfassen.jsx:164",
-     "rechtZeile": "src/modules/verwaltung/psaAusgabe.js:127",
+     "rechtZeile": "src/modules/verwaltung/psaAusgabe.js:140",
      "ausloeser": {
       "art": "klick"
      },
@@ -37773,8 +37773,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "verwaltung.psaAusgabeUnterschreiben",
-     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:47",
-     "schirm": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:47",
+     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
+     "schirm": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
      "rechtZeile": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:189",
      "ausloeser": {
       "art": "klick"
@@ -38938,7 +38938,7 @@
       "qm"
      ],
      "gesteId": "notifications.alsGelesenMarkieren",
-     "geste": "src/modules/notifications/hooks.js:196",
+     "geste": "src/modules/notifications/hooks.js:197",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -38974,7 +38974,7 @@
       "qm"
      ],
      "gesteId": "notifications.alleGelesen",
-     "geste": "src/modules/notifications/hooks.js:198",
+     "geste": "src/modules/notifications/hooks.js:199",
      "schirm": "src/modules/notifications/components/NotificationCenter.jsx:405",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39010,7 +39010,7 @@
       "qm"
      ],
      "gesteId": "notifications.zurKenntnisBestaetigen",
-     "geste": "src/modules/notifications/hooks.js:200",
+     "geste": "src/modules/notifications/hooks.js:201",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39046,7 +39046,7 @@
       "qm"
      ],
      "gesteId": "notifications.ablehnen",
-     "geste": "src/modules/notifications/hooks.js:204",
+     "geste": "src/modules/notifications/hooks.js:205",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39082,7 +39082,7 @@
       "qm"
      ],
      "gesteId": "notifications.erinnern",
-     "geste": "src/modules/notifications/hooks.js:205",
+     "geste": "src/modules/notifications/hooks.js:206",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39156,7 +39156,7 @@
       "qm"
      ],
      "gesteId": "notifications.alsUngelesenMarkieren",
-     "geste": "src/modules/notifications/hooks.js:215",
+     "geste": "src/modules/notifications/hooks.js:216",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39192,7 +39192,7 @@
       "qm"
      ],
      "gesteId": "notifications.quittungZuruecknehmen",
-     "geste": "src/modules/notifications/hooks.js:218",
+     "geste": "src/modules/notifications/hooks.js:219",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39228,7 +39228,7 @@
       "qm"
      ],
      "gesteId": "notifications.lesemarkierungZuruecknehmen",
-     "geste": "src/modules/notifications/hooks.js:221",
+     "geste": "src/modules/notifications/hooks.js:222",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39264,7 +39264,7 @@
       "qm"
      ],
      "gesteId": "notifications.ablehnungGrundKorrigieren",
-     "geste": "src/modules/notifications/hooks.js:226",
+     "geste": "src/modules/notifications/hooks.js:227",
      "schirm": "src/legacy/App.jsx:19833",
      "rechtZeile": "src/modules/notifications/repository.js:2224",
      "ausloeser": {
@@ -39390,7 +39390,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "notifications.maMeldungSenden",
-     "geste": "src/modules/maDesign2/plan/planGesten.js:51",
+     "geste": "src/modules/maDesign2/plan/planGesten.js:54",
      "schirm": "src/modules/ma/MaPlan.jsx:313",
      "rechtZeile": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:94",
      "ausloeser": {
@@ -39638,7 +39638,7 @@
       "qm"
      ],
      "gesteId": "notifications.glockenNachholen",
-     "geste": "src/modules/notifications/hooks.js:102",
+     "geste": "src/modules/notifications/hooks.js:103",
      "schirm": "src/legacy/App.jsx:1797",
      "rechtZeile": "supabase/migrations/20261208026100_glocke_umleitung_konto_inaktiv.sql:22",
      "ausloeser": {
@@ -40287,7 +40287,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.eingangMelden",
-     "geste": "src/modules/chat/teamRechte.js:55",
+     "geste": "src/modules/chat/teamRechte.js:58",
      "schirm": "src/legacy/App.jsx:19728",
      "rechtZeile": "src/modules/chat/teamRechte.js:6",
      "ausloeser": {
@@ -40653,7 +40653,7 @@
       "master"
      ],
      "gesteId": "chat.alleEntfernen",
-     "geste": "src/modules/chat/teamRechte.js:76",
+     "geste": "src/modules/chat/teamRechte.js:79",
      "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:909",
      "rechtZeile": "src/modules/chat/alleEntfernen.js:61",
      "ausloeser": {
@@ -40670,7 +40670,7 @@
        "art": "glocke",
        "typ": "keine Glocke an den Autor, dessen Nachricht ausgeblendet wird",
        "an": [],
-       "beleg": "src/modules/chat/teamRechte.js:76",
+       "beleg": "src/modules/chat/teamRechte.js:79",
        "soll": true
       }
      ],
@@ -43879,8 +43879,8 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.antragStellen",
      "geste": "src/modules/antraege/repository.js:415",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:457",
-     "rechtZeile": "src/modules/antraege/repository.js:1821",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:461",
+     "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
      },
@@ -43917,9 +43917,9 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschZurueckziehen",
-     "geste": "src/modules/antraege/repository.js:1083",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:545",
-     "rechtZeile": "src/modules/antraege/repository.js:1821",
+     "geste": "src/modules/antraege/repository.js:1085",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:550",
+     "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
      },
@@ -43928,7 +43928,7 @@
        "art": "verlauf",
        "typ": "antrag_entfallen (tausch_zurueckgezogen)",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1085"
+       "beleg": "src/modules/antraege/repository.js:1087"
       },
       {
        "art": "glocke",
@@ -43940,7 +43940,7 @@
        "art": "glocke",
        "typ": "tausch_zurueckgezogen au collègue",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1091"
+       "beleg": "src/modules/antraege/repository.js:1093"
       }
      ],
      "quelle": "D4"
@@ -43969,8 +43969,8 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschKollegeAntwort",
      "geste": "src/modules/antraege/repository.js:479",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:471",
-     "rechtZeile": "src/modules/antraege/repository.js:1821",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:475",
+     "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
      },
@@ -43985,13 +43985,13 @@
        "art": "glocke",
        "typ": "tausch_kollege au demandeur",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:485"
+       "beleg": "src/modules/antraege/repository.js:487"
       },
       {
        "art": "glocke",
        "typ": "tausch_entscheiden « beide sind einverstanden » an die Entscheidenden des Tauschs",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:494"
+       "beleg": "src/modules/antraege/repository.js:496"
       }
      ],
      "quelle": "D4"
@@ -44023,7 +44023,7 @@
       "master"
      ],
      "gesteId": "antraege.tauschEntscheiden",
-     "geste": "src/modules/antraege/repository.js:594",
+     "geste": "src/modules/antraege/repository.js:596",
      "schirm": "src/legacy/App.jsx:5832",
      "rechtZeile": "src/modules/antraege/logic.js:325",
      "ausloeser": {
@@ -44035,25 +44035,25 @@
        "art": "verlauf",
        "typ": "antrag_<status>",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:595"
+       "beleg": "src/modules/antraege/repository.js:597"
       },
       {
        "art": "glocke",
        "typ": "antrag_entschieden au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:602"
+       "beleg": "src/modules/antraege/repository.js:604"
       },
       {
        "art": "glocke",
        "typ": "antrag_rueckfrage au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:613"
+       "beleg": "src/modules/antraege/repository.js:615"
       },
       {
        "art": "glocke",
        "typ": "tausch_umsetzen « jetzt im Plan eintragen » an die Entscheidenden",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:632"
+       "beleg": "src/modules/antraege/repository.js:634"
       }
      ],
      "quelle": "D4"
@@ -44074,7 +44074,7 @@
       "master"
      ],
      "gesteId": "antraege.tauschUmsetzen",
-     "geste": "src/modules/antraege/repository.js:729",
+     "geste": "src/modules/antraege/repository.js:731",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305",
      "rechtZeile": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:305",
      "ausloeser": {
@@ -44086,13 +44086,13 @@
        "art": "verlauf",
        "typ": "tausch_umgesetzt",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:747"
+       "beleg": "src/modules/antraege/repository.js:749"
       },
       {
        "art": "glocke",
        "typ": "tausch_umgesetzt aux deux Mitarbeiter",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:752"
+       "beleg": "src/modules/antraege/repository.js:754"
       }
      ],
      "quelle": "D4"
@@ -44128,9 +44128,9 @@
       "master"
      ],
      "gesteId": "antraege.genehmigungZuruecknehmen",
-     "geste": "src/modules/antraege/repository.js:991",
+     "geste": "src/modules/antraege/repository.js:993",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:244",
-     "rechtZeile": "src/modules/antraege/repository.js:973",
+     "rechtZeile": "src/modules/antraege/repository.js:975",
      "ausloeser": {
       "art": "klick"
      },
@@ -44139,13 +44139,13 @@
        "art": "glocke",
        "typ": "antrag_entschieden « wird erneut geprüft » au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1006"
+       "beleg": "src/modules/antraege/repository.js:1008"
       },
       {
        "art": "glocke",
        "typ": "cloches Lohn et « im Plan eintragen » retirées",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:998"
+       "beleg": "src/modules/antraege/repository.js:1000"
       }
      ],
      "quelle": "D4"
@@ -44166,9 +44166,9 @@
       "master"
      ],
      "gesteId": "antraege.tauschKollegeAntwortZuruecknehmen",
-     "geste": "src/modules/antraege/repository.js:1415",
+     "geste": "src/modules/antraege/repository.js:1417",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:277",
-     "rechtZeile": "src/modules/antraege/repository.js:1381",
+     "rechtZeile": "src/modules/antraege/repository.js:1383",
      "ausloeser": {
       "art": "klick"
      },
@@ -44177,13 +44177,13 @@
        "art": "glocke",
        "typ": "tausch_kollege au demandeur",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1430"
+       "beleg": "src/modules/antraege/repository.js:1432"
       },
       {
        "art": "glocke",
        "typ": "tausch_anfrage de nouveau au collègue",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1436"
+       "beleg": "src/modules/antraege/repository.js:1438"
       }
      ],
      "quelle": "D4"
@@ -44204,9 +44204,9 @@
       "master"
      ],
      "gesteId": "antraege.tauschDispoZurueckziehen",
-     "geste": "src/modules/antraege/repository.js:1083",
+     "geste": "src/modules/antraege/repository.js:1085",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:256",
-     "rechtZeile": "src/modules/antraege/repository.js:1068",
+     "rechtZeile": "src/modules/antraege/repository.js:1070",
      "ausloeser": {
       "art": "klick"
      },
@@ -44221,7 +44221,7 @@
        "art": "glocke",
        "typ": "tausch_zurueckgezogen au collègue",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1091"
+       "beleg": "src/modules/antraege/repository.js:1093"
       }
      ],
      "quelle": "D4"
@@ -44243,9 +44243,9 @@
       "master"
      ],
      "gesteId": "antraege.antragWiederherstellen",
-     "geste": "src/modules/antraege/repository.js:1348",
+     "geste": "src/modules/antraege/repository.js:1350",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:546",
-     "rechtZeile": "src/modules/antraege/repository.js:1309",
+     "rechtZeile": "src/modules/antraege/repository.js:1311",
      "ausloeser": {
       "art": "klick"
      },
@@ -44254,7 +44254,7 @@
        "art": "glocke",
        "typ": "antrag_wiederhergestellt au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1354"
+       "beleg": "src/modules/antraege/repository.js:1356"
       }
      ],
      "quelle": "D4"
@@ -44297,7 +44297,7 @@
      "gesteId": "antraege.antraegeEntfallen",
      "geste": "src/modules/antraege/repository.js:230",
      "schirm": "src/legacy/App.jsx:9387",
-     "rechtZeile": "src/modules/antraege/repository.js:1822",
+     "rechtZeile": "src/modules/antraege/repository.js:1824",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -44362,9 +44362,9 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "antraege.checkinBuchen",
-     "geste": "src/modules/antraege/repository.js:1601",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:449",
-     "rechtZeile": "src/modules/antraege/repository.js:1821",
+     "geste": "src/modules/antraege/repository.js:1603",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:453",
+     "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
      },
@@ -44373,7 +44373,7 @@
        "art": "verlauf",
        "typ": "checkin_gebucht",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1610"
+       "beleg": "src/modules/antraege/repository.js:1612"
       }
      ],
      "quelle": "D4"
@@ -44389,8 +44389,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "antraege.statusMelden",
-     "geste": "src/modules/antraege/checkinStatus.js:56",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:113",
+     "geste": "src/modules/antraege/checkinStatus.js:73",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:115",
      "rechtZeile": "supabase/migrations/20261108208100_ma_checkin_status.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -44400,7 +44400,7 @@
        "art": "glocke",
        "typ": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
        "an": [],
-       "beleg": "src/modules/antraege/checkinStatus.js:56",
+       "beleg": "src/modules/antraege/checkinStatus.js:73",
        "soll": true
       }
      ],
@@ -44438,9 +44438,9 @@
       "master"
      ],
      "gesteId": "antraege.checkinKorrigieren",
-     "geste": "src/modules/antraege/repository.js:1704",
+     "geste": "src/modules/antraege/repository.js:1706",
      "schirm": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx:587",
-     "rechtZeile": "src/modules/antraege/repository.js:1661",
+     "rechtZeile": "src/modules/antraege/repository.js:1663",
      "ausloeser": {
       "art": "klick"
      },
@@ -44449,13 +44449,13 @@
        "art": "verlauf",
        "typ": "checkin_korrigiert",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1727"
+       "beleg": "src/modules/antraege/repository.js:1729"
       },
       {
        "art": "glocke",
        "typ": "checkin_korrigiert au MA",
        "an": [],
-       "beleg": "src/modules/antraege/repository.js:1734"
+       "beleg": "src/modules/antraege/repository.js:1736"
       }
      ],
      "quelle": "D4"
@@ -44659,7 +44659,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.nachmelden",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:385",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:388",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -44700,7 +44700,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.reklamieren",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:386",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:389",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -51757,35 +51757,6 @@
       "art": "klick"
      },
      "quelle": "D6"
-    }
-   ]
-  },
-  {
-   "id": "chat_teamserver",
-   "name": "Team Server",
-   "profil": "jedes",
-   "ausloeser": "Ein Geste im Schirm KommTeam.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Team Server: Alle Entfernen",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Team Server: Alle Entfernen"
-      }
-     ],
-     "profil": "jedes",
-     "gesteId": "scan.src/modules/chat/teamRechte.js:77",
-     "geste": "src/modules/chat/teamRechte.js:77",
-     "schirm": "src/modules/dispoteam/komm/KommTeam.jsx:909",
-     "bereich": "nachrichten",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1556",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
     }
    ]
   },
