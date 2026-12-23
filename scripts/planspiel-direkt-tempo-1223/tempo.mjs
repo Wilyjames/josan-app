@@ -10,6 +10,8 @@ const arg = (n, d = null) => { const i = process.argv.indexOf("--" + n); return 
 const AN = ["planspiel:plan_konzept_1222", "planspiel:innen_modell_1222", "planspiel:wenn_eins_1222", "planspiel:wenn_eins_optionen_1222", "planspiel:baustelle_weg_1222", ...(arg("an", "") ? arg("an").split(",") : [])];
 const d = await dienstStarten({ karte: { ...kartelesen(arg("karte")), ...Object.fromEntries(AN.map((k) => [k, "an"])), verlauf: "tables" } }); await d.stadt.an("chefin");
 const P = "/src/modules/planspielFassung/direkt/", { kontextNeu } = await d.stadt.L(P + "kontext.js"), { laufen, betroffen, alleTeile } = await d.stadt.L(P + "lauf.js");
+// ce que la coque de l'app a déjà posé quand la ville s'ouvre : qui est là, et ses droits
+(await d.stadt.L("/src/lib/verlauf.js")).setVerlaufAkteur({ name: "Bank", drole: "chefin" }); { const R = await d.stadt.L("/src/lib/rechte.js"); R.setRechteProfil("chefin"); await R.rechteLaden(d.stadt.sb).catch(() => {}); }
 const NUR = arg("teile", "quellen,dokumente,bau-dok,dok,bau,haeuser,einzel,bsplan,bs_alt").split(","), teile = (await alleTeile()).teile.filter((t) => NUR.includes("alle") || NUR.includes(t.name));
 const echt = globalThis.fetch, band = new Map(); let modus = "basis", rufe = []; const LAT = +arg("latenz", 60);
 globalThis.fetch = async (u, i = {}) => {
@@ -23,7 +25,7 @@ globalThis.fetch = async (u, i = {}) => {
 /** Longueur du temps où au moins une requête était en route. */
 const offen = (l) => { let s = 0, e = -1; for (const z of [...l].sort((a, b) => a.von - b.von)) { if (z.bis > e) { s += z.bis - Math.max(e, z.von); e = z.bis; } } return Math.round(s); };
 const T0 = Date.parse(arg("jetzt", "2026-12-23T11:00:00Z")); let K = null;
-const lauf = async (m, wen) => { modus = m; const alt = K; K = kontextNeu({ sb: d.stadt.sb, alt, jetzt: T0 }); rufe = []; const alle = [], t = performance.now();
+const lauf = async (m, wen) => { modus = m; const alt = K; K = await kontextNeu({ sb: d.stadt.sb, alt, jetzt: T0 }); rufe = []; const alle = [], t = performance.now();
   const r = await laufen(K, teile, { tabellen: wen, gleichzeitig: +arg("gleichzeitig", 1), melde: (z) => { alle.push({ ...z, rufe, n: rufe.length, versch: new Set(rufe.map((x) => x.k)).size, wartet: offen(rufe.filter((x) => x.bis)), fremd: rufe.filter((x) => x.fremd).length }); rufe = []; } }); void r; return { ms: Math.round(performance.now() - t), alle }; };
 const KEY = arg("key", "state:fuelreq"), wen = ["app_state#" + KEY]; console.log("betroffen:", [...betroffen(teile, wen)].join(", "));
 const zeigen = (n, l) => { console.log(`\n${n}: ${l.ms} ms`); for (const z of l.alle) if (z.ms || z.zustand !== "behalten") console.log(`  ${z.name.padEnd(10)} ${z.zustand.padEnd(9)} ${String(z.ms).padStart(5)} ms · ${z.n} Rufe, ${z.versch} verschiedene, wartet ${z.wartet} ms${z.fremd ? `, ${z.fremd} neu` : ""} ${z.grund || ""}`); };

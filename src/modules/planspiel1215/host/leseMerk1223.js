@@ -9,10 +9,11 @@ import { W3_LESER } from "./innenW3Lesen1222.js";
 import { PLAN_STAND_LESEN } from "./planStand1222.js";
 import { innenModellAn } from "../../../lib/planspielInnenModell1222.js";
 
-/** `wirtschaftGemerkt` garde son bilan toute la journée : dans un écran, un choix ; en direct, un chiffre qui ne bouge plus. Ici, il est relu à chaque passage. */
-const W3_FRISCH = Object.freeze({ ...W3_LESER, wirtschaft: async (o) => (await (await import("./wirtschaftLesen1222.js")).wirtschaftGemerkt({ ...o, neu: true })).bild });
+/** `wirtschaftGemerkt` garde son bilan toute la journée : dans un écran, un choix ; en direct, un chiffre qui ne bouge plus. Ici, il est relu à chaque passage,
+ *  et `wirtschaft` (facultatif) est la lecture que les autres Teile du passage font déjà : un seul bilan pour tous. */
+const frisch = (wirtschaft) => ({ ...W3_LESER, wirtschaft: async (o) => { const w = wirtschaft ? await wirtschaft(o) : await (await import("./wirtschaftLesen1222.js")).wirtschaftGemerkt({ ...o, neu: true }); return (w && w.bild) || null; } });
 
-export function leseMerkNeu({ w1 = W1_LESEN, w3 = W3_FRISCH, plan = PLAN_STAND_LESEN } = {}) {
+export function leseMerkNeu({ w1 = W1_LESEN, wirtschaft = null, w3 = frisch(wirtschaft), plan = PLAN_STAND_LESEN } = {}) {
   const m = new Map(), nummern = new WeakMap(); let n = 0;
   const nr = (o) => { if (!o || typeof o !== "object") return String(o); if (!nummern.has(o)) nummern.set(o, ++n); return `#${nummern.get(o)}`; };
   const einmal = (name, f) => {

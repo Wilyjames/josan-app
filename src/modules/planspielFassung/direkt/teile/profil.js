@@ -1,6 +1,7 @@
 // PROFILE (et PROFIL15, sa liste) : ce que la page montre de chacun des 17 profils (script d'origine : f/profil.js, fichier profile.json).
 // Écarts voulus : la semaine vient de K.kw et le maillon le plus serré de STUNDE.engpass (c'étaient des constantes) ; les deux chiffres de l'Unterkunft étaient écrits
 // à la main, ils sont lus ; « 1 Fall » au singulier ; un pas d'Ablauf compte pour un cas (le script ajoutait le nombre de pas de l'Ablauf) ; un chiffre dont la source n'est pas lue dit « nicht gelesen », jamais 0.
+import { innenLeser } from '../hilfe/innenLauf.js'
 import { wochenTag } from '../profile/woche.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NG = 'nicht gelesen'
@@ -53,7 +54,7 @@ export const teil = {
     const ukWoche = await K.alle('unterkunft_entscheidungen', 'id,von,bis,wahl,zurueckgenommen', (q) => q.lte('von', SO).gte('bis', K.montag).order('id')).then((l) => l.filter((x) => !x.zurueckgenommen && x.wahl === 'unterkunft').length, () => null)
     const objAus = objektFinder(BAU, WK), GES = new Set(ZU.GESCHUETZT), fenster = (z) => RK.ANSICHT_LABEL[z] || null
     // la maison de Sakra se lit par son adresse de personne (prof.sakra), pas par un domaine
-    const sakra = await K.I.innenLesen('prof.sakra', { profil: K.profil, heute: K.heute, q: K.Q, quellen: K.IQ }).then((r) => (r && r.modell && r.modell.modell1222) || null, () => null)
+    const sakra = await (await innenLeser(K))('prof.sakra').then((r) => (r && r.modell && r.modell.modell1222) || null, () => null)
     const gelesen = D.PROFILE.some((p) => FILES[p].faelle), objekte = (d) => { const m = BAU[d] && BAU[d].m; return m ? L(m.objekte) : null }, zahlVon = (l, f = () => true) => (l ? l.filter(f).length : null)
     // le total d'une règle est porté par son cas « gesamt », chez n'importe quel profil qui le reçoit
     const ANZ = (r) => { for (const p of D.PROFILE) { const f = L(FILES[p].faelle).find((x) => x.regel === r && /gesamt/.test(x.id)); if (f) return f.anzahl } return null }

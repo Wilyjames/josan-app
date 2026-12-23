@@ -34,7 +34,7 @@ export const teil = {
     const [roh, st, geld, tol, zeit, karte] = await Promise.all([weltRoh(K), import('../../../../lib/storage.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../kraftstoff/wegToleranz.js'), import('../../../v2/kern/zeit.js'), import('../../../../lib/schalterKarte.js')])
     const darf = geld.betraegeSicht(K.profil).darf   // les prix du contrat et les coûts : seulement avec le droit aux montants, comme dans l'app
     const [tank, projekte, wirt] = await Promise.all([oder(() => st.sGet('state:fuelreq', null)), darf ? oder(() => st.sGet('state:projekte', null)) : null,
-      darf ? oder(() => K.einmal('wirtschaft', async () => (await import('../../../planspiel1215/host/wirtschaftLesen1222.js')).wirtschaftLesen({ heute: K.heute }))) : null])
+      darf ? oder(() => K.einmal('wirtschaft:true', async () => (await import('../../../planspiel1215/host/wirtschaftLesen1222.js')).wirtschaftLesen({ heute: K.heute }))) : null])
     const jetzt = Math.floor(K.jetzt / 60000), sd = roh.stand.sd || {}, zahl = (x) => (x == null || x === '' || !Number.isFinite(Number(x)) ? null : Number(x))
     const faelle = kernFaelle({ faelle: K.werte.has('FAELLE') ? K.werte.get('FAELLE') : null, welt: roh.welt, wk: roh.wk, heute: K.heute, sonntag: zeit.plusTage(K.montag, 6), jetzt, tagVon: zeit.tagVon })
     const mitSchalter = { ...roh, welt: { ...roh.welt, schalter: kernSchalter(karte.readFromKarte()) } }

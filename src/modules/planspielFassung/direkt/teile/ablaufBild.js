@@ -1,6 +1,7 @@
 // Ce que la page montre des Abläufe (script d'origine : ausfuhr/f/ablauf.js) → ABLAEUFE, KHN.
 //  Les Stufen réglées : par la porte de l'app (zwilling_ablauf_stufen_lesen). Obergrenzen et suites : les fichiers dont leurs tables sont
 //  générées (ces tables ne sont lisibles par aucun compte). Un véhicule n'est cherché que si un dossier en porte la trace.
+import { innenLeser } from '../hilfe/innenLauf.js'
 import { ablaeufeBauen, folgenListe, uuidTeil } from '../ablaufBauen.js'
 export const teil = {
   name: 'ablaufBild', braucht: ['ABL', 'KH', 'Q', 'I', 'IQ'], liefert: ['ABLAEUFE', 'KHN'],
@@ -10,7 +11,7 @@ export const teil = {
     const nichtGelesen = []
     const [stufen, fahrzeuge] = await Promise.all([
       LR.leserAufruf('zwilling_ablauf_stufen_lesen', {}).then((d) => Object.fromEntries(Object.entries(d.stufen).map(([k, v]) => [k, v.stufe]))).catch(() => { nichtGelesen.push('Stufen der Abläufe'); return null }),
-      (K.ABL.punkte || []).some((p) => uuidTeil(p.id)) ? K.einmal('innen:fuhrpark', () => K.I.innenLesen({ domaene: 'fuhrpark', ziel: null }, { profil: K.profil, heute: K.heute, q: K.Q, quellen: K.IQ })).then((r) => r.modell.modell1222.objekte.filter((o) => o.art === 'fahrzeug')).catch(() => { nichtGelesen.push('Fahrzeuge der Vorgänge'); return null }) : null,
+      (K.ABL.punkte || []).some((p) => uuidTeil(p.id)) ? K.einmal('innen:fuhrpark', () => innenLeser(K).then((lesen) => lesen({ domaene: 'fuhrpark', ziel: null }))).then((r) => r.modell.modell1222.objekte.filter((o) => o.art === 'fahrzeug')).catch(() => { nichtGelesen.push('Fahrzeuge der Vorgänge'); return null }) : null,
     ])
     if (!K.ABL.punkte) nichtGelesen.push('Laufende Abläufe')
     const deckel = Object.fromEntries(Object.entries((auto.default || auto).ablaeufe).filter(([, v]) => !v.paie).map(([k, v]) => [k, v.deckel]))
