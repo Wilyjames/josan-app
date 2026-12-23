@@ -84,4 +84,4 @@ Fichiers voisins des lots 1 et 2 : 679. Ceux du lot 3 : 208. En UTC et à Berlin
 
 ## Pas encore fait
 
-Planspiel : 535 fichiers d'épreuves pas encore passés à l'horloge du 04.01. ; pas ouvert à l'écran. Tâches du serveur jouées autour de minuit : non, lues seulement.
+Planspiel : pas ouvert à l'écran ; ses 535 fichiers d'épreuves passent à l'horloge du 04.01. (5 573 verts, 0 rouge). Tâches du serveur autour de minuit : lues, pas jouées. La suite entière n'est pas jouée.
