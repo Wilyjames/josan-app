@@ -33,4 +33,10 @@ describe("LV und Rechnungsausgang", () => {
     expect(rechnungHinweis(lz({ ln: [{ rechnungNr: "RE-1", status: "Bezahlt" }] }))).toBe(null);
     expect(handlungsbedarf(lz({ ln: [{ rechnungNr: "RE-1", status: "Bezahlt" }] })).rechnung.badge).toBe("OK");
   });
+  it("die Zeile bringt Nummer und Tag für die Erfassung mit", () => {
+    const L = rechnungenOhneLv(P(), [{ nr: "RE-1", anr: "A-9104", netto: 870, von: "2026-12-21T00:00:00.000Z", bis: "2026-12-22T00:00:00.000Z", status: "offen" }]);
+    expect(rechnungHinweis({ ohneLv: L }).erfassen).toEqual({ rechnungNr: "RE-1", datum: "2026-12-22" });
+    expect(rechnungHinweis({ ohneLv: rechnungenOhneLv(P(), REG) }).erfassen).toEqual({ rechnungNr: "RE-1", datum: "" });
+    expect(rechnungHinweis(lz()).erfassen).toBeUndefined();
+  });
 });

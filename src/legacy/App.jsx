@@ -418,7 +418,7 @@ import { abschlussRepository } from "../modules/abschluss/repository.js";
 import MitAutoRecap from "../modules/kraftstoff/components/MitAutoRecap.jsx"; import { useLeitstand, useLeitstandBadge } from "../modules/kraftstoff/hooks.js"; import { seedeDemoKraftstoff, FUELREQ_KEY } from "../modules/kraftstoff/repository.js"; import { wocheDynamisch, besondereFahrten, schichtTag, kraftstoffProBaustelle, baustellenkaesten, pauschalKraftstoff, fuelPrognose, belegFehlt, schichtKoordinaten } from "../modules/kraftstoff/logic.js"; import { fuelPrognoseEhrlich, anomalieBasisReicht } from "../modules/kraftstoff/prognoseVerlauf.js"; import KraftstoffWaechter from "../modules/kraftstoff/components/KraftstoffWaechter.jsx";
 // n°110 : le gros Warnung du Mitarbeiters — SES LN manquants (Sakra/BÜP).
 import { useMaLnOffen } from "../modules/ln/hooks.js"; import { lnFreigabeDateien } from "../modules/ln/speicherFreigabe.js"; /* doku-d123 D-1 */ import { maZielTab, maTeamStart, glockeNeuLesen } from "../modules/notifications/maZiel.js"; /* E5 4b : un compte des LN manquants, Heute = Anträge */ import { lnTagGedeckt } from "../modules/ln/dossier.js"; /* R3.4 S5 : LN akzeptiert = LN */ import { kastenDuplikatZiel, DUPLIKAT_ANS_ENDE_HINWEIS } from "../modules/ln/kastenNummern.js"; /* R3.3 a : dupB, Kopie ans Ende statt Umnummerierung */ import { maZielAnker, maAnkerSpringen } from "../modules/notifications/maZiel.js"; /* n°159 */
-import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../modules/ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../modules/ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES) : la Nr. du Rechnungsausgang posée sur la Schicht, lue par FinanzenView
+import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../modules/ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../modules/ln/erloesSchichtRepository.js"; import { useRechnregEineQuelle } from "../modules/ln/useRechnregEineQuelle1213.js";   // QCM A1 (K1-ERLOES) : la Nr. du Rechnungsausgang posée sur la Schicht, lue par FinanzenView
 // 30.09.2026 · E3 (update 11) — `lnKey` arrive d'ICI et n'est plus réécrit en
 // bas du fichier : « lnKey écrit une seule fois » est la phrase du concept, et
 // la maison l'exporte depuis `ln/logic.js` l.29 depuis longtemps. Avec elle,
@@ -4732,7 +4732,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // Le refus et son motif vivent dans `go` — un seul juge. Ici on se
     // contente de ne pas poser de deep-link vers un écran qui ne s'est pas
     // ouvert : un Kasten agrandi sur une vue restée fermée est un fantôme.
-    if(z.view&&!go(z.view))return false;if(z.matSeg)import("../modules/material/matZiel.js").then((m)=>m.matZielMerken(z),()=>{});   /* M12 lot 3 · D9 : la cible Mietmaterial vers le module Material (clé fuhrpark:glocke_lot3_1205 ; AUS : rien) */
+    if(z.view&&!go(z.view))return false;if(z.matSeg)import("../modules/material/matZiel.js").then((m)=>m.matZielMerken(z),()=>{});if(z.view==="projekte"&&z.projektId)import("../modules/projekte/projektZiel1223.js").then((m)=>m.projektZielMerken(z.projektId),()=>{});   /* M12 lot 3 · D9 : la cible Mietmaterial vers le module Material (clé fuhrpark:glocke_lot3_1205 ; AUS : rien) */
     // résout la semaine par weekTag (clé stable) sinon wi
     // 06.09.2026 · S61 — TROISIÈME CLÉ : `chatNachrichtNotifs` ne porte pas de
     // `weekTag` (sa forme est vérifiée au banc : `{view:"msgs",konvId}`), et la
@@ -17005,13 +17005,13 @@ function BstManuell({r,anrArr,F,setFin,toast,propagateNr,stornoNr,reSync,reQuell
       <button className="linkbtn" onClick={add}>{tt("speichern ✓")}</button>
       <button className="linkbtn" style={{color:kvFarbe(C.slate)}} onClick={()=>setOpenM(false)}>{tt("abbrechen")}</button></span>}
   </div>);}
-function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,befund=null,toast,updateWeek,abschluss,drole,goto}){const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
+function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist,befund=null,toast,updateWeek,abschluss,drole,goto}){const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */const kannStatistik=!!goto&&ansichtenVon(drole).includes("rentab");   /* 27.10.2026 · liste des modules n°6 (« Statistik seule ») : Gewinn, Marge et coûts complets se lisent dans la Statistik (useFirmenErgebnisse) ; l’argent par personne vit au Lohn — la table par personne et sa ligne CSV sont parties avec le dernier Gewinn propre à cet écran */
   const sd=data.stammdaten;
   const F=normFin(fin);
   const[tab,setTab]=useState("baustellen");
   const[mode,setMode]=useState("monat");
   const[scen,setScen]=useState("");const[bstSuche,setBstSuche]=useState("");   // audit 10.11 Écrans m9 : la liste des Baustellen se cherche
-  const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,rechnreg,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
+  const lohnZaehlt=useLohnPforte(data);const ezQ=useQuery({queryKey:ERLOES_SCHICHT_QK,queryFn:()=>erloesSchichtRepository.list()});const G=useMemo(()=>buildGeld(data,fin,{fuelwk,rechnreg:regZ,ist,befund,lohnZaehlt,fuelPreis:scen!==""?+scen:null,schichtRechnung:schichtRechnungKarte(ezQ.data)}),[data,fin,fuelwk,regZ,ist,befund,lohnZaehlt,scen,ezQ.data]);const stK=useStatistik();const fuE=useMemo(()=>kraftstoffJeEinsatz(G,stK),[G,stK.abgeleiteteKosten,stK.echterKraftstoff]);   /* K08 (06.11.2026) : « payé, sinon estimation », comme la Statistik */   // QCM A1 (K1-ERLOES) : la carte Kosten & Erlöse lit le même euro que la Statistik
   const months=useMemo(()=>[...new Set(G.valid.map(e=>monthKey(e.date)))].sort(),[G]);
   const weekTags=data.weeks.map(w=>w.tag);
   const[selM,setSelM]=useState(()=>{const c=monthKey(new Date());return months.includes(c)?c:(months[months.length-1]||c);});
@@ -17058,7 +17058,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const auditZuordnung=(ziele,nr,opt)=>{
     if(!ziele||!ziele.length)return;
     const akteur=verlaufAkteur()?.name||"Statistik";
-    const rg=nr?(((rechnreg&&rechnreg.rows)||[]).find(x=>clean(x.nr)===nr)||null):null;
+    const rg=nr?(((regZ&&regZ.rows)||[]).find(x=>clean(x.nr)===nr)||null):null;
     // n°278 : un montant SAISI A LA MAIN n'est dans aucun registre — sans cet
     // argument explicite, le journal note l'attribution et perd les euros.
     const betrag=(opt&&opt.betrag!=null)?opt.betrag:((rg&&rg.eingNetto!=null)?rg.eingNetto:null);
@@ -17195,10 +17195,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       fuel:E.reduce((s,e)=>s+fuE(e),0),h:E.reduce((s,e)=>s+e.net,0)/60};}),[G,data,fuE]);
   const vorjahr=useMemo(()=>{const y=(selM||"").slice(0,4);const mm=(selM||"").slice(5,7);
     if(!y)return null;
-    const rows=((rechnreg&&rechnreg.rows)||[]).filter(r=>{const d=r.datum?new Date(r.datum):null;
+    const rows=((regZ&&regZ.rows)||[]).filter(r=>{const d=r.datum?new Date(r.datum):null;
       return d&&d.getFullYear()===+y-1&&String(d.getMonth()+1).padStart(2,"0")===mm&&!isRegStorno(r.status);});
     if(!rows.length)return null;
-    return{ein:rows.reduce((s,r)=>s+r.eingNetto,0),n:rows.length};},[rechnreg,selM]);
+    return{ein:rows.reduce((s,r)=>s+r.eingNetto,0),n:rows.length};},[regZ,selM]);
   // Radar
   const radar=useMemo(()=>{const out=[];
     const mks=Object.keys(proMonat).sort();const i=mks.indexOf(selM);
@@ -17278,10 +17278,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     </div>
     {(rechnreg&&rechnreg.stand)?null:<div className="hint" style={{marginBottom:12}}>{tt(FIX4()?"Noch kein Rechnungsausgang geladen — Tab „Stammdaten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.":"Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.")}</div>}
     {tab==="baustellen"&&(()=>{
-      const regRows=((rechnreg&&rechnreg.rows)||[]).filter(r=>!isRegStorno(r.status));
+      const regRows=((regZ&&regZ.rows)||[]).filter(r=>!isRegStorno(r.status));
       const regByNr={};regRows.forEach(r=>{regByNr[r.nr]=r;});
       // Toutes les factures du Register (storno inclus) — pour détecter une facture stornée après coup
-      const regAll={};((rechnreg&&rechnreg.rows)||[]).forEach(r=>{regAll[r.nr]=r;});
+      const regAll={};((regZ&&regZ.rows)||[]).forEach(r=>{regAll[r.nr]=r;});
       const stornoNr=(nr)=>{const rr=regAll[clean(nr)];return rr&&isRegStorno(rr.status)?rr:null;};
       // Baustellen-Liste der Periode: je (Woche, Kasten)
       const kmap={};
