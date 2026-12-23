@@ -9,7 +9,7 @@ for (const d of ['echt/app', 'echt/roh', 'echt/bau', 'kern/daten', 'alt-beispiel
 const ZEITEN = process.env.UM ? process.env.UM.split(',').map((x) => new Date(x + ':00+01:00').getTime()) : [Date.now()]
 const bank = await bankNode(), lade = bank.lade
 const { kontextNeu } = await lade('/src/modules/planspielFassung/direkt/kontext.js'), { laufen } = await lade('/src/modules/planspielFassung/direkt/lauf.js')
-const { teil: quellen } = await lade('/src/modules/planspielFassung/direkt/teile/quellen.js'), { teil } = await lade('/src/modules/planspielFassung/direkt/bauer/bew.js')
+const { teil: quellen } = await lade('/src/modules/planspielFassung/direkt/teile/quellen.js'), { teil } = await lade('/src/modules/planspielFassung/direkt/bauer/bew.js'), { teil: kosten } = await lade('/src/modules/planspielFassung/direkt/teile/kosten.js')
 let K = kontextNeu({ sb: bank.sb }); await laufen(K, [quellen])
 
 /* ---------- D1 et KENN, par les scripts d'origine ---------- */
@@ -22,14 +22,17 @@ if (!fs.existsSync(FINAL + 'echt/app/bs-alt.json')) fs.writeFileSync(FINAL + 'ec
 const def = JSON.parse(fs.readFileSync(process.env.MUSTER, 'utf8')).def   // les maisons de l'entwurf (noms de salles et meubles), depuis l'échantillon anonyme
 fs.writeFileSync(FINAL + 'module.json', '{}'); fs.writeFileSync(FINAL + 'alt-beispiel/haeuser.js', `const HAUS=${JSON.stringify(def)},BHF=0,BRK=0,FUND=0,MODIC=0,MODART=0;`)
 const datum = (iso) => iso.split('-').reverse()
-const hier = (t) => t.replaceAll('/WERKSTATT', WERK).replaceAll('2026-12-22', K.heute).replaceAll('22\\.12\\.2026', datum(K.heute).join('\\.')).replaceAll('/home/user/josan-app', process.cwd())
+const hier = (t) => t.replaceAll('/WERKSTATT', WERK).replaceAll('2026-12-22', K.heute).replaceAll('22\\.12\\.2026', datum(K.heute).join('\\.')).replaceAll('/home/user/josan-app', process.cwd()).replaceAll('/APP/', process.cwd() + '/')
 fs.copyFileSync(`${BUS}/bauer/daten.mjs`, FINAL + 'daten.mjs'); fs.writeFileSync(FINAL + 'bauen.mjs', hier(fs.readFileSync(`${BUS}/bauer/bauen.mjs`, 'utf8')))
 console.log(execFileSync('node', [FINAL + 'bauen.mjs'], { encoding: 'utf8' }).split('\n').filter((z) => /ohne Modell|dinge|Platz/.test(z)).join(' ').trim())
 const FEST = new Map([...['Q', 'ST', 'I', 'IQ'].map((n) => [n, K[n]]), ['D1', J('echt/bau/haeuser.json')], ['KENN', J('echt/bau/kennung.json')], ['AS', globalThis.AS]])
 
+const GEBAUT = K.montag   // D1 et KENN sont bâtis une fois, pour la semaine de ce banc
 const GEWOLLT = [
-  [/^(ankunft|abfahrt|schicht\.bedingungen)/, 'neues Feld'], [/^schicht\.(obj|orte)/, 'Schicht einer anderen Woche: nicht das Ding der gleichen Nummer aus dieser Woche', (n) => n.quelle.gerechnetFuer.von !== K.montag],
-  [/^stand$/, 'Lesezeit statt Bauzeit'], [/^uhr\.[0-6]\.1$/, 'Uhr folgt der Schicht statt 05:39'], [/^schicht\.personen\./, 'alle Personen der Schicht, nicht eine je Posten'],
+  [/^(ankunft|abfahrt|fahrtRegel|zeit\.geprueft|schicht\.bedingungen)/, 'neues Feld'], [/^schicht\.(obj|orte)/, 'Schicht einer anderen Woche: nicht das Ding der gleichen Nummer aus dieser Woche', (n) => n.quelle.gerechnetFuer.von !== GEBAUT],
+  [/^(schichtBed\.(nach|mit)\.gruende|wocheBed\.\d+\.(rot|gut|achtung|ohne|roteAndere|diese|gruende))/, 'mit dem geplanten Team gelesen, wie der Rechenkern selbst (r.bedingungen)'],
+  [/^(kandidaten\.\d+\.schein|schichtBed\.mit\.bed\.fahrzeug)$/, 'Führerschein zur Zeit der Schicht (wie fahrerSetzen), nicht am Ende der Woche'],
+  [/^stand$/, 'Lesezeit statt Bauzeit'], [/^uhr\.[0-6]\.1$/, 'Uhr folgt der Schicht statt 05:39'], [/^(schicht\.personen|kollegen)\./, 'alle Personen der Schicht, nicht eine je Posten'],
   [/^optionen\.\d+\.(aktionen|handarbeit)/, 'echte Woche statt der leeren {tag:"x"} : die App kann den Schritt selbst eintragen'], [/^optionen\.\d+\.warum/, 'Rechenkern der App von heute nennt den Grund'],
 ]
 for (const UHR of ZEITEN) {
@@ -37,7 +40,7 @@ K = kontextNeu({ sb: bank.sb, jetzt: UHR }); for (const [n, w] of FEST) K.werte.
 /* ---------- le Bauer ---------- */
 const stub = { name: 'vorher', braucht: [], liefert: ['D1', 'KENN', 'AS'], tabellen: [], rechne: async () => ({ D1: K.D1, KENN: K.KENN, AS: K.AS }) }
 bank.zaehl.tabellen.clear(); bank.zaehl.rufe = 0
-const { bericht } = await laufen(K, [quellen, stub, teil], { nur: new Set(['bew']) }), z = bericht.find((x) => x.name === 'bew')
+const { bericht } = await laufen(K, [quellen, stub, kosten, teil], { nur: new Set(['kosten', 'bew']) }), z = bericht.find((x) => x.name === 'bew')
 if (z.zustand !== 'fertig') { console.log(z); continue }
 const neu = JSON.parse(JSON.stringify(K.Z_bew)); const t1 = performance.now(); await teil.rechne(K); const zweite = Math.round(performance.now() - t1)
 if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(neu, null, 1))
@@ -53,10 +56,11 @@ const regel = (await bank.db.query("select daten from public.unterkunft_kv_eintr
 fs.writeFileSync(FINAL + 'echt/roh/unterkunft_kv_eintraege.json', JSON.stringify(regel ? [{ quelle: 'state:unterkunft_entscheidung_regeln', daten: regel.daten }] : []))
 let t = hier(fs.readFileSync(`${BUS}/bauer/bezug-bauen.mjs`, 'utf8'))
 for (const [a, b] of [["TAG = '2026-12-21', UM = '05:40', EINSATZ = '21.12-27.12.26|2|0'", `TAG = '${tag}', UM = '${neu.quelle.um}', EINSATZ = '${neu.quelle.einsatz}'`], ['ENDE_WIE_HEFT = true', 'ENDE_WIE_HEFT = false']]) { if (!t.includes(a)) throw new Error('Stelle nicht gefunden: ' + a); t = t.replace(a, b) }
-// deux réparations du script d'origine, seulement si REPARIERT=1 : un pas sans personne (véhicule) l'arrête, et sa serrure refuse l'identifiant que le moteur écrit dans « warum »
-if (process.env.REPARIERT) t = t.replace('ma: o.schritte.map(s => ma(s.personId))', 'ma: [...new Set(o.schritte.filter(s => s.personId != null).map(s => ma(s.personId)))]').replace('const GANZ = [', "const GANZ = [...[...namen].map(([k, n]) => [k, '{MA:' + maVon.get(n) + '}']), ")
-fs.writeFileSync(FINAL + 'echt/bezug-bauen.mjs', t)
-let alt = null; try { execFileSync('node', [FINAL + 'echt/bezug-bauen.mjs'], { encoding: 'utf8' }); alt = J('echt/bau/zusatz-bew.json') } catch (e) { console.log('ORIGINAL:', String(e.stderr || e).split('\n').filter((x) => /^\w*Error/.test(x))[0]) }
+for (const [i, alt] of ['05:39', '05:40', '05:41', '05:43', '05:44', '05:48', '05:52'].entries()) t = t.replace(`, '${alt}']`, `, '${neu.uhr[i][1]}']`)   // sa table des heures est écrite en dur ; elle suit la Schicht, sinon ses propres contrôles l'arrêtent
+// trois réparations du script d'origine, seulement si REPARIERT=1 : un pas sans personne (véhicule) l'arrête, et sa serrure refuse l'identifiant que le moteur écrit dans « warum », et `_w` n'existe plus dans le kern.js bâti depuis l'app
+if (process.env.REPARIERT) t = t.replace('ma: o.schritte.map(s => ma(s.personId))', 'ma: [...new Set(o.schritte.filter(s => s.personId != null).map(s => ma(s.personId)))]').replace('const GANZ = [', "const GANZ = [...[...namen].map(([k, n]) => [k, '{MA:' + maVon.get(n) + '}']), ").replace('jeSchicht(r.optionen[0]._w)', 'jeSchicht(KERN.fahrerSetzen(KERN.optionAnwenden(r._a, r._st, r.optionen[0]._o, { fuehrerschein: r._schein }), roh.stand0 || {}))')
+fs.writeFileSync(FINAL + 'echt/bezug-bauen.mjs', "process.on('uncaughtException', (e) => { console.error(String(e && e.stack || e).split('\\n').filter((z) => z.length < 400).slice(-6).join('\\n')); process.exit(1) })\n" + t)   // kern.js tient sur une ligne : sans cela, l'erreur se perd dans son texte
+let alt = null; try { execFileSync('node', [FINAL + 'echt/bezug-bauen.mjs'], { encoding: 'utf8' }); alt = J('echt/bau/zusatz-bew.json') } catch (e) { console.log('ORIGINAL:', String(e.stderr || e).split('\n').filter((x) => x.length < 400 && /^\w*Error|^\s+at .*bezug-bauen/.test(x)).slice(0, 3).join(' | ')) }
 
 /* ---------- champ par champ ---------- */
 const flach = (v, p = '', aus = new Map()) => { if (v && typeof v === 'object' && Object.keys(v).length) for (const k in v) flach(v[k], p ? p + '.' + k : k, aus); else aus.set(p, JSON.stringify(v)); return aus }

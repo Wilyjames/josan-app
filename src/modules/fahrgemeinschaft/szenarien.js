@@ -29,7 +29,7 @@
 //     Baustelle seule : le retour ne se separe que sur un fait que l on SAIT,
 //     des fins de Schicht qui different, et le reste est dit non evalue.
 // ============================================================
-import { fgAnalyse, fgRegelnMitStandard } from "./logic.js";
+import { fgAnalyse, fgRegelnMitStandard } from "./logic.js"; import { fahrMinuten } from "./fahrzeit.js";
 
 const R1 = (x) => Math.round(x * 10) / 10;
 const norm = (s) => String(s || "").trim().toLowerCase();
@@ -86,7 +86,7 @@ export function szenarioFakten(r) {
     kmErsparnis: summe("kmErsparnis"), liter: summe("liter"), betrag: summe("betrag"),
     umwegMaxKm: umwegMax,
     // L estimation de la maison (§6.6) : 50 km/h. Dite estimee a l ecran.
-    umwegMaxMin: umwegMax == null ? null : Math.round(umwegMax / 50 * 60),
+    umwegMaxMin: umwegMax == null ? null : fahrMinuten(umwegMax),
     auslastung: auslastungen.length
       ? Math.round(auslastungen.reduce((s, x) => s + x, 0) / auslastungen.length * 100) : null,
     fahrerWechsel: vs.filter((v) => ((v.score && v.score.punkte) || [])
