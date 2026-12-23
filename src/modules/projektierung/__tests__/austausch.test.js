@@ -185,7 +185,7 @@ describe("⑤ les CSV", () => {
     const t = zeilen(tabelle31Csv(plan));
     expect(t).toHaveLength(1 + plan.tabelle31.length);
     const s = plan.tabelle31.find((x) => x.gleis === "ngl1");
-    const z = t.find((x) => x[0] === "ngl1");
+    const z = t.find((x) => x[0] === "Nachbargleis 1");
     expect(z[6]).toBe(String(s.frist));
     expect(z[7]).toBe(String(s.annaeherungsstrecke));
     expect(z[8]).toBe(s.signal);
@@ -203,8 +203,8 @@ describe("⑤ les CSV", () => {
     const h = [{ code: "km_fehlt", art: "sperrend", gleis: "ngl1", quittiert: null },
       { code: "erfunden", art: "zu_quittieren", quittiert: { von: ANDERE, zeit: T(3), bemerkung: "mit Bauleitung geklärt; ok" } }];
     const t = hinweiseCsv(h).split("\r\n");
-    expect(t[1].split(";").slice(0, 3)).toEqual(["km_fehlt", "sperrend", "ngl1"]);
-    expect(t[2]).toContain('Berta Ausgedacht;2026-03-03T10:00:00.000Z;"mit Bauleitung geklärt; ok"');
+    expect(t[1].split(";").slice(0, 3)).toEqual(["km_fehlt", "sperrend", "Nachbargleis 1"]);
+    expect(t[2]).toContain('Berta Ausgedacht;03.03.2026, 11:00;"mit Bauleitung geklärt; ok"');
     expect(schichtenCsv({ schichten: [{ datum: "2026-03-10", baustelle: "Musterstadt", imZeitraum: true }, { datum: null, baustelle: "", imZeitraum: null }] }))
       .toBe("Datum;Baustelle;Im Geltungszeitraum des Sicherungsplans\r\n10.03.2026;Musterstadt;Ja\r\n;;unbekannt\r\n");
   });
