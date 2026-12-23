@@ -1037,3 +1037,4 @@ date	branche	sha	fenetre	compte	statut	migrations	cles	remarque
 2026-12-23T13:15Z	c2/dokumente-schreiben-1223	6d4755fdb4	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261223645000_ln_signatur_konto_schnell_1223.sql,20261223646000_dokumente_koepfe_nur_geaenderte_1223.sql	-	base 4681f6de04 (2 commits)
 2026-12-23T13:16Z	c2/dokumente-schreiben-1223	1bf2e7dc95	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261223645000_ln_signatur_konto_schnell_1223.sql,20261223646000_dokumente_koepfe_nur_geaenderte_1223.sql	-	base 4681f6de04 (3 commits)
 2026-12-23T13:30Z	c2/waisen-nur-neues-1223	70dfcd928a	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261223647000_waisen_nur_neues_1223.sql	-	base 4681f6de04 (1 commits)
+2026-12-23T13:55Z	c2/waisen-nur-neues-1223	c2d42df4cc	C2-VITESSE-SERVEUR	C2	CONTROLE-OK	20261223647000_waisen_nur_neues_1223.sql	-	base 4681f6de04 (2 commits)
