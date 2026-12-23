@@ -112,6 +112,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
   // Tête B, réunion de la nuit du 23 au 24.12
   "c5161444b8ad43dce12165e1c5c4ba01f3af589d",   // App.jsx : un import en double ôté ; deux fusions nommées
+  "07ac95105029555f5e621ba6b02a8057265edfc8",   // Z5 : une Absage n'est plus une confirmation (planung:absage_im_plan_1223, éteinte)
   "6341421f3a843b4401bfdb244930323ccc40d463",   // Carte de la Baustelle : clé lue par sa propre porte, carte des lecteurs à jour
   "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'envoi classé
   "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
@@ -191,11 +192,13 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "4bcf4f4c8538ac2baf084eb2a76a74d701ae9f93",   // Z2 : Réunion : c4/app-gesamt-1223 @ 493e00334e5 (h99) dans la version d'après
   "047f983f331e37eea8a739adcb364da74fb00741",   // Z2 : Réunion : c4/app-gesamt-next-1223 @ c19350329b8 (la porte Ersatz garde sa cible, les cartes sans code gardent les points 6 et 8)
   "3bbd118fa74284126dfeb97cbb7882e960e7a7c6",   // Z2 : Réunion : a1-lot6 @ 808fe6fa995
-  "07ac95105029555f5e621ba6b02a8057265edfc8",   // Z5 : une Absage n'est plus une confirmation (planung:absage_im_plan_1223, éteinte)
   "d57545500c426b379e62dbe59fbbc5cb407a1438",   // LOTS-RESTES : Réunion : KRANK-MORGEN, suite de Z5
   "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
   "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Réunion : c4/h98-konto-1223, la version de production, nos gestes par-dessus
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Réunion : « Kann nicht » dans le Wochenplan, le Fahrer absent, les Fahrten saisies à la main (Z5, clés éteintes)
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // LOTS-RESTES : tête fraîche de c4/h98-konto-1223 : « Morgen » (josan:zwilling_eins_1223), ma:platz_1223 et « nicht gelesen » sur la même ligne
 ]);
