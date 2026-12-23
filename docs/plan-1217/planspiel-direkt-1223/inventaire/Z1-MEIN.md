@@ -11,3 +11,9 @@
 | Page du Mitarbeiter | `zwillingMa/ZwillingMaAnsicht.jsx`, `beiDir1222.js` | Mitarbeiter | une prochaine action, puis la liste ; ni conséquence, ni « pourquoi toi » | EN PARTIE |
 
 **À ne pas casser :** ouvrir la page lance aujourd'hui les ordres arrivés à échéance (`ZwillingAuftraege.jsx`, à l'ouverture). `laufTakt1221.js` fait le même passage toutes les 5 minutes au plus, seulement si `planspiel:ablaeufe_takt_1221` est allumée. Si le nouvel écran ne monte plus la carte et que cette clé est éteinte, ces ordres ne partent plus.
+
+## Premier défaut à faire disparaître
+Mesuré par C4-ABNAHME-3 sur h96c (direction, 360 × 780), pas rejoué par Z1 : première chose utile à 3637 px sur une page de 7229 px ; « Heute nichts für dich » en haut et « Offen (2) Einsatz entscheiden » plus bas.
+Lu dans le code : ce sont des blocs séparés (l'écran et ses enveloppes, `tagesbericht/index.js:19`), chacun avec sa propre liste.
+**Règle du branchement :** clé allumée, le nouvel écran remplace l'écran ET ses enveloppes dans l'onglet « Mein Zwilling » ; une seule liste dit s'il y a quelque chose ou rien ; les anciens blocs vont au deuxième niveau, sans leur « Heute nichts für dich ».
+**Essai qui juge :** app montée, direction, 360 × 780 : le premier bouton dans les 780 premiers px, et jamais « rien » à côté d'un cas ouvert.
