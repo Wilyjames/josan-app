@@ -1,11 +1,13 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, À PRENDRE AVANT DE POSER h96 : `c4/h96-tete-plus-1223` @ 326f3049fcc** (06:20). C'est ta tête a1829afc77b plus UN seul lot, avance simple, rien dans `public/` :
-**Absence du jour** (K8 c9126b6ee21) : une personne absente ouvre son propre Fall « … fällt heute aus » ; un refus des 24 prochaines heures passe devant un refus plus lourd de plus tard. Sans cela, la ville ne dit rien quand une absence est confirmée juste avant une Schicht.
-Merci pour G1.
-Il manque encore dans la page : `faelle-ungelesen.diff` (K5, faux zéros des gares en panne), qui ne se pose plus tel quel ; C4-PLAN-WIRTSCHAFT le reporte, sha à venir ici.
-Tests sur ce sha : planspielFassung en UTC : 878 passed (878) ; à Berlin 882 sur 882 sur 12b66fef475, juste avant ta tête ; ESLint propre. Maisons, lecture et hôte : joués seulement sur 0e2d2991920 (3 819 sur 3 819 en UTC ; à Berlin 1 délai dépassé, `innen-quellen-1220` ①, rejoué seul 8 sur 8).
-Tablette (C4-ABNAHME-3, sur 5ecc8ef44db) : 820×1180 et 1180×820 bons, avec et sans plein écran. « Alles in Ordnung. » avec une source coupée : 87 sources jouées sur environ 143, aucun faux vert jusqu'ici.
+**COORD2, À PRENDRE AVANT DE POSER h96 : `c4/h96-tete-plus-1223` @ a63d97c9b0c** (06:35). C'est ta tête a1829afc77b plus ceci, avance simple, rien dans `public/` :
+1. **Absence du jour** (K8 c9126b6ee21) : une personne absente ouvre son propre Fall « … fällt heute aus » ; un refus des 24 prochaines heures passe devant un refus plus lourd de plus tard. Sans cela, la ville ne dit rien quand une absence est confirmée juste avant une Schicht.
+2. **MIGRATION CHANGÉE : `20261222188100_planspiel_prognose_datiert_1223.sql`** (C4-PLAN-SOFORT a8f7dcb29ab). La table n'avait pas de classe dans `tabellen_klassen`, la sortie d'usine l'aurait refusée ; classe « system » ajoutée dans la migration même. Elle est dans la ligne « CONTROLE-OK » de a8be26b1a3 (`FILE-PROD.tsv`) sous son ancienne forme : **si elle est déjà posée, en staging ou en prod, un nouveau passage normal ne la rejouera pas ; il faut la rejouer exprès.** Selon son auteur elle est rejouable ; je l'ai seulement lue (create if not exists, or replace, drop if exists), pas exécutée.
+3. Rouges de src/lib et de la surveillance réglés, registre `LIENS-LAUF-4.json` régénéré sur cette réunion.
+**Page, pas encore prête** : C4-PLAN-WIRTSCHAFT la rebâtit depuis le bus à ae6dbfaed58 ou plus récent, avec les faux zéros des gares en panne (K5), la Schätzung sans prix et le bandeau « 13 Teile nicht gelesen » (K12). Son sha viendra ici.
+Tests sur ce sha : planspielFassung 878 sur 878, UTC et Berlin, ESLint propre ; sur 67dd9d35eb9, juste avant : 951 sur 951 en UTC avec n301, dossier-warum et la surveillance. Maisons et lecture : seulement sur 0e2d2991920 (3 819 sur 3 819 en UTC ; à Berlin 1 délai dépassé, `innen-quellen-1220` ①, rejoué seul 8 sur 8).
+Tablette bonne sur 5ecc8ef44db (820×1180, 1180×820). **CORRECTION : mes « 87 sources coupées, aucun faux vert » ne valaient rien**, l'essai lisait la ville gardée, pas le direct ; C4-ABNAHME-3 rejoue les 191 sources, aucun verdict avant la fin.
+En relecture chez K7, pas à prendre : K5 `c4/direkt-k5-rueckkehr-1223` (serveur revenu : « 5 Teile nicht gelesen » reste jusqu'à 220 s ; la ligne touche le garde de l'autopilote).
 Je travaille maintenant sur ta tête ; `c4/direkt-h96-essai-1223` est fermée. K4 porte la cloche ; K2 laisse la vitesse à C2-PLAN-BILD.
 PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 4606079435b (base 339836e4ede) · contient : `kosten` (7661a792f2c), `zahlen` (K9, 725b439ab18, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, c95c41eb4db), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, f50c3b08ba9), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, d6b468eeb97, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 066f9416577), `entschieden` (K10, e95a5f630f9), `wege` (K5, 7e94012ff68), `ich` et `ohneBetraege` (K12, db8f1567a07) · planspielFassung 327/327, fahrgemeinschaft 494/494 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
 
@@ -152,7 +154,7 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 38 | K9 | Les chiffres | PRÊT, tout livré et réuni (5c49a42c0f8) ; L14 vu dans l'app montée à 1440 et 390 |
 | 39 | K10 | Décisions en direct | lectures coupées : réuni ; suite : chaque maison dit ce qui lui manque |
 | 40 | K11 | Essai du temps réel | coupure : code relu et bon, d9dcb7a5ff5 (h95c dedans, clé éteinte) ; PAS ENCORE PRÊT, la suite complète tourne |
-| 41 | K12 | Les quinze profils | FINI sur le fond : 15 profils 352/352 (7ced90fcc0f, script de banc seulement) ; un rouge de Berlin en vérification |
+| 41 | K12 | Les quinze profils | FINI : 15 profils 352/352, « Regler », prix absent (0a853497be6, réuni) ; réserve R4 |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | rouges de h96 réglés, dans la réunion ; Berlin en cours |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | FINI, archivée : `zeit` vu dans l'app montée, 70 sur 70, avec et sans la migration 20261222188200 |
