@@ -14,7 +14,12 @@
 .uebs .liste{margin-top:var(--a1)}
 .zeile.uebf{align-items:flex-start;padding:10px var(--a2)}.zeile.uebf .sym{margin-top:0}.zeile.uebf .st{line-height:20px;white-space:nowrap;color:var(--txt);font-variant-numeric:tabular-nums}
 .zeile.uebf small.uz{color:var(--txt2)}.zeile.uebf small b{color:var(--mode)}
-.uebf .uebwer{display:block}
+.zeile.uebf{position:relative}.zeile.uebf>.st{position:absolute;top:10px;right:var(--a2)}.uebpl{float:right;width:88px;height:20px}.uebpl.leer{width:28px}   /* der Text läuft unter der Zahl in voller Breite */
+.zeile.uebf small.uebto{display:flex;gap:6px;color:var(--mode)}.uebto .ico{width:16px;height:16px;flex:none}.zeile.uebf small.uebwa{color:var(--txt2)}.zeile.uebf small.uebqu{color:var(--txt3)}
+/* Eine Ursache mit mehreren Fällen: eine Zeile, die aufklappt */
+.uebgr{margin-top:var(--a1)}.uebgr>summary{display:flex;gap:var(--a3);list-style:none;cursor:pointer;align-items:flex-start;min-height:44px;padding:10px var(--a2);margin:0 calc(var(--a2)*-1)}.uebgr>summary::-webkit-details-marker{display:none}
+.uebgr>summary strong{flex:1;min-width:0;font-weight:600;font-size:14px;line-height:18px}.uebgr>summary small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.uebgr>summary .st{display:flex;align-items:center;gap:var(--a1);font-size:13px;line-height:20px;white-space:nowrap;color:var(--txt);font-variant-numeric:tabular-nums}.uebgr>summary .st .ico{transition:transform .16s}.uebgr[open]>summary .st .ico{transform:rotate(90deg)}
+.uebgr>.liste{margin:0 0 var(--a2) var(--a2);padding-left:var(--a2);border-left:1px solid var(--haar)}
 .uebfil .ico:first-child{width:16px;height:16px}
 .uebg{display:grid;grid-template-columns:1fr 1fr;margin:var(--a2) calc(var(--a2)*-1) 0}
 .uebk{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-height:104px;padding:var(--a3) var(--a2);border:0;border-radius:0;background:none;text-align:left;box-shadow:0 1px 0 var(--haar)}
@@ -29,3 +34,5 @@
 .uebzur{padding:var(--a3) var(--rand) 0}.uebzur .mini{padding-left:0;min-height:36px}.uebzur+.teil{padding-top:var(--a1)}
 @media(max-width:950px){.uebers>.teil,.uebers>.tun{order:0}}
 @media(max-width:740px){.uebnav .bascule button{min-height:44px}.uebzur .mini,.uebfil{min-height:44px}}
+/* „Wo es hängt“ (liegt.js) */
+.liegF{display:flex;align-items:flex-start;gap:var(--a3)}.liegF strong{flex:1;min-width:0}.liegF small{display:block}.liegF .st{white-space:nowrap}.liegB .uebgr .uebgr>summary{margin:0}

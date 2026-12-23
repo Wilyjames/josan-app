@@ -31,13 +31,37 @@ Fichiers : `seite/ueberblick.js`, `seite/stil-zz6-ueberblick.css`, `seite/abnahm
 | Was | 10 | 10 |
 | Wen, wie viele | 6 | 7 |
 | Seit wann / bis wann | 10 | 10 |
-| Warum | 0 | 0 |
+| Warum | 0 | 10 |
 | Was passiert sonst | 0 | 10 |
 | Was tun, und wer | 4 (seulement qui) | 10 (seulement qui) |
-| Woher | 0 | 0 |
-| **Ensemble** | **30 sur 70** | **47 sur 70** |
-Warum, le geste et la source sont pour la carte ouverte (INFO-STANDARD section 1) : je n'y ai pas touché.
+| Woher | 0 | 10 |
+| **Ensemble** | **30 sur 70** | **67 sur 70** |
+« Warum » est compté quand la ligne donne la cause ou dit qu'elle n'est pas inscrite. Le geste n'apparaît pas dans les données inventées (pas de `lage`, pas de Handgriffe) : seul « qui » y est compté.
 Clics jusqu'au 24e cas : 23 flèches (ou 2 par la liste) avant, 1 après.
+
+## Après le relevé de C2-PLAN-ABNAHME (section 7)
+- L'ordre suit l'app : `lage.dringend`, `lage.zahl.std` décroissant, `lage.bisUm` ; les flèches « 1 von 24 » vont dans le même ordre ; « dran » dit `lage.wer`. Sans `lage`, l'ordre d'avant. `test-28` : 429 sur 429 aux deux largeurs, avec une Lage inventée.
+- La carte d'un cas (geste de l'app d'abord, un seul responsable) : écrit à C2-PREMIUM-GRUND, son fichier `teile/b5-jetzt.js`.
+
+## Deuxième travail : la pause et la vitesse valent aussi dans les maisons (liste G, n° 24)
+`seite/haus-takt.js`, une ligne dans `reihenfolge.txt`. Le toit, les portes et la figure suivent l'horloge de la page : Pause les fige, « 4× » les accélère, une maison ouverte pendant la pause montre tout de suite l'état final.
+Trouvé en route et corrigé : quand un calcul finissait pendant l'entrée, la maison était redessinée et la figure sautait à l'arrivée. `test-35-haustakt` : 12 sur 12 à 1440 et à 390.
+
+## Troisième lot : la suite donnée par COORD2 (15:08)
+1. **Warum, le geste et la source sur chaque ligne** : `lage.warum` (première phrase), `lage.tun`, `lage.quelle` ; sans `lage`, ce que `lage.js` lit dans le cas, sinon « der Grund ist nicht eingetragen ».
+2. **Une cause = une ligne** : `lage.ursache` ; la ligne porte la cause, le nombre et les heures (chaque Schicht comptée une fois), un clic déplie les cas. Sans `ursache`, regroupé par sorte. « Passiert gerade » est déplié d'office.
+3. **« Wo es hängt »**, fichier neuf `seite/liegt.js`, `test-36-liegt` 13 sur 13 aux deux largeurs :
+   - 3.7 : « 19 Tage 14 Std. » depuis le dernier vrai pas, le plus long d'abord ; un contrôle ou un rappel ne compte pas comme un pas.
+   - 4.7 et 13.2 : heures ouvertes Schicht → personne → Bereich → Betrieb, en minutes, sommes justes à chaque étage, même total que « in Gefahr » en haut.
+   - 5.5 : « eingestellt 2 Std., gemessen 5 Std., 7 von 10 rechtzeitig » dès que l'app envoie `kz.fristen`. Jusque-là : seulement le temps mesuré des Warnungen, et « nicht gelesen » pour le reste.
+4. **Chaque profil du bureau voit d'abord sa part, puis « Im ganzen Betrieb »** : tous les autres cas, toutes les cases, la semaine en chiffres. Un cas d'un autre Bereich s'ouvre sans changer de profil. Lohn garde son panneau, l'entreprise vient dessous. Mitarbeiter et Sakra : sans changement. Les montants suivent toujours ce que dit l'app (`GELDSICHT`), je n'ai rien ouvert moi-même.
+`test-28` : 475 sur 475 à 1440 et à 390.
+
+| Champ demandé à l'app | Forme | Pour |
+|---|---|---|
+| `D2.kz.fristen` | `[{ name, eingestellt, gemessen, rechtzeitig, erledigt }]`, heures en nombre, `null` = non lu | 5.5 |
+| `D2.ab.l[i][8]` | instant ISO où l'étape en cours a commencé | 3.7 pour les Abläufe en cours (30 sont listés « ohne Uhrzeit ») |
+| `lage.person` | le nom de la personne dran, si elle est connue et visible | 4.7 ; sans lui : « Person nicht eingetragen » |
 
 ## Pas fait
 - « La même personne est proposée dans quatre à cinq cas », dit une fois en tête : pas fait. « Ein Plan für alle » (liste « in Gefahr ») répond en partie.

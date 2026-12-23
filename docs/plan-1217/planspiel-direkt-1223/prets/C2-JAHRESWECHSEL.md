@@ -41,6 +41,22 @@ Branche `c2/jahreswechsel-1223`, base `reprise/c2-h96h-1223` (de1a6de72ff). Aucu
 
 L'ancien `Vorausblick.jsx` garde la date courte : un banc le fige, et la version « premium », allumée en production, est corrigée.
 
+## Lot 4 : la semaine copiée reste ouverte (505204d8853)
+
+1 148 fichiers voisins, à Berlin et en UTC : 11 858 verts, 4 rouges, tous les quatre déjà rouges sur la base (nommés plus bas).
+
+| Défaut | Preuve | Correction |
+|---|---|---|
+| « Woche kopieren », « Woche anlegen » : l'écran revenait à la semaine d'aujourd'hui (KW 1 copiée, KW 52 affichée). Si la neuve comblait un trou, il ouvrait **la semaine d'après** : on pouvait planifier au mauvais endroit | vu dans l'app, toute l'année, pas seulement en janvier | la semaine neuve reste ouverte ; pareil après un import Excel |
+| Ligne « Deckung » du Wochenplan : « KW 1 » cherchée sans l'année, pouvait ouvrir janvier 2026 | rouge avant | l'année compte |
+| Stunden du Mitarbeiter, année 2026 regardée en janvier 2027 : « diese Woche » sur la vieille KW 1 | rouge avant | par la date |
+| Plan als PDF : « 28.12.2026 – 3.1.2027 » | rouge avant | « 03.01.2027 » |
+| Fichiers LN à libérer : le 31, « six mois avant » tombait un jour trop tard | rouge avant | dernier jour du mois |
+
+Épreuves : `neue-woche-bleibt-offen.test.jsx` (6 rouges sur 7 avant), `kw-mit-jahr.test.js` (6 rouges sur 7 avant).
+
+**Ma faute, réparée ici** : les lots 1 à 3 laissaient deux rouges dans `komplemente-1222` (et ses voisins), parce que mes lignes d'App.jsx n'étaient pas dans la liste fermée `c2-parcours-1222/_komplemente.js`. Elles y sont. `_patchStand.js` retrouve l'empreinte de la base. **Prendre donc la branche avec le lot 4, pas les lots 1 à 3 seuls.**
+
 ### Épreuves jouées
 
 Fichiers voisins des lots 1 et 2 : 679. Ceux du lot 3 : 208. En UTC et à Berlin, tout vert sauf `k713-1215`. Les bancs de source qui citaient les anciennes lignes ont été mis à jour dans les mêmes lots. La suite entière n'est pas jouée.
@@ -55,10 +71,17 @@ Fichiers voisins des lots 1 et 2 : 679. Ceux du lot 3 : 208. En UTC et à Berlin
 
 ## À la réunion
 
-- `src/modules/tagesbericht/__tests__/_patchStand.js` épingle l'empreinte d'App.jsx : la recalculer après chaque fusion qui touche App.jsx.
+- Une fusion qui touche les mêmes lignes d'App.jsx : garder la liste `C2_JAHRESWECHSEL` de `_komplemente.js` au mot près. L'empreinte de `_patchStand.js` n'a plus à bouger pour mes lignes.
 - Trois bancs datés de 2026 ont maintenant leur horloge fixée ; sinon ils deviennent rouges le 01.01.
-- Rouge déjà là sur la base, pas de moi : `k713-1215` (`modell.js`, 54 lignes au lieu de 53).
+- Rouges déjà là sur la base, pas de moi : `k713-1215`, `b6bis-wa-leser-garde` (`scripts/srv2-schnell/messen17.mjs` pas classé), `dossier-audit-3-1219` et `dossier-warum-1219` (`src/styles.js`), `ma-optionen-1219` (commit 049bdae7342).
+
+## Vu ensuite
+
+- Clôture de décembre ouverte le 02.01. : « Aufbau November → Januar 2027 » et les mois sont justes. Janvier : clôture permise dès le 01.02.2027. Rien validé.
+- Plan als PDF ouvert, KW 53, 1, 2, 3 copiées l'une après l'autre.
+- Serveur, lu seulement : un report négatif et les champs neufs du compte passent, aucune limite ne les refuse. Numéros annuels (Akte, documentation) : repartent à 1 par année, sans trou ni double.
+- Horloge à 28.12. 08:00, 31.12. 23:30 et 04.01. 08:00 : environ 9 930 épreuves chaque fois, tout vert, sauf un dépassement de temps d'`app-kopplung`, machine chargée (vert seul).
 
 ## Pas encore fait
 
-PDF ouverts pour de vrai, Planspiel à l'écran, clôture de décembre à l'écran, copie de semaine cliquée, numéros annuels à l'écran, tâches du serveur jouées autour de minuit. Horloge au 28.12., 31.12. 23:30 et 04.01. : en route.
+Planspiel : 535 fichiers d'épreuves pas encore passés à l'horloge du 04.01. ; pas ouvert à l'écran. Tâches du serveur jouées autour de minuit : non, lues seulement.

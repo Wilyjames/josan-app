@@ -174,16 +174,6 @@
 .rundl .an .nrb{background:var(--mode);box-shadow:none;color:#06231d}
 .teil.halt{border-left:0;background:var(--p2);box-shadow:inset 2px 0 var(--mint)}
 
-/* 10 · Menü der App, aufgeklappt: Die Stadt bleibt stehen, wo sie ist */
-#rahmen.menue>header{grid-column:2;grid-row:1}#rahmen.menue>#flaeche{grid-column:2;grid-row:2}
-#rahmen.menue #leiste{width:264px;padding:var(--a3);gap:2px;border-color:var(--haar);background:var(--p1);box-shadow:var(--hebe2);overflow-y:auto;z-index:40;animation:leisteauf var(--ruhig) both}
-@keyframes leisteauf{from{opacity:.4;transform:translateX(-12px)}}
-#rahmen.menue #leiste button{min-height:44px;gap:14px;padding:0 12px;border-radius:var(--r2)}
-#rahmen.menue #leiste span.t{font-size:14px;line-height:20px;font-weight:500}
-#rahmen.menue #leiste .an:before{display:none}
-#rahmen.menue #leiste .zahl{position:static;margin-left:auto;padding:0;background:none;color:var(--gold);font-size:12.5px;font-weight:600}
-#rahmen.menue #leiste .an{background:linear-gradient(var(--gold) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3);box-shadow:none}
-
 /* 11 · Haus von innen: die Zeichnung bleibt die Hauptsache. Oben der Name, unten der Weg durch die Räume als Linie mit Stationen, wie der Weg der Stunde in der Stadt. */
 #innen{background:radial-gradient(ellipse at 50% 44%,#143448 0,#0a1a28 52%,var(--p0) 92%)}
 #innenKopf{padding:18px var(--a5) 0}
@@ -308,7 +298,7 @@
 #fenster .pl.zwei button:nth-child(2):before,#fenster.menue .gitter button:nth-child(2):before{display:block}
 #fenster .lz+.lz{border-top:1px solid var(--haar)}
 #fenster.breit[open]{display:block}.fleib{padding:0}
-.flist{position:sticky;top:56px;z-index:2;max-height:none;overflow:visible;margin:0 calc(var(--a4)*-1);padding:0 var(--a4) var(--a2);background:var(--p1)}.flist select{width:100%}
+.flist{position:sticky;top:56px;z-index:2;display:flex;gap:2px;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 calc(var(--a4)*-1);padding:0 var(--a4) var(--a2);background:var(--p1)}.flist button{flex:none;min-height:44px;padding:0 12px;white-space:nowrap}.flist .an{background:linear-gradient(var(--mode) 0 0) 50% 100%/calc(100% - 24px) 2px no-repeat}
 #fenster .bahnz button{grid-template-columns:24px minmax(0,1fr) 84px}
 #fenster .breit{overflow:visible}#fenster .breit .tab{min-width:0;font-size:12.5px}#fenster .breit .tab th{font-size:11.5px;letter-spacing:-.2px}#fenster .breit .tab :is(td,th){padding-left:1.5px;padding-right:1.5px}#fenster .breit .tab td button{padding:0;font-size:12.5px;white-space:nowrap}
 #fenster .rk4.gr{grid-template-columns:minmax(0,1fr)}
@@ -326,5 +316,5 @@
 .rjetzt{display:block;flex:1 0 100%;text-align:center;text-wrap:balance;font-size:12.5px;line-height:18px;color:var(--txt3)}.rjetzt b{margin-right:8px;color:var(--txt);font-weight:600}
 .raumz{min-height:48px}.inhalt .chips button{min-height:44px}
 }
-@media(prefers-reduced-motion:reduce){#fenster[open],#fenster::backdrop,#ebenen,#toast,#innen,#rahmen.menue #leiste{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#fenster[open],#fenster::backdrop,#ebenen,#toast,#innen{animation:none!important}}
 .ruhig #toast,.ruhig #ebenen,#rahmen.ruhig~#fenster,#rahmen.ruhig~#fenster::backdrop{animation:none!important}

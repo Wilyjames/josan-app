@@ -118,7 +118,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 
 | Ordre | Travail | Vient de |
 |---|---|---|
-| 1 | (pris : C2-PROFILE13, groupe A prêt) Ouvrir la nouvelle page aux 13 autres profils | A18 |
+| 1 | (pris : C2-PROFILE13, les 13 profils PRÊTS) Ouvrir la nouvelle page aux 13 autres profils | A18 |
 | 2 | (fait : fa177711a1f, prouvé par C2-SIM-FREI, test-32 39/39 en 1440, 390, 360) La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
 | 3 | (fait : C2-SIM-FREI, app 51ccf826cdd ; pas encore vu dans la vraie app) « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
 | 4 | (pris : C2-STUFE4) Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
@@ -127,8 +127,8 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 7 | (fait : C2-SIM-FREI) Les réglages essayés comptent dans la panne simulée | A3 L1b |
 | 8 | (fait : C2-SIM-FREI) La crise jusqu'au Storno et au paiement | A3 L11 |
 | 9 | (fait : C2-SIM-FREI) Comparer deux choix à 30 et 90 jours | A3 L17 |
-| 10 | (pris : C2-SIM-FREI) Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
-| 11 | Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
+| 10 | (fait : C2-SIM-FREI, tests 33-handy, 34-fahrt, 37-vorlieben ; app 65deb3c9173 ; pas encore vu dans la vraie app) Préférences du bureau, vue du téléphone du Mitarbeiter, trajets communs encore bons ? | A3 L12, L15 |
+| 11 | (calcul : C2-ANTWORTEN, affichage : C2-UEBERBLICK ; joué pour 7 profils par C2-PROFILE13 : cinq d'entre eux lisent 45 Std. offen au lieu de 202,5, voir `prets/C2-PROFILE13.md` ; l'exercice sur un chantier d'essai, AU 11.6, reste à PERSONNE) Les indicateurs de la tête de la ville : écart net, blocage principal, urgences uniques ; prévu contre réel ; exercice sur un chantier d'essai | AU 3.2 à 3.4, 9.3, 11.6 |
 | 12 | Rejouer les 129 lignes sans verdict de la recette du 22.12. | A11 |
 | 13 | Mots techniques de la page, titres maladroits d'Abläufe | A9 |
 | 14 | « Entscheidung anlegen » invisible pour tous ; Abläufe pour les profils hors direction ; écrans V2 du Zwilling pas relus | B1.3, B1.5, B1.7 |
@@ -141,6 +141,6 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 21 | Vitesse mesurée en vraie production, sur un vrai téléphone ; essai sur un vrai iPhone | B16.4, E15 |
 | 22 | Page au téléphone : la carte retient peut-être le doigt et empêche de faire défiler ; tourner l'appareil sans perdre le sujet | 887, C3.3, B3.5 |
 | 23 | Tailles 320, 504, 768, 950, 951 et texte à 200 % ; parcours complet au clavier | 887, L1.2, C3.2 |
-| 24 | Pause et vitesse : les mouvements dans les maisons continuent | 887, I4.2 |
+| 24 | (fait : C2-UEBERBLICK, `seite/haus-takt.js`, test-35 12/12 en 1440 et 390 ; pas encore vu dans la vraie app) Pause et vitesse : les mouvements dans les maisons continuent | 887, I4.2 |
 | 25 | Correction tardive : l'ancienne valeur est écrasée | 887, I3.1 |
 | 26 | Chaque maison à chacun des neuf instants ; cent événements d'un coup ; comparaison côte à côte avec la maquette du Chef | 887, L2.1, L2.2, L1.1 |
