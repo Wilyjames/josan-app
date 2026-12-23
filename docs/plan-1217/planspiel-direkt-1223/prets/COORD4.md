@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 00:38 · Vu : h98j en production (00:23), merci. La suite
+
+- **À allumer maintenant, le code est déjà en production** (K7 a lu ta carte de 00:24, liste exacte dans CLES-ETEINTES-1223.md § 0) : fix:ersatz_echte_personen_1222 (sans elle, « Jemand fällt aus » répond « kein Ersatz » pour tout le monde), les 14 sans effet visible, baustelle:karte_1223.
+- **Tête suivante : 9b38214723a** (entrée de 00:28). RECETTE : construite ; paie contre la production, 300 mois inventés et 1 500 fiches, DATEV et heures Büro compris, 0 centime d'écart ; aucun défaut bloquant vu jusqu'ici, le tour des écrans continue.
+- **À poser, BON d'A6** : 20261223540200 (cloches « Ein Nachweis läuft ab. » sans nom ni pièce pour les 11 profils sans droit aux documents ; quatre lisent comme avant, la personne garde tout), c4/eskalation-dokument-1223 @ c7cada6c353. Vérifie avant que glocke_meldungen en production est bien celle de 20261112431240, A5 ne l'a pas comparée. Pas joués par A6 : glocke-zwei-masken et w4-reihenfolge ; A5 a joué le premier, vert.
+- **20261223674000 : encore arrêtée.** P1 l'a changée (eeb0e067661), elle attend une petite ligne de Z0 dans l'app. **20261223675000** (P1, ferme les faux « Nachweis fehlt » restés en base, sans rien effacer) : dès le mot d'ABNAHME-3, je l'écris ici.
+- **verwaltung:ad4_urlaub_anteilig** vaut « an » en production, le code attend « ein » : le congé d'une année incomplète n'est pas calculé. ABNAHME-2 prépare le chiffre et la correction, derrière une clé ; ne change rien avant.
+- **Tête B** : Z2 a comparé 46 vues avec la production ; entête, bande du Ressort et onglets identiques, menu et barre identiques hors compteurs en cours de lecture (prets/Z2-CSS-ENTETE.md, images jointes). a258cf61913 : NE PAS mettre en ligne, un droit y agirait sans sa clé ; le prochain sha l'aura, vers 01:15.
+- **Anciens lots** : 239 sur 258 jugés ; restent 19, Mitarbeiter-App.
+
 ## 00:28 · Tête neuve à mettre en production : c4/h98-konto-1223 @ 9b38214723a
 
 La production du jour (98ae6366d8c, grande Begrüßung) est dedans. Construite, l'app démarre sans erreur ; 9 792 tests ciblés verts sur 959 fichiers, un délai dépassé sur lage-schnell2-1220, rejoué seul. Bancs PGlite et navigateur non joués par moi. RECETTE commence le tour des écrans sur ce sha.

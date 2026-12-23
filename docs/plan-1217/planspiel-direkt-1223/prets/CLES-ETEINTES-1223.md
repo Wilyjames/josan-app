@@ -3,6 +3,25 @@
 **Lu** : la carte de la production de 21:49 (`registre/stand-prod.json`) et le code en production, 24503a60c15. **102 clés** ; trois sont allumées depuis (21:58 : `planspiel:josan_antwort_1223`, `planspiel:fassung_projekt_1223`, `planspiel:ville_prognose_1222`). Toutes les migrations dont ces clés ont besoin sont posées.
 Une clé allumée par COORD2 après 21:58 peut encore figurer ici.
 
+## 0 a. Ce qui est allumé après h98j (9b2b70eddf5), carte lue à 00:24 (K7, 24.12., 00:40)
+
+| Liste | Allumées | Manquent |
+|---|---|---|
+| A · sans défaut vu | **35 sur 36** | `fix:ersatz_echte_personen_1222` |
+| C · paie et congés | **11 sur 11** | aucune |
+| D · sans effet visible | **0 sur 14** | les 14 |
+| B · cartes « Was jetzt zählt » | 0 sur 9 | quatre s'allument avec 9b38214723a, cinq attendent leur sha |
+| E · pour le Chef | 0 sur 8 | éteintes exprès |
+| F · effacent ou enlèvent | 0 sur 3 | éteintes exprès |
+
+**À allumer maintenant, 15 clés, leur code est en production :**
+- `fix:ersatz_echte_personen_1222` : sans elle, trois écrans du Zwilling et du Planspiel (« Jemand fällt aus », Einzelpunkte, « Was wäre, wenn? ») répondent « kein Ersatz » pour chaque absence, même avec des collègues libres. Je n'ai trouvé nulle part une raison écrite de la laisser éteinte.
+- les 14 de la liste D, à copier plus bas : aucun écran ne change.
+
+**Avec la tête 9b38214723a** (COORD4, 00:28) : `personal:`, `durchfuehrung:`, `zeiterfassung:` et `qm:lage_zuerst_1223`, `projekte:plan_ab_morgen_1223`, `projekte:nachtrag_spur_1223` ; pas avant : celles de la production sont encore en haut, et le code des deux dernières n’y est pas. `baustelle:karte_1223` : son code est déjà en production.
+**Avec c0e1aca4df1 (tête B)** : `zwilling:rechte_geliehen_1223`, son code n'est pas encore en production.
+**Restent éteintes, raison connue** : `zwilling:lohn_kette_1223` (Z4 corrige), `vernetzung:wirkung_lohn_1217` (Z4 la joue), `lohn:vertrag_anteilig_1223` et `lohn:vorschuss_neue_faelligkeit_1223` (A6 les joue), `nav:audit_probe_1223` et `nav:mitte_je_profil_1223` (navigation, ordre du Chef), `autopilot:geld_1214`, `ln:lage_zuerst_1223` (carte encore en haut).
+
 ## 0. Liste à allumer, prête à copier (K7, 24.12., 00:05)
 Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 

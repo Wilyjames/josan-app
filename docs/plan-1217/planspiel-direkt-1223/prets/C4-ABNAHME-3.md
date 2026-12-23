@@ -816,3 +816,6 @@ Clés de production, données inventées, filtre 672000 posé pour M1/M2.
 - **Une Einsatzleitung ne ferme pas un vrai cas** : file remplie par Geschäftsführung et Verwaltung (161 faits, vrais manques médicaux compris) ; Teamleiter, Einsatzleitung, QM, LN-Beauftragte et Lohn l'ouvrent chacun seul : 0 fermé, 0 nouveau, 0 changé.
 - **Enregistrer sans le droit, masque posé** : Lohn, page Urlaub, « bearbeiten », « Speichern » : seul `urlaubKonto` change ; les vrais noms des types et les 31 documents restent. « Pflichtuntersuchung » n'entre jamais dans la base.
 - QM ouvre Dokumente, Schulungen, Urlaub sans aucun bouton pour écrire ; rien ne s'écrit. Teamleiter et Einsatzleitung n'ont pas d'écran pour créer une Schulung ; « Genehmigen » sur un Antrag n'a rien écrit dans state:verwaltung.
+
+### Nettoyage des faux faits, P1, 20261223675000 @ eeb0e067661 (24.12., 01:55) : PAS BON (sans effet)
+Faits publiés par l'app d'avant (bf239b6ab6f), Teamleiter seul : 15 sur le type médical d'essai, dont 9 faux. Après la migration : 0 fermé. Elle vise `pflicht_vor_einsatz` ; les faux portent `nachweis_laeuft_ab`. Aucun vrai cas fermé (manquant, expiré, non contrôlé, refusé, corbeille). Chez P1.

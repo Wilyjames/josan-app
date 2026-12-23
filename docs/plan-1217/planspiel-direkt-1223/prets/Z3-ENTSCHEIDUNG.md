@@ -1,5 +1,12 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
+**Lohn, ouvert tout seul** · `c4/h98-lohn-entscheidungen-1223` @ 097ebb8130e (contient `c4/zwilling-lohn-1223` @ 481224229d1 et le konto)
+- Sur Entscheidungen, le bloc Lohn s'affiche sans toucher, après les décisions du plan. Il relit quand un magasin de la paie change (`lohnHoeren` dans `lohnSicht.js`).
+- 360, processeur ×4, 9 ouvertures : plan 0,8 à 3,0 s, Lohn 3,4 à 6,6 s. Dépassements de 200 ms : 218 ms une fois ; 459 ms une fois, 6 s après le Lohn ; cause pas trouvée. Une ouverture ×1 à froid : 5,7 s et un bloc de 220 ms.
+- Sombre vu à 360, 768 et 1440 : contraste le plus bas 6,34 (clair 5,26). QM ne voit rien.
+- Tests : 4 171 réussis (zwillingNeu, lohn, anciens), 0 rouge ; après la dernière retouche, 719 réussis (zwillingNeu, design, css).
+- La relecture après écriture : prouvée par test, pas dans l'app (la fausse base refuse cette écriture). Production pas essayée.
+
 **EN COURS · lot 25** · `c4/zwilling-neu-entscheidung-1223` @ 8db5eb6bf8e, réunie avec la base neuve `c4/app-gesamt-1223` (2a344601f4a). Clé `zwilling:nach_planspiel_1223`, éteinte. **À poser avant** : les migrations de Z5.
 
 **Lot 25 (8db5eb6bf8e), le contrôle des secrets chez les autres profils**
