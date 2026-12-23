@@ -12,6 +12,12 @@ import { fragenVorrat } from "./fragenLaden.js";
 /** Une source qui n'arrive jamais ne laisse pas l'écran en attente : au-delà, la réponse dit « nicht gelesen ». */
 const RUNDEN = 3;
 
+/** La question et le début de sa réponse en haut du fil (une réponse longue commençait hors de l'écran). Seulement l'écran de l'Assistent, et seulement la dernière. */
+function zeigen() {
+  if (typeof document === "undefined" || typeof requestAnimationFrame !== "function") return;
+  requestAnimationFrame(() => requestAnimationFrame(() => { const l = document.querySelectorAll(".ja-gross .ja-faden>.ja-wechsel"), e = l[l.length - 1]; if (l.length > 1 && e.scrollIntoView) e.scrollIntoView({ block: "start", behavior: "instant" }); }));
+}
+
 export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
   let vorher = null; const runden = new Map();
   return {
@@ -23,7 +29,7 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
       if (!an() || !e) return null;
       if (!fragenTuer()) return fragenTuerLaden().then(() => startTransition(nochmal), () => null);   // posée avant l'arrivée du morceau : reposée dès qu'il est là
       vorher = e.frageStand || null;
-      if (!e.laedt || !e.laedt.length) { runden.delete(id); return null; }
+      if (!e.laedt || !e.laedt.length) { runden.delete(id); zeigen(); return null; }
       const n = (runden.get(id) || 0) + 1; if (n > RUNDEN) return null; runden.set(id, n);
       const ctx = { drole: kontext && kontext.drole, kontoId: kontext && kontext.kontoId, person: (kontext && kontext.person) || null, kontext, weeks: (welt && ((welt.data && welt.data.weeks) || welt.maWochen)) || null };
       return vorrat.holen(e.laedt, ctx, e.frageGelesen).then(() => startTransition(nochmal));   // la réponse se calcule, puis se peint par morceaux : l'écran reste libre
@@ -31,6 +37,6 @@ export function fragenFaden({ vorrat = fragenVorrat(), an = fragenAn } = {}) {
   };
 }
 export function useFragen() {
-  useEffect(() => { if (fragenAn()) fragenTuerLaden().catch(() => {}); }, []);
+  useEffect(() => { if (fragenAn()) { fragenTuerLaden().catch(() => {}); import("./fragen.css").catch(() => {}); } }, []);
   return useMemo(() => fragenFaden(), []);
 }
