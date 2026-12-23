@@ -2,8 +2,8 @@
 // L'app garde la hauteur de la page quittée : « Neues TÜV-Datum eintragen » ouvrait la liste 3169 px trop bas. Ici : l'écran ouvert commence en haut,
 // puis la ligne qui porte le mot de la carte (Kennzeichen, Baustelle, Person) vient au milieu. Rien de trouvé : la page reste en haut.
 // La personne touche, roule ou tape : on arrête, la page ne bouge plus toute seule. Rien n'est lu ailleurs, rien n'est écrit.
-export const ZEIGEN_FRIST = 10000, RUHE = 1500, AUF_NACH = 1500, KOPF = 96;   // un <details> ne s'ouvre que si rien de visible ne porte le mot, la page déjà là
-const ZEILE = "[data-such-key], tr, li, article, [role='row'], [role='listitem']", STILL = "nav, header, option, script, style, template, [aria-hidden='true'], [data-josan-knopf]", GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
+export const ZEIGEN_FRIST = 10000, RUHE = 1500, AUF_NACH = 1500, ERST_GENAU = 600;   // un <details> ne s'ouvre que si rien de visible ne porte le mot, la page déjà là
+const ZEILE = "[data-such-key], tr, li, article, [role='row'], [role='listitem']", STILL = "nav, header, option, script, style, template, [data-anker='josan-band'], [aria-hidden='true'], [data-josan-knopf]", GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
 const glatt = (x) => String(x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 
 const WAGEN = /(?:^|[^\p{L}])((?:[A-ZÄÖÜ]{1,3}-[A-ZÄÖÜ]{1,2} ?\d{1,4}|Bus \d+)(?!\d))/gu;   /* kein Lookbehind : iOS vor 16.4 */   // un cas de véhicule porte son nom dans son titre
@@ -47,21 +47,21 @@ export function zeileMit(wurzel, mote, auf = false) {
 }
 
 let laufend = null;
-/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param stelle  le nom d'un data-anker à tenir sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
-export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
+/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; à appeler juste après l'ouverture. → la fonction qui arrête */
+export function zeigen(mote, { fenster = globalThis.window, anker = false, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
   if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
-  const doc = fenster.document, start = fenster.location.pathname, t0 = Date.now(); let oben = !!(anker || stelle), seit = 0, el = null, uhr = null;
+  const doc = fenster.document, start = fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, rang = Infinity, uhr = null;   // rang : le mot qui a trouvé la ligne, 0 = le plus précis
   const halt = () => { fenster.clearInterval(uhr); for (const g of GESTEN) fenster.removeEventListener(g, halt, true); if (laufend === halt) laufend = null; };
   const schritt = () => {
     const t = Date.now(); if (t - t0 > frist || (seit && t - seit > ruhe)) { halt(); return; }
-    if (stelle) {
-      const z = doc.querySelector(`[data-anker="${stelle}"]`), r = z && z.getClientRects().length ? z.getBoundingClientRect() : null, h = fenster.innerHeight; if (!r || (r.top >= KOPF * .7 && r.top < h * .4)) return;
-      const y = fenster.scrollY; fenster.scrollBy({ top: r.top - KOPF, behavior: "instant" }); if (!seit || Math.abs(fenster.scrollY - y) > 1) seit = t; return;   // tout en bas de la page : plus rien ne bouge, c'est calme
-    }
     if (fenster.location.pathname === start || doc.querySelector(".zn-karte")) return;   // les cartes sont encore là : l'écran demandé n'est pas monté
     if (!oben) { oben = true; fenster.scrollTo({ top: 0, behavior: "instant" }); }
     // la liste se remplit au-dessus de la ligne : la même ligne se repose tant que la page n'est pas calme
-    const neu = el && el.isConnected ? el : zeileMit(doc.querySelector("main") || doc.body, mote, t - t0 > AUF_NACH); if (!neu) return;
+    // un mot plus large (la personne) peut être là avant le plus précis (la Baustelle) : il attend un instant, et le plus précis le remplace dès qu'il arrive
+    if (!el || !el.isConnected) { el = null; rang = Infinity; }
+    const wurzel = doc.querySelector("main") || doc.body; let neu = el;
+    for (let i = 0; i < mote.length && i < rang && (!i || t - t0 > ERST_GENAU); i++) { const z = zeileMit(wurzel, [mote[i]], !el && t - t0 > AUF_NACH); if (z) { neu = z; rang = i; break; } }
+    if (!neu) return;
     const r = neu.getBoundingClientRect(), h = fenster.innerHeight; if (neu === el && r.top >= 0 && r.top < h * .8) return;
     if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); } el = neu;
     neu.scrollIntoView({ block: r.height > h * .8 ? "start" : "center", behavior: "instant" });
