@@ -68,9 +68,9 @@ async function rote() {
 }
 try {
   await s.ruhig(20000, 2500); await s.geh("/assistent"); await s.ruhig(15000, 1500); let letzte = "";
-  if (!AUS) {   // le départ : une « Entscheidung » est au niveau 1, Josan ne fait qu'ouvrir l'écran ; puis la Geschäftsführung la monte à 3 (Zwilling-Steuerung)
-    const v = await frage("Weise der Verwaltung eine Aufgabe zu: Probe"); pruefe("Startwert Stufe 1 : Josan bereitet nur vor, et le dit", /vorbereitet/.test(v.x) && /Stufe 1/.test(v.x), v.x); await p.locator(A("befehl.nein")).last().click(); await p.waitForTimeout(300);
-    await bank.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: s.konto.id, role: "authenticated" })]); await bank.db.exec("set role authenticated"); for (const z of ["9963932999", "0cbe5a38d1", "bdca9bbecc"]) console.log("     Stufe 3:", JSON.stringify((await bank.db.query("select public.zwilling_autonomie_setzen($1, 3, 'Probe') as r", [z]).catch((e) => ({ rows: [{ r: e.message }] }))).rows[0].r).slice(0, 160)); await bank.db.exec("reset role");
+  if (!AUS) {   // le départ : les deux gestes décidés le 23.12. sont au niveau 3 ; la Fahrgemeinschaft reste au niveau 1, la Geschäftsführung la monte ici à la main
+    const v = await frage(`Weise der Verwaltung eine Aufgabe zu: Probe, bis ${plus(5)}`); pruefe("Aufgabe : Stufe 3 par la migration 20261223305000, la carte attend un oui", /Stufe 3/.test(v.x) && !/vorbereitet/.test(v.x) && /Ja, ausführen/.test(v.x), v.x); await p.locator(A("befehl.nein")).last().click(); await p.waitForTimeout(300);
+    await bank.db.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: s.konto.id, role: "authenticated" })]); await bank.db.exec("set role authenticated"); for (const z of ["bdca9bbecc"]) console.log("     Stufe 3:", JSON.stringify((await bank.db.query("select public.zwilling_autonomie_setzen($1, 3, 'Probe') as r", [z]).catch((e) => ({ rows: [{ r: e.message }] }))).rows[0].r).slice(0, 160)); await bank.db.exec("reset role");
     await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(20000, 2500); await s.geh("/assistent"); await s.ruhig(15000, 1500);
   }
   for (const [i, [id, satz, soll]] of DO.entries()) {

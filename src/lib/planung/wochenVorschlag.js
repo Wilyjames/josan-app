@@ -307,7 +307,7 @@ export function vorschlagGruende(f, t = (x) => x) {
 }
 /** Ce qui reste à confirmer pour une proposition (S6-PLANEN) : [] quand tout est lu et tient. */
 export function zuBestaetigen(f, t = (x) => x) {
-  const g = f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((x) => !(x.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((x) => (x.km != null ? `${t(x.text)} (${Math.round(x.km)} km)` : t(x.text))) : [];
+  const g = f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((x) => !(x.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((x) => (x.km != null ? `${t(x.text)} (${Math.round(x.km)} km)` : t(String(x.text).replace(/^für [^,;]+ zulässig, noch zu bestätigen: /u, "")))) : [];   // la carte dit déjà « Noch zu bestätigen »
   return f && f.nachweis && !g.some((x) => /Nachweis/.test(x)) ? [t(NACHWEIS_FEHLT[f.nachweis]), ...g] : g;   // le juge le dit déjà avec sa fonction : une seule fois
 }
 
