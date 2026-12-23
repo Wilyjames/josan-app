@@ -30,5 +30,8 @@ export function nochOffen(teile, erste, wie = true) {
   const l = teile.filter((t) => !erste.includes(t)).flatMap((t) => { const w = t.liefert.map((x) => SAGT[x]).filter(Boolean).map((x) => x[0]); return w.length ? w : TEIL_WORT[t.name] ? [TEIL_WORT[t.name]] : [] })
   return [...new Set([...(wie !== WIEDER && erste.some((t) => t.name === 'bau') ? ['Finanzen und Projekte'] : []), ...l])].map((was) => ({ was, grund: WIRD }))
 }
+/** Ce qui passe après le reste (lauf.js#danach) : [{ was, grund, gelesen? }]. `werte`, `zeiten` : une valeur de tout à l'heure est encore là, avec son heure. */
+export const GRUND_NEU = 'wird nachgerechnet'
+export const nochSpaet = (teile, namen, K) => [...new Map(teile.filter((t) => namen.includes(t.name)).map((t) => { const am = t.liefert.map((w) => (K.werte.has(w) ? K.zeiten.get(w) : null)).find((x) => x != null) ?? null, was = TEIL_WORT[t.name] || 'weitere Angaben'; return [was, am == null ? { was, grund: WIRD } : { was, grund: GRUND_NEU, gelesen: am }] })).values()]
 /** Les deux temps d'un passage n'ont qu'un compte rendu : « behalten » au second reprend l'état du premier. */
 export function berichtEins(a, b) { const vor = new Map(a.map((e) => [e.name, e])); return b.map((e) => (e.zustand === 'behalten' && vor.has(e.name) ? vor.get(e.name) : e)) }

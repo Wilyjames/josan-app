@@ -81,18 +81,18 @@ const planRendern = () => renderToStaticMarkup(createElement(PlanLeser));
 const band = () => renderToStaticMarkup(createElement(OfflineLeiste));
 const notationAnfragen = () => ANFRAGEN.filter((k) => Array.isArray(k) && k[0] === "notation").length + spion.mock.calls.length;
 
-describe("① material : die Anfrage geht raus, das Band nennt die eingeschränkte Sicht", () => {
+describe("① material : die Anfrage geht raus, kein Band", () => {
   it("useNotation (PlanEdit) fragt — der Server liefert die Dispo-Projektion (ROT 6531963988 B2)", () => {
     als("material");
     planRendern();
     expect(notationAnfragen()).toBeGreaterThan(0);
   });
-  it("eine LEERE Projektion ist kein Lesefehler, sondern eine eingeschränkte Sicht", async () => {
+  it("eine LEERE Projektion ist kein Lesefehler und kein Band", async () => {
     als("material");
     await eigenLesen(serverLeer, "state:notation");
     const html = band();
     expect(html).not.toContain("Quelle fehlt");
-    expect(html).toContain("Eingeschränkte Sicht");
+    expect(html, "23.12.2026 : das Recht des Profils ist keine Meldung — gar kein Band").toBe("");
   });
 });
 
@@ -125,7 +125,7 @@ describe("③ eine Verweigerung wegen Recht ist kein « Quelle fehlt »", () => 
     await eigenLesen(serverLeer, "state:fuhrpark");
     const html = band();
     expect(html).not.toContain("Quelle fehlt");
-    expect(html).toContain("Eingeschränkte Sicht");
+    expect(html, "23.12.2026 : das Recht des Profils ist keine Meldung — gar kein Band").toBe("");
   });
   it("ein 403/42501 wirft und meldet nichts", async () => {
     als("teamleiter");

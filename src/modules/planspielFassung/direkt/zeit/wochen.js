@@ -39,8 +39,9 @@ export function baustellenAus(einsaetze, { zaehlt, durch = null, ln = null }) {
 export function ereignisseAus(verlauf, von, bis, berlinTag, hoechstens = 60) {
   if (!verlauf || !Array.isArray(verlauf.ereignisse) || !verlauf.von) return null
   const beginn = berlinTag(verlauf.von).tag; if (beginn > bis) return null
-  const l = [], tage = [0, 0, 0, 0, 0, 0, 0], haus = {}
-  for (const e of verlauf.ereignisse) { const { tag, uhr } = berlinTag(e.t); if (tag < von || tag > bis) continue; tage[Math.round((Date.parse(tag) - Date.parse(von)) / 864e5)]++; haus[e.nach] = (haus[e.nach] || 0) + 1; l.push({ d: tag, z: uhr, l: e.text, wer: e.wer || null, von: e.von, nach: e.nach }) }
+  // l'heure de Berlin coûte cher : elle n'est demandée que pour les entrées proches de cette semaine (e.t est en UTC, un jour de marge), pas douze fois pour tout le journal
+  const l = [], tage = [0, 0, 0, 0, 0, 0, 0], haus = {}, ab = plusTage(von, -1), zu = plusTage(bis, 2)
+  for (const e of verlauf.ereignisse) { if (e.t < ab || e.t >= zu) continue; const { tag, uhr } = berlinTag(e.t); if (tag < von || tag > bis) continue; tage[Math.round((Date.parse(tag) - Date.parse(von)) / 864e5)]++; haus[e.nach] = (haus[e.nach] || 0) + 1; l.push({ d: tag, z: uhr, l: e.text, wer: e.wer || null, von: e.von, nach: e.nach }) }
   return { n: l.length, ab: beginn > von ? beginn : null, tage, haus, l: l.slice(-hoechstens).reverse() }
 }
 /** Tout : la liste des douze semaines, la plus récente d'abord. `jeWoche(n, montag)` → { kette, einsaetze, durch, ln } ou null (semaine pas dans le plan lu). */

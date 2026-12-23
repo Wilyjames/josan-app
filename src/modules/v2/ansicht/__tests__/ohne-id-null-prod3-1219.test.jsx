@@ -36,7 +36,7 @@ const ANSICHT = path.resolve(__dirname, "..");
 const IMP = 'import { kennungText, kennungTitel } from "../ohneIdNull.js"; /* K-OHNE-ID-NULL (concept:v2_ohne_id_null_1219 ; AUS : à l\'octet) */ ';
 const DATEIEN = { Warum: "warum/Warum.jsx", V2TerrainLeitung: "terrain/V2TerrainLeitung.jsx" };
 const QUELLE = (n) => path.join(ANSICHT, DATEIEN[n]);
-const VORHER_DATEI = (n) => path.join(ANSICHT, DATEIEN[n].replace(/\.jsx$/, ".vorher-ohne-id-1219.jsx"));
+const VORHER_DATEI = (n) => path.join(ANSICHT, DATEIEN[n].replace(/([^/]+)\.jsx$/, ".$1.vorher-ohne-id-1219.jsx"));   // 23.12 : nom avec un point devant — les bancs qui balaient src à ce moment-là (gate-sweep, flex-zeilen) ne lisent pas une copie provisoire
 
 export const ALLE_BLOECKE = Object.freeze({
   Warum: [

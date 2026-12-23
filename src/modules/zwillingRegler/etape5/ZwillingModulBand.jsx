@@ -17,7 +17,7 @@ import { tt } from "../../../i18n.js";
 import { bandStand, warumKette, fadenObjekt } from "./gesten.js"; import { fadenPremiumAn } from "../conceptReste/FadenPremium.jsx";
 import { modulBandAn, wasWaereUeberallAn } from "./schalter.js"; import { simAbsichtSetzen } from "../q6/simAbsicht.js"; import { ablaufSimSetzen } from "../ablaeufeNeu/schalter.js";   // Z1 · Q6 l.87 (13.12) : sans renvoi commun, sans effet
 import WasWaerePanel from "./WasWaerePanel.jsx"; import { wasWaereFuer } from "./wasWaereJeAnsicht.js"; import { grenzenL7An } from "../grenzenL7/schalter.js"; import { ohneStundenwert } from "../grenzenL7/ohneStundenwert.js";   // Z1 Zeile 201 (13.12) : zwilling:was_waere_ueberall_1213 — « Was wäre wenn? » inline ; AUS : rien
-import { zwillingMelden } from "./zwillingStand.js";
+import { zwillingMelden } from "./zwillingStand.js"; import { lohnFall, useLohnStand } from "../../zwillingZustand/lohnStand1223.js"; import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js";
 import { raccord7An } from "../raccord7/schalter.js";
 import { premiumUeberallAn } from "../premium/schalter.js"; import EntlastenFalte from "../../../components/EntlastenFalte.jsx"; import { bandKurz, entlastenAn } from "../../../lib/hotfixEntlasten1215.js"; import BandPremium from "../premium/BandPremium.jsx"; import { bandPremiumResteAn } from "../premium/bandPremiumReste.jsx";   // Z1 D1 (13.12)
 import { useBandHandeln } from "../verhalten/useBandHandeln.js";   // Z1 Fähigkeit 9 (13.12) : zwilling:band_handeln_1213 — src/modules/zwillingRegler/verhalten/bandHandeln.js ; AUS : rien
@@ -124,8 +124,8 @@ function Band({ view = "", drole = "", welt = null, ansichten = [], go = null, a
   const ein = an === undefined ? modulBandAn() : !!an;
   const [alle, setAlle] = useState(false);
   const [liste, setListe] = useState(!!listeOffen);
-  const [ww, setWw] = useState(!!wasWaereOffen);   // Z1 Zeile 201
-  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle]); const { s, reste } = useBandReste(ein, s0);; const prognose = useBandPrognose(ein, view, { schutz: s0 && s0.schutz, ansichten });   // Z1 C16 · Z1 Q2 ligne 83 (prévision du Vorausblick, AUS : null) : AUS → s = s0
+  const [ww, setWw] = useState(!!wasWaereOffen); const lohnS = useLohnStand(), lohnF = useMemo(() => (zwillingNeuAn() ? lohnFall(view, ansichten, lohnS) : null), [view, ansichten, lohnS]);   // Z1 Zeile 201 ; Lohn : ce que le Prüfassistent a trouvé (clé zwilling:nach_planspiel_1223 ; AUS : null)
+  const s0 = useMemo(() => (ein ? bandStand({ profil: drole, view, welt, ansichten, jetzt, faelle, lohn: lohnF }) : null), [ein, drole, view, welt, ansichten, jetzt, faelle, lohnF]); const { s, reste } = useBandReste(ein, s0);; const prognose = useBandPrognose(ein, view, { schutz: s0 && s0.schutz, ansichten });   // Z1 C16 · Z1 Q2 ligne 83 (prévision du Vorausblick, AUS : null) : AUS → s = s0
   // Z1 · 5b : le stand de cet écran, déposé pour l'aperçu d'impact et pour la voix (Josan-Knopf) — AUS : rien déposé.
   const melden = ein || raccord7An();   // Z1 raccordement 7 (13.12) : sous zwilling:raccord_7_1213, le monde est déposé même bande éteinte (band: null)
   useEffect(() => {
@@ -140,7 +140,7 @@ function Band({ view = "", drole = "", welt = null, ansichten = [], go = null, a
   const wwPanel = wwAn && ww ? <WasWaerePanel view={view} drole={drole} s={s} go={go} jetzt={jetzt} quellen={wasWaereQuellen} /> : null; const BandPremium = entlastenAn() ? BandPremiumGefaltet : BandPremiumModul;   // hotfix:entlasten_1215
   if (premiumUeberallAn()) return <BandPremium s={s} view={view} drole={drole} welt={welt} go={go} listeOffen={listeOffen} {...(prognose ? { prognose } : {})} {...(wwAn ? { wasWaere: { offen: ww, umschalten: () => setWw(!ww), panel: wwPanel } } : {})} {...(bandPremiumResteAn() ? { handeln, reste: { ...reste, jetzt } } : {})} {...(fadenPremiumAn() ? { faden: reste } : {})} />;   // Z1 D1 : AUS → la suite, d'hier
   const lohn = s.schutz === "lohn";
-  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
+  const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
   const satz = s.anzahl
     ? `${s.anzahl} ${tt(s.anzahl === 1 ? "Punkt wartet hier" : "Punkte warten hier")}${s.stunden != null ? ` · ${s.stunden} ${tt("Std. im Spiel")}` : ""}${s.ungemessen ? ` · ${s.ungemessen} ${tt("nicht gemessen")}` : ""}`
     : tt(s.ungemessen ? "Noch nicht alles gemessen" : "Hier ist alles im grünen Bereich");
