@@ -14,6 +14,8 @@ const gut = await probe('test-22-wache', process.argv[2], async (T) => {
   const voll = async (ohne = [], alt = 0) => { const t = (await jetzt()) - alt * MIN; return { gelesen: t, um: t, fehlt: ohne, da: Object.fromEntries(QU.filter((q) => !ohne.includes(q)).map((q) => [q, t])) }; };
   const frei = async () => { await T.js(() => AUTO.frei()); return T.js(() => AUTO.st.meld); }, bed = () => T.js(() => [...document.querySelectorAll('#apWeiter .ap-bed')].map((e) => e.dataset.ok).join(''));
   const spaeter = (min) => T.js((m) => { const D = Date.now.bind(Date); Date.now = () => D() + m * 6e4; }, min), takt = () => T.js(() => { document.dispatchEvent(new Event('visibilitychange')); }), auf = async () => { await T.tu('mauto:0'); await T.tu('apT:0'); };
+  /* der eine große Knopf unter der Tafel */
+  const gross = async (soll, was) => { await auf(); const l = await T.js(() => [...document.querySelectorAll('#tafelR .tun button.haupt')].map((e) => [e.dataset.do, e.innerText.trim(), e.disabled])); T.pruefe(was, l.length === 1 && l[0][0] === soll && !l[0][2], l.map((q) => q[1]).join(', ')); };
   await T.js(() => sessionStorage.clear()); await T.tu('mauto:0');
 
   /* ----- die Verbindung fällt aus, bevor die App zum ersten Mal etwas gesagt hat ----- */
@@ -28,11 +30,13 @@ const gut = await probe('test-22-wache', process.argv[2], async (T) => {
   /* ----- er läuft ----- */
   await sag(await voll(), GF); let s = await stand();
   T.pruefe('W1 Alles gelesen: Er läuft, nichts ist offen', s.echt && s.z === 1 && !s.offen.length && !s.vorfaelle.length, s.wort);
+  await gross('apLauf', 'W1a Er läuft: Der große Knopf ist der nächste Durchgang');
 
   /* ----- der Wochenplan fehlt ----- */
   await sag(await voll(['Wochenplan'])); await auf(); s = await stand(); let t = await tafel(); const seit = s.vorfaelle[0] || {};
   T.pruefe('W2 Der Wochenplan fehlt: Er hält sich an, nennt die Quelle und seit wann', s.z === 2 && s.selbst === 'luecke' && s.offen.join() === 'Wochenplan' && seit.offen === true && /Wochenplan/.test(seit.grund) && TAG.test(seit.seit) && seit.quellen[0].name === 'Wochenplan' && /Wochenplan ?Nicht gelesen seit \d\d:\d\d Uhr/.test(t) && (await bed()) === '00', `offen: ${s.offen.join(', ')}`);
   await T.hin('#apWeiter'); await T.bild('wochenplan-fehlt');
+  await gross('apLesen', 'W2a Er steht, eine Quelle fehlt: Der große Knopf heißt „Neu lesen“'); await T.hin('#tafelR .tun', 'end'); await T.bild('knopf-neu-lesen');
 
   /* ----- fünf Minuten später: jede Antwort, die nicht beweist, dass der Wochenplan wieder gelesen ist ----- */
   await spaeter(5); const n = await jetzt(), weg = n - 5 * MIN, NICHT = [
@@ -52,6 +56,7 @@ const gut = await probe('test-22-wache', process.argv[2], async (T) => {
   await sag(await voll()); s = await stand(); await auf(); t = await tafel(); const beleg = s.vorfaelle[0];
   T.pruefe('W7 Vollständige Antwort, der Wochenplan ist als gelesen genannt: Er bleibt stehen, nur die Freigabe fehlt noch', s.z === 2 && s.reif === true && !s.offen.length && s.freigaben.length === 0 && (await bed()) === '10' && /Wieder gelesen: Wochenplan \(\d\d:\d\d Uhr\)/.test(t) && beleg.offen && /^Wochenplan gelesen am \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr$/.test(beleg.beleg[0]), beleg.beleg[0]);
   await T.hin('#apWeiter'); await T.bild('wieder-gelesen');
+  await gross('apFrei', 'W7a Alles ist wieder gelesen: Der große Knopf heißt „Wieder freigeben“');
   await sag(undefined, { name: 'Mitarbeiter', darf: false }); const m1 = await frei(); s = await stand(); T.pruefe('W8 Ohne Recht wird die Freigabe abgelehnt, er bleibt stehen', s.z === 2 && s.freigaben.length === 0 && /Das darfst du mit deinem Profil nicht/.test(m1));
   await sag(undefined, GF); await frei(); s = await stand(); const V = s.vorfaelle[0] || {};
   T.pruefe('W9 Das Ja eines Berechtigten: Er läuft wieder', s.z === 1 && s.freigaben.length === 1 && s.vorfaelle.length === 1);

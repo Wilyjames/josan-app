@@ -5,59 +5,59 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;position:relative}
 /* Links in der Leiste steht das Zeichen schon ; im Vollbild gibt es die Leiste nicht */
 .marke .mlogo{display:none;width:44px;height:30px;object-fit:contain;flex:none}#rahmen.voll .marke .mlogo{display:block}
 .marke .reiter span:not(.an){display:none}
-.marke .reiter span.an{background:none;border-left:1px solid #2b4458;border-radius:0;padding:3px 0 3px 12px;font-size:14px;font-weight:560;color:#e6f0f7}
+.marke .reiter span.an{background:none;border-left:1px solid var(--haar);border-radius:0;padding:3px 0 3px 12px;font-size:14px;font-weight:560;color:var(--txt)}
 .marke{gap:9px}.marke b{display:inline}
-.knopf.prof{color:#d7e7f3}.knopf.prof .ico{color:var(--gold)}
+.knopf.prof{color:var(--txt)}.knopf.prof .ico{color:var(--gold)}
 .knopf .kurz{display:none}
-.rund.legk{border:1px solid #3d5c80;color:#cfe4ff;background:#13263b}
+.rund.legk{border:1px solid var(--haar);color:var(--txt);background:var(--p3)}
 /* 2 · Der Stand: eine Zeile, ein Punkt, ein Wort, eine Uhrzeit. Er steht im Kopf neben den Ansichten. */
 #zst{display:none!important}
-#zband,#zband.direkt{position:static;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:0;padding:0;background:none;border:0;font-size:12.5px;color:#a9bfd0}
-#zband button{min-height:36px;padding:0;border-radius:8px}
+#zband,#zband.direkt{position:static;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;min-height:0;padding:0;background:none;border:0;font-size:12.5px;color:var(--txt2)}
+#zband button{min-height:36px;padding:0;border-radius:var(--r1)}
 #zband .zb1{gap:0}
-#zband .zb1 .zchip{padding:7px 11px;border-radius:8px;font-size:12.5px;gap:7px}
+#zband .zb1 .zchip{padding:7px 11px;border-radius:var(--r1);font-size:12.5px;gap:7px}
 #zband .zb1 .zchip:before{content:none}
 #zband .zb1 b{color:var(--zc)}#zband .zb1 b i{font-style:normal}#zband .kw{display:none}
 #zband .zb1 .zchip>span:before{margin-right:7px;color:var(--zc);opacity:.75}
 #zband .zb1 .k-best .pkt{box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
 #zband .dng,#zband .dnb{padding:0 6px;font-size:12px;white-space:nowrap}
-#zband.d-aus{background:none;color:#a9bfd0}#zband.d-aus .zb1 b{color:var(--gelb)}
+#zband.d-aus{background:none;color:var(--txt2)}#zband.d-aus .zb1 b{color:var(--gelb)}
 /* Neues aus der App liegt unter den Zahlen auf der Stadt, nicht im Kopf */
-#zband .dda,#zband .dwas{position:absolute;z-index:5;left:76px;top:calc(100% + 84px);display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:9px;background:#102537f7;border:1px solid #31516b;box-shadow:0 6px 20px #0409128a;color:#dcecfb;font-size:12.5px;font-weight:580;text-decoration:none;white-space:nowrap}
+#zband .dda,#zband .dwas{position:absolute;z-index:5;left:76px;top:calc(100% + 84px);display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:var(--r1);background:var(--p3);border:1px solid var(--haar);box-shadow:0 6px 20px #0409128a;color:var(--txt);font-size:12.5px;font-weight:580;text-decoration:none;white-space:nowrap}
 #zband .dwas .ico{width:15px;height:15px;color:var(--blau)}
-#zband .dda{padding:4px 4px 4px 12px;border-color:color-mix(in srgb,var(--lila) 55%,#31516b)}
+#zband .dda{padding:4px 4px 4px 12px;border-color:var(--haar)}
 #zband .dda .zbk{min-height:32px;padding:0 12px}
 #rahmen.drin #zband .dda,#rahmen.drin #zband .dwas{display:none}
 /* Im Vollbild steht der Stand ebenso im Kopf */
 #rahmen.voll #zband:not(.aus):not(.da){position:static;padding:0;min-height:0}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1{margin:0;padding:0;background:none;overflow:visible}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1 span{overflow:visible}
-#rahmen.voll #zband .dda,#rahmen.voll #zband .dwas{left:16px;top:calc(100% + 92px);min-height:36px;padding:0 12px;background:#102537f7}
+#rahmen.voll #zband .dda,#rahmen.voll #zband .dwas{left:16px;top:calc(100% + 92px);min-height:36px;padding:0 12px;background:var(--p3)}
 #rahmen.voll #werte{top:calc(var(--kopf) + 12px)}#rahmen.voll #werkzeug{top:calc(var(--kopf) + 12px)}#rahmen.voll #ebenen{top:calc(var(--kopf) + 62px)}
 /* Nur bei der Probe „Verbindung trennen“: eine eigene Reihe unter dem Kopf */
 #rahmen.getrennt:not(.voll){grid-template-rows:auto minmax(0,1fr)}
 #rahmen.getrennt:not(.voll) header{height:auto;grid-template-rows:64px auto}
 #zband.aus,#zband.da{grid-column:1/-1;grid-row:2;flex-wrap:wrap;margin:0 -16px;padding:7px 16px;gap:5px 14px}
-#zband.aus{background:#2a2008}#zband.da{background:#0b2927}
+#zband.aus{background:var(--p2)}#zband.da{background:var(--p2)}
 #zband.aus .zb1,#zband.da .zb1{gap:7px}#zband .zbk{padding:0 12px}
 @media(min-width:951px){#flaeche{grid-template-rows:minmax(0,1fr)}#stadt{grid-row:1}#seite{grid-row:1}}
 @media(max-width:1560px){#zband .dng span,#zband .dnb span{display:none}}
 @media(max-width:1390px) and (min-width:741px){.rechts .knopf.tour .lang{display:none}.rechts .knopf.tour .kurz{display:inline}}
-@media(max-width:950px) and (min-width:741px){nav button{padding:10px 9px}nav button .ico,.marke .reiter{display:none}#zband .dda,#zband .dwas{left:16px}}
-@media(max-width:1130px) and (min-width:951px){.marke b{display:none}nav button{padding:10px 8px;gap:5px}#zband .zb1 .zchip>.lw{display:none}}
+@media(max-width:950px) and (min-width:741px){nav button .ico,.marke .reiter{display:none}#zband .dda,#zband .dwas{left:16px}}
+@media(max-width:1130px) and (min-width:951px){.marke b{display:none}nav button{gap:5px}#zband .zb1 .zchip>.lw{display:none}}
 /* 3 · Schilder: immer scharf. Was nicht zum Fall gehört, ist ruhiger, nie halb durchsichtig. */
-.s.neb{opacity:1;color:#b4c8d7;border-color:#294152;background:#081925;box-shadow:0 2px 6px #020a1280}
-.s .zs{width:6px;height:6px;border-radius:50%;background:var(--rot);flex:none}
-.s.p{border-radius:7px}
+.s.neb{opacity:1;color:var(--txt);border-color:#294152;background:#081925;box-shadow:0 2px 6px #020a1280}
+.s .zs{border-radius:50%;background:var(--rot);flex:none}
+.s.p{border-radius:var(--r1)}
 /* Wort am Weg: klein, ohne Rahmen */
 .wl{font-size:10px;font-weight:640;padding:2px 7px 2px 6px;gap:4px;background:#0a1a29f2;color:var(--t);border-color:color-mix(in srgb,var(--t) 70%,#0a1a29)}.wl i{width:10px;border-top-color:var(--t)}
 /* 4 · Stadt am großen Bildschirm: oben und unten dunkel wie in der Maquette, links und rechts läuft sie weiter und wird nur zum Rand hin ruhiger */
 #rahmen:not(.voll) #szene:before{background:linear-gradient(#050f1bf5 0,#050f1ba6 8%,#050f1b00 21%,#050f1b00 74%,#04101dc4 89%,#04101df5 100%),linear-gradient(90deg,#050f1b73 0,#050f1b00 7%,#050f1b00 93%,#050f1b73 100%)}
 /* 5 · Leiste über der Karte und Ebenen */
 #ebenen .zoomz{display:none}
-#ebenen button.live,#ebenen button.pruef{border:0;background:none;color:#d4e4ef;gap:10px}
+#ebenen button.live,#ebenen button.pruef{border:0;background:none;color:var(--txt);gap:10px}
 #ebenen button.live.an{background:var(--blau);color:#06182b}
-#ebenen button .ico{color:#a9c4d8}#ebenen button.an .ico{color:inherit}
+#ebenen button.an .ico{color:inherit}
 /* Verlauf und Wiedergabe: Der letzte Tag steht am Ende der Leiste, sein Name endet dort und läuft nicht unter den Knopf daneben */
 #rahmen.zwdg .marken button:last-child,#rahmen:has(#modi button:nth-child(2).an) .marken button:last-child{transform:translateX(-100%);padding-right:0}
 #ebenen{max-height:calc(100% - 82px);overflow:auto;scrollbar-width:thin}
@@ -66,20 +66,20 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;position:relative}
 @media(max-width:740px){
 header{height:94px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:48px 46px;align-content:start;padding:0 8px;gap:0 6px}
 #rahmen.getrennt:not(.voll) header{grid-template-rows:48px 46px auto}
-.marke{grid-column:1;grid-row:1}.marke .mlogo{display:none}.marke b{font-size:13.5px;letter-spacing:1.1px}
+.marke{grid-column:1;grid-row:1}.marke .mlogo{display:none}.marke b{font-size:14px;letter-spacing:1.1px}
 #zband:not(.aus):not(.da){grid-column:2;grid-row:1;justify-self:start}
 #zband.aus,#zband.da{grid-row:3;margin:0 -8px;padding:7px 10px}
 .rechts{grid-column:3;grid-row:1;gap:2px}
 .rechts .knopf,.rechts .rund{min-height:44px;min-width:44px;padding:0;border:0;background:none;justify-content:center}
-.rechts .knopf.tour{position:relative;padding:0 12px 0 10px;font-size:13px;gap:6px;z-index:0}.rechts .knopf.tour:before{content:"";position:absolute;z-index:-1;inset:5px 1px;border:1px solid #365566;border-radius:9px;background:#112c37}.rechts .knopf.tour .kurz{display:inline}
-.rechts .rund.legk{color:#cfe4ff}.rechts .legk .ico,.rechts .prof .ico{width:21px;height:21px}
-header>nav{grid-column:1/-1;grid-row:2;height:44px;padding:0;border-radius:10px;gap:2px;align-self:start}
-nav button{min-height:42px;padding:0 2px}
+.rechts .knopf.tour{position:relative;padding:0 12px 0 10px;font-size:12.5px;gap:6px;z-index:0}.rechts .knopf.tour:before{content:"";position:absolute;z-index:-1;inset:5px 1px;border:1px solid var(--haar);border-radius:var(--r1);background:var(--p3)}.rechts .knopf.tour .kurz{display:inline}
+.rechts .rund.legk{color:var(--txt)}.rechts .legk .ico,.rechts .prof .ico{width:21px;height:21px}
+header>nav{grid-column:1/-1;grid-row:2;height:44px;padding:0;border-radius:var(--r1);gap:2px;align-self:start}
+
 /* der Stand in zwei kurzen Zeilen: Wort, darunter die Uhrzeit */
 #zband,#zband.direkt{font-size:11px;gap:2px}
 #zband button{min-height:44px}
 #zband .zb1 .zchip{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;align-items:center;justify-content:start;justify-items:start;text-align:left;padding:0 2px;border:0;background:none;font-size:11.5px;line-height:1.15;max-width:none}
-#zband .zb1 .zchip>span{grid-column:1/-1;font-size:10.5px;color:#a9bfd0}
+#zband .zb1 .zchip>span{grid-column:1/-1;font-size:10.5px;color:var(--txt2)}
 #zband .zb1 .zchip>span:before{content:none}
 #zband .lw{display:none}#zband .kw{display:inline}
 #zband .zb1 .zchip>span.lw{display:block;font-size:10px;letter-spacing:-.1px}#zband .zb1 .zchip>.ico{display:none}
@@ -96,21 +96,21 @@ nav button{min-height:42px;padding:0 2px}
 /* Zahlen und Leiste: drei Zahlen in einer Reihe, vier Knöpfe in zwei Reihen */
 /* Was nicht in die Reihe passt, fällt ganz weg (es rutscht in die zweite, unsichtbare Reihe): nie eine halbe Zahl */
 #werte{top:8px;left:8px;height:50px;padding:0;flex-wrap:wrap;overflow:hidden;max-width:calc(100% - 112px)}.wert,.wert:nth-child(3){display:block;flex:1 1 auto;height:48px;padding:6px 9px 0;white-space:nowrap;border-right:0}.wert+.wert{box-shadow:-1px 0 #314356}
-.wert small{font-size:10.5px;margin-bottom:2px}.wert b{font-size:15px}.wert em{font-size:11px}
-#werkzeug{top:8px;right:8px;padding:0;gap:0}#werkzeug .zoomk{display:none}
+
+#werkzeug{top:8px;right:8px}#werkzeug .zoomk{display:none}
 #werkzeug button,#rahmen:not(.voll) #werkzeug .wt,#rahmen.voll #werkzeug .wt{width:44px;height:44px;padding:0}
-#ebenen{top:102px;right:8px;max-height:calc(100% - 112px)}
-#ebenen .zoomz{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}#ebenen .zoomz button{border:1px solid #2b4458;justify-content:center;gap:6px}
-#ebenen label,#ebenen button{min-height:44px}
+#ebenen{right:8px;max-height:calc(100% - 112px)}
+#ebenen .zoomz{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:4px}#ebenen .zoomz button{border:1px solid var(--haar);justify-content:center;gap:6px}
+
 /* Zeitleiste */
-#zeit{left:7px;right:7px;bottom:8px;padding:7px 9px;gap:8px}#los{width:44px;height:44px}
+#zeit{left:7px;right:7px;bottom:8px;padding:7px 9px;gap:8px}
 /* b3-zeit.js lässt schon nur Marken stehen, die Platz haben: keine weitere ausblenden */
 .marken button:nth-child(2n):not(:last-child){display:inline-flex}
-#meldung{bottom:78px;font-size:12px;padding:6px 11px;line-height:1.3}
-#folgK{top:104px;right:8px;bottom:auto;min-width:52px;max-width:68px;height:44px;padding:0 8px;justify-content:center;font-size:11.5px;line-height:1.15;text-align:center;white-space:normal}#folgK .ico{display:none}
+#meldung{bottom:78px;font-size:12.5px;padding:6px 11px;line-height:1.3}
+#folgK{top:104px;right:8px;bottom:auto;min-width:52px;max-width:68px;height:44px;justify-content:center;line-height:1.15;text-align:center;white-space:normal}#folgK .ico{display:none}
 /* Schilder klein und scharf ; „Dein Platz“ sagt am Telefon der goldene Rand */
 .s{font-size:11px;padding:5px 7px}.s.ich:before{content:none}
-.s.p{padding:5px}.s.p.g{padding:0;border:0;background:none;box-shadow:0 2px 6px #020a12}.s.g .nr{width:17px;height:17px;border-radius:4px;font-size:10px}
+.s.p{padding:5px}.s.p.g{padding:0;border:0;background:none;box-shadow:0 2px 6px #020a12}.s.g .nr{width:17px;height:17px;border-radius:var(--r1);font-size:10px}
 /* Die Fassung steht am Telefon am Ende der Seite, nicht als Streifen über allem */
 #rahmen:not(.voll)~#fassung,body>#fassung{position:static}body #rahmen{padding-bottom:0}
 /* Knöpfe: nur der wichtigste bleibt unten stehen, die anderen folgen in der Tafel */
@@ -118,17 +118,17 @@ nav button{min-height:42px;padding:0 2px}
 .tun>*{width:auto;margin:8px 14px 0}
 .tun>:first-child{position:sticky;bottom:10px;z-index:7;min-height:48px;margin:10px 12px 6px;box-shadow:0 0 0 11px #0b1927,0 -20px 18px 2px #0b1927}
 .tun>:last-child:not(:first-child){margin-bottom:22px}
-.tun>.paar:first-child{background:#0b1927}.tun>.haupt,.tun>.neben{width:calc(100% - 28px)}.tun>.haupt:first-child{width:calc(100% - 24px)}
+.tun>.paar:first-child{background:var(--p2)}.tun>.haupt,.tun>.neben{width:calc(100% - 28px)}.tun>.haupt:first-child{width:calc(100% - 24px)}
 }
 /* ---- Telefon, Vollbild: oben die vier Ansichten, darunter der Stand, die Stadt ganz, die Zeitleiste, unten die Tafel mit dem Fall ---- */
 @media(max-width:740px) and (min-height:521px){
 #rahmen.voll{--kopf:52px;--blatt:43dvh}
 #rahmen.voll header{padding:0 6px;grid-template-rows:var(--kopf)}#rahmen.voll header>nav{height:44px;padding:0;align-self:center}#rahmen.voll nav button{min-height:42px;padding:0 1px}
-#rahmen.voll .vaus{min-width:44px;min-height:44px;border:1px solid #7b642f;background:#2a2413}
+#rahmen.voll .vaus{min-width:44px;min-height:44px}
 #rahmen.voll #zband:not(.aus):not(.da){position:absolute;grid-area:auto;left:8px;right:auto;top:calc(var(--kopf) + 2px);min-height:0;padding:0}
 #rahmen.voll #zband .dda,#rahmen.voll #zband .dwas{left:0;top:calc(100% + 60px);min-height:44px}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1{background:none;padding:0;min-height:24px;overflow:visible}
-#rahmen.voll #zband:not(.aus):not(.da) .zb1 .zchip{display:inline-flex;gap:6px;padding:3px 9px;border-radius:8px;background:#081421e6;border:1px solid #22384a}
+#rahmen.voll #zband:not(.aus):not(.da) .zb1 .zchip{display:inline-flex;gap:6px;padding:3px 9px;border-radius:var(--r1);background:var(--p0);border:1px solid var(--haar)}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1 .zchip>span{display:inline}
 #rahmen.voll #werte{top:calc(var(--kopf) + 32px)}#rahmen.voll #werkzeug{top:calc(var(--kopf) + 8px)}#rahmen.voll #ebenen{top:calc(var(--kopf) + 102px);max-height:calc(100% - var(--kopf) - 112px);z-index:16}
 #rahmen.voll #folgK{top:calc(var(--kopf) + 104px);bottom:auto}

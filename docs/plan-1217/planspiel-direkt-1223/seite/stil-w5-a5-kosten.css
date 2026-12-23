@@ -1,44 +1,44 @@
 /* ---- Kosten, Grenze, Anfahrt und Stunden (kosten.js, anfahrt.js, stunden.js, teile/b9-sim.js) ---- */
 /* das Urteil einer Grenze oder eines Budgets: immer Wort + Betrag, nie nur Farbe */
-.grz{display:block;margin-top:8px;padding:8px 11px;border-radius:10px;border:1px solid color-mix(in srgb,currentColor 42%,transparent);background:color-mix(in srgb,currentColor 8%,transparent);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.grz{display:block;margin-top:8px;padding:8px 11px;border-radius:var(--r1);border:1px solid var(--haar);background:color-mix(in srgb,currentColor 8%,transparent);font-size:12.5px;line-height:1.45;overflow-wrap:anywhere}
 .grz.gr{color:var(--mint)}.grz.ge{color:var(--gelb)}.grz.ro{color:var(--rot)}
-.kleinp .grz{font-size:12.500px;padding:6px 10px}
-.wahl .grz{border:0;background:none;padding:0;margin-top:5px;font-size:12.500px}
+.kleinp .grz{font-size:12.5px;padding:6px 10px}
+.wahl .grz{border:0;background:none;padding:0;margin-top:5px;font-size:12.5px}
 .grzf{display:grid;gap:7px;margin-top:8px}
 .grzf .feld{margin-top:0;justify-content:space-between}.grzf .feld input{margin-left:auto;flex:0 0 132px;width:132px}
-.grzh{margin:12px 0 0;font-size:13px;font-weight:600;color:#c9dbe8}
-.grzw .split{align-items:baseline}.grzw .split b{min-width:0}.grzw .split strong{flex:none;font-size:12.500px;font-weight:640}
+.grzh{margin:12px 0 0;font-size:12.5px;font-weight:600;color:var(--txt)}
+.grzw .split{align-items:baseline}.grzw .split b{min-width:0}.grzw .split strong{flex:none;font-size:12.5px;font-weight:640}
 .grzw .split strong.gr{color:var(--mint)}.grzw .split strong.ge{color:var(--gelb)}.grzw .split strong.ro{color:var(--rot)}
 .grzo{margin-top:10px}
 /* der Streifen: offen · möglich · machbar · gesichert, in drei Ansichten gleich */
 .a5st{margin-top:12px}.a5st .kz4{margin-top:0}
-.a5st .kz{min-width:0;padding:8px 9px}.a5st .kz b{font-size:15px;line-height:1.2;display:block;overflow-wrap:anywhere}.a5st .kz small{display:block;font-size:11.500px;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
+.a5st .kz{min-width:0;padding:8px 9px}.a5st .kz b{font-size:15px;line-height:1.2;display:block;overflow-wrap:anywhere}.a5st .kz small{display:block;font-size:12.5px;line-height:1.3;margin-top:2px;overflow-wrap:anywhere}
 /* Schicht für Schicht: vier Spalten in Stunden:Minuten, die Köpfe stehen einmal oben */
-.stl{margin-top:8px}.stl h4{margin:12px 0 4px;font-size:13px}
-.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stk span{font-size:11.500px;color:#9fb6c7}.stk b{font-size:13.500px;font-weight:600;color:#eef7ff;font-variant-numeric:tabular-nums}
+.stl{margin-top:8px}.stl h4{margin:12px 0 4px;font-size:12.5px}
+.stk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stk span{font-size:12.5px;color:var(--txt2)}.stk b{font-size:14px;font-weight:600;color:var(--txt);font-variant-numeric:tabular-nums}
 .stk b.ge,.stw b.ge{color:var(--gelb)}.stk b.ro{color:var(--rot)}.stk b.gr{color:var(--mint)}
-.stw{padding:8px 0;border-top:1px solid rgba(120,160,190,.16)}.stw>.anfq{margin-top:5px}.stw>p{margin:0 0 3px;font-size:13px;color:#cfe0ec;line-height:1.4}.stw>p .pkt{display:inline-block;margin-right:7px}.stw>p small{color:#9fb6c7;font-size:12px;margin-left:7px;white-space:nowrap}
+.stw{padding:8px 0;border-top:1px solid var(--haar)}.stw>.anfq{margin-top:5px}.stw>p{margin:0 0 3px;font-size:12.5px;color:var(--txt);line-height:1.4}.stw>p .pkt{display:inline-block;margin-right:7px}.stw>p small{color:var(--txt2);font-size:12.5px;margin-left:7px;white-space:nowrap}
 .sts{border-top:2px solid rgba(120,160,190,.34)}.sts>p{font-weight:600}
-.anfq{display:block;color:#9fb6c7;font-size:12px;line-height:1.4;margin-top:3px}
+.anfq{display:block;color:var(--txt2);font-size:12.5px;line-height:1.4;margin-top:3px}
 /* die Tabelle der Ankunft: eine Zeile je Ersatz, drei Zeiten nebeneinander */
-.anft{margin-top:12px}.anft>h4,.strt+h4,.bal3l+h4{margin:0 0 2px;font-size:13.500px;font-weight:600;color:#eef7ff}
-.anfz,.strz{padding:10px 0;border-top:1px solid rgba(120,160,190,.2)}
+.anft{margin-top:12px}.anft>h4,.strt+h4,.bal3l+h4{margin:0 0 2px;font-size:14px;font-weight:600;color:var(--txt)}
+.anfz,.strz{padding:10px 0;border-top:1px solid var(--haar)}
 .anfz:first-of-type{border-top:0}
 .anfz>p,.strz>p{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
-.anfz>p small,.strz>p small{color:#9fb6c7;font-size:12.500px}
-.strz>p .ico{width:15px;height:15px;color:#9fb6c7;align-self:center}
+.anfz>p small,.strz>p small{color:var(--txt2);font-size:12.5px}
+.strz>p .ico{width:15px;height:15px;color:var(--txt2);align-self:center}
 .anfz dl,.strz dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:7px 0 0}
 .anfz dl>div,.strz dl>div{min-width:0;display:flex;flex-direction:column;justify-content:space-between}
-.anfz dt,.strz dt{color:#9fb6c7;font-size:11.500px;line-height:1.3}
-.anfz dd,.strz dd{margin:1px 0 0;font-size:14px;font-weight:600;color:#eef7ff;line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.anfz dt,.strz dt{color:var(--txt2);font-size:12.5px;line-height:1.3}
+.anfz dd,.strz dd{margin:1px 0 0;font-size:14px;font-weight:600;color:var(--txt);line-height:1.3;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .anfz dl>.gr dd,.strz dd.gr{color:var(--mint)}.anfz dl>.ge dd,.strz dd.ge{color:var(--gelb)}.anfz dl>.ro dd,.strz dd.ro{color:var(--rot)}
-.strz>small{display:block;color:#9fb6c7;font-size:12px;line-height:1.45;margin-top:4px}
-.feld.anff{margin-top:6px;font-size:12.500px}
-.anfb{padding:6px 0;border-top:1px solid rgba(120,160,190,.14);font-size:13px}.anfb strong{font-weight:560;text-align:right}.anfb strong.ge{color:var(--gelb)}
-.simd h4{margin:12px 0 2px;font-size:13px;font-weight:600}
+.strz>small{display:block;color:var(--txt2);font-size:12.5px;line-height:1.45;margin-top:4px}
+.feld.anff{margin-top:6px;font-size:12.5px}
+.anfb{padding:6px 0;border-top:1px solid var(--haar);font-size:12.5px}.anfb strong{font-weight:560;text-align:right}.anfb strong.ge{color:var(--gelb)}
+.simd h4{margin:12px 0 2px;font-size:12.5px;font-weight:600}
 /* drei Rechenarten als Balken: Name oben, Balken darunter, Zahl rechts */
 .bal3l{margin-top:4px}
 .balken.bal3{grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:8px 0 4px;align-items:baseline}
-.balken.bal3>i,.balken.bal3>small{grid-column:1/-1}.balken.bal3>b{font-weight:640;color:#eef7ff;font-variant-numeric:tabular-nums;white-space:nowrap}.balken.bal3>small{color:#9fb6c7;font-size:12px}
-.bal3l+h4{margin-top:14px}.strz small b{color:#eef7ff;font-weight:600}
+.balken.bal3>i,.balken.bal3>small{grid-column:1/-1}.balken.bal3>b{font-weight:640;color:var(--txt);font-variant-numeric:tabular-nums;white-space:nowrap}.balken.bal3>small{color:var(--txt2);font-size:12.5px}
+.bal3l+h4{margin-top:14px}.strz small b{color:var(--txt);font-weight:600}
 p+.simd{margin-top:12px}
