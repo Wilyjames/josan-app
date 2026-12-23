@@ -65,6 +65,41 @@ export const P7_KOMPLEMENTE = Object.freeze({
 const P7_ERST = ['if(vab.fehler)toast(vab.fehler,"warn");return;}', 'if(vab.fehler)frage({titel:tt("Vertrag nicht geändert"),text:vab.fehler,okLabel:tt("OK")});return;}'];   // la PREMIÈRE écriture (lot 7), corrigée au lot 17
 export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, quelle.replace(P7_ERST[0], () => P7_ERST[1]));
 
+/** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
+ *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
+export const MA3_APP = Object.freeze([
+  Object.freeze([" import MaSonstigeKurz from \"../modules/antraege/components/MaSonstigeKurz.jsx\";", ""]),
+  Object.freeze([":null}<MaSonstigeKurz me={me} mitarbeiter={data.stammdaten.mitarbeiter} onOeffnen={setBereich} leer={meine.length?null:<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}/>", ":<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}"]),
+  Object.freeze(["useEffect(()=>{setFehler(\"\");},[von,bis,detail,betrag]);", ""]),
+  Object.freeze(["if(zielTab===\"antr\"&&z&&(z.bereich||(z.modal&&!nurLesen)))setAntrOeffne({...z,t:Date.now()});", ""]),
+]);
+
+/** MA-3 (même lot) : ProfilMaquette.jsx, mot pour mot. */
+export const MA3_PROFIL = Object.freeze([
+  Object.freeze([", DOK_UNLESBAR", ""]),
+  Object.freeze([" import { NICHTS_GEAENDERT_TEXT, pushGrundText, meldungTag } from \"./profilTexte1223.js\";   // MA-3 (23.12)", ""]),
+  Object.freeze(["{ fehlerZeigen: true }", ""]),
+  Object.freeze(["const nichtsGeaendert = () => (nurLesen ? sperrHinweis() : toast(tt(NICHTS_GEAENDERT_TEXT)));   // MA-3 : « Speichern » répond toujours, même sans changement\n  ", ""]),
+  Object.freeze(["=== (me.start", "!== (me.start"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ start", " speichern({ start"]),
+  Object.freeze(["=== (me.tel |", "!== (me.tel |"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ tel", " speichern({ tel"]),
+  Object.freeze(["=== (me.geburtstag", "!== (me.geburtstag"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ geburtstag", " speichern({ geburtstag"]),
+  Object.freeze(["=== (me.notfallName", "!== (me.notfallName"]),
+  Object.freeze(["&& t === (me.", "|| t !== (me."]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ notfallName", " speichern({ notfallName"]),
+  Object.freeze(["pushGrundText(push)), \"warn\");   // MA-3 : la cause, et ce qu'on peut faire", "\"Aktivierung fehlgeschlagen\"), \"warn\");"]),
+  Object.freeze(["pushGrundText(r.grund)", "\"Aktivierung fehlgeschlagen\""]),
+  Object.freeze(["!viewAs && meineDok === DOK_UNLESBAR ? <div className=\"mx-none\" data-wert=\"unlesbar\">{tt(\"Deine Dokumente von der Verwaltung konnten gerade nicht gelesen werden — es können also welche da sein.\")}</div> : ", ""]),
+  Object.freeze(["{tt(\"Dir ist gerade kein Fahrzeug zugeordnet.\")}", "— kein Fahrzeug —"]),
+  Object.freeze(["meldungTag(x.", "dateLabel(x."]),
+  Object.freeze(["{tt(\"Zeitraum\")}", "📆"]),
+  Object.freeze(["{tt(\"Adresse\")}", "📍"]),
+  Object.freeze(["{tt(\"Kontakt\")}", "☎"]),
+  Object.freeze(["{tt(\"Baustelle\")}", "🏗"]),
+  Object.freeze(["Diese Seite erklären", "Ersteinrichtung ansehen (erste Anmeldung)"]),
+]);
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
@@ -192,7 +227,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

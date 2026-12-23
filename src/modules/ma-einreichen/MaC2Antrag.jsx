@@ -42,7 +42,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   // un refus global (envoi du fichier, serveur) garde #wferr seul. L'état s'efface dès qu'on retape le champ.
   const [feld, setFeld] = useState([]);
   const refuse = (msg, ...ids) => { setFeld(ids); return setFehler(msg); };
-  const onFeld = (id) => setFeld((f) => (f.includes(id) ? f.filter((x) => x !== id) : f));
+  const onFeld = () => { if (feld.length) { setFeld([]); setFehler(""); } };   // MA-3 (23.12) : corrigé → le rouge part (un refus global, sans champ, reste)
   useEffect(() => { if (fehler && typeof document !== "undefined") fehlerInSicht(document.getElementById("wferr")); }, [fehler]);
   const unfallAn = typ === "krank" && schalterAn(ARBEITSUNFALL_SCHALTER);
   const [unfaelle, setUnfaelle] = useState(null); const [unfall, setUnfall] = useState({ an: false, id: "" });

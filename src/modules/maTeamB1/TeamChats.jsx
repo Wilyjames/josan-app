@@ -143,7 +143,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {/* FIX-TEAM 09.11 (ordre de Proprietaire, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
             {fuss && (
               <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" data-anker="ma-team-b1.held-fuss" onClick={() => onTab("todo")}>
-                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}</span>
+                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}{fuss.text === "Keine offenen Punkte" ? " im Team" : "" /* MA-1 : ce pied ne compte que Team ; Plan a sa pastille */}</span>
                 {fuss.ueberfaellig > 0 && <em className="mx-team-ueber">{`${fuss.ueberfaellig} überfällig`}</em>}
                 <span aria-hidden="true">{"›"}</span>
               </button>

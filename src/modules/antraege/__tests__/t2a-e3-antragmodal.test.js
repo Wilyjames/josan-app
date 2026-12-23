@@ -21,7 +21,10 @@ import { einreichenAbteilungLabel } from "../../chat/einreichenZiel.js";
 const RACINE = join(import.meta.dirname, "..", "..", "..", "..");
 const APP = readFileSync(join(RACINE, "src/legacy/App.jsx"), "utf8").split("\n");
 const ligne = (n) => APP[n - 1];
-const hash = (a, b) => createHash("sha256").update(APP.slice(a - 1, b).join("\n")).digest("hex").slice(0, 16);
+// MA-3 (23.12.2026) : UN effet ajouté sur la ligne 21935 — le message rouge « Bis-Datum liegt vor Von-Datum. » restait affiché après
+// la correction de la date. Il ne touche ni les contrôles ni l'envoi. On retire exactement cet effet avant l'empreinte : elle reste celle du 41.
+const MA3_FEHLER_WEG = 'useEffect(()=>{setFehler("");},[von,bis,detail,betrag]);';
+const hash = (a, b) => { const z = APP.slice(a - 1, b).join("\n"); expect(z.split(MA3_FEHLER_WEG).length - 1).toBe(b >= 21935 && a <= 21935 ? 1 : 0); return createHash("sha256").update(z.replace(MA3_FEHLER_WEG, "")).digest("hex").slice(0, 16); };
 // fix-app4 1208 (6528f3dd26, app:fix_tranche4_1208 n°43) : l'envoi est enveloppé d'un try/catch qui, AUS (`!FIX4()`), relance
 // l'erreur telle quelle — les contrôles et l'envoi sont ceux d'avant. On retire exactement cette paire avant l'empreinte.
 const OHNE_FIX4 = [
