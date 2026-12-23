@@ -9,6 +9,6 @@
 | Weitergeben, abbrechen | `ablaufRepository.js#ablaufGesten` | Leitung | dans le détail |
 | Étape « jetzt », motifs, Frist | `plan1222/ablaeufe/dossiers.js` | Planspiel | même fonction ici, test d'égalité |
 | Catalogue | `plan1222/ablaeufe/katalog700.js` | Planspiel | même catalogue ici, titres corrigés |
-| « Erledigt melden » par la personne qui porte l'étape | `MeineAblaufSchritte.jsx` | bureau | MANQUE dans le détail |
+| « Erledigt melden » par la personne qui porte l'étape | `MeineAblaufSchritte.jsx` | bureau | dans le détail depuis le lot 2 (test, pas cliqué dans l'app) |
 | Un écran « Abläufe » pour les profils hors Leitung | — | 15 profils | MANQUE (droits d'aujourd'hui à vérifier) |
 | Une seule lecture serveur | — | | MANQUE (Z5) |
