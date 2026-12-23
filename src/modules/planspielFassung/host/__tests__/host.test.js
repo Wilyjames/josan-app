@@ -101,9 +101,13 @@ describe('antrieb', () => {
   })
   it('der Server fällt MITTEN im Durchgang aus: sofort gesagt, nicht erst am Ende ; ein einzelner Schlüssel heißt nicht „Server weg“', async () => {
     let keys = ['state:a'], tor = null; const gibAusfall = vi.fn(), kaputt = (k) => { throw Object.assign(new Error('Failed to fetch: nur die Kopie des Geräts'), { kopie: k }) }
-    const { a, letzte, wach } = bau([T('zahlen', [], ['ZAHLEN'], ['ta'], async () => (tor ? kaputt(keys) : { ZAHLEN: 1 })), T('d1', ['ZAHLEN'], ['D1'], [], async () => ({ D1: 1 })), T('langsam', [], ['L'], ['ta'], async () => { if (tor) await tor; return { L: 1 } })], { gibAusfall })
-    await a.wecken(); expect(gibAusfall).not.toHaveBeenCalled(); expect(letzte().weg).toBe(false); let auf; tor = new Promise((r) => { auf = r }); await wach('ta'); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0]).toMatchObject({ weg: false, nichtGelesen: [{ was: 'Zahlen der Stadt', grund: 'keine Antwort vom Server' }] }); auf(); await ruhe(); await ruhe()
+    const { a, letzte, wach } = bau([T('ein', [], ['EIN'], ['ta'], async () => (tor ? kaputt(keys) : { EIN: 1 })), T('d1', ['EIN'], ['D1'], [], async () => ({ D1: 1 })), T('langsam', [], ['L'], ['ta'], async () => { if (tor) await tor; return { L: 1 } })], { gibAusfall })
+    await a.wecken(); expect(gibAusfall).not.toHaveBeenCalled(); expect(letzte().weg).toBe(false); let auf; tor = new Promise((r) => { auf = r }); await wach('ta'); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0]).toMatchObject({ weg: false, nichtGelesen: [{ was: 'Eingang des Rechenkerns', grund: 'keine Antwort vom Server' }] }); auf(); await ruhe(); await ruhe()
     keys = ['a', 'b', 'c', 'd', 'e']; tor = Promise.resolve(); await wach('ta'); await ruhe(); await ruhe(); expect(gibAusfall.mock.calls.at(-1)[0].weg).toBe(true); expect(letzte().weg).toBe(true); tor = null; await wach('ta'); await ruhe(); await ruhe(); expect(letzte()).toMatchObject({ weg: false, nichtGelesen: [] }); a.stop()
+  })
+  it('dasselbe, wenn eine Angabe des zweiten Teils ausfällt: am Schluss des Durchgangs genannt, nie verschwiegen', async () => {
+    let weg = false; const { a, letzte, wach } = bau([T('d1', [], ['D1'], ['ta'], async () => ({ D1: 1 })), T('zahlen', [], ['ZAHLEN'], ['ta'], async () => { if (weg) throw Object.assign(new Error('Failed to fetch: nur die Kopie des Geräts'), { kopie: ['state:a'] }); return { ZAHLEN: 1 } })])
+    await a.wecken(); expect(letzte().nichtGelesen).toEqual([]); weg = true; await wach('ta'); await ruhe(); await ruhe(); expect(letzte().vorab).toBeUndefined(); expect(letzte().nichtGelesen).toMatchObject([{ was: 'Zahlen der Stadt', grund: 'keine Antwort vom Server' }]); a.stop()
   })
   it('die Bausteine laden nicht: gesagt, ohne Uhrzeit zu erfinden ; der nächste Versuch gelingt', async () => {
     let da = false; const fehler = vi.spyOn(console, 'error').mockImplementation(() => {}), { a, gib, letzte } = bau([], { teile: async () => { if (!da) throw new Error('chunk'); return { teile: [T('d1', [], ['D1'], [])], fehler: [] } } })
