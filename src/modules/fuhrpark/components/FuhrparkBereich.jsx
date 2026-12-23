@@ -76,7 +76,7 @@ import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
 import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { zahlAusWert } from "../../../lib/zahlEingabe.js"; import Hinweis from "../../../components/Hinweis.jsx"; // AUD-D10-301 (04.11.2026) : la virgule ne tombe plus
-import { auditFix1208An } from "../auditFix1208.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
+import { auditFix1208An } from "../auditFix1208.js"; import FahrzeugProtokollSheet from "./FahrzeugProtokollSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { UebergabeKarteAkte, UebergabeAkteBereich } from "./FahrzeugAkte.jsx"; import { fahrzeugAkteAn } from "../fahrzeugAkte.js"; import { josanFormularAn } from "../josanFormular.js"; import { josanPdfLaden } from "../josanPdf.js"; import { LOGO as JOSAN_LOGO } from "../../../lib/logo.js";   /* HF-FUHRPARK-ÜBERGABE 18.11 : Akte, Verlauf, Fahrtenbuch (AUS fuhrpark:fahrzeug_akte) */ import { BussgeldFormTeil, BussgeldZeileTeil, SchadenAngabenZeile } from "./BussgeldTeil.jsx"; import { bussgeldAbzugAn, EREIGNIS_TYP_BUSSGELD } from "../bussgeld.js";   /* T07 — derrière fuhrpark:bussgeld_abzug */ import FahrzeugBedarf from "./FahrzeugBedarf.jsx";   // HOTFIX-FLOTTE F-BEDARF
 import { periodeGrundKlaeren } from "../periodeGrund.js"; import { inTagenWort, tageZahl, ueberfaelligWort } from "../tageWort.js"; import { dialogA11y } from "../../../lib/dialogFokus.js";
 // 11.09.2026 · ORDRE DE PROPRIETAIRE — « le Fahrzeug-Postfach doit pouvoir être
 // téléchargeable ». Le bouton vit dans le module Dokumentation, avec celui du
@@ -696,8 +696,8 @@ export function FahrzeugVorschlag({ fahrzeuge = [] }) {
   );
 }
 
-function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur }) {
-  const [busy, setBusy] = useState(false);
+function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen, zuordnenPeriode, periodeBearbeiten, periodeLoeschen, toast, akteur, fp = null, drole = "" }) {
+  const [busy, setBusy] = useState(false); const [fsFehlt, setFsFehlt] = useState(null);   // A4 23.12 : la personne refusée faute de permis → le bouton pour l'enregistrer, sous le refus
   const [historie, setHistorie] = useState(false);
   // Formulaire « Neue Periode » (saisie rapide von→bis, Wortlaut §126).
   const [periodeOffen, setPeriodeOffen] = useState(false);
@@ -755,7 +755,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
     const { wort, datum } = fuehrerscheinSperrTeile(sp, akte);
     const kopf = tt(wort) + (datum ? " " + datum : "");
     const nach = zeitraum ? " — " + tt("innerhalb der Periode") + ` (${zeitraum})` : "";
-    toast && toast((m ? m.name + " · " : "") + kopf + " — " + tt(sp.hinweis) + nach, "err");
+    toast && toast((m ? m.name + " · " : "") + kopf + " — " + tt(sp.hinweis) + nach, "err"); setFsFehlt(sp.art === "fehlt" ? { maId: mitarbeiterId, name: (m && m.name) || "" } : null);
     return true;
   };
   const fsRefus = (mitarbeiterId) => {
@@ -890,6 +890,7 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
           {fahrerOptionen}
         </JosanWahl>
       </div>
+      {fsFehlt && fuehrerscheinSperre(fsVon(fsFehlt.maId)) && <div className="kf-abl" data-anker="fuhrpark-fs-fehlt">{fzI("⛔")}{fsFehlt.name} · {tt("Kein Führerschein erfasst")} — {tt(fuehrerscheinSperre(fsVon(fsFehlt.maId)).hinweis)}<div style={{ marginTop: 6 }}><FsEintragen1223 fp={fp} maId={fsFehlt.maId} name={fsFehlt.name} akte={akteVon(fsFehlt.maId)} drole={drole} toast={toast} /></div></div>}
       {/* Saisie rapide d'une PÉRIODE précise (von→bis) — les conducteurs changent vite */}
       <div className="kf-lt-form no-print" style={{ marginTop: 6 }}>
         {!periodeOffen
@@ -1362,7 +1363,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         pour tout l'écran — le Postfach, qui JOURNALISE un dépôt au lieu de
         signer un protocole, nomme désormais la personne (`wer={akteur}`). */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
-      wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
+      wer="Fuhrpark-Manager" rolle="fuhrpark" fsRolle={drole} toast={toast} onClose={() => setProtFz(null)} />}
     {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
         Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
         dossier d'un véhicule » est justement ce qu'on relit. */}
@@ -1493,7 +1494,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
               <ZuordnungKarte f={f} zuordnungen={fp.zuordnungen}
                 mitarbeiter={mitarbeiter} fuehrerscheine={fp.fuehrerscheine} zuordnen={fp.zuordnen}
                 zuordnenPeriode={fp.zuordnenPeriode} periodeBearbeiten={fp.periodeBearbeiten}
-                periodeLoeschen={fp.periodeLoeschen} toast={toast} akteur={akteur} />
+                periodeLoeschen={fp.periodeLoeschen} toast={toast} akteur={akteur} fp={fp} drole={drole} />
               <div className="kf-lt-akt no-print" style={{ margin: "4px 0 10px", flexWrap: "wrap", gap: 6 }}>
                 <button className="btn-ghost sm" onClick={() => setProtFz(f)}>{fzI("📝")}{tt("Übergabe / Rückgabe-Protokoll (unterschreiben)")}</button>
                 {/* Wortlaut 23.07 (6) : le Protokoll signé sur PAPIER s'uploade
@@ -1518,7 +1519,7 @@ function ZuordnungTab({ fp, mitarbeiter, toast, akteur, drole = "", schreibRecht
         pour tout l'écran — le Postfach, qui JOURNALISE un dépôt au lieu de
         signer un protocole, nomme désormais la personne (`wer={akteur}`). */}
     {protFz && <FahrzeugProtokollSheet fahrzeug={protFz} fp={fp} mitarbeiter={mitarbeiter}
-      wer="Fuhrpark-Manager" rolle="fuhrpark" toast={toast} onClose={() => setProtFz(null)} />}
+      wer="Fuhrpark-Manager" rolle="fuhrpark" fsRolle={drole} toast={toast} onClose={() => setProtFz(null)} />}
     {/* 11.09.2026, reprise — `drole` manquait ici : le téléchargement du
         Fahrzeugpostfach part au journal SANS rôle, et « qui a emporté le
         dossier d'un véhicule » est justement ce qu'on relit. */}

@@ -37,8 +37,8 @@ describe("Mindestbestand gegen das Freie, überall dieselben Artikel", () => {
     const lies = (u) => lesenInnenMaterial({ uebersicht: u, baustellen: [], mitarbeiter: [], signale: [] }, { profil: "chefin", rechte: ["material"], heute: "2026-12-23" }).objekte.filter((o) => o.art === "artikel");
     const o = lies(mat);
     expect(o.filter((x) => x.zustand === "niedrig").map((x) => x.id.slice(8)).sort()).toEqual(SOLL);
-    expect(o.find((x) => x.id === "artikel:draussen").werte).toMatchObject({ bestand: 12, frei: 4, mindest: 6 });
+    expect(o.find((x) => x.id === "artikel:draussen")).toMatchObject({ frei: 4, werte: { bestand: 12, mindest: 6 } });
     expect(lies({ inventar }).some((x) => x.zustand === "niedrig")).toBe(false);
-    expect(lies({ inventar })[0].werte.frei).toBe("nicht gelesen");
+    expect(lies({ inventar })[0].frei).toBe("nicht gelesen");
   });
 });

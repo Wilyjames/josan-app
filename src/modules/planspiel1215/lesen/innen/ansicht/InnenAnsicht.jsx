@@ -68,7 +68,7 @@ export const WERT_TEXT = Object.freeze({
   typ: "Typ", tuevBis: "TÜV bis", tuev: "TÜV", fahrer: "Fahrer", adac: "ADAC", adacBis: "ADAC bis", fahrten: "Fahrten",
   von: "Von", bis: "Bis", datum: "Datum", km: "Kilometer", beitrag: "Beitrag", betrag: "Betrag", status: "Status", art: "Art",
   netto: "Netto", brutto: "Brutto", eingegangen: "Eingegangen", offen: "Offen", kunde: "Kunde", faellig: "Fällig",
-  bestand: "Bestand", frei: "Frei im Lager", mindest: "Mindestbestand", groesse: "Größe", menge: "Menge", ausgaben: "Ausgaben",
+  bestand: "Bestand", mindest: "Mindestbestand", groesse: "Größe", menge: "Menge", ausgaben: "Ausgaben",
   ausgegebeneMenge: "Ausgegeben", zurueckgebucht: "Zurückgebucht", anzahl: "Anzahl", stunden: "Std.", liter: "Liter",
   betragVorschlag: "Vorschlag", betragFreigegeben: "Freigegeben", schichtTag: "Schicht", beleg: "Beleg", rueckzahlung: "Rückzahlung",
   satz: "Satz", kurz: "Kurz", oeffnen: "Öffnen", link: "Link", lampe: "Lampe", liveZustand: "Live-Zustand", einheitNr: "Inventar-Nr.",

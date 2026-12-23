@@ -115,8 +115,8 @@ function lesenInnenMaterialOhneKw(quellen = {}, { profil = null, heute = null, r
       zustand: niedrig ? "niedrig" : typeof bestand === "number" ? "vorhanden" : NICHT_GELESEN,
       zustandText: niedrig ? "unter Mindestbestand" : typeof bestand === "number" ? "vorrätig" : leer(bestand, a, "bestand"),
       stand: txt(a.updatedAt || a.createdAt) || NICHT_GELESEN,
-      werte: { kategorie: leer(txt(a.kategorie), a, "kategorie"), bestand: leer(bestand, a, "bestand"), frei, mindest: leer(mindest, a, "mindest"), einheit: leer(txt(a.einheit), a, "einheit") },
-      innen: null });
+      werte: { kategorie: leer(txt(a.kategorie), a, "kategorie"), bestand: leer(bestand, a, "bestand"), mindest: leer(mindest, a, "mindest"), einheit: leer(txt(a.einheit), a, "einheit") },
+      frei, innen: null });   // `frei` hors de `werte` : la vue générique se compare à l'octet
     if (niedrig) unterMindest.push(id);
   }
 
