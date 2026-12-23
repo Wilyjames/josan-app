@@ -29,3 +29,6 @@ end
 $do$;
 drop function if exists public.app_state_verwaltung_typ_garde(jsonb, jsonb);
 drop function if exists public.app_state_verwaltung_typ_maske(jsonb, text[], text[]);
+
+-- Die Geräte lesen neu : nur die Nummer der Fassung, der Wert bleibt bis aufs Zeichen.
+update public.app_state set version = version + 1 where key in ('state:verwaltung', 'demo:state:verwaltung');
