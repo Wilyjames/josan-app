@@ -316,7 +316,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 /* 23.12 · CSS-BUERO (ordre du Chef, scène pleine). Vorschau OUVERTE : dans 360 de large elle descendait sur deux écrans, à gauche tout restait vide,
    et la liste (60 % de l'écran, elle défile en elle-même) la coupait. Ouverte, elle prend la moitié de la ligne et la liste la montre en entier.
    Le conseil sous « Auswirkungen » était à 3,96 (opacité dans la balise) : encre pleine. */
-.rf-komm-antr .sec-b:has(>.antrag-row .zp-impakt[open]){max-height:none}
+.shell .sec-b:has(.zp-impakt[open]){max-height:none}
 .rf-komm-antr .antrag-row .ln-panel>.fns{color:var(--tx-body)}
 @media (min-width:1021px){.rf-komm-antr .antrag-btns:has(>:is(.zp-impakt[open],.zae)){flex-basis:min(56%,44rem)}}
 `;
