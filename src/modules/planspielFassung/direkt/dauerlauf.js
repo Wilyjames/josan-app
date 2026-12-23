@@ -5,6 +5,8 @@
 //    d.start() · d.geaendert(['schichten', 'app_state#state:conf2']) · d.stand() · d.halt()
 //  `stueck({ name, liefert, werte, gelesen })` : chaque résultat NOUVEAU dès qu'il est prêt, sans attendre le Teil le plus lent ; un résultat inchangé n'est
 //  pas rendu une seconde fois. `fertig` vient à la fin du passage, avec tout ce qui n'est pas lu.
+//  `zweiZeiten: true` : `fertig` est appelé une première fois dès que la ville et les cas sont là, avec `vorab: true` et `spaeter` (les Teile encore à relire,
+//  nommés, avec l'heure de leur dernière valeur) ; puis à la fin, comme toujours.
 //  Règles tenues ici :
 //   . jamais deux passages en même temps ; un changement arrivé pendant un passage en déclenche UN après lui, pas un par ligne ;
 //   . une rafale ne fait qu'une relecture (`ruheMs` de calme, au plus tard après `ruheMaxMs`) ;
@@ -17,19 +19,20 @@
 // ============================================================
 import { betroffen, laufen } from './lauf.js'
 import { mitLeseFenster } from './leseFenster.js'
-import { vorn } from './vorn.js'
+import { vorn, spaeteTeile } from './vorn.js'
 import { zeugeNeu, wiederDa } from './frisch.js'
 import { aufLeseFehler } from '../../../lib/leseFehler.js'
 
 export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS = 1000
 
-export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa } = {}) {
-  const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
+export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, zweiZeiten = false } = {}) {
+  const teile = vorn(alle), spaet = zweiZeiten ? spaeteTeile(teile) : null, lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
   let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = []
   /** L'heure que la page peut dire. null : ce qui la porte n'a jamais été lu. */
-  const stundeVon = (r) => { const alt = ['D1', 'D2'].filter((w) => !K.werte.has(w) && teile.some((t) => t.liefert.includes(w))).map((w) => K.letzte.get(w)?.gelesen ?? null); return !alt.length ? r.gelesen : alt.includes(null) ? null : Math.min(...alt) }
-  const standVon = (r, teilweise) => ({
-    K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: stundeVon(r), teilweise,
+  const stundeVon = (r, K) => { const alt = ['D1', 'D2'].filter((w) => !K.werte.has(w) && teile.some((t) => t.liefert.includes(w))).map((w) => K.letzte.get(w)?.gelesen ?? null); return !alt.length ? r.gelesen : alt.includes(null) ? null : Math.min(...alt) }
+  const zuletztVon = (name, K) => { const z = teile.find((x) => x.name === name).liefert.map((w) => K.zeiten.get(w) ?? K.letzte.get(w)?.gelesen).filter((x) => x != null); return z.length ? Math.min(...z) : null }
+  const standVon = (r, teilweise, K) => ({
+    K, bericht: r.bericht, fehler: r.fehler, ms: r.ms, gelesen: stundeVon(r, K), teilweise,
     // à dire sur la page : « nicht gelesen » avec sa raison, et l'heure de la dernière valeur s'il y en a une
     nichtGelesen: r.bericht.filter((e) => ['fehler', 'gesperrt', 'ausgelassen'].includes(e.zustand)).map((e) => {
       const t = teile.find((x) => x.name === e.name), z = t.liefert.map((w) => K.letzte.get(w)).filter((x) => x && x.gelesen != null).map((x) => x.gelesen)
@@ -50,11 +53,14 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         const alles = g || !K || neu.heute !== K.heute || neu.profil !== K.profil, nur = alles ? null : betroffen(teile, t), tabellen = alles ? null : [...t]
         // rien de touché et rien à rattraper : pas de passage pour rien
         if (nur && !nur.size && bericht && bericht.every((e) => e.zustand !== 'fehler')) continue
-        paesse++; nurTeil = !!nur; const r = await lesend(neu.sb, () => laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(atmen ? { atmen } : {}) }))
+        // la ville est là : montrée tout de suite ; ce qui suit est nommé, sauf ce que ce changement ne touche pas
+        const zwischen = async (r) => { if (aus || !fertig) return; const spaeter = r.spaeter.filter((n) => !nur || nur.has(n)); if (!spaeter.length) return
+          await fertig({ ...standVon(r, !!nur, neu), vorab: true, spaeter: spaeter.map((name) => ({ name, liefert: teile.find((x) => x.name === name).liefert, zuletzt: zuletztVon(name, neu) })) }) }
+        paesse++; nurTeil = !!nur; const r = await lesend(neu.sb, () => laufen(neu, teile, { tabellen, reihe, melde: ansagen, maxMs, gleichzeitig, zeuge, abbruch: steuer.signal, ...(spaet ? { spaet, zwischen } : {}), ...(atmen ? { atmen } : {}) }))
         if (aus || r.abgebrochen) break
         K = neu; bericht = r.bericht; for (const e of bericht) if (e.zustand === 'fertig') reihe.set(e.name, e.ms)
         kopie = [...new Set(bericht.flatMap((e) => e.kopie || []))]
-        letzter = standVon(r, !!nur)
+        letzter = standVon(r, !!nur, K)
       } catch (e) {   // pas même un contexte (session fermée, module absent) : dit, et retenté
         if (aus) break; letzter = { K, bericht: bericht || [], fehler: [String((e && e.message) || e).slice(0, 200)], ms: 0, gelesen: K ? K.jetzt : null, teilweise: false, nichtGelesen: [], gescheitert: true }; ganzNachholen = g || !K; for (const x of t) tab.add(x)
       }

@@ -10,8 +10,9 @@ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../../../../v2/anschluss
 import { fahrzeugNutzungssperre, fuehrerscheinStatus } from "../../../../../fuhrpark/logic.js";
 import { sitzplaetze } from "../../../../../fahrgemeinschaft/logic.js";
 import { berlinMinuten } from "../../../../../v2/kern/zeit.js";
-import { rechnen } from "../index.js";
-import { SZENARIEN, szenarioRechnen, nachOption } from "../szenarien.js";
+import { rechnen, merkNeu } from "../index.js";
+import { SZENARIEN, szenarioRechnen, nachOption, beispieleWaehlen } from "../szenarien.js";
+import { teil as szenen } from "../../../../../planspielFassung/direkt/teile/szenen.js";
 import { prognoseMerken, prognosePruefen } from "../prognose.js";
 import { eingangAusApp, gruppenAusFahrten } from "../eingang.js";
 import { reglerRechnen } from "../regler.js";
@@ -129,5 +130,21 @@ describe("⑤ l'entrée, un réglage, la pureté", () => {
       expect(code, f).not.toMatch(/sSet|supabase|fetch\(|localStorage|\.rpc\(|lohn\/|new Date\(\)|Math\.random/);
       if (f !== "eingang.js") expect(code, f).not.toMatch(/Date\.now/);
     }
+  });
+});
+
+describe("les 16 scènes d'un seul coup (planspielFassung/direkt/teile/szenen.js)", () => {
+  const frieren = (x, da = new Set()) => { if (!x || typeof x !== "object" || da.has(x)) return x; da.add(x); if (x instanceof Map) for (const v of x.values()) frieren(v, da); else for (const v of Object.values(x)) frieren(v, da); return Object.freeze(x); };
+  it("la semaine d'avant gardée et les événements répétés : au caractère près ce que chaque scène calcule seule ; rien de gardé n'est modifié", async () => {
+    const e = frieren(E()), einzeln = Object.fromEntries(Object.keys(SZENARIEN).map((id) => [id, { r: szenarioRechnen(id, e) }]));
+    const { SZERG } = await szenen.rechne({ EIN: e }, {});
+    expect(JSON.stringify(SZERG)).toBe(JSON.stringify(einzeln)); expect(Object.values(einzeln).filter((x) => x.r.gelesen && x.r.schritte.length).length).toBeGreaterThan(10);
+  });
+  it("la mémoire du moteur : gelée après le premier calcul, elle rend le même résultat pour chaque événement, et un autre état a la sienne", () => {
+    const e = E(), merk = merkNeu(), B = beispieleWaehlen(e), krank = [{ art: "krank", personId: B.personId, von: B.schicht.tag, bis: B.schicht.tag }], unfall = [{ art: "unfall", personId: B.personId, schichtId: B.schicht.schichtId, von: B.schicht.tag }];
+    rechnen(e, [], { merk }); for (const v of merk.get(e.stand).values()) { frieren(v.alt); frieren(v.stand0); for (const s of v.S0.values()) frieren(s); }
+    for (const ev of [krank, unfall, [], krank]) expect(JSON.stringify(rechnen(e, ev, { merk }))).toBe(JSON.stringify(rechnen(e, ev)));
+    const anders = E({ stand: { ...voll(), weeks: [] } }); expect(rechnen(anders, [], { merk }).gelesen).toBe(false);
+    const leer = E({ stand: voll({ blocks: [] }) }); expect(JSON.stringify(rechnen(leer, [], { merk }))).toBe(JSON.stringify(rechnen(leer, [])));
   });
 });

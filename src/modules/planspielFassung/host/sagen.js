@@ -20,3 +20,11 @@ export function sagen(bericht, teile, wann, rechte = null, qstand = []) {
   if (rechte && rechte.geprueft) for (const w of new Set(berichtMitRechten(b, teile, rechte).flatMap((e) => e.nichtSichtbar || []))) aus.push({ was: w, grund: KEIN_RECHT })
   return aus
 }
+
+export const UNTERWEGS = 'wird noch gelesen'
+/** Au premier temps d'un passage (dauerlauf.js, `vorab`) : ce qui arrive ensuite, une ligne par chose. Ce qui est déjà nommé pour une panne le reste. */
+export function unterwegs(spaeter, schon = []) {
+  const aus = new Map(), da = new Set(schon.flatMap((x) => String(x.was).split(', ')))
+  for (const t of spaeter) for (const w of t.liefert) { const s = (SAGT[w] || [])[0]; if (s && !da.has(s) && !aus.has(s)) aus.set(s, { was: s, grund: UNTERWEGS, ...(t.zuletzt != null ? { stand: iso(t.zuletzt) } : {}) }) }
+  return [...aus.values()]
+}

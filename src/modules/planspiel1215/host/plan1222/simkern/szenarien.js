@@ -140,11 +140,11 @@ const BAU = {
 };
 const OHNE_FALL = new Set(["zeit.rueckblick4", "s015", "blicke", "kette.wochenplan", "netz.eskalation"]);
 
-/** → { id, titel, schreibt:false, gelesen, grund, schritte: [{ t, satz, ergebnis|null, …}] } ; `wahl` : { personId } | { altTage, neuTage } ; `rechner` : rechnen, ou le même en tranches (planspielFassung/direkt/kommt/szenen.js) */
-export function szenarioRechnen(id, eingang, { wahl = {}, opt = {}, rechner = rechnen } = {}) {
+/** → { id, titel, schreibt:false, gelesen, grund, schritte: [{ t, satz, ergebnis|null, …}] } ; `wahl` : { personId } | { altTage, neuTage } ; `rechner` : rechnen, ou le même en tranches (planspielFassung/direkt/kommt/szenen.js) ; `beispiele` : beispieleWaehlen(eingang) déjà fait par l'appelant qui joue plusieurs scènes sur le même état */
+export function szenarioRechnen(id, eingang, { wahl = {}, opt = {}, rechner = rechnen, beispiele = null } = {}) {
   const titel = SZENARIEN[id], kopf = { id, titel: titel || null, schreibt: false };
   if (!titel) return { ...kopf, gelesen: false, grund: "Dieses Szenario gibt es nicht.", schritte: [] };
-  const B = beispieleWaehlen(eingang);
+  const B0 = beispiele || beispieleWaehlen(eingang), B = B0 && { ...B0 };
   if (!B) return { ...kopf, gelesen: false, grund: "Der Wochenplan ist nicht gelesen.", schritte: [] };
   if (!B.schicht && !OHNE_FALL.has(id)) return { ...kopf, gelesen: true, grund: KEIN_FALL, schritte: [] };
   if (wahl.personId) { const s = B.besetzt.find((x) => x.team.some((z) => z.ressourceId === String(wahl.personId))); if (s) { B.schicht = s; B.personId = String(wahl.personId); } }
