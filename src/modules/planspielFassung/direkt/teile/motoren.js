@@ -1,5 +1,6 @@
 // Moteurs 1 à 5 : Ziel, Geht, Folgen, Plan, Halt (script d'origine : ausfuhr/f/motoren.js). Rien n'est recalculé ici : les résultats des modules de l'app sont écrits dans la forme de la page.
 import { kwVon } from '../kontext.js'
+import { schichtenAus } from '../pruefung/zahlen.js'
 import { ORT, de, kopfVon, liste, mehrzahl, namenVon, objekte, plus, rund, std, wannVon, wocheTag } from '../motoren/hilfen.js'
 
 const BED = Object.freeze({ person: 'bed.person_regel', einweisung: 'bed.einweisung', fahrzeug: 'bed.fahrzeug', fahrt: 'bed.fahrt', unterkunft: 'bed.unterkunft', material: 'bed.material', kraftstoff: 'bed.kraftstoff', system: 'bed.system' })
@@ -25,11 +26,11 @@ export function optionsTitel(o) {
   return n && muster.test(o.titel) ? o.titel.replace(muster, mehrzahl(n, 'Fahrzeug wechselt', 'Fahrzeuge wechseln') + (f.length > n ? ` (in ${f.length} Schichten)` : '')) : o.titel
 }
 /** Les deux semaines suivantes : un plan est là ou non ; sans lecture des semaines, on le dit. */
-export function weitereWochen({ montag, wochen, engagements }) {
+export function weitereWochen({ montag, wochen, zaehlen = () => null }) {
   return [7, 14].map((n) => {
     const mo = plus(montag, n), tag = wocheTag(mo), kopf = { kw: 'KW ' + kwVon(mo), von: de(mo), bis: de(plus(mo, 6)) }
     if (!Array.isArray(wochen)) return { ...kopf, stand: 'Der Wochenplan dieser Woche ist nicht gelesen.' }
-    const da = wochen.some((w) => (w.tag || w.monday) === tag), zahl = liste(engagements).filter((e) => String(e.engagementId).startsWith(tag + '|')).length
+    const w = wochen.find((x) => (x.tag || x.monday) === tag), da = !!w, zahl = w ? zaehlen(w) : null   // dans le Wochenplan : la fenêtre du Rechenkern ne couvre pas la semaine entière
     return { ...kopf, stand: !da ? 'Für diese Woche gibt es noch keinen Wochenplan. Der Zwilling kann nichts prüfen.' : `${zahl ? `Der Wochenplan ist da: ${mehrzahl(zahl, 'Schicht', 'Schichten')}.` : 'Der Wochenplan ist da.'} Geprüft wird hier die laufende Woche.` }
   })
 }
@@ -37,10 +38,10 @@ export function weitereWochen({ montag, wochen, engagements }) {
 export const teil = {
   name: 'motoren',
   // un résultat amont qui manque n'éteint pas les cinq moteurs : sa partie dit « nicht gelesen »
-  braucht: ['WERTE', 'MOTORENZ'], gern: ['Q', 'ST', 'BAU', 'WO', 'ABL', 'ROH', 'VORG', 'FAELLE', 'VORSCHLAG', 'ZIEL', 'FRAG', 'KRISE', 'KRISEECHT', 'SCHWACH', 'ZIELERG', 'MACH', 'SZERG'],
+  braucht: ['WERTE', 'MOTORENZ'], gern: ['Q', 'ST', 'BAU', 'ABL', 'ROH', 'VORG', 'FAELLE', 'VORSCHLAG', 'ZIEL', 'FRAG', 'KRISE', 'KRISEECHT', 'SCHWACH', 'ZIELERG', 'MACH', 'SZERG'],
   liefert: ['MOTTEIL'], tabellen: [],
   async rechne(K) {
-    const [{ berlinTeile }, { funktionName }, { punktName }] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/ereignisse.js'), import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js')])
+    const [{ weekEinsaetze }, { statusWirkung }, { berlinTeile }, { funktionName }, { punktName }] = await Promise.all([import('../../../../lib/woche.js'), import('../../../../lib/lohn.js'), import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/ereignisse.js'), import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js')])
     const [Q, ST, BAU, WO, ABL, ROH, VORG, FAELLE, V0, ZIEL, FRAG, KRISE, KE, SW, ZIELERG, MACH, SZERG] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null))
     const V = V0 || {}, Z = ZIEL || {}, KR = KRISE || {}, SCHWACH = SW || {}, ng = (...l) => { const f = l.filter(([x]) => x == null).map(([, t]) => t + ': nicht gelesen'); return f.length ? { nichtGelesen: f } : {} }, mitNg = (l, ...x) => [...liste(l), ...liste(ng(...x).nichtGelesen)]
     const { maName, fzName, bauId, optVon } = namenVon({ BAU, ST, montag: K.montag }), wann = wannVon(berlinTeile), kopf = kopfVon(K)
@@ -77,7 +78,7 @@ export const teil = {
     const L = V.lage && V.lage.danach, lageSatz = L && L.schichten === 0 ? 'Für diese Woche steht noch keine Schicht im Plan. Es gibt nichts zu prüfen.' : V.ueberblick || V.grund || NG
     const geht = kopf('geht', { kw: 'KW ' + K.kw, satz: lageSatz, schichten: L ? L.schichten : null, schichtenOffen: L ? L.schichtenOffen : null, stunden: L ? L.stunden : null, zuBestaetigen: L ? std(L.minutenZuBestaetigen) : null, sicher: L ? std(L.minutenGedeckt - L.minutenZuBestaetigen) : null, posten: mach.kurz, baustellen,
       bedingungen: liste(V.bedingungen).map((b) => ({ id: 'bed.' + b.key, name: b.label, ort: ORT[b.profil] || null, zustand: b.danach == null ? 'nicht gelesen' : { gut: 'in Ordnung', achtung: 'zu prüfen', rot: 'nicht erfüllt' }[b.danach], faelle: b.faelle })), nichtGelesen: mitNg(V.nichtGelesen, [V0, 'Wochenplan'], [MACH, 'Freie Personen je Posten'], [BAU, 'Baustellen']),
-      weitere: weitereWochen({ montag: K.montag, wochen: Q && Q.leitstand && Q.leitstand.weeks, engagements: WO && WO.welt && WO.welt.engagements }) })
+      weitere: weitereWochen({ montag: K.montag, wochen: Q && Q.leitstand && Q.leitstand.weeks, zaehlen: (w) => schichtenAus(weekEinsaetze(w), { zaehlt: (e) => statusWirkung(e.status).zaehlt === true }).length }) })
 
     // 3 · Was folgt daraus? (sans les droits ou sans lecture : null, jamais zéro)
     const punkte = liste(ABL && ABL.punkte), vg = VORG ? liste(VORG.vorgaenge) : null, jeName = {}, jeArt = {}

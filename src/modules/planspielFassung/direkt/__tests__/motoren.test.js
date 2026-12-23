@@ -15,7 +15,7 @@ describe('direkt · motoren (1 bis 5)', () => {
   })
   it('die folgenden Wochen sagen, ob ein Plan da ist, auch über den Jahreswechsel', () => {
     expect(wocheTag('2026-12-28')).toBe('28.12-03.01.27')
-    const w = weitereWochen({ montag: '2026-12-21', wochen: [{ tag: '28.12-03.01.27' }], engagements: [{ engagementId: '28.12-03.01.27|0|1' }] }); expect(w.map((x) => x.kw)).toEqual(['KW 53', 'KW 1']); expect(w[0].stand).toMatch(/1 Schicht\. Geprüft/); expect(w[1]).toMatchObject({ von: '04.01.2027', bis: '10.01.2027' }); expect(w[1].stand).toMatch(/keinen Wochenplan/)
+    const w = weitereWochen({ montag: '2026-12-21', wochen: [{ tag: '28.12-03.01.27' }], zaehlen: (x) => (x.tag === '28.12-03.01.27' ? 1 : 9) }); expect(w.map((x) => x.kw)).toEqual(['KW 53', 'KW 1']); expect(w[0].stand).toMatch(/1 Schicht\. Geprüft/); expect(w[1]).toMatchObject({ von: '04.01.2027', bis: '10.01.2027' }); expect(w[1].stand).toMatch(/keinen Wochenplan/)
     expect(weitereWochen({ montag: '2026-12-21', wochen: null })[0].stand).toMatch(/nicht gelesen/)
   })
   it('zählt verschiedene Fahrzeuge und nennt nie einen Grund für einen Ausfall', async () => {
