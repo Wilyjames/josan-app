@@ -63,7 +63,7 @@ describe("③ la carte", () => {
   });
   it("sans montant : le motif, pas de chiffre ; sans proposition : rien", () => {
     const h = text(renderToStaticMarkup(createElement(TankPlanVorschlag, { vorschlag: naechsteFahrtVorschlag(Z, { heute: "2026-12-16" }) })));
-    expect(h).toBe("Nach deinem Plan Betrag noch nicht berechenbar Mi 16.12. · BS Nord — Adresse fehlt");
+    expect(h).toBe("Nach deinem Plan Betrag noch nicht berechenbar Mi 16.12. · BS Nord — eine Adresse fehlt: deine im Profil oder die der Baustelle. Du kannst trotzdem anfragen.");
     expect(renderToStaticMarkup(createElement(TankPlanVorschlag, { vorschlag: null }))).toBe("");
   });
   it("TankMa la monte clé allumée seulement, jamais en Nur-Ansicht", () => {

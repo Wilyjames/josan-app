@@ -34,14 +34,14 @@
 //  R11 QM-Prozessregister et R14 Audit-Modul). Quand ce registre existera, il
 //  lira ce magasin ; il n'en ouvrira pas un second.
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, seriellesRepository } from "../../lib/storage.js"; import { gelesenOderFehler } from "./aktenAbfrage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { berlinDatum } from "../../lib/dates.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION, KONTROLLE_REFUS } from "../../lib/kontrolle.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository } from "../notifications/repository.js"; import { erledigtSiebenAn, glockenErledigtWo } from "../notifications/erledigtSieben1223.js";
 
 export const QM_FREIGABEN_KEY = "state:qm_freigaben";
 export const QM_FREIGABEN_QK = ["qm-freigaben"];
@@ -130,12 +130,14 @@ async function melde(n) {
   catch (e) { console.warn("[qm-freigabe] notification", e); }
 } /* NUIT 21.11 (n°158) — LA FILE DES CLOCHES DE LA QM-FREIGABE : elles partent EN TÂCHE DE FOND, l'une après l'autre dans l'ordre où les gestes les ont demandées (comme avant, quand chaque geste les attendait), sans qu'aucun geste ne les attende. Une cloche MUETTE ne retient la suivante que QM_GLOCKE_FRIST_MS ; un refus est avalé (console.warn), comme avant. `_qmGlockenRuhe` : pour les bancs, rend la main quand la file est vide. */ export const QM_GLOCKE_FRIST_MS = 4000; let glockenReihe = Promise.resolve(); function imHintergrund(fn, wo) { const lauf = () => { let uhr = null; return Promise.race([Promise.resolve().then(fn), new Promise((r) => { uhr = setTimeout(r, QM_GLOCKE_FRIST_MS); })]).catch((e) => console.warn(wo, e)).finally(() => { if (uhr) clearTimeout(uhr); }); }; glockenReihe = glockenReihe.then(lauf, lauf); } export async function _qmGlockenRuhe() { let p; do { p = glockenReihe; await p; } while (p !== glockenReihe); }
 
+/** A5 (23.12, clé glocke:erledigt_sieben_1223) : l'étape suivante ferme les cloches de l'étape d'avant du MÊME modèle ; dans la file, donc avant les neuves. */
+const alteWeg = (id) => { if (erledigtSiebenAn()) imHintergrund(() => glockenErledigtWo(["qm_freigabe"], (n) => [`qm-freigabe:${id}:`, `qm-freigabe-zurueck:${id}:`].some((p) => String(n.id).startsWith(p))), "[qm-freigabe] alte Glocken"); };
 const nurObjekt = (roh) => (roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {});
 
 const _qmFreigabeRoh = {
   /** Toutes les libérations, par modèle. */
-  async liste() {
-    return nurObjekt(await sGet(QM_FREIGABEN_KEY, null));
+  async liste() {   // P1 23.12 : une lecture tombée lève — l'écran ne la dit plus « offen »
+    return nurObjekt(await gelesenOderFehler(QM_FREIGABEN_KEY));
   },
 
   /** Libérer UNE version d'un modèle. La version doit être celle que la
@@ -157,7 +159,7 @@ const _qmFreigabeRoh = {
       ref: id, vorher: freigabeAlsText(vorher), nachher: freigabeAlsText(freigabe),
       details: { vorlage: id, version: v },
     });
-    for (const an of QM_FREIGABE_MELDEN_AN) {
+    alteWeg(id); for (const an of QM_FREIGABE_MELDEN_AN) {
       if (an === rolle) continue;
       await melde({
         an: "dispo:" + an, typ: "qm_freigabe", prioritaet: "info",
@@ -193,7 +195,7 @@ const _qmFreigabeRoh = {
       details: { vorlage: id, version: vorher.version },
     });
     const jetzt = new Date().toISOString();
-    for (const an of QM_FREIGABE_MELDEN_AN) {
+    alteWeg(id); for (const an of QM_FREIGABE_MELDEN_AN) {
       if (an === rolle) continue;
       await melde({
         an: "dispo:" + an, typ: "qm_freigabe", prioritaet: "wichtig",

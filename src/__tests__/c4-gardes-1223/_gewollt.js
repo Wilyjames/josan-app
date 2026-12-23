@@ -1,0 +1,126 @@
+// C4-GARDES (23.12.2026, c4/app-gardes-1223) — LISTE FERMÉE des lignes changées EXPRÈS par les lots de « app entière », dans des fichiers que des
+// bancs d'autres lots comparent ligne à ligne à une version ancienne. [lignes d'aujourd'hui, lignes d'avant (production h96i, 7bed6130f5b)], entières,
+// mot pour mot. `vorGewollt` rend le fichier d'avant ces lots ; une ligne absente ou trouvée deux fois lève : NON PROUVÉ. Tout autre écart reste rouge.
+export const GEWOLLT = Object.freeze({
+  // A5 lot 2 (9563903711d) : les conversations privées dans « Neu im Team »
+  "src/modules/maHeute/components/NeuInTeamQuellen.jsx": [
+    [["import { neuInTeamGemischt, teamUngelesenSumme } from \"../logic.js\"; import { useTeamRest } from \"../teamRest.js\"; import { usePrivatFaeden } from \"../../chat/privatFaeden.js\";"],
+      ["import { neuInTeamGemischt, teamUngelesenSumme } from \"../logic.js\"; import { useTeamRest } from \"../teamRest.js\";"]],
+    [["export default function NeuInTeamQuellen({ data, name, me, msgs = [], dispoUngelesen = 0, onTeam, nurLesen = false }) {"],
+      ["export default function NeuInTeamQuellen({ data, name, me, msgs = [], dispoUngelesen = 0, onTeam }) {"]],
+    [["  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest(); const privat = usePrivatFaeden(baustellen, name, michId, { aus: !!nurLesen }).liste;   // nuit 1121 : 0 sous AUS", "  const liste = neuInTeamGemischt({ dispoMsgs: msgs, maId: michId || \"\", michId, name, abteilungen: abt, privat,"],
+      ["  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest();   // nuit 1121 : 0 sous AUS", "  const liste = neuInTeamGemischt({ dispoMsgs: msgs, maId: michId || \"\", michId, name, abteilungen: abt,"]],
+    [["  return <NeuInTeam eintraege={liste} ungelesen={teamUngelesenSumme({ dispo: dispoUngelesen, schichten: unread, privat, abteilungen: abt, rest })} onTeam={onTeam} {...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;"],
+      ["  return <NeuInTeam eintraege={liste} ungelesen={teamUngelesenSumme({ dispo: dispoUngelesen, schichten: unread, abteilungen: abt, rest })} onTeam={onTeam} {...(keinFalschesGruenAn() && qs.some((q) => q && q.isError) ? { nichtGelesen: true } : {})} />;"]],
+  ],
+  // A5 lot 2 (9563903711d) : les conversations privées, tous les fils comptés, « Im Team lesen » ouvre le fil
+  "src/modules/ma-design/neuInTeamDaten.js": [
+    [["import { neuInTeamGemischt, teamUngelesenSumme } from \"../maHeute/logic.js\"; import { useTeamRest } from \"../maHeute/teamRest.js\"; import { usePrivatFaeden } from \"../chat/privatFaeden.js\"; import { dossierAuditAn, dossierAuditGefallen } from \"../../lib/dossierAudit1219.js\";"],
+      ["import { neuInTeamGemischt, teamUngelesenSumme } from \"../maHeute/logic.js\"; import { useTeamRest } from \"../maHeute/teamRest.js\"; import { dossierAuditAn, dossierAuditGefallen } from \"../../lib/dossierAudit1219.js\";"]],
+    [["  const unread = useSchichtUnread((baustellen || []).map((b) => b.id), michId);   // A5 : TOUS ses fils, comme la pastille Team (H5) — avec six fils, la carte disait « alles gelesen » sous une pastille rouge", "  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest(); const privat = usePrivatFaeden(baustellen, name, michId, { aus: !q || !!q.nurLesen }).liste; const fadenFehler = dossierAuditGefallen(offen.map((b) => \"chat:konv:\" + b.id + \"*\"));   // nuit 1121 : 0 sous AUS · fix:dossier_audit_1219 : un fil tombé passe par sGet (repli { messages: [] }, jamais isError), le registre des Lesefehler le sait ; AUS : aucune clé suivie"],
+      ["  const unread = useSchichtUnread(offen.map((b) => b.id), michId);", "  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest(); const fadenFehler = dossierAuditGefallen(offen.map((b) => \"chat:konv:\" + b.id + \"*\"));   // nuit 1121 : 0 sous AUS · fix:dossier_audit_1219 : un fil tombé passe par sGet (repli { messages: [] }, jamais isError), le registre des Lesefehler le sait ; AUS : aucune clé suivie"]],
+    [["  const eintraege = neuInTeamGemischt({ dispoMsgs: q.msgs || [], maId: michId || \"\", michId, name, abteilungen: abt, privat, jetzt: new Date(),"],
+      ["  const eintraege = neuInTeamGemischt({ dispoMsgs: q.msgs || [], maId: michId || \"\", michId, name, abteilungen: abt, jetzt: new Date(),"]],
+    [["  return { eintraege, ungelesen: teamUngelesenSumme({ dispo: q.teamUngelesen || 0, schichten: unread, privat, abteilungen: abt, rest }),", "    ...(q.onTeamFaden ? { onFaden: (e) => { const z = (e && e.ziel) || {}; q.onTeamFaden(z.konvId ? { konvId: z.konvId, von: z.von } : { dispo: true }); } } : {}),   // A5 : « Im Team lesen » ouvre CE fil"],
+      ["  return { eintraege, ungelesen: teamUngelesenSumme({ dispo: q.teamUngelesen || 0, schichten: unread, abteilungen: abt, rest }),"]],
+  ],
+  // A5 (9983052f36e) : dans une conversation neuve la bulle part avant l'Umfrage, le Termin ou la voix ; l'objet posé se relit tout de suite ; A2 lot 10 (fd2eb1a30bb), clé éteinte : la Baustelle du jour
+  "src/modules/chat/components/MaChatSchichten.jsx": [
+    [["import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; import { useUmfragen } from \"../useUmfragen.js\"; import { neueUmfrageId, umfrageText } from \"../umfragen.js\"; import { mitFaden } from \"../fadenZuerst.js\";"],
+      ["import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; import { useUmfragen } from \"../useUmfragen.js\"; import { neueUmfrageId, umfrageText } from \"../umfragen.js\";"]],
+    [["      <MaEinreichen tt={tt} nurLesen={nurLesen} plan={{ data, name, maId: michId || \"\" }} onWahl={oeffneEinreichen}"],
+      ["      <MaEinreichen tt={tt} nurLesen={nurLesen} onWahl={oeffneEinreichen}"]],
+    [["  const [objekte, setObjekte] = useState(0);   // A5 (23.12) : +1 après chaque objet posé — la carte se relit tout de suite, pas 30 s plus tard", "  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length + objekte, ichName: name, nurLesen,   // MJ-V2"],
+      ["  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2"]],
+    [["  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length + objekte, ichName: name, nurLesen,   // MJ-V3"],
+      ["  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3"]],
+    [["    // A5 (23.12) : dans une conversation neuve, la bulle d'abord — le serveur refuse l'objet d'un fil qui n'existe pas (fadenZuerst.js).", "    const r = await mitFaden(aktiv.konvId, { anlegen: () => um.anlegen(id, wert), senden: () => konv.senden({ text: umfrageText(wert.frage, wert.optionen), umfrageId: id,"],
+      ["    await um.anlegen(id, wert);", "    const r = await konv.senden({ text: umfrageText(wert.frage), umfrageId: id,"]],
+    [["      sendeSchluessel: \"umfrage:\" + id }, { nurLesen }) });"],
+      ["      sendeSchluessel: \"umfrage:\" + id }, { nurLesen });"]],
+    [["    umfrageIdRef.current = null; setUmfrageNeu(false); setUmfrageFehlerText(\"\"); setObjekte((n) => n + 1);"],
+      ["    umfrageIdRef.current = null; setUmfrageNeu(false); setUmfrageFehlerText(\"\");"]],
+    [["    const ablegen = async () => { try { await spracheRepository.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }"],
+      ["    try { await spracheRepository.ablegen(aktiv.konvId, id, { blob: e.blob, mime: e.mime, dauerMs, welle }); }"]],
+    [["    } };", "    const r = await mitFaden(aktiv.konvId, { anlegen: ablegen, senden: () => konv.senden({ text: spracheText(dauerMs), sprache: { id, dauerMs, welle },"],
+      ["    }", "    const r = await konv.senden({ text: spracheText(dauerMs), sprache: { id, dauerMs, welle },"]],
+    [["      sendeSchluessel: \"sprache:\" + id }, { nurLesen }) });"],
+      ["      sendeSchluessel: \"sprache:\" + id }, { nurLesen });"]],
+    [["    const r = await mitFaden(aktiv.konvId, { anlegen: () => ter.anlegen(id, wert), senden: () => konv.senden({ text: terminText(wert.titel, wert.beginn), terminId: id,"],
+      ["    await ter.anlegen(id, wert);", "    const r = await konv.senden({ text: terminText(wert.titel, wert.beginn), terminId: id,"]],
+    [["      sendeSchluessel: \"termin:\" + id }, { nurLesen }) });"],
+      ["      sendeSchluessel: \"termin:\" + id }, { nurLesen });"]],
+    [["    terminIdRef.current = null; setTerminNeu(false); setUmfrageFehlerText(\"\"); setObjekte((n) => n + 1);"],
+      ["    terminIdRef.current = null; setTerminNeu(false); setUmfrageFehlerText(\"\");"]],
+    // SRV1 (15930535216, déjà en production) : rien demandé au serveur pour un fil sans message ; défait APRÈS les lignes d'A5 ci-dessus
+    [["  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length });   // B.ma2 t-1 ; SRV1 (23.12) : un fil sans message n'existe pas encore au serveur (403) et n'a ni Status, ni Umfrage, ni Termin : rien n'est demandé"],
+      ["  const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length });   // B.ma2 t-1"]],
+    [["  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2"],
+      ["  const um = useUmfragen(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V2"]],
+    [["  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId || !konv.list.length, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3"],
+      ["  const ter = useTermine(aktiv.konvId, { aus: !aktiv.konvId, stand: konv.list.length, ichName: name, nurLesen,   // MJ-V3"]],
+  ],
+  // A5 (9983052f36e) : on vote et on dit oui dans le fil de tous les jours
+  "src/modules/maTeamB1/TeamFil.jsx": [
+    [["//  DÉCIDÉ : CRÉER une Umfrage ou un Termin, Korrektur/Zurückziehen et la feuille « Anträge & Belege » restent dans"],
+      ["//  DÉCIDÉ : Umfrage, Termin, Sprachnachricht, Korrektur/Zurückziehen et la feuille « Anträge & Belege » restent dans"]],
+    [["import \"./team-sprache.css\";", "// A5 (23.12) : la carte d'une Umfrage / d'un Termin se touche ICI — avant, la bulle ne montrait que « 📊 Umfrage: … », sans réponse à toucher", "// (il fallait deviner « Alle Funktionen »). Mêmes cartes, mêmes crochets que ChatFil ; créer reste dans « Alle Funktionen ».", "import { UmfrageKarte } from \"../chat/components/ChatUmfrage.jsx\"; import { useUmfragen } from \"../chat/useUmfragen.js\";", "import { TerminKarte } from \"../chat/components/ChatTermin.jsx\"; import { useTermine } from \"../chat/useTermine.js\";"],
+      ["import \"./team-sprache.css\";"]],
+    [["  && a.um === b.um && a.ter === b.ter && a.rk.aus === b.rk.aus && a.rk.gesten === b.rk.gesten && a.rk.waehlen === b.rk.waehlen"],
+      ["  && a.rk.aus === b.rk.aus && a.rk.gesten === b.rk.gesten && a.rk.waehlen === b.rk.waehlen"]],
+    [["const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen, um = null, ter = null, gesten = null, onKarte = null, kvKey }) {"],
+      ["const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen }) {"]],
+    [["        <span className=\"mx-txt\">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt(\"Gelöscht\")", "          : um ? <UmfrageKarte um={um} tt={tt} gesperrt={zu} onWaehlen={gesten.waehlen} onSchliessen={gesten.schliessen} />", "          : ter ? <TerminKarte termin={ter} tt={tt} gesperrt={zu} onZusagen={gesten.zusagen} onAbsagen={gesten.absagen} /> : <NachrichtText text={m.text} tt={tt} />}</span>{!zu && onKarte && !um && !ter && (m.umfrageId || m.terminId) ? <button type=\"button\" className=\"mx-btn line sm\" data-anker=\"ma-team-b1.karte-antworten\" onClick={onKarte}>{tt(m.umfrageId ? \"Abstimmen\" : \"Zusagen\")}</button> : null}"],
+      ["        <span className=\"mx-txt\">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt(\"Gelöscht\") : <NachrichtText text={m.text} tt={tt} />}</span>"]],
+    [["  const anzahl = konv.list.length; const spr = activeLocale();", "  // A5 : lues seulement si le fil porte une Umfrage / un Termin (sinon aucune requête) ; un refus se dit sous le fil", "  const objektFehler = (e) => setHinweis(\"fehler:\" + (e && e.code === \"42501\" ? \"Dafür fehlt die Berechtigung.\" : \"Das hat nicht geklappt — bitte erneut versuchen.\"));", "  const um = useUmfragen(aktiv.konvId, { aus: !konv.list.some((m) => m.umfrageId), stand: anzahl, ichName: name, nurLesen, onFehler: objektFehler });", "  const ter = useTermine(aktiv.konvId, { aus: !konv.list.some((m) => m.terminId), stand: anzahl, ichName: name, nurLesen, onFehler: objektFehler });", "  const gesten = { waehlen: um.waehlen, schliessen: um.schliessen, zusagen: ter.zusagen, absagen: ter.absagen };"],
+      ["  const anzahl = konv.list.length; const spr = activeLocale();"]],
+    [["          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau}", "            um={m.umfrageId ? um.von(m.umfrageId) : null} ter={m.terminId ? ter.von(m.terminId) : null} gesten={gesten} onKarte={onVoll} kvKey={\"chat:konv:\" + aktiv.konvId} />;"],
+      ["          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} />;"]],
+  ],
+  // A5 lot 9 (69db723a635) : la cloche à l'Einsatzleitung, clé éteinte
+  "src/modules/maTeamB1/DispoFaden.jsx": [
+    [["import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from \"./dispoFaden.js\"; import { maNachrichtLaeuten, maNachrichtWeg } from \"../notifications/maNachrichtGlocke.js\";"],
+      ["import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from \"./dispoFaden.js\";"]],
+    [["    await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {", "      maNachrichtLaeuten(n);   // A5 : cloche à l'Einsatzleitung (glocke:ma_nachricht_buero_1223, AUS : rien)"],
+      ["    await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {"]],
+    [["    if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer", "    if (r.ok) maNachrichtWeg([m]);"],
+      ["    if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer"]],
+  ],
+  // A3 lots 2 et 4 (7bbb85cc5de, 0e2e1334ea1) : motifs réservés, heure des check-ins
+  "src/modules/antraege/components/SonstigeAntraegeBereich.jsx": [
+    [["import { dateLabel, berlinZeit } from \"../../../lib/dates.js\"; import { useTauschAutoUmsetzen } from \"../../autopilotPlanung/tauschAuto.js\";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)"],
+      ["import { dateLabel } from \"../../../lib/dates.js\"; import { useTauschAutoUmsetzen } from \"../../autopilotPlanung/tauschAuto.js\";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)"]],
+    [["const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : \"—\"); const zeitLbl = (iso) => (iso ? berlinZeit(iso) : \"—\");   // A3 23.12 : un check-in est une HEURE (de Berlin), pas un jour"],
+      ["const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : \"—\");"]],
+    [["    let f; try { f = await getFile(a.dateiId); } catch (e) { return toast && toast(tt((e && e.message) || \"Datei konnte nicht geladen werden\"), \"err\"); }", "    if (!f) { setDateiGeprueft(true); return toast && toast(tt(\"Datei nicht gefunden — Entscheidung ohne Dokument möglich\"), \"warn\"); }   // A3-PERSONAL 23.12 : comme l'AU (App.jsx openAU), une pièce perdue ne bloque plus la décision pour toujours"],
+      ["    const f = await getFile(a.dateiId);", "    if (!f) return toast && toast(tt(\"Datei nicht gefunden\"), \"err\");"]],
+    [["                <div className=\"kf-item-z\"><span>🕒 {zeitLbl(zeit)}</span></div>"],
+      ["                <div className=\"kf-item-z\"><span>🕒 {tagLbl(zeit)}</span></div>"]],
+    [["                  <div className=\"kf-item-z\"><span>🕒 {zeitLbl(c.am)}</span>"],
+      ["                  <div className=\"kf-item-z\"><span>🕒 {tagLbl(c.am)}</span>"]],
+    [["                      ↩ {zeitLbl(k.amAlt)} → {zeitLbl(k.amNeu)} — {k.grund}"],
+      ["                      ↩ {tagLbl(k.amAlt)} → {tagLbl(k.amNeu)} — {k.grund}"]],
+  ],
+  // A4 (5c8c391b2d1) : la voiture attribuée pour une période se dit
+  "src/modules/fuhrpark/components/FahrzeugAkte.jsx": [
+    [["import { berlinTag, heuteIso } from \"../../../lib/dates.js\";"],
+      ["import { berlinTag } from \"../../../lib/dates.js\";"]],
+    [["import { fahrtenJeFahrzeug, fahrzeugNutzungssperre, fahrzeugWarnung, befristetZugeordnet } from \"../logic.js\";"],
+      ["import { fahrtenJeFahrzeug, fahrzeugNutzungssperre, fahrzeugWarnung } from \"../logic.js\";"]],
+    [["  const oeffne = (x) => setOffen(x); const befristet = befristetZugeordnet(fp.zuordnungen, f, heuteIso());   // A4 23.12"],
+      ["  const oeffne = (x) => setOffen(x);"]],
+    [["        <div className=\"fz-akte-kachel\"><span>{tt(\"Fahrer laut Fuhrpark\")}</span><b>{f.mitarbeiterId ? maName(f.mitarbeiterId) || \"—\" : befristet ? tt(\"kein fester Fahrer\") : tt(\"frei\")}</b>{befristet && <small>{tt(\"bis\")} {datumDe(befristet.bis)}: {befristet.name || maName(befristet.maId) || tt(\"eine Person\")}</small>}</div>"],
+      ["        <div className=\"fz-akte-kachel\"><span>{tt(\"Fahrer laut Fuhrpark\")}</span><b>{f.mitarbeiterId ? maName(f.mitarbeiterId) || \"—\" : tt(\"frei\")}</b></div>"]],
+  ],
+});
+
+/** Le fichier `pfad` (texte `txt`) sans les lignes voulues de la liste. Un fichier hors de la liste revient tel quel. */
+export function vorGewollt(pfad, txt) {
+  let s = "\n" + txt + "\n";
+  for (const [neu, alt] of GEWOLLT[pfad] || []) {
+    const n = "\n" + neu.join("\n") + "\n", x = s.split(n);
+    if (x.length !== 2) throw new Error(`NON PROUVÉ : ${pfad} : ligne voulue trouvée ${x.length - 1} fois : ${neu[0].slice(0, 80)}`);
+    s = x.join("\n" + alt.join("\n") + "\n");
+  }
+  return s.slice(1, -1);
+}

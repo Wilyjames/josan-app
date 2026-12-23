@@ -6,7 +6,7 @@
 //  A6 (23.12) : ce qui est OUVERT (Bestätigung, Ist-Zeiten) vient des listes de la clôture (`abschluss/offen.js`), dont l'écran montre la longueur.
 //  Les Schichten payées (`zeilen`) ne le savent pas : une Schicht non confirmée n'a pas d'heures payées, elle y manque.
 // ============================================================
-import { clean } from "../../../lib/format.js";
+import { clean, euro } from "../../../lib/format.js";
 import { normalisieren } from "../../../lib/assistent/lesehilfe.js";
 import { PRUEF_URSACHE, pruefGruppen, gemischteStunden, lohnZeilenAus, lohnAnomalien, pruefPunkte } from "../../lohn/pruefassistent.js";
 import { personenIm } from "../gemeinsam/namen.js";
@@ -145,7 +145,7 @@ export function pruefAntwort(frage, welt) {
   if (/\bsimulier|\bohne die offenen\b/.test(n)) {
     const o = ohneOffene({ res, zeilen, punkte }); if (!o) return antwort("Der Lohn dieses Monats ist hier nicht gelesen.");
     const s = summe(res);
-    return antwort("Der Monat ohne die offenen Punkte", [{ text: `Brutto gesamt: ${eur(s.brutto)} € → ${eur(o.brutto)} €` }, { text: `Stunden: ${zahl(s.stunden)} h → ${zahl(o.stunden)} h` }, { text: `Herausgenommen: ${o.schichten} Schichten${o.personen.length ? ` (${o.personen.join(", ")})` : ""}` }, ...(o.ohneSatz ? [{ text: `${o.ohneSatz} Personen ohne Stundensatz bleiben mit 0 € drin: ihr Betrag ist noch nicht berechenbar.` }] : [])], { hinweis: `Nur durchgerechnet. Am Lohn ändert sich nichts. Zuschläge auf den ganzen Monat sind nicht neu verteilt.${offen && offen.bestaetigung && offen.bestaetigung.length ? ` ${anz(offen.bestaetigung.length, "nicht bestätigte Schicht ist", "nicht bestätigte Schichten sind")} in beiden Zahlen nicht enthalten.` : ""}` });
+    return antwort("Der Monat ohne die offenen Punkte", [{ text: `Brutto gesamt: ${euro(s.brutto)} → ${euro(o.brutto)}` }, { text: `Stunden: ${zahl(s.stunden)} h → ${zahl(o.stunden)} h` }, { text: `Herausgenommen: ${o.schichten} Schichten${o.personen.length ? ` (${o.personen.join(", ")})` : ""}` }, ...(o.ohneSatz ? [{ text: `${o.ohneSatz} Personen ohne Stundensatz bleiben mit 0 € drin: ihr Betrag ist noch nicht berechenbar.` }] : [])], { hinweis: `Nur durchgerechnet. Am Lohn ändert sich nichts. Zuschläge auf den ganzen Monat sind nicht neu verteilt.${offen && offen.bestaetigung && offen.bestaetigung.length ? ` ${anz(offen.bestaetigung.length, "nicht bestätigte Schicht ist", "nicht bestätigte Schichten sind")} in beiden Zahlen nicht enthalten.` : ""}` });
   }
   if (/\buberstunden|\bueberstunden/.test(n)) {
     if (!res) return antwort("Der Lohn dieses Monats ist hier nicht gelesen.");

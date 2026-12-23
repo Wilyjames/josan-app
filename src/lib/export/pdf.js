@@ -8,7 +8,7 @@
 //  (kein Gewicht im Haupt-Bundle — Anforderung „200 Mitarbeiter,
 //  Cache/Speicher"). Reine I/O-Schicht; der Aufbau ist in dokument.js.
 // ============================================================
-import { FARBEN, FIRMA, LOGO_GOLD, rgb } from "./brand.js"; import { winAnsiSchuetzen } from "./winansi.js";
+import { FARBEN, FIRMA, LOGO_GOLD, rgb } from "./brand.js"; import { winAnsiSchuetzen } from "./winansi.js"; import { tt } from "../../i18n.js";
 
 const M = 40;               // Seitenrand
 const BAND_H = 58;          // Höhe Kopfband
@@ -34,6 +34,9 @@ function einzeilig(doc, text, maxW, fs, minFs) {
   }
   return t;
 }
+
+/** A6 23.12 — un montant ne se coupe pas entre le chiffre et « € » / « % » : l'espace devient insécable, la colonne garde sa place. */
+export const betragGanz = (z) => (typeof z === "string" ? z.replace(/(\d) (?=[€%](?:\s|$))/g, "$1\u00A0") : z);
 
 /** Zeichnet Kopfband (+ Meta auf Seite 1) und Fußzeile auf EINE Seite. */
 function rahmen(doc, dok, seite, gesamt, logoBild) {
@@ -376,20 +379,25 @@ export async function baueDokument(dok) {
         }
       }
     } else if (block.typ === "tabelle") {
+      if (y + (block.titel ? 24 : 0) + 64 > pageBottom && y > marginTopCont) { doc.addPage(); y = marginTopCont; }   // 23.12.2026 : un en-tête ne reste pas seul en bas, il lui faut la place d'une ligne
       if (block.titel) y = blockTitel(block.titel, y);
       const columnStyles = {};
       block.ausrichtung.forEach((a, i) => { columnStyles[i] = { halign: AUSR[a] || "left" }; });
       autoTable(doc, {
         startY: y,
         head: [block.kopf],
-        body: block.zeilen.length ? block.zeilen : [block.kopf.map(() => "—")],
-        foot: block.summe ? [block.summe] : undefined,
+        body: block.zeilen.length ? block.zeilen.map((z) => z.map(betragGanz)) : [[{ content: tt("Keine Einträge"), colSpan: block.kopf.length, styles: { halign: "left" } }]],   // A6 23.12 : « — » partout ne disait pas si la liste est vide ou illisible
+        foot: block.summe ? [block.summe.map(betragGanz)] : undefined, showFoot: "lastPage",   // A6 23.12 : le total général revenait en bas de CHAQUE page, comme un total de page faux
         margin: { left: M, right: M, top: marginTopCont, bottom: FUSS_RES + 6 },
         tableWidth: contentW,
+        // 23.12.2026 : « Summe » au bas de CHAQUE page se lisait comme le total de la page ; elle ne vient qu'une fois, à la fin.
+        // Une ligne ne se coupe plus entre deux pages (plus haute qu'une page, elle continue, rien ne se perd).
+        showFoot: "lastPage", rowPageBreak: "avoid",
         styles: {
           font: "helvetica", fontSize: 8, cellPadding: { top: 4, right: 6, bottom: 4, left: 6 },
           textColor: rgb(FARBEN.ink), lineColor: rgb(FARBEN.line), lineWidth: 0.5, overflow: "linebreak",
         },
+        bodyStyles: block.zeilenHoehe ? { minCellHeight: block.zeilenHoehe } : {},   // A6 23.12 : une case à signer a la place d'une signature
         headStyles: {
           fillColor: rgb(block.akzent ? block.akzent.replace(/^#/, "") : FARBEN.navy),
           textColor: rgb(FARBEN.goldSoft), fontStyle: "bold", fontSize: 8, lineColor: rgb(FARBEN.navy2), lineWidth: 0.5,

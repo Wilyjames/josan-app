@@ -103,7 +103,7 @@ export const PERSONEN = {
       const vorn = alle.filter((a) => a.typ !== "vorschuss"), lohn = alle.length - vorn.length;
       const abw = x.q.antraege.filter((a) => lebt(a) && abwesenheitUnentschieden(a.status) && istPerson(x, a.name, a.maId || a.mitarbeiterId));
       const andere = vorn, grenze = ["Beträge und Gründe nenne ich hier nicht.", lohn ? `Dazu ${zahlWort(lohn, "Antrag", "Anträge")} aus dem Lohn, hier nicht gezählt.` : ""].filter(Boolean).join(" ");
-      const wort = (a) => (["urlaub", "krank"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
+      const wort = (a) => (["urlaub", "krank", "abwesend"].includes(a.typ) ? "Abwesenheit" : a.typ === "zeit" || a.typ === "zeitmeldung" ? "Zeitmeldung" : "Antrag");
       const zeilen = [...abw.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name) || "ohne Namen"}: ${wort(a)}${a.von ? ` ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}` : ""}` })),
         ...andere.map((a) => ({ seit: txt(a.createdAt || a.ts), text: `${txt(a.name || a.maName) || nameVon(x, a.mitarbeiterId || a.maId)}: ${typInfo(a.typ).label}` }))]
         .sort((a, b) => a.seit.localeCompare(b.seit)).map((l) => ({ text: `${l.text}${l.seit ? `, eingegangen ${zeitpunkt(l.seit)}` : ""}`, ziel }));

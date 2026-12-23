@@ -22,7 +22,7 @@ import { aufAenderung, wacheStarten } from "../repository.js";
 import { knopfStand } from "../knopfStand.js";
 import BautagebuchEintrag from "./BautagebuchEintrag.jsx";
 
-export default function BautagebuchKnopf({ schicht, me, nurLesen = false, toast = null, an = null }) {
+export default function BautagebuchKnopf({ schicht, me, nurLesen = false, toast = null, an = null, klasse = "mc-btn" }) {
   const [offen, setOffen] = useState(false);
   const ein = an == null ? schalterAn(BAUTAGEBUCH_SCHALTER) : !!an;
   const sichtbar = !!(ein && !nurLesen && schicht && schicht.binSakra);
@@ -37,10 +37,11 @@ export default function BautagebuchKnopf({ schicht, me, nurLesen = false, toast 
   }, [sichtbar]);
   if (!sichtbar) return null;
   return (<>
-    <button type="button" className="mc-btn" onClick={() => setOffen(true)} data-stand={stand || undefined}
+    <button type="button" className={klasse} onClick={() => setOffen(true)} data-stand={stand || undefined}
       title={stand === "wartet" ? tt(OHNE_NETZ_TEXT) : undefined}>
       📓 {tt("Bautagebuch")}{stand === "abgelehnt" && <b role="status"> · ⚠ {tt("Vom Server abgelehnt")}</b>}{stand === "wartet" && <span role="status"> ⏳</span>}
     </button>
+    {stand ? <p className="mx-hint2" data-anker="bautagebuch.wartet">{tt(stand === "wartet" ? OHNE_NETZ_TEXT : "Das Büro hat deinen Eintrag nicht bekommen. Öffne ihn, dort steht der Grund, und sende ihn neu.")}</p> : null}
     {offen && <BautagebuchEintrag schicht={schicht} me={me} toast={toast} onClose={() => setOffen(false)} />}
   </>);
 }

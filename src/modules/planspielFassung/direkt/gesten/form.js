@@ -1,5 +1,5 @@
 // Z_gesten: zu jedem Handgriff der Seite sein Bildschirm in der App, so nah am Ding wie die App es kann; zu jedem Ding ohne Handgriff der Grund. Rein.
-//   z  [[Pfad, Name des Bildschirms, am Ding? 1/0, [Montag, Kasten, Tag]?], …]   der vierte Wert öffnet genau diesen Leistungsnachweis
+//   z  [[Pfad, Name des Bildschirms, am Ding? 1/0, [Montag, Kasten, Tag]? | 0, 1?], …]   der vierte Wert öffnet genau diesen Leistungsnachweis ; der fünfte: Dieses Profil hat den Bildschirm nicht
 //   o  { [Ding]: [Nummer in z je Handgriff] }                                    gleiche Reihenfolge wie D1.o[Ding].h
 //   w  { [Ding]: [Grund, Nummer in z] }                                          nur Dinge ohne Handgriff
 //   n  { Handgriff: Nummer in z }                                                Handgriffe ohne Ding (Fälle)
@@ -40,10 +40,10 @@ export function grund(o) {
   return `Die App hat hier keinen eigenen Handgriff.${wer ? ` Dran ist: ${wer}.` : ''}${fehlt && !/^nichts/i.test(fehlt) ? ` Offen: ${fehlt.replace(/\.$/, '')}.` : ''}`
 }
 
-/** @param {{ D1: object, DINGE: { o: object, h: string }[][], montag: string, schritt?: (ablauf: string, nr: number) => string }} e  schritt: das Fenster eines Schritts im Katalog der Abläufe ('' = unbekannt) */
-export function gestenForm({ D1, DINGE, montag, schritt = () => '' }) {
+/** @param {{ offen?: (view: string) => boolean, D1: object, DINGE: { o: object, h: string }[][], montag: string, schritt?: (ablauf: string, nr: number) => string }} e  schritt: das Fenster eines Schritts im Katalog der Abläufe ('' = unbekannt) */
+export function gestenForm({ D1, DINGE, montag, schritt = () => '', offen = () => true }) {
   const amSchritt = (x) => { const m = /^ablauf:(?:\w+:)?funktion_folge:([^:]+):.*:(\d+)$/.exec((x && x.id) || ''); return m ? pfadAus(schritt(m[1], +m[2])) : '' }
-  const z = [], zm = new Map(), nr = (view, p, genau, ln = null) => { const q = [p, schirmName(view), genau, ...(ln ? [ln] : [])], k = JSON.stringify(q); if (!zm.has(k)) { zm.set(k, z.length); z.push(q) } return zm.get(k) }
+  const z = [], zm = new Map(), nr = (view, p, genau, ln = null) => { const q = [p, schirmName(view), genau, ...(offen(view) ? (ln ? [ln] : []) : [ln || 0, 1])], k = JSON.stringify(q); if (!zm.has(k)) { zm.set(k, z.length); z.push(q) } return zm.get(k) }
   const setz = (roh, o) => { const { p, genau, ln } = platz(roh, o, montag); return nr(adresseLesen(p).view, p, genau, ln) }
   /* mehrere Dinge der App hinter einem Ding der Seite: zeigen sie auf Verschiedenes, bleibt nur der Bildschirm mit der Woche */
   const eins = (l) => { const u = [...new Set(l)]; if (u.length === 1) return u[0]; const a = adresseLesen(z[u[0]][0]), kw = u.every((i) => adresseLesen(z[i][0]).kw === a.kw); return nr(a.view, adresseNormal({ view: a.view, kw: kw ? a.kw : null }), 0) }

@@ -57,11 +57,11 @@ function bank(n = 20) {
   const addWeek = ausApp("const addWeek=", "  // n°105 : « ce n'est plus", {
     ...gemeinsam, frisch: { current: d }, normSd: (x) => x,
     // d9c0e7cda9 : addWeek lit jahrFrei et la clé AUS plan:woche_jahr_garde (absente = aus).
-    jahrFrei: { current: null }, kastenKarte: () => ({}),
+    jahrFrei: { current: null }, verankerRef: { current: null }, kastenKarte: () => ({}), wocheNichtGelesen: () => false, WOCHE_NICHT_GELADEN_TEXT: "",
   });
   const copyWeek = ausApp("const copyWeek=", "const loadFile=(f)=>{", {
     ...gemeinsam, logEreignis: async () => {}, kopieDurchDieTuer, wocheMitNeuenSids, zeilenIdsVergeben,
-    reihenfolgeFuerKopie, kopierRef: { current: null }, kontingentWocheSperre,
+    reihenfolgeFuerKopie, kopierRef: { current: null }, verankerRef: { current: null }, kontingentWocheSperre,
   });
   return { addWeek, copyWeek, persistAll, zaehler, etat: () => d, toasts };
 }

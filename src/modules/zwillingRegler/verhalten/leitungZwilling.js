@@ -16,14 +16,14 @@
 //   · la chaîne Beauftragt → … → Bilanz, sa lücke et son goulot ; un maillon non mesuré est dit « nicht gemessen » ;
 //   · les AUSNAHMEN : chaque perte d'un chantier à un maillon, puis chaque condition de la file qui bloque des heures.
 // ============================================================
-import { tageText } from "../../../lib/einFenster1222.js";
+import { tageText } from "../../../lib/einFenster1222.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
 import { ketteSumme, wocheMessen, bedingungenMessen, GLIEDER } from "../stundenKette.js";
 import { istUeberfaellig, massgeblicheFrist, istArchiviert, berichtStatus } from "../../koordination/logic.js";
 
 const TAG_MS = 86400000;
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
 const OFFEN = new Set(["offen", "zugewiesen", "in_arbeit", "blockiert", "unzureichend"]);
-const fmtH = (h) => String(Math.round((Number(h) || 0) * 10) / 10).replace(".", ",");
+const fmtH = (h) => { const n = Math.round((Number(h) || 0) * 10) / 10; return vorhersageZahl(String(n).replace(".", ","), n); };
 
 /** Ce qui rend une Aufgabe bloquante, en mots ; [] si rien. */
 export function aufgabeHemmnis(t, jetzt = new Date()) {
@@ -98,14 +98,14 @@ export function kettenBefund({ week = null, lnState = null, faelle = [], heute =
     const vor = [...k.glieder.slice(0, g.nr - 1)].reverse().find((x) => x.gemessen);
     for (const p of g.jeProjekt) {
       zeilen.push({ key: `g${g.nr}|${p.projekt}`, tag: g.label, klein: `Glied ${g.nr}/7`, wer: p.projekt, grund: `−${fmtH(p.verlust)} Std. zwischen ${vor ? vor.label : "Start"} und ${g.label}`,
-        warum: [g.quelle ? `Quelle: ${g.quelle}` : "", `Verantwortlich: ${g.profil}`, tage ? `Gezählt: ${tage}. Eine Schicht zählt, sobald sie beendet ist.` : "Gemessen auf den vergangenen Tagen der Woche — kommende Tage verlieren noch nichts."].filter(Boolean),
+        warum: [g.quelle ? `Quelle: ${g.quelle}` : "", `Verantwortlich: ${DROLE_LABEL[g.profil] || g.profil}`, tage ? `Gezählt: ${tage}. Eine Schicht zählt, sobald sie beendet ist.` : "Gemessen auf den vergangenen Tagen der Woche — kommende Tage verlieren noch nichts."].filter(Boolean),
         ton: engNr === g.nr ? "rot" : "orange", rang: engNr === g.nr ? 0 : 1, verlust: p.verlust });
     }
   }
   for (const b of quelle ? quelle.modell.bed : bedingungenMessen(Array.isArray(faelle) ? faelle : [], m.einsaetze)) {
     if (!b.faelle) continue;
     zeilen.push({ key: `b|${b.key}`, tag: b.label, klein: "Bedingung", wer: `${b.faelle} ${b.faelle === 1 ? "Fall" : quelle ? "Fälle" : "Falle"}`, grund: b.stunden ? `${fmtH(b.stunden)} Std. im Plan blockiert` : "ohne Bezug zu einer Schicht — in Fällen gezählt",
-      warum: [`Verantwortlich: ${b.profil}`], ton: b.stunden ? "orange" : "info", rang: b.stunden ? 2 : 3, verlust: b.stunden || 0 });
+      warum: [`Verantwortlich: ${DROLE_LABEL[b.profil] || b.profil}`], ton: b.stunden ? "orange" : "info", rang: b.stunden ? 2 : 3, verlust: b.stunden || 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (b.verlust - a.verlust));
   const engpass = engNr ? k.glieder[engNr - 1] : null;

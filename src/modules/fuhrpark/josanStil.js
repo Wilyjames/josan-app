@@ -7,7 +7,7 @@ export const JOSAN_CSS = `
 .jf-logo{height:52px;width:auto}
 .jf-firma{display:flex;flex-direction:column;align-items:flex-end;font-size:var(--fs-sm);text-align:right;gap:1px}
 .jf-titel{margin:6px 0 0;font-size:var(--fs-2xl)}
-.jf-unter{margin:2px 0 8px;font-size:var(--fs-md);color:var(--mute,#64748b)}
+.jf-unter{margin:2px 0 8px;font-size:var(--fs-md);color:var(--tx-muted)}
 .jf-ab{border:1px solid var(--line,#e5e7eb);border-radius:10px;padding:10px 12px;margin:10px 0}
 .jf-ab h4{margin:0 0 8px;font-size:var(--fs-md)}
 .jf-zeile{display:grid;grid-template-columns:230px 1fr;gap:6px 12px;align-items:center;padding:4px 0}
@@ -29,6 +29,7 @@ export const JOSAN_CSS = `
 .jf-sig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
 .jf-sig-zu{border:1px dashed var(--line,#cbd5e1);border-radius:8px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:var(--fs-md);color:var(--mute,#64748b)}
 .jf-fuss{font-size:var(--fs-xs);color:var(--mute,#64748b);text-align:center;margin:6px 0 10px}
+@media screen{[data-theme=dark] :is(.jf-unter,.jf-hinweis,.jf-mk,.jf-fuss,.jf-sig-zu){color:var(--tx-muted)}}
 @media (max-width:620px){
  .jf-zeile{grid-template-columns:1fr}
  .jf-mz{grid-template-columns:1fr 60px 60px 60px}

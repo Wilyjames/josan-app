@@ -29,7 +29,7 @@ export const plusTage = (iso, n) => berlinTagPlus(iso, n);
 export const zeitpunkt = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) + " Uhr"; };
 export const tagVon = (instant) => { const d = new Date(instant); return isNaN(d) ? "" : berlinTag(d); };
 export const zahl = (n, stellen = 0) => Number(n).toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
-export const euro = (n) => `${zahl(n, 2)} €`;
+export { euro } from "../../../format.js";
 export const stunden = (min) => `${zahl(min / 60, Number.isInteger(min / 60) ? 0 : 1)} h`;
 export const satz = antwort;
 /** Une personne dite deux fois se compte une fois. */

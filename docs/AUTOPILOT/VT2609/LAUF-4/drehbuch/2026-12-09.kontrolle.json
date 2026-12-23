@@ -4632,16 +4632,7 @@
    "tor": "notificationsRepository.zurueckziehen",
    "torOrt": "src/modules/notifications/repository.js:2028",
    "eingabe": {
-    "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3",
-    "basis": {
-     "art": "rest",
-     "tabelle": "app_state",
-     "methode": "PATCH",
-     "filter": {
-      "key": "eq.state:notifv2"
-     },
-     "quelle": "src/modules/notifications/repository.js:858"
-    }
+    "id": "schicht-zuweisung:m03:23.11-29.11.26:2:3"
    },
    "erwartet": {
     "ergebnis": "refus",

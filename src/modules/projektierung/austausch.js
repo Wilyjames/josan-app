@@ -17,7 +17,8 @@
 //  fichier n'a pas été abîmé ou retouché à la main ; elle n'est pas une
 //  signature : elle ne dit pas QUI l'a écrit.
 // ============================================================
-import { KORREKTUR_FELDER, ZUSTAND, dossierAnlegen, hinweisArt, hinweisSchluessel, korrigieren, optionSetzen, planVon } from "./dossier.js";
+import { KORREKTUR_FELDER, ZUSTAND, blattWertSetzen, dossierAnlegen, gleichePerson, hinweisArt, hinweisSchluessel, korrigieren, optionSetzen, planVon, planende } from "./dossier.js";
+import { FA1_UNTERSCHRIFT_KEY } from "./faAbschnitt1.js";
 
 export const AUSTAUSCH_FORMAT = "josan-projektierung-dossier";
 /** Version du schéma d'échange. 1 = forme d'avant le 16.11.2026 (réglages sous
@@ -33,9 +34,10 @@ const HUELLE_FELDER = ["format", "schema", "erzeugt", "anonym", "pruefsumme", "i
 export const DOSSIER_FELDER = Object.freeze([
   "id", "nummer", "zustand", "version", "modell", "korrekturen", "optionen", "quittiert", "datei", "planer", "pruefer",
   "gepruefterPlan", "angelegt", "geaendert", "spur", "versionen", "uebernahme", "vorgaenger", "zeichnungen", "lesung", "herkunft",
+  "unterschriften", "pruefPerson", "lageplanDatei",
 ]);
 /** Ce qui appartient à la maison d'origine et ne suit pas le dossier importé. */
-const NICHT_UEBERNOMMEN = ["pruefer", "gepruefterPlan", "versionen", "uebernahme", "vorgaenger", "lesung", "spur"];
+const NICHT_UEBERNOMMEN = ["pruefer", "gepruefterPlan", "versionen", "uebernahme", "vorgaenger", "lesung", "spur", "unterschriften", "pruefPerson", "lageplanDatei"];
 
 export const AUSTAUSCH_FEHLER = Object.freeze({
   DATEI_UNLESBAR: "datei_unlesbar", FORMAT_UNBEKANNT: "format_unbekannt", SCHEMA_UNBEKANNT: "schema_unbekannt", SCHEMA_ZU_NEU: "schema_zu_neu",
@@ -98,30 +100,49 @@ export function sha256Hex(text) {
 export const pruefsummeVon = (inhalt) => `sha256:${sha256Hex(kanonisch(inhalt))}`;
 
 // ------------------------------------------------------------
-//  Sans noms : chaque personne devient un rôle. Le Planer et le Prüfer gardent
+//  Sans noms : ni signature, ni nom, téléphone ou courriel saisis dans les
+//  formulaires (Abschnitt 1) ; chaque personne devient un rôle. Le Planer et le Prüfer gardent
 //  leur rôle ; toute autre personne du fil devient « Person 1 », « Person 2 »…
 //  (deux gestes de la même personne restent reconnaissables comme tels).
 // ------------------------------------------------------------
-const PERSON_FELDER = new Set(["von", "planer", "pruefer", "akteur", "durch"]);
+const PERSON_FELDER = new Set(["von", "planer", "pruefer", "akteur", "durch", "bildVon"]);
+/** Dans les formulaires libres d'un dossier (`optionen`) : ces champs-là portent une personne. */
+const PERSONEN_ANGABE = /^(name|telefon|tel|email|mail|unterschrift|bild|signatur|ansprechpartner|verantwortlicher?)$/i;
+const FORMULARE_MIT_PERSON = ["faAbschnitt1", "lfAbschnitt1"];
 function ohneNamen(dossier) {
   const rollen = new Map();
   if (dossier.planer && dossier.planer.id) rollen.set(String(dossier.planer.id), { id: "rolle:planer", name: "Planer" });
   if (dossier.pruefer && dossier.pruefer.id && !rollen.has(String(dossier.pruefer.id))) rollen.set(String(dossier.pruefer.id), { id: "rolle:pruefer", name: "Prüfer" });
+  const namen = new Map();   // le nom écrit en toutes lettres dans un texte libre (remarque, motif)
   let weitere = 0;
   const rolle = (p) => {
     const id = String(p.id);
     if (!rollen.has(id)) { weitere += 1; rollen.set(id, { id: `rolle:person-${weitere}`, name: `Person ${weitere}` }); }
     return { ...p, ...rollen.get(id) };   // `zeit` du Prüfer reste ; id et nom sont remplacés
   };
+  const nennen = (p) => { if (p && p.id != null) for (const t of [p.name, p.id]) if (String(t || "").trim().length > 2) namen.set(String(t).trim(), rolle(p).name); };
+  const sammeln = (v, schluessel) => {
+    if (Array.isArray(v)) { v.forEach((x) => sammeln(x, schluessel)); return; }
+    if (!istObjekt(v)) return;
+    if ((PERSON_FELDER.has(schluessel) || schluessel === "planende") && v.id != null) nennen(v);
+    Object.entries(v).forEach(([k, x]) => sammeln(x, k));
+  };
+  const ohneName = (text) => [...namen].sort((a, b) => b[0].length - a[0].length).reduce((t, [n, r]) => t.split(n).join(r), text);
+  const formular = (v) => (Array.isArray(v) ? v.map(formular) : !istObjekt(v) ? v
+    : Object.fromEntries(Object.entries(v).filter(([k]) => !PERSONEN_ANGABE.test(k) && k !== FA1_UNTERSCHRIFT_KEY).map(([k, x]) => [k, formular(x)])));
   const gang = (v, schluessel) => {
-    if (Array.isArray(v)) return v.map((x) => gang(x, null));
+    if (typeof v === "string") return ohneName(v);
+    if (Array.isArray(v)) return v.map((x) => (schluessel === "planende" && istObjekt(x) && x.id != null ? rolle(x) : gang(x, null)));
     if (!istObjekt(v)) return v;
     if (PERSON_FELDER.has(schluessel) && v.id != null) return rolle(v);
     return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, gang(x, k)]));
   };
   // Le plan lu et le calcul figé ne portent pas d'auteur : ils passent tels quels.
-  const { modell, gepruefterPlan, ...rest } = dossier;
-  return { ...gang(rest, null), modell, gepruefterPlan };
+  const { modell, gepruefterPlan, unterschriften: _u, pruefPerson: _p, ...rest } = dossier;   // eslint-disable-line no-unused-vars
+  sammeln(rest, null);
+  const formulareLeeren = (o) => (istObjekt(o) ? Object.fromEntries(Object.entries(o).map(([k, x]) => [k, FORMULARE_MIT_PERSON.includes(k) ? formular(x) : x])) : o);
+  const versionen = Array.isArray(rest.versionen) ? { versionen: rest.versionen.map((v) => { const { unterschriften: _w, ...ohne } = v || {}; return { ...ohne, optionen: formulareLeeren(ohne.optionen) }; }) } : {};   // eslint-disable-line no-unused-vars
+  return { ...gang({ ...rest, ...versionen, optionen: formulareLeeren(rest.optionen) }, null), modell, gepruefterPlan };
 }
 
 /**
@@ -217,6 +238,15 @@ export function dossierImport(json, { neueId, akteur, zeit, vorhandeneIds = [], 
   }
   for (const [feld, wert] of Object.entries(q.optionen)) {
     if (wert == null) continue;
+    if (feld === "blattWerte") {   // saisie par feuille : champ par champ, par la porte de dossier.js
+      if (!istObjekt(wert)) return mangel("optionen.blattWerte");
+      for (const [blatt, felder] of Object.entries(wert)) for (const [f, e] of Object.entries(istObjekt(felder) ? felder : {})) {
+        const b = blattWertSetzen(probe, { blatt, feld: f, wert: istObjekt(e) ? e.wert : null, akteur, zeit });
+        if (b.fehler) return b.fehler === "wert_ausserhalb_regel" ? nein(F.WERT_AUSSERHALB, { feld: `optionen.blattWerte.${f}`, wert: istObjekt(e) ? e.wert : null }) : mangel(`optionen.blattWerte.${f}`);
+        probe = b.dossier;
+      }
+      continue;
+    }
     const r = optionSetzen(probe, { feld, wert, akteur, zeit });
     if (r.fehler === "feld_unbekannt") return nein(F.FELD_UNBEKANNT, { feld: `optionen.${feld}` });
     if (r.fehler) return nein(F.WERT_AUSSERHALB, { feld: `optionen.${feld}`, wert });
@@ -228,7 +258,14 @@ export function dossierImport(json, { neueId, akteur, zeit, vorhandeneIds = [], 
     schema: huelle.schema, pruefsumme: huelle.pruefsumme, anonym: huelle.anonym === true,
   };
   // Les saisies gardent leur auteur et leur heure d'origine (ou leur rôle).
-  let dossier = { ...neu.dossier, korrekturen: q.korrekturen, optionen: probe.optionen, herkunft };
+  const optionen = { ...probe.optionen, ...(istObjekt(q.optionen.blattWerte) && probe.optionen.blattWerte ? { blattWerte: q.optionen.blattWerte } : {}) };
+  // Qui a planifié à l'origine ne contrôle pas ici non plus, quel que soit celui qui importe le fichier.
+  const autoren = [];
+  const autor = (p) => { if (istObjekt(p) && p.id && !autoren.some((x) => gleichePerson(x, p))) autoren.push({ id: String(p.id), name: String(p.name || "") }); };
+  planende({ ...q, spur: (Array.isArray(q.spur) ? q.spur : []).filter((s) => istObjekt(s) && s.aktion !== "geprueft") }).forEach(autor);
+  for (const felder of Object.values(q.korrekturen)) Object.values(felder).forEach((k) => autor(k.von));
+  if (autoren.length) herkunft.planende = autoren;
+  let dossier = { ...neu.dossier, korrekturen: q.korrekturen, optionen, herkunft };
   if (q.zeichnungen != null) dossier.zeichnungen = q.zeichnungen;
   dossier.spur = [{ aktion: "importiert", von: neu.dossier.planer, zeit, version: 1, aus: herkunft }];
 

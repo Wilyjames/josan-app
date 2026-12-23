@@ -166,4 +166,24 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 .rf-personal-root .kf-item-g>.kf-chip{margin:3px 6px 3px 0}
 /* 23.12 · CSS-BUERO lot 5. Kosten : « Datum der Leistung » à la hauteur de son champ. */
 @media(min-width:641px){.rf-personal-root .kf-item-h>.fns:has(>.datum-feld){display:flex;align-items:center;gap:var(--sp-2)}}
+/* 23.12 · CSS-BUERO lot 9. Zeiterfassung, « Stunden ohne Person » : la fenêtre est écrite dans l'en-tête collant, son titre et
+   « Schließen » passaient sous la barre du haut. L'en-tête monte tant qu'elle est ouverte. */
+.ze-kopf.ze-kopf:has([data-anker="ze-ohne-person-dialog"]),
+.shell .main:has(>.mainbar+.nav-faden)>.content .ze-kopf.ze-kopf:has([data-anker="ze-ohne-person-dialog"]){z-index:1000}
+/* 23.12 · CSS-BUERO lot 10. Urlaub, « bearbeiten » : les avis d'une case sont du petit texte sous le champ (leur cadre recouvrait le
+   champ « Genommen »), « nicht erfasst » se lit en entier. */
+@media(min-width:641px){
+.shell .vw-tbl>tbody>tr:has(>td>.w-menge)>td{vertical-align:top}
+.shell .vw-tbl td>.w-menge+.hint:not(.rot,.red,[role=alert]){display:block;margin:4px 0 0;padding:0;border:0;background:none;max-width:none;font-size:var(--t-klein);line-height:1.35}
+.shell .vw-tbl td[data-lbl="Anspruch"]>.inp.w-menge{width:8.5em;max-width:none}
+.shell .vw-tbl td>.w-menge~.datum-feld{margin-top:6px}}
+@media(min-width:641px) and (max-width:1024px){
+.shell .vw-tbl:has(td>.w-menge)>tbody>tr>td.no-print:last-child{position:sticky;right:0;z-index:1;background:var(--flaeche)}}
+/* 23.12 · CSS-BUERO lot 11, tablette. En-tête d'une carte : ce qui passe à la ligne garde le retrait du titre (il collait au bord). */
+@media(min-width:641px) and (max-width:1024px){
+.shell .rf-personal-best .sec-h:has(>.sec-n:first-child){padding-left:18px}
+.shell .rf-personal-best .sec-h>.sec-n:first-child{padding-left:0}}
+@media(min-width:641px) and (max-width:1024px){.shell .rf-personal-best .sec-h>.rf-personal-best-ma{margin-bottom:10px}}
+/* 23.12 · CSS-BUERO. « Stunden ohne Person » en sombre : la carte lit --bg, que personne ne pose ; elle restait blanche sous un texte clair (1,21). */
+[data-anker="ze-ohne-person-dialog"]{--bg:var(--flaeche)}
 `;

@@ -25,6 +25,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 vi.mock("../../../supabase.js", () => ({ supabase: null, IST_STAGING: false, UMGEBUNG: "test", sitzungOertlichSchliessen: () => {} }));
 const WELT = vi.hoisted(() => ({ dokumente: [], projekte: [] }));
 vi.mock("@tanstack/react-query", () => ({
+  onlineManager: { isOnline: () => true, subscribe: () => () => {} },   // 23.12 : data/queryClient.js les lit au chargement (reprise après une coupure)
   useQuery: ({ queryKey, enabled }) => {
     const k = (queryKey || []).map(String);
     if (enabled === false) return { data: undefined };
@@ -34,7 +35,7 @@ vi.mock("@tanstack/react-query", () => ({
     return { data: [] };
   },
   useQueryClient: () => ({ invalidateQueries: () => {} }),
-  QueryClient: class { invalidateQueries() {} },
+  QueryClient: class { getQueryCache() { return { subscribe: () => () => {} }; } invalidateQueries() {} },
   QueryClientProvider: ({ children }) => children,
   useMutation: () => ({ mutate: () => {}, mutateAsync: async () => {}, isPending: false }),
 }));

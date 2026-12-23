@@ -10,7 +10,7 @@ import { frage } from "../../../lib/frage.js";
 import { zuordnungPeriodeFehler } from "../../fuhrpark/logic.js";
 import { periodeGrundKlaeren } from "../../fuhrpark/periodeGrund.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { fuhrparkLage, fuhrparkBefund } from "./fuhrparkZwilling.js"; import { flotteTuev1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R6 (AUS : null)
+import { fuhrparkLage, fuhrparkBefund, ohneVersicherungZahl } from "./fuhrparkZwilling.js"; import { flotteTuev1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";   // hotfix:chiffres_ressourcen_1215 R6 (AUS : null)
 import ZwillingBefund from "./ZwillingBefund.jsx";
 import FuhrparkGeldPanel, { FUHRPARK_GELD_VIEWS } from "./FuhrparkGeldZwilling.jsx";   // F5b geld (13.12) : Eingänge, Fahrten, Kosten je Fahrzeug
 
@@ -21,7 +21,7 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
   const schalter = an === undefined ? modulVerhaltenAn() : !!an;
   const ein = schalter && VIEWS.has(view || "fzliste");
   const daten = useMemo(() => {
-    if (!ein || !fp || !data) return null;
+    if (!ein || !fp || fp.geladen === false || !data) return null;   // A4 (23.12) : pas encore lu ≠ rien à signaler
     const uebernehmen = async (b, v) => {
       if (nurLesen || typeof fp.zuordnenPeriode !== "function") return;
       if (!await frage({ titel: tt("Fahrzeugvorschlag übernehmen?"), text: `${v.kennzeichen || ""} → ${b.name} (${b.von}${b.bis && b.bis !== b.von ? ` – ${b.bis}` : ""})`, okLabel: tt("Übernehmen") })) return;
@@ -35,9 +35,9 @@ export default function FuhrparkZwillingPanel({ view, fp, data, mitarbeiter, akt
     };
     let lage;
     try { lage = fuhrparkLage({ data, mitarbeiter: mitarbeiter || [], fp, heute: heute || heuteIso() }); } catch { lage = null; }
-    return { lage, view, uebernehmen, darf: !nurLesen, flotte: flotteTuev1215(fp.fahrzeuge, heute || heuteIso()) };
+    return { lage, view, heute: heute || heuteIso(), uebernehmen, darf: !nurLesen, flotte: flotteTuev1215(fp.fahrzeuge, heute || heuteIso()), ohneVersicherung: ohneVersicherungZahl(fp.fahrzeuge, fp.versicherungen) };
   }, [ein, fp, data, mitarbeiter, akteur, toast, nurLesen, view, heute]);
-  if (GELD_VIEWS.has(view)) return schalter ? <FuhrparkGeldPanel view={view} fp={fp} data={data} mitarbeiter={mitarbeiter} heute={heute} /> : null;
+  if (GELD_VIEWS.has(view)) return schalter && !(fp && fp.geladen === false) ? <FuhrparkGeldPanel view={view} fp={fp} data={data} mitarbeiter={mitarbeiter} heute={heute} /> : null;
   if (!daten) return null;
   return <ZwillingBefund an rechne={rechne} daten={daten} ueber="Zwilling · Fuhrpark" anker="zwilling.fuhrpark" />;
 }

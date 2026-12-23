@@ -76,6 +76,9 @@ function karteAus(q, k) {
   return !!c && typeof c === "object" && Object.keys(c).length > 0 && c[k] !== "an";
 }
 
+/** Les droits que lit planbar_medizinisch_berechtigt() : la liste du serveur, mot pour mot. */
+export const PLANBAR_MEDIZIN_RECHTE = Object.freeze(["plan.anlegen", "schreiben.plan", "lohn.write", "schreiben.lohn", "sonder.lohnsperren_baustelle", "dokumente.medizinisch.select"]);
+
 /** Les règles (même nom que la garde serveur). Chacune rend true / false / null (inconnu). */
 export const REGEL = Object.freeze({
   LEITUNG: (q) => recht(q, "sonder.vollzugriff"),
@@ -93,9 +96,11 @@ export const REGEL = Object.freeze({
   UNFALL_EIGEN: (q) => (karteAus(q, UNFALL_KARTE) ? false : REGEL.MA_KONTO(q)),
   // SRV1 : zwilling_regler_garde / zwilling_leitstand_garde = zwilling_konto_profile non vide (bueroKonto, leserRpc.js)
   BUERO: (q) => (typeof q.buero === "function" ? q.buero() : null),
+  // C2-PROFILE13 (23.12.2026) : planbar_medizinisch_berechtigt() (20261106120500) — UN de ces droits suffit
+  PLANBAR_MEDIZIN: (q) => { const l = PLANBAR_MEDIZIN_RECHTE.map((r) => recht(q, r)); return l.includes(true) ? true : l.includes(null) ? null : false; },
 });
 /** Les règles qui jugent un DROIT de la table : seules celles-là regardent la suppléance du jour. */
-const RECHT_REGELN = new Set([REGEL.LEITUNG, REGEL.BAUTAGEBUCH, REGEL.VERBANDBUCH]);
+const RECHT_REGELN = new Set([REGEL.LEITUNG, REGEL.BAUTAGEBUCH, REGEL.VERBANDBUCH, REGEL.PLANBAR_MEDIZIN]);
 
 const vorabFehler = () => Object.assign(new Error(VORAB_TEXT), { code: "42501", vorab: true });
 

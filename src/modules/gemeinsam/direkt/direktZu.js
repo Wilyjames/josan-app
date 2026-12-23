@@ -9,6 +9,7 @@
 export const DIREKT_ZU = "ui:direkt_zu_1223";
 
 const A = (x) => `[data-anker="${x}"]`, tb = (k) => `${A(`zentrale.tagesbericht.${k}`)}, .tb-werkzeug [data-reiter="${k}"]`, qm = (k) => A(`zentrale.qualitaet.${k}`), co = (k) => A(`zentrale.statistik.${k}`);
+const g = (x) => A(`zentrale.${x}`), LISTE = `${A("zwilling.modul-band")} [data-geste="liste"]`;
 const ST = A("tagesbericht.netz.steuerung"), VB = A("tagesbericht.netz.verbindungen");
 const NETZ = [tb("ablauf"), '[data-ansicht="mehr"]', A("digzw.experten.auf")], STEUER = [...NETZ, `${ST} > div > [aria-expanded]`];
 const stamm = (k) => [tb("stamm"), `[role="tab"][data-reiter="${k}"]`], gruppe = (k) => [...STEUER, `[data-steuerung-gruppe="${k}"] > div > [aria-expanded]`], verb = (k) => [...NETZ, `${VB} > div > [aria-expanded]`, `[data-verbindung-gruppe="${k}"] > div > [aria-expanded]`];
@@ -40,23 +41,37 @@ export const ZIELE = Object.freeze({
   ]),
   statistik: Object.freeze([
     z("verteilen", "Kosten auf Baustellen verteilen", "statzuord", [co("statzuord"), `${A("statistiker-kostenmodell-aendern")}[aria-expanded]`]),
+    z("erfassen", "Kosten für eine Baustelle erfassen", "statkosten", [co("statkosten"), `${A("statkosten.baustelle")}[aria-expanded]`]),
     z("sortieren", "Baustellen sortieren", "rentab", [co("rentab"), `${A("statistiker-rentab-export")} [aria-expanded]`]),
     z("belege", "Belege hinter dem Erlös", "defizit", [co("defizit"), A("wirtschaft.erloes.fakturiert.herkunft-schalter")]),
-    z("ansteht", "Was im Controlling ansteht", "finanzen", [co("finanzen"), '[data-anker="zwilling.modul-band"] [data-geste="liste"]']),
+    z("datev", "DATEV-Konten einstellen", "rentab", [co("rentab"), A("statistik.datev-einstellungen")]),
+    z("kontenrahmen", "Kontenrahmen wählen (SKR03, SKR04)", "rentab", [co("rentab"), A("statistik.datev-einstellungen"), `${A("statistik.datev-kontenrahmen")}[aria-expanded]`]),
+    z("ansteht", "Was im Controlling ansteht", "finanzen", [co("finanzen"), LISTE]),
     z("hinweise", "Hinweise von Josan", "finanzen", [co("finanzen"), A("josan-band-zeile")]),
   ]),
-  kraftstoff: Object.freeze([   // les Reiter « Zuordnung » et « Bericht » n'ont pas d'ancre : le voisin de celui qui en a une
-    z("zuordnen", "Belege einer Baustelle zuordnen", "belege", [kr("belege"), `${kt("belege")} + [role="tab"]`]),
+  planung: Object.freeze([
+    z("eingang", "Eingang im Postfach", "postfach", [g("planung.postfach"), '[data-testid="ln-postfach.sicht-eingang"]']),
+    z("zeitraum", "Nachweise nach Zeitraum", "postfach", [g("planung.postfach"), A("ln-postfach.sicht-zeitraum")]),
+    z("deckung", "Fehlende Nachweise je Baustelle", "postfach", [g("planung.postfach"), A("ln-postfach.sicht-deckung")]),
+    z("projekte", "Postfach je Projekt", "postfach", [g("planung.postfach"), '[data-testid="ln-postfach.sicht-projekte"]']),
+    z("baustelle", "Baustelle im Postfach wählen", "postfach", [g("planung.postfach"), `${A("postfach")} .jw-knopf[aria-expanded]`]),
+    z("dossiers", "Dossiers der Baustellen", "datencenter", [g("planung.datencenter"), A("datencenter.blick.dossiers")]),
+    z("klaeren", "Unterlagen klären", "datencenter", [g("planung.datencenter"), A("datencenter.blick.situationen")]),
+    z("person", "Notation zu einer Person", "notation", [g("planung.notation"), `${A("notation")} .jw-knopf[aria-expanded]`]),
+  ]),
+  kraftstoff: Object.freeze([   // les Reiter « Zuordnung » et « Bericht » n'ont pas d'ancre : reconnus par leur groupe
+    z("zuordnen", "Belege einer Baustelle zuordnen", "belege", [kr("belege"), '[role="tab"][data-gruppe="belege"]:not([data-anker])']),
     z("anfragen", "Tankanfragen entscheiden", "eingang", [kr("eingang"), kt("anfragen")]),
     z("ausgabe", "Geld ausgeben und zurücknehmen", "eingang", [kr("eingang"), kt("ausgabe-rueckgabe")]),
     z("rueck", "Rückzahlungen", "belege", [kr("belege"), kt("rueck")]),
     z("lexoffice", "Belege in Lexoffice", "belege", [kr("belege"), kt("lexoffice")]),
     z("navigation", "Fahrten und Kosten je Fahrzeug", "analyse", [kr("analyse"), kt("navigation")]),
-    z("bericht", "Bericht und Export", "analyse", [kr("analyse"), `${kt("navigation")} + [role="tab"]`]),
+    z("bericht", "Bericht und Export", "analyse", [kr("analyse"), '[role="tab"][data-gruppe="analyse"]:not([data-anker])']),
   ]),
   material: Object.freeze([
     z("ausgeben", "An eine Baustelle ausgeben", "verfolgung", [ma("verfolgung"), mt("uebersicht"), `${A("material-je-baustelle")} .jw-knopf[aria-expanded]`]),
     z("zuruecknehmen", "Von einer Baustelle zurücknehmen", "verfolgung", [ma("verfolgung"), mt("uebersicht"), `${A("material-rueckgaben-offen")} .jw-knopf[aria-expanded]`]),
+    z("jebaustelle", "Material je Baustelle", "verfolgung", [ma("verfolgung"), mt("uebersicht"), `${A("material-baustelle-gruppe")} [aria-expanded]`]),
     z("pruefen", "Rückgaben prüfen", "verfolgung", [ma("verfolgung"), mt("pruefung")]),
     z("vorschlaege", "Vorschläge für das Lager", "verfolgung", [ma("verfolgung"), mt("vorschlaege")]),
     z("bericht", "Bericht je Baustelle", "verfolgung", [ma("verfolgung"), mt("bericht")]),
@@ -67,6 +82,10 @@ export const ZIELE = Object.freeze({
     z("fahrer", "Fahrer wechseln", "fzzuord", [fz("fzzuord"), A("fuhrpark-zuordnen-sofort")]),
     z("bedarf", "Wer noch ein Fahrzeug braucht", "fzzuord", [fz("fzzuord"), A("fzbedarf-woche")]),
     z("protokoll", "Übergabe unterschreiben", "fzprotokoll", [fz("fzprotokoll"), A("fp.uebergabe")]),
+  ]),
+  leistungsnachweise: Object.freeze([
+    z("zeitraum", "Archiv nach Zeitraum", "archiv", [g("leistungsnachweise.archiv"), A("ln-postfach.sicht-zeitraum")]),
+    z("deckung", "Woche abschließen", "archiv", [g("leistungsnachweise.archiv"), A("ln-postfach.sicht-deckung")]),
   ]),
 });
 

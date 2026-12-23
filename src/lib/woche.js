@@ -480,11 +480,11 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       //  du chantier ou pas ». SEUL « taeglich » s'ecrit : l'absence EST la
       //  regle du concept (Vorhaltung, le sejour), et une semaine ancienne
       //  garde exactement son volume. Meme doctrine que `boxen`.
-      const rg=m.regel==="taeglich"?"taeglich":null;
-      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null||rg)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
-      if(m.einheit||bx!=null||rg)a.push(m.einheit||"");
-      if(bx!=null||rg)a.push(bx!=null?bx:"");
-      if(rg)a.push(rg);return a;}),
+      const rg=m.regel==="taeglich"?"taeglich":null;const au=typeof m.auto==="string"&&m.auto.trim()?m.auto.trim():null;   // A1 23.12.2026 : index 11 = `auto` (la ligne GSM-R que l'app a posée, et pour quelle Sakra) ; absent sur toute autre ligne, qui garde son volume exact
+      if(m.artikelId||m.empfaengerId||m.empfaenger||m.einheit||bx!=null||rg||au)a.push(m.artikelId||"",m.empfaengerId||"",m.empfaenger||"");
+      if(m.einheit||bx!=null||rg||au)a.push(m.einheit||"");
+      if(bx!=null||rg||au)a.push(bx!=null?bx:"");
+      if(rg||au)a.push(rg||"");if(au)a.push(au);return a;}),
     // S1 (29.09.2026, clause 231) — LE NACHWEIS DU KASTEN, clé `n`.
     //
     // POURQUOI UNE CLÉ ET PAS UN INDEX. Le bloc compact est un OBJET
@@ -613,7 +613,7 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       //  16.10.2026 : la regle n'est RESTITUEE que si elle a ete enregistree,
       //  et seul « taeglich » existe au stockage — l'absence est la Vorhaltung
       //  du concept, pas un champ.
-      if(a.length>10&&a[10]==="taeglich")m.regel="taeglich";
+      if(a.length>10&&a[10]==="taeglich")m.regel="taeglich";if(a.length>11&&typeof a[11]==="string"&&a[11])m.auto=a[11];
       return m;}),
     // S1 : le Nachweis du Kasten n'est RESTITUÉ que s'il a été enregistré. Un
     // Kasten ancien n'a donc pas de champ `nachweis` du tout, et se lit « zu

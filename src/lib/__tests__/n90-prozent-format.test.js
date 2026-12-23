@@ -46,9 +46,9 @@ describe("n°90 · un pourcentage se lit comme un montant", () => {
     expect(prozent(0)).not.toBe("—");
   });
 
-  it("⑥ jamais de point décimal dans la sortie", () => {
+  it("⑥ jamais de point décimal dans la sortie (23.12. : le point des milliers, lui, est celui d'euro())", () => {
     for (const v of [1.05, -0.049, 99.999, 1234.56, 0.04])
-      expect(prozent(v), String(v)).not.toContain(".");
+      expect(prozent(v), String(v)).not.toMatch(/\.(?!\d{3}(?!\d))/);
   });
 
   it("⑦ le séparateur est le MÊME que celui des euros", () => {

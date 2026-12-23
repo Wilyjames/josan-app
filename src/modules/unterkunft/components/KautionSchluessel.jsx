@@ -7,7 +7,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { euro } from "../../../lib/format.js";
+import { euro, zahlAusDe } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
@@ -37,7 +37,7 @@ export default function KautionSchluessel({ vertrag: vP = null, akteur = "", dro
     try { await f(); toast && toast(tt(ok)); setOffen(null); onGeaendert && onGeaendert(); }
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
-  const kautionSenden = () => tun(() => kautionBuchen(v.id, { art: k.art, betrag: String(k.betrag).replace(",", "."), datum: k.datum, grund: k.grund,
+  const kautionSenden = () => tun(() => kautionBuchen(v.id, { art: k.art, betrag: zahlAusDe(k.betrag), datum: k.datum, grund: k.grund,
     lohnabzug: k.art === "einbehalten" && k.lohn && k.ma ? { maId: k.ma, name: k.ma } : null }, akteur, rechte), "Kaution gebucht ✓");
   const schluesselSenden = () => tun(() => schluesselAusgeben(v.id, s, akteur, rechte), "Schlüssel ausgegeben ✓");
   const protokollSenden = () => tun(async () => {

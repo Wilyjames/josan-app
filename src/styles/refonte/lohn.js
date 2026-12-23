@@ -211,4 +211,6 @@ const hinweis = `
 export const REFONTE_LOHN_CSS = `
 @media screen{
 ${PORTEES.map(bloc).join("")}${auto}${abr}${saetze}${hinweis}}
+/* 23.12 · CSS-BUERO lot 11, tablette. Prüfassistent : le montant et son « € » restent sur une ligne. */
+@media(min-width:641px) and (max-width:1024px){.shell .rf-lohn-monat .kf-zahlen .kf-zahl>b{font-size:23px;white-space:nowrap}}
 `;

@@ -1,0 +1,3 @@
+/* A5 (23.12.2026, clé ln:postfach_je_baustelle_1223) : le bouton « Baustelle öffnen » d'une ligne du Postfach. */
+[data-anker="zwilling.ln-postfach"] .zvh-fn { margin-left: .625rem; }
+@media (max-width: 40rem) { [data-anker="zwilling.ln-postfach"] .zvh-fn { display: flex; margin: .375rem 0; } [data-anker="zwilling.ln-postfach"] .zvh-warum-zeile { margin-left: 0; } }

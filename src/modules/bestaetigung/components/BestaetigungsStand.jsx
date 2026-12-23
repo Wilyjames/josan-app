@@ -37,12 +37,12 @@
 // ============================================================
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
-import { standProPerson, STAND_WORT, farbeFuer } from "../logic.js";
+import { standProPerson, STAND_WORT, farbeFuer } from "../logic.js"; import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js";
 
 /** L'ordre des états dans une ligne : ce qui bloque d'abord, ce qui est fait
  *  ensuite. Un homme se lit par ce qui lui reste, pas par ce qu'il a déjà
  *  donné. */
-const REIHE = ["offen", "geaendert", "pendeln", "abgelehnt", "bestaetigt"];
+const REIHE = ["offen", "geaendert", "pendeln", "abgelehnt", "bestaetigt", "abwesend"];
 
 const FILTER = [
   ["alle", "Alle"],
@@ -50,11 +50,14 @@ const FILTER = [
   ["fertig", "Vollständig bestätigt"],
 ];
 
-export default function BestaetigungsStand({ week, statusMap = null, anfangsFilter = "alle",
+/** A1 (23.12) : avec `antraege`, une absence accordée se lit « abwesend » et sort du compte ; sans, le stand d'hier. */
+export default function BestaetigungsStand({ antraege = null, ...p }) { return antraege ? <MitAbwesenheit antraege={antraege} {...p} /> : <Stand {...p} />; }
+function MitAbwesenheit({ antraege, ...p }) { return <Stand {...p} abwesend={useAbwesenheitsPruefer(antraege, { monday: p.week && p.week.monday })} />; }
+function Stand({ week, statusMap = null, anfangsFilter = "alle", abwesend = null,
   anker = "best-stand" }) {
   const [filter, setFilter] = useState(anfangsFilter);
   const personen = useMemo(
-    () => standProPerson(week, statusMap || new Map()), [week, statusMap]);
+    () => standProPerson(week, statusMap || new Map(), abwesend), [week, statusMap, abwesend]);
 
   // Le tri est une lecture, pas une règle : ceux à qui il reste quelque chose
   // d'abord, puis l'alphabet. Deux hommes dans le même état se suivent donc
@@ -63,8 +66,8 @@ export default function BestaetigungsStand({ week, statusMap = null, anfangsFilt
     (a.n === a.m) - (b.n === b.m) || a.name.localeCompare(b.name)), [personen]);
 
   const sichtbar = sortiert.filter((p) =>
-    filter === "alle" || (filter === "fertig" ? p.n === p.m : p.n !== p.m));
-  const fertige = personen.filter((p) => p.n === p.m).length;
+    filter === "alle" || (filter === "fertig" ? p.m > 0 && p.n === p.m : p.n !== p.m));
+  const mitSchicht = personen.filter((p) => p.m > 0), fertige = mitSchicht.filter((p) => p.n === p.m).length;
 
   /** Les états d'un homme, comptés et ordonnés — sans les zéros, qui ne
    *  disent rien et prennent la place de ce qui compte. */
@@ -82,7 +85,7 @@ export default function BestaetigungsStand({ week, statusMap = null, anfangsFilt
         {/* Le compte des hommes, pas leurs noms : la ligne de titre dit
             l'ampleur, les lignes disent qui. */}
         {personen.length > 0 && <span className="ub-chip blau">
-          {fertige}/{personen.length}</span>}
+          {fertige}/{mitSchicht.length}</span>}
         <span className="sec-act">
           {FILTER.map(([id, lbl]) => (
             <button key={id} type="button"
@@ -111,7 +114,7 @@ export default function BestaetigungsStand({ week, statusMap = null, anfangsFilt
                       <div className="ub-name">
                         <b>{p.name}</b>
                         <span className="ub-chip blau" title={tt("Schichten bestätigt")}>
-                          {p.n}/{p.m}</span>
+                          {p.m ? `${p.n}/${p.m}` : "—"}</span>
                         {zustaende(p).map(([st, n]) => (
                           <span key={st} className={"bst-pill " + farbeFuer(st)}>
                             {n} {tt(STAND_WORT[st])}</span>

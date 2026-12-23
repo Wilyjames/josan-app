@@ -35,7 +35,7 @@ describe("P032-3 — la règle dit son onglet, la vue l'ouvre", () => {
     expect(lnZielReiter({ key: "k", unteransicht: "erfunden" }, da)).toBe("offen");
   });
   it("la vue lit un `lnZiel` sans box (onglet seul) et passe par lnZielReiter", () => {
-    expect(VUE).toMatch(/if \(lnZiel && \(lnZiel\.key \|\| lnZiel\.unteransicht\) && lnZiel\.t !== zielT\)/);
+    expect(VUE).toMatch(/if \(lnZiel && \(lnZiel\.key \|\| lnZiel\.unteransicht \|\| lnZiel\.bi != null\) && lnZiel\.t !== zielT\)/);
     expect(VUE).toContain("setSeg(lnZielReiter(lnZiel,");
   });
 });

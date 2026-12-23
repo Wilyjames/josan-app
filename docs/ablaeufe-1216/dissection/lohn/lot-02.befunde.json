@@ -20,7 +20,7 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:661",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:662",
      "schutz": "lohn.buero.freigabeSperre",
      "nr": 1,
      "geste": "lohn.bueroEintragen",
@@ -53,7 +53,7 @@
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:798",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:799",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 2,
      "geste": "lohn.bueroBearbeiten",
@@ -72,7 +72,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:802",
+      "3": "src/modules/lohn/components/BueroTab.jsx:803",
       "4": null,
       "5": null
      },
@@ -84,7 +84,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:751",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:752",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 3,
      "geste": "lohn.bueroLoeschen",
@@ -103,7 +103,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:759",
+      "3": "src/modules/lohn/components/BueroTab.jsx:760",
       "4": null,
       "5": null
      },
@@ -115,7 +115,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:840",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:841",
      "schutz": null,
      "nr": 4,
      "geste": "lohn.bueroWiederherstellen",
@@ -134,7 +134,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:841",
+      "3": "src/modules/lohn/components/BueroTab.jsx:842",
       "4": null,
       "5": null
      },
@@ -315,7 +315,7 @@
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:724",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:725",
      "schutz": "lohn.buero.vierAugen",
      "nr": 1,
      "geste": "lohn.bueroPruefen",
@@ -334,7 +334,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:730",
+      "3": "src/modules/lohn/components/BueroTab.jsx:731",
       "4": null,
       "5": null
      },
@@ -348,7 +348,7 @@
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:915",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:916",
      "schutz": "lohn.buero.vierAugen",
      "nr": 2,
      "geste": "lohn.bueroMonatPruefen",
@@ -367,7 +367,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:916",
+      "3": "src/modules/lohn/components/BueroTab.jsx:917",
       "4": null,
       "5": null
      },
@@ -381,7 +381,7 @@
      "auch": [
       "mitarbeiter (Glocke)"
      ],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:713",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:714",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 3,
      "geste": "lohn.bueroPruefungAufheben",
@@ -400,7 +400,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:715",
+      "3": "src/modules/lohn/components/BueroTab.jsx:716",
       "4": null,
       "5": null
      },
@@ -436,7 +436,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Der Lohnmanager schliesst den Buero-Monat (alle Zeilen geprueft).",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:924"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:925"
    },
    "erkennung": {
     "heute": "src/modules/lohn/components/BueroTab.jsx:350",
@@ -451,7 +451,7 @@
      "auch": [
       "chefin (Glocke, ohne lohn:glocken_nur_lohn)"
      ],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:924",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:925",
      "schutz": "lohn.katalog.paie",
      "nr": 1,
      "geste": "lohn.bueroMonatSchliessen",
@@ -470,7 +470,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:946",
+      "3": "src/modules/lohn/components/BueroTab.jsx:947",
       "4": null,
       "5": null
      },
@@ -482,7 +482,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:896",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:897",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 2,
      "geste": "lohn.bueroMonatOeffnen",
@@ -501,7 +501,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:898",
+      "3": "src/modules/lohn/components/BueroTab.jsx:899",
       "4": null,
       "5": null
      },
@@ -537,7 +537,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick auf 'DATEV (Buero)'.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:518"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:519"
    },
    "erkennung": {
     "heute": null,
@@ -550,12 +550,12 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:549",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:550",
      "schutz": "lohn.buero.exportOhneSatz",
      "nr": 1,
      "geste": "lohn.bueroDatevExportieren",
      "titel_de": "Prueflisten (DATEV-PNr., ohne Stundenlohn), Vermerk, Datei, Verlauf",
-     "beleg": "src/modules/lohn/components/BueroTab.jsx:527",
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:528",
      "schreibt": "Datei (dateiAusgeben) + Verlauf export_datev",
      "profil": "lohn",
      "rechtZeile": "src/modules/lohn/components/BueroTab.jsx:140",
@@ -569,20 +569,20 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroTab.jsx:538",
+      "3": "src/modules/lohn/components/BueroTab.jsx:539",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/BueroTab.jsx:524"
+      "beleg": "src/modules/lohn/components/BueroTab.jsx:525"
      }
     }
    ],
    "endSignal": {
     "name": "export_datev (Verlauf)",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:545"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:546"
    },
    "weiter": [],
    "weiter_soll": [
@@ -618,7 +618,7 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:588",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:589",
      "schutz": "lohn.buero.monatGeschlossen",
      "nr": 1,
      "geste": "lohn.bueroKonditionSetzen",
@@ -649,7 +649,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:138",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:139",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.bueroKonditionenSetzen",
@@ -668,7 +668,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:138",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:139",
       "4": null,
       "5": null
      },
@@ -680,7 +680,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroTab.jsx:593",
+     "schirm": "src/modules/lohn/components/BueroTab.jsx:594",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 3,
      "geste": "lohn.bueroKonditionEntfernen",
@@ -733,7 +733,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:121"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
    },
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
@@ -750,7 +750,7 @@
       "chefin",
       "master"
      ],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:190",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:191",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.bueroPersonAnlegen",
@@ -769,7 +769,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:128",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:129",
       "4": null,
       "5": null
      },
@@ -781,7 +781,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:286",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:287",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.bueroFicheAendern",
@@ -800,7 +800,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:152",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:153",
       "4": null,
       "5": null
      },
@@ -812,7 +812,7 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:297",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:298",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 3,
      "geste": "lohn.bueroPersonLoeschen",
@@ -831,7 +831,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:166",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:167",
       "4": null,
       "5": null
      },
@@ -845,7 +845,7 @@
      "auch": [
       "master"
      ],
-     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:238",
+     "schirm": "src/modules/lohn/components/BueroPersonal.jsx:239",
      "schutz": null,
      "nr": 4,
      "geste": "lohn.bueroPersonWiederherstellen",
@@ -864,7 +864,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:177",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:178",
       "4": null,
       "5": null
      },
@@ -971,7 +971,7 @@
     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58",
+    "heute": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56",
     "fehlt_de": "Die Uebersicht entsteht nur beim Oeffnen des Lohn-Monats; kein Signal 'AZK-Entscheid offen' vor dem Abschluss."
    },
    "signal": {
@@ -981,7 +981,7 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:78",
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:76",
      "schutz": "lohn.azk.bruttoDeckel",
      "nr": 1,
      "geste": "lohn.azkVorschlagAnwenden",
@@ -999,8 +999,8 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/components/AzkMonatsentscheid.jsx:98",
-      "3": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+      "2": "src/modules/lohn/components/AzkMonatsentscheid.jsx:96",
+      "3": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
       "4": null,
       "5": null
      },
@@ -1012,12 +1012,12 @@
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:38",
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:36",
      "schutz": "lohn.azk.monatGeschlossen",
      "nr": 2,
      "geste": "lohn.azkEntscheiden",
      "titel_de": "Entscheid speichern (Zeile monatsentscheid, append-only)",
-     "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
+     "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:62",
      "schreibt": "state:azkeinstellungen (art monatsentscheid)",
      "profil": "lohn",
      "rechtZeile": "src/lib/roles.js:1436",
@@ -1031,7 +1031,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+      "3": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
       "4": null,
       "5": null
      },
@@ -1075,7 +1075,7 @@
    ],
    "endSignal": {
     "name": "Toast 'AZK-Entscheid gespeichert' (kein Verlauf-Signal in dieser Datei)",
-    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:67"
+    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:65"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1106,12 +1106,12 @@
    },
    "signal": {
     "name": "azk_modus_geaendert (Verlauf)",
-    "beleg": "src/modules/lohn/components/AzkModusJeMa.jsx:27"
+    "beleg": "src/modules/lohn/components/AzkModusJeMa.jsx:26"
    },
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:148",
+     "schirm": "src/modules/lohn/components/AzkEinstellungen.jsx:149",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.azkEinstellungSetzen",
@@ -1292,10 +1292,10 @@
    "ereignis": {
     "art": "signal",
     "text_de": "Ein Einsatz des Monats ist Ausfall offen oder nicht bestaetigt (Kandidat aus dem Plan).",
-    "beleg": "src/modules/lohn/components/KlaerungTab.jsx:170"
+    "beleg": "src/modules/lohn/components/KlaerungTab.jsx:171"
    },
    "erkennung": {
-    "heute": "src/modules/lohn/components/KlaerungTab.jsx:170",
+    "heute": "src/modules/lohn/components/KlaerungTab.jsx:171",
     "fehlt_de": "klaerungsKandidaten wird nur im Klaerung-Tab gerechnet; ein Fall wird nie automatisch angelegt; Frist 'ueberfaellig' erinnert niemanden."
    },
    "signal": {
@@ -1305,15 +1305,15 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:256",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:257",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.klaerungAnlegen",
      "titel_de": "Fall anlegen (aus Kandidat oder von Hand)",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:177",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:178",
      "schreibt": "Lohn-Klaerungen (lohnKlaerungRepository.anlegen)",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Kandidatenliste mit Knopf 'Fall anlegen' (vorbereitet).",
@@ -1323,30 +1323,30 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/components/KlaerungTab.jsx:249",
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:257",
+      "2": "src/modules/lohn/components/KlaerungTab.jsx:250",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:258",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:142"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:143"
      }
     },
     {
      "auch": [
       "einsatzleiter (antwortet)"
      ],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:424",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:426",
      "schutz": null,
      "nr": 2,
      "geste": "lohn.klaerungFragen",
      "titel_de": "Frage an die Einsatzleitung senden",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:428",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:430",
      "schreibt": "Klaerungsfall (Frage) + Glocke an Einsatzleitung (im Repository)",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -1357,27 +1357,27 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:428",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:430",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:414"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:416"
      }
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:458",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:460",
      "schutz": null,
      "nr": 3,
      "geste": "lohn.klaerungGeklaert",
      "titel_de": "Entscheidung festhalten",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:459",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:461",
      "schreibt": "Klaerungsfall status geklaert",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -1388,27 +1388,27 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:459",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:461",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:444"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:446"
      }
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:482",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:484",
      "schutz": "lohn.katalog.paie",
      "nr": 4,
      "geste": "lohn.klaerungFreigeben",
      "titel_de": "Fall fuer den Lohn freigeben (entsperrt den Monatsabschluss)",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:491",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:493",
      "schreibt": "Klaerungsfall status fuer Lohn freigegeben",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -1419,27 +1419,27 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:491",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:493",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:481"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:483"
      }
     },
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:505",
+     "schirm": "src/modules/lohn/components/KlaerungTab.jsx:507",
      "schutz": "lohn.buero.pflichtgrund",
      "nr": 5,
      "geste": "lohn.klaerungVerwerfen",
      "titel_de": "Fall verwerfen / wieder oeffnen / Freigabe zuruecknehmen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:517",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:519",
      "schreibt": "Klaerungsfall (verworfen / zurueckgenommen)",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:125",
+     "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:126",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -1450,20 +1450,20 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KlaerungTab.jsx:583",
+      "3": "src/modules/lohn/components/KlaerungTab.jsx:585",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:125"
+      "beleg": "src/modules/lohn/components/KlaerungTab.jsx:126"
      }
     }
    ],
    "endSignal": {
     "name": "Status 'fuer Lohn freigegeben' (offeneFaelleImMonat leer)",
-    "beleg": "src/modules/lohn/components/KlaerungTab.jsx:189"
+    "beleg": "src/modules/lohn/components/KlaerungTab.jsx:190"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1599,7 +1599,7 @@
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/DatevPnrUebernahme.jsx:89",
+     "schirm": "src/modules/lohn/components/DatevPnrUebernahme.jsx:93",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.datevPnrUebernehmen",
@@ -1662,7 +1662,7 @@
    ],
    "endSignal": {
     "name": "Ergebnis 'n uebernommen'",
-    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:96"
+    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:100"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1775,7 +1775,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Feiertag hinzufuegen, entfernen oder Jahr zuruecksetzen.",
-    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:28"
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:37"
    },
    "erkennung": {
     "heute": null,
@@ -1783,20 +1783,20 @@
    },
    "signal": {
     "name": "feiertag_liste_geaendert (Journal)",
-    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:33"
    },
    "schritte": [
     {
      "auch": [],
-     "schirm": "src/modules/lohn/components/FeiertageListe.jsx:61",
+     "schirm": "src/modules/lohn/components/FeiertageListe.jsx:70",
      "schutz": null,
      "nr": 1,
      "geste": "lohn.feiertagListeAendern",
      "titel_de": "Liste des Jahres aendern",
-     "beleg": "src/modules/lohn/components/FeiertageListe.jsx:20",
+     "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24",
      "schreibt": "app:stammdaten (setStammdaten) + Journal",
      "profil": "lohn",
-     "rechtZeile": "src/modules/lohn/components/FeiertageListe.jsx:46",
+     "rechtZeile": "src/modules/lohn/components/FeiertageListe.jsx:55",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Code informiert vor der Geste; der Zwilling muesste eine Glocke/Kachel an dispo:lohn senden.",
       "2": "Regler ohne Wirkung: kein Vorschlag wird vorbereitet; der Zwilling muesste den Entwurf der Geste vorbefuellen.",
@@ -1807,20 +1807,20 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/FeiertageListe.jsx:23",
+      "3": "src/modules/lohn/components/FeiertageListe.jsx:28",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/components/FeiertageListe.jsx:46"
+      "beleg": "src/modules/lohn/components/FeiertageListe.jsx:55"
      }
     }
    ],
    "endSignal": {
     "name": "feiertag_liste_geaendert",
-    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:33"
    },
    "weiter": [],
    "weiter_soll": [
@@ -1994,7 +1994,7 @@
    "id": "rw.klaerung.frist",
    "art": "nie_gelesen",
    "regler": "Frist eines Klaerungsfalls",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:277",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:279",
    "anschluss_de": "Die Frist wird nur als 'ueberfaellig' angezeigt; kein Code erinnert. Als Regler: Stufe 1 = Glocke bei Ablauf an die Einsatzleitung."
   }
  ],
@@ -2089,7 +2089,7 @@
    "quelle": "D4",
    "eintrag": "notifications.erledigteAufraeumen importiert ../lohn/klaerung.js (Glocken der Lohn-Klaerung)",
    "ablauf": "DL.lohn.klaerungsfall",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:428"
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:430"
   },
   {
    "quelle": "D5bis",
@@ -2192,7 +2192,7 @@
   },
   {
    "id": "lohn.bueroDatevExportieren",
-   "beleg": "src/modules/lohn/components/BueroTab.jsx:527",
+   "beleg": "src/modules/lohn/components/BueroTab.jsx:528",
    "schreibt": "Datei (dateiAusgeben) + Verlauf export_datev",
    "profil": "lohn",
    "rechtZeile": "src/modules/lohn/components/BueroTab.jsx:140"
@@ -2255,7 +2255,7 @@
   },
   {
    "id": "lohn.azkEntscheiden",
-   "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
+   "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:62",
    "schreibt": "state:azkeinstellungen (art monatsentscheid)",
    "profil": "lohn",
    "rechtZeile": "src/lib/roles.js:1436"
@@ -2283,38 +2283,38 @@
   },
   {
    "id": "lohn.klaerungAnlegen",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:177",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:178",
    "schreibt": "Lohn-Klaerungen (lohnKlaerungRepository.anlegen)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142"
   },
   {
    "id": "lohn.klaerungFragen",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:428",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:430",
    "schreibt": "Klaerungsfall (Frage) + Glocke an Einsatzleitung (im Repository)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142"
   },
   {
    "id": "lohn.klaerungGeklaert",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:459",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:461",
    "schreibt": "Klaerungsfall status geklaert",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142"
   },
   {
    "id": "lohn.klaerungFreigeben",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:491",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:493",
    "schreibt": "Klaerungsfall status fuer Lohn freigegeben",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:141"
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:142"
   },
   {
    "id": "lohn.klaerungVerwerfen",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:517",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:519",
    "schreibt": "Klaerungsfall (verworfen / zurueckgenommen)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:125"
+   "rechtZeile": "src/modules/lohn/components/KlaerungTab.jsx:126"
   },
   {
    "id": "lohn.fuhrparkAbzugBestaetigen",
@@ -2360,10 +2360,10 @@
   },
   {
    "id": "lohn.feiertagListeAendern",
-   "beleg": "src/modules/lohn/components/FeiertageListe.jsx:20",
+   "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24",
    "schreibt": "app:stammdaten (setStammdaten) + Journal",
    "profil": "lohn",
-   "rechtZeile": "src/modules/lohn/components/FeiertageListe.jsx:46"
+   "rechtZeile": "src/modules/lohn/components/FeiertageListe.jsx:55"
   }
  ],
  "zweifel": [

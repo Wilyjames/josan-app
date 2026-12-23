@@ -87,7 +87,7 @@ export const WIRKUNG_WORT = Object.freeze({
     "materialrueckgabe_einsaetze_sichern", "ersatz_schichten_suchen", "ersatz_nachweis_pruefen"].map((c) =>
     ["kette.wirkung." + c, "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst."])),
   "kette.wirkung.konto_einladen": "Eine Aufgabe geht an das berechtigte Profil. Es lädt selbst ein, mit seinem Recht; eine verschickte Einladung lässt sich nicht zurückholen.",
-  "kette.wirkung.meldung_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Für diesen Schritt gibt es in der App keine Tür: er geschieht außerhalb.",
+  "kette.wirkung.meldung_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Dieser Schritt geschieht außerhalb der App.",
 });
 
 /** Ce qui ne se défait pas, et pourquoi. */
@@ -175,12 +175,12 @@ export const SCHIRM_WORT = Object.freeze({
   unumkehrbar: "Was nicht rückgängig zu machen ist",
   eigenesJa: "Diese Schritte behalten ihr eigenes Ja",
   ohneRecht: "Dieses Profil darf diesen Schritt nicht freigeben",
-  kandidaten: "Mögliche Vertretungen",
+  kandidaten: "Mögliche Vertretungen", freiOhneMeldung: "An diesem Tag im Wochenplan frei. Die Person hat nichts gemeldet.",
   warum: "Warum", waehlen: "Als Ersatz wählen",
-  gesperrt: "Von der Planungs-Tür ausgeschlossen, und hier ist der Grund",
+  gesperrt: "An diesem Tag nicht einplanbar, und warum",
   nachgereiht: "ohne hinterlegten Schein: hinter den Titelträgern",
   start: "Ersatz bestätigen und Kette starten",
-  startHinweis: "Dieses Ja gilt nur für den Schritt, den der Knopf nennt. Jeder weitere Schritt behält sein eigenes Ja, solange die Geschäftsführung die Sammel-Freigabe nicht entschieden hat.",
+  startHinweis: "Dieses Ja trägt noch nichts ein. Danach startet jeder Schritt einzeln mit „Ausführen“. Schritte mit eigenem Ja fragen vorher noch einmal.",
   stand: "Was erledigt ist, und was offen bleibt",
   dossierOffen: "Das Dossier bleibt offen, bis die angekündigten Bedingungen wirklich erfüllt sind.",
   dossierFertig: "Alle angekündigten Bedingungen sind erfüllt.",
@@ -191,8 +191,8 @@ export const SCHIRM_WORT = Object.freeze({
   zurueckziehen: "Zurückziehen",
   ausfuehren: "Ausführen",
   jaGeben: "Ja geben",
-  tor: "Tür",
-  zielTor: "Die zuständige Stelle geht durch",
+  tor: "Wird erledigt über",
+  zielTor: "Die zuständige Stelle erledigt es über",
   traeger: "Zuständig",
   vorbedingung: "Vorbedingung",
 });
@@ -229,7 +229,7 @@ export const FEHLER_WORT = Object.freeze({
   plan_nicht_gespeichert: "Der Wochenplan wurde nicht gespeichert. Bitte erneut versuchen.",
   meldung_nicht_zurueck: "Die Nachricht konnte nicht zurückgezogen werden.",
   aufgabe_nicht_zurueck: "Die Aufgabe konnte nicht zurückgenommen werden.",
-  unbekannt: "Der Schritt ist fehlgeschlagen. Die Tür hat keinen Grund genannt.",
+  unbekannt: "Der Schritt ist fehlgeschlagen. Ein Grund ist nicht bekannt.",
 });
 
 /** La phrase d'un refus ou d'un échec d'étape : le mot de son code quand la
@@ -314,4 +314,6 @@ export const KETTE_STAND_WORT = Object.freeze({
   erledigt: "erledigt",
   abgebrochen: "abgebrochen",
 });
+/** A1 (23.12.2026) : le oui du noyau est inscrit, aucune étape encore faite ; « noch nicht gestartet » était faux. */
+export const KETTE_GESTARTET = "gestartet, noch kein Schritt erledigt";
 

@@ -61,7 +61,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
 // 30.09.2026 : le jour montré à la personne s'écrit « 28.09.2026 » (berlinDatum,
 // comme le reste du Lohn) ; la clé ISO reste dans les attributs et le magasin.
 import { DAYS_S, monthLabel, berlinDatum } from "../../../lib/dates.js";
@@ -101,8 +101,8 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
 
   // `null` ≠ `[]` : tant que la lecture n'a pas rendu un tableau, on ne sait
   // pas s'il existe un Urlaub approuvé sur ce mois (voir l'en-tête).
-  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) });
-  const antraege = Array.isArray(antraegeQ.data) ? antraegeQ.data : null;
+  const antraegeQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) }); const antraegeGefallen = !!useLeseFehler("state:antraege");   // P7-LOHN : eine gefallene Lesung liefert `[]` — das hieße « kein Urlaub »
+  const antraege = !antraegeGefallen && Array.isArray(antraegeQ.data) ? antraegeQ.data : null;
   // Le même refus pour les écritures du mois : un tableau, ou rien. Un
   // `[]` fabriqué pendant la lecture dirait « aucun jour n'est saisi »
   // alors qu'on ne sait pas encore — et la reprise doublerait ces jours.
@@ -115,7 +115,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
   // Valeur DÉRIVÉE et non un état initial : `bkonfig` qui change se voit.
   const maId = useMemo(() => {
     if (maWahl) return maWahl;
-    const mit = mitarbeiter.filter((m) => bkonfig[m.id]);
+    const mit = mitarbeiter.filter((m) => bkonfig[m.id] && !bkonfig[m.id].entfernt);
     return mit.length === 1 ? mit[0].id : "";
   }, [maWahl, mitarbeiter, bkonfig]);
   const ma = useMemo(() => mitarbeiter.find((m) => m.id === maId) || null, [mitarbeiter, maId]);
@@ -321,7 +321,7 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       {!ma && <div className="empty" data-anker="bk-leer-mitarbeiter">{tt("Wählen Sie einen Büro-Mitarbeiter.")}
         <span className="empty-grund">{tt("Der Kalender zeigt den Monat einer Person — Vertrag, Feiertage und genehmigte Anträge zusammen.")}</span></div>}
       {!!ma && antraege == null &&
-        <div className="empty" data-anker="bk-leer-antraege">{tt("Anträge werden gelesen …")}
+        <div className="empty" data-anker="bk-leer-antraege">{antraegeGefallen ? tt("Anträge sind gerade nicht lesbar.") : tt("Anträge werden gelesen …")}
           <span className="empty-grund">{tt("Anträge noch nicht gelesen — ohne sie könnte ein Urlaubstag doppelt gezählt werden.")}</span></div>}
       {!!ma && antraege != null && eintraege == null &&
         <div className="empty" data-anker="bk-leer-eintraege">{tt("Erfasste Büro-Tage werden gelesen …")}

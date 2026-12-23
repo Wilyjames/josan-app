@@ -320,7 +320,7 @@ function schichtGesten(K, s, B) {
 
 /** Les gestes d'un Leistungsnachweis dans SON état : rien pour un état fini ou pas encore dû. */
 export function lnGesten(K, s) {
-  const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s.montag, bereich });
+  const zu = (id, name, bereich) => geste(K, id, name, { view: "ln", montag: s.montag, bereich, objekt: { art: "kasten", bi: s.bi } });
   if (s.ln.st === "fehlt") return nurEchte([zu("ln_anfordern", "Leistungsnachweis anfordern", "ln_anforderung")]);
   if (s.ln.st === "abgelehnt") return nurEchte([zu("ln_nachfassen", "Korrektur nachfassen", "ln_anforderung")]);
   if (s.ln.st === "eingereicht") return nurEchte([zu("ln_pruefen", "Leistungsnachweis prüfen", "ln")]);
@@ -415,10 +415,10 @@ export function personUrteil(K, x, { bett = undefined } = {}) {
   const erste = offen[0] ? offen[0][0] : null, montag = E[0] ? E[0][0].montag : K.g && K.g.von;
   const z = new Map(B.map((b) => [b.id, b.zustand]));
   const problem = E.find(([s, p]) => !s.vorbei && (p.abwesend === true || p.bestaetigt === "abgelehnt" || p.doppelt || p.nachweisZu === "ungueltig"));
-  const gesten = nurEchte([
+  const lnOffen = E.find(([s, p]) => (p.nachweis || lnVerantwortlich(s) === "das ganze Team") && s.vorbei && /^(fehlt|abgelehnt)$/.test(s.ln.st || "")); const gesten = nurEchte([
     problem && geste(K, "ersatz", "Ersatz einteilen", { view: "plan", montag: problem[0].montag, objekt: { art: "kasten", bi: problem[0].bi }, bereich: "plan" }),
     z.get("bestaetigt") === "offen" && offen.length ? geste(K, "bestaetigung", "Bestätigung nachfassen", { view: "unbest", montag, bereich: "bestaetigung" }) : null,
-    z.get("nachweis") === "offen" ? geste(K, "ln_anfordern", "Leistungsnachweis anfordern", { view: "ln", montag, bereich: "ln_anforderung" }) : null,
+    z.get("nachweis") === "offen" ? geste(K, "ln_anfordern", "Leistungsnachweis anfordern", { view: "ln", montag: lnOffen ? lnOffen[0].montag : montag, bereich: "ln_anforderung", objekt: lnOffen ? { art: "kasten", bi: lnOffen[0].bi } : null }) : null,
     x.maId ? geste(K, "akte", "Personalakte ansehen", { view: "bestaetigungen", objekt: { art: "person", id: x.maId } }) : null,
   ]);
   const echte = B.filter((b) => b.zustand === "blockiert" || b.zustand === "offen");

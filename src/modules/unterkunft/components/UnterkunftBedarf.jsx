@@ -20,9 +20,10 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { anfragenJePerson } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
-import { anrufHref } from "../../../lib/kontakt.js";
+import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 import { optionenAus, datumDe, zahlDe, einheitFuer } from "../../gemeinsam/modulNavigation.js";
@@ -58,11 +59,14 @@ export function BedarfLegende() {
     </div>);
 }
 
-/** Block oben im Modul : « Neue Anfragen von Mitarbeitern (N) », nach Baustelle und KW. */
+/** Block oben im Modul : « Eingeplant, noch ohne Unterkunft (N) », nach Baustelle und KW. Bis 23.12.2026 « Neue Anfragen von
+ *  Mitarbeitern » : niemand hatte angefragt, die Zahl kommt aus dem Plan (DECISIONS-1223). */
 export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, onOeffnen, max = 8 }) {
-  const liste = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
-    [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
-  const n = liste.length;
+  const jePerson = infoAn();   // ressourcen:info_1223 : une personne = une ligne
+  const alle = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
+    [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]); const liste = useMemo(() => (jePerson ? anfragenJePerson(alle) : alle), [alle, jePerson]);
+  const lf = useLeseFehler(UNTERKUNFT_KEY); if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : Häuser nicht gelesen ≠ alle ohne Bett — das Banner des Bereichs sagt es
+  const n = liste.length, personen = new Set(liste.map((p) => p.id || p.name)).size;   // eine Person auf zwei Baustellen: zwei Zeilen, eine Person
   const gezeigt = liste.slice(0, max);
   const gruppen = [];
   for (const p of gezeigt) {
@@ -70,12 +74,12 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
     g.eintraege.push(p);
   }
   return (
-    <section className="ukb-anfragen" data-anker="unterkunft.neue-anfragen" aria-label={tt("Neue Anfragen von Mitarbeitern")}>
+    <section className="ukb-anfragen" data-anker="unterkunft.neue-anfragen" aria-label={tt("Eingeplant, noch ohne Unterkunft")}>
       <div className="ukb-anfragen-kopf">
-        <span className="ukb-anfragen-titel">{tt("Neue Anfragen von Mitarbeitern")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(n)})</span></span>
-        <span className="ukb-unter">{tt("Aus dem Plan : eingeplant, noch ohne Unterkunft — diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
+        <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(jePerson ? personen : n)}{jePerson ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
+        <span className="ukb-unter">{tt(jePerson ? "Aus dem Plan: diese und die nächsten 3 KW, die erste Nacht zuerst." : "Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
-      {n === 0 ? <div className="ukb-leer">✓ {tt("Keine offenen Anfragen.")}</div> : (
+      {n === 0 ? <div className="ukb-leer">{tt(oderLuecke("✓ Niemand ist ohne Unterkunft eingeplant."))}</div> : (
         <>
         <div className="ukb-anfragen-liste">
           {gruppen.map((g) => (
@@ -83,10 +87,10 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
               <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>
               {g.eintraege.map((p) => (
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
-                  <span className="ukb-kw">{p.kwLabel.split(" · ")[0]}</span>
+                  <span className="ukb-kw">{jePerson && p.von ? datumDe(p.von).slice(0, 6) : p.kwLabel.split(" · ")[0]}</span>
                   <span className="ukb-name" title={p.name}>{p.name}</span>
                   <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(bedarfStatusKurz(p, STATUS_KURZ))}</span>
-                  <span className="ukb-unter">{p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
+                  <span className="ukb-unter">{jePerson && p.wochen.length > 1 ? `${tt("bis")} ${datumDe(p.bis).slice(0, 6)} · KW ${p.wochen.join(", ")}` : p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
                 </div>))}
             </div>))}
         </div>
@@ -98,11 +102,13 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
 }
 
 function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweisen, laeuft }) {
-  const von = g.eintraege.reduce((m, p) => (!m || (p.von && p.von < m) ? p.von : m), "");
+  const vonPlan = g.eintraege.reduce((m, p) => (!m || (p.von && p.von < m) ? p.von : m), "");
   const bis = g.eintraege.reduce((m, p) => (p.bis > m ? p.bis : m), "");
+  const waehlbar = abHeuteAn(); const [tag, setTag] = useState("");   // ressourcen:zuweisen_ab_heute_1223 : aujourd'hui proposé, la date se change (AUS : toute la semaine, aucun champ)
+  const von = waehlbar && tag >= vonPlan && tag <= bis ? tag : abHeute({ von: vonPlan, bis }).von;
   const adresse = (g.eintraege[0] && g.eintraege[0].baustellenAdresse) || "";
   const vorschlaege = haeuserInDerNaehe({ baustelle: g.schluessel, adresse, von, bis, unterkuenfte, zuordnungen }).slice(0, 4);
-  const wahl = auswahlOffen(g.eintraege, gewaehlt, BEDARF_OFFEN);   // MOD-1111 : un coché devenu « versorgt » dans une autre KW ne part plus
+  const roh = auswahlOffen(g.eintraege, gewaehlt, BEDARF_OFFEN); const { mit: wahl, ohne } = waehlbar ? abTag(roh, von) : { mit: roh, ohne: [] };   // MOD-1111 : un coché devenu « versorgt » dans une autre KW ne part plus
   return (
     <div className="ukb-naehe" data-anker="unterkunft.bedarf.naehe">
       <div className="ukb-naehe-kopf">
@@ -110,6 +116,9 @@ function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweise
         <span className="ukb-unter">{tt("freie Betten")} {datumDe(von)}–{datumDe(bis)}</span>
         <Link href={naeheSuchLink(adresse)} titel="Öffnet eine Kartensuche rund um die Baustelle (nur ein Link, nichts wird gesendet)">🔎 {tt("Unterkünfte in der Nähe suchen")}</Link>
       </div>
+      {waehlbar && darf && <label className="ukb-naehe-kopf"><span>{tt("Einzug am")}</span>
+        <DatumFeld className="inp" style={{ maxWidth: "12rem" }} value={von} min={vonPlan} max={bis} aria-label={tt("Einzug am")} onChange={(e) => setTag(e.target.value)} /></label>}
+      {ohne.length > 0 && <div className="ukb-unter" role="status">{ohne.map((p) => p.name).join(", ")}: {tt("ab diesem Tag keine Schicht mehr hier, wird nicht zugewiesen")}</div>}
       {vorschlaege.length === 0 ? <div className="ukb-leer">{tt("Noch kein Haus im Adressbuch.")}</div> : vorschlaege.map((h) => (
         <div key={h.id} className="ukb-haus" data-haus={h.id}>
           <div className="ukb-haus-zeile">
@@ -207,12 +216,12 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
     [nav.kw, weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
   const personen = nav.treffer(lage.personen, BEDARF_PERSON_SUCHFELDER, { pruefer: BEDARF_PERSON_PRUEFER });
   const darf = darfSchreiben("unterkunft", drole, schreibRechte);   // UK-07 (08-B7) : la surcharge des Stammdaten
-  const [gewaehlt, setGewaehlt] = useState(() => new Set());
+  const [gewaehlt, setGewaehlt] = useState(() => new Set()); const lf = useLeseFehler(UNTERKUNFT_KEY);
   const [laeuft, setLaeuft] = useState(false);
   const rufe = useRef({});
   const umschalten = (id) => setGewaehlt((s) => { const n = new Set(s); if (n.has(id)) n.delete(id); else n.add(id); return n; });
 
-  const zuweisen = async (haus, wahl) => {
+  const zuweisen = async (haus, roh) => { const wahl = roh;   // ressourcen:zuweisen_ab_heute_1223 : la date vient du champ « Einzug am » (HausVorschlaege) ; AUS : les mêmes
     if (!wahl.length || laeuft) return;
     setLaeuft(true);
     // r363.6 DELTA : die Meldungen der Tür (Haus/Bett doppelt) und die Überbelegung
@@ -235,7 +244,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
     ? [{ schluessel: "", label: "", anzahl: personen.length, eintraege: personen }]
     : nav.gruppieren(personen, gruppe === "status" ? (p) => p.status : "baustelle",
       { label: gruppe === "status" ? (s) => `${STATUS_ZEICHEN[s] || ""} ${tt(BEDARF_STATUS[s] || s)}` : undefined, ohne: "Ohne Baustelle" });
-  const S = lage.summe;
+  const S = lage.summe; if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : ohne gelesene Häuser wäre jeder « offen » — das Banner des Bereichs sagt es
 
   return (
     <div className="stk ukb" data-anker="unterkunft.bedarf">

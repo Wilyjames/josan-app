@@ -50,6 +50,12 @@ describe('planspielFassung · direkt · kosten', () => {
     const o = W.ohneBetraege(welt({ fehlt: ['Preis je Liter'] })), t = JSON.stringify(o)
     expect(o.sicht).toBe(false); for (const z of [41, 205, 900, 33, 55, 10, 12]) expect(t).not.toMatch(new RegExp(`[:,\\[]${z}[,}\\]]`)); expect(o.km).toEqual(welt().km); expect(o.vertrag[0]).toMatchObject({ sollG: 5, ist: 2 }); expect(o.fehlt).toEqual(['Beträge: für dein Profil nicht sichtbar'])
   })
+  it('eine fehlende Entfernung nennt, was fehlt ; « nicht gelesen » heißt es nur, wenn eine Quelle nicht gelesen ist', () => {
+    const l = W.kmLuecken({ gelesen: {}, personen: [{ id: 'm1', start: 'Ort 1' }, { id: 'm2', start: ' ' }, { id: 'fremd' }], orte: ['Probe Nord', 'Probe Süd'], adresse: (o) => (o === 'Probe Nord' ? 'Weg 1' : '') })
+    expect(l).toEqual({ gelesen: true, personen: ['m2', 'fremd'], orte: ['Probe Süd'] }); expect(W.kmLuecken({ gelesen: null, personen: null, orte: [], adresse: () => '' })).toEqual({ gelesen: false, personen: [], orte: [] })
+    const k = (mehr) => W.fuerKern(welt(mehr), { person: (id) => ({ m1: 'p003', m2: 'p001' })[id] ?? null, ort: (b) => ({ 'Probe Nord': 0, 'Probe Süd': 4 })[b] ?? null })
+    expect(k({ kmLuecken: l }).kmLuecken).toEqual({ gelesen: true, personen: ['p001'], orte: [4] }); expect(k()).not.toHaveProperty('kmLuecken')
+  })
   it('für den Kern: nur die Kennungen ändern sich; was nicht in der Stadt steht, wird gezählt', () => {
     const w = welt({ km: [['m1', 'Probe Nord', 40], ['weg', 'Probe Nord', 9], ['m1', 'Unbekannt', 9]] }), k = W.fuerKern(w, { person: (id) => (id === 'm1' ? 'p003' : null), ort: (b) => (b === 'Probe Nord' ? 0 : null) })
     expect(k).toMatchObject({ km: [['p003', 0, 40]], nacht: [[0, 55, 'gleiche Baustelle', null]], ohneOrt: 2, geldSicht: true }); expect(k.vertrag).toBe(w.vertrag)

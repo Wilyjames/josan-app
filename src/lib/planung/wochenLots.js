@@ -24,7 +24,7 @@ import { vorschlagLauf, offenePosten, tagAktiv } from "./wochenVorschlag.js"; im
 import { kandidatenBefund } from "../planungsAssistent.js";
 import { gewichteFuer, STRATEGIE } from "../../modules/einsatzsteuerung/logic.js";
 import { netMinutes } from "../lohn.js"; import { markenVon } from "../tagMarken.js";
-import { clean, splitUhrzeit } from "../format.js";
+import { clean, splitUhrzeit } from "../format.js"; import { istStorniert } from "../istStorniert.js";
 
 const STORNIERT = "Storniert";
 
@@ -333,7 +333,6 @@ export function fehlendeAdressen({ week = null, stammdaten = null } = {}) {
 //  les mêmes refus que l'écran), dans l'ordre du classement. Rien n'est
 //  écrit : l'écran pose par sa porte, après le oui.
 // ============================================================
-const STORNO = "Storniert";
 const effektiv = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
 
 /**
@@ -357,7 +356,7 @@ export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max
     week.blocks.forEach((b, bi) => {
       const D = (b && b.days && b.days[d]) || {};
       const namen = ((b && b.pers) || []).map((p) => effektiv(p && p.perDay && p.perDay[d])).filter(Boolean);
-      if (clean(D.status) === STORNO) { for (const n of namen) storniert.push({ name: n, bi, baustelle: clean((b.titles && b.titles[d]) || "") }); }
+      if (istStorniert(D.status)) { for (const n of namen) storniert.push({ name: n, bi, baustelle: clean((b.titles && b.titles[d]) || "") }); }
       else for (const n of namen) eingeplant.add(n.toLowerCase());
     });
     if (!storniert.length) continue;
@@ -398,7 +397,7 @@ export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max
         if (ok) vorschlaege.push(p);
         if (vorschlaege.length >= max) break;
       }
-      personen.push({ name: s.name, von: { bi: s.bi, d, baustelle: s.baustelle }, vorschlaege });
+      personen.push({ name: s.name, von: { bi: s.bi, d, baustelle: s.baustelle }, vorschlaege, offeneAmTag: posten.length });   // A1 23.12 : 0 = aucun poste ouvert ce jour ; > 0 = la porte a refusé
     }
   }
   return { gemessen: true, personen };
