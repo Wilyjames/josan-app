@@ -92,6 +92,7 @@ direkt-kern.js
 neuer-stand.js
 teile/e1-direkt.js
 weg.js
+haus-takt.js
 motoren-vorn.js
 blatt.js
 ende.js

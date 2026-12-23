@@ -141,6 +141,6 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 21 | Vitesse mesurée en vraie production, sur un vrai téléphone ; essai sur un vrai iPhone | B16.4, E15 |
 | 22 | Page au téléphone : la carte retient peut-être le doigt et empêche de faire défiler ; tourner l'appareil sans perdre le sujet | 887, C3.3, B3.5 |
 | 23 | Tailles 320, 504, 768, 950, 951 et texte à 200 % ; parcours complet au clavier | 887, L1.2, C3.2 |
-| 24 | Pause et vitesse : les mouvements dans les maisons continuent | 887, I4.2 |
+| 24 | (fait : C2-UEBERBLICK, `seite/haus-takt.js`, test-35 12/12 en 1440 et 390 ; pas encore vu dans la vraie app) Pause et vitesse : les mouvements dans les maisons continuent | 887, I4.2 |
 | 25 | Correction tardive : l'ancienne valeur est écrasée | 887, I3.1 |
 | 26 | Chaque maison à chacun des neuf instants ; cent événements d'un coup ; comparaison côte à côte avec la maquette du Chef | 887, L2.1, L2.2, L1.1 |
