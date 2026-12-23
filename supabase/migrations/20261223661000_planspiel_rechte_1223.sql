@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261223160000 · RECHTE-1223 — « Wer darf was im Planspiel » : die vier Rechte und die Wachen des Servers
+-- 20261223661000 · RECHTE-1223 — « Wer darf was im Planspiel » : die vier Rechte und die Wachen des Servers
 -- (Auftrag des Chefs, 23.12.2026, 14:53 ; Vertrag : docs/plan-1217/planspiel-direkt-1223/RECHTE-PLANSPIEL-1223.md)
 -- =============================================================================
 -- SCHALTER : app_config.read_from["planspiel:rechte_1223"] = 'an'. Fehlt er : jede Funktion urteilt wie gestern.
@@ -19,7 +19,7 @@
 --    bleibt der Geschäftsführung offen (er bremst nur) ; persönliche Entwicklungsziele ; Lohn, Gesundheit, Abwesenheitsgründe.
 -- Der Text der Funktionen wird an genannten Stellen ersetzt ; steht dort etwas anderes als erwartet, bricht die
 -- Migration ab und ändert nichts. Eigentümer, Rechte (GRANT) und Einstellungen der Funktionen bleiben. Wiederholbar.
--- UMKEHR : supabase/rollback/20261223160000_planspiel_rechte_1223_inverse.sql
+-- UMKEHR : supabase/rollback/20261223661000_planspiel_rechte_1223_inverse.sql
 -- =============================================================================
 
 do $do$
@@ -27,16 +27,16 @@ declare
   v_erster boolean := not exists (select 1 from public.rechte_katalog where recht = 'planspiel.tief');
 begin
   insert into public.rechte_katalog (recht, art, gruppe, label, erklaerung, standard, unentziehbar) values
-    ('planspiel.lesen', 'sonder', 'Planspiel', 'Planspiel ansehen',
-     'Sieht das ganze Planspiel: Häuser, Räume, Motoren, Kosten und Ergebnisse. Nur ansehen.',
+    ('planspiel.lesen', 'sonder', 'Leitwerk', 'Leitwerk ansehen',
+     'Sieht das ganze Leitwerk: Häuser, Räume, Motoren, Kosten und Ergebnisse. Nur ansehen.',
      array['master','chefin','teamleiter','einsatzleiter','statistiker','kraftstoff','fuhrpark','verwaltung','lohn','material','lnb','unterkunft','fahrgemeinschaft','projektmanager','qm']::text[], array['master']::text[]),
-    ('planspiel.simulieren', 'sonder', 'Planspiel', 'Planspiel: simulieren und übernehmen',
-     'Probiert im Planspiel alles frei aus, übernimmt ein Ergebnis und beantwortet Vorschläge. Was dabei in der App geschieht, braucht weiter das eigene Recht dafür.',
+    ('planspiel.simulieren', 'sonder', 'Leitwerk', 'Leitwerk: simulieren und übernehmen',
+     'Probiert im Leitwerk alles frei aus, übernimmt ein Ergebnis und beantwortet Vorschläge. Was dabei in der App geschieht, braucht weiter das eigene Recht dafür.',
      array['master','chefin','einsatzleiter']::text[], array['master']::text[]),
-    ('planspiel.einstellen', 'sonder', 'Planspiel', 'Planspiel einstellen',
-     'Stellt das Planspiel ein: Fristen, Vertretungen, Zuständigkeiten. Soll, Abläufe und Motoren gehören nicht dazu.',
+    ('planspiel.einstellen', 'sonder', 'Leitwerk', 'Leitwerk einstellen',
+     'Stellt das Leitwerk ein: Fristen, Vertretungen, Zuständigkeiten. Soll, Abläufe und Motoren gehören nicht dazu.',
      array['master','chefin','einsatzleiter']::text[], array['master']::text[]),
-    ('planspiel.tief', 'sonder', 'Planspiel', 'Planspiel: Soll, Abläufe und Motoren einstellen',
+    ('planspiel.tief', 'sonder', 'Leitwerk', 'Leitwerk: Soll, Abläufe und Motoren einstellen',
      'Stellt Soll, Abläufe und Motoren ein. Das hat nur der Administrator, es lässt sich niemandem sonst geben.',
      array['master']::text[], array['master']::text[])
   on conflict (recht) do update set art = excluded.art, gruppe = excluded.gruppe, label = excluded.label,
@@ -62,7 +62,7 @@ begin
     raise exception 'Soll, Abläufe und Motoren stellt nur der Administrator ein. Dieses Recht lässt sich niemandem sonst geben.' using errcode = '42501';
   end if;
   if new.permission like 'planspiel.%' and new.rolle::text = 'mitarbeiter' then
-    raise exception 'Das Planspiel gehört zum Büro. Mitarbeiter bekommen dieses Recht nicht.' using errcode = '42501';
+    raise exception 'Das Leitwerk gehört zum Büro. Mitarbeiter bekommen dieses Recht nicht.' using errcode = '42501';
   end if;
   return new;
 end

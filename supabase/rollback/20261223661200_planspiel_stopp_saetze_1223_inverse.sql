@@ -1,4 +1,4 @@
--- Umkehr von 20261223160200 : beide Funktionen wortgleich wie davor, die Wache weg.
+-- Umkehr von 20261223661200 : beide Funktionen wortgleich wie davor, die Wache weg.
 do $do$
 declare r record; v_def text; v_n int;
 begin

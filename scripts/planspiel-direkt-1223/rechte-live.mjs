@@ -73,7 +73,7 @@ try {
     await db.query("insert into public.role_permissions (rolle, permission) values ('verwaltung', 'planspiel.simulieren')"); for (const [topic, k] of s.kanaele) k.pg.forEach((c, i) => { if (c.table === "role_permissions") { const x = { ids: [i + 1], data: { schema: "public", table: c.table, type: "INSERT", commit_timestamp: new Date().toISOString(), columns: [], record: {}, old_record: {}, errors: null } }; k.ws.send(JSON.stringify(k.arr ? [k.jr, null, topic, "postgres_changes", x] : { join_ref: k.jr, ref: null, topic, event: "postgres_changes", payload: x })); } });
     ok(N + "Recht gegeben: die Marke für „Übernehmen“ kommt, „Einstellen“ nicht", !!(await bis(async () => (await marken()) === "1,")), await marken()); const g = await schick(L[1]); ok(N + "„Übernehmen“ geht jetzt auf", /^offen/.test(g), g); await s.zu();
   }
-  // ⑧ une page qui contournerait l'app et parlerait elle-même au serveur, avec la session de la personne : le serveur refuse (C2-ROLLEN16, 20261223160000)
+  // ⑧ une page qui contournerait l'app et parlerait elle-même au serveur, avec la session de la personne : le serveur refuse (C2-ROLLEN16, 20261223661000)
   { const N = "Server · "; for (const w of ["lesen", "simulieren", "einstellen"]) await setz(db, w, true); const rolle = { chefin: GF, verwaltung: "verwaltung" };
     const vor = async () => JSON.stringify([(await db.query("select count(*)::int n from public.zwilling_soll")).rows, (await db.query("select * from public.zwilling_frist order by 1, 2")).rows]), v0 = await vor();
     for (const drole of ["chefin", "verwaltung"]) { await db.query("delete from public.role_permissions where rolle::text = $1 and permission in ('planspiel.simulieren', 'planspiel.einstellen')", [rolle[drole]]);

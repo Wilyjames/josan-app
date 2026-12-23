@@ -1,10 +1,10 @@
--- 20261223160100 · RECHTE-1223 — der Schirm « Planspiel: Wer darf was? » (/planspiel_freigabe), nur für den Administrator.
--- Baut auf 20261223160000 auf. ① planspiel_freigabe_lesen() : je Profil des Büros die drei Schalter, die Zahl der Konten und die
+-- 20261223661100 · RECHTE-1223 — der Schirm « Planspiel: Wer darf was? » (/planspiel_freigabe), nur für den Administrator.
+-- Baut auf 20261223661000 auf. ① planspiel_freigabe_lesen() : je Profil des Büros die drei Schalter, die Zahl der Konten und die
 -- letzten Änderungen. ② planspiel_freigabe_setzen(profil, werte, erwartet) : die drei Schalter eines Profils auf einmal, über
 -- rechte_setzen (dieselben Regeln, dieselbe Spur), dazu eine Zeile im Verlauf (wer, wann, vorher, nachher). « Rückgängig » ist
 -- derselbe Ruf mit den Werten von vorher ; `erwartet` lehnt ab, wenn inzwischen jemand anderes geändert hat.
 -- ③ den Schalter planspiel:rechte_1223 nimmt nur der Administrator oder der Server wieder weg.
--- Keine Zeile wird hier gesät. Wiederholbar. UMKEHR : supabase/rollback/20261223160100_planspiel_freigabe_1223_inverse.sql
+-- Keine Zeile wird hier gesät. Wiederholbar. UMKEHR : supabase/rollback/20261223661100_planspiel_freigabe_1223_inverse.sql
 
 create or replace function public.planspiel_freigabe_garde()
 returns void language plpgsql stable security definer set search_path = ''
@@ -92,7 +92,7 @@ begin
   perform public.rechte_setzen((select jsonb_agg(jsonb_build_object('rolle', v_rolle, 'recht', 'planspiel.' || k.key, 'an', k.value))
                                   from jsonb_each(v_neu) k where v_alt -> k.key <> k.value));
   select coalesce(nullif(btrim(p.name), ''), nullif(initcap(regexp_replace(split_part(coalesce(p.email, ''), '@', 1), '[._-]+', ' ', 'g')), ''), 'Administrator') into v_name from public.profiles p where p.id = auth.uid();
-  perform public.verlauf_schreiben(p_aktion => 'planspiel_freigabe_geaendert', p_domaene => 'stammdaten', p_akteur_name => v_name, p_rolle => 'administrator', p_ref => 'Planspiel: ' || public.planspiel_freigabe_profil(p_profil),
+  perform public.verlauf_schreiben(p_aktion => 'planspiel_freigabe_geaendert', p_domaene => 'stammdaten', p_akteur_name => v_name, p_rolle => 'administrator', p_ref => 'Leitwerk: ' || public.planspiel_freigabe_profil(p_profil),
     p_vorher => public.planspiel_freigabe_wort(v_alt), p_nachher => public.planspiel_freigabe_wort(v_neu), p_details => jsonb_build_object('profil', p_profil, 'vorher', v_alt, 'nachher', v_neu));
   return jsonb_build_object('profil', p_profil, 'vorher', v_alt, 'nachher', v_neu, 'geaendert', true);
 end
