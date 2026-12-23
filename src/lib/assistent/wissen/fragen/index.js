@@ -7,14 +7,15 @@
 //   · `verstanden` dit les cases comprises ; `frageStand` porte la question suivante (« und am Samstag? »).
 //  welt.fragen = { nom ou « nom|case » : { wert, stand } }, rempli par modules/assistent/wissen/fragenLaden.js. PUR ici.
 // ============================================================
-import { ansichtenVon } from "../../../roles.js";
+import { ansichtenVon, profileMitAnsicht } from "../../../roles.js";
+import { readFromKarte } from "../../../schalterKarte.js";
 import { berlinTag } from "../../../dates.js";
 import { zielFuerId } from "../../../smart/katalogZiel1214.js";
 import { SMART_KATALOG } from "../../../smart/katalog.js";
 import { FRAGEN_NEU } from "../../../smart/katalogNeu1223.js";
 import { erkennen, naechste } from "./erkennen.js";
 import { LESER } from "./leser/index.js";
-import { txt, liste, zeitpunkt } from "./werkzeug.js";
+import { txt, liste, zeitpunkt, sehenKann } from "./werkzeug.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
 export const FRISCH_MS = 60000;
@@ -69,10 +70,14 @@ function quelleLesen(name, f, welt, ms) {
 
 const standVon = ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart = null }) => ({ id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, kostenart });
 
+/** « Ich bin krank » est un ordre dès que josan.antrag_arten est allumé (il ouvre le formulaire) : la question lui laisse la place, sauf « Wie … ? » et « Wo … ? ». */
+const krankAuftrag = (t) => readFromKarte()["josan.antrag_arten"] === "ein" && !/\?|^\s*(wie|wo|comment|how|nasıl|jak|cum)\b/i.test(String(t));
+
 export function fragenStellen(text, kontext = null, welt0 = null, { vorher = null, tages = null } = {}) {
   const welt = welt0 || {}, ma = !(kontext && kontext.drole), jetzt = welt.jetzt ? new Date(welt.jetzt) : new Date();
   const f = erkennen(text, { woerter: woerterVon(welt), jetzt, ma, vorher: vorher || welt.fragenVorher || null, saetze: SAETZE });
   if (!f || !LESER[f.id]) return null;
+  if (f.id === "ma-f15" && krankAuftrag(text)) return null;
   const L = LESER[f.id];
   if (L.familie && !L.nurWenn(f)) {   // un jour : la famille « tageslage » du Faktenraum répond, avec le jour compris (aujourd'hui si aucun n'est dit)
     const r = tages ? tages({ id: f.id, datum: f.zeit.tag || f.zeit.heute }) : null;
@@ -90,7 +95,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const L = LESER[f.id], k = KATALOG.get(f.id);
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
     verstanden: f.verstanden, frageStand: standVon(f) };
-  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `„${L.titel}“ gehört nicht zu deinem Bereich.` } };
+  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(profileMitAnsicht(frageAnsicht(f.id)), kontext && kontext.drole)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = []; let stand = null;

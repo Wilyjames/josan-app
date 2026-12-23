@@ -504,10 +504,21 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (z.timer) { clearTimeout(z.timer); z.timer = null; }
     const schreib = schreiberAus(speicher);
     if (!schreib) { setStand("ungespeichert"); setFehler({ ziel: "", text: tt("Nicht gespeichert") }); return; }
+    // SRV1 (23.12) : ce que le serveur refuserait à coup sûr (400) ne part pas ; l'écran le dit sous le champ.
+    // Le jour jugé est CELUI QUI PART (z.datum) : au changement de jour, `imVoraus` est déjà celui du jour neuf — la frappe
+    // d'aujourd'hui partait alors sans heures ni textes (von / bis vidés au serveur).
+    const voraus = String(z.datum) > String(heute);
+    const zeitFalsch = voraus ? "" : zeitProblem(z.entwurf.von, z.entwurf.bis);
+    if (zeitFalsch) { z.fertig = false; setFehler({ ziel: "zeit", text: zeitFalsch }); setStand("ungespeichert"); return; }
+    if (voraus && !z.entwurf.status && z.version == null) {   // jour futur jamais enregistré, choix défait : rien à enregistrer
+      z.dirty = false; z.beruehrt.clear(); z.fertig = false;
+      if (offenMerken && z.offen) ablegen({ sauber: true }); else ablageLoeschen(z.schluessel);
+      setFehler(null); setStand("gespeichert"); return;
+    }
     if (offline()) { setStand("offline"); return; }             // le brouillon local attend l'événement online
     if (z.laeuft) { z.nochmal = true; return; }
     const gesendet = z.entwurf, tagDatum = z.datum;
-    const tag = imVoraus ? { status: gesendet.status || null, von: null, bis: null, eintraege: [] } : pTagAus(gesendet, themaIds, z.geschrieben);
+    const tag = voraus ? { status: gesendet.status || null, von: null, bis: null, eintraege: [] } : pTagAus(gesendet, themaIds, z.geschrieben);
     z.laeuft = true;
     setStand("speichert");
     let res, err;

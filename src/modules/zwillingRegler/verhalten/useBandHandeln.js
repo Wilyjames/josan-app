@@ -12,6 +12,7 @@ import { DEMO, istGlobalDemo } from "../../../lib/storage.js";
 import { harnischOhneNetz, demoWeltOhneNetz } from "../../../lib/demoWeltNetz.js";
 import { eineHandLesen } from "../../../lib/ketten/eineHand.js";
 import { logEreignis, verlaufListeGezielt } from "../../../lib/verlauf.js";
+import { verlaufAkteur } from "../../../lib/akteurKarte.js";
 import { BAND_HANDELN_SCHALTER, BAND_HANDELN_VERLAUF, BAND_HANDLUNGEN, bandHandelnPruefen, bandHandelnAusfuehren } from "./bandHandeln.js";
 
 export function bandHandelnAn() {
@@ -35,7 +36,7 @@ async function verlaufHat(schluessel) {
  * Pas d'écriture du module pour ce fait, domaine interdit, Übung, clé éteinte : null SANS aucun appel (ni seule main, ni Verlauf).
  */
 export async function bandHandelnLauf({ an = bandHandelnAn(), bandAn = false, uebung = bandHandelnUebung(), view = "", schutz = null,
-  fakt = null, profil = "", handlungen = BAND_HANDLUNGEN, lesen = eineHandLesen, verlauf = logEreignis, hat = verlaufHat, ctx = {} } = {}) {
+  fakt = null, profil = "", handlungen = BAND_HANDLUNGEN, lesen = eineHandLesen, verlauf = logEreignis, hat = verlaufHat, person = () => (verlaufAkteur() || {}).name || "", ctx = {} } = {}) {
   if (!an || !bandAn || !fakt) return null;
   const basis = { an, bandAn, uebung, view, schutz, fakt, handlungen };
   const vorab = bandHandelnPruefen({ ...basis, hand: { an: true, kette: {} } });
@@ -44,7 +45,7 @@ export async function bandHandelnLauf({ an = bandHandelnAn(), bandAn = false, ue
   try { hand = await lesen(); } catch { hand = null; }
   const p = bandHandelnPruefen({ ...basis, hand });
   if (!p.darf) return null;
-  const r = await bandHandelnAusfuehren(p, { view, fakt, verlauf, verlaufHat: hat, rolle: profil, ctx });
+  const r = await bandHandelnAusfuehren(p, { view, fakt, verlauf, verlaufHat: hat, person, rolle: profil, ctx });
   return r.lief ? { text: (p.handlung && p.handlung.text) || fakt.text || "", grenze: (p.handlung && p.handlung.grenze) || "", rueckgaengig: r.rueckgaengig, pruefung: p, schluessel: r.schluessel } : null;
 }
 

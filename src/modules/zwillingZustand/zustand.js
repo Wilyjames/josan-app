@@ -73,7 +73,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
     if (f.quelle === "kompass" && !erreichbar.has("lage") && !(f.daten && erreichbar.has(f.daten.ziel))) continue;
     plus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return plus.length ? [...liste, ...plus] : liste;
+  return einzeilig(plus.length ? [...liste, ...plus] : liste, stand.fakten);
 }
 
 /** Z1 · Q2 ligne 140 (13.12.2026, clé zwilling:q2_konzept_1213, avec zwilling:ein_zustand_1213) — UNE SEULE FILE : celle du
@@ -94,7 +94,7 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
     gesehen.add(id);
     raus.push(faktAlsEintrag(lokal ? { ...f, id: lokal } : f, erreichbar));
   }
-  return raus;
+  return einzeilig(raus, stand.fakten);
 }
 
 /** Ce que ce navigateur a mesuré, prêt à publier : les règles dont une source a répondu, et leurs faits ouverts. */
@@ -154,12 +154,12 @@ export async function zustandJetztMelden() {
   letzteZeit = Date.now();
   try {
     const r = await tor("zwilling_fakten_melden", { p_quelle: "kompass", p_herkunft: m.gemessen, p_fakten: m.fakten });
-    letzterAbdruck = a;
+    letzterAbdruck = a; vorwarnungLos();
     return r;
-  } catch { return null; }
+  } catch { nochEinmal(m); return null; }
 }
 /** Bancs : remet la publication à zéro. */
-export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMESSEN = null; }
+export function _zustandZuruecksetzen() { letzterAbdruck = ""; letzteZeit = 0; wartend = null; zustandBeobachten.geplant = false; tor = null; STAND = null; GEMESSEN = null; gemeldet = false; vorwarnung = null; if (vorwarnUhr) clearTimeout(vorwarnUhr); vorwarnUhr = null; }
 // K-R8 (C3, 19.12) — le pouls (utilisé par zustandBeobachten, plus haut) : sous concept:v2_ueberwachung_server_1219 AN, une mesure INCHANGÉE est republiée au plus toutes les 30 min,
 // pour que le gardien serveur (20261219691900) distingue « ohne Messung » d'une situation stable. AUS : seulement quand la mesure change, comme hier.
 export const PULS_MS = 30 * 60 * 1000;
@@ -168,4 +168,23 @@ const pulsAn = () => { try { return schalterAn(UEBERWACHUNG_SERVER_SCHALTER) ===
 // PLAN 1222 (22.12) — ce que ce navigateur a mesuré, pour l'état commun du Planspiel (en bas : les lignes citées plus haut ne bougent pas)
 let GEMESSEN = null;   // la dernière mesure de ce navigateur (rien n'en sort de plus : lue par gemesseneRegeln)
 /** PLAN 1222 — les règles dont une source a répondu ici → { [regel]: nombre de faits ouverts } ; null = rien de mesuré. Une règle absente n'est PAS « 0 ». */
-export const gemesseneRegeln = () => (GEMESSEN ? Object.fromEntries(GEMESSEN.gemessen.map((r) => [r, GEMESSEN.fakten.filter((f) => f.regel === r).length])) : null);
+export const gemesseneRegeln = () => (GEMESSEN ? Object.fromEntries(GEMESSEN.gemessen.map((r) => [r, GEMESSEN.fakten.filter((f) => f.regel === r).length])) : null); export const messungJetzt = () => GEMESSEN; export const messungLeihen = (m) => { GEMESSEN = m || null; };   /* der Planspiel-Worker misst nicht selbst: die Seite leiht ihm ihre letzte Messung (planspielFassung/host/leihe.js) */
+// Z5 23.12 (fix:vorwarnung_eine_zeile_1223) — les préavis attendent que les cas soient publiés : avant eux, le serveur n'en voit aucun et n'en crée aucun.
+import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js";
+export const VORWARNUNG_WARTE_MS = 30 * 1000;   // personne ne publie (rien de mesuré) : ils partent quand même, d'autres ont pu publier
+let gemeldet = false, vorwarnung = null, vorwarnUhr = null;
+/** `melden` : la porte des préavis. AUS, ou sans état commun : tout de suite, comme hier. AN : après la première publication réussie, une fois. */
+export function vorwarnungNachMeldung(melden) {
+  if (!vorwarnungEineZeileAn() || !zustandAn() || gemeldet) { melden(); return; }
+  vorwarnung = melden;
+  if (!vorwarnUhr) vorwarnUhr = setTimeout(() => { vorwarnUhr = null; if (vorwarnung) vorwarnung(); }, VORWARNUNG_WARTE_MS);   // reste rangé : une publication plus tardive les relance
+}
+/** Le menu garde ses nombres en mémoire (App.jsx, fileZaehler) : sans cette dépendance, il montrait l'ancienne file jusqu'au prochain changement d'autre chose. AUS : 0, donc comme hier. */
+export const zustandVersionMenue = () => (vorwarnungEineZeileAn() ? VERSION : 0);
+function vorwarnungLos() { gemeldet = true; if (vorwarnUhr) { clearTimeout(vorwarnUhr); vorwarnUhr = null; } const f = vorwarnung; vorwarnung = null; if (f) f(); }
+/** Une publication tombée est refaite après MELDEN_MS, même si rien n'a été recalculé entre-temps. */
+function nochEinmal(m) {
+  if (!vorwarnungEineZeileAn()) return;
+  if (!wartend) wartend = m;
+  if (!zustandBeobachten.geplant) { zustandBeobachten.geplant = true; setTimeout(() => { zustandBeobachten.geplant = false; zustandJetztMelden(); }, MELDEN_MS); }
+}

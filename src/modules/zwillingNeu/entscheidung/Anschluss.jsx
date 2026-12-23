@@ -31,7 +31,7 @@ const ECHT = { quelle: quelleNeu, jetzt: () => Date.now(), handDa: () => fassung
 function useStand({ FAELLE, DRAN, KOSTEN, profil, jetzt }) {
   return useMemo(() => {
     if (!profil || FAELLE === null) return null; if (!FAELLE) return undefined;
-    const dran = new Map(DRAN ? FAELLE.faelle.map((f) => { const d = dranFuerFall(f, DRAN); return [f.id, d]; }) : []);
+    const dran = new Map(DRAN !== undefined ? FAELLE.faelle.map((f) => [f.id, DRAN ? dranFuerFall(f, DRAN) : { offen: "Vertretung nicht gelesen" }]) : []);
     const kosten = KOSTEN === false ? VERDECKT : KOSTEN === undefined ? tt("wird gelesen …") : KOSTEN ? rechnerNeu(KOSTEN.welt, KOSTEN.regel) : null;
     return entscheidungen({ FAELLE, jetzt, profil, dran, minuteVon: berlinMinuten, kosten });
   }, [FAELLE, DRAN, KOSTEN, jetzt, profil]);

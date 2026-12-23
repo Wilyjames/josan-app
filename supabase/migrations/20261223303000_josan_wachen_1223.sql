@@ -37,6 +37,12 @@ create index if not exists josan_wachen_offen_idx on public.josan_wachen (art, f
 alter table public.josan_wachen enable row level security;
 revoke all on public.josan_wachen from public, anon, authenticated;
 comment on table public.josan_wachen is 'Josan (20261223303000) : ce qu''une personne a demandé à Josan de surveiller. Lue et écrite par ses fonctions seulement.';
+insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
+  ('josan_wachen', 'betrieb',
+   'JOSAN HANDELN (23.12.2026) : ce qu''une personne a demandé à Josan de surveiller, rangé sur son compte. Sans effet sur la paie ni sur le plan.',
+   null, 1)
+on conflict (tabelle) do update set klasse = excluded.klasse, begruendung = excluded.begruendung,
+  quelle_key = excluded.quelle_key, ordnung = excluded.ordnung, geaendert_am = now();
 
 create or replace function public.josan_wachen_garde()
 returns uuid language plpgsql stable security definer set search_path = '' as $$

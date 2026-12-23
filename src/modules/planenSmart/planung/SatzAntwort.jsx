@@ -7,12 +7,12 @@ import { vorschlagGruende, offenText } from "../../../lib/planung/wochenVorschla
 import { ersatzLauf, wasWaereLauf, stundenText } from "../../../lib/planung/wochenLots.js";
 import { distanzLage } from "../../../lib/planung/einstellungen.js";
 import { STRATEGIE_LABEL, STRATEGIE_SATZ } from "../../einsatzsteuerung/logic.js";
-import { ART, BEISPIELE, FRAGE, kastenMehrereTage, stellenVon, tauschLauf, tauschGrundText, entfernung, naechstePersonen, warumZeilen } from "./saetze.js";
+import { ART, BEISPIELE, FRAGE, kastenMehrereTage, stellenVon, tauschLauf, tauschGrundText, tauschGeht, TAUSCH_UNGEPRUEFT, entfernung, naechstePersonen, warumZeilen } from "./saetze.js";
 import { MachbarKopf, ZuBestaetigen } from "./Machbar.jsx";
 import "./planungSmart.css";
 
 const FEHLT = { baustelle: "die Baustelle", tag: "der Tag", tag_ausserhalb: "ein Tag dieser Woche", tag_widerspruch: "ein Datum, das zum Wochentag passt", uhrzeit: "die Uhrzeit (von … bis …)", posten: "mindestens eine Funktion" };
-const Knopf = ({ stark = false, ...r }) => <button type="button" className={"pa2-btn" + (stark ? " pa2-btn-stark" : "")} {...r} />;
+const Knopf = ({ stark = false, onClick, ...r }) => <button type="button" onClick={onClick} className={"pa2-btn" + (stark ? " pa2-btn-stark" : "")} {...r} />;
 const gruende = (f) => vorschlagGruende(f, tt).map((g) => g.text).join(" · ");
 /** Le plan lui-même dit si la personne est posée : un clic refusé par la porte ne s'affiche jamais comme fait. */
 const steht = (week, s, name) => { const z = week?.blocks?.[s.bi]?.pers?.[s.pi]?.perDay?.[s.d]; return !!z && namensSchluessel(clean(z.abgerechnet) || clean(z.gemeldet)) === namensSchluessel(name); };
@@ -111,7 +111,7 @@ function Tausch({ befehl, week, ctxFuer, gewichte, stammdaten, rechnen, onUebern
   if (!e.r) return <Laeuft e={e} />;
   if (e.r.fehlt) return <p className="ps-satz ps-klar">{e.r.fehlt} {tt("ist an diesem Tag nicht eingeplant.")}</p>;
   if (e.r.mehrere) return <p className="ps-satz ps-klar">{e.r.mehrere} {tt("hat an diesem Tag mehrere Schichten. Bitte im Plan von Hand tauschen.")}</p>;
-  const geht = e.r.seiten.every((s) => s.ok), fertig = e.r.seiten.filter((s) => steht(week, s.stelle, s.kommt)).length;
+  const geht = tauschGeht(e.r), fertig = e.r.seiten.filter((s) => steht(week, s.stelle, s.kommt)).length;
   return (<>
     <p className="pa2-wer">{tagText(befehl.d)}: {befehl.a.name} ⇄ {befehl.b.name}</p>
     {e.r.seiten.map((s, i) => (
@@ -121,7 +121,7 @@ function Tausch({ befehl, week, ctxFuer, gewichte, stammdaten, rechnen, onUebern
         {steht(week, s.stelle, s.kommt) ? <p className="ps-satz ps-klar">✓ {tt("Eingetragen")}</p>
           : geht ? <div className="pa2-akt"><Knopf stark data-anker="planung.satz-ja" disabled={!onUebernehmen} onClick={() => onUebernehmen({ ...s.stelle, name: s.geht, art: "tuer" }, s.kommt)}>{s.kommt} {tt("eintragen")}</Knopf></div> : null}
       </div>))}
-    <p className={"ps-satz" + (fertig === 1 ? " ps-offen" : "")}>{!geht ? tt("Der Tausch geht so nicht.") : fertig === 2 ? tt("Der Tausch ist vollständig.") : fertig === 1 ? tt("Der Tausch ist erst halb: Bitte auch die zweite Seite eintragen.") : tt("Beide Seiten gehen. Jede wird mit einem eigenen Klick eingetragen.")}</p>
+    <p className={"ps-satz" + (fertig === 1 ? " ps-offen" : "")}>{!geht ? tt(e.r.ungeprueft && e.r.seiten.every((s) => s.ok) ? TAUSCH_UNGEPRUEFT : "Der Tausch geht so nicht.") : fertig === 2 ? tt("Der Tausch ist vollständig.") : fertig === 1 ? tt("Der Tausch ist erst halb: Bitte auch die zweite Seite eintragen.") : tt("Beide Seiten gehen. Jede wird mit einem eigenen Klick eingetragen.")}</p>
   </>);
 }
 

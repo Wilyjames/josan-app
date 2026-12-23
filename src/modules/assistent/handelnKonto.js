@@ -230,8 +230,8 @@ export function gegenAuftrag(x) {
   const weg = g && (g.bericht || []).find((b) => b.stand === "gescheitert");
   return {
     id: "gegenmeldung", titel, stufe: STUFE.AUSFUEHREN,
-    schritte: gesendet.map((s) => ({ porte: "sende", text: titel,
-      args: { an: txt(s.args.an), typ: "mitteilung", titel: "Rücknahme", text: `Bitte nicht mehr beachten: „${txt(s.args.text) || txt(s.args.titel) || txt(s.args.betreff)}“` } })),
+    schritte: gesendet.map((s, i) => ({ porte: "sende", text: titel,
+      args: { id: `josan-ruecknahme:${txt(x.laufId) || txt(x.id)}:${i}`, an: txt(s.args.an), typ: "mitteilung", titel: "Rücknahme", text: `Bitte nicht mehr beachten: „${txt(s.args.text) || txt(s.args.titel) || txt(s.args.betreff)}“` } })),
     vorschau: [titel], refus: x.gegenRefus || null,
     gesendet: g ? { ok: !!g.ok, grund: g.ok ? null : (weg && weg.refus && weg.refus.text) || (g.refus && g.refus.text) || null } : null,
   };

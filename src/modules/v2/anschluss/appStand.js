@@ -63,6 +63,8 @@ export function appStandTeilMelden(t, { an = v2EchteDatenAn, jetzt = uhr } = {})
   wecken();
   return true;
 }
+/** Les parts seules (S2, 23.12) : pour qui a déjà lu le plan lui-même (planenSmart/planung/laden.js) ; `appStand()` ne change pas. */
+export const appStandTeil = () => TEIL;
 export const appStand = () => {
   if (!STAND || !TEIL) return STAND;
   if (!MIT || MIT.plan !== STAND) MIT = { plan: STAND, wert: Object.freeze({ ...STAND, ...TEIL }) };

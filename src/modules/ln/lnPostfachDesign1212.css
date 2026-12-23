@@ -524,5 +524,9 @@
 .lnp.ln-p1212 > .lnp-vorschau > .lnp-v-kopf { margin: 0 0 4px; padding: 0 0 10px; border-bottom: 1px solid var(--p12-line); }
 @keyframes p12-volet { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
 @media (max-width: 640px) {
-  .lnp.ln-p1212 > .lnp-vorschau { top: auto; left: 8px; right: 8px; bottom: 0; width: auto; max-height: 82vh; border-radius: 18px 18px 0 0; }
+  /* au-dessus de la barre du bas (elle cachait « Herunterladen »), au plus 60 % de l'écran ; la liste garde cette place
+     en bas, pour que les boutons de chaque ligne puissent défiler au-dessus du volet */
+  .lnp.ln-p1212 { --p12-volet-h: 60vh; }
+  .lnp.ln-p1212:has(> .lnp-vorschau) { padding-bottom: var(--p12-volet-h); }
+  .lnp.ln-p1212 > .lnp-vorschau { top: auto; left: 0.5rem; right: 0.5rem; bottom: calc(var(--mobbar-raum, 0rem) + env(safe-area-inset-bottom, 0rem)); width: auto; max-height: var(--p12-volet-h); z-index: 39; border-radius: 1.125rem; }
 }

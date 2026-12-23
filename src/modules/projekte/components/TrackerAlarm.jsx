@@ -7,7 +7,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
-import { alarmZentrale, handlungsbedarf, trackerAn, STATUS, HANDLUNG } from "../alarmZentrale.js";
+import { mengeDe } from "../trackerDaten.js"; import { alarmZentrale, handlungsbedarf, trackerAn, STATUS, HANDLUNG } from "../alarmZentrale.js";
 
 const de = (x, n = 1) => (x == null ? "–" : (Math.round((+x || 0) * 10 ** n) / 10 ** n).toFixed(n).replace(".", ","));
 const deTag = (iso) => (iso ? `${iso.slice(8, 10)}.${iso.slice(5, 7)}.${iso.slice(0, 4)}` : "–");
@@ -58,13 +58,13 @@ export default function TrackerAlarm({ projekt, daten = {}, heute, an = undefine
                     <td className="tnum">{z.nr}</td><td>{clean(z.kurztext)}</td>
                     <td className="r tnum"><Mark rot={z.rot.restQuote} ocker={z.ocker.restQuote}>{z.gesamt > 0 ? `${de(z.restQuote * 100)} %` : "–"}</Mark></td>
                     <td><span className={"kf-chip " + (CHIP[z.status] || "grau")}>{tt(z.status)}</span></td>
-                    <td className="r tnum">{de(z.rest, 3)} {z.einheit}</td>
-                    <td className="r tnum">{z.verbrauch > 0 ? de(z.verbrauch, 2) : "–"}</td>
+                    <td className="r tnum">{mengeDe(z.rest)} {z.einheit}</td>
+                    <td className="r tnum">{z.verbrauch > 0 ? mengeDe(z.verbrauch, 2) : "–"}</td>
                     <td className="r tnum">{z.reichweite == null ? "–" : de(z.reichweite, 1)}</td>
                     <td className="tnum"><Mark rot={z.rot.erschoepft}>{deTag(z.erschoepft)}</Mark></td>
-                    <td className="r tnum"><Mark rot={z.rot.ntVorschlag}>{z.ntVorschlag || "–"}{z.ntVorschlag ? ` · ${euro(z.ntVorschlag * z.preis)}` : ""}</Mark></td>
-                    <td className="r tnum"><Mark rot={z.rot.ntBedarf}>{z.ntBedarf || "–"}</Mark></td>
-                    <td className="r tnum">{z.ntBeantragt || "–"}{z.ntInPruefung > 0 && <div className="fns" data-testid="tracker-alarm-pruefung">{tt("in Prüfung")}: {z.ntInPruefung}</div>}</td>
+                    <td className="r tnum"><Mark rot={z.rot.ntVorschlag}>{z.ntVorschlag ? mengeDe(z.ntVorschlag) : "–"}{z.ntVorschlag ? ` · ${euro(z.ntVorschlag * z.preis)}` : ""}</Mark></td>
+                    <td className="r tnum"><Mark rot={z.rot.ntBedarf}>{z.ntBedarf ? mengeDe(z.ntBedarf) : "–"}</Mark></td>
+                    <td className="r tnum">{z.ntBeantragt ? mengeDe(z.ntBeantragt) : "–"}{z.ntInPruefung > 0 && <div className="fns" data-testid="tracker-alarm-pruefung">{tt("in Prüfung")}: {mengeDe(z.ntInPruefung)}</div>}</td>
                     <td data-testid="tracker-alarm-handlung">{HANDLUNG_CHIP[z.handlung] ? <span className={"kf-chip " + HANDLUNG_CHIP[z.handlung]}>{tt(z.handlung)}</span> : tt(z.handlung)}
                       {onAktion && darf && AKTION[z.handlung] && (
                         <button type="button" className="btn-ghost sm" style={{ minHeight: 44, marginLeft: 6 }} data-testid="tracker-alarm-aktion" data-art={AKTION[z.handlung][0]}

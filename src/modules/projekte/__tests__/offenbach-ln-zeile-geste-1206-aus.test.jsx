@@ -22,7 +22,8 @@ const rendre = (darf) => {
   return renderToStaticMarkup(<TrackerLos los={p.lose[0]} t={st.lose[0]} rang={0} param={st.param} darf={darf} onSpeichern={async () => true} />);
 };
 // md5 du HTML de TrackerLos sur ad752bd529 (avant ce lot), même fixture, même jour figé
-const HIER = { darf: "9e015ec6e18a4bf4d1062e1219ca39cb", lesen: "7a536ed450e3361a30ac8bc0eea74342" };
+// (regelé le 23.12.2026, P1-PROJEKTE : seule l'écriture des Mengen change, « 2.520 » ; trackerDaten.js d'avant remis, les md5 d'hier reviennent)
+const HIER = { darf: "f6ac6e13e959c03e64e420eeafa9bf67", lesen: "e7990d091538bff34d3421b940961b73" };
 
 beforeEach(() => { vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2027-03-15T12:00:00Z")); });
 afterEach(() => { vi.useRealTimers(); _readFromFuerBank(null); });

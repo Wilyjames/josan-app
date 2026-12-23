@@ -22,7 +22,7 @@ const mitWeg = (f, q) => (q && q.nurOffen && f && f.art === 'antwort' ? { ...f, 
 
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext) {
-  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && q.art === 'liegt' ? { q, fall: null } : null }   // LA liste est à chaque profil du bureau ; le reste, à qui ouvre la ville
+  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') ? { q: { art: 'liegt' }, fall: null } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
   const q = frageLesen(text), fall = fallZeigen(); return q || fall ? { q, fall } : null
 }
 

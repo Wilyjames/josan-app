@@ -24,6 +24,8 @@ export const FRISCH_MS = 5 * 60000;
 const HOLEN_MS = 3000;
 /** Ce que cette session a déjà : compte + profil → { FAELLE, DRAN, gelesen }. En mémoire seulement, jamais sur l'appareil. */
 let MERK = { wer: null, wert: null };
+/** Ce que cette session a déjà pour ce compte et ce profil, sans attendre : à la réouverture, la première image est la bonne. */
+export const gemerkt = (wer) => (MERK.wer === wer && MERK.wert ? { ...MERK.wert.stand, frisch: false, rechnet: true } : null);
 export const vergessen = () => { MERK = { wer: null, wert: null }; for (const g of GETEILT.values()) g.aus(); };
 const LEER = Object.freeze({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: false });
 
@@ -31,20 +33,21 @@ const DOK = { da: () => typeof document === "undefined" || !document.hidden, hoe
 /**
  * @param o.wer      compte + profil : ce que l'un a lu ne sert jamais à l'autre
  * @param o.lauf     ({ teile, stueck, fertig }) => { start, geaendert, halt }   le moteur
+ * @param o.weg      () => void : ranger ce que `laden` a ouvert (le Worker), même si rien n'a encore couru
  * @param o.horcher  ({ tabellen, wecken }) => { stop }                         les sonnettes ; null : pas de direct
  * @param o.ablage   { holen: () => { FAELLE, DRAN, gelesen } | null, ablegen: (x) => void }
  * @param o.gilt     () => bool : c'est encore ce compte ; sinon rien n'est montré, gardé ni rangé
  * @param o.sicht    { da: () => bool, hoeren: (f) => stop }     l'écran est visible
  * @param o.ruhe     (f) => stop      attend que l'écran soit dessiné et le navigateur libre
  */
-export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ablage = null, ruhe = nachDemBild, jetzt = Date.now, gilt = () => true, sicht = DOK }) {
+export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, weg = null, ablage = null, ruhe = nachDemBild, jetzt = Date.now, gilt = () => true, sicht = DOK }) {
   const da = MERK.wer === wer && MERK.wert;
   let lebt = true, D = null, H = null, abRuhe = null, abSicht = null, uhr = null, S = da ? { ...da.stand, frisch: false, rechnet: true } : { ...LEER, rechnet: true };
   let wach = true, offen = null, gelaufen = false, ganz = da ? da.ganz : false;   // `offen` : ce qui a changé et attend un regard ; `ganz` : rien ne manquait au dernier résultat
   const hoerer = new Set(), setz = (neu) => { if (!lebt) return; S = { ...S, ...neu }; if (S.gelesen != null) MERK = { wer, wert: { ganz, stand: { FAELLE: S.FAELLE, DRAN: S.DRAN, gelesen: S.gelesen } } }; for (const f of [...hoerer]) { try { f(); } catch (e) { console.error(e); } } };
-  const halt = () => { lebt = false; hoerer.clear(); clearTimeout(uhr); for (const f of [abRuhe, abSicht]) if (typeof f === "function") f(); if (H) H.stop(); if (D) D.halt(); };
+  const halt = () => { lebt = false; hoerer.clear(); clearTimeout(uhr); for (const f of [abRuhe, abSicht]) if (typeof f === "function") f(); if (H) H.stop(); if (D) D.halt(); if (weg) weg(); };
   const fertig = (r) => {
-    if (!lebt) return; if (!gilt()) { halt(); return; }
+    if (!lebt) return; if (!gilt()) { halt(); return; } if (S.roh || S.leer) setz({ roh: null, leer: false });
     const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null;
     // tombé cette fois : la valeur d'avant reste, avec SON heure ; jamais une vieille valeur sous l'heure d'aujourd'hui
     if (F && d) { const x = { FAELLE: F, DRAN: d, gelesen: r.K.jetzt }; ganz = !(r.nichtGelesen || []).length; setz({ ...x, frisch: true, rechnet: false }); if (ablage && ganz) Promise.resolve().then(() => ablage.ablegen(x)).catch(() => {}); return; }
@@ -52,13 +55,15 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ab
     if (S.gelesen != null) { setz({ frisch: false, rechnet: false }); return; }
     setz({ FAELLE: F, DRAN: d, gelesen: F || d ? r.K.jetzt : null, frisch: false, rechnet: false });
   };
+  /** L'état frais de l'app, dès qu'il est lu et tant que rien n'est montré. */
+  const stueck = (x) => { if (lebt && gilt() && S.gelesen == null && x.werte && x.werte.AS) setz({ roh: { AS: x.werte.AS, jetzt: x.gelesen } }); };
   const gefallen = (e) => { console.warn("[zwilling-neu] berechnete Fälle:", String((e && e.message) || e).slice(0, 200)); setz({ rechnet: false }); };
   /** Refaire ce qui attend, si quelqu'un regarde. */
   const weiter = () => {
     if (!lebt || !D || !offen || !wach || !sicht.da()) return; if (!gilt()) { halt(); return; }
     const o = offen; offen = null; clearTimeout(uhr);
     if (gelaufen && !o.has("*")) { D.geaendert(o); return; }
-    gelaufen = true; setz({ rechnet: true }); Promise.resolve(D.start()).catch(gefallen);
+    gelaufen = true; setz({ rechnet: true }); Promise.resolve(D.start(S.gelesen != null)).catch(gefallen);
   };
   const noetig = (tab) => { offen = new Set([...(offen || []), ...tab]); weiter(); };
   const geholt = ablage && S.gelesen == null ? Promise.race([Promise.resolve().then(() => ablage.holen()), new Promise((ok) => setTimeout(ok, HOLEN_MS))])
@@ -66,8 +71,8 @@ export function berechnetNeu({ wer, laden = teileLaden, lauf, horcher = null, ab
   const los = async () => {
     try {
       const { teile } = await laden(); if (!lebt) return;
-      const d = lauf({ teile, fertig }); D = d; if (horcher) H = horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: noetig });
-      await geholt; if (!lebt || gelaufen) return;
+      const d = lauf({ teile, fertig, stueck }); D = d; if (horcher) H = horcher({ tabellen: [...new Set(teile.flatMap((t) => t.tabellen))], wecken: noetig });
+      await geholt; if (!lebt || gelaufen) return; if (S.gelesen == null) setz({ leer: true });   // rien de gardé : un écran peut montrer une première liste en attendant (entscheidung/schnell.js)
       const alter = ganz && S.gelesen != null ? jetzt() - S.gelesen : Infinity;
       if (offen || alter >= FRISCH_MS) { noetig(["*"]); return; }
       setz({ frisch: true, rechnet: false }); uhr = setTimeout(() => noetig(["*"]), FRISCH_MS - alter);

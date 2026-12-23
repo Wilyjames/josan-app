@@ -2,6 +2,8 @@
 // Livre FAELLE = { stand, heute, kw, anzahl, legende, faelle: [{ rang, …, bahnhof, bruecke, seitDe }], nichtGelesen: [{ sorte, grund }] }.
 // Une sorte sans cas aujourd'hui n'est pas dans la liste ; une sorte qu'on n'a pas pu lire est dans `nichtGelesen`.
 import { L, komma, runde } from '../faelle/hilfe.js'
+import { FOLGE_SCHALTER, wegeOrdnen } from '../wegeFolge.js'
+import { schalterAn } from '../../../../lib/schalterKarte.js'
 
 /** Sorte → [gare du Graph, pont de condition]. L'ordre de cette liste est l'ordre à l'écran. */
 export const LAGE = new Map(Object.entries({
@@ -29,13 +31,14 @@ function option(o) {
   return n
 }
 /** L'assemblage pur. `da` : les ids qui existent dans BAU ; `traeger` : id du Vorgang → qui le porte. */
-export function ordnenFaelle(liste, { da, traeger = new Map(), de = (x) => x }) {
+export function ordnenFaelle(liste, { da, traeger = new Map(), de = (x) => x, folge: neueFolge = false }) {
   const folge = [...LAGE.keys()], platz = (f) => { const i = folge.indexOf(f.sorte); return i < 0 ? folge.length : i }
   return liste.map((f, i) => [f, i]).sort((a, b) => platz(a[0]) - platz(b[0]) || a[1] - b[1]).map(([f], i) => {
     const r = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, v === undefined ? null : v])), [bahnhof, bruecke] = LAGE.get(f.sorte) || [null, null], t = r.ablauf && r.ablauf.vorgang ? traeger.get(r.ablauf.vorgang) : null
     if (r.objekt && !da.has(r.objekt) && /^(ergebnis|profil)/.test(r.objekt)) r.objekt = L(r.objekte).find((o) => da.has(o)) || null
     r.objekte = L(r.objekte).filter((o) => o && (da.has(o) || /^(unterkunft|aufgabe):/.test(o)))
-    r.optionen = L(r.optionen).map(option); if (t) r.ablauf = { ...r.ablauf, traeger: { name: t.name, text: t.text } }
+    r.optionen = L(r.optionen).map(option); if (neueFolge) r.optionen = wegeOrdnen(r.optionen, r.sorte)
+     if (t) r.ablauf = { ...r.ablauf, traeger: { name: t.name, text: t.text } }
     r.seit = text(r.seit)
     return { rang: i + 1, ...r, bahnhof, bruecke, seitDe: r.seit ? de(r.seit) : null }
   })
@@ -46,7 +49,7 @@ export const teil = {
   async rechne(K) {
     const a = teilListe(K.FAELLE_A), b = teilListe(K.FAELLE_B)
     const da = new Set(Object.values(K.BAU).flatMap((x) => L(((x && x.m) || {}).objekte).map((o) => o.id))), traeger = new Map(L(K.ABL.punkte).filter((p) => p.traeger).map((p) => [p.id, p.traeger]))
-    const faelle = ordnenFaelle([...a.faelle, ...b.faelle], { da, traeger, de: K.FW.de })
+    const faelle = ordnenFaelle([...a.faelle, ...b.faelle], { da, traeger, de: K.FW.de, folge: schalterAn(FOLGE_SCHALTER) === true })
     return { FAELLE: { stand: new Date(K.jetzt).toISOString(), heute: K.heute, kw: `KW ${K.kw}`, anzahl: faelle.length, legende: LEGENDE, faelle, nichtGelesen: [...a.nichtGelesen, ...b.nichtGelesen] } }
   },
 }

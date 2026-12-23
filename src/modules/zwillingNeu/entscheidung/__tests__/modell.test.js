@@ -22,6 +22,17 @@ describe("Entscheidungen : le même objet que dans le Planspiel", () => {
     const W = { titel: "1 Fahrzeug wechselt", gerettet: 8, schritte: [{ objekt: "schicht:3-3", bis: 9e9, text: "Fahrzeug", fahrzeug: "B-JO 456", fahrzeugId: "f2" }] }, f = (optionen) => alle({ FAELLE: { faelle: [{ id: "a", sorte: "TÜV abgelaufen", titel: "x", optionen, gesten: [{ name: "Neues TÜV-Datum eintragen", ziel: "/?ort=y" }] }] } }).offen[0];
     expect([f([W]).ziele[0].name, f([]).ziele[0].name, f([W]).wege[0].titel]).toEqual(["Anderes Fahrzeug zuordnen", "Neues TÜV-Datum eintragen", "B-JO 456 nehmen"]);
   });
+  it("cas de véhicule : un Weg sans véhicule nommé n'est pas une solution ; « nicht gelesen » seulement si le parc n'est pas lu", () => {
+    const f = (x) => alle({ FAELLE: { faelle: [{ id: "a", sorte: "TÜV abgelaufen", titel: "x", gesten: [{ name: "Neues TÜV-Datum eintragen", ziel: "/?ort=y" }], optionen: [{ titel: "1 Person springt ein", gerettet: 8, schritte: [{ schichtId: "a|1|1", bis: 9e9, text: "Mia Muster als Helfer einteilen", person: "Mia Muster", personId: "m" }], ...x }] }] } }).offen[0];
+    expect(f({ fahrzeugeBis: "28.12.2026" })).toMatchObject({ wege: [], ohneWeg: { text: "Kein freies Fahrzeug bis 28.12.2026." }, ziele: [{ name: "Neues TÜV-Datum eintragen" }] });
+    expect(f({ fahrzeugeBis: null }).ohneWeg.text).toBe("Fahrzeug nicht gelesen."); expect(f({ titel: "B-JO 456 zuordnen" }).wege[0].titel).toBe("B-JO 456 zuordnen");
+  });
+  it("Vertretung pas lue : dit, jamais un autre décideur affirmé", () => { const e = (offen) => alle({ dran: new Map([["tuev-bjo789", { profil: "fuhrpark", fuer: null, offen }]]) }).offen.find((x) => x.id === "tuev-bjo789").profilName; expect([e("Abwesenheit für dieses Profil nicht sichtbar"), e("Vertretung nicht gelesen"), e(null)]).toEqual(["Fuhrpark (Vertretung nicht gelesen)", "Fuhrpark (Vertretung nicht gelesen)", "Fuhrpark"]); });
+  it("un Weg sans obstacle passe avant un Weg sans lit, même s'il sauve moins", () => {
+    const S = (n, extra) => ({ titel: "Neu einteilen", gerettet: n, schritte: [{ schichtId: "a|1|1", von: 1, bis: 9e9, text: "x", personen: [{ person: `P${n}`, personId: `p${n}`, sicher: true, fahrt: "10 min", unterkunft: "Bett frei", ...extra }] }] });
+    const e = alle({ FAELLE: { faelle: [{ id: "a", sorte: "Stelle unbesetzt", titel: "x", optionen: [S(45, { unterkunft: "kein Bett frei: Unterkunft suchen" }), S(30, { sicher: false }), S(8, {})] }] } }).offen[0];
+    expect(e.wege.map((w) => [w.gerettet, w.bedingung])).toEqual([[8, ""], [30, "Noch zu klären: Zusage."], [45, "Nur, wenn ein Bett gefunden wird."]]);
+  });
   it("une Vertretung est dite", () => { const e = alle({ profil: "material", dran: new Map([["tuev-bjo789", { profil: "material", fuer: "fuhrpark" }]]) }).offen.find((x) => x.id === "tuev-bjo789"); expect([e.profilName, e.meine]).toEqual(["Material (vertritt Fuhrpark)", true]); });
   it("un Weg impossible n'est pas offert, sa raison est dite", () => {
     const e = fall(0);

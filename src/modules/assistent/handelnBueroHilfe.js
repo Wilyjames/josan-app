@@ -2,7 +2,7 @@
 //  JOSAN HANDELN (S2-HANDELN, 23.12.2026) — LES OUTILS COMMUNS DES GESTES DU BUREAU : lire un jour, une période, un service, un nom ; dire
 //  qui reçoit quoi. Rien n'est écrit ici. Les gestes : handelnBuero.js et handelnBueroMehr.js.
 // ============================================================
-import { wocheFinden } from "./handelnEmpfaenger.js";
+import { wocheFinden } from "./handelnEmpfaenger.js"; import { laufIdNeu } from "./handelnKonto.js";
 import { darfSchreiben } from "../../lib/roles.js";
 import { zeitpunkt } from "../../lib/assistent/wacheSatz.js";
 import { isoWeek, dayDate, berlinTag, berlinTagPlus } from "../../lib/dates.js";
@@ -81,7 +81,7 @@ export function periodeLesen(satz, jetzt = new Date()) {
 // ---- des nouvelles, une par personne (la cloche ; le retour propose une seconde nouvelle) ----
 /** leute : [{ maId, name, text }]. Sans adresse sûre : nommé, et rien ne lui part. */
 export function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mitText = true }) {
-  const wer = txt(kontext.person && kontext.person.name); const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht"; const da = new Map(); const ohne = [];
+  const wer = txt(kontext.person && kontext.person.name); const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht"; const da = new Map(); const ohne = []; const lauf = laufIdNeu();   // la clé de la cloche : ce brouillon et cette personne ; un second envoi du même brouillon ne sonne pas deux fois
   for (const p of leute) {
     const gleich = maVon(welt).filter((m) => m && klein(m.name) === klein(p.name)); const id = txt(p.maId) || (gleich.length === 1 ? txt(gleich[0].id) : "");
     if (!id) { if (!ohne.includes(p.name)) ohne.push(p.name || "ohne Namen"); } else if (!da.has(id)) da.set(id, { ...p, id });
@@ -89,5 +89,5 @@ export function nachrichten(leute, { kontext, welt, erinnern = false, zeilen, mi
   const ziel = [...da.values()]; const offen = ohne.length ? [`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.join(", ")}`] : [];
   if (!ziel.length) return { halt: "Empfänger unbekannt: niemand bekäme die Nachricht.", zeilen, offen };
   return { offen, zeilen: [...zeilen, ...(mitText ? [[ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", ziel[0].text]] : ziel.map((p) => [p.name, p.text]))],
-    schritte: ziel.map((p) => ({ porte: "sende", args: { an: `ma:${p.id}`, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text: p.text, betreff: p.text }, text: `Senden an ${p.name}` })) };
+    schritte: ziel.map((p) => ({ porte: "sende", args: { id: `josan-nachricht:${lauf}:${p.id}`, an: `ma:${p.id}`, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text: p.text, betreff: p.text }, text: `Senden an ${p.name}` })) };
 }
