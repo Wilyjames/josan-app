@@ -300,7 +300,6 @@ export const A5_APP = Object.freeze([
   // A5 lot 12 (23.12, clé glocke:erledigt_sieben_1223, éteinte) : banc notifications/__tests__/a5-erledigt-sieben-1223
   [" import ErledigtWaechter from \"../modules/notifications/components/ErledigtWaechter.jsx\"; import { glockenErledigt } from \"../modules/notifications/erledigtSieben1223.js\"; import { infoStandardAn } from \"../modules/notifications/infoStandard1223.js\";", ""],
   [" wochen={infoStandardAn()&&data?data.weeks:null}", ""],   // lot 13, clé glocke:info_standard_1223, éteinte
-  ["<AutomatikTor><ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/></AutomatikTor>", ""],
   ["<ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/>", ""],
   ["glockenErledigt([\"au-eingegangen:\"+a.id]);", ""],
   ["\"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from \"../modules/lohn/grundlageTeile.js\"; import { lohnKarteFic", "\"; import { lohnKarteFic"],

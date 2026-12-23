@@ -5565,7 +5565,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           {/* Sentinelle de l AU manquante (n°112) : l app promet « Die AU
               kannst du auch spaeter nachreichen » — et personne ne la
               reclamait. 3 / 7 / 14 jours, ids deterministes PORTANT le role. */}
-          <AutomatikTor><AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/></AutomatikTor><AutomatikTor><ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/></AutomatikTor>
+          <AutomatikTor><AbwesenheitWaechter aktiv={abwesenheitWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null,view)} antraege={props.antraege} mitarbeiter={data.stammdaten.mitarbeiter}/><UebertragVerfallWaechter mitarbeiter={data.stammdaten.mitarbeiter}/><ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/></AutomatikTor>
           {/* 01.10.2026 · Wortlaut 322 : la Pruefung de l Unterkunft tourne toute
               seule, en arriere-plan ; elle inscrit des candidats, n engage rien. */}
           <AutomatikTor><UnterkunftWaechter aktiv={unterkunftWaechterAktiv(drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)} weeks={data.weeks} mitarbeiter={data.stammdaten.mitarbeiter} baustellenAdr={(data.stammdaten && data.stammdaten.baustellenAdr) || null}/></AutomatikTor>

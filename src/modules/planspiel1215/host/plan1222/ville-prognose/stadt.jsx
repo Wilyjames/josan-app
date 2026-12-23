@@ -16,7 +16,7 @@ export function inDieStadt(app, { fenster = window, speicher = PROGNOSE } = {}) 
   if (!K || typeof K.svg !== "function" || !K.svg() || !fenster.PL_SEITE || fenster.PL_BEREIT !== true || !pl) return null;
   if (!zeit || !zeit.firstChild) return null;   // l'hôte du Zeitregler vide sa place à son premier rendu : on vient après
   if (!dok.getElementById("vpg-stil")) { const st = dok.createElement("style"); st.id = "vpg-stil"; st.textContent = PROGNOSE_CSS; dok.head.appendChild(st); }
-  const el = dok.createElement("div"); el.className = "vpg-platz"; zeit.appendChild(el);
+  const el = dok.createElement("div"); el.className = "vpg-platz"; zeit.appendChild(el); zeit.setAttribute("data-vpg", "");   // un nom sur la place, pas « :has() » : le style de toute la page ne se recalcule pas
   for (const n of ["pointerdown", "wheel"]) el.addEventListener(n, (e) => e.stopPropagation());
   const root = createRoot(el), maler = vorschauMaler(K, { panele: () => panele() }); let modus = null, takt = 0;
   speicher.app(app);

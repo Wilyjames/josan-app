@@ -110,9 +110,7 @@ describe("② les trois textes sans donnée", () => {
   });
   it("fünf Fragen : la ligne « Art des Auftrags » (texte du fichier, AN/AUS)", () => {
     const src = hostLesen("src/modules/v2/ansicht/lage/fuenfFragen1220.js");
-    // C2 22.12 (planspiel:konzept_auftrag_daten_1222) : la donnée lue passe devant ; sans elle, le texte de cette clé, le même
-    expect(src).toContain("ohneQuelle(`${s}Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`)");
-    expect(src).toContain("(`Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? \"Einsatz\" : \"Einsätze\"} · `)");
+    expect(src).toContain("text: ohneQuelle(`Geplant: ${geplant} · ${liste.gesamt} ${liste.gesamt === 1 ? \"Einsatz\" : \"Einsätze\"} · Art des Auftrags (fest, Rahmen, angefragt, Hypothese) nicht gelesen`)");
   });
   it("PilotPult garde sa liste d'imports et lit la MÊME clé", () => {
     const src = fs.readFileSync(path.resolve(__dirname, "../../modules/planspiel1215/host/pupitre/PilotPult.jsx"), "utf8");

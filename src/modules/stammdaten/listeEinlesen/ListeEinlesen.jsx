@@ -5,7 +5,7 @@
 // ============================================================
 import { useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import { fehlerKlartext } from "../../../lib/fehlerKlartext.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { logEreignis, verlaufAkteur } from "../../../lib/verlauf.js";
 import { schreibRechteAktuell } from "../../../lib/roles.js";
@@ -31,7 +31,7 @@ export default function ListeEinlesen({ sd, drole = null, mutiereStammdaten, onZ
       if (blaetter.every((b) => b.fehler)) throw new Error(tt("Das ist nicht die Liste „Fehlende Daten“. Bitte die Datei nehmen, die aus der App kam."));
       const [verwaltung, fuhrpark, standard, unterkunft, material, statistik, regler, baustellen] = await Promise.all([() => p.verwaltung.uebersicht(), () => p.fuhrpark.uebersicht(), () => p.standardLaden({ neu: true }), () => p.unterkunft.lesen(), () => p.material.uebersicht(), () => p.statistik.uebersicht(), () => p.regler.laden(), () => p.baustellen()].map(still));
       setListe({ name: d.name, blaetter: listePruefen(blaetter, { sd, verwaltung, fuhrpark, standard, unterkunft, material, statistik, regler, baustellen, heute: heuteIso() }) });
-    } catch (e) { setListe(null); setFehler((e && e.message) || tt("Diese Datei ist nicht lesbar.")); } finally { setLaeuft(null); if (datei.current) datei.current.value = ""; }
+    } catch (e) { setListe(null); setFehler(tt(fehlerKlartext(e)) || tt("Diese Datei ist nicht lesbar.")); } finally { setLaeuft(null); if (datei.current) datei.current.value = ""; }
   };
   const ports = async () => { const p = await tueren.portale({ drole, heute: heuteIso() }); return { ...p, mutiereStammdaten, akteur: verlaufAkteur(), drole, schreibRechte: schreibRechteAktuell(), logEreignis: (x) => { Promise.resolve(logEreignis(x)).catch(() => {}); } }; };
   const spurBlatt = (p, b, n, zurueck) => { const z = { domaene: "stammdaten", ref: b.id, nachher: `${b.name}: ${n}`, details: { blatt: b.name, anzahl: n } }; if (zurueck) p.logEreignis({ ...z, aktion: "liste_zurueckgenommen" }); else p.logEreignis({ ...z, aktion: "liste_eingelesen" }); };
