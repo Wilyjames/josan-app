@@ -6,7 +6,7 @@ Chef, 23.12., 19:40 : « Tout ça ne doit pas encombrer la page. Les trucs infor
 ## Schalter
 - `app_config.read_from["css:info_unten_1223"] = "an"` → EIN. Absent ou autre valeur → AUS : l'ordre d'hier, aucun nœud en plus.
 
-## Ce que EIN change (dès 1024 ; WhatsApp dès 768)
+## Ce que EIN change (dès 1024 ; la carte du Zwilling dès 768)
 | Écran | En haut | Descend sous le travail |
 |---|---|---|
 | Wochenplan | barre, « Plan senden », filtre, tableau | Planungsassistent, puis Kosten, Frage an Josan, Planungsqualität, Matrix, Tausch, Reihenfolge, Optimierbar, Unterkunft, Plan / Ist, Zwilling |

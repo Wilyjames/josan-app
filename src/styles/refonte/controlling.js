@@ -241,5 +241,6 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 /* 23.12 · CSS-BUERO : Rentabilität. Une alarme tient sur une ligne : le nom, répété en entier dans la phrase, prenait quatre lignes dans sa puce ; les réglages DATEV ne collent plus aux notes. */
 @media(min-width:1024px){.stk .drow[data-anker="statistiker-alarme"]>.wchip{flex:0 0 15rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 @media(min-width:768px){.stk .sec-b>.st-period~details{margin-block:var(--sp-2)}
-.stk .sec-h>.sec-act:has(>.st-sortl){padding-left:14px}}
+.stk .sec-h>.sec-act:has(>.st-sortl){padding-left:14px}
+.co-finanzen .kpi>.kl{hyphens:auto;overflow-wrap:break-word}}
 `;
