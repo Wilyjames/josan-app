@@ -30,6 +30,9 @@
 
 **13. Huit rouges connus sur h96d et H97 :** `lage-desktop-1221` comparait encore « nicht gelesen » (ton texte du matin, 308135888ed, est voulu). Garde mise à jour, seul fichier touché : 113200bcdeb, à prendre par cherry-pick si tu veux H97 vert tout de suite. `referenzen20` : déjà rouge sur la base.
 
+**14. Quatrième ordre du Chef (Mitarbeiter), pris à 11:30.** Fenêtres : MA-1 Meine Arbeit, MA-2 Meine Nachweise, MA-3 Meine Sachen, MA-RECETTE (en lancement), avec MA-TELEFON et CSS-TELEFON (= MA-CSS), qui continuent. Répartition : `compte4/AUFTRAG-MITARBEITER-1223.md`.
+**15. Une lecture de plus, en nombre seulement :** combien d'heures de bureau ont été validées avec « Zwilling » comme auteur ? Le contrôle à quatre yeux compare les noms : ainsi, on pouvait valider ses propres heures (Z1, corrigé dans `c4/app-ln-wer-1223`).
+
 **7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
 
 ---
