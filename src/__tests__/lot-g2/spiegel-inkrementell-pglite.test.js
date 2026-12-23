@@ -321,7 +321,7 @@ function randWerte(spec, wert) {
 beforeAll(async () => {
   const T0 = Date.now();
   const log = (...a) => process.env.LOTG2_LOG && console.log("·", Math.round((Date.now() - T0) / 1000) + " s", ...a);
-  const abbild = await basisAbbild([NEU]);
+  const abbild = await basisAbbild([NEU, "20261223656000_kvl_form_einmal_1223.sql"]);   // 656000 macht den alten Weg selbst schneller : das Verhältnis hier misst nur LOT G2
   DBS.vorher = await welt(abbild);
   DBS.nachher = await welt(abbild);
   const db = DBS.nachher;
