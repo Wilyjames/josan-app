@@ -18,7 +18,7 @@ function Zeile({ f, auf, onAuf, onZiel }) {
       {auf ? <div className="zne-innen" id={id}>
         <p className="zne-satz">{tt(f.geschehen)}</p>
         <p className="zne-vorschlag"><small>{tt("Vorschlag")}</small><b>{tt(f.vorschlag)}</b></p>
-        <button type="button" className="zne-knopf" data-art="prim" data-geste="zne-lohn" onClick={() => onZiel(f.geste.ziel, f)}>{tt(f.geste.name)}</button>
+        {f.geste ? <button type="button" className="zne-knopf" data-art="prim" data-geste="zne-lohn" onClick={() => onZiel(f.geste.ziel, f)}>{tt(f.geste.name)}</button> : null}
         <dl className="zne-werte zne-fragen"><Wert name="Danach" wert={f.wirkung} /><Wert name="Sonst" wert={f.sonst} /></dl>
       </div> : null}
     </li>

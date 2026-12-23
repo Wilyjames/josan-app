@@ -2,6 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { lohnFaelle, lohnSicht, wechselImMonat } from "../lohn/faelle.js";
+import { ausKette, SCHRITT } from "../lohn/ausKette.js";
 import LohnEntscheidungen from "../lohn/LohnEntscheidungen.jsx";
 import { abschlussPruefung, abweichungZumSchnappschuss } from "../../../abschluss/logic.js";
 import { lohnAnomalien, PRUEF_URSACHE, pruefPunkte } from "../../../lohn/pruefassistent.js";
@@ -71,5 +72,21 @@ describe("Lohn: wer es sieht", () => {
   it("noch nicht gelesen ist kein « nichts »", () => {
     expect(text({ profil: "lohn", monate: undefined })).toMatch(/Wird gelesen/); expect(text({ profil: "lohn", monate: null })).toMatch(/nicht gelesen : Lohn|nicht gelesen: Lohn/);
     const t = text({ profil: "lohn", monate: [voll({ punkte: null })] }); expect(t).toMatch(/soweit gelesen/); expect(t).toMatch(/Prüfung der Personen/); expect(t).not.toMatch(/gerade nichts/);
+  });
+});
+
+describe("Lohn: aus der Kette von Z4", () => {
+  const st = (id, stand, x = {}) => ({ id, name: `S ${id}`, stand, zahl: null, dran: "lohn", grund: "", blockiert: false, geste: { text: "Öffnen", view: "lohnauto", anker: `lohn.${id}` }, personen: [], ...x }), k = (schritte, x = {}) => ({ monat: "2030-01", schritte, nichtGelesen: [], ...x }), aus = (l, o) => ausKette(k(l), { heute: "2030-02-03", ...o });
+  it("offen und hängt sind Entscheidungen ; fertig und wartet nicht", () => {
+    const r = aus([st("stunden", "offen", { zahl: 3, grund: "3 Schichten ohne Freigabe", personen: [{ name: "Alba Test" }, "Zoe Muster"] }), st("abzuege", "fertig"), st("pruefung", "haengt", { blockiert: true }), st("abschluss", "wartet"), st("datev", "wartet")]);
+    expect(r.faelle.map((f) => [f.art, f.titel])).toEqual([["pruefung", "S pruefung: hängt"], ["stunden", "S stunden: 3 offen"]]); expect(r.stand).toBe("blockiert"); expect(r.faelle[1]).toMatchObject({ geschehen: "3 Schichten ohne Freigabe.", wer: "Alba Test und Zoe Muster", sonst: "Januar 2030 bleibt offen.", geste: { ziel: { view: "lohnauto", anker: "lohn.stunden", monat: "2030-01" } } });
+  });
+  it("nicht gelesen wird genannt, nie « bereit », nie 0", () => {
+    const r = aus([st("stunden", "nicht_gelesen"), st("abschluss", "offen")]); expect(r).toMatchObject({ stand: null, nichtGelesen: ["S stunden"] }); expect(JSON.stringify(r)).not.toMatch(/: 0 offen/); expect(aus([st("abschluss", "offen")]).stand).toBe("bereit"); expect(aus([st("abschluss", "nicht_gelesen")]).stand).toBe(null);
+  });
+  it("ohne Recht nichts ; der laufende Monat wird nicht abgeschlossen ; der Export aus lohnFaelle kommt dazu", () => {
+    expect(ausKette({ darf: false })).toBe(null); expect(ausKette(null)).toBe(null); expect(aus([st("abschluss", "offen")], { heute: "2030-01-20" })).toMatchObject({ stand: "offen", faelle: [] });
+    const mehr = voll({ satz: { status: "geschlossen" }, exporte: { anzahl: 0 } }).faelle; expect(aus([st("abschluss", "fertig")], { mehr })).toMatchObject({ stand: "geschlossen", faelle: [{ art: "export" }] });
+    expect(Object.keys(SCHRITT)).toEqual(["stunden", "abwesenheit", "abzuege", "vorschuss", "azk", "pruefung", "freigabe", "abschluss", "datev", "abrechnung"]);
   });
 });
