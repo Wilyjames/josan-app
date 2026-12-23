@@ -171,6 +171,15 @@ export function kostenBis(z, bis) {
   return Object.entries(k).reduce((s, [t, b]) => (!t || t <= bis ? s + zahl(b) : s), 0);
 }
 
+/** 23.12.2026 — la somme du travail déposée par période (`mitLohnkosten`) entre dans `kosten`, pas dans `kostenJeTag` : « gemessen » l'oubliait
+ *  et montrait un gain là où « Defizite » dit une perte. Le reste sans jour compte ici sous "" (même invariant que `kostenBewegungen`, statistik/wirtschaft.js).
+ *  Une seule règle pour deux appelants : le Planspiel (ville-module-ln-geld) et le Controlling (GeldZwilling.jsx, clé fix:controlling_jahreslohn_1223). */
+export function mitSummeOhneTag(z) {
+  if (!z || !z.kostenJeTag) return z;
+  const ct = (x) => Math.round(zahl(x) * 100), rest = ct(z.kosten) - Object.values(z.kostenJeTag).reduce((s, x) => s + ct(x), 0);
+  return rest ? { ...z, kostenJeTag: { ...z.kostenJeTag, "": (ct(z.kostenJeTag[""]) + rest) / 100 } } : z;
+}
+
 export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von = "", bis = "", ohneLohn = false } = {}) {
   const ende = bis && bis < heute ? bis : heute;
   const { mess, plan } = einsatzTage(einsaetze, { von, bis: ende, heute });
