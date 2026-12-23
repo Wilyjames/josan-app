@@ -1,0 +1,3 @@
+# VERDICTS : la seule chose écrite à la main. Une ligne = une décision, avec sa preuve. Colonnes séparées par une tabulation.
+# art (lot, fiche, migration, clé, annonce, fonction)	name (peut finir par *)	verdict	raison et preuve	qui	date
+# verdict : À POSER | À REPRENDRE | REMPLACÉ | ABANDONNÉ | MESURE (outil ou essai, rien pour l'app) | ÉTEINTE EXPRÈS | CHEF (attend son oui, ou refusé par lui)
