@@ -11,7 +11,7 @@ export const teil = {
   tabellen: [...magasin([...Object.values(KEYS), 'state:ln', 'state:durchfuehrung']), 'plan_wochen', 'schichten', 'projekte'],
   kopieSelbst: Object.values(KEYS),   // lies() rend null, la source est alors nommée dans `ng`
   async rechne(K) {
-    const [SG, W, EF, V, { dwKey, dsKey }, ZT] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/woche.js'), import('../../../../lib/einFenster1222.js'), import('../../../verwaltung/logic.js'),
+    const [SG, W, EF, { serverTyp }, { dwKey, dsKey }, ZT] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/woche.js'), import('../../../../lib/einFenster1222.js'), import('../../../verwaltung/medizinUrteil.js'),
       import('../../../durchfuehrung/logic.js'), import('../../../v2/kern/zeit.js')])
     const lies = async (k) => { try { const r = await SG.sGetStand(k, null); return r.gefallen ? null : { wert: r.wert } } catch { return null } }
     const r = Object.fromEntries(await Promise.all(Object.entries(KEYS).map(async ([n, k]) => [n, await lies(k)])))
@@ -22,7 +22,7 @@ export const teil = {
       schichten = [...m.values()].map((l) => { const e = l[0], tag = plus(e.tag); let ende; try { ende = ZT.berlinMinuten(e.bis > e.von ? tag : plus(e.tag + 1), e.bis) } catch { ende = null } return { b: e.block, d: e.tag, tag, uhrzeit: e.von && e.bis ? `${e.von}–${e.bis}` : null, ende, jetzt: K.jetzt / 60000, montag: K.montag, wtag: e.weekTag, leute: l } }) }
     const VL = K.werte.get('VERLAUF'), erst = VL && new Map(); if (VL) for (const e of VL.ereignisse) if (e.objekt && !erst.has(e.objekt)) erst.set(e.objekt, e.t)
     const frueh = (l) => l.filter(Boolean).sort()[0] || null
-    const medTyp = new Set(L((r.verwaltung && r.verwaltung.wert || {}).dokumentTypen).filter((t) => V.istMedizinisch(t.kategorie) || t.medizinisch === true).map((t) => t.id))
+    const medTyp = new Set(L((r.verwaltung && r.verwaltung.wert || {}).dokumentTypen).filter((t) => serverTyp(t) || t.medizinisch === true).map((t) => t.id))
     return { FAKTDATEN: { stand: K.jetzt, ...datenAus({
       antraege: w('antraege', L), sonstige: w('sonstige', (x) => L(x.antraege)), verwaltung: w('verwaltung', (x) => ({ dokumente: L(x.maDokumente), medizinisch: (d) => medTyp.has(d.typId) })), fuhrpark: w('fuhrpark', (x) => x),
       kraftstoff: w('kraftstoff', (x) => ({ ...x, anfragen: L(x.anfragen).map((a) => ({ ...a, fahrt: tagAusText(a.schichtInfo && a.schichtInfo.datum) })) })), unterkunft: w('unterkunft', (x) => L(x.unterkuenfte)), rueckgaben: w('material', (x) => L(x.rueckgaben)),

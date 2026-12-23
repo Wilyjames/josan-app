@@ -31,6 +31,7 @@ export function folgeText(glieder = []) {
   return [4, 5, 6].map((nr) => {
     const g = l.find((x) => x && x.nr === nr);
     if (!g) return `${NAME[nr]} nicht gemessen`;
+    if (!g.gemessen && g.klar) return `${NAME[nr]} ${g.wert}${g.zusatz ? ` (${g.zusatz})` : ""}`;   // LAGE KLAR 23.12
     if (!g.gemessen) return `${NAME[nr]} ${g.wert === "nicht gelesen" ? "nicht gelesen" : "nicht gemessen"}`;
     if (nr === 5) {   // C2 R2 : les Nachweise n'ont de sens que rapportées aux heures exécutées (maillon 4) ; sans lui → « nicht gelesen »
       const a = l.find((x) => x && x.nr === 4);

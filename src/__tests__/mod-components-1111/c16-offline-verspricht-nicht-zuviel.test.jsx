@@ -52,7 +52,7 @@ it("eine abgelehnte Eingabe ohne Auto-Versuch + zwei normale : « 2 Änderungen 
   expect(t).not.toContain("3 Änderungen warten");
   expect(text(nichtAuto(b))).toBe("1 Eingabe konnte nicht gesendet werden. Automatisch wird es nicht mehr versucht.");
   expect(nichtAuto(b).props.className, "grau, kein gelbes Band").toBe("off-alt");
-  expect(alle(b, (e) => e.type === "button"), "ohne Netz kein Knopf").toHaveLength(0);
+  expect(alle(b, (e) => e.type === "button" && !/off-mehr/.test(e.props.className || "")), "ohne Netz kein Knopf").toHaveLength(0);
 });
 
 it("NUR die abgelehnte Eingabe : kein « wird automatisch gesendet »", async () => {

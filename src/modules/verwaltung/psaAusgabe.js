@@ -137,7 +137,7 @@ export async function ausgabeUnterschreiben(id, sid = null) {
 //  les rôles de la migration 20260912210000 (verwaltung, administrator, geschaeftsfuehrung).
 import { hatRecht } from "../../lib/rechte.js";   // M9 (30.11) : pour psaAusgabeSchreibrecht (en bas)
 export function psaAusgabeSchreibrecht(drole) {
-  return hatRecht("psa.write", drole === undefined ? undefined : drole, ["verwaltung", "administrator", "geschaeftsfuehrung"]);
+  return hatRecht("psa.write", drole === undefined ? undefined : drole, ["verwaltung", "master", "chefin"]);   // A3 23.12 : les profils de l'écran (hier les noms du serveur : la direction ne passait pas ce repli)
 }
 
 // M9 (30.11, psa:ausgabe_storno_bestand_1201) : la ligne du bureau AVEC son storno. Une remise stornée n'est plus

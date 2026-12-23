@@ -7,12 +7,12 @@
     [
      1,
      300,
-     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état."
+     "En-tête, table ZIEL des 7 points (vues de renvoi), akteurName (personne de session sinon libellé du rôle). darfSchliessen = rechteDienst.darf('abschluss', drole, schreibRechte) l.125. Lecture fuerMonat (l.131) et list (l.161) par TanStack. schliessen() l.180 : refuse mois en cours et abzugSperre, frage() avec mot SCHLIESSEN et motif obligatoire si erzwungen, puis abschlussRepository.schliessen l.203 (écrit state:monatsabschluss), logEreignis lohn_ausgleich_vorgemerkt l.207, lohnkostenBeimAbschluss (statistik, paie) l.208, archivFolgen l.209. oeffnen() l.231 : frage puis abschlussRepository.oeffnen l.242. Rendu en-tête état. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      590,
-     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -167,7 +167,7 @@
     [
      1,
      271,
-     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Hôte des panneaux phase C (Dokument, Akte, Checkliste, Kontrolle). Droits : kannSchreiben = darfSchreiben('dateien') l.105, kannKontrolleVorbereiten (+ sonder.kontrolle_vorbereiten). Lectures TanStack : documents, projets, registre des Akten et compteurs, QM-Freigaben (l.109-157). Grappe et A-Nummer choisie, chaîne de versions, gabarit, einsaetzeVon/empfaengerVon (Schichten du document au plan). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      272,
@@ -177,7 +177,7 @@
     [
      552,
      831,
-     "kontrolleVorbereitenGeste l.558 (nachfuehren l.570, période du chantier ou par visite sous qm:kontrolle_je_besuch). Sortie de documents : PDF/aperçu/impression sans écriture (l.615-656), teilenGeste (dokumentAblage.geteilt l.676 si partagé et droit dokument-senden), appSendenGeste (versenden l.695), korrigierenGeste (l.707), zurueckAnManagerGeste (l.729), lnwFreigebenGeste (freigeben l.738 + zurUnterschriftMelden l.743), lnwKorrekturAnfordernGeste (l.747), exportGeste (l.755), signature unterschreiben l.801 (droit par zone), QM-Freigabe freigabeErteilen l.828 (droit qm_freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "kontrolleVorbereitenGeste l.558 (nachfuehren l.570, période du chantier ou par visite sous qm:kontrolle_je_besuch). Sortie de documents : PDF/aperçu/impression sans écriture (l.615-656), teilenGeste (dokumentAblage.geteilt l.676 si partagé et droit dokument-senden), appSendenGeste (versenden l.695), korrigierenGeste (l.707), zurueckAnManagerGeste (l.729), lnwFreigebenGeste (freigeben l.738 + zurUnterschriftMelden l.743), lnwKorrekturAnfordernGeste (l.747), exportGeste (l.755), signature unterschreiben l.801 (droit par zone), QM-Freigabe freigabeErteilen l.828 (droit qm_freigabe). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      832,

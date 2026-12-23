@@ -1386,8 +1386,8 @@ function entscheidungenMitZustand(profil, welt, nurRechtEin) {
     const inhaber = (c) => { if (!memo.has(c)) memo.set(c, zustandInhaber(c)); return memo.get(c); };
     try { zustandBeobachten(messungAus(entscheidungen(welt), welt, regelnMitSchalter(), quelleLesen, inhaber)); } catch { /* la publication ne casse jamais la file */ }
   }
-  if (q2An()) { const nur = zustandNurServer(p, new Set(ansichtenVon(p))); if (nur) return ohneFremdeAbweichungen(p, nur); }   // Z1 Q2 ligne 140 : la file du serveur seule (pas lue → celle d'hier)
-  return ohneFremdeAbweichungen(p, zustandMischen(p, lokal, new Set(ansichtenVon(p))));
+  if (q2An()) { const nur = zustandNurServer(p, new Set(ansichtenVon(p))); if (nur) return nur; }   // Z1 Q2 ligne 140 : la file du serveur seule (pas lue → celle d'hier)
+  return zustandMischen(p, lokal, new Set(ansichtenVon(p)));
 }
 /** Les profils qui portent un fait de cette règle aujourd'hui : ceux qui atteignent son écran (la porte d'hier). */
 function zustandInhaber(regel) {
@@ -1839,7 +1839,7 @@ export const Q2_REGELN = Object.freeze([
     text: "Problem gemeldet — klären", abschluss: "Die Meldung ist gelesen und beantwortet.",
     ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
 ]);
-import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js"; import { ohneFremdeAbweichungen } from "../modules/zwillingZustand/abweichungSicht.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
+import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
 /** P1 (23.12.2026) — les sources demandées et pas encore arrivées (useC2Quellen) : un champ de service du monde, pas une source.
  *  Sans lui, « rien trouvé » et « pas encore lu » se ressemblaient : la bande d'un écran disait « 0, ruhig » pendant la lecture. */
 export const WIRD_GELESEN = "wirdGelesen";

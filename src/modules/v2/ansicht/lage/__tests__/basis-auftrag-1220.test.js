@@ -3,7 +3,7 @@
 //  confirmé ; ce qui est inféré du plan porte une étiquette (concept:v2_basis_auftrag_1220).
 //  · clé AUS (absente, « aus », « AN », « true », …) : kennzahlen rend EXACTEMENT ce qu'il rendait ; la référence « avant » est
 //    CALCULÉE ICI, dans le même processus (clé absente), et recoupée avec bedarfsDeckung (zeit/zahlen.js) ; identité de la chaîne (toBe) ;
-//  · clé AN : « Basis: Plan (abgeleitet) · Auftrag nicht gelesen » ; jamais « Auftrag » seul ni « fest » (aucun Auftrag lu, Projekte interdit) ;
+//  · clé AN : « Grundlage: Wochenplan, nicht der Auftrag » ; jamais « Auftrag » seul ni « fest » (aucun Auftrag lu, Projekte interdit) ;
 //    les autres lignes et toutes les valeurs restent identiques ; données absentes = « nicht gemessen », jamais 0 ;
 //  · le module est pur : aucune écriture, aucun import de Projekte ni de paie. Données INVENTÉES, aucun nom.
 // ============================================================
@@ -56,20 +56,20 @@ describe("clé AUS : identique à l'octet", () => {
   }
 });
 
-describe("clé AN : l'étiquette dit « abgeleitet » et « Auftrag nicht gelesen »", () => {
+describe("clé AN : l'étiquette dit que la base est le plan, pas l'Auftrag", () => {
   for (const echt of [false, true]) for (const [nom, vd] of Object.entries(FAELLE)) {
     it(`kennzahlen(${nom}) · echte_daten ${echt ? "AN" : "AUS"} : seule la basis de Bedarfsdeckung change`, () => {
       karte(echt ? ECHT : {}); const aus = kennzahlen(vd);
       karte({ ...(echt ? ECHT : {}), ...AN }); const an = kennzahlen(vd);
       expect(bedarf(an).basis).toBe(BASIS_ABGELEITET);
-      expect(BASIS_ABGELEITET).toBe("Basis: Plan (abgeleitet) · Auftrag nicht gelesen");
+      expect(BASIS_ABGELEITET).toBe("Grundlage: Wochenplan, nicht der Auftrag");   // LAGE KLAR 23.12 : le même fait, en mots clairs
       expect(an.map((x) => ({ ...x, basis: x.key === "bedarf" ? null : x.basis }))).toEqual(aus.map((x) => ({ ...x, basis: x.key === "bedarf" ? null : x.basis })));
       expect(bedarf(an).wert).toBe(bedarf(aus).wert);
     });
   }
   it("sans donnée : « nicht gemessen », jamais 0 ; et jamais « Auftrag » seul ni « fest » comme base (aucun Auftrag lu)", () => {
     karte({ ...ECHT, ...AN });
-    for (const vd of Object.values(FAELLE)) { const b = bedarf(kennzahlen(vd)); expect(b.basis).not.toBe("Auftrag"); expect(b.basis).not.toMatch(/\bfest\b|bestätigt|Kundenreferenz/i); expect(b.basis).toMatch(/nicht gelesen/); }
+    for (const vd of Object.values(FAELLE)) { const b = bedarf(kennzahlen(vd)); expect(b.basis).not.toBe("Auftrag"); expect(b.basis).not.toMatch(/\bfest\b|bestätigt|Kundenreferenz/i); expect(b.basis).toMatch(/Wochenplan, nicht der Auftrag/); }
     expect(bedarf(kennzahlen([])).wert).toBe("nicht gemessen");
     expect(basisText("Auftrag")).toBe("Auftrag");   // une base déjà « Auftrag » (lecteur futur) n'est pas réécrite
   });

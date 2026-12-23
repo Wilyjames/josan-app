@@ -1,4 +1,4 @@
-// S5-LAGE · 23.12.2026 — was die Lage nicht mehr falsch sagt : der Titel einer fremden Abweichung, « bestätigt » trotz Absage,
+// S5-LAGE · 23.12.2026 — was die Lage nicht mehr falsch sagt : « bestätigt » trotz Absage,
 // « nichts » ohne Lesung, « Zur Lage » in der Lage, der falsche Reiter bei « LN fehlt ». Erfundene Namen.
 import { afterEach, describe, expect, it } from "vitest";
 import { renderToStaticMarkup as html } from "react-dom/server";
@@ -10,23 +10,11 @@ import { dateLabel } from "../../../lib/dates.js";
 import { emptyBlock, weekEinsaetze } from "../../../lib/woche.js";
 import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { leseFehlerMelden, _leseFehlerVergessen } from "../../../lib/leseFehler.js";
-import * as F from "../../../data/backendFlag.js";
-import { faelleDesProfils } from "../../planspiel1215/host/plan1222/stunde/anschluss.js";
 import LageNeu from "../components/LageNeu.jsx";
 import LageKetten from "../components/LageKetten.jsx";
 
 const jetzt = Date.parse("2030-01-09T08:00:00+01:00");
 const file = (p, faelle) => wasLiegtBei({ profil: p, jetzt, teile: { FILES: { [p]: { faelle } }, DRAN: { vorgaenge: [], nichtGelesen: [] }, FAELLE: { faelle: [], nichtGelesen: [] }, SPAETER: [] } });
-const nk = { id: "nk_bewertung_offen:n1", regel: "nk_bewertung_offen", schwere: "orange", text: "Absperrung unvollständig", ursache: "Titel: Absperrung unvollständig" };
-const vor = { id: "frist_bald:1", regel: "frist_bald", schwere: "orange", text: "Frist morgen: Absperrung", quelle: { id: "n1", regel: "nk_frist_ueberschritten" } };
-
-describe("eine Abweichung: dieselbe Regel wie ihr Register", () => {
-  const an = () => F._readFromFuerBank({ "josan:zwilling_eins_1223": "an" }); afterEach(() => F._readFromFuerBank({}));
-  const stand = (p) => ({ ich: [p], gelesenAm: null, fakten: [{ ...nk, id: "kompass:" + nk.id, quelle: "kompass", daten: nk }, { ...vor, id: "vorwarnung:1", quelle: "netz", daten: { quelle_fakt: "n1", quelle_regel: "nk_frist_ueberschritten" } }] });
-  const zahl = (p) => { const f = faelleDesProfils(p, stand(p), { speicher: null }).faelle; return [p, f.length, JSON.stringify(f).includes("Absperrung")]; };
-  it("wer dort nur seine eigenen sieht, liest hier keinen fremden Titel, auch nicht im Vorwarn-Satz", () => { an(); for (const p of ["statistiker", "fahrgemeinschaft", "unterkunft", "lohn"]) expect(zahl(p)).toEqual([p, 0, false]); });
-  it("wer sie bearbeitet, sieht sie weiter ; Schalter aus: wie gestern", () => { an(); for (const p of ["qm", "chefin", "teamleiter", "einsatzleiter"]) expect(zahl(p)).toEqual([p, 2, true]); F._readFromFuerBank({}); expect(zahl("statistiker")).toEqual(["statistiker", 2, true]); });
-});
 
 describe("eine gemeldete Absage ist nicht « bestätigt »", () => {
   const montag = new Date(2030, 0, 7), tag = new Date(2030, 0, 9, 8), datum = new Date(2030, 0, 9);
