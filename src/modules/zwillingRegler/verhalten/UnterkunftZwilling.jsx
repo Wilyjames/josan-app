@@ -7,7 +7,7 @@ import { heuteIso, dayDate, isoDay } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { unterkunftBefund } from "./unterkunftZwilling.js";
-import ZwillingBefund from "./ZwillingBefund.jsx";
+import ZwillingBefund from "./ZwillingBefund.jsx"; import { queryClient } from "../../../data/queryClient.js"; import { UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 
 /** Les Schichten du plan, à plat : [{ maId, name, datum }]. */
 // eslint-disable-next-line react-refresh/only-export-components -- règle partagée (sans état), lue aussi par les bancs
@@ -24,6 +24,6 @@ export function planSchichten(weeks = []) {
 export default function UnterkunftZwillingPanel({ unterkuenfte, weeks, oeffnen = null, an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => (ein && Array.isArray(unterkuenfte) ? { unterkuenfte, schichten: planSchichten(weeks), heute: heute || heuteIso(), oeffnen } : null), [ein, unterkuenfte, weeks, heute, oeffnen]);
-  if (!daten) return null;
+  const stand = queryClient.getQueryState(UNTERKUNFT_QK); if (!daten || (stand && stand.data === undefined)) return null;   // A4 (23.12) : les maisons pas encore lues (ou lecture tombée) ≠ rien à signaler
   return <ZwillingBefund an rechne={unterkunftBefund} daten={daten} ueber="Zwilling · Unterkunft" anker="zwilling.unterkunft" />;
 }

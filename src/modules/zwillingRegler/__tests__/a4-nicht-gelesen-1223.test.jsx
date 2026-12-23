@@ -4,6 +4,9 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MaterialZwillingPanel from "../verhalten/MaterialZwilling.jsx";
+import UnterkunftZwillingPanel from "../verhalten/UnterkunftZwilling.jsx";
+import { queryClient } from "../../../data/queryClient.js";
+import { UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import FuhrparkZwillingPanel from "../verhalten/FuhrparkZwilling.jsx";
 
 const r = (el) => renderToStaticMarkup(h(QueryClientProvider, { client: new QueryClient() }, el));
@@ -20,5 +23,13 @@ describe("pas encore lu ≠ rien", () => {
       expect(r(fz(v, false))).toBe("");
       expect(r(fz(v, true))).not.toBe("");
     }
+  });
+  it("Unterkunft : rien pendant la lecture, le constat une fois lu", () => {
+    const uk = () => r(h(UnterkunftZwillingPanel, { an: true, unterkuenfte: [], weeks: [], heute: "2026-12-23" }));
+    queryClient.getQueryCache().build(queryClient, { queryKey: UNTERKUNFT_QK });
+    expect(uk()).toBe("");
+    queryClient.setQueryData(UNTERKUNFT_QK, []);
+    expect(uk()).not.toBe("");
+    queryClient.removeQueries({ queryKey: UNTERKUNFT_QK });
   });
 });
