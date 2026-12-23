@@ -1,6 +1,6 @@
 // 23.12.2026 · MA-3 — wann « nicht geladen » gilt, und mit welchen Worten (gezeigt von NichtGeladen.jsx).
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
-import { usePlanUngelesen, freiUngewiss } from "../../lib/planUngelesen.js";
+import { freiUngewiss } from "../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../lib/planUngelesenHaken.js";
 import { DEMO, istGlobalDemo, istTeamModus } from "../../lib/storage.js";
 
 export const NICHT_GELADEN = Object.freeze({
