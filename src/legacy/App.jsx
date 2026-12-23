@@ -541,7 +541,7 @@ import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/log
 //  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
-import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from "../modules/lohn/grundlageTeile.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from "../modules/lohn/grundlageTeile.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { grundlageFragen, FREIGEGEBEN_SPALTE } from "../modules/lohn/grundlageFreigabe.js"; import { MonatInfo, EingangInfo } from "../modules/statistik/components/ZahlenInfo.jsx"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
 import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
@@ -12612,7 +12612,7 @@ function MonatView({data,drole,toast,goto,
         <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):tt("Kein späterer Monat mit Daten")} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>
       :<><div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>{gfCockpitPeriodeAn()&&quartalLabel(data)&&<span className="fns" data-anker="monat.gesamt-zeitraum">{quartalLabel(data)}</span>}</>}
     </div>
-    <div className="kpis big">
+    <MonatInfo zeitraum={mode==="quartal"?tt("Alle geladenen Wochen"):monthLabel(mk)} liste={list} plan={mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)} agg={agg} istVon={monatIstAn()?istVonQuelle(befund,ist):null} drole={drole} goto={goto} lohn={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):null}><div className="kpis big">
       <Kpi l={(n=>n>0?`${tt("Einsätze")} (+${n} ${tt("noch nicht konstatiert")})`:"Einsätze")((mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)).filter(e=>!e.wirk.zaehlt).length)} v={agg.count} c={C.prim}/>
       <Kpi l="Netto-Stunden" v={fmtH(agg.net)} c={C.prim}/>
       <span data-testid="monat-lohn-im-lohn" style={{display:"contents"}}><Kpi l="Lohnsumme" v={kannLohn?tt("im Lohn →"):tt("im Lohn")} c={C.primDeep} ic={I.wallet} onOpen={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):undefined}/></span>
@@ -12621,7 +12621,7 @@ function MonatView({data,drole,toast,goto,
       <Kpi l="Kritisch" v={agg.kritisch} c={agg.kritisch?C.red:C.slate}/>
       <Kpi l="Auto-Einsätze" v={agg.autoN}/>
       <Kpi l="Doppel (Gemeldet)" v={agg.doppel} c={agg.doppel?C.amber:C.slate}/>
-    </div>
+    </div></MonatInfo>
     <div className="cock-cols">
       <Sec n="MA" t={`Mitarbeiter (${agg.maN}) — Stunden`}>
         <div className="table-scroll"><table className={istH?"tbl monat-ist":"tbl"}>
@@ -16509,20 +16509,20 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // classe d'imposition, l'autre sans — sans moyen de les distinguer.
     // n°224 : même colonne AbwesenheitBezahlt que le CSV du module — sans elle,
     // Grundlohn + Zuschlaege n'expliquait plus le Brutto.
-    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); const teile=grundlageCsvSpalten(rows); let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;"+teile.kopf+"Brutto;Abgerechnet;"+(ntAn?NACHTRAG_SPALTE+";":"")+VERMERK_SPALTEN+"\n";
+    const fg=await grundlageFragen(rows,mk,sd,tt("CSV exportieren"),frage);if(!fg)return;const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); const teile=grundlageCsvSpalten(rows); let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;"+teile.kopf+"Brutto;Abgerechnet;"+(ntAn?NACHTRAG_SPALTE+";":"")+VERMERK_SPALTEN+";"+FREIGEGEBEN_SPALTE+"\n";
     // n°377 : le fichier du Steuerberater portait la CLÉ minuscule dans sa
     // colonne « Mitarbeiter ». Il porte le NOM ; l'`id` de la case
     // « abgerechnet » continue de naître de la clé, inchangé.
     Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
       const ma=maByName(sd,n)||lohnKarteFiche(sd,n);const id=(ma&&ma.id)||n;
-      out+=[esc(v.nom),esc(((ft3()&&v.maId&&maVonId(sd,v.maId))||ma||{}).steuerklasse||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),...teile.werte(v),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm].join(";")+"\n";});
+      out+=[esc(v.nom),esc(((ft3()&&v.maId&&maVonId(sd,v.maId))||ma||{}).steuerklasse||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),...teile.werte(v),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm,fg.wort(v)].join(";")+"\n";});
     // n°241 : cet ecran est LOHN-GRUNDLAGE — le brut seul. Son fichier le dit
     // maintenant dans son NOM (`Josan_Lohn-Grundlage_<mois>.csv`) : il ecrivait
     // le meme nom que le CSV du module, qui porte les Abzuege et l AUSZAHLUNG.
     out=csvDeutsch(out);downloadText(lohnDateiname("Lohn","grundlage",mk),"\uFEFF"+out,"text/csv");toast(tt("Lohn-CSV exportiert"));};
   const datev=async()=>{
     if(!darfExport)return toast(tt("Export nur für die Lohnbuchhaltung"),"warn");const pnrFehler=datevPnrPruefliste(lohnKartePrueflinge(rows),sd);if(pnrFehler.length)return datevPnrVerweigern(pnrFehler,{frage,oeffne:oeffneZiel,toast});
-    if(!(await datevOhnePnrFragen(datevZeilenOhnePnr(datevGrundlageZeilen(einheit.res,sd)),{frage,toast})))return;const vm=await vermerkFuerExport();   /* F2 (lot K 3) : une ligne qui part sans Personalnummer est nommée avant, comme au Lohn-Monat et au Büro (datevOhnePnr.js) */
+    if(!(await datevOhnePnrFragen(datevZeilenOhnePnr(datevGrundlageZeilen(einheit.res,sd)),{frage,toast})))return;if(!(await grundlageFragen(rows,mk,sd,tt("DATEV-Export"),frage)))return;const vm=await vermerkFuerExport();   /* F2 (lot K 3) : une ligne qui part sans Personalnummer est nommée avant, comme au Lohn-Monat et au Büro (datevOhnePnr.js) */
     const out=datevGrundlageCsv(einheit.res,sd,{vermerk:vm});   /* AUDIT L-B3 (06.11.2026, C.aud-lohn) : le fichier naît du DATEV du module — TOUTES les lignes du Brutto (1005/1006/1007-1009/1012/1013 comprises), sans 2000/2001 (modules/lohn/datevGrundlage.js) */
     // n°292 (Wortlaut 159) : cette porte inventait ses numeros comme celle du
     // module — `laNext=8100` dans l ordre d apparition. Les DEUX lisent
@@ -17356,12 +17356,12 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       return(<>
       <Sec n="🏗" t={`EINGEGANGEN JE BAUSTELLE · ${label.toUpperCase()}`}
         sub="Alles beginnt bei der Baustelle — je Baustelle, was eingegangen ist (netto), Tag für Tag. Kosten und Gewinn je Baustelle rechnet die Statistik (Rentabilität je Baustelle), mit allen Kosten. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen.">
-        <div className="kpis">
+        <EingangInfo zeitraum={label} zeilen={()=>rowsB.map(r=>({...r,rechnr:clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||"")}))} eingegangen={sum.ein} registerDa={!!(rechnreg&&rechnreg.stand)} drole={drole} goto={goto}><div className="kpis">
           <Kpi l="Baustellen in der Periode" v={new Set(rowsB.map(r=>clean(r.title).toLowerCase())).size} c={C.prim}/>
           <Kpi l="Wocheneinsätze mit Zahlungseingang" v={rowsB.length-offenB.length} c={C.green}/>
           <Kpi l="Wocheneinsätze ohne Zahlungseingang" v={offenB.length} c={offenB.length?C.amber:C.green}/>
           <Kpi l="Eingegangen (netto)" v={euro(sum.ein)} c={C.green}/>
-        </div>
+        </div></EingangInfo>
         {/* ------------------------------------------------------------
             12.08 · DEFAUT n°83 — LA FACTURE QUI NE TROUVAIT PAS SON CHANTIER
             DISPARAISSAIT SANS UN MOT.
