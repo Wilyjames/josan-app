@@ -26,17 +26,18 @@ Branche `c2/sperre-1223`, base `reprise/c2-h96h-1223`.
 | 13 | Prévision des échéances | `lib/vorschauAblauf.js` et ses lecteurs (startseite, bandPrognose, maPastille) | rouge sans juge | **lot 4, prêt** |
 | 14 | App Mitarbeiter « deine Schicht fällt weg » | `maHeute/maKette.js` | annoncé sans juge | **lot 4, prêt** |
 | 15 | Tuile Verwaltung rouge, points de Notation | `koordination/logic.js`, `zwillingRegler/q2/notationFakten.js`, `verhalten/personalZwilling.js` | tout type de papier | **lot 4, prêt**, sauf Notation (à décider, 5) |
-| 16 | Serveur : cloches | `erinnerungen_verarbeiten` (kritisch pour tout type), `dok_ablauf_ma_soll` (« nicht mehr planbar ») | sans juge | lot 5, en épreuve |
+| 16 | Serveur : cloches | `erinnerungen_verarbeiten` (kritisch pour tout type), `dok_ablauf_ma_soll` (« nicht mehr planbar ») | sans juge | **lot 5, prêt** (migration à poser) |
 
 Déjà justes : `darfEingeplantWerden`, `planungsVorschlaege.js`, `ketten/repository.js`, `smart/verbunden.js`, `smart/beifahrerPlan.js`, `personenLesen.js` avec `nurAppSperre`, `nachweisGilt1223.js`, `plan_sperre_ma_gesperrt`, `ma_voraussetzung_offen`, `ma_gesperrte_funktionen`, `planbar_medizinisch` (jamais bloqué par un papier absent, case « sperrt »).
 
 ## À décider (COORD2 / Chef)
 
-1. **Führerschein et TÜV** : COORD2 a répondu (23.12.) : le blocage pour un Führerschein **échu** reste (décision du Chef, 07.08. et 26.08.), avec une phrase claire ; un Führerschein **pas saisi** devient un rappel fort. À faire (lot 6). Le reste est posé au Chef.
+1. **Führerschein** : rien n'est changé. Le refus vaut pour le permis échu **et** pour le permis absent : décision du propriétaire du 07.08. (JOSAN-P1-033, citée dans `fuhrpark/repository.js`). Les phrases disent déjà pourquoi et quoi faire : « Führerschein abgelaufen seit TT.MM.JJJJ — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen », « Kein Führerschein erfasst — … eintragen, dann erneut zuordnen ». Faire du permis absent un simple rappel demande la réponse du Chef.
 2. **Papier pas encore contrôlé** (« ungeprüft ») : la porte le bloque quand la Sperre est activée, comme le dit la case (« abgelaufen / ungeprüft »). Je n'y touche pas ; l'envoi, lui, ne le retient pas.
 3. **Type « Pflicht »** : ferme toutes les fonctions, sans case par fonction. Lu ici comme une Sperre activée.
 4. **Porte de la paie** : elle passe par le même `maPlanbar`. L'interrupteur général « aus » l'ouvre donc aussi. Aucun calcul de paie n'est touché.
 5. **Notation** (`zwillingRegler/q2/notationFakten.js`) : une personne perd des points pour tout document en retard, même sans Sperre. Ce n'est pas un blocage, je n'y touche pas : au Chef de dire.
+6. **Schicht sans fonction** (section 8.3, point 8) : la porte juge alors toutes les fonctions de la personne. Pas changé : sinon, effacer la fonction suffirait pour contourner une Sperre activée. 0 cas aujourd'hui. Avis de C2-SPERRE : garder.
 
 ## Lot 1 — épreuves
 
@@ -71,3 +72,15 @@ Les anciens bancs de l'envoi et du Tausch tenaient l'ancienne règle : leurs don
 - **À reconstruire par SEITE** : le noyau de la page (`direkt-kern.js`, `kern/`) copie ce code. Avant la reconstruction, la page garde l'ancienne règle.
 - Bancs : `c2-sperre-1223/planspiel-app-ohne-sperre.test.js`, 14 tests, 8 rouges sur h96k (4bb1e27e897), tous verts ici. Suite ciblée de 462 fichiers en UTC : 11 rouges, dont 9 tenaient l'ancienne règle (adaptés, verts), `audit-schirm-rendu` déjà rouge à la base, `wochen-vorrat` hors délai sous charge et vert rejoué seul. Fichiers changés rejoués en Europe/Berlin : verts. 12 bancs Chromium verts ; `zwillingRegler` entier (219 fichiers) rejoué après la dernière correction : vert.
 - Pas faits : suite complète ; bancs que le projet exclut de la suite (`scripts/pglite-ausschluss-1219.json`).
+
+## Lot 5 — cloches et phrases
+
+- **À poser** : `supabase/migrations/20261223152100_ablauf_glocken_sperre_1223.sql`, **après** 20261223152000. Inverse : `supabase/rollback/20261223152100_ablauf_glocken_sperre_1223_inverse.sql`. La requête de contrôle est dans l'en-tête (attendu : true, true, true).
+- Escalade d'un document échu : « kritisch » seulement si son échéance ferme la personne (Sperre activée) ; sinon « wichtig », « Bitte erneuern lassen. Erinnerung, kein Sperrgrund. ». Les autres escalades ne changent pas.
+- Cloche du Mitarbeiter et du bureau : « nicht mehr planbar » seulement si la porte ferme la personne. Même règle au client (`verwaltung/ablaufSperrt1223.js`) et au serveur.
+- Mêmes destinataires et mêmes moments, aucune cloche de plus. **Les cloches déjà parties gardent leur ancien texte et leur priorité** ; leur type est `eskalation_dokument_ablauf`.
+- Phrases : « liegt vor, noch nicht geprüft » pour une pièce présente non contrôlée ; « Plansperre eingeschaltet: … » dans les refus du plan ; l'endroit du réglage dans « Mitarbeiter nicht planbar ». Le réglage est écrit en toutes lettres, sans lien cliquable dans la phrase.
+- Bancs : `c2-sperre-1223/ablauf-glocken-pglite.test.js` (6 tests : avant, activée, « aus », autres escalades, refus du plan, inverse au bit près). Les bancs voisins du serveur qui tenaient l'ancien texte sont adaptés ; ceux que le projet exclut de la suite (`audit-e6`, `autopilot-verw-dok-1214`, `g9-server-avis`, `w1k2-waechter-uhr`) ont été joués à part : verts.
+- 248 fichiers ciblés en UTC : 4 rouges, dont 1 adapté (la nouvelle phrase, verte) et 3 déjà rouges sur h96k (`banc-spielen` ⑥, `ueberwachung-r8`, `perf-wp1-ablauf-einmal-gelesen`). 84 fichiers rejoués en Europe/Berlin : seul `perf-wp1` reste rouge.
+- Demandes de COORD2 (14:43) : `plansperre.haupt_1223` est dans `KERN_SCHALTER`. Moteur « Vom Ziel her » : un papier absent chez une personne qui a la fonction sur sa fiche ne l'écarte plus (à confirmer). `ecrans-172-1217` est vert ; `dossier-warum-1219` reste rouge à cause des lignes d'`App.jsx` du lot 1 (C2-ROUGES-SUITE le referme) ; `kern-seite` reste rouge pour `css:v2_ueberschriften_1222`, déjà à la base.
+- Suite complète : pas faite. Navigateur : rien de visible n'a changé à part des phrases, pas rejoué.

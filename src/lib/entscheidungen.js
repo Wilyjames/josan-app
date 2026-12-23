@@ -313,7 +313,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     schwere: "rot", ic: "⛔", impakt: "sicherheit", schicht: "beleg",
     ziel: "dokumente", zielJeProfil: SPERRE_ZIEL, besitzer: "verwaltung",
     text: "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert",
-    ursache: "Ein Nachweis fehlt, ist abgelaufen oder wurde nicht kontrolliert.",
+    ursache: "Für diesen Nachweis ist die Sperre eingeschaltet (Verwaltung › Dokumente › Plansperre — je Funktion), und er ist abgelaufen, noch nicht geprüft oder fehlt.",
   },
   {
     regel: "aufgabe_ueberfaellig", herkunft: "eskalationen",
