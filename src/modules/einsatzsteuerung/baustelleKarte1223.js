@@ -36,9 +36,17 @@ export function schichtenDerBaustelle(week, bi) {
     const D = b.days[d];
     if (!D || !(tagGeplant(D) || tagNurMitPersonen(b, d)) || istStorniert(D.status)) continue;
     const iso = isoDay(dayDate(week.monday, d)), am = D.stand && D.stand.am ? berlinTag(D.stand.am) : "";
-    aus.push({ d, iso, text: `${DAYS_S[d]} ${berlinDatum(iso)}`, von: splitUhrzeit(clean(D.uhrzeit))[0] || "", luecken: schichtLuecken(b, d), geaendert: am });
+    aus.push({ d, iso, text: `${DAYS_S[d]} ${berlinDatum(iso)}`, von: splitUhrzeit(clean(D.uhrzeit))[0] || "", ende: splitUhrzeit(clean(D.uhrzeit))[1] || "", luecken: schichtLuecken(b, d), geaendert: am });
   }
   return aus;
+}
+
+/** Où en est la Schicht : "kommt" (aussi en cours, nuit de la veille comprise), "fertig" (finie aujourd'hui), "vorbei". Sans heure de fin, le jour décide. */
+export function standDerSchicht(s, heute, uhr = "") {
+  const nacht = !!(s.von && s.ende && s.ende <= s.von);
+  if (s.iso > heute) return "kommt";
+  if (s.iso === heute) return !nacht && s.ende && uhr && s.ende <= uhr ? "fertig" : "kommt";
+  return nacht && uhr && s.iso === berlinTagPlus(heute, -1) ? (uhr < s.ende ? "kommt" : "fertig") : "vorbei";
 }
 
 /** Le groupe d'une ligne d'après sa première Schicht. */
@@ -62,10 +70,10 @@ function gruppeVon(s, heute, uhr) {
 export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], statusMap = null, nichtGesendet = null, wocheGesendet = false, ausser = null, box, adressen = null, projekte, kataloge, sipla, abgleich = null }) {
   const b = week && week.blocks && week.blocks[bi], alle = schichtenDerBaustelle(week, bi);
   if (!b || !alle.length) return { satz: "In dieser Woche ist hier noch kein Tag geplant.", punkte: [], gut: "", ungelesen: [] };
-  const kommt = alle.filter((s) => s.iso >= heute), vorbei = alle.filter((s) => s.iso < heute);
+  const mitStand = (x) => alle.filter((s) => standDerSchicht(s, heute, uhr) === x), kommt = mitStand("kommt"), vorbei = mitStand("vorbei"), fertig = mitStand("fertig"), kommend = new Set(kommt.map((s) => s.d));
   const punkte = [], gut = [], ungelesen = [], jeTag = new Map(alle.map((s) => [s.d, s]));
   const hier = (einsaetze || []).filter((e) => e && e.block === bi && e.name && jeTag.has(e.tag));
-  const dann = hier.filter((e) => jeTag.get(e.tag).iso >= heute && !(ausser && ausser(e)));
+  const dann = hier.filter((e) => kommend.has(e.tag) && !(ausser && ausser(e)));
   const leuteAm = (tage) => einmal(hier.filter((e) => tage.includes(e.tag)).map((e) => e.name));
   const wen = (l) => { const n = leuteAm(l.map((s) => s.d)); return n.length ? `${viele(n.length, "Person", "Personen")}: ${reihe(n)}` : "Noch niemand eingeteilt"; };
   const beginn = (s) => `bis ${s.text}${s.von ? `, ${s.von} Uhr` : ""}`;
@@ -83,7 +91,7 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
     const was = (s) => s.luecken.filter((x) => TEAM.has(x.code) && !(x.code === LUECKE.PERSONAL.code && s.luecken.some((y) => y.code !== x.code && TEAM.has(y.code)))).map((x) => (x.code === LUECKE.PERSONAL.code ? "noch niemand eingeteilt" : lueckeKurz(x))).join(", ");
     punkt("team", teamL, { was: "Das Team ist nicht vollständig", warum: `${teamL[0].text}: ${was(teamL[0])}.`, folge: `${schicht(teamL.length)} ${teamL.length === 1 ? "startet" : "starten"} ohne die geplante Besetzung.`,
       tun: { text: "Person eintragen", dran: DISPO, ziel: { art: "feld", d: teamL[0].d, feld: "team" } }, woher: "Eingetragene Personen und Sollbesetzung im Wochenplan." }, was, "team");
-  } else if (kommt.length) gut.push("das Team ist vollständig");
+  }
 
   // ── Le plan est-il parti ? ──
   if (kommt.length && dann.length && nichtGesendet) {
@@ -102,13 +110,14 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
   if (kommt.length && dann.length + hier.length) {
     if (!statusMap) ungelesen.push("Zusagen");
     else {
-      const st = (e) => (statusMap.get(e.id) || {}).st, da = hier.filter((e) => jeTag.get(e.tag).iso >= heute);
+      const st = (e) => (statusMap.get(e.id) || {}).st, da = hier.filter((e) => kommend.has(e.tag));
       const ab = da.filter((e) => st(e) === "abgelehnt"), frei = dann.filter((e) => !["bestaetigt", "abgelehnt"].includes(st(e)) && wocheGesendet && !(nichtGesendet && nichtGesendet.has(e.id)));
       const zeile = (id, menge, p) => { const l = kommt.filter((s) => menge.some((e) => e.tag === s.d)); if (!l.length) return; const n = einmal(menge.map((e) => e.name)); punkt(id, l, { wen: `${viele(n.length, "Person", "Personen")}: ${reihe(n)}`, personen: n.length, woher: "Antworten der Mitarbeiter in der App.", ...p }, (s) => reihe(einmal(menge.filter((e) => e.tag === s.d).map((e) => e.name))), "team"); };
       const tun = (text, menge) => ({ text, dran: DISPO, ziel: { art: "feld", d: Math.min(...menge.map((e) => e.tag)), feld: "team" } });
+      if (!ab.length && !teamL.length && dann.length) gut.unshift("das Team ist vollständig");
       if (ab.length) zeile("absage", ab, { was: "Abgesagt und noch eingeteilt", warum: "Die Absage ist da, der Name steht weiter im Plan.", folge: "Zum Schichtbeginn fehlt diese Person.", tun: tun("Ersatz einteilen", ab) });
       if (frei.length) zeile("zusage", frei, { was: "Zusage fehlt", warum: "Der Plan ist gesendet, eine Antwort auf den aktuellen Stand gibt es nicht.", folge: "Es ist nicht sicher, ob diese Personen kommen.", tun: tun("Anrufen oder erinnern", frei) });
-      if (!ab.length && !frei.length && wocheGesendet && dann.length && dann.every((e) => st(e) === "bestaetigt")) gut.push("alle haben zugesagt");
+      if (!ab.length && !frei.length && wocheGesendet && dann.length && dann.every((e) => st(e) === "bestaetigt" && !(nichtGesendet && nichtGesendet.has(e.id)))) gut.push("alle haben zugesagt");
     }
   }
 
@@ -136,10 +145,10 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
       folge: `${schicht(l.length)} ${l.length === 1 ? "lässt" : "lassen"} sich nicht abrechnen.`, tun: { text: "Leistungsnachweise öffnen", dran: LN, ziel: { art: "ln" } }, woher: "Leistungsnachweise dieser Baustelle." }, (s) => (jeStatus.get(s.d) === "abgelehnt" ? "Nachweis abgelehnt" : "kein angenommener Nachweis"));
     else {
       gut.push("die Leistungsnachweise sind da");
-      const re = kommt.length || !box.needsRe || clean(b.rechnr) ? [] : vorbei.filter((s) => tage.has(s.d));
+      const re = kommt.length || fertig.length || !box.needsRe || clean(b.rechnr) ? [] : vorbei.filter((s) => tage.has(s.d));
       if (re.length) punkt("rechnung", re, { was: "Die Rechnung fehlt", gruppe: "woche", seit: re[re.length - 1].text, bis: "", warum: "Die Nachweise sind da, eine Rechnungsnummer ist nicht eingetragen.", folge: `${schicht(re.length)} ${re.length === 1 ? "bleibt" : "bleiben"} unbezahlt, solange keine Rechnung geschrieben ist.`,
         tun: { text: "Rechnungsnummer eintragen", dran: "Buchhaltung", ziel: { art: "feld", feld: "kasten-rechnr" } }, woher: "Rechnungsnummer und Häkchen „RE“ im Wochenplan." });
-      else if (!kommt.length) gut.push("die Rechnung ist eingetragen");
+      else if (!kommt.length && !fertig.length) gut.push("die Rechnung ist eingetragen");
     }
   }
 
@@ -156,7 +165,7 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
     const je = new Map(); for (const x of l) if (x.r.projekt) je.set(x.r.projekt.id, { p: x.r.projekt, l: [...((je.get(x.r.projekt.id) || {}).l || []), x.s] });
     let voll = je.size > 0 && !ohne.length;
     for (const { p, l: tage } of je.values()) {
-      const name = clean(p.name) || clean(p.pnr) || "Projekt", ziel = { art: "projekt", id: p.id }, kunde = p.kunde ? `Kunde ${clean(p.kunde).replace(/^Kunde\s+/i, "")}` : "Kunde nicht eingetragen";
+      const name = clean(p.titel) || clean(p.pnr) || "Projekt", ziel = { art: "projekt", id: p.id }, kunde = p.kunde ? `Kunde ${clean(p.kunde).replace(/^Kunde\s+/i, "")}` : "Kunde nicht eingetragen";
       if (!(Number(p.budget && p.budget.gesamt) > 0)) { voll = false; punkt(`budget-${p.id}`, tage, { ...vor, was: `${name}: kein Budget eingetragen`, wen: kunde, warum: "Im Projekt ist das Feld für das Budget leer.", folge: "Die App kann nicht warnen, wenn das Geld für diese Baustelle ausgeht.", tun: { text: "Projekt öffnen", dran: PROJEKT, ziel }, woher: "Budget im Projekt." }); }
       if (kataloge === null) continue;
       const kat = (kataloge || {})[p.kunde] || {}, codesAm = (s) => einmal((b.pers || []).map((x) => { const pd = x && x.perDay && x.perDay[s.d]; return pd ? fnCode(pd.funktion) : ""; })).filter((c) => !(preisVon(p, kat, c) > 0));
@@ -169,9 +178,9 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
   // ── Le plan de sécurité ──
   if (sipla === null) ungelesen.push("Sicherungspläne");
   else if (sipla && kommt.length) {
-    const mein = (x) => x.weekTag === week.tag && x.bi === bi, tage = (l) => l.map((x) => jeTag.get(x.tag)).filter(Boolean), vorher = punkte.length;
+    const mein = (x) => x.weekTag === week.tag && x.bi === bi, tage = (l) => l.filter((x) => kommend.has(x.tag)).map((x) => jeTag.get(x.tag)), vorher = punkte.length;
     const o = (sipla.ohneSipla || []).filter(mein), ohne = tage(o);
-    if (ohne.length) punkt("sipla-fehlt", ohne, { was: "Der Sicherungsplan fehlt", warum: (o[0].gruende || []).includes("sipla_text_ohne_nummer") ? "Im Feld für den Sicherungsplan steht Text, aber keine Plannummer." : "Sicherungspersonal oder ein Warnsystem ist geplant, eine Plannummer steht nicht in der Schicht.", folge: "Das Team steht ohne gültigen Sicherungsplan am Gleis.",
+    if (ohne.length) punkt("sipla-fehlt", ohne, { was: "Die Nummer des Sicherungsplans fehlt", warum: (o[0].gruende || []).includes("sipla_text_ohne_nummer") ? "Im Feld für den Sicherungsplan steht Text, aber keine Plannummer." : "Sicherungspersonal oder ein Warnsystem ist geplant, eine Plannummer steht nicht in der Schicht.", folge: "Niemand sieht, ob Besetzung, Gleis und Uhrzeit zu einem gültigen Plan passen.",
       tun: { text: "Plannummer eintragen", dran: PROJEKTIERUNG, ziel: { art: "sipla-schicht", d: ohne[0].d } }, woher: "Personal und Material der Schicht im Wochenplan." }, null, "luecken");
     const zitate = (sipla.zeilen || []).map((z) => ({ z, l: tage((z.schichten || []).filter(mein)) })).filter((x) => x.l.length);
     for (const { z, l } of zitate) {
@@ -189,7 +198,7 @@ export function baustelleKarte({ week, bi, heute, uhr = "", einsaetze = [], stat
 
   // ── La phrase de tête ──
   const n = leuteAm(alle.map((s) => s.d)).length, erste = alle[0], letzte = alle[alle.length - 1], heuteDa = alle.find((s) => s.iso === heute);
-  const lage = heuteDa ? "Heute ist hier Schicht" : !kommt.length ? "Diese Woche ist hier abgeschlossen" : `Nächste Schicht: ${kommt[0].text}${kommt[0].von ? `, ${kommt[0].von} Uhr` : ""}`;
+  const lage = heuteDa && kommend.has(heuteDa.d) ? "Heute ist hier Schicht" : !kommt.length && fertig.length ? "Die letzte Schicht dieser Woche ist beendet" : !kommt.length ? "Diese Woche ist hier abgeschlossen" : `Nächste Schicht: ${kommt[0].text}${kommt[0].von ? `, ${kommt[0].von} Uhr` : ""}`;
   const satz = `${lage}. ${schicht(alle.length)}${erste === letzte ? ` am ${erste.text}` : ` von ${erste.text} bis ${letzte.text}`}, ${n ? viele(n, "Person", "Personen") : "noch niemand eingeteilt"}. ${punkte.length ? `${viele(punkte.length, "Punkt ist", "Punkte sind")} zu erledigen.` : ungelesen.length ? "" : "Hier ist nichts zu erledigen."}`.trim();
   return { satz, punkte, gut: gut.length ? `In Ordnung: ${gut.join("; ")}.` : "", ungelesen };
 }

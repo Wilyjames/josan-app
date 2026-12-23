@@ -1,6 +1,6 @@
 // A1 · 23.12.2026 — la carte de la Baustelle : une cause = une ligne, le nombre = la liste, une source pas lue n'est jamais « fehlt ».
 import { describe, it, expect } from "vitest";
-import { baustelleKarte } from "../baustelleKarte1223.js";
+import { baustelleKarte, standDerSchicht } from "../baustelleKarte1223.js";
 import { antworten, zaehlen } from "../../gemeinsam/info/info.js";
 import { tafel } from "../../projektierung/wochenplanBindung.js";
 
@@ -14,7 +14,7 @@ const woche = (tage, personen = [["Enno Muster", "140"]], mehr = {}) => {
 };
 const eins = (w) => w.blocks[0].pers.flatMap((p, pi) => p.perDay.map((pd, d) => (pd && pd.gemeldet ? { id: `${w.tag}_0_${d}_${pi}`, block: 0, tag: d, pi, name: pd.gemeldet, funktion: pd.funktion } : null)).filter(Boolean));
 const ja = (w) => new Map(eins(w).map((e) => [e.id, { st: "bestaetigt" }]));
-const PROJEKT = { id: "p1", pnr: "P-1", name: "Nord", kunde: "Kunde K", budget: { gesamt: 1000 }, preise: { 140: 40 } };
+const PROJEKT = { id: "p1", pnr: "P-1", titel: "Nord", kunde: "Kunde K", budget: { gesamt: 1000 }, preise: { 140: 40 } };
 const lauf = (w, o = {}) => baustelleKarte({ week: w, bi: 0, heute: "2026-12-23", uhr: "05:00", einsaetze: eins(w), statusMap: ja(w), nichtGesendet: new Map(), wocheGesendet: true, box: null, projekte: [PROJEKT], kataloge: {}, ...o });
 const ids = (k) => k.punkte.map((p) => p.id);
 
@@ -72,6 +72,14 @@ describe("la carte de la Baustelle", () => {
     expect(wie("entwurf", "2026-12-31")[0]).toMatch(/noch ein Entwurf$/);
     expect(wie("geprueft", "2026-12-23")[0]).toMatch(/gilt an diesem Tag nicht$/);
     expect(karte({ sipla: nr }, ein("geprueft", "2026-12-31")).gut).toContain("der Sicherungsplan ist geprüft und gilt");
+  });
+  it("finie aujourd'hui n'est plus à sauver ; la nuit de la veille court encore", () => {
+    const st = (iso, von, ende, uhr) => standDerSchicht({ iso, von, ende }, "2026-12-23", uhr);
+    expect([st("2026-12-23", "06:00", "14:00", "15:00"), st("2026-12-23", "06:00", "14:00", "13:00"), st("2026-12-23", "22:00", "06:00", "23:00"), st("2026-12-22", "22:00", "06:00", "03:00"), st("2026-12-22", "22:00", "06:00", "07:00"), st("2026-12-22", "06:00", "14:00", "07:00")]).toEqual(["fertig", "kommt", "kommt", "kommt", "fertig", "vorbei"]);
+    const k = lauf(woche({ 2: voll({ tp: "" }) }), { uhr: "15:00", statusMap: new Map() }); expect(ids(k)).toEqual([]); expect(k.satz).toMatch(/^Die letzte Schicht dieser Woche ist beendet/);
+  });
+  it("avec une Absage, l'équipe n'est pas dite complète", () => {
+    const w = woche({ 3: voll() }); expect(lauf(w, { statusMap: new Map([[eins(w)[0].id, { st: "abgelehnt" }]]) }).gut).not.toContain("Team");
   });
   it("une Schicht annulée n'attend plus rien", () => {
     expect(lauf(woche({ 3: voll({ status: "Storniert", tp: "" }) })).satz).toBe("In dieser Woche ist hier noch kein Tag geplant.");
