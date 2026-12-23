@@ -12,11 +12,12 @@ export const ZnKnopf = ({ haupt = false, children, ...p }) => <button type="butt
 
 /** Une chose à faire. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
-  const ort = [e.wo, e.wann].filter(Boolean).join(" · ");
+  // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
+  const ort = [e.wo && e.was.includes(e.wo) ? null : e.wo, e.wann].filter(Boolean).join(" · ");
   return (
     <li className="zn-karte" data-ton={tonVon(e)} data-eintrag={e.id}>
       <div>
-        <strong>{tt(e.was)}{e.anzahl > 1 ? ` (${e.anzahl})` : ""}</strong>
+        <strong>{tt(e.was)}{e.anzahl > 1 && e.art !== "fall" ? ` (${e.anzahl})` : ""}</strong>
         {ort ? <p className="zn-ort">{ort}</p> : null}
         {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
         <p className="zn-satz">{e.bis ? <><b>{tt("Bis:")}</b> {e.bis}. </> : null}{tt(e.warumDu)}</p>

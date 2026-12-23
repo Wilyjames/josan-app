@@ -6,6 +6,7 @@ import { WORTE } from "../worte.js";
 import { berlinInstant, isoTag, wannText } from "../zeit.js";
 import { zwillingNeuAn } from "../schalter.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { aufschubNeu } from "../../../../lib/smart/aufschub.js";
 import * as EN from "../../../../lib/entscheidungen.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
 
@@ -28,7 +29,7 @@ describe("die Form", () => {
 describe("die Reihenfolge und die Fälle", () => {
   it("die Schicht von heute Abend steht vor allem, was schon vorbei ist", () => {
     const r = el(), i = (id) => r.eintraege.findIndex((e) => e.ids.includes(id)); expect(r.eintraege[0].id).toBe("niemand-musterstadt-nord");
-    expect(r.eintraege[0]).toMatchObject({ wo: "Musterstadt Nord", wann: "Mi 09.01.2030, 21:00 Uhr", bis: "09.01.2030, 21:00 Uhr", folge: "Die Schicht findet so nicht statt.", geste: "Schicht besetzen", dringend: true });
+    expect(r.eintraege[0]).toMatchObject({ wo: "Musterstadt Nord", wann: "Mi 09.01.2030, 21:00 Uhr", bis: "heute, 21:00 Uhr", folge: "Die Schicht findet so nicht statt.", geste: "Schicht besetzen", dringend: true });
     expect(r.eintraege[0].ziel.pfad).toBe("/plan/kw02-2030/kasten-3"); expect(i("einweisung_fehlt:p7")).toBeLessThan(i("aufgabe_ueberfaellig:t1"));
   });
   it("ein Fall des Planspiels nimmt den Platz seiner Meldungen, keine Sache steht zweimal da", () => {
@@ -37,6 +38,12 @@ describe("die Reihenfolge und die Fälle", () => {
     expect(ids).not.toContain("k9");   // der Schritt steht schon als Meldung da
     const f = wasLiegtBei({ profil: "fuhrpark", teile, jetzt }); expect([...f.eintraege, ...f.danach].map((e) => e.id).sort()).toEqual(["fahrzeug_tuev_laeuft_ab:f2", "tuev-mu-st-1"]);
   });
+  it("Später auf einen Fall nimmt ihn und seine Meldungen weg ; sind seine Meldungen schon weg, kommt er nicht allein zurück", () => {
+    const z = el().eintraege.find((e) => e.id === "zusage-fehlt"), auf = z.spaeter.map((a) => aufschubNeu({ aufgabe: a, art: "vertagt", grund: "Später", bis: "2030-01-10T05:00:00Z", jetzt: "2030-01-09T08:00:00Z" })); expect(auf.length).toBe(4);
+    for (const S of [auf, auf.slice(1)]) { const r = el({ ...teile, SPAETER: S }); expect([...r.eintraege, ...r.danach].some((e) => e.regel === "schicht_unbestaetigt")).toBe(false); expect(r.vertagt.length).toBeGreaterThan(0); expect(r.zahlen.offen).toBe(5); }
+    const nur = el({ ...teile, SPAETER: auf.slice(0, 1) }); expect(nur.eintraege.filter((e) => e.regel === "schicht_unbestaetigt").length).toBe(3);
+  });
+  it("jeder Knopf hat sein Wort", () => { const r = el(); for (const e of [...r.eintraege, ...r.danach]) expect(e.ziel.text).toBe(e.geste); });
   it("vorn: höchstens fünf, höchstens zwei vom selben Thema", () => {
     const viele = { FILES: { einsatzleiter: { faelle: [...Array(9)].map((_, i) => ({ id: `ln_fehlt:b${i}`, regel: "ln_fehlt", schwere: "rot", text: "LN fehlt", tag: "2030-01-09" })).concat(teile.FILES.einsatzleiter.faelle) } } };
     const r = el(viele); expect(r.vorn.length).toBe(VORN); expect(r.vorn.filter((e) => e.regel === "ln_fehlt").length).toBe(2);
