@@ -15,7 +15,7 @@ const gelesen = (r) => !!(r && !r.aus && r.recht && r.gelesen);
 
 export function FgEchtPlatz({ r, Karte }) {
   const platz = usePlatz();
-  if (!platz || !gelesen(r)) return <Karte r={r} />;
+  if (!platz || !gelesen(r)) return Karte ? <Karte r={r} /> : null;
   const n = r.zeilen.length, neu = r.zeilen.filter((z) => z.stand === "neu_berechnen").length;
   return <button type="button" className="pz pz-knopf" data-ton={neu ? "orange" : undefined} data-anker="fg.vorschlaege-zeile" onClick={() => hinZu('[data-anker="fg.vorschlaege"]')}>
     <b>{n} {tt(n === 1 ? "Vorschlag" : "Vorschläge")} {tt("ab heute")}</b><span>{neu ? `${neu} ${tt("neu zu berechnen")} ` : ""}›</span></button>;
