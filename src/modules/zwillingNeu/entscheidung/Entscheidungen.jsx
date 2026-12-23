@@ -85,8 +85,9 @@ const lageWort = (l) => { const u = l.filter((e) => e.vorbei).length, d = l.filt
 export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", standUm = "", startFall = null }) {
   useInsertionEffect(() => { stilSetzen(); }, []);
   const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false), [erstes, setErstes] = useState(null), [liest, setLiest] = useState(false);
-  const offen = L(stand && stand.offen), offenId = auf !== undefined ? auf : liest && offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
-  // toujours le premier de la liste ; dès que la personne touche l'écran, le cas qu'elle lit reste ouvert quand d'autres arrivent
+  const offen = L(stand && stand.offen), vorab = !!(stand && stand.vorlaeufig), offenId = auf !== undefined ? auf : vorab || (liest && !erstes) ? null : liest && offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
+  // la première liste n'est pas entière (un cas en retard peut encore venir devant) : rien ne s'y ouvre tout seul, rien ne saute sous le doigt.
+  // Entière : toujours le premier de la liste ; dès que la personne touche l'écran, le cas qu'elle lit reste ouvert quand d'autres arrivent
   if (!liest && offenId && offenId !== erstes) setErstes(offenId);
   const beruehrt = liest ? undefined : () => setLiest(true);
   return (
