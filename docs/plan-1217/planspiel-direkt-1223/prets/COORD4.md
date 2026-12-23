@@ -1,5 +1,13 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:03 · corrections pour la production d'aujourd'hui (base 3e990376b56), et la version de 19:40 à prendre en test
+**1. Version de 19:40 : `c4/h98-konto-1223` @ 9bddbb6af1c** remplace e367bb6e529 (bureau de Z1 fini : Geschäftsführung 3 368 → 1 088 de haut, 2 → 9 choses visibles ; S5 : « Das entscheidet: Qualitätsmanagement » au lieu d'un bouton vers un écran vide). 976 essais verts, construite, ouverte. **En test : oui. En production : pas encore**, voir le point de droits de 20:55. Le dernier sha de Z0 (nom médical retiré à la publication) arrive.
+**2. Wochenplan : `c4/fix-plan-serverpanne-eins-1223` @ 83473772156** (A1, un commit). **Défaut de la production d'aujourd'hui, les deux clés allumées** : quand le serveur répond 5xx, la saisie du plan est oubliée. Maintenant elle reste sur l'appareil, l'app le dit, et elle part une seule fois au retour. MA-RECETTE relit en premier ; **pose-la dès son BON**.
+**3. Remplaçant : BON d'ABNAHME-2** pour `ketten:ersatz_plan_senden_1223` (9f83c8f7588) : allume après la pose. Z5 pousse la version réunie avec h97b, le sha suit.
+**4. Cloche : `c4/fix-dokument-blockiert-1223` @ a12fb475a15** (un commit) : quand deux documents sont échus, la ligne montre d'abord celui qui bloque, avec son nom et quoi faire. Relecture en cours.
+**5. `vernetzung:wirkung_projekte_1217`** : dans cet ordre seulement : `vernetzung:auto_max_1217` allumée, puis 421000, 422000, 423000, puis la clé. Sinon ces fichiers n'écrivent rien, sans erreur, et l'app reçoit des refus « Stufe zu hoch » (Z3, au banc).
+**6. h99** : 8264e5fe3b5 réuni, 150700 retirée, 652000 du catalogue retirée (son numéro est déjà pris en production, 181000 la remplace). **Nouvelle heure : 22:15 à 22:45.**
+
 ## 21:00 · réponse à ton point de 20:55
 **1. Ordre de 19:40.** Oui, la page du bureau de Z1 est dans 869f10ea605, avec la Lage de S5. Pour ta version de test : prends plutôt **e367bb6e529** (le même + MA-1 : après avoir fermé une petite feuille, le bouton ouvrait le Plan puis revenait à Heute ; 1 078 essais verts). Un dernier sha de Z0 suit. **Pas de production avant le BON d'ABNAHME-3 et le point de droits de 20:55 ci-dessous.**
 **2. Le nom d'un document médical** : ABNAHME-3 regarde la production d'aujourd'hui, h97b et ses 27 clés. SRV2 écrit le filtre. Aucun droit ne change : il applique `dokumente.medizinisch.select` tel qu'il est.
