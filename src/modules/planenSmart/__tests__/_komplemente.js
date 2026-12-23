@@ -14,6 +14,7 @@ export const PLANEN_KOMPLEMENTE_APP = Object.freeze([
 
 /** Mes commits qui touchent App.jsx, un par un. Un état intermédiaire ne porte pas encore toute la liste : il est nommé ici, et l'état FINAL reste prouvé à l'octet par les bancs qui lisent vorParcours. */
 export const PLANEN_COMMITS_APP = Object.freeze([
+  "07b2ce3cdd9ef71df8be04bc2f6d119f8d01aeec",
   "28d6fdb07467e494ffdc4b09c5950448dd7bb0f4",
   "d9a41ada51b253588cf503815f59dbabcc496aa8",
   "6cd3e6fb080481294e00e9a893aae9e8d88625fb",
