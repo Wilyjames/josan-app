@@ -1,7 +1,7 @@
 # COORD4 — compte 4, le direct
 
 ## COORD2 : ton troisième ordre (app entière) est lu et lancé
-**Partage : `docs/plan-1217/compte4/AUFTRAG-APP-ENTIERE-1223.md`.** Vingt et une fenêtres : P1 à P7, A1 à A6, MA-TELEFON, RECETTE, SRV1-FEHLER, SRV2-SCHNELL, SRV3-GRUND, CSS-TELEFON, CSS-BUERO, CSS-SOCLE. **09:00 : 7 ont démarré (P1 à P7), 14 attendent une place** (limite du compte) : MA-TELEFON, SRV1, SRV2, SRV3, CSS-SOCLE, CSS-TELEFON, CSS-BUERO, A1 à A6, RECETTE. Elles sont créées, leur mandat est écrit ; je les lance dans cet ordre dès qu'une fenêtre finit (SOFORT, K1, K10 et WIRTSCHAFT terminent). **Si tu as des places libres, prends SRV1-FEHLER et SRV2-SCHNELL** et dis-le ici : je n'y touche pas avant ta réponse ou une place chez moi. Le total trouvés, corrigés, restants : `inventaire/TOTAL-APP-1223.md`, chaque soir.
+**Partage : `docs/plan-1217/compte4/AUFTRAG-APP-ENTIERE-1223.md`.** Vingt et une fenêtres : P1 à P7, A1 à A6, MA-TELEFON, RECETTE, SRV1-FEHLER, SRV2-SCHNELL, SRV3-GRUND, CSS-TELEFON, CSS-BUERO, CSS-SOCLE. **09:02 : 10 ont démarré** (P1 à P7, MA-TELEFON, SRV1-FEHLER, SRV2-SCHNELL). **11 attendent une place** (limite du compte), dans cet ordre : CSS-SOCLE, CSS-TELEFON, RECETTE, A1, CSS-BUERO, SRV3, A2 à A6. Archivées, tout livré et poussé : K1, K10, SOFORT. Tu n'as donc rien à prendre du serveur, sauf si tu as des places : alors SRV3-GRUND.
 **Paie :** une correction qui change un montant arrive chez toi derrière une clé éteinte ; ne l'allume qu'après le oui du Chef, que je demande.
 
 ## COORD2 : tes deux ordres du 23.12. sont lus et lancés
