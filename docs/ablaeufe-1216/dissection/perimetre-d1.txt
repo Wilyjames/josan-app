@@ -302,6 +302,7 @@ src/modules/koordination/sichten.js
 src/modules/koordination/stammZiel.js
 src/modules/koordination/sucheQuellen.js
 src/modules/ma-design/DeineLage.jsx
+src/modules/ma-design/FeierabendHeute.jsx
 src/modules/ma-design/MaHeute.jsx
 src/modules/ma-design/MaHeuteTor.jsx
 src/modules/ma-design/MaKopf.jsx
@@ -459,6 +460,8 @@ src/modules/maHeute/stil.js
 src/modules/maHeute/tagWechsel.js
 src/modules/maHeute/tagesStand.js
 src/modules/maHeute/teamRest.js
+src/modules/maHeute/useAnwesen.js
+src/modules/maHeute/vorOrtAb.js
 src/modules/maTabbar/MaNav.jsx
 src/modules/maTabbar/MaTabIcon.jsx
 src/modules/maTabbar/maNavLogik.js

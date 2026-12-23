@@ -8167,7 +8167,7 @@
      "liest": [
       "src/modules/projekte/lvLose.js (lvAlarme, nachtragVorschlagAusLos)",
       "src/modules/projekte/lvNachtragTuer.js (laufenderLosNachtragFrisch)",
-      "src/modules/projekte/alarmZentrale.js:52 (handlung JETZT)"
+      "src/modules/projekte/alarmZentrale.js:48 (handlung JETZT)"
      ],
      "schwelle": "Handlung « ➜ NT jetzt beantragen » (alarmZentrale.js:54) ET aucun Nachtrag du Los erfasst/pruefung/eingereicht",
      "sichtbar": "Nachtrag au statut erfasst dans la liste + cloche au projektmanager « Nachtrag automatisch erfasst — prüfen »",
@@ -9269,7 +9269,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Alarm-Zentrale Handlung « ➜ NT jetzt beantragen » (modellLos.alarm)",
-    "erkannt": "src/modules/projekte/alarmZentrale.js:153 (lvAlarmeTracker, cloche par LvWaechter)",
+    "erkannt": "src/modules/projekte/alarmZentrale.js:125 (lvAlarmeTracker, cloche par LvWaechter)",
     "brancher": ""
    },
    "signal_aus": "cloche nt-ein + Verlauf",
@@ -9279,7 +9279,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projekte/nachtragModell.js (ntAntragZuNachtrag, naechsteNtNr)",
-      "src/modules/projekte/alarmZentrale.js:52"
+      "src/modules/projekte/alarmZentrale.js:48"
      ],
      "schwelle": "Handlung JETZT, aucun NT du Los en cours (laufendFuer l.183 vide), Menge = max(NT-Vorschlag, NT-Bedarf) du Tracker",
      "sichtbar": "NT au registre (Entwurf) + cloche au projektmanager ; einreichen reste au niveau 3 (Ja)",
