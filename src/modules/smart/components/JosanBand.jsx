@@ -67,7 +67,7 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
         {s.anzahl != null ? <span className="sm-chip" data-anker="josan-satz-anzahl">{s.anzahl}</span> : null}
         {namen.length ? <span className="jd-namen">{namen.join(" · ")}</span> : null}{s.bis ? <span className="jd-namen" data-anker="josan-bis">{tt("Bis:")} {s.bis}</span> : null}{/* S5-LAGE : la liste commune dit jusqu'à quand */}
       </div>
-      <div className="jd-gesten">
+      <div className={"jd-gesten" + (s.geste ? " lgn-gesten" : "")}>
         <button type="button" className="jd-g" data-anker="josan-warum" aria-expanded={offen}
           onClick={() => onWarum(offen ? null : s.id)}>{tt("Warum?")}</button>
         {onGehZu && s.aktion && s.aktion.view
