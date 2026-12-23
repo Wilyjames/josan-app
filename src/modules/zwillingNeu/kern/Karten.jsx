@@ -1,9 +1,12 @@
 // ZWILLING NEU — les pièces communes, au style du nouveau Planspiel : cadre, section, carte d'une chose à faire, groupe, état, bouton, « nicht gelesen ».
-// `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien.
+// `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien. L'écran ouvert commence en haut, puis vient la ligne de la carte (./zeigen.js).
 import { tt } from "../../../i18n.js";
 import { tonVon } from "./ton.js";
+import { sucheVon, zeigen } from "./zeigen.js";
 import "./stil.css";
 
+// une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même
+const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), selbst = !!(x.ziel && (x.ziel.anker || /\/kasten-/.test(x.ziel.pfad || ""))); zeigen(selbst ? [] : mote, { anker: selbst }); return r; };
 export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
@@ -23,12 +26,12 @@ export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
         {e.bis ? <p className="zn-satz"><b>{tt("Bis:")}</b> {e.bis}</p> : null}
         <p className="zn-satz">{tt(e.warumDu)}</p>
       </div>
-      <ZnKnopf haupt={erste} onClick={() => oeffnen(e.ziel, e)}>{tt(e.geste)}</ZnKnopf>
+      <ZnKnopf haupt={erste} onClick={() => hin(oeffnen, e, sucheVon(e))}>{tt(e.geste)}</ZnKnopf>
     </li>
   );
 }
 export const ZnListe = ({ eintraege, oeffnen }) => <ol className="zn-liste">{eintraege.map((e, i) => <ZnEintrag key={e.id} eintrag={e} erste={i === 0} oeffnen={oeffnen} />)}</ol>;
-export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span><ZnKnopf onClick={() => oeffnen(g.ziel, g)}>{tt(g.geste)}</ZnKnopf></li>;
+export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span><ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf></li>;
 export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gruppen.map((g) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={oeffnen} />)}</ul>;
 /** La direction : ce qui presse chez un autre et que personne n'a pris. Rien : rien ne s'écrit. */
 export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);
