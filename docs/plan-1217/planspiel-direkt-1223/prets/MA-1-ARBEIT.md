@@ -117,3 +117,28 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - **B :** dès 16 h, « Morgen » est juste sous la Schicht ; « Feierabend » ne descend plus. « Für morgen ist alles bereit. » seulement quand la liste de Heute est lue et vide. Vu à 320, 360 et 1440 (quatre comptes).
 - **Pas vu :** la phrase « alles bereit » à l'écran (chaque compte d'essai a encore un point ouvert) ; 390, 768, un vrai téléphone.
 - Bancs : un rouge, `terrain-1218` ⑤ (Leitstand.jsx), le même sans ce lot.
+- Verdicts de MA-RECETTE : A et B BON, « Für morgen ist alles bereit. » vue à l'écran ; la nuit, « Ist-Zeit » et les nummern BON aussi.
+
+## Le Lohn du Mitarbeiter (314be967fb3, dans h98-konto)
+
+- `c4/h98-ma-lohn-1223` @ 314be967fb390aa0c5672621f529067e56d6a4bc : carte « Lohn » dans « Alles, was über dich läuft », pour son propre compte seulement ; lecture seule, rien n'est calculé. Vu à 320, 360, 768 et 1440. Verdict de MA-RECETTE pas encore là.
+
+## Les rouges confiés à 23:23
+
+- `regles-ecran-app-1219` (stil.css:66) : `c4/h98-ma-schatten-1223` @ 37c909fbfff264b59a6cf92672d6a6470dd2d51c, un commit sur h98-konto bf239b6ab6f. « 2px » dit en rem, même dessin. Vert après ; pas regardé à l'écran.
+- `ablaeufe-v2` ① et `audit-schirm-rendu` : déjà verts dans bf239b6ab6f, rien à faire.
+
+## L'ouverture du Plan (24.12., 00:00)
+
+360, page rechargée, processeur ×4. Chaque fichier attend 150 ms ; les réponses du serveur d'essai, elles, n'attendent pas. La vitesse de la machine varie de 40 % d'un quart d'heure à l'autre : seules les mesures alternées se comparent.
+
+| Essai, alterné | Avant | Après | Résultat |
+|---|---|---|---|
+| Charger `geteilt-ma` avec l'app (mon idée, 24 rechargements de chaque côté) | 3,4 s | 3,4 s | aucun gain, retiré, rien livré |
+| `perf:start_lesen_1223` (tête Z4 c2b27bca75d, 20 de chaque côté) | 3,8 s | 3,9 s | aucun gain visible ici |
+| Les quatre réglages de build ensemble (même tête, 8 de chaque côté, machine calme) | 2,9 à 3,6 s | 2,8 à 3,1 s | un peu plus vite ; les quatre derniers à 2,8 à 2,9 s |
+
+- Les quatre réglages, tous AUS par défaut : `VITE_PERF_CSS_DATEI_1223`, `VITE_PERF_CSS_ENTFALTEN_1223`, `VITE_PERF_MA_LEICHT_1223`, `VITE_PERF_VENDOR_EXPORT_1216`. Pas mesurés un par un.
+- Sans attente réseau, machine calme : 2,5 à 2,9 s, déjà sans eux.
+- Environ 2 des 2,9 s sont du calcul du navigateur ; poser la feuille de style de l'app en prend le plus gros morceau d'un seul tenant (0,34 s dans un profil).
+- **Pas essayé :** un vrai téléphone, un premier chargement sans rien en mémoire, un vrai réseau vers le vrai serveur.
