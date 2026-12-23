@@ -19,7 +19,7 @@ function szene() {
   if (S.live) return ereignis(S.live.i); if (S.modus === 1) return ereignis(S.vf);
   if (S.modus === 3) { const h = RE.m.kommt.k.h[S.hor], g = new Set(), l = [...h.jo.map(q => q[0]), ...h.rot.map(q => q[5] && OBJ[q[5][2]] ? OBJ[q[5][2]].l.find(y => /^bs\./.test(y)) : null)].filter(k => k && O[oid(k)] && oid(k) !== 'zw.tuerme' && !g.has(k) && g.add(k)).slice(0, 6); return { o: 'ort.zeit', c: C.gelb, w: l.map(k => wegVon(['vo', k, 'uhr', h.k === '1h' ? 'rot' : 'gelb', 'v'])), k: '0', b: {}, org: 'org.voraus' }; }
   if (S.modus === 2) return simSzene();
-  if (!hatFall()) return { o: 'prof.lohn', c: C.soft, w: [], k: '6', b: {} };
+  if (!hatFall()) return S.profil === 'lo' ? { o: 'prof.lohn', c: C.soft, w: [], k: '6', b: {} } : { o: oid(S.profil), c: !UNGELESEN.has('faelle') && ohneFall(S.profil) ? C.gelb : C.soft, w: [], k: '0', b: {} };   /* kein Fall: Das eigene Haus steht vorn */
   const s = schritt(), f = F();
   if (S.folgen) { const st = oid(f.ort), g = new Set(); return { o: st, c: C[s.c], k: s.k, b: s.b || {}, w: s.r.filter(x => oid(x.k) !== st && !g.has(x.k) && g.add(x.k)).map(x => wegVon([f.ort, x.k, FOLGF[x.k] || 'blatt', x.a === 'x' ? 'rot' : x.a === 'w' ? 'gelb' : 'mint', 'm'])), folgen: 1 }; }
   const W = s.w.map(wegVon); if (s.art === 'jetzt') W.push(...naechsteWege(f, W));

@@ -239,7 +239,7 @@ const GED = (() => {
   function tafel(tabs) {
     const l0 = RE.m.gelernt.l, v = S.gv || 0, zurueck = kn('modus:0', 'Zurück zu Jetzt', 'live');
     if (!v && !S.gm) return tKurz(l0, tabs, zurueck);
-    const kopfT = teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + `<p class="kleinp" style="margin-top:10px">${l0.x}</p><button class="mini vmehr an" data-do="gmehr" aria-expanded="true">Weniger zeigen${ico('close')}</button><div class="chips ged-nav">${NAV.map((n, i) => `<button class="${v === i ? 'an' : ''}" data-do="gv:${i}">${n}</button>`).join('')}</div>`);
+    const kopfT = teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + gvNav(v) + `<p class="kleinp" style="margin-top:12px">${l0.x}</p><button class="mini vmehr an" data-do="gmehr" aria-expanded="true">Weniger zeigen${ico('close')}</button>`);
     if (v === 1) return kopfT + echt('tafel') + band('neu') + tEntsch(l0) + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
     if (v === 2) return kopfT + echt('gruende') + band('neu') + tAntw() + `<div class="tun">${zurueck}</div>`;
     if (v === 3) return kopfT + band('echt') + tVor() + `<div class="tun"><div class="paar">${kn('modus:3', 'Je Bahnhof', 'future', 'neben')}${zurueck}</div></div>`;
@@ -255,6 +255,7 @@ const GED = (() => {
   /** die Antwort in einem Satz */
   const kurzSatz = () => { if (!DA) return 'Die echten Antworten sind nicht gelesen: Aus ihnen folgt hier noch nichts.'; if (!G.n) return 'Noch nichts: Es gibt noch keine echte Antwort auf eine Schicht.'; const a = mitAbzugL().length;
     return a ? `${a === 1 ? 'Eine Person hat' : a + ' Personen haben'} zuletzt oft abgesagt, spät geantwortet oder ${a === 1 ? 'war' : 'waren'} unsicher. Gibt es einen gleich guten Vorschlag mit jemand anderem, schlägt die App den vor.` : 'Die App weiß, wer oft absagt und wie schnell geantwortet wird. Im Moment bekommt deshalb niemand einen Abzug.'; };
+  const gvNav = v => funktionen('Was die App gelernt hat', [['verl:0', 'Was ist passiert?', false, 'back']].concat(NAV.map((n, i) => ['gv:' + i, n, v === i, ['memo', 'check', 'chat', 'future', 'cal'][i]])));
   function tKurz(l0, tabs, zurueck) {
     const W = DA ? wirkung() : [], rech = W.some(q => q.rechnet), ge = W.filter(q => !q.rechnet && (q.neu || q.geaendert)), anders = W.filter(q => !q.rechnet && q.ohne != null && q.ohne >= 0 && q.mit >= 0 && q.ohne !== q.mit), D = (() => { try { return aufDauer(); } catch (e) { return null; } })(), pz = v => komma(v) + ' %';
     const z = (t, c = C.blau, k = '') => `<div class="vc2" style="--t:${c}"><i class="pkt"></i><span>${t}${k ? `<small>${k}</small>` : ''}</span></div>`;
@@ -265,8 +266,8 @@ const GED = (() => {
     const aendert = !DA || !G.n ? '' : [
       ge.length ? z(`${ge.length === 1 ? 'Ein Vorschlag ist' : ge.length + ' Vorschläge sind'} dadurch jetzt anders.`, C.gelb, ge.map(q => fallVon(q.fall).n).slice(0, 3).join(', ')) : z(rech ? 'Die Vorschläge werden gerade neu gerechnet …' : 'Im Moment ändert sich dadurch kein Vorschlag.', C.soft, rech ? '' : 'In den besten Vorschlägen von heute steckt niemand, der einen Abzug hat.'),
       D && D.quoteAbzug != null && D.quoteOhne != null ? z(D.quoteAbzug > D.quoteOhne ? `Die Regel stimmt bisher: Wer einen Abzug hatte, sagte danach in ${pz(D.quoteAbzug)} der Fälle ab.` : 'Die Regel ist noch nicht belegt: Wer einen Abzug hatte, sagte danach nicht öfter ab.', D.quoteAbzug > D.quoteOhne ? C.mint : C.gelb, `Bei allen waren es ${pz(D.quoteOhne)}.${D.genug ? '' : ' Für ein festes Urteil sind es noch zu wenige Wochen.'}`) : ''].join('');
-    return teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs) + (weiss ? teil(`<h3>Das weiß sie</h3><div class="vlern">${weiss}</div>`, 'eng') : '') + (aendert ? teil(`<h3>Das ändert es</h3><div class="vlern">${aendert}</div>`, 'eng') : '')
-      + `<div class="teil eng fuell vmehrT"><button class="mini vmehr" data-do="gmehr" aria-expanded="false">Mehr: Entscheidungen, Antworten, Vorhersage, auf Dauer${ico('next')}</button></div><div class="tun">${zurueck}</div>`;
+    return teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + gvNav(0)) + (weiss ? teil(`<h3>Das weiß sie</h3><div class="vlern">${weiss}</div>`, 'eng') : '') + (aendert ? teil(`<h3>Das ändert es</h3><div class="vlern">${aendert}</div>`, 'eng') : '')
+      + `<div class="teil eng fuell vmehrT"><button class="mini vmehr" data-do="gmehr" aria-expanded="false">Alle Zahlen zeigen${ico('next')}</button></div><div class="tun">${zurueck}</div>`;
   }
   /* Was diese Probe und die echten Antworten an den Empfehlungen ändern: Weg des Ausgangsplans, Weg von jetzt, Grund */
   function tWirkung() {
