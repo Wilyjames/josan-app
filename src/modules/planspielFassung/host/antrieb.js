@@ -29,12 +29,12 @@ import { ALLES } from './horchen.js'
 /** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
 export const WEG_AB = 5
 export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, inZweiZeiten = () => false, ...dauer }) {
-  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', lesung = null, langsam = false, namen = new Set(), kopie = new Set(), offen = []
+  let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', gefallen = [], lesung = null, langsam = false, namen = new Set(), kopie = new Set(), offen = []
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
   // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: ») : aucune donnée, seulement un nom et des ms
   const messen = (e) => { if (e.ms > 0) try { const n = performance.now(); performance.measure('psf:' + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
-  const weg = () => kopie.has('*') || kopie.size >= WEG_AB, nennen = () => { const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || []); return [...ng, ...offen.filter((x) => !ng.some((y) => y.was === x.was))] }
+  const weg = () => kopie.has('*') || kopie.size >= WEG_AB, nennen = () => { const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || [], gefallen); return [...ng, ...offen.filter((x) => !ng.some((y) => y.was === x.was))] }
   // offen : entre les deux temps d'une ouverture, ce que la page n'a pas encore. Nommé jusqu'à la fin du second, aussi quand une lecture tombe entre-temps
   const melde = (e, t) => {
     messen(e)
@@ -49,6 +49,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
   }
   const fertig = (s) => {
     if (!lebt) return
+    gefallen = s.gefallen || []
     // premier temps d'une ouverture : la ville s'ouvre, le reste est nommé « wird gelesen ». Ce n'est ni un état à garder, ni une lecture pour l'autopilote (lesung: null, la page attend la vraie).
     if (s.erst) { offen = nochOffen(T, s.erst); return ruf(gib, { erst: true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
     if (!s.gescheitert) offen = []
