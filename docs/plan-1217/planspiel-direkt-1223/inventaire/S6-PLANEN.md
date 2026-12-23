@@ -6,6 +6,8 @@ FAIT = code monté dans l'écran et alimenté. MANQUE = tout le reste. **Preuves
 Fichiers : volet `src/modules/einsatzsteuerung/components/PlanungsPanel.jsx` (P, monté `src/legacy/App.jsx:11322`), brouillon `src/lib/planung/wochenVorschlag.js` (W), variantes `wochenLots.js` (L), phrase `planSatz.js` (S), paie `src/modules/lohn/pruefassistent.js` (R) et `components/PruefassistentPanel.jsx` (RP, monté `LohnBereich.jsx:1048`).
 
 ## La règle de faisabilité (la même que le Planspiel)
+**Lot 1 livré, clé éteinte : véhicule, trajet, lit jugés dans le brouillon, l'Ersatz, les variantes, « Was wäre wenn » et le jour. Le tableau dit l'état d'avant.**
+
 | Ce qui est jugé avant de proposer quelqu'un | État |
 |---|---|
 | Porte unique, Nachweis, 60 Std. par semaine, repos | FAIT (W, boucle des candidats) |

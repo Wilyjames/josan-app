@@ -34,3 +34,17 @@ select v.version, exists (select 1 from supabase_migrations.schema_migrations m 
 -- L5 · les fonctions les plus chères depuis la dernière remise à zéro (texte coupé, aucun paramètre)
 select calls, round(mean_exec_time::numeric, 1) ms, round(max_exec_time::numeric) ms_max, round((total_exec_time / 1000)::numeric) s_total, shared_blks_hit / greatest(calls, 1) blocs, left(regexp_replace(query, '\s+', ' ', 'g'), 140) q
   from extensions.pg_stat_statements order by total_exec_time desc limit 60;
+
+-- L6 · state:dokumente : les lignes par pièce portent-elles la version en cours ? « faux » = chaque dokumente_ketten_der_ids déplie toute la liste
+select a.version, octet_length(a.value) octets, public.dokumente_kopf_je_fiche(a.key, a.version, a.updated_at, octet_length(a.value)) is not null as koepfe_a_jour,
+       exists (select 1 from public.dokumente_zeilen_stand z where z.key = a.key and z.version = a.version and z.am is not distinct from a.updated_at and z.laenge = octet_length(a.value)) as lignes_a_jour,
+       (select s.veraltet from public.dokumente_blob_stand s where s.key = a.key) as blob_en_retard
+  from public.app_state a where a.key = 'state:dokumente';
+
+-- L7 · ce que kv_zeilen_lesen recompose : lignes et octets par clé (les 25 plus lourdes), et les clés les plus grosses de app_state
+select schluessel, count(*) lignes, sum(pg_column_size(daten)) octets from public.kv_zeilen group by 1 order by 3 desc limit 25;
+select key, octet_length(value) octets, version from public.app_state order by 2 desc nulls last limit 25;
+
+-- L8 · APRÈS la pose de 20261223130000, 131000 (et une écriture de clé) et 132000 : relancer L1, puis L5 deux fois à 30 minutes d'écart.
+--      La différence des deux L5 (calls, s_total) donne le vrai coût par appel ; la moyenne depuis le 22.10. ne le montre pas.
+select value is not null as da, pg_column_compression(value) as kompression, pg_column_size(value) as octets from public.app_config where key = 'read_from';

@@ -113,3 +113,6 @@ Dans la branche PRÊTE, une seule clé, Empfehlung an :
 NE PAS POSER, autre branche, attend le Chef :
 - `fix:feld_cursor_1223` : un curseur posé sans frappe n'efface plus ce qu'un collègue vient d'écrire. Le champ corrigé (`GeduldigesFeld`) sert aussi dans des écrans Lohn : seul l'affichage du champ change, aucun calcul ni fichier de paie touché.
 Épreuves et limites : planspiel-direkt-1223/prets/K11.md.
+
+## K11 · PRÊT · c4/fix-start-wiederholt-1223 @ ebe960cbcf7, une clé `start_wiederholt_1223` (éteinte, Empfehlung : an), aucune migration
+Déjà réuni par COORD2 dans h96d (3ad4ba9ac80, avec 602808c75f8) ; ebe960cbcf7 n'ajoute que la fiche. Écran « Keine Verbindung zum Server » à l'ouverture : l'app redemande seule. Épreuves, limites et un défaut voisin : planspiel-direkt-1223/prets/K11.md.
