@@ -1,4 +1,23 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 312bc012ff9 · **page de h95 (02:50) jouée en 1440 et 390, avec et sans plein écran : un point bloque sur téléphone et tablette (V1)** ; en direct dans l'app montée : non fait (h96)
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 38dd2ad0593 · **h95 : V1 bloque sur téléphone et tablette, encore rouge sur la page de 03:53** · **h96, app montée : aucun Handgriff n'ouvre rien tant que l'hôte n'est pas branché (H1)** ; direction jouée en 1440 et 390 ; Einsatzleiter : la page ne s'ouvre pas
+
+# h96, dans l'app montée (23.12.2026, 04:00)
+
+Essayé : c2/direkt-host-1223 @ 5d5cace7ea9 réunie en local avec h96 @ c9c81d073f7, page du bus de 03:22, vrais Bauer, vraie connexion, vrais en-têtes, base inventée. L'hôte et h96 ont avancé depuis (80bbf0bbca3, 48fd4451927) : **pas rejoué dessus**, seulement relu pour H1.
+
+| N° | Vu dans l'app | Remède essayé | Pour |
+|---|---|---|---|
+| **H1, bloque** | **Aucun Handgriff n'ouvre son écran.** Après 4 s : « Die App hat nicht geantwortet. Es ist nichts passiert. ». L'hôte n'appelle jamais `gestenAnschliessen` (`direkt/gesten/anschluss.js`). Encore absent des têtes 80bbf0bbca3 et 48fd4451927 ; présent dans la réunion d'essai de COORD4 (b4ef4e81d69). | l'appeler dans `Host.jsx` à côté de `josanAnschliessen`, et l'arrêter au départ → 23 maisons sur 23 ouvrent un écran, en 1440 et en 390, et le Retour rouvre la même maison et la même pièce (deux retours pour l'écran d'une case du Wochenplan) | C2-VITESSE |
+| **V1, bloque** | Le défaut de la page, confirmé dans l'app à 390 en plein écran : ni chose ni Handgriff au doigt. À 1440, tout va. | la même ligne de style (plus bas) → tout s'atteint | COORD2 |
+| **H2, à décider** | L'Einsatzleiter n'a pas la nouvelle page : la porte est réservée à la direction et à l'Administrator. Ouverte dans ma copie seulement, **la page ne s'ouvre pas pour lui** (« Die Daten für die Stadt sind gerade nicht vollständig lesbar »), en 1440 et 390. Teile en échec : `motoren3` (« reading 'map' »), `einst_pult`, `netzv`. | aucun | K1 (Teile hors direction) ; avant d'ouvrir à d'autres profils |
+
+**Direction, 24 maisons, 144 pièces, 106 choses, en 1440, 390 et 1440 plein écran** : ouverte en 20 à 27 s, « Direkt » avec l'heure, rien de non lu, 0 erreur de page, aucun réseau étranger. Restent les mêmes manques qu'à la page seule : 30 fois ni Frist ni « ohne Frist », 19 choses sans l'une des cinq réponses, 2 choses ouvertes du Zwilling sans Handgriff. À 390, onze maisons n'ont pas d'enseigne visible à l'arrivée ; la recherche y mène.
+
+`host-bank.mjs`, avec H1 corrigé : tout vert sauf un point, un changement visible après 18,7 s (1440) et 16,1 s (390) au lieu de 15 s. D'autres essais tournaient sur la machine : pas un verdict. Aucune table écrite directement pendant la lecture.
+
+**Un Handgriff essayé par maison**, le premier d'une chose ouverte. Rien n'a été validé dans l'écran ouvert. Teamleiter n'avait aucune chose ouverte.
+Pas essayé : 390 en plein écran sur les 24 maisons, une tablette dans l'app, les autres profils (K12), un vrai iPhone, la vraie base.
+
+Pour rejouer, dans un dépôt qui a l'hôte : `KARTE=<clés.tsv> node …/handgriff.mjs <dist> <dossier> "" 390`, `finger-app.mjs <dist> <dossier> 390`, `wege.mjs app:<dist> <dossier>`.
 
 # h95, la première mise en ligne : ce qui empêche un métier de travailler (23.12.2026, 03:30)
 
@@ -17,6 +36,8 @@ Parcours joué sur la page de COORD2 (02:50, corrections jusqu'à 03:14) ; V1, V
 Épreuves, avec le bus seul : `proben.mjs V1 <bus>`, `V2`, `M3`, `D1`. `VOLL=1 wege.mjs …` joue le parcours en plein écran.
 
 **Deux pièges pour toute fenêtre qui essaie le plein écran** : 1. `scrollIntoView` (et donc `click()` de Playwright) déplace aussi ce qu'un doigt ne peut pas bouger ; mon propre parcours disait « ohne Fund » à cause de cela. 2. Le « headless shell » de Playwright ne défile pas en plein écran, même sur une page vide : prendre le Chromium complet, `/opt/pw-browsers/chromium`.
+
+**Rejoué sur la page de 03:53** (4e8fb4c550f) : V1, V2 et M3 encore rouges, D1 vert.
 
 **Pas essayé** : la page dans l'app h95 elle-même (pas trouvée sur le serveur), un vrai iPhone, les vraies données.
 
