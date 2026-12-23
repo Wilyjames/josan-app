@@ -112,7 +112,7 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .lage dd>small{display:block;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}.t-kopf .lagetun{margin-top:var(--a3)}
 .lage+.karte.vor{margin-top:var(--a3)}.t-kopf .woher{margin:var(--a1) 0 0;font-size:12.5px;line-height:18px;color:var(--txt3)}
 /* Zwei Knöpfe stehen nebeneinander: So bleibt die Karte auch auf einem niedrigen Bildschirm ganz zu sehen */
-@media(min-width:741px){#tafelR .t-tun:has(>.neben:last-child:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#tafelR .t-tun>:is(.haupt,.neben){min-width:0;padding-inline:var(--a2)}
+@media(min-width:741px){#tafelR .t-tun:not(.lang):has(>.neben:last-child:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#tafelR .t-tun>:is(.haupt,.neben){min-width:0;padding-inline:var(--a2)}
 .t-kopf{padding-top:var(--a3)}.t-kopf h2{margin-top:var(--a2)}.lage{margin-top:var(--a3)}.lage>div{padding:8px 0}.t-kopf .lage .karte.lz{margin:-8px 0;padding:8px 0}}
 /* Der Weg zurück steht in der Kopfzeile der Karte ; die eigene Zeile des Überblicks bleibt nur, wo es keine Karte gibt */
 #rahmen #tafelR .uebzur:has(+.t-kopf .uebz){display:none}
@@ -122,3 +122,4 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 @media(max-width:380px),(min-width:741px) and (max-width:1100px){.t-kopf .split:has(.uebz){flex-wrap:wrap;row-gap:2px}.t-kopf .split:has(.uebz)>.chip{order:3;flex:0 0 100%}}
 @media(min-width:741px) and (max-width:1500px){#rahmen.voll .t-kopf .split:has(.uebz){flex-wrap:wrap;row-gap:2px}#rahmen.voll .t-kopf .split:has(.uebz)>.chip{order:3;flex:0 0 100%}#rahmen.voll #tafelR .t-tun>.neben:last-child:nth-child(2) .ico{display:none}}
 @media(min-width:741px) and (max-width:1100px){#tafelR .t-tun>.neben:last-child:nth-child(2) .ico{display:none}}
+.t-kopf .karte.lz.zweit{margin:var(--a2) 0 0;padding:6px 0;width:100%;min-height:44px;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;gap:var(--a2)}.karte.lz.zweit>span:first-child{flex:1;min-width:0}.karte.lz.zweit small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}.karte.lz.zweit strong{display:block;font-size:14px;line-height:20px;font-weight:600}.karte.lz.zweit:hover strong{color:var(--mode)}
