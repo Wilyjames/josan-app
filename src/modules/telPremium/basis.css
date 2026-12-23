@@ -66,6 +66,7 @@
     --tp-rot: #8E2A2A;
     --tp-schatten: 0 0.0625rem 0.125rem rgba(28, 32, 39, 0.06), 0 0.25rem 0.75rem rgba(28, 32, 39, 0.06);
     --tp-schatten-hoch: 0 0.5rem 1.5rem rgba(28, 32, 39, 0.14);
+    --tp-schleier: rgba(8, 12, 20, 0.5); /* voile derrière une feuille, clair et sombre */
     --tp-fokus-farbe: #7A5A12;
     --tp-fokus: 0.125rem solid var(--tp-fokus-farbe);
     --tp-fokus-abstand: 0.125rem;

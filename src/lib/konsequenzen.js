@@ -131,7 +131,7 @@ function refTextRoh(ref, kurz) {
   if (typeof ref === "string") return ref;
   return Object.entries(ref)
     .filter(([, v]) => v != null && v !== "")
-    .map(([k, v]) => (kurz && typeof v === "string" && UUID_WERT.test(v) ? `${k}: #${v.slice(0, 8)}` : paarLesbar(k, v, ref)))
+    .map(([k, v]) => (kurz && typeof v === "string" && UUID_WERT.test(v) ? `${feldWort(k)}: #${v.slice(0, 8)}` : paarLesbar(k, v, ref, kurz)))
     .join(" · ");
 }
 
@@ -147,8 +147,19 @@ function refTextRoh(ref, kurz) {
 //  leur nom : la recherche libre (`verlaufSuchen`) les atteint toujours.
 // ============================================================
 const ZELLE_WORT = Object.freeze({ bi: "Kasten", datum: "Datum", weekTag: "Woche" });
-function paarLesbar(k, v, alle) {
-  if (v !== null && typeof v === "object") return `${k}: ${JSON.stringify(v)}`;
+// S2 · Texte (23.12.2026) : « empfaenger: … · ganzesTeam: false · key: … » se lisait en noms de champs. À L'AFFICHAGE seulement (`bezugText`) :
+// le nom du champ en allemand lisible, oui/non en « ja / nein ». `refText`, donc la recherche libre, garde les noms d'origine.
+const FELD_WORT = Object.freeze({ anr: "Auftragsnr.", pnr: "Projektnr.", lnr: "LN-Nr.", nr: "Nr.", kw: "KW", ts: "Zeitpunkt", am: "am", an: "an", ab: "ab", von: "von", bis: "bis", km: "km", ln: "LN", ln_fehlt: "LN fehlt",
+  key: "Schlüssel", ref: "Bezug", maId: "Mitarbeiter-Kennung", maName: "Mitarbeiter", fname: "Datei", drole: "Profil", rolle: "Profil", typ: "Art", std: "Stunden", quelle: "Quelle", massnahme: "Maßnahme", groesse: "Größe" });
+export function feldWort(k) {
+  if (FELD_WORT[k]) return FELD_WORT[k];
+  const w = String(k).replace(/Ids$/, "-Kennungen").replace(/Id$/, "-Kennung").replace(/Key$/, "-Schlüssel").replace(/([a-zäöüß])([A-Z])/g, "$1 $2").replace(/_+/g, " ").trim().replace(/ (Vorher|Nachher|Bis|Von|Am|An|Ab|Alt|Neu|Je|Ohne|Mit|Zu|Behalten|Fehlt)\b/g, (m) => m.toLowerCase())
+    .replace(/ae/g, "ä").replace(/oe/g, "ö").replace(/(?<![aeäqAEQ])ue(?!ll)/g, "ü").replace(/massnahme/gi, "maßnahme").replace(/größse|grösse/gi, "größe");
+  return w.charAt(0).toUpperCase() + w.slice(1);
+}
+const feldWert = (s) => (s === "true" ? "ja" : s === "false" ? "nein" : isoTageLesbar(s));
+function paarLesbar(k, v, alle, schoen = false) {
+  if (v !== null && typeof v === "object") return `${schoen ? feldWort(k) : k}: ${JSON.stringify(v)}`;
   const s = String(v);
   // P020-F15 (11.11.2026) : la ligne « Mitteilung gesendet » (details { typ, an, prioritaet },
   // notifications/repository.js) se lisait en codes internes. Seulement sur CETTE forme
@@ -161,12 +172,12 @@ function paarLesbar(k, v, alle) {
   if (k === "bi" && /^\d+$/.test(s)) return `${ZELLE_WORT.bi} ${Number(s) + 1}`;
   if (k === "tag" && /^[0-6]$/.test(s) && alle && ("bi" in alle || "datum" in alle || "weekTag" in alle)) return DAYS[Number(s)];
   if (ZELLE_WORT[k]) return `${ZELLE_WORT[k]} ${isoTageLesbar(s)}`;
-  return `${k}: ${isoTageLesbar(s)}`;
+  return schoen ? `${feldWort(k)}: ${feldWert(s)}` : `${k}: ${isoTageLesbar(s)}`;
 }
 /** Une clé technique « art:id:…:… » (zuweisung:m04:23,
  *  material-rg-faellig:…:2026-09-24:ma:m03) : un identifiant, pas un sujet. */
 // P070-09 : la clé peut porter un nom (espaces) et des segments en « | » (uk-pruefung:nom|lieu|date).
-const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·][^·]*[:|][^·]+$/i;
+const TECHNISCHER_SCHLUESSEL = /^[a-z][a-z0-9_-]*:[^\s·][^·]*[:|][^·]+$|^[a-z]+_[a-z_]+:[^\s·]+$/i;
 
 // ============================================================
 //  14.08 · DÉFAUT n°136 — LE JOURNAL DISAIT « b5df3f5b-b1f3-4ab9… ».
@@ -207,10 +218,10 @@ export function bezugText(ereignis) {
   const d = e.details && typeof e.details === "object" && !Array.isArray(e.details)
     ? Object.entries(e.details)
         .filter(([k, v]) => v != null && v !== "" && typeof v !== "object" && k !== "wirkung")
-        .map(([k, v]) => paarLesbar(k, v, e.details))
+        .map(([k, v]) => paarLesbar(k, v, e.details, true))
         .join(" · ")
     : "";
-  if (technisch) return d || e.ref;
+  if (technisch) return d || `${feldWort(e.ref.slice(0, e.ref.indexOf(":")))}: ${isoTageLesbar(e.ref.slice(e.ref.indexOf(":") + 1))}`;
   return d ? `${d} · #${e.ref.slice(0, 8)}` : e.ref;
 }
 

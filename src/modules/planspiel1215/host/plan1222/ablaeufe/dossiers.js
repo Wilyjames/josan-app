@@ -67,6 +67,7 @@ function punkt(d, umfeld) {
   const rot = [], orange = [];
   if (s.stand === "wartet") rot.push(motiv(MOTIV.mensch, i > 0 ? `Schritt ${schritte[i - 1].nr} ist fertig. ${werGibtWeiter(schritte[i - 1], traeger, umfeld)} muss an ${tr.name} weitergeben.` : "Der erste Schritt ist noch niemandem zugeteilt."));
   else if (s.stand === "storniert") rot.push(motiv(MOTIV.mensch, "Der Schritt wurde storniert: jemand muss entscheiden, wie es weitergeht."));
+  else if (umfeld.jaHaengt && s.vonKette && s.stand === "offen" && !s.freigegeben && !lohn) rot.push(motiv(MOTIV.mensch, "Der Schritt wartet auf das Ja."));   // vorbereitet, noch von niemandem freigegeben (nur unter zwilling:nach_planspiel_1223)
   else if (s.stand === "zu_genehmigen") rot.push(motiv(MOTIV.mensch, "Das Ja für diesen Schritt fehlt."));
   else if (s.stand === "fehlgeschlagen") rot.push(motiv(MOTIV.mensch, "Der Schritt ist fehlgeschlagen und muss wiederholt werden."));
   else if (s.stand === "blockiert") rot.push(s.vonKette ? motiv(MOTIV.fakt, "Eine Vorbedingung ist nicht erfüllt.") : motiv(MOTIV.mensch, "Die Aufgabe ist als blockiert gemeldet."));

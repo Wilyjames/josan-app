@@ -237,7 +237,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
  .rf-komm-antr .antrag-btns>button{white-space:nowrap}
  .rf-komm-antr .antrag-btns:has(>.zp-impakt){flex:0 0 min(100%,360px)}
  .rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;margin:0;min-width:0}
- .rf-komm-antr .antrag-btns:has(>.zae){flex:0 0 min(100%,360px)}
+ .rf-komm-antr .antrag-btns:has(>.zae){flex:0 0 min(100%,22.5rem)}
  .rf-komm-antr.antrag-dispo-split>.msuche{grid-column:1/-1;margin-bottom:0}/* seule dans une demi-colonne, elle laissait un grand vide */
 }
 /* die zweite Karte (« Deckung: Ersatz nach Wirkung », .zae) teilte dieselbe Zeile : auch sie steht unter den Knöpfen, in jeder Breite */

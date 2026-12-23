@@ -9,7 +9,8 @@ import { heuteIso, isoDay, dayDate } from "../../../lib/dates.js";
 import { allEinsaetze } from "../../../lib/woche.js";
 import { periodenFenster } from "../../statistik/logic.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { zuordnungBefund, kostenBefund, wirtschaftBefund, defizitBefund, postenAusHerkunft, postenAusVerwaltung, PROGNOSE_TAGE } from "./geldZwilling.js";
+import { zuordnungBefund, kostenBefund, wirtschaftBefund, defizitBefund, postenAusHerkunft, postenAusVerwaltung, mitSummeOhneTag, PROGNOSE_TAGE } from "./geldZwilling.js";
+import { jahreslohnAn } from "./jahreslohn1223.js";   // fix:controlling_jahreslohn_1223 (AUS : les chiffres d'hier)
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
 const STATISTIK = Object.freeze({
@@ -42,7 +43,7 @@ function StatistikInnen({ view, rentab = null, zuordnung = null, periode = "jahr
     if (view === "defizit") return { zeilen: res.zeilen };
     const f = periodenFenster(periode, anker || new Date()) || { von: tagMinus(h, 365), bis: h };
     const einsaetze = ausGeld(rentab.geld && rentab.geld.all);
-    if (view === "rentab") return { zeilen: res.zeilen, einsaetze, heute: h, von: f.von, bis: f.bis, ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) };
+    if (view === "rentab") return { zeilen: jahreslohnAn() ? res.zeilen.map(mitSummeOhneTag) : res.zeilen, einsaetze, heute: h, von: f.von, bis: f.bis, ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) };
     return { posten: postenAusHerkunft(res.zeilen), einsaetze, heute: h, von: f.von, quelle: "direkt zugeordnete Kostenpositionen, ohne Lohn und Umlage" };
   }, [view, rentab, zuordnung, periode, anker, heute]);
   return <ZwillingBefund an rechne={v.rechne} daten={daten} ueber={v.ueber} anker={v.anker} bereit={!!daten} />;

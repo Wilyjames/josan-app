@@ -14,7 +14,7 @@
 // ============================================================
 import { useContext, useMemo } from "react";
 import { useKraftstoff } from "../../kraftstoff/hooks.js";
-import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js";
+import { useMaBaustellen, useSchichtUnread, useMeineAbteilungsFaeden } from "../../chat/hooks.js"; import { usePrivatFaeden } from "../../chat/privatFaeden.js";
 import { useBestaetigung } from "../../bestaetigung/hooks.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { naechsteVeroeffentlichteWoche } from "../planPastilleN1.js"; import { offeneAndereWochen } from "../../maDesign2/plan/andereWochen.js";   // n°150
 import { wochenplanListe } from "../../bestaetigung/wochenplanBestaetigen.js";
 import { weekIndexForDate } from "../../../lib/woche.js";
@@ -35,13 +35,14 @@ export function TankPastille({ me }) {
   return <Pastille n={n} anker="ma-tab-tank-badge" />;
 }
 
-export function TeamPastille({ data, name, me, dispo = 0 }) {
+export function TeamPastille({ data, name, me, dispo = 0, nurLesen = false }) {
   const michId = (me && me.id) || null;
   const baustellen = useMaBaustellen(data, name);
   const konvIds = useMemo(() => (baustellen || []).map((s) => s.id), [baustellen]);
   const unread = useSchichtUnread(konvIds, michId);
-  const abt = useMeineAbteilungsFaeden(name, michId, 0); const rest = useTeamRest();
-  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, abteilungen: abt, rest })} anker="ma-tab-chat-badge" />;
+  const abt = useMeineAbteilungsFaeden(name, michId, 0); const privat = usePrivatFaeden(baustellen, name, michId, { aus: !!nurLesen });   // A5 : un message privé non lu compte aussi
+  const rest = useTeamRest();
+  return <Pastille n={teamUngelesenSumme({ dispo, schichten: unread, privat: privat.liste, abteilungen: abt, rest })} anker="ma-tab-chat-badge" />;
 }
 
 export function PlanPastille({ data, name, me = null, ausser = null, freigegeben = null }) {
@@ -53,7 +54,7 @@ export function PlanPastille({ data, name, me = null, ausser = null, freigegeben
   const best = useBestaetigung(week, name, { ausser, maId });
   const liste = wochenplanListe(week, name, best.statusMap, { ausser, conf2: best.conf2 });
   // une semaine pas encore publiée ne demande rien (MaPlan désarme alors ses boutons)
-  const offen = week && typeof freigegeben === "function" && !freigegeben(week) ? 0 : liste.faellige.length + liste.aktualisiert.length;
+  const offen = week && typeof freigegeben === "function" && !freigegeben(week) || best.laedt ? 0 /* A1 23.12 : réponses pas encore lues ≠ « offen » */ : liste.faellige.length + liste.aktualisiert.length;
   // n°150 (B) : la semaine N+1 déjà publiée compte aussi (ma:plan_pastille_n1_1121, AUS → n1 = null, rien ne s'ajoute)
   const n1 = naechsteVeroeffentlichteWoche(data, new Date(), freigegeben);
   const best1 = useBestaetigung(n1, name, { ausser, maId });

@@ -31,8 +31,8 @@ vi.mock("react", async () => {
     const wert = fn(); R.slots[n] = { deps, wert }; return wert;
   };
   const useState = (init) => [typeof init === "function" ? init() : init, () => {}];
-  const useEffect = () => {};
-  return { ...echt, default: { ...echt.default, useMemo, useState, useEffect }, useMemo, useState, useEffect };
+  const useEffect = () => {}; const useSyncExternalStore = (_, lesen) => lesen();   // lib/automatikTor.js lit sa porte par là
+  return { ...echt, default: { ...echt.default, useMemo, useState, useEffect, useSyncExternalStore }, useMemo, useState, useEffect, useSyncExternalStore };
 });
 const Q = { daten: new Map() };
 vi.mock("@tanstack/react-query", async () => {

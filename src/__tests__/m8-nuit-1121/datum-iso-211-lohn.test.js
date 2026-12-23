@@ -16,7 +16,7 @@ describe("NUIT 21.11 · n°211 Lohn — dates en TT.MM.JJJJ", () => {
     expect(s).toContain("data-testid={`lohn-feiertag-${t.datum}`}");
   });
   it("AZK : « gültig ab » en TT.MM.JJJJ", () => {
-    expect(lies("src/modules/lohn/components/AzkEinstellungen.jsx")).toContain('<td className="tnum">{anzeigeTag(e.ab)}</td>');
+    expect(lies("src/modules/lohn/components/AzkEinstellungen.jsx")).toContain('<td className="tnum">{monthLabel(e.ab) || anzeigeTag(e.ab)}</td>');
   });
   it("Büro-Stunden : les trois cloches passent le jour par textTag (clé AUS)", () => {
     const s = lies("src/modules/lohn/buero.js");

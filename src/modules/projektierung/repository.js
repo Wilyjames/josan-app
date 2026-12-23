@@ -77,7 +77,7 @@ import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis, ohneWarten } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
-import { ZUSTAND, kopfAngaben } from "./dossier.js";
+import { ZUSTAND, gleichePerson, kopfAngaben } from "./dossier.js";
 import { PARAMETER, regelwerk } from "./regelwerk.js";
 import { PARAMETER_WEITERE, regelwerkWeitere } from "./weitereProjektierungen.js";
 import { geltung } from "./wochenplan.js";
@@ -228,7 +228,7 @@ function dossierMangel(d) {
   const geprueft = d.zustand === ZUSTAND.GEPRUEFT || d.zustand === ZUSTAND.EXPORTIERT;
   if (geprueft && (!person(d.pruefer) || !istObjekt(d.gepruefterPlan))) return mangel("pruefer");
   // Vordruck 132.0118V10 : le Planer ne se contrôle pas lui-même.
-  if (d.pruefer && person(d.pruefer) && person(d.pruefer).id === person(d.planer).id) return { fehler: F.PLANER_PRUEFT };
+  if (d.pruefer && gleichePerson(person(d.pruefer), person(d.planer))) return { fehler: F.PLANER_PRUEFT };
   return null;
 }
 

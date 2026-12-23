@@ -7,11 +7,11 @@
 //   · nicht gemessen : une Schicht passée SANS statut ne compte ni comme faite ni comme perdue — elle est dite à part ;
 //   · repère : la période précédente, gemessen, si le plan la porte.
 // ============================================================
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetze } from "../../../lib/woche.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js";
 import { dayDate, isoDay } from "../../../lib/dates.js"; /* C4 (17.12, hotfix:du_std_1216, audit 3.3) : « h geleistet » écrit « Std. geleistet » ; AUS : stdTief rend l'objet reçu, à l'identique. */ import { stdTief } from "../../../lib/kohaerenz1216.js"; export const periodeBefund = (a) => stdTief(periodeBefundRoh(a));
 
 const h1 = (min) => Math.round((+min || 0) / 6) / 10;
-const zahl = (n) => String(n).replace(".", ",");
+const zahl = (n) => vorhersageZahl(String(n).replace(".", ","), n);   // « 5.917,5 », comme Vorhersage gegen Ist
 const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
 /** Les bornes [von, bis] (ISO, inclus) de la période contenant `heute`, et de la précédente. */

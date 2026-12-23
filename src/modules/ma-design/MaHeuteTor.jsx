@@ -11,12 +11,12 @@ import { josanFeldOeffnen } from "./josanOeffnen.js";
 import { palettePastille } from "./paletteKopf.js";
 import { tt } from "../../i18n.js"; import { lesbarAn, maLageGelesen } from "../../lib/lesbarErledigt1215.js";
 import { startNaechste, startKw } from "../../lib/smart/startseite.js";
-import MaHeute from "./MaHeute.jsx";
+import MaHeute from "./MaHeute.jsx"; import BautagebuchHeute from "../bautagebuch/components/BautagebuchHeute.jsx";
 import DeineLageKarte from "./DeineLage.jsx";
 import { deineLageSetzen } from "./deineLageQuelle.js";
 import UnterwegsLeiste from "../../components/UnterwegsLeiste.jsx";
 import { mq2StilEinsetzen } from "../maDesign2/stil.js";
-import MaKopfTor from "./MaKopfTor.jsx";
+import MaKopfTor from "./MaKopfTor.jsx"; import MaAbend from "../smart/profil/MaAbend.jsx";   import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 import { heuteBasis } from "./heuteBasis.js";
 import { heuteAlt } from "./heuteSchalter.js";
 import { useNeuInTeamDaten } from "./neuInTeamDaten.js";
@@ -31,7 +31,7 @@ function MaHeuteMitTeam(props) {
   const bereit = usePaletteSaatBereit();
   const neuInTeam = useNeuInTeamDaten(props.q, props.name);
   if (!bereit) return <div className="mx-page" data-anker="ma-heute.saat" aria-busy="true"><div className="mx-skel" aria-label={tt("Wird geladen")}><i /><i /><i /></div></div>;
-  return <MaHeute {...props} neuInTeam={neuInTeam} />;
+  return <MaHeute {...props} neuInTeam={neuInTeam} unterwegs={<>{props.unterwegs}<BautagebuchHeute q={props.q} name={props.name} jetzt={props.jetzt} /></>} />;   // A2 1223 : « Bautagebuch » du Sakra, sous la carte de sa Schicht
 }
 
 
@@ -73,7 +73,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
   deineLageSetzen(lage ? { lage, dimensionen: L.dimensionen || [], onDimension: L.onDimension || null } : null);
   const basis = josanHinweis && hMonat.nachweise.liste.length === 1 ? basisRoh.filter((z) => z.id !== "nachweise") : basisRoh;
   // L'ancre « lage-ma.tor » reste : le Reiter « heute » EST l'accueil (hotfix 02.11), les bancs et les portes la cherchent.
-  return (<div data-anker="lage-ma.tor">
+  const seite = (<div data-anker="lage-ma.tor">
     <MaHeuteMitTeam q={q} name={L.name || S.name || ""} jetzt={jetzt} basis={basis} lage={lage}
       basisGelesen={!!(zu && zu.gemessen && Array.isArray(L.lnFehlt)) && (!lesbarAn() || maLageGelesen(lage))} naechste={naechste} zurUnterschrift={zu} kw={startKw(jetzt) || ""}
       onPlan={L.onPlan || null} onDokument={S.onDokument || (q && q.onDokument) || null} onNichtErhalten={S.onNichtErhalten || null}
@@ -88,6 +88,7 @@ export default function MaHeuteTor({ lageEl = null, sakraEl = null, alt = heuteA
       // Parité Heute b — « Deine Lage » (horizons, dimensions) de l'ancien Heute. DÉCISION A 09.11 02:00Z (doublon FIX-TEAM / 2c) :
       // la carte de FIX-TEAM (DeineLage.jsx, mêmes props que l'ancien LageMitarbeiter) ; MaLage.jsx de 2c n'est plus montée.
       lageKarte={lage ? <DeineLageKarte lage={lage} dimensionen={L.dimensionen || []} onDimension={L.onDimension || null} /> : null} /></div>);
+  return q && zwillingEinsAn() ? <><MaAbend lage={lage} data={q.data} person={{ name: L.name || S.name || "", maId: q.me && q.me.id }} jetzt={jetzt} onPlan={L.onPlan || null} />{seite}</> : seite;   // S3-PROFILE (23.12) : « Geändert » et le soir, au-dessus de Heute ; AUS : la page d'hier
 }
 
 // L'en-tête passe par le même import (App.jsx L71) : <MaHeuteTor.Kopf …/>.

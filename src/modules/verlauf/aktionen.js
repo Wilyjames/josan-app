@@ -76,7 +76,7 @@ export const AKTION_LABEL = {
   // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
   // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
-  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt",
+  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt", assistent_auftrag_zurueckgenommen: "Assistent: Auftrag zurückgenommen",   // S2-HANDELN (23.12)
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
   aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
@@ -732,7 +732,7 @@ export const AKTION_LABEL = {
   faden_wieder_geoeffnet: "Unterhaltung wieder geöffnet",
   nachtrag_erfasst: "Nachtrag erfasst", nachtrag_geaendert: "Nachtrag geändert", azk_monatsentscheid: "AZK-Monatsentscheid", nachtrag_zahlung_erfasst: "Zahlungseingang zum Nachtrag erfasst", nachtrag_nachweis_ergaenzt: "Nachweis am Nachtrag ergänzt",   // AUD-D14-005 + lot AZK (05.11) · PN-07 (M5 couloir C3b, 14.11.2026 · source m5/t41-c3b-1114 @dcaa65348d, QCM K21.17(b)) : l'encaissement d'un Nachtrag, un pas à part et facultatif — émetteur modules/projekte/repository.js:884 (`nachtragZahlung`), sous l'interrupteur projekte:nachtrag_zahlung (AUS), permis seulement sur un Nachtrag « abgerechnet », et il ne change ni le statut ni l'Erlös · PN-08 (15.11.2026 · k1676 ②, VERDICT M4 51mr) : son frère, le Nachweis qui se complète APRES la saisie — émetteur projekte/repository.js:913 (nachtragNachweisSetzen), même porte torWache "nachtrag", même interrupteur projekte:nachtrag_zahlung (AUS) ; ni statut, ni montant, ni Erlös ne bougent. Wortlaut REPRIS, rien d'inventé : le moule est celui de son frère ci-contre (« <Chose> zum Nachtrag <participe> »), « Nachweis am Nachtrag » est la phrase que la porte elle-même dit en refusant (« Nachweis am Nachtrag ist noch nicht freigeschaltet », repository.js:900), « Nachweis » est à l'écran (NachtragNachweis.jsx:51) et dans AKTION_LABEL (nachweis_archiviert, l.730), « ergänzt » est à l'écran (« Deine Angaben wurden ergänzt. »). REMPLACER JAMAIS INSERER (l.1368)
   nachtrag_antrag_datum: "Nachtrag-Antragsdatum festgeschrieben",   // T51 W5 (E11) : le 1er PDF du NT-Antrag fige la date (projekte/repository.js)
-  mehrleistung_gemeldet: "Mehrleistung gemeldet", mehrleistung_bestaetigt: "Mehrleistung bestätigt", mehrleistung_uebernommen: "Mehrleistung als Nachtrag erfasst",   // rot-h (10.12, k1676 ②) : projekte/nachtragTerrainRepository.js, M3-NT 1b269350b1, AUS projekte:nachtrag_terrain_1208, — mots de l'écran (MehrleistungMelden.jsx, NachtragTerrainKarte.jsx)
+  mehrleistung_gemeldet: "Mehrleistung gemeldet", mehrleistung_bestaetigt: "Mehrleistung bestätigt", mehrleistung_uebernommen: "Mehrleistung als Nachtrag erfasst", mehrleistung_wieder_offen: "Mehrleistung wieder offen",   // rot-h (10.12, k1676 ②) : projekte/nachtragTerrainRepository.js, M3-NT 1b269350b1, AUS projekte:nachtrag_terrain_1208, — mots de l'écran (MehrleistungMelden.jsx, NachtragTerrainKarte.jsx)
   nachweis_archiviert: "Nachweis archiviert",
   notification_abgelehnt: "Mitteilung abgelehnt",
   notification_bestaetigt: "Mitteilung bestätigt",
@@ -1406,6 +1406,27 @@ export const AKTION_LABEL = {
   erneut_abgelehnt: "Erneut abgelehnt",
 };
 
+/** S2 · Texte (23.12.2026) : codes écrits par le SERVEUR (migrations) ou par une constante, que le balayage des littéraux (K-1676) ne voit pas.
+ *  Ils se lisaient bruts au journal. */
+const AKTION_ANDERSWO = {
+  zwilling_band_gehandelt: "Im Zwilling gehandelt",
+  zwilling_band_rueckgaengig: "Handlung im Zwilling rückgängig gemacht",
+  arbzg_ausnahme: "Arbeitszeit: Ausnahme eingetragen",
+  arbzg_regelung: "Arbeitszeit: Regelung geändert",
+  vertrag_kontingent_freigabe: "Über das Vertragskontingent freigegeben",
+  vertrag_kontingent_freigabe_zurueck: "Freigabe über das Vertragskontingent zurückgenommen",
+  vertrag_kontingent_regelung: "Regelung zum Vertragskontingent geändert",
+  ausstand_automatisch_beiseitegelegt: "Wartende Eingabe automatisch beiseitegelegt",
+  ausstand_automatisch_zusammengefuehrt: "Wartende Eingabe automatisch zusammengeführt",
+  ausstand_schleife_gestoppt: "Wiederholtes Senden gestoppt",
+  ausstand_spur_zu_gross: "Wartende Eingabe zu groß — geparkt",
+  arbeitsunfall_gemeldet: "Arbeitsunfall gemeldet",
+  bestaetigung_verweigert: "Bestätigung verweigert",
+  material_baustellen_qr_erzeugt: "Baustellen-QR erzeugt",
+  material_baustellen_qr_entzogen: "Baustellen-QR entzogen",
+  konto_mit_akte_verknuepft: "Konto mit Mitarbeiterakte verknüpft",
+};
+
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
  *  le journal de production en porte. `aktionLabel` doit les rendre lisibles
  *  aussi longtemps que ces lignes existent, c.-à-d. toujours.
@@ -1489,6 +1510,7 @@ export function aktionLabel(code, uebersetzen) {
     const c = String(code == null ? "" : code).trim();
     if (!c) return "";
     if (Object.prototype.hasOwnProperty.call(AKTION_LABEL, c)) return t(AKTION_LABEL[c]);
+    if (Object.prototype.hasOwnProperty.call(AKTION_ANDERSWO, c)) return t(AKTION_ANDERSWO[c]);
     // Famille dynamique : le préfixe le plus long gagne.
     const pref = Object.keys(AKTION_PRAEFIX)
       .filter((p) => c.startsWith(p) && c.length > p.length)

@@ -75,6 +75,7 @@ const CODE_TEXT = {
   [C.EXTRAPOLIERT]: "Außerhalb der Referenzpunkte wird die Linie gerade verlängert: Die Lage dort ist unsicher.",
   [C.EINSCHALTUNG_FEHLT]: "Die Art der Einschaltung ist nicht festgelegt: Das Symbol am Beginn der Annäherungsstrecke trägt kein Kürzel.",
   [C.ANNAEHERUNG_PASST_NICHT]: "Die Länge der Annäherungsstrecke und die Kilometer des Blattes passen nicht zusammen.",
+  [C.AUTO_VERALTET]: "Automatisch eingezeichnete Symbole passen nicht mehr zum Blatt oder zur Eichung und werden nicht gezeigt. Bitte „automatisch einzeichnen“ erneut ausführen.",
   [C.FREI_UNBEKANNT]: "Dieses eingezeichnete Symbol gibt es nicht.",
   [C.FREI_UNGUELTIG]: "Das Symbol hat keine gültige Art oder Lage.",
 };
@@ -144,7 +145,7 @@ function freiSymbol(art, x, y, r, e, haus) {
 // Ce qui se lit sans rien demander ; ce qui demande un regard ; le reste est un refus.
 // « Il manque des points » n'est pas une faute : c'est l'état de départ.
 const NUR_INFO = new Set([C.ZU_WENIG_PUNKTE, C.MASSSTAB_UNGEPRUEFT, C.BEGINN_AUSSERHALB, C.PUNKT_OHNE_KM]);
-const ZU_PRUEFEN = new Set([C.PUNKT_AUSSERHALB_BILD, C.MASSSTAB_ABWEICHUNG, C.MASSSTAB_UNEINHEITLICH, C.ARBEITSSTELLE_AUSSERHALB,
+const ZU_PRUEFEN = new Set([C.AUTO_VERALTET, C.PUNKT_AUSSERHALB_BILD, C.MASSSTAB_ABWEICHUNG, C.MASSSTAB_UNEINHEITLICH, C.ARBEITSSTELLE_AUSSERHALB,
   C.OBJEKT_NICHT_IM_BILD, C.EXTRAPOLIERT, C.EINSCHALTUNG_FEHLT, C.ANNAEHERUNG_PASST_NICHT]);
 const STUFE = { SPERREND: "sperrend", PRUEFEN: "pruefen", INFO: "info" };
 const STUFE_CHIP = { [STUFE.SPERREND]: "kf-chip orange", [STUFE.PRUEFEN]: "kf-chip grau", [STUFE.INFO]: "kf-chip grau" };
@@ -204,7 +205,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
   // Ce qui se peint et où s'écrit chaque étiquette : un symbole par chose, aucune étiquette sur une autre (lageplanEtiketten.js).
   const dessin = useMemo(() => dessinPlan(stand, { breite, hoehe }, { mitBildern: Boolean(haus) }), [stand, breite, hoehe, haus]);
 
-  const z = stand.zeichnung;
+  const z = stand.zeichnungVoll || stand.zeichnung;
   const eich = stand.eichung;
   const e = stand.einheit;
   const referenzen = z ? z.referenzen : [];
@@ -380,7 +381,7 @@ export default function LageplanZeichnung({ bild, breite, hoehe, blatt, zeichnun
     if (r.zeichnung !== z) senden(r.zeichnung);
   }
 
-  const frei = freieObjekte(z);
+  const frei = freieObjekte(stand.zeichnung);
 
   function lageWort(o) {
     if (!o.sichtbar) return tt("nicht im Bild");

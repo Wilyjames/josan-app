@@ -8,7 +8,7 @@
 // ============================================================
 import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { uid, clean, euro } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js"; import { NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5 : antragDatum = le jour de Berlin de la génération du PDF (E11)
+import { uid, clean, euro, zahlAusDe } from "../../lib/format.js"; import { heuteIso } from "../../lib/dates.js"; import { schalterAn } from "../../data/backendFlag.js"; import { NT_ANTRAG_SCHALTER } from "./ntAntrag.js";   // T51 W5 : antragDatum = le jour de Berlin de la génération du PDF (E11)
 // 01.10.2026 · LE RÔLE N'EST PAS UNE PERSONNE, MÊME DANS UN CHAMP STOCKÉ.
 //  Le n°159 avait fermé la porte du Verlauf (`logEreignis` passe son acteur par
 //  `akteurPerson`, et un libellé de profil tombe dans la colonne `rolle`). Les
@@ -24,7 +24,7 @@ import { abschlussWecken } from "../abschluss/monatVeraendertSchalter.js";   // 
 import { notificationsRepository } from "../notifications/repository.js"; import { nachtragAutorStempel, nachtragAutorGlocke } from "./nachtragAutor.js";   // NUIT 30.11 · L3 (C18) : la décision revient à l'auteur, sous projekte:nachtrag_autor_glocke_1130 (AUS)
 import { PROJEKTE_KEY, NACHTRAG_KEY, KATALOG_KEY, NACHTRAG_STATUS, NACHTRAG_TYP, NACHTRAG_G24_SCHALTER } from "./logic.js"; import { nachtragNrVergeben, nachtragAnfrage } from "./nachtragNummer.js";; import { lvDbAn } from "./lvDb.js";   // LOT G 3 (11.11.2026) · M3 LV DB (08.12) : lvDbAn
 import { AKTEN_KEY, aktenRegisterAus, aktenRegisterZurueck, normAktenRegister } from "../../lib/akte.js"; import { akteKonsolidierenMitServer } from "../../lib/akteNummer.js";   // LOT G 3, suite (11.11.2026)
-import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js";
+import { DOKUMENTATIONEN_KEY } from "../dokumentation/archiv.js"; import { betreffAnzeige } from "./kandidatenGruppen.js"; import { refsVon } from "./nachtragGruppe1223.js";   // P1 23.12 : « 13.07.2026 » dans la cloche ; le Betreff enregistré ne change pas
 import { darfSchreiben, schreibRechteAktuell, istProfil } from "../../lib/roles.js";
 import { nachtragUebergangFehler, NACHTRAG_ZAHLUNG_SCHALTER, nachtragZahlungFehler, nachtragNachweis } from "./nachtrag.js";   /* PN-07, PN-08 */ import { mengenGenehmigtAnwenden } from "./trackerStatus.js";   // T51 W3 : Menge genehmigt (E4)
 import { varianteBauen, varianteAnnehmenAnwenden, varianteText } from "../../lib/zwilling/variante.js";
@@ -634,7 +634,7 @@ const _projekteRepositoryRoh = {
   /** Erfassen — depuis un candidat de la machine OU librement. */
   /** @rueckweg nachtragStatus — un Nachtrag saisi se retire par son statut (storniert). */
   async nachtragErfassen({ projektId, ref = null, typ = "frei", betreff, menge = 0, einheit = "",
-    betrag = 0, begruendung = "", dateien = [], positionen = null, nrKunde = "", clientRequestId = "" }, akteur) {   // T51 W5 : nrKunde (« Nr. beim Auftraggeber »), clientRequestId (un geste = un Nachtrag : rejoué, même après Prüfung, il retrouve SON Nachtrag)
+    betrag = 0, begruendung = "", dateien = [], positionen = null, nrKunde = "", clientRequestId = "", refs = null }, akteur) {   // T51 W5 : nrKunde (« Nr. beim Auftraggeber »), clientRequestId (un geste = un Nachtrag : rejoué, même après Prüfung, il retrouve SON Nachtrag)
     if (!projektId) throw new Error("Projekt fehlt");
     if (!clean(betreff)) throw new Error("Betreff angeben"); if (+betrag < 0) throw new Error("Betrag darf nicht negativ sein"); if (schalterAn(NACHTRAG_G24_SCHALTER) && +menge < 0) throw new Error("Menge darf nicht negativ sein");   // audit 11.11 : même règle que nachtragAendern — un Nachtrag à −500 € se saisissait, puis ne se modifiait plus · G24 n°669 (M8, 22.11), sous `projekte:nachtrag_g24_1122` : la Menge suit la même règle (AUS : une Menge < 0 s'enregistre, comme avant)
     let neu = null; const nrAnfrage = nachtragAnfrage();   // LOT G 3 : une demande par geste — le rejeu de la file garde le même numéro
@@ -656,8 +656,12 @@ const _projekteRepositoryRoh = {
         // VOULUE — le même objet se réclame deux fois dans deux mois.
         && frischGeschrieben(x.ts)) || null;
       if (schon) return;
-      const crid = clean(clientRequestId), gleicherGeste = crid ? alle.find((x) => x && x.projektId === projektId && x.clientRequestId === crid) : null; if (gleicherGeste) { schon = gleicherGeste; return; } neu = { id: uid(), projektId, nr: await nachtragNrVergeben(alle, projektId, nrAnfrage),
-        ref, typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff), ...(clean(nrKunde) ? { nrKunde: clean(nrKunde) } : {}), ...(crid ? { clientRequestId: crid } : {}),
+      const crid = clean(clientRequestId), gleicherGeste = crid ? alle.find((x) => x && x.projektId === projektId && x.clientRequestId === crid) : null; if (gleicherGeste) { schon = gleicherGeste; return; }
+      // G 16 (K11, 23.12) : une Schicht tenue par un Nachtrag de groupe ne se réclame pas une seconde fois, ni seule ni dans un autre groupe.
+      const meine = [ref, ...(Array.isArray(refs) ? refs : [])].filter(Boolean), gehalten = new Set(alle.filter((x) => x && x.projektId === projektId && x.status !== "abgelehnt" && x.status !== "storniert" && (Array.isArray(refs) || Array.isArray(x.refs))).flatMap(refsVon));
+      const doppelt = meine.filter((r) => gehalten.has(r)).length; if (doppelt) throw new Error(doppelt === 1 ? "Eine dieser Schichten steht schon in einem Nachtrag. Es wurde nichts gespeichert." : `${doppelt} dieser Schichten stehen schon in einem Nachtrag. Es wurde nichts gespeichert.`);
+      neu = { id: uid(), projektId, nr: await nachtragNrVergeben(alle, projektId, nrAnfrage),
+        ref, ...(Array.isArray(refs) && refs.length ? { refs: refs.map(String) } : {}), typ, typLabel: NACHTRAG_TYP[typ] || typ, betreff: clean(betreff), ...(clean(nrKunde) ? { nrKunde: clean(nrKunde) } : {}), ...(crid ? { clientRequestId: crid } : {}),
         menge: +menge || 0, einheit, betrag: Math.round((+betrag || 0) * 100) / 100,
         begruendung: clean(begruendung), dateien: dateien || [],
         // Audit 10.11.2026 (baustelle-ln M1/M2) : un Nachtrag LV porte ses positions (Nr., Menge-NT, Preis) —
@@ -727,12 +731,12 @@ const _projekteRepositoryRoh = {
       for (const drole of NACHTRAG_EINGEREICHT_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_eingereicht", prioritaet: "wichtig",
           id: "nt-ein:" + drole + ":" + id, titel: "Nachtrag eingereicht: " + n.nr,
-          text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } });
+          text: `${betreffAnzeige(n.betreff)} · ${euro(n.betrag)}`, ziel: { view: "projekte" } });
     if (status === "genehmigt" || status === "abgelehnt")
       melde({ an: "dispo:projektmanager", typ: "nachtrag_entschieden",
         prioritaet: status === "genehmigt" ? "wichtig" : "info",
         id: "nt-ent:" + id, titel: `Nachtrag ${n.nr} ${status}`,
-        text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" } }); { const ag = nachtragAutorGlocke(n, status); if (ag) melde(ag); }   // L3 (C18) : AN → aussi au compte qui a soumis
+        text: `${betreffAnzeige(n.betreff)} · ${euro(n.betrag)}`, ziel: { view: "projekte" } }); { const ag = nachtragAutorGlocke(n, status); if (ag) melde(ag); }   // L3 (C18) : AN → aussi au compte qui a soumis
     // Test final 10.08 · S-099 — ET LE CÔTÉ FACTURATION DOIT L'APPRENDRE.
     // Le `genehmigt` ne prévenait que le Projektmanager, celui qui l'a demandé.
     // Or c'est le LN-Management qui rapproche les Rechnungen des Baustellen :
@@ -742,7 +746,7 @@ const _projekteRepositoryRoh = {
       for (const drole of NACHTRAG_ABRECHENBAR_EMPFAENGER)
         melde({ an: "dispo:" + drole, typ: "nachtrag_abrechenbar", prioritaet: "wichtig",
           id: "nt-abr:" + drole + ":" + id, titel: `Nachtrag ${n.nr} genehmigt — abrechenbar`,
-          text: `${n.betreff} · ${euro(n.betrag)} · vom Kunden angenommen`,
+          text: `${betreffAnzeige(n.betreff)} · ${euro(n.betrag)} · vom Kunden angenommen`,
           ziel: { view: drole === "projektmanager" ? "projekte" : "ln" } });
     if (!schalterAn("projekte:nachtrag_glocken_1121")) { if (glocken.length) notificationsRepository.sendeAlle(glocken).catch(() => {}); } else { const vorher = ((n.verlauf || []).slice(-1)[0] || {}).von, erledigt = [...(vorher === "eingereicht" ? NACHTRAG_EINGEREICHT_EMPFAENGER.map((d) => "nt-ein:" + d + ":" + id) : []), ...(status === "abgerechnet" || status === "storniert" ? NACHTRAG_ABRECHENBAR_EMPFAENGER.map((d) => "nt-abr:" + d + ":" + id) : []), ...(status === "storniert" ? ["nt-ent:" + id, "nt-ent-autor:" + id] : [])]; if (glocken.length) { const senden = () => notificationsRepository.sendeAlle(glocken).catch(() => {}); if (nachtragRetrait) nachtragRetrait.then(senden); else senden(); } if (erledigt.length) { const lauf = Promise.all([nachtragRetrait, mitFrist(notificationsRepository.zurueckziehenAlle(erledigt)).catch(() => {})]).then(() => { if (nachtragRetrait === lauf) nachtragRetrait = null; }); nachtragRetrait = lauf; } }   // NUIT-1121 (§11.1), derrière `projekte:nachtrag_glocken_1121` — AUS : la pose d'avant le lot, mot pour mot, aucun retrait, `nachtragRetrait` jamais lu ; AN : la cloche meurt avec son fait — tranché ou repris : plus de « eingereicht » ; facturé ou storniert : plus de « abrechenbar » ; storniert : plus de « genehmigt ». Le retrait part SANS ATTENDRE (hors ligne, le pas rend la main) ; la pose part aussitôt comme avant, sauf si un retrait est encore en vol : elle passe alors après lui (un « eingereicht » rejoué n'est pas emporté) ; un retrait qui ne répond pas se libère après 15 s
     await invalidiere();
@@ -886,7 +890,7 @@ _projekteRepositoryRoh.nachtragZahlung = async function nachtragZahlung({ id, be
   if (!schalterAn(NACHTRAG_ZAHLUNG_SCHALTER)) throw new Error("Zahlungseingang ist noch nicht freigeschaltet");
   const fehler = nachtragZahlungFehler({ betrag, datum });
   if (fehler) throw new Error(fehler);
-  const wert = Math.round(Number(String(betrag).replace(",", ".")) * 100) / 100;
+  const wert = Math.round((zahlAusDe(betrag) ?? NaN) * 100) / 100;
   let n = null;
   await sSeriell(NACHTRAG_KEY, async () => {
     const alle = await sGet(NACHTRAG_KEY, []);

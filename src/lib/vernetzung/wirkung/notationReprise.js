@@ -7,10 +7,10 @@
 //  Chargé seulement par notation.js (clé vernetzung:wirkung_notation_1217) : clé AUS → rien de neuf.
 // ============================================================
 import { notationRepository } from "../../../modules/notation/repository.js";
+import { wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
-const WER = "Zwilling";
 const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
@@ -32,12 +32,12 @@ export const NOTATION_REPRISE = Object.freeze({
   "nt.notation.schuldfrage.antwortErfassenFuerMa": nur(G.WORTE),
   "nt.notation.schuldfrage.schuldEntscheiden": nur(G.ART22),
   "nt.notation.schuldfrage.stellungnahmeErledigen": paar((c) => ({ id: txt(c.id) }),
-    async (e) => { if (!e.id) throw new Error("Stellungnahme fehlt"); await notationRepository.stellungnahmeStatus({ id: e.id, status: "erledigt", wer: WER }); return { id: e.id }; },
-    async (e) => { await notationRepository.stellungnahmeStatus({ id: e.id, status: "offen", wer: WER }); }),
+    async (e, ctx) => { if (!e.id) throw new Error("Stellungnahme fehlt"); await notationRepository.stellungnahmeStatus({ id: e.id, status: "erledigt", wer: wer(ctx) }); return { id: e.id }; },
+    async (e, ctx) => { await notationRepository.stellungnahmeStatus({ id: e.id, status: "offen", wer: wer(ctx) }); }),
   "nt.notation.stellungnahmeAnfordern.stellungnahmeErfassen": paar(
     (c) => ({ baustelle: txt(c.baustelle), betreff: txt(c.betreff), text: txt(c.text), verursacher: txt(c.verursacher), schichtRef: txt(c.schichtRef) }),
-    async (e) => {
-      const s = await notationRepository.stellungnahmeSpeichern({ baustelle: e.baustelle, betreff: e.betreff, text: e.text, verursacher: liste(e.verursacher), schichtRef: e.schichtRef || null, erstelltVon: WER });
+    async (e, ctx) => {
+      const s = await notationRepository.stellungnahmeSpeichern({ baustelle: e.baustelle, betreff: e.betreff, text: e.text, verursacher: liste(e.verursacher), schichtRef: e.schichtRef || null, erstelltVon: wer(ctx) });
       return { id: txt(s && s.id) };
     },
     async (e, ctx, erg) => { if (erg && erg.id) await notationRepository.stellungnahmeLoeschen(erg.id, RUECK); }),

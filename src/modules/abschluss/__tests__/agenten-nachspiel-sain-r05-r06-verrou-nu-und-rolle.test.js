@@ -130,13 +130,13 @@ describe("R06 ⑥ · SAIN — nul ne fige ni ne leve un mois de paie sans se nom
 
   it("un profil qui EXISTE mais n'a pas le droit est refuse en le nommant", async () => {
     await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Fahrer", rolle: "fahrer" }))
-      .rejects.toThrow(/schliessen einen Monat/);
+      .rejects.toThrow(/schließen einen Monat/);
   });
 
   it("la surcharge de la matrice est LUE : retirer la Lohnbuchhaltung ferme la porte", async () => {
     const ohneLohn = { abschluss: ["master", "chefin"] };
     await expect(abschlussRepository.schliessen({ monat: MONAT, akteur: "Lohn",
-      rolle: "lohn", schreibRechte: ohneLohn })).rejects.toThrow(/schliessen einen Monat/);
+      rolle: "lohn", schreibRechte: ohneLohn })).rejects.toThrow(/schließen einen Monat/);
     // et la meme surcharge qui AJOUTE la Verwaltung ouvre la porte
     const mitVw = { abschluss: ["master", "chefin", "lohn", "verwaltung"] };
     const a = await abschlussRepository.schliessen({ monat: MONAT, akteur: "Verwaltung",

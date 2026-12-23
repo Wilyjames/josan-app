@@ -6,27 +6,27 @@
 //  Aucune file, aucune cloche, aucun lien avec la paie : ces composants ne parlent qu'à leur écran.
 // ============================================================
 import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { useVerbrauchsWochen, VERBRAUCH_REGELN_QK } from "../../kraftstoff/hooks.js";
-import { kraftstoffRepository } from "../../kraftstoff/repository.js";
+import { kraftstoffRepository, FUELREQ_KEY } from "../../kraftstoff/repository.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js";
 import { useMeineWoche } from "../../kraftstoff/components/VerbrauchMeineWoche.jsx";
 import { modulVerhaltenAn } from "./schalter.js";
-import { echterVerbrauch } from "../../kraftstoff/logic.js";
+import { echterVerbrauch } from "../../kraftstoff/logic.js"; import { fehlendeBelege } from "../../kraftstoff/fehlendeBelege1223.js"; import { infoAn } from "./ressourcenInfo1223.js"; import { heuteIso } from "../../../lib/dates.js";
 import { kraftstoffBefund, eigeneAnfrageHinweis, planFahrtVon } from "./kraftstoffZwilling.js";
 import ZwillingBefund from "./ZwillingBefund.jsx"; import { libellDazu } from "../../v2/ansicht/libellen/LibellZeile.jsx"; import { kraftstoffAusAnfragen } from "../../v2/ansicht/libellen/modell.js";
 
 export const KRAFTSTOFF_PROFIL = "kraftstoff";
 
 function LeitstandInnen({ anfragen, transaktionen, fahrzeuge, weeks, mitarbeiter, preisEurL, zuLexoffice, lexofficeZahl = null }) {
-  const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true });
+  const vw = useVerbrauchsWochen({ weeks: weeks || [], mitarbeiter: mitarbeiter || [], preisEurL, anfragen: anfragen || [], enabled: true }); const stand = useQueryClient().getQueryState(["kraftstoff", "leitstand"]), gelesen = !(stand && stand.data === undefined) && !(leseFehlerFuer(FUELREQ_KEY) && !(anfragen || []).length);   // A4 (23.12) : l'écran ouvre avec un repli vide — pas encore lu, ou lecture tombée : le panneau ne conclut rien
   const daten = useMemo(() => {
     if (!vw.wochen) return null;
     let fahrzeugVerbrauch;
     try { fahrzeugVerbrauch = echterVerbrauch({ anfragen: anfragen || [], transaktionen: transaktionen || [] }, { preisEurL, fahrzeuge: fahrzeuge || [] }); } catch { fahrzeugVerbrauch = []; }
-    return { anfragen: anfragen || [], wochen: vw.wochen, schwelleProzent: vw.regeln && vw.regeln.schwelleProzent, zuLexoffice, fahrzeugVerbrauch, lexofficeZahl };   // hotfix:chiffres_ressourcen_1215 R3 : le chiffre du Reiter Lexoffice (lu seulement sous la clé)
+    return { anfragen: anfragen || [], wochen: vw.wochen, schwelleProzent: vw.regeln && vw.regeln.schwelleProzent, zuLexoffice, fahrzeugVerbrauch, lexofficeZahl, ...(infoAn() ? { heute: heuteIso(), belegeFehlen: fehlendeBelege(anfragen) } : {}) };   // hotfix:chiffres_ressourcen_1215 R3 : le chiffre du Reiter Lexoffice (lu seulement sous la clé)
   }, [vw.wochen, vw.regeln, anfragen, transaktionen, fahrzeuge, preisEurL, zuLexoffice, lexofficeZahl]);
-  return <ZwillingBefund an bereit={!!daten && !vw.fehler} rechne={kraftstoffBefund} daten={daten} ueber="Zwilling · Kraftstoff" anker="zwilling.kraftstoff" />;
+  return <ZwillingBefund an bereit={!!daten && !vw.fehler && gelesen} rechne={kraftstoffBefund} daten={daten} ueber="Zwilling · Kraftstoff" anker="zwilling.kraftstoff" />;
 }
 
 /** La porte : clé allumée ET profil principal « kraftstoff ». Aucun autre profil, jamais. */

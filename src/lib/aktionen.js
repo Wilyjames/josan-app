@@ -213,8 +213,8 @@ export function meldungPrioritaet(meldung = {}, { heute = new Date() } = {}, reg
   //  se conteste pas.
   // ------------------------------------------------------------
   const dekl = prioKlasse(m.prioritaet);
-  if (dekl === "kritisch") { punkte += R.deklariertKritischPunkte; gruende.push("kritisch deklariert"); }
-  else if (dekl === "wichtig") { punkte += R.deklariertWichtigPunkte; gruende.push("wichtig deklariert"); }
+  if (dekl === "kritisch") { punkte += R.deklariertKritischPunkte; gruende.push("als kritisch gemeldet"); }
+  else if (dekl === "wichtig") { punkte += R.deklariertWichtigPunkte; gruende.push("als wichtig gemeldet"); }
 
   punkte = R2(punkte);
   const stufe = punkte >= R.kritischAb ? "kritisch" : punkte >= R.hochAb ? "hoch"

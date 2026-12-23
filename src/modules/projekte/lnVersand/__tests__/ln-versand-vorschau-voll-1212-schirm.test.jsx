@@ -16,6 +16,8 @@ vi.mock("react", async (orig) => {
   const R = await orig();
   return { ...R, useState: (init) => { Z.n += 1; const v = Z.plan[Z.n]; return R.useState(v !== undefined ? v : init); } };
 });
+// P5 23.12 : la carte « Stand des Versands » (sans clé) est mise à part ; TOUT LE RESTE de l'écran garde l'empreinte d'origine, non réécrite. Son banc : p5-lage-1223.
+vi.mock("../LnVersandLage.jsx", () => ({ default: () => null }));
 import LnVersandSchirm from "../LnVersandSchirm.jsx";
 
 const FIX = "src/modules/projekte/lnVersand/__tests__/fixtures/ln-versand-vorschau-voll-1212-aus.json";
@@ -102,7 +104,7 @@ describe("ln:versand_vorschau_voll_1212 — AN : l'e-mail entier", () => {
     expect(zahl(h, 'data-anker="ln-versand.vorschau-anhang"')).toBe(2);
     expect(h).toContain(">F-2026-0001.pdf</span>"); expect(h).toContain(">F-2026-0002.pdf</span>");
     expect(zahl(h, 'lnvv-oeffnen" disabled=""')).toBe(2);
-    expect(h).toContain("nach dem Update der Funktion ln-mail");
+    expect(h).toContain("Der Mailversand muss dafür erst aktualisiert werden");
     expect(zahl(h, 'data-anker="ln-versand.vorschau-nicht-ln"')).toBe(3);
   });
   it("refus : la phrase de l'edge, « Nichts würde gesendet », les LN freigegeben listés comme bloqués avec la cause", () => {

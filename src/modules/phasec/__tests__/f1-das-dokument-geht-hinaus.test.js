@@ -135,6 +135,7 @@ function welt() {
 /** Une Checkliste rangée par la vraie porte : `akte` absente = une case
  *  obligatoire ouverte, donc un document qui ne peut pas partir. */
 async function checklisteRangen({ akte = "AKTE-2099-0001" } = {}) {
+  (await import("../../../data/backendFlag.js"))._readFromFuerBank({});   // 23.12 : app_config est lue (sinon la cloche attend sur l'appareil, bancs a5-notify et glocke-*-ohne-karte)
   const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
   const { gruppeAusBaustelleKey } = await import("../gruppe.js");
   const C = await import("../../../lib/checkliste.js");
@@ -451,6 +452,7 @@ describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il d
 
   it("⑥ « In der App senden » : la pièce est rangée, chaque cloche la porte, l'état dit les noms", async () => {
     const U = welt();
+    (await import("../../../data/backendFlag.js"))._readFromFuerBank({});   // 23.12 : la carte est lue ; sans elle, une cloche attend dans la file de l'appareil
     const dok = await checklisteRangen();
     lesen([dok]);
     const { props } = await ansichtRendern(dok.id);
@@ -496,6 +498,7 @@ describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il d
   // ------------------------------------------------------------
   it("⑨ un profil sans « dateien » ENVOIE dans l'app — la porte ne juge que « dokument-senden »", async () => {
     const U = welt();
+    (await import("../../../data/backendFlag.js"))._readFromFuerBank({});   // 23.12 : la carte est lue ; sans elle, une cloche attend dans la file de l'appareil
     const dok = await checklisteRangen();
     lesen([dok]);
     const { setVerlaufAkteur } = await import("../../../lib/verlauf.js");

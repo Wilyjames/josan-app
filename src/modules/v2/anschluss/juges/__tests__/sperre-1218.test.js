@@ -127,6 +127,18 @@ describe("② Abdeckung « offen » n'exclut jamais", () => {
   });
 });
 
+describe("②b « kein Nachweis erfasst » ou « noch nicht geprüft » (S2, 23.12, josan:zwilling_eins_1223)", () => {
+  const typen = [{ id: "t1", name: "BÜP", voraussetzungFuerFunktionen: ["325 BÜP"] }];
+  const lage = (docs, an) => { schalterLeserSetzen(() => ({ "hotfix:abdeckung_1214": "an", ...(an ? { "josan:zwilling_eins_1223": "an" } : {}) }));
+    return personenLesen({ mitarbeiter: [{ id: "e01", name: "Person MA-01" }], sd: null, qualis: [{ maId: "e99", name: "BÜP" }], antraege: [], schulungen: [], maDokumente: docs, dokumentTypen: typen, verf: {}, tage: ["2026-12-23"], funktionen: ["325"],
+      richter: RICHTER_OHNE_LOHN, nurAppSperre: true, abdeckungAn: true }).ressourcen[0].eigenschaften.funktionen["325"]; };
+  it("rien au dossier : proposable, avec « fehlt » ; une pièce pas contrôlée : « offen » seul ; clé éteinte : hier", () => {
+    const leer = lage([], true); expect([leer.offen.length, leer.fehlt.length, leer.gesperrt.length]).toEqual([1, 1, 0]);
+    const da = lage([{ id: "d", mitarbeiterId: "e01", typId: "t1", ablaufAm: "2030-01-01" }], true); expect(da.fehlt).toEqual([]);
+    const aus = lage([], false); expect([aus.offen.length, aus.fehlt.length]).toEqual([1, 0]);
+  });
+});
+
 describe("③ contre-épreuve D01–D31 (D32 sans fonction) : gesperrt dans la lecture V2 ⇔ planbar = false dans l'app", () => {
   // D32 (« aucune fonction demandée ») ne se pose pas à la lecture V2, qui juge toujours UNE fonction d'un poste
   for (const f of DOKUMENT_FAELLE.filter((x) => x.fn != null)) it(`${f.id} · ${f.warum}`, () => {

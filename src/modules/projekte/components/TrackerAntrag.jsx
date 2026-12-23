@@ -17,7 +17,7 @@ import { projekteRepository } from "../repository.js";
 import { ntAntrag, ntAntragEingang, ntAntragPositionen } from "../ntAntrag.js";
 
 const pct = (x) => (x == null || !Number.isFinite(+x) ? "–" : `${(Math.round(+x * 1000) / 10).toFixed(1).replace(".", ",")} %`);
-const menge = (x) => (x == null || !Number.isFinite(+x) ? "–" : String(Math.round(+x * 1000) / 1000).replace(".", ","));
+const menge = (x) => (x == null || !Number.isFinite(+x) ? "–" : (Math.round(+x * 1000) / 1000).toLocaleString("de-DE", { maximumFractionDigits: 3 }));   // P1 23.12 : « 1.260 », comme le PDF
 
 /**
  * @param projekt   le projet (vertrag, id)

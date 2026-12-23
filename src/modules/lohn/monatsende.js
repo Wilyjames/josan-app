@@ -57,15 +57,19 @@ export function nachweisBaustelleFuer({ ma, monat, sd, einsaetze = [], ist = {},
   return nachweisMonat({ monat, name: ma.name, sd: v.sd, einsaetze: v.einsaetze, ist, befund, kategorien: aufteilung.baustelleKategorien, azkVormonat, azkKorrekturen, azkEinstellungen, azkVormonatAufbau: kette.vormonatAufbau, azkBezahlbar: kette.bezahlbar, azkGuthabenBezahlbar: azkGuthabenBezahlbarSchirm({ ...schirm, bereich: "baustelle", nurBuero: false, sollStunden: null }) });
 }
 
+/** P7-LOHN (23.12.2026) : wer im Monat freigegeben ist — auch wer ausgetreten ist und keine Fiche mehr hat. Der Knopf zählt
+ *  und das Sammel-PDF druckt dieselbe Liste (vorher zählte der Knopf die Ausgetretenen nicht : nur sie frei → Knopf tot). */
+export function sammelFreigegebene({ sd, monat, freigaben = {} }) {
+  const lebend = (sd && sd.mitarbeiter) || [];   // 06.11.2026 · AUDIT L-M11 (même racine que L-B5) : le MA SORTI dans le mois (fiche retirée, registre sd.austritte) dont la paie est libérée sous son id a son Stundenzettel au Sammel-PDF
+  const alle = [...lebend, ...Object.entries((sd && sd.austritte) || {}).filter(([id, e]) => e && e.name && !lebend.some((m) => m && m.id === id) && ausgeschiedenerStamm(sd, id)).map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", ausgeschieden: true }))];
+  return alle.filter((ma) => ma && ma.id && istFreigegeben(freigaben, monat, ma.id));
+}
 /** Die Nachweise für das Sammel-PDF : je Mitarbeiter, dessen Lohn für `monat` FREIGEGEBEN ist, sein
  *  Baustellen-Nachweis (Seite mit Marke « Baustelle »). Ohne Freigabe kein Blatt (Audit 15-M4 : « nur für
  *  bestätigte und freigegebene Zeilen » — bestätigt ist der Nachweis von sich aus). Rend `[{ ma, n }]`,
  *  nach Name sortiert. */
 export function sammelNachweise({ sd, monat, einsaetze = [], ist = {}, befund = null, quellen = {}, freigaben = {} }) {
-  const lebend = (sd && sd.mitarbeiter) || [];   // 06.11.2026 · AUDIT L-M11 (même racine que L-B5) : le MA SORTI dans le mois (fiche retirée, registre sd.austritte) dont la paie est libérée sous son id a son Stundenzettel au Sammel-PDF
-  const alle = [...lebend, ...Object.entries((sd && sd.austritte) || {}).filter(([id, e]) => e && e.name && !lebend.some((m) => m && m.id === id) && ausgeschiedenerStamm(sd, id)).map(([id, e]) => ({ id, name: e.name, vertrag: e.vertrag || "", ausgeschieden: true }))];
-  return alle
-    .filter((ma) => ma && ma.id && istFreigegeben(freigaben, monat, ma.id))
+  return sammelFreigegebene({ sd, monat, freigaben })
     .map((ma) => ({ ma, n: nachweisBaustelleFuer({ ma, monat, sd, einsaetze, ist, befund, quellen }) }))
     .filter((x) => x.n && Array.isArray(x.n.zeilen) && x.n.zeilen.length)
     .map((x) => ({ ...x, n: { ...x.n, bereich: "baustelle" } }))

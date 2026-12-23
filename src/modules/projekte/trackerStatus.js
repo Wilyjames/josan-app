@@ -14,7 +14,7 @@
 //  hors des totaux des Lose.
 //  Interrupteur : read_from["projekte:nachtrag_tracker"] (celui de W1) ; AUS = l'écran d'aujourd'hui.
 // ============================================================
-import { NACHTRAG_STATUS_WORT } from "./nachtrag.js";
+import { zahlAusDe } from "../../lib/format.js"; import { NACHTRAG_STATUS_WORT } from "./nachtrag.js";
 
 export const NACHTRAG_TRACKER_SCHALTER = "projekte:nachtrag_tracker";
 // La lecture (`schalterAn`) vit au montage, dans components/ProjekteBereich.jsx : ce fichier reste pur (lvLose.js l'importe).
@@ -152,7 +152,7 @@ export function mengenGenehmigtAnwenden(nachtrag, mengen) {
     const nr = clean(p && p.nr);
     const v = Object.prototype.hasOwnProperty.call(mengen, nr) ? mengen[nr] : undefined;
     if (v === undefined || v === null || v === "") throw new Error(`Menge genehmigt fehlt für Position ${nr}`);
-    const m = Number(String(v).replace(",", "."));
+    const m = zahlAusDe(v) ?? NaN;   // P1 23.12 : « 1.000 » accordait 1
     if (!Number.isFinite(m) || m < 0) throw new Error("Menge genehmigt: eine Zahl ≥ 0");
     return { ...p, mengeGenehmigt: R3(m) };
   });
@@ -166,7 +166,7 @@ export function mengenFuerEntscheid(nachtrag, entwurf = {}) {
   if (!pos.length) return null;
   const e = entwurf && typeof entwurf === "object" ? entwurf : {};
   return Object.fromEntries(pos.map((p) => { const nr = clean(p && p.nr);
-    return [nr, Object.prototype.hasOwnProperty.call(e, nr) ? e[nr] : (p && p.menge != null ? String(p.menge) : "")]; }));
+    return [nr, Object.prototype.hasOwnProperty.call(e, nr) ? e[nr] : (p && p.menge != null ? String(p.menge).replace(".", ",") : "")]; }));
 }
 /** Le montant accordé, Σ preis × Menge genehmigt, pour l'aperçu. null si une Menge est invalide. */
 export function betragGenehmigtVorschau(nachtrag, mengen) {

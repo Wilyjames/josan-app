@@ -109,7 +109,7 @@ export function PjpKacheln({ projekt, stand, lv, abgerufen, nt, h, verbraucht, o
         </PjpZahl>
       </div>
       <div className="pjp-unter">
-        {abgerufen.lv && <span>{tt("Verbraucht laut Plan")}: <b>{euro(verbraucht)}</b></span>}
+        {abgerufen.lv && <span>{tt("Verbraucht laut Plan")}: <b>{ohnePreis ? "—" : euro(verbraucht)}</b></span>}
         {lvAbweichend && <span data-testid="pjp-budgetfeld">{tt("Budget-Feld")}: <b>{euro(budgetFeld)}</b> — {tt("ersetzt durch den LV-Wert")}</span>}
         {ohnePreis && <span data-anker="projekte.budget.ohne-preis">{tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar")}</span>}
       </div>

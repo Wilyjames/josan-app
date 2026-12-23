@@ -20,7 +20,7 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { pdfZeigen } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
-import { TEIL, dossierPdfBericht, teileVon } from "../dossierPdf.js";
+import { TEIL, TEIL_GRUND, dossierPdfBericht, teileVon } from "../dossierPdf.js";
 
 export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, haus, toast, onPdf, lf, zusatzTeile, bedarf }) {
   const [abgewaehlt, setAbgewaehlt] = useState({});
@@ -38,7 +38,10 @@ export default function DossierPdfKnopf({ dossier, plan, modell, datei, firma, h
         { teile: Object.fromEntries(teile.map((t) => [t.teil, !abgewaehlt[t.teil]])), haus });
       pdfZeigen(r.bytes, r.dateiname || "Dossier.pdf");   // MOBIL-B : la porte de sortie commune (lib/dateiAusgabe.js) — plus de window.open après un await
       if (onPdf) onPdf(r.bytes, r.dateiname);
-      if (r.ueberlaeufe.length && toast) toast(tt("Ein Text passt nicht in sein Feld und wurde im Dossier gekürzt, bitte prüfen."));
+      // Une partie voulue qui n'a pas pu être fabriquée ne manque jamais en silence.
+      const kaputt = r.fehlend.filter((f) => f.grund === TEIL_GRUND.FEHLER).map((f) => tt(f.titel));
+      if (kaputt.length && toast) toast(`${tt("Im Dossier fehlen Teile, die nicht erzeugt werden konnten:")} ${kaputt.join(", ")}`);
+      else if (r.ueberlaeufe.length && toast) toast(tt("Ein Text passt nicht in sein Feld und wurde im Dossier gekürzt, bitte prüfen."));
     } catch {
       if (toast) toast(tt("Das Dossier konnte nicht erzeugt werden."));
     } finally { setLaeuft(false); }

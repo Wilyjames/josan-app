@@ -17,7 +17,7 @@ import { istSakra } from "../ln/logic.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
 import { alleProfilRepository } from "../chat/alleProfil.js";   // 09.11 KOMM-12 : le nom et la photo de « Alle Mitarbeiter » (20261109110700)
-import { teamLeser } from "./teamLeser.js";
+import { teamLeser } from "./teamLeser.js"; import { usePrivatFaeden } from "../chat/privatFaeden.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 
 const letzteVon = (list) => {
@@ -34,6 +34,7 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
   const unread = useSchichtUnread(konvIds, michId);
   const faeden = useQueries({ queries: konvIds.map((id) => ({ queryKey: chatQK(id), queryFn: () => chatRepository.nachrichten(id) })) });
   const abtFaeden = useMeineAbteilungsFaeden(name, michId, marke);
+  const privat = usePrivatFaeden(baustellen, name, michId, { aus: !!nurLesen });   // A5 : les messages privés entre collègues, jamais en vue empruntée
   const alle = useQuery({ queryKey: ["team-alle", "b1", marke, !!nurLesen], queryFn: les.alleLesen });
   const gruppen = useQuery({ queryKey: ["team-gruppen-meine", "b1", marke, !!nurLesen], queryFn: les.gruppenMeine });
   const alleP = useQuery({ queryKey: ["alle-profil", marke], queryFn: () => alleProfilRepository.lesen(), staleTime: 60_000 });
@@ -46,25 +47,25 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
   const stand = faeden.map((q) => q.dataUpdatedAt).join(",");
   return useMemo(() => {
     // B1-r5 : monde palette seulement → les lignes de team.png (SEED_MA_TEAM_B1), jamais les hooks ; ailleurs null
-    if (pal) { const z = chatsZeilen({ ...pal, jetzt: new Date(pal.jetzt) }); return { zeilen: z, zahlen: { ...chatsZahlen(z), ...pal.zahlen } }; }
+    if (pal) { const z = chatsZeilen({ ...pal, jetzt: new Date(pal.jetzt) }); return { zeilen: z, zahlen: { ...chatsZahlen(z), ...pal.zahlen }, privatFertig: true }; }
     const letzte = Object.fromEntries(konvIds.map((id, i) => [id, letzteVon(faeden[i] && faeden[i].data)]));
     const zeilen = chatsZeilen({ baustellen, unread, letzte, alle: alle.data ? { ...alle.data, profil: alleP.data || null } : null, gruppen: (gruppen.data && gruppen.data.gruppen) || [],
-      abtFaeden, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date(),
+      abtFaeden, privat: privat.liste, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date(),
       sakra: sakraJa ? { nachrichten: kanal.nachrichten, bilanz: kanal.bilanz } : null, brett: { liste: brett.liste, ungelesen: brett.ungelesen }, glocke });
-    return { zeilen, zahlen: chatsZahlen(zeilen) };
+    return { zeilen, zahlen: chatsZahlen(zeilen), privatFertig: privat.fertig };
     // faeden : relu par `stand` (le tableau de useQueries change à chaque rendu)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [baustellen, unread, stand, alle.data, alleP.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen, glocke, pal]);
+  }, [baustellen, unread, stand, alle.data, alleP.data, gruppen.data, abtFaeden, privat, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen, glocke, pal]);
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */
-import { tagesStand, anwesenDerSchicht, anwesenGemerkt } from "../maHeute/tagesStand.js";
+import { tagesStand, anwesenDerSchicht } from "../maHeute/tagesStand.js"; import { useAnwesen } from "../maHeute/useAnwesen.js"; import { vorOrtZuFrueh } from "../maHeute/vorOrtAb.js";
 import { heldOhneEinsatz, naechsteSchicht, laufendeSchicht, schichtZeit } from "./heldImmer.js";
 
 export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, eigeneLesung = true }) {
   const alleSchichten = useMaSchichten(data, name);
   const baustellen = useMaBaustellen(data, name);
-  const sa = useSonstigeAntraege();
+  const sa = useSonstigeAntraege(); const anwesen = useAnwesen((me && me.id) || "");
   const [offen, setOffen] = useState({ n: 0, ue: 0 });
   const [busy, setBusy] = useState(false);
   const s = useMemo(() => laufendeSchicht(alleSchichten, new Date(), { tagFehler: checkinTagFehler, findetStatt: schichtFindetStatt, heutige: heutigeSchicht }), [alleSchichten]);   // rev-mateam X3
@@ -78,7 +79,7 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
   // le fil Bau du jour : celui qui réunit ce Kasten (maBaustellen groupe par Baustelle, n°485)
   const bau = s ? baustellen.find((b) => b.weekTag === s.weekTag && Array.isArray(b.blocks) && b.blocks.includes(s.block)) : null;
   const ref = s && me ? checkinRef({ tag: s.weekTag }, { block: s.block, tag: s.tag }, me.id) : null;
-  const stPlan = s && me ? tagesStand({ anw: anwesenDerSchicht(anwesenGemerkt(me.id), { weekTag: s.weekTag, block: s.block, tag: s.tag, name }) }) : null;   // MA-1 (23.12) : « Vor Ort » dit au Plan
+  const stPlan = s && me ? tagesStand({ anw: anwesenDerSchicht(anwesen, { weekTag: s.weekTag, block: s.block, tag: s.tag, name }) }) : null;   // MA-1 (23.12) : « Vor Ort » dit au Plan
   const da = ref ? schonEingecheckt(sa.checkins, ref) || !!(stPlan && stPlan.st !== "unterwegs") : false;
   const checkin = useCallback(async () => {
     if (nurLesen || !ref || busy || !s) return;
@@ -89,10 +90,10 @@ export function useTeamMaHeld({ data, name, me, nurLesen = false, toast = null, 
     } finally { setBusy(false); }
   }, [nurLesen, ref, busy, s, sa, me, toast]);
   // FIX-TEAM 09.11 (ordre de Proprietaire) : la carte verte TOUJOURS — sans Einsatz aujourd'hui, la variante « Heute kein Einsatz »
-  const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy }
+  const held = s ? { konvId: bau ? bau.id : null, zeit: s.uhrzeit || "", titel: String(s.baustelle || ""), ort: String(s.funktion || ""), offen: offen.n, ueberfaellig: offen.ue, da, busy, frueh: da ? null : vorOrtZuFrueh(schichtStartIso(s.datum, s.uhrzeit)) }
     : { ...heldOhneEinsatz(naechsteSchicht(alleSchichten)), offen: offen.n, ueberfaellig: offen.ue, da: false, busy: false };
   // B1-r5 : monde palette → le héros de team.png (texte et compte de l'image) ; le geste « Ich bin da » reste le vrai (da, busy)
   const pal = usePaletteTeam();
-  const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy } : held;
+  const heldOut = pal ? { ...pal.held, konvId: held ? held.konvId : pal.held.konvId, da, busy, frueh: held.frueh || null } : held;
   return { held: heldOut, checkin, offen: pal ? { n: pal.held.offen, ue: pal.held.ueberfaellig } : offen };
 }

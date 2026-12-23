@@ -11,7 +11,7 @@
 // ============================================================
 export const WS_KEY = "josan.glocke.warteschlange";
 export const WS_MAX = 200;
-export const WS_LOT = 100;
+export const WS_LOT = 100; export const WS_TEILEN = 8;
 export const WS_FRIST_MS = 24 * 3600 * 1000;
 
 const lesen = () => {
@@ -64,9 +64,10 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
     dran.push(e);
   }
-  // 23.12.2026 (A5) : ce qui attend part en lots (au plus WS_LOT cloches), plus un appel par geste. Un lot refusé (ou un 500, une seule
-  // cloche peut en être la cause) se rejoue geste par geste ; une panne du réseau ou du serveur arrête le passage : le reste attend.
-  let panne = false;
+  // 23.12.2026 (A5) : ce qui attend part en lots (au plus WS_LOT cloches), plus un appel par geste. Un lot refusé, ou un 500 (une seule cloche
+  // peut en être la cause), est coupé en deux jusqu'à elle, WS_TEILEN fois au plus ; ensuite un refus se cherche geste par geste, un 500 vaut
+  // une panne. Une panne arrête le passage : le reste attend le suivant (repository.js, `nachholTakt` : 2, 6, 18, 54, 120 s).
+  let panne = false, teilen = WS_TEILEN;
   const spielen = async (lot) => {
     if (panne) { aus.offen += lot.length; bleibt.push(...lot); return; }
     let r;
@@ -78,9 +79,10 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
       return;
     }
     const fehler = mitStatus(r.error, r.status), spaeter = istVorlaeufig(fehler);
-    if (spaeter && Number(fehler.status) !== 500) { panne = true; aus.offen += lot.length; bleibt.push(...lot); return; }
+    if (spaeter && (Number(fehler.status) !== 500 || (lot.length > 1 && teilen <= 0))) { panne = true; aus.offen += lot.length; bleibt.push(...lot); return; }
+    if (lot.length > 1 && teilen > 0) { teilen--; const m = Math.ceil(lot.length / 2); await spielen(lot.slice(0, m)); await spielen(lot.slice(m)); return; }
     if (lot.length > 1) { for (const e of lot) await spielen([e]); return; }
-    if (spaeter) { aus.offen++; bleibt.push(...lot); return; }
+    if (spaeter) { aus.offen++; bleibt.push(...lot); if (teilen <= 0) panne = true; return; }
     aus.verworfen++;
     console.warn("[notifications] nachgeholte Glocke abgewiesen", fehler.message || fehler);
   };
@@ -210,14 +212,15 @@ export async function rueckzugAbspielen({ uid, ruecknehmen, jetzt = Date.now() }
   if (!rueckzugAn()) return aus;
   const alle = rzLesen();
   if (!uid || !alle.length) return aus;
-  const bleibt = [];
+  const bleibt = []; let probe = WS_TEILEN;   // 23.12.2026 (A5) : une panne arrête le passage ; un 500, après huit
   for (const e of alle) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
+    if (probe <= 0) { aus.offen++; bleibt.push(e); continue; }
     let r;
     try { r = await ruecknehmen(e.ids); } catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
     if (!r || !r.error) { aus.gesendet++; continue; }
-    if (istVorlaeufig(mitStatus(r.error, r.status))) { aus.offen++; bleibt.push(e); continue; }
+    if (istVorlaeufig(mitStatus(r.error, r.status))) { probe = Number(mitStatus(r.error, r.status).status) === 500 ? probe - 1 : 0; aus.offen++; bleibt.push(e); continue; }
     aus.verworfen++;
     console.warn("[notifications] nachgeholter Rückzug abgewiesen", r.error.message || r.error);
   }

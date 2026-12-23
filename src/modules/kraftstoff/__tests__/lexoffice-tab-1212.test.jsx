@@ -142,6 +142,13 @@ const PAARE = {
     ["{lt.fehler && <LeseFehlerHinweis fehler onErneut={lt.erneut} />}", ""],
   ] },
   "../components/LeitstandBelege.jsx": { md5: "cc338fa7a710e2f67ce7dffaf41b1e96", paare: [
+    // A4 (23.12) : « Tatsächlicher Verbrauch » dit ses litres estimés, le prix et la période — quatre compléments nommés.
+    ["import { euro, tsLabel } from \"../../../lib/format.js\"; import { zeitraumText } from \"../fehlendeBelege1223.js\";", "import { euro, tsLabel } from \"../../../lib/format.js\";"],
+    ["{tt(\"Von einem Tankbeleg zum nächsten. Kilometer: der km-Stand, den der Mitarbeiter beim Tanken einträgt. Liter: geschätzt, Belegbetrag geteilt durch den eingestellten Literpreis.\")} {preisEurL > 0 ? `${tt(\"Literpreis heute\")}: ${euro(preisEurL)}.` : tt(\"Kein Literpreis eingestellt, darum keine Liter.\")} {tt(\"Sprünge über 2 500 km zählen nicht (dann fehlt ein Beleg).\")}", "{tt(\"Aus dem km-Stand, den der Mitarbeiter beim Tanken einträgt. Zwischen zwei Volltankungen: gefahrene Kilometer gegen getankte Liter. Genau so rechnet ein Fahrer mit dem Heft — nur automatisch. Sprünge über 2 500 km werden übersprungen (dann fehlt ein Beleg).\")}"],
+    ["≈ {String(z.istVerbrauch).replace(\".\", \",\")} {tt(\"L/100 km\")}</b>}", "{String(z.istVerbrauch).replace(\".\", \",\")} {tt(\"L/100 km\")}</b>}"],
+    ["<span className=\"kf-bew-d\">{z.messungen} {tt(z.messungen === 1 ? \"Messung\" : \"Messungen\")}{zeitraumText(z.strecken)}</span>", "<span className=\"kf-bew-d\">{z.messungen} {tt(z.messungen === 1 ? \"Messung\" : \"Messungen\")}</span>"],
+    // A4 (23.12) : « 1 Anfrage wartet », « 2 Anfragen warten » au lieu de « Anfrage(n) warten » — seul mot changé.
+    ['tt(liste.length === 1 ? "Anfrage wartet auf Freigabe — Reiter „Anfragen“." : "Anfragen warten auf Freigabe — Reiter „Anfragen“.")', 'tt("Anfrage(n) warten auf Freigabe — Reiter „Anfragen“.")'],
     ['import LexofficeVerweis from "./LexofficeVerweis.jsx";   // M3 12.12 kraftstoff:lexoffice_tab_1212 : sous AN, le renvoi vers l\'onglet Lexoffice (AUS : jamais monté)\n', ""],
     [", onLexoffice = null }) {   // mitarbeiter", " }) {   // mitarbeiter"],
     ['{lexofficeStatusAn() && phase !== "abgeschlossen" && a.beleg && onLexoffice && <LexofficeVerweis huelle belegId={a.beleg.id} onOeffnen={onLexoffice} />}', ""],

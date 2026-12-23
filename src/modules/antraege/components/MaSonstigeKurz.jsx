@@ -7,6 +7,7 @@
 //  MA réponse. Lecture seule : rien ne s'écrit ici.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
 import { useSonstigeAntraege } from "../hooks.js";
 import { sonstigeKurz } from "../sonstigeKurz.js";
 
@@ -19,9 +20,9 @@ export default function MaSonstigeKurz({ me, mitarbeiter = [], onOeffnen, leer =
       {zeilen.map((z) => (
         <div key={z.id} className="antr-item">
           <span className="antrag-ic sm">{z.ic}</span>
-          <div className="grow"><b>{tt(z.titel)}</b><span className="antr-detail">{z.detail}</span></div>
+          <div className="grow"><b>{tt(z.titel)}</b><span className="antr-detail">{z.detail}</span>{z.info && <div className="hint" data-anker="ma-antrag-info">{tt(z.info)}</div>}</div>
           <button type="button" className="btn-ghost sm" data-anker="ma-antrag-bereich-oeffnen" aria-label={`${tt(z.titel)}: ${tt(z.knopf)}`} onClick={() => onOeffnen(z.bereich)}>{tt(z.knopf)}</button>
-          <span className={"st-chip " + z.klasse} data-status={z.status}>{tt(z.wort)}</span>
+          <WartetAufNetz schluessel="state:sonstige_antraege" id={z.id} liste="antraege"><span className={"st-chip " + z.klasse} data-status={z.status}>{tt(z.wort)}</span></WartetAufNetz>
         </div>))}
     </div>);
 }

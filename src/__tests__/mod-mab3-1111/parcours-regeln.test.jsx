@@ -50,6 +50,7 @@ describe("P004-03 · Verlauf einer abgelehnten Übergabe", () => {
     expect(verlaufEtikett({ typ: "ausgabe" })).toBe("mitgenommen");
     expect(verlaufEtikett({ typ: "ausgabe", annahme: "abgelehnt" })).toBe("Übergabe abgelehnt");
     expect(verlaufEtikett({ typ: "ausgabe", annahme: "teilweise" })).toBe("mitgenommen");
+    expect([verlaufEtikett({ typ: "verlust" }), verlaufEtikett({ typ: "schaden" })]).toEqual(["als Verlust gebucht", "als Schaden gebucht"]);
     expect(verlaufEtikett({ typ: "rueckgabe" })).toBe("zurückgebracht");
     expect(verlaufEtikett({ typ: "rueckgabe", quelle: "teilannahme" })).toBe("nicht angenommen");
     expect(verlaufEtikett({ typ: "rueckgabe", quelle: "storno" })).toBe("Ausgabe storniert");

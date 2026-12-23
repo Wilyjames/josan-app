@@ -37,6 +37,6 @@ describe("AUD-E1 — auteur du Verlauf sans adresse", () => {
   });
   it("③ l'écran ne répète pas le profil quand il est l'auteur", () => {
     const s = readFileSync(new URL("../../modules/verlauf/components/VerlaufView.jsx", import.meta.url), "utf8");
-    expect(s).toContain("e.rolle && personText(e.akteur) !== (DROLE_LABEL[e.rolle] || e.rolle)");
+    expect(s).toContain("e.rolle && personText(e.akteur) !== (rolleWort(e.rolle))");
   });
 });

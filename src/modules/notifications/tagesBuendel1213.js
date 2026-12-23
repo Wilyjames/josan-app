@@ -77,7 +77,7 @@ export function betreffSchluessel(n) {
 /** ②③ La clé de paquet (sujet + jour de Berlin), ou `null` : jamais regroupée. */
 export function buendelSchluessel(n) {
   if (!n || prioNorm(n.prioritaet) === "kritisch") return null;
-  const betreff = betreffSchluessel(n);
+  const betreff = n.signalGruppe ? "signal\u0000" + norm(n.signalGruppe) : betreffSchluessel(n);   // A4 (23.12) : le canal « einmal am Tag gesammelt » (signale1216/anbindung.js) réunit un signal, même sous des titres différents
   if (!betreff) return null;
   const z = zeitVon(n);
   const tag = z ? berlinTag(z) : "";
@@ -104,8 +104,9 @@ function buendelBauen(schluessel, mitglieder) {
     schluessel,
     tag: berlinTag(z),
     typ: m[0].typ || null,
-    titel: m[0].titel || "",
-    text: m[0].text || "",
+    titel: spitze.titel || "",   // A4 (23.12) : la ligne montre la plus URGENTE (à égalité, la plus récente)
+    text: spitze.text || "",
+    gemischt: m.some((x) => norm(x.titel) !== norm(spitze.titel)),   // titres différents : « 3× TÜV abgelaufen » serait faux
     anzahl: m.length,
     prioritaet: prioNorm(spitze.prioritaet),
     offen: m.some(istOffen),
@@ -182,5 +183,9 @@ export function buendelTagWort(tag, now = new Date()) {
 
 /** Le libellé du paquet : « Titel · 5× heute » (`t` : le traducteur de l'écran). */
 export function buendelLabel(b, now = new Date(), t = (s) => s) {
+  if (b.gemischt) return `${t(b.titel || b.typ || "")} · ${weitereWort(b, t)} · ${t(buendelTagWort(b.tag, now))}`.trim();
   return `${t(b.titel || b.typ || "")} · ${b.anzahl}× ${t(buendelTagWort(b.tag, now))}`.trim();
 }
+
+/** « und 2 weitere » : ce que la ligne repliée ne montre pas. */
+export function weitereWort(b, t = (s) => s) { return `${t("und")} ${b.anzahl - 1} ${t("weitere")}`; }

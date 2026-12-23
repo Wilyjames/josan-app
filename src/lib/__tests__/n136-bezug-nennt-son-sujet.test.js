@@ -34,7 +34,7 @@ describe("n°136 · un UUID seul ne dit rien — on va chercher le sujet", () =>
     expect(bezugText({
       ref: "b5df3f5b-b1f3-4ab9-8a80-6fb565d53daa",
       details: { name: "T4-MA-STORNO", monat: "2026-08", schicht: "T11-BAU-NACHTRAG" },
-    })).toBe("name: T4-MA-STORNO · monat: 2026-08 · schicht: T11-BAU-NACHTRAG · #b5df3f5b");
+    })).toBe("Name: T4-MA-STORNO · Monat: 2026-08 · Schicht: T11-BAU-NACHTRAG · #b5df3f5b");
   });
 
   it("② l'identifiant reste — raccourci, pour retrouver le dossier", () => {
@@ -44,15 +44,15 @@ describe("n°136 · un UUID seul ne dit rien — on va chercher le sujet", () =>
 
   it("③ les identifiants courts de l'app comptent aussi (`5ohgwtc`)", () => {
     expect(bezugText({ ref: "5ohgwtc", details: { typ: "urlaub", name: "T14-MA-B" } }))
-      .toBe("typ: urlaub · name: T14-MA-B · #5ohgwtc");
+      .toBe("Art: urlaub · Name: T14-MA-B · #5ohgwtc");
   });
 });
 
 describe("n°136 · ce qui marchait déjà n'est pas cassé", () => {
-  it("④ un `ref` objet garde exactement son rendu d'avant", () => {
+  it("④ un `ref` objet : les noms du champ en allemand à l'écran, ceux d'origine pour la recherche", () => {
     const ref = { tag: "10.08-16.08.26", name: "Danel", schichtKey: "k1" };
-    expect(bezugText({ ref })).toBe(refText(ref));
-    expect(bezugText({ ref })).toBe("tag: 10.08-16.08.26 · name: Danel · schichtKey: k1");
+    expect(refText(ref)).toBe("tag: 10.08-16.08.26 · name: Danel · schichtKey: k1");
+    expect(bezugText({ ref })).toBe("Tag: 10.08-16.08.26 · Name: Danel · Schicht-Schlüssel: k1");
   });
 
   it("⑤ un `ref` en texte libre reste lisible tel quel", () => {
@@ -74,18 +74,18 @@ describe("n°136 · ce qui marchait déjà n'est pas cassé", () => {
 describe("n°136 · ce que `details` ne doit PAS déverser à l'écran", () => {
   it("⑧ `wirkung` reste au bloc « ➜ » qui sait le lire — pas ici", () => {
     const t = bezugText({ ref: "abc123", details: { name: "Y", wirkung: { betroffene: ["a", "b"] } } });
-    expect(t).toBe("name: Y · #abc123");
+    expect(t).toBe("Name: Y · #abc123");
   });
 
   it("⑨ aucun objet n'est jeté en JSON dans la ligne du sujet", () => {
     const t = bezugText({ ref: "abc123", details: { name: "Y", tiefe: { x: 1 }, liste: [1, 2] } });
     expect(t).not.toMatch(/[{[]/);
-    expect(t).toBe("name: Y · #abc123");
+    expect(t).toBe("Name: Y · #abc123");
   });
 
   it("⑩ les champs vides ne laissent pas de « clé:  » orphelin", () => {
     expect(bezugText({ ref: "abc123", details: { name: "Y", schicht: "", monat: null } }))
-      .toBe("name: Y · #abc123");
+      .toBe("Name: Y · #abc123");
   });
 });
 

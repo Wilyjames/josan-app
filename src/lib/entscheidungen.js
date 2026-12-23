@@ -94,7 +94,7 @@ import { DAYS, berlinTag } from "./dates.js";
 import { rechtOderStandard } from "./rechteSpeicher.js";
 import { schalterAn, readFromKarte } from "../data/backendFlag.js";   // SMART CH7 (12.11.) : readFromKarte pour les règles à interrupteur (fin de fichier)
 import { katalogVerteilung, katalogProfileFuerRegel, empfangsProfile } from "../modules/zwillingRegler/stand.js"; import { rueckbauAn } from "../modules/zwillingRegler/etape8/schalter.js";   // Z1 étape 8 : zwilling:alt_rueckbau_1213 (AUS = l'étape 1)   // Z1 (13.12) : le catalogue distribue (clé zwilling:katalog_verteilung_1213, AUS = rien)
-import { zustandAn, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
+import { zustandAn, zustandFehltNoch, zustandMischen, zustandBeobachten, messungAus, zustandNurServer } from "../modules/zwillingZustand/zustand.js"; import { q2An } from "../modules/zwillingRegler/q2/schalter.js";   // Z1 (13.12) étape 2 : un seul état (clé zwilling:ein_zustand_1213, AUS = rien)
 export const NUR_RECHT_SCHALTER = "entscheidungen:nur_recht";
 const nurRechtAn = () => { try { return schalterAn(NUR_RECHT_SCHALTER); } catch { return false; } };
 
@@ -404,8 +404,8 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
         ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Wem das Material gehört, ist in den Daten der Baustelle nicht hinterlegt: wer bereitstellen muss, ist damit offen.",
       },
       eigentum_ungemessen: {
-        text: "Material nicht erhalten — Eigentum der Maßnahme nicht gelesen",
-        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Der Zusatz der Zelle wurde nicht gelesen, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
+        text: "Material nicht erhalten — wem es gehört, konnte nicht gelesen werden",
+        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Die Angabe dazu konnte nicht gelesen werden, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
       },
     },
   },
@@ -1822,3 +1822,18 @@ export const Q2_REGELN = Object.freeze([
     ursache: "Ein Mitarbeiter hat über „Problem melden“ ein Problem gemeldet; die Meldung ist noch ungelesen. Die Schicht ist die, auf der ihn der Plan an diesem Tag führt." }),
 ]);
 import { fuhrparkHorizontTage } from "./vorschau/fuhrpark.js"; import { ZB_LN_REGELN } from "../modules/ln/zeitbefundLnRegel1214.js";   /* MANQUE n°282 (14.12) : concept:zeitbefund_ln_1214 — import en bas (aucune ligne décalée) */   // HF2 Q1 #65 (zwilling:q1_konzept_1213 + fristen_wirken_1213) — import en bas (aucune ligne décalée)
+/** P1 (23.12.2026) — les sources demandées et pas encore arrivées (useC2Quellen) : un champ de service du monde, pas une source.
+ *  Sans lui, « rien trouvé » et « pas encore lu » se ressemblaient : la bande d'un écran disait « 0, ruhig » pendant la lecture. */
+export const WIRD_GELESEN = "wirdGelesen";
+/** Une règle active de cet écran attend-elle encore sa source ? */
+export function schirmLaedt(view, welt) {
+  const l = welt && Array.isArray(welt[WIRD_GELESEN]) ? welt[WIRD_GELESEN] : [];
+  return l.length > 0 && regelnMitSchalter().some((r) => r.ziel === view && (r.quellen || []).some((q) => l.includes(q)));
+}
+/** Des points de cet écran, mesurés ici, manquent-ils encore à la file du serveur (la seule affichée) ? → false | "unterwegs" | "fehler". */
+export function schirmUnterwegs(profil, view, welt) {
+  if (!zustandAn() || !q2An()) return false;
+  return zustandFehltNoch(entscheidungenFuerLokal(profil, welt).filter((e) => e && e.ziel === view && !e.nichtGemessen).map((e) => e.id));
+}
+/** S3-PROFILE (23.12) : les codes des règles ACTIVES (la table, plus celles dont la clé est « an ») — une règle éteinte n'est pas « nicht gelesen ». */
+export const regelnAktiv = () => new Set(regelnMitSchalter().map((r) => r.regel));

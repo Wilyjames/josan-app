@@ -4,7 +4,7 @@
 // La référence (_nurBildRef.json : l'empreinte sha256 de chaque HTML) a été ÉCRITE SUR ca35a877e5, avant toute ligne de cette fenêtre
 // (NUR_BILD_REF=schreiben) ; elle ne se réécrit jamais pour faire passer ce banc : c'est le code qui revient à la référence.
 import React from "react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -14,6 +14,19 @@ import InnenAnsicht from "../../InnenAnsicht.jsx";
 import { ansichtFuer } from "../../../../../host/innenAnsichten.js";
 import { universHuelle } from "../UniversAnsicht.jsx";
 import { ALLE, PROJEKTE } from "./_nurBildFaelle.js";
+
+// Le CATALOGUE est une donnée générée : un geste de plus inscrit à la dissection change les comptes, pas le rendu. LISTE FERMÉE des gestes inscrits
+// depuis la référence, retirés ici un par un (chacun doit exister, une fois) ; tout autre écart reste rouge.
+//  · projekte.vertragsdatenSpeichern (Konzept-Daten 1222, « Art des Auftrags und Vertragspriorität setzen », inscrit à D2 le 23.12.2026)
+const GESTEN_SEIT = vi.hoisted(() => ({ ohne: async (laden) => {
+  const m = await laden(), j = JSON.parse(JSON.stringify(m.default));
+  for (const g of ["projekte.vertragsdatenSpeichern"]) {
+    const a = j.ablaeufe.filter((x) => x.schritte.some((s) => s.gesteId === g)); if (a.length !== 1) throw new Error(`${g} : ${a.length} Ablauf`);
+    a[0].schritte = a[0].schritte.filter((s) => s.gesteId !== g);
+  }
+  return { default: j };
+} }));
+vi.mock("../../../../ablaeufeV2_1216.gen.json", (laden) => GESTEN_SEIT.ohne(laden)); vi.mock("../../../../ablaeufeKatalog1217.gen.json", (laden) => GESTEN_SEIT.ohne(laden));
 
 const REF = path.join(__dirname, "_nurBildRef.json");
 const SCHREIBEN = process.env.NUR_BILD_REF === "schreiben";
