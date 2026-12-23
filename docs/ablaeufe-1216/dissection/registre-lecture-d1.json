@@ -4087,7 +4087,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/planSenden.js": {
-   "lignes": 1127,
+   "lignes": 1132,
    "tranches": [
     [
      1,
@@ -4116,8 +4116,8 @@
     ],
     [
      958,
-     1127,
-     "Fin de planAnAlleSenden : SIGNAL cloches en lot notificationsRepository.sendeAlle (l.951, défaut meldeAlle l.848) puis alteAviseZurueckziehen (M10-B1, avis_eine_pro_woche_1204), toast des cloches perdues, finally libère LAUFEND. abwesenheitsLeser (lit state:antraege, state:verwaltung ou urlaubFreigabenLesen), abgelehntLeser (bestaetigungRepository.list, state:conf2), kopieInWocheSchreiben — ÉCRITURE planungRepository.writeWeekZusammengefuehrt(kopie:true, ausServer kopieStempeln) l.1001 —, LAUFEND, msgsOhneGleicheWiederholung (anti-doublon state:msgs), UNVOLLSTAENDIG/versandUnvollstaendig, letzterVersand/versandWort (HF10, l.1030 sur une seule ligne très longue), waMaIdKey/waMaIdEintraege/waMaIdGesendet/waMaIdWoche (clés <tag>#<maId> {am,s}), sitzungsMaId (drole mitarbeiter), waMaIdEinzeln, imports en fin de fichier (akteurKarte, nachweisSperre1213). Profil planificateur ; aucune garde de droit locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     1132,
+     "Fin de planAnAlleSenden : SIGNAL cloches en lot notificationsRepository.sendeAlle (l.951, défaut meldeAlle l.848) puis alteAviseZurueckziehen (M10-B1, avis_eine_pro_woche_1204), toast des cloches perdues, finally libère LAUFEND. abwesenheitsLeser (lit state:antraege, state:verwaltung ou urlaubFreigabenLesen), abgelehntLeser (bestaetigungRepository.list, state:conf2), kopieInWocheSchreiben — ÉCRITURE planungRepository.writeWeekZusammengefuehrt(kopie:true, ausServer kopieStempeln) l.1001 —, LAUFEND, msgsOhneGleicheWiederholung (anti-doublon state:msgs), UNVOLLSTAENDIG/versandUnvollstaendig, letzterVersand/versandWort (HF10, l.1030 sur une seule ligne très longue), waMaIdKey/waMaIdEintraege/waMaIdGesendet/waMaIdWoche (clés <tag>#<maId> {am,s}), sitzungsMaId (drole mitarbeiter), waMaIdEinzeln, imports en fin de fichier (akteurKarte, nachweisSperre1213). Profil planificateur ; aucune garde de droit locale. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6422,12 +6422,12 @@
    ]
   },
   "src/modules/maHeute/aufgabenQuellen.js": {
-   "lignes": 202,
+   "lignes": 205,
    "tranches": [
     [
      1,
-     202,
-     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): useEinStand (planspiel:plan_konzept_1222) : clé AN et hors lecture seule, la liste commune « bei dir » remplace la liste, ids suffixés « -ein » ; AUS, ein = null, la liste d'hier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     205,
+     "Hooks de la liste à faire de Heute (profil mitarbeiter, Sakra pour Präsenz) : tagKurz, teamUnterweisung (groupe unterweisung offen>0 de team_gruppen_meine), aeltesteZuerst (tri des lignes datées seit), useHeuteAufgaben (lectures useKraftstoff, useAnschlaege, gruppenServer.meine désactivé en nurLesen, fahrgemeinschaftenRepository.liste, lnRepository.list ; calcule lignes Einweisung, PSA, Präsenz, Unterweisung/Aushang, Fahrgemeinschaft, Tankbeleg, Verfügbarkeit — chaque ligne n'est qu'une porte onSchicht/onTab/onProfil/onTeamGruppe/scroll), fuerDichLaden/useFuerDichKarten (repo.fuerDich, aucun appel en vue empruntée). Seul effet de bord : qc.invalidateQueries(team-gruppen-meine) l.85 (cache, pas une écriture serveur, déjà cité). Aucune écriture persistante. Remarque : le compteur done++ pour Einweisung soldée et PSA confirmée peut compter plusieurs fois la même Schicht si mappe et heute se recouvrent. · Nachgelesen 23.12 (Diff seit 4709fdffb8d): useEinStand (planspiel:plan_konzept_1222) : clé AN et hors lecture seule, la liste commune « bei dir » remplace la liste, ids suffixés « -ein » ; AUS, ein = null, la liste d'hier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
