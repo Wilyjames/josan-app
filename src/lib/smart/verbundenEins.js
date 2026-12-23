@@ -450,8 +450,10 @@ function lnVon(c) {
   return c.ln;
 }
 
+/** Le registre du dossier, seulement si c'est bien CE dossier. */
+const akteZu = (c) => { const a = c.welt.dossierAkte; return a && [a.id, a.faktId, a.fakt && a.fakt.id].some((x) => txt(x) === c.objekt.id) ? a : null; };
 function dossierVon(c) {
-  if (c.dossier === undefined) c.dossier = da(c.welt, "dossier") ? c.welt.dossier : dossierFuer(c.objekt.id, { welt: c.welt, profil: c.profil });
+  if (c.dossier === undefined) c.dossier = da(c.welt, "dossier") ? c.welt.dossier : dossierFuer(c.objekt.id, { welt: hatFile(c.welt) ? c.welt : null, profil: c.profil, akte: akteZu(c) });
   return c.dossier && c.dossier.gelesen ? c.dossier : null;
 }
 
@@ -522,7 +524,7 @@ function auditZeilen(c) {
 }
 
 /** Ce qu'un groupe peut lire en plus de ses sources déclarées (toujours donné par l'écran ou la coque). */
-const MITGELESEN = ["weeks", "stammdaten", "jetzt", "conf", "conf2", "pruefung", "dossier", "auditProbe", "maFunktionen", "lohnabzuege", "lohnRegeln", "statusMap", "vorschuesse", "rentabilitaet"];
+const MITGELESEN = ["weeks", "stammdaten", "jetzt", "conf", "conf2", "pruefung", "dossier", "dossierAkte", "auditProbe", "maFunktionen", "lohnabzuege", "lohnRegeln", "statusMap", "vorschuesse", "rentabilitaet"];
 /** L'objet, nettoyé ; `null` quand il n'est pas reconnaissable. */
 export function objektEins(o) {
   const x = o && typeof o === "object" ? o : {};

@@ -1,0 +1,68 @@
+// S4-VERBUNDEN · 23.12.2026 — LISTE FERMÉE des compléments de « Verbunden » et « Audit-Probe » (josan:zwilling_eins_1223) dans les fichiers
+// épinglés par d'autres lots, mot pour mot [après, avant]. Des lignes EXISTANTES complétées, aucune ajoutée. Tous présents, chacun une
+// fois → retirés ; aucun → inchangé ; tout autre compte lève ; une ligne changée ailleurs reste dans le texte, la garde tombe.
+// Écrit par scripts/smart-verbunden-1223/komplemente.mjs (base e783488af57).
+export const VERBUNDEN_HOTE = Object.freeze({
+ "src/legacy/App.jsx": [
+  [
+   "VerbundenEins from \"../modules/smart/components/VerbundenEins.jsx\"; import { verbundenHostSetzen } from \"../modules/smart/verbundenHost.js\"; import { zwillingEinsAn } from \"../modules/planspielFassung/josan/schalter.js\"; import { auditProbeMenue, auditProbeNav, auditProbeTitel } from \"../modules/smart/auditProbeMenue.js\"; const AuditProbeSchirm=faul(()=>import(\"../modules/smart/components/AuditProbeSchirm.jsx\")); import ",
+   ""
+  ],
+  [
+   "const apM=auditProbeMenue(sitzung.menu,sitzung.drole);if(apM!==sitzung.menu){sitzung.menu=apM;if(apM.includes(gewaehlteAnsicht))sitzung.ansicht=gewaehlteAnsicht;}",
+   ""
+  ],
+  [
+   "const apN=auditProbeNav(NAV,allow,I.check);if(apN!==NAV)NAV.splice(0,NAV.length,...apN);",
+   ""
+  ],
+  [
+   "||auditProbeTitel(view)",
+   ""
+  ],
+  [
+   "useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,stammdaten:data.stammdaten,antraege,unterweisungen:props.qualis,drole,allow,view,oeffne:oeffneZiel});});   /* S4-VERBUNDEN 23.12 : la porte du volet « Verbunden », rien n est lu */",
+   ""
+  ],
+  [
+   "auditprobe\"&&<AuditProbeSchirm weeks={data.weeks}/>}{view===\"",
+   ""
+  ],
+  [
+   "zwillingEinsAn()&&<VerbundenEins objekt={{art:\"schicht\",sid:D.sid}} welt={{weeks:data.weeks,stammdaten:data.stammdaten,conf,conf2,lnState,zeitbefunde}} profil={drole} vorGeh={()=>{setZDetail(null);setVbSid(null);}}/>}{D.sid&&vbSid===D.sid&&!zwillingEinsAn()&&",
+   ""
+  ]
+ ],
+ "src/modules/projekte/components/AkteAnsicht.jsx": [
+  [
+   " import VerbundenKnopf from \"../../smart/components/VerbundenKnopf.jsx\"; import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\";   // S4-VERBUNDEN 23.12",
+   ""
+  ],
+  [
+   "{zwillingEinsAn() ? <VerbundenKnopf an objekt={{ art: \"baustelle\", name: clean(kasten && kasten.title), key: clean(baustelleKey), anr: clean(((kasten && kasten.anrs) || [])[0]) }} welt={verbundenWelt} profil={clean(drole)} /> : <VerbundenPanel ergebnis={verbunden} />}",
+   "<VerbundenPanel ergebnis={verbunden} />"
+  ],
+  [
+   "!zwillingEinsAn() && ",
+   ""
+  ]
+ ],
+ "src/modules/lohn/components/LohnBereich.jsx": [
+  [
+   " const verbundenMonat = useMemo(() => ({ ...verbundenWelt, pruefung }), [verbundenWelt, pruefung]);   // S4-VERBUNDEN 23.12 : ce qui sperre, tel que l'écran le compte",
+   ""
+  ],
+  [
+   " welt={verbundenMona",
+   " welt={verbundenWel"
+  ]
+ ]
+});
+export function ohneVerbunden(text, pfad = "src/legacy/App.jsx") {
+  const t = String(text), p = String(pfad).replace(/\\/g, "/"), k = Object.keys(VERBUNDEN_HOTE).find((h) => p === h || p.endsWith("/" + h));
+  if (!k) return t;
+  const n = VERBUNDEN_HOTE[k].map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de S4-VERBUNDEN (${n.join(", ")})`);
+  return VERBUNDEN_HOTE[k].reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+}

@@ -10,7 +10,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useQueries } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
-import { radarRecht, radarAn, radarLageLesen } from "./radarRepository.js";
+import { radarRecht, radarAn, radarLageLesen, RADAR_LAGE_QK } from "./radarRepository.js";
 import { materialVerlauf } from "../material/logic.js";
 
 const arr = (x) => (Array.isArray(x) ? x : []);
@@ -44,7 +44,7 @@ export const QUELLEN = Object.freeze([
   { id: "abschluss", key: ["abschluss"], kv: "state:monatsabschluss", views: ["lohnauto"], fuer: ["abschluss"],
     lies: () => import("../abschluss/repository.js").then((m) => m.abschlussRepository.list()),
     gibt: (d, o) => ({ abschluss: (o && o.monat && d[o.monat]) || { status: "offen" } }) },
-  { id: "radar", key: ["smart", "audit-probe-lage"], kv: null, recht: (drole) => radarRecht(drole) && radarAn(), fuer: ["auditProben"],
+  { id: "radar", key: RADAR_LAGE_QK, kv: null, recht: (drole) => radarRecht(drole) && radarAn(), fuer: ["auditProben"],
     lies: async () => { const r = await radarLageLesen(); if (!r) throw new Error("Audit-Probe nicht gelesen"); return r; }, gibt: (d) => ({ auditProben: arr(d) }) },
 ]);
 

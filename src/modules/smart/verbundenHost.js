@@ -14,7 +14,7 @@ import { siehtAltAntrag } from "../antraege/logic.js";
 
 let host = null, stilDa = false;
 const hoerer = new Set();
-const TEILE = ["file", "weeks", "stammdaten", "antraege", "unterweisungen", "drole", "allow"];
+const TEILE = ["file", "dossierAkte", "weeks", "stammdaten", "antraege", "unterweisungen", "drole", "allow"];
 
 /** La coque : à chaque rendu, dans un effet. On ne réveille le volet que si une DONNÉE a changé, pas une fonction. */
 export function verbundenHostSetzen(neu) {
@@ -32,6 +32,7 @@ export const verbundenHostAbo = (f) => { hoerer.add(f); return () => hoerer.dele
 export function hostWelt(h = host) {
   if (!h) return {};
   const w = { ...(h.file || {}), file: h.file || null };
+  if (h.dossierAkte) w.dossierAkte = h.dossierAkte;   // le dossier ouvert, gardé même quand son fait a quitté la file
   if (Array.isArray(h.weeks)) w.weeks = h.weeks;
   if (h.stammdaten) w.stammdaten = h.stammdaten;
   if (Array.isArray(h.unterweisungen)) w.unterweisungen = h.unterweisungen;

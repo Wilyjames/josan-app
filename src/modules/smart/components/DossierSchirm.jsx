@@ -47,7 +47,7 @@ import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten,
   dossierAufschubBis, dossierMorgen } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import VerbundenKnopf from "./VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js"; import { dossierSichtbar as dossierSichtbarA2 } from "../../../lib/smart/dossierBestand.js"; import { readFromKarte as readFromKarteA2 } from "../../../data/backendFlag.js";   /* AUDIT2-1113 A2-outils-08 : posé sur une ligne existante */   // PLAN SMART 12.11 · CH5
+import VerbundenKnopf from "./VerbundenKnopf.jsx"; import { dossierSichtbar as dossierSichtbarA2 } from "../../../lib/smart/dossierBestand.js"; import { readFromKarte as readFromKarteA2 } from "../../../data/backendFlag.js";   /* AUDIT2-1113 A2-outils-08 : posé sur une ligne existante */   // PLAN SMART 12.11 · CH5
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -543,7 +543,7 @@ export default function DossierSchirm({
           ) : <div className="ds-leer">{tt("Noch kein Eintrag zu diesem Dossier.")}</div>}
       </Teil>
       {verbundenWelt && !!dossier.id && (
-        <VerbundenKnopf objekt={{ art: "dossier", id: dossier.id }} welt={zwillingEinsAn() ? { ...verbundenWelt, dossier } : verbundenWelt} profil={profil} onGehZu={onGehZu} />
+        <VerbundenKnopf objekt={{ art: "dossier", id: dossier.id }} welt={verbundenWelt} profil={profil} onGehZu={onGehZu} />
       )}
     </div>
   );
