@@ -52109,10 +52109,10 @@
      ],
      "gesteId": "scan.src/lib/dokument/ablage.js:1699",
      "geste": "src/lib/dokument/ablage.js:1699",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:914",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:917",
      "bereich": "projekte",
      "recht": "appelant",
-     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:974",
+     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:977",
      "ausloeser": {
       "art": "klick"
      },
@@ -52184,10 +52184,10 @@
      ],
      "gesteId": "scan.src/lib/dokument/ablage.js:1792",
      "geste": "src/lib/dokument/ablage.js:1792",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:913",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:916",
      "bereich": "projekte",
      "recht": "appelant",
-     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:974",
+     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:977",
      "ausloeser": {
       "art": "klick"
      },
@@ -53040,6 +53040,88 @@
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "notifications_repository",
+   "name": "Notifications",
+   "profil": "mitarbeiter",
+   "ausloeser": "Ein Geste im Schirm MaFaden.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Notifications: Senden",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Notifications: Senden"
+      }
+     ],
+     "profil": "mitarbeiter",
+     "gesteId": "scan.src/modules/notifications/repository.js:2525",
+     "geste": "src/modules/notifications/repository.js:2525",
+     "schirm": "src/modules/dispoteam/komm/MaFaden.jsx:77",
+     "bereich": "meldungen",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1748",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    },
+    {
+     "nr": 2,
+     "titel": "Notifications: Zurueckziehen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Notifications: Zurueckziehen"
+      }
+     ],
+     "profil": "mitarbeiter",
+     "gesteId": "scan.src/modules/notifications/repository.js:2526",
+     "geste": "src/modules/notifications/repository.js:2526",
+     "schirm": "src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56",
+     "bereich": "meldungen",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1748",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
+   "id": "projekte_nachtragterrainrepository",
+   "name": "Nachtrag Terrain",
+   "profil": "projektmanager",
+   "ausloeser": "Ein Geste im Schirm NachtragTerrainKarte.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Nachtrag Terrain: Mehrleistung Bestaetigen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Nachtrag Terrain: Mehrleistung Bestaetigen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "statistiker"
+     ],
+     "gesteId": "scan.src/modules/projekte/nachtragTerrainRepository.js:134",
+     "geste": "src/modules/projekte/nachtragTerrainRepository.js:134",
+     "schirm": "src/modules/projekte/components/NachtragTerrainKarte.jsx:41",
+     "bereich": "projekte",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1574",
      "ausloeser": {
       "art": "klick"
      },
