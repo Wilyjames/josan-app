@@ -23,11 +23,12 @@ function finder(D1, mitarbeiter) {
 /* ---------- Verlauf ---------- */
 function verlaufTeil(V, D1, KENN, { bsI, maI }, kw, jetzt) {
   const EV = V.ereignisse, T = liste(), W = liste(1), HL = liste(), AR = liste(), t0 = EV.length ? Date.parse(EV[0].t) : jetzt
-  const e = EV.map((x) => { const o = x.objekt && KENN[x.objekt]; return [Math.round((Date.parse(x.t) - t0) / 1000), HL.i(x.von), HL.i(x.nach), T.i(s(x.text)), W.i(s(x.wer)), bsI(x.baustelle), AR.i(ohnePunkt(x.art)), o ? o[0][2] : -1, maI(x.person, x.personId), ...(x.korrektur ? [[s(x.korrektur.was), s(x.korrektur.alt), s(x.korrektur.neu), x.korrektur.spaet]] : [])] })
+  const e = EV.map((x) => { const o = x.objekt && KENN[x.objekt]; return [Math.round((Date.parse(x.t) - t0) / 1000), HL.i(x.von), HL.i(x.nach), T.i(s(x.text)), W.i(s(x.wer)), bsI(x.baustelle), AR.i(ohnePunkt(x.art)), o ? o[0][2] : -1, maI(x.person, x.personId), ...(x.korrektur ? [[s(x.korrektur.was), s(x.korrektur.alt), s(x.korrektur.neu), x.korrektur.spaet]] : x.was ? [null] : []), ...(x.was ? [[x.was, x.tage || [], x.alt || x.altId ? maI(x.alt, x.altId) : -1, x.folge ? T.i(s(x.folge)) : -1]] : [])] })
   /* Zusagen der Woche: Welcher Eintrag hat die Schicht dorthin gebracht? Der letzte zur Schicht selbst oder zur ganzen Woche einer ihrer Personen. */
   const IDV = {}, jeSchicht = new Map(), jePerson = new Map(); for (const [id, l] of Object.entries(KENN)) if (/^schicht:\d+-\d+$/.test(id)) for (const [h, , i] of l) if (h === 'einsatzleitung') IDV[i] = id
   EV.forEach((x, n) => { if (/schicht_bestaetigt/.test(x.art) && x.objekt) jeSchicht.set(x.objekt, n); if (/woche_bestaetigt/.test(x.art) && x.kw === kw) jePerson.set(maI(x.person || x.wer, x.personId), n) })
   const ja = D1.bahn[2][2].map((i) => Math.max(jeSchicht.get(IDV[i]) ?? -1, ...D1.o[i].l.filter((x) => typeof x === 'string' && x.startsWith('ma.')).map((x) => jePerson.get(+x.slice(3)) ?? -1)))
+  /* Stelle 10 einer Zeile, wenn Personen im Plan bewegt wurden: [tausch | raus | rein …, Tage der Schichten, die Person davor, was das noch ändert] */
   /* kor: 1 = diese App liefert zu einer Korrektur beide Werte ; ohne sie sagt die Seite „noch nicht“ statt 0 */
   return { kor: 1, e, t: T.l, w: W.l, hl: HL.l, ar: AR.l, t0, zs: ja.filter((k) => k >= 0).sort((a, b) => a - b), za: ja.length }
 }
@@ -46,7 +47,7 @@ function faelleTeil(F, EV, KENN, { bsI, maI }, DRAN) {
   }
   return F.map((x) => {
     const b = bsI(x.baustelle), ro = {}, ob = []; for (const id of [x.objekt, ...(x.objekte || [])].filter(Boolean)) for (const [h, r, i] of KENN[id] || []) { if (ro[h] == null) ro[h] = r; if (!ob.includes(i)) ob.push(i) }
-    const ev = (x.ereignisse || []).map((q) => { const v = genau.get(q.t + '\n' + q.text) || nurText.get(q.text); return [q.t, s(q.text), s(q.wer), v ? ort(v.von, b) : '', v ? ort(v.nach, b) : '', v ? bsI(v.baustelle) : -1, v ? ohnePunkt(v.art) : ''] }).sort((p, q) => String(p[0]).localeCompare(String(q[0])))
+    const ev = (x.ereignisse || []).map((q) => { const v = q.von || genau.get(q.t + '\n' + q.text) || nurText.get(q.text); return [q.t, s(q.text), s(q.wer), v ? ort(v.von, b) : '', v ? ort(v.nach, b) : '', v ? bsI(v.baustelle) : -1, v ? ohnePunkt(v.art) : '', ...(q.folge || q.mehr ? [s(q.folge || ''), (q.mehr || []).map(s)] : [])] }).sort((p, q) => String(p[0]).localeCompare(String(q[0])))
     const er = x.ersatz && x.ersatz.geprueft ? { g: x.ersatz.geprueft, m: x.ersatz.moeglich, a: x.ersatz.ausgeschlossen, w: Object.entries(x.ersatz.warumNicht || {}).map(([k, n]) => [s(k), n]), p: (x.ersatz.personen || []).map((p) => [s(p.person), maI(p.person, p.personId), s(p.funktion), s(p.stand), (p.gruende || []).map(s)]) } : null
     const ab = x.ablauf && x.ablauf.name ? { n: s(x.ablauf.name), a: s(x.ablauf.art), j: x.ablauf.schritt, v: x.ablauf.von, s: (x.ablauf.schritte || []).map((q) => [s(q.titel), ort(q.ort, b), q.stand, s(q.frist), s(q.ende), ROLLE[q.profil] || 'zw', q.stufe ?? null, q.ort]) } : null
     const fo = (x.folgen || []).map((q) => [ort(q.ort, b), s(q.was), q.stunden ?? null, FZ[q.zustand] || 'w', q.ort, q.objekt && KENN[q.objekt] ? KENN[q.objekt][0][2] : -1])
