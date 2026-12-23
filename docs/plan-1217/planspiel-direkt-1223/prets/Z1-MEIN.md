@@ -1,6 +1,39 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT POUR LA RÉUNION · la trace nomme la personne** · `c4/app-ln-wer-1223` @ 09ecd87498e, partie de c4/app-ln-auto-1223 @ 7ece663f0a6 · aucune migration, aucune clé.
+**PRÊT POUR LA RÉUNION · quatre yeux, bandeau, Stopp** · 23.12 · aucune clé.
+
+| Branche | Sha | Contenu |
+|---|---|---|
+| `c4/app-ln-wer-1223` | 15100b3cd2d | points 1 et 2 : bandeau, quatre yeux. Remplace 09ecd87498e |
+| `c4/zwilling-neu-mein-1223` | c6ad3adc24a | point 3 : ma page et le Stopp de Z2 (56c5a2ce48d dedans). Toujours seulement avec Z3 |
+| `c4/z1-reunion-1223` | fc5b69e33b5 | les deux réunies, avec P3 à jour (c4a45c68277) : à prendre comme modèle pour les conflits |
+
+**Migration à poser par COORD2 :** `20261223462000_vernetzung_wer_hat_ja_gesagt.sql`, avec son retour. Un ordre dit le nom de la personne du Ja, et « c'est moi » ; niveau 3 seulement ; ni identifiant ni adresse. Pas posée : un ordre à quatre yeux fini hors de la session du Ja est refusé avec une phrase ; le reste marche comme avant.
+
+**Ce qui change**
+- **Quatre yeux.** Quatre familles de gestes valident le travail d'un autre : heures de bureau (jour et mois), Aufgabe, dossier de Projektierung. Elles ne comptent que dans la session de la personne qui a dit Ja. Ailleurs l'ordre attend : « Diese Prüfung wartet auf die Person, die Ja gesagt hat. » Sans personne connue : « Diese Prüfung braucht eine Person, die Ja sagt. Nichts geprüft: bitte selbst prüfen. » Jamais seules : niveau 3 au plus. La porte des heures refuse aussi « Zwilling ».
+- **Deuxième contrôle contourné, trouvé en chemin :** l'Endabnahme d'une Aufgabe (« Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst »). Fermé aussi. À compter en production, comme les heures.
+- **Bandeau.** « Rückgängig » nomme la personne. L'action qui part seule à l'ouverture de l'écran reste « Zwilling », car personne n'a cliqué ; `details.sitzung` dit chez qui.
+- **Stopp.** « angehalten, bis der Bereich wieder startet », aussi pour un ordre encore dans son délai. Une partie seulement : « davon 1 angehalten ». Stopp pas lu : l'écran le dit et ne promet plus « gleich ». La lecture du Stopp ne part que s'il y a de tels ordres.
+- **« Alle ausführen »** continue avec les autres et compte à part les Ja gardés. Ton neutre aussi quand un autre poste a pris l'ordre.
+
+**À la réunion, attention**
+1. `ausfuehren.js` : git laisse **sans conflit** deux lignes `reservieren`, l'ancienne de P3 et celle de Z5. Garder `zwilling_auftrag_einmal_reservieren`. La migration 20261223420000 a été abandonnée par P3 ; la branche de P4 la porte encore : ne pas la poser.
+2. `projekteLos1223.js` (P3) écrivait « Zwilling » en dur : corrigé dans la réunion.
+3. `steuerung/beginn.js` (Z2) : cinq déclencheurs de P3 y manquaient : ajoutés dans la réunion.
+
+**App montée**, 360 x 780, base inventée, sur ma branche et sur la réunion : trois ordres, un Bereich arrêté, « Alle ausführen » : 1 exécuté, 2 gardés, l'écran le dit, rien ne déborde. Elle a montré un défaut de ma migration, corrigé : un compte du bureau sans nom rendait « personne ».
+
+**Tests**
+- `c4/app-ln-wer-1223` : UTC 10954 verts, Berlin 380 verts. Ensuite, seuls la migration et son banc ont changé.
+- `c4/zwilling-neu-mein-1223` : `zwillingNeu` et un banc de `lib/vernetzung`, UTC, 213 verts et l'échec attendu.
+- Réunion : dernière série UTC, 6014 verts, l'échec attendu, **3 rouges** dans `ablaeufe-v2-1216.test.js` (relevé des gestes à réassembler) : 2 sont déjà rouges sur P3 seule, le troisième est un numéro de ligne cité, décalé par la réunion. Pas corrigés.
+
+**Pas fait :** la suite complète. Les bancs PGlite du dépôt sont exclus et je ne les ai pas lancés : le cas ajouté à `ausfuehrer-v5-pglite` n'a donc jamais tourné ; la migration a été vérifiée à part, dans une base jetable sans migration de paie. Vier Augen : prouvé par bancs, pas cliqué dans l'app. L'exécution après « Wieder starten » (passage toutes les 5 minutes) n'a pas été attendue : preuve chez Z2.
+
+---
+
+**REMPLACÉ PAR LE LOT CI-DESSUS · la trace nomme la personne** · `c4/app-ln-wer-1223` @ 09ecd87498e, partie de c4/app-ln-auto-1223 @ 7ece663f0a6 · aucune migration, aucune clé.
 - **Constat :** le défaut n'était pas propre au LN. Les 12 fichiers de gestes (LN, plan, paie, projets, parc, notes…) écrivaient tous « Zwilling » comme auteur.
 - **Maintenant :** un Ja et un « Rückgängig » écrivent le nom de la personne. « über Mein digitaler Zwilling » est dans le motif, pour les gestes dont le motif est écrit au moment d'agir (le LN en fait partie). Un ordre parti seul après son délai reste « Zwilling ».
 - **Pourquoi le nom seul, sans ajout :** le contrôle à quatre yeux des heures de bureau compare les noms. Avec « Zwilling », une personne pouvait valider ses propres heures en passant par un ordre. Cette voie est fermée. Pas cherché si c'est arrivé en production.

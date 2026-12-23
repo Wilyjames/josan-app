@@ -1,0 +1,47 @@
+/* W5 · A5-VORAUS · Audit Revue 05, Seite 9: Fenster in ganzen Wochen mit Datum, vier getrennte Zahlen, Genauigkeit, abgegebene Vorhersagen */
+
+/* ---- Karten und Zeitleiste: unter dem Namen steht der letzte Tag ---- */
+.vhk-k em{text-align:right}
+.vhk-k em small{display:block;font-size:11px;font-weight:500;color:#a9bfd0;line-height:1.3}
+#zeit.zvor .marken button small{display:block;font-size:9.500px;font-weight:500;line-height:1.15;color:#8fa5b6;letter-spacing:0}
+#zeit.zvor .marken button.an small{color:inherit;opacity:.85}
+@media(max-width:740px){#zeit.zvor .marken button small{display:none}}
+
+/* ---- Vorhersage gegen Ist: Fenster, seine Tage, die Genauigkeit, vier Zahlen ---- */
+.fragen.zrf{margin-top:12px}
+.fragen.zrf button{min-height:48px}
+.fragen.zrf button small{font-size:11px;white-space:nowrap}
+.zfenZ{margin:9px 0 0;font-size:12.500px;line-height:1.45;color:#a9bfd0}
+.zfenZ b{color:#eef7ff;font-weight:620}
+.zGenau{margin:9px 0 0;padding:9px 11px;border-left:3px solid var(--soft);border-radius:0 9px 9px 0;background:#0b1a2a;font-size:13px;line-height:1.48;color:#c3d5e3}
+.zGenau b{color:#fff;font-weight:640}
+.zGenau.g-wenig{border-left-color:var(--gelb)}
+.zGenau.g-gemessen{border-left-color:var(--mint)}
+.kz4.zvier{margin-top:10px}
+.kz4.zvier .kz{min-width:0;border-left:3px solid var(--t)}
+.kz4.zvier .kz b{font-variant-numeric:tabular-nums}
+.kz4.zvier .kz b.ngl{font-size:13px;line-height:1.7}
+.kz4.zvier .kz small{display:block;line-height:1.3;color:#c3d5e3;overflow-wrap:break-word}
+.kz4.zvier .kz small span{display:block;margin-top:2px;font-size:11px;color:#8fa5b6}
+#zDamals{margin-top:10px}
+
+/* ---- alles Weitere zugeklappt ---- */
+.zmehrT{margin:0 0 4px;font-size:14px}
+.zmehr .simd>div{min-width:0}
+.zmehr .simd .zfestk:first-of-type{margin-top:4px}
+
+/* ---- eine abgegebene Vorhersage: bleibt stehen, auch wenn sie abgelaufen ist ---- */
+.zab{border-left:3px solid var(--gelb)}
+.zab[data-stand="abgelaufen"]{border-left-color:var(--mint)}
+.zab .split{align-items:baseline;gap:10px}
+.zab .split b{font-size:13px}
+.zabS{font-style:normal;font-size:11.500px;font-weight:600;color:var(--gelb);text-align:right}
+.zab[data-stand="abgelaufen"] .zabS{color:var(--mint)}
+.zabT{margin-top:6px}
+.breit .tab.zabT{min-width:0;width:100%}
+.zabT th,.zabT td:nth-child(3){white-space:normal!important}
+.zabT td:first-child{white-space:nowrap}
+.zabT .ngl{display:inline-block;line-height:1.2}
+.zabT td{vertical-align:baseline}
+.zabB{margin-top:4px}
+.zableer{margin:8px 0 0;font-size:13px;color:#c3d5e3}

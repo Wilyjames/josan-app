@@ -1,0 +1,4 @@
+/* Erste Öffnung: Platzhalter, bis der Rest gelesen ist */
+.baldz{display:grid;gap:9px;margin-top:14px}.baldz i{display:block;height:13px;border-radius:7px;background:linear-gradient(90deg,#1b3344 25%,#2b4a60 45%,#1b3344 65%);background-size:300% 100%;animation:baldz 1.5s linear infinite}.baldz i:nth-child(2){width:84%}.baldz i:nth-child(3){width:62%}
+@keyframes baldz{from{background-position:100% 0}to{background-position:-50% 0}}
+.ruhig .baldz i{animation:none}@media (prefers-reduced-motion:reduce){.baldz i{animation:none}}

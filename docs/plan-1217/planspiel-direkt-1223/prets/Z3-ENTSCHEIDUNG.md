@@ -1,15 +1,17 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
-**EN COURS · lot 11** · `c4/zwilling-neu-entscheidung-1223` @ 88491afbbd3, base 3ad4ba9ac80, socle 7b de Z0 dedans. Clé `zwilling:nach_planspiel_1223`, éteinte. **Pas à poser** : les migrations de Z5 doivent être posées avant, et la cible de vitesse n'est pas tenue à froid.
+**EN COURS · lot 13** · `c4/zwilling-neu-entscheidung-1223` @ 7c90715cdcf, sur la tête réunie `c4/zwilling-smart-tete-1223` (82c00466671). Clé `zwilling:nach_planspiel_1223`, éteinte. **Pas à poser** : les migrations de Z5 doivent être posées avant, et un blocage de plus de 200 ms reste.
 
 **Ce qui marche** (app montée, monde inventé, clés de production)
 - `/entscheidungen` (Administrator, Geschäftsführung, Qualitätsmanagement) montre les décisions du Planspiel : mêmes données ; ce qui coûte une Schicht d'abord (la plus proche en tête), puis le reste par délai. La page d'hier est sous « Bisherige Ansicht ».
 - Lot 8, les mots de la page (`seite/klar.js`) : où, quand, ce qui manque (« Beispielhausen Bf: Helfer fällt morgen aus »), « überfällig seit 07:00 Uhr », aucun code (« für 200 » devient « für Helfer »). Ils sont repris dans `entscheidung/worte.js`, à la main : si la page change, ce fichier est à suivre.
+- Lot 13 (retours de C4-ABNAHME-3) : la condition d'un Weg est sous le Vorschlag (« Nur, wenn ein Bett gefunden wird. Noch zu klären: … »), les heures disent alors « möglich » et ne sont pas vertes. Un Weg sans obstacle passe d'abord, même s'il sauve moins : l'ordre peut donc différer de celui du Planspiel. Si la Vertretung n'est pas lisible pour un profil, l'écran dit « Fuhrpark (Vertretung nicht gelesen) ».
+- Lot 12, première ouverture sans rien de gardé : la liste des Schichten où il manque quelqu'un vient tout de suite du plan que l'app a en main (« weitere werden gelesen … », sans compte), puis les Wege cas par cas dans un Worker, le cas ouvert d'abord ; le calcul complet remplace tout. Le cas ouvert reste ouvert. Aucune lecture du serveur ajoutée. Sans Worker, les Wege viennent du calcul complet.
 - Lot 11 : `scripts/planspiel-abnahme-1222/welt-faelle.mjs` ajoute au monde inventé les six sortes absentes (Unterkunft, Niemand eingeteilt, Zusage abgelehnt, Absage gemeldet, Pflicht, Fahrzeug benötigt). Avec elles et les 9 cas d'avant, les boutons suivis ouvrent tous un écran. Le premier bouton fait ce que dit le Vorschlag (« Bett zuweisen », « Ersatz einteilen »).
-- TÜV qui finit au milieu du plan (essayé, XX-UE 107 jusqu'au 25.12.2026) : le véhicule n'est plus proposé, même pour les jours où son TÜV vaut encore. Pour XX-UE 101 il reste un Weg dont le véhicule n'est pas dans le Fall : l'écran dit « Fahrzeug nicht gelesen ».
+- TÜV qui finit au milieu du plan (essayé, XX-UE 107 jusqu'au 25.12.2026) : le véhicule n'est plus proposé, même pour les jours où son TÜV vaut encore. Lot 12 : pour XX-UE 101 l'écran dit « Kein freies Fahrzeug bis 28.12.2026 » et le bouton mène au Fuhrpark (« Neues TÜV-Datum eintragen »). « Fahrzeug nicht gelesen » seulement si le parc n'a pas été lu. Un Weg du moteur sans véhicule n'est plus proposé pour un cas de véhicule.
 - Vrai SQL de Z5 (4afcad1ea7d, 14 migrations dans la base en mémoire du banc) : dossiers, options, décision prise et résultat gardé s'affichent, aucune erreur vue.
 - Lot 10 : la carte montre le problème, le délai, le Vorschlag et le bouton ; à 360 la carte suivante se voit. Les Wege sont sous « 3 Wege ansehen », l'état, la cause et les suites sous « Mehr dazu ». Les heures disent leurs jours ; sans jours connus, elles ne sont pas montrées dans le Vorschlag ni dans « Wenn nichts passiert ».
-- Heures perdues : le Fall en compte parfois celles d'une seule personne (7,5) quand un Weg sauve celles de l'équipe (22,5). L'écran montre alors le plus grand des deux. La cause est dans `direkt/teile/faelle_a.js`, pas touché.
+- Heures perdues : corrigées à la source par Z0 (socle 9), le Fall compte la Schicht entière. Vu au banc : XX-UE 101 dit 67,5 Std. à la direction et au Qualitätsmanagement (avant : 67,5 et 24).
 - Véhicule proposé (lu dans le code) : le moteur écarte un véhicule en atelier, stillgelegt, pris à la même heure, ou dont le TÜV finit avant la fin du plan lu.
 - Lot 9 : l'état, Personal, Fahrzeug, Unterkunft, Material en mots, sans lecture de plus. Montré seulement quand le Fall les porte.
 - Chaque Weg dit personnes, heures, véhicule, trajet, lit, Mehrkosten. Sans Weg : pourquoi, le geste qui reste, avec qui le régler.
@@ -21,22 +23,28 @@
 
 **Mesuré** (direction, 360, processeur ×4)
 
-| | Première décision | Demandes jusque-là |
-|---|---|---|
-| À froid | 8,5 s (12,9 s avant le calcul partagé) | 93 |
-| Résultat gardé, serveur simulé par le banc | 1,0 et 1,4 s | 3 et 5 |
+| À froid, monde de 9 cas, mesuré en alternance le 23.12. | Liste lisible | Premier Vorschlag | Tous les cas |
+|---|---|---|---|
+| Lot 7 (2 passages) | 8,0 et 8,1 s | en même temps | en même temps |
+| **Lot 12 (4 passages)** | **1,1 à 1,5 s** | **3,5 à 4,2 s** | 5,2 à 6,1 s |
+| Lot 12, vrai SQL de Z5 (1 passage) | 1,4 s | 4,9 s | 6,5 s |
+| Lot 12, vrai SQL, résultat gardé (1 passage) | 1,0 s | 1,0 s | 1,0 s |
+
+Buts (liste sous 2 s, Vorschlag sous 5 s) : tenus dans ces passages ; avec le vrai SQL le Vorschlag est juste sous la limite. **But de 200 ms : pas tenu.** Il reste un blocage de 420 à 570 ms vers 3,5 à 4,3 s, et parfois un ou deux de 200 à 305 ms. Au profileur, le plus long est `vorschlagen` (le meilleur plan de la semaine) dans `direkt/teile/eingang.js`, une pièce du Planspiel, pas touchée.
+
+**Lot 7 ou lot 11, la lenteur venait-elle du code ?** Non. Même monde de 9 cas, en alternance : lot 7 = 11,4 / 11,8 / 9,3 s ; lot 11 = 11,5 / 11,7 / 8,6 s. Les 14,5 et 16,9 s venaient du monde de 15 cas. Le monde de 15 cas n'est pas remesuré au lot 12.
 
 **Avec le vrai SQL de Z5, monde de 15 cas, processeur ×4 (lot 11, deux séries)** : à froid 14,5 et 16,9 s (89 et 141 demandes) ; résultat gardé 1,3 à 2,4 s (4 à 26 demandes) ; premier passage du Qualitätsmanagement 7,3 et 8,9 s. Blocages jusqu'à 870 ms à froid, 384 ms gardé.
 
-Au lot 7, blocages : jusqu'à 595 ms, la cible de 200 ms n'est pas tenue. **Les 3,8 s annoncées au lot 3 étaient une réouverture, pas une première ouverture.**
+**Les 3,8 s annoncées au lot 3 étaient une réouverture, pas une première ouverture.**
 
 **Deux erreurs à moi, corrigées au lot 6**
 - Le bouton s'ouvrait aussi par `planspiel:ville_fristen_1222`, allumée en production. Il aurait contourné la clé du geste.
 - Sur `/entscheidungen`, la feuille disait que le plan n'était pas chargé.
 
-**Tests** : 91 fichiers touchés, 1 016/1 016 en UTC et à Berlin, audit-gesten compris. Une série plus large (environ 1 000 fichiers), au lot 5, en UTC seulement : 2 rouges `p057-lohn-kommunikation`, les mêmes sur la base seule, et 2 à moi, corrigés depuis. Suite complète du dépôt : pas jouée.
+**Tests** (lot 13, tête réunie) : 183 fichiers touchés, 1 923 réussis et **1 rouge**, le même en UTC et à Berlin, pas de ma branche : `audit2-f2-kein-nacktes-lazy` (`lazy(` nu dans `ablaeufe/Ablaeufe.jsx` et `steuerung/Eingang.jsx`). Une série plus large (environ 1 000 fichiers), au lot 5, en UTC seulement : 2 rouges `p057-lohn-kommunikation`, les mêmes sur la base seule, et 2 à moi, corrigés depuis. Suite complète du dépôt : pas jouée.
 
-**Fichiers touchés hors de mon dossier** : `koordination/components/GfCockpit.jsx` (2 lignes complétées) et le texte attendu de `gf38-l6-menu.test.js` ; `direkt/teile/faelle_werkzeug.js` (champs ajoutés). `MeinZwillingFokus.jsx` et `EntscheidungAnlegen.jsx` sont rendus tels quels.
+**Fichiers touchés hors de mon dossier** : `koordination/components/GfCockpit.jsx` (2 lignes complétées) et le texte attendu de `gf38-l6-menu.test.js` ; `direkt/teile/faelle_werkzeug.js` (champs ajoutés, dont `fahrzeugeBis`) ; `kern/faelle.js` et `kern/anschluss.js` de Z0 (l'état frais dit plus tôt, trois Teile à la fois au lieu de deux). `MeinZwillingFokus.jsx` et `EntscheidungAnlegen.jsx` sont rendus tels quels.
 
 **Défaut ancien, pas corrigé** : `hatRecht(name)` sans profil répond toujours non (`setRechteProfil` n'est appelé nulle part) ; « Entscheidung anlegen » reste caché à tous.
 
