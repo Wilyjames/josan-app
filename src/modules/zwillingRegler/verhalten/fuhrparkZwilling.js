@@ -14,7 +14,7 @@
 //   · l'assurance : un véhicule dont l'assurance finit avant une Schicht planifiée.
 //  Les vues du Fuhrpark choisissent ce qu'elles montrent (Führerschein, TÜV, Schaden, Versicherung, tout).
 // ============================================================
-import { fahrzeugBedarf, fahrzeugVorschlaege, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js"; import { fuhrparkBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { wahrerSatz } from "../../../lib/kohaerenz1216.js"; /* FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « Fahrten offen » ; AUS : tel quel */   // hotfix:chiffres_ressourcen_1215 R6
+import { fahrzeugBedarf, fahrzeugVorschlaege, BEDARF_MOTIVE } from "../../fuhrpark/planBedarf.js"; import { fuhrparkBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { fuehrerscheinStatus } from "../../fuhrpark/logic.js"; import { fuhrparkInfo } from "./ressourcenInfo1223.js"; import { wahrerSatz } from "../../../lib/kohaerenz1216.js"; /* FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « Fahrten offen » ; AUS : tel quel */   // hotfix:chiffres_ressourcen_1215 R6
 
 const WOCHEN = 8;
 const RANG = ["schaden", "fahrzeug_gesperrt", "tuev", "fuehrerschein", "versicherung", "kein_fahrzeug", "plaetze", "unbekannt"];
@@ -59,7 +59,7 @@ export function fuhrparkLage({ data, mitarbeiter = [], fp = {}, heute = "" } = {
   // un Schaden ouvert : le véhicule entre dans la règle comme « werkstatt » (indisponible, proposé à personne)
   const fahrzeuge = (fp.fahrzeuge || []).map((f) => (f && schaden.has(f.id) && f.status !== "stillgelegt" ? { ...f, status: "werkstatt", _schaden: schaden.get(f.id) } : f));
   const bedarf = fahrzeugBedarf({ data, montage: montageAb(heute), mitarbeiter, fahrzeuge, zuordnungen: fp.zuordnungen || [], fuehrerscheine: fp.fuehrerscheine || {}, vorschlagMax: 4 });
-  const out = [];
+  const out = []; Object.defineProperty(out, "fahrtage", { value: new Set(bedarf.flatMap((b) => (b.tage || []).filter((t) => t.datum >= heute).map((t) => `${b.name}|${t.datum}`))).size });   // ressourcen:info_1223 : « 9 von 24 Fahrtagen »
   for (const b of bedarf) {
     const tage = (b.tage || []).filter((t) => t.datum >= heute);
     if (!tage.length) continue;
@@ -77,7 +77,7 @@ export function fuhrparkLage({ data, mitarbeiter = [], fp = {}, heute = "" } = {
     const rest = { ...b, tage, von: tage[0].datum, plaetzeNoetig: Math.max(1, ...tage.map((t) => t.plaetzeNoetig || 1)) };
     const fzTag = tage.map((t) => t.fahrzeugId && fahrzeuge.find((x) => x && x.id === t.fahrzeugId)).find(Boolean) || null;
     if (rest.von !== b.von && ["kein_fahrzeug", "fahrzeug_gesperrt", "schaden", "tuev", "plaetze"].some((m) => motive.has(m))) rest.vorschlaege = fahrzeugVorschlaege({ bedarf: rest, fahrzeuge, zuordnungen: fp.zuordnungen || [], max: 4 });
-    out.push({ ...rest, betroffen: tage.filter((_, i) => jeTag[i].size), tageJe: Object.fromEntries([...motive].map((m) => [m, tage.filter((_, i) => jeTag[i].has(m))])), tuevBis: fzTag ? String(fzTag.tuevBis || "").slice(0, 10) : "", motive: [...motive].sort((x, y) => RANG.indexOf(x) - RANG.indexOf(y)), schaden: sch });
+    out.push({ ...rest, betroffen: tage.filter((_, i) => jeTag[i].size), tageJe: Object.fromEntries([...motive].map((m) => [m, tage.filter((_, i) => jeTag[i].has(m))])), fsText: motive.has("fuehrerschein") ? fuehrerscheinStatus((fp.fuehrerscheine || {})[b.maId] || null, new Date(`${tage[tage.length - 1].datum}T12:00:00Z`)).label : "", versBis: fzTag ? versicherungBis(fp.versicherungen, fzTag.id) : "", tuevBis: fzTag ? String(fzTag.tuevBis || "").slice(0, 10) : "", motive: [...motive].sort((x, y) => RANG.indexOf(x) - RANG.indexOf(y)), schaden: sch });
   }
   // un même véhicule n'est jamais proposé deux fois le même jour : chaque besoin prend le premier véhicule encore libre
   const vergeben = new Map();
@@ -105,7 +105,7 @@ export const personenVon = (liste) => new Set(liste.map((b) => b.maId || b.name 
 const TON = { schaden: "rot", tuev: "rot", fuehrerschein: "rot", fahrzeug_gesperrt: "rot", versicherung: "orange", kein_fahrzeug: "orange", plaetze: "orange", unbekannt: "info" };
 
 /** Le Befund d'une vue du Fuhrpark. `uebernehmen(b, v)` : le geste existant (zuordnenPeriode), ou null. */
-export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null, darf = true, flotte = null, ohneVersicherung = 0 } = {}) {
+export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null, darf = true, flotte = null, ohneVersicherung = 0, heute = "" } = {}) {
   const nur = SICHT[view] || null;
   const liste = lage.filter((b) => !nur || b.motive.some((m) => nur.includes(m)));
   const zahl = (ms) => personenVon(liste.filter((b) => b.motive.some((m) => ms.includes(m))));
@@ -129,7 +129,7 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
   // A4 23.12 : une vue qui ne regarde que les Schäden ne dit plus « alle Fahrten haben ein fahrbereites Fahrzeug » quand un TÜV ou un Führerschein manque.
   const andere = nur && !liste.length ? personenVon(lage) : 0;
   const nurSchaden = nur && nur.includes("schaden");
-  return fuhrparkBefund1215({
+  return fuhrparkInfo(fuhrparkBefund1215({
     titel: liste.length ? `${liste.length} ${liste.length === 1 ? "Fahrt braucht" : "Fahrten brauchen"} eine Entscheidung vor der Schicht` : "Alle geplanten Fahrten der nächsten 8 Wochen sind gedeckt",
     ruhig: !liste.length,
     ruhigText: nurSchaden ? "Kein offener Schaden trifft eine geplante Fahrt der nächsten 8 Wochen"
@@ -147,5 +147,5 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
     aktion: erst && typeof uebernehmen === "function"
       ? { text: `Vorschlag übernehmen: ${erst.vorschlaege[0].kennzeichen || "Fahrzeug"} → ${erst.name}`, anker: "zwilling.fz-vorschlag", grund: darf ? "" : "Nur-Lese-Zugriff auf den Fuhrpark.", los: () => uebernehmen(erst, erst.vorschlaege[0]) }
       : null,
-  }, liste, view, flotte);
+  }, liste, view, flotte), { liste, nur, heute, uebernehmen, darf, fahrtage: lage.fahrtage });
 }
