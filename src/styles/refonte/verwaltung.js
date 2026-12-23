@@ -255,4 +255,10 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
  .shell .tbl.tbl-karten>tbody>tr[data-buero-key]>td:last-child{position:sticky;right:0;z-index:1;background:var(--tbl-grund,var(--flaeche));white-space:nowrap;text-align:right}
  .shell .tbl.tbl-karten>tbody>tr[data-buero-key]:nth-child(even)>td:last-child{background:var(--tbl-grund-zebra,var(--flaeche))}
 }
+/* 23.12 · CSS-BUERO lot 3. Mein Konto : « E-Mail » et « Rolle » à la même hauteur, décollés de leur champ ; l'initiale se lit (2,36). */
+.rf-verwaltung-konto-foto>.av{color:var(--auf-akzent)}
+@media(min-width:641px){
+.rf-verwaltung-konto .rowbtns>.lbl>.inp{margin-top:5px}
+.rf-verwaltung-konto .rowbtns>.lbl>input.inp{min-height:44px}
+.rf-verwaltung-konto .rowbtns:has(>.lbl)>.btn-prim{min-height:44px}}
 `;

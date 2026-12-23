@@ -367,4 +367,10 @@ ${alle(".kf-item", "padding:12px 14px")}
  .dispo-plan .pa2-zeile>.pa2-was{flex:0 0 auto;min-width:0}
 }
 /* ---- fin HOTFIX Planungsassistent ---- */
+/* 23.12 · CSS-BUERO lot 3 (Tagesübersicht, Wochen-Übersicht) : l'icône est au milieu de sa pastille (le retrait commun de .sec-n
+   à icône s'ajoutait aux 40) ; « ablehnen » reste à côté de « bestätigen » (le vide du milieu gardait 18 lettres) ;
+   la carte du Zwilling ne colle plus à la carte du dessus. */
+.shell :is(.dispo-cockpit,.dispo-quartal,.wb-bilanz,.rf-dispo-postfach,.rf-dispo-datencenter,.rf-dispo-notation) .sec-n:has(> .sec-ic){padding:0}
+.dispo-cockpit .drow>.grow:empty{min-width:0}
+@media(min-width:641px){.content>:is(.dispo-cockpit,.dispo-quartal){margin-bottom:var(--sp-4)}}
 `;

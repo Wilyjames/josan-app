@@ -184,4 +184,9 @@ ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
  ${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}
 }
 /* ---- fin ANKER-css-seite-fuhrpark ---- */
+/* 23.12 · CSS-BUERO lot 3. Übergabe-Protokolle : un lien dans une note prend la couleur de la note (4,40) ; en sombre, les
+   libellés du filtre et « Noch kein … » étaient en gris fixe (3,36) ; le titre des écarts décollé de sa liste. */
+.shell .rf-fuhrpark .kf-abl.kf-hinweis .linkbtn:not(.del){color:inherit}
+.shell .fz-fb-filter label,.shell .fz-akte-leer{color:var(--tx-muted)}
+.fz-akte-alarme>b{margin-bottom:4px}
 `;
