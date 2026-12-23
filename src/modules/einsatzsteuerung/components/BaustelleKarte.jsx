@@ -25,8 +25,8 @@ const tafelLaden = () => import("../../projektierung/wochenplanBindung.js");
 
 /** Le champ du Kasten ouvert : la case du jour (`data-tag-i`), puis son champ. Rend false quand il n'est pas là. */
 function zumFeld({ d = null, feld }) {
-  const kasten = document.getElementById("k2-detail"), tag = kasten && d != null ? kasten.querySelector(`.k2-day[data-tag-i="${d}"]`) : null, wo = tag || kasten;
-  if (!wo) return false;
+  const kasten = document.getElementById("k2-detail"), tag = kasten && d != null ? kasten.querySelector(`.k2-day[data-tag-i="${d}"]`) : null, wo = d != null ? tag : kasten;
+  if (!wo) return false;   // le jour demandé n'est pas affiché : jamais le champ d'un autre jour
   const e = feld === "team" ? wo.querySelector('[data-anker="k2-funktion"]') || wo.querySelector(".k2-pers") : feld === "luecken" ? wo.querySelector('[data-anker="kasten.luecken"]') : wo.querySelector(`[data-anker="${feld === "kunde" ? "k2-kunde" : feld}"]`);
   const ziel = e || tag; if (!ziel) return false;
   ziel.scrollIntoView({ block: "center" });
@@ -69,7 +69,7 @@ function Karte({ week, bi, data, drole, statusMap = null, statusLaedt = false, n
     const ok = z.art === "ln" ? !!oeffneZiel && oeffneZiel({ view: "ln" }) !== false : z.art === "senden" ? zumSenden() : zumFeld(z);
     if (ok) return null;
     // Un seul jour est affiché : toute la semaine revient, puis le champ.
-    if (z.art === "feld" && tagZeigen) { tagZeigen(); setTimeout(() => zumFeld(z), 60); return null; }
+    if (z.art === "feld" && tagZeigen) { tagZeigen(); setTimeout(() => zumFeld(z), 200); return null; }
     return toast && toast(tt(z.art === "ln" ? "Die Leistungsnachweise sind für dein Profil nicht freigeschaltet." : "Plan senden ist für dein Profil nicht freigeschaltet."), "warn");
   };
   return (
