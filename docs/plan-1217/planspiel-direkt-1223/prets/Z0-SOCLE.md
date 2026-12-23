@@ -218,3 +218,22 @@ Ouvert : « Bestätigte Schichten ohne Leistungsnachweis » vu à 3 puis à 9 se
 Le tri se fait à la source commune (`zwillingZustand/zustand.js`, sous `zwilling:nach_planspiel_1223`) : Unterkunft lit toujours sa propre mesure, « Fehlende Rechnungen: mindestens 6 », dans les trois ordres d'ouverture essayés (79 chez la direction). QM et Teamleiter : 56 en ouvrant les premiers, catalogue présent. Tests : 773 verts, puis 282 verts sur 284 autour de la file ; les deux rouges (mz-1218, concept-reste-1213-rest) le sont déjà sur ddf6e4d22f1.
 
 **`c4/h98-pflichten-1223` @ 5153e2e0069** (remplace 456e411ea9b) : « Bestätigte Schichten ohne Leistungsnachweis » 3 ou 9. L'Einsatzleiter et Unterkunft publient un total de repli (6), les autres les Schichten nommées (3) ; la file additionnait. La liste précise l'emporte. Vu : 3 chez Direction, QM, LN-Management après l'Einsatzleiter. Les compteurs calculés au serveur (cloche, SQL) lisent encore les deux faits : pas touchés, pas vérifiés.
+
+## Une ligne par chose · `c4/h98-zeile-1223` @ 652dad5ced5 (ordre du Chef, 23.12., 19:40) · remplace 5f5a57012df et 8b85b739729
+- `ZnEintrag`, `ZnListe` : la ligne (titre · jour · lieu, trait rouge = urgent, bouton court) ; toucher la ligne ouvre la feuille avec la carte d'hier entière. Cinq lignes, puis « Alle zeigen (n) ». Mêmes props.
+- « Zurück » après la feuille revient à la liste (`kern/blattWeg.js`).
+- Verwaltung : une ligne par Baustelle et jour ; la feuille donne chaque personne et son document. **Le nom du document n'est donné qu'aux profils qui ont `dokumente.medizinisch.select`** (il peut être une visite médicale) : 5f5a57012df et 8b85b739729 le montraient à tous, ne pas les poser.
+- Images avant/après : `docs/plan-1217/compte4/bilder-Z0-ZEILE/`.
+
+Mesuré au banc à 360 × 780 (avant 07bb8ea76f3, après 8b85b739729), base inventée :
+
+| Écran | Choses entières sans défiler | Hauteur d'une chose | Hauteur de la page | Mots au premier écran |
+|---|---|---|---|---|
+| Mein Zwilling, Einsatzleitung | 2 → 5 | 218–257 → 52 px | 2197 → 1393 | 89 → 113 |
+| Mein Zwilling, Geschäftsführung | 2 → 9 | 218–280 → 52 px | 4487 → 2521 | 90 → 124 |
+| Mein Zwilling, Verwaltung | 2 → 5 | 192–273 → 52 px | 2676 → 1711 | 99 → 114 |
+| Lage, Einsatzleitung | 2 → 5 | 218–257 → 52 px | 4013 → 3073 | 72 → 94 |
+| Entscheidungen | inchangé (Z3) | – | 1953 → 1953 | 154 → 154 |
+
+Les mots du premier écran montent, car plus de choses y tiennent. La Lage garde ici son ancien ordre : le haut, « Bei dir » et la liste fermée en bas sont chez S5.
+Pas fait : suite complète, Safari, vrai téléphone, page Mitarbeiter (feuille sur feuille). La correction du droit médical est testée (15 profils), pas revue au banc.
