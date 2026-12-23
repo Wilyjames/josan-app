@@ -19,5 +19,6 @@ Branche `c4/app-srv-schnell-1223`. Mesures sur PostgreSQL 17.6 local, monde inve
 | 13 | 95 % sous 300 ms pour tous les appels sous charge | | 2 188 → 551 | MANQUE |
 | 14 | `netz_dossier_profil_lesen` calcule chaque dossier deux fois | 628000 | 265 dossiers inventés : 1 407 → 347 | FAIT, bancs voisins en cours |
 | 15 | `tagesbericht_netz_ereignisse_plan` : 15 000 appels de petites fonctions | Essayé (138 → 80), abandonné : il retirait le `search_path` vide que des bancs exigent | 138 | MANQUE |
+| 16 | `planspiel_fassung_platz` relit les rôles à chaque ligne des droits (trouvé par Z5-SERVER) | 629000 | 330 → 2,5 | FAIT, bancs voisins en cours |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.
