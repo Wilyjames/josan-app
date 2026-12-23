@@ -888,7 +888,7 @@ const _planungRepositoryRoh = {
   //  17 h 52, la KW 42 du classeur 8 effacée). Un lecteur qui ne remplace pas
   //  l'écran passe `{ basis: false }` ; l'écran qui adopte une semaine lue
   //  ainsi la retient par `planBasisUebernehmen`.
-  async readWeek(tag, { basis = true } = {}) { const { ohneKv = false } = arguments[1] || {};   /* P122 : option lue comme writeWeekZusammengefuehrt lit les siennes — la signature ne bouge pas (bancs sim5 et umzug d9 la citent) */
+  async readWeek(tag, { basis = true } = {}) { const { ohneKv = false } = arguments[1] || {}; const vor = !basis && !ohneKv ? vorgelesen(tag) : null; if (vor) return vor.w;   /* P122 : option lue comme writeWeekZusammengefuehrt lit les siennes — la signature ne bouge pas (bancs sim5 et umzug d9 la citent) */
     if ((await planungBackendBereit()) !== "tables") {
       const w = await kv.readWeek(tag); kvPanneWerfen(tag, w);   // F23 : une lecture tombée n'est pas une semaine absente
       if (basis) basisMerken(tag, w);             // W2 : la base de la fusion
@@ -1315,7 +1315,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       const p = kvWerte["plan:week:" + tag];
       const ausKv = p ? unpackWeek(p) : null;
       if (!tables) { if (basis) basisMerken(tag, ausKv); je.set(tag, ausKv); return; }
-      const w = ausTab.get(tag);
+      const w = ausTab.get(tag); if (wochenNachlesenAn() && (w || !kvPanneFuer(tag))) planAusGeraetVorbei(tag);   // K11 23.12 : le serveur a répondu, la semaine n'est plus la copie de l'appareil (comme readWeek)
       const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
@@ -1323,7 +1323,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
   }));
   if (tables) funklochAlleNachholen(); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12
 }
-import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
+import { vorgelesen, wochenNachlesenAn } from "../../lib/wochenNachlesen1223.js"; import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
 export function _wochenTuerFuerBank() { _wochenTuerFehlt = false; }
 
