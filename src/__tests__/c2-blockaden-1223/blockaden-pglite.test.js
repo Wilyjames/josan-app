@@ -293,6 +293,15 @@ describe("F · la requête de preuve pour COORD2 (blockaden-1223-NACHWEIS.sql)",
   });
 });
 
+describe("G · la lecture du registre (blockaden-1223-LECTURE.sql)", () => {
+  it("compte les pièces sans rattachement ouvert ; un rattachement clos ne compte pas, une pièce effacée non plus", async () => {
+    const setzen = (k, v) => q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);
+    await setzen("state:dokumentregister", [["a", "tb"], ["b", "tb"], ["c", "tb"], ["d", null], ["x", "tb", true]].map(([wurzel, modul, geloescht = false]) => ({ wurzel, geloescht, herkunft: { modul } })));
+    await setzen("state:dokumentregister_zeiger", [{ wurzel: "a", herkunft: "quelle", geschlossenAm: null }, { wurzel: "b", herkunft: "vorschlag", geschlossenAm: "2026-12-01T00:00:00Z" }]);
+    expect(await q(lies("docs/plan-1217/compte2/besoins/blockaden-1223-LECTURE.sql"))).toEqual([{ modul: "tb", im_register: 3, durchsuchbar: 2, je_vorgeschlagen: 1 }, { modul: "ohne Modul", im_register: 1, durchsuchbar: 1, je_vorgeschlagen: 0 }]);
+  });
+});
+
 describe("D · retour", () => {
   it("inverses dans l'ordre, puis re-aller", async () => {
     const lesen = "select md5(pg_get_functiondef('public.zwilling_fakten_lesen()'::regprocedure)) || md5(pg_get_functiondef('public.netz_motor_empfaenger(integer,text,date)'::regprocedure)) r", mit = await eins(lesen);
