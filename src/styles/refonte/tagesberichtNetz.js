@@ -21,6 +21,4 @@ export const REFONTE_TAGESBERICHT_NETZ_CSS = `
 .shell button.tb-hinweis > .tb-netz-ic{margin-inline-end:.35em}
 /* Q10 (13.12) : en sombre, le bouton principal or des écrans Team (« Auftrag senden », Abläufe, Stamm…) prenait --tbd-ink (clair) sur l'or = 1,5:1 ; l'encre de l'or, comme partout (--akzent-tinte). tagesbericht.js est figé à l'octet avant le bloc premium, d'où la règle ici, plus spécifique (0,6,0 > 0,5,0). */
 [data-theme=dark] .tb-modul[data-design] .tb-knopf.tb-knopf-prim.tb-knopf-prim{color:var(--akzent-tinte)}
-/* 23.12 · CSS-BUERO : « Wird geladen … » garde un écran de place, la suite ne saute plus (principe de .skel-lade). */
-@media (min-width:768px){.tb-mz>.tb-hinweis[role="status"]:last-child{margin-bottom:100vh;margin-bottom:100svh}}
 `;
