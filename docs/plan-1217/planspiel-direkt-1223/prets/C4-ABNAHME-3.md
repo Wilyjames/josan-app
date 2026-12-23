@@ -735,3 +735,10 @@ Relevé sur ebee4f56005, seize profils, 19 types dont 2 médicaux, 33 documents 
 - On y lit par type : numéro, nom (« Psychologische Untersuchung », « Bahnarzt-Untersuchung »), Pflicht oui/non, jours d'alerte, Kategorie, fonctions qui l'exigent. Aucune personne, aucune date, aucune note.
 - La même liste reste sur l'appareil (`spiegel:state:verwaltung`), avec le même filtre.
 - À l'écran, ces noms sont déjà remplacés par « Pflichtuntersuchung » pour qui n'a pas le droit (`medizinSicht.js`) : le vrai nom n'est que dans la réponse du serveur.
+
+### Filtre médical du serveur, 94bf3f9e5c9 (20261223672000), 23:12 UTC
+Joué dans la base du banc, avec l'app de production 3e990376b56 (clés H96), qui publie encore le nom : 17 puis 22 faits le portent. Données inventées.
+- **Réponses du serveur : aucun défaut vu.** Teamleiter, Einsatzleitung, QM, Mitarbeiter : le nom n'est plus dans aucune réponse de faits. En plus, toutes les lectures sans paramètre ouvertes aux comptes (354, dont 262 à 269 répondent) : 0 avec le nom chez QM, Einsatzleitung, Teamleiter, LN-Beauftragte ; le Mitarbeiter ne lit que son propre document. Tables lues en direct : 0.
+- Le document ordinaire reste nommé.
+- **DÉFAUT M1, dans l'app de production, pas dans le filtre** : `/lage`, carte « Fristen, die eine Kette brauchen » : Teamleiter et Einsatzleitung lisent « Bahnarzt-Untersuchung · Frist 23.12.2026 · 13 Schichten betroffen », une ligne par personne, sans le nom de la personne sur la ligne. Le nom vient de la liste des types (`mitNachweisErinnerungen`, `lib/ketten/erneuerung.js`). Prochaine version : à l'essai.
+- Non fait : préavis des documents dans la cloche (les gardiens n'en ont créé aucun au banc : les documents n'étaient que dans state:verwaltung) ; lu dans le code seulement : le texte pour l'Einsatzleitung dit « Ein Nachweis », le nom va à `dispo:verwaltung` et à la personne elle-même.
