@@ -28,7 +28,8 @@ describe("le menu", () => {
     expect(auditProbeNav(NAV, MENU, null)).toBe(NAV);
   });
   it("dans SMART, à la place du lien vers la Mappe ; la Mappe reste dans QUALITÄT", () => {
-    _readFromFuerBank(AN);
+    _readFromFuerBank(AN); expect(auditProbeNav(NAV, [...MENU, AUDIT_PROBE_ANSICHT], null)).toBe(NAV);   // sans sa clé : le menu ne change pas (ordre du Chef, 23.12.)
+    _readFromFuerBank({ ...AN, "nav:audit_probe_1223": "an" });
     const n = auditProbeNav(NAV, [...MENU, AUDIT_PROBE_ANSICHT], null);
     expect(n[0][1].map((x) => x[0])).toEqual(["lage", "auditprobe"]); expect(n[1]).toBe(NAV[1]); expect(auditProbeTitel("auditprobe")).toBe("Audit-Probe"); expect(auditProbeTitel("plan")).toBeNull();
   });

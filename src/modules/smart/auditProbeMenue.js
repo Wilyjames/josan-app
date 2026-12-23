@@ -7,6 +7,7 @@
 //  Clé josan:zwilling_eins_1223 ET smart.radar_lage ; l'une éteinte : les tableaux REÇUS, les mêmes.
 // ============================================================
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 import { radarAn, radarRecht } from "./radarRepository.js";
 
 export const AUDIT_PROBE_ANSICHT = "auditprobe";
