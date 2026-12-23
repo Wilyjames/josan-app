@@ -38,7 +38,9 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 #leiste .an,#leiste .an:hover{color:var(--gold);background:var(--p3)}
 #leiste .an:before{content:"";position:absolute;left:-8px;top:10px;bottom:10px;width:2px;border-radius:0 2px 2px 0;background:var(--gold)}
 #leiste .zahl{top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;border-radius:99px;font-size:11px;font-weight:600;line-height:1;background:var(--gold);color:#1c1403;box-shadow:0 0 0 2px var(--p1)}
-#rahmen.menue #leiste button{font-size:14px;height:44px}#rahmen.menue #leiste span.t{font-size:14px}
+/* Offen liegt die Leiste über der Seite. Kopf und Stadt behalten ihren Platz: Vorher rutschten sie in die schmale Spalte, und die Stadt war weg. */
+@media(min-width:951px){#rahmen:not(.voll)>header{grid-column:2;grid-row:1}#rahmen:not(.voll)>#flaeche{grid-column:2;grid-row:2}}
+#rahmen.menue #leiste{width:264px;background:var(--p1);box-shadow:var(--hebe2);gap:2px;z-index:30}#rahmen.menue #leiste button{font-size:14px;height:44px;font-weight:450;color:var(--txt2)}#rahmen.menue #leiste .an{color:var(--gold)}#rahmen.menue #leiste .an:before{left:-12px}#rahmen.menue #leiste .zahl{position:static;order:3;margin-left:auto;height:18px;min-width:18px;box-shadow:none}#rahmen.menue #leiste span.t{font-size:14px}
 
 /* ---- Zahlen, darunter die Farben, rechts das Werkzeug ---- */
 #werte{padding:var(--a3) 0}.wert{padding:0 var(--a4) 0 18px;border-right:1px solid var(--haar);border-radius:0}.wert:hover{background:none}.wert:hover small{color:var(--txt)}
