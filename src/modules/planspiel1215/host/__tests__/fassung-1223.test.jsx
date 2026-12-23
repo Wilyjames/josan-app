@@ -67,6 +67,15 @@ describe("PLANSPIEL-FASSUNG 1223 · le bouton de l'écran Planspiel", () => {
     const gestern = r(h(Gestern, {}));
     for (const drole of ["mitarbeiter", null, "irgendwer"]) expect(await html({ [PS]: "an", [KEY]: "an" }, drole)).toBe(gestern);
   });
+  it("③b planspiel:fassung_alle_profile_1223 : « an » ouvre les 13 autres, une liste seulement ses profils ; sans planspiel:fassung_1223 rien", async () => {
+    const ALLE = "planspiel:fassung_alle_profile_1223", andere = BUERO.filter((d) => d !== "chefin" && d !== "master"), auf = async (k, d) => (await html({ [PS]: "an", ...k }, d)).includes(KNOPF);
+    const { profilOffen, fassungFuer } = await import("../fassungRecht1223.js"), offen = (wert) => BUERO.concat("mitarbeiter", "", "irgendwer").filter((d) => fassungFuer(d, () => true, () => ({ [ALLE]: wert })));
+    expect(andere).toHaveLength(13); expect(offen("an")).toEqual(BUERO);
+    expect(offen("einsatzleiter, verwaltung").sort()).toEqual(["chefin", "einsatzleiter", "master", "verwaltung"]); expect(offen("mitarbeiter,einsatz")).toEqual(["chefin", "master"]);
+    for (const wert of ["aus", "AN", "", "ein", true, 1, null, undefined, ["lnb"]]) expect(offen(wert)).toEqual(["chefin", "master"]);
+    expect(profilOffen("lnb", () => { throw new Error("carte illisible"); })).toBe(false); expect(fassungFuer("lnb", () => false, () => ({ [ALLE]: "an" }))).toBe(false);
+    expect(await auf({ [KEY]: "an", [ALLE]: "an" }, "qm")).toBe(true); expect(await auf({ [KEY]: "an", [ALLE]: "verwaltung" }, "verwaltung")).toBe(true); expect(await auf({ [KEY]: "an", [ALLE]: "verwaltung" }, "qm")).toBe(false); expect(await auf({ [ALLE]: "an" }, "qm")).toBe(false); expect(await auf({ [KEY]: "an", [ALLE]: "an" }, "mitarbeiter")).toBe(false);
+  });
   it("④ AN sans le Planspiel : rien", async () => {
     const gestern = r(h(Gestern, {}));
     for (const k of [{ [KEY]: "an" }, { [KEY]: "an", [PS]: "aus" }]) expect(await html(k, "chefin")).toBe(gestern);
@@ -100,7 +109,8 @@ describe("PLANSPIEL-FASSUNG 1223 · le bouton de l'écran Planspiel", () => {
   });
   it("⑦ le droit : sonder.vollzugriff, jugé comme à la Zentrale ; le montage complète deux lignes de PlanspielTor.jsx, sans ligne de plus", async () => {
     const k = fs.readFileSync(path.join(HIER, "../fassungKnopf1223.jsx"), "utf8");
-    expect(k).toContain('return allumee && rechtOderListe1219("sonder.vollzugriff", profil == null ? "" : String(profil), PLANSPIEL_LEITUNG);');
+    expect(k).toContain("fassungZeigen = (profil, an = fassungAn) => fassungFuer(profil, an)");
+    expect(fs.readFileSync(path.join(HIER, "../fassungRecht1223.js"), "utf8")).toContain('return allumee && (rechtOderListe1219("sonder.vollzugriff", p, PLANSPIEL_LEITUNG) || profilOffen(p, karte));');
     const { PLANSPIEL_LEITUNG } = await import("../schalter.js");
     expect([...PLANSPIEL_LEITUNG]).toEqual(["chefin", "master"]);
     const { fassungZeigen } = await import("../fassungKnopf1223.jsx");

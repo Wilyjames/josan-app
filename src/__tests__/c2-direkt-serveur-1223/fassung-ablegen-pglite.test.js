@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, SPALTEN } from "../m2-s-droits/_welt.js";
+import { LEITUNG, BUERO } from "../../modules/planspielFassung/direkt/rechte.js";
 import { FENSTER_LESER, OHNE_AUFTRAG, SCHREIBT_NUR_AUFTRAG } from "../../modules/planspielFassung/direkt/leseFenster.js";
 
 // 20261223120000 (C2-PLAN-ABNAHME) : chaque compte a sa place « fassung.compte.droits » ; ces épreuves jouent donc une suite d'envois d'UN compte (les deux comptes : fassung-je-konto-pglite.test.js).
@@ -21,12 +22,12 @@ afterAll(async () => { if (W) await W.close(); });
 
 for (const typ of ["text", "jsonb"]) describe(`planspiel_fassung_ablegen · inhalt ${typ}`, () => {
   const roh = (s) => (typ === "text" ? s : JSON.stringify(s));
-  it("Leitung allein : jedes andere Konto 42501, nichts geschrieben", async () => {
+  it("das Büro (20261223149000), jedes Profil : jedes andere Konto 42501, nichts geschrieben", async () => {
     await tabelle(typ);
     const darf = [];
     for (const wer of SPALTEN) { const c = await code(legen(wer, { d1: "A" }, "0 seconds", "rolle-" + wer)); if (c === "ok") darf.push(wer); else expect(c, wer).toBe("42501"); }
-    expect(darf.sort()).toEqual(["chefin", "master"]);
-    expect((await W.query("select distinct split_part(fassung, '.', 1) f from public.planspiel_fassung order by 1")).rows.map((x) => x.f)).toEqual(["rolle-chefin", "rolle-master"]);
+    const buero = [...LEITUNG, ...BUERO].sort(); expect(darf.sort()).toEqual(buero);
+    expect((await W.query("select distinct split_part(fassung, '.', 1) f from public.planspiel_fassung order by 1")).rows.map((x) => x.f)).toEqual(buero.map((p) => "rolle-" + p));
   });
   it("alles oder nichts, nie zurück, die Zeit der Lesung", async () => {
     await tabelle(typ);

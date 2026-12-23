@@ -7,6 +7,7 @@ import { frischEreignis } from '../../../../lib/frische.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../../lib/leseFehler.js'
 import { setVerlaufAkteur } from '../../../../lib/verlauf.js'
 import { rechteLaden } from '../../../../lib/rechte.js'
+import { medizinProfilSetzen } from '../../../verwaltung/medizinUrteil.js'
 import { alleTeile } from '../lauf.js'
 import { kontextNeu, berlin } from '../kontext.js'
 import { AUS_SCHALTER } from './vorrat.js'
@@ -27,7 +28,8 @@ export const klar = (x) => { try { return structuredClone(x) } catch { return x 
 const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
 const VORAB_ROLLEN = ['chefin', 'master']
 export async function motorStarten({ profil, karte, akteur, geliehen, rechte: schonGelesen, fragen, senden }) {
-  fensterNurLesend(istLesen); karteSetzen(karte); setVerlaufAkteur(akteur); leihe(geliehen)
+  // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, un Nachweis que le serveur ne montre pas à ce profil passerait pour « en ordre »
+  fensterNurLesend(istLesen); karteSetzen(karte); setVerlaufAkteur(akteur); medizinProfilSetzen(profil); leihe(geliehen)
   // ce que le moteur demande toujours part maintenant, d'un coup ; les Teile le trouvent en route ou déjà là (vorrat.js)
   VORRAT.an = () => !schalterAn(AUS_SCHALTER); const V = VORRAT.dieser, basis = String(supabase.rest.url).replace(/\/rest\/v1\/?$/, '')
   // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher

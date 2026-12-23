@@ -22,7 +22,7 @@ const karte = (a = T) => renderToStaticMarkup(createElement(AntragKarte, { a, sa
 
 const SD = { mitarbeiter: [{ id: "t-ole", name: "Ole Brandt", funktionen: ["200 HELFER"] }, { id: "t-ina", name: "Ina Kessler", funktionen: ["300 SAS"] }] };
 const S = (x = {}) => ({ gefunden: true, funktion: "300 SAS", zweitfunktion: "", datum: "2026-12-16", baustelle: "Bf Talheim", einweisungPflicht: false, ...x });
-const urteil = (ziel, schicht, qualis = []) => tauschPruefen({ antrag: { zielMitarbeiterId: ziel }, schicht, stammdaten: SD, qualis });
+const urteil = (ziel, schicht, qualis = []) => tauschPruefen({ antrag: { zielMitarbeiterId: ziel }, schicht, stammdaten: SD, dokumente: { dokumentTypen: [], maDokumente: [] }, qualis });
 
 describe("AUS — la carte d'hier", () => {
   it("aucune section de vérification, Genehmigen libre après la Zusage", () => {
@@ -67,7 +67,7 @@ describe("AN — la carte de la Disposition", () => {
     const an = renderToStaticMarkup(createElement(TauschPruefungKarte, { urteil: u, darfBestaetigen: true, bestaetigt: true }));
     expect(an).toContain('aria-checked="true"');
     const best = urteil("t-ina", S({ einweisungPflicht: true }));
-    const fertig = tauschPruefen({ antrag: { zielMitarbeiterId: "t-ina" }, schicht: S({ einweisungPflicht: true }), stammdaten: SD, qualis: [], bestaetigt: { von: "Einsatzleitung" } });
+    const fertig = tauschPruefen({ antrag: { zielMitarbeiterId: "t-ina" }, schicht: S({ einweisungPflicht: true }), stammdaten: SD, dokumente: { dokumentTypen: [], maDokumente: [] }, qualis: [], bestaetigt: { von: "Einsatzleitung" } });
     expect(best.ok).toBe(false);
     expect(fertig.stufe).toBe(STUFE.OK);
     const html = renderToStaticMarkup(createElement(TauschPruefungKarte, { urteil: fertig, darfBestaetigen: true, schonBestaetigt: { von: "einsatzleiter" } }));

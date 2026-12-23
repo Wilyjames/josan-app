@@ -195,9 +195,9 @@ export function planFolgen(data, opts = {}) { return dokumenteInvalidierungBuend
 export function planAnlassBleibt(anlass, bilanz) {
   return anlass === "plan" && !!bilanz && !!(bilanz.nichtGemessen || bilanz.geraetUebersprungen || bilanz.ohneRecht || (bilanz.ln && bilanz.ln.refus && bilanz.ln.refus.length) || (bilanz.checkliste && bilanz.checkliste.refus && bilanz.checkliste.refus.length)); // AUDIT 12-5 : ein gescheitertes Schreiben (refus) ist auch nichts Geschriebenes
 }
-/** Une lecture d'app_config est partie et aucune carte n'est là, même après l'attente bornée (4 s) de la première lecture. Hors équipe, démo, bancs sans lecture : faux. */
+/** Une lecture d'app_config est partie et app_config n'a jamais répondu, même après l'attente bornée (4 s) de la première lecture. Hors équipe, démo, bancs sans lecture : faux. */
 async function schalterKarteFehlt() {
-  try { const { konfigAusstehend, konfigWarten } = await import("../../data/backendFlag.js"); if (!konfigAusstehend()) return false; await konfigWarten(); return konfigAusstehend(); }
+  try { const { karteFehlt, konfigWarten } = await import("../../data/backendFlag.js"); if (!karteFehlt()) return false; await konfigWarten(); return karteFehlt(); }
   catch { return false; }
 }
 /** HOTFIX LN-ZEITRAUM 11.11 — L'INTERRUPTEUR « SUR COMMANDE » (app_config

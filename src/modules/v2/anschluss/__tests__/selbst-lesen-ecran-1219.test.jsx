@@ -110,8 +110,8 @@ export const appStandSelbst = () => {
     { nachher: "}).daten, [an, stand, leser, selbst]);", vorher: "}).daten, [an, stand, leser]);" },
     // C2-ROUGES-URGENT (21.12) : C2-WOCHE d816a64da40 (fix:v2_wochenplan_selbst_1221) lit `stand` AVANT `r` et l'ajoute aux
     // dépendances de `r` ; son commentaire nomme le lot voisin. Comme pour QuellenBand : l'avant = sans les deux lots (lignes d'avant d816a64da40^).
-    { nachher: "  const stand = useAppStand();   // (fix:v2_wochenplan_selbst_1221 : lu AVANT r — un nouveau relais relit la porte de confirmation ; AUS : même r)\n  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage, stand]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré\n",
-      vorher: "  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré\n  const stand = useAppStand();\n" },
+    { nachher: "  const stand = useLaufRuhig(useAppStand(), heuteIso());   // (fix:v2_wochenplan_selbst_1221 : lu AVANT r — un nouveau relais relit la porte de confirmation ; AUS : même r)\n  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage, stand]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré\n",
+      vorher: "  const r = useMemo(() => { if (lage == null) return null; try { return ohneUngeleseneBestaetigung(lage); } catch { return null; } }, [lage]);   // T4 : le résultat déposé par l'hôte ; R2 I161b (AUS : même objet) ; sans hôte : rien de mesuré\n  const stand = useLaufRuhig(useAppStand(), heuteIso());\n" },   // + C2-VITESSE (23.12, perf:app_tempo_1223) : useLaufRuhig dans les deux, un AUTRE lot (AUS : le même objet)
   ],
 });
 /** L'arbre moins la liste fermée : chaque bloc trouvé EXACTEMENT une fois, sinon NON PROUVÉ. */
