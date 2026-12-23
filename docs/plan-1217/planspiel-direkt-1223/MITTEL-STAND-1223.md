@@ -7,23 +7,19 @@ Une seule : `direkt/lesesicht.js` (C2-PROFILE13). Les lecteurs lisent avec `K.pr
 - `leseMehr` ajoute l'écran Unterkunft à la lecture : la Geschäftsführung n'a pas ce menu, et lire « comme elle » fermait les Betten à tous. Clé éteinte : rien ne change.
 - Le serveur refuse sans erreur (zéro ligne, ou une clé sans certains champs). `host/serverSicht1223.js` relit sa réponse, et la carte dit « für dein Profil nicht freigegeben ». Avant, elle disait « nicht eingetragen », « noch keine Note », « noch nicht übergeben ».
 
-## Les 15 profils (arrivé / dans l'app)
-Véhicule 75/75, Material 84/84, Bett 21/21, Kraftstoff 54/54, Fahrgemeinschaft 16/16, personne 75/75, Leistungsnachweise et Rückmeldungen 186/186 : lus par les 15 profils.
-| Profil | Tankbeleg en comptabilité | Urlaub | Bewertung | Kosten ohne Baustelle |
-|---|---|---|---|---|
-| master, chefin, lohn | lu | lu | lu | lu |
-| teamleiter, einsatzleiter, qm | refusé par le serveur | lu | lu | lu |
-| verwaltung | refusé | lu | refusé | lu |
-| statistiker, projektmanager | refusé | refusé | refusé | lu |
-| kraftstoff | lu | refusé | refusé | refusé en partie |
-| unterkunft, fahrgemeinschaft, fuhrpark, material, lnb | refusé | refusé | refusé | refusé en partie |
+## Les 15 profils (arrivé / dans l'app), avec 20261223156000
+Véhicule 75/75, Material 84/84, Bett 21/21, Kraftstoff 54/54, comptabilité des Tankbelege 12/12, Fahrgemeinschaft 16/16, personne 75/75, Urlaub 8/8, points de la Bewertung 33/33, Leistungsnachweise et Rückmeldungen 186/186 : lus par les 15 profils.
+| Reste fermé par le serveur | Pour qui | Ce que dit la carte |
+|---|---|---|
+| Stellungnahme : reçue ou non | tous sauf master, chefin, teamleiter, einsatzleiter, lohn, qm | « für dein Profil nicht freigegeben » |
+| Libellé d'un coût de la Verwaltung (texte libre) | unterkunft, fahrgemeinschaft, kraftstoff, fuhrpark, material, lnb | le montant et le jour, sans libellé |
 
 Chaque refus se lit sur la carte. Fermés exprès, pour tous : paie d'une personne, pièces médicales, textes libres (Grund, Stellungnahme, commentaire) ; la carte dit au plus « Grund eingetragen ».
-Demandes au réseau par ouverture : 140 à 144 selon le profil.
+Demandes au réseau par ouverture : 140 à 145 selon le profil.
 Refaire : `node scripts/planspiel-direkt-1223/anschluss-mittel.mjs --karte <CLES.tsv> --drole <profil> --alles`
 
 ## Reste ouvert
-- Décision de 16:53 pas encore tenue par le serveur : `state:verwaltung.urlaubKonto`, `state:verwaltung.kostenPositionen`, `state:notation` (points), table `kraftstoff_lexoffice_belege`. Ni 20261223149100 ni 20261223659100 ne les ouvrent. Il faut une lecture par champ : ouvrir ces clés entières laisserait sortir des textes libres. Aucune migration faite ici.
+- Déployer `20261223156000` après 149100 ; elle ne s'ouvre qu'avec 160000 et 659100 en place. Pas encore appliquée à la production. La Stellungnahme « reçue ou non » n'était pas dans la décision : laissée fermée.
 - Clé éteinte : remesuré pour Material et Unterkunft (chacun lit ses cartes, le reste dit « nicht freigegeben »), pas pour les 13 autres.
 - Pas regardé dans le navigateur depuis ce lot : les phrases « nicht freigegeben », « ohne eingetragene Fahrt », les cartes QM et LN.
 - Rouges déjà présents dans h97b (cc6d009ed1c), pas de ce lot : katalog1217, ablaeufe-v2-1216, kern-seite, rundgang-recette-1221, univers-nur-bild-aus-1220, innen-real-1220, innen-w3-1222, inventar, darf-handeln-1223.
