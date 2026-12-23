@@ -5,6 +5,7 @@
 //   · Une Schicht passée : la Meldung qui la préparait n'a plus d'objet (SCHICHT_VORBEI). La page le voit tout de suite, sans attendre le serveur.
 //   · Une Auskunft et une « info » : lues, elles ont fait leur travail. Une « info » n'a jamais de Frist.
 //   · OHNE_SCHLUSS : aucune donnée de l'app ne dit quand c'est réglé, et la cloche n'offre que « lire » : lue = réglée. Le fait reste dans la Lage.
+//   · Un message (chat, équipe, WhatsApp) : l'app le tient pour fini une fois lu (ereignisse.js, chatNachrichtNotifs) ; lu = réglé. Ce qui demande une réponse a sa propre sorte.
 //   · Le reste : tant que rien ne l'a réglé, la Meldung reste, même lue. « kritisch » attend l'accusé.
 // ============================================================
 import { bekannterName, istAuskunft } from "./signalName.js";
@@ -20,7 +21,8 @@ export const SCHICHT_VORBEI = woerter(`bestaetigung_erinnerung bestaetigung_offe
 export const OHNE_SCHLUSS = woerter(`adresse_pruefen assistent_wache_eingetreten aufgabe_organisation bericht_gemeldet buero_pruefung kraftstoff_fehlendes_geld kraftstoff_rueckzahlung
   krank_aus_durchfuehrung krank_im_urlaub ln_abgelehnt ln_abgelehnt_eskalation ln_akzeptanz_zurueck ln_akzeptiert ln_entkoppelt ln_eskalation ln_kw_geoeffnet ln_unterwegs_reexamen
   material_baustelle_entfallen material_offen_nach_austritt material_uebergabe_fehlgeschlagen material_verbrauch_abweichend nachtrag_abrechenbar psa_lieferung_storniert
-  schicht_nicht_durchgefuehrt schicht_problem tankbeleg_differenz tankbeleg_korrektur urlaub_freigabe whatsapp_rueckmeldung`);
+  schicht_nicht_durchgefuehrt schicht_problem tankbeleg_differenz tankbeleg_korrektur urlaub_freigabe whatsapp_rueckmeldung
+  chat_nachricht dispo_nachricht team_nachricht nachricht mitteilung whatsapp_eingang`);
 const VORBEI = new Set(SCHICHT_VORBEI), OHNE = new Set(OHNE_SCHLUSS);
 
 const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); if (Number.isNaN(d.getTime())) return null; d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
@@ -34,9 +36,19 @@ export function einsatzTag(z) {
 const prio = (m) => txt(m && m.prioritaet).toLowerCase();
 /** Une « info » ne bloque jamais : elle attend d'être lue, sans Frist. */
 export const nurInfo = (m) => prio(m) === "info";
+/** Le chantier et le jour d'une Absage, écrits par l'app en tête du texte (« ✋ ABSAGE · Chantier · Di 22.12.: … »). La raison n'est jamais lue : elle peut parler de santé. */
+export function absageVon(m) {
+  const t = txt(m && m.typ) === "ma_absage" && /^✋\s*ABSAGE\s*·\s*(.*?)\s*·\s*[^·:]*?(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?=\D|$)/.exec(txt(m.text)); if (!t) return null;
+  const d = new Date(m.created_at), da = Number.isNaN(d.getTime()) ? "" : berlinTag(d), z = (n) => String(n).padStart(2, "0"), am = (j) => `${j}-${z(t[3])}-${z(t[2])}`;
+  if (!t[4] && !da) return null;
+  let tag = t[4] ? am(t[4].length === 2 ? `20${t[4]}` : t[4]) : am(da.slice(0, 4)); if (!t[4] && tag < plus(da, -30)) tag = am(+da.slice(0, 4) + 1);   // envoyée en décembre pour janvier
+  return { baustelle: t[1], tag };
+}
+/** Qui a envoyé un Notfall-Standort : son nom, écrit par l'app en tête du texte. */
+export const notfallVon = (m) => (txt(m && m.typ) === "ma_notfall" && (/NOTFALL-STANDORT von (.+?): /.exec(txt(m.text)) || [])[1]) || null;
 /** La Schicht que la Meldung préparait est passée (`tag` : le jour civil de Berlin). */
 export function schichtVorbei(m, tag = berlinTag(new Date())) {
-  const t = VORBEI.has(txt(m && m.typ)) && einsatzTag(m.ziel);
+  const t = VORBEI.has(txt(m && m.typ)) ? einsatzTag(m.ziel) : (absageVon(m) || {}).tag;
   return !!t && !!tag && t < tag;
 }
 /** L'affaire est-elle réglée ? La seule réponse de la maison « Störungen », de la cloche et de la Sammelmeldung. */
