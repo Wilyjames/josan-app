@@ -14,6 +14,7 @@ import { siplaModell } from "../siplaModell.js";
 import { dossierAnlegen, korrigieren, optionSetzen, planVon } from "../dossier.js";
 import { schulfall } from "./siplaFixture.js";
 import { AUSTAUSCH_FORMAT, AUSTAUSCH_SCHEMA, dossierExport, dossierImport, exportText, kanonisch, pruefsummeVon, sha256Hex } from "../austausch.js";
+import { druckText } from "../druckText.js";
 import { austauschDateien, blaetterCsv, csvText, hinweiseCsv, schichtenCsv, stuecklisteCsv, tabelle31Csv } from "../austauschCsv.js";
 import { AUSTAUSCH_TEXT, austauschText } from "../hinweisTextAustausch.js";
 
@@ -31,6 +32,9 @@ const rein = (json, mehr = {}) => dossierImport(json, { neueId: "d-neu", akteur:
 /** Un fichier retouché à la main, avec une somme recalculée (donc « honnête »). */
 const mitSumme = (huelle, aendern) => { const h = JSON.parse(JSON.stringify(huelle)); aendern(h.inhalt.dossier, h); h.pruefsumme = pruefsummeVon(h.inhalt); return h; };
 
+describe("PDF : arrondi vers le haut", () => {
+  it("⌈…⌉ s'écrit en mots, jamais en « ? »", () => { expect(druckText("n = ⌈L ÷ 2a⌉ + 1")).toBe("n = aufgerundet (L ÷ 2a) + 1"); });
+});
 describe("la somme de contrôle", () => {
   it("SHA-256 : vecteurs de FIPS 180-4", () => {
     expect(sha256Hex("abc")).toBe("ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
