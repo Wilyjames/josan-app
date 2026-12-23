@@ -53,7 +53,7 @@ async function porte(aufruf, { toast, ok }) {
 
 // R3.3 — `darfSchreiben` : die Porte des Registers (Wache « dateien ») lehnt
 // Rollen ohne dieses Recht ab ; ihre Knöpfe erscheinen dann nicht (QM liest).
-export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true, deckungFehlt = null, drole = "", neuBerechnen = null, auffaelligkeiten = null, kandidaten = [], dokName = null }) {
+export default function DatencenterSituationen({ situationen, zielName, akteur, weeks, toast, onFiche, registerFehler, darfSchreiben = true, drole = "", neuBerechnen = null, auffaelligkeiten = null, kandidaten = [], dokName = null }) {
   const [laeuft, setLaeuft] = useState(null);
   // K3/fn-datencenter : le plan OUVERT (un instantané : il survit à la ligne qui
   // disparaît quand sa première étape est faite) et les étapes déjà confirmées.
@@ -176,7 +176,7 @@ export default function DatencenterSituationen({ situationen, zielName, akteur, 
           <span className="dc-zahl">{s.deckung ? s.deckung.length : "—"}</span>
         </div>
         {s.deckung === null
-          ? <div className="empty vw-leer">{deckungFehltText(deckungFehlt) || tt("Nicht gemessen: Plan, Personal oder Verwaltung sind nicht gelesen.")}</div>
+          ? <div className="empty vw-leer">{deckungFehltText(s.deckungFehlt) || tt("Nicht gemessen: Plan, Personal oder Verwaltung sind nicht gelesen.")}</div>
           : !s.deckung.length
             ? <div className="empty vw-leer">{tt("Für die geplanten Einsätze ist keine Pflicht offen.")}</div>
             : <ul className="dc-liste">

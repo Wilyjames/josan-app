@@ -92,7 +92,7 @@ describe("② les écrans, clé AN", () => {
 describe("③ gardes", () => {
   const DATEIEN = ["src/modules/chat/components/DispoPosteingang.jsx", "src/modules/datencenter/components/DatencenterDossiers.jsx",
     "src/modules/datencenter/components/DatencenterView.jsx", "src/modules/ln/components/LnDossier.jsx", "src/modules/dispoteam/komm/KommTeam.jsx"];
-  const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen|jahrStelle\(|jahrStelle \}/;   // + fix:datum_jjjj_1222 (P4b, ordre COORD2 22.12 : TT.MM.JJJJ passe avant le gel)
+  const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen|jahrStelle\(|jahrStelle \}|quellenNamen/;   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom   // + fix:datum_jjjj_1222 (P4b, ordre COORD2 22.12 : TT.MM.JJJJ passe avant le gel)
   for (const p of DATEIEN) {
     it(`${p.split("/").pop()} : même nombre de lignes que ${BASIS}, chaque ligne changée porte la clé`, () => {
       const a = amBasis(p).split("\n"), n = lies(p).split("\n");

@@ -15,3 +15,12 @@ describe("nicht gelesene Quellen", () => {
     expect(html).toContain("Verwaltung"); expect(html).not.toContain("state:");
   });
 });
+
+describe("Situationen", () => {
+  it("nennt den Bereich, der für die Deckung fehlt", async () => {
+    const { situationenAus } = await import("../blicke.js");
+    const lage = { stand: { fehlendeQuellen: ["state:verwaltung"] }, faelle: null };
+    expect(situationenAus({ eintraege: [], zeiger: [], lage, stand: { fehlendeQuellen: [] } }).deckungFehlt).toEqual(["state:verwaltung"]);
+    expect(situationenAus({ eintraege: [], zeiger: [], lage: null, stand: { fehlendeQuellen: [] } }).deckungFehlt).toBeNull();
+  });
+});

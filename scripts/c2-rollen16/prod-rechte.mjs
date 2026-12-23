@@ -11,5 +11,7 @@ export async function prodRechtePosen(db) {
   await db.query("delete from public.role_permissions where permission = any($1::text[])", [rechte]);
   await db.query("insert into public.role_permissions (rolle, permission) select (x->>0)::public.rolle, x->>1 from jsonb_array_elements($1::jsonb) x on conflict do nothing", [JSON.stringify(alle)]);
   await db.exec("alter table public.role_permissions enable trigger user");
+  // PERSON=<erfundener Name> : das Konto « mitarbeiter » gehört dann dieser Person (ohne: die Aufsicht/Sakra der Welt).
+  if (process.env.PERSON) await db.query("update public.profiles set mitarbeiter_id = (select m->>'id' from public.app_state a, jsonb_array_elements(a.value::jsonb->'mitarbeiter') m where a.key = 'app:stammdaten' and m->>'name' = $1) where role = 'mitarbeiter'", [process.env.PERSON]);
   return `droits de production (${stand}) : ${alle.length} lignes, ${rechte.length} droits`;
 }
