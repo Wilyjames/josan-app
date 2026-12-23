@@ -3,6 +3,7 @@
 // lecture `planspiel_fassung_fakten` (la table est fermée au navigateur, et `zwilling_fakten_lesen` écrit et ne rend que les siens).
 import { wochenTag, de, iso } from '../faelle/regeln.js'
 import { kwVon } from '../kontext.js'
+import { zusammen } from '../klareSaetze.js'
 export const ORTP = Object.freeze({ einsatzleiter: 'einsatzleitung', projektmanager: 'projektmanager', teamleiter: 'teamleiter', lnb: 'berichte', fuhrpark: 'fuhrpark', verwaltung: 'verwaltung', qm: 'qm', kraftstoff: 'kraftstoff', unterkunft: 'unterkunft', fahrgemeinschaft: 'fahrgemeinschaft', material: 'material', statistiker: 'statistiker', chefin: 'chefin', master: 'administrator', lohn: 'lohn', mitarbeiter: 'mitarbeiter', sakra: 'sakra' })
 const T = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa']
 const std = (min) => (min == null ? null : Math.round(min / 6) / 10)
@@ -24,7 +25,7 @@ export function werkzeugBauen({ BAU, ST, K1216, ABL, VERLAUF, KO, WO, FUNKNAME, 
   const ablaufLaeuft = (p) => ({ id: p.ablauf, name: p.name, art: 'läuft', gemessen: true, vorgang: p.id, schritt: p.schritt.position, von: p.schritt.von, seit: p.seit, zustand: p.zustand, motive: (p.motive || []).map((x) => x.text), traeger: p.traeger ? { name: p.traeger.name, text: p.traeger.text } : null, schritte: (p.schritte || []).map((s) => ({ nr: s.nr, titel: s.titel, profil: (s.profile || [])[0] || null, ort: ort[(s.profile || [])[0]] || null, funktion: s.funktionName || null, stand: s.erledigt ? 'fertig' : s.nr === p.schritt.nr ? 'jetzt' : 'offen', frist: de(s.frist), seit: de(s.seit) })) })
   const rest = (a) => (a ? a.schritte.filter((s) => s.stand === 'offen' && s.ort).map((s) => ({ ort: s.ort, was: s.titel, stunden: null, zustand: 'wartet' })) : [])
   const fakten = (r, f = () => true) => FAKT.filter((x) => x.regel === r && x.offen && f(x))
-  const vl = (f) => VERLAUF.ereignisse.filter(f).map((e) => ({ t: e.t, text: e.text, wer: e.wer || null }))
+  const vl = (f) => zusammen(VERLAUF.ereignisse.filter(f), { jahr: String(montag || '').slice(0, 4) })
   /** Le meilleur plan pour ces Schichten : le Rechenkern de l'app, sur la copie du passage. */
   const kombiRoh = (umfang) => KO.besteKombination(WO.welt, {}, { ...WO.opt, umfang, anzahl: 3, funktionText: FUNKNAME })
   const kandidaten = (eid, n = 8) => {
