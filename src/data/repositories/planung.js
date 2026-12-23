@@ -2336,3 +2336,7 @@ function wochenStandMerken(liste, gefallen) { for (const t of liste) { if (gefal
     catch (e) { wocheUngelesenMelden(tag); throw e; }
   };
 }
+
+/** A1 23.12 : le serveur a dit non et le redirait (droit, colonne, mois clos, Plansperre). Une panne ou une collision : false. */
+const ENDGUELTIG_NEIN = new Set(["nicht_planbar", "recht", "monat_geschlossen", "spalten_recht"]);
+export function planAbgelehnt(e) { return ENDGUELTIG_NEIN.has(funklochGrund(e).grund); }

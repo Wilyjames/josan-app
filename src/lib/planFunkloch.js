@@ -143,3 +143,9 @@ export async function mitFunkloch(tag, wert, schreiben, { sagen = null, beginnt 
     }
   } finally { const h = gehalten.get(t); if (h) { gehalten.delete(t); if (!behalten) vergessen(h.fach); } }
 }
+
+/** A1 23.12 : les cases que `meins` avait changées, chacune avec la valeur enregistrée (planAbgelehntZurueck.js). */
+export function funklochStellen(gespeichert, meins) {
+  const w = (o, p) => p.split(".").reduce((x, t) => (x == null ? x : x[t]), o);
+  return liste(planZusammenfuehren(meins, gespeichert, meins).uebernommen.map((p) => (p.startsWith("blocks.+") ? "Kasten" : `${stelle(gespeichert, p)}: ${wert(w(gespeichert, p))} statt ${wert(w(meins, p))}`)));
+}
