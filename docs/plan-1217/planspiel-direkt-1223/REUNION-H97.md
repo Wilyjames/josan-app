@@ -26,7 +26,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 18 | Z5, un cas et son préavis ne comptent plus pour deux (`prets/Z5-VORWARNUNG.md`), avec la ligne de Z4 dans App.jsx | c4/fix-vorwarnung-eine-zeile-1223 | 4fb23fc8cc0 | aucune | – | `fix:vorwarnung_eine_zeile_1223` éteinte |
 | 19 | Z5, un pas d'un Ablauf compte pour un au menu (`prets/Z5-MENUE-ZAHLEN.md`), avec la ligne de Z4 dans App.jsx | c4/fix-menue-zahl-1223 | 78108efbdf5 | aucune | – | `fix:netz_schritt_eins_1223` éteinte |
 | 20 | C2-STUFE4, sans fenêtre ouverte : absence contre Schicht bestätigt, puis quatre gestes de niveau 4 de la Verwaltung (`prets/C2-STUFE4.md`) | c2/stufe4-1223 | 021c85df17a (lot 3 = c70f78f9879, h96j réunie) | 20261223147000, puis 147100, puis 147200 (première cloche regroupée, après 147000) | – | `abwesenheit:abgleich_server_1223` et `vernetzung:server_lauf_1223`, éteintes ; proposition : allumer |
-| 21 | C2-INFO-FAELLE lot 1, `lage` : sept réponses par cas (`prets/C2-INFO-FAELLE.md`) | c2/stufe4-1223 | 91863d10559 | – | – | sans clé : rien ne se voit tant que la page ne lit pas le champ |
+| 21 | C2-INFO-FAELLE lots 1 et 2, `lage` : sept réponses par cas, lieu et interlocuteur (`prets/C2-INFO-FAELLE.md`) | c2/stufe4-1223 | 90b1270f5b3 | – | – | sans clé : rien ne se voit tant que la page ne lit pas le champ |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
 

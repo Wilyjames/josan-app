@@ -61,5 +61,12 @@ Pour une place vide, le champ ancien `seit` prend le dernier événement de la S
 - Tout le Planspiel (98 fichiers) : 1 026 tests sur 1 027, en UTC et à Berlin. Le rouge, `kern-seite.test.js`, venait de la réunion avec h96j ; avec le fichier de h97-tete il est vert, rejoué avec les cinq bancs des cas.
 - Pas vérifié : les vraies données, et l'affichage (fenêtres C2-UEBERBLICK et C2-PREMIUM-GRUND).
 
-## Suite
-`ANSCHLUSS-1223.md` (premier état lu) nomme l'interlocuteur et le point de rendez-vous des postes, perdus à 100 %, et les notes du plan, à 75 % : lot 2, dès que ses fichier:ligne sont là.
+## Lot 2 : `lage.vorort` · PRÊT · `c2/stufe4-1223` @ 90b1270f5b3
+
+Le point de rendez-vous et l'interlocuteur du poste, que `ANSCHLUSS-1223.md` dit perdus à 100 %, arrivent dans les cas de Schicht. 258 tests sur 258 (cas, forme de la page, hôte), UTC et Berlin.
+
+Décisions prises :
+- L'Ansprechpartner est un contact du client : son nom va à la Geschäftsführung, à l'Administrator, à l'Einsatzleitung et au Leistungsnachweis-Büro. Son téléphone et son e-mail ne partent jamais vers la page.
+- Les notes libres du plan ne passent **pas** : elles peuvent porter un motif privé, et rien dans la donnée ne permet de le savoir.
+
+Hors de ce lot : les 121 postes dans les maisons de la ville (`form/haeuser.js`). Ici, seulement les cas.
