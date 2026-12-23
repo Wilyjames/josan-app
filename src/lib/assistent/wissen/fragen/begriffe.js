@@ -72,6 +72,7 @@ export const BEGRIFFE = Object.freeze({
   scan: "=scan =scans =skan =skany numeris scann taranan =tarama scanar scanuri zeskan skanow taramal tarama eingescannt gescannt",
   zugeordnet: "zugeordnet zuordnung zugewiesen rattach affect assign unassigned atanma atanmam eslesti przypisan nieprzypisan atribuit alocat repartiz bagli atanm =alocate unzugeordnet gehoren_noch gehort_noch nirgends hangen_an hangt_an keiner_baustelle ohne_baustelle zuordnen",
   stehtwo: "=steht =stand =status en_est =stade =status_of =durumu =stoi etapie =stadiu asamada asama =etap =statut =schon =deja =already =fertig =raus =juz wie_weit =unterschrieben wie_ist_der_stand wann_kommt =zuruck_kommt",
+  wasfehlt: "was_fehlt que_manque qu'est_ce_qui_manque what_is_missing what_is_still_missing what's_missing neyi_eksik ne_eksik czego_brakuje co_brakuje ce_lipseste",   // ce qui manque À une pièce (son brouillon), pas les pièces qui manquent
   entwurf: "entwurf brouillon =draft taslak szkic wersji_robocz robocz ciorna taslag taslak ciorn projektowi szkicu =ciorna nicht_raus rausgehen nicht_verschickt noch_nicht_verschickt noch_nicht_gesendet abschicken",
   haeufig: "haufig =meisten oftesten le_plus_souvent plus_souvent most_often =often en_cok =sik najczesciej cel_mai_des =sik am_meisten standig dauernd",
   // --- Lohn
@@ -227,7 +228,7 @@ export const MUSTER = Object.freeze({
   "ln-f2": ["ln abgelehnt !kunde", "abgelehnt kunde wasist !haeufig", "abgelehnt warum", "ln abgelehnt", "ln abgelehnt nicht", "ln abgelehnt kunde nicht"],
   "ln-f3": ["scan nicht zugeordnet", "scan zugeordnet", "scan zugeordnet baustelle", "scan nicht baustelle", "scan baustelle", "nachweis scan zugeordnet nicht"],
   "ln-f4": ["ln wo stehtwo", "ln stehtwo !fehlt", "ln wo !fehlt", "ln baustelle stehtwo", "ln stehtwo zurueck baustelle", "ln stehtwo zurueck"],
-  "ln-f5": ["fehlt entwurf", "fehlt entwurf ln", "fehlt entwurf auftrag", "ln fehlt baustelle", "ln entwurf", "ln warum entwurf", "ln warum nicht"],
+  "ln-f5": ["fehlt entwurf", "fehlt entwurf ln", "fehlt entwurf auftrag", "ln wasfehlt baustelle", "ln entwurf", "ln warum entwurf", "ln warum nicht"],
   "ln-f6": ["kunde abgelehnt haeufig", "kunde abgelehnt", "ln kunde abgelehnt haeufig", "ln abgelehnt haeufig"],
   // Lohn
   "lohn-f1": ["pruefen monat !abschluss", "pruefen auffaellig !kosten", "pruefen monat auffaellig", "auffaellig monat !kosten !tank !tuev !marge", "lohn auffaellig", "lohn auffaellig monat"],
