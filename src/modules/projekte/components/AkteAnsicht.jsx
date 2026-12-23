@@ -100,7 +100,7 @@ import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { vorlageWort, akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
 import VorplanNeueBaustelle from "../../zwillingRegler/conceptReste/VorplanNeueBaustelle.jsx";   // Z1 ligne 90 (13.12) : pré-plan d'un nouveau chantier (clé zwilling:concept_reste_1213)
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
@@ -305,7 +305,7 @@ export default function AkteAnsicht({
     // R35 · 27.10.2026 (Inhaber) : la Baustelle n'a pas à avoir de projet — plus d'entrée « kein Projekt ».
     for (const d of dokumente || []) {
       for (const p of offenePflicht(d)) {
-        out.push({ art: "dokument", text: `${d.vorlage} · ${p.label || p.feld}`, detail: p.grund || "" });
+        out.push({ art: "dokument", text: `${tt(vorlageWort(d.vorlage))} · ${tt(p.label || p.feld)}`, detail: p.grund || "" });
       }
     }
     // BUGS-947 · S184-1 — « NICHTS OFFEN » SANS AVOIR LU UN SEUL DOCUMENT.
@@ -636,7 +636,7 @@ export default function AkteAnsicht({
         titel={tt("Dokumente und Versionen")}
         eintraege={dokumente} gefallen={dokFehlt}
         leerText={tt("Noch kein Dokument in dieser Akte.")}
-      > <div className="aufg-filter" role="group" aria-label={tt("Dokumente ordnen")} data-ordnung="akte-dokumente" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", margin: "0 0 var(--sp-2)" }}> {AKTE_ORDNUNG.map((o) => <button key={o.id} type="button" data-anker="akte.dokumente-ordnen" data-wert={o.id} className={"chip-pick" + (dokOrdnung === o.id ? " on" : "")} aria-pressed={dokOrdnung === o.id} onClick={() => setDokOrdnung(o.id)}>{tt(o.label)}</button>)} </div> {(akteDokumenteOrdnen(dokumente, dokOrdnung) || []).map((g) => (<div key={g.schluessel} data-ordnung="akte-gruppe" data-gruppe={g.schluessel}> {g.label ? <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-2) 0 var(--sp-1)" }}><h5>{tt(g.label)}</h5><span className="lnp-zahl"><b>{g.anzahl}</b>{g.anzahl === 1 ? tt("Dokument") : tt("Dokumente")}</span></div> : null}
+      > <div className="aufg-filter" role="group" aria-label={tt("Dokumente ordnen")} data-ordnung="akte-dokumente" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", margin: "0 0 var(--sp-2)" }}> {AKTE_ORDNUNG.map((o) => <button key={o.id} type="button" data-anker="akte.dokumente-ordnen" data-wert={o.id} className={"chip-pick" + (dokOrdnung === o.id ? " on" : "")} aria-pressed={dokOrdnung === o.id} onClick={() => setDokOrdnung(o.id)}>{tt(o.label)}</button>)} </div> {(akteDokumenteOrdnen(dokumente, dokOrdnung, { typLabel: vorlageWort }) || []).map((g) => (<div key={g.schluessel} data-ordnung="akte-gruppe" data-gruppe={g.schluessel}> {g.label ? <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-2) 0 var(--sp-1)" }}><h5>{tt(g.label)}</h5><span className="lnp-zahl"><b>{g.anzahl}</b>{g.anzahl === 1 ? tt("Dokument") : tt("Dokumente")}</span></div> : null}
         <ul className="akt-dok">
           {g.eintraege.map((d) => (
             <li key={d.id}>
@@ -645,7 +645,7 @@ export default function AkteAnsicht({
                 onClick={() => oeffne(PHASEC_SCHIRME.DOKUMENT, { dokumentId: d.id })}
                 title={tt("Dokument-Ansicht öffnen")}
               >
-                <span className="akt-d-nr">{clean(d.vorlage) || tt(OFFEN)}</span>
+                <span className="akt-d-nr" title={clean(d.vorlage) || undefined}>{tt(vorlageWort(d.vorlage) || OFFEN)}</span>
                 <span className={`wchip ${ZUSTAND_CHIP[d.zustand] || "slate"}`}>{tt(d.zustand || OFFEN)}</span>
                 <span className="akt-d-v">{tt("Version")} {d.version || 1}</span>
                 <span className="akt-d-zeit">{d.erstelltAm ? dateLabel(new Date(d.erstelltAm)) : tt(OFFEN)}</span>

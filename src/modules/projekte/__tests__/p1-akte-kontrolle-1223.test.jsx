@@ -5,6 +5,7 @@ import { emptyBlock } from "../../../lib/woche.js";
 import { DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { QM_FREIGABEN_QK } from "../qmFreigabe.js";
+import { akteDokumenteOrdnen, vorlageWort } from "../akteOrdnung.js";
 
 const Q = vi.hoisted(() => ({ antworten: new Map(), gefallen: new Set() }));
 vi.mock("@tanstack/react-query", async (orig) => ({ ...(await orig()),
@@ -47,6 +48,14 @@ describe("Akte", () => {
     Q.antworten.delete(DOK); Q.gefallen.add(DOK); const teil = akte().split('data-anker="akte.dokumente"')[1].split("</section>")[0];
     expect(teil).toContain("Konnte nicht gelesen werden."); expect(teil).not.toContain("Wird geladen");
   });
+});
+
+it("Akte : le mot du modèle, pas son nom interne ; deux LNW restent deux groupes", () => {
+  Q.antworten.set(DOK, ["baustellen-checkliste", "JOS-QM-FB-IBK-001", "Musterblatt"].map((vorlage, i) => ({ id: "d" + i, vorlage, baustelle: KEY, zustand: "Entwurf", version: 1, zuErgaenzen: [{ feld: "x", label: "Zeitraum", pflicht: true }] })));
+  const text = akte().replace(/<[^>]*>/g, "|");
+  expect(text).toContain("|Checkliste|"); expect(text).toContain("|Baustellenkontrolle|"); expect(text).toContain("|Musterblatt|"); expect(text).toContain("Checkliste · Zeitraum");
+  expect(text).not.toContain("baustellen-checkliste"); expect(text).not.toContain("JOS-QM-FB-IBK-001");
+  expect(akteDokumenteOrdnen([{ vorlage: "LNW-INFRAGO" }, { vorlage: "LNW-PAPIER" }], "typ", { typLabel: vorlageWort }).map((g) => g.label)).toEqual(["Leistungsnachweis · INFRAGO", "Leistungsnachweis · PAPIER"]);
 });
 
 describe("Kontrolle", () => {
