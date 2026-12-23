@@ -1,6 +1,7 @@
 // MA-2 · 23.12.2026 — nach der Antwort über die enge Tür (material_uebergabe_beantworten) las der Schirm bis zu 15 s die alte
 // Kopie : die Übergabe blieb « zu bestätigen », ein zweiter Tipp bekam « bereits beantwortet ». Welt erfunden.
 import { describe, it, expect, vi, beforeEach } from "vitest";
+import fs from "node:fs"; import { nichtGesendetHinweisIds } from "../../modules/material/rueckgabeTuer.js";
 const H = vi.hoisted(() => ({ mem: {}, vergessen: [], rpc: null }));
 vi.mock("../../lib/storage.js", async (orig) => ({ ...(await orig()), DEMO: false, istTeamModus: () => true,
   sGet: async (k, fb) => (k in H.mem ? structuredClone(H.mem[k]) : fb), sSet: async (k, v) => { H.mem[k] = structuredClone(v); return true; },
@@ -20,3 +21,7 @@ describe("Übergabe beantwortet : die nächste Lesung kommt vom Server", () => {
     H.rpc = vi.fn(async () => ({ data: null, error: { code: "42501", message: "nein" }, status: 403 }));
     await expect(materialRepository.uebergabeBestaetigen("u", "Berta Muster", {})).rejects.toThrow("nein"); expect(H.vergessen).toEqual([]); });
 });
+it("eine Rückgabe, die nur auf das Netz wartet, fordert nicht zum zweiten Mal zurückzugeben auf", () => {
+  expect(nichtGesendetHinweisIds(null).size).toBe(0);
+  const q = fs.readFileSync("src/modules/material/components/MaterialMaBereich.jsx", "utf8");
+  expect(q).toContain("nichtGesendetHinweisIds(geparkt).size ? \"Bitte erneut zurückgeben — der Server hat diese Rückgabe nie erhalten.\" : \"Sie geht von selbst hinaus, sobald Netz da ist. Nicht noch einmal zurückgeben.\""); });
