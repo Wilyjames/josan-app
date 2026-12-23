@@ -172,7 +172,7 @@ function PlanspielReiter({ Inner, props, akteur, starten, laden, pult, pultAn })
     <div className="ps1215-tor" data-anker="planspiel-1215.tor" data-ps-tor={reiter}>
       <div role="tablist" aria-label={tt("Ansicht")} className="seg2" style={REIHE}>
         <button type="button" role="tab" aria-selected={reiter === "zwilling"} className={reiter === "zwilling" ? "on" : ""} data-geste="planspiel-reiter-zwilling" onClick={() => setReiter("zwilling")}>{tt("Mein Zwilling")}</button>
-        <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Planspiel")}</button>
+        <button type="button" role="tab" aria-selected={reiter === "planspiel"} className={reiter === "planspiel" ? "on" : ""} data-geste="planspiel-reiter-planspiel" onClick={() => setReiter("planspiel")}>{tt("Leitwerk")}</button>
       </div><FassungKnopf profil={profil} />{/* FASSUNG 1223 */}
       {reiter === "planspiel" ? <PlanspielBuehne profil={profil} zuMeinZwilling={zurueck} {...(starten ? { starten } : {})} {...(laden ? { laden } : {})} /> : <Inner {...props} />}
       {reiter === "planspiel" && pultAn() ? <PultPlatz profil={profil} pult={pult} /> : null}{reiter === "planspiel" ? <V2StadtTor /> : null}
