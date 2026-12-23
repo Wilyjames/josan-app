@@ -61,7 +61,7 @@ describe('planspielFassung · direkt · anschluss', () => {
   it('das Teil: ein Profil ohne den Bildschirm fragt die Tagesberichte gar nicht; eine Ablehnung des Servers heißt „zu“', async () => {
     expect(ansichtenVon('kraftstoff')).not.toContain('notation'); const gefragt = []
     const K = { sb: { rpc: async (n) => { gefragt.push(n); return n === 'ma_status_lesen' ? { data: null, error: { code: '42501', message: 'keine Berechtigung' } } : { data: null, error: { message: 'Failed to fetch' } } } }, profil: 'kraftstoff', heute: HEUTE, montag: MONTAG, IQ: { weeks: [WOCHE], mitarbeiter: LEUTE }, werte: new Map() }
-    const { ANSCHLUSS } = await teil.rechne(K), l = new Map(ANSCHLUSS.luecken.map((x) => [x.was, x.zu])); expect(gefragt.sort()).toEqual(['ma_status_lesen', 'team_alle_lesen'])
+    const { ANSCHLUSS } = await teil.rechne(K), l = new Map(ANSCHLUSS.luecken.map((x) => [x.was, x.zu])); expect(gefragt.sort()).toEqual([...(ansichtenVon('kraftstoff').includes('showroom') ? ['dispo_gruppe_lesen'] : []), 'ma_status_lesen', 'team_alle_lesen'])
     expect(l.get('Meldungen vor Ort')).toBe(true); expect(l.get('Notation')).toBe(true); expect(l.get('Texte der Tagesberichte')).toBe(true); expect(l.get('Dringende Nachrichten')).toBe(false)
   })
 })

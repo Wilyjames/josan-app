@@ -41,7 +41,7 @@ export function zahl(v) {
 export const zahlDe = (n) => String(Math.round(n * 100) / 100).replace(".", ",");
 export const mehr = (n, eins, viele) => `${zahlDe(n)} ${n === 1 ? eins : viele}`;
 /** Des kilomètres lisibles : « 84.200 ». */
-export const kmDe = (n) => zahlDe(n).replace(/\B(?=(\d{3})+(?!\d))(?<!,\d*)/g, ".");
+export const kmDe = (n) => zahlDe(n).replace(/^-?\d+/, (g) => g.replace(/\B(?=(\d{3})+$)/g, "."));   // sans regard en arrière : un vieux iPhone ne lirait plus la page
 const KONTAKT = /[^\s@]+@[^\s@]+|(?:\+|\b0(?!\d\.\d{1,2}\.\d{2}))[\d][\d\s/().-]{5,}\d/g;
 /** Un texte écrit à la main, d'une ligne, sans point final ; un téléphone ou un e-mail n'en sort pas. null si vide. */
 export function freiText(v, max = 160) {

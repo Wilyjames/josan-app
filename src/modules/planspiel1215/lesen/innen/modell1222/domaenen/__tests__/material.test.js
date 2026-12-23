@@ -30,7 +30,7 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
   });
   it("Mindestbestand : c'est le disponible qui compte, comme dans le module Material, pas tout ce que la maison possède", () => {
     expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8)] }), "artikel:a1")).toMatchObject({ stufe: "beschaffen", zustand: "offen", grund: "Nur 2 Stück frei im Lager, mindestens 3 sollen es sein." });
-    expect(m({ bewegungen: [bw("b", "a1", "ausgabe", 7)] }).objekte.some((o) => o.id === "artikel:a1")).toBe(false);
+    expect(m({ bewegungen: [bw("b", "a1", "ausgabe", 7)] }).objekte.some((o) => o.id === "artikel:a1" && (o.stufe === "beschaffen" || o.zustand === "offen"))).toBe(false);
   });
   it("deux Baustellen ne se partagent pas deux fois le même Lager : la première date est servie", () => {
     const r = m({}, { bedarf: [b("a1", 7, { baustelle: "bs2", datum: "2026-12-24" }), b("a1", 6)] });

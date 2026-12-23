@@ -6,9 +6,10 @@
 import { bueroText } from '../../../../lib/planAuskunft1223.js'
 import { BELEGE_NAME, BELEGE_QUELLE, belegeDazu } from './belege.js'
 import { IN_DER_APP, L, NICHT_FREI, O, abstand, berlinAus, isoTag, klein, link, mehr, namen, plus, tt, txt } from './hilfe.js'
+import { WOCHE_NAME, WOCHE_QUELLE, bilanzDing, gruppeDinge } from './woche.js'
 import { schichtenZumPlan } from '../../../projektierung/wochenplan.js'
 
-export const ANSCHLUSS_NAME = Object.freeze({ vorort: 'Vor Ort', sipla_stand: 'Sicherungsplan, Stand', kontrolle: 'Prüfung der Einsatzleitung', akte: 'Akte', note: 'Notation', erledigt: 'Erledigt', geplant: 'Geplant', worum: 'Worum es geht', fall: 'Planungsfall', gelesen: 'Gelesen', ...BELEGE_NAME })
+export const ANSCHLUSS_NAME = Object.freeze({ vorort: 'Vor Ort', sipla_stand: 'Sicherungsplan, Stand', kontrolle: 'Prüfung der Einsatzleitung', akte: 'Akte', note: 'Notation', erledigt: 'Erledigt', geplant: 'Geplant', worum: 'Worum es geht', fall: 'Planungsfall', gelesen: 'Gelesen', ...BELEGE_NAME, ...WOCHE_NAME })
 export { NICHT_FREI, IN_DER_APP }
 const ding = (o) => ({ unter: '', kurz: '', grund: null, verantwortlich: null, frist: null, stunden: null, links: [], bedingungen: [], gesten: [], fuenf: {}, ...o })
 const oeffnen = (name, view) => [{ id: 'oeffnen', name, ziel: link(view) }]
@@ -152,7 +153,7 @@ function dringend(e, stell) {
 }
 
 /** Quelle → [ce qu'on dit d'elle, la maison qui le dit]. */
-export const QUELLE = Object.freeze({ checkin: ['Meldungen vor Ort', 'einsatzleitung'], plaene: ['Sicherungspläne', 'projekte'], koordination: ['Ziele und Aufgaben', 'kommunikation'], notation: ['Notation', 'qm'], kontrolle: ['Prüfung der Einsatzleitung', 'einsatzleitung'], faelle: ['Planungsfälle', 'wochenplan'], dossiers: ['Dossiers', 'chefin'], akten: ['Aktennummern', 'projekte'], berichte: ['Texte der Tagesberichte', 'berichte'], team: ['Dringende Nachrichten', 'kommunikation'], ...BELEGE_QUELLE })
+export const QUELLE = Object.freeze({ checkin: ['Meldungen vor Ort', 'einsatzleitung'], plaene: ['Sicherungspläne', 'projekte'], koordination: ['Ziele und Aufgaben', 'kommunikation'], notation: ['Notation', 'qm'], kontrolle: ['Prüfung der Einsatzleitung', 'einsatzleitung'], faelle: ['Planungsfälle', 'wochenplan'], dossiers: ['Dossiers', 'chefin'], akten: ['Aktennummern', 'projekte'], berichte: ['Texte der Tagesberichte', 'berichte'], team: ['Dringende Nachrichten', 'kommunikation'], ...BELEGE_QUELLE, ...WOCHE_QUELLE })
 
 /**
  * @param {object} e  weeks, mitarbeiter, heute, montag, profil ; stand: { [Quelle]: 'da' | 'zu' | 'nicht' } ; puis chaque lecture sous son nom
@@ -171,6 +172,8 @@ export function anschlussBauen(e, wort = () => '') {
   if (da('dossiers')) dossiers(e, wort, stell)
   if (da('berichte')) tagesberichte(e, dazu)
   if (da('team')) dringend(e, stell)
+  if (da('bilanz')) { const o = bilanzDing(e.bilanz, e.montag); if (o) stell([['wochenplan', 'ablage'], ['statistiker', 'vollstaendig']], ding(o)) }
+  if (da('gruppe')) for (const x of gruppeDinge(e.gruppe, e.ich, wort)) stell([['kommunikation', x.stufe]], ding(x.o))
   belegeDazu(e, S, dazu, wort, da)
   for (const [q, [was, haus]] of Object.entries(QUELLE)) if (!da(q)) luecken.push({ haus, was, zu: O(e.stand)[q] === 'zu' })
   if (da('koordination') && !e.zieleSehen) luecken.push({ haus: 'kommunikation', was: 'Ziele der Leitung', zu: true })
