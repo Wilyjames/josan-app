@@ -24,16 +24,25 @@ describe("lohnKette", () => {
     const { k, s } = je(welt({ freigaben: {}, exporte: [], abrechnungen: [], offen: { bestaetigung: [s0], istOffen: [], istFehlt: [] }, pruefung: { punkte: [punkt("bestaetigt", 1), punkt("lohnpruefung", 0)] } }));
     expect(s.stunden).toMatchObject({ stand: "offen", zahl: 1, geste: { view: "unbest" }, personen: [{ name: "Muster 1", text: "1 Schicht" }] });
     expect(s.stunden.grund).toEqual(["1 Schicht ist nicht bestätigt"]);
-    expect(s.freigabe).toMatchObject({ stand: "wartet", geste: null }); expect(s.freigabe.blockiert).toContain("Nachweise und Stunden");
+    expect(s.freigabe).toMatchObject({ stand: "offen", personen: [{ text: "noch etwas offen" }, { text: "bereit" }] });   // la seconde personne n'attend rien
     expect(s.abschluss.stand).toBe("wartet"); expect(k.aktuell.id).toBe("stunden");
   });
+  it("la Freigabe se juge par personne, comme la porte de l'écran : qui n'a rien d'ouvert peut être libéré", () => {
+    const { s } = je(welt({ freigaben: {}, res: { rows: [zeile(1, { ohneSatz: 3 }), zeile(2)] }, blocker: { gesamt: 3, ohneSatz: 3, anomalienHoch: 0, namen: ["Muster 1"] }, pruefung: { punkte: [punkt("lohnpruefung", 3)] } }));
+    expect(s.pruefung).toMatchObject({ stand: "offen", grund: ["3 Schichten haben keinen Stundensatz"] });
+    expect(s.freigabe).toMatchObject({ stand: "offen", grund: ["2 von 2 Personen sind nicht freigegeben", "1 Person kann jetzt freigegeben werden"], geste: { anker: "lohn-freigeben" } });
+    expect(s.freigabe.personen.map((p) => p.text)).toEqual(["ohne Stundensatz", "bereit"]); expect(s.abschluss.stand).toBe("wartet");
+    expect(je(welt({ freigaben: {}, res: { rows: [zeile(1, { ohneSatz: 1 })] }, pruefung: { punkte: [punkt("lohnpruefung", 1)] } })).s.freigabe).toMatchObject({ stand: "wartet", geste: null, blockiert: ["Prüfung"] });
+    expect(je(welt({ freigaben: {}, sperren: new Set(["m1", "m2"]) })).s.freigabe.personen.map((p) => p.text)).toEqual(["Dokumente fehlen", "Dokumente fehlen"]);
+  });
+  it("un Vorschuss demandé après la fin du mois est l'affaire du mois suivant", () => expect(je(welt({ vorschussBeantragt: [{ name: "Muster 1", betrag: 5, createdAt: "2026-12-03T08:00:00Z" }] })).s.vorschuss.stand).toBe("fertig"));
   it("source non lue : « nicht gelesen », jamais fertig ni 0, et la suite attend", () => {
     const { k, s } = je(welt({ antraege: null, freigaben: {} }));
     expect(s.abwesenheit).toMatchObject({ stand: "nicht_gelesen", zahl: null }); expect(s.freigabe.stand).toBe("wartet"); expect(k.nichtGelesen).toEqual(["Urlaub und Krankheit"]); expect(k.fertig).toBe(false);
   });
   it("une Freigabe dont le Brutto a changé n'est plus une Freigabe", () => {
     const { s } = je(welt({ res: { rows: [zeile(1, { brutto: 120 }), zeile(2)] } }));
-    expect(s.freigabe).toMatchObject({ stand: "offen", zahl: 1, grund: ["1 von 2 Personen sind nicht freigegeben"] });
+    expect(s.freigabe).toMatchObject({ stand: "offen", zahl: 1, grund: ["1 von 2 Personen sind nicht freigegeben", "1 Person kann jetzt freigegeben werden"] });
   });
   it("Vorschuss : demandé, puis accordé mais pas retenu", () => {
     expect(je(welt({ vorschussBeantragt: [{ mitarbeiterId: "m1", name: "Muster 1", betrag: 50 }] })).s.vorschuss).toMatchObject({ stand: "offen", geste: { view: "antr" }, personen: [{ betrag: 50 }] });
