@@ -1,10 +1,12 @@
 // K5 · « Passation en direct »: bei wem jeder laufende Vorgang gerade liegt. Liest nur die Abläufe, die Aufgaben und die Vertretung,
 // damit eine Übergabe in der Stadt steht, ohne auf die großen Lesungen zu warten. Nur lesen.
+import { magasin } from '../schluessel.js'
 import { dranBauen, uebergaben } from '../dran.js'
 export const teil = {
   name: 'dran', braucht: [], liefert: ['DRAN'],
-  tabellen: ['app_state', 'kv_zeilen', 'zwilling_vertretung', 'tagesbericht_fenster'],
-  schluessel: ['state:ketten', 'state:koordination'], kopieSelbst: ['state:ketten', 'state:koordination'],
+  // `state:antraege` : le serveur la lit (une absence change la Vertretung), l'app non ; aucune copie de l'appareil n'est donc en jeu
+  tabellen: [...magasin(['state:ketten', 'state:koordination', 'state:antraege']), 'zwilling_vertretung', 'tagesbericht_fenster'],
+  schluessel: ['state:ketten', 'state:koordination'], kopieSelbst: ['state:ketten', 'state:koordination', 'state:antraege'],
   async rechne(K) {
     const [{ LESER }, { koordinationRepository }, { leseFehlerFuer }] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../koordination/repository.js'), import('../../../../lib/leseFehler.js')])
     const o = { profil: K.profil, heute: K.heute }, still = (f) => Promise.resolve().then(f).then((r) => (r && !r.fehler && !r.leseFehler ? r : null), () => null)
