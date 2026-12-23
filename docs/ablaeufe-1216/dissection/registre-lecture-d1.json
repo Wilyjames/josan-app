@@ -6837,7 +6837,7 @@
     [
      1,
      145,
-     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7553,6 +7553,36 @@
      1,
      53,
      "Hotfix 15.12 hotfix:rund_um_die_uhr_1215 : CSS wrd- et composant RundDeckung — un <details> replié « n Hinweise zur 24-Std.-Abdeckung » (deckungZusammenfassung) qui, déplié, liste par jour les Lücke/Überlappung von–bis d'une Baustelle rund um die Uhr. Affichage seul, aucun bouton autre que le dépliant, aucune écriture, aucun droit. Incohérence i18n : la phrase l.44 (« … an N Tagen. Parallele Teams … zählen nicht als Überlappung. ») et les mots Lücke(n)/Überlappung(en) de teile ne passent pas par tt, contrairement au reste du composant."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/lageKlar1223.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     99,
+     "Neuf, lu en entier le 23.12 : la raison d'un maillon sans heure (attend, non chargé, à venir) et sa phrase ; pur, aucun import."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/lagePlan1223.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 23.12 : ce que le Wochenplan sait d'une période vide et d'une Baustelle sans bilan ; lecture seule, pur."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstandPremium/KetteKlar.jsx": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Neuf, lu en entier le 23.12 : les phrases de la Kette et ses boutons « Öffnen » / « Wochenplan öffnen » : ils changent de page (onGehZu), aucune écriture."
     ]
    ]
   }
