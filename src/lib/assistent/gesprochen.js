@@ -65,6 +65,33 @@ const BUERO = [
   B(`welche (?:schulung|schulungen) (?:stehen|steht|sind|kommen|gibt es)${WANN}${NOCH}(?: an| geplant| offen)?`, "Welche Schulung endet wann"),
   B("welche (?:dokumente|scheine|unterlagen) (?:muss|soll) ich(?: noch)? prüfen", "Welche Dokumente sind noch nicht geprüft"),
   B("welche post (?:ist|liegt|gibt es)(?: noch| gerade)*(?: offen| da| neu)?", "Welcher Posteingang ist offen"),
+  // Kraftstoff
+  B("welche baustelle (?:braucht|verbraucht|frisst|hat) am meisten (?:sprit|diesel|benzin|kraftstoff)(?: verbraucht)?", "Welche Baustelle hat am meisten Kraftstoff gekostet"),
+  B("wer hat (?:zu viel|auffällig viel) getankt", "Was ist beim Kraftstoff auffällig"),
+  B("was hat (.+?) getankt", "Wie oft hat $1 getankt"),
+  B("welche belege (?:muss|soll) ich(?: noch)? prüfen", "Welche Tankbelege muss ich prüfen", ["kraftstoff"]),
+  B(`welche (?:anfragen|tankanfragen) (?:habe ich|haben wir|wurden|sind)${WANN}${NOCH} genehmigt(?: worden)?`, "Wer hat$1 getankt", ["kraftstoff"]),
+  // Material
+  B(`was muss${WANN} (?:raus|hinaus|mit)`, "Was geht$1 hinaus", ["material"]),
+  B(`was ist${NOCH} nicht zurück(?:gekommen|gegeben)?`, "Was ist überfällig zurück", ["material"]),
+  B("(?:was|welches (?:gerät|material)) (?:ist|sind) (?:kaputt|defekt|beschädigt)", "Welches Material ist defekt oder verloren", ["material"]),
+  B("welche[s]? (?:gerät|geräte|material) (?:muss|müssen)(?: noch)? (?:geprüft|repariert) werden", "Welches Material ist defekt oder verloren"),
+  B("(?:wer hat|was wurde|was ist) (?:etwas |material |ein gerät )?verloren(?: gegangen| worden)?", "Welches Material ist defekt oder verloren", ["material"]),
+  B("(?:was|welches material) liegt(?: noch)? (?:auf|in|bei) (?:der )?(?:baustelle )?(.+)", "Wer hat das Material auf $1", ["material"]),
+  B(`was (?:braucht|benötigt) (?:die baustelle )?(.+?)${WANN}(?: an material)?`, "Was geht$2 hinaus nach $1", ["material"]),
+  B(`ist(?: für)?${WANN}${NOCH} alles (?:bereit|fertig|gepackt|da)`, "Welches Material fehlt$1", ["material"]),
+  // Fahrgemeinschaft
+  B(`wer hat${WANN}${NOCH} (?:keine (?:fahrt|mitfahrt|mitfahrgelegenheit)|kein auto|keinen fahrer)`, "Wer hat$1 keinen Platz im Auto", ["fahrgemeinschaft"]),
+  B("(?:wo|in welchem auto|bei wem) (?:ist|sind|gibt es)(?: noch)? (?:ein |plätze |einen )?(?:platz|plätze)? ?frei(?:e plätze|en platz)?", "In welchem Auto ist noch ein Platz frei", ["fahrgemeinschaft"]),
+  B(`welche (?:autos|fahrten|wagen) sind${WANN}${NOCH} (?:voll|besetzt)`, "In welchem Auto ist$1 noch ein Platz frei"),
+  B(`wie viele (?:autos|fahrten|wagen) (?:fahren|gibt es|haben wir)${WANN}`, "Wer fährt$1 von wo", ["fahrgemeinschaft"]),
+  B(`wann (?:muss|fährt|soll) (.+?)${WANN} (?:los|ab|losfahren|abfahren)`, "Wer fährt$2 mit $1 von wo"),
+  B(`wer (?:holt|nimmt) (.+?)${WANN} (?:ab|mit)`, "Wer fährt$2 mit $1 von wo"),
+  B(`wo ist${WANN} (?:der |unser )?treffpunkt (?:für|in|bei) (.+)`, "Wer fährt$1 nach $2 von wo"),
+  B(`wer kann${WANN}(?: ein auto| autos)? fahren`, "Wer hat einen gültigen Führerschein"),
+  // Projekte und Statistik
+  B("was fehlt(?: uns)?(?: noch)? (?:für|bei|auf) (?!morgen|heute|diese|nächste|am |deine|meine|den |die |das )(.+)", "Was fehlt uns für diesen Auftrag $1", ["projektmanager", "chefin", "master"]),
+  B("wie viele stunden (?:sind|haben wir|bleiben)(?: noch)? (?:übrig |frei |offen )?(?:bei|für|in|auf) (.+?)(?: noch)?(?: übrig| frei| offen)?", "Wie steht Soll gegen Ist bei $1", ["projektmanager", "chefin", "master", "statistiker"]),
   // LN-Management
   B("(?:welche|was) muss ich(?: heute| noch)* prüfen", "Welche Leistungsnachweise muss ich prüfen", ["lnb"]),
   B(`(?:was|welche ln|welche leistungsnachweise) (?:ist|sind)${WANN} (?:reingekommen|hereingekommen|eingegangen|angekommen|gekommen|neu)`, "Welche Leistungsnachweise sind eingegangen$1", ["lnb"]),

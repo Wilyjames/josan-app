@@ -37,7 +37,7 @@ export const FOLGEN = Object.freeze({
   "fuel-f2": { folge: "Ohne Beleg ist die Ausgabe nicht belegt.", tun: "Den Beleg bei der Person anfordern.", dran: "kraftstoff" },
   "unt-f1": { folge: "Die Person hat für diese Nächte vielleicht kein Bett.", tun: "Bedarf klären, dann ein Bett zuordnen.", dran: "unterkunft" },
   "unt-f9": { folge: "Der Vermieter kann mahnen oder kündigen.", tun: "Zahlung prüfen und eintragen.", dran: "unterkunft" },
-  "fg-f2": { folge: "Ohne Fahrt kommt die Person vielleicht nicht zur Baustelle.", tun: "Eine Mitfahrt oder ein Fahrzeug eintragen.", dran: "fahrgemeinschaft" },
+  "fg-f2": { wenn: (a) => /noch keinen Platz/.test(a.kopf || ""), folge: "Ohne Fahrt kommt die Person vielleicht nicht zur Baustelle.", tun: "Eine Mitfahrt oder ein Fahrzeug eintragen.", dran: "fahrgemeinschaft" },
   "fg-f3": { folge: "Die Abholung passt nicht mehr zum Plan: Jemand wartet umsonst.", tun: "Die Fahrt anpassen und allen Mitfahrern sagen.", dran: "fahrgemeinschaft" },
   "wi-f4": { folge: "Die Marge der Baustellen sieht besser aus, als sie ist.", tun: "Jede Ausgabe einer Baustelle zuordnen.", dran: "statistiker" },
   "pro-f4": { folge: "Nicht eingereichte Mehrarbeit wird nicht bezahlt.", tun: "Den Nachtrag beim Kunden einreichen.", dran: "projektmanager" },

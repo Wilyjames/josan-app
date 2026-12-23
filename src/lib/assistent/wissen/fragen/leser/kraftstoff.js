@@ -1,8 +1,8 @@
-// JOSAN · Fragen des Katalogs : KRAFTSTOFF (fuel-f1 … fuel-f5). Les calculs sont ceux du Leitstand (belegFehlt, rueckzahlungsFaelle, kraftstoffProBaustelle, plausibilitaet).
+// JOSAN · Fragen des Katalogs : KRAFTSTOFF (fuel-f1 … fuel-f7). Les calculs sont ceux du Leitstand (belegFehlt, rueckzahlungsFaelle, kraftstoffProBaustelle, plausibilitaet).
 // Le compte d'une personne n'est jamais dit : ni solde, ni montant dû, ni retenue. La source ne les rend même pas.
 import { belegFehlt, belegFehltSeitTagen, betragDerAnfrage, anfrageZeitpunkt, kraftstoffProBaustelle, baustellenkaesten, rueckzahlungsFaelle, istGenehmigt } from "../../../../../modules/kraftstoff/logic.js";
 import { plausibilitaet, plausiUmfeldAus, PLAUSI_WORT } from "../../../../../modules/kraftstoff/plausibilitaet.js";
-import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, wartetSeit } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, datum, tagVon, txt, liste, lebt, einmal, euro, nameVon, zaehlen, wartetSeit } from "../werkzeug.js";
 
 const FUEL = { view: "fuel" };
 const tag = (a) => { const t = anfrageZeitpunkt(a); return t ? (/T12:00:00$/.test(t) ? t.slice(0, 10) : tagVon(t)) : ""; };
@@ -54,6 +54,7 @@ export const KRAFTSTOFF = {
     titel: "Kraftstoff je Baustelle", quelle: "Kraftstoff (genehmigte Anfragen je Baustelle)", braucht: ["plan", "kraftstoff"],
     leser(x) {
       const K = x.q.kraftstoff, z = zeitraum(x.f, "monat");
+      if (/\b(teuer|preis)\b.*\b(diesel|sprit|benzin)\b|\b(diesel|sprit|benzin)-?preis/i.test(x.f.text)) return satz("Den Preis an der Tankstelle kennt die App nicht.", [], { ziel: FUEL, grenze: "Ich kann dir sagen, was der Kraftstoff einer Baustelle gekostet hat." });
       // Les demandes de chaque Kasten du plan, comptées comme dans le dossier de la Baustelle ; une demande de deux Kästen du même chantier ne compte qu'une fois.
       const S = { anfragen: K.anfragen.filter((a) => lebt(a) && inZeit(tag(a), z)), transaktionen: K.anfragen.map((a) => a.transaktion).filter(Boolean), belege: K.anfragen.map((a) => a.beleg).filter(Boolean) };
       const je = new Map(), weeks = wochenIn(x, z);
@@ -87,6 +88,25 @@ export const KRAFTSTOFF = {
       if (!pruef.length) return satz(`${wo}Es gibt keine Tankanfrage zu prüfen.`, [], { ziel: FUEL });
       return satz(f.length ? `${wo}${f.length} von ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} ${f.length === 1 ? "ist" : "sind"} auffällig.` : `${wo}Bei ${zahlWort(pruef.length, "Tankanfrage", "Tankanfragen")} fällt nichts auf.`,
         f.map(({ a, u }) => ({ text: `${wer(x, a)}${wofuer(a) ? `, ${wofuer(a)}` : ""}: ${PLAUSI_WORT[u.stufe] || u.stufe}, ${ohneGeld(u)}`, ziel: FUEL })), { ziel: FUEL, ...(f.length ? { grenze: "Die Beträge dazu stehen im Modul Kraftstoff." } : {}) });
+    },
+  },
+  "fuel-f6": {   // des pleins, jamais des montants : le compte d'une personne n'est pas dit
+    titel: "Wer hat getankt", quelle: "Kraftstoff (genehmigte Anfragen)", ansicht: "fuel", braucht: ["kraftstoff"],
+    leser(x) {
+      const { l, wo } = auswahl(x), da = l.filter((a) => istGenehmigt(a.status)), grenze = "Gezählt sind genehmigte Tankanfragen. Beträge einer Person nenne ich nicht.";
+      const mal = (n) => zahlWort(n, "genehmigte Tankanfrage", "genehmigte Tankanfragen");
+      if (x.f.person) return satz(da.length ? `${wo}${x.f.person} hat ${mal(da.length)}.` : `${wo}${x.f.person} hat keine genehmigte Tankanfrage.`, da.sort((a, b) => tag(b).localeCompare(tag(a))).map((a) => ({ text: wofuer(a), ziel: FUEL })), { ziel: FUEL, grenze });
+      if (!da.length) return satz(`${wo}Es gibt keine genehmigte Tankanfrage.`, [], { ziel: FUEL, grenze });
+      const je = zaehlen(da, (a) => wer(x, a)), oben = je.filter(([, n]) => n === je[0][1]).map(([n]) => n);
+      return satz(`${wo}${mal(da.length)} von ${zahlWort(je.length, "Person", "Personen")}. ${oben.length === 1 ? `Am häufigsten: ${oben[0]}.` : je.length === oben.length ? "Alle gleich oft." : `Am häufigsten: ${oben.slice(0, 3).join(", ")}${oben.length > 3 ? ` und ${oben.length - 3} weitere` : ""}.`}`,
+        je.map(([n, z]) => ({ text: `${n}: ${zahlWort(z, "Anfrage", "Anfragen")}`, ziel: FUEL })), { ziel: FUEL, grenze });
+    },
+  },
+  "fuel-f7": {
+    titel: "Tankbelege zu prüfen", quelle: "Kraftstoff (eingereichte Belege)", ansicht: "fuel", braucht: ["kraftstoff"],
+    leser(x) {
+      const { l, wo } = auswahl(x), f = l.filter((a) => a.beleg && a.beleg.status === "eingereicht").sort((a, b) => tag(a).localeCompare(tag(b)));
+      return satz(f.length ? `${wo}${zahlWort(f.length, "Tankbeleg wartet", "Tankbelege warten")} auf die Prüfung.` : `${wo}Kein Tankbeleg wartet auf die Prüfung.`, f.map((a) => ({ text: [wer(x, a), wofuer(a)].filter(Boolean).join(": "), ziel: FUEL })), { ziel: FUEL });
     },
   },
 };

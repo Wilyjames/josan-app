@@ -1,4 +1,4 @@
-// JOSAN · Fragen des Katalogs : PROJEKTE (pro-f1 … pro-f5). pro-f1 und pro-f2 rechnen mit der Machbarkeit (lib/zwilling/machbarkeit.js), pro-f3 mit der Stundenrechnung des Projekts
+// JOSAN · Fragen des Katalogs : PROJEKTE (pro-f1 … pro-f6). pro-f1 und pro-f2 rechnen mit der Machbarkeit (lib/zwilling/machbarkeit.js), pro-f3 mit der Stundenrechnung des Projekts
 // (projektIstGemerkt, stundenStand), pro-f4 mit nachtragUebersicht, pro-f5 mit den Ketten (ketteKompass.js). Josan prüft und sagt, was fehlt: annehmen tut ein Mensch.
 import { machbarkeit, auftragNaechte, ZEILEN_STAND } from "../../../../zwilling/machbarkeit.js";
 import { gehoertZuProjekt, projektIstGemerkt } from "../../../../../modules/projekte/logic.js";
@@ -10,17 +10,25 @@ import { SCHRITT_WORT } from "../../../../../modules/ketten/wortlaut.js";
 import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { weekEinsaetze } from "../../../../woche.js";
+import { teile } from "../erkennen.js";
 import { satz, zahlWort, schichtenIn, plusTage, istOrt, datum, tagVon, txt, liste, einmal, zahl, rueckfrage, spanne } from "../werkzeug.js";
 
 const PROJEKTE_ZIEL = { view: "projekte" };
 const klein = (s) => txt(s).toLowerCase();
 const projektName = (p) => txt(p.titel) || txt(p.pnr) || "Projekt ohne Titel";
 const lebend = (l) => liste(l).filter((p) => !p.geloescht && !p.archiviert);
-const wasGefragt = (x) => txt(x.f.auftrag || x.f.baustelle || x.f.kunde);
+/** « Projekt Übung Zwei » : le titre entier dit dans la phrase, le plus long seul. */
+function genannt(x) {
+  if (x.genannt !== undefined) return x.genannt;
+  const s = ` ${teile(x.f.text).join(" ")} `, l = lebend((x.q.projekteListe || {}).projekte).map((p) => ({ p, t: teile(p.titel).join(" ") })).filter((k) => k.t.length >= 4 && s.includes(` ${k.t} `)).sort((a, b) => b.t.length - a.t.length);
+  return (x.genannt = l.length && (l.length === 1 || l[0].t !== l[1].t) ? l[0].p : null);
+}
+const wasGefragt = (x) => txt(x.f.auftrag || x.f.baustelle || x.f.kunde) || (genannt(x) ? projektName(genannt(x)) : "");
 /** Gehört das Projekt zur Frage? Die Regel des Moduls (Projekt-Nr, A-Nummer, Baustelle), dazu der Kunde. Eine Baustelle gehört auch über ihre Schichten im Plan dazu. */
 function projektPasst(x, p) {
   if (x.f.auftrag) return gehoertZuProjekt(p, { pnr: x.f.auftrag, anr: x.f.auftrag });
   if (x.f.baustelle) return gehoertZuProjekt(p, { baustelle: x.f.baustelle }) || x.weeks.some((w) => weekEinsaetze(w).some((e) => istOrt(x, e.baustelle) && gehoertZuProjekt(p, e)));
+  if (!x.f.kunde && genannt(x)) return p === genannt(x);
   return !!x.f.kunde && klein(p.kunde) === klein(x.f.kunde);
 }
 
@@ -29,7 +37,8 @@ function projektPasst(x, p) {
 function anfragenAusPlan(x) {
   const z = { von: x.heute, bis: plusTage(x.heute, 365) }, je = new Map();
   const merken = (ort, zeit, iso, code, n) => { const k = `${ort}|${zeit}`; if (!je.has(k)) je.set(k, { baustelle: ort, uhrzeit: zeit, tage: new Map() }); const t = je.get(k).tage; if (!t.has(iso)) t.set(iso, new Map()); t.get(iso).set(code, (t.get(iso).get(code) || 0) + n); };
-  const passt = (e) => istOrt(x, e.baustelle) && (!x.f.auftrag || klein(e.anr) === klein(x.f.auftrag)) && (!x.f.kunde || klein(e.kunde) === klein(x.f.kunde));
+  const eigenes = wasGefragt(x) && !x.f.auftrag && !x.f.baustelle && !x.f.kunde ? genannt(x) : null;   // das Projekt beim Namen: nur seine Schichten
+  const passt = (e) => (!eigenes || gehoertZuProjekt(eigenes, e)) && istOrt(x, e.baustelle) && (!x.f.auftrag || klein(e.anr) === klein(x.f.auftrag)) && (!x.f.kunde || klein(e.kunde) === klein(x.f.kunde));
   const orte = new Set();
   for (const e of schichtenIn(x, z)) if (passt(e)) { orte.add(txt(e.baustelle)); if (txt(e.funktion)) merken(txt(e.baustelle), e.von && e.bis ? `${e.von}-${e.bis}` : txt(e.uhrzeit), e.iso, funktionsCode(e.funktion) || txt(e.funktion), 1); }
   for (const p of x.weeks.flatMap((w) => offenePosten(w) || [])) if (p.iso >= z.von && orte.has(p.baustelle)) for (const o of p.offen) merken(p.baustelle, p.uhrzeit, p.iso, o.code, o.anzahl);
@@ -156,6 +165,19 @@ export const PROJEKTE = {
         return `${was}: ${w ? `${SCHRITT_WORT[`kette.schritt.${w.schritt}`] || txt(w.schritt).replace(/_/g, " ")}, wartet auf ${w.fuer.includes(x.drole) ? "dich" : w.fuer.map(profil).join(", ") || "eine Freigabe"}${w.zeit && datum(tagVon(w.zeit)) ? ` seit ${datum(tagVon(w.zeit))}` : ""}` : "läuft"}`; };
       const je = new Map(); for (const k of l) { const t = zeile(k); je.set(t, (je.get(t) || 0) + 1); }
       return satz(`${wo ? `Auf ${wo} ${l.length === 1 ? "läuft" : "laufen"}` : `Es ${l.length === 1 ? "läuft" : "laufen"}`} ${zahlWort(l.length, "Kette", "Ketten")}, ${warte.size ? zahlWort(warte.size, "wartet", "warten") : "keine wartet"} auf jemanden.`, [...je].map(([t, n]) => ({ text: n > 1 ? `${t} (${n}-mal)` : t, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL });
+    },
+  },
+  "pro-f6": {
+    titel: "Beginn und Ende der Projekte", quelle: "Projekte (Zeitraum)", ansicht: "projekte", braucht: ["projekteListe"],
+    leser(x) {
+      const alle = lebend(x.q.projekteListe.projekte), P = wasGefragt(x) ? alle.filter((p) => projektPasst(x, p)) : alle, start = /\b(start|starten|startet|beginn|beginnt|beginnen|fängt|fangen)\b/i.test(x.f.text), feld = start ? "von" : "bis";
+      const am = (p) => txt(p.zeitraum && p.zeitraum[feld]).slice(0, 10), rest = (iso) => { const n = Math.round((Date.parse(iso) - Date.parse(x.heute)) / 864e5); return n > 0 ? `, in ${zahlWort(n, "Tag", "Tagen")}` : n === 0 ? ", heute" : ""; };
+      const wortVon = (p) => (am(p) ? `${projektName(p)} ${start ? (am(p) < x.heute ? "läuft seit" : "beginnt am") : am(p) < x.heute ? "war bis" : "endet am"} ${datum(am(p))}${rest(am(p))}` : `${projektName(p)}: ${start ? "Beginn" : "Ende"} nicht eingetragen`);
+      if (wasGefragt(x) && !P.length) return satz(`${wasGefragt(x)} gehört zu keinem Projekt.`, [], { ziel: PROJEKTE_ZIEL });
+      if (wasGefragt(x) && P.length === 1) return satz(`${wortVon(P[0])}.`, [], { ziel: PROJEKTE_ZIEL });
+      const l = P.filter((p) => am(p) && am(p) >= x.heute).sort((a, b) => am(a).localeCompare(am(b))), ohne = P.filter((p) => !am(p)).length;
+      return satz(l.length ? `Als Nächstes ${start ? "beginnt" : "endet"} ${projektName(l[0])} am ${datum(am(l[0]))}${rest(am(l[0]))}.` : `Kein Projekt ${start ? "beginnt" : "endet"} ab heute.`, l.map((p) => ({ text: wortVon(p), ziel: PROJEKTE_ZIEL })),
+        { ziel: PROJEKTE_ZIEL, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Projekt", "Projekten")} ist kein ${start ? "Beginn" : "Ende"} eingetragen.` } : {}) });
     },
   },
 };

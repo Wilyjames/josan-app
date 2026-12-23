@@ -1,4 +1,4 @@
-// JOSAN · Fragen des Katalogs : WIRTSCHAFT (wi-f1 … wi-f7). Die Zahlen sind die der Bildschirme: wirtschaftModell1222.js (Kosten, Erlös, Ergebnis je Baustelle),
+// JOSAN · Fragen des Katalogs : WIRTSCHAFT (wi-f1 … wi-f8). Die Zahlen sind die der Bildschirme: wirtschaftModell1222.js (Kosten, Erlös, Ergebnis je Baustelle),
 // statistik/logic.js (Zuordnung, Kosten je Kategorie), anomalien.js (was aus der Reihe fällt), smart/bilanzWoche.js. Arbeitskosten: nur in der Summe einer Baustelle.
 import { defizitAnalyse, kostenZuordnungListe, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
 import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/sammler.js";
@@ -35,7 +35,7 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-function verborgen(x) { const b = x.q.wirtschaftBild; return b.verborgen ? nichtGelesen("Marge", b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB) : null; }
+function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? nichtGelesen(was, b.hinweis || "Beträge sind für dein Profil verborgen.", RENTAB) : null; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -177,6 +177,18 @@ export const WIRTSCHAFT = {
       const zeilen = [...weg.map((e) => ({ text: txt(e.text) || "Fall ohne Text", ziel })), ...akten.map((e) => ({ text: `Entscheidung festgehalten: ${txt(e.text) || txt(e.grund)}`, ziel }))];
       return satz(weg.length ? `${wann}: ${zahlWort(weg.length, "Fall ist", "Fälle sind")} von der Lage verschwunden, ${weg.length === 1 ? "den" : "die"} Josan gemeldet hatte.` : `${wann}: Noch kein gemeldeter Fall ist verschwunden.`, zeilen,
         { ziel, grenze: `Ob Josan den Schaden verhindert hat, ist nicht gemessen: Man sieht nur, dass der Fall weg ist. ${keine}` });
+    },
+  },
+  "wi-f8": {   // le total est celui de l'écran Finanzen (gesamt.erloes) ; un mois n'y est pas calculé, donc jamais dit
+    titel: "Umsatz", quelle: "Statistik (Rentabilität): Erlös je Baustelle, Rechnungsausgang", ansicht: "rentab", braucht: ["wirtschaftBild"], gern: ["plan"],
+    leser(x) {
+      const zu = verborgen(x, "Umsatz"); if (zu) return zu;
+      const { alle, meine } = karten(x), G = x.q.wirtschaftBild.gesamt || {}, l = (wasGefragt(x) ? meine : alle).filter((k) => k.erloes && k.erloes.betrag > 0).sort((a, b) => b.erloes.betrag - a.erloes.betrag);
+      const ganz = wasGefragt(x) ? (l.length ? runden(l.reduce((s, k) => s + k.erloes.betrag, 0)) : 0) : G.erloes;
+      if (ganz == null) return nichtGelesen("Umsatz", "Der Rechnungsausgang konnte gerade nicht gelesen werden. Das ist keine Null.", RENTAB);
+      const jahre = x.q.wirtschaftBild.jahre.join(", "), kopf = `${wasGefragt(x) || "Alle Baustellen"}${jahre ? `, ${jahre} zusammen` : ""}: ${ganz ? `${euro(ganz)} Umsatz` : "noch kein Umsatz"}.`;
+      const grenze = "Für einen einzelnen Monat rechne ich den Umsatz nicht. Sieh dafür in den Rechnungsausgang.";
+      return satz(x.f.zeit.genannt ? `Umsatz nur für diesen Zeitraum: nicht berechnet. ${kopf}` : kopf, l.length < 2 && wasGefragt(x) ? [] : l.map((k) => ({ text: `${k.titel}: ${euro(k.erloes.betrag)} (${basisWort(k)})`, ziel: RENTAB })), { ziel: RENTAB, grenze });
     },
   },
 };
