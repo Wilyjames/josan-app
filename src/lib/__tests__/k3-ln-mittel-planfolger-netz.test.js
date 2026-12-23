@@ -53,6 +53,8 @@ async function aufbauen({ netzWeg = false } = {}) {
   vi.resetModules();
   const S = await import("../storage.js");
   S.setDemo(false);
+  // 23.12.2026 : gelesene, leere Schalterkarte (alles AUS) ; ungelesen hält der planFolger an (planfolger-ohne-schalterkarte-1223.test.js)
+  (await import("../../data/backendFlag.js"))._readFromFuerBank({});
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "info").mockImplementation(() => {});
   return { S, K: await import("../dokument/koepfe.js") };
