@@ -7,9 +7,18 @@ import { txt, liste, istObj, isoTag } from "../_innen.js";
 export const FG_ZAEHLT = Object.freeze(["Bestätigt", "Beendet"]);
 export const leuteDerFahrt = (f) => [...new Set([txt(istObj(f.fahrer) ? f.fahrer.maId : "") || txt(f.fahrerId), ...liste(f.mitfahrer).filter(istObj).map((m) => txt(m.maId))].filter(Boolean))];
 
+const fahrerIn = (f) => txt(istObj(f.fahrer) ? f.fahrer.maId || f.fahrer.name : "") || txt(f.fahrerId) || txt(f.fahrerName);
+/** Une Fahrt écrite à la main qui est DÉJÀ une Fahrgemeinschaft (même jour, même Baustelle, même conducteur) est le même trajet : elle suit l'état de
+ *  la Fahrgemeinschaft et ne compte qu'une fois, sinon chaque voiture paraîtrait prise deux fois. */
+export function ohneDoppel(fahrten, fg) {
+  const k = (f) => `${isoTag(f.datum)}|${txt(f.baustelle).toLowerCase()}|${fahrerIn(f).toLowerCase()}`;
+  const da = new Set(liste(fg).filter((f) => istObj(f) && fahrerIn(f) && txt(f.status) !== "Abgelehnt").map(k));
+  return liste(fahrten).filter((f) => !(istObj(f) && fahrerIn(f) && da.has(k(f))));
+}
+
 export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = null } = {}) {
   const da = new Set();
-  for (const f of [...liste(fahrgemeinschaften).filter((x) => istObj(x) && FG_ZAEHLT.includes(txt(x.status))), ...liste(fahrten).filter(istObj)]) for (const m of leuteDerFahrt(f)) da.add(`${m}|${isoTag(f.datum)}`);
+  for (const f of [...liste(fahrgemeinschaften).filter((x) => istObj(x) && FG_ZAEHLT.includes(txt(x.status))), ...ohneDoppel(fahrten, fahrgemeinschaften).filter(istObj)]) for (const m of leuteDerFahrt(f)) da.add(`${m}|${isoTag(f.datum)}`);
   const auto = new Set(liste(autos).filter(istObj).map((a) => `${txt(a.ma)}|${isoTag(a.datum)}`));
   return (ma, tag) => (da.has(`${ma}|${tag}`) ? "fahrt" : auto.has(`${ma}|${tag}`) ? "auto" : null);
 }

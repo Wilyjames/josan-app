@@ -6,6 +6,7 @@ import { maPlanbar, funktionenVon, istMedizinisch } from "../../../verwaltung/lo
 import { mitStandardFunktion } from "../../../../lib/funktionen.js";
 import { einsatzModell } from "../../lesen/innen/modell1222/einsatzWoche.js";
 import { einsatzleitungModell } from "../../lesen/innen/modell1222/einsatzleitung.js";
+import { fahrtRegel } from "../../lesen/innen/modell1222/fahrtRegel1223.js";
 import { dranSagen } from "../../lesen/innen/modell1222/hilfeGesten.js";
 import { modell as wochenplan } from "../../lesen/innen/modell1222/domaenen/wochenplan.js";
 import { modell as mitarbeiter } from "../../lesen/innen/modell1222/domaenen/mitarbeiter.js";
@@ -77,6 +78,12 @@ describe("3 · « ohne Fahrt » : une règle, une Schicht", () => {
     const h = fahrgemeinschaft({ gelesen: { fahrgemeinschaften: [], vorschlaege: [], probleme: [], fahrten: [], fahrzeuge: [], scheine: [], autos: [], fzZuordnungen: [], schichten: [s(0, "07:00", "m1"), s(1, "09:00", "m2")], mitarbeiter: MA, baustellen: BS }, heute: HEUTE, rechte: ["fahrgemeinschaft"], profil: "chefin" });
     expect(h.objekte.filter((x) => /^ohnefahrt:/.test(x.id)).map((x) => x.name)).toEqual(["Probeort, 07:00 Uhr: 1 Person ohne eingetragene Fahrt", "Probeort, 09:00 Uhr: 1 Person ohne eingetragene Fahrt"]);
     expect(bed(schicht(await einsatz(plan(), { fahrten: null }), 4), "fahrt")).toMatchObject({ zustand: "ohne", text: "nicht gelesen: von Hand eingetragene Fahrten" });
+  });
+  it("une Fahrt écrite à la main suit sa Fahrgemeinschaft ; une Baustelle absente de la liste ne disparaît pas", () => {
+    const f = { datum: "2026-12-24", baustelle: "Probeort", fahrerId: "m1", mitfahrer: [{ maId: "m2" }] }, G = (status) => ({ id: "g", datum: "2026-12-24", baustelle: "Probeort", status, fahrer: { maId: "m1" }, mitfahrer: [{ maId: "m2" }] });
+    expect(fahrtRegel({ fahrgemeinschaften: [G("Problem")], fahrten: [f] })("m2", "2026-12-24")).toBeNull(); expect(fahrtRegel({ fahrgemeinschaften: [G("Bestätigt")], fahrten: [f] })("m2", "2026-12-24")).toBe("fahrt"); expect(fahrtRegel({ fahrgemeinschaften: [], fahrten: [f] })("m2", "2026-12-24")).toBe("fahrt");
+    const h = fahrgemeinschaft({ gelesen: { fahrgemeinschaften: [], vorschlaege: [], probleme: [], fahrten: [], fahrzeuge: [], scheine: [], autos: [], fzZuordnungen: [], schichten: [{ baustelle: null, baustelleName: "Neuer Ort", datum: "2026-12-24", von: "07:00", bis: "15:00", kasten: 5, ma: "m1", abwesend: false }], mitarbeiter: MA, baustellen: BS }, heute: HEUTE, rechte: ["fahrgemeinschaft"], profil: "chefin" });
+    expect(h.objekte.find((x) => /^ohnefahrt:/.test(x.id)).name).toBe("Neuer Ort: 1 Person ohne eingetragene Fahrt");
   });
 });
 
