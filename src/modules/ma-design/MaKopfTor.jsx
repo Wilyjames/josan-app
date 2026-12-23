@@ -22,7 +22,7 @@ import { teamPastilleAn } from "../maHeute/teamRest.js"; import TeamRestZaehler 
 import { useGlockeSaatBereit } from "./paletteSaat.js";
 import DeineLageKarte from "./DeineLage.jsx";
 import { deineLageQuelle } from "./deineLageQuelle.js";
-import { MeinStandZeile, MeinStandInhalt } from "../zwillingMa/Einstieg.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, MZ_OEFFNEN } from "../zwillingMa/schalter.js";   // M3 08.12 : jumeau étendu MA (zwilling:ma_erweitert_1208 ; AUS : null, rien chargé)
+import { zwillingNeuAn } from "../zwillingNeu/kern/schalter.js"; import { MeinStandZeile, MeinStandInhalt } from "../zwillingMa/Einstieg.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, MZ_OEFFNEN } from "../zwillingMa/schalter.js";   // M3 08.12 : jumeau étendu MA (zwilling:ma_erweitert_1208 ; AUS : null, rien chargé)
 
 const rechtsVon = (el) => {
   const kinder = el && el.props ? Children.toArray(el.props.children) : [];
@@ -122,6 +122,13 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
   const rechts = rechtsVon(altEl);
   const glocke = rechts.filter((k) => istHaupt(k) && k.props["data-anker"] !== "ma-avatar");
   const zu = () => setMenu(false);
+  // Z0 23.12 (zwilling:nach_planspiel_1223 ; AUS : comme hier) : la liste de cette feuille est CELLE que Heute calcule. Ouverte depuis Plan, Stunden ou Team, elle
+  // attendait pour toujours : Heute n'était pas monté. Il s'ouvre donc derrière la feuille, par la porte que la coque donne déjà (sans entrée de plus à ce geste).
+  const standAuf = () => {
+    const q = zwillingNeuAn() && tab !== "heute" && lageQuelle ? lageQuelle() : null;
+    if (!q || !q.onDimension) { setStandBlatt(true); return; }
+    q.onDimension("heute"); setTimeout(() => setStandBlatt(true), 60);   // l'adresse d'abord, la feuille ensuite : le Retour ferme la feuille
+  };
   // r35 (essai 4) : l'en-tête d'avant nommait la personne en entier ; le menu de l'avatar la nomme encore (« Anna Muster ·
   // Menü »), pour l'écran comme pour le lecteur d'écran — le salut, lui, ne dit que le prénom.
   const menuWort = [String(name || "").trim(), tt("Menü")].filter(Boolean).join(" · ");
@@ -143,7 +150,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
     </header>
     {menu ? <Sheet titel={name || tt("Menü")} onZu={zu}>
       <KopfGesten altEl={altEl} zu={zu} lage={lageFuerMenu(lageQuelle)} onLage={() => setLageBlatt(lageFuerMenu(lageQuelle))} />
-      <MeinStandZeile nurLesen={nurLesen} Ic={Ic} onOeffnen={() => { zu(); setStandBlatt(true); }} />
+      <MeinStandZeile nurLesen={nurLesen} Ic={Ic} onOeffnen={() => { zu(); standAuf(); }} />
     </Sheet> : null}
     {lageBlatt ? <Sheet titel={tt("Deine Lage")} onZu={() => setLageBlatt(null)}>
       <DeineLageKarte {...lageBlatt} offen />

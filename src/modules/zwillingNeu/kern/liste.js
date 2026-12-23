@@ -39,6 +39,7 @@ import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
+import { kurzSatz } from "../entscheidung/worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
 
@@ -256,7 +257,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
     if (z) e.wo = `zuerst: ${[s(z.baustelle), isoTag(z.fristIso) ? `bis ${tagWort(isoTag(z.fristIso))}` : ""].filter(Boolean).join(", ")}`;
   }
-  for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])]) { Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
+  for (const e of new Set([...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])])) { ohneCode(e); Object.assign(e, offenesZiel(e, p, vertretung)); e.ziel = { ...e.ziel, text: e.geste }; }
   for (const g of gruppen) Object.assign(g, offenesZiel(g, p, vertretung, false));
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
@@ -300,6 +301,9 @@ function gruppenVon(offen, jede, profil) {
   for (const e of g.values()) e.einheit = einheitVon(e.anzahl);
   return [...g.values()].sort((a, b) => b.anzahl - a.anzahl || a.thema.localeCompare(b.thema));
 }
+
+/** « 200 HELFER » est un code de l'app : une carte dit « Helfer ». Ce qui est vide reste vide. */
+const ohneCode = (e) => { for (const k of ["was", "wo", "folge", "warum"]) if (e[k]) e[k] = kurzSatz(e[k]); if (e.lage) for (const k of ["wen", "warum", "folge", "versucht"]) if (e.lage[k]) e.lage[k] = kurzSatz(e.lage[k]); };
 
 /** Les sept réponses que le Planspiel donne déjà avec le cas (`lage`, C2-INFO-FAELLE). Ce qu'il dit ne pas avoir (`fehlt`) reste vide ici : jamais une valeur. Pas de `lage` : null, la carte garde les siennes. */
 function lageAus(l) {
