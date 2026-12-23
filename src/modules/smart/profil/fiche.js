@@ -151,6 +151,7 @@ export const PROFIL_FICHE = Object.freeze({
       Z("ruecklauf", "Rücklauf zu prüfen", "ln", R("ln_ruecklauf_zu_pruefen", "ln_zuordnung_abweichung")),
       Z("scan", "Scans ohne Zuordnung", "ln", R("ln_scan_ohne_zuordnung")),
       Z("unterschrift", "Unterschrift oder Empfänger fehlt", "ln", R("ln_unterschrift_fehlt", "ln_freigabe_ohne_empfaenger")),
+      Z("vorlage", "Kunde ohne gewählte LN-Vorlage", "ln", C("kundeOhneVorlage"), { gut: "Jeder Kunde im Plan hat seine Vorlage" }),
       Z("rechnung", "Leistung ohne Rechnung", "plan", R("rechnung_fehlt")), LEKTION("ln")],
     abend: [Z("fehlt", "Offene Leistungsnachweise der Woche", "ln", R("ln_fehlt")), EINSATZ("plan", "Morgen im Einsatz")],
     auftraege: ["ln-a1", "ln-a2", "ln-a4"],
