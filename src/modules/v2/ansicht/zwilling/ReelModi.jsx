@@ -17,6 +17,7 @@ import { unternehmenEcht, fristenEcht, karteEcht, karteFiltern, ECHT_SATZ } from
 import { v2ZwillingGrapheAn } from "./schalter.js";   // I13 C2-ZWILLING-GRAPHE : graphe SVG + bascule Graph | Liste (clé concept:v2_zwilling_graphe_1219)
 import { GraphAnsicht, GraphListeSchalter, V2G_CSS } from "./GraphKarte.jsx";
 import { graphDaten, standardAnsicht } from "./graph.js";
+import { useLaufRuhig } from "../../anschluss/laufRuhig1223.js"; import { probenSpaeterAn, useEinzelpunkte } from "./proben1223.js";   // C2-VITESSE (perf:app_tempo_1223) : le calcul hors du rendu
 import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";   // C2-403-C2 : garde client (AUDIT-403-C2)
 
 const Chip = ({ z }) => <VerdiktChip v={{ zustand: z }} />;
@@ -51,10 +52,11 @@ export const besuchSchluesselEcht = (profil) => `v2:zwilling_besuch_reel_1219:${
 
 // ---------------------------------------------------------------- Unternehmen
 export function UnternehmenEcht({ profil = "", stand = undefined, jetzt = undefined, heute = undefined, leser = undefined, porten = null }) {
-  const s = useStand(stand);
   const L = leser === undefined ? aktuellerLeser() : leser;
   const tag = heute || heuteBerlin();
-  const u = useMemo(() => unternehmenEcht(s, { jetzt: jetzt === undefined ? jetztMinute() : jetzt, heute: tag, leser: L }), [s, jetzt, tag, L]);
+  const s = useLaufRuhig(useStand(stand), tag), spaeter = probenSpaeterAn();
+  const u = useMemo(() => unternehmenEcht(s, { jetzt: jetzt === undefined ? jetztMinute() : jetzt, heute: tag, leser: L, spaeter }), [s, jetzt, tag, L, spaeter]);
+  const punkte = useEinzelpunkte(u);
   const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
   const [antwort, setAntwort] = useState(null);
   const darf = !!(u.gelesen && !u.verweigert);
@@ -80,7 +82,7 @@ export function UnternehmenEcht({ profil = "", stand = undefined, jetzt = undefi
       <div className="v2e-karte" data-anker="v2.modi.einzelpunkte">
         <h3>{tt("Einzelne Ausfallpunkte")}</h3>
         <p className="v2e-leise">{tt("Fällt nur diese eine Person oder dieses eine Fahrzeug weg, wird einer dieser Dienste schlechter.")}</p>
-        {u.einzelpunkte.length ? u.einzelpunkte.map((p) => (
+        {punkte.fehler ? <p className="v2e-leise" data-proben="fehler">{tt("nicht gelesen")}</p> : !punkte.liste ? <p className="v2e-leise" role="status" data-proben="laeuft">{tt("Wird gerechnet …")} ({punkte.fertig} {tt("von")} {punkte.von})</p> : punkte.liste.length ? punkte.liste.map((p) => (
           <div key={`${p.art}-${p.id}`} className="v2z-zeile" data-einzelpunkt={p.id}><span><b>{p.name}</b> ({tt(p.art)})</span><span>{tt("betrifft")} {p.faellt.join(", ")}</span></div>
         )) : <p className="v2e-leise">{tt("Kein einzelner Ausfallpunkt.")}</p>}
         {u.fahrzeugeGeprueft ? null : <p className="v2e-leise" data-fahrzeug-nicht="">{tt("Fahrzeuge: nicht gelesen oder nicht freigegeben, darum nicht geprüft.")}</p>}
@@ -124,9 +126,9 @@ function OrtAbhaengig({ o }) {
 const schmalJetzt = () => { try { return typeof window !== "undefined" && !!window.matchMedia && window.matchMedia("(max-width: 40rem)").matches; } catch { return false; } };
 
 export function KarteEcht({ stand = undefined, heute = undefined, leser = undefined }) {
-  const s = useStand(stand);
   const L = leser === undefined ? aktuellerLeser() : leser;
   const tag = heute || heuteBerlin();
+  const s = useLaufRuhig(useStand(stand), tag);
   const k0 = useMemo(() => karteEcht(s, { heute: tag, leser: L }), [s, tag, L]);
   const [filter, setFilter] = useState({ tag: null, funktion: null });
   const [offen, setOffen] = useState(() => new Set());

@@ -8,7 +8,7 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";
 import { dayDate, berlinTag, DAYS_S, dateLabel, revDate } from "../../../lib/dates.js";
 import { mitAutoRecap, istGenehmigt, periodenKey, periodenLabel } from "../logic.js";
 // 04.09.2026 — RÈGLE (2) DE PROPRIETAIRE · audit C-5. La forme UNIQUE d'une tuile
