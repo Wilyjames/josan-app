@@ -52,7 +52,7 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 .content:has(>.stamm-schirm){display:flex;flex-direction:column}
 .content:has(>.stamm-schirm)>[data-anker="stammdaten.arbzg_regelung"]{order:1;margin-top:var(--sp-4)}
 .rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}
-@media screen and (min-width:1024px) and (max-width:1100px){.shell .rf-lohn-monat>.lohn-pruef .kf-zahlen .kf-zahl>b{font-size:21px}}
+@media screen and (min-width:1024px) and (max-width:1100px){.shell .rf-lohn-monat>.lohn-pruef .kf-zahlen .kf-zahl>b{font-size:var(--fs-2xl)}}
 @media screen and (min-width:768px){.content :is(${KARTE}){display:flex;flex-direction:column}
 .content :is(${KARTE})>${Z}{order:1;margin-top:var(--sp-4)}}
 .iu-ort{display:none}

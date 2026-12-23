@@ -322,7 +322,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 /* 23.12 · « → ablehnen », « → stornieren », « → offen » : 6 entre deux gestes qui décident (écrit dans App.jsx), un doigt prenait vite le voisin ; 12 */
 .rf-komm-antr .antrag-btns .linkbtn+.linkbtn{margin-inline-start:6px}
 /* 23.12 · CSS-BUERO : WhatsApp, le nom se lit en entier dans la liste ; il passe à la ligne au lieu d'être coupé. */
-@media(min-width:768px){.rf-komm-wa .wax-rn{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+@media(min-width:768px){.rf-komm-wa .wax-rn{line-height:1.35}
 .rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-dname>span{white-space:nowrap}}
 /* 23.12 · CSS-BUERO : à 1024, « bestätigt » passait sous « Tag zurücknehmen » */
 @media(min-width:768px) and (max-width:1200px){.rf-komm-wa .wax-tagz{gap:6px 8px;flex-wrap:wrap;padding-block:8px}.rf-komm-wa .wax-tagn{min-width:72px}.rf-komm-wa .wax-tagst{flex:none;padding-inline:0}}
