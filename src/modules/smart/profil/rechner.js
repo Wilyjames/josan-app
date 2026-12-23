@@ -353,12 +353,17 @@ function tankDoppelt(k) {
   if (!t || !Array.isArray(t.anfragen)) return null;
   return mehrzahl(t.anfragen.filter((a) => a && a.status === "eingereicht" && schichtBereitsFreigegeben(t.anfragen, a)).map((a) => satz(a.name, a.baustelle)), "rot");
 }
-/** Un Beleg reçu qui ressemble à un autre (la règle du Leitstand). Le montant ne sort pas. */
+/** Un Beleg reçu qui ressemble à un autre (la règle du Leitstand). Le montant ne sort pas. Comparer chaque Beleg à tous coûte :
+ *  le résultat est gardé tant que la liste lue est la même. */
+const DOPPELT = new WeakMap();
 function belegDoppelt(k) {
-  const t = k.kraftstoff;
-  if (!t || !Array.isArray(t.anfragen)) return null;
-  const mit = t.anfragen.filter((a) => a && a.beleg);
-  return mehrzahl(mit.filter((a) => a.status === "beleg_erhalten" && doppelbelegSignale(a.beleg, mit).length).map((a) => satz(a.name, a.baustelle)), "rot");
+  const l = k.kraftstoff && k.kraftstoff.anfragen;
+  if (!Array.isArray(l)) return null;
+  if (!DOPPELT.has(l)) {
+    const mit = l.filter((a) => a && a.beleg);
+    DOPPELT.set(l, mit.filter((a) => a.status === "beleg_erhalten" && doppelbelegSignale(a.beleg, mit).length).map((a) => satz(a.name, a.baustelle)));
+  }
+  return mehrzahl(DOPPELT.get(l), "rot");
 }
 /** Candidats à un logement déjà inscrits, encore devant nous, sans décision. */
 function bettenKandidaten(k, f) {
