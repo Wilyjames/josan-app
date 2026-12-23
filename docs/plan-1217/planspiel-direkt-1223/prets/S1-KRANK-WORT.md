@@ -11,4 +11,6 @@
 
 **Tests.** `krank-wort-1223` : 33, dont chaque profil qui ouvre le plan. 285 fichiers qui touchent Josan ou les droits, UTC et Berlin : 4280 verts. Un rouge était à moi (`s10` attendait « urlaub » pour un profil sans le droit), attente changée. Après ce changement, seul le dossier `src/lib/assistent` a été rejoué, aux deux heures : vert. Les 13 autres fichiers rouges le sont aussi sur la production sans moi (11 essais, 2 navigateurs qui ne démarrent pas ici).
 
-**Pas fait.** Pas vu dans l'app montée. « Wer ist heute abwesend? » ne dit le motif à personne : règle I150e, clé `fix:assistent_ma_abwesend_1219` allumée. À trancher par COORD4.
+**Vu dans l’app montée** (360, clés de la production, monde inventé) : Geschäftsführung, Einsatzleiter et Lohn lisent « Krank » et « Urlaub » ; Fuhrpark et QM lisent « Abwesend » cinq fois sur cinq.
+
+**Pas fait.** « Wer ist heute abwesend? » ne dit le motif à personne : règle I150e, clé `fix:assistent_ma_abwesend_1219` allumée. À trancher par COORD4.
