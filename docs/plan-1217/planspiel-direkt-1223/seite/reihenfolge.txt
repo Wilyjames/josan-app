@@ -126,6 +126,7 @@ ketten-daten.js
 ketten.js
 qm-leitwerk.js
 qm-stadt.js
+lohn-haus.js
 von-der-app.js
 auffaellig.js
 kurz.js

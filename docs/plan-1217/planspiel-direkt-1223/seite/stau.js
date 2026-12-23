@@ -17,6 +17,7 @@ const STAU = (() => {
   }, KLR = Object.keys(KL);
   /* ---------- Die Ursachen: [Name, „17-mal …“, was hilft, feste Klasse] ; ohne feste Klasse gilt der Zustand: rot = steht still, gelb = wartet ---------- */
   const U = {
+    lohn: ['Schritt im Lohn ist offen', 'ist ein Schritt im Lohn offen', 'Den Schritt ansehen und im Lohn-Bereich der App erledigen.'],
     niemand: ['Niemand zuständig', 'ist niemand zuständig', 'Die App nennt hier niemanden. Solange niemand zuständig ist, erledigt es auch niemand.'],
     person: ['Person fehlt', 'fehlt eine Person', 'Im Wochenplan eine Person einteilen.'],
     absage: ['Abgelehnt, Ersatz fehlt', 'hat jemand abgelehnt, der Ersatz fehlt', 'Ersatz einteilen. Der Fall dazu schlägt jemanden vor.'],
@@ -65,6 +66,7 @@ const STAU = (() => {
   const TAGE_ALT = 30, tageVon = o => +((/(\d+) Tag/.exec(o.g || '') || [])[1] || 0), istMeldung = o => o.a === 'signal' && (L(o.b).some(b => /^(Erledigt|Gelesen)$/.test(b[0])) || /^(Offen seit|Seit \d+ Tagen? überfällig|Heute eingegangen|\d+ Meldungen? wart)/.test(o.g || ''));
   /* Die erste Regel, die passt, gilt. t: Grund, kurzer Stand und Name ; o.z: x rot, w gelb */
   const REGEL = [
+    ['lohn', o => !!o.lohn],   // ein Schritt des Lohn-Monats (echt.js, LOHNRAUM): auch ein Blatt, aber kein Leistungsnachweis
     ['antwort', (o, t) => o.a === 'brief' && o.z === 'x'],
     ['abweichung', o => /^Abweichung( –|$)/.test(o.n || '')],   // vor „ln“: Eine Abweichung ist auch ein Blatt, hat aber nichts mit einem Leistungsnachweis zu tun
     ['unfall', o => /^Unfall( –|$)/.test(o.n || '')],
@@ -160,7 +162,7 @@ const STAU = (() => {
   /** „Dran: Fuhrpark“, „Dran: du“, „Niemand ist genannt“ */
   const dran = o => (o.v ? 'Dran: ' + (o.v === 'Du' ? 'du' : o.v) : /[Bb]raucht deine? /.test(o.g || '') ? 'Dran: du' : 'Niemand ist genannt');
   /* ---------- Was wird gezählt? „8 stehen still“ sagt nicht, wovon. Einerlei: „8 Schichten stehen still“ ; gemischt: „8 stehen still“ und klein darunter „6 Schichten, 2 Fahrzeuge“ ---------- */
-  const NACHU = { ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', rechnung: 'Abrechnung|Abrechnungen' },
+  const NACHU = { lohn: 'Schritt|Schritte', ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', rechnung: 'Abrechnung|Abrechnungen' },
     NACHA = { schicht: 'Schicht|Schichten', mensch: 'Person|Personen', helm: 'Person|Personen', schlaf: 'Person|Personen', wagen: 'Fahrzeug|Fahrzeuge', bus: 'Fahrzeug|Fahrzeuge', bau: 'Baustelle|Baustellen', beleg: 'Tankanfrage|Tankanfragen', brief: 'Anfrage|Anfragen', mappe: 'Dokument|Dokumente', ausweis: 'Dokument|Dokumente', paket: 'Artikel|Artikel', funk: 'Funkgerät|Funkgeräte', uhr: 'Ablauf|Abläufe', signal: 'Signal|Signale', plan: 'Projekt|Projekte', bett: 'Bett|Betten' };
   const dingW = d => { const o = OBJ[d], q = von(d); return (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
   /** { ein: „Schichten“ oder '' (gemischt), teile: „6 Schichten, 2 Fahrzeuge“ oder '' (einerlei) } */

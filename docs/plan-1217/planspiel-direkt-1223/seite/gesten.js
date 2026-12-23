@@ -31,7 +31,7 @@ const GESTEN = (() => {
     DANACH = danach; if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return sagt(false, 'datei') || toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
     merken(); if (!imRahmen()) { location.href = '/?ort=' + encodeURIComponent(q[0]); return; }
     const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { WART = setTimeout(() => { if (nr === NR) { vergessen(); if (!sagt(false, 'still')) toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 200); }, 3800);   /* zusammen 4 Sekunden, zweimal: Hat die App so lange gerechnet, liegt ihre Antwort schon da und kommt zuerst */
-    parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}), ...(q[5] ? { qm: q[5] } : {}) }, location.origin);
+    parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}), ...(q[5] ? { qm: q[5] } : {}), ...(q[6] ? { lohn: q[6] } : {}) }, location.origin);
   }
   addEventListener('message', e => { const d = e.data; if (!imRahmen() || e.source !== parent || e.origin !== location.origin || !d || d.art !== 'geste-antwort' || d.nr !== NR) return; clearTimeout(WART); if (!d.ok) vergessen(); if (!sagt(!!d.ok, d.grund) && !d.ok) toast(GRUND[d.grund] || 'Das Fenster ließ sich nicht öffnen. Es ist nichts passiert.'); });
   /* ---------- auf der Karte eines Dings ---------- */
