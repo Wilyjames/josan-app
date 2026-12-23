@@ -23,3 +23,8 @@ it("Bautagebuch : leer oder schon da, und was ohne Eintrag passiert", () => {
   expect(S.bautagebuchSatz(null, { datum: "2026-12-22", von: "07:00", bis: "15:00" })).toBe("Für diesen Tag steht noch nichts, Schichtende Di., 22.12., 15:00 Uhr. Du bist dran: Wetter und Leistung reichen. Ohne Eintrag fehlt der Tag in der Dokumentation.");
   expect(S.bautagebuchSatz({ geaendert_am: "2026-12-22T15:20:00Z" })).toBe("Für diesen Tag gibt es schon einen Eintrag, zuletzt geändert am 22.12. um 16:20 Uhr. Was du hier änderst, ersetzt ihn.");
   expect(lies("src/modules/bautagebuch/components/BautagebuchEintrag.jsx")).toMatch(/da !== undefined && !wartet && !abg && !lesFehler/); });
+it("Leistungsnachweise : seit wann, wer wartet, fehlender Grund gesagt ; « Nicht möglich » mit Ursache", () => {
+  expect(S.lnListeSatz({ status: "angefordert", datum: "2026-12-22", uhrzeit: "22:00-06:00", foto: true })).toBe("Das LN-Management wartet seit Mi., 23.12., 06:00 Uhr darauf. Du bist dran: ein Foto vom Blatt genügt.");
+  expect(S.lnListeSatz({ status: "angefordert" })).toBe("Das LN-Management wartet darauf. Du bist dran: das Blatt als PDF genügt.");
+  expect(S.lnListeSatz({ status: "abgelehnt" })).toMatch(/^Das LN-Management hat keinen Grund eingetragen/); expect(S.lnListeSatz({ status: "abgelehnt", motiv: "x" })).toMatch(/^Der Tag ist erst/); expect(S.lnListeSatz({ status: "eingereicht" })).toBe("");
+  expect(S.gruendeZeile([{ text: "A" }, { text: "A" }])).toBe("A"); expect(S.gruendeZeile([{ text: "A" }, { text: "B" }, { text: "A" }, {}])).toBe("2× A · 1× B · 1× Grund nicht eingetragen"); });

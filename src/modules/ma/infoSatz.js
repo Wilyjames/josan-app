@@ -38,3 +38,11 @@ export const fehltTage = (isos) => { const l = (isos || []).map(iso10).filter(Bo
 export const bautagebuchSatz = (eintrag, { datum, von, bis } = {}) => { if (eintrag) { const w = amUm(eintrag.geaendert_am || eintrag.erstellt_am);
     return satz(`Für diesen Tag gibt es schon einen Eintrag${w ? `, zuletzt geändert ${w}` : ""}.`, "Was du hier änderst, ersetzt ihn."); }
   const e = schichtEnde(datum, von, bis); return satz(`Für diesen Tag steht noch nichts${e ? `, Schichtende ${e}` : ""}.`, "Du bist dran: Wetter und Leistung reichen. Ohne Eintrag fehlt der Tag in der Dokumentation."); };
+/** Leistungsnachweis des Sakra : `uhrzeit` = "22:00-05:00". Eine Frist kennt die App nicht, also steht keine da. */
+export const lnListeSatz = ({ status, datum, uhrzeit, motiv, foto }) => {
+  if (status === "abgelehnt") return satz(motiv ? "" : "Das LN-Management hat keinen Grund eingetragen. Frag es im Team.", "Der Tag ist erst nachgewiesen, wenn das neue Blatt angenommen ist.");
+  if (status !== "angefordert") return ""; const [von, bis] = String(uhrzeit || "").split(/\s*[-–]\s*/), e = schichtEnde(datum, von, bis);
+  return satz(`Das LN-Management wartet${e ? ` seit ${e}` : ""} darauf.`, `Du bist dran: ${foto ? "ein Foto vom Blatt" : "das Blatt als PDF"} genügt.`); };
+/** « Nicht möglich » : jede Ursache einmal, mit ihrer Zahl. */
+export const gruendeZeile = (liste) => { const m = new Map(); for (const x of liste || []) { const t = String((x && x.text) || "").trim() || "Grund nicht eingetragen"; m.set(t, (m.get(t) || 0) + 1); }
+  return [...m].map(([t, n]) => (m.size > 1 ? `${n}× ${t}` : t)).join(" · "); };
