@@ -62,7 +62,7 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 // §8.1 — par quoi commencer : priorité, différences, Mehrerlöspotenzial.
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
-import LnwTab from "./LnwTab.jsx"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn } from "../pflichtListe.js";
+import LnwTab from "./LnwTab.jsx"; import { keineWocheText } from "../../../lib/planUngelesen.js"; import { lnwAbwesenheitQuelleSetzen } from "../../../lib/lnwPlanEingaben.js"; import PflichtListe from "./PflichtListe.jsx"; import { pflichtListeAn, pflichtTypAn } from "../pflichtListe.js";
 // 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
 // menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
 // vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.

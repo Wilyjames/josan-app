@@ -701,7 +701,7 @@ export default function Entscheidungsfeld({
               title={tt("Nur diese Fakten zeigen.")}
             >
               <span>{tt(f.label)}</span>
-              <span className="ef-f-z">{zaehler[f.code]}</span>
+              <span className="ef-f-z">{!zaehler[f.code] && f.code !== "stumm" && (zaehler.stumm || unvollstaendig.length) ? "–" : zaehler[f.code]}</span>
             </button>
           ))}
         </nav>

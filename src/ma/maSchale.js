@@ -68,9 +68,10 @@ function kartenZeile(z) {
 
 /**
  * MSK.A — die Karte für DIESEN Menschen an DIESEM Tag, oder null.
- * `konto` = die Kennung des angemeldeten Kontos, `heute` = ISO-Tag.
+ * `konto` = die Kennung des angemeldeten Kontos, `heute` = ISO-Tag,
+ * `uhr` = « HH:MM » jetzt (für die Nachtschicht von gestern).
  */
-export function heuteKarteLesen({ konto = null, heute = null,
+export function heuteKarteLesen({ konto = null, heute = null, uhr = "",
   speicher = (typeof localStorage !== "undefined" ? localStorage : null) } = {}) {
   const id = typeof konto === "string" ? konto.trim() : "";
   const tag = typeof heute === "string" ? heute.slice(0, 10) : "";
@@ -86,6 +87,9 @@ export function heuteKarteLesen({ konto = null, heute = null,
   if (typeof k.tag !== "string" || k.tag.slice(0, 10) !== tag) return null;  // nicht von gestern
   const heuteZeile = kartenZeile(k.heute && { ...k.heute, tag });
   const naechste = kartenZeile(k.naechste);
+  // Z4 23.12 : après minuit, la Schicht de nuit commencée hier est celle d'« Heute » jusqu'à sa fin ; celle de ce soir est alors la suivante.
+  const nacht = uhr && k.nacht && typeof k.nacht.bis === "string" && uhr < k.nacht.bis ? kartenZeile({ ...k.nacht, tag }) : null;
+  if (nacht) return { heute: nacht, naechste: heuteZeile || (naechste && naechste.tag ? naechste : null) };
   if (!heuteZeile && !naechste) return null;
   return { heute: heuteZeile, naechste: naechste && naechste.tag ? naechste : null };
 }

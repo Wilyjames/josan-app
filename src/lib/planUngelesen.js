@@ -78,6 +78,8 @@ export function planZeitraumUngelesen(weeks, von, bis) {
   });
 }
 
+/** Die Wochen für eine Vorschau ab heute, oder `null`, wenn eine davon nicht gelesen wurde : die Rechner sagen dann selbst « nicht gemessen ». */
+export const wochenGelesen = (weeks, tage = 35) => (planZeitraumUngelesen(weeks, new Date(), berlinTagPlus(berlinTag(new Date()), tage)) ? null : weeks);
 /** A5 (23.12) : die fehlenden Wochen dieses Zeitraums beim Namen, die früheste zuerst : « KW 45 (02.11-08.11.26) ». Leer, wenn keine einzelne Woche bekannt ist. */
 export function planUngeleseneKw(weeks, von, bis) {
   const a = berlinTag(von), z = berlinTag(bis);

@@ -145,7 +145,7 @@ describe("die Karten bleiben liegen", () => {
 describe("die Direktion und der Stand", () => {
   const T = { ...teile, FILES: { chefin: { faelle: teile.FILES.fuhrpark.faelle } } }, gf = (t = T) => wasLiegtBei({ profil: "chefin", teile: t, jetzt });
   it("Eilig bei anderen steht für sich, nicht unter den eigenen, und nichts steht zweimal", () => {
-    const r = gf(); expect(r.andere.map((e) => e.id)).toEqual(["niemand-musterstadt-nord", "zusage-fehlt"]); expect(r.andere[0].warumDu).toBe("Zuständig ist Einsatzleitung. Noch niemand hat es übernommen."); expect(r.eintraege.some((e) => e.bei)).toBe(false); expect(r.andere.every((e) => e.ziel.text)).toBe(true);
+    const r = gf(); expect(r.andere.map((e) => e.id)).toEqual(["niemand-musterstadt-nord", "zusage-fehlt"]); expect(r.andere[0].warumDu).toBe("Zuständig ist Einsatzleitung. Noch niemand hat es übernommen."); expect(r.andere.every((e) => e.dran === e.bei)).toBe(true); expect(r.eintraege.some((e) => e.bei)).toBe(false); expect(r.andere.every((e) => e.ziel.text)).toBe(true);
     expect(el().andere).toBe(null); expect(gf({ FILES: T.FILES }).andere).toBe(null);
   });
   it("was jemand übernommen hat, ist nicht mehr dabei", () => {
@@ -162,7 +162,7 @@ describe("der Mitarbeiter", () => {
     horizonte: [{ kompass: { gelesen: true, punkte: [{ id: "einweisung_fehlt:x", regel: "einweisung_fehlt", schwere: "rot", tag: "2030-01-10", baustelle: "Musterstadt Nord" }] }, nachweise: { gelesen: true, liste: [{ stueck: { name: "Ersthelfer", gueltigBis: "2030-01-02", stand: "abgelaufen" } }, { stueck: { name: "Führerschein", gueltigBis: "2030-02-01" } }] } }] };
   it("sieht seine Zusagen, seine Punkte und seine Nachweise, mit einem Weg zu jedem", () => {
     const r = wasLiegtBei({ profil: "mitarbeiter", personId: "p7", teile: { MA: ma }, jetzt });
-    expect(r.eintraege.map((e) => e.regel)).toEqual(["einweisung_fehlt", "schicht_unbestaetigt", "nachweis_laeuft_ab"]); expect(r.danach.map((e) => e.was)).toEqual(["Führerschein: läuft ab"]);
+    expect(r.eintraege.map((e) => e.regel)).toEqual(["einweisung_fehlt", "schicht_unbestaetigt", "nachweis_laeuft_ab"]); expect(r.danach.map((e) => e.was)).toEqual(["Führerschein: läuft am 01.02.2030 ab"]);
     expect(r.eintraege.every((e) => /^\/ma\/[a-z]+$/.test(e.ziel.pfad))).toBe(true); expect(r.nichtGelesen).toEqual([]); expect(r.zahlen).toMatchObject({ offen: 4, rot: 2 });
   });
 });
@@ -258,4 +258,14 @@ describe("wird geladen", () => {
     const b = geh({ START: false, BERECHNET: { gelesen: null, frisch: false, rechnet: false } }); expect(b.laedt).toEqual([]); expect(b.nichtGelesen).toEqual(a.nichtGelesen);
     expect(geh({ START: true, FILES: { lnb: { faelle: null, grund: "keine Berechtigung" } } }).laedt).toEqual([]);   // un refus n'est pas un chargement
   });
+});
+
+describe("ein Tag nach der Schicht ist eine Frist, nicht die Schicht (RECETTE, 23.12.)", () => {
+  const ln = (mehr) => ({ id: "ln-fehlt", sorte: "Leistungsnachweis fehlt", titel: "5 Leistungsnachweise dieser Woche fehlen", zustand: "offen", zustaendig: "lnb", baustelle: "Musterort", fristIso: "2026-12-24", gesten: [], folgen: [], optionen: [], ...mehr });
+  const karte = (x) => wasLiegtBei({ profil: "lnb", teile: { FAELLE: { faelle: [x], nichtGelesen: [] } }, jetzt: new Date("2026-12-23T12:00:00+01:00") }).eintraege[0];
+  it("„fehlen“ steht nie neben dem Tag von morgen ; „bis morgen“ bleibt", () => {
+    expect(karte(ln({ fristText: "2 Werktage nach der Schicht" }))).toMatchObject({ wo: "Musterort", wann: null, bis: "morgen" });
+    expect(karte(ln({ sorte: "Leistungsnachweis zu prüfen", fristText: "1 Werktag nach dem Eingang" })).wann).toBe(null);
+  });
+  it("ein Fall, dessen Tag die Schicht ist, behält ihn", () => { expect(karte(ln({ sorte: "Stelle unbesetzt" })).wann).toMatch(/24\.12\.2026/); });
 });

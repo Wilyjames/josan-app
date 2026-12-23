@@ -37,7 +37,7 @@
 //  empiler une par matin, et `meldungUnveraendert` n'a plus de raison de
 //  réécrire toute la liste `state:notifv2` au premier chargement du jour.
 // ============================================================
-import { SCHREIB_BEREICHE } from "../../lib/roles.js";
+import { SCHREIB_BEREICHE, istProfil } from "../../lib/roles.js";
 import { antwortStufe } from "../../lib/antwortzeit.js";
 
 /** Le domaine de la matrice qui répond pour une file. */
@@ -63,6 +63,9 @@ export function nachfassEmpfaenger(art) {
  *  liste qui contient vraiment le QM. */
 export const ohneQm = (liste) => (liste || []).filter((r) => r !== "qm");
 
+/** A2 1223 — un cas de la liste du QM (« Läuft alles so, wie es soll? ») : le destinataire est le profil qui porte la règle (`besitzer`), donné avec le cas ; jamais le QM lui-même. */
+export const NACHFASS_FALL = "fall";
+
 /** L'identifiant déterministe de la cloche d'une relance.
  *  Il nomme la FILE et la DEMANDE — jamais l'âge. Deux relances sur la même
  *  demande portent donc le même identifiant, et la seconde REMPLACE la
@@ -87,8 +90,8 @@ export function nachfassMeldung(eingabe) {
   const refId = String(e.refId || "").trim();
   const id = nachfassId(art, refId);
   if (!id) return null;
-  const rollen = nachfassEmpfaenger(art);
-  if (!rollen.length) return null;
+  const fall = art === NACHFASS_FALL, rollen = fall ? ohneQm([e.wer].filter(istProfil)) : nachfassEmpfaenger(art);
+  if (!rollen.length || (fall && !String(e.titel || "").trim())) return null;
   const stufe = antwortStufe(e.werkstunden);
   return {
     id,
@@ -102,6 +105,7 @@ export function nachfassMeldung(eingabe) {
     autor: String(e.autor || "").trim(),
     ts: e.ts || "",
     ref: { art, refId },
+    ...(fall ? { titel: `Nachfassen: ${String(e.titel).trim()}`, text: `Das Qualitätsmanagement erinnert: ${String(e.titel).trim()}${e.ort ? `, ${String(e.ort).trim()}` : ""}. Bitte erledigen.`, view: String(e.view || "").trim() || "lage" } : {}),
     // R3.3 (27.10.2026, Inhaber, Etappe 2 point 4) : le rang de CETTE relance
     // pour la demande (1, 2, 3 …). Il entre dans l'identité de la cloche.
     nummer: Number.isInteger(e.nummer) && e.nummer > 1 ? e.nummer : 1,
@@ -136,7 +140,7 @@ export const NACHFASS_ZIEL = Object.freeze({
 export function nachfassGlocken(meldung) {
   const m = meldung || {};
   const art = String((m.ref && m.ref.art) || "").trim();
-  const view = NACHFASS_ZIEL[art];
+  const view = art === NACHFASS_FALL ? m.view : NACHFASS_ZIEL[art];
   if (!m.id || !view) return [];
   // R3.3 (27.10.2026, Inhaber, Etappe 2 point 4) : UNE IDENTITE PAR RELANCE.
   //  L'id fixe par demande rendait la seconde relance identique a la premiere :

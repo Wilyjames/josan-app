@@ -92,12 +92,12 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
 
   return (
     <div className="stk" data-anker="baustellen-adressen.panel">
-      <div className="hint" data-anker="baustellen-adressen.stand">
+      <LeereListeStattZahl quelle="app:stammdaten" leer={!Object.keys(stammdaten.baustellenAdr || {}).length} text="Die Adressen konnten gerade nicht geladen werden. Was hier leer ist, kann eingetragen sein."><div className="hint" data-anker="baustellen-adressen.stand">
         {stand.vollstaendig}/{stand.gesamt} {tt("Adressen vollständig")}
         {stand.fehlt ? ` · ${stand.fehlt} ${tt("ohne Adresse")}` : ""}
         {stand.unvollstaendig ? ` · ${stand.unvollstaendig} ${tt("unvollständig")}` : ""}
         {" — "}{tt("Eine Adresse je Baustelle, für die ganze App: Unterkunft, Fahrgemeinschaft, Kraftstoff, Leistungsnachweis, Material und Karte lesen sie hier.")}
-      </div>
+      </div></LeereListeStattZahl>
       {adressVorschlagAn() && <AdressVorschlaege zeilen={zeilen} weeks={weeks} stammdaten={stammdaten} darf={darf} drole={drole} uebernehmen={(name, felder) => schreiben(name, felder)} />}<RueckgaengigLeiste angebot={angebot} onZurueck={() => annehmen({ sagen: toast })} anker="baustellen-adressen.rueckgaengig" />
       {!darf ? <div className="hint" role="note" data-anker="baustellen-adressen.nur-lesen">🔒 {tt("Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div> : jeKontoFreigabe("baustellen.adresse_bearbeiten", drole) && <div className="hint" role="note" data-anker="baustellen-adressen.freigegeben">{tt("Freigegeben für dich")}</div>}{archiviert.length > 0 && <div><button type="button" className="btn-ghost sm" data-testid="baustellen-archiv-zeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((v) => !v)}>🗄 {zeigeArchiv ? tt("Archivierte ausblenden") : tt("Archivierte zeigen")} ({archiviert.length})</button></div>}
       {/* r363.6 (O4) : am Telefon Karten statt einer quer rollenden 7-Spalten-Tabelle (tbl-karten + data-lbl) */}
@@ -111,13 +111,13 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
                 defaultValue={(entwurf[z.name] || z.felder)[f.k] || ""} placeholder={f.ph} disabled={!darf}
                 onBlur={beimVerlassen(z)} /></td>))}{blAn && <td data-lbl={tt("Bundesland")}><JosanWahl className="inp cell" data-feld="bundesland" data-anker="baustellen-adressen.bundesland" aria-label={`${z.name} · ${tt("Bundesland")}`} value={baustellenBundesland(stammdaten, z.name)} disabled={!darf} onChange={(ev) => { const v = ev.target.value; if (darf) Promise.resolve(mutiereStammdaten((sd) => mitBaustellenBundesland(sd, z.name, v))).catch((e) => { if (toast) toast((e && e.message) || tt("Bundesland nicht gespeichert."), "warn"); }); }}><option value="">—</option>{LAENDER.map((l) => <option key={l} value={l}>{l}</option>)}</JosanWahl></td>}
             <td data-lbl={tt("Prüfung")}><PruefZelle key={z.felder.text} zeile={z} darf={darf} schreiben={schreiben} /></td>
-            <td className="r fns" data-lbl={tt("Einsätze")}>{z.einsaetze}</td><td data-lbl={tt("Archiv")}><button type="button" className="btn-ghost sm" data-testid="baustelle-archivieren" disabled={!darfArchiv} title={darfArchiv ? "" : tt("Archivieren dürfen nur Profile, die den Plan oder die Verwaltung schreiben.")} onClick={() => archivUmschalten(z.name)}>{istBaustelleArchiviert(stammdaten, z.name) ? `↩ ${tt("Zurückholen")}` : `🗄 ${tt("Archivieren")}`}</button></td>
+            <td className="r fns" data-lbl={tt("Einsätze")}><GeleseneZahl n={z.einsaetze} wochen={weeks} /></td><td data-lbl={tt("Archiv")}><button type="button" className="btn-ghost sm" data-testid="baustelle-archivieren" disabled={!darfArchiv} title={darfArchiv ? "" : tt("Archivieren dürfen nur Profile, die den Plan oder die Verwaltung schreiben.")} onClick={() => archivUmschalten(z.name)}>{istBaustelleArchiviert(stammdaten, z.name) ? `↩ ${tt("Zurückholen")}` : `🗄 ${tt("Archivieren")}`}</button></td>
           </tr>))}</tbody></table></div>
-        : <div className="hint">{tt(oderLuecke("Noch keine Baustellen — zuerst einen Einsatzplan importieren."))}</div>}
+        : <PlanNichtGelesen weeks={weeks} className="hint"><div className="hint">{tt(oderLuecke("Noch keine Baustellen — zuerst einen Einsatzplan importieren."))}</div></PlanNichtGelesen>}
     </div>
   );
 }
 import { jeKontoFreigabe } from "../../lib/rechte.js";   // Q6 (20261113432720) : « Freigegeben für dich » — import en bas, les lignes du haut sont citées par numéro
-import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import { feiertagArbeitsortAn, baustellenBundesland, mitBaustellenBundesland, LAENDER } from "../../lib/feiertageLand.js";   // T44 (16.11) : le Land du chantier pour le férié du lieu de travail — import en bas, les lignes du haut sont citées par numéro
+import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import GeleseneZahl, { LeereListeStattZahl } from "../gemeinsam/GeleseneZahl.jsx"; import PlanNichtGelesen from "../gemeinsam/PlanNichtGelesen.jsx"; import { feiertagArbeitsortAn, baustellenBundesland, mitBaustellenBundesland, LAENDER } from "../../lib/feiertageLand.js";   // T44 (16.11) : le Land du chantier pour le férié du lieu de travail — import en bas, les lignes du haut sont citées par numéro
 import { n3Emittieren, baustelleEreignis } from "../zwillingZustand/n3Emittenten1213.js";   // Z1 N3 A5 — import en bas : aucune ligne du haut ne bouge
 import AdressVorschlaege from "./AdressVorschlaege.jsx"; import { adressVorschlagAn } from "./adressVorschlaege.js";   // 23.12.2026 stammdaten:adress_vorschlag_1223 (AUS : absent)

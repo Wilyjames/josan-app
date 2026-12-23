@@ -89,7 +89,7 @@ export function abendBericht(auftraege, tag = null, { jetzt = null } = {}) {
     ohneZeit,
     // « Rien à dire » n'est vrai que si l'on a LU. Sans la liste, ce n'est pas
     // un soir vide, c'est un soir inconnu.
-    nichts: gelesen && !getan.length && !bleibt.length && !morgen.length,
+    nichts: gelesen && !!(tag && tag.gemessen) && !getan.length && !bleibt.length && !morgen.length,
   };
 }
 

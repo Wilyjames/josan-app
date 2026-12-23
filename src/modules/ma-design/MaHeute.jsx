@@ -26,7 +26,7 @@ import { ZU_ART, zusatzDerSchicht } from "../../lib/sakra-mappe.js";
 import { startKw } from "../../lib/smart/startseite.js";
 import { heuteSchichten, heuteHauptSchicht, schichtPhase, wocheMoSo, alleszurSchichtZeilen, aufgabenGruppieren,
   aufgabenRing, fristHeuteZahl, fgDerSchicht, ohneHomonymSchichten } from "../maHeute/logic.js";
-import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js";
+import { fahrgemeinschaftenRepository } from "../fahrgemeinschaft/repository.js"; import { useMitHandfahrten } from "../fahrgemeinschaft/handfahrtenHeute1223.js";
 import { isoDay } from "../../lib/dates.js"; import { heuteAntraegeLesen } from "./heuteAntraege.js"; import { buildAbsences, isAbsent } from "../../lib/woche.js"; import { krankHeld, mitEigenerKrankmeldung } from "./krankHeute1223.jsx";   // A2-ma-15 · Z5 23.12
 import { useHeuteAufgaben } from "../maHeute/aufgabenQuellen.js"; import { zeitBerlinMaAn, uhrBerlin, kurzTagBerlin, sonntagBerlin, morgenBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { useMaBaustellen, useSchichtUnread } from "../chat/hooks.js";
@@ -465,7 +465,7 @@ export default function MaHeute({ q, name = "", jetzt = null, basis = [], basisG
   const aushangKarte = Array.isArray(aushaengeListe) && aushaengeListe.length > 0;
   const liste = s0 || !Array.isArray(alle) ? alle : alle.filter((z) => !(z && ((z.id === "unterschreiben" && zuKarte) || (z.id === "unterweisung" && aushangKarte))));
   const fgQ = RQ.useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
-  const fgS = s0 ? fgDerSchicht(fgQ.data, { maId: meId, name, datum: isoDay(s0.dd instanceof Date && !isNaN(s0.dd) ? s0.dd : zeit), baustelle: s0.baustelle }) : null;
+  const [fgAlle, fgAlleGelesen] = useMitHandfahrten(fgQ.data), fgS = s0 ? fgDerSchicht(fgAlle, { maId: meId, name, datum: isoDay(s0.dd instanceof Date && !isNaN(s0.dd) ? s0.dd : zeit), baustelle: s0.baustelle }) : null;
   const fgText = V.fgText || (fgS ? (fgS.abgesagt && !fgS.binFahrer ? `${tt("Fahrgemeinschaft")}: ${tt("abgesagt")}` : fgS.binFahrer ? tt("Fahrgemeinschaft: du fährst") : `${tt("Fahrgemeinschaft")}: ${(fgS.fg.fahrer && fgS.fg.fahrer.name) || "—"} ${tt("fährt")}`) : s0 && !V.heute && (fgQ.isError || fgQ.failureCount > 0 || leseFehlerFuer(["state:fahrgemeinschaften"])) ? `${tt("Fahrgemeinschaft")}: ${tt("nicht geladen")}` : "");
   const zuListe = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN) : [];
 const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.liste.filter((d) => d && d.art === ZU_ART.WARTET).length : 0;   /* A2-ma-18 */   // audit 11.11 : l'id d'abord, la Baustelle en repli (mappeSchicht.js) — deux Schichten du jour sur la même Baustelle.
@@ -486,7 +486,7 @@ const zuWartetN = zurUnterschrift && zurUnterschrift.gemessen ? zurUnterschrift.
   // Arbitrage Z1 (13.12, revue d'intégration) : cette ligne est AUSSI dans « Für dich » juste dessous — doublon. On garde la
   // plus complète, la ligne de la liste (son bouton, sa Frist, ses compteurs) : « Als Nächstes » ne montre plus que le maillon de SA chaîne.
   const jetztZeile = null;
-  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess ? fgQ.data || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} platz={platz} unten={standUnten} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN
+  const stand = maEinfachAn() && !nurLesen ? <DeinStandKette q={q} name={name} zeit={zeit} lage={lage} zurUnterschrift={zurUnterschrift} aushaenge={aushaengeListe} fgListe={fgQ.isSuccess && fgAlleGelesen ? fgAlle || [] : undefined} jetzt={jetztZeile} nurLesen={nurLesen} offen={{ liste, gelesen }} platz={platz} unten={standUnten} /> : null;   // HF5 bis (13.12) : sa chaîne (concept ch. 6) + la seule prochaine action ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN
   const krankKern = nurLesen ? null : krankHeld(antraegeH, meId, name, zeit), heldKern = krankKern ? krankKern : s0
     ? <HeldSchicht schicht={s0} jetzt={zeit} me={q.me} nurLesen={nurLesen} toast={q.toast} anwesen={q.anwesen} mutiereAnwesen={q.mutiereAnwesen} wochen={(q.data && q.data.weeks) || []} zuUnterschrift={zurUnterschrift && zurUnterschrift.gemessen && zurUnterschrift.liste.length ? zuListe.length : null /* MA-1 : aucun document → on ne dit pas « Alles unterschrieben » */} zuWartet={zuWartetN}
       onUnterschrift={zuZeigen} onFahrgemeinschaft={q.onSchicht} onChat={q.onChat ? () => q.onChat(s0) : null} fgText={fgText} anr={ms && ms.einsatz ? ms.einsatz.anr : ""} />

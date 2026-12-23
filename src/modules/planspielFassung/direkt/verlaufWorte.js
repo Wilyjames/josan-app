@@ -5,8 +5,8 @@ import { tagAusText } from './zeit/daten.js'
 import { funktionWort } from './klareSaetze.js'
 import { DOMAENE_LABEL as PAPIERKORB } from '../../papierkorb/logic.js'
 const S = (v) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim() : ''), L = (v) => (Array.isArray(v) ? v : [])
-/** Ce que l'app note pour elle-même, sans personne : jamais dans le Verlauf que lit quelqu'un. */
-export const NUR_TECHNIK = /^(dokumentregister_saat|client_fehler)$/
+/** Ce que l'app ou le serveur note pour lui-même (registres, index, nettoyages, sauvegardes de copie) : jamais dans le Verlauf que lit quelqu'un ; l'écran Verlauf de l'app garde tout. Un geste d'une personne sur le registre (Zeiger bestaetigt, geschlossen, zurueckgenommen) reste. */
+export const NUR_TECHNIK = /^(dokumentregister_(saat|angelegt|ergaenzt|zeiger_gesetzt|zeiger_ergaenzt|vorschlaege)|akten_register_gesetzt|projektierung_index_neu_aufgebaut|chatindex_repariert|legacy_migriert|zf06_spiegel_luecke|client_fehler|verlauf_archiv_grenze_ueberschritten|kaskade_foto_unlesbar|vorschlaege_berechnet|aufbewahrung_purge|notifications_gelesen_purge|v2_lesejournal_purge|(sonstige_)?antraege_umbenannt)$/
 /** Un mot de machine reste dehors : un numéro, une adresse, un code, un nom de fichier. */
 export const istKlartext = (v) => { const t = S(v); return t.length > 1 && t.length <= 90 && /[A-Za-zÄÖÜäöüß]/.test(t) && !/[_@{}[\]|\\]|https?:|\d{6,}|^[0-9a-f]{8}-/.test(t) && !/^[a-z0-9.:-]+$/.test(t) && !/^\d{3} [A-ZÄÖÜ]{2,}/.test(t) && !/\.(pdf|jpe?g|png|docx?|xlsx?|csv|heic|webp|eml)$/i.test(t) }
 const GESCHLOSSEN = /antrag|abwesenheit|krank|urlaub|vorschuss|lohn|gehalt|kündigung|abmahnung|schwanger|attest|arbeitsunfähig/i

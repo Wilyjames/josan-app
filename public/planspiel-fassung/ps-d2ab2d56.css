@@ -274,7 +274,7 @@ h3.bzwt{margin-top:14px}
 .ruhig #werte .wert.dneu{animation:none;background:#ffe9b22b}
 @media(prefers-reduced-motion:reduce){#dglanz ellipse{animation:none}#dglanz .dg2{opacity:.85}#werte .wert.dneu{animation:none;background:#ffe9b22b}}
 @media(max-width:950px){#zband.dwartet,#zband.d-aus{position:sticky;top:0;z-index:30}}
-@media(max-width:700px){#zband.direkt .zb3{display:none}#zband .dda{flex:1 1 100%;order:3}#zband .dda .zbk{margin-left:auto}#zband .dwas,#zband .dng{min-height:32px}}
+@media(max-width:700px){#zband .dda{flex:1 1 100%;order:3}#zband .dda .zbk{margin-left:auto}#zband .dwas,#zband .dng{min-height:32px}}
 /* Der Schatten des Hauses (#schnitt) ragt über die Reiter der Räume: Sie liegen darüber, sonst trifft die Maus sie nicht (gemessen von C2-PLAN-ABNAHME) */
 #raumtabs{position:relative;z-index:2}
 /* Vollbild: Das Band liegt auf der Stadt, jeder Teil bekommt seinen ruhigen Grund */
@@ -474,8 +474,8 @@ label.feld input,label.feld>span{flex:none}
 #zband .zb1 span{white-space:nowrap}
 #zband .zb1 span:before{content:"·";margin-right:7px;color:#5f788c}
 .zoff{width:9px;height:9px;border-radius:50%;border:1.600px solid #8fa5b6;flex:none}
-#zband .zb3{margin-left:auto;gap:8px}
-#zband .zb3 small{font-size:11px;color:var(--txt3);white-space:nowrap}
+
+
 #zband .zchip{padding:3px 8px}
 #zband.aus{border-bottom-color:var(--haar);color:#f1dfb4}
 #zband.aus .zb1 b{color:#ffd98f;font-size:12.5px}
@@ -492,7 +492,7 @@ label.feld input,label.feld>span{flex:none}
 #zband.da .zbk{background:var(--mint);color:#06231d}
 @media(min-width:951px){#flaeche{grid-template-rows:auto minmax(0,1fr)}#zband{grid-column:1;grid-row:1}#stadt{grid-column:1;grid-row:2}#seite{grid-column:2;grid-row:1/3}}
 
-@media(max-width:740px){#zband .zb3 small{font-size:11px}#zband .zb3 .zchip>span{display:none}#zband .zchip{font-size:11px}#zband .zbk{font-size:12.5px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12.5px}}
+@media(max-width:740px){#zband .zchip{font-size:11px}#zband .zbk{font-size:12.5px}#zband.aus .zb1 b,#zband.da .zb1 b{font-size:12.5px}}
 
 /* Reiter über den Zahlen oben links: Welche Zeit zeigen sie? */
 #werte{top:20px}
@@ -589,7 +589,7 @@ label.feld input,label.feld>span{flex:none}
 .wahl.zvk.zgen{border-style:solid;border-color:var(--haar)}
 @media(max-width:740px){.zvkn .mini{min-height:40px}}
 .ztab{font-size:12.5px}
-.ztab td,.ztab th{padding:7px 5px}
+.ztab td,.ztab th{padding:7px 5px}#fenster .breit .ztab :is(td,th):not(:first-child){padding-left:12px}
 .ztab th{font-size:12.5px}
 .ztab td:not(:first-child),.ztab th:not(:first-child){text-align:right;white-space:nowrap}
 .ztab .zneu{color:var(--txt);background:var(--p2)}
@@ -612,7 +612,7 @@ label.feld input,label.feld>span{flex:none}
 .zerkl{display:grid;gap:9px;margin:12px 0}
 .zerkl>div{border:1px solid var(--haar);border-radius:var(--r1);padding:10px 12px}
 #fenster .zerkl p{margin:6px 0 0}
-@media(max-width:360px){.fragen.zw5.zhor,.fragen.zw5.zkw{grid-template-columns:repeat(5,1fr)}.zhor small{display:none}}
+@media(max-width:360px){.fragen.zw5.zhor,.fragen.zw5.zkw{grid-template-columns:repeat(5,1fr)}}
 /* Machbarkeit (nehmen.js): Zusage, Machbarkeit und Abfahrt stehen nebeneinander, die Stunden darunter.
    Farben wie überall: mint = erfüllt oder gesichert · gelb = offen oder angefragt · rot = fehlt, gescheitert, gesperrt · lila = Annahme (Probe) */
 .mz3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
@@ -649,7 +649,7 @@ nb-z{white-space:nowrap}
 .warte small{display:block;color:var(--txt2);font-size:12.5px;margin-top:3px}.warte i{flex:none;width:20px;height:20px;border-radius:50%;border:3px solid var(--haar);border-top-color:#c7a6ff;animation:dreh 1s linear infinite}
 @keyframes dreh{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.warte i{animation:none}}
 .nblock{margin:10px 0;padding:11px 12px;border-radius:var(--r2);border:1px solid var(--t);background:var(--p2)}.nblock p{margin:6px 0 8px;font-size:12.5px;color:var(--txt)}
-.paar.eng{margin-top:8px;gap:8px}.paar.eng button{min-height:36px;font-size:12.5px}
+.paar.eng{margin-top:8px;gap:8px}.paar.eng button{min-height:36px;font-size:12.5px}@media(max-width:950px){.paar.eng button{min-height:44px}}
 .sperre{display:flex;gap:12px;align-items:center;padding:13px;border-radius:var(--r2);border:1px solid var(--haar);background:var(--p2);margin:4px 0 10px}.sperre .ico{width:26px;height:26px;color:#ff8974;flex:none}.sperre small{display:block;color:var(--txt);margin-top:2px}
 .probe{margin:12px 0 4px;padding:11px 12px;border-radius:var(--r2);border:1px solid var(--haar)}.probe h3{margin:0 0 4px;color:#c7a6ff}
 .genau{margin:-2px 0 10px;padding:11px 12px;border-radius:0 0 var(--r2) var(--r2);border:1px solid var(--haar);border-top:0;background:var(--p2)}.genau p{margin:8px 0 0;font-size:12.5px}
@@ -704,7 +704,7 @@ nb-z{white-space:nowrap}
 #rahmen.voll #zband button{pointer-events:auto;text-shadow:none}
 /* Auf der Stadt braucht der kleine Text einen ruhigen Grund */
 #rahmen.voll #zband:not(.aus):not(.da) .zb1,#rahmen.voll #zband:not(.aus):not(.da) .zb3{background:var(--p0);border-radius:var(--r1);padding:3px 9px;text-shadow:none}
-#rahmen.voll #zband:not(.aus):not(.da) .zb3{padding:2px 3px 2px 9px;flex:0 0 auto}
+
 /* nie zweizeilig: Wird es eng, kürzt sich „Kopie vom …“, das Wort „Nicht verbunden“ bleibt */
 #rahmen.voll #zband:not(.aus):not(.da){flex-wrap:nowrap}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1{flex:0 1 auto}
@@ -1008,10 +1008,12 @@ header>nav{grid-column:1/-1;grid-row:2;height:44px;padding:0;border-radius:var(-
 .simz{padding-left:0;margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .simh{align-items:center;margin-bottom:2px}.simh h3{margin:0}.simh .mini{padding-right:0;white-space:nowrap}
 
-.wahl.simw .split{align-items:flex-start;gap:10px}
-.wahl.simw .split .row{align-items:flex-start;min-width:0}
+/* 23.12. (CSS-BUERO): Ein langer Satz statt eines Betrags („Kosten offen: 1 Fahrt ohne Entfernung, …“) drückte den Namen auf null Punkte, ein Buchstabe je Zeile. Der Name behält seine Breite, der Satz rutscht darunter und bricht um. */
+.wahl.simw .split{flex-wrap:wrap;align-items:flex-start;gap:4px 10px}
+.wahl.simw .split .row{flex:1 1 11em;align-items:flex-start;min-width:0}
 .wahl.simw .split b{line-height:1.3;overflow-wrap:anywhere}
-.wahl.simw .split strong{white-space:nowrap;font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
+.wahl.simw .split>strong:last-child{margin-left:0;flex-shrink:1;min-width:0;white-space:normal;text-wrap:pretty}
+.wahl.simw .split strong{font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
 .wahl.simw .split strong.leise{font-size:12.5px;font-weight:500;color:var(--txt2);padding-top:2px}
 .wahl.simw p{margin:6px 0 0}
 .wahl.simw p.gr{color:var(--mint);font-weight:560}.wahl.simw p.ge{font-weight:560}
@@ -1063,6 +1065,7 @@ header>nav{grid-column:1/-1;grid-row:2;height:44px;padding:0;border-radius:var(-
 }
 .simtun .mini.simweg{display:inline-flex;align-items:center;gap:3px;padding:0;min-height:0;font-size:12.5px;color:var(--txt);text-decoration:underline;text-underline-offset:3px;vertical-align:baseline}.simtun .mini.simweg .ico{width:12px;height:12px}
 @media (pointer:coarse){.simtun .mini.simweg{padding:9px 4px;margin:-9px -4px}}
+@media(max-width:950px){.simapp button{min-height:44px}}
 /* ---- W3 · Vorschau und Verlauf auf den ersten Blick: Karten je Zeitraum, Zeile je Ereignis ---- */
 .vwahl{margin:0 0 9px;font-size:14px}
 .vhz{display:grid;gap:7px}
@@ -1227,7 +1230,7 @@ p+.simd{margin-top:12px}
 .zsatz{margin:4px 0 0}.zpaar{flex-wrap:wrap}.zpaar>button{flex:1 1 180px}
 .zkurz .zz{min-height:44px;padding-top:6px;padding-bottom:6px}
 .hzahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hzahl button{min-height:36px;padding:6px 12px;border-radius:var(--r1);border:1px solid var(--haar);background:var(--p2);color:var(--txt);font-size:14px}.hzahl b{color:var(--t);font-size:15px;font-variant-numeric:tabular-nums}
-.tab td.gemeint{outline:2px solid var(--gelb);outline-offset:-2px;border-radius:var(--r1);font-weight:700}.gemeintT{margin:10px 0 6px;padding:8px 12px;border-left:3px solid var(--gelb);background:var(--p2);border-radius:0 var(--r1) var(--r1) 0}.gemeintT b{font-variant-numeric:tabular-nums}
+#fenster .tab td.gemeint{padding-right:7px}.tab td.gemeint{outline:2px solid var(--gelb);outline-offset:-2px;border-radius:var(--r1);font-weight:700}.gemeintT{margin:10px 0 6px;padding:8px 12px;border-left:3px solid var(--gelb);background:var(--p2);border-radius:0 var(--r1) var(--r1) 0}.gemeintT b{font-variant-numeric:tabular-nums}
 #tafel.schau{animation:zschau 1.1s ease-out 1}@keyframes zschau{0%{box-shadow:inset 0 0 0 2px rgba(255,224,138,.9)}100%{box-shadow:inset 0 0 0 2px rgba(255,224,138,0)}}.ruhig #tafel.schau{animation:none}
 @media(max-width:740px){.hzahl button{min-height:44px}.zpaar>button{flex-basis:130px}}
 /* „Live“ (Verbindung) und „vollständig gelesen“ (Lesung) stehen nebeneinander, gleich groß ; darunter klein Uhrzeit und was fehlt */
@@ -1366,16 +1369,16 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 .vkk button{height:44px;border-radius:10px}.vkk .vtp:hover:not(:disabled){background:#ffffff0d}
 .vkg{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));touch-action:pan-y}
 .vkg small{font-size:12px;font-weight:500;color:#8fa9bc;text-align:center;line-height:28px}
-.vkg small.kw{align-self:center;color:#5f7b8f;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.vkg small.kw{align-self:center;color:#8299ab;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 .vkg button,.vkl{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:44px;padding:0;font-size:14px;font-variant-numeric:tabular-nums}
 .vtag .vkg button{border-radius:10px;color:#eef6fc;font-weight:560;transition:none}
 .vkg button::before,.vkl.heute::before{content:"";position:absolute;inset:2px;z-index:-1;border-radius:10px;background:var(--blau);opacity:0;transition:opacity .16s,transform .16s}
 .vkg .s1::before{opacity:.12}.vkg .s2::before{opacity:.22}.vkg .s3::before{opacity:.34}.vkg .s4::before{opacity:.5}
 .vkg .s0::before{background:#fff;opacity:.04}
 .vtag .vkg button:hover{background:none}.vkg button:hover::before{box-shadow:inset 0 0 0 1.5px #fff}.vkg button.s0:hover::before{opacity:.14}.vkg button:active::before{transform:scale(.94)}
-.vkl{color:#5f7b8f;cursor:default}.vkl.kommt,.vkl.ungel{color:#486173}
+.vkl{color:#8299ab;cursor:default}.vkl.kommt,.vkl.ungel{color:#6f8799}
 .vkl em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.vkg .vkl.we{color:#435c6e}.vtag .vkg button:is(.s0,.s1,.s2).we:not(.an){color:#b9cddc}.vkg .vkl.fest,.vtag .vkg button.fest:not(.an){color:#ffcf80}
+.vkg .vkl.we{color:#6f8799}.vtag .vkg button:is(.s0,.s1,.s2).we:not(.an){color:#b9cddc}.vkg .vkl.fest,.vtag .vkg button.fest:not(.an){color:#ffcf80}
 /* die Punkte: Absage oder Notfall rot, noch offen gelb */
 .vkg button>i,.vkl>i{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:3px;height:5px}
 .vkg i>b,.vkw i.r,.vkw i.g{width:5px;height:5px;border-radius:50%}.vkg i>.r,.vkw i.r{background:var(--rot)}.vkg i>.g,.vkw i.g{background:var(--gelb)}
@@ -1429,6 +1432,23 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 #fenster .fassz span{white-space:nowrap}
 /* Am Telefon steht der Kalender gleich unter dem Satz, die Wahl der Ansicht danach */
 @media(max-width:740px){#tafelR .teil:has(>.vtag){display:flex;flex-direction:column}#tafelR .teil:has(>.vtag)>.vtag{order:1}#tafelR .teil:has(>.vtag)>.fkt{order:2;margin-top:16px}}
+/* ---- das ganze Jahr (b8k-tagwahl.js): zwölf kleine Monate mit denselben Farben wie im Monat ---- */
+.vkk .vkj{display:flex;align-items:center;justify-self:start;gap:6px;margin-left:-8px;padding:0 10px 0 8px;font-weight:inherit;text-align:left}.vkk .vkj:hover{background:#ffffff0d}.vkj .ico{width:14px;height:14px;color:#8fa9bc;transform:rotate(90deg)}
+.vkjg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.vtag .vkjm{display:grid;justify-items:stretch;justify-content:stretch;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:6px;align-content:start;min-width:0;min-height:88px;height:auto;padding:8px;border-radius:10px;text-align:left;color:#eef6fc}
+.vtag button.vkjm:hover{background:#ffffff0d}.vtag button.vkjm.an{box-shadow:inset 0 0 0 1px var(--blau)}
+.vkjm b{font-size:13px;font-weight:600;line-height:18px;overflow:hidden;text-overflow:ellipsis}.vkjm em{font-size:12px;line-height:16px;font-style:normal;color:#8299ab}.vtag span.vkjm b{color:#8299ab}
+.vkjt{display:grid;width:100%;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;align-content:start}.vkjt i{height:7px;border-radius:2px;background:#ffffff0a}
+.vkjt .s0{background:#ffffff1f}.vkjt .s1{background:color-mix(in srgb,var(--blau) 26%,transparent)}.vkjt .s2{background:color-mix(in srgb,var(--blau) 42%,transparent)}.vkjt .s3{background:color-mix(in srgb,var(--blau) 62%,transparent)}.vkjt .s4{background:color-mix(in srgb,var(--blau) 86%,transparent)}
+.vkjt .r{background:var(--rot)}.vkjt .g{background:var(--gelb)}.vkjt .h{box-shadow:0 0 0 1px #fff}
+@media(max-width:400px){.vtz .vtn[data-do=wkal]{gap:6px;padding:0}.vtn[data-do=wkal] span{font-size:12px;letter-spacing:-.2px}}
+/* ---- die Woche wählen (vergangen.js): derselbe Monat, eine Zeile = eine Woche ---- */
+.wkal{padding-bottom:4px}.wkk,.wkr{display:grid;grid-template-columns:28px repeat(7,minmax(0,1fr));align-items:center;width:100%;padding:0;text-align:center}
+.wkk small{font-size:12px;font-weight:500;line-height:28px;color:#8fa9bc}
+.vtag .wkr{height:44px;min-height:44px;border-radius:10px;font-size:14px;font-weight:540;font-variant-numeric:tabular-nums;color:#eef6fc}
+.wkr small{font-size:12px;color:#8299ab}.wkr .aussen,.wkr .we{color:#8fa9bc}.wkr .fest{color:#ffcf80}.wkr .heute{font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.vtag button.wkr:hover{background:#ffffff0d}.vtag .wkr.an{background:color-mix(in srgb,var(--blau) 30%,transparent);color:#fff}.vtag .wkr.an :is(small,span){color:#fff}
+.vtag .wkr.wleer{color:#8299ab}.vtag .wkr.waus,.vtag .wkr.waus span{color:#6f8799}
 /* „Was wäre wenn?“ (was-waere.js) */
 .wwa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--a2);margin-top:var(--a3)}
 .wwa button{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:48px;padding:9px 11px;border:1px solid transparent;border-radius:var(--r2);background:var(--p2);color:var(--txt);font:inherit;font-size:14px;font-weight:500;text-align:left;cursor:pointer}
@@ -1478,7 +1498,7 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 .zart.a-heute{color:var(--gelb);border:1px dotted var(--gelb);background:transparent}
 
 /* ---- Kopf: Vergleiche je Frist ---- */
-.zkopfK .kz small span{display:block;color:var(--txt3);font-size:12.5px;margin-top:1px}
+
 
 /* ---- Wahl der Frist mit der Zahl der Vergleiche ---- */
 .fragen.zrf button{gap:2px;padding:8px 4px;font-size:12.5px}
@@ -1565,8 +1585,8 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 
 /* ---- Wissen von damals: Probe der Regel (kein Vergleich) ---- */
 .zart.a-probe{background:transparent;border:1px solid var(--haar);color:var(--txt)}
-.zprobeT{display:block;margin-top:6px;padding:6px 8px;border-left:2px dashed var(--haar);background:var(--p2);border-radius:0 var(--r1) var(--r1) 0;font-size:12.5px;line-height:1.45;color:var(--txt2)}
-.zprobeT b{color:var(--txt);font-weight:600}
+
+
 .zregtab tr[data-art="probe"] td{color:var(--txt2)}
 .zregtab .zbel{color:var(--txt3)}
 .zregtab tr[data-art="rueck"] .zbel{color:var(--mint)}
@@ -1575,13 +1595,8 @@ button.stauk:hover b,button.stauk:hover span,button.stauu:hover span,.staur:hove
 .zregtab td:last-child small{display:block;line-height:1.35;margin-top:2px}
 .breit .tab.zregtab{min-width:780px}
 /* das Fenster des Registers ist breiter als die anderen, damit die Tabelle auf einem breiten Bildschirm ohne Schieben zu lesen ist (sonst: schieben) */
-#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}
-.wochz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem;margin:.75rem 0}
-.wochz button{display:flex;flex-direction:column;align-items:center;min-height:2.75rem;justify-content:center;border-radius:var(--r1);border:1px solid var(--haar);background:var(--p2);color:var(--txt);font-weight:620;font-size:14px;line-height:1.1}
-.wochz button small{font-size:12.5px;color:var(--soft);font-weight:500}
-.wochz button.an{border-color:var(--haar);background:var(--p3);color:var(--txt)}
-.wochz button.wleer{border-style:dashed;color:var(--soft)}
-.wochz button:focus-visible,.wochbes:focus-visible{outline:.15rem solid var(--blau);outline-offset:.1rem}
+@media(min-width:951px){#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}}
+.wochbes:focus-visible{outline:.15rem solid var(--blau);outline-offset:.1rem}
 .wochev{display:grid;grid-template-columns:repeat(7,1fr);gap:.25rem;margin:.5rem 0}
 .wochev span{display:flex;flex-direction:column;align-items:center;padding:.35rem 0;border-radius:var(--r1);background:var(--p2)}
 .wochev small{font-size:12.5px;color:var(--soft)}
@@ -1831,7 +1846,10 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .blaett button{width:44px;height:44px}.blaett .bl{height:44px;margin:0}
 #zeit.zvor .uhr{min-width:0}#zeit.zvor .uhr b{font-size:15px;line-height:22px}#zeit.zvor .schiene{margin-left:var(--a3)}
 }
-@media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
+@media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}}
+@media(max-width:380px){#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
+/* 23.12. (CSS-BUERO): Bis 430 stießen „30 Tage“ und „90 Tage“ aneinander: Die Leiste bekommt mehr Breite, alle fünf bleiben */
+@media(min-width:381px) and (max-width:430px){#rahmen #zeit.zvor{gap:4px}#rahmen #zeit.zvor .schiene{margin:0 20px 0 6px}#rahmen#rahmen #zeit.zvor .marken button{font-size:11.5px;letter-spacing:-.35px;padding-inline:0}}
 @media(max-width:340px){.marke b{display:none}.wert{padding:6px 5px 0 8px}.wert b{letter-spacing:-.5px}}
 /* ---- Die Lage eines Falls: erst die Folge, dann Wen, Wann, Warum. Eine Liste ohne Kasten, die Worte links leise ---- */
 .t-kopf .folgeS{margin:var(--a2) 0 0;font-size:15px;line-height:22px;font-weight:600;color:var(--t);text-wrap:pretty}
@@ -2155,7 +2173,7 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 #fenster.breit[open]{display:block}.fleib{padding:0}
 .flist{position:sticky;top:56px;z-index:2;display:flex;gap:2px;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 calc(var(--a4)*-1);padding:0 var(--a4) var(--a2);background:var(--p1)}.flist button{flex:none;min-height:44px;padding:0 12px;white-space:nowrap}.flist .an{background:linear-gradient(var(--mode) 0 0) 50% 100%/calc(100% - 24px) 2px no-repeat}
 #fenster .bahnz button{grid-template-columns:24px minmax(0,1fr) 84px}
-#fenster .breit{overflow:visible}#fenster .breit .tab{min-width:0;font-size:12.5px}#fenster .breit .tab th{font-size:11.5px;letter-spacing:-.2px}#fenster .breit .tab :is(td,th){padding-left:1.5px;padding-right:1.5px}#fenster .breit .tab td button{padding:0;font-size:12.5px;white-space:nowrap}
+#fenster .breit{overflow:visible}#fenster .breit .tab{min-width:0;font-size:12.5px}#fenster .breit .tab th{font-size:11.5px;letter-spacing:-.2px}#fenster .breit .tab :is(td,th){padding-left:1.5px;padding-right:1.5px}#fenster .breit .tab td button{padding:0;font-size:12.5px;white-space:nowrap}@media(max-width:950px){#fenster .breit .tab td button{min-height:44px;margin:-10px 0}#fenster .breit .std7 td button{margin:-10px 0 -4px}}
 #fenster .rk4.gr{grid-template-columns:minmax(0,1fr)}
 #fenster .rk4.gr div,#fenster .rk4.gr div:first-child{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 var(--a3);align-items:baseline;padding:10px 0;border-left:0}#fenster .rk4.gr div+.ico+div{border-top:1px solid var(--haar)}#fenster .rk4.gr span{grid-column:2}
 /* Ebenen als Blatt */
@@ -2177,16 +2195,21 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .sl{cursor:pointer}.sl rect{fill:#0b1a28;fill-opacity:.94;stroke-width:1.1}.sl rect:not([stroke]){stroke:#ffffff24;stroke-width:.8}.sl text{fill:#e6f0f7;font-weight:560}.sl.an rect{fill:#16405a}.sl:hover rect{fill:#143349}.slrest{fill:#9fb6c6;font-weight:500}
 .rs{font-weight:650;font-variant-numeric:tabular-nums}#schnitt .leer small,.leerz small{display:block;margin-top:4px;font-size:12.5px;line-height:18px;color:var(--txt2)}
 .sl path{stroke:#ffffff66;stroke-width:.9;pointer-events:none}
+/* 23.12. (CSS-BUERO): hochkant auf dem Tablet waren Name und Zahl in der Zeichnung 7 Punkte hoch ; beides steht in der Leiste darunter */
+@media(min-width:741px) and (max-width:950px) and (orientation:portrait){#schnitt .nr :is(.rn,.rs){display:none}}
 @media(max-width:740px){#schnitt .leer{width:auto;max-width:270px;padding:10px 14px;font-size:13px;line-height:18px}}
 /* „In Stunden“ am schmalen Telefon: der Bahnhof steht über seinen fünf Zahlen, nichts ragt hinaus */
 @media(max-width:389px){
 #fenster .breit .std7,#fenster .breit .std7 :is(thead,tbody){display:block}
-#fenster .breit .std7 tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--haar);padding:var(--a2) 0}
+#fenster .breit .std7 tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1fr);column-gap:6px;border-top:1px solid var(--haar);padding:var(--a2) 0}
 #fenster .breit .std7 :is(thead tr,tr.klein){border:0;padding:0}
 #fenster .breit .std7 tr :is(td,th){border:0;padding:2px 0;text-align:right}
 #fenster .breit .std7 tr :is(td,th):first-child{grid-column:1/-1;text-align:left;font-size:14px}
+#fenster .breit .std7 td.gemeint:not(:first-child){padding-right:5px;margin-right:-5px}
 #fenster .breit .std7 tr.klein td:first-child{font-size:12.5px;color:var(--txt3);padding:0 0 var(--a2)}
 }
+/* Legende: Was weiter unten steht, zeichnet der Browser erst, wenn man hinrollt. Sie öffnet sich dadurch schneller. */
+#fenster .fleib>.lg:nth-of-type(n+3){content-visibility:auto;contain-intrinsic-size:auto 400px}
 /* ---------- Leiste links: das Menü der App (leiste.js). Maße: PREMIUM.md, mit Ersatzwert, wo die Datei der Maße noch fehlt. Alles über #leiste steht hier. ---------- */
 #leiste{grid-row:1/3;background:var(--p1,#0b1724);border-right:1px solid var(--haar,#ffffff14);display:flex;flex-direction:column;align-items:stretch;gap:0;padding:8px 0;z-index:9;overflow:hidden}
 /* Offen liegt die Leiste über der Seite. Kopf und Stadt behalten ihren Platz: Vorher rutschten sie in die schmale Spalte, und die Stadt war weg. */
@@ -2310,7 +2333,7 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 #tafelR.modi .wahl .split{align-items:baseline;gap:var(--a3)}
 #tafelR.modi .wahl .split .row{align-items:baseline;gap:var(--a3);min-width:0}
 #tafelR.modi .wahl .split b{font-size:15px;line-height:20px;font-weight:600;color:var(--txt);min-width:0;overflow-wrap:anywhere}
-#tafelR.modi .wahl .split strong{font-size:15px;line-height:20px;font-weight:600;color:var(--txt);white-space:nowrap}
+#tafelR.modi .wahl .split strong{font-size:15px;line-height:20px;font-weight:600;color:var(--txt)}#tafelR.modi .wahl:not(.simw) .split strong{white-space:nowrap}
 #tafelR.modi .wahl p{margin-top:var(--a1);font-size:14px;line-height:21px;font-weight:400}
 #tafelR.modi .wahl p.kleinp{font-size:12.5px;line-height:18px}
 #tafelR.modi .wahl .nrb{width:22px;height:22px;border-radius:50%;background:#ffffff12;color:var(--txt2);font-size:12.5px;font-weight:600;border:0;align-self:center}
@@ -2710,7 +2733,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #rahmen #zeit,#rahmen.voll.tafel:not(.drin) #zeit{left:var(--a2);right:var(--a2);bottom:calc(var(--bl,0px) + 8px);height:56px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
 #rahmen #los{width:40px;height:40px}#rahmen #los:after{content:"";position:absolute;inset:-4px}#rahmen #los{position:relative}
 #rahmen .uhr{min-width:56px}#rahmen .uhr small{font-size:12px;line-height:15px;letter-spacing:0;font-weight:500}#rahmen .uhr b{font-size:17px;line-height:20px;font-weight:600}
-#rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
+#rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen .zvor .gleis{margin:20px 0 5px}#rahmen #zeit.zvor #jetztM:after{bottom:14px;line-height:14px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
 #rahmen .tempo{min-width:44px;height:44px;border:0;background:none;color:var(--txt2);font-size:14px}
 #rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--bl,0px) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
 #rahmen.wochan #meldung{display:none!important}   /* eine vergangene Woche: Die Meldung von heute gehört nicht dazu */
@@ -2804,6 +2827,9 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .ruhig #seite{transition:none!important}
 /* ganz schmal: Ohne Verbindung geht der Satz vor, die Tour steht weiter in „Ebenen“ */
 @media(max-width:380px){header:has(#zband.d-aus) #rechts .tour:not(.an){display:none}}
+
+/* 23.12. (CSS-BUERO): am niedrigen Telefon nimmt die Zeile „Einsatzleitung, Wochenplan“ der Zeichnung zu viel Höhe */
+@media(max-width:950px) and (max-height:760px){#rahmen #innenKopf:has(.haustabs)+#schnitt{margin-top:-12px}}
 /* ==== Die neun Motoren, vorn (motoren-vorn.js): das Band unter dem Kopf und die Funktionen in jeder Ansicht. Nur Maße aus stil-zz0-grund.css. ==== */
 #motoren{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--p1);border-bottom:1px solid var(--haar);min-width:0;z-index:5}
 #motoren button{--t:var(--txt3);position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-width:0;height:96px;padding:10px var(--a3) var(--a1);border:0;border-radius:0;background:none;color:var(--txt2);text-align:left;font-size:12.5px;line-height:18px;font-weight:450;cursor:pointer}
@@ -2883,7 +2909,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .uebt .uebh{font-size:15px;line-height:20px;letter-spacing:-.1px;margin:0}.uebt .split{align-items:center;min-height:28px}
 .uebt .grp{display:flex;align-items:center;gap:var(--a2);margin:var(--a4) 0 0}.uebt .grp .pkt{flex:none}.uebt .grp small{font-size:12.5px}
 .uebd{margin-top:var(--a4);color:var(--mode)}.uebd small{color:var(--txt3)}
-.uebu{margin:var(--a3) 0 0;font-size:12.5px;line-height:18px;color:var(--txt2)}.uebu b{color:var(--txt)}
+
 .uebs .liste{margin-top:var(--a1)}
 .zeile.uebf{align-items:flex-start;padding:10px var(--a2)}.zeile.uebf .sym{margin-top:0}.zeile.uebf .st{line-height:20px;white-space:nowrap;color:var(--txt);font-variant-numeric:tabular-nums}
 .zeile.uebf small.uz{color:var(--txt2)}.zeile.uebf small b{color:var(--mode)}
@@ -2918,6 +2944,9 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 /* Telefon: der dringendste Fall mit Namen, ohne zu rollen */
 .uebeins{display:none}
 @media(max-width:740px){.uebeins{display:flex;align-items:center;gap:var(--a2);width:100%;min-height:44px;margin-top:var(--a2);padding:0;border:0;background:none;text-align:left}.uebeins span{flex:1;min-width:0}.uebeins b,.uebeins small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uebeins b{font-weight:600;color:var(--txt)}.uebeins small{color:var(--txt2)}.uebeins+.uebbar{margin-top:var(--a2)}.uebkopf:has(.uebeins)>.chip{display:none}}
+
+/* 23.12. (CSS-BUERO): am Telefon beginnt der Überblick so dicht unter dem Griff wie jede andere Tafel */
+@media(max-width:950px){#rahmen #tafelR .uebkopf{padding-top:0}}
 /* Die Karte einer Sache (dingkarte.js, C2-PREMIUM-MENUES): zuerst ein Satz, dann Zeilen, keine Kästen in Kästen */
 .dk{display:grid;gap:var(--a3);margin-top:var(--a3);font-size:14px;line-height:20px;color:var(--txt)}
 .dkj{margin:0!important}.dkj b{display:block;font-size:15px;line-height:21px;font-weight:600;color:var(--txt);text-wrap:balance}
@@ -2937,7 +2966,9 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .dkq{margin:0!important;font-size:12.5px;line-height:18px;color:var(--txt3)}
 .dkmehr{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin:var(--a2) 0 0;padding:0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt2);font-size:14px;font-weight:500;cursor:pointer}.dkmehr:hover{color:var(--txt)}.dkmehr .ico{width:16px;height:16px;transition:transform var(--ruhig)}.dkmehr[aria-expanded=true] .ico{transform:rotate(90deg)}
 .dkrest[hidden]{display:none}#seite .dkz{margin-bottom:var(--a2);color:var(--mode)}
-@media(max-width:740px){.dkl{min-height:32px;align-items:center}.dkl:after{inset:0 -6px}.dkl+.dkl{margin-top:0}.dkwo>*{min-height:48px}.dktun button{min-height:48px!important}#seite .dkz{min-height:44px}}
+/* 23.12. (CSS-BUERO): Plan, Paket und Werkzeug sind breiter als ihr Bildfeld und waren unten abgeschnitten */
+.dkopf svg.stueck{overflow:visible}
+@media(max-width:950px){.dkl{min-height:44px;align-items:center}.dkl:after{inset:0 -6px}.dkl+.dkl{margin-top:0}.dkwo>*{min-height:48px}.dktun button{min-height:48px!important}#seite .dkz{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.dkl,.dkmehr .ico{transition:none}}
 .dk dl>div{align-items:baseline}.dk dl>div:has(.dkwo){grid-template-columns:minmax(0,1fr);gap:var(--a1)}.dkwo{margin:0 0 4px}
 .dkt+.dkt{margin-top:var(--a3);padding-top:var(--a3);border-top:1px solid var(--haar)}.dkt>.dkl{color:var(--txt2);font-variant-numeric:tabular-nums}.dkt .dkb{margin-top:2px}
@@ -2965,6 +2996,25 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 .fadl{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:0 12px;width:calc(100% + 16px);min-height:44px;margin:0 -8px;padding:6px 8px;border:0;border-radius:var(--r2);background:none;color:var(--txt);text-align:left;cursor:pointer}
 .fadl:hover{background:#ffffff0b}.fadl:focus-visible{outline:2px solid var(--mode)}.fadl .pkt{width:8px;height:8px;border-radius:50%;background:var(--t);box-shadow:none}
 .fadl b{display:block;font-size:14px;line-height:20px;font-weight:500}.fadl small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.fadl .fadr{max-width:132px;text-align:right;overflow-wrap:anywhere}
+/* „Vom Unternehmen zum Schritt“ (achse.js) */
+.achsk>small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.achsp{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px}.achsp i{display:inline-flex;color:var(--txt2)}.achsp i svg{width:12px;height:12px}
+#fenster .achsp button{min-height:44px;margin:0;padding:0 4px;border:0;background:none;color:var(--txt2);font-size:14px;line-height:20px;text-align:left;cursor:pointer}#fenster .achsp button:hover{color:var(--txt);text-decoration:underline;text-underline-offset:3px}
+.achsp button:focus-visible{outline:2px solid var(--mode);outline-offset:-2px;border-radius:var(--r1)}.achsp b{padding:12px 4px;font-size:14px;line-height:20px;font-weight:600;overflow-wrap:anywhere}
+.achsb{margin:var(--a3) 0 0;font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}
+.achsi{transform-origin:50% 0;animation:achsrein .22s ease-out}.achsi.raus{animation-name:achsraus}
+@keyframes achsrein{from{opacity:.3;transform:scale(.965)}}@keyframes achsraus{from{opacity:.3;transform:scale(1.03)}}
+@media (prefers-reduced-motion:reduce){.achsi,.achsi.raus{animation:none}}
+/* Unfall-Alarm (alarm.js) */
+.alarmk{box-shadow:inset 0 2px 0 var(--rot)}.alarmk .fadl{margin:0;width:100%;padding:6px 0}.alarmk .fadl[disabled]{cursor:default;opacity:1}
+#alarmb{position:absolute;z-index:6;left:0;right:0;top:124px;width:fit-content;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:48px;max-width:calc(100% - 24px);padding:6px 16px;border:1px solid var(--rot);border-radius:var(--r2);background:#3a1319;color:var(--txt);text-align:left;cursor:pointer}
+#alarmb b,#alarmb small{display:block}#alarmb b{font-size:14px;line-height:20px;font-weight:600}#alarmb small{font-size:12.5px;line-height:18px;color:#ffd0d0}#alarmb .ico{flex:none;width:20px;height:20px;color:var(--rot)}
+#alarmb.probe{border-color:var(--lila);background:#241a3a}#alarmb.probe small,#alarmb.probe .ico{color:var(--lila)}
+#alarmb:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
+.alarmk .paar{margin-top:var(--a3)}
+@media (max-width:950px){#alarmb{top:100px}}
+/* Ein offener Unfall geht vor: Die Einladung zum Rundgang verdeckt ihn nicht (Handy) */
+body:has(#alarmb) #rgEin{display:none}
 /* „Wer trägt was?“ (bereiche.js) */
 #fenster .aufl{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 12px;width:100%;min-height:48px;margin:0;padding:8px 0 10px;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer}
 .aufl b,.aufl small{display:block}.aufl b{font-size:14px;line-height:20px;font-weight:500}.aufl small{font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.aufl strong{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -2984,6 +3034,11 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #fenster .fadl.eskz{grid-template-columns:auto minmax(0,1fr) auto}.eskz strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt)}
 /* Legende: ein flaches Zeichen (Plan) wird unten nicht abgeschnitten */
 .lz svg{overflow:visible}
+/* Ziel im Vergleich, Darf er das? (pruefgang.js) */
+.pgv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--a3);padding:10px 0 14px}.pgv b,.pgv small{display:block}.pgv b{font-size:14px;line-height:20px;font-weight:500}.pgv small{font-size:12.5px;line-height:18px;color:var(--txt2)}
+.pgv strong{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}.pgv i{position:absolute;left:0;right:0;bottom:4px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--t) var(--p),#ffffff12 var(--p))}
+.pge b{color:var(--t)}.pgl{margin:var(--a3) 0;padding:0;list-style:none;counter-reset:pg}.pgl li{position:relative;counter-increment:pg;padding:0 0 14px 40px}.pgl li::before{content:counter(pg);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--t);font-size:13px;line-height:26px;font-weight:600;text-align:center;color:var(--txt)}
+.pgl li:not(:last-child)::after{content:"";position:absolute;left:12px;top:30px;bottom:4px;width:2px;background:#ffffff1c}.pgl b{display:block;font-size:14px;line-height:24px;font-weight:600}.pgl span{display:block;font-size:14px;line-height:20px;color:var(--txt2)}
 /* Einstellen: erst das Ziel, dann höchstens drei Stellen (einst-vorn.js) */
 .ezw>h3{margin:var(--a4,20px) 0 var(--a2)!important;font-size:15px;line-height:21px;font-weight:600;color:var(--txt);text-wrap:balance}.ezw:first-child>h3{margin-top:0!important}
 .ezw>h3 small{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}.ezrest[hidden]{display:none}.ezrest{margin-top:var(--a3)}
@@ -3036,6 +3091,24 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 #fenster div.fadl{cursor:default}#fenster div.fadl:hover{background:none}
 /* „Empfohlen“ (empfohlen.js): eigene Form, damit die Ordnung der Stellen (einst-vorn.js, zählt .wahl) sie nicht mitzählt */
 .empw{margin:0 0 var(--a3)}.empw strong{display:block;font-size:14px;line-height:20px;font-weight:500}.empw p{margin:2px 0 0;font-size:14px;line-height:20px;color:var(--txt)}.empw .kleinp{font-size:12.5px;line-height:18px;color:var(--txt2)}
+/* ==== Leitwerk des Quality Managers (qm-leitwerk.js). Maße und Farben aus stil-zz0-grund.css. ==== */
+.uebers .uebkopf p.qms{margin:var(--a2) 0 0;font-size:17px;line-height:24px;font-weight:600;color:var(--t,var(--txt));text-wrap:pretty}
+.qmu{color:var(--rot);font-weight:600}
+.qmz{gap:var(--a2)}.qmz>.pkt{flex:none;margin-top:5px;color:var(--t)}.qmz strong small{display:block;overflow-wrap:anywhere}.qmz strong small+small{color:var(--txt3)}
+.qmleer{display:flex;gap:var(--a2);align-items:flex-start;margin:var(--a2) 0 0;color:var(--txt2)}.qmleer .ico{flex:none;width:18px;height:18px;color:var(--mint,#61ebc5)}
+.qmmehr>summary{display:flex;align-items:center;justify-content:space-between;min-height:52px;padding:0 var(--rand);list-style:none;cursor:pointer;font-weight:600;color:var(--txt2);border-top:1px solid var(--haar)}.qmmehr>summary::-webkit-details-marker{display:none}.qmmehr>summary .ico{width:18px;height:18px;transition:transform .15s}.qmmehr[open]>summary .ico{transform:rotate(90deg)}
+.qmd{margin:var(--a3) 0 0}.qmd>div{display:flex;gap:var(--a3);padding:9px 0;border-top:1px solid var(--haar)}.qmd>div:first-child{border-top:0}.qmd dt{flex:0 0 74px;color:var(--txt3)}.qmd dd{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}.qmd dd .mini{min-height:24px;padding:0;text-align:left;white-space:normal}
+.qmweg{display:flex;gap:4px;margin:var(--a3) 0 0;padding:0;list-style:none}.qmweg li{flex:1 1 0;min-width:0;padding-top:8px;border-top:3px solid var(--haar);font-size:12px;line-height:16px;color:var(--txt3);overflow-wrap:anywhere;hyphens:auto}.qmweg .fertig{border-color:#61ebc5;color:var(--txt2)}.qmweg .jetzt{border-color:#ffcf80;color:var(--txt);font-weight:600}
+/* Vier oder fünf Reiter: das Wort oben, die Zahl darunter, damit jeder ganz zu sehen ist */
+.uebnav .bascule:has([data-do="uebHin:q1"]){height:auto}.uebnav .bascule [data-do^="uebHin:q"]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;flex:1 1 auto;min-width:0;height:auto;min-height:48px;padding:5px 3px;font-size:13px;line-height:17px}.uebnav [data-do^="uebHin:q"] b{display:block;margin:0;font-size:15px;line-height:19px;font-variant-numeric:tabular-nums}
+@media(max-width:400px){.uebnav .bascule [data-do^="uebHin:q"]{font-size:12px;padding:5px 1px}}
+@media(max-width:740px){.qmd dd .mini{min-height:44px;margin:-10px 0}}
+.qmz strong,.qmz strong small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qmz{min-height:52px}
+.qmb{margin:0;padding:0;list-style:none}.qmb li+li{margin-top:6px}
+.qmw dt{flex:1 1 46%}.qmw dd{flex:1 1 54%}.qmw dd b{font-size:20px;line-height:24px;font-variant-numeric:tabular-nums}.qmw dd small{display:block;color:var(--txt3)}
+.qmws .nrb{flex:none}.qmws .zeile.an{background:color-mix(in srgb,var(--t) 14%,transparent)}.qmws .zeile .st{font-size:12px;color:var(--t)}
+.qmnur{margin-top:8px;min-height:44px}.qmnur.an{border-color:#ffcf80;color:#ffcf80}
+#qmvor{margin:12px 0}#qmvor h3{margin-bottom:4px}
 /* „Im Alltag am häufigsten“ und „Was daraus folgt“ (taeglich.js) */
 .tgl{display:grid;grid-template-columns:1fr;gap:0}.tgf{margin:0 0 10px}.tgf>div{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--haar)}.tgf dt{color:var(--txt2);margin:0}.tgf dd{margin:0;color:var(--txt);overflow-wrap:anywhere}
 .tgl .emz small,.spl .emz small{display:block;color:var(--txt2)}
@@ -3146,7 +3219,7 @@ header:has(#zband.d-aus) .tour .kurz{position:absolute;width:1px;height:1px;over
 /* Eine Marke am Anfang der Zeitleiste ragt nicht hinaus */
 #zeit .marken button.li:only-child{visibility:hidden}
 #zband .zb2z .dles>span::before{content:none!important}
-@media(max-width:740px){#rahmen #zband .zb1~:is(.dng,.dnb){margin-left:6px}}
+@media(max-width:740px){#rahmen #zband:not(.d-aus) .zb1~:is(.dng,.dnb){margin-left:6px}}
 @media(max-width:740px){#rahmen #zband .zb1 .zchip,#rahmen #zband .zb1 .zchip>span,#rahmen #zband .zb1 .zchip>span *{font-size:12px;letter-spacing:-.1px}}
 @media(max-width:950px) and (min-height:521px){.uebnav{top:24px}} /* unter dem Griff */
 /* Am Telefon stehen drei Werte untereinander: Wort links, Zahl rechts */
@@ -3191,5 +3264,12 @@ select[hidden]{display:none!important}
 @media(pointer:fine){.wliste [role=option]{min-height:40px;padding-block:8px}}
 @media(max-width:740px){#rahmen button.wknopf,dialog button.wknopf,.wliste,.wliste input[type=text]{font-size:16px;line-height:22px}}
 @media(prefers-reduced-motion:reduce){.wliste{animation:none}.wknopf,.wknopf>.ico{transition:none}}
+/* ---- unser Kalender in einem Datumsfeld (datumfeld.js) ---- */
+input[type=date][hidden]{display:none!important}
+.wknopf.dknopf>.ico,.wknopf.dknopf[aria-expanded=true]>.ico{transform:none}
+.wliste.dliste{margin:0;padding:4px 0 8px}.dliste .vkal{border:0;padding-top:0}.dliste .vkg button:disabled{opacity:.35}
+.dliste .vkg button.an{color:#fff}.dliste .vkg button:focus-visible{outline:2px solid var(--blau);outline-offset:-3px}
+.dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+@media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
 
 #zurApp{display:inline-flex;align-items:center;gap:7px;color:inherit;text-decoration:none;border-radius:8px;padding:4px 6px;margin:-4px -6px}#zurApp span{font-size:22px;line-height:1;color:#ffe1a0;opacity:.8}#zurApp:hover span,#zurApp:focus-visible span{opacity:1}#zurApp:focus-visible{outline:2px solid #83baff;outline-offset:2px}

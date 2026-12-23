@@ -8,14 +8,15 @@
 //   ⑨ un Mitarbeiter ne demande pas bautagebuch_liste ;  ⑩ une date de question en TT.MM.JJJJ.
 //  DONNÉES INVENTÉES.
 // ============================================================
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import MaHeute from "../../modules/ma-design/MaHeute.jsx";
 import { heuteSeed } from "../../modules/ma-design/vorschau/heuteSeed.js";
 import { tagesStand, anwesenZeile, anwesenDerSchicht, anwesenMerken, anwesenGemerkt, absageOffen } from "../../modules/maHeute/tagesStand.js";
-import { nachtLaeuft, laeuftWort } from "../../modules/maDesign2/plan/vorbei.js"; import { praesenz } from "../../modules/maDesign2/plan/planGesten.js";
+import { beiDirRechnen } from "../../modules/zwillingMa/beiDir1222.js";
+import { nachtLaeuft, laeuftWort, rechtsErste } from "../../modules/maDesign2/plan/vorbei.js"; import { praesenz } from "../../modules/maDesign2/plan/planGesten.js";
 import { offeneAndereWochen } from "../../modules/maDesign2/plan/andereWochen.js";
 import { abgelehnteSchichten } from "../../lib/smart/lageMitarbeiter.js";
 import { beifahrerMitarbeiter, BEIFAHRER_TEXT } from "../../lib/smart/beifahrerMitarbeiter.js";
@@ -161,6 +162,12 @@ describe("⑪ ⑫ la nuit après minuit, et « Feierabend » refusé alors que �
     expect(nachtLaeuft(e, W, new Date(2026, 11, 23, 22, 30))).toBe(false);
     expect(laeuftWort("bestätigt", true)).toBe("läuft · bestätigt"); expect(laeuftWort("bestätigt", false)).toBe("bestätigt"); expect(laeuftWort("offen", true)).toBe("offen");
   });
+  it("⑪b grand écran, sans choix : une réponse attendue d'abord, puis la nuit en cours, puis aujourd'hui, puis la première", () => {
+    const k = [{ id: "mo" }, { id: "mi" }, { id: "do" }, { id: "fr" }], w = (id) => (x) => x.id === id;
+    expect(rechtsErste(k, { wartet: w("fr"), laeuft: w("mi"), heute: w("do") }).id).toBe("fr"); expect(rechtsErste(k, { wartet: w(""), laeuft: w("mi"), heute: w("do") }).id).toBe("mi");
+    expect(rechtsErste(k, { wartet: w(""), laeuft: w(""), heute: w("do") }).id).toBe("do"); expect(rechtsErste(k, { wartet: w(""), laeuft: w(""), heute: w("") }).id).toBe("mo");
+    expect(rechtsErste([], { wartet: w(""), laeuft: w(""), heute: w("") })).toBe(null);
+  });
   it("⑫ le geste qui manque est dit ; sans « Vor Ort » à l'écran, la phrase d'avant ; rien d'autre n'est écrit au serveur", async () => {
     const lauf = async (anw) => { const worte = [], rufe = [];
       await praesenz({ e: { ...e, baustelle: "Baustelle Nord", block: 0, pi: 0 }, s: "feierabend", week: { ...W, tag: "21.12-27.12.26" }, me: { id: "a" }, name: "Anna Probe", mutiereAnwesen: async () => {}, toast: (t) => worte.push(t), anw,
@@ -177,5 +184,18 @@ describe("⑬ « Ich komme? » ne se demande pas au conducteur", () => {
     expect(fgOffen([f], { maId: "a", name: "Anna Probe", heuteIso: "2026-12-23" })).toEqual([]);
     expect(fgOffen([f], { maId: "b", name: "Bodo Muster", heuteIso: "2026-12-23" })).toHaveLength(1);
     expect(fgOffen([{ ...f, empfangen: { b: "2026-12-23T08:00:00Z" } }], { maId: "b", name: "Bodo Muster", heuteIso: "2026-12-23" })).toEqual([]);
+  });
+});
+
+describe("« Ist-Zeit eintragen » dans « Alles, was über dich läuft » ouvre CETTE Schicht", () => {
+  const f = { id: "ist:x", bereich: "zeiten", am: "ma", detail: "18.12.2026", geste: { text: "Ist-Zeit eintragen", ziel: { tab: "plan", schicht: { weekTag: "14.12-20.12.26", id: "x" } } } };
+  it("Heute dépose la porte d'une Schicht avec sa liste ; sans porte, rien de plus", () => {
+    const auf = vi.fn(), r = beiDirRechnen({ aufgaben: [], faeden: [f], tueren: { schicht: auf } });
+    r.schicht(f.geste.ziel.schicht); expect(auf).toHaveBeenCalledWith(f.geste.ziel.schicht);
+    expect("schicht" in beiDirRechnen({ aufgaben: [], faeden: [f] })).toBe(false);
+  });
+  it("l'ancienne vue passe par cette porte, et seulement pour la personne à l'écran", () => {
+    const q = readFileSync(new URL("../../modules/zwillingMa/ZwillingMaAnsicht.jsx", import.meta.url), "utf8");
+    expect(q).toMatch(/z\.schicht && aktiv && person === meId && st \? st\.schicht : null/); expect(q).toMatch(/if \(auf\) nachRueck\(\(\) => auf\(z\.schicht\)\); else geheZu\(z\)/);
   });
 });

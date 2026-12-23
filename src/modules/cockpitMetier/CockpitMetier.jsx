@@ -6,7 +6,7 @@
 //  lecture de plus). Chiffres : logik.js (la file existante, ses droits).
 // ============================================================
 import { useMemo } from "react";
-import { tt } from "../../i18n.js"; import { zahlenUngewiss } from "../../lib/planUngelesen.js";
+import { tt } from "../../i18n.js"; import { zahlenUngewiss } from "../../lib/planUngelesen.js"; import GeleseneZahl from "../gemeinsam/GeleseneZahl.jsx";   // C4 23.12 : une source tombée → « – », pas 0
 import { isoDay } from "../../lib/dates.js";
 import { useMeineTodos } from "../todo/hooks.js";
 import { istMetier, metierKennzahlen, faelligeAufgaben } from "./logik.js";
@@ -34,7 +34,7 @@ export function CockpitMetierAnsicht({ kennzahlen, aufgaben, onGehZu, nichtGeles
             : { className: "kpi" };
           return (
             <div key={k.regel} data-kennzahl={k.regel} {...auf}>
-              <div className="kpi-row"><div className="kv" data-wert={k.wert === null ? "" : String(k.wert)}>{k.wert === null ? "—" : k.wert}</div></div>
+              <div className="kpi-row"><div className="kv" data-wert={k.wert === null ? "" : String(k.wert)}>{k.wert === null ? "—" : <GeleseneZahl n={k.wert} />}</div></div>
               <div className="kl">{tt(k.wort)}</div>
             </div>
           );

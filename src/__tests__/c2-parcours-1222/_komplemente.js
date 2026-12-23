@@ -70,9 +70,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": Object.freeze([
     ...LOHN_BAND,
-    ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
+    ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\"; import { qmInfoAn } from \"../../audit/qmInfo.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
-    ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  return link ? <><Band {...p} /><PlanLink view={p.view} /></> : <Band {...p} />;\n}\n", ""],
+    ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = p.view === \"qmcockpit\" && qmInfoAn() ? null : <Band {...p} />;   // QM : l'écran répond lui-même (« Läuft alles so, wie es soll? ») ; pas de « ruhig » d'un autre calcul au-dessus\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/tagesbericht/components/NetzCockpit.jsx": RECHTE_COCKPIT,
   "src/modules/ln/components/LnManagementView.jsx": Object.freeze([
@@ -236,6 +236,31 @@ export const A1_APP = Object.freeze([
   Object.freeze(["🕒 {fmtH(wst.geplant)} {tt(\"h geplant\")}{wst.ausfall>0?<span data-anker=\"wochenplan.stunden-ausfall\" title={tt(\"Abwesend, abgelehnt oder Ausfall. Im geschätzten Lohn sind diese Stunden mitgerechnet.\")}> · {fmtH(wst.ausfall)} {tt(\"h fallen aus\")}</span>:null} {tt(\"· Lohn ≈\")} <b>", "🕒 {fmtH(EV.reduce((s,x)=>s+x.net,0))} {tt(\"h geplant · Lohn ≈\")} <b>"]),
   Object.freeze(["const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt),wst=wochenStunden(week,EV,planAusschluss({statusMap:best.statusMap,antraege,freigaben:vw.urlaubFreigaben,monday:week&&week.monday}));   /* A1 23.12 : « geplant » compte comme la Tagesübersicht et la Wochenbilanz (absents et refus à part) ; le montant ne change pas */", "const EV=E.filter(x=>x.wirk.zaehlt||x.unbestaetigt);"]),
   Object.freeze(["import { schichtZahlen, wochenStunden } from", "import { schichtZahlen } from"]),
+  Object.freeze(["{konflikteDerWoche(planKonflikte,week.tag).length>0&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={konflikteDerWoche(planKonflikte,week.tag)} woche={week}", "{planKonflikte&&planKonflikte.tag===week.tag&&<div data-anker=\"plan-konflikte-tuer\"><PlanKonflikte konflikte={planKonflikte.liste} woche={week}"]),
+  Object.freeze(["istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from \"../data/repositories/planung.js\"; import { planAbgelehnt } from \"../data/repositories/planung.js\"; import { abgelehntZurueck } from \"../lib/planAbgelehntZurueck.js\"; import { konflikteDerWoche } from \"../lib/planAntwortUebernehmen.js\";", "istRechtRefus, planungBackendBereit, wochenLesen, planBasis } from \"../data/repositories/planung.js\";"]),
+  Object.freeze(["aufFehler:(e,k,w)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);const zurueck=planAbgelehnt(e)?abgelehntZurueck({tag:k,abgelehnt:w,gespeichert:planBasis(k),datei:saveT.current,setData}):\"\";if(zurueck)setTimeout(()=>toast(zurueck,\"warn\"),0);", "aufFehler:(e,k)=>{console.warn(\"[plan] Woche nicht gespeichert\",e);"]),
+  Object.freeze(["setCc([]);erstNachAntwort(lauf,toast,tt(\"Private Nachricht gesendet\"),\"state:dispomsgs\").then(ok=>{if(!ok)setTxt(x=>x||t);});", "setCc([]);toast&&toast(tt(\"Private Nachricht gesendet\"));"]),
+  Object.freeze(["    const lauf=setDispoMsgs(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,to:tos", "    setDispoMsgs(q=>[...(q||[]),{id:uid(),from:account.email,fromName:meName,to:tos"]),
+  Object.freeze(["setTxt(\"\");erstNachAntwort(lauf,toast,tt(\"An das Team gesendet\"),\"state:showroom\").then(ok=>{if(!ok)setTxt(x=>x||t);});setView(\"feed\");return;}", "setTxt(\"\");toast&&toast(tt(\"An das Team gesendet\"));setView(\"feed\");return;}"]),
+  Object.freeze(["if(team){const lauf=setShowroom(q=>[", "if(team){setShowroom(q=>["]),
+  Object.freeze(["setShowroomS(n);return spiegelSchreiben(\"state:showroom\",n);};", "setShowroomS(n);spiegelSchreiben(\"state:showroom\",n);};"]),
+  Object.freeze(["schreibFehlerSatz(e,tt(schreibFehlerText(e)))),\"err\");return false;});};   /* 03.11 Dispo-Team", "schreibFehlerSatz(e,tt(schreibFehlerText(e)))),\"err\");});};   /* 03.11 Dispo-Team"]),
+  Object.freeze(["return dispoNachrichtenRepository.uebernehmen(alt,n).then(z=>{if(Array.isArray(z)){if(frisch.current)frisch.current.dispoMsgs=z;setDispoMsgsS(z);}return true;}).catch(e=>{", "dispoNachrichtenRepository.uebernehmen(alt,n).then(z=>{if(Array.isArray(z)){if(frisch.current)frisch.current.dispoMsgs=z;setDispoMsgsS(z);}}).catch(e=>{"]),
+  Object.freeze(["am Kasten eingetragen`", "am Kasten gespeichert`"]),
+  Object.freeze(["else erstNachAntwort(lauf,toast,ft3()?`${tt(\"Material-Mitteilung gesendet\")}: ${add.length} MA (${tt(DAYS_S[+md])})`:`Material-Mitteilung an ${add.length} MA (${DAYS_S[+md]}) gesendet`).then(ok=>{if(!ok)setTxt(x=>x||t);});};", "else toast(ft3()?`${tt(\"Material-Mitteilung gesendet\")}: ${add.length} MA (${tt(DAYS_S[+md])})`:`Material-Mitteilung an ${add.length} MA (${DAYS_S[+md]}) gesendet`);};"]),
+  Object.freeze(["const lauf=ft3()?setMsgs(p=>[...(p||msgs||[]),...add]):setMsgs([...msgs,...add]);setTxt(\"\");", "if(ft3())setMsgs(p=>[...(p||msgs||[]),...add]);else setMsgs([...msgs,...add]);setTxt(\"\");"]),
+  Object.freeze(["    const an=lnNotify(r,false,motiv);\n    lnLog(r,\"ln_abgelehnt\",motiv);\n    if(an)erstNachAntwort(an,toast,tt(\"Abgelehnt — Uploader informiert\"));else toast(tt(\"Abgelehnt\"));};", "    lnNotify(r,false,motiv);\n    lnLog(r,\"ln_abgelehnt\",motiv);\n    toast(tt(\"Abgelehnt — Uploader informiert\"));};"]),
+  Object.freeze(["lnAblehnungZaehlen(r,motiv);}else if(await setRec(r.bi,r.d,rec3)===false)return;", "lnAblehnungZaehlen(r,motiv);}else setRec(r.bi,r.d,rec3);"]),
+  Object.freeze(["return ft3()?setMsgs(p=>[...(p||msgs||[]),n3]):setMsgs([...msgs,n3]);};", "if(ft3())setMsgs(p=>[...(p||msgs||[]),n3]);else setMsgs([...msgs,n3]);};"]),
+  Object.freeze(["    lnLog(r,\"ln_akzeptiert\");\n    };", "    lnLog(r,\"ln_akzeptiert\");\n    toast(tt(\"LN geprüft — LN-Haken gesetzt\"));};"]),
+  Object.freeze(["\"warn\");if(!await erstNachAntwort(setRec(r.bi,r.d,{...(r.rec||{}),st:\"geprueft\",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||\"LN\"}),toast,tt(\"LN geprüft — LN-Haken gesetzt\"),\"state:ln\"))return;", "\"warn\");setRec(r.bi,r.d,{...(r.rec||{}),st:\"geprueft\",pruefTs:new Date().toISOString(),pruefer:DROLE_LABEL[drole]||\"LN\"});"]),
+  Object.freeze(["const pruefen=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;\n", "const pruefen=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;\n"]),
+  Object.freeze(["    else if(st===\"whatsapp\")lnLog(r,\"ln_erhalten\");\n    };", "    else if(st===\"whatsapp\")lnLog(r,\"ln_erhalten\");\n    toast(tt(\"LN-Status gespeichert\"));};"]),
+  Object.freeze(["    if(!await erstNachAntwort(setRec(r.bi,r.d,rec),toast,tt(\"LN-Status gespeichert\"),\"state:ln\"))return;\n    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln=(st", "    setRec(r.bi,r.d,rec);\n    updateWeek(weekTag,w=>{w.blocks[r.bi].days[r.d].ln=(st"]),
+  Object.freeze(["const setStatus=async(r,st)=>{", "const setStatus=(r,st)=>{"]),
+  Object.freeze(["    lnLog(r,\"ln_erhalten\");\n    };", "    lnLog(r,\"ln_erhalten\");\n    toast(tt(\"LN als per WhatsApp erhalten markiert ✓\"));};"]),
+  Object.freeze(["const waErhalten=async(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;\n    if(!await erstNachAntwort(setRec(r.bi,r.d,{st:\"whatsapp\",wer:(r.rec&&r.rec.wer)||\"\",ts:new Date().toISOString()}),toast,tt(\"LN als per WhatsApp erhalten markiert ✓\"),\"state:ln\"))return;", "const waErhalten=(r)=>{if(lnMonatStop(r))return;if(nurLesenStop(r))return;\n    setRec(r.bi,r.d,{st:\"whatsapp\",wer:(r.rec&&r.rec.wer)||\"\",ts:new Date().toISOString()});"]),
+  Object.freeze(["[lnKey(week.tag,bi,d)]:rec}));return setLnState({...lnState,", "[lnKey(week.tag,bi,d)]:rec}));setLnState({...lnState,"]),
   Object.freeze(["if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}", "if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}"]),
   Object.freeze(["    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};", "    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else toast(ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};"]),
   Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\";", ""]),
@@ -339,6 +364,12 @@ export const LN_APP = Object.freeze([
   Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
   Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
 ]);
+// Z4 (23.12, c4/fix-ma-heute-6h-1223) : SANS clé, la carte « Heute » part d'hier 00:00 (la nuit qui court encore) — une Schicht commencée depuis plus de 6 h reste celle d'aujourd'hui ; banc ma-heute-6h-1223.
+export const Z4_HEUTE_APP = Object.freeze([
+  Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(-18,0,0,0))).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit,von:e.von,bis:e.bis}))", "zeilen:nextShifts(data,name).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit}))"]),
+]);
+/** Z4 : la première écriture (b414d6a07cd), seulement pour lire chaque commit à part. */
+const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
   Object.freeze(["heuteQuellen={{antraege,data,me,", "heuteQuellen={{data,me,"]),   // Z5 (23.12) : Heute relit une absence confirmée tout de suite
@@ -446,7 +477,7 @@ export const A6_APP = Object.freeze([
   Object.freeze(["ame=\"r mono\" data-l={tt(\"Wert €\")}>{a.preis?eu", "ame=\"r mono\">{a.preis?eu"]),
   Object.freeze(["ssName=\"fns\" data-l={tt(\"Standort\")}>{a.standort", "ssName=\"fns\">{a.standort"]),
   Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
-  Object.freeze(["    setTxt(\"\");if((await setMsgs(ft3()?(p=>[...(p||msgs||[]),...add]):[...msgs,...add]))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", "    if(ft3())setMsgs(p=>[...(p||msgs||[]),...add]);else setMsgs([...msgs,...add]);setTxt(\"\");"]),
+  Object.freeze(["if((await Promise.resolve(lauf).catch(()=>true))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", ""]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),
   Object.freeze(["uroTausend, prozent, fmtH, stunde", "uroTausend, fmtH, stunde"]),
   Object.freeze(["natIst.js\"; import { letzteBegonneneWochen } from \"../modules/statistik/trendWochen.js\";   /* R17 : l", "natIst.js\";   /* R17 : l"]),
@@ -682,7 +713,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

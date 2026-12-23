@@ -41,6 +41,13 @@ function ohne1058c(rel, s) { s = vorMa3Zeilen(rel, s); s = ohneVerbunden(s, rel.
     s = ohneS5(s, LAGE_JSX_S5);   // S5-LAGE (23.12, ordre du Chef, 19:40), liste fermée
     // S5-LAGE (23.12, clé josan:zwilling_eins_1223, AUS : la porte du plan comme hier) : « Tagesplan öffnen » ouvre le jour — pas de 1058-c : retiré d'abord (paires exactes).
     for (const [neu, alt] of [["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { herkunftVon }", "import { herkunftVon }"], ["function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {", "function Heute({ h, onPlan, onGehZu }) {"], ["data-anker=\"start.heute.plan\" onClick={onTag}>", "data-anker=\"start.heute.plan\" onClick={onPlan}>"], [", tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, \"cockpit\") ? () => onGehZu({ view: \"cockpit\", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine", ";"], ["<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} onTag={tagTuer} />", "<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} />"]]) s = s.replace(neu, () => alt);
+    // C4 (23.12, serveur coupé) : une source tombée n'est pas zéro. Pas de 1058-c : défait d'abord (paires exactes).
+    for (const [neu, alt] of [
+      ["  const l = useLageEhrlich(lage);\n", "  const l = lage || null;\n"],
+      ["? erledigenEhrlich(erledigen) : [];", "? erledigen : [];"],
+      ["heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p", "<p"],
+      [" import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from \"../lageEhrlich.js\"; import PlanNichtGelesen from \"../../gemeinsam/PlanNichtGelesen.jsx\";", ""],
+    ]) { const n = s.split(neu).length - 1; if (n !== 1) throw new Error(`C4 Lage.jsx : trouvé ${n} fois`); s = s.replace(neu, () => alt); }
     // A2-TERRAIN (23.12, lots 13 et 20) : « 1 Person fehlt » à côté de « unbestätigt », et la ligne d'une Baustelle qui ouvre sa carte — pas de 1058-c : défaits d'abord (paires exactes).
     { const n = s.split("function Heute({ h, onPlan, onGehZu }) {").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("function Heute({ h, onPlan, onGehZu }) {", () => "function Heute({ h, onPlan }) {"); }
     { const n = s.split("      ) : !h.schichten && !h.baustellen.length ? (").length - 1; if (n !== 1) throw new Error(`A2 Lage.jsx : trouvé ${n} fois`); s = s.replace("      ) : !h.schichten && !h.baustellen.length ? (", () => "      ) : !h.schichten ? ("); }

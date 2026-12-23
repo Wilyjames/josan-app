@@ -66,7 +66,7 @@ export function zustandMischen(profil, liste, erreichbar, stand = STAND) {
   if (!stand || !stand.ich.includes(profil)) return liste;
   const da = new Set(liste.map((e) => String(e.id).toLowerCase()));
   const plus = [];
-  for (const f of faktenFuer(profil, stand.fakten)) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
+  for (const f of faktenFuer(profil, mitNamen(profil, stand.fakten))) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
     if (da.has(f.id) || (lokal && da.has(lokal)) || !pflegt(f, profil, stand.vertreten)) continue;
@@ -86,7 +86,7 @@ export function zustandNurServer(profil, erreichbar, stand = STAND) {
   const raus = [];
   const gesehen = new Set();
   const eigen = eigeneMessung(profil, stand);
-  for (const f of faktenFuer(profil, eigen ? eigen.fakten : stand.fakten)) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
+  for (const f of faktenFuer(profil, mitNamen(profil, eigen ? eigen.fakten : stand.fakten))) {   // S5 23.12 : le titre d'une Abweichung suit la règle de son registre
     if (!f || !f.id) continue;
     const lokal = f.quelle === "kompass" ? String(f.id).replace(/^kompass:/, "") : null;
     const id = String(lokal || f.id).toLowerCase();
@@ -117,7 +117,7 @@ export function messungAus(alle, welt, regeln, quelleLesen, inhaberVon) {
       ...(conceptResteAn() ? objektFuerFakt(e) : { objekt_art: e.sid ? "schicht" : e.baustelle ? "baustelle" : null, objekt_ref: e.sid || null }),
       titel: String(e.text || e.regel).slice(0, 300), daten,
       frist: e.frist && ISO.test(String(e.frist)) ? String(e.frist).slice(0, 10) : null,
-      schwere: e.schwere, inhaber: inhaberVon(e.regel),
+      schwere: e.schwere, inhaber: inhaberVon(e.regel), ...(e.medizinisch ? { medizinisch: true } : null),   // le nom reste ici ; fuerAlle() l'ôte avant l'envoi
     });
   }
   return { gemessen, fakten };
@@ -154,7 +154,7 @@ export async function zustandJetztMelden() {
   const a = abdruck(m);
   letzteZeit = Date.now();
   try {
-    const r = await tor("zwilling_fakten_melden", { p_quelle: "kompass", p_herkunft: m.gemessen, p_fakten: m.fakten });
+    const r = await tor("zwilling_fakten_melden", { p_quelle: "kompass", p_herkunft: m.gemessen, p_fakten: m.fakten.map(fuerAlle) });
     letzterAbdruck = a; GEMELDET = true; GEMELDET_IDS = kennung(m); vorwarnungLos();
     return r;
   } catch { MELDUNG = "fehler"; abgleichFehler(); nochEinmal(m); return null; }
@@ -180,7 +180,7 @@ export function zustandFehltNoch(ids, stand = STAND) {
   return ids.some((id) => !da.has(String(id).toLowerCase())) && MELDUNG;
 }
 // Z5 23.12 (fix:vorwarnung_eine_zeile_1223) — les préavis attendent que les cas soient publiés : avant eux, le serveur n'en voit aucun et n'en crée aucun.
-import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { eigeneSicht } from "../zwillingNeu/kern/teilweise.js";
+import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { eigeneSicht, fremdGemessen } from "../zwillingNeu/kern/teilweise.js"; import { fuerAlle, NACHWEIS_REGELN, nameFuer } from "../zwillingNeu/kern/nachweisName.js";
 export const VORWARNUNG_WARTE_MS = 30 * 1000;   // personne ne publie (rien de mesuré) : ils partent quand même, d'autres ont pu publier
 let gemeldet = false, vorwarnung = null, vorwarnUhr = null;
 /** `melden` : la porte des préavis. AUS, ou sans état commun : tout de suite, comme hier. AN : après la première publication réussie, une fois. */
@@ -207,9 +207,16 @@ const netzSchrittEinsAn = () => { try { return schalterAn(NETZ_EINS_SCHALTER) ==
 export const SOFORT_RUHE_MS = 2000, SOFORT_ABSTAND_MS = 5000, SOFORT_MAX = 30;
 let GEMELDET_IDS = null, ABGLEICH = null, sofortNr = 0, sofortBis = Infinity, sofortZahl = 0;   // ABGLEICH : null = à jour, "laeuft", "fehler"
 const sofortAn = () => { try { return schalterAn("zwilling:nach_planspiel_1223") === true; } catch { return false; } };
-/** Z0 23.12 (même clé) — ce qu'un profil ne mesure qu'en partie ne dépend plus de qui a ouvert l'app avant lui (zwillingNeu/kern/teilweise.js). Ici, à la source : la Lage,
+const alleWochen = () => { try { return schalterAn("business:rechnung_fehlt_alle_wochen_1213") === true; } catch { return false; } };
+/** Z0 23.12 (même clé) — ce qui est dit deux fois, et ce qu'un profil ne mesure pas lui-même (zwillingNeu/kern/teilweise.js). Ici, à la source : la Lage,
  *  le menu, le Leitwerk et Mein Zwilling lisent la même file. AUS : null, la file telle quelle. */
-export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN) : null);
+export const eigeneMessung = (profil, stand = STAND) => (sofortAn() && stand ? eigeneSicht(profil, stand.fakten, GEMESSEN, { alleWochen: alleWochen() }) : null);
+export const nichtSelbst = (profil) => (sofortAn() ? fremdGemessen(profil, alleWochen()) : []);
+/** Le nom d'un Nachweis : ce que ce profil peut lire (zwillingNeu/kern/nachweisName.js). */
+function mitNamen(profil, fakten) {
+  if (!fakten.some((f) => f && NACHWEIS_REGELN.includes(f.regel))) return fakten;
+  const eigene = new Map(((GEMESSEN && GEMESSEN.fakten) || []).filter((f) => NACHWEIS_REGELN.includes(f.regel)).map((f) => [f.id, f])); return fakten.map((f) => nameFuer(profil, f, eigene));
+}
 const kennung = (m) => new Set([...m.gemessen.map((r) => `r:${r}`), ...m.fakten.map((f) => f.id)]);
 function gewachsen(m) {
   if (!sofortAn() || !tor || !tor.liestNach) return false;

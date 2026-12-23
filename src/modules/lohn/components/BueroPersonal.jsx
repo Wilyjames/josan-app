@@ -21,7 +21,7 @@
 // ============================================================
 import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   /* 11.11 · revue lohn2 Z-4 */ import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
 import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
-import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx"; import { urlaubSaisieFestAn, URLAUB_NICHT_ERFASST, urlaubAnspruchStandardFest } from "../../verwaltung/urlaubSaisieFest.js"; import { urlaubAnspruchAnzeige } from "../../verwaltung/logic.js";   // paie G6 : « 5,5 » Urlaubstage ne devient plus « 55 »
 import { tt } from "../../../i18n.js";
@@ -36,7 +36,7 @@ import {
   siehtBueroPersonal, darfBueroAnlegen, darfFicheAendern, darfEinsatzbereich, darfBueroKonditionen, darfDatevPnr, darfFicheEmail,
   bueroPersonAnlegen, bueroFicheAendern, bueroKonditionenSetzen, bueroStundenlohnAnzeige, bueroMitFrist, BUERO_FICHE_FRIST, BUERO_LOHNSATZ_FRIST, istAusgetreten, bueroPersonalListe, darfGeloeschteSehen,
   DISPO_VERZEICHNIS_KEY, FICHE_RECHT_FEHLT, KONDITION_RECHT_FEHLT, DATEV_PNR_RECHT_FEHLT, EMAIL_RECHT_FEHLT, darfBueroLoeschen, darfBueroWiederherstellen, bueroPersonLoeschen, bueroPersonWiederherstellen, LOESCH_GRUND_FEHLT, WIEDERHERSTELLEN_RECHT_FEHLT,
-} from "../bueroPersonal.js";
+} from "../bueroPersonal.js"; const BP_QUELLEN = [DISPO_VERZEICHNIS_KEY, "app:stammdaten"];   // C4 23.12 : eine gefallene Lesung ist nicht (0)
 // 11.11.2026 · revue complète lohn (P-1, P-2) — les règles pures de cet écran.
 import { krankAmAustrittHinweis } from "../krankAmAustritt.js"; import { konfigStand, konditionenSperre, fehlerText, KONDITIONEN_LESEFEHLER } from "./bueroPersonalSchirm.js";
 import ArbeitstageKaesten from "./ArbeitstageKaesten.jsx";   /* T44 · P1 P54 (d2) (c) : les cases « jours de travail », M6 rv0j */
@@ -186,7 +186,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
   return (
     <section className="sec" data-anker="lohn.buero-personal">
       <div className="sec-h"><span className="sec-n">{secIkone("👥")}</span>
-        <span className="sec-t">{tt("BÜRO-PERSONAL")} ({zahlOderStrich(sichtbar.length)})</span>
+        <span className="sec-t">{tt("BÜRO-PERSONAL")} (<GeleseneZahl n={zahlOderStrich(sichtbar.length)} quelle={BP_QUELLEN} />)</span>
         <span className="grow" />
         {anlegen && <button className="btn-prim sm no-print" onClick={() => oeffnen(null)}>{tt("+ Büro-Mitarbeiter")}</button>}
       </div>
