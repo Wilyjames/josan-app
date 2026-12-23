@@ -420,7 +420,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan>.geld-banner:has([data-anker="barem.feinjustierung"])>.jw{flex:0 1 18rem;width:auto;padding:0;border:0;background:none}
 .content .dispo-plan>.card.ja{flex-flow:row wrap;align-items:center;column-gap:16px}
 .content .dispo-plan>.card.ja>*{flex:1 1 100%}
-.content .dispo-plan>.card.ja>.lbl{flex:0 0 auto;margin:0}
+.content .dispo-plan>.card.ja>.lbl{flex:0 0 auto;width:auto;margin:0}
 .content .dispo-plan>.card.ja>.ja-eingabe{flex:1 1 24rem}
 .dispo-plan>.pa2 .pa2-koerper:has([data-anker="planung.zutun"]):not(:has([aria-expanded="true"])){max-height:21rem}}
 @media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
