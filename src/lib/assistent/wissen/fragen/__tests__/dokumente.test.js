@@ -15,7 +15,7 @@ describe("S1-FRAGEN · Dokumente", () => {
     expect(frag("Welche Dokumente fehlen für Bahnhof Muster?", { drole: "material", person: { name: "M" } }).refus.code).toBe("kein_recht");
   });
   it("dok-f2: findet am Namen, fragt ohne Namen, sagt was nicht lesbar war", () => {
-    const e = frag("Wo liegt der Mietvertrag?"); expect(e.antwort.kopf).toBe("Mietvertrag Transporter.pdf liegt im Datencenter unter « Fahrzeug-Dokumente »."); expect(e.antwort.grenze).toContain("1 Ablage war gerade nicht lesbar");
+    const e = frag("Wo liegt der Mietvertrag?"); expect(e.antwort.kopf).toBe("Mietvertrag Transporter.pdf liegt im Datencenter unter „Fahrzeug-Dokumente“."); expect(e.antwort.grenze).toContain("1 Ablage war gerade nicht lesbar");
     expect(frag("Wo liegt ein bestimmtes Dokument?").antwort.rueckfrage).toBe(true);
   });
   it("dok-f3: gestern, und von wem", () => {

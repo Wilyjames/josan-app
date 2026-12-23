@@ -30,7 +30,7 @@ describe("S1-FRAGEN · Qualität", () => {
     const e = frag("Was würde ein Prüfer morgen in Gleis Beispiel finden?", W()); expect(e.antwort.kopf).toBe("Ein Prüfer würde auf Gleis Beispiel 3 Lücken finden."); expect(e.antwort.grenze).toContain("Nicht gemessen:"); expect(e.antwort.grenze).toContain("kein Urteil eines Prüfers");
   });
   it("qm-f6: was sich wiederholt, mit Lehre", () => {
-    const e = frag("Was wiederholt sich auf vergleichbaren Baustellen?", W()); expect(text(e)).toContain("Abweichung « Absperrung fehlt »: 2 Mal (Gleis Beispiel, Bahnhof Muster)"); expect(text(e)).toContain("Lehre: Leistungsnachweis am selben Tag abgeben");
+    const e = frag("Was wiederholt sich auf vergleichbaren Baustellen?", W()); expect(text(e)).toContain("Abweichung „Absperrung fehlt“: 2 Mal (Gleis Beispiel, Bahnhof Muster)"); expect(text(e)).toContain("Lehre: Leistungsnachweis am selben Tag abgeben");
     expect(frag("Was wiederholt sich auf vergleichbaren Baustellen?", { ...welt(), abweichungen: undefined }).antwort.grenze).toContain("Nicht gelesen: Abweichungen.");
   });
   it("qm-f7: der erklärte Stand R1 bis R17, kein Urteil", () => {

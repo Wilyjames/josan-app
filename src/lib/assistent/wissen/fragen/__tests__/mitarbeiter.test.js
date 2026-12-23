@@ -55,6 +55,7 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
   it("ma-f8: wer mitfährt, wer abgesagt hat, nie warum", () => {
     expect(frag("Wer fährt mit mir?").antwort.kopf).toBe("Heute: Du fährst mit Beispiel Ben."); const e = frag("Wer fährt morgen mit mir?"); expect(e.antwort.kopf).toBe("Morgen: Du fährst, mit dir Beispiel Ben."); expect(text(e)).toContain("Abgesagt hat: Anna Musterfrau");
     expect(frag("Wer fährt mit mir?", ich, mit("maFahrten", { fahrten: [], hand: [] })).antwort.kopf).toContain("in keiner bestätigten Fahrgemeinschaft");
+    const h = frag("Wer fährt mit mir?", ich, mit("maFahrten", { fahrten: [], hand: [{ id: "h1", datum: "2026-12-16", baustelle: "Bahnhof Muster", abfahrtZeit: "07:00", treffpunkt: "", binFahrer: true }] })); expect(h.antwort.kopf).toContain("Du fährst"); expect(h.antwort.grenze).toContain("steht bei einer von Hand eingetragenen Fahrt nicht hier");
   });
   it("ma-f9: das Glossar steht Wort für Wort im Handbuch; ein fremdes Wort wird nicht geraten", () => {
     const html = fs.readFileSync("docs/handbuch/mitarbeiter-de.html", "utf8").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&laquo;/g, "«").replace(/&raquo;/g, "»").replace(/\s+/g, " ");

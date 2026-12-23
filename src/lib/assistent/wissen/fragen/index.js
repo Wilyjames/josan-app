@@ -81,6 +81,10 @@ export function fragenStellen(text, kontext = null, welt0 = null, { vorher = nul
   return frageAntworten(f, kontext, welt, jetzt);
 }
 
+/** Les guillemets de l'écran sont allemands, quelle que soit la source du texte. */
+const zeichen = (v) => (typeof v === "string" ? v.replace(/« ?([^«»]*?) ?»/g, "„$1“") : v);
+const deutsch = (a) => ({ ...a, kopf: zeichen(a.kopf), ...(a.grenze ? { grenze: zeichen(a.grenze) } : {}), ...(Array.isArray(a.zeilen) ? { zeilen: a.zeilen.map((z) => (z && z.text ? { ...z, text: zeichen(z.text) } : z)) } : {}) });
+
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
 export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const L = LESER[f.id], k = KATALOG.get(f.id);
@@ -102,7 +106,7 @@ export function frageAntworten(f, kontext, welt, jetzt = new Date()) {
   const x = { f, welt, kontext, drole: kontext && kontext.drole, person: (kontext && kontext.person) || null, q, weeks: weeksVon(welt) || [], sd, leute: liste(sd.mitarbeiter), jetzt, heute: berlinTag(jetzt), menu: menuVon(kontext && kontext.drole) };
   let a;
   try { a = L.leser(x); } catch (e) { if (typeof console !== "undefined") console.warn("[josan] Frage", f.id, e); a = { gemessen: false, kopf: `${L.titel}: nicht gelesen.`, zeilen: [], grenze: "Diese Antwort ist gerade nicht verfügbar. Das Modul selbst zeigt den Stand." }; }
-  return huelle(a, stand || jetzt.toISOString());
+  return huelle(deutsch(a), stand || jetzt.toISOString());
 }
 
 /** Rien n'est sûr : les questions les plus proches, à toucher, seulement celles que ce profil peut poser ; aucune : null (le refus d'hier). */
