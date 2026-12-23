@@ -2,8 +2,17 @@ const G3 = RE.sh.b[2], g3erl = G3.wo.find(q => q[0] === 'erledigt') || ['', 0, 0
 /* Die Zahlen eines Profils: zuerst seine offenen Fälle (dieselbe Liste wie rechts), dann zwei Zahlen aus seinem Haus, mit einem Wort, das man nicht erst lernen muss. */
 const PWORT = { 'Heute untergebracht': 'Bett eingetragen, heute', 'Geplant bis jetzt': 'Geplant seit Montag', 'Bestätigt bis jetzt': 'Zugesagt seit Montag', 'Beauftragt bis jetzt': 'Beauftragt seit Montag', 'Bilanz bis jetzt': 'Berechnet seit Montag', 'Offen: Fahrzeug, Fahrer': 'Ohne Auto oder Fahrer', 'Offen: Material': 'Ohne Material', 'Offen: Person in Regel': 'Ohne gültigen Nachweis', Fahrt: 'Ohne geklärte Fahrt', Eingewiesen: 'Ohne Einweisung', 'Noch unterwegs': 'Noch nicht fertig', 'Nicht planbar': 'Nicht einplanbar', 'LN-Rücklauf zu prüfen': 'LN zu prüfen', 'Rechnung zur Woche fehlt': 'Rechnung fehlt', 'Anfrage offen': 'Tankanfragen offen', 'Stunden ohne LV-Position': 'Stunden ohne Auftrag' };
 function profilWerte(p) { const l = faelleVon(p), rot = l.filter(f => f.z === 'x').length, z = RE.pr.l[p].z.filter(q => !/^(Offen in der Liste|Aktionen im Katalog)$/.test(q[0])).slice(0, p === 'lo' ? 3 : 2).map(([n, v, r, x]) => [PWORT[n] || n, v, r ? C.rot : C.ink, r ? r + ' rot' : p === 'mi' && x && /ohne/.test(x) ? x : '']); return p === 'lo' ? z : [['Deine Fälle', UNGELESEN.has('faelle') ? NGW : l.length, UNGELESEN.has('faelle') ? C.gelb : rot ? C.rot : l.length ? C.ink : C.mint, rot ? rot + ' dringend' : l.length ? 'offen' : 'alles ruhig', 'faelle'], ...z]; }
+/* „In Gefahr“ zählt der Wochenplan UND die Fälle. Fehlen die Fälle, ist die Zahl nur ein Teil: beim Öffnen „wird gelesen“, nach einem Ausfall „mindestens“.
+   Ist nichts in Gefahr, aber jemand hat noch nicht zugesagt, steht das da (gelb) und nicht „nichts“. */
+function gefahrWert(g, h, ohne) {
+  const n = zahl(g.length, 'Schicht', 'Schichten');
+  if (ohne && (BALD || !g.length)) return ['In Gefahr', NGW, C.gelb, '', 'gefahr'];
+  if (g.length) return ['In Gefahr', (ohne ? 'mind. ' : '') + komma(h) + ' Std.', C.rot, n, 'gefahr'];
+  const z = KLAR.wartet(); return z.length ? ['Zusage fehlt', KLAR.hs(KLAR.summe(z)) || zahl(z.length, 'Schicht', 'Schichten'), C.gelb, zahl(z.length, 'Schicht', 'Schichten'), 'gefahr'] : ['In Gefahr', 'nichts', C.mint, '', 'gefahr'];
+}
 function werte() {
   let m; const lv = S.live ? S.live.i : S.modus === 1 ? S.vf : -1;
+  if (baldAn()) m = [[BALDT[S.modus][1], NGW, C.gelb]]; else
   if (lv >= 0 && UNGELESEN.has('verlauf')) m = [['Verlauf', NGW, C.gelb]];
   else if (lv >= 0 && typeof VERLAUFK !== 'undefined') m = VERLAUFK.kopf().werte;
   else if (lv >= 0) m = [['Bestätigt', zugesagt(lv), C.mint, '/ ' + GES + ' Schichten'], ['Einträge', NE ? lv + 1 : 0, C.blau, '/ ' + NE], ['Geändert', ZK.pl[lv], C.gelb]];
@@ -22,7 +31,7 @@ function werte() {
   else if (!KLAR.leitung(S.profil) && RE.pr.l[S.profil]) m = profilWerte(S.profil);
   else { /* Leitung: die ganze laufende Woche. Jede Zahl mit Einheit und Zeitraum ; „In Gefahr“ ist die Summe der Liste, die sich beim Antippen öffnet (klar.js). */
     const wo = RE.sh.wo, be = wo.bestaetigt === undefined ? g3erl[2] : wo.bestaetigt, g = KLAR.gefahr(), h = KLAR.summe(g), ohne = UNGELESEN.has('sh') || UNGELESEN.has('faelle');
-    m = [['Bestätigt, KW ' + KWH, UNGELESEN.has('sh') || be === null ? NGW : komma(be), UNGELESEN.has('sh') || be === null ? C.gelb : C.mint, UNGELESEN.has('sh') ? '' : 'von ' + komma(wo.stunden) + ' Std.', 'bahnhoefe'], ['In Gefahr', ohne && !g.length ? NGW : g.length ? komma(h) + ' Std.' : 'nichts', ohne && !g.length ? C.gelb : g.length ? C.rot : C.mint, g.length ? zahl(g.length, 'Schicht', 'Schichten') : '', 'gefahr'], ['Baustellen', AKTIV.length, C.ink, 'diese Woche', 'haus:baustelle']]; }
+    m = [['Bestätigt, KW ' + KWH, UNGELESEN.has('sh') || be === null ? NGW : komma(be), UNGELESEN.has('sh') || be === null ? C.gelb : C.mint, UNGELESEN.has('sh') ? '' : 'von ' + komma(wo.stunden) + ' Std.', 'bahnhoefe'], gefahrWert(g, h, ohne), ['Baustellen', AKTIV.length, C.ink, 'diese Woche', 'haus:baustelle']]; }
   const d = S.modus === 0 && !KLAR.leitung(S.profil) && !S.live ? 'haus:' + (HAUSVON[DEIN()] || ['zwilling'])[0] : 'bahnhoefe'; $('werte').innerHTML = m.map(([n, v, c, e, z]) => `<button class="wert" data-do="${z || d}" title="Antippen zeigt, was dahinter steht"><small>${n}</small><b style="color:${c || ''}">${v}</b>${e ? ` <em>${e}</em>` : ''}</button>`).join('');
   { const W = $('werte'), Z = $('werkzeug'); while (W.children.length > 1 && W.offsetLeft + W.offsetWidth > Z.offsetLeft - 4) W.lastElementChild.remove(); }
 }

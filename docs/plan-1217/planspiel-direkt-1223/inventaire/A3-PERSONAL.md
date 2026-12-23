@@ -30,7 +30,7 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 22 | Papierkorb : « Lädt … » à côté d'une erreur | Vu | L'erreur seule | Lu dans le code | FAIT |
 | 23 | Recherche : même titre trompeur que la ligne 16 | Lu dans le code | Même phrase que l'écran | Lu dans le code | FAIT |
 | 24 | Cloche et dossier parlaient de « 1 Nachweise » | Vus | Singulier | Vu | FAIT |
-| 25 | **Motif privé lisible par qui n'en a pas le droit** : Änderung d'un congé, motif d'un refus, texte d'une Krankmeldung refusée. En production aujourd'hui | Rouge avant, test PGlite ⓪ | Migration 20261223520000 : le serveur ne donne plus ces champs. L'écran non plus | Vu, `lot2-*` : le motif n'est dans aucune réponse réseau d'Einsatzleiter et QM, il est chez Verwaltung | FAIT, à poser |
+| 25 | **Motif privé rendu à qui n'a pas le droit de le lire** : liste des demandes, et Verlauf. Einsatzleiter, Lohn, Verwaltung et LN-Manager, chacun pour certains types | Rouge avant, PGlite, 15 profils | Migrations 20261223520000, 20261223520100 et 20261223520200, écran et cloche. Branche à part `c4/fix-urlaubsgrund-1223` | Tests verts ; vu, `lot2-*` | FAIT, à poser |
 | 26 | La cloche « Neu: Sonstiger Antrag » portait le texte privé entier | Lu dans le code (fonction neuve : le test ne peut pas passer avant) | Le motif seulement pour qui peut le lire | Test vert | FAIT |
 | 27 | Congé raccourci ou rouvert : la Freigabe de l'Einsatzleitung n'était plus redemandée ; la personne lisait « Urlaub storniert » | Rouge avant | Freigabe redemandée ; « Urlaub verkürzt » | Test vert | FAIT |
 | 28 | Relance d'AU envoyée à la mauvaise personne quand deux portent le même nom | Rouge avant | Par la fiche ; si on ne sait pas qui, rien ne part | Test vert | FAIT |
@@ -48,6 +48,8 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 40 | Protocole des check-ins : le jour sans l'heure ; une correction se lisait « 23.12 → 23.12 » | Rouge avant | « 23.12.2026, 07:10 → 23.12.2026, 06:00 » | Test vert | FAIT |
 | 41 | Changement de nom refusé par le serveur : rien ne disait que le plan garde l'ancien nom | Rouge avant | Le message le dit, et quoi faire | Test vert | FAIT |
 | 42 | « 1 Schicht(en) » dans plusieurs messages | Lu dans le code | Pas touché : phrase partagée par beaucoup d'écrans et de tests | | LAISSÉ |
+| 43 | R12 (en production aussi) : au changement d'année du compte de congés, taper le même nombre de jours pris enregistrait 0 | Rouge avant | Le formulaire montre tout de suite les valeurs de l'année choisie. Ce qui est à l'écran est enregistré | Test vert, 4 cas | FAIT |
+| 44 | Jours déjà réservés dans la nouvelle année : une correction tapée était ignorée sans le dire | Rouge avant | La correction est enregistrée, l'ancienne année garde ses jours | Test vert | FAIT |
 
 ## Pour d'autres fenêtres
 
@@ -69,3 +71,4 @@ Les profils un par un sur tous les écrans, les largeurs, la vitesse, les bouton
 3. Un report peut devenir négatif. Est-ce voulu ?
 4. L'Anspruch d'une année incomplète est recopié tel quel l'année suivante. Faut-il repartir de l'année entière ?
 5. Le Verlauf garde en clair l'anniversaire, l'adresse, le téléphone et l'e-mail d'avant et d'après. Est-ce voulu ?
+6. Le message de refus dans le chat porte le motif, et tout le bureau peut lire le chat. Faut-il l'enlever du message ?

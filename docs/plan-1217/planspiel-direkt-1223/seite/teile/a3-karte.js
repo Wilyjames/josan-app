@@ -127,7 +127,7 @@ function schilder(w, h, kl, M = lageMass()) {
     if (!pos) continue; n++; if (!nurP) namen++;
     out.push(`<button data-ort="${k}" class="s${seite ? ' u' : ''}${hot ? ' h' : ''}${nurP ? ' p' : ''}${k === dein ? ' ich' : ''}${dran && !hot ? ' organ' : ''}${ma || bau ? ' kl' : ''}${qu ? ' g' : ''}${leise && !wichtig.has(k) && !(st && nr === z.n && z.a) ? ' neb' : ''}" style="left:${pos[0].toFixed(1)}px;top:${pos[1].toFixed(1)}px;--t:${c};--l:${pos[2]}px;--sx:${(pos[3] || 0).toFixed(1)}px" title="${text}${zus ? ': ' + zus : ''}${k === dein ? ' · dein Platz' : ''}" aria-label="${text}${zus ? ': ' + zus : ''}${k === dein ? ', dein Platz' : ''}">${st ? `<span class="nr">${nr}</span>` : ico(icV(k))}<span class="n">${kurz}</span>${rotp && !kl && !hot ? '<i class="zs"></i>' : ''}</button>`);
   }
-  $('schilder').innerHTML = out.join('');
+  $('schilder').innerHTML = baldW(out.join(''));
 }
 /* Ein Weg sagt, ob er schon passiert ist. → [Strich, Wort]
    fest = durchgezogen: passiert oder passiert gerade ; probe = gestrichelt, läuft: noch nicht passiert (Plan, Probe, Vorschau) ; wartet = gepunktet, steht.

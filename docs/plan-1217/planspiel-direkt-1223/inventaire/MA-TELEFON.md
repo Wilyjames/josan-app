@@ -14,13 +14,36 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 8 | Tank : « Diese Schicht wählen » cochait une ligne hors de l'écran | L'écran va à la ligne choisie | image Tank | FAIT |
 | 9 | Tank : chiffre illisible sur le badge ; message d'attente dit deux fois | Chiffre blanc ; message raccourci | couleur lue ; 6 verts | FAIT |
 | 10 | Un écran dont la feuille de style manque disait « Aktion fehlgeschlagen, Admin informieren » | « Keine Verbindung », et il se répare seul | écran : ancien message → nouveau, puis la page revient seule | FAIT |
-| 11 | Un message écrit sans réseau a dit une fois « Ein anderes Gerät war schneller — nicht gespeichert » | Une coupure pendant l'envoi n'est plus prise pour un conflit | **vu une seule fois, jamais reproduit ; le test passe aussi sur l'ancien code** | PAS PROUVÉ |
-| 12 | « Quelle fehlt … » reste environ 15 s après le retour du réseau | Chez COORD2 | vu sur les deux versions | MANQUE |
-| 13 | Dispo-Faden : le message envoyé n'est pas amené à l'écran, la notification cache le champ | | vu | MANQUE |
-| 14 | « Guten Morgen » cache des boutons à l'ouverture ; le titre passe sur deux lignes pendant le chargement | | vu | MANQUE |
-| 15 | Feuille Urlaub : étiquettes décalées, jour répété ; Verfügbarkeit en 4 + 3 colonnes | Pour CSS-TELEFON | vu | MANQUE |
-| 16 | Le bandeau compte « 2 Änderungen » pour une seule demande | | vu | MANQUE |
+| 11 | « Notfall-Standort gesendet » et « Absage gemeldet » s'affichaient sans réseau, alors que personne ne les avait reçus | « NICHT angekommen … 112 anrufen » ; « Die Einsatzleitung weiß noch nichts: ruf bitte an » | 2 verts | FAIT |
+| 12 | Même mensonge pour Abweichung, Erklärung, Beleg, Fahrzeug-Anfrage, Übergabe, Profilfoto, Korrektur | « Noch nicht gesendet — wird übertragen, sobald wieder Netz da ist. » | vu à l'écran pour Abweichung (avant) ; après : tests | FAIT |
+| 13 | Vorschuss et Tausch disaient « beantragt » pendant l'attente | « ⏳ wartet auf Netz » | test | FAIT |
+| 14 | Réseau annoncé mais mort : rien pendant 45 s, le texte restait dans le champ | « Netz antwortet nicht » après 5 s, champ vidé après 4 s | 45 s sans rien → 5,6 s ; 3 verts ; image | FAIT, clé `ma:netz_stumm_1223` éteinte, Empfehlung: an |
+| 15 | Leistungsnachweise : le nom de la Baustelle écrit lettre par lettre à la verticale | Le fichier passe à la ligne | page de 70 000 → 14 000 de haut ; image | FAIT |
+| 16 | Fil Disposition : il s'ouvrait sur les plus vieux messages, le message envoyé restait hors de l'écran | Il s'ouvre sur le dernier et suit | 820 → 0 du bas | FAIT |
+| 17 | Les onglets s'ouvraient au milieu de la page | Toujours en haut | Stunden 700 → 0 | FAIT |
+| 18 | Team : l'en-tête prenait trois lignes pour le salut ; « Hallo » et « Guten Tag » à la même minute | Une ligne ; « Guten Tag » partout | 180 → 121 de haut | FAIT |
+| 19 | Profil sans réseau : « Nicht gespeichert: TypeError: Failed to fetch » sans avoir rien saisi | « PSA-Ausgabe: ohne Netz nicht geladen. », relu au retour | 1 vert | FAIT |
+| 20 | Protocole de véhicule : la croix pour fermer était blanche sur crème | Couleur du titre | lu à l'écran, pas revu après | FAIT |
+| 21 | Un message écrit sans réseau a dit une fois « Ein anderes Gerät war schneller — nicht gespeichert » | Une coupure pendant l'envoi n'est plus prise pour un conflit | **vu une seule fois, jamais reproduit ; le test passe aussi sur l'ancien code** | PAS PROUVÉ |
+| 22 | « Quelle fehlt … » reste environ 15 s après le retour du réseau | Chez COORD2 | vu sur les deux versions | MANQUE |
+| 23 | Une notification peut cacher le champ du chat ou des boutons pendant quelques secondes | | vu | MANQUE |
+| 24 | Feuille Urlaub : étiquettes décalées, jour répété ; Verfügbarkeit en 4 + 3 colonnes | Pour CSS-TELEFON | vu | MANQUE |
+| 25 | Le bandeau compte « 2 Änderungen » pour une seule demande | Règle voulue d'avant (n°429 : il compte les dossiers), pas touchée | vu | LAISSÉ |
 
-**Vérifié, pas de défaut** : photo de Krankmeldung sans réseau (elle attend et arrive) ; coupure de 5 minutes avec messages à 2, 4 et 5 minutes (tous arrivent) ; écrans du Mitarbeiter préchargés pour le hors-réseau.
+| 26 | **Photo du Leistungsnachweis sans réseau : refusée et perdue** (« Keine Verbindung zum Server »), alors que le bandeau promet « gespeichert » | L'outil qui fait le PDF est dans la réserve du téléphone ; la photo attend et part seule | écran : refus → 2 photos, 2 lignes et 2 fichiers arrivés ; image | FAIT |
+| 27 | LN déposé sans réseau : « Eingereicht » et « danke » alors que rien n'était parti | « ⏳ wartet auf Netz », puis « Eingereicht » | image | FAIT |
+| 28 | LN déposé sans réseau : la demande « Leistungsnachweis senden » restait ouverte pour toujours | Elle se ferme au retour, même compte, seulement si elle est plus vieille que le dépôt | 4 verts ; mémoire vidée à l'écran | FAIT |
+| 29 | **« Schaden / Unfall melden » sans réseau : refusé ; quitter la page effaçait texte et photo** | La déclaration attend sur le téléphone, reste écrite dans « Mein Fahrzeug », part seule | rechargement compris : arrivée en 6 s, avec heure et photo ; image | FAIT |
+| 30 | **Message à « Alle Mitarbeiter » ou à un groupe sans réseau : refusé** | Il attend dans le fil et part seul, une seule fois | Alle : 2 messages, 2 lignes au serveur ; groupe : test seulement | FAIT |
+| 31 | Chat de Schicht, Disposition : rien sur la bulle ne disait qu'elle attend | « ⏳ wartet auf Netz » dans la bulle | image | FAIT |
+| 32 | **Notfall : le message rouge « 112 anrufen » couvrait le bouton 112** | La réponse s'écrit dans la feuille, sous les boutons | image ; le bouton répond au doigt | FAIT |
+| 33 | « … konnten nicht geladen werden » restait affiché après le retour du réseau (plus de 30 s) | Le message relit tout seul. Vaut pour les 31 endroits qui s'en servent, bureau compris | > 30 s → 0,6 s | FAIT |
+| 34 | Date écrite deux fois l'une sur l'autre : Schaden, Arbeitsunfall, Tag nachmelden | La classe de la maison | image (Schaden) ; les deux autres vus après | FAIT |
+| 35 | LN déposé depuis le Plan sans réseau : la cloche du LN-Management ne part pas (la ligne arrive) | Décision écrite d'un lot précédent (« attend sa vraie écriture »), pas touchée | lu dans le code | LAISSÉ |
+| 36 | Case PSA cochée : carré vert sans ✓ | Pour CSS-TELEFON | vu | MANQUE |
+| 37 | « Zeiterfassung — mein Team » montre au Sakra des phrases de bureau (« Der Nachweis wird im Lohn-Monat übergeben … ») | | vu | MANQUE |
+| 38 | Cloche : « wichtig deklariert » sous « Als nächstes », peu clair pour un Mitarbeiter | Texte partagé avec le bureau (`lib/aktionen.js`) et fixé par un test ; proposition : « als wichtig markiert » | vu | MANQUE |
 
-**Pas encore essayé** : rechargement avec une file pleine, coupure de 8 s, réseau annoncé mais mort, vitesse en 4G et processeur lent, mode sombre, et les gestes Kann nicht, Vorschuss, Tausch, photo LN, Arbeitsunfall, Tag nachmelden, Panne, PSA, Präsenz, Profil/Abrechnungen, cloche.
+**Vérifié, pas de défaut** : photo de Krankmeldung, Schicht-Tausch, Tag nachmelden, Arbeitsunfall (rechargement compris), PSA, « Wochenplan bestätigen », « Kann nicht », cloche (ouvrir un message, il reste lu), tous sans réseau ; coupures de 8 s (message arrivé 0,26 s après le retour) et de 5 minutes ; pas de message en double ; Vorschuss, Gespräch, Sonstiger Antrag et Panne sans réseau, arrivés au serveur ; mode sombre sur les huit écrans.
+
+**Pas encore essayé** : vitesse en 4G et processeur lent, Präsenz, Abrechnungen (aucune dans le banc), un groupe sans réseau à l'écran.

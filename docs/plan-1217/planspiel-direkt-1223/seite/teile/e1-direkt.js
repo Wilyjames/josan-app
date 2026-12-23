@@ -75,7 +75,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   /* ---------- Ist gerade frei? '' = ja · 'hand' = gleich wieder · 'probe' = erst, wenn du es sagst ---------- */
   ['pointerdown', 'pointermove', 'wheel', 'keydown', 'input', 'touchmove', 'scroll'].forEach(n => ICH.addEventListener(n, e => { if (n !== 'pointermove' || e.buttons) tasten = performance.now(); }, { capture: true, passive: true }));
   const probe = () => S.modus === 2 || AN.zahl() + AN.geldZahl() > 0 || S.live || S.tour || S.bezug || S.auto || (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) || Object.values(S.ein || {}).some(e => Object.keys(e).length) || (typeof EINST !== 'undefined' && EINST.P && (Object.keys(EINST.P.w).length || Object.keys(EINST.P.ausf).length || EINST.P.fest.length));
-  function frei() { if (probe()) return 'probe'; const a = document.activeElement; return $('fenster').open || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
+  function frei() { if (!BALD && probe()) return 'probe'; /* beim Öffnen (BALD) läuft keine Probe: Der zweite Teil der Lesung darf in jedem Reiter kommen */ const a = document.activeElement; return $('fenster').open || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
   /* ---------- Wird nachgerechnet (zwei Wellen): Die alte Zahl bleibt stehen, und an ihrer Stelle steht, dass sie noch kommt ---------- */
   const HAUSWORT = { zwilling: ['Motoren', 'Antworten und Entscheidungen', 'Regler'], sakra: ['Einsätze der Sakra'], unterkunft: ['Einsätze der Sakra'], finanzen: ['Kosten'], statistiker: ['Kosten'] };
   function nachHier() {
@@ -94,12 +94,13 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   const NEUMAX = 99;   // eine große Zahl sagt niemandem etwas: Dann steht dort „Neues ansehen“
   const zbandAlt = zband; zband = function () {
     const b = $('zband'); if (!b) return; if (S.live && S.live.aus) { b._h = ''; return zbandAlt(); }   // die Probe „Verbindung trennen“ behält ihr eigenes Band
-    const l = K.lage(M), F = fehlt(), n = F.length, nr = K.nach(M.ng).length, da = NEUES && probe(), w = WAS && !WAS.gesehen && WAS.l.length;
+    const l = K.lage(M), F = fehlt(), n = F.length, nr = K.nach(M.ng).length, da = NEUES && !BALD && probe(), w = WAS && !WAS.gesehen && WAS.l.length;
     /* EINE Zeile, oben im Kopf: „Live · Stand 09:25“. „Live“ steht nur in „Jetzt“ und nur, solange die App verbunden ist ; in den anderen Ansichten steht ihr Name. */
     const an = !ANSICHTW(), gut = l.k === 'direkt', um = K.stand(M.gelesen).replace(/(\d\d:\d\d):\d\d$/, '$1').replace(/\.\d{4}, /, '., ');   /* ohne Sekunden ; an einem anderen Tag mit Tag und Monat */
     const h = zeile({ k: gut ? 'best' : 'aus' }, gut ? 'Live' : l.n, (l.k === 'aus' ? 'Letzter Stand ' : 'Stand ') + um, gut ? 'Live' : l.k === 'aus' ? 'Getrennt' : l.n, l.s + ' Uhr. ' + l.x, an ? 'dstand' : 'zstand')
       + (!an && !gut ? `<button class="dng" data-do="dstand" title="${l.n}. ${l.x}" aria-label="${l.n}">${ico('warn')}<span>${l.n}</span></button>` : '')
-      + (n ? `<button class="dng" data-do="dstand" title="${wird() ? 'Der Rest wird gerade gelesen.' : F.map(q => q.was).join(', ') + ': nicht gelesen'}">${ico('warn')}<span>${wird() ? 'Der Rest wird gelesen' : n === 1 ? F[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</span></button>` : '')
+      + (n && wird() ? '<button class="dnb" data-do="dstand" title="Der Rest wird gerade gelesen." aria-label="Der Rest wird gerade gelesen"><i></i><span>Der Rest wird gelesen</span></button>' /* unterwegs ist keine Störung: kein Warndreieck */
+      : n ? `<button class="dng" data-do="dstand" title="${F.map(q => q.was).join(', ') + ': nicht gelesen'}">${ico('warn')}<span>${n === 1 ? F[0].was + ': nicht gelesen' : n + ' Teile nicht gelesen'}</span></button>` : '')
       + (nr ? `<button class="dnb" data-do="dstand" title="Eine Änderung ist angekommen. Ein Teil der Zahlen wird gerade nachgerechnet."><i></i><span>wird nachgerechnet</span></button>` : '')
       + (FEHL ? `<span class="dng" title="Stand ${K.stand(FEHL)} konnte nicht gezeigt werden">${ico('warn')}<span>Stand ${K.stand(FEHL)} konnte nicht gezeigt werden</span></span>` : '')
       + (da ? `<span class="dda">${ico('bell')}<b>Neue Daten sind da</b><button class="zbk" data-do="dneu">Jetzt zeigen</button></span>` : w ? `<button class="dwas" data-do="dwas">${ico('bell')}<span>${w <= NEUMAX ? zahl(w, 'Änderung', 'Änderungen') : 'Neues'} ansehen</span></button>` : '');
