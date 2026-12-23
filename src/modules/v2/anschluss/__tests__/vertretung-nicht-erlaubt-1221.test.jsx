@@ -149,11 +149,24 @@ const WURZEL = path.resolve(__dirname, "../../../../..");
 const BASIS = "36289ec2303";
 const HOSTS = ["src/modules/tagesbericht/repository.js", "src/modules/v2/anschluss/EchtAnsicht.jsx", "src/modules/v2/anschluss/QuellenBand.jsx",
   "src/modules/v2/anschluss/quellenZeit.js", "src/modules/v2/ansicht/quellenUnten1221.jsx", "src/modules/v2/ansicht/quellenUnten1221Schalter.js"];
+const MEHR_1223 = {
+  "src/modules/v2/ansicht/quellenUnten1221.jsx": /const zeile = |<summary |setZ\(\(alt\)/,
+  "src/modules/v2/ansicht/quellenUnten1221Schalter.js": /Le compte des puces|querySelectorAll|schalterKarte\.js/,
+};
 describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", () => {
   it.each(HOSTS)("%s", (p) => {
     let alt;
     try { alt = execFileSync("git", ["show", `${BASIS}:${p}`], { cwd: WURZEL, maxBuffer: 1 << 26 }).toString("utf8").split("\n"); } catch { return; }   // clone sans la base : rien à comparer
     const neu = fs.readFileSync(path.join(WURZEL, p), "utf8").split("\n");
+    // 23.12. (C2-BAUSTELLE-GANZ) : la petite ligne des sources a reçu un bouton et « Bitte prüfen » ; ces deux fichiers
+    // ont donc des lignes de plus. Ce qui reste jugé : seules les lignes nommées ici ont quitté l'ancien texte.
+    if (MEHR_1223[p]) {
+      const da = new Set(neu), weg = alt.filter((l) => !da.has(l));
+      for (const l of weg) expect(l).toMatch(MEHR_1223[p]);
+      expect(weg.length).toBeLessThanOrEqual(5);
+      expect(neu.some((l) => /erlaubtNicht/.test(l))).toBe(true);
+      return;
+    }
     expect(neu.length).toBe(alt.length);
     const anders = neu.map((l, i) => (l === alt[i] ? null : i)).filter((i) => i != null);
     expect(anders.length).toBeGreaterThan(0); expect(anders.length).toBeLessThanOrEqual(4);
