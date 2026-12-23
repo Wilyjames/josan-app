@@ -242,6 +242,7 @@
      cachaient le plan. Le bandeau se pose au-dessus de la barre et ne montre d'avance que ce qui alerte ; le reste sous « Einzelheiten ». */
   html[data-tel-premium] .pwb.pwb {
     bottom: calc(var(--t3-fuss) + var(--tp-s2) + env(safe-area-inset-bottom, 0rem));
+    z-index: 45; /* au-dessus de la barre (40) et du J (41), SOUS les fenêtres (50) : il cachait « Abbrechen » de la Sollbesetzung */
     padding: var(--tp-s3);
     gap: var(--tp-s2);
   }
