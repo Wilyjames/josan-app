@@ -29,8 +29,8 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ]),
   "src/legacy/App.jsx": Object.freeze([
     // C2-EINSTELLEN W8 (standardwerte:rechnen_1223, AUS : aucun champ *Standard, budgetStandard rend 0) : un prix, un minimum ou un budget absent prend le Standardwert, marqué.
-    ["<td className=\"r mono\">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:\"–\")}</td>", "<td className=\"r mono\">{a.mindest??\"–\"}</td>"],
-    ["<td className=\"r mono\">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:\"–\"}</td>", "<td className=\"r mono\">{a.preis?euro(a.preis):\"–\"}</td>"],
+    ["{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:\"–\")}</td>", "{a.mindest??\"–\"}</td>"],
+    ["{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:\"–\"}</td>", "{a.preis?euro(a.preis):\"–\"}</td>"],
     ["  const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;", "  const budget=+sd.fuelBudget||0;"],
     ["l={budget?`Budget ${euro(budget)}${budgetStd?\" (Standardwert)\":\"\"}`:\"Budget (Parameter)\"}", "l={budget?`Budget ${euro(budget)}`:\"Budget (Parameter)\"}"],
     ["t+=`\\n${tt(\"Budget\")}${budgetStd?` (${tt(\"Standardwert\")})`:\"\"} ${euro(budget)}:", "t+=`\\n${tt(\"Budget\")} ${euro(budget)}:"],

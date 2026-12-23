@@ -57,6 +57,6 @@ describe("was die Seite sagt", () => {
     const f = { stufen: () => [], luecken: () => [], vollstaendigkeit: () => ({}), urteil: () => ({ urteil: "unbekannt" }), zeitraum: "Jahr 2026" };
     expect(ergebnisseAuszug({ zeilen: [{ baustelle: "Süd", kosten: 5, lohnkostenFehlen: true, arbeitVerborgen: true }] }, [], f)[0].nichtEinzeln).toBe(true);
     const { ergebnisObjekt } = await import("../../planspiel1215/lesen/innen/modell1222/domaenen/finanzen.js"), k = { q: {}, bau: () => null, geste: () => null };
-    const g = (mehr) => JSON.stringify(ergebnisObjekt(k, { baustelle: "Süd", urteil: "unbekannt", kostenFehlen: true, zeitraum: "Jahr 2026", ...mehr }, { alle: true })); expect(g({ nichtEinzeln: true })).toContain(NICHT_EINZELN); expect(g({ nichtEinzeln: true })).not.toContain("Noch nicht alle Kosten erfasst, das Ergebnis kann noch schlechter werden"); expect(g({})).toContain("Kosten unvollständig");
+    const g = (mehr) => JSON.stringify(ergebnisObjekt(k, { baustelle: "Süd", urteil: "unbekannt", kostenFehlen: true, zeitraum: "Jahr 2026", ...mehr }, { alle: true })); expect(g({ nichtEinzeln: true })).toContain(NICHT_EINZELN); expect(g({ nichtEinzeln: true })).not.toContain("Noch nicht alle Kosten erfasst, das Ergebnis kann noch schlechter werden"); expect(g({})).toContain("Noch nicht alle Kosten erfasst");
   });
 });
