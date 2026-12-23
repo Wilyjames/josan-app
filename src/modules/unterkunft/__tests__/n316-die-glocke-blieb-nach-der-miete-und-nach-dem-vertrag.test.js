@@ -254,7 +254,7 @@ describe("n°316 · ÉCRAN — l'émetteur appelle enfin sa sortie", () => {
     // n°318 : la liste des dépendances a grandi (`zuordnungen`, `tag` — le soll
     // de capacité les lit). Ce qui compte pour CE banc n'a pas changé : les
     // trois sources du n°316 y sont, et `geladen` ferme la marche.
-    expect(ECRAN).toMatch(/\}, \[faelligkeiten, vertragsAlarm, unterkuenfte,[^\]]*(?:geladen, automatik|automatik, geladen)\]\);/);   // 23.12 (C4-ABNAHME-3) : et `automatik` après elle — réglages pas lus, rien n'est balayé
+    expect(ECRAN).toMatch(/\}, \[faelligkeiten, vertragsAlarm, unterkuenfte,[^\]]*automatik, geladen\]\);/);   // 23.12 (C4-ABNAHME-3) : et `automatik` après elle — réglages pas lus, rien n'est balayé
   });
 
   it("⑧ les DEUX familles sont balayées, chacune avec sa marque et ses types", () => {
