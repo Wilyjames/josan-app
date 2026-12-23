@@ -89,6 +89,7 @@ function zielSchritte() { const z = ZIEL(); return !z || !z.gelesen ? null : zie
 function simSzene() {
   const lw = (l, m = 8) => { const g = new Set(); return l.filter(q => ort(q[0]) !== ort(q[1]) && !g.has(q[0] + q[1]) && g.add(q[0] + q[1])).slice(0, m).map(wegVon); };
   if (S.sim === 0) { const o = opts()[S.opt] || opts()[0]; if (!o) return { o: oid(F().ort), c: C.lila, w: [], k: '0', b: {} }; return { o: F().f.b >= 0 ? 'bs.' + F().f.b : oid(F().ort), c: C.lila, w: lw(wegeO(F().f, o).map(q => [q[0], q[1], q[2], 'lila', 'v'])), k: F().s[F().j].k.replace('!', '?'), b: {} }; }
+  if (S.sim === 6) { const z = WW.szene(); return { o: z.o, c: C.lila, w: lw(z.bs.map(b => ['bs.' + b, 'zw', 'lupe', z.rot.has(b) ? 'rot' : 'lila', 'v'])), k: '3?', b: {}, um: 1 }; }
   if (S.sim === 1) { const q = zielSchritte(), b = q && q.z.ziele.find(y => y.id === q.z.zid); return { o: b && b.b >= 0 ? 'bs.' + b.b : 'bs', c: C.lila, w: q ? lw(wahlWege(q.n), 12) : [], k: '3?', b: {}, um: 1 }; }
   if (S.sim === 2) { const w = R.woche(), g = w && w.gelesen ? w.bau.filter(q => q.off > 0 && q.b >= 0) : []; return { o: 'zw.tuerme', c: C.lila, w: lw(g.map(q => ['bs.' + q.b, 'zw', 'lupe', 'lila', 'v'])), k: '3?', b: w && w.gelesen ? Object.fromEntries(w.bed.filter(q => q.d === 'rot' || q.d === 'achtung').map(q => [q.key, q.d === 'rot' ? 'x' : 'w'])) : {}, alleB: 1 }; }
   if (S.sim === 3) { const k = KOMB()[S.wert] || KOMB()[0]; return { o: 'org.vorschlag', c: C.lila, w: k ? lw(wahlWege(k.x.wahl), 12) : [], k: '3?', b: {} }; }
