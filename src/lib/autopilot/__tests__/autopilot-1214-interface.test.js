@@ -61,7 +61,7 @@ describe("④ l'appel central des niveaux, à l'arrivée de la carte des clés (
     expect(rufe.length).toBe(2);
     autopilotKarteGekommen(null, laden);
   });
-  it("branché dans backendFlag.konfigSetzen (aucune ligne ajoutée, rien dans App.jsx)", () => {
+  it("branché dans backendFlag.konfigSetzen (sur sa ligne, où qu'elle soit ; rien dans App.jsx)", () => {
     const z = fs.readFileSync("src/data/backendFlag.js", "utf8").split("\n");
     expect(z.find((l) => l.startsWith("function konfigSetzen("))).toMatch(/^function konfigSetzen\(neu\) \{.* autopilotKarteGekommen\(neu\); \}/);
     expect(z[17].split("//")[0]).toContain('import { autopilotKarteGekommen } from "../lib/autopilot/autopilot.js";');
