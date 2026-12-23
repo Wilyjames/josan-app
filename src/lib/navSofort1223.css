@@ -6,5 +6,6 @@ html[data-nav-laeuft] body::after {
   transform: translateX(-100%); animation: nav-laeuft 1.1s linear .12s infinite;
 }
 @keyframes nav-laeuft { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { html[data-nav-laeuft] body::after { animation: nav-laeuft-still 0s linear .12s forwards; } @keyframes nav-laeuft-still { to { transform: none; } } }
+/* animations réduites : la ligne est là tout de suite, immobile (un départ différé ne s'affiche pas tant que le calcul occupe la page) */
+@media (prefers-reduced-motion: reduce) { html[data-nav-laeuft] body::after { animation: none; transform: none; } }
 @media print { html[data-nav-laeuft] body::after { display: none; } }
