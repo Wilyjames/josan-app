@@ -1,31 +1,36 @@
 # Z3-ENTSCHEIDUNG · Entscheidungen
 
-**EN COURS · lot 3, l'écran marche dans l'app montée** · `c4/zwilling-neu-entscheidung-1223` @ 26d8332e3b8, base c8df5beecde, socle Z0 4c7e87b72e8 dedans. **Pas à poser : trop lent (voir Mesuré).** Clé : `zwilling:nach_planspiel_1223`, éteinte.
+**EN COURS · lot 6** · `c4/zwilling-neu-entscheidung-1223` @ 24bd1eb863a, base 3ad4ba9ac80, socle 7b de Z0 dedans. Clé `zwilling:nach_planspiel_1223`, éteinte. **Pas à poser** : il manque la migration de Z5 et la cible de vitesse n'est pas tenue à froid.
 
-**Ce qui marche** (app montée, monde inventé, Geschäftsführung, 360 × 780)
-- « Mein digitaler Zwilling » montre les mêmes décisions que le Planspiel : mêmes Teile (`FAELLE`, `ENTSCHIEDEN`), pas de deuxième calcul.
-- « Diesen Weg nehmen » ouvre la feuille « In der App übernehmen » avec le bon Weg. Elle relit tout et demande le Ja.
-- Un Ja joué sans « Plan senden » ni « Aufgabe zuweisen » : 2 remplacements écrits, la feuille dit « Nur teilweise übernommen: 2 von 4 erledigt », la décision revient ici sous « Entschieden ».
-- Un Weg impossible n'est pas offert ; sa raison est dite plus bas.
-- L'écran d'hier reste au deuxième niveau.
+**Ce qui marche** (app montée, monde inventé, clés de production)
+- `/entscheidungen` (Administrator, Geschäftsführung, Qualitätsmanagement) montre les décisions du Planspiel : mêmes données, délai le plus proche d'abord. La page d'hier est sous « Bisherige Ansicht ».
+- Chaque Weg dit personnes, heures, véhicule, trajet, lit, Mehrkosten. Sans Weg : pourquoi, le geste qui reste, avec qui le régler.
+- Mehrkosten : la règle de la page du Planspiel (`seite/kosten.js`), pour qui voit déjà les montants. Ce qui manque est nommé, jamais 0 €.
+- Dossier seul pour « Mein digitaler Zwilling » : `EntscheidungDossier`, voir l'inventaire. Essayé dans un banc, pas chez Z1.
 
-**Mesuré**, processeur ×4 : cadre 2,8 s, première décision 3,8 s, 34 appels, deux blocages de 294 et 336 ms. **La cible (2 s, une lecture, 200 ms) n'est pas tenue.**
+**Le bouton « Diesen Weg nehmen »** demande `planspiel:fassung_geste_1223`, **éteinte en production**. Éteinte : aucun bouton qui écrit, « Diesen Weg trägst du selbst ein ». Allumée dans le banc seulement : le choix passe dans « Mein digitaler Zwilling », la feuille s'y ouvre, un Ja sans « Plan senden » ni « Aufgabe zuweisen » écrit 2 remplacements, la décision revient sous « Entschieden ».
 
-**Contrôles** : 36 fichiers de tests touchés, 461/461 en UTC et à Berlin. ESLint : 4 points dans `EntscheidungAnlegen.jsx`, les mêmes que la base. Suite du dépôt : pas jouée.
+**Mesuré** (direction, 360, processeur ×4)
 
-**Fichiers qui ne sont pas à moi**
-- `tagesbericht/components/MeinZwillingFokus.jsx` (Z1) : un import et une ligne sous la clé.
-- `v2/ansicht/entscheidung/EntscheidungAnlegen.jsx` : le nouvel écran sous la clé, l'ancien chemin inchangé.
-- `direkt/teile/faelle_werkzeug.js` : champs ajoutés aux étapes, rien d'enlevé.
+| | Première décision | Demandes jusque-là |
+|---|---|---|
+| À froid | 8,5 s (12,9 s avant le calcul partagé) | 93 |
+| Résultat gardé, serveur simulé par le banc | 1,0 et 1,4 s | 3 et 5 |
 
-**Trouvé en route**
-- Défaut ancien : `hatRecht(name)` sans profil répond toujours non, car `setRechteProfil` n'est appelé nulle part. L'écran d'hier « Entscheidung anlegen » reste donc caché à tous, même clés allumées. Corrigé seulement sous la nouvelle clé, pour les profils de la session.
-- Au premier toucher de l'écran, l'app envoie ses rappels d'Aufgaben. Vu aussi clé éteinte, avec un clic sur le titre : cela ne vient pas de Z3.
+Blocages : jusqu'à 595 ms, la cible de 200 ms n'est pas tenue. **Les 3,8 s annoncées au lot 3 étaient une réouverture, pas une première ouverture.**
 
-**À trancher :** le droit `ansicht.entscheidungen` n'est donné qu'à Administrator, Geschäftsführung et QM. L'Einsatzleitung ne voit donc pas cet écran (essayé). Rien n'a été élargi.
+**Deux erreurs à moi, corrigées au lot 6**
+- Le bouton s'ouvrait aussi par `planspiel:ville_fristen_1222`, allumée en production. Il aurait contourné la clé du geste.
+- Sur `/entscheidungen`, la feuille disait que le plan n'était pas chargé.
 
-**Pas essayé :** l'autre sens dans la page du Planspiel, l'Administrator, QM et les autres profils, 768 et 1440 dans l'app montée, le vrai délai de retour après le Ja.
+**Tests** : 89 fichiers touchés, 1 022/1 022 en UTC et à Berlin. Une série plus large (environ 1 000 fichiers), au lot 5, en UTC seulement : 2 rouges `p057-lohn-kommunikation`, les mêmes sur la base seule, et 2 à moi, corrigés depuis. Suite complète du dépôt : pas jouée.
 
-**Reste :** vitesse, coût d'un Weg (toujours « nicht gelesen »), véhicule et trajet souvent « nicht gelesen », décisions du dossier V2 dans le même objet, inventaire, suite du dépôt.
+**Fichiers touchés hors de mon dossier** : `koordination/components/GfCockpit.jsx` (2 lignes complétées) et le texte attendu de `gf38-l6-menu.test.js` ; `direkt/teile/faelle_werkzeug.js` (champs ajoutés). `MeinZwillingFokus.jsx` et `EntscheidungAnlegen.jsx` sont rendus tels quels.
 
-Images : `compte4/captures/zwilling-1223/z3-*.png`, noms inventés.
+**Défaut ancien, pas corrigé** : `hatRecht(name)` sans profil répond toujours non (`setRechteProfil` n'est appelé nulle part) ; « Entscheidung anlegen » reste caché à tous.
+
+**À trancher par le Chef** : ouvrir ou non la page à l'Einsatzleitung (droit `ansicht.entscheidungen`). Rien n'a été élargi.
+
+**Pas essayé** : le sens inverse dans la page du Planspiel, le vrai SQL de Z5, l'écran avec la page de Z1, le sombre dans l'app montée, les liens vers les écrans un par un.
+
+**Reste** : blocages, dossiers V2 par `schirmLesen('entscheidungen')`, Fahrt souvent « nicht gelesen », boutons secondaires trop larges à 1440, suite complète.
