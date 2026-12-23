@@ -31,7 +31,7 @@ const ohnePlan = (montag, text) => ({ kw: kwText(montag), montag: de(montag), so
 
 export const teil = {
   name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES', 'PROFIL15', 'MOTTEIL2'], liefert: ['STUNDEOUT'],
-  tabellen: [],   // aucune à lui : plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
+  tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
   async rechne(K) {
     const [B, EF, D] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js')])
     const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), f = K.FILES[K.profil] || K.FILES.chefin || {}
@@ -54,7 +54,7 @@ export const teil = {
       if (i === 0 && S.fenster.montag === m) { wochen.push(wocheZeile(m, S)); continue }
       if (gefallen.has(m)) { wochen.push(ohnePlan(m, 'Wochenplan nicht gelesen.')); continue }
       if (!da.has(m)) { wochen.push(ohnePlan(m, i > 0 ? 'Noch kein Wochenplan in der App.' : 'Kein Wochenplan in der App.')); continue }
-      const s = stand(m, i)
+      await new Promise((ok) => setTimeout(ok, 0)); const s = stand(m, i)   // l'écran respire entre deux semaines
       wochen.push(!s ? ohnePlan(m, i > 0 ? 'Plan da, Stunden noch nicht gerechnet.' : 'Stunden nicht gelesen.') : s.schichten.length ? wocheZeile(m, s) : ohnePlan(m, i > 0 ? 'Noch kein Wochenplan in der App.' : 'Kein Wochenplan in der App.'))
     }
 

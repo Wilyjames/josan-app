@@ -3,7 +3,7 @@
 const pause = () => new Promise((ok) => setTimeout(ok, 0))   // l'écran respire entre deux calculs
 export const teil = {
   name: 'eingang', braucht: ['AS'], liefert: ['EIN', 'SK', 'OZ', 'KATALOG', 'VORSCHLAG', 'HEUTEROT', 'ZIELE'],
-  tabellen: [],   // aucune à lui : un changement du plan passe par AS
+  tabellen: ['uhr'],   // l'heure (ce qui est encore à venir) ; un changement du plan passe par AS
   async rechne(K) {
     const [EI, SK, OZ, KG] = await Promise.all([import('../../../planspiel1215/host/plan1222/simkern/eingang.js'), import('../../../planspiel1215/host/plan1222/simkern/index.js'),
       import('../../../planspiel1215/host/plan1222/optimum/zwillingModell.js'), import('../../../planspiel1215/lesen/ablaeufeKatalog1217.gen.json')])
