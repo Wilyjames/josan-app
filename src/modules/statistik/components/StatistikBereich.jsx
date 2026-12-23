@@ -418,8 +418,8 @@ export function ZuordnungTab({ st, data, toast, drole, schreibRechte = null }) {
     kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, allEinsaetze(data)), decisions: st.zuordnungen,   // R34 S3 : la même position que la Rentabilität
     einstellungen: st.einstellungen, baustellen,
   }), [st.alleKosten, st.zuordnungen, st.einstellungen, baustellen, data]);
-  const offen = liste.filter((x) => x.status === "vorschlag");
-  const erledigt = liste.filter((x) => x.status !== "vorschlag"); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
+  const offen = liste.filter((x) => x.status === "vorschlag" && !x.nichtUmlegen);   // A6 (23.12.) : Gemeinkosten legt das Kostenmodell nie um ; dieselbe Zahl wie der Zwilling daneben
+  const erledigt = liste.filter((x) => x.status !== "vorschlag" || x.nichtUmlegen); const rueckbar = zuruecksetzbar(erledigt);   // mod-statistik 20
 
   const [busy, setBusy] = useState(false);
   /* 04.09.2026, ronde ABC — LA SÉLECTION PARTIELLE (liste B, bloc « Argent »).
@@ -669,7 +669,7 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
   // son motif. Meme famille que la Materialausgabe du lot 523.
   const [bs, setBs] = useState(kp.zielBaustelle || "");
   const bsGueltig = !!bs && namen.includes(bs);
-  const chip = zuordnungStatusInfo(kp.status);
+  const gemein = kp.status === "vorschlag" && !!kp.nichtUmlegen; const chip = zuordnungStatusInfo(gemein ? "gemeinkosten" : kp.status);
   // n°414 : la source se lit sur le coût (Fuhrpark, Kraftstoff, Material…),
   // jamais un booléen qui ne connaît que deux Abteilungen.
   const quelleLabel = tt(kostenQuelleLabel(kp));
@@ -706,12 +706,12 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       )}
       {!manuell && darf && (
         <div className="st-actions">
-          {kp.status !== "bestaetigt" &&
+          {kp.status !== "bestaetigt" && !gemein &&
             <button data-anker="statistiker-vorschlag-entscheiden" className="btn ok" onClick={() => onEntscheide(kp, "bestaetigt")}>{tt("Vorschlag annehmen")}</button>}
           <button className="btn" onClick={() => setManuell(true)}>{tt("Manuell zuordnen")}</button>
-          {kp.status !== "abgelehnt" &&
+          {kp.status !== "abgelehnt" && !gemein &&
             <button className="btn warn" onClick={() => onEntscheide(kp, "abgelehnt")}>{tt("Ablehnen → pauschal")}</button>}
-          {erledigt &&
+          {erledigt && !gemein &&
             <button className="btn ghost" onClick={() => onEntscheide(kp, "vorschlag")}>{tt("Zurücksetzen")}</button>}
         </div>
       )}

@@ -188,6 +188,7 @@ export function zuordnungStatusInfo(status) {
     case "bestaetigt": return { farbe: "gruen",  label: "bestätigt" };
     case "manuell":    return { farbe: "blau",   label: "manuell zugeordnet" };
     case "abgelehnt":  return { farbe: "orange", label: "abgelehnt (pauschal)" };
+    case "gemeinkosten": return { farbe: "grau", label: "Gemeinkosten, keine Entscheidung nötig" };   // A6 (23.12.)
     case "automatisch": return { farbe: "gruen", label: "automatisch zugeordnet" };   // R3.4 S3
     case "vorschlag":
     default:           return { farbe: "grau",   label: "Vorschlag offen" };
@@ -1253,11 +1254,15 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     pauschalItems, nichtUmgelegtCt, offenCt, satzJe };
 }
 
+/** A6 (23.12.2026) : die Quelle in Worten, nie der Schlüssel aus dem Code (« [material_ausgabe] »). */
+export const KOSTEN_QUELLE_WORT = { material_ausgabe: "Material-Ausgabe", material_defekt: "Material-Defekt", material_miete: "Mietmaterial", material_verlust: "Material-Verlust",
+  kraftstoff_anfrage: "Kraftstoff-Anfrage", kraftstoff_belegdifferenz: "Belegdifferenz Kraftstoff", kraftstoff_postfach: "Kraftstoff-Postfach", kraftstoff_rueckzahlung: "Kraftstoff-Rückzahlung",
+  fuhrpark_ereignis: "Fuhrpark-Ereignis", fuhrpark_kosten: "Fuhrpark-Kosten", fuhrpark_versicherung: "Kfz-Versicherung", unterkunft: "Unterkunft", schulung: "Schulung" };
 export function kostenPositionLabel(kp) {
   if (!kp) return "—";
   // Regel 4 : une position DÉRIVÉE dit d'où elle vient — sa source fait
   // partie de son nom dans la file de validation.
-  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${clean(kp.quelle)}]` : "";
+  const quelle = kp.abgeleitet && clean(kp.quelle) ? ` [${KOSTEN_QUELLE_WORT[clean(kp.quelle)] || clean(kp.quelle)}]` : "";
   if (kp.bezeichnung) return clean(kp.bezeichnung) + quelle;
   if (kp.kategorie === "frei") return (clean(kp.kategorieFrei) || "Freie Kategorie") + quelle;
   return (kp.kategorie || "Kosten") + quelle;

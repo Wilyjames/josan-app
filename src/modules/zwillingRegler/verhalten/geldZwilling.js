@@ -13,7 +13,7 @@
 //  AUCUN montant de paie : la colonne Lohn n'est jamais lue seule ni montrée ; une position de catégorie Lohn est
 //  écartée des listes de coûts.
 // ============================================================
-import { kostenPositionLabel } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
+import { kostenPositionLabel, KOSTEN_QUELLE_WORT } from "../../statistik/logic.js"; import { wirtschaftBefund1215, defizitBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js";
 
 export const PROGNOSE_TAGE = 56;
 const LOHN = /lohn|gehalt|paie/i;
@@ -66,8 +66,8 @@ export function zuordnungBefund({ liste = [], heute = "" } = {}) {
       grund: v.offen ? (v.label || "Direkt gewünscht — Baustelle fehlt") : ziel,
       warum: [
         v.offen ? "Das Kostenmodell will diese Kategorie direkt auf eine Baustelle buchen, aber keine Baustelle passt." : kp.zielBaustelle ? "Das Kostenmodell bucht diese Kategorie direkt auf die genannte Baustelle." : "Das Kostenmodell legt diese Kategorie auf alle Baustellen um.",
-        ...(kp.quelle ? [`Quelle: ${kp.quelle}`] : []),
-        "Bestätigen, ändern oder ablehnen in der Liste unten.",
+        ...(kp.quelle ? [`Quelle: ${KOSTEN_QUELLE_WORT[kp.quelle] || kp.quelle}`] : []),
+        "Bestätigen, ändern oder ablehnen in der Liste „Vorschläge“ auf dieser Seite.",
       ],
       ton,
     };
@@ -77,7 +77,7 @@ export function zuordnungBefund({ liste = [], heute = "" } = {}) {
     ruhig: !offen.length,
     ruhigText: "Alle Kostenpositionen sind zugeordnet",
     ruhigSub: "Kein Vorschlag wartet auf eine Entscheidung.",
-    sub: "Der Vorschlag folgt dem eingestellten Kostenmodell: direkt auf die genannte Baustelle, sonst in die Umlage. Entschieden wird in der Liste unten.",
+    sub: "Der Vorschlag folgt dem eingestellten Kostenmodell: direkt auf die genannte Baustelle, sonst in die Umlage. Entschieden wird in der Liste „Vorschläge“ auf dieser Seite.",
     zahlen: [
       { n: offen.length, text: "Vorschläge offen", ton: offen.length ? "orange" : "ok" },
       { n: ohneZiel.length, text: "ohne Baustelle", ton: ohneZiel.length ? "rot" : "ok" },
@@ -136,7 +136,7 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.letzte > 0 && x.pt === 0) { ton = "orange"; grund = `Kosten laufen weiter (${eur0(x.letzte)} in 14 Tagen), aber kein Einsatztag geplant`; }
     else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.gem > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch nicht gemessen — keine Prognose"; }
-    else if (x.satz != null) grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} geplante Tage`;
+    else if (x.satz != null) grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} ${x.pt === 1 ? "geplanter Tag" : "geplante Tage"}`;
     else grund = "Kein Einsatztag geplant — keine Prognose";
     if (ton === "rot" || ton === "orange") auffaellig += 1;
     return {
@@ -184,7 +184,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     if (!z.lohnkostenFehlen && erloes > 0) gemGewinn += erloes - kosten;
     if (prog != null && !z.lohnkostenFehlen) progGewinn += prog;
     let ton = "ok", grund;
-    if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} geplante Tage)`; }
+    if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} ${pt === 1 ? "geplanter Tag" : "geplante Tage"})`; }
     else if (pt > 0 && erloes <= 0 && kosten > 0) { ton = "orange"; grund = "Kosten laufen, kein Erlös zugeordnet — keine Prognose"; }
     else if (pt > 0 && z.lohnkostenFehlen) { ton = "info"; grund = "Lohn nicht hinterlegt — Prognose wäre zu hoch"; }
     else if (pt > 0 && !mt) { ton = "info"; grund = "Noch nicht gemessen — keine Prognose"; }
