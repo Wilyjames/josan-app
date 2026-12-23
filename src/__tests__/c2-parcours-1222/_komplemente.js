@@ -67,7 +67,7 @@ export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).r
 
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
-const A1_APP = Object.freeze([
+export const A1_APP = Object.freeze([
   Object.freeze(["filter(m=>m&&(+(m.tag??0))===d).map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();   // A1 23.12 : le matériel du JOUR, comme la carte le montre", "map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();"]),
   Object.freeze([" role=\"status\">{nurLuecken&&!hasFilter?tt(\"Keine unvollständige Schicht in dieser Woche.\"):tt(\"Keine Schicht dieser Woche passt zu Suche und Filter.\")}", ">—"]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete z", "tp:\"\",ap:\"\"});delete z"]),
@@ -81,7 +81,7 @@ const A1_APP = Object.freeze([
 // A1 ENDE
 // MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
 // et abwesenheit/__tests__/ma-telefon-antraege-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
-const MA_APP = Object.freeze([
+export const MA_APP = Object.freeze([
   Object.freeze(["import WartetAufNetz from \"../components/WartetAufNetz.jsx\"; import { zeitraumZusatz } from \"../modules/abwesenheit/zeitraumZusatz.js\"; ", ""]),
   Object.freeze(["{zeitraumZusatz(a)}{a.fileId?tt(\" · 📎 AU\"):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
   Object.freeze(["<WartetAufNetz schluessel=\"state:antraege\" id={a.id}><span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span></WartetAufNetz>", "<span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span>"]),
