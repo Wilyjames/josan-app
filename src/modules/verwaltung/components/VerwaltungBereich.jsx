@@ -302,7 +302,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
                 PERDUE. Le mot ne change pas (meme clef tt) : il prend le cadre
                 pointille de la maison et son icone, pour qu on VOIE au premier
                 regard qu il n y a rien a lire ici. */}
-            {!gesperrt.length && <div className="empty vw-leer"><span className="empty-ic">✅</span>{tt("Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.")}</div>}
+            {!gesperrt.length && <VwLeer ic="✅" text="Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen." />}
             <div className="kf-liste">
               {/* 04.09.2026, ronde des audits · C-13 — LE GESTE EXISTAIT DÉJÀ
                   100 LIGNES PLUS BAS, DANS LE MÊME ÉCRAN. La table ÜBERSICHT
@@ -364,7 +364,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
           <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
             <span className="sec-t">{tt(baldAb.some((d) => d.status === "abgelaufen") ? "ABGELAUFEN ODER BALD ABLAUFEND" : "LÄUFT DEMNÄCHST AB")} ({baldAb.length})</span></div>
           <div className="sec-b">
-            {!baldAb.length && <div className="empty vw-leer"><span className="empty-ic">⏳</span>{tt("Kein Dokument in der Warnfenster-Zone (J-30/J-7).")}</div>}
+            {!baldAb.length && <VwLeer ic="⏳" text="Kein Dokument in der Warnfenster-Zone (J-30/J-7)." />}
             <div className="kf-liste">
               {/* C-13, deuxième radar : le document qui expire mène au dossier
                   de SA personne. `maFehlt` = le Mitarbeiter n'existe plus —
@@ -2662,7 +2662,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
           <span className="sec-t">{tt("ZUGRIFFSPROTOKOLL")} ({vw.medizinischZugriffe.length})</span></div>
         <div className="sec-b">
-          {!vw.medizinischZugriffe.length && <div className="empty vw-leer"><span className="empty-ic">📋</span>{tt("Noch kein protokollierter Zugriff.")}</div>}
+          {!vw.medizinischZugriffe.length && <VwLeer ic="📋" text="Noch kein protokollierter Zugriff." />}
           <div className="table-scroll ts-karten">
             {/* ronde RESPONSIVE : le protocole DSGVO est une liste de lecture
                 pure — en cartes sous 620 px, un acces = une carte datee. */}
@@ -2771,7 +2771,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
         <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
           <span className="sec-t">{tt("PSA UNTER MINDESTBESTAND")} ({unterMindest.length})</span></div>
         <div className="sec-b">
-          {!unterMindest.length && <div className="okrow">✓ <span>{tt("Alle PSA-Artikel über dem Mindestbestand.")}</span></div>}
+          {!unterMindest.length && <VwLeer ic="✓" text={artikel.length ? "Alle PSA-Artikel über dem Mindestbestand." : "Noch kein PSA-Artikel erfasst — kein Bestand zu prüfen."} />}
           <div className="kf-liste">
             {unterMindest.map((a) => (
               <div key={a.id} className="kf-item orange">
@@ -2813,7 +2813,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
               </div>
             </div>
           )}
-          {!artikel.length && <div className="empty vw-leer"><span className="empty-ic">🦺</span>{tt("Noch kein PSA-Artikel erfasst.")}</div>}
+          {!artikel.length && <VwLeer ic="🦺" text="Noch kein PSA-Artikel erfasst." />}
           {/* 05.09.2026, premium — le stock EPI se lit en cartes nommees sous
               620 px ; les deux chiffres comparables (Bestand, Mindest) gardent
               leur chasse fixe et leur alignement a droite. */}

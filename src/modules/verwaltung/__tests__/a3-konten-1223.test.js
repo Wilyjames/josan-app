@@ -47,3 +47,26 @@ describe("Resturlaub in der Abwesenheitsliste", () => {
     expect(r([{ id: "a", name: "Alba Beispiel" }, { id: "b", name: "Alba Beispiel" }]).unbekannt).toBe(true);
   });
 });
+
+describe("Excel ein zweites Mal einlesen", () => {
+  it("in der App angelegte Person : keine zweite Karteikarte ; Gleichnamige und Neue wie bisher", async () => {
+    const { stammdatenZusammenfuehren } = await import("../../../lib/excel.js");
+    const alt = { mitarbeiter: [{ id: "u-7f", name: "Alba Beispiel", tel: "1", email: "alba@probe.test" }] };
+    const r = stammdatenZusammenfuehren(alt, { mitarbeiter: [{ id: "alba-beispiel", name: "Alba  Beispiel", tel: "2", start: "" }, { id: "neu", name: "Neu Hier" }] }, {});
+    expect(r.mitarbeiter.map((m) => m.id)).toEqual(["u-7f", "neu"]);
+    expect(r.mitarbeiter[0]).toMatchObject({ tel: "2", email: "alba@probe.test" });
+    const zwei = stammdatenZusammenfuehren({ mitarbeiter: [{ id: "a", name: "Alba" }, { id: "b", name: "Alba" }] }, { mitarbeiter: [{ id: "alba", name: "Alba" }] }, {});
+    expect(zwei.mitarbeiter).toHaveLength(3);
+  });
+});
+
+describe("Ausgeschiedene zählen in den Listen nicht mehr mit", () => {
+  it("nicht planbar und läuft ab : nach dem Austritt weg, am Austrittstag noch da", async () => {
+    const { nichtPlanbar, laeuftAbListe } = await import("../logic.js");
+    const now = new Date("2026-12-23T10:00:00"); const typen = [{ id: "t", name: "Schein", kategorie: "schein", warnungTage: [30], voraussetzungFuerFunktionen: ["100 SI"] }];
+    const n = (ma) => { const M = [{ id: "a", name: "Alba", funktionen: ["100 SI"], ...ma }]; const D = [{ id: "d", mitarbeiterId: "a", typId: "t", ablaufAm: "2026-12-01", createdAt: "2026-01-01", pruefung: { status: "geprueft" } }];
+      return [nichtPlanbar(M, D, typen, {}, now).length, laeuftAbListe(D, typen, M, now).length]; };
+    expect(n({})).toEqual([1, 1]); expect(n({ austritt: "2026-12-23" })).toEqual([1, 1]);
+    expect(n({ austritt: "2026-12-22" })).toEqual([0, 0]); expect(n({ aktiv: false })).toEqual([0, 0]);
+  });
+});
