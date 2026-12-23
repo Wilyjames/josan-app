@@ -22,7 +22,7 @@
 //     qu'un nom a changé.
 // ============================================================
 import { ttFor } from "../../i18n.js";
-import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
+import { sperrText } from "../../modules/einsatzsteuerung/logic.js"; import { zwillingEinsAn } from "../../modules/planspielFassung/josan/schalter.js";   // clé josan:zwilling_eins_1223 : jamais le motif d'une absence à côté d'un nom
 import { SPRACHEN, FRAGE, SITUATION, MELDUNG } from "./faktenraum.js";
 import { FACH_FRAGEN, fachSaetze } from "./fachsaetze.js"; import { auftragGesten } from "./wissen/vollHandeln.js";   // Z1 josan:voll_handeln_1213 : les Aufträge proposés par une réponse de domaine (AUS : aucun)
 
@@ -287,7 +287,7 @@ export function formulieren(ergebnis, sprache = "de") {
     }
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = zwillingEinsAn() ? t("abwesend") : t(x.typ === "krank" ? "Krank" : "Urlaub");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt", { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
     }
@@ -331,7 +331,7 @@ export function formulieren(ergebnis, sprache = "de") {
     if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
     else if (!a.abwesend.length) satz("tl_abwesend_keine", null, "abwesenheit", false, { block: "abwesend" });
     else for (const x of a.abwesend) {
-      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      const art = zwillingEinsAn() ? t("abwesend") : t(x.typ === "krank" ? "Krank" : "Urlaub");
       satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt",
         { name: x.name, art }, "abwesenheit", false,
         { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });

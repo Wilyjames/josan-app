@@ -49,8 +49,8 @@ describe('Stunden in Gefahr: un seul calcul', () => {
     expect(t[0]).toBe('52,5 Std. sind ab jetzt bis Sonntag, 27.12.2026 in Gefahr, in 3 Schichten.')
     const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
     expect(k).toEqual([
-      { name: 'Musterbau: 1 × Sakra nicht besetzt', pastille: '30 Std.', zeile: '2 Schichten: heute, 07:00–15:00 Uhr · morgen, 07:00–15:00 Uhr.' },
-      { name: 'Beispielheim: ein gültiger Nachweis fehlt', pastille: '22,5 Std.', zeile: 'heute, 22:00–06:00 Uhr.' }])
+      { name: 'Musterbau', pastille: '30 Std.', zeile: '1 × Sakra nicht besetzt\n2 Schichten: heute, 07:00–15:00 Uhr · morgen, 07:00–15:00 Uhr.' },
+      { name: 'Beispielheim', pastille: '22,5 Std.', zeile: 'Ein gültiger Nachweis fehlt\nheute, 22:00–06:00 Uhr.' }])
     expect(t.join(' ')).toMatch(/Stunden des ganzen Teams.*vorbei ist, zählt nicht mit/)
   })
   it('« Welche Schichten sind in Gefahr? » a la même réponse', () => expect(frageLesen('Welche Schichten sind diese Woche in Gefahr?')).toEqual({ art: 'zahl', id: 'stunden_gefahr' }))

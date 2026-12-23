@@ -51,6 +51,7 @@ export const summe = (l) => (l.every((s) => s.std != null) ? Math.round(l.reduce
 export const uhr = (m) => berlinTeile(m).uhr
 
 const WT = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], T = (iso) => { const [j, m, t] = iso.split('-'); return `${t}.${m}.${j}` }, wt = (iso) => new Date(iso + 'T12:00:00Z').getUTCDay()
+const gross = (t) => t.charAt(0).toUpperCase() + t.slice(1)
 const komma = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), zahl = (n, e, v) => `${n} ${n === 1 ? e : v}`
 /** « bis Sonntag, 27.12.2026 » : la fin de la semaine jouée, ou le dernier jour touché s'il est plus loin. */
 export function bisTag(heute, l = []) { const so = plusTage(heute, (7 - wt(heute)) % 7), z = l.map((s) => s.tag).sort().pop() || so, t = z > so ? z : so; return `${WT[wt(t)]}, ${T(t)}` }
@@ -58,7 +59,7 @@ export function bisTag(heute, l = []) { const so = plusTage(heute, (7 - wt(heute
 export function gruppen(l, heute) {
   const m = new Map(); for (const s of l) { const k = s.bn + '|' + s.grund; if (!m.has(k)) m.set(k, []); m.get(k).push(s) }
   const tag = (t) => (t === heute ? 'heute' : t === plusTage(heute, 1) ? 'morgen' : `${WT[wt(t)].slice(0, 2)} ${T(t)}`)
-  return [...m.values()].map((q) => { const h = summe(q), w = q.map((s) => `${tag(s.tag)}, ${uhr(s.von)}–${uhr(s.bis)} Uhr`); return { name: `${q[0].bn}: ${q[0].grund}`, pastille: h == null ? '' : komma(h) + ' Std.', zeile: (q.length > 1 ? `${zahl(q.length, 'Schicht', 'Schichten')}: ` : '') + w.slice(0, 3).join(' · ') + (q.length > 3 ? ` · und ${q.length - 3} weitere` : '') + '.', fall: q.map((s) => s.fall).find(Boolean) || '' } })
+  return [...m.values()].map((q) => { const h = summe(q), w = q.map((s) => `${tag(s.tag)}, ${uhr(s.von)}–${uhr(s.bis)} Uhr`); return { name: q[0].bn, pastille: h == null ? '' : komma(h) + ' Std.', zeile: `${gross(q[0].grund)}\n` + (q.length > 1 ? `${zahl(q.length, 'Schicht', 'Schichten')}: ` : '') + w.slice(0, 3).join(' · ') + (q.length > 3 ? ` · und ${q.length - 3} weitere` : '') + '.', fall: q.map((s) => s.fall).find(Boolean) || '' } })
 }
 /** La réponse de « Wie viele Stunden sind in Gefahr? ». Cas non lus : « mindestens », jamais une somme entière. */
 export function gefahrZahl(b) {
