@@ -77,3 +77,7 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 
 - 16 parties sur 16, comparées à la base 58e6160136e. Un rouge venait de moi (style en ligne dans Plan.jsx) : corrigé par `c4/ma-plan-px-1223` @ 729fa9a278ca6ce2d01c78d9a0bacfcb4d5edff6, à poser sur `c4/app-gesamt-next-1223`.
 - r355 ⑧ ne peut pas tourner ici ; register-spalten ⑦ et namen-releve-1219 : rouges dans la série, verts rejoués seuls. Tous les autres rouges sont dans la base.
+
+## Deux restes de MA-RECETTE (réunion 15ca5eec40d jugée BON)
+
+- `c4/ma-plan-px-1223` @ 1f61ff82422edda3c77fad0e4981759a5c5136bd : « Leistungsnachweise offen » ouvre la Schicht sur son Leistungsnachweis (avant : tout en haut ; vu à 360) ; « Einsatzleitung prüft deine Zeit · seit heute » passe à la ligne au lieu de toucher le bord (vu à 320, 360, 1440).

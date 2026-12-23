@@ -1,6 +1,6 @@
 {
- "am": "2026-12-23T19:11:59.330Z",
- "paket": "index-B8932ohT.js",
+ "am": "2026-12-23T19:30:11.343Z",
+ "paket": "index-E54DmLHi.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1816,7 +1816,9 @@
   "20261223661000",
   "20261223661100",
   "20261223661200",
-  "20261223662000"
+  "20261223662000",
+  "20261223662100",
+  "20261223662200"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -3109,7 +3111,6 @@
   "ln:projekt_buero_1203": "an",
   "ln:rechnung_aufheben_nr_1206": "an",
   "ln:rechnung_rueckweg": "an",
-  "ln:sakra_aendern": "an",
   "ln:signatur_konto": "an",
   "ln:struktur_1203": "an",
   "ln:versand_spur_1204": "an",
@@ -4206,24 +4207,14 @@
  },
  "funktionen": [
   {
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
+  },
+  {
    "name": "notify",
    "version": 17,
    "am": "2026-12-23T12:35:19.981Z"
-  },
-  {
-   "name": "ln-mail",
-   "version": 6,
-   "am": "2026-12-23T15:01:09.939Z"
-  },
-  {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 4,
-   "am": "2026-11-28T14:56:00.999Z"
-  },
-  {
-   "name": "netz-vorschlaege",
-   "version": 15,
-   "am": "2026-12-14T20:15:53.510Z"
   },
   {
    "name": "admin-accounts",
@@ -4241,14 +4232,9 @@
    "am": "2026-11-11T23:07:05.862Z"
   },
   {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
-  },
-  {
-   "name": "konfig",
-   "version": 17,
-   "am": "2026-12-23T12:35:15.103Z"
+   "name": "netz-vorschlaege",
+   "version": 15,
+   "am": "2026-12-14T20:15:53.510Z"
   },
   {
    "name": "push-dispatch",
@@ -4256,9 +4242,24 @@
    "am": "2026-12-23T12:35:25.408Z"
   },
   {
+   "name": "ln-mail",
+   "version": 6,
+   "am": "2026-12-23T15:01:09.939Z"
+  },
+  {
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 4,
+   "am": "2026-11-28T14:56:00.999Z"
+  },
+  {
    "name": "lexoffice-tankbeleg",
    "version": 9,
    "am": "2026-12-14T17:20:14.229Z"
+  },
+  {
+   "name": "konfig",
+   "version": 17,
+   "am": "2026-12-23T12:35:15.103Z"
   }
  ]
 }
