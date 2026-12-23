@@ -46,14 +46,15 @@ export default function FassungHost({ profil, onZu, porten = PORTEN }) {
   const ref = useRef(null), B = useRef(null), zu = useRef(onZu)
   const [b, setB] = useState({ phase: 'laden', src: null, grund: null })
   useEffect(() => { zu.current = onZu }, [onZu])
+  const konto = porten.wer()   // un autre compte, même profil : une scène neuve, rien de l'ancienne
   useEffect(() => {
-    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzteHolen: porten.letzteHolen, wer: porten.wer(), ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
+    const X = B.current = buehneNeu({ antrieb: (o) => porten.antrieb(o, profil), horcher: porten.horcher, letzteHolen: porten.letzteHolen, wer: konto, werJetzt: porten.wer, ich: ichVon(profil), mensch: porten.mensch(profil), ursprung: window.location.origin, zeige: setB, schliessen: () => zu.current && zu.current() })
     if (ref.current) X.rahmenSetzen(ref.current)
     const josanAb = josanAnschliessen({ rahmen: () => ref.current && ref.current.contentWindow })
     window.addEventListener('message', X.nachricht); X.los()
     const h = document.documentElement, alt = h.style.overflow; h.style.overflow = 'hidden'
     return () => { window.removeEventListener('message', X.nachricht); josanAb(); X.stop(); h.style.overflow = alt }
-  }, [profil, porten])
+  }, [profil, konto, porten])
   const rahmen = (el) => { ref.current = el; if (el && B.current) B.current.rahmenSetzen(el) }   // la page parle avant la fin de son chargement
   const zurueck = <button type="button" data-geste="planspiel-fassung-zu" onClick={() => onZu && onZu()}>{tt('Zurück zur App')}</button>
   return (

@@ -92,21 +92,32 @@ describe('antrieb', () => {
 
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT.map((n) => [n, { n }]), ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]])
-  function welt({ letzte = null, wer = 'konto-1', k = 'gf' } = {}) {
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt } = {}) {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzteHolen: W.holen, ursprung: 'https://a.de', wer, ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzteHolen: W.holen, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
   const L = { d1: 'a', d2: 'b', d3: 'c', gelesen: 11000 }
   it('Seite und Lesen starten zugleich ; „bereit“ bekommt die letzte Lesung mit ihrer Uhrzeit, dann das Direkte ; danach nur, was neu ist', async () => {
     const W = welt({ letzte: L }); await W.B.los(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=1' }); expect(W.A.wecken).toHaveBeenCalled(); expect(W.post).toEqual([]); W.von('bereit'); expect(W.post.map((d) => d.art)).toEqual(['puls', 'stand']); expect(W.post[1]).toEqual({ von: 'josan-app', art: 'stand', quelle: 'letzte', gelesen: '1970-01-01T00:00:11.000Z', d1: 'a', d2: 'b', d3: 'c', nichtGelesen: [] })
-    W.von('gezeigt'); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
+    W.von('gezeigt'); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
   })
+  const TANK = 'Fahrt am 24.12.2026, 40 km, Vorschlag 12,50 €.', mitTank = () => voll().set('D1', { o: [{ t: '1.250,50 € offen' }, { q: [TANK] }] })
   it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
-    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
+    const W = welt({ letzte: L, k: 'el' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(mitTank(), 5); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/\d\s?€/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
     const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
+  })
+  it('Kraftstoff: nur das Tankgeld der Anfragen, und auch nicht die Lesung der Geschäftsführung', async () => {
+    const W = welt({ letzte: L, k: 'kr' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); W.pass(mitTank(), 5)
+    expect(JSON.parse(W.art('stand')[0].d1)).toEqual({ o: [{ t: '••• € offen' }, { q: [TANK] }] }); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); W.B.stop()
+  })
+  it('Administrator: alle Beträge, und die letzte Lesung der Leitung', async () => {
+    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).toHaveBeenCalledTimes(1); W.von('bereit'); expect(W.art('stand')[0]).toMatchObject({ quelle: 'letzte', d1: 'a' }); W.pass(mitTank(), 50000); expect(W.art('stand').at(-1).d1).toContain('1.250,50 €'); W.B.stop()
+  })
+  it('jedes Paket sagt der Seite, wer davor sitzt', async () => {
+    for (const k of ['gf', 'ad', 'kr', 'el']) { const W = welt({ k }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); expect(JSON.parse(W.art('stand')[0].d3).profil.ich).toMatchObject({ k, geld: k === 'gf' || k === 'ad', tank: k !== 'el' }); W.B.stop() }
   })
   it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
     const W = welt(), w = voll(); w.delete('Z_bew'); expect(startFehlt(w)).toEqual(['Z_bew']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
@@ -117,6 +128,24 @@ describe('bühne', () => {
   })
   it('wieder geöffnet: sofort der letzte Stand dieser Sitzung, aber nie der eines anderen Kontos', async () => {
     const W = welt(); await W.B.los(); W.pass(voll(), 42000); W.B.stop(); const X = welt(); await X.B.los(); X.von('bereit'); expect(X.art('stand')[0]).toMatchObject({ quelle: 'letzte', gelesen: '1970-01-01T00:00:42.000Z' }); expect(X.A.wecken).not.toHaveBeenCalled(); X.von('gezeigt'); expect(X.A.wecken).toHaveBeenCalledTimes(1); X.B.stop(); const Y = welt({ wer: 'konto-2' }); await Y.B.los(); Y.von('bereit'); expect(Y.art('stand')).toEqual([]); Y.B.stop()
+  })
+  it('dasselbe Gerät, ein anderes Konto: nichts vom Administrator kommt wieder, auch nicht, wenn er zurückkehrt', async () => {
+    const oeffne = async (o) => { const W = welt(o); await W.B.los(); W.von('bereit'); return W }
+    const zuerst = async () => { const A = await oeffne({ wer: 'admin', k: 'ad' }); A.pass(mitTank(), 42000); A.B.stop() }
+    for (const o of [{ wer: 'konto-2', k: 'el' }, { wer: 'konto-2', k: 'kr' }, { wer: 'konto-2', k: 'ad' }, { wer: 'admin', k: 'el' }, { wer: null, k: 'ad' }]) {
+      sitzungVergessen(); await zuerst(); const X = await oeffne(o); expect(X.art('stand'), JSON.stringify(o)).toEqual([]); expect(JSON.stringify(X.post)).not.toMatch(/1\.250|12,50/); X.B.stop()
+      const A = await oeffne({ wer: 'admin', k: 'ad' }); expect(A.art('stand')).toEqual([]); A.B.stop()   // der andere hat die Ablage geleert
+    }
+    sitzungVergessen(); await zuerst(); const A = await oeffne({ wer: 'admin', k: 'ad' }); expect(A.art('stand')[0]).toMatchObject({ quelle: 'letzte' }); A.B.stop()   // Gegenprobe: dasselbe Konto bekommt sie
+  })
+  it('das Konto wechselt, während gelesen wird (anderer Reiter): Die Lesung wird weder gezeigt noch behalten', async () => {
+    for (const danach of ['konto-2', null]) {
+      let jetzt = 'admin'; const W = welt({ wer: 'admin', k: 'ad', werJetzt: () => jetzt }); await W.B.los(); W.von('bereit'); jetzt = danach; W.pass(mitTank(), 42000); W.G.gibDran({ dran: { gelesen: 'x', nichtGelesen: [], hand: [] }, faelle: [] })
+      expect(W.art('stand')).toEqual([]); expect(W.art('dran')).toEqual([]); expect(W.zu).toHaveBeenCalled(); W.B.stop(); const X = welt({ wer: 'admin', k: 'ad' }); await X.B.los(); X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
+    }
+  })
+  it('das Konto wechselt, die Stadt steht offen: Sie schließt sich spätestens mit dem nächsten Puls', async () => {
+    let jetzt = 'admin'; const W = welt({ wer: 'admin', k: 'ad', werJetzt: () => jetzt }); await W.B.los(); W.von('bereit'); W.pass(voll(), 5); W.von('gezeigt'); vi.advanceTimersByTime(PULS_MS); expect(W.zu).not.toHaveBeenCalled(); jetzt = 'konto-2'; vi.advanceTimersByTime(PULS_MS); expect(W.zu).toHaveBeenCalled(); W.B.stop(); expect(vi.getTimerCount()).toBe(0)
   })
   it('Übergabe: einmal mit Bewegung, nach einem Neuladen nur noch, wo sie liegt', async () => {
     const W = welt(), d = { gelesen: 'x', nichtGelesen: [], hand: [{ id: 'v', von: 'a', nach: 'b' }] }; await W.B.los(); W.von('bereit'); W.G.gibDran({ dran: d, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toHaveLength(1); W.von('bereit'); W.pass(voll(), 9); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.G.gibDran({ dran: { ...d, nichtGelesen: ['Aufgaben'] }, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.B.stop()
