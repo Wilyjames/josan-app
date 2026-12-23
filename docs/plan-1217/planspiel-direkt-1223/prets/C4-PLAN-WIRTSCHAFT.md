@@ -1,3 +1,7 @@
+**À FAIRE AVANT DE POSER h96** · la page embarquée (`public/planspiel-fassung/direkt-77882c48.js`, dans reprise/c2-h96-direkt-1223 et c2/direkt-host-1223 @ 80bbf0bbca3) est bâtie avant bbd69afa47f : si la pièce `profil` manque, elle oublie qui est connecté et laisse choisir tous les profils. La rebâtir depuis `seite/` de ce bus.
+PRÊT · c4/direkt-start-1223 @ 4dd1df4af1a : réunie avec c2/direkt-host-1223 @ 80bbf0bbca3 ; 707 tests verts sur 707, UTC et Berlin (le rouge « bau : lohn_konfig » de 5d5cace7ea9 a disparu avec cette tête)
+PRÊT, attend l'accord du Chef · « Wenn? » sur h96 : c4/wenn-frisch-h96-1223 @ f42a0dccfeb (un seul commit, registres refaits, 206 tests verts UTC et Berlin). Remplace c4/wirtschaft-frisch-1223 pour h96. `plan1222/wirtschaft/geld.js` n'existe pas en production (h95) : rien à y corriger.
+
 PRÊT, attend l'accord du Chef · « Wenn? » ne garde plus son bilan toute la journée · c4/wirtschaft-frisch-1223 @ 808d9a8a658 (partie de c4/wirtschaft-fix1-1222) · clé `planspiel:wenn_geld_frisch_1223` AUS
 
 ## « Wenn? » relit ses coûts (l'app d'aujourd'hui, ordre de COORD4 du 23.12.)

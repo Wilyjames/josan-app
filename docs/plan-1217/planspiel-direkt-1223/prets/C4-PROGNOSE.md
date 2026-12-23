@@ -1,4 +1,4 @@
-FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ f05faab2aec · égalité 3/3 · 12 à 31 ms (base du banc)
+FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ 18ba3a9ad3c · égalité 3/3 · 12 à 31 ms (base du banc)
 
 ## 1. Bauer `kom` → Z_kom
 - `direkt/bauer/kom.js` ; égal au script d'origine (joué tel quel dans le test) sur trois mondes inventés : semaine courante, nuit du Nouvel An (KW 53), été.
@@ -58,32 +58,38 @@ La chaîne entière produit les entrées ; les scripts d'origine du bus lisent e
 - `c2/direkt-optimum-1223` et `c2/direkt-kern-1223` se contredisent dans `simkern/index.js` ; pour l'essai, la version de kern a été gardée aux endroits en conflit.
 - `r1-welten.mjs` de K8 garde son nom ; le mien s'appelle maintenant `r1-schreibprobe.mjs`.
 
-## Gardien de la chaîne (tenu à jour) · état du 23.12.2026, réunion 82815eddc7f
-Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-prognose-1223 @ f05faab2aec), à jouer dans la réunion. Arbre jetable : h96 77d1bd000a4 + réunion compte 4 82815eddc7f + host 5d5cace7ea9 + rechte e2500c4c7c1 ; lauf bd67202eb52 et kern 7970681594c sont déjà dedans. 75 modules.
+## Gardien de la chaîne (tenu à jour) · état du 23.12.2026, essai h96
+**Verdict : `c4/direkt-h96-essai-1223` @ 997eca7f20e : aucun montant interdit ne sort vers la page, 15 profils sur 15 en sortie 0.**
+Outil : `scripts/planspiel-direkt-1223/kette-waechter.mjs` (c4/direkt-prognose-1223 @ 18ba3a9ad3c), à jouer dans la réunion. Arbre : l'essai seul, sans autre lot, aucun conflit.
 
-| Monde (direction) | Finis | Un passage |
+| Monde (direction), 997eca7f20e | Finis | Un passage |
 |---|---|---|
-| Semaine courante | 75/75 | 26,8 s, puis 19,5 et 19,8 s |
-| Nouvel An | 75/75 | 24,1 s |
-| Sans plan | 75/75 | 17,3 s |
-| Aucun véhicule | 75/75 | 24,2 s |
-| Base sans données | 31 finis, 5 en échec, 39 non lancés | 8,1 s |
+| Semaine courante | 74/74 | 23,8 s, puis 17,1 et 16,8 s |
+| Nouvel An | 74/74 | 20,9 s |
+| Sans plan | 74/74 | 15,6 s |
+| Aucun véhicule | 74/74 | 23,4 s |
+| Base sans données | 30 finis, 5 en échec, 39 non lancés | 7,0 s |
 
 - Aucune valeur malade. Droits vérifiés à chaque passage. Durées du banc, deux essais à la fois.
-- **Les plus lents** : 1er passage `bau` 5,0 s, `szenen` 4,8 s, `quellen` 3,2 s ; ensuite `szenen` 5,0 s, `bau` 2,7 s, `profilstand` 2,3 s.
-- **Base sans données** : les cinq échecs disent « nicht gelesen », aucun ne plante : `appstand`, `woche` (C2-PLAN-QUELLEN), `einzel` (C2-PS-INTERIEURS-3), `vergangen` (C2-LUECKEN-A), `lnGeld` (K2).
-- **Profils** : `chefin` et `master` 75 finis ; les 13 autres 73 finis et 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`). Les échecs de `motoren3`, `einst_pult`, `einst`, `stunde` et `folgen` notés avant ne se reproduisent plus.
-- La page reçoit maintenant ses données pour les 15 profils. À d056505f05e, l'hôte retenait tout pour 13 profils : `Z_einst` manquait et `host/protokoll.js:24` l'exige.
+- **Les plus lents** : 1er passage `bau` 4,6 s, `szenen` 3,7 s, `quellen` 3,2 s ; ensuite `szenen` 3,9 s, `bau` 2,4 s, `profilstand` 2,2 s.
+- **Base sans données** : les cinq échecs disent « nicht gelesen » : `appstand`, `woche` (C2-PLAN-QUELLEN), `einzel` (C2-PS-INTERIEURS-3), `vergangen` (C2-LUECKEN-A), `lnGeld` (K2).
+- **Profils à 997eca7f20e** : hors `chefin` et `master` (74 finis), `motoren3` et `einst_pult` échouaient pour 13 profils, `stunde` pour 12. **À b4ef4e81d69, plus aucun de ces échecs** chez `einsatzleiter`, `qm`, `lohn`, `unterkunft` : 73 finis, 2 « für dein Profil nicht sichtbar » (`einst_pult`, `netzv`) ; `chefin` 75/75. Les 10 autres profils et les autres mondes ne sont pas rejoués sur cette tête.
 
-### Ce qui sort vraiment vers la page : UN montant, chez les 14 profils que l'hôte traite comme sans droit
-Épreuve : `kette-waechter.mjs … geld <profil>`. La vraie scène de l'hôte (`host/buehne.js` + `host/antrieb.js`) parle à une fausse page, et chaque message envoyé est fouillé. Sorties : 1 = un montant, 2 = rien à trouver avant le filtre (épreuve vide), 3 = l'hôte n'envoie rien.
-- **Reste** : `d3.kern.welt.betten.unterkuenfte[].kostenMonat`, le loyer mensuel des logements. `direkt/ohneBetraege.js` ne connaît pas ce champ. Aucun usage trouvé dans `planspielFassung`, `plan1222` ni les sources de la page. **Au lot host.**
-- **Correction essayée dans l'arbre jetable** (à d056505f05e, pas commitée), dans `kern2`, juste après `...kern,` : 0 montant pour `einsatzleiter` et `master`.
-  `...(kern.welt?.betten?.unterkuenfte ? { welt: { ...kern.welt, betten: { ...kern.welt.betten, unterkuenfte: kern.welt.betten.unterkuenfte.map((u) => felder(u, ['kostenMonat'])) } } } : {}),`
-- Tout le reste est retiré par `fuerProfil` : 4 à 22 endroits avant le filtre selon le profil, 1 après.
-- `master` a le droit dans l'app (`v2/ziel/rahmen.js:20`), mais l'hôte lui retire les montants (`direkt/ich.js`) : voulu par le lot host.
-- Les montants restent dans les résultats intermédiaires, en mémoire du navigateur ; ils viennent des lectures permises au compte.
+### Ce qui sort vraiment vers la page : aucun montant interdit
+Épreuve : `kette-waechter.mjs … geld <profil>`. La vraie scène de l'hôte (`host/buehne.js` + `host/antrieb.js`) parle à une fausse page, et chaque message envoyé est fouillé. Sorties : 1 = un montant interdit, 2 = rien à trouver avant le filtre (épreuve vide), 3 = l'hôte n'envoie rien.
+- 4 à 7 endroits avec un montant avant le filtre chez les 13 profils sans le droit, 0 après. `chefin` et `master` les voient, comme dans l'app.
+- Épreuve de K12 reprise : le paquet complet de la direction, passé au filtre de chacun des 13 autres profils : aucun montant.
+- Permis, donc pas compté : « Vorschlag … € » et « Freigegeben: … € » d'une demande de plein pour `teamleiter`, `qm`, `lohn`, `kraftstoff` (droit `tank` de `direkt/ich.js`).
+- Le loyer (`kostenMonat`) signalé à 82815eddc7f est fermé par K12 (db6d1cc2ae3).
 - **Limites** : un montant converti (en milliers, en pour cent) n'est pas reconnu ; les réponses de Josan et des gestes ne passent pas par cette scène et ne sont pas fouillées.
+
+### Page : « Regel: undefined » et « KW NaN », corrigés sur le bus (4e8fb4c550f)
+Vus quand l'app n'a encore gardé aucune semaine mesurée (`Z_kom.kette` vide). Reproduit avec le paquet inventé du banc : 12 mauvais textes à 1440 comme à 390 ; après correction 0, aucune erreur de page.
+- `teile/b10-voraus.js:152` : l'indice de la semaine valait -1. Maintenant la semaine en cours : « Die Woche läuft noch … ».
+- `teile/b10-voraus.js:170` et `kommt.js` (registre, `reiheRechnen`) : sans règle, « nicht gelesen ».
+- Avec six semaines mesurées, tous les textes lus (Vorschau, comparaison, registre) sont identiques à avant, aux deux largeurs.
+- La page bâtie dans `public/planspiel-fassung` est à refaire pour l'avoir.
+- À savoir : aucun bloc `zeit` dans le paquet du direct. Le registre n'a donc pas les séries « Geplante Stunden », « Ist-Stunden », « Kraftstoff ». Propriétaire à désigner.
 
 ### Les écritures pendant une lecture : ce n'est pas le direct
 Essai (monde `dienst`, `chefin` et `fuhrpark`) : les lectures de l'app seule d'abord, le direct ensuite. **Le direct n'écrit alors plus rien.**
@@ -95,9 +101,8 @@ Essai (monde `dienst`, `chefin` et `fuhrpark`) : les lectures de l'app seule d'a
 | `netz_wort_memo_1221` | mémoire technique du juge des étapes (`20261222110000_perf_netz_wort_memo_1221.sql:105`, `20261222125200_perf_netz_schutz_wort_1222.sql:59`) ; peut se vider | Oui, quand la Steuerung s'ouvre (`netz_zwilling_verlauf`, `netz_eskalation_lesen`) |
 
 - Nuance : pour les deux dernières, si personne n'a encore ouvert ces écrans, le direct écrit le premier.
+- Vu par K10 (son essai, `r1-inhalt.mjs`, c4/direkt-k10b-1223 @ 6f25bd4e4ae) : `tagesbericht_ablaeufe_lesen` (`tagesbericht/ablaufRepository.js:78`) remplit aussi `netz_wort_memo_1221`. Pas rejoué ici.
 - Nuance : `teile/files.js:18` lit avec `an: () => true`, sans regarder la clé `zwilling:ein_zustand_1213`. Elle est « an » dans la carte des clés du banc ; éteinte, seul le direct écrirait. À C2-PLAN-QUELLEN.
 - Pour une lecture strictement seule : `planspiel_fassung_fakten` et `planspiel_fassung_fakten_meine_1223` n'écrivent pas, mais rendent moins de champs. Échange pas essayé.
 
-**Conflits de fusion** (version de la réunion gardée, ces morceaux des lots n'ont pas été joués) : rechte : `innenW3Lesen1222.js`, `rechte.test.js`, `bau.js`, `fichenIndex.json`, `schalterManifest.json` ; host : `fichenIndex.json`, `schalterManifest.json`.
-
-**Pas essayé** : la vraie base, un vrai navigateur, les 14 autres profils hors de la semaine courante, les lots pas encore réunis.
+**Pas essayé** : la vraie base, un vrai navigateur nourri par l'hôte, les 14 autres profils hors de la semaine courante.
