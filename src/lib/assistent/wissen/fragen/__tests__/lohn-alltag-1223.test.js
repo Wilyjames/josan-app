@@ -1,6 +1,7 @@
 // S1-FRAGEN · fünfzig Fragen aus der Lohnabteilung. Erfundene Namen und Beträge. Beträge nur mit dem Recht des Bildschirms Lohn-Monat (Ordre du Chef, 23.12.2026, 22:43).
 import { describe, it, expect } from "vitest";
-import { ansichtenVon } from "../../../../roles.js";
+import { ansichtenVon, DROLE_LABEL, siehtLohnJePerson } from "../../../../roles.js";
+import { darfLohnGeld } from "../leser/lohnGeld.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { fragenStellen, lohnGeldMonate } from "../index.js";
 import { schriftlich } from "../../../gesprochen.js";
@@ -91,3 +92,7 @@ describe("Mitarbeiter: nur das Eigene", () => {
 });
 
 it("die Quelle gibt keinen Inhalt weiter", () => { const q = String(FRAGEN_QUELLEN.lohnExporte); expect(q).not.toMatch(/pruefsumme|inhalt|betrag|datei:/i); });
+
+describe("dieselben Augen wie der Lohn-Monat", () => {
+  it("Beträge je Person: genau die Profile, die sie auf dem Bildschirm sehen", () => { for (const p of Object.keys(DROLE_LABEL)) expect(darfLohnGeld(p), p).toBe(!!siehtLohnJePerson(p)); });
+});
