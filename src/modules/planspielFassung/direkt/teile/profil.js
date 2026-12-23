@@ -93,7 +93,7 @@ export const teil = {
         case 'lnb': return [N('LN fehlt', ANZ('ln_fehlt'), 'Schichten', 'Leistungsnachweise', { id: 'g5' }), N('LN-Rücklauf zu prüfen', reg('ln_ruecklauf_zu_pruefen'), 'LN', 'Leistungsnachweise')]
         case 'qm': return [N('Mitarbeiter nicht planbar', ANZ('ma_nicht_planbar'), 'Mitarbeiter', 'Nachweise'), bed('einweisung', 'Eingewiesen')]
         case 'unterkunft': return [N(`Unterkunft gebraucht, ${KW}`, ukWoche, 'Entscheidungen', 'Unterkunft'), N('Noch offen in der Unterkunft', zahlVon(objekte('unterkunft'), (o) => o.zustand !== 'ok'), 'Sachen', 'Unterkunft')]
-        case 'fahrgemeinschaft': return [N('Schichten ohne eingetragene Fahrt', zahlVon(objekte('fahrgemeinschaft')), 'Schichten', 'Fahrgemeinschaft'), bed('fahrt', 'Fahrt')]
+        case 'fahrgemeinschaft': return [N('Schichten ohne eingetragene Fahrt', zahlVon(objekte('fahrgemeinschaft'), (o) => /^ohnefahrt:/.test(o.id)), 'Schichten', 'Fahrgemeinschaft'), bed('fahrt', 'Fahrt')]
         case 'kraftstoff': return [N('Tankbeleg fehlt', ANZ('beleg_fehlt'), 'Belege', 'Kraftstoff'), N('Anfrage offen', ANZ('kraftstoff_offen'), 'Anfragen', 'Kraftstoff')]
         case 'verwaltung': return [N('Rechnung zur Woche fehlt', reg('rechnung_fehlt'), 'Wochen', 'Rechnungen'), ...haelt]
         case 'statistiker': return [N('Stunden ohne LV-Position', reg('stunden_ohne_lv'), 'Fälle', 'Projekte'), ...haelt]

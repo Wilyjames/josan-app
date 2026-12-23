@@ -49,7 +49,7 @@ function zielPruefen(z, regeln, { schirm, stand, faelle }) {
   if (auch && z.stand !== "abweichung") return { ...z, stand: "abweichung", anzahl: auch, standText: `${zahlText(auch)} ${auch === 1 ? "Fall" : "Fälle"}`, grund: null };
   if (z.stand === "nicht_messbar" || !regeln.length) return z;
   // l'objectif parle de Schichten : celles du plan décident, une file vide ou pas encore lue ne vaut jamais « erreicht »
-  if (z.stand === "erreicht" || z.stand === "still") { const [r, l] = regeln.map((x) => [x, offeneSchichten(x, stand)]).find((x) => x[1].length) || [null, []];
+  if (z.stand === "erreicht" || z.stand === "still") { const [r, l] = regeln.map((x) => [x, offeneSchichten(x, stand, schirm && schirm.schichten)]).find((x) => x[1].length) || [null, []];
     if (l.length) { const wort = r === "schicht_problem" ? "nicht besetzt" : "nicht bestätigt", text = `${zahlText(l.length)} ${l.length === 1 ? "Schicht" : "Schichten"} ${wort}`;
       return l.some((s) => s.gezaehlt || s.stufen[3] === "nein" || r === "schicht_problem") ? { ...z, stand: "abweichung", anzahl: l.length, standText: text, grund: null } : { ...z, stand: "still", standText: `${text}, Frist läuft` }; } }
   if (!schirm) return z.stand === "erreicht" && regeln.some((r) => SCHIRM_REGEL[r]) ? { ...z, stand: "still", standText: STAND_WORT.still } : z;
