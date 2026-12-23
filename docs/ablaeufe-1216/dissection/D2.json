@@ -938,18 +938,18 @@
   {
    "id": "dokumentation.erstellen",
    "titre_de": "Dokumentation der Abteilung erstellen und herunterladen (PDF / mit Belegen)",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1291",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1296",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:152",
     "src/modules/dokumentation/components/DokumentationBereich.jsx:156",
-    "src/modules/dokumentation/repository.js:1228",
-    "src/modules/dokumentation/repository.js:1230"
+    "src/modules/dokumentation/repository.js:1233",
+    "src/modules/dokumentation/repository.js:1235"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1191 (saveFile doku-<uid> : la pièce PDF)",
+    "src/modules/dokumentation/repository.js:1196 (saveFile doku-<uid> : la pièce PDF)",
     "src/modules/dokumentation/archivNummer.js:31 (nummerZiehen : numéro serveur)",
-    "src/modules/dokumentation/repository.js:1329 (Verlauf dokumentation_erstellt)",
-    "src/modules/dokumentation/repository.js:1517 (Verlauf dokumentation_mit_belegen)"
+    "src/modules/dokumentation/repository.js:1334 (Verlauf dokumentation_erstellt)",
+    "src/modules/dokumentation/repository.js:1522 (Verlauf dokumentation_mit_belegen)"
    ],
    "ecrit": [
     {
@@ -972,7 +972,7 @@
     "dokumentation.senden"
    ],
    "profil": "verwaltung",
-   "droit": "src/lib/roles.js:1504 (dokumentation : 15 profils) ; src/modules/dokumentation/logic.js:295-305 (abteilungenFuer : sa propre Abteilung, toutes pour sonder.doku_alle_abteilungen supabase/migrations/20261028030000_w4_rechte_einheit.sql:230) ; porte src/modules/dokumentation/repository.js:1617 torWache ; serveur supabase/migrations/20260912220000_projekte_statistik_doku_tabellen.sql:1131",
+   "droit": "src/lib/roles.js:1504 (dokumentation : 15 profils) ; src/modules/dokumentation/logic.js:295-305 (abteilungenFuer : sa propre Abteilung, toutes pour sonder.doku_alle_abteilungen supabase/migrations/20261028030000_w4_rechte_einheit.sql:230) ; porte src/modules/dokumentation/repository.js:1622 torWache ; serveur supabase/migrations/20260912220000_projekte_statistik_doku_tabellen.sql:1131",
    "peutAussi": [
     "master",
     "chefin",
@@ -992,7 +992,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:1329",
+     "ou": "src/modules/dokumentation/repository.js:1334",
      "quoi": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
      "devrait": false
     },
@@ -1016,13 +1016,13 @@
     "erkannt": null,
     "brancher": "un cron de fin de semaine qui assemble (zusammenstellen) le livre de chaque Abteilung et le dépose en brouillon « vorläufig » ; le mois est déjà couvert par le Monatsabschluss (monatArchivieren)"
    },
-   "signal_aus": "KV state:dokumentationen + Verlauf dokumentation_erstellt/dokumentation_archiviert (src/modules/dokumentation/repository.js:1236, 1324)",
+   "signal_aus": "KV state:dokumentationen + Verlauf dokumentation_erstellt/dokumentation_archiviert (src/modules/dokumentation/repository.js:1241, 1324)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "cron",
      "liest": [
-      "src/modules/dokumentation/repository.js:1001 (zusammenstellen)",
+      "src/modules/dokumentation/repository.js:1006 (zusammenstellen)",
       "src/modules/dokumentation/archiv.js:45 (empreinte : rien de neuf = aucune version)"
      ],
      "schwelle": "fin de semaine ISO : produire et archiver « vorläufig » le livre de chaque Abteilung dont l'empreinte a changé ; la règle « voir avant d'envoyer » (logic.js:915) reste pour l'envoi humain",
@@ -1060,12 +1060,12 @@
   {
    "id": "dokumentation.fuerAuftraggeber",
    "titre_de": "Bautagebuch für den Auftraggeber (PDF) erstellen",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1315",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1320",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:183"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1315 (archivieren variante kunde → state:dokumentationen, l.1223-1225)"
+    "src/modules/dokumentation/repository.js:1320 (archivieren variante kunde → state:dokumentationen, l.1223-1225)"
    ],
    "ecrit": [
     {
@@ -1115,7 +1115,7 @@
      "akteur": "cron",
      "liest": [
       "src/modules/bautagebuch/logic.js:122 (fuerAuftraggeber, seuls les éléments libérés)",
-      "src/modules/dokumentation/repository.js:1097-1095 (variante kunde)"
+      "src/modules/dokumentation/repository.js:1102-1095 (variante kunde)"
      ],
      "schwelle": "fin de semaine avec au moins un élément libéré",
      "sichtbar": "pièce « für den Auftraggeber » à l'archive, toast/cloche à l'Einsatzleitung",
@@ -1152,16 +1152,16 @@
   {
    "id": "dokumentation.senden",
    "titre_de": "Dokumentation an Geschäftsführung, Teamleiter oder Administrator senden",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1445",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1450",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
     "src/modules/dokumentation/components/DokumentationBereich.jsx:207",
-    "src/modules/dokumentation/repository.js:1445"
+    "src/modules/dokumentation/repository.js:1450"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1439 (saveFile de la pièce envoyée)",
-    "src/modules/dokumentation/repository.js:1409 (archivieren vorläufig)",
-    "src/modules/dokumentation/repository.js:1458 (Verlauf dokumentation_gesendet)"
+    "src/modules/dokumentation/repository.js:1444 (saveFile de la pièce envoyée)",
+    "src/modules/dokumentation/repository.js:1414 (archivieren vorläufig)",
+    "src/modules/dokumentation/repository.js:1463 (Verlauf dokumentation_gesendet)"
    ],
    "ecrit": [
     {
@@ -1182,7 +1182,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "verwaltung",
-   "droit": "src/modules/dokumentation/repository.js:1367 dokuFehler (src/lib/roles.js:1504 + logic.js:295) ; dokuGeldSperre :1366 ; torWache :1612",
+   "droit": "src/modules/dokumentation/repository.js:1372 dokuFehler (src/lib/roles.js:1504 + logic.js:295) ; dokuGeldSperre :1366 ; torWache :1612",
    "peutAussi": [
     "master",
     "chefin",
@@ -1202,13 +1202,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/dokumentation/repository.js:1445",
+     "ou": "src/modules/dokumentation/repository.js:1450",
      "quoi": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:1458",
+     "ou": "src/modules/dokumentation/repository.js:1463",
      "quoi": "dokumentation_gesendet",
      "devrait": false
     }
@@ -1220,14 +1220,14 @@
     "erkannt": null,
     "brancher": "envoi périodique de la pièce archivée (mois clos : monatArchivieren) au destinataire réglé par Abteilung"
    },
-   "signal_aus": "cloche typ dokumentation (src/modules/dokumentation/repository.js:1445) + Verlauf dokumentation_gesendet (:1453)",
+   "signal_aus": "cloche typ dokumentation (src/modules/dokumentation/repository.js:1450) + Verlauf dokumentation_gesendet (:1453)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "cron",
      "liest": [
-      "src/modules/dokumentation/repository.js:1254 (monatArchivieren : livres endgültig du mois)",
-      "src/modules/dokumentation/repository.js:1126 (fuerEmpfaenger : fassung sans montants pour le Teamleiter)"
+      "src/modules/dokumentation/repository.js:1259 (monatArchivieren : livres endgültig du mois)",
+      "src/modules/dokumentation/repository.js:1131 (fuerEmpfaenger : fassung sans montants pour le Teamleiter)"
      ],
      "schwelle": "après le Monatsabschluss : envoyer le livre endgültig de chaque Abteilung à la Geschäftsführung (et la fassung ohne Beträge au Teamleiter) ; dokuGeldSperre respectée",
      "sichtbar": "cloche dokumentation chez le destinataire, Verlauf dokumentation_gesendet akteur « Zwilling »",
@@ -1264,14 +1264,14 @@
   {
    "id": "dokumentation.schwellenSpeichern",
    "titre_de": "Schwellen der Auffälligkeiten speichern",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:983",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:988",
    "appels": [
     "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
-    "src/modules/dokumentation/repository.js:977",
-    "src/modules/dokumentation/repository.js:983"
+    "src/modules/dokumentation/repository.js:982",
+    "src/modules/dokumentation/repository.js:988"
    ],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:986 (Verlauf dokumentation_regeln_geaendert)"
+    "src/modules/dokumentation/repository.js:991 (Verlauf dokumentation_regeln_geaendert)"
    ],
    "ecrit": [
     {
@@ -1286,14 +1286,14 @@
     "dokumentation.erstellen"
    ],
    "profil": "chefin",
-   "droit": "src/modules/dokumentation/repository.js:967 hatRecht('sonder.doku_schwellen') → supabase/migrations/20261029130000_r33_doku_schwellen_recht.sql:20-26 (administrator, geschaeftsfuehrung)",
+   "droit": "src/modules/dokumentation/repository.js:972 hatRecht('sonder.doku_schwellen') → supabase/migrations/20261029130000_r33_doku_schwellen_recht.sql:20-26 (administrator, geschaeftsfuehrung)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:986",
+     "ou": "src/modules/dokumentation/repository.js:991",
      "quoi": "dokumentation_regeln_geaendert (vorher/nachher)",
      "devrait": false
     }
@@ -1305,7 +1305,7 @@
     "erkannt": null,
     "brancher": "réglage humain par nature ; rendre les seuils actifs en les faisant lire par un Wächter (voir trous)"
    },
-   "signal_aus": "Verlauf dokumentation_regeln_geaendert (src/modules/dokumentation/repository.js:986)",
+   "signal_aus": "Verlauf dokumentation_regeln_geaendert (src/modules/dokumentation/repository.js:991)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -1323,7 +1323,7 @@
    "stufen": {
     "1": {
      "tut": "Réglage humain, Verlauf",
-     "pfad": "src/modules/dokumentation/repository.js:986"
+     "pfad": "src/modules/dokumentation/repository.js:991"
     },
     "2": {
      "tut": "Proposer un seuil mesuré",
@@ -1401,12 +1401,12 @@
   {
    "id": "dokumentation.monatArchivieren",
    "titre_de": "Monatsbücher aller Abteilungen beim Monatsabschluss endgültig archivieren",
-   "fichier_ligne": "src/modules/dokumentation/repository.js:1254",
+   "fichier_ligne": "src/modules/dokumentation/repository.js:1259",
    "appels": [],
    "autres_lieux": [
-    "src/modules/dokumentation/repository.js:1261 (archivieren endgültig → sSeriell/sSet l.1223-1225)",
-    "src/modules/dokumentation/repository.js:1267 (fassung ohneBetraege)",
-    "src/modules/dokumentation/repository.js:1281 (Verlauf dokumentation_monat_archiviert)",
+    "src/modules/dokumentation/repository.js:1266 (archivieren endgültig → sSeriell/sSet l.1223-1225)",
+    "src/modules/dokumentation/repository.js:1272 (fassung ohneBetraege)",
+    "src/modules/dokumentation/repository.js:1286 (Verlauf dokumentation_monat_archiviert)",
     "src/modules/abschluss/repository.js:290 (appel au Monatsabschluss)"
    ],
    "ecrit": [
@@ -1432,13 +1432,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/dokumentation/repository.js:1281",
+     "ou": "src/modules/dokumentation/repository.js:1286",
      "quoi": "dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/dokumentation/repository.js:1269",
+     "ou": "src/modules/dokumentation/repository.js:1274",
      "quoi": "une Abteilung en échec n'est dite qu'au Verlauf ; personne n'est sonné",
      "devrait": true
     }
@@ -1450,15 +1450,15 @@
     "erkannt": "src/modules/abschluss/repository.js:290",
     "brancher": ""
    },
-   "signal_aus": "Verlauf dokumentation_monat_archiviert (src/modules/dokumentation/repository.js:1281)",
+   "signal_aus": "Verlauf dokumentation_monat_archiviert (src/modules/dokumentation/repository.js:1286)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/abschluss/repository.js:290 → src/modules/dokumentation/repository.js:1254-1278"
+    "beleg": "src/modules/abschluss/repository.js:290 → src/modules/dokumentation/repository.js:1259-1278"
    },
    "stufen": {
     "1": {
      "tut": "Archive seul les livres du mois",
-     "pfad": "src/modules/dokumentation/repository.js:1261"
+     "pfad": "src/modules/dokumentation/repository.js:1266"
     },
     "ref": "keiner",
     "regler": "aucun niveau lu : suit toujours le Monatsabschluss"
@@ -15954,7 +15954,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/tagesbericht/components/StammEditor.jsx:416 (inhaber d'une fonction à une date)",
-      "src/modules/tagesbericht/components/Signale.jsx:167 (Funktion unbesetzt)"
+      "src/modules/tagesbericht/components/Signale.jsx:168 (Funktion unbesetzt)"
      ],
      "schwelle": "fonction sans titulaire haupt à partir de demain et un Vertretung de rang 1 existe → préparer l'Übergabe (aperçu) ; jamais de création de fonction ni d'archivage seuls",
      "sichtbar": "aperçu « Was sich ändert » prêt + cloche Leitung",
@@ -17919,10 +17919,10 @@
   {
    "id": "tagesbericht.vorratAlsAufgabe",
    "titre_de": "Fakt aus dem Wochenvorrat als Aufgabe anlegen",
-   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:120",
+   "fichier_ligne": "src/modules/tagesbericht/components/WochenVorrat.jsx:121",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/WochenVorrat.jsx:128",
+    "src/modules/tagesbericht/components/WochenVorrat.jsx:129",
     "src/modules/koordination/hooks.js:89",
     "src/modules/koordination/repository.js:250"
    ],
@@ -17935,7 +17935,7 @@
      "cible": "koordinationRepository.todoSpeichern → Todo (refTabelle entscheidungen, refId = id du fait)"
     }
    ],
-   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:167",
+   "ecran": "Mein Tagesbericht › KW › Wochenvorrat src/modules/tagesbericht/components/WochenVorrat.jsx:168",
    "bouton": "« Als Aufgabe »",
    "declencheur": "clic",
    "suivants": [],
@@ -17959,7 +17959,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:130",
+     "ou": "src/modules/tagesbericht/components/WochenVorrat.jsx:131",
      "quoi": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
      "devrait": false
     }
@@ -17967,7 +17967,7 @@
    "ereignis": {
     "art": "db",
     "was": "un fait de la file des décisions concerne une fonction portée cette KW",
-    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:106 (entscheidungenFuer à l'affichage seulement)"
+    "erkannt": "src/modules/tagesbericht/components/WochenVorrat.jsx:107 (entscheidungenFuer à l'affichage seulement)"
    },
    "signal_aus": "tâche dans la TodoEcke",
    "auto": {
@@ -20495,7 +20495,7 @@
    },
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1445",
+    "beleg": "src/modules/dokumentation/repository.js:1450",
     "soll": "—"
    },
    "weiter_ausloesung": [],
@@ -20528,7 +20528,7 @@
    },
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:983",
+    "beleg": "src/modules/dokumentation/repository.js:988",
     "soll": "—"
    },
    "weiter_ausloesung": [],
@@ -20561,7 +20561,7 @@
    },
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1281",
+    "beleg": "src/modules/dokumentation/repository.js:1286",
     "soll": "—"
    },
    "weiter_ausloesung": [],
@@ -21455,7 +21455,7 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:106 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:116 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
@@ -25796,23 +25796,23 @@
     "src/modules/dokumentation/repository.js:486",
     "src/modules/dokumentation/repository.js:604",
     "src/modules/dokumentation/repository.js:616",
-    "src/modules/dokumentation/repository.js:755",
-    "src/modules/dokumentation/repository.js:783",
-    "src/modules/dokumentation/repository.js:808",
-    "src/modules/dokumentation/repository.js:809",
+    "src/modules/dokumentation/repository.js:759",
+    "src/modules/dokumentation/repository.js:788",
+    "src/modules/dokumentation/repository.js:813",
     "src/modules/dokumentation/repository.js:814",
-    "src/modules/dokumentation/repository.js:1389"
+    "src/modules/dokumentation/repository.js:819",
+    "src/modules/dokumentation/repository.js:1394"
    ],
    "raison": "Lectures des collecteurs/lecteurs (projekte liste/nachtraege/kataloge, planung listWeeks/readWeek, verwaltung/antraege/statistik uebersicht, entscheidungen, wirtschaftRegeln) et meldungenVomTyp (idempotence de l'envoi).",
    "lot": "anschlaege1"
   },
   {
    "appels": [
-    "src/modules/dokumentation/repository.js:717",
-    "src/modules/dokumentation/repository.js:722",
-    "src/modules/dokumentation/repository.js:734",
-    "src/modules/dokumentation/repository.js:802",
-    "src/modules/dokumentation/repository.js:803"
+    "src/modules/dokumentation/repository.js:719",
+    "src/modules/dokumentation/repository.js:724",
+    "src/modules/dokumentation/repository.js:736",
+    "src/modules/dokumentation/repository.js:807",
+    "src/modules/dokumentation/repository.js:808"
    ],
    "raison": "paie — hors dissection : lectures de lohnMonateLesen (bueroRepository, sonderfallRepository, fuhrparkAbzugRepository.bestaetigte, kraftstoffRepository.lohnabzuege) et lohnkostenRepository.liste ; modules lohn non ouverts.",
    "lot": "anschlaege1"
@@ -27655,7 +27655,7 @@
   },
   {
    "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
-   "beleg": "src/modules/dokumentation/repository.js:977",
+   "beleg": "src/modules/dokumentation/repository.js:982",
    "lot": "anschlaege1"
   },
   {
@@ -28450,7 +28450,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1776)."
+   "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1777)."
   },
   {
    "lot": "projekte2",

@@ -357,7 +357,7 @@
     [
      1,
      150,
-     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -382,7 +382,7 @@
     [
      710,
      860,
-     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      861,
@@ -392,7 +392,7 @@
     [
      1011,
      1202,
-     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
+     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -906,7 +906,16 @@
     ]
    ]
   },
-  "src/modules/projekte/components/ProjektAuftrag.jsx": {"lignes": 72, "tranches": [[1, 72, "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."]]},
+  "src/modules/projekte/components/ProjektAuftrag.jsx": {
+   "lignes": 72,
+   "tranches": [
+    [
+     1,
+     72,
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
   "src/modules/projekte/components/ProjektStammdaten.jsx": {
    "lignes": 29,
    "tranches": [
@@ -988,12 +997,12 @@
    ]
   },
   "src/modules/projekte/components/ProjekteLage.jsx": {
-   "lignes": 33,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     33,
-     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+     39,
+     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
     ]
    ]
   },
@@ -1094,6 +1103,26 @@
      1,
      47,
      "Neuf, lu en entier le 23.12 : les factures du projet que le LV ne connaît pas encore ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjektSpur1223.jsx": {
+   "lignes": 35,
+   "tranches": [
+    [
+     1,
+     35,
+     "Neuf, lu en entier le 24.12 : le plan à venir d'un projet et la trace d'un Nachtrag (spur1223.js) ; plan pas lu en entier : rien ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/spur1223.js": {
+   "lignes": 38,
+   "tranches": [
+    [
+     1,
+     38,
+     "Neuf, lu en entier le 24.12 : clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223 : lit la vorschau de projektIst et le verlauf du Nachtrag ; pur, aucune écriture, aucun droit."
     ]
    ]
   }
@@ -4459,7 +4488,13 @@
    "raison": "Mémoire anti-rafale des cloches LV (src/modules/projekte/lvGesendet.js:4) : technique du Wächter"
   }
  ],
- "lectures": [{"appels": ["src/modules/projekte/lnVersand/lnVersandDaten.js:71"], "raison": "RPC ln_mail_absender_heute_1223 : qui est absent aujourd'hui parmi les adresses d'envoi (lecture)"},
+ "lectures": [
+  {
+   "appels": [
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+   ],
+   "raison": "RPC ln_mail_absender_heute_1223 : qui est absent aujourd'hui parmi les adresses d'envoi (lecture)"
+  },
   {
    "appels": [
     "src/modules/projekte/components/AkteAnsicht.jsx:206"

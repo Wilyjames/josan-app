@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6293 |
+| fichiers lus | 6304 |
 | fonctions qui écrivent | 752 |
 | gestes (atteints par un écran) = Schritte | 454 |
 | tâches du système (aucun écran) | 298 |
@@ -38,7 +38,7 @@
 | statistiker | 15 |
 | kraftstoff | 14 |
 | fuhrpark | 21 |
-| verwaltung | 94 |
+| verwaltung | 92 |
 | lohn | 1 |
 | material | 24 |
 | lnb | 24 |
@@ -46,7 +46,7 @@
 | unterkunft | 26 |
 | fahrgemeinschaft | 21 |
 | qm | 5 |
-| mitarbeiter | 19 |
+| mitarbeiter | 21 |
 | jedes | 104 |
 | — | 1 |
 
@@ -67,8 +67,8 @@
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
 |  anschlaege Repository Roh | 1. Aendern | `src/modules/anschlaege/repository.js:213` | `src/modules/anschlaege/components/SchwarzesBrett.jsx:257` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (module, `src/lib/roles.js:1372`) |
-|  anschlaege Repository Roh | 2. Lesung Zuruecknehmen | `src/modules/anschlaege/repository.js:298` | `src/modules/anschlaege/components/SchwarzesBrett.jsx:120` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (module, `src/lib/roles.js:1372`) |
-|  anschlaege Repository Roh | 3. Als Gelesen | `src/modules/anschlaege/repository.js:420` | `src/modules/anschlaege/components/SchwarzesBrett.jsx:107` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (module, `src/lib/roles.js:1372`) |
+|  anschlaege Repository Roh | 2. Lesung Zuruecknehmen | `src/modules/anschlaege/repository.js:298` | `src/modules/anschlaege/components/MaAnschlaege.jsx:83` | mitarbeiter | — | anschlaege (module, `src/lib/roles.js:1372`) |
+|  anschlaege Repository Roh | 3. Als Gelesen | `src/modules/anschlaege/repository.js:420` | `src/modules/anschlaege/components/MaAnschlaege.jsx:73` | mitarbeiter | — | anschlaege (module, `src/lib/roles.js:1372`) |
 |  anschlaege Repository Roh | 4. Migriere Vom Legacy | `src/modules/anschlaege/repository.js:441` | `src/legacy/App.jsx:1517` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (geste, `src/modules/anschlaege/repository.js:471`) |
 |  anschlaege Repository Roh | 5. Loeschen | `src/modules/anschlaege/repository.js:323` | `src/modules/anschlaege/components/SchwarzesBrett.jsx:208` | verwaltung | teamleiter, einsatzleiter, material, unterkunft, projektmanager | anschlaege (module, `src/lib/roles.js:1372`) |
 
@@ -184,7 +184,7 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:965` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
+|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:969` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
 
 ## Module durchfuehrung
 
