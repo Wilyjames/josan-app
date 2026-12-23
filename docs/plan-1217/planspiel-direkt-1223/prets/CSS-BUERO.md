@@ -1,5 +1,9 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 21 (réunion avec la version d'après) : `c4/app-css-buero-1223` @ 7a288d54bcb (contient les lots 1 à 20)
+Base : `c4/next-tout-1223` @ f21b0020aca, qui contient déjà le lot 20. En plus : WhatsApp à 1024, « bestätigt » passait sous « Tag zurücknehmen », il se lit en entier. CSS critique refait. Aucune clé de plus, aucune migration.
+**Tests** : 58 fichiers sur la première réunion (aff0a2baf50), puis 10 fichiers sur l'état final. Cinq rouges, les mêmes sur aff0a2baf50 sans mes lignes : `agenten-szenario-doppelrolle` ①, `n447`, `n2-faden`, `hint-err-warn-paie` (deux). Planungsassistent et liens « Weiter unten » réessayés dans l'app montée. **Pas joué** : la suite entière, Safari, un vrai écran.
+
 ## PRÊT, lot 20 (Lohn & Gehalt, Stammdaten) : `c4/app-css-buero-1223` @ 1938f3ba2f1 (contient les lots 1 à 19 ; remplace ea4f4c271bf)
 Base : `c4/app-gesamt-1223` @ 1c4424d65ad, fusionnée sans conflit. Même clé, **éteinte** : `css:info_unten_1223`. Aucune migration. Affichage seulement : aucun calcul de paie touché.
 
