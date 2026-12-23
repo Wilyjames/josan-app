@@ -1,6 +1,6 @@
 # Blocages « An 263 Stellen geht es nicht weiter, 1934 warten » : causes, nombres, réparations
 
-Fourche STAU de COORD2, 23.12.2026, **version 2** (13:50). Lecture de production du Chef de 12:50 et comptages SQL en lecture seule entre 12:55 et 13:45. Nombres et causes seulement : aucun nom, aucun motif, aucun montant. Rien n'a été codé, rien n'a été écrit en base.
+Fourche STAU de COORD2, 23.12.2026, **version 2** (13:25). Lecture de production du Chef de 12:50 et comptages SQL en lecture seule entre 12:55 et 13:20. Nombres et causes seulement : aucun nom, aucun motif, aucun montant. Rien n'a été codé, rien n'a été écrit en base.
 
 ## 1. En bref
 
