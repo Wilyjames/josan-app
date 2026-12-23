@@ -48,7 +48,9 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
 
   const keinHaus = Array.isArray(haeuser) && haeuser.length === 0
   const imBett = L(haeuser).flatMap((u) => L(u && u.belegungen).filter((b) => b && !/storn/i.test(txt(b.status)) && jetzt(iso(b.von), iso(b.bis), heute)).map((b) => ({ ma: txt(b.maId), name: txt(b.name) })))
-  if (haus) for (const o of L(haus.objekte)) objekte.push(RAUM[o.stufe] ? { ...o, stufe: RAUM[o.stufe] } : o)
+  // l'écran « Bedarf » juge chaque personne avec son adresse : sa réponse remplace les suppositions du modèle, sinon la même personne compte deux fois
+  const vermutet = (o) => bedarf != null && /^ohne(bett|haus):/.test(txt(o.id))
+  if (haus) for (const o of L(haus.objekte)) if (!vermutet(o)) objekte.push(RAUM[o.stufe] ? { ...o, stufe: RAUM[o.stufe] } : o)
 
   // 1 · les décisions, la plus récente d'abord
   const E = L(entscheidungen).map(zeile).filter((e) => e.von).sort((a, b) => b.von.localeCompare(a.von) || a.id.localeCompare(b.id)), leben = E.filter((e) => !e.zurueck)
@@ -104,7 +106,7 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
 
   // la réponse : des têtes, chacune une fois ; ce qui n'a pas été lu ne devient pas un zéro
   const koepfe = []; for (const p of [...imBett, ...untergebracht]) if (!koepfe.some((q) => selbe(p, q))) koepfe.push(p)
-  const n = koepfe.length, m = objekte.filter((o) => o.stufe === 'bedarf' && o.art === 'person').length
+  const n = koepfe.length, m = new Set(objekte.filter((o) => o.stufe === 'bedarf' && o.art === 'person').map((o) => L(o.links).find((x) => /^mitarbeiter:/.test(x)) || norm(o.name))).size
   const antwort = entscheidungen == null || haeuser == null ? 'Wer heute untergebracht ist, wurde nicht vollständig gelesen.'
     : `${n === 0 ? 'Heute ist niemand' : n === 1 ? '1 Person ist heute' : `${n} Personen sind heute`} untergebracht.${m ? ` Bei ${mehr(m, 'Person', 'Personen')} ist der Bedarf zu klären.` : ''}${keinHaus ? ' Häuser und Betten sind in der App noch nicht erfasst.' : ''}`
   if (keinHaus) hinweise.push('In der App ist noch kein Haus, kein Zimmer und kein Bett angelegt.')
