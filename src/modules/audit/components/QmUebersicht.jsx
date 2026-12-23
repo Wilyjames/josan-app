@@ -324,6 +324,12 @@ const BeiAnderen = ({ n }) => (n ? <p className="qmu-leer" data-anker="qm.bei-an
 
 /** Sous la clé : la question et ses cas d'abord ; les phases et les espaces, qui comptent autrement les mêmes faits, sont dessous, fermés. */
 const falten = (zu, risiko, inhalt) => (zu ? <details className="qmu-rest" data-anker="qm.weitere"><summary className="qmu-rest-t">{tt("Nach Risiko, Phasen und Räumen")}</summary>{risiko}{inhalt}</details> : inhalt);
+/** Sous la clé : les demandes que d'autres décident, fermées, avec leur nombre (le même tri que les deux listes) ; pas encore lues : dit, jamais 0. */
+const wartend = (l, art, zeit) => (l || []).filter((a) => { const x = antwortLage({ art, status: a && a.status, ts: zeit(a) }, { jetzt: new Date() }); return x.offen && x.wartetAuf === "haus"; }).length;
+function AntraegeZu({ anfragen, antraege, children }) {
+  const n = anfragen == null || antraege == null ? null : wartend(anfragen, "tankanfrage", (a) => a && a.createdAt) + wartend(antraege.filter((a) => a && a.typ === "urlaub" && abwesenheitUnentschieden(a.status)), "antrag", antragZeit);
+  return <details className="qmu-rest" data-anker="qm.antraege"><summary className="qmu-rest-t">{tt("Anträge, die andere entscheiden")}: {n === null ? tt("wird gelesen") : n ? `${n} ${tt("offen")}` : tt("keine")}</summary>{children}</details>;
+}
 
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
   anfragen = null, antraege = null, parcours = null }) {
@@ -516,10 +522,11 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            faute que cet ecran refuse ailleurs (« un zero et un inconnu ne se
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
-      {kennzahlenAn ? <AuditKennzahlenKarte /> : null}
-      <NachfassTankanfragen profil={profil} anfragen={anfragen} />
+      {neu ? <AntraegeZu anfragen={anfragen} antraege={antraege}><NachfassTankanfragen profil={profil} anfragen={anfragen} /><NachfassUrlaub profil={profil} antraege={antraege} /></AntraegeZu> : null}
+      {!kennzahlenAn ? null : neu ? <details className="qmu-rest" data-anker="qm.kennzahlen-zu"><summary className="qmu-rest-t">{tt("Kennzahlen für das Audit")}</summary><AuditKennzahlenKarte /></details> : <AuditKennzahlenKarte />}
+      {neu ? null : <NachfassTankanfragen profil={profil} anfragen={anfragen} />}
       {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
-      <NachfassUrlaub profil={profil} antraege={antraege} />
+      {neu ? null : <NachfassUrlaub profil={profil} antraege={antraege} />}
     </div>
   );
 }

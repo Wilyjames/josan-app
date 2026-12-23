@@ -2352,8 +2352,8 @@
       "appels": [
         "src/modules/koordination/components/GfCockpit.jsx:218",
         "src/modules/koordination/components/TeamleiterBereich.jsx:1588",
-        "src/modules/koordination/sichten.js:259",
-        "src/modules/koordination/sichten.js:338",
+        "src/modules/koordination/sichten.js:262",
+        "src/modules/koordination/sichten.js:341",
         "src/modules/koordination/gfKontrolle.js:81",
         "src/modules/koordination/logic.js:326",
         "src/modules/koordination/logic.js:785"

@@ -352,16 +352,21 @@
    ]
   },
   "src/modules/projektierung/schalter.js": {
-   "lignes": 313,
+   "lignes": 319,
    "tranches": [
     [
      1,
      300,
-     "Interrupteurs du module lus dans la carte read_from (schalterAn, relue toutes les 5 min) : projektierung:modul et ses sous-clés (kasten_sipla, abgleich_melden = cloche d'Abgleich, hinweis_bearbeiten, lesung_erweitert, fa_nur_abschnitt1, fa_telefon_merken, lageplan_haus_1117, lageplan_behalten, schichten_serie, material_hausregeln, besetzung_vorschlag, heute_zu_tun, neue_fassung, pruefer_person_glocke_1130, unterschriften, fa/lf_abschnitt1…) toutes ÉTEINTES par défaut ; projektierungDarf = darfSchreiben(\"plan\") ; menu inséré avant « Mein Konto ». Ce sont des clés d'écran, pas des niveaux d'autonomie : aucune ne lit selbststaendigkeit_bereich « projekte »."
+     "Interrupteurs du module lus dans la carte read_from (schalterAn, relue toutes les 5 min) : projektierung:modul et ses sous-clés (kasten_sipla, abgleich_melden = cloche d'Abgleich, hinweis_bearbeiten, lesung_erweitert, fa_nur_abschnitt1, fa_telefon_merken, lageplan_haus_1117, lageplan_behalten, schichten_serie, material_hausregeln, besetzung_vorschlag, heute_zu_tun, neue_fassung, pruefer_person_glocke_1130, unterschriften, fa/lf_abschnitt1…) toutes ÉTEINTES par défaut ; projektierungDarf = darfSchreiben(\"plan\") ; menu inséré avant « Mein Konto ». Ce sont des clés d'écran, pas des niveaux d'autonomie : aucune ne lit selbststaendigkeit_bereich « projekte ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     313,
+     306,
+     "Interrupteurs du module lus dans la carte read_from (schalterAn, relue toutes les 5 min) : projektierung:modul et ses sous-clés (kasten_sipla, abgleich_melden = cloche d'Abgleich, hinweis_bearbeiten, lesung_erweitert, fa_nur_abschnitt1, fa_telefon_merken, lageplan_haus_1117, lageplan_behalten, schichten_serie, material_hausregeln, besetzung_vorschlag, heute_zu_tun, neue_fassung, pruefer_person_glocke_1130, unterschriften, fa/lf_abschnitt1…) toutes ÉTEINTES par défaut ; projektierungDarf = darfSchreiben(\"plan\") ; menu inséré avant « Mein Konto ». Ce sont des clés d'écran, pas des niveaux d'autonomie : aucune ne lit selbststaendigkeit_bereich « projekte ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     307,
+     319,
      "Dernières clés : km_dreistellig (affichage seul) et abschnitt1_offen (toutes les lignes de l'Abschnitt 1 ouvertes à la saisie), éteintes par défaut, sous projektierung:modul. Lecture seule de la carte, aucune écriture."
     ]
    ]
@@ -482,12 +487,12 @@
    ]
   },
   "src/modules/projektierung/sprung.js": {
-   "lignes": 170,
+   "lignes": 171,
    "tranches": [
     [
      1,
-     170,
-     "Saut en mémoire vers un dossier (aucune clé de stockage) : sprungAnfordern/Abonnieren/Nehmen avec péremption 60 s, sprungEintrag (dossier par id ou le plus récent du numéro), springen via oeffneZiel, sprungAusMeldung « PRÊT, PAS POSÉ » : le clic de la cloche projektierung_erinnerung n'ouvre pas encore le dossier ; qualisMerken (registre des titres déposé par la coque). Technique de navigation, aucune écriture métier."
+     171,
+     "Saut en mémoire vers un dossier (aucune clé de stockage) : sprungAnfordern/Abonnieren/Nehmen avec péremption 60 s, sprungEintrag (dossier par id ou le plus récent du numéro), springen via oeffneZiel, sprungAusMeldung « PRÊT, PAS POSÉ » : le clic de la cloche projektierung_erinnerung n'ouvre pas encore le dossier ; qualisMerken (registre des titres déposé par la coque). Technique de navigation, aucune écriture métier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -632,22 +637,27 @@
    ]
   },
   "src/modules/projektierung/weitereProjektierungen.js": {
-   "lignes": 826,
+   "lignes": 828,
    "tranches": [
     [
      1,
      300,
-     "Le reste de la Projektierung (calcul pur): sources DGUV/Vordruck/Lastenheft/Signalbuch, PARAMETER_WEITERE (wert null = à saisir, min/max de règle), regelwerkWeitere (valeur hors règle = verstoss, jamais appliquée), Gefahrenbereich Anhang 1, gleisabstandPruefung, raumPruefung (sans valeur: ok null, aucune alerte supposée). Aucune écriture."
+     "Le reste de la Projektierung (calcul pur): sources DGUV/Vordruck/Lastenheft/Signalbuch, PARAMETER_WEITERE (wert null = à saisir, min/max de règle), regelwerkWeitere (valeur hors règle = verstoss, jamais appliquée), Gefahrenbereich Anhang 1, gleisabstandPruefung, raumPruefung (sans valeur: ok null, aucune alerte supposée). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     600,
-     "postenplan (Außenposten côté sûr si sicht manque, Zwischenposten null sans postenVerbindungM, places en vorschlag), absperrposten (1 par Versicherten par défaut, >1 à justifier), festeAbsperrungPlanung (1,90 m, 120/160 km/h, Holm 3,20 m, ouvertures), sperrsignale Sh 2 (renvoi Betra), schutzabstand, oberleitung (El 6 vorschlag, Erdung à saisir). Pur."
+     301,
+     "Le reste de la Projektierung (calcul pur): sources DGUV/Vordruck/Lastenheft/Signalbuch, PARAMETER_WEITERE (wert null = à saisir, min/max de règle), regelwerkWeitere (valeur hors règle = verstoss, jamais appliquée), Gefahrenbereich Anhang 1, gleisabstandPruefung, raumPruefung (sans valeur: ok null, aucune alerte supposée). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     302,
      601,
-     826,
-     "tunnelPruefung, hochgeschwindigkeit, selbstsicherung (≤3 Versicherte), gleisquerung (20 s), wegZurArbeitsstelle (2.11), weitereVon assemble tout et remonte les Hinweise par voie, arbeitsortVon. Calcul pur, aucun geste ni écriture, aucun réglage d'autonomie lu."
+     "postenplan (Außenposten côté sûr si sicht manque, Zwischenposten null sans postenVerbindungM, places en vorschlag), absperrposten (1 par Versicherten par défaut, >1 à justifier), festeAbsperrungPlanung (1,90 m, 120/160 km/h, Holm 3,20 m, ouvertures), sperrsignale Sh 2 (renvoi Betra), schutzabstand, oberleitung (El 6 vorschlag, Erdung à saisir). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     602,
+     828,
+     "tunnelPruefung, hochgeschwindigkeit, selbstsicherung (≤3 Versicherte), gleisquerung (20 s), wegZurArbeitsstelle (2.11), weitereVon assemble tout et remonte les Hinweise par voie, arbeitsortVon. Calcul pur, aucun geste ni écriture, aucun réglage d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

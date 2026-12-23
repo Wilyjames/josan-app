@@ -10,6 +10,7 @@ import { teileAusApp } from "../../zwillingNeu/kern/teile.js";
 import { Zn, ZnAbschnitt, ZnListe, ZnTitel } from "../../zwillingNeu/kern/Karten.jsx";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { Reihe } from "../../zwillingNeu/mein/Reihe.jsx";
+import "../../zwillingNeu/mein/mein.css";
 import { gemesseneRegeln, zustandAbonnieren, zustandAn, zustandStand, zustandVersion } from "../../zwillingZustand/zustand.js";
 import { useAbweichungenWelt } from "../hooks.js";
 import { qmLeitwerk } from "../qmLeitwerk.js";
@@ -22,31 +23,35 @@ import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
 
 const WARTEN_MS = 20 * 1000;
 
-/** Pur (bancs, scènes) : `leitwerk` = ce que rend qmLeitwerk. `laedt` : d'autres cas arrivent encore ; avant la fin, ni réponse ni « rien », et un nombre dit « bisher ». */
+/** Pur (bancs, scènes) : `leitwerk` = ce que rend qmLeitwerk. `laedt` : d'autres cas arrivent encore ; avant la fin, ni « rien » ni « Ja », et un nombre dit « bisher » ; un « Nein » trouvé reste vrai, il se dit tout de suite.
+ *  Premier écran court (Chef, 19:40) : la réponse et les cinq premières lignes de la première partie qui a des cas ; les autres parties sont fermées dessous, avec leur nombre. */
 export function QmTafelSicht({ leitwerk: q, heute, profil = "qm", laedt = false, teilweise = false, spaeter = null, meldung = null, nachfassen = null, oeffnen }) {
   const hin = (ziel, x) => { if (x && x.vorlage) vorlageLegen(x.vorlage); return oeffnen(ziel, x); };
+  const teile = [...q.teile, ...(spaeter ? spaeter.teile : [])].sort((a, b) => (a.teil || 9) - (b.teil || 9)), vorn = teile.find((t) => t.zahl) || teile[0];
+  const teil = (t) => t.teil === 7 ? <Zahlen key={7} t={t} /> : <Teil key={t.teil} t={t} auf={t === vorn} heute={heute} profil={profil} laedt={t.teil === 4 || t.teil === 6 ? spaeter.laedt : laedt} nachfassen={nachfassen} oeffnen={hin} />;
   return (
     <Zn data-schirm="qm" data-anker="qm.tafel" data-lage={q.lage}>
       <ZnTitel>{tt("Läuft alles so, wie es soll?")}</ZnTitel>
-      <p className="zn-satz" role="status" data-anker="qm.antwort"><b>{tt(laedt ? "Wird noch gelesen …" : q.satz)}</b></p>
+      <p className="zn-satz" role="status" data-anker="qm.antwort"><b>{tt(laedt && q.lage !== "rot" ? "Wird noch gelesen …" : q.satz)}</b>{laedt && q.lage === "rot" ? ` ${tt("Weitere Fälle werden noch gelesen …")}` : ""}</p>
       {teilweise && !laedt && q.n !== null ? <p className="zn-hinweis" data-anker="qm.teilweise">{tt("Nicht alles ist gelesen. Es können mehr Fälle sein.")}</p> : null}
       {meldung ? <p className="zn-hinweis" style={{ position: "sticky", top: "4.5rem", zIndex: 2, background: "var(--zn-flaeche)" }} role={meldung.ok ? "status" : "alert"} data-anker="qm.meldung">{tt(meldung.text)}</p> : null}
-      {[...q.teile, ...(spaeter ? spaeter.teile : [])].sort((a, b) => (a.teil || 9) - (b.teil || 9)).map((t) => t.teil === 7 ? <Zahlen key={7} t={t} /> : <Teil key={t.teil} t={t} heute={heute} profil={profil} laedt={t.teil === 4 || t.teil === 6 ? spaeter.laedt : laedt} nachfassen={nachfassen} oeffnen={hin} />)}
+      {vorn ? teil(vorn) : null}
+      <div className="zn-fach">{teile.filter((t) => t !== vorn).map(teil)}</div>
     </Zn>
   );
 }
-function Teil({ t, heute, profil, laedt, nachfassen, oeffnen }) {
-  return <ZnAbschnitt data-anker={`qm.teil.${t.teil}`} titel={tt(t.name)} neben={t.zahl ? `${laedt ? `${tt("bisher")} ` : ""}${t.zahl} ${tt(t.zahl === 1 ? "Fall" : "Fälle")}${t.ue ? `, ${t.ue} ${tt("überfällig")}` : ""}` : null}>
-        {!t.gelesen || (laedt && !t.zahl) ? <p className="zn-hinweis">{tt(laedt ? "Wird noch gelesen …" : "Nicht gelesen")}</p>
-          : t.zahl ? <ZnListe eintraege={t.faelle.map((f) => zeileVon(f, heute, profil, nachfassen))} vorn={t.teil === 1 ? 5 : 3} oeffnen={oeffnen} />
-            : <p className="zn-satz">{tt(t.leer)}</p>}
-      </ZnAbschnitt>;
+function Teil({ t, auf, heute, profil, laedt, nachfassen, oeffnen }) {
+  const neben = t.zahl ? `${laedt ? `${tt("bisher")} ` : ""}${t.zahl} ${tt(t.zahl === 1 ? "Fall" : "Fälle")}${t.ue ? `, ${t.ue} ${tt("überfällig")}` : ""}` : laedt ? tt("wird gelesen") : t.gelesen ? tt("nichts offen") : tt("nicht gelesen");
+  const inhalt = !t.gelesen || (laedt && !t.zahl) ? <p className="zn-hinweis">{tt(laedt ? "Wird noch gelesen …" : "Nicht gelesen")}</p>
+    : t.zahl ? <ZnListe eintraege={t.faelle.map((f) => zeileVon(f, heute, profil, nachfassen))} oeffnen={oeffnen} /> : <p className="zn-satz">{tt(t.leer)}</p>;
+  return auf ? <ZnAbschnitt data-anker={`qm.teil.${t.teil}`} titel={tt(t.name)} neben={neben}>{inhalt}</ZnAbschnitt> : <Zu nr={t.teil} name={t.name} neben={neben}>{inhalt}</Zu>;
 }
+const Zu = ({ nr, name, neben, children }) => <details className="zn-mehr zn-zu" data-anker={`qm.teil.${nr}`}><summary><span>{tt(name)}</span>{neben ? <small>{neben}</small> : null}</summary><div>{children}</div></details>;
 /** « Diese Woche in Zahlen » : chaque nombre avec son unité et la semaine d'avant ; rien à mesurer se dit en phrase. */
 function Zahlen({ t }) {
-  return <ZnAbschnitt data-anker="qm.teil.7" titel={tt(t.name)}>
+  return <Zu nr={7} name={t.name} neben={t.gelesen ? "" : tt("nicht gelesen")}>
     {!t.gelesen ? <p className="zn-hinweis">{tt("Nicht gelesen")}</p> : <ul className="zn-reihen">{t.zahlen.map((z) => <Reihe key={z.name} was={tt(z.name)} unter={z.wert === null ? tt(z.leer) : `${z.wert.toLocaleString("de-DE")} ${tt(z.einheit)}${z.vorwoche === null ? "" : ` · ${tt("letzte Woche")} ${z.vorwoche}`}`} />)}</ul>}
-  </ZnAbschnitt>;
+  </Zu>;
 }
 
 /** `welt` : seulement pour l'écran qui n'a pas encore la file du serveur ; sinon la même file que la ville. */

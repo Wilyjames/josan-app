@@ -103,6 +103,6 @@ describe("hotfix 13.11 (2e passe) · Josan warnt vor dans « Heute zuerst »", (
   it("App ne monte plus la grosse carte à part : elle passe les lignes à la Lage", () => {
     const app = fs.readFileSync(path.join(process.cwd(), "src/legacy/App.jsx"), "utf8");
     expect(app).not.toMatch(/<JosanVorwarnung\b/);
-    expect(app).toMatch(/<LageSchirm ohneTag=\{lageNeu\} drole=\{drole\} warnungen=\{vorwarnZeilen\(\{drole,week,/);
+    expect(app).toMatch(/<LageSchirm ohneTag=\{lageNeu\} teil=\{teil\} drole=\{drole\} warnungen=\{vorwarnZeilen\(\{drole,week,/);
   });
 });

@@ -26,7 +26,7 @@
   "n_gestes": 242,
   "n_ablaeufe": 111,
   "n_techniques": 49,
-  "n_lectures": 150,
+  "n_lectures": 152,
   "decompte_profils": {
    "projektmanager": 37,
    "mitarbeiter": 31,
@@ -1662,7 +1662,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/ErloesMehrfach.jsx:97 (vorschlaegeFuerSchicht)",
+      "src/modules/ln/components/ErloesMehrfach.jsx:98 (vorschlaegeFuerSchicht)",
       "src/modules/ln/components/ErloesSchirm.jsx:51 (ausgangNummern)"
      ],
      "schwelle": "une seule facture du Rechnungsausgang porte l'A-Nr. de la Schicht et la Schicht n'a pas encore de numéro",
@@ -1674,7 +1674,7 @@
    "stufen": {
     "1": {
      "tut": "l'écran propose les numéros de même A-Nr., l'humain pose",
-     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:97"
+     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:98"
     },
     "2": {
      "tut": "proposition prête",
@@ -1738,7 +1738,7 @@
    "ereignis": {
     "art": "db",
     "was": "facture stornée dans le Rechnungsausgang (isRegStorno) encore posée sur une Schicht",
-    "erkannt": "src/modules/ln/components/ErloesMehrfach.jsx:72 (affichage « storniert » seulement)",
+    "erkannt": "src/modules/ln/components/ErloesMehrfach.jsx:73 (affichage « storniert » seulement)",
     "brancher": "à l'import du registre, détecter les numéros storniert posés et prévenir lnb"
    },
    "signal_aus": "aucun (toast) ; Verlauf au repository",
@@ -1747,7 +1747,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/ErloesMehrfach.jsx:72"
+      "src/modules/ln/components/ErloesMehrfach.jsx:73"
      ],
      "schwelle": "numéro storniert dans le registre",
      "sichtbar": "puce retirée et ligne au Verlauf avec la raison « storniert »",
@@ -1757,7 +1757,7 @@
    "stufen": {
     "1": {
      "tut": "affiche « storniert » sur la puce",
-     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:75"
+     "pfad": "src/modules/ln/components/ErloesMehrfach.jsx:76"
     },
     "2": {
      "tut": "proposer le retrait",
@@ -2597,7 +2597,7 @@
    "fichier_ligne": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
    "appels": [
     "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
-    "src/modules/ln/rechnungRepository.js:416"
+    "src/modules/ln/rechnungRepository.js:420"
    ],
    "autres_lieux": [
     "src/modules/ln/components/ZahlungseingangFeld.jsx:21 (appelant, lot ln1)"
@@ -2608,12 +2608,12 @@
      "cible": "state:rechnungzuordnung (bezahltAm) via rechnungRepository.bezahltSetzen"
     }
    ],
-   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:493 (onglet Rechnungen)",
+   "ecran": "ZahlungseingangFeld dans RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:503 (onglet Rechnungen)",
    "bouton": "« 💶 Zahlungseingang » (ou ↩ pour retirer)",
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:425 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
+   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
    "peutAussi": [
     "master",
     "chefin"
@@ -2657,8 +2657,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/components/RechnungAbgleich.jsx:473 (e.reg.offen)",
-      "src/modules/ln/components/ErloesMehrfach.jsx:72 (statut du registre)"
+      "src/modules/ln/components/RechnungAbgleich.jsx:503 (e.reg.offen)",
+      "src/modules/ln/components/ErloesMehrfach.jsx:73 (statut du registre)"
      ],
      "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",
      "sichtbar": "pastille « bezahlt <date> » + cloche groupée à chefin/lnb",
@@ -2893,7 +2893,7 @@
     "src/modules/ln/anfrageRepository.js:27"
    ],
    "autres_lieux": [
-    "src/modules/ln/hooks.js:745 (lnAnfordern)",
+    "src/modules/ln/hooks.js:744 (lnAnfordern)",
     "src/modules/ln/components/LnManagementView.jsx:733"
    ],
    "ecrit": [
@@ -2954,7 +2954,7 @@
    "stufen": {
     "1": {
      "tut": "lnb clique pour chaque box",
-     "pfad": "src/modules/ln/hooks.js:745"
+     "pfad": "src/modules/ln/hooks.js:744"
     },
     "2": {
      "tut": "proposer",
@@ -2985,8 +2985,8 @@
     "src/modules/ln/anfrageRepository.js:135"
    ],
    "autres_lieux": [
-    "src/modules/ln/hooks.js:827 (Upload durch LN-Management)",
-    "src/modules/ln/hooks.js:786 (aus Datencenter)"
+    "src/modules/ln/hooks.js:826 (Upload durch LN-Management)",
+    "src/modules/ln/hooks.js:785 (aus Datencenter)"
    ],
    "ecrit": [
     {
@@ -3023,18 +3023,18 @@
    "ereignis": {
     "art": "db",
     "was": "LN déposé pour la box (state:ln)",
-    "erkannt": "src/modules/ln/hooks.js:827",
+    "erkannt": "src/modules/ln/hooks.js:826",
     "brancher": "déjà branché"
    },
    "signal_aus": "Verlauf ln_anfrage_erledigt ; cloches retirées",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/ln/hooks.js:827"
+    "beleg": "src/modules/ln/hooks.js:826"
    },
    "stufen": {
     "1": {
      "tut": "fermeture automatique au dépôt",
-     "pfad": "src/modules/ln/hooks.js:827"
+     "pfad": "src/modules/ln/hooks.js:826"
     },
     "ref": "keiner",
     "regler": "aucun : fermeture déjà automatique"
@@ -3247,7 +3247,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:344",
+     "ou": "src/modules/ln/managementRepository.js:346",
      "quoi": "ln_akzeptiert",
      "devrait": false
     },
@@ -3272,7 +3272,7 @@
    "fichier_ligne": "src/modules/ln/hooks.js:334",
    "appels": [
     "src/modules/ln/hooks.js:334",
-    "src/modules/ln/managementRepository.js:344",
+    "src/modules/ln/managementRepository.js:346",
     "src/modules/ln/hooks.js:155"
    ],
    "ecrit": [
@@ -3295,7 +3295,7 @@
    ],
    "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:98 (LnManagementView.jsx:423)",
    "bouton": "« ✓ Akzeptieren »",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "db",
     "was": "state:ln rec st=hochgeladen (dépôt eingereicht) ; cloche ln-eingereicht à dispo:lnb",
@@ -3308,8 +3308,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:329 (schonSo)",
-      "src/modules/ln/managementRepository.js:333 (inzwischenEntschieden, pièce remplacée)",
+      "src/modules/ln/managementRepository.js:331 (schonSo)",
+      "src/modules/ln/managementRepository.js:335 (inzwischenEntschieden, pièce remplacée)",
       "src/modules/ln/hooks.js:346 (hakenTageAkzeptanz, Zeitraum)"
      ],
      "schwelle": "LN eingereicht dont le Zeitraum couvre exactement les jours Ist de la Schicht, nombre de personnes égal au plan, sans Klärung ouverte, prüfscore ≥ seuil réglable",
@@ -3343,13 +3343,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/managementRepository.js:408",
+     "ou": "src/modules/ln/managementRepository.js:410",
      "quoi": "« Entscheidung zurückgenommen » à ma:<id>, wichtig",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:401",
+     "ou": "src/modules/ln/managementRepository.js:403",
      "quoi": "ln_akzeptanz_zurueckgenommen avec motif",
      "devrait": false
     }
@@ -3362,8 +3362,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:366",
    "appels": [
     "src/modules/ln/hooks.js:366",
-    "src/modules/ln/managementRepository.js:401",
-    "src/modules/ln/managementRepository.js:408"
+    "src/modules/ln/managementRepository.js:403",
+    "src/modules/ln/managementRepository.js:410"
    ],
    "ecrit": [
     {
@@ -3381,7 +3381,7 @@
    ],
    "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:171",
    "bouton": "« ↩ Entscheidung zurücknehmen » + Grund",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; rôle exigé par la porte lnRolleFehler (managementRepository.js:193)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; rôle exigé par la porte lnRolleFehler (managementRepository.js:193)",
    "ereignis": {
     "art": "eingabe",
     "was": "erreur d'acceptation constatée (mauvaise Baustelle, page manquante)",
@@ -3394,7 +3394,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:389 (lnRecAkzeptiert)",
+      "src/modules/ln/managementRepository.js:391 (lnRecAkzeptiert)",
       "src/modules/ln/hooks.js:243 (hakenTageZurueck)"
      ],
      "schwelle": "jamais seul : seulement proposer quand le plan de la Schicht a changé après l'acceptation (Ist ≠ Zeitraum du LN)",
@@ -3406,7 +3406,7 @@
    "stufen": {
     "1": {
      "tut": "reprise à la main ; le déposant est prévenu",
-     "pfad": "src/modules/ln/managementRepository.js:408"
+     "pfad": "src/modules/ln/managementRepository.js:410"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -3427,13 +3427,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/managementRepository.js:474",
+     "ou": "src/modules/ln/managementRepository.js:476",
      "quoi": "« Baustelle entfallen — Nachweis wird neu zugeordnet » à ma:<id>, normal",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:466",
+     "ou": "src/modules/ln/managementRepository.js:468",
      "quoi": "ln_entkoppelt",
      "devrait": false
     }
@@ -3446,8 +3446,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:387",
    "appels": [
     "src/modules/ln/hooks.js:387",
-    "src/modules/ln/managementRepository.js:466",
-    "src/modules/ln/managementRepository.js:474"
+    "src/modules/ln/managementRepository.js:468",
+    "src/modules/ln/managementRepository.js:476"
    ],
    "ecrit": [
     {
@@ -3465,7 +3465,7 @@
    ],
    "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:190",
    "bouton": "« Baustelle entfallen » + Grund",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; lnRolleFehler (managementRepository.js:193)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; lnRolleFehler (managementRepository.js:193)",
    "ereignis": {
     "art": "db",
     "was": "Baustelle retirée du Wochenplan alors qu'un LN accepté la couvrait",
@@ -3478,7 +3478,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:453 (rec geprueft exigé)"
+      "src/modules/ln/managementRepository.js:455 (rec geprueft exigé)"
      ],
      "schwelle": "bloc du plan supprimé ou Schicht annulée alors que state:ln porte un rec geprueft sur sa clé",
      "sichtbar": "cloche au Sakra (déjà là) + ligne Mein Zwilling « entkoppelt, à réattribuer »",
@@ -3489,7 +3489,7 @@
    "stufen": {
     "1": {
      "tut": "lnb découple à la main",
-     "pfad": "src/modules/ln/managementRepository.js:474"
+     "pfad": "src/modules/ln/managementRepository.js:476"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -3511,25 +3511,25 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/managementRepository.js:579",
+     "ou": "src/modules/ln/managementRepository.js:581",
      "quoi": "« Leistungsnachweis abgelehnt » + motif traduit à ma:<id>",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/ln/managementRepository.js:592",
+     "ou": "src/modules/ln/managementRepository.js:594",
      "quoi": "Eskalation kritisch au Teamleiter à partir de LN_ESKALATION_SCHWELLE=2",
      "devrait": false
     },
     {
      "type": "cloche",
-     "ou": "src/modules/ln/managementRepository.js:290",
+     "ou": "src/modules/ln/managementRepository.js:292",
      "quoi": "ln_abgelehnt_eskalation à einsatzleiter et projektmanager dès le 1er refus",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:546",
+     "ou": "src/modules/ln/managementRepository.js:548",
      "quoi": "ln_abgelehnt (anzahl, eskalation)",
      "devrait": false
     }
@@ -3542,11 +3542,11 @@
    "fichier_ligne": "src/modules/ln/hooks.js:406",
    "appels": [
     "src/modules/ln/hooks.js:406",
-    "src/modules/ln/managementRepository.js:546",
-    "src/modules/ln/managementRepository.js:579",
-    "src/modules/ln/managementRepository.js:592",
-    "src/modules/ln/managementRepository.js:290",
-    "src/modules/ln/managementRepository.js:301"
+    "src/modules/ln/managementRepository.js:548",
+    "src/modules/ln/managementRepository.js:581",
+    "src/modules/ln/managementRepository.js:594",
+    "src/modules/ln/managementRepository.js:292",
+    "src/modules/ln/managementRepository.js:303"
    ],
    "ecrit": [
     {
@@ -3572,7 +3572,7 @@
    ],
    "ecran": "EintragKarte (LnManagementView.jsx, dialogue de refus)",
    "bouton": "« ✗ Ablehnen » + Grund/Notiz",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "db",
     "was": "state:ln rec hochgeladen dont la pièce est illisible ou les heures divergent",
@@ -3585,8 +3585,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:529 (compteur max écran/magasin)",
-      "src/modules/ln/managementRepository.js:545 (seuil d'escalade)"
+      "src/modules/ln/managementRepository.js:531 (compteur max écran/magasin)",
+      "src/modules/ln/managementRepository.js:547 (seuil d'escalade)"
      ],
      "schwelle": "pièce illisible (score OCR < seuil) ou période hors de la Schicht : refus avec motif catalogue « unleserlich » / « falscher Zeitraum »",
      "sichtbar": "cloche au Sakra avec motif + Verlauf « automatisch »",
@@ -3597,7 +3597,7 @@
    "stufen": {
     "1": {
      "tut": "lnb refuse ; Sakra, einsatzleiter, projektmanager (et teamleiter au 2e) reçoivent la cloche",
-     "pfad": "src/modules/ln/managementRepository.js:579"
+     "pfad": "src/modules/ln/managementRepository.js:581"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -3618,7 +3618,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:660",
+     "ou": "src/modules/ln/managementRepository.js:662",
      "quoi": "ln_neu_zugeordnet (vonKey, zielKey, zielErsetzt)",
      "devrait": false
     },
@@ -3637,8 +3637,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:429",
    "appels": [
     "src/modules/ln/hooks.js:429",
-    "src/modules/ln/managementRepository.js:659",
-    "src/modules/ln/managementRepository.js:660"
+    "src/modules/ln/managementRepository.js:661",
+    "src/modules/ln/managementRepository.js:662"
    ],
    "ecrit": [
     {
@@ -3652,7 +3652,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:476",
    "bouton": "« Neu zuordnen » (choix de la cible)",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "db",
     "was": "rec verdachtFalschZugeordnet ou Baustelle du LN ≠ Baustelle de la clé",
@@ -3665,8 +3665,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:644 (refus si Nachweis au jour cible)",
-      "src/modules/ln/managementRepository.js:647 (statut repris)"
+      "src/modules/ln/managementRepository.js:646 (refus si Nachweis au jour cible)",
+      "src/modules/ln/managementRepository.js:649 (statut repris)"
      ],
      "schwelle": "une seule cible plausible : même Sakra, même semaine, Baustelle nommée sur la pièce, cible sans Nachweis",
      "sichtbar": "Verlauf + ligne Mein Zwilling",
@@ -3677,7 +3677,7 @@
    "stufen": {
     "1": {
      "tut": "réaffectation à la main, Verlauf seul",
-     "pfad": "src/modules/ln/managementRepository.js:660"
+     "pfad": "src/modules/ln/managementRepository.js:662"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -3686,7 +3686,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:476 (setHakenTage, plan)"
+    "src/modules/ln/hooks.js:474 (setHakenTage, plan)"
    ],
    "suivants": [
     "ln.boxZuordnungAufheben",
@@ -3700,13 +3700,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:689",
+     "ou": "src/modules/ln/managementRepository.js:691",
      "quoi": "ln_zeitraum_akzeptiert",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:479",
+     "ou": "src/modules/ln/hooks.js:477",
      "quoi": "« LN-Zeitraum akzeptiert »",
      "devrait": false
     }
@@ -3716,10 +3716,10 @@
    "declencheur": "clic",
    "id": "ln.boxAkzeptieren",
    "titre_de": "Vorschlag Leistungszeitraum akzeptieren (Baustellenbox)",
-   "fichier_ligne": "src/modules/ln/hooks.js:467",
+   "fichier_ligne": "src/modules/ln/hooks.js:465",
    "appels": [
-    "src/modules/ln/hooks.js:467",
-    "src/modules/ln/managementRepository.js:689"
+    "src/modules/ln/hooks.js:465",
+    "src/modules/ln/managementRepository.js:691"
    ],
    "ecrit": [
     {
@@ -3735,9 +3735,9 @@
      "cible": "lnAbrechenbarMelden (hooks.js:478)"
     }
    ],
-   "ecran": "BoxKarte src/modules/ln/components/BoxKarte.jsx:141",
+   "ecran": "BoxKarte src/modules/ln/components/BoxKarte.jsx:143",
    "bouton": "« ✓ Vorschlag akzeptieren »",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "db",
     "was": "box avec LN eingereicht et Vorschlag de Zeitraum (box.vorschlag)",
@@ -3750,8 +3750,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:459 (box.vorschlag.tage)",
-      "src/modules/ln/managementRepository.js:673 (schonSo)"
+      "src/modules/ln/hooks.js:457 (box.vorschlag.tage)",
+      "src/modules/ln/managementRepository.js:675 (schonSo)"
      ],
      "schwelle": "Vorschlag dont les jours = jours zählend de la box et LN déjà geprüft",
      "sichtbar": "cloche abrechenbar + Verlauf",
@@ -3771,7 +3771,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:506 (setHakenTage, plan)"
+    "src/modules/ln/hooks.js:504 (setHakenTage, plan)"
    ],
    "suivants": [
     "ln.boxZuordnungAufheben"
@@ -3789,7 +3789,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:714",
+     "ou": "src/modules/ln/managementRepository.js:716",
      "quoi": "ln_zeitraum_manuell",
      "devrait": false
     }
@@ -3799,10 +3799,10 @@
    "declencheur": "clic",
    "id": "ln.boxManuellZuordnen",
    "titre_de": "Leistungszeitraum manuell zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:497",
+   "fichier_ligne": "src/modules/ln/hooks.js:495",
    "appels": [
-    "src/modules/ln/hooks.js:497",
-    "src/modules/ln/managementRepository.js:714"
+    "src/modules/ln/hooks.js:495",
+    "src/modules/ln/managementRepository.js:716"
    ],
    "ecrit": [
     {
@@ -3816,7 +3816,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:498",
    "bouton": "« Manuell zuordnen » (von/bis)",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; sous ln.box_manuell_nur_ln torWache('ln') (managementRepository.js:699)",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; sous ln.box_manuell_nur_ln torWache('ln') (managementRepository.js:699)",
    "ereignis": {
     "art": "eingabe",
     "was": "Vorschlag faux ou absent pour une box avec LN",
@@ -3829,8 +3829,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:700 (schonSo)",
-      "src/modules/ln/hooks.js:486 (jours retenus)"
+      "src/modules/ln/managementRepository.js:702 (schonSo)",
+      "src/modules/ln/hooks.js:484 (jours retenus)"
      ],
      "schwelle": "période lue sur le LN (von/bis) compatible avec les jours zählend de la box",
      "sichtbar": "Verlauf + haken",
@@ -3841,7 +3841,7 @@
    "stufen": {
     "1": {
      "tut": "à la main, Verlauf seul",
-     "pfad": "src/modules/ln/managementRepository.js:714"
+     "pfad": "src/modules/ln/managementRepository.js:716"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -3850,7 +3850,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:565 (haken du plan sur les boxes couvertes)"
+    "src/modules/ln/hooks.js:563 (haken du plan sur les boxes couvertes)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -3862,7 +3862,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:745",
+     "ou": "src/modules/ln/managementRepository.js:747",
      "quoi": "ln_zeitraum_alle / ln_anr_zugeordnet",
      "devrait": false
     }
@@ -3872,11 +3872,11 @@
    "declencheur": "clic",
    "id": "ln.zeitraumAlleZuordnen",
    "titre_de": "Leistungszeitraum auf alle Baustellen (oder per A-Nummer) anwenden",
-   "fichier_ligne": "src/modules/ln/hooks.js:556",
+   "fichier_ligne": "src/modules/ln/hooks.js:554",
    "appels": [
-    "src/modules/ln/hooks.js:556",
-    "src/modules/ln/managementRepository.js:743",
-    "src/modules/ln/managementRepository.js:745"
+    "src/modules/ln/hooks.js:554",
+    "src/modules/ln/managementRepository.js:745",
+    "src/modules/ln/managementRepository.js:747"
    ],
    "ecrit": [
     {
@@ -3890,7 +3890,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:507 et :522 (A-Nummer)",
    "bouton": "« Auf alle Baustellen anwenden » / « per A-Nummer »",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "eingabe",
     "was": "un LN couvre une période et plusieurs Baustellen",
@@ -3903,8 +3903,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:522 (boxenNachAnr / boxenImZeitraum)",
-      "src/modules/ln/managementRepository.js:735 (alleSchon)"
+      "src/modules/ln/hooks.js:520 (boxenNachAnr / boxenImZeitraum)",
+      "src/modules/ln/managementRepository.js:737 (alleSchon)"
      ],
      "schwelle": "pièce portant une A-Nummer et une période, toutes les boxes de cette A-Nummer entièrement couvertes",
      "sichtbar": "Verlauf + toast",
@@ -3915,7 +3915,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:745"
+     "pfad": "src/modules/ln/managementRepository.js:747"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -3924,7 +3924,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:596 (setHakenTage, plan)"
+    "src/modules/ln/hooks.js:592 (setHakenTage, plan)"
    ],
    "suivants": [
     "ln.boxAkzeptieren",
@@ -3937,7 +3937,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:790",
+     "ou": "src/modules/ln/managementRepository.js:792",
      "quoi": "ln_zeitraum_aufgehoben",
      "devrait": false
     },
@@ -3953,10 +3953,10 @@
    "declencheur": "clic",
    "id": "ln.boxZuordnungAufheben",
    "titre_de": "Bestätigten Leistungszeitraum aufheben (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:591",
+   "fichier_ligne": "src/modules/ln/hooks.js:587",
    "appels": [
-    "src/modules/ln/hooks.js:591",
-    "src/modules/ln/managementRepository.js:790"
+    "src/modules/ln/hooks.js:587",
+    "src/modules/ln/managementRepository.js:792"
    ],
    "ecrit": [
     {
@@ -3968,9 +3968,9 @@
      "cible": "week.blocks[bi].days[d].ln/re via updateWeek (hooks.js:596)"
     }
    ],
-   "ecran": "BoxKarte src/modules/ln/components/BoxKarte.jsx:324",
+   "ecran": "BoxKarte src/modules/ln/components/BoxKarte.jsx:326",
    "bouton": "« Zuordnung aufheben » + Grund",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; lnRolleFehler (managementRepository.js:774)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; lnRolleFehler (managementRepository.js:774)",
    "ereignis": {
     "art": "eingabe",
     "was": "période confirmée sur la mauvaise box",
@@ -3983,7 +3983,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:780"
+      "src/modules/ln/managementRepository.js:782"
      ],
      "schwelle": "jamais seul : proposer quand le plan de la box a changé après confirmation",
      "sichtbar": "Mein Zwilling de lnb",
@@ -3994,7 +3994,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:790"
+     "pfad": "src/modules/ln/managementRepository.js:792"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4003,7 +4003,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:629 (plan : décoche/coche)"
+    "src/modules/ln/hooks.js:625 (plan : décoche/coche)"
    ],
    "suivants": [
     "ln.boxZuordnungAufheben"
@@ -4015,7 +4015,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:841",
+     "ou": "src/modules/ln/managementRepository.js:843",
      "quoi": "ln_neu_zugeordnet art box",
      "devrait": false
     }
@@ -4025,11 +4025,11 @@
    "declencheur": "clic",
    "id": "ln.boxNeuZuordnen",
    "titre_de": "Baustellenbox einer anderen Box zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:623",
+   "fichier_ligne": "src/modules/ln/hooks.js:619",
    "appels": [
-    "src/modules/ln/hooks.js:623",
-    "src/modules/ln/managementRepository.js:840",
-    "src/modules/ln/managementRepository.js:841"
+    "src/modules/ln/hooks.js:619",
+    "src/modules/ln/managementRepository.js:842",
+    "src/modules/ln/managementRepository.js:843"
    ],
    "ecrit": [
     {
@@ -4043,7 +4043,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:534",
    "bouton": "« Neu zuordnen » (Box)",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "eingabe",
     "was": "box confirmée sur le mauvais chantier",
@@ -4056,7 +4056,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:828 (box rec exigé)"
+      "src/modules/ln/managementRepository.js:830 (box rec exigé)"
      ],
      "schwelle": "une seule box cible de même nom/A-Nummer sans LN",
      "sichtbar": "Verlauf",
@@ -4067,7 +4067,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:841"
+     "pfad": "src/modules/ln/managementRepository.js:843"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4086,7 +4086,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1019",
+     "ou": "src/modules/ln/managementRepository.js:1021",
      "quoi": "datei_wiederhergestellt",
      "devrait": false
     }
@@ -4096,10 +4096,10 @@
    "declencheur": "clic",
    "id": "ln.dateiWiederherstellen",
    "titre_de": "Gelöschte LN-Datei wiederherstellen",
-   "fichier_ligne": "src/modules/ln/hooks.js:606",
+   "fichier_ligne": "src/modules/ln/hooks.js:602",
    "appels": [
-    "src/modules/ln/hooks.js:606",
-    "src/modules/ln/managementRepository.js:1019"
+    "src/modules/ln/hooks.js:602",
+    "src/modules/ln/managementRepository.js:1021"
    ],
    "ecrit": [
     {
@@ -4109,7 +4109,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:916",
    "bouton": "« Wiederherstellen »",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "eingabe",
     "was": "pièce retirée par erreur",
@@ -4122,7 +4122,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:1004 (dateiPapierkorb)"
+      "src/modules/ln/managementRepository.js:1006 (dateiPapierkorb)"
      ],
      "schwelle": "seulement proposer si la pièce a été retirée depuis moins de 24 h et qu'aucune autre n'est arrivée",
      "sichtbar": "Mein Zwilling",
@@ -4133,7 +4133,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1019"
+     "pfad": "src/modules/ln/managementRepository.js:1021"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4158,7 +4158,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:992",
+     "ou": "src/modules/ln/managementRepository.js:994",
      "quoi": "datei_geloescht avec motif",
      "devrait": false
     },
@@ -4174,10 +4174,10 @@
    "declencheur": "clic",
    "id": "ln.dateiLoeschen",
    "titre_de": "LN-Datei in den Papierkorb legen (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:925",
+   "fichier_ligne": "src/modules/ln/hooks.js:924",
    "appels": [
-    "src/modules/ln/hooks.js:925",
-    "src/modules/ln/managementRepository.js:992"
+    "src/modules/ln/hooks.js:924",
+    "src/modules/ln/managementRepository.js:994"
    ],
    "ecrit": [
     {
@@ -4187,7 +4187,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:227",
    "bouton": "🗑 + Grund (frage)",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "ereignis": {
     "art": "eingabe",
     "was": "pièce erronée ou doublon",
@@ -4200,7 +4200,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:974 (schonWeg)"
+      "src/modules/ln/managementRepository.js:976 (schonWeg)"
      ],
      "schwelle": "doublon exact d'une pièce déjà présente sur la même clé",
      "sichtbar": "Verlauf + Mein Zwilling",
@@ -4211,7 +4211,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:992"
+     "pfad": "src/modules/ln/managementRepository.js:994"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4236,13 +4236,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1654",
+     "ou": "src/modules/ln/managementRepository.js:1656",
      "quoi": "ln_hochgeladen par box sœur",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:836",
+     "ou": "src/modules/ln/hooks.js:835",
      "quoi": "« LN hochgeladen · → n Baustellen (A-Nr.) »",
      "devrait": false
     }
@@ -4252,12 +4252,12 @@
    "declencheur": "geste:ln.lnSelbstHochladen",
    "id": "ln.lnPropagieren",
    "titre_de": "LN auf gleichnamige Baustellen (gleiche A-Nummer) übertragen",
-   "fichier_ligne": "src/modules/ln/hooks.js:711",
+   "fichier_ligne": "src/modules/ln/hooks.js:710",
    "appels": [
-    "src/modules/ln/hooks.js:711",
-    "src/modules/ln/managementRepository.js:1651",
-    "src/modules/ln/managementRepository.js:1652",
-    "src/modules/ln/managementRepository.js:1654"
+    "src/modules/ln/hooks.js:710",
+    "src/modules/ln/managementRepository.js:1653",
+    "src/modules/ln/managementRepository.js:1654",
+    "src/modules/ln/managementRepository.js:1656"
    ],
    "ecrit": [
     {
@@ -4267,22 +4267,22 @@
    ],
    "ecran": "LnManagementView (suite de lnSelbstHochladen, hooks.js:832)",
    "bouton": "aucun (suite automatique du dépôt)",
-   "droit": "src/modules/ln/managementRepository.js:1663 torWache('ln', je dateien) → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/managementRepository.js:1665 torWache('ln', je dateien) → src/lib/roles.js:1338",
    "ereignis": {
     "art": "signal",
     "was": "dépôt d'un LN par lnb sur une box portant une A-Nummer",
-    "erkannt": "src/modules/ln/hooks.js:830 (anrDerBox)",
+    "erkannt": "src/modules/ln/hooks.js:829 (anrDerBox)",
     "brancher": "—"
    },
    "signal_aus": "Verlauf ln_hochgeladen par box (managementRepository.js:1654)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/ln/hooks.js:832 (gleicheBaustellenLnRec appelé après chaque lnSelbstHochladen avec A-Nummer)"
+    "beleg": "src/modules/ln/hooks.js:831 (gleicheBaustellenLnRec appelé après chaque lnSelbstHochladen avec A-Nummer)"
    },
    "stufen": {
     "1": {
      "tut": "s'exécute seul à chaque dépôt, quel que soit le niveau",
-     "pfad": "src/modules/ln/hooks.js:832"
+     "pfad": "src/modules/ln/hooks.js:831"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4308,13 +4308,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:913",
+     "ou": "src/modules/ln/managementRepository.js:915",
      "quoi": "ln_hochgeladen quelle ln_manager",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:790",
+     "ou": "src/modules/ln/hooks.js:789",
      "quoi": "« LN aus dem Datencenter zugeordnet »",
      "devrait": false
     }
@@ -4324,9 +4324,9 @@
    "declencheur": "clic",
    "id": "ln.lnAusDatencenterZuordnen",
    "titre_de": "LN aus dem Datencenter einer Box zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:770",
+   "fichier_ligne": "src/modules/ln/hooks.js:769",
    "appels": [
-    "src/modules/ln/hooks.js:770"
+    "src/modules/ln/hooks.js:769"
    ],
    "ecrit": [
     {
@@ -4340,7 +4340,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1014",
    "bouton": "Datencenter-Auswahl « Zuordnen »",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn)",
    "ereignis": {
     "art": "db",
     "was": "document LN présent dans la Dokumentenablage sans box (dérivé du plan, 516)",
@@ -4354,7 +4354,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/hooks.js:182",
-      "src/modules/ln/hooks.js:764 (tage de la box)"
+      "src/modules/ln/hooks.js:763 (tage de la box)"
      ],
      "schwelle": "un seul document LN de même Baustelle et même semaine, box sans LN",
      "sichtbar": "Verlauf + Mein Zwilling",
@@ -4365,7 +4365,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:913"
+     "pfad": "src/modules/ln/managementRepository.js:915"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4374,8 +4374,8 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:800 (saveFile file:<id>)",
-    "src/modules/ln/hooks.js:815 (setHakenTage sous lnPapierErhaltenDarf)"
+    "src/modules/ln/hooks.js:799 (saveFile file:<id>)",
+    "src/modules/ln/hooks.js:814 (setHakenTage sous lnPapierErhaltenDarf)"
    ],
    "suivants": [
     "ln.lnPropagieren",
@@ -4396,13 +4396,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:913",
+     "ou": "src/modules/ln/managementRepository.js:915",
      "quoi": "ln_hochgeladen (ersetzt si remplacement)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:835",
+     "ou": "src/modules/ln/hooks.js:834",
      "quoi": "« LN hochgeladen — jetzt Zeitraum zuordnen »",
      "devrait": false
     }
@@ -4412,11 +4412,11 @@
    "declencheur": "clic",
    "id": "ln.lnSelbstHochladen",
    "titre_de": "LN selbst hochladen (LN-Management, Quelle c)",
-   "fichier_ligne": "src/modules/ln/hooks.js:805",
+   "fichier_ligne": "src/modules/ln/hooks.js:804",
    "appels": [
-    "src/modules/ln/hooks.js:805",
-    "src/modules/ln/hooks.js:815",
-    "src/modules/ln/managementRepository.js:913"
+    "src/modules/ln/hooks.js:804",
+    "src/modules/ln/hooks.js:814",
+    "src/modules/ln/managementRepository.js:915"
    ],
    "ecrit": [
     {
@@ -4434,7 +4434,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:545 (onFilePicked)",
    "bouton": "« 🗂 LN selbst hochladen »",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; vorabUrteil('dateien','lnHochladen') au clic (hooks.js:798)",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338 (dateien : master, chefin, teamleiter, einsatzleiter, lnb, kraftstoff, fuhrpark, verwaltung, lohn) ; vorabUrteil('dateien','lnHochladen') au clic (hooks.js:798)",
    "ereignis": {
     "art": "eingabe",
     "was": "LN papier ou PDF reçu hors app (WhatsApp, courrier)",
@@ -4447,7 +4447,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:798 (altRec, ersetzt)"
+      "src/modules/ln/hooks.js:797 (altRec, ersetzt)"
      ],
      "schwelle": "pièce entrante identifiée par Baustelle + date, box sans LN geprüft",
      "sichtbar": "Verlauf + toast",
@@ -4458,7 +4458,7 @@
    "stufen": {
     "1": {
      "tut": "dépôt à la main ; la suite (fermeture, propagation) est automatique",
-     "pfad": "src/modules/ln/hooks.js:827"
+     "pfad": "src/modules/ln/hooks.js:826"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4467,7 +4467,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:850 (setHakenTage, plan)"
+    "src/modules/ln/hooks.js:849 (setHakenTage, plan)"
    ],
    "suivants": [
     "ln.reSetzen",
@@ -4486,7 +4486,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:935",
+     "ou": "src/modules/ln/managementRepository.js:937",
      "quoi": "ln_erhalten",
      "devrait": false
     }
@@ -4496,10 +4496,10 @@
    "declencheur": "clic",
    "id": "ln.lnAlsErhalten",
    "titre_de": "LN als erhalten markieren (per WhatsApp/analog)",
-   "fichier_ligne": "src/modules/ln/hooks.js:844",
+   "fichier_ligne": "src/modules/ln/hooks.js:843",
    "appels": [
-    "src/modules/ln/hooks.js:844",
-    "src/modules/ln/managementRepository.js:935"
+    "src/modules/ln/hooks.js:843",
+    "src/modules/ln/managementRepository.js:937"
    ],
    "ecrit": [
     {
@@ -4517,7 +4517,7 @@
    ],
    "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:115",
    "bouton": "« per WhatsApp erhalten »",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "eingabe",
     "was": "LN reçu hors app",
@@ -4530,7 +4530,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:924 (schonSo)"
+      "src/modules/ln/managementRepository.js:926 (schonSo)"
      ],
      "schwelle": "réception confirmée par un canal tracé (photo reçue avec Baustelle et date)",
      "sichtbar": "cloche + Verlauf",
@@ -4550,7 +4550,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:868 (setHaken re, plan)"
+    "src/modules/ln/hooks.js:867 (setHaken re, plan)"
    ],
    "suivants": [
     "ln.zahlungseingangSetzen"
@@ -4562,7 +4562,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/hooks.js:869",
+     "ou": "src/modules/ln/hooks.js:868",
      "quoi": "re_gesetzt",
      "devrait": false
     }
@@ -4572,9 +4572,9 @@
    "declencheur": "clic",
    "id": "ln.reSetzen",
    "titre_de": "RE-Haken setzen/entfernen",
-   "fichier_ligne": "src/modules/ln/hooks.js:869",
+   "fichier_ligne": "src/modules/ln/hooks.js:868",
    "appels": [
-    "src/modules/ln/hooks.js:869"
+    "src/modules/ln/hooks.js:868"
    ],
    "ecrit": [
     {
@@ -4588,7 +4588,7 @@
    ],
    "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:147",
    "bouton": "« RE setzen ✓ »",
-   "droit": "src/modules/ln/hooks.js:862 darfSchreiben('ln') → src/lib/roles.js:1159 ; verrou du mois (hooks.js:866)",
+   "droit": "src/modules/ln/hooks.js:861 darfSchreiben('ln') → src/lib/roles.js:1159 ; verrou du mois (hooks.js:866)",
    "ereignis": {
     "art": "db",
     "was": "LN accepté sans Rechnungsnummer (cloche abrechenbar)",
@@ -4601,7 +4601,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:866 (lnMonatVerriegeltFuer)"
+      "src/modules/ln/hooks.js:865 (lnMonatVerriegeltFuer)"
      ],
      "schwelle": "une Rechnung du registre est déjà attribuée à cette Baustelle et la case RE est vide",
      "sichtbar": "Verlauf + toast",
@@ -4612,7 +4612,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:869"
+     "pfad": "src/modules/ln/hooks.js:868"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4633,7 +4633,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/hooks.js:884",
+     "ou": "src/modules/ln/hooks.js:883",
      "quoi": "sakra_angeschrieben (empfaenger)",
      "devrait": false
     }
@@ -4643,9 +4643,9 @@
    "declencheur": "clic",
    "id": "ln.sakraAnschreiben",
    "titre_de": "Sakra(s) zum fehlenden LN anschreiben",
-   "fichier_ligne": "src/modules/ln/hooks.js:884",
+   "fichier_ligne": "src/modules/ln/hooks.js:883",
    "appels": [
-    "src/modules/ln/hooks.js:884"
+    "src/modules/ln/hooks.js:883"
    ],
    "ecrit": [
     {
@@ -4653,13 +4653,13 @@
      "cible": "Mitteilungen (msgs) aux Sakras ou à l'équipe via setMsgs"
     }
    ],
-   "ecran": "BoxKarte src/modules/ln/components/BoxKarte.jsx:117 ; LnManagementView.jsx:487",
+   "ecran": "BoxKarte src/modules/ln/components/BoxKarte.jsx:119 ; LnManagementView.jsx:487",
    "bouton": "« Sakra anschreiben »",
-   "droit": "src/modules/ln/hooks.js:879 darfSchreiben('ln') → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/hooks.js:878 darfSchreiben('ln') → src/lib/roles.js:1159",
    "ereignis": {
     "art": "frist",
     "was": "box needsLn après la fin de la Schicht",
-    "erkannt": "src/modules/ln/hooks.js:898 (arbeitsliste needsLn)",
+    "erkannt": "src/modules/ln/hooks.js:897 (arbeitsliste needsLn)",
     "brancher": "Frist « LN fällig » par box"
    },
    "signal_aus": "Mitteilung aux Sakras + Verlauf",
@@ -4679,7 +4679,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:884"
+     "pfad": "src/modules/ln/hooks.js:883"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4688,7 +4688,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:913 (setMsgs, une écriture)"
+    "src/modules/ln/hooks.js:912 (setMsgs, une écriture)"
    ],
    "suivants": [
     "ln.lnEinreichen"
@@ -4700,7 +4700,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/hooks.js:914",
+     "ou": "src/modules/ln/hooks.js:913",
      "quoi": "sakra_angeschrieben sammel",
      "devrait": false
     }
@@ -4710,9 +4710,9 @@
    "declencheur": "clic",
    "id": "ln.anmahnen",
    "titre_de": "Fehlende LN gesammelt anmahnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:914",
+   "fichier_ligne": "src/modules/ln/hooks.js:913",
    "appels": [
-    "src/modules/ln/hooks.js:914"
+    "src/modules/ln/hooks.js:913"
    ],
    "ecrit": [
     {
@@ -4726,7 +4726,7 @@
    "ereignis": {
     "art": "frist",
     "was": "fin de semaine avec des LN manquants",
-    "erkannt": "src/modules/ln/hooks.js:898",
+    "erkannt": "src/modules/ln/hooks.js:897",
     "brancher": "Frist hebdomadaire (vendredi)"
    },
    "signal_aus": "Mitteilungen + Verlauf sammel",
@@ -4735,8 +4735,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:898 (arbeitsliste needsLn)",
-      "src/modules/ln/hooks.js:911 (anmahnenFreigegeben)"
+      "src/modules/ln/hooks.js:897 (arbeitsliste needsLn)",
+      "src/modules/ln/hooks.js:910 (anmahnenFreigegeben)"
      ],
      "schwelle": "chaque vendredi 12h, tous les LN manquants de la semaine",
      "sichtbar": "Verlauf sammel + toast",
@@ -4747,7 +4747,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:914"
+     "pfad": "src/modules/ln/hooks.js:913"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4764,7 +4764,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1687",
+     "ou": "src/modules/ln/managementRepository.js:1689",
      "quoi": "ln_art_gewaehlt",
      "devrait": false
     }
@@ -4774,10 +4774,10 @@
    "declencheur": "clic",
    "id": "ln.lnArtWaehlen",
    "titre_de": "LN-Art je Schicht wählen (vorbereitet / Papier)",
-   "fichier_ligne": "src/modules/ln/managementRepository.js:1686",
+   "fichier_ligne": "src/modules/ln/managementRepository.js:1688",
    "appels": [
-    "src/modules/ln/managementRepository.js:1686",
-    "src/modules/ln/managementRepository.js:1687"
+    "src/modules/ln/managementRepository.js:1688",
+    "src/modules/ln/managementRepository.js:1689"
    ],
    "ecrit": [
     {
@@ -4787,7 +4787,7 @@
    ],
    "ecran": "EintragKarte src/modules/ln/components/EintragKarte.jsx:159",
    "bouton": "Auswahl « LN: Vorbereitet / LN: Papier »",
-   "droit": "src/modules/ln/managementRepository.js:1678 lnPapierDarf(rolle) (lnb, master, chefin) sous ln:vorbereitet_nur_auf_wunsch",
+   "droit": "src/modules/ln/managementRepository.js:1680 lnPapierDarf(rolle) (lnb, master, chefin) sous ln:vorbereitet_nur_auf_wunsch",
    "ereignis": {
     "art": "eingabe",
     "was": "client qui exige un LN papier",
@@ -4800,7 +4800,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:1684"
+      "src/modules/ln/managementRepository.js:1686"
      ],
      "schwelle": "Baustelle dont le client est marqué « Papier-LN »",
      "sichtbar": "Verlauf",
@@ -4811,7 +4811,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1687"
+     "pfad": "src/modules/ln/managementRepository.js:1689"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -4836,7 +4836,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1098",
+     "ou": "src/modules/ln/managementRepository.js:1100",
      "quoi": "datei_geloescht art tankbeleg",
      "devrait": false
     },
@@ -4852,12 +4852,12 @@
    "declencheur": "clic",
    "id": "ln.tankbelegDateiLoeschen",
    "titre_de": "Tankbeleg-Datei in den Papierkorb (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:947",
+   "fichier_ligne": "src/modules/ln/hooks.js:946",
    "appels": [
-    "src/modules/ln/hooks.js:947",
-    "src/modules/ln/managementRepository.js:1089",
-    "src/modules/ln/managementRepository.js:1094",
-    "src/modules/ln/managementRepository.js:1098"
+    "src/modules/ln/hooks.js:946",
+    "src/modules/ln/managementRepository.js:1091",
+    "src/modules/ln/managementRepository.js:1096",
+    "src/modules/ln/managementRepository.js:1100"
    ],
    "ecrit": [
     {
@@ -4867,7 +4867,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:934 et :1193",
    "bouton": "🗑 + Grund (frage)",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
     "art": "eingabe",
     "was": "pièce de Tankbeleg erronée",
@@ -4880,7 +4880,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:1093 (déjà à la corbeille)"
+      "src/modules/ln/managementRepository.js:1095 (déjà à la corbeille)"
      ],
      "schwelle": "seulement proposer pour un doublon de pièce sur le même Beleg",
      "sichtbar": "Mein Zwilling",
@@ -4891,7 +4891,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1098"
+     "pfad": "src/modules/ln/managementRepository.js:1100"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « geld » non lu pour ce geste (seul tankbelegZuordnungFreigeben l'est) ; « leistung » non appliqué"
@@ -4910,7 +4910,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1109",
+     "ou": "src/modules/ln/managementRepository.js:1111",
      "quoi": "datei_wiederhergestellt art tankbeleg",
      "devrait": false
     }
@@ -4923,7 +4923,7 @@
    "fichier_ligne": "src/modules/ln/hooks.js:952",
    "appels": [
     "src/modules/ln/hooks.js:952",
-    "src/modules/ln/managementRepository.js:1109"
+    "src/modules/ln/managementRepository.js:1111"
    ],
    "ecrit": [
     {
@@ -4933,7 +4933,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:936 (tankbelegeImKorb)",
    "bouton": "« Wiederherstellen »",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) (pas de je : domaine ln)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) (pas de je : domaine ln)",
    "ereignis": {
     "art": "eingabe",
     "was": "pièce retirée par erreur",
@@ -4946,7 +4946,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:1109"
+      "src/modules/ln/managementRepository.js:1111"
      ],
      "schwelle": "proposer seulement si retirée < 24 h",
      "sichtbar": "Mein Zwilling",
@@ -4957,7 +4957,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1109"
+     "pfad": "src/modules/ln/managementRepository.js:1111"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « geld » non lu pour ce geste (seul tankbelegZuordnungFreigeben l'est) ; « leistung » non appliqué"
@@ -4977,7 +4977,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1213",
+     "ou": "src/modules/ln/managementRepository.js:1215",
      "quoi": "tankbeleg_zugeordnet vorher/nachher/ersetzt",
      "devrait": false
     },
@@ -4993,10 +4993,10 @@
    "declencheur": "clic",
    "id": "ln.tankbelegZuordnen",
    "titre_de": "Tankbeleg einem Baustellenkasten zuordnen (mit Notiz)",
-   "fichier_ligne": "src/modules/ln/hooks.js:959",
+   "fichier_ligne": "src/modules/ln/hooks.js:958",
    "appels": [
-    "src/modules/ln/hooks.js:959",
-    "src/modules/ln/managementRepository.js:1213"
+    "src/modules/ln/hooks.js:958",
+    "src/modules/ln/managementRepository.js:1215"
    ],
    "ecrit": [
     {
@@ -5006,7 +5006,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1079",
    "bouton": "« Zuordnen » (Kasten + Notiz)",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « tankbeleg_zuordnung » → src/lib/roles.js:1304 (master, chefin, lnb, kraftstoff)",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « tankbeleg_zuordnung » → src/lib/roles.js:1304 (master, chefin, lnb, kraftstoff)",
    "ereignis": {
     "art": "db",
     "was": "Tankbeleg eingereicht sans Kasten (state:fuelreq)",
@@ -5030,7 +5030,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1213"
+     "pfad": "src/modules/ln/managementRepository.js:1215"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « geld » non lu pour ce geste (seul tankbelegZuordnungFreigeben l'est) ; « leistung » non appliqué"
@@ -5055,7 +5055,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1244",
+     "ou": "src/modules/ln/managementRepository.js:1246",
      "quoi": "tankbeleg_zeitraum_zugeordnet / tankbeleg_anr_zugeordnet",
      "devrait": false
     }
@@ -5065,11 +5065,11 @@
    "declencheur": "clic",
    "id": "ln.tankbelegMehrfachZuordnen",
    "titre_de": "Tankbeleg per Leistungszeitraum oder A-Nummer mehreren Kästen zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1046",
+   "fichier_ligne": "src/modules/ln/hooks.js:1045",
    "appels": [
-    "src/modules/ln/hooks.js:1046",
-    "src/modules/ln/hooks.js:1065",
-    "src/modules/ln/managementRepository.js:1244"
+    "src/modules/ln/hooks.js:1045",
+    "src/modules/ln/hooks.js:1064",
+    "src/modules/ln/managementRepository.js:1246"
    ],
    "ecrit": [
     {
@@ -5079,7 +5079,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1082 (Zeitraum) et :1086 (A-Nummer)",
    "bouton": "« Per Zeitraum zuordnen » / « Per A-Nummer »",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
     "art": "eingabe",
     "was": "Tankbeleg couvrant plusieurs chantiers",
@@ -5092,8 +5092,8 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1042 (kaestenImZeitraum)",
-      "src/modules/ln/hooks.js:1060 (kaestenNachAnr)"
+      "src/modules/ln/hooks.js:1041 (kaestenImZeitraum)",
+      "src/modules/ln/hooks.js:1059 (kaestenNachAnr)"
      ],
      "schwelle": "Fahrt de Material vers une A-Nummer unique sur la période",
      "sichtbar": "Verlauf",
@@ -5104,7 +5104,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1244"
+     "pfad": "src/modules/ln/managementRepository.js:1246"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « geld » non lu pour ce geste (seul tankbelegZuordnungFreigeben l'est) ; « leistung » non appliqué"
@@ -5130,7 +5130,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1265",
+     "ou": "src/modules/ln/managementRepository.js:1267",
      "quoi": "tankbeleg_aufgehoben avec motif",
      "devrait": false
     }
@@ -5140,10 +5140,10 @@
    "declencheur": "clic",
    "id": "ln.tankbelegAufheben",
    "titre_de": "Tankbeleg-Zuordnung aufheben (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:993",
+   "fichier_ligne": "src/modules/ln/hooks.js:992",
    "appels": [
-    "src/modules/ln/hooks.js:993",
-    "src/modules/ln/managementRepository.js:1265"
+    "src/modules/ln/hooks.js:992",
+    "src/modules/ln/managementRepository.js:1267"
    ],
    "ecrit": [
     {
@@ -5153,7 +5153,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1191 et :1245",
    "bouton": "« Zuordnung aufheben » + Grund",
-   "droit": "src/modules/ln/managementRepository.js:1295 torWache je « dateien » → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/managementRepository.js:1297 torWache je « dateien » → src/lib/roles.js:1338",
    "ereignis": {
     "art": "eingabe",
     "was": "Zuordnung erronée",
@@ -5166,7 +5166,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:1260"
+      "src/modules/ln/managementRepository.js:1262"
      ],
      "schwelle": "jamais seul ; proposer si la Baustelle du Kasten est annulée",
      "sichtbar": "Mein Zwilling",
@@ -5177,7 +5177,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1265"
+     "pfad": "src/modules/ln/managementRepository.js:1267"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « geld » non lu pour ce geste (seul tankbelegZuordnungFreigeben l'est) ; « leistung » non appliqué"
@@ -5196,13 +5196,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/managementRepository.js:1142",
+     "ou": "src/modules/ln/managementRepository.js:1144",
      "quoi": "« Tankbeleg-Zuordnung freigegeben » à dispo:kraftstoff",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1133",
+     "ou": "src/modules/ln/managementRepository.js:1135",
      "quoi": "tankbeleg_zuordnung_freigegeben",
      "devrait": false
     }
@@ -5212,11 +5212,11 @@
    "declencheur": "clic",
    "id": "ln.tankbelegZuordnungFreigeben",
    "titre_de": "Vorgeschlagene Tankbeleg-Zuordnung freigeben",
-   "fichier_ligne": "src/modules/ln/hooks.js:1015",
+   "fichier_ligne": "src/modules/ln/hooks.js:1014",
    "appels": [
-    "src/modules/ln/hooks.js:1015",
-    "src/modules/ln/managementRepository.js:1133",
-    "src/modules/ln/managementRepository.js:1142"
+    "src/modules/ln/hooks.js:1014",
+    "src/modules/ln/managementRepository.js:1135",
+    "src/modules/ln/managementRepository.js:1144"
    ],
    "ecrit": [
     {
@@ -5230,7 +5230,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1242",
    "bouton": "« Freigeben »",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "db",
     "was": "state:tankbelegzuordnung entrée automatisch status vorschlag (belegAutoZuordnen à la Prüfung du Beleg)",
@@ -5245,7 +5245,7 @@
    "stufen": {
     "1": {
      "tut": "le Vorschlag est visible ; lnb libère à la main, le Kraftstoff reçoit la cloche",
-     "pfad": "src/modules/ln/managementRepository.js:1142"
+     "pfad": "src/modules/ln/managementRepository.js:1144"
     },
     "2": {
      "tut": "idem (pas de proposition propre)",
@@ -5280,7 +5280,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1167",
+     "ou": "src/modules/ln/managementRepository.js:1169",
      "quoi": "tankbeleg_zuordnung_verworfen",
      "devrait": false
     }
@@ -5290,10 +5290,10 @@
    "declencheur": "clic",
    "id": "ln.tankbelegZuordnungVerwerfen",
    "titre_de": "Vorgeschlagene Tankbeleg-Zuordnung verwerfen (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1032",
+   "fichier_ligne": "src/modules/ln/hooks.js:1031",
    "appels": [
-    "src/modules/ln/hooks.js:1032",
-    "src/modules/ln/managementRepository.js:1167"
+    "src/modules/ln/hooks.js:1031",
+    "src/modules/ln/managementRepository.js:1169"
    ],
    "ecrit": [
     {
@@ -5303,7 +5303,7 @@
    ],
    "ecran": "LnManagementView src/modules/ln/components/LnManagementView.jsx:1244",
    "bouton": "« Vorschlag verwerfen » + Grund",
-   "droit": "src/modules/ln/managementRepository.js:1294 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
+   "droit": "src/modules/ln/managementRepository.js:1296 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb)",
    "ereignis": {
     "art": "db",
     "was": "Vorschlag automatique jugé faux",
@@ -5316,7 +5316,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/managementRepository.js:1163"
+      "src/modules/ln/managementRepository.js:1165"
      ],
      "schwelle": "Vorschlag dont la Baustelle n'existe plus au plan",
      "sichtbar": "Verlauf + Mein Zwilling",
@@ -5327,7 +5327,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/managementRepository.js:1167"
+     "pfad": "src/modules/ln/managementRepository.js:1169"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « geld » non lu pour ce geste (seul tankbelegZuordnungFreigeben l'est) ; « leistung » non appliqué"
@@ -5336,7 +5336,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1169 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1172 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungVorschlagWiederherstellen"
@@ -5348,13 +5348,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1175",
+     "ou": "src/modules/ln/hooks.js:1178",
      "quoi": "« Vorschlag abgelehnt — nichts zugeordnet »",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1175",
+     "ou": "src/modules/ln/hooks.js:1178",
      "quoi": "« Vorschlag abgelehnt — nichts zugeordnet »",
      "devrait": false
     }
@@ -5364,11 +5364,11 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagAblehnen",
    "titre_de": "Rechnungs-Vorschlag ablehnen (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1169",
+   "fichier_ligne": "src/modules/ln/hooks.js:1172",
    "appels": [
-    "src/modules/ln/hooks.js:1169",
-    "src/modules/ln/rechnungRepository.js:331",
-    "src/modules/ln/rechnungRepository.js:332"
+    "src/modules/ln/hooks.js:1172",
+    "src/modules/ln/rechnungRepository.js:335",
+    "src/modules/ln/rechnungRepository.js:336"
    ],
    "ecrit": [
     {
@@ -5376,9 +5376,9 @@
      "cible": "state:rechnungzuordnung abgelehnt via rechnungRepository.ablehnen (lot ln3)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:379",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:412",
    "bouton": "« Vorschlag ablehnen » + Grund",
-   "droit": "src/modules/ln/hooks.js:1158 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/hooks.js:1161 vorabUrteil('ln','ablehnen') → src/lib/roles.js:1159",
    "ereignis": {
     "art": "db",
     "was": "Vorschlag 1:1 du rapprochement (rechnungAbgleich, hooks.js:213)",
@@ -5402,7 +5402,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1169"
+     "pfad": "src/modules/ln/hooks.js:1172"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -5411,7 +5411,7 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1179 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1182 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -5423,13 +5423,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1183",
+     "ou": "src/modules/ln/hooks.js:1186",
      "quoi": "« Vorschlag wiederhergestellt »",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1183",
+     "ou": "src/modules/ln/hooks.js:1186",
      "quoi": "« Vorschlag wiederhergestellt »",
      "devrait": false
     }
@@ -5439,11 +5439,11 @@
    "declencheur": "clic",
    "id": "ln.rechnungVorschlagWiederherstellen",
    "titre_de": "Abgelehnten Rechnungs-Vorschlag wiederherstellen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1179",
+   "fichier_ligne": "src/modules/ln/hooks.js:1182",
    "appels": [
-    "src/modules/ln/hooks.js:1179",
-    "src/modules/ln/rechnungRepository.js:358",
-    "src/modules/ln/rechnungRepository.js:359"
+    "src/modules/ln/hooks.js:1182",
+    "src/modules/ln/rechnungRepository.js:362",
+    "src/modules/ln/rechnungRepository.js:363"
    ],
    "ecrit": [
     {
@@ -5451,7 +5451,7 @@
      "cible": "state:rechnungzuordnung trace retirée (lot ln3)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:431",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:464",
    "bouton": "« Vorschlag wiederherstellen »",
    "droit": "rechnungRepository (lot ln3) ; écran darfSchreiben RechnungAbgleich.jsx:431 → src/lib/roles.js:1159",
    "ereignis": {
@@ -5466,7 +5466,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1179"
+      "src/modules/ln/hooks.js:1182"
      ],
      "schwelle": "aucune règle seule : correction humaine, proposition si refusé < 24 h",
      "sichtbar": "Mein Zwilling",
@@ -5477,7 +5477,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1179"
+     "pfad": "src/modules/ln/hooks.js:1182"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -5486,8 +5486,8 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1231 (rechnungImPlanSetzen : plan, lot ln3)",
-    "src/modules/ln/hooks.js:1226 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1236 (rechnungImPlanSetzen : plan, lot ln3)",
+    "src/modules/ln/hooks.js:1231 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.rechnungZeitraumZuordnen"
@@ -5505,7 +5505,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1234",
+     "ou": "src/modules/ln/hooks.js:1239",
      "quoi": "« Rechnungs-Zuordnung aufgehoben » (+ Zahlungseingang entfernt)",
      "devrait": false
     },
@@ -5517,7 +5517,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1234",
+     "ou": "src/modules/ln/hooks.js:1239",
      "quoi": "« Rechnungs-Zuordnung aufgehoben » (+ Zahlungseingang entfernt)",
      "devrait": false
     },
@@ -5533,11 +5533,11 @@
    "declencheur": "clic",
    "id": "ln.rechnungAufheben",
    "titre_de": "Rechnungs-Zuordnung aufheben (mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1226",
+   "fichier_ligne": "src/modules/ln/hooks.js:1231",
    "appels": [
-    "src/modules/ln/hooks.js:1226",
-    "src/modules/ln/rechnungRepository.js:383",
-    "src/modules/ln/rechnungRepository.js:384"
+    "src/modules/ln/hooks.js:1231",
+    "src/modules/ln/rechnungRepository.js:387",
+    "src/modules/ln/rechnungRepository.js:388"
    ],
    "ecrit": [
     {
@@ -5549,9 +5549,9 @@
      "cible": "rechnr + RE retirés (rechnungImPlanSetzen)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:456",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:489",
    "bouton": "« Zuordnung aufheben » + Grund",
-   "droit": "src/modules/ln/hooks.js:1211 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
+   "droit": "src/modules/ln/hooks.js:1216 vorabUrteil('dateien','aufheben') → src/lib/roles.js:1338",
    "ereignis": {
     "art": "eingabe",
     "was": "rapprochement erroné",
@@ -5564,7 +5564,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/hooks.js:1226"
+      "src/modules/ln/hooks.js:1231"
      ],
      "schwelle": "Storno de la Rechnung reçu dans le registre",
      "sichtbar": "Verlauf + cloche lnb",
@@ -5575,7 +5575,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1226"
+     "pfad": "src/modules/ln/hooks.js:1231"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -5584,10 +5584,10 @@
   },
   {
    "autres_lieux": [
-    "src/modules/ln/hooks.js:1258 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1299 (plan rechnr/RE)",
-    "src/modules/ln/hooks.js:1248 (appelant, lot ln2)",
-    "src/modules/ln/hooks.js:1289 (appelant, lot ln2)"
+    "src/modules/ln/hooks.js:1263 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1304 (plan rechnr/RE)",
+    "src/modules/ln/hooks.js:1253 (appelant, lot ln2)",
+    "src/modules/ln/hooks.js:1294 (appelant, lot ln2)"
    ],
    "suivants": [
     "ln.zahlungseingangSetzen",
@@ -5600,13 +5600,13 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1269",
+     "ou": "src/modules/ln/hooks.js:1274",
      "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1269",
+     "ou": "src/modules/ln/hooks.js:1274",
      "quoi": "« Rechnung … → n Baustellen » + Kästen ohne angenommenen LN ausgeschlossen",
      "devrait": false
     }
@@ -5616,12 +5616,12 @@
    "declencheur": "clic",
    "id": "ln.rechnungZeitraumZuordnen",
    "titre_de": "Rechnung per Leistungszeitraum oder A-Nummer zuordnen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1248",
+   "fichier_ligne": "src/modules/ln/hooks.js:1253",
    "appels": [
-    "src/modules/ln/hooks.js:1248",
-    "src/modules/ln/hooks.js:1289",
-    "src/modules/ln/rechnungRepository.js:282",
-    "src/modules/ln/rechnungRepository.js:283"
+    "src/modules/ln/hooks.js:1253",
+    "src/modules/ln/hooks.js:1294",
+    "src/modules/ln/rechnungRepository.js:286",
+    "src/modules/ln/rechnungRepository.js:287"
    ],
    "ecrit": [
     {
@@ -5633,7 +5633,7 @@
      "cible": "b.rechnr + days[d].re"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:162 (Zeitraum) et :180 (A-Nummer)",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:164 (Zeitraum) et :180 (A-Nummer)",
    "bouton": "« Zuordnen » (Rechnung aus dem Ausgang)",
    "droit": "rechnungRepository (lot ln3) ; écran darfSchreiben RechnungAbgleich.jsx → src/lib/roles.js:1159",
    "ereignis": {
@@ -5649,7 +5649,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/hooks.js:213 (rechnungAbgleich)",
-      "src/modules/ln/hooks.js:1241 (baustellenImZeitraum)"
+      "src/modules/ln/hooks.js:1246 (baustellenImZeitraum)"
      ],
      "schwelle": "Rechnung portant A-Nummer et période, toutes les Baustellen avec LN accepté",
      "sichtbar": "Verlauf + toast",
@@ -5660,7 +5660,7 @@
    "stufen": {
     "1": {
      "tut": "à la main",
-     "pfad": "src/modules/ln/hooks.js:1248"
+     "pfad": "src/modules/ln/hooks.js:1253"
     },
     "ref": "ln",
     "regler": "selbststaendigkeit_bereich « leistung » (domaine, supabase/migrations/20261214120200_autopilot_autonomie.sql:177) — lu par autopilot_stufen_lesen, aucun lecteur ln"
@@ -5699,9 +5699,9 @@
    "declencheur": "clic",
    "id": "ln.kanalSenden",
    "titre_de": "Nachricht im Sakra-Kanal senden",
-   "fichier_ligne": "src/modules/ln/hooks.js:1402",
+   "fichier_ligne": "src/modules/ln/hooks.js:1407",
    "appels": [
-    "src/modules/ln/hooks.js:1402",
+    "src/modules/ln/hooks.js:1407",
     "src/modules/ln/kanalRepository.js:117",
     "src/modules/ln/kanalRepository.js:118"
    ],
@@ -5788,9 +5788,9 @@
    "declencheur": "clic",
    "id": "ln.kanalPinnen",
    "titre_de": "Nachricht im Sakra-Kanal anpinnen / lösen",
-   "fichier_ligne": "src/modules/ln/hooks.js:1407",
+   "fichier_ligne": "src/modules/ln/hooks.js:1412",
    "appels": [
-    "src/modules/ln/hooks.js:1407",
+    "src/modules/ln/hooks.js:1412",
     "src/modules/ln/kanalRepository.js:167",
     "src/modules/ln/kanalRepository.js:174"
    ],
@@ -5872,9 +5872,9 @@
    "declencheur": "clic",
    "id": "ln.kanalZuruecknehmen",
    "titre_de": "Eigene Kanal-Nachricht zurücknehmen (30 Min., mit Grund)",
-   "fichier_ligne": "src/modules/ln/hooks.js:1409",
+   "fichier_ligne": "src/modules/ln/hooks.js:1414",
    "appels": [
-    "src/modules/ln/hooks.js:1409",
+    "src/modules/ln/hooks.js:1414",
     "src/modules/ln/kanalRepository.js:146",
     "src/modules/ln/kanalRepository.js:147"
    ],
@@ -6157,18 +6157,18 @@
   {
    "id": "ln.rechnungBestaetigenMitPlan",
    "titre_de": "Rechnung bestätigen & RE setzen (Zuordnung und Plan)",
-   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:46",
+   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:132",
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:48",
-    "src/modules/ln/rechnungInsPlan.js:34",
-    "src/modules/ln/rechnungRepository.js:223",
-    "src/modules/ln/rechnungRepository.js:224",
-    "src/modules/ln/rechnungRepository.js:66"
+    "src/modules/ln/rechnungInsPlan.js:134",
+    "src/modules/ln/rechnungInsPlan.js:120",
+    "src/modules/ln/rechnungRepository.js:227",
+    "src/modules/ln/rechnungRepository.js:228",
+    "src/modules/ln/rechnungRepository.js:70"
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:1120 (rechnungBestaetigen)",
-    "src/modules/ln/hooks.js:1141 (rechnungReNachsetzen)",
-    "src/modules/ln/hooks.js:1191 (rechnungManuellZuordnen)"
+    "src/modules/ln/hooks.js:1143 (rechnungReNachsetzen)",
+    "src/modules/ln/hooks.js:1195 (rechnungManuellZuordnen)"
    ],
    "ecrit": [
     {
@@ -6184,7 +6184,7 @@
      "cible": "dispo:chefin + dispo:projektmanager rechnung_zugeordnet (rechnungRepository.js:66)"
     }
    ],
-   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:377 (LnManagementView)",
+   "ecran": "RechnungAbgleich src/modules/ln/components/RechnungAbgleich.jsx:410 (LnManagementView)",
    "bouton": "« ✓ Bestätigen & RE setzen » (Vorschlag 1:1), « ✓ RE setzen » (RechnungAbgleich.jsx:492), Zuordnung manuelle (RechnungAbgleich.jsx:151, 170)",
    "declencheur": "clic",
    "suivants": [
@@ -6192,7 +6192,7 @@
     "ln.rechnungAufheben"
    ],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:425 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
+   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
    "peutAussi": [
     "master",
     "chefin"
@@ -6200,19 +6200,19 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:66",
+     "ou": "src/modules/ln/rechnungRepository.js:70",
      "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:224",
+     "ou": "src/modules/ln/rechnungRepository.js:228",
      "quoi": "rechnung_zugeordnet / rechnung_manuell_zugeordnet (+ vermerk nach Abschluss)",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/hooks.js:1129",
+     "ou": "src/modules/ln/hooks.js:1130",
      "quoi": "« Rechnung bestätigt … RE auf der Baustelle gesetzt ✓ »",
      "devrait": false
     }
@@ -6224,14 +6224,14 @@
     "erkannt": "src/modules/ln/rechnung.js:316 (classe vorschlag, calculée à l'affichage seulement)",
     "brancher": "un Wächter à l'import du registre (ou cron quotidien) qui calcule rechnungAbgleich sur toutes les semaines (vorschlaegeAndereWochen rechnung.js:382) et pousse les Vorschläge à confirmer"
    },
-   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:66) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
+   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:70) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/rechnung.js:316-322 (Vorschlag 1:1, konfidenz hoch si A-Nummer)",
-      "src/modules/ln/rechnungLnPflicht.js:43 (LN accepté sur le Kasten)",
+      "src/modules/ln/rechnungLnPflicht.js:47 (LN accepté sur le Kasten)",
       "src/modules/ln/rechnung.js:260 (ni Storno, ni Gutschrift, ni Sammel, dans la période)"
      ],
      "schwelle": "Vorschlag unique valide, konfidenz « hoch » (A-Nummer identique), Kasten avec LN accepté (R9), aucun refus antérieur (zrec.abgelehnt absent)",
@@ -6243,7 +6243,7 @@
    "stufen": {
     "1": {
      "tut": "Le Vorschlag s'affiche dans RechnungAbgleich ; après le geste humain, la cloche part à chefin/projektmanager",
-     "pfad": "src/modules/ln/rechnungRepository.js:66"
+     "pfad": "src/modules/ln/rechnungRepository.js:70"
     },
     "2": {
      "tut": "Proposer le Vorschlag 1:1 dans Mein Zwilling",
@@ -6269,12 +6269,12 @@
   {
    "id": "ln.rechnungZuordnungZuruecksetzen",
    "titre_de": "Rechnungs-Zuordnung zurücksetzen, wenn der Plan sie nicht übernimmt",
-   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:51",
+   "fichier_ligne": "src/modules/ln/rechnungInsPlan.js:138",
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:54",
-    "src/modules/ln/rechnungInsPlan.js:55",
-    "src/modules/ln/rechnungRepository.js:411",
-    "src/modules/ln/rechnungRepository.js:412"
+    "src/modules/ln/rechnungInsPlan.js:141",
+    "src/modules/ln/rechnungInsPlan.js:142",
+    "src/modules/ln/rechnungRepository.js:415",
+    "src/modules/ln/rechnungRepository.js:416"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -6283,11 +6283,11 @@
      "cible": "state:rechnungzuordnung[key] rendu à l'état d'avant (aufheben si rien, ablehnen si refus, zuruecksetzen sous ln:rechnung_rueckweg sinon ré-bestaetigen)"
     }
    ],
-   "ecran": "aucun (dans rechnungZuordnenMitPlan, src/modules/ln/rechnungInsPlan.js:46)",
+   "ecran": "aucun (dans rechnungZuordnenMitPlan, src/modules/ln/rechnungInsPlan.js:132)",
    "declencheur": "geste:ln.rechnungBestaetigenMitPlan (écriture du plan refusée)",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:425 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
    "peutAussi": [
     "master",
     "chefin"
@@ -6295,13 +6295,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:412",
+     "ou": "src/modules/ln/rechnungRepository.js:416",
      "quoi": "rechnung_zuordnung_zurueckgesetzt (ou aufgehoben / vorschlag_abgelehnt) avec motif « Plan nicht gespeichert: … »",
      "devrait": false
     },
     {
      "type": "toast",
-     "ou": "src/modules/ln/rechnungInsPlan.js:58",
+     "ou": "src/modules/ln/rechnungInsPlan.js:145",
      "quoi": "« Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert »",
      "devrait": false
     },
@@ -6316,18 +6316,18 @@
    "ereignis": {
     "art": "signal",
     "was": "refus d'écriture du plan (writeWeekZusammengefuehrt ne porte pas la Nr.) pendant rechnungZuordnenMitPlan",
-    "erkannt": "src/modules/ln/rechnungInsPlan.js:37-38 (contrôle du retour) et :51 (catch)",
+    "erkannt": "src/modules/ln/rechnungInsPlan.js:123-38 (contrôle du retour) et :51 (catch)",
     "brancher": ""
    },
-   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:412) + erreur affichée",
+   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:416) + erreur affichée",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/ln/rechnungInsPlan.js:51-56 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
+    "beleg": "src/modules/ln/rechnungInsPlan.js:138-56 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
    },
    "stufen": {
     "1": {
      "tut": "Retour automatique à l'état d'avant et message d'erreur",
-     "pfad": "src/modules/ln/rechnungInsPlan.js:51-56"
+     "pfad": "src/modules/ln/rechnungInsPlan.js:138-56"
     },
     "ref": "keiner",
     "regler": "aucun (garde-fou de cohérence, toujours actif)"
@@ -6379,7 +6379,7 @@
    "ereignis": {
     "art": "db",
     "was": "dossier du Postfach dont une zone de signature reste ouverte (naechsteAktion = unterschrift_anfordern, postfach.js:738-740 ; règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/postfach.js:1447 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
+    "erkannt": "src/modules/ln/postfach.js:1464 (postfachQuellen.lnUnterschriftFehlt) et src/modules/zwillingRegler/verhalten/bandHandeln.js:119 (bandHandelnPruefen)",
     "brancher": "détacher l'action de bande du bandKontext (écran LnPostfach ouvert, bandHandlungLn.js:9-10) : un Wächter serveur ou planifié qui envoie la demande sans écran"
    },
    "signal_aus": "cloche ln_unterschrift_angefordert (src/modules/ln/unterschriftAnfordern.js:41)",
@@ -6388,7 +6388,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/ln/postfach.js:738-740 (zone ouverte, pas de retour papier)",
+      "src/modules/ln/postfach.js:751-740 (zone ouverte, pas de retour papier)",
       "src/modules/ln/postfachFile.js:317 (anfrageEntwurf : le manque précis)",
       "src/modules/zwillingRegler/verhalten/bandHandlungLn.js:54-56 (garde : cloche déjà envoyée → rien)"
      ],
@@ -6401,7 +6401,7 @@
    "stufen": {
     "1": {
      "tut": "La règle ln_unterschrift_fehlt s'affiche dans la file et la bande ; lnb envoie à la main",
-     "pfad": "src/modules/ln/postfach.js:1447"
+     "pfad": "src/modules/ln/postfach.js:1464"
     },
     "2": {
      "tut": "La bande propose « Zuerst » qui ouvre l'ancre du fait (aucune écriture)",
@@ -6478,7 +6478,7 @@
    "stufen": {
     "1": {
      "tut": "Cloche aux destinataires dès la libération ; rappels serveur",
-     "pfad": "src/modules/ln/zurUnterschrift.js:79"
+     "pfad": "src/modules/ln/zurUnterschrift.js:80"
     },
     "ref": "keiner",
     "regler": "aucun : la cloche suit toujours la libération ; la libération elle-même reste un clic"
@@ -9269,7 +9269,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Alarm-Zentrale Handlung « ➜ NT jetzt beantragen » (modellLos.alarm)",
-    "erkannt": "src/modules/projekte/alarmZentrale.js:125 (lvAlarmeTracker, cloche par LvWaechter)",
+    "erkannt": "src/modules/projekte/alarmZentrale.js:126 (lvAlarmeTracker, cloche par LvWaechter)",
     "brancher": ""
    },
    "signal_aus": "cloche nt-ein + Verlauf",
@@ -10306,9 +10306,6 @@
     "ref": "projekte",
     "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
    },
-   "autres_lieux": [
-    "src/modules/projekte/nachtragGruppeGeste1223.js:11 (clé K11 : un groupe de Schichten en un seul Nachtrag ; la question dit la somme, le motif part dans le document ; même porte nachtragErfassen)"
-   ],
    "lot": "projekte1"
   },
   {
@@ -10927,12 +10924,12 @@
   {
    "id": "projekte.lnVersandAbsenderAnlegen",
    "titre_de": "Absender-Adresse für den LN-Versand hinzufügen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:65",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:78",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:65"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:78"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:177"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181"
    ],
    "ecrit": [
     {
@@ -10940,14 +10937,14 @@
      "cible": "ln_mail_absender (insert adresse)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
    "bouton": "« Hinzufügen »",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandTestmail"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
@@ -10960,7 +10957,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Absender hinzugefügt.",
      "devrait": false
     }
@@ -11016,13 +11013,13 @@
   {
    "id": "projekte.lnVersandAbsenderAendern",
    "titre_de": "Absender abwesend / aktiv setzen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:68",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:81",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:68"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:81"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:168",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:172",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:173"
    ],
    "ecrit": [
     {
@@ -11030,12 +11027,12 @@
      "cible": "ln_mail_absender (abwesend, aktiv)"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:166",
    "bouton": "case « abwesend » / « Deaktivieren »",
    "declencheur": "clic",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
@@ -11097,18 +11094,18 @@
   {
    "id": "projekte.lnVersandEinstellungenSpeichern",
    "titre_de": "Empfänger, Standardnachricht, Zeitplan, Zuständig/Vertretung speichern",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:76",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:89",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:76",
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:79"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:89",
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:92"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:181",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:186",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:193",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:217",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:257",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:297"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:185",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:190",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:197",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:222",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:262",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302"
    ],
    "ecrit": [
     {
@@ -11116,14 +11113,14 @@
      "cible": "ln_mail_einstellungen (zustaendig, vertretung, an/cc/bcc, betreff, text, plan, aktiv, einladung_absender)"
     }
    ],
-   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135-138",
+   "ecran": "LnVersandSchirm src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137-138",
    "bouton": "« Speichern » / listes Zuständig, Vertretung",
    "declencheur": "clic",
    "suivants": [
     "projekte.lnVersandSenden"
    ],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
@@ -11136,7 +11133,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116",
      "quoi": "Gespeichert / Zeitplan gespeichert",
      "devrait": false
     }
@@ -11145,7 +11142,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "nouveau projet Büro (ln_modus infrago_buero) sans réglage propre",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": "le Standard « * » s'applique déjà (repli serveur sous ln:mail_regeln_1204)"
    },
    "signal_aus": "Verlauf des Einstellungen ; prochain Termin affiché",
@@ -11192,12 +11189,12 @@
   {
    "id": "projekte.lnVersandSenden",
    "titre_de": "LN per E-Mail versenden (Termin, jetzt, erneut, verpassten Termin nachholen)",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:94",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:94"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:313",
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:318",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:331",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:334",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:345",
@@ -11209,14 +11206,14 @@
      "cible": "ln-mail (senden/erneut) → ln_mail_versand, ln_mail_versand_ln ; Verlauf du LN sous ln:mail_verlauf_1204"
     }
    ],
-   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302",
+   "ecran": "LnVersandSchirm › Verlauf src/modules/projekte/lnVersand/LnVersandSchirm.jsx:307",
    "bouton": "« Jetzt versenden (nur freigegebene) » / « Erneut senden » / « Jetzt versenden » (verpasst)",
    "declencheur": "cron:ln-mail (supabase/migrations/20261203001200_ln_mail.sql:774, toutes les 10 min) + clic",
    "suivants": [
     "projekte.lnVersandRuecklaufErledigen"
    ],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit",
    "peutAussi": [
     "chefin",
     "master"
@@ -11282,12 +11279,12 @@
   {
    "id": "projekte.lnVersandTestmail",
    "titre_de": "Testmail für eine Absender-Adresse senden",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:94",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:107",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:94"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:107"
    ],
    "autres_lieux": [
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:152"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155"
    ],
    "ecrit": [
     {
@@ -11295,19 +11292,19 @@
      "cible": "ln-mail testmail → ln_mail_absender.testmail_status/_am/_fehler"
     }
    ],
-   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:167",
+   "ecran": "LnVersandSchirm › Absender src/modules/projekte/lnVersand/LnVersandSchirm.jsx:171",
    "bouton": "« Testmail senden »",
    "declencheur": "clic (après geste:projekte.lnVersandAbsenderAnlegen)",
    "suivants": [],
    "profil": "chefin",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (darfSchreiben = istAdmin, src/lib/roles.js:832) ; RLS supabase/migrations/20261203001200_ln_mail.sql:254-256 (sonder.vollzugriff + ln_mail_an)",
    "peutAussi": [
     "master"
    ],
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:153",
+     "ou": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:156",
      "quoi": "Testmail gesendet / fehlgeschlagen",
      "devrait": false
     }
@@ -11316,7 +11313,7 @@
    "ereignis": {
     "art": "db",
     "was": "Absender neu (testmail_status ungeprueft)",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:160",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
     "brancher": ""
    },
    "signal_aus": "chip « Testmail OK » / « Nicht freigegeben »",
@@ -11362,14 +11359,14 @@
   {
    "id": "projekte.lnVersandRuecklaufErledigen",
    "titre_de": "Rücklauf (unterschriebener LN) bestätigen oder verwerfen",
-   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:106",
+   "fichier_ligne": "src/modules/projekte/lnVersand/lnVersandDaten.js:119",
    "appels": [
-    "src/modules/projekte/lnVersand/lnVersandDaten.js:106"
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:119"
    ],
    "autres_lieux": [
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323",
     "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:350",
-    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:321"
+    "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:323"
    ],
    "ecrit": [
     {
@@ -11386,7 +11383,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:244 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
+   "droit": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86 (sonder.ln_mail_senden, src/lib/rechteKatalog.js:245 : lnb, chefin, master) ; edge ln-mail juge le droit ; supabase/migrations/20261203001200_ln_mail.sql:572 (hat_recht sonder.ln_mail_senden)",
    "peutAussi": [
     "chefin",
     "master"
@@ -11460,7 +11457,7 @@
    "appels": [],
    "autres_lieux": [
     "src/modules/projekte/components/AkteAnsicht.jsx:263",
-    "src/modules/smart/radarRepository.js:54"
+    "src/modules/smart/radarRepository.js:58"
    ],
    "ecrit": [
     {
@@ -11473,7 +11470,7 @@
    "declencheur": "geste:clic Audit-Probe (effet sur probe)",
    "suivants": [],
    "profil": "qm",
-   "droit": "aucune garde client (AkteAnsicht ouvert depuis phasec à tous) ; droit serveur de audit_probe_ablegen non vérifié ici — radarAn() src/modules/smart/radarRepository.js:51",
+   "droit": "aucune garde client (AkteAnsicht ouvert depuis phasec à tous) ; droit serveur de audit_probe_ablegen non vérifié ici — radarAn() src/modules/smart/radarRepository.js:54",
    "peutAussi": [
     "master",
     "chefin"
@@ -11481,7 +11478,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/smart/radarRepository.js:54",
+     "ou": "src/modules/smart/radarRepository.js:58",
      "quoi": "weder Verlauf noch Glocke: die Probe speist die Lage",
      "devrait": false
     }
@@ -11543,7 +11540,7 @@
     "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:44",
     "src/modules/projekte/kontrolleErfassungSpeichern.js:50",
-    "src/modules/phasec/PhaseCSchirme.jsx:1029"
+    "src/modules/phasec/PhaseCSchirme.jsx:1032"
    ],
    "ecrit": [
     {
@@ -11568,7 +11565,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "qm",
-   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1029 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
+   "droit": "src/modules/phasec/PhaseCSchirme.jsx:1032 (dateien || qm_freigabe) ; src/lib/roles.js:1608 (qm_freigabe : master, chefin, teamleiter, qm), src/lib/roles.js:1338 (dateien), NK : src/lib/roles.js:1661, 1681",
    "peutAussi": [
     "master",
     "chefin",
@@ -12269,17 +12266,17 @@
   {
    "id": "projekte.ntAntragDatumFestschreiben",
    "titre_de": "Antragsdatum beim ersten PDF festschreiben (E11)",
-   "fichier_ligne": "src/modules/projekte/export.js:167",
+   "fichier_ligne": "src/modules/projekte/export.js:168",
    "appels": [
     "src/modules/projekte/repository.js:863",
     "src/modules/projekte/repository.js:871",
     "src/modules/projekte/repository.js:874"
    ],
    "autres_lieux": [
-    "src/modules/projekte/export.js:166",
+    "src/modules/projekte/export.js:167",
     "src/modules/projekte/repository.js:859",
     "src/modules/projekte/repository.js:879",
-    "src/modules/projekte/export.js:167"
+    "src/modules/projekte/export.js:168"
    ],
    "ecrit": [
     {
@@ -12315,18 +12312,18 @@
    "ereignis": {
     "art": "eingabe",
     "was": "premier export PDF du NT-Antrag",
-    "erkannt": "src/modules/projekte/export.js:165",
+    "erkannt": "src/modules/projekte/export.js:166",
     "brancher": ""
    },
    "signal_aus": "Verlauf nachtrag_antrag_datum",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/modules/projekte/export.js:165-167 (effet de bord du PDF, sans niveau)"
+    "beleg": "src/modules/projekte/export.js:166-167 (effet de bord du PDF, sans niveau)"
    },
    "stufen": {
     "1": {
      "tut": "Effet de bord automatique du PDF",
-     "pfad": "src/modules/projekte/export.js:165"
+     "pfad": "src/modules/projekte/export.js:166"
     },
     "2": {
      "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
@@ -12554,7 +12551,7 @@
      "cible": "qm_freigabe (wichtig) → dispo:chefin, dispo:teamleiter, dispo:qm sauf l'auteur"
     }
    ],
-   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1057",
+   "ecran": "PhaseCSchirme src/modules/phasec/PhaseCSchirme.jsx:1060",
    "bouton": "« Freigabe zurückziehen » (Grund obligatoire)",
    "declencheur": "clic",
    "suivants": [],
@@ -12624,87 +12621,6 @@
     },
     "ref": "keiner",
     "regler": "aucun"
-   },
-   "lot": "projekte2"
-  },
-  {
-   "id": "projekte.vertragsdatenSpeichern",
-   "titre_de": "Art des Auftrags und Vertragspriorität setzen",
-   "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-   "appels": [
-    "src/modules/projekte/vertragsdaten.js:97"
-   ],
-   "autres_lieux": [
-    "src/modules/projekte/vertragsdaten.js:91"
-   ],
-   "ecrit": [
-    {
-     "art": "tabelle",
-     "cible": "public.projekt_auftrag (upsert, une ligne par projet : auftragsart, vertragsprioritaet)"
-    }
-   ],
-   "ecran": "ProjektAuftrag src/modules/projekte/components/ProjektAuftrag.jsx:34 (détail du projet, ProjekteBereich.jsx:913) ; clé planspiel:konzept_auftrag_daten_1222, AUS : rien",
-   "bouton": "boutons « Art des Auftrags » et « Vertragspriorität »",
-   "declencheur": "clic",
-   "suivants": [],
-   "profil": "projektmanager",
-   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:913 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
-   "peutAussi": [
-    "master",
-    "chefin"
-   ],
-   "signaux": [
-    {
-     "type": "text",
-     "ou": "src/modules/projekte/components/ProjektAuftrag.jsx:35",
-     "quoi": "Gespeichert.",
-     "devrait": false
-    }
-   ],
-   "doutes": "",
-   "ereignis": {
-    "art": "eingabe",
-    "was": "contrat du client connu : commande ferme, cadre, demande ou hypothèse ; sa priorité",
-    "erkannt": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-    "brancher": ""
-   },
-   "signal_aus": "aucune cloche ; la Lage compte l'Art des Auftrags à sa prochaine lecture",
-   "auto": {
-    "klasse": "automatisierbar",
-    "regel": {
-     "akteur": "autopilot",
-     "liest": [
-      "public.projekt_auftrag (projets sans valeur)"
-     ],
-     "schwelle": "un projet a des Einsätze et sa ligne est vide : rappeler la saisie, jamais inventer la valeur (une clause du contrat)",
-     "sichtbar": "rappel « nicht hinterlegt » au Projektmanager",
-     "zurueck": "valeur remise à « nicht hinterlegt » par le même bouton",
-     "brancher": "rappel seulement ; la valeur reste saisie par une personne"
-    }
-   },
-   "stufen": {
-    "1": {
-     "tut": "Aucun signal",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "2": {
-     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "3": {
-     "tut": "Exécuter le geste après un Ja",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "4": {
-     "tut": "Exclu : une clause du contrat se saisit à la main",
-     "pfad": "Regler ohne Wirkung (nicht gelesen)"
-    },
-    "5": {
-     "tut": "Apprendre les seuils des corrections mesurées",
-     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
-    },
-    "ref": "projekte",
-    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
    },
    "lot": "projekte2"
   },
@@ -12885,6 +12801,87 @@
    "lot": "projekte2"
   },
   {
+   "id": "projekte.vertragsdatenSpeichern",
+   "titre_de": "Art des Auftrags und Vertragspriorität setzen",
+   "fichier_ligne": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+   "appels": [
+    "src/modules/projekte/vertragsdaten.js:97"
+   ],
+   "autres_lieux": [
+    "src/modules/projekte/vertragsdaten.js:91"
+   ],
+   "ecrit": [
+    {
+     "art": "tabelle",
+     "cible": "public.projekt_auftrag (upsert, une ligne par projet : auftragsart, vertragsprioritaet)"
+    }
+   ],
+   "ecran": "ProjektAuftrag src/modules/projekte/components/ProjektAuftrag.jsx:34 (détail du projet, ProjekteBereich.jsx:913) ; clé planspiel:konzept_auftrag_daten_1222, AUS : rien",
+   "bouton": "boutons « Art des Auftrags » et « Vertragspriorität »",
+   "declencheur": "clic",
+   "suivants": [],
+   "profil": "projektmanager",
+   "droit": "src/lib/roles.js:1574 (projekte) ; écran src/modules/projekte/components/ProjekteBereich.jsx:913 (darfVertragsdaten) ; serveur projekte.write (supabase/migrations/20261223180000_konzept_auftrag_daten_1222.sql)",
+   "peutAussi": [
+    "master",
+    "chefin"
+   ],
+   "signaux": [
+    {
+     "type": "text",
+     "ou": "src/modules/projekte/components/ProjektAuftrag.jsx:35",
+     "quoi": "Gespeichert.",
+     "devrait": false
+    }
+   ],
+   "doutes": "",
+   "ereignis": {
+    "art": "eingabe",
+    "was": "contrat du client connu : commande ferme, cadre, demande ou hypothèse ; sa priorité",
+    "erkannt": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+    "brancher": ""
+   },
+   "signal_aus": "aucune cloche ; la Lage compte l'Art des Auftrags à sa prochaine lecture",
+   "auto": {
+    "klasse": "automatisierbar",
+    "regel": {
+     "akteur": "autopilot",
+     "liest": [
+      "public.projekt_auftrag (projets sans valeur)"
+     ],
+     "schwelle": "un projet a des Einsätze et sa ligne est vide : rappeler la saisie, jamais inventer la valeur (une clause du contrat)",
+     "sichtbar": "rappel « nicht hinterlegt » au Projektmanager",
+     "zurueck": "valeur remise à « nicht hinterlegt » par le même bouton",
+     "brancher": "rappel seulement ; la valeur reste saisie par une personne"
+    }
+   },
+   "stufen": {
+    "1": {
+     "tut": "Aucun signal",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "2": {
+     "tut": "Proposition prête dans Mein Zwilling (brouillon du geste)",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "3": {
+     "tut": "Exécuter le geste après un Ja",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "4": {
+     "tut": "Exclu : une clause du contrat se saisit à la main",
+     "pfad": "Regler ohne Wirkung (nicht gelesen)"
+    },
+    "5": {
+     "tut": "Apprendre les seuils des corrections mesurées",
+     "pfad": "Regler ohne Wirkung (stand.js:100 « Noch nicht verfügbar »)"
+    },
+    "ref": "projekte",
+    "regler": "selbststaendigkeit_bereich « projekte » (supabase/migrations/20261214120200_autopilot_autonomie.sql:62, départ 2) — granularité domaine ; NON LU par ce geste (git grep autopilot/zwilling_autonomie dans src/modules/projekte : 0 lecteur)"
+   },
+   "lot": "projekte2"
+  },
+  {
    "id": "projektierung.schichtAusPlanAnlegen",
    "titre_de": "Schicht aus dem Sicherungsplan im Wochenplan anlegen (Kasten ohne Personal)",
    "fichier_ligne": "src/modules/projektierung/components/PlanungAusSipla.jsx:67",
@@ -13007,7 +13004,7 @@
      "cible": "logEreignis domaine plan, aktion schicht_geaendert, quelle projektierung, positionen"
     }
    ],
-   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:792), onglet Abgleich",
+   "ecran": "BesetzungAbgleich (src/modules/projektierung/components/BesetzungAbgleich.jsx:115) monté par ProjektierungBereich (src/modules/projektierung/components/ProjektierungBereich.jsx:802), onglet Abgleich",
    "bouton": "« N offene Positionen im Wochenplan anlegen »",
    "declencheur": "clic",
    "suivants": [],
@@ -13105,7 +13102,7 @@
      "cible": "registerRepository.ablegen fiche ausgangsdokument + zeigerSetzenViele vers les Kästen du plan"
     }
    ],
-   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:559-508)",
+   "ecran": "DossierPdfKnopf (src/modules/projektierung/components/DossierPdfKnopf.jsx:40) et ErgebnisSeite (src/modules/projektierung/components/ErgebnisSeite.jsx:63) via onPdf = ProjektierungBereich.pdfAblegen (src/modules/projektierung/components/ProjektierungBereich.jsx:569-508)",
    "declencheur": "clic",
    "profil": "einsatzleiter",
    "peutAussi": [
@@ -13151,7 +13148,7 @@
    ],
    "autres_lieux": [
     "src/modules/projektierung/components/ProjektierungBereich.jsx:326",
-    "src/modules/projektierung/components/ProjektierungBereich.jsx:483",
+    "src/modules/projektierung/components/ProjektierungBereich.jsx:491",
     "src/modules/projektierung/components/ProjektierungBereich.jsx:395"
    ],
    "ecrit": [
@@ -13160,7 +13157,7 @@
      "cible": "KV projektierung:dossier:<id> + Index (projektierungRepository.speichern)"
     }
    ],
-   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:701 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
+   "ecran": "ProjektierungBereich src/modules/projektierung/components/ProjektierungBereich.jsx:711 (Reiter Übersicht, Tabelle, Kontrolle, Prüfliste, Unterschriften, Lageplan)",
    "bouton": "chaque saisie (Option, Korrektur, « Quittieren », « Zur Prüfung geben », « Prüfung abschließen », Unterschrift) — enregistrement à la suite (kette) sans bouton Speichern",
    "declencheur": "clic",
    "suivants": [
@@ -13218,7 +13215,7 @@
     },
     "2": {
      "tut": "Bedarf aus dem Sicherungsplan gegen die Vorplanung im Zwilling-Panel (Schlüssel zwilling:modul_verhalten_1213)",
-     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:701 ProjektierungZwillingPanel, liest keine Stufe"
+     "pfad": "Regler ohne Wirkung (nur Schirm) — src/modules/projektierung/components/ProjektierungBereich.jsx:711 ProjektierungZwillingPanel, liest keine Stufe"
     },
     "3": {
      "tut": "Schritt nach einem Ja ausführen",
@@ -13251,7 +13248,7 @@
      "cible": "KV projektierung:dossier:<id> entfernt + Index (projektierungRepository.loeschen)"
     }
    ],
-   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:781 (Übersicht ohne offenes Dossier)",
+   "ecran": "DossierListe src/modules/projektierung/components/ProjektierungBereich.jsx:791 (Übersicht ohne offenes Dossier)",
    "bouton": "« Löschen » + Grund",
    "declencheur": "clic",
    "suivants": [],
@@ -13270,7 +13267,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:787",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:797",
      "quoi": "Refus (Stand veraltet, Grund fehlt)",
      "devrait": false
     }
@@ -13340,7 +13337,7 @@
      "cible": "KV Regelwerk projektierung (projektierungRepository.regelwerkSpeichern / regelwerkZuruecksetzen, versionniert)"
     }
    ],
-   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:797, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:810 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:818",
+   "ecran": "Reiter Hausregeln : RegelwerkEditor src/modules/projektierung/components/ProjektierungBereich.jsx:807, MaterialHausregeln src/modules/projektierung/components/ProjektierungBereich.jsx:820 (Schlüssel material_hausregeln), KiHilfeEinstellung src/modules/projektierung/components/ProjektierungBereich.jsx:828",
    "bouton": "« Speichern » (mit Grund) / « Zurücksetzen » / KI-Hilfe an-aus",
    "declencheur": "clic",
    "suivants": [],
@@ -13349,7 +13346,7 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:797)",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT : master, chefin, einsatzleiter = standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; porte src/modules/projektierung/repository.js:488 (torWache(\"plan\")) ; à l'écran darfAendern = Boolean(akteur) seulement (src/modules/projektierung/components/ProjektierungBereich.jsx:807)",
    "signaux": [
     {
      "type": "verlauf",
@@ -13426,7 +13423,7 @@
      "cible": "state:weeks (updateWeek, wochenplanMutator)"
     }
    ],
-   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:656 (onWochenplan)",
+   "ecran": "WochenplanAbschnitt via src/modules/projektierung/components/ProjektierungBereich.jsx:666 (onWochenplan)",
    "bouton": "« In den Wochenplan übernehmen »",
    "declencheur": "clic",
    "suivants": [
@@ -13441,7 +13438,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:500",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:510",
      "quoi": "In den Wochenplan übernommen.",
      "devrait": false
     },
@@ -13523,11 +13520,11 @@
     "master",
     "chefin"
    ],
-   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:592",
+   "droit": "src/lib/roles.js:922 (DISPO_PLAN_SCHREIBT, standard de SCHREIB_BEREICHE.plan src/lib/roles.js:1096) ; updateWeek de la coque (src/legacy/App.jsx:6018 passe props.updateWeek) ; écran darfMelden src/modules/projektierung/components/ProjektierungBereich.jsx:602",
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:579",
+     "ou": "src/modules/projektierung/components/ProjektierungBereich.jsx:592",
      "quoi": "Der Materialbedarf steht in den Schichten des Wochenplans.",
      "devrait": false
     },
@@ -13552,7 +13549,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/projektierung/kalkulation.js (Bedarf)",
-      "src/modules/projektierung/components/ProjektierungBereich.jsx:567 (lignes par semaine)"
+      "src/modules/projektierung/components/ProjektierungBereich.jsx:577 (lignes par semaine)"
      ],
      "schwelle": "dossier geprueft, Schichten du plan présentes, ligne de matériel pas encore dans blocks[].mat (même article)",
      "sichtbar": "lignes de matériel marquées dans la Schicht + cloche au profil material",
@@ -13841,9 +13838,9 @@
   {
    "id": "tagesbericht.ablaufVorlageSpeichern",
    "titre_de": "Ablaufvorlage speichern oder archivieren",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:82",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:85",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:82"
+    "src/modules/tagesbericht/ablaufRepository.js:85"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151",
@@ -13909,15 +13906,15 @@
   {
    "id": "tagesbericht.ablaufStarten",
    "titre_de": "Ablauf mit Anlass starten",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:127",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:130",
    "appels": [
     "src/modules/tagesbericht/ablaufKette.js:155",
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:137",
     "src/modules/tagesbericht/ablaufRepository.js:140",
-    "src/modules/tagesbericht/ablaufRepository.js:142",
+    "src/modules/tagesbericht/ablaufRepository.js:143",
+    "src/modules/tagesbericht/ablaufRepository.js:145",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:156",
     "src/modules/tagesbericht/netzVorschlaege.js:332"
    ],
@@ -14085,15 +14082,15 @@
   {
    "id": "tagesbericht.ablaufSchrittWeitergeben",
    "titre_de": "Erledigt melden und an ‹Funktion› weitergeben",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:151",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:154",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:208",
-    "src/modules/tagesbericht/ablaufRepository.js:91"
+    "src/modules/tagesbericht/ablaufRepository.js:211",
+    "src/modules/tagesbericht/ablaufRepository.js:94"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:193",
-    "src/modules/tagesbericht/ablaufRepository.js:197",
-    "src/modules/tagesbericht/ablaufRepository.js:201",
+    "src/modules/tagesbericht/ablaufRepository.js:196",
+    "src/modules/tagesbericht/ablaufRepository.js:200",
+    "src/modules/tagesbericht/ablaufRepository.js:204",
     "src/modules/tagesbericht/components/MeineAblaufSchritte.jsx:73",
     "src/modules/tagesbericht/components/MeinZwilling.jsx:114"
    ],
@@ -14197,17 +14194,17 @@
   {
    "id": "tagesbericht.ablaufDossierLeitung",
    "titre_de": "Wartenden Schritt weitergeben, Weitergaben eintragen oder Ablauf abbrechen",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:218",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:221",
    "appels": [
     "src/modules/tagesbericht/ablaufKette.js:155",
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/ablaufRepository.js:223",
-    "src/modules/tagesbericht/ablaufRepository.js:225",
-    "src/modules/tagesbericht/ablaufRepository.js:244",
-    "src/modules/tagesbericht/ablaufRepository.js:246",
-    "src/modules/tagesbericht/ablaufRepository.js:257",
+    "src/modules/tagesbericht/ablaufRepository.js:226",
+    "src/modules/tagesbericht/ablaufRepository.js:228",
+    "src/modules/tagesbericht/ablaufRepository.js:247",
+    "src/modules/tagesbericht/ablaufRepository.js:249",
+    "src/modules/tagesbericht/ablaufRepository.js:260",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:328",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:336"
@@ -14299,9 +14296,9 @@
   {
    "id": "tagesbericht.qeAnlegen",
    "titre_de": "Q-E-Fiche anlegen",
-   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:103",
+   "fichier_ligne": "src/modules/tagesbericht/ablaufRepository.js:106",
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:104"
+    "src/modules/tagesbericht/ablaufRepository.js:107"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/QeAnlegen.jsx:28"
@@ -18005,8 +18002,7 @@
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/ZielBezugWahl.jsx:49",
-    "src/modules/tagesbericht/repository.js:668",
-    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:49"
+    "src/modules/tagesbericht/repository.js:668"
    ],
    "schreibt_in_lot": [
     "tagesbericht3"
@@ -19363,9 +19359,9 @@
   {
    "id": "tagesbericht.netzPauseFragtSetzen",
    "titre_de": "Automatik pausieren – das Netz fragt vorher (Plafond 1, Echtbetrieb bleibt)",
-   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:100",
+   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:101",
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:100"
+    "src/modules/tagesbericht/pauseFragt.js:101"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
@@ -19390,7 +19386,7 @@
    "signaux": [
     {
      "type": "meldung_karte",
-     "ou": "src/modules/tagesbericht/pauseFragt.js:77",
+     "ou": "src/modules/tagesbericht/pauseFragt.js:78",
      "quoi": "« Pausiert. Das Netz fragt dich jetzt vor jedem Schritt. »",
      "devrait": false
     }
@@ -19402,7 +19398,7 @@
     "erkannt": null,
     "brancher": "règle de sécurité : trop d'Einsprüche ou d'actions kein_empfaenger sur 24 h (netz_automatik_heute / netz_leitung_lesen) → pause proposée"
    },
-   "signal_aus": "état pausiert lu par netz_pause_fragt_status (src/modules/tagesbericht/pauseFragt.js:99) ; aucune cloche",
+   "signal_aus": "état pausiert lu par netz_pause_fragt_status (src/modules/tagesbericht/pauseFragt.js:100) ; aucune cloche",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -19446,9 +19442,9 @@
   {
    "id": "tagesbericht.netzPauseFragtFortsetzen",
    "titre_de": "Automatik nach der Pause fortsetzen (Plafond von vorher)",
-   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:101",
+   "fichier_ligne": "src/modules/tagesbericht/pauseFragt.js:102",
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:101"
+    "src/modules/tagesbericht/pauseFragt.js:102"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
@@ -19471,7 +19467,7 @@
    "signaux": [
     {
      "type": "meldung_karte",
-     "ou": "src/modules/tagesbericht/pauseFragt.js:80",
+     "ou": "src/modules/tagesbericht/pauseFragt.js:81",
      "quoi": "« Fortgesetzt. Alles ist wieder wie vor der Pause. »",
      "devrait": false
     }
@@ -19482,7 +19478,7 @@
     "erkannt": null,
     "brancher": "fin de pause automatique quand la cause (compteurs) est retombée 24 h"
    },
-   "signal_aus": "état non pausé (src/modules/tagesbericht/pauseFragt.js:99)",
+   "signal_aus": "état non pausé (src/modules/tagesbericht/pauseFragt.js:100)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -20891,7 +20887,7 @@
    },
    "endSignal": {
     "was": "bezahltAm posé",
-    "beleg": "src/modules/ln/rechnungRepository.js:416",
+    "beleg": "src/modules/ln/rechnungRepository.js:420",
     "soll": "cloche à la chefin à l'encaissement"
    },
    "lot": "ln1"
@@ -21000,7 +20996,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.ln.einreichung",
-     "wie": "après refus : cloche ln_abgelehnt au déposant (src/modules/ln/managementRepository.js:579) — signal seul",
+     "wie": "après refus : cloche ln_abgelehnt au déposant (src/modules/ln/managementRepository.js:581) — signal seul",
      "brancher": "relance du Sakra par Frist si aucun redépôt sous 48 h"
     },
     {
@@ -21020,7 +21016,7 @@
     "erbt": "chaîne entière sous un seul curseur de domaine, jamais appliqué : aucun autopilotDarf('ln') côté client, aucun autopilot_darf/tx('ln') côté serveur (git grep 16.12)"
    },
    "trous": [
-    "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:301) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
+    "L'escalade du refus ouvre une entrée Koordination pour l'einsatzleiter (src/modules/ln/managementRepository.js:303) : changement de profil sans Ablauf de suite dans ce lot (module koordination).",
     "Aucune règle n'accepte seule un LN conforme : la cloche ln-eingereicht attend un clic.",
     "ln.lnNeuZuordnen et ln.lnEntkoppeln ne préviennent pas l'Einsatzleitung ni la facturation."
    ],
@@ -21032,7 +21028,7 @@
    },
    "endSignal": {
     "was": "rec geprueft/whatsapp (akzeptiert) ou abgelehnt + Verlauf ln_akzeptiert / ln_abgelehnt ; haken LN au plan",
-    "beleg": "src/modules/ln/managementRepository.js:344",
+    "beleg": "src/modules/ln/managementRepository.js:346",
     "soll": "—"
    },
    "lot": "ln2"
@@ -21074,7 +21070,7 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.ln.rechnung",
-     "wie": "cloche abrechenbar après boxAkzeptieren (src/modules/ln/hooks.js:478, clé AUS) — signal seul",
+     "wie": "cloche abrechenbar après boxAkzeptieren (src/modules/ln/hooks.js:476, clé AUS) — signal seul",
      "brancher": "comme D2.ln.pruefung"
     }
    ],
@@ -21094,7 +21090,7 @@
    },
    "endSignal": {
     "was": "box rec bestaetigt + Verlauf ln_zeitraum_akzeptiert/manuell + haken sur la période",
-    "beleg": "src/modules/ln/managementRepository.js:689",
+    "beleg": "src/modules/ln/managementRepository.js:691",
     "soll": "—"
    },
    "lot": "ln2"
@@ -21135,12 +21131,12 @@
    "weiter_ausloesung": [
     {
      "ablauf": "D2.ln.anfordern",
-     "wie": "automatisch src/modules/ln/hooks.js:827 (erledigen « hochgeladen ») et :786 (« aus_datencenter »)",
+     "wie": "automatisch src/modules/ln/hooks.js:826 (erledigen « hochgeladen ») et :786 (« aus_datencenter »)",
      "brancher": "—"
     },
     {
      "ablauf": "D2.ln.zeitraum",
-     "wie": "rien : toast « jetzt Zeitraum zuordnen » (src/modules/ln/hooks.js:837)",
+     "wie": "rien : toast « jetzt Zeitraum zuordnen » (src/modules/ln/hooks.js:836)",
      "brancher": "accepter le Vorschlag au niveau 4 quand le dépôt porte sa période (rec.zeitraum, managementRepository.js:902)"
     }
    ],
@@ -21150,7 +21146,7 @@
     "erbt": "chaîne entière sous un seul curseur de domaine, jamais appliqué : aucun autopilotDarf('ln') côté client, aucun autopilot_darf/tx('ln') côté serveur (git grep 16.12)"
    },
    "trous": [
-    "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1645) ne sont dites à personne."
+    "Les boxes sœurs refusées (uebersprungen, src/modules/ln/managementRepository.js:1647) ne sont dites à personne."
    ],
    "ereignis": {
     "art": "eingabe",
@@ -21160,7 +21156,7 @@
    },
    "endSignal": {
     "was": "rec hochgeladen quelle ln_manager + Verlauf ln_hochgeladen ; réclamation fermée",
-    "beleg": "src/modules/ln/managementRepository.js:913",
+    "beleg": "src/modules/ln/managementRepository.js:915",
     "soll": "—"
    },
    "lot": "ln2"
@@ -21209,7 +21205,7 @@
    },
    "endSignal": {
     "was": "Mitteilung envoyée + Verlauf sakra_angeschrieben",
-    "beleg": "src/modules/ln/hooks.js:884",
+    "beleg": "src/modules/ln/hooks.js:883",
     "soll": "—"
    },
    "lot": "ln2"
@@ -21269,7 +21265,7 @@
    },
    "endSignal": {
     "was": "rechnr + RE au plan + Verlauf re_gesetzt / rechnung_*",
-    "beleg": "src/modules/ln/hooks.js:869",
+    "beleg": "src/modules/ln/hooks.js:868",
     "soll": "—"
    },
    "lot": "ln2"
@@ -21329,7 +21325,7 @@
    },
    "endSignal": {
     "was": "Zuordnung freigegeben + cloche tankbeleg-frei à dispo:kraftstoff",
-    "beleg": "src/modules/ln/managementRepository.js:1142",
+    "beleg": "src/modules/ln/managementRepository.js:1144",
     "soll": "—"
    },
    "lot": "ln2"
@@ -21456,12 +21452,12 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:81 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:96 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {
     "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
-    "beleg": "src/modules/ln/rechnungRepository.js:66",
+    "beleg": "src/modules/ln/rechnungRepository.js:70",
     "soll": ""
    },
    "stufe_kette": {
@@ -21495,12 +21491,12 @@
    "ereignis": {
     "art": "signal",
     "was": "Fassung libérée (dokumentAblage.freigeben) ; puis zone de signature restée ouverte (règle ln_unterschrift_fehlt)",
-    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1447",
+    "erkannt": "src/modules/ln/zurUnterschrift.js:74 ; src/modules/ln/postfach.js:1464",
     "brancher": ""
    },
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:79",
+    "beleg": "src/modules/ln/zurUnterschrift.js:80",
     "soll": "un signal au LN-Management quand la Fassung revient signée (aujourd'hui seulement la règle ln_ruecklauf_zu_pruefen dans la file, postfach.js:1448)"
    },
    "stufe_kette": {
@@ -21870,7 +21866,7 @@
    "ereignis": {
     "art": "db",
     "was": "numéros (Pnr / A-Nr.) du plan sans projet",
-    "erkannt": "src/modules/projekte/logic.js:639 (unbekannteNummern, à l'écran seulement)",
+    "erkannt": "src/modules/projekte/logic.js:644 (unbekannteNummern, à l'écran seulement)",
     "brancher": "Wächter qui sonne le projektmanager « Projekt fehlt für G… »"
    },
    "schritte": [
@@ -22104,7 +22100,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Los-Alarm JETZT, candidat de la machine, Mehrleistung bestätigt, Entwurf ln_stand_1211 calculé, ou demande du client",
-    "erkannt": "src/modules/projekte/components/LvWaechter.jsx:36 ; src/modules/projekte/logic.js:414 ; src/modules/projekte/lnStandMassgeblich.js:362",
+    "erkannt": "src/modules/projekte/components/LvWaechter.jsx:36 ; src/modules/projekte/logic.js:419 ; src/modules/projekte/lnStandMassgeblich.js:362",
     "brancher": "candidats et Entwürfe calculés sans cloche : les brancher sur le Wächter"
    },
    "schritte": [
@@ -22283,7 +22279,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Nachtrag sans Nachweis (nachtragNachweis.anzahl = 0) ou abrechenbar",
-    "erkannt": "src/modules/projekte/export.js:181 (dit à l'export seulement)",
+    "erkannt": "src/modules/projekte/export.js:182 (dit à l'export seulement)",
     "brancher": "cloche lnb « Nachweis fehlt » quand eingereicht sans pièce"
    },
    "schritte": [
@@ -22532,7 +22528,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "projet Büro nouveau ou adresse nouvelle",
-    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+    "erkannt": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87",
     "brancher": ""
    },
    "schritte": [
@@ -22974,7 +22970,7 @@
    "ereignis": {
     "art": "db",
     "was": "numéros du plan sans projet / Anfrage client",
-    "erkannt": "src/modules/projekte/logic.js:639 (écran)",
+    "erkannt": "src/modules/projekte/logic.js:644 (écran)",
     "brancher": "Wächter « Projekt fehlt » au projektmanager"
    },
    "schritte": [
@@ -23433,7 +23429,7 @@
    },
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:562",
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572",
     "soll": "cloche au planificateur et au chantier : « Dossier geprüft und abgelegt »"
    },
    "weiter_ausloesung": [
@@ -23758,7 +23754,7 @@
    },
    "endSignal": {
     "was": "étape suivante « offen » chez son porteur, ou dossier fertig à la dernière étape",
-    "beleg": "src/modules/tagesbericht/ablaufRepository.js:208"
+    "beleg": "src/modules/tagesbericht/ablaufRepository.js:211"
    },
    "weiter": [
     "D2.tagesbericht.ablaufEinrichten",
@@ -24868,7 +24864,7 @@
    },
    "endSignal": {
     "was": "plafond des niveaux à 1 puis retour au plafond d'avant",
-    "beleg": "src/modules/tagesbericht/pauseFragt.js:99"
+    "beleg": "src/modules/tagesbericht/pauseFragt.js:100"
    },
    "weiter": [
     "D2.tagesbericht.ablaufFuehren"
@@ -25403,7 +25399,7 @@
   {
    "id": "ln.tech.anfordernAufruf",
    "appels": [
-    "src/modules/ln/hooks.js:745"
+    "src/modules/ln/hooks.js:744"
    ],
    "raison": "Appel du hook vers la porte lnAnfrageRepository.anfordern : le geste est ln.lnAnfordern (lot ln1, anfrageRepository.js:88) ; ici la garde double-tap (anfordernWache) et le clientRequestId de l'état vu (hooks.js:748).",
    "lot": "ln2"
@@ -25411,8 +25407,8 @@
   {
    "id": "ln.tech.anfrageErledigenAufruf",
    "appels": [
-    "src/modules/ln/hooks.js:786",
-    "src/modules/ln/hooks.js:827"
+    "src/modules/ln/hooks.js:785",
+    "src/modules/ln/hooks.js:826"
    ],
    "raison": "Fermeture AUTOMATIQUE de la réclamation après un dépôt du LN-Management (aus_datencenter l.786, hochgeladen l.827) : le geste est ln.anfrageErledigen (lot ln1, anfrageRepository.js:135) ; un refus est dit par toast sans bloquer la suite.",
    "lot": "ln2"
@@ -25455,8 +25451,8 @@
   {
    "id": "ln.tech.zuordnungAendern",
    "appels": [
-    "src/modules/ln/managementRepository.js:1530",
-    "src/modules/ln/managementRepository.js:1538"
+    "src/modules/ln/managementRepository.js:1532",
+    "src/modules/ln/managementRepository.js:1540"
    ],
    "raison": "Lecture-modification-écriture de state:tankbelegzuordnung dans sa propre file (sSeriell) ; mécanisme des gestes Tankbeleg (Zuordnen, Mehrfach, Aufheben, Freigeben, Verwerfen).",
    "lot": "ln2"
@@ -25464,13 +25460,13 @@
   {
    "id": "ln.tech.seedDemo",
    "appels": [
-    "src/modules/ln/managementRepository.js:1397",
-    "src/modules/ln/managementRepository.js:1421",
-    "src/modules/ln/managementRepository.js:1430",
-    "src/modules/ln/managementRepository.js:1446",
-    "src/modules/ln/managementRepository.js:1460",
-    "src/modules/ln/managementRepository.js:1473",
-    "src/modules/ln/managementRepository.js:1509",
+    "src/modules/ln/managementRepository.js:1399",
+    "src/modules/ln/managementRepository.js:1423",
+    "src/modules/ln/managementRepository.js:1432",
+    "src/modules/ln/managementRepository.js:1448",
+    "src/modules/ln/managementRepository.js:1462",
+    "src/modules/ln/managementRepository.js:1475",
+    "src/modules/ln/managementRepository.js:1511",
     "src/modules/ln/kanalRepository.js:247"
    ],
    "raison": "Semis de démonstration (state:ln, aperçus file:, Tankbelege state:fuelreq/state:tankbelegzuordnung, Verlauf de démo, canal Sakra) : aucune valeur métier.",
@@ -25479,7 +25475,7 @@
   {
    "id": "ln.tech.kanalAlsGelesen",
    "appels": [
-    "src/modules/ln/hooks.js:1413",
+    "src/modules/ln/hooks.js:1418",
     "src/modules/ln/kanalRepository.js:197"
    ],
    "raison": "Marque « lu » (gelesenVon) à l'ouverture du canal : alimente le badge non-lus, préférence d'affichage par lecteur.",
@@ -25884,6 +25880,13 @@
   },
   {
    "appels": [
+    "src/modules/ln/useRechnregEineQuelle1213.js:38"
+   ],
+   "raison": "rechnregMitZahlungLesen : la Zuordnung relue pour la même règle sans React (Dossiers) ; illisible : le registre tel quel",
+   "lot": "ln1"
+  },
+  {
+   "appels": [
     "src/modules/ln/hooks.js:52",
     "src/modules/ln/hooks.js:61"
    ],
@@ -25903,7 +25906,7 @@
   },
   {
    "appels": [
-    "src/modules/ln/hooks.js:1362"
+    "src/modules/ln/hooks.js:1367"
    ],
    "raison": "kanalRepository.list : lecture de state:sakrakanal",
    "lot": "ln2"
@@ -25946,30 +25949,30 @@
   },
   {
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:27"
+    "src/modules/ln/rechnungInsPlan.js:107"
    ],
    "raison": "planungRepository.readWeek : relit la semaine du magasin avant d'écrire.",
    "lot": "ln3"
   },
   {
    "appels": [
-    "src/modules/ln/rechnungInsPlan.js:47"
+    "src/modules/ln/rechnungInsPlan.js:133"
    ],
    "raison": "rechnungRepository.list() : état d'avant pour le retour arrière.",
    "lot": "ln3"
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:114"
+    "src/modules/ln/rechnungRepository.js:118"
    ],
    "raison": "abschlussRepository.istGeschlossen : lecture du verrou du mois (vermerk « nach Abschluss »), aucune écriture.",
    "lot": "ln3"
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:213",
-    "src/modules/ln/rechnungRepository.js:267",
-    "src/modules/ln/rechnungRepository.js:271"
+    "src/modules/ln/rechnungRepository.js:217",
+    "src/modules/ln/rechnungRepository.js:271",
+    "src/modules/ln/rechnungRepository.js:275"
    ],
    "raison": "lnRepository.list() injecté comme lecteur de state:ln pour la garde R9.",
    "lot": "ln3"
@@ -25999,7 +26002,7 @@
   },
   {
    "appels": [
-    "src/modules/ln/useRechnregEineQuelle1213.js:20"
+    "src/modules/ln/useRechnregEineQuelle1213.js:31"
    ],
    "raison": "rechnungRepository.list() : lecture du sidecar de Zuordnung (paiements).",
    "lot": "ln3"
@@ -26105,6 +26108,13 @@
     "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
    ],
    "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)",
+   "lot": "projekte1"
+  },
+  {
+   "appels": [
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+   ],
+   "raison": "ln_mail_absender_heute_1223 : qui des expéditeurs est absent aujourd'hui (lecture) ; clé AUS ou échec : la liste d'hier",
    "lot": "projekte1"
   },
   {
@@ -26215,28 +26225,28 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:78"
+    "src/modules/tagesbericht/ablaufRepository.js:81"
    ],
    "raison": "RPC tagesbericht_ablaeufe_lesen : lecture des modèles",
    "lot": "tagesbericht1"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:86"
+    "src/modules/tagesbericht/ablaufRepository.js:89"
    ],
    "raison": "RPC tagesbericht_ablauf_empfaenger : lecture du porteur du jour",
    "lot": "tagesbericht1"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:97"
+    "src/modules/tagesbericht/ablaufRepository.js:100"
    ],
    "raison": "RPC netz_profil_empfang : nombre de membres actifs d'un profil (lecture)",
    "lot": "tagesbericht1"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/ablaufRepository.js:101"
+    "src/modules/tagesbericht/ablaufRepository.js:104"
    ],
    "raison": "RPC netz_dossier_profil_lesen : lecture du modèle à jour d'un dossier",
    "lot": "tagesbericht1"
@@ -26693,7 +26703,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:99"
+    "src/modules/tagesbericht/pauseFragt.js:100"
    ],
    "raison": "netz_pause_fragt_status : lecture de l'état de la pause",
    "lot": "tagesbericht3"
@@ -26707,7 +26717,7 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/pauseFragt.js:99"
+    "src/modules/tagesbericht/pauseFragt.js:100"
    ],
    "raison": "netz_pause_fragt_status : lecture de l'état de la pause",
    "lot": "tagesbericht3"
@@ -27016,15 +27026,15 @@
   },
   {
    "lot": "ln2",
-   "text": "src/modules/ln/hooks.js:897 — anmahnen n'a aucune garde darfSchreiben('ln') (sakraAnschreiben l.879 en a une) : seul le bouton de LnManagementView.jsx:657 est désactivé."
+   "text": "src/modules/ln/hooks.js:896 — anmahnen n'a aucune garde darfSchreiben('ln') (sakraAnschreiben l.879 en a une) : seul le bouton de LnManagementView.jsx:657 est désactivé."
   },
   {
    "lot": "ln2",
-   "text": "src/modules/ln/hooks.js:711 — lnHochladenMehrere rend uebersprungen (boxes sœurs refusées) mais le hook ne lit que r.ln : les refus restent muets."
+   "text": "src/modules/ln/hooks.js:710 — lnHochladenMehrere rend uebersprungen (boxes sœurs refusées) mais le hook ne lit que r.ln : les refus restent muets."
   },
   {
    "lot": "ln2",
-   "text": "src/modules/ln/managementRepository.js:1187-1202 — tankbelegZuordnen remplace sans Grund une proposition machine (la rend comptable sans trace tankbeleg_zuordnung_freigegeben ni cloche au Kraftstoff) ; question laissée au propriétaire."
+   "text": "src/modules/ln/managementRepository.js:1189-1202 — tankbelegZuordnen remplace sans Grund une proposition machine (la rend comptable sans trace tankbeleg_zuordnung_freigegeben ni cloche au Kraftstoff) ; question laissée au propriétaire."
   },
   {
    "lot": "ln2",
@@ -27032,7 +27042,7 @@
   },
   {
    "lot": "ln3",
-   "text": "src/modules/ln/rechnungInsPlan.js:55-56 — quand le plan refuse, le retour d'état (aufheben / ablehnen / zuruecksetzen) ne retire pas la cloche rechnung-zugeordnet:<drole>:<key>:<nr> déjà envoyée à chefin et projektmanager par bestaetigen (rechnungRepository.js:66) : elle annonce une Zuordnung qui n'existe plus ; sous ln:rechnung_rueckweg AUS, le ré-bestaetigen de l'ancienne facture en envoie une seconde."
+   "text": "src/modules/ln/rechnungInsPlan.js:142-56 — quand le plan refuse, le retour d'état (aufheben / ablehnen / zuruecksetzen) ne retire pas la cloche rechnung-zugeordnet:<drole>:<key>:<nr> déjà envoyée à chefin et projektmanager par bestaetigen (rechnungRepository.js:66) : elle annonce une Zuordnung qui n'existe plus ; sous ln:rechnung_rueckweg AUS, le ré-bestaetigen de l'ancienne facture en envoie une seconde."
   },
   {
    "lot": "notation1",
@@ -27048,7 +27058,7 @@
   },
   {
    "lot": "projekte1",
-   "text": "Le premier PDF du NT-Antrag, même ouvert pour relire, fige antragDatum (E11) : la date ne dit pas l'envoi au client. — src/modules/projekte/export.js:165-167"
+   "text": "Le premier PDF du NT-Antrag, même ouvert pour relire, fige antragDatum (E11) : la date ne dit pas l'envoi au client. — src/modules/projekte/export.js:166-167"
   },
   {
    "lot": "projekte2",
@@ -27272,7 +27282,7 @@
    "lot": "ln2"
   },
   {
-   "wo": "src/modules/ln/hooks.js:1353",
+   "wo": "src/modules/ln/hooks.js:1358",
    "fall": "nicht gelesen",
    "betrifft": [
     "ln.lnAnfordern",
@@ -27455,7 +27465,7 @@
    "lot": "projektierung2"
   },
   {
-   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:701",
+   "wo": "src/modules/projektierung/components/ProjektierungBereich.jsx:711",
    "fall": "nur Schirm",
    "betrifft": [
     "projektierung.dossierSpeichern"
@@ -27718,7 +27728,7 @@
   },
   {
    "was": "Gardes d'écriture du LN-Management : torWache('ln'), je dateien (lnHochladen, boxManuellZuordnen, dateiLoeschen, tankbelegAufheben/DateiLoeschen/MehrfachZuordnen), tankbeleg_zuordnung (tankbelegZuordnen)",
-   "beleg": "src/modules/ln/managementRepository.js:1294-1297",
+   "beleg": "src/modules/ln/managementRepository.js:1296-1297",
    "lot": "ln2"
   },
   {
@@ -27783,7 +27793,7 @@
   },
   {
    "was": "R9 « Keine Rechnung ohne akzeptierten Leistungsnachweis » (client, interrupteur db:pflichten) et trigger serveur trg_05_db_pflichten_re_ln",
-   "beleg": "src/modules/ln/rechnungLnPflicht.js:69-76 ; supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13",
+   "beleg": "src/modules/ln/rechnungLnPflicht.js:73-76 ; supabase/migrations/20261112431100_m2_t38_r9_re_nur_mit_ln.sql:13",
    "lot": "ln3"
   },
   {
@@ -27793,12 +27803,12 @@
   },
   {
    "was": "Refus, retrait et retour arrière d'une Rechnungs-Zuordnung exigent un motif",
-   "beleg": "src/modules/ln/rechnungRepository.js:306, 372, 405",
+   "beleg": "src/modules/ln/rechnungRepository.js:310, 372, 405",
    "lot": "ln3"
   },
   {
    "was": "Mois de paie clos : la Zuordnung passe mais se note au Verlauf (« erlauben, aber verfolgen »)",
-   "beleg": "src/modules/ln/rechnungRepository.js:110-121",
+   "beleg": "src/modules/ln/rechnungRepository.js:114-121",
    "lot": "ln3"
   },
   {
@@ -27878,7 +27888,7 @@
   },
   {
    "was": "Candidats : la ref d'un Nachtrag existant bloque le doublon ; « la machine détecte, l'homme décide »",
-   "ou": "src/modules/projekte/logic.js:412-437",
+   "ou": "src/modules/projekte/logic.js:417-437",
    "lot": "projekte1"
   },
   {
@@ -28335,7 +28345,7 @@
   },
   {
    "lot": "ln1",
-   "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:827), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
+   "text": "Seules automatisations réelles du lot : fermeture de la demande au dépôt (src/modules/ln/hooks.js:826), cloches abrechenbar (abrechenbarGlocke.js) et fermeture de l'entrée Koordination (abgelehntSchliesst.js:45)."
   },
   {
    "lot": "ln2",
@@ -28355,7 +28365,7 @@
   },
   {
    "lot": "ln2",
-   "text": "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1141) — domaine geld, pas leistung."
+   "text": "Seul exécuteur de niveau 4 touchant le lot : la Freigabe d'une Zuordnung de Tankbeleg par le Geld-Autopilot (src/modules/kraftstoff/geldAutopilotLauf1214.js:94, appelé par src/modules/kraftstoff/repository.js:199, sous geldAutopilotDarf(4) src/modules/kraftstoff/geldAutopilot1214.js:22), qui passe ohneGlocke (src/modules/ln/managementRepository.js:1143) — domaine geld, pas leistung."
   },
   {
    "lot": "ln2",
@@ -28367,7 +28377,7 @@
   },
   {
    "lot": "ln2",
-   "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1353) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
+   "text": "bandKontextSetzen('ln','ln_fehlt') (src/modules/ln/hooks.js:1358) prépare la porte « LN anfordern » pour la bande du Zwilling — premier point d'accroche existant pour un niveau 3 (Ja dans la bande), éteint sous zwilling:band_handeln_1213."
   },
   {
    "lot": "ln3",
@@ -28379,7 +28389,7 @@
   },
   {
    "lot": "ln3",
-   "text": "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:51-56)."
+   "text": "La Rechnungs-Zuordnung (Vorschlag 1:1) n'est lue par aucun niveau : ni leistung, ni geld (RESTE HUMAIN, supabase/migrations/20261214160100_geld_autopilot_lot2.sql:36) ; le seul automatisme réel est le retour arrière quand le plan refuse (src/modules/ln/rechnungInsPlan.js:138-56)."
   },
   {
    "lot": "ln3",
@@ -28417,7 +28427,7 @@
   },
   {
    "befund": "La détection la plus complète (Entwürfe Nachtrag ln_stand_1211, candidats nachtragKandidaten, unbekannteNummern) est calculée et jamais écrite ni sonnée : niveau 2 (proposition) serait atteignable sans risque.",
-   "ou": "src/modules/projekte/lnStandMassgeblich.js:362 ; src/modules/projekte/logic.js:414,639",
+   "ou": "src/modules/projekte/lnStandMassgeblich.js:362 ; src/modules/projekte/logic.js:419,639",
    "lot": "projekte1"
   },
   {
@@ -28443,7 +28453,7 @@
   },
   {
    "lot": "projekte2",
-   "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1760)."
+   "text": "Les propositions de niveau 2 sont déjà calculées sans être écrites : nachtragVorschlagAusLos (lvLose.js:220), ntVorschlag / ntBedarf (nachtragModell.js:240-242, tracker.js:169-174), ntAntrag (ntAntrag.js:60), nachtragAusMehrleistung (nachtragTerrain.js:102), sollKandidatenLv (sollLvGruppen1212.js:151), stundenOhneLvPosition (ohneLvPosition1213.js:19, seul branché aux Entscheidungen : src/lib/entscheidungen.js:1773)."
   },
   {
    "lot": "projekte2",
@@ -28459,7 +28469,7 @@
   },
   {
    "lot": "projektierung2",
-   "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:701, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
+   "text": "Aucun fichier de src/modules/projektierung ne lit le niveau « projekte » (git grep autonomie/autopilot : 0) ; seuls ProjektierungZwillingPanel (src/modules/projektierung/components/ProjektierungBereich.jsx:711, nur Schirm) et useSinnMelden('projektierung_besetzung') (src/modules/projektierung/components/SchichtProjektierung.jsx:222, clé zwilling:alle_sinne_1213) touchent le jumeau."
   },
   {
    "lot": "projektierung2",
@@ -28519,7 +28529,7 @@
   },
   {
    "lot": "tagesbericht3",
-   "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:23 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:72), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
+   "text": "Le Netz a DEUX échelles : la Steuerung 0–3 par élément (signal, Ablauf, étape, fonction : src/modules/tagesbericht/netzSteuerung.js:23 — 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) et le curseur 1–5 « Selbstständigkeit » (bereich ablaeufe). Correspondance lue dans le code du Cockpit : Stufe 1 = « fragt vorher » (src/modules/tagesbericht/netzCockpit.js:61), Pause = tout ramené à « fragt vorher » (netzCockpit.js:100). La référence d2-stufen-referenz.json devrait dire comment 1–5 se projette sur 0–3 : 1–2 → 1, 3 → 1 avec Ja (carte Stufe 3), 4 → 2 (Einspruch, einspruch_stunden 1–168 : netzSteuerung.js:225), 5 → 3 ?"
   },
   {
    "ref": "netz",

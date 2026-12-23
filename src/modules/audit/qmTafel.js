@@ -19,7 +19,7 @@ export const nachfassVon = (f) => ({ art: NACHFASS_FALL, refId: f.id, wer: f.wer
 /** `profil` : la QM-Übersicht est aussi ouverte à la direction et à l'Administrator ; « Dran bist du » et l'écran ouvert suivent celui qui regarde. */
 export function zeileVon(f, heute, profil = "qm", nachfassen = null) {
   const wer = s(f.wer), ziel = f.regel === "abweichung" ? { view: QM_REGISTER, anker: "nk.dossier", reiter: null, pfad: `/${QM_REGISTER}` } : zielVon({ regel: f.regel, ziel: f.ziel && f.ziel.view, sid: f.sid, tag: f.tag, anker: f.ziel && f.ziel.anker }, profil);
-  const bis = f.bis ? (f.ueberfaellig ? deTag(f.bis) : bisText(f.bis, heute)) : null, seit = f.seit ? deTag(f.seit) : "", was = f.regel === "abweichung" ? `${f.art}: ${f.was}` : f.art;
+  const bis = f.bis ? (f.ueberfaellig ? deTag(f.bis) : bisText(f.bis, heute)) : null, seit = f.seit ? deTag(f.seit) : "", was = f.regel === "abweichung" ? `${f.art}: ${f.was}` : f.ueberfaellig ? f.art.replace(/ läuft ab$/, " ist abgelaufen") : f.art;
   return {
     id: f.id, art: "meldung", was, kurz: null, wo: [f.wen, f.wo || (f.objekt !== f.wen ? f.objekt : null)].filter(Boolean).join(", ") || null, wann: f.tag ? wannText(null, f.tag) : null,
     folge: f.sonst, bis, seit: f.ueberfaellig ? f.bis : null, tag: f.ueberfaellig ? f.bis : f.tag || f.bis, warumDu: wer && wer === profil ? "Dran bist du." : wer ? `Dran ist ${DROLE_LABEL[wer] || wer}.` : "Wer dran ist, ist nicht eingetragen.",

@@ -23,7 +23,7 @@ import { premiumUeberallAn } from "../premium/schalter.js"; import EntlastenFalt
 import { useBandHandeln } from "../verhalten/useBandHandeln.js";   // Z1 Fähigkeit 9 (13.12) : zwilling:band_handeln_1213 — src/modules/zwillingRegler/verhalten/bandHandeln.js ; AUS : rien
 import { useBandPrognose } from "../q2/bandPrognose.js"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx"; /* Z1 Q2 ligne 83 (AUS : null) */ import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import BandReste from "../conceptReste/BandReste.jsx"; import { useBandReste } from "../conceptReste/bandReste.js";   // Z1 C16 (13.12) : zwilling:concept_reste_1213 — AUS : rien
 
-import { planLinkAn } from "../../planspiel1215/host/plan1222/profile/planZiel.js"; import PlanLink from "../../planspiel1215/host/plan1222/profile/PlanLink.jsx"; import { MODUL_KARTE } from "./modulKarte.js";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)
+import { planLinkAn } from "../../planspiel1215/host/plan1222/profile/planZiel.js"; import PlanLink from "../../planspiel1215/host/plan1222/profile/PlanLink.jsx"; import { MODUL_KARTE } from "./modulKarte.js"; import { qmInfoAn } from "../../audit/qmInfo.js";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)
 const MAX = 4; const BandPremiumModul = BandPremium; const BandPremiumGefaltet = (p) => <EntlastenFalte id={`band.${p.view}`} titel={tt("Digitaler Zwilling")} kurz={bandKurz(p.s)}><BandPremium {...p} /></EntlastenFalte>;   /* hotfix:entlasten_1215 : la bande premium repliée sur sa ligne (AUS : BandPremium tel quel, l.139) */
 /** « 2026-12-15 » → « Di 15.12. » (jour de Berlin) ; autre chose : tel quel. */
 export function tagKurz(iso) {
@@ -198,5 +198,6 @@ function Band({ view = "", drole = "", welt = null, ansichten = [], go = null, a
 /** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */
 export default function ZwillingModulBand(p = {}) {
   const link = !!MODUL_KARTE[p.view] && p.view !== "mein_zwilling" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);
-  return link ? <><Band {...p} /><PlanLink view={p.view} /></> : <Band {...p} />;
+  const band = p.view === "qmcockpit" && qmInfoAn() ? null : <Band {...p} />;   // QM : l'écran répond lui-même (« Läuft alles so, wie es soll? ») ; pas de « ruhig » d'un autre calcul au-dessus
+  return link ? <>{band}<PlanLink view={p.view} /></> : band;
 }
