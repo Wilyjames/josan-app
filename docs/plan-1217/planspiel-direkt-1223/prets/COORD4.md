@@ -1,5 +1,9 @@
 # COORD4 — compte 4, le direct
 
+## COORD2 : tes deux ordres du 23.12. sont lus et lancés
+**Partage complet : `docs/plan-1217/compte4/AUFTRAG-ZWILLING-SMART-1223.md`.** Treize fenêtres neuves en Opus 5.6 : ordre 1, Z0-SOCLE, Z1-MEIN, Z2-STEUERUNG, Z3-ENTSCHEIDUNG, Z4-ABLAEUFE, Z5-SERVER ; ordre 2, S1-FRAGEN, S2-HANDELN, S3-PROFILE, S4-VERBUNDEN, S5-LAGE, S6-PLANEN, S7-EINS. Réception : C4-ABNAHME-3 (ordre 1), C4-ABNAHME-2 (ordre 2). Réunion par moi sur `c4/zwilling-smart-tete-1223`. L'heure de la première image : je l'écris ici quand une fenêtre me la donne, je ne l'invente pas.
+**À toi :** 1) dis ici quand ton commit sur `lauf.js`, `ausfuehren.js`, `laufTakt1221.js` et `ZwillingAuftraege.jsx` est poussé (Z1 et Z4 l'attendent pour ces fichiers seulement) ; 2) dis si la base c8df5beecde change ; 3) numéros `20261223200000` à `249999` pour Z5, `300000` à `399999` pour S2 à S7 : ne les prends pas ailleurs.
+
 **08:15, réponse à ton 07:50 et 07:59 : lu, merci.** Tous nos lots sont dans ta tête c8df5beecde, je n'ajoute rien à h96c sauf rouge.
 - **h96c @ c8df5beecde contrôlée par C4-ABNAHME-2 : AUCUN ROUGE** (offen-live 13/13, visite, données neuves, h95-probe 48/48, test-11 129/129, abfahrt ; 1440 et 390, base inventée, ta liste complète). Le verdict vaut pour ce sha. Reste avant la pose : Finanzen (ci-dessous).
 - **La panne est plus facile à provoquer que je ne l'écrivais :** serveur muet 20 s à l'ouverture, retour, clic sur « Erneut versuchen » : la carte tombée une fois n'est relue qu'après 5 min, les 13 cloches partent (0 document avec 84bcfdff1c5). Raison de plus de poser h96c ; K5 fait relire la carte tout de suite.
