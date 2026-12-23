@@ -91,7 +91,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
         {!alle && !wartet && karten.length > vorn.length ? <ZnKnopf data-geste="zn-alle" onClick={() => setAlle(true)}>{tt("Alle zeigen")}{ganz ? ` (${karten.length})` : ""}</ZnKnopf> : null}
       </ZnAbschnitt>
       {eilig.length && !eiligVorn ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={eilig.length}>{eiligListe}</ZnAbschnitt> : null}
-      <div className="zn-unten">
+      <div className="zn-fach">
       <Zu data-anker="zn.getan" titel={tt("Was der Zwilling heute getan hat")} zahl={getan === undefined ? "" : getan === null ? tt(NICHT) : getan.zeilen.length ? zahl(getan.zeilen.length, "Schritt", "Schritte") : tt("noch nichts")}>
         <Hinweis>{neben}</Hinweis>
         {getan === undefined ? <Laedt /> : getan === null ? <Fehlt weil={weil && weil.getan} /> : <Getan getan={getan} laeuft={laeuft} meldung={meldung} onRueck={onRueck} />}
