@@ -66,3 +66,35 @@ Aucun des 20 gestes de (b) n'est branché. Deux sont couverts par les pas relev�
 - **Limite** : seules les cloches adressées au profil passent. Un message adressé à la personne elle-même reste chez elle.
 - **Essais** : banc PGlite, 8 essais pour ce lot, 12 en tout, UTC et Berlin. Pas essayés : pg_cron, le téléphone qui sonne, la vraie base.
 - Voisins : 113 fichiers, UTC et Berlin, les deux mêmes rouges qu'avant ce lot. Deux autres fichiers étaient rouges à Berlin sous charge et sont verts joués seuls (208 essais). Bancs PGlite de l'accident, de la suppléance et de Blockaden : 44 verts.
+
+## 8. Lot 4 : les gestes qui ne vivaient que dans la fenêtre ouverte (23.12.2026)
+
+**Un défaut de mon lot 1, corrigé ici.** La production garde aussi un plafond par Ablauf (`zwilling_ablauf_deckel`). Il était resté à 3 pour quatre des Abläufe relevés : cinq des sept pas auraient encore demandé un Ja, même clé allumée. `20261223158300` les monte à 4. Un niveau réglé par une personne ne bouge pas.
+
+**Le serveur** : `20261223158400`, clé `zwilling:fenster_server_1223` (AUS), toutes les 15 minutes. Fiche : `docs/schalter/zwilling-fenster-server-1223.md`.
+
+| Ablauf (b) | Étape | Maintenant |
+|---|---|---|
+| Abteilungsfaden archivieren | fil répondu, 30 jours de silence | **au serveur**, après 24 h pour s'opposer |
+| Baustelle archivieren | 60 jours sans plan, rien à venir | **au serveur** pour la question ; un Ja archive |
+| Offene Anfrage nachfassen | 48 heures ouvrées sans réponse | **au serveur**, avec aussi la clé du lot 1 |
+| Mehrdeutige Akte entscheiden | deux Akten pour une Baustelle | **au serveur** pour la cloche ; la Projektleitung choisit |
+| Antrag « in Prüfung » | dire qu'on l'examine | reste : c'est une personne qui l'examine, le dire à sa place serait faux |
+| Einplanung über Josan | écrire le plan | reste : la personne vient de dire Ja dans cette fenêtre, l'écriture suit aussitôt |
+| Sakra anschreiben | réclamer un LN | reste : un second message en plus de l'Anforderung et de ses relances |
+| Chatfäden folgen der Duplizierung | suite d'un clic | reste : l'app le fait déjà seule, juste après le clic |
+| Akte und Checkliste (3 étapes) | suite d'un clic | reste : la Checkliste naît déjà avec l'Akte, ou se met à jour à l'ouverture |
+| Dokument, Dublette | retirer un double | reste : le même fichier peut être rangé exprès à deux endroits |
+| Zuordnungsvorschläge suchen | proposer un lien | reste : le calcul est tout entier dans l'app, à recopier en entier au serveur. À faire dans un lot à part si le Chef le veut |
+| Baustellen-Adresse, Koordinaten | vérifier l'adresse | reste : la vérification envoie l'adresse à un service extérieur. Les adresses elles-mêmes sont chez C2-ADRESSEN |
+
+Donc 4 Abläufe sur 12 sont au serveur, et 8 restent dans l'app avec leur raison.
+
+**Relecture du fait** : juste avant d'écrire, ligne verrouillée, dans la même transaction. Changé : rien n'est écrit, l'ordre se ferme et dit pourquoi.
+**Décidé par moi** : 30 jours (fil), 60 jours (Baustelle), 25 noms par question, un Nein vaut 180 jours.
+**Essais** : `fenster-server-pglite.test.js` 10/10, `fenster-server-1223.test.js` 3/3.
+**Pas joué** : pg_cron, la vraie base, l'app dans un navigateur, la suite entière.
+**Voisins** : 515 fichiers joués, 8 essais rouges, les mêmes 8 avant ce lot (rejoués sur `865075c5e59`). Deux autres, rouges une fois sous la charge, sont verts seuls.
+
+## 9. Ordre de pose
+158000, 158100, 158200, **158300, 158400**. Clés : `zwilling:plafonds_1223` seulement avec 158300 posée. `zwilling:fenster_server_1223` : proposé OUI.
