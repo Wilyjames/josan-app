@@ -13,7 +13,7 @@ import { wocheBauen } from "../../../scripts/planspiel-abnahme-1222/woche.mjs";
 import { grossMachen } from "../../../scripts/zwilling-neu-1223/gross.mjs";
 
 const NEU = "zwilling:nach_planspiel_1223", J = JSON.stringify;
-const DATEIEN = ["20261223200000_zwilling_schirm_socle", "20261223201000_zwilling_schirm_mein", "20261223202000_zwilling_schirm_steuerung", "20261223203000_zwilling_schirm_entscheidungen", "20261223204000_zwilling_schirm_ablaeufe"];
+const DATEIEN = ["20261223200000_zwilling_schirm_socle", "20261223201000_zwilling_schirm_mein", "20261223202000_zwilling_schirm_steuerung", "20261223203000_zwilling_schirm_entscheidungen", "20261223204000_zwilling_schirm_ablaeufe", "20261223207000_zwilling_schirm_fuer_dich", "20261223208000_zwilling_steuerung_lesen"];
 const AN = ["zwilling:regler_1213", "zwilling:mein_zwilling_1205", "zwilling:katalog_verteilung_1213", "zwilling:q2_konzept_1213", "zwilling:ein_zustand_1213", "zwilling:nur_hauptprofil_1213", "zwilling:leitstand_voll_1213", "zwilling:autopilot_1214",
   "zwilling:bereich_stopp_1218", "zwilling:mein_profil_schritte_1208", "netz:profil_empfang_1206", "netz:profil_teile_1206", "netz:frist_mindest_1208", "tagesbericht:modul", "tagesbericht:ablauf", "perf:zwilling_regler_lesen_1222", "concept:jumeau_ablaeufe_1216", "netz:motor_1201", "netz:stufen_1201"];
 const BUERO = KONTEN.filter((k) => !["mitarbeiter", "sakra"].includes(k.drole)).map((k) => k.drole);
@@ -114,7 +114,7 @@ describe("zwilling:nach_planspiel_1223 · les lectures d'écran", () => {
     const stand = async () => (await q("select (select sum(hashtext(z::text)::bigint) from public.zwilling_fakten z)::text || (select sum(hashtext(a::text)::bigint) from public.zwilling_auftraege a)::text || (select count(*) from public.zwilling_fakt_klingel)::text s"))[0].s, vor = await stand();
     for (const s of ["mein", "steuerung", "entscheidungen", "ablaeufe"]) await ruf("chefin", `zwilling_schirm_${s}_lesen()`, true); expect(await stand()).toBe(vor);
     const f = await q("select proname, provolatile, prosecdef, proconfig::text c, has_function_privilege('anon', oid, 'execute') anon from pg_proc where proname ~ '^zwilling_schirm_|profil_schritte_1223$' and pronamespace = 'public'::regnamespace");
-    expect(f.length).toBeGreaterThan(15); for (const x of f) expect([x.provolatile !== "v", x.prosecdef, x.c, x.anon], x.proname).toEqual([true, true, '{"search_path=\\"\\""}', false]);
+    expect(f.length).toBeGreaterThan(15); for (const x of f) expect([x.provolatile === "v", x.prosecdef, x.c, x.anon], x.proname).toEqual([x.proname === "zwilling_schirm_ablegen", true, '{"search_path=\\"\\""}', false]);
   }, 120000);
 
   it("⑧ le retour rend l'état d'avant au caractère ; la pose se rejoue", async () => {
