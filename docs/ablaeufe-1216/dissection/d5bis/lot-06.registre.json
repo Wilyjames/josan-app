@@ -891,7 +891,7 @@
     [
      1,
      81,
-     "abwesenheitPrognose (rein): je der 4 naechsten KW sichere (genehmigte) und moegliche (beantragte Urlaub) Abwesenheiten, betroffene geplante Schichten (weekEinsaetze/geplanteSchicht aus lib/woche.js, Lohn-Bereich, nicht geoeffnet); Grund nie ausgegeben, keine Krankheitsprognose. abwesenheitKacheln, ABW_HINWEIS. Keine Schreibung."
+     "abwesenheitPrognose (rein): je der 4 naechsten KW sichere (genehmigte) und moegliche (beantragte Urlaub) Abwesenheiten, betroffene geplante Schichten (weekEinsaetze/geplanteSchicht aus lib/woche.js, Lohn-Bereich, nicht geoeffnet); Grund nie ausgegeben, keine Krankheitsprognose. abwesenheitKacheln, ABW_HINWEIS. Keine Schreibung. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

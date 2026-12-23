@@ -191,12 +191,12 @@
     [
      61,
      102,
-     "vorausblickRechnen: bedarfsprognose und ablaufVorschau auf Host-Daten, abdeckung4Wochen, ablaufGegenPlan, optional LV bis Ende, Abwesenheiten (q2An), O2 Machbarkeit/Kraftstoff (q3An), ungewoehnlich. echteFabriken importiert u.a. lib/woche.js (weekEinsaetze) — Lohn-geschützte Datei, nur importiert, nicht gelesen (Lohn — D-LOHN)."
+     "vorausblickRechnen: bedarfsprognose und ablaufVorschau auf Host-Daten, abdeckung4Wochen, ablaufGegenPlan, optional LV bis Ende, Abwesenheiten (q2An), O2 Machbarkeit/Kraftstoff (q3An), ungewoehnlich. echteFabriken importiert u.a. lib/woche.js (weekEinsaetze) — Lohn-geschützte Datei, nur importiert, nicht gelesen (Lohn — D-LOHN). · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      103,
      137,
-     "Vorausblick-Komponente: Rechnung nach erstem Render und alle 5 Minuten im Browser-Intervall, Ergebnis per vorausblickMelden an die Band (q2An); unter prognoseIstAn prognoseIstNachziehen (schreibt laut Kommentar eine Tagesaufnahme, Datei in q2rest, nicht in diesem Lot). Premium-Weiche. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Vorausblick-Komponente: Rechnung nach erstem Render und alle 5 Minuten im Browser-Intervall, Ergebnis per vorausblickMelden an die Band (q2An); unter prognoseIstAn prognoseIstNachziehen (schreibt laut Kommentar eine Tagesaufnahme, Datei in q2rest, nicht in diesem Lot). Premium-Weiche. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      138,

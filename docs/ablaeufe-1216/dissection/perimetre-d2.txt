@@ -131,6 +131,7 @@ src/modules/ln/lnDesign1211.js
 src/modules/ln/lnDokumentAngenommen.js
 src/modules/ln/lnDrehen.js
 src/modules/ln/lnDrehenStil.js
+src/modules/ln/lnFrischNachUrteil.js
 src/modules/ln/lnMonatSperre.js
 src/modules/ln/lnNummer.js
 src/modules/ln/lnNummerBruecke.js
@@ -671,6 +672,7 @@ src/modules/tagesbericht/rejeuGlobalKern.js
 src/modules/tagesbericht/rejeuReglage.js
 src/modules/tagesbericht/rejeuReglageDienst.js
 src/modules/tagesbericht/repository.js
+src/modules/tagesbericht/ruhigeSignale1223.jsx
 src/modules/tagesbericht/schalter.js
 src/modules/tagesbericht/schnell.js
 src/modules/tagesbericht/schrift.js

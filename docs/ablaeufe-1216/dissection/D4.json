@@ -27877,7 +27877,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:133), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), schonEingeplantAmTag (src/modules/antraege/logic.js:781)",
       "schwelle": "collègue déjà planifié ce jour ou non qualifié → Absage proposée ; sinon rien de seul",
       "sichtbar": "cloche tausch_kollege au demandeur",
       "zurueck": "tauschKollegeAntwortZuruecknehmen (src/modules/antraege/repository.js:1376)"
@@ -27972,7 +27972,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:133), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
+      "daten": "tauschPruefen (src/modules/antraege/tauschPruefung1213.js:137), couverture einreichenImpakt (src/modules/antraege/einreichenImpakt1213.js:88), kollegeAntwort = ja",
       "schwelle": "stufe OK, couverture qui ne baisse pas, Schicht à venir",
       "sichtbar": "cloche antrag_entschieden au MA, Verlauf antrag_genehmigt",
       "zurueck": "genehmigungZuruecknehmen (src/modules/antraege/repository.js:971)"
@@ -50831,8 +50831,8 @@
   }
  ],
  "zaehlung": {
-  "fichiers": 737,
-  "lignes": 124488,
+  "fichiers": 739,
+  "lignes": 124526,
   "paie_exclue": 7,
   "inventaire_grep": 934,
   "gestes": 401,
@@ -50864,7 +50864,7 @@
   },
   "fautes_par_lot": {
    "verwaltungA": 1,
-   "verwaltungB": 5,
+   "verwaltungB": 7,
    "statistikA": 1,
    "statistikB": 1,
    "notifications": 14,

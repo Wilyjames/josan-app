@@ -1206,17 +1206,17 @@
    ]
   },
   "src/modules/verwaltung/sipo425.js": {
-   "lignes": 115,
+   "lignes": 119,
    "tranches": [
     [
      1,
      85,
-     "Clé funktion.sipo_425 « ein » : mitSipo425 dérive 425 WS HFE de Sipo 100 à la LECTURE (jamais écrit) ; sipoDeckt425 retire 425 des motifs si les Voraussetzungen Sipo sont prouvées ; porte paie (opt.lohn) inchangée. Aucune écriture."
+     "Clé funktion.sipo_425 « ein » : mitSipo425 dérive 425 WS HFE de Sipo 100 à la LECTURE (jamais écrit) ; sipoDeckt425 retire 425 des motifs si les Voraussetzungen Sipo sont prouvées ; porte paie (opt.lohn) inchangée. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      86,
-     115,
-     "sipoPlanbarBauen : bâtit maPlanbar / maPlanbarFuerEinsaetze (lohn:true, jugé comme avant) / funktionenWirksam pour logic.js ; sipoGedeckt exige une pièce exigée pour 100 valable et contrôlée. Pure logique."
+     119,
+     "sipoPlanbarBauen : bâtit maPlanbar / maPlanbarFuerEinsaetze (lohn:true, jugé comme avant) / funktionenWirksam pour logic.js ; sipoGedeckt exige une pièce exigée pour 100 valable et contrôlée. Pure logique. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2301,12 +2301,12 @@
    ]
   },
   "src/modules/notifications/ankunft.js": {
-   "lignes": 49,
+   "lignes": 59,
    "tranches": [
     [
      1,
-     49,
-     "Détection pure des arrivées de cloches pour l'animation : clé id|created_at (l.20), neueAnkuenfte ignore la première lecture et les lues (l.29-41), titelMitZahl préfixe le titre d'onglet. Aucune écriture."
+     59,
+     "Détection pure des arrivées de cloches pour l'animation : clé id|created_at (l.20), neueAnkuenfte ignore la première lecture et les lues (l.29-41), titelMitZahl préfixe le titre d'onglet. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2481,12 +2481,12 @@
    ]
   },
   "src/modules/notifications/components/glockeBuendel1213.jsx": {
-   "lignes": 65,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     65,
-     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même."
+     66,
+     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2801,12 +2801,12 @@
    ]
   },
   "src/modules/notifications/tagesBuendel1213.js": {
-   "lignes": 186,
+   "lignes": 191,
    "tranches": [
     [
      1,
-     186,
-     "Clé n3:q2_reste_1213 : regroupement à l'écran par sujet (typ+titel) et jour de Berlin, kritisch jamais regroupée ; buendelBauen, buendelnAbschnitte, zaehleBuendel (pastille), buendelTagWort/buendelLabel. Module pur, aucune écriture."
+     191,
+     "Clé n3:q2_reste_1213 : regroupement à l'écran par sujet (typ+titel) et jour de Berlin, kritisch jamais regroupée ; buendelBauen, buendelnAbschnitte, zaehleBuendel (pastille), buendelTagWort/buendelLabel. Module pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6491,22 +6491,22 @@
    ]
   },
   "src/modules/antraege/tauschPruefung1213.js": {
-   "lignes": 200,
+   "lignes": 215,
    "tranches": [
     [
      1,
-     200,
-     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     215,
+     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/antraege/tauschPruefungLesen1213.js": {
-   "lignes": 53,
+   "lignes": 56,
    "tranches": [
     [
      1,
-     53,
-     "Lecteur du Tausch vérifié : schichtLage, app:stammdaten, state:verwaltung.maFunktionen, state:qualis ; tauschZusageSperre et tauschGenehmigenSperre (gardes appelées par le magasin, repository.js:475 et 567) — rien sous AUS. Lectures seulement. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     56,
+     "Lecteur du Tausch vérifié : schichtLage, app:stammdaten, state:verwaltung.maFunktionen, state:qualis ; tauschZusageSperre et tauschGenehmigenSperre (gardes appelées par le magasin, repository.js:475 et 567) — rien sous AUS. Lectures seulement. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

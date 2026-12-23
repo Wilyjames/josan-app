@@ -247,7 +247,7 @@ export const ECHTZEIT_KARTE = {
   "state:projektierung_regelwerk": [["projektierung"]],
   "state:psaq": [["bestaetigung"],["planungsfaelle"],["unbestaetigt"]],
   "state:qm_freigaben": [["qm-freigaben"]],
-  "state:qualis": [["abschluss"],["dateien"],["datencenter"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["lohn"],["lohnkosten"],["nachweis"],["planungsfaelle"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
+  "state:qualis": [["abschluss"],["dateien"],["datencenter"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["lohn"],["lohnkosten"],["nachweis"],["planungsfaelle"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"]],
   "state:rechnreg": [["abschluss"],["fin"],["ln"],["n3"],["projekte"],["q2"],["zb-ln-1214"]],
   "state:rechnungzuordnung": [["alle-profil"],["dateien"],["datencenter"],["kraftstoff"],["ln"],["projekte"],["team-gruppen-meine"]],
   "state:sakrakanal": [["alle-profil"],["kraftstoff"],["ln"],["team-gruppen-meine"]],

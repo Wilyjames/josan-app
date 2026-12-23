@@ -37,12 +37,12 @@
    ]
   },
   "src/modules/notifications/ankunft.js": {
-   "lignes": 49,
+   "lignes": 59,
    "tranches": [
     [
      1,
-     49,
-     "Détection pure des arrivées de cloches pour l'animation : clé id|created_at (l.20), neueAnkuenfte ignore la première lecture et les lues (l.29-41), titelMitZahl préfixe le titre d'onglet. Aucune écriture."
+     59,
+     "Détection pure des arrivées de cloches pour l'animation : clé id|created_at (l.20), neueAnkuenfte ignore la première lecture et les lues (l.29-41), titelMitZahl préfixe le titre d'onglet. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -217,12 +217,12 @@
    ]
   },
   "src/modules/notifications/components/glockeBuendel1213.jsx": {
-   "lignes": 65,
+   "lignes": 66,
    "tranches": [
     [
      1,
-     65,
-     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même."
+     66,
+     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,12 +537,12 @@
    ]
   },
   "src/modules/notifications/tagesBuendel1213.js": {
-   "lignes": 186,
+   "lignes": 191,
    "tranches": [
     [
      1,
-     186,
-     "Clé n3:q2_reste_1213 : regroupement à l'écran par sujet (typ+titel) et jour de Berlin, kritisch jamais regroupée ; buendelBauen, buendelnAbschnitte, zaehleBuendel (pastille), buendelTagWort/buendelLabel. Module pur, aucune écriture."
+     191,
+     "Clé n3:q2_reste_1213 : regroupement à l'écran par sujet (typ+titel) et jour de Berlin, kritisch jamais regroupée ; buendelBauen, buendelnAbschnitte, zaehleBuendel (pastille), buendelTagWort/buendelLabel. Module pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

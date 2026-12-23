@@ -657,6 +657,7 @@ src/modules/verwaltung/papierkorbSpur.js
 src/modules/verwaltung/personalLeseReprise1122.js
 src/modules/verwaltung/pflichtAusnahme.js
 src/modules/verwaltung/plansperreFunktion.js
+src/modules/verwaltung/plansperreHaupt1223.js
 src/modules/verwaltung/plansperreLage.js
 src/modules/verwaltung/pruefungGlocke.js
 src/modules/verwaltung/pruefungNachAenderung.js
@@ -674,6 +675,7 @@ src/modules/verwaltung/schulungMonatZu.js
 src/modules/verwaltung/schulungPose.js
 src/modules/verwaltung/sichereLesung.js
 src/modules/verwaltung/sipo425.js
+src/modules/verwaltung/sperreFrage1223.js
 src/modules/verwaltung/sucheQuellen.js
 src/modules/verwaltung/uebertragJahr.js
 src/modules/verwaltung/uebertragVerfall.js

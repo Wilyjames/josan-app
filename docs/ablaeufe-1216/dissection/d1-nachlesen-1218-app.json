@@ -11,7 +11,7 @@
     [
      301,
      600,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
@@ -226,7 +226,7 @@
     [
      7155,
      7180,
-     "abs (buildAbsences), arbzg (arbzgMapGeregelt), planMat (useMaterial), vw (useVerwaltung, verrou documents) ; bedarfVorschau = bedarfsprognose (besoin confirmé, capacité, inconnues jamais soustraites), fonction mémoïsée ; début de matCatalog"
+     "abs (buildAbsences), arbzg (arbzgMapGeregelt), planMat (useMaterial), vw (useVerwaltung, verrou documents) ; bedarfVorschau = bedarfsprognose (besoin confirmé, capacité, inconnues jamais soustraites), fonction mémoïsée ; début de matCatalog · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7181,
@@ -656,7 +656,7 @@
     [
      10084,
      10180,
-     "Schicht-Bereitschaft : personnes effectives (confirmé, motif de la porte tuer, absent, certificat expiré, doublon), Auto / covoiturage, Unterkunft (hausStufeSeau), heures avant le début, matériel en problème, remplaçants passant la porte pour la fonction à tenir (sans Büro), places libres ; schichtBereitschaft → puce avec les points ouverts et leurs solutions"
+     "Schicht-Bereitschaft : personnes effectives (confirmé, motif de la porte tuer, absent, certificat expiré, doublon), Auto / covoiturage, Unterkunft (hausStufeSeau), heures avant le début, matériel en problème, remplaçants passant la porte pour la fonction à tenir (sans Büro), places libres ; schichtBereitschaft → puce avec les points ouverts et leurs solutions · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10181,
@@ -721,7 +721,7 @@
     [
      10421,
      10453,
-     "pastilles par candidat : ohne Schein (nachgereiht), distance de la matrice (geschätzt/gemessen, U4.3), Nähe (naeheVon) ; noteStufe, certificats expirés, ArbZG (arbzgHinweise, clé namensSchluessel)"
+     "pastilles par candidat : ohne Schein (nachgereiht), distance de la matrice (geschätzt/gemessen, U4.3), Nähe (naeheVon) ; noteStufe, certificats expirés, ArbZG (arbzgHinweise, clé namensSchluessel) · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10454,
@@ -731,7 +731,7 @@
     [
      10455,
      10479,
-     "charge de la semaine et du mois (fmtH), étoile ancienne qui ne compte plus, ⚠ Zert., ⚠ ArbZG, Führerschein (abgelaufen / kein), auto firma/privat/keins (Fuhrpark libre), candidat Sakra quand l'équipe en manque"
+     "charge de la semaine et du mois (fmtH), étoile ancienne qui ne compte plus, ⚠ Zert., ⚠ ArbZG, Führerschein (abgelaufen / kein), auto firma/privat/keins (Fuhrpark libre), candidat Sakra quand l'équipe en manque · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10480,
@@ -816,7 +816,7 @@
     [
      10824,
      10846,
-     "cellules de noms Gemeldet als / Abgerechnet als (NamensWahl, ancres k2-gemeldet / k2-abgerechnet, couleur de Bestätigung sur le nom effectif, zellePruefen, setP, puces Auslastung / Ruhezeit / Note, uhrzeitMarke, supprimer la ligne, NichtGesendetMarke, ZuvorBestaetigtMarke)"
+     "cellules de noms Gemeldet als / Abgerechnet als (NamensWahl, ancres k2-gemeldet / k2-abgerechnet, couleur de Bestätigung sur le nom effectif, zellePruefen, setP, puces Auslastung / Ruhezeit / Note, uhrzeitMarke, supprimer la ligne, NichtGesendetMarke, ZuvorBestaetigtMarke) · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      10847,

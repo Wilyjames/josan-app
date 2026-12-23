@@ -392,17 +392,17 @@
    ]
   },
   "src/modules/verwaltung/sipo425.js": {
-   "lignes": 115,
+   "lignes": 119,
    "tranches": [
     [
      1,
      85,
-     "Clé funktion.sipo_425 « ein » : mitSipo425 dérive 425 WS HFE de Sipo 100 à la LECTURE (jamais écrit) ; sipoDeckt425 retire 425 des motifs si les Voraussetzungen Sipo sont prouvées ; porte paie (opt.lohn) inchangée. Aucune écriture."
+     "Clé funktion.sipo_425 « ein » : mitSipo425 dérive 425 WS HFE de Sipo 100 à la LECTURE (jamais écrit) ; sipoDeckt425 retire 425 des motifs si les Voraussetzungen Sipo sont prouvées ; porte paie (opt.lohn) inchangée. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      86,
-     115,
-     "sipoPlanbarBauen : bâtit maPlanbar / maPlanbarFuerEinsaetze (lohn:true, jugé comme avant) / funktionenWirksam pour logic.js ; sipoGedeckt exige une pièce exigée pour 100 valable et contrôlée. Pure logique."
+     119,
+     "sipoPlanbarBauen : bâtit maPlanbar / maPlanbarFuerEinsaetze (lohn:true, jugé comme avant) / funktionenWirksam pour logic.js ; sipoGedeckt exige une pièce exigée pour 100 valable et contrôlée. Pure logique. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

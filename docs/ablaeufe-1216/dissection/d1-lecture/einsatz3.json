@@ -42,12 +42,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/nachweisSperre1213.js": {
-   "lignes": 85,
+   "lignes": 100,
    "tranches": [
     [
      1,
-     85,
-     "Z1/N3 : garde d'envoi du plan pour Nachweis échu (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS → KEIN). abgelaufeneEinsaetze (pure, expiredCerts au jour de la Schicht, maId d'abord sinon nom) ; nachweisSperre lit sGet('state:qualis') (lecture), registre illisible → toast warn et rien bloqué ; GF (drole chefin|master, GF_PROFILE l.26, garde locale) : boîte 'Mit Begründung senden' avec motif obligatoire → ÉCRITURE l.71 logEreignis aktion 'plan.nachweis_abgelaufen_freigegeben' (Verlauf, domaine planung) ; hors GF ou sans motif → toast 'Nicht gesendet — Nachweis abgelaufen' et gesperrt(e). Profil einsatzleiter/chefin. D1 cite l.71. Doute : rolle: a.drole est lu sans garde sur a (mais a est non nul si gf). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     100,
+     "Z1/N3 : garde d'envoi du plan pour Nachweis échu (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS → KEIN). abgelaufeneEinsaetze (pure, expiredCerts au jour de la Schicht, maId d'abord sinon nom) ; nachweisSperre lit sGet('state:qualis') (lecture), registre illisible → toast warn et rien bloqué ; GF (drole chefin|master, GF_PROFILE l.26, garde locale) : boîte 'Mit Begründung senden' avec motif obligatoire → ÉCRITURE l.71 logEreignis aktion 'plan.nachweis_abgelaufen_freigegeben' (Verlauf, domaine planung) ; hors GF ou sans motif → toast 'Nicht gesendet — Nachweis abgelaufen' et gesperrt(e). Profil einsatzleiter/chefin. D1 cite l.71. Doute : rolle: a.drole est lu sans garde sur a (mais a est non nul si gf). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
