@@ -11,7 +11,7 @@ const deT = t => t ? t.slice(8, 10) + '.' + t.slice(5, 7) + '.' + t.slice(0, 4) 
 const plusT = (t, n) => { const d = new Date(t + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const kwNr = t => { const d = new Date(t + 'T12:00:00Z'), w = new Date(d); w.setUTCDate(d.getUTCDate() + 3 - ((d.getUTCDay() + 6) % 7)); const j = new Date(Date.UTC(w.getUTCFullYear(), 0, 4)); return 1 + Math.round(((w - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7); };
 const vz = v => (v > 0 ? '+' : v < 0 ? '−' : '±') + komma(Math.abs(v)), mitte = l => l.length ? Math.round(l.reduce((s, x) => s + x, 0) / l.length * 10) / 10 : null;
-const tagZeit = i => FAKT[i].tag + ' ' + FAKT[i].z + ' Uhr', KOPIE = () => AN.stand + ' Uhr', HKURZ = ['+1 Std.', 'Heute', '7 Tage', '30 Tage', '90 Tage'];
+const tagZeit = i => zeitF(FAKT[i]), KOPIE = () => AN.stand + ' Uhr', HKURZ = ['+1 Std.', 'Heute', '7 Tage', '30 Tage', '90 Tage'];
 
 /* ---------- Die drei Zustände: ein Wort, ein Zeichen, eine Farbe ---------- */
 const ZST = { best: 'Bestätigter Stand', wdg: WDG, vor: 'Vorhersage', aus: 'Letzte empfangene Angabe', probe: 'Probe' };

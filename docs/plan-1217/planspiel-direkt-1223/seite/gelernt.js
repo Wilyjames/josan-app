@@ -210,7 +210,7 @@ const GED = (() => {
     return kopfT + band('neu') + teil(`<div class="kz4">${kz(l0.vo, 'Vorschläge', C.blau)}${kz(l0.en, 'entschieden', C.soft)}${kz(l0.au, 'selbst ausgeführt', C.soft)}${kz(l0.ge[0], 'Störungen gelöst', C.mint)}</div><p>${l0.et}</p>`, 'eng')
       + tWirkung()
       + teil('<h3>Lehren aus den echten Antworten</h3>' + lehren().map(t => `<div class="log oz" style="--t:${C.blau}"><i class="pkt" style="color:${C.blau}"></i><span>${t}</span></div>`).join(''), 'eng')
-      + teil(`<h3>Was gelöst wurde, im Mittel nach ${l0.ge[1]} Tagen</h3>` + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
+      + teil(`<h3>Was gelöst wurde${l0.ge[1] == null ? '' : `, im Mittel nach ${l0.ge[1]} Tagen`}</h3>` + (l0.ge[2].length ? '' : `<p class="kleinp">${UNGELESEN.has('motor gelernt') ? 'Nicht gelesen.' : 'Bis jetzt noch keine gelöste Störung.'}</p>`) + l0.ge[2].map(([n, z]) => `<div class="balken" style="--p:${Math.round(z / l0.ge[2][0][1] * 100)}%;--t:${C.mint}"><span>${n}</span><i></i><span>${z}</span></div>`).join(''), 'eng')
       + teil('<h3>So lernt der Zwilling, Stufe für Stufe</h3>' + l0.st.map(q => `<div class="log" style="--t:${C.blau}"><time>${q[0]}</time><i class="pkt" style="color:${C.blau}"></i><span><b>${q[1]}</b><br><small>${q[2]}</small></span></div>`).join(''), 'eng fuell') + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
   }
   /* Was diese Probe und die echten Antworten an den Empfehlungen ändern: Weg des Ausgangsplans, Weg von jetzt, Grund */
