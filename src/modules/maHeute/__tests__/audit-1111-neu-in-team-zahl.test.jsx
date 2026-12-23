@@ -17,16 +17,18 @@ vi.mock("../../chat/hooks.js", () => ({
 }));
 vi.mock("../../chat/repository.js", () => ({ chatRepository: { nachrichten: async () => [] }, chatQK: (id) => ["chat", id] }));
 
+vi.mock("../../chat/privatFaeden.js", () => ({ usePrivatFaeden: () => ({ liste: [{ konvId: "d_1", partner: "Alba Testmann", ungelesen: 1 }], fertig: true }) }));   // A5 (23.12) : un message privé non lu compte aussi, dans les deux
+
 const { default: NeuInTeamQuellen } = await import("../components/NeuInTeamQuellen.jsx");
 const { TeamPastille } = await import("../components/TabBadges.jsx");
 
 describe("H5 · la carte et la pastille disent le même nombre", () => {
-  it("8 fils (dont 1 archivé) × 1 non-lu + 2 d'Abteilung + 1 Dispo : « 11 ungelesen », comme la pastille", () => {
+  it("8 fils (dont 1 archivé) × 1 non-lu + 2 d'Abteilung + 1 privat + 1 Dispo : « 12 ungelesen », comme la pastille", () => {
     const me = { id: "ma-1" };
     const karte = renderToStaticMarkup(<NeuInTeamQuellen data={{}} name="Erika Muster" me={me} msgs={[]} dispoUngelesen={1} />);
     const pastille = renderToStaticMarkup(<TeamPastille data={{}} name="Erika Muster" me={me} dispo={1} />);
-    expect(pastille).toContain(">11<");
-    expect(karte).toContain("11 ungelesen");                       // avant : « 9 ungelesen »
+    expect(pastille).toContain(">12<");
+    expect(karte).toContain("12 ungelesen");                       // avant : « 9 ungelesen »
     expect(new Set(gefragt).size).toBe(1);                         // une seule clé de cache pour les deux lectures
   });
 });

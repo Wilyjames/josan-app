@@ -99,7 +99,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
           <p className="mx-hp">
             {"Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist."}
           </p>
-          {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-a="mtScan" onClick={() => setScan(true)}>
+          {!nurLesen && <button className="mx-btn gold mx-mt-scan" data-anker="ma-material-scan" data-a="mtScan" onClick={() => setScan(true)}>
             <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z" />
               <circle cx="12" cy="13" r="3.5" />
@@ -113,7 +113,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
               </small>
             </span>
           </button>}
-          <div className="mx-hst c4">
+          <div className="mx-hst c4" data-anker="ma-material-stand">
             <button data-a="mtJump" data-v="bei" onClick={() => springe("mt-bei")}>
               <b>
                 {zahl(mein.length)}
@@ -251,7 +251,7 @@ export default function MaterialMa({ maName, maId, weeks = [], toast, nurLesen =
   );
   const ungelesen = mat.gelesen === false;   // A4 (23.12) : noch nicht oder nicht gelesen ≠ « kein Material bei dir »
   const bei = (
-        <section className="mx-card" id="mt-bei">
+        <section className="mx-card" id="mt-bei" data-anker="ma-material-bei-mir">
           <div className="mx-sec-h">
             <h3>
               {ungelesen && !mein.length ? "Noch bei mir" : "Noch bei mir (" + mein.length + ")"}

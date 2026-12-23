@@ -5,7 +5,7 @@
 //  la carte, la commande `nachtragEinreichen` (src/lib) : elle transmet `mengenGenehmigt` au dépôt.
 //  AUS : pas monté, le pas d'aujourd'hui (Menge demandée) à l'identique.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { mengeDe } from "../trackerDaten.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
 
 const eur = (x) => (x == null ? "—" : (+x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €");
@@ -27,7 +27,7 @@ export default function TrackerMengeGenehmigt({ n, value, onChange }) {
             const nr = String(p.nr || "").trim();
             return (
               <tr key={nr} data-position={nr}>
-                <td data-lbl={tt("Position")}>{nr}</td><td data-lbl={tt("Kurztext")}>{p.kurztext || "?"}</td><td data-lbl={tt("Menge beantragt")}>{p.menge}</td>
+                <td data-lbl={tt("Position")}>{nr}</td><td data-lbl={tt("Kurztext")}>{p.kurztext || "?"}</td><td data-lbl={tt("Menge beantragt")}>{p.menge == null || p.menge === "" ? p.menge : mengeDe(p.menge)}</td>
                 <td data-lbl={tt("Menge genehmigt")}><input className="inp" inputMode="decimal" aria-label={tt("Menge genehmigt") + " " + nr} value={mengen[nr]} onChange={(e) => onChange && onChange({ ...mengen, [nr]: e.target.value })} /></td>
               </tr>);
           })}

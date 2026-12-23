@@ -1,6 +1,7 @@
 // ============================================================
 //  07.11.2026 · LAUF 4 · fenêtre MA — la logique pure du câblage MA (maquette v22).
 // ============================================================
+import { zaehltImKopf } from "../maDesign2/plan/vorbei.js";   // MA-1 23.12 : Heute et Plan comptent la semaine pareil
 import { weekIndexForDate, weekEinsaetze, sakraOf } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js"; import { zeitBerlinMaAn, berlinLokalMittag, schichtTagBerlin } from "../../lib/zeitBerlinMa1218.js";   // V2-MZ LOT 2 (18.12) : fix:zeit_berlin_ma_1218, AUS = rien
 import { gleicherName, clean } from "../../lib/format.js";
@@ -11,9 +12,9 @@ import { schichtFindetStatt, schichtStartIso, checkinRef } from "../antraege/log
 import { sakraBinIch } from "../../lib/sakraMaId.js";   // n°457 (clé ma:sakra_maid_1121, AUS) : « du bist Sakra » au maId, le juge du Plan
  export function abZeit(u) { const m = /^(?:ab\s+)?(\d{1,2})\s*[:hH.]\s*(\d{2})?$/i.exec(String(u == null ? "" : u).trim()); return m && +m[1] <= 24 && +(m[2] || 0) <= 59 ? `${m[1].padStart(2, "0")}:${m[2] || "00"}` : ""; }  /** AUDIT2-1113 A2-ma-04 — « ab 09:00 », « 09:00 », « 9 h » → « 09:00 » ; "" si l'Uhrzeit ne nomme pas un début seul. *  Même lecture que lib/woche.js `abZeit` (non exportée), bornée à 24:00. Pur. */
 /** Somme des non-lus : Disposition + Baustellen + Abteilungen. */
-export function teamUngelesenSumme({ dispo = 0, schichten = {}, abteilungen = [], rest = 0 } = {}) {
+export function teamUngelesenSumme({ dispo = 0, schichten = {}, privat = [], abteilungen = [], rest = 0 } = {}) {
   const s = Object.values(schichten || {}).reduce((a, v) => a + (Number(v) || 0), 0);
-  const ab = (abteilungen || []).reduce((a, f) => a + (Number(f && f.ungelesen) || 0), 0);
+  const ab = [...(abteilungen || []), ...(privat || [])].reduce((a, f) => a + (Number(f && f.ungelesen) || 0), 0);
   return (Number(dispo) || 0) + s + ab + Math.max(0, Number(rest) || 0);   // nuit 1121 : rest = Alle Mitarbeiter, Gruppen, Sakra-Kanal, Brett (teamRest.js ; 0 sous AUS)
 }
 
@@ -111,7 +112,7 @@ export function schichtPhase(s, jetzt = new Date()) {
 const WT = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
 /** La semaine du LUNDI AU DIMANCHE (maquette v22), ses Schichten jour par jour. */
 export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
-  const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
+  const nun = jetzt; const berlin = zeitBerlinMaAn(); if (berlin) jetzt = berlinLokalMittag(jetzt) || jetzt; const week = aktuelleWoche(data, jetzt);   // clé AN : la semaine lundi–dimanche de Berlin
   const heute = isoDay(jetzt);
   const montag = (() => { const d = new Date(jetzt); d.setHours(12, 0, 0, 0); const wd = (d.getDay() + 6) % 7; d.setDate(d.getDate() - wd); return d; })();
   const eins = week && name ? weekEinsaetze(week).filter((e) => meineSchicht(e, name, maId) && schichtFindetStatt(e)) : [];
@@ -123,7 +124,7 @@ export function wocheMoSo(data, name, jetzt = new Date(), maId = "") {
     const iso = isoDay(d);
     const drin = week ? eins.filter((e) => { if (berlin) return schichtTagBerlin(week.monday, e.tag) === iso; const x = dayDate(week.monday, e.tag); return x && isoDay(x) === iso; }) : [];
     return { tag: iso, idx: i, kurz, nr: d.getDate(), heute: iso === heute, weekTag: week ? week.tag : null,
-      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "" })), ...(ohneId ? { ohneId: true } : {}) };
+      schichten: drin.map((e) => ({ block: e.block, tag: e.tag, baustelle: e.baustelle, von: e.von || "", ...(zaehltImKopf(e, week, nun) ? {} : { zaehlt: false }) })), ...(ohneId ? { ohneId: true } : {}) };
   });
 }
 
@@ -173,7 +174,7 @@ export function fgOffen(fgListe, { maId = "", name = "", heuteIso = "" } = {}) {
   const ich = (x) => x && ((maId && x.maId === maId) || (!!clean(name) && clean(x.name) === clean(name)));   // rev-maheute 2 : un nom vide n'est personne
   const key = maId || clean(name);
   return (fgListe || []).filter((f) => f && (f.status === "Bestätigt" || f.status === "Problem") && String(f.datum || "") >= heuteIso
-    && (ich(f.fahrer) || (f.mitfahrer || []).some(ich))
+    && !ich(f.fahrer) && (f.mitfahrer || []).some(ich)   // MA-1 (23.12) : le conducteur n'a aucun « Ich komme » (Plan, Profil) — la question ne partait jamais chez lui
     && !(f.empfangen || {})[key]
     && !Object.entries(f.absagen || {}).some(([k]) => k === maId || k === clean(name)))
     .sort((a, b) => String(a.datum).localeCompare(String(b.datum)));
@@ -244,7 +245,7 @@ export function heuteHauptSchicht(heute = [], jetzt = new Date()) {
 // FIX-HEUTE (A 18:02Z) : « neu » = déjà arrivé — un message daté après `jetzt` n'est pas encore là (dk-heute.png,
 // lun. 06:40 : le fil BS-014 montre le dernier message d'avant, pas celui de 06:58). Sans `jetzt` : rien n'est filtré.
 const schonDa = (ts, jetzt) => { if (!ts || jetzt == null) return true; const t = new Date(ts).getTime(); return !Number.isFinite(t) || t <= new Date(jetzt).getTime(); };
-export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, name = "", baustellen = [], abteilungen = [], max = 3, jetzt = null } = {}) {
+export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, name = "", baustellen = [], abteilungen = [], privat = [], max = 3, jetzt = null } = {}) {
   // « mine » comme l'écran Team (MaChatSchichten:598) : vonId d'abord, sinon le nom
   const mein = (m) => (m.vonId ? m.vonId === michId : (!!name && m.vonName === name));
   const out = [];
@@ -259,6 +260,9 @@ export function neuInTeamGemischt({ dispoMsgs = [], maId = "", michId = null, na
   for (const f of (abteilungen || [])) if (f && f.letzteTs && !f.archiviert && f.vomBuero && schonDa(f.letzteTs, jetzt))
     out.push({ id: "a-" + f.konvId, art: "abteilung", wer: f.letzterVon || (f.abteilung && f.abteilung.label) || "Abteilung",
       wo: (f.abteilung && (f.abteilung.label || f.abteilung.name)) || "", text: f.letzterText || "", ts: f.letzteTs, ziel: { art: "abteilung", konvId: f.konvId } });
+  // A5 (23.12) : le dernier mot d'un collègue dans un fil privé (pas le mien)
+  for (const f of (privat || [])) if (f && f.letzteTs && f.letzterVon !== name && schonDa(f.letzteTs, jetzt))
+    out.push({ id: "p-" + f.konvId, art: "direkt", wer: f.letzterVon || f.partner, wo: "Privat", text: f.letzterText || "", ts: f.letzteTs, ziel: { art: "direkt", konvId: f.konvId, von: f.partner } });
   return out.sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, max);
 }
 

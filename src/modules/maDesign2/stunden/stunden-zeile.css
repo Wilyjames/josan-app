@@ -9,3 +9,11 @@
   .maapp.maapp .mx-srow:not(.st) .mx-mst{grid-column:2;grid-row:2;justify-self:start}
   .maapp.maapp .mx-srow:not(.st) .mx-hh{grid-column:3;grid-row:1 / span 2;align-self:center}
 }
+/* CSS-TELEFON 23.12 : « Netto je Woche » — la ligne du Soll barrait les chiffres des barres */
+.maapp .mx-wchart .mx-vl{paint-order:stroke;stroke:var(--flaeche);stroke-width:4;stroke-linejoin:round}
+/* MA-CSS 23.12 : « 8-h-Minimum +0:30 » était coupé en « 8-… » : la ligne passe à la suivante au lieu de se couper */
+.maapp.maapp :is(.mx-srow,.mx-row) .mx-tx small{white-space:normal;overflow:visible;overflow-wrap:break-word}
+/* au bureau, le Treffpunkt passe sous les initiales au lieu de se couper */
+@media (min-width:1024px){.maapp.maapp .mx-sc-f{flex-wrap:wrap}.maapp.maapp .mx-sc-f .mx-sc-tp{white-space:normal;flex:0 1 auto}}
+/* « Uhrzeit wählen » entier dans le champ étroit de la Zeiterfassung */
+.maapp.maapp .ze-zeit>.zeit-feld.leer .zeit-anzeige{white-space:normal;line-height:1.2;overflow:visible}

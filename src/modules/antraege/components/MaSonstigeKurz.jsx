@@ -1,0 +1,27 @@
+// ============================================================
+//  MA-3 · MEINE SACHEN · 23.12.2026 — VORSCHUSS UND TAUSCH IN « ANTRÄGE ».
+//  Vu au banc : un Vorschuss envoyé, puis « ← Zurück », et l'écran disait
+//  « Noch keine Anträge. » Les deux vivent dans leur propre magasin
+//  (state:sonstige_antraege) et la liste ne lisait que l'autre. Ici, une ligne
+//  par demande, qui ouvre son espace ; et la demande d'un collègue qui attend
+//  MA réponse. Lecture seule : rien ne s'écrit ici.
+// ============================================================
+import { tt } from "../../../i18n.js";
+import { useSonstigeAntraege } from "../hooks.js";
+import { sonstigeKurz } from "../sonstigeKurz.js";
+
+export default function MaSonstigeKurz({ me, mitarbeiter = [], onOeffnen, leer = null }) {
+  const sa = useSonstigeAntraege();
+  const zeilen = sonstigeKurz(sa.antraege, me && me.id, mitarbeiter);
+  if (!zeilen.length) return sa.laedt && leer ? <div className="hint" role="status">{tt("Wird geladen …")}</div> : leer;
+  return (
+    <div className="antr-list" data-testid="antr-sonstige-kurz">
+      {zeilen.map((z) => (
+        <div key={z.id} className="antr-item">
+          <span className="antrag-ic sm">{z.ic}</span>
+          <div className="grow"><b>{tt(z.titel)}</b><span className="antr-detail">{z.detail}</span></div>
+          <button type="button" className="btn-ghost sm" data-anker="ma-antrag-bereich-oeffnen" aria-label={`${tt(z.titel)}: ${tt(z.knopf)}`} onClick={() => onOeffnen(z.bereich)}>{tt(z.knopf)}</button>
+          <span className={"st-chip " + z.klasse} data-status={z.status}>{tt(z.wort)}</span>
+        </div>))}
+    </div>);
+}

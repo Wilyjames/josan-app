@@ -65,6 +65,8 @@ ${D} .geld-hero .gh-v{color:var(--akzent-tx)}
    Formulare wie für die eigenen Bereiche (Kraftstoff, LN, Tausch …), große
    Tippfläche ; die letzte Kachel einer ungeraden Reihe nimmt die ganze Breite. */
 ${S} .antr-btns{gap:12px}
+${S} .antr-btns>button{justify-content:center}
+${S} .antr-btns+.empty{margin-top:var(--sp-4)}
 ${S} .antr-btns button{min-height:104px;padding:16px 10px;gap:8px;border-radius:20px;background:color-mix(in srgb,var(--akzent-weich) 55%,var(--flaeche-hoch));border:1px solid color-mix(in srgb,var(--akzent) 30%,var(--linie-weich));box-shadow:0 1px 2px color-mix(in srgb,var(--tinte) 4%,transparent);transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
 ${S} .antr-btns button span{font-size:var(--fs-sm);font-weight:800;color:var(--tinte);line-height:1.25}
 ${S} .antr-btns button small{font-size:var(--fs-xxs);font-weight:700;color:var(--akzent-tx)}

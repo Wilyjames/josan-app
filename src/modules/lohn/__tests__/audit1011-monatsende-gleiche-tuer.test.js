@@ -14,7 +14,7 @@ describe("Monatsende · la même porte que le Lohn-Monat", () => {
   });
   it("② NachweisTab passe cette liste au Sammel-PDF, qui la donne à sammelNachweise", () => {
     expect(lis("../components/NachweisTab.jsx")).toContain("<NachweisSammelPdf monat={monat} sd={sd} einsaetze={einsaetze}");
-    expect(lis("../components/NachweisSammelPdf.jsx")).toContain("sammelNachweise({ sd, monat, einsaetze, ist, befund, quellen, freigaben })");
+    expect(lis("../components/NachweisSammelPdf.jsx")).toContain("sammelNachweise({ sd, monat, einsaetze, ist, befund, quellen, freigaben: frisch.freigaben })");
   });
   it("③ nachweisMonat (le Stundenzettel du Sammel-PDF) saute un Einsatz marqué", () => {
     expect(lis("../nachweis.js")).toMatch(/lohnZaehltNicht/);

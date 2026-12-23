@@ -45,7 +45,7 @@ describe("P025-F6 · le refus d'un Antrag écrit la date comme le reste de l'éc
   });
   it("le message au Mitarbeiter n'écrit pas la date ISO", () => {
     const t = nachricht(A, "Besetzung zu knapp");
-    expect(t).toContain("Besetzung zu knapp");
+    expect(t).toContain("Grund steht im Antrag"); expect(t).not.toContain("Besetzung zu knapp");   // Entscheid 23.12.2026 : kein Grund im Chat
     expect(t).toContain(berlinDatum(A.von));
     expect(t).not.toMatch(/\d{4}-\d{2}-\d{2}/);
   });

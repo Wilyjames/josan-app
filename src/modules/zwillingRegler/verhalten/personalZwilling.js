@@ -118,7 +118,7 @@ const TITEL = Object.freeze({
   dokumente: { ja: (n) => `${n1(n, "Schicht hängt", "Schichten hängen")} an Nachweisen, die bis dahin nicht gelten`, nein: "Jeder Nachweis gilt bis zu den geplanten Schichten" },
   stamm: { ja: (n) => `${n1(n, "Schicht hängt", "Schichten hängen")} an Nachweisen, die bis dahin nicht gelten`, nein: "Jeder Nachweis gilt bis zu den geplanten Schichten" },
   psa: { ja: (n) => `${n1(n, "Schicht ohne", "Schichten ohne")} gültige PSA-Quittung`, nein: "Jede geplante Schicht hat ihre PSA-Quittung" },
-  medizinisch: { ja: (n) => `Vorsorge vor ${n1(n, "geplanter Schicht", "geplanten Schichten")} fällig`, nein: "Keine Vorsorge vor einer geplanten Schicht fällig" },
+  medizinisch: { ja: (n) => `Vorsorge vor ${n1(n, "geplanter Schicht", "geplanten Schichten")} fällig`, nein: "Keine Schicht durch fehlende Vorsorge gesperrt" },
 });
 
 /** Le Befund des Nachweise contre le plan. `oeffnen(maId)` : la porte de l'écran pour ouvrir la personne (facultatif). */
@@ -139,7 +139,7 @@ export function nachweisBefund(daten = {}) {
       : "Jeder Nachweis gegen den Tag seiner Schicht und deren Funktion — dieselbe Prüfung wie bei der Einplanung.",
     zahlen: [
       { n: gefaehrdet, text: "Schichten gefährdet", ton: gefaehrdet ? "rot" : "ok" },
-      { n: personen, text: "Personen betroffen", ton: personen ? "orange" : "ok" },
+      { n: personen, text: personen === 1 ? "Person betroffen" : "Personen betroffen", ton: personen ? "orange" : "ok" },
       { n: pruef, text: "Kontrolle offen", ton: pruef ? "orange" : "ok" },
     ],
     zeilen,
@@ -176,7 +176,7 @@ export function psaBefund(daten = {}) {
     zahlen: [
       { n: gefaehrdet, text: "Schichten gefährdet", ton: gefaehrdet ? "rot" : "ok" },
       { n: lager.length, text: "Artikel unter Mindest", ton: lager.some((z) => z.ton === "rot") ? "rot" : lager.length ? "orange" : "ok" },
-      { n: offen.length, text: "Bestellungen offen", ton: offen.length ? "orange" : "ok" },
+      { n: offen.length, text: offen.length === 1 ? "Bestellung offen" : "Bestellungen offen", ton: offen.length ? "orange" : "ok" },
     ],
     zeilen,
     listeLabel: "PSA vor der Schicht",
@@ -234,7 +234,7 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
     sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — welches Thema fehlt, wird nicht gemessen.",
     zahlen: [
       { n: gefaehrdet, text: "Schichten gefährdet", ton: gefaehrdet ? "rot" : "ok" },
-      { n: new Set(rot.map((z) => z.maId)).size, text: "Personen betroffen", ton: rot.length ? "rot" : "ok" },
+      { n: new Set(rot.map((z) => z.maId)).size, text: new Set(rot.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: rot.length ? "rot" : "ok" },
       { n: ohne, text: "ohne Eintrag", ton: ohne ? "orange" : "ok" },
     ],
     zeilen,

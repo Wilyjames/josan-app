@@ -2457,7 +2457,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
    1 pour que la ligne ne depasse jamais la boite), le rayon suit la
    hauteur, et la largeur grandit avec le texte au lieu de le couper.
    Un seul chiffre garde un rond, parce que min-width vaut la hauteur. */
-.nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-3xs);font-weight:900;min-width:18px;height:18px;line-height:1;white-space:nowrap;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
+.nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-sm);font-weight:900;min-width:18px;height:18px;line-height:1;white-space:nowrap;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
 /* .nbell-ov retiré le 12.09.2026 : voile cadré sur la barre, il ne fermait rien (NotificationBell.jsx) */
 .nbell-panel{position:absolute;top:calc(100% + 9px);right:0;width:384px;max-width:calc(100vw - 24px);background:${C.card};border:1px solid ${C.line};border-radius:16px;box-shadow:var(--sh2);z-index:45;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes ncIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -2488,7 +2488,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .nc-alle{background:none;border:none;color:${C.primDeep};font-weight:800;font-size:var(--fs-xs);padding:0;white-space:nowrap;transition:color .13s}
 .nc-alle:hover{color:${C.primDeep}}
 .nc-close{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid ${C.lineSoft};background:none;color:${C.slate2};font-size:var(--fs-sm);font-weight:800;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:color .13s,border-color .13s}html:not([data-theme=dark]) .nc-close{color:${C.slate}}/* M8 21.11 : clair : le « ✕ » passait à 2,6:1 sur blanc ; sombre inchangé */
-/* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */
+/* le X reste a droite, sur la ligne du titre ; les gestes passent dessous (23.12.2026 : il finissait sur la derniere ligne, seul a 360) */ .nc-head b{flex:1 1 calc(100% - var(--tap) - 10px);min-width:0}.nc-head .nc-alle{order:1}
 .nc-close:hover{color:${C.ink};border-color:${C.slate2}}
 .nc-filter{display:flex;gap:5px;padding:9px 13px;border-bottom:1px solid ${C.lineSoft}}
 /* 12.09.2026 — MESURE D'ECRAN : le filtre « Alle » du panneau des cloches
@@ -3150,7 +3150,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .fp-fahrt-route{min-width:0;overflow-wrap:anywhere}
 .fp-fahrt-strecke>.kf-chip{flex:0 0 auto}
 .fp-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
-.fp-form .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
+.fp-form .lbl{display:flex;flex-direction:column;gap:var(--sp-2);margin:0}
 .fp-form .lbl:last-child{grid-column:1/-1}
 .fp-typ{display:flex;gap:8px;margin-top:4px}
 .fp-typ .btn-ghost.fp-typ-on{border-color:${C.prim};color:var(--tx-gold);background:${C.primPale};box-shadow:inset 0 0 0 1px ${C.prim}}
@@ -3737,7 +3737,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
     a 6,8 px de l autre, pour un rayon d arrondi de 14 px. Le coin du dernier
     bouton tombait donc DANS l arrondi, ce qui se lit comme un bouton coupe.
     14 px est le retrait gauche deja pose par .sec-n, pas un nombre choisi. */
- .sec-h{padding-right:14px}
+ .sec-h{padding-right:14px;justify-content:flex-end}
  /* 311 . le titre ne reclame plus la rangee ENTIERE : avec 1 1 100% il
     poussait le pictogramme, qui est insecable, sur une ligne a lui tout seul.
     Mesure du 01.10 a 375 px : .sec-n sur 32,3 px seul, puis le titre sur
@@ -3759,19 +3759,19 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    font-size:var(--fs-lg);flex:1 1 calc(100% - 48px);padding-bottom:4px}
  .sec-h .sec-n{font-size:var(--fs-lg);padding:11px 4px 4px 14px}
  .sec-h>.grow{display:none}  /* 311 . sur telephone c est le titre qui pousse, par son flex-grow */
- /* 311 . UNE SEULE marge automatique pousse le groupe ; plusieurs le
-    DISPERSENT. Une marge auto absorbe l espace libre, et quand chaque bouton
-    en porte une, cet espace se PARTAGE entre elles. Mesure du 01.10 a 375 px :
-    Kategorien ordnen a x=57, Papierkorb a x=256, un trou de 65 px au milieu ;
-    a 320 px, trou de 37,4 px, et sur l en-tete a trois boutons le troisieme
-    partait seul a x=181,6, ni a gauche ni a droite. L auto ne va donc plus
-    qu au PREMIER. La gouttiere passe a GAUCHE pour la meme raison : quand une
-    rangee de boutons deborde, le premier de la rangee suivante se posait a
-    x=0, c est a dire sur le bord arrondi de la carte. A gauche, il garde ses
-    huit pixels. La marque de force disparait au passage : elle n avait plus
-    rien a battre, et l ecran du chat garde la sienne, plus specifique. */
+ /* 311, revu le 23.12.2026 (CSS-SOCLE) . AUCUNE marge automatique ici : c est
+    la RANGEE qui pousse a droite (justify-content de .sec-h, plus haut).
+    Mesure du 01.10 a 375 px : une marge auto absorbe l espace libre, et quand
+    chaque bouton en porte une, elles le PARTAGENT : Kategorien ordnen a x=57,
+    Papierkorb a x=256, un trou de 65 px au milieu.
+    L auto n etait donc plus donnee qu au premier bouton. Mesure du 23.12 a
+    360 px : des que les boutons passent a la ligne, elle ne pousse que la
+    premiere rangee : Kategorien ordnen a x=140, Papierkorb a x=22, un escalier.
+    La gouttiere reste a GAUCHE, le premier n en a pas besoin. Essai avec tout a
+    gauche : sur huit ecrans le bouton touchait le bord arrondi de la carte.
+    L ecran du chat garde la sienne, plus specifique. */
  .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px 8px}
- .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
+ .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:0}
  .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}.sec-h>.sec-act{padding-left:14px}
 }
 
@@ -3982,7 +3982,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   .ma-mat-hero h2{font-size:var(--fs-3xl)}.ma-mat-stats>div{padding:9px 8px}.ma-mat-stats strong{font-size:var(--fs-2xl)}.ma-mat-stats span{font-size:var(--fs-3xs)}
   .ma-mat-grid{grid-template-columns:1fr}.ma-mat-open .sec-b,.ma-mat-history-sec .sec-b{padding:12px 10px}
   .ma-mat-history-row{grid-template-columns:auto minmax(0,1fr) auto}.ma-mat-history-doc{grid-column:2/4;max-width:none;margin-top:-5px}.ma-mat-history-value{grid-column:3;grid-row:1}
-  .ma-mat-card{padding:13px}.ma-mat-qr-preview{justify-content:flex-start}.ma-mat-return{min-height:46px;font-size:var(--fs-md)}.ma-mat-sheet{border-radius:22px 22px 0 0!important}
+  .ma-mat-card{padding:13px}.ma-mat-qr-preview{justify-content:flex-start}.ma-mat-return{min-height:46px;font-size:var(--fs-md)}.ma-mat-sheet{border-radius:22px!important}
   .antrag-dispo-split{grid-template-columns:1fr}.antrag-dispo-split>.sec:last-child{grid-column:auto}
 }
 .mat-pruef-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
@@ -4585,7 +4585,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    ============================================================ */
 @media(max-width:640px){
   :root{
-    --fs-3xs:11px; --fs-xxs:11.5px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px;
+    --fs-3xs:12px; --fs-xxs:12px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px;
   }
   /* Confirmer / refuser une Schicht, signaler un problème, ouvrir une
      rubrique, appeler les secours : au moins 44 px de haut. */
@@ -7332,7 +7332,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* — 14 · LE CHARGEMENT D UN ECRAN A LA DEMANDE. Un ecran a une forme
      connue : trois barres la disent mieux qu une phrase seule. Le mot de la
      maison reste, sous le squelette. */
-.skel-lade{display:flex;flex-direction:column;gap:var(--sp-2)}
+.skel-lade{display:flex;flex-direction:column;gap:var(--sp-2)} .content>.skel-lade,.content>*>.skel-lade:only-child{margin-bottom:100vh;margin-bottom:100svh} /* 23.12 CSS-SOCLE : tant que l ecran se charge, il garde la hauteur d une page ; la bande Zwilling de fin de page ne monte plus en haut pour etre repoussee ensuite */
 .skel-lade .fns{margin-top:var(--sp-2);line-height:1.55;display:block}
 
 /* — 15 · LA MARQUE DE RECTIFICATION : un compte se lit a chasse fixe, et
@@ -13822,7 +13822,7 @@ span.lnp-titel{min-height:0}.lnp-titel{font-weight:700;color:${C.ink};text-align
 .wis-rang-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
  padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
  border:1px solid var(--linie)}
-.wis-stumm{opacity:.68}
+.wis-stumm{background:transparent;border-style:dashed}.wis-stumm>:is(.wis-rang-t,.wis-rang-b){color:var(--tx-muted);font-weight:400}
 .wis-rang-t{flex:1 1 200px;min-width:0;color:var(--tinte);overflow-wrap:break-word}
 .wis-rang-b{font-variant-numeric:tabular-nums;font-weight:var(--fw-stark);color:var(--tinte)}
 .wis-rang-h{flex:1 1 100%;font-size:var(--t-klein);color:var(--tx-muted)}
@@ -21105,7 +21105,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     « pas de Schicht » parle doucement — un filet, pas une boite. */
  .maapp .sm-kopf{row-gap:2px}
  .maapp .sm-frei{border:0;border-left:2px solid var(--linie-stark);border-radius:0;background:none;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);color:var(--tx-muted)}
-}@media (min-width:621px) and (max-width:1024px){.maapp{--fs-3xs:11px;--fs-xxs:11.5px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--t-display:var(--fs-3xl);--t-titel:var(--fs-2xl);--t-kopf:var(--fs-lg);--t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xs)/* EXT-11 28.10 (Koordinator, FRAGE 1) : la typographie du telephone (echelle sous 640 px, roles du bloc 495) etendue au Mitarbeiter jusqu a 1024 px ; a 768 px 56 textes de Heute et 77 du Profil etaient a 9 ou 10 px. Sous .maapp seulement : la Disposition ne bouge pas. Aucune taille nouvelle (banc ext11 6) */}.maapp .macontent :is(small,.fns,.kf-entry small,.ma-mat-meta span,.csk-meta,.ze-funktion,.ze-name,.lbl,.ma-an-item small,.antr-item small){font-size:var(--t-klein)}.maapp .macontent :is(.wchip,.tagfn,.vd-w,.vd-d,.csk-tag,.csk-ini,.st-chip,.kf-chip,.next-kick,.fs-wert,.today-dot,em){font-size:var(--t-mikro)}}
+}@media (min-width:621px) and (max-width:1024px){.maapp{--fs-3xs:12px;--fs-xxs:12px;--fs-xs:12px;--fs-sm:13px;--fs-md:14px;--t-display:var(--fs-3xl);--t-titel:var(--fs-2xl);--t-kopf:var(--fs-lg);--t-text:var(--fs-md);--t-klein:var(--fs-sm);--t-mikro:var(--fs-xs)/* EXT-11 28.10 (Koordinator, FRAGE 1) : la typographie du telephone (echelle sous 640 px, roles du bloc 495) etendue au Mitarbeiter jusqu a 1024 px ; a 768 px 56 textes de Heute et 77 du Profil etaient a 9 ou 10 px. Sous .maapp seulement : la Disposition ne bouge pas. Aucune taille nouvelle (banc ext11 6) */}.maapp .macontent :is(small,.fns,.kf-entry small,.ma-mat-meta span,.csk-meta,.ze-funktion,.ze-name,.lbl,.ma-an-item small,.antr-item small){font-size:var(--t-klein)}.maapp .macontent :is(.wchip,.tagfn,.vd-w,.vd-d,.csk-tag,.csk-ini,.st-chip,.kf-chip,.next-kick,.fs-wert,.today-dot,em){font-size:var(--t-mikro)}}
 /* ---- fin WORTLAUT 495 ---- */
 
 /* ============================================================

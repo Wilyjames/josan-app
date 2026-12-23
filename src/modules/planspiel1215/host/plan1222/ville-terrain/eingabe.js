@@ -46,14 +46,17 @@ const LN_WORT = { angefordert: "Nachweis fehlt noch", abgelehnt: "Nachweis abgel
 const istGemeldet = (q, x) => { if (!q.anwesen || typeof q.anwesen !== "object") return undefined; const a = q.anwesen[x.id]; return !!(a && txt(typeof a === "object" ? a.st : a)); };
 /** « Ich bin vor Ort » de cette personne pour cette Schicht (Anträge › Check-in, antraege/logic.js#checkinRef). undefined : pas lu. */
 const ankunft = (q, x, person) => (!Array.isArray(q.checkins) ? undefined : q.checkins.find((c) => c && txt(c.zuweisungRef) === `${x.weekTag}:${x.block}:${x.tag}:${txt(person.maId) || txt(x.maId)}`) || null);
+/** MA-1 (23.12) : « Vor Ort » / « Feierabend » dit au Plan (state:anwesen), la même lecture que l'en-tête de Heute. "" : rien de tel. */
+const amTagStand = (q, x) => { const a = q.anwesen && typeof q.anwesen === "object" ? q.anwesen[x.id] : null; if (!a || typeof a !== "object" || !a.ts) return "";
+  return a.st === "vorort" ? `vor Ort seit ${uhrBerlin(a.ts)}` : a.st === "feierabend" ? `Feierabend ${uhrBerlin(a.ts)}` : ""; };
 const uhrBerlin = (iso) => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Berlin" }); };
 export function letzteSchicht({ eins, person, q, k, jetzt }) {
   if (!eins || !Array.isArray(q.antraege)) return [];
   const t = jetzt.getTime(), heute = k.isoDay(jetzt), x = eins.filter((e) => istDiese(e, person) && (e.startMs <= t || (e.datum === heute && !!ankunft(q, e, person))) && daAm(person, q.antraege, e.datum, k)).pop(); if (!x) return [];
-  const da = istGemeldet(q, x), vorbei = x.endeMs <= t, laeuft = !vorbei && x.startMs <= t, l = vorbei ? lnStatus(q.ln, x, k, jetzt) : null, an = ankunft(q, x, person), amTag = x.datum === heute;
+  const da = istGemeldet(q, x), vorbei = x.endeMs <= t, laeuft = !vorbei && x.startMs <= t, l = vorbei ? lnStatus(q.ln, x, k, jetzt) : null, an = ankunft(q, x, person), stand = amTagStand(q, x), amTag = x.datum === heute;
   return [[vorbei ? "Letzte Schicht" : laeuft ? "Schicht jetzt" : "Schicht heute", [tagKurz(x.datum), ortVon(x), laeuft ? "läuft" : "",
-    an ? `vor Ort seit ${uhrBerlin(an.am)}` : !amTag ? "" : an === undefined ? "Ankunft nicht gelesen" : "noch nicht vor Ort gemeldet",
-    !laeuft && !vorbei ? "" : da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
+    stand && (amTag || laeuft) ? stand : an ? `vor Ort seit ${uhrBerlin(an.am)}` : !amTag ? "" : an === undefined ? "Ankunft nicht gelesen" : "noch nicht vor Ort gemeldet",
+    (!laeuft && !vorbei) || (!vorbei && an && !da) ? "" : da === undefined ? "Anwesenheit nicht gelesen" : da ? "Anwesenheit gemeldet" : "Anwesenheit noch nicht gemeldet",
     !vorbei || l === null ? "" : l === undefined ? "Nachweis nicht gelesen" : LN_WORT[l.status] || "Nachweis nicht gelesen"].filter(Boolean).join(" · ")]];
 }
 /** Ses pièces qui expirent avant une de ses Schichten, 30 jours (la Vorschau du Mitarbeiter, comme sur son téléphone) ; une source manque et rien trouvé → undefined. */
@@ -94,15 +97,15 @@ export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   return { ...w, felder: [...w.felder, ...letzteSchicht({ eins, person, q, k, jetzt })], hinweis: ohneZugangSatz(q) };
 }
 /** Ce que la Schicht `e` porte en plus de la chaîne : sa confirmation (la règle de la vue réelle, V2 terrain) et les mots du §10.5. */
-export function schichtLage({ person, q, k, jetzt, e, team = [], lokal = false, ich = false }) {
+export function schichtLage({ person, q, k, jetzt, e, team = [] }) {
   let meldung = null, bestaetigt, geaendert, antwort;
   if (e && q.bst && Array.isArray(q.antraege)) {
     const s = (k.echteSchichten({ weeks: q.weeks, antraege: q.antraege }, person, jetzt, k.kernK, q.bst) || []).find((x) => String(x.id) === String(e.id));
-    if (s) { antwort = s.status; meldung = k.maSicht({ schichten: [s], gelesen: true, online: true, lokal, jetztMs: jetzt.getTime() }).meldungen[0] || null; bestaetigt = s.status === "bestaetigt" ? true : s.status === "nicht gelesen" ? undefined : false;
+    if (s) { antwort = s.status; meldung = k.maSicht({ schichten: [s], gelesen: true, online: true, lokal: false, jetztMs: jetzt.getTime() }).meldungen[0] || null; bestaetigt = s.status === "bestaetigt" ? true : s.status === "nicht gelesen" ? undefined : false;
       geaendert = bestaetigt === undefined ? undefined : (s.aenderungen || []).filter((a) => a && a.feld).map((a) => (a.alt && a.neu ? `${a.feld}: ${a.alt} → ${a.neu}` : a.feld)).join(" · ") || (s.status === "geaendert" ? "Einzelheiten" : ""); }
   }
   const sak = team.find((x) => istSakraCode(x.funktion) || istSakraCode(x.zweitfunktion));
-  return { meldung, bestaetigt, antwort, felder: { treffpunkt: e ? txt(e.tp).replace(/https?:\/\/\S+/g, "").replace(/^Treffpunkt:?\s+/i, "").trim() : "", ansprechpartner: e ? [sak && !istDiese(sak, person) ? `Sakra ${sak.name}` : sak ? ich ? "du bist der Sakra" : "ist selbst der Sakra" : "", txt(e.ap)].filter(Boolean).join(" · ") : "", geaendert } };
+  return { meldung, bestaetigt, antwort, felder: { treffpunkt: e ? txt(e.tp).replace(/https?:\/\/\S+/g, "").replace(/^Treffpunkt:?\s+/i, "").trim() : "", ansprechpartner: e ? [sak && !istDiese(sak, person) ? `Sakra ${sak.name}` : sak ? "ist selbst der Sakra" : "", txt(e.ap)].filter(Boolean).join(" · ") : "", geaendert } };
 }
 
 /** L'état du LN d'une Schicht finie, par les règles de l'app (ln/logic.js) : sa ligne, sinon celle d'un autre jour qui la couvre, sinon la
@@ -162,31 +165,4 @@ export function personenVon(eins, rolle) {
   const m = new Map();
   for (const e of eins || []) { const p = { name: String(e.name || "").trim(), maId: String(e.maId || "").trim() }; if (!p.name || m.has(schluessel(p))) continue; if (rolle === "sakra" && !sakraEinsaetze([e], p).length) continue; m.set(schluessel(p), p); }
   return [...m.values()].sort((a, b) => a.name.localeCompare(b.name, "de") || a.maId.localeCompare(b.maId));
-}
-/** Les deux chemins et LA prochaine action (la première des deux). PUR. */
-export function meineWege({ q, k, person, kette, jetzt, lokal = false }) {
-  const eins = einsaetzeAus(q.weeks, k), e = eins && kette && kette.tag ? naechsteSchicht({ eins, person, q, k, jetzt, tag: kette.tag }) : null;
-  // la Schicht de la chaîne et celle-ci sont la même ; sinon (règle d'absence différente) on ne lui prête pas une confirmation
-  const lage = e ? schichtLage({ person, q, k, jetzt, e, team: teamVon(eins, e), lokal, ich: true }) : {};
-  const w = mitarbeiterWeg({ kette, ...lage }), ich = w && { ...w, felder: [...w.felder, ...letzteSchicht({ eins, person, q, k, jetzt })] }, sakra = eins && sakraEinsaetze(eins, person).length ? wegSakra({ person, q, k, jetzt, alle: eins }) : null;
-  return { ich, sakra, ziel: lage.meldung ? lage.meldung.ziel : null, erste: ich && ich.naechste ? "ich" : sakra && sakra.naechste ? "sakra" : null };
-}
-/** AU-4.2c — UNE seule prochaine action sur tout l'écran « Heute » : la liste « Noch offen » de l'app et le chemin disent la même chose. PUR.
- *  offen = { liste, gelesen } (maHeute/aufgabenQuellen.js#useHeuteAufgaben, déjà calculée par Heute) ; null : les chemins tels quels.
- *  Une ligne « Dringend » passe devant le chemin ; sinon le chemin, sauf s'il ne fait qu'attendre ; sinon la première ligne de la liste. */
-export function mitOffen(wege, offen) {
-  if (!wege || !wege.ich || !offen) return wege;
-  const liste = (offen.liste || []).filter((z) => z && z.verb), g = (z) => z.g ?? 1, z = liste.reduce((a, x) => (!a || g(x) < g(a) ? x : a), null);
-  if (!z) {   // rien dans la liste ; pas toute lue : jamais « Nichts zu tun »
-    if (offen.gelesen !== false || wege.erste) return wege;
-    return { ...wege, ich: { ...wege.ich, bereit: false, titel: wege.ich.tag ? `Stand für ${wege.ich.tag}` : wege.ich.titel, listeOffen: true } };
-  }
-  const eigen = wege.erste ? wege[wege.erste].naechste : null;
-  if (eigen && !eigen.warten && eigen.verb !== "Auf Senden warten" && g(z) !== 0) return wege;
-  const wer = wege.sakra && /^(praesenz|ln)/.test(txt(z.id)) ? "sakra" : "ich", w = wege[wer], rest = liste.length - 1;
-  const halte = w.halte.map((h) => h.id), art = `${txt(z.id)} ${txt(z.verb)}`.toLowerCase();
-  const wunsch = wer === "sakra" ? (/^ln/.test(txt(z.id)) ? "nachweis" : "vorort") : /unterschr|unterweis|nachweis|dokument|aushang/.test(art) ? "dokumente" : /fahrgemein|tank/.test(art) ? "fahrt" : /material/.test(art) ? "material" : "schicht";
-  const sub = [/^(praesenz|psa|einweisung)-/.test(txt(z.id)) ? "Heute" : "", ...txt(z.sub).split(" · ").filter((x) => x && !/€|\bEUR\b/.test(x)), rest ? `danach ${rest} weitere` : ""].filter(Boolean).join(" · ");
-  const naechste = { verb: z.zahl ? `${z.verb} (${z.zahl})` : z.verb, sub, halt: halte.includes(wunsch) ? wunsch : halte[0] || null, quelle: "liste", tuer: typeof z.tuer === "function" ? z.tuer : null };
-  return { ...wege, erste: wer, [wer]: { ...w, bereit: false, titel: w.bereit && w.tag ? `Stand für ${w.tag}` : w.titel, naechste } };
 }

@@ -6,7 +6,7 @@
 // =============================================================================
 import fs from "node:fs";
 import path from "node:path";
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import * as F from "../../data/backendFlag.js";
 import { MEM, setDemo, sSet } from "../../lib/storage.js";
 import { setVerlaufAkteur } from "../../lib/verlauf.js";
@@ -22,8 +22,9 @@ const EINS = [E("e-a-mo", "Anna Muster", "ma-anna", 0), E("e-a-do", "Anna Muster
 const STAMM = { mitarbeiter: [{ id: "ma-anna", name: "Anna Muster" }, { id: "ma-bernd", name: "Bernd Beispiel" }] };
 const QUALIS = [{ maId: "ma-anna", name: "Sicherungsposten", ablauf: "2026-12-15" }, { maId: "ma-bernd", name: "Sicherungsposten", ablauf: "2027-06-30" }];
 
-beforeEach(async () => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); await sSet("state:qualis", QUALIS); setVerlaufAkteur({ name: "Test Einsatzleitung", rolle: "Disposition", drole: "einsatzleiter" }); });
-afterEach(() => { F._readFromFuerBank({}); setVerlaufAkteur(null); });
+// A1 23.12 : la garde ne juge plus les jours déjà passés ; l'horloge se pose donc au lundi de la semaine essayée.
+beforeEach(async () => { vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-14T08:00:00Z") }); for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); await sSet("state:qualis", QUALIS); setVerlaufAkteur({ name: "Test Einsatzleitung", rolle: "Disposition", drole: "einsatzleiter" }); });
+afterEach(() => { vi.useRealTimers(); F._readFromFuerBank({}); setVerlaufAkteur(null); });
 
 async function senden({ antwort = async () => true } = {}) {
   const out = { toasts: [], boxen: [], msgs: [], glocken: [] };

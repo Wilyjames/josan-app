@@ -42,10 +42,10 @@ import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
 // qui exporte à la fois un composant et une fonction perd le rechargement à
 // chaud (le lint de la maison le refuse).
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
-import { projekteRepository } from "../repository.js";
+import { projekteRepository } from "../repository.js"; import { aktenAbfrage, aktenGelesen, aktenGefallen, AKTEN_LESEFEHLER } from "../aktenAbfrage.js";
 import { baustelleAusKey } from "../../dateien/logic.js";
 import {
-  aktenRegisterAus, AKTEN_KEY, AKTE_UNBEKANNT,
+  aktenRegisterAus, AKTE_UNBEKANNT,
 } from "../../../lib/akte.js";
 import { postfachDerGruppe, checklisteAbgleich, ABGLEICH, CHECKLISTE_VORLAGE } from "../../../lib/checkliste.js";
 import { KONTROLLE_VORLAGE_ID } from "../../../lib/kontrolle.js";
@@ -100,7 +100,7 @@ import { zusatzNormalisieren } from "../../../lib/woche.js";
 import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
-import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
+import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js"; import { vorlageWort, akteDokumenteOrdnen, AKTE_ORDNUNG, AKTE_ZEILEN_MAX, akteGekuerztText } from "../akteOrdnung.js"; // K1-AUSGABE-RUECKGABE (31.10.2026) : Dokumente nach KW / Typ
 import VorplanNeueBaustelle from "../../zwillingRegler/conceptReste/VorplanNeueBaustelle.jsx";   // Z1 ligne 90 (13.12) : pré-plan d'un nouveau chantier (clé zwilling:concept_reste_1213)
 
 /** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
@@ -140,12 +140,12 @@ function Wert({ wert }) {
  *  vise (clause 232). Il est OBLIGATOIRE ici — une section sans ancre
  *  serait une zone que personne ne peut nommer, et le banc
  *  `p2.phasec-anker` le dirait. */
-function Liste({ anker, titel, eintraege, leerText, children }) {
+function Liste({ anker, titel, eintraege, leerText, gefallen = false, children }) {
   return (
     <section className="akt-sek" data-anker={anker}>
       <h4 className="akt-h4">{titel}</h4>
       {eintraege === null
-        ? <div className="akt-hinweis">{tt("Wird geladen — noch nichts gelesen.")}</div>
+        ? <div className="akt-hinweis">{tt(gefallen ? "Konnte nicht gelesen werden." : "Wird geladen — noch nichts gelesen.")}</div>
         : eintraege.length === 0
           ? <div className="akt-hinweis">{leerText}</div>
           : children}
@@ -187,13 +187,14 @@ export default function AkteAnsicht({
 
   // Le registre des dossiers. `state:akten` ne porte que les ENTRÉES ; le
   // compteur vit ailleurs, et `aktenRegisterAus` les recoud.
-  const aktenQ = useQuery({ queryKey: ["akten", "raw"], queryFn: () => sGet(AKTEN_KEY, null) });
+  const aktenQ = useQuery(aktenAbfrage());
   const dokQ = useQuery(dokumenteListeAbfrage());   // K3-SCHALTER-D2 : têtes sous tables (listenLeser.js)
   const zaehlerQ = useQuery({ queryKey: ["akten", "zaehler"], queryFn: () => sGet(DOKUMENTATIONEN_KEY, null) });
 
+  const aktenDa = aktenGelesen(aktenQ), aktenFehlt = aktenGefallen(aktenQ);
   const register = useMemo(
-    () => (aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
-    [aktenQ.data, zaehlerQ.data]);
+    () => (!aktenDa || aktenQ.data === undefined ? null : aktenRegisterAus(aktenQ.data, zaehlerQ.data)),
+    [aktenDa, aktenQ.data, zaehlerQ.data]);
 
   // LES PROJETS, LUS À LEUR SOURCE. Premier jet : `data.projekte` — un champ
   // QUI N'EXISTE PAS. `checklisteAbgleich` ne teste ses projets que sous
@@ -268,7 +269,7 @@ export default function AkteAnsicht({
   // brouillon posé avant que le dossier n'ait son numéro porte la clé du
   // Kasten, un document du dossier porte le numéro d'AKTE. Les deux se
   // lisent ici, dédupliqués sur l'id — jamais comptés deux fois.
-  const nummer = abgleich && abgleich.akte ? abgleich.akte.nummer : "";
+  const nummer = abgleich && abgleich.akte ? abgleich.akte.nummer : ""; const dokFehlt = dokQ.data === undefined && !!dokQ.isError;
   const kastenKeys = useMemo(
     () => new Set(((bund && bund.kaesten) || []).map((k) => k.key).filter(Boolean)),
     [bund]);
@@ -305,7 +306,7 @@ export default function AkteAnsicht({
     // R35 · 27.10.2026 (Inhaber) : la Baustelle n'a pas à avoir de projet — plus d'entrée « kein Projekt ».
     for (const d of dokumente || []) {
       for (const p of offenePflicht(d)) {
-        out.push({ art: "dokument", text: `${d.vorlage} · ${p.label || p.feld}`, detail: p.grund || "" });
+        out.push({ art: "dokument", text: `${tt(vorlageWort(d.vorlage))} · ${tt(p.label || p.feld)}`, detail: p.grund || "" });
       }
     }
     // BUGS-947 · S184-1 — « NICHTS OFFEN » SANS AVOIR LU UN SEUL DOCUMENT.
@@ -319,8 +320,9 @@ export default function AkteAnsicht({
     // Les documents manquent ⇒ on ne conclut rien (null = la liste se tait
     // et dit qu'elle charge), exactement comme `kontrollen` et `checklisten`
     // quinze lignes plus haut.
+    if (register === null) return null;   // P1 23.12 : « Nichts offen » se disait aussi sur un registre des Akten jamais lu
     return dokumente === null ? null : out;
-  }, [abgleich, dokumente]);
+  }, [abgleich, dokumente, register]);
 
   const oeffne = (schirm, extra = {}) => {
     setFehler("");
@@ -567,7 +569,7 @@ export default function AkteAnsicht({
           {/* 01.10.2026 · Wortlaut 311 : l'inconnu du titre porte le mot de
               l'inconnu (ambre, italique), pas la chasse fixe d'un numéro : « Akte
               zu  ergänzen » se lisait comme un numéro de dossier. */}
-          <h3>{tt("Akte")} <span className={"akt-nr" + (nummer ? "" : " akt-offen")}>{nummer || tt(OFFEN)}</span></h3>
+          <h3>{tt("Akte")} <span className={"akt-nr" + (nummer ? "" : " akt-offen")}>{nummer || tt(aktenFehlt ? "nicht gelesen" : OFFEN)}</span></h3>
           <div className="akt-kopf-sub">{clean(kasten.title)}{kasten.kunde ? ` · ${clean(kasten.kunde)}` : ""}</div>
         </div>
         {onSchliessen && (
@@ -582,7 +584,7 @@ export default function AkteAnsicht({
       <section className="akt-sek" data-anker="akte.identitaet">
         <h4 className="akt-h4">{tt("Nummer, Zeitraum und Wochen")}</h4>
         <dl className="akt-gitter">
-          <div className="akt-paar"><dt>{tt("Aktennummer")}</dt><dd><Wert wert={nummer} /></dd></div>
+          <div className="akt-paar"><dt>{tt("Aktennummer")}</dt><dd>{aktenFehlt ? <span className="akt-offen">{tt("nicht gelesen")}</span> : <Wert wert={nummer} />}</dd></div>
           <div className="akt-paar"><dt>{tt("Auftraggeber")}</dt><dd><Wert wert={kasten.kunde} /></dd></div>
           <div className="akt-paar">
             <dt>{tt("Zeitraum")}</dt>
@@ -634,9 +636,9 @@ export default function AkteAnsicht({
       <Liste
         anker="akte.dokumente"
         titel={tt("Dokumente und Versionen")}
-        eintraege={dokumente}
+        eintraege={dokumente} gefallen={dokFehlt}
         leerText={tt("Noch kein Dokument in dieser Akte.")}
-      > <div className="aufg-filter" role="group" aria-label={tt("Dokumente ordnen")} data-ordnung="akte-dokumente" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", margin: "0 0 var(--sp-2)" }}> {AKTE_ORDNUNG.map((o) => <button key={o.id} type="button" data-anker="akte.dokumente-ordnen" data-wert={o.id} className={"chip-pick" + (dokOrdnung === o.id ? " on" : "")} aria-pressed={dokOrdnung === o.id} onClick={() => setDokOrdnung(o.id)}>{tt(o.label)}</button>)} </div> {(akteDokumenteOrdnen(dokumente, dokOrdnung) || []).map((g) => (<div key={g.schluessel} data-ordnung="akte-gruppe" data-gruppe={g.schluessel}> {g.label ? <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-2) 0 var(--sp-1)" }}><h5>{tt(g.label)}</h5><span className="lnp-zahl"><b>{g.anzahl}</b>{g.anzahl === 1 ? tt("Dokument") : tt("Dokumente")}</span></div> : null}
+      > <div className="aufg-filter" role="group" aria-label={tt("Dokumente ordnen")} data-ordnung="akte-dokumente" style={{ display: "flex", flexWrap: "wrap", gap: "var(--sp-2)", alignItems: "center", margin: "0 0 var(--sp-2)" }}> {AKTE_ORDNUNG.map((o) => <button key={o.id} type="button" data-anker="akte.dokumente-ordnen" data-wert={o.id} className={"chip-pick" + (dokOrdnung === o.id ? " on" : "")} aria-pressed={dokOrdnung === o.id} onClick={() => setDokOrdnung(o.id)}>{tt(o.label)}</button>)} </div> {(akteDokumenteOrdnen(dokumente, dokOrdnung, { typLabel: vorlageWort }) || []).map((g) => (<div key={g.schluessel} data-ordnung="akte-gruppe" data-gruppe={g.schluessel}> {g.label ? <div className="lnp-g-kopf" style={{ justifyContent: "space-between", margin: "var(--sp-2) 0 var(--sp-1)" }}><h5>{tt(g.label)}</h5><span className="lnp-zahl"><b>{g.anzahl}</b>{g.anzahl === 1 ? tt("Dokument") : tt("Dokumente")}</span></div> : null}
         <ul className="akt-dok">
           {g.eintraege.map((d) => (
             <li key={d.id}>
@@ -645,7 +647,7 @@ export default function AkteAnsicht({
                 onClick={() => oeffne(PHASEC_SCHIRME.DOKUMENT, { dokumentId: d.id })}
                 title={tt("Dokument-Ansicht öffnen")}
               >
-                <span className="akt-d-nr">{clean(d.vorlage) || tt(OFFEN)}</span>
+                <span className="akt-d-nr" title={clean(d.vorlage) || undefined}>{tt(vorlageWort(d.vorlage) || OFFEN)}</span>
                 <span className={`wchip ${ZUSTAND_CHIP[d.zustand] || "slate"}`}>{tt(d.zustand || OFFEN)}</span>
                 <span className="akt-d-v">{tt("Version")} {d.version || 1}</span>
                 <span className="akt-d-zeit">{d.erstelltAm ? dateLabel(new Date(d.erstelltAm)) : tt(OFFEN)}</span>
@@ -660,7 +662,7 @@ export default function AkteAnsicht({
       <Liste
         anker="akte.kontrollen"
         titel={tt("Kontrollen")}
-        eintraege={kontrollen}
+        eintraege={kontrollen} gefallen={dokFehlt}
         leerText={tt("Noch keine Baustellenkontrolle vorbereitet.")}
       >
         <ul className="akt-liste">
@@ -721,7 +723,7 @@ export default function AkteAnsicht({
       <Liste
         anker="akte.entscheidungen"
         titel={tt("Offene Entscheidungen")}
-        eintraege={entscheidungen}
+        eintraege={entscheidungen} gefallen={dokFehlt || aktenFehlt}
         leerText={tt("Nichts offen — nichts, was jemand entscheiden müsste.")}
       >
         <ul className="akt-liste">
@@ -948,6 +950,7 @@ export default function AkteAnsicht({
       {dokQ.isError && (
         <div className="akt-fehler" role="alert">{tt("Die Dokumente konnten nicht gelesen werden.")}</div>
       )}
+      {aktenFehlt && <div className="akt-fehler" role="alert" data-anker="akte.akten-fehler">{tt(AKTEN_LESEFEHLER)}</div>}
     </section>
   );
 }

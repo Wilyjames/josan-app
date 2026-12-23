@@ -59,7 +59,7 @@ export function TerrainMaKarte({ sicht, kopie = false, onZiel = null, onPlan = n
         <NeuMarke />
         <div className="v2t-kopf"><h3>{tt(MA_TEXTE.titel)}</h3>{standOder(stand ? <span className="v2t-stand">{tt("Stand")} {stand}</span> : null, { quelle: "Bestätigungen", gelesen: sicht.zustand !== "nicht_gelesen", um: sicht.standMs != null ? Math.floor(sicht.standMs / 60000) : null, kopie })}</div>
         {!sicht.online ? <p className="v2t-netz" role="status" data-v2t-offline="">{NETZ}{tt("Offline · du siehst den letzten Stand. Antworten warten auf Senden.")}</p> : null}
-        {kopie ? <KopieBand /> : null}<ArbeitsstandMarke stand={kopie ? "kopie" : "real"} />
+        {kopie ? <KopieBand /> : null}<ArbeitsstandMarke stand={kopie ? "kopie" : "real"} wort={kopie ? "" : "Aus deinem echten Plan"} />
         {sicht.zustand === "nicht_gelesen" ? (
           <div className="v2t-m" data-art="offen"><svg viewBox="0 0 20 20" aria-hidden="true">{IKON.offen}</svg>
             <div><span className="v2t-wort">{tt("Noch nicht geprüft")}</span><p className="v2t-satz">{tt(MA_TEXTE.nichtGelesen)}</p>

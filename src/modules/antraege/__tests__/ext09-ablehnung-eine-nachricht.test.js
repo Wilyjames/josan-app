@@ -78,11 +78,12 @@ describe("EXT-09 · Ablehnung: eine Geste, ein Schreibvorgang, eine Nachricht", 
     const { schreibvorgaenge } = await ablehnen();
     expect(schreibvorgaenge).toBe(1);
   });
-  it("② der Mitarbeiter liest die Ablehnung genau einmal — MIT dem Grund", async () => {
+  it("② der Mitarbeiter liest die Ablehnung genau einmal — der Grund steht im Antrag, nicht im Chat", async () => {
     const { liste } = await ablehnen();
     const ablehnungen = liste.filter((m) => m.maId === MA.id && /abgelehnt/.test(m.text));
     expect(ablehnungen).toHaveLength(1);
-    expect(ablehnungen[0].text).toContain("Besetzung zu knapp");
+    expect(ablehnungen[0].text).toContain("Grund steht im Antrag");   // Entscheid 23.12.2026 : das ganze Büro liest den Chat
+    expect(ablehnungen[0].text).not.toContain("Besetzung zu knapp");
   });
   it("③ eine Nachricht, die seit dem Render eingetroffen ist, überlebt die Ablehnung", async () => {
     const neu = { id: "m-neu", maId: MA.id, text: "Kollege: komme später" };

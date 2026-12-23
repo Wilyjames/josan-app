@@ -480,6 +480,8 @@ const kv = {
     await spure({ aktion: "tausch_kollege_" + antwort, akteur: mitarbeiterId,
       rolle: "mitarbeiter", vorher: a.status, nachher: neu.status, grund: neu.kollegeGrund,
       ref: { antragId: id, typ: "tausch", name: a.name } });
+    // MA-3 (23.12) : il a répondu — SA cloche « deine Zusage fehlt » n'attend plus rien (avant, elle restait rouge s'il répondait sans passer par elle).
+    try { await notificationsRepository.markGelesen({ art: "ma", id: mitarbeiterId }, "tausch-anfrage:" + id); } catch (e) { console.warn("[antraege] Meldung gelesen", e); }
     // Le demandeur apprend la réponse — sans elle il attend sans savoir quoi.
     if (neu.mitarbeiterId)
       await melde({ an: "ma:" + neu.mitarbeiterId, typ: "tausch_kollege",
@@ -872,7 +874,7 @@ const kv = {
     //  mois ne porte RIEN, on refuse au lieu d'écrire une coupe de 0 € — un
     //  « 0 € abgezogen » dans le magasin ferait croire à un remboursement.
     // ------------------------------------------------------------
-    const kappe = abzugKappung({ rest: gewuenscht, verfuegbar });
+    const kappe = abzugKappung({ rest: gewuenscht, verfuegbar: typeof verfuegbar === "function" ? verfuegbar(lohnMonat) : verfuegbar });   // P7-LOHN 23.12 (lohn:vorschuss_grenze_monat_1223) : la fonction reçoit le mois qui porte la coupe
     if (kappe.gekappt && kappe.betrag <= 0)
       throw new Error(kappe.grund);
     const abzugBetrag = kappe.betrag;

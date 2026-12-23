@@ -13,6 +13,7 @@
 //  « Ohne Datum », ohne Vorlage « Ohne Typ », beide zuletzt.
 //  KW nur über `kwVon`/`kwLabel`/`kwSchluessel` der gemeinsamen Navigation.
 // ============================================================
+import { CHECKLISTE_VORLAGE } from "../../lib/checkliste.js"; import { KONTROLLE_VORLAGE_ID } from "../../lib/kontrolle.js";
 import { kwVon, kwLabel, kwSchluessel } from "../gemeinsam/modulNavigation.js";
 
 export const AKTE_ORDNUNG = Object.freeze([
@@ -63,4 +64,12 @@ export const AKTE_ZEILEN_MAX = 60;
 export function akteGekuerztText(liste, max = AKTE_ZEILEN_MAX) {
   const n = Array.isArray(liste) ? liste.length : 0;
   return n > max ? `${max} von ${n} — die übrigen ${n - max} stehen im Wochenplan` : null;
+}
+
+/** P1 (23.12.2026) — le mot d'un modèle de document : l'Akte montrait son nom interne (« baustellen-checkliste »). Inconnu : tel quel. */
+export function vorlageWort(vorlage) {
+  const v = txt(vorlage);
+  if (v === CHECKLISTE_VORLAGE) return "Checkliste";
+  if (v === KONTROLLE_VORLAGE_ID) return "Baustellenkontrolle";
+  return v.startsWith("LNW-") ? `Leistungsnachweis · ${v.slice(4)}` : v;
 }

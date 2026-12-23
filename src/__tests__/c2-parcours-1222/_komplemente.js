@@ -4,6 +4,7 @@
 //  Les gardes restent entières : elles comparent le fichier SANS ces ajouts. Aucune ligne ajoutée (sauf ZwillingModulBand.jsx : son enveloppe, 7 lignes, retirée mot pour mot).
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
+import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
@@ -40,13 +41,220 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   ].map((p) => Object.freeze(p))),
 });
 
+/** P7-LOHN (23.12.2026) : « Meine Lohnabrechnungen » pas lues ≠ aucune ; l'import du Rechnungsausgang attend la réponse du serveur ;
+ *  lohn:vertrag_ab_datum_1223 (AUS : le jour du clic). Même règle que ci-dessus : paires exactes, une fois chacune. */
+export const P7_KOMPLEMENTE = Object.freeze({
+  "src/legacy/App.jsx": Object.freeze([
+    ["abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT }", "abrechnungenAnzeigen }"],
+    ["{setRechnregS(v);return spiegelSchreiben(\"state:rechnreg\",v);}", "{setRechnregS(v);spiegelSchreiben(\"state:rechnreg\",v);}"],
+    ["const[lohnGefragt,setLohnGefragt]=useState(false);", ""],
+    ["if(lebt){setVomServer(r);setLohnGefragt(true);}}).catch(()=>{if(lebt)setLohnGefragt(true);});", "if(lebt)setVomServer(r);}).catch(()=>{});"],
+    ["abrechnungenUngelesen({gefragt:lohnGefragt,vomServer,anzahl:meine.length})?tt(ABRECHNUNGEN_UNGELESEN_TEXT):", ""],
+    ["vertragWechsel, vertragsart } from \"../lib/vertrag.js\"; import { vertragAbFragen } from \"../modules/lohn/vertragAbFrage.js\"; import { vertragNochBis } from \"../modules/lohn/vertragAbDatum.js\";", "vertragWechsel } from \"../lib/vertrag.js\";"],
+    ["onChange={async e=>{const v3=e.target.value,alt3=m.vertrag;const vab=await vertragAbFragen({ma:m,neuLabel:(vertragsart(v3)||{}).label,heute:ft3Heute(ft3()),frage});if(!vab.ab){if(vab.fehler)frage({titel:tt(\"Vertrag nicht geändert\"),text:vab.fehler,okLabel:tt(\"OK\")});return;}if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,v3);", "onChange={e=>{const v3=e.target.value,alt3=m.vertrag;if(!ft3())journal(\"vertragsart_geaendert\",{mitarbeiter:m.name},m.vertrag,e.target.value);"],
+    ["vertragWechsel(m,v3,vab.ab)", "vertragWechsel(m,e.target.value,ft3Heute(ft3()))"],
+    ["{(()=>{const nb=vertragNochBis(m,heuteIso());return nb?<small className=\"hint\">{tt(\"bis\")} {nb.text}: {(vertragsart(nb.vertrag)||{}).label||nb.vertrag}</small>:null;})()}", ""],
+  ].map((p) => Object.freeze(p))),
+  "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
+    ["abrechnungenAnzeigen, abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT }", "abrechnungenAnzeigen }"],
+    [" const [lohnGefragt, setLohnGefragt] = useState(false);", ""],
+    ["if (lebt) { setVomServer(r); setLohnGefragt(true); } }).catch(() => { if (lebt) setLohnGefragt(true); });", "if (lebt) setVomServer(r); }).catch(() => {});"],
+    ["!viewAs && abrechnungenUngelesen({ gefragt: lohnGefragt, vomServer, anzahl: meine.length }) ? tt(ABRECHNUNGEN_UNGELESEN_TEXT) : ", ""],
+  ].map((p) => Object.freeze(p))),
+});
+/** Une révision d'avant ou au milieu du lot P7 : les ajouts présents (une fois) sont retirés, les absents ignorés. */
+const P7_ERST = ['if(vab.fehler)toast(vab.fehler,"warn");return;}', 'if(vab.fehler)frage({titel:tt("Vertrag nicht geändert"),text:vab.fehler,okLabel:tt("OK")});return;}'];   // la PREMIÈRE écriture (lot 7), corrigée au lot 17
+export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, quelle.replace(P7_ERST[0], () => P7_ERST[1]));
+
+/** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
+ *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
+export const MA3_APP = Object.freeze([
+  Object.freeze([" import MaSonstigeKurz from \"../modules/antraege/components/MaSonstigeKurz.jsx\";", ""]),
+  Object.freeze([":null}<MaSonstigeKurz me={me} mitarbeiter={data.stammdaten.mitarbeiter} onOeffnen={setBereich} leer={meine.length?null:<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}/>", ":<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}"]),
+  Object.freeze(["useEffect(()=>{setFehler(\"\");},[von,bis,detail,betrag]);", ""]),
+  Object.freeze(["if(zielTab===\"antr\"&&z&&(z.bereich||(z.modal&&!nurLesen)))setAntrOeffne({...z,t:Date.now()});", ""]),
+]);
+
+/** MA-3 (même lot) : ProfilMaquette.jsx, mot pour mot. */
+export const MA3_PROFIL = Object.freeze([
+  Object.freeze([", DOK_UNLESBAR", ""]),
+  Object.freeze([" import { NICHTS_GEAENDERT_TEXT, pushGrundText, meldungTag } from \"./profilTexte1223.js\";   // MA-3 (23.12)", ""]),
+  Object.freeze(["{ fehlerZeigen: true }", ""]),
+  Object.freeze(["const nichtsGeaendert = () => (nurLesen ? sperrHinweis() : toast(tt(NICHTS_GEAENDERT_TEXT)));   // MA-3 : « Speichern » répond toujours, même sans changement\n  ", ""]),
+  Object.freeze(["=== (me.start", "!== (me.start"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ start", " speichern({ start"]),
+  Object.freeze(["=== (me.tel |", "!== (me.tel |"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ tel", " speichern({ tel"]),
+  Object.freeze(["=== (me.geburtstag", "!== (me.geburtstag"]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ geburtstag", " speichern({ geburtstag"]),
+  Object.freeze(["=== (me.notfallName", "!== (me.notfallName"]),
+  Object.freeze(["&& t === (me.", "|| t !== (me."]),
+  Object.freeze([" return nichtsGeaendert(); speichern({ notfallName", " speichern({ notfallName"]),
+  Object.freeze(["pushGrundText(push)), \"warn\");   // MA-3 : la cause, et ce qu'on peut faire", "\"Aktivierung fehlgeschlagen\"), \"warn\");"]),
+  Object.freeze(["pushGrundText(r.grund)", "\"Aktivierung fehlgeschlagen\""]),
+  Object.freeze(["!viewAs && meineDok === DOK_UNLESBAR ? <div className=\"mx-none\" data-wert=\"unlesbar\">{tt(\"Deine Dokumente von der Verwaltung konnten gerade nicht gelesen werden — es können also welche da sein.\")}</div> : ", ""]),
+  Object.freeze(["{tt(\"Dir ist gerade kein Fahrzeug zugeordnet.\")}", "— kein Fahrzeug —"]),
+  Object.freeze(["meldungTag(x.", "dateLabel(x."]),
+  Object.freeze(["{tt(\"Zeitraum\")}", "📆"]),
+  Object.freeze(["{tt(\"Adresse\")}", "📍"]),
+  Object.freeze(["{tt(\"Kontakt\")}", "☎"]),
+  Object.freeze(["{tt(\"Baustelle\")}", "🏗"]),
+  Object.freeze(["Diese Seite erklären", "Ersteinrichtung ansehen (erste Anmeldung)"]),
+]);
+// A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
+// À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
+export const A1_APP = Object.freeze([
+  Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
+  Object.freeze(["     verankerRef.current=weeks;setWi", "     setWi"]),
+  Object.freeze(["    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===t", "    setWi(weeks.findIndex(x=>x.tag===t"]),
+  Object.freeze(["filter(m=>m&&(+(m.tag??0))===d).map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();   // A1 23.12 : le matériel du JOUR, comme la carte le montre", "map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();"]),
+  Object.freeze([" role=\"status\">{nurLuecken&&!hasFilter?tt(\"Keine unvollständige Schicht in dieser Woche.\"):tt(\"Keine Schicht dieser Woche passt zu Suche und Filter.\")}", ">—"]),
+  Object.freeze(["useBogenEscape([[\"wochenplan.soll-bogen\",sollBogen,setSollBogen],[\"wochenplan.schichten-bogen\",spurBogen,setSpurBogen],[\"kasten.uebertragen-bogen\",uebBogen,setUebBogen],[\"wochenplan.duplizieren-bogen\",dupBogen,setDupBogen]]); ", ""]),
+  Object.freeze(["useBogenEscape([[\"kette.fenster\",ersatzKette,setErsatzKette],[\"plan.schicht-detail\",zDetail,setZDetail]]);", ""]),
+  Object.freeze(["const gelungen=plan.gelungen(v,plan.schritte.map(x=>setP(bi,x.pi,d,x.feld,x.wert)===true));if(!gelungen)return", "plan.schritte.forEach(x=>{setP(bi,x.pi,d,x.feld,x.wert);})"]),
+  Object.freeze(["(gelungen,", "(v,"]),
+  Object.freeze(["// `form` : la forme stockée, sans la date du dernier changement (rueckgaengig/gsmrGleich.js, A1 23.12).", "const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);"]),
+  Object.freeze(["![e.nachher,nachGsmrAbgleich(e.vorher,e.nachher,planMat.inventar)].some(x=>form(w,x)===form(w,jetzt)", "form(w,jetzt)!==form(w,e.nachher"]),
+  Object.freeze(["if(!soll&&!week.blocks.some((b,i)=>b&&b.soll&&(i===bogen.bi||(zl&&clean(b.zeile)===zl)))){setSollBogen(null);return;}   /* A1 23.12 : rien avant, rien après : ni écriture ni « entfernt » */", ""]),
+  Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete z", "tp:\"\",ap:\"\"});delete z"]),
+  Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete D", "tp:\"\",ap:\"\"});delete D"]),
+  Object.freeze(["lk.length===1?tt(\"fehlt\"):", ""]),
+  Object.freeze(["const ohneSatz=new Set(EV.filter(x=>x.net>0&&statusWirkung(x.status).lohn&&!(rateFor(data.stammdaten,personDerZelle(data.stammdaten,{gemeldet:x.name,maId:x.maId}).ma?.id,x.funktion,dayDate(week.monday,x.tag))>0)).map(x=>namensSchluessel(x.name))).size;   /* A1 23.12 : une personne sans Stundensatz compte 0 € dans l estimation ; le montant ne change pas, le bandeau le DIT */", ""]),
+  Object.freeze(["ohneSatz?<span data-anker=\"wochenplan.lohn-ohne-satz\" style={{color:\"var(--st-warn)\"}}> {tt(\"· nicht vollständig: Stundensatz fehlt bei\")} {ohneSatz} {ohneSatz===1?tt(\"Person\"):tt(\"Personen\")}</span>:null}{", ""]),
+  Object.freeze(["ebene+\"|\"+z.code+\"|\"+z.text", "code"]),
+  Object.freeze(["f>0)", "f)"]),
+]);
+// A1 ENDE
+// MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
+// et abwesenheit/__tests__/ma-telefon-antraege-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const MA_APP = Object.freeze([
+  Object.freeze(["import WartetAufNetz from \"../components/WartetAufNetz.jsx\"; import { zeitraumZusatz } from \"../modules/abwesenheit/zeitraumZusatz.js\"; ", ""]),
+  Object.freeze(["{zeitraumZusatz(a)}{a.fileId?tt(\" · 📎 AU\"):\"\"}", "{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:\"\"}{a.fileId?tt(\"· 📎 AU\"):\"\"}"]),
+  Object.freeze(["<WartetAufNetz schluessel=\"state:antraege\" id={a.id}><span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span></WartetAufNetz>", "<span className={\"st-chip \"+a.status} data-anker=\"ma-antrag-status\">{statusWort(a.status)}</span>"]),
+]);
+// S5-LAGE (23.12, c4/ln-offen-beendet-1223) : SANS clé, l'alarme « LN fehlt » ne compte que les Schichten finies ; prouvé par ln/__tests__/coquille-app-lnoffen et ln-schicht-beendet-1223.
+export const LN_APP = Object.freeze([
+  Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
+  Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
+]);
+// A5-MITTEILUNGEN (23.12, c4/app-a5-mitteilungen-1223) : SANS clé, le message privé écrit depuis une Baustelle s'ouvre dans son fil ; prouvé par les bancs a5-mitteilungen.
+export const A5_APP = Object.freeze([
+  Object.freeze(["maTeamStart(z,n)", "maTeamStart(z)"]),
+  Object.freeze(["dispo={dispoUnread} nurLesen={nurLesen}/>", "dispo={dispoUnread}/>"]),
+  Object.freeze(["onTeamFaden:(z)=>{setTeamZiel(z);setTab(\"chat\");},", ""]),
+  // lots 3 et 6 : le clic d'une cloche suit le menu réel et relit le fil qu'il ouvre (bancs a5-ziel-menue-1223, a5-privat-1223)
+  Object.freeze(["maTeamStart, glockeNeuLesen }", "maTeamStart }"]),
+  Object.freeze(["maAnkerSpringen(maZielAnker(z));glockeNeuLesen(n,{abfragen:queryClient});", "maAnkerSpringen(maZielAnker(z));"]),
+  Object.freeze(["onOpen={(n)=>{glockeNeuLesen(n,{abfragen:queryClient});return oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow}));}}", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}"]),
+]);
+// A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
+//  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
+export const A2_APP = Object.freeze([
+  // lot 13 : la Lage ne compte plus « bestätigt » une personne absente (banc a2-tag-1223/lage-heute-abwesend)
+  Object.freeze(["onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,", "onGehZu={(z)=>go(z.view,"]),   // clé lage:baustelle_oeffnet_karte_1223, AUS : jamais de `bi`
+  Object.freeze(["jetzt:new Date(),antraege:props.antraege}):null} erledigen", "jetzt:new Date()}):null} erledigen"]),
+  Object.freeze(["else if(z.view===\"ln\"&&z.unteransicht)setLnZiel({key:\"\",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});", ""]),
+]);
+// A3-PERSONAL (23.12, c4/app-a3-personal-1223) : corrections SANS clé des comptes d'accès (état non lu, délai dépassé), d'une saisie refusée et du motif dans la
+// cloche d'une demande ; prouvées par a3-konten-1223, a3-abwesenheit-1223 et motiv-nur-berechtigt-1223. Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const A3_APP = Object.freeze([
+  Object.freeze(["import { adminMitFrist, passwortUnsicher, kontoFristText, kontenMitStand } from \"../modules/verwaltung/einladung.js\";", "import { adminMitFrist } from \"../modules/verwaltung/einladung.js\";"]),
+  Object.freeze(["adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}),undefined,kontoFristText(body.action));", "adminMitFrist(supabase.functions.invoke(\"admin-accounts\",{body}));"]),
+  Object.freeze(["kontenMerken(kontenSchl,kontenMitStand(d))", "kontenMerken(kontenSchl,d.profiles||[])"]),
+  Object.freeze(["            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "            <td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"]),
+  Object.freeze(["</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.statusUnbekannt?tt(\"Stand nicht gelesen\"):p.confirmed?", "</div></td><td>{p.aktiv===false?tt(\"⛔ Deaktiviert\"):p.confirmed?"]),
+  Object.freeze(["catch(e){if(e&&e.frist)await passwortUnsicher({frage,tt,email:acc.email,temp});else toast&&toast(e.message,\"warn\");}", "catch(e){toast&&toast(e.message,\"warn\");}"]),
+  Object.freeze(["    if(neu!==normalisieren(wert)&&onSpeichern)Promise.resolve(onSpeichern(neu)).then(ok=>{if(ok===false)setText(extern);},()=>{});};", "    if(neu!==normalisieren(wert))onSpeichern&&onSpeichern(neu);};"]),
+  Object.freeze(["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"]),
+  Object.freeze(["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"]),
+  Object.freeze([":\"\"}${grund?` — ${ttFor(L,\"Grund steht im Antrag\")}`:\"\"}`,", ":\"\"}${grund?`: ${grund}`:\"\"}`,"]),
+  Object.freeze(["text:grund?msgA.text.replace(/ — [^—]*$/,()=>`: ${grund}`):msgA.text,ziel:{tab:\"antr\"}", "text:msgA.text,ziel:{tab:\"antr\"}"]),
+]);
+// A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
+// Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const A6_APP = Object.freeze([
+  Object.freeze(["uroTausend, prozent, fmtH, stunde", "uroTausend, fmtH, stunde"]),
+  Object.freeze(["natIst.js\"; import { letzteBegonneneWochen } from \"../modules/statistik/trendWochen.js\";   /* R17 : l", "natIst.js\";   /* R17 : l"]),
+  Object.freeze([" const trendWochen=useMemo(()=>letzteBegonneneWochen(data.weeks,{montagVon:w=>revDate(w.monday)}),[data.weeks]);const trendPerioden=useMemo(()=>trendWochen.map(w=>({periode:\"woche\",anker:isoDay(revDate(w.monday)||new Date())})),[trendWochen]);", " const trendPerioden=useMemo(()=>data.weeks.slice(-12).map(w=>({periode:\"woche\",anker:isoDay(revDate(w.monday)||new Date())})),[data.weeks]);"]),
+  Object.freeze([">{const wks=trendWochen;", ">{const wks=data.weeks.slice(-12);"]),
+  Object.freeze([".length};},[trendWochen,trendErg]);", ".length};},[data,trendErg]);"]),
+  Object.freeze(["bwP0,abgB]);const abwesendN=useMemo(()=>weekEinsaetze(week).filter(e=>geplanteSchicht(e)&&abwP0(e)).length,[week,abwP0]);/* AUD-D04-G", "bwP0,abgB]);/* AUD-D04-G"]),
+  Object.freeze(["c={C.red}/>}{abwesendN>0&&<Kpi l=\"Abwesend (nicht gezählt)\" v={abwesendN} c={C.amber}/>}</div></Sec>", "c={C.red}/>}</div></Sec>"]),
+  Object.freeze(["n].ist):\"—\"}{istH.perMA[n]&&istH.perMA[n].ohneIst>0&&<small className=\"muted\" style={{display:\"block\"}}>{istH.perMA[n].mitIst} {tt(\"von\")} {v.count} {tt(\"erfasst\")}</small>}</td>}</tr>)", "n].ist):\"—\"}</td>}</tr>)"]),
+  Object.freeze(["matisch).\")}{istH&&istH.ohneIst>0&&<> <b>{tt(\"Ist h\")}</b>: {istH.ohneIst} {tt(\"von\")} {agg.count} {tt(\"Einsätzen haben noch keine bestätigte Ist-Zeit; sie zählen bis dahin mit dem Plan.\")}</>}</div>", "matisch).\")}</div>"]),
+  Object.freeze([":0,aus:0,n:0,ohne:0};if(!(G.lohnBy[e.id]>0)&&statusWirkung(e.status).lohn)o.ohne+=(G.netBy[e.id]||e.net)/60;", ":0,aus:0,n:0};"]),
+  Object.freeze([";Stunden;Eingegangen;Lohn;Kraf", ";Stunden;Einnahmen;Lohn;Kraf"]),
+  Object.freeze(["marge!=null?prozent(SE.marge):n", "marge!=null?Math.round(SE.marge):n"]),
+  Object.freeze(["best=topB[0]&&+topB[0].gewinn>0?topB[0]:null;const minusN=topB.filter(b=>+b.gewinn<0).length;const nochOffen=pe.some(e=>e.date>today0());", "best=topB[0];"]),
+  Object.freeze(["rge ${marge})`:\"\"}${SE.z", "rge ${marge} %)`:\"\"}${SE.z"]),
+  Object.freeze([".ein;t+=`Eingegangen ${d>=0?\"+", ".ein;t+=`Einnahmen ${d>=0?\"+"]),
+  Object.freeze(["    t+=`Netto-Stunden laut Plan: ${stunden(sum.h).replace(/ h$/,\"\")}${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:\"\"}.\\n${nochOffen?\"Der Zeitraum läuft noch: Stunden und Lohn enthalten auch geplante Schichten, die noch kommen.\\n\":\"\"}\\n`;", "    t+=`Geleistet: ${stunden(sum.h).replace(/ h$/,\"\")} Netto-Stunden${SE?` · Lohn ${euro(SE.lohn)} · Kraftstoff ${euro(SE.kraftstoff)} · übrige Kosten ${euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100)}`:\"\"}.\\n\\n`;"]),
+  Object.freeze(["gewinn<0)t+=minusN>1?`VERLUSTBAUSTELLEN: ${minusN}, am stärksten ${flopB.baustelle} (${euro(flopB.gewinn)}) — prüfen.\\n`:`VERLUSTBAUS", "gewinn<0)t+=`VERLUSTBAUS"]),
+  Object.freeze([",vorjahr,erg,pe]);", ",vorjahr,erg]);"]),
+  Object.freeze(["      const moB=(r)=>+(revDate((data.weeks[r.wi]||{}).monday)||0);const rowsB=Object.values(kmap).sort((a,b)=>moB(a)-moB(b)||a.title.l", "      const rowsB=Object.values(kmap).sort((a,b)=>a.wtag.localeCompare(b.wtag)||a.title.l"]),
+  Object.freeze([" n=\"🏗\" t={`EINGEGANGEN JE BAUSTELL", " n=\"🏗\" t={`ERLÖS JE BAUSTELL"]),
+  Object.freeze(["je Baustelle, was eingegangen ist (netto), Tag für Ta", "je Baustelle der ⬇ Erlös, Tag für Ta"]),
+  Object.freeze(["Periode\" v={new Set(rowsB.map(r=>clean(r.title).toLowerCase())).size} c={C.prim}", "Periode\" v={rowsB.length} c={C.prim}"]),
+  Object.freeze(["    <Kpi l=\"Wocheneinsätze mit Zahlungseingang\" v={rowsB.l", "    <Kpi l=\"mit Erlös\" v={rowsB.l"]),
+  Object.freeze(["    <Kpi l=\"Wocheneinsätze ohne Zahlungseingang\" v={offenB.", "    <Kpi l=\"noch ohne Erlös\" v={offenB."]),
+  Object.freeze(["   <Kpi l=\"Eingegangen (netto)\" v={euro(su", "   <Kpi l=\"Erlös der Periode\" v={euro(su"]),
+  Object.freeze(["}`:tt(\"noch nichts eingegangen\")}</span>", "}`:tt(\"noch ohne Erlös\")}</span>"]),
+  Object.freeze(["\">⬇ {tt(\"Eingegangen\")}</th></", "\">⬇ {tt(\"Einnahmen\")}</th></"]),
+  Object.freeze(["marge!=null?prozent(SE.marge):\"–\"} c={SE&", "marge!=null?Math.round(SE.marge)+\" %\":\"–\"} c={SE&"]),
+  Object.freeze(["n=\"↗\" t=\"Eingegangen je Woche\" sub=\"Jede Markierung = eine geladene Woche, eingegangene Beträge (netto). Der Gewin", "n=\"↗\" t=\"Einnahmen je Woche\" sub=\"Jede Markierung = eine geladene Woche, eingegangene Einnahmen (bezahlt). Der Gewin"]),
+  Object.freeze(["  {name:\"Eingegangen\",color:C.", "  {name:\"Einnahmen\",color:C."]),
+  Object.freeze(["\"r\">h</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Loh", "\"r\">h</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Loh"]),
+  Object.freeze(["      {SE&&SE.lohn-sum.lohn>0.005&&<div className=\"hint\" data-anker=\"finanzen.lohn-ohne-einsatz\">{tt(\"Die Tabelle zeigt den Lohn je Einsatz. Oben kommt dazu, was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung):\")} {euro(SE.lohn-sum.lohn)}</div>}{!pe.length&&", "      {!pe.length&&"]),
+  Object.freeze(["WOCHE\" sub=\"Netto-Stunden laut Plan (ohne Pausen) je geladener Woche, kommende Wochen eingeschlossen — erkennbar", "WOCHE\" sub=\"Geleistete Netto-Stunden (ohne Pausen) je geladener Woche — erkennbar"]),
+  Object.freeze(["ssName=\"r\">{o.ohne>0&&!(o.lohn>0)?tt(\"nicht berechenbar — Lohn fehlt\"):<>{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className=\"muted\" style={{display:\"block\"}}>{tt(\"Lohn fehlt für\")} {stunden(o.ohne)}</small>}</>}</td></tr>)", "ssName=\"r\">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>)"]),
+  Object.freeze(["de\")}</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Ant", "de\")}</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Ant"]),
+  Object.freeze(["onatlich\"):anzeigeTag(a.datum)}</span>", "onatlich\"):a.datum}</span>"]),
+]);
+/** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
+const A6_ERST = Object.freeze([
+  Object.freeze(["l=\"Wocheneinsätze mit Erlös\"", "l=\"mit Erlös\""]),
+  Object.freeze(["l=\"Wocheneinsätze noch ohne Erlös\"", "l=\"noch ohne Erlös\""]),
+]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
-export function vorParcours(pfad, quelle) {
-  let s = quelle;
-  for (const [neu, alt] of PARCOURS_KOMPLEMENTE[pfad] || []) {
+export function vorParcours(pfad, quelle, { p7 = true } = {}) {
+  let s = vorAutomatik(pfad, quelle);
+  if (pfad === "src/styles.js") {   // CSS-SOCLE (23.12) : lignes entières de CSS_STYLES, une fois chacune ou absentes (fichier d'avant)
+    const z = s.split("\n");
+    for (const [neu, alt] of CSS_STYLES) { const n = z.filter((x) => x === neu).length; if (n > 1) throw new Error(`NON PROUVÉ : styles.js : ligne trouvée ${n} fois`); if (n) z[z.indexOf(neu)] = alt; }
+    s = z.join("\n");
+  }
+  for (const [neu, alt] of [...(PARCOURS_KOMPLEMENTE[pfad] || []), ...((p7 && P7_KOMPLEMENTE[pfad]) || [])]) {
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
+    const n = s.split(neu).length - 1;
+    if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
+    if (n === 1) s = s.replace(neu, () => alt);
+  }
   return s;
 }
+
+// CSS-SOCLE (23.12, c4/app-css-socle-1223, lots 1 à 5, sans clé, mesurés : prets/CSS-SOCLE.md) : LISTE FERMÉE des lignes entières changées de src/styles.js,
+// [ligne neuve, ligne d'avant] ; aucune ajoutée, aucune retirée. Tout autre écart reste rouge.
+export const CSS_STYLES = Object.freeze([
+  Object.freeze([".nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-sm);font-weight:900;min-width:18px;height:18px;line-height:1;white-space:nowrap;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}", ".nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-3xs);font-weight:900;min-width:18px;height:18px;line-height:1;white-space:nowrap;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}"]),
+  Object.freeze(["/* le X reste a droite, sur la ligne du titre ; les gestes passent dessous (23.12.2026 : il finissait sur la derniere ligne, seul a 360) */ .nc-head b{flex:1 1 calc(100% - var(--tap) - 10px);min-width:0}.nc-head .nc-alle{order:1}", "/* le X reste a droite de SA ligne, meme quand l'en-tete passe a la ligne */"]),
+  Object.freeze([" .sec-h{padding-right:14px;justify-content:flex-end}", " .sec-h{padding-right:14px}"]),
+  Object.freeze([" /* 311, revu le 23.12.2026 (CSS-SOCLE) . AUCUNE marge automatique ici : c est", " /* 311 . UNE SEULE marge automatique pousse le groupe ; plusieurs le"]),
+  Object.freeze(["    la RANGEE qui pousse a droite (justify-content de .sec-h, plus haut).", "    DISPERSENT. Une marge auto absorbe l espace libre, et quand chaque bouton"]),
+  Object.freeze(["    Mesure du 01.10 a 375 px : une marge auto absorbe l espace libre, et quand", "    en porte une, cet espace se PARTAGE entre elles. Mesure du 01.10 a 375 px :"]),
+  Object.freeze(["    chaque bouton en porte une, elles le PARTAGENT : Kategorien ordnen a x=57,", "    Kategorien ordnen a x=57, Papierkorb a x=256, un trou de 65 px au milieu ;"]),
+  Object.freeze(["    Papierkorb a x=256, un trou de 65 px au milieu.", "    a 320 px, trou de 37,4 px, et sur l en-tete a trois boutons le troisieme"]),
+  Object.freeze(["    L auto n etait donc plus donnee qu au premier bouton. Mesure du 23.12 a", "    partait seul a x=181,6, ni a gauche ni a droite. L auto ne va donc plus"]),
+  Object.freeze(["    360 px : des que les boutons passent a la ligne, elle ne pousse que la", "    qu au PREMIER. La gouttiere passe a GAUCHE pour la meme raison : quand une"]),
+  Object.freeze(["    premiere rangee : Kategorien ordnen a x=140, Papierkorb a x=22, un escalier.", "    rangee de boutons deborde, le premier de la rangee suivante se posait a"]),
+  Object.freeze(["    La gouttiere reste a GAUCHE, le premier n en a pas besoin. Essai avec tout a", "    x=0, c est a dire sur le bord arrondi de la carte. A gauche, il garde ses"]),
+  Object.freeze(["    gauche : sur huit ecrans le bouton touchait le bord arrondi de la carte.", "    huit pixels. La marque de force disparait au passage : elle n avait plus"]),
+  Object.freeze(["    L ecran du chat garde la sienne, plus specifique. */", "    rien a battre, et l ecran du chat garde la sienne, plus specifique. */"]),
+  Object.freeze([" .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:0}", " .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}"]),
+  Object.freeze(["    --fs-3xs:12px; --fs-xxs:12px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px;", "    --fs-3xs:11px; --fs-xxs:11.5px; --fs-xs:12px; --fs-sm:13px; --fs-md:14px;"]),
+  Object.freeze([".skel-lade{display:flex;flex-direction:column;gap:var(--sp-2)} .content>.skel-lade,.content>*>.skel-lade:only-child{margin-bottom:100vh;margin-bottom:100svh} /* 23.12 CSS-SOCLE : tant que l ecran se charge, il garde la hauteur d une page ; la bande Zwilling de fin de page ne monte plus en haut pour etre repoussee ensuite */", ".skel-lade{display:flex;flex-direction:column;gap:var(--sp-2)}"]),
+  Object.freeze([".wis-stumm{background:transparent;border-style:dashed}.wis-stumm>:is(.wis-rang-t,.wis-rang-b){color:var(--tx-muted);font-weight:400}", ".wis-stumm{opacity:.68}"]),
+]);

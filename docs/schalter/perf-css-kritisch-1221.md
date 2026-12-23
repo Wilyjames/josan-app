@@ -81,3 +81,9 @@ Allumé, l'interrupteur laissait l'écran « Profil wählen » (compte à plusie
 mise en page : la feuille critique n'avait que `.pw-tile` et `.pw-out`, et cet écran n'a pas d'ancre `.schirm`. Mesuré au
 téléphone simulé (CPU ×4, 9 Mbit/s) : 4,1 s sans mise en page ; retiré : mise en page dès la première image.
 Il ne revient qu'avec une liste qui couvre tous les écrans de démarrage ; le test `css-kritisch-1221.test.js` le vérifie.
+
+## 23.12.2026 : liste complétée sur les premières pages (CSS-SOCLE, compte 4)
+Avec un monde rempli et les clés de prod H96, la liste du 22.12. ne couvrait pas les premières pages : jusqu'à 31 éléments d'un autre
+style dans la première image (badge du menu, disposition). 157 règles ajoutées (1 705 règles, 243 Ko de texte ; feuille entière 2 437 Ko).
+Preuve : `scripts/css-messung-1223/start-kritisch.mjs`, 15 profils Büro × 390 et 1440, clair : 0 différence sur 30 pages ; sombre
+(chefin, lohn) et 768 (chefin, teamleiter, material) : 0. L'interrupteur reste retiré de `build-schalter.json` ; COORD2 décide.

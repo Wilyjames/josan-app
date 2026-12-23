@@ -10,9 +10,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import DatumFeld from "../../../components/DatumFeld.jsx";
-import { clean } from "../../../lib/format.js";
+import { clean, zahlAusDe } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { psaAusgabeAn, ausgabeFehler, ausgabenLesen, ausgabeAnlegen, ausgabeFehlerText, maKennung } from "../psaAusgabe.js"; import { psaAusgabeSchreibrecht } from "../psaAusgabe.js";   // M9 (30.11) : le bouton « Ausgabe » seulement avec psa.write (hier : pour tout lecteur de l'écran PSA) · M9 (30.11) : sans ausgabeZeile, remplacée par ausgabeZeileMitStorno (hier : importée)
+import { psaAusgabeAn, ausgabeFehler, ausgabenLesen, ausgabeAnlegen, ausgabeFehlerText, ausgabeLeseText, maKennung } from "../psaAusgabe.js"; import { psaAusgabeSchreibrecht } from "../psaAusgabe.js";   // M9 (30.11) : le bouton « Ausgabe » seulement avec psa.write (hier : pour tout lecteur de l'écran PSA) · M9 (30.11) : sans ausgabeZeile, remplacée par ausgabeZeileMitStorno (hier : importée)
 import { ausgabeZeileMitStorno } from "../psaAusgabe.js"; import { psaStornoAn, stornoGrundFehler, stornoFehlerText, ausgabeStornieren, bestandVon, zurueckOffen, bestandBuchenSicher, ausgabeMitBestandAnlegen, stornoMitBestand } from "../psaAusgabeBestand.js"; import { verwaltungRepository } from "../repository.js"; import { useSchreibWache } from "./schreibWache.js"; import { frage } from "../../../lib/frage.js";   // M9 (30.11) : storno + sortie de stock (psa:ausgabe_storno_bestand_1201), imports statiques (aucun chunk neuf)
 
 const neuerRuf = () => "psa-ausgabe-" + Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
@@ -31,7 +31,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
   useEffect(() => {
     if (!offen || start) return undefined;
     let weg = false;
-    lesen().then((z) => { if (!weg) setZeilen(z); }, (e) => { if (!weg) setFehler(ausgabeFehlerText(e)); });
+    lesen().then((z) => { if (!weg) setZeilen(z); }, (e) => { if (!weg) setFehler(ausgabeLeseText(e)); });
     return () => { weg = true; };
   }, [offen, start, lesen]);
   const namen = useMemo(() => new Map((mitarbeiter || []).filter((m) => m && m.id).map((m) => [maKennung(m.id), clean(m.name) || m.id])), [mitarbeiter]);
@@ -80,12 +80,12 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
     finally { setLaeuft(null); }
   };
   const liste = (Array.isArray(zeilen) ? zeilen : []).slice(0, 50).map(ausgabeZeileMitStorno);   // M9 (30.11) : + storno et artikelRef (hier : ausgabeZeile ; sans storno, le même rendu)
-  const offenZahl = liste.filter((z) => z.offen).length;
+  const offenZahl = Array.isArray(zeilen) ? zeilen.map(ausgabeZeileMitStorno).filter((z) => z.offen).length : null;   // A3 23.12 : alle, nicht nur die 50 gezeigten ; nicht gelesen ≠ 0
   return (
     <section className="sec" data-anker="verwaltung-psa-ausgabe">
       <div className="sec-h">
         <span className="sec-n">✍</span>
-        <span className="sec-t">{tt("PSA-AUSGABE AN MITARBEITER")} ({offenZahl} {tt("ohne Unterschrift")})</span>
+        <span className="sec-t">{tt("PSA-AUSGABE AN MITARBEITER")} ({offenZahl == null ? "—" : offenZahl} {tt("ohne Unterschrift")})</span>
         {schreibt && !form && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-psa-ausgabe-anlegen"
           onClick={() => { setFehler(""); setForm(LEER()); }}>＋ {tt("Ausgabe")}</button>}
       </div>
@@ -123,7 +123,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
         {zeilen && !liste.length && <div className="hint" data-stand="keine">{tt("Noch keine PSA-Ausgabe erfasst.")}</div>}
         {liste.map((z) => (
           <div key={z.id} className="drow" data-anker="verwaltung-psa-ausgabe.zeile" data-offen={z.offen ? "ja" : "nein"}>
-            <span className="b w150">{namen.get(z.mitarbeiterId) || z.mitarbeiterId}</span>
+            <span className="b w150">{namen.get(z.mitarbeiterId) || tt("Ausgeschiedene Person")}</span>
             <span>{z.titel}</span>
             <span className="mono">{z.ausgegebenText}</span>
             {z.storniert ? <span className="wchip grau" data-stand="storniert">{tt("storniert")} {z.storniertText} · {tt("Grund")}: {z.stornoGrund}</span> : z.offen   /* M9 (30.11) : la remise stornée reste, avec son motif (hier : offen / unterschrieben) */
@@ -140,7 +140,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
 /** Le stock de l'article choisi, et l'avertissement quand la quantité le dépasse (la remise s'enregistre quand même). */
 function BestandVorher({ bestand, menge }) {
   if (bestand == null) return null;
-  const m = Number(String(menge ?? "").replace(",", "."));
+  const m = zahlAusDe(menge) ?? NaN;
   const reicht = !(Number.isFinite(m) && m > bestand);
   return (
     <div className={"hint" + (reicht ? "" : " orange")} data-stand={reicht ? "bestand-reicht" : "bestand-reicht-nicht"}>

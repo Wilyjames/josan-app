@@ -68,7 +68,7 @@ export const NACHWEIS_CODES = Object.freeze(["person_ohne_qualifikation", "perso
 /** Ce qui n'a pas été jugé ici, sans empêcher le verdict : dit à côté du vert. */
 export const VORBEHALT_CODES = Object.freeze([
   "qualis_nicht_gelesen", "material_nicht_eingetragen", "material_nicht_gelesen", "material_atws_pauschal", "material_soll_offen",
-  "arbeitszeit_nicht_lesbar", "arbeitszeit_nicht_im_plan", "rolle_offen",
+  "arbeitszeit_nicht_lesbar", "arbeitszeit_nicht_im_plan", "rolle_offen", "personal_sonder_offen",
   // Une Schicht passée : personnel et matériel ne sont plus jugés.
   "schicht_vergangen",
 ]);
@@ -86,12 +86,24 @@ export const qualifikationVon = (rolle) => (ROLLEN_CODES[rolle] || []).map((c) =
 /**
  * Les lignes de matériel d'une Schicht : celles du Kasten pour ce jour
  * (`block.mat`, une ligne { tag, artikelId, name, menge, einheit }).
- * `null` quand le Kasten n'est pas lu.
+ * `null` quand le Kasten n'est pas lu. `bleibtLiegen` : le matériel reste posé d'une Schicht à l'autre (réglage du
+ * dossier) ; ce qu'un jour d'avant du même Kasten a sorti est donc encore là, et chaque article vaut son plus gros jour.
  */
-export function materialDerSchicht(weeks, s) {
+export function materialDerSchicht(weeks, s, { bleibtLiegen = false } = {}) {
   const b = weeks && weeks[s.wi] && weeks[s.wi].blocks && weeks[s.wi].blocks[s.bi];
   if (!b || !Array.isArray(b.mat)) return null;
-  return b.mat.filter((m) => m && (+(m.tag ?? 0)) === s.tag);
+  const tagVon = (m) => +(m.tag ?? 0);
+  if (!bleibtLiegen) return b.mat.filter((m) => m && tagVon(m) === s.tag);
+  const jeArtikel = new Map();
+  for (const m of b.mat) {
+    if (!m || tagVon(m) > s.tag) continue;
+    const k = plie(m.name);
+    if (!jeArtikel.has(k)) jeArtikel.set(k, new Map());
+    const tage = jeArtikel.get(k);
+    tage.set(tagVon(m), [...(tage.get(tagVon(m)) || []), m]);
+  }
+  const summe = (zeilen) => zeilen.reduce((n, m) => n + (mengeZahl(m.menge) || 0), 0);
+  return [...jeArtikel.values()].flatMap((tage) => [...tage.entries()].sort((x, y) => summe(y[1]) - summe(x[1]) || y[0] - x[0])[0][1]);
 }
 
 /**
@@ -103,7 +115,7 @@ export function materialDerSchicht(weeks, s) {
  * @returns {Array<{code, stufe, …}>}
  */
 export function materialGegenSchicht(liste, mat) {
-  const positionen = ((liste && liste.positionen) || []).filter((p) => !p.mass);
+  const positionen = ((liste && liste.positionen) || []).filter((p) => !p.mass && !p.person);
   if (!positionen.length) return [{ code: "material_kein_soll", stufe: STUFE.HINWEIS }];
   if (mat == null) return [{ code: "material_nicht_gelesen", stufe: STUFE.HINWEIS }];
   if (!mat.length) return [{ code: "material_nicht_eingetragen", stufe: STUFE.HINWEIS, anzahl: positionen.length }];
@@ -229,6 +241,8 @@ function kontrolleVon(b, s, k) {
   if (!k.zeiten.fenster.length && !k.zeiten.unlesbar.length) setze("arbeitszeit", { code: "arbeitszeit_nicht_im_plan", stufe: STUFE.HINWEIS });
   if (GEPRUEFT.has(b.zustand)) setze("zustand", { code: "dossier_geprueft", stufe: OK });
   for (const z of personalZeilen(s, b.bedarf)) setze("personal", z);
+  // Des personnes que le plan demande hors des rôles du Wochenplan (Bahnübergangsposten) : du personnel, jamais du matériel.
+  if (!s.entfaellt && !s.vergangen) for (const p of k.material.positionen.filter((x) => x.person)) setze("personal", { code: "personal_sonder_offen", stufe: STUFE.HINWEIS, position: p.bezeichnung, anzahl: p.menge });
   if (!s.entfaellt && !s.vergangen) for (const z of materialGegenSchicht(k.material, s.mat)) setze("material", z);
   for (const z of ortZeilen(s, k)) setze("ort", z);
 
@@ -281,7 +295,7 @@ export function schichtKontrolle({ dossier, plan = null, schicht, weeks = [], qu
   const ziel = typeof schicht === "string" ? schicht : schicht ? schichtSchluessel(schicht) : null;
   const s = v.b.schichten.find((x) => x.schluessel === ziel);
   if (!s) return leer("schicht_nennt_plan_nicht");
-  return kontrolleVon(v.b, { ...s, mat: materialDerSchicht(weeks, s) }, v.k);
+  return kontrolleVon(v.b, { ...s, mat: materialDerSchicht(weeks, s, v.k.material.einstellungen) }, v.k);
 }
 
 /**
@@ -293,7 +307,7 @@ export function schichtKontrolle({ dossier, plan = null, schicht, weeks = [], qu
 export function planKontrolle({ dossier, plan = null, weeks = [], qualis = null, stammdaten = null, haus = undefined, heute = null, parameter = {} } = {}) {
   const v = vorbereiten({ dossier, plan, weeks, qualis, stammdaten, haus, heute, parameter });
   if (!v) return { nummer: null, schichten: [], zaehler: { schichten: 0, entsprechen: 0, abweichungen: 0, offen: 0 }, hinweise: [{ code: "kontrolle_ohne_sicherungsplan", stufe: STUFE.HINWEIS }], soll: null };
-  const schichten = v.b.schichten.map((s) => kontrolleVon(v.b, { ...s, mat: materialDerSchicht(weeks, s) }, v.k));
+  const schichten = v.b.schichten.map((s) => kontrolleVon(v.b, { ...s, mat: materialDerSchicht(weeks, s, v.k.material.einstellungen) }, v.k));
   const gezaehlt = schichten.filter((s) => !s.vergangen && !s.entfaellt);
   const hinweise = [];
   const g = v.b.geltung;
@@ -340,7 +354,7 @@ function sollAus(v, dossier) {
     betra: k.betra || "",
     personal: b.bedarf.rollen.map((r) => ({ rolle: r.rolle, anzahl: r.anzahl, offen: r.offen, mindestens: r.mindestens, qualifikation: qualifikationVon(r.rolle), quelle: r.quelle })),
     personalHinweise: b.bedarf.hinweise,
-    material: k.material.positionen.filter((p) => !p.mass).map((p) => ({ schluessel: p.schluessel, bezeichnung: p.bezeichnung, menge: p.menge, einheit: p.einheit, familie: p.familie })),
+    material: k.material.positionen.filter((p) => !p.mass && !p.person).map((p) => ({ schluessel: p.schluessel, bezeichnung: p.bezeichnung, menge: p.menge, einheit: p.einheit, familie: p.familie })),
     felder: b.vorschlag ? { ...b.vorschlag.felder } : {},
     vorschlagHinweise: b.vorschlag ? b.vorschlag.hinweise : [],
   };

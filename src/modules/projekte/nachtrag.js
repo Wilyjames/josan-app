@@ -14,14 +14,14 @@
 //  → Genehmigt/Abgelehnt. Et le point qui ne se négocie pas :
 //  L'ERLÖS N'EXISTE QUE SI C'EST GENEHMIGT.
 // ============================================================
-import { clean, euro } from "../../lib/format.js";
+import { clean, euro, zahlAusDe } from "../../lib/format.js";
 // BUGS-947 · S185-5 : le jour de BERLIN d'un instant. `lib/dates.js` le rend
 // déjà par Intl (jamais un décalage écrit à la main — l'heure d'été se
 // déplace) ; ce fichier le recalculait en UTC et se trompait de jour entre
 // 00:00 et 02:00 à Berlin.
 import { berlinTag } from "../../lib/dates.js"; import { schalterAn as karteSchalterAn } from "../../lib/schalterKarte.js";   // PN-10 : lecteur PUR de la carte (aucun magasin importé)
 
-const R2 = (x) => Math.round((+x || 0) * 100) / 100; const de = (x) => String(R2(x)).replace(".", ","); // W3 · 27.10 : l'app parle allemand — « 335,6 h », pas « 335.6 h »
+const R2 = (x) => Math.round((+x || 0) * 100) / 100; const de = (x) => R2(x).toLocaleString("de-DE", { maximumFractionDigits: 2 }); // W3 · 27.10 : l'app parle allemand — « 335,6 h », pas « 335.6 h »
 const norm = (s) => clean(s).toLowerCase(); const deTag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso); return m ? `${m[3]}.${m[2]}.${m[1]}` : iso; };   // audit 11.11 : « bis 26.11.2026 », pas l'ISO du magasin
 
 export const NACHTRAG_ARTEN = ["mehrstunden", "mehr_personal", "verlaengerung",
@@ -350,7 +350,7 @@ export function projektForecast({ projekt = null, stand = null, nachtraege = [],
 export const NACHTRAG_ZAHLUNG_SCHALTER = "projekte:nachtrag_zahlung";
 /** K21.17 — ce qui est ÉCRIT doit être vrai : un montant qui n'est pas un nombre et une date illisible ne s'écrivent pas. */
 export function nachtragZahlungFehler({ betrag = null, datum = "" } = {}) {
-  const b = betrag === "" || betrag == null ? null : Number(String(betrag).replace(",", "."));
+  const b = betrag === "" || betrag == null ? null : zahlAusDe(betrag) ?? NaN;
   if (b == null || !Number.isFinite(b)) return "Zahlungsbetrag angeben";
   if (b <= 0) return "Ein Zahlungseingang ist größer als 0";
   const d = String(datum == null ? "" : datum).trim();

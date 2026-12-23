@@ -8,7 +8,7 @@
 // ============================================================
 import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { TOPICS, msgTopic, MA_ANSICHT_SPERRWORT } from "../../lib/roles.js";
-import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js";
+import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from "./dispoFaden.js"; import { maNachrichtLaeuten, maNachrichtWeg } from "../notifications/maNachrichtGlocke.js";
 import { frage } from "../../lib/frage.js"; import { dossierAuditGefallen } from "../../lib/dossierAudit1219.js";
 import { absageZurueckAn, istAbsageNachricht, absageGlockeZurueck } from "../notifications/absageZurueck1124.js";   // n°1065e (clé AUS)
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
@@ -47,7 +47,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (!glockeVersucht.current) glockeVersucht.current = new Set();
     glockenLesen(fadenGlockenOffen({ quittiert, nurLesen, maId, msgs, liste: glockeListe }), glockeLesen, glockeVersucht.current);
   }, [msgs, maId, quittiert, nurLesen, glockeListe, glockeLesen]);
-  const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts))); const msgsGefallen = dossierAuditGefallen(["state:msgs"]);   // fix:dossier_audit_1219 : state:msgs tombé (sGet, repli []) ≠ « Noch keine Nachrichten » ; AUS : aucune clé suivie
+  const faden = (msgs || []).filter((m) => m && m.maId === maId).sort((a, b) => String(a.ts).localeCompare(String(b.ts))); const msgsGefallen = dossierAuditGefallen(["state:msgs"]); const anzahl = faden.length; useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [anzahl, maId]);   // fix:dossier_audit_1219 : state:msgs tombé (sGet, repli []) ≠ « Noch keine Nachrichten » ; AUS : aucune clé suivie · MA-TELEFON 23.12 : le fil s'ouvre sur le dernier message et suit celui qu'on écrit
   const abt = themaAbteilung(topic);
   const sendet = useRef(false);   // t-mateam PR-ma-c-02 : verrou pendant l'attente du verdict
   const senden = async () => {
@@ -58,6 +58,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     if (!n || !setMsgs) return;
     // t-mateam PR-ma-c-02 : le verdict d'abord — sur refus le texte reste, et un seul « NICHT gespeichert »
     await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {
+      maNachrichtLaeuten(n);   // A5 : cloche à l'Einsatzleitung (glocke:ma_nachricht_buero_1223, AUS : rien)
       setTxt(""); setZitat(null);
       toast(themenSatz(offline() || wartetInSchlange("state:msgs") ? GESPEICHERT_OFFLINE : GESENDET_AN_STELLE, TOPICS[topic]));   // rev-mateam P007-4 · Q8 (13.12) : en file = « Gespeichert … sobald wieder Netz », jamais « Gesendet »
     } });
@@ -78,6 +79,7 @@ export default function DispoFaden({ me, name, msgs = [], setMsgs = null, toast 
     const r = aendernGeste(msgs, absage ? (u) => (merk.urteil = setMsgs(u)) : setMsgs, (p) => loeschen(p, m.id));
     if (!r.ok && r.grund) toast(tt(r.grund), "warn");
     if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer
+    if (r.ok) maNachrichtWeg([m]);
     if (r.ok && absage) void absageGlockeZurueck(m, { an: true, urteil: merk.urteil });
   };
   return (

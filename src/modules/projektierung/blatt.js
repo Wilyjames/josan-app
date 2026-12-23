@@ -8,6 +8,7 @@
 //  le charge à la demande, il n'alourdit pas le reste de l'app.
 // ============================================================
 import { SEITE, blattPlan } from "./blattPlan.js";
+import { druckText } from "./druckText.js";
 import { lageplanEinbetten, lageplanOrte } from "./blattLageplan.js";
 
 const FARBEN = {
@@ -15,11 +16,8 @@ const FARBEN = {
   dunkelgrau: [0.4, 0.4, 0.4], gelb: [1, 0.85, 0.2], weiss: [1, 1, 1],
 };
 
-/** La police standard ne connaît que WinAnsi : tout autre signe devient « ? »
- *  plutôt que de faire échouer la feuille entière. */
-export function druckbar(text) {
-  return String(text ?? "").replace(/→/g, "->").replace(/[^\x20-\x7E\xA0-\xFF–—„“”‘’€…]/g, "?");
-}
+/** La police standard ne connaît que WinAnsi : le nettoyage commun (druckText.js), un signe inconnu ne fait jamais échouer la feuille. */
+export const druckbar = druckText;
 
 /**
  * @param {object} pdfLib   le module pdf-lib déjà chargé

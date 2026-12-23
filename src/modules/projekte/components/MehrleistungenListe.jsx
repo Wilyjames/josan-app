@@ -8,6 +8,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { tagDe, mengeDe } from "../trackerDaten.js";
+import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";
 import { nachtragTerrainAn, offeneMehrleistungen, nachtragAusMehrleistung, MEHRLEISTUNG_QK } from "../nachtragTerrain.js";
 
 import { nachtragTerrainRepository } from "../nachtragTerrainRepository.js";
@@ -22,6 +23,8 @@ function Liste({ projekt, darfNachtrag = false, akteur, toast = null, tt = (x) =
   const q = useQuery({ queryKey: MEHRLEISTUNG_QK, queryFn: async () => (await repo()).mehrleistungen(), staleTime: 15000 });
   const [laeuft, setLaeuft] = useState(null);
   const offen = offeneMehrleistungen(q.data, projekt);
+  // P1 (23.12.2026) : une lecture tombée n'est pas « keine Mehrleistung » — le Projektmanager ne saurait jamais qu'il en attend.
+  if (q.isError && !q.data) return <LeseFehlerHinweis fehler onErneut={() => q.refetch()} className="hint" text={tt("Gemeldete Mehrleistungen konnten nicht gelesen werden — es können welche warten.")} />;
   if (!offen.length) return null;
   const erfassen = async (m) => {
     setLaeuft(m.id);

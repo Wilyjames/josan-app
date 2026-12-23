@@ -1076,11 +1076,11 @@ html[data-komm-voll] #komm-maquette.teamapp,html[data-komm-voll] #komm-maquette.
 #komm-maquette.teamapp .km-anf-band{display:flex;align-items:baseline;gap:var(--sp-2);padding:var(--sp-3) var(--sp-3) var(--sp-1);font-size:var(--fs-sm,.82rem)}
 #komm-maquette.teamapp .km-anf-band b{font-weight:750;letter-spacing:.04em;text-transform:uppercase;font-size:var(--fs-xs,.72rem)}
 #komm-maquette.teamapp .km-anf-band small{padding:0 7px;border-radius:999px;font-weight:700;background:color-mix(in srgb,var(--tm-nacht) 6%,transparent)}
-#komm-maquette.teamapp .km-anf-band span{opacity:.6;font-size:var(--fs-xs,.72rem)}
+#komm-maquette.teamapp .km-anf-band span{opacity:.8;font-size:var(--fs-xs,.72rem)}
 #komm-maquette.teamapp .km-anf-band.dringend b{color:var(--tm-bordeaux)}
 #komm-maquette.teamapp .km-anf-row .pv{display:flex;align-items:center;gap:6px;min-width:0}
 #komm-maquette.teamapp .km-anf-art{flex:none;font-style:normal;padding:1px 8px;border-radius:999px;font-size:var(--fs-xs,.7rem);font-weight:700;letter-spacing:.02em;
-  color:color-mix(in srgb,var(--c,var(--akzent)) 85%,var(--tm-nacht));background:color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent)}
+  color:color-mix(in srgb,var(--c,var(--akzent)) 45%,var(--tm-nacht));background:color-mix(in srgb,var(--c,var(--akzent)) 10%,transparent)}
 #komm-maquette.teamapp .km-anf-row[data-prio="3"] .tm{color:var(--tm-bordeaux);font-weight:700}
 #komm-maquette.teamapp .km-anf-detail{overflow:auto}
 #komm-maquette.teamapp .km-anf-karte{margin:var(--sp-4) max(var(--sp-4),(100% - 720px) / 2);padding:var(--sp-4) var(--sp-5);border-radius:22px;display:grid;gap:var(--sp-3);

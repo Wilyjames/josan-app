@@ -202,6 +202,19 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 @media screen and (min-width:621px){
  .rf-komm-df .pkx-ist{max-width:100%;min-width:0}
  .rf-komm-df .pkx-ist .inp.mini{flex:0 1 66px;width:66px;min-width:46px;padding-left:6px;padding-right:6px}
+ /* 23.12 · CSS-BUERO : Präsenz-Kontrolle. La tête et les lignes sont deux grilles : la dernière colonne « auto » valait 40 en haut et 194 en bas,
+    chaque titre glissait à côté de sa colonne. Largeurs identiques pour les deux. */
+ .rf-komm-df :is(.pk-kopf,.pkx-row.pk-zeile){grid-template-columns:minmax(132px,1.7fr) minmax(88px,.8fr) 150px minmax(72px,.55fr) minmax(136px,1.15fr) 200px}
+ .rf-komm-df .pk-kopf>span:last-child{text-align:right}
+}
+/* de 621 à 1199 : sept valeurs ne tiennent pas sur une ligne (« 07:0 », les boutons sur « noch nicht geprüft »). La personne sur sa ligne, avec ses gestes ;
+   en dessous Soll, Ist, Differenz, Status. */
+@media screen and (min-width:641px) and (max-width:1199px){
+ .rf-komm-df .pk-kopf{display:none}
+ .rf-komm-df .pkx-row.pk-zeile{grid-template-columns:minmax(88px,.7fr) 160px minmax(72px,.6fr) minmax(136px,1fr);gap:8px 16px;border-top:1px solid var(--linie-weich)}
+ .rf-komm-df .pkx-row.pk-zeile>.pkx-name{grid-column:1/3;grid-row:1}
+ .rf-komm-df .pkx-row.pk-zeile>.pk-geste{grid-column:3/-1;grid-row:1;justify-content:flex-end;flex-wrap:nowrap}
+ .rf-komm-df .pkx-ist .inp.mini{flex:0 0 74px;width:74px}
 }
 
 /* == 35 Anträge : la ligne de demande, ses boutons == */
@@ -217,6 +230,18 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-antr .antrag-d{color:var(--tx-muted);font-size:12px}
 .rf-komm-antr .antrag-m{color:var(--tx-muted);font-size:12px}
 .rf-komm-antr .antrag-btns{gap:8px}
+/* 23.12 · CSS-BUERO : la vorschau de l'effet (.zp-impakt) partageait la ligne des boutons : écrasée à 30 de large, écrite lettre par lettre, elle étirait
+   « Genehmigen » à 306 de haut. Elle prend sa propre ligne sous les boutons, qui gardent leur hauteur. */
+@media (min-width:621px){
+ .rf-komm-antr .antrag-btns{flex-wrap:wrap;align-items:center;justify-content:flex-end}
+ .rf-komm-antr .antrag-btns>button{white-space:nowrap}
+ .rf-komm-antr .antrag-btns:has(>.zp-impakt){flex:0 0 min(100%,360px)}
+ .rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;margin:0;min-width:0}
+ .rf-komm-antr .antrag-btns:has(>.zae){flex:0 0 min(100%,360px)}
+ .rf-komm-antr.antrag-dispo-split>.msuche{grid-column:1/-1;margin-bottom:0}/* seule dans une demi-colonne, elle laissait un grand vide */
+}
+/* die zweite Karte (« Deckung: Ersatz nach Wirkung », .zae) teilte dieselbe Zeile : auch sie steht unter den Knöpfen, in jeder Breite */
+.rf-komm-antr .antrag-btns>.zae,.rf-komm-antr .antrag-btns>.zp-impakt{flex:1 1 100%;min-width:0;text-align:start}
 .rf-komm-antr .antrag-btns>button.ok{min-height:32px;padding:0 12px;border-radius:10px;border:0;background:var(--st-ok);color:var(--flaeche);font-size:12px;font-weight:650}
 .rf-komm-antr .antrag-btns>button.no{min-height:32px;padding:0 12px;border-radius:10px;border:1px solid var(--rf-k-rand);background:var(--flaeche);color:var(--tinte);font-size:12px;font-weight:600}.rf-komm-antr .antrag-btns>button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .rf-komm-antr .antrag-tl-schritt{border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;text-transform:none}
@@ -249,10 +274,11 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
  ${k(".kpi .kv")}{font-size:26px}
  ${k(".kf-item")}{padding:12px 10px 12px 12px}
  ${k(".btn-ghost,.btn-ghost.sm,.btn-prim,.btn-dark,.bst-ok,.bst-nein")}{min-height:44px}
- .sec.rf-komm-best>.sec-h>.sec-act{flex-wrap:wrap}
+ .sec.rf-komm-best>.sec-h>.sec-act{display:flex;flex-wrap:wrap;justify-content:flex-start}
  .rf-komm-df .sec-act>.btn-ghost.sm{min-height:40px}
  .rf-komm-show .chip-pick{min-height:40px}
  .sec.rf-komm-best>.sec-h>.sec-act>button,.rf-komm-wa .wax-dbtns .btn-wa{min-height:44px}
+ .shell .sec.rf-komm-best>.sec-h>.sec-act>button{margin:0}
  .seg.rf-komm-volet>button,${k(".seg2>button")}{min-height:44px}
  .rf-komm-msgs .mz-schlange{border-radius:16px}
  .rf-komm-msgs .mz-filter-chip{min-height:44px}
@@ -282,4 +308,9 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
   [class*=rf-komm] input[type=checkbox]:checked{background:var(--akzent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;background-clip:padding-box;outline-color:var(--akzent)}
   [class*=rf-komm] input[type=checkbox]:focus-visible{outline:2px solid var(--fokus,var(--akzent));outline-offset:-12px}
 }
+/* 23.12 · CSS-BUERO lot 4. Krankmeldung ohne AU : la phrase « Name · von – bis · 3 Tage ohne AU » se lit sur une ligne ; chaque
+   morceau de texte tombait sur la sienne. */
+.shell [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item{display:block;font-size:var(--fs-md);line-height:1.6}
+/* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.content>.rf-komm.rf-komm-wa{margin-bottom:var(--sp-4)}}
 `;
