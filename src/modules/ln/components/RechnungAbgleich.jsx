@@ -196,7 +196,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
 
   const reOffene = lnStrukturAn() ? zugeordnet.filter((e) => !e.reGesetzt) : [], fertig = reOffene.length ? zugeordnet.filter((e) => e.reGesetzt) : zugeordnet;
   const zugeordnetZeile = (e) => (
-          <div key={e.key} className="drow">
+          <div key={e.key} className="drow" data-such-key={"rechnung:" + clean(e.rechnr)}>
             <span className="b w150">{e.title}</span>
             <span className="wchip green" style={{ fontFamily: "var(--jf-mono)" }}>{tt("Nr.")} {e.rechnr}</span>
             {/* n°279 : l'euro s'affiche AUSSI quand la recette a été saisie à la

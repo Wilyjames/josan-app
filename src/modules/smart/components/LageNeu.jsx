@@ -157,7 +157,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
           {nochNicht ? null : <ZnAndere andere={l.andere} oeffnen={oeffnen} />}
           {tag}
           {rest > 0 ? <ZnAbschnitt titel={tt("Nach Thema")} data-anker="lage.themen">
-            <ZnGruppen gruppen={themen ? l.gruppen : l.gruppen.slice(0, THEMEN)} oeffnen={oeffnen} />
+            <ZnGruppen gruppen={themen ? l.gruppen : l.gruppen.slice(0, THEMEN)} eintraege={l.eintraege} oeffnen={oeffnen} />
             {!themen && l.gruppen.length > THEMEN ? <ZnKnopf onClick={() => setThemen(true)}>{tt("Alle Themen")} ({l.gruppen.length})</ZnKnopf> : null}
           </ZnAbschnitt> : null}
         </div>
