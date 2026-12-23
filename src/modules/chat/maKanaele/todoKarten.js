@@ -68,6 +68,7 @@ export function anforderungKarte(a) {
   else if (a.typ === "ln_anfordern") knoepfe = [ziel(KARTEN_TEXT.ln, "plan")];
   else if (a.typ === "aushang_lesebestaetigung") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gelesen, { ja: true }, true), ziel(KARTEN_TEXT.aushangOeffnen, "chat")] : [ziel(KARTEN_TEXT.gelesen, "chat")];   // FAUTE-A2-partiels-09 (13.11, OUI M1) : sous EIN, « Gelesen & verstanden » répond sur place ; le lien reste à côté
   else if (a.typ === "wochenplan_senden") knoepfe = antwortVorOrtAn() ? [antwort(KARTEN_TEXT.gesehen, { ja: true }, true), ziel(KARTEN_TEXT.plan, "plan")] : [ziel(KARTEN_TEXT.plan, "plan")];   // OUI M1 …4q8n : sous EIN, « Gesehen » répond sur place ; le lien Plan reste
+  else if (a.typ === "dokument_anfordern" && !tab) knoepfe = [ziel(KARTEN_TEXT.nachweise, "profil")];   // P106 : la demande d'un document mène à « Meine Nachweise »
   else if (a.typ !== "checkliste" && tab) knoepfe = [ziel(t.ma, tab)];
   return {
     id: a.id, quelle: "anforderung", art: a.typ,
@@ -112,6 +113,19 @@ export function rueckgabeKarte(p) {
     punkte: [], erledigtePunkte: [],
     knoepfe: [ziel(KARTEN_TEXT.zurueck, "material"), { label: KARTEN_TEXT.abholen, vorlage: KARTEN_TEXT.abholen + ": " + (s(p.name) || "Material"), pri: false }],
   };
+}
+
+/** P106 (repris de m4/t42-p106-1114) : ce que la personne garde encore (`meinMaterialOhneUnterwegs`) et dont la sortie porte une
+ *  date de retour → une carte dans le fil Material. La date vient de la dernière sortie à SON nom, même Baustelle (comme MaterialMa). */
+export function rueckgabeKartenAus(mein, bewegungen, maName) {
+  const wer = s(maName).toLowerCase();
+  const letzte = [...(bewegungen || [])].reverse();
+  return (mein || []).map((m) => {
+    if (!m || !m.artikelId || !(m.menge > 0)) return null;
+    const frist = letzte.find((b) => b && b.typ === "ausgabe" && b.artikelId === m.artikelId
+      && (s(b.baustelle) || "—") === m.baustelle && s(b.rueckgabeBis) && s(b.empfaenger).toLowerCase() === wer);
+    return frist ? rueckgabeKarte({ id: m.artikelId + "|" + m.baustelle, name: m.name, rueckgabeBis: frist.rueckgabeBis }) : null;
+  }).filter(Boolean);
 }
 
 /** Des Nachweise demandés → carte (Profil). */
