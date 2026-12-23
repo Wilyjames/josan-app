@@ -38,7 +38,13 @@ const altZiel = a => { return { ...a, std: Math.max(0, a.anf.voll - a.anf.verl) 
 /* Fällt eine Schicht weg, die niemand mehr erreicht, können zwei Vorschläge gleich werden: Dann steht nur der erste da (raenge = welche Vorschläge des Rechenkerns er vertritt). */
 const zeichenO = o => o.x.wahl.map(s => s.id + ':' + s.bes.map(q => q.p + '.' + q.fn).join('+') + ':' + (s.fz && s.fz.art !== 'bleibt' ? s.fz.f : '')).join(';'), einmal = l => { const m = new Map(), da = []; for (const o of l) { const k = zeichenO(o), v = m.get(k); if (v && o.x.wahl.length && (v.x.ur || o.x.ur)) { v.raenge.push(...o.raenge); continue; } m.set(k, o); da.push(o); } return da; };
 /* die Empfehlung des Rechenkerns (g.rat = Rang) in der Liste, die man sieht */
-const ratIn = (l, g) => (g && g.gelesen && g.rat ? Math.max(0, l.findIndex(o => o.raenge && o.raenge.includes(g.rat))) : 0);
+/* Eine Reihenfolge für App, Leitwerk und Josan (App: direkt/wegeFolge.js, Schalter zwilling:wege_folge_1223 ; REST.wf = er ist an): zuerst der Vorschlag ohne Hindernis, dann die geretteten Stunden, dann die Reihenfolge der App.
+   0 nichts steht im Weg · 1 etwas ist noch zu bestätigen · 2 kein Bett ist frei · 3 er rettet keine Stunde, oder beim Fahrzeug-Fall ist kein Fahrzeug dabei */
+const HINDER = ['nichts steht im Weg', 'etwas ist noch zu bestätigen', 'ein Bett fehlt', 'er löst den Fall nicht'];
+const huerdeO = (o, id) => { const x = o.x || o, st = x.schritte || []; if (!st.length) return 0; if (x.ger === 0 || (/^(fahrzeug|tuev|panne|schaden)/.test(String(id || S.fall)) && !(x.f || []).length)) return 3; const bes = (x.wahl || []).flatMap(s => s.bes || []);
+  return st.some(s => /^Bett suchen/.test(s.text || '')) || bes.some(q => q.uk && /Unterkunft suchen/.test(q.uk.text)) ? 2 : st.some(s => (s.zb || []).length) || bes.some(q => !q.sicher) ? 1 : 0; };
+const folgeIn = (l, id) => l.map((o, i) => ({ i, h: huerdeO(o, id), g: (o.x || o).ger, r: (o.x || o).rang })).sort((a, b) => a.h - b.h || b.g - a.g || a.r - b.r)[0].i;
+const ratIn = (l, g) => (REST.wf && l.length && g && g.gelesen ? folgeIn(l, g.id) : g && g.gelesen && g.rat ? Math.max(0, l.findIndex(o => o.raenge && o.raenge.includes(g.rat))) : 0);
 const RF = () => (hatFall() ? R.fall(S.fall) : null), ALT = r => { if (!r || !r.gelesen) return []; const k = ANFAHRT.stand(); if (!r.alt || r.altK !== k) { r.alt = einmal(r.opt.map(altO)); r.altK = k; } return r.alt; };
 /* Drei Fälle haben keine gerechneten Wege, sondern Handgriffe der App (Fahrzeug zuordnen, an den Beleg erinnern …): Sie bleiben, wie die App sie nennt. */
 const GERECHNET = id => !!ZUSATZ.kern.faelle[id], statO = (o, i) => (o.x ? o : Object.assign(o, { x: { statisch: 1, rang: i + 1, titel: o.n, satz: o.t || '', ger: (o.std || 0) * 60, sic: (o.si || 0) * 60, off: 0, kette: [], bed: [], schritte: [], eff: [], hand: [], wahl: [], p: [], f: [], fp: 'app:' + i + ':' + o.n, warum: o.w || [], lage: null } }));

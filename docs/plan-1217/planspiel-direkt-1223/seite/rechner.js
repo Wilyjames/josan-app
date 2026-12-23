@@ -211,7 +211,7 @@ var RECHNER = (() => {
     const offenJe = (w, a) => { const m = new Map(); if (!w.gelesen) return m; for (const z of (w.optionen[0] ? L(w.optionen[0].woche) : L(w.woche))) if (z.minutenOffen) m.set(z.baustelle, (m.get(z.baustelle) || 0) + z.minutenOffen); const bn = new Map(L(w.woche).map(z => [z.schichtId, z.baustelle])); for (const q of spaetVon(w, a).gen) if (q[2]) m.set(bn.get(q[0]), (m.get(bn.get(q[0])) || 0) + q[2]); return m; }, je0 = offenJe(w0, an);
     const l = r.optionen.map(o => { const a = { ...anN(an), gen: [...anN(an).gen, { f: { art: 'fall', id: f.id }, an: anN(an), rang: o.rang }] }, w = roh({ art: 'woche' }, a), je = offenJe(w, a); return { rang: o.rang, rest: offen(w, a), voll: !!(w.gelesen && w.suche.vollstaendig), bau: [...je].map(([bn, m]) => [bn, bi(bn), m - (je0.get(bn) || 0)]).filter(q => q[2] > 0).sort((x, y) => y[2] - x[2]) }; });
     const gut = l.filter(x => x.rest != null).sort((a, b) => a.rest - b.rest || a.rang - b.rang)[0];
-    return { gelesen: true, frei, l, rat: gut ? gut.rang : (r.optionen[0] ? 1 : 0), voll: !!(w0.gelesen && w0.suche.vollstaendig), knoten: w0.gelesen ? w0.suche.knoten : 0 };
+    return { gelesen: true, id: f.id, frei, l, rat: gut ? gut.rang : (r.optionen[0] ? 1 : 0), voll: !!(w0.gelesen && w0.suche.vollstaendig), knoten: w0.gelesen ? w0.suche.knoten : 0 };
   }
   /* die Auswahl eines Ziels, so wie der Kern sie gefunden hat: Beim Übernehmen gilt genau sie (zielWeg) */
   const zielMerk = (a, b, an, r) => { if (ZROH.size > 40) ZROH.delete(ZROH.keys().next().value); for (const zid of new Set([a, b])) if (zid != null) ZROH.set(schluessel({ art: 'ziel', zid }, an), r.option || null); return r; };

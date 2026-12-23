@@ -21,8 +21,8 @@ const VERLAUFK = (() => {
     if (g.k === 'wo') return [`${P(p, wer[0])} ${HAT(p)} die ganze Woche zugesagt`, (kw ? 'KW ' + kw : '') + (p > 1 ? ' · ' + nam(wer) : '')];
     /* Personen im Plan: Die App liefert je Ereignis einen ganzen Satz. Eine Zeile = ein Ereignis ; mehrere Personen derselben Schicht in derselben Minute stehen zusammen */
     if (g.k === 'ein' && l[0].p) {
-      if (l.length === 1) return [VORAUSK.fkt(l[0].l), [l[0].wer ? 'von ' + l[0].wer : '', l[0].folge].filter(Boolean).join(' · ')]; const w = { tausch: 'Personen getauscht', raus: 'Personen aus der Schicht genommen', rein: 'Personen eingeteilt' }[l[0].p[0]] || 'Änderungen im Team', t = l[0].p[1].map(KLAR.tagKurz);
-      return [`${l.length} ${w}: ${bn || 'Baustelle steht nicht im Verlauf'}${t.length ? ', ' + und(t) : ''}`, [l[0].wer ? 'von ' + l[0].wer : '', nam(l.map(q => q.l.replace(/: .*$/, '')))].filter(Boolean).join(' · ')];
+      if (l.length === 1) return [VORAUSK.fkt(l[0].l), [l[0].wer ? VONW(l[0].wer) : '', l[0].folge].filter(Boolean).join(' · ')]; const w = { tausch: 'Personen getauscht', raus: 'Personen aus der Schicht genommen', rein: 'Personen eingeteilt' }[l[0].p[0]] || 'Änderungen im Team', t = l[0].p[1].map(KLAR.tagKurz);
+      return [`${l.length} ${w}: ${bn || 'Baustelle steht nicht im Verlauf'}${t.length ? ', ' + und(t) : ''}`, [l[0].wer ? VONW(l[0].wer) : '', nam(l.map(q => q.l.replace(/: .*$/, '')))].filter(Boolean).join(' · ')];
     }
     if (g.k === 'ein') {
       const raus = l.filter(q => /entfernt/.test(q.a)), rein = l.filter(q => q.a === 'schicht_zugewiesen'), R0 = eins(raus.map(ma)), E0 = eins(rein.map(ma)), r = R0.length, e = E0.length, n = eins(l.map(q => tagL(q) + '|' + q.d)).length, S0 = eins(l.map(tagL)).length > 1 || n > 1 ? 'den Schichten' : 'der Schicht';

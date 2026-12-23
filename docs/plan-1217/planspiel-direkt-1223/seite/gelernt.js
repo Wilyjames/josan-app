@@ -99,7 +99,7 @@ const GED = (() => {
   function vorzug(l, i, g, bs, nurEcht) {
     if (!(i >= 0) || !l[i]) return i; let ab = abzugVon(l[i], bs, nurEcht).abzug, best = i; if (!ab) return i;
     const st = o => Math.round((o.std || 0) * 10), rest = o => { const q = g && g.gelesen && o.x ? (g.l || []).find(y => y.rang === o.x.rang) : null; return q ? q.rest : null; };
-    l.forEach((o, k) => { if (k === i || st(o) !== st(l[i]) || rest(o) !== rest(l[i])) return; const a = abzugVon(o, bs, nurEcht).abzug; if (a < ab) { ab = a; best = k; } });
+    l.forEach((o, k) => { if (k === i || st(o) !== st(l[i]) || rest(o) !== rest(l[i]) || (REST.wf && huerdeO(o) !== huerdeO(l[i]))) return; const a = abzugVon(o, bs, nurEcht).abzug; if (a < ab) { ab = a; best = k; } });
     return best;
   }
   /* fragt rat() der Hauptfassung das Gedächtnis ? Nur dann darf hier „empfohlen“ etwas anderes heißen als im Fall. */

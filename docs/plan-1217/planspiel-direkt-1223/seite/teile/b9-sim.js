@@ -76,6 +76,7 @@ const simOffen = x => { if (x.x.statisch || !x.x.wahl.length) return []; const l
 function simGrund(l, emp, G) {
   if (l.length < 2) return 'einzige Möglichkeit'; const x = l[emp], rest = y => { const g = G && G.gelesen ? G.l.find(q => q.rang === y.x.rang) : null; return g && g.rest != null ? Math.max(0, g.rest - G.frei) : null; }, a = l.filter((_, i) => i !== emp), mein = rest(x), ek = y => { const k = KOSTEN.von(y.x); return k.unvoll ? null : k.eur; };
   if (typeof GED !== 'undefined' && GED.rat && G && G.gelesen && G.rat && ratIn(l, G) !== emp) return 'der andere Vorschlag ist in dieser Probe schon gescheitert';
+  if (REST.wf) { const h = huerdeO(x), b = Math.min(...a.map(y => huerdeO(y))); if (h < b) return h ? 'hat das kleinste Hindernis: ' + HINDER[h] : 'als Einziger ohne Hindernis'; }
   if (a.every(y => x.std - y.std > .04)) return 'rettet die meisten Stunden'; if (mein === 0 && a.some(y => rest(y) > 0)) return 'nimmt keiner anderen Schicht jemanden weg';
   if (x.x.p.length && a.every(y => y.x.p.length > x.x.p.length)) return 'nur ' + zahl(x.x.p.length, 'Person muss', 'Personen müssen') + ' zusagen'; if (x.x.p.length && a.every(y => y.x.f.length > x.x.f.length)) return x.x.f.length ? 'braucht am wenigsten andere Fahrzeuge' : 'braucht kein anderes Fahrzeug'; if (KOSTEN.darf() && ek(x) != null && a.every(y => ek(y) != null && ek(y) - ek(x) > 1)) return 'kostet am wenigsten';
   return mein === 0 ? (x.x.p.length ? 'nimmt keiner anderen Schicht jemanden weg' : 'nimmt keiner anderen Schicht etwas weg') : 'steht in der Rechnung vorn';
