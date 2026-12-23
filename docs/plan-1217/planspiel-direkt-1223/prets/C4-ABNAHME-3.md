@@ -698,3 +698,9 @@ Défaut : Direction, « 2 Aufgaben sind überfällig » et « Überfällige Aufg
 ### Faux zéros de Z3, sha réuni cd7d936cf5b, 1440
 Plan seul coupé : BON (14 écrans, quatre profils). Tout coupé : BON chez Einsatzleitung, Verwaltung, Geschäftsführung ; lnb en cours.
 Stammdaten seules coupées : **PAS BON** : Lage de la Geschäftsführung (ZU PRÜFEN 0, BEREIT 0, Bedarfsdeckung 0 %, huit Kennzahlen) ; Dokumente de la Verwaltung (« Heute gesperrt: 0 Personen », vrai 1).
+cd7d936cf5b, suite : tout coupé, lnb : BON ; 360, plan coupé, Einsatzleitung et Geschäftsführung : BON.
+
+### Livraison de Z0, tête 22a016a88b2 (23:45)
+- **Jour à 360 : BON.** 58 lignes avec une date chez cinq profils, 58 dates entières. À relire : « Führerschein ungültig · bis 04.01. ».
+- **Rechnung fehlt : BON.** Trois ordres d'ouverture, 80 s chacun : 73 ou pas de ligne ; jamais un petit nombre, jamais un chargement sans fin. L'Einsatzleitung qui ouvre la première n'a pas la ligne ; la phrase « für dein Profil nicht sichtbar » n'a pas été trouvée.
+- **Document médical : en cours, neuf profils sur seize.** L'app ne publie plus le nom (0 fait sur 225). Filtre du serveur : SRV2, pas rejoué.
