@@ -71,3 +71,10 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 - Même calcul que « Person fällt aus » et « Fahrzeug fällt aus » (égalité vérifiée). Rien n'est écrit ni supposé avant « Als Annahme dazunehmen ». Vérifié avec le profil Einsatzleitung.
 - Limites : pour un signal, l'effet vient de la table de l'app (`seite/signal-wirkung.js`, copie de `signale117.js` : à refaire si la table change). Pour un geste, l'app ne donne pas l'effet : il est déduit du nom, et c'est écrit sur la page. Lit, matériel, trajet, preuve : les heures de la Schicht sont comptées comme suspendues, le meilleur plan ne cherche pas de lit ni de matériel.
 - `seite/spielen.js`, `signal-wirkung.js`, `stil-spielen.css`. test-40-spielen 25/25 en 1440, 390, 360 ; test-36 23/23, test-38-rechte 43/43, pruefen-direkt 78/78 (390). test-25-was-waere attendait cinq cases, il attend maintenant exactement les sept. Pas essayé dans la vraie app.
+
+## Une neuve personne arrive, et la recette remise à jour (23.12.)
+
+- Simulation › « Was wäre wenn? » › « Neue Person » : ses fonctions, avec ou sans Führerschein, à partir de quel jour. Réponse : heures sauvées en plus par le meilleur plan, et dans quelles Schichten il la place. Le moteur de l'app le savait (« aufnahme »), la page non.
+- Règles tenues, vérifiées : seulement ses fonctions, jamais avant son jour, jamais à deux endroits. Son trajet n'est pas compté, la page le dit. Une personne inventée ne part jamais vers l'app : avec une hypothèse libre, « In der App übernehmen » est fermé.
+- `wenn-welt.js`, `rechner.js`, `was-waere.js`, `teile/a2-szene.js`. test-42-neue-person 13/13 en 1440, 390, 360 ; huit épreuves voisines et pruefen-direkt 78/78 vertes en 390.
+- `RECETTE-129-1223.md` : 12.5 ajoutée, lignes remplacées avec leur place, ce qui manque et à qui. Verte en 1440 et 390.

@@ -26,7 +26,7 @@ function szene() {
   return { o: oid(s.o), c: C[s.c], w: W, k: s.k, b: s.b || {}, an: s.an, ziel: f.b >= 0 ? 'bs.' + f.f.b : f.ort, plan: s.art === 'plan' || s.art === 'danach' };
 }
 /* ---------- Die Wege kommen aus der Rechnung (R) mit den Annahmen der Probe. Nichts ist vorbereitet: Jede Ansicht fragt R. ---------- */
-const NM = i => (i >= 0 && MA[i] ? MA[i].n : 'Name nicht gelesen'), FZN = i => (i >= 0 && OBJ[i] ? OBJ[i].n : 'Fahrzeug'), stdM = m => (m == null ? 'nicht gelesen' : std(m / 60)), ABC = i => 'ABCDEF'[i] || '?';
+const NM = i => (i >= 0 && MA[i] ? MA[i].n : i < -100 ? 'Neue Person' : 'Name nicht gelesen'), FZN = i => (i >= 0 && OBJ[i] ? OBJ[i].n : 'Fahrzeug'), stdM = m => (m == null ? 'nicht gelesen' : std(m / 60)), ABC = i => 'ABCDEF'[i] || '?';
 const PKEY = { einsatzleiter: 'el', projektmanager: 'pm', teamleiter: 'tl', lnb: 'ln', statistiker: 'st', verwaltung: 'vw', qm: 'qm', fuhrpark: 'fp', fahrgemeinschaft: 'fg', unterkunft: 'uk', material: 'ma', kraftstoff: 'kr', master: 'ad', mitarbeiter: 'mi', sakra: 'sa', chefin: 'gf', lohn: 'lo' };
 /* Die Form, die Tafeln und Fenster schon kennen ; x ist der gerechnete Weg selbst (Personen, Fahrzeuge, Schichten, Kette, Bedingungen). */
 /* Der Titel zählt, was man auf der Karte sieht: verschiedene Personen und verschiedene Fahrzeuge (der Rechenkern zählt Fahrzeugwechsel je Schicht). */

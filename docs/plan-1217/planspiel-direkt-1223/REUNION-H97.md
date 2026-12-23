@@ -86,7 +86,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **b41130646824e445050501dbd2086fd695791
 - Remplacés : ligne 4 → **e6786feab43** (PRÊT, deux lectures muettes de plus) ; ligne 1 → **b70c3732464** (PRÊT).
 - **Nouvel audit du Chef (revue 05, 23.12., 10:40)** : cinq fourches corrigent la page chez moi (coûts et trajet, crises, prévisions, autopilote, ville et direct). Une seule branche touche l'app : `c2/nach-update-planspiel-1223` (rester dans le Planspiel après une mise à jour automatique). Tout cela part avec la version suivante, sans attendre H97 si H97 n'est pas verte.
 - Migration de h96e : 20261223600000 seulement. Clés à allumer après la pose : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:fassung_stopp_1223`.
-- **CSS-BUERO, lot 13 : `c4/app-css-buero-1223` @ f892328c37e (PRÊT, contient les lots 1 à 12, sur h96l)** : les menus du bureau. Aucune clé, aucune migration.
+- **CSS-BUERO, lots 13 et 14 : `c4/app-css-buero-1223` @ 34dded1ba53 (PRÊT, contient les lots 1 à 12, sur h96l)** : pages qui ne sautent plus, haut du Wochenplan, et les menus du bureau. Aucune clé, aucune migration.
 - *(remplacé par la ligne du dessus)* CSS-BUERO, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (PRÊT, contient les lots 1 à 11, sur h96i) : garde-fou, rond « J », cartes près des boutons. Du code aussi (`josanPlatz.js`, `JosanKnopf.jsx`). Aucune clé, aucune migration.
 - *(remplacé par la ligne du dessus)* CSS-BUERO, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3 (PRÊT, remplace 9103a12b2cd), à réunir après CSS-SOCLE. Des feuilles seulement, aucune clé, aucune migration. `prets/CSS-BUERO.md`.
 
@@ -197,3 +197,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 16:13, C2-BAUSTELLE-GANZ
 - **`c2/baustelle-ganz-1223` @ 48733aa554e (PRÊT À RELIRE)**, base c0a636e28fb, contient les lots d'avant. **Urgent : Rentabilität** — une Rechnung ouverte comptait en brutto, une Rechnung payée comptait deux fois. Aussi : LV prérempli depuis la Rechnung, cloches de Projekt, archivage, Nachtrag. Aucune clé, aucune migration. Bancs Projekte, LN, Statistik, argent verts en UTC ; les 1068 fichiers qui touchent App.jsx tournent encore. Deux conflits connus avec la tête du compte 4 : ligne `heuteQuellen` d'App.jsx, et `TrackerLoseVergleich` (garder leur `useState` en tête et notre `onErfassen`). `prets/C2-BAUSTELLE-GANZ.md`.
+
+## 16:25, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ 017300070ee (PRÊT, remplace d7770c644bc)** : en plus, C1 (migrations 20261223150600 puis 150700, à ajouter à NACH), la page « was fehlt » complétée, les cloches du Fuhrpark groupées. Aucune clé neuve. Détail : `prets/C2-EINSTELLEN.md`.

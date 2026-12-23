@@ -35,6 +35,7 @@ const holen=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));let x=
  'const STADT='+json.dumps(st,ensure_ascii=False)+';','const MODULE='+r('module.json')+';',f"const UM='{UM}',DATUM='{DATUM}',KWH={KWH};",'const VERSION="@@VERSION@@";',f"const LOGO='data:image/png;base64,{b('logo-gold.png')}';",ATME,*[r(f)+(LUFT if f in LUFTNACH else '') for f in REIHE],
  "leute();$('laden').remove();"+LUFT+"profil('gf');Object.assign(window,{RE,"+','.join(GLOB)+'});window.FERTIG=1;','})();'])
 kq='\n'.join(r(f) for f in KERNQ)
+js=js.replace('/*KERN-KENNT-VORLIEBEN*/true','true' if 'vorlieben' in kq else 'false') # kennt der Rechner sie nicht, zeigt die Seite sie nicht an: Ein Feld ohne Wirkung hilft niemandem
 h=f'''<!DOCTYPE html>
 <html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JOSAN Planspiel</title>
 <style>@font-face{{font-family:Inter;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{b('inter-latin.woff2')}) format('woff2')}}
