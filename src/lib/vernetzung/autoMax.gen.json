@@ -3314,7 +3314,7 @@
   "projekte.ablauf.nachtragKreislauf": {
    "domaene": "projekte",
    "deckel": 4,
-   "gesten": 5,
+   "gesten": 6,
    "paie": false
   },
   "unterkunft.ablauf.austritt": {

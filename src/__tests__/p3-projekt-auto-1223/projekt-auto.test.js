@@ -55,8 +55,8 @@ describe("P3 · rien à vide, rien en double par une suite", () => {
     }
     expect(n).toBeGreaterThan(15); expect(s.l.filter((a) => a.geste.startsWith("pj."))).toEqual([]);
   });
-  it("brouillon vide → 1 pour les 31 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
-    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(31);
+  it("brouillon vide → 1 pour les 32 gestes ; vers l'Auftraggeber : 2 (jamais écrit) ; Prüfung : au plus 3 ; paie : 1", () => {
+    const pj = gestenAlle().filter((g) => g.id.startsWith("pj.")); expect(pj.length).toBe(32);
     expect(pj.filter((g) => gesteDeckel(g, {}) > 1).map((g) => g.id)).toEqual([]);
     for (const k of ["freigeben", "fuerAuftraggeber"]) expect(gesteDeckel(gesteVon(`pj.bautagebuch.freigabe.${k}`), { id: "b", schluessel: "text" })).toBe(2);
     expect(gesteDeckel(gesteVon("pj.projektierung.pruefung.dossierSpeichern"), { objekt: { dossier: { id: "d" } } })).toBe(3);
@@ -155,4 +155,20 @@ describe("P3 lot 2 · LV-Alarm → brouillon de Nachtrag, après un Ja", () => {
     legen(); S.drole = "unterkunft"; let s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]);
     S.drole = "projektmanager"; S.lesefehler = true; s = server(); const r = await vernetzungLauf(s); S.lesefehler = false; expect(nurLos(s)).toEqual([]); expect(r.fehler).toBeGreaterThan(0);
   });
+});
+
+describe("P3 lot 3 · un Nachtrag qui dort est dit, rien n'est écrit", () => {
+  const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
+  const N = (id, status, tage, mehr = {}) => ({ id, nr: `N-${id}`, projektId: "p1", status, betrag: 50, ts: vor(60), ...(status === "erfasst" ? { ts: vor(tage) } : { [`${status}Ts`]: vor(tage) }), ...mehr });
+  const liegt = (s) => s.l.filter((a) => a.geste.endsWith("nachtragLiegt"));
+  it("genehmigt 7 j, Prüfung et erfasst 14 j → une proposition chacun ; plus tôt, eingereicht ou déjà demandé → rien ; un seul ordre par état", async () => {
+    S.kv = { "state:mehrleistungen": [], "state:nachtraege": [N("a", "genehmigt", 8), N("b", "genehmigt", 3), N("c", "pruefung", 15), N("d", "pruefung", 9), N("e", "erfasst", 20, { betrag: 0 }),
+      N("f", "erfasst", 20, { dateien: [{ dateiId: "d1", name: "x" }] }), N("g", "eingereicht", 40), N("h", "abgerechnet", 40)] };
+    const vorher = structuredClone(S.kv); const s = server(); await vernetzungLauf(s); await vernetzungLauf(s);
+    expect(liegt(s).map((a) => [a.entwurf.id, a.status, a.entwurf.stand]).sort()).toEqual([["a", "vorschlag", "genehmigt, nicht abgerechnet"], ["c", "vorschlag", "in Prüfung"], ["e", "vorschlag", "erfasst"]]);
+    expect(Object.keys(liegt(s)[0].entwurf)).toEqual(["id", "nr", "stand", "seit"]); expect(liegt(s)[0].entwurf.seit).toMatch(/^\d{4}-\d\d-\d\d$/);
+    s.frist(); await faelligeAusfuehren({}, s); expect(S.kv).toEqual(vorher); expect(S.glocken).toEqual([]);
+    S.kv["state:nachtraege"][2] = N("c", "genehmigt", 10); await vernetzungLauf(s); expect(liegt(s).filter((a) => a.entwurf.id === "c")).toHaveLength(2);
+  });
+  it("sans le droit → rien", async () => { S.kv["state:nachtraege"] = [N("a", "genehmigt", 8)]; S.drole = "unterkunft"; const s = server(); await vernetzungLauf(s); expect(s.l).toEqual([]); });
 });

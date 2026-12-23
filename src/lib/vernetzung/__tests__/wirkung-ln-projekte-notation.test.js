@@ -27,7 +27,7 @@ describe("V6.ln · projekte · notation · ① les clés", () => {
     const an = [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER, ...VOR.map(wirkungSchalter)];
     karte(an); expect(await wirkungLaden()).toEqual(VOR);
     let n = gestenAlle().length; const geladen = [...VOR];
-    for (const [d, plus] of [["ln", 47], ["projekte", 31], ["notation", 7]]) {
+    for (const [d, plus] of [["ln", 47], ["projekte", 32], ["notation", 7]]) {
       an.push(wirkungSchalter(d)); geladen.push(d); karte(an);
       expect(await wirkungLaden()).toEqual(geladen);
       expect(gestenAlle().length).toBe(n + plus); n += plus;
