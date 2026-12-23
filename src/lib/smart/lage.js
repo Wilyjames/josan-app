@@ -256,6 +256,8 @@ function weltMitKetten(welt, q) {
 function lageMitSmart(profil, welt, q, jetzt, basis) {
   return {
     ...basis,
+    // S3-PROFILE (23.12, clé josan:zwilling_eins_1223) : le monde déjà jugé, pour « Dein Tag » ; AUS : absent.
+    ...(zwillingEinsAn() ? { profilWelt: { welt, ketten: q.ketten, varianten: q.varianten } } : null),
     ...(ketteKompassAktiv(welt, q) ? { ketten: kettenLage(profil, q.ketten) } : null),
     // SMART CH8 : les propositions de chaîne des échéances, pour CE profil —
     // absentes quand l'interrupteur est AUS ; `null` = aucune source lue.
@@ -272,7 +274,7 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
 
 // SMART CH8 · 12.11.2026 — une échéance propose sa chaîne (read_from["smart.vorschau_kette"]).
 import { erneuerungVorschlaege, erneuerungVorschlaegeFuer, VORSCHAU_KETTE_SCHALTER } from "../ketten/erneuerung.js";
-import { darfSchreiben, schreibRechteAktuell } from "../roles.js";
+import { darfSchreiben, schreibRechteAktuell } from "../roles.js"; import { zwillingEinsAn } from "../../modules/planspielFassung/josan/schalter.js";
 // Z1 · correctif 13.12 : la mesure des objectifs de profil sur la file entière (clé zwilling:profil_regelkreis_1213).
 import { regelkreisLesen } from "../entscheidungen.js";
 import { regelkreisAn, regelnDesProfils } from "../../modules/zwillingRegler/etape4/profilRegelkreis.js";
