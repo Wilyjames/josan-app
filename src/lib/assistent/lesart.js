@@ -47,7 +47,7 @@ export const BLOCK_TITEL = Object.freeze({
   auffaellig: "Auffällige Werte",
   schritte: "Schritte",
   beispiele: "Beispiele",   // JOSAN VOLL (Z1, 13.12.2026) : « Was kannst du? »
-  zwilling_faelle: "Das kommt zuerst", zwilling_fall: "Der Fall", zwilling_wege: "Mögliche Wege", zwilling_schichten: "Diese Schichten werden offen", zwilling_offen: "Der offene Fall im Planspiel", zwilling_entschieden: "Entschieden", zwilling_liegt: "Was jetzt bei dir liegt",   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223)
+  was_jetzt: "Was jetzt?", zwilling_faelle: "Das kommt zuerst", zwilling_fall: "Der Fall", zwilling_wege: "Mögliche Wege", zwilling_schichten: "Diese Schichten werden offen", zwilling_offen: "Der offene Fall im Planspiel", zwilling_entschieden: "Entschieden", zwilling_liegt: "Was jetzt bei dir liegt",   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223)
   fakten: "Fakten",
 });
 

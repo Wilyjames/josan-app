@@ -47,7 +47,7 @@ describe('Stunden in Gefahr: un seul calcul', () => {
   it('la phrase dit la période, le nombre de Schichten et la cause ; une cause = une ligne', async () => {
     const r = await antwortAus(frageLesen('Wie viele Stunden sind in Gefahr?'), welt(), null, { heute: HEUTE }), t = r.saetze.map((s) => s.text)
     expect(t[0]).toBe('52,5 Std. sind ab jetzt bis Sonntag, 27.12.2026 in Gefahr, in 3 Schichten.')
-    const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
+    const k = r.saetze.filter((s) => s.karte && s.block === 'fakten').map((s) => s.karte); expect(r.saetze.filter((s) => s.block === 'was_jetzt').map((s) => s.karte.name)).toEqual(['Wenn niemand etwas tut', 'Nächster Schritt'])
     expect(k).toEqual([
       { name: 'Musterbau', pastille: '30 Std.', zeile: '1 × Sakra nicht besetzt\n2 Schichten: heute, 07:00–15:00 Uhr · morgen, 07:00–15:00 Uhr.' },
       { name: 'Beispielheim', pastille: '22,5 Std.', zeile: 'Ein gültiger Nachweis fehlt\nheute, 22:00–06:00 Uhr.' }])
