@@ -2,7 +2,11 @@
 
 **BON POUR H95 (ligne 45), avec 4 défauts à corriger, dont aucun ne se voit avec les données d'aujourd'hui.** Page du bus @ 01a38c9b73a (V2 · 23.12.2026 03:15 · 7d16a461), 1440 et 390, même résultat que sur bc5016af4db (03:06) · épreuves : c4/direkt-abnahme2-1223 @ 872c1181c93
 
-EN COURS · suite : `bew` définitif de K8, « In der App übernehmen » (7 défauts, section 2), l'app montée en direct.
+**« In der App übernehmen » : ACCORD pour allumer la clé**, avec l'app c2/direkt-uebernehmen-1223 @ a8be26b1a3d **et** une page qui contient `in-app.js` @ 0fa7cde66f0 (section 2). La page de h95 ne l'a pas : pas d'allumage sur h95 seul.
+
+**h95 montée (6644c4b4d23, programme ps-20c5b6b5) : s'ouvre, plein écran, retour, refus des autres comptes : juste.** Elle porte M1, M2, F1 et B1 (section 0).
+
+EN COURS · suite : la visite avec le vrai Bauer `bew` (K8), puis M1, M2, F1, B1 corrigés.
 
 ## 0. La page de 02:50 (h95)
 
@@ -31,6 +35,13 @@ Pourquoi « bon » quand même : dans le muster, le Material est lu et en ordre,
 
 **Limites :** mes essais de la visite utilisent des champs `bew` inventés (table des retards, Halte). `test-12-bezug` donne 73/76 avec eux : les 3 rouges demandent les chiffres du vrai moteur, donc non jugés. La distance inconnue est simulée, aucune donnée du muster ne l'a. Non fait : les vraies données, l'app montée. `abfahrt.mjs`, `geklaert-probe` et `blockiert-probe` valaient pour l'ancienne page ; `h95-probe.mjs` les remplace.
 
+### h95 telle qu'elle est servie
+Build de 6644c4b4d23, ses en-têtes de sécurité, base inventée, données du muster. `essai.mjs` de COORD2 rejoué avec 9 contrôles à moi, au téléphone : **36/36**.
+- Leitung, 1440 et 390 : le bouton ouvre la page, rien ne dépasse à 390, plein écran, « ‹ JOSAN » et « zurück » du téléphone ramènent à l'app, toujours connectée.
+- Einsatzleiter (1440 et 390), Lohn, LN-Management et Projektmanager (390), adresse tapée à la main : « nicht freigegeben », rien ne reste dans l'onglet. Bouton absent : vu pour l'Einsatzleiter seulement. Administrator : pas de compte dans le banc, non fait.
+- `h95-probe.mjs` sur ce programme : 32/42, les mêmes 4 défauts que sur la page du bus.
+- Pas essayé : les vraies données, un vrai iPhone (plein écran simulé dans Chromium).
+
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
 Page V2 · 23.12.2026 02:33 · 61f403e2, `muster` anonyme, 1440 et 390 : `abfahrt.mjs` **10/10**, `abfahrt-uebernahme.mjs` **8/8** (avant : 2/10 et 2/8). Lit, véhicule, trajet : « Abfahrt gesperrt » avec la raison, personne ne bouge, aucune heure ne revient ; tout est réuni : le départ s'ouvre.
@@ -51,6 +62,14 @@ La version finale de K8 (durée de trajet estimée, défaut de projet) sera rejo
 **Reste : l'app montée en direct**, qui n'existe pas encore.
 
 ## 2. « In der App übernehmen » (C2-UEBERNEHMEN, c2/direkt-uebernehmen-1223 @ 5e018182ca1)
+
+**Rejoué après correction, a8be26b1a3d, app montée, base inventée : les 7 défauts sont corrigés.**
+- Geschäftsführung : **15/15 à 1440 et 15/15 à 390** (14 en série, D4 seul : « Gesendet an 2 von 2 », 2 messages au serveur).
+- Einsatzleitung, 390 : 4/6. Les deux rouges (TÜV, Werkstatt) ne sont pas des défauts : ce profil n'a pas le droit « Fuhrpark », la feuille le dit et « Plan senden » attend.
+- Ce que la page dit à l'app (`botschaft-probe.mjs`, corrigée @ 40d3cc8c0d2) : lit 3/3, distance inconnue 21/21, véhicule non confirmé 20/20. Début retardé : aucun cas dans le muster, non fait.
+- Pas essayé : la vraie page dans le vrai cadre (le message a sa forme, il part d'une page vide), les vraies données.
+
+Le texte qui suit décrit l'état d'avant (5e018182ca1).
 
 Essayé dans l'app montée, base inventée, clés de CLES-CONTROLE-H94 plus `planspiel:fassung_geste_1223`, 1440 et 390 ; chaque résultat relu au serveur. Le message a la forme de `in-app.js`, envoyé depuis une page vide dans un vrai cadre `/planspiel-fassung/`. Ce que la vraie page met dans son message est mesuré à part (50 chemins du muster).
 
