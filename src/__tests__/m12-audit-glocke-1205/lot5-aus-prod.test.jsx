@@ -101,7 +101,8 @@ function alleQuellen(d = "src", aus = []) {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = path.join(d, e.name);
     if (e.isDirectory()) { if (e.name !== "__tests__" && e.name !== "node_modules") alleQuellen(p, aus); }
-    else if (/\.(jsx?|mjs)$/.test(e.name) && !/\.test\./.test(e.name)) aus.push(p.split(path.sep).join("/"));
+    // `.basis-entlasten-<pid>-…` : copie d'un instant du banc entlasten-1215, pas une source de l'app
+    else if (!e.name.startsWith(".basis-entlasten-") && /\.(jsx?|mjs)$/.test(e.name) && !/\.test\./.test(e.name)) aus.push(p.split(path.sep).join("/"));
   }
   return aus;
 }
