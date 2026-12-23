@@ -24,11 +24,12 @@ i, j = prog.index('let PAKET=null;try{'), prog.index('let DATEN,REST,ZUSATZ;try{
 prog = prog[:i] + prog[j:]
 tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(t):holen(t.trim()))(BUEHNE.block(window,i))", 'Daten lesen')
 # (2) Uhr, Tag, Woche aus der Lesung
-m = re.search(r"const UM='\d\d:\d\d';", prog)
+m = re.search(r"const UM='\d\d:\d\d'(?:,DATUM='[\d.]*',KWH=\d+)?;", prog)   # die Seite trägt Uhr, Tag und Woche selbst aus der Lesung ein
 if not m: sys.exit('ABBRUCH: Die Uhr (UM) ist nicht gefunden')
-tausch(m.group(0), "const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z')),SCHH=DATEN.bahn[0].reduce((n,r)=>n+r.length,0),FREIH=DATEN.bahn[5][2].length;", 'Uhr')
+tausch(m.group(0), "const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z')),SCHH=DATEN.bahn[0].reduce((n,r)=>n+r.length,0),FREIH=DATEN.bahn[5][2].length;", 'Uhr')
 WEICH = [  # (Muster, Ersatz): darf fehlen, wenn die Quelle es inzwischen selbst richtig macht
  (r"Kopie (?:der App )?vom 22\.12\.2026, ' \+", "Stand ' + TAGD + ', ' +"),
+ (r"Kopie (?:der App )?vom ' \+ DATUM \+", "Stand ' + DATUM +"),
  (r"'Unterkunft gebraucht, KW 52': 'Bett gebraucht, KW 52'", "['Unterkunft gebraucht, KW ' + KWH]: 'Bett gebraucht, KW ' + KWH"),
  (r"j === '2026'", "j === TAGH.slice(0, 4)"), (r"t => t\.replace\(/\\\.2026/, '\.'\)", "t => t.replace('.' + TAGH.slice(0, 4), '.')"),
  (r"'22\.12\.2026, ' \+", "TAGD + ', ' +"),
@@ -43,6 +44,8 @@ WEICH = [  # (Muster, Ersatz): darf fehlen, wenn die Quelle es inzwischen selbst
 ]
 # (3) Worte: von lang nach kurz ; gilt nur in Texten der Seite
 WORTE = [
+ (r"zu alt für den Entwurf\. Bitte öffne die Datei in einem", "zu alt für das Planspiel. Bitte öffne es in einem"), (r"und die Kopie belegt: Diese Wochen", "und die App belegt: Diese Wochen"),
+ (r"Der Entwurf speichert nichts", "Das Planspiel speichert hier nichts"), (r"Schätzung des Entwurfs", "Schätzung des Planspiels"), (r"Wochenplan der Kopie:", "Wochenplan der App:"),
  (r"Der Entwurf ist nicht verbunden: Kopie vom (\$\{KOPIE\(\)\})\. In der App steht hier „Live“ nur, wenn die letzte Synchronisierung geprüft ist\.", r"Gelesen aus der App: \1. Neueres erscheint von selbst, sobald du die Wiedergabe beendest."),
  (r"Der Entwurf ist nicht verbunden\.", "Es passiert nichts Neues."),
  (r"Dieser Entwurf ist <b>nicht verbunden</b>\. Er zeigt eine Kopie der App vom <b>(\$\{KOPIE\(\)\})</b>\.", r"Das Planspiel zeigt die Daten der App, gelesen am <b>\1</b>."),

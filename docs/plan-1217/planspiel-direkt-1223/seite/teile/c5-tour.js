@@ -13,7 +13,7 @@ let TR = null, FEST = 0;
 Object.defineProperty(S, 'tour', { enumerable: true, configurable: true, get: () => TR, set: v => { if (v) { TR = v; return; } if (!TR || FEST) return; const T = TR; TR = null; tourAuf(T, true); } });
 
 /* ---------- vorher merken, am Ende zurückgeben ---------- */
-const MERK = ['modus', 'merk', 'fall', 't', 'haus', 'raum', 'nah', 'inh', 'ding', 'karte', 'seite', 'einst', 'auto', 'folgen', 'fz', 'sim', 'opt', 'wert', 'zi', 'zh', 'art4', 'schock', 'szen', 'sz', 'szp', 'hor', 'verl', 'tag', 'vf', 'ph', 'profil', 'voll', 'bezug', 'tempo', 'zk', 'zd', 'fv'];
+const MERK = ['modus', 'merk', 'fall', 't', 'haus', 'raum', 'nah', 'inh', 'ding', 'karte', 'seite', 'einst', 'auto', 'folgen', 'fz', 'sim', 'opt', 'wert', 'zi', 'zh', 'art4', 'schock', 'szen', 'sz', 'szp', 'hor', 'verl', 'tag', 'vf', 'ph', 'profil', 'bezug', 'tempo', 'zk', 'zd', 'fv'];
 const tourMerken = () => { const v = {}; MERK.forEach(k => { v[k] = S[k]; }); v.hyp = Object.assign({}, S.hyp); v.live = S.live ? Object.assign({}, S.live, { halt: true }) : null; v.kam = kamMerken(); return v; };
 function tourAuf(T, vonAussen) { const p = S.profil; if (T.aus) T.aus(); MERK.forEach(k => { S[k] = T.vor[k]; }); S.hyp = T.vor.hyp; S.live = T.vor.live; S.spielt = false; if (vonAussen && p !== T.prof) S.profil = p; kamSetzen(T.vor.kam); }
 

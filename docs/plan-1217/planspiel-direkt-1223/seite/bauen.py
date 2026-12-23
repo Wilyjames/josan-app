@@ -5,7 +5,9 @@ b=lambda f:base64.b64encode(open(D+f,'rb').read()).decode()
 def pack(f):
     j=json.dumps(json.loads(r(f)),ensure_ascii=False,separators=(',',':')).encode()
     c=zlib.compressobj(9,zlib.DEFLATED,-15); z=c.compress(j)+c.flush(); return base64.b64encode(z).decode(),len(j)
-UM='14:03'
+# Tag, Uhrzeit und Woche der Kopie stehen in den Daten (Minuten seit 1970, Uhr des Rechenkerns): nichts davon ist hier fest eingetragen
+from zoneinfo import ZoneInfo
+_J=datetime.datetime.fromtimestamp(json.loads(r('echt/bau/zusatz-kern.json'))['jetzt']*60,ZoneInfo('Europe/Berlin')); UM=_J.strftime('%H:%M'); DATUM=_J.strftime('%d.%m.%Y'); KWH=_J.isocalendar()[1]
 REIHE=[z.strip() for z in r('reihenfolge.txt').split('\n') if z.strip() and not z.startswith('#') and os.path.exists(D+z.strip())]
 KERNQ=[z.strip()[1:].strip() for z in r('reihenfolge.txt').split('\n') if z.startswith('!') and os.path.exists(D+z.strip()[1:].strip())]
 REIHE=[f for f in REIHE if not f.startswith('!')]
@@ -16,7 +18,7 @@ if 'vorab' in ZUS:
     hh=hashlib.sha256(open(D+'kern/kern.js','rb').read()+open(D+'rechner.js','rb').read()+open(D+'echt/bau/zusatz-kern.json','rb').read()).hexdigest()[:16]
     if ZUS['vorab'].get('#')!=hh: print('ACHTUNG: Der Ausgangsstand (zusatz-vorab.json) ist älter als der Rechner. Neu rechnen: node kern/vorab.mjs')
 d1,n1=pack('echt/bau/haeuser.json'); d2,n2=pack('echt/bau/rest.json'); d3,n3=pack('echt/bau/zusatz.json')
-st=json.load(open('/WERKSTATT/maq/stadt.json'))
+st=json.loads(r('maq/stadt.json'))
 st={k:{q:v[q] for q in('x','y','aa','hh','f','art','name','links','reihe') if v.get(q) is not None} for k,v in st.items()}
 GLOB='BETR EINST abhaengig rangGrund entscheidungsKarte NACHWEIS std stdM komma zahl uhrM szene ALT GERECHNET MZ ZIELE AN R PROT NEHMEN KOSTEN RECHNER KERN ZUSATZ RF KOMB ZIEL zielSchritte fallGleich NM FZN S PROFIL FALL FAKT HAUS OBJ BS MA O NAM TAGL DATEN REST SUCHL PRUEF MOTOR ALLE BHF BRK profil faelle fallSetzen malen oeffnen act modus ortOeffnen zumDing lage flug schritt stufe F hausZustand opts KOMB HALT WOLIEGT EIN unter kopf innen'.split()
 js='\n'.join(['(async()=>{',
@@ -26,7 +28,7 @@ const LB=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,
 for(let ende=0;!ende;){ende=hole(1);const art=hole(2);if(!art){bit=0;voll=0;let k=b[pos]|b[pos+1]<<8;pos+=4;platz(k);while(k--)aus[n++]=b[pos++];continue}let L,D;if(art===1){const l=[];for(let i=0;i<288;i++)l.push(i<144?8:i<256?9:i<280?7:8);L=baum(l);D=baum(Array(30).fill(5))}else{const hl=hole(5)+257,hd=hole(5)+1,hc=hole(4)+4,c=Array(19).fill(0);for(let i=0;i<hc;i++)c[RF[i]]=hole(3);const C=baum(c),l=[];while(l.length<hl+hd){const s=lies(C);if(s<16)l.push(s);else{const v=s===16?l[l.length-1]:0;let k=s===16?3+hole(2):s===17?3+hole(3):11+hole(7);while(k--)l.push(v)}}L=baum(l.slice(0,hl));D=baum(l.slice(hl))}for(;;){const s=lies(L);if(s<256){platz(1);aus[n++]=s}else if(s===256)break;else{const k=LB[s-257]+hole(LE[s-257]),d=lies(D),w=DB[d]+hole(DE[d]);platz(k);for(let i=0;i<k;i++,n++)aus[n]=aus[n-w]}}}return new TextDecoder().decode(aus.subarray(0,n))};
 const holen=async t=>{const b=Uint8Array.from(atob(t),c=>c.charCodeAt(0));let x='';try{x=await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text()}catch(e){x=''}return JSON.parse(x||auspacken(b))};''',
  "let DATEN,REST,ZUSATZ;try{[DATEN,REST,ZUSATZ]=await Promise.all(['d1','d2','d3'].map(i=>holen(document.getElementById(i).textContent.trim())))}catch(e){document.getElementById('laden').textContent='Dieser Browser ist zu alt für den Entwurf. Bitte öffne die Datei in einem aktuellen Chrome, Edge, Firefox oder Safari.';return}",
- 'const STADT='+json.dumps(st,ensure_ascii=False)+';','const MODULE='+r('module.json')+';',f"const UM='{UM}';",'const VERSION="@@VERSION@@";',f"const LOGO='data:image/png;base64,{b('logo-gold.png')}';",*[r(f) for f in REIHE],
+ 'const STADT='+json.dumps(st,ensure_ascii=False)+';','const MODULE='+r('module.json')+';',f"const UM='{UM}',DATUM='{DATUM}',KWH={KWH};",'const VERSION="@@VERSION@@";',f"const LOGO='data:image/png;base64,{b('logo-gold.png')}';",*[r(f) for f in REIHE],
  "leute();$('laden').remove();profil('gf');Object.assign(window,{RE,"+','.join(GLOB)+'});window.FERTIG=1;','})();'])
 kq='\n'.join(r(f) for f in KERNQ)
 h=f'''<!DOCTYPE html>
@@ -36,7 +38,7 @@ h=f'''<!DOCTYPE html>
 {r('alt-beispiel/stil.css')}{r('stil-neu.css')}{CSS}</style></head><body><div id="laden">Die Stadt wird aufgebaut …</div><div id="rahmen">
 <div id="leiste" role="navigation" aria-label="Menü der App"></div>
 <header><div class="marke"><b>JOSAN</b><div class="reiter"><span>Mein Zwilling</span><span class="an">Planspiel</span></div></div><nav id="modi" aria-label="Vier Ansichten der Stadt"></nav><div class="rechts" id="rechts"></div></header>
-<div id="flaeche"><main id="stadt"><div id="szene"><div id="welt"><img alt="Unsere Stadt" draggable="false" src="data:image/webp;base64,{b('stadt.webp')}"><svg viewBox="0 0 2600 1700" aria-hidden="true"><defs><filter id="licht" x="-60%" y="-70%" width="220%" height="240%"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="warm"><stop stop-color="#ffce72" stop-opacity=".9"/><stop offset="1" stop-color="#ffbd50" stop-opacity="0"/></radialGradient></defs><g id="boden"></g><g id="leute"></g><g id="kraene"></g><g id="akteure"></g></svg></div><div id="schilder"></div><div id="hinweis" hidden></div></div>
+<div id="flaeche"><main id="stadt"><div id="szene"><div id="welt"><img id="umland" alt="" draggable="false" src="data:image/webp;base64,{b('umland.webp')}"><img alt="Unsere Stadt" draggable="false" src="data:image/webp;base64,{b('stadt.webp')}"><svg viewBox="0 0 2600 1700" aria-hidden="true"><defs><filter id="licht" x="-60%" y="-70%" width="220%" height="240%"><feGaussianBlur stdDeviation="7"/></filter><radialGradient id="warm"><stop stop-color="#ffce72" stop-opacity=".9"/><stop offset="1" stop-color="#ffbd50" stop-opacity="0"/></radialGradient></defs><g id="boden"></g><g id="leute"></g><g id="kraene"></g><g id="akteure"></g></svg></div><div id="schilder"></div><div id="hinweis" hidden></div></div>
 <div class="glas" id="werte"></div><button id="legL" data-do="legende" title="Legende öffnen"><span><i style="background:#61ebc5"></i>erledigt</span><span><i style="background:#ffcf80"></i>wartet</span><span><i style="background:#ff8974"></i>blockiert</span><span><i style="background:#83baff"></i>kommt noch</span><span><i style="background:#c7a6ff"></i>Probe</span></button><div class="glas" id="werkzeug"></div><div class="glas" id="ebenen" hidden></div><div id="meldung" role="status"></div>
 <div class="glas" id="zeit"><button id="los" data-do="los"></button><div class="uhr"><small id="uhrT"></small><b id="uhrZ"></b></div><div class="schiene"><div class="gleis" id="gleis"><input type="range" id="zug" min="0" max="10" value="0" aria-label="Durch die Zeit gehen"><i id="jetztM" hidden></i></div><div class="marken" id="marken"></div></div><button class="tempo" id="tempo" data-do="tempo" title="Tempo"></button><button class="zurueck" data-do="vonvorn" title="Von vorn" aria-label="Von vorn"><svg class="ico" viewBox="0 0 24 24"><path d="M3 5V11H9M3 11A9 9 0 1 1 5 18"/></svg></button></div>
 <div id="innen" hidden><div id="innenKopf"></div><div id="schnitt"></div><div class="raumtabs" id="raumtabs"></div></div><div class="glas" id="tourBar" hidden></div><div id="toast" hidden role="status"></div></main>
