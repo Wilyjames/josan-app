@@ -104,12 +104,12 @@ Le scan voit 458 gestes. **372** sont repris par une dissection (une ligne de le
 |---|---|---|---|---|
 | `src/lib/erfahrung/repository.js:182` | lehreSchliessen | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:497` | teamleiter | D5 |
 | `src/lib/erfahrung/repository.js:212` | lehreWiederoeffnen | `src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:503` | teamleiter | D5 |
-| `src/lib/ketten/repository.js:772` | freigeben | `src/modules/ketten/components/ErsatzKetteHost.jsx:259` | einsatzleiter | D5 |
-| `src/lib/ketten/repository.js:835` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:258` | einsatzleiter | D5 |
-| `src/lib/ketten/repository.js:968` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:248` | einsatzleiter | D5 |
-| `src/lib/ketten/repository.js:1087` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:245` | einsatzleiter | D5 |
+| `src/lib/ketten/repository.js:772` | freigeben | `src/modules/ketten/components/ErsatzKetteHost.jsx:261` | einsatzleiter | D5 |
+| `src/lib/ketten/repository.js:835` | starten | `src/modules/ketten/components/ErsatzKetteHost.jsx:260` | einsatzleiter | D5 |
+| `src/lib/ketten/repository.js:968` | schrittWiederholen | `src/modules/ketten/components/ErsatzKetteHost.jsx:250` | einsatzleiter | D5 |
+| `src/lib/ketten/repository.js:1087` | abbrechen | `src/modules/ketten/components/ErsatzKetteHost.jsx:247` | einsatzleiter | D5 |
 | `src/modules/chat/teamRechte.js:77` | alleEntfernen | `src/modules/dispoteam/komm/KommTeam.jsx:909` | jedes | D4 |
-| `src/modules/notifications/repository.js:2525` | senden | `src/modules/dispoteam/komm/MaFaden.jsx:77` | mitarbeiter | D4 |
+| `src/modules/notifications/repository.js:2525` | senden | `src/modules/dispoteam/komm/MaFaden.jsx:78` | mitarbeiter | D4 |
 | `src/modules/notifications/repository.js:2526` | zurueckziehen | `src/modules/abwesenheit/components/MaAntragZurueckziehen.jsx:56` | mitarbeiter | D4 |
 | `src/modules/projekte/nachtragTerrainRepository.js:134` | mehrleistungBestaetigen | `src/modules/projekte/components/NachtragTerrainKarte.jsx:41` | projektmanager | D2 |
 | `src/modules/projekte/vertragsdaten.js:91` | vertragsdatenSpeichern | `src/modules/projekte/components/ProjektAuftrag.jsx:34` | projektmanager | D2 |
