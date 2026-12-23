@@ -87,7 +87,7 @@ function Einzelne({ d, bereich, steht, zeit, ...rest }) {
 }
 
 /** Le Bereich en trois mots : ce qu'il fait de lui-même ici. Pas lu : dit. */
-const kurzVon = (b) => (b.zustand === "gestoppt" ? "steht still" : b.zustand === "aus" ? "meldet nur" : b.satz === "nicht gelesen" ? b.satz : b.selbst[4] ? `${b.selbst[4]} allein` : b.selbst[3] ? "fragt dich" : b.selbst[2] ? "schlägt vor" : "meldet nur");
+const kurzVon = (b) => (b.zustand === "gestoppt" ? "steht still" : b.zustand === "aus" ? "meldet nur" : b.satz === "nicht gelesen" ? b.satz : b.selbst[4] ? `${b.selbst[4]}\u00a0allein` : b.selbst[3] ? "fragt dich" : b.selbst[2] ? "schlägt vor" : "meldet nur");
 function Bereich({ b, d, jetzt, ...rest }) {
   const [auf, setAuf] = useState(false), [einzeln, setEinzeln] = useState(false), steht = b.zustand === "gestoppt", info = useMemo(() => (auf ? bereichAuskunft(d, b, jetzt) : []), [auf, d, b, jetzt]), seit = steht ? b.seit : b.zustand === "laeuft" ? seitVon(d, b.id) : null;
   const teile = [4, 3, 2, 1].filter((n) => b.selbst[n]).map((n) => `${b.selbst[n]} ${tt(TUT_KURZ[n])}`), kann = b.einstellbar ? STUFEN.filter((n) => n || b.stoppbar) : steht || !b.stoppbar ? [] : [0];
