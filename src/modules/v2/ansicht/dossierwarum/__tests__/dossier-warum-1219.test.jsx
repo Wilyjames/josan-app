@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import { A6_KOMPLEMENTE } from "../../../../../__tests__/a6-leitung-1223/_komplementeA6.js";
 import { ohneBandPlan, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
-import { PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, A1_APP, MA_APP, CSS_STYLES } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
+import { PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, A1_APP, MA_APP, LN_APP, A5_APP, CSS_STYLES } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -186,7 +186,7 @@ describe("④ gardes", () => {
     for (const f of dateien.filter((x) => x !== NEU && x !== BAND)) {
       const d = essaiDiff(WURZEL, f);
       expect(d, `NON PROUVÉ : ${ESSAI_REF} absente`).not.toBeNull();
-      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : []), ...(f === "src/legacy/App.jsx" ? [...A1_APP, ...MA_APP, ...A6_KOMPLEMENTE, [HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]] : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
+      expect(diffFremd(d, f === "src/modules/planspiel1215/host/PlanspielTor.jsx" ? TOR_HEUTE : [...reiterKomplementListe(f), ...(PARCOURS_KOMPLEMENTE[f] || []), ...(P7_KOMPLEMENTE[f] || []), ...(f === "src/styles.js" ? CSS_STYLES : []), ...(f === "src/legacy/App.jsx" ? [...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A6_KOMPLEMENTE, [HAND_APP.imp, ""], [`${HAND_APP.auf}<MeinZwilling/>${HAND_APP.zu}`, "<MeinZwilling/>"]] : [])]), f).toEqual([]);   // liste vide (hors les compléments nommés de css:v2_reiter_ohne_emoji_1222) : aucune ligne ajoutée ni retirée
     }
     expect(diffFremd("+// neu\n", [])).toEqual(["+ // neu"]);   // contre-épreuve : la moindre ligne rend ROUGE
   });
