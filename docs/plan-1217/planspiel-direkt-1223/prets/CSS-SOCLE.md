@@ -1,6 +1,6 @@
 # CSS-SOCLE · mesure commune, feuilles communes, ouverture
 
-## PRÊT, lots 1 et 2 : `c4/app-css-socle-1223` @ fef1cd5259d (base `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80)
+## PRÊT, lots 1 à 3 : `c4/app-css-socle-1223` @ 7614daafc8d (base `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80)
 Aucune migration, aucune clé nouvelle, aucune donnée. Rapport : `inventaire/CSS.md`.
 
 **Lot 1, visible (sans clé : défauts certains)**
@@ -8,6 +8,10 @@ Aucune migration, aucune clé nouvelle, aucune donnée. Rapport : `inventaire/CS
 2. « Warum? » se touche du doigt : zone de 44 au lieu de 19, même aspect.
 3. Le nombre sur la cloche est écrit en 12 au lieu de 10.
 Images avant et après : `inventaire/css-1223/fuhrpark-390-avant-apres.jpg`.
+
+**Lot 3, visible (sans clé)**
+Au téléphone, les plus petits textes passent de 11 à 12 : titres de colonnes, repères du plan, profil. Un seul réglage, à la source ; la taille choisie par la personne s'applique toujours par-dessus. Sur 15 écrans à 360 et 390 : 287 constats avant, 46 après, aucun nouveau texte coupé. Les nombres de la bande Zwilling tiennent dans leur case à 360.
+Image : `inventaire/css-1223/kraftstoff-360-avant-apres-lot3.jpg`. Tests : 32 fichiers ; un test citait l'ancienne taille, son chiffre est mis à jour (la barre du bas fait 62, la réserve est de 64).
 
 **Lot 2, invisible tant que l'interrupteur de build reste éteint**
 La feuille critique (`VITE_PERF_CSS_KRITISCH_1221`) avait encore un trou : les premières pages. La liste est complétée.
@@ -23,8 +27,8 @@ La feuille critique (`VITE_PERF_CSS_KRITISCH_1221`) avait encore un trou : les p
 **À décider par COORD2** : allumer la feuille critique au build, oui ou non.
 
 ## Chiffres du 23.12.
-145 causes à examiner au départ. Causes communes : 4 corrigées (une avec reste : « Alle Aufgaben » et « Schulungen » sautent encore), 2 trouvées et pas encore corrigées. Le reste est par écran, chez CSS-TELEFON et CSS-BUERO.
+145 causes à examiner au départ. Causes communes : 6 corrigées, une avec un petit reste (« Schulungen » : 0,08 à 390 et 0,10 à 1440). Le reste est par écran, chez CSS-TELEFON et CSS-BUERO.
 
 ## Ensuite
-Le saut restant, titres de colonnes à 11 au téléphone, nombres qui dépassent leur case, puis règles mortes avec preuve.
+Le saut restant, les sept petits textes propres à un écran, puis les règles mortes avec preuve.
 `ui:responsive_gesamt` : pas touchée ; ce qu'elle changerait reste à mesurer.
