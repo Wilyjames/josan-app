@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-12-23 13:26.
+Compile le 2026-12-23 13:39.
 
 ## Le compte
 
@@ -36,7 +36,7 @@ Leur preuve se lie par le TITRE dans les dossiers, jamais par le numero.
 ## Le code sans loi
 
 Modules de src/modules sans UNE citation du Wortlaut :
-autopilotPlanung, autopilotRessourcen, bautagebuch, cockpitMetier, kennzahlenSchirm, konto, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, planenSmart, planspielFassung, postfachDomaenen, signale1216, telPremium, wochenplan, zeitMeldung, zwillingMa, zwillingNeu, zwillingRechner, zwillingZustand
+autopilotPlanung, autopilotRessourcen, bautagebuch, cockpitMetier, kennzahlenSchirm, konto, ma-einreichen, ma-profil, ma-suche, maHeute, maTabbar, maTabbarB2, maTeamB2, planenSmart, planspielFassung, postfachDomaenen, signale1216, telPremium, wochenplan, zeitMeldung, zwillingMa, zwillingRechner, zwillingZustand
 
 ## Les regles prouvees SEULEMENT par une revendication de Revier
 
@@ -172,7 +172,7 @@ aller lire, et le compte ne doit pas monter en silence.
 
 | n | titre (tronque) | preuve | Revier | fichiers de code | dossiers |
 |---|---|---|---|---|---|
-| 5 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR | code | — | 7 | — |
+| 5 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR | code | — | 8 | — |
 | 6 | UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mitarbeiter, pouvoir UPLOA | code | — | 10 | — |
 | 8 | KRAFTSTOFF-RÜCKZAHLUNG : le carburant DÉJÀ ENVOYÉ à un Mitarbeiter doit être REMBOURSÉ par lui quand (a) son Schi | code | — | 1 | — |
 | 9 | TOUT le paquet Fuhrpark en MENUS PRINCIPAUX du tiroir (pas enfoui dans une vue) : Übergabe-Protokolle, Fahrzeugpo | code | — | 3 | — |

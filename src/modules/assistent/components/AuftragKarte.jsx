@@ -89,7 +89,7 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
               </ul>
             </div>
           ) : null}
-          {befehl.blockiert && befehl.buero ? null : <>
+          {befehl.blockiert && (befehl.buero || (befehl.gruppe && befehl.gruppe.art === "tausch")) ? null : <>
             <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
             <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
               {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}

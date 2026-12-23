@@ -8,24 +8,24 @@
 //  Clé AUS : rien n'est enregistré ici, les gestes restent ceux de V6.reprise (plafond 1, raison KONTO_DEMO).
 // ============================================================
 import { zugangAktivSetzen, zugangRollenSetzen, zugangEinladen, zugangLoeschen } from "../../adminTuer.js";
+import { wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => txt(v).split(",").map((x) => x.trim()).filter(Boolean);
 const nein = (v) => ["nein", "false", "0", "aus"].includes(txt(v).toLowerCase());
-const WER = "Zwilling";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
 const konto = (c) => ({ userId: txt(c.userId || c.id), email: txt(c.email), name: txt(c.name) });
 
 export const ZUGANG_TUER = Object.freeze({
   "pl.app.zugangEntziehen.zugangAktivUmschalten": {
     entwurf: (c) => ({ ...konto(c), aktiv: nein(c.aktiv) ? "nein" : "ja" }),
-    ausfuehren: async (e) => zugangAktivSetzen({ ...e, aktiv: e.aktiv !== "nein" }, WER),
-    rueckgaengig: async (e) => { await zugangAktivSetzen({ ...e, aktiv: e.aktiv === "nein" }, WER); },
+    ausfuehren: async (e, ctx) => zugangAktivSetzen({ ...e, aktiv: e.aktiv !== "nein" }, wer(ctx)),
+    rueckgaengig: async (e, ctx) => { await zugangAktivSetzen({ ...e, aktiv: e.aktiv === "nein" }, wer(ctx)); },
   },
   "pl.app.zugangVergeben.rollenSpeichern": {
     entwurf: (c) => ({ ...konto(c), droles: liste(c.droles).join(","), vorher: liste(c.vorher).join(",") }),
-    ausfuehren: async (e) => zugangRollenSetzen({ ...e, droles: liste(e.droles), vorher: liste(e.vorher) }, WER),
-    rueckgaengig: async (e) => { await zugangRollenSetzen({ ...e, droles: liste(e.vorher), vorher: liste(e.droles) }, WER); },
+    ausfuehren: async (e, ctx) => zugangRollenSetzen({ ...e, droles: liste(e.droles), vorher: liste(e.vorher) }, wer(ctx)),
+    rueckgaengig: async (e, ctx) => { await zugangRollenSetzen({ ...e, droles: liste(e.vorher), vorher: liste(e.droles) }, wer(ctx)); },
   },
   "pl.app.zugangVergeben.zugangEinladen": {
     entwurf: (c) => ({ email: txt(c.email), drole: txt(c.drole) || "einsatzleiter" }),
@@ -34,7 +34,7 @@ export const ZUGANG_TUER = Object.freeze({
   },
   "pl.app.zugangEntziehen.zugangLoeschen": {
     entwurf: (c) => konto(c),
-    ausfuehren: async (e) => zugangLoeschen(e, WER),
+    ausfuehren: async (e, ctx) => zugangLoeschen(e, wer(ctx)),
     deckel: 3, deckelGrund: UNWIDERRUF,
   },
 });

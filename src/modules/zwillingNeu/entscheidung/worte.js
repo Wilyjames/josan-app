@@ -63,13 +63,12 @@ export function wegTitel(titel, personen, fahrzeuge, auto = false) {
   const wagen = fz.length === 1 ? (auto ? `${ohneKlammer(fz[0].name)} nehmen${fz[0].fahrer ? `, ${fz[0].fahrer} fährt` : ""}` : `${ohneKlammer(fz[0].name)} kommt dazu`) : fz.length ? (auto ? `${fz.length} andere Fahrzeuge nehmen` : `${fz.length} Fahrzeuge kommen dazu`) : "";
   return (auto ? [wagen, wer] : [wer, wagen]).filter(Boolean).join(", ") || t || "Neu einteilen";
 }
-/**
- * Ce qui se perd si rien n'est fait : « 22,5 Std., morgen ». Le Fall compte parfois une seule personne (« 7,5 Std. dieser Stelle »), un Weg toute l'équipe :
- * ce qu'un Weg peut sauver est perdu sans lui, le plus grand des deux est donc le vrai. Sans jours connus : "", jamais un nombre d'heures seul.
- */
-export function verlustVon(stunden, zeitraum, wege) {
-  const w = wege.filter((x) => x.gerettet != null).sort((a, b) => b.gerettet - a.gerettet)[0], [h, z] = w && w.zeitraum && w.gerettet > (stunden ?? 0) ? [w.gerettet, w.zeitraum] : [stunden, zeitraum];
-  return h && z ? `${zahl(h)} Std., ${z}` : "";
+/** Ce qui se perd si rien n'est fait : « 22,5 Std., morgen ». Le Fall compte la Schicht entière, comme ses Wege (faelle_a.js). Sans jours connus : "", jamais un nombre d'heures seul. */
+export const verlustVon = (stunden, zeitraum) => (stunden && zeitraum ? `${zahl(stunden)} Std., ${zeitraum}` : "");
+/** À quoi tient ce Weg, en une phrase ; "" = à rien. `bett` : aucun lit n'est libre. `offen` : ce que l'app n'a pas pu vérifier pour les personnes. */
+export function bedingungVon(bett, offen) {
+  const l = [...new Set(offen.map(fkt))], rest = l.length > 2 ? `${l.slice(0, 2).join(", ")} und ${l.length - 2} weitere` : l.join(", ");
+  return [bett ? "Nur, wenn ein Bett gefunden wird." : "", rest ? `Noch zu klären: ${rest}.` : ""].filter(Boolean).join(" ");
 }
 /** Les jours d'un nombre d'heures : « heute und morgen », « heute bis Fr 25.12.2026 ». */
 export const tageVon = (tage, heute) => (tage.length ? tageWort(tage.map((tag) => ({ tag })), heute) : "");

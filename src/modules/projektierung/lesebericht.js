@@ -61,6 +61,7 @@ function entfaelltGrund(modell, pfad, feld, felder, plan) {
     if (feld === "laengeM") {
       const art = ((modell.abschnitte1 || [])[Number(b)] || {}).art;
       // « Länge der Arbeitsstelle (optional): … m » : le Vordruck laisse ce champ libre.
+      if (((modell.abschnitte1 || [])[Number(b)] || {}).laengeText) return null;
       if (art === "fest") return "optional_leer";
       // « Länge des wandernden Arbeitsbereiches … m » : le libellé est là, sans nombre derrière.
       if (art === "wandernd" && felder[pfad] && felder[pfad].seite != null) return "im_vordruck_leer";
@@ -74,7 +75,7 @@ function entfaelltGrund(modell, pfad, feld, felder, plan) {
     if (feld === "einschaltung") return plan && g.massnahme != null ? "keine_warnung" : null;
     if (feld === "richtung") return g.fahrten === false ? "keine_fahrten" : null;
     // Le bloc de la voie décrit sa position (« Gleis 1 Weiche A », « zwischen Esig A und Esig H ») sans aucun km.
-    if ((feld === "kmVon" || feld === "kmBis") && g.kmVon == null && g.kmBis == null && String(g.kmText || "").trim() && !/\bkm\b/i.test(g.kmText)) {
+    if ((feld === "kmVon" || feld === "kmBis") && g.kmVon == null && g.kmBis == null && String(g.kmText || "").trim() && !/\bkm\b|\d+[.,]\d{3}\b/i.test(g.kmText)) {
       return g.fahrten === false ? "gesperrt_ohne_km" : "ohne_km_im_plan";
     }
     if (feld === "dauer") {

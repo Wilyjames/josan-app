@@ -418,18 +418,24 @@ function neuPruefen(dok, kontrolle) {
     vorher: letzte.vorher, nachher: letzte.nachher };
 }
 
-/** OF-1 (03.12) — les deux états d'un LN Büro au Postfach. `null` tant que le bureau n'a pas signé.
+/** OF-1 (03.12) — les états d'un LN Büro au Postfach. `null` tant que le bureau n'a pas signé.
  *  Le Bauüberwacher est « présent » par SA signature dans l'app, ou par le chemin de retour EXISTANT : la pièce
  *  signée déposée (`dokumentAblage.rueckgabe`) puis reconnue par le LN-Manager (zustand « unterschrieben »,
  *  le geste « Als unterschrieben anerkennen »). */
 export const BUERO_STAND_WARTET = Object.freeze({ code: "buero_wartet_bauueberwacher", text: "versendet · wartet auf Unterschrift Bauüberwacher" });
+/** P4-LN-AUTO (23.12.2026) : « versendet » seulement quand c'est vrai. Le bureau a signé, personne n'a libéré : l'e-mail ne partira pas,
+ *  et la Lage doit nommer CE manque. Libéré sans envoi connu du document : le badge LN-Versand dit l'e-mail, pas cette ligne. */
+export const BUERO_STAND_FREIGABE_FEHLT = Object.freeze({ code: "buero_freigabe_fehlt", text: "Büro unterschrieben · Freigabe fehlt" });
+export const BUERO_STAND_FREIGEGEBEN = Object.freeze({ code: "buero_freigegeben", text: "freigegeben · wartet auf Unterschrift Bauüberwacher" });
 export const BUERO_STAND_VOLLSTAENDIG = Object.freeze({ code: "buero_vollstaendig", text: "vollständig" });
 export function bueroStandVon(dok) {
   const us = (dok && Array.isArray(dok.unterschriften)) ? dok.unterschriften : [];
   if (!us.some((u) => u && u.zone === "ln_management")) return null;
   const ag = us.some((u) => u && u.zone === "auftraggeber")
     || !!(dok.rueckgabe && txt(dok.rueckgabe.dateiId) && dok.zustand === Z_UNTERSCHRIEBEN);
-  return ag ? BUERO_STAND_VOLLSTAENDIG : BUERO_STAND_WARTET;
+  if (ag) return BUERO_STAND_VOLLSTAENDIG;
+  if (dok.zustand === Z_GESENDET || (dok.rueckgabe && txt(dok.rueckgabe.dateiId))) return BUERO_STAND_WARTET;
+  return freigabeStand(dok) ? BUERO_STAND_FREIGEGEBEN : BUERO_STAND_FREIGABE_FEHLT;
 }
 
 function traegerVon({ hatDigitaleUnterschrift, hatPapier }) {
@@ -444,6 +450,9 @@ function kastenDaten(idx, key) {
   return idx.get(txt(key)) || null;
 }
 
+/** Le nom court d'une zone, pour une phrase (P4-LN-AUTO, 23.12.2026 : l'écran disait « ln_management, auftraggeber »). Une zone inconnue garde son identifiant. */
+const ZONE_NAME = Object.freeze({ ln_management: "LN-Management", sakra: "Sakra", auftraggeber: "Auftraggeber (Bauüberwacher)" });
+export const zoneName = (z) => ZONE_NAME[txt(z)] || txt(z);
 /** Le libellé d'une zone de signature dans la table du modèle, ou `null`. */
 function zonenLabel(modell, zone, variante = null) {
   const liste = zonenListeFuer(modell, variante) || [];
@@ -732,6 +741,10 @@ export function naechsteAktion(dossier) {
   if (dossier.kontrolle.stand === KONTROLLE_ABGELEHNT) {
     return { code: AKTION.LN_ANFORDERN, ...AKTION_TABELLE[AKTION.LN_ANFORDERN] };
   }
+  // P4-LN-AUTO (23.12.2026) : la signature qui manque est celle du Bauüberwacher, et elle ne vient qu'APRÈS Freigabe et e-mail. Le code reste (les signaux aussi), la phrase nomme le geste.
+  if (dossier.bueroStand && dossier.bueroStand.code === BUERO_STAND_FREIGABE_FEHLT.code) {
+    return { code: AKTION.UNTERSCHRIFT_ANFORDERN, text: "Prüfen und freigeben, danach geht der Leistungsnachweis per E-Mail hinaus", besitzer: "lnb", grund: "Büro hat unterschrieben, Freigabe fehlt" };
+  }
   if (dossier.nachweise.papier || dossier.nachweise.digital
     || dossier.kontrolle.stand === KONTROLLE_KLASSISCH) {
     const v = dossier.nachweise.vollstaendigkeit;
@@ -746,6 +759,10 @@ export function naechsteAktion(dossier) {
   }
   if (dossier.freigabe && dossier.zustand !== Z_GESENDET) {
     return { code: AKTION.EMPFAENGER_WAEHLEN, ...AKTION_TABELLE[AKTION.EMPFAENGER_WAEHLEN] };
+  }
+  // P4-LN-AUTO : un LN Büro né du plan attend le bureau. Code NICHTS gardé (ni file ni signal de plus), mais la ligne ne dit plus « nichts offen ».
+  if (dossier.bueroStand === null && (dossier.zustand === Z_ENTWURF || dossier.zustand === Z_ZU_ERGAENZEN)) {
+    return { ...nichts, text: "Nach der Leistung im LN-Management unterschreiben, dann freigeben", besitzer: "lnb" };
   }
   return nichts;
 }
@@ -1476,7 +1493,7 @@ export function offenVorAnnahme(d) {
   const out = [];
   if (!v || !v.gemessen) out.push("Vollständigkeit nicht gemessen");
   else {
-    for (const z of v.offenImApp || []) out.push(`Unterschrift fehlt: ${z}`);
+    for (const z of v.offenImApp || []) out.push(`Unterschrift fehlt: ${zoneName(z)}`);
     if (!(d.nachweise && d.nachweise.papier)) {
       for (const z of v.papierZonen || []) out.push(`Papierpflicht ohne Papier-Rückgabe: ${z}`);
     }

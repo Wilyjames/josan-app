@@ -4,7 +4,8 @@
 //  Tout ce que montrait l'onglet d'hier (propositions, modèles, réglages) reste un clic plus loin : `weiteres`, monté seulement s'il est ouvert.
 //  Écrire : seulement « weitergeben » et « abbrechen », les gestes d'aujourd'hui (ablaufGesten), sur un clic, avec les droits d'aujourd'hui.
 // ============================================================
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
 import { Zn, ZnAbschnitt, ZnKnopf, ZnStand } from "../kern/Karten.jsx";
@@ -14,7 +15,7 @@ import { zuerst as ZUERST, danach as DANACH, hoeren as HOEREN } from "./laden.js
 import { gemerkt, merken } from "./gemerkt.js";
 import "./ablaeufe.css";
 
-const KetteJa = lazy(() => import("./KetteJa.jsx"));
+const KetteJa = faul(() => import("./KetteJa.jsx"));
 const SEITE = 20;
 const uhrzeit = (ms) => new Date(ms).toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Le début de l'écran sous l'en-tête. Seulement la surface qui défile vraiment : scrollIntoView décalerait aussi la coque de l'app (bande blanche en haut). */
@@ -180,7 +181,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {ansicht === "katalog" ? <Katalog einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" || ansicht === "neu" ? null : e
-        ? <Detail key={e.id} e={e} ja={ja ? <Suspense fallback={<p className="abn-klein" role="status">{tt("Wird gelesen …")}</p>}><KetteJa kette={ja.hand} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /></Suspense> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
+        ? <Detail key={e.id} e={e} ja={ja ? <KetteJa kette={ja.hand} porten={handPorten} onFertig={() => { holen(); }} onZu={() => setJa(null)} /> : null} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft || alt} darf={darf} zurueck={einzeln ? "Zurück" : "Alle laufenden Abläufe"} onZurueck={() => { setJa(null); return einzeln && onSchliessen ? onSchliessen() : setOffen(null); }} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
           onGeste={geste} onAbbrechen={(x, grund) => tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
         : einzeln ? <><Knopf art="text" data-geste="abn-zurueck" onClick={() => (onSchliessen ? onSchliessen() : undefined)}>‹ {tt("Zurück")}</Knopf><p className="abn-kasten" role="status">{tt(!s ? "Wird gelesen …" : s.gelesen ? "Dieser Ablauf läuft nicht mehr." : "Dieser Ablauf ist nicht gelesen.")}</p></>
         : <>

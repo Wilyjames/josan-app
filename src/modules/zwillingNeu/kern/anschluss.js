@@ -10,6 +10,7 @@ import { teileLaden } from "./faelle.js";
 import { konto, werVon } from "./konto.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
+import { vorherHolen } from "./oeffnungsFenster.js";
 
 /** La garde de Z5 : une lecture et un rangement, par compte et par droits. Fonction absente ou refusée : rien de gardé, et l'écran attend le calcul. */
 export const LESEN = "zwilling_neu_berechnet_lesen", ABLEGEN = "zwilling_neu_berechnet_ablegen", ABSTAND_MS = 5 * 60000;
@@ -22,7 +23,7 @@ export { HAEUSER };
 /** Le même calcul sur le fil de l'écran : le repli, si le navigateur ne veut pas du Worker. Le moteur ne se charge qu'alors. */
 async function hierLauf(profil) {
   const [{ dauerlaufNeu }, { kontextNeu }] = await Promise.all([import("../../planspielFassung/direkt/dauerlauf.js"), import("../../planspielFassung/direkt/kontext.js")]);
-  return (o) => dauerlaufNeu({ ...o, ...TAKT, kontext: (alt) => Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }) });
+  return (o) => dauerlaufNeu({ ...o, ...TAKT, kontext: (alt) => { if (!alt) vorherHolen(window.storage); return Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }); } });
 }
 export function berechnetPorten(profil) {
   const k = konto(), wer = werVon(profil);

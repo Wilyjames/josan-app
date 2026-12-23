@@ -10,6 +10,7 @@ import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, auftragAusfuehren, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
 import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
+import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
 import { zwillingNeuAn } from "../kern/schalter.js";
@@ -21,7 +22,7 @@ import { zustandNeuLesen } from "../../zwillingZustand/laden.js";
 import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { entscheidungDazu } from "../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";
-import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gruppenAusServer, inhaltVon, LESE_GRENZE, OFFEN, unklareVon, zahl } from "./auftraege.js";
+import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
 // le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
@@ -43,6 +44,9 @@ const PORTEN = {
   dokumente: async () => (await import("../../../lib/dokument/ablage.js")).dokumentAblage.liste(),
   auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad) => gesteOeffnen({ pfad }, window), jetzt: () => Date.now(),
 };
+// « Abbrechen » dans la question d'avant le Ja ; un Bereich arrêté (le Ja est gardé) ; un ordre qui attend une autre personne, ou pris par un autre poste
+const NEUTRAL = new Set(["abgebrochen", "stopp", "andere_person", "laeuft", "schon"]);
+const ANDERSWO = { laeuft: "Das wird gerade an einem anderen Gerät ausgeführt.", schon: "Das ist schon erledigt." };
 /** Une file plus vieille que cela dit son heure. */
 const ALT_MS = 6 * 60 * 1000;
 const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
@@ -51,11 +55,13 @@ const OHNE = new Set(["PGRST202", "42883", "55000"]);
 /** Les ordres : la lecture unique de Z5 ; pas encore posée ou éteinte : les deux lectures d'aujourd'hui, à la même forme. */
 async function auftraegeHolen(porten, ohne) {
   const [r, , zustaendig] = await Promise.all([ohne.current ? { fehler: true } : porten.schirm(), porten.gestenLaden(), porten.zustaendig ? porten.zustaendig().catch(() => null) : null]);
-  let unklar;
+  let unklar, gestoppt;
   if (OHNE.has(r.code)) ohne.current = true;   // la fonction n'est pas là ou éteinte : cet écran ne la redemande pas
   // les « unklar » sont des ordres « fehler » : une lecture de plus, seulement s'il y en a ; fonction pas posée : il n'en existe pas encore
   if (!r.fehler && r.teile.auftraege && (r.teile.auftraege.gruppen || []).some((g) => g.status === "fehler")) { const u = await porten.unklarLesen(); unklar = u.fehler ? (OHNE.has(u.code) ? undefined : null) : u; }
-  if (!r.fehler) return { server: true, zustaendig, unklar, auftraege: r.teile.auftraege || null, getan: r.teile.getan || null, entscheidungen: r.teile.entscheidungen || null, ich: r.ich || {}, weil: Object.fromEntries(r.nichtGelesen.filter((x) => x.weil !== "fehler").map((x) => [x.teil, WEIL_TEXT[x.weil]])) };
+  // ce qui part seul est-il retenu par un Stopp ? Une lecture de plus, seulement s'il y a de tels ordres
+  if (!r.fehler && r.teile.auftraege && (r.teile.auftraege.gruppen || []).some((g) => PARTENT.includes(g.status))) gestoppt = await Promise.resolve().then(() => porten.auftraege.stopp()).then(gestopptAus, () => null);
+  if (!r.fehler) return { server: true, zustaendig, unklar, auftraege: mitStopp(r.teile.auftraege || null, gestoppt, (id) => (Object.hasOwn(ABLAUF_DOMAENE, id) ? ABLAUF_DOMAENE[id] : null)), getan: r.teile.getan || null, entscheidungen: r.teile.entscheidungen || null, ich: r.ich || {}, weil: Object.fromEntries(r.nichtGelesen.filter((x) => x.weil !== "fehler").map((x) => [x.teil, WEIL_TEXT[x.weil]])) };
   const [offen, getan] = await Promise.all([porten.auftraege.lesen({ p_status: [...OFFEN] }), porten.auftraege.lesen({ p_status: ["ausgefuehrt"] })]);
   return { server: false, auftraege: Array.isArray(offen) ? offen : null, getan: Array.isArray(getan) ? getan : null, weil: null };
 }
@@ -91,26 +97,27 @@ function useAuftraege(profil, porten, gelesenAm) {
     if (!auf) return undefined; if (auf.server) return getanAusServer(auf.getan, heute, gesteVon, { profil, leitung, zustaendig: auf.zustaendig });
     const zeilen = getanHeute(auf.getan, heute, gesteVon); return zeilen && { zeilen, andere: null, mehr: 0, luecke: auf.getan.length >= LESE_GRENZE };
   }, [auf, heute, profil, leitung]);
-  // la réponse s'écrit à côté du bouton touché (`wo`, Reihe.jsx) ; « Abbrechen » dans la question d'avant le Ja (vorJa) n'est pas une erreur
+  // la réponse s'écrit à côté du bouton touché (`wo`, Reihe.jsx) ; ce qui n'est pas une erreur (NEUTRAL) a un ton neutre
   const tun = async (f, gut, wo) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && r.grund === "abgebrochen"), text: r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "fehler" ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
+    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "fehler" ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
   };
   const unklar = useMemo(() => (auf && auf.unklar !== undefined ? unklareVon(auf.unklar, gesteVon) : undefined), [auf]);
   const onKlaeren = (a, wie, wo) => tun(async () => {
     const r = await porten.unklarKlaeren(a.id, wie);
     if (!r || r.fehler) return { lief: false, text: r && r.code === "22023" ? "Das hat schon jemand beantwortet." : "Nicht gespeichert. Bitte noch einmal versuchen." };
     if (wie === "erledigt") return { lief: true, text: "Als erledigt gespeichert." };
-    const x = await auftragAusfuehren(r, { mensch: true }, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
+    const x = await auftragAusfuehren(r, { mensch: true }, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : x.grund === "stopp" ? { lief: false, grund: "stopp", text: "Wieder freigegeben. Der Bereich ist gestoppt: Ausgeführt wird erst nach „Wieder starten“." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
   }, "", wo);
   const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
   const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitDokument(l.filter((a) => a.geste === g.geste), porten) : null; } catch { return null; } };
   const onAlle = (g, l, weiter, wo) => tun(async () => {
     const r = await fuerAlle(l, (a) => einer(g.sammel === "ja" ? "ja" : "nein", a), { gleichzeitig: g.sammel === "ja" ? 1 : 4, weiter });
     const n = (x) => (g.status === "vorschlag" ? zahl(x, "Vorschlag", "Vorschläge") : zahl(x, "Auftrag", "Aufträge"));
-    return r.gestoppt ? { lief: false, text: `${n(r.fertig)} erledigt, dann angehalten. ${n(r.offen)} noch offen.` } : { lief: true, text: `${n(r.fertig)} ${g.sammel === "ja" ? "ausgeführt" : g.sammel === "nein" ? "verworfen" : "gestoppt"}.` };
+    const halt = r.gehalten ? ` ${n(r.gehalten)}: Dein Ja ist gespeichert, angehalten, bis der Bereich wieder startet.` : "";
+    return r.gestoppt ? { lief: false, text: `${n(r.fertig)} erledigt, dann abgebrochen.${halt} ${n(r.offen)} noch offen.` } : { lief: true, text: `${r.fertig || !halt ? `${n(r.fertig)} ${g.sammel === "ja" ? "ausgeführt" : g.sammel === "nein" ? "verworfen" : "gestoppt"}.` : ""}${halt}`.trim() };
   }, "", wo);
-  const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad); setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); };
+  const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad); setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); return g; };
   return { unklar, onKlaeren, offeneEntscheidungen: (auf && auf.entscheidungen && auf.entscheidungen.offen) || 0, vorschlaege, getan, weil: auf && auf.weil, jeProfil: !!(auf && auf.server), leitung, laeuft, meldung, gruppeLaden, onAlle, onZiel: oeffnen,
     onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.", wo) };
 }

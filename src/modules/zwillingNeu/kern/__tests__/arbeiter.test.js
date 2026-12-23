@@ -1,4 +1,5 @@
 // Le côté de l'écran : la session part sans son jeton de renouvellement, le résultat revient sous la forme du moteur, un Worker qui ne démarre pas rend la main.
+import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { arbeiterNeu } from "../arbeiter.js";
 
@@ -21,5 +22,17 @@ describe("der Worker der Liste", () => {
   });
   it("geht er nicht, kommt null, und die Seite rechnet selbst", async () => {
     expect(await welt({ wirft: true }).A.bereit).toBe(null); const { W, A, sag } = welt(); await ruhe(); sag({ art: "geht_nicht", grund: "x" }); expect(await A.bereit).toBe(null); expect(W.zu).toBe(1);
+  });
+});
+
+/** Ce que le serveur a retiré du dossier (pièces médicales) ne passe jamais pour « en ordre » : chaque Worker pose le profil de la session avant de calculer, comme la racine de l'app. */
+describe("wer das Dossier nicht ganz sieht, bekommt kein « in Ordnung »", () => {
+  it.each(["../rechner.js", "../../../planspielFassung/direkt/arbeiter/motor.js"])("%s setzt das Profil der Sitzung", async (datei) => {
+    const text = fs.readFileSync(new URL(datei, import.meta.url), "utf8"), start = text.slice(text.indexOf("motorStarten({"));
+    expect(start.indexOf("medizinProfilSetzen(profil)")).toBeGreaterThan(0); expect(start.indexOf("medizinProfilSetzen(profil)")).toBeLessThan(start.search(/dauerlaufNeu\(|antriebNeu\(/));
+  });
+  it("ohne Profil gilt das Dossier als ganz sichtbar, mit dem Profil Einsatzleitung nicht", async () => {
+    const M = await import("../../../verwaltung/medizinUrteil.js"); M.medizinZuruecksetzen(); expect(M.medizinVerdeckt()).toBe(false);
+    M.medizinProfilSetzen("einsatzleiter"); expect(M.medizinVerdeckt()).toBe(true); M.medizinProfilSetzen("verwaltung"); expect(M.medizinVerdeckt()).toBe(false); M.medizinZuruecksetzen();
   });
 });

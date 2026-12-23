@@ -29,10 +29,13 @@ export const ZNE_CSS = `
 .zne .zne-vorschlag{display:flex;flex-direction:column;gap:.125rem;padding:.625rem .75rem;border-radius:.75rem;background:var(--grund)}
 .zne-vorschlag small{font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-vorschlag span{color:var(--st-ok);font-weight:650}
+.zne-vorschlag span[data-huerde]{color:var(--tinte)}
 .zne-vorschlag span[data-nicht]{color:var(--tx-muted)}
+.zne-vorschlag em{font-style:normal;font-size:var(--fs-sm);color:var(--st-warn)}
 .zne-weg-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem .75rem}
 .zne-weg-kopf h4{font-size:var(--fs-md);font-weight:700;line-height:1.3}
 .zne-weg-kopf b{color:var(--st-ok)}
+.zne-weg-kopf b[data-huerde]{color:var(--tinte)}
 .zne-weg-kopf b[data-nicht]{color:var(--tx-muted);font-weight:600}
 .zne-werte{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.125rem .75rem;font-size:var(--fs-sm);line-height:1.35}
 .zne-werte dt{color:var(--tx-muted)}
@@ -49,6 +52,7 @@ export const ZNE_CSS = `
 .zne-klappen>details[open]{flex:1 0 100%}
 .zne-mehr>summary{display:flex;align-items:center;min-height:2.75rem;color:var(--akzent-tx);font-weight:650;cursor:pointer}
 .zne-mehr>:not(summary)+*{margin-top:.5rem}
+.zne-mehr>.zne-knopf{display:flex;width:100%}
 .zne-mehr li+li{margin-top:.375rem}
 .zne-reihen{border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);min-width:0}
 .zne-reihe{padding:.75rem .875rem;overflow-wrap:anywhere}
@@ -58,7 +62,7 @@ export const ZNE_CSS = `
 .zne-reihe small{display:block;font-size:var(--fs-sm);color:var(--tx-body)}
 .zne .zne-ruhe{padding:.875rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);color:var(--tx-body)}
 .zne .zne-nicht{padding:.625rem .875rem;border:1px dashed var(--st-warn);border-radius:.875rem;color:var(--tx-body);font-size:var(--fs-sm)}
-@media (min-width:45rem){.zne-innen .zne-knopf:not([data-art=text]){align-self:flex-start;min-width:14rem}}
+@media (min-width:45rem){.zne-innen .zne-knopf:not([data-art=text]){align-self:flex-start;min-width:14rem}.zne-mehr>.zne-knopf{width:fit-content}}
 @media (min-width:75rem){.zne{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:1.5rem}}
 `;
 export function stilSetzen(doc = typeof document !== "undefined" ? document : null) {

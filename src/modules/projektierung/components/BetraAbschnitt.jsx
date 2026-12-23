@@ -7,11 +7,11 @@
 //  il ne change aucune valeur du plan. Tout ce qui est saisi tient dans UN
 //  champ du dossier : `optionen.betra`, écrit en entier.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import ZeitFeld from "../../../components/ZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de type="time" natif
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { pdfjsLaden } from "../../../lib/pdfjsLaden.js";
-import { SPERR_ART, betraAbgleich, betraIstLeer, betraNormal } from "../betra.js";
+import { SPERR_ART, betraAbgleich, betraIstLeer, betraNormal, betraBehalten } from "../betra.js";
 import { betraPdfLesen } from "../betraLesen.js";
 import { mitPdfWorker } from "../pdfWorker.js";
 import { lfAbschnitt1An } from "../schalter.js";
@@ -46,6 +46,9 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
   const zeileNeu = (liste) => schreiben({ ...betra, [liste]: [...betra[liste], {}] });
   const zeileWeg = (liste, i) => schreiben({ ...betra, [liste]: betra[liste].filter((_, j) => j !== i) });
 
+  const frisch = useRef({ betra, setzen });
+  useEffect(() => { frisch.current = { betra, setzen }; });
+
   async function pdfLesen(datei) {
     if (!datei) return;
     setLaeuft(true);
@@ -54,20 +57,26 @@ export function BetraAbschnitt({ plan, modell, optionen, setzen, haus, schichten
       const bytes = await datei.arrayBuffer();
       const r = await mitPdfWorker(pdfjs, (worker) => betraPdfLesen(pdfjs, bytes, { worker, ...(lfAbschnitt1An() ? { lfErweitert: true } : {}) }));
       // Ce qui est déjà saisi reste : la lecture ne remplit que les champs vides
-      // et ajoute ses lignes à la suite.
+      // et ajoute ses lignes à la suite (une ligne déjà là, à l'identique, ne se double pas).
       const g = r.betra;
-      schreiben({
-        ...betra,
-        nummer: betra.nummer || g.nummer,
-        gueltigVon: betra.gueltigVon || g.gueltigVon, gueltigVonZeit: betra.gueltigVonZeit || g.gueltigVonZeit,
-        gueltigBis: betra.gueltigBis || g.gueltigBis, gueltigBisZeit: betra.gueltigBisZeit || g.gueltigBisZeit,
-        sperrungen: [...betra.sperrungen, ...g.sperrungen], gleise: [...betra.gleise, ...g.gleise],
-        langsamfahrstellen: [...betra.langsamfahrstellen, ...g.langsamfahrstellen],
-        arbeitszeit: betra.arbeitszeit || g.arbeitszeit, berichtigung: betra.berichtigung || g.berichtigung,
-        ohneLa: betra.ohneLa || g.ohneLa, keineWarnung: betra.keineWarnung || g.keineWarnung, gleisabstandM: betra.gleisabstandM || g.gleisabstandM,
-      });
+      // L'état d'AUJOURD'HUI : le dossier a pu changer pendant la lecture du fichier.
+      const { betra: jetzt, setzen: jetztSetzen } = frisch.current;
+      const dazu = (alt, neu) => { const da = new Set(alt.map((x) => JSON.stringify(leerZuNull(x)))); return [...alt, ...neu.filter((x) => !da.has(JSON.stringify(leerZuNull(x))))]; };
+      const behalten = betraBehalten(jetzt, g);
+      const angenommen = jetztSetzen ? jetztSetzen("betra", zumSpeichern({
+        ...jetzt,
+        nummer: jetzt.nummer || g.nummer,
+        gueltigVon: jetzt.gueltigVon || g.gueltigVon, gueltigVonZeit: jetzt.gueltigVonZeit || g.gueltigVonZeit,
+        gueltigBis: jetzt.gueltigBis || g.gueltigBis, gueltigBisZeit: jetzt.gueltigBisZeit || g.gueltigBisZeit,
+        sperrungen: dazu(jetzt.sperrungen, g.sperrungen), gleise: dazu(jetzt.gleise, g.gleise),
+        langsamfahrstellen: dazu(jetzt.langsamfahrstellen, g.langsamfahrstellen),
+        arbeitszeit: jetzt.arbeitszeit || g.arbeitszeit, berichtigung: jetzt.berichtigung || g.berichtigung,
+        ohneLa: jetzt.ohneLa || g.ohneLa, keineWarnung: jetzt.keineWarnung || g.keineWarnung, gleisabstandM: jetzt.gleisabstandM || g.gleisabstandM,
+      })) : false;
       setUnklar(r.unklar);
-      setGelesen(r.hinweise);
+      setGelesen([...behalten, ...r.hinweise]);
+      // Refusé par le dossier (trop gros, plus en Entwurf) : le refus est déjà dit, rien n'est « übernommen ».
+      if (angenommen === false) { if (toast) toast(tt("Das Dokument wurde gelesen, die Angaben wurden aber nicht in das Dossier übernommen.")); return; }
       if (toast) toast(r.erkannt ? `${tt("Aus dem Dokument übernommen")}: ${r.erkannt}. ${tt("Bitte jede Angabe prüfen.")}` : tt("Im Dokument wurde nichts sicher erkannt, die Angaben sind von Hand einzutragen."));
     } catch { if (toast) toast(tt("Das Dokument konnte nicht gelesen werden.")); } finally { setLaeuft(false); }
   }

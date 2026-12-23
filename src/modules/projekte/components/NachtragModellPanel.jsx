@@ -25,7 +25,7 @@ import { nachtragNaechste } from "../nachtrag.js";
 import { mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";
 import { modellStand, modellSchritte, ntAntragZuNachtrag, naechsteNtNr, MODELL_STATUS, brutto, preiseFixFuer, modellStatus } from "../nachtragModell.js";
 import { LnErfassen, LnRechnungNrFeld, RechnungsSchluesselFeld } from "./LvLosePanel.jsx";   // revue M3 (M2) : les saisies de LosBlock, réutilisées
-import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
+import AbrufVorschlaege from "./AbrufVorschlaege.jsx"; import AbrufRechnungVorschlag from "./AbrufRechnungVorschlag.jsx"; import { lnAbrufVorschlagAn } from "../../../lib/lv/lnAbrufTabelle.js";   // D1 branché (M10 06.12, clé projekte:ln_abruf_vorschlag_1204, AUS = hier)
 import { lvRechnungenLesen, lvImportieren, fuerSchirm, modellNachtraege } from "../nachtragModellSchirm.js";
 import TrackerCockpit from "./TrackerCockpit.jsx";
 import TrackerAlarm from "./TrackerAlarm.jsx";
@@ -336,7 +336,7 @@ export default function NachtragModellPanel({ projekt = {}, darf = false, darfNa
             {darf && (() => { const appLos = (projekt.lose || []).find((l) => l && l.id === t.losId) || {}; const ohneRe = (appLos.abrufe || []).map((a, j) => [a, j]).filter(([a]) => a && !a.rechnungNr); return (
               <div data-testid="nm-ln-erfassung">
                 {ohneRe.length > 0 && <ul className="kf-liste pj-abstand" data-testid="nm-ohne-rechnung">{ohneRe.map(([a, j]) => (
-                  <li key={j} className="kf-item-z" style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", minHeight: 44 }}><b>{a.ln || `LN ${j + 1}`}</b><span className="fns">{tt("ohne Rechnung")}</span><LnRechnungNrFeld a={a} i={j} onLos={onLos(t.losId)} /></li>))}</ul>}
+                  <li key={j} className="kf-item-z" style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center", minHeight: 44 }}><b>{a.ln || `LN ${j + 1}`}</b><span className="fns">{tt("ohne Rechnung")}</span><AbrufRechnungVorschlag a={a} projektId={projekt.id} onLos={onLos(t.losId)} /><LnRechnungNrFeld a={a} i={j} onLos={onLos(t.losId)} /></li>))}</ul>}
                 <RechnungsSchluesselFeld losId={t.losId} schluessel={appLos.rechnungsSchluessel} onLos={onLos(t.losId)} />
                 {lnAbrufVorschlagAn() && <AbrufVorschlaege projekt={projekt} losId={t.losId} positionen={(appLos.positionen || []).filter(Boolean)} onLos={onLos(t.losId)} />}
                 <LnErfassen premium={prem} los={{ positionen: (appLos.positionen || []).filter(Boolean) }} onSpeichern={(abruf) => onLos(t.losId)((l) => ({ ...l, abrufe: [...(l.abrufe || []), abruf] }))} />
