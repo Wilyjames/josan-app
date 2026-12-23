@@ -24,7 +24,7 @@ export const roh = { weeks, sd,
   projekte: { projekte: [{ id: "p1", titel: "Auftrag Muster" }], nachtraege: [{ id: "n1", projektId: "p1", betreff: "Mehr Stunden", status: "erfasst" }] },
   lvStand: { lose: 2, alarmLose: 1, ueber: 0, knappster: { projekt: "Auftrag Muster", los: "7", restQuote: 0.12 } },
   statistik: { alleKosten: [{ id: "c1" }], zuordnungen: {} }, durchfuehrung: {}, ketten: [], varianten: [],
-  lehren: [{ id: "l1", bereich: "ln", text: "Kunde A will die Uhrzeit auf dem LN", geltung: { kunde: "Kunde A" }, ereignisse: [{ art: "angelegt", am: "2026-12-01T08:00:00.000Z", rang: 1 }] }],
+  lektionen: [{ id: "l1", bereich: "ln", baustelle: "Musterstadt Nord", text: "Kunde A will die Uhrzeit auf dem LN", stand: "treffen" }, { id: "l2", bereich: "material", baustelle: "Probedorf", text: "Zweites Funkgerät", stand: "treffen" }, { id: "l3", bereich: "ln", text: "unklar", stand: "unklar" }],
   befunde: [{ id: "s1", titel: "Fahrkosten zu hoch", baustelle: "Probedorf", status: "offen", frist: "2026-12-20" }, { id: "s2", titel: "Alt", status: "abgeschlossen" }],
   ukRoh: { entscheidungen: [{ id: "e1", baustelle: "Probedorf", mitarbeiterName: "Bo Muster", wahl: "unterkunft" }, { id: "e2", baustelle: "Musterstadt Nord", mitarbeiterName: "Ada Beispiel", zurueckgenommen: true }],
     kandidaten: [{ id: "q1", baustelle: "Probedorf", mitarbeiterName: "Bo Muster", von: "2026-12-23", bis: "2026-12-24" }, { id: "q2", baustelle: "Musterstadt Nord", mitarbeiterName: "Ada Beispiel", von: "2026-12-24", bis: "2026-12-26" }, { id: "q3", baustelle: "Alt", mitarbeiterName: "Cem Vorlage", von: "2026-11-01", bis: "2026-11-02" }] }, fehler: [], radar: { gelesen: true, gemessen: false } };

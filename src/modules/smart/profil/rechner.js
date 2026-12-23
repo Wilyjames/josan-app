@@ -25,7 +25,6 @@ import { arbeitsliste } from "../../durchfuehrung/logic.js";
 import { offeneVorschlaege } from "../../statistik/logic.js";
 import { planBedarfWoche } from "../../material/wochenRueckblick.js";
 import { schichtBereitsFreigegeben, doppelbelegSignale } from "../../kraftstoff/logic.js";
-import { baustellenDerWoche, lektionenFuerLage } from "../../erfahrung/lageQuellen.js";
 import { lvCockpitStand } from "../../projekte/lvCockpit.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
 
@@ -312,13 +311,18 @@ function nachtraegeWarten(k) {
   return { ...mehrzahl(k.projekte.nachtraege.filter((n) => n && !n.geloescht && txt(n.status) === "eingereicht").map((n) => satz(n.betreff)), "info") };
 }
 /** Le Los qui a le moins de reste : un pourcentage, aucun montant. */
+/** `lvCockpitStand`, Los par Los, le plus serré d'abord. */
+const losStaende = (p) => (!p || !Array.isArray(p.projekte) ? [] : p.projekte.filter((x) => x && Array.isArray(x.lose))
+  .flatMap((x) => x.lose.map((los) => lvCockpitStand({ ...p, projekte: [{ ...x, lose: [los] }] }))).filter((s) => s && s.knappster).sort((a, b) => a.knappster.restQuote - b.knappster.restQuote));
 const losRest = (q) => satz(q.projekt, `Los ${q.los}`, q.restQuote < 0 ? "über dem Soll" : `noch ${Math.round(q.restQuote * 100)} % übrig`);
 function losKnapp(k) {
   const s = k.lvStand;
   if (s === undefined) return null;
   if (!s) return { zahl: 0, punkte: ["Kein Auftrag mit LV"], ton: "ok" };
-  const q = s.knappster;
-  return { zahl: s.alarmLose, ton: s.ueber ? "rot" : s.alarmLose ? "gelb" : "ok", punkte: q ? [losRest(q)] : [] };
+  // Les Lose nommés sont ceux qui sont comptés : un Los peut avoir du reste au total et UNE position presque épuisée.
+  const knapp = losStaende(k.projekte).filter((x) => x.alarmLose);
+  const punkte = knapp.length ? knapp.map((x) => [losRest(x.knappster), x.alarmPositionen ? `${x.alarmPositionen} ${x.alarmPositionen === 1 ? "Position" : "Positionen"} knapp` : ""].filter(Boolean).join(" · ")) : s.alarmLose && s.knappster ? [losRest(s.knappster)] : [];
+  return { zahl: s.alarmLose, ton: s.ueber ? "rot" : s.alarmLose ? "gelb" : "ok", punkte };
 }
 function kostenOffen(k) {
   const s = k.statistik;
@@ -331,8 +335,7 @@ function kostenOffen(k) {
 function sollIst(k) {
   const p = k.projekte;
   if (!p || !Array.isArray(p.projekte)) return null;
-  const l = p.projekte.filter((x) => x && Array.isArray(x.lose)).flatMap((x) => x.lose.map((los) => lvCockpitStand({ ...p, projekte: [{ ...x, lose: [los] }] })))
-    .filter((s) => s && s.knappster).map((s) => s.knappster).sort((a, b) => a.restQuote - b.restQuote);
+  const l = losStaende(p).map((s) => s.knappster);
   return { zahl: l.length, ton: l.length ? "info" : "ok", punkte: l.map(losRest) };
 }
 /** Les constats posés en Statistik et pas encore clos. */
@@ -374,12 +377,10 @@ function bettenKandidaten(k, f) {
     && !u.entscheidungen.some((e) => e && !e.zurueckgenommen && gleich(e.baustelle, c.baustelle) && (c.mitarbeiterId && e.mitarbeiterId ? c.mitarbeiterId === e.mitarbeiterId : gleich(e.mitarbeiterName, c.mitarbeiterName))));
   return mehrzahl(l.sort((a, b) => txt(a.von).localeCompare(txt(b.von))).map((c) => satz(c.mitarbeiterName, c.baustelle, c.von ? `ab ${tagKurz(c.von)}` : "")), "gelb");
 }
-/** Les leçons gardées qui valent pour les chantiers de la semaine regardée. */
-function lektionen(k, f) {
-  if (!Array.isArray(k.lehren) || !Array.isArray(k.weeks)) return null;
-  const woche = k.weeks.find((w) => w && w.monday && [0, 1, 2, 3, 4, 5, 6].some((i) => { const d = dayDate(w.monday, i); return d && isoDay(d) === f.tag; }));
-  const l = lektionenFuerLage(k.lehren, { baustellen: baustellenDerWoche(woche) }).filter((x) => x.stand === "treffen" && (k.profil !== "lnb" || x.bereich === "ln"));
-  return mehrzahl(l.map((x) => satz(x.baustelle, x.text)), "info");
+/** Les leçons gardées qui valent pour les chantiers de la semaine : la liste que la Lage compte déjà (`lektionen` de la coque). */
+function lektionen(k) {
+  if (!Array.isArray(k.lektionen)) return null;
+  return mehrzahl(k.lektionen.filter((x) => x && x.stand === "treffen" && (k.profil !== "lnb" || x.bereich === "ln")).map((x) => satz(x.baustelle, x.text)), "info");
 }
 
 // ---------- Smart ----------

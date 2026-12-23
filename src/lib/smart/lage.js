@@ -257,7 +257,7 @@ function lageMitSmart(profil, welt, q, jetzt, basis) {
   return {
     ...basis,
     // S3-PROFILE (23.12, clé josan:zwilling_eins_1223) : le monde déjà jugé, pour « Dein Tag » ; AUS : absent.
-    ...(zwillingEinsAn() ? { profilWelt: { welt, ketten: q.ketten, varianten: q.varianten } } : null),
+    ...(zwillingEinsAn() ? { profilWelt: { welt, ketten: q.ketten, varianten: q.varianten, lektionen: q.lektionen } } : null),
     ...(ketteKompassAktiv(welt, q) ? { ketten: kettenLage(profil, q.ketten) } : null),
     // SMART CH8 : les propositions de chaîne des échéances, pour CE profil —
     // absentes quand l'interrupteur est AUS ; `null` = aucune source lue.
