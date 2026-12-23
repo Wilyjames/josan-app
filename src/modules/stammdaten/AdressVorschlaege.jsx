@@ -7,7 +7,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js"; import { weekEinsaetze } from "../../lib/woche.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
-import { adressVorschlaege, einsaetzeAus, herkunft, personenDer, wahlAusPunkt } from "./adressVorschlaege.js"; import { entfernungenMessen, folgeSatz, werkzeug, zahl } from "./adressEntfernungen.js";
+import { adressVorschlaege, einsaetzeAus, herkunft, personenDer, wahlAusPunkt } from "./adressVorschlaege.js"; import { entfernungenMessen, folgeSatz, werkzeug, zahl } from "./adressEntfernungen.js"; import "./adressVorschlaege.css";
 
 const anfragenLesen = async () => { const { sGetStand } = await import("../../lib/storage.js"), { wert, gefallen } = await sGetStand("state:fuelreq", null); return gefallen ? null : (wert && Array.isArray(wert.anfragen) ? wert.anfragen : []); };
 
@@ -39,16 +39,16 @@ export default function AdressVorschlaege({ zeilen = [], weeks = [], stammdaten 
     } catch { if (lebt.current) setAus((a) => ({ ...a, [z.name]: "nichts" })); }
   };
   const offen = liste.filter((z) => !zeile[z.name]), sicht = alle ? offen : offen.slice(0, 5), getan = Object.entries(zeile);
-  const wahl = (name, w) => <div key={w.text} className="reihe" data-anker="adress-vorschlag.wahl"><span className="grow"><b>{w.text}</b><span className="fns" style={{ display: "block" }}>{herkunft(w)}</span></span><button type="button" className="btn-ghost sm" onClick={() => ja(name, w)} aria-label={`${name}: ${w.text} ${tt("übernehmen")}`}>{tt("Übernehmen")}</button></div>;
+  const wahl = (name, w) => <div key={w.text} className="av-z" data-anker="adress-vorschlag.wahl"><span><span className="av-t">{w.text}</span><span className="av-d">{herkunft(w)}</span></span><button type="button" className="btn-ghost" onClick={() => ja(name, w)} aria-label={`${name}: ${w.text} ${tt("übernehmen")}`}>{tt("Übernehmen")}</button></div>;
   return (
-    <section className="card stk" data-anker="adress-vorschlag" aria-label={tt("Adressen, die schon in der App stehen")}>
-      <div className="reihe"><span className="grow"><b>{ohne === 1 ? tt("1 Baustelle hat keine Adresse.") : `${ohne} ${tt("Baustellen haben keine Adresse.")}`}</b><span className="fns" style={{ display: "block" }}>{tt("Ohne Adresse kennt die App keine Entfernung, kein Fahrgeld und keinen Bedarf an Betten.")}</span></span>
+    <section className="card adr-vor" data-anker="adress-vorschlag" aria-label={tt("Adressen, die schon in der App stehen")}>
+      <div className="av-z av-kopf"><span><span className="av-t">{ohne === 1 ? tt("1 Baustelle hat keine Adresse.") : `${ohne} ${tt("Baustellen haben keine Adresse.")}`}</span><span className="av-d">{tt("Ohne Adresse kennt die App keine Entfernung, kein Fahrgeld und keinen Bedarf an Betten.")}</span></span>
         {stand !== "da" && <button type="button" className="btn-ghost" disabled={stand === "liest"} onClick={suchen} data-anker="adress-vorschlag.suchen">{stand === "liest" ? tt("Wird gesucht …") : tt("Bekannte Adressen suchen")}</button>}</div>
-      {stand === "da" && <div className="hint" role="status">{offen.length ? `${zahl(offen.length, "Baustelle", "Baustellen")}: ${tt("Eine Adresse steht schon woanders in der App. Bitte einzeln ansehen und übernehmen.")}` : tt("Für die übrigen Baustellen steht nirgends in der App eine Adresse. Bitte unten eintragen.")}{anfragen === null ? ` ${tt("Die Tankanfragen sind nicht gelesen: Dort können weitere stehen.")}` : ""}</div>}
-      {getan.map(([name, s]) => <div key={name} className="reihe" role="status" data-anker="adress-vorschlag.getan"><b>{name}</b><span className="grow">{folgeSatz(s)}</span>{s.phase === "fehler" && <button type="button" className="btn-ghost sm" onClick={() => setZeile((z) => { const n = { ...z }; delete n[name]; return n; })}>{tt("Verstanden")}</button>}</div>)}
-      {sicht.map((z) => { const l = aus[z.name]; return <div key={z.name} className="stk" data-anker="adress-vorschlag.baustelle"><div><b>{z.name}</b> <span className="fns">{zahl(z.einsaetze, "Einsatz", "Einsätze")}</span></div>
+      {stand === "da" && <p className="av-satz" role="status">{offen.length ? `${offen.length === 1 ? tt("Für 1 Baustelle") : `${tt("Für")} ${offen.length} ${tt("Baustellen")}`} ${tt("steht schon woanders in der App eine Adresse. Stimmt sie, übernimm sie.")}` : tt("Für die übrigen Baustellen steht nirgends in der App eine Adresse. Bitte unten eintragen.")}{anfragen === null ? ` ${tt("Die Tankanfragen sind nicht gelesen: Dort können weitere stehen.")}` : ""}</p>}
+      {getan.map(([name, s]) => <div key={name} className="av-b" data-anker="adress-vorschlag.getan"><div className="av-z" role="status"><span><span className="av-t">{name}</span><span className="av-d">{folgeSatz(s)}</span></span>{s.phase === "fehler" && <button type="button" className="btn-ghost" onClick={() => setZeile((z) => { const n = { ...z }; delete n[name]; return n; })}>{tt("Verstanden")}</button>}</div></div>)}
+      {sicht.map((z) => { const l = aus[z.name]; return <div key={z.name} className="av-b" data-anker="adress-vorschlag.baustelle"><div className="av-name">{z.name} · {zahl(z.einsaetze, "Einsatz", "Einsätze")}</div>
         {[...(l && l.text ? [l] : []), ...z.wahl.slice(0, 3)].map((w) => wahl(z.name, w))}
-        {z.links.length > 0 && !(l && l.text) && (l === "nichts" ? <div className="fns">{tt("Hinter dem Kartenlink im Treffpunkt wurde keine Adresse gefunden.")}</div> : <button type="button" className="linkbtn" disabled={l === "sucht"} onClick={() => link(z)}>{l === "sucht" ? tt("Der Kartenlink wird gelesen …") : tt("Adresse aus dem Kartenlink im Treffpunkt lesen")}</button>)}
+        {z.links.length > 0 && !(l && l.text) && (l === "nichts" ? <div className="av-d">{tt("Hinter dem Kartenlink im Treffpunkt wurde keine Adresse gefunden.")}</div> : <button type="button" className="linkbtn" disabled={l === "sucht"} onClick={() => link(z)}>{l === "sucht" ? tt("Der Kartenlink wird gelesen …") : tt("Adresse aus dem Kartenlink im Treffpunkt lesen")}</button>)}
       </div>; })}
       {offen.length > sicht.length && <button type="button" className="linkbtn" onClick={() => setAlle(true)}>{`${tt("Weitere zeigen")} (${offen.length - sicht.length})`}</button>}
     </section>
