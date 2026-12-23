@@ -24,6 +24,8 @@
   --tp-fs-klein:12px;
   --tp-fs-mini:11px;
 }
+/* CSS-TELEFON 23.12 : au téléphone, rien sous 12 (heure, compteur, titres de groupe) */
+@media (max-width:640px){#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis]{--tp-fs-mini:12px}}
 
 [data-theme=dark] #komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette#komm-maquette.teamapp[data-tp-basis]{--tp-badge-bg:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 34%,var(--flaeche));--tp-badge-fg:color-mix(in srgb,var(--wa-knopf,var(--akzent)) 35%,var(--tinte));--tp-hover:color-mix(in srgb,var(--tinte) 6%,transparent)}
 
