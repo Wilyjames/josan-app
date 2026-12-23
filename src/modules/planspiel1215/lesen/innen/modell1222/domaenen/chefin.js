@@ -30,5 +30,5 @@ export function modell(ein = {}) {
   ];
   const nachtraege = liste(N).filter((n) => txt(n.id) && n.status === "eingereicht").map((n) => ({ ...nachtragObjekt(k, n), stufe: "entscheidung" }));
   for (const t of teile) for (const w of t.nichtGelesen) k.fehlt(w);
-  return modellBauen(k, { frage: "Was wartet auf meine Entscheidung?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte: [...nachtraege, ...teile.flatMap((t) => t.objekte)] });
+  return modellBauen(k, { frage: "Was wartet auf meine Entscheidung?", stufen: STUFEN, leer: "chefin", ausgang: AUSGANG, orte: INHALT_ORT, objekte: [...nachtraege, ...teile.flatMap((t) => t.objekte)] });
 }

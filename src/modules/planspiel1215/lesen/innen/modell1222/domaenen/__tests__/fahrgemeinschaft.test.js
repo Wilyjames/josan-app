@@ -11,7 +11,7 @@ const [A, B, C, D] = [p("m1", "Anna Muster"), p("m2", "Bert Beispiel"), p("m3", 
 const fg = (id, x = {}) => ({ id, datum: "2026-12-23", baustelle: "BS Nord", fahrer: A, mitfahrer: [B], plaetze: 4, fahrzeugId: "f1", status: "Bestätigt", abfahrtZeit: "05:00", treffpunkt: "Geheimstraße 1", empfangen: { m2: "2026-12-21T10:00:00Z" }, ...x });
 const sch = (ma, datum, baustelle = "bs1", bis = "15:00") => ({ ma, datum, baustelle, baustelleName: baustelle === "bs1" ? "BS Nord" : "BS Süd", von: "07:00", bis, abwesend: null });
 const Q = (x = {}) => ({
-  fahrgemeinschaften: [fg("a")], vorschlaege: [], probleme: [], fahrten: [],
+  fahrgemeinschaften: [fg("a")], vorschlaege: [], probleme: [], fahrten: [], autos: [], fzZuordnungen: [], scheine: ["m1", "m2", "m3", "m4"].map((maId) => ({ maId, eingetragen: true, gueltigBis: "2030-01-01" })),
   fahrzeuge: [{ id: "f1", kennzeichen: "KS-XX 1", tuevBis: "2027-05-01", status: "verfuegbar" }, { id: "f2", kennzeichen: "KS-XX 2", tuevBis: "2026-12-22", status: "verfuegbar" }, { id: "f3", kennzeichen: "KS-XX 3", status: "werkstatt" }],
   schichten: [sch("m1", "2026-12-23"), sch("m2", "2026-12-23")], baustellen: [{ id: "bs1", name: "BS Nord" }, { id: "bs2", name: "BS Süd" }], mitarbeiter: [A, B, C, D].map((m) => ({ id: m.maId, name: m.name })), ...x,
 });
@@ -79,6 +79,16 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
     expect(ohne.objekte.some((o) => o.id.startsWith("ohnefahrt"))).toBe(false);
     expect(ohne.nichtGelesen).toEqual(["Von Hand eingetragene Fahrten"]);
   });
+  it("« Auto » du Wochenplan : cette personne conduit elle-même, elle n'attend aucune Fahrt ; les autres voient la voiture de leur Schicht", () => {
+    const q = { fahrgemeinschaften: [], schichten: [sch("m1", "2026-12-23"), sch("m2", "2026-12-23")], autos: [{ datum: "2026-12-23", baustelle: "bs1", ma: "m1" }] };
+    const m = modell({ gelesen: Q(q), ...O }); haeltVertrag(m);
+    const s = finde(m, "selbstfahrt:2026-12-23:bs1"), o = finde(m, "ohnefahrt:2026-12-23:bs1");
+    expect(s).toMatchObject({ stufe: "abfahrt", zustand: "ok", stunden: 8 }); expect(o).toMatchObject({ stufe: "bedarf", zustand: "offen", stunden: 8 }); expect(o.bedingungen).toHaveLength(1); expect(o.grund).toMatch(/fährt mit Auto zur selben Schicht/);
+    const allein = modell({ gelesen: Q({ ...q, schichten: [sch("m1", "2026-12-23")] }), ...O }); expect(allein.objekte.some((x) => x.id.startsWith("ohnefahrt"))).toBe(false);
+    expect(finde(modell({ gelesen: Q({ ...q, scheine: [] }), ...O }), "selbstfahrt:2026-12-23:bs1")).toMatchObject({ zustand: "offen", verantwortlich: "Fuhrpark" });
+    expect(finde(modell({ gelesen: Q({ ...q, scheine: [{ maId: "m1", eingetragen: true, gueltigBis: "2026-12-22" }] }), ...O }), "selbstfahrt:2026-12-23:bs1").zustand).toBe("blockiert");
+    const ng = modell({ gelesen: Q({ ...q, autos: undefined }), ...O }); expect(ng.nichtGelesen).toEqual(["Auto im Wochenplan"]); expect(finde(ng, "ohnefahrt:2026-12-23:bs1").grund).toBe("Ob sie selbst anreisen, wurde nicht gelesen.");
+  });
   it("problèmes : ouvert se clarifie, clarifié se rouvre", () => {
     const m = modell({ gelesen: Q({ probleme: [{ id: "p1", fgId: "a", typ: "fahrer_ausgefallen", text: "geheim", status: "offen", ts: "2026-12-21T08:00:00Z" }, { id: "p2", fgId: "a", typ: "sonstiges", status: "geklaert" }, { id: "p3", fgId: "alt", status: "geklaert" }] }), ...O });
     haeltVertrag(m);
@@ -89,7 +99,7 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
   });
   it("rien lu, sans droit, sans profil, un Mitarbeiter", () => {
     const leer = modell({ ...O }); haeltVertrag(leer);
-    expect(leer.objekte).toEqual([]); expect(leer.nichtGelesen).toHaveLength(7);
+    expect(leer.objekte).toEqual([]); expect(leer.nichtGelesen).toHaveLength(10);
     expect(modell({ gelesen: Q(), ...O, rechte: [] }).verweigert).toBe(true);
     expect(JSON.stringify(modell({ gelesen: Q(), ...O, profil: null }))).not.toMatch(/Anna M|Bert B/);
     const ich = modell({ gelesen: Q({ fahrgemeinschaften: [fg("a"), fg("b", { fahrer: C, mitfahrer: [D] })] }), ...O, profil: "mitarbeiter", selbst: "m2" });

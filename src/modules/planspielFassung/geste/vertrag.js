@@ -1,0 +1,62 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG · GESTE — LE MESSAGE « In der App übernehmen » (page → app) et sa réponse (app → page). PUR.
+//  La page n'écrit rien : elle dit seulement QUEL chemin la personne a choisi. L'app relit tout, montre sa liste, un humain dit Ja.
+//
+//    page → app : { kanal, v: 1, art: "uebernehmen", ruf, titel, grund?, stand?, schichten: [SCHICHT], faelltAus?: [AUSFALL], offen?: [OFFEN] }
+//      ruf       : un identifiant du geste, choisi par la page ; la réponse le répète
+//      SCHICHT   : { id: "<week.tag>|<block>|<tag 0–6>", bau, von?, personen: [{ name, id?, funktion }], bleiben?: [Name], fahrzeug?: { name, id?, fahrer?, fahrerId? } }
+//      AUSFALL   : { name, id?, von: "JJJJ-MM-TT", bis }   qui manque dans la Probe sans absence enregistrée
+//      OFFEN     : { profil, text }                       ce que la Probe laisse à faire (lit, matériel …) : devient UNE Aufgabe par profil
+//    app → page : { kanal, v: 1, art: "stand", ruf, stand: "offen"|"zu"|"ganz"|"teilweise"|"nichts"|"zurueck"|"abgelehnt", satz }
+//  AN_MARKE = "1" dans sessionStorage : l'app écoute ; sans elle la page ne montre pas le bouton (clé AUS : la page d'hier).
+//  Le vrai résultat (qui est inscrit où) arrive dans la ville par le direct, jamais par ce message.
+//  Une page pleine (pas dans l'app) pose { am: ms, geste: le même objet } sous ABLAGE dans sessionStorage, puis ouvre ZIEL ; l'app le prend une fois.
+// ============================================================
+export const KANAL = "josan-planspiel", VERSION = 1, ABLAGE = "josan-planspiel-geste", AN_MARKE = "josan-planspiel-geste-an", ZIEL = "/?ort=%2Fmein_zwilling", ALT_NACH_MS = 10 * 60000;
+export const PROFILE = Object.freeze(["einsatzleiter", "teamleiter", "projektmanager", "fuhrpark", "fahrgemeinschaft", "material", "lnb", "verwaltung", "qm", "unterkunft", "kraftstoff", "statistiker", "chefin"]);   // jamais la paie
+const MAX = 60, TAG = /^\d{4}-\d{2}-\d{2}$/;
+const text = (v, n = 200) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
+const liste = (v, n = MAX) => (Array.isArray(v) ? v.slice(0, n) : []);
+const nein = (grund) => ({ ok: false, grund });
+
+/** « 21.12-27.12.26|3|1 » → { weekTag, block, tag } ; sinon null. */
+export function ort(id) {
+  const m = /^([^|]{3,40})\|(\d{1,3})\|([0-6])$/.exec(typeof id === "string" ? id : "");
+  return m ? { weekTag: m[1], block: Number(m[2]), tag: Number(m[3]) } : null;
+}
+const person = (p) => (p && typeof p === "object" && text(p.name) ? { name: text(p.name), id: text(p.id), funktion: text(p.funktion) } : null);
+
+/** Le message, relu champ par champ : rien d'inconnu ne passe. → { ok: true, wahl } | { ok: false, grund } */
+export function wahlLesen(roh) {
+  if (!roh || typeof roh !== "object" || roh.kanal !== KANAL || roh.art !== "uebernehmen") return nein("Das ist keine Übernahme.");
+  if (roh.v !== VERSION) return nein("Das Planspiel ist eine andere Fassung als die App. Bitte neu laden.");
+  const ruf = text(roh.ruf, 80);
+  if (!ruf) return nein("Die Übernahme hat keine Kennung.");
+  if (Array.isArray(roh.schichten) && roh.schichten.length > MAX) return nein(`Zu viele Schichten auf einmal (${roh.schichten.length}, höchstens ${MAX}).`);   // jamais une moitié en silence
+  const schichten = [];
+  for (const s of liste(roh.schichten)) {
+    const o = ort(s && s.id), personen = liste(s && s.personen, 40).map(person);
+    if (!o || personen.includes(null)) return nein("Eine Schicht der Übernahme ist nicht lesbar. Nichts wurde geöffnet.");
+    const f = s.fahrzeug && typeof s.fahrzeug === "object" && text(s.fahrzeug.name) ? { name: text(s.fahrzeug.name), id: text(s.fahrzeug.id), fahrer: text(s.fahrzeug.fahrer), fahrerId: text(s.fahrzeug.fahrerId) } : null;
+    schichten.push({ id: s.id, ...o, bau: text(s.bau), von: Number.isFinite(s.von) ? s.von : null, personen, bleiben: Array.isArray(s.bleiben) ? s.bleiben.map((x) => text(x)).filter(Boolean) : null, fahrzeug: f });
+  }
+  const faelltAus = liste(roh.faelltAus).filter((x) => x && text(x.name) && TAG.test(x.von) && TAG.test(x.bis)).map((x) => ({ name: text(x.name), id: text(x.id), von: x.von, bis: x.bis }));
+  const offen = liste(roh.offen).filter((x) => x && PROFILE.includes(x.profil) && text(x.text)).map((x) => ({ profil: x.profil, text: text(x.text) }));
+  if (!schichten.length && !offen.length) return nein("Dieser Weg hat keinen Schritt, den die App machen kann.");
+  return { ok: true, wahl: { ruf, titel: text(roh.titel, 120) || "Weg aus dem Planspiel", grund: text(roh.grund, 400), stand: text(roh.stand, 60), schichten, faelltAus, offen } };
+}
+/** Le message d'une page pleine, gardé dans sessionStorage : pris UNE fois, et seulement s'il est récent (dix minutes). Le trouver dit toujours ce qu'il en est. */
+export function ablageNehmen(sp, jetzt = Date.now()) {
+  let t; try { t = sp.getItem(ABLAGE); if (t) sp.removeItem(ABLAGE); } catch { return null; }
+  if (!t) return null;
+  let o; try { o = JSON.parse(t); } catch { return nein("Die Übernahme aus dem Planspiel ist nicht lesbar."); }
+  if (!o || !(jetzt - o.am >= 0 && jetzt - o.am < ALT_NACH_MS)) return nein("Die Übernahme aus dem Planspiel ist älter als zehn Minuten. Bitte wähle den Weg dort noch einmal.");
+  return wahlLesen(o.geste);
+}
+/** Vient-il de NOTRE page, dans un cadre de cette fenêtre ? Même origine, et le chemin de la page. */
+export function vonDerSeite(e, w = window) {
+  if (!e || !e.source || e.origin !== w.location.origin) return false;
+  const r = [...w.document.querySelectorAll("iframe")].find((x) => x.contentWindow === e.source);
+  try { return !!r && /^\/planspiel-fassung(\/|$)/.test(r.contentWindow.location.pathname); } catch { return false; }
+}
+export const antwort = (ruf, stand, satz = "") => ({ kanal: KANAL, v: VERSION, art: "stand", ruf: text(ruf, 80), stand, satz });

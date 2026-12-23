@@ -9,6 +9,7 @@
 //  Le compte du dehors et du Lager est celui de material/logic.js#artikelStand (le banc compare les deux).
 //  LES GESTES suivent l'état, comme MaterialVerfolgung.jsx et MaterialMiete.jsx.
 // ============================================================
+import { artikelFuerName } from "../../../../../material/materialName.js";
 import { stueck } from "./_belegeW2.js";
 import { verbrauchSoldiert, VERBRAUCH_SALDO_FELD } from "../../../../../material/verbrauchsart.js";
 import {
@@ -59,6 +60,7 @@ const G = {
   dochDa: ["material.fehlschlagAufheben", "Fehlschlag aufheben", "matverfolgung"],
   annahme: ["material.annahmeKorrigieren", "Annahme korrigieren", "matverfolgung"],
   pruefen: ["material.rueckgabeEntscheiden", "Rückgabe freigeben oder ablehnen", "matverfolgung"],
+  ablehnen: ["material.rueckgabeEntscheiden", "Rückgabe ablehnen", "matverfolgung"],
   neuEntscheiden: ["material.rueckgabeNeuEntscheiden", "Entscheidung ändern", "matverfolgung"],
   defekt: ["material.defektErledigen", "Reparatur buchen oder verschrotten", "material"],
   bestand: ["material.inventarFeld", "Bestand anpassen", "material"],
@@ -143,7 +145,9 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
   // 1 · ce dont la semaine a besoin, chantier par chantier
   const bedarf = new Map();
-  if (P.team) for (const b of liste(BD)) {
+  const imLager = [...artikel.values()];
+  if (P.team) for (const roh of liste(BD)) {
+    const b = istObj(roh) && !txt(roh.artikel) && txt(roh.text) ? { ...roh, artikel: txt((artikelFuerName(roh.text, imLager) || {}).id) || null } : roh;   // sans lien écrit : le nom, par la règle de l'app (materialVerlauf)
     const t = tagAus(b.datum), m = menge(b.menge), bid = txt(b.baustelle);
     if (!inWoche(t) || (tag && t < tag)) continue;
     const k = `${bid || "unbekannt"}|${txt(b.artikel) || norm(b.text)}`, e = bedarf.get(k) || { bid, artikel: txt(b.artikel) || null, text: txt(b.text), je: new Map() };
@@ -153,12 +157,28 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   }
   const lagerRest = new Map([...stand].map(([id, s]) => [id, s.imLager]));
   const nachTag = [...bedarf].map(([k, e]) => ({ k, ...e, erster: [...e.je.keys()].sort()[0] })).sort((a, b) => a.erster.localeCompare(b.erster) || a.k.localeCompare(b.k));
+  /** D'où l'article peut venir quand le Lager ne suffit pas : ce qu'une autre Baustelle a en plus de son propre besoin ces jours-là, puis ce
+   *  qu'une autre Baustelle rend avant le premier jour. Rien d'inventé : seulement les sorties et les besoins lus. */
+  const woher = (e, nm) => {
+    const s = stand.get(e.artikel); if (!s || !bauId) return { frei: [], spaeter: [] };
+    const tageE = [...e.je.keys()], brauchtDort = (bid, nur) => Math.max(0, ...nachTag.filter((x) => x.artikel === e.artikel && x.bid === bid).flatMap((x) => [...x.je].filter(([t]) => !nur || nur(t)).map(([, d]) => d.menge)));
+    const frei = [], spaeter = [];
+    for (const x of s.je.values()) {
+      const bid = bauId(x.name); if (!bid || bid === e.bid) continue;
+      const jetzt = rund(x.menge - brauchtDort(bid, (t) => t >= tageE.sort()[0])), letzter = nachTag.filter((y) => y.artikel === e.artikel && y.bid === bid).flatMap((y) => [...y.je.keys()]).sort().pop();
+      if (jetzt > 0) frei.push({ bid, name: x.name, menge: jetzt, frei: letzter && letzter < e.erster ? letzter : null });
+    }
+    // réservée d'abord pour un autre chantier dont le dernier jour est avant : elle suffit deux fois, si elle revient à temps
+    for (const y of nachTag) if (y !== e && y.artikel === e.artikel && y.bid !== e.bid) { const l = [...y.je.keys()].sort().pop(); if (l < e.erster && !frei.some((q) => q.bid === y.bid)) spaeter.push({ bid: y.bid, name: bauName.get(y.bid) || nm, letzter: l }); }
+    return { frei, spaeter };
+  };
   for (const e of nachTag) {
     const braucht = rund(Math.max(...[...e.je.values()].map((d) => d.menge))), unklar = [...e.je.values()].some((d) => d.unklar);
     const s = e.artikel ? stand.get(e.artikel) || null : null, bs = bauName.get(e.bid) || "Baustelle ohne Namen", nm = nameVon(e.artikel, e.text);
     const da = s ? [...s.je.values()].filter((x) => bauId && bauId(x.name) === e.bid && e.bid).reduce((n, x) => n + x.menge, 0) : null;
     const offen = da == null || unklar ? null : rund(Math.max(0, braucht - da)), frei = s ? lagerRest.get(e.artikel) : null;
     const fehlt = offen == null ? null : rund(Math.max(0, offen - frei));
+    const W0 = fehlt > 0 ? woher(e, nm) : null, umbuchen = W0 && W0.frei.length ? W0.frei[0] : null, danach = W0 && !umbuchen && W0.spaeter.length ? W0.spaeter[0] : null;
     if (offen > 0) lagerRest.set(e.artikel, rund(Math.max(0, frei - offen)));
     if (e.artikel) genannt.add(e.artikel);
     const sch = S ? S.filter((x) => txt(x.baustelle) === e.bid && e.bid && e.je.has(tagAus(x.datum)) && txt(x.ma) && x.abwesend !== true) : null, h = sch && sch.length ? stundenSumme(sch) : null;
@@ -166,14 +186,14 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     objekte.push(objekt({
       id: `bedarf:${e.k}`, art: "material", name: `${nm} für ${bs}`, stufe: offen === 0 ? "baustelle" : offen > 0 && !fehlt ? "lager" : "bedarf",
       zustand: offen === 0 ? "ok" : fehlt > 0 ? "blockiert" : "offen",
-      grund: offen === 0 ? `${viel(da, e.artikel)} sind schon auf der Baustelle.` : fehlt > 0 ? `Es fehlen ${viel(fehlt, e.artikel)}: ${zahlDe(braucht)} gebraucht, ${zahlDe(da)} auf der Baustelle, ${zahlDe(frei)} frei im Lager.`
+      grund: offen === 0 ? `${viel(da, e.artikel)} sind schon auf der Baustelle.` : fehlt > 0 ? `Es fehlen ${viel(fehlt, e.artikel)}: ${zahlDe(braucht)} gebraucht, ${zahlDe(da)} auf der Baustelle, ${zahlDe(frei)} frei im Lager.${umbuchen ? ` Auf ${umbuchen.name} ${umbuchen.menge === 1 ? "ist" : "sind"} ${viel(umbuchen.menge, e.artikel)} mehr, als der Wochenplan dort braucht.` : danach ? ` ${danach.name} braucht es nur bis ${datumDe(danach.letzter)}.` : ""}`
         : offen > 0 ? `${viel(offen, e.artikel)} liegen im Lager und sind noch nicht ausgegeben.` : unklar ? "Im Wochenplan steht keine Menge." : !e.artikel ? "Der Eintrag im Wochenplan ist mit keinem Artikel im Lager verbunden." : BW ? "Der Artikel ist im Lager nicht mehr angelegt." : "Der Stand im Lager wurde nicht gelesen.",
-      verantwortlich: offen == null && (unklar || !e.artikel) ? "Einsatzleitung" : "Material", frist: offen === 0 ? null : e.erster, stunden: h, links: [e.bid && `baustelle:${e.bid}`, e.artikel && `artikel:${e.artikel}`],
+      verantwortlich: offen == null && (unklar || !e.artikel) ? "Einsatzleitung" : "Material", frist: offen === 0 ? null : e.erster, stunden: h, links: [e.bid && `baustelle:${e.bid}`, e.artikel && `artikel:${e.artikel}`, (umbuchen || danach) && `baustelle:${(umbuchen || danach).bid}`],
       bedingungen: [bed("menge", unklar ? "Menge fehlt im Wochenplan" : "Menge eingetragen", !unklar), bed("artikel", e.artikel ? "Mit Artikel im Lager verbunden" : "Mit keinem Artikel verbunden", !!e.artikel),
-        bed("lager", frei == null ? "Bestand im Lager" : fehlt > 0 ? "Bestand reicht nicht" : "Bestand reicht", fehlt == null ? null : fehlt > 0 ? "blockiert" : "ok"), bed("da", offen === 0 ? "Auf der Baustelle" : "Noch nicht auf der Baustelle", offen == null ? null : offen === 0)],
+        bed("lager", frei == null ? "Bestand im Lager" : fehlt > 0 ? "Bestand reicht nicht" : "Bestand reicht", fehlt == null ? null : fehlt > 0 ? "blockiert" : "ok"), fehlt > 0 && bed("umbuchen", umbuchen ? `Umbuchen möglich: ${viel(Math.min(umbuchen.menge, fehlt), e.artikel)} von ${umbuchen.name}` : danach ? `Nach dem ${datumDe(danach.letzter)} von ${danach.name}, wenn es rechtzeitig zurück ist` : BW ? "Keine andere Baustelle hat etwas übrig" : "Bestand auf anderen Baustellen", umbuchen || danach ? false : null), bed("da", offen === 0 ? "Auf der Baustelle" : "Noch nicht auf der Baustelle", offen == null ? null : offen === 0)],
       geplant: `${unklar ? "Menge offen" : viel(braucht, e.artikel)} am ${reihe([...e.je.keys()].sort().map((t) => datumDe(t)))}.`, getan: da == null ? null : `${viel(da, e.artikel)} auf der Baustelle.`, beweise: da ? "Die gebuchten Ausgaben." : "Keine Ausgabe gebucht.",
       fehlt: offen === 0 ? "Nichts." : offen == null ? "Eine klare Angabe im Wochenplan." : fehlt > 0 ? `${viel(fehlt, e.artikel)}.` : "Die Ausgabe aus dem Lager.",
-      gesten: offen > 0 ? geste(frei > 0 ? G.ausgeben : null, fehlt > 0 ? G.transfer : null, fehlt > 0 ? G.bestand : null) : [], ohneGeste: offen == null ? "Den Eintrag im Wochenplan ergänzen." : undefined,
+      gesten: offen > 0 ? geste(frei > 0 ? G.ausgeben : null, umbuchen ? G.transfer : null, fehlt > 0 ? G.bestand : null) : [], ohneGeste: offen == null ? "Den Eintrag im Wochenplan ergänzen." : undefined,
     }));
   }
 
@@ -248,17 +268,24 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
     }));
   }
 
-  // 4 · les retours
+  // 4 · les retours. Freigeben n'est possible que si la personne porte encore cette quantité sur cette Baustelle : la même porte que
+  //     material/repository.js#rueckgabeEntscheiden (« bereits zurückgebucht … bitte ablehnen »). On ne ferme que ce qui est sûr.
+  const nochBei = (r) => {
+    const m = menge(r.menge), s = stand.get(txt(r.artikelId)); if (m == null || !s || !BW) return null;
+    const ort = s.je.get(norm(r.baustelle)), da = ort ? ort.menge : 0, id = txt(r.maId), name = norm(r.maName); if (!id && !name) return da >= m;
+    const eigen = BW.filter((b) => b.typ === "ausgabe" && !b.storniert && !b.fehlgeschlagen && txt(b.artikelId) === txt(r.artikelId) && norm(b.baustelle) === norm(r.baustelle) && (id ? txt(b.empfaengerId) === id : norm(b.empfaenger) === name)).reduce((n, b) => n + (menge(b.menge) || 0), 0);
+    return Math.min(da, eigen) >= m;
+  };
   for (const r of liste(RG)) {
     const offen = r.status === "pruefung", t = tagAus(r.createdAt), id = txt(r.artikelId), wer = P.name(r.maId, r.maName) || "einer Person", frei = r.status === "akzeptiert";
     if (!txt(r.id) || !(P.team || P.sicht(r.maId)) || (!offen && !inWoche(tagAus(r.entschiedenAm || r.geprueftAm || r.createdAt)))) continue;
-    const tage = t && tag ? tageBis(t, tag) : null;
+    const tage = t && tag ? tageBis(t, tag) : null, zurueck = !frei && nochBei(r) === false, tun = P.team ? geste(offen ? (zurueck ? G.ablehnen : G.pruefen) : zurueck ? null : G.neuEntscheiden) : [];
     objekte.push(objekt({
-      id: `rueckgabe:${txt(r.id)}`, art: "material", name: `${nameVon(id)} von ${wer}`, stufe: "rueckgabe", zustand: offen ? "offen" : frei ? "ok" : "ohne", grund: offen ? `Wartet auf die Prüfung${tage > 0 ? `, seit ${mehr(tage, "Tag", "Tagen")}` : ""}.` : frei ? "Freigegeben und zurück im Lager." : "Abgelehnt, das Material bleibt bei der Person.",
-      verantwortlich: "Material", links: [id && `artikel:${id}`, bauLink(r.baustelle), P.link(r.maId)], bedingungen: [bed("foto", txt(r.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(r.fotoId)), bed("geprueft", offen ? "Noch nicht geprüft" : frei ? "Freigegeben" : "Abgelehnt", offen ? false : frei ? "ok" : null)],
-      geplant: `${menge(r.menge) == null ? "Menge nicht eingetragen" : viel(menge(r.menge), id)} zurück ins Lager.`, getan: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}.`, beweise: txt(r.fotoId) ? "Foto der Rückgabe." : "Kein Foto.", fehlt: offen ? "Die Prüfung im Lager." : "Nichts.", gesten: P.team ? geste(offen ? G.pruefen : G.neuEntscheiden) : [],
+      id: `rueckgabe:${txt(r.id)}`, art: "material", name: `${nameVon(id)} von ${wer}`, stufe: "rueckgabe", zustand: offen ? "offen" : frei ? "ok" : "ohne", grund: offen && zurueck ? "Diese Menge ist nicht mehr bei der Person: Freigeben geht nicht, bitte ablehnen." : offen ? `Wartet auf die Prüfung${tage > 0 ? `, seit ${mehr(tage, "Tag", "Tagen")}` : ""}.` : frei ? "Freigegeben und zurück im Lager." : "Abgelehnt, das Material bleibt bei der Person.",
+      verantwortlich: "Material", links: [id && `artikel:${id}`, bauLink(r.baustelle), P.link(r.maId)], bedingungen: [offen && nochBei(r) != null && bed("draussen", zurueck ? "Schon zurückgebucht" : "Die Menge ist noch bei der Person", zurueck ? "blockiert" : "ok"), bed("foto", txt(r.fotoId) ? "Foto liegt vor" : "Kein Foto", !!txt(r.fotoId)), bed("geprueft", offen ? "Noch nicht geprüft" : frei ? "Freigegeben" : "Abgelehnt", offen ? false : frei ? "ok" : null)],
+      geplant: `${menge(r.menge) == null ? "Menge nicht eingetragen" : viel(menge(r.menge), id)} zurück ins Lager.`, getan: `Gemeldet${t ? ` am ${datumDe(t)}` : ""}.`, beweise: txt(r.fotoId) ? "Foto der Rückgabe." : "Kein Foto.", fehlt: offen ? "Die Prüfung im Lager." : "Nichts.", gesten: tun,
     }));
-    if (P.team && txt(r.fotoId)) objekte.push(stueck({ id: `foto:rueckgabe:${txt(r.id)}`, art: "dokument", name: `Foto der Rückgabe · ${nameVon(id)}`, stufe: "rueckgabe", ziel: { id: `rueckgabe:${txt(r.id)}`, wort: `Rückgabe von ${wer}` }, pruefung: offen ? null : frei, warten: "Wartet mit der Rückgabe auf die Prüfung.", gut: "Mit der Rückgabe geprüft.", abgelehnt: "Die Rückgabe wurde abgelehnt.", ...(offen || frei ? {} : { zustand: "ohne", fehlt: "Nichts." }), verantwortlich: "Material", geplant: "Das Foto gehört zur Prüfung der Rückgabe.", gesten: geste(offen ? G.pruefen : G.neuEntscheiden) }));
+    if (P.team && txt(r.fotoId)) objekte.push(stueck({ id: `foto:rueckgabe:${txt(r.id)}`, art: "dokument", name: `Foto der Rückgabe · ${nameVon(id)}`, stufe: "rueckgabe", ziel: { id: `rueckgabe:${txt(r.id)}`, wort: `Rückgabe von ${wer}` }, pruefung: offen ? null : frei, warten: "Wartet mit der Rückgabe auf die Prüfung.", gut: "Mit der Rückgabe geprüft.", abgelehnt: "Die Rückgabe wurde abgelehnt.", ...(offen || frei ? {} : { zustand: "ohne", fehlt: "Nichts." }), verantwortlich: "Material", geplant: "Das Foto gehört zur Prüfung der Rückgabe.", gesten: tun }));
   }
 
   // 5 · ce que le terrain signale : pas reçu, perdu

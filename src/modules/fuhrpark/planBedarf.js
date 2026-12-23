@@ -26,7 +26,12 @@ import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungss
 import { fahrzeugEmpfehlung } from "./effizienz.js";
 import { sitzplaetze } from "../fahrgemeinschaft/logic.js";
 import { schalterAn } from "../../data/backendFlag.js";
+import { mitFahrerPlatz } from "../v2/ressourcen/plaetze1222.js";   // fix:v2_fahrzeug_plaetze_1222 (AUS : la valeur d'avant)
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+
+/** Les places d'un véhicule pour une ÉQUIPE : `plaetzeNoetig` compte le conducteur, `sitzplaetze` ne le compte pas ; la clé
+ *  fix:v2_fahrzeug_plaetze_1222 l'ajoute (cinq personnes tiennent dans une voiture à cinq sièges). AUS : comme avant. */
+export const plaetzeFuerTeam = (f) => mitFahrerPlatz(sitzplaetze(f));
 
 /** Les motifs d'un besoin ouvert, dans l'ordre où le Fuhrpark-Manager les traite. */
 export const BEDARF_MOTIVE = Object.freeze({
@@ -116,7 +121,7 @@ export function fahrzeugVorschlaege({ bedarf, fahrzeuge = [], zuordnungen = [], 
   const bisTag = new Date(`${bedarf.bis}T12:00:00`);
   const liste = fahrzeugEmpfehlung(fahrzeuge, { personen: bedarf.plaetzeNoetig || 1 }, {
     sperreFn: (f) => (gesperrt(f) ? "gesperrt" : fahrzeugNutzungssperre(f, bisTag)),
-    sitzeFn: sitzplaetze,
+    sitzeFn: plaetzeFuerTeam,
     frei: (f) => fahrzeugFrei({ fahrzeug: f, zuordnungen, von: bedarf.von, bis: bedarf.bis, maId: bedarf.maId }),
   });
   return liste.slice(0, max).map((v) => ({ ...v, gruende: ["frei im Zeitraum", "TÜV gültig", ...v.gruende] }));
@@ -152,7 +157,7 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
       fz = fz || voll;
       if (gesperrt(voll)) motive.add("fahrzeug_gesperrt");
       if (fahrzeugNutzungssperre(voll, new Date(`${t.datum}T12:00:00`))) motive.add("tuev");
-      if (sitzplaetze(voll) < t.plaetzeNoetig) motive.add("plaetze");
+      if (plaetzeFuerTeam(voll) < t.plaetzeNoetig) motive.add("plaetze");
     }
     const fs = b.maId ? (fuehrerscheine || {})[b.maId] : null;
     if (b.bekannt && fuehrerscheinSperreFuerZeitraum(fs || null, `${von}T00:00:00`, `${bis}T23:59:59`)) motive.add("fuehrerschein");

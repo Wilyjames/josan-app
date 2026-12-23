@@ -26,6 +26,7 @@ import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
 import { praesenzBrancheVon } from "../../zeitbefund/adapter.js";
 import { vertragFenster } from "./vertrag.js"; import { lnFaktenMessen } from "./lnFakten.js";   // ligne 161
+import { ketteLnSchirmAn } from "../../ln/ketteLnSchirm1223.js";
 import { bedingungVorlauf } from "../leitstand/fristenWirken.js";   // ligne 12   // ligne 26 : le Soll du contrat au maillon 1
 import { GLIEDER, BEDINGUNGEN, wochenMessen, ketteSumme, bedingungenMessen, bedingungsEinsaetze, faktTrifft, bedingungInStunden } from "../stundenKette.js";
 import { messungAn } from "../messung/schalter.js";   // MESURE · lignes 32, 30
@@ -95,7 +96,7 @@ export function schichtWeg(e, weekTag, q) {
   w[3] = bestaetigt ? "ja" : "nein";
   if (!bestaetigt) return w;
   const lnRec = istObjekt(q.ln) ? q.ln[`${weekTag}|${e.block}|${e.tag}`] : null;
-  const lnBelegt = istObjekt(lnRec) && LN_BELEGT.has(txt(lnRec.st));
+  const lnBelegt = (istObjekt(lnRec) && LN_BELEGT.has(txt(lnRec.st))) || (e.ln === true && ketteLnSchirmAn());   // K2 23.12 (fix:kette_ln_schirm_1223, AUS : l'état brut seul) : la croix dit ce que dit l'écran LN
   const dRec = istObjekt(q.durch) ? q.durch[dwKey(weekTag, e.name)] : null;
   const dst = istObjekt(dRec) && istObjekt(dRec.schichten) && istObjekt(dRec.schichten[dsKey(e)]) ? txt(dRec.schichten[dsKey(e)].st) : "";
   const istRec = istObjekt(q.ist) ? q.ist[e.id] : null;
