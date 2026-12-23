@@ -137,7 +137,7 @@ function* sitzung({ stand, matrix, jetzt, week }) {
     const w = { ...welt, ...(ohneX.has("MATERIAL") ? { material: null } : {}), engagements: um.map((x) => (x === e ? eng : x)),
       personal: { ...welt.personal, ressourcen: [...nur].map((x) => resVon.get(x)).filter(Boolean), zuteilungen: zuteilungen.filter((z) => nur.has(z.ressourceId) || umIds.has(z.engagementId)) },
       fahrzeug: welt.fahrzeug ? { ...welt.fahrzeug, belegt: belegt.filter((z) => z && z.segment && z.segment.von < e.segment.bis && e.segment.von < z.segment.bis) } : welt.fahrzeug };
-    const weggegangen = (fehlt.get(e.engagementId) || []).map((pid) => abwesend(pid, e)).filter(Boolean), ohne = weggegangen.length ? { ohnePersonen: weggegangen } : {};
+    const weggegangen = (fehlt.get(e.engagementId) || []).filter((pid) => pid !== id).map((pid) => abwesend(pid, e)).filter(Boolean), ohne = weggegangen.length ? { ohnePersonen: weggegangen } : {};
     const weg = wegAus(matrix, ma, posten.adresse);
     const r = besteKombination(w, ohne, { umfang: [e.engagementId], anzahl: 1, nebenwirkungen: false, fuehrerscheine,
       jetzt: !ohneX.has("SPAET") && jetzt != null && e.segment.bis > jetzt ? jetzt : null,   // une Schicht passée se complète encore : pas d'horloge

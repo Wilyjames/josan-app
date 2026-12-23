@@ -112,6 +112,10 @@ describe("répondre", () => {
     const weg = planWelt(); weg.week.blocks[0] = n; weg.stand.verf.ma1 = { ...weg.stand.verf.ma1, "2026-12-23": "nein" };
     const r3 = amStueck(tauschLauf({ week: weg.week, a: "Adel Muster", b: "Malik Beispiel", d: 2, ctxFuer: weg.ctxFuer, stammdaten: weg.sd, richter: richterBauen({ stand: weg.stand, matrix: weg.matrix }) }));
     expect(r3.seiten[1].ok).toBe(false); expect(tauschGrundText(r3.seiten[1])).toBeTruthy();
+    // deux postes de la MÊME Schicht : la personne jugée n'est pas « partie » de la Schicht où elle entre
+    const g = planWelt(), sued = g.week.blocks[1].pers[1].perDay[2]; sued.gemeldet = "Paula Muster"; sued.maId = "ma6"; g.week.blocks[1].pers[0].perDay[2].funktion = "150 SA"; g.week.blocks[1].pers[1].perDay[2].funktion = "100 SI";
+    const r4 = amStueck(tauschLauf({ week: g.week, a: "Malik Beispiel", b: "Paula Muster", d: 2, ctxFuer: g.ctxFuer, stammdaten: g.sd, richter: richterBauen({ stand: g.stand, matrix: g.matrix }) }));
+    expect(r4.seiten.map((s) => [s.kommt, s.ok])).toEqual([["Paula Muster", true], ["Malik Beispiel", true]]); expect(tauschGeht(r4)).toBe(true);
     expect(amStueck(tauschLauf({ week: w.week, a: "Ion Muster", b: "Malik Beispiel", d: 2, ctxFuer: w.ctxFuer, stammdaten: w.sd }))).toEqual({ fehlt: "Ion Muster" });
   });
 });
