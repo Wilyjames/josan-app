@@ -90,7 +90,8 @@ export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakte
   return function lageVon(f) {
     const zu = f.zustand === 'geschlossen', S = SORTEN[f.sorte] || { quelle: 'die App', folge: () => null, ursache: () => slug(f.sorte) }, wer = WER[f.traegerRolle] || WER[f.zustaendig] || null
     if (zu) return { was: rein(f.titel), wen: 'Lohnbereich', seit: 'geschlossen', bis: 'geschlossen', warum: 'Der Lohn bleibt beim Lohnbüro.', folge: 'Hier ist nichts zu tun.', tun: 'Nichts: das Lohnbüro arbeitet daran.', wer, quelle: 'Lohnbereich, nur die Zahl', versucht: null, dringend: 4, ursache: 'lohn', seitUm: null, bisUm: null, zahl: { schichten: null, personen: null, std: null }, geste: null, ziel: null, vorort: null, fehlt: [] }
-    const ids = [...new Set([f.objekt, ...L(f.objekte)].map((o) => /^schicht:(\d+)-(\d+)$/.exec(String(o || ''))).filter(Boolean).map((m) => `${wk}|${m[1]}|${m[2]}`))], s = ids.map((id) => eng.get(id)).filter(Boolean).sort((a, b) => a.segment.von - b.segment.von)
+    const ids = [...new Set([f.objekt, ...L(f.objekte)].map((o) => /^schicht:(\d+)-(\d+)$/.exec(String(o || ''))).filter(Boolean).map((m) => `${wk}|${m[1]}|${m[2]}`))]; if (!ids.length && S.schicht) ids.push(...L(f.rechnung && f.rechnung.ids).filter((id) => eng.has(id)))   // une Schicht de la semaine prochaine n'a pas d'objet dans les maisons : le cas la nomme avec sa semaine
+    const s = ids.map((id) => eng.get(id)).filter(Boolean).sort((a, b) => a.segment.von - b.segment.von)
     const x = { f, s: ids }, o = objekte.get(f.objekt) || null, ev = L(f.ereignisse).filter((e) => e && e.t && e.text), fk = S.regel ? S.regel.flatMap((r) => jeRegel.get(r) || []) : [], fakt = fk.find((q) => q.erste_am === f.seit) || null, std = typeof f.stunden === 'number' && f.stunden > 0 ? `${komma(f.stunden)} Std.` : null
     const laeuft = S.schicht ? s.find((e) => e.segment.von <= min && e.segment.bis > min) : null, kommt = S.schicht ? s.find((e) => e.segment.von > min) : null, fehlt = [], geste = L(f.gesten).find((g) => g && g.name) || null
     const nein = (k, satz = FEHLT[k][0]) => { fehlt.push({ frage: k, was: FEHLT[k][1], geste: geste ? geste.name : null, ziel: (geste && geste.ziel) || null }); return satz }
@@ -133,15 +134,15 @@ export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakte
     const v = [...ev].reverse().find((e) => VERSUCH.test(e.text)), vs = [v && rein(v.text) !== GRUND_VERDECKT && rein(v.text) ? `${rein(v.text)}, ${wann(v.t)}${v.wer ? (v.wer === 'Zwilling' ? ', durch den Zwilling' : `, durch ${v.wer}`) : ''}` : null, S.ersatz && er ? `${mz(er.geprueft, 'Person', 'Personen')} geprüft, ${ohnePlan ? 'kein vollständiger Plan gefunden' : er.moeglich ? `${er.moeglich} möglich` : 'keine möglich'}` : null].filter(Boolean)
 
     // vorort : où et chez qui se présente l'équipe, pour la Schicht qui compte (en cours, sinon la prochaine)
-    const e0 = laeuft || kommt, tagP = e0 && plan ? plan(...e0.engagementId.split('|').slice(-2).map(Number)) : null, tp = tagP && treffpunktTeile(tagP.tp), treff = tp && (tp.text ? rein(tp.text) : tp.url ? 'Karte im Plan' : null)
+    const e0 = laeuft || kommt, tagP = e0 && plan && e0.engagementId.startsWith(`${wk}|`) ? plan(...e0.engagementId.split('|').slice(-2).map(Number)) : null, tp = tagP && treffpunktTeile(tagP.tp), treff = tp && (tp.text ? rein(tp.text) : tp.url ? 'Karte im Plan' : null)
     const vorort = tagP ? { treffpunkt: treff === GRUND_VERDECKT ? 'steht im Plan' : treff || 'Treffpunkt nicht eingetragen', kontakt: KONTAKT_DARF.includes(profil) ? nurName(tagP.ap) || 'Ansprechpartner nicht eingetragen' : null } : null
 
     // quelle : la maison, et l'heure de ce qui y a été vu
     const zuletzt = letzter ? `Verlauf, ${wann(letzter.t)}` : fakt ? `zuletzt bestätigt ${wann(fakt.letzte_am)}` : ev.length ? `letzter Eintrag ${wann(ev[ev.length - 1].t)}` : null
     // une échéance commencée mais pas finie (un lit pour cette nuit) reste à sauver aujourd'hui
-    const tag = f.bisIso && bisUm && bisUm.slice(0, 10) <= heute && f.bisIso >= heute ? heute : bisUm && bisUm.slice(0, 10), bald = kommt && kommt.segment.von <= min + 720
+    const tag = f.bisIso && bisUm && bisUm.slice(0, 10) <= heute && f.bisIso >= heute ? heute : bisUm && bisUm.slice(0, 10), anfang = kommt && ort(kommt.segment.von * 60000), bald = kommt && (kommt.segment.von <= min + 720 || (anfang.tag === morgen && anfang.uhr < '12:00'))   // demain avant midi : le bureau ferme ce soir, c'est aujourd'hui qu'il faut agir
     const titel = rein(f.titel)
     return { was: titel && titel !== GRUND_VERDECKT ? titel : [f.baustelle, f.sorte].filter(Boolean).join(': '), wen: wen.join(' · ') || 'Keine Person und keine Schicht genannt', seit, bis, warum, folge: S.folge(std, x) || 'Die Folge ist nicht gerechnet.', tun, wer: f.zustaendig === 'mitarbeiter' && f.person ? f.person : wer || 'niemand eingetragen', quelle: [S.quelle, zuletzt].filter(Boolean).join(' · '), versucht: vs.length ? vs.join('. ') + '.' : 'Im Verlauf steht noch kein Versuch.',
-      dringend: laeuft ? 1 : bald || tag === heute ? 2 : tag && tag <= sonntag ? 3 : 4, ursache: S.ursache(x) || slug(f.sorte), seitUm, bisUm, zahl: { schichten: ids.length || null, personen: leute, std: f.stunden > 0 ? f.stunden : null }, geste: geste ? geste.name : null, ziel: (geste && geste.ziel) || null, vorort, fehlt }
+      dringend: laeuft ? 1 : bald || tag === heute ? 2 : tag && tag <= sonntag ? 3 : 4, ursache: S.ursache(x) || slug(f.sorte), seitUm, bisUm, vorSchicht: !laeuft && !!kommt, zahl: { schichten: ids.length || null, personen: leute, std: f.stunden > 0 ? f.stunden : null }, geste: geste ? geste.name : null, ziel: (geste && geste.ziel) || null, vorort, fehlt }
   }
 }
