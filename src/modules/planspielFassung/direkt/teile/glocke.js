@@ -24,11 +24,11 @@ export const teil = {
     for (const [n, o] of Object.entries(K.BAU)) { const lesen = leserVon(o); if (lesen && (nurGlocke(n, o) ? !weg : !o.fehler && !gleicherWert(lesen.meldungen, neu))) je.set(lesen, [...(je.get(lesen) || []), n]); }
     for (const [lesen, orte] of je) for (const [n, o] of Object.entries(await orteLesen(lesen.mitMeldungen(neu), orte))) {
       if (o.fehler) throw new Error(o.fehler);   // le Teil est alors « nicht gelesen », avec l'heure du dernier état
-      const b = K.BAU[n], halt = b.fehlt && !nurGlocke(n, b) ? { fehlt: b.fehlt, seit: b.seit } : {};   // une maison retenue le reste
+      const b = K.BAU[n], halt = b.fehlt && !nurGlocke(n, b) ? { fehlt: b.fehlt, seit: b.seit } : b.ohne ? { ohne: b.ohne } : {};   // une maison retenue le reste
       if (!selbe({ ...o, ...halt }, b)) aus[n] = { ...o, ...halt, ms: 0 };
     }
     if (weg) {
-      for (const [n, o] of Object.entries(K.BAU)) if (o.m && n !== "sakra") aus[n] = { ...(aus[n] || o), ohne: ["Signale"] };
+      for (const [n, o] of Object.entries(K.BAU)) if (o.m && n !== "sakra") aus[n] = { ...(aus[n] || o), ohne: [...(o.ohne || []), "Signale"] };
       const s = K.BAU.signale; let seit = null;
       if (s && s.fehlt) { seit = s.seit ?? null; delete aus.signale; } else if (s && s.m) { const hat = !!(leserVon(s) && leserVon(s).meldungen); aus.signale = gehalten({ keys: tot, davor: hat ? s : null, am: hat ? gelesenAm(K.BAU, "signale") : null }); seit = aus.signale.seit ?? null; }
       luecke(tot, { worte: worteFuer(tot), seit });

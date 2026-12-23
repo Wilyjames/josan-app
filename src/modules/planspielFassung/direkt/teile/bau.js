@@ -40,6 +40,8 @@ export async function orteLesen(lesen, namen = NAMEN) {
 /** Une maison → le lecteur qui l'a lue, avec ses sources : « glocke » refait ses compteurs sans rien relire d'autre. Par maison, car BAU en garde d'un passage à l'autre. */
 const LESER = new WeakMap();
 export const leserVon = (o) => (o && LESER.get(o)) || null;
+/** Cette maison dit-elle elle-même que les Tankanfragen (ou ce qui en vit) ne sont pas lues ? Sinon le trou se dit pour elle (`ohne`) : « Zwilling » perdait ses cas de Kraftstoff sans un mot. */
+const sagtTank = (m) => /(Tankanfragen|Kraftstoff|Fahrten)[^"]{0,40}: nicht gelesen/.test(JSON.stringify(m));
 /** Quand cette maison de ce BAU a été lue (ms), ou null. */
 export const gelesenAm = (BAU, n) => ((WORAUS.get(BAU) || {}).am || {})[n] ?? null;
 /** L'heure et la durée d'une lecture ne sont pas un changement : sans cela BAU n'était jamais « gleich », et tout ce qui en dépend repartait. */
@@ -74,7 +76,7 @@ export const teil = {
     // seules les Tankanfragen sont tombées, et rien d'avant à montrer : les lecteurs des maisons disent eux-mêmes ce trou (K7) ; sauf là où comptent aussi les coûts, jamais un demi-compte
     const selbst = weg.length > 0 && await tankSelbst(tot);
     for (const [n, keys] of weg) {
-      const davor = gilt ? quelle[n] : null; if (selbst && !(davor && davor.m) && !KOSTEN_HAEUSER.includes(n)) continue; BAU[n] = gehalten({ keys, davor, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null;
+      const davor = gilt ? quelle[n] : null; if (selbst && !(davor && davor.m) && !KOSTEN_HAEUSER.includes(n)) { if (BAU[n].m && !sagtTank(BAU[n].m)) { BAU[n] = { ...BAU[n], ohne: worteFuer(keys) }; LESER.set(BAU[n], lesen); } continue; } BAU[n] = gehalten({ keys, davor, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null;
       if (BAU[n].m && leserVon(davor)) LESER.set(BAU[n], leserVon(davor));   // « glocke » refait ses compteurs sur les sources de CETTE lecture
     }
     // la cloche est tombée : la maison « Signale » ne vit que d'elle et garde sa dernière lecture ; les autres le disent par le Teil « glocke »

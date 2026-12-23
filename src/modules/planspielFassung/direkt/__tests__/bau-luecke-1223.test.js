@@ -10,6 +10,7 @@ import { laufen } from '../lauf.js'
 import { dauerlaufNeu } from '../dauerlauf.js'
 import { kontextNeu } from '../kontext.js'
 import { sagen } from '../../host/sagen.js'
+import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { leseFehlerMelden, leseFehlerFrei, _leseFehlerVergessen } from '../../../../lib/leseFehler.js'
 
 const J = Date.UTC(2026, 0, 5, 9), M = 60000, warte = (ms) => new Promise((r) => setTimeout(r, ms)), NAMEN = [...DOMAENEN, ...PROFILE.map((p) => 'profil/' + p)]
@@ -40,6 +41,13 @@ describe('ein Schlüssel fällt: nur die Häuser, die ihn lesen', () => {
   it('beim ersten Öffnen: „nicht gelesen“ mit dem Namen, nie der Inhalt der Kopie', async () => {
     aus.add('state:fuelreq'); const A = K0(0); expect((await einer(A)).zustand).toBe('fertig')
     expect(A.BAU.kraftstoff).toMatchObject({ m: null, art: 'fehler', fehler: 'Kraftstoff-Anfragen: nicht gelesen' }); expect(A.BAU.qm.m.stand).toBe(1)
+  })
+  it('beim ersten Öffnen sagen die Leser es selbst (ihre Taste ist an): wer dabei schweigt, bekommt das Wort dazu; wer es sagt, nicht zweimal; dann ist es wieder weg', async () => {
+    schalterLeserSetzen(() => ({ 'fix:planspiel_innen_quellen_1220': 'an' })); try {
+      const sagt = async (ref) => { const r = await innenLesen(ref); if (aus.size && ref.domaene === 'fuhrpark') r.modell.modell1222.hinweise = ['Fahrten: nicht gelesen. Die Abfrage ist fehlgeschlagen.']; return r }, q = { ...quelle, rechne: async () => ({ I: { innenLesen: sagt }, ...fest }) }
+      aus.add('state:fuelreq'); const A = K0(0); await laufen(A, [q, teil]); expect(A.BAU.zwilling.m).toBeTruthy(); expect(A.BAU.zwilling.ohne).toEqual(['Kraftstoff-Anfragen']); expect(A.BAU.fuhrpark.ohne).toBeUndefined(); expect(A.BAU.material.ohne).toBeUndefined(); expect(A.BAU.finanzen.m).toBe(null)
+      aus.clear(); const B = K0(1, A); await laufen(B, [q, teil], { tabellen: ['app_state#state:fuelreq'] }); expect(B.BAU.zwilling.ohne).toBeUndefined(); expect(B.BAU.finanzen.m).toBeTruthy()
+    } finally { schalterLeserSetzen(null) }
   })
   it('ein anderer Tag gilt nicht mehr: „heute“ wäre falsch', async () => {
     const A = K0(0); await einer(A); aus.add('state:fuelreq'); const B = K0(24 * 60, A); await einer(B); expect(B.BAU.fuhrpark.m).toBe(null)
