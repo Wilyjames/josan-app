@@ -123,6 +123,8 @@ function rueck(montag, damals) {
      tank = freigegebene Tankanfragen je Woche (Beträge: nur für die Geschäftsführung) · bhf1…7 = die Wochen, die die App selbst festgehalten hat
    Gibt es für eine Frist keinen Vergleich, steht „0 Vergleiche“ da, mit dem Grund und dem Tag des ersten möglichen Vergleichs. Nie eine erfundene Zahl. */
 const ZEITD = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.zeit) || null;
+/* Jede Messreihe darf fehlen (null). Der Grund steht in ZUSATZ.zeit.nichtGelesen: „nicht gelesen“ oder „für dein Profil nicht sichtbar“. Nie eine 0 dafür. */
+const zfehltT = k => (ZEITD && ZEITD.nichtGelesen && ZEITD.nichtGelesen[k]) || 'nicht gelesen';
 const FRIST = [{ key: '7t', n: 1, t: '7 Tage' }, { key: '30t', n: 4, t: '30 Tage' }, { key: '90t', n: 13, t: '90 Tage' }], REGEL_MIN = 3, IST_AB = .8, TANK_AB = 10;
 const zr1 = v => Math.round(v * 10) / 10, zr2 = v => Math.round(v * 100) / 100, montagVon = t => plusT(t, -((new Date(t + 'T12:00:00Z').getUTCDay() + 6) % 7));
 /* Wissen von damals: Wie viele Zeilen der Woche W wurden am oder nach dem Montag T noch angelegt oder geändert? null = nicht belegbar. */
@@ -171,11 +173,11 @@ function zstat(v) {
 let ZREIHEN = null;
 function zreihen() {
   if (ZREIHEN) return ZREIHEN; if (!ZEITD || !KOM || !kernDa()) return (ZREIHEN = []);
-  const mh = KOM.montagHeute, l = [], P = ZEITD.plan.wochen.filter(q => q[0] < mh), IA = ZEITD.ist.wochen.filter(q => q[0] < mh), I = IA.filter(q => q[5] && q[2] / q[5] >= IST_AB), TK = tankWochen();
+  const mh = KOM.montagHeute, l = [], P = ZEITD.plan && ZEITD.plan.wochen.filter(q => q[0] < mh), I = P && ZEITD.ist && ZEITD.ist.wochen.filter(q => q[0] < mh && q[5] && q[2] / q[5] >= IST_AB), TK = ZEITD.tank && tankWochen();   // ohne Wochenplan ist nicht messbar, ob genug Ist-Zeiten da sind
   const beleg = (M, N, was) => M ? { nach: (W, T) => znach(M, W, T), zeilenN: W => (N || {})[W] || 0, was, spaetVoll: Object.keys(M).filter(W => W < mh && (N || {})[W] && M[W][0] === N[W]).length } : { was };
-  l.push(Object.assign({ id: 'plan', n: 'Geplante Stunden', q: 'Wochenplan der Kopie: Personen mal Dauer der Schicht', e: 'Std.', geld: false, wochen: P.map(q => [q[0], q[1]]) }, beleg(ZEITD.plan.nach, ZEITD.plan.zeilen, ['Schicht', 'Schichten'])));
-  l.push(Object.assign({ id: 'ist', n: 'Gemeldete Ist-Stunden', q: 'Ist-Zeiten der Mitarbeiter, von Beginn bis Ende, ohne Pause', e: 'Std.', geld: false, wochen: I.map(q => [q[0], q[1]]) }, beleg(ZEITD.ist.nach, ZEITD.ist.zeilen, ['Meldung', 'Meldungen'])));
-  l.push(Object.assign({ id: 'tank', n: 'Kraftstoff', q: 'freigegebene Tankanfragen je Woche', e: '€', geld: true, wochen: TK.l.map(q => [q[0], q[1]]), tank: TK }, beleg(ZEITD.tank.nach, ZEITD.tank.zeilenJeWoche, ['Anfrage', 'Anfragen'])));
+  if (P) l.push(Object.assign({ id: 'plan', n: 'Geplante Stunden', q: 'Wochenplan der Kopie: Personen mal Dauer der Schicht', e: 'Std.', geld: false, wochen: P.map(q => [q[0], q[1]]) }, beleg(ZEITD.plan.nach, ZEITD.plan.zeilen, ['Schicht', 'Schichten'])));
+  if (I) l.push(Object.assign({ id: 'ist', n: 'Gemeldete Ist-Stunden', q: 'Ist-Zeiten der Mitarbeiter, von Beginn bis Ende, ohne Pause', e: 'Std.', geld: false, wochen: I.map(q => [q[0], q[1]]) }, beleg(ZEITD.ist.nach, ZEITD.ist.zeilen, ['Meldung', 'Meldungen'])));
+  if (TK) l.push(Object.assign({ id: 'tank', n: 'Kraftstoff', q: 'freigegebene Tankanfragen je Woche', e: '€', geld: true, wochen: TK.l.map(q => [q[0], q[1]]), tank: TK }, beleg(ZEITD.tank.nach, ZEITD.tank.zeilenJeWoche, ['Anfrage', 'Anfragen'])));
   for (let nr = 1; nr <= 7; nr++) { const w = KETTE.filter(z => z.glied === nr && z.stunden != null && z.montag < mh).map(z => [z.montag, z.stunden]).sort((a, b) => a[0] < b[0] ? -1 : 1); if (w.length) l.push({ id: 'bhf' + nr, n: nr + ' ' + BHFN(nr - 1), q: 'Wochen, die die App selbst festgehalten hat', e: 'Std.', geld: false, app: nr, wochen: w, was: ['Woche', 'Wochen'], zeilenN: () => 1,
       /* die Woche W war am Montag T bekannt, wenn die App sie bis dahin geschrieben und danach nicht berichtigt hat (dieselbe Regel wie ketteDamals) */
       nach: (W, T) => (KOM.erst[W] > T + 'T23:59' ? 1 : 0) + KOM.korr.filter(q => q[0] === W && q[1] === nr && q[4] > T + 'T23:59').length }); }
@@ -220,7 +222,7 @@ const zreihe = id => zreihen().find(r => r.id === id) || null;
       (eigene Fahrten zur selben Baustelle, sonst die Mitte der Kollegen, sonst fehlt sie). */
 let ZKOST = null;
 function kostenVergleich() {
-  if (ZKOST) return ZKOST; if (!ZEITD || typeof KOSTEN === 'undefined' || !KOSTEN.T) return null;
+  if (ZKOST) return ZKOST; if (!ZEITD || !ZEITD.tank || typeof KOSTEN === 'undefined' || !KOSTEN.T) return null;
   const T = KOSTEN.T, bet = km => zr2(km * (1 + T.toleranz / 100) * T.verbrauch / 100 * T.preis), Z = ZEITD.tank.zeilen, hat = (m, k) => { if (!m.has(k)) m.set(k, []); return m.get(k); };
   const A = Z.filter(q => q[6][1] != null && q[6][2] != null).map(q => ({ tag: q[0], est: q[6][1], ist: q[6][2] }));
   const B = Z.filter(q => q[3] > 0 && q[6][2] != null).map(q => ({ tag: q[0], est: bet(q[3] * 2), ist: q[6][2] }));
@@ -339,4 +341,4 @@ if (typeof MSATZ !== 'undefined') {
   if (!MSATZ.kosten) MSATZ.kosten = () => { let K = null; try { K = kostenVergleich(); } catch (x) { K = null; }
     return RE.m.kosten.satz + (K && K.A.n ? ` Schätzung gegen Ist: ${K.A.n} Fahrten verglichen, im Mittel ${komma(K.A.pct)} % daneben. Nächte: 0 Vergleiche.` : ' Schätzung gegen Ist: 0 Vergleiche.'); };
 }
-const KOMMT = { zustand, zahlenZustand, rueck, jeHeute, annahmen, ketteDamals, UHR_BEI, wochen: KWOCHEN, stundeZeile, kfall, zreihen, zreihe, zfest, zfrist, zregister, zgrund, kostenVergleich, fensterReg, FRIST, REGEL_MIN, IST_AB, TANK_AB, zeit: ZEITD }; window.KOMMT = KOMMT;
+const KOMMT = { zustand, zahlenZustand, rueck, jeHeute, annahmen, ketteDamals, UHR_BEI, wochen: KWOCHEN, stundeZeile, kfall, zreihen, zreihe, zfehltT, zfest, zfrist, zregister, zgrund, kostenVergleich, fensterReg, FRIST, REGEL_MIN, IST_AB, TANK_AB, zeit: ZEITD }; window.KOMMT = KOMMT;
