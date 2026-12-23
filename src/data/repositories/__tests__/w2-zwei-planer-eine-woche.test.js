@@ -458,6 +458,12 @@ describe("A1 — « Meine behalten » ne disparaît pas sans réponse", () => {
     expect(z).toMatchObject({ tag: TAG, erneut: false }); expect(z.text).toContain("Nordstrecke, Di: deine Eingabe „22:00“ wurde nicht übernommen, gespeichert ist „06:00“");
     C.P.planRejeuVerstanden(TAG); expect(C.P.planRejeuOffen()).toEqual([]); expect((await sitzung()).P.planRejeuOffen()).toEqual([]);
   });
+  it("après une coupure, la case déjà nommée au bandeau n'est pas dite une 2e fois ; une autre case, si", async () => {
+    await streit(); const C = await sitzung(), k = C.P.PLAN_REJEU_OFFEN_KEY, o = JSON.parse(localStorage.getItem(k)), satz = "Nordstrecke, Di: deine Eingabe „22:00“ wurde nicht übernommen, gespeichert ist „06:00“";
+    const mitBand = (t) => { localStorage.setItem(k, JSON.stringify({ ...o, [TAG]: { tag: TAG, json: "{}", grund: "funkloch_streit", text: t, erneut: false } })); const l = C.P.planRejeuOffen(); expect(l).toHaveLength(1); return l[0].text; };
+    const eins = `Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. ${satz}. Bitte im Wochenplan prüfen.`; expect(mitBand(eins)).toBe(eins);
+    expect(mitBand(eins.replace("Di:", "Mi:")).split(satz)).toHaveLength(2);
+  });
   it("une réponse donnée, rien n'est redit après un rechargement", async () => {
     const { B } = await streit(); await B.repo.planKonfliktWahlSetzen(TAG, FELD, "server", null); expect((await sitzung()).P.planRejeuOffen()).toEqual([]);
   });

@@ -2343,7 +2343,7 @@ export function planAbgelehnt(e) { return ENDGUELTIG_NEIN.has(funklochGrund(e).g
 
 /** A1 23.12 : un conflit sans réponse reste ouvert (panneau « Meine behalten ») ; il est aussi noté sur l'appareil. La page qui montre le panneau
  *  ne le dit pas deux fois ; une page rouverte, elle, n'a plus le panneau : son bandeau nomme la case et les deux valeurs. */
-import { KONFLIKT_OHNE_WAHL, KONFLIKT_SEITE } from "../../lib/planKonfliktOffen1223.js";
+import { KONFLIKT_OHNE_WAHL, KONFLIKT_SEITE, konfliktNochNichtGesagt } from "../../lib/planKonfliktOffen1223.js";
 function konfliktHalten(tag, neue = [], woche = null, eigene = []) {
   const verloren = woche ? konflikteNachziehen(tag, woche, eigene) : []; if (neue.length) konflikteOffenHalten(tag, neue, woche);
   const offen = umbasierteKonflikte(tag, []), konto = kontoAktuell(), fach = rejeuFach(tag, konto) + "|konflikt|" + KONFLIKT_SEITE, n = { ...rejeuOffenAktuell() }, da = !!n[fach];
@@ -2355,6 +2355,6 @@ function konfliktHalten(tag, neue = [], woche = null, eigene = []) {
 /** Une ligne par semaine au bandeau : les conflits sans choix s'ajoutent à ce qui y est déjà dit. */
 function rejeuJeWoche(liste) {
   const raus = liste.filter((x) => x.grund !== KONFLIKT_OHNE_WAHL);
-  for (const k of liste.filter((x) => x.grund === KONFLIKT_OHNE_WAHL)) { const da = raus.find((x) => x.tag === k.tag); if (!da) raus.push({ ...k }); else if (!da.text.includes(k.text)) da.text = `${da.text} ${k.text}`; }
+  for (const k of liste.filter((x) => x.grund === KONFLIKT_OHNE_WAHL)) { const da = raus.find((x) => x.tag === k.tag); if (!da) raus.push({ ...k }); else { const t = konfliktNochNichtGesagt(k.text, da.text); if (t) da.text = `${da.text} ${t}`; } }
   return raus;
 }
