@@ -17,7 +17,7 @@
 //  Bureau (≥ 1024 px) : 2 colonnes, comme la maquette (col. 1 : Foto … Unterweisungen
 //  puis Fahrzeug, Unterkunft, Fahrgemeinschaft ; col. 2 : Anzeige … Passwort, pied).
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt, ttSatz } from "../../i18n.js"; import { fehlerKlartext } from "../../lib/fehlerKlartext.js"; import { linkAussenOeffnen } from "../../lib/dateiAusgabe.js";   // MOBIL-B : lien externe mesuré, avec repli
 import { kontoOhneAkteMelden } from "../diagnose/kontoOhneAkte.js";   // T44 · 42 C10 : l'avis Diagnose, ÉTEINT
@@ -328,10 +328,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     //  illisible » : les deux pas ont leur propre phrase. AUS : le catch unique.
     if (p57aAn()) {
       let d; try { d = await compressImage(f, 256, 0.85); } catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); e.target.value = ""; return; }
-      try { await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
+      try { await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); } catch (err) { toast(tt(schreibFehlerText(err)), "err"); }
       e.target.value = ""; return;
     }
-    try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt("Profilfoto gespeichert")); }
+    try { const d = await compressImage(f, 256, 0.85); await sSet("foto:" + me.id, d); fotos[me.id] = d; setBump((b) => b + 1); toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id))); }
     catch { toast(tt("Foto konnte nicht verarbeitet werden"), "err"); }
     e.target.value = "";
   };
@@ -399,7 +399,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     try {
       await fp.fahrzeugAnfrageStellen({ maId: me.id, maName: me.name, grund: g, fahrzeugId: anfrage.fahrzeugId || null, clientRequestId: ruf(anfrageRufRef) });
       anfrageRufRef.current = null; setAnfrage(null);
-      toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));
+      toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));
     } catch (e) { setAnfrage((x) => x && { ...x, busy: false }); toast(tt(fehlerKlartext(e)), "err"); }
   };
   // ---------- Unterkunft (UK-01, UK-02), comme MaUnterkunftPanel ----------

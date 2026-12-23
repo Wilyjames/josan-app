@@ -11,6 +11,7 @@
 //   · D2 A : der Präsenz-Status schreibt state:anwesen (Durchführung) UND
 //     ma_checkin_status (statusMelden) — eine Geste, zwei Magasins.
 // ============================================================
+import { wartetInSchlange } from "../../../lib/ehrlicheRueckmeldung.js";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { uid } from "../../../lib/format.js";
@@ -49,10 +50,13 @@ export async function kannNicht({ e, dd, name, me, setMsgs, toast }, vorgabe = "
     return kannNicht({ e, dd, name, me, setMsgs, toast }, a.text || "");
   }
   const ok = await maMeldungSenden(notificationsRepository, "absage", { msgId: m.id, text: m.text });
+  if (wartetInSchlange("state:msgs")) return toast(tt(ABSAGE_WARTET), "warn");   // MA-TELEFON 23.12 : « Absage gemeldet — plant um » alors que rien n'était parti
   ok ? toast(tt("Absage gemeldet — die Einsatzleitung plant um"))
     : toast(tt("Absage im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
 }
 
+export const ABSAGE_WARTET = "Kein Netz — die Absage liegt auf deinem Telefon und geht von allein raus. Die Einsatzleitung weiß noch nichts: ruf bitte an.";
+export const STANDORT_WARTET = "Kein Netz — dein Standort ist NICHT angekommen. Er geht raus, sobald Netz da ist. Im Notfall 112 anrufen.";
 /** « 📍 Meinen Standort senden » (QM-04). */
 export function standortSenden({ name, me, setMsgs, toast }) {
   if (typeof navigator === "undefined" || !navigator.geolocation) return toast(tt("Kein GPS verfügbar"), "warn");
@@ -70,6 +74,7 @@ export function standortSenden({ name, me, setMsgs, toast }) {
       let urteil; try { urteil = await setMsgs((p) => [...(p || []), m]); } catch { urteil = false; }
       if (urteil === false) return toast(tt("Standort NICHT gespeichert — bitte erneut senden oder 112 anrufen"), "err");
       const ok = await maMeldungSenden(notificationsRepository, "notfall", { msgId: m.id, text: m.text });
+      if (wartetInSchlange("state:msgs")) return toast(tt(STANDORT_WARTET), "err");   // MA-TELEFON 23.12 : jamais « gesendet » quand personne ne l'a reçu
       ok ? toast(tt("Standort an die Einsatzleitung gesendet"))
         : toast(tt("Standort im Chat gespeichert — Benachrichtigung nicht gesendet"), "warn");
     } finally { frei(); }

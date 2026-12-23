@@ -4,7 +4,7 @@
 // src/__tests__/t36/e1-maplan-gleicher-text.test.js (texte, sources) et e2-maplan-gleiches-dom.test.jsx (rendu).
 // Ce qui reste dans App.jsx (Empty, WeekPicker, kvFarbe, Zeiterfassung, MaBestZaehler, maSichtbareKarten), déclarations
 // intactes, est importé d’App.jsx : cycle ESM sain, rien n’est lu à l’évaluation du module. App.jsx les exporte par la l.6933.
-import React from "react";
+import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import DatumFeld from "../../components/DatumFeld.jsx";
 import MaSchichtInfo from "../../components/MaSchichtInfo.jsx";
@@ -174,7 +174,7 @@ export function MaPlan({verf=null,onProfil=null,wocheFreigegeben=true,data,name,
           text:`${name} · ${tagDeutsch(tagIso)} (${monthLabel(mon)}) · ${e.baustelle||"—"} · Ist ${von}–${bis} (geplant ${fmtH(e.net)} h) — ${a.text}`,ziel:{view:"lohnauto",tab:"monat",monat:mon}});
         logEreignis({domaene:"lohn",aktion:"ist_korrektur_nach_abschluss",akteur:name,ref:{monat:mon,schicht:e.id,tag:tagIso||null,baustelle:e.baustelle||null,name},
           nachher:`${von}–${bis}`,grund:a.text,details:{was:"ist_zeit",planMin:e.net}}).catch(err=>console.warn("[ma] Ist-Korrektur-Verlauf",err));
-        toast(tt("Korrektur an die Lohnabteilung gemeldet — deine Ist-Zeit bleibt unverändert, bis sie entscheidet."));
+        toast(tt(wortOderWartet("Korrektur an die Lohnabteilung gemeldet — deine Ist-Zeit bleibt unverändert, bis sie entscheidet.","state:notifv2")));
       }catch(err){toast(schreibFehlerText(err),"err");return false;}
       return;
     }

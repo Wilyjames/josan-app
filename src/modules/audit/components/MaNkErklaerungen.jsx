@@ -16,7 +16,7 @@
 //
 //  Il se tait quand aucune question ne l'attend.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
+import { wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { nichtkonformitaetenRepository, NK_QK, erklaerungenFuer } from "../../../lib/audit/nichtkonformitaeten.js";
@@ -56,7 +56,7 @@ export default function MaNkErklaerungen({ me = null, toast = null, nurLesen = f
         id: x.nkId, erklaerungId: x.erklaerungId, antwort: text[x.erklaerungId] || "", von: person.name });
       if (r && r.refus) { setRefus(r.refus.text || r.refus.code); return; }
       await qc.invalidateQueries({ queryKey: NK_QK });
-      if (typeof toast === "function") toast("✓ " + tt("Erklärung gesendet"));
+      if (typeof toast === "function") toast(tt(wortOderWartet("✓ Erklärung gesendet", "state:nichtkonformitaeten")));
     } catch (e) {
       setRefus(klartextBreit(String((e && e.message) || e)));
     } finally { setLaeuft(""); }
