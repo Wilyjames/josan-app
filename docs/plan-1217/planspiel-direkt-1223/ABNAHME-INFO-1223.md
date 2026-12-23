@@ -87,4 +87,4 @@ App `c2/stufe4-1223` @ 505578108da, page du bus 014a03e050b avec le calcul refai
 | « darf **oder** kann nicht fahren » : toujours pas tranché | Fahrzeug fehlt | C2-STUFE4 |
 | « Dran: Materiallager (für Fuhrpark) » pour un TÜV | TÜV, Fahrzeug fehlt | C2-STUFE4 (monde inventé : à vérifier) |
 
-Page 53a2475a (bus 7170ec3e0ae) : test-08 C13 rouge à 1440, vert à 390 ; vert avant (65fbf0aa). Cause pas encore cherchée.
+Page 53a2475a (bus 7170ec3e0ae) : test-08 C13 rouge une fois à 1440 sur la machine chargée, 95 sur 95 en le rejouant : pas un défaut constaté.
