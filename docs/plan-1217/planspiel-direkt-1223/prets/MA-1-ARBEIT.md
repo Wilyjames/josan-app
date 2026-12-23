@@ -109,3 +109,37 @@ PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc814960
 - `c4/h98-ma-nacht-1223` @ 9ea24466f19893830f86d19a9a279b5120e5d1d3 (au-dessus de la nuit ; h98-konto f9fe83f0c0d fusionnée) : « Ist-Zeit eintragen » dans « Alles, was über dich läuft » ouvre la Schicht du 18.12., saisie ouverte ; Retour ramène à Heute. Vu à 360. Sans clé.
 - `c4/ma-nummern-1223` @ fda4fdc78b30ba4017c94db5c2893fbd65c756c5, un commit sur `c4/app-gesamt-next-1223` @ 084f3df40cb : chez le Sakra, sous SAP-Nr. et Share-ID vides, « Beide Nummern trägt die Einsatzleitung ein. Brauchst du sie jetzt, frag im Team nach. » Vu à 320 et 1440. Cette ligne n'est pas dans h98 : les cases y montrent encore « — ».
 - Bancs : verts, sauf `ma-telefon-netz-zurueck` ② (mon dossier de travail, voir plus haut).
+
+## josan:zwilling_eins_1223 chez le Mitarbeiter (COORD4, 23:07)
+
+- `c4/h98-ma-eins-1223`, sur `c4/h98-konto-1223` @ 9b86b752af5. **A** 1ed1ed639a2b3eb9d0d9a3fe6bcaab1051fb9543 · **B** e215c3ac9990c67030c95a8fd552686bf7534f9c.
+- **A :** un papier valable n'est plus « abgelaufen ». La source juge au jour de la Schicht ; la liste du Mitarbeiter, celle du bureau et « Verbunden » le disaient d'aujourd'hui. Reproduit à 360 sur Plan, Stunden et Tank, parti après. Côté bureau : bancs seulement.
+- **B :** dès 16 h, « Morgen » est juste sous la Schicht ; « Feierabend » ne descend plus. « Für morgen ist alles bereit. » seulement quand la liste de Heute est lue et vide. Vu à 320, 360 et 1440 (quatre comptes).
+- **Pas vu :** la phrase « alles bereit » à l'écran (chaque compte d'essai a encore un point ouvert) ; 390, 768, un vrai téléphone.
+- Bancs : un rouge, `terrain-1218` ⑤ (Leitstand.jsx), le même sans ce lot.
+- Verdicts de MA-RECETTE : A et B BON, « Für morgen ist alles bereit. » vue à l'écran ; la nuit, « Ist-Zeit » et les nummern BON aussi.
+
+## Le Lohn du Mitarbeiter (314be967fb3, dans h98-konto)
+
+- `c4/h98-ma-lohn-1223` @ 314be967fb390aa0c5672621f529067e56d6a4bc : carte « Lohn » dans « Alles, was über dich läuft », pour son propre compte seulement ; lecture seule, rien n'est calculé. Vu à 320, 360, 768 et 1440. Verdict de MA-RECETTE pas encore là.
+
+## Les rouges confiés à 23:23
+
+- `regles-ecran-app-1219` (stil.css:66) : `c4/h98-ma-schatten-1223` @ 37c909fbfff264b59a6cf92672d6a6470dd2d51c, un commit sur h98-konto bf239b6ab6f. « 2px » dit en rem, même dessin. Vert après ; pas regardé à l'écran.
+- `ablaeufe-v2` ① et `audit-schirm-rendu` : déjà verts dans bf239b6ab6f, rien à faire.
+
+## L'ouverture du Plan (24.12., 00:00)
+
+360, page rechargée, processeur ×4. Chaque fichier attend 150 ms ; les réponses du serveur d'essai, elles, n'attendent pas. La vitesse de la machine varie de 40 % d'un quart d'heure à l'autre : seules les mesures alternées se comparent.
+
+| Essai, alterné | Avant | Après | Résultat |
+|---|---|---|---|
+| Charger `geteilt-ma` avec l'app (mon idée, 24 rechargements de chaque côté) | 3,4 s | 3,4 s | aucun gain, retiré, rien livré |
+| `perf:start_lesen_1223` (tête Z4 c2b27bca75d, 20 de chaque côté) | 3,8 s | 3,9 s | aucun gain visible ici |
+| Les quatre réglages de build | — | — | **pas mesuré** : mesure retirée, voir dessous |
+
+- **Correction (24.12., 00:10) :** le paquet « avec les quatre réglages » était identique à l'octet au paquet sans : `appBauen` (bank.mjs) efface les variables VITE_ de l'environnement. Le gain annoncé (2,8 à 3,1 s) était faux. À refaire avec des paquets dont les fichiers diffèrent vraiment.
+- Les quatre réglages, tous AUS par défaut : `VITE_PERF_CSS_DATEI_1223`, `VITE_PERF_CSS_ENTFALTEN_1223`, `VITE_PERF_MA_LEICHT_1223`, `VITE_PERF_VENDOR_EXPORT_1216`. Pas mesurés un par un.
+- Sans attente réseau, machine calme : 2,5 à 2,9 s.
+- Environ 2 des 2,9 s sont du calcul du navigateur ; poser la feuille de style de l'app en prend le plus gros morceau d'un seul tenant (0,34 s dans un profil).
+- **Pas essayé :** un vrai téléphone, un premier chargement sans rien en mémoire, un vrai réseau vers le vrai serveur.

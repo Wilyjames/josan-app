@@ -1,3 +1,7 @@
+# C4-ABNAHME-2 · Klare Sätze, trois gestes @ 0e5d2e99e82 : **BON** (23.12., 23:35)
+
+`c4/klare-saetze-drei-gesten-1223`. App montée (Geschäftsführung 1440, Einsatzleiter 360) : « Akte angelegt: AKTE-… », « Dokument zugeordnet: zu einer Person » sans nom, « Dokument abgelegt: Blatt der Projektierung … » ; une proposition de l'app reste cachée. Au calcul : rang repris → « Baustelle steht nicht im Verlauf », rangs plus petits justes ; aucune personne dans les données de ces lignes ; 285 verts.
+
 # C4-ABNAHME-2 · Klare Sätze, suite @ 0a140bc6686 : **PAS BON** (23.12., 22:40)
 
 Lu sur e4c588a549c et 0a140bc6686 avec la vraie fonction `verlaufForm` et des lignes inventées ; **pas rejoué dans l'app montée**. Bancs Verlauf et klare Sätze : 283 verts.

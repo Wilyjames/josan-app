@@ -82,3 +82,8 @@
 - Contient le lot 14 et `c4/app-gesamt-next-1223` @ 084f3df40cb.
 - Tests : 17 882 verts, 38 rouges, les mêmes 38 sur la base. La base contient mon lot 13 ; les messages relus ne nomment aucun de mes fichiers. Pas joué : la suite entière du dépôt, la vraie base.
 - À décider : le bouton « Szenario … übernehmen » offert à des profils que le serveur refuse.
+
+## Lot 16, 23.12. au soir : PRÊT, `c4/app-a4-ressourcen-1223` @ 8fd04c0f34c
+
+- Le bouton « Übernehmen » du Szenario n'est plus offert à qui le serveur refuse (Fahrgemeinschaft, Einsatzleiter) ; une panne ne le retire pas. Aucun droit changé. Contient le lot 15.
+- Tests : 30 verts, et joué au banc avec trois profils. Pas de clé, pas de migration. Pas joué : la suite entière du dépôt, la vraie base.

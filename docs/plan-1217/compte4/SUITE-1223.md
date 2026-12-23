@@ -18,7 +18,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | Z1 | « neue anzeigen », « wird geladen » | trois rouges d'ablaeufe-v2 | quatre yeux cliqués dans l'app |
 | Z3 | feuille Ja des Abläufe, chaque bouton | points d'ABNAHME-3 | réserve |
 | Z4 | une seule tête de vitesse `c4/app-start-tete-1223` | premier chargement du Mitarbeiter plus léger | mesures de contrôle |
-| Z5 | aide Z4, vieux moteurs | les nombres du menu, tous les profils | réserve |
+| Z5 | six demandes que le serveur refuse au profil (COORD4, 23:29) | refus remis à « offen » : la cloche du passager | réserve |
 | S1 | Schicht de 07:00, nombres de Josan = écran | cinq profils de plus | réserve |
 | S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
 | S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
@@ -96,4 +96,4 @@ Un Nachweis échu ou absent n'écarte quelqu'un que si la Sperre est activée. S
 | L'argent d'une Rechnung, écran par écran : payée en partie, sur plusieurs Baustellen, Gutschrift, Storno après paiement ; le même montant partout | C2-BAUSTELLE-GANZ (compte 2, 23.12., 16:22), fait : dd30eb55a69 |
 | La même journée au téléphone (390) : Einsatzleiter, puis QM ; et les gestes pas joués au bureau (envoyer le plan, répondre, clôturer) | A2 (compte 4), fait : 5143e71116b |
 | Un Mitarbeiter qui part, de la date de sortie au dernier jour, dans l'app montée : Schichten après la sortie, véhicule, logement, Material, Fahrgemeinschaft, compte fermé (sans la paie, faite par P7) | Z5 (compte 4), fait : 983aae57d0f (production : 7bf530fc44f) |
-| Une Krankmeldung un matin de travail, dans l'app montée : du téléphone du Mitarbeiter (05:15) au remplaçant sur la Baustelle : qui l'apprend, quand, combien de clics, ce qui reste au plan, ce que voit chacun (sans la paie) | Z5 (compte 4), 23.12., 17:21 UTC : trois sujets livrés (ad223be0fac) ; reste ce que voit le remplaçant |
+| Une Krankmeldung un matin de travail, dans l'app montée : du téléphone du Mitarbeiter (05:15) au remplaçant sur la Baustelle : qui l'apprend, quand, combien de clics, ce qui reste au plan, ce que voit chacun (sans la paie) | Z5 (compte 4), 23.12., 17:21 UTC : fait, le remplaçant compris : `c4/krank-morgen-1223` @ 283e072bd92 ; branches courtes dans prets/Z5-KRANK-MORGEN.md |
