@@ -1,0 +1,60 @@
+/* S5-LAGE · la feuille unique de la Lage neuve. Couleurs et cartes : zwillingNeu/kern/stil.css (jetons --zn-*). Pas de px sauf 1px. */
+.lgn{gap:1rem}
+.lgn-gruss{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.125rem .75rem}
+.lgn-gruss h2{margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:680;color:var(--zn-tinte)}
+.lgn-gruss p{margin:0;font-size:var(--fs-md);color:var(--zn-leise)}
+.lgn-raster{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;align-items:start}
+.lgn-spalte{display:flex;flex-direction:column;gap:1.25rem;min-width:0}
+.lgn-reihen,.lgn-dims{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;min-width:0;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);overflow:hidden}
+.lgn-reihen>li+li,.lgn-dims>li+li{border-top:1px solid var(--zn-linie)}
+.lgn-reihe{--t:var(--zn-blau);display:grid;grid-template-columns:.5rem minmax(0,1fr) auto;gap:.625rem;align-items:center;width:100%;min-height:2.75rem;padding:.5rem .75rem;border:0;background:none;color:var(--zn-tinte);font:inherit;text-align:left;cursor:pointer}
+.lgn-reihe::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--t)}
+.lgn-reihe[data-ton=rot]{--t:var(--zn-rot)}.lgn-reihe[data-ton=rot]::before{border-radius:.125rem}.lgn-reihe[data-ton=gelb]{--t:var(--zn-gelb)}.lgn-reihe[data-ton=gelb]::before{border-radius:.125rem;transform:rotate(45deg)}
+.lgn-reihe b,.lgn-auftrag b{display:block;font-size:var(--fs-lg);font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.lgn-reihe small,.lgn-auftrag small{display:block;font-size:var(--fs-md);color:var(--zn-leise);overflow-wrap:anywhere}
+.lgn-reihe i{font-style:normal;color:var(--zn-leise)}
+.lgn-reihe:hover{background:var(--zn-kasten)}
+.lgn-reiter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem;padding:.25rem;border-radius:.75rem;background:var(--zn-kasten)}
+.lgn-reiter button{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.125rem .375rem;min-height:2.75rem;padding:.25rem;border:0;border-radius:.5625rem;background:none;color:var(--zn-leise);font:inherit;font-size:var(--fs-md);font-weight:600;line-height:1.15;cursor:pointer}
+.lgn-reiter button[aria-selected=true]{background:var(--zn-flaeche);color:var(--zn-tinte);box-shadow:var(--zn-schatten)}
+.lgn-dims summary{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:2.75rem;padding:.5rem .75rem;font-size:var(--fs-md);cursor:pointer;list-style:none}
+.lgn-dims summary::-webkit-details-marker{display:none}
+.lgn-dims summary b{font-weight:600}
+.lgn-dims summary span{color:var(--zn-tinte);font-weight:700}
+.lgn-dims [data-gelesen=nein] summary span{color:var(--zn-leise);font-size:var(--fs-md);font-weight:500}
+.lgn-dims details[open]{display:flex;flex-direction:column;gap:.5rem;padding:0 .75rem .75rem}
+.lgn-dims details[open]>summary{margin:0 -.75rem}
+.lgn-auftrag{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.25rem .75rem;padding:.625rem .75rem}
+.lgn-auftrag b{flex:1 1 12rem}.lgn-auftrag small{flex-basis:100%}
+.lgn-alt{display:flex;justify-content:center}
+@container zn (min-width:56rem){.lgn-raster{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:1.5rem}}
+.lgn-falte{border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);padding:0 .75rem;min-width:0}
+.lgn-falte>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:600;color:var(--zn-tinte);cursor:pointer}
+.lgn-falte[open]{padding-bottom:.75rem}
+.lgn-hilfe{margin:0 0 .5rem;font-size:var(--fs-lg);line-height:1.4;color:var(--zn-tinte)}
+.lgn-zahlen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 .5rem}
+.lgn-zahlen>div{padding:.5rem .625rem;border-radius:.5rem;background:var(--zn-kasten)}
+.lgn-zahlen dt{font-size:var(--fs-md);color:var(--zn-leise)}.lgn-zahlen dd{margin:0;font-size:var(--fs-xl);font-weight:680;color:var(--zn-tinte)}
+/* la bande : les boutons de la liste portent des mots plus longs ; ils passent à la ligne, jamais coupés */
+.jd-satz .jd-gesten.lgn-gesten{display:flex;flex-wrap:wrap;gap:.375rem;overflow:visible}
+.jd-satz .jd-gesten.lgn-gesten>.jd-g{flex:0 1 auto;max-width:100%;white-space:normal;text-align:center}
+/* la première vue (INFO-STANDARD) : la phrase, puis par urgence une ligne par cause */
+.lgn-satz{margin:0;font-size:var(--fs-lg);line-height:1.45;color:var(--zn-tinte)}
+.lgn-gruppe{display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.lgn-gruppe>h4{margin:0;font-size:var(--fs-md);font-weight:650}
+.lgn-gruppe>h4>button,.lgn-gkopf{display:flex;align-items:center;gap:.5rem;width:100%;min-height:2.75rem;padding:0 .75rem;border:0;border-radius:.5625rem;background:var(--zn-kasten);color:var(--zn-tinte);font:inherit;text-align:left}
+.lgn-gruppe>h4>button{cursor:pointer}
+.lgn-gruppe>h4 b{font-weight:700}
+.lgn-gruppe>h4 small{margin-left:auto;font-size:var(--fs-sm);font-weight:600;color:var(--zn-blau)}
+.lgn-gruppe[data-gruppe=jetzt]>h4 b{color:var(--zn-rot)}.lgn-gruppe[data-gruppe=heute]>h4 b{color:var(--zn-gelb)}
+.lgn-ursachen{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none;min-width:0}
+.lgn-ursache{--t:var(--zn-blau);position:relative;display:flex;flex-direction:column;gap:.1875rem;min-width:0;padding:.625rem .75rem .375rem 1rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-karte);overflow:hidden}
+.lgn-ursache::before{content:"";position:absolute;inset:0 auto 0 0;width:.25rem;background:var(--t)}
+.lgn-ursache[data-ton=rot]{--t:var(--zn-rot)}.lgn-ursache[data-ton=gelb]{--t:var(--zn-gelb)}.lgn-ursache[data-ton=gut]{--t:var(--zn-mint)}
+.lgn-ursache>strong{font-size:var(--fs-lg);line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+.lgn-ursache>p{margin:0;font-size:var(--fs-md);line-height:1.4;overflow-wrap:anywhere}
+.lgn-ursache>p>b{font-weight:620;color:var(--t)}
+.lgn-ursache>.lgn-reihen{margin-top:.25rem}
+.lgn-tun{margin-top:.25rem;display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .875rem}
+.lgn-tun>.zn-mehrdazu{align-self:center;margin:0}
+.lgn-ursache>.iz-antworten{padding:.625rem 0 .375rem;border-top:1px solid var(--zn-linie)}

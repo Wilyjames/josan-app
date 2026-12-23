@@ -114,6 +114,11 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  // f141f9e30a0 (23.12, noms pour le lecteur d'écran) :
+  "<button aria-label={tt(\"Bearbeiten\")} className=\"linkbtn\" data-ank",
+  "<button aria-label={tt(\"Löschen\")} className=\"linkbtn\" data-anker=",
+  "<button aria-label={tt(\"Anträge & Belege\")} className=\"linkbtn no-",
+  "<button aria-label={vollbild ? tt(\"Vollbild verlassen\") : tt(\"Voll",
   "import { UmfrageKarte, UmfrageErstellen } from \"./ChatUmfrage.jsx\"; im",
   "const statusVon = useFadenStatus(aktiv.konvId, { aus: !aktiv.konvId ||",
   "const [objekte, setObjekte] = useState(0);   // A5 (23.12) : +1 après ",
@@ -152,7 +157,7 @@ const SPAETER = [
   "const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageN",
   "if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }"
 ];
-const MEHR = {"src/modules/maTeamB1/TeamFil.jsx": 12, "src/modules/maTeamB1/DispoFaden.jsx": 2};   // lignes ajoutées par ces lots
+const MEHR = {};   // lignes ajoutées : aucune, celles de TeamFil.jsx et de DispoFaden.jsx sont défaites par vorGewollt
 describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
   it("même nombre de lignes qu'à b1eebe51f3 ; chaque ligne changée porte la clé", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }

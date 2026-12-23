@@ -156,9 +156,9 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/eineSeite/EineSeite.jsx:95",
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:269",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:270",
     "src/modules/zwillingRegler/etape7/stand.js:68",
-    "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:75"
+    "src/modules/zwillingRegler/reglerPremium/ZielDetailPremium.jsx:76"
    ]
   },
   {
@@ -259,7 +259,7 @@
    "notiz": "La porte refuse le master (« Nur die Geschäftsführung »).",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:430",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:431",
     "src/modules/zwillingRegler/etape7/stand.js:73",
     "src/modules/zwillingRegler/reglerPremium/AutonomiePremium.jsx:75"
    ]
@@ -285,9 +285,9 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/gesten/selbst.js:56",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:50",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:109",
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:118",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:51",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:110",
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:119",
     "src/modules/zwillingRegler/selbst/selbst.js:81"
    ]
   },
@@ -298,7 +298,7 @@
    "ecran": "Regler › Selbstständigkeit (SelbstWahl.jsx, Zusatz)",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:59",
+   "recht": "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:60",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -306,7 +306,7 @@
    "notiz": "Droit et écriture dans le module inscrit (maHeute) : à recouper avec la dissection qui couvre maHeute.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:67"
+    "src/modules/zwillingRegler/selbst/SelbstWahl.jsx:68"
    ]
   },
   {
@@ -389,8 +389,8 @@
    "notiz": "Une Übung n'agit sur rien : tout compte de bureau peut l'enregistrer (zwilling_regler_garde).",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:259",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
     "src/modules/zwillingRegler/etape7/stand.js:79",
     "src/modules/zwillingRegler/leitstand/ReglerF2b.jsx:328",
     "src/modules/zwillingRegler/leitstand/uebungswelt.js:43",
@@ -421,8 +421,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:258",
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:345",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:259",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
     "src/modules/zwillingRegler/etape7/stand.js:79",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
     "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
@@ -452,8 +452,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:261",
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:262",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:401",
     "src/modules/zwillingRegler/etape7/stand.js:84",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:80",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:211",
@@ -578,7 +578,7 @@
    "notiz": "Un autre profil du bureau ne peut écarter que SES Übungen.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:399",
+    "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:400",
     "src/modules/zwillingRegler/etape7/stand.js:96",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:207",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:209"
@@ -1170,7 +1170,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:50"
+    "src/modules/zwillingZustand/laden.js:58"
    ]
   },
   {
@@ -1242,7 +1242,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:58"
+    "src/modules/zwillingZustand/laden.js:66"
    ]
   },
   {
@@ -1267,7 +1267,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:69"
+    "src/modules/zwillingZustand/laden.js:77"
    ]
   },
   {
@@ -1337,8 +1337,8 @@
     "src/lib/ketten/repository.js:175",
     "src/lib/ketten/repository.js:723",
     "src/lib/ketten/repository.js:746",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:242",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
    ]
   },
   {
@@ -1362,7 +1362,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
    ]
   },
   {
@@ -1391,7 +1391,7 @@
    "wo": [
     "src/lib/ketten/repository.js:566",
     "src/lib/ketten/repository.js:804",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:261"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
    ]
   },
   {
@@ -1422,7 +1422,7 @@
     "src/lib/ketten/eineHand.js:104",
     "src/lib/ketten/repository.js:913",
     "src/lib/ketten/repository.js:945",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
    ]
   },
   {
@@ -1599,7 +1599,7 @@
     "src/lib/ketten/repository.js:1013",
     "src/lib/ketten/repository.js:1022",
     "src/lib/ketten/repository.js:1074",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:264"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
    ]
   },
   {
@@ -1673,7 +1673,7 @@
    "wo": [
     "src/lib/ketten/ersatzAbgelehnt.js:96",
     "src/lib/ketten/ersatzAbgelehnt.js:120",
-    "src/modules/ketten/components/ErsatzKetteHost.jsx:254"
+    "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
    ]
   },
   {
@@ -1824,7 +1824,7 @@
    "folge": [],
    "signale": [],
    "fuer": null,
-   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:23 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
+   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
     "src/modules/autopilotPlanung/tauschAuto.js:44",
@@ -3062,7 +3062,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:158",
+   "recht": "supabase/functions/ln-mail/index.ts:134",
    "peutAussi": [
     "master",
     "chefin"
@@ -3241,7 +3241,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3249,8 +3249,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:57",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:37"
    ]
   }
  ],
@@ -4544,7 +4544,7 @@
    "titel": "localStorage planspiel:ville_modi_besuch_1222 (ville-modi/stadt.jsx)",
    "grund": "Abdruck « seit deinem letzten Besuch » dieses Geräts, ohne fachliche Wirkung",
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:31"
+    "src/modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx:28"
    ]
   },
   {

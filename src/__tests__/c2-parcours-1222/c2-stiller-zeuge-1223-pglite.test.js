@@ -11,6 +11,8 @@ import { weltBauen, KONTEN } from "../../../scripts/r33/boot-bank/welt.mjs";
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), f), "utf8"));
 const MIG = lies("supabase/migrations/20261223146000_zwilling_stiller_zeuge_1223.sql");
 const INV = lies("supabase/rollback/20261223146000_zwilling_stiller_zeuge_1223_inverse.sql");
+const MIG2 = lies("supabase/migrations/20261223146100_zwilling_stiller_zeuge_assistent_1223.sql");
+const INV2 = lies("supabase/rollback/20261223146100_zwilling_stiller_zeuge_assistent_1223_inverse.sql");
 let db;
 const q = async (s, p) => (await db.query(s, p)).rows;
 const id = (drole) => KONTEN.find((k) => k.drole === drole).id;
@@ -65,11 +67,21 @@ describe("20261223146000 : ein stiller Zeuge hält keinen erledigten Fall offen"
     await melden("verwaltung", []);
     expect(await offen(1)).toEqual({ offen: true, m: 1 });
   });
+  it("146100 : derselbe Weg für die Assistenten ; ein Fall des Netzes bleibt, wie er war", async () => {
+    const beide = async (quelle) => { await melden("chefin", [FALL(7)], quelle); await melden("verwaltung", [FALL(7)], quelle); await stumm("chefin", 46); await melden("verwaltung", [], quelle); return (await offen(7, quelle)); };
+    expect(await beide("assistent")).toEqual({ offen: false, m: 0 });
+    await db.exec(INV2);
+    expect(await beide("assistent"), "ohne 146100 : der Rest von gestern").toEqual({ offen: true, m: 1 });
+    await db.exec(MIG2); await db.exec(MIG2);
+    expect(await offen(7, "assistent"), "die Pose schliesst nichts").toEqual({ offen: true, m: 1 });
+    expect(await beide("assistent")).toEqual({ offen: false, m: 0 });
+  });
   it("die Tabelle bleibt zu ; Rückbau und zweite Pose", async () => {
     await db.exec("set role authenticated"); await expect(q("select * from public.zwilling_zeuge")).rejects.toThrow(/permission denied/); await db.exec("reset role");
     await db.exec(INV); await faelle(); await melden("verwaltung", []);
     expect(await offen(1)).toEqual({ offen: true, m: 1 });
-    await db.exec(MIG); await db.exec(MIG);
+    await expect(db.exec(MIG2), "146100 ohne 146000").rejects.toThrow(/zuerst 20261223146000/); await db.exec("rollback").catch(() => {});
+    await db.exec(MIG); await db.exec(MIG); await db.exec(MIG2);
     // die Pose schliesst nichts : die bekannten Zeugen gelten als eben gesehen
     await faelle(); await melden("verwaltung", []);
     expect(await offen(1)).toEqual({ offen: true, m: 1 });

@@ -85,7 +85,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1166",
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1159",
           "komponente": "UnterkunftEntscheidung (alsUnterkunftAnlegen)",
           "knopf_de": "🏠 Als Unterkunft anlegen"
         },
@@ -293,7 +293,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/ukBedarf.js:283",
+          "datei": "src/modules/unterkunft/ukBedarf.js:282",
           "komponente": "UnterkunftBedarf (sammelZuweisen, bouton l.126)",
           "knopf_de": "Zuweisen"
         },
@@ -1003,7 +1003,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1235",
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1228",
           "komponente": "UnterkunftEntscheidung (zuordnungAnlegen)",
           "knopf_de": "Zuordnung anlegen"
         },
@@ -2194,7 +2194,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1246",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1239",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Kandidat eintragen"
       },
@@ -2248,7 +2248,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1256",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1249",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Kandidat entfernen"
       },
@@ -2294,7 +2294,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1191",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1184",
         "komponente": "UnterkunftEntscheidung (festhalten)",
         "knopf_de": "Entscheidung festhalten"
       },
@@ -2361,7 +2361,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1266",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1259",
         "komponente": "UnterkunftEntscheidung (schritt)",
         "knopf_de": "Nächster Schritt: … / Schritt zurück: …"
       },
@@ -2402,7 +2402,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1278",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1271",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Rückblick speichern"
       },
@@ -2441,7 +2441,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1290",
+        "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1283",
         "komponente": "UnterkunftEntscheidung",
         "knopf_de": "Zurücknehmen"
       },
@@ -2712,7 +2712,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:40",
+        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:41",
         "komponente": "UkProbleme",
         "knopf_de": "▶ Übernehmen"
       },
@@ -2763,7 +2763,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:30",
+        "datei": "src/modules/unterkunft/components/UkProbleme.jsx:31",
         "komponente": "UkProbleme",
         "knopf_de": "✓ Erledigt"
       },
@@ -2868,7 +2868,7 @@
       },
       "ecrans_weitere": [
         {
-          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1068",
+          "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1061",
           "komponente": "UnterkunftEntscheidung (bestaetigen)",
           "knopf_de": "Von JOSAN bestätigen"
         }
@@ -3619,8 +3619,8 @@
     },
     {
       "fundstellen": [
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:220",
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:230"
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:222",
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:232"
       ],
       "raison": "Set local de sélection (gewaehlt) : cocher/décocher une personne, puis vider ce qui a été attribué. État d'écran, aucune écriture."
     },

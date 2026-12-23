@@ -93,7 +93,7 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang, ...(p.erst ? { erst: true } : {}), ...(ohnePlan ? { ohnePlan: true } : {}) }; misch = null; for (const k of BLOECKE) jetzt[k] = textVon(b[k])
       if (w && !p.erst && !ohnePlan) SITZUNG = { wer: w, stand: jetzt, von: p, dran }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })
-      senden(jetzt); if (ablage && !p.erst && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
+      senden(jetzt); if (ablage && !p.erst && !p.halb && !ohnePlan) ablage.ablegen(jetzt).catch(() => {})
     },
     fortschritt: (n, von) => { const a = von ? Math.floor((n / von) * 20) / 20 : 0; if (bild.phase === 'laden' && !letzte && a > bild.anteil) setz({ anteil: a }) },
     gibWege: (w) => { if (weg()) return; const wege = wegeSeite(w); if (wege) post('wege', { wege }) },   // une fois, avant le « stand » : la page retient l'échange pendant le parcours ; jamais répété

@@ -43,7 +43,7 @@ import { rueckRepository, CONF_KEY } from "../repository.js";
 // §14.1 — l'écran ne décide plus qui a le droit ni ce qu'il faut rafraîchir :
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
-import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js";   // F3 C03 (30.11) : les Fälle des autres semaines
+import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js"; import { FaelleNachUrsache } from "../fallGruppe1223.jsx"; import { fallZahl } from "../fallGruppen1223.js";   // F3 C03 (30.11) : les Fälle des autres semaines
 import { useUnbestaetigt } from "../hooks.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js"; import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";   /* Z1 fix 5 (13.12) : risque d'abord, clé zwilling:modul_verhalten_1213 (AUS : rien lu, ordre d'hier) */
 import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
@@ -517,7 +517,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   //  `gefahr: false` ; les phrases sont celles que la maison emploie déjà pour
   //  un retour arrière, dans les cinq langues.
   // ============================================================
-  const nimmZurueck = async (r) => {
+  const alleErledigt = async (faelle) => { if (busy) return; setBusy(true); let n = 0; try { for (const f of faelle) { await rueckRepository.fallErledigt(f.id, wer); n++; } toast(`${n} ${tt("Fälle als entschieden markiert")}`); } catch (e) { toast(`${n} ${tt("von")} ${faelle.length} ${tt("markiert")} — ${e.message}`, "err"); } finally { setBusy(false); ub.refresh(); } }; const nimmZurueck = async (r) => {
     if (busy) return;
     // 17.10.2026 (BUGS-947 · train 4, G2) — LE RETOUR PORTE SON MOTIF : des
     // Schichten retrouvent leur etat d'avant, et le Verlauf doit dire
@@ -627,7 +627,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             </div>
             <div className="ub-meta">
               {z.gesendetAm
-                ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Deadline")}{" "}
+                ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Frist")}{" "}
                     {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
                     {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
                 : <i><LinienIcon name="send" size={14} className="ub-ic" /> {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
@@ -870,9 +870,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
     {/* ---------- 3) Planungs-Fälle documentés ---------- */}
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
-        <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({ub.offeneFaelle.length})</span></div>
+        <span className="sec-t">{tt("PLANUNGS-FÄLLE")} ({fallZahl(ub.offeneFaelle, tt)})</span></div>
       <div className="sec-b">
-      {ub.offeneFaelle.length ? ub.offeneFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>
+      {ub.offeneFaelle.length ? <FaelleNachUrsache faelle={ub.offeneFaelle} darf={darf} busy={busy} onAlle={alleErledigt} zeile={(f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall" data-id={f.id}>
         <div className="ub-fall-t"><b>{f.name}</b> · {new Date(f.created_at).toLocaleString(activeLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</div>
         <div className="ub-fall-b">{f.beschreibung}</div>
         {/* 16.10.2026 · BUGS-947 S096-5 / S096-6 — le handler ne posait JAMAIS
@@ -889,7 +889,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             } catch (e) { toast(e.message, "err"); } finally { setBusy(false); }
           }}>
           ✓ {tt("Als entschieden markieren")}</button>}
-      </div>)) : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
+      </div>)} /> : <div className="hint">{tt("Keine offenen Planungs-Fälle.")}{erledigteFaelle > 0 && ` (${erledigteFaelle} ${tt("entschieden")})`}</div>}
       {andereFaelle.length > 0 && <div data-anker="bestaetigung.faelle-andere">
         <div className="ub-fall-t"><b>{tt("Offen aus anderen Wochen")} ({andereFaelle.length})</b></div>
         {andereFaelle.map((f) => (<div key={f.id} className="ub-fall" data-anker="bestaetigung.fall-andere" data-id={f.id}>

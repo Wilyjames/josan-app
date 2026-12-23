@@ -4,7 +4,7 @@
 //  { fehler, code } ; le texte montré vient de REFUS (allemand, sans mot technique), jamais le message brut du serveur.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
-import { freigabeTor, zwillingBuero, NICHT_FREIGEGEBEN } from "../freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : l'appel d'hier)
+import { freigabeTor, zwillingBuero, NICHT_FREIGEGEBEN } from "../freigabe1216.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : l'appel d'hier)
 
 export const REGLER_SCHALTER = "zwilling:regler_1213";
 export function reglerAn() {
@@ -22,7 +22,7 @@ export const REFUS = Object.freeze({
   "FREIGABE": NICHT_FREIGEGEBEN,   // FIX-SERVEUR 16.12 B1 : seulement rendu clé zwilling:freigabe_vorab_1216 AN (AUS : jamais)
 });
 export const REFUS_SONST = "Nicht gespeichert — bitte erneut versuchen.";
-export const refusText = (r) => REFUS[String((r && r.code) || "")] || REFUS_SONST;
+export const refusText = (r) => { const c = String((r && r.code) || ""), t = REFUS[c] || REFUS_SONST; return c === "42501" ? nurAnsehen(t) : t; };
 
 async function echtesRpc(name, args) {
   const { supabase } = await import("../../../supabase.js");

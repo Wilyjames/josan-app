@@ -1,6 +1,7 @@
 // K10 · « Décisions en direct » : les vraies Zusagen, Absagen et choix des 14 derniers jours, avec leur raison. Pas de script d'origine :
 // l'ancienne page ne lisait jamais la raison. Lecture seule ; les droits sont ceux du serveur pour ce profil.
 import { glocke } from '../schluessel.js'
+import { josanWahlen, JOSAN_AKTIONEN } from '../../../../lib/assistent/auftragWahl.js'
 import { antwortenAus, stadtWahlen, unterkunftWahlen, zwillingWahlen, wahlenZusammen, VERLAUF_AKTIONEN, TAGE_ZURUECK } from '../entschieden.js'
 const VERLAUF_VOLL = ['chefin', 'master', 'teamleiter', 'qm']   // les autres profils reçoivent zéro ligne du Verlauf, sans erreur
 const SCHLUESSEL = ['app:stammdaten', 'state:conf2', 'state:unterkunft_entscheidungen']
@@ -22,7 +23,7 @@ export const teil = {
       if (verlaufGanzAus()) return fehlt(was, 'Der Verlauf ist in der App ausgeschaltet')
       if (sicht === 'zu') return fehlt(was, 'für dein Profil nicht sichtbar')
       try {
-        const r = await V.tabelleGezielt({ aktionen: [...H.TAGEBUCH_AKTIONEN, ...VERLAUF_AKTIONEN], von: new Date(jetzt - TAGE_ZURUECK * 864e5).toISOString() })
+        const r = await V.tabelleGezielt({ aktionen: [...H.TAGEBUCH_AKTIONEN, ...VERLAUF_AKTIONEN, ...JOSAN_AKTIONEN], von: new Date(jetzt - TAGE_ZURUECK * 864e5).toISOString() })
         if (sicht === 'teil' || (sicht == null && !VERLAUF_VOLL.includes(K.wer ?? K.profil))) { fehlt(was, 'für dein Profil nur zum Teil sichtbar'); if (!r.eintraege.length) return null }
         if (r.abgeschnitten) fehlt(was, 'nur die neuesten sind gelesen')
         return r.eintraege
@@ -36,7 +37,7 @@ export const teil = {
     if (!conf2 && !uk && !log && !auf) throw new Error('Antworten und Entscheidungen nicht gelesen')
     const A = conf2 && antwortenAus(conf2, { jetzt, montag: K.montag, mitarbeiter: st.mitarbeiter || [], schluessel: namensSchluessel }), messung = K.werte.has('STUNDE') ? H.messungAus(K.STUNDE) : null
     if (A && !st.mitarbeiter) fehlt('Namen zu den Antworten', 'nicht gelesen')
-    const wahlen = wahlenZusammen(stadtWahlen(log, { tagebuchAus: H.tagebuchAus, messung }, { jetzt }), uk && unterkunftWahlen(Array.isArray(uk.entscheidungen) ? uk.entscheidungen : [], { jetzt }), zwillingWahlen(auf, { jetzt, nameVon: (a) => [ablaufName(a.ablauf), schrittName(a.ablauf, a.schritt)].filter(Boolean).join(', ') }))
+    const wahlen = wahlenZusammen(stadtWahlen(log, { tagebuchAus: H.tagebuchAus, messung }, { jetzt }), josanWahlen(log, { jetzt, tage: TAGE_ZURUECK }), uk && unterkunftWahlen(Array.isArray(uk.entscheidungen) ? uk.entscheidungen : [], { jetzt }), zwillingWahlen(auf, { jetzt, nameVon: (a) => [ablaufName(a.ablauf), schrittName(a.ablauf, a.schritt)].filter(Boolean).join(', ') }))
     return { ENTSCHIEDEN: { um: new Date(jetzt).toISOString(), tage: TAGE_ZURUECK, ...(A || { antworten: null, weggelassen: 0, jeArt: null, absagen8: null, gruende: null }), wahlen, nichtGelesen } }
   },
 }

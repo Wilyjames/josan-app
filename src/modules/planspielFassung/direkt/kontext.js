@@ -3,9 +3,13 @@ const UHR = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hourCy
 const zwei = (n) => String(n).padStart(2, '0')
 /** Date et heure de Berlin d'un instant : { tag: 'JJJJ-MM-TT', uhr: 'HH:MM' } */
 export function berlin(ms) {
-  // la réponse ne change qu'à la minute : un passage la demande des dizaines de milliers de fois, et bâtir l'horloge de Berlin à chaque fois coûtait 0,3 s
+  // la réponse ne change qu'à la minute : un passage la demande des dizaines de milliers de fois, et bâtir l'horloge de Berlin à chaque fois coûtait des secondes
   const m = Math.floor(+new Date(ms) / 60000); let e = MINUTEN.get(m)
-  if (!e) { const p = Object.fromEntries(UHR.formatToParts(new Date(ms)).map((x) => [x.type, x.value])); if (MINUTEN.size >= 20000) MINUTEN.clear(); MINUTEN.set(m, e = { tag: `${p.year}-${p.month}-${p.day}`, uhr: `${p.hour}:${p.minute}` }) }
+  if (!e) {
+    const p = Object.fromEntries(UHR.formatToParts(new Date(ms)).map((x) => [x.type, x.value])); e = { tag: `${p.year}-${p.month}-${p.day}`, uhr: `${p.hour}:${p.minute}` }
+    if (MINUTEN.size >= 60000) MINUTEN.clear()   // plus qu'un Verlauf entier (20 000 entrées) : sinon chaque tour jetterait ce dont le suivant a besoin
+    MINUTEN.set(m, e)
+  }
   return { ...e }
 }
 /** Le lundi de la semaine d'un jour (JJJJ-MM-TT), sans passer par le fuseau de l'appareil. */
@@ -54,6 +58,8 @@ export function kontextNeu({ sb = null, jetzt = Date.now(), profil = 'chefin', w
     spuren,
     /** Le premier temps d'une ouverture (oeffnen.js) : un Teil lent ne livre que ce qui ouvre la ville. */
     erst: false,
+    /** Les noms livrés qui passent après le reste et ne sont pas encore là (`danach`, lauf.js). */
+    spaet: new Set(alt ? alt.spaet || [] : []),
     /** Par nom livré : les sources tombées pendant son calcul (gefallen.js). Il sera relu. */
     luecken,
     /** Par nom livré : les mots de ce qui manque, quand sa valeur est celle d'avant (`behaelt`, lauf.js) ; son heure est dans `zeiten`. */

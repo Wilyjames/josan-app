@@ -519,7 +519,7 @@
           "cible": "state:conf (projiziere, depuis le board Unbestätigt seulement)"
         }
       ],
-      "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
+      "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
       "bouton": "↺ Ablehnung korrigieren → ✓ Doch bestätigen",
       "declencheur": "clic",
       "suivants": [
@@ -562,6 +562,7 @@
       "id": "bestaetigung.planungsfallErledigen",
       "titre_de": "Planungs-Fall als entschieden markieren",
       "appels": [
+        "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
         "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
         "src/modules/bestaetigung/repository.js:963"
@@ -1434,7 +1435,7 @@
           "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
         }
       ],
-      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
+      "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:135 — hors part",
       "bouton": "⭐ Team melden (Sakra)",
       "declencheur": "clic",
       "suivants": [
@@ -1510,7 +1511,7 @@
           "geste": "bestaetigung.alleErinnern",
           "profil": "einsatzleiter",
           "ecran": "UnbestaetigtBoard",
-          "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:115)",
+          "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:396)",
           "teile": [
             [
               "bestaetigung.alleErinnern"
@@ -1743,7 +1744,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:497",
+        "src/modules/bestaetigung/logic.js:496",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"
@@ -1878,7 +1879,7 @@
     },
     {
       "ecran": "AblehnungKorrigieren",
-      "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34",
+      "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216",
       "profils_vue": [
         "master",
         "chefin",

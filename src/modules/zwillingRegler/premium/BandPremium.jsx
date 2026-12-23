@@ -8,7 +8,7 @@
 //     lieu de pastilles « 1 / 1 / 2 » ambiguës ; le compte du fait dit « ×n » ; « Warum? » en frise.
 // ============================================================
 import { useState } from "react"; import { simAbsichtSetzen } from "../q6/simAbsicht.js";   // Z1 · Q6 l.87 (13.12)
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { nichtAllesGeladen } from "../../../lib/planUngelesen.js";
 import { warumKette, fadenObjekt } from "../etape5/gesten.js"; import { BandFaden } from "../conceptReste/FadenPremium.jsx";
 import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import AbwesenheitErsatz from "../q2/AbwesenheitErsatz.jsx";   // Z1 Q2 ligne 93 (AUS : rien)
 import { Zp, ZpKarte, ZpZahlen, ZpZahl, ZpAktion, ZpListe, ZpZeile, ZpStatus, ZwillingZeichen } from "./Teile.jsx"; import { bandPremiumResteAn, GEPLANT_IM_BAND_TITEL, ZpGehandelt } from "./bandPremiumReste.jsx"; import BandReste from "../conceptReste/BandReste.jsx";
@@ -40,9 +40,9 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
   const [liste, setListe] = useState(!!listeOffen);
   const [alle, setAlle] = useState(false);
   const lohn = s.schutz === "lohn";
-  const gehe = (e) => { if (typeof go === "function") go(view, e && e.anker ? { anker: e.anker } : undefined); };
+  const gehe = (e) => { if (typeof go === "function") go((e && e.sicht) || view, e && e.anker ? { anker: e.anker } : undefined); };
   const sicht = alle ? s.faelle : s.faelle.slice(0, MAX);
-  const laedt = !!s.laedt && !s.anzahl; const ruhig = !s.anzahl && !s.ungemessen && !laedt;
+  const lueckig = !s.anzahl && nichtAllesGeladen(); const laedt = !s.anzahl && (!!s.laedt || lueckig); const ruhig = !s.anzahl && !s.ungemessen && !laedt;
   return (
     <section className="no-print" data-anker="zwilling.modul-band" data-view={view} aria-label={tt("Digitaler Zwilling")} style={{ margin: "0 0 14px" }}>
       <Zp>
@@ -53,8 +53,8 @@ export default function BandPremium({ s, view, drole, welt, go, listeOffen = fal
               <p className="zp-satz">{tt(s.satz)}{s.geplant && bandPremiumResteAn() ? <> <span className="zp-chip" data-ton="geplant" data-satz="geplant" title={tt(GEPLANT_IM_BAND_TITEL)}>{tt("geplant")}</span></> : null}</p>{prognose ? <p className="zp-satz" data-prognose={prognose.art} data-ton={prognose.ton} style={{ color: prognose.ton === "gefahr" ? "var(--st-gefahr)" : prognose.ton === "warn" ? "var(--st-warn)" : "var(--tx-body)", fontWeight: prognose.ton === "offen" ? 400 : 600 }}>{tt(prognose.text)}</p> : null}
             </div>
             <ZpZahlen label={tt("Stand dieses Bildschirms")}>
-              <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={laedt ? "…" : String(s.anzahl)} ton={laedt ? "ungemessen" : !s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : laedt ? tt(s.ladeFehler ? "nicht gelesen" : "wird geladen") : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
-              {!lohn && !laedt ? <ZpZahl label={tt("Stunden im Spiel")} wert={s.stunden != null ? String(s.stunden).replace(".", ",") : null} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
+              <ZpZahl label={tt(s.anzahl === 1 ? "Punkt wartet" : "Punkte warten")} wert={laedt ? "…" : String(s.anzahl)} ton={laedt ? "ungemessen" : !s.anzahl ? "ok" : SCHWERE[s.schwere] || "warn"} fuss={s.schwere && s.anzahl ? tt(SCHWERE_TEXT[s.schwere]) : laedt ? tt(s.ladeFehler || lueckig ? "nicht gelesen" : "wird geladen") : ruhig ? tt("ruhig") : ""} anker="zwilling.modul-band.anzahl" />
+              {/* 23.12. : aucun point du module ne porte d'heures → pas de tuile (elle disait « nicht gemessen » pour toujours, sans geste possible) */}{!lohn && !laedt && s.stunden != null ? <ZpZahl label={tt("Stunden im Spiel")} wert={String(s.stunden).replace(".", ",")} einheit="h" ton={s.stunden ? "warn" : "ok"} fuss={s.stundenBasis ? tt(s.stundenBasis) : undefined} anker="zwilling.modul-band.stunden" /> : null}
               {s.ungemessen ? <ZpZahl label={tt("nicht gemessen")} wert={String(s.ungemessen)} ton="ungemessen" fuss={tt("nichts wird angenommen")} /> : null}
             </ZpZahlen>
           </div>

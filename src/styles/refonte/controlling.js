@@ -203,6 +203,19 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 .kf-lt.stk :is(.ki-tabelle,.st-form) .jw-wert{white-space:normal;overflow-wrap:break-word;overflow:visible;text-overflow:clip}
 .kf-lt.stk :is(.ki-tabelle,.st-form) .jw-knopf{padding-top:5px;padding-bottom:5px}
 .kf-lt.stk .hint+:is(.ki-tabelle,.st-massen){margin-top:10px}
+/* A6 · 23.12 : le choix grandit avec son texte (44 figés pour trois lignes) ; de 821 à 1199 les cinq colonnes ne tenaient pas à
+   côté du menu, « Ergebnis » et « Betrag » sortaient du cadre : la ligne se range comme sous 820. */
+.kf-lt.stk .ki-tabelle .ki-wahl{height:auto}
+@media(min-width:821px) and (max-width:1199px){
+ .kf-lt.stk .ki-tabelle .ki-kopf{display:none}
+ .kf-lt.stk .ki-tabelle .ki-zeile{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 16px;padding:12px 14px}
+ .kf-lt.stk .ki-tabelle .ki-kat{grid-column:1;grid-row:1}
+ .kf-lt.stk .ki-tabelle .ki-wahl-z{grid-column:2;grid-row:1}
+ .kf-lt.stk .ki-tabelle .ki-status{grid-column:1;grid-row:2}
+ .kf-lt.stk .ki-tabelle .ki-wirkt{grid-column:2;grid-row:2;justify-content:flex-start;text-align:left}
+ .kf-lt.stk .ki-tabelle .ki-betrag{grid-column:1/-1;justify-content:space-between;align-items:baseline}
+ .kf-lt.stk .ki-tabelle .ki-betrag:before{content:attr(data-lbl);font-size:var(--fs-xxs);font-weight:600;text-transform:uppercase;color:var(--tx-muted)}
+}
 @media(min-width:641px){
 .kf-lt.stk .st-form{align-items:start}
 .kf-lt.stk .st-form>label input.inp{min-height:44px}

@@ -21,7 +21,7 @@ describe('les trois grandes questions', () => {
   })
   it('wenn : joué par le moteur, les mêmes nombres que lui ; rien n’est écrit', async () => {
     const p = await mitSchicht(); expect(p).not.toBe(null); const f = await frag(`Was passiert, wenn ${p.n} ausfällt?`), std = (m) => (Math.round(m / 6) / 10).toLocaleString('de-DE') + ' Std.'
-    expect(f.saetze[0].text).toContain(`reißt das ${std(p.r.summe)} auf, in ${p.r.schichten.length} Schicht`); expect(f.saetze[0].text).toContain(`${std(p.r.opt[0].off)} offen`); expect(f.saetze.find((s) => s.liste).liste).toHaveLength(p.r.schichten.length)
+    expect(f.saetze[0].text).toContain(`reißt das ${std(p.r.summe)} auf, in ${p.r.schichten.length} Schicht`); const w0 = (await rechne({ art: 'woche' })).woche.reduce((m, s) => m + s.off, 0), rest = Math.max(0, p.r.opt[0].off - w0); expect(rest).toBeLessThanOrEqual(p.r.summe); expect(f.saetze[0].text).toContain(rest ? `Davon bleiben ${std(rest)} offen` : 'Davon bleibt nichts offen'); expect(f.saetze.find((s) => s.liste).liste).toHaveLength(p.r.schichten.length)
     expect(f.gesten[0].ziel).toEqual({ ausfall: { wie: 'person', name: p.n } }); expect(text(f)).toMatch(/Gerechnet, nicht ausgeführt/)
   }, 60000)
   it('wenn : plusieurs portent ce nom → on demande ; personne → hier', async () => {
@@ -43,11 +43,11 @@ describe('le cas ouvert et l’heure', () => {
     expect(text(await mitFall(alt, { id: 'weg', titel: 'Alter Fall' }, B, rechne))).toMatch(/„Alter Fall“ steht nicht mehr/)
     const fremd = B.D2.f.find((x) => !x.p.includes('lo') && !x.p.includes('ma')), f = await mitFall(alt, { id: fremd.id, titel: 'T' }, { ...B, k: 'ma' }, rechne); expect(text(f)).not.toContain(fremd.x); expect(f.gesten).toEqual([])
   })
-it('« … ausfällt? » : ce qui est déjà passé ne compte pas dans les heures qui restent ouvertes', async () => {
+it('« … ausfällt? » : seulement la part de cet Ausfall ; ce que la semaine avait déjà ouvert n’est pas la sienne', async () => {
   const b = { D1: { ma: [{ n: 'Mia Beispiel' }], o: [], bs: [] }, kern: { f: [], jetzt: 1000 } }, o = { off: 13500, ger: 900, p: [0], f: [], wahl: [], satz: 'x' }
   const r = (woche) => async (f) => (f.art === 'woche' ? woche : { gelesen: true, schichten: [{ bn: 'Baustelle X', wann: 'Di' }], summe: 900, opt: [o] }), q = { art: 'wenn', wer: 'mia beispiel' }
   const t = async (w) => (await antwortAus(q, b, r(w), { heute: '2026-12-23' })).saetze[0].text
-  expect(await t({ gelesen: true, woche: [{ bis: 900, off: 5400 }, { bis: 1200, off: 8100 }] })).toContain('bleiben ab jetzt bis Sonntag 135 Std. offen')
+  expect(await t({ gelesen: true, woche: [{ bis: 900, off: 5400 }, { bis: 1200, off: 8100 }] })).toContain('Mit dem besten Ersatz: Davon bleibt nichts offen.'); expect(await t({ gelesen: true, woche: [{ bis: 900, off: 5400 }, { bis: 1200, off: 7650 }] })).toContain('Davon bleiben 7,5 Std. offen.')
   const ng = await t({ gelesen: false }); expect(ng).toContain('nicht gelesen'); expect(ng).not.toContain('225')
 })
   it('l’heure de la lecture, une ancienne se nomme', () => { expect(mitStand(alt, B).saetze.at(-1).text).toBe('Gelesen 22.12.2026 14:03 Uhr.'); expect(mitStand(alt, { ...B, quelle: 'letzte' }).saetze.at(-1).text).toBe('Stand 22.12.2026 14:03 Uhr. Ich lese gerade neu.') })

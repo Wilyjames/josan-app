@@ -9,3 +9,7 @@ it("alle Artikel wählbar, der eigene zuerst", () => {
   renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(VerlustMaBlatt, { maName: "Berta Muster", daten, onClose: () => {} })));
   expect(H.texte).toEqual(["— Artikel wählen —", "Zange · bei dir", "Absperrgitter"]);
 });
+it("Verlust ohne Netz : der Satz behauptet nicht, das Büro habe die Meldung schon", async () => {
+  const { verlustWort } = await import("../../modules/material/verlustWort.js"); const da = [{ key: "state:material" }];
+  expect(verlustWort([], (x) => x)).toBe("✓ Verlust gemeldet — das Büro prüft deine Meldung"); expect(verlustWort([{ key: "state:ln" }], (x) => x)).toMatch(/^✓/);
+  expect(verlustWort(da, (x) => x)).toBe("⏳ Auf diesem Gerät gespeichert. Die Meldung geht hinaus, sobald Netz da ist."); });

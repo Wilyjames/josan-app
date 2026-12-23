@@ -48,7 +48,7 @@
 //  exactement le défaut qu'on ferme.
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { effektiveZelle } from "../../lib/woche.js";
+import { effektiveZelle } from "../../lib/woche.js"; import { zelleAnders } from "./zwillingAbschluss1223.js";
 import { logEreignis } from "../../lib/verlauf.js";
 import { personDerZelle } from "./logic.js";
 import { austragGrund } from "../../lib/planung/bestaetigteSchichtSchutz.js";   // R9 (19.11) : le motif d une case vidée, sous planung:bestaetigte_schicht_schutz_1119
@@ -294,7 +294,7 @@ export function zwillingNeuBestaetigen(seit, jetzt) {
   const out = new Map();
   for (const k of new Set([...Object.keys(vorher), ...Object.keys(nachher)])) {
     const av = vorher[k] || null, ap = nachher[k] || null;
-    if (JSON.stringify(av) === JSON.stringify(ap)) continue;
+    if (JSON.stringify(av) === JSON.stringify(ap) || !zelleAnders(av, ap)) continue;
     const id = clean(ap && ap.maId);
     if (!id || out.has(id)) continue;
     const teile = k.split("|");

@@ -646,7 +646,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:85"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
    },
    "schritte": [
     {
@@ -659,7 +659,7 @@
      "auch": [
       "verwaltung"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:48",
      "schirm": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:71",
      "stufen": {
       "1": "Informiert (Karte, Band-Satz)",
@@ -669,7 +669,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:89",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:93",
       "2": null,
       "3": null,
       "4": null,
@@ -678,7 +678,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:43"
+      "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:45"
      },
      "schutz": "lohn_band_prognose"
     }
@@ -971,7 +971,7 @@
    "id": "nachweis_ablauf",
    "urteil": "ersetzt",
    "durch": "D5.vorausblick.nachweisVorEinsatz",
-   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:82"
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:86"
   },
   {
    "id": "nachtrag",

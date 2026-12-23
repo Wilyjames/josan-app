@@ -17,13 +17,13 @@
 import { tauschImpakt } from "../etape5/impakt.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js";
 import { funktionsSchluessel } from "../../../lib/funktionen.js";
 import { zusatzZusammenfassen, weekEinsaetze } from "../../../lib/woche.js";
-import { gleicherName } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
+import { gleicherName } from "../../../lib/format.js"; import { vorhersageZahl } from "../../../lib/hotfixChiffresZwilling1215.js"; import { anzeigeTag } from "../../../lib/dates.js";
 import { berlinTag, berlinUhr, antragWartetAufEntscheidung, antragEntscheider, kannBearbeiten } from "../../antraege/logic.js";
 import { DROLE_LABEL } from "../../../lib/roles.js"; import { hfAbdeckungAn } from "../../../lib/hotfixAbdeckung1214.js"; import { abdeckungBefund1214 } from "./abdeckungBefund1214.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim();
 const kurz = (t) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(t || "")); return m ? `${m[3]}.${m[2]}.` : ""; };
-const fmtH = (h) => String(Math.round((Number(h) || 0) * 10) / 10).replace(".", ",");
+const fmtH = (h) => { const n = Math.round((Number(h) || 0) * 10) / 10; return vorhersageZahl(String(n).replace(".", ","), n); };
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const wochentag = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? TAGE[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()] : ""; };
 const ORDNUNG = { rot: 0, orange: 1, info: 2, ok: 3 };
@@ -185,7 +185,7 @@ export function antrBefund({ antraege = [], weeks = [], mitarbeiter = [], funkti
     let ton = "ok", grund = "";
     const setze = (t, g) => { if (ORDNUNG[t] < ORDNUNG[ton]) { ton = t; grund = g; } else if (!grund && t === ton) grund = g; };
     // ① QUALIFIKATION
-    if (!s || !s.zelle) { setze("info", "Schicht nicht im gelesenen Plan — nicht prüfbar"); warum.push("Qualifikation: die Schicht steht nicht im gelesenen Plan — nicht gemessen."); }
+    if (!s || !s.zelle) { setze("info", "Schicht nicht im gelesenen Plan — nicht prüfbar"); warum.push("Qualifikation: die Schicht steht nicht im gelesenen Plan — bitte die Woche im Wochenplan öffnen."); }
     else if (!ziel) { setze("info", "Noch kein Kollege benannt — Qualifikation offen"); warum.push("Qualifikation: kein Kollege benannt — nicht prüfbar."); }
     else if (!funktion) { setze("orange", "Schicht ohne Funktion — Qualifikation nicht prüfbar"); warum.push("Qualifikation: die Schicht trägt keine Funktion."); }
     else {

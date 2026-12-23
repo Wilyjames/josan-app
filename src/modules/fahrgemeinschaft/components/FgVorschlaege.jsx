@@ -32,7 +32,7 @@ import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG
 // graphies du même nombre dans un seul jeton). L'autorité du module vit dans
 // `FgStatistik.jsx` — une seule, jamais une copie par écran (format.js, n°286).
 import { zahl } from "./FgStatistik.jsx";
-import FgSzenarien from "./FgSzenarien.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import FgSzenarien from "./FgSzenarien.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { FAHRG_VORSCHLAG_KEY } from "../repository.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";   // T28 (12.11) : la panne n'est pas « rien »
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -228,13 +228,13 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   //  l'audit le classe « RÉVISABLE SANS ÉCRAN ». La ligne revient, avec sa
   //  puce, son motif de refus lisible, et le bouton qui lève le refus.
   // ============================================================
-  const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum);
+  const tagesFgs = fahrgemeinschaften.filter((f) => f.datum === datum); const vorschlagFehler = useLeseFehler(FAHRG_VORSCHLAG_KEY);   // A4 23.12 : « (0) » au-dessus de « konnte nicht geladen werden »
 
   return (
     <><RessourcenAutopilot bereit={!!gewaehlt && planGeladen && !laeuft && darfSchreiben("fahrgemeinschaft", drole, schreibRechte) && fgAdressenGeladen({ eintraege: eintraegeBs, mitarbeiter, koords, gleich: gleicherName })} lage={fgLage({ datum, baustelle: gewaehlt, eintraege: eintraegeBs, vorschlaege })} haende={{ fg_analyse: fgAnalyseHand({ analysieren, baustelle: gewaehlt, datum }) }} />
       <section className="sec" data-anker="fg.vorschlaege">
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
-          <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
+          <span className="sec-t">{tt("VORSCHLÄGE")} ({vorschlagFehler && !tagesVorschlaege.length ? tt("nicht gelesen") : tagesVorschlaege.length})</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE (loi 5) : sous 760 px l'en-tete de
               section replie et ce champ prend sa propre ligne — sans

@@ -95,17 +95,24 @@ export const GEWOLLT = Object.freeze({
     [["          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau}", "            um={m.umfrageId ? um.von(m.umfrageId) : null} ter={m.terminId ? ter.von(m.terminId) : null} gesten={gesten} onKarte={onVoll} kvKey={\"chat:konv:\" + aktiv.konvId} />;"],
       ["          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} />;"]],
   ],
-  // A5 lot 9 (69db723a635) : la cloche à l'Einsatzleitung, clé éteinte
+  // A5 lot 9 (69db723a635) : la cloche à l'Einsatzleitung ; lot 12 (01c36446730) : une cloche se ferme quand son affaire est réglée. Clés éteintes
   "src/modules/maTeamB1/DispoFaden.jsx": [
-    [["import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from \"./dispoFaden.js\"; import { maNachrichtLaeuten, maNachrichtWeg } from \"../notifications/maNachrichtGlocke.js\";"],
+    [["    const absage = (absageZurueckAn() || erledigtSiebenAn()) && istAbsageNachricht(m); const merk = {};"],
+      ["    const absage = absageZurueckAn() && istAbsageNachricht(m); const merk = {};"]],
+    [["import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from \"./dispoFaden.js\"; import { erledigtSiebenAn, problemGlockeWeg } from \"../notifications/erledigtSieben1223.js\"; import { maNachrichtLaeuten, maNachrichtWeg } from \"../notifications/maNachrichtGlocke.js\";"],
       ["import { dispoNachricht, alsGelesen, themaAbteilung, quittungFaellig, darfAendern, bearbeiten, loeschen, aendernGeste, GESPEICHERT_OFFLINE, offline, dispoSenden, fadenGlockenOffen, glockenLesen } from \"./dispoFaden.js\";"]],
     [["    await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {", "      maNachrichtLaeuten(n);   // A5 : cloche à l'Einsatzleitung (glocke:ma_nachricht_buero_1223, AUS : rien)"],
       ["    await dispoSenden({ n, setMsgs, sperre: sendet, nachher: () => {"]],
-    [["    if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer", "    if (r.ok) maNachrichtWeg([m]);"],
+    [["    if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer", "    if (r.ok) { maNachrichtWeg([m]); problemGlockeWeg(m); }"],
       ["    if (r.ok && zitat && zitat.id === m.id) setZitat(null);   // mod-mateam 3 : on ne répond pas à un message qu'on vient de supprimer"]],
   ],
   // A3 lots 2 et 4 (7bbb85cc5de, 0e2e1334ea1) : motifs réservés, heure des check-ins
   "src/modules/antraege/components/SonstigeAntraegeBereich.jsx": [
+    // une durée se dit en mots (« 45 Minuten »), plus « +45′ »
+    [["  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo, dauerWort,"],
+      ["  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,"]],
+    [["                    <span className={\"kf-chip \" + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` · ${dauerWort(c.minuten)}` : \"\"}</span></div>"],
+      ["                    <span className={\"kf-chip \" + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` +${c.minuten}′` : \"\"}</span></div>"]],
     [["import { dateLabel, berlinZeit } from \"../../../lib/dates.js\"; import { useTauschAutoUmsetzen } from \"../../autopilotPlanung/tauschAuto.js\";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)"],
       ["import { dateLabel } from \"../../../lib/dates.js\"; import { useTauschAutoUmsetzen } from \"../../autopilotPlanung/tauschAuto.js\";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)"]],
     [["const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : \"—\"); const zeitLbl = (iso) => (iso ? berlinZeit(iso) : \"—\");   // A3 23.12 : un check-in est une HEURE (de Berlin), pas un jour"],

@@ -119,8 +119,15 @@ const R8 = [
   ["rolle.js\"; import { vorausblickSicht } f", "rolle.js\"; import { medizinVorab } from \"../../../verwaltung/medizinUrteil.js\"; import { nichtLesbar, gross } from \"../../../../lib/nichtLesbar1223.js\"; import { vorausblickSicht } f"],
   ["aufGegenPlan(abl) };", "aufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi"],
   ["o2 = { machbarkeit: machbarkeitJeKw({ wo", "o2 = { machbarkeit: grund ? { stand: NICHT_GEMESSEN, grund, wochen: [] } : machbarkeitJeKw({ wo"],
+  // réunion c4/app-gesamt-1223 : R8 enveloppe le calcul que C2-VITESSE vient de sortir de son bloc (même valeur, une seule fois)
   ["        const r = vorausblickRechnen(q(), f); { if (lebt) setD(r)", "        const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r)"],
   [" {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p", " {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p"],
+  // A1 (de152eec4da) : le dossier pas encore lu se dit, et le calcul se refait dès qu'il est là au lieu d'attendre cinq minutes
+  ["vorausblickMelden } from \"../../q2/bandPrognose.js\"; /*", "vorausblickMelden } from \"../../q2/bandPrognose.js\"; import { dossierDa, nochOffen } from \"../../q2/vorausNachholen1223.js\"; /*"],
+  ["{ abdeckung: abdeckung4Wochen(bedarf), ablauf", "{ abdeckung: vw.laedt === true ? { stand: NICHT_GEMESSEN, grund: \"laedt\", wochen: [] } : abdeckung4Wochen(bedarf), ablauf"],
+  ["    let lebt = true;\n    const rechne = async", "    let lebt = true, spaeter = 0; const nochmal = (ms) => { clearTimeout(spaeter); if (lebt) spaeter = setTimeout(() => (dossierDa(((quelleRef.current && quelleRef.current()) || {}).vw) ? rechne() : nochmal(1500)), ms); };   // 23.12 : le dossier pas encore lu → on refait dès qu'il est là, sans attendre 5 minutes\n    const rechne = async"],
+  ["vorausblickMelden(r); }", "vorausblickMelden(r); if (nochOffen(r)) nochmal(dossierDa((qv || {}).vw) ? 30000 : 1500); }"],
+  ["clearTimeout(t); clearInterval(iv)", "clearTimeout(t); clearTimeout(spaeter); clearInterval(iv)"],
 ];
 
 describe("③ clé AUS = l'octet de la prod 437ee538df", () => {

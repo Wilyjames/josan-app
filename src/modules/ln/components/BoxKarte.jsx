@@ -15,11 +15,11 @@ import { anrDerBoxen, boxenImZeitraum, boxenNachAnr, sakraZiele } from "../manag
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { lnEinreichungen } from "../lnTafelStand.js";
 import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";
-import { tt } from "../../../i18n.js"; import { werSchreibt } from "../../../lib/werDarf.js"; import { darfSchreiben } from "../../../lib/roles.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
+import { tt } from "../../../i18n.js"; import { werSchreibt } from "../../../lib/werDarf.js"; import { darfSchreiben } from "../../../lib/roles.js"; import LnIkon from "./LnIkon.jsx"; import BoxDateienKnopf from "./BoxDateienKnopf.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 
 /** la carte d'une Baustellenbox, Leistungszeitraum (BoxCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function boxKarte(box, ctx) {
-  const { CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel, kompakt } = ctx;
+  const { CHIP, ContactActions, QuelleChip, aBis, aVon, alleSenden, alleStart, alleZiel, anrBis, anrImZeitraum, anrSenden, anrStart, anrVal, anrVon, anrZiel, ansicht, boxHatUpload, boxLaeuft, boxZielKey, boxZuGrund, boxZuordZiel, boxZuordnenSenden, boxZuordnenStart, boxen, darfEntscheidungZurueck, data, drole, lnState, lnUploadStart, mBis, mVon, mgmt, offeneAnfrage, setABis, setAVon, setAlleZiel, setAnrBis, setAnrImZeitraum, setAnrVal, setAnrVon, setAnrZiel, setBoxLaeuft, setBoxZielKey, setBoxZuordZiel, setDcBox, setMBis, setMVon, setZeitraumZiel, setZrZurueckGrund, setZrZurueckZiel, toast, wTage, zeigDateien, zeigLn, zeitraumManuellSenden, zeitraumManuellStart, zeitraumZiel, zrZurueckGrund, zrZurueckZiel, kompakt, dateiZuerst } = ctx; const dz = dateiZuerst ? dateiZuerst(box) : null, zuerst = !!(dz && (dz.zu || dz.offen.length));   // A2 23.12, lot 27
     // C2-ROLLEN16 (23.12) : la porte de la réclamation juge `ln_anforderung` ; le QM lisait « Keine Berechtigung » après le clic.
     const schreibRechte = (data && data.stammdaten && data.stammdaten.schreibrechte) || null, zeigAnfordern = !drole || darfSchreiben("ln_anforderung", drole, schreibRechte);
     const meta = LN_STATUS_META[box.lnStatus] || LN_STATUS_META.angefordert;
@@ -139,8 +139,8 @@ export function boxKarte(box, ctx) {
           <div className="ln-panel ln-struktur-vorschlag" data-anker="ln.struktur.vorschlag" data-id={box.key}>
             <div className="ln-struktur-vorschlag-z">
               <span className="ln-panel-t"><LnIkon name="kalender" />{tt("Vorschlag")}: <b>{zr}</b>{!einTag ? ` (${box.anzahlTage} ${tt("Tage")})` : ""}</span>
-              {zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
-                disabled={boxLaeuft === box.key} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
+              {zeigLn && <BoxDateienKnopf stand={dz} id={box.key} />}{zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
+                disabled={boxLaeuft === box.key || zuerst} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
                   .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `${tt("Wird bestätigt …")}` : `✓ ${tt("Akzeptieren")}`}</button>}
             </div>
             {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}><LnIkon name="schloss" />{tt(boxZuGrund(box))}</div>}
@@ -160,21 +160,21 @@ export function boxKarte(box, ctx) {
               </div>
               <details className="ln-struktur-info-zu" data-anker="ln.struktur.vorschlag-info">
                 <summary aria-label={tt("Erklärung und Einreichungen")} title={tt("Erklärung und Einreichungen")}>ⓘ</summary>
-                <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
+                <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => (dz ? dz.lesen(id, name) : ansicht.oeffnen(id, name))} />
               </details>
             </div>
           </div>}
         {box.needsLn && boxHatUpload(box) && !kompakt &&
           <div className="ln-panel" style={{ borderColor: C.prim }}>
             <div className="ln-panel-t"><LnIkon name="kalender" />{tt("Vorschlag Leistungszeitraum")}: <b>{zr}</b>{!einTag ? ` · ${box.anzahlTage} ${tt("Tage")}` : ""}</div>
-            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => ansicht.oeffnen(id, name)} />
+            <div className="fns">{tt("Ein LN je Baustellenbox über den ganzen Zeitraum. Vorschlag akzeptieren, Zeitraum manuell anpassen — oder einen Leistungszeitraum auf ALLE Baustellen der Periode anwenden.")}</div><LnEinreichungen box={box} lnState={lnState} onOeffnen={(id, name) => (dz ? dz.lesen(id, name) : ansicht.oeffnen(id, name))} />
             {boxZuGrund(box) && <div className="fns" data-anker="lnb-box-monat-zu" data-id={box.key} style={{ color: lesbar(C.amber) }}><LnIkon name="schloss" />{tt(boxZuGrund(box))}</div>}
             <div className="rowbtns no-print">
               {/* BUGS-947 S155-1 : le hook toaste déjà son propre refus, mais
                   la porte peut jeter avant lui — sans ce `.catch`, le rejet
                   partait en `unhandledrejection`. */}
-              {zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
-                disabled={boxLaeuft === box.key} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
+              {zeigLn && <BoxDateienKnopf stand={dz} id={box.key} />}{zeigLn && <button className="btn-mini green" data-anker="lnb-box-akzeptieren" data-id={box.key} title={((e) => (e ? `${tt("Akzeptiert diesen LN")}: ${e.fname || tt(quelleMeta(e.quelle).label)}` : tt("Vorschlag akzeptieren")))(lnEinreichungen(box, lnState)[0])}
+                disabled={boxLaeuft === box.key || zuerst} aria-busy={boxLaeuft === box.key} onClick={() => { setBoxLaeuft(box.key); Promise.resolve(mgmt.boxAkzeptieren(box))
                   .catch((err) => toast && toast(err.message, "err")).finally(() => setBoxLaeuft(null)); }}>{boxLaeuft === box.key ? `${tt("Wird bestätigt …")}` : `✓ ${tt("Vorschlag akzeptieren")}`}</button>}
               {zeigDateien && <button className="btn-mini" data-anker="lnb-box-manuell" data-id={box.key} onClick={() => zeitraumManuellStart(box)}><LnIkon name="kalender" />{tt("Manuell zuordnen")}</button>}
               {zeigLn && <button className="btn-mini" data-anker="lnb-zeitraum-multi" data-id={box.key} onClick={() => alleStart(box)}><LnIkon name="kalender" />{tt("Zeitraum auf alle Baustellen")}</button>}
@@ -354,6 +354,6 @@ export function boxKarte(box, ctx) {
                   <button className="linkbtn" onClick={() => setBoxZuordZiel(null)}>{tt("Abbrechen")}</button>
                 </div>
               </div>);
-          })()}
+          })()}{zwillingEinsAn() && <VerbundenKnopf an objekt={{ art: "ln", baustelle: box.title, weekTag: String(box.key).split("|")[0] }} />}
       </div>);
   }

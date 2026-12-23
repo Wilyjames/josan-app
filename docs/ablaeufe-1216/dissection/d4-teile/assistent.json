@@ -17,7 +17,7 @@
     [
      1,
      124,
-     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier."
+     "Sous la clé josan:antwort_breit_1213 (schalterAn l.24-26), réordonne la carte de réponse en tête + deux colonnes (breitOrdnen l.93) et injecte deux feuilles <style> dans document.head (l.53-61, l.75-87) ; écriture DOM d'affichage seulement, aucune donnée métier. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -82,7 +82,7 @@
    ]
   },
   "src/modules/assistent/components/AssistentFrage.jsx": {
-   "lignes": 951,
+   "lignes": 988,
    "tranches": [
     [
      1,
@@ -92,16 +92,16 @@
     [
      200,
      448,
-     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427)."
+     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      449,
      697,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607."
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      698,
-     951,
+     988,
      "Rendu : onglets Heute/Unterhaltung/Aufträge/Favoriten/Verlauf (l.724), AuftraegeListe (l.734), HeuteReiter (l.739), Verlauf löschen verlaufLeeren l.775, fil avec AuftragKarte Ja/Nein/Zurück (l.822), AntwortPremium (l.828), plan-satz : satzAblegen (sessionStorage) puis gehZu plan (l.842), RueckmeldungLeiste (l.852), ligne ergebnis (l.862), consentement micro (l.879-886), champ et bouton « Fragen » (l.933). Aucun droit vérifié ici : l'écran est au socle STATS_BASE (roles.js:197), chaque porte juge."
     ]
    ]
@@ -127,12 +127,12 @@
    ]
   },
   "src/modules/assistent/components/AuftragKarte.jsx": {
-   "lignes": 131,
+   "lignes": 147,
    "tranches": [
     [
      1,
-     131,
-     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici."
+     147,
+     "Carte d'un ordre dans le fil : aperçu (vorschau l.88), brouillon et contrôles (l.76-85), boutons « Ja, ausführen » (masqué si blockiert l.93), « Nein » (l.97), compte rendu par étape (Bericht l.22), aperçu du retour rueckgaengigPlan et « Ja, rückgängig machen » (l.111-117) ; aucune porte ouverte ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -352,7 +352,7 @@
     [
      1,
      154,
-     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture."
+     "Chaîne CSS de la part B (fil, réponse, AuftragKarte, Aufträge, préparations serveur, Favoriten, téléphone) préfixée body[data-ap=1213] (P l.10) ; constante pure, aucune logique ni écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

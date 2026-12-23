@@ -12,11 +12,12 @@ Ordre du Chef (`docs/plan-1217/planspiel-direkt-1223/INFO-STANDARD.md`) : une in
 - Chaque cloche porte sa Schicht (jour et heures, lus au plan), sa Frist et ce qui arrive si personne ne fait rien.
 - « Warum und was tun? » ouvre la carte : wen, seit wann, bis wann, warum, Folge, was tun et qui, woher.
 - Un paquet (« 5× heute ») nomme ses Baustellen ou ses personnes au lieu du dernier texte.
+- Une Schicht annulée ou retirée dit « Du arbeitest nicht: Schicht morgen » ; rien ne la présente plus comme à faire.
 - « Absage einer Schicht », « Problem auf der Baustelle » et « Notfall-Standort » portent le nom de la personne dans le titre (cloches envoyées à partir de l'allumage).
 
 ## Limites
 - Rien n'est inventé : sans plan lu, le jour seul ; sans motif, « Grund nicht eingetragen » ; une sorte non décrite n'a que « seit wann » et sa Frist.
-- 23 sortes sont décrites (suite, geste ou source) ; les autres suivront.
+- 183 sortes sont décrites (suite, geste ou source), dans `notifications/infoSorten1223.js` ; les autres n'ont que « seit wann » et leur Frist.
 - Le Mitarbeiter ne lit pas les noms des collègues par sa cloche.
 - Aucune lecture en plus : le panneau se sert du plan déjà chargé.
 

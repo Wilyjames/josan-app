@@ -21,7 +21,7 @@
 import { tt, activeLocale } from "../../../i18n.js";
 import {
   STUFE, STAND, brauchtJa, istSolde,
-} from "../../../lib/assistent/auftraege.js";
+} from "../../../lib/assistent/auftraege.js"; import { kontoHandelnAn, istEntwurfZeile, istLaufZeile } from "../handelnKonto.js";
 
 /** Le mot de chaque niveau et de chaque état, en allemand ; `tt` dit les cinq
  *  autres. Ces tables ne décident rien : le module a déjà tranché. */
@@ -74,15 +74,15 @@ export default function AuftraegeListe({
             <ul className="jaa-liste">
               {auftraege.map((a) => {
                 const solde = istSolde(a.stand);
-                const jaNoetig = brauchtJa(a.stufe) && txt(a.stand) === STAND.OFFEN;
+                const konto = kontoHandelnAn(); const laeuftNoch = konto && istLaufZeile(a); const jaNoetig = (brauchtJa(a.stufe) && txt(a.stand) === STAND.OFFEN && !laeuftNoch) || (konto && istEntwurfZeile(a));
                 return (
                   <li key={a.id} className={"jaa-zeile" + (solde ? " jaa-solde" : "")}
                     data-anker="assistent.auftrag" data-stand={txt(a.stand)} data-stufe={txt(a.stufe)}>
-                    <b className="jaa-zeile-t">{txt(a.titel)}</b>
+                    <b className="jaa-zeile-t">{txt(a.titel)}{konto && istEntwurfZeile(a) ? <span className="jaa-zeit" data-anker="assistent.auftrag.satz"> · {txt(a.frage)}</span> : null}</b>
                     <span className="jaa-p" data-anker="assistent.auftrag.stufe">
                       {tt(STUFE_WORT[txt(a.stufe)] || txt(a.stufe))}</span>
                     <span className="jaa-p jaa-p-stand" data-anker="assistent.auftrag.stand">
-                      {tt(STAND_WORT[txt(a.stand)] || txt(a.stand))}</span>
+                      {tt(laeuftNoch ? "Läuft" : konto && jaNoetig ? "Wartet auf dein Ja" : STAND_WORT[txt(a.stand)] || txt(a.stand))}</span>
                     <span className="jaa-wer" data-anker="assistent.auftrag.wer">{txt(a.person)}</span>
                     <span className="jaa-zeit" data-anker="assistent.auftrag.zeit">{uhr(a.zeit)}</span>
                     {/* UN TRAVAIL ÉCARTÉ OU MANQUÉ MONTRE SON MOTIF : un refus
@@ -96,7 +96,7 @@ export default function AuftraegeListe({
                           <button type="button" className="jaa-btn jaa-btn-stark"
                             data-anker="assistent.auftrag.annehmen" disabled={busy || !onAnnehmen}
                             title={onAnnehmen ? "" : tt("Dieser Bildschirm kann diesen Schritt nicht ausführen.")}
-                            onClick={() => onAnnehmen && onAnnehmen(a)}>{tt("Ja, ausführen")}</button>
+                            onClick={() => onAnnehmen && onAnnehmen(a)}>{tt(konto && istEntwurfZeile(a) ? "Ansehen und entscheiden" : "Ja, ausführen")}</button>
                           <button type="button" className="jaa-btn"
                             data-anker="assistent.auftrag.verwerfen" disabled={busy || !onVerwerfen}
                             title={onVerwerfen ? "" : tt("Dieser Bildschirm kann diesen Schritt nicht ausführen.")}

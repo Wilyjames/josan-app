@@ -1,0 +1,94 @@
+// JOSAN · sources des questions MITARBEITER (S1-FRAGEN) : les lectures que SES écrans font déjà (Stunden, Urlaub, Unterkunft, Fahrgemeinschaft, Dein Stand).
+// Rien d'une autre personne ne sort d'ici : chaque liste est réduite à la personne (nurIch1219.js sous la clé, sinon la règle de l'écran). Lecture seule ; une lecture tombée rend null.
+import { leseFehlerFuer } from "../../../../lib/leseFehler.js";
+import { frischGelesen } from "../../../../lib/storage.js";
+import { gleicherName } from "../../../../lib/format.js";
+import { nurIchAn, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../../../maHeute/nurIch1219.js";
+import { kv } from "./grund.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+const gelesen = (...k) => !leseFehlerFuer(k) && k.every((y) => frischGelesen(y));
+const wer = (ctx) => ({ id: txt(ctx.person && ctx.person.maId), name: txt(ctx.person && ctx.person.name) });
+const istIch = (p, { id, name }) => !!p && ((!!id && txt(p.maId) === id) || (!nurIchAn() && !!name && gleicherName(p.name, name)));
+const akte = (sd, { id, name }) => { const M = (sd && sd.mitarbeiter) || []; return (id && M.find((m) => m && txt(m.id) === id)) || (nurIchAn() ? null : M.find((m) => m && gleicherName(m.name, name))) || null; };
+
+/** Les heures de la feuille « Stunden », avec ses propres fonctions (S = maDesign2/stunden/Stunden.jsx), pour une période au lieu d'un mois affiché. Minutes nettes. */
+export function stundenRechner({ S, W, T, Sp, B, N, D, G, L, karte, sd }) {
+  return ({ weeks, name, maId, jetzt, von, bis }) => {
+    const alle = W.allEinsaetze({ weeks }).filter((e) => N.stundenSchichtGehoert(e, name, maId)).map((e) => ({ ...e, date: D.dayDate(e.monday, e.tag) }))
+      .filter((e) => e.date && (e.wirk.zaehlt || (W.geplanteSchicht(e) && !T.istGeleistet(e, jetzt)))).map((e) => ({ ...e, sp: { ...Sp.spiegelFuer(e, karte), pruef: S.wirdGeprueft(karte, e), konstat: S.konstatWartet(karte, e), gemeldet: G.gemeldeteZeit(karte, e), lohn: L.maIstLage(karte && typeof karte.istFuer === "function" ? karte.istFuer(e) : null, { name }) } }));
+    const teil = T.maStundenTeilen(alle, jetzt), heute = D.isoDay(jetzt), rows = [...teil.geleistet.map((e) => S.zeile(e, heute)), ...teil.geplant.map((e) => S.zeile({ ...e, geplant: true }, heute))];
+    const boden = B.maTagesBoden(rows.filter((r) => !r.geplant && r.src !== "konstat"), { name, sd, offeneTage: rows.filter((r) => r.geplant).map((r) => r.e.date) });
+    const drin = (r) => { const t = D.isoDay(r.e.date); return t >= von && t <= bis; }, done = rows.filter((r) => !r.geplant && drin(r)).map((r) => ({ ...r, boden: boden.get(r.id) || 0 }));
+    const { net, wartet } = S.stundenSumme(done);
+    return { netto: net, wartet, geplant: rows.filter((r) => r.geplant && drin(r)).reduce((n, r) => n + r.net, 0), schichten: done.length, ohneIst: done.filter((r) => r.istFehlt).length };
+  };
+}
+export async function stundenModule() {
+  const [S, W, T, Sp, B, N, D, G, L] = await Promise.all([import("../../../maDesign2/stunden/Stunden.jsx"), import("../../../../lib/woche.js"), import("../../../zeitbefund/maStundenZeitraum.js"), import("../../../zeitbefund/spiegel.js"), import("../../../zeitbefund/maTagesBoden.js"), import("../../../maDesign2/stunden/stundenNachFiche.js"), import("../../../../lib/dates.js"), import("../../../maDesign2/stunden/gemeldet.js"), import("../../../zeitbefund/maLohnSicht.js")]);
+  return { S, W, T, Sp, B, N, D, G, L };
+}
+
+export const QUELLEN = {
+  async maZeiten() {
+    const [{ befundKarte }, { ZEITBEFUND_KEY }] = await Promise.all([import("../../../zeitbefund/leser.js"), import("../../../zeitbefund/logic.js")]);
+    const [M, sd, ...z] = await Promise.all([stundenModule(), kv("app:stammdaten", {}), ...["state:anwesen", "state:ist", "state:durchfuehrung", "state:antraege", "state:conf2", ZEITBEFUND_KEY].map((k) => kv(k, k === "state:antraege" ? [] : {}))]);
+    const [anwesen, ist, durchfuehrung, antraege, conf, zusatz] = z; if (!sd || [anwesen, ist, durchfuehrung, antraege, conf].some((y) => y === null)) return null;
+    const karte = befundKarte({ anwesen, ist, durchfuehrung, antraege, conf, zusatz });
+    return { karte, rechner: stundenRechner({ ...M, karte, sd }) };
+  },
+  async maUrlaub(ctx) {
+    const [{ verwaltungRepository }, { feiertageFuerKonto }, { antragGehoertZu }, sd, antraege, buero] = await Promise.all([import("../../../verwaltung/repository.js"), import("../../../abwesenheit/wirkung.js"), import("../../../verwaltung/antragZuordnung.js"), kv("app:stammdaten", null), kv("state:antraege", []), kv("state:buero", [])]);
+    const v = await verwaltungRepository.uebersicht(); if (!sd || !v || !v.urlaubKonto || !Array.isArray(antraege) || !Array.isArray(buero) || leseFehlerFuer("state:verwaltung")) return null;
+    const ma = akte(sd, wer(ctx)); if (!ma) return { ma: null, konto: {}, antraege: [], buero: [], schulungen: [], feiertage: [] };
+    const konto = v.urlaubKonto[ma.id] || {};
+    return { ma, konto, feiertage: feiertageFuerKonto(sd, konto), buero: buero.filter((b) => b && b.maId === ma.id), schulungen: (v.schulungen || []).filter((s) => s && (!txt(s.mitarbeiterId) || txt(s.mitarbeiterId) === txt(ma.id))),
+      antraege: antraege.filter((a) => a && antragGehoertZu(a, ma)).map((a) => { const b = { ...a }; delete b.grund; return b; }) };
+  },
+  async maUnterkunft(ctx) {
+    const { unterkunftRepository, UNTERKUNFT_KEY } = await import("../../../unterkunft/repository.js"), l = await unterkunftRepository.liste(), ich = wer(ctx);
+    if (!Array.isArray(l) || !gelesen(UNTERKUNFT_KEY)) return null;
+    return eigeneUnterkuenfte(l, ich.id).map((u) => ({ id: u.id, name: u.name, adresse: u.adresse, baustelle: u.baustelle, kontakt: u.kontakt, belegungen: (u.belegungen || []).filter((b) => istIch(b, ich)).map((b) => ({ id: b.id, maId: b.maId, name: b.name, von: b.von, bis: b.bis, geloescht: b.geloescht })) })).filter((u) => u.belegungen.length);
+  },
+  async maFahrten(ctx) {
+    const [R, { meineHandFahrten }, { schalterAn }, { berlinTag }] = await Promise.all([import("../../../fahrgemeinschaft/repository.js"), import("../../../fahrgemeinschaft/meineFahrten.js"), import("../../../../lib/schalterKarte.js"), import("../../../../lib/dates.js")]);
+    const ich = wer(ctx), heute = berlinTag(new Date()), handAn = schalterAn("fahrgemeinschaft:handfahrten_ma") === true;
+    const [l, h] = await Promise.all([R.fahrgemeinschaftenRepository.liste(), handAn ? R.fahrgemeinschaftRepository.liste() : []]); if (!Array.isArray(l) || !gelesen(R.FAHRGN_KEY)) return null;
+    // A4 23.12 : la voiture de chaque trajet peut-elle rouler ce jour-là (TÜV, atelier) ? La règle du bureau ; seul le verdict sort.
+    const [{ fuhrparkRepository, FUHRPARK_KEY }, { wagenDerFahrt }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fahrgemeinschaft/wagenDerFahrt1223.js")]);
+    let bestand = null; try { bestand = await fuhrparkRepository.uebersicht(); if (!gelesen(FUHRPARK_KEY)) bestand = null; } catch { bestand = null; }
+    const wagen = (f) => wagenDerFahrt({ bestand, fg: f, datum: f.datum, fahrer: f.fahrer ? { id: f.fahrer.maId, name: f.fahrer.name } : null });
+    const ohneGrund = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, a]) => [k, { maId: (a && a.maId) || k, name: a && a.name }]));   // le motif d'une absage ne sort pas
+    const fahrten = eigeneFahrgemeinschaften(l, ich.id, ich.name).filter((f) => f && ["Bestätigt", "Problem"].includes(f.status) && f.datum >= heute && (istIch(f.fahrer, ich) || (f.mitfahrer || []).some((m) => istIch(m, ich)))).map((f) => ({ ...f, wagen: wagen(f), absagen: ohneGrund(f.absagen), empfangZurueckgezogen: ohneGrund(f.empfangZurueckgezogen) }));
+    return { fahrten, hand: meineHandFahrten(h, { maId: ich.id, name: ich.name }, heute) };
+  },
+  async maFahrzeug(ctx) {
+    const [{ fuhrparkRepository, FUHRPARK_KEY }, { meinFahrzeug }] = await Promise.all([import("../../../fuhrpark/repository.js"), import("../../../fuhrpark/logic.js")]);
+    const fp = await fuhrparkRepository.uebersicht(), { id, name } = wer(ctx); if (!fp || !gelesen(FUHRPARK_KEY)) return null;
+    const f = (eigenesFahrzeug(meinFahrzeug(fp, id ? { id, name } : name), id) || {}).fahrzeug || null;
+    return { fahrzeug: f ? { id: f.id, kennzeichen: f.kennzeichen || "", tuevBis: f.tuevBis || "", status: f.status || "", mitarbeiterId: id } : null, fuehrerschein: (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null };
+  },
+  /** Ses Tankanfragen, jugées par la règle de l'écran « Tanken » (belegFehlt) : le jour, le lieu, ce qui manque. Aucun montant ne sort. */
+  async maBelege(ctx) {
+    const { id } = wer(ctx); if (!id) return null;
+    const [{ kraftstoffRepository, FUELREQ_KEY }, { belegFehlt, belegEinreichbar }] = await Promise.all([import("../../../kraftstoff/repository.js"), import("../../../kraftstoff/logic.js")]);
+    const d = await kraftstoffRepository.uebersicht(id), jetzt = new Date(); if (!d || !Array.isArray(d.anfragen) || !gelesen(FUELREQ_KEY)) return null;
+    return d.anfragen.filter((a) => a && !a.geloescht && txt(a.maId) === id).map((a) => ({ id: a.id, datum: txt(a.schichtInfo && a.schichtInfo.datum), ort: txt(a.schichtInfo && a.schichtInfo.baustelle), besonderheit: !!a.besonderheit, fehlt: belegFehlt(a, jetzt), moeglich: belegEinreichbar(a, jetzt) }));
+  },
+  /** Ses Lohnabrechnungen par la porte étroite du serveur (celle de son Profil) : quel mois, fichier là ou non. Jamais le contenu, jamais un montant.
+   *  La porte rend celles du compte CONNECTÉ : dans la vue empruntée d'un Mitarbeiter (le bureau regarde, sans compte dans le contexte), rien n'est lu. */
+  async maAbrechnungen(ctx) {
+    if (!ctx.kontoId || !wer(ctx).id) return null;
+    const { meineLohnabrechnungen } = await import("../../../lohn/meineAbrechnungen.js"), l = await meineLohnabrechnungen();
+    return Array.isArray(l) ? l.map((a) => ({ id: a.id, monat: a.monat, ts: a.ts, datei: !!a.fileId })) : null;
+  },
+  /** « Meine Nachweise » de son Profil : ses titres, le contrôle de la Verwaltung (sans le motif), son Führerschein. */
+  async maNachweise(ctx) {
+    const { id } = wer(ctx); if (!id) return null;
+    const [{ qualisVon }, { nachweisPruefung }, { fuhrparkRepository, FUHRPARK_KEY }, { verwaltungRepository }, qualis] = await Promise.all([import("../../../../lib/qualisStand.js"), import("../../../ma-profil/nachweisStand.js"), import("../../../fuhrpark/repository.js"), import("../../../verwaltung/repository.js"), kv("state:qualis", [])]);
+    const l = qualisVon(qualis, id); if (!l) return null;
+    const still = (p) => p.catch(() => null), [fp, vw] = await Promise.all([still(fuhrparkRepository.uebersicht()), still(verwaltungRepository.uebersicht())]);
+    const verw = vw && gelesen("state:verwaltung") ? vw : null, fs = fp && gelesen(FUHRPARK_KEY) ? (fp.fuehrerscheine && fp.fuehrerscheine[id]) || null : undefined;
+    return { liste: l.map((q) => ({ id: q.id, name: txt(q.name), ablauf: txt(q.ablauf).slice(0, 10), pruefung: (nachweisPruefung(q, verw) || {}).status || null })), fuehrerschein: fs ? { nummer: fs.nummer ? "x" : "", gueltigBis: txt(fs.gueltigBis).slice(0, 10) } : fs };
+  },
+};

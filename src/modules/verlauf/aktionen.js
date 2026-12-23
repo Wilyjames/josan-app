@@ -76,7 +76,7 @@ export const AKTION_LABEL = {
   // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
   // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
-  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt",
+  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt", assistent_auftrag_zurueckgenommen: "Assistent: Auftrag zurückgenommen",   // S2-HANDELN (23.12)
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
   aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
@@ -135,7 +135,7 @@ export const AKTION_LABEL = {
   antrag_telefonisch: "Antrag telefonisch aufgenommen", antrag_aus_durchfuehrung: "Krankmeldung aus der Durchführung (zu klären)",
   artikel_angelegt: "Artikel angelegt",
   // PLANSPIEL 1222 (plan1222/hand) : ce que la personne fait depuis la ville, et ce qu'elle reprend
-  planspiel_geste: "Im Planspiel ausgeführt", planspiel_geste_zurueck: "Im Planspiel zurückgenommen", szenario_uebernommen: "Szenario aus dem Planspiel übernommen", szenario_zurueckgenommen: "Szenario aus dem Planspiel zurückgenommen",
+  planspiel_geste: "Im Leitwerk ausgeführt", planspiel_geste_zurueck: "Im Leitwerk zurückgenommen", szenario_uebernommen: "Szenario aus dem Leitwerk übernommen", szenario_zurueckgenommen: "Szenario aus dem Leitwerk zurückgenommen",
   artikel_geaendert: "Artikel geändert",
   artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
@@ -303,7 +303,7 @@ export const AKTION_LABEL = {
   baustellen_qr_entzogen: "Ausgabe-QR-Code der Baustelle gesperrt",
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
-  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
+  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen", kaskade_geklaert: "Unterbrochenes Löschen geklärt",
   // 06.11.2026 · hotfix des cascades (baustelleCascade.js, kaskadeVerweigern) : la reprise
   // d'une cascade refusée (droit, ou cascade ouverte qui ne repart jamais seule) est un acte.
   kaskade_wiederaufnahme_verweigert: "Wiederaufnahme der Kaskade verweigert",
@@ -1406,6 +1406,27 @@ export const AKTION_LABEL = {
   erneut_abgelehnt: "Erneut abgelehnt",
 };
 
+/** S2 · Texte (23.12.2026) : codes écrits par le SERVEUR (migrations) ou par une constante, que le balayage des littéraux (K-1676) ne voit pas.
+ *  Ils se lisaient bruts au journal. */
+const AKTION_ANDERSWO = {
+  zwilling_band_gehandelt: "Im Zwilling gehandelt",
+  zwilling_band_rueckgaengig: "Handlung im Zwilling rückgängig gemacht",
+  arbzg_ausnahme: "Arbeitszeit: Ausnahme eingetragen",
+  arbzg_regelung: "Arbeitszeit: Regelung geändert",
+  vertrag_kontingent_freigabe: "Über das Vertragskontingent freigegeben",
+  vertrag_kontingent_freigabe_zurueck: "Freigabe über das Vertragskontingent zurückgenommen",
+  vertrag_kontingent_regelung: "Regelung zum Vertragskontingent geändert",
+  ausstand_automatisch_beiseitegelegt: "Wartende Eingabe automatisch beiseitegelegt",
+  ausstand_automatisch_zusammengefuehrt: "Wartende Eingabe automatisch zusammengeführt",
+  ausstand_schleife_gestoppt: "Wiederholtes Senden gestoppt",
+  ausstand_spur_zu_gross: "Wartende Eingabe zu groß — geparkt",
+  arbeitsunfall_gemeldet: "Arbeitsunfall gemeldet",
+  bestaetigung_verweigert: "Bestätigung verweigert",
+  material_baustellen_qr_erzeugt: "Baustellen-QR erzeugt",
+  material_baustellen_qr_entzogen: "Baustellen-QR entzogen",
+  konto_mit_akte_verknuepft: "Konto mit Mitarbeiterakte verknüpft",
+};
+
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
  *  le journal de production en porte. `aktionLabel` doit les rendre lisibles
  *  aussi longtemps que ces lignes existent, c.-à-d. toujours.
@@ -1489,6 +1510,7 @@ export function aktionLabel(code, uebersetzen) {
     const c = String(code == null ? "" : code).trim();
     if (!c) return "";
     if (Object.prototype.hasOwnProperty.call(AKTION_LABEL, c)) return t(AKTION_LABEL[c]);
+    if (Object.prototype.hasOwnProperty.call(AKTION_ANDERSWO, c)) return t(AKTION_ANDERSWO[c]);
     // Famille dynamique : le préfixe le plus long gagne.
     const pref = Object.keys(AKTION_PRAEFIX)
       .filter((p) => c.startsWith(p) && c.length > p.length)

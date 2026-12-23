@@ -9,7 +9,7 @@
 //  jour dans le lecteur (fil déplié) ; « Erledigt » (la GF seule : darf_schliessen) clôt sans réponse.
 //  AUCUNE statistique par personne (ni nombre de points posés, ni classement) : seulement ce qui est ouvert.
 // ============================================================
-import { useState } from "react";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { usePunkteOffen, useDialogAktion } from "../hooks.js";
 import { offenePunkteSortiert } from "../logic.js";
@@ -37,7 +37,7 @@ export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
       return (
         <section className="tb-dialog-punkte tb-cp-punkte" data-anker="tagesbericht.dialog.offen" data-leer="ja" aria-label={tt("Offene Punkte")}>
           <p className="tb-cp-ruhig"><span className="tb-cp-ruhig-zeichen" aria-hidden="true">✓</span>
-            <strong>{tt("Offene Punkte")}</strong><span>{tt("Keine offenen Punkte.")}</span></p>
+            <strong>{tt("Offene Punkte")}</strong><span>{tt(oderLuecke("Keine offenen Punkte."))}</span></p>
         </section>
       );
     }
@@ -91,7 +91,7 @@ export default function OffenePunkte({ namen = {}, onTagOeffnen }) {
       {liste ? (
         <div id={listeId}>
           <h3 className="tb-dialog-titel">{tt("Offene Punkte")}</h3>
-          {!laedt && !fehler && !punkte.length ? <p className="tb-hinweis">{tt("Keine offenen Punkte.")}</p> : null}
+          {!laedt && !fehler && !punkte.length ? <p className="tb-hinweis">{tt(oderLuecke("Keine offenen Punkte."))}</p> : null}
           <ul className="tb-dialog-liste">
             {punkte.map((p) => (
               <li key={p.id} className={"tb-dialog-punkt" + (p.dringend ? " tb-dialog-punkt--dringend" : "")} data-punkt={p.id}>

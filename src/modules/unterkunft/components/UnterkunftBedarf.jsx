@@ -20,7 +20,8 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { anfragenJePerson, bedarfGrund, gemeinsamerGrund } from "../anfragenJePerson1223.js"; import { infoAn } from "../../zwillingRegler/verhalten/ressourcenInfo1223.js";
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
 import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute, abHeuteAn, abTag } from "../../../lib/abHeute1223.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { UNTERKUNFT_KEY } from "../repository.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -61,10 +62,11 @@ export function BedarfLegende() {
 /** Block oben im Modul : « Eingeplant, noch ohne Unterkunft (N) », nach Baustelle und KW. Bis 23.12.2026 « Neue Anfragen von
  *  Mitarbeitern » : niemand hatte angefragt, die Zahl kommt aus dem Plan (DECISIONS-1223). */
 export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], baustellenAdr = {}, regeln = null, onOeffnen, max = 8 }) {
-  const liste = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
-    [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]);
+  const jePerson = infoAn();   // ressourcen:info_1223 : une personne = une ligne
+  const alle = useMemo(() => neueAnfragen({ weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln, wochen: 4 }),
+    [weeks, unterkuenfte, mitarbeiter, baustellenAdr, regeln]); const liste = useMemo(() => (jePerson ? anfragenJePerson(alle) : alle), [alle, jePerson]);
   const lf = useLeseFehler(UNTERKUNFT_KEY); if (lf && !unterkuenfte.length) return null;   // A4 (23.12) : Häuser nicht gelesen ≠ alle ohne Bett — das Banner des Bereichs sagt es
-  const n = liste.length;
+  const n = liste.length, personen = new Set(liste.map((p) => p.id || p.name)).size;   // eine Person auf zwei Baustellen: zwei Zeilen, eine Person
   const gezeigt = liste.slice(0, max);
   const gruppen = [];
   for (const p of gezeigt) {
@@ -74,22 +76,22 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
   return (
     <section className="ukb-anfragen" data-anker="unterkunft.neue-anfragen" aria-label={tt("Eingeplant, noch ohne Unterkunft")}>
       <div className="ukb-anfragen-kopf">
-        <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(n)})</span></span>
-        <span className="ukb-unter">{tt("Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
+        <span className="ukb-anfragen-titel">{tt("Eingeplant, noch ohne Unterkunft")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(jePerson ? personen : n)}{jePerson ? ` ${tt(personen === 1 ? "Person" : "Personen")}` : ""})</span></span>
+        <span className="ukb-unter">{tt(jePerson ? "Aus dem Plan: diese und die nächsten 3 KW, die erste Nacht zuerst." : "Aus dem Plan: diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
-      {n === 0 ? <div className="ukb-leer">✓ {tt("Niemand ist ohne Unterkunft eingeplant.")}</div> : (
+      {n === 0 ? <div className="ukb-leer">{tt(oderLuecke("✓ Niemand ist ohne Unterkunft eingeplant."))}</div> : (
         <>
         <div className="ukb-anfragen-liste">
           {gruppen.map((g) => (
             <div key={g.baustelle} className="ukb-anfrage-gruppe" data-baustelle={g.baustelle}>
-              <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>
-              {g.eintraege.map((p) => (
+              <div className="ukb-anfrage-bau">{g.baustelle}{g.ort ? <span className="ukb-unter"> · {g.ort}</span> : null}</div>{jePerson && gemeinsamerGrund(g.eintraege) ? <div className="ukb-unter" data-anker="unterkunft.anfrage-grund">{tt(gemeinsamerGrund(g.eintraege))}</div> : null}
+              {g.eintraege.map((p) => [
                 <div key={p.kw + p.id} className="ukb-anfrage" data-anfrage={p.kw}>
-                  <span className="ukb-kw">{p.kwLabel.split(" · ")[0]}</span>
+                  <span className="ukb-kw">{jePerson && p.von ? datumDe(p.von).slice(0, 6) : p.kwLabel.split(" · ")[0]}</span>
                   <span className="ukb-name" title={p.name}>{p.name}</span>
                   <span className={"wchip " + (STATUS_TON[p.status] || "slate")} data-status={p.status} title={tt(BEDARF_STATUS[p.status] || p.status)}>{STATUS_ZEICHEN[p.status]} {tt(bedarfStatusKurz(p, STATUS_KURZ))}</span>
-                  <span className="ukb-unter">{p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
-                </div>))}
+                  <span className="ukb-unter">{jePerson && p.wochen.length > 1 ? `${tt("bis")} ${datumDe(p.bis).slice(0, 6)} · KW ${p.wochen.join(", ")}` : p.tageText}{p.zeiten.length ? ` · ${p.zeiten[0]}${p.zeiten.length > 1 ? " …" : ""}` : ""}</span>
+                </div>, jePerson && !gemeinsamerGrund(g.eintraege) && bedarfGrund(p) ? <div key={p.kw + p.id + "-grund"} className="ukb-unter" data-anker="unterkunft.anfrage-grund">{tt(bedarfGrund(p))}</div> : null])}
             </div>))}
         </div>
         {/* r363.6 DELTA : der Knopf steht UNTER den Karten, im Fluss — nie über einer Karte. */}

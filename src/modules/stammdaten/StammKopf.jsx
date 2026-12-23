@@ -1,9 +1,11 @@
 // 30.10.2026 · Audit 19-M2 / 19-K4 — Kopf des Stammdaten-Schirms:
 // Sprungleiste zu den Abschnitten und eine Zeile zu den eigenen Rechten.
 import { STAMM_ORDNUNG, STAMM_SPRUENGE, sprungId, stammRechteZeile } from "./stammSchirm.js";
+import { kundenOhneTyp } from "./kundenOhneTyp.js";
 import "./stammZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
-export default function StammKopf({ darf, tt = (s) => s }) {
+export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
+  const ohneTyp = kundenOhneTyp(sd);
   // Nur Ziele zeigen, die für diese Rolle gerendert werden: Der Abschnitt
   // „Schreibrechte“ erscheint nur mit dem Recht, Rechte zu ändern.
   const da = STAMM_SPRUENGE.map((s) => s.sprung).filter((s) => s !== "rechte" || (darf && darf.rechte));
@@ -25,6 +27,11 @@ export default function StammKopf({ darf, tt = (s) => s }) {
           </button>
         ))}
       </div>
+      {ohneTyp.length > 0 && (
+        <div className="hint" data-stamm="kunden-ohne-typ" style={{ marginTop: 8 }}>
+          {ohneTyp.length} {tt("Kunden ohne LNW-Typ")}: {ohneTyp.slice(0, 6).join(", ")}{ohneTyp.length > 6 ? " +" + (ohneTyp.length - 6) : ""}
+        </div>
+      )}
       {rechte && (
         <div className="hint" data-stamm="rechte-zeile" style={{ marginTop: 8 }}>
           {rechte.aendern.length

@@ -6,7 +6,7 @@
 //  QR quand le Manager n'est pas là (selbst=true → il est notifié).
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { fz4Toast, fzI, fzT, lot3An } from "../fzIkon.jsx"; import { gemI } from "../../gemeinsam/emojiGemeinsam.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { createElement, useRef, useState } from "react"; import { josanFormularAn } from "../josanFormular.js"; import JosanProtokollSheet from "../josanSheet.jsx"; import FsEintragen1223 from "./FsEintragen1223.jsx"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { fz4Toast, fzI, fzT, lot3An } from "../fzIkon.jsx"; import { gemI } from "../../gemeinsam/emojiGemeinsam.jsx";   // FIX-TANK 08.11 (n°15) : 🚗 / 🪪 → icônes au trait   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-B BAS) : plus de datetime-local natif
 import { clean } from "../../../lib/format.js";
@@ -35,7 +35,7 @@ const PfeilIc = ({ d }) => <svg className="fz-pfeil" viewBox="0 0 24 24" aria-hi
 // FIX-TANK 08.11 (n°15) : le permis (🪪) en icône au trait — secIkone ne connaît pas 🪪.
 const FsIc = () => <svg viewBox="0 0 24 24" aria-hidden="true" width="1.125em" height="1.125em" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flex: "none", verticalAlign: "middle" }}><path d="M3 5h18v14H3zM7 10h4M7 14h6M15 10h3" /></svg>;
 
-export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, palette = false }) {   // palette : monté dans l'app MA (.maapp) — onglets en icônes au trait (FIX-TANK, décision A 17:31Z) ; la Dispo garde ➡ / ↩
+export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [], wer, rolle = null, selbst = false, maVorgabe = null, toast, onClose, palette = false, fsRolle = "" }) {   // palette : monté dans l'app MA (.maapp) — onglets en icônes au trait (FIX-TANK, décision A 17:31Z) ; la Dispo garde ➡ / ↩
   const letzte = letztesProtokoll(fp.protokolle, fahrzeug.id);
   const startArt = startArtFuer(letzte, fahrzeug, { maId: maVorgabe && maVorgabe.id, rolle });   // AUDIT 08.12 (G3) : la Rückgabe d'un autre n'est plus proposée d'office
   const [art, setArt] = useState(startArt);
@@ -128,7 +128,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
     }
     finally { laeuft.current = false; setBusy(false); }
   };
-  const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || fotos.length || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   if (josanAn) return createElement(JosanProtokollSheet, { fahrzeug, fp, mitarbeiter, wer, rolle, selbst, maVorgabe, toast, onClose, palette });   /* HF 18.11 : AN fuhrpark:protokoll_josan_formular = le formulaire papier Josan (APRÈS tous les hooks : leur ordre ne bouge pas) ; AUS = la feuille d'aujourd'hui, mot pour mot */   // n°83 : l'écrit reste, le toast alerte
+  const fondVerlassen = () => { if (clean(km) || clean(zustand) || clean(maengel) || unterschrift || fotos.length || tank !== "voll" || (!maVorgabe && clean(maName)) || (art === "uebernahme" && (bedingungenOk || schaeden || clean(bedingungen) !== clean(fahrzeug.notiz || "")))) { setFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } onClose && onClose(); };   if (josanAn) return createElement(JosanProtokollSheet, { fahrzeug, fp, mitarbeiter, wer, rolle, selbst, maVorgabe, toast, onClose, palette, fsRolle });   /* HF 18.11 : AN fuhrpark:protokoll_josan_formular = le formulaire papier Josan (APRÈS tous les hooks : leur ordre ne bouge pas) ; AUS = la feuille d'aujourd'hui, mot pour mot */   // n°83 : l'écrit reste, le toast alerte
   return (
     <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) fondVerlassen(); }}>
       <div className="modal ma-mat-sheet" {...dialogA11y(fahrzeug.kennzeichen)} onClick={(e) => e.stopPropagation()}>
@@ -178,7 +178,7 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 <div className={"okrow" + (sp ? " warte" : "")} style={{ gridColumn: "1 / -1" }}>
                   <FsIc /> <span>{tt("Führerschein")}: <b>{tt(sp ? (g ? g.wort : sp.grund) : fs.label)}
                     {g && g.datum ? " " + g.datum : ""}</b>
-                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(fuehrerscheinSperreHinweis(sp, selbst))}</span></div>
+                    {sp && " — " + tt("Übernahme nicht möglich") + " · " + tt(fuehrerscheinSperreHinweis(sp, selbst))}</span>{sp && sp.art === "fehlt" && !selbst && fsRolle && <FsEintragen1223 fp={fp} maId={ma?.id} name={ma?.name} akte={fsAkte} drole={fsRolle} toast={toast} />}</div>
               );
             })()}
             {/* S11 (05.09.2026, KONF2) — LE PLANCHER DU COMPTEUR SE LIT AVANT

@@ -45,10 +45,9 @@ import { maByName } from "../lohn.js";
 import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsCode, normFunktion } from "../funktionen.js";
 import { funktionslisteBauen } from "../funktionsliste.js";
 import { naehe } from "../geo.js";
-import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { kandidatenLage } from "../ketten/abwesenheit.js";
-import { schreibRollen, ansichtenVon } from "../roles.js";
+import { schreibRollen, ansichtenVon } from "../roles.js"; import { hatRecht } from "../rechte.js";
 import { sakraMappe, stummeAbschnitte } from "../sakra-mappe.js";
 // 01.10.2026 · QM5 (lot G) — le registre des écarts se lit par le MODULE qui
 // le sert déjà : la file de décision, l Audit-Probe et la chronique lisent ces
@@ -57,7 +56,7 @@ import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonfor
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
-import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
+import { lnWarteschlange, warteschlangeBilanz, dossierMeta } from "../../modules/ln/dossier.js"; import { wissenAn } from "./wissen/vertrag.js"; import { wissenStellen, wissenStellenFuerDomain, domainErkennen, ALLE_DOMAENEN, KETTE_DOMAENEN } from "./wissen/stellen.js"; import { zielFuerText } from "../smart/katalogZiel1214.js"; import { fragenTuer } from "./wissen/fragen/tuer.js"; import { SMART_KATALOG } from "../smart/katalog.js"; /* JOSAN VOLL (Z1, 13.12.2026) */ import { istBuero } from "../einsatzbereich.js"; import { szenarioStellen } from "./wissen/szenario.js";   // Z1 josan:voll_handeln_1213
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -447,35 +446,7 @@ function werKannParameter(text, welt) {
   return { werte: { datum, jahrQuelle, von: zeit ? zeit.von : null, bis: zeit ? zeit.bis : null, funktion, ort }, fehlend };
 }
 
-/** La semaine copiée, avec la Schicht DEMANDÉE posée pour une personne :
- *  c'est sur elle que la mesure du repos de la maison (`arbzgMessung`) dit ce
- *  que coûterait l'affectation. La semaine d'origine n'est jamais touchée. */
-function wocheMitAnfrage(week, tag, { name, von, bis, funktion, ort }) {
-  const leer7 = () => Array.from({ length: 7 }, () => ({}));
-  const days = leer7(); days[tag] = { uhrzeit: `${von}-${bis}`, kunde: "", anr: "", status: "" };
-  const titles = Array(7).fill(""); titles[tag] = ort || "Anfrage";
-  const perDay = leer7(); perDay[tag] = { gemeldet: name, funktion: funktion || "" };
-  return { ...week, blocks: [...(week.blocks || []), { addr: ort || "", titles, days, pers: [{ perDay }] }] };
-}
-
-/** Les lacunes de repos que la Schicht demandée CRÉE pour cette personne :
- *  la différence entre les deux mesures, avant et après. `null` quand la
- *  semaine ne se mesure pas — jamais « repos suffisant » sur rien. */
-export function ruheFuerAnfrage(week, tag, anfrage, { einsaetze = null, vorher: schonGemessen = null, vorwoche = null } = {}) {   // 27.10.2026 : options du brouillon — Einsätze lus une fois, mesure d'avant gardée, semaine précédente (repos du dimanche soir)
-  const vorher = schonGemessen || arbzgMessung(week, anfrage.name, vorwoche, { einsaetze });
-  const mitAnfrage = wocheMitAnfrage(week, tag, anfrage); const nachher = arbzgMessung(mitAnfrage, anfrage.name, vorwoche, { einsaetze: Array.isArray(einsaetze) ? einsaetze.concat(anfrageEinsaetze(mitAnfrage)) : null });
-  if (!vorher.gemessen || !nachher.gemessen) return null;
-  const rest = vorher.ruheLuecken.map((l) => `${l.tag}|${l.minuten}`);
-  const neu = [];
-  for (const l of nachher.ruheLuecken) {
-    const k = `${l.tag}|${l.minuten}`;
-    const i = rest.indexOf(k);
-    if (i >= 0) rest.splice(i, 1); else neu.push(l.minuten);
-  }
-  if (!neu.length) return { gemessen: true, minuten: null, erlaubt: ARBZG_MINUTEN.ruhe, verstoss: false, regel: ARBZG_TEXT.ruhe };
-  const minuten = Math.min(...neu);
-  return { gemessen: true, minuten, erlaubt: ARBZG_MINUTEN.ruhe, verstoss: minuten < ARBZG_MINUTEN.ruhe, regel: ARBZG_TEXT.ruhe };
-}
+export { ruheFuerAnfrage } from "./ruheAnfrage.js"; import { ruheFuerAnfrage } from "./ruheAnfrage.js";   // la mesure du repos vit à part, lue aussi par lib/planung/wochenVorschlag.js
 
 /** La situation d'une personne de la liste, dans l'ordre de gravité du
  *  tableau du §3 : la pièce échue, le repos, le titre absent, puis la
@@ -494,6 +465,8 @@ export const SITUATION = Object.freeze({
   GESPERRT_OHNE_GRUND: "gesperrt_ohne_grund",
 });
 
+const NUR_NACHWEIS = new Set([SITUATION.DOKUMENT, SITUATION.SCHEIN_FEHLT]);
+const einsAn = () => { try { return wochentagSchalterAn("josan:zwilling_eins_1223") === true; } catch { return false; } };
 const SPERR_SITUATION = [
   [SPERRE.DOKUMENT, SITUATION.DOKUMENT], [SPERRE.ABWESEND, SITUATION.ABWESEND],
   [SPERRE.SCHULUNG, SITUATION.SCHULUNG], [SPERRE.NICHT_VERFUEGBAR, SITUATION.NICHT_VERFUEGBAR],
@@ -508,7 +481,7 @@ function fahrwegVon(sd, name, adresse) {
   return n.stufe ? { geschaetzt: true, stufe: n.stufe } : { geschaetzt: false, grund: "nicht_bestimmbar" };
 }
 
-function werKannAntwort(p, welt) {
+function werKannAntwort(p, welt, drole = "") {
   const weeks = wochenVon(welt);
   const basis = { frage: FRAGE.WER_KANN, ...p };
   if (!weeks) return { ...basis, gemessen: false, grund: "plan_ungelesen" };
@@ -520,7 +493,7 @@ function werKannAntwort(p, welt) {
   // Nachweise, et la réponse dit que les règles de planification restent à
   // juger dans le Wochenplan. Aucun candidat n'est classé sans son contexte.
   if (!welt || typeof welt.ctxFuer !== "function") {
-    return tagesAntwort({ datum: p.datum, jahrQuelle: p.jahrQuelle, funktion: p.funktion, blick: "kann" }, welt);
+    return tagesAntwort({ datum: p.datum, jahrQuelle: p.jahrQuelle, funktion: p.funktion, blick: "kann" }, welt, drole);
   }
   const { week, tag } = fund;
   const dd = dayDate(week.monday, tag);
@@ -562,8 +535,12 @@ function werKannAntwort(p, welt) {
       situation: treffer ? treffer[1] : SITUATION.GESPERRT_OHNE_GRUND,
       schein: null, ruhe: null, verfuegbarkeit: null, gruende: g.gruende || [], fahrweg: null });
   }
-  const vorschlag = personen.find((x) => x.frei && x.situation === SITUATION.KOMPATIBEL) || null;
-  const zuFragen = personen.find((x) => x.frei && x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) || null;
+  // Une seule règle pour proposer (Chef, 18.12. ; partout le 23.12.) : proposé sauf si l'app le dit gesperrt. Le titre qui manque est déjà dit
+  // dans la phrase de la personne ; qui l'a passe devant. Sous josan:zwilling_eins_1223, sinon la règle d'hier.
+  if (einsAn()) for (const x of personen) if (x.frei && NUR_NACHWEIS.has(x.situation) && !(x.ruhe && x.ruhe.verstoss)) x.trotzNachweis = true; else if (x.frei && x.ruhe && x.ruhe.verstoss && x.ruhe.minuten > 0 && !wochentagSchalterAn("planung:arbzg_streng")) x.trotzNachweis = x.ruheKnapp = true;   // peu de repos : dit, proposé après tous les autres
+  const trotz = (wer) => { const l = personen.filter((x) => x.trotzNachweis && wer(x)); return l.find((x) => !x.ruheKnapp) || l[0] || null; };
+  const vorschlag = personen.find((x) => x.frei && x.situation === SITUATION.KOMPATIBEL) || trotz((x) => x.verfuegbarkeit === "will_arbeiten");
+  const zuFragen = personen.find((x) => x.frei && x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) || trotz((x) => x.verfuegbarkeit !== "will_arbeiten" && x.verfuegbarkeit !== "nicht_bewertet");
   const anfrage = { datum: p.datum, von: p.von, bis: p.bis, funktion: p.funktion, ort: p.ort,
     weekTag: week.tag, tag };
   for (const x of personen) x.gesten = gestenFuerPerson(x, anfrage, welt);
@@ -637,8 +614,9 @@ function fensterSchalterAn() { try { return wochentagSchalterAn(VERFUEGBARKEIT_F
 
 function gestenFuerPerson(x, a, welt) {
   const g = [{ id: "warum", art: "anzeigen", label: "Warum ansehen", person: x.name }];
-  if (x.situation === SITUATION.KOMPATIBEL) g.push(ersatzGeste(x, a, welt));
-  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) g.push(frageGeste(x, a, welt));
+  const will = x.trotzNachweis && x.verfuegbarkeit === "will_arbeiten";
+  if (x.situation === SITUATION.KOMPATIBEL || will) g.push(ersatzGeste(x, a, welt));
+  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN || (x.trotzNachweis && !will && x.verfuegbarkeit !== "nicht_bewertet")) g.push(frageGeste(x, a, welt));
   if (x.situation === SITUATION.DOKUMENT) {
     g.push({ id: "dokument_oeffnen", art: "navigation", label: "Nachweislücke öffnen", person: x.name,
       ziel: { view: "dokumente", maId: x.maId || null } });
@@ -873,7 +851,10 @@ function wochentagDatum(text, jetzt) {
   return berlinTagPlus(heute, plus) || null;
 }
 
-const ABWESENHEIT_TYP = ["urlaub", "krank"];
+// 23.12.2026 — « abwesend » : eine Krankmeldung, wie der Server sie dem gibt, der den Grund nicht lesen darf. Sie zählte hier nicht, die Person galt als frei.
+const ABWESENHEIT_TYP = ["urlaub", "krank", "abwesend"];
+/** Wer den Grund einer Abwesenheit schon heute lesen darf (dieselben zwei Rechte wie am Server, 040770). Alle anderen lesen « abwesend ». */
+export const grundLesbar = (drole) => !!txt(drole) && (hatRecht("personal.gesundheit_lesen", txt(drole), ["master", "chefin", "verwaltung"]) || hatRecht("lohn.betraege_lesen", txt(drole), ["master", "chefin", "lohn"]));
 const ABWESENHEIT_STATUS = ["genehmigt", "eingereicht", "in_pruefung"];
 
 /** La disponibilité déclarée d'une personne (Wortlaut 327). */
@@ -951,7 +932,8 @@ function kannArbeiten(p, welt, liste, frei, fund) {
  *  `frei` : les Mitarbeiter de la liste qui ne le sont pas, ou `null` si la
  *  liste n'est pas lue ; `abwesend` : les absences qui couvrent le jour, ou
  *  `null` si les Anträge ne sont pas lus. */
-export function tagesAntwort(p, welt) {
+export function tagesAntwort(p, welt, drole = "") {
+  const grund = grundLesbar(drole);
   const weeks = wochenVon(welt);
   const basis = { frage: FRAGE.TAGESLAGE, ...p };
   if (!weeks) return { ...basis, gemessen: false, grund: "plan_ungelesen" };
@@ -965,15 +947,17 @@ export function tagesAntwort(p, welt) {
   const sd = welt && welt.data && welt.data.stammdaten ? welt.data.stammdaten : null;
   const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
   const antraege = welt && Array.isArray(welt.antraege) ? welt.antraege : null;
-  const abwesend = antraege === null ? null : antraege
+  const gilt = antraege === null ? null : antraege
     .filter((a) => a && ABWESENHEIT_TYP.includes(txt(a.typ)) && ABWESENHEIT_STATUS.includes(txt(a.status)) && txt(a.von))
-    .filter((a) => String(a.von).slice(0, 10) <= p.datum && String(a.bis || a.von).slice(0, 10) >= p.datum)
-    .map((a) => ({ name: txt(a.name), typ: txt(a.typ), genehmigt: txt(a.status) === "genehmigt",
+    .filter((a) => String(a.von).slice(0, 10) <= p.datum && String(a.bis || a.von).slice(0, 10) >= p.datum);
+  const abwesend = gilt === null ? null : gilt
+    .map((a) => ({ name: txt(a.name), typ: grund ? txt(a.typ) : "abwesend", genehmigt: txt(a.status) === "genehmigt",
       geplant: drin.has(txt(a.name).toLowerCase()) }));
   // Qui est en congé ou malade APPROUVÉ n'est pas « libre » : il sort de la
   // liste. Une absence seulement demandée ne retire personne (rien n'est
   // décidé), et des Anträge non lus ne retirent personne non plus.
-  const weg = new Set((abwesend || []).filter((x) => x.genehmigt).map((x) => x.name.toLowerCase()));
+  // 23.12.2026 : wer krank gemeldet ist, ist nicht frei, auch bevor jemand die Meldung bestätigt hat.
+  const weg = new Set((gilt || []).filter((a) => txt(a.status) === "genehmigt" || txt(a.typ) !== "urlaub").map((a) => txt(a.name).toLowerCase()));
   const frei = liste === null ? null : liste
     .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten && !istBuero(m))   // EXT-15 : Büro-Personal ist nie « frei für die Baustelle »
     .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
@@ -1208,6 +1192,7 @@ export const FRAGEN = Object.freeze({
 export const ansichtFuerFrage = (id) => {
   const d = FRAGEN[String(id || "")];
   if (d && d.ansicht) return d.ansicht;
+  if (/^wissen:frage_/.test(String(id || ""))) return fragenTuer() ? fragenTuer().frageAnsicht(String(id).slice(13)) : null;   // S1-FRAGEN
   const w = /^wissen:/.test(String(id || "")) ? [...ALLE_DOMAENEN, ...KETTE_DOMAENEN].find((x) => `wissen:${x.id}` === String(id)) : null;   // J2 : + les domaines de la chaîne ; JOSAN VOLL (Z1, 13.12.2026) : le Relais d'un domaine va au profil qui porte sa vue
   return w && w.ansicht ? [].concat(w.ansicht)[0] : null;
 };
@@ -1277,7 +1262,7 @@ export function grammatikErkennen(text, welt = null) {
 export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
-  if (!txt(text)) return { ...leer, refus: REFUS.leer }; { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
+  if (!txt(text)) return { ...leer, refus: REFUS.leer }; if (fragenTuer() && !(welt && welt.ohneFragen)) { const fk = fragenTuer().fragenStellen(text, kontext, welt, { tages: (t) => tagesFrageStellen(t, text, kontext, welt) }); if (fk) return { ...leer, ...fk }; } { const kz = zielFuerText(text, SMART_KATALOG); const kw = kz ? wissenStellenFuerDomain(kz.domain, text, kontext, welt) : null; if (kw) return { ...leer, ...kw, verstanden: [] }; }   /* Z1 14.12 josan:katalog_ziel_1214 : une question du catalogue va à SON lecteur (AUS : rien) */ const szenario = szenarioStellen(text, kontext, welt); if (szenario) return { ...leer, ...szenario };   // Z1 josan:voll_handeln_1213 : « Was wäre wenn <Profil> ausfällt / <Baustelle> stoppt » (une personne nommée reste à FACH.SIMULATION) ; AUS : null, rien ne change
   //  K3/fn-assistent — COMPARER, SIMULER, AUFFÄLLIGKEITEN, SCHRITT FÜR SCHRITT.
   //  Des verbes étroits, jugés AVANT les motifs larges (une date dans
   //  « Vergleiche Oktober mit September » ne fait pas la journée). Lecture
@@ -1315,6 +1300,7 @@ export function frageStellen(text, kontext = null, welt = null) {
     //  de toute l'app (lib/assistent/wissen). AUS : le refus d'hier, mot pour mot.
     const w = wissenAn() ? wissenStellen(text, kontext, welt) : null;
     if (w) return { ...leer, ...w, verstanden: lesart.verstanden };
+    const nah = fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext) : null; if (nah) return { ...leer, erkannt: true, frage: "wissen:frage_nah", spracheDerFrage: "de", praezisierung: "Das habe ich nicht sicher verstanden. Meintest du:", vorschlaege: nah, verstanden: lesart.verstanden };   // S1-FRAGEN : proposer, pas deviner
     return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
   }
   //  JOSAN VOLL (Z1, 13.12.2026) — « fehlt / manque » attrapait toute phrase vers la Mappe de la Schicht.
@@ -1354,7 +1340,7 @@ export function frageStellen(text, kontext = null, welt = null) {
     // « Wer am 02.10. » sans verbe : la question est « qui peut travailler »
     // (Wortlaut 320 et 327) ; avec « arbeitet », « frei », « fehlt », la journée.
     return { ...kopf, parameter: tp.werte,
-      antwort: tagesAntwort(erk.nurWortUndDatum ? { ...tp.werte, blick: "kann" } : tp.werte, welt) };
+      antwort: tagesAntwort(erk.nurWortUndDatum ? { ...tp.werte, blick: "kann" } : tp.werte, welt, kontext && kontext.drole) };
   }
   const p = erk.id === FRAGE.WER_KANN ? werKannParameter(text, welt) : lnParameter(text, welt);
   if (p.fehlend.length) {
@@ -1368,14 +1354,23 @@ export function frageStellen(text, kontext = null, welt = null) {
     // fonction et l'horaire l'AFFINENT par des propositions, ils ne la
     // conditionnent plus.
     if (erk.id === FRAGE.WER_KANN && p.werte.datum && !darfPlanLesen(kontext)) {
-      const a = tagesAntwort({ datum: p.werte.datum, jahrQuelle: p.werte.jahrQuelle, funktion: p.werte.funktion, blick: "kann" }, welt);
+      const a = tagesAntwort({ datum: p.werte.datum, jahrQuelle: p.werte.jahrQuelle, funktion: p.werte.funktion, blick: "kann" }, welt, kontext && kontext.drole);
       return { ...kopf, parameter: p.werte, fehlend: p.fehlend, antwort: a, vorschlaege: vorschlaegeFuer(p.fehlend, a) };
     }
     return { ...kopf, parameter: p.werte, fehlend: p.fehlend, praezisierung: praezisierungFuer(p.fehlend),
       teilantwort: null, vorschlaege: [] };
   }
-  const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt) : lnAntwort(p.werte, welt);
+  const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt, kontext && kontext.drole) : lnAntwort(p.werte, welt);
   return { ...kopf, parameter: p.werte, antwort };
+}
+
+/** S1-FRAGEN (23.12.2026, clé josan:zwilling_eins_1223, AUS : jamais appelé) — plan-f1 à plan-f3 avec le jour déjà compris : la famille « tageslage »,
+ *  son droit et sa réponse, sans redemander « An welchem Tag? ». « Wer kann » avec jour, heure et fonction dits : null, la famille wer_kann répond. */
+function tagesFrageStellen({ id, datum }, text, kontext, welt) {
+  const refus = darfPlanLesen(kontext); if (refus) return { frage: FRAGE.TAGESLAGE, refus };
+  const wk = id === "plan-f3" ? werKannParameter(text, welt) : null; if (wk && !wk.fehlend.length) return null;
+  const p = { datum, jahrQuelle: "relativ", ...(wk ? { funktion: wk.werte.funktion, blick: "kann" } : {}) };
+  return { frage: FRAGE.TAGESLAGE, parameter: p, antwort: tagesAntwort(p, welt) };
 }
 
 /** L'identifiant stable d'une question posée — pour la trace d'un geste. */
@@ -1383,15 +1378,3 @@ export const frageSchluessel = (ergebnis) => (ergebnis && ergebnis.frage
   ? [ergebnis.frage, ...(ergebnis.parameter ? Object.values(ergebnis.parameter) : [])
     .map((v) => slug(txt(v)) || "-")].join(":")
   : null);
-
-/** 27.10.2026 — Les Einsätze du SEUL Kasten que `wocheMitAnfrage` ajoute en
- *  fin de semaine : `weekEinsaetze` lit un tableau creux sans ses trous, et
- *  l'indice du Kasten (`block`) reste celui de la semaine entière. Ajoutés aux
- *  Einsätze déjà lus de la semaine, ils donnent exactement ceux de la semaine
- *  avec la demande — sans relire tout le plan pour chaque candidat. */
-function anfrageEinsaetze(mitAnfrage) {
-  const n = mitAnfrage.blocks.length - 1;
-  const nur = new Array(n);
-  nur.push(mitAnfrage.blocks[n]);
-  return weekEinsaetze({ ...mitAnfrage, blocks: nur });
-}

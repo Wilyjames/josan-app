@@ -8,11 +8,12 @@
 //  Clé commune planspiel:plan_konzept_1222 ; AUS : aucun magasin rempli, l'app d'hier.
 // ============================================================
 import { useSyncExternalStore } from "react";
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterAn } from "../../lib/schalterKarte.js"; import { ZWILLING_NEU_SCHALTER } from "../zwillingNeu/kern/schalter.js";
 
 export const EIN_STAND_SCHALTER = "planspiel:plan_konzept_1222";
-/** Avec la carte « Mein digitaler Zwilling » de Heute (ma:zwilling_einfach_1213) : c'est elle qui monte le lecteur de sa chaîne. */
-export function einStandAn(an = schalterAn) { try { return an(EIN_STAND_SCHALTER) === true && an("ma:zwilling_einfach_1213") === true; } catch { return false; } }
+/** Avec la carte « Mein digitaler Zwilling » de Heute (ma:zwilling_einfach_1213) : c'est elle qui monte le lecteur de sa chaîne.
+ *  Z1 (23.12) : zwilling:nach_planspiel_1223 l'allume aussi, sinon Heute et la page du Mitarbeiter diraient deux nombres. */
+export function einStandAn(an = schalterAn) { try { return (an(EIN_STAND_SCHALTER) === true || an(ZWILLING_NEU_SCHALTER) === true) && an("ma:zwilling_einfach_1213") === true; } catch { return false; } }
 
 /** Le sujet d'une tâche de Heute (son id). */
 export function themaAufgabe(id) {
@@ -44,7 +45,7 @@ const WORT = {
 };
 const GLIED_THEMA = { dokumente: "nachweise", schicht: "bestaetigen" };
 /** Le sujet de l'action que le chemin dans la ville propose (Sakra compris). */
-export const themaWeg = (n) => (/Leistungsnachweis/.test(n.verb) ? "ln" : /Team melden/.test(n.verb) ? "praesenz" : n.halt === "schicht" ? "bestaetigen" : n.halt === "dokumente" ? "nachweise" : n.halt || "weg");
+export const themaWeg = (n) => (/Leistungsnachweis/.test(n.verb) ? "ln" : /Teams? melden/.test(n.verb) ? "praesenz" : n.halt === "schicht" ? "bestaetigen" : n.halt === "dokumente" ? "nachweise" : n.halt || "weg");
 const haltVon = { bestaetigen: "schicht", unterschreiben: "dokumente", nachweise: "dokumente", unterweisung: "dokumente", fg: "fahrt", tankbeleg: "fahrt", uebergabe: "material" };
 
 /**

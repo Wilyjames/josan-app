@@ -346,12 +346,12 @@ export function lnwPlanFassung(data, gruppe) {
 //  K3-LN-MITTEL · 30.10.2026 (Audit 12-4, 12-7) — CE QUE LE PLAN NE FAIT PAS
 //  NAÎTRE. Le planFolger saute une Baustelle (Kunde « LN mit Istzeiten »,
 //  préparation refusée) et ne le disait qu'à la console de la Disposition.
-//  `planLuecken` relit le plan avec LA MÊME fassung (`lnwPlanFassung`), sans
+//  `planUnvolln` relit le plan avec LA MÊME fassung (`lnwPlanFassung`), sans
 //  rien écrire, pour l'écran du LN-Manager. `null` = plan non lu (jamais
 //  « aucun manque ») ; une grappe sans Kasten n'attend aucun LN.
 // ------------------------------------------------------------
 export const PLAN_LUECKE_IST = "lnw_mit_istzeiten";
-export function planLuecken(data) {
+export function planUnvolln(data) {
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   if (!weeks) return null;
   const out = [];
@@ -364,7 +364,7 @@ export function planLuecken(data) {
   return out;
 }
 /** Le motif en mots : jamais un code nu à l'écran. */
-export function planLueckeText(grund) {
+export function planUnvollText(grund) {
   const g = txt(grund);
   if (g === PLAN_LUECKE_IST) return "wartet auf Ist-Zeiten";
   const code = g.startsWith("lnw_") ? g.slice(4) : g;

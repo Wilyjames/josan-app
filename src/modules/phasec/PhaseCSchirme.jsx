@@ -53,7 +53,7 @@ import { lnwPerioden } from "../../lib/lnw.js";
 // Wortlaut 248 — la sortie d'un document : le gabarit par son modèle, le
 // message et les destinataires (pur), et la porte de l'appareil.
 import { gabaritFuerDokument } from "../../lib/dokument/gabarite.js";
-import { messeDokumentPdf, dokumentPdfDatei, dokumentPdfDrucken } from "../../lib/dokument/pdf.js";
+import { messeDokumentPdf, dokumentPdfDatei, dokumentPdfDrucken } from "../../lib/dokument/pdf.js"; import { gedruckterPlan } from "../../lib/dokument/ueberlaufSatz.js";
 import {
   dokumentBetreff, teilenText, whatsappLink, versandSperre, dokumentEmpfaenger,
 } from "../../lib/dokument/teilen.js";
@@ -616,8 +616,8 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   const pdfErzeugen = async (dok, gab = null) => {
     const g = gab || gabaritVon(dok);
     const plan = await messeDokumentPdf(g, dok);
-    const { datei, gekuerzt } = await dokumentPdfDatei(g, dok, { plan, pruefungen: pruefungenFuer(dok) });
-    return { plan, datei, gekuerzt }; // R34 : `gekuerzt` — le texte entier de ce que le formulaire a coupé
+    const { datei, gekuerzt, original } = await dokumentPdfDatei(g, dok, { plan, pruefungen: pruefungenFuer(dok) });
+    return { plan: gedruckterPlan(plan, { original, gekuerzt }), datei, gekuerzt }; // R34 : `gekuerzt` — le texte entier de ce que le formulaire a coupé
   };
   const herunterladenGeste = async (id) => {
     const dok = dokVon(id);

@@ -291,7 +291,7 @@ export const profilLabel = (p) => DROLE_LABEL[p] || txt(p);
 // ------------------------------------------------------------
 const FRAGE_VERBEN = new Set(["zeig", "erklaere"]);
 export function auftragVorWissen(e, text, { zusatz = ["antrag", BUERO_ZUSATZ] } = {}) {
-  if (!vollHandelnAn() || !e || !e.erkannt || !/^wissen:/.test(txt(e.frage)) || /szenario/.test(txt(e.frage))) return false;
+  if (!vollHandelnAn() || !e || !e.erkannt || !/^wissen:/.test(txt(e.frage)) || /szenario|^wissen:frage_/.test(txt(e.frage))) return false;
   let r = null;
   try { r = auftragAusSatzLesen(text, zusatz); } catch { r = null; }
   return !!(r && r.lesart && r.lesart.verb && !FRAGE_VERBEN.has(r.lesart.verb) && (r.auftrag || r.titel));

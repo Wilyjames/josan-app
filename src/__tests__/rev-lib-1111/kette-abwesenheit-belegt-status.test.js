@@ -27,4 +27,10 @@ describe("lageLesen · abwesenheit_belegt", () => {
     await sSet("state:antraege", [antrag("eingereicht")]);
     expect((await lageLesen(K)).abwesenheit_belegt).toBe(true);
   });
+  it("23.12 : partie avant ce jour, sans Antrag : belegt ; le jour même, plus tard ou une fiche revenue : non", async () => {
+    const sd = (datum, mitarbeiter = []) => sSet("app:stammdaten", { mitarbeiter, austritte: { m1: { name: "Karim Muster", datum } } });
+    await sd("2026-10-01"); expect((await lageLesen(K)).abwesenheit_belegt).toBe(true);
+    for (const d of ["2026-10-02", "2026-10-05"]) { await sd(d); expect((await lageLesen(K)).abwesenheit_belegt).toBe(false); }
+    await sd("2026-10-01", [{ id: "m9", name: "Karim Muster" }]); expect((await lageLesen(K)).abwesenheit_belegt).toBe(false);
+  });
 });

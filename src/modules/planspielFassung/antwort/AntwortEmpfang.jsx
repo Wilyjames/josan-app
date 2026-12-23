@@ -80,7 +80,7 @@ export function AntwortBlatt({ wahl, porten, onEnde, onZu, onWeg = null }) {
   const sperre = laeuft !== null ? "Wird gespeichert" : l.length ? "" : "Wähle zuerst eine Zeile aus";
   return (
     <Rahmen titel={TITEL[wahl.tun]} art={wahl.tun} onZu={zu}>
-        <Blatt titel={TITEL[wahl.tun]} unter="Aus dem Planspiel" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfa-ja="" gesperrt={sperre} onClick={los}>{knopfText(wahl.tun, l.length)}</Knopf><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={zu}>Abbrechen</Knopf></> : <>{aus && aus.rueck ? <Knopf data-pfa-rueck="" gesperrt={laeuft !== null ? "Wird zurückgenommen" : ""} onClick={rueck}>Rückgängig</Knopf> : null}<Knopf onClick={zu}>Schließen</Knopf></>}</Gesten>}>
+        <Blatt titel={TITEL[wahl.tun]} unter="Aus dem Leitwerk" onZu={zu} fuss={<Gesten>{offen ? <><Knopf art="haupt" data-pfa-ja="" gesperrt={sperre} onClick={los}>{knopfText(wahl.tun, l.length)}</Knopf><Knopf gesperrt={laeuft !== null ? "Wird gespeichert" : ""} onClick={zu}>Abbrechen</Knopf></> : <>{aus && aus.rueck ? <Knopf data-pfa-rueck="" gesperrt={laeuft !== null ? "Wird zurückgenommen" : ""} onClick={rueck}>Rückgängig</Knopf> : null}<Knopf onClick={zu}>Schließen</Knopf></>}</Gesten>}>
           {!r ? <Laden>Die Vorschläge werden gelesen …</Laden>
             : aus ? (aus.stand === "ganz" || aus.stand === "zurueck" ? <p role="status">{aus.satz}</p> : <Fehler titel={aus.satz} />)
               : !r.gelesen ? <Fehler titel={`Die Vorschläge sind nicht gelesen. ${WARUM[r.code] || ""}`.trim()}><Gesten><Knopf onClick={() => { setR(null); setNr((x) => x + 1); }}>Neu lesen</Knopf></Gesten></Fehler>

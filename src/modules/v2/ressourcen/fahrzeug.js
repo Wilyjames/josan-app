@@ -20,6 +20,7 @@
 // ============================================================
 import { ZUSTAND, GELESEN, NICHT_GELESEN, verdikt, deckt, ueberlappt } from "./kernBruecke.js";
 import { zuteilen, gruppen } from "./zuteilung.js"; import { plaetzeAn, geordnet, eigenes, mehrereFahrzeuge, PLAETZE_TEXT } from "./plaetze1222.js";   // AU-6.18 : fix:v2_fahrzeug_plaetze_1222 (AUS : comme avant)
+import { sperreIn } from "./sperreIn1223.js";   // fix:v2_tuev_je_tag_1223 (AUS : `sperre` seule, comme avant)
 import { ketteAn, nachruecken } from "./kette1223.js";   // fix:v2_fahrzeug_kette_1223 (AUS : comme avant)
 
 export const DOMAENE_FAHRZEUG = "fahrzeug";
@@ -54,7 +55,7 @@ export function fahrzeugEignung(fz, bedarf, { belegt = [] } = {}) {
   const status = text(e.status) || "verfuegbar";
   if (status === "werkstatt") return nein("FZ_PANNE", FZ_TEXT.PANNE);
   if (status === "stillgelegt") return nein("FZ_STILLGELEGT", FZ_TEXT.STILLGELEGT);
-  if (text(e.sperre)) return nein("FZ_SPERRE", `${FZ_TEXT.SPERRE}: ${text(e.sperre)}`);
+  const sperre = text(sperreIn(e, bedarf.segment)); if (sperre) return nein("FZ_SPERRE", `${FZ_TEXT.SPERRE}: ${sperre}`);
   if (Array.isArray(e.zulaessigFuer) && !e.zulaessigFuer.some((b) => gleich(b, bedarf.baustelle)))
     return nein("FZ_NICHT_ZULAESSIG", FZ_TEXT.NICHT_ZULAESSIG);
   const fremd = (belegt || []).filter((z) => z && z.ressourceId === fz.id && z.engagementId !== bedarf.engagementId

@@ -6,8 +6,8 @@ import { checkinWort } from "../logic.js";
 import { antragTimeline } from "../timeline.js";
 
 describe("A4 checkinWort", () => {
-  it("témoins", () => { expect(checkinWort(5, "ok")).toBe("+5′"); expect(checkinWort(0, "puenktlich")).toBe("pünktlich"); expect(checkinWort(0, "unbekannt")).toBe("ohne Startzeit"); });
-  it("zu früh : le dit, avec l'avance", () => expect(checkinWort(-75, "zu_frueh")).toBe("75′ zu früh"));
+  it("témoins", () => { expect(checkinWort(5, "ok")).toBe("5 Min. zu spät"); expect(checkinWort(0, "puenktlich")).toBe("pünktlich"); expect(checkinWort(0, "unbekannt")).toBe("ohne Startzeit"); });
+  it("zu früh : le dit, avec l'avance", () => expect(checkinWort(-75, "zu_frueh")).toBe("1 Std. 15 Min. zu früh"));
   it("anderer Tag : ne fait pas croire à un retard", () => expect(checkinWort(600, "andere_schicht")).toBe("anderer Tag"));
 });
 describe("A5 antragTimeline entfallen", () => {

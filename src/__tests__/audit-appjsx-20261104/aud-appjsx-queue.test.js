@@ -9,6 +9,7 @@
 //   AUD-D01-G1-009  plus de trace client en double des gestes de compte
 //   AUD-D01-G1-012  la liste des comptes gardée 60 s, relue après écriture
 // ============================================================
+import { ohneStart } from "../c2-reiter-emoji-1222/_komplemente.js";   // Z4 23.12 : compléments nommés du calcul au démarrage (perf:app_start_spaeter_1223), retirés avant de lire
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { anzeigeTag } from "../../lib/dates.js";
@@ -18,7 +19,7 @@ import { kontenMitStand } from "../../modules/verwaltung/einladung.js";
 import { brauchtQuelle } from "../../lib/entscheidungen.js";
 import { quelle } from "../_quelle.js";   // T36 : App.jsx + écrans sortis (Stammdaten…)
 
-const APP = quelle();
+const APP = ohneStart(quelle(), "src/legacy/App.jsx");
 const zeilen = APP.split("\n");
 
 describe("AUD-D20-G5-006 · Meine Angaben parle en TT.MM.JJJJ", () => {

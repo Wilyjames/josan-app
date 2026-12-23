@@ -374,6 +374,11 @@ export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzK
 
 /** Le bloc d affichage d un vehicule : score, mot, raisons, trous. */
 export function effizienzAnzeige(fahrzeug, daten, regeln = null, opt = {}) {
+  // A4 23.12 : même loi que `unnoetigeFahrzeuge` (R33) — une voiture à l'atelier ne roule pas parce qu'on la répare. La carte
+  // disait « Unwirtschaftlich · −25 Punkte · kaum genutzt » de la voiture qu'on remet en état.
+  if (fahrzeug && fahrzeug.status === "werkstatt")
+    return { fahrzeugId: fahrzeug.id, kennzeichen: fahrzeug.kennzeichen || "", punkte: [{ p: 0, grund: "steht in der Werkstatt" }], summe: 0, stufe: "werkstatt",
+      auslastung: null, kmProTag: null, verbrauchEcht: null, kostenProKm: null, sitzQuote: null, wort: "Nicht bewertet", luecken: [] };
   const e = fahrzeugEffizienz(fahrzeug, daten, regeln, opt);
   return { ...e, wort: EFFIZIENZ_WORT[e.stufe], luecken: effizienzLuecken(daten) };
 }

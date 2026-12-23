@@ -16,12 +16,16 @@ export function _merkVergessen() { for (const f of alle) f(); }
 
 export function merkPlaetze(n = 2) {
   let plaetze = []; alle.add(() => { plaetze = []; });
-  return (eingaben, rechne) => {
-    const deps = [einsatzWeltStand(), JSON.stringify(readFromKarte()), heuteIso(), ...eingaben];
-    const i = plaetze.findIndex((p) => p.deps.length === deps.length && p.deps.every((d, j) => Object.is(d, deps[j])));
+  const schluessel = (eingaben) => [einsatzWeltStand(), JSON.stringify(readFromKarte()), heuteIso(), ...eingaben];
+  const stelle = (deps) => plaetze.findIndex((p) => p.deps.length === deps.length && p.deps.every((d, j) => Object.is(d, deps[j])));
+  const platz = (eingaben, rechne) => {
+    const deps = schluessel(eingaben), i = stelle(deps);
     if (i >= 0) { const p = plaetze[i]; plaetze = [p, ...plaetze.filter((x) => x !== p)]; return p.wert; }
     const wert = rechne();
     plaetze = [{ deps, wert }, ...plaetze].slice(0, n);
     return wert;
   };
+  /** Ce résultat est-il déjà là ? (sans calculer) */
+  platz.hat = (eingaben) => stelle(schluessel(eingaben)) >= 0;
+  return platz;
 }

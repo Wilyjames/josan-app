@@ -21,7 +21,7 @@
       "titre_de": "Check-in aus Team: Ich bin da",
       "appels": ["src/modules/maTeamB1/useTeamMaChats.js:219", "src/modules/maHeute/checkin.js:25", "src/modules/maHeute/checkin.js:29"],
       "ecrit": [{"art": "repository", "cible": "sonstigeAntraegeRepository.checkinBuchen (state:sonstige_antraege)"}, {"art": "rpc", "cible": "ma_status_melden"}],
-      "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:136",
+      "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:137",
       "bouton": "Ich bin da",
       "declencheur": "clic",
       "suivants": ["maDesign2.praesenzMelden"],
@@ -109,7 +109,7 @@
     {
       "id": "maB3.tankAnfrageStellen",
       "titre_de": "Neue Kraftstoff-Anfrage stellen",
-      "appels": ["src/modules/maB3/TankBlattNeu.jsx:33", "src/modules/maB3/TankMa.jsx:380", "src/modules/kraftstoff/repository.js:552"],
+      "appels": ["src/modules/maB3/TankBlattNeu.jsx:33", "src/modules/maB3/TankMa.jsx:385", "src/modules/kraftstoff/repository.js:552"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository.einreichen (state:fuelreq)"}],
       "ecran": "Tank · Feuille « Neue Kraftstoff-Anfrage » (TankBlattNeu → KraftstoffAnfrage) — src/modules/maB3/TankBlattNeu.jsx:16",
       "bouton": "Neue Anfrage",
@@ -124,9 +124,9 @@
     {
       "id": "maB3.tankAnfrageKorrigierenAssistent",
       "titre_de": "Offene Anfrage im Assistenten korrigieren",
-      "appels": ["src/modules/maB3/TankMa.jsx:365"],
+      "appels": ["src/modules/maB3/TankMa.jsx:370"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository (korrektur via KraftstoffAnfrage, state:fuelreq)"}],
-      "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:365",
+      "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:370",
       "bouton": "Anfrage korrigieren",
       "declencheur": "clic",
       "suivants": ["kraftstoff.anfragePruefen"],
@@ -169,7 +169,7 @@
     {
       "id": "maB3.tankTeilbelegHinzufuegen",
       "titre_de": "Weiteren Teilbeleg hinzufügen",
-      "appels": ["src/modules/maB3/TankMa.jsx:362", "src/modules/kraftstoff/repository.js:4129"],
+      "appels": ["src/modules/maB3/TankMa.jsx:367", "src/modules/kraftstoff/repository.js:4129"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository.belegTeilHinzufuegen (state:fuelreq)"}],
       "ecran": "Tank · tkDet · Akte (TankBelegAkte → TeilbelegeMa) — src/modules/maB3/TankBelegAkte.jsx:42",
       "bouton": null,
@@ -216,7 +216,7 @@
       "titre_de": "Anfrage-Betrag korrigieren",
       "appels": ["src/modules/maB3/TankNachtraeglich.jsx:232", "src/modules/kraftstoff/maNachtraeglich.js:130"],
       "ecrit": [{"art": "repository", "cible": "maNachtraeglichRepository.anfrageKorrigieren (state:fuelreq)"}],
-      "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+      "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
       "bouton": "Korrigieren",
       "declencheur": "clic",
       "suivants": ["kraftstoff.anfragePruefen"],
@@ -231,7 +231,7 @@
       "titre_de": "Kraftstoff-Anfrage zurückziehen",
       "appels": ["src/modules/maB3/TankNachtraeglich.jsx:239", "src/modules/kraftstoff/maNachtraeglich.js:147"],
       "ecrit": [{"art": "repository", "cible": "maNachtraeglichRepository.anfrageZurueckziehen (state:fuelreq)"}],
-      "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+      "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
       "bouton": "Zurückziehen",
       "declencheur": "clic",
       "suivants": [],
@@ -246,7 +246,7 @@
       "titre_de": "Tankbeleg als verloren melden",
       "appels": ["src/modules/maB3/TankNachtraeglich.jsx:245", "src/modules/kraftstoff/maNachtraeglich.js:166"],
       "ecrit": [{"art": "repository", "cible": "maNachtraeglichRepository.belegVerlustMelden (state:fuelreq)"}],
-      "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
+      "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
       "bouton": "Beleg verloren",
       "declencheur": "clic",
       "suivants": ["kraftstoff.belegVerlustEntscheiden"],
@@ -259,7 +259,7 @@
     {
       "id": "maB3.materialUebergabeAnnehmen",
       "titre_de": "Material-Übergabe: alles annehmen",
-      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:420"],
+      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:421"],
       "ecrit": [{"art": "datei", "cible": "saveFile (Foto/Dokument, optionnel)"}, {"art": "repository", "cible": "materialRepository.uebergabeBestaetigen annahme=voll (state:material)"}],
       "ecran": "Material · Feuille Übergabe (MaterialBlattUebergabe art voll) — src/modules/maB3/MaterialBlattUebergabe.jsx:32",
       "bouton": "Ja, alles erhalten",
@@ -409,7 +409,7 @@
     {
       "id": "maDesign2.sakraTeamMelden",
       "titre_de": "Sakra: Anwesenheit des Teams melden",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:128", "src/modules/maDesign2/plan/planGesten.js:131", "src/modules/maDesign2/plan/Plan.jsx:705"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:132", "src/modules/maDesign2/plan/planGesten.js:135", "src/modules/maDesign2/plan/Plan.jsx:705"],
       "ecrit": [{"art": "repository", "cible": "zeitbefundRepository via mutiereAnwesen (state:anwesen, von sakra)"}, {"art": "repository", "cible": "durchfuehrungRepository.sakraMeldung"}],
       "ecran": "Plan · Schichtblatt · « Team melden (Sakra) » — src/modules/maDesign2/plan/Plan.jsx:693",
       "bouton": "anwesend",
@@ -424,7 +424,7 @@
     {
       "id": "maDesign2.lnEntfernen",
       "titre_de": "Leistungsnachweis entfernen",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:152", "src/modules/maDesign2/plan/planGesten.js:154", "src/modules/maDesign2/plan/planGesten.js:157", "src/modules/maDesign2/plan/Plan.jsx:736"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:156", "src/modules/maDesign2/plan/planGesten.js:158", "src/modules/maDesign2/plan/planGesten.js:161", "src/modules/maDesign2/plan/Plan.jsx:736"],
       "ecrit": [{"art": "datei", "cible": "dateiEntfernen (fichier LN)"}, {"art": "kv", "cible": "state:ln (setLnState)"}],
       "ecran": "Plan · Schichtblatt · « Nach der Schicht » — src/modules/maDesign2/plan/Plan.jsx:716",
       "bouton": "entfernen",
@@ -433,7 +433,7 @@
       "profil": "mitarbeiter",
       "droit": "src/lib/roles.js:780 (disabled nurLesen) ; mot LÖSCHEN (planGesten.js:124)",
       "peutAussi": [],
-      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:155", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
+      "signaux": [{"type": "verlauf", "ou": "src/modules/maDesign2/plan/planGesten.js:159", "quoi": "ln_entfernt (seulement mois clos)", "devrait": false}, {"type": "cloche", "ou": null, "quoi": "ein nach der Abgabe zurückgezogener LN benachrichtigt das LN-Management nicht, das ihn prüfen konnte", "devrait": true}],
       "doutes": "state:ln = Leistungsnachweis (pas la paie)."
     },
     {
@@ -499,7 +499,7 @@
     {
       "id": "maDesign2.fgIchKomme",
       "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:163", "src/modules/maDesign2/plan/Plan.jsx:524"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:167", "src/modules/maDesign2/plan/Plan.jsx:524"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.empfangBestaetigen (state:fahrgemeinschaften)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "✓ Ich komme",
@@ -514,7 +514,7 @@
     {
       "id": "maDesign2.fgMitfahrtAbsagen",
       "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:171", "src/modules/maDesign2/plan/Plan.jsx:525"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:175", "src/modules/maDesign2/plan/Plan.jsx:525"],
       "ecrit": [{"art": "repository", "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "↩ Kann nicht mitfahren",
@@ -529,7 +529,7 @@
     {
       "id": "maDesign2.fgProblemMelden",
       "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
-      "appels": ["src/modules/maDesign2/plan/planGesten.js:178", "src/modules/maDesign2/plan/Plan.jsx:528"],
+      "appels": ["src/modules/maDesign2/plan/planGesten.js:182", "src/modules/maDesign2/plan/Plan.jsx:528"],
       "ecrit": [{"art": "repository", "cible": "fgProblemRepository.melden (state:fahrgemeinschaft_probleme)"}],
       "ecran": "Plan · Schichtblatt · Meine Fahrgemeinschaft — src/modules/maDesign2/plan/Plan.jsx:500",
       "bouton": "Problem melden",

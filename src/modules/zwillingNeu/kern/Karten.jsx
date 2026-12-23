@@ -1,0 +1,55 @@
+// ZWILLING NEU — les pièces communes, au style du nouveau Planspiel : cadre, section, carte d'une chose à faire, groupe, état, bouton, « nicht gelesen ».
+// `oeffnen(ziel, eintrag)` est donné par l'écran : ces pièces n'ouvrent, ne lisent et n'écrivent rien. L'écran ouvert commence en haut, puis vient la ligne de la carte (./zeigen.js).
+import { tt } from "../../../i18n.js";
+import { useId, useState } from "react";
+import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx";
+import { punktVon } from "./info.js";
+import { tonVon } from "./ton.js";
+import { sucheVon, zeigen } from "./zeigen.js";
+import "./stil.css";
+
+// une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même
+export const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), selbst = !!(x.ziel && (x.ziel.anker || /\/kasten-/.test(x.ziel.pfad || ""))); zeigen(selbst ? [] : mote, { anker: selbst }); return r; };
+export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
+export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
+export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
+export const ZnStand = ({ ton = "ruhig", children }) => <span className="zn-stand" data-ton={ton}>{children}</span>;
+export const ZnKnopf = ({ haupt = false, children, onClick, ...p }) => <button type="button" className="zn-knopf" data-art={haupt ? "haupt" : undefined} onClick={onClick} {...p}>{children}</button>;
+
+/** Une chose à faire. `erste` : son bouton est le bouton principal de l'écran. */
+export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
+  // le titre d'un cas du Planspiel dit déjà le lieu et le nombre : ils ne s'écrivent pas deux fois
+  const [mehr, setMehr] = useState(false), id = useId();   // « Mehr dazu » : wen, seit wann, warum, wer dran ist, woher
+  const ort = [e.wo && e.was.includes(e.wo) ? null : e.wo, e.wann].filter(Boolean).join(" · ");
+  return (
+    <li className="zn-karte" data-ton={tonVon(e)} data-eintrag={e.id}>
+      <div>
+        <strong>{tt(e.was)}</strong>
+        {ort ? <p className="zn-ort">{ort}</p> : null}
+        {e.folge ? <p className="zn-satz"><b>{tt("Sonst:")}</b> {tt(e.folge)}</p> : null}
+        {e.bis ? <p className="zn-satz"><b>{tt(e.seit && e.seit === e.tag ? "Überfällig seit:" : "Bis:")}</b> {e.bis}</p> : null}
+        <p className="zn-satz">{tt(e.warumDu)}</p>
+        <button type="button" className="zn-mehrdazu" aria-expanded={mehr} aria-controls={mehr ? id : undefined} aria-label={`${tt(mehr ? "Weniger zeigen" : "Mehr dazu")}: ${tt(e.was)}`} onClick={() => setMehr((x) => !x)}>{tt(mehr ? "Weniger zeigen" : "Mehr dazu")}</button>
+      </div>
+      <ZnKnopf haupt={erste} onClick={() => hin(oeffnen, e, sucheVon(e))}>{tt(e.geste)}</ZnKnopf>
+      {mehr ? <InfoAntworten id={id} punkt={punktVon(e)} ohne={["folge"]} /> : null}
+    </li>
+  );
+}
+export const ZnListe = ({ eintraege, oeffnen }) => <ol className="zn-liste">{eintraege.map((e, i) => <ZnEintrag key={e.id} eintrag={e} erste={i === 0} oeffnen={oeffnen} />)}</ol>;
+export const ZnGruppe = ({ gruppe: g, oeffnen }) => <li className="zn-gruppe" data-thema={g.regel}><b>{g.anzahl}</b><span>{tt(g.thema)}<small>{tt(g.einheit)}</small></span><ZnKnopf onClick={() => hin(oeffnen, g, [])}>{tt(g.geste)}</ZnKnopf></li>;
+export const ZnGruppen = ({ gruppen, oeffnen }) => <ul className="zn-liste">{gruppen.map((g) => <ZnGruppe key={g.regel} gruppe={g} oeffnen={oeffnen} />)}</ul>;
+/** La direction : ce qui presse chez un autre et que personne n'a pris. Rien : rien ne s'écrit. */
+export const ZnAndere = ({ andere, oeffnen }) => (andere && andere.length ? <ZnAbschnitt titel={tt("Eilig bei anderen")} data-andere={andere.length}><ul className="zn-liste">{andere.slice(0, 5).map((e) => <ZnEintrag key={e.id} eintrag={e} oeffnen={oeffnen} />)}</ul>{andere.length > 5 ? <p className="zn-satz">{andere.length - 5} {tt("weitere")}</p> : null}</ZnAbschnitt> : null);
+/** Ce qui est arrivé pendant que l'écran est ouvert, sans déplacer les cartes déjà montrées (liste.neue, liste.neueZeigen). */
+export const ZnNeue = ({ neue, zeigen }) => (neue ? <ZnKnopf data-geste="zn-neue" onClick={zeigen}>{neue} {tt("neue anzeigen")}</ZnKnopf> : null);
+/** L'heure des cas calculés. */
+export const ZnZeit = ({ stand }) => (stand && stand.text ? <p className="zn-satz" data-stand={stand.frisch ? "frisch" : "alt"}>{tt(stand.text)}</p> : null);
+/** Ce qui manque, nommé. Rien ne manque : rien ne s'écrit. `laedt` (liste.laedt) : ce qui est encore en route se dit « wird geladen », pas « nicht gelesen ». */
+export function ZnUngelesen({ nichtGelesen, laedt = [] }) {
+  const weg = nichtGelesen.filter((x) => !laedt.includes(x));
+  return <>
+    {laedt.length ? <p className="zn-satz" role="status" data-laedt={laedt.length}>{tt("Wird geladen …")} {laedt.join(" · ")}</p> : null}
+    {weg.length ? <p className="zn-hinweis" data-ungelesen={weg.length}>{tt("Nicht gelesen")}: {weg.join(" · ")}</p> : null}
+  </>;
+}

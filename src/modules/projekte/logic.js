@@ -419,7 +419,7 @@ export function budgetStand(projekt, ist, nachtraege = []) {
 export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [], bautagebuch = null } = {}) {   // N3 6.T7 : `bautagebuch` = les entrées lues (bautagebuch_liste), lues seulement clé AN
   if (!projekt || !ist) return [];
   const g24 = schalterAn(NACHTRAG_G24_SCHALTER); const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt" && !(g24 && n.status === "storniert"));   // G24 n°669 : sous AN, un Nachtrag storniert ne bloque plus son candidat (des heures saisies par erreur puis stornées reviennent) ; AUS = la ligne d'avant
-  const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
+  const schon = new Set(eigene.flatMap((n) => [n.ref, ...(Array.isArray(n.refs) ? n.refs : [])]).filter(Boolean));   // G 16 : `refs` = les Schichten d'un Nachtrag de groupe (nachtragGruppe1223.js)
   // PJ-02 (07.11.2026) : les Nachträge saisis AVANT la ref stable portent l'ancienne ref (rang de ligne).
   // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
   // par l'objet que le Nachtrag a gardé (date · chantier · nom — le début de son Betreff).

@@ -135,7 +135,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
   const laden = () => queryClient.invalidateQueries({ queryKey: ["abschluss"] });
 
   const geschlossen = !!(ab && ab.status === "geschlossen");
-  const abweichung = ab && ab.schnappschuss
+  const abweichung = ab && ab.schnappschuss && !abzugSperre   // A5 (23.12.2026) : une semaine ou une retenue non lue n'est pas « verändert seit dem Abschluss »
     ? abweichungZumSchnappschuss(ab.schnappschuss, lohnRes) : null;
 
   // ============================================================
@@ -410,7 +410,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
                 bouger pendant que le versé bouge : un Abzug posé ou retiré
                 après la clôture ne touche que le second. Chaque ligne ne
                 s'affiche que si SON montant a bougé. */}
-            {abweichung && Math.abs(abweichung.differenz) >= 1 &&
+            {ab.schnappschuss && abzugSperre && abzugSperre.art === "fehler" && <div className="hint" role="alert" data-testid="lohn-abschluss-nicht-vergleichbar">⚠ {tt("Der Abschluss-Stand gilt. Der Vergleich mit heute fehlt, weil nicht alles geladen ist.")}</div>}{abweichung && Math.abs(abweichung.differenz) >= 1 &&
               <div className="hint" style={{ color: lesbar(C.red), fontWeight: 700 }}>
                 ⚠ {tt("Der Monat hat sich seit dem Abschluss verändert")}:
                 {" "}{euro(abweichung.damals)} → {euro(abweichung.jetzt)}
@@ -535,7 +535,7 @@ export default function MonatsAbschluss({ monat, monatLabel, pruefung, lohnRes, 
             ============================================================ */}
         <div className="fns" style={{ marginTop: 8, color: lesbar(C.slate) }}>
           🏭 {tt("Werksreset ausgeführt")}: {tt("Monat geschlossen")} → {tt("offen")}
-          {" · "}{tt("Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar.")}
+          {" · "}{tt("Vorher wird eine vollständige Sicherung angelegt; damit lässt sich das Zurücksetzen rückgängig machen.")}
         </div>
       </div>
     </section>

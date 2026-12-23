@@ -18,10 +18,11 @@ import { RESSOURCEN_SCHLUESSEL, unterschied } from './ressourcen.js'
 import { RESS_HAEUSER } from './teile/ressourcen.js'
 import { extraEinmal } from './teile/faelle_b.js'
 import { SAGT } from './nichtGelesen.js'
+import { GRUND_NEU } from './oeffnen.js'
 
 const L = (x) => (Array.isArray(x) ? x : []), S = (k) => 'app_state#state:' + k, RESSOURCE = Object.values(RESSOURCEN_SCHLUESSEL).flat().map(S), einer = (muster, namen) => namen.some((n) => muster.some((m) => trifft(m, n)))
 /** Les Teile de l'app relus tels quels dans la vague 1, s'ils sont touchés. */
-export const WELLE_TEILE = Object.freeze(['quellen', 'appstand', 'graph', 'ablaeufe', 'eingang', 'wochenwelt', 'verlauf', 'faelle_werkzeug', 'faelle_a', 'faelle_b', 'faelle', 'stunde', 'haeuser'])
+export const WELLE_TEILE = Object.freeze(['quellen', 'appstand', 'graph', 'ablaeufe', 'eingang', 'wochenwelt', 'verlauf_roh', 'verlauf', 'faelle_werkzeug', 'faelle_a', 'faelle_b', 'faelle', 'stunde', 'haeuser'])
 /** Les maisons relues selon la clé changée ; la première est celle qui porte les Schichten (les gares comptent sur elle). */
 const HAEUSER = [
   [RESSOURCE, RESS_HAEUSER],
@@ -70,7 +71,7 @@ export async function ersteWelle({ basis, teile, kontext, namen = null, gesagt =
 }
 
 /** Ce que la page montre elle-même (le reste se voit à travers lui). */
-const SICHTBAR = new Set(['BAU', 'EINZEL', 'SAKRA', 'BSALT', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN']), GRUND = 'wird nachgerechnet'
+const SICHTBAR = new Set(['BAU', 'EINZEL', 'SAKRA', 'BSALT', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN']), GRUND = GRUND_NEU
 /** Se voit dans une pièce déjà neuve (Z_kern, d3.entschieden) : dit sous son propre nom. */
 const WORT = { KOSTENWELT: 'Kosten', ENTSCHIEDEN: 'Antworten und Entscheidungen', Z_woche: 'Zeitreise', Z_daten: 'Zeitreise', Z_dok: 'Dokumente', DRAN: 'Wer gerade dran ist', VORSCHLAG: 'Fälle', STUNDEOUT: 'Stunden der anderen Wochen' }
 const HAUS = { 'profil/einsatzleiter': 'einsatzleitung', 'profil/projektmanager': 'projektmanager', 'profil/statistiker': 'statistiker', 'profil/chefin': 'chefin', 'profil/master': 'administrator', 'profil/teamleiter': 'teamleiter' }

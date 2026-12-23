@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";
 import { profilName } from "../components/VerteilungRegler.jsx";
 import { QUELLE } from "../traeger.js";
 import { TORE, profilStand, traegerKonten, vertretungKandidaten, sollLesen, objektivVon } from "./eineSeite.js";
-import { traegerKonten as traegerNurEigene, traegerWahlGesperrt, TRAEGER_LOHN_HINWEIS } from "../../../lib/fixTraegerProfil1217.js";   // FIX-PROFILS lot 3 (fix:traeger_profil_1217, serveur ; AUS : la liste d'hier)
+import { traegerKonten as traegerNurEigene, traegerWahlGesperrt, TRAEGER_LOHN_HINWEIS } from "../../../lib/fixTraegerProfil1217.js"; import { nurAnsehen, tiefDarf } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx";   // FIX-PROFILS lot 3 (fix:traeger_profil_1217, serveur ; AUS : la liste d'hier)
 
 const zahl = (x) => (x == null || !Number.isFinite(Number(x)) ? "–" : String(Math.round(Number(x) * 10) / 10).replace(".", ","));
 
@@ -51,7 +51,7 @@ const CSS = `
 export default function EineSeite({ daten, P, melden = () => {}, neu = async () => {}, zuTab = () => {}, traegerStart = null,
   tLesen = TORE.tLesen, tSetzen = TORE.tSetzen, vSetzen = TORE.vSetzen } = {}) {
   const matrix = useMemo(() => (daten && Array.isArray(daten.matrix) ? daten.matrix : []), [daten]);
-  const darf = !!daten && daten.darf_regeln === true;
+  const darf = !!daten && daten.darf_regeln === true, darfTief = tiefDarf(darf);   // RECHTE-1223 : Soll et Stufen à l'Administrator, Träger et Vertretung selon einstellen
   const [profil, setProfil] = useState(() => (matrix[0] ? matrix[0].profil : null));
   const [traeger, setTraeger] = useState(traegerStart);
   const [traegerWahl, setTraegerWahl] = useState(null);   // null : fermé ; sinon la liste des comptes cochés
@@ -106,7 +106,7 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
         <h3 id="zes-titel">{tt("Profil einstellen")}</h3>
         <p className="zes-satz">{tt(darf
           ? "Alles für ein Profil auf dieser Seite: wer es trägt, wer es vertritt, das Soll seiner Ziele und seine Stufen. Gespeichert wird erst mit dem Knopf."
-          : "Alles für ein Profil auf dieser Seite. Einstellen kann nur die Leitung — du siehst den Stand.")}</p>
+          : `Alles für ein Profil auf dieser Seite. ${nurAnsehen("Einstellen kann nur die Leitung — du siehst den Stand.")}`)}</p>
       </div>
       <ul className="zes-chips" aria-label={tt("Profil wählen")}>
         {matrix.map((m) => (
@@ -174,7 +174,7 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
                 return (
                   <li key={z.modell} className="zes-ziel" data-es-ziel={z.modell}>
                     <span>{z.name}<small>{tt("Ist")} {ist == null ? tt("nicht gemessen") : `${zahl(ist)} %`} · {tt("Soll")} {z.soll != null ? `${zahl(z.soll)} %` : `${tt("abgeleitet")}`}</small></span>
-                    {darf ? (
+                    {darfTief ? (
                       <span className="zes-soll">
                         <input className="zes-eingabe" type="text" inputMode="decimal" value={soll[z.modell] || ""} placeholder={z.soll != null ? zahl(z.soll) : "90"} aria-label={`${tt("Soll in Prozent")} · ${z.name}`}
                           onChange={(e) => { const v = e.target.value.replace(/[^\d,.]/g, ""); setSoll((x) => ({ ...x, [z.modell]: v })); }} />
@@ -187,13 +187,13 @@ export default function EineSeite({ daten, P, melden = () => {}, neu = async () 
             </ul>
           ) : <p className="zes-wert">{tt("Noch kein Ablauf-Modell — sobald ein Ablauf läuft, erscheint hier sein Ziel.")}</p>}
           {ruhig && aktiv.length ? <div className="zes-reihe"><button type="button" className="zes-knopf" data-geste="es-ziele-alle" onClick={() => setAlleZiele(!alleZiele)}>{alleZiele ? tt("Nur Ziele mit Verlauf") : `${tt("Auch Ziele ohne Schritte in 4 Wochen")} (${ruhig})`}</button></div> : null}
-          <span className="zes-leise">{tt("Das Soll gilt für das Ziel des Ablaufs, nicht nur für dieses Profil.")}</span>
+          <span className="zes-leise">{tt("Das Soll gilt für das Ziel des Ablaufs, nicht nur für dieses Profil.")}</span>{darf ? <NurAnsehen darf={darfTief} klasse="zes-leise" /> : null}
         </div>
 
         <div className="zes-teil" data-es-teil="stufen">
           <h4>{tt("Stufen")}</h4>
           <p className="zes-wert"><b>{s.zeilen} {tt(s.zeilen === 1 ? "Zeile" : "Zeilen")}</b>{stufenText ? ` · ${stufenText}` : ""}</p>
-          <div className="zes-reihe"><button type="button" className="zes-knopf" data-geste="es-stufen" onClick={() => zuTab("autonomie")}>{tt(darf ? "Stufen einstellen" : "Stufen ansehen")}</button></div>
+          <div className="zes-reihe"><button type="button" className="zes-knopf" data-geste="es-stufen" onClick={() => zuTab("autonomie")}>{tt(darfTief ? "Stufen einstellen" : "Stufen ansehen")}</button></div>
         </div>
       </div>
     </section>

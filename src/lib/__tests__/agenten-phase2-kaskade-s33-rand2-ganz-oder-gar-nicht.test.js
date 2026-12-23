@@ -287,16 +287,17 @@ describe("S33 bord (2) · la cascade coupee au milieu se rejoue entiere, une seu
     // precedente a laisse a moitie.
     const LEISTE = readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8")
       .replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
-    expect(LEISTE, "les portes sont importees")
-      .toMatch(/import\s*\{[^}]*offeneKaskadenHinweise[^}]*baustelleKaskadeWiederaufnehmen[^}]*\}\s*from\s*["']\.\.\/lib\/baustelleCascade\.js["']/);
+    const KARTE = readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8");   // 23.12.2026 : la ligne de l'Administrator
+    expect(KARTE, "les portes sont importees")
+      .toMatch(/import\s*\{[^}]*baustelleKaskadeWiederaufnehmen[^}]*kaskadeWiederaufnahmeVorschau[^}]*\}\s*from\s*["']\.\.\/lib\/baustelleCascade\.js["']/);
     const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
-    expect(effekt, "l'effet de montage LIT les cascades ouvertes — le demarrage")
-      .toMatch(/offeneKaskadenHinweise\(\)/);
+    expect(effekt, "l'effet de montage fait RELIRE les faits — le demarrage")
+      .toMatch(/loeschResteKlaeren\(\)/);
     expect(effekt, "et n'en rejoue aucune").not.toMatch(/Wiederaufnehm/);
     expect(effekt, "et le retour du reseau relit l'avis")
       .toMatch(/addEventListener\("online"/);
-    expect(LEISTE, "la reprise part d'un clic, après l'aperçu")
-      .toMatch(/const kaskadePruefen = async[\s\S]*?kaskadeWiederaufnahmeVorschau\([\s\S]*?frage\([\s\S]*?baustelleKaskadeWiederaufnehmen\(/);
+    expect(KARTE, "la reprise part d'un clic, après l'aperçu")
+      .toMatch(/const fertigLoeschen = \(rest, a\) => geste\(async[\s\S]*?kaskadeWiederaufnahmeVorschau\([\s\S]*?frage\([\s\S]*?baustelleKaskadeWiederaufnehmen\(/);
   });
 
   it("⑦ le journal lui-meme : une branche qui retombe PERD sa marque, et l'intention refuse de se fermer", async () => {

@@ -8,7 +8,7 @@ import { useMemo, useState, useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { useMaterial } from "../modules/material/hooks.js";
-import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js"; import { sucheNah, tippfehlerAn } from "../lib/sucheNah.js";
+import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js"; import { sucheNah, tippfehlerAn } from "../lib/sucheNah.js"; import { sucheStand } from "../lib/sucheStand.js";
 import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 // 30.09.2026 · D5 (clause 219, section 4A, règle ⑦) — la loupe lit AUSSI le
 // registre des AKTE et l'étagère des documents. Elle les lit ELLE-MÊME, par
@@ -103,7 +103,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …")} />
         {query.length >= MIN_ZEICHEN && !results.length &&
           <div className="hint suche-leer" data-anker="schale-suche-leer" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}{fund.wort ? <div className="hint suche-leer" data-anker="schale-suche-nah" role="status">{tt("Nichts zu „{q}“. Gefunden zu „{w}“:").replace("{q}", () => q.trim()).replace("{w}", () => fund.wort)}</div> : null}
-        {/* N3 : la loupe trouve, Josan comprend. Quand rien ne répond, la
+        {query.length >= MIN_ZEICHEN && sucheStand({ treffer: results, quellen: { akten: aktenQ, dokumente: dokQ }, allow }).map((t) => <div key={t} className="hint suche-leer" data-anker="schale-suche-stand" role="status">{t}</div>)}{/* N3 : la loupe trouve, Josan comprend. Quand rien ne répond, la
             phrase passe à l'assistant telle qu'elle a été tapée. */}
         {query.length >= MIN_ZEICHEN && !results.length && onFragen &&
           <button type="button" className="team-pill suche-zeile suche-josan" data-anker="schale-suche-josan" onClick={fragen}>

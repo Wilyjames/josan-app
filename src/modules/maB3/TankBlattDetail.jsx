@@ -1,5 +1,5 @@
 import { euro } from "../../lib/format.js";
-import { werkstattText } from "./werkstattText.js"; import { belegModus } from "./tankBeleg.js";
+import { tankSatz } from "../ma-design/infoSatz.js"; import { werkstattText } from "./werkstattText.js"; import { belegModus } from "./tankBeleg.js";
 import { anfrageFrise, anfrageTitel, anfrageBetrag } from "../kraftstoff/tankHeld.js";
 import { anfrageZeitpunkt, belegFehlt, routenPunkte, notizFuerMa } from "../kraftstoff/logic.js";
 // AUTO — conversion brute de maquettes/ma-mitarbeiter-app.html (coord/uebergabe),
@@ -43,6 +43,8 @@ export default function TankBlattDetail({ anfrage: a, fahrzeug = null, onClose, 
             </span>
           ))}
         </div>
+        {tankSatz(a) && <p className="mx-lead" data-testid="mx-tk-info">{tankSatz(a)}</p>}
+        {a.status === "abgelehnt" && a.ablehnungsgrund && <p className="mx-lead" data-testid="mx-tk-grund">{"Grund: " + a.ablehnungsgrund}</p>}
         <div className="mx-nk-sum" style={{ flexShrink: 0 }}>{/* M9 (02.12) css-hotfix P1 : .mx-sh-b est une colonne flex qui défile, .mx-nk-sum a overflow:hidden → sans flexShrink:0 la boîte s'écrase et coupe son texte */}
           {punkte.length > 0 && <div>
             <small>

@@ -7,12 +7,12 @@
 //  cloches à id déterministe (elles se remplacent). Les seuils §H et la
 //  Verwaltungsregel §B.9 se règlent ici, jamais dans le code.
 // ============================================================
-import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
+import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { useWurzelMarke, unterSecKind } from "../../gemeinsam/wurzelMarke.js";
 import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
-import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
+import InfoLage from "./InfoLage.jsx"; import { controllingInfoAn, wirtschaftLageOderNull } from "../wirtschaftLage.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -226,7 +226,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       .reduce((sum, r) => sum + r.anzahl, 0);
     return wirtschaftsAlarme({ rows: pilot.rows, regeln, nichtZugeordnet,
       offeneStundenText: ohneErloes > 0
-        ? `${ohneErloes} ${tt("Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar")} (${res.ankerKey}).`
+        ? `${ohneErloes} ${tt("Schichten geleistet oder geplant, ohne LN/Rechnung nicht fakturierbar")} (${res.ankerKey}).`
         : "" });
   }, [pilot.rows, regeln, res.pauschal, res.ankerKey]);
   // §E — deux positions qui semblent être le MÊME coût : alerte, jamais
@@ -331,7 +331,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   /* 04.09.2026 (16 h 45), Proprietaire : « ▸ Öffnen ne marche pas ». Il MARCHAIT — il ouvrait la ligne du Pilotage
      deux blocs plus bas, hors de l'écran, sans un mot : pour l'œil, rien. Une ouverture qui n'est pas vue n'est
      pas une ouverture. La ligne visée défile au centre, prend le focus et un halo d'une seconde (.tr-fokus). */
-  const [springe, setSpringe] = useState(null);
+  const [springe, setSpringe] = useState(null); const infoAn = controllingInfoAn(), lage = useMemo(() => (!infoAn ? null : wirtschaftLageOderNull({ rows: pilot.rows, heute: sinnHeute(), zeitraum, regeln, doppel, kosten: ctx.st.alleKosten, entscheidungenGelesen: Array.isArray(qE.data), nichtZugeordnet: res.pauschal.nichtZugeordnet, forderungen: geld.forderungen, echterKraftstoff: ctx.st.echterKraftstoff, einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnBy: geld.lohnBy })), [infoAn, qE.data, pilot.rows, zeitraum, regeln, doppel, ctx.st.alleKosten, ctx.st.echterKraftstoff, res.pauschal, geld, ctx.periode, ctx.anker]);   // A6 (23.12.) INFO-STANDARD
   const alarmOeffnen = (name) => { const b = alarmZiel(name); if (b) { setOffenRow(b); setSpringe((s) => ({ b, n: (s ? s.n : 0) + 1 })); } };
   useEffect(() => {
     if (!springe || typeof document === "undefined") return;
@@ -349,7 +349,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
   return (
     <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
       {/* ---------- §P : les alertes, d'abord ---------- */}
-      {(alarme.length > 0 || doppel.length > 0) &&
+      {lage && <InfoLage lage={lage} drole={drole} goto={ctx.goto} oeffnen={alarmOeffnen} />}{!lage && (alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length})</span></div>
@@ -388,7 +388,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       {/* ---------- §M : le tableau de pilotage ---------- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🎛")}</span>
-          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {pilot.kennzahlen.rot} · 🟠 {pilot.kennzahlen.orange} · ⚪ {pilot.kennzahlen.unvollstaendig} · 🟢 {pilot.kennzahlen.gruen}</span>
+          <span className="sec-t">{tt("BAUSTELLEN-PILOTAGE")} · {zeitraum} — 🔴 {zahlOderStrich(pilot.kennzahlen.rot)} · 🟠 {zahlOderStrich(pilot.kennzahlen.orange)} · ⚪ {zahlOderStrich(pilot.kennzahlen.unvollstaendig)} · 🟢 {zahlOderStrich(pilot.kennzahlen.gruen)}</span>
           <span className="grow" />
           {pilot.kennzahlen.potenzialGesamt > 0 &&
             <span className="wchip green">{tt("Potenzial offen")}: {euro(pilot.kennzahlen.potenzialGesamt)}</span>}
@@ -404,7 +404,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           <div className="table-scroll ts-karten" style={{ marginTop: "var(--sp-2)" }}>
             <table className="tbl tbl-karten"><thead><tr>
               <th>{tt("Baustelle")}</th><th className="r">{tt("Erlöse")}</th>
-              <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis")}</th>
+              <th className="r">{tt("Kosten")}</th><th className="r">{tt("Ergebnis mit Plan")}</th>
               <th className="r">{tt("Marge")}</th><th className="r">{tt("Prognose bis Projektende")}</th>
               <th>{tt("Status")}</th><th className="r">{tt("Potenzial")}</th><th>{tt("Entscheidung")}</th>
             </tr></thead><tbody>
@@ -416,7 +416,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
                   <td className="r tnum" data-lbl={tt("Erlöse")}>{euro(r.erloes)}{r.erloesOffen > 0 &&
                     <span className="fns" title={tt("davon offene Forderungen — kein verfügbares Geld")}> +{euro(r.erloesOffen)}</span>}</td>
                   <td className="r tnum" data-lbl={tt("Kosten")}>{euro(r.kosten)}</td>
-                  <td data-lbl={tt("Ergebnis")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
+                  <td data-lbl={tt("Ergebnis mit Plan")} className={"r tnum " + (r.gewinn < 0 ? "st-rot" : "")}>{euro(r.gewinn)}</td>
                   <td className="r tnum" data-lbl={tt("Marge")}>{prozent(r.marge)}{r.zuKassieren > 0 ? <small className="muted"> · {euro(r.zuKassieren)} {tt("zu kassieren")}</small> : null}</td>
                   <td className="r tnum" data-lbl={tt("Prognose bis Projektende")} title={r.prognose ? tt("geschätzt — Lauf der Kosten + offene Posten") : ""}>
                     {r.prognose ? euro(r.prognose.ergebnis) : r.prognoseVerlauf ? <small className="muted" data-verlauf-ehrlich="zu_wenig">{tt(r.prognoseVerlauf.text)}</small> : "—"}</td>{/* M9 (01.12) : puce Status ci-dessous, mausDurch sous ui:fuenf_maengel_1201, commentaire hors de la balise (réserve M3 (2)) (hier : la puce arrêtait tout clic) */}
@@ -432,7 +432,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
           </div>
           {!pilot.rows.length && <div className="empty" style={{ marginTop: "var(--sp-2)" }}>
             <span className="empty-ic" aria-hidden="true">🎛</span>
-            {tt("Keine Baustelle im Zeitraum.")}</div>}
+            {tt(leerSatz("Keine Baustelle im Zeitraum."))}</div>}
         </div>
       </section>
 

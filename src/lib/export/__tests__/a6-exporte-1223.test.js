@@ -46,6 +46,19 @@ describe("Premium-Tabelle: der Betrag bleibt auf einer Zeile", () => {
   });
 });
 
+describe("Lange Liste und Antrag", () => {
+  it("die Summe steht einmal, am Ende, nicht auf jeder Seite", async () => {
+    const s = await seiten(neuesDokument({ titel: "Liste", bloecke: [tabelleBlock({ kopf: ["A", "B"], zeilen: Array.from({ length: 120 }, (_, i) => ["Z" + i, "1"]), summe: ["Gesamtsumme", "120"] })] }));
+    expect(s.length).toBeGreaterThan(2); expect(s.map((x) => x.items.filter((i) => i.s === "Gesamtsumme").length)).toEqual([...Array(s.length - 1).fill(0), 1]);
+  });
+  it("Nachtrags-Antrag: die beantragte Position bleibt markiert, das Unterschriftsfeld ist hoch genug", async () => {
+    const { ntAntragDokument } = await import("../../../modules/projekte/export.js");
+    const d = ntAntragDokument({ projekt: {}, antrag: { zeilen: [{ nr: "01.01", beantragt: true }, { nr: "01.02" }], summen: {} } });
+    const t = (await seiten(d)).flatMap((x) => x.items.map((i) => i.s)); expect(t).toContain("» 01.01"); expect(t).toContain("01.02"); expect(t).toContain("» = mit diesem Antrag beantragt");
+    expect(d.bloecke.at(-1).zeilenHoehe).toBeGreaterThanOrEqual(40);
+  });
+});
+
 describe("Leere Liste", () => {
   it("sagt es in Worten", async () => {
     const s = await seiten(neuesDokument({ titel: "Liste", bloecke: [tabelleBlock({ kopf: ["A", "B", "C"], zeilen: [] })] }));

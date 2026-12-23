@@ -699,7 +699,7 @@ export function schulungFehler(s, alt = null) { // 23.10 (lot C ⑤) : `alt` = l
   // Vide reste permis : c'est « la journée du contrat ».
   if (x.stundenProTag != null && String(x.stundenProTag).trim() !== ""
     && !(+x.stundenProTag >= 0 && +x.stundenProTag <= 24)) return "Stunden/Tag liegt zwischen 0 und 24";
-  if (x.ablaufAm && x.datum && x.ablaufAm < x.datum) return "Ablaufdatum liegt vor dem Kursdatum";
+  if (x.ablaufAm && (x.von || x.datum) && String(x.ablaufAm).slice(0, 10) < String(x.von || x.datum).slice(0, 10)) return "Ablaufdatum liegt vor dem Kursdatum";
   // n°72 : la Schulung est une période von–bis — la fin ne précède pas le début.
   // 02.09.2026, agents (R07) — « la période à l'envers passe la validation par
   // l'ancienne graphie » : le repository accepte toujours datum/bisDatum en
