@@ -49,7 +49,7 @@ describe("la Schicht d'aujourd'hui jusqu'à sa fin", () => {
 
 describe("Team ouvert en premier lit la présence", () => {
   it("Team et Anträge passent par useAnwesen, plus par la seule copie de Plan ou Heute", () => {
-    for (const p of ["maTeamB1/useTeamMaChats.js", "antraege/components/MaSonstigeAntraege.jsx"]) { const t = lies("../../modules/" + p); expect(t).toContain("useAnwesen("); expect(t).not.toContain("anwesenGemerkt("); }
+    for (const p of ["maTeamB1/useTeamMaChats.js", "antraege/components/MaSonstigeAntraege.jsx"]) { const t = lies("../../modules/" + p); expect(t).toMatch(/useAnwesen(?:Lesen)?\(/); expect(t).not.toContain("anwesenGemerkt("); }
   });
 });
 

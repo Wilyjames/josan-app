@@ -9,3 +9,14 @@ describe("D21 à D23 : une lecture tombée", () => {
     expect(t("maHeute/components/TabBadges.jsx")).toContain("(c1 || c2) && antwortenUngelesen()) return null"); expect(t("maDesign2/stunden/Stunden.jsx")).toContain("zu = abschlussFehlt ? KEIN_MONAT : zuRoh"); expect(t("ma-design/MaHeute.jsx")).toContain("antwortFehlt ? <>{heldKern}<AntwortenFehlen />{stand}</> : v2TerrainHeld(");
   });
 });
+
+describe("la présence pas lue (téléphone neuf, panne)", () => {
+  it("après le début : relire d'abord ; avant le début, ou présence connue, ou lecture réussie : « Ich bin vor Ort » reste offert", async () => {
+    const { leseFehlerMelden, leseFehlerFrei } = await import("../../lib/leseFehler.js"), { praesenzUnklar, praesenzUngelesen } = await import("../../modules/maHeute/praesenzUngelesen.js");
+    const start = "2026-12-23T06:00:00.000Z", um = (x) => new Date(`2026-12-23T${x}:00.000Z`);
+    expect(praesenzUnklar({}, start, um("09:00"))).toBe(false);
+    leseFehlerMelden("state:anwesen", { status: 503 });
+    expect(praesenzUnklar({}, start, um("09:00"))).toBe(true); expect(praesenzUnklar({}, start, um("05:30"))).toBe(false); expect(praesenzUnklar({}, null, um("09:00"))).toBe(false); expect(praesenzUnklar({ a: { st: "vorort" } }, start, um("09:00"))).toBe(false);
+    leseFehlerFrei("state:anwesen"); expect(praesenzUngelesen({})).toBe(false);
+  });
+});
