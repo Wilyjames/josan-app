@@ -18,7 +18,8 @@ Fichiers : `seite/ueberblick.js`, `seite/stil-zz6-ueberblick.css`, `seite/abnahm
 | `umlaute.js` | Un seul test écarte les textes sans changement. Résultat identique sur les trois blocs de données (comparé en entier). |
 
 ## Preuve
-- `test-28` : 424 sur 424 à 1440, 424 sur 424 à 390, page directe, données inventées. Les chiffres de `kz` y sont inventés : pas encore vu avec ceux que l'app envoie.
+- Corrigé après le premier état : après « Ja » dans la Simulation, l'Überblick cachait le résultat du cas. `test-02` l'a montré ; 26 sur 26 aux deux largeurs maintenant, et `test-28` le contrôle.
+- `test-28` : 425 sur 425 à 1440 et à 390, page directe, données inventées. Les chiffres de `kz` y sont inventés : pas encore vu avec ceux que l'app envoie.
 - Vitesse, page directe, 1440, de l'envoi des données à l'affichage, médianes de 15 ouvertures alternées : 358 → 361 ms et 346 → 356 ms. Les mesures vont de 326 à 424 : l'écart est dans la dispersion, il n'est pas prouvé nul. Au premier dessin le bas du panneau vient 0,12 s après.
 - Images : `captures/premium/ueberblick-vorher-*.jpg` et `ueberblick-nachher-*.jpg` (1906, 1440, 390, 360).
 

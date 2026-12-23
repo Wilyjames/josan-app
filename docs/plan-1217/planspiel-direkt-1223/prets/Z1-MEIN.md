@@ -12,7 +12,7 @@
 | Ja sur sa propre Aufgabe | « Wer eine Aufgabe gemeldet hat, prüft sie nicht selbst » ; rien d'écrit, l'ordre reste ouvert pour une autre personne |
 | Ja donné, page fermée, même personne plus tard | exécuté à son nom |
 | Ja donné par une autre personne | rien d'écrit, l'ordre attend |
-| Personne connue | refusé : « Diese Prüfung braucht eine Person, die Ja sagt … » |
+| Aucune personne connue | refusé : « Diese Prüfung braucht eine Person, die Ja sagt … » |
 
 - **Deux défauts trouvés en cliquant, corrigés :** la phrase du refus était remplacée par « Nicht gelungen » ; un Ja sur son propre travail usait l'ordre. La ligne dit maintenant le titre de l'Aufgabe.
 - **POUR COORD2, `laufTakt1221.js`, pas touché :** à l'ouverture, le premier passage des ordres ne part pas. La carte des clés arrive avant que l'app sache qui est connecté ; avec `fix:auftrag_nur_buero_1222` allumée, le passage est sauté, et le suivant part à 5 min environ (mesuré : 291 s la carte, 312 s les ordres). Une session plus courte n'exécute aucun ordre dû.
