@@ -1,8 +1,8 @@
 // K4 · Teil « dokumente » et Bauer « dok » : le lieu vient de la maison, ce qui est retenu et libéré se prouve, une maison non lue ne se compare pas. Monde inventé.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { dokumenteAus, vergleich, dokumentSatz } from '../dokumente.js'
-import { teil, sperrenLesen } from '../teile/dokumente.js'
+import { dokumenteAus, vergleich, rechnungSatz, dokumentSatz, wartetSatz } from '../dokumente.js'
+import { teil, sperrenLesen, schirmeLesen } from '../teile/dokumente.js'
 import { teil as bauer, dokBauen } from '../bauer/dok.js'
 import { teilFehler, laufen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
@@ -58,7 +58,29 @@ describe('Dokumente: Ehrlichkeit', () => {
     const v1 = vergleich(null, vor, { heute: Z.heute, uhr: '1' }), v2 = vergleich(v1, luecke, { heute: Z.heute, uhr: '2' }), v3 = vergleich(v2, nach, { heute: Z.heute, uhr: '3' })
     expect(v2.neu).toEqual([]); expect(v3.neu[0].frei).toHaveLength(1)
   })
-  it('Schichten oder Regel nicht gelesen: gesagt, nie still null', () => { expect(dokumenteAus({ BAU: welt(), schichten: null, sperren: null, ...Z }).nichtGelesen).toEqual(['Schichten', 'Regel der Nachweise']) })
+  it('Schichten oder Regel nicht gelesen: gesagt, nie still null', () => { expect(dokumenteAus({ BAU: welt({ v: [dok('a', 'gueltig', 'ok', 'ok', 'ok')] }), schichten: null, sperren: null, ...Z }).nichtGelesen).toEqual(['Schichten', 'Regel der Nachweise']) })
+  it('ein geschlossenes Haus ist „nicht sichtbar“, keine Panne ; ein stilles offenes Haus sagt je nach Recht das eine oder das andere', () => {
+    const w = welt(); w.kraftstoff = { art: 'verweigert', m: null }; w.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter']
+    const ohne = dokumenteAus({ BAU: w, schichten: SCH, sperren: null, ansichten: ['plan'], ...Z }), mit = dokumenteAus({ BAU: w, schichten: SCH, sperren: null, ansichten: ['dokumente'], ...Z }), unklar = dokumenteAus({ BAU: w, schichten: SCH, sperren: null, ansichten: null, ...Z })
+    expect([ohne.nichtSichtbar, ohne.nichtGelesen]).toEqual([['Kraftstoff', 'Dokumente der Mitarbeiter'], []]); expect([mit.nichtSichtbar, mit.nichtGelesen]).toEqual([['Kraftstoff'], ['Dokumente der Mitarbeiter']]); expect(unklar.nichtGelesen).toEqual(['Dokumente der Mitarbeiter'])
+  })
+  it('die Rechte kommen aus der App: die Einsatzleitung sieht die Nachweise im Datencenter nicht, die Verwaltung schon', async () => {
+    expect((await schirmeLesen('einsatzleiter')).includes('kategorie:ma_dokument')).toBe(false); expect(await schirmeLesen('verwaltung')).toEqual(expect.arrayContaining(['dokumente', 'kategorie:ma_dokument']))
+  })
+  it('kommt eine ausgefallene Lesung zurück, gilt ihr Inhalt nicht als neu', () => {
+    const v = { v: [dok('n', 'ungeprueft', 'offen', 'ok', 'ok')] }, a = aus(v), w = welt(); w.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter']; const b1 = dokumenteAus({ BAU: w, schichten: SCH, sperren: KEINE, ansichten: ['dokumente'], ...Z })
+    const v1 = vergleich(null, a, { heute: 'a', uhr: '1' }), v2 = vergleich(v1, b1, { heute: 'a', uhr: '2' }); expect(vergleich(v2, a, { heute: 'a', uhr: '3' }).neu).toEqual([])
+  })
+  it('was in einem geschlossenen Haus wartet, wird gezählt und nicht genannt', () => {
+    const w = welt({ v: [dok('a', 'abgelaufen', 'ok', 'blockiert', 'blockiert')] }); w.wochenplan = { art: 'verweigert', m: null }; const [d] = dokumenteAus({ BAU: w, schichten: SCH, sperren: KEINE, ...Z }).liste
+    expect(d.haelt).toHaveLength(1); expect(wartetSatz(d.haelt[0])).toBe('2 weitere: für dein Profil nicht sichtbar')
+  })
+  it('ein angenommener Leistungsnachweis belegt seine Stunden und nennt den Stand der Rechnung', () => {
+    const ln = (stufe, zustand) => ({ id: 'ln:2026-12-28:2-1', art: 'beleg', name: 'Probeheim', stufe, zustand, links: ['schicht:2026-12-28:2-1'], bedingungen: [] }), a = aus({ l: [ln('pruefung', 'offen')] }), c = aus({ l: [ln('fertig', 'ok')] })
+    const geld = { montag: '2026-12-28', schichten: [{ id: 'schicht:2-1', rechnung: 'offen', rechnungText: 'keine Rechnung' }] }, [n] = folge(a, c, { offen: (h) => rechnungSatz(h, geld) })
+    expect([n.satz, n.frei[0].satz, n.wartet[0].satz]).toEqual(['Der Leistungsnachweis für Probeheim am 29.12.2026 ist angenommen.', 'Die Stunden für Probeheim am 29.12.2026: belegt.', 'Rechnung: keine Rechnung'])
+    expect(rechnungSatz(a.liste[0].haelt[0], null)).toEqual([]); expect(rechnungSatz(a.liste[0].haelt[0], { ...geld, schichten: [{ id: 'schicht:2-1', rechnung: null, rechnungText: 'nicht gelesen' }] })).toEqual([]); expect(rechnungSatz(a.liste[0].haelt[0], { ...geld, montag: '2027-01-04' })).toEqual([])
+  })
   it('am nächsten Tag beginnt die Liste der Ankünfte neu ; ein späterer Stand ersetzt den früheren', () => {
     const f = aus({ k: [anfrage('beleg', [b('beleg', 'offen')])] }), d = aus({ k: [anfrage('pruefung', [b('beleg', 'ok'), b('geprueft', 'offen')])] }), v = vergleich(vergleich(null, f, { heute: 'a', uhr: '1' }), d, { heute: 'a', uhr: '2' })
     expect(vergleich(v, d, { heute: 'a', uhr: '3' }).neu).toHaveLength(1); expect(vergleich(v, d, { heute: 'b', uhr: '3' }).neu).toEqual([])
@@ -84,7 +106,7 @@ describe('Teil und Bauer', () => {
     const K2 = kontextNeu({ jetzt: Date.UTC(2026, 11, 31, 10), alt: K1 }); await laufen(K2, [vor, teil, bauer]); expect(K1.Z_dok.neu).toEqual([]); expect(K2.Z_dok.neu[0]).toMatchObject({ z: '11:00', h: 'fuhrpark', c: 'ok' }); expect(K2.Z_dok.neu[0].f).toHaveLength(1)
   })
   it('läuft auch auf einem älteren Socle ohne K.letzte', async () => {
-    const o = { heute: Z.heute, montag: '2026-12-28', uhr: '08:00', werte: new Map(), BAU: welt(), IQ: { schichten: SCH, mitarbeiter: [] } }
+    const o = { profil: 'chefin', heute: Z.heute, montag: '2026-12-28', uhr: '08:00', werte: new Map(), BAU: welt(), IQ: { schichten: SCH, mitarbeiter: [] } }
     const K = new Proxy(o, { get: (x, k) => { if (k in x || typeof k === 'symbol') return x[k]; throw new Error('nicht da: ' + String(k)) } }); expect((await teil.rechne(K)).DOKUMENTE.neu).toEqual([])
   })
 })
