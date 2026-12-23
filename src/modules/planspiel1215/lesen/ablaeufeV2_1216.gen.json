@@ -51792,6 +51792,40 @@
    ]
   },
   {
+   "id": "antraege_checkinstatus",
+   "name": "Checkin Status",
+   "profil": "verwaltung",
+   "ausloeser": "Ein Geste im Schirm StatusOffen.jsx",
+   "schritte": [
+    {
+     "nr": 1,
+     "titel": "Checkin Status: Wartende Status Senden",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Checkin Status: Wartende Status Senden"
+      }
+     ],
+     "profil": "verwaltung",
+     "auch": [
+      "teamleiter",
+      "einsatzleiter",
+      "lohn"
+     ],
+     "gesteId": "scan.src/modules/antraege/checkinStatus.js:53",
+     "geste": "src/modules/antraege/checkinStatus.js:53",
+     "schirm": "src/modules/antraege/components/StatusOffen.jsx:17",
+     "bereich": "antraege",
+     "recht": "module",
+     "rechtZeile": "src/lib/roles.js:1540",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "quelle": "scanner"
+    }
+   ]
+  },
+  {
    "id": "data_planungrepositoryroh",
    "name": "planung Repository Roh",
    "profil": "einsatzleiter",

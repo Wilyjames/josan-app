@@ -70,6 +70,10 @@ export const KRAFTSTOFF = {
           [...je.get(e.name).values()].sort((a, b) => tag(a).localeCompare(tag(b))).map((a) => ({ text: `${datum(tag(a))}: ${euro(betragDerAnfrage(a))}`, ziel: FUEL })), { ziel: FUEL, grenze });
       }
       if (!mit.length) return satz(`${z.wort}: Für keine Baustelle ist eine Tankanfrage genehmigt.`, [], { ziel: FUEL, grenze });
+      if (/\bwie ?viel/i.test(x.f.text)) {   // « Wie viel haben wir diesen Monat getankt? » : d'abord le total ; une demande de deux chantiers n'y compte qu'une fois
+        const alle = new Map(); for (const m of je.values()) for (const [id, a] of m) alle.set(id, a);
+        return satz(`${z.wort}: Kraftstoff für ${euro(summe(alle))} ist genehmigt, ${zahlWort(alle.size, "Anfrage", "Anfragen")} an ${zahlWort(mit.length, "Baustelle", "Baustellen")}.`, mit.map((e) => ({ text: `${e.name}: ${euro(e.geld)} (${zahlWort(e.n, "Anfrage", "Anfragen")})`, ziel: FUEL })), { ziel: FUEL, grenze });
+      }
       return satz(`${z.wort}: Am meisten Kraftstoff kostet ${mit[0].name} mit ${euro(mit[0].geld)}.`, mit.map((e) => ({ text: `${e.name}: ${euro(e.geld)} (${zahlWort(e.n, "Anfrage", "Anfragen")})`, ziel: FUEL })), { ziel: FUEL, grenze });
     },
   },

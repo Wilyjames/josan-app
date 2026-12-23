@@ -81,7 +81,7 @@ const AUSNAHME_WORT = {
   abwesend: "abwesend",
   schulung: "Schulung",
   nicht_verfuegbar: "nicht verfügbar",
-  nachweis: "Nachweis fehlt, abgelaufen oder nicht kontrolliert",
+  nachweis: "Nachweis fehlt, abgelaufen oder nicht kontrolliert — Sperre eingeschaltet",
   schein_fehlt: "ohne Schein",
   schein_abgelaufen: "Schein abgelaufen",
   anderweitig_eingeplant: "anderweitig eingeplant",

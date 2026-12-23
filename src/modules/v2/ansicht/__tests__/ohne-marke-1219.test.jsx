@@ -26,7 +26,7 @@ const FEIN = "css:v2_feinschliff_1219";
 const karte = (k) => schalterLeserSetzen(() => k);
 const ANSICHT = path.resolve(__dirname, "..");
 const TEILE = path.join(ANSICHT, "Teile.jsx");
-const VORHER_DATEI = path.join(ANSICHT, "Teile.vorher-ohne-marke-1219.jsx");
+const VORHER_DATEI = path.join(ANSICHT, ".Teile.vorher-ohne-marke-1219.jsx");
 
 // LISTE FERMÉE des blocs de ce lot dans Teile.jsx (format : fichier, « nachher » = avec le lot, « vorher » = sans).
 export const BLOECKE = Object.freeze([

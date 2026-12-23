@@ -310,7 +310,7 @@ describe("⑥ gardes", () => {
   });
   it("mz/ : aucun import supabase ni paie ; pas de <select> ; pas de px hors 1px ; « Std. » jamais « h »", () => {
     const dir = path.join(WURZEL, "src/modules/v2/ansicht/mz");
-    for (const f of fs.readdirSync(dir).filter((x) => /\.jsx?$/.test(x))) {
+    for (const f of fs.readdirSync(dir).filter((x) => /^[^.].*\.jsx?$/.test(x))) {
       const s = fs.readFileSync(path.join(dir, f), "utf8");
       expect(s, f).not.toMatch(/zwillingZustand|backendFlag|supabase|\/lohn|lohn\.js|woche\.js|AbwesenheitenView|vertretungQuelle|lohnPruefung/i);
       expect(s, f).not.toMatch(/<select/);

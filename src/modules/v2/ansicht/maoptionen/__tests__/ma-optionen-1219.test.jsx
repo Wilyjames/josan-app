@@ -248,6 +248,8 @@ describe("concept 10.5 · ④ gardes", () => {
         if (konfl.length && nurBekannte()) continue;
         if (konfl.length && FUSIONEN_APP_1223.includes(c) && konfl.every((z) => z.trim() === "src/legacy/App.jsx") && eltern.every((e) => maOhne(e) === maOhne(c))) continue;   // nommée, MaHeute.jsx intact
         if (konfl.length) throw new Error(`NON PROUVÉ : la fusion ${c} est en CONFLIT sur ${konfl.join(", ")} : résolution à la main, inattribuable`);
+        // nommée : la fusion a retiré à la main une ligne que ses deux parents écrivaient chacun ; App.jsx seul, MaHeute.jsx intact
+        if (FUSIONEN_APP_1223.includes(c) && git("diff", "--name-only", baum, c, "--", ...EPINGLES).trim() === "src/legacy/App.jsx" && eltern.every((e) => maOhne(e) === maOhne(c))) continue;
         expect(/^[0-9a-f]{40,64}$/.test(baum), `arbre de fusion automatique de ${c} (${konflikt ? "conflit ailleurs" : "sans conflit"})`).toBe(true);
         // 23.12 : 3697a800bd0 a retiré, dans la fusion même, UNE déclaration que les deux côtés apportaient (sans quoi le fichier ne se lit pas) : ces mots, rien d'autre
         if (c === "3697a800bd048efb27094d410b9ca7f5a725674e" && maOhne(baum) === maOhne(c)) {

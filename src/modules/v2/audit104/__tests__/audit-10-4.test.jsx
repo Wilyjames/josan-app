@@ -7,6 +7,7 @@
 //  + clé AUS = app identique (relais), gardes (mz/** et épinglés intouchés, textes, fiche).
 //  Données INVENTÉES (copie 17.2 de V2-MZ, Ziele et étapes fictifs). À lancer seul, --maxWorkers=1, TZ=UTC puis Europe/Berlin.
 // ============================================================
+import { vorParcours } from "../../../../__tests__/c2-parcours-1222/_komplemente.js";
 import fs from "node:fs";   // 22.12 (C2-GARDES-RETRAIT-4) : garde de paie gardeFsStreng retirée
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -199,7 +200,8 @@ describe("gardes", () => {
   const am = (c, p) => execFileSync("git", ["show", `${c}:${p}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 1 << 26 });
   const dateien = (c) => execFileSync("git", ["show", "--name-only", "--format=", c], { cwd: WURZEL, encoding: "utf8" }).trim().split("\n").filter(Boolean);
   it("MeinZwilling.jsx (épinglé) identique ; tagesbericht/index.js : le lot complète deux lignes, n'en ajoute aucune ; le lot ne touche pas mz/**", () => {
-    expect(lies("src/modules/tagesbericht/components/MeinZwilling.jsx")).toBe(alt("src/modules/tagesbericht/components/MeinZwilling.jsx"));
+    // efd91f4cccb (Z1, zwilling:nach_planspiel_1223 AUS) : une condition, ses trois compléments nommés dans la liste fermée, retirés d'abord
+    expect(vorParcours("src/modules/tagesbericht/components/MeinZwilling.jsx", lies("src/modules/tagesbericht/components/MeinZwilling.jsx"))).toBe(alt("src/modules/tagesbericht/components/MeinZwilling.jsx"));
     const p = "src/modules/tagesbericht/index.js";
     const vor = am("f172f69a52^", p).split("\n"), nach = am("f172f69a52", p).split("\n");
     expect(nach.length).toBe(vor.length);
