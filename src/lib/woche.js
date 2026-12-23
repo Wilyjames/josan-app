@@ -29,7 +29,7 @@ import { nachweisNormalisieren, lnwTagNormalisieren, buchstabeVon } from "./nach
 // meme champ auraient diverge au premier mot ajoute — c'est l'histoire que ce
 // fichier raconte lui-meme a propos du Zusatz. `zusatz.js` n'importe rien de
 // `woche.js` (son en-tete le promet) : aucun cycle.
-import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js"; import { einsatzWeltGeaendert } from "./einsatzWelt.js";
+import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.js"; import { einsatzWeltGeaendert, einsatzWeltKarte } from "./einsatzWelt.js";
 export { neueSid, sidFuer, abgeleiteteSid, istAbgeleiteteSid, schichtSchluessel, schluesselTeile,
   schichtVonSchluessel, schluesselVonSchicht, sidIndex, blockMitNeuenSids, wocheMitNeuenSids } from "./schichtId.js";
 export { istAtws, boxenZahl, matNormalisieren, matAnzeige, ATWS_ID_PRAEFIX, ATWS_KATEGORIE } from "./atws.js";
@@ -74,7 +74,7 @@ let TOR=null; // null = porte débranchée (le test unitaire choisit son monde)
  *  ne rafraîchir que conf OU conf2) ; `null` débranche. */
 /** Hotfix Plan senden (07.11) : la porte telle qu'elle est branchée (lecture seule). */
 export const bestaetigungsTorLesen=()=>TOR;
-export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWeltGeaendert("tor",!!TOR);einsatzWeltGeaendert("tor:conf",TOR&&TOR.conf);einsatzWeltGeaendert("tor:conf2",TOR&&TOR.conf2);einsatzWeltGeaendert("tor:ab",TOR&&TOR.ab);}
+export function setBestaetigungsTor(t){TOR=t?{...(TOR||{}),...t}:null;einsatzWeltGeaendert("tor",!!TOR);einsatzWeltKarte("tor:conf",TOR&&TOR.conf);einsatzWeltKarte("tor:conf2",TOR&&TOR.conf2);einsatzWeltGeaendert("tor:ab",TOR&&TOR.ab);}
 // §3.4 : l'empreinte porte la FONCTION. Elle est nommée dans la phrase du
 // concept (« date/heure/Baustelle/fonction/durée/départ ») et elle manquait :
 // passer un Mitarbeiter de Sicherungsposten à Bahnübergangsposten changeait
@@ -1033,7 +1033,7 @@ export function ruheVerstoesse(data,fromD,toD){
   const out=[];const byName={};
   // Une Schicht pas encore confirmée reste PLANIFIÉE : le repos entre deux
   // gardes se juge sur le plan, pas sur la paie — la sécurité n'attend pas.
-  allEinsaetze(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
+  allEinsaetzeGemerkt(data).forEach(e=>{if(!geplanteSchicht(e)||!e.monday)return;
     const d=dayDate(e.monday,e.tag);if(!d)return;
     const a=parseHM(e.von||""),b=parseHM(e.bis||"");if(a==null||b==null)return;
     // 02.09.2026 — décision de Proprietaire, les 245 : LE JOUR SUIVANT SE CALCULE
