@@ -1,6 +1,7 @@
 // C2-PS-INNEN-W3 · 22.12.2026 — CE QUE DIT UNE PIÈCE VIDE des bâtiments de W3 (AU-4.1) : la phrase vraie si ses sources sont lues, sinon ce qui
 // n'a pas été lu. PUR. { domaine: { pièce: [phrase, ...sources dont elle dépend] } } ; les sources sont celles de `k.lies` (_quelle.js#WORT).
 import { WORT, quelle } from "./_quelle.js";
+import { liste } from "../../_innen.js";
 
 // « Hier » : la phrase parle de la pièce, pas de l'entreprise ; ce que le bâtiment ne montre pas (demandes de paie, types inconnus) n'est pas nié.
 export const LEER = Object.freeze({
@@ -30,6 +31,8 @@ export function mitLeer(k, domaene, stufen, objekte) {
   return stufen.map((s) => {
     const z = saetze[s.id]; if (!z || voll.has(s.id)) return s;
     const fehlt = z.slice(1).filter((q) => (!quelle(k.q, q) && !quelle(k.q, q, "objekt")) || nicht.includes(WORT[q])).map((q) => WORT[q]);
+    const teil = liste(k.q.teilweise).filter((q) => z.slice(1).includes(q)).map((q) => WORT[q]);   // le profil n'en voit que les siennes
+    if (teil.length && !fehlt.length) return { ...s, leer: `${teil.join(", ")}: Du siehst nur einen Teil. Hier kann mehr offen sein.` };
     return { ...s, leer: fehlt.length ? `${fehlt.join(", ")}: nicht gelesen.` : k.buero ? z[0] : "Nichts für dich." };
   });
 }

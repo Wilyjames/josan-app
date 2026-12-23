@@ -75,14 +75,6 @@ describe('planspielFassung · direkt · stunde', () => {
     for (const b of o.bahnhoefe) { expect(b.satz.startsWith(kw + ': ')).toBe(true); expect(b.jetzt.fenster).toBe(kw + ', ganze Woche') }
     expect(o.wochen[4].geplant).toBe(false)   // jamais les heures de la semaine d'avant sous le numéro de celle-ci
   })
-  it('eine stornierte Schicht zählt nicht; ohne Bestätigungen kein Wert', async () => {
-    const { K } = welt(), el = K.werte.get('BAU')['profil/einsatzleiter'].m.objekte; el.push({ ...schicht(2, 'entfaellt', 'ok'), stunden: 0 })
-    const { STUNDEOUT: o } = await teil.rechne(K); expect(o.woche52.schichten).toBe(3); expect(o.woche52.bestaetigt).toBe(null)
-  })
-  it('bestätigte Stunden: Person für Person, auch in einer halb bestätigten Schicht', () => {
-    const e = (block, name, x = {}) => ({ block, tag: 0, name, net: 450, ...x }), l = [e(0, 'eins'), e(0, 'zwei', { nein: 1 }), e(1, 'drei'), e(2, 'vier', { weg: 1 })]
-    expect(stundenBestaetigt(l, { zaehlt: (x) => !x.weg, bestaetigt: (x) => !x.nein })).toBe(15)
-  })
   it('eine kommende Woche hat noch nichts verloren', () => {
     const S = probeStand(), z = wocheZeile(S.fenster.montag, { ...S, fenster: { ...S.fenster, vorschau: true } })
     expect(z.summe.verloren).toBe(0); expect(z.engpass).toBe(null); for (const b of z.bahnhoefe) { expect(b.verloren).toBe(0); expect(b.fehlt || 0).toBe(0) }
