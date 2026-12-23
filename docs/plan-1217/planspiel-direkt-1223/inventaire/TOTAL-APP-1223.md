@@ -63,7 +63,7 @@ Nombres comptés à 10:48 dans les tableaux des fiches ; ils bougent à chaque l
 | Zeiterfassung, à saisir avant la clôture | 60, jours à venir compris | 37 ; recompté dans la semaine : 37 jusqu'à aujourd'hui | 1440 |
 | Message privé écrit depuis une Baustelle | le collègue n'a ni ligne, ni pastille, ni cloche (403) | une ligne, une pastille, une cloche, et le clic ouvre ce fil. La cloche ne porte pas le texte. Deux tiers, dont un sur la même Baustelle : rien à l'écran, rien en base, et ils ne peuvent pas fabriquer la cloche | 390 |
 | Umfrage en premier message (R4) | refusée | affichée, sans refus | 390 |
-| Page Projekte juste après la connexion (R5) | « 0 ruhig » pendant 60 s, puis 5 | « wird geladen », puis 5 | 1440 |
+| Page Projekte juste après la connexion (R5) | « 0 ruhig » pendant au moins 45 s, puis 5 | « wird geladen », puis 5 | 1440 |
 
 ### La tête réunie `c4/app-entiere-tete-1223` @ 85f745d96d1 : pas de régression vue, mais à ne pas poser
 - **Tour complet :** 186 vues, 0 erreur de page, 0 page trop large, 0 refus nouveau. 118 vues identiques à l'ancienne tête ; les autres changent par les textes d'A3 (4 Nachweise et 30 Schichten → 2 et 15) et par les faits publiés plus tard.
