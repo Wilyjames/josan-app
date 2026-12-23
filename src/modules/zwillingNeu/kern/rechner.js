@@ -13,8 +13,9 @@ import { medizinProfilSetzen } from "../../verwaltung/medizinUrteil.js";
 import { dauerlaufNeu } from "../../planspielFassung/direkt/dauerlauf.js";
 import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
 import { teileLaden } from "./faelle.js";
-import { oeffnungsFenster, vorherHolen, VORHER_WORKER } from "./oeffnungsFenster.js";
+import { oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 
 /** Une copie peut partir ? Un Proxy ou une fonction ne traverse pas : alors ce que JSON en garde. */
@@ -31,7 +32,7 @@ export async function motorStarten({ profil, karte, akteur, geliehen, senden }) 
   const rechte = () => rechteLaden(supabase).catch((e) => console.warn("[zwilling-neu] Worker: Rechte nicht gelesen", e)); let rechteDa = rechte();
   const { teile } = await teileLaden(); let gezeigt = false;
   const D = dauerlaufNeu({
-    teile, ...TAKT, kontext: (alt) => { frischEreignis(null); if (!alt) vorherHolen(window.storage, VORHER_WORKER); return Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }); },
+    teile, ...TAKT, kontext: (alt) => { frischEreignis(null); if (!alt) vorherHolen(window.storage, istLeitung(profil) ? VORHER_LEITUNG : VORHER_WORKER); return Object.assign(kontextNeu({ sb: supabase, profil, alt }), { erst: HAEUSER }); },
     stueck: (x) => { if (!gezeigt && x.werte && x.werte.AS) schicken({ art: "stueck", stand: x.werte.AS.appStand(), gelesen: x.gelesen }); },
     fertig: (r) => { const w = r.K ? r.K.werte : new Map(), F = w.get("FAELLE") || null, d = w.get("DRAN") || null; gezeigt = gezeigt || !!(F && d); schicken({ art: "fertig", FAELLE: F, DRAN: d, jetzt: r.K ? r.K.jetzt : null, nichtGelesen: r.nichtGelesen || [] }); },
   });
