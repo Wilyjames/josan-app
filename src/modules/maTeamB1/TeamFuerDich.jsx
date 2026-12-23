@@ -52,7 +52,7 @@ export default function TeamFuerDich({ daten = null, sendet = {}, zahlen = {}, g
             en tête de Für dich — le coin personnel du MA. Le composant se tait seul en Nur-Ansicht et sans compte MA. */}
         {status && <div className="mx-team-status" data-anker="ma-team-b1.status">{status}</div>}
         {daten.n === 0 && !daten.laedt && !daten.fehler && (
-          <div className="mx-allok"><span className="mx-tic"><I d={HAKEN} /></span><span><b>{"Im Team ist nichts offen"}</b><small>{"Deine Schichten bestätigst du im Plan."}</small></span></div>
+          <div className="mx-allok"><span className="mx-tic"><I d={HAKEN} /></span><span><b>{"Alles erledigt im Team"}</b><small>{"Deine Schichten bestätigst du im Plan."}</small></span></div>
         )}
         {/* mod-mateam 2 : avant la première lecture et après un échec, l'écran le DIT (avant : « Alles erledigt » dans les deux cas) */}
         {daten.laedt && <div className="mx-sysm" role="status" data-anker="ma-team-b1.fuer-dich-laedt">{"Wird geladen …"}</div>}

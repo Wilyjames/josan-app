@@ -21,6 +21,7 @@ import { abgelehnteSchichten } from "../../lib/smart/lageMitarbeiter.js";
 import { beifahrerMitarbeiter, BEIFAHRER_TEXT } from "../../lib/smart/beifahrerMitarbeiter.js";
 import { ABLAUF_STAND } from "../../lib/vorschauAblauf.js";
 import { treffpunktOhneWort } from "../../lib/treffpunkt.js";
+import { fgOffen } from "../../modules/maHeute/logic.js";
 import { fgFrist } from "../../modules/maHeute/fgAbgefahren.js";
 import { setBestaetigungsTor } from "../../lib/woche.js";
 import { naechsteSchichtenVon } from "../../lib/homonymRestMaId.js";
@@ -167,5 +168,14 @@ describe("⑪ ⑫ la nuit après minuit, et « Feierabend » refusé alors que �
       return [worte.join(), rufe]; };
     expect((await lauf({ st: "vorort", ts: "2026-12-23T21:00:00.000Z", von: "sakra" }))).toEqual(["„Vor Ort“ hat dein Team gemeldet. Tippe bitte einmal selbst auf „Vor Ort“, danach auf „Feierabend“.", ["feierabend"]]);
     expect((await lauf(null))[0]).toBe("Bitte zuerst „vor Ort“ melden.");
+  });
+});
+
+describe("⑬ « Ich komme? » ne se demande pas au conducteur", () => {
+  it("il n'a aucun bouton pour y répondre ; ses passagers gardent la question jusqu'à leur réponse", () => {
+    const f = { id: "f", status: "Bestätigt", datum: "2026-12-24", fahrer: { maId: "a", name: "Anna Probe" }, mitfahrer: [{ maId: "b", name: "Bodo Muster" }] };
+    expect(fgOffen([f], { maId: "a", name: "Anna Probe", heuteIso: "2026-12-23" })).toEqual([]);
+    expect(fgOffen([f], { maId: "b", name: "Bodo Muster", heuteIso: "2026-12-23" })).toHaveLength(1);
+    expect(fgOffen([{ ...f, empfangen: { b: "2026-12-23T08:00:00Z" } }], { maId: "b", name: "Bodo Muster", heuteIso: "2026-12-23" })).toEqual([]);
   });
 });
