@@ -26,6 +26,11 @@ describe("Zeiterfassung des Sakra", () => {
   it("sechs Personen : die Auswahllisten sind da", () => { expect(schirm("sakra", 6)).toContain('data-anker="ze-filter-person"'); });
   it("das Büro behält alles", () => {
     const t = schirm("lohn", 3);
-    for (const x of ['data-anker="ze-wo"', 'data-anker="ze-filter-person"', "Vor dem Abschluss zu erfassen", "Uhrzeit wählen"]) expect(t).toContain(x);
+    for (const x of ['data-anker="ze-wo"', 'data-anker="ze-filter-person"', "Vor dem Abschluss zu erfassen", "Uhrzeit wählen", "Abwesend ohne Befund", "Abweichung Ist zum Plan", "Abrechnung (Lohn-Manager)"]) expect(t).toContain(x);
+  });
+  it("der Sakra und die Teamleitung am Telefon lesen Wörter der Baustelle, dieselben Spalten", () => {
+    const t = schirm("sakra", 3).replace(/ title="[^"]*"/g, ""); for (const x of ["Abwesend, Grund fehlt", "Anders als geplant", "Stunden für den Lohn"]) expect(t).toContain(x);
+    for (const x of ["Abwesend ohne Befund", "Abweichung Ist zum Plan", "Abrechnung (Lohn-Manager)", "wird im Lohn-Monat", "liegt im LN-Management"]) expect(t).not.toContain(x);
+    expect(t).toContain('data-anker="ze-kopf-abrechnung"');
   });
 });
