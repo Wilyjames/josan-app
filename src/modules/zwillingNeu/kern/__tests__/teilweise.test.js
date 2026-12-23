@@ -13,3 +13,9 @@ test("wer alle Wochen misst, behält die Zahl des Servers ohne Zusatz", () => { 
 test("andere Regeln, auch die Pflichten vor dem Einsatz, bleiben unberührt", () => { const x = f(56, "pflicht_vor_einsatz"); expect(eigeneSicht("unterkunft", x, null)).toEqual({ fakten: x, teilweise: [], offen: [] }); });
 test("ein Vorab-Hinweis folgt der Sache, die er ankündigt", () => { const v = (i) => ({ id: `v${i}`, regel: "vorwarnung", daten: { quelle_regel: "rechnung_fehlt", quelle_fakt: `kompass:rechnung_fehlt:ort|${i}` } });
   expect(eigeneSicht("unterkunft", [...f(8), v(1), v(7)], M(6)).fakten.map((x) => x.id)).toEqual([...f(6).map((x) => x.id), "v1"]); });
+test("das Gesamt eines anderen zählt nicht zu den genannten Schichten dazu", () => {
+  const g = { id: "kompass:ln_fehlt:gesamt", regel: "ln_fehlt", daten: { anzahl: 6 } }, drei = f(3, "ln_fehlt"), ids = (l, m) => eigeneSicht("qm", l, m).fakten.map((x) => x.id);
+  expect(ids([g, ...drei], null)).toEqual(drei.map((x) => x.id));
+  expect(ids([g], { gemessen: ["ln_fehlt"], fakten: [] })).toEqual([]);   // selbst gelesen, nichts fehlt
+  expect(ids([g], null)).toEqual([g.id]); expect(ids([g], { gemessen: ["ln_fehlt"], fakten: [{ id: "ln_fehlt:gesamt", regel: "ln_fehlt" }] })).toEqual([g.id]);   // nichts Genaueres : das Gesamt bleibt
+});

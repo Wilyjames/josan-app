@@ -103,7 +103,7 @@ describe("S030-1 — le Saldo ne compte plus des factures hors de la semaine", (
 
   it("le bandeau de la semaine appelle la regle du dehors", () => {
     const l = ligneAvec(/^.*const rech=.*$/m);
-    expect(l).toContain("wochenEinnahmen({fin:normFin(fin),rechnreg,anrs,montag:revDate(week.monday)})");
+    expect(l).toContain("wochenEinnahmen({fin:normFin(fin),rechnreg:regBez,anrs,montag:revDate(week.monday)})");
   });
 
   it("la somme des factures est filtree par la date, dans la semaine lue", () => {

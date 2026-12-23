@@ -4,7 +4,7 @@
 //  TOUS les numéros du n°107 : Kunde, Projekt-Nr, Share-ID, SAP,
 //  A-Nummern — la Rechnung s'appuie dessus sans chercher.
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { standardSatzText } from "../standardwerte/katalog.js";
 import { neuesDokument, tabelleBlock, textBlock, kpiBlock } from "../../lib/export/dokument.js";
 import { exEuro, exZahl, dateiName } from "../../lib/export/brand.js";
 import { preisLueckeText } from "./preisLuecke.js"; import { NACHTRAG_STATUS_WORT, NACHTRAG_ZAHLUNG_SCHALTER, nachtragNachweis } from "./nachtrag.js"; import { schalterAn } from "../../data/backendFlag.js"; export const P16_SCHALTER = "projekte:pdf-ohne-namen";   // revue 11.11 (P-16) : read_from[...] = "an" ; absent = AUS (le PDF d'avant)
@@ -88,6 +88,7 @@ export function projektDokument({ projekt, ist, budget, ansicht = "kw" }) {
         summe: [tt("Summe"), (ist && ist.schichten) || 0,
           exZahl((ist && ist.gesamtStunden) || 0, 2), budget && budget.ohnePreis ? "—" : exEuro((ist && ist.verbraucht) || 0)],
       }),
+      ...(budget && budget.standard ? [textBlock(standardSatzText(budget.standard), "hinweis")] : []),
       ...(budget && budget.ohnePreis ? [textBlock(tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar"), "hinweis")] : []), ...(preisLueckeText(budget) ? [textBlock(preisLueckeText(budget), "hinweis")] : []),   // P1 23.12
       ...(ist && ist.korrigiert ? [textBlock(tt(schalterAn("projekte:ist_korrektur_perioden") ? "Das Ist wurde von Hand korrigiert — Summe, Budget und Zeilen folgen der Korrektur (verteilt nach den Stunden im Plan)." : "Das Ist wurde von Hand korrigiert — Summe und Budget folgen der Korrektur; die Zeilen zeigen den Plan."), "hinweis")] : []),   // m1/ba-04 (revue F7) : la phrase de l'écran — sans elle, Summe ≠ lignes sans explication
     ],

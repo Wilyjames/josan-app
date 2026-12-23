@@ -5,13 +5,15 @@ const ablauf = (a) => ({
   id: a.id, titel: a.titel, deckel: a.deckel, quelle: a.quelle || null, wirksam: a.wirksam, amMaximum: a.amMaximum, laeuft: a.laeuft || null, ereignis: !!a.ereignis,
   schritte: (a.schritte || []).map((s) => ({ id: s.id, text: s.text, deckel: s.deckel, grund: s.grund || null, ausfuehrer: !!s.ausfuehrer, rueckweg: !!s.rueckweg })),
 })
-import { LEITUNG } from '../rechte.js'
+import { LEITUNG, NICHT_SICHTBAR } from '../rechte.js'
 
 export const teil = {
   name: 'einst_pult', braucht: ['RQ'], liefert: ['PULT'],
   tabellen: ['netz_motor_einstellungen', 'netz_motor_stufen', 'netz_motor_uhr', 'zwilling_selbststaendigkeit', 'zwilling_autopilot_uhr', 'zwilling_auftraege'],
   async rechne(K) {
-    const p = K.RQ.pult; if (!p && !LEITUNG.includes(K.profil)) throw new Error('Keine Berechtigung — das Steuerpult der Abläufe liest die Geschäftsführung')   // règle de l'app : regler/lesen.js, nurLeitung
+    const p = K.RQ.pult
+    // règle de l'app (regler/lesen.js, nurLeitung) : ce pupitre ne va qu'à la direction. Un autre profil garde le reste des réglages ; ici tout vaut null, avec la raison
+    if (!p && !LEITUNG.includes(K.profil)) return { PULT: { schluessel: null, summe: null, domaenen: null, netz: null, selbst: null, uhr: null, auftraege: null, nichtGelesen: [{ quelle: 'pult', text: `Selbstständigkeit der Abläufe, Uhr und Aufträge des Zwillings: ${NICHT_SICHTBAR}`, verborgen: true }] } }
     if (!p || !Array.isArray(p.domaenen)) throw new Error('Das Steuerpult der Abläufe ist nicht gelesen')
     let z = null, grund = null
     try { const { data, error } = await K.sb.rpc('planspiel_regler_zahlen', {}); if (error) grund = error.code === '42501' ? 'für dein Profil nicht sichtbar' : 'nicht gelesen'; else if (data && data.auftraege && data.netz) z = data; else grund = 'nicht gelesen' } catch { grund = 'nicht gelesen' }

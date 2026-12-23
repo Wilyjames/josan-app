@@ -10,11 +10,23 @@ const GRENZE = Object.freeze({ rechnung_fehlt: OHNE_LN });
 const klein = (id) => String(id || "").toLowerCase().replace(/^kompass:/, "");
 
 /**
- * @param fakten   la file du serveur, brute (zwillingZustand) ; un préavis (daten.quelle_regel) suit la chose qu'il annonce
+ * Le repli à côté de la liste précise. Un profil sans le radar des Leistungsnachweise publie UN total (« ln_fehlt:gesamt », 6) ; un autre, les Schichten nommées (3) :
+ * la file gardait les deux, et l'écran disait 9. Même fait, une seule forme (lib/entscheidungen.js, Wortlaut 266) : la précise. Elle est là si la file nomme des
+ * Schichten, ou si CE navigateur a lu le radar lui-même (alors même un vrai 0 vaut plus que le total d'un autre).
+ */
+const GESAMT = "ln_fehlt:gesamt";
+export function ohneErsatzzahl(fakten, messung) {
+  const mein = messung && (messung.gemessen || []).includes("ln_fehlt") && !(messung.fakten || []).some((f) => klein(f.id) === GESAMT);
+  return mein || fakten.some((f) => f && f.regel === "ln_fehlt" && klein(f.id) !== GESAMT) ? fakten.filter((f) => !f || klein(f.id) !== GESAMT) : fakten;
+}
+
+/**
+ * @param roh      la file du serveur, brute (zwillingZustand) ; un préavis (daten.quelle_regel) suit la chose qu'il annonce
  * @param messung  { gemessen: [regel], fakten: [{ id, regel }] } de ce navigateur ; null : rien encore
  * @returns { fakten, teilweise: [regel], offen: [regel] } — `offen` : le serveur en connaît, mais ce navigateur ne les a pas encore mesurés
  */
-export function eigeneSicht(profil, fakten, messung) {
+export function eigeneSicht(profil, roh, messung) {
+  const fakten = ohneErsatzzahl(roh, messung);
   const regeln = Object.keys(GRENZE).filter((r) => GRENZE[r](profil)); if (!regeln.length) return { fakten, teilweise: [], offen: [] };
   const da = new Set(((messung && messung.fakten) || []).filter((f) => regeln.includes(f.regel)).map((f) => klein(f.id)));
   const von = (f) => (!f ? null : regeln.includes(f.regel) ? [f.regel, f.id] : f.daten && regeln.includes(f.daten.quelle_regel) ? [f.daten.quelle_regel, f.daten.quelle_fakt] : null);

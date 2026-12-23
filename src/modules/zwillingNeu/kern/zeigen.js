@@ -65,8 +65,8 @@ function rahmenHoehe(el) {
 }
 
 let laufend = null;
-/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param such  les clés de l'objet lui-même, avant tout mot ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
-export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, such = [], frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
+/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param such  les clés de l'objet lui-même, avant tout mot ; @param sonst  l'endroit que la règle connaît (ENTSCHEIDUNG_ANKER), seulement si rien d'autre n'est trouvé ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
+export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, such = [], sonst = [], frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
   if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
   const doc = fenster.document, start = fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, rang = Infinity, uhr = null;   // rang : le mot qui a trouvé la ligne, 0 = le plus précis
   const halt = () => { fenster.clearInterval(uhr); for (const g of GESTEN) fenster.removeEventListener(g, halt, true); if (laufend === halt) laufend = null; };
@@ -85,6 +85,7 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, stell
     // l'objet lui-même (rang -1) passe avant tout mot, et le remplace s'il arrive après
     if (rang > -1 && such.length) { const z = stelleVon(doc, such); if (z) { neu = z; rang = -1; } }
     if (!such.length || t - t0 >= VORRANG) for (let i = 0; i < mote.length && i < rang && (!i || t - t0 > ERST_GENAU); i++) { const z = zeileMit(wurzel, [mote[i]], !el && t - t0 > AUF_NACH); if (z) { neu = z; rang = i; break; } }
+    if (!neu && sonst.length && t - t0 >= VORRANG) { neu = stelleVon(doc, sonst); if (neu) rang = mote.length; }
     if (!neu) return;
     const r = neu.getBoundingClientRect(), h = fenster.innerHeight; if (neu === el && r.top >= 0 && r.top < h * .8) return;
     if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); } el = neu;

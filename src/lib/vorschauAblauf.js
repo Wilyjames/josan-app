@@ -99,8 +99,8 @@ import { geplanteSchicht } from "./woche.js"; import { weekEinsaetzeGemerkt as w
 import { clean, slug, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, mitStandardFunktion } from "./funktionen.js";
 import { maByName } from "./lohn.js";
-import { qualifikationFuer, scheineFuer } from "./planungsAssistent.js";
-import { maPlanbar, funktionenVon } from "../modules/verwaltung/logic.js";
+import { qualifikationFuer, scheineFuer, qualisMitDokumenten } from "./planungsAssistent.js";
+import { maPlanbar, funktionenVon, dokumentPruefung } from "../modules/verwaltung/logic.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
 
@@ -351,11 +351,13 @@ function dokumenteJeStueck(docs, typen, einstellungen, schichten, maId = null, e
  *  le premier est une obligation sans preuve, le second une fonction sans
  *  exigence répertoriée. Seul `abgelaufen` ouvre un dossier — et un titre dont
  *  la date de fin est illisible le rend `unbekannt`. */
-function scheineJeStueck(qualis, name, maId, schichten) {
+function scheineJeStueck(qualis, name, maId, schichten, gedeckt = qualis) {
+  // C2-BAUSTELLE-GANZ 23.12.2026 : `gedeckt` = die Scheine UND die geprüften Dokumente (`qualisMitDokumenten`, wie die Tür
+  // des Wochenplans). Sonst blieb ein alter Schein « nicht erneuert », obwohl sein neues Dokument geprüft im Kasten liegt.
   const stuecke = new Map();
   for (const s of schichten) {
     if (!s.funktion) continue;
-    const stand = qualifikationFuer(qualis, name, s.funktion, s.datum, maId);
+    const stand = qualifikationFuer(gedeckt, name, s.funktion, s.datum, maId);
     if (stand !== ABLAUF_STAND.ABGELAUFEN) continue;
     const treffer = scheineFuer(qualis, name, s.funktion, maId);
     // `abgelaufen` implique que `passt` n'est pas vide : la branche vide
@@ -429,16 +431,32 @@ function datencenterZweifel(eintraege, maId, stueck, erstesIso) {
   return null;
 }
 
+/** Liegt für DIESES Papier schon ein neueres im Kasten, das die erste Schicht deckt und nur noch auf die Prüfung wartet ?
+ *  Ein geprüftes schliesst das Dossier ganz (oben, `gedeckt`) ; ein « ungültig » zählt nicht. Der Satz
+ *  ERNEUERUNG_DOKUMENTIERT stand seit S2 bereit, wurde aber nie gesagt. */
+function erneuerungLiegtVor(maDokumente, dokumentTypen, maId, stueck, erstesIso) {
+  if (!maId || !erstesIso || stueck.stand !== ABLAUF_STAND.ABGELAUFEN) return false;
+  const altesDok = maDokumente.find((d) => d && text(d.id) === stueck.dokumentId);
+  const name = namensSchluessel(stueck.name);
+  const typIds = new Set(dokumentTypen.filter((t) => t && (altesDok ? t.id === altesDok.typId : (name && namensSchluessel(t.name) === name))).map((t) => t.id));
+  return maDokumente.some((d) => {
+    if (!d || d.deletedAt || text(d.mitarbeiterId) !== maId || !typIds.has(d.typId) || text(d.id) === stueck.dokumentId) return false;
+    if (dokumentPruefung(d) !== "ungeprueft") return false;
+    const bis = tagIso(d.ablaufAm);
+    return text(d.ablaufAm) ? (!!bis && bis >= erstesIso) : true;
+  });
+}
+
 // ------------------------------------------------------------
 //  LE DOSSIER — UN PAR PERSONNE ET PAR PIÈCE.
 // ------------------------------------------------------------
-function dossierBauen({ person, stueck, horizont, zweifel }) {
+function dossierBauen({ person, stueck, horizont, zweifel, liegtVor = false }) {
   const schichten = stueck.schichten.slice().sort(
     (a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : a.einsatzId < b.einsatzId ? -1 : 1));
   const erste = schichten[0] || null;
-  const kws = [...new Set(schichten.map((s) => s.kw))].sort((a, b) => a - b);
+  const kws = [...new Set(schichten.map((s) => s.kw))];   // Zeitfolge der Schichten : KW 53 steht vor KW 1 (C2 23.12)
   const funktionen = [...new Set(schichten.map((s) => s.funktionKurz).filter(Boolean))];
-  const erneuerung = zweifel
+  const erneuerung = liegtVor ? ERNEUERUNG.DOKUMENTIERT : zweifel
     ? ERNEUERUNG.UNBEKANNT
     : (stueck.stand === ABLAUF_STAND.UNBEKANNT ? ERNEUERUNG.UNBEKANNT : ERNEUERUNG.NICHT_DOKUMENTIERT);
   return {
@@ -574,6 +592,8 @@ export function ablaufVorschau({
   }
 
   const dossiers = [];
+  const dokGelesen = Array.isArray(maDokumente) && Array.isArray(dokumentTypen);
+  const gedeckt = dokGelesen ? qualisMitDokumenten(qualis, maDokumente, dokumentTypen) : qualis;
   // ------------------------------------------------------------
   //  UNE SOURCE NON LUE EST UN SEUL FAIT, PAS SOIXANTE-NEUF.
   //
@@ -646,7 +666,7 @@ export function ablaufVorschau({
     if (Array.isArray(qualis)) {
       // A3 23.12.2026 : le même papier vit aux deux endroits (Dokumente et `state:qualis`,
       // `nachweisSicht`). Un papier = UN dossier : le document fait foi, ses Schichten s'unissent.
-      for (const schein of scheineJeStueck(qualis, person.name, person.maId, person.schichten)) {
+      for (const schein of scheineJeStueck(qualis, person.name, person.maId, person.schichten, gedeckt)) {
         const quelle = qualis.find((q) => q && text(q.id) === schein.dokumentId);
         const gleich = stuecke.find((d) => d.quelle === STUECK_QUELLE.DOKUMENT
           && ((quelle && quelle.ausDokument && text(quelle.ausDokument) === d.dokumentId)
@@ -663,7 +683,8 @@ export function ablaufVorschau({
       const zweifel = stueck.stand === ABLAUF_STAND.ABGELAUFEN
         ? datencenterZweifel(dokumente, person.maId, stueck, erstesIso)
         : null;
-      dossiers.push(dossierBauen({ person, stueck, horizont, zweifel }));
+      dossiers.push(dossierBauen({ person, stueck, horizont, zweifel,
+        liegtVor: dokGelesen && erneuerungLiegtVor(maDokumente, dokumentTypen, person.maId, stueck, erstesIso) }));
     }
   }
 

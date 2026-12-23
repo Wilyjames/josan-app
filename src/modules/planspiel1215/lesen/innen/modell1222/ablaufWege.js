@@ -51,7 +51,7 @@ const PROFIL_STUFEN = [["signal", "Signale", "pult"], ["kommt", "Kommt als Näch
 export function profilWeg({ alt, quellen, rechte, ziel, signale = null, profil = null, heute = null }) {
   if (!istObj(alt) || alt.verweigert || !istObj(alt.ablaeufe)) return null;
   const q = istObj(quellen) ? quellen : {}, A = alt.ablaeufe, L = mitRest(q, A.laufend, { alt, ziel, profil, heute }), K = nurListe(A.kommend), F = nurListe(A.erledigt), katalog = new Map(), z = { profile: [ziel], rechte, katalog };
-  const S = signale ? signale.objekte.map((o) => ({ ...o, stufe: "signal" })) : [];
+  const S = signale ? signale.objekte.filter((o) => o.stufe !== "auskunft").map((o) => ({ ...o, stufe: "signal" })) : [];
   const objekte = einmal([...S, ...liste(K).map((e) => ablaufObjekt(q, e, "kommt", "bald", { ...z, je: "bald:" })), ...liste(L).map((e) => ablaufObjekt(q, e, "dran", "dran", z)), ...liste(F).map((e) => ablaufObjekt(q, e, "fertig", "fertig", { ...z, je: "fertig:" }))]);
   const leer = { signal: signale ? (signale.nichtGelesen.length ? "nicht gelesen" : "keins offen") : "sieht nur das Profil selbst", kommt: K ? "nichts unterwegs" : "nicht gelesen", dran: L ? "nichts wartet" : "nicht gelesen", fertig: F ? "noch nichts" : "nicht gelesen" };
   const ng = [...(L ? [] : ["Laufende Abläufe"]), ...(signale ? signale.nichtGelesen : [])];
@@ -81,7 +81,7 @@ export function zwillingWeg({ alt, quellen, heute, kw, rechte, profil, ziel = nu
     if (istObj(z) && z.stand === "erledigt" && am && inKw(am, g)) fertig.push({ ketteId: txt(x.kette && x.kette.id), name: txt(f && f.modell && f.modell.name), nr: Number(z.nr), schritt: txt(z.titel), am }); }
   const o = [];
   const legen = (stufe, l) => { if (da.has(stufe)) o.push(...l); };
-  legen("sinne", liste(signale && signale.objekte).map((x) => ({ ...x, stufe: "sinne" })));
+  legen("sinne", liste(signale && signale.objekte).filter((x) => x.stufe !== "auskunft").map((x) => ({ ...x, stufe: "sinne" })));
   legen(werk ? "netz" : "haende", [...jeSchritt.values()].map(({ e, profile }) => ablaufObjekt(q, e, werk ? "netz" : "haende", "dran", { profile, rechte, katalog })));
   legen("vorausschau", liste(D && D.bald).map((e) => ablaufObjekt(q, e, "vorausschau", "bald", { profile: [e.profil].filter(Boolean), rechte, katalog, je: "bald:" })));
   legen("gedaechtnis", fertig.map((e) => ablaufObjekt(q, e, "gedaechtnis", "fertig", { rechte, katalog, je: "fertig:" })));

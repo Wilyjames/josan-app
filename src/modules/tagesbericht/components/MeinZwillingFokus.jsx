@@ -18,7 +18,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react"; impor
 import { tt } from "../../../i18n.js"; import { lesbarAn, mzRuheTitel, mzRuheSatz, ohneAbo } from "../../../lib/lesbarErledigt1215.js"; import { zustandAn, zustandStand, zustandVersion, zustandAbonnieren } from "../../zwillingZustand/zustand.js"; import { conceptResteAn } from "../../zwillingRegler/conceptReste/schalter.js"; import { gemeinsamOffen } from "../../zwillingRegler/conceptReste/EinZustand.jsx"; import { gemeinsamZahlMeine } from "../../zwillingRegler/conceptReste/gemeinsamFilter.js";
 import { ERLEDIGT_LABEL, weitergebenText } from "../ablauf.js";
 import StartIcon from "../../smart/components/StartIcon.jsx";
-import { tagLang } from "../meinZwillingTag.js";
+import { tagLang } from "../meinZwillingTag.js"; import { auftraegeDazu } from "../../zwillingRegler/vernetzung/ZwillingAuftraege.jsx";
 import { liste, iso, kurz, BADGE, fokusEintraege, fokusZahlen, fokusGruppen } from "../meinZwillingFokus.js";
 import { meineNetzSchritte, schrittErledigt, zwillingSchrittEndeAn } from "../zwillingSchrittEnde.js";
 import { breitAttr, breitStil } from "../bueroBreite.jsx";
@@ -209,7 +209,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       <style>{CSS}</style>
       {kopf}{vorne}
       {kinder}
-      {zusatz}{titel !== "Was bei dir liegt" ? <ProjektAuftraege /> : null}{/* P3 (23.12) : sans cette carte, personne ne peut dire Ja, Nein ou Einspruch ici ; les ordres des projets seulement ; pas dans la Lage (MZ_TITEL_LAGE) ; clé vernetzung:wirkung_projekte_1217 AUS : rien */}
+      {zusatz}{titel !== "Was bei dir liegt" ? auftraegeDazu() || <ProjektAuftraege /> : null}{/* jamais dans la Lage (MZ_TITEL_LAGE). C2-BLOCKADEN 23.12 (zwilling:vorschlag_ja_1223) : tous les ordres ; AUS : P3 (23.12, vernetzung:wirkung_projekte_1217), ceux des projets seulement ; les deux AUS : rien */}
       {breitStil()}
     </div>
   );

@@ -15,7 +15,7 @@
 //  ③ « RECHNUNG FEHLT » SUR TOUTES LES SEMAINES (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten dont un LN
 //     est accepté (même règle que l'écran LN : lnBaustellenboxen avec les documents, plus le LNW accepté au Postfach)
 //     et qui n'a pas de RE (ni Rechnungs-Nr., ni RE-Haken sur tous les jours qui comptent), dans la fenêtre réglable
-//     (`fensterTage`, 90 par défaut). MOYEN storno : un Kasten dont la Rechnungs-Nr. est stornée au registre (et n'existe
+//     (`fensterTage`, 90 par défaut), dès 1 Werktag après l'acceptation et jamais dans la semaine en cours (C2-UEBUNG M4). MOYEN storno : un Kasten dont la Rechnungs-Nr. est stornée au registre (et n'existe
 //     pas vivante) redevient « ohne RE ».
 // ============================================================
 import { clean } from "../../lib/format.js";
@@ -23,8 +23,8 @@ import { isRegStorno } from "../../lib/geld.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { bezahltNachNr, nrSchluessel } from "./rechnungBezahlt.js";
 import { lnBaustellenboxen } from "./management.js";
-import { lnVorhanden } from "./logic.js";
-import { kastenHatAngenommenesDokument } from "./rechnungLnPflicht.js";
+import { lnRecAkzeptiert } from "./logic.js";
+import { kastenHatAngenommenesDokument, annahmenAmDokument } from "./lnDokumentAngenommen.js"; import { berlinerTag } from "./klaerungFrist.js"; import { istWerktagRP } from "../tagesbericht/fristen.js";
 
 const tagOk = (s) => /^\d{4}-\d{2}-\d{2}$/.test(String(s || "").slice(0, 10)) ? String(s).slice(0, 10) : "";
 const tageZwischen = (von, bis) => Math.round((Date.UTC(+bis.slice(0, 4), +bis.slice(5, 7) - 1, +bis.slice(8, 10)) - Date.UTC(+von.slice(0, 4), +von.slice(5, 7) - 1, +von.slice(8, 10))) / 86400000);
@@ -39,14 +39,15 @@ export function bezahltVon(row, idx) {
   return String(row.status || "").trim().toLowerCase().startsWith("bez") ? "register" : "";
 }
 
-/** Le registre (objet { rows } ou tableau) où une facture payée par la Zuordnung est « bezahlt », encaissé = netto. */
+/** Le registre (objet { rows } ou tableau) où une facture payée par la Zuordnung est « bezahlt », encaissé = netto, plus rien d'offen. */
+// 23.12.2026 : `offen` restait plein ; la Rentabilität additionne encaissé + offen, une facture payée y comptait donc deux fois.
 export function rechnregMitZahlung(rechnreg, zuordnung) {
   const idx = bezahltNachNr(zuordnung);
   if (!idx.size || !rechnreg) return rechnreg;
   const rows = zeilenVon(rechnreg).map((r) => {
     if (!r || isRegStorno(r.status) || String(r.status || "").trim().toLowerCase().startsWith("bez")) return r;
     const d = idx.get(nrSchluessel(r.nr));
-    return d ? { ...r, status: "bezahlt", eingNetto: Number(r.netto) || 0, bezahltAm: d, zahlungQuelle: "zuordnung" } : r;
+    return d ? { ...r, status: "bezahlt", eingNetto: Number(r.netto) || 0, offen: 0, bezahltAm: d, zahlungQuelle: "zuordnung" } : r;
   });
   return Array.isArray(rechnreg) ? rows : { ...rechnreg, rows };
 }
@@ -77,6 +78,20 @@ function stornoOhneErsatz(rechnreg) {
   return new Set([...tot].filter((n) => !lebt.has(n)));
 }
 
+/** Le jour (Berlin) de la DERNIÈRE acceptation d'un LN de ce Kasten : state:ln (pruefTs, sinon ts) et Postfach ; "" si aucune n'a de date. */
+export function lnAnnahmeTag(lnState, dokumente, kasten) {
+  const am = annahmenAmDokument(dokumente, kasten);
+  for (const [k, r] of Object.entries(lnState || {})) if (k.startsWith(`${kasten}|`) && r && (lnRecAkzeptiert(r) || r.bestaetigt)) am.push(r.pruefTs || r.ts);
+  return am.map((x) => (x ? berlinerTag(x) : "")).filter(Boolean).sort().pop() || "";
+}
+/** C2-UEBUNG M4 (23.12.2026) : le premier jour où cette facture MANQUE. signalPlan.js : « 1 Werktag nach dem akzeptierten LN der Woche, nicht in der laufenden Woche ». */
+function fehltAb(annahme, sonntag) {
+  const plus = (iso) => new Date(Date.parse(`${iso}T00:00:00Z`) + 864e5).toISOString().slice(0, 10);
+  const montag = plus(sonntag); if (!annahme) return montag;
+  let d = plus(annahme); while (!istWerktagRP(d)) d = plus(d);
+  return d > montag ? d : montag;
+}
+
 /** « Rechnung fehlt » de toutes les semaines : [{ baustelle, key, datum, grund, nr }] (key = `${tag}|${bi}`, comme rechnungOffenListe). */
 export function rechnungFehltAlleWochen(weeks, { lnState = {}, dokumente = null, rechnreg = null, heute = "", fensterTage = 90 } = {}) {
   const h = tagOk(heute); if (!h) return [];
@@ -90,24 +105,16 @@ export function rechnungFehltAlleWochen(weeks, { lnState = {}, dokumente = null,
     for (const box of lnBaustellenboxen(week, lnState || {}, null, dokumente)) {
       if (!box.zaehlt) continue;
       const kasten = `${week.tag}|${box.bi}`;
-      const lnDa = lnVorhanden(box.lnStatus) || kastenHatAngenommenesDokument(dokumente, kasten);
+      const lnDa = box.lnStatus === "akzeptiert" || kastenHatAngenommenesDokument(dokumente, kasten);   // « akzeptiert » seulement : un LN dérivé ou signé n'est pas encore facturable (R9, rechnungLnPflicht.js)
       if (!lnDa) continue;
       const b = week.blocks[box.bi] || {};
       const nr = clean(b.rechnr);
       const hatRe = !!nr || box.reFlag;
       const gestorniert = !!nr && storno.has(nrSchluessel(nr));
       if (hatRe && !gestorniert) continue;
+      if (!gestorniert && h < fehltAb(lnAnnahmeTag(lnState, dokumente, kasten), so)) continue;   // une facture stornée existait déjà : elle manque tout de suite
       out.push({ baustelle: box.title, key: kasten, datum: box.bis || null, grund: gestorniert ? "storniert" : "ohne_re", nr: gestorniert ? nr : "" });
     }
   }
   return out;
-}
-
-/** La liste d'hier (semaine ouverte, `rechnungOffenListe`) ∪ toutes les semaines (③), sans doublon de Kasten. */
-export function rechnungFehltVereint(heuteListe, alleListe) {
-  const m = new Map();
-  for (const x of [...(heuteListe || []), ...(alleListe || [])]) if (x && x.key && !m.has(x.key)) m.set(x.key, x);
-  // un Kasten storniert de la semaine ouverte garde le motif « storniert » (plus précis)
-  for (const x of alleListe || []) if (x && x.grund === "storniert") m.set(x.key, x);
-  return [...m.values()];
 }

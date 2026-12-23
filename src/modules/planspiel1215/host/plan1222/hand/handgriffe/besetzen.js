@@ -88,7 +88,7 @@ export const besetzen = {
       const b = await best.warten(w.weekTag, seit);
       if (!b || b.ok !== true) throw b && b.hart ? new HandNein(b.refus.text) : new HandUnklar(txt(b && b.refus && b.refus.text));
       await warteAufName(p, m, w, w.name);
-      return { merk: { tuer: r }, hinweis: `${w.name} bekommt die Schicht mit « Plan senden ».` };
+      return { merk: { tuer: r }, hinweis: `${w.name} bekommt die Schicht mit „Plan senden“.` };
     }
     if (await e.monatZu(l.datum)) throw new HandNein("Der Monat ist abgeschlossen: keine Änderung mehr möglich.");
     const zugesagt = await e.hatZugesagt(woche, w).catch(() => false), id = e.idVon(f.stammdaten, w.name, w.maId), altId = m.zelle(woche, O);
@@ -103,7 +103,7 @@ export const besetzen = {
     await p.verlauf({ domaene: "plan", aktion: "schicht_zugewiesen", ref: w.weekTag, vorher: l.person, nachher: w.name, details: { ...spur, maId: id || null, ueber: "planspiel" } }).catch(() => {});
     const altMa = altId || e.idVon(f.stammdaten, w.statt, "");
     if (altMa) await e.nichtMehrDabei({ maId: altMa, zugesagt, weekTag: w.weekTag, ...O, baustelle: l.baustelle, wi: f.weeks.indexOf(woche) }).catch(() => {});
-    return { merk: { vorher, nachher }, hinweis: `${w.name} bekommt die Schicht mit « Plan senden ».${zugesagt ? ` ${w.statt} hatte zugesagt und bekommt Bescheid.` : ""}` };
+    return { merk: { vorher, nachher }, hinweis: `${w.name} bekommt die Schicht mit „Plan senden“.${zugesagt ? ` ${w.statt} hatte zugesagt und bekommt Bescheid.` : ""}` };
   },
   async rueck(w, merk, p) {
     const f = p.fenster(), e = await p.einplanen(), m = await p.plan(), wer = p.wer(), O = ort(w);

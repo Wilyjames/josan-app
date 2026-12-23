@@ -74,9 +74,9 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
   const schreiben = async (name, felder, gemessen = null) => {
     if (!darf) return;
     try {
-      await mutiereStammdaten((sd) => (gemessen ? mitKoordinaten(sd, name, gemessen, felder) : mitBaustellenAdresse(sd, name, felder))); if (!gemessen) ohneEntwurf(name);
+      await mutiereStammdaten((sd) => (gemessen ? mitKoordinaten(sd, name, gemessen, felder) : mitBaustellenAdresse(sd, name, felder))); if (!gemessen) ohneEntwurf(name); return true;
     } catch (e) { if (!gemessen) setEntwurf((x) => ({ ...x, [name]: felder }));   // rev 11.11 : le serveur refuse → l'écran revient au serveur, la saisie reste dans son champ (marquée « Nicht gespeichert. »), un nouveau départ du curseur réessaie
-      if (toast) toast((e && e.message) || tt("Adresse nicht gespeichert."), "warn");
+      if (toast) toast((e && e.message) || tt("Adresse nicht gespeichert."), "warn"); return false;
     }
   };
   // Les quatre champs d'une ligne se lisent ensemble au départ du curseur :
@@ -98,7 +98,7 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
         {stand.unvollstaendig ? ` · ${stand.unvollstaendig} ${tt("unvollständig")}` : ""}
         {" — "}{tt("Eine Adresse je Baustelle, für die ganze App: Unterkunft, Fahrgemeinschaft, Kraftstoff, Leistungsnachweis, Material und Karte lesen sie hier.")}
       </div>
-      <RueckgaengigLeiste angebot={angebot} onZurueck={() => annehmen({ sagen: toast })} anker="baustellen-adressen.rueckgaengig" />
+      {adressVorschlagAn() && <AdressVorschlaege zeilen={zeilen} weeks={weeks} stammdaten={stammdaten} darf={darf} drole={drole} uebernehmen={(name, felder) => schreiben(name, felder)} />}<RueckgaengigLeiste angebot={angebot} onZurueck={() => annehmen({ sagen: toast })} anker="baustellen-adressen.rueckgaengig" />
       {!darf ? <div className="hint" role="note" data-anker="baustellen-adressen.nur-lesen">🔒 {tt("Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div> : jeKontoFreigabe("baustellen.adresse_bearbeiten", drole) && <div className="hint" role="note" data-anker="baustellen-adressen.freigegeben">{tt("Freigegeben für dich")}</div>}{archiviert.length > 0 && <div><button type="button" className="btn-ghost sm" data-testid="baustellen-archiv-zeigen" aria-pressed={zeigeArchiv} onClick={() => setZeigeArchiv((v) => !v)}>🗄 {zeigeArchiv ? tt("Archivierte ausblenden") : tt("Archivierte zeigen")} ({archiviert.length})</button></div>}
       {/* r363.6 (O4) : am Telefon Karten statt einer quer rollenden 7-Spalten-Tabelle (tbl-karten + data-lbl) */}
       {zeilen.length ? <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
@@ -120,3 +120,4 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
 import { jeKontoFreigabe } from "../../lib/rechte.js";   // Q6 (20261113432720) : « Freigegeben für dich » — import en bas, les lignes du haut sont citées par numéro
 import JosanWahl from "../gemeinsam/JosanWahl.jsx"; import { feiertagArbeitsortAn, baustellenBundesland, mitBaustellenBundesland, LAENDER } from "../../lib/feiertageLand.js";   // T44 (16.11) : le Land du chantier pour le férié du lieu de travail — import en bas, les lignes du haut sont citées par numéro
 import { n3Emittieren, baustelleEreignis } from "../zwillingZustand/n3Emittenten1213.js";   // Z1 N3 A5 — import en bas : aucune ligne du haut ne bouge
+import AdressVorschlaege from "./AdressVorschlaege.jsx"; import { adressVorschlagAn } from "./adressVorschlaege.js";   // 23.12.2026 stammdaten:adress_vorschlag_1223 (AUS : absent)
