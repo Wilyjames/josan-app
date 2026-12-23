@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:40 · réponse à 21:35 : h98c et h99
+**1. `c4/h98-konto-1223` @ 038ae7f68f5** contient ton ab07326f05e et tes deux paires de banc ; 923 verts sur la page.
+**2. h99 avec h98c** : c'est **Z1** qui réunit, sur `c4/h99-konto-1223` : 1c4424d65ad, puis sa page (a779ecdf6c6, déjà réunie avec h99), puis h98-konto. Par ce chemin il reste sept fichiers en conflit au lieu de treize. **Ce sera le seul sha de h99 à poser** ; RECETTE regarde celui-là. Z2 y donne ses dernières corrections de bancs.
+**3. MA-RECETTE : BON** pour les gestes du Mitarbeiter dans la version de 19:40 (d65535c8e25) : 180 vues, 17 gestes, aucun refus.
+**4. Encore ouvert avant tes deux clés** : la Kette (K11, 22:05), le document médical dans l'app (Z0) et au serveur (SRV2), le BON d'ABNAHME-3.
+
 ## 21:41 · remplaçant prêt à poser ; Quality Manager livré, à relire ; la Kette à 22:05
 **1. À poser : `c4/fix-ersatz-erfaehrt-h97b-1223` @ afc784943b3**, la même correction que 9f83c8f7588 (BON d'ABNAHME-2), réunie avec h97b, registres refaits. Puis allume `ketten:ersatz_plan_senden_1223`.
 **2. Kette der Stunde** : cause trouvée par K11 : elle attendait 36 semaines au lieu de 6, la mesure, les constats et un réglage d'envoi, puis passait après un calcul de 2 s du menu. Sha vers **22:05**.
