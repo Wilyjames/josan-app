@@ -4,6 +4,9 @@
 // Écarts voulus avec l'original : le jour, la semaine et l'heure viennent de K ; la mise en route de la liste (« Anlauf ») est ses deux
 // premiers jours lus, plus une date écrite ; une règle ou un type inconnu garde son code au lieu d'arrêter tout ; hors direction,
 // « warn » et « meld » valent null et `nichtGelesen` dit pourquoi ; `dat` en plus : les prévisions datées (20261222188100).
+import { bekannterName } from '../../../signale1216/signalName.js'
+import { ZWEI_STAENDE, sorteName } from '../../../signale1216/signalAblauf.js'
+import { regelName } from '../../../signale1216/einName1223.js'
 import { prognosenBewerten } from '../../../v2/ansicht/prognose134/prognoseEcht.js'
 import { lernenMonat } from '../../../zwillingRegler/leitstand/lernen.js'
 import { prognoseGegenIst, summeSatz } from '../../../zwillingRegler/q2rest/prognoseIst.js'
@@ -24,7 +27,8 @@ const leerOder = (ok) => (s) => s == null || ok(s)
 const ohneDatum = (n) => `${NICHT_GELESEN}: ${n} ${n === 1 ? 'Zeile' : 'Zeilen'} mit leerem oder ungültigem Datum`
 export const NICHT_SICHTBAR = 'für dein Profil nicht sichtbar', NICHT_GELESEN = 'nicht gelesen'
 
-const REGEL = { rechnung_fehlt: 'Rechnung zur Woche fehlt', frist_droht: 'Frist droht', ln_fehlt: 'Leistungsnachweis fehlt', kette_schritt_wartet: 'Ein Schritt wartet', planaenderung: 'Plan geändert', ln_ruecklauf_zu_pruefen: 'Rücklauf zu prüfen',
+const REGEL = { planung_sakra_fehlt: 'Planungsassistent: Sakra fehlt im Team', planung_funktion_offen: 'Planungsassistent: Funktion ohne Person', ln_pruefscore: 'LN-Prüfscore: Nachweis weicht vom Plan ab', kraftstoff_plausibilitaet: 'Tankgeld prüfen', besetzung_abweichung: 'Besetzung weicht vom Sicherungsplan ab',
+  fahrgemeinschaft_problem: 'Problem bei einer Fahrgemeinschaft', unterkunft_fehlt: 'Unterkunft fehlt', unterkunft_leerstand: 'Unterkunft steht leer', statistik_massnahme: 'Maßnahme fällig', rechnung_fehlt: 'Rechnung zur Woche fehlt', frist_droht: 'Frist droht', ln_fehlt: 'Leistungsnachweis fehlt', kette_schritt_wartet: 'Ein Schritt wartet', planaenderung: 'Plan geändert', ln_ruecklauf_zu_pruefen: 'Rücklauf zu prüfen',
   fahrzeug_bedarf: 'Fahrzeug fehlt im Wochenplan', pflicht_vor_einsatz: 'Pflicht vor dem Einsatz', traeger_ohne_recht: 'Zuständige Person ohne Recht', schicht_offen: 'Schicht offen', dokument_auffaelligkeit: 'Auffälligkeit in einem Dokument',
   fahrzeug_tuev_laeuft_ab: 'TÜV wird fällig', aufnahme: 'Neue Aufnahme', ma_nicht_planbar: 'Person nicht planbar', stunden_ohne_lv: 'Stunden ohne Position im Leistungsverzeichnis', material_nicht_bereit: 'Material nicht bereit',
   upload_nachweis_eingegangen: 'Nachweis eingegangen', ln_zeitbefund_offen: 'Zeitbefund offen', aufgabe_ueberfaellig: 'Aufgabe überfällig', schicht_unbestaetigt: 'Schicht nicht bestätigt', schicht_ende: 'Schicht zu Ende',
@@ -37,7 +41,8 @@ const ART = { zuweisung_status: 'Antworten auf den Wochenplan', kraftstoff_freig
   ist_abweichung: 'Ist weicht vom Plan ab', nachweis_eingereicht: 'Nachweis eingereicht', unterkunft_abgewaehlt: 'Unterkunft abgewählt', ln_mail_fehlt: 'E-Mail zum Leistungsnachweis fehlt', kraftstoff_nachricht: 'Nachricht zum Tankbeleg',
   schicht_ohne_ersatz_eskalation: 'Schicht ohne Ersatz, weitergereicht', dispo_nachricht: 'Nachricht der Disposition', fz_tuev: 'TÜV wird fällig', zwilling_kette_woche_fehlt: 'Wochenmessung fehlt', aufgabe_zugewiesen: 'Aufgabe zugewiesen',
   fz_protokoll: 'Fahrzeugprotokoll eingegangen', tankbeleg_doppelt: 'Möglicher Doppelbeleg', tagesbericht_vertretung: 'Vertretung beim Tagesbericht', geld_autopilot_lexoffice_hinweis: 'Hinweis zur Rechnung', aufgabe_rueckmeldung: 'Rückmeldung zur Aufgabe' };
-const name = (woerter, code) => woerter[code] || (code ? 'Weitere Art: ' + code.replace(/_/g, ' ') : 'Ohne Angabe der Art')
+/** Le nom du signal (signalName.js, la seule source), sinon celui d'ici : les règles des trois assistants et les faits qui ne sont pas des signaux. */
+const name = (woerter, code) => (woerter === ART && ZWEI_STAENDE[code] ? sorteName(code) : woerter === REGEL && /^(planung_|ln_pruefscore)/.test(code || '') ? null : woerter === REGEL ? regelName(code) : bekannterName(code)) || woerter[code] || (code ? 'Weitere Art: ' + code.replace(/_/g, ' ') : 'Ohne Angabe der Art')
 
 /** ① ② La chaîne de l'heure, ses corrections, la prévision d'une semaine gardée par l'app. */
 function ketteBauen(r, montag) {

@@ -128,7 +128,7 @@ import {
 import { lohnZeilenAus, lohnAnomalien, lohnBlocker as lohnBlockerVon } from "../pruefassistent.js";
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
 import { neuesDokument, kpiBlock, tabelleBlock, textBlock } from "../../../lib/export/dokument.js";
-import { erzeugePremiumPdf } from "../../../lib/export/pdf.js";
+import { erzeugePremiumPdf } from "../../../lib/export/pdf.js"; import { exportGesagt } from "../exportGesagt.js";
 import { erzeugePremiumExcel } from "../../../lib/export/excel.js"; import { bussgeldAbzugAn } from "../../fuhrpark/bussgeld.js"; import { abzugSperreVon, lohnSperreVon, LOHN_QUELLEN } from "../abzugSperre.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // T07
 import { exEuro, exStundenDez, dateiName, lohnDateiname, csvMitBom } from "../../../lib/export/brand.js"; import LohnEinstellungen from "../einstellungen/LohnEinstellungen.jsx"; import { lohnEinstellungenAn } from "../einstellungen/repository.js";   // LOHN-EINSTELLUNGEN T1 (14.11.2026) : Reiter nur unter read_from["lohn:einstellungen"] = "ein"
 import { mitarbeiterVerlaufDokument } from "../export.js"; import { LOHN_BRUTTO_HINWEIS, bruttoHinweisAn } from "../bruttoHinweis.js";   /* P24 (lohn:brutto_hinweis) */ import { geprueftSchreiben } from "../stammdatenRueckleser.js"; import AzkAuszahlungFelder from "./AzkAuszahlungFelder.jsx"; import VmaAussendienstFeld from "./VmaAussendienstFeld.jsx"; import AzkModusJeMa from "./AzkModusJeMa.jsx"; import FeiertageListe from "./FeiertageListe.jsx"; import { StammdatenSchreiben } from "./nachweis/stammdatenSchreiben.js"; import AzkMonatsentscheid from "./AzkMonatsentscheid.jsx"; import { useAzkAuszahlung, AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js"; import { lohnMonatZeileRechner, geldMonateVon } from "../lohnMonatRezept.js"; import { lohnAusgleichBauer } from "../lohnMonatQuelle.js"; import { kategorienJeMaBauer, lohnEinsaetzeAus, lohnMonatKonfig, lohnMonatArgumente, ausgleichArgument, useLohnStatusMap, lohnZaehltMarkiert } from "../lohnMonatQuelle.js"; import { istUnentschieden } from "../../zeitbefund/logic.js"; import { lohnZeileSchluessel, lohnZeileFreigabeId, lohnZeileAnzeigeKey } from "../lohnGruppeMaId.js"; import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";   // EXT-15 · B-13 (K1E-17) · ZF-04 : istUnentschieden (l'import AVANT le commentaire, train 24) ; 12.11 abschluss-ln-box : lnVorbereitetNurAufWunsch (ligne neutre)
@@ -870,7 +870,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const ausg = ladeCsv(datei, inhalt); if (schalterAn(FIX_GROS1) && !(await ausgabeGelungen(ausg, exportFehler))) return;   // gros-1 n°6 : AN = la trace après la sortie
     exportSpur("csv", { modul: "Lohn-Monat", monat: mk, datei,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
-    toast && toast(tt("Lohn-CSV exportiert"));
+    exportGesagt(toast, tt("Lohn-CSV exportiert"), auswahl);
    } catch (e) { exportFehler(e); }
   };
   // ============================================================
@@ -922,7 +922,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const ausg = ladeCsv(datei, inhalt); if (schalterAn(FIX_GROS1) && !(await ausgabeGelungen(ausg, exportFehler))) return;   // gros-1 n°6 : AN = la trace après la sortie
     exportSpur("datev", { modul: "Lohn-Monat", monat: mk, datei,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
-    toast && toast(tt("DATEV-Export erstellt"));
+    exportGesagt(toast, tt("DATEV-Export erstellt"), auswahl);
    } catch (e) { exportFehler(e); }
   };
 
@@ -953,7 +953,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     const ausg = ladeCsv(datei, inhalt); if (schalterAn(FIX_GROS1) && !(await ausgabeGelungen(ausg, exportFehler))) return;   // gros-1 n°6 : AN = la trace après la sortie
     exportSpur("gesamt", { modul: "Lohn-Monat", monat: mk, datei, erstellt,
       mitarbeiter: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
-    toast && toast(tt("Gesamt-Datei exportiert (Lohn und Abgerechnet)"));
+    exportGesagt(toast, tt("Gesamt-Datei exportiert (Lohn und Abgerechnet)"), auswahl);
    } catch (e) { exportFehler(e); }
   };
 
@@ -1009,7 +1009,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       await erzeugePremiumPdf(dok);
       exportSpur("pdf", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "pdf", mk),
         mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
-      toast && toast(tt("PDF exportiert"));
+      exportGesagt(toast, tt("PDF exportiert"), A0);
     } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
   const excel = async () => { { const g = einmal(gesteZustand, schalterAn(FIX_GROS1), "excel", () => excel()); if (g) return g; } if (abzugGesperrt()) return;   // gros-1 n°18 · M3 08.12 n°10
@@ -1037,7 +1037,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       });
       exportSpur("excel", { modul: "Lohn-Monat", monat: mk, datei: dateiName("Lohn", "xlsx", mk),
         mitarbeiter: A0.rows.length, ohneFreigabe: A0.ohneFreigabe.length }, { toast });
-      toast && toast(tt("Excel exportiert"));
+      exportGesagt(toast, tt("Excel exportiert"), A0);
     } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
 
@@ -1659,7 +1659,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
     // `ref` le porte, sinon la ligne ne dirait pas de qui la paie est sortie.
     exportSpur("csv", { modul: "Mitarbeiter-Verlauf", mitarbeiter: name, zeitraum: spanne,
       datei, zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { inhalt, toast });
-    toast && toast(tt("Verlauf-CSV exportiert"));
+    exportGesagt(toast, tt("Verlauf-CSV exportiert"), auswahl);
     }; if (schalterAn(FIX_GROS1)) { ausgabeGelungen(ausg, verlaufExportFehler).then((ok) => { if (ok) verlaufSpur(); }); return; } verlaufSpur();
   };
   function verlaufExportFehler(e) { console.warn("[lohn] Verlauf-Export", e); toast && toast(tt("Export fehlgeschlagen"), "err"); }
@@ -1778,7 +1778,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       exportSpur("pdf", { modul: "Mitarbeiter-Verlauf (Uebersicht)", mitarbeiter: name,
         zeitraum: periodenKey(anker, periode),
         zeilen: auswahl.rows.length, ohneFreigabe: auswahl.ohneFreigabe.length }, { toast });
-      toast && toast(tt("PDF exportiert"));
+      exportGesagt(toast, tt("PDF exportiert"), auswahl);
     } catch { toast && toast(tt("Export fehlgeschlagen"), "err"); }
   };
   // 27.10.2026 (Inhaber, via Koordinator) — UNE RÈGLE PARTOUT : le Ziel d'une

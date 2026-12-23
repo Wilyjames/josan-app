@@ -118,6 +118,7 @@ Pour le lancer en production, lecture seule :
 - **Base neuve** : au premier jour, l'app crée ses ordres un par un (52 dans le banc). Un seul appel groupé serait mieux ; confié à C2-VITESSE par COORD2.
 - **Relecture** : MITTEL doit relire ses 30 lignes.
 - **Test rouge ancien** : `ablaeufe-v2-1216.test.js` cite `PlanungsPanel.jsx:293`, une ligne vide. Rouge aussi avec le code en production.
+- **Quatre rouges venus de h97b** (cc6d009ed1c seul les a déjà) : `innen-real-1220`, `innen-w3-1222`, `univers-nur-bild-aus-1220`, `kern-seite` (clé `css:v2_ueberschriften_1222` absente de la liste).
 
 ## Venu en plus, hors des 76
 Sicherungspläne (Projektierung), Prüfung der Einsatzleitung, Planungsfälle, Dossiers, numéros d'Akte.

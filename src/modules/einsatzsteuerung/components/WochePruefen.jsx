@@ -59,7 +59,7 @@ function WochePruefenLauf({ week, weeks, sd, verf, antraege, qualis }) {
     week, weeks, sd, verf, antraege,
     dokumente: {
       maDokumente: vw.laedt ? null : vw.maDokumente, dokumentTypen: vw.laedt ? null : vw.dokumentTypen,
-      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(qualis) ? qualis : null,
+      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(qualis) ? qualis : null, maFunktionen: vw.laedt ? null : vw.maFunktionen,
     },
     jetzt: new Date().toISOString(),
   }), [week, weeks, sd, verf, antraege, qualis, vw]);
@@ -74,7 +74,7 @@ export default function WochePruefen({ week = null, weeks = null, sd = null, ver
       {!offen
         ? <button type="button" className="btn-ghost sm" data-anker="zwilling.woche.pruefen" onClick={() => setOffen(true)}>🧪 {tt(WOCHE_PRUEFEN_TEXT.KNOPF)}</button>
         : <>
-          <button type="button" className="btn-ghost sm" data-anker="zwilling.woche.schliessen" onClick={() => setOffen(false)}>✕</button>
+          <button aria-label={tt("Schließen")} type="button" className="btn-ghost sm" data-anker="zwilling.woche.schliessen" onClick={() => setOffen(false)}>✕</button>
           <WochePruefenLauf week={week} weeks={weeks} sd={sd} verf={verf} antraege={antraege} qualis={qualis} />
         </>}
     </section>

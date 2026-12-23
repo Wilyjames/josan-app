@@ -44,9 +44,9 @@ function dokument(k, d, typ) {
   const S = schichtenVon(k, d.mitarbeiterId, { ab: aus || ungueltig || !ablauf ? k.tag : null });
   // les Schichten que l'échéance touche : celles d'après le dernier jour valable
   const betroffen = S && stufe !== "gueltig" && stufe !== "ungeprueft" ? S.filter((s) => aus || ungueltig || s.datum > ablauf) : null;
-  // un document échu n'arrête une Schicht que si l'app l'exige pour elle (sa porte de planification) ; pas su : la règle d'avant, prudente
+  // 23.12. (ordre du Chef : ohne Sperre kein Blockieren) : un document échu n'arrête une Schicht que si la porte de planification la refuse ; porte pas lue : rien n'est dit bloqué, et la raison le dit
   const G = Array.isArray(k.gesperrt) ? new Set(k.gesperrt.filter((x) => txt(x.dok) === txt(d.id)).map((x) => `${txt(x.ma)}|${isoTag(x.datum)}|${x.kasten}`)) : null;
-  const alle = betroffen, betr = alle && k.sperreAus ? [] : alle && G ? alle.filter((s) => G.has(`${txt(d.mitarbeiterId)}|${s.datum}|${s.kasten}`)) : alle && alle.filter((s) => sperrt(k, typ, s) !== false), unnoetig = !!((G || k.sperreAus) && alle && alle.length && !betr.length);
+  const alle = betroffen, betr = alle && k.sperreAus ? [] : alle && G ? alle.filter((s) => G.has(`${txt(d.mitarbeiterId)}|${s.datum}|${s.kasten}`)) : alle && alle.filter((s) => sperrt(k, typ, s) === true), ungelesen = !G && !k.sperreAus && !!alle && alle.some((s) => sperrt(k, typ, s) === undefined), unnoetig = !!((G || k.sperreAus) && alle && alle.length && !betr.length);
   const im = betr && betr.length ? betr.length : 0, erste = im ? betr.map((s) => s.datum).sort()[0] : null;
   const g = (id, name) => k.geste(id, name, "dokumente", { bereich: "verwaltung" });
   return objekt({
@@ -54,12 +54,12 @@ function dokument(k, d, typ) {
     zustand: stufe === "gueltig" ? "ok" : (aus || ungueltig) && im ? "blockiert" : "offen",
     grund: stufe === "gueltig" ? (ablauf ? `Gültig bis ${deDatum(ablauf)}` : "Geprüft, ohne Ablaufdatum")
       : [ungueltig ? "Bei der Prüfung als ungültig markiert" : ablauf ? (n === 0 ? "Läuft heute ab" : aus ? `Abgelaufen, ${fristWort(k.tag, ablauf)}` : `Läuft ${fristWort(k.tag, ablauf)} ab`) : d.status === "unklar" ? "Prüfung unklar" : "Noch nicht geprüft",
-        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} dieser Woche betroffen`, unnoetig && (k.sperreAus ? "die Sperre ist aus, keine Schicht wird aufgehalten" : "für die Schichten dieser Woche nicht verlangt")],
+        im > 0 && `${im === 1 ? "1 Schicht" : `${im} Schichten`} dieser Woche betroffen`, unnoetig && (k.sperreAus ? "die Sperre ist aus, keine Schicht wird aufgehalten" : "für die Schichten dieser Woche kein Sperrgrund"), ungelesen && "ob das eine Schicht sperrt: nicht gelesen"],
     verantwortlich: stufe === "gueltig" ? null : "Verwaltung", frist: stufe === "gueltig" ? null : erste && (!ablauf || erste < ablauf || aus) ? erste : ablauf,
     stunden: im ? stundenSumme(betr.map((s) => s.stunden)) : null,
     links: [txt(d.mitarbeiterId) && `mitarbeiter:${txt(d.mitarbeiterId)}`, ...liste(im ? betr : []).map((s) => s.baustelle && `baustelle:${s.baustelle}`)],
     bedingungen: [bedingung("geprueft", "Geprüft", ungueltig ? "blockiert" : d.status === "geprueft"), bedingung("gueltig", "Heute gültig", !k.tag || (!ablauf && unklar) ? null : aus || ungueltig ? (im ? "blockiert" : false) : true),
-      bedingung("woche", "Gültig für alle Schichten der Woche", S == null ? null : im ? "blockiert" : true)],
+      bedingung("woche", "Gültig für alle Schichten der Woche", S == null || ungelesen ? null : im ? "blockiert" : true)],
     fuenf: { geplant: verlangtWort(k, typ, schichtenVon(k, d.mitarbeiterId, { ab: k.tag })), getan: deDatum(d.ausgestelltAm) ? `Ausgestellt am ${deDatum(d.ausgestelltAm)}` : "Ausstellungsdatum nicht eingetragen",
       beweise: d.status === "geprueft" ? "Dokument geprüft" : "Dokument liegt vor", fehlt: stufe === "gueltig" ? "Nichts" : aus || ungueltig || ablauf ? "Neuer Nachweis" : "Prüfung" },
     gesten: stufe === "gueltig" ? [] : [(aus || ungueltig || woche || stufe === "bald") && g("erneuern", "Neuen Nachweis hinterlegen"), unklar && !ungueltig && g("pruefen", "Dokument prüfen")],

@@ -156,7 +156,7 @@ export const ZP_CSS = `
 .zp-band-gesten{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
 @container zp (max-width:760px){.zp-band{grid-template-columns:minmax(0,1fr)}}
 @container zp (max-width:560px){.zp-band-gesten>.zp-aktion:not([data-art=leise]){flex:1 1 100%}}
-.zp-impakt{display:block;gap:0;margin:10px 0 0;border:1px solid var(--linie-weich);border-radius:14px;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 6%,var(--flaeche)),var(--flaeche) 60%);text-align:left;width:100%;flex:1 1 100%}
+.zp-impakt{grid-column:1/-1;display:block;gap:0;margin:10px 0 0;border:1px solid var(--linie-weich);border-radius:14px;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 6%,var(--flaeche)),var(--flaeche) 60%);text-align:left;width:100%;flex:1 1 100%}
 .zp-impakt-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;min-height:48px;padding:8px 14px;cursor:pointer;list-style:none}
 .zp-impakt-sum::-webkit-details-marker{display:none}
 .zp-impakt-sum:focus-visible{outline:2px solid var(--akzent);outline-offset:2px;border-radius:14px}

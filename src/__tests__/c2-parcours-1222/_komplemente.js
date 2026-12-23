@@ -7,6 +7,24 @@
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // C2-EINSTELLEN W8 (standardwerte:rechnen_1223, AUS : aucun champ *Standard, budgetStandard rend 0) : un prix, un minimum ou un budget absent prend le Standardwert, marqué.
+    ["<td className=\"r mono\">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:\"–\")}</td>", "<td className=\"r mono\">{a.mindest??\"–\"}</td>"],
+    ["<td className=\"r mono\">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:\"–\"}</td>", "<td className=\"r mono\">{a.preis?euro(a.preis):\"–\"}</td>"],
+    ["  const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;", "  const budget=+sd.fuelBudget||0;"],
+    ["l={budget?`Budget ${euro(budget)}${budgetStd?\" (Standardwert)\":\"\"}`:\"Budget (Parameter)\"}", "l={budget?`Budget ${euro(budget)}`:\"Budget (Parameter)\"}"],
+    ["t+=`\\n${tt(\"Budget\")}${budgetStd?\" (Standardwert)\":\"\"} ${euro(budget)}:", "t+=`\\n${tt(\"Budget\")} ${euro(budget)}:"],
+    [" import { budgetStandard } from \"../modules/standardwerte/katalog.js\"; import { useStandardwerte } from \"../modules/standardwerte/repository.js\";", ""],
+    ["const stdWerte=useStandardwerte(),inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf,stdWerte]);", "const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);"],
+    // C2-EINSTELLEN K2 (23.12.2026, glocke:weg_ehrlich_1223, AUS : sicheresZiel) : la cloche ouvre la chose dont elle parle ; le menu réel (lot 3 d'A5).
+    [" import { glockeWegAn, glockeOeffnen, glockeNachWechsel, glockeNachWechselMerken } from \"../modules/notifications/glockeWeg.js\";", ""],
+    ["onOpen={glockeKlick} droles={props.droleList} onAnderes={(n,p)=>{if(n)glockeNachWechselMerken(p,n);props.onProfilWaehlen(p);}}/>", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}/>"],
+    ["const glockeKlick=(n)=>glockeWegAn()?glockeOeffnen(n,{drole,menu:allow,droles:props.droleList,hauptprofil:props.account&&props.account.drole,name:(v)=>NAVG.flatMap(g=>g[1]).find(x=>x[0]===v)?.[1]},{oeffne:oeffneZiel,wechsle:props.onProfilWaehlen,toast:props.toast,frage,tt}):(glockeNeuLesen(n,{abfragen:queryClient}),oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow})));useEffect(()=>{const n=glockeNachWechsel(drole);if(n)glockeKlick(n);},[drole]);", ""],
+    ["onProfilWaehlen={chooseDrole} vertretung={vertretungHeute} ", ""],
+    // K3 (rollen:vertretung_menue_1223, AUS : la liste du compte, le même tableau) : le profil remplacé aujourd'hui.
+    [" import { useVertretungHeute, mitVertretung } from \"../modules/vertretung/vertretungHeute.js\"; import VertretungStreifen from \"../modules/vertretung/VertretungStreifen.jsx\";", ""],
+    ["const droleListEigen=useMemo(()=>droleListe(account),[account]);const vertretungHeute=useVertretungHeute(account,droleListEigen);const droleList=useMemo(()=>mitVertretung(droleListEigen,vertretungHeute),[droleListEigen,vertretungHeute]);", "const droleList=useMemo(()=>droleListe(account),[account]);"],
+    ["droleList:droleListEigen,akte", "droleList,akte"],
+    ["<VertretungStreifen vertretung={props.vertretung} drole={drole} eigenes={props.account&&(props.droleList||[]).includes(props.account.drole)?props.account.drole:(props.droleList||[])[0]} onWechsel={props.onProfilWaehlen}/>", ""],
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
     ["frischDann(week,()=>uebAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "uebAusfuehren(bg)"],
     ["frischDann(week,()=>dupAusfuehren(bg),(t)=>toast(tt(t),\"warn\"))", "dupAusfuehren(bg)"],
@@ -125,12 +143,26 @@ export const ROLLEN16_APP = Object.freeze([
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
   Object.freeze(["nachGsmrAbgleich, kastenForm as form } from \"../modules/rueckgaengig/gsmrGleich.js\"; import { useBogenEscape } from \"../modules/einsatzsteuerung/bogenEscape1223.js\"; import { ", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import ErsatzSuchenLinks from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
   Object.freeze(["     verankerRef.current=weeks;setWi", "     setWi"]),
   Object.freeze(["    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===t", "    setWi(weeks.findIndex(x=>x.tag===t"]),
+  Object.freeze(["p} antraege={props.antraege}/>", "p}/>"]),
+  Object.freeze([" oeffneZiel={allow.includes(\"plan\")?oeffneZiel:null}", ""]),
+  Object.freeze(["abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap,abwC),[week,bestC.statusMap,abwC]),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st===\"abgelehnt\")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */", "bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);"]),
+  Object.freeze(["${tt(\"bestätigt\")} · ${SZ.geplant} ${tt(\"geplant\")}`} v={SZ.bestaetigt", "(${tt(\"zählend\")})`} v={S?S.schichten:0"]),
+  Object.freeze(["${tt(\"bestätigt\")} · ${fmtH(SZ.nettoGeplant)} ${tt(\"geplant\")}`} v={fmtH(SZ.nettoBestaetigt)", "(${tt(\"zählend\")})`} v={S?fmtH(S.net):\"0:00\""]),
   Object.freeze(["filter(m=>m&&(+(m.tag??0))===d).map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();   // A1 23.12 : le matériel du JOUR, comme la carte le montre", "map(m=>m.name)].map(x=>clean(x)).join(\" \").toLowerCase();"]),
   Object.freeze([" role=\"status\">{nurLuecken&&!hasFilter?tt(\"Keine unvollständige Schicht in dieser Woche.\"):tt(\"Keine Schicht dieser Woche passt zu Suche und Filter.\")}", ">—"]),
   Object.freeze(["useBogenEscape([[\"wochenplan.soll-bogen\",sollBogen,setSollBogen],[\"wochenplan.schichten-bogen\",spurBogen,setSpurBogen],[\"kasten.uebertragen-bogen\",uebBogen,setUebBogen],[\"wochenplan.duplizieren-bogen\",dupBogen,setDupBogen]]); ", ""]),
   Object.freeze(["useBogenEscape([[\"kette.fenster\",ersatzKette,setErsatzKette],[\"plan.schicht-detail\",zDetail,setZDetail]]);", ""]),
+  Object.freeze([",ohneWeg=[],luecken=neueLuecken();   /* A1 23.12 : ce qui manque, nommé (kostenLuecken1223.js) */", ";"]),
+  Object.freeze(["{const wer=clean(pd.abgerechnet)||clean(pd.gemeldet);if(wer)luecken.satz.push(wer);return;}", "return;"]),
+  Object.freeze(["else luecken.satz.push(m.name);", ""]),
+  Object.freeze([",ukVertraege)||0)/tageImMonat;if(!mieteBekannt(t.unterkunft,ukVertraege,dd))lueckeMerken(luecken,\"miete\",t.unterkunft.name||\"Unterkunft\",ukVertragQ.isSuccess)", ")||0)/tageImMonat"]),
+  Object.freeze(["{lueckeMerken(luecken,\"weg\",m.name,distQ.isSuccess);ohneWeg.push({name:m.name,km:null,grund:dist.grund});return;}", "return;"]),
+  Object.freeze(["[...wege,...ohneWeg]", "wege"]),
+  Object.freeze(["luecken,kosten:mitLueck", "kosten:schichtKost"]),
+  Object.freeze(["},luecken)", "})"]),
   Object.freeze(["const gelungen=plan.gelungen(v,plan.schritte.map(x=>setP(bi,x.pi,d,x.feld,x.wert)===true));if(!gelungen)return", "plan.schritte.forEach(x=>{setP(bi,x.pi,d,x.feld,x.wert);})"]),
   Object.freeze(["(gelungen,", "(v,"]),
   Object.freeze(["// `form` : la forme stockée, sans la date du dernier changement (rueckgaengig/gsmrGleich.js, A1 23.12).", "const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);"]),
@@ -139,10 +171,43 @@ export const A1_APP = Object.freeze([
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete z", "tp:\"\",ap:\"\"});delete z"]),
   Object.freeze(["tp:\"\",ap:\"\",pnr:\"\",shareId:\"\",sap:\"\"});delete D", "tp:\"\",ap:\"\"});delete D"]),
   Object.freeze(["lk.length===1?tt(\"fehlt\"):", ""]),
+  Object.freeze(["const uv=unvollstaendig(k,tk.luecken);", ""]),
+  Object.freeze(["data-anker=\"kasten.tageskosten\" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.betrag==null?z.text:euro(z.betrag)}${z.grund?\" — \"+z.grund:\"\"}`).concat(lueckenNamen(tk.luecken)", "title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?\" — \"+z.grund:\"\"}`"]),
+  Object.freeze([" style={uv?{color:\"var(--st-warn)\"}:undefined}>{uv?tt(uv.kurz", ">{k.betrag==null?tt(\"unbekannt\""]),
+  Object.freeze(["uv&&(uv.rest||k.betrag>0)", "k.fehlend.length>0"]),
+  Object.freeze(["[uv.rest,k.betrag>0?`${tt(\"bisher bekannt\")} ${euro(k.betrag)}`:\"\"].filter(Boolean).join(\" · \")", "`${tt(\"ohne\")} ${k.fehlend.map(f=>tt(f.name)).join(\", \")}`"]),
+  Object.freeze(["{oeffneZiel&&tk.luecken.satz.length>0&&<button type=\"button\" className=\"btn ghost sm\" data-anker=\"kasten.satz-eingeben\" title={tk.luecken.satz.join(\", \")} onClick={()=>oeffneZiel({view:\"loehne\",name:tk.luecken.satz[0]})}>{tt(\"Satz eingeben\")}</button>}", ""]),
+  Object.freeze(["wegSumme.fehlend.length?tt(\"mindestens\")+\" \":\"\"}${", ""]),
+  Object.freeze(["t,data.weeks)", "t)"]),
   Object.freeze(["const ohneSatz=new Set(EV.filter(x=>x.net>0&&statusWirkung(x.status).lohn&&!(rateFor(data.stammdaten,personDerZelle(data.stammdaten,{gemeldet:x.name,maId:x.maId}).ma?.id,x.funktion,dayDate(week.monday,x.tag))>0)).map(x=>namensSchluessel(x.name))).size;   /* A1 23.12 : une personne sans Stundensatz compte 0 € dans l estimation ; le montant ne change pas, le bandeau le DIT */", ""]),
   Object.freeze(["ohneSatz?<span data-anker=\"wochenplan.lohn-ohne-satz\" style={{color:\"var(--st-warn)\"}}> {tt(\"· nicht vollständig: Stundensatz fehlt bei\")} {ohneSatz} {ohneSatz===1?tt(\"Person\"):tt(\"Personen\")}</span>:null}{", ""]),
   Object.freeze(["ebene+\"|\"+z.code+\"|\"+z.text", "code"]),
+  Object.freeze(["(kp.betrag!=null||(tk.strecken||[]).length)", "kp.betrag!=null"]),
+  Object.freeze([",fehlt=ges.fehlend.length", ""]),
+  Object.freeze(["if(km.betrag==null)return null;", ""]),
+  Object.freeze(["?`${km.fehlend.length?tt(\"mindestens\")+\" \":\"\"}${Stri", "?`${Stri"]),
+  Object.freeze(["{`${km.fehlend.length?tt(\"mindestens\")+\" \":\"\"}${Stri", "{`${Stri"]),
+  Object.freeze(["fehlt?`${tt(\"unvollständig: Kosten fehlen für\")} ${fehlt} ${fehlt===1?tt(\"Schicht\"):tt(\"Schichten\")} · ${tt(\"bisher bekannt\")} ${euro(ges.betrag)}`:", ""]),
+  Object.freeze(["ges.betrag==null", "!posten2.length"]),
   Object.freeze(["f>0)", "f)"]),
+  Object.freeze([",SZ=useMemo(()=>schichtZahlen(week,abwP),[week,abwP])", ""]),
+  Object.freeze(["{`${tt(\"Schichten\")} ${tt(\"geplant\")} · ${SZ.bestaetigt} ${tt(\"bestätigt\")}`}", "\"Schichten\""]),
+  Object.freeze(["{`${tt(\"Netto-Stunden\")} ${tt(\"geplant\")} · ${fmtH(SZ.nettoBestaetigt)} ${tt(\"bestätigt\")}`}", "\"Netto-Stunden\""]),
+  Object.freeze(["n,oeffneZiel=null}", "n}"]),
+  Object.freeze(["filter(v=>!(oeffneZiel&&v.text===\"Ersatz suchen oder Team umstellen\")).", ""]),
+  Object.freeze(["{(a.typ===\"urlaub\"||a.typ===\"krank\")&&st!==\"abgelehnt\"&&st!==\"storniert\"&&oeffneZiel&&(a.bis||a.von||\"\")>=ft3Heute(ft3())&&<ErsatzSuchenLinks antrag={a} einsaetze={gemerkt(data,\"antraege.ersatz\",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>/* A1 23.12 : la ligne mène à la Schicht, et reste après la confirmation */}", ""]),
+  Object.freeze(["useEffect(()=>satzZiel&&satzZiel.name?inSichtHalten(()=>sucheRef.current):undefined,[satzZiel&&satzZiel.t]);", ""]),
+  Object.freeze([",wochen=null", ""]),
+  Object.freeze(["const mat=materialDesTages(week,b,d,wochen,tt).map(esc).join(\" · \");", ""]),
+  Object.freeze(["(mat?\"<div class=logi style=margin-top:5px>📦 \"+tt(\"Material\")+\": \"+mat+\"</div>\":\"\")+", ""]),
+  Object.freeze(["import { inSichtHalten } from \"../lib/navigation/inSichtHalten.js\";import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st===\"abgelehnt\")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */", ""]),
+  Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { materialDesTages } from \"../lib/planMaterial1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["import { schichtZahlen } from \"../lib/schichtZahlen1223.js\";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["data-anker=\"kasten.tageskosten\" title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?\" — \"+z.grund:\"\"}`).concat(lueckenNamen(tk.luecken)", "title={kostenZeilen(k,{tt}).map(z=>`${z.name}: ${z.text}${z.grund?\" — \"+z.grund:\"\"}`"]),
+  Object.freeze(["import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from \"../modules/einsatzsteuerung/kostenLuecken1223.js\";", ""]),
+  Object.freeze(["[uv.rest,k.betrag!=null?`${tt(\"bisher bekannt\")} ${euro(k.betrag)}`:\"\"].filter(Boolean).join(\" · \")", "`${tt(\"ohne\")} ${k.fehlend.map(f=>tt(f.name)).join(\", \")}`"]),
+  Object.freeze(["uv&&(uv.rest||k.betrag!=null)", "k.fehlend.length>0"]),
 ]);
 // A1 ENDE
 // MA-TELEFON (23.12, c4/app-ma-1223) : corrections SANS clé des demandes du Mitarbeiter (« wartet auf Netz », période), prouvées par antraege/__tests__/ma-telefon-status-warten-1223
@@ -166,6 +231,20 @@ export const A5_APP = Object.freeze([
   Object.freeze(["maTeamStart, glockeNeuLesen }", "maTeamStart }"]),
   Object.freeze(["maAnkerSpringen(maZielAnker(z));glockeNeuLesen(n,{abfragen:queryClient});", "maAnkerSpringen(maZielAnker(z));"]),
   Object.freeze(["onOpen={(n)=>{glockeNeuLesen(n,{abfragen:queryClient});return oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow}));}}", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}"]),
+  // A5 lot 11 (23.12, « une semaine de Lohn », affichage seulement) : prouvé par lohn/__tests__/a5-lohn-monat-erklaert-brutto-1223
+  // A5 lot 12 (23.12, clé glocke:erledigt_sieben_1223, éteinte) : banc notifications/__tests__/a5-erledigt-sieben-1223
+  [" import ErledigtWaechter from \"../modules/notifications/components/ErledigtWaechter.jsx\"; import { glockenErledigt } from \"../modules/notifications/erledigtSieben1223.js\"; import { infoStandardAn } from \"../modules/notifications/infoStandard1223.js\";", ""],
+  [" wochen={infoStandardAn()&&data?data.weeks:null}", ""],   // lot 13, clé glocke:info_standard_1223, éteinte
+  ["<ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/>", ""],
+  ["glockenErledigt([\"au-eingegangen:\"+a.id]);", ""],
+  ["\"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from \"../modules/lohn/grundlageTeile.js\"; import { lohnKarteFic", "\"; import { lohnKarteFic"],
+  ["      sub=\"Geringfügig ", "      sub=\"Bloc 12: Geringfügig "],
+  ["onto)\" sub=\"Das Stundenko", "onto)\" sub=\"Inhaber 27.10.2026: das Stundenko"],
+  ["htraege>0); const teile=grundlageCsvSpalten(rows); let out=\"Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;\"+teile.kopf+\"Brutto;Abger", "htraege>0); let out=\"Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abger"],
+  [".toFixed(2),...teile.werte(v),v.brutto.toF", ".toFixed(2),v.brutto.toF"],
+  ["g)}</span>}{grundlageTeile(v).map(t=><span key={t.feld} className=\"wchip\" data-testid={`lohn-teil-${t.feld}`} style={{marginLeft:6}}>{tt(t.text)} {euro(t.betrag)}</span>)}{grundlageTage(v).map(t=><span key={t.art} className={`wchip ${t.ton}`} style={{marginLeft:6,...(t.ton===\"amber\"?{color:AMBER_LESBAR}:{})}}>{t.bild} {t.n} {tt(t.art)}</span>)}{(v.katTage||", "g)}</span>}{(v.katTage||"],
+  ["tt(\"Summe\")}{grundlageTeile(grundlageTeileSumme(rows)).map(t=><span key={t.feld} className=\"wchip\" data-testid={`lohn-teil-summe-${t.feld}`} style={{marginLeft:6}}>{tt(t.text)} {euro(t.betrag)}</span>)}{tot.katBetrag>0&&<span className=\"wchip\" style={{marginLeft:6}}>{tt(\"Abw. bez.\")} {euro(tot.katBetrag)}</span>}</td><td cla", "tt(\"Summe\")}</td><td cla"],
+  ["    <Sec rf=\"no-print\" n=\"LO\" t={`L", "    <Sec n=\"LO\" t={`L"],
 ]);
 // A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
 //  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
@@ -229,11 +308,62 @@ export const A6_APP = Object.freeze([
   Object.freeze(["ssName=\"r\">{o.ohne>0&&!(o.lohn>0)?tt(\"nicht berechenbar — Lohn fehlt\"):<>{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className=\"muted\" style={{display:\"block\"}}>{tt(\"Lohn fehlt für\")} {stunden(o.ohne)}</small>}</>}</td></tr>)", "ssName=\"r\">{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}</td></tr>)"]),
   Object.freeze(["de\")}</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Ant", "de\")}</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Ant"]),
   Object.freeze(["onatlich\"):anzeigeTag(a.datum)}</span>", "onatlich\"):a.datum}</span>"]),
+  Object.freeze(["selM:selW}.csv`,\"\\uFEFF\"+csvDeutsch(out),\"text/csv\")", "selM:selW}.csv`,\"\\uFEFF\"+out,\"text/csv\")"]),
+  Object.freeze(["const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace(/^(?=[=+@])/,\"'\").replace(", "const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace("]),
+]);
+// C2-JAHRESWECHSEL (23.12, c2/jahreswechsel-1223) : corrections SANS clé des dates et des semaines autour du 31.12., prouvées par jahreswechsel-1223/.
+// Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const C2_JAHRESWECHSEL_APP = Object.freeze([
+  Object.freeze(["eekTag, nachWoche, jahrOhneAngabe, week", "eekTag, week"]),
+  Object.freeze(["nd,today0());verankerRef.current=nd.weeks;setWi(", "nd,today0());setWi("]),
+  Object.freeze(["la plus proche", "celle du lundi"]),
+  Object.freeze(["jahrOhneAngabe(Number(m[1]),Number(m[2]),week&&week.monday);   // C2 23.12 : « 02.01. » in der KW 53 ist 2027, nicht der (geschlossene) Januar 2026", "(()=>{const mo=week&&week.monday?revDate(week.monday):null;return mo?mo.getFullYear():null;})();"]),
+  Object.freeze(["nachWoche(b.tag,a.tag", "String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)"]),
+  Object.freeze(["berlinDatum(mon)+\" – \"+berlinDatum(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6,12", "mon.toLocaleDateString(activeLocale())+\" – \"+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale("]),
+  Object.freeze(["    +\"<div class=foot>Erstellt am \"+berlinDatum(now)+\" · Josan-Bahnbetrieb · D", "    +\"<div class=foot>Erstellt am \"+now+\" · Josan-Bahnbetrieb · D"]),
 ]);
 /** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
 const A6_ERST = Object.freeze([
   Object.freeze(["l=\"Wocheneinsätze mit Erlös\"", "l=\"mit Erlös\""]),
   Object.freeze(["l=\"Wocheneinsätze noch ohne Erlös\"", "l=\"noch ohne Erlös\""]),
+]);
+/** C2-SPERRE (23.12.2026), sans clé, prouvé par c2-sperre-1223 : hors App.jsx (App.jsx : SPERRE_APP), [aujourd'hui, avant]. */
+export const SPERRE_1223 = Object.freeze({
+  "src/modules/zwillingRegler/verhalten/AppZwilling.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
+  "src/modules/v2/ansicht/libellen/PlanAbdeckung.jsx": Object.freeze([Object.freeze([" maFunktionen: (vw && vw.maFunktionen) || null,", ""])]),
+});
+
+/** 23.12.2026 (C2-BAUSTELLE-GANZ) : A-Nr. / Projekt-Nr. füllt leere Felder, Marken « Übertragen » vidées, Abwesenheiten für « Dein Stand » — nos fragments exacts d'App.jsx, retirés avant de comparer à la base. */
+export const BAUSTELLE_GANZ_APP = Object.freeze([
+  ["erledigteMarken, ", ""],
+  ["{ planAusProjekt } from \"../modules/projekte/planFelder1223.js\"; import ", ""],
+  ["/* 23.12.2026 : alle anderen geplanten Tage haben es, die Marke « geändert » ist erledigt */ const uebMk=`${week.tag}|${bi}|${von}`,uebAlt=uebGeaendert.current.get(uebMk);const uebWeg=uebAlt&&uebZielTage(week.blocks[bi],von,\"alle\").every(d=>ziele.includes(d))?erledigteMarken(uebAlt,posten,vorher||week.blocks[bi]):[];uebWeg.forEach(x=>uebAlt.delete(x)); ", ""],
+  [",marken:uebWeg.length?[uebMk,uebWeg]:null", ""],
+  ["marken){const m=uebGeaendert.current.get(u.marken[0])||new Set();u.marken[1].forEach(x=>m.add(x));uebGeaendert.current.set(u.marken[0],m);} if(u.", ""],
+  ["/* 23.12.2026 : A-Nr. / Projekt-Nr. saisie, les champs vides viennent du projet (planFelder1223.js) */ const setNummer=async(bi,d,f,v)=>{await setDay(bi,d,f,v);if(nurLesen||!clean(v))return;const tg=week.blocks[bi]&&week.blocks[bi].days[d];await planAusProjekt({tag:tg,feld:f,wert:v,tt,melden:(t)=>toast(t),schreiben:(neu)=>{mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(!D||clean(D[f])!==clean(v))return;for(const k of Object.keys(neu))if(!clean(D[k]))D[k]=neu[k];});Object.keys(neu).forEach(k=>uebMerken(bi,d,\"info:\"+k));}});}; ", ""],
+  ["(v)=>setNummer(bi,d,\"a", "(v)=>setDay(bi,d,\"a"],
+  ["(v)=>setNummer(bi,d,\"p", "(v)=>setDay(bi,d,\"p"],
+  ["olve(setNummer(zDetail", "olve(setDay(zDetail"],
+  ["oUnread,abs,istSakra", "oUnread,istSakra"],
+  [" import { useRechnregEineQuelle } from \"../modules/ln/useRechnregEineQuelle1213.js\";", ""],
+  ["const regZ=useRechnregEineQuelle(rechnreg);/* 23.12.2026 : Zahlungseingang aus dem LN-Management zählt auch hier */", ""],
+  ["fuelwk,rechnreg:regZ,ist", "fuelwk,rechnreg,ist"],
+  ["fuelwk,regZ,ist", "fuelwk,rechnreg,ist"],
+  ["nr?(((regZ&&regZ.rows)", "nr?(((rechnreg&&rechnreg.rows)"],
+  ["const rows=((regZ&&regZ.rows)", "const rows=((rechnreg&&rechnreg.rows)"],
+  ["},[regZ,selM]", "},[rechnreg,selM]"],
+  ["regRows=((regZ&&regZ.rows)", "regRows=((rechnreg&&rechnreg.rows)"],
+  ["regAll={};((regZ&&regZ.rows)", "regAll={};((rechnreg&&rechnreg.rows)"],
+  ["const regBez=useRechnregEineQuelle(rechnreg);", ""],
+  ["rechnreg:regBez,anrs", "rechnreg,anrs"],
+  [".filter(x=>!istGutschrift(x)).filter(x=>(x.anr", ".filter(x=>(x.anr"],
+  ["{+v0.eingNetto>0?euro(v0.eingNetto):`${euro(v0.netto)} ${tt(\"netto, offen\")}`}", "{euro(v0.eingNetto)}"],
+  ["if(z.view===\"projekte\"&&z.projektId)import(\"../modules/projekte/projektZiel1223.js\").then((m)=>m.projektZielMerken(z.projektId),()=>{});", ""],
+]);
+
+/** A5 : la PREMIÈRE écriture du lot 3, complétée au lot 6 (glockeNeuLesen) — pour lire chaque commit à part. */
+const A5_ERST = Object.freeze([
+  Object.freeze(['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}']),
 ]);
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */
 export function vorParcours(pfad, quelle, { p7 = true } = {}) {
@@ -248,10 +378,15 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
+  }
+  for (const [neu, alt] of SPERRE_1223[pfad] || []) {
+    const n = s.split(neu).length - 1;
+    if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément C2-SPERRE trouvé ${n} fois : ${neu.slice(0, 80)}`);
+    s = s.replace(neu, () => alt);
   }
   return s;
 }

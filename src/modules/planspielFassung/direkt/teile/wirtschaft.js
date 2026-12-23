@@ -3,7 +3,7 @@
 import { magasin } from '../schluessel.js'
 import { merkVon } from '../hilfe/innenLauf.js'
 export const teil = {
-  name: 'wirtschaft', braucht: [], gern: ['Q'], liefert: ['WL', 'WM', 'WIRT'],   // `quellen` pose la Durchführung et la porte des confirmations (lib/woche.js) : calculés avant lui, les coûts sont faux
+  name: 'wirtschaft', behaelt: true, braucht: [], gern: ['Q'], liefert: ['WL', 'WM', 'WIRT'],   // `quellen` pose la Durchführung et la porte des confirmations (lib/woche.js) : calculés avant lui, les coûts sont faux
   // la somme par Baustelle (clé lohnkosten) n'est pas nommée ici, comme dans `kosten` : la garde de la paie ne l'admet pas ; elle suit au battement de 5 min, par sa table
   // les Zusagen (conf, conf2, wa), comme `kosten` : la même lecture sert aux deux, ils se relisent ensemble
   tabellen: [...magasin(['app:stammdaten', 'plan:*', 'state:conf', 'state:conf2', 'state:wa', 'state:erloeszuordnung', 'state:finanzen', 'state:fuelreq', 'state:fuelwk', 'state:fuhrpark', 'state:ist', 'state:kundenkataloge', 'state:material', 'state:nachtraege', 'state:personalakte', 'state:projekte', 'state:rechnreg', 'state:rechnungzuordnung', 'state:statistik', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln', 'state:tankbelegzuordnung', 'state:unterkunft', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:unterkunft_zuordnungen', 'state:verwaltung']),

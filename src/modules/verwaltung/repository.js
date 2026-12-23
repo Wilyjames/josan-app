@@ -21,7 +21,7 @@
 //  par un flux LOGGÉ (miroir de dokument_medizinisch_oeffnen, Art. 9 DSGVO).
 // ============================================================
 import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, sSeriell } from "../../lib/storage.js"; import { h3SicherGelesen, h3AkteZumTrennen, h3AkteFuerGeste, h3RegisterGeprueft, h3StatistikGeprueft, h3StatistikSicher } from "./sichereLesung.js"; import { austrittDokumenteMelden } from "./austrittDokumente.js"; import { akteNoetig } from "./akteNoetig.js";   /* H7 (42, PERF) · 04-13 : la Personalakte seulement si le compte peut la lire — fiche docs/schalter/perf-akte-nur-mit-recht.md, AUS par défaut */   // H3 (06.11.2026) : migrations du montage, lecture sûre
-import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
+import { torWache } from "../../lib/torwache.js"; import { ablaufBestandLesen, ablaufDrosselSchluessel, ablaufGedrosselt, ablaufDrosselMerken, ABLAUF_LOT_MAX } from "./ablaufBestand.js"; import { ablaufSperrtFrage, ERNEUERN_MA, NICHT_PLANBAR, NUR_ERINNERUNG } from "./ablaufSperrt1223.js"; // 26.10.2026 perf WP1 — même ligne : ce fichier est cité par numéro de ligne
 import { queryClient } from "../../data/queryClient.js"; import { kontoFolgtPerson, einheitBeiErsterBuchung } from "./urlaubEinheit.js"; import { urlaubRegelTageAn } from "../../lib/arbeitstage.js";   /* T44 · P1 P54 (d2) : le decompte d un compte suit SON unite, pas la cle seule — cle allumee sans conversion = ce compte reste lun-ven, et le cas « ne rien faire », defavorable a la personne, devient impossible par construction (M5, gsb5 point 4). Import pose sur une ligne EXISTANTE : ce fichier est cite par numero de ligne (4122) */
 // 28.09.2026 (F3) : le levier de lecture d'équipe, celui que System-Health pose.
 import { backendFuer } from "../../data/backendFlag.js";   import { d5EinSchreiber, d5SchreibZeile } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : dokument_typen hat EINE Hand (Spiegel/Tür), sobald schreib_zeile.verwaltung an ist — même ligne (fichier cité par numéro)
@@ -215,7 +215,7 @@ import {
   // 11.09.2026 (pupitre) — le semis v3 dérive les exemplaires par fonction du
   // Prüfungsschein générique : il lit les fonctions d'un homme et leur clef.
   funktionenVon, funktionsSchluessel, istVoraussetzung,
-  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
+  jahresUebergang, uebertragVerfaelltAm } from "./logic.js"; import { jahreswechselSpur, uebertragHinweisSetzen } from "./jahreswechsel.js"; import { jahresregelFelder, uebertragNachDezember, uebertragMinusAn } from "./urlaubJahresregeln.js"; import { urlaubOpWahl, urlaubOpSchonGetan, urlaubOpMerken, urlaubOpVeraltet, urlaubOpMerkenNr } from "./urlaubOp.js"; import { luAn, LU_SCHALTER } from "../abwesenheit/luSchalter.js";   // P1 P37 (couloir LU) : passage d'année 18-H1/H4 + U2, sous urlaub:jahreswechsel_18h
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 import { notificationsRepository } from "../notifications/repository.js"; import { anforderungErledigen, anforderungErledigtAn } from "./anforderungGlocke.js"; import { q2An } from "../zwillingRegler/q2/schalter.js"; import { anforderungErfuellen } from "../zwillingRegler/q2/anforderungErfuellt.js";   /* Z1 Q2 6.V2 */ import { pruefungGlockeErledigen, pruefungGlockeErledigtAn } from "./pruefungGlocke.js"; import { lesungOhneSpiegelMelden } from "./leseFehlerUrteil.js"; import { entferntGlockeErledigen, wiederhergestelltGlockeAn } from "./wiederhergestelltGlocke.js"; import { nichtPlanbarRueckzugAn, nichtPlanbarNachPruefung } from "./nichtPlanbarRueckzug.js";   // M10-B4 (04.12) : clé AUS verwaltung:nicht_planbar_rueckzug_1204
 // 03.09.2026 — la cascade du retrait appelle la porte du voisin, elle ne
@@ -2032,7 +2032,7 @@ const kv = {
     // compte 2026 genommen 4 + poche {2027:6} ; à l'ouverture de 2027 le
     // compte porte genommen 6, solde 18, et la poche 2026 garde ses 4.
     const zielJahr = konto.jahr || new Date().getFullYear();
-    const jw = luAn(LU_SCHALTER.JAHRESWECHSEL); const ueb = jahresUebergang(bisher, zielJahr, jw ? { standard: konto.standard ?? null, belegtDurch: konto.belegtDurch ?? null } : {}); const hinweisNeu = jw ? uebertragHinweisSetzen(bisher, zielJahr, konto.uebertragHinweisAm) : null;   // P1 P37 (AN) · 18-H1 : le passage calcule aussi le report du reste de l'an passé (`standard` = droit du contrat, `belegtDurch` = jours repris) ; QCM U2 : l'avertissement du compte. AUS : `gewechselt` et `hinweisNeu` restent vides, la porte d'aujourd'hui
+    const jw = luAn(LU_SCHALTER.JAHRESWECHSEL); const ueb = jahresUebergang(bisher, zielJahr, jw ? { standard: konto.standard ?? null, belegtDurch: konto.belegtDurch ?? null, vollesJahr: konto.vollesJahr ?? null } : {}); const hinweisNeu = jw ? uebertragHinweisSetzen(bisher, zielJahr, konto.uebertragHinweisAm) : null;   // P1 P37 (AN) · 18-H1 : le passage calcule aussi le report du reste de l'an passé (`standard` = droit du contrat, `belegtDurch` = jours repris) ; QCM U2 : l'avertissement du compte. AUS : `gewechselt` et `hinweisNeu` restent vides, la porte d'aujourd'hui
     // ------------------------------------------------------------
     //  03.09.2026 — LE FORMULAIRE ÉCRIT DÉSORMAIS SA DIFFÉRENCE, PAS SON
     //  CHIFFRE (défaut mesuré le 03.09, R04 · transversal/concurrence).
@@ -2063,7 +2063,7 @@ const kv = {
       if (!basis) return saisie;
       const b = zahlOderNull(basis[name]);
       if (b == null || (ueb.gewechselt && saisie !== b)) return saisie;   // A3 23.12 : `basis` ist das ALTE Jahr — eine getippte Zahl gilt fürs neue, sie wird nicht auf den Übertrag addiert
-      return Math.max(0, (+frisch || 0) + (saisie - b));
+      return Math.max(name === "uebertrag" && uebertragMinusAn() ? -Infinity : 0, (+frisch || 0) + (saisie - b));
     };
     // ------------------------------------------------------------
     //  17.10.2026 (BUGS-947 · train 4, D1) — LA SAISIE DEJA APPLIQUEE NE
@@ -2105,8 +2105,8 @@ const kv = {
       && zielErreicht("uebertrag", bisher.uebertrag)) return { ...bisher };
     const k = {
       ...bisher,
-      ...(ueb.uebernommen || ueb.gewechselt ? { genommenJahre: ueb.konto.genommenJahre, ...(ueb.gewechselt && ueb.konto.uebertragJahre ? { uebertragJahre: ueb.konto.uebertragJahre } : {}) } : {}),
-      anspruch: anspruchStandard ? "" : feld("anspruch", bisher.anspruch),
+      ...(ueb.uebernommen || ueb.gewechselt ? { genommenJahre: ueb.konto.genommenJahre, ...(ueb.gewechselt && ueb.konto.uebertragJahre ? { uebertragJahre: ueb.konto.uebertragJahre } : {}), ...jahresregelFelder(ueb, bisher) } : {}),
+      anspruch: anspruchStandard ? "" : feld("anspruch", (ueb.gewechselt ? ueb.konto : bisher).anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
       genommen: ueb.uebernommen && !(ueb.gewechselt && basis && +basis.jahr === +zielJahr)   // A3 23.12 (R12) : das Formular zeigte schon die Werte des neuen Jahres (`basis.jahr`) — dann gilt die getippte Zahl
@@ -2232,7 +2232,7 @@ const kv = {
       ...konto,
       jahr: jahrKonto,
       genommen: (+konto.genommen || 0) + eigene,
-      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
+      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}), ...uebertragNachDezember(konto, tageListe, -1, halbW),
       gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur), ...einheitBeiErsterBuchung(konto, ma, tage > 0),   /* T44 P1 P54 (d2) · M5 5bcw : le compte VIDE qui profite de l exception fige SON unite DANS LA MEME ecriture — sinon sa 2e demande se relit en lun-ven, et deux unites se retrouvent sur un compte. Remplacement sur place : ce fichier est cite par numero de ligne (4122) */
     };
@@ -2244,7 +2244,7 @@ const kv = {
       ref: { mitarbeiterId: maId, antragId: antragId || null, von, bis },
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       details: { mitarbeiterId: maId, antragId: antragId || null, von, bis,
-        tage, jahr: jahrKonto, jeJahr } });
+        tage, jahr: jahrKonto, jeJahr, ...(neu.uebertrag !== konto.uebertrag ? { uebertragAlt: +konto.uebertrag || 0, uebertragNeu: neu.uebertrag } : {}) } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage, konto: neu, schonGedeckt: tage === 0, kontoNeu: !((S.urlaubKonto || {})[maId]) };   // BA06-B5 (12.11) : le compte vient d'être CRÉÉ (sans Anspruch) — l'écran le dit au lieu de « vom Konto abgezogen »
   },
@@ -2651,9 +2651,9 @@ const kv = {
       for (const v of veraltet) schonDa.delete(v.id);
     }
     const gesendet = [];
-    const anMitarbeiter = []; const lot = [];   // 26.10.2026 perf WP1c : tout part en UN lot (voir la fin)
+    const anMitarbeiter = []; const sperrt = ablaufSperrtFrage(S, mitarbeiter, now); const lot = [];   // 26.10.2026 perf WP1c : tout part en UN lot (voir la fin)
     for (const d of liste) {
-      const weg = d.status === "abgelaufen"; const fnA3 = funktionenVon((mitarbeiter || []).find((m) => m && m.id === d.mitarbeiterId) || { id: d.mitarbeiterId }, S.maFunktionen) || []; const sperrt = weg && !d.maFehlt && istVoraussetzung((S.dokumentTypen || []).find((t) => t && t.id === d.typId), fnA3.length ? fnA3 : null);   // A3 23.12 : „nicht mehr planbar“ nur, wenn dieser Nachweis die Einplanung wirklich sperrt
+      const weg = d.status === "abgelaufen";
       const stufe = d.stufe == null ? (weg ? "abgelaufen" : "0") : String(d.stufe);
       const id = `dok-ablauf:${d.id}:${d.ablaufAm || ""}:${stufe}`;
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
@@ -2664,9 +2664,9 @@ const kv = {
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",
             prioritaet: weg ? "hoch" : "wichtig", id,
-            titel: weg ? "Dokument ABGELAUFEN" : "Dokument läuft ab", textTeile: [{ v: d.maName || "" }, ...(d.maFehlt ? [{ v: "(" }, { t: "nicht mehr vorhanden" }, { v: ")" }] : []), { v: "·" }, { v: d.typName || "" }, { v: "—" }, ...(weg ? [{ t: "seit" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }, { t: "abgelaufen" }, ...(sperrt ? [{ v: "—" }, { t: "nicht mehr planbar" }] : [])] : [{ t: "bis" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }])],   // RETEST l.261 (M1.ba-06, 11.11.2026) : titre allemand de source + textTeile traduits chez le LECTEUR (n°163, S22) — `tt` chez l'écrivain figeait la cloche du bureau dans sa langue ; `text` reste la retombée plate (push)
+            titel: weg ? "Dokument ABGELAUFEN" : "Dokument läuft ab", textTeile: [{ v: d.maName || "" }, ...(d.maFehlt ? [{ v: "(" }, { t: "nicht mehr vorhanden" }, { v: ")" }] : []), { v: "·" }, { v: d.typName || "" }, { v: "—" }, ...(weg ? [{ t: "seit" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }, { t: "abgelaufen" }, { v: "—" }, { t: sperrt(d) ? NICHT_PLANBAR : NUR_ERINNERUNG }] : [{ t: "bis" }, { v: d.ablaufAm ? berlinDatum(d.ablaufAm) : "?" }])],   // RETEST l.261 (M1.ba-06, 11.11.2026) : titre allemand de source + textTeile traduits chez le LECTEUR (n°163, S22) — `tt` chez l'écrivain figeait la cloche du bureau dans sa langue ; `text` reste la retombée plate (push)
             text: weg
-              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")}${sperrt ? ` — ${tt("nicht mehr planbar")}` : ""}`
+              ? `${wer} · ${d.typName || ""} — ${tt("seit")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"} ${tt("abgelaufen")} — ${tt(sperrt(d) ? NICHT_PLANBAR : NUR_ERINNERUNG)}`
               : `${wer} · ${d.typName || ""} — ${tt("bis")} ${d.ablaufAm ? berlinDatum(d.ablaufAm) : "?"}`,   // r29c-04 (11.11.2026) : TT.MM.JJJJ comme chez le porteur (S22) ; l'id garde l'ISO, aucun palier ne resonne
             ziel: { view: "dokumente" } });
         }
@@ -2692,11 +2692,11 @@ const kv = {
             // ALLEMAND de source — traduit chez le lecteur (n°163, S22).
             titel: weg ? "Dein Dokument ist abgelaufen" : "Dein Dokument läuft ab",
             text: weg
-              ? `${d.typName || ""} — abgelaufen seit ${datum} · ${sperrt ? "nicht mehr planbar" : "Bitte lade das neue Dokument in deiner Personalakte hoch."}`
+              ? `${d.typName || ""} — abgelaufen seit ${datum} · ${sperrt(d) ? NICHT_PLANBAR : ERNEUERN_MA}`
               : `${d.typName || ""} — gültig bis ${datum} · Bitte lade das neue Dokument in deiner Personalakte hoch.`,
             textTeile: weg
               ? [{ v: d.typName || "" }, { v: "—" }, { t: "abgelaufen seit" }, { v: datum },
-                { v: "·" }, { t: sperrt ? "nicht mehr planbar" : "Bitte lade das neue Dokument in deiner Personalakte hoch." }]
+                { v: "·" }, { t: sperrt(d) ? NICHT_PLANBAR : ERNEUERN_MA }]
               : [{ v: d.typName || "" }, { v: "—" }, { t: "gültig bis" }, { v: datum },
                 { v: "·" }, { t: "Bitte lade das neue Dokument in deiner Personalakte hoch." }],
             ziel: { tab: "profil" } });
@@ -2819,7 +2819,7 @@ const kv = {
     const neu = {
       ...konto,
       genommen: Math.max(0, (+konto.genommen || 0) - Math.max(0, plan.zurueck - fremdZurueck)),
-      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}),
+      ...(Object.keys(fremdeJahre).length ? { genommenJahre: fremdeJahre } : {}), ...uebertragNachDezember(konto, wirksameUrlaubstage(eintrag).filter((t) => !umgebucht.has(t)), 1, halbZ),   // A3 23.12 : Dezember nach dem Wechsel korrigiert auch den Übertrag
       gebuchteAntraege: gebucht,
       ...herkunftFelder(akteur),
     };
@@ -2865,7 +2865,7 @@ const kv = {
       vorher: String(+konto.genommen || 0), nachher: String(neu.genommen),
       grund: clean(grund),
       details: { mitarbeiterId: maId, antragId: antragId || null, tage: plan.zurueck,
-        jahr: jahrKonto, jeJahr: jeJahrZurueck,
+        jahr: jahrKonto, jeJahr: jeJahrZurueck, ...(neu.uebertrag !== konto.uebertrag ? { uebertragAlt: +konto.uebertrag || 0, uebertragNeu: neu.uebertrag } : {}),
         freigabe: f && f.status === "offen" ? "hinfaellig" : null } });
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
     return { tage: plan.zurueck, konto: neu };

@@ -139,7 +139,7 @@ describe("R5 — avec la décision du Nachweis (n°235) et à l'écran", () => {
 
   it("⑭ les deux écrans montrent le report qui COMPTE : Anspruch + Übertrag − Genommen = Rest sur la même ligne", () => {
     const vw = readFileSync(new URL("../components/VerwaltungBereich.jsx", import.meta.url), "utf8");
-    expect(vw).toContain("const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = (+k.uebertrag > 0 ? +k.uebertrag : 0) - uebWirk;");
+    expect(vw).toContain("const uebWirk = uebertragWirksam(k, now, belegt); const uebTot = +k.uebertrag > 0 ? +k.uebertrag - uebWirk : 0;");
     expect(vw).toContain('data-anker="urlaub-uebertrag">{(+k.uebertrag > 0 && !uebGueltig) ? uebWirk : (+k.uebertrag || 0)}');
     expect(vw).toContain('{uebGueltig ? tt("gültig") : uebTot ? tt("verfallen") : tt("verbraucht")}');
     expect(vw).toContain('{(uebTot > 0 && !uebGueltig) && <div className="fns" data-testid="urlaub-uebertrag-verfallen">');

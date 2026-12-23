@@ -58,6 +58,7 @@ export function modell(ein = {}) {
   const k = kontext(ein), K = k.lies("kostenOffen"), E = k.lies("ergebnisse"), B = k.lies("befunde");
   const objekte = [
     ...kostenKarten(k, liste(K).filter((p) => txt(p.id) && !PAIE.test(txt(p.bezeichnung)))),
+    k.q && k.q.kostenTeil === true && objekt({ id: "kosten:zu", art: "beleg", name: "Kosten aus der Verwaltung", stufe: "zuordnen", zustand: "ohne", grund: "Für dein Profil nicht freigegeben, sie fehlen in dieser Liste", links: [], bedingungen: [], fuenf: {}, gesten: [] }),
     ...liste(E).filter((e) => txt(e.baustelle)).map((e) => {
       const o = ergebnisObjekt(k, e);
       // une Baustelle aux coûts incomplets n'est pas « complète » : elle attend aussi une main

@@ -16,3 +16,11 @@ export function abHeute(zeitraum, { an = abHeuteAn(), heute = heuteIso() } = {})
   if (zeitraum.bis && String(zeitraum.bis).slice(0, 10) < heute) return zeitraum;
   return { ...zeitraum, von: heute };
 }
+
+/** « zuweisen » avec une date choisie (Unterkunft, tranché le 23.12.) : chaque personne commence ce jour-là, ou plus tard
+ *  si sa Schicht commence plus tard. Qui n'a plus de Schicht à partir de ce jour n'est pas inscrit (`ohne`). */
+export function abTag(wahl, ab) {
+  const alle = Array.isArray(wahl) ? wahl : [];
+  const mit = alle.filter((p) => !p.bis || String(p.bis).slice(0, 10) >= ab);
+  return { mit: mit.map((p) => (p.von && String(p.von).slice(0, 10) < ab ? { ...p, von: ab } : p)), ohne: alle.filter((p) => !mit.includes(p)) };
+}

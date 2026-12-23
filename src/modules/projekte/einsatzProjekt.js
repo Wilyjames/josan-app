@@ -91,7 +91,7 @@ export function facettenOptionen(week, projekte, tt = (x) => x) {
     const out = [];
   for (const { projekt, lose, ohneLos } of nachProjekt.values()) {
     out.push({ wert: `p:${projekt.id}`, text: `${titelVon(projekt)} · ${tt("alle Lose")}` });
-    for (const l of lose.values()) out.push({ wert: `l:${projekt.id}:${l.id}`, text: `${titelVon(projekt)} · ${tt("Los")} ${clean(l.titel || l.projektNr)}` });
+    for (const l of lose.values()) out.push({ wert: `l:${projekt.id}:${l.id}`, text: `${titelVon(projekt)} · ${losName(l, tt)}` });
     if (ohneLos) out.push({ wert: `o:${projekt.id}`, text: `${titelVon(projekt)} · ${tt("ohne Los")}` });
   }
   if (ohne) out.push({ wert: "k:", text: tt("ohne Projekt") });
@@ -99,12 +99,14 @@ export function facettenOptionen(week, projekte, tt = (x) => x) {
   return out;
 }
 
+/** Un Los déjà nommé « Los 2 » ne se dit pas « Los Los 2 » (A1, 23.12.2026). */
+function losName(l, tt) { const n = clean(l.titel || l.projektNr); return /^los\b/i.test(n) ? n : `${tt("Los")} ${n}`; }
 const titelVon = (p) => clean(p.titel || p.pnr || p.id);
 
 /** Le texte de la pastille ; « mehrdeutig » liste les Lose possibles (E3). */
 export function chipText(r, projekte = [], tt = (x) => x) {
   if (!r) return "";
-  const los = (l) => `${tt("Los")} ${clean(l.titel || l.projektNr)}`;
+  const los = (l) => losName(l, tt);
   if (r.art === "los") return `📁 ${titelVon(r.projekt)} · ${los(r.los)}`;
   if (r.art === "ohne_los") return `📁 ${titelVon(r.projekt)} · ${tt("ohne Los")}`;
   if (r.art === "mehrdeutig") {
@@ -140,4 +142,20 @@ export function trackerZielOeffnen(z, { an, setPjSeg, setOffenId, fenster = glob
     fenster.setTimeout(versuch, takt);
   }
   return true;
+}
+
+const einziger = (x) => { const l = [...new Set((Array.isArray(x) ? x : [x]).map(clean).filter(Boolean))]; return l.length === 1 ? l[0] : ""; };
+/** 23.12.2026 — A-Nr. ou Projekt-Nr. saisie au plan : ce que LE projet qui la porte sait déjà, pour les champs encore VIDES
+ *  du jour. Rend { projekt, felder } ou null (aucun projet, plusieurs projets, rien à compléter). Jamais par le nom de
+ *  la Baustelle : seul un numéro désigne un projet. */
+export function felderAusProjekt(tag, feld, wert, projekte) {
+  const w = norm(wert);
+  if (!w || !Array.isArray(projekte) || !["anr", "pnr"].includes(feld)) return null;
+  const treffer = projekte.filter((p) => p && !p.archiviert && !p.geloescht && (feld === "anr" ? (p.anrs || []).some((a) => norm(a) === w)
+    : norm(p.pnr) === w || (Array.isArray(p.lose) ? p.lose : []).some((l) => l && norm(l.projektNr) === w)));
+  if (treffer.length !== 1) return null;
+  const p = treffer[0], felder = {};
+  for (const [k, v] of [["kunde", clean(p.kunde)], ["anr", einziger(p.anrs)], ["pnr", clean(p.pnr)], ["shareId", clean(p.shareId)], ["sap", clean(p.sap)]])
+    if (k !== feld && v && !clean(tag && tag[k])) felder[k] = v;
+  return Object.keys(felder).length ? { projekt: p, felder } : null;
 }

@@ -6,11 +6,11 @@ import { useMemo } from "react";
 import { heuteIso } from "../../../lib/dates.js";
 import { modulVerhaltenAn } from "./schalter.js";
 import { fahrgemeinschaftBefund } from "./fahrgemeinschaftZwilling.js";
-import ZwillingBefund from "./ZwillingBefund.jsx";
+import ZwillingBefund from "./ZwillingBefund.jsx"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { FAHRGN_KEY } from "../../fahrgemeinschaft/repository.js";
 
 export default function FahrgemeinschaftZwillingPanel({ weeks, fahrgemeinschaften, vorschlaege, setSeg = null, an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => (ein ? { weeks: weeks || [], fahrgemeinschaften: fahrgemeinschaften || [], vorschlaege: vorschlaege || [], heute: heute || heuteIso(), zuVorschlaegen: typeof setSeg === "function" ? () => setSeg("vorschlaege") : null } : null), [ein, weeks, fahrgemeinschaften, vorschlaege, heute, setSeg]);
-  if (!daten) return null;
+  const lf = useLeseFehler(FAHRGN_KEY); if (!daten || (lf && !daten.fahrgemeinschaften.length)) return null;   // A4 (23.12) : nicht gelesen ≠ « alle passen »
   return <ZwillingBefund an rechne={fahrgemeinschaftBefund} daten={daten} ueber="Zwilling · Fahrgemeinschaft" anker="zwilling.fahrgemeinschaft" />;
 }

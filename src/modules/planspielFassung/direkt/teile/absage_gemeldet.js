@@ -7,6 +7,7 @@
 import { glocke } from '../schluessel.js'
 import { montagVon } from '../kontext.js'
 import { wochenTag } from '../faelle/regeln.js'
+import { DOCH_KOPF } from '../../../maHeute/tagesStand.js'
 const KEY = 'state:msgs', CONF2 = 'state:conf2', glatt = (v) => t(v).replace(/\s+/g, ' '), NICHT = 'nicht gelesen', ZU = 'für dein Profil nicht sichtbar', t = (v) => (v == null ? '' : String(v).trim())
 const TAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], FORM = new RegExp(`^✋\\s*ABSAGE\\s*·\\s*(.+?)\\s*·\\s*(${TAGE.join('|')})(?:\\s+(\\d\\d)\\.(\\d\\d)\\.(\\d{4}|\\d\\d))?:`)
 /**
@@ -29,6 +30,14 @@ export function absagenAus(msgs, { themen, ab, istAbsage, themaVon }) {
   }
   return { meldungen, ohneTag, grund: null }
 }
+/** Pur (C2-UEBUNG). Les messages (bruts) sans les Absagen que la même personne a retirées APRÈS par « Ich kann doch kommen » : même Baustelle, même jour, comme au téléphone (tagesStand.js#absageOffen). */
+export function ohneDochKommen(msgs) {
+  const doch = msgs.filter((m) => m && m.from === 'ma' && t(m.text).startsWith(DOCH_KOPF)).map((m) => ({ von: t(m.maId), um: Date.parse(t(m.ts)), a: absageLesen('✋ ABSAGE · ' + t(m.text).slice(DOCH_KOPF.length)) }))
+  return !doch.length ? msgs : msgs.filter((m) => {
+    const a = absageLesen(m && m.text), um = Date.parse(t(m && m.ts)); if (!a || !a.tag || !t(m.maId) || !Number.isFinite(um)) return true
+    return !doch.some((d) => d.von === t(m.maId) && d.um >= um && d.a && d.a.tag === a.tag && glatt(d.a.baustelle) === glatt(a.baustelle))
+  })
+}
 /** Pur. Les messages (bruts) sans ceux que leur auteur a contredits en confirmant la même Schicht APRÈS. `eintrag` : le lecteur de l'app (lib/wochenEintrag.js). */
 export function ohneZugesagte(msgs, conf2, eintrag) {
   return msgs.filter((m) => {
@@ -47,7 +56,7 @@ export const teil = {
     if (r.gefallen || (r.wert != null && !Array.isArray(r.wert))) return nein(NICHT)
     // une nuit peut avoir commencé hier : le jour d'avant compte encore, la Schicht finie est écartée par le Fall
     const ab = new Date(Date.parse(K.heute + 'T12:00:00Z') - 864e5).toISOString().slice(0, 10)
-    const alle = (r.wert || []).filter(istAbsageNachricht), gilt = zusagenOffen ? alle : ohneZugesagte(alle, c.wert || {}, wochenEintrag)
+    const alle = ohneDochKommen(r.wert || []).filter(istAbsageNachricht), gilt = zusagenOffen ? alle : ohneZugesagte(alle, c.wert || {}, wochenEintrag)
     return { ABSAGEMSG: { ...absagenAus(gilt, { themen, ab, istAbsage: istAbsageNachricht, themaVon: R.msgTopic }), zusagenOffen: zusagenOffen && alle.length > 0 } }
   },
 }

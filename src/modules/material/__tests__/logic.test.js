@@ -221,7 +221,7 @@ describe("materialKachel avec inventaire réel", () => {
 
 describe("inventarArtikelFehler", () => {
   it("exige un nom, refuse les valeurs négatives", () => {
-    expect(inventarArtikelFehler({ name: "" })).toMatch(/Name/);
+    expect(inventarArtikelFehler({ name: "" })).toMatch(/Bezeichnung ist Pflicht/);
     expect(inventarArtikelFehler({ name: "X", bestand: -1 })).toMatch(/Bestand/);
     expect(inventarArtikelFehler({ name: "X", mindest: -2 })).toMatch(/Mindest/);
     expect(inventarArtikelFehler({ name: "X", preis: -3 })).toMatch(/Preis/);

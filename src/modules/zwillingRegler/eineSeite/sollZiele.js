@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { tor, leitstandPorten } from "../leitstand/laden.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
 import { profilSollKarte } from "./sollZieleRein.js";
-export { profilSollKarte, bedingungSollKarte, profilZielStand, eineSeiteSollAn } from "./sollZieleRein.js";
+export { sollHerkunftText, istStandard, profilSollKarte, bedingungSollKarte, profilZielStand, eineSeiteSollAn } from "./sollZieleRein.js";
 
 
 /** Les portes. `rpc` : bancs ; sinon supabase.rpc. */

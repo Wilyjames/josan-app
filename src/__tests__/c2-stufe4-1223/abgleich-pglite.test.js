@@ -186,6 +186,7 @@ describe("20261223147000 : l'Abgleich au serveur", () => {
     await db.exec("begin");
     const corps = async () => (await h.q("select prosrc from pg_proc where proname = 'abwesenheit_abgleich_ticken'"))[0].prosrc;
     await db.exec(lies(`supabase/rollback/${SAMMEL}_inverse.sql`)); const zurueck = await corps(); await db.exec(lies(`supabase/migrations/${NAME}.sql`)); expect(await corps()).toBe(zurueck);
+    await db.exec(lies("supabase/rollback/20261223147100_stufe4_server_lauf_1223_inverse.sql"));   // 147100 bâtit sur 147000 : elle part d'abord
     await db.exec(lies(`supabase/rollback/${NAME}_inverse.sql`));
     expect((await h.q("select count(*)::int n from pg_proc where proname like 'abwesenheit_abgleich_%' or proname like 'stufe4_%'"))[0].n).toBe(0);
     await db.exec("rollback");

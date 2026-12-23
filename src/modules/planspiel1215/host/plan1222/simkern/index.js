@@ -121,8 +121,8 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   // ---- ④ ranger -----------------------------------------------------------------------------------------------
   const kette = ketteBauen(verlustJeGlied(vor), verlustJeGlied(nach, weg));
   const w = alt.welt, gelesen = { person_regel: !!(w.personal.quellen && w.personal.quellen.Qualifikationen === "gelesen"), einweisung: false, fahrzeug: !!(w.fahrzeug && Array.isArray(w.fahrzeug.fahrzeuge)),
-    fahrt: Array.isArray(E.gruppen), unterkunft: !!(w.betten && Array.isArray(w.betten.unterkuenfte)), material: !!(w.material && Array.isArray(w.material.artikel)), kraftstoff: false, system: false };
-  const bedingungen = bedingungenBauen(vor, nach, { gelesen });
+    fahrt: Array.isArray(E.gruppen), unterkunft: !!(w.betten && Array.isArray(w.betten.unterkuenfte) && w.betten.unterkuenfte.length), material: !!(w.material && Array.isArray(w.material.artikel)), kraftstoff: false, system: false };
+  const bedingungen = bedingungenBauen(vor, nach, { gelesen, hinweis: w.betten && Array.isArray(w.betten.unterkuenfte) && !w.betten.unterkuenfte.length ? { unterkunft: "Es ist noch keine Unterkunft angelegt." } : {} });   // aucune maison : ni « erfüllt », ni une panne de lecture
   const wirksam = gut.filter((e) => A.saetze.some((s) => s.id === e.id && s.wirkt));
   const profile = profileBauen(wirksam, kette, bedingungen);
   const alt1 = new Map(vor.map((s) => [s.id, s])), neu1 = new Map(nach.map((s) => [s.id, s]));

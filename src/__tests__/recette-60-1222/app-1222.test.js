@@ -19,12 +19,14 @@ beforeEach(() => { prodAn(); werkzeuge(); });
 afterEach(aufraeumen);
 
 const v1 = (s) => { const r = wochePruefen({ week: s.weeks[s.weeks.length - 1], weeks: s.weeks, sd: s.sd, verf: s.verf, antraege: s.antraege, jetzt: "2026-12-10T09:00:00.000Z",
-  dokumente: { qualis: s.qualis, maDokumente: [], dokumentTypen: [], schulungen: [] } }); return { posten: r.posten, fehlen: r.fehlen, luecken: r.luecken }; };
+  dokumente: { qualis: s.qualis, maDokumente: s.maDokumente || [], dokumentTypen: s.dokumentTypen || [], schulungen: [] } }); return { posten: r.posten, fehlen: r.fehlen, luecken: r.luecken }; };
 const v2 = (s, heute = H) => lauf(s, { heute }).r.verdikte.map((v) => [v.baustelle, v.zustand, v.fehlend.reduce((n, f) => n + f.anzahl, 0)]);
 const fehltV2 = (s, heute) => v2(s, heute).reduce((n, v) => n + v[2], 0);
 const L = { profil: "chefin", darf: { plan: true, antraege: true, unterkunft: true } };
 const karte = (s, o) => teamEcranModell(s, { L, an: schalterAn, ...o });
 
+/** 23.12.2026 (ohne Sperre kein Blockieren) : la Sperre « 100 SI » activée, le papier de e01 échu le 01.12. */
+const SPERRE_SI = { dokumentTypen: [{ id: "t-si", name: "SiPo", kategorie: "schein", voraussetzungFuerFunktionen: ["100"] }], maDokumente: [{ id: "d", mitarbeiterId: "e01", typId: "t-si", ablaufAm: "2026-12-01", pruefung: { status: "geprueft" } }], schulungen: [] };
 describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
   const einSi = () => wo([kasten("A", NACHT, [["SIPO", null]]), kasten("B", NACHT, [["SIPO", null]])], [1], { 1: [0] }, [quali(1, "SIPO")]);
   it("R01 : deux chantiers, un seul SI → 1 poste manquant (Wochenplan et V2)", () => {
@@ -94,7 +96,7 @@ describe("personnel (R01–R04, R11, R37–R41, R50)", () => {
   });
   it("R50 : titre expiré, registre vide, registre non lu → jamais « bereit »", () => {
     const f = (q) => { const s = wo([kasten("A", NACHT, [["SIPO", null]])], [1], { 1: [0] }, q || []); if (!q) delete s.qualis; return s; };
-    expect(v1(f([quali(1, "SIPO", "2026-12-01")])).fehlen).toBe(1);
+    expect(v1({ ...f([quali(1, "SIPO", "2026-12-01")]), ...SPERRE_SI }).fehlen).toBe(1); expect(v1(f([quali(1, "SIPO", "2026-12-01")])).fehlen).toBe(0);   // sans Sperre : un rappel
     for (const q of [[quali(1, "SIPO", "2026-12-01")], [], null]) { const l = lauf(f(q), { heute: H }).r.verdikte[0]; expect(l.zustand).toBe("zu_bestaetigen"); expect(l.gruende.map((g) => g.code)).toContain("BESTAETIGUNG_OFFEN"); }
   });
 });

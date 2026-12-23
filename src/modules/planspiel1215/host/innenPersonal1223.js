@@ -9,6 +9,7 @@
 // ============================================================
 import { isoTag, liste, istObj, txt } from "../lesen/innen/_innen.js";
 import { kwGrenzen } from "../lesen/innen/kw.js";
+import { feldZu, serverZu } from "./serverSicht1223.js";
 import { idVonNameEindeutig } from "../lesen/innen/_schichten.js";
 
 /** Un seul de ces droits ouvre les heures du contrat : la règle du serveur (app_state_eigen_spec, migration 20261124130000). */
@@ -48,7 +49,7 @@ export function personalAus(weeks, { sd, urlaub = null, psaq = null, darf, heute
       const r = regeln.urlaubStand(m, urlaub);
       u = r && r.anspruch != null && !r.unbekannt ? { st: "da", jahr, anspruch: r.anspruch, rest: r.rest } : { st: "leer", jahr };
     }
-    return { ma: id, vertrag: { st: !darf.vertrag ? "zu" : Object.keys(je).length ? "da" : "leer", je }, urlaub: u, psa: psa ? psa.filter((x) => x.ma === id) : null };
+    return { ma: id, vertrag: { st: !darf.vertrag ? "zu" : Object.keys(je).length ? "da" : "leer", je }, urlaub: u, ...(darf.psa === false ? { psa: null, psaZu: true } : { psa: psa ? psa.filter((x) => x.ma === id) : null }) };
   });
 }
 
@@ -69,11 +70,15 @@ async function regelnLaden() {
 const kv = (key, leer) => import("../../../lib/storage.js").then((m) => m.sGetStand(key, leer)).then((r) => (istObj(r) && !r.gefallen ? r.wert : null), () => null);
 
 /** La lecture : les clés que l'app lit déjà (Stammdaten, Verwaltung, Anträge, Büro) et UNE clé de plus, state:psaq. `ports` pour les bancs. */
-export async function personalLesen({ weeks }, rechte, profil, { lesen = kv, recht = null, regeln = null, jetzt = new Date() } = {}) {
+export async function personalLesen({ weeks, ...basis }, rechte, profil, { lesen = kv, recht = null, regeln = null, jetzt = new Date() } = {}) {
   if (!Array.isArray(weeks)) return null;
   const hat = recht || (await import("../../../lib/rechte.js")).hatRecht, ja = (r) => { try { return hat(r, profil) === true; } catch { return false; } };
   const darf = { vertrag: VERTRAG_RECHTE.some(ja), urlaub: Array.isArray(rechte) && rechte.includes(URLAUB_ANSICHT) };
   const [sd, psaq, V, antraege, buero, R, D] = await Promise.all([lesen("app:stammdaten", null), lesen("state:psaq", {}), ...(darf.urlaub ? [lesen("state:verwaltung", {}), lesen("state:antraege", []), lesen("state:buero", [])] : [null, null, null]), regeln || regelnLaden(), import("../../../lib/dates.js")]);
+  // le serveur peut donner la clé sans ce champ : « zu », jamais « nicht eingetragen »
+  if (feldZu(basis, "app:stammdaten", sd, "vertragsWochenstunden")) darf.vertrag = false;
+  if (feldZu(basis, "state:verwaltung", V, "urlaubKonto") || serverZu(basis, "state:antraege") || serverZu(basis, "state:buero")) darf.urlaub = false;
+  darf.psa = !serverZu(basis, "state:psaq");
   const urlaub = darf.urlaub && istObj(V) && Array.isArray(antraege) && Array.isArray(buero) ? { konto: istObj(V.urlaubKonto) ? V.urlaubKonto : {}, schulungen: liste(V.schulungen), antraege, buero, sd, jetzt } : null;
   return personalAus(weeks, { sd, urlaub, psaq, darf, heute: D.berlinTag(jetzt), regeln: R });
 }

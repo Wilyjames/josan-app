@@ -15,6 +15,7 @@
 // ============================================================
 import { magasin } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
+import { serverZu } from '../../../planspiel1215/host/serverSicht1223.js'
 import { freiText } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/_hilfeW2.js'
 import { wegWort } from '../../../planspiel1215/lesen/innen/modell1222/domaenen/_weg1223.js'
 import { UNTERKUNFT_SCHRITTE, SCHRITT_MIT_ANGEBOT, schrittVon } from '../../../unterkunft/entscheidung.js'
@@ -165,7 +166,7 @@ async function register(schluessel, fn) {
 }
 
 export const teil = {
-  name: 'sakra', braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
+  name: 'sakra', behaelt: true, braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
   tabellen: ['uhr', ...magasin(['app:stammdaten', 'state:antraege', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:ln', 'state:unterkunft', 'state:unterkunft_probleme', 'state:unterkunft_regeln', 'state:unterkunft_vertraege', 'state:unterkunft_zuordnungen', 'state:wa', 'state:wa_ohne', 'state:distanzmatrix', 'state:fuelreq']), 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
   kopieSelbst: ['state:fuelreq'],   // seulement pour les distances : tombée, `wegeLesen` rend null et la carte dit « nicht gelesen »
   async rechne(K) {
@@ -179,8 +180,9 @@ export const teil = {
     if (!sakra) throw new Error('Sakra: nicht gelesen')
     const weeks = K.Q.leitstand && K.Q.leitstand.weeks
     const bedarf = !Array.isArray(weeks) || !haeuser || !sd ? null : await sicher(() => ukBedarf({ kw: kwVon(K.montag), weeks, unterkuenfte: haeuser, mitarbeiter: baustellenPersonal(sd.mitarbeiter || []), baustellenAdr: sd.baustellenAdr || {}, regeln: regeln || REGELN_STANDARD }))
-    const verdeckt = !!h && (h.art === 'verweigert' || !!(h.modell && h.modell.verweigert))
-    const wege = verdeckt || !Array.isArray(weeks) || !sd || !L(bedarf && bedarf.personen).length ? null : await sicher(async () => (await import('../../../planspiel1215/host/innenWege1223.js')).wegeLesen({ weeks, mitarbeiter: sd.mitarbeiter || [] }, ['unterkunft']))
-    return { SAKRA: { sakra, unterkunft: unterkunftHaus({ heute: K.heute, entscheidungen, kandidaten, haus: (h && h.modell && h.modell.modell1222) || null, haeuser, bedarf, wege, verdeckt }) } }
+    const zu = ['unterkunft_entscheidungen', 'unterkunft_kandidaten'].map((t) => serverZu(K.IQ, t))   // fermée, une table rend zéro ligne : pas « keine Entscheidung »
+    const verdeckt = zu[0] || (!!h && (h.art === 'verweigert' || !!(h.modell && h.modell.verweigert)))
+    const wege = verdeckt || !Array.isArray(weeks) || !sd || !L(bedarf && bedarf.personen).length ? null : await sicher(async () => (await import('../../../planspiel1215/host/innenWege1223.js')).wegeLesen({ weeks, mitarbeiter: sd.mitarbeiter || [], serverSicht: K.IQ.serverSicht }, ['unterkunft']))
+    return { SAKRA: { sakra, unterkunft: unterkunftHaus({ heute: K.heute, entscheidungen: zu[0] ? null : entscheidungen, kandidaten: zu[1] ? null : kandidaten, haus: (h && h.modell && h.modell.modell1222) || null, haeuser, bedarf, wege, verdeckt }) } }
   },
 }

@@ -1,0 +1,8 @@
+/* Unfall-Alarm (alarm.js) */
+.alarmk{box-shadow:inset 0 2px 0 var(--rot)}.alarmk .fadl{margin:0;width:100%;padding:6px 0}.alarmk .fadl[disabled]{cursor:default;opacity:1}
+#alarmb{position:absolute;z-index:6;left:0;right:0;top:124px;width:fit-content;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:48px;max-width:calc(100% - 24px);padding:6px 16px;border:1px solid var(--rot);border-radius:var(--r2);background:#3a1319;color:var(--txt);text-align:left;cursor:pointer}
+#alarmb b,#alarmb small{display:block}#alarmb b{font-size:14px;line-height:20px;font-weight:600}#alarmb small{font-size:12.5px;line-height:18px;color:#ffd0d0}#alarmb .ico{flex:none;width:20px;height:20px;color:var(--rot)}
+#alarmb.probe{border-color:var(--lila);background:#241a3a}#alarmb.probe small,#alarmb.probe .ico{color:var(--lila)}
+#alarmb:focus-visible{outline:2px solid var(--mode);outline-offset:2px}
+.alarmk .paar{margin-top:var(--a3)}
+@media (max-width:950px){#alarmb{top:100px}}

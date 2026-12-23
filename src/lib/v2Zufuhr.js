@@ -9,6 +9,7 @@
 //  portes existantes ; la V2 n'importe jamais ce fichier.
 // ============================================================
 import { v2WerkzeugeSetzen } from "../modules/v2/anschluss/werkzeugTor.js";
+import { medizinRichterSetzen } from "../modules/v2/anschluss/juges/dokumente.js";
 import { v2ZusatzMelden } from "../modules/v2/anschluss/zusatz.js";
 
 /** Le corps d'hier de `zusatzAnstossen`, après le test de la clé (fait par QuellenBand). → Promise. */
@@ -22,8 +23,8 @@ export function v2ZusatzLaden({ an, sofort = false } = {}) {
       wochePruefen: wp.wochePruefen }))
     .catch(() => null);
   return Promise.all([import("./storage.js"), import("../modules/zwillingRegler/stand.js"), import("../modules/verwaltung/medizinUrteil.js"), werkzeuge])
-    .then(([st, ks, mz]) => v2ZusatzMelden(st.sGet, { an, sofort, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; },
-      dossierSichtbar: () => !mz.medizinVerdeckt() }))   // LOT 4c : pièces médicales masquées → dossier non passé
+    .then(([st, ks, mz]) => (medizinRichterSetzen((...a) => (mz.medizinVerdeckt() && mz.medizinServerUrteil() ? mz.maPlanbarVerdeckt(...a) : null)), v2ZusatzMelden(st.sGet, { an, sofort, katalog: () => { const k = ks.verteilungStand(); return k ? [...k.zeilen].map(([id, profile]) => ({ id, profile })) : null; },
+      dossierSichtbar: () => !mz.medizinVerdeckt() || mz.medizinServerUrteil() })))   // LOT 4c : pièces médicales masquées → dossier non passé, sauf si le oui / non du serveur est là (medizinVorfragen : seul le moteur du Planspiel le demande)
     .catch(() => null);
 }
 

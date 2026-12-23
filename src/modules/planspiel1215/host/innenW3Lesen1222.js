@@ -11,9 +11,12 @@
 //  pas posée → « nicht gelesen » (jamais 0). Une source dont le profil n'a pas l'écran n'est pas lue.
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { feldZu, sichtWort } from "./serverSicht1223.js";
 import { darfInnen, baustellenIndex, isoTag } from "../lesen/innen/_innen.js";
 import { kwGrenzen, kwVon } from "../lesen/innen/kw.js";
 import * as A from "./innenW3Auszug1222.js";
+import { EIN_NAME_SCHALTER } from "../../signale1216/einName1223.js"; import { berlinTag } from "../../../lib/dates.js";
+import { SIGNAL_FRISTEN_SCHALTER } from "../../signale1216/signalStandard.js";
 
 export const INNEN_MODELL_1222_SCHALTER = "planspiel:innen_modell_1222";   // littérale : scripts/messung-schalter-manifest.mjs la lit
 export function innenModell1222An(an = schalterAn) { try { return an(INNEN_MODELL_1222_SCHALTER) === true; } catch { return false; } }
@@ -78,6 +81,13 @@ export const W3_LESER = Object.freeze({
   // les relances retirées après une réponse : totaux par jour, sept jours ; le serveur juge le droit (la direction). Aucune identité
   async rueckzug(jetzt) { const { rueckzugLesen, rueckzugZeitraum } = await import("./KanalOrt1221.jsx"), r = await rueckzugLesen(rueckzugZeitraum(jetzt)); return r && r.gelesen === true ? r.zeilen : null; },
   belege: async (nur) => { const { belegeLesen } = await import("./innenW3Belege1222.js"); return belegeLesen(nur); },
+  // ce que le serveur a retiré depuis hier parce que l'affaire est réglée : ses propres lignes, sans titre ni texte (clé signale:ein_name_1223)
+  async selbstErledigt(jetzt) {
+    const [{ supabase }, { kontoAktuell }] = await Promise.all([import("../../../supabase.js"), import("../../../lib/storage.js")]), uid = kontoAktuell();
+    if (!uid) return null;
+    const { data, error } = await supabase.from("notifications").select("id,typ,created_at,zurueckgezogen_am,daten").eq("empfaenger_id", uid).gte("zurueckgezogen_am", new Date(jetzt - 864e5).toISOString()).in("daten->>zurueck_grund", ["erledigt", "vorbei"]).order("zurueckgezogen_am", { ascending: false }).limit(100);
+    return error ? null : data;
+  },
   meldungen: async (profil) => { const { innenMeldungenLesen, sitzungsWer } = await import("./innenMeldungen1220.js"); return innenMeldungenLesen(sitzungsWer(profil)); },
 });
 
@@ -117,7 +127,7 @@ const LADEN = {
     return ergebnisse(await c.statistik(), `Jahr ${c.tag.slice(0, 4)}`);
   },
   // M.7 : par projet — LE calcul de la Wirtschaft (wirtschaftLesen1222.js), un seul pour toute la ville. Sans l'écran des coûts, les coûts ne sont pas lus
-  async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: c.lohnSumme !== false && darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
+  async wirtschaft(c) { return A.wirtschaftAuszug(await c.L.wirtschaft({ heute: c.tag, kosten: (c.lohnSumme !== false || c.quellen.allesLesen === true) && darfInnen(c.rechte, W3_ANSICHTEN.ergebnisse) })); },
   kostenOffen: async (c) => { const w = await c.statistik(); return w ? A.kostenOffenAuszug(w.kostenListe) : null; },
   befunde: async (c) => A.befundeAuszug(await c.L.schluessel("state:statistik_befunde", { befunde: [] })),
   async post(c) {
@@ -163,7 +173,7 @@ const LADEN = {
   einweisungen: async (c) => (Array.isArray(c.quellen.weeks) ? (await c.plan()).einweisungen() : null),
   unfaelle: async (c) => (await c.L.qm()).unfaelle({ rechte: c.rechte }),
   auditmappen: async (c) => (await c.L.qm()).auditmappen({ rechte: c.rechte }),
-  noten: async () => (await import("./innenRueck1223.js")).notenLesen(),   // C2-ANSCHLUSS-MITTEL : les notes et Stellungnahmen, avec l'écran « Notation »
+  noten: async (c) => (await import("./innenRueck1223.js")).notenLesen({ basis: c.quellen }),   // C2-ANSCHLUSS-MITTEL : les notes et Stellungnahmen, avec l'écran « Notation »
   async konten(c) {
     const [konten, sd] = await Promise.all([c.L.konten(), c.stammdaten()]);
     if (!konten || !sd || !Array.isArray(sd.mitarbeiter)) return null;
@@ -219,6 +229,10 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   namen.forEach((n, i) => { delete out[n]; if (werte[i] != null) neu[n] = werte[i]; });   // une forme d'un autre lecteur (même nom) ne passe jamais pour la nôtre
   if (Array.isArray(quellen.weeks)) { const p = await c.plan().catch(() => null); if (p && Array.isArray(p.schichten)) neu.schichten = p.schichten; }
   if (namen.includes("meldungen") && tag) { const F = await import("../../../lib/feiertageLand.js").catch(() => null), j = +tag.slice(0, 4); if (F) neu.feiertage = [j - 1, j, j + 1].flatMap((x) => F.feiertageLand(x, "RP")); }
+  if (namen.includes("meldungen") && an(SIGNAL_FRISTEN_SCHALTER) === true) { const l = await import("../../zwillingRegler/leitstand/fristenWirken.js").then((F) => F.fristenGelesen()).catch(() => null); if (Array.isArray(l)) neu.signalFristen = l; }   // les délais que l'Administrator a posés ; non lus : le standard
+  if (domaene === "signale" && neu.meldungen && an(EIN_NAME_SCHALTER) === true) { const l = await Promise.resolve().then(() => L.selbstErledigt(jetzt)).catch(() => null); if (Array.isArray(l)) neu.selbstErledigt = l.filter((m) => berlinTag(m.zurueckgezogen_am) === berlinTag(new Date(jetzt))); }
+  // le serveur donne la Verwaltung « en partie » : sans ses coûts, la liste est plus courte que la vraie, et la carte le dit (C2-ANSCHLUSS-MITTEL)
+  if (Array.isArray(neu.kostenOffen) && ["teil", "zu"].includes(sichtWort(quellen, "state:verwaltung")) && feldZu(quellen, "state:verwaltung", await Promise.resolve().then(() => L.schluessel("state:verwaltung")).catch(() => null), "kostenPositionen")) neu.kostenTeil = true;
   const darf = await rechteKarte(profil).catch(() => null);
   // sans le droit de les traiter, l'écran ne rend que ses propres Abweichungen (lib/audit/nichtkonformitaeten.js#nkSichtbarFuer) : la maison le dit
   const teilweise = neu.abweichungen && darf && darf.nichtkonformitaet === false && darf.nichtkonformitaet_massnahme === false ? ["abweichungen"] : [];
