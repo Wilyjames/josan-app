@@ -2,7 +2,7 @@
 // À lancer depuis un dépôt qui a l'hôte ; <dist> vient de scripts/planspiel-fassung/host-bank.mjs --bauen.
 import fs from "node:fs";
 import path from "node:path";
-export const appStarten = async (dist, karte) => (await import(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs")).bankStarten({ karte, an: ["planspiel:fassung_direkt_1223", "planspiel:innen_modell_1222"], dist: path.resolve(dist) });
+export const appStarten = async (dist, karte) => (await import(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs")).bankStarten({ karte, an: ["planspiel:fassung_1223", "planspiel:fassung_direkt_1223", "planspiel:innen_modell_1222"], dist: path.resolve(dist) });
 // les en-têtes de Cloudflare (public/_headers), comme host-bank.mjs : « ! » retire, le bloc du chemin pose
 export const kopf = (pfad) => { const h = {}; let da = false; for (const z of fs.readFileSync("public/_headers", "utf8").split("\n")) { if (!z.trim() || z.startsWith("#")) continue; if (!/^\s/.test(z)) { const m = z.trim(); da = m.endsWith("*") ? pfad.startsWith(m.slice(0, -1)) : pfad === m; continue; } if (!da) continue; const t = z.trim(); if (t.startsWith("!")) { delete h[t.slice(1).trim().toLowerCase()]; continue; } const i = t.indexOf(":"), k = t.slice(0, i).toLowerCase(), v = t.slice(i + 1).trim(); h[k] = h[k] ? h[k] + ", " + v : v; } return h; };
 /** Dans l'app : connexion, Mein Zwilling, onglet Planspiel. Rend la session ; la ville visible change de cadre à chaque lecture. */
