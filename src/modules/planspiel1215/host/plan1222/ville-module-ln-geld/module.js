@@ -157,12 +157,18 @@ export function ergebnisWort(b, { zeilen = [], heute = "" } = {}) {
   const satz = !n ? `Ergebnis ${jahr}: nicht berechenbar.` : n < m ? `Ergebnis ${jahr}: nur ${n} von ${m} Baustellen gezählt, bei den anderen fehlen Rechnung oder Kosten.` : `Ergebnis ${jahr}: alle Baustellen gezählt.`;
   return { ...b, sub: [satz, b.sub].filter(Boolean).join(" "), zahlen: b.zahlen.map((z) => (z.text !== "Gewinn gemessen" ? z : n ? { ...z, text: n < m ? `Ergebnis (${n} von ${m})` : `Ergebnis ${jahr}` } : { n: "–", text: "Ergebnis unbekannt", ton: "info" })) };
 }
+/** La somme déposée par année n'a pas de jour : `kostenJeTag` ne la contient pas, « gemessen bis heute » l'oubliait et montrait un gain là où « Defizite » dit une perte. Elle compte ici sans jour (""). */
+export const mitSummeOhneTag = (z) => {
+  if (!z || !z.kostenJeTag) return z;
+  const ct = (x) => Math.round((+x || 0) * 100), rest = ct(z.kosten) - Object.values(z.kostenJeTag).reduce((s, x) => s + ct(x), 0);
+  return rest ? { ...z, kostenJeTag: { ...z.kostenJeTag, "": (ct(z.kostenJeTag[""]) + rest) / 100 } } : z;
+};
 const statistik = (art) => async (k) => {
   const r = await ergebnisLesen(k);
   if (!r) return null;
   const Z = await import("../../../../zwillingRegler/verhalten/geldZwilling.js"), heute = k.heute, von = `${heute.slice(0, 4)}-01-01`, bis = `${heute.slice(0, 4)}-12-31`, zeilen = r.res.zeilen;
   if (art === "defizit") return { rechne: Z.defizitBefund, daten: { zeilen } };
-  if (art === "rentab") return { rechne: (d) => ergebnisWort(Z.wirtschaftBefund(d), d), daten: { zeilen, einsaetze: einsaetzeVon(r.geld), heute, von, bis, ohneLohn: !!r.lohnFehlt } };
+  if (art === "rentab") return { rechne: (d) => ergebnisWort(Z.wirtschaftBefund(d), d), daten: { zeilen: zeilen.map(mitSummeOhneTag), einsaetze: einsaetzeVon(r.geld), heute, von, bis, ohneLohn: !!r.lohnFehlt } };
   return { rechne: Z.kostenBefund, daten: { posten: Z.postenAusHerkunft(zeilen), einsaetze: einsaetzeVon(r.geld), heute, von, quelle: "direkt zugeordnete Kostenpositionen, ohne Lohn und Umlage" } };
 };
 /** Rien trouvé parce que rien n'a pu être mesuré : dit par un objet et `ungemessen` (jamais « alles frei » sur la carte). */
