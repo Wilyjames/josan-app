@@ -88,7 +88,7 @@ export function useDatencenterLesung({ weeks = [], quellen = null, einst = null,
       console.warn("[datencenter] Deckungslage", e);
       return null;
     }
-  }, [quellen, weeks, stammdaten, register, zeiger, jetztTag, verdeckt]);
+  }, [verdeckt, quellen, weeks, stammdaten, register, zeiger, jetztTag]);
   // S104-5 : le motif de la chute, nommé, à côté de celui du registre.
   const lageFehler = useMemo(() => {
     if (!quellen || lage) return null;
