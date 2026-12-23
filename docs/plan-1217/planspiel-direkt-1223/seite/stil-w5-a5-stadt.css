@@ -34,8 +34,8 @@
 #boden .wk.fliess{stroke-dasharray:calc(13px*var(--wz,1)) calc(14px*var(--wz,1));animation-name:wkfliess}#boden .wk.fliess.nx{stroke-dasharray:calc(9px*var(--wz,1)) calc(12px*var(--wz,1));animation:none}
 #boden .wk.wart{stroke-dasharray:calc(1px*var(--wz,1)) calc(9px*var(--wz,1));stroke-opacity:.95}
 @keyframes wkfliess{to{stroke-dashoffset:calc(-54px*var(--wz,1))}}
-.wl.jz{background:var(--t);color:#04101a;border-color:#fff6;font-weight:740;box-shadow:0 0 0 2px #04101acc,0 3px 10px #020a12b3}.wl.jz i{border-top:3px solid #04101a}
-.wl.nx{background:#071725;border-color:var(--t);color:var(--txt)}.wl.nx i{border-top:2.5px dashed var(--t)}
+.wl.jz i{border-top:3px solid #04101a}
+.wl.nx i{border-top:2.5px dashed var(--t)}
 /* Die Namen daneben treten zurück, bleiben aber lesbar: heller Text auf eigener, dichter Fläche mit Rand */
 .s.neb{color:var(--txt);background:#061523f5;border-color:#3b5a71;box-shadow:0 0 0 1px #020b13b3,0 2px 7px #020a1299}.s.neb .n{text-shadow:0 1px 0 #020b13}
 

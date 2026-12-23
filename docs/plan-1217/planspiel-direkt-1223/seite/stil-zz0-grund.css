@@ -62,7 +62,7 @@ nav button.an .ico,.fragen button.an .ico,.bascule button.an .ico{color:var(--mo
 .zeile strong{font-size:14px;font-weight:500;line-height:20px;color:var(--txt)}
 .zeile strong small{color:var(--txt3);line-height:18px;margin-top:1px}
 .zeile .st{font-size:12.5px;font-weight:500;gap:6px}.zeile .st .ico{color:var(--txt3)}
-.zeile.an,.raumz.an,.log.lauf.an,.wahl.an,.ez.auf{background:var(--p3);border-color:transparent;box-shadow:inset 2px 0 0 var(--mode)}
+.zeile.an,.raumz.an,.log.lauf.an,.wahl.an,.wahl.simw.an,.ez.auf{background:var(--p3);border-color:transparent;box-shadow:inset 2px 0 0 var(--mode)}
 .raumz{min-height:52px;border:0;border-radius:var(--r1);padding:var(--a2)}.raumz strong{font-size:14px;font-weight:500;line-height:20px}.raumz small{color:var(--txt3)}.raumz .z{font-size:12.5px;font-weight:500}
 .nrb{width:22px;height:22px;border-radius:50%;background:var(--p3);color:var(--txt2);font-size:12.5px;font-weight:600}
 .pl{gap:0}.pl button,.pl.zwei button{border:0;border-radius:var(--r1);min-height:52px;padding:var(--a2);font-size:14px;line-height:20px;box-shadow:0 1px 0 var(--haar)}
