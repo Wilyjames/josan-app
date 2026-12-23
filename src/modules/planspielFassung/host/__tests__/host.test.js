@@ -132,7 +132,7 @@ describe('bühne', () => {
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
-  const L = { d1: 'a', d2: 'b', d3: '{"x":1,"profil":{"liste":[],"ich":{"k":"gf","darf":["gf"]}}}', gelesen: 11000 }, L3 = (k) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld: true, tank: true } } })
+  const L3 = (k, geld = true, tank = geld) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld, tank } } }), L = { d1: 'a', d2: 'b', d3: L3('gf'), gelesen: 11000 }
   it('gelesen wird sofort, wenn nichts da ist ; eine Stadt von vorher steht zuerst, höchstens 5 Sekunden lang', async () => {
     const leer = welt(); await leer.B.los(); expect(leer.A.wecken).toHaveBeenCalledTimes(1); leer.B.stop()
     const W = welt({ letzte: L }); await W.B.los(); W.von('bereit'); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(4999); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(1); expect(W.A.wecken).toHaveBeenCalledTimes(1); W.B.stop()
@@ -182,20 +182,25 @@ describe('bühne', () => {
     W.pass(voll(), 70000); expect(W.ablegen).toHaveBeenCalledTimes(1); expect(JSON.stringify(W.art('stand').at(-1).nichtGelesen)).not.toMatch(/wird gelesen/); await W.G.gib(erst(['A', 'B'])); expect(W.art('stand')).toHaveLength(5); W.B.stop()
   })
   const TANK = 'Fahrt am 24.12.2026, 40 km, Vorschlag 12,50 €.', mitTank = () => voll().set('D1', { o: [{ t: '1.250,50 € offen' }, { q: [TANK] }] })
-  it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
-    const W = welt({ letzte: L, k: 'el' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(mitTank(), 5); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/\d\s?€/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
+  it('ohne Recht auf Beträge: kein Betrag verlässt den Host, auch nicht in die hinterlegte Lesung', async () => {
+    const W = welt({ letzte: null, k: 'el' }); await W.B.los(); expect(W.holen).toHaveBeenCalledTimes(1); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(mitTank(), 5); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/\d\s?€/); expect(W.art('stand')[0].d1).toContain('••• €')
+    expect(W.ablegen).toHaveBeenCalledTimes(1); const x = W.ablegen.mock.calls[0][0]; expect([x.d1, x.d2, x.d3].join('')).not.toMatch(/\d\s?€/); expect(JSON.parse(x.d3).profil.ich).toMatchObject({ k: 'el', geld: false, tank: false }); W.B.stop()
     const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
   })
-  it('Kraftstoff: nur das Tankgeld der Anfragen, und auch nicht die Lesung der Geschäftsführung', async () => {
-    const W = welt({ letzte: L, k: 'kr' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); W.pass(mitTank(), 5)
+  it('die eigene hinterlegte Lesung steht sofort da ; die eines anderen Profils oder mit mehr Beträgen nie', async () => {
+    const W = welt({ letzte: { ...L, d3: L3('el', false) }, k: 'el' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')[0]).toMatchObject({ quelle: 'letzte', d1: 'a' }); expect(W.A.wecken).not.toHaveBeenCalled(); W.B.stop()
+    for (const [k, d3] of [['el', L3('gf')], ['el', L3('vw', false)], ['el', L3('el')], ['el', L3('el', false, true)], ['ad', L3('gf')], ['gf', L3('gf', false)], ['el', '{"x":1}']]) { sitzungVergessen(); const X = welt({ letzte: { ...L, d3 }, k }); await X.B.los(); X.von('bereit'); expect(X.art('stand'), k + d3).toEqual([]); X.B.stop() }
+  })
+  it('Kraftstoff: nur das Tankgeld der Anfragen', async () => {
+    const W = welt({ letzte: L, k: 'kr' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(mitTank(), 5)
     expect(JSON.parse(W.art('stand')[0].d1)).toEqual({ o: [{ t: '••• € offen' }, { q: [TANK] }] }); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); W.B.stop()
   })
-  it('Administrator: alle Beträge, und die letzte Lesung der Leitung', async () => {
-    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).toHaveBeenCalledTimes(1); W.von('bereit'); expect(W.art('stand')[0]).toMatchObject({ quelle: 'letzte', d1: 'a', d3: L3('ad') }); W.pass(mitTank(), 50000); expect(W.art('stand').at(-1).d1).toContain('1.250,50 €'); W.B.stop()
+  it('Administrator: alle Beträge, und seine eigene letzte Lesung', async () => {
+    const W = welt({ letzte: { ...L, d3: L3('ad') }, k: 'ad' }); await W.B.los(); expect(W.holen).toHaveBeenCalledTimes(1); W.von('bereit'); expect(W.art('stand')[0]).toMatchObject({ quelle: 'letzte', d1: 'a', d3: L3('ad') }); W.pass(mitTank(), 50000); expect(W.art('stand').at(-1).d1).toContain('1.250,50 €'); W.B.stop()
   })
-  it('die hinterlegte Lesung nennt nie den, der sie hinterlegt hat ; unlesbar: nicht gezeigt', async () => {
+  it('unlesbar: nicht gezeigt ; das Konto wechselt währenddessen: nicht gezeigt', async () => {
     const W = welt({ letzte: { ...L, d3: 'kaputt' }, k: 'ad' }); await W.B.los(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.B.stop()
-    let jetzt = 'admin'; const X = welt({ letzte: L, k: 'ad', wer: 'admin', werJetzt: () => jetzt }); const g = X.B.los(); jetzt = 'konto-2'; await g; X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
+    let jetzt = 'admin'; const X = welt({ letzte: { ...L, d3: L3('ad') }, k: 'ad', wer: 'admin', werJetzt: () => jetzt }); const g = X.B.los(); jetzt = 'konto-2'; await g; X.von('bereit'); expect(X.art('stand')).toEqual([]); X.B.stop()
   })
   it('Regler: für das Profil geschlossen ist etwas anderes als nicht gelesen', async () => {
     const zu = welt({ k: 'el' }); await zu.B.los(); zu.von('bereit'); zu.pass(voll().set('Z_einst', null), 5); expect(zu.art('stand')[0].nichtGelesen).toEqual([{ was: 'Regler', grund: 'für dein Profil nicht sichtbar' }]); zu.B.stop()
