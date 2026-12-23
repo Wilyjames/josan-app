@@ -24,6 +24,6 @@ if ((process.argv[1] || "").endsWith("messen.mjs")) {
   const db = await oeffnen({ welt: arg("welt"), karte: arg("karte"), mig: (arg("mig") || "").split(",").filter(Boolean), gross: +arg("gross", 0), extra: Object.fromEntries((arg("an") || "").split(",").filter(Boolean).map((x) => [x, "an"])) });
   for (const konto of arg("konten", "chefin,einsatzleiter").split(",")) { console.log("\n## " + konto);
     for (const f of arg("rpc") ? arg("rpc").split(";") : ALT) { const l = []; let z; for (let i = 0; i < +arg("runden", 3); i++) { z = await lesen(db, konto, f); if (z.ms == null) break; l.push(z.ms); }
-      console.log(f.padEnd(44), z.ms == null ? "— " + z.fehler : `erst ${l[0].toFixed(0)} · dann ${Math.min(...l).toFixed(0)} ms · ${(z.r.length / 1024).toFixed(1)} kB`); } }
+      console.log(f.padEnd(44), z.ms == null ? "— " + z.fehler : `erst ${l[0].toFixed(0)} · dann ${Math.min(...l).toFixed(0)} ms · ${((z.r || "").length / 1024).toFixed(1)} kB`); } }
   await db.close(); process.exit(0);
 }
