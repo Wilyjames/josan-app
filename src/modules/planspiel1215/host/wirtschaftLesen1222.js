@@ -28,13 +28,15 @@ async function wochenAlle(T) {
   return { weeks: tags.length && !weeks.length ? null : weeks, wochenFehlen };
 }
 
+/** `gleich(name, valeur)` : en direct, rend l'objet déjà lu dans ce passage si le contenu est le même (leseMerk1223.js). */
 /** `kosten: false` (un profil sans l'écran des coûts) : ni la Statistik, ni les finances, ni les décisions ne sont lues ; Kosten et Erlös
  *  restent « nicht gelesen », seul le contrat du projet est calculé. */
-export async function wirtschaftLesen({ heute, tueren = TUEREN, kosten = true } = {}) {
+export async function wirtschaftLesen({ heute, tueren = TUEREN, kosten = true, gleich = (_, x) => x } = {}) {
   const T = tueren, nurK = (f) => (kosten ? oder(f) : null);
-  const [{ weeks, wochenFehlen }, rechnreg, projekte, nachtraege, zuordnung, kataloge, entscheidungen, regeln] = await Promise.all([wochenAlle(T),
+  const [{ weeks: weeks0, wochenFehlen }, rechnreg, projekte0, nachtraege, zuordnung, kataloge0, entscheidungen, regeln] = await Promise.all([wochenAlle(T),
     oder(() => T.kv("state:rechnreg", { stand: "", rows: [] })), oder(() => T.kv(PROJEKTE_KEY, [])), oder(() => T.kv(NACHTRAG_KEY, [])), oder(() => T.kv(RECHNUNG_ZUORDNUNG_KEY, {})), oder(() => T.kv(KATALOG_KEY, {})),
     nurK(T.entscheidungen), nurK(T.regeln)]);
+  const weeks = gleich("weeks", weeks0), projekte = gleich("projekte", projekte0), kataloge = gleich("kataloge", kataloge0);
   const register = rechnreg && Array.isArray(rechnreg.rows) ? rechnreg : null;
   const K = weeks ? await nurK(() => baustellenKostenLesen({ weeks, rechnreg: register, heute, tueren: T })) : null;
   return { gelesenAm: new Date().toISOString(), regeln, bild: wirtschaftBild({ projekte, kataloge, nachtraege, jahre: K ? K.jahre : null, forderungen: K ? K.forderungen : [], registerGelesen: kosten && !!register, wochenFehlen, weeks, heute, regeln, entscheidungen,
