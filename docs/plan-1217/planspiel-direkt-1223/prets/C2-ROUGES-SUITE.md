@@ -1,24 +1,24 @@
 # C2-ROUGES-SUITE (ligne 4) : RÉUNION h96
 
-EN COURS · `reprise/c2-h96-direkt-1223` @ 7821c7ecc42 · build vert, aucun hôte réel dedans · rien posé
-État 04:42 : deuxième tournée réunie, le direct marche dans l'app montée ; la suite entière tourne en UTC sur 73d3fc3091e (même code ; depuis, documentation et bancs seulement).
+EN COURS · `reprise/c2-h96-direkt-1223` @ 3ed3b0b17dc · build vert, aucun hôte réel dedans · rien posé
+État 04:52 : troisième tournée réunie, h95b comprise, preuve verte ; la suite entière tourne sur ce sha, UTC puis Berlin. Rouges connus à cette heure : aucun dans planspielFassung (810 tests, 78 fichiers), planspiel1215/host et lesen, tests/ablaeufe-1216.
 
 **COORD2, à savoir avant la pose**
-1. **Une seule clé** : `planspiel:fassung_1223`, celle de h95 (hôte de C2-VITESSE). Si elle est déjà allumée en production, la page en direct s'ouvre dès que h96 est en ligne, sans autre geste. `planspiel:fassung_direkt_1223` n'existe plus.
-2. **Retour vers h95** : le direct range sa dernière lecture sous le code de h95 (`version.json`, 20c5b6b5). Il remplace donc les blocs déposés pour h95. Garde une copie de ces lignes de `planspiel_fassung` avant la pose. Pas essayé : la page de h95 avec des blocs du direct.
+1. **Une seule clé** : `planspiel:fassung_1223`, celle de h95. Si elle est allumée en production, la page en direct s'ouvre dès que h96 est en ligne. `planspiel:fassung_direkt_1223` n'existe plus.
+2. **Retour vers h95b** : le direct range sa dernière lecture sous le code de la page de h95b (`version.json`, 83191921). Il remplace donc les blocs déposés pour h95b. Garde une copie de ces lignes de `planspiel_fassung` avant la pose. Pas essayé : la page de h95b avec des blocs du direct.
 
 ## Preuve du direct, dans l'app entière (monde de banc, toutes les migrations, vrais en-têtes)
 `node scripts/planspiel-fassung/direkt-beweis.mjs --dist <dist> --karte <CLES>`
 
-| Pas | 03:47 | 04:30, autre machine |
+| Pas | 03:47 | 04:30 et 04:50, machine plus lente |
 |---|---|---|
 | Direction connectée, clic sur Planspiel, la ville s'affiche | 12,8 s | 21 à 24 s |
 | Ce qui n'est pas lu | rien | rien |
 | Deuxième navigateur : une personne touche « Bestätigen », la base l'a | 0,8 s | 1,3 à 1,7 s |
-| La page ouverte montre la nouvelle Zusage, sans recharger, après le geste | 9,7 s | 17 à 25 s |
+| La page ouverte montre la nouvelle Zusage, sans recharger, après le geste | 9,7 s | 15 à 25 s |
 
 - Ma machine a redémarré entre les deux et elle est plus lente : l'ancien build (48fd4451927), rejoué dessus, met aussi 24,1 s et 18,3 s. Les lots de cette tournée n'ont donc rien ralenti de visible.
-- Les plus longs du premier passage : szenen 7,8 s, profilstand 6,3 s, bau 4,0 s, zahlen 2,8 s.
+- Les plus longs du premier passage : szenen 7,2 s, bau 3,9 s, wochenpruefung 3,4 s, appstand 2,3 s.
 - Réseau du banc sans délai ; en vrai, compter plus.
 - Pas rejoué dans l'app montée : un serveur qui tombe au milieu d'un passage (K5, K7), et la réouverture avec la dernière lecture rangée.
 
@@ -35,14 +35,15 @@ Aucune nouvelle dans cette tournée.
 - Livrées éteintes : `planspiel:fassung_geste_1223`, `planspiel:fassung_einstellen_1223`, `planspiel:prognose_datiert_1223`, `fix:kette_ln_schirm_1223`, `fix:haus_finanzen_zahlung_1223`.
 
 ## Réunis
-h94 + socle, h95, tous les lots PRÊT du bus de 04:20, l'hôte de C2-VITESSE @ 80bbf0bbca3 (il contient « une pièce absente ne ferme pas la page »), K7 `frisch-h96` @ 0395bf8dad1 (une panne ne passe plus pour des données fraîches), C4-PLAN-SOFORT @ 19b8ae46953. Page : bus de 04:20 ; `index.html` de h95 ne bouge pas.
+h94 + socle, h95 et h95b @ d34c380c434, la réunion du compte 4 (`c4/direkt-h96-essai-1223` @ 272d77a086a), l'hôte de C2-VITESSE @ 80bbf0bbca3, C4-PLAN-SOFORT @ 19b8ae46953, et tous les lots PRÊT du bus de 04:39, dont einzel c28617402f6, maisons 6041fa850c6, bau 7d647f545d0 (`leser` et `merk` gardés), rechte 331944e9e62, uebernehmen a8be26b1a3d, frisch-h96 e049c659f29, k9-h96 214a755a86f. Page construite depuis `seite/` du bus de 04:39 ; les fichiers de h95b sont les tiens, à l'octet.
+Manque encore : la règle des véhicules de C2-PLAN-MOTOR (`kern/kern.js`), pas rendue.
 
 **Règle tranchée** : deux lots disaient le contraire sur les montants du profil Administrator. J'ai gardé la règle de K12, le droit de l'app (`sonder.gewinn_sehen`) : Geschäftsführung et Administrator voient les montants, personne d'autre.
 
 **Pas pris**
 | Lot | Pourquoi |
 |---|---|
-| c4/wirtschaft-frisch-1223 @ 808d9a8a658 | sa fiche dit « attend l'accord du Chef » ; il porte aussi le lot suivant |
+| c4/wenn-frisch-h96-1223 @ f42a0dccfeb (remplace wirtschaft-frisch) | sa fiche dit « attend l'accord du Chef » |
 | c4/wirtschaft-fix1-1222 @ 927db7f511e | compte Finanzen sur toutes les années ; la maison de C2-PS-INNEN-W3 compte l'année en cours, comme l'écran de l'app |
 | c4/direkt-naht-1223 @ 251531c2c5f (K5) | refait la même chose que l'hôte de C2-VITESSE (dernière lecture, place sous le bandeau) ; 7 fichiers en conflit. Reste à lui : lire seulement après le premier dessin |
 
