@@ -542,17 +542,17 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
      359,
-     "AnfordernKnopf : garde useSchreibWache('verwaltung','dokumentAnfordern') l.176, frage puis vw.dokumentAnfordern l.198 ; DokumenteTab : Vorschau ablaufVorschau, useNachweisEreignisse + useDokumentAnfordernAuto l.239 ; montage : standardTypenSicherstellen l.246 puis DublettenZusammenfuehren l.247 et personalakteTrennen l.252 (pflegeErlaubt) ; radar « Wer ist nicht planbar » avec un bouton Anfordern par motif l.353. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "AnfordernKnopf : garde useSchreibWache('verwaltung','dokumentAnfordern') l.176, frage puis vw.dokumentAnfordern l.198 ; DokumenteTab : Vorschau ablaufVorschau, useNachweisEreignisse + useDokumentAnfordernAuto l.239 ; montage : standardTypenSicherstellen l.246 puis DublettenZusammenfuehren l.247 et personalakteTrennen l.252 (pflegeErlaubt) ; radar « Wer ist nicht planbar » avec un bouton Anfordern par motif l.353. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      360,
      543,
-     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      544,
@@ -562,12 +562,12 @@
     [
      646,
      759,
-     "DokumentTypen : garde dokumentTypSpeichern l.674 ; speichern l.680 (verrou ref) ; pflichtUmschalten l.710 ; loeschen l.740 refuse avant le motif si le type est porté, sinon frage Grund ; bouton ＋ Typ l.750 ; texte du régime en vigueur (auch_fehlend / nur_abgelaufen). · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "DokumentTypen : garde dokumentTypSpeichern l.674 ; speichern l.680 (verrou ref) ; pflichtUmschalten l.710 ; loeschen l.740 refuse avant le motif si le type est porté, sinon frage Grund ; bouton ＋ Typ l.750 ; texte du régime en vigueur (auch_fehlend / nur_abgelaufen). · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      760,
      954,
-     "Formulaire de type (catégorie verrouillée si médical masqué, paliers warnungTage, Pflicht, fonctions conditionnées) ; Speichern l.838 ; registre avec bascule Pflicht l.894, ✎ et 🗑 l.898-900 ; corbeille : Wiederherstellen l.936, Endgültig löschen l.945 (RueckwegKnopf)."
+     "Formulaire de type (catégorie verrouillée si médical masqué, paliers warnungTage, Pflicht, fonctions conditionnées) ; Speichern l.838 ; registre avec bascule Pflicht l.894, ✎ et 🗑 l.898-900 ; corbeille : Wiederherstellen l.936, Endgültig löschen l.945 (RueckwegKnopf). · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      955,
@@ -607,7 +607,7 @@
     [
      1560,
      1690,
-     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1691,
@@ -632,12 +632,12 @@
     [
      1907,
      2035,
-     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2036,
      2133,
-     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "LeseFehlerHinweis des faits ; UrlaubJahreswechselKnopf l.2040 ; tableau des comptes : édition ZahlFeld, Kontojahr, Hinweis U2, ✓ Speichern l.2101, ✎ l.2125 ; lecture repliée urlaubKontoAnzeige sans écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2134,
@@ -652,12 +652,12 @@
     [
      2230,
      2372,
-     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2373,
      2469,
-     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2470,
@@ -667,7 +667,7 @@
     [
      2559,
      2687,
-     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2688,
@@ -677,12 +677,12 @@
     [
      2771,
      2842,
-     "Radar « PSA unter Mindestbestand » (lecture seule, aucune cloche ni commande) ; stock : ＋ l.2791, formulaire, Speichern l.2811, ✎/🗑 l.2833. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Radar « PSA unter Mindestbestand » (lecture seule, aucune cloche ni commande) ; stock : ＋ l.2791, formulaire, Speichern l.2811, ✎/🗑 l.2833. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2843,
      2942,
-     "Bestellungen : ＋ l.2855, sommes offen/geliefert, formulaire, Speichern l.2892 ; 📦 geliefert l.2916, ✎ l.2917, Lieferung zurücknehmen l.2933, 🗑 l.2935. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Bestellungen : ＋ l.2855, sommes offen/geliefert, formulaire, Speichern l.2892 ; 📦 geliefert l.2916, ✎ l.2917, Lieferung zurücknehmen l.2933, 🗑 l.2935. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2943,
@@ -692,7 +692,7 @@
     [
      2997,
      3113,
-     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
+     "VerwaltungBereich (hôte) : rolle depuis l'acteur, darfRueckweg = sonder.verwaltung_rueckweg l.3045 ; personne ouverte (adresse) ; effet d'échéance l.3066-3070 → ablaufPasseSpielen(dokumentAblaufMelden) l.3068 ; squelette ; routage des onglets (médical seulement si liestGesundheit l.3104), PersonalSuche, PersonalZwilling. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

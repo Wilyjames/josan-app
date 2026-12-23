@@ -227,7 +227,7 @@
     [
      1,
      130,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1956,7 +1956,7 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:106 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:116 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {

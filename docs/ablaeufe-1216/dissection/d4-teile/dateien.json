@@ -157,7 +157,7 @@
     [
      1,
      105,
-     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Imports ; listes de droits locales DARF_LN/DARF_RECH (master, chefin, teamleiter, lnb), DARF_TANK (+kraftstoff), DARF_FOTO (master, chefin, teamleiter, einsatzleiter) l.85-93, lues via rechtOderStandard(\"sonder.postfach_*\") ; Sec de présentation. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
@@ -192,12 +192,12 @@
     [
      1034,
      1152,
-     "moveFoto (l.1051) → fotoVerschieben (l.1064). delLn (l.1081) : chaque LN du Kasten → lnManagementRepository.dateiLoeschen (Papierkorb LN, l.1100), puis efface les croix LN du plan (planSchreiben l.1104), relit state:ln (l.1105). delRechnung (l.1119) : rechnungRepository.aufheben (l.1145, sans corbeille) puis efface rechnr/RE (l.1146). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "moveFoto (l.1051) → fotoVerschieben (l.1064). delLn (l.1081) : chaque LN du Kasten → lnManagementRepository.dateiLoeschen (Papierkorb LN, l.1100), puis efface les croix LN du plan (planSchreiben l.1104), relit state:ln (l.1105). delRechnung (l.1119) : rechnungRepository.aufheben (l.1145, sans corbeille) puis efface rechnr/RE (l.1146). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1153,
      1302,
-     "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "delTankbeleg (l.1185) : direkt → tankbelegDirektLoeschen (Papierkorb, l.1211) + tankbelegDateiLoeschen (l.1215) ; puis tankbelegAufheben (l.1220) en dernier. Rendu de l'en-tête, sélecteur Baustelle/KW, PostfachDownload. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1303,
@@ -207,7 +207,7 @@
     [
      1503,
      1702,
-     "Volets Material, QR vor Ort, Fotos (🗑 l.1544, ↪ verschieben l.1546-1567, Papierkorb ↩ l.1590, tous canFoto && kannSchreiben), Ereignisse, Kommunikation, Klärungen, Unterkunft, Fahrgemeinschaften, LohnSperrenBaustelle (paie, composant non lu). Aperçu LnDateiVorschau."
+     "Volets Material, QR vor Ort, Fotos (🗑 l.1544, ↪ verschieben l.1546-1567, Papierkorb ↩ l.1590, tous canFoto && kannSchreiben), Ereignisse, Kommunikation, Klärungen, Unterkunft, Fahrgemeinschaften, LohnSperrenBaustelle (paie, composant non lu). Aperçu LnDateiVorschau. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1703,
@@ -222,7 +222,7 @@
     [
      1,
      147,
-     "Feuille CSS téléphone du Baustellen-Postfach (chaîne posée une fois dans <head>, stilEinsetzen l.131) et marqueur data-schirm-postfach sur <html> (schirmMarkieren l.143). Uniquement du DOM/style, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Feuille CSS téléphone du Baustellen-Postfach (chaîne posée une fois dans <head>, stilEinsetzen l.131) et marqueur data-schirm-postfach sur <html> (schirmMarkieren l.143). Uniquement du DOM/style, aucune donnée métier écrite. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

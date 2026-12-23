@@ -87,7 +87,7 @@
     [
      1,
      199,
-     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Imports de tout le pipeline Josan (faktenraum, auftragLauf, handeln, lernenRepository, dauerauftraege, auftraege, rueckmeldung, gedaechtnis, stimme) ; textes de la voix (l.78-98), Block de faits (l.118) et début de VerstandenLeiste (l.177) : correction d'un morceau compris qui relance la question (l.183-191). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      200,
@@ -97,7 +97,7 @@
     [
      449,
      697,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 540d02060d3) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      698,
@@ -497,7 +497,7 @@
     [
      1,
      132,
-     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Sous josan.woher (mitWoher l.119) : construit la provenance « Woher? » d'une réponse chiffrée (hatZahl l.41) à partir des quelle des phrases, des paramètres compris et du profil (filterVon l.57), date du monde (l.69), stand gemessen/teilweise (l.96-98) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -652,12 +652,12 @@
     [
      1,
      134,
-     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "« Alle Rechte » par rôle : catalogue serveur rechte_katalog (l.41), portes C15 scharf (l.49), filtres et recherche (l.58-61) ; Haken umschalten (l.69) ÉCRIT rechteSetzen [{drole, recht, an}] (l.73) ; gesperrt : rechte.write, master, unentziehbar, vues fixes (l.82-83) ; avertissement « Ohne Serverprüfung » (l.122). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ],
     [
      135,
      167,
-     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici."
+     "Enveloppe RechteMatrix (l.142) : sous rechte.je_konto (jeKontoAn l.146) deux onglets Rollen / Einzelne Personen (l.148-157) ; imports en bas (l.160-162). Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 6d164ecff82) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 9b2b70eddf5) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2957,7 +2957,7 @@
    "domaene": "verw",
    "regler": {
     "wo": [
-     "src/modules/rechte/RechteMatrix.jsx:147 (rechte.je_konto)"
+     "src/modules/rechte/RechteMatrix.jsx:148 (rechte.je_konto)"
     ],
     "granularite": "aucun"
    },

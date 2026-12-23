@@ -320,6 +320,7 @@ src/modules/koordination/schirmRegeln.js
 src/modules/koordination/sichten.js
 src/modules/koordination/stammZiel.js
 src/modules/koordination/sucheQuellen.js
+src/modules/koordination/wiederkehrMelden1223.js
 src/modules/ma-design/DeineLage.jsx
 src/modules/ma-design/FeierabendHeute.jsx
 src/modules/ma-design/MaHeute.jsx

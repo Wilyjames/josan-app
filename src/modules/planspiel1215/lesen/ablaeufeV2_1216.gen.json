@@ -17342,7 +17342,7 @@
        "art": "verlauf",
        "typ": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1329"
+       "beleg": "src/modules/dokumentation/repository.js:1334"
       },
       {
        "art": "toast",
@@ -17389,7 +17389,7 @@
      "gesteId": "dokumentation.senden",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:194",
-     "rechtZeile": "src/modules/dokumentation/repository.js:1367",
+     "rechtZeile": "src/modules/dokumentation/repository.js:1372",
      "ausloeser": {
       "art": "klick"
      },
@@ -17398,13 +17398,13 @@
        "art": "cloche",
        "typ": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1445"
+       "beleg": "src/modules/dokumentation/repository.js:1450"
       },
       {
        "art": "verlauf",
        "typ": "dokumentation_gesendet",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1458"
+       "beleg": "src/modules/dokumentation/repository.js:1463"
       }
      ],
      "quelle": "D2"
@@ -17433,7 +17433,7 @@
      "gesteId": "dokumentation.schwellenSpeichern",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:238",
-     "rechtZeile": "src/modules/dokumentation/repository.js:967",
+     "rechtZeile": "src/modules/dokumentation/repository.js:972",
      "ausloeser": {
       "art": "klick"
      },
@@ -17442,7 +17442,7 @@
        "art": "verlauf",
        "typ": "dokumentation_regeln_geaendert (vorher/nachher)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:986"
+       "beleg": "src/modules/dokumentation/repository.js:991"
       }
      ],
      "quelle": "D2"
@@ -23859,8 +23859,8 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorratAlsAufgabe",
-     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:120",
-     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:167",
+     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:121",
+     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:168",
      "rechtZeile": "src/modules/koordination/repository.js:250",
      "ausloeser": {
       "art": "klick"
@@ -23870,7 +23870,7 @@
        "art": "texte",
        "typ": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:130"
+       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:131"
       }
      ],
      "quelle": "D2"
@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:359",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:651",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:364",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:658",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:728",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:726",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:735",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:733",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:755",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:748",
+     "geste": "src/modules/statistik/befunde.js:217",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:755",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -40287,8 +40287,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "chat.anforderungAntworten",
-     "geste": "src/modules/chat/maKanaele/MaTodoKarten.jsx:78",
-     "schirm": "src/modules/chat/maKanaele/MaTodoKarten.jsx:45",
+     "geste": "src/modules/chat/maKanaele/MaTodoKarten.jsx:81",
+     "schirm": "src/modules/chat/maKanaele/MaTodoKarten.jsx:46",
      "rechtZeile": "src/modules/chat/maKanaele/todoKarten.js:7",
      "ausloeser": {
       "art": "klick"
@@ -40975,8 +40975,8 @@
       "master"
      ],
      "gesteId": "chat.faktFadenSenden",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:628",
-     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:628",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:631",
+     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:631",
      "rechtZeile": "src/modules/chat/faktFaden.js:89",
      "ausloeser": {
       "art": "klick"
@@ -43909,7 +43909,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.antragStellen",
      "geste": "src/modules/antraege/repository.js:415",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:470",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:471",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43948,7 +43948,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschZurueckziehen",
      "geste": "src/modules/antraege/repository.js:1085",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:559",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:560",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43999,7 +43999,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschKollegeAntwort",
      "geste": "src/modules/antraege/repository.js:479",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:484",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:485",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44393,7 +44393,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.checkinBuchen",
      "geste": "src/modules/antraege/repository.js:1603",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:462",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:463",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44689,7 +44689,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.nachmelden",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:421",
+     "schirm": "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -44730,7 +44730,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.reklamieren",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:422",
+     "schirm": "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -51581,8 +51581,8 @@
      ],
      "profil": "jedes",
      "gesteId": "zwillingMa.bruecheZeigen",
-     "geste": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
-     "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
+     "geste": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
+     "schirm": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
      "rechtZeile": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:6",
      "ausloeser": {
       "art": "ereignis"
@@ -51696,8 +51696,8 @@
      ],
      "profil": "chefin",
      "gesteId": "q6.fgFragen",
-     "geste": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
-     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+     "geste": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
+     "schirm": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
      "ausloeser": {
       "art": "ereignis"

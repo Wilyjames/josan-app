@@ -56,7 +56,7 @@
    12
   ],
   "fichiers": 620,
-  "lignes": 94256
+  "lignes": 94282
  },
  "gestes": [
   {
@@ -466,7 +466,7 @@
     "src/modules/zwillingRegler/etape7/ReglerSeite.jsx:346",
     "src/modules/zwillingRegler/etape7/stand.js:79",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:32",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:47",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:53",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:117",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:240",
     "src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx:252",
@@ -528,8 +528,8 @@
     "src/modules/zwillingRegler/etape7/stand.js:90",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:35",
     "src/modules/zwillingRegler/q6/AusfallUebernehmen.jsx:45",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:59",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:84",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:93"
    ]
@@ -581,9 +581,9 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/etape7/stand.js:94",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:63",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:65",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:66",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:69",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:71",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:72",
     "src/modules/zwillingRegler/reglerPremium/SzenarienPremium.jsx:105"
    ]
   },
@@ -646,11 +646,11 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:35",
-    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:48",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:58",
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:40",
+    "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:53",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:70"
    ]
   },
   {
@@ -1897,7 +1897,7 @@
    "wo": [
     "src/modules/planspiel1215/host/einstellen/steuerung.js:208",
     "src/modules/planspiel1215/host/einstellen/steuerung.js:223",
-    "src/modules/planspiel1215/host/gestenBruecke.js:80"
+    "src/modules/planspiel1215/host/gestenBruecke.js:81"
    ]
   },
   {
@@ -3282,7 +3282,7 @@
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
-   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:56",
+   "recht": "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:58",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3291,8 +3291,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:46",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:56"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:48",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:58"
    ]
   },
   {
@@ -3946,7 +3946,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin (netzLeitung)",
-   "recht": "src/modules/planspiel1215/host/quellen.js:86",
+   "recht": "src/modules/planspiel1215/host/quellen.js:87",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3984,7 +3984,7 @@
    "ausloeser": "lecture",
    "profil": "master",
    "profil_text": "master/chefin mit Serverrecht",
-   "recht": "src/modules/planspiel1215/host/gestenBruecke.js:72",
+   "recht": "src/modules/planspiel1215/host/gestenBruecke.js:73",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -3992,7 +3992,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/gestenBruecke.js:80"
+    "src/modules/planspiel1215/host/gestenBruecke.js:81"
    ]
   },
   {
@@ -4743,7 +4743,7 @@
    "notiz": "D5bis, Lot 7",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:70"
    ]
   },
   {
@@ -5037,7 +5037,7 @@
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "LN-Management (darf vom Host)",
-   "recht": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18",
+   "recht": "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -5045,7 +5045,7 @@
    "notiz": "D5bis, Lot 8",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:18"
+    "src/modules/zwillingRegler/verhalten/LnZwilling.jsx:21"
    ]
   },
   {
@@ -6605,7 +6605,7 @@
    "notiz": "D5bis, D5.fahrgemeinschaft.neuZusammensetzen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:86"
    ]
   },
   {
@@ -8838,7 +8838,7 @@
    "id": "zwillingMa.bruecheZeigen",
    "titel": "Brüche rot/orange in der Fiche anzeigen, Gesten als Link zum zuständigen Schirm",
    "schreibt": "nichts (nur Anzeige)",
-   "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
+   "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
    "ausloeser": "lecture",
    "profil": "jedes",
    "profil_text": "buero",
@@ -8850,7 +8850,7 @@
    "notiz": "D5bis, D5.zwillingMa.kettenbruchErkennen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119"
+    "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118"
    ]
   },
   {
@@ -8916,7 +8916,7 @@
    "id": "q6.fgFragen",
    "titel": "Szenario speichern und Rückfrage holen",
    "schreibt": "RPC zwilling_szenario_speichern + zwilling_szenario_uebernehmen(false)",
-   "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+   "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
    "ausloeser": "lecture",
    "profil": "chefin",
    "recht": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
@@ -8927,7 +8927,7 @@
    "notiz": "D5bis, D5.zwillingRegler.fgSzenarioUebernehmen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/q6/fgUebernehmen.js:42"
+    "src/modules/zwillingRegler/q6/fgUebernehmen.js:48"
    ]
   },
   {
@@ -10826,10 +10826,10 @@
    "ereignis": {
     "art": "db_schreiben",
     "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:54"
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55"
    },
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:45 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -10848,7 +10848,7 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Gruppe neu, zu informierende Mitfahrer, bester km-Vorschlag",
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85",
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:86",
      "schreibt": "nichts",
      "auch": [],
      "rechtZeile": "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx:12",
@@ -10860,8 +10860,8 @@
       "5": "Regler ohne Wirkung: kein Lernen codiert"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:85",
-      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:95",
+      "1": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:86",
+      "2": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:96",
       "3": null,
       "4": null,
       "5": null
@@ -21194,10 +21194,10 @@
      "geste": "zwillingMa.bruecheZeigen",
      "profil": "jedes",
      "profil_text": "buero",
-     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
+     "ecran": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
      "nr": 1,
      "titel_de": "Brüche rot/orange in der Fiche anzeigen, Gesten als Link zum zuständigen Schirm",
-     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:119",
+     "beleg": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:118",
      "schreibt": "nichts (nur Anzeige)",
      "auch": [],
      "rechtZeile": "src/modules/zwillingMa/ZwillingMaAnsicht.jsx:6",
@@ -21481,7 +21481,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:63"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68"
    },
    "erkennung": {
     "heute": null,
@@ -21489,20 +21489,20 @@
    },
    "signal": {
     "name": "Szenario-Entwurf art fahrgemeinschaft mit Gruppensignatur",
-    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:47"
+    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:53"
    },
    "endSignal": {
     "name": "Meldung „Szenario X übernommen: n Vorschläge“",
-    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:50"
+    "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:55"
    },
    "schritte": [
     {
      "geste": "q6.fgFragen",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:66",
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:71",
      "nr": 1,
      "titel_de": "Szenario speichern und Rückfrage holen",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:42",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:48",
      "schreibt": "RPC zwilling_szenario_speichern + zwilling_szenario_uebernehmen(false)",
      "auch": [],
      "rechtZeile": "supabase/migrations/20261213640700_q6_szenario_uebernehmen.sql:180",
@@ -21515,7 +21515,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/zwillingRegler/q6/fgUebernehmen.js:51",
+      "2": "src/modules/zwillingRegler/q6/fgUebernehmen.js:57",
       "3": null,
       "4": null,
       "5": null
@@ -21523,17 +21523,17 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:24"
+      "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:29"
      },
      "schutz": null
     },
     {
      "geste": "fahrgemeinschaft.vorschlaegeSpeichern",
      "profil": "chefin",
-     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68",
+     "ecran": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:73",
      "nr": 2,
      "titel_de": "Nach Ja: Analyse wiederholen, bei gleicher Signatur Vorschläge des Tages ersetzen",
-     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+     "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
      "schreibt": "fgVorschlagRepository.speichern (Fahrgemeinschaft-Vorschläge) + zwilling_szenario_angewendet",
      "auch": [],
      "rechtZeile": "src/modules/fahrgemeinschaft/repository.js:699",
@@ -21547,14 +21547,14 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64",
+      "3": "src/modules/zwillingRegler/q6/fgUebernehmen.js:70",
       "4": null,
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:58"
+      "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:64"
      },
      "schutz": null
     }
@@ -22872,9 +22872,9 @@
    "ablauf": "D5.fahrgemeinschaft.neuZusammensetzen",
    "art": "db_schreiben",
    "text_de": "Absage 'kann nicht mitfahren' oder Person nicht mehr eingeplant in bestätigter Gruppe (14 Tage)",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:54",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
    "erkennung": {
-    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44 (beim Rendern Fahrgemeinschaft)",
+    "heute": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:45 (beim Rendern Fahrgemeinschaft)",
     "fehlt_de": "Kein Trigger bei Planänderung; die übrigen Mitfahrer werden nur genannt, nicht informiert."
    },
    "signal": {
@@ -24272,14 +24272,14 @@
    "ablauf": "D5.zwillingRegler.fgSzenarioUebernehmen",
    "art": "app_eingabe",
    "text_de": "Leitung wählt unter den Szenarien A–D der Fahrgemeinschaft „Szenario X …“.",
-   "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:63",
+   "beleg": "src/modules/zwillingRegler/q6/FgSzenarioUebernehmen.jsx:68",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Kein Ereignis (z. B. Planänderung) stößt den Szenariovergleich an."
    },
    "signal": {
     "name": "Szenario-Entwurf art fahrgemeinschaft mit Gruppensignatur",
-    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:47"
+    "beleg": "src/modules/zwillingRegler/q6/fgUebernehmen.js:53"
    }
   },
   {
@@ -24848,7 +24848,7 @@
    "id": "ROW.planspiel.stellschraubeOhneKnopf",
    "art": "nie_gelesen",
    "regler": "Stellschrauben der Vues ohne Geste ('Fuer diese Stellschraube gibt es noch keinen Knopf')",
-   "beleg": "src/modules/planspiel1215/host/vues/filter.js:74",
+   "beleg": "src/modules/planspiel1215/host/vues/filter.js:76",
    "anschluss_de": "Fehlende Gesten (z. B. schwelle) an vorhandene RPCs anbinden.",
    "lot": 3
   },
@@ -24856,7 +24856,7 @@
    "id": "ROW.planspiel.netzInStadt",
    "art": "gelesen_ohne_wirkung",
    "regler": "netz.steuerung.* in der Stadt-Bruecke (eingabeAus kennt netz nicht, ja antwortet 'Das wird in der App eingestellt')",
-   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:15",
+   "beleg": "src/modules/planspiel1215/host/gestenBruecke.js:16",
    "anschluss_de": "netz in gestenBruecke.eingabeAus aufnehmen wie in einstellen/steuerung.js:88.",
    "lot": 3
   },
@@ -26811,7 +26811,7 @@
    "lot": 7
   },
   {
-   "beleg": "src/modules/zwillingRegler/stundenKette.js:22",
+   "beleg": "src/modules/zwillingRegler/stundenKette.js:24",
    "text_de": "Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js",
    "marke": "Lohn — D-LOHN",
    "lot": 8
@@ -27136,10 +27136,10 @@
    "id": "fahrgemeinschaft_ausfall",
    "urteil": "ersetzt",
    "durch": "D5.fahrgemeinschaft.neuZusammensetzen",
-   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44",
+   "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:45",
    "lot": 8,
    "belege": [
-    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:44"
+    "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:45"
    ],
    "urteile_der_lots": [
     "Lot 8: ersetzt → D5.fahrgemeinschaft.neuZusammensetzen"

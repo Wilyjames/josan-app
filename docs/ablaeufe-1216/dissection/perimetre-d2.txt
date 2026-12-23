@@ -239,6 +239,7 @@ src/modules/projekte/components/ProjektDokuModul.jsx
 src/modules/projekte/components/ProjektDokumentation.jsx
 src/modules/projekte/components/ProjektFacette.jsx
 src/modules/projekte/components/ProjektLnModus.jsx
+src/modules/projekte/components/ProjektSpur1223.jsx
 src/modules/projekte/components/ProjektStammdaten.jsx
 src/modules/projekte/components/ProjektUnklar.jsx
 src/modules/projekte/components/ProjekteBereich.jsx
@@ -324,6 +325,7 @@ src/modules/projekte/qmFreigabe.js
 src/modules/projekte/rechnungOhneLv.js
 src/modules/projekte/repository.js
 src/modules/projekte/sollLvGruppen1212.js
+src/modules/projekte/spur1223.js
 src/modules/projekte/sucheQuellen.js
 src/modules/projekte/tracker.js
 src/modules/projekte/trackerDaten.js
