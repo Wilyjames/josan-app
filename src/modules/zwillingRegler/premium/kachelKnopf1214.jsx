@@ -51,7 +51,7 @@ export function KachelKnopf({ ziel, label, wert, fuss = null }) {
   return (
     <button type="button" className="zpl-zahl-knopf" data-geste="kachel-oeffnen" title={tt(z.titel || "Nichts zu öffnen")} disabled={!an} onClick={an ? z.onClick : undefined}>
       <span>{tt(label)}</span><b lang="de" {...(/\d/.test(String(wert)) ? {} : { "data-wort": "" })}>{wert}</b>{fuss ? <small>{fuss}</small> : null}
-      <i aria-hidden="true">{an ? `${tt(z.pfeil || "Öffnen")} ›` : tt("Nichts zu öffnen")}</i>
+      {an ? <i aria-hidden="true">{`${tt(z.pfeil || "Öffnen")} ›`}</i> : null}
     </button>
   );
 }
@@ -62,7 +62,7 @@ export function ZeilenKnopf({ ziel }) {
   const an = typeof z.onClick === "function";
   return (
     <button type="button" className="hf-zeile-knopf" data-geste="kachel-oeffnen" title={tt(z.titel || "Nichts zu öffnen")} aria-label={tt(z.titel || "Nichts zu öffnen")} disabled={!an} onClick={an ? z.onClick : undefined}>
-      <i aria-hidden="true">{an ? <><span>{tt(z.pfeil || "Öffnen")} </span>›</> : <span>{tt("Nichts zu öffnen")}</span>}</i>
+      <i aria-hidden="true">{an ? <><span>{tt(z.pfeil || "Öffnen")} </span>›</> : null}</i>
     </button>
   );
 }
@@ -98,7 +98,7 @@ export function CockpitZahl({ wert, text, S = {}, ziel }) {
   return (
     <button type="button" className="hf-cockpit-zahl" style={S.zahl} data-geste="kachel-oeffnen" title={tt(z.titel || "Nichts zu öffnen")} disabled={!an} onClick={an ? z.onClick : undefined}>
       <span style={S.zahlWert}>{wert}</span><span style={{ ...S.text, fontWeight: 600 }}>{text}</span>
-      <i aria-hidden="true">{an ? `${tt(z.pfeil || "Zeigen")} ›` : tt("Nichts zu öffnen")}</i>
+      {an ? <i aria-hidden="true">{`${tt(z.pfeil || "Zeigen")} ›`}</i> : null}
     </button>
   );
 }

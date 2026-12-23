@@ -46,6 +46,7 @@ const name = (f) => `${f.premium ? "premium" : "einfach"}/${f.mess ? "messung" :
 const karte = (f, extra = {}) => ({ ...(f.premium ? PREMIUM : {}), ...(f.mess ? { [MESS]: "an" } : {}), ...extra });
 const ohneText = (html) => html.replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ");
 
+// LAGE KLAR 23.12 : capture relevée à nouveau ; un seul mot change (« nicht gemessen » → « noch ohne Zahl », 4 cas premium)
 describe("① clé AUS : octet (modèle et rendu)", () => {
   it("8 cas (einfach/premium × Messung an/aus × 14.12/15.12) identiques à la capture de 99b9508554", async () => {
     const out = {};
