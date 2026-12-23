@@ -22,6 +22,8 @@ try {
     ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${w} : débordement`);
     ok(await page.evaluate(() => [...document.querySelectorAll(".kf-item button")].every((b) => b.getBoundingClientRect().height >= 24)), "boutons trop petits");
     await page.screenshot({ path: `${OUT}/wf-${w}-${theme}.png`, fullPage: true });
+    ok((await Promise.all(["betten", "vertrag", "nachweise", "tuev"].map(stand))).every((x) => x === "fehlt"), "données de base absentes");
+    const nw = page.locator('[data-key="nachweise"]'); await nw.locator("summary").click(); ok(/Test Eins/.test(await nw.textContent()) && /Trägt ein: Verwaltung/.test(await nw.textContent()), "liste et profil");
     // téléphone : faux refusé, juste enregistré
     const tel = page.getByLabel("Telefon der Geschäftsführung"), zt = page.locator('[data-key="chefTel"]');
     await tel.fill("abc"); ok(await zt.getByRole("button", { name: "Speichern" }).isDisabled(), "saisie fausse");

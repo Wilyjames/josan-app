@@ -18,17 +18,23 @@ export const zahlText = (x) => Number(x).toLocaleString("de-DE", { maximumFracti
 const euro = (x) => `${Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 export const wertText = (d, w) => (d.einheit === "€" ? euro(w) : `${zahlText(w)} ${d.einheit}`);
 
+/** Qui saisit la donnée (le profil qui en a le droit d'écrire ; banc : les droits de production). */
+export const WER = Object.freeze({ chefTel: "chefin", bett: "unterkunft", betten: "unterkunft", matPreis: "material", matMindest: "material", mat: "material", fz: "fuhrpark", fzVerbrauch: "fuhrpark", tuev: "fuhrpark",
+  liter: "kraftstoff", fuelBudget: "kraftstoff", pj: "projektmanager", pjPreis: "projektmanager", pjBudget: "projektmanager", posten: "projektmanager", adressen: "verwaltung", startpunkt: "verwaltung",
+  vertrag: "lohn", nachweise: "verwaltung", mail: "chefin", mailAbsender: "chefin", ziele: "chefin" });
+
 /** Une saisie de téléphone : au moins six chiffres, rien d'autre que chiffres, espaces, + ( ) / - ; sinon null. */
 export const telefonLesen = (t) => { const s = String(t ?? "").trim(); return /^[+\d][\d\s()/-]*$/.test(s) && s.replace(/\D/g, "").length >= 6 ? s : null; };
 
 /**
- * q : { sd, standard (état de useStandardwerte ou null), regeln, material, fuhrpark, projekte, mail, ziele, orte } — null = non lu, undefined = en cours.
- * → [{ key, name, stand: "fehlt"|"abweichung"|"standard"|"ok"|"ungelesen", jetzt, wirkung, standard?, gesten: [{ art, … }] }]
+ * q : { sd, standard (état de useStandardwerte ou null), regeln, material, fuhrpark, projekte, mail, ziele, orte, betten, vertrag, nachweise, posten } — null = non lu,
+ *   undefined = en cours ; les quatre derniers viennent de fehlZaehlen.js.
+ * → [{ key, name, stand: "fehlt"|"abweichung"|"standard"|"ok"|"ungelesen", jetzt, wirkung, wer (profil), namen (à remplir), standard?, gesten: [{ art, … }] }]
  * art : "standardwert" (Eingabe, zurück) · "telefon" · "bett" · "ziel" (ouvre l'écran qui règle ; « #adressen » = une section de cette page).
  */
 export function wasFehlt(q = {}) {
   const out = [], sd = q.sd || {}, hin = (view, text) => ({ art: "ziel", view, text });
-  const dazu = (key, name, stand, jetzt, wirkung, gesten = [], standard = null, quelle = null) => out.push({ key, name, stand, jetzt, wirkung, standard, quelle, gesten });
+  const dazu = (key, name, stand, jetzt, wirkung, gesten = [], standard = null, quelle = null, namen = []) => out.push({ key, name, stand, jetzt, wirkung, wer: WER[key] || "chefin", namen, standard, quelle, gesten });
   const mitQuelle = (roh, key, name, wirkung, view, text, fn) => {
     if (roh === undefined) return;   // la lecture court encore : la ligne vient ensuite
     if (roh === null) dazu(key, name, "ungelesen", "nicht gelesen", wirkung, [hin(view, text)]); else fn(roh);
@@ -54,19 +60,31 @@ export function wasFehlt(q = {}) {
       `${d.wirkung}.${rechnet ? "" : " Die App rechnet noch nicht mit Standardwerten."}`, rechnet ? [{ art: "standardwert", wert: d.key, eigen: !!(x && x.eigen) }] : [], rechnet && !(x && x.eigen) ? null : wertText(d, d.wert), rechnet && !(x && x.eigen) ? d.quelle : null);
   }
 
-  const zaehlen = (key, name, l, fehltBei, was, wirkung, view, text, std) => {
-    const n = l.filter(fehltBei).length;
-    if (l.length) dazu(key, name, !n ? "ok" : std && standardAn() ? "standard" : "fehlt", n ? viele(n, l.length, was) : "vollständig", wirkung, n ? [hin(view, text)] : [], std || null);
+  const nenne = (x) => (typeof x === "string" ? x : x.name || x.kennzeichen || "ohne Namen");
+  const stand = (key, name, z, was, wirkung, view, text, std) => {   // z : { n, von, namen }
+    if (z.von) dazu(key, name, !z.n ? "ok" : std && standardAn() ? "standard" : "fehlt", z.n ? viele(z.n, z.von, was) : "vollständig", wirkung, z.n ? [hin(view, text)] : [], std || null, null, z.namen);
   };
+  const zaehlen = (key, name, l, fehltBei, ...rest) => { const f = l.filter(fehltBei); stand(key, name, { n: f.length, von: l.length, namen: f.map(nenne) }, ...rest); };
+
+  mitQuelle(q.betten, "betten", "Betten in den Unterkünften", "Ohne Betten kann die App niemanden unterbringen und keine Übernachtung vorschlagen.", "unterkunft", "Unterkunft öffnen", (b) => {
+    const gut = b.betten > 0 && !b.namen.length;
+    dazu("betten", "Betten in den Unterkünften", gut ? "ok" : "fehlt", !b.von ? "keine Unterkunft angelegt" : b.namen.length ? viele(b.namen.length, b.von, "Unterkünften ohne Betten") : `${zahlText(b.betten)} Betten`,
+      "Ohne Betten kann die App niemanden unterbringen und keine Übernachtung vorschlagen.", gut ? [] : [hin("unterkunft", "Unterkunft öffnen")], null, null, b.namen);
+  });
+  mitQuelle(q.vertrag, "vertrag", "Vertragsstunden der Mitarbeiter", "Ohne Vertragsstunden weiß der Wochenplan nicht, ob jemand zu viel oder zu wenig arbeitet.", "loehne", "Vertragsstunden eintragen", (v) =>
+    stand("vertrag", "Vertragsstunden der Mitarbeiter", v, "Mitarbeitern ohne Vertragsstunden", "Ohne Vertragsstunden weiß der Wochenplan nicht, ob jemand zu viel oder zu wenig arbeitet.", "loehne", "Vertragsstunden eintragen"));
+  mitQuelle(q.nachweise, "nachweise", "Abgelaufene Nachweise", "Mit einem abgelaufenen Nachweis darf die Person die Funktion nicht übernehmen, und der Plan verliert sie.", "dokumente", "Dokumente öffnen", (v) =>
+    stand("nachweise", "Abgelaufene Nachweise", v, "Mitarbeitern mit abgelaufenem Nachweis", "Mit einem abgelaufenen Nachweis darf die Person die Funktion nicht übernehmen, und der Plan verliert sie.", "dokumente", "Dokumente öffnen"));
   mitQuelle(q.material, "mat", "Material", "Lager und Materialkosten", "material", "Material öffnen", (m) => {
     const inv = liste(m.inventar).filter((a) => a && !a.geloescht);
     zaehlen("matPreis", "Preise im Lager", inv, (a) => !plus(a.preis), "ohne Preis", "Der Wert des Lagers und die Materialkosten einer Baustelle sind nur geschätzt.", "material", "Material öffnen", "Richtpreis der App oder der Standardwert oben");
     zaehlen("matMindest", "Mindestbestand im Lager", inv, (a) => leer(a.mindest), "ohne Mindestbestand", "Ohne eigenen Wert kommt der Hinweis „Nachbestellen“ erst beim Standardwert.", "material", "Material öffnen", "der Standardwert oben");
   });
-  mitQuelle(q.fuhrpark, "fz", "Verbrauch der Fahrzeuge", "Tankgeld und Kosten je Fahrzeug", "fuhrpark", "Fuhrpark öffnen", (f) => {
+  mitQuelle(q.fuhrpark, "fz", "Verbrauch der Fahrzeuge", "Tankgeld und Kosten je Fahrzeug", "fzliste", "Fahrzeugliste öffnen", (f) => {
     const fz = liste(f.fahrzeuge).filter((x) => x && !x.geloescht), n = fz.filter((x) => !plus(x.verbrauch)).length;
     if (fz.length) dazu("fzVerbrauch", "Verbrauch der Fahrzeuge", n ? "standard" : "ok", n ? viele(n, fz.length, "ohne eigenen Verbrauch") : "vollständig",
-      "Ohne eigenen Wert rechnet die App für jedes Auto und jeden Bus gleich.", n ? [hin("fuhrpark", "Fuhrpark öffnen")] : [], "8 l für ein Auto, 12 l für einen Bus, je 100 km");
+      "Ohne eigenen Wert rechnet die App für jedes Auto und jeden Bus gleich.", n ? [hin("fzliste", "Fahrzeugliste öffnen")] : [], "8 l für ein Auto, 12 l für einen Bus, je 100 km", null, fz.filter((x) => !plus(x.verbrauch)).map(nenne));
+    zaehlen("tuev", "TÜV-Termine der Fahrzeuge", fz, (x) => leer(x.tuevBis), "ohne TÜV-Termin", "Ohne Datum warnt die App nicht vor dem Ablauf und sperrt das Fahrzeug nicht.", "fzliste", "Fahrzeugliste öffnen");
   });
   if (!plus(sd.preis)) dazu("liter", "Preis je Liter Kraftstoff", "fehlt", "leer", "Das Tankgeld lässt sich nicht berechnen.", [hin("fuel", "Kraftstoff öffnen")]);
   const bud = plus(sd.fuelBudget);
@@ -77,6 +95,8 @@ export function wasFehlt(q = {}) {
     zaehlen("pjPreis", "Projekte ohne Preise", l, (x) => !Object.values(x.preise || {}).some(plus), "ohne Preis", "Das verbrauchte Budget ist nicht messbar.", "projekte", "Projekte öffnen");
     zaehlen("pjBudget", "Projekte ohne Budget", l, (x) => !plus((x.budget || {}).gesamt) && !liste(x.lose).length, "ohne Budget und ohne LV", "Die App warnt nicht, wenn das Geld knapp wird.", "projekte", "Projekte öffnen");
   });
+  mitQuelle(q.posten, "posten", "Preise je Funktion", "Kosten und Erlös dieser Schichten sind nicht messbar.", "projekte", "Projekte öffnen", (v) =>
+    stand("posten", "Preise je Funktion", v, "Schichten ab diesem Monat ohne Preis", "Kosten und Erlös dieser Schichten sind nicht messbar.", "projekte", "Projekte öffnen", "Durchschnitt der Preise im selben Projekt"));
   if (q.orte) {
     const adr = sd.baustellenAdr || {};
     zaehlen("adressen", "Adressen der Baustellen", liste(q.orte), (o) => leer(baustellenAdresse(adr, o)), "ohne Adresse", "Ohne Adresse kennt die App die Strecke nicht: keine Fahrtkosten, keine Prüfung der Unterkunft.", "#adressen", "Zu den Adressen");
