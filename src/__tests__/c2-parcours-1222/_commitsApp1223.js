@@ -87,6 +87,12 @@ export const COMMITS_APP_1223 = Object.freeze([
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
   "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
   "834737721563579851ad9c17c41fe7160ed052e1",   // Wochenplan : une saisie faite pendant une panne du serveur (5xx) reste gardée, se dit et repart
+  // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
+  "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
+  "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
+  "b4cd6bd9b987758756439ecbdf7020bd6588edbd",   // Wochenplan : « Meine behalten / Die andere behalten » reste ouvert jusqu'à la réponse ; page rechargée, le ban
+  "3359b8861fd13a90b8d8fd99f57cd9f236e39a24",   // Wochenplan : la case remise à l'enregistré est nommée dans un message à part, après la raison
+  "652b7bbffea3fbbfcd01198f03c0639a042b2521",   // Wochenplan : une saisie refusée (droit, mois clos, Plansperre) revient à la valeur enregistrée et ne repart pl
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
