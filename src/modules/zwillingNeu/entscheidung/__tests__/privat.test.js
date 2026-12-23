@@ -35,15 +35,15 @@ it("die erste Liste bekommt nur Wochen, Namen und Fahrzeuge", () => {
   expect(s).toEqual({ weeks: [1], sd: { mitarbeiter: [{ id: "a", name: "Person A" }] }, fuhrpark: { fahrzeuge: [{ id: "f", kennzeichen: "K", name: "Bus" }] }, fahrzeuge: undefined });
 });
 
-describe("persönliche Papiere, alle Profile (23.12., COORD4)", () => {
-  const NAMEN = ["Aufenthaltstitel und Arbeitserlaubnis", "Aufenthaltstitel", "Personalausweis", "Führungszeugnis", "Schwerbehindertenausweis", "Bahnarzt-Untersuchung"];
-  it("Titel, Blatt und Daten nennen sie nur, wer medizinische Unterlagen lesen darf", () => {
+describe("nur medizinische Unterlagen sind verdeckt, alle Profile (23.12., COORD4)", () => {
+  const MEDIZIN = ["Schwerbehindertenausweis", "Bahnarzt-Untersuchung", "Blutbild"], NAMEN = [...MEDIZIN, "Aufenthaltstitel und Arbeitserlaubnis", "Aufenthaltstitel", "Personalausweis", "Führungszeugnis", "Arbeitsvertrag", "PSA-Quittung"];
+  it("Titel, Blatt und Daten: die App zeigt die anderen Papiere schon in der Verwaltung, also auch hier", () => {
     expect(ALLE_PROFILE.length).toBeGreaterThanOrEqual(15);
     for (const p of ALLE_PROFILE) for (const was of NAMEN) for (const f of [fall(was), { ...fall(was), sorte: "Nachweis abgelaufen", titel: `Abgelaufen: ${was}`, was: `${was} abgelaufen.`, ursache: "Nicht erneuert." }]) {
       const F = ohneMedizin({ faelle: [f] }, p), e = entscheidungen({ FAELLE: F, jetzt: Date.parse("2026-12-23T10:00:00Z"), profil: p }).offen[0]; expect(e.titel).toBeTruthy();
-      expect([p, was, JSON.stringify([F, e]).includes(was)]).toEqual([p, was, LESEN.includes(p)]);
+      expect([p, was, JSON.stringify([F, e]).includes(was)]).toEqual([p, was, LESEN.includes(p) || !MEDIZIN.includes(was)]);
     }
   });
   it("eine Qualifikation bleibt lesbar: ohne sie findet niemand Ersatz", () => { for (const was of ["Prüfungsschein Sakra", "Führerschein B", "Erste-Hilfe-Schulung", "SiPo-Unterweisung"]) expect(text("einsatzleiter", fall(was))).toContain(`Musterort: ${was} fehlt`); });
-  it("der freie Text eines Ablaufs folgt derselben Regel", () => { for (const p of ALLE_PROFILE) expect(textOhne("Aufenthaltstitel abgelaufen, Krankmeldung", p)).toBe(LESEN.includes(p) ? "Aufenthaltstitel abgelaufen, Krankmeldung" : "Pflichtnachweis abgelaufen, Abwesenheit"); });
+  it("der freie Text eines Ablaufs folgt derselben Regel", () => { for (const p of ALLE_PROFILE) expect(textOhne("Aufenthaltstitel abgelaufen, Krankmeldung", p)).toBe(LESEN.includes(p) ? "Aufenthaltstitel abgelaufen, Krankmeldung" : "Aufenthaltstitel abgelaufen, Abwesenheit"); expect(textOhne("Bahnarzt-Untersuchung abgelaufen", "einsatzleiter")).toBe("Pflichtnachweis abgelaufen"); });
 });

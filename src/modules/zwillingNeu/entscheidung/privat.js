@@ -1,11 +1,11 @@
 // ============================================================
-//  ZWILLING NACH PLANSPIEL 1223 · Z3 — LE NOM D'UN EXAMEN MÉDICAL OU D'UN PAPIER PERSONNEL NE SORT PAS. PUR.
+//  ZWILLING NACH PLANSPIEL 1223 · Z3 — LE NOM D'UN EXAMEN MÉDICAL NE SORT PAS. PUR.
 //  Le cas « Pflicht vor dem Einsatz » vient d'un fait du serveur et nomme la pièce qui manque, à côté d'une personne et d'une Baustelle : « Bahnarzt-Untersuchung
 //  fehlt » dit une donnée de santé. Sur cette page, seuls les profils du dossier du personnel lisent ce nom (ordre du Chef, 23.12. ; la liste de medizinSicht.js).
 //  Les autres lisent « Pflichtnachweis » : la date, la Schicht et le geste restent. Le droit du serveur (gesundheit_lesen) n'est ni lu ni changé ici.
-//  Pareil pour les papiers personnels (Aufenthaltstitel, Arbeitserlaubnis, Ausweis, Führungszeugnis …). Le droit est celui des pièces médicales, `dokumente.medizinisch.select`,
-//  la même règle que kern/liste.js. Restent lisibles : les qualifications du travail (Schein, Unterweisung, Lehrgang …), dont l'Einsatzleitung a besoin pour remplacer.
-//  Le Fall ne dit pas la catégorie de la pièce : un nom qu'on ne reconnaît pas comme anodin est caché aussi.
+//  Le droit est celui de l'app, `dokumente.medizinisch.select`, la même règle que kern/liste.js. Il ne vaut que pour les pièces médicales : l'app montre déjà les autres
+//  (Aufenthaltstitel, Ausweis, Vertrag, Schein …) à qui lit la Verwaltung sans ce droit (20261106120500, « dispo »). Elles restent donc nommées ici aussi.
+//  Le Fall ne dit pas la catégorie de la pièce : un nom qu'on ne reconnaît pas est caché aussi, comme l'app cache un type sans catégorie.
 // ============================================================
 /** Qui tient le dossier du personnel : la même liste que GESUNDHEIT_REPLI (medizinSicht.js), recopiée pour ne pas charger la Verwaltung ici ; le banc compare. */
 export const LESEN = Object.freeze(["master", "chefin", "verwaltung"]);
@@ -14,13 +14,12 @@ import { grundText } from "../../planspielFassung/direkt/entschieden.js";
 import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 
 export const WORT = "Pflichtnachweis";
-const MED = /untersuch|arzt|ärzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|hörtest|drogen|alkohol|schwanger|behinder|reha\b|\bG\s?\d{2}\b|\bAU\b/i;
-const PAPIER = /aufenthalt|arbeitserlaubnis|(?:^|[^s])ausweis|reisepass|\bpass\b|visum|visa\b|führungszeugnis|steuer|sozialversicherung|krankenkass|geburts|heirat|meldebescheinigung|pfändung|vertrag|kündigung/i;
-const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|befähig|qualifikation|führer|zertifikat|ausweis|einweisung|prüfung|nachweis|sakra|sipo|bahnerder|bediener|posten|ersthelfer|brandschutz|stapler|kran\b/i;
+const MED = /untersuch|arzt|ärzt|medizin|psych|tauglich|eignung|attest|krank|gesund|impf|befund|sehtest|hörtest|drogen|alkohol|blut|schwanger|behinder|reha\b|\bG\s?\d{2}\b|\bAU\b/i;
+const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|befähig|qualifikation|führer|zertifikat|ausweis|einweisung|prüfung|nachweis|sakra|sipo|bahnerder|bediener|posten|ersthelfer|brandschutz|stapler|kran\b|aufenthalt|erlaubnis|reisepass|\bpass\b|visum|visa\b|führungszeugnis|steuer|sozialversicherung|geburts|heirat|meldebescheinigung|vertrag|quittung|\bpsa\b/i;
 /** Un nom d'examen, où qu'il soit écrit : « Psychologische Untersuchung », « Bahnarzt-Untersuchung », « Attest ». */
-const IM_TEXT = /(?:[A-ZÄÖÜ][a-zäöüß]+(?:sche|sches|scher|che|ches)\s)?[\wäöüÄÖÜß-]*(?:[Uu]ntersuchung|[Aa]ttest|[Tt]auglichkeit)[\wäöüß-]*|Aufenthalts?(?:titel|erlaubnis|gestattung)(?: (?:und|&|\/) Arbeitserlaubnis)?|Arbeitserlaubnis|(?:Personal|Schwerbehinderten)ausweis|Reisepass|Führungszeugnis/g;
+const IM_TEXT = /(?:[A-ZÄÖÜ][a-zäöüß]+(?:sche|sches|scher|che|ches)\s)?[\wäöüÄÖÜß-]*(?:[Uu]ntersuchung|[Aa]ttest|[Tt]auglichkeit)[\wäöüß-]*|Schwerbehindertenausweis/g;
 export const siehtMedizin = (profil) => !!profil && rechtOderStandard("dokumente.medizinisch.select", profil, [...LESEN]) === true;
-const geheim = (name) => MED.test(name) || PAPIER.test(name) || !HARMLOS.test(name);
+const geheim = (name) => MED.test(name) || !HARMLOS.test(name);
 /** Un texte libre d'un Ablauf (l'occasion, la raison) : la même règle, pour une phrase seule. */
 export const textOhne = (t, profil) => (typeof t !== "string" || siehtMedizin(profil) ? t : tausche(t, []));
 
