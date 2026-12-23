@@ -127,8 +127,8 @@ export const teil = {
         wocheText: Object.entries(je).filter(([, n]) => n).map(([a, n]) => `${n} ${WORT[a]}`).join(', '), betroffen, texte: haeufig(texte) }
     })
     // les heures confirmées de toute la semaine, personne par personne, comme le Wochenplan de l'app (une Schicht à moitié confirmée compte pour ses confirmés) ; pas lues → null
-    const [WO, LO] = await Promise.all([import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js')]), plan = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag)
-    const bestaetigt = plan && WO.bestaetigungsTorLesen() ? stundenBestaetigt(WO.weekEinsaetze(plan), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, bestaetigt: (e) => WO.bestaetigungsStand({ ...e, monday: plan.monday }) }) : null
+    const plan = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag)
+    const bestaetigt = plan && W.bestaetigungsTorLesen() ? stundenBestaetigt(W.weekEinsaetze(plan), { zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true, bestaetigt: (e) => W.bestaetigungsStand({ ...e, monday: plan.monday }) }) : null
     return { STUNDEOUT: { stand: jetzt.toISOString(), gerechnetFuer: jetzt.toISOString(), heute: K.heute, kw: 'KW ' + K.kw,
       legende: { soll: 'was bis jetzt fertig sein sollte, aus bekannten Fristen', ist: 'was die App wirklich gelesen hat', unterwegs: 'noch nicht abgeschlossen, aber noch nicht verloren', fenster: andere ? fenster : 'Montag bis jetzt, nur Schichten, deren Zeit vorbei ist' },
       engpass: engpassVon(S), summe: ohneBlatt ? { stunden: 0, verloren: 0, unterwegs: 0 } : { stunden: S.summe.stunden, verloren: S.summe.verlust, unterwegs: S.summe.offen },

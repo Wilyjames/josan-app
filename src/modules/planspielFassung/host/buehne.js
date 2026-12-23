@@ -35,9 +35,10 @@ export function buehneNeu({ antrieb, horcher, letzte: ablage = null, ursprung, w
     gib: (p) => {
       if (!lebt) return
       if (p.gelesen == null || startFehlt(p.werte).length) { console.warn(`[planspiel-fassung] die Stadt braucht noch: ${startFehlt(p.werte).join(', ')} · ${(p.nichtGelesen || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(' · ')}`); if (jetzt) senden(jetzt = { ...jetzt, nichtGelesen: p.nichtGelesen }); return }
-      const b = fuerProfil(bloeckeVon(p.werte), ich.k), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: b.d3, ng: p.nichtGelesen, alt: jetzt || letzte })
+      const b = fuerProfil(bloeckeVon(p.werte), ich.k), { d3, ng, rang } = stueckeFuellen({ d1: b.d1, d3: { ...b.d3, profil: p.werte.has('Z_profil') ? b.d3.profil : null },   // fuerProfil pose toujours un `profil` : non lu, il reste nommé
+        ng: p.nichtGelesen, alt: jetzt || letzte })
       const ent = p.werte.get('ENTSCHIEDEN')
-      b.d3 = { ...d3, ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...d3.profil, ich } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
+      b.d3 = { ...d3, ...(ent ? { entschieden: fuerProfil({ d1: null, d2: null, d3: { entschieden: ent } }, ich.k).d3.entschieden } : {}), profil: { ...b.d3.profil, ...d3.profil, ich } }   // le profil connecté vient d'ici, jamais d'une lecture : sans lui la page ouvrirait toutes les vues (seite/wer.js)
       jetzt = { quelle: 'direkt', gelesen: p.gelesen, nichtGelesen: ng, lesung: p.lesung, rang }; for (const k of BLOECKE) jetzt[k] = JSON.stringify(b[k])
       if (werIch) SITZUNG = { wer: werIch, stand: jetzt }
       if (bild.phase === 'fehler' && bild.grund === 'daten') setz({ phase: da ? 'seite' : 'laden', grund: null })

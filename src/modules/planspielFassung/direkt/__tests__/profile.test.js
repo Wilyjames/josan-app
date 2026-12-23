@@ -92,7 +92,7 @@ describe('Form und Ausfall', () => {
 describe('Bauer profil: wer ist da', () => {
   const lauf = (profil) => { const K = kontextNeu({ jetzt: Date.UTC(2030, 0, 2, 9), profil }); K.werte.set('FAELLE', []); return bauer.teil.rechne(K) }
   it('liefert das angemeldete Profil ; ein unbekanntes ist ein Fehler, nie die Stadt der Geschäftsführung', async () => {
-    expect((await lauf('qm')).Z_profil.ich).toEqual({ k: 'qm', darf: ['qm'] }); expect((await lauf('chefin')).Z_profil.ich.k).toBe('gf')
+    expect((await lauf('qm')).Z_profil.ich).toEqual({ k: 'qm', darf: ['qm'], geld: false, tank: true }); expect((await lauf('chefin')).Z_profil.ich.k).toBe('gf')
     for (const p of ['unbekannt', null, 'toString']) await expect(lauf(p)).rejects.toThrow('keine Stadt')
   })
 })

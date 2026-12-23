@@ -241,7 +241,7 @@ export function innenWas(id, { an = schalterAn, tabelle = ZUORDNUNG, appBaustell
  * → { art: "innen" | "verweigert" | "kein" | "aus" | "fehler", … } ; null = élément hors table.
  */
 export function innenLesen(ref, o = {}) { const { merk = null, an = schalterAn } = o; return merk ? merk.haus(ref, { ...o, an }, () => innenLesenRoh(ref, o)) : innenLesenRoh(ref, o); }   // `merk` (K2 1223, leseMerk1223.js) : la mémoire d'UN passage du direct ; sans elle, la lecture d'hier
-async function innenLesenRoh(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG, jeLaden = innenQuellenJe, meldungenWer = null, merk = null } = {}) {
+async function innenLesenRoh(ref, { profil = null, heute = null, q = null, kw = null, quellen = null, an = schalterAn, module = INNEN_MODULE, tabelle = ZUORDNUNG, jeLaden = innenQuellenJe, meldungenWer = null, merk = null, leser = merk ? merk.w3 : null } = {}) {
   const e = typeof ref === "string" ? innenEintrag(ref, tabelle, an) : istObj(ref) && INNEN_SCHALTER[ref.domaene] ? { art: "innen", domaene: ref.domaene, leser: null, anker: txt(ref.anker) || null, filter: istObj(ref.filter) ? ref.filter : null, ziel: ref.ziel == null ? null : txt(ref.ziel), hinweis: null } : null;
   if (!e) return null;
   if (e.art === "kein") return { art: "kein", id: typeof ref === "string" ? ref : null, text: e.text };
@@ -261,17 +261,17 @@ async function innenLesenRoh(ref, { profil = null, heute = null, q = null, kw = 
   if (e.domaene === "profil" && modell.verweigert !== true && bildQuellenAn(an) && Object.prototype.hasOwnProperty.call(PROFIL_DOMAENEN, e.ziel)) {
     const teile = [];
     for (const d of PROFIL_DOMAENEN[e.ziel]) {
-      let r = null; try { r = await innenLesen({ domaene: d }, { profil, heute, q, kw, quellen, an: ohneGebaeude(an), module, tabelle, jeLaden, meldungenWer, merk }); } catch { r = null; }
+      let r = null; try { r = await innenLesen({ domaene: d }, { profil, heute, q, kw, quellen, an: ohneGebaeude(an), module, tabelle, jeLaden, meldungenWer, merk, leser }); } catch { r = null; }
       teile.push({ domaene: d, r });
     }
     modell = innenBereiche({ ...modell, bild1221: profilBild1221(teile) }, teile, { an });
   }
   // C2-PS-INNEN-W3 1222 (planspiel:innen_modell_1222, AUS : le modèle tel quel, rien lu) : le bâtiment du lieu, champ `modell1222`
-  modell = await innenW3Modell1222(e, modell, quellen || innenQuellen(q || {}), { rechte, profil, heute, kw, selbst: opt.selbst, an, leser: merk ? merk.w3 : null, merk });
+  modell = await innenW3Modell1222(e, modell, quellen || innenQuellen(q || {}), { rechte, profil, heute, kw, selbst: opt.selbst, an, leser, merk });
   // C2-PS-INTERIEURS-3 1222 (planspiel:innen_modell_1222, AUS : rien chargé) : le bâtiment de l'Einsatzleitung, et pour chaque bâtiment son nom et
   // ses voisins ; le modèle d'hier reste entier (la vue le garde sous « Alle bisherigen Angaben »). Lecture illisible : l'intérieur d'hier
   if (modell.verweigert !== true && innenModellAn(an)) {
-    try { modell = await (await import("./innenModell1222.js")).modell1222Fertig(e, modell, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, selbst: opt.selbst, offen: (d) => innenDomaeneAn(d, an), ...(jeLaden === innenQuellenJe ? {} : { jeLaden }), ...(merk ? { leser: merk.w3, planLesen: merk.plan, merk } : {}), lesen: (d, an2 = an) => innenLesen(d, { profil, heute, q, kw, quellen, an: an2, module, tabelle, jeLaden, meldungenWer, merk }), stadt: q }); } catch { /* l'intérieur d'hier */ }
+    try { modell = await (await import("./innenModell1222.js")).modell1222Fertig(e, modell, quellen || innenQuellen(q || {}, { an }), { profil, heute, kw, rechte, an, selbst: opt.selbst, offen: (d) => innenDomaeneAn(d, an), ...(jeLaden === innenQuellenJe ? {} : { jeLaden }), ...(leser ? { leser } : {}), ...(merk ? { planLesen: merk.plan, merk } : {}), lesen: (d, an2 = an) => innenLesen(d, { profil, heute, q, kw, quellen, an: an2, module, tabelle, jeLaden, meldungenWer, merk, leser }), stadt: q }); } catch { /* l'intérieur d'hier */ }
   }
   return { art: modell.verweigert === true ? "verweigert" : "innen", domaene: e.domaene, anker: e.anker, filter: e.filter, ziel: e.ziel, hinweis: e.hinweis, modell: hinweiseImHaus(modell) };
 }

@@ -3200,18 +3200,18 @@
    "ecran": "Planspiel › Plan (Hand)",
    "ausloeser": "clic",
    "profil": "einsatzleiter",
-   "recht": "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:24",
+   "recht": "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:25",
    "peutAussi": [],
    "folge": [],
    "signale": [
-    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:46 Glocke « schicht_entfernt »"
+    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:55 Glocke « schicht_entfernt »"
    ],
    "fuer": null,
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:17",
-    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:46"
+    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:18",
+    "src/modules/planspiel1215/host/plan1222/hand/planPorten.js:55"
    ]
   },
   {
