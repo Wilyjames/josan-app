@@ -35,7 +35,7 @@ import { baustellenAdresse, adressSchluessel } from "../lib/baustellen-adresse.j
 import { LANG, tt, ttSatz, ttFor, activeLocale } from "../i18n.js"; import { fehlerKlartext } from "../lib/fehlerKlartext.js"; import { LeerOderFehler, LeseFehlerHinweis } from "../components/LeseFehler.jsx"; import { leseFehlerRelesenSetzen } from "../lib/leseFehler.js"; import { fehlerzustandAn } from "../modules/gemeinsam/FehlerZustand.jsx";   // 30.10 G7/G6
 import { supabase } from "../supabase.js"; import { rechnungSchonErfasst, rechnungDoppeltText } from "../lib/rechnungDoppelt.js";
 import { eigeneUnterweisungen } from "../lib/eigene-unterweisungen.js";
-import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVonWeekTag, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag, quartalLabel } from "../lib/dates.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ function tranche1Fix(){try{return schalterAn("app:fix_tranche1_1208");}catch{return false;}}   /* M3 08.12 (lecture complète, App.jsx l.1-5650) : read_from["app:fix_tranche1_1208"] = "an" allume ; AUS = l app d hier. Fiche docs/schalter/app-fix-tranche1-1208.md */
+import { DAYS, DAYS_S, isoWeek, isoJahr, dateLabel, isoDay, weekTagFor, montagVonWeekTag, nachWoche, jahrOhneAngabe, weekLabel, dayDate, revDate, today0, tageBis, monthKey, monthLabel, heuteIso, zukunftAnker, zukunftsWochen, monatsLeiste, berlinDatum, berlinTag, berlinTageDiff, berlinZeit, anzeigeTag, quartalLabel } from "../lib/dates.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ function tranche1Fix(){try{return schalterAn("app:fix_tranche1_1208");}catch{return false;}}   /* M3 08.12 (lecture complète, App.jsx l.1-5650) : read_from["app:fix_tranche1_1208"] = "an" allume ; AUS = l app d hier. Fiche docs/schalter/app-fix-tranche1-1208.md */
 // 05.09.2026 · S38 (KONF2) — `akteurPerson` : la garde « un rôle n'est jamais
 // un auteur » (n°159) vit dans lib/verlauf.js, pas chez ses appelants. La
 // procuration du Schichttausch doit NOMMER qui inscrit ; elle lit ce nom à la
@@ -2800,7 +2800,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       if(photo){await sSet(EXCEL_IMPORT_BACKUP_KEY,{am:new Date().toISOString(),datei:fname,ersetzt,
         wochen:(data?.weeks||[]).filter(w=>ersetzt.includes(w.tag)).map(packWeek),stammdaten:oldSd||null});}
       const nd={weeks:allWeeks.map(u=>unpackWeek(packWeek(u))),stammdaten:normSd(merged)};
-      setData(nd);const t=weekIndexForDate(nd,today0());setWi(t>=0?t:0);
+      setData(nd);const t=weekIndexForDate(nd,today0());verankerRef.current=nd.weeks;setWi(t>=0?t:0);
       await persistAll(nd);
       // 16.09.2026 — L'IMPORT NE LAISSAIT AUCUNE TRACE, ET IL REECRIT LES SALAIRES.
       // Mesure sur la PRODUCTION : l'import du 16.09 a 20:26 UTC a reecrit vingt et
@@ -8077,7 +8077,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   //  en silence, pendant que la ligne d'heures juste à côté était protégée
   //  depuis la ronde 7.
   //
-  //  L'année manquante (`14.09.`) est celle du lundi de la semaine affichée :
+  //  L'année manquante (`14.09.`) est la plus proche de la semaine affichée :
   //  c'est la seule qu'on connaisse, et elle ne s'invente pas ailleurs.
   // ============================================================
   /** La clé de mois que `mat.tag` engage — `null` quand il ne se lit pas. */
@@ -8089,7 +8089,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     if(/^\d{4}-\d{2}-\d{2}$/.test(s))return monthKey(s);
     const m=/^(\d{1,2})\.(\d{1,2})\.(\d{4})?$/.exec(s);
     if(m){
-      const jahr=m[3]?Number(m[3]):(()=>{const mo=week&&week.monday?revDate(week.monday):null;return mo?mo.getFullYear():null;})();
+      const jahr=m[3]?Number(m[3]):jahrOhneAngabe(Number(m[1]),Number(m[2]),week&&week.monday);   // C2 23.12 : « 02.01. » in der KW 53 ist 2027, nicht der (geschlossene) Januar 2026
       const mon=Number(m[2]);
       if(!jahr||mon<1||mon>12)return null;
       return `${jahr}-${String(mon).padStart(2,"0")}`;
@@ -14724,7 +14724,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     {seg==="verlauf"&&<Sec n="⟲" t={`LN-Verlauf — alle Wochen (${verlauf.length})`}>
       {verlauf.length?<div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Woche")}</th><th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("Status")}</th><th>{tt("von")}</th><th/></tr></thead>
-        <tbody>{verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag))).map((v,i)=>(<tr key={i}>
+        <tbody>{verlauf.slice().sort((a,b)=>nachWoche(b.tag,a.tag)).map((v,i)=>(<tr key={i}>
           <td className="mono">{v.tag}</td><td>{tt(DAYS_S[v.d])} {v.dd?dateLabel(v.dd):""}</td>
           <td className="b">{v.title}</td><td>{stChip(v.rec)}</td>
           <td className="fns">{v.rec.wer||""}</td>
@@ -16079,7 +16079,7 @@ function printEinsatzplan(week,sagen){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   if(!week||!(week.blocks||[]).length){dire(tt("Keine Baustellen in dieser Woche."));return;}
   const mon=revDate(week.monday);const kw=mon?isoWeek(mon):"";
-  const dstr=mon?mon.toLocaleDateString(activeLocale())+" – "+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale()):week.tag;
+  const dstr=mon?berlinDatum(mon)+" – "+berlinDatum(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6,12)):week.tag;
   const cards=(week.blocks||[]).map(b=>{
     const title=(b.titles||[]).find(Boolean)||"—";
     const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
@@ -16119,7 +16119,7 @@ function printEinsatzplan(week,sagen){
     +"</style></head><body>"
     +"<div class=head><div class=bl><img class=logo src=\""+LOGO+"\"><div class=brand>JOSAN<small>BAHNBETRIEB</small></div></div><div class=doc><h1>Einsatzplan · KW "+kw+"</h1><div>"+dstr+"</div></div></div>"
     +cards
-    +"<div class=foot>Erstellt am "+now+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
+    +"<div class=foot>Erstellt am "+berlinDatum(now)+" · Josan-Bahnbetrieb · Disposition</div></body></html>";
   const w=window.open("","_blank");if(!w){dire(tt("Bitte Pop-ups erlauben, um die PDF zu erzeugen."));return;}
   w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print();}catch{}},400);
 }

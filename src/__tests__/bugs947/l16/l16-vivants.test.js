@@ -361,7 +361,8 @@ describe("L16 · II — reparations gardees dans legacy/App.jsx et AuthGate.jsx"
   });
 
   it("A#35 — l'historique LN est trie par le lundi derriere le tag", () => {
-    expect(APP).toContain("verlauf.slice().sort((a,b)=>String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)))");
+    // C2 23.12.2026 : String(Date) triait par « Mon Dec… » — l'ordre se lit maintenant sur la date (nachWoche, banc jahreswechsel-1223)
+    expect(APP).toContain("verlauf.slice().sort((a,b)=>nachWoche(b.tag,a.tag))");
     expect(APP).not.toContain("verlauf.sort((a,b)=>b.tag.localeCompare(a.tag))");
   });
 

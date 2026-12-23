@@ -22,7 +22,7 @@ import { maPlanbar, funktionsSchluessel, funktionenVon, psaUnterMindest, PRUEF_L
 import { antragWartetAufEntscheidung } from "../../antraege/logic.js";
 import { austrittSchichten } from "../../einsatzsteuerung/logic.js";
 import { onboardingListe } from "../../stammdaten/onboardingCheckliste.js";
-import { namensSchluessel } from "../../../lib/format.js";
+import { namensSchluessel } from "../../../lib/format.js"; import { anzeigeTag } from "../../../lib/dates.js";
 
 export const PLAN_HORIZONT = 42;       // six semaines de plan devant soi
 const TAGE = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -98,7 +98,7 @@ export function nachweisZeilen({ art = "dokumente", mitarbeiter = [], maDokument
     else if (g.ablaufAm) {
       art2 = "ablauf"; ton = "rot";
       const vorbei = iso10(g.ablaufAm) < heute;
-      grund = med ? `Vorsorge fällig ${vorbei ? "seit" : "am"} ${kurz(g.ablaufAm)} — ${sch}` : `${vorbei ? "abgelaufen seit" : "läuft ab am"} ${kurz(g.ablaufAm)} — ${sch}`;
+      grund = med ? `Vorsorge fällig ${vorbei ? "seit" : "am"} ${anzeigeTag(iso10(g.ablaufAm))} — ${sch}` : `${vorbei ? "abgelaufen seit" : "läuft ab am"} ${anzeigeTag(iso10(g.ablaufAm))} — ${sch}`;
     } else { art2 = "pruef"; ton = "orange"; grund = med ? `Vorsorge-Nachweis nicht kontrolliert — ${sch}` : `${PRUEF_LABEL[g.pruef] || "nicht kontrolliert"} — ${sch}`; }
     zeilen.push({
       key: med ? `nw|${x.m.id}|vorsorge|${zeilen.length}` : `nw|${k}`, tag: tagKurz(erste.datum), klein: n1(x.schichten.length, "Schicht", "Schichten"),
@@ -219,7 +219,7 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
       const nach = sch.filter((s) => s.datum > bis);
       if (!nach.length) continue;
       zeilen.push({ key: `uw|${m.id}|${thema}`, tag: tagKurz(nach[0].datum), klein: n1(nach.length, "Schicht", "Schichten"), wer: m.name || "Person", was: thema, ton: "rot", art: "ablauf", datum: nach[0].datum, anzahl: nach.length, maId: m.id,
-        grund: `${bis < heute ? "abgelaufen seit" : "gilt nur bis"} ${kurz(bis)} — Schicht ${tagKurz(nach[0].datum)}`,
+        grund: `${bis < heute ? "abgelaufen seit" : "gilt nur bis"} ${anzeigeTag(iso10(bis))} — Schicht ${tagKurz(nach[0].datum)}`,
         warum: ["Ohne gültige Unterweisung keine Schicht: Bedingung vor dem ersten Einsatz danach.", `${nach[0].funktion ? `Funktion ${nach[0].funktion}` : "Ohne Funktion im Plan"}${nach[0].baustelle ? ` · ${nach[0].baustelle}` : ""}`, nach.length > 1 ? `Danach ${n1(nach.length - 1, "weitere Schicht", "weitere Schichten")}` : ""].filter(Boolean) });
     }
   }

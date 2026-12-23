@@ -100,7 +100,7 @@ export default function ErloesSchirm({ data, week: weekProp = null, rechnreg, fi
                 {schichten.map((s) => {
                   const nr = clean((zuordnung[s.key] && zuordnung[s.key].nr) || "");
                   return <tr key={s.key} data-anker={"erloes-schicht-" + s.key}>
-                    <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${s.datum}`}</td>
+                    <td data-lbl={tt("Tag")}>{`${DAYS_S[s.d] || ""} ${anzeigeTag(s.datum)}`}</td>
                     <td data-lbl={tt("Baustelle")}>{s.baustelle || "—"}</td>
                     <td data-lbl={tt("A-Nr.")}>{s.anr || "—"}</td>
                     <td data-lbl={tt("Rechnung (Kasten)")}>{s.kastenNr || "—"}</td>

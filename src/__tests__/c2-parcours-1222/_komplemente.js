@@ -212,6 +212,17 @@ export const A6_APP = Object.freeze([
   Object.freeze(["de\")}</th><th className=\"r\">{tt(\"Eingegangen\")}</th><th className=\"r\">{tt(\"Ant", "de\")}</th><th className=\"r\">{tt(\"Einnahmen\")}</th><th className=\"r\">{tt(\"Ant"]),
   Object.freeze(["onatlich\"):anzeigeTag(a.datum)}</span>", "onatlich\"):a.datum}</span>"]),
 ]);
+// C2-JAHRESWECHSEL (23.12, c2/jahreswechsel-1223) : corrections SANS clé des dates et des semaines autour du 31.12., prouvées par jahreswechsel-1223/.
+// Même règle que A1 : absente, rien ; deux fois, elle lève.
+export const C2_JAHRESWECHSEL_APP = Object.freeze([
+  Object.freeze(["eekTag, nachWoche, jahrOhneAngabe, week", "eekTag, week"]),
+  Object.freeze(["nd,today0());verankerRef.current=nd.weeks;setWi(", "nd,today0());setWi("]),
+  Object.freeze(["la plus proche", "celle du lundi"]),
+  Object.freeze(["jahrOhneAngabe(Number(m[1]),Number(m[2]),week&&week.monday);   // C2 23.12 : « 02.01. » in der KW 53 ist 2027, nicht der (geschlossene) Januar 2026", "(()=>{const mo=week&&week.monday?revDate(week.monday):null;return mo?mo.getFullYear():null;})();"]),
+  Object.freeze(["nachWoche(b.tag,a.tag", "String(montagVonWeekTag(b.tag)||b.tag).localeCompare(String(montagVonWeekTag(a.tag)||a.tag)"]),
+  Object.freeze(["berlinDatum(mon)+\" – \"+berlinDatum(new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6,12", "mon.toLocaleDateString(activeLocale())+\" – \"+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale("]),
+  Object.freeze(["    +\"<div class=foot>Erstellt am \"+berlinDatum(now)+\" · Josan-Bahnbetrieb · D", "    +\"<div class=foot>Erstellt am \"+now+\" · Josan-Bahnbetrieb · D"]),
+]);
 /** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
 const A6_ERST = Object.freeze([
   Object.freeze(["l=\"Wocheneinsätze mit Erlös\"", "l=\"mit Erlös\""]),
@@ -230,7 +241,7 @@ export function vorParcours(pfad, quelle, { p7 = true } = {}) {
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...A5_APP, ...A2_APP, ...A3_APP, ...MA3_APP] : pfad === "src/modules/ma-profil/ProfilMaquette.jsx" ? MA3_PROFIL : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
