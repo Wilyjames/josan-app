@@ -69,6 +69,23 @@ export const ohneP7Vorhandene = (pfad, quelle) => (P7_KOMPLEMENTE[pfad] || []).r
 /** MA-3 · MEINE SACHEN (23.12.2026, c4/ma-sachen-1223) : corrections SANS clé des écrans du Mitarbeiter, prouvées par ma-profil/__tests__/ma-sachen-1223.
  *  Absente (révision d'avant), une paire ne retire rien ; trouvée deux fois, elle lève. */
 export const MA3_APP = Object.freeze([
+  // MA-3, 23.12 : « nicht geladen » au lieu de « nichts da » (lib/planUngelesen.js), à retirer d'abord
+  Object.freeze(["PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT } from \"../lib/planUngelesen.js\"; import ", ""]),
+  Object.freeze(["if(planWochenFehlen([]))return <PlanUngelesenBand/>;", ""]),
+  Object.freeze(["}>{tt(keineWocheText()", "}>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["heuteZeigenSetzen(()=>{const j=weekIndexForDate({weeks:(frisch.current&&frisch.current.weeks)||[]},today0());if(j>=0)setWi(j);});", ""]),
+  Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return \"frage\";}   // MA-3 23.12 : eine nicht gelesene Woche wird nie leer angelegt", ""]),
+  Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return;}", ""]),
+  Object.freeze(["<PlanUngelesenBand weeks={data.weeks}>", ""]),
+  Object.freeze(["</PlanUngelesenBand>", ""]),
+  Object.freeze(["if(!week&&planWochenFehlen([]))return <Empty>{tt(keineWocheText())}</Empty>;", ""]),
+  Object.freeze(["n<Empty>{tt(keineWocheText()", "n<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["v>:<Empty>{tt(keineWocheText()", "v>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["/>:<Empty>{tt(keineWocheText()", "/>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["&<Empty>{tt(keineWocheText()", "&<Empty>{tt(\"Keine Woche vorhanden.\""]),
+  Object.freeze(["eamZiel({dispo:true});setT", ""]),
+  Object.freeze(["te onTeam={zuTeam} ", "te "]),
+  Object.freeze([" {tt(\"Tippe oben an, was du brauchst. Hier siehst du dann die Antwort.\")}", ""]),
   Object.freeze([" import MaSonstigeKurz from \"../modules/antraege/components/MaSonstigeKurz.jsx\";", ""]),
   Object.freeze([":null}<MaSonstigeKurz me={me} mitarbeiter={data.stammdaten.mitarbeiter} onOeffnen={setBereich} leer={meine.length?null:<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}/>", ":<Empty quelle={[\"state:antraege\",\"state:sonstige_antraege\"]}>{tt(\"Noch keine Anträge.\")}</Empty>}"]),
   Object.freeze(["useEffect(()=>{setFehler(\"\");},[von,bis,detail,betrag]);", ""]),
@@ -77,6 +94,19 @@ export const MA3_APP = Object.freeze([
 
 /** MA-3 (même lot) : ProfilMaquette.jsx, mot pour mot. */
 export const MA3_PROFIL = Object.freeze([
+  // MA-3, 23.12 : « nicht geladen » au lieu de « nichts da » (lib/planUngelesen.js), à retirer d'abord
+  Object.freeze([" } from \"../lohn/meineAbrechnungen.js\"; import { NichtGeladen } from \"../ma-design/NichtGeladen.jsx\"; import { lohnStand, verfNichtGeladen } from \"../ma-design/nichtGeladenStand.js\";   // MA-3 (23.12) : nicht geladen ≠ nichts da", ", abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT } from \"../lohn/meineAbrechnungen.js\";"]),
+  Object.freeze(["onTeam = null, ", ""]),
+  Object.freeze(["undefined);   // MA-3 (23.12) : undefined = wird geladen", "null); const [lohnGefragt, setLohnGefragt] = useState(false);"]),
+  Object.freeze(["setVomServer(r); }).catch(() => { if (lebt) setVomServer(null", "{ setVomServer(r); setLohnGefragt(true); } }).catch(() => { if (lebt) setLohnGefragt(true"]),
+  Object.freeze([" const lohnLage = viewAs ? \"da\" : lohnStand(vomServer, meine.length);", ""]),
+  Object.freeze(["{l.fileId ? null : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}>{tt(\"Datei nicht mehr vorhanden\")}</span>}", ""]),
+  Object.freeze(["null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className=\"mx-mini\" data-anker=\"ma-lohn-nachfragen\" onClick={() => onTeam(\"lohn\")}>{tt(\"Nachfragen\")}</button> : null", "<span className=\"mx-mst p\" data-wert=\"ohne-datei\">{tt(\"Datei nicht mehr vorhanden\")}</span>"]),
+  Object.freeze(["lohnLage === \"laedt\" ? <div className=\"mx-none\">{tt(\"Wird geladen …\")}</div> : lohnLage === \"fehlt\" ? <NichtGeladen was=\"lohn\" onErneut={() => meineLohnabrechnungen().then(setVomServer)} /> : <div className=\"mx-none\">{", "<div className=\"mx-none\">{!viewAs && abrechnungenUngelesen({ gefragt: lohnGefragt, vomServer, anzahl: meine.length }) ? tt(ABRECHNUNGEN_UNGELESEN_TEXT) : "]),
+  Object.freeze(["> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}", "> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\""]),
+  Object.freeze(["(leseFehlerFuer([\"state:qualis\"]) ? <NichtGeladen was=\"nachweise\" quelle=\"state:qualis\" /> : <div className=\"mx-none\">{tt(\"Deine Nachweise werden geladen …\")}</div>)", "<div className=\"mx-none\">{tt(QUALIS_UNGELESEN_TEXT)}</div>"]),
+  Object.freeze(["{verfNichtGeladen(verf, me.id) ? <div className=\"mx-pfs-b\"><NichtGeladen was=\"verfuegbarkeit\" quelle=\"state:verf\" /></div> : ", ""]),
+  Object.freeze(["\n      </div>}", "\n      </div>"]),
   Object.freeze([", DOK_UNLESBAR", ""]),
   Object.freeze([" import { NICHTS_GEAENDERT_TEXT, pushGrundText, meldungTag } from \"./profilTexte1223.js\";   // MA-3 (23.12)", ""]),
   Object.freeze(["{ fehlerZeigen: true }", ""]),
@@ -312,40 +342,16 @@ const A5_ERST = Object.freeze([
 /** MA-3, réunion du 23.12 : lignes changées sur la tête « app entière » (lib/planUngelesen.js, infoSatz.js), mot pour mot ; retirées AVANT toutes les autres. */
 const MA3_SUITE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
-    Object.freeze(["PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke } from \"../lib/planUngelesen.js\"; import ", ""]),
+    Object.freeze([", leerSatz, zahlOderStrich, oderLuecke", ""]),
     Object.freeze(["zahlOderStrich(v)", "v"]),
     Object.freeze(["leerSatz(inhalt)", "inhalt"]),
-    Object.freeze(["if(planWochenFehlen([]))return <PlanUngelesenBand/>;", ""]),
-    Object.freeze(["}>{tt(keineWocheText()", "}>{tt(\"Keine Woche vorhanden.\""]),
-    Object.freeze(["heuteZeigenSetzen(()=>{const j=weekIndexForDate({weeks:(frisch.current&&frisch.current.weeks)||[]},today0());if(j>=0)setWi(j);});", ""]),
-    Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return \"frage\";}   // MA-3 23.12 : eine nicht gelesene Woche wird nie leer angelegt", ""]),
-    Object.freeze(["if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT),\"warn\");return;}", ""]),
-    Object.freeze(["<PlanUngelesenBand weeks={data.weeks}>", ""]),
-    Object.freeze(["</PlanUngelesenBand>", ""]),
     Object.freeze(["leerSatz(\"Keine Woche für heute angelegt\")", "\"Keine Woche für heute angelegt\""]),
     Object.freeze(["tt(leerSatz(week?\"Heute keine Einsätze.\":\"Für heute ist keine Woche angelegt.\")", "week?tt(\"Heute keine Einsätze.\"):tt(\"Für heute ist keine Woche angelegt.\""]),
-    Object.freeze(["if(!week&&planWochenFehlen([]))return <Empty>{tt(keineWocheText())}</Empty>;", ""]),
     Object.freeze(["zahlOderStrich(rows.length)} {tt(\"MA ·\")} {zahlOderStrich(grid.weeks.length)", "rows.length} {tt(\"MA ·\")} {grid.weeks.length"]),
-    Object.freeze(["n<Empty>{tt(keineWocheText()", "n<Empty>{tt(\"Keine Woche vorhanden.\""]),
-    Object.freeze(["v>:<Empty>{tt(keineWocheText()", "v>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
-    Object.freeze(["/>:<Empty>{tt(keineWocheText()", "/>:<Empty>{tt(\"Keine Woche vorhanden.\""]),
-    Object.freeze(["&<Empty>{tt(keineWocheText()", "&<Empty>{tt(\"Keine Woche vorhanden.\""]),
-    Object.freeze(["eamZiel({dispo:true});setT", ""]),
-    Object.freeze(["te onTeam={zuTeam} ", "te "]),
-    Object.freeze([" {tt(\"Tippe oben an, was du brauchst. Hier siehst du dann die Antwort.\")}", ""]),
   ]),
   "src/modules/ma-profil/ProfilMaquette.jsx": Object.freeze([
-    Object.freeze([" } from \"../lohn/meineAbrechnungen.js\"; import { NichtGeladen } from \"../ma-design/NichtGeladen.jsx\"; import { lohnStand, verfNichtGeladen } from \"../ma-design/nichtGeladenStand.js\";   // MA-3 (23.12) : nicht geladen ≠ nichts da", ", abrechnungenUngelesen, ABRECHNUNGEN_UNGELESEN_TEXT } from \"../lohn/meineAbrechnungen.js\";"]),
-    Object.freeze(["onTeam = null, ", ""]),
-    Object.freeze(["undefined);   // MA-3 (23.12) : undefined = wird geladen", "null); const [lohnGefragt, setLohnGefragt] = useState(false);"]),
-    Object.freeze(["setVomServer(r); }).catch(() => { if (lebt) setVomServer(null", "{ setVomServer(r); setLohnGefragt(true); } }).catch(() => { if (lebt) setLohnGefragt(true"]),
-    Object.freeze([" const lohnLage = viewAs ? \"da\" : lohnStand(vomServer, meine.length);", ""]),
-    Object.freeze(["{l.fileId ? null : <span className=\"mx-mst p\" data-wert=\"ohne-datei\">{tt(\"Datei nicht mehr vorhanden\")}</span>}", ""]),
-    Object.freeze(["null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className=\"mx-mini\" data-anker=\"ma-lohn-nachfragen\" onClick={() => onTeam(\"lohn\")}>{tt(\"Nachfragen\")}</button> : null", "<span className=\"mx-mst p\" data-wert=\"ohne-datei\">{tt(\"Datei nicht mehr vorhanden\")}</span>"]),
-    Object.freeze(["lohnLage === \"laedt\" ? <div className=\"mx-none\">{tt(\"Wird geladen …\")}</div> : lohnLage === \"fehlt\" ? <NichtGeladen was=\"lohn\" onErneut={() => meineLohnabrechnungen().then(setVomServer)} /> : <div className=\"mx-none\">{", "<div className=\"mx-none\">{!viewAs && abrechnungenUngelesen({ gefragt: lohnGefragt, vomServer, anzahl: meine.length }) ? tt(ABRECHNUNGEN_UNGELESEN_TEXT) : "]),
-    Object.freeze(["(leseFehlerFuer([\"state:qualis\"]) ? <NichtGeladen was=\"nachweise\" quelle=\"state:qualis\" /> : <div className=\"mx-none\">{tt(\"Deine Nachweise werden geladen …\")}</div>)", "<div className=\"mx-none\">{tt(QUALIS_UNGELESEN_TEXT)}</div>"]),
-    Object.freeze(["{verfNichtGeladen(verf, me.id) ? <div className=\"mx-pfs-b\"><NichtGeladen was=\"verfuegbarkeit\" quelle=\"state:verf\" /></div> : ", ""]),
-    Object.freeze(["\n      </div>}", "\n      </div>"]),
+    Object.freeze(["l : <span className=\"mx-mst p\" data-wert=\"ohne-datei\"", "l : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}"]),
+    Object.freeze(["> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\"", "> : <span className=\"mx-mst p\" data-wert=\"ohne-datei\" style={{ whiteSpace: \"normal\", display: \"inline-block\" }}"]),
   ]),
 });
 /** Le fichier sans les ajouts de ce lot. Un fichier hors de la liste est rendu tel quel. */

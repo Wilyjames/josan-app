@@ -115,6 +115,7 @@ export function meineZeitMeldungen(antraege, name, maId = null) {   // ma-audit-
     .filter((a) => a && istZeitMeldung(a.typ) && !a.deletedAt && !a.geloescht && meine(a))
     .sort((a, b) => String(b.erstellt || "").localeCompare(String(a.erstellt || "")));
 }
+export const MELDUNG_OFFEN_TEXT = "offen — wartet auf Prüfung";
 /** Le statut en clair, pour le Mitarbeiter. */
 export function zeitMeldungStatus(a) {
   const s = String((a && a.status) || "").trim();
@@ -124,7 +125,7 @@ export function zeitMeldungStatus(a) {
   if (s === "abgelehnt") return { text: "abgelehnt", c: "r", grund: (a && (a.entscheidGrund || a.grund)) || "" };
   if (s === "storniert" || s === "zurueckgezogen") return { text: "zurückgezogen", c: "p" };
   if (s === "rueckfrage") return { text: "Rückfrage", c: "o", grund: (a && (a.entscheidGrund || a.grund)) || "" };
-  return { text: "offen — wartet auf Prüfung", c: "o" };
+  return { text: MELDUNG_OFFEN_TEXT, c: "o" };
 }
 
 // ============================================================

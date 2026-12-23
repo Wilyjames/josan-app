@@ -63,7 +63,7 @@ const tageBisVon = (heute, datum) => (heute && datum ? Math.round((Date.parse(`$
  * @returns {{bereit:boolean, zeilen:Array<{schluessel:string, art:string, datum:string|null, tageBis:number|null, nummer:string|null,
  *   baustelle:string, satz:string, knopf:string, anzahl:number, bis:string|null, ziel:{typ:string, id?:string, nummer?:string, ziel?:object}}>, zahl:number}}
  */
-export function heuteZuTun({ tafel = null, abgleich = null, heute = null } = {}) {
+export function heuteZuTun({ tafel = null, abgleich = null, heute = null, mitQuellen = false } = {}) {   // mitQuellen (K11, 23.12) : chaque ligne garde les Schichten ou le plan dont elle vient (lage1223.js)
   const zeilen = [];
   const zeile = (art, schluessel, mehr) => zeilen.push({ schluessel: `${art}|${schluessel}`, art, satz: ZU_TUN_SATZ[art], knopf: ZU_TUN_KNOPF[art], nummer: null, baustelle: "", datum: null, gruppe: null, ...mehr, tageBis: tageBisVon(heute, mehr.datum) });
 
@@ -72,7 +72,7 @@ export function heuteZuTun({ tafel = null, abgleich = null, heute = null } = {})
     if (s.stand !== ABGLEICH_STAND.ABWEICHUNG && s.stand !== ABGLEICH_STAND.NICHT_BESETZT) continue;
     if (!s.ziel) continue;
     zeile(s.stand === ABGLEICH_STAND.ABWEICHUNG ? ZU_TUN_ART.ABWEICHUNG : ZU_TUN_ART.UNBESETZT, `${s.nummer}|${s.schluessel}`,
-      { datum: s.datum, nummer: s.nummer || null, baustelle: s.baustelle || "", gruppe: s.nummer || null, ziel: { typ: ZU_TUN_ZIEL.PLAN, ziel: s.ziel } });
+      { datum: s.datum, nummer: s.nummer || null, baustelle: s.baustelle || "", gruppe: s.nummer || null, quelle: s, ziel: { typ: ZU_TUN_ZIEL.PLAN, ziel: s.ziel } });
   }
 
   // ── Les plans : à lire, à finir, à contrôler, à renouveler ──
@@ -81,14 +81,14 @@ export function heuteZuTun({ tafel = null, abgleich = null, heute = null } = {})
     const ziel = z.aufgabe === "lesen" ? { typ: ZU_TUN_ZIEL.LESEN, nummer: z.nummer }
       : z.id ? { typ: ZU_TUN_ZIEL.DOSSIER, id: z.id } : z.ziel ? { typ: ZU_TUN_ZIEL.PLAN, ziel: z.ziel } : null;
     if (!ziel) continue;
-    zeile(z.aufgabe, z.nummer, { datum: z.naechste || null, nummer: z.nummer, baustelle: z.baustelle || "", ziel });
+    zeile(z.aufgabe, z.nummer, { datum: z.naechste || null, nummer: z.nummer, baustelle: z.baustelle || "", quelle: z, ziel });
   }
 
   // ── Les Schichten qui devraient nommer un Sicherungsplan ──
   for (const s of (tafel && tafel.ohneSipla) || []) {
     const ziel = s.ziel || (s.weekTag != null && s.bi != null ? { view: "plan", weekTag: s.weekTag, bi: s.bi } : null);
     if (!ziel) continue;
-    zeile(ZU_TUN_ART.OHNE_SIPLA, s.schluessel, { datum: s.datum, baustelle: s.baustelle || "", gruppe: s.weekTag != null && s.bi != null ? `${s.weekTag}|${s.bi}` : null, ziel: { typ: ZU_TUN_ZIEL.PLAN, ziel } });
+    zeile(ZU_TUN_ART.OHNE_SIPLA, s.schluessel, { datum: s.datum, baustelle: s.baustelle || "", gruppe: s.weekTag != null && s.bi != null ? `${s.weekTag}|${s.bi}` : null, quelle: s, ziel: { typ: ZU_TUN_ZIEL.PLAN, ziel } });
   }
 
   // Le plus proche d'abord ; sans date à la fin ; à date égale, l'ordre de `RANG`.
@@ -100,11 +100,11 @@ export function heuteZuTun({ tafel = null, abgleich = null, heute = null } = {})
   for (const z of zeilen) {
     const k = z.gruppe ? `${z.art}|${z.gruppe}` : null;
     const da = k ? jeGruppe.get(k) : null;
-    if (da) { da.anzahl += 1; if (z.datum && (!da.bis || z.datum > da.bis)) da.bis = z.datum; continue; }
-    const neu = { ...z, anzahl: 1, bis: z.datum };
+    if (da) { da.anzahl += 1; da.quellen.push(z.quelle); if (z.datum && (!da.bis || z.datum > da.bis)) da.bis = z.datum; continue; }
+    const neu = { ...z, anzahl: 1, bis: z.datum, quellen: [z.quelle] };
     if (k) jeGruppe.set(k, neu);
     aus.push(neu);
   }
-  for (const z of aus) { delete z.gruppe; if (z.anzahl > 1 && ZU_TUN_SATZ_MEHR[z.art]) z.satz = ZU_TUN_SATZ_MEHR[z.art]; }
+  for (const z of aus) { delete z.gruppe; delete z.quelle; if (!mitQuellen) delete z.quellen; if (z.anzahl > 1 && ZU_TUN_SATZ_MEHR[z.art]) z.satz = ZU_TUN_SATZ_MEHR[z.art]; }
   return { bereit: Boolean(tafel) && Boolean(abgleich), zeilen: aus, zahl: aus.length };
 }

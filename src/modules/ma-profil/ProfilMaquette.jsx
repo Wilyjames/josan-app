@@ -31,7 +31,7 @@ import { MA_ANSICHT_SPERRWORT, DROLE_LABEL } from "../../lib/roles.js";
 import { clean, normTel, formatTel, uid, initials } from "../../lib/format.js";
 import { isoDay, today0, berlinTageDiff, anzeigeTag, monthLabel, dateLabel } from "../../lib/dates.js";
 import { qualisVon, qualisMit, qualisOhne, QUALIS_UNGELESEN_TEXT } from "../../lib/qualisStand.js";
-import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js";
+import { eigeneUnterweisungen } from "../../lib/eigene-unterweisungen.js"; import { nachweisSatz, unterweisungSatz } from "../ma/infoSatz.js";
 import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage } from "../../lib/unterweisung-zeilen.js";
 import { treffpunktTeile } from "../../lib/treffpunkt.js";
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../lohn/meineAbrechnungen.js"; import { NichtGeladen } from "../ma-design/NichtGeladen.jsx"; import { lohnStand, verfNichtGeladen } from "../ma-design/nichtGeladenStand.js";   // MA-3 (23.12) : nicht geladen ≠ nichts da
@@ -518,7 +518,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           </span>
           <span className="mx-tx">
             <b>{monthLabel(l.monat)}{lohnNeuFuer(glocken, l, k, lohnNeu, me.id) ? <>{" "}<i className="nw">{tt("neu")}</i></> : null}</b>
-            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
+            <small>{l.ts ? tt("bereitgestellt am") + " " + anzeigeTag(String(l.ts)) : l.fname}</small>{k === 0 ? <small className="mx-prof-sm">{tt("Stimmt etwas nicht? Frag die Lohnbuchhaltung im Team.")}</small> : null}{l.fileId ? null : <span className="mx-mst p" data-wert="ohne-datei">{tt("Datei nicht mehr vorhanden")}</span>}
           </span>
           {l.fileId ? <button className="mx-mini" onClick={() => maAnsehen(l.fileId, "Lohn_" + l.monat + ".pdf")}>{tt("ansehen")}</button> : null}{!l.fileId && onTeam && !viewAs && !nurLesen ? <button className="mx-mini" data-anker="ma-lohn-nachfragen" onClick={() => onTeam("lohn")}>{tt("Nachfragen")}</button> : null}
           {l.fileId ? <button className="mx-mini" onClick={() => down(l)}>{tt("Herunterladen")}</button> : null}   {/* REV 1111 : Datei freigegeben (fileId leer) → keine toten Knöpfe */}
@@ -533,7 +533,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
       {meineDok.map((d) => <div className="mx-mat" key={d.id}>
         <span className="mx-tx">
           <b>{d.name}</b>
-          <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>
+          <small>{[d.ausgestellt ? tt("ausgestellt am") + " " + anzeigeTag(d.ausgestellt) : "", d.ablauf ? tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis") + " " + anzeigeTag(d.ablauf) : ""].filter(Boolean).join(" · ") || d.fname}</small>{d.fileId ? null : <small className="mx-prof-sm">{tt("Die Verwaltung hat hier nur die Daten eingetragen. Brauchst du die Datei, frag sie im Team.")}</small>}
         </span>
         {d.fileId ? <button className="mx-mini" onClick={() => maAnsehen(d.fileId, d.fname || d.name)}>{tt("ansehen")}</button> : <span className="mx-mst p" data-wert="ohne-datei">{tt("keine Datei")}</span>}
       </div>)}
@@ -586,11 +586,10 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           return <div className="mx-mat" key={q.id}>
             <span className="mx-tx">
               <b>{q.name}</b>
-              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>
+              <small>{q.ablauf ? tt("gültig bis") + " " + anzeigeTag(q.ablauf) : tt("kein Ablaufdatum hinterlegt")}</small>{nachweisSatz(q.ablauf) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-satz">{tt(nachweisSatz(q.ablauf))}</small>}{pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-folge">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}
             </span>
             {!(c === "g" && pr && pr.status === "ungueltig") && <span className={"mx-mst " + c}>{lab}</span>}
             {pr && <span className={"mx-mst " + pr.c} data-anker="nachweis-pruefung">{tt(pr.lab)}</span>}
-            {pr && pr.grund && <small className="mx-prof-sm">{tt("Verwaltung")}: {pr.grund}</small>}{folgen && nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 }) && <small className="mx-prof-sm" data-anker="ma-profil.nachweis-folge">{nachweisFolgeText(folgen[q.id], { vorbei: dl != null && dl < 0 })}</small>}
             {dateiNachreichenMoeglich(q, pr) && !nurLesen && <button type="button" className="mx-mini" onClick={() => { setNachId(q.id); if (refNach.current && typeof refNach.current.click === "function") refNach.current.click(); }}>{tt("Datei nachreichen")}</button>}   {/* M9 L5-v2 (30.11) · C40 : sous ma:nachreichen_unklar_1130, aussi sur une pièce « unklar » / « ungültig » (hier : seulement une ligne partie sans fichier) */}
             {q.fileId && <button type="button" className="mx-mini" onClick={() => maAnsehen(q.fileId, q.fname || q.name)}>{tt("ansehen")}</button>}
             {!nurLesen && !q.ausDokument && <button type="button" className="mx-mini" aria-label={tt("Nachweis entfernen")} onClick={() => nachweisEntfernen(q)}>×</button>}
@@ -632,7 +631,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
           <span className="mx-tx">
             <b>{z.thema || tt("Unterweisung")}</b>
             <small className="mx-prof-sm">{(z.datum ? tag(z.datum) : "—") + (z.bis && z.bis !== z.datum ? " – " + tag(z.bis) : "") + (z.notiz && z.notiz !== "Gruppenschulung" ? " · " + z.notiz : "")}</small>
-            <small className="mx-prof-sm">{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>
+            <small className="mx-prof-sm">{[z.gruppe ? tt("Gruppenschulung") : null, z.ablaufAm ? tt("bis") + " " + tag(z.ablaufAm) : null, z.stand === "abgelaufen" ? tt("abgelaufen") : z.stand === "laeuft_ab" ? tt("noch") + " " + z.tage + " " + tt("Tage") : null].filter(Boolean).join(" · ")}</small>{unterweisungSatz(z.ablaufAm) ? <small className="mx-prof-sm">{tt(unterweisungSatz(z.ablaufAm))}</small> : null}
           </span>
         </div>)}
         {/* B.finitions-ma 09.11 : les Lesebestätigungen du Team-Chat comme Nachweis (ex-MaGruppenNachweise) ; jamais sous viewAs : la RPC lit le compte connecté */}

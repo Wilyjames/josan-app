@@ -103,7 +103,7 @@ export function nachweisZeilen({ art = "dokumente", mitarbeiter = [], maDokument
     zeilen.push({
       key: med ? `nw|${x.m.id}|vorsorge|${zeilen.length}` : `nw|${k}`, tag: tagKurz(erste.datum), klein: n1(x.schichten.length, "Schicht", "Schichten"),
       wer: x.m.name || "Person", was: med ? "Vorsorge" : (g.typName || (x.typ && x.typ.name) || "Nachweis"),
-      grund, ton, art: art2, maId: x.m.id, datum: erste.datum, anzahl: x.schichten.length,
+      grund, ton, art: art2, maId: x.m.id, datum: erste.datum, anzahl: x.schichten.length, typId: med ? "" : (g.typId || ""), ablaufAm: g.ablaufAm || "", betroffen: x.schichten, verdeckt: !med && (!x.typ || !!x.typ.maskiert || !String(x.typ.kategorie || "").trim()),   // A3 23.12 : für personalLage.js, nicht gezeichnet
       warum: [
         "Geprüft wie bei der Einplanung, zum Tag der Schicht und für ihre Funktion.",
         `${erste.funktion ? `Funktion ${erste.funktion}` : "Ohne Funktion im Plan"}${erste.baustelle ? ` · ${erste.baustelle}` : ""}`,
@@ -356,7 +356,7 @@ export function stammBefund(daten = {}) {
     return { key: `auf|${e.id || e.name}`, tag: kurz(e.eintritt), klein: "Eintritt", wer: e.name, was: "Aufnahme",
       grund: `${offen.length ? `${n1(offen.length, "Schritt", "Schritte")} offen${e.naechster ? `, als Nächstes: ${e.naechster.label}` : ""}` : "Schritte nicht gelesen"}${erste ? ` — erste Schicht ${tagKurz(erste.datum)}` : ""}`,
       warum: [...e.schritte.map((s) => `${s.label}: ${s.erledigt === true ? "erledigt" : s.erledigt === false ? "offen" : "nicht gelesen"}`), ungelesen.length ? "Konto, Profil und Rechte liest dieser Abgleich nicht — nicht gemessen." : ""].filter(Boolean),
-      ton: erste && offen.length ? "rot" : "orange", art: "aufnahme" };
+      ton: erste && offen.length ? "rot" : "orange", art: "aufnahme", maId: e.id || "", offen: offen.map((s) => s.label), erste: erste || null };
   });
   // Austritt : ce qui porte encore une personne partie, après son jour de départ (austrittSchichten).
   const aus = [];
@@ -368,7 +368,7 @@ export function stammBefund(daten = {}) {
     if (!neu.length) continue;
     aus.push({ key: `aus|${id}`, tag: kurz(e.datum), klein: "Austritt", wer: e.name || "Person", was: n1(neu.length, "Schicht", "Schichten"),
       grund: `${n1(neu.length, "Schicht", "Schichten")} neu zu besetzen — erste ${tagKurz(neu[0].datum)}`,
-      warum: neu.slice(0, 6).map((x) => `${tagKurz(x.datum)} · ${x.funktion || "ohne Funktion"} · ${x.baustelle}`), ton: "rot", art: "austritt", anzahl: neu.length });
+      warum: neu.slice(0, 6).map((x) => `${tagKurz(x.datum)} · ${x.funktion || "ohne Funktion"} · ${x.baustelle}`), ton: "rot", art: "austritt", anzahl: neu.length, schichten: neu });
   }
   const zeilen = [...aus, ...nw.filter((z) => z.ton === "rot"), ...auf.filter((z) => z.ton === "rot"), ...auf.filter((z) => z.ton !== "rot"), ...nw.filter((z) => z.ton !== "rot")];
   const gefaehrdet = nw.filter((z) => z.ton === "rot").reduce((s, z) => s + z.anzahl, 0);
