@@ -10,7 +10,8 @@ const GESTEN = (() => {
   /* ---------- wo du stehst ---------- */
   const name = d => (OBJ[d] ? OBJ[d].a + '|' + OBJ[d].n + '|' + OBJ[d].u : ''), offen = () => { const [r, k] = (S.ding || '').split(':').map(Number), q = S.haus && HAUS[S.haus] && HAUS[S.haus].r[r]; return q && q[3][k] != null ? q[3][k] : S.karte >= 0 ? S.karte : -1; };
   const hausName = h => (HAUS[h] || {}).n || '';
-  function merken() { try { sessionStorage.setItem(ORT, JSON.stringify({ am: Date.now(), b: buehne(), v: window.PSDIREKT ? PSDIREKT.sicht() : null, h: S.haus, hn: hausName(S.haus), r: S.raum, d: name(offen()), nah: S.nah, m: S.modus, f: S.fall, y: $('seite').scrollTop })); } catch (e) { /* ohne Speicher öffnet sich das Fenster trotzdem */ } }
+  function merken() { try { const v = window.PSDIREKT ? PSDIREKT.sicht() : null; if (v) v.rahmen = [];   /* Wer zurückkommt, sieht die Stadt, nicht das offene Menü */
+    sessionStorage.setItem(ORT, JSON.stringify({ am: Date.now(), b: buehne(), v, h: S.haus, hn: hausName(S.haus), r: S.raum, d: name(offen()), nah: S.nah, m: S.modus, f: S.fall, y: $('seite').scrollTop })); } catch (e) { /* ohne Speicher öffnet sich das Fenster trotzdem */ } }
   const vergessen = () => { try { sessionStorage.removeItem(ORT); } catch (e) { /* nichts gemerkt */ } };
   function zurueck() {
     let q = null; try { q = JSON.parse(sessionStorage.getItem(ORT) || 'null'); } catch (e) { q = null; }
