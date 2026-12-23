@@ -27,8 +27,11 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 | Zahlen-Cockpit, Überwachung, Notation, Kosten | année, flèches et boutons collés ou décalés | corrigé |
 | Abweichungen, Fahrgemeinschaft, Unterkunft, WhatsApp, Speicher, QM, Leistungsnachweise, Material-Überblick, Wochen-Übersicht | carte du Zwilling collée | corrigé |
 | Entscheidungen, Assistent, Wochenbilanz, Baustellen-Postfach, Lohn (4), Monat, Kraftstoff, Material, Ziele, Schulungen, PSA, Urlaub, Medizin, Berichte, Bestätigungen, System-Health, ADAC, TÜV, Versicherung, Führerscheine, Kfz-Kosten, Fahrzeugpostfach, Ereignisse, Team | rien de cassé vu en clair à 1440 | regardé |
+| Wochenplan, éditeur d'une Baustelle | plus large que l'écran à 768 et 1024, noms coupés | corrigé (lot 7) |
+| Auto ↔ Mitarbeiter, Material, Marge à 768 | bouton et noms coupés | corrigé (lot 6) |
 
 ## Chez d'autres
+- **CSS-SOCLE** : fenêtre « Suche in der ganzen App » : les listes « Favoriten » et « Zuletzt geöffnet » touchent le bord (64 à 704, le champ 86 à 682, à 768). Donner à `.modal>.suche-merk` (`src/styles.js` vers 18862) le retrait de `.modal>.suche-treffer`, téléphone compris. Fenêtre fermée : message pas arrivé.
 - **A1** : « noch keine Rechnung zu den A-Nummern dieser Woche » a un gris écrit en dur (`#8894A2`, `App.jsx` vers 11210), contraste 2,89. `App.jsx` est gardé par comparaison, je n'y touche pas.
 - **A1** : à l'ordinateur, le tableau du Wochenplan commence environ 2000 plus bas que le haut de la page.
 - **CSS-SOCLE** : à l'ordinateur, un champ de texte fait 38 de haut, une liste de choix 44 : les libellés d'une rangée se décalent. Corrigé écran par écran ; une règle commune serait plus propre. De même, un libellé `.lbl` colle à son champ.
@@ -37,4 +40,4 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 - **CSS-SOCLE** : la page saute encore au chargement à 768 : Aufgaben 0,95, Koordination 0,78, Durchführung 0,23.
 
 ## Reste à faire
-Les fenêtres ouvertes, le sombre et 1906 pour les écrans pas encore vus, les mêmes écrans chez les autres profils, un regard sur 768 et 1024 là où seule la mesure est passée. `ui:responsive_gesamt` reste éteinte : pas étudiée ici.
+Les fenêtres des autres écrans, le sombre et 1906 pour les écrans pas encore vus, les mêmes écrans chez les autres profils, un regard sur 768 et 1024 là où seule la mesure est passée. `ui:responsive_gesamt` reste éteinte : pas étudiée ici.
