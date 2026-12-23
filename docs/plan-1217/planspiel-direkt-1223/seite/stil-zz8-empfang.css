@@ -1,0 +1,32 @@
+/* ==== WER BEKOMMT WAS, NETZ, PRÜF-ASSISTENTEN (empfang.js, C2-PREMIUM-TELEFON). Maße und Bauteile aus stil-zz0-grund.css, Zeilen .dk aus stil-zz7-dingkarte.css ==== */
+#fenster.empf{width:min(680px,calc(100vw - 48px))}
+.emkopf{position:sticky;top:60px;z-index:3;margin:0 calc(var(--a5)*-1);padding:0 var(--a5) var(--a2);background:var(--p1)}
+.emsuch{position:relative;display:block}.emsuch>.ico{position:absolute;left:14px;top:14px;width:18px;height:18px;color:var(--txt3);pointer-events:none}
+#fenster .emsuch input{width:100%;height:46px;margin:0;padding:0 14px 0 42px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0);color:var(--txt);font:inherit;font-size:16px;line-height:22px}
+#fenster .emsuch input:focus{outline:none;border-color:var(--mode)}.emsuch input::placeholder{color:var(--txt3)}
+.emtabs{display:flex;gap:2px;margin-top:var(--a2);overflow-x:auto;scrollbar-width:none}.emtabs::-webkit-scrollbar{display:none}
+.emtabs button{flex:1 0 auto;min-height:44px;padding:0 var(--a2);border:0;border-radius:0;background:none;box-shadow:inset 0 -1px 0 var(--haar);color:var(--txt2);font-size:14px;line-height:20px;font-weight:500;cursor:pointer;transition:color var(--ruhig),box-shadow var(--ruhig)}
+.emtabs button:hover{color:var(--txt)}.emtabs button.an{color:var(--txt);font-weight:600;box-shadow:inset 0 -2px 0 var(--mode)}
+.emtabs button:focus-visible,.emz:focus-visible,.emg:focus-visible,.emr:focus-visible{outline:2px solid var(--mode);outline-offset:-2px}
+#wbl{padding-top:var(--a3)}#wbl .grp:first-child{margin-top:0}
+.emz,.emg{display:flex;align-items:center;gap:var(--a3);width:100%;min-height:52px;margin:0;padding:8px 0;border:0;border-top:1px solid var(--haar);background:none;color:var(--txt);text-align:left;font-size:14px;line-height:20px;cursor:pointer;transition:background var(--ruhig)}
+.grp+.emz,.emgl>.emz:first-child{border-top:0}.emz:hover,.emg:hover{background:#ffffff08}
+.emz>span:not(.nrb):not(.emx),.emg>strong{flex:1;min-width:0;overflow-wrap:anywhere;hyphens:auto}.emz strong,.emg strong{display:block;font-weight:500}
+#fenster .emz small{display:block;color:var(--txt2)}.emz .ico,.emg .ico{flex:none;width:16px;height:16px;color:var(--txt3);transition:transform var(--ruhig)}.emg[aria-expanded=true]>.ico{transform:rotate(90deg)}
+.emz .nrb{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:0;background:var(--p3);color:var(--txt);font-size:12.5px;font-weight:600}
+.emx{flex:none;color:var(--txt2);font-size:14px;font-variant-numeric:tabular-nums}
+.emgl{padding-left:var(--a4)}.emm{min-height:44px}
+#fenster .emn{margin:0 0 var(--a2);color:var(--txt2);font-size:12.5px;line-height:18px}.emh{margin:var(--a2) 0 var(--a1);font-size:15px;line-height:20px}
+.emw{padding:2px 0 var(--a2)}.emw+.emw{padding-top:var(--a2);border-top:1px solid var(--haar)}.emw:last-child{padding-bottom:0}.emw b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}
+.emw small,#fenster .emw small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.emr{position:relative;display:inline-block;margin:2px 0 0;padding:4px 0;border:0;background:none;color:var(--mode);font-size:12.5px;line-height:18px;font-weight:600;text-align:left;cursor:pointer}.emr:after{content:"";position:absolute;inset:-9px -8px}.emr:hover{text-decoration:underline;text-underline-offset:3px}
+#fenster .dk{margin-top:0}#fenster .dk+.kleinp{margin-top:var(--a3)}
+.emalt{padding:var(--a4) 0 var(--a2);border-top:1px solid var(--haar)}.emalt strong{font-size:15px;line-height:20px;font-weight:600}.emalt .dk{margin-top:var(--a2)}.emalt.an{margin:0 calc(var(--a3)*-1);padding-left:var(--a3);padding-right:var(--a3);border-radius:var(--r2);background:#ffffff0a}
+.emk0{padding:1px 8px;border-radius:99px;background:#ffcf8024;color:var(--gelb,#ffcf80);font-size:12.5px;line-height:18px;font-weight:600}
+.emlo>div{padding:9px 0;border-top:1px solid var(--haar)}.emlo>div:first-child{border-top:0}.emlo b{display:block;font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+#fenster.empf>.paar:last-child .haupt{color:#06151c}
+.emgk{display:flex;align-items:center;gap:var(--a2)}.emgk .pkt{flex:none;background:var(--t)}.emgk small{color:var(--txt3);font-weight:400}
+@media(max-width:950px){#fenster.empf{width:100%}}
+@media(max-width:420px){.emtabs button{padding:0 6px}}
+#tafelR .emnz strong{display:block;flex:1;min-width:0}#tafelR .emnz small{display:block;margin-top:1px;font-weight:400}
+@media(max-width:950px){.emkopf{margin:0 calc(var(--a4)*-1);padding:0 var(--a4) var(--a2)}}

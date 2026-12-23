@@ -123,3 +123,50 @@ Panne simulée sur le banc : caches vidés, le serveur répond 500 sur la seule 
 **Essayé et juste :** Kraftstoff, « Annehmen » et « Ablehnen » : motif obligatoire, puis une question qui répète la personne et les montants ; 1.250,00 € relus dans la base. Mietmaterial et « Als Vertrag übernehmen » : enregistrés. Unterkunft, Bedarf, « zuweisen » : enregistré, et une maison pleine est annoncée (« 3 Köpfe auf 2 Betten »).
 
 **Pas encore regardé :** les cloches des autres profils, les sous-pages chez Teamleiter, Einsatzleiter et Geschäftsführung, les profils Verwaltung, Lohn, QM et Projektmanager, la vitesse sur un vrai téléphone, et deux phrases de l'Unterkunft à revoir : « auszieht heute » (mauvais allemand, cité par beaucoup de tests) et « 5 Tage in Folge täglich hin und zurück » pour quelqu'un qui a un lit cette semaine-là.
+
+## Lot 5 · INFO-STANDARD sur les cinq modules (ordre du Chef, 14:05)
+Branche `c4/app-a4-ressourcen-1223` @ 6f5f9925472. Clé neuve, **éteinte** : `ressourcen:info_1223` (fiche `docs/schalter/ressourcen-info-1223.md`). Éteinte : comme avant. Aucune migration, rien n'est écrit en plus.
+
+Une cause = une ligne. La ligne dit quoi, quand, ce que ça coûte, et porte un bouton. « Alles dazu » donne les sept réponses.
+
+**Même base inventée, clé éteinte puis allumée**
+
+| Écran | Avant | Maintenant |
+|---|---|---|
+| Fuhrpark, titre | « 3 Fahrer brauchen eine Entscheidung vor der Schicht (22 Fahrtage) » | « 22 von 60 Fahrtagen der nächsten 8 Wochen sind nicht gesichert, der erste heute » |
+| Fuhrpark, liste | 6 lignes, dont 3 pour la même voiture sans TÜV | 3 lignes, une par cause |
+| Fuhrpark, une ligne | « Linus Tannreich · XX-UE 101 · TÜV abgelaufen → Vorschlag: XX-UE 107 » | « XX-UE 101 · TÜV abgelaufen · seit 17.12. — Linus Tannreich: 13 Fahrtage vom 23.12. bis 08.01. ohne zulässiges Fahrzeug » + bouton « XX-UE 107 für Linus Tannreich, 23.12.–25.12. » |
+| Material | « Handlampe · 1 von mindestens 6 · 5 Stück fehlen zum Mindestbestand » | « Handlampe · 1 da, Mindestbestand 6 — Für Probeheim Strecke fehlen 3 Stück ab 24.12. », en premier parce que c'est demain |
+| Unterkunft | 7 lignes, une par personne, « Bett bezahlt und leer: 2 Nächte ab 26.12. » | 3 lignes, une par maison, avec les noms et le prix estimé |
+| Fahrgemeinschaft | « Problem gemeldet, noch nicht geklärt » (l'app savait pourquoi) | « TÜV abgelaufen … — 3 Personen haben am 23.12. keine sichere Fahrt » + « Fall öffnen und klären » |
+| Kraftstoff, Belege manquants | seulement la bande « 2 Tankbelege FEHLEN » et les noms | une ligne en plus : « 2 Tankbelege fehlen · seit 6 Tagen (17.12.) — 2,00 € Tankgeld ohne Nachweis für die Buchhaltung » |
+| Kraftstoff, demandes sans trajet calculé | « Abweichung nicht gemessen », sans dire qui ni pourquoi | « Enno Sandmark, Linus Tannreich · 2 Anfragen ohne Vergleich mit dem Plan — 2 Personen warten auf das Tankgeld », avec la raison |
+| Kraftstoff, premier écran | les 2 demandes en double ; la première à traiter sous le bord | « Neu von Mitarbeitern » commence replié s'il n'y a que ces demandes ; un nouveau Beleg le laisse ouvert |
+
+**Les sept réponses, comptées à la lecture** (mon jugement, dix lignes)
+
+| Lignes | Avant : fermée / ouverte | Maintenant : fermée / ouverte |
+|---|---|---|
+| Fuhrpark (3) | 4 / 4 | 5 / 7 |
+| Material (2) | 1 / 2 | 5 / 7 |
+| Unterkunft (3) | 3 / 4 | 5 / 7 |
+| Fahrgemeinschaft (1) | 2 / 3 | 6 / 7 |
+| Kraftstoff (1) | pas de ligne dans le panneau | 4 / 7 |
+
+- **Nombre = sa liste** : les nombres du Fuhrpark, de Material, de l'Unterkunft et de la Fahrgemeinschaft s'ouvrent sur leurs noms ; égalité contrôlée par test, et à l'écran pour un nombre du Fuhrpark (2 = 2). Les trois nombres du Kraftstoff ne sont pas cliquables.
+- **Clics** : donner une autre voiture, un bouton par cause au lieu d'un seul pour tout l'écran ; ouvrir le cas Fahrgemeinschaft, 1 clic au lieu de chercher l'onglet « Probleme ».
+- **Bouton essayé** : « XX-UE 107 für Arvid Brachfeld, 31.12. » n'inscrit que le 31.12. et les jours non assurés passent de 22 à 21. Avant, il prenait toute la semaine, même les jours où sa voiture était en règle.
+- **Vitesse** : réouvrir un écran prend 0,31 à 0,34 s avec et sans la clé, sur le banc.
+- **390** : rien ne dépasse. Images `a4/info-*`.
+
+**Défauts corrigés au passage, sans clé**
+
+| Avant | Maintenant |
+|---|---|
+| « Tatsächlicher Verbrauch » parlait de litres « getankt ». L'app ne les connaît pas : elle divise le montant par le prix réglé | « Liter: geschätzt, Belegbetrag geteilt durch den eingestellten Literpreis », le prix affiché, « ≈ » devant le chiffre, et la période (premier et dernier Beleg). **Vu en test seulement** : la base inventée n'a pas deux pleins pour une voiture |
+| « GEMELDETE PROBLEME (0 offen) » et « VORSCHLÄGE (0) » au-dessus de « konnte nicht geladen werden » | « nicht gelesen » |
+| « ↩ auszieht heute » | « ↩ zieht heute aus » |
+
+**Fichiers hôtes :** `KraftstoffLeitstand.jsx`, `UnterkunftBereich.jsx` et `FahrgemeinschaftBereich.jsx` ne changent pas ; les panneaux prennent les Verträge et les Probleme déjà lus par l'écran, sans lecture de plus.
+
+**Reste :** deux répétitions, parce que ces fichiers sont épinglés : la bande rouge du Kraftstoff au-dessus de la nouvelle ligne, et le manque de matériel dit aussi dans l'alerte Engpass et dans « Bestand ». L'app ne sait pas si du matériel est déjà commandé (aucun écran pour l'écrire).

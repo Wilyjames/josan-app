@@ -4,6 +4,7 @@
 !wenn-welt.js
 !rechner.js
 ungelesen.js
+nur-lesen.js
 figuren.js
 haus.js
 wege.js
@@ -18,6 +19,7 @@ teile/a2-szene.js
 teile/a3-karte.js
 teile/a4-akteure.js
 teile/b0-teile.js
+rechte-planspiel.js
 teile/b1-kopf.js
 teile/b2-werte.js
 teile/b3-zeit.js
@@ -77,6 +79,7 @@ leiste.js
 zeit-neu.js
 vergangen.js
 faktdaten.js
+ding-sieben.js
 dingkarte.js
 teile/c6-legende.js
 teile/d1-fenster.js
@@ -88,6 +91,8 @@ tasten.js
 uebergabe.js
 entschieden.js
 ueberblick.js
+liegt.js
+zuerst.js
 antwort-jetzt.js
 direkt-kern.js
 neuer-stand.js
@@ -95,5 +100,6 @@ teile/e1-direkt.js
 weg.js
 haus-takt.js
 motoren-vorn.js
+empfang.js
 blatt.js
 ende.js

@@ -53,5 +53,11 @@ const LAGE = (() => {
   }
   const tun = f => { const t = von(f).tun; return t ? `<p class="lagetun"><b>Was tun:</b> ${t}</p>` : ''; };
   const fuss = f => { const q = von(f); return `<div class="dran">${ico('user')}<span>Dran: <b>${q.wer}</b></span></div><p class="woher">Quelle: ${q.woher || 'nicht eingetragen'}</p>`; };
-  return { von, block, tun, fuss, saetze };
+  /* Der Handgriff, den die App selbst nennt (`lage.geste`, `lage.ziel` = „/?ort=…“). Die App prüft das Recht noch einmal ; ist das Fenster für dieses Profil bekannt zu, gibt es keinen Knopf. → [Befehl, voller Name, kurzes Wort] wie KLAR.griff */
+  const ort = f => { const m = /^\/\?ort=([^&#]+)$/.exec(String((f.f.lage || {}).ziel || '')); try { const p = m && decodeURIComponent(m[1]); return p && /^\/(?!\/)/.test(p) ? p : ''; } catch (e) { return ''; } };
+  function griff(f) { const g = (f.f.lage || {}).geste, p = ort(f); if (!g || !p || typeof GESTEN === 'undefined') return null; const z = ((ZUSATZ.gesten || {}).z || []).find(q => q[0] === p); return z && z[4] ? null : ['lageGriff', g, g]; }
+  const oeffnen = f => (griff(f) ? GESTEN.hin([ort(f), KLAR.fkt(f.f.lage.geste)]) : undefined);
+  /* Kostet der Fall keine Schicht, steht der Schritt der App vorn und der Ersatz als leise Zeile darunter */
+  const vorn = f => (f.f.lage && f.f.lage.tun && KLAR.gruppe(f) > 0 ? von(f).tun : '');
+  return { von, block, tun, fuss, saetze, griff, oeffnen, vorn };
 })();

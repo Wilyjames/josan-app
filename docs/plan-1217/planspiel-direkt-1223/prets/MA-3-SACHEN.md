@@ -73,3 +73,37 @@ Contient aussi tout ce qui manquait des lots 1 et 2 à cette tête. Tableau : 34
 **Reste faux pendant une panne (chiffres 0 ou « keine »), par module :** Lohn (« der Monat kann abgeschlossen werden », 0,00 €, « Noch keine Lohnabrechnungen hochgeladen »), Monat & Statistik, Kosten & Erlöse, Kosten-Zuordnung, Fuhrpark (« Fahrzeuge: 0 », 0,00 €, « im Plan »), Material-QR (« Alles zurück im Lager »), Projektierung (compteurs), Abweichungen (compteurs), Aufgaben, Digitaler Zwilling (« 0 von 192 »), Tagesübersicht, Wochen-Übersicht, Unterkunft (« 0 Unterkünfte erfasst »), Mein Konto (« 0 von 23 Konten mit Push »). Outil prêt : `oderLuecke(satz, [clés])` et `nichtAllesGeladen([clés])`.
 
 **Tests :** 1 996 fichiers voisins (UTC). 12 tests rouges restent, les 12 mêmes sur la tête sans mes lignes : `beiseite-verweigert`, `dossier-audit-3-1219`, `entlasten-1215`, `b6bis-wa-leser-garde`, `n301`, `ma-karten-1222`, `titel-normal-ma-1222`, `praefixliste` (2), `dossier-audit-1219-lot2`, `dossier-warum-1219`, `ma-optionen-1219`. Six fichiers demandent un navigateur absent ici. Après la dernière correction (semaine du jour), seuls les fichiers qui la touchent ont été rejoués. Pas mesuré : la vraie base, les lectures seulement lentes.
+
+## Lot 5 : `c4/ma-sachen-1223b` @ edf9849ef99 (PRÊT À RELIRE)
+INFO-STANDARD, côté Mitarbeiter : Anträge, Tank, Chat, Lohnabrechnungen. Aucune clé, aucune migration, aucun droit, aucun calcul de paie. Une source : `src/modules/ma-design/infoSatz.js`. Un champ vide est dit (« Ein Grund ist nicht eingetragen »), rien n'est inventé.
+1. Anträge : depuis quand chez la Disposition, début proche, « Ohne Zusage gilt dein Plan. », date et motif de la décision, « Nachfragen ».
+2. Vorschuss et Tausch : qui doit répondre, à qui reste la Schicht, date de la retenue si elle est inscrite.
+3. Tank : depuis quand, argent envoyé le …, ce qui arrive sans Beleg, « Du musst nichts tun ».
+4. Chat : chaque Abteilung dit à quoi elle sert (avant : « Direkt an die Abteilung » partout).
+5. Lohnabrechnung sans fichier : « Nachfragen » ouvre la Lohnbuchhaltung.
+6. **Défaut trouvé et corrigé :** « Antworten » sous une question de la Disposition ouvrait la liste du chat ; il ouvre maintenant la conversation.
+
+### Preuve du § 6
+Dix lignes choisies pour couvrir les états (demandes inventées, pas tirées au sort). Sept questions par ligne, comptées par moi :
+
+| Ligne | Avant | Après |
+|---|---|---|
+| Urlaub ouvert, commence dans 3 jours | 2 | 5 |
+| Urlaub ouvert depuis 5 jours | 2 | 5 |
+| Urlaub refusé, sans motif | 2 | 5 |
+| Urlaub refusé, avec motif | 3 | 4 |
+| Vorschuss ouvert | 3 | 3 |
+| Vorschuss refusé, sans motif | 3 | 4 |
+| Tank eingereicht | 3 | 4 |
+| Tankbeleg manquant | 3 | 5 |
+| Beleg en vérification | 2 | 4 |
+| Lohnabrechnung sans fichier | 3 | 4 |
+| **Total sur 70** | **26** | **43** |
+
+- **Pas atteint :** « Woher weiß die App das » n'est dit sur aucune ligne. Le Vorschuss ouvert ne dit pas ce qui arrive sans réponse : l'app ne le sait pas.
+- Nombre = liste : Tank « Beleg offen 1 » et une ligne, « Meine Anfragen 4 » et quatre lignes.
+- Touches jusqu'à la conversation : Antrag 2 → 1 ; Lohn 2 → 1 ; Tank refusé 2 → 2.
+- Vitesse, ouverture de l'écran, médiane de 5, en ms avant → après. 390 : Anträge 528 → 534, Tank 529 → 538, Chat 576 → 577. 1440 : 527 → 528, 531 → 529, 626 → 581. Pas de ralentissement visible au banc ; vraie base pas mesurée.
+- Images 390 et 1440, avant et après : `captures/ma3-info/`.
+
+**Tests :** 431 fichiers voisins. Rouges restants : `r33-checkin-nur-am-schichttag` et `dossier-audit-1219-lot2` (ligne de DispoFaden.jsx), rouges aussi sans mes lignes. Quatre tests adaptés à la nouvelle phrase ou au nouveau chemin : `k3-ma-antraege`, `k3-ma-antraege-schirm`, `gespraech-termin-ma-client`, `_ma3-1223-zeilen`. La suite entière n'a pas été jouée. Tausch, Krank, Rückfrage et « Antworten » : vus ensuite à 360 et 1440, rien ne déborde, pas d'erreur.

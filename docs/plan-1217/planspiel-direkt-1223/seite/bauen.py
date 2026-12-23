@@ -11,6 +11,10 @@ _J=datetime.datetime.fromtimestamp(json.loads(r('echt/bau/zusatz-kern.json'))['j
 REIHE=[z.strip() for z in r('reihenfolge.txt').split('\n') if z.strip() and not z.startswith('#') and os.path.exists(D+z.strip())]
 KERNQ=[z.strip()[1:].strip() for z in r('reihenfolge.txt').split('\n') if z.startswith('!') and os.path.exists(D+z.strip()[1:].strip())]
 REIHE=[f for f in REIHE if not f.startswith('!')]
+# Die Seite baut sich unsichtbar auf, während die alte davor bedient wird: beide teilen sich einen Faden. Darum gibt der Aufbau ihn zwischen den großen Stücken frei (Klicks und Bilder gehen vor).
+# Nur VOR den Dateien, die beim Laden schon einen Zeitgeber stellen (dokumente.js, gesten.js …), und einmal ganz am Ende: die Reihenfolge des Aufbaus bleibt.
+ATME="let ATEM=performance.now();const atme=()=>performance.now()-ATEM<8?null:new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();ATEM=performance.now();r()};c.port2.postMessage(0)});"
+LUFT='\nawait atme();\n'; LUFTNACH={'wege.js','umlaute.js','echt.js','klar.js','stand.js','teile/a4-akteure.js','teile/b10-voraus.js','kosten.js','teile/c1-haus.js'}
 CSS=''.join(r(f[len(D):]) for f in sorted(glob.glob(D+'stil-*.css')) if not f.endswith('stil-neu.css'))
 ZUS={os.path.basename(f)[7:-5]:json.loads(open(f,encoding='utf-8').read()) for f in sorted(glob.glob(D+'echt/bau/zusatz-*.json'))}
 if 'vorab' in ZUS:
@@ -20,11 +24,7 @@ open(D+'echt/bau/zusatz.json','w',encoding='utf-8').write(json.dumps(ZUS,ensure_
 d1,n1=pack('echt/bau/haeuser.json'); d2,n2=pack('echt/bau/rest.json'); d3,n3=pack('echt/bau/zusatz.json')
 st=json.loads(r('maq/stadt.json'))
 st={k:{q:v[q] for q in('x','y','aa','hh','f','art','name','links','reihe') if v.get(q) is not None} for k,v in st.items()}
-# Die Seite baut sich unsichtbar auf, während die alte davor bedient wird: beide teilen sich einen Faden. Darum gibt der Aufbau ihn zwischen den großen Stücken frei (Klicks und Bilder gehen vor).
-# Nur VOR den Dateien, die beim Laden schon einen Zeitgeber stellen (dokumente.js, gesten.js …), und einmal ganz am Ende: die Reihenfolge des Aufbaus bleibt.
-ATME="let ATEM=performance.now();const atme=()=>performance.now()-ATEM<8?null:new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>{c.port1.close();ATEM=performance.now();r()};c.port2.postMessage(0)});"
-LUFT='\nawait atme();\n'; LUFTNACH={'wege.js','umlaute.js','echt.js','klar.js','stand.js','teile/a4-akteure.js','teile/b10-voraus.js','kosten.js','teile/c1-haus.js'}
-GLOB='WW HANDY FAHRTNOCH PROBEN GELDENDE ZWEIWEGE PROJEKTVOR KLAR GESTEN ZEITNEU faelleVon hatFall BETR EINST EINAPP STOPPAPP ANTWAPP WER abhaengig rangGrund entscheidungsKarte NACHWEIS std stdM komma zahl uhrM szene ALT GERECHNET MZ ZIELE AN R PROT NEHMEN KOSTEN RECHNER KERN ZUSATZ RF KOMB ZIEL zielSchritte fallGleich NM FZN S PROFIL FALL FAKT HAUS OBJ BS MA O NAM TAGL DATEN REST SUCHL PRUEF MOTOR ALLE BHF BRK profil faelle fallSetzen malen oeffnen act modus ortOeffnen zumDing lage flug schritt stufe F hausZustand opts KOMB HALT WOLIEGT EIN unter kopf innen'.split()
+GLOB='WW HANDY FAHRTNOCH PROBEN GELDENDE ZWEIWEGE PROJEKTVOR NURLESEN KLAR GESTEN ZEITNEU faelleVon hatFall BETR EINST EINAPP STOPPAPP ANTWAPP WER abhaengig rangGrund entscheidungsKarte NACHWEIS std stdM komma zahl uhrM szene ALT GERECHNET MZ ZIELE AN R PROT NEHMEN KOSTEN RECHNER KERN ZUSATZ RF KOMB ZIEL zielSchritte fallGleich NM FZN S PROFIL FALL FAKT HAUS OBJ BS MA O NAM TAGL DATEN REST SUCHL PRUEF MOTOR ALLE BHF BRK profil faelle fallSetzen malen oeffnen act modus ortOeffnen zumDing lage flug schritt stufe F hausZustand opts KOMB HALT WOLIEGT EIN unter kopf innen'.split()
 js='\n'.join(['(async()=>{',
  # die Daten sind gepackt; der Browser packt sie selbst aus, ganz ohne Netz
  '''const auspacken=b=>{let aus=new Uint8Array(1<<22),n=0,pos=0,bit=0,voll=0;const hole=k=>{while(voll<k){bit|=b[pos++]<<voll;voll+=8}const v=bit&((1<<k)-1);bit>>>=k;voll-=k;return v},platz=k=>{if(n+k>aus.length){const g=new Uint8Array(aus.length*2);g.set(aus);aus=g}},baum=l=>{const z=new Uint16Array(16),o=new Uint16Array(16),s=new Uint16Array(l.length);for(const x of l)z[x]++;z[0]=0;for(let i=1;i<16;i++)o[i]=o[i-1]+z[i-1];for(let i=0;i<l.length;i++)if(l[i])s[o[l[i]]++]=i;return{z,s}},lies=t=>{let c=0,f=0,i=0;for(let k=1;k<16;k++){c|=hole(1);const z=t.z[k];if(c-z<f)return t.s[i+(c-f)];i+=z;f+=z;f<<=1;c<<=1}throw new Error('Daten')};

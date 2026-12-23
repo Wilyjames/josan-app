@@ -18,7 +18,7 @@ const WER = (() => {
   const profilRoh = profil; profil = p => { if (!begonnen) { begonnen = true; jetzt = ich.k; } else if (darf(p)) jetzt = p; return profilRoh(jetzt); };
   if (frei.size < 2) ACT.profile = () => fenster('Dein Profil: ' + PN[ich.k], `<p>${(RE.pr.l[ich.k] || {}).ro || ''}</p><p>Du siehst die Stadt mit deinen Rechten. Andere Profile öffnen nur Geschäftsführung und Administrator.</p>`);
   /* Ein Fall eines anderen Profils: Die Ansicht bleibt deine, und die Seite sagt, wem er gehört */
-  const actRoh = act; act = s => { frisch = false; const [a, v] = s.split(':'), r = actRoh(s);
+  const actRoh = act; act = s => { frisch = false; const [a, v] = s.split(':'); if (NURLESEN.haelt(a)) return toast(NURLESEN.satz); const r = actRoh(s);
     if (a === 'profile' && frei.size > 1) { document.querySelectorAll('#fenster [data-do^="profil:"]').forEach(b => { if (!darf(b.dataset.do.slice(7))) b.remove(); }); const h = document.querySelector('#fenster h2'); if (h) h.textContent = frei.size + ' Profile, jedes mit eigener Ankunft'; }
     const f = ['fallId', 'vfall', 'gedFall'].includes(a) ? FALLE(v) : null;
     if (f && !faelle().some(q => q.id === f.id)) toast(jetzt === 'lo' ? 'Dieser Fall gehört nicht zur Lohnbuchhaltung.' : 'Dieser Fall gehört nicht zu ' + (jetzt === ich.k ? 'deinem Profil' : 'diesem Profil') + '. Dran: ' + f.wer + '.'); return r; };
