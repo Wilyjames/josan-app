@@ -9,6 +9,8 @@
 import { tt } from "../../../i18n.js";
 import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
 import { PLANSPIEL_LEITUNG, fassungAn } from "./schalter.js";
+import { HOST } from "../../planspielFassung/einstieg/host.js";
+import Direkt from "../../planspielFassung/einstieg/Direkt.jsx";
 
 export const FASSUNG_ADRESSE = "/planspiel-fassung/";
 export function fassungSeiteOeffnen() { try { window.location.assign(FASSUNG_ADRESSE); } catch { /* sans fenêtre */ } }
@@ -23,6 +25,7 @@ export function fassungZeigen(profil, an = fassungAn) {
 const REIHE = { marginBottom: "1rem" };
 export function FassungKnopf({ profil, an = fassungAn, oeffnen = fassungSeiteOeffnen }) {
   if (!fassungZeigen(profil, an)) return null;
+  if (HOST) return <Direkt profil={profil} Host={HOST} />;   // le cadre en direct est là : une seule entrée, l'onglet lui-même
   return (
     <div style={REIHE} data-anker="planspiel-1215.fassung">
       <button type="button" className="btn-prim" data-geste="planspiel-fassung-oeffnen" onClick={oeffnen}>{tt("Neue Fassung des Planspiels öffnen")}</button>
