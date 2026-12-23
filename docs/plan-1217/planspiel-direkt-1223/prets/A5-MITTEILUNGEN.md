@@ -236,3 +236,12 @@ Reste : si la semaine abîmée est dans le mois lui-même, ce mois reste fermé 
 Essayé dans l'app montée sur les deux branches, monde inventé, KW 42 abîmée, 1440 : octobre fermé et KW 42 nommée ; novembre avec la question pour l'export CSV (« Abbrechen » : aucun fichier ; oui : le fichier), la Freigabe de tous et l'Abschluss, clos après le oui. À 390, rien ne déborde. Traces relues dans `event_log` sur la branche courte. Images : `lot23-frage-1440.png`, `lot23-frueher-390.png`.
 
 Tests. Branche courte : 7 448 verts, 4 rouges, dont 3 réparés ensuite et 1 déjà sur la base (`k1676` ②). Branche A5 : 7 278 verts, 5 rouges, les mêmes 5 sur c4/app-gesamt-1223 sans ce lot (`agenten-fix-a9-ronde8` K-1926, `ist-gilt-bestaetigt`, `audit-schirm-rendu` ⑨ à cause de `fuhrpark/FsEintragen1223`, `hint-err-warn-paie-chromium` ⑥ deux fois). La grande série entière n'a pas tourné.
+
+## Lot 24 (23.12., soir) : Klare Sätze im Verlauf der Stadt
+Fiche à part : `C4-KLARE-SAETZE.md`. App `c4/klare-saetze-1223` @ ea6666d214f + `C4-KLARE-SAETZE.patch`. Sans clé, sans migration.
+
+## Lot 25 (23.12., soir) : Personalkosten par Baustelle à partir de trois personnes payées
+`c4/personalkosten-summe-1223` @ 41b987a5a55 (eed4e85c664 + app-gesamt-next @ 58c1b5c22db + le lot). Clé `planspiel:personalkosten_summe_1223`, **éteinte**. Migration `20261223540100` + son inverse, **pas posée**. Doc : `docs/schalter/planspiel-personalkosten-summe-1223.md`.
+- App montée, monde inventé : Fuhrpark et Statistiker lisent « Personalkosten: nicht einzeln gezeigt » là où moins de trois personnes payées portent la somme ; avec trois personnes dans la photo (mises à la main pour l'essai), la somme de cette Baustelle entre et les autres restent fermées ; clé éteinte : comme avant. La Geschäftsführung : rien ne change. 1440 et 390.
+- Tests : 14 951 verts et 22 rouges dans les fichiers touchés et voisins ; 21 de ces rouges sont les mêmes sans le lot, le 22e venait du lot et est corrigé.
+- Après la clé, il faut qu'une personne qui en a le droit ouvre une fois la Rentabilität : d'ici là, tout reste fermé.
