@@ -26,7 +26,7 @@ const KOPFZ = document.querySelector('header');
 const UMLAND_X = 2600, randlos = (mx, breit) => Math.max(mx, breit - mx) / UMLAND_X;
 const lageMass = () => {
   const w = $('szene').clientWidth, h = $('szene').clientHeight, kl = w < 620, v = !!S.voll, flach = v && h < 520, p = v && VOLL.offen() ? $('seite') : null, rechts = p && p.offsetWidth < w * .8 ? p.offsetWidth + 24 : 0, blatt = p && !rechts ? p.offsetHeight : 0;
-  const ob = v ? KOPFZ.offsetHeight : 0, oben = ob + (kl ? (v ? 112 : 46) : flach ? 24 : v ? 64 : 76), unten = blatt ? blatt + 14 + ($('zeit').offsetHeight ? $('zeit').offsetHeight + 8 : 0) : kl ? 82 : flach ? 76 : 102, f = w - rechts;
+  const mv = v && document.getElementById('motoren'), ob = v ? KOPFZ.offsetHeight + (mv ? mv.offsetHeight : 0) : 0, oben = ob + (kl ? (v ? 112 : 46) : flach ? 24 : v ? 64 : 76), unten = blatt ? blatt + 14 + ($('zeit').offsetHeight ? $('zeit').offsetHeight + 8 : 0) : kl ? 82 : flach ? 76 : 102, f = w - rechts;
   const m = kl ? KARTE_T : KARTE, rand = kl ? 0 : 124, frei = Math.max(120, h - oben - unten);
   return { w: f, h, kl, ob, rechts, blatt, mx: f / 2, my: oben + Math.max(60, h - oben - unten) / 2, k: Math.max(.08, randlos(f / 2, w), Math.min((f - rand) / m.b, frei / m.h)) };
 };
