@@ -923,7 +923,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           </div></div>
         </div>
         <div className="sec-b">
-          {ist.korrigiert && <div className="fns pj-erkl">{tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
+          {ist.korrigiert && <div className="fns pj-erkl">{tt(schalterAn(PN19_SCHALTER) ? "Das Ist wurde von Hand korrigiert — Budget, Kandidaten und die Perioden unten folgen der Korrektur (verteilt nach den Stunden im Plan)." : "Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
           {!perioden.length && <div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div>}
           {!!perioden.length && <div className="table-scroll ts-karten">
             {/* 04.09.2026, ronde RESPONSIVE — les periodes d'un projet sont une
