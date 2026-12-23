@@ -95,6 +95,12 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
     })
   }
 
+  // aucune maison dans l'app : ce qu'il faut saisir, où, et ce que cela change
+  if (keinHaus && !verdeckt) objekte.push({
+    id: 'erfassen:haus', art: 'bett', name: 'Noch kein Haus und kein Bett eingetragen', stufe: 'zuweisen', zustand: 'ohne', grund: untergebracht.length ? `${mehr(untergebracht.length, 'Person ist', 'Personen sind')} heute untergebracht, das Haus dazu fehlt in der App.` : 'In der App ist noch keine Unterkunft angelegt.', verantwortlich: 'Unterkunft', frist: null, stunden: null,
+    bedingungen: [{ id: 'was', name: 'Im Bildschirm Unterkunft Haus, Zahl der Betten, Preis und Vertragszeit eintragen', zustand: 'ohne' }, { id: 'danach', name: 'Danach kannst du jeder Person ein Bett zuweisen und siehst, welche Nacht noch frei ist', zustand: 'ohne' }],
+    fuenf: { geplant: 'Jede Person hat für jede Nacht ein Bett.', getan: 'Noch kein Haus angelegt.', beweise: 'Kein Eintrag in der App.', fehlt: 'Das erste Haus mit seinen Betten.', geste: 'Neue Unterkunft anlegen (mit Vertrag)' }, links: [], gesten: [{ name: 'Neue Unterkunft anlegen (mit Vertrag)' }],
+  })
   if (ohneKarte.length) objekte.push({
     id: 'bestand:unterkunftgrund', art: 'dokument', name: `${mehr(ohneKarte.length, 'weitere Entscheidung', 'weitere Entscheidungen')} mit Grund`, stufe: 'auszug', zustand: 'ohne', grund: 'Entscheidungen zur Unterkunft, für die kein Bett mehr zu suchen ist.', verantwortlich: 'Unterkunft', frist: null, stunden: null,
     bedingungen: ohneKarte, fuenf: { geplant: 'Jede Entscheidung hat einen Grund.', getan: 'Der Grund ist eingetragen.', beweise: 'Eintrag in der App.', fehlt: 'Nichts.', geste: 'Nichts zu tun.' }, links: [], gesten: [],

@@ -18,8 +18,8 @@ import { idVonNameEindeutig } from "../lesen/innen/_schichten.js";
 import { kwGrenzen } from "../lesen/innen/kw.js";
 import { materialAusWeeks } from "./innenBauMaterial1220.js";
 import { buchungLesen } from "./innenBuchung1223.js";
-import { fahrtenLesen } from "./innenFahrten1223.js";
-import { wegeLesen } from "./innenWege1223.js";
+// C2-ANSCHLUSS-MITTEL 23.12. : chargés au moment de lire seulement, sinon ce fichier tirerait toute la logique Kraftstoff au démarrage
+const fahrtenLesen = async (...a) => (await import("./innenFahrten1223.js")).fahrtenLesen(...a), wegeLesen = async (...a) => (await import("./innenWege1223.js")).wegeLesen(...a);
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const nur = (felder) => (o) => Object.fromEntries(felder.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));

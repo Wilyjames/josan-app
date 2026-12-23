@@ -257,6 +257,12 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
       }), tag: t });
     }
   }
+  // l'écran entièrement vide : ce qu'on y saisit, et ce que cela change
+  if (P.team && FG && VS && FTalle && !FG.length && !VS.length && !FTalle.length) objekte.push({ ...objekt({
+    id: "erfassen:fahrten", art: "dokument", name: "Noch keine Fahrt eingetragen", stufe: "vorschlag", zustand: "ohne", grund: "In der App gibt es noch keine Fahrgemeinschaft und keinen Vorschlag.", verantwortlich: "Fahrgemeinschaft",
+    bedingungen: [bed("vorschlag", "Mit „Vorschläge neu berechnen“ sucht die App, wer zusammen fahren kann. Dafür braucht sie die Adressen der Personen und Baustellen", null), bed("anlegen", "Mit „Fahrt anlegen“ trägst du Fahrer, Mitfahrer, Treffpunkt und Abfahrt selbst ein", null), bed("danach", "Danach steht jede Person mit Fahrt nicht mehr im Raum „Ohne Fahrt“, und du siehst, wer noch zusagen muss", null)],
+    geplant: "Jede eingeplante Person kommt zur Baustelle.", getan: "Noch nichts.", beweise: "Kein Eintrag in der App.", fehlt: "Die erste Fahrt.", gesten: geste(G.analyse, G.anlegen),
+  }), tag: tag && tage.includes(tag) ? tag : tage[0] || null });
   if (ohneStunden) L.fehlt("Ende der Schichten (Stunden)");
   const heutig = alt || lesenInnenFahrgemeinschaft(L.q, { profil, heute, kw, rechte, selbst });
   return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });

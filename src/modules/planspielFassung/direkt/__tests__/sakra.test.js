@@ -46,8 +46,12 @@ describe('planspielFassung · direkt · sakra (Unterkunft)', () => {
     const n = (id) => h.objekte.find((x) => x.id === 'kandidat:' + id).bedingungen.slice(1).map((b) => b.name)
     expect(n('a')).toEqual(['Von der App vorgeschlagen am 10.03.2026', 'Warum: 120 km über 100 km (einfache Fahrt)']); expect(n('h')).toEqual(['Von Hand eingetragen am 09.03.2026 von Test Büro', 'Grund eingetragen, zu lesen im Modul Unterkunft']); expect(JSON.stringify(h)).not.toMatch(/GEHEIM|987/)
   })
+  it('kein Haus in der App: eine Karte sagt, was einzutragen ist; nicht gelesen oder verdeckt: keine', () => {
+    const da = (o) => bau(o).objekte.find((x) => x.id === 'erfassen:haus'), o = da({ entscheidungen: [e('a', '2026-03-10', '2026-03-12')] })
+    expect(o.grund).toBe('1 Person ist heute untergebracht, das Haus dazu fehlt in der App.'); expect(o.gesten[0].name).toBe('Neue Unterkunft anlegen (mit Vertrag)'); for (const x of [{ haeuser: null }, { verdeckt: true }, { haeuser: [{ id: 'h' }] }]) expect(da(x)).toBeUndefined()
+  })
   it('der Bedarf nennt den Weg zur Baustelle, seine Herkunft oder was fehlt', () => {
-    const b = { summe: { offen: 1, pruefen: 0 }, personen: [person('A', 'offen', [HEUTE])] }, z = (o) => bau({ bedarf: b, ...o }).objekte[0].bedingungen.map((x) => x.name).pop()
+    const b = { summe: { offen: 1, pruefen: 0 }, personen: [person('A', 'offen', [HEUTE])] }, z = (o) => bau({ bedarf: b, ...o }).objekte.find((x) => /^bedarf:/.test(x.id)).bedingungen.map((x) => x.name).pop()
     expect(z({ wege: [{ ma: 'm-A', wege: [{ ort: 'feld a', km: 210.04, art: 'matrix' }] }] })).toBe('Weg zur Baustelle: 210 km einfach, in der App gemessen'); expect(z({ wege: [] })).toBe('Weg zur Baustelle: Entfernung noch nicht berechnet'); expect(z({})).toBe('Weg zur Baustelle nicht gelesen'); expect(z({ verdeckt: true })).toBe('Bett eingetragen: nein')
   })
   it('nicht gelesen ist nicht leer', () => {
