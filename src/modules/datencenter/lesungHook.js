@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { registerRepository } from "./registerRepository.js";
 import { leseDatencenter } from "../../lib/dokument/leser.js";
-import { personenDeckungsLage } from "./deckungLage.js";
+import { personenDeckungsLage } from "./deckungLage.js"; import { medizinVerdeckt } from "../verwaltung/medizinUrteil.js";
 import { berlinTag } from "../../lib/dates.js";
 
 // ============================================================
@@ -72,7 +72,7 @@ export function useDatencenterLesung({ weeks = [], quellen = null, einst = null,
     return leseDatencenter({ quellen, weeks: weeks || [], einstellungen: einst || null,
       statusOverlay: statusOverlay || {}, register: register || [], zeiger: zeiger || [] });
   }, [quellen, weeks, einst, statusOverlay, register, zeiger]);
-  const lage = useMemo(() => {
+  const verdeckt = medizinVerdeckt(); const lage = useMemo(() => { void verdeckt;   // M2 : ce que le profil ne lit pas ne se juge pas
     if (!quellen) return null;
     const ma = stammdaten && Array.isArray(stammdaten.mitarbeiter) ? stammdaten.mitarbeiter
       : (Array.isArray(quellen.mitarbeiter) ? quellen.mitarbeiter : null);
@@ -88,7 +88,7 @@ export function useDatencenterLesung({ weeks = [], quellen = null, einst = null,
       console.warn("[datencenter] Deckungslage", e);
       return null;
     }
-  }, [quellen, weeks, stammdaten, register, zeiger, jetztTag]);
+  }, [verdeckt, quellen, weeks, stammdaten, register, zeiger, jetztTag]);
   // S104-5 : le motif de la chute, nommé, à côté de celui du registre.
   const lageFehler = useMemo(() => {
     if (!quellen || lage) return null;

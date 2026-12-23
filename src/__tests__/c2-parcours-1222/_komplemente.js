@@ -53,9 +53,9 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["useState(() => (planZielDa() ? \"planspiel\" : \"zwilling\"));   // PLAN 22.12 : « Im Planspiel zeigen » d'un écran ; AUS : toujours « zwilling »", "useState(\"zwilling\");"],
   ].map((p) => Object.freeze(p))),
   "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx": Object.freeze([
-    ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\"; import { qmInfoAn } from \"../../audit/qmInfo.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
+    ["import { planLinkAn } from \"../../planspiel1215/host/plan1222/profile/planZiel.js\"; import PlanLink from \"../../planspiel1215/host/plan1222/profile/PlanLink.jsx\"; import { MODUL_KARTE } from \"./modulKarte.js\";   // PLAN 22.12 (planspiel:plan_konzept_1222 ; AUS : la bande seule)\n", ""],
     ["\nfunction Band({ view", "\nexport default function ZwillingModulBand({ view"],
-    ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = p.view === \"qmcockpit\" && qmInfoAn() ? null : <Band {...p} />;   // QM : l'écran répond lui-même (« Läuft alles so, wie es soll? ») ; pas de « ruhig » d'un autre calcul au-dessus\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
+    ["\n/** La bande, puis « Im Planspiel zeigen » (PLAN 22.12, T11) : chaque écran connaît son lieu dans la ville. Clé AUS : la bande d'hier. */\nexport default function ZwillingModulBand(p = {}) {\n  const link = !!MODUL_KARTE[p.view] && p.view !== \"mein_zwilling\" && (p.an === undefined ? modulBandAn() : !!p.an) && planLinkAn(p.drole);\n  const band = <Band {...p} />;\n  return link ? <>{band}<PlanLink view={p.view} /></> : band;\n}\n", ""],
   ].map((p) => Object.freeze(p))),
   "src/modules/tagesbericht/components/NetzCockpit.jsx": RECHTE_COCKPIT,
   "src/modules/ln/components/LnManagementView.jsx": Object.freeze([
@@ -545,6 +545,9 @@ export const Z5_NEUER_MA = Object.freeze({
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
     // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »
+    Object.freeze(["bilC=useMemo(()=>wochenBilanz(week,absagePruefer({msgs,week,statusMap:bestC.statusMap,maIdVon:(n)=>(maByName(data.stammdaten,n)||{}).id}).statusMap||bestC.statusMap,abwC),[week,bestC.statusMap,abwC,msgs,data.stammdaten])", "bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap,abwC),[week,bestC.statusMap,abwC])"]),
+    Object.freeze(["[msgs,week,best.statusMap,data.stammdaten]);const bilanzP=useMemo(()=>abgesagt.statusMap?wochenBilanz(week,abgesagt.statusMap):best.bilanz,[abgesagt,week,best.bilanz]);const schutzTorP", "[msgs,week,best.statusMap,data.stammdaten]);const schutzTorP"]),
+    Object.freeze(["✓ {bilanzP.gruen}/{bilanzP.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(bilanzP.minuten)} h", "✓ {best.bilanz.gruen}/{best.bilanz.gesamt} {tt(\"Leute bestätigt\")} · {fmtH(best.bilanz.minuten)} h"]),
     Object.freeze(["bestVon={(bi,d,pi)=>abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "bestVon={(bi,d,pi)=>best.farbeVonId("]),
     Object.freeze(["ngVon={mae||abgesagt.gibt?(bi,d,pi)=>abgesagt.zelle(bi,d,pi)||mae&&nichtGesendet.get(", "ngVon={mae?(bi,d,pi)=>nichtGesendet.get("]),
     Object.freeze(["const bstFarbe=abgesagt.zelle(bi,d,pi)?\"rot\":best.farbeVonId(", "const bstFarbe=best.farbeVonId("]),

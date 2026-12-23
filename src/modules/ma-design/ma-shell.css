@@ -273,7 +273,7 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .kfs-recap .kf-k{flex:none}
 .maapp.maapp .kfs-recap .kf-v{flex:1 1 0;min-width:0}
 .maapp.maapp .mx-kv{grid-template-columns:minmax(0,auto) minmax(max-content,1fr)}
-.maapp.maapp .mx-kv:has(>b:not(.mx-plak)){grid-template-columns:fit-content(50%) minmax(0,1fr)}
+.maapp.maapp .mx-kv.mx-kv:has(>b){grid-template-columns:fit-content(50%) minmax(0,1fr)}
 .maapp.maapp .mx-kv b{hyphens:manual;overflow-wrap:break-word}
 /* Verlust melden : « Artikel wählen » et sa flèche étaient collés aux bords du champ */
 .maapp .jw.inp>.jw-knopf{padding-inline:var(--sp-3)}

@@ -31,7 +31,7 @@ describe("Funkloch · nach dem Neuladen", () => {
   });
   it("(a) semaine illisible : rien ne part, la saisie reste, le bandeau le dit ; elle part à la lecture suivante et le bandeau se vide", async () => {
     const gut = server; server = null; faux.rpc.plan_woche_lesen = () => (server ? { woche: server, gelesen } : null); lege();
-    expect(await funklochNachholen(TAG)).toBe("wartet"); expect(faux.schreibt).toHaveLength(0); expect(liegt()).toBe(1); expect(band()).toContain("noch nicht gespeichert (Musterhalle, Do: „09:00-17:00“)");
+    expect(await funklochNachholen(TAG)).toBe("wartet"); expect(faux.schreibt).toHaveLength(0); expect(liegt()).toBe(1); expect(band()).toContain("noch nicht gespeichert (Musterhalle, Do, Uhrzeit: „09:00-17:00“)");
     server = gut; expect(await funklochNachholen(TAG)).toBe("gesendet"); expect(zelle().uhrzeit).toBe("09:00-17:00"); expect(liegt()).toBe(0); expect(band()).toBe("");
   });
   it("(b) erreur 5xx du serveur : gardée et réessayée, jamais effacée", async () => {
