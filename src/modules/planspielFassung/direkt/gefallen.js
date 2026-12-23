@@ -21,7 +21,7 @@ const EIGENE = {
   'state:monatsabschluss': 'Monatsabschluss', 'state:notation': 'Bewertungen', 'state:qualis': 'Nachweise der Mitarbeiter', 'state:baustellenfotos': 'Fotos der Baustellen', 'state:fahrgemeinschaft': 'Fahrgemeinschaften', 'state:kundenkataloge': 'Kataloge der Kunden', 'state:notifv2': 'Meldungen', 'state:statistik_befunde': 'Statistik', 'state:statistik_entscheidungen': 'Statistik', 'state:statistik_wirtschaftregeln': 'Regeln der Wirtschaftlichkeit',
   'state:tankbelegzuordnung': 'Zuordnung der Tankbelege', 'state:unterkunft_entscheidung_regeln': 'Regeln der Unterkunft', 'state:unterkunft_regeln': 'Regeln der Unterkunft', 'state:unterkunft_zahlungen': 'Zahlungen der Unterkünfte', 'state:unterkunft_zuordnungen': 'Zuordnung der Unterkünfte', 'state:wa_ohne': 'Bestätigungen',
   ansicht_rechte: 'Rechte der Ansichten', app_state_lesbar: 'Rechte', n3_prognose_ist: 'Vorhersage und Ergebnis', autopilot_stufen_lesen: 'Stufen des Autopiloten', client_fehler_uebersicht: 'Fehlermeldungen der Geräte', kv_tabellen_lesen: 'Daten der App', kv_tabellen_lesen_versioniert: 'Daten der App', plan_wochen_lesen: 'Wochenplan',
-  lohnkosten_je_baustelle: 'Kosten je Baustelle', netz_dossier_profil_lesen: 'Dossiers der Profile', netz_schritt_ende_lesen: 'Schritte der Abläufe', netz_signal_regler_waechter_tage: 'Regler der Signale', planspiel_gedaechtnis_zahlen: 'frühere Entscheidungen', planspiel_regler_zahlen: 'Regler',
+  lohnkosten_je_baustelle: 'Kosten je Baustelle', netz_dossier_profil_lesen: 'Dossiers der Profile', netz_schritt_ende_lesen: 'Schritte der Abläufe', netz_signal_regler_waechter_tage: 'Regler der Signale', planspiel_gedaechtnis_zahlen: 'frühere Entscheidungen', planspiel_regler_zahlen: 'Regler', planspiel_kom_lesen: 'Vergleich von Plan und Ergebnis',
   tagesbericht_konten_namen: 'Namen der Konten', tagesbericht_stamm_lesen: 'Aufgaben und Funktionen', tagesbericht_stand: 'Tagesberichte', tagesbericht_team: 'Team der Tagesberichte', v2_erinnerungen_zurueckgezogen: 'Erinnerungen', verbandbuch_lesen: 'Verbandbuch', verlauf_gezielt: 'Verlauf', verlauf_seite_brut: 'Verlauf',
   zwilling_ablauf_stufen_lesen: 'Stufen der Abläufe', zwilling_buero_offen_lesen: 'offene Aufgaben des Büros', zwilling_fakten_lesen: 'Fakten des Zwillings', zwilling_messung_lesen: 'Messung', zwilling_profilziel_soll_lesen: 'Ziele der Profile', zwilling_regler_ziel: 'Ziele der Regler', zwilling_stufe5_lesen: 'Stufen des Zwillings',
   zwilling_traeger_lesen: 'Zuständige je Aufgabe', zwilling_auftraege_lesen: 'Aufträge des Zwillings', zwilling_kette_woche_lesen: 'Woche des Zwillings', zwilling_mein_zwilling_profil_lesen: 'Mein Zwilling', zwilling_katalog_lesen: 'Katalog der Aufgaben',
@@ -30,9 +30,11 @@ const EIGENE = {
 /** Le mot humain d'une source ; null : elle n'en a pas, et son nom technique ne se montre jamais. */
 export const wortFuer = (n) => { const k = n.replace(/^(app_state#|rpc:)/, ''); return EIGENE[k] || WORTE[k] || (/^plan:/.test(k) ? 'Wochenplan' : null) }
 
+const NUR_LESEN = /^planspiel_.*(_lesen|_zahlen|_fakten)(_\d+)?$/
 /** Ce qu'une requête lit : ['app_state#state:conf'] | ['schichten'] | ['rpc:name']. Vide : ce n'est pas une lecture. */
 export function quellenDer(u, o = {}) {
-  if (leseSchluessel(u, o) == null) return []
+  const f = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(String(u || ''))   // une fonction du Planspiel ne suit pas toujours la règle « _lesen »
+  if (leseSchluessel(u, o) == null && !(f && (NUR_LESEN.test(f[1]) || WORTE[f[1]] || EIGENE[f[1]]))) return []
   let url; try { url = new URL(String(u)) } catch { return [] }
   const p = /\/rest\/v1\/(.+)$/.exec(url.pathname); if (!p) return []
   if (p[1] === 'app_state') {

@@ -110,7 +110,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       for (const n of tot) gesagt.add(n)
       if (halt.length) {
         const gut = (w) => { const am = K.werte.has(w) ? K.zeiten.get(w) : (K.letzte.get(w) || {}).gelesen; return am != null && !luecken.has(w) && K.jetzt - am < HALTEN_MS }
-        if (L(t.liefert).every(gut)) throw new Error([...new Set(halt.map((n) => wortFuer(n) || 'weitere Angaben'))].join(', ') + ': nicht gelesen')
+        if (L(t.liefert).every(gut)) throw Object.assign(new Error([...new Set(halt.map((n) => wortFuer(n) || 'weitere Angaben'))].join(', ') + ': nicht gelesen'), { quellen: halt })
       }
       const geerbt = [...L(t.braucht), ...L(t.gern)].some((b) => luecken.has(b))
       for (const w of t.liefert) if (tot.length) luecken.set(w, tot); else if (geerbt) luecken.set(w, []); else luecken.delete(w)
@@ -120,7 +120,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       stauen(); setz(t, { zustand: 'fertig', ms: Date.now() - t1, stau: m.stau, ...(selbe ? { gleich: true } : {}), ...(tot.length ? { luecken: tot } : {}) })
     } catch (e) {
       stauen(); if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      weg(t); setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200) })
+      weg(t); setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.quellen ? { quellen: e.quellen } : {}) })
     } finally { if (abbruch) abbruch.removeEventListener('abort', ende) }
   }
   const bereit = (t) => [...L(t.braucht), ...L(t.gern)].every((b) => { const v = von.get(b); return !v || v === t || fertig.has(v) })

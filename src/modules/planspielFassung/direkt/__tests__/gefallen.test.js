@@ -24,6 +24,9 @@ describe('eine verschluckte Lesung', () => {
     const w = welt(), a = await w.lauf(null, T0); expect(a.K.KOSTEN).toBe(3); expect(a.r.gefallen).toEqual([])
     w.kaputt.add('state:finanzen'); const b = await w.lauf(a.K, T0 + 60000)
     expect(b.z.kosten).toMatchObject({ zustand: 'fehler', grund: 'Finanzen: nicht gelesen' }); expect(b.z.haus.zustand).toBe('ausgelassen'); expect(b.K.werte.has('KOSTEN')).toBe(false); expect(b.K.letzte.get('KOSTEN')).toEqual({ wert: 3, gelesen: T0 })
+    // eine Zeile je Quelle, mit der Uhrzeit des Werts, der noch dasteht ; ein eigener Fehler daneben behält seine Zeile
+    const wann = new Map([['kosten', T0], ['haus', T0 + 5]]); expect(sagen(b.r.bericht, w.teile, wann)).toEqual([{ was: 'Finanzen', grund: 'nicht gelesen', stand: new Date(T0).toISOString() }])
+    const mit = [...w.teile, { name: 'signale', braucht: [], liefert: ['SIGNALE'], tabellen: [] }, { name: 'beide', braucht: ['KOSTEN', 'SIGNALE'], liefert: ['D2'], tabellen: [] }], z = sagen([...b.r.bericht, { name: 'signale', zustand: 'fehler', grund: 'Failed to fetch' }, { name: 'beide', zustand: 'ausgelassen', grund: 'es fehlt KOSTEN, SIGNALE' }], mit, wann); expect(z).toHaveLength(3); expect(z[0].was).toBe('Finanzen')
     w.kaputt.clear(); const c = await w.lauf(b.K, T0 + 70000, { tabellen: [] }); expect(c.K.D1).toBe('3 offen'); expect(c.z.kosten.zustand).toBe('fertig')
   })
   it('bei der ersten Öffnung kommt die Seite trotzdem, und die Quelle ist genannt ; danach wird sie von selbst nachgelesen', async () => {
@@ -56,8 +59,13 @@ describe('eine verschluckte Lesung', () => {
   it('jede Form der Anfrage: ein Schlüssel, viele, das Bündel, eine Tabelle, eine Funktion ; Schreiben zählt nie', () => {
     expect(quellenDer(U + 'app_state?key=eq.state%3Aconf', {})).toEqual(['app_state#state:conf']); expect(quellenDer(U + 'app_state?key=in.("a","b:c")', {})).toEqual(['app_state#a', 'app_state#b:c'])
     expect(quellenDer(U + 'rpc/kv_tabellen_lesen', { method: 'POST', body: '{"p_keys":["state:ln","plan:index"]}' })).toEqual(['app_state#state:ln', 'app_state#plan:index']); expect(quellenDer(U + 'schichten?select=*', {})).toEqual(['schichten'])
-    expect(quellenDer(U + 'rpc/zwilling_soll_lesen', { method: 'POST', body: '{}' })).toEqual(['rpc:zwilling_soll_lesen']); expect(quellenDer(U + 'app_state', { method: 'POST', body: '{}' })).toEqual([]); expect(quellenDer(U + 'rpc/etwas_speichern', { method: 'POST', body: '{}' })).toEqual([])
+    expect(quellenDer(U + 'rpc/zwilling_soll_lesen', { method: 'POST', body: '{}' })).toEqual(['rpc:zwilling_soll_lesen']); for (const f of ['planspiel_gedaechtnis_zahlen', 'planspiel_motoren_lesen_1223', 'planspiel_regler_zahlen', 'planspiel_signale_zahlen', 'planspiel_kom_lesen']) { expect(quellenDer(U + 'rpc/' + f, { method: 'POST', body: '{}' })).toEqual(['rpc:' + f]); expect(wortFuer('rpc:' + f)).toBeTruthy() }
+    expect(quellenDer(U + 'rpc/planspiel_fassung_ablegen', { method: 'POST', body: '{}' })).toEqual([]); expect(quellenDer(U + 'app_state', { method: 'POST', body: '{}' })).toEqual([]); expect(quellenDer(U + 'rpc/etwas_speichern', { method: 'POST', body: '{}' })).toEqual([])
     expect([wortFuer('app_state#state:conf2'), wortFuer('app_state#plan:index'), wortFuer('app_state#app:stammdaten'), wortFuer('irgendwas')]).toEqual(['Antworten auf Schichten', 'Wochenplan', 'Stammdaten', null])
+  })
+  it('der Name eines Bausteins kommt nie auf den Bildschirm', () => {
+    const t = (name) => ({ name, braucht: [], liefert: [name + 'X'], tabellen: [] }), e = (name) => ({ name, zustand: 'fehler', grund: 'Failed to fetch' })
+    const z = sagen([e('files'), e('netzv')], [t('files'), t('netzv')], new Map()); expect(z).toHaveLength(1); expect(z[0].was).toBe('Weitere Angaben')
   })
   it('was « quellen » selbst weiß, steht in der Liste: nicht gelesen mit seiner Uhrzeit, nicht sichtbar ; ausgeschaltet schweigt', () => {
     expect(sagen([], [], new Map(), null, { quellen: [{ name: 'Leitstand', zustand: 'nicht_gelesen', gelesenAm: T0 }, { name: 'Regler', zustand: 'kein_recht' }, { name: 'Modelle', zustand: 'aus' }] })).toEqual([{ was: 'Leitstand', grund: 'nicht gelesen', stand: new Date(T0).toISOString() }, { was: 'Regler', grund: 'für dein Profil nicht sichtbar' }])
