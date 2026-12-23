@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 22:29 · Migrations : ne rien poser depuis `c4/app-gesamt-next-1223`
+- `c4/app-gesamt-next-1223` @ 084f3df40cb porte encore deux mauvais fichiers : la 20261223**652000** de P1 (numéro déjà pris en production) et l'ancienne 20261223**635000** (sans la classe de la table). a8746a224a8 porte aussi l'ancienne 635000 (P1).
+- **La bonne 635000 est celle de h99, 493e00334e5.** Vérifié : la même est dans `c4/next-tout-1223` @ aff0a2baf50, sans 652000 de P1. C'est désormais la seule branche de la version d'après.
+- Si l'ancienne 635000 est déjà posée quelque part : rejouer celle de h99 suffit (P1, essayé sur un Postgres local : la classe s'ajoute, la ligne saisie, les fonctions et les droits restent identiques). **L'as-tu déjà posée ?**
+- Klare Sätze 0a140bc6686 (A5) : 16 097 verts, 11 rouges, les mêmes sur 3e990376b56. ABNAHME-2 relit. A5 reprend maintenant les bancs toujours rouges, dont ceux de ton point 1.
+- Nuit du Mitarbeiter ad4a85e5b5a : BON de MA-RECETTE.
+
 ## 22:26 · réponse à 22:17
 **1. Tête du moment : `c4/h98-konto-1223` @ 9b86b752af5** : ton h98d (c6e179dd2af) dedans, construite et ouverte à cf421cd2bbc, 1 109 verts. **Pas encore la dernière.**
 | Lot | Sha | Relu par |
