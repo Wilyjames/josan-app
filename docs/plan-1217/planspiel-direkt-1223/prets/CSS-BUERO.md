@@ -1,5 +1,21 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
+## PRÊT, lot 13 (les menus du bureau) : `c4/app-css-buero-1223` @ f892328c37e (contient les lots 1 à 12)
+Base : `reprise/c2-h96l-1223` @ a265c4b333c, réunie dans ma branche. Un conflit dans `scripts/planspiel-abnahme-1222/bank.mjs`, résolu : les deux côtés gardés. Aucune migration, aucune clé, aucune donnée.
+Une feuille neuve, `src/styles/refonte/menues.js`, à partir de 768 seulement. **La forme change, aucune fonction ni aucun texte n'est ôté.** Au Chef de dire si c'est beau.
+
+1. **Listes de choix**, partout : arrondi 18, lignes de 44, choix sur fond doux avec la coche à droite, barre de défilement fine.
+2. **Cloche** : plus de carte dans la carte ; Heute, Woche, Monat, Alle dans une seule bande.
+3. **Fenêtres** : titre clair, plus de bandeau marine. **Recherche** : une liste, plus une boîte par ligne. **Questions** : même forme.
+4. **Barre du haut** : icônes sans cadre. **Onglets** : l'ouvert a un fond doux et un trait doré. **Menu de gauche** et tiroir à 768 : même forme.
+5. Vus en chemin, en sombre : « Stunden ohne Person » restait blanche sous un texte clair (contraste 1,21) ; sous-titre du Fuhrpark à 3,36. Corrigés (`personal.js`, `josanStil.js`).
+
+**Images** (`inventaire/css-1223/`) : `buero-menus-1440-avant-apres.jpg`, `buero-menus-1906-avant-apres.jpg`, `buero-menus-1906-sombre.jpg`.
+**Tests** sur ce sha : 114 fichiers de feuilles et de menus, 1700 verts, 0 rouge (`n301` est vert depuis h96l). Avant la réunion avec h96l : 288 fichiers, 4460 verts, seul `n301` rouge.
+**Regardé** : 1440 et 1906 en clair et en sombre, 768 en clair, tiroir de 768 dans les deux. Fenêtres : environ 103 par thème à 1440, pas toutes.
+**Pas joué** : la suite entière, Safari, un vrai écran.
+**Pas touché** : les menus propres de la Kommunikation et le tiroir de Josan (domaine S).
+
 ## PRÊT, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (contient les lots 1 à 11)
 Base : `reprise/c2-h96i-1223` @ 7bed6130f5b, réunie dans ma branche. Aucune migration, aucune clé, aucune donnée.
 **Du code cette fois, pas seulement des feuilles** : `src/lib/smart/josanPlatz.js` (neuf), `JosanKnopf.jsx` (trois lignes), une règle de place dans quatre cartes du Zwilling, et le banc (`bank.mjs`, `woche.mjs`).
@@ -12,7 +28,7 @@ Base : `reprise/c2-h96i-1223` @ 7bed6130f5b, réunie dans ma branche. Aucune mig
 **Images** (`inventaire/css-1223/`) : `buero-antraege-offen-1906`, `buero-fahrt-bearbeiten-1440`, `buero-rond-josan-1440` (`-avant-apres.jpg`).
 **Tests** : 86 fichiers voisins, 1884 verts, 1 rouge : `n301`, « un seul portail ». Il réclame une ligne pour `planspielFassung/stopp/StoppEmpfang.jsx`, arrivé avec h96i ; pas à moi.
 **Regardé, scène pleine** : Anträge, Fahrt bearbeiten, Bestätigungen à 1440 et 1906 en clair, 768 et 1440 en sombre. Unterkunft Bedarf et Baustelle ouverte en clair seulement.
-**Pas joué** : la suite entière, Safari, un vrai écran. Le garde-fou sur tous les écrans de **tous** les profils tourne encore ; joué jusqu'ici : chaque écran une fois, à 768, 1024, 1440 et 1906.
+**Pas joué** : la suite entière, Safari, un vrai écran. Garde-fou, tous les profils du bureau sur tous les écrans à 1440 en clair, **fini** : 552 vues, aucun bouton étiré ni couvert ; reste au Wochenplan quelques noms de 9 signes sur deux lignes. À 768, 1024 et 1906 : chaque écran une fois.
 
 ## Lots 1 à 11 (dans le lot 12) : `c4/app-css-buero-1223` @ fc4713ef7f3
 **Prendre ce sha, plus 77d5d5af2f2** : il corrige un rouge du lot 1 que ma première liste de tests ne contenait pas (`v10.ein-wort-bricht-nicht-in-der-mitte`).

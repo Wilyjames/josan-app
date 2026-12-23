@@ -35,6 +35,11 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 | Urlaub « bearbeiten », Kombinationen, Material-QR | champ recouvert, Kürzel coupé, bouton sur deux lignes | corrigé (lot 10) |
 | Bestätigungen, Auto ↔ Mitarbeiter, Material-QR, Lohn (tablette) | élément collé au bord, montant coupé de son « € » | corrigé (lot 11) |
 
+| Anträge, Fahrt bearbeiten, Bestätigungen : carte posée dans une rangée de boutons | bouton ou carte étiré, texte lettre par lettre | corrigé (lot 12), garde-fou écrit |
+| Rond « J » de Josan | couvrait un bouton | corrigé (lot 12) |
+| Tous les menus du bureau | boîtes dans des boîtes, bandeaux lourds | refaits (lot 13), au Chef de juger |
+| « Stunden ohne Person », sous-titre du Fuhrpark, en sombre | texte illisible (1,21 et 3,36) | corrigé (lot 13) |
+
 ## Chez d'autres
 - **CSS-SOCLE** : un champ d'heure vide est plus haut que la date (58 pour 44) et son texte est centré, partout dans l'app. Cause : `src/styles/hautDeGamme.js` ligne 146, `.shell .leer:not(.datum-feld)` (l'état « rien à montrer ») prend aussi `.zeit-feld.leer`. À écrire : `.shell .leer:not(.datum-feld):not(.zeit-feld)`. Vu dans l'Übergabeprotokoll.
 - **CSS-SOCLE** : « FAVORITEN » dans la barre de gauche, contraste 3,00 (opacité 0,62), `refonte/side.js`.
@@ -46,10 +51,12 @@ Mesure : `scripts/css-messung-1223/messen.mjs` (app montée, monde inventé). Pr
 - **P7-LOHN** : Stundenlöhne : un grand vide avant la carte du Zwilling (vu, pas cherché).
 - **CSS-SOCLE** : la page saute encore au chargement à 768 : Aufgaben 0,95, Koordination 0,78, Durchführung 0,23.
 
+- **S (Josan), A5 (Kommunikation)** : leurs menus propres n'ont pas encore la forme du lot 13.
+
 ## Reste à faire
-Rien d'ouvert dans mon bloc. Vu et mesuré : tous les écrans, en clair et en sombre (sombre : mesuré à 768, 1024 et 1440, regardé à 1440 et 1906). Fenêtres et formulaires : quelques-uns par écran, pas tous ceux de l'app. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
+En cours, dans l'ordre : pages qui sautent à 768 et début du Wochenplan ; fenêtres ouvertes à 1906 et en sombre ; deux clics au plus dans les menus. Vu et mesuré : tous les écrans, en clair et en sombre (sombre : mesuré à 768, 1024 et 1440, regardé à 1440 et 1906). Fenêtres et formulaires : quelques-uns par écran, pas tous ceux de l'app. `ui:responsive_gesamt` reste éteinte : étudiée par CSS-SOCLE.
 
 ## Bilan du 23.12.
 - **Trouvé** : tout ce qui est dans le tableau plus haut.
-- **Corrigé** : onze lots, tous sur `c4/app-css-buero-1223`.
+- **Corrigé** : treize lots, tous sur `c4/app-css-buero-1223`.
 - **Reste** : les lignes de « Chez d'autres », et « Reste à faire ».
