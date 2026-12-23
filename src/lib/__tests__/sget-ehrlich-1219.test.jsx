@@ -126,8 +126,8 @@ describe("fix:sget_ehrlich_1219", () => {
       const jetzt = fs.readFileSync(path.join(WURZEL, rel), "utf8"), vorher = execFileSync("git", ["show", `${PROD}:${rel}`], { cwd: WURZEL, encoding: "utf8" });
       expect(jetzt.split("\n").length, rel).toBe(vorher.split("\n").length);
       expect(/\(\?<[!=]/.test(jetzt), rel).toBe(false);
-      // 23.12.2026 (C2-BAUSTELLE-GANZ) : ErloesSchirm montre le netto de la facture et la date TT.MM.JJJJ — trois lignes nommées.
-      const eigene = rel === DATEIEN.erloes ? ['import { ausgangNummern, rechnungBetragText } from "../rechnung.js";', '${anzeigeTag(s.datum)}`}</td>', '`Nr. ${r.nr} · ${rechnungBetragText(r)}${r.baustelle'] : [];
+      // 23.12.2026 (C2-BAUSTELLE-GANZ) : ErloesSchirm montre le netto de la facture et la date TT.MM.JJJJ — quatre lignes nommées.
+      const eigene = rel === DATEIEN.erloes ? ['import { ausgangNummern, rechnungBetragText } from "../rechnung.js";', '${anzeigeTag(s.datum)}`}</td>', '`Nr. ${r.nr} · ${rechnungBetragText(r)}${r.baustelle', 'const rechnreg = useRechnregEineQuelle(regRoh);'] : [];   // + dieselbe Zahlung auf jedem Schirm
       for (const e of eigene) expect(jetzt, e).toContain(e);
       for (const z of jetzt.split("\n").filter((l, i) => l !== vorher.split("\n")[i] && !eigene.some((e) => l.includes(e)))) expect(z, rel).toMatch(/sgetGefallen|sgetEhrlich|ungelesen|archivGefallen|zuordnungQ\.isSuccess/);
     }
