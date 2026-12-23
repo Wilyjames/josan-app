@@ -20,7 +20,7 @@
 //   · Aucun montant, aucune Krankmeldung détaillée : la ligne vient de la liste de Heute, qui n'en porte pas.
 //  AUS : rien (Heute d'aujourd'hui au caractère près).
 // ============================================================
-import { lazy, Suspense, useEffect } from "react"; import { einStandAn, teilSetzen, useBeiDirStand } from "../../zwillingMa/beiDir1222.js"; import { BeiDirLeser, NichtGelesen } from "../../zwillingMa/EinStand1222.jsx";
+import { Suspense, useEffect } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx"; import { einStandAn, teilSetzen, useBeiDirStand } from "../../zwillingMa/beiDir1222.js"; import { BeiDirLeser, NichtGelesen } from "../../zwillingMa/EinStand1222.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { villeTerrainAn } from "../../planspiel1215/host/plan1222/ville-terrain/schalter.js";
 import { tt } from "../../../i18n.js";
@@ -40,7 +40,7 @@ import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
 import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 import { Zp, ZpKarte, ZpListe, ZpZeile, ZpStatus, ZpErst, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx"; import { maErweitertAn, maZwillingSichtbarAn, MZ_TITEL, meinZwillingOeffnen } from "../../zwillingMa/schalter.js";   // DOK 14.12 (ma:mein_zwilling_sichtbar_1214)
 
-const MeinWeg = lazy(() => import("../../planspiel1215/host/plan1222/ville-terrain/MeinWeg.jsx"));   // PLAN 22.12 · K8 : chargé clé AN seulement
+const MeinWeg = faul(() => import("../../planspiel1215/host/plan1222/ville-terrain/MeinWeg.jsx"), { still: true });   // PLAN 22.12 · K8 : chargé clé AN seulement
 export const MA_EINFACH_SCHALTER = "ma:zwilling_einfach_1213";
 export function maEinfachAn() {
   try { return schalterAn(MA_EINFACH_SCHALTER) === true; } catch { return false; }

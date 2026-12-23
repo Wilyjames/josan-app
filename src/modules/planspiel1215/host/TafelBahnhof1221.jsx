@@ -13,7 +13,7 @@
 //  Clé fix:planspiel_l2_ecrans_v2_1221 (livrée AUS, pas de ligne dans plan.js) : AUS = la section ci-dessus à l'octet, aucun module
 //  V2 chargé (import() dynamique, jamais exécuté) ; AN = §6.2/§6.3/§6.4/§6.7 montrent V2Tafel, §4.2 V2BelegStand (+ V2Nachweis).
 // ============================================================
-import React, { lazy, Suspense, useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useRef, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { GLIEDER } from "../../zwillingRegler/stundenKette.js";
 import { anteileAusHistorie } from "../../zwillingRegler/leitstand/kette.js";
@@ -22,7 +22,7 @@ import { WirktAuf } from "../../zwillingRegler/q6/WirktAuf.jsx";
 import { planKonzeptAn } from "./plan1222/tor.js";
 import { TEILE, NUR_SICHTBAR, NACHWEIS_SCHALTER, teilZustand } from "./tafelBahnhof1221.js";
 
-const Prognose = lazy(() => import("./plan1222/optimum/Bahnhof.jsx"));   // PLAN 22.12 (clé planspiel:plan_konzept_1222 ; AUS : jamais chargé)
+const Prognose = faul(() => import("./plan1222/optimum/Bahnhof.jsx"), { still: true });   // PLAN 22.12 (clé planspiel:plan_konzept_1222 ; AUS : jamais chargé)
 
 export const TAFEL_BAHNHOF_CSS = `
 .ps1215 .pli-v2tafel{margin:.75rem 0 0;padding:.75rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--ps-kn,#13283A);color:var(--tx-body,#B9CEDC);line-height:1.45;font-size:var(--fs-md)}

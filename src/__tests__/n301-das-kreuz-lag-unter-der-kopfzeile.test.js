@@ -550,9 +550,25 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
       expect(vp, "ville-passation/teil.js : jamais le corps").not.toMatch(/document\.body/);
       expect(vp, "ville-passation/teil.js : et il dit pourquoi").toContain("la passation se lit en premier : sous la barre « Zurück », avant la scène du bâtiment");
     }
+    //  23.12.2026 · les deux « oreilles » de l'app pour la page du Planspiel (clés planspiel:fassung_geste_1223 et
+    //  planspiel:fassung_einstellen_1223, AUS : non chargées). La page vit dans un cadre plein écran ; la liste à valider vient de l'app et
+    //  doit passer DEVANT ce cadre : un <dialog> ouvert par showModal(), posé dans le corps. Rien n'est écrit avant le Ja d'une personne.
+    expect(readFileSync(join(RACINE, "modules", "planspiel1215", "host", "plan1222", "design", "Bauteile.jsx"), "utf8"), "Blatt : onZu pose la croix")
+      .toContain('{onZu ? <Knopf art="zeichen" aria-label="Schließen" onClick={onZu}>×</Knopf> : null}');
+    for (const [d, klasse] of [["geste/GesteEmpfang.jsx", "pfg-dialog"], ["regeln/EinstellenEmpfang.jsx", "pfe-dialog"]]) {
+      const e = readFileSync(join(RACINE, "modules", "planspielFassung", d), "utf8");
+      expect((e.match(/createPortal\(/g) || []).length, `${d} : la feuille et la phrase du refus, rien d'autre`).toBe(2);
+      expect((e.match(new RegExp(`createPortal\\(\\s*<dialog ref=\\{ref\\} className="${klasse}"`, "g")) || []).length, `${d} : chaque portail est un <dialog>`).toBe(2);
+      expect((e.match(/<\/dialog>, document\.body\)/g) || []).length, `${d} : et il vise le corps`).toBe(2);
+      expect((e.match(/d\.showModal\(\)/g) || []).length, `${d} : ouvert en modal, au-dessus du cadre`).toBe(2);
+      // et chacun se ferme : la feuille par la croix de Blatt (onZu), la phrase du refus par « Schließen » ; les deux par Échap
+      expect(e, `${d} : la feuille a sa croix`).toMatch(/<Blatt titel=[^>]*? unter="Aus dem Planspiel" onZu=\{\w+\}/);
+      expect(e, `${d} : la phrase du refus a son bouton`).toMatch(/fuss=\{<Gesten><Knopf onClick=\{onZu\}>Schließen<\/Knopf><\/Gesten>\}><p>\{satz\}<\/p><\/Blatt>/);
+      expect((e.match(/onCancel=/g) || []).length, `${d} : Échap ferme les deux`).toBe(2);
+    }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
-        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
+        "modules/dispoteam/components/DispoTeamKopf.jsx", "modules/dispoteam/komm/KommTeam.jsx", "modules/dispoteam/komm/kommTeile.jsx", "modules/einsatzsteuerung/assistentOben1220.jsx", "modules/einsatzsteuerung/components/KontingentMarke.jsx", "modules/gemeinsam/BildZuschnitt.jsx", "modules/gemeinsam/JosanWahl.jsx", "modules/kraftstoff/components/BelegZuschnitt.jsx", "modules/kraftstoff/components/LexofficeVorschauBlatt.jsx", "modules/ln/components/LnDrehAnsicht.jsx", "modules/ma-design/MaKopfSlot.jsx", "modules/maDesign2/Blatt.jsx", "modules/notifications/components/NotificationBell.jsx", "modules/planspiel1215/host/plan1222/bild/Plaetze.jsx", "modules/planspiel1215/host/plan1222/ville-modi/stadt.jsx", "modules/planspiel1215/host/plan1222/ville-passation/teil.js", "modules/planspielFassung/geste/GesteEmpfang.jsx", "modules/planspielFassung/regeln/EinstellenEmpfang.jsx", "modules/tagesbericht/components/TagEditor.jsx", "modules/tutorial-integriert/SeitenFuehrung.jsx", "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx", "modules/v2/ansicht/quellenUnten1221.jsx", "modules/v2/ansicht/wochenplanUnten1220.jsx", "modules/zwillingRegler/components/VerteilungRegler.jsx", "modules/zwillingRegler/etape7/ReglerSeite.jsx"]);
     const wahl = readFileSync(join(RACINE, "modules", "gemeinsam", "JosanWahl.jsx"), "utf8");
     expect((wahl.match(/createPortal\(/g) || []).length, "JosanWahl.jsx : un seul appel").toBe(1);
     expect(wahl, "JosanWahl.jsx : le portail vise le corps").toMatch(/createPortal\(\s*feuille\s*,\s*document\.body\s*\)/);
