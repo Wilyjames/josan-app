@@ -151,3 +151,119 @@ Preuve : tout le Planspiel, 1 056 sur 1 056, UTC et Berlin. Pas vérifié : vrai
 - Porteur : la réglette dit que le Fuhrpark est absent et que le Material le remplace. Écrit plus clairement : « Materiallager (vertritt heute: Fuhrpark) ».
 
 Preuve : tout le Planspiel, 1 059 sur 1 059, UTC et Berlin. Pas vérifié : vraies données et affichage.
+
+## Lots 10 à 12 : les Störungen · PRÊTS · `c2/stufe4-1223` @ 030d5c89b2a (contient tout)
+
+| Lot | Sha | Contenu |
+|---|---|---|
+| 10 | 71edc296a54 | **Un nom, une maison, un geste** pour chaque type que la cloche peut écrire |
+| 11 | fe7734228dd | **Une Auskunft n'est pas une Störung** : sa pièce, une seule ligne repliée, avec son nombre |
+| 12 | 030d5c89b2a | **Les délais standard**, à un seul endroit, réglables par l'Administrator |
+
+**Noms.** Pas huit, mais 217 types sans nom, trouvés dans le code et les migrations. La liste : `prets/C2-INFO-FAELLE-namen.md`. Un banc relit le code à chaque passage : un type neuf sans nom le rend rouge. Si un type échappe quand même, la ligne dit « Meldung zum Material », jamais un code. La paie n'y est pas, exprès.
+
+**Auskunft.** « 600 Auskünfte · Nur zur Kenntnis. Niemand muss etwas tun. » s'ouvre sur une ligne par sorte. Elles ne sont plus chez l'Administrator, au Teamleiter ni chez le Zwilling. La maison a une cinquième pièce, « Ablage » : la page doit l'accepter.
+
+**Attention au nombre.** Tu attendais 924 Auskünfte sur 954. Avec ta propre règle de délais, c'est moins : un Antrag, une Nachricht et une donnée manquante attendent quelqu'un. Restent donc des Störungen : 137 « Daten für die Statistik unvollständig » (7 jours), 82 « Neuer Antrag » et 42 « Neue Nachricht » (1 jour ouvré), 25 Absagen, 5 Notfälle. Les 599 « Tankfreigabe erteilt » passent en Auskunft. Les 64 autres lignes de ton comptage, je ne les connais pas.
+
+**Beaucoup sortiront « überfällig »** le premier jour : une Meldung reste ouverte tant que personne ne l'a confirmée, même si l'Antrag est décidé depuis longtemps. C'est la différence n° 2 plus bas.
+
+**Délais.** `src/modules/signale1216/signalStandard.js`, `KLASSEN`. Chaque délai est marqué « (Standard) » avec sa raison. Je n'ai pas écrit dans `signalPlan.js` : ses délais font partir les rappels et l'escalade, de vraies personnes auraient reçu des messages. Deux délais du plan changent à l'affichage, selon ta règle : Absage 4 h → 2 h, Notfall 1 h → tout de suite. Les 49 autres délais du plan restent.
+
+- **Administrator** : clé `zwilling:signal_fristen_1223` (AUS, fiche `docs/schalter/`), sept lignes de plus dans l'onglet « Fristen ». Il faut aussi `zwilling:fristen_wirken_1213`. Ma proposition : allumer. « sofort », 16:00, 10:00 et les paliers 60/30/14/7 ne s'y règlent pas.
+- **Papier qui expire** : la Meldung ne porte presque jamais la date d'expiration. Sans elle, la ligne est due 7 jours après l'arrivée.
+- **La veille 16:00 et les 3 jours du LN** se comptent depuis le jour de la Schicht quand la Meldung le porte, sinon depuis l'arrivée. La ligne change de pièce au jour près, pas à l'heure près.
+
+Preuve : Planspiel direct 976 sur 976, UTC et Berlin. Suites larges (Planspiel, Regler, Signale) : restent 5 bancs rouges, déjà rouges sur e3f17424119 (catalogues générés `ablaeufe-v2`, `katalog1217` et l'index des fiches). À l'assemblage : `node scripts/zwilling-fichen-index.mjs`. Pas vérifié : vraies données, affichage, kern reconstruit.
+
+### Signal, Frist, Grund (les 66, plus Absage et Notfall)
+
+| Signal | Frist | Grund |
+|---|---|---|
+| Notfall eines Mitarbeiters | sofort | Es geht um die Sicherheit von Menschen oder um einen Ausfall der App |
+| Erinnerung: Check-in | sofort | Es geht um die Sicherheit von Menschen oder um einen Ausfall der App |
+| Technischer Fehler im Speicher-Spiegel | sofort | Es geht um die Sicherheit von Menschen oder um einen Ausfall der App |
+| Absage eines Mitarbeiters | innerhalb von 2 Stunden | Je früher wir es wissen, desto eher finden wir Ersatz |
+| Erinnerung: Schicht bestätigen | am Vortag bis 16:00 Uhr | Danach kann niemand die Schicht von morgen noch retten |
+| Neue Schicht | am Vortag bis 16:00 Uhr | Danach kann niemand die Schicht von morgen noch retten |
+| Planungsfall offen | am Vortag bis 16:00 Uhr | Danach kann niemand die Schicht von morgen noch retten |
+| Material geplant | am Vortag bis 16:00 Uhr | Danach kann niemand die Schicht von morgen noch retten |
+| Freigabe neu prüfen | am Vortag bis 16:00 Uhr | Danach kann niemand die Schicht von morgen noch retten |
+| Nachricht zum Tankbeleg | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Rückmeldung zu deinem Tankbeleg | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Stellungnahme offen | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Aufgabe blockiert | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Anforderung: Antwort fehlt | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| PSA-Ausgabe unterschreiben | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Ein Schritt wartet auf dich | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Erinnerung des Zwillings | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Weitergegebene Frage | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Dauerauftrag fällig | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Neue Nachricht | innerhalb von 1 Arbeitstag | Jemand hat gefragt und wartet auf eine Antwort |
+| Tagesbericht braucht die GF | am nächsten Tag bis 10:00 Uhr | Der Bericht von gestern steuert die Arbeit von heute |
+| Tagesbericht offen | am nächsten Tag bis 10:00 Uhr | Der Bericht von gestern steuert die Arbeit von heute |
+| LN-Unterschrift fehlt | 3 Arbeitstage nach dem Einsatz | Ohne Nachweis gibt es keine Rechnung |
+| LN-Freigabe ohne Empfänger | 3 Arbeitstage nach dem Einsatz | Ohne Nachweis gibt es keine Rechnung |
+| TÜV wird fällig | 60, 30, 14 und 7 Tage vor dem Ablauf | Ein neues Papier braucht Zeit |
+| Führerschein läuft ab | 60, 30, 14 und 7 Tage vor dem Ablauf | Ein neues Papier braucht Zeit |
+| ADAC-Schutz läuft ab | 60, 30, 14 und 7 Tage vor dem Ablauf | Ein neues Papier braucht Zeit |
+| Frist eines Unterkunftsvertrags | 60, 30, 14 und 7 Tage vor dem Ablauf | Ein neues Papier braucht Zeit |
+| Nachweis läuft ab | 60, 30, 14 und 7 Tage vor dem Ablauf | Ein neues Papier braucht Zeit |
+| Unterweisung fällig | 60, 30, 14 und 7 Tage vor dem Ablauf | Ein neues Papier braucht Zeit |
+| Mietmaterial: Ende naht | 60, 30, 14 und 7 Tage vor dem Ablauf | Ein neues Papier braucht Zeit |
+| Unterkunft zu prüfen | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Bewertung offen | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Leistungsverzeichnis im Plan | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Stunden ohne LV-Position | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Daten für die Statistik unvollständig | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Kette der Woche nicht festgehalten | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Träger ohne Recht | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Auffälligkeit in einem Dokument | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| AU-Bescheinigung fehlt | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Baustellenkontrolle offen | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Bestand niedrig | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Quelle veraltet | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Push ist nicht eingerichtet | innerhalb von 7 Tagen | Es hält heute niemanden auf, aber die Zahlen bleiben unvollständig |
+| Möglicher Doppelbeleg | innerhalb von 5 Arbeitstagen | Es geht um eine Zahlung oder eine Rechnung |
+| Freigabe für Lexoffice | innerhalb von 5 Arbeitstagen | Es geht um eine Zahlung oder eine Rechnung |
+| LN abrechenbar | innerhalb von 5 Arbeitstagen | Es geht um eine Zahlung oder eine Rechnung |
+| Rechnung überfällig | innerhalb von 5 Arbeitstagen | Es geht um eine Zahlung oder eine Rechnung |
+| Leistungsverzeichnis fast aufgebraucht | innerhalb von 5 Arbeitstagen | Es geht um eine Zahlung oder eine Rechnung |
+| Kaution offen | innerhalb von 5 Arbeitstagen | Es geht um eine Zahlung oder eine Rechnung |
+| Tankfreigabe erteilt | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Tankbeleg ergänzt | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Tankanfrage entschieden | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Tankbeleg geprüft | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Startpunkt geändert | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Fahrzeug zugeordnet oder entzogen | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Unterkunft abgewählt | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Unterkunft zugewiesen | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Antworten auf den Wochenplan | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Deine Schicht hat sich geändert | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Schicht erfasst | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Fahrgemeinschaft: Neuigkeit | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Aufgabe: Neuigkeit | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Nachtrag entschieden | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Antrag entschieden | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Material: Neuigkeit | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Materialvorschlag entschieden | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+| Vertretung übernimmt | ohne Frist, nur zur Kenntnis | Es ist schon geschehen. Niemand muss etwas tun |
+
+### Point 4 : Lage, cloche et Tageszettel. Ce qui diffère, rien n'est corrigé
+
+« Tageszettel » n'existe pas dans le code. J'ai pris la Sammelmeldung du matin (`signale_v2_digest_zustellen`). Dis-moi si tu penses à autre chose.
+
+| N° | Ce qui diffère | Exemple | Ma proposition |
+|---|---|---|---|
+| 1 | **Les mots.** La Lage et le plan des signaux nomment 42 causes communes (hors paie) ; 4 seulement portent le même nom | « Unterkunft nicht gebucht » / « Unterkunft zur Entscheidung » ; « Schicht nicht bestätigt » / « Bestätigung noch offen » | Le nom du plan partout ; la phrase longue de la Lage reste dessous comme explication |
+| 2 | **La fin.** La Lage enlève un cas quand il est réglé. La cloche l'enlève des « Zu erledigen » dès qu'il est lu (`wichtig`) ou confirmé (`kritisch`). Les Störungen gardent tout ce qui n'est pas confirmé | un Antrag décidé peut rester une Störung | Un cas finit quand il est réglé. Lu ne veut pas dire réglé. C'est le plus important |
+| 3 | **Les codes.** La Sammelmeldung écrit le code technique | « 3 × bestaetigung_offen, 1 × fz_tuev » | Le nom allemand (une migration, dans ma plage) |
+| 4 | **L'unité.** La Lage compte des cas, la cloche et la Sammelmeldung comptent des messages | 3 rappels pour une Schicht : 1 / 3 / 3 | Une cause = une ligne, « 3 Meldungen dazu » dessous |
+| 5 | **Le regroupement.** La cloche groupe par type, titre et jour. Un titre qui porte un nom de personne reste seul ; `kritisch` n'est jamais groupé | 5 Absagen = 5 lignes | Grouper par cause ; `kritisch` reste seul, c'est voulu |
+| 6 | **La période.** La Sammelmeldung ne prend que les messages non lus des dernières 24 heures | un cas vieux de 2 jours n'y est plus | Tout ce qui est encore ouvert, avec son âge |
+| 7 | **Le délai.** La Lage range par jour de la Schicht, la cloche par `deadline` (souvent vide), les Störungen par le délai standard | | `signalStandard.js` pour les trois |
+| 8 | **Auskunft.** La cloche dit « Infos » selon la priorité, pas selon ce qu'il y a à faire | « Tankfreigabe erteilt » en `wichtig` est dans « Zu erledigen » | La même liste d'Auskünfte partout |
+
+Ordre proposé : 3 (petit), puis 1 et 8 (sous une clé), puis 2, 4 et 5 ensemble, 6 et 7 à la fin.
+
+Lu dans le code seulement ; je n'ai pas comparé les trois sur de vraies données.
