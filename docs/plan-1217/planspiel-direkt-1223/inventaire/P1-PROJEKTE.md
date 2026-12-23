@@ -1,6 +1,6 @@
 # P1-PROJEKTE : défauts et manques du module Projekte (23.12.2026)
 
-**En une phrase : la page d'un projet était devenue illisible quand beaucoup de Schichten dépassent la période ; c'est corrigé, avec huit autres défauts, et trois lecteurs hors du module lisent des tables toujours vides.**
+**En une phrase : la page d'un projet était devenue illisible quand beaucoup de Schichten dépassent la période ; c'est corrigé, avec dix-huit autres lignes de défauts, et trois lecteurs hors du module lisent des tables toujours vides.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la prod H96), profil projektmanager, 1440 et 390 px.
 « Rouge avant » = le test échoue sur c8df5beecde et passe sur la branche.
@@ -26,11 +26,25 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 10 | **Zwilling et V2 lisent des tables toujours vides** : `zwilling_stufe5_messwert` et `zwilling_frist_rejeu_zaehlen` (`nachtrag_verlauf`), `v2/propagation/geldAuftrag.js:159` (`nachtraege`, `nachtrag_verlauf`). « Délai de décision d'un Nachtrag » compte donc 0 au lieu de dire « non mesuré » | Lu dans les fonctions du banc et le code | Hors de mon périmètre : signalé à COORD4 | | MANQUE |
 | 11 | Téléphone, carte de la liste : le chevron tombe seul sous l'icône, « Std. » déborde de sa case | `avant-liste-390.jpg` | Pour CSS-TELEFON | | MANQUE |
 | 12 | « Marge nicht messbar, kein Erlös erfasst », mais aucun champ trouvé pour saisir un Erlös | Écrans lus | **Question au Chef** ; décision P-15 inchangée | | MANQUE |
-| 13 | Modèle : « abgerechnet » sans protection contre le double appui | Lu dans le code | À corriger | | MANQUE |
+| 13 | Modèle : « abgerechnet » sans protection contre le double appui | Lu dans le code | Même garde que les autres pas | Tests du modèle verts ; double appui pas essayé à l'écran | FAIT 1d5936b41cc |
 | 14 | Enregistrer un groupe entier comme un seul Nachtrag | Idée, comportement neuf, avec clé | À décider | | MANQUE |
+| 15 | Dokumentation : vider le champ « Funktion » supprimait toute la zone de signature | Vu à l'écran : 2 zones, puis 1 | La zone reste ; « Speichern » attend une Funktion et le dit | Vu à l'écran : 2 zones, saisie et enregistrement justes | FAIT 0cce64aa574 |
+| 16 | Dokumentation : lecture tombée, et l'écran disait « Noch keine Dokumentation » avec un bouton pour en créer une | Rouge avant | La panne se dit, « Erneut versuchen » | Vu à l'écran, coupure simulée | FAIT 0cce64aa574 |
+| 17 | Après un refus, l'app répondait « Solange der Kunde nicht zugestimmt hat, ist das eine Forderung » ; après un accord à 0 €, « zählt jetzt als Erlös » | Vu à l'écran | Une phrase vraie par cas | Test | FAIT c1440f6521f |
+| 18 | « 2026-07-13 » dans la boîte de décision et les cloches ; « 0,00 € » quand aucun prix n'est connu | Vu à l'écran (boîte, montant) | Date allemande ; « Betrag fehlt » | Montant vu à l'écran ; cloche de l'auteur par test | FAIT 87c6ef82604 |
+| 19 | Baustellen-Register : période à l'envers, « 02.11 → 31.08 » | Vu à l'écran, test rouge avant | Semaines triées dans le temps | Vu à l'écran : 13.07.26 → 10.01.27 | FAIT 1c1ebe407e0 |
+| 20 | Mehrleistungen, « LV einstellen », vue Nachtrag-Modell : lecture tombée = rien, « Ist 0 » ou « OK » | Lu dans le code | La panne se dit ; pas de Nachtrag aus LV pendant ce temps | Un test par écran ; pas essayé à l'écran | FAIT 99c602b0fdf, c5d6c5b2f37, 993b531831f |
+| 21 | **« Verbraucht » incomplet sans le dire** : dès qu'une seule fonction a un prix, les heures des autres fonctions ne sont pas comptées, et l'écran montre un total qui a l'air complet | Vu à l'écran : 110.182,50 € affichés, 2 655 heures sans prix, aucun mot | « 2.655 Std. ohne Preis — der Verbrauch laut Plan ist unvollständig », écran et PDF | Vu à l'écran à 1440 et 390 | FAIT 7cb642455fb |
+| 22 | Sans aucun prix, les PDF (Projekt, Nachtrag au Kunde) et le Verlauf écrivaient « 0,00 € » | Vu dans les PDF | « — » ; Nachtrag « noch nicht beziffert » | Tests ; « — » vu à l'écran (tuiles) | FAIT 7580ebd4820 |
+| 23 | Nachtrag-Modell : « 1000.5 » dans la décision, « 1260 » au NT-Antrag, numéro répété dans la question et le nom du fichier | Vu à l'écran | « 1.000,5 », « 1.260 », une fois | Tests du module | FAIT 54b3a0764e5 |
+| 24 | Import du LV : « 15431.17 ≠ GB 999.99 » | Vu à l'écran | « 15.431,17 € ≠ GB 999,99 € » | Test | FAIT c38b6d94cb6 |
 
-## Pas encore regardé
-Création, candidat vers Nachtrag jusqu'à « abgerechnet », import du LV, PDF, archive et suppression **à l'écran** ; Dokumentation, LV-DB, Akte, Checkliste, Kontrolle, Soll-LV-Matrix, NT-Antrag, Mehrleistung ; profils chefin, lnb, statistiker, qm, teamleiter ; pannes de lecture. Machbarkeit : code du panneau lu, pas essayé.
+## Essayé à l'écran, sans défaut (monde inventé)
+Projet créé, archivé, supprimé (motif et mot de confirmation exigés) · candidat vers Nachtrag, Prüfung, eingereicht, refus sans motif arrêté, genehmigt, abgerechnet avec numéro de facture obligatoire · Nachtrag aus LV (« 1.250,5 » lu juste) · Machbarkeit simulée · Dokumentation créée et enregistrée. Page ouverte avec chefin, projektmanager, statistiker, qm, lnb, teamleiter.
+Aussi : les PDF du Projekt, du Nachtrag, du NT-Antrag et de la Dokumentation · import du LV en JSON (fichier faux refusé, bon fichier repris, l'autre Los gardé) · signature, gel, puis nouvelle version de la Dokumentation · montant brut d'un LN dans le Tracker · Nachtrag-Modell : NT-Antrag, Beantragt, Genehmigt, budget 1.800,00 € + 1.000,50 € = 2.800,50 € · prix du Preiskatalog.
+
+## Pas essayé
+Import Excel du LV, impression, paiement d'un LN dans le Tracker, Mehrleistung depuis le Kasten. Akte lue en partie ; Kontrolle : saisie lue, préparation pas lue ; Checkliste pas lue.
 
 ## Compte du 23.12.
-Trouvés 14 lignes · corrigés 8 · restants 6.
+Trouvés 24 lignes · corrigés 19 · restants 5 (n° 9, 10, 11, 12, 14).

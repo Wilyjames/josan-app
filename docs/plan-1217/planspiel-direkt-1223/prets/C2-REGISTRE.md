@@ -1,4 +1,4 @@
-PRÊT · **c2/rattrapage-1223 @ bed7a81c2cd** · base 3ad4ba9ac80 (h96d) · 4 commits · aucune migration · rien dans `public/`
+PRÊT · **c2/rattrapage-1223 @ b3124010c52** · base 3ad4ba9ac80 (h96d) · 5 commits · aucune migration · rien dans `public/`
 
 # C2-REGISTRE : ce qui avait vraiment été oublié
 
@@ -7,8 +7,9 @@ PRÊT · **c2/rattrapage-1223 @ bed7a81c2cd** · base 3ad4ba9ac80 (h96d) · 4 co
 | b2b2b79941c | Zwilling, « Karte und Abhängigkeiten » : deux Unterkünfte du même nom restent deux points (avant : fondues en un seul) | `fix:v2_graph_uk_id_1219` |
 | 6b097bb1845 | Téléphone du Sakra : la phrase du Sakra-Kanal dit aussi BÜPs, Geschäftsführung, Administrator et Teamleitung | aucune, texte seul |
 | ccd724c11ad, bed7a81c2cd | Mitarbeiter dont le compte n'a pas d'Akte : l'app dit de prévenir la Disposition, et il peut changer son mot de passe | `ma:profil_ohne_akte_1223` |
+| b3124010c52 | Planspiel direct : après une grande panne du serveur, la page redemande jusqu'au dernier Teil au lieu d'attendre une minute (compte 4, a7be761a7ae, sorti sans le Stopp) | aucune |
 
-**Tests joués** (UTC et Berlin) : `v2/ansicht/zwilling` et `c2-cles-2bis` ; `ma-profil`, `maTeamB2`, `rappels-1114`, et tous les bancs qui lisent ProfilMaquette, profilHilfen ou maSakraAnsicht (415 verts, 0 rouge, 6 sautés). ESLint : aucune erreur nouvelle ; ReelModi.jsx en garde 2 anciennes.
+**Tests joués** (UTC et Berlin) : `v2/ansicht/zwilling` et `c2-cles-2bis` ; `ma-profil`, `maTeamB2`, `rappels-1114`, et tous les bancs qui lisent ProfilMaquette, profilHilfen ou maSakraAnsicht (415 verts, 0 rouge, 6 sautés) ; `planspielFassung/direkt/__tests__` 810/810. ESLint : aucune erreur nouvelle ; ReelModi.jsx en garde 2 anciennes.
 **Pas joué** : suite entière, app montée, téléphone. Un seul banc changé pour laisser passer le lot : `titel-normal-ma-1222` reçoit deux compléments exacts dans sa liste fermée.
 
 ## À allumer : le code est déjà en production
@@ -29,6 +30,16 @@ Bancs verts en UTC et Berlin (s2-edge, t23, t24, l6, gesperrte-schalter). Pas jo
 - Neuf migrations de la tête sont notées posées à la main, mais absentes de `schema_migrations` : confirmer, puis inscrire les numéros. La moins sûre : `20261219506321`, dont la pose en production n'est écrite nulle part mot pour mot.
 - Le droit `ln.sakra_aendern` est-il donné à quelqu'un ? Sinon la clé `ln:sakra_aendern`, allumée, ne sert à personne.
 - Le masque du numéro de permis (`20261113432600`) n'agit qu'après l'appel de `fuhrpark_fs_anwenden()` : aucune trace de cet appel.
+
+## Mesuré et écarté : « Lage d'abord » (`c2/vitesse-p1-lage-zuerst-1222`)
+Téléphone simulé 390, CPU ×4, 9 Mbit/s, base inventée, Berlin, passages en alternance. Temps du clic à la Lage, médianes :
+
+| | sans | avec |
+|---|---|---|
+| connexion après 6 s de frappe (3 passages) | 3,41 s | 3,31 s, dans le bruit |
+| connexion immédiate (5 passages) | 7,10 s | 8,40 s |
+
+Le lot lance les lectures pendant que l'app se charge encore. Il n'est pas livré. L'autre idée de l'étude, un hôte léger qui montre la Lage avant l'app, est un chantier neuf, pas un oubli.
 
 ## Questions au Chef
 1. Einplanung au-delà de +15 % du contrat : bloquer, ou seulement avertir comme aujourd'hui ? (`planung:vertrag_kontingent_sperre_1119`)

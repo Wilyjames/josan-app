@@ -1,0 +1,243 @@
+SRV2-SCHNELL · EXPLAIN (ANALYZE, BUFFERS) avant et après, PostgreSQL 17.6 local, monde inventé, compte Chefin, 2e passage (chaud)
+
+################ AVANT
+SET
+-- app_state, 10 clés, sous RLS
+Bitmap Heap Scan on app_state (actual time=3.982..13.375 rows=6 loops=1)
+  Recheck Cond: (key = ANY ('{state:msgs,state:ln,state:wa,state:buero,state:fuhrpark,state:ist,state:verf,state:notation,state:praesenz,state:antraege}'::text[]))
+  Filter: app_state_lesbar(key)
+  Heap Blocks: exact=3
+  Buffers: shared hit=337
+  ->  Bitmap Index Scan on app_state_key_prefix_idx (actual time=0.015..0.015 rows=6 loops=1)
+        Index Cond: (key = ANY ('{state:msgs,state:ln,state:wa,state:buero,state:fuhrpark,state:ist,state:verf,state:notation,state:praesenz,state:antraege}'::text[]))
+        Buffers: shared hit=1
+Planning Time: 0.049 ms
+Execution Time: 13.391 ms
+-- event_log, 1000 lignes, sous RLS
+Aggregate (actual time=115.784..115.793 rows=1 loops=1)
+  Buffers: shared hit=46
+  ->  Limit (actual time=1.167..115.679 rows=1000 loops=1)
+        Buffers: shared hit=46
+        InitPlan 1
+          ->  Result (actual time=0.884..0.885 rows=1 loops=1)
+                Buffers: shared hit=23
+        ->  Append (actual time=1.165..115.559 rows=1000 loops=1)
+              Buffers: shared hit=46
+              ->  Result (actual time=0.889..0.889 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    Buffers: shared hit=23
+                    ->  Seq Scan on event_log_2026_07 event_log_1 (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.003..0.003 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_08 event_log_2 (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.002..0.002 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_09 event_log_3 (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.002..0.002 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_10 event_log_4 (actual time=0.001..0.002 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.002..0.003 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_11 event_log_5 (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.266..114.539 rows=1000 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    Buffers: shared hit=23
+                    ->  Seq Scan on event_log_2026_12 event_log_6 (actual time=0.266..114.379 rows=1000 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+                          Buffers: shared hit=23
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_01 event_log_7 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_02 event_log_8 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_03 event_log_9 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_04 event_log_10 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_05 event_log_11 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_06 event_log_12 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_07 event_log_13 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_default event_log_14 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(verlauf_korrigierte_aktion(aktion, payload), ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+Planning:
+  Buffers: shared hit=121
+Planning Time: 1.056 ms
+Execution Time: 115.985 ms
+-- chat_kv_nachrichten, 164 lignes, sous RLS
+Aggregate (actual time=363.599..363.600 rows=1 loops=1)
+  Buffers: shared hit=9228
+  ->  Index Only Scan using chat_kv_nachrichten_pkey on chat_kv_nachrichten (actual time=2.726..363.411 rows=164 loops=1)
+        Filter: app_state_lesbar(quelle)
+        Heap Fetches: 0
+        Buffers: shared hit=9228
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.070 ms
+Execution Time: 363.621 ms
+RESET
+-- la carte read_from lue 500 fois
+Nested Loop (actual time=0.227..79.111 rows=500 loops=1)
+  Buffers: shared hit=2502
+  ->  Seq Scan on app_config (actual time=0.007..0.014 rows=1 loops=1)
+        Filter: (key = 'read_from'::text)
+        Rows Removed by Filter: 17
+        Buffers: shared hit=2
+  ->  Function Scan on generate_series g (actual time=0.029..0.179 rows=500 loops=1)
+        Filter: (g > 0)
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.083 ms
+Execution Time: 79.185 ms
+-- kv_zeilen_lesen(app:stammdaten) ; zwilling_fakten_melden est mesuré dans la fiche
+Function Scan on kv_zeilen_lesen (actual time=19.720..19.721 rows=1 loops=1)
+  Buffers: shared hit=815
+Planning Time: 0.063 ms
+Execution Time: 19.733 ms
+Function Scan on kv_zeilen_lesen (actual time=194.458..194.463 rows=1 loops=1)
+  Buffers: shared hit=317, temp read=1012 written=1012
+Planning Time: 0.022 ms
+Execution Time: 195.280 ms
+
+################ APRÈS (620000 à 624000)
+SET
+-- app_state, 10 clés, sous RLS
+Bitmap Heap Scan on app_state (actual time=1.449..3.483 rows=6 loops=1)
+  Recheck Cond: (key = ANY ('{state:msgs,state:ln,state:wa,state:buero,state:fuhrpark,state:ist,state:verf,state:notation,state:praesenz,state:antraege}'::text[]))
+  Filter: app_state_lesbar(key)
+  Heap Blocks: exact=3
+  Buffers: shared hit=526
+  ->  Bitmap Index Scan on app_state_key_prefix_idx (actual time=0.014..0.014 rows=6 loops=1)
+        Index Cond: (key = ANY ('{state:msgs,state:ln,state:wa,state:buero,state:fuhrpark,state:ist,state:verf,state:notation,state:praesenz,state:antraege}'::text[]))
+        Buffers: shared hit=1
+Planning Time: 0.128 ms
+Execution Time: 3.496 ms
+-- event_log, 1000 lignes, sous RLS
+Aggregate (actual time=17.142..17.154 rows=1 loops=1)
+  Buffers: shared hit=53
+  ->  Limit (actual time=1.047..17.070 rows=1000 loops=1)
+        Buffers: shared hit=53
+        InitPlan 1
+          ->  Result (actual time=0.983..0.984 rows=1 loops=1)
+                Buffers: shared hit=30
+        ->  Append (actual time=1.046..16.964 rows=1000 loops=1)
+              Buffers: shared hit=53
+              ->  Result (actual time=0.989..0.990 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    Buffers: shared hit=30
+                    ->  Seq Scan on event_log_2026_07 event_log_1 (actual time=0.002..0.003 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.003..0.004 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_08 event_log_2 (actual time=0.001..0.002 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.007..0.008 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_09 event_log_3 (actual time=0.006..0.006 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.003..0.004 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_10 event_log_4 (actual time=0.002..0.003 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.002..0.003 rows=0 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2026_11 event_log_5 (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (actual time=0.040..15.852 rows=1000 loops=1)
+                    One-Time Filter: (InitPlan 1).col1
+                    Buffers: shared hit=23
+                    ->  Seq Scan on event_log_2026_12 event_log_6 (actual time=0.039..15.729 rows=1000 loops=1)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+                          Buffers: shared hit=23
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_01 event_log_7 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_02 event_log_8 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_03 event_log_9 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_04 event_log_10 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_05 event_log_11 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_06 event_log_12 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_2027_07 event_log_13 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+              ->  Result (never executed)
+                    One-Time Filter: (InitPlan 1).col1
+                    ->  Seq Scan on event_log_default event_log_14 (never executed)
+                          Filter: ((NOT verlauf_direkt_verdeckt(aktion, payload)) AND (NOT CASE WHEN (tabelle = 'ma_dokumente'::text) THEN audit_med_verdeckt(payload) ELSE CASE WHEN (("left"(COALESCE(aktion, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(aktion, ''::text), 11) = 'medizinisch'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'medizinisch'::text), ''::text) = 'true'::text) OR (COALESCE(((payload -> 'details'::text) ->> 'kategorie'::text), ''::text) = 'medizinisch'::text)) THEN verlauf_med_verdeckt_pruefen(ref_text, (payload -> 'details'::text)) WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 9) = 'dokument_'::text) OR ("left"(COALESCE(CASE WHEN ((aktion = 'eintrag_richtiggestellt'::text) AND (jsonb_typeof((payload -> 'details'::text)) = 'object'::text)) THEN COALESCE(CASE WHEN (jsonb_typeof((payload #> '{details,vorher}'::text[])) = 'object'::text) THEN (payload #>> '{details,vorher,aktion}'::text[]) ELSE NULL::text END, (payload #>> '{details,korrigierteAktion}'::text[])) ELSE NULL::text END, ''::text), 11) = 'medizinisch'::text)) AND verlauf_lohnsatz_maske_an()) THEN verlauf_korrektur_med_verdeckt(aktion, payload) ELSE false END END))
+Planning:
+  Buffers: shared hit=121
+Planning Time: 1.494 ms
+Execution Time: 17.428 ms
+-- chat_kv_nachrichten, 164 lignes, sous RLS
+Aggregate (actual time=65.966..65.966 rows=1 loops=1)
+  Buffers: shared hit=14842
+  ->  Index Only Scan using chat_kv_nachrichten_pkey on chat_kv_nachrichten (actual time=1.390..65.911 rows=164 loops=1)
+        Filter: app_state_lesbar(quelle)
+        Heap Fetches: 0
+        Buffers: shared hit=14842
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.069 ms
+Execution Time: 65.983 ms
+RESET
+-- la carte read_from lue 500 fois
+Nested Loop (actual time=0.050..4.392 rows=500 loops=1)
+  Buffers: shared hit=6002
+  ->  Seq Scan on app_config (actual time=0.005..0.007 rows=1 loops=1)
+        Filter: (key = 'read_from'::text)
+        Rows Removed by Filter: 17
+        Buffers: shared hit=2
+  ->  Function Scan on generate_series g (actual time=0.018..0.072 rows=500 loops=1)
+        Filter: (g > 0)
+Planning:
+  Buffers: shared hit=4
+Planning Time: 0.095 ms
+Execution Time: 4.464 ms
+-- kv_zeilen_lesen(app:stammdaten) ; zwilling_fakten_melden est mesuré dans la fiche
+Function Scan on kv_zeilen_lesen (actual time=6.922..6.922 rows=1 loops=1)
+  Buffers: shared hit=910
+Planning Time: 0.024 ms
+Execution Time: 6.929 ms
+Function Scan on kv_zeilen_lesen (actual time=73.714..73.718 rows=1 loops=1)
+  Buffers: shared hit=307, temp read=1012 written=1012
+Planning Time: 0.016 ms
+Execution Time: 74.286 ms
