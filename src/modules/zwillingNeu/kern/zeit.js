@@ -19,6 +19,12 @@ export function berlinInstant(v) {
 }
 export const deTag = (iso) => (iso ? iso.split("-").reverse().join(".") : null);
 export const tagePlus = (iso, n) => new Date(Date.parse(`${iso}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+/** Jusqu'à quand, court : « heute, 14:00 Uhr », « morgen », « 28.12.2026 ». */
+export function bisText(v, heute) {
+  const iso = isoTag(v); if (!iso) return null;
+  const uhr = (/, (\d{2}:\d{2}) Uhr$/.exec(wannText(v, null) || "") || [])[1], tag = iso === heute ? "heute" : iso === tagePlus(heute, 1) ? "morgen" : deTag(iso);
+  return uhr ? `${tag}, ${uhr} Uhr` : tag;
+}
 /** « Mi 23.12.2026 » */
 export const tagWort = (iso) => (iso ? `${WT[new Date(`${iso}T12:00:00Z`).getUTCDay()]} ${deTag(iso)}` : null);
 /** « Mi 23.12.2026, 21:35 Uhr » ; sans heure connue : le jour seul ; sans jour : null. */

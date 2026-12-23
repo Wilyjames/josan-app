@@ -6,6 +6,7 @@ import { WORTE } from "../worte.js";
 import { berlinInstant, isoTag, wannText } from "../zeit.js";
 import { zwillingNeuAn } from "../schalter.js";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
+import { aufschubNeu } from "../../../../lib/smart/aufschub.js";
 import * as EN from "../../../../lib/entscheidungen.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
 
@@ -28,7 +29,7 @@ describe("die Form", () => {
 describe("die Reihenfolge und die Fälle", () => {
   it("die Schicht von heute Abend steht vor allem, was schon vorbei ist", () => {
     const r = el(), i = (id) => r.eintraege.findIndex((e) => e.ids.includes(id)); expect(r.eintraege[0].id).toBe("niemand-musterstadt-nord");
-    expect(r.eintraege[0]).toMatchObject({ wo: "Musterstadt Nord", wann: "Mi 09.01.2030, 21:00 Uhr", bis: "09.01.2030, 21:00 Uhr", folge: "Die Schicht findet so nicht statt.", geste: "Schicht besetzen", dringend: true });
+    expect(r.eintraege[0]).toMatchObject({ wo: "Musterstadt Nord", wann: "Mi 09.01.2030, 21:00 Uhr", bis: "heute, 21:00 Uhr", folge: "Die Schicht findet so nicht statt.", geste: "Schicht besetzen", dringend: true });
     expect(r.eintraege[0].ziel.pfad).toBe("/plan/kw02-2030/kasten-3"); expect(i("einweisung_fehlt:p7")).toBeLessThan(i("aufgabe_ueberfaellig:t1"));
   });
   it("ein Fall des Planspiels nimmt den Platz seiner Meldungen, keine Sache steht zweimal da", () => {
@@ -37,12 +38,33 @@ describe("die Reihenfolge und die Fälle", () => {
     expect(ids).not.toContain("k9");   // der Schritt steht schon als Meldung da
     const f = wasLiegtBei({ profil: "fuhrpark", teile, jetzt }); expect([...f.eintraege, ...f.danach].map((e) => e.id).sort()).toEqual(["fahrzeug_tuev_laeuft_ab:f2", "tuev-mu-st-1"]);
   });
+  it("Später auf einen Fall nimmt ihn und seine Meldungen weg ; sind seine Meldungen schon weg, kommt er nicht allein zurück", () => {
+    const z = el().eintraege.find((e) => e.id === "zusage-fehlt"), auf = z.spaeter.map((a) => aufschubNeu({ aufgabe: a, art: "vertagt", grund: "Später", bis: "2030-01-10T05:00:00Z", jetzt: "2030-01-09T08:00:00Z" })); expect(auf.length).toBe(4);
+    for (const S of [auf, auf.slice(1)]) { const r = el({ ...teile, SPAETER: S }); expect([...r.eintraege, ...r.danach].some((e) => e.regel === "schicht_unbestaetigt")).toBe(false); expect(r.vertagt.length).toBeGreaterThan(0); expect(r.zahlen.offen).toBe(5); }
+    const nur = el({ ...teile, SPAETER: auf.slice(0, 1) }); expect(nur.eintraege.filter((e) => e.regel === "schicht_unbestaetigt").length).toBe(3);
+  });
+  it("jeder Knopf hat sein Wort", () => { const r = el(); for (const e of [...r.eintraege, ...r.danach]) expect(e.ziel.text).toBe(e.geste); });
   it("vorn: höchstens fünf, höchstens zwei vom selben Thema", () => {
-    const viele = { FILES: { einsatzleiter: { faelle: [...Array(9)].map((_, i) => ({ id: `ln_fehlt:b${i}`, regel: "ln_fehlt", schwere: "rot", text: "LN fehlt", tag: "2030-01-09" })).concat(teile.FILES.einsatzleiter.faelle) } } };
-    const r = el(viele); expect(r.vorn.length).toBe(VORN); expect(r.vorn.filter((e) => e.regel === "ln_fehlt").length).toBe(2);
+    const viele = { FILES: { einsatzleiter: { faelle: [...Array(9)].map((_, i) => ({ id: `tausch_offen:b${i}`, regel: "tausch_offen", schwere: "rot", text: "Tausch", tag: "2030-01-09" })).concat(teile.FILES.einsatzleiter.faelle) } } };
+    const r = el(viele); expect(r.vorn.length).toBe(VORN); expect(r.vorn.filter((e) => e.regel === "tausch_offen").length).toBe(2);
     expect(el({ FILES: { einsatzleiter: { faelle: viele.FILES.einsatzleiter.faelle.slice(0, 9) } } }).vorn.length).toBe(5);
   });
   it("was weit weg ist, kommt danach und bleibt gezählt", () => { const r = el(); expect(r.danach.map((e) => e.id)).toEqual(["t5", "nachweis_laeuft_ab:p8"]); expect(r.danach[0].warumDu).toBe("Du vertrittst heute Projektmanager."); });
+});
+
+describe("die Direktion und der Stand", () => {
+  const T = { ...teile, FILES: { chefin: { faelle: teile.FILES.fuhrpark.faelle } } }, gf = (t = T) => wasLiegtBei({ profil: "chefin", teile: t, jetzt });
+  it("Eilig bei anderen steht für sich, nicht unter den eigenen, und nichts steht zweimal", () => {
+    const r = gf(); expect(r.andere.map((e) => e.id)).toEqual(["niemand-musterstadt-nord", "zusage-fehlt"]); expect(r.andere[0].warumDu).toBe("Zuständig ist Einsatzleitung. Noch niemand hat es übernommen."); expect(r.eintraege.some((e) => e.bei)).toBe(false); expect(r.andere.every((e) => e.ziel.text)).toBe(true);
+    expect(el().andere).toBe(null); expect(gf({ FILES: T.FILES }).andere).toBe(null);
+  });
+  it("was jemand übernommen hat, ist nicht mehr dabei", () => {
+    const F = { ...T.FAELLE, faelle: T.FAELLE.faelle.map((x) => (x.id === "niemand-musterstadt-nord" ? { ...x, aufgaben: [{ id: "t5" }] } : x)) }; expect(gf({ ...T, FAELLE: F }).andere.map((e) => e.id)).toEqual(["zusage-fehlt"]);
+  });
+  it("der Stand sagt seine Uhrzeit, und das Datum, wenn er von gestern ist ; Gruppen zählen offene Punkte", () => {
+    const s = (b) => gf({ ...T, BERECHNET: b }).stand; expect(s({ gelesen: Date.parse("2030-01-09T07:52:00Z") }).text).toBe("Stand 08:52"); expect(s({ gelesen: Date.parse("2030-01-08T22:30:00Z") }).text).toBe("Stand 08.01.2030, 23:30"); expect(s({ gelesen: null, rechnet: true }).text).toBe("Weitere Fälle werden geladen"); expect(gf().stand).toBe(null);
+    expect(el().gruppen.map((g) => g.einheit)).toEqual(["offene Punkte", "offene Punkte", ...Array(4).fill("offener Punkt")]);
+  });
 });
 
 describe("der Mitarbeiter", () => {
@@ -64,10 +86,28 @@ describe("Zahlen, Rechte, nicht gelesen", () => {
     const t = JSON.stringify(el()); expect(t).not.toMatch(/Max Muster|geheim|lohn_/); expect(JSON.stringify(wasLiegtBei({ profil: "lohn", teile, jetzt }).eintraege)).toBe("[]");
   });
   it("was fehlt, wird genannt ; eine gelesene leere Liste ist wirklich 0", () => {
-    expect(el().nichtGelesen).toEqual(["Schichttausch", "Unterkunft"]); expect(wasLiegtBei({ profil: "qm", teile, jetzt }).zahlen.offen).toBe(0);
+    expect(el().nichtGelesen).toEqual(["Schichttausch"]); expect(wasLiegtBei({ profil: "unterkunft", teile, jetzt }).nichtGelesen).toContain("Unterkunft"); expect(wasLiegtBei({ profil: "qm", teile, jetzt }).zahlen.offen).toBe(0);
     const c = wasLiegtBei({ profil: "chefin", teile, jetzt }); expect(c.zahlen.offen).toBe(null); expect(c.nichtGelesen).toContain("Offene Fälle");
     expect(el({ FILES: teile.FILES }).nichtGelesen).toEqual(["Schichttausch", "Laufende Abläufe", "Aufgaben", "Berechnete Fälle der Woche"]);
   });
+});
+
+describe("gesehen in der montierten App (23.12.)", () => {
+  const f = (regel, r = {}) => ({ id: `${regel}:x`, regel, schwere: "orange", text: "Titel", ...r }), liste = (faelle, profil = "einsatzleiter") => wasLiegtBei({ profil, teile: { FILES: { [profil]: { faelle } } }, jetzt });
+  it("Geld hat keine Abfahrt: eine Rechnung von heute steht nicht vor einer Zusage für morgen und hat keine Frist heute", () => {
+    const r = liste([f("rechnung_fehlt", { tag: "2030-01-09", baustelle: "Musterstadt" }), f("schicht_unbestaetigt", { tag: "2030-01-10" })]); expect(r.eintraege.map((e) => e.regel)).toEqual(["schicht_unbestaetigt", "rechnung_fehlt"]); expect(r.eintraege[1]).toMatchObject({ bis: null, dringend: false });
+  });
+  it("vorn steht zuerst, was die Person selbst trägt", () => { const r = liste([f("pflicht_vor_einsatz", { schwere: "rot", tag: "2030-01-09" }), f("tausch_offen")]); expect(r.eintraege[0].regel).toBe("pflicht_vor_einsatz"); expect(r.vorn.map((e) => e.regel)).toEqual(["tausch_offen", "pflicht_vor_einsatz"]); });
+  it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {
+    const D = { ...teile.DRAN, vertretung: { fuhrpark: "material" } }, r = (p) => wasLiegtBei({ profil: p, teile: { ...teile, FILES: { [p]: { faelle: [] } }, DRAN: D }, jetzt });
+    expect(r("fuhrpark").eintraege).toEqual([]); expect(r("fuhrpark").hinweis).toBe("Heute vertritt dich Materialwirtschaft. Dort liegt 1 Sache von dir."); expect(r("material")).toMatchObject({ hinweis: null, eintraege: [{ id: "tuev-mu-st-1", warumDu: "Du vertrittst heute Fuhrpark." }] });
+  });
+  it("nicht gelesen steht nur bei dem, den es betrifft, und bei der Direktion", () => { const F = { FAELLE: { faelle: [], nichtGelesen: [{ sorte: "Tankanfrage offen" }] }, DRAN: teile.DRAN }, ng = (p) => wasLiegtBei({ profil: p, teile: { ...F, FILES: { [p]: { faelle: [] } } }, jetzt }).nichtGelesen; expect(ng("kraftstoff")).toEqual(["Tankanfrage offen"]); expect(ng("chefin")).toEqual(["Tankanfrage offen"]); expect(ng("fuhrpark")).toEqual([]); });
+  it("mehrere sagen ihre Zahl, eine Frist sagt welche, ein fremder Titel wird kurz", () => {
+    const t = Object.fromEntries(liste([f("ln_fehlt", { anzahl: 16 }), f("frist_droht", { text: "Frist morgen: TÜV" }), f("unbekannt_neu", { text: "LV-Wächter · Los 2: fast verbraucht — Nachtrag prüfen" })]).eintraege.map((e) => [e.regel, e.was]));
+    expect(t).toEqual({ ln_fehlt: "Fehlende Leistungsnachweise: 16", frist_droht: "Frist morgen: TÜV", unbekannt_neu: "LV-Wächter, Los 2: fast verbraucht" });
+  });
+  it("jede Sorte, die nicht gelesen ist, hat ein Wort, auch im gebauten Code", async () => { const B = await import("../../../planspielFassung/direkt/teile/faelle_b.js"), F = await Promise.all(["betrieb", "nachlauf", "buero"].map((n) => import(`../../../planspielFassung/direkt/faelle/${n}.js`))); for (const fn of [...F[0].BETRIEB, ...F[1].NACHLAUF, ...F[2].BUERO]) expect(B.SORTE_WORT.get(fn), fn.name).toBeTruthy(); });
 });
 
 describe("Worte, Ziele, Zeit, Schlüssel", () => {
