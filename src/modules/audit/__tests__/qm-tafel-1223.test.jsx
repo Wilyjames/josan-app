@@ -60,7 +60,7 @@ it("un délai passé ne « läuft » plus « ab »", () => {
 
 it("« Rechnung fehlt » de plusieurs semaines le dit dans la ligne ; une seule semaine garde sa date ; la semaine d'avant s'écrit avec une virgule", () => {
   const r = rechnungFehltQuelle(["2026-11-03", "2026-11-10", "2026-11-17", "2026-12-22"].map((t, i) => ({ key: `w${i}|1`, baustelle: "Modellingen Hbf", datum: new Date(`${t}T12:00:00`) })), HEUTE).map((x) => f(x.id, "rechnung_fehlt", { baustelle: x.baustelle, tag: x.tag, ursache: x.satz, anzahl: x.zaehlt || 1 }));
-  const t = qmLeitwerk(r, { heute: HEUTE }).teile.find((x) => x.teil === 2); expect(zeilenVon(t.faelle, HEUTE, "qm", null).map((x) => x.wo).sort()).toEqual(["Modellingen Hbf", "Modellingen Hbf, 3 ältere Wochen"]);
+  const t = qmLeitwerk(r, { heute: HEUTE }).teile.find((x) => x.teil === 2); expect(zeilenVon(t.faelle, HEUTE, "qm", null).map((x) => [x.wo, x.kurz]).sort()).toEqual([["3 ältere Wochen, Modellingen Hbf", "3 Rechnungen fehlen"], ["Modellingen Hbf", null]]);
   const z = { teil: 7, name: "Diese Woche in Zahlen", gelesen: true, zahlen: [{ name: "Stunden", wert: 12.5, einheit: "Stunden", vorwoche: 247.5 }] };
   const html = renderToStaticMarkup(h(QmTafelSicht, { leitwerk: qmLeitwerk([], { heute: HEUTE, abweichungen: [] }), spaeter: { laedt: false, teile: [z] }, heute: HEUTE, oeffnen: () => "" })); expect(html).toContain("letzte Woche 247,5"); expect(html).not.toContain("247.5");
 });
