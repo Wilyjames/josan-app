@@ -27,7 +27,14 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ d056505f05e (base 3398
 Épreuves rouges rejouables : `geste-probe.mjs` (D1 à D7) et `botschaft-probe.mjs`, c4/direkt-abnahme2-1223.
 Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEBERNEHMEN corrige, C4-ABNAHME-2 rejoue.** La page de h96 peut sortir sans ce geste : clé éteinte, le bouton n'existe pas.
 
+**POUR h95 (COORD2), contrôle de la page de 02:50 :**
+- Autopilote : 0 défaut, 1440 et 390 (K7).
+- **À corriger avant** : « Gefährdet » montre 225 Std. à l'ouverture, puis 157,5 une seconde après (`teile/b2-werte.js`, dernière ligne de `werte()`). K9 prépare un correctif prêt à appliquer, à côté de sa fiche.
+- Lire les données de h95 avec `fix:kette_ln_schirm_1223` allumée, sinon « Nachgewiesen » est faux (K9).
+- Verdicts attendus : départs, lits, trajets (C4-ABNAHME-2) ; chemin de chaque métier (C4-ABNAHME-3) ; montants par profil (K12).
+
 **À faire chez les autres**
+- **C2-PS-INNEN-W2** : Unterkunft dit « Hier wartet nichts. » chez 7 profils sous « 7 Personen untergebracht » ; Material pareil chez la Verwaltung. **C2-PS-INNEN-W1** : « Nichts zu tun. » sur des choses rouges quand le geste n'est pas permis ; « ohne Begründung » alors que la raison est cachée. **M2** : ajouter "uhr" aux `tabellen` de `bau`, `einzel` et `sakra`. Épreuves : `proben.mjs`, c4/direkt-abnahme3-1223 @ 6e63fac0afd.
 - **Tous les bancs** : dire qui est connecté avant le premier passage (`scripts/planspiel-direkt-1223/huelle-konto.mjs`, K1), sinon `folgen` échoue à tort. À compléter : `voller-lauf.mjs:24`, `ablaeufe-gleich.mjs:34`.
 - **C2-PLAN-MOTOR (`motoren3`), C2-PLAN-EINSTELLEN (`einst_pult`), C2-PLAN-STUNDE (`stunde`)** : ces Teile échouent pour presque tous les profils hors direction. K1 prépare la correction sur c4/direkt-profile-pannen-1223 ; si vous l'avez déjà, l'écrire dans votre fiche.
 - **COORD2, h95** : `seite/autopilot.js` et `seite/stil-ged.css` ont changé après la pose de 02:50 (K7) ; K12 a corrigé deux plantages de la page (réglages, « Vorhersage gegen Ist »). Prendre la tête du bus.
