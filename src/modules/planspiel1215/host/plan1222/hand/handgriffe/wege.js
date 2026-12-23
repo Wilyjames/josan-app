@@ -1,7 +1,7 @@
 // PLAN 1222 · HAND — LES MOYENS : véhicule, trajet, logement (les repositories de l'app, sous le nom de la personne connectée).
 import { ART } from "../_vertrag.js";
 import { txt, gleich, datum, RUECK_GRUND } from "../form.js";
-import { fahrzeugAndersBesetzt, zweitesFahrzeugText, fuehrerscheinSperrText, fahrzeugNutzungssperre } from "../../../../../fuhrpark/logic.js";
+import { fahrzeugAndersBesetzt, zweitesFahrzeugText, fuehrerscheinSperrText, fahrzeugNutzungssperre, fahrzeugWarnung } from "../../../../../fuhrpark/logic.js";
 
 const opt = (p) => { const w = p.wer(); return { rolle: w.drole, schreibRechte: p.rechte() }; };
 const fzName = (f) => [f.kennzeichen, f.name].map(txt).filter(Boolean).join(" · ") || "Fahrzeug";
@@ -16,11 +16,12 @@ export const fahrzeug = {
     return { fahrzeug: fzName(f), maId: txt(f.mitarbeiterId), person: f.mitarbeiterId ? txt(z && z.mitarbeiterName) || "eine andere Person" : "",
       // AU-4.2e : la serrure du Fuhrpark (TÜV expiré) est dite avant le Ja, sans clé ; rendre un véhicule libre reste possible
       ...(((t) => (t || p.accord ? { tuev: t || "" } : {}))(txt(w.mitarbeiterId) ? fahrzeugNutzungssperre(f, p.jetzt()) : "")),
+      ...(txt(w.mitarbeiterId) && fahrzeugWarnung(f) ? { achtung: fahrzeugWarnung(f) } : {}),   // n°418 : l'atelier se dit avant le Ja, rien n'est refusé
       // VILLE-FRISTEN 22.12 (accord : clé planspiel:ville_fristen_1222) : les refus du Fuhrpark (permis, deuxième véhicule sans motif) sont dits AVANT le Ja, dans son ordre, avec ses fonctions et ses phrases
       ...(p.accord ? { schein: w.mitarbeiterId && s.fuehrerscheine ? fuehrerscheinSperrText(s.fuehrerscheine[w.mitarbeiterId], w.mitarbeiterName, p.jetzt()) || "" : "", zweites: ((a) => (a && !txt(w.grund) ? zweitesFahrzeugText(txt(w.mitarbeiterName), a) : ""))(fahrzeugAndersBesetzt(s, f.id, w.mitarbeiterId)) } : {}) };
   },
   pruefen: (w, l) => (l.schein || l.tuev || l.zweites ? l.schein || (l.tuev && `${l.tuev}.`) || l.zweites : !l.fahrzeug ? "Dieses Fahrzeug gibt es nicht mehr." : l.maId === txt(w.mitarbeiterId) ? (l.maId ? "Das Fahrzeug gehört schon dieser Person." : "Das Fahrzeug ist schon frei.") : ""),
-  satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von; },
+  satz: (w, l) => { const f = (l && l.fahrzeug) || "Fahrzeug", von = l && l.person ? ` Bisher: ${l.person}.` : ""; return (w.mitarbeiterId ? `${f} geht an ${w.mitarbeiterName}.` : `${f} wird frei.`) + von + (l && l.achtung ? ` Achtung: ${l.achtung.replace(/\s—\s/, ". ")}.` : ""); },
   betroffen: (w, l) => [l && l.person, w.mitarbeiterId && w.mitarbeiterName],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: das Fahrzeug geht an die Person von vorher zurück." },
   async tun(w, l, p) {

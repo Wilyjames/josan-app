@@ -76,7 +76,7 @@ export function modell(ein = {}) {
     const rest = tageBis(k.tag, faellig), stufe = rest == null ? "ohne_frist" : rest < 0 ? "ueberfaellig" : rest === 0 ? "heute" : "spaeter";
     const wer = maId ? k.wer(maId) : null, idx = bauName ? k.bau(bauName) || (liste(k.q.baustellen).some((b) => txt(b && b.id) === bauName) ? `baustelle:${bauName}` : null) : null;
     const ort = idx ? txt((liste(k.q.baustellen).find((b) => `baustelle:${txt(b && b.id)}` === idx) || {}).name) : "", an = /^dispo:(.+)$/.exec(txt(m.an));
-    const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || null, seit = tageBis(m.created_at, k.tag);
+    const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || (/^frei:baustellen_hinweis$/.test(s.typ) ? "Einsatzleitung" : maId ? wer || "Mitarbeiter" : "wer die Meldung bekommen hat"), seit = tageBis(m.created_at, k.tag);
     return { auch: ids.map((x) => `signal:${x}`), ...objekt({
       id: `signal:${txt(m.id)}`, art: "signal", name: [NAME[s.typ] || txt(s.name), ort || wer].filter(Boolean).join(" – "), stufe, zustand: stufe === "ueberfaellig" ? "blockiert" : "offen",
       grund: [stufe === "ueberfaellig" ? `Seit ${rest === -1 ? "1 Tag" : `${-rest} Tagen`} überfällig` : stufe === "heute" ? "Heute fällig" : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : isoTag(m.created_at) ? "Heute eingegangen" : "Ohne Datum", n > 1 && `${n} Meldungen dazu`],

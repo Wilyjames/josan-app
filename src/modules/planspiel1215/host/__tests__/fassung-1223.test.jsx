@@ -18,6 +18,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+// ce banc juge l'entrée SANS le cadre en direct ; avec lui : modules/planspielFassung/einstieg/__tests__
+vi.mock("../../../planspielFassung/einstieg/host.js", () => ({ HOST: null }));
 vi.setConfig({ testTimeout: 120000 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 const HIER = path.dirname(fileURLToPath(import.meta.url));

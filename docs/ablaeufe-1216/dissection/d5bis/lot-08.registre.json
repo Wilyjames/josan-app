@@ -21,22 +21,22 @@
    ]
   },
   "src/modules/zwillingRegler/reglerPremium/ZielePremium.jsx": {
-   "lignes": 144,
+   "lignes": 150,
    "tranches": [
     [
      1,
-     53,
-     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : ReglerHuelle pose data-zp-farbe et la feuille ZP_FARBE_TOKENS + REGLER_FARBE_CSS (farbeStil.js) seulement si farbeAn() ; AUS : ni attribut ni feuille. Ansicht nur."
-    ],
-    [
      54,
-     93,
-     "ZielePremium: liest Kettendaten (useStundenKetteDaten, nur wenn stundenKetteAn), berechnet ketteZiele, lädt P.ziel für bis zu 12 aktive Ablauf-Ziele parallel; Detailansicht über ZielDetailPremium mit darf=daten.darf_regeln; Gesamtziel, Engpass, nicht erfasste Glieder werden zusammengestellt."
+     "Kopf, Imports (stundenKette, useStundenKetteDaten, sollSetzen, ketteBerechnen, modell.js); berlinHeute, DETAILS_MAX=12; ReglerHuelle-Rahmen; ZielZeile rendert ein Ablauf-Ziel (Ist, Soll, Gap, Trend, Hebel) als Knopf — reine Anzeige. · Nachgelesen 19.12c (Diff seit 93edc60ba5): Z1 FARBE-R : ReglerHuelle pose data-zp-farbe et la feuille ZP_FARBE_TOKENS + REGLER_FARBE_CSS (farbeStil.js) seulement si farbeAn() ; AUS : ni attribut ni feuille. Ansicht nur. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     94,
-     144,
-     "Render: Held Gesamtziel (Kette oder Ablauf-Fristquote), Karte Kette der Stunde mit KettenZielBand und Soll-Setzen (echtesSollSetzen, darf aus kd.soll.darf_regeln), Liste der Abläufe nach Gap sortiert, ruhige Abläufe einklappbar. Schreibt selbst nichts außer über Soll-Setzer der Kette."
+     55,
+     98,
+     "ZielePremium: liest Kettendaten (useStundenKetteDaten, nur wenn stundenKetteAn), berechnet ketteZiele, lädt P.ziel für bis zu 12 aktive Ablauf-Ziele parallel; Detailansicht über ZielDetailPremium mit darf=daten.darf_regeln; Gesamtziel, Engpass, nicht erfasste Glieder werden zusammengestellt. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+    ],
+    [
+     99,
+     150,
+     "Render: Held Gesamtziel (Kette oder Ablauf-Fristquote), Karte Kette der Stunde mit KettenZielBand und Soll-Setzen (echtesSollSetzen, darf aus kd.soll.darf_regeln), Liste der Abläufe nach Gap sortiert, ruhige Abläufe einklappbar. Schreibt selbst nichts außer über Soll-Setzer der Kette. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -271,7 +271,7 @@
     [
      1,
      56,
-     "Kopf (pure Kette der Stunde, Schalter zwilling:stundenkette_1213); Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, Datei nicht geöffnet); GLIEDER 1–7 mit Profil (6 Freigegeben = lohn, nicht gemessen); BEDINGUNGEN 8 Bedingungen mit Profil und Regeln der Entscheidungsfile."
+     "Kopf (pure Kette der Stunde, Schalter zwilling:stundenkette_1213); Import weekEinsaetze/geplanteSchicht aus src/lib/woche.js (Lohn — D-LOHN, Datei nicht geöffnet); GLIEDER 1–7 mit Profil (6 Freigegeben = lohn, nicht gemessen); BEDINGUNGEN 8 Bedingungen mit Profil und Regeln der Entscheidungsfile. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      57,
@@ -286,7 +286,7 @@
     [
      195,
      259,
-     "wocheMessen: misst je Baustelle Stunden der fälligen Tage aus dem Wochenplan (Glied 1 alle, 2 geplant, 3 bestätigt, 4 durchgeführt nur wenn Durchführung gelesen, 5 mit LN-Status akzeptiert/unterschrieben/abgeleitet aus state:ln); 'Kein Bestellung' ausgeschlossen; wochenMessen summiert mehrere Wochen — keine Eingabe, kein Schreiben."
+     "wocheMessen: misst je Baustelle Stunden der fälligen Tage aus dem Wochenplan (Glied 1 alle, 2 geplant, 3 bestätigt, 4 durchgeführt nur wenn Durchführung gelesen, 5 mit LN-Status akzeptiert/unterschrieben/abgeleitet aus state:ln); 'Kein Bestellung' ausgeschlossen; wochenMessen summiert mehrere Wochen — keine Eingabe, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
      260,
@@ -296,22 +296,22 @@
    ]
   },
   "src/modules/zwillingRegler/stundenKetteLaden.js": {
-   "lignes": 146,
+   "lignes": 149,
    "tranches": [
     [
      1,
-     44,
-     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501."
+     45,
+     "REFUS-Texte (55000 aus, 42501 nur Geschäftsführung/Admin setzt Soll, 22023); sollLesen = RPC zwilling_soll_lesen; sollSetzen schreibt RPC zwilling_soll_setzen(p_ziel,p_geste,p_wert,p_einheit,p_abgeleitet) und Client-Journal logEreignis zwilling_soll — einziger Schreibweg dieser Datei, Profil Geschäftsführung/master laut Refus 42501. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ],
     [
-     45,
-     94,
+     46,
+     95,
      "Datumshilfen montagVon/montageZwischen/tagFuerMontag; wochenImFenster liest planungRepository.listWeeks und wochenLesen nur der Wochen im Fenster (Fallback Gesamtindex); lnStufenLesen = RPC zwilling_messung_ln_stufen (nur Lesen, Fehler → null)."
     ],
     [
-     95,
-     146,
-     "wahrLesen liest per sGetStand state:durchfuehrung, state:ist, state:anwesen, state:ln, state:projekte und state:monatsabschluss (auf Status reduziert — Lohnnähe, Lohn — D-LOHN), Plan der kommenden Wochen, LN-Stufen unter messungAn; useStundenKetteDaten: Hook unter stundenKetteAn, liest Wochen, state:ln, Soll, Periodenjeton R28 verwirft Antworten anderer Tage — nur Lesen."
+     96,
+     149,
+     "wahrLesen liest per sGetStand state:durchfuehrung, state:ist, state:anwesen, state:ln, state:projekte und state:monatsabschluss (auf Status reduziert — Lohnnähe, Lohn — D-LOHN), Plan der kommenden Wochen, LN-Stufen unter messungAn; useStundenKetteDaten: Hook unter stundenKetteAn, liest Wochen, state:ln, Soll, Periodenjeton R28 verwirft Antworten anderer Tage — nur Lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -646,12 +646,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/LeitungZwilling.jsx": {
-   "lignes": 33,
+   "lignes": 49,
    "tranches": [
     [
      1,
-     33,
-     "BerichteZwillingPanel (kritische Berichte gegen Aufgaben, berichteBefund) und KettenZwillingPanel (Entscheidungsfälle des Akteurs aus welt, lnState, Woche → kettenBefund, Sprung zu Entscheidungen nur wenn erreichbar) — Anzeige, kein Schreiben."
+     49,
+     "BerichteZwillingPanel (kritische Berichte gegen Aufgaben, berichteBefund) und KettenZwillingPanel (Entscheidungsfälle des Akteurs aus welt, lnState, Woche → kettenBefund, Sprung zu Entscheidungen nur wenn erreichbar) — Anzeige, kein Schreiben. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },
@@ -1086,12 +1086,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/ersatzNachWirkung.js": {
-   "lignes": 54,
+   "lignes": 55,
    "tranches": [
     [
      1,
-     54,
-     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen."
+     55,
+     "Server-API Ersatz nach Wirkung (Migration q6_ersatz_motor): ersatzNachWirkung = RPC zwilling_ersatz_optionen(p_tag,p_block,p_tagnr,p_pi), ersatzFuerAusfall = RPC zwilling_ersatz_fuer_fakt; Refus 42501 nur Büro, 55000 aus, 22023; ersatzZeilen ohne Abwesenheitsmotiv — Lesen, drei Vorschläge (Stufe 2), kein Einsetzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
     ]
    ]
   },

@@ -33,7 +33,7 @@ const FREI = "Offene Stelle";   // la place vide ajoutée à une COPIE du jour :
 export function einsaetzeAus(woche, P, { ist = null, projekte = null, durch = undefined } = {}) {
   if (!istObj(woche) || !Array.isArray(woche.blocks)) return null;
   const blocks = woche.blocks.map((b) => (istObj(b) ? { ...b, pers: [...(Array.isArray(b.pers) ? b.pers : []), { perDay: Array.from({ length: 7 }, () => ({ gemeldet: FREI })) }] } : b));
-  const netto = {}, soll = {}, fehlen = {}, einsaetze = [], abruf = {}, aktiv = Array.isArray(projekte) && P.aktiveProjekte ? P.aktiveProjekte(projekte) : null;
+  const netto = {}, soll = {}, fehlen = {}, einsaetze = [], abruf = {}, materialStand = {}, aktiv = Array.isArray(projekte) && P.aktiveProjekte ? P.aktiveProjekte(projekte) : null;
   /* 23.12. : l'état lu par host/innenW1Lesen1222.js (la liste de l'écran Durchführung). Avant, il dépendait d'un écran ouvert plus tôt dans la même session. */
   const montag = isoTag(woche.monday), dj = Array.isArray(durch) ? new Map(durch.filter((x) => x.montag === montag).map((x) => [`${x.bi}|${x.d}|${x.pi}`, x.st])) : null;
   let durchGelesen = !!dj;
@@ -53,14 +53,15 @@ export function einsaetzeAus(woche, P, { ist = null, projekte = null, durch = un
     for (let d = 0; d < 7; d++) {   // une ligne avec Funktion et sans nom est une place demandée (« Posten offen » du Wochenplan)
       const da = einsaetze.filter((e) => e.kasten === bi && e.tag === d).length, l = P.postenOffen ? P.postenOffen(b, d) : null, m = n || (l && l.length ? da + l.reduce((a, x) => a + x.fehlt, 0) : 0);
       if (m) soll[`${bi}-${d}`] = m;
+      if (P.materialDerSchicht) materialStand[`${bi}-${d}`] = P.materialDerSchicht(b, d);
       if (l) fehlen[`${bi}-${d}`] = l;   // la règle de l'écran, fonction par fonction : deux personnes d'une autre Funktion ne remplissent pas la place
     }
   });
-  return { ...(aktiv ? { abruf } : {}), einsaetze, nettoJeSchicht: netto, soll, fehlen, bestaetigungGelesen: !!P.bestaetigungsTorLesen(), durchfuehrungGelesen: durchGelesen };
+  return { ...(aktiv ? { abruf } : {}), einsaetze, nettoJeSchicht: netto, soll, fehlen, ...(P.materialDerSchicht ? { materialStand } : {}), bestaetigungGelesen: !!P.bestaetigungsTorLesen(), durchfuehrungGelesen: durchGelesen };
 }
 
 export const REGELN = () => Promise.all([import("../../../lib/woche.js"), import("../../../lib/sollBesetzung.js"), import("../../zwillingRegler/leitstand/lvAbrufe.js"), import("../../projekte/logic.js"), import("../../../lib/dates.js"), import("../lesen/innen/modell1222/domaenen/_w1.js")])
-  .then(([W, S, L, J, D, W1]) => ({ postenOffen: W1.postenOffen, aktiveProjekte: L.aktiveProjekte, bilanzStunden: L.bilanzStunden, gehoertZuProjekt: J.gehoertZuProjekt, tagIso: (m, i) => { const d = D.dayDate(m, i); return d ? D.isoDay(d) : null; }, weekEinsaetze: W.weekEinsaetze, bestaetigungsStand: W.bestaetigungsStand, bestaetigungsTorLesen: W.bestaetigungsTorLesen, sollNormalisieren: S.sollNormalisieren }));
+  .then(([W, S, L, J, D, W1]) => ({ postenOffen: W1.postenOffen, materialDerSchicht: W1.materialDerSchicht, aktiveProjekte: L.aktiveProjekte, bilanzStunden: L.bilanzStunden, gehoertZuProjekt: J.gehoertZuProjekt, tagIso: (m, i) => { const d = D.dayDate(m, i); return d ? D.isoDay(d) : null; }, weekEinsaetze: W.weekEinsaetze, bestaetigungsStand: W.bestaetigungsStand, bestaetigungsTorLesen: W.bestaetigungsTorLesen, sollNormalisieren: S.sollNormalisieren }));
 
 /** Le statut de Freigabe et les projets, comme la Kette der Stunde les lit ; seulement ce que ce profil ouvre, réduit aussitôt. */
 async function freigabeLesen(rechte) {
@@ -78,6 +79,9 @@ async function durchfuehrungLesen(q, rechte) {
   return Array.isArray(v) ? v : null;
 }
 
+/** La porte de planification de l'app sur les Nachweise (host/nachweisGilt1223.js) ; refusée : null. */
+const nachweiseLesen = async (q) => (await import("./nachweisGilt1223.js")).nachweisLesen({ weeks: q.weeks, mitarbeiter: q.mitarbeiter });
+
 /** Une clé du magasin tombée rend une liste VIDE ou la copie de l'appareil (sGet ne jette pas) : la source est alors absente, donc « nicht gelesen »,
  *  jamais « kein Fahrzeug zugeordnet » ni « keine Fahrgemeinschaft eingetragen ». */
 export function ohneGefallene(domaene, r, fehler = leseFehlerFuer) {
@@ -86,14 +90,14 @@ export function ohneGefallene(domaene, r, fehler = leseFehlerFuer) {
 }
 
 /** Toutes les lectures, puis le modèle. `jeLaden`, `sperrenLaden`, `regeln` : les portes des bancs. null = rien de lisible (la vue d'hier). */
-export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen, durchLesen = durchfuehrungLesen, uhr = uhrVon(heute), fehler = leseFehlerFuer } = {}) {
+export async function einsatzModellLesen(basis, { profil = null, heute = null, kw = null, rechte = null, an, jeLaden = innenQuellenJe, sperrenLaden = innenSperren1220, regeln = REGELN, freigabe = freigabeLesen, durchLesen = durchfuehrungLesen, merk = null, nachweisLesen = merk ? (q) => merk.w1.nachweise(q, rechte, profil) : nachweiseLesen, uhr = uhrVon(heute), fehler = leseFehlerFuer } = {}) {
   const q = istObj(basis) ? basis : {};
   const je = async (domaene, ansichten) => { try { const r = await jeLaden(domaene, q, { mod: { ANSICHTEN: ansichten }, rechte, an, profil }); return istObj(r) ? ohneGefallene(domaene, r, fehler) : {}; } catch { return {}; } };
-  const [sp, fu, fg, un, kr, P, FR, durch] = await Promise.all([
+  const [sp, fu, fg, un, kr, P, FR, durch, nachweise] = await Promise.all([
     Promise.resolve().then(() => sperrenLaden("wochenplan", q, { an, rechte })).catch(() => q),
     je("fuhrpark", ["fzliste", "fzzuord"]), je("fahrgemeinschaft", ["fahrgemeinschaft"]), je("unterkunft", ["unterkunft"]), je("kraftstoff", ["fuel"]),
     Promise.resolve().then(regeln).catch(() => null), Promise.resolve().then(() => freigabe(rechte)).catch(() => ({})),
-    Promise.resolve().then(() => durchLesen(q, rechte)).catch(() => null),
+    Promise.resolve().then(() => durchLesen(q, rechte)).catch(() => null), Promise.resolve().then(() => nachweisLesen(q)).catch(() => null),
   ]);
   const g = kwGrenzen(kw || (heute ? kwVon(heute) : null));
   const woche = g && Array.isArray(q.weeks) ? q.weeks.find((w) => { const m = istObj(w) ? isoTag(w.monday) : null; return !!m && m >= g.von && m <= g.bis; }) || null : null;
@@ -103,5 +107,5 @@ export async function einsatzModellLesen(basis, { profil = null, heute = null, k
   const identitaet = await schichtIdentitaet(woche, { weeks: q.weeks, projekte: q.projekteZeichen, rechte });
   const U = istObj(fu.uebersicht) ? fu.uebersicht : null;
   return einsatzModell({ weeks: q.weeks, mitarbeiter: q.mitarbeiter, baustellen: q.baustellen, lnState: q.lnState, ...(E || {}), diagnose: diagnoseZahl(q.diagnose), identitaet, sperren: sp && sp.sperren, fahrzeuge: U && U.fahrzeuge, zuordnungen: U && U.zuordnungen,
-    fahrgemeinschaften: fg.fahrgemeinschaften, vorschlaege: fg.vorschlaege, unterkuenfte: un.unterkuenfte, tankanfragen: tankanfragenFlach(kr.leitstand), material: mat && mat.material }, { profil, heute, uhr, kw, rechte });
+    fahrgemeinschaften: fg.fahrgemeinschaften, vorschlaege: fg.vorschlaege, fahrten: fg.fahrten || null, autos: fg.autos || null, nachweise: Array.isArray(nachweise) ? nachweise : null, unterkuenfte: un.unterkuenfte, tankanfragen: tankanfragenFlach(kr.leitstand), material: mat && mat.material }, { profil, heute, uhr, kw, rechte });
 }

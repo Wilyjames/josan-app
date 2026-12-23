@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { haeuserForm } from '../form/haeuser.js'
 import { baustellenSetzen, personenSetzen } from '../form/plaetze.js'
 import { HAUS_LISTE } from '../form/hausListe.js'
+import { verdecktLesen } from '../rechteHaus.js'
+import { ansichtenVon } from '../../../../lib/roles.js'
 import { teil } from '../bauer/haeuser.js'
 import { kontextNeu } from '../kontext.js'
 
@@ -32,6 +34,10 @@ describe('planspielFassung · direkt · haeuser', () => {
     for (const d of D1.o) for (const l of d.l) expect(typeof l === 'number' ? D1.o[l] : D1[l.slice(0, 2)][+l.slice(3)]).toBeTruthy()
     expect(D1.bahn).toHaveLength(7); for (const r of D1.bahn) expect(r.flat()).toHaveLength(2); expect(Object.keys(D1.bruecke)).toHaveLength(8); expect(D1.bruecke.person_regel.x).toBe(1)
     expect(KENN['schicht:0-2']).toEqual(KENN['schicht:2026-03-02:0-2'])
+  })
+  it('eine stornierte Schicht steht an keinem Bahnhof', () => {
+    const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: [{ zustand: 'entfaellt' }] })
+    for (const r of haeuserForm(w).D1.bahn) expect(r.flat()).toHaveLength(2)
   })
   it('stellt, wer heute arbeitet, auf seine Baustelle, auch wer nur im Wochenplan steht; an einem anderen Tag niemanden', () => {
     const { D1 } = haeuserForm(welt()); expect(D1.ma.map((m) => [m.n, m.h, m.b])).toEqual([['Ada Muster', 1, 0], ['Ben Beispiel', 0, undefined], ['Cleo Fremd', 1, 1]])
@@ -64,4 +70,24 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(zahl([D1.bruecke.person_regel.r])).toEqual(zahl([voll.bruecke.person_regel.r])); expect(D1.bruecke.person_regel.x).toBe(voll.bruecke.person_regel.x); expect(D1.bruecke.system).toEqual({ r: [[], [], []], x: 0, zu: 1 })
   })
   it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
+  it('eine abgesagte Schicht steht an keinem Bahnhof und auf keiner Brücke; ihr Haus behält sie', () => {
+    const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: Array.from({ length: 7 }, () => ({ zustand: 'entfaellt' })) }); const { D1 } = haeuserForm(w)
+    for (const r of [...D1.bahn, ...Object.values(D1.bruecke).map((b) => b.r)]) expect(r.flat()).toHaveLength(2); expect(D1.h.einsatzleitung.r[0].d).toHaveLength(3)
+  })
+  it('was blockiert ist und in keinem Raum liegt, wird genannt', () => {
+    const w = welt(); w.BAU.qm.m.objekte = [{ id: 'mitarbeiter:m1', art: 'person', name: 'Ben Beispiel', stufe: null, zustand: 'blockiert', grund: 'Fehlt morgen' }, { id: 'mitarbeiter:m0', art: 'person', name: 'Ada Muster', stufe: null, zustand: 'ok' }]
+    const { D1 } = haeuserForm(w); expect(D1.h.qm.x).toEqual(['Blockiert, aber in keinem Raum: Ben Beispiel (Fehlt morgen).']); expect(D1.h.fuhrpark.x).toEqual([])
+  })
+  it('ohne Recht heißt „für dein Profil nicht sichtbar“, eine gefallene Lesung bleibt „nicht gelesen“', () => {
+    const w = welt(); w.BAU.verwaltung.m = { ...w.BAU.verwaltung.m, antwort: null, nichtGelesen: ['Dokumente der Mitarbeiter', 'Eintritt und Austritt'], hinweise: ['Signale: nicht gelesen.'], achse: { stufen: stufen(HAUS_LISTE.verwaltung.r.length).map((q, i) => ({ ...q, leer: i ? 'Dokumente der Mitarbeiter, Eintritt und Austritt: nicht gelesen.' : 'Eintritt und Austritt: nicht gelesen.' })) } }
+    const V = haeuserForm({ ...w, verdeckt: (t, h) => h === 'verwaltung' && t === 'Dokumente der Mitarbeiter' }).D1.h.verwaltung, zu = 'Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.'
+    expect(V.ng).toEqual(['Eintritt und Austritt']); expect(V.x).toEqual([zu, 'Signale: nicht gelesen.']); expect(V.a).toBe(zu); expect(V.r[0].l).toBe('Eintritt und Austritt: nicht gelesen.'); expect(V.r[1].l).toBe('Eintritt und Austritt: nicht gelesen. ' + zu)
+    expect(haeuserForm(w).D1.h.verwaltung.ng).toEqual(['Dokumente der Mitarbeiter', 'Eintritt und Austritt'])
+  })
+  it('die verdeckten Wörter folgen den Rechten der App, und ein Wort gilt nur in einem Haus, das diese Quelle liest', async () => {
+    const l = await verdecktLesen('chefin'), e = await verdecktLesen('einsatzleiter'), D = 'Dokumente der Mitarbeiter'
+    for (const h of Object.keys(HAUS_LISTE)) expect(l(D, h), h).toBe(false)
+    expect([e(D, 'verwaltung'), e('Nachweise der Mitarbeiter', 'verwaltung'), e(D, 'fuhrpark'), e(D), e('Verlauf des Motors', 'zwilling'), e('Etwas Neues', 'verwaltung')]).toEqual([true, true, false, true, true, false])
+    expect(e('Eintritt und Austritt', 'verwaltung')).toBe(ansichtenVon('einsatzleiter').every((v) => v !== 'stamm' && v !== 'dokumente'))
+  })
 })

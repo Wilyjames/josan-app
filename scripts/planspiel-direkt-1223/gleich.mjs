@@ -11,7 +11,8 @@
 //   · --ausdruck "NAME=expr;…" : une valeur à comparer que le script ne pose pas en global (APPSTAND=AS.appStand()) ;
 //   · --welt : module { default: async (db) => … } qui complète le monde inventé ; --nochmal : un 2e passage doit donner la même chose.
 //   · --aendern <module> : module { tabellen, default: async (db, { L, K, SB }) => … } ; un changement, puis SEULS les Teile touchés repassent :
-//     ce qui a changé est compté par nom livré, et doit être exactement ce qu'un passage complet tout neuf donnerait.
+//     ce qui a changé est compté par nom livré, et doit être exactement ce qu'un passage complet tout neuf donnerait, la mémoire de session de
+//     l'app vidée comme par un rechargement de la page (direkt/vergessen.js).
 //  rc 0 = tout est égal, rien n'est écrit, aucun Teil en échec.
 // ============================================================
 import fs from "node:fs"; import path from "node:path"; import os from "node:os";
@@ -80,7 +81,7 @@ if (arg("aendern")) {
   const m = await import(path.resolve(arg("aendern"))); console.log("\nÄnderung:", await m.default(db, { L, K, SB: supabase }));
   const alles = structuredClone(Object.fromEntries(eigene.map((n) => [n, fest(K.werte.get(n))]))), N = kontextNeu({ sb: supabase, profil: drole, alt: K }), b = await laufen(N, teile, { tabellen: m.tabellen }); console.log("  neu gerechnet:", b.bericht.filter((e) => e.zustand !== "behalten").map((e) => `${e.name} ${e.zustand}${e.gleich ? " (wie vorher)" : ""} ${e.ms} ms`).join(", "), "· behalten:", b.bericht.filter((e) => e.zustand === "behalten").map((e) => e.name).join(", ") || "—");
   let bewegt = 0; for (const n of eigene) { gleich = uhr = 0; weg = []; vgl(alles[n], fest(N.werte.get(n)), n); bewegt += weg.length; console.log(`  ${n}: ${weg.length} Werte anders`, weg.slice(0, 3).map((x) => x[0]).join(" · ")); } if (!bewegt) { console.log("  NICHTS HAT SICH BEWEGT"); schlecht++; }
-  const neu = Object.fromEntries(eigene.map((n) => [n, fest(N.werte.get(n))])), G2 = kontextNeu({ sb: supabase, profil: drole, jetzt: N.jetzt }); await laufen(G2, teile); G2.werte.forEach((v, n) => G2.werte.set(n, fest(v))); runde(neu, G2, "Teilweise = ganz neu");
+  const neu = Object.fromEntries(eigene.map((n) => [n, fest(N.werte.get(n))])), G2 = kontextNeu({ sb: supabase, profil: drole, jetzt: N.jetzt }); await (await L(D + "vergessen.js")).sitzungVergessen(); await laufen(G2, teile); G2.werte.forEach((v, n) => G2.werte.set(n, fest(v))); runde(neu, G2, "Teilweise = ganz neu");
 }
 console.log(`\nGleichheit gesamt ${G}/${G + W} · fremde Hosts ${fremd}`); if (process.env.AUS) fs.writeFileSync(process.env.AUS, JSON.stringify(Object.fromEntries(eigene.map((n) => [n, K.werte.get(n)])), (_k, v) => flach(v)));
 await vite.close(); await bank.zu(); process.exit(W || schlecht || fremd ? 1 : 0);

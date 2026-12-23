@@ -12,13 +12,13 @@ export const STUFEN = Object.freeze([
   { id: "bedarf", name: "Bedarf", moebel: "tafel", text: "Hier steht, welche Schicht gebraucht wird. Ohne eingeteilte Person geht sie nicht weiter." },
   { id: "besetzung", name: "Besetzung", moebel: "bank", text: "Hier bekommt jede Schicht ihre Personen. Wer frei ist, wartet hier." },
   { id: "bestaetigung", name: "Bestätigung", moebel: "telefon", text: "Hier sagt jede eingeteilte Person zu." },
-  { id: "bereitstellung", name: "Bereitstellung", moebel: "hof", text: "Hier stehen Fahrzeug, Fahrt und Unterkunft bereit." },
+  { id: "bereitstellung", name: "Bereitstellung", moebel: "hof", text: "Hier stehen Fahrzeug, Fahrt, Unterkunft und Material bereit." },
   { id: "durchfuehrung", name: "Durchführung", moebel: "gleis", text: "Hier wird gearbeitet. Danach wird eingetragen, dass es stattgefunden hat." },
   { id: "nachweis", name: "Nachweis", moebel: "akten", text: "Hier wird jede gearbeitete Stunde belegt. Dann verlässt sie das Haus." },
 ]);
-const STUFE_DES_PUNKTS = { luecke: "bedarf", unbesetzt: "bedarf", unterbesetzt: "besetzung", abwesend: "besetzung", problem: "besetzung", unbestaetigt: "bestaetigung", tuev: "bereitstellung", werkstatt: "bereitstellung", fahrt: "bereitstellung", durchfuehrung: "durchfuehrung", ln: "nachweis" };
+const STUFE_DES_PUNKTS = { luecke: "bedarf", unbesetzt: "bedarf", unterbesetzt: "besetzung", abwesend: "besetzung", gilt: "besetzung", problem: "besetzung", unbestaetigt: "bestaetigung", tuev: "bereitstellung", werkstatt: "bereitstellung", fahrt: "bereitstellung", material: "bereitstellung", durchfuehrung: "durchfuehrung", ln: "nachweis" };
 /** L'étiquette dit la raison en deux mots ; la phrase entière est dans la fiche. */
-const KURZ = { abwesend: "Person abwesend", tuev: "Fahrzeug ohne TÜV", werkstatt: "Fahrzeug steht", durchfuehrung: "nicht eingetragen", ln: "Nachweis offen", fahrt: "Fahrt offen", projekt: "Projekt unklar" };
+const KURZ = { abwesend: "Person abwesend", gilt: "Nachweis gilt nicht", material: "Material fehlt", tuev: "Fahrzeug ohne TÜV", werkstatt: "Fahrzeug steht", durchfuehrung: "nicht eingetragen", ln: "Nachweis offen", fahrt: "Fahrt offen", projekt: "Projekt unklar" };
 const REIHE = STUFEN.map((s) => s.id);
 
 /** La pièce d'une Schicht : la première étape qui l'arrête ; rien ne l'arrête → elle travaille, puis sort. */
@@ -39,7 +39,7 @@ export function einsatzleitungModell(M) {
     return { id: o.id, art, name: o.titel, stufe, zustand: ZUSTAND[F.zustand], grund: b ? b.titel : F.zustand === "storniert" || F.zustand === "ng" ? F.zustandText : null, verantwortlich: b ? b.zustaendig : null,
       frist: b && b.frist ? `${b.frist.slice(8, 10)}.${b.frist.slice(5, 7)}.${b.frist.slice(0, 4)}` : null, stunden: null, unter: F.unter, links: F.links.map((l) => l.id),
       bedingungen: (F.bedingungen || []).map((c) => ({ id: c.key, name: `${c.titel}: ${c.text}`, titel: c.titel, text: c.text, wer: c.profil, zustand: BED[c.zustand] })),
-      punkte: F.befunde.map((p) => ({ id: p.id, titel: p.titel, ursache: p.ursache, zustaendig: p.zustaendig, frist: p.fristText, stunden: p.stunden === NG ? null : p.stunden, stundenNg: p.stunden === NG && !["tuev", "werkstatt", "auszug", "ueberbelegt", "fahrt"].includes(p.art), schwere: p.schwere })),
+      punkte: F.befunde.map((p) => ({ id: p.id, titel: p.titel, ursache: p.ursache, zustaendig: p.zustaendig, frist: p.fristText, stunden: p.stunden === NG ? null : p.stunden, stundenNg: p.stunden === NG && !["tuev", "werkstatt", "auszug", "ueberbelegt", "fahrt", "material"].includes(p.art), schwere: p.schwere })),
       weg: F.kette && F.kette.map((k) => ({ name: k.titel, text: k.text, zustand: k.zustand, wer: k.wer })),
       fragen: F.fragen, fuenf: { geplant: f["Was ist geplant?"], getan: f["Was ist erledigt?"], beweise: f["Welche Nachweise gibt es?"], fehlt: f["Was fehlt?"], geste: F.gesten.length ? F.gesten[0].titel : "Hier ist gerade nichts zu tun." },
       gesten: F.gesten.map((g) => ({ id: `${g.titel}|${g.pfad || g.wer}`, name: g.titel, ziel: g.link, pfad: g.pfad, wer: g.wer })), innen: F.innen, ...x };
@@ -47,7 +47,7 @@ export function einsatzleitungModell(M) {
   const objekte = [
     ...M.schichten.map((s) => { const t = M.tage[s.tag].kurz, h = s.befunde.find((b) => b.schwere === "blockiert") || s.befunde[0];
       return obj(s, "schicht", stufeVon(s), { stunden: s.netto == null || s.storniert ? null : Math.round(s.netto * Math.max(1, s.leute.length) * 10) / 10, kurz: `${t} · ${h ? KURZ[h.art] || h.titel : s.storniert ? s.zustandText : s.zustand === "ng" ? "Nachweis nicht gelesen" : s.vergangen ? "erledigt" : s.von ? `${s.von} bereit` : "bereit"}`, links: [...ficheVon(M, s.id).links.map((l) => l.id), s.baustelle],
-        bild: { nacht: s.nacht, steht: s.storniert, leute: s.leute.length ? [...s.leute.map((l) => (l.abwesend ? "weg" : l.bestaetigt === false ? "offen" : "da")), ...Array.from({ length: Math.max(0, (s.soll || 0) - s.leute.length) }, () => "leer")] : Array.from({ length: Math.min(4, s.soll || 2) }, () => "leer") } }); }),
+        bild: { nacht: s.nacht, steht: s.storniert, leute: s.leute.length ? [...s.leute.map((l) => (l.abwesend || (l.gilt === "ungueltig" && !s.vergangen) ? "weg" : l.bestaetigt === false ? "offen" : "da")), ...Array.from({ length: Math.max(0, (s.soll || 0) - s.leute.length) }, () => "leer")] : Array.from({ length: Math.min(4, s.soll || 2) }, () => "leer") } }); }),
     ...M.personen.map((p) => obj(p, "person", p.schichten.length ? null : "besetzung", p.schichten.length ? {} : { zustand: p.abwesend.length ? "ohne" : "ok", grund: p.abwesend.length ? "abwesend" : null, kurz: p.abwesend.length ? `abwesend: ${p.abwesend.map((i) => M.tage[i].kurz).join(", ")}` : "frei", bild: { art: p.abwesend.length ? "weg" : "da" } })),
     ...(M.fahrzeuge || []).map((f) => obj(f, "fahrzeug", "bereitstellung", { kurz: f.befunde.length ? (f.tuevVorbei ? "TÜV abgelaufen" : f.tuevBald ? "TÜV läuft bald ab" : "steht nicht bereit") : f.schichten.length ? "im Einsatz" : "frei" })),
     ...(M.haeuser || []).map((h) => { const i = Math.max(0, M.tage.findIndex((t) => t.heute)), n = h.naechte[i].length; return obj(h, "bett", "bereitstellung", { kurz: h.plaetze == null ? `${n} belegt` : `${n} von ${h.plaetze} Betten belegt`, bild: { plaetze: h.plaetze, belegt: n } }); }),

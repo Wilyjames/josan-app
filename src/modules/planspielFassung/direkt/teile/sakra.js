@@ -11,10 +11,14 @@
 //  venir n'est pas « vorbei » ; un séjour sans fin court encore ; « aucune maison saisie » se lit, ne se suppose pas ; l'identifiant
 //  est celui de la décision, pas sa place dans la liste. Jamais un montant, une adresse, ni le nom d'une offre externe.
 // ============================================================
+import { magasin } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
 import { UNTERKUNFT_SCHRITTE, SCHRITT_MIT_ANGEBOT, schrittVon } from '../../../unterkunft/entscheidung.js'
 
 export const STUFEN = Object.freeze([['bedarf', 'Bedarf klären', 'Wer braucht für welche Nacht ein Bett?'], ['zuweisen', 'Bett zuweisen', 'Der Bedarf steht fest, das Bett fehlt.'], ['bewohnt', 'Bewohnt', 'Wer heute Nacht untergebracht ist.'], ['bestaetigen', 'Aufenthalt bestätigen', 'Wer wirklich da war.'], ['problem', 'Problem klären', 'Doppelt belegt, zurückgenommen oder nicht erreichbar.'], ['auszug', 'Auszug', 'Der Aufenthalt ist vorbei.']].map(([id, name, text]) => ({ id, name, text, leer: 'Hier wartet nichts.' })))
+/** Les sources dont vit chaque pièce : une pièce vide dit d'abord ce qu'elle n'a pas pu lire. */
+const HAUS = 'Häuser und Betten', FALL = 'Entscheidungen zur Unterkunft'
+const QUELLEN = { bedarf: [HAUS, FALL, 'Kandidaten für eine Unterkunft', 'Bedarf der Woche'], zuweisen: [HAUS, FALL], bewohnt: [HAUS, FALL], bestaetigen: [HAUS], problem: [HAUS, FALL], auszug: [HAUS, FALL] }
 /** Les pièces du modèle de l'app dont le nom diffère. */
 const RAUM = { klaeren: 'problem' }
 
@@ -38,13 +42,13 @@ const trifft = (a, b) => selbe(a, b) && norm(a.baustelle) === norm(b.baustelle) 
 /**
  * La maison Unterkunft, PURE. Une source `null` n'a pas pu être lue : elle est nommée, jamais comptée zéro.
  * @param {object} o  heute ; entscheidungen, kandidaten : lignes des tables ; haus : modell1222 de l'app ; haeuser : liste des Unterkünfte ;
- *                    bedarf : ukBedarf(…) de la semaine
+ *                    bedarf : ukBedarf(…) de la semaine ; verdeckt : ce profil n'a pas le droit d'ouvrir la maison Unterkunft
  */
-export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null, haus = null, haeuser = null, bedarf = null }) {
+export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null, haus = null, haeuser = null, bedarf = null, verdeckt = false }) {
   const nichtGelesen = [], hinweise = [], objekte = []
   const fehlt = (x, name) => { if (x == null) nichtGelesen.push(`${name}: nicht gelesen`) }
   fehlt(entscheidungen, 'Entscheidungen zur Unterkunft'); fehlt(kandidaten, 'Kandidaten für eine Unterkunft'); fehlt(haeuser, 'Unterkünfte'); fehlt(bedarf, 'Bedarf der Woche')
-  if (!haus) nichtGelesen.push('Häuser und Betten: nicht gelesen')
+  if (!haus) nichtGelesen.push(verdeckt ? `${HAUS}: für dein Profil nicht sichtbar` : `${HAUS}: nicht gelesen`)
   for (const x of L(haus && haus.nichtGelesen)) nichtGelesen.push(typeof x === 'string' ? x : txt(x && (x.text || x.name)))
 
   const keinHaus = Array.isArray(haeuser) && haeuser.length === 0
@@ -108,14 +112,21 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
   // la réponse : des têtes, chacune une fois ; ce qui n'a pas été lu ne devient pas un zéro
   const koepfe = []; for (const p of [...imBett, ...untergebracht]) if (!koepfe.some((q) => selbe(p, q))) koepfe.push(p)
   const n = koepfe.length, m = new Set(objekte.filter((o) => o.stufe === 'bedarf' && o.art === 'person').map((o) => L(o.links).find((x) => /^mitarbeiter:/.test(x)) || norm(o.name))).size
-  const antwort = entscheidungen == null || haeuser == null ? 'Wer heute untergebracht ist, wurde nicht vollständig gelesen.'
+  const antwort = !haus ? (verdeckt ? 'Wer heute untergebracht ist, ist für dein Profil nicht sichtbar.' : 'Wer heute untergebracht ist, wurde nicht vollständig gelesen.') : entscheidungen == null || haeuser == null ? 'Wer heute untergebracht ist, wurde nicht vollständig gelesen.'
     : `${n === 0 ? 'Heute ist niemand' : n === 1 ? '1 Person ist heute' : `${n} Personen sind heute`} untergebracht.${m ? ` Bei ${mehr(m, 'Person', 'Personen')} ist der Bedarf zu klären.` : ''}${keinHaus ? ' Häuser und Betten sind in der App noch nicht erfasst.' : ''}`
   if (keinHaus) hinweise.push('In der App ist noch kein Haus, kein Zimmer und kein Bett angelegt.')
   if (W.length && bedarf.summe) { const s = bedarf.summe, schon = kuenftig.length - wartet.length; hinweise.push(`Der Bildschirm „Bedarf“ zählt diese Woche ${s.offen} offen und ${s.pruefen} mit fehlender Adresse${schon || amEnde.length ? `; davon sind ${[schon && `${schon} schon entschieden`, amEnde.length && `${amEnde.length} schon vorbei`].filter(Boolean).join(' und ')}` : ''}.`) }
   if (schonBett) hinweise.push(`${mehr(schonBett, 'Entscheidung hat', 'Entscheidungen haben')} schon ein eingetragenes Bett.`)
   if (fahrt) hinweise.push(`${mehr(fahrt, 'Entscheidung lautet', 'Entscheidungen lauten')} „täglich fahren“, dort wird kein Bett gebraucht.`)
   if (offenVorbei) hinweise.push(`${mehr(offenVorbei, 'Fall ist', 'Fälle sind')} ohne Entscheidung abgelaufen.`)
-  return { frage: 'Hat jede Nacht ein Bett?', antwort, achse: { stufen: STUFEN.map((x) => ({ ...x })) }, objekte, inhalte: [], hinweise, ...(nichtGelesen.length ? { nichtGelesen: [...new Set(nichtGelesen.filter(Boolean))] } : {}) }
+  const offen = { [HAUS]: !haus, [FALL]: entscheidungen == null, 'Kandidaten für eine Unterkunft': kandidaten == null, 'Bedarf der Woche': bedarf == null }
+  const vomHaus = new Map(L(haus && haus.achse && haus.achse.stufen).filter((x) => x && /nicht gelesen/.test(txt(x.leer))).map((x) => [RAUM[x.id] || x.id, txt(x.leer)]))
+  const leerVon = (id) => {
+    if (objekte.some((o) => o.stufe === id)) return null
+    const zu = verdeckt && !haus && QUELLEN[id].includes(HAUS), nicht = QUELLEN[id].filter((n) => offen[n] && !(zu && n === HAUS))
+    return [zu && `${HAUS}: für dein Profil nicht sichtbar.`, nicht.length && `${nicht.join(', ')}: nicht gelesen.`].filter(Boolean).join(' ') || vomHaus.get(id) || null
+  }
+  return { frage: 'Hat jede Nacht ein Bett?', antwort, achse: { stufen: STUFEN.map((x) => ({ ...x, leer: leerVon(x.id) || x.leer })) }, objekte, inhalte: [], hinweise, ...(nichtGelesen.length ? { nichtGelesen: [...new Set(nichtGelesen.filter(Boolean))] } : {}) }
 }
 
 /** Une source : sa valeur, ou null si la lecture est tombée. L'app rend une liste vide quand le serveur ne répond pas : on demande donc l'échec. */
@@ -127,7 +138,7 @@ async function register(schluessel, fn) {
 
 export const teil = {
   name: 'sakra', braucht: ['Q', 'I', 'IQ'], liefert: ['SAKRA'],
-  tabellen: ['app_state', 'kv_zeilen', 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
+  tabellen: ['uhr', ...magasin(['app:stammdaten', 'state:antraege', 'state:conf', 'state:conf2', 'state:durchfuehrung', 'state:ln', 'state:unterkunft', 'state:unterkunft_probleme', 'state:unterkunft_regeln', 'state:unterkunft_vertraege', 'state:unterkunft_zuordnungen', 'state:wa', 'state:wa_ohne']), 'unterkunft_entscheidungen', 'unterkunft_kandidaten'],
   async rechne(K) {
     const [uk, storage, { ukBedarf }, { REGELN_STANDARD }, { baustellenPersonal }, { STAMMDATEN_SCHLUESSEL }, { kwVon }] = await Promise.all([import('../../../unterkunft/repository.js'), import('../../../../lib/storage.js'), import('../../../unterkunft/ukBedarf.js'), import('../../../unterkunft/logic.js'), import('../../../../lib/einsatzbereich.js'), import('../../../planspiel1215/host/baustellenQuelle.js'), import('../../../gemeinsam/modulNavigation.js')])
     const lies = await innenLeser(K)
@@ -139,6 +150,6 @@ export const teil = {
     if (!sakra) throw new Error('Sakra: nicht gelesen')
     const weeks = K.Q.leitstand && K.Q.leitstand.weeks
     const bedarf = !Array.isArray(weeks) || !haeuser || !sd ? null : await sicher(() => ukBedarf({ kw: kwVon(K.montag), weeks, unterkuenfte: haeuser, mitarbeiter: baustellenPersonal(sd.mitarbeiter || []), baustellenAdr: sd.baustellenAdr || {}, regeln: regeln || REGELN_STANDARD }))
-    return { SAKRA: { sakra, unterkunft: unterkunftHaus({ heute: K.heute, entscheidungen, kandidaten, haus: (h && h.modell && h.modell.modell1222) || null, haeuser, bedarf }) } }
+    return { SAKRA: { sakra, unterkunft: unterkunftHaus({ heute: K.heute, entscheidungen, kandidaten, haus: (h && h.modell && h.modell.modell1222) || null, haeuser, bedarf, verdeckt: !!h && (h.art === 'verweigert' || !!(h.modell && h.modell.verweigert)) }) } }
   },
 }
