@@ -8,7 +8,7 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { PlanZwilling as PlanZwillingHeute } from "../../../zwillingRegler/verhalten/AppZwilling.jsx";
 import { bedarfsprognose } from "../../../../lib/bedarfsprognose.js";
-import { abdeckung4Wochen, kwVon } from "../../../zwillingRegler/etape6/vorausblick.js";
+import { abdeckung4Wochen, kwVon } from "../../../zwillingRegler/etape6/vorausblick.js"; import { isoJahrVon } from "../../../zwillingRegler/q2rest/prognoseIst.js";
 import { hfAbdeckungAn } from "../../../../lib/hotfixAbdeckung1214.js";
 import { medizinAbonnieren, medizinStand } from "../../../verwaltung/medizinUrteil.js";
 import { useNachDemZeichnen } from "../../../../lib/nachDemZeichnen.js";
@@ -20,8 +20,8 @@ const keinAbo = () => () => {}; const nullTakt = () => 0;
 const montagVon = (w) => { const d = w ? dayDate(w.monday, 0) : null; return d ? isoDay(d) : ""; };
 
 /** La semaine du plan qui porte la KW (même règle que `oeffnen` du Zwilling) ; -1 si absente. */
-export function wocheIndex(weeks, kw) {
-  return (Array.isArray(weeks) ? weeks : []).findIndex((x) => { const m = montagVon(x); return m && kwVon(m) === kw; });
+export function wocheIndex(weeks, kw, isoJahr = null) {
+  return (Array.isArray(weeks) ? weeks : []).findIndex((x) => { const m = montagVon(x); return m && kwVon(m) === kw && (!isoJahr || isoJahrVon(m) === Number(isoJahr)); });   // KW 1 existe chaque année
 }
 
 export function PlanMitAbdeckung(p) {
@@ -38,7 +38,7 @@ export function PlanMitAbdeckung(p) {
   const spaeter = useNachDemZeichnen(quelle);
   const abdeckung = vorgegeben ? p.abdeckung : spaeter;
   const d = deckungAusAbdeckung(abdeckung);
-  const i = d && d.woche ? wocheIndex(weeks, Number(d.woche.kw)) : -1;
+  const i = d && d.woche ? wocheIndex(weeks, Number(d.woche.kw), d.woche.isoJahr) : -1;
   const onAktion = typeof waehlen === "function" && i >= 0 ? () => waehlen(i) : null;
   return libellDazu(<PlanZwillingHeute {...p} abdeckung={abdeckung} />, d ? d.libell : null, { onAktion, ort: "wochenplan" });
 }

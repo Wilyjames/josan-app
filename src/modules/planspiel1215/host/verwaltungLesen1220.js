@@ -46,7 +46,6 @@ export function verwaltungAuszug(roh, { maPlanbar = null, heute = new Date() } =
   }
   const alleTypen = liste(S.dokumentTypen).filter((t) => text(t.id) && !t.deletedAt);
   const istMed = (t) => !text(t.kategorie).trim() || t.kategorie === "medizinisch" || t.medizinisch === true;   // la CATÉGORIE, comme au serveur (20261106120500) : médical, ou sans catégorie ; jamais le nom
-  const medizinisch = new Set(alleTypen.filter(istMed).map((t) => text(t.id)));
   const typen = alleTypen.filter((t) => !istMed(t)).map((t) => ({ id: text(t.id), name: text(t.name), pflicht: t.pflicht === true, medizinisch: false, ...fuerWen(t) }));   // un type médical ne sort pas, ni son nom
   const dokumente = liste(S.maDokumente).filter((d) => text(d.id) && !d.deletedAt && typen.some((t) => t.id === text(d.typId))).map((d) => ({
     id: text(d.id), mitarbeiterId: text(d.mitarbeiterId), typId: text(d.typId),
