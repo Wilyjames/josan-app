@@ -1,6 +1,6 @@
 // C2-UEBUNG 23.12.2026 (audit 11.6), 06:10 : le cas « Absage gemeldet » était là, mais la Baustelle disait encore « Ja, mit … », en vert.
 import { describe, expect, it } from "vitest";
-import { absageSicht, roteSchichten, ABSAGE_GRUND } from "../../modules/planspielFassung/direkt/form/absage.js";
+import { absageSicht, baustellenRot, roteSchichten, ABSAGE_GRUND } from "../../modules/planspielFassung/direkt/form/absage.js";
 import { teil } from "../../modules/planspielFassung/direkt/bauer/haeuser.js";
 import { haeuserForm } from "../../modules/planspielFassung/direkt/form/haeuser.js";
 import { HAUS_LISTE } from "../../modules/planspielFassung/direkt/form/hausListe.js";
@@ -21,6 +21,14 @@ describe("eine gemeldete Absage: die Schicht wartet", () => {
   it("andere Baustelle, anderer Tag, ersetzte Person, beendete Schicht: nichts ändert sich", () => {
     const o = schicht(); expect(eins(o, m({ baustelle: "Testdorf" }))).toBe(o); expect(eins(o, m({ tag: "2027-01-13" }))).toBe(o); expect(eins(o, m({ personId: "p9" }))).toBe(o); expect(eins(o, m(), "16:00")).toBe(o); expect(eins(o, m(), "15:59")).not.toBe(o);
     expect(eins(schicht({ fuenf: { geplant: "22:00–06:00 Uhr" } }), m(), "23:00").zustand).toBe("offen");
+  });
+  it("06:16, Einsatzleitung : la Schicht du lendemain cite le 12.01. dans son texte ; elle ne prend pas l'Absage de la veille", () => {
+    const o = schicht({ id: "schicht:2027-01-11:6-2", unter: "Mittwoch, 13.01.2027", fuenf: { geplant: "08:00–16:00 Uhr · zugesagt bis 12.01.2027" } }); expect(eins(o)).toBe(o);
+  });
+  it("la Baustelle comme objet d'une maison : attend avec sa Schicht ; une autre Baustelle, ou une Schicht finie : inchangée", () => {
+    const b = { id: "baustelle:" + BAU, art: "baustelle", name: BAU, zustand: "ok", kurz: "in Ordnung", links: [] }, sag = (uhr, name = BAU) => absageSicht([m()], { heute: HEUTE, uhr, schichten: [schicht()] }).liste([{ ...b, name }])[0];
+    expect(sag("06:16")).toMatchObject({ zustand: "offen", grund: ABSAGE_GRUND, frist: "12.01.2027", kurz: "Absage gemeldet" }); expect(sag("16:30").zustand).toBe("ok"); expect(sag("06:16", "Testdorf").zustand).toBe("ok");
+    const rot = [{ name: BAU, grund: "TÜV abgelaufen", tag: "12.01.2027" }]; expect(baustellenRot([b], rot)[0]).toMatchObject({ zustand: "blockiert", grund: "TÜV abgelaufen" }); const l = [{ ...b, name: "x" }]; expect(baustellenRot(l, rot)).toBe(l); expect(baustellenRot(null, rot)).toBe(null);
   });
   it("nicht gelesen oder keine Meldung: dasselbe Haus", () => {
     const h = { antwort: "Ja, mit zwei.", objekte: [schicht()] }; for (const l of [null, []]) expect(absageSicht(l, { heute: HEUTE }).haus(h)).toBe(h);
