@@ -61,3 +61,5 @@ button.abn-kasten{cursor:pointer}
 @media (max-width:40rem){.shell .content:has(.abn-rahmen) .zentrale.zentrale{padding:.375rem .5rem;gap:0;margin-bottom:.5rem;border-radius:.75rem}
 .shell .content:has(.abn-rahmen) .zentrale.zentrale .zentrale-kopf{display:none}
 .shell .content:has(.abn-rahmen) .zentrale.zentrale .zentrale-glieder{padding:0;border:0}}
+/* la question « Weitergeben » passe au-dessus de la surface qui ouvre la carte : ses boutons reçoivent le doigt */
+.abn [data-anker="abn.weitergeben"] { position: relative; z-index: 2; }

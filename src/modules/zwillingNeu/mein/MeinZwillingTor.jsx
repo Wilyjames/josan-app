@@ -42,7 +42,7 @@ const PORTEN = {
   schirm: () => schirmLesen("mein"), spiegeln: () => spiegelnDanach(),
   zustaendig: () => import("./zustaendig.gen.json").then((m) => m.default),
   dokumente: async () => (await import("../../../lib/dokument/ablage.js")).dokumentAblage.liste(),
-  auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad) => gesteOeffnen({ pfad }, window), jetzt: () => Date.now(),
+  auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad, unteransicht = null) => gesteOeffnen({ pfad, unteransicht }, window), jetzt: () => Date.now(),
 };
 // « Abbrechen » dans la question d'avant le Ja ; un Bereich arrêté (le Ja est gardé) ; un ordre qui attend une autre personne, ou pris par un autre poste
 const NEUTRAL = new Set(["abgebrochen", "stopp", "andere_person", "laeuft", "schon"]);
@@ -117,7 +117,7 @@ function useAuftraege(profil, porten, gelesenAm) {
     const halt = r.gehalten ? ` ${n(r.gehalten)}: Dein Ja ist gespeichert, angehalten, bis der Bereich wieder startet.` : "";
     return r.gestoppt ? { lief: false, text: `${n(r.fertig)} erledigt, dann abgebrochen.${halt} ${n(r.offen)} noch offen.` } : { lief: true, text: `${r.fertig || !halt ? `${n(r.fertig)} ${g.sammel === "ja" ? "ausgeführt" : g.sammel === "nein" ? "verworfen" : "gestoppt"}.` : ""}${halt}`.trim() };
   }, "", wo);
-  const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad); setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); return g; };
+  const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad, (ziel && ziel.unteransicht) || null);   /* l'onglet du LN-Management */ setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); return g; };
   return { unklar, onKlaeren, offeneEntscheidungen: (auf && auf.entscheidungen && auf.entscheidungen.offen) || 0, vorschlaege, getan, weil: auf && auf.weil, jeProfil: !!(auf && auf.server), leitung, laeuft, meldung, gruppeLaden, onAlle, onZiel: oeffnen,
     onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.", wo) };
 }

@@ -1,7 +1,7 @@
 // ============================================================
 //  PLANSPIEL-FASSUNG · L2 (23.12.2026) — LE CÔTÉ DE L'APP : la page touche un « Handgriff », l'app ouvre l'écran, placé sur l'objet.
 //  L'hôte (ligne 2) appelle `gestenAnschliessen({ rahmen: () => iframe.contentWindow })` à la pose de l'iframe, et la fonction rendue au départ.
-//  Aller  : { art: 'geste-oeffnen', nr, pfad, ln?: [lundi, Kasten, jour] }      Retour : { art: 'geste-antwort', nr, ok, grund? }
+//  Aller  : { art: 'geste-oeffnen', nr, pfad, ln?: [lundi, Kasten, jour], unteransicht?: 'zeitraum' | 'postfach' … }      Retour : { art: 'geste-antwort', nr, ok, grund? }
 //  Rien n'est écrit : un écran s'ouvre, par l'adresse de l'app ; le droit est jugé par l'app (`go`), comme pour un lien. Retour du navigateur → la page.
 // ============================================================
 import { adresseLesen, adresseNormal, kwSegment } from '../../../../lib/navigation/adresse.js'
@@ -12,14 +12,15 @@ export const GESTE = 'geste-oeffnen'
 export const ANTWORT = 'geste-antwort'
 
 /** Ouvre l'écran. '' = ouvert ; sinon la raison. */
-export function gesteOeffnen({ pfad, ln }, fenster, hand = handFenster) {
+export function gesteOeffnen({ pfad, ln, unteransicht = null }, fenster, hand = handFenster) {
   const a = typeof pfad === 'string' ? adresseLesen(pfad) : null; if (!a) return 'ziel_ungueltig'
   if (a.view === 'mein_zwilling') return 'schon_da'   // le Planspiel vit dans cet écran : l'ouvrir ne montrerait rien
   // d'abord la porte de l'app (oeffneZiel) : elle vise la ligne d'un Leistungsnachweis, ce que l'adresse ne sait pas, et elle dit un refus de droit
   const f = hand(), w = f && Array.isArray(f.weeks) && a.kw ? f.weeks.find((x) => x && kwSegment(x.monday) === a.kw) : null, o = a.objekt
   if (f && typeof f.ziel === 'function' && (w || !a.kw) && (!o || o.art === 'kasten')) {
     const genau = a.view === 'ln' && w && Array.isArray(ln) && ln.length === 3 && ln.slice(1).every(Number.isInteger) ? { lnKey: lnKey(w.tag, ln[1], ln[2]) } : {}
-    return f.ziel({ view: a.view, ...(w ? { weekTag: w.tag } : {}), ...(o ? { bi: o.bi } : {}), ...genau }) === false ? 'nicht_offen' : ''
+    const reiter = a.view === 'ln' && typeof unteransicht === 'string' && unteransicht ? { unteransicht } : {}   // l'onglet du LN-Management ; un mot inconnu ouvre « Nach Tag » (lnZielReiter)
+    return f.ziel({ view: a.view, ...(w ? { weekTag: w.tag } : {}), ...(o ? { bi: o.bi } : {}), ...genau, ...reiter }) === false ? 'nicht_offen' : ''
   }
   try {
     fenster.history.pushState(fenster.history.state, '', adresseNormal(a)); fenster.dispatchEvent(new fenster.PopStateEvent('popstate', { state: null })); return ''

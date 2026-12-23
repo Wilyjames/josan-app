@@ -121,4 +121,14 @@ describe("Abläufe nach dem Planspiel", () => {
     expect([handRecht("chefin", an), handRecht("qm", an)].map((f) => f("abwesenheit", { code: "kundeninformation" }, "zu_genehmigen"))).toEqual([true, false]);
     const r = handRecht("chefin", an); expect(r("abwesenheit", { code: "plan_ersetzen" }, "zu_genehmigen")).toBe(false); expect(r("abwesenheit", { code: "gibt_es_nicht" }, "offen")).toBe(false);
   });
+  it("une chaîne préparée attend un Ja : dit, avec son bouton ; elle ne s'arrête qu'une fois commencée, et avec le droit", () => {
+    const K = (schritte) => ({ ...Q, kettenDossiers: [{ id: "neu", kette: "neuer_auftrag", kontext: { baustelle: "Übung" }, schritte }] }), an = { an: () => true };
+    const e = (schritte, hand = handRecht("chefin", an)) => ablaeufeSicht(K(schritte), { ...O, profil: "chefin", darf: true, hand }).eintraege.find((x) => x.id === "neu");
+    const frisch = [{ code: "baustelle_anlegen", stand: "offen" }], begonnen = [{ code: "baustelle_anlegen", stand: "erledigt", freigabe: { von: "x", am: "2026-12-22T08:00:00Z" } }, { code: "machbarkeit_entscheiden", stand: "zu_genehmigen" }];
+    expect(e(frisch)).toMatchObject({ ohneJa: true, wartetJa: true, geste: { art: "ja", text: "Ja geben" }, hand: { nein: false } });
+    expect(e(begonnen)).toMatchObject({ ohneJa: false, wartetJa: true, geste: { art: "ja" }, hand: { nein: true } });
+    expect(e(begonnen, null).hand).toMatchObject({ recht: false, nein: false }); expect(e(frisch, null).geste).toBe(null);
+    const h = renderToStaticMarkup(<Ablaeufe quellen={K(frisch)} heute={PROBE_HEUTE} einzeln="neu" hand={handRecht("chefin", an)} profil="chefin" darf />);
+    expect(h).toContain("wartet auf das Ja"); expect(h).not.toContain("jetzt in Arbeit"); expect(h).not.toContain("abn-abbrechen");
+  });
 });
