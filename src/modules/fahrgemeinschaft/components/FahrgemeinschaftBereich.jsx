@@ -316,7 +316,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter: alleMitarbeiter =
           zuordnungen={fpk.zuordnungen || []} fahrzeuge={fahrzeuge}
           fahrten={unterwegsFahrten} vorschlaege={vorschlaege}
           fahrgemeinschaften={fahrgemeinschaften} regeln={regeln}
-          baustellenAdr={baustellenAdr} tagEintraege={tagEintraege}
+          baustellenAdr={baustellenAdr} tagEintraege={tagEintraege} probleme={probleme}
           toast={toast} akteur={akteur} drole={drole} schreibRechte={schreibRechte} />}
 
       {seg === "nichtoptimiert" &&

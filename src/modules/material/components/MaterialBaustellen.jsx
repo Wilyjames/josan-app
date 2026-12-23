@@ -27,7 +27,7 @@ import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js"; impo
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { artikelStand, normName } from "../logic.js";
+import { artikelStand, matKategorieLabel, normName } from "../logic.js";
 import {
   baustellenGruppen, baustellenZaehler, baustellenFiltern, navFilter,
   sammelRueckgabePlan, sammelAusgabePlan, sammelAusfuehren,
@@ -84,7 +84,7 @@ export default function MaterialBaustellen({ mat, inventar = [], bewegungen = []
     return [
       { id: "baustelle", label: "Baustelle", mehrfach: true, optionen: gruppenAlle.map((g) => ({ wert: g.baustelle, label: g.baustelle, anzahl: g.positionenOffen })) },
       { id: "status", label: "Status", optionen: [{ wert: "offen", label: tt("offen"), anzahl: zaehlerAlle(gruppenAlle, "positionen") }, { wert: "zurueck", label: tt("zurück"), anzahl: zaehlerAlle(gruppenAlle, "zurueck") }, { wert: "ueberfaellig", label: tt("überfällig"), anzahl: gruppenAlle.reduce((s, g) => s + (g.ueberfaellig || 0), 0) }] },
-      { id: "kategorie", label: "Kategorie", optionen: [...kat.entries()].sort((a, b) => a[0].localeCompare(b[0], "de")).map(([wert, anzahl]) => ({ wert, label: tt(wert), anzahl })) },
+      { id: "kategorie", label: "Kategorie", optionen: [...kat.entries()].sort((a, b) => a[0].localeCompare(b[0], "de")).map(([wert, anzahl]) => ({ wert, label: tt(matKategorieLabel(wert)), anzahl })) },
       { id: "zeitraum", label: "Zeitraum", optionen: [{ wert: "kw", label: tt("gewählte KW") }, { wert: "7", label: tt("letzte 7 Tage") }, { wert: "30", label: tt("letzte 30 Tage") }] },
     ];
   }, [gruppenAlle]);

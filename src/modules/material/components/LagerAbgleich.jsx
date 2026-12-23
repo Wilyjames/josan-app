@@ -49,7 +49,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
     if (!kannSchreiben || busy || typeof updateWeek !== "function") return;
     const ok = await frage({
       titel: tt("Materialnamen vereinheitlichen?"),
-      text: `${g.von} → ${g.ziel}`,
+      text: g.von === g.ziel ? `${g.von}: ${tt("Artikel noch nicht verbunden")}` : `${g.von} → ${g.ziel}`,
       details: `${g.zeilen.length} ${tt("Zeilen")} · ${g.wochen.length} ${tt("Wochen")}. `
         + tt("Name und Artikel werden in der Planung gesetzt. Bewegungen und Lagerbestand bleiben unverändert."),
       okLabel: tt("Ja, vereinheitlichen"),
@@ -116,7 +116,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
                     <span className="grow" />
                     {z.einheitKonflikt && <span className="kf-chip orange">{tt("Einheit passt nicht")}</span>}
                     <span className={"kf-chip " + (z.fehlt > 0 ? "rot" : "gruen")} data-anker="mat.abgleich.ergebnis">
-                      {z.fehlt > 0 ? `${tt("fehlt")} ${mengeMitEinheit(z.fehlt, z.einheit)}` : `${tt("verfügbar")} ${mengeMitEinheit(z.verfuegbar, z.einheit)}`}
+                      {z.fehlt > 0 ? `${tt("fehlt")} ${mengeMitEinheit(z.fehlt, z.einheit)}` : `${tt("reicht")} · ${mengeMitEinheit(z.verfuegbar, z.einheit)} ${tt("bleiben übrig")}`}
                     </span>
                   </summary>
                   <div className="fns" style={{ marginTop: 6 }}>
@@ -182,11 +182,11 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
               {namen.gruppen.map((g) => (
                 <div key={`${g.artikelId}|${g.von}`} className="kf-item" data-anker="mat.abgleich.namensgruppe">
                   <div className="kf-item-h">
-                    <b className="kf-item-t">{g.von} → {g.ziel}</b>
+                    <b className="kf-item-t">{g.von === g.ziel ? `${g.von}: ${tt("Artikel noch nicht verbunden")}` : `${g.von} → ${g.ziel}`}</b>
                     <span className="grow" />
                     <span className="kf-chip grau">{g.zeilen.length} {tt("Zeilen")} · {g.wochen.length} {tt("Wochen")}</span>
                     {kannSchreiben && <button className="btn-ghost sm" data-anker="mat.abgleich.vereinheitlichen"
-                      disabled={!!busy} onClick={() => vereinheitlichen(g)}>{tt("Vereinheitlichen")}</button>}
+                      disabled={!!busy} onClick={() => vereinheitlichen(g)}>{g.von === g.ziel ? tt("Verbinden") : tt("Vereinheitlichen")}</button>}
                   </div>
                 </div>
               ))}
