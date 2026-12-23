@@ -17,6 +17,7 @@ NEU = [
 TECH = [
  {"titel": "localStorage planspiel:ville_modi_besuch_1222 (ville-modi/stadt.jsx)", "grund": "Abdruck « seit deinem letzten Besuch » dieses Geräts, ohne fachliche Wirkung", "wo": [H + "plan1222/ville-modi/stadt.jsx:28"]},
  {"titel": "P.zurueck in belegeHoeren (ville-uploads/hoeren.js)", "grund": "hört, wenn die Seite wieder sichtbar wird (visibilitychange) ; schreibt nichts, nur der Name gleicht einer Porte", "wo": [H + "plan1222/ville-uploads/hoeren.js:28"]},
+ {"titel": "P.zurueck in hoeren (wirtschaft/frisch.js)", "grund": "hört, wenn die Seite wieder sichtbar wird (visibilitychange), und liest die Kosten neu ; schreibt nichts, nur der Name gleicht einer Porte", "wo": [H + "plan1222/wirtschaft/frisch.js:47"]},
 ]
 ids = {x["id"] for x in NEU}; tit = {x["titel"] for x in TECH}
 d["gestes"] = [x for x in d["gestes"] if x["id"] not in ids] + NEU
