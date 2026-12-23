@@ -4,7 +4,7 @@ import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 const S = vi.hoisted(() => ({ an: true }));
 vi.mock("../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => k === "ressourcen:platz_1223" && S.an }));
-import { Erklaerung, Kurz } from "../Platz1223.jsx";
+import { Erklaerung, Kurz, Spalten } from "../Platz1223.jsx";
 import { platzAn } from "../platz1223.js";
 
 const breite = (schmal) => vi.stubGlobal("window", { matchMedia: () => ({ matches: schmal }) });
@@ -21,5 +21,9 @@ describe("ressourcen:platz_1223", () => {
     breite(false); expect([html(), hinweis()]).toEqual(["<p>Karte</p>", "<p>Karte</p>"]);
     breite(true); S.an = false; expect([html(), hinweis()]).toEqual(["<p>Karte</p>", "<p>Karte</p>"]);
     S.an = true; vi.stubGlobal("window", {}); expect(html()).toBe("<p>Karte</p>");
+  });
+  it("Spalten : une table en fiches au téléphone, la table telle quelle sinon", () => {
+    const tab = h("table", null, h("tbody", null, h("tr", null, h("td", null, "10")))), s = () => r(h(Spalten, null, tab)), nackt = r(tab);
+    breite(true); expect(s()).toBe(`<div class="pz-spalten">${nackt}</div>`); breite(false); expect(s()).toBe(nackt); breite(true); S.an = false; expect(s()).toBe(nackt);
   });
 });

@@ -3,6 +3,7 @@
 //  Clé `ressourcen:platz_1223`, AUS par défaut (fiche docs/schalter/ressourcen-platz-1223.md). Seulement jusqu'à 40rem de large.
 //  AUS, ou au bureau : les enfants tels quels, aucun nœud de plus. Rien ne se perd : tout reste dans la page, derrière un toucher.
 // ============================================================
+import { useLayoutEffect, useRef } from "react";
 import { tt } from "../../i18n.js";
 import { usePlatz } from "./platz1223.js";
 import "./platz1223.css";
@@ -22,4 +23,17 @@ export function Kurz({ was, wert = "", ton = "", art = "", unten = false, childr
 export function Erklaerung({ children }) {
   if (!usePlatz()) return <>{children}</>;
   return <details className="pz" data-art="erklaerung" data-unten="true" data-anker="platz.erklaerung"><summary><b>{tt("So funktioniert es")}</b></summary><div className="pz-innen">{children}</div></details>;
+}
+
+/** Un tableau qui se lisait en glissant de côté : une fiche par ligne. Chaque case prend le nom de sa colonne (celui de l'en-tête, déjà traduit). */
+export function Spalten({ children }) {
+  const an = usePlatz(), ref = useRef(null);
+  useLayoutEffect(() => {   // à chaque rendu : une ligne ajoutée reçoit ses noms aussi
+    if (!an || !ref.current) return;
+    for (const t of ref.current.querySelectorAll("table")) {
+      const k = [...t.querySelectorAll("thead th")].map((h) => h.textContent.trim());
+      for (const z of t.querySelectorAll("tbody>tr")) [...z.children].forEach((td, i) => { if (k[i] && td.dataset.spalte !== k[i]) td.dataset.spalte = k[i]; });
+    }
+  });
+  return an ? <div className="pz-spalten" ref={ref}>{children}</div> : <>{children}</>;
 }
