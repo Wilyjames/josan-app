@@ -117,7 +117,7 @@ export const SORTE = Object.freeze({
 /** Une sorte du Planspiel qui n'est pas lue ne manque qu'à qui la porte : le Fuhrpark n'attend pas les Tankanfragen. Sans ligne ici : dite à tous. */
 const el = ["einsatzleiter"], fp = ["fuhrpark"], vw = ["verwaltung"], lnb = ["lnb"], kr = ["kraftstoff"];
 export const SORTE_BEI = Object.freeze({
-  "Niemand eingeteilt": el, "Stelle unbesetzt": el, "Zusage fehlt": el, "Zusage abgelehnt": el, "Absage gemeldet": el, "Schicht nicht beendet": el, Planänderung: el, "Kein passendes Fahrzeug": fp, "Fahrzeug benötigt": fp, "TÜV abgelaufen": fp, "Panne oder Schaden": fp,
+  "Niemand eingeteilt": el, "Stelle unbesetzt": el, "Zusage fehlt": el, "Zusage abgelehnt": el, "Absage gemeldet": el, "Schicht nicht beendet": el, Planänderung: el, "Kein passendes Fahrzeug": fp, "Fahrzeug benötigt": fp, "TÜV abgelaufen": fp, "Panne oder Schaden": [...fp, ...el],
   "Pflicht vor dem Einsatz": vw, "Nachweis abgelaufen": vw, "Antrag offen": vw, "Dokument-Auffälligkeit": [...vw, "qm"], "Leistungsnachweis fehlt": lnb, "Leistungsnachweis zu prüfen": lnb, "Rechnung fehlt": [...lnb, ...vw], "Tankbeleg fehlt": kr, "Tankanfrage offen": kr,
   Unterkunft: ["unterkunft"], "Material nicht bereit": ["material"], "Stunden ohne LV-Position": ["projektmanager"], "Aufgabe überfällig": ["teamleiter"], "Rolle ohne Recht": ["master"], Lohn: ["lohn"],
 });

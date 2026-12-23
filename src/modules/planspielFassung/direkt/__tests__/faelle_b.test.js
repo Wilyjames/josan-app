@@ -23,10 +23,10 @@ function welt(tag, { fakten = null, ohne = {}, vl = [] } = {}) {
   const FW = {
     WK, ORTP: {}, FAKT: FA, FEHLER: [], maMap, maName: (p) => (maMap.get(p) || {}).name || null, fzName: (x) => x, de, std: (m) => (m == null ? null : Math.round(m / 6) / 10), iso: (x) => (x ? new Date(x).toISOString() : null),
     bauId: (e) => (e ? 'schicht:' + e.split('|').slice(1).join('-') : null), elObj: () => null, obj: (dom, id) => ((BAU[dom] || { m: { objekte: [] } }).m.objekte.find((o) => o.id === id)) || null, ablaufKat: abl, ablaufMod: abl, ablaufLaeuft: () => abl('l', 1), fakten: (r, f = () => true) => FA.filter((x) => x.regel === r && f(x)), vl: (f) => vl.filter(f),
-    kandidaten: () => [], optVon: (r) => r.optionen, folgenVon: (r, s) => [s], kernR: () => leer, startF: (ort, was, stunden, zustand) => ({ ort, was, stunden, zustand }), ohneO: () => ({ text: 'Kein Vorschlag', gruende: [] }), kombi: () => null, wannSg: () => 'Mo', ge: (o) => (o && o.gesten) || [], WO, funktion: (r) => r, FP: null,
+    kandidaten: () => [], optVon: (r) => r.optionen, folgenVon: (r, s) => [s], kernR: () => leer, startF: (ort, was, stunden, zustand) => ({ ort, was, stunden, zustand }), ohneO: () => ({ text: 'Kein Vorschlag', gruende: [] }), kombi: () => null, wannSg: () => 'Mo', ge: (o) => (o && o.gesten) || [], WO, funktion: (r) => r, FP: { ereignisse: [] },
   }
   for (const [k, v] of Object.entries({ FW, BAU, ABL: { punkte: [], modelle: [] }, Q: { dossiers: { ketten: [] } }, WO, FUNKNAME: (r) => r, VERLAUF: { ereignisse: [] } })) K.werte.set(k, v)
-  return { K, FW, d, E: { entscheidungen: [], kandidaten: [], vertretung: [{ profil: 'a', vertretung: 'b' }, { profil: 'c', vertretung: null }], todos: [], FP: null } }
+  return { K, FW, d, E: { entscheidungen: [], kandidaten: [], vertretung: [{ profil: 'a', vertretung: 'b' }, { profil: 'c', vertretung: null }], todos: [], FP: { ereignisse: [] } } }
 }
 const bau = async (w) => faelleBauen({ K: w.K, FW: w.FW, H: hilfen(w.K, w.FW), E: w.E })
 const von = (r, s) => r.faelle.find((f) => f.sorte === s)
