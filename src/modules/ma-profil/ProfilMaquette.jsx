@@ -843,7 +843,7 @@ export default function ProfilMaquette({ me, name = "", data, lohn = [], setStam
     </section>);
   const sFg = (
     <section className="mx-card mx-pfs" id="pf-fg" data-anker="mitarbeiter-fahrgemeinschaft" key="fg">
-      <Kopf n="gruppe" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")} />
+      <Kopf n="gruppe" t={tt("MEINE FAHRGEMEINSCHAFT")} sub={tt(fgMeine.length || nurLesen ? "Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt." : "Mit wem du fährst, wann und wo ihr euch trefft. Du kannst nicht mitfahren? Schreib der Disposition im Team.")} />
       <div className="mx-pfs-b">
         {fgQ.isLoading ? <div className="mx-none">{tt("wird geladen …")}</div> : fgMeine.length ? fgMeine.map((f) => {
           const binFahrer = ich(f.fahrer), lebt = f.status === "Bestätigt" || f.status === "Problem";

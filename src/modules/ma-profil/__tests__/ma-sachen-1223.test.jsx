@@ -44,6 +44,10 @@ describe("Profil : chaque bouton répond, chaque ligne se comprend", () => {
   });
 });
 
+it("Fahrgemeinschaft : « Absagen bitte MIT Grund » seulement là où il y a un bouton pour absagen", () => {
+  expect(PROFIL).toMatch(/fgMeine\.length \|\| nurLesen \? "Mit wem du fährst[^"]*Absagen bitte MIT Grund[^"]*" : "[^"]*Schreib der Disposition im Team\."/);
+});
+
 describe("Meine Dokumente : une lecture tombée se dit", () => {
   it("erreur du serveur → « unlesbar » ; porte pas posée → pas de section ; sans l'option, comme avant", async () => {
     const { meineDokumente, DOK_UNLESBAR } = await import("../meineDokumente.js");

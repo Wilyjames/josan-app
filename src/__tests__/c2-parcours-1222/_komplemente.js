@@ -73,6 +73,8 @@ export const MA3_PROFIL = Object.freeze([
   Object.freeze(["{tt(\"Adresse\")}", "📍"]),
   Object.freeze(["{tt(\"Kontakt\")}", "☎"]),
   Object.freeze(["{tt(\"Baustelle\")}", "🏗"]),
+  Object.freeze(["fgMeine.length || nurLesen ? ", ""]),
+  Object.freeze([" : \"Mit wem du fährst, wann und wo ihr euch trefft. Du kannst nicht mitfahren? Schreib der Disposition im Team.\"", ""]),
   Object.freeze(["Diese Seite erklären", "Ersteinrichtung ansehen (erste Anmeldung)"]),
 ]);
 
