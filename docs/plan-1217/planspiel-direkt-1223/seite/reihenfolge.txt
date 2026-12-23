@@ -56,6 +56,7 @@ teile/c1-haus.js
 teile/c2-malen.js
 teile/c3-bild.js
 teile/c4-fenster.js
+menues.js
 bald.js
 teile/c5-tour.js
 teile/c7-zahlen.js
