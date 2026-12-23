@@ -257,3 +257,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 17:35, C2-ROLLEN16
 - **`c2/rollen16-1223` @ 48027e975cdd1ee5e7d46c15c8d7610249c33049 (PRÊT)**, remplace 8958395912e, contient h97b @ 940d76f1ef8 : fusion propre. Ja, Nein, Einspruch seulement par qui décide ; pause du réseau à l'Administrator. **Migrations dans l'ordre : 160000, 160100, 160200, puis 662000 en dernier.** Clés : `planspiel:rechte_1223` allumée ; `zwilling:ja_nur_zustaendige_1223` et `fix:aufgabe_wer_kann_1223` éteintes. Rouges voisins : 8, les mêmes sans moi. `prets/C2-ROLLEN16.md`.
+- einstellen, import de la liste : `efc3af258f2`, clé `stammdaten:liste_einlesen_1223` éteinte, aucune migration.

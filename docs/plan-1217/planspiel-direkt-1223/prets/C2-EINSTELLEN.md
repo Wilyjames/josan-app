@@ -82,3 +82,12 @@ Branche `c2/einstellen-1223`, base `reprise/c2-h96h-1223` @ c0a636e28fb. Je n'ai
 Tête : `ff6f059e3a1`, avec h97b déjà fusionnée. Conflits : `wirkung.js` (les deux imports), `fichenIndex.json` et `schalterManifest.json` (refaits par leurs scripts).
 
 **Constat, pas réparé** : 635 lignes « Meldung » montrent la Stufe 1 alors que le serveur en permet jusqu'à 4 ; 49 montrent 4 et agissent à 2. L'affichage et l'effet ne lisent pas la même règle.
+
+## La liste « Fehlende Daten » revient dans l'app : `efc3af258f2`
+- Clé `stammdaten:liste_einlesen_1223`, éteinte. À allumer quand le Chef a rendu la liste. Aucune migration.
+- Fichier choisi, « Das ändert sich », un Ja par feuille, « Rückgängig ». Tout s'écrit par les fonctions qui existent.
+- Jamais seul : un départ, un contrat déjà posé et différent, l'archivage d'une Baustelle.
+- `probe.bett` et `probe.wechsel` vont dans les Standardwerte (20261223150400 posée d'abord).
+- « Rückgängig » remet la date d'un Nachweis, pas son contrôle : il faut contrôler de nouveau.
+- Tests : fichier d'essai inventé, 9 épreuves, UTC et Berlin, vrai navigateur (1440 et 390, clair et sombre). Pas fait : le vrai fichier, la vraie base, l'app montée.
+- Rouges déjà sur h97b seul (bd60144d1ef) : 11 dans `planspiel1215/host` et `zwillingRegler`, 6 dans `e2-stammdaten-gleiches-dom`, `e1-msgs`, `e1-maplan`, `k1676` ②, `rev-verlauf-n26`.
