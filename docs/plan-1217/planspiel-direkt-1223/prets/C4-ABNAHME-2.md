@@ -1,10 +1,20 @@
 # C4-ABNAHME-2 · ligne 45 · Accord ≠ faisabilité, en direct
 
-EN COURS · **K8 accepté sur la page : 18/18 verts** · « In der App übernehmen » éprouvé : 6 défauts pour C2-UEBERNEHMEN · c4/direkt-abnahme2-1223 @ a46609b0515
+EN COURS · K8 : départ fermé 18/18, **« Geklärt (Probe) » 0/4, pas encore accepté** · « In der App übernehmen » éprouvé : 6 défauts pour C2-UEBERNEHMEN · c4/direkt-abnahme2-1223 @ 57fd31f419a
 
-## 1. Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : accepté sur la page
+## 1. Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
 Page V2 · 23.12.2026 02:33 · 61f403e2, `muster` anonyme, 1440 et 390 : `abfahrt.mjs` **10/10**, `abfahrt-uebernahme.mjs` **8/8** (avant : 2/10 et 2/8). Lit, véhicule, trajet : « Abfahrt gesperrt » avec la raison, personne ne bouge, aucune heure ne revient ; tout est réuni : le départ s'ouvre.
+Rejoué sur V2 · 23.12.2026 02:37 · e52998ea : toujours 10/10 et 8/8.
+
+**Ce que ces épreuves ne voyaient pas (`geklaert-probe.mjs`, 1440 et 390 : 0/4), pour K8 :**
+1. Après « Geklärt (Probe) », **le point disparaît de la fenêtre**. Le lit manquant n'est plus écrit que dans le Protokoll.
+2. La fenêtre dit alors en vert **« 16 Std. sicher (zugesagt und geklärt) »** et « Zugesagt in der Probe », sans dire que cela repose sur une hypothèse.
+3. « Direkt vor dem Ja geprüft : … Unterkunft » reste vert, même quand l'Unterkunft est ouverte : « geprüft » se lit comme « en ordre ».
+
+Attendu : le point reste affiché, « Unterkunft: als geklärt angenommen (Probe) » avec sa raison et un moyen de revenir en arrière ; les heures s'appellent par exemple « sicher, wenn die Annahmen stimmen (Probe) ».
+La version finale de K8 (durée de trajet estimée, défaut de projet) sera rejouée avec les trois épreuves.
+
 À savoir : dans la Probe, « Geklärt » lève aussi un véhicule bloqué, pas seulement un point à confirmer (lu dans le code, pas essayé). Le trajet inconnu, lui, ne se lève jamais.
 **Reste : l'app montée en direct**, qui n'existe pas encore.
 
