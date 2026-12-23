@@ -1,13 +1,13 @@
 // ============================================================
 //  PLANSPIEL-FASSUNG, DIRECT : LA FENÊTRE DE LECTURE D'UN PASSAGE (C2-VITESSE-SERVEUR, 23.12.2026).
 //
-//  Un passage lit la même chose des dizaines de fois (une maison après l'autre, une personne après l'autre) : sur le monde du
-//  banc, 1 084 requêtes dont 822 déjà faites, à l'identique, quelques secondes plus tôt. Tant que la fenêtre est ouverte, une
-//  lecture identique (adresse, corps, session, en-têtes) ne part qu'UNE fois : la réponse sert à tout le passage. C'est aussi
-//  plus juste : tout un passage voit le même état de la base.
+//  Un passage lit la même chose des dizaines de fois (une maison après l'autre, une personne après l'autre). Tant que la fenêtre
+//  est ouverte, une lecture identique (adresse, corps, session, en-têtes) ne part qu'UNE fois : la réponse sert à tout le passage.
+//  Mesuré dans Chromium, 27 Teile, monde inventé : 531 à 575 requêtes sans elle, 218 à 302 avec. C'est surtout la base et le
+//  téléphone qui y gagnent : au bureau, avec une base qui répond en parallèle, le passage n'est plus court que de 0,1 à 0,5 s.
 //
 //  Ce qui n'est jamais resservi :
-//   . une écriture : elle part, et tout ce qui est gardé est oublié, à son départ et à son retour ;
+//   . une écriture : elle part, et tout ce qui est gardé est oublié, à son départ et à son retour (une seule exception, plus bas) ;
 //   . une réponse qui n'est pas 2xx, un rejet du réseau : le suivant redemande ;
 //   . une réponse de plus de FENSTER_MS, ou d'une autre session (le jeton est dans la clé) ;
 //   . rien après un événement temps réel (les trois canaux de l'app passent par `frischEreignis`), et rien après `zu()`.
@@ -24,6 +24,12 @@ export const FENSTER_LESER = Object.freeze(["client_fehler_uebersicht", "dokumen
   "zwilling_ersatz_offene", "zwilling_frist_wirkung", "zwilling_fristen_wirksam", "zwilling_hebel_rejeu", "zwilling_katalog_stand", "zwilling_kette_woche_spanne", "zwilling_regler_ziel",
   "zwilling_vorausblick_fakten", "kv_tabellen_lesen_versioniert", "netz_zwilling_verlauf"])
 const LESER = new Set(FENSTER_LESER), liest = (name) => istLeseRpc(name) || LESER.has(name)
+
+// L'app prépare ses Aufträge en arrière-plan, un par un (39 au démarrage sur le banc) : cette écriture-là ne touche que la table zwilling_auftraege.
+// Le magasin, les semaines et les documents déjà lus restent justes ; tout le reste est oublié. Prouvé sur le corps des fonctions (banc PGlite).
+export const SCHREIBT_NUR_AUFTRAG = Object.freeze(["zwilling_auftrag_anlegen"])
+export const OHNE_AUFTRAG = Object.freeze(["kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_lesen", "app_state_eigen_viele_lesen", "plan_wochen_lesen", "dokumente_koepfe_stand_seit", "tagesbericht_team", "lohnkosten_je_baustelle"])
+const bleibt = new RegExp(`/rest/v1/(app_state|plan_wochen|rpc/(${OHNE_AUFTRAG.join("|")}))(\\?| |$)`), nurAuftrag = (u) => { const m = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(String(u || "")); return !!m && SCHREIBT_NUR_AUFTRAG.includes(m[1]) }
 
 const offen = new WeakMap()   // client.rest → fenêtre
 const kopfText = (h) => {
@@ -55,7 +61,8 @@ export function leseFensterAuf(sb, { jetzt = Date.now } = {}) {
       const k = leseSchluessel(u, o)
       if (k == null) {
         z.netz++; if (istLesend(u, o)) return echt(u, o)
-        vergessen(); const p = echt(u, o); if (p && typeof p.then === "function") p.then(vergessen, vergessen); return p
+        const weg = nurAuftrag(u) ? () => { for (const x of [...merk.keys()]) if (!bleibt.test(x)) merk.delete(x) } : vergessen
+        weg(); const p = echt(u, o); if (p && typeof p.then === "function") p.then(weg, weg); return p
       }
       let e = merk.get(k)
       if (e && jetzt() - e.seit > FENSTER_MS) { merk.delete(k); e = null }
