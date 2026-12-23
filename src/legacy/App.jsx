@@ -2372,7 +2372,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       //    dans la file est REBASÉE sur la réponse (fusion à trois voies) et
       //    replanifiée — ni elle ni le collègue ne se perdent (planAntwortUebernehmen.js).
       // ② Ce que la fusion n'a PAS tranché va à l'écran, jamais au hasard.
-      const kl=r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null;const ko=umbasierteKonflikte(tag,(kl&&kl.liste)||[]);setPlanKonflikte(ko.length?{tag,liste:ko}:null);   // K07.1 : les conflits du rebasage restent ouverts jusqu'au choix (W2 ②)
+      const kl=r&&r.konflikte&&r.konflikte.length?{tag,liste:r.konflikte}:null;const ko=umbasierteKonflikte(tag,(kl&&kl.liste)||[]);setPlanKonflikte(v=>ko.length?{tag,liste:ko}:v&&v.tag!==tag&&umbasierteKonflikte(v.tag).length?v:null);   // K07.1 : les conflits du rebasage restent ouverts jusqu'au choix (W2 ②)
       planHinweiseMelden(r&&r.hinweise,tag,toast);planSchreibGemeldet(tag,null,r);return r;},   /* n°1021 : ce que la file a rendu, pour la porte de l assistant (témoin, n écrit rien) */
     // S10, confirmation du 05.09 au soir : `schreiben` passe par le RÉSEAU, et
     // une requête lancée pendant `pagehide` meurt avec la page. Le NOTAIRE, lui,

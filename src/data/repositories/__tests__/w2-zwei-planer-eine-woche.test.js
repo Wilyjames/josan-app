@@ -420,3 +420,49 @@ describe("W2 ③ « wer plant gerade »", () => {
     expect(w.tisch.get(KEY).version).toBe(v);
   });
 });
+
+// ------------------------------------------------------------
+//  23.12.2026 · A1 — la question reste posée jusqu'à la réponse (lib/planKonfliktOffen1223.js).
+// ------------------------------------------------------------
+describe("A1 — « Meine behalten » ne disparaît pas sans réponse", () => {
+  const FELD = "blocks.0.days.1.uhrzeit";
+  /** A écrit 06:00, B 22:00, dans la même case du Kasten « Nordstrecke » : B a un conflit ouvert. */
+  const streit = async () => {
+    w.saeen(KEY, SAAT); const A = await sitzung(), B = await sitzung();
+    const wa = await A.repo.readWeek(TAG), wb = await B.repo.readWeek(TAG);
+    wa.blocks[0].days[1].uhrzeit = "06:00"; wb.blocks[0].days[1].uhrzeit = "22:00";
+    await A.repo.writeWeekZusammengefuehrt(TAG, wa); const r = await B.repo.writeWeekZusammengefuehrt(TAG, wb);
+    return { A, B, woche: r.woche };
+  };
+  const mit = async (X, f) => { const x = await X.repo.readWeek(TAG); f(x); return X.repo.writeWeekZusammengefuehrt(TAG, x); };
+
+  it("une saisie ailleurs ne le ferme pas, et la réponse s'exécute encore", async () => {
+    const { B, woche } = await streit(); woche.blocks[1].days[4].kunde = "Tunnel Süd"; await B.repo.writeWeekZusammengefuehrt(TAG, woche);
+    expect(B.repo.offeneKonflikte(TAG)).toMatchObject([{ pfad: FELD, meins: "22:00", server: "06:00" }]);
+    expect((await B.repo.planKonfliktWahlSetzen(TAG, FELD, "meins", null)).gesetzt).toBe(true);
+    expect(w.lies(KEY).blocks[0].d[1][0]).toBe("22:00"); expect(B.repo.offeneKonflikte(TAG)).toEqual([]);
+  });
+  it("un Kasten inséré devant : la réponse va dans le bon Kasten", async () => {
+    const { A, B } = await streit(); await mit(A, (x) => x.blocks.unshift(neuerKasten("N", "Werkstatt"))); await mit(B, (x) => { x.blocks[2].days[4].kunde = "Tunnel Süd"; });
+    const [k] = B.repo.offeneKonflikte(TAG); expect(k.pfad).toBe("blocks.1.days.1.uhrzeit"); await B.repo.planKonfliktWahlSetzen(TAG, k.pfad, "meins", null);
+    const nach = await A.repo.readWeek(TAG); expect(titel(nach)).toEqual(["Werkstatt", "Nordstrecke", "Südtunnel"]); expect(nach.blocks.map((b) => b.days[1].uhrzeit)).toEqual(["", "22:00", ""]);
+  });
+  it("la même case ressaisie vaut réponse ; le collègue qui change encore met « gespeichert » à jour", async () => {
+    const eins = await streit(); await mit(eins.A, (x) => { x.blocks[0].days[1].uhrzeit = "07:00"; }); await mit(eins.B, (x) => { x.blocks[1].days[4].kunde = "Tunnel Süd"; });
+    expect(eins.B.repo.offeneKonflikte(TAG)).toMatchObject([{ meins: "22:00", server: "07:00" }]);
+    await mit(eins.B, (x) => { x.blocks[0].days[1].uhrzeit = "21:00"; }); expect(eins.B.repo.offeneKonflikte(TAG)).toEqual([]); expect(eins.B.P.planRejeuOffen()).toEqual([]);
+  });
+  it("page rechargée sans réponse : le bandeau nomme la case et les deux valeurs, une fois ; la page au panneau ne le dit pas deux fois", async () => {
+    const { B } = await streit(); expect(B.P.planRejeuOffen()).toEqual([]);
+    const C = await sitzung(), [z, ...rest] = C.P.planRejeuOffen(); expect(rest).toEqual([]);
+    expect(z).toMatchObject({ tag: TAG, erneut: false }); expect(z.text).toContain("Nordstrecke, Di: deine Eingabe „22:00“ wurde nicht übernommen, gespeichert ist „06:00“");
+    C.P.planRejeuVerstanden(TAG); expect(C.P.planRejeuOffen()).toEqual([]); expect((await sitzung()).P.planRejeuOffen()).toEqual([]);
+  });
+  it("une réponse donnée, rien n'est redit après un rechargement", async () => {
+    const { B } = await streit(); await B.repo.planKonfliktWahlSetzen(TAG, FELD, "server", null); expect((await sitzung()).P.planRejeuOffen()).toEqual([]);
+  });
+  it("le Kasten a disparu : la question se ferme, et c'est dit tout de suite", async () => {
+    const { A, B } = await streit(); await mit(A, (x) => x.blocks.splice(0, 1)); await mit(B, (x) => { x.blocks[0].days[4].kunde = "Tunnel Süd"; });
+    expect(B.repo.offeneKonflikte(TAG)).toEqual([]); expect(B.P.planRejeuOffen()[0].text).toContain("Nordstrecke, Di: deine Eingabe „22:00“ wurde nicht übernommen");
+  });
+});
