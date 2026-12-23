@@ -20711,6 +20711,37 @@
       }
      ],
      "quelle": "D2"
+    },
+    {
+     "nr": 7,
+     "titel": "Art des Auftrags und Vertragspriorität setzen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Art des Auftrags und Vertragspriorität setzen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "gesteId": "projekte.vertragsdatenSpeichern",
+     "geste": "src/modules/projekte/vertragsdaten.js:97",
+     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "meldet": [
+      {
+       "art": "text",
+       "typ": "Gespeichert.",
+       "an": [],
+       "beleg": "src/modules/projekte/components/ProjektAuftrag.jsx:35"
+      }
+     ],
+     "quelle": "D2"
     }
    ],
    "weiter": [
@@ -53011,38 +53042,6 @@
      "bereich": "plan",
      "recht": "chemin du fichier",
      "rechtZeile": "src/lib/roles.js:1096",
-     "ausloeser": {
-      "art": "klick"
-     },
-     "quelle": "scanner"
-    }
-   ]
-  },
-  {
-   "id": "projekte_vertragsdaten",
-   "name": "Vertragsdaten",
-   "profil": "projektmanager",
-   "ausloeser": "Ein Geste im Schirm ProjektAuftrag.jsx",
-   "schritte": [
-    {
-     "nr": 1,
-     "titel": "Vertragsdaten: Vertragsdaten Speichern",
-     "kennung": [
-      {
-       "funktion_id": null,
-       "titel": "Vertragsdaten: Vertragsdaten Speichern"
-      }
-     ],
-     "profil": "projektmanager",
-     "auch": [
-      "statistiker"
-     ],
-     "gesteId": "scan.src/modules/projekte/vertragsdaten.js:91",
-     "geste": "src/modules/projekte/vertragsdaten.js:91",
-     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
-     "bereich": "projekte",
-     "recht": "module",
-     "rechtZeile": "src/lib/roles.js:1574",
      "ausloeser": {
       "art": "klick"
      },

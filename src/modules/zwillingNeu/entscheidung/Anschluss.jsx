@@ -76,7 +76,7 @@ export default function EntscheidungenNeu({ profil: gegeben = null, porten = ECH
   return (
     <>
       {N.meldung}
-      <Entscheidungen stand={stand} gemacht={gemacht} luecken={lueckenVon(B.ENTSCHIEDEN)} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
+      <Entscheidungen stand={stand} gemacht={gemacht} luecken={lueckenVon(B.ENTSCHIEDEN)} dossiers={dossiers} nehmen={N.nehmen} um={B.alt && gelesen ? zeitText(gelesen) : ""} standUm={gelesen ? zeitText(gelesen) : ""} onZiel={N.ziel} />
       {weiteres && ansichtenVon(profil).includes("gfcockpit") ? <details className="zne-mehr" data-anker="zne.bisher" onToggle={(ev) => { if (ev.currentTarget.open) setMehr(true); }}><summary>{tt(weiteresTitel)}</summary>{mehr ? weiteres() : null}</details> : null}
       {N.blatt}
     </>

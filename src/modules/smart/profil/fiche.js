@@ -113,6 +113,7 @@ export const PROFIL_FICHE = Object.freeze({
       Z("belege", "Tankbelege fehlen", "fuel", R("beleg_fehlt")),
       Z("salden", "Konten im Minus", "fuel", C("saldenOffen"), { gut: "Kein Konto ist im Minus" }),
       Z("tank_doppelt", "Tankgeld zweimal für dieselbe Schicht", "fuel", C("tankDoppelt"), { gut: "Jede Schicht hat nur ein Tankgeld" }),
+      Z("tank_auffaellig", "Verbrauch passt nicht zur Strecke oder zum Beleg", "fuel", C("tankAuffaellig"), { gut: "Kein Verbrauch fällt auf" }),
       Z("beleg_doppelt", "Tankbeleg sieht aus wie ein anderer", "fuel", C("belegDoppelt"), { gut: "Kein Beleg ist doppelt" })],
     abend: [Z("eilig", "Tankanfragen für heute und morgen", "fuel", C("tankEilig")), Z("belege", "Tankbelege fehlen", "fuel", R("beleg_fehlt"))],
     auftraege: ["fuel-a1", "fuel-a2", "fuel-a4"],

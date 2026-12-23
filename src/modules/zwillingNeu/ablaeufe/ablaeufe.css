@@ -63,3 +63,8 @@ button.abn-kasten{cursor:pointer}
 .shell .content:has(.abn-rahmen) .zentrale.zentrale .zentrale-glieder{padding:0;border:0}}
 /* la question « Weitergeben » passe au-dessus de la surface qui ouvre la carte : ses boutons reçoivent le doigt */
 .abn [data-anker="abn.weitergeben"] { position: relative; z-index: 2; }
+/* les réponses : le nom à gauche, la réponse à droite, sans boîte */
+.abn-fragen{display:flex;flex-direction:column;gap:.25rem;margin:0;font-size:var(--fs-md);line-height:1.4}
+.abn-fragen>div{display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.5rem}
+.abn-fragen dt{color:var(--zn-leise)}
+.abn-fragen dd{margin:0;overflow-wrap:anywhere}

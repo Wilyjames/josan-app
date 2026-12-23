@@ -7,6 +7,7 @@
 //  ④ gardes : aucun motif d'absence affiché, pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, aucune écriture ;
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
+import { SPERRE_COMMITS_APP } from "../../../../../__tests__/c2-sperre-app-1223/_komplemente.js";   // C2-SPERRE 23.12
 import { VERBUNDEN_COMMITS_APP } from "../../../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js";
 import { TEXTE_APP, TEXTE_COMMITS_APP } from "../../../../../__tests__/texte-1223/_komplemente.js";
 import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSmart/__tests__/_komplemente.js";
@@ -188,6 +189,8 @@ describe("concept 10.5 · ④ gardes", () => {
       ["ae1f0fa9d848c36df6955f3947e95b8f52a40ad7", "e808267100377397b16e365b28b08f51be42f434"],   // CSS-BUERO lots 1 et 2
     ];
     for (const [hin, zurueck] of HIN_UND_ZURUECK) expect(git("diff", "--name-only", `${hin}^`, zurueck, "--", ...EPINGLES).trim(), `aller-retour ${hin} … ${zurueck}`).toBe("");
+    // C4-ABNAHME-3 (23.12) : la porte des automates, posée puis déplacée d'une ligne ; les deux commits nommés, l'écriture finale prouvée à l'octet par sa liste fermée
+    const AUTOMATIK_COMMITS_APP = ["83d8378b484", "3d8cdf88660"].map((x) => git("rev-parse", `${x}^{commit}`).trim());
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté
@@ -201,6 +204,8 @@ describe("concept 10.5 · ④ gardes", () => {
       if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
       if (eltern.length === 1 && TEXTE_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S2 · Texte 23.12 : même règle
       if (eltern.length === 1 && VERBUNDEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S4-VERBUNDEN 23.12 : même règle
+      if (eltern.length === 1 && AUTOMATIK_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // C4-ABNAHME-3 23.12 : même règle, liste finale dans vorAutomatik
+      if (eltern.length === 1 && SPERRE_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // C2-SPERRE 23.12 : même règle
       if (eltern.length === 1 && HIN_UND_ZURUECK.some((x) => x.includes(c))) continue;
       if (eltern.length === 1) throw new Error(`NON PROUVÉ : le commit ${c} (hors fusion, hors lot) touche MaHeute.jsx / App.jsx : ligne inattribuable`);
       if (eltern.length > 2) throw new Error(`NON PROUVÉ : la fusion ${c} a ${eltern.length} parents (pas de cas attendu)`);
