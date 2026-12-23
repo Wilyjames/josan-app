@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import * as F from "../../../data/backendFlag.js";
+import { wocheNeuVerankern } from "../../../lib/ladeplan.js";
 import { emptyBlock } from "../../../lib/woche.js";
 import { SAKRA_GSMR_AUTO, gsmrAutoAbgleich } from "../../../lib/sakraGsmr.js";
 import { leereZeile } from "../logic.js";
@@ -70,5 +71,30 @@ describe("Échap sur les feuilles d'un Kasten", () => {
   it("les quatre feuilles sont branchées sur une ancre qui existe", () => {
     const liste = /useBogenEscape\(\[(.*?)\]\);/.exec(APP)[1]; const anker = [...liste.matchAll(/\["([^"]+)"/g)].map((m) => m[1]);
     expect(anker).toHaveLength(4); for (const a of anker) expect(APP).toContain(`<div className="modal-bg" data-anker="${a}"`);
+  });
+});
+
+describe("« + Woche » et « Woche kopieren » montrent la semaine créée", () => {
+  const stueck = (von, bis) => { const a = APP.indexOf(von); expect(a).toBeGreaterThan(0); return APP.slice(a, APP.indexOf(bis, a) + bis.length); };
+  const W = (tag, monday) => ({ tag, monday, blocks: [] });
+  // Le vrai corps de `addWeek` et le vrai effet de ré-ancrage, sur un état en mémoire.
+  function anlegen(weeks, wi, montag, tag) {
+    const st = { data: { weeks, stammdaten: {} }, wi }; const verankerRef = { current: weeks };
+    const setWi = (x) => { st.wi = typeof x === "function" ? x(st.wi) : x; };
+    const umfeld = { setData: (f) => { st.data = f(st.data); }, setWi, verankerRef, frisch: { current: { weeks } }, jahrFrei: { current: montag }, kastenKarte: () => ({}), JAHR_MIN: 2000, JAHR_MAX: 2099,
+      weekTagFor: () => tag, normSd: (x) => x, persistAll: async () => {}, toast: () => {}, tt: (x) => x };
+    const koerper = stueck("const addWeek=(mondayStr)=>{", 'return created?"ok":"existiert";};');
+    new Function(...Object.keys(umfeld), `${koerper} return addWeek(${JSON.stringify(montag)});`)(...Object.values(umfeld));
+    const effekt = stueck("const nach=(data&&data.weeks)||null;const vor=verankerRef.current;", "setWi(i=>wocheNeuVerankern(vor,nach,i));");
+    new Function("data", "verankerRef", "setWi", "wocheNeuVerankern", effekt)(st.data, verankerRef, setWi, wocheNeuVerankern);
+    return st.data.weeks[st.wi].tag;
+  }
+  it("à la fin de la liste, comme entre deux semaines", () => {
+    const a = W("A", "2026-12-14T00:00:00.000Z"), b = W("B", "2026-12-21T00:00:00.000Z"), d = W("D", "2027-01-04T00:00:00.000Z");
+    expect(anlegen([a, b, d], 0, "2027-01-11", "E")).toBe("E");
+    expect(anlegen([a, b, d], 0, "2026-12-28", "C")).toBe("C");
+  });
+  it("la copie passe par le même geste", () => {
+    expect(stueck("const copyWeek=(", 'toast("Woche kopiert')).toContain("verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===tag));");
   });
 });

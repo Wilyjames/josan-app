@@ -2613,7 +2613,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       const nd={weeks,stammdaten:d?.stammdaten||normSd({mitarbeiter:[]})};
       persistAll(nd,{tags:[w.tag],stammdaten:!d?.stammdaten}).catch(e=>{console.warn("[plan] Woche nicht angelegt",e);
         toast((e&&e.message)||tt("Speichern fehlgeschlagen"),"err");});
-      setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
+      verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===w.tag));return nd;});
     return created?"ok":"existiert";};
   // n°105 : « ce n'est plus nécessaire d'importer le Einsatzplan — la
   // Disposition se fait directement dans l'application. » Le démarrage à
@@ -2716,7 +2716,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       details:{quelle:src.tag,ziel:tag,kaesten:blocks.length,
         // A13 : la trace dit AUSSI qui n'est pas venu, et pourquoi.
         abgewiesen:abgewiesen.map(a=>({name:a.name,block:a.block,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
-    setWi(weeks.findIndex(x=>x.tag===tag));
+    verankerRef.current=weeks;setWi(weeks.findIndex(x=>x.tag===tag));
     toast("Woche kopiert → "+tag+(refus?" · "+refus:""),refus?"warn":undefined);return nd;});};
 
   const loadFile=(f)=>{const rd=new FileReader();
