@@ -18,6 +18,22 @@ export function stoppAus(r) {
   return { gelesen: true, gestoppt: new Set(ids), seit: Object.fromEntries(ids.map((d) => [d, (r.gestoppt[d] && r.gestoppt[d].seit) || null])), darf: r.darf === true };
 }
 
+/** Ce qu'un Stopp n'arrête PAS (23.12, Z2 et Z5, lu dans les fonctions du serveur). Une seule phrase pour tous les écrans.
+ *   · un ordre déjà préparé : vernetzung_tick le rend « faellig » et ausfuehren.js l'exécute, sans relire le Stopp. AUFTRAEGE_HALTEN passera à
+ *     vrai avec le changement d'ausfuehren.js (zwilling_auftrag_einmal_reservieren, 20261223205000), pas avant ;
+ *   · le moteur du Netz (netz:motor_1201) : il ne lit le Stopp qu'avec 20261223206000 et zwilling:nach_planspiel_1223 (`netzHaelt`), et alors
+ *     seulement celui de « netz » ou de « projekte » ; il propose encore, il ne fait plus rien seul ;
+ *   · les tâches à l'heure. `bereich` null : tous les Bereiche. */
+export const NETZ_MOTOR_SCHALTER = "netz:motor_1201";
+export const AUFTRAEGE_HALTEN = false;
+export function stoppWeiter({ bereich = null, motor = true, netzHaelt = false } = {}) {
+  const netz = !motor ? "" : !netzHaelt ? "Auch die Tages-Abläufe im Netz laufen weiter." : !bereich || bereich === "netz" ? "Die Tages-Abläufe im Netz schlagen nur noch vor."
+    : bereich === "projekte" ? "Die Tages-Abläufe der Projekte schlagen nur noch vor." : "Die Tages-Abläufe im Netz laufen weiter: Die stoppst du unter „Abläufe & Netz“.";
+  return [AUFTRAEGE_HALTEN ? "" : "Was er schon vorbereitet hat, läuft trotzdem, bis du widersprichst.", netz, "Feste Erinnerungen kommen weiter."].filter(Boolean).join(" ");
+}
+/** Ce qu'un Stopp fait, avant le « Ja ». */
+export const stoppWas = (o) => `Der Zwilling beginnt in diesem Bereich nichts Neues. Die Einstellungen bleiben gespeichert. ${stoppWeiter(o)}`;
+
 /** Le Grund (facultatif, ≤ 300) : « Stopp <Bereich>: … » / « Wieder gestartet <Bereich>: … ». */
 export const stoppGrund = (art, name, grund) => `${art === "start" ? "Wieder gestartet" : "Stopp"} ${name}: ${String(grund == null ? "" : grund).trim()}`.trim().slice(0, 300);
 

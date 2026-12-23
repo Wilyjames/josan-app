@@ -7,7 +7,7 @@ import { readFromKarte } from "../../../lib/schalterKarte.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { pupitreLesen } from "../../planspiel1215/lesen/pupitre.js";
 import { pupitreGen } from "../../planspiel1215/lesen/katalogD1Schalter1222.js";
-import { stoppAus } from "../../planspiel1215/host/pupitre/stopp.js";
+import { stoppAus, NETZ_MOTOR_SCHALTER } from "../../planspiel1215/host/pupitre/stopp.js";
 import { tagVon, montagVon } from "./zeit.js";
 
 export const FUNKTION = "zwilling_schirm_steuerung_lesen", TEILE = Object.freeze(["stopp", "stufen", "pult"]), OHNE = Object.freeze(["PGRST202", "42883", "22023"]), GRENZE = 200;
@@ -27,8 +27,10 @@ export function flach(a) {
 export function ausServer(r, { karte = null, gen = null } = {}) {
   const pult = pupitreLesen({ gen, karte, ablaufStufen: obj(r.stufen) ? { stufen: r.stufen, darf: r.darf === true } : null, autopilot: obj(r.bereiche), auftraege: null,
     netzVerlauf: Array.isArray(r.netz) ? { stufen: r.netz } : null, namen: DROLE_LABEL });
-  return { pult, darf: r.darf === true, stopp: stoppAus(r.stopp), stoppRoh: r.stopp || null, woche: obj(r.woche), heute: obj(r.heute), verlauf: Array.isArray(r.verlauf) ? r.verlauf : null, gelesenAm: r.gelesen_am || null };
+  return { pult, darf: r.darf === true, stopp: stoppAus(r.stopp), stoppRoh: r.stopp || null, woche: obj(r.woche), heute: obj(r.heute), verlauf: Array.isArray(r.verlauf) ? r.verlauf : null, gelesenAm: r.gelesen_am || null, ...motoren(karte) };
 }
+/** Ce que d'autres clés disent : le moteur du Netz tourne-t-il à côté (un Stopp ne l'arrête pas) ; les Tankbelege partent-ils seuls. null = clés pas lues. */
+export const motoren = (karte) => ({ netzMotor: karte ? karte[NETZ_MOTOR_SCHALTER] === "an" : null, tankAllein: karte ? karte["autopilot:geld_1214"] === "an" : null });
 
 /** La liste d'aujourd'hui (200 au plus) → la semaine et le jour ; null si elle ne remonte pas jusqu'à lundi. */
 export function ausListe(liste, jetzt) {
@@ -48,7 +50,7 @@ export function ausListe(liste, jetzt) {
 export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, jetzt = () => new Date() } = {}) {
   let k; try { k = karte(); } catch { k = null; }
   const r = await rpc(FUNKTION, { p_teile: [...TEILE] });
-  if (obj(r) && r.form === 1 && r.teile) return ausServer(flach(r), { karte: k, gen: gen() });
+  if (obj(r) && r.form === 1 && r.teile) return { ...ausServer(flach(r), { karte: k, gen: gen() }), netzHaelt: true };   // la partie « pult » (20261223208000) vient après 20261223206000 : le moteur du Netz lit alors le Stopp
   if (!r || !OHNE.includes(r.code)) return { fehler: true, code: (r && r.code) || "" };
   return alt({ rpc, karte: k, gen: gen(), jetzt: jetzt() });
 }
@@ -58,5 +60,5 @@ export async function altLesen({ rpc = rpcEcht, karte, gen, jetzt }) {
   const { pultRohLesen } = await import("../../planspiel1215/host/pupitre/pupitreDaten.js");
   const [roh, stopp, regler] = await Promise.all([pultRohLesen({ profil: "chefin" }), rpc("zwilling_bereich_stopp_lesen", {}), rpc("zwilling_regler_lesen", {})]);
   const pult = pupitreLesen({ ...roh, karte, gen, namen: DROLE_LABEL }), v = obj(regler) && Array.isArray(regler.verlauf) ? regler.verlauf.filter((x) => x.art === "autonomie") : null;
-  return { pult, darf: pult.darf === true, stopp: stoppAus(stopp), stoppRoh: stopp, ...ausListe(roh.auftraege, jetzt), verlauf: v, gelesenAm: new Date(jetzt).toISOString() };
+  return { pult, darf: pult.darf === true, stopp: stoppAus(stopp), stoppRoh: stopp, ...ausListe(roh.auftraege, jetzt), verlauf: v, gelesenAm: new Date(jetzt).toISOString(), ...motoren(karte) };
 }

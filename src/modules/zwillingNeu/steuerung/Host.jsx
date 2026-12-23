@@ -16,7 +16,8 @@ import Steuerung from "./Steuerung.jsx";
 
 export const NEU_MS = 60000;
 const RUECK = Object.freeze({ kein_recht: "Das darfst du nicht zurücknehmen.", vergeben: "Jemand nimmt das gerade zurück.", ohne_rueckweg: "Dieser Schritt lässt sich nicht zurücknehmen.", nicht_ausgefuehrt: "Das ist schon zurückgenommen." });
-const AUFTRAEGE = Object.freeze({ kann: (a) => { const g = a && gesteVon(a.geste); return !!(g && g.rueckgaengig); }, zurueck: (a) => rueckgaengigMachen(a) });
+const AUFTRAEGE = Object.freeze({ laden: () => import("../../../lib/vernetzung/lauf.js").then((m) => m.wirkungLaden()),   // les gestes ne sont enregistrés que là : sans eux, on ne sait pas encore
+  kann: (a) => { const g = a && gesteVon(a.geste); return g ? !!g.rueckgaengig : null; }, zurueck: (a) => rueckgaengigMachen(a) });
 const hoerenEcht = (f) => zwillingEchtzeit(f, { an: () => true });
 
 export default function Host({ lesen = steuerungLesen, porten = null, hoeren = hoerenEcht, auftraege = AUFTRAEGE, jetzt = () => new Date().toISOString(), meinsAuf = null, bisher = null }) {
@@ -33,6 +34,8 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
     frisch(); const ab = hoeren(neu), t = setInterval(neu, NEU_MS); document.addEventListener("visibilitychange", neu);
     return () => { ab(); clearInterval(t); document.removeEventListener("visibilitychange", neu); lauf.current += 1; };
   }, [frisch, hoeren, alt]);
+  const getan = !!(d && d.heute && Array.isArray(d.heute.liste) && d.heute.liste.some((a) => a.status === "ausgefuehrt")), [, gestenDa] = useState(false);
+  useEffect(() => { let lebt = true; if (getan && auftraege.laden) auftraege.laden().then(() => { if (lebt) gestenDa(true); }, () => {}); return () => { lebt = false; }; }, [getan, auftraege]);
   const geste = async (f) => {
     if (besetzt.current) return false;
     besetzt.current = true; setLaeuft(true); setMeldung(null);

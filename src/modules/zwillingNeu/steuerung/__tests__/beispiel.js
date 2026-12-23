@@ -2,7 +2,7 @@
 import GEN from "../../../planspiel1215/lesen/pupitre.gen.json";
 import { ausServer } from "../lesen.js";
 export const JETZT = "2026-12-23T09:12:00Z";
-export const KARTE = Object.fromEntries(["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:kette_1217", ...["verw", "plan", "terrain", "res", "komm", "netz", "ln", "projekte", "notation"].map((d) => `vernetzung:wirkung_${d}_1217`)].map((k) => [k, "an"]));
+export const KARTE = Object.fromEntries(["concept:vernetzung_1217", "vernetzung:ausfuehrer_1217", "vernetzung:kette_1217", "vernetzung:ereignis_1217", "netz:motor_1201", ...["verw", "plan", "terrain", "res", "komm", "netz", "ln", "geld", "notation"].flatMap((d) => [`vernetzung:wirkung_${d}_1217`, `vernetzung:luecken_${d}_1217`])].map((k) => [k, "an"]).concat([["autopilot:geld_1214", "aus"]]));   // comme en production (clés H96)
 /** Quelques vrais pas du catalogue : le i-ème Ablauf du Bereich dont un pas peut aller au moins à `deckel`. */
 export function pas(dom, i = 0, deckel = 4) {
   const l = Object.entries(GEN.ablaeufe).filter(([, a]) => a.d === dom && !a.p).flatMap(([id, a]) => a.s.filter((s) => s[1] && s[2] === deckel).slice(0, 1).map((s) => ({ ablauf: id, schritt: s[0] })));

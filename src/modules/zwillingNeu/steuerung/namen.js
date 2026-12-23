@@ -13,9 +13,9 @@ export const satzVon = (n) => (Number.isInteger(n) && STUFEN_TEXT[n] ? STUFEN_TE
 /** Le mot court, dit dans les listes et dans l'effet. */
 export const TUT = Object.freeze({ 0: "Aus", 1: "Meldet nur", 2: "Schlägt vor", 3: "Nach deinem Ja", 4: "Macht er allein" });
 /** Le même mot après un nombre d'Abläufe : « 9 allein, 22 nach deinem Ja ». */
-export const TUT_KURZ = Object.freeze({ 0: "aus", 1: "nur als Meldung", 2: "als Vorschlag", 3: "nach deinem Ja", 4: "allein" });
+export const TUT_KURZ = Object.freeze({ 1: "nur als Meldung", 2: "als Vorschlag", 3: "nach deinem Ja", 4: "allein" });
 export const FOLGE = Object.freeze({
-  0: "Er startet und erledigt hier nichts. Die Einstellungen bleiben gespeichert.",
+  0: "Er beginnt hier nichts Neues. Die Einstellungen bleiben gespeichert.",
   1: "Er meldet es. Ein Mensch handelt.",
   2: "Er bereitet einen Vorschlag vor. Ein Mensch entscheidet.",
   3: "Er bereitet alles vor und wartet auf dein Ja.",

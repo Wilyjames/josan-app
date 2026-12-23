@@ -2,7 +2,11 @@ import { describe, it, expect, vi } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { STUFEN_TEXT } from "../../../planspiel1215/host/plan1222/regler/_vertrag.js";
 import { probeBereich } from "../../../planspiel1215/host/pupitre/probe.js";
-import { bereiche, planFuer, wirkung, wirkungSaetze, verlaufSicht, heuteSicht, gruppeVon } from "../modell.js";
+import { bereiche, planFuer, wirkung, wirkungSaetze, verlaufSicht, heuteSicht, gruppeVon, ablaufVon, objektVon } from "../modell.js";
+import { AUSLOESER_SCHRITTE } from "../beginn.js";
+import { STOPP_BEREICHE } from "../../../planspiel1215/host/pupitre/stopp.js";
+import { gestenAlle, gesteVon, gesteDeckel } from "../../../../lib/vernetzung/gesten.js";
+import { ausloeserAlle } from "../../../../lib/vernetzung/lauf.js";
 import { BEREICH_NAME, satzVon } from "../namen.js";
 import { ausListe, steuerungLesen } from "../lesen.js";
 import { uebernehmen, zurueck, alles, GEAENDERT } from "../tun.js";
@@ -24,14 +28,37 @@ describe("Zwilling-Steuerung : les mots", () => {
 describe("Zwilling-Steuerung : l'état", () => {
   it("dit chaque Bereich par sa phrase ; Stopp et Ausführer aus passent avant", () => {
     const d = daten({ stopp: { an: true, gestoppt: { res: { seit: JETZT, grund: "x" } }, darf: true } });
-    expect(bereich(d, "plan").satz).toBe(STUFEN_TEXT[3]); expect(bereich(d, "res").zustand).toBe("gestoppt"); expect(bereich(d, "geld").zustand).toBe("aus");
-    expect(bereich(d, "geld").tut[2] + bereich(d, "geld").tut[3] + bereich(d, "geld").tut[4]).toBe(0);
+    expect(bereich(d, "plan").satz).toMatch(/^Fragt dich bei \d+ von 150/); expect(bereich(d, "res").zustand).toBe("gestoppt"); expect(bereich(d, "projekte").zustand).toBe("aus");
+    const s = bereich(d, "projekte").selbst; expect(s[2] + s[3] + s[4]).toBe(0);
     expect(bereich(d, "projekte").einstellbar).toBe(false);
   });
   it("une part non lue n'est jamais 0", () => {
     const d = daten({ woche: null, heute: null, verlauf: null, stufen: null, bereiche: null });
     expect(bereich(d, "plan").faelle).toBe(null); expect(bereich(d, "plan").satz).toBe("nicht gelesen"); expect(bereich(d, "plan").ungelesen).toBe(bereich(d, "plan").ablaeufe);
     expect(heuteSicht(d.heute, d.pult)).toBe(null); expect(verlaufSicht(d.verlauf, d.pult)).toBe(null);
+  });
+});
+
+describe("Zwilling-Steuerung : ce qu'il commence vraiment lui-même", () => {
+  it("la liste des déclencheurs est celle du vrai registre, et chaque pas lancé a le plafond de son geste", async () => {
+    for (const d of STOPP_BEREICHE) (await import(`../../../../lib/vernetzung/wirkung/${d}.js`)).registrieren();
+    const k = ausloeserAlle().map((a) => { const g = gesteVon(a.geste); return `${a.ablauf || g.ablauf}|${a.schritt || g.schritt}`; });
+    expect([...new Set(k)].sort()).toEqual([...AUSLOESER_SCHRITTE].sort());
+    const falsch = []; for (const g of gestenAlle()) { const a = ablaufVon(daten().pult, g.ablauf), s = a && a.schritte.find((x) => x.id === g.schritt); if (s && s.deckel < gesteDeckel(g)) falsch.push(g.id); }
+    expect(falsch).toEqual([]);
+  });
+  it("Geld au niveau 4 : le nombre d'Abläufe lancés, pas « Er macht es » pour tous", () => {
+    const b = bereich(daten({ bereiche: { ...ROH().bereiche, geld: 4 } }), "geld");
+    expect(b.satz).toBe(`Macht ${b.selbst[4]} von 22 allein, fragt dich bei ${b.selbst[3]}, schlägt ${b.selbst[2]} vor`);
+    expect(b.nicht).toBeGreaterThan(b.selbst[4]); expect(b.selbst[1] + b.selbst[2] + b.selbst[3] + b.selbst[4] + b.nicht).toBe(22);
+  });
+  it("les suites coupées (vernetzung:ereignis_1217 AUS) : seuls les déclencheurs restent ; ailleurs « Er meldet hier nur »", () => {
+    const d = daten({ bereiche: { ...ROH().bereiche, geld: 4 } }, { ...KARTE, "vernetzung:ereignis_1217": "aus" });
+    expect(bereich(d, "geld")).toMatchObject({ nicht: 22, satz: "Er meldet hier nur" }); expect(bereich(d, "verw").nicht).toBeLessThan(bereich(d, "verw").ablaeufe);
+  });
+  it("sur quoi : le nom en clair, jamais une Kennung", () => {
+    expect(objektVon({ entwurf: { id: "bv-1", titel: "Bahnhof Musterstadt", datum: "2026-12-24" } })).toBe("Bahnhof Musterstadt, 24.12.2026");
+    expect(objektVon({ entwurf: { name: "ma-0012" } })).toBe(""); expect(objektVon({ objekt: "Gleis 4", entwurf: {} })).toBe("Gleis 4"); expect(objektVon({})).toBe("");
   });
 });
 
