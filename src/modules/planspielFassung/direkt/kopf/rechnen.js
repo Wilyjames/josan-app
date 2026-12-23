@@ -14,9 +14,11 @@ const FOLGE = Object.keys(GRUND), min = (tag, uhr, plus = 0) => Date.parse(`${ta
 /** „24.12.2026, 06:00 Uhr“ → [Tag, Uhr] */
 const fristVon = (t) => { const q = /(\d\d)\.(\d\d)\.(\d{4})(?:, (\d\d:\d\d))?/.exec(String(t || '')); return q ? [`${q[3]}-${q[2]}-${q[1]}`, q[4] || '23:59'] : null }
 
+/** „07:00–15:00 Uhr“ vorn in „geplant“: im Haus ein Text, im Wochenmodell eine Liste, in LEIT schon `zeit`. Ohne Uhrzeit null. */
+export const zeitVon = (o) => { const g = o.zeit || (o.fuenf || {}).geplant, q = /^\d\d:\d\d(?:–\d\d:\d\d)? Uhr/.exec(String((Array.isArray(g) ? g[0] : g) || '')); return q ? q[0] : null }
 /** Aus den Dingen der Einsatzleitung: was die Rechnung von einer Schicht braucht. `ohneJa(o)`: ihre Stunden ohne Zusage, Person für Person. */
 export const schichtenSchmal = (el, { tagVon, ohneJa }) => el.map((o) => {
-  const w = (i) => (L(o.weg)[i] || {}).zustand || null, z = /^(\d\d:\d\d)(?:–(\d\d:\d\d))? Uhr/.exec(String(o.zeit || L((o.fuenf || {}).geplant)[0] || ''))
+  const w = (i) => (L(o.weg)[i] || {}).zustand || null, z = /^(\d\d:\d\d)(?:–(\d\d:\d\d))? Uhr/.exec(zeitVon(o) || '')
   return { id: o.id, baustelle: o.name, tag: tagVon(o), von: z ? z[1] : null, bis: (z && z[2]) || null, stunden: typeof o.stunden === 'number' ? o.stunden : null, ohneJa: w(2) === 'offen' ? ohneJa(o) : 0, plan: w(1), zusage: w(2), durch: w(3), sperre: L(o.bedingungen).filter((b) => b.zustand === 'blockiert' && b.id !== 'system').map((b) => b.id) }
 })
 
