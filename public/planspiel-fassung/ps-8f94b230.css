@@ -688,7 +688,7 @@ nb-z{white-space:nowrap}
 #rahmen.voll #zst{top:calc(var(--kopf) + 4px)}#rahmen.voll #werte{top:calc(var(--kopf) + 22px)}
 #rahmen.voll #zband:not(.aus):not(.da) .zb1{margin-left:392px}
 #rahmen.voll #zband.aus,#rahmen.voll #zband.da{left:404px}
-#rahmen.voll #legL{top:auto;bottom:110px}
+#rahmen.voll #legL{top:auto;bottom:158px}   /* über der Zeile der Meldung: Eine lange Meldung reicht sonst bis unter die Farben */
 }
 @media(min-width:2080px){#rahmen.voll #legL{bottom:24px}}
 @media(max-width:1390px){#rahmen.voll .vaus span{display:inline}}
@@ -703,6 +703,8 @@ nb-z{white-space:nowrap}
 #rahmen.voll.tafel #innen{bottom:calc(53dvh - 16px);padding-bottom:16px}
 #rahmen.voll.tafel #zeit,#rahmen.voll.tafel #meldung,#rahmen.voll.tafel #folgK{display:none}
 }
+/* Die Tafel lässt sich auch im Vollbild mit dem Finger schieben (sonst sind die Dinge und Handgriffe unten nicht zu erreichen) ; die kurze Meldung bleibt im Bild, auch wenn die Seite geschoben ist */
+@media(max-width:950px){#rahmen.voll.tafel #seite{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#rahmen:not(.voll) #toast{position:fixed}}
 @keyframes tafelHoch{from{opacity:0;transform:translateY(24px)}}
 @media(max-width:950px) and (min-width:741px){#rahmen.voll .rechts .knopf:not(.vaus):not(.live){display:none}}
 /* Telefon hoch: eine Zeile oben (die vier Ansichten und „beenden“), alles andere gehört der Stadt */
@@ -730,6 +732,8 @@ nb-z{white-space:nowrap}
 #rahmen.voll #tourBar{top:var(--kopf)}
 #rahmen.voll #werkzeug .wt span{display:none}#rahmen.voll #werkzeug .wt{width:34px;padding:0}
 }
+/* Telefon quer ohne Vollbild: Unter der Karte bleibt ein Streifen der Tafel frei. Sonst füllt die Karte das ganze Fenster, fängt jeden Finger, und die Seite lässt sich nicht schieben */
+@media(max-width:950px) and (max-height:520px){#rahmen:not(.voll) #stadt{height:max(236px,calc(100dvh - 92px))}#rahmen:not(.voll) #legL,#rahmen:not(.voll) #meldung{display:none}}
 /* Telefon quer: niedrig, also alles eine Stufe flacher */
 @media(max-height:520px){
 #rahmen.voll{--kopf:44px}
