@@ -19,7 +19,7 @@ Branche `c4/app-a5-mitteilungen-1223`, partie de `c4/app-entiere-tete-1223` @ c6
 
 Deux branches au choix, sans clé ni migration, la fonction `notify` ne change pas :
 - **c4/app-notify-einmal-1223 @ cbada1bce1c** : la branche courte, sur h96g (309f79cdf0e). Les cloches partent en lot.
-- **c4/app-notify-einmal-k5-1223 @ 7b0672105e2** (conseillée) : la même, réunie avec K5 (45d9150008e, jugée bonne). « Réglages pas encore lus » n'est plus l'ancien mode : la cloche d'une personne attend sur l'appareil, même si l'app est fermée, puis part dans la table.
+- **c4/app-notify-einmal-k5-1223 @ ce7b2654401** (conseillée) : la même, réunie avec K5 (45d9150008e, jugée bonne). « Réglages pas encore lus » n'est plus l'ancien mode : la cloche d'une personne attend sur l'appareil, même si l'app est fermée, puis part dans la table.
 
 | Geste, réglages non lus | Avant | Courte | Avec K5 |
 |---|---|---|---|
@@ -62,3 +62,37 @@ Vérifié juste, rien à corriger : une cloche par personne pour un message de B
 ## Reste
 - Baustellen-Postfach : photo, cloche et clic regardés ; les LN qu'il contient sont à P4.
 - Les autres types de cloches n'ont été comparés au menu que par lecture automatique du code, sans clic.
+
+## Lot 11, une semaine de Lohn (ligne de la Réserve)
+Affichage seulement, sans clé ni migration. Bancs : `lohn/__tests__/a5-lohn-monat-erklaert-brutto-1223`, puis la série Lohn, Statistik et gardes : 6 881 verts, les deux rouges suivaient l'ancien texte du code et sont adaptés.
+Rouge qui n'est pas à A5 : `ma-optionen-1219` (④) à cause du commit 049bdae7342 (« Anträge », feuille du téléphone), à nommer dans la liste fermée de son auteur.
+
+## notify, le reste (23.12., 14:35) : `c4/app-notify-einmal-k5-1223` @ ce7b2654401
+Panne 500 qui dure : la file attend 2, 6, 18, 54 puis 120 s ; un lot refusé se coupe en deux, huit fois au plus. Mesuré au banc : 44 appels en une minute (296 avant). Les cloches posées une par une dans le même tour partent ensemble.
+Tests : notifications 761 verts ; 12 893 verts dans les 1 273 fichiers qui touchent aux cloches, 7 rouges déjà rouges sans ce changement, un réparé (q21). Restent : sim5-fuhrpark-o7 ⑥, p72-d1-20 ④, n316 ⑦, n318 ⑫, perf-wp1, banc-spielen.
+
+## Lot 12 (01c36446730), clé `glocke:erledigt_sieben_1223`, éteinte
+Sept sortes de cloches se ferment quand l'affaire est réglée, chez tout le monde ; rien n'est effacé. Le détail : `inventaire/A5-CLOCHES-FERMETURE.md`, première table.
+On ne juge que ce qui est lu : un message, un Antrag ou une semaine absents ne ferment rien. Le 🚨 Notfall n'est jamais touché.
+Essai dans l'app montée, monde inventé, 19 cloches posées à la main : au premier écran de l'Einsatzleitung (1440), les 5 affaires réglées se sont fermées chez tous leurs destinataires et celle d'une pièce déjà tranchée aussi ; les autres sont restées. Postfach : ouvrir la Baustelle ferme sa photo, pas celles d'à côté ; un autre profil qui regarde ne ferme rien.
+Pas joué dans l'app montée : le message « Problem » supprimé au téléphone, l'ouverture de l'AU par la Verwaltung ; vus au banc ou dans le code seulement.
+Bancs : 16 cas neufs ; gardes, Bestätigung, Projekte, Dateien : 2 630 verts.
+
+**Après relecture (0b2756b2114)** : un 🚨 Notfall supprimé par la personne garde sa cloche ; ma première version l'aurait fermée.
+
+## Lot 13 (ae4fe4fc165), INFO-STANDARD pour la cloche, clé `glocke:info_standard_1223`, éteinte
+Fiche : `docs/schalter/glocke-info-standard-1223.md`. Une phrase en haut, quatre groupes (Passiert gerade, Heute noch, Diese Woche, Später), et par cloche la Schicht, la suite si personne ne fait rien, et « Warum und was tun? » avec les réponses.
+
+Preuve du § 6 :
+1. Dix cloches des vraies fabriques, réponses présentes sur les sept (seit et bis comptent pour une) : avant 3 2 2 4 4 3 3 3 3 2 = **29 sur 70** ; après, carte ouverte, 7 6 5 7 5 7 5 5 5 4 = **56 sur 70**. Les 14 qui manquent se taisent : l'app ne les a pas. Les dix ont été choisies, pas tirées au hasard : Absage, Problem, Notfall, Abwesenheit (bureau et personne), Antwort, neue Schicht, Änderung, Material, Foto.
+2. Nombres : 5 choses à faire + 3 infos = 8 sur la pastille ; le compte de chaque groupe = ses lignes. Lu dans l'app montée.
+3. Clics : aucun de plus. Ouvrir la cloche, 1 ; toutes les réponses, 2.
+4. Images 1440 et 390, monde inventé : `prets/bilder-A5-MITTEILUNGEN/lot13-*`. L'image « avant » a d'autres cloches que « après ».
+5. Ouvrir la cloche avec 30 cloches de plus : 44 à 57 ms sans la clé, 60 à 78 ms avec. Un peu plus lent, environ 15 ms.
+
+Pas couvert : 23 sortes sont décrites, sur environ 190 ; les autres n'ont que « seit wann » et leur Frist. Le Postfach et le Chat suivent.
+
+## 9ac77b78cfc
+Lohn-Einstellungen, « Ändern » propose le mois en cours (accord de COORD4). Aucun montant enregistré ne change.
+Gardes de forme rouges à cause de mes lots 1, 2 et 12, nommées ou rétablies : `sim5-schulung` (deux fichiers), `dossier-audit-1219-lot2`, `ba01-app-heute-tueren`, `audit-schirm-rendu`.
+Rouges d'autres fenêtres, vus dans la grande série : `ma-optionen-1219` ④, `praefixliste-faellt-nicht…` (clé `josan-planspiel-stopp-an`), `keine-nativen-felder` (AbwesenheitenView, 0bd05a4f61e), `q8-ma-app-1213/ma-krank-empfaenger`.

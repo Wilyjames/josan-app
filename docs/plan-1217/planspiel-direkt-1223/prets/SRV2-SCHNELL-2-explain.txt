@@ -1,0 +1,93 @@
+20261223633000, Einsatzleiter, 200 000 lignes de journal inventées, PostgreSQL 17.6 local. Copie du plan (auto_explain), deuxième passage en bas.
+duration: 105.576 ms  plan:
+Query Text: select public.verlauf_gezielt('{szenario_uebernommen,probe_3}','{}',now()-interval '14 days',null,5000)
+Result  (cost=0.00..0.27 rows=1 width=32) (actual time=105.563..105.564 rows=1 loops=1)
+  Buffers: shared hit=7229
+== Lauf 1
+duration: 51.445 ms  plan:
+Query Text: 
+    select l.id, coalesce(l.payload ->> 'id', 'ev-' || l.id), l.am,
+           coalesce(l.payload ->> 'domaene_roh', l.domaene), l.aktion, l.akteur_name,
+           l.rolle, l.ref_text,
+           case when coalesce(l.aktion = any ($14), false) or coalesce(coalesce(l.payload ->> 'id', 'ev-' || l.id) = any ($15), false) then public.verlauf_wert_maske(l.aktion, l.vorher, l.payload, $8, 'vorher') end,
+           case when coalesce(l.aktion = any ($14), false) or coalesce(coalesce(l.payload ->> 'id', 'ev-' || l.id) = any ($15), false) then public.verlauf_wert_maske(l.aktion, l.nachher, l.payload, $8, 'nachher') end,
+           l.grund,
+           case when coalesce(l.aktion = any ($14), false) or coalesce(coalesce(l.payload ->> 'id', 'ev-' || l.id) = any ($15), false) then public.verlauf_details_maske(l.aktion, l.payload, $8) end,
+           case when coalesce(l.aktion = any ($14), false) or coalesce(coalesce(l.payload ->> 'id', 'ev-' || l.id) = any ($15), false) then l.payload -> 'dateien' end, l.demo, coalesce(l.aktion = any ($14), false) or coa
+      from public.event_log l
+     where l.quelle_key = 'verlauf' and not public.verlauf_med_verdeckt(l.aktion, l.ref_text, l.payload)
+       and public.verlauf_lese_schluessel(l.payload, l.domaene, l.akteur, l.ref_text) && $13
+       and ($1 is null or l.domaene = $1 or l.payload ->> 'domaene_roh' = $1)
+       and ($2 is null or l.am >= $2)
+       and ($3 is null or l.am < $3)
+       and ($4 is null or l.ref_text = $4)
+       and ($5 is null or (l.am, l.id) < ($5, coalesce($6, 9223372036854775807)))
+       and (coalesce(l.payload ->> 'domaene_roh', l.domaene) = any($9)
+            or l.akteur = auth.uid()
+            or l.ref_text = any($10)
+            or exists (select 1 from unnest(array['maId', 'mitarbeiterId', 'mitarbeiter', 'ma', 'name', 'person',
+                                                  'wer', 'empfaenger', 'fahrer']) f
+                        where (l.payload -> 'details' ->> f) = any($11)
+                           or ($12 is not null and lower(btrim(l.payload -> 'details' ->> f)) = $12)))
+     order by l.am desc, l.id desc
+     limit $7
+  
+Query Parameters: $1 = NULL, $2 = '2026-12-09 14:11:29.641093+01', $3 = NULL, $4 = NULL, $5 = NULL, $6 = NULL, $7 = '5000', $8 = 'f', $9 = '{antraege,bestaetigung,bestaetigungen,chat,dateien,datencenter,durchfuehrung,ein
+Limit  (cost=5446.29..5849.49 rows=480 width=273) (actual time=48.032..50.093 rows=5000 loops=1)
+  Buffers: shared hit=1024
+  ->  Result  (cost=5446.29..5849.49 rows=480 width=273) (actual time=48.030..49.653 rows=5000 loops=1)
+        Buffers: shared hit=1024
+        ->  Sort  (cost=5446.29..5447.49 rows=480 width=457) (actual time=48.024..48.403 rows=5000 loops=1)
+              Sort Key: l.am DESC, l.id DESC
+              Sort Method: quicksort  Memory: 1626kB
+              Buffers: shared hit=1024
+              ->  Append  (cost=777.10..5424.91 rows=480 width=457) (actual time=32.535..44.520 rows=5560 loops=1)
+                    Buffers: shared hit=1024
+                    ->  Bitmap Heap Scan on event_log_2026_12 l_1  (cost=777.10..5412.28 rows=472 width=457) (actual time=32.534..43.910 rows=5560 loops=1)
+                          Recheck Cond: ((verlauf_lese_schluessel(payload, domaene, akteur, ref_text) && '{d:antraege,d:bestaetigung,d:bestaetigungen,d:chat,d:dateien,d:datencenter,d:durchfuehrung,d:einsatzsteuerung,d:fa
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaetigung,bestaetigungen,chat,dateien,d
+                          Rows Removed by Filter: 4447
+                          Heap Blocks: exact=842
+                          Buffers: shared hit=1022
+                          ->  Bitmap Index Scan on event_log_2026_12_verlauf_lese_schluessel_idx  (cost=0.00..776.93 rows=2403 width=0) (actual time=32.396..32.397 rows=10011 loops=1)
+                                Index Cond: (verlauf_lese_schluessel(payload, domaene, akteur, ref_text) && '{d:antraege,d:bestaetigung,d:bestaetigungen,d:chat,d:dateien,d:datencenter,d:durchfuehrung,d:einsatzsteuerung,d
+                                Buffers: shared hit=180
+                          SubPlan 1
+                            ->  Function Scan on unnest f  (cost=0.00..0.14 rows=1 width=0) (never executed)
+                                  Filter: (((l_1.payload -> 'details'::text) ->> f) = ANY ('{}'::text[]))
+                    ->  Seq Scan on event_log_2027_01 l_2  (cost=0.04..0.09 rows=1 width=457) (actual time=0.008..0.009 rows=0 loops=1)
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND (quelle_key = 'verlauf'::text) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaet
+                    ->  Seq Scan on event_log_2027_02 l_3  (cost=0.04..0.09 rows=1 width=457) (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND (quelle_key = 'verlauf'::text) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaet
+                    ->  Seq Scan on event_log_2027_03 l_4  (cost=0.04..0.09 rows=1 width=457) (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND (quelle_key = 'verlauf'::text) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaet
+                    ->  Seq Scan on event_log_2027_04 l_5  (cost=0.04..0.09 rows=1 width=457) (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND (quelle_key = 'verlauf'::text) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaet
+                    ->  Seq Scan on event_log_2027_05 l_6  (cost=0.04..0.09 rows=1 width=457) (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND (quelle_key = 'verlauf'::text) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaet
+                    ->  Seq Scan on event_log_2027_06 l_7  (cost=0.04..0.09 rows=1 width=457) (actual time=0.002..0.002 rows=0 loops=1)
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND (quelle_key = 'verlauf'::text) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaet
+                    ->  Seq Scan on event_log_2027_07 l_8  (cost=0.04..0.09 rows=1 width=457) (actual time=0.002..0.003 rows=0 loops=1)
+                          Filter: ((am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone) AND (quelle_key = 'verlauf'::text) AND ((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaet
+                    ->  Index Scan using event_log_default_am_id_idx on event_log_default l_9  (cost=0.33..9.64 rows=1 width=457) (actual time=0.017..0.018 rows=0 loops=1)
+                          Index Cond: (am >= '2026-12-09 14:11:29.641093+01'::timestamp with time zone)
+                          Filter: (((COALESCE((payload ->> 'domaene_roh'::text), domaene) = ANY ('{antraege,bestaetigung,bestaetigungen,chat,dateien,datencenter,durchfuehrung,einsatzsteuerung,fahrgemeinschaft,fuhrpark,ko
+                          Buffers: shared hit=2
+duration: 64.221 ms  plan:
+Query Text: 
+  select jsonb_build_object(
+           'zeilen', coalesce(jsonb_agg(jsonb_build_object('server_id', s.server_id, 'id', s.id, 'ts', s.ts, 'domaene', s.domaene, 'aktion', s.aktion,
+                       'akteur', s.akteur, 'rolle', s.rolle, 'ref', s.ref, 'vorher', s.vorher, 'nachher', s.nachher, 'grund', s.grund,
+                       'details', s.details, 'dateien', s.dateien, 'demo', s.demo) order by s.ts desc, s.server_id desc) filter (where s.treffer), '[]'::jsonb),
+           'abgeschnitten', count(*) >= greatest(least(p_max, 50000), 1))
+    from public.verlauf_seite_treffer_1223(null, p_von, p_bis, null, null, null, greatest(least(p_max, 50000), 1), p_aktionen, p_ids) s
+
+Query Parameters: $1 = '{szenario_uebernommen,probe_3}', $2 = '{}', $3 = '2026-12-09 14:11:29.641093+01', $4 = NULL, $5 = '5000'
+Aggregate  (cost=17.76..17.78 rows=1 width=32) (actual time=64.218..64.218 rows=1 loops=1)
+  Buffers: shared hit=1479
+  ->  Function Scan on verlauf_seite_treffer_1223 s  (cost=0.26..10.26 rows=1000 width=370) (actual time=63.147..63.503 rows=5000 loops=1)
+        Buffers: shared hit=1479
+duration: 64.890 ms  plan:
+Query Text: select public.verlauf_gezielt('{szenario_uebernommen,probe_3}','{}',now()-interval '14 days',null,5000)
+Result  (cost=0.00..0.27 rows=1 width=32) (actual time=64.882..64.882 rows=1 loops=1)
+  Buffers: shared hit=1485

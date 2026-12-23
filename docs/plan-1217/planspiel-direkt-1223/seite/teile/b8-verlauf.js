@@ -55,14 +55,14 @@ const VERLAUFK = (() => {
   /** erste Änderung auf einer Baustelle an diesem Tag ; gibt es keine, der erste Eintrag */
   const liste = (l, mitTag) => { const alles = l.length <= VIEL + 2 || S.vza === (S.verl === 1 ? 99 : S.tag) || l.findIndex(g => g.l.some(q => q.i === S.vf)) >= VIEL; return `<div class="vchron">${(alles ? l : l.slice(0, VIEL)).map(g => zeile(g, mitTag)).join('')}</div>${alles ? '' : `<button class="mini" data-do="vzalle">${l.length - VIEL} weitere zeigen${ico('next')}</button>`}`; };
   const erste = i => { const q = vonTag(i).find(x => WAS[x.a]); return q ? q.i : TAGL[i].i; }, anfang = () => { for (let i = TAGL.length - 1; i >= 0; i--) { const q = vonTag(i).find(x => WAS[x.a]); if (q) return q.i; } return NF - 1; };
-  return { gruppen, kurz, zeile, liste, vonTag, tag24, kopf, eintrag, tagW, erste, anfang };
+  return { gruppen, kurz, zeile, liste, vonTag, tag24, kopf, eintrag, tagW, erste, anfang, istBau: q => !!WAS[q.a] };
 })();
 window.VERLAUFK = VERLAUFK;
 function pVerlauf() {
-  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = `<div class="vkt vkt2" role="tablist">${[[0, 'Was ist passiert?'], [2, 'Was die App gelernt hat']].map(([i, n]) => `<button role="tab" aria-selected="${(S.verl === 2) === (i === 2)}" class="${(S.verl === 2) === (i === 2) ? 'an' : ''}" data-do="verl:${i}">${n}</button>`).join('')}</div>`;
-  if (S.verl === 2) return GED.tafel(tabs);   /* Gelernt: Überblick, Entscheidungen, Antworten, Vorhersage (gelernt.js) */
-  if (!NE) return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${FAKT[0].l}</p>` + tabs) + `<div class="tun">${kn('modus:0', 'Zurück zu Jetzt', 'live')}</div>`;
-  const wahl = `<div class="vtage" role="group" aria-label="Tag wählen">${TAGL.map((q, i) => `<button class="${!S.verl && i === S.tag ? 'an' : ''}" data-do="tag:${i}">${V.tagW(q.t).replace(/^(\w\w \d\d\.)\d\d\.$/, '$1')}</button>`).reverse().join('')}<button class="${S.verl === 1 ? 'an' : ''}" data-do="verl:1" title="Die letzten 24 Stunden">24 Std.</button><!--davor--></div>`;
+  const V = VERLAUFK, de0 = n => n.toLocaleString('de-DE'), tabs = funktionen('Alles im Verlauf', [['verl:0', 'Was ist passiert?', S.verl !== 2, 'clock'], ['verl:2', 'Was die App gelernt hat', S.verl === 2, 'memo'], ['live', 'Noch einmal abspielen', false, 'play', 'Die letzten echten Einträge laufen noch einmal durch die Stadt'], ...(typeof WOCHE !== 'undefined' && WOCHE.da() ? [['woche:0', 'Wochen davor', false, 'cal', 'Vergangene Wochen, jede Baustelle mit ihrem Stand']] : [])]);
+  if (S.verl === 2) return GED.tafel('');   /* Gelernt: Überblick, Entscheidungen, Antworten, Vorhersage (gelernt.js) */
+  if (!NE) return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${FAKT[0].l}</p>` + tabs) + `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}</div>`;
+  const wahl = TAGWAHL.zeile();   /* eine Zeile mit dem Tag und ein Monat zum Aufklappen (b8k-tagwahl.js) */
   let d = S.verl === 1 ? V.tag24() : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
   /* An einem Tag, der gerade erst anfängt, steht darunter der letzte Tag, an dem sich etwas geändert hat */
   if (!g.bau.length && !S.verl) { let i = S.tag - 1; while (i >= 0 && !V.gruppen(V.vonTag(i)).bau.length) i--; if (i >= 0) { const g2 = V.gruppen(V.vonTag(i)), k2 = V.kurz(V.vonTag(i)); vor = teil(`<h3>Zuletzt: ${V.tagW(TAGL[i].t)}</h3>${k2.t.length ? `<p class="kleinp">${k2.t.join(', ')}.</p>` : ''}${V.liste(g2.bau)}`, 'eng'); } }
@@ -70,5 +70,5 @@ function pVerlauf() {
   const buero = g.buero.length ? `<button class="vbuero" data-do="vbuero" aria-expanded="${!!S.vzb}"><span>Büro und App: ${zahl(g.buero.reduce((n, q) => n + q.l.length, 0), 'Eintrag', 'Einträge')}</span>${ico(S.vzb ? 'close' : 'next')}</button>${S.vzb ? `<div class="vchron">${g.buero.map(q => V.zeile(q, S.verl === 1)).join('')}</div><p class="kleinp">${zahl(d.length, 'echter Eintrag', 'echte Einträge')}${S.verl === 1 ? '' : ' an diesem Tag'}, ${de0(NE)} seit ${FAKT[0].tag.replace(/\.$/, '')}.</p><!--besuch2-->` : ''}` : '';
   return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${satz}</p>` + tabs + wahl + '<!--besuch-->')
     + (g.bau.length ? teil(`<h3>Auf den Baustellen</h3><p class="kleinp">Tippe eine Zeile an: Die Stadt zeigt, was da passiert ist.</p>${V.liste(g.bau, S.verl === 1)}`, 'eng') : vor) + teil(buero, 'eng fuell')
-    + `<div class="tun vtun">${v.d >= 0 && d.includes(v) ? kn('dingX:' + v.d, 'Diese Schicht ansehen', 'arrow', 'neben') : ''}${kn('modus:0', 'Zurück zu Jetzt', 'live')}</div>`;
+    + `<div class="tun vtun vgtun">${kn('modus:0', 'Zurück zu Jetzt', '', 'vgz')}${v.d >= 0 && d.includes(v) ? kn('dingX:' + v.d, 'Diese Schicht ansehen', '', 'vga') : ''}</div>`;
 }

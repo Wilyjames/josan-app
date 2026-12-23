@@ -6,7 +6,7 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 | # | Défaut | Preuve avant | Correction | Preuve après | État |
 |---|---|---|---|---|---|
-| 1 | Kaution : « 1.250 » tapé devient 1,25 € | Vraie saisie : « Eingezahlt · 1,25 € », `a4/kaution-1250-vorher.jpg` | Faite par **P1-PROJEKTE** (0fe716b8cd8), pas refaite ici | **Pas rejoué à l'écran** : à voir sur la tête réunie | FAIT (P1) |
+| 1 | Kaution : « 1.250 » tapé devient 1,25 € | Vraie saisie : « Eingezahlt · 1,25 € », `a4/kaution-1250-vorher.jpg` | Faite par **P1-PROJEKTE** (0fe716b8cd8), pas refaite ici | Rejoué sur la tête réunie : 1.250,00 €, `a4/kaution-1250-nachher.jpg` | FAIT (P1) |
 | 2 | Material-QR : « Keine Rückgabe überfällig », et plus bas « Überfällig 1 » | `a4/mat-qr-vorher-*.jpg` | « 1 überfällige Rückgabe ist gemeldet und wartet auf die Prüfung » | `a4/mat-qr-nachher-*.jpg` | FAIT |
 | 3 | Le point de cette ligne reste vert | Vu | Point orange | `a4/mat-qr-nachher-1440.jpg` (l'image à 390 montre encore le point vert, prise avant) | FAIT |
 | 4 | Pendant le chargement, un panneau pouvait déjà dire « rien à signaler » (Material, Fuhrpark, Unterkunft, Fahrgemeinschaft, Kraftstoff) | Vu pour Material ; lu dans le code pour les autres | Le panneau attend que ses données soient lues | Test pour Material et Fuhrpark ; vu à l'écran pour Fahrgemeinschaft (vide, puis la phrase à 1,4 s) | FAIT |
@@ -58,12 +58,55 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 **Essayé et juste (lot 3) :** Fahrgemeinschaft : « Neue Fahrt » enregistrée ; trop de places, permis absent, TÜV dépassé et deuxième voiture sans motif sont refusés avec la raison. « durchgeführt » écrit, « ändern », « Problem melden », « beenden », « Fahrer wechseln », « wieder aktivieren » demandent bien leur motif. Material : nouvel article avec « 1.250 » pièces à « 1.250,50 » : 1250 et 1250,5 en base, valeur du Lager juste ; supprimer un article annonce les 2 pièces encore dehors. Rückzahlungen et Lexoffice : lus, vides ; rien envoyé.
 
-**À trancher :**
-- Allumer `ressourcen:zuweisen_ab_heute_1223` (n° 18 et 38) ?
-- Unterkunft : le bloc « Neue Anfragen von Mitarbeitern (32) » compte des besoins du plan ; aucun Mitarbeiter n'a demandé. Le même titre sert dans d'autres modules et une image de base le fige : je ne l'ai pas changé. Proposition : « Eingeplant, noch ohne Unterkunft ».
-- Fahrgemeinschaft : « durchgeführt » est permis à midi pour un trajet de 22 h le même jour. La règle écrite dit « le jour même ». L'heure doit-elle compter ?
+**Lot 4 : 12 défauts de plus. Le plus gênant : quand une lecture tombe, quatre écrans disaient « rien » au lieu de « pas lu ».**
 
-**Base inventée :** ses trajets portent le statut « bestaetigt », l'app écrit « Bestätigt ». Tant que ce n'est pas corrigé, leurs boutons et la Statistik restent vides dans les essais. Corrigé dans mon banc seulement (à celui qui tient `planspiel-abnahme-1222`).
+Panne simulée sur le banc : caches vidés, le serveur répond 500 sur la seule donnée du module.
+
+| # | Défaut | Preuve avant | Correction | Preuve après | État |
+|---|---|---|---|---|---|
+| 40 | Mitarbeiter, « Mein Verlauf » : une perte se lit « mitgenommen » | Vu | « als Verlust gebucht », « als Schaden gebucht » | À l'écran : `a4/ma-verlust-390.jpg` | FAIT |
+| 41 | Unterkunft : un loyer payé 101 € pour 1 € dû dit seulement « bezahlt » | Vu | « bezahlt », « 100,00 € zu viel » | À l'écran : `a4/uk-zuviel-*.jpg` | FAIT |
+| 42 | Übergabe-Protokoll : la Schadensskizze demande de « signer avec le doigt » | Vu | Mots propres au dessin | Test | FAIT |
+| 43 | Übergabe-Protokoll : dix champs sans nom pour un lecteur d'écran | Compté | Nommés | Test | FAIT |
+| 44 | Material, lecture tombée : « nicht im Lagerbestand angelegt » pour chaque article, « Keine Rückgabe überfällig », « Keine eingereichte Rückgabe wartet » | Vu | Rien n'est affirmé ; « Konnte nicht geladen werden · Erneut laden ». Vaut aussi pour le Wochenplan, qui lit le même Lager (pas ouvert dans cet état) | À l'écran (Material), et test | FAIT |
+| 45 | Mitarbeiter, « Mein Material », même panne ou pendant le chargement : « Gerade ist kein Material bei dir », quatre zéros | Vu, 390 | « Dein Material konnte nicht geladen werden. Es kann also noch etwas bei dir sein. », « — », bouton « Erneut laden » qui remet la liste | À l'écran, bouton essayé : `a4/ma-material-ungelesen-390.jpg` | FAIT |
+| 46 | Unterkunft, même panne : le Zwilling dit « 0 Unterkünfte erfasst, nichts zu prüfen », tout le monde est compté « ohne Unterkunft », et « ✓ Kein offenes Problem » | Vu | Ces blocs se taisent, le bandeau dit la panne | À l'écran ; l'onglet Bedarf : test | FAIT |
+| 47 | Fahrgemeinschaft, même panne : « Alle Fahrgemeinschaften … passen » | Vu | Le panneau se tait, le bandeau dit la panne | À l'écran | FAIT |
+| 48 | Fahrgemeinschaft, sans aucune panne : la carte « Vorschläge · echte Daten » dit toujours « nicht gelesen » si on ouvre l'écran directement. Elle attendait une donnée déposée par une vue V2 | Vu, Einsatzleiter et Fahrgemeinschaft | Elle montre ce que l'écran a lu | « 1 Vorschlag … 24.12.2026 · Testdorf BÜ » : `a4/fg-echt-*.jpg` | FAIT |
+| 49 | Même carte : « Fuhrpark nicht gelesen » alors que c'est la proposition qui n'a pas de véhicule | Vu | « der Vorschlag nennt kein Fahrzeug » | Test | FAIT |
+| 50 | Nouvel article sans nom : « Name ist Pflicht », le champ s'appelle « Bezeichnung » | Vu | « Bezeichnung ist Pflicht » | Test | FAIT |
+| 51 | Unterkunft, cloche « Noch aktuell? » : « Seit 168 Std. nicht mehr nachgefragt » | Vu | « Seit 7 Tagen ». Le texte change, donc ces cloches repartent une fois | Tests ; pas revu à l'écran | FAIT |
+
+**Reste, petit :** dans la panne n° 46, le titre dit encore « Gemeldete Probleme (0 offen) » au-dessus de « Konnte nicht geladen werden » ; dans la n° 47, « Vorschläge (0) » au-dessus du même message.
+
+**Revu à l'écran après correction :** n° 17, 21 (`a4/ma-grund-390.jpg`) et 23 (`a4/kf-km-1440.jpg`). N° 22 et 24 : tests seulement.
+
+**Panne, déjà juste :** Fuhrpark et Kraftstoff disent « nicht gelesen » sans rien compter. Réseau coupé : « Du siehst zuletzt geladene Daten ».
+
+**Autres profils ouverts :** Teamleiter, Einsatzleiter et Geschäftsführung sur ces écrans (première page seulement) : aucune erreur visible, aucun « undefined » chez la Geschäftsführung. L'Einsatzleiter voit le Fuhrpark en lecture seule : bandeau, et bouton gris.
+
+**Vitesse, sur le banc :** ouvrir un de ces écrans prend 0,3 à 1,7 s. Le vrai serveur et un vrai téléphone ne sont pas mesurés.
+
+**Essayé et juste (lot 4) :** article à 1.250 pièces et 1.250,50 € ; perte de 99 refusée, de 1 enregistrée (10 → 9) ; Zahlung 0,40 et 1.250 ; einquartieren (lit déjà pris : averti, maison pleine et nom vide : refusés) ; Übergabe-Protokoll signé en entier, 50.120 km lus 50120.
+
+**Cloche : une alerte kritisch n'est plus cachée** (confié par COORD4, branche `c4/a4-glocke-kritisch-1223` @ 86deff3feb5, sur h96i 7bed6130f5b, sans clé)
+
+| Avant | Maintenant | Preuve |
+|---|---|---|
+| Les cloches non lues du même signal et du même jour devenaient une ligne, la première arrivée, sans le dire. Deux TÜV kritisch : un seul visible. L'Absperrbake à 0 : nulle part | kritisch garde sa ligne. Les autres font une ligne, la plus urgente en tête, « und N weitere », qui s'ouvre | `a4/gl-fuhrpark-*.jpg`, `a4/gl-material-*.jpg` ; banc rouge 5 sur 5, puis vert |
+| Lire la ligne marquait lues celles que personne n'avait vues | Lire une cloche ne marque qu'elle | Relu dans la base après un clic |
+
+**Trois décisions de COORD4, faites** (branche `c4/app-a4-ressourcen-1223` @ 829d873f873, réunie avec `c4/app-entiere-tete-1223` @ 6e4abeff5d9)
+
+| Décision | Fait | Preuve |
+|---|---|---|
+| Unterkunft le même jour, avec choix de la date (clé `ressourcen:zuweisen_ab_heute_1223`) | Champ « Einzug am » : aujourd'hui proposé, se change dans la semaine du plan. Qui n'a plus de Schicht ce jour-là n'est pas inscrit, son nom est dit | 25.12. choisi, 25.12. relu dans la base ; `a4/uk-einzug-*.jpg` |
+| « Eingeplant, noch ohne Unterkunft » | Titre changé, et la phrase quand il n'y a personne | À l'écran : (32) |
+| « durchgeführt » seulement après le départ | À 14:30, le trajet de 22:00 est gris : « Abfahrt ist heute um 22:00 Uhr — erst danach … ». La porte refuse aussi | À l'écran, et test |
+
+**Kaution rejouée sur la tête réunie :** « 1.250 » tapé, 1.250,00 € affiché, 1250 dans la base : `a4/kaution-1250-nachher.jpg`.
+
+**Base inventée :** corrigé dans `scripts/planspiel-abnahme-1222/woche.mjs` : les trajets portent maintenant « Bestätigt », comme dans l'app ; ceux des jours passés sont « durchgeführt ». Leurs boutons et la Statistik ne sont plus vides.
 
 **Chaîne entière du Kraftstoff jouée, base relue à chaque pas :** le Mitarbeiter demande ; 50,50 € accordés avec un motif ; il envoie le Beleg (45,50 €, « 50.120 » lu 50 120 km) ; Kraftstoff ouvre le Beleg, corrige à 44,25 €, ferme. Compte : −6,25 €. Juste. Rückgabe du Mitarbeiter avec photo : envoyée, 4 pièces en Prüfung.
 
@@ -79,4 +122,4 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 
 **Essayé et juste :** Kraftstoff, « Annehmen » et « Ablehnen » : motif obligatoire, puis une question qui répète la personne et les montants ; 1.250,00 € relus dans la base. Mietmaterial et « Als Vertrag übernehmen » : enregistrés. Unterkunft, Bedarf, « zuweisen » : enregistré, et une maison pleine est annoncée (« 3 Köpfe auf 2 Betten »).
 
-**Pas encore regardé :** les autres boutons qui écrivent (Zuordnung de la dépense, Ausgabe, Verlust, Zahlungen, Übergabe-Protokoll), les numéros 17 et 21 à 24 à l'écran après correction, l'Unterkunft du Mitarbeiter, les autres profils, les cloches, la vitesse, la coupure du réseau.
+**Pas encore regardé :** les cloches des autres profils, les sous-pages chez Teamleiter, Einsatzleiter et Geschäftsführung, les profils Verwaltung, Lohn, QM et Projektmanager, la vitesse sur un vrai téléphone, et deux phrases de l'Unterkunft à revoir : « auszieht heute » (mauvais allemand, cité par beaucoup de tests) et « 5 Tage in Folge täglich hin und zurück » pour quelqu'un qui a un lit cette semaine-là.

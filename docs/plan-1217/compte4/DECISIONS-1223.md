@@ -24,6 +24,8 @@ Donc : ces points sont décidés, plus personne n'attend le Chef dessus. Les fen
 | Unterkunft le même jour, avec choix de la date | oui |
 | Prorata du congé (entrée, sortie) | oui, mais la règle est d'abord corrigée : jamais sous le minimum légal (§ 5 BUrlG) ; clé éteinte jusque-là |
 | « Tutorial » et « Diese Seite erklären » | une seule entrée : « Diese Seite erklären » |
+| « Ich bin vor Ort » : à partir de quand | 3 heures avant le début ; plus tôt, la carte dit l'heure de début |
+| Congé : maladie de décembre déclarée après le passage d'année | corrige aussi le report |
 | Coût du jour incomplet | « unvollständig », jamais montré comme un total |
 | Matériel dans le PDF et l'Excel de la semaine | oui |
 | Handschalter à un seul sens | reste à 2 personnes, l'écart est dit |
@@ -69,3 +71,24 @@ Donc : ces points sont décidés, plus personne n'attend le Chef dessus. Les fen
 Une sauvegarde chez un deuxième fournisseur (`docs/sicherung/INSTALLATION-SIMPLE.md`).
 
 Les 14 clés que le Chef veut éteintes restent éteintes.
+
+## Tranché l'après-midi (selon mon Vorschlag, le Chef est informé)
+
+- 14:20 · Six sortes de cloches que rien ne ferme (A5) : oui, elles se ferment quand l'affaire est réglée, clé éteinte à la livraison.
+- 14:20 · Lohn-Einstellungen, « Ändern » : propose le mois en cours, pas le premier mois ouvert. Aucun montant enregistré ne change.
+- 14:20 · 11 h de repos et 60 h par semaine : personne proposée, classée après, le manque dit avant le oui, sauf si l'app la dit gesperrt (règle du Chef du 18.12.).
+- 14:20 · Clés `glocke:ma_nachricht_buero_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `fix:netz_schritt_eins_1223` : oui, après le BON.
+- 14:30 · Personne sans Nachweis (cas 325 BÜP) : proposée, « Nachweis fehlt » dit avant le oui, jamais « zulässig » ni « gerettet » ; même phrase chez Josan et dans le Planungsassistent ; écartée seulement si la Sperre est activée (ordres du Chef du 18.12. et de 14:00).
+
+## 15:11 · tranché par COORD4, selon son Vorschlag (ordre du Chef du 23.12.)
+- « Tutorial » : une seule entrée, « Diese Seite erklären ».
+- Josan écrit « krank » seulement à qui en a déjà le droit ; pour les autres « abwesend ».
+- QM voit les Nachweise qui manquent, avec les droits existants.
+- Vitesse : les trois clés oui, après la grande série et RECETTE.
+- `fix:vorwarnung_eine_zeile_1223` oui (un avertissement n'est plus compté deux fois : les nombres du menu baissent, à dire au Chef).
+- `durchfuehrung:abschluss_eine_frage_1223`, `suche:tippfehler_1223`, `glocke:info_standard_1223`, `ui:tastatur_1223` : oui après le BON.
+- Effacement des notifications lues : reste éteint.
+- Leistungsnachweise : deux nombres partout (offen, überfällig).
+- DATEV, dépenses sans compte connu : aucun compte inventé ; l'écran dit combien restent dehors et les montre. Le compte lui-même est au Steuerberater.
+- « Lohn-Grundlage » avec des personnes non libérées : contenu et montants inchangés, l'écran le dit avant l'export.
+- `netz:wieder_lesen_1223` : oui, après la correction du bandeau.

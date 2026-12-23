@@ -31,7 +31,7 @@ for (const [w, h] of GROESSEN) {
     await ruhe(); const q = await finger(); pruefe(`${w} × ${h}${voll ? ', Vollbild' : ''} · ${name}: Jeder Knopf der Tafel ist mit dem Finger zu erreichen`, !q.fehlt, `${q.n} Knöpfe, ${q.weg} Punkte geschoben` + (q.fehlt ? `, ${q.fehlt} nie frei, zuerst „${q.erster}“` : ''));
     if (voll && ort === 'haus:einsatzleitung') await p.screenshot({ path: path.join(BILD, `test-17-${w}x${h}.png`) });
     /* die kurze Meldung bleibt im Bild, auch wenn die Seite geschoben ist */
-    if (ort !== 'modus:0') { const t = await p.evaluate(async () => { act('menue0'); await new Promise(r => setTimeout(r, 120)); const e = document.getElementById('toast'); if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); pruefe(`${w} × ${h}${voll ? ', Vollbild' : ''} · ${name}: Die kurze Meldung ist zu sehen`, !!t && t[0] >= 0 && t[1] <= t[2], t ? t.join(' / ') : 'keine Meldung'); }
+    if (ort !== 'modus:0') { const t = await p.evaluate(async () => { act('modul:mein_zwilling'); await new Promise(r => setTimeout(r, 120)); const e = document.getElementById('toast'); if (!e || !e.getClientRects().length) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }); pruefe(`${w} × ${h}${voll ? ', Vollbild' : ''} · ${name}: Die kurze Meldung ist zu sehen`, !!t && t[0] >= 0 && t[1] <= t[2], t ? t.join(' / ') : 'keine Meldung'); }
   }
   pruefe(`${w} × ${h}: Kein Fehler der Seite`, !err.length, err.slice(0, 2).join(' | ')); await c.close();
 }

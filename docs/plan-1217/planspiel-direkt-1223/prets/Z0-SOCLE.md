@@ -1,4 +1,26 @@
-PRÊT · socle 11 · c4/zwilling-neu-socle-1223 @ 26cec75c4d2 · remplace le 7b ci-dessous, qu'il contient · clé éteinte
+PRÊT · clavier et lecteur d'écran au bureau · c4/app-tastatur-1223 @ bd37980a975 · depuis l'app entière 6e4abeff5d9 · clé neuve **`ui:tastatur_1223`**, éteinte
+
+- Clé AN, `src/lib/tastatur1223.js` : une fenêtre prend le focus, Tab y tourne, Échap appuie sur SON bouton « Schließen / × / Abbrechen » (sa question « nicht gespeichert » vient donc aussi), le focus revient au bouton d'origine. Champs et boutons réduits à un signe reçoivent un nom.
+- Échap ne ferme pas : depuis un champ, pendant une signature (feuille de l'Übergabeprotokoll), sans bouton de fermeture visible.
+- Hors clé : `aria-label` sur les boutons muets de 19 écrans, jamais montré. Fichiers épinglés (App.jsx, Stammdaten, Lohn, Verwaltung, Datencenter…) non touchés : nommés seulement clé AN.
+- Vu dans l'app construite, chefin, 1440, clé AN : 11 écrans, 0 bouton muet (124 avant), 19 champs sans autre nom que leur texte d'exemple (215 avant sur 7 écrans). 5 fenêtres essayées : Tab ne sort jamais ; 4 se ferment à Échap, la 5e porte une signature.
+- **Pas vu** : les autres profils, le téléphone, un vrai lecteur d'écran.
+- **Tests** : 8 du banc, UTC et Berlin. 2147 fichiers des modules touchés : 6 rouges de moi, corrigés et rejoués verts ; les autres rouges sont aussi sur 6e4abeff5d9.
+
+---
+
+PRÊT · socle 16 · c4/zwilling-neu-socle-1223 @ 02506d672b1 · remplace le 11, qu'il contient · tête smart 0daa78b28fe réunie · clés éteintes
+
+- **16** (ABNAHME-3, « 16 puis 4 ») : deux mesures, deux titres : « Offene Leistungsnachweise der Woche » et « Bestätigte Schichten ohne Leistungsnachweis ». `zeigen` ouvre aussi un volet fermé (c8b1271f1be).
+- **15** : la carte des Zusagen dit les deux nombres (« 3 Schichten ohne Zusage · 7 Zusagen offen ») ; la Meldung réunie s'appelle « Offene Zusagen: 7 ». Une tâche se retrouve par son titre après « Öffnen ».
+- **14, à poser avant tout Worker** : `medizinProfilSetzen(profil)` dans les DEUX Workers (`zwillingNeu/kern/rechner.js`, `planspielFassung/direkt/arbeiter/motor.js`). Sans cette ligne, un Nachweis que le serveur ne montre pas au profil passait pour « en ordre ». motor.js seul, depuis h96g : branche `c4/worker-profil-1223` @ c85f186efa7. Page contre Worker : 0 valeur différente sur 11 profils (51 avant pour l'Einsatzleitung). Lectures du calcul : 99 → 49 (Einsatzleitung). La direction voit jusqu'à 3 cartes urgentes tout de suite ; une carte réunie garde sa place sous de nouveaux numéros.
+- **13** : `kern/zeigen.js`, appelé par les cartes : l'écran ouvert commence en haut, puis la ligne nommée vient au milieu et se marque (`data-suchziel`) ; un doigt l'arrête. Clé neuve **`fix:v2_tuev_je_tag_1223`**, éteinte, fiche `docs/schalter/fix-v2-tuev-je-tag-1223.md` : TÜV jugé jour par jour. Touche `v2/anschluss/lesen.js`, `v2/ressourcen/fahrzeug.js`, `simkern/lage.js`, `direkt/bauer/bew.js` ; éteinte = sortie identique.
+- **12** : le calcul de la liste tourne dans le Worker du Planspiel, l'écran seulement en repli. `Z0-eingang-worker.patch` ne sert plus. Une ligne changée dans `motor.worker.js` (`nur: 'liste'`).
+- **Reste** : « Entscheidungen » bloque encore l'écran 4 fois (325 à 740 ms, processeur ×4), dit à Z3 ; onglet « Fehlend » de /ln (A2) ; Material « Zur Lage » TÜV vu une fois hors de la vue, pas refait ; la grande série n'a tourné que sur le socle 7.
+- « Was brennt heute? » 2/4 à l'Administrator, 7/14 à la Geschäftsführung (banc, même monde, 14 cas lus par les deux) : pas la cause du Worker. `josan/stadt.js#faelleVon` donne tout à `gf`, et à `ad` seulement les cas qui le nomment.
+
+---
+PRÊT, ancien · socle 11 · c4/zwilling-neu-socle-1223 @ 26cec75c4d2 · remplace le 7b ci-dessous, qu'il contient · clé éteinte
 
 - **11** (réception C4-ABNAHME-3) : `useListe` garde les cartes montrées à leur place (`kern/ruhig.js`) ; ce qui arrive va dessous, sinon `liste.neue` les compte et `liste.neueZeigen()` les montre (`ZnNeue` dans Karten.jsx). Premier calcul en cours : seul ce que la personne porte tient une place ; `vorn` vide et `vorlaeufig: true` = « wird geladen ». À la réouverture, la première image vient de la mémoire de la session. `offenesZiel` : tout bouton (cartes et thèmes) mène à une vue de `ansichtenVon(profil)`, sans droit de plus. « Abgleich mit dem Wochenplan » dans `nichtGelesen` tant que ce poste n'a rien comparé. **Pas fait ici** : l'onglet LN (« zeitraum ») ne s'ouvre pas, car `oeffneZiel` (src/legacy/App.jsx) ne pose `lnZiel` qu'avec un `lnKey`.
 - **10** (réception C4-ABNAHME-3) : un « Schritt wartet » prend son porteur dans DRAN, comme l'écran Abläufe ; ailleurs « Zuständig ist … Du siehst es als … » et `meins: false` ; porteur pas lu : « Wer dran ist: nicht gelesen. » ; le nom de l'Ablauf est dans `wo`. Dans `vorn`, les faits d'un autre qui ont la même règle prennent une place (« Fehlende Rechnungen: 6 ») ; `eintraege` et les nombres restent entiers.

@@ -1,0 +1,19 @@
+--- a/src/modules/projekte/lnVersand/lnMailLage.js	2026-12-23 14:50:53.258363114 +0100
++++ b/src/modules/projekte/lnVersand/lnMailLage.js	2026-12-23 14:50:53.260479105 +0100
+@@ -7,6 +7,7 @@
+ //  PUR : ni réseau, ni React, ni horloge. Aucune adresse n'entre dans un texte.
+ // ============================================================
+ import { emailGueltig, adressenLesen, planNormal, naechsterTermin } from "./lnMailRegeln.js";
++import { absenderMitErsatz } from "./lnMailErsatz.js";   // C2-EINSTELLEN W10 : la Lage juge comme l'envoi
+ import { lnsOhneNummer, lnsOhneSignatur } from "./lnMailRegeln1204.js";
+ 
+ const txt = (v) => (v == null ? "" : String(v).trim());
+@@ -87,7 +88,7 @@
+   if (e.aktiv !== true) maengel.push(mangel("inaktiv", "Der Versand ist für dieses Projekt nicht aktiv.", V("zeitplan")));
+   else if (plan.pausiert) maengel.push(mangel("pausiert", "Der Versand ist pausiert.", V("zeitplan")));
+   else if (plan.rhythmus === "manuell") maengel.push(mangel("manuell", "Nur manueller Versand: nichts geht von selbst raus.", V("zeitplan"), false));
+-  if (!absenderWaehlen(absender, wahl).ok) maengel.push(absenderMangel(absender, wahl));
++  if (!absenderMitErsatz(absenderWaehlen, absender, wahl).ok) maengel.push(absenderMangel(absender, wahl));
+   if (!emp.an.length) maengel.push(mangel("keine_empfaenger", "Keine Empfänger eingetragen.", V("empfaenger")));
+   const einrichtungOk = !maengel.some((m) => m.sperrt);
+ 

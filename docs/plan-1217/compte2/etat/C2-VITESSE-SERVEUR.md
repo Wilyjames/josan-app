@@ -1,8 +1,7 @@
-# État C2-VITESSE-SERVEUR (23.12 10:17Z, UTC)
+# État C2-VITESSE-SERVEUR (23.12 13:25Z, UTC)
 1. **Identité et mission** : fenêtre fille de COORD2 ; vitesse du serveur de production.
-2. **Statut** : jeu unique PRÊT, c2/serveur-eins-1223 @ 4681f6de04e (base h96d 3ad4ba9ac80) ; point 4 en cours.
-3. **Livré** : sept migrations, 134000, 135000, 620000 à 624000 (réunies avec SRV2-SCHNELL). Remplace c2/vitesse-serveur-1223b.
-4. **Mesuré** (banc PGlite) : rappel horaire 30,7 s → 0,25 s ; tick 4,0 s → 0,7 s ; kv_zeilen_lesen environ divisé par deux. Rien n'est mesuré en production.
-5. **À la pose** : fiche planspiel-direkt-1223/prets/C2-VITESSE-SERVEUR.md ; lectures V1, V2, N1, N2 dans besoins/serveur-eins-1223-VOR-NACH.sql.
-6. **Suite** : lectures d'un Mitarbeiter (kv_tabellen_lesen, app_state_eigen_viele_lesen), dokumente_ketten_der_ids, app_state_datei_waisen_berechnen.
-7. **Comment reprendre** : banc src/__tests__/c2-serveur-eins-1223/ensemble-pglite.test.js.
+2. **En production** : lot 1, sept migrations (c2/serveur-eins-1223 @ 4681f6de04e).
+3. **PRÊT** : lot 3 (642000, 643000 ; c2/netz-verlauf-1223 @ 0d79eb77053) ; lot 4 (644000 ; c2/index-doppelt-1223 @ 07ce2752562). Fiches prets/C2-VITESSE-SERVEUR-3.md et -4.md.
+4. **À poser en préproduction** : lots 5 et 6 (645000 garde des signatures, 646000 en-têtes des seules fiches changées ; c2/dokumente-schreiben-1223 @ 1bf2e7dc95c), voisins en cours. Lot 7 (647000, fichiers orphelins ; c2/waisen-nur-neues-1223 @ c2d42df4cc3), voisins en cours. Lot 2 (640000, 641000) : local, voisins de Berlin à refaire.
+5. **Demandé à COORD2** : T1 à T4 (taches-lourdes), W1 et W2 (documents-ecriture), M3.
+6. **Suite** : waechter_uhr_ticken, app_state_datei_waisen_berechnen, netz_motor_ticken, dokument_version_archivieren, dokumente_ketten_der_ids.

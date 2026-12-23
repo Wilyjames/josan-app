@@ -1,5 +1,13 @@
 PRÊT · app_config pas lue : aucun automate n'écrit · c2/fix-app-config-ungelesen-1223 @ 0c42e57d161692585df71fbea52a003617962004 · base 95cbba9b7a7, contient 84bcfdff1c5 (COORD4)
 
+## Suite du 23.12. après-midi (ordre COORD2 13:12)
+
+**PRÊT · lot 1, D10 à D16, les maisons** · c2/planspiel-haeuser-zahlen-1223 @ 686f9cc203a2d85f1e6edbec387e5ba0f3973c60. Le nombre d'une pièce = les choses que sa phrase nomme, chacune une fois. La phrase les dit : « Jetzt: 2 Fahrzeuge und 1 Führerschein. Geprüft und gültig: 5 Führerscheine. » Règle à un seul endroit : `direkt/form/raumInhalt.js`. Vérifié pour les 22 maisons (`scripts/planspiel-direkt-1223/raeume-zahlen.mjs`) et lu dans l'app montée pour 6 maisons.
+**PRÊT · lot 2, « Entfernung nicht gelesen » et « Kosten nicht gelesen »** · même branche @ 08eb541a181582f19111359a71a6371933b8598d, et trois fichiers de la page sur le bus : `seite/kosten.js`, `seite/nehmen.js`, `seite/teile/b9-sim.js` (page à reconstruire). L'ordre n'importe pas : sans le lot 2, la page dit « nicht gelesen » comme avant.
+**La cause, en production (comptages seulement)** : la distance n'est pas « pas lue », elle n'existe pas. Aucune Baustelle n'a d'adresse, la table des distances est vide ; 88 personnes sur 104 ont une adresse de départ. Seules les Tankanfragen donnent des kilomètres. La page dit maintenant « Entfernung fehlt: für die Baustelle ist keine Adresse eingetragen ». **Pour C2-EINSTELLEN** : sans adresses des Baustellen, ni distance, ni temps de route, ni coût complet.
+**Tests** : 6001 verts dans planspielFassung et planspiel1215 (2 rouges parce que les fichiers changeaient pendant la course ; rejoués, verts), puis 158/158 à Berlin.
+
+
 **La cause** : quand `app_config` tombe, `schalterAn` répond « non » à tout. `ln:auf_kommando` et `dokument:nachfuehren_auf_kommando`, allumées en production, retiennent justement « Wochenplan (automatisch) ». Non lues, elles passaient pour éteintes, et l'automate écrivait au nom de la personne connectée.
 **La réparation** : une seule porte, `src/lib/automatikTor.js`. Tant qu'aucune carte n'a été lue, aucun automate n'écrit ; il repart seul quand la carte arrive. Les clés déjà lues gardent leur valeur si une relecture tombe. Les gestes d'une personne passent toujours. Liste complète : `docs/plan-1217/AUTOMATIK-TOR-1223.md`.
 **Derrière la porte** : toutes les sentinelles de la coque (Material, Fuhrpark, Kraftstoff, Abwesenheit, Unterkunft, Koordination, Übertrag), alertes d'échéance, types standard, dossiers, absences, photo hebdomadaire du Bilanz, bascule du Schwarzes Brett, Autopilote Ressourcen, bande du Zwilling, Kraftstoff, Fahrgemeinschaft, Statistik, Projektierung. `komm_autopilot` ne fait que lire côté navigateur : rien à retenir.
@@ -38,3 +46,78 @@ ANCIEN ÉTAT (voir Lot A en tête) · une lecture tombée n'est plus un zéro : 
 **La règle, et ce que la page doit dire par livraison** : `NICHT-GELESEN-REGEL.md`.
 **Pour prouver l'égalité d'un script sans navigateur** : `scripts/planspiel-direkt-1223/skript-bank.mjs` (joue `ausfuhr/*.js` tels quels et les Teile, même base inventée, vrais droits).
 Tests : 18/18 du dossier ; 507 tests voisins (migrations, signale1216, propagation) verts en UTC et Berlin. Non essayé sur la vraie base.
+
+## 23.12., 15:10 · mots simples, maisons parlantes, adresses
+
+| Lot | Où | État |
+|---|---|---|
+| Titres des 705 Abläufe | `c2/worte-1223` @ 7b086cf97af | livré |
+| Maisons : cause, Dran, Nächster Schritt, Frist ; distances comme le moteur | `c2/info-1223` @ a2be14ff851 (contient le précédent) | livré, 5910 verts, 5 rouges déjà sur c0a636e28fb |
+| Page : environ 90 phrases | bus ca41710ab60 | livré, contrôles 02, 08 verts à 1440 ; 07 = 77/78, voir plus bas |
+| Adresses proposées d'un clic | `c2/adressen-1223`, clé `stammdaten:adress_vorschlag_1223`, AUS | en cours |
+
+Test 07, « keine internen Wörter » de la Vorschau : 78/78 avant la fusion des nouvelles vues, 77/78 après. À regarder par C2-PREMIUM-MODI.
+Non contrôlé : 390, et la lecture des vraies données après ces changements.
+
+### Dix réponses de maisons, avant et après (monde inventé)
+| Maison | Avant | Après |
+|---|---|---|
+| Fuhrpark | Geht nicht weiter: 2 Fahrzeuge. Noch offen: 5 Fahrzeuge und 1 Führerschein. | … Zuerst XX-UE 101: Der TÜV ist seit 17.12.2026 abgelaufen, das Fahrzeug darf nicht fahren. Dran: Fuhrpark. Nächster Schritt: Neues TÜV-Datum eintragen. … Noch zu tun: Übernahme-Protokoll aufnehmen (4 Fahrzeuge) … |
+| Wochenplan | … 1 vergangene Schicht hat noch ein Problem. | … 1 vergangene Schicht ist nicht abgeschlossen (Leistungsnachweis: abgelehnt). Zuerst Beispielhausen Bf: Abwesend: Dario Beispiel (betrifft 3 Schichten). Dran: Einsatzleitung. Nächster Schritt: Ersatz einteilen. Frist: 23.12.2026. |
+| Einsatzleitung | 7 von 22 Schichten kommen nicht weiter | … + la première cause, qui, geste, Frist |
+| Sakra | 4 Nachweise offen. | 4 Leistungsnachweise fehlen oder gelten nicht. … |
+| Berichte | 14 Tage aus früheren Wochen offen. | Aus früheren Wochen fehlt für 14 Tage noch ein gültiger Nachweis. … |
+| Material | Geht nicht weiter: 2 Artikel für Baustellen. | … Es fehlen 3 Stück: 4 gebraucht, 0 auf der Baustelle, 1 frei im Lager. … |
+| Statistik | Noch offen: 18 Kostenposten und 6 Baustellen. | Noch zu tun: Vorschlag übernehmen (18 Kostenposten), Leistung abrechnen (3 Baustellen) … |
+| QM | Noch offen: 1 Abweichung. | Noch zu tun: Abweichung bewerten (1 Abweichung). |
+| Anträge | Noch offen: 2 Abwesenheiten und 1 Antrag. | Noch zu tun: Abwesenheit entscheiden (2 Abwesenheiten) und In Prüfung nehmen (1 Antrag). |
+| Verwaltung | Geht nicht weiter: 1 Dokument. | … Abgelaufen, seit 5 Tagen vorbei · 2 Schichten dieser Woche betroffen. Dran: Verwaltung. … |
+
+### Champs qui manquent (pour qui ajoute les champs côté app, C2-INFO-FAELLE)
+| Objet | Il manque | Effet aujourd'hui |
+|---|---|---|
+| Führerschein « läuft bald ab » | le jour : la règle du domaine interdit de le montrer (« jamais le numéro ni la date ») | la ligne ne dit pas jusqu'à quand |
+| Kosten d'une Baustelle | quelle sorte de coût manque, dite sans jamais parler de paie | « Noch nicht alle Kosten erfasst, das Ergebnis kann noch schlechter werden » |
+| Nachweis fehlt / Tagesbericht offen | « seit wann » en jours et le dernier rappel envoyé | la ligne donne la date, pas l'attente |
+| Zusage fehlt | l'heure où la demande est partie | pas de « gefragt um … » |
+| Abwesenheit « gestellt » | les Schichten touchées si on accepte | la suite n'est pas dite |
+| Panne, Werkstatt | jour de retour prévu | « steht nicht bereit » sans « bis » |
+| Kostenposten « Vorschlag » | la raison du Vorschlag | on voit le Vorschlag, pas le pourquoi |
+
+### Adresses : ce que l'app peut faire seule
+Compté en production (des nombres seulement) : 243 Baustellen, aucune avec adresse. Sur les 69 qui ont eu des Schichten ces 60 derniers jours, **41 peuvent recevoir une proposition** : 30 par une Tankanfrage (15 avec une seule adresse, 14 avec plusieurs, donc un humain choisit), 10 par un lien de carte dans le Treffpunkt, 7 par une adresse avec PLZ dans le Treffpunkt. Une Baustelle peut avoir plusieurs sources.
+Les 28 autres : aucune adresse nulle part, il faut la saisir.
+Le reste existe déjà : une seule porte d'écriture (`mitBaustellenAdresse`), le droit vérifié par le serveur, la mesure d'une distance par seconde et sa source (`state:distanzmatrix`).
+Donc : proposition, un oui par adresse, point sur la carte, puis distances des personnes déjà planifiées là. Fiche de la clé : `docs/schalter/stammdaten-adress-vorschlag-1223.md`.
+
+### Écrans Zwilling du compte 4 (Z1, Z3, Z4) : mots à changer, phrase proposée
+Relevé dans `zwillingRegler`, `zwillingMa`, `zwillingZustand`, `tagesbericht`. Le même mot revient dans plusieurs fichiers : une ligne = une règle.
+| Aujourd'hui | Proposé | Où (exemples) |
+|---|---|---|
+| Einstellungen des Netzes · Erweitert: Einstellungen des Netzes | Was der Zwilling selbst tun darf | ablaeufeNeu/schalter.js:40, cockpitFuenf/schalter.js:37, eineSeiteRueckbau/schalter.js:52 |
+| Entscheidungen des Netzes · Entscheidungen des Motors | Vorschläge des Zwillings, die auf dich warten | ablaeufeNeu/schalter.js:38, tagesbericht/netzLeitung.js:24 |
+| Der Motor schlägt nur vor. Jede Entscheidung gilt für genau eine Aktion und wird mit Ihrem Namen als „ich“ vermerkt. | Der Zwilling schlägt nur vor. Dein Ja gilt für genau diese eine Aktion, mit deinem Namen. | netzLeitung.js:25 |
+| Testmodus: der Motor führt nichts aus. | Der Zwilling probiert nur: Es geht nichts hinaus. | netzLeitung.js:26, 32, netzSteuerung.js:233, 353, 362 |
+| Vom Netz geschlossen · Das Netz hat den ersten Schritt geöffnet, der Träger ist benachrichtigt. | Vom Zwilling abgeschlossen · Der erste Schritt läuft, die zuständige Person hat eine Meldung bekommen. | q2rest/ereignisStart.js:49, 52 |
+| Netz: Erinnerung nach Fristablauf · an die Vertretung · an die Leitung | Frist vorbei: Erinnerung · danach an die Vertretung · danach an die Leitung | leitstand/fristenWirken.js:161 à 164 |
+| Mein Regelkreis · Dein Platz im Regelkreis · Gesamter Regelkreis | Meine Ziele · Deine Aufgabe dabei · Alle Ziele | etape4/ProfilRegelkreis.jsx:76, premium/RegelkreisPremium.jsx:34, leitstand/Leitstand.jsx:156 |
+| Soll je Regelkreis · Tempo des Regelkreises · Totzeit je Regelkreis | Ziel je Bereich · Wie schnell reagiert wird · Wartezeit bis zur ersten Reaktion | eineSeite/SollZiele.jsx:109, conceptReste/PremiumReste.jsx:221, 236 |
+| Kein Hebel im Katalog: dieses Ziel wird nicht geregelt. | Für dieses Ziel kann der Zwilling nichts tun. Es wird nur angezeigt. | leitstand/ProfilZieleVoll.jsx:104, 146 |
+| Zeilen im Katalog · Im Katalog · Katalogzeile ohne Empfänger | Aufgaben · In der Liste · Aufgabe, für die niemand zuständig ist | premium/VerteilungPremium.jsx:34, reglerPremium/SzenarienPremium.jsx:31 |
+| Der Zwilling verteilt den ganzen Katalog neu … | Der Zwilling verteilt alle Aufgaben neu … | etape7/ReglerSeite.jsx:354, SzenarienPremium.jsx:136 |
+| Die Quelle hat in diesem Durchlauf nicht geantwortet, nichts wird angenommen. | Diese Angabe war gerade nicht zu lesen. Es wird nichts angenommen, der Zwilling liest gleich noch einmal. | conceptReste/warum.js:83, etape5/gesten.js:47, verhalten/diagnoseZwilling.js:43 |
+| Die Funktionen des Netzes sind nicht gelesen, nichts simuliert. | Die Aufgaben sind gerade nicht zu lesen, deshalb ist nichts gerechnet. | etape5/WasWaerePanel.jsx:190, leitstand/ReglerF2b.jsx:228 |
+| Server nicht erreicht: Ergebnis nur auf diesem Gerät · Ohne Serverprüfung · vom Server geprüft | Keine Verbindung: Das Ergebnis steht nur auf diesem Gerät · Noch nicht geprüft · Geprüft | leitstand/ReglerF2b.jsx:353, 354 |
+| Ereignisse des Servers nicht gelesen · Server-Liste mitgelesen | Die letzten Ereignisse sind nicht gelesen · Liste ist aktuell | conceptReste/BandReste.jsx:117, RegelkreisFrische.jsx:57 |
+| Diese Stellschraube hat noch keine Quelle auf dem Server. | Für diese Einstellung gibt es noch keine Zahlen. | q6/HebelRejeu.jsx:15, reglerPremium/VergleichPremium.jsx:47 |
+| Der Start durch Ereignisse ist auf dem Server noch nicht eingerichtet. | Der Zwilling startet hier noch nichts von allein. | VergleichPremium.jsx:51 |
+| Parameter bearbeiten | Werte ändern | leitstand/ziele.js:92 |
+| Wartet auf dein Ja (Stufe 3) · Läuft selbst nach der Einspruchsfrist (Stufe 4) | Wartet auf dein Ja · Läuft von allein, wenn bis dahin niemand widerspricht | vernetzung/auftragText.js:4, 5 |
+| Netz: Obergrenze für … · Katalog: Obergrenze … | Höchstens erlaubt: … | vernetzung/schutzText.js:3 à 8 |
+| Stufen 2 und 3 sind am Server noch nicht freigeschaltet … | Der Zwilling darf hier noch nicht selbst handeln. Du siehst, was er tun würde. | tagesbericht/NetzSchutzListe.jsx:67, NetzSteuerung.jsx:316 |
+| Berechnet vom Zwilling im Browser, nicht vom Server … | Auf diesem Gerät gerechnet, noch nicht gespeichert. | netzSteuerung.js:45, schrittSteuerung.js:63 |
+| Kennung … ungültig · Funktion: keine freie Kennung | Dieser Name geht nicht: nur kleine Buchstaben, Ziffern und _ · Dieser Name ist schon vergeben | tagesbericht/ablauf.js:51, demo.js, stammOps.js:94 |
+| Rechenkern (Kontinuität) · Die Lesefunktion ist auf diesem Server noch nicht eingespielt. | Rechnung der App · Diese Angabe ist noch nicht eingerichtet. | v2/ansicht/zwilling/Kontinuitaet.jsx:63, echt.js:48 |
+| Dieselbe Kennung wie in Lage und Wochenplan. | Derselbe Fall wie in Lage und Wochenplan. | v2/ansicht/mz/V2MeinZwilling.jsx:79, V2WochenplanBand.jsx:51 |
+| Vom Ausführer der Vernetzung erledigt | Vom Zwilling erledigt | v2/ansicht/ausfuehrung/stand.js:33 |
+Titres d'Abläufe : passer par `klarName()` (`planspiel1215/host/plan1222/heute/worte.js`), qui tient les 705 titres. Les ids ne changent pas.

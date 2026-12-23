@@ -1,0 +1,320 @@
+/* ---- Alles, was aufgeht: Menüs, Fenster, Suche, Meldung, Haus (C2-PREMIUM-MENUES). Maße und Farben: stil-zz0-grund.css. Verhalten: menues.js. ---- */
+/* 1 · Fenster: eine Fläche, oben Titel und Kreuz, unten höchstens zwei Knöpfe. Beides bleibt beim Blättern stehen. */
+#fenster{width:min(640px,calc(100vw - 48px));max-width:none;max-height:min(84dvh,820px);padding:0 var(--a5) 0;border:1px solid #ffffff1f;border-radius:var(--r3);background:color-mix(in srgb,var(--p1) 97%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:var(--licht),var(--hebe2);color:var(--txt);font-size:14px;line-height:21px;scrollbar-width:thin;scrollbar-color:#33495b transparent;overscroll-behavior:contain;scroll-padding:80px 0 88px}
+#fenster[open]{animation:menauf var(--ruhig) both}
+#fenster::backdrop{background:#040b13b8;animation:mendunkel .2s ease both}
+#fenster:not(:has(>.paar:last-child)){padding-bottom:var(--a5)}
+@keyframes menauf{from{opacity:0;transform:translateY(8px)}}
+@keyframes mendunkel{from{opacity:0}}
+.fkopf{position:sticky;top:0;z-index:3;margin:0 calc(var(--a5)*-1);padding:18px 14px 12px var(--a5);background:var(--p1);border-radius:var(--r3) var(--r3) 0 0;box-shadow:0 1px transparent;transition:box-shadow var(--ruhig)}
+.gerollt>.fkopf{box-shadow:0 1px var(--haar)}
+.fkopf h2{margin:0!important;font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.4px;text-wrap:balance;min-width:0}
+.fkopf .rund{width:44px;height:44px;border:0;border-radius:var(--r2);background:none;color:var(--txt2);transition:background var(--ruhig),color var(--ruhig)}
+.fkopf .rund:hover{background:#ffffff0f;color:var(--txt)}
+#fenster p{margin:0 0 var(--a3);font-size:14px;line-height:21px;color:var(--txt2);text-wrap:pretty}
+#fenster p b,#fenster p strong{color:var(--txt);font-weight:600}
+#fenster .kleinp{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#fenster .hell{color:var(--txt2)!important}
+#fenster .grp{margin:var(--a5) 0 var(--a2);font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.1px;color:var(--txt)}
+#fenster .grp small{color:var(--txt3);font-size:12.5px}
+#fenster small{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#fenster>.paar{position:sticky;bottom:0;z-index:2;margin:var(--a4) calc(var(--a5)*-1) 0!important;padding:var(--a3) var(--a5) var(--a5);background:linear-gradient(transparent,var(--p1) 12px)}
+#fenster>.paar:not(:last-child){position:static;margin-bottom:0!important;padding-bottom:0;background:none}
+/* „Schließen“ ist nie der wichtigste Knopf */
+#fenster .haupt[data-do="zu"]{background:none;color:var(--txt);border:1px solid var(--haar);box-shadow:none}
+#fenster .haupt[data-do="zu"]:hover{background:#ffffff0d;filter:none}
+#fenster .paar>:only-child{grid-column:1/-1;justify-self:end;width:auto;min-width:148px}
+
+/* 2 · Zeilen statt Kästen: in jedem Fenster und in jedem Menü dieselbe Zeile */
+#fenster .pl,#fenster .gitter{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:var(--a1) calc(var(--a3)*-1) 0}
+#fenster .pl button,#fenster .gitter button{position:relative;display:flex;justify-content:flex-start;align-items:center;gap:14px;width:100%;min-height:52px;margin:0;padding:8px 12px;border:0;border-radius:var(--r2);background:none;box-shadow:none;text-align:left;font-size:14px;line-height:20px;font-weight:500;color:var(--txt);transition:background var(--ruhig)}
+#fenster .pl button>span:not(.sym):not(.nrb),#fenster .gitter button>span:not(.sym):not(.nrb){flex:1;min-width:0;overflow-wrap:break-word;hyphens:auto}
+#fenster .pl small,#fenster .gitter small{display:block;margin-top:1px;font-weight:400;color:var(--txt3)}
+#fenster .pl b{font-weight:600}
+#fenster .pl button:before,#fenster .gitter button:before{content:"";position:absolute;top:0;left:50px;right:12px;height:1px;background:var(--haar)}
+#fenster .pl button:first-child:before,#fenster .gitter button:first-child:before,#fenster .gitter .grp+button:before{display:none}
+#fenster .pl button:hover,#fenster .gitter button:hover{background:#ffffff0b}
+#fenster .pl button:active,#fenster .gitter button:active{background:var(--p3)}
+#fenster .pl button:hover:before,#fenster .pl button:hover+button:before,#fenster .gitter button:hover:before,#fenster .gitter button:hover+button:before{opacity:0}
+#fenster .pl .sym,#fenster .gitter .sym{width:24px;height:24px;border-radius:0;background:none}
+#fenster .pl button>.ico,#fenster .gitter button>.ico{width:16px;height:16px;color:var(--txt3);flex:none}
+#fenster .pl .nrb{width:24px;height:24px;background:none;border-radius:0;color:var(--gelb);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+#fenster .pl.zwei{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--a4)}
+#fenster .pl.zwei button:nth-child(2):before{display:none}
+#fenster .gitter .an{background:linear-gradient(var(--gold) 0 0) 0 50%/2px calc(100% - 24px) no-repeat,var(--p3);box-shadow:none}
+#fenster .gitter .an:before,#fenster .gitter .an+button:before{opacity:0}
+#fenster .gitter button.an>.ico{width:18px;height:18px;color:var(--gold)}
+/* die Zahlen im Verzeichnis „Prüfen“ zählen nur, sie warnen nicht */
+#fenster.breit .pl .nrb{color:var(--txt3);font-weight:500}
+
+/* 3 · Menü: geht 8 unter seinem Knopf auf, die Stadt bleibt zu sehen */
+#fenster.menue{width:440px;transform-origin:100% 0}
+#fenster.menue::backdrop{background:#040b1359}
+#fenster.menue[open]{animation-name:menklapp}
+@keyframes menklapp{from{opacity:0;transform:translateY(-6px) scale(.985)}}
+#fenster.menue:has(.gitter){width:min(720px,calc(100vw - 48px))}
+#fenster.menue .gitter{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--a2)}
+#fenster.menue .gitter button:nth-child(2):before{display:none}
+#fenster.menue .gitter button{min-height:60px}
+
+/* 4 · Alles finden: steht oben, bleibt beim Tippen gleich hoch */
+#fenster.suche{width:min(680px,calc(100vw - 48px));height:min(660px,80dvh);max-height:none;margin:10dvh auto auto}
+#suche{height:52px;margin:0 0 var(--a2);padding:0 14px 0 46px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a9bccb' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.500 4.500'/%3E%3C/svg%3E") 14px 50%/20px no-repeat;color:var(--txt);font-size:16px;transition:border-color var(--ruhig),box-shadow var(--ruhig)}
+#suche:focus,#suche:focus-visible{outline:0;border-color:color-mix(in srgb,var(--mode) 60%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--mode) 16%,transparent)}
+#suche::placeholder{color:var(--txt3)}
+#suche::-webkit-search-cancel-button{-webkit-appearance:none;width:20px;height:20px;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23a9bccb' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E")}
+#fenster.suche #trefferN{margin:0 0 var(--a1)}
+#treffer .grp{margin:var(--a4) 12px var(--a1);font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:0;color:var(--txt3)}
+#treffer .grp:first-child{margin-top:var(--a2)}
+#fenster .leersuche{margin:var(--a5) 12px}.leersuche b{display:block;margin-bottom:2px}
+
+/* 5 · Breit: links das Verzeichnis, rechts der Inhalt */
+#fenster.breit{width:min(940px,calc(100vw - 48px));height:min(84dvh,820px);max-height:none}
+#fenster.breit[open]{display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--a6);align-items:start}
+.breit>.fkopf{grid-column:1/-1}.fleib{grid-column:2;padding-bottom:var(--a5)}
+.fleib>p:first-child+.grp{margin-top:var(--a4)!important}
+.flist{grid-column:1;position:sticky;top:66px;display:grid;gap:0;max-height:calc(min(84dvh,820px) - 82px);margin-left:-12px;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}
+.flist button{justify-content:flex-start;min-height:34px;padding:7px 12px;border-radius:var(--r1);text-align:left;font-size:14px;line-height:18px;font-weight:500;color:var(--txt2);transition:background var(--ruhig),color var(--ruhig)}
+.flist button:hover{background:#ffffff0b;color:var(--txt)}
+.flist .an{background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 16px) no-repeat,var(--p3);box-shadow:none;color:var(--txt)}
+#fenster .lg{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--a5)}
+#fenster .lz{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:10px 0;font-size:14px;line-height:20px;color:var(--txt)}
+#fenster .lz:nth-child(n+3){border-top:1px solid var(--haar)}
+#fenster .lz b{font-weight:600}
+#fenster .lz .fb{width:10px;height:10px}
+
+/* 6 · Einzelne Fenster */
+/* Weg der Stunde: alle Balken gleich lang */
+#fenster .bahnz{gap:0;margin:0 -12px}
+#fenster .bahnz button{position:relative;grid-template-columns:24px minmax(0,1fr) 128px;gap:14px;align-items:center;min-height:60px;padding:10px 12px;border:0;border-radius:var(--r2);transition:background var(--ruhig)}
+#fenster .bahnz button+button:before{content:"";position:absolute;top:0;left:50px;right:12px;height:1px;background:var(--haar)}
+#fenster .bahnz button:hover{background:#ffffff0b}
+#fenster .bahnz .nrb{width:24px;height:24px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 60%,transparent);color:var(--txt);font-size:12.5px}
+#fenster .bahnz b{font-size:14px;font-weight:600}#fenster .bahnz small{display:inline;margin-left:8px}
+#fenster .bahnz i{height:4px;margin-top:8px;background:#ffffff14}
+#fenster .bahnz strong{justify-self:end;text-align:right;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+#fenster .bahnz strong.ngl{font-size:12.5px;font-weight:500;white-space:normal}
+#fenster .bahnz em{color:var(--txt3)}
+#fenster .tab{font-size:14px;font-variant-numeric:tabular-nums}
+#fenster .tab th{font-size:12.5px;font-weight:500;color:var(--txt3);padding:8px 6px}
+#fenster .tab td{padding:11px 6px;border-bottom:1px solid var(--haar)}
+#fenster .tab :is(th,td):not(:first-child){text-align:right}#fenster .tab :is(th,td):first-child{padding-left:0}#fenster .tab :is(th,td):last-child{padding-right:0}
+/* Regelkreis: vier Schritte in einer Reihe, getrennt durch die feine Linie */
+#fenster .rk4.gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;align-items:stretch;margin:var(--a4) 0}
+#fenster .rk4.gr>.ico{display:none}
+#fenster .rk4.gr div{padding:2px var(--a4);border:0;border-left:1px solid var(--haar);border-radius:0;background:none}
+#fenster .rk4.gr div:first-child{padding-left:0;border-left:0}
+#fenster .rk4.gr small{margin-bottom:var(--a1)}#fenster .rk4.gr b{font-size:18px;line-height:24px;font-weight:600;letter-spacing:-.2px}
+#fenster .rk4.gr span{margin-top:var(--a1);font-size:12.5px;line-height:18px;color:var(--txt2)}#fenster .rk4.gr .x b{color:var(--rot)}
+#fenster .log.oz{grid-template-columns:8px minmax(0,1fr);gap:14px;align-items:start;padding:10px 0;font-size:14px;line-height:20px;color:var(--txt)}
+#fenster .log.oz+.log.oz{border-top:1px solid var(--haar)}
+#fenster .log.oz>.pkt{align-self:start;margin-top:7px}
+#fenster .balken{font-size:14px;line-height:20px;padding:9px 0}#fenster .balken i{height:4px;background:#ffffff14}
+/* Josan spricht: ein goldenes Zeichen, dann der Satz. Kein Kasten. */
+#fenster .sprich{gap:14px;margin:var(--a1) 0 0;padding:0;border:0;background:none;font-size:14px;line-height:21px;color:var(--txt)}
+#fenster .sprich .ico{box-sizing:border-box;width:36px;height:36px;margin:0;padding:8px;border-radius:50%;background:#f1ca7e1f;color:var(--gold)}
+#fenster .josan-feld{gap:8px;margin:var(--a3) 0}
+#fenster .hinw{gap:8px;margin:var(--a3) 0 0;padding:0;border:0;background:none;font-size:12.5px;line-height:18px;color:var(--txt3)}
+#fenster .hinw .ico{width:16px;height:16px;margin-top:1px;color:var(--txt3)}
+#josanSagt:empty{display:none}
+#fenster input[type=text],#fenster select{height:44px;min-height:44px;padding:0 14px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p2);color:var(--txt);font:inherit;font-size:16px}
+#fenster input[type=text]:focus-visible,#fenster select:focus-visible{outline:0;border-color:color-mix(in srgb,var(--mode) 60%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--mode) 16%,transparent)}
+/* Auswahl in einem Fenster (Übung, Einstellung) */
+#fenster .wahl{margin-top:var(--a2);padding:12px 14px;border:0;border-radius:var(--r2);background:var(--p2);box-shadow:inset 0 0 0 1px transparent;font-size:14px;line-height:20px;transition:background var(--ruhig),box-shadow var(--ruhig)}
+#fenster button.wahl:hover:not(:disabled){background:var(--p3)}
+#fenster .wahl.an{background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3);box-shadow:none}
+#fenster .ueb-r{color:var(--mint);background:linear-gradient(var(--mint) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3)!important}#fenster .ueb-x{color:var(--rot);background:linear-gradient(var(--rot) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3)!important}
+#fenster .ueb-f{margin-top:var(--a5)}#fenster .ueb-f legend{font-size:15px;line-height:20px;margin:0}
+#fenster .dkopf{gap:var(--a4);margin:0 0 var(--a3)}#fenster .dkopf strong{font-size:15px;line-height:20px;font-weight:600}
+
+/* Welche Zeit sehe ich: drei Zustände, drei Zeilen */
+#fenster .zerkl{gap:0;margin:var(--a2) 0 var(--a4)}#fenster .zerkl>div{padding:var(--a3) 0;border:0;border-radius:0}#fenster .zerkl>div+div{border-top:1px solid var(--haar)}
+#fenster .zchip:not(.k-vor){border-style:solid}
+#fenster .zchip{padding:0 0 3px;border-width:0 0 1.5px;border-color:color-mix(in srgb,var(--zc) 60%,transparent);border-radius:0;background:none;font-size:14px;line-height:20px}
+
+/* 7 · Ebenen: links, was auf der Karte liegt (Schalter), rechts, was sich sonst öffnet */
+#ebenen{width:608px;max-width:calc(100% - 32px);padding:0 var(--a4) var(--a4);border:1px solid #ffffff1f;border-radius:var(--r3);background:color-mix(in srgb,var(--p1) 96%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.3);backdrop-filter:blur(24px) saturate(1.3);box-shadow:var(--licht),var(--hebe2);scrollbar-color:#33495b transparent;overscroll-behavior:contain;transform-origin:78% 0;animation:menklapp var(--ruhig) both}
+#ebenen .fkopf{margin:0 calc(var(--a4)*-1);padding:14px 8px 6px 28px;background:none}
+#ebenen .fkopf .rund{width:44px;justify-content:center;padding:0}
+.ebs{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:var(--a5)}
+.ebk{position:relative;display:grid;align-content:start}
+#ebAn:before{content:"";position:absolute;left:calc(var(--a5)/-2);top:8px;bottom:8px;width:1px;background:var(--haar)}
+#ebenen .tt{padding:6px 12px;font-size:12.5px;line-height:18px;font-weight:500;letter-spacing:0;color:var(--txt3)}
+#ebenen label,#ebenen .ebk button{display:flex;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:40px;padding:6px 12px;border:0;border-radius:var(--r2);background:none;text-align:left;font-size:14px;line-height:20px;font-weight:500;color:var(--txt);cursor:pointer;transition:background var(--ruhig)}
+#ebenen label:hover,#ebenen .ebk button:hover{background:#ffffff0b}
+#ebenen .ebk button:active{background:var(--p3)}
+#ebenen .ebk button .ico{color:var(--txt2)}
+#ebenen .ebk button.live.an{background:linear-gradient(var(--blau) 0 0) 0 50%/2px calc(100% - 16px) no-repeat,var(--p3);box-shadow:none;color:var(--txt)}
+#ebenen label{flex-direction:row-reverse;justify-content:space-between}
+#ebenen input[type=checkbox]{-webkit-appearance:none;appearance:none;position:relative;width:36px;height:22px;border-radius:11px;background:#ffffff24;cursor:pointer;transition:background var(--ruhig)}
+#ebenen input[type=checkbox]:before{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#dbe6ee;box-shadow:0 1px 3px #0007;transition:transform var(--ruhig),background var(--ruhig)}
+#ebenen input[type=checkbox]:checked{background:var(--mint)}
+#ebenen input[type=checkbox]:checked:before{transform:translateX(14px);background:#06231d}
+
+/* 8 · Die kurze Meldung: ruhige Fläche, die Farbe trägt nur das Zeichen */
+#toast,#toast.x,#toast.w{gap:var(--a3);min-height:48px;padding:6px 18px 6px 16px;border:1px solid var(--haar);border-radius:var(--r2);background:color-mix(in srgb,var(--p2) 97%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:var(--licht),var(--hebe2);color:var(--txt);font-size:14px;line-height:20px;font-weight:500;animation:toastauf var(--ruhig) both}
+@keyframes toastauf{from{opacity:0;transform:translate(-50%,-8px)}}
+#toast>.ico{width:20px;height:20px;color:var(--mint);flex:none}#toast.x>.ico{color:var(--rot)}#toast.w>.ico{color:var(--gelb)}
+#toast:has(button){padding-right:6px}
+#toast button{min-height:36px;padding:0 12px;border-radius:var(--r1);font-weight:600;color:var(--mode)}
+
+/* 9 · Tour: Leiste und Weg */
+#tourBar{gap:var(--a1);padding:6px 6px 8px 16px;border-color:var(--haar);border-radius:var(--r2);background:color-mix(in srgb,var(--p1) 96%,transparent);box-shadow:var(--licht),var(--hebe1);color:var(--txt)}
+#tourBar.halt{border-color:var(--haar);box-shadow:var(--licht),var(--hebe1)}
+#tourBar .tk b{font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}#tourBar.steht .tk b{color:var(--gelb)}
+#tourBar .tk span,#tourBar .tz{font-size:12.5px;line-height:18px;color:var(--txt2)}#tourBar .tz{padding:0 8px;font-variant-numeric:tabular-nums}
+#tourBar button{min-width:40px;height:40px;border-radius:var(--r1);color:var(--txt)}#tourBar .tx{padding:0 12px}
+#tourBar i{height:2px;background:var(--mint)}
+.rundl{gap:0;margin:0 -12px}
+.rundl button{justify-content:flex-start;gap:14px;min-height:44px;padding:6px 12px;border-radius:var(--r2);font-size:14px;line-height:20px;color:var(--txt)}
+.rundl button:hover{background:#ffffff0b}
+.rundl button.an{background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3);box-shadow:none;font-weight:600}
+.rundl button.war{color:var(--txt3)}
+.rundl .nrb{width:24px;height:24px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px #ffffff2e;color:inherit;font-size:12.5px;font-weight:600}
+.rundl .an .nrb{background:var(--mode);box-shadow:none;color:#06231d}
+.teil.halt{border-left:0;background:var(--p2);box-shadow:inset 2px 0 var(--mint)}
+
+/* 11 · Haus von innen: die Zeichnung bleibt die Hauptsache. Oben der Name, unten der Weg durch die Räume als Linie mit Stationen, wie der Weg der Stunde in der Stadt. */
+#innen{background:radial-gradient(ellipse at 50% 44%,#143448 0,#0a1a28 52%,var(--p0) 92%)}
+#innenKopf{padding:18px var(--a5) 0}
+#innenKopf h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.4px}
+#innenKopf .antw{margin-top:2px!important;font-size:14px;line-height:21px;color:var(--txt2);text-wrap:pretty}
+#innenKopf .mini{min-height:32px;margin-left:-6px;padding:0 10px 0 6px;border-radius:var(--r1);font-size:12.5px;color:var(--txt2)}
+#innenKopf .mini:hover{color:var(--txt)}
+#innenKopf .chip,.dkarte .chip,.teil.halt .chip{padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}
+#innenKopf .chip .pkt,.dkarte .chip .pkt,.teil.halt .chip .pkt{width:8px;height:8px;color:var(--t)}
+#innenKopf .chip{gap:8px}
+#innenKopf .knopf{min-height:36px;padding:0 14px;border:1px solid var(--haar);border-radius:var(--r2);background:#0b1724b3;font-size:14px;font-weight:500;color:var(--txt);transition:background var(--ruhig)}
+#innenKopf .knopf:hover{background:var(--p3)}
+.haustabs{display:inline-flex;flex-wrap:wrap;gap:2px;margin-top:var(--a3);padding:3px;border-radius:var(--r2);background:#06101a99;box-shadow:inset 0 0 0 1px var(--haar)}
+.haustabs button{min-height:34px;padding:0 14px;border:0;border-radius:9px;font-size:14px;font-weight:500;color:var(--txt2);transition:background var(--ruhig),color var(--ruhig)}
+.haustabs button:hover{color:var(--txt)}
+.haustabs .an{background:var(--p3);box-shadow:var(--licht),0 1px 3px #0007;color:var(--txt)}
+#raumtabs{display:flex;flex-wrap:nowrap;justify-content:center;gap:0;padding:4px var(--a4) 14px}
+#raumtabs button{--t:#7f97a9;position:relative;flex:1 1 0;max-width:148px;min-width:0;display:grid;grid-template-rows:28px auto;justify-items:center;align-content:start;gap:6px;padding:8px 5px 6px;border:0;border-radius:var(--r2);background:none;font-size:12.5px;line-height:16px;font-weight:500;color:var(--txt2);transition:color var(--ruhig)}
+#raumtabs .ok{--t:var(--mint)}#raumtabs .w{--t:var(--gelb)}#raumtabs .x{--t:var(--rot)}
+#raumtabs button:not(:last-child):after{content:"";position:absolute;top:21px;left:calc(50% + 19px);right:calc(-50% + 19px);height:1px;background:#ffffff2b}
+#raumtabs i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0b1724;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 75%,transparent);font-style:normal;font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt);transition:background var(--ruhig),box-shadow var(--ruhig),color var(--ruhig)}
+#raumtabs span{text-align:center;text-wrap:balance;hyphens:auto}
+#raumtabs em{font-size:12.5px;line-height:16px;font-weight:600;font-style:normal;font-variant-numeric:tabular-nums;padding:0;background:none;color:var(--t);margin-top:-5px}
+#raumtabs button:hover{color:var(--txt)}#raumtabs button:hover i{background:var(--p3)}
+#raumtabs .an{color:var(--txt);font-weight:600}
+#raumtabs .an i{background:var(--mode);box-shadow:0 0 0 4px color-mix(in srgb,var(--mode) 22%,transparent);color:#06231d}
+.rjetzt{display:none}
+#schnitt .leer{border:1px solid var(--haar);border-radius:var(--r2);background:color-mix(in srgb,var(--p1) 94%,transparent);box-shadow:var(--licht),var(--hebe1);padding:14px 20px;font-size:14px;line-height:21px}
+/* Die Tafel zum Haus */
+.raumz{position:relative;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;width:calc(100% + 24px);min-height:44px;margin:0 -12px;padding:8px 12px;border:0;border-radius:var(--r2);transition:background var(--ruhig)}
+.raumz:hover{background:#ffffff0b}
+.raumz .nrb{width:24px;height:24px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 70%,transparent);color:var(--txt);font-size:12.5px;font-weight:600}
+.raumz strong{font-size:14px;line-height:20px;font-weight:500}
+.raumz small{margin-top:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.raumz .z{font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--txt2)}
+.raumz.an{border:0;background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3);box-shadow:none}
+.raumz.an strong{font-weight:600}.raumz.an .z{color:var(--txt)}
+.raumz.an .nrb{background:var(--mode);box-shadow:none;color:#06231d}
+#ebenen .ebk button+.tt{margin-top:var(--a3)}
+@media(max-width:1200px){#werkzeug .nurbreit{display:none}}
+.rlage{display:grid;margin:var(--a2) -12px var(--a3)}
+.rlz,.rltu{display:grid;align-items:start;gap:14px;width:100%;margin:0;padding:10px 12px;border:0;border-radius:var(--r2);background:none;color:var(--txt);text-align:left;cursor:pointer;transition:background var(--ruhig)}
+.rlz{grid-template-columns:32px minmax(0,1fr)}
+.rlz>b{font-size:15px;line-height:20px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:var(--t)}
+.rlz strong,.rltu strong{display:block;font-size:14px;line-height:20px;font-weight:600}
+.rlz small,.rltu small{display:block;margin-top:2px;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2);text-wrap:pretty}
+.rlz em{font-style:normal;font-weight:400;font-size:12.5px;color:var(--t)}.rlz small+small{color:var(--txt3)}
+.rlz:hover,.rltu:hover{background:#ffffff0b}
+.rlz.an{background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3)}
+.rlmehr{align-items:center;min-height:44px;font-size:14px;color:var(--txt2)}
+.rltu{grid-template-columns:minmax(0,1fr) 16px;align-items:center;width:calc(100% - 24px);min-height:52px;margin:var(--a2) 12px 0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--mode) 42%,transparent)}
+.rltu .ico{width:16px;height:16px;color:var(--mode)}
+.rlz:focus-visible,.rltu:focus-visible{outline:2px solid var(--mode);outline-offset:-2px}
+.rlgut{margin:var(--a2) 0 var(--a3)!important;font-size:14px;line-height:21px;color:var(--txt2)}.rlage .rlgut{margin:var(--a3) 12px 0!important;font-size:12.5px;line-height:18px;color:var(--txt3)}
+.rlnur{display:flex;align-items:center;justify-content:space-between;gap:var(--a3);margin:0!important;font-size:12.5px;line-height:18px;color:var(--txt2)}.rlnur button{flex:none;min-height:44px;padding:0 var(--a2);border:0;background:none;color:var(--mode);font-size:12.5px;font-weight:600}
+.stuecke{gap:0 var(--a2);margin:var(--a2) -8px var(--a4)}
+.stuecke button{min-height:52px;gap:10px;padding:6px 8px;border:0;background:none;border-radius:var(--r2);font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt);transition:background var(--ruhig)}
+.stuecke small{margin-top:1px;font-size:12.5px;line-height:17px;font-weight:400;color:var(--t)}
+.stuecke button:hover{background:#ffffff0b}
+.stuecke .an{border:0;background:linear-gradient(var(--mode) 0 0) 0 50%/2px calc(100% - 20px) no-repeat,var(--p3);box-shadow:none}
+.tg{width:32px;height:32px;border:0;border-radius:var(--r1);background:color-mix(in srgb,var(--t) 12%,transparent);font-size:12.5px;font-weight:600}
+.leerz{margin:var(--a2) 0 var(--a4) 38px;font-size:14px;line-height:21px;color:var(--txt3)}
+.inhalt{margin:0 0 var(--a4);padding:var(--a3) 0 0;border:0;border-top:1px solid var(--haar);border-radius:0}
+.inhalt>small{font-size:12.5px;line-height:18px;color:var(--txt3)}
+.inhalt .chips{gap:6px;margin-top:var(--a2)}
+.inhalt .chips button{min-height:36px;padding:0 12px;border:0;border-radius:var(--r1);background:var(--p2);font-size:12.5px;font-weight:500;color:var(--txt2)}
+.inhalt .chips .an{background:var(--p3);color:var(--txt);box-shadow:inset 0 -2px var(--mode)}
+/* Zugehöriges, Handgriffe, Module, Leute: Zeilen statt Schildchen */
+:is(.dkarte,.inhalt,#tafelR .teil.eng) .dinge.ohne,#fenster .dinge.ohne,.module{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:var(--a1) -12px 0}
+:is(.dkarte,.inhalt,#tafelR .teil.eng) .dinge.ohne>:is(button,span),#fenster .dinge.ohne>:is(button,span),.module button{position:relative;display:flex;align-items:center;justify-content:flex-start;gap:14px;min-height:44px;padding:8px 12px;border:0;border-radius:var(--r2);background:none;text-align:left;font-size:14px;line-height:20px;font-weight:500;color:var(--txt);transition:background var(--ruhig)}
+:is(.dkarte,.inhalt,#tafelR .teil.eng) .dinge.ohne>span,#fenster .dinge.ohne>span{min-height:36px;color:var(--txt2)}
+:is(.dkarte,.inhalt,#tafelR .teil.eng,#fenster) .dinge.ohne>*+*:before,.module button+button:before{content:"";position:absolute;top:0;left:42px;right:12px;height:1px;background:var(--haar)}
+:is(.dkarte,.inhalt,#tafelR .teil.eng,#fenster) .dinge.ohne>button:hover,.module button:hover{background:#ffffff0b}
+:is(.dkarte,.inhalt,#tafelR .teil.eng,#fenster) .dinge.ohne>* .ico,.module .ico{width:18px;height:18px}
+.leutez{gap:0 var(--a2);margin:var(--a2) -8px 0}
+.leutez button{min-height:48px;gap:10px;padding:6px 8px;border:0;background:none;border-radius:var(--r2);font-size:14px;line-height:18px;font-weight:500;transition:background var(--ruhig)}
+.leutez button:hover{background:#ffffff0b}.leutez small{font-size:12.5px;color:var(--txt3)}
+/* Die Karte einer echten Sache */
+.dkarte{background:var(--p2)}
+.dkarte .dkopf{gap:var(--a4);margin-top:var(--a1)}
+.dkarte .dkopf strong{font-size:15px;line-height:20px;font-weight:600}
+.dkarte small,.dkopf small{font-size:12.5px;line-height:18px;color:var(--txt3)}
+.dkarte>p{font-size:14px;line-height:21px;color:var(--txt2)}
+.dkarte h4{margin:var(--a5) 0 0;font-size:15px;line-height:20px;font-weight:600;color:var(--txt)}
+#tafelR .kv{gap:var(--a3) var(--a4);margin-top:var(--a4)}
+#tafelR .kv small{margin-bottom:1px;font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR .kv b{font-size:14px;line-height:20px;font-weight:600}
+.dkarte .bedl{gap:var(--a2) var(--a4);font-size:14px;line-height:20px}.dkarte .bedl span{padding-left:18px;line-height:20px}.dkarte .bedl i{top:6px}
+.dkarte .wegz{margin-top:var(--a3)}
+.dkarte .wegz span{grid-template-columns:24px minmax(0,1fr);gap:0 14px;padding-bottom:14px;font-size:14px;line-height:20px}
+.dkarte .wegz span:not(:last-child):before{left:11.5px;top:26px;bottom:2px;width:1px;background:#ffffff2b}
+.dkarte .wegz i{width:24px;height:24px;font-size:12.5px;font-weight:600;background:none;box-shadow:inset 0 0 0 1.5px var(--t);color:var(--txt)}
+.dkarte .wegz b{font-weight:600}
+.dkarte .frz{margin-top:var(--a3);padding-top:var(--a3);border-color:var(--haar);font-size:14px;line-height:20px;color:var(--txt)}
+#rahmen.drin .tun .paar>*{padding:0 6px;gap:6px;white-space:nowrap}
+#rahmen.drin #tafelR .dranz{font-size:14px;line-height:20px}
+
+/* 12 · Alle Folgen: eine Auswahl, zwei Zahlen, dann die Reihe */
+#tafelR:has([data-do="fv:-1"]) .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:3px;border-radius:var(--r2);background:#06101a99;box-shadow:inset 0 0 0 1px var(--haar)}
+#tafelR [data-do^="fv:"]{justify-content:center;min-height:40px;padding:4px 8px;border:0;border-radius:9px;background:none;font-size:14px;line-height:18px;font-weight:500;text-align:center;color:var(--txt2);transition:background var(--ruhig),color var(--ruhig)}
+#tafelR [data-do^="fv:"]:hover{color:var(--txt)}
+#tafelR [data-do^="fv:"].an{background:var(--p3);box-shadow:var(--licht),0 1px 3px #0007;color:var(--txt)}
+#tafelR:has([data-do="fv:-1"]) :is(.kz4,.paar):has(>.kz){gap:var(--a4) var(--a5)}
+#tafelR:has([data-do="fv:-1"]) .kz{padding:0;border:0;border-radius:0;background:none}
+#tafelR:has([data-do="fv:-1"]) .kz b{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.4px}
+#tafelR:has([data-do="fv:-1"]) .kz small{font-size:12.5px;line-height:18px;color:var(--txt2)}
+#tafelR:has([data-do="fv:-1"]) .zeile.folge .nrb{width:24px;height:24px;border-radius:50%;background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--t) 70%,transparent);font-size:12.5px;font-weight:600;color:var(--txt)}
+
+/* 13 · Telefon: jedes Fenster und jedes Menü ist ein Blatt von unten */
+@media(max-width:950px){
+#fenster,#fenster.menue,#fenster.menue:has(.gitter),#fenster.suche,#fenster.breit{width:100%;height:fit-content;max-height:88dvh;margin:auto 0 0;padding:0 var(--a4);padding-bottom:max(var(--a4),env(safe-area-inset-bottom))!important;border-width:1px 0 0;border-radius:var(--r3) var(--r3) 0 0;transition:transform var(--ruhig)}
+#fenster.suche{height:88dvh}
+#fenster:has(>.paar:last-child){padding-bottom:0!important}
+#fenster::backdrop,#fenster.menue::backdrop{background:#040b13b8}
+#fenster[open],#fenster.menue[open]{animation:blattauf .22s cubic-bezier(.2,.8,.2,1) both}
+@keyframes blattauf{from{transform:translateY(48px);opacity:0}}
+.fkopf{margin:0 calc(var(--a4)*-1);padding:20px 6px 8px var(--a4);touch-action:none}
+.fkopf:before{content:"";position:absolute;top:8px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#ffffff3d}
+#fenster>.paar{margin-inline:calc(var(--a4)*-1)!important;padding:var(--a3) var(--a4) max(var(--a4),env(safe-area-inset-bottom))}
+#fenster .paar>:only-child{justify-self:stretch;width:100%}
+#fenster .pl.zwei,#fenster.menue .gitter,#fenster .lg{grid-template-columns:minmax(0,1fr)}
+#fenster .pl.zwei button:nth-child(2):before,#fenster.menue .gitter button:nth-child(2):before{display:block}
+#fenster .lz+.lz{border-top:1px solid var(--haar)}
+#fenster.breit[open]{display:block}.fleib{padding:0}
+.flist{position:sticky;top:56px;z-index:2;display:flex;gap:2px;max-height:none;overflow-x:auto;overflow-y:hidden;margin:0 calc(var(--a4)*-1);padding:0 var(--a4) var(--a2);background:var(--p1)}.flist button{flex:none;min-height:44px;padding:0 12px;white-space:nowrap}.flist .an{background:linear-gradient(var(--mode) 0 0) 50% 100%/calc(100% - 24px) 2px no-repeat}
+#fenster .bahnz button{grid-template-columns:24px minmax(0,1fr) 84px}
+#fenster .breit{overflow:visible}#fenster .breit .tab{min-width:0;font-size:12.5px}#fenster .breit .tab th{font-size:11.5px;letter-spacing:-.2px}#fenster .breit .tab :is(td,th){padding-left:1.5px;padding-right:1.5px}#fenster .breit .tab td button{padding:0;font-size:12.5px;white-space:nowrap}
+#fenster .rk4.gr{grid-template-columns:minmax(0,1fr)}
+#fenster .rk4.gr div,#fenster .rk4.gr div:first-child{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 var(--a3);align-items:baseline;padding:10px 0;border-left:0}#fenster .rk4.gr div+.ico+div{border-top:1px solid var(--haar)}#fenster .rk4.gr span{grid-column:2}
+/* Ebenen als Blatt */
+#ebenen,#rahmen.voll #ebenen{position:fixed;top:auto;left:0;right:0;bottom:0;z-index:8;width:auto;max-width:none;max-height:88dvh;padding-bottom:max(var(--a4),env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:var(--r3) var(--r3) 0 0;animation-name:blattauf;transition:transform var(--ruhig)}
+#ebenen .fkopf{padding:20px 6px 4px 28px;background:var(--p1)}
+.ebs{grid-template-columns:minmax(0,1fr);gap:var(--a4)}#ebAn:before{left:12px;right:12px;top:-8px;bottom:auto;width:auto;height:1px}
+#ebenen label,#ebenen .ebk button{min-height:44px}
+#ebenen .zoomz{gap:var(--a2);margin:0 12px var(--a2)}#ebenen .ebk .zoomz button{justify-content:center;border:1px solid var(--haar)}
+#tourBar{padding-left:12px}
+/* Haus: Die Stationen tragen nur ihre Zahl, darüber steht der Raum, in dem man ist */
+#innenKopf{padding:12px var(--a4) 0}#innenKopf .mini{min-height:44px;margin-block:-6px}#innenKopf .knopf{min-height:44px}.haustabs button{min-height:40px}
+#raumtabs{flex-wrap:wrap;padding:0 var(--a2) 4px}#raumtabs button{flex:1 1 9%;min-height:48px;padding:6px 0 2px}#raumtabs button:not(:last-child):after{top:20px}#raumtabs em{margin-top:-4px;font-size:11.5px;line-height:14px}
+.rjetzt{display:block;flex:1 0 100%;text-align:center;text-wrap:balance;font-size:12.5px;line-height:18px;color:var(--txt3)}.rjetzt b{margin-right:8px;color:var(--txt);font-weight:600}
+.raumz{min-height:48px}.inhalt .chips button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){#fenster[open],#fenster::backdrop,#ebenen,#toast,#innen{animation:none!important}}
+.ruhig #toast,.ruhig #ebenen,#rahmen.ruhig~#fenster,#rahmen.ruhig~#fenster::backdrop{animation:none!important}

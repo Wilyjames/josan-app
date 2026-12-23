@@ -1,4 +1,30 @@
-PRÊT · **c2/rattrapage-1223 @ b70c3732464** · base 3ad4ba9ac80 (h96d) · 6 commits · aucune migration · rien dans `public/`
+PRÊT · **c2/rattrapage-1223 @ 6a82c989a78** · posé sur h97 (efd25d6cf75) · deux migrations · rien dans `public/`
+
+# Lot « Art des Auftrags, Vertragspriorität, Stand der Lose » (23.12., 14:35)
+
+Le Chef, 20.12. : « Ça vient du contrat. » Dans Projekte, on saisit l'Art des Auftrags et la priorité du contrat, et on voit l'état des lots.
+**h97 en a déjà la moitié** (f60d3fe8bc0, réuni dans h96h). Il y manque la deuxième migration et les bancs : prendre 90ea0aed1ac.
+
+- **Migrations, dans l'ordre** : `20261223180000_konzept_auftrag_daten_1222`, puis `20261223181000_jumeau_katalog_vertragsdaten`. Inverses jointes.
+- **Clé, éteinte** : `planspiel:konzept_auftrag_daten_1222`. À allumer après les deux migrations et l'app.
+- **Joué sur 90ea0aed1ac** : le lot, tout `projekte` et `keine-quelle` en UTC, 1 309 verts ; le lot, les bancs PGlite, les gardes, le catalogue à Berlin, 517 verts, 4 rouges. Avant la dernière fusion : 392 fichiers liés, UTC et Berlin.
+- **Les 4 rouges ne viennent pas du lot.** `motor-id-1217` : trois gestes nouveaux de h97 (`chat_teamserver`, `notifications_repository`, `projekte_nachtragterrainrepository`) n'ont pas de delta au catalogue du serveur ; modèle à suivre : 20261223181000 et `deltas-1218.mjs`. `lauf4/liens` (3) : la porte `nachtragTerrainRepository.mehrleistungWiederOeffnen` manque au Gate Sweep.
+- **Rouges de h97 seule, vus sur 861c6f03573** : `lage-desktop-1221` (compare à l'ancien « nicht gelesen »), `univers-nur-bild-aus-1220` (empreintes de « profil »), `kontrollen` et `befunde-03` (lignes déplacées dans Anträge).
+- **Corrigé au passage** : `ueberwachung-r8`, `katalog1217` et la liste NACH.
+- **Pas joué** : suite entière, app montée, téléphone. ESLint : quatre erreurs de forme, comme dans les fichiers voisins.
+
+## Deux oublis de plus, repris à 14:45
+| Commit | Ce que la personne voit | Clé |
+|---|---|---|
+| ecf51e64dd4 | **Une perte de données** : un LN déposé pendant que le bureau décide (refuser, accepter…) était effacé sans un mot ; le téléphone disait pourtant « hochgeladen ✓ » | `fix:ln_frisch_nach_urteil_1222`, éteinte ; à allumer après la pose |
+| 5a922e8bacb | Unterkunft, « Bedarf » : un lit n'est dit libre que s'il l'est sur tout le séjour, plus seulement sur 62 jours | `fix:naechte_voll_1222`, déjà allumée : agit dès la pose |
+| 6a82c989a78 | **Une perte de données** : un curseur posé dans un champ, sans rien taper, effaçait ce qu'un collègue venait d'y écrire (15:00) | `fix:feld_cursor_1223`, éteinte, décidée oui ; à allumer après la pose |
+
+Joué : tout `ln` et `unterkunft` en UTC, 3 381 verts ; `ln`, la recette-60 et les gardes de fiches à Berlin, 2 551 verts. Curseur : 56 fichiers liés, 851 verts en UTC et à Berlin. Aucune migration.
+
+---
+
+Lot d'avant, déjà dans h97 : **c2/rattrapage-1223 @ b70c3732464** · base 3ad4ba9ac80 (h96d) · 6 commits · aucune migration · rien dans `public/`
 
 # C2-REGISTRE : ce qui avait vraiment été oublié
 

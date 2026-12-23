@@ -1,64 +1,64 @@
 /* Simulation als Entscheidung: Frage, Möglichkeiten, Annahmen, Ja. Ergänzt stil-sim.css. */
 .simk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
 .simk .chip{white-space:nowrap}
-.simk time{font-size:12px;color:#9fb6c7;white-space:nowrap;font-variant-numeric:tabular-nums}
-.simk+h2{font-size:23px;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
-.simk+h2+p b{color:#fff;font-weight:640}
+.simk time{font-size:12.5px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+.simk+h2+p b{color:var(--txt);font-weight:640}
 .simz{padding-left:0;margin-top:8px;display:inline-flex;align-items:center;gap:6px}
 .simh{align-items:center;margin-bottom:2px}.simh h3{margin:0}.simh .mini{padding-right:0;white-space:nowrap}
-.wahl.simw{padding:12px 11px}
+
 .wahl.simw .split{align-items:flex-start;gap:10px}
 .wahl.simw .split .row{align-items:flex-start;min-width:0}
 .wahl.simw .split b{line-height:1.3;overflow-wrap:anywhere}
-.wahl.simw .split strong{white-space:nowrap;font-size:15px;line-height:1.3;color:#fff;font-variant-numeric:tabular-nums}
-.wahl.simw .split strong.leise{font-size:12px;font-weight:500;color:#9fb6c7;padding-top:2px}
-.wahl.simw p{margin:6px 0 0;font-size:13px;line-height:1.4}
+.wahl.simw .split strong{white-space:nowrap;font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
+.wahl.simw .split strong.leise{font-size:12.5px;font-weight:500;color:var(--txt2);padding-top:2px}
+.wahl.simw p{margin:6px 0 0}
 .wahl.simw p.gr{color:var(--mint);font-weight:560}.wahl.simw p.ge{font-weight:560}
-.wahl.simw p.simg{color:#dccbff;margin-top:3px}.wahl.simw p.simg b{color:var(--lila);font-weight:640}
+.wahl.simw p.simg{color:var(--txt);margin-top:3px}.wahl.simw p.simg b{color:var(--lila);font-weight:640}
 .wahl.simw p.ro,.wahl.simw .ro{color:var(--rot)}
-.wahl.simw p.kleinp{color:#a9bfd0}
-.simn{border:1px solid #31475b;border-radius:14px;padding:13px;background:#0c1b2a}
-.simn b{color:#eef7ff}.simn p{margin:7px 0 0;font-size:13.500px;line-height:1.45}
-.simd{border-top:1px solid rgba(120,160,190,.2)}.simd:last-of-type{border-bottom:1px solid rgba(120,160,190,.2)}
-.simd>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-size:13.500px}
+.wahl.simw p.kleinp{color:var(--txt2)}
+.simn{border:1px solid var(--haar);border-radius:var(--r2);padding:13px;background:var(--p2)}
+.simn b{color:var(--txt)}.simn p{margin:7px 0 0;font-size:14px;line-height:1.45}
+.simd{border-top:1px solid var(--haar)}.simd:last-of-type{border-bottom:1px solid var(--haar)}
+.simd>summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-size:14px}
 .simd>summary::-webkit-details-marker{display:none}
-.simd>summary b{flex:1;font-weight:560;color:#eef7ff}
-.simd>summary span{color:#9fb6c7;font-size:12.500px;text-align:right}
-.simd>summary .ico{width:14px;height:14px;color:#9fb6c7;transition:transform .16s ease;flex:none}
+.simd>summary b{flex:1;font-weight:560;color:var(--txt)}
+.simd>summary span{color:var(--txt2);font-size:12.5px;text-align:right}
+.simd>summary .ico{width:14px;height:14px;color:var(--txt2);transition:transform .16s ease;flex:none}
 .simd[open]>summary .ico{transform:rotate(90deg)}
-.simd>summary:focus-visible{outline:2px solid var(--lila);outline-offset:2px;border-radius:8px}
+.simd>summary:focus-visible{outline:2px solid var(--lila);outline-offset:2px;border-radius:var(--r1)}
 .simd>div{padding:0 0 14px}.simd>div>p:first-child{margin-top:0}
 .simr{display:grid;margin-top:6px}
-.simr button{display:grid;grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;align-items:center;text-align:left;padding:9px 0;min-height:52px;background:none;border:0;border-top:1px solid rgba(120,160,190,.2);color:#eef7ff;font:inherit;cursor:pointer}
+.simr button{display:grid;grid-template-columns:34px minmax(0,1fr) 16px;gap:10px;align-items:center;text-align:left;padding:9px 0;min-height:52px;background:none;border:0;border-top:1px solid var(--haar);color:var(--txt);font:inherit;cursor:pointer}
 .simr button:first-child{border-top:0}
-.simr button b{display:block;font-size:13.500px;font-weight:600}
-.simr button small{display:block;font-size:12.500px;line-height:1.35;color:#a9bfd0;margin-top:1px}
-.simr button>.ico{width:14px;height:14px;color:#9fb6c7}
+.simr button b{display:block;font-size:14px;font-weight:600}
+.simr button small{display:block;font-size:12.5px;line-height:1.35;color:var(--txt2);margin-top:1px}
+.simr button>.ico{width:14px;height:14px;color:var(--txt2)}
 .simr button:hover b{color:var(--lila)}
-.simr button:focus-visible{outline:2px solid var(--lila);outline-offset:-2px;border-radius:8px}
+.simr button:focus-visible{outline:2px solid var(--lila);outline-offset:-2px;border-radius:var(--r1)}
 .tun.simtun{display:grid;gap:8px}
-.simtun>p{margin:0;font-size:12px;line-height:1.35;color:#a9bfd0}
+.simtun>p{margin:0;font-size:12.5px;line-height:1.35;color:var(--txt2)}
 .simtun .haupt{width:100%}
 .simtun .paar{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;margin:0}
-.simtun .paar button{padding-left:8px;padding-right:8px;font-size:13px;white-space:nowrap}
+.simtun .paar button{padding-left:8px;padding-right:8px;font-size:12.5px;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.simd>summary .ico{transition:none}}
-@media (max-width:950px){.simk+h2{font-size:22px}}
+
 /* Was das Ja wirklich tut: steht im Fenster zuerst, solange die App den letzten Schritt nicht selbst macht */
-.simapp{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;margin:12px 0 4px;padding:13px;border-radius:14px;border:1px solid color-mix(in srgb,var(--gelb) 60%,transparent);background:color-mix(in srgb,var(--gelb) 9%,#0c1b2a)}
+.simapp{display:grid;grid-template-columns:22px minmax(0,1fr);gap:11px;margin:12px 0 4px;padding:13px;border-radius:var(--r2);border:1px solid var(--haar);background:var(--p2)}
 .simapp>.ico{width:20px;height:20px;color:var(--gelb);margin-top:1px}
-.simapp b{color:#fff}.simapp p{margin:5px 0 10px;font-size:13.500px;line-height:1.45;color:#d8e5ee}.simapp button{min-height:40px}
-.wahl.simw p.simf{font-size:12.500px}
+.simapp b{color:var(--txt)}.simapp p{margin:5px 0 10px;font-size:14px;line-height:1.45;color:var(--txt)}.simapp button{min-height:40px}
+.wahl.simw p.simf{font-size:12.5px}
 .simd>div .log{--tz:26px}.teil>h3+.simd{margin-top:8px}
 [data-logistik]>.split{flex-wrap:wrap;row-gap:3px}[data-logistik]>.split>strong{white-space:normal}
-.gross.simg2 small{display:block;font-size:13px;font-weight:500;letter-spacing:0;color:#a9bfd0;margin-top:3px}
+.gross.simg2 small{display:block;font-size:12.5px;font-weight:500;letter-spacing:0;color:var(--txt2);margin-top:3px}
 .simd .log:not(.oz):not(.prot){grid-template-columns:20px 16px minmax(0,1fr);gap:9px}
 .nblock>.split{flex-wrap:wrap;row-gap:6px}.nblock>.split .chip{white-space:nowrap}
 /* Die Knöpfe: am Rechner immer unten im Blick, am Telefon an ihrer Stelle im Text (unter den Annahmen), damit die Frage zuerst zu sehen ist */
 .tun.simtun{order:9}.simtun .paar.eins{grid-template-columns:minmax(0,1fr)}
 @media (max-width:950px){
-  body .tun.simtun{position:static;order:0;padding:14px 14px 16px;border-bottom:1px solid var(--line)}
+  body .tun.simtun{position:static;order:0;padding:14px 14px 16px;border-bottom:1px solid var(--haar)}
   body .tun.simend{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding:10px 14px 12px}
-  .simend>.paar,.simend>button:only-child{grid-column:1/-1}.simend button{font-size:13px;padding-left:8px;padding-right:8px;min-height:46px}
+  .simend>.paar,.simend>button:only-child{grid-column:1/-1}.simend button{font-size:12.5px;padding-left:8px;padding-right:8px;min-height:46px}
 }
-.simtun .mini.simweg{display:inline-flex;align-items:center;gap:3px;padding:0;min-height:0;font-size:12px;color:#dccbff;text-decoration:underline;text-underline-offset:3px;vertical-align:baseline}.simtun .mini.simweg .ico{width:12px;height:12px}
+.simtun .mini.simweg{display:inline-flex;align-items:center;gap:3px;padding:0;min-height:0;font-size:12.5px;color:var(--txt);text-decoration:underline;text-underline-offset:3px;vertical-align:baseline}.simtun .mini.simweg .ico{width:12px;height:12px}
 @media (pointer:coarse){.simtun .mini.simweg{padding:9px 4px;margin:-9px -4px}}

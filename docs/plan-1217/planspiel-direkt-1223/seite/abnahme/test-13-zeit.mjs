@@ -15,7 +15,7 @@
 import { probe, probeUhr, wieKopie, direktDa } from './lib.mjs';
 
 const gut = await probe('test-13-zeit', process.argv[2], async (T) => {
-  const k1 = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), tafel = async () => wieKopie(await T.text('#tafelR')), flach = (t) => String(t || '').replace(/\s+/g, ' ');
+  const k1 = (v) => (Math.round(v * 10) / 10).toLocaleString('de-DE'), tafel = async () => { return wieKopie(await T.js(() => { document.querySelectorAll('#tafelR details.ap-a').forEach(d => { d.open = true; }); return document.getElementById('tafelR').innerText; })); } /* jede Aktion steht jetzt zum Aufklappen */, flach = (t) => String(t || '').replace(/\s+/g, ' ');
   const bild = async (name, sel, wo = 'start') => { if (sel) await T.hin(sel, wo); await T.p.waitForTimeout(200); return T.bild(name); };
   /* seit der Revue 05 liegt alles unter den vier Zahlen zugeklappt: Hier wird es geöffnet */
   const AUF = 'ist-ab,ist-heute,ist-ueb,ist-woche,ist-bhf,ist-n3,ist-kosten,ist-warn,ist-nicht,ist-mass,ist-muss';

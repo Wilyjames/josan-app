@@ -38,18 +38,19 @@ const ZAHLEN = (() => {
     const r = RAUM[so] && HAUS[RAUM[so][0]].r.find(q => RAUM[so][1].test(q[0])); return r && r[3].length === n ? r[3].map(ausDing) : null;
   }
   const fallVon = so => FALL.find(f => KLAR.sorte(f) === so) || null, anzahl = f => { const l = ausFall(f); return l ? l.length : titelZahl(f); };
-  /* ---------- Gebäude: alles darin, und nur das Rote oder Wartende. Gezählt wie an den Räumen und im Satz des Gebäudes ---------- */
-  const imHaus = (h, z) => { const l = HAUS[h] ? HAUS[h].r.flatMap(r => r[3]) : []; return z ? l.filter(d => OBJ[d].z === z) : l; };
+  /* ---------- Gebäude: alles darin, jede Sache einmal (stau.js). k = eine Klasse: steht, wartet, termin, meldung, hinweis ; oder ein Zustand: x, w ---------- */
+  const imHaus = (h, k) => (!k ? STAU.alle(h) : STAU.KL[k] ? STAU.haus(h).kl[k] : STAU.alle(h).filter(d => OBJ[d].z === k));
   const raum = (h, rx) => { const i = HAUS[h] ? HAUS[h].r.findIndex(r => (rx instanceof RegExp ? rx.test(r[0]) : false)) : -1; return i; };
   /* ---------- Das Fenster ---------- */
   let Z = null;
   const zeile = q => `<button class="zeile folge zz" ${q.b != null ? `data-do="haus:bs.${q.b}"` : q.d >= 0 ? `data-do="dingX:${q.d}"` : q.p >= 0 ? `data-do="haus:ma.${q.p}"` : q.do ? `data-do="${q.do}"` : 'disabled'} style="--t:${TC[q.z] || C.soft}">${sym(q.i || (q.d >= 0 ? DI[OBJ[q.d].a] || 'doc' : 'warn'), TC[q.z] || C.soft)}<strong>${q.t}${q.u ? `<small>${KLAR.kurzJahr(q.u)}</small>` : ''}</strong><span class="st">${q.r || ''}${q.b != null || q.d >= 0 || q.p >= 0 || q.do ? ico('next') : ''}</span></button>`;
   function zeigen(neu) {
     if (neu) { Z = { ...neu, s: 0 }; if (Z.l) Z.l = Z.l.map((q, i) => [q, i]).sort((a, b) => (Z.fest ? 0 : (RANG[a[0].z] ?? 5) - (RANG[b[0].z] ?? 5)) || a[1] - b[1]).map(q => q[0]); }
-    const l = Z.l, n = l ? l.length : Z.zahl || 0, s = Math.min(Z.s, Math.max(0, Math.ceil(n / PAG) - 1)), teilL = l ? l.slice(s * PAG, (s + 1) * PAG) : [], alle = Z.alle ? imHaus(Z.alle).length : 0, mehr = l && alle > n;
+    const l = Z.l, n = l ? l.length : Z.zahl || 0, s = Math.min(Z.s, Math.max(0, Math.ceil(n / PAG) - 1)), teilL = l ? l.slice(s * PAG, (s + 1) * PAG) : [], kopfG = i => { const q = teilL[i], g = Z.gr && Z.gr[q.g]; if (!g || (i && teilL[i - 1].g === q.g)) return ''; const mitten = !i && s && l[s * PAG - 1].g === q.g; return `<div class="staugr" data-n="${g.n}"${mitten ? ' data-weiter="1"' : ''}><h3 class="grp">${g.name} <small>${mitten ? 'weiter' : tsd(g.n)}</small></h3>${mitten ? '' : `<p class="kleinp">${g.hilft}${g.wer ? ` <b>Dran: ${g.wer}.</b>` : ''}</p>`}</div>`; }, alle = Z.alle ? imHaus(Z.alle).length : 0, mehr = l && alle > n;
     const blatt = l && n > PAG ? `<div class="blaett mitte"><button data-do="zahlS:-1" ${s ? '' : 'disabled'} aria-label="Zurück">${ico('prev')}</button>${s * PAG + 1} bis ${Math.min(n, (s + 1) * PAG)} von ${tsd(n)}<button data-do="zahlS:1" ${(s + 1) * PAG < n ? '' : 'disabled'} aria-label="Weiter">${ico('next')}</button></div>` : '';
     const kn2 = [Z.knopf || (Z.fall ? kn('fallId:' + Z.fall, 'Zum Fall', 'next') : ''), mehr ? kn('zahlAlle', `Alle zeigen (${tsd(alle)})`, 'city', 'neben') : Z.alle && HAUS[Z.alle] ? kn('zahlAlle', 'Gebäude ansehen', 'city', 'neben') : '', Z.zusatz || ''].filter(Boolean);
-    fenster(Z.titel, `<p class="zsatz">${Z.satz || ''}</p>${l ? (n ? `<div class="liste zliste" data-n="${n}">${teilL.map(zeile).join('')}</div>${blatt}` : '') : `<p class="hinw">${ico('info')}Die einzelnen Einträge sind in dieser Lesung nicht dabei. Die Zahl kommt aus der App.</p>`}<div class="paar zpaar" style="margin-top:14px">${kn2.join('') || kn('zu', 'Schließen', 'check')}</div>`);
+    const lt = n && l ? `<div class="liste zliste" data-n="${n}">${teilL.map((q, i) => kopfG(i) + zeile(q)).join('')}</div>${blatt}` : '';
+    fenster(Z.titel, `<p class="zsatz">${Z.satz || ''}</p>${Z.baum ? Z.baum(lt) : l ? (Z.vor || '') + lt : `<p class="hinw">${ico('info')}Die einzelnen Einträge sind in dieser Lesung nicht dabei. Die Zahl kommt aus der App.</p>`}<div class="paar zpaar" style="margin-top:14px">${(Z.knoepfe || kn2).join('') || kn('zu', 'Schließen', 'check')}</div>`);
   }
   const stand = () => `Stand ${UM} Uhr`;
   function fallListe(f) { const so = SO[KLAR.sorte(f)], l = ausFall(f), n = l ? l.length : titelZahl(f); if (!so || !n) return act('fallId:' + f.id); return zeigen({ titel: so[2](n), satz: `${stand()}. ${so[5] || KLAR.satz(f)}`, l, fall: f.id, alle: so[3] }); }
@@ -77,7 +78,8 @@ const ZAHLEN = (() => {
     /* zwei Zahlen im Menü links: der Raum im Gebäude */
     m: h => { const i = { kraftstoff: 0, berichte: 3 }[h], f = fallVon({ kraftstoff: 'tankanfrage', berichte: 'ln-fehlt' }[h]); $('rahmen').classList.remove('menue'); return f && anzahl(f) === HAUS[h].r[i][3].length ? fallListe(f) : zeigen({ titel: `${HAUS[h].r[i][0]}: ${zahl(HAUS[h].r[i][3].length, 'Eintrag', 'Einträge')}`, satz: stand() + '.', l: HAUS[h].r[i][3].map(ausDing), alle: h }); },
     b: n => { const q = BR[n], b = brueckeVon(q[0]), t = BRK[q[0]] || []; return zeigen({ titel: zahl(b.l.length, q[1], q[2]) + ', KW ' + KWH, satz: b.leer ? `${t[1] || ''} Für keine Schicht dieser Woche ist dazu etwas eingetragen.` : `${t[1] || ''} ${b.l.length ? `Zusammen ${komma(summeStd(b.l))} Std.` : 'Keine Schicht wartet darauf.'}${b.rest ? ` Bei ${zahl(b.rest, 'weiteren Schicht', 'weiteren Schichten')} ist nichts eingetragen.` : ''}`, l: b.l.map(d => ({ ...ausDing(d), u: grundVon(d, q[0]) || OBJ[d].k || OBJ[d].u, z: b.leer ? 's' : OBJ[d].z, r: OBJ[d].s ? komma(OBJ[d].s) + ' Std.' : '' })), alle: 'bed.' + q[0] }); },
-    h: (h, z) => { const l = imHaus(h, z), w = { x: ['blockiert', 'blockiert'], w: ['wartet', 'warten'] }[z]; if (!HAUS[h]) return; return zeigen({ titel: h === 'mitarbeiter' && !z ? zahl(l.length, 'Person', 'Personen') : w ? `${HAUS[h].n}: ${tsd(l.length)} ${l.length === 1 ? w[0] : w[1]}` : `${HAUS[h].n}: ${zahl(l.length, 'Eintrag', 'Einträge')}`, satz: `${stand()}. ${z ? 'Das Dringende steht oben.' : ''}`, l: l.map(ausDing), alle: h }); },
+    h: (h, k) => { if (!HAUS[h]) return; if (k) return ursachen(h, k); const l = imHaus(h); return zeigen({ titel: h === 'mitarbeiter' ? zahl(l.length, 'Person', 'Personen') : `${HAUS[h].n}: ${zahl(l.length, 'Eintrag', 'Einträge')}`, satz: stand() + '.', l: l.map(ausDing), alle: h }); },
+    u: (h, k) => (HAUS[h] ? ursachen(h, k) : undefined),
     /* Baustellen dieser Woche, danach alle */
     bs: alle => { const l = (alle ? BS.map((b, i) => i) : AKTIV).map(i => ({ t: BS[i].n, u: BS[i].j ? `KW ${KWH}: ${zahl(BS[i].sch, 'Schicht', 'Schichten')}, ${std(BS[i].std)}` : 'diese Woche keine Schicht', z: BS[i].j ? BS[i].z : 's', d: -1, b: i, i: 'site' })); return zeigen({ titel: alle ? `Alle ${zahl(l.length, 'Baustelle', 'Baustellen')}` : `${zahl(l.length, 'Baustelle', 'Baustellen')} in dieser Woche, KW ${KWH}`, satz: stand() + '.', l, knopf: alle ? kn('zahl:bs', `Nur diese Woche (${AKTIV.length})`, 'back', 'neben') : BS.length > l.length ? kn('zahl:bs:alle', `Alle zeigen (${tsd(BS.length)})`, 'site', 'neben') : '', zusatz: kn('zu', 'Schließen', 'check') }); },
     /* „Bestätigt, KW 52: 741,5 von 1.155,6 Std.“: ganz zugesagte Schichten und der Teil der anderen, der schon zugesagt ist */
@@ -100,7 +102,9 @@ const ZAHLEN = (() => {
     c.classList.add('gemeint'); const h = $('fenster').querySelector('.breit'); if (h) h.insertAdjacentHTML('beforebegin', `<p class="gemeintT">${n}: <b>${c.textContent.trim()}${/\d$/.test(c.textContent.trim()) ? ' Std.' : ''}</b>, in der Tabelle umrandet.</p>`); $('fenster').querySelector('.gemeintT').scrollIntoView({ block: 'center' });
   }
   ACT.zahl = (n, v, w, s) => { const t = s.split(':'); return auf[t[1]] ? auf[t[1]](t[2], t[3]) : undefined; };
-  ACT.zahlS = n => { if (!Z) return; Z.s = Math.max(0, Z.s + n); return zeigen(); };
+  ACT.zahlS = n => { if (!Z) return; Z.s = Math.max(0, Z.s + n); zeigen(); const e = Z.baum && $('fenster').querySelector('.staur.auf'); if (e) e.scrollIntoView({ block: 'start' }); };
+  /* eine Ursache auf oder zu: Die Zeile, die du antippst, bleibt genau dort, wo dein Finger ist */
+  ACT.zahlU = (n, v, w, s) => { if (!Z || !Z.uh) return; const k = s.slice(s.indexOf(':') + 1), f = $('fenster'), sel = `.staur[data-do="zahlU:${k}"]`, a = f.querySelector(sel), y = a ? a.getBoundingClientRect().top : 0, oben = f.scrollTop; ursachen(Z.uh, Z.uk, Z.uo === k ? '' : k); const e = f.querySelector(sel); f.scrollTop = oben; if (e) { f.scrollTop += e.getBoundingClientRect().top - y; e.focus({ preventScroll: true }); } };
   ACT.zahlAlle = () => { if (!Z || !Z.alle) return; zuF(); return oeffnen(Z.alle); };
   ACT.zahlG = (n, v, w) => { zuF(); return oeffnen('g' + n, +w); };
   /* ---------- Der Fall selbst zeigt die ersten vier, die anderen auf Wunsch ---------- */
@@ -120,21 +124,38 @@ const ZAHLEN = (() => {
   };
   ACT.zahlT = () => { const t = $('tafel'); t.scrollTo({ top: 0, behavior: S.ruhig ? 'auto' : 'smooth' }); if (t.getBoundingClientRect().top > innerHeight * .7) t.scrollIntoView({ block: 'start', behavior: S.ruhig ? 'auto' : 'smooth' }); t.classList.remove('schau'); void t.offsetWidth; t.classList.add('schau'); };
   /* Ein Tag der Woche zeigt alle seine Schichten: zuerst die in Gefahr, dann die anderen */
-  const tagVon = v => { const [j, m, t] = v.split('-'), de = `${t}.${m}.${j}`, rot = new Set(KLAR.gefahr().filter(q => q.tag === v).map(q => q.d)); return { rot, l: [...new Set(Object.values(ZUSATZ.kern.eo || {}))].filter(d => OBJ[d] && OBJ[d].a === 'schicht' && String(OBJ[d].f || '').startsWith(de) && !rot.has(d)) }; };
+  const tagVon = v => { const [j, m, t] = v.split('-'), de = `${t}.${m}.${j}`, rot = new Set(KLAR.gefahr().filter(q => q.tag === v).map(q => q.d)); return { rot, l: [...new Set(Object.values(ZUSATZ.kern.eo || {}))].filter(d => OBJ[d] && OBJ[d].a === 'schicht' && String(OBJ[d].f || OBJ[d].u || '').includes(de) && !rot.has(d)) }; };
   /* Eine abgelehnte Schicht steht nicht mehr im Plan, muss aber besetzt werden: Sie zählt an ihrem Tag mit („7, davon 2 rot“ waren acht Schichten). */
   const woche0 = KLAR.woche; let WO7 = null; KLAR.woche = () => { const w = woche0(); if (!WO7 || WO7.w !== w) WO7 = { w, l: w.map(q => { const t = tagVon(q.tag); return { ...q, n: Math.max(q.n, t.rot.size + t.l.length) }; }) }; return WO7.l; };
   const gefahr0 = ACT.gefahr; ACT.gefahr = (n, v, w, s) => {
-    const r = gefahr0(n, v, w, s); if (!v) return r; const { rot, l } = tagVon(v); if (!l.length) return r;
-    const z = d => /^\d\d:\d\d–\d\d:\d\d Uhr/.exec(L(OBJ[d].q)[0] || ''), p = $('fenster').querySelector('.paar'), h = `<h3 class="grp">${rot.size ? 'Nicht in Gefahr' : 'Alle Schichten'} <small>${l.length}</small></h3><div class="liste">${l.map(d => [d, (z(d) || [''])[0]]).sort((a, b) => (a[1] < b[1] ? -1 : 1)).map(([d, u]) => zeile({ ...ausDing(d), u: [u, KLAR.fnVon(d)].filter(Boolean).join(' · ') || OBJ[d].k, r: OBJ[d].s ? komma(OBJ[d].s) + ' Std.' : '', i: 'site' })).join('')}</div>`;
+    const r = gefahr0(n, v, w, s); if (!v) return r; const { rot, l: ganz } = tagVon(v), schon = new Set(KLAR.wartet().filter(q => q.tag === v).map(q => q.d)), l = ganz.filter(d => !schon.has(d)); if (!l.length) return r;   /* „Zusage fehlt noch“ steht schon darüber: jede Schicht des Tages einmal */
+    const z = d => /^\d\d:\d\d–\d\d:\d\d Uhr/.exec(L(OBJ[d].q)[0] || ''), p = $('fenster').querySelector('.paar'), h = `<h3 class="grp">${schon.size ? 'Die anderen Schichten' : rot.size ? 'Nicht in Gefahr' : 'Alle Schichten'} <small>${l.length}</small></h3><div class="liste">${l.map(d => [d, (z(d) || [''])[0]]).sort((a, b) => (a[1] < b[1] ? -1 : 1)).map(([d, u]) => zeile({ ...ausDing(d), u: [u, KLAR.fnVon(d)].filter(Boolean).join(' · ') || OBJ[d].k, r: OBJ[d].s ? komma(OBJ[d].s) + ' Std.' : '', i: 'site' })).join('')}</div>`;
     if (p) p.insertAdjacentHTML('beforebegin', h); else $('fenster').insertAdjacentHTML('beforeend', h); return r;
   };
   /* Mitteilungen: Gibt es zum Signal einen Fall, steht seine Zahl da und sie öffnet seine Liste */
   function nachGlocke() { $('fenster').querySelectorAll('.pl.zwei button[data-ziel]').forEach(b => { const i = SIO.indexOf(+b.dataset.ziel), f = i >= 0 && FALL.find(x => x.f.sig && x.f.sig === SI.l[i][0] && SO[KLAR.sorte(x)]), k = f && anzahl(f); if (!k) return; delete b.dataset.ziel; b.dataset.do = 'zahl:f:' + f.id; b.querySelector('.nrb').textContent = k; }); }
   const act0 = act; act = s => { const r = act0(s); if (s === 'glocke') nachGlocke(); return r; };
-  /* Im Gebäude: wie viele blockiert sind und wie viele warten, jede Zahl öffnet genau diese */
-  const hausZeile = h => { if (!HAUS[h] || HAUS[h].modul || /^(bs\.|ma\.|bed\.|ort\.|g\d|netz|kat)/.test(h)) return ''; const x = imHaus(h, 'x').length, w = imHaus(h, 'w').length; return x || w ? `<div class="hzahl">${x ? `<button data-do="zahl:h:${h}:x" style="--t:${C.rot}"><b>${tsd(x)}</b> blockiert</button>` : ''}${w ? `<button data-do="zahl:h:${h}:w" style="--t:${C.gelb}"><b>${tsd(w)}</b> ${w === 1 ? 'wartet' : 'warten'}</button>` : ''}</div>` : ''; };
-  /* der Satz des Gebäudes ohne die beiden Zahlen, die jetzt als Knöpfe darunter stehen */
-  const hausSatz = h => { const a = HAUS[h].a || ''; return hausZeile(h) ? a.replace(/^(?:An \d+ Stellen? geht es nicht weiter(?:, (?:\d+ warten|\d+ Sachen sind noch offen|eine wartet))?|\d+ Sachen (?:warten|sind noch offen))\.? ?/, '') : a; };
+  /* ---------- Nach Ursache: Was steht, warum, bei wem (stau.js). Jede Zahl öffnet genau so viele Zeilen ---------- */
+  const zeileU = h => d => { const o = OBJ[d], n = STAU.mal(h, d), g = o.g && o.g.length < 150 ? o.g : o.k || o.u || o.g; return { t: o.n, u: [g, o.u && o.u !== g ? o.u : '', STAU.dran(o), o.f && !(g || '').includes(o.f) ? 'Frist ' + o.f.replace(/^Frist: /, '') : ''].filter(Boolean).map(t => t.replace(/\.$/, '')).join(' · '), z: o.z, d, r: n > 1 ? `<b class="staumal">${tsd(n)} ×</b>` : '' }; };
+  /* k = Klasse, Klasse.Ursache oder alle. Eine Ursache: ihre Zeilen. Mehrere: eine Liste der Ursachen, eine davon ist offen (keine Wand aus Knöpfen: PREMIUM.md) */
+  function ursachen(h, k, offen) {
+    const H = STAU.haus(h), U = STAU.U, l = H.u.filter(q => k === 'alle' || q.kl === k || q.kl + '.' + q.u === k), n = l.reduce((a, q) => a + q.l.length, 0), kl = l.length ? l[0].kl : 'steht', eins = l.length === 1 && k !== 'alle', mehr = l.reduce((a, q) => a + q.m, 0), id = q => q.kl + '.' + q.u, z = zeileU(h);
+    const uo = eins ? id(l[0]) : offen === undefined ? (k !== 'alle' && l.length && l[0].l.length <= 12 ? id(l[0]) : '') : offen, da = l.find(q => id(q) === uo), hilft = q => { const w = STAU.wer(q.l, 3, true); return `<p class="kleinp stauh">${U[q.u][2]}${w ? ` <b>Dran: ${w}.</b>` : ''}</p>`; };
+    const gleiche = mehr > n ? ` Gleiche stehen in einer Zeile, die Zahl daneben sagt, wie oft: zusammen ${tsd(mehr)} Einträge.` : '';
+    const titel = eins ? `${U[l[0].u][0]}: ${tsd(n)}` : k === 'alle' ? `${HAUS[h].n}: ${zahl(n, 'Sache', 'Sachen').replace(/^\d+/, tsd(n))} nach Ursache` : `${HAUS[h].n}: ${STAU.sache(n, kl)}`;
+    const baum = lt => `<div class="staul" data-n="${n}">${STAU.KLR.map(c => { const g = l.filter(q => q.kl === c), W = STAU.KL[c], m = g.reduce((a, q) => a + q.l.length, 0); return !g.length ? '' : `<section style="--t:${W[2]}">${k === 'alle' ? `<h3 class="stauk"><i class="pkt"></i><b>${tsd(m)}</b><span>${m === 1 ? W[0] : W[1]}</span></h3>` : ''}${g.map(q => { const an = id(q) === uo; return `<button class="staur${an ? ' auf' : ''}" data-do="zahlU:${id(q)}" aria-expanded="${an}"><span>${U[q.u][0]}${dran(q)}</span><b>${tsd(q.l.length)}</b>${ico('next')}</button>${an ? `<div class="stauo">${hilft(q)}${lt}</div>` : ''}`; }).join('')}</section>`; }).join('')}</div>`;
+    const knoepfe = [k !== 'alle' && H.u.length > l.length ? kn(`zahl:u:${h}:alle`, `Alle ${tsd(H.n)} nach Ursache`, 'menu', 'neben') : '', S.haus === h ? kn('zu', 'Schließen', 'check') : kn('zahlAlle', 'Gebäude ansehen', 'city', 'neben')].filter(Boolean);
+    return zeigen({ titel, satz: `${eins ? HAUS[h].n + '. ' : ''}${stand()}. ${k === 'alle' ? 'Jede Sache steht einmal da, unter ihrer Ursache.' : STAU.KL[kl][3]}${gleiche}`, fest: 1, vor: eins ? hilft(l[0]) : '', baum: eins ? null : baum, l: da ? da.l.map(z) : [], alle: h, knoepfe, uh: h, uk: k, uo });
+  }
+  /* Im Gebäude: je Klasse die Zahl und darunter ihre größten Ursachen, mit dem, der dran ist */
+  const dran = q => { const w = [STAU.wer(q.l), q.m > q.l.length ? `zusammen ${STAU.malT(q.m)}` : ''].filter(Boolean).join(' · '); return w ? `<small>${w}</small>` : ''; };
+  const hausZeile = h => {
+    if (!HAUS[h] || /^(bed\.|ort\.|g\d|netz|kat|lohn)/.test(h)) return ''; const H = STAU.haus(h); if (!H.n) return ''; const U = STAU.U, MAX = 3;
+    return `<div class="stau" data-n="${H.n}">${STAU.KLR.filter(k => H.kl[k].length).map(k => { const n = H.kl[k].length, l = H.u.filter(q => q.kl === k), c = STAU.KL[k][2], w = STAU.KL[k], zeig = l.length > MAX + 1 ? l.slice(0, MAX) : l, rest = l.length - zeig.length;
+      return `<section style="--t:${c}"><button class="stauk" data-do="zahl:h:${h}:${k}"><i class="pkt"></i><b>${tsd(n)}</b><span>${n === 1 ? w[0] : w[1]}</span>${ico('next')}</button>${l.length === 1 ? `<p class="stauu ohne"><span>${U[l[0].u][0]}${dran(l[0])}</span></p>` : zeig.map(q => `<button class="stauu" data-do="zahl:u:${h}:${k}.${q.u}"><span>${U[q.u][0]}${dran(q)}</span><b>${tsd(q.l.length)}</b></button>`).join('') + (rest ? `<button class="stauu mehr" data-do="zahl:h:${h}:${k}"><span>${zahl(rest, 'weitere Ursache', 'weitere Ursachen')}</span></button>` : '')}</section>`; }).join('')}${H.u.length > 1 ? kn(`zahl:h:${h}:alle`, `Alle ${tsd(H.n)} nach Ursache`, 'next', 'neben') : ''}</div>`;
+  };
+  /* der Satz des Gebäudes ohne den gezählten Teil, der jetzt darunter steht (HAUS[h].zs) */
+  const hausSatz = h => { const a = HAUS[h].a || '', z = HAUS[h].zs; return z && hausZeile(h) && a.startsWith(z) ? a.slice(z.length).trim() : a; };
   return { ausFall, anzahl, fallVon, kachel, zeigen, hausZeile, hausSatz, imHaus, sorten: SO, get offen() { return Z; } };
 })();
 window.ZAHLEN = ZAHLEN;
