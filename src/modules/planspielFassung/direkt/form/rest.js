@@ -17,7 +17,7 @@ const txt = (a) => (a || []).map((q) => s(typeof q === 'string' ? q : q.text)), 
 const liste = (leerIst = 0) => { const l = [], M = new Map(); return { l, i: (v) => { if (leerIst && !v) return -1; let i = M.get(v); if (i == null) { i = l.length; l.push(v); M.set(v, i) } return i } } }
 
 /** Namen und Kennungen → Index: Baustelle, Person, Ding (`KENN`: Kennung → [[Haus, Raum, Ding] …]). */
-function finder(D1, mitarbeiter) {
+export function finder(D1, mitarbeiter) {
   const bsN = new Map(), maN = new Map(), maId = new Map(); D1.bs.forEach((b, i) => bsN.set(b.n.toLowerCase(), i)); D1.ma.forEach((m, i) => maN.set(m.n.toLowerCase(), i)); mitarbeiter.forEach((m, i) => maId.set(m.id, i))
   const lang = [...bsN.entries()].filter(([n]) => n).sort((x, y) => y[0].length - x[0].length)
   return { bsI: (n) => n == null ? -1 : bsN.get(s(n).toLowerCase()) ?? -1, maI: (n, id) => id && maId.has(id) ? maId.get(id) : n ? maN.get(s(n).toLowerCase()) ?? -1 : -1, bsIm: (t) => { const u = t.toLowerCase(), x = lang.find(([n]) => u.includes(n)); return x ? x[1] : -1 } }
