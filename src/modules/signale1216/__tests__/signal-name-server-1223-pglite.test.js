@@ -18,7 +18,7 @@ afterAll(async () => { if (W) await W.close(); });
 
 describe("20261223147300 Sammelmeldung", () => {
   it("les noms du serveur = signalName.js, sans code ni doublon", async () => {
-    expect(fs.readFileSync(M, "utf8")).toContain(namenSql());
+    expect(fs.readFileSync("supabase/migrations/20261223147600_signale_faelle_zu_2_1223.sql", "utf8")).toContain(namenSql());
     const r = await q("select typ, name, auskunft from public.signal_namen_1223() order by typ collate \"C\"");
     expect(r).toEqual(alleNamen()); expect(r.length).toBeGreaterThan(400);
     for (const x of r) { expect(x.name, x.typ).toMatch(/^\p{Lu}[^_×]+$/u); expect(x.typ).not.toMatch(/lohn|vorschuss|gehalt/); }
@@ -37,6 +37,7 @@ describe("20261223147300 Sammelmeldung", () => {
   it("personne ne lit la liste ni ne lance l'envoi depuis l'app ; l'inverse rend le corps d'avant, la reprise le nouveau", async () => {
     for (const f of ["signal_namen_1223()", "signale_v2_digest_zustellen()"]) for (const r of ["anon", "authenticated"]) expect((await q(`select has_function_privilege('${r}', 'public.${f}', 'execute') x`))[0].x).toBe(false);
     await W.exec("create or replace function cron.unschedule(job_name text) returns boolean language sql as $f$ with d as (delete from cron.job where jobname = job_name returning 1) select exists (select 1 from d) $f$");
+    await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261223147600_signale_faelle_zu_2_1223_inverse.sql", "utf8")));
     await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261223147500_signal_abgelaufen_1223_inverse.sql", "utf8")));
     await W.exec(__anwenden(() => fs.readFileSync("supabase/rollback/20261223147400_signale_erledigt_1223_inverse.sql", "utf8")));   // 147400, posée après, part d'abord
     const neu = await def(); await W.exec(__anwenden(() => fs.readFileSync(R, "utf8"))); const alt = await def();

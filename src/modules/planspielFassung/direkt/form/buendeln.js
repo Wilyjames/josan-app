@@ -61,6 +61,13 @@ export function mitFahrern(objekte, fuhrpark, heute, zu = false) {
   })
 }
 
+/** Ein Notfall nennt die Schicht, in der die Person an dem Tag stand (aus dem Wochenplan der Einsatzleitung) ; ohne Treffer steht nichts da. */
+export const mitSchicht = (objekte, schichten) => L(objekte).map((o) => {
+  const wer = o.einsatz && /^Notfall/.test(o.name) && L(o.links).find((x) => /^mitarbeiter:/.test(x)); if (!wer) return o
+  const [j, m, t] = o.einsatz.split('-'), da = L(schichten).filter((s) => s.art === 'schicht' && String(s.unter || '').includes(`${t}.${m}.${j}`) && L(s.links).includes(wer)).map((s) => s.name)
+  return da.length ? { ...o, grund: `${o.grund}. Schicht an dem Tag: ${[...new Set(da)].join(', ')}.` } : o
+})
+
 /** @returns die Objekte des Hauses ; gleiche Ursache in derselben Stufe zu einer Zeile mit `auch: [id]` und `mitglieder: [[Name, Grund, Frist, Kennung]]` */
 export function buendeln(objekte, haus) {
   const A = ART[haus] || ART.signale, alle = L(objekte).map(kostenGruppe)   // dieselbe Meldung steht auch bei der Geschäftsführung, beim Administrator, beim Teamleiter : auch dort eine Zeile
