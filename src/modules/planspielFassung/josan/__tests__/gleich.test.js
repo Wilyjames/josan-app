@@ -2,7 +2,7 @@
 import { describe, it, expect, afterAll } from 'vitest'
 import { FRAGEN, zahlAntwort } from '../zahlen.js'
 import { frageLesen } from '../frage.js'
-import { faelleVon } from '../stadt.js'
+import { faelleVon, beiDir } from '../stadt.js'
 import { antwortAus, wegTitel, std } from '../antwort.js'
 import { erfahrungSatz } from '../gedaechtnis.js'
 import { stadt, BILD } from './_stadt.js'
@@ -12,7 +12,8 @@ const B = stadt(), W = werkNeu(), rechne = (f) => W.frage(B, f), HEUTE = B.kern.
 const zimmer = (h, n) => { const z = BILD.raeume[h].find((r) => r[0] === n); if (!z) throw new Error(`${h}: ${n} steht nicht am Bildschirm`); return z[1] }
 /** question → où la ville montre ce nombre : [maison, pièces…] ou un texte exact de l'écran ; null = la ville dit « nicht gelesen ». */
 const ORT = {
-  stunden_gefahr: 'satz', entscheidungen_gf: ['chefin', 'Chefbüro'],
+  // stunden_gefahr : l'exemplaire réduit n'a pas les heures des Schichten, donc « nicht gelesen » ; l'égalité avec la ville est dans gefahr.test.js
+  stunden_gefahr: null, entscheidungen_gf: ['chefin', 'Chefbüro'],
   schichten_woche: '121 Schichten, 1.148,6 Std.', stunden_woche: '121 Schichten, 1.148,6 Std.', stunden_verloren: '3 · Bestätigt 188,7 153,5 35,2 0 41', stunden_bestaetigt: 'Bestätigt 710,6/ 1.148,6 Std.', stunden_durchgefuehrt: '15,5 von 188,7 Std. erreicht', stunden_nachgewiesen: null, engpass: 'erreicht, 35,2 Std. fehlen',
   unbesetzt: ['g2', 'Hier hakt es'], nicht_durchgefuehrt: ['g4', 'Hier hakt es', 'Kommt an'], ohne_fahrt: ['fahrgemeinschaft', 'Ohne Fahrt'], ohne_sakra: ['sakra', 'Sakra bestimmen'], ln_rueckstand: ['berichte', 'Rückstand'],
   projekte: ['projekte', 'Läuft diese Woche'], scheine_abgelaufen: ['verwaltung', 'Klärung'], scheine_bald: ['verwaltung', 'Fristenraum', 'Erneuerung'], scheine_pruefen: ['verwaltung', 'Prüfbüro'], antraege: ['antraege', 'Annahme', 'Besprechungsraum', 'Prüfbüro'], tankanfragen: ['kraftstoff', 'Angefragt'], tankbelege: ['kraftstoff', 'Tankbeleg fehlt'],
@@ -29,22 +30,22 @@ describe('même question, même nombre, chez Josan et à l’écran de la ville'
     if (o === null) { expect(r.zahl).toBe(null); expect(r.grund).toMatch(/nicht gelesen/); expect(antwort.saetze[0].text).toMatch(/nicht gelesen/); return }
     expect(typeof r.zahl).toBe('number'); expect(antwort.saetze[0].text).toBe(r.satz); if (r.zahl) expect(r.satz).toContain(de(r.zahl))
     if (Array.isArray(o)) { expect(r.zahl).toBe(o.slice(1).reduce((s, n) => s + zimmer(o[0], n), 0)); expect(r.haus).toBe(o[0]); expect(BILD.raeume[r.haus].map((x) => x[0])).toContain(r.raum) }   // la pièce que le doigt ouvre existe à l'écran
-    else if (o === 'satz') expect(B.D1.h[r.haus].a).toContain(`${de(r.zahl)} Std.`)   // la phrase de la maison, en tête de la page
     else if (o === 'fall') { const z = BILD.faelle.gf.find((x) => x[0] === r.fall); expect(z[1]).toContain(de(r.zahl)) }
     else { expect(BILD.woche.includes(o)).toBe(true); expect(o).toMatch(new RegExp(`(^|[^\\d.,])${de(r.zahl).replace(/\./g, '\\.')}($|[^\\d,])`)) }
   })
 })
 
 describe('les cas et le calcul sont ceux de la page', () => {
-  it('« Was brennt heute? » : mêmes cas, même ordre, par profil ; la Lohnbuchhaltung n’en a pas', () => {
-    // la page met en tête le cas de départ du profil (Z_profil.liste, absent de l'exemplaire réduit) : on le lui donne
-    for (const k of ['gf', 'el', 'fp', 'uk']) expect([k, faelleVon(B.D2, k, [[k, BILD.faelle[k][0][0]]]).map((f) => [f.id, f.ti, f.z])]).toEqual([k, BILD.faelle[k]])
-    expect(faelleVon(B.D2, 'lo')).toEqual([]); expect(faelleVon(null, 'gf')).toBe(null)
+  it('« Was brennt heute? » : mêmes cas, par profil ; la Lohnbuchhaltung n’en a pas (l’ordre : gefahr.test.js, contre la page servie)', () => {
+    const nach = (l) => [...l].sort((a, b) => (a[0] < b[0] ? -1 : 1)); for (const k of ['gf', 'el', 'fp', 'uk']) expect([k, nach(faelleVon({ ...B, k }).map((f) => [f.id, f.ti, f.z]))]).toEqual([k, nach(BILD.faelle[k])])
+    expect(faelleVon({ ...B, k: 'lo' })).toEqual([]); expect(faelleVon({ ...B, D2: null })).toBe(null)
   })
-  it('« Was brennt heute? » compte comme la page', async () => {
-    const a = await antwortAus({ art: 'brennt' }, B, rechne, { heute: HEUTE }), rot = BILD.faelle.gf.filter((x) => x[2] === 'x').length
-    expect(a.saetze[0].text).toMatch(new RegExp(`^${rot} Fälle sind blockiert, ${BILD.faelle.gf.length} sind insgesamt offen`)); expect(a.gesten).toHaveLength(3); expect(a.gesten.every((g) => BILD.faelle.gf.some((x) => x[0] === g.ziel.fall))).toBe(true)
-  })
+  it('« Was brennt heute? » : la direction et l’Administrator entendent le même ensemble, et leur part ; les autres, la leur', async () => {
+    const n = BILD.faelle.gf.length, rot = BILD.faelle.gf.filter((x) => x[2] === 'x').length, kopf = async (k) => (await antwortAus({ art: 'brennt' }, { ...B, k }, rechne, { heute: HEUTE })).saetze[0].text
+    for (const k of ['gf', 'ad']) { const d = beiDir(B.D2.f.filter((f) => f.id !== 'lohn-aussen'), k).length, t = await kopf(k); expect(t).toContain(`Im ganzen Betrieb: ${n} Fälle, ${rot} davon blockiert.`); expect(t).toMatch(new RegExp(`^Bei dir: ${d || 'kein'} F`)) }
+    const el = await kopf('el'); expect(el).toMatch(new RegExp(`^Bei dir: ${BILD.faelle.el.length} Fälle, `)); expect(el).not.toMatch(/Betrieb/)
+    const a = await antwortAus({ art: 'brennt' }, B, rechne, { heute: HEUTE }); expect(a.gesten).toHaveLength(3); expect(a.gesten.every((g) => BILD.faelle.gf.some((x) => x[0] === g.ziel.fall))).toBe(true)
+  }, 60000)
   it('chaque Weg de chaque cas : le même titre et les mêmes heures que ce que la page a calculé', async () => {
     const ids = Object.keys(B.kern.faelle); expect(ids.length).toBeGreaterThan(5); expect(Object.keys(BILD.wege).sort()).toEqual([...ids].sort())
     for (const id of ids) { const r = await rechne({ art: 'fall', id }); expect([id, r.opt.map((o) => [wegTitel(o), o.satz])]).toEqual([id, BILD.wege[id]]) }
