@@ -2,8 +2,8 @@
 .zliste{margin-top:10px}.zz{min-height:48px}.zz strong{min-width:0;font-weight:620}.zz small{display:block;font-weight:450;line-height:1.35;overflow-wrap:anywhere}.zz:disabled{opacity:1;cursor:default}
 .zsatz{margin:4px 0 0}.zpaar{flex-wrap:wrap}.zpaar>button{flex:1 1 180px}
 .zkurz .zz{min-height:44px;padding-top:6px;padding-bottom:6px}
-.hzahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hzahl button{min-height:36px;padding:6px 12px;border-radius:var(--r1);border:1px solid var(--haar);background:color-mix(in srgb,var(--t) 12%,transparent);color:var(--txt);font-size:14px}.hzahl b{color:var(--t);font-size:15px;font-variant-numeric:tabular-nums}
-.tab td.gemeint{outline:2px solid #ffe08a;outline-offset:-2px;border-radius:var(--r1);font-weight:700}.gemeintT{margin:10px 0 6px;padding:8px 12px;border-left:3px solid #ffe08a;background:rgba(255,224,138,.09);border-radius:0 var(--r1) var(--r1) 0}.gemeintT b{font-variant-numeric:tabular-nums}
+.hzahl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.hzahl button{min-height:36px;padding:6px 12px;border-radius:var(--r1);border:1px solid var(--haar);background:var(--p2);color:var(--txt);font-size:14px}.hzahl b{color:var(--t);font-size:15px;font-variant-numeric:tabular-nums}
+.tab td.gemeint{outline:2px solid var(--gelb);outline-offset:-2px;border-radius:var(--r1);font-weight:700}.gemeintT{margin:10px 0 6px;padding:8px 12px;border-left:3px solid var(--gelb);background:var(--p2);border-radius:0 var(--r1) var(--r1) 0}.gemeintT b{font-variant-numeric:tabular-nums}
 #tafel.schau{animation:zschau 1.1s ease-out 1}@keyframes zschau{0%{box-shadow:inset 0 0 0 2px rgba(255,224,138,.9)}100%{box-shadow:inset 0 0 0 2px rgba(255,224,138,0)}}.ruhig #tafel.schau{animation:none}
 @media(max-width:740px){.hzahl button{min-height:44px}.zpaar>button{flex-basis:130px}}
 /* „Live“ (Verbindung) und „vollständig gelesen“ (Lesung) stehen nebeneinander, gleich groß ; darunter klein Uhrzeit und was fehlt */
@@ -15,7 +15,7 @@
 #zband .zb2z .dz2{display:flex;gap:6px;font-size:11px;color:var(--txt);overflow:visible}#zband .zb2z .dz2>span+span:before{content:"·";margin-right:6px;color:var(--txt3)}#zband .zb2z .dfe{color:#ffe0a3}
 @media(max-width:1130px) and (min-width:741px){#zband .zb2z .dfe{display:none}}
 #zband .zb2z .dst{font-style:normal}#zband .zb2z .dfk{display:none;color:#ffe0a3}@media(max-width:1130px){#zband .zb2z .dfk{display:inline}}@media(max-width:740px){#zband .zb2z .dzk .dst{display:none}}
-@media(max-width:740px){#zband .zb2z .zchip{grid-template-columns:8px auto;gap:0 6px;padding:0 0 0 2px}#zband .zb2z .pkt{grid-row:1;grid-column:1;width:7px;height:7px}#zband .zb2z .dz1{display:contents}#zband .zb2z .dz1 b{font-size:10.5px;line-height:1.25;grid-column:2;grid-row:1}#zband .zb2z .dz1 b.dles{grid-column:1/-1;grid-row:2;font-size:10.5px;letter-spacing:-.25px}#zband .zb2z .dz1 .dles:before{content:none}#zband .zb2z .zchip>.dz2{grid-column:1/-1;grid-row:3;font-size:10px;line-height:1.25}#zband .zb2z .dfe{display:none}}
+@media(max-width:740px){#zband .zb2z .zchip{grid-template-columns:8px auto;gap:0 6px;padding:0 0 0 2px}#zband .zb2z .pkt{grid-row:1;grid-column:1;width:7px;height:7px}#zband .zb2z .dz1{display:contents}#zband .zb2z .dz1 b{font-size:11px;line-height:1.25;grid-column:2;grid-row:1}#zband .zb2z .dz1 b.dles{grid-column:1/-1;grid-row:2;font-size:11px;letter-spacing:-.25px}#zband .zb2z .dz1 .dles:before{content:none}#zband .zb2z .zchip>.dz2{grid-column:1/-1;grid-row:3;font-size:11px;line-height:1.25}#zband .zb2z .dfe{display:none}}
 #rahmen.voll #zband .zb2z .zchip{background:var(--p0)}
 @media(max-width:740px){#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb2z .zchip{display:inline-flex;align-items:center;padding:4px 9px;gap:7px}#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb2z .zchip .dz1{display:flex;gap:5px}#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb2z .zchip .dz2{display:flex}#rahmen.voll #zband.direkt:not(.aus):not(.da) .zb2z .zchip .dfe{display:none}#rahmen.voll #zband .zb2z .dz1 .dles:before{content:"·";margin-right:5px}}
 .dql{display:grid;gap:2px;margin:8px 0 4px}.dq{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:11px;align-items:start;padding:8px 2px;border-bottom:1px solid var(--haar)}.dq:last-child{border-bottom:0}.dq .dpkt{margin-top:6px}.dq.dqf .dpkt{background:var(--gelb)}
@@ -40,5 +40,5 @@
 .s.neb{color:var(--txt);background:#061523f5;border-color:#3b5a71;box-shadow:0 0 0 1px #020b13b3,0 2px 7px #020a1299}.s.neb .n{text-shadow:0 1px 0 #020b13}
 
 /* ---------- „n Änderungen ansehen“ verdeckt nichts: neben den Farben, nicht darauf (Hinweis COORD2, 23.12.) ---------- */
-@media(min-width:951px){#rahmen:not(.voll) #zband .dwas{left:374px;top:calc(100% + 82px);min-height:28px;padding:0 11px;font-size:12px}#rahmen:not(.voll) #zband .dda{left:374px;top:calc(100% + 80px)}}
-@media(max-width:740px){#rahmen:not(.voll) #zband .dwas{left:8px;top:calc(100% + 61px);min-height:36px;padding:0 11px;font-size:12px}#rahmen:not(.voll) #zband .dwas:after{content:"";position:absolute;inset:-4px 0}}
+@media(min-width:951px){#rahmen:not(.voll) #zband .dwas{left:374px;top:calc(100% + 82px);min-height:28px;padding:0 11px;font-size:12.5px}#rahmen:not(.voll) #zband .dda{left:374px;top:calc(100% + 80px)}}
+@media(max-width:740px){#rahmen:not(.voll) #zband .dwas{left:8px;top:calc(100% + 61px);min-height:36px;padding:0 11px;font-size:12.5px}#rahmen:not(.voll) #zband .dwas:after{content:"";position:absolute;inset:-4px 0}}

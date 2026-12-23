@@ -2,7 +2,7 @@
 /* Zwei Bilder, eine Stadt: innen das scharfe Bild (2600 × 1700), ringsum das Umland (5200 × 3600). Die Tönung steckt schon in den Bildern, ein weicher Rand auch: kein Filter, keine Maske, also schneller beim Zoomen. */
 #welt>img{filter:none;mask-image:none;-webkit-mask-image:none}
 #welt>#umland{inset:auto;left:-1300px;top:-950px;width:5200px;height:3600px;max-width:none}
-#stadt{background:#07131e}
+#stadt{background:var(--p0)}
 #szene:before{background:linear-gradient(#050f1b8c 0,transparent 13%,transparent 84%,#04101da6 100%)}
 
 /* Der Knopf „Vollbild“ steht mit seinem Namen da, nicht nur als Zeichen */

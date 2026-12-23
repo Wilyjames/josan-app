@@ -20,7 +20,7 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;position:relative}
 #zband .zb1 b{color:var(--zc)}#zband .zb1 b i{font-style:normal}#zband .kw{display:none}
 #zband .zb1 .zchip>span:before{margin-right:7px;color:var(--zc);opacity:.75}
 #zband .zb1 .k-best .pkt{box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
-#zband .dng,#zband .dnb{padding:0 6px;font-size:12px;white-space:nowrap}
+#zband .dng,#zband .dnb{padding:0 6px;font-size:12.5px;white-space:nowrap}
 #zband.d-aus{background:none;color:var(--txt2)}#zband.d-aus .zb1 b{color:var(--gelb)}
 /* Neues aus der App liegt unter den Zahlen auf der Stadt, nicht im Kopf */
 #zband .dda,#zband .dwas{position:absolute;z-index:5;left:76px;top:calc(100% + 84px);display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px;border-radius:var(--r1);background:var(--p3);border:1px solid var(--haar);box-shadow:0 6px 20px #0409128a;color:var(--txt);font-size:12.5px;font-weight:580;text-decoration:none;white-space:nowrap}
@@ -50,7 +50,7 @@ header{grid-template-columns:auto minmax(0,1fr) auto auto;position:relative}
 .s .zs{border-radius:50%;background:var(--rot);flex:none}
 .s.p{border-radius:var(--r1)}
 /* Wort am Weg: klein, ohne Rahmen */
-.wl{font-size:10px;font-weight:640;padding:2px 7px 2px 6px;gap:4px;background:#0a1a29f2;color:var(--t);border-color:color-mix(in srgb,var(--t) 70%,#0a1a29)}.wl i{width:10px;border-top-color:var(--t)}
+.wl{font-size:11px;font-weight:640;padding:2px 7px 2px 6px;gap:4px;background:#0a1a29f2;color:var(--t);border-color:color-mix(in srgb,var(--t) 70%,#0a1a29)}.wl i{width:10px;border-top-color:var(--t)}
 /* 4 · Stadt am großen Bildschirm: oben und unten dunkel wie in der Maquette, links und rechts läuft sie weiter und wird nur zum Rand hin ruhiger */
 #rahmen:not(.voll) #szene:before{background:linear-gradient(#050f1bf5 0,#050f1ba6 8%,#050f1b00 21%,#050f1b00 74%,#04101dc4 89%,#04101df5 100%),linear-gradient(90deg,#050f1b73 0,#050f1b00 7%,#050f1b00 93%,#050f1b73 100%)}
 /* 5 · Leiste über der Karte und Ebenen */
@@ -78,11 +78,11 @@ header>nav{grid-column:1/-1;grid-row:2;height:44px;padding:0;border-radius:var(-
 /* der Stand in zwei kurzen Zeilen: Wort, darunter die Uhrzeit */
 #zband,#zband.direkt{font-size:11px;gap:2px}
 #zband button{min-height:44px}
-#zband .zb1 .zchip{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;align-items:center;justify-content:start;justify-items:start;text-align:left;padding:0 2px;border:0;background:none;font-size:11.5px;line-height:1.15;max-width:none}
-#zband .zb1 .zchip>span{grid-column:1/-1;font-size:10.5px;color:var(--txt2)}
+#zband .zb1 .zchip{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;align-items:center;justify-content:start;justify-items:start;text-align:left;padding:0 2px;border:0;background:none;font-size:11px;line-height:1.15;max-width:none}
+#zband .zb1 .zchip>span{grid-column:1/-1;font-size:11px;color:var(--txt2)}
 #zband .zb1 .zchip>span:before{content:none}
 #zband .lw{display:none}#zband .kw{display:inline}
-#zband .zb1 .zchip>span.lw{display:block;font-size:10px;letter-spacing:-.1px}#zband .zb1 .zchip>.ico{display:none}
+#zband .zb1 .zchip>span.lw{display:block;font-size:11px;letter-spacing:-.1px}#zband .zb1 .zchip>.ico{display:none}
 #zband .dng,#zband .dnb{min-width:24px;padding:0 3px;justify-content:center}
 #zband .dwas{left:8px;top:calc(100% + 66px);min-height:44px}
 /* „Neue Daten sind da“ bleibt auch beim Blättern zu sehen: über dem Knopf unten */
@@ -110,7 +110,7 @@ header>nav{grid-column:1/-1;grid-row:2;height:44px;padding:0;border-radius:var(-
 #folgK{top:104px;right:8px;bottom:auto;min-width:52px;max-width:68px;height:44px;justify-content:center;line-height:1.15;text-align:center;white-space:normal}#folgK .ico{display:none}
 /* Schilder klein und scharf ; „Dein Platz“ sagt am Telefon der goldene Rand */
 .s{font-size:11px;padding:5px 7px}.s.ich:before{content:none}
-.s.p{padding:5px}.s.p.g{padding:0;border:0;background:none;box-shadow:0 2px 6px #020a12}.s.g .nr{width:17px;height:17px;border-radius:var(--r1);font-size:10px}
+.s.p{padding:5px}.s.p.g{padding:0;border:0;background:none;box-shadow:0 2px 6px #020a12}.s.g .nr{width:17px;height:17px;border-radius:var(--r1);font-size:11px}
 /* Die Fassung steht am Telefon am Ende der Seite, nicht als Streifen über allem */
 #rahmen:not(.voll)~#fassung,body>#fassung{position:static}body #rahmen{padding-bottom:0}
 /* Knöpfe: nur der wichtigste bleibt unten stehen, die anderen folgen in der Tafel */
