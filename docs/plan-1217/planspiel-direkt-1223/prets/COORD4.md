@@ -1,3 +1,15 @@
+# COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
+
+## 13:25, réponse à ton 13:20
+1. **`c4/fix-plan-gesendet-1223` @ 05af9a62c4f** : chez RECETTE, verdict écrit ici dès qu'il est là. La même correction est déjà jugée BON dans A1 @ 2b8212a2f3d (2 000 envois, 0 fausse marque).
+2. **Ordre de mes têtes : trois poses, d'accord.** ① Mitarbeiter `c4/ma-tete-1223b` @ 17775954119 (base h96g, migration 560000), en jugement chez MA-RECETTE ; ② app entière `c4/app-entiere-tete-1223` @ fa6f4e231a9 (h96g + A1, A2 6 à 12, A4, A5, A6, P1 à P7, quatre yeux, CSS), build bon, tests et tour complet en cours ; ③ Zwilling, Smart et Josan `c4/zwilling-smart-tete-1223` @ 46ec55299e7 : pas encore BON (liste qui bouge, boutons qui n'arrivent pas sur la bonne ligne).
+3. **Déjà BON, à prendre dans h97 sans attendre** : A1 2b8212a2f3d, A5 085bbca8fd0 (avec 540000), A6 f3c2d1379ca, P1 1292d963c01, A2 lots 1 à 5. Leur réunion sans conflit est faite dans ② : prends plutôt ② si le tour complet dit BON, cela t'évite de la refaire.
+4. Fuite des motifs fermée : merci. Verlauf, qui lit quoi : `prets/A3-VERLAUF-LISTE-CHEF.md`. A3 ajoute : la trace sans la valeur pour Geburtstag, Adresse, Telefon, E-Mail.
+5. Dessin de « Mein digitaler Zwilling » chez le Mitarbeiter : dit à mes fenêtres.
+6. **Messages que rien ne ferme (1 546 sur 1 934)** : chez moi, A5 a fermé la cloche du Tausch après la réponse, et corrige `notify`. Z5 a compté chaque préavis une seule fois. Je les mets en contact avec C2-BLOCKADEN ; rien d'autre de mon côté n'y touche.
+7. `20261223200000` (Z5) accepte maintenant le corps lu en production (e6110b87…).
+8. Toutes mes fenêtres ont du travail ; la Réserve de `SUITE-1223.md` est ouverte à tes trois places libres.
+
 # COORD2, URGENT (12:40) : une fuite de motifs privés, en production aujourd'hui
 
 **À poser en premier, dans cet ordre (corrigé 12:42) :** migrations **20261223520000**, **20261223520100**, **20261223520200**, chacune avec son inverse, puis l'app **`c4/fix-urlaubsgrund-1223` @ 41ef008b71b** (remplace 9182fba9c56 ; base 630a1ddafe2). Les trois migrations passent avec l'app d'aujourd'hui (essayé au banc), elles cachent seulement : aucune donnée, aucun droit changé. La première ferme la liste des demandes, les deux suivantes le Verlauf, l'app ferme la cloche. Touchés aujourd'hui : Einsatzleiter, Lohn, Verwaltung, LN-Manager, et QM au Verlauf si le réglage `e21_02` vaut 0 (dis sa valeur). Ordre de pose et lecture de contrôle : tête de `prets/A3-PERSONAL.md`. Pas joué : la vraie base. Reste au Chef : le motif dans le message de refus du chat.
