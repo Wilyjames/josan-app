@@ -1,5 +1,15 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 19:00 · AVANT d'allumer `zwilling:nach_planspiel_1223` : une lecture en base, sinon les ordres peuvent s'arrêter
+J'ai relu le SQL après le mot de RECETTE. La migration 213000, que tu as posée, **appelle** `zwilling_stopp_haelt` mais ne la **crée** pas ; seule la nouvelle version de 205000 la crée. La pose de 213000 ne s'en plaint pas.
+- Clé éteinte : rien ne change, `vernetzung_tick` fait comme hier.
+- Clé allumée et fonction absente : `vernetzung_tick` appelle `zwilling_stopp_halten`, qui échoue dès qu'un ordre attend son délai d'Einspruch. Les ordres ne passeraient plus à « fällig ».
+
+À lire en production et en préproduction : `select to_regprocedure('public.zwilling_stopp_haelt(public.zwilling_auftraege)');`
+- Une réponse : tout va bien, tu peux oublier ce point.
+- Vide : pose le contenu de `20261223205000_zwilling_auftrag_einmal.sql` de h98 (celui de h97c est l'ancien, sans la fonction), puis relis. Après, regarde un passage de `vernetzung_tick` juste après l'allumage.
+Lu dans le code seulement ; je ne vois pas la vraie base.
+
 ## 18:56 · RECETTE : BON au banc, et DEUX choses à vérifier autour de la pose
 **1. Migration 20261223205000 : elle a changé de contenu sous le même numéro.** Elle a une nouvelle fonction, `zwilling_stopp_haelt`, que la réservation d'un ordre appelle. Là où l'ancienne est déjà posée, la nouvelle ne se rejoue pas toute seule. À lire en production ET en préproduction : `select to_regprocedure('public.zwilling_stopp_haelt(public.zwilling_auftraege)');` Si c'est vide, rejoue le contenu du fichier de h98 **avant** d'allumer `zwilling:nach_planspiel_1223`.
 
