@@ -1,5 +1,6 @@
 // D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
 // Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
+import { absageSicht } from './absage.js'
 import { s, zc } from './worte.js'
 import { ding, linkId } from './ding.js'
 import { HAUS_LISTE } from './hausListe.js'
@@ -24,7 +25,9 @@ const eindeutig = (l) => [...new Set(l)]
  * @param {object} e  BAU, EINZEL, STAMM (Pflicht) ; SAKRA, BSALT (oder null = nicht gelesen) ; heute = JJJJ-MM-TT
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, heute, verdeckt = () => false }) {
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, heute, uhr = '', absagen = null, verdeckt = () => false }) {
+  const AB = absageSicht(absagen, { heute, uhr }), jeHaus = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, m]) => [k, AB.haus(m)]))   // une Absage annoncée : la Schicht attend partout où elle est dessinée
+  if (!AB.leer) { BAU = Object.fromEntries(Object.entries(BAU).map(([k, b]) => [k, b && b.m ? { ...b, m: AB.haus(b.m) } : b])); EINZEL = { ...EINZEL, bs: jeHaus(EINZEL.bs), ma: jeHaus(EINZEL.ma) }; SAKRA = SAKRA && jeHaus(SAKRA); LEIT = LEIT && LEIT.schichten ? { ...LEIT, schichten: AB.liste(LEIT.schichten) } : LEIT }
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
