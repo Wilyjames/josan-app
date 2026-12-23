@@ -1,3 +1,5 @@
+**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (18 essais, environ 30 s ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
+
 # C2-BLOCKADEN — « An 263 Stellen geht es nicht weiter » (23.12.2026)
 
 Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en production.
@@ -13,10 +15,11 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 | 5 · `17bdfb7e411` | Contrôle chaque heure, une cloche par jour à la Geschäftsführung, carte « Warum geht es nicht weiter? » ; retrait automatique des doublons et des faits disparus, avec la raison | `20261223142000` | `zwilling:warum_stau_1223`, `zwilling:selbst_aufraeumen_1223` |
 | 6 · `045d486da53` | 14 jours sans réponse : « abgelaufen », revient après 7 jours si le fait existe encore ; vieilles cloches d'information du bureau retirées ; fonction qui ferme les anciens dossiers | `20261223143000` | `zwilling:selbst_aufraeumen_1223`, `zwilling:meldungen_ablegen_1223` |
 | 7 · `ca641727a27` | La règle du lot 1 aux deux autres endroits (intérieur Signale, file dérivée) | – | aucune, défaut certain |
+| 8 · (commit suivant la fiche) | Le passage de l'heure reste court : 400 cloches de comptes désactivés et 1 000 vieilles informations au plus | `20261223143100` | aucune de plus |
 
 - Anciens dossiers : la migration ne ferme rien. Le geste est dans `docs/plan-1217/compte2/besoins/blockaden-1223-ALTE-DOSSIERS.sql` : d'abord compter, puis fermer. Le retour est écrit.
 - Montée après 7 jours : c'est la cloche du jour (lot 5), qui compte les Vorschläge de plus de 7 jours chez la Geschäftsführung.
-- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
+- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 → 143100 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
 - Chaque migration se pose AVANT d'allumer sa clé. 142000 crée le job `zwilling-stau-waechter` (minute 38) ; clés AUS, il ne fait rien.
 - La limite de 1 000 lignes (140000) agit dès la pose, sans clé.
 - Ordre d'allumage conseillé : `warum_stau` (il ne fait que compter), regarder un jour, puis `ersatz_person`, `vorschlag_ja`, enfin `selbst_aufraeumen`.
@@ -24,10 +27,10 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 
 ## L'épreuve demandée
 `src/__tests__/c2-blockaden-1223/blockaden-pglite.test.js` : rouge si un ordre, un fait, une étape ou une cloche peut attendre sans personne d'actif ou sans moyen d'être fermé.
-**Limite** : elle est dans la liste d'exclusion PGlite, comme tous les bancs PGlite du dépôt. Elle ne tourne donc PAS seule dans la suite.
+**Limite** : elle est dans la liste d'exclusion PGlite, comme tous les bancs PGlite du dépôt. Elle ne tourne donc PAS seule dans la suite ; COORD2 la lance à part avant la pose (accord du 23.12., 14:31).
 
 ## Joué
-- L'épreuve PGlite : 16/16 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
+- L'épreuve PGlite : 18/18 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
 - Dossiers touchés, à Berlin et en UTC : `lib/vernetzung`, `zwillingRegler`, `planspielFassung/direkt`, `modell1222/domaenen`, `tagesbericht` ; à Berlin seulement : `notifications`, `plan1222/ablaeufe`.
 - Gardes de textes, de gestes, de migrations et de la liste PGlite ; build ; lint (aucune erreur nouvelle).
 - Quelques essais dépassent 20 s quand plusieurs suites tournent ensemble ici ; rejoués seuls, ils sont verts.
@@ -35,7 +38,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 ## Pas joué
 - Les bancs PGlite voisins (`ausfuehrer-v5`, `bekannte-auftraege-1223`, `ja-veraltet-1220`, `wirkung-v6`, `fassung-ablegen`, `vertretung`) : exclus par la liste du dépôt.
 - La suite entière. La carte « Warum geht es nicht weiter? » a été regardée dans Chromium (1200 et 390, données inventées, sans la feuille de style de l'app) ; l'app entière, non.
-- Le temps de `zwilling_stau_rechnen` sur les vraies quantités : à mesurer après la pose.
+- La vitesse en production. Au banc (1 941 ordres, 5 000 cloches, 3 500 faits, inventés) : passage entier 366 ms au plus, lecture de la carte 37 ms. Avant le lot 8 : 511 à 541 ms.
 
 ## Rouges qui étaient là avant (vérifiés sur la base)
 - `n301-das-kreuz…` : le portail de `planspielFassung/stopp/StoppEmpfang.jsx` n'est pas inscrit.

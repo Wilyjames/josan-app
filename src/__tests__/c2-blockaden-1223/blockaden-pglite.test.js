@@ -1,5 +1,5 @@
 // ============================================================
-//  C2-BLOCKADEN (23.12.2026) — 20261223140000 à 143000 dans le monde PGlite (toutes les migrations).
+//  C2-BLOCKADEN (23.12.2026) — 20261223140000 à 143100 dans le monde PGlite (toutes les migrations).
 //  L'ÉPREUVE : aucun ordre, fait, étape ou cloche ne peut attendre sans personne d'actif et sans moyen d'être fermé.
 //   A ordres : doublon, fait disparu, fait revenu, Vorschlag pris, erreur reprise, plus de 200 ordres lus ; la paie et la main d'une personne intactes
 //   B profil sans compte : un remplaçant voit le fait et reçoit l'étape ; jamais la paie, jamais un fait protégé
@@ -11,7 +11,7 @@ import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, KONTEN, DROLES } from "../m2-s-droits/_welt.js";
 
-const NAMEN = ["20261223140000_zwilling_auftrag_pflege_1223", "20261223141000_zwilling_niemand_ohne_person_1223", "20261223142000_zwilling_stau_waechter_1223", "20261223143000_zwilling_frist_und_altes_1223"];
+const NAMEN = ["20261223140000_zwilling_auftrag_pflege_1223", "20261223141000_zwilling_niemand_ohne_person_1223", "20261223142000_zwilling_stau_waechter_1223", "20261223143000_zwilling_frist_und_altes_1223", "20261223143100_zwilling_stau_pakete_1223"];
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const HIN = NAMEN.map((n) => lies(`supabase/migrations/${n}.sql`)), ZURUECK = NAMEN.map((n) => lies(`supabase/rollback/${n}_inverse.sql`));
 const AUF = "zwilling:selbst_aufraeumen_1223", JA = "zwilling:vorschlag_ja_1223", ERSATZ = "zwilling:ersatz_person_1223", WARUM = "zwilling:warum_stau_1223";
@@ -232,6 +232,13 @@ describe("E · rien n'attend sans fin", () => {
     await schalter({ [ABL]: "an" }); expect(await eins("select public.zwilling_stau_aufraeumen(now()) r")).toMatchObject({ abgelegt: 1, abgelaufen: 0 }); await schalter({ [ABL]: "aus" });
     expect(await q("select quelle_id i, zurueckgezogen_am is not null z, daten ->> 'zurueck_grund' g from public.notifications order by quelle_id")).toEqual([
       { i: "a", z: true, g: "info_abgelegt" }, ...["b", "c", "d", "e"].map((i) => ({ i, z: false, g: null }))]);
+  });
+  it("450 cloches chez un compte fermé : 400 à ce passage, le reste au suivant ; chacune a sa copie, aucune n'est perdue", async () => {
+    await leer(); await schalter(ALLE_AN);
+    await q("insert into public.notifications (empfaenger_id, an, typ, prioritaet, titel, quelle_id, created_at) select $1, 'dispo:qm', 'probe_blockade', 'wichtig', 'Probe', 'viel:' || i, now() - interval '2 days' from generate_series(1, 450) i", [KONTEN.inaktiv.sub]);
+    const tick = () => eins("select public.zwilling_stau_aufraeumen(now()) r");
+    expect(await tick()).toMatchObject({ glocken: 400, uebernommen: 400 }); expect(await tick()).toMatchObject({ glocken: 50, uebernommen: 50 }); expect(await tick()).toMatchObject({ glocken: 0, uebernommen: 0 });
+    expect(await q("select count(distinct quelle_id)::int n from public.notifications where zurueckgezogen_am is null and quelle_id like 'viel:%' and empfaenger_id = $1", [KONTEN.qm.sub])).toEqual([{ n: 450 }]);
   });
   it("les dossiers des Abläufe supprimés : compter, fermer avec la raison, revenir à l'identique ; un dossier d'aujourd'hui et la paie restent", async () => {
     const d = (m) => ({ id: `funktion_folge:${m}:a1`, kette: "funktion_folge", schritte: [], abgebrochen: null, kontext: { folge: { modell: { id: m }, schritte: [{ nr: 1 }] } } });
