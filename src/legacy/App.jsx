@@ -594,7 +594,7 @@ import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../module
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
-import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; const LagerAbgleich=faul(()=>import("../modules/material/components/LagerAbgleich.jsx")); import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
+import LagerWarnung from "../modules/material/components/LagerWarnung.jsx"; import { budgetStandard } from "../modules/standardwerte/katalog.js"; import { useStandardwerte } from "../modules/standardwerte/repository.js"; import { materialVerlauf, materialDokumentVerlauf, verlaufFiltern, stornoMaterial, keinMaterialAusgang, periodenLabel as matPeriodenLabel, periodenKey as matPeriodenKey, lagerInventar, inventarRadar, inventarKennzahlen, artikelLoeschreichweite, MAT_KATEGORIEN, MAT_LAGER, artikelLager, matLagerIcon, matKategorieLabel, materialEngpass, meinMaterial, materialPlanStatus, artikelStand, offeneRueckgaben, ueberfaelligGrundLabel, DRAUSSEN_STATUS, normName, mengeZahl } from "../modules/material/logic.js"; import { useMaterial } from "../modules/material/hooks.js"; import { seedeDemoMaterial } from "../modules/material/repository.js"; import MaterialWaechter from "../modules/material/components/MaterialWaechter.jsx"; import { planBedarf, bewegungenLesen, bewegungLesen, gehoertZu } from "../modules/material/bewegung.js"; const LagerAbgleich=faul(()=>import("../modules/material/components/LagerAbgleich.jsx")); import { artikelZuName, einheitlicherName } from "../modules/material/materialName.js"; import { engpassKurz, engpassDetail } from "../modules/material/lagerBedarf.js";
 // 30.09.2026 · F1 (update 12) — le volet Material d'un Kasten, lu par la
 // Material-Lage exactement comme le Baustellen-Postfach et la Checkliste le
 // lisent : une seule écriture de « ce que le plan demande », jamais deux.
@@ -15180,7 +15180,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
   const altRegelHinweis=(s)=>s&&s.altRegel
     ?`${s.altRegel} ${tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.")}`
     :"";
-  const budget=+sd.fuelBudget||0;
+  const budgetStd=+sd.fuelBudget?0:budgetStandard(monthSum,selM),budget=+sd.fuelBudget||budgetStd;
   const copy=async(msg)=>{try{await navigator.clipboard.writeText(msg);}catch{
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Bericht kopiert"));};
@@ -15241,7 +15241,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
         +(tage<tageGesamt?` (${tage}/${tageGesamt} ${tt("Tage in diesem Monat")})`:"")+`\n`;});
     t+=`\n*${tt("Summe")}: ${String(s.km.toFixed(1)).replace(".",",")} km · ${String(s.l.toFixed(1)).replace(".",",")} l · ${euro(s.eur)}*`;
     if(s.altRegel)t+=`\n⚠ ${s.altRegel} ${tt("Woche(n) noch nach der alten Regel gezählt (ganze Woche im Monat des Montags) — neu berechnen verteilt sie auf die Tage.")}`;
-    if(budget)t+=`\n${tt("Budget")} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;
+    if(budget)t+=`\n${tt("Budget")}${budgetStd?" (Standardwert)":""} ${euro(budget)}: ${Math.round(s.eur/budget*100)} % ${tt("verbraucht")}`;
     if(cmp!=null)t+=`\n${tt("Vergleich Vormonat")}: ${cmp>0?"▲":cmp<0?"▼":"·"} ${Math.abs(cmp)} %`;
     t+=`\n\nJosan-Bahnbetrieb · ${tt("Kraftstoff")}`;return t;};
   const sendWA=(msg)=>{if(!msg)return toast(tt("Erst berechnen — keine Daten"),"warn");
@@ -15308,7 +15308,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
           <Kpi l={"km "+monthLabel(selM)} v={s.km.toFixed(0)}/>
           <Kpi l="Liter" v={String(s.l.toFixed(1)).replace(".",",")}/>
           <Kpi l="Kosten" v={euro(s.eur)} c={C.prim}/>
-          <Kpi l={budget?`Budget ${euro(budget)}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
+          <Kpi l={budget?`Budget ${euro(budget)}${budgetStd?" (Standardwert)":""}`:"Budget (Parameter)"} v={budget?Math.round(s.eur/budget*100)+" %":"–"} c={budget&&s.eur>budget?C.red:C.slate}/>
         </div>:<Empty>{tt("Für")} {monthLabel(selM)} {tt("noch keine Woche berechnet.")}</Empty>;})()}
       {canParam&&<div className="fin-form" style={{marginTop:10}}>
         <label className="lbl" style={{margin:0}}>{tt("Monats-Budget €")}<ZahlFeld className="inp" data-anker="kraftstoff-parametres" data-wert="budget" style={{width:110}} value={sd.fuelBudget||""}
@@ -15501,7 +15501,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
   // `offeneRueckgaben` — inventaire × mouvements QR —, jamais du Verlauf.
   // Alerte Engpass : matériel planifié absent/insuffisant au Lager (Einsatzplaner).
   const engpass=useMemo(()=>materialEngpass(mat.inventar,mat.bewegungen,data.weeks,{now:heute}),[mat.inventar,mat.bewegungen,data.weeks,heute]);
-  const inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf]);
+  const stdWerte=useStandardwerte(),inventar=useMemo(()=>lagerInventar(mat.inventar,verlauf,{bewegungen:mat.bewegungen}),[mat.inventar,mat.bewegungen,verlauf,stdWerte]);
   const radarW=radarWertDraussen(radar,inventar);   // 11-M1 : menge × preis par ligne, pas un preis par article
   const invNach=useMemo(()=>inventarRadar(inventar),[inventar]);
   const invK=useMemo(()=>inventarKennzahlen(inventar),[inventar]);
@@ -15892,8 +15892,8 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
               croire que le cas est couvert. Le cas, lui, est desormais dit
               ailleurs : `unterMindest` (rouge) et le Nachbestell-Radar. */}
           <td className="r mono b" style={{color:a.unterMindest?kvFarbe(C.red):undefined}}>{a.verfuegbar}</td>
-          <td className="r mono">{a.mindest??"–"}</td>
-          <td className="r mono">{a.preis?euro(a.preis):"–"}</td>
+          <td className="r mono">{a.mindest??(a.mindestStandard?`${a.mindestStandard} (Standardwert)`:"–")}</td>
+          <td className="r mono">{a.preis?euro(a.preis):a.preisStandard?`${euro(a.preisStandard)} (Standardwert)`:"–"}</td>
           <td className="fns">{a.standort||"–"}</td>
           <td className="no-print">{kannMaterial&&<><button className="linkbtn" aria-label={tt("Bearbeiten")} onClick={()=>setInvForm({...a,bestand:a.bestand,mindest:a.mindest??"",preis:a.preis,_basis:a})}>✎</button> <button className="linkbtn" aria-label={tt("Löschen")} data-anker="material-artikel-supprimer" data-id={a.id} onClick={()=>invLoeschen(a)}>🗑</button></>}</td>
         </tr>))}

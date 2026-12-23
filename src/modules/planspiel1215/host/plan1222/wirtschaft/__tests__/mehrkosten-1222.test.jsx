@@ -20,6 +20,7 @@ import * as Ansicht from "../Mehrkosten.jsx";
 import * as Geld from "../geld.js";
 import { leistungVon, budgetMit } from "../leistung.js";
 import { preiseLesen } from "../preise.js";
+import { standardSatz, fahrtMitStandard } from "../../../../../standardwerte/katalog.js";
 
 const W = { ...Geld, ...Ansicht };
 const flach = (s) => String(s).replace(/[\u00a0\u202f]/g, " ");
@@ -149,4 +150,18 @@ describe("⑥ l'écran", () => {
     const q = fs.readFileSync(path.resolve(__dirname, "../Mehrkosten.jsx"), "utf8"); expect((q.match(/(\d*\.?\d+)px/g) || []).filter((y) => y !== "1px")).toEqual([]);
   });
   it("rien n'écrit : aucun sSet, aucune sauvegarde dans le dossier", () => { for (const f of ["mehrkosten.js", "leistung.js", "preise.js", "geld.js", "Mehrkosten.jsx"]) expect(fs.readFileSync(path.resolve(__dirname, "..", f), "utf8")).not.toMatch(/\bsSet|speichern\(|\.insert\(|\.upsert\(|fetch\(/); });
+});
+
+describe("⑨ C2-EINSTELLEN W8 : le Standardwert à la place du vide (P.standard ; clé éteinte : absent, ② reste vrai)", () => {
+  it("nuit sans prix : 35 €, total complet, source dite, champ encore offert ; l'hypothèse saisie passe devant", async () => {
+    const { b, x } = await spiel([person("SA2")]), p = preise({ nacht: () => null, standard: standardSatz() }), r = mit(x, "Dora SA-4").r;
+    const k = K.optionKosten(b, r, p); expect(k).toMatchObject({ summe: 335, vollstaendig: true, standard: true, eingaben: ["nacht"] });
+    expect(k.posten.find((q) => q.art === "unterkunft").quelle).toMatch(/^Standardwert, /); expect(K.kostenWort(k).text).toBe("Mehrkosten, mit Standardwerten geschätzt");
+    expect(K.optionKosten(b, r, p, { nacht: "50" }).summe).toBe(350);
+    expect(K.optionKosten(b, r, preise({ standard: standardSatz() }))).toEqual(K.optionKosten(b, r, preise()));
+  });
+  it("règle de trajet vide : 0,30 € par kilomètre, et le poste le dit", async () => {
+    const { b, x } = await spiel([person("SA2")]), S = standardSatz(), p = preise({ standard: S, regeln: fahrtMitStandard({ kandidatAbKm: 400 }, S) });
+    const k = K.optionKosten(b, mit(x, "Carla SA-3").r, p); expect(k.summe).toBe(30); expect(k.posten[0]).toMatchObject({ standard: true, quelle: expect.stringMatching(/^gemessene Strecke · Standardwert, /) });
+  });
 });
