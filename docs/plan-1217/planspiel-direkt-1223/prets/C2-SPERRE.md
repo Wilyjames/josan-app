@@ -1,0 +1,44 @@
+# C2-SPERRE — ohne Sperre kein Blockieren (23.12.2026)
+
+Ordre du Chef (23.12., 14:00) : « c'est dans le cas où la Sperre est activée. Sans la Sperre il ne doit y avoir aucun blocage. »
+Branche `c2/sperre-1223`, base `reprise/c2-h96h-1223`.
+
+**Constat.** La porte du plan (`darfEingeplantWerden` → `maPlanbar`) respecte déjà la règle : un papier qui MANQUE, case « sperrt », ne bloque pas, ni au client ni au serveur. Le défaut vient de lecteurs à côté, qui jugent `state:qualis` (`expiredCerts`, `qualifikationFuer`) ou la date nue, sans demander si une Sperre est activée.
+
+**La question unique** : `sperreAktiv()` dans `src/modules/verwaltung/sperreFrage1223.js`. Elle appelle `maPlanbar`. Un papier non lu ou pas contrôlé n'est ni échu ni absent.
+
+## Table des endroits
+
+| N° | Endroit | Fichier | Défaut | État |
+|---|---|---|---|---|
+| 1 | Envoi du plan | `einsatzsteuerung/nachweisSperre1213.js` | tout papier échu retenait l'envoi | **lot 1, prêt** |
+| 2 | Wochenplan, cellule et liste « frei » | `legacy/App.jsx` | pastille rouge pour tout papier échu | **lot 1, prêt** |
+| 3 | Schichttausch (Zusage, Genehmigen) | `antraege/tauschPruefung1213.js` | refusé pour tout papier échu | **lot 1, prêt** |
+| 4 | Interrupteur général, client | `verwaltung/plansperreHaupt1223.js`, `sipo425.js` | n'existait pas | **lot 1, prêt** (absent = état d'aujourd'hui) |
+| 5 | Propositions de semaine et de remplaçant | `lib/planung/wochenVorschlag.js`, `wochenLots.js`, `lib/planungsAssistent.js` | écartés une 2ᵉ fois après la porte | lot 2, en travail |
+| 6 | Machbarkeit et prévision de capacité | `lib/zwilling/machbarkeit.js`, `lib/bedarfsprognose.js` | idem, crée un faux manque | lot 2, en travail |
+| 7 | Interrupteur général, serveur ; écran | migration 20261223152000, `PlansperreJeFunktion.jsx` | n'existe pas | lot 3, à faire |
+| 8 | Page Planspiel : « Nachweis fehlt » arrête le départ, rouge | `seite/nehmen.js` (bedingungen), `rechner.js` | un rappel (« nicht gesperrt ») devient un arrêt | lot 4, à faire |
+| 9 | Fassung : « Die Abfahrt ist gesperrt » | `planspielFassung/direkt/bauer/bew.js`, `dokumente.js`, `faelle/betrieb.js` | domaine non « bereit » ferme le départ | lot 4, à faire |
+| 10 | Ville : missions, service, crise | `plan1222/ville-entscheidungen/auftrag.js`, `dienst.js`, `v2/ansicht/inverse/kriseReserve1222.js` | personne écartée, « verhindert » | lot 4, à faire |
+| 11 | Constats rouges | `plan1222/motor/befunde.js`, `dinge/ausApp.js`, `optimum/heute.js`, `ville-fristen/` | date échue = rouge | lot 5, à faire |
+| 12 | Maisons Verwaltung et QM | `modell1222/domaenen/verwaltung.js`, `qm.js` | partiellement jugé | lot 5, à faire |
+| 13 | Prévision des échéances | `lib/vorschauAblauf.js` et ses lecteurs (startseite, bandPrognose, maPastille) | rouge sans juge | lot 5, à faire |
+| 14 | App Mitarbeiter « deine Schicht fällt weg » | `maHeute/maKette.js` | annoncé sans juge | lot 5, à faire |
+| 15 | Tuile Verwaltung rouge, points de Notation | `koordination/logic.js`, `zwillingRegler/q2/notationFakten.js`, `verhalten/personalZwilling.js` | tout type de papier | lot 5, à faire |
+| 16 | Serveur : cloches | `erinnerungen_verarbeiten` (kritisch pour tout type), `dok_ablauf_ma_soll` (« nicht mehr planbar ») | sans juge | lot 6, à faire |
+
+Déjà justes : `darfEingeplantWerden`, `planungsVorschlaege.js`, `ketten/repository.js`, `smart/verbunden.js`, `smart/beifahrerPlan.js`, `personenLesen.js` avec `nurAppSperre`, `nachweisGilt1223.js`, `plan_sperre_ma_gesperrt`, `ma_voraussetzung_offen`, `ma_gesperrte_funktionen`, `planbar_medizinisch` (jamais bloqué par un papier absent, case « sperrt »).
+
+## À décider (COORD2 / Chef)
+
+1. **Führerschein et TÜV** : au client (`fuhrpark/repository.js`, `fahrgemeinschaft/logic.js` et `repository.js`), le blocage n'a **aucun interrupteur** ; un Führerschein absent bloque aussi. Au serveur, il a les siens (`fs_sperre_server_1130`, `tuev_sperre_server_1130`). Proposition : le client suit la clé du serveur. Je n'y touche pas avant la réponse : c'est aussi une obligation légale.
+2. **Papier pas encore contrôlé** (« ungeprüft ») : la porte le bloque quand la Sperre est activée, comme le dit la case (« abgelaufen / ungeprüft »). Je n'y touche pas ; l'envoi, lui, ne le retient pas.
+3. **Type « Pflicht »** : ferme toutes les fonctions, sans case par fonction. Lu ici comme une Sperre activée.
+4. **Porte de la paie** : elle passe par le même `maPlanbar`. L'interrupteur général « aus » l'ouvre donc aussi. Aucun calcul de paie n'est touché.
+
+## Lot 1 — épreuves
+
+`src/__tests__/c2-sperre-1223/` : échu ou absent × case « nicht verlangt », « sperrt », « sperrt auch wenn fehlt » × interrupteur général, pour la question, la porte, la pastille et l'envoi. Tausch : sans Sperre, Sperre d'une autre fonction, Sperre activée (`n3-q2-1213/2-tausch-pruefung.test.js`).
+Verts en UTC et en Europe/Berlin. Aucune migration. Aucun réglage changé. Pas essayé dans un navigateur.
+Les anciens bancs de l'envoi et du Tausch tenaient l'ancienne règle : leurs données portent maintenant une Sperre activée.
