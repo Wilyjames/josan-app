@@ -1,6 +1,6 @@
 -- =============================================================================
 -- 20261223149100 · PLANSPIEL, ALLES LESEN (Chef, 23.12.2026, 14:53 ; docs/plan-1217/planspiel-direkt-1223/RECHTE-PLANSPIEL-1223.md)
--- Wer « planspiel.lesen » hat, liest im Planspiel, was die Geschäftsführung dort liest : 27 lesende Funktionen, drei Tabellen ; vier Schlüssel kommen mit 20261223659100.
+-- Wer « planspiel.lesen » hat, liest im Planspiel, was die Geschäftsführung dort liest : 28 lesende Funktionen, drei Tabellen ; vier Schlüssel kommen mit 20261223659100.
 -- SCHALTER : app_config.read_from["planspiel:alles_lesen_1223"] = 'an'. Fehlt er : alles urteilt wie gestern.
 -- NUR IM PLANSPIEL : die Anfrage muss sich als sein Rechner ausweisen (Kopfzeile x-client-info, direkt/arbeiter/klient.js). Kein Bildschirm der App zeigt dadurch mehr.
 --   Die Kopfzeile ist KEIN Schutz (jeder kann sie schicken), sie grenzt nur ein. Der Schutz ist das Recht, und was unten zu bleibt.
@@ -9,6 +9,8 @@
 --   die Bedingung steht in der lesenden Funktion selbst, und nur in einer, die nichts schreibt (STABLE, oder ihr Text enthält kein insert, update, delete).
 -- WEITER ZU, wie gestern : Lohn und Kosten je Person, Lohnsumme je Baustelle (lohnkosten_je_baustelle), die Messung des Lohns, Verbandbuch, medizinische Dokumente,
 --   geschützte Fakten, private Gründe einer Abwesenheit (state:antraege und Stammdaten kommen weiter gekürzt, der Verlauf mit seinen Masken).
+-- MEDIZINISCHE NACHWEISE : die Schranke bleibt die KATEGORIE, hier am Server (20261106120500) ; keine solche Unterlage geht hinaus. Offen ist nur planbar_medizinisch :
+--   je Person und Tag « planbar » oder « fehlt / abgelaufen / ungeprüft », ohne Art der Untersuchung und ohne Datum. Ohne diese Antwort rechnete das Planspiel jeden Nachweis als « nicht gelesen ».
 -- Ein ausgeschalteter Bereich bleibt « ausgeschaltet ». Steht in einer Funktion etwas anderes als erwartet : Abbruch, nichts geändert. Wiederholbar.
 -- UMKEHR : supabase/rollback/20261223149100_planspiel_alles_lesen_1_1223_inverse.sql
 -- =============================================================================
@@ -61,7 +63,10 @@ begin
     ('v2_selbst_faelle', $a$if (case when public.zwilling_selbst_recht_an()$a$, $a$if not public.planspiel_alles_lesen() /* 149100 */ and (case when public.zwilling_selbst_recht_an()$a$),
     ('client_fehler_uebersicht', $a$if auth.uid() is null or not public.authorize('config.write') then$a$, $a$if auth.uid() is null or not (public.authorize('config.write') or public.planspiel_alles_lesen()) /* 149100 */ then$a$),
     ('verlauf_seite', $a$v_alle := public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen');$a$, $a$v_alle := (public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen')) or public.planspiel_alles_lesen() /* 149100 */;$a$),
-    ('planspiel_zeit_lesen_1223', $a$or coalesce(public.authorize('ln.select'), false);$a$, $a$or coalesce(public.authorize('ln.select'), false) or public.planspiel_alles_lesen() /* 149100 */;$a$)
+    ('planspiel_zeit_lesen_1223', $a$or coalesce(public.authorize('ln.select'), false);
+  v_tank := coalesce(public.app_state_lesbar('state:fuelreq'), false);$a$, $a$or coalesce(public.authorize('ln.select'), false) or public.planspiel_alles_lesen() /* 149100 */;
+  v_tank := coalesce(public.app_state_lesbar('state:fuelreq'), false) or public.planspiel_alles_lesen();$a$),
+    ('planbar_medizinisch', $a$if not public.planbar_medizinisch_berechtigt() then$a$, $a$if not (public.planbar_medizinisch_berechtigt() or public.planspiel_alles_lesen()) /* 149100 */ then$a$)
   ) t(fn, alt, neu) loop
     select count(*), min(p.oid::bigint)::oid into n, o from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn
        and (position(z.alt in p.prosrc) > 0 or position('/* 149100 */' in p.prosrc) > 0);

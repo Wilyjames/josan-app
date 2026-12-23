@@ -1,6 +1,7 @@
 // K4 · 23.12.2026 — Teil « dokumente » : Tankbeleg, Führerschein, Nachweis et Leistungsnachweis, à leur place dans la ville, avec ce qu'ils retiennent
 // et ce qu'ils viennent de libérer. Pas de script d'origine : c'est un ajout. Le calcul est pur (../dokumente.js) ; ici, une seule lecture de plus :
 // la porte de planification de l'app (maPlanbar), sur state:verwaltung SEUL, jamais la Personalakte.
+import { serverTyp } from '../../../verwaltung/medizinUrteil.js'
 import { dokumenteAus, vergleich, rechnungSatz } from '../dokumente.js'
 
 const L = (v) => (Array.isArray(v) ? v.filter((x) => x && typeof x === 'object') : [])
@@ -13,7 +14,7 @@ export async function sperrenLesen(personen, tag, { S = null, F = null, V = null
     [S, F, V, K] = await Promise.all([S || import('../../../../lib/storage.js'), F || import('../../../../lib/leseFehler.js'), V || import('../../../verwaltung/logic.js'), K || import('../../../../lib/funktionen.js').catch(() => ({}))])
     const aus = { gefallen: null }, r = await S.sGet('state:verwaltung', null, aus)
     if (r == null || F.leseFehlerFuer('state:verwaltung') || !S.frischGelesen('state:verwaltung')) return null
-    const W = r || {}, typen = L(W.dokumentTypen), med = new Set(typen.filter((t) => V.istMedizinisch(t.kategorie) || t.medizinisch === true).map((t) => t.id)), je = new Map(), ersatz = new Set(), am = new Date(`${tag}T12:00:00Z`)
+    const W = r || {}, typen = L(W.dokumentTypen), med = new Set(typen.filter((t) => serverTyp(t) || t.medizinisch === true).map((t) => t.id)), je = new Map(), ersatz = new Set(), am = new Date(`${tag}T12:00:00Z`)
     const doks = new Map(); for (const d of L(W.maDokumente)) if (!d.deletedAt) doks.set(d.mitarbeiterId, [...(doks.get(d.mitarbeiterId) || []), d])
     const gut = (d) => V.dokumentPruefung(d) === 'geprueft' && (!d.ablaufAm || d.ablaufAm.slice(0, 10) >= tag), tot = (d) => V.dokumentPruefung(d) === 'ungueltig' || (d.ablaufAm && d.ablaufAm.slice(0, 10) < tag)
     for (const l of doks.values()) for (const d of l) { if (gut(d) || tot(d) || med.has(d.typId)) continue; const g = l.filter((x) => x !== d && x.typId === d.typId); if (g.some(tot) && !g.some(gut)) ersatz.add(String(d.id)) }

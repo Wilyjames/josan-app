@@ -7,4 +7,12 @@ begin
   execute replace(d, a, b);
 end
 $do$;
+do $do$
+declare d text := pg_catalog.pg_get_functiondef('public.kraftstoff_geld_einsatzleitung_maske_an()'::regprocedure); b text := $a$ and not (public.planspiel_leseweg() and public.planspiel_alles_lesen()) /* 659100 */$a$;
+begin
+  if position('/* 659100 */' in d) = 0 then return; end if;
+  execute replace(d, b, '');
+end
+$do$;
 drop function if exists public.planspiel_liest_schluessel(text);
+drop function if exists public.planspiel_leseweg();

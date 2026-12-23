@@ -5,6 +5,8 @@
 **Profil** : les 13 profils du bureau hors direction. **Retour / Rückweg** : clé absente ou ≠ "an" → le jugement d'hier. SQL : `update public.app_config set value = value - 'planspiel:alles_lesen_1223' where key = 'read_from';` Retour complet : l'inverse de 659100, puis celle de 149100.
 
 - Avec la clé, le moteur du Planspiel lit comme la Geschäftsführung ; la personne garde son profil, ses boutons et ses passations. Coûts et résultats compris.
+- **Pièces médicales** : la barrière est la catégorie, au serveur (sans catégorie = médicale). Aucune ne sort. Le Planspiel ne reçoit que « planbar » ou « fehlt / abgelaufen / ungeprüft » par personne et par jour, sans type de visite ni date.
+- **Kraftstoff-Beträge** : le masque de l'Einsatzleitung (P023-D1) tombe sur le chemin de lecture du Planspiel seulement ; dans l'app et à l'écriture, il reste.
 - `planspiel:rechte_1223` éteinte : tout le bureau lit. Allumée : seulement qui porte `planspiel.lesen`.
 - L'ouverture ne vaut que pour les demandes du Planspiel (en-tête `x-client-info: josan-planspiel`). Aucun autre écran ne montre davantage.
 - **Reste fermé** : paie et coûts par personne, somme des salaires par chantier, mesure du Lohn, Verbandbuch, documents médicaux, motifs privés d'absence. Aucune écriture ne s'ouvre.

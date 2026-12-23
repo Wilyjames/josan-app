@@ -31,7 +31,10 @@ begin
     ('v2_selbst_faelle', $a$if not public.planspiel_alles_lesen() /* 149100 */ and (case when public.zwilling_selbst_recht_an()$a$, $a$if (case when public.zwilling_selbst_recht_an()$a$),
     ('client_fehler_uebersicht', $a$if auth.uid() is null or not (public.authorize('config.write') or public.planspiel_alles_lesen()) /* 149100 */ then$a$, $a$if auth.uid() is null or not public.authorize('config.write') then$a$),
     ('verlauf_seite', $a$v_alle := (public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen')) or public.planspiel_alles_lesen() /* 149100 */;$a$, $a$v_alle := public.app_state_lesbar('state:eventlog') and public.app_state_lese_recht('verlauf.alle_lesen');$a$),
-    ('planspiel_zeit_lesen_1223', $a$or coalesce(public.authorize('ln.select'), false) or public.planspiel_alles_lesen() /* 149100 */;$a$, $a$or coalesce(public.authorize('ln.select'), false);$a$)
+    ('planspiel_zeit_lesen_1223', $a$or coalesce(public.authorize('ln.select'), false) or public.planspiel_alles_lesen() /* 149100 */;
+  v_tank := coalesce(public.app_state_lesbar('state:fuelreq'), false) or public.planspiel_alles_lesen();$a$, $a$or coalesce(public.authorize('ln.select'), false);
+  v_tank := coalesce(public.app_state_lesbar('state:fuelreq'), false);$a$),
+    ('planbar_medizinisch', $a$if not (public.planbar_medizinisch_berechtigt() or public.planspiel_alles_lesen()) /* 149100 */ then$a$, $a$if not public.planbar_medizinisch_berechtigt() then$a$)
   ) t(fn, alt, neu) loop
     select count(*), min(p.oid::bigint)::oid into n, o from pg_catalog.pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = z.fn
        and (position(z.alt in p.prosrc) > 0 or position('/* 149100 */' in p.prosrc) > 0);

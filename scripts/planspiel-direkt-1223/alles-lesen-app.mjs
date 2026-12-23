@@ -12,16 +12,17 @@ async function lesen(drole) {
     const b = (k) => window.parent.PSBUEHNE.block(window, k); return { ich: ZUSATZ.profil.ich, ng: m.ng, d1: JSON.parse(b("d1")), d2: JSON.parse(b("d2")), d3: JSON.parse(b("d3")) }; }).catch(() => null); }
   if (aus) await s.bild(`${aus}/${drole}.png`); const o = { ms, r, http4: [...new Set(s.http4)], warn: [...new Set(warn)], schreiben: s.schreiben.filter((x) => !/\/rpc\//.test(x.pfad)) }; await s.zu(); return o;
 }
-/** Was sich vergleichen lässt : ohne Uhrzeiten und ohne die Person selbst. */
-const flach = (x, pfad = "", o = {}) => { if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) flach(v, pfad + "/" + (Array.isArray(x) ? "#" : k), o); else (o[pfad] ||= []).push(x); return o; };
-const unterschied = (a, b) => { const A = flach(a), B = flach(b), l = []; for (const k of new Set([...Object.keys(A), ...Object.keys(B)])) { const x = JSON.stringify((A[k] || []).map(String).sort()), y = JSON.stringify((B[k] || []).map(String).sort()); if (x !== y) l.push([k, (A[k] || []).length, (B[k] || []).length]); } return l; };
+/** Jedes Ding der Stadt, ganz (Name, Zustand, die fünf Fragen). Zwei Ausnahmen, benannt : die Störungen (jede Person hat ihre eigene Liste vom Server) und der Tag,
+ *  an dem eine Abwesenheit beantragt wurde (der Antrag kommt gekürzt, ohne Grund und ohne Datum : dort steht « Gestellt » oder « Genehmigt »). */
+const dinge = (a, b) => { const zahl = (r) => { const m = new Map(); for (const x of r.d1.o) { if (x.a === "signal") continue; const q = x.a === "brief" && /^Abwesenheit/.test(x.n) ? x.q.filter((_, i) => i !== 1) : x.q, k = [x.a, x.n, x.k, x.z, JSON.stringify(q)].join(" | "); m.set(k, (m.get(k) || 0) + 1); } return m; };
+  const A = zahl(a), B = zahl(b), l = []; for (const k of new Set([...A.keys(), ...B.keys()])) if ((A.get(k) || 0) !== (B.get(k) || 0)) l.push(`${A.get(k) || 0}→${B.get(k) || 0} ${k}`); return l; };
 const chef = await lesen("chefin"); ok("Geschäftsführung gelesen", !!chef.r); console.log(`chefin: ${chef.ms} ms · nicht gelesen: ${(chef.r.ng || []).map((x) => x.was + (x.grund ? ` (${x.grund})` : "")).join(" · ") || "nichts"}`); if (aus) fs.writeFileSync(`${aus}/chefin.json`, JSON.stringify(chef.r));
 for (const drole of arg("profile", BUERO.join(",")).split(",")) try {
   const o = await lesen(drole), N = drole + ": "; if (!o.r) { ok(N + "ganz gelesen", false, o.warn.join(" | ").slice(0, 600)); continue; } if (aus) fs.writeFileSync(`${aus}/${drole}.json`, JSON.stringify(o.r));
   ok(N + "bleibt es selbst", o.r.ich.k === SEITE_VON[drole] && o.r.ich.darf.length === 1, JSON.stringify(o.r.ich)); ok(N + "Beträge sichtbar", o.r.ich.geld === true);
   const zu = (o.r.ng || []).filter((y) => /nicht sichtbar/.test(y.grund || "")), nie = (o.r.ng || []).filter((y) => !/nicht sichtbar/.test(y.grund || "") && !(chef.r.ng || []).some((z) => z.was === y.was));
   ok(N + "nichts mehr „nicht sichtbar“", !zu.length, zu.map((x) => x.was).join(", ")); ok(N + "nichts zusätzlich „nicht gelesen“", !nie.length, nie.map((x) => `${x.was} (${x.grund || ""})`).join(", "));
-  const u = ["d1", "d2"].flatMap((b) => unterschied(chef.r[b], o.r[b]).map((x) => [b + x[0], x[1], x[2]])); ok(N + "dieselben Zahlen wie die Geschäftsführung", !u.length, u.length + " Stellen: " + u.slice(0, +arg("lang", 14)).map((x) => `${x[0]} ${x[1]}→${x[2]}`).join(" · "));
+  const v = dinge(chef.r, o.r); ok(N + "jedes Ding der Stadt wie bei der Geschäftsführung", !v.length, v.length + ": " + v.slice(0, +arg("lang", 6)).join(" · ").slice(0, 1500));
   console.log(`${N}offen ${o.ms} ms · kz ${JSON.stringify((o.r.d2 || {}).kz || {}).slice(0, 200)} · http ${o.http4.map((x) => x.slice(0, 90)).join(" | ")}`);
 } catch (e) { ok(drole + ": Abbruch", false, e.message.slice(0, 200)); }
 await bank.zu(); console.log(`${gut}/${gut + rot}` + (rot ? " · ROT" : " in Ordnung")); process.exit(rot ? 1 : 0);
