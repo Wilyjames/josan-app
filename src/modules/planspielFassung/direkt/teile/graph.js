@@ -25,7 +25,8 @@ export const teil = {
   name: 'graph', braucht: ['Q', 'AS'], liefert: ['APP', 'CONF2', 'GRAPH', 'HEUTE', 'JETZT', 'MONTAG', 'STUNDE', 'WA'],
   tabellen: ['app_state#state:conf', 'app_state#state:conf2', 'app_state#state:wa', 'app_state#state:ketten', 'app_state#state:nachtraege', 'app_state#state:fuhrpark', 'app_state#state:material', 'app_state#state:unterkunft', 'app_state#state:verwaltung',
     'bestaetigung_kv_eintraege', 'schicht_bestaetigungen', 'wochenplan_versand', 'planung_kv_eintraege', 'statistik_kv_eintraege', 'fahrzeuge', 'fuhrpark_kv_eintraege', 'material_inventar', 'unterkunft_kv_eintraege', 'zwilling_fakten', 'zwilling_katalog'],
-  async rechne(K) {
+  // `welle` (wellen.js, première vague) : l'état de la semaine seul ; le graphe garde sa réponse jusqu'au passage entier, qui suit
+  async rechne(K, { alt = null, welle = false } = {}) {
     const [D, A, B, SG, W, { bestaetigungRepository }, Z, { montagVon }, V, S] = await Promise.all([P1222.dinge(), P1222.anschluss(), P1222.stand(), import('../../../../lib/storage.js'), import('../../../../lib/woche.js'),
       import('../../../bestaetigung/repository.js'), import('../../../zwillingZustand/laden.js'), import('../../../planspiel1215/host/plan1222/dinge/ausApp.js'), import('../../../../lib/v2Zufuhr.js'), import('../../../v2/anschluss/appStand.js')])
     const HEUTE = K.heute, MONTAG = K.montag, JETZT = new Date(K.jetzt), ld = K.Q.leitstand || {}
@@ -43,7 +44,7 @@ export const teil = {
     const STUNDE = B.standBauen({ daten: ld, faelle: f.faelle, faelleAm: f.am, regelStand: f.regelStand, bestaetigungen: tor, wirdGelesen: [], heute: HEUTE, jetzt: JETZT, zeitraum: null, conf2: CONF2, wa: WA })
     const APP = { _q: K.Q, _heute: HEUTE, _profil: K.profil }
     // le calcul de la semaine passe par le Worker de l'app (dingeLaden) : l'écran ne se fige pas
-    const GRAPH = await D.dingeLaden({ app: APP, stand: STUNDE, profil: K.profil, montag: MONTAG }, { appStand })
+    const GRAPH = welle && alt ? alt.GRAPH : await D.dingeLaden({ app: APP, stand: STUNDE, profil: K.profil, montag: MONTAG }, { appStand })
     return { APP, CONF2, GRAPH, HEUTE, JETZT, MONTAG, STUNDE, WA }
   },
 }

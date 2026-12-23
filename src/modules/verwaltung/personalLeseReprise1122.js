@@ -27,7 +27,7 @@
 //  Lecture seule : aucune écriture, aucun droit, rien de la paie.
 // ============================================================
 import { schalterAn } from "../../lib/schalterKarte.js";
-import { lesungOhneSpiegel } from "./leseFehlerUrteil.js";
+import { lesungOhneSpiegel } from "./leseFehlerUrteil.js"; import { wachFrist } from "../../lib/wachUhr.js";   // 23.12. : l'échéance ne compte pas le temps où le téléphone était bloqué
 
 export const PERSONAL_LESE_SCHALTER = "personal:lese_reprise_1122";
 export const PERSONAL_LESE_FRIST_MS = 2500;
@@ -35,19 +35,21 @@ export const PERSONAL_LESE_TEXT = "Personal konnte nicht geladen werden — die 
 
 export function personalLeseAn() { try { return schalterAn(PERSONAL_LESE_SCHALTER) === true; } catch { return false; } }
 
-const fehler = (grund) => Object.assign(new Error(PERSONAL_LESE_TEXT), { grund, personalLese: true });
+// `laeuftNoch` : l'échéance est passée, la lecture continue et peut encore rendre. Ce n'est pas une lecture tombée : le bandeau « Quelle fehlt » se tait
+// (lib/lesefehlerKanal.js) ; si elle tombe ensuite pour de vrai, sGet le dit lui-même (lib/leseFehler.js).
+const fehler = (grund) => Object.assign(new Error(PERSONAL_LESE_TEXT), { grund, personalLese: true, ...(grund === "frist" ? { laeuftNoch: true } : {}) });
 
 /** La lecture sous échéance. `ohneSpiegel()` : la lecture vient-elle de tomber sans rien à servir ?
  *  `spaet(wert)` : une valeur servable arrivée APRÈS l'échéance. */
 export function mitPersonalFrist(lesen, { frist = PERSONAL_LESE_FRIST_MS, ohneSpiegel = lesungOhneSpiegel, spaet = null } = {}) {
   return new Promise((ok, nein) => {
     let entschieden = false;
-    const uhr = setTimeout(() => { if (!entschieden) { entschieden = true; nein(fehler("frist")); } }, frist);
+    const uhrAus = wachFrist(() => { if (!entschieden) { entschieden = true; nein(fehler("frist")); } }, frist);
     Promise.resolve().then(lesen).then((wert) => {
       const leer = ohneSpiegel() === true;
-      if (!entschieden) { entschieden = true; clearTimeout(uhr); if (leer) nein(fehler("gefallen")); else ok(wert); return; }
+      if (!entschieden) { entschieden = true; uhrAus(); if (leer) nein(fehler("gefallen")); else ok(wert); return; }
       if (!leer && typeof spaet === "function") { try { spaet(wert); } catch { /* l'erreur reste dite */ } }
-    }, (e) => { if (!entschieden) { entschieden = true; clearTimeout(uhr); nein(e); } });
+    }, (e) => { if (!entschieden) { entschieden = true; uhrAus(); nein(e); } });
   });
 }
 
