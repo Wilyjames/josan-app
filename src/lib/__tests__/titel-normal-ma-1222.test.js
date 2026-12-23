@@ -118,7 +118,10 @@ describe("③ les hôtes contre h90", () => {
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
       // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
       [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
-    "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
+    "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2],
+      // MA-3, A3 (23.12.2026) : une source pas lue dit « – », jamais 0
+      [' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', "", 1], ["zahlOderStrich(zahl)", "zahl", 1], ["zahlOderStrich(dz.meine.length)", "dz.meine.length", 2], ["zahlOderStrich(dossiers.gruppen.length)", "dossiers.gruppen.length", 1],
+      ...["neu", "in_bearbeitung", "bearbeitet", "archiviert"].map((k) => [`zahlOderStrich(dz.bilanz.${k})`, `dz.bilanz.${k}`, 1])],
   };
   const ohneFremd = (p) => {
     let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);
