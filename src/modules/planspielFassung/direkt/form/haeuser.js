@@ -1,6 +1,6 @@
 // D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
 // Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
-import { absageSicht, roteSchichten } from './absage.js'
+import { absageSicht, baustellenRot, roteSchichten } from './absage.js'
 import { vorOrtSicht } from './vorOrt.js'
 import { s, zc } from './worte.js'
 import { ding, linkId } from './ding.js'
@@ -29,12 +29,14 @@ const eindeutig = (l) => [...new Set(l)]
  */
 export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, heute, uhr = '', absagen = null, checkin = null, verdeckt = () => false }) {
   // ce que le téléphone a annoncé se voit partout où la Schicht est dessinée : une Absage (elle attend), puis « vor Ort »
-  for (const A of [absageSicht(absagen, { heute, uhr }), vorOrtSicht(checkin, { heute, uhr })]) {
+  const schichten = [...Object.values(BAU).flatMap((b) => L(b && b.m && b.m.objekte)), ...Object.values(EINZEL.bs || {}).flatMap((m) => L(m && m.objekte))]
+  for (const A of [absageSicht(absagen, { heute, uhr, schichten }), vorOrtSicht(checkin, { heute, uhr })]) {
     const je = (o) => Object.fromEntries(Object.entries(o || {}).map(([k, m]) => [k, A.haus(m)]))
     BAU = Object.fromEntries(Object.entries(BAU).map(([k, b]) => { const m = b && b.m ? A.haus(b.m) : null; return [k, m && m !== b.m ? { ...b, m } : b] })); EINZEL = { ...EINZEL, bs: je(EINZEL.bs), ma: je(EINZEL.ma) }
     if (SAKRA) SAKRA = je(SAKRA)
     if (LEIT && LEIT.schichten) LEIT = { ...LEIT, schichten: A.liste(LEIT.schichten) }
   }
+  const rot = roteSchichten(((BAU[PROFIL.einsatzleitung] || {}).m || {}).objekte, { heute, uhr }); if (rot.length) BAU = Object.fromEntries(Object.entries(BAU).map(([k, b]) => { const o = b && b.m && baustellenRot(b.m.objekte, rot); return [k, o && o !== b.m.objekte ? { ...b, m: { ...b.m, objekte: o } } : b] }))
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
