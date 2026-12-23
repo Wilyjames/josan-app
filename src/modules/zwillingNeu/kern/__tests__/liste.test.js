@@ -196,6 +196,9 @@ describe("gesehen in der montierten App (23.12.)", () => {
     const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
     expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Nachweis fehlt: Schein A", "Nachweis fehlt: Schein A"]);
     expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
+    // der Name kann eine ärztliche Untersuchung sein: ohne das Recht steht er nirgends
+    const med = [x(1, "Alba Test", "Bahnarzt-Untersuchung"), x(2, null, "Bahnarzt-Untersuchung", null)];
+    for (const p of Object.keys(DROLE_LABEL)) { const t = JSON.stringify(wasLiegtBei({ profil: p, jetzt, teile: { FILES: { [p]: { faelle: med } } } })); expect([p, t.includes("Bahnarzt")]).toEqual([p, ["master", "chefin", "verwaltung"].includes(p)]); }
   });
   it("vorn steht zuerst, was die Person selbst trägt", () => { const r = liste([f("pflicht_vor_einsatz", { schwere: "rot", tag: "2030-01-09" }), f("tausch_offen")]); expect(r.eintraege[0].regel).toBe("pflicht_vor_einsatz"); expect(r.vorn.map((e) => e.regel)).toEqual(["tausch_offen", "pflicht_vor_einsatz"]); });
   it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {
