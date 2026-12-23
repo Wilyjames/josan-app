@@ -13,8 +13,8 @@
 //  KV-Kopie den Ausfall, auch wenn die Woche selbst weiter nicht kommt.
 // ============================================================
 import { useSyncExternalStore } from "react";
-import { zustandNeuLesen, leseFehlerFuer, aufLeseFehler } from "./leseFehler.js";
-import { montagVonWeekTag, berlinTag, berlinTagPlus } from "./dates.js";
+import { zustandNeuLesen, leseFehlerFuer, leseFehlerListe, aufLeseFehler } from "./leseFehler.js";
+import { montagVonWeekTag, berlinTag, berlinTagPlus, isoWeek } from "./dates.js";
 
 export const PLAN_NACHLESEN_MS = Object.freeze([15000, 60000, 180000]);
 export const PLAN_UNGELESEN_TEXT = "Dein Plan konnte gerade nicht geladen werden. Du kannst trotzdem eine Schicht haben. Tippe auf „Erneut laden“ oder frag die Disposition.";
@@ -49,6 +49,7 @@ export function wocheGelesen(tag) {
 }
 export const wochenUngelesen = () => [...OFFEN];
 
+const weit = (t) => Math.abs((montagVonWeekTag(t) || new Date(0)).getTime() + 3 * 86400000 - Date.now());
 const traegt = (montag, tag) => { const m = montag && berlinTag(montag); return !!(m && tag && tag >= m && tag <= berlinTagPlus(m, 6)); };
 
 /** Fehlt der Plan für diesen Tag, WEIL er nicht gelesen wurde ? Hält der Schirm
@@ -73,13 +74,31 @@ export function planZeitraumUngelesen(weeks, von, bis) {
   });
 }
 
+/** Fehlen dem Schirm Wochen, WEIL sie nicht gelesen wurden (Büro) ? Eine Woche, die er noch hält, fehlt nicht. */
+const fehlend = (weeks) => wochenUngelesen().filter((t) => !(weeks || []).some((w) => w && w.tag === t));
+export const planWochenFehlen = (weeks = []) => fehlend(weeks).length > 0 || (!(weeks || []).length && !!leseFehlerFuer(["plan:index"]));
+export function planFehltText(weeks = []) {
+  const f = fehlend(weeks).sort((a, b) => weit(a) - weit(b)), kw = f.slice(0, 3).map((t) => montagVonWeekTag(t)).filter(Boolean).sort((a, b) => a - b).map((m) => "KW " + isoWeek(m));
+  if (!(weeks || []).length || !kw.length) return "Der Wochenplan konnte gerade nicht geladen werden. Zahlen und Listen dazu fehlen hier. Bitte keine neue Woche anlegen.";
+  return `${kw.join(", ")}${f.length > 3 ? ` und ${f.length - 3} weitere Wochen` : ""} ${f.length === 1 ? "konnte" : "konnten"} gerade nicht geladen werden. Zahlen und Listen dazu fehlen hier.`;
+}
+/** Büro : irgendeine Lesung ist gefallen. Dann ist « nichts offen » keine Aussage, sondern eine Lücke. `quelle` : nur diese Schlüssel. */
+export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
+export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";
+/** Der Satz, wenn alles gelesen ist, sonst die Lücke. */
+export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? LUECKE_TEXT : satz);
+/** Anlegen : diese Woche steht vielleicht schon auf dem Server. Ist das Wochenverzeichnis gefallen, gilt das für jede. */
+export const wocheNichtGelesen = (tag) => OFFEN.has(tag) || !!leseFehlerFuer(["plan:index"]);
+export const WOCHE_NICHT_GELADEN_TEXT = "Diese Woche ist gerade nicht geladen. Sie kann schon Schichten haben und wird deshalb nicht neu angelegt. Bitte zuerst „Erneut laden“.";
+/** « Keine Woche vorhanden. » nur, wenn das gelesen ist. */
+export const keineWocheText = () => (planWochenFehlen([]) ? "Der Wochenplan ist gerade nicht geladen." : "Keine Woche vorhanden.");
+
 /** Fehlte beim Start die Woche von heute, steht der Schirm auf irgendeiner anderen (der ältesten). Kommt sie nach,
  *  gehört er zu ihr zurück (lib/ladeplan.js#wocheNeuVerankern). */
 export const heuteFehlteImPlan = () => heuteFehlte;
 
 /** « Erneut laden ». */
 export function planNeuLesen() {
-  const jetzt = Date.now(), weit = (t) => Math.abs((montagVonWeekTag(t) || new Date(0)).getTime() + 3 * 86400000 - jetzt);
   const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => "plan:week:" + t);   // diese Woche zuerst
   if (leseFehlerFuer(["plan:index"])) keys.push("plan:index");
   for (const k of BESTAETIGUNG) if (leseFehlerFuer([k])) keys.push(k);

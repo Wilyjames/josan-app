@@ -15,8 +15,7 @@
 //  Interrupteur AUS read_from["kraftstoff:wochen_archiv"] = "an" : éteint,
 //  aucune des deux pièces ne paraît (l'écran d'aujourd'hui, à l'identique).
 // ============================================================
-import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
-import { useMemo, useState } from "react";
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
@@ -199,8 +198,7 @@ function MeineInnen({ me, name, karte, leerZeile = false }) {
   const archivQ = useQuery({ queryKey: [...WOCHEN_ARCHIV_QK, "meine", maId], queryFn: () => kraftstoffRepository.wochenArchiv() });
   const zeilen = useMemo(() => dossierDesMitarbeiters({ maId, name: nom, weeks: [], live: [], archiv: archivQ.data || [] }),
     [archivQ.data, maId, nom]);
-  if (useLeseFehler("state:fuelwk") && !zeilen.length) return null;   // MA-3 23.12 : nicht gelesen ≠ « Noch keine archivierte Woche »
-  // `karte` : le téléphone du Mitarbeiter (TankMa, maquette v22) — la même table dans une carte mx.
+  if (useLeseFehler("state:fuelwk") && !zeilen.length) return null;   // MA-3 23.12 : nicht gelesen ≠ « Noch keine archivierte Woche » · `karte` : le téléphone du Mitarbeiter (TankMa, maquette v22) — la même table dans une carte mx.
   if (karte && leerZeile && archivQ.isSuccess && !zeilen.length) return <p className="tkp-zeile" data-anker="kraftstoff.meine-wochen"><b>{tt("Meine Wochen · Kraftstoff (Archiv)")}</b><span>{tt("Noch keine archivierte Woche.")}</span></p>; if (karte) return (
     <section className="mx-card" data-anker="kraftstoff.meine-wochen">
       <div className="mx-sec-h"><h3>{tt("Meine Wochen · Kraftstoff (Archiv)")}</h3></div>

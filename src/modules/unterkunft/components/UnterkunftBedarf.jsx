@@ -20,7 +20,7 @@
 //  der Matrix, Bereich « unterkunft »). Ohne Schreibrecht verschwinden die
 //  Knöpfe ; nichts wird neu berechtigt.
 // ============================================================
-import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
+import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
 import { anrufHref } from "../../../lib/kontakt.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
@@ -75,7 +75,7 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
         <span className="ukb-anfragen-titel">{tt("Neue Anfragen von Mitarbeitern")} <span className="ukb-zahl" data-anker="unterkunft.neue-anfragen.n">({zahlDe(n)})</span></span>
         <span className="ukb-unter">{tt("Aus dem Plan : eingeplant, noch ohne Unterkunft — diese und die nächsten 3 KW, nach Baustelle und KW.")}</span>
       </div>
-      {n === 0 ? <div className="ukb-leer">✓ {tt("Keine offenen Anfragen.")}</div> : (
+      {n === 0 ? <div className="ukb-leer">{tt(oderLuecke("✓ Keine offenen Anfragen."))}</div> : (
         <>
         <div className="ukb-anfragen-liste">
           {gruppen.map((g) => (

@@ -102,3 +102,25 @@ describe("kommt die Woche von heute nach, steht der Schirm auf ihr", () => {
     await U.planNeuLesen(); expect(neu.mock.calls[0][0][0]).toBe("plan:week:" + B);
   });
 });
+
+describe("Büro : eine nicht gelesene Woche wird genannt und nie leer angelegt", () => {
+  it("Text, « Keine Woche vorhanden. », und welche Woche gesperrt ist", () => {
+    expect(U.keineWocheText()).toBe("Keine Woche vorhanden."); expect(U.planWochenFehlen([])).toBe(false);
+    U.wocheUngelesenMelden(B);
+    expect(U.keineWocheText()).toBe("Der Wochenplan ist gerade nicht geladen.");
+    expect(U.planFehltText([])).toMatch(/Bitte keine neue Woche anlegen/);
+    expect(U.planFehltText([werte["plan:week:" + A]])).toMatch(/^KW 52 konnte gerade nicht geladen werden/);
+    expect(U.planWochenFehlen([werte["plan:week:" + B]])).toBe(false);
+    expect([U.wocheNichtGelesen(B), U.wocheNichtGelesen(A)]).toEqual([true, false]);
+  });
+  it("App.jsx : « Woche anlegen » und « Direkt in der App starten » fragen vorher", async () => {
+    const fs = await import("node:fs"); const s = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    expect(s.split("if(wocheNichtGelesen(w.tag)){toast(tt(WOCHE_NICHT_GELADEN_TEXT)").length - 1).toBe(2);
+  });
+  it("die Prognose der Bande sagt aus einem gefallenen Plan nicht « kein Bedarf »", async () => {
+    const { bandPrognose } = await import("../../modules/zwillingRegler/q2/bandPrognose.js");
+    const letzter = { am: 1, r: { abdeckung: { stand: "gemessen", wochen: [] } } };
+    expect(bandPrognose("plan", letzter).text).toMatch(/kein Bedarf/);
+    U.wocheUngelesenMelden(B); expect(bandPrognose("plan", letzter).ton).toBe("offen");
+  });
+});
