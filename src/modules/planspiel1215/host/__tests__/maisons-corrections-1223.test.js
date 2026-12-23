@@ -73,6 +73,18 @@ describe("3 · « ohne Fahrt » : une règle, une Schicht", () => {
     const haus = h.objekte.filter((x) => /^ohnefahrt:/.test(x.id)).map((x) => x.id.split(":")[1]), leitung = [2, 3, 4].filter((d) => /ohne eingetragene Fahrt|keine Fahrt/.test(bed(schicht(e, d), "fahrt").text)).map((d) => `2026-12-${21 + d}`);
     expect(haus).toEqual(["2026-12-24"]); expect(leitung).toEqual(haus); expect(bed(schicht(e, 3), "fahrt")).toMatchObject({ text: "1 von 3 ohne eingetragene Fahrt" }); expect(bed(schicht(e, 4), "fahrt")).toMatchObject({ zustand: "ok", text: "2 Personen mit eingetragener Fahrt, 1 Person mit Auto" });
   });
+  it("Fahrt da, Baustelle prüfen : le même compte des deux côtés, ni réglé ni « ohne Fahrt »", async () => {
+    const FG = (id, datum, baustelle, wer) => ({ id, datum, baustelle, status: "Bestätigt", fahrer: { maId: wer[0] }, mitfahrer: wer.slice(1).map((maId) => ({ maId, status: "bestaetigt" })) });
+    const fg = [FG("a", "2026-12-23", "Probeort", ["m1", "m2", "m3"]), FG("b", "2026-12-24", "Anderer Ort", ["m1", "m2"]), FG("c", "2026-12-24", "Probeort", ["m3"]), FG("d", "2026-12-25", "", ["m1"]), FG("e", "2026-12-25", "Probeort", ["m2"])];
+    const e = await einsatz(plan(), { fahrgemeinschaften: fg, fahrten: [], autos: [] }), sch = [2, 3, 4].flatMap((d) => MA.map((m) => ({ baustelle: "Probeort", baustelleName: "Probeort", datum: `2026-12-${21 + d}`, von: "07:00", bis: "15:00", kasten: 0, ma: m.id, abwesend: false })));
+    const h = fahrgemeinschaft({ gelesen: { fahrgemeinschaften: fg, vorschlaege: [], probleme: [], fahrten: [], fahrzeuge: [], scheine: [], autos: [], fzZuordnungen: [], schichten: sch, mitarbeiter: MA, baustellen: BS }, heute: HEUTE, rechte: ["fahrgemeinschaft"], profil: "chefin" });
+    const haus = (art) => h.objekte.filter((x) => x.id.startsWith(`${art}:`)).map((x) => [x.id.split(":")[1], x.name, x.stufe]);
+    expect(haus("fahrtpruefen")).toEqual([["2026-12-24", "Probeort: 2 Personen, Fahrt da, Baustelle prüfen", "anpassen"], ["2026-12-25", "Probeort: 1 Person, Fahrt da, Baustelle prüfen", "anpassen"]]);
+    expect(haus("ohnefahrt")).toEqual([["2026-12-25", "Probeort: 1 Person ohne eingetragene Fahrt", "bedarf"]]);
+    expect([2, 3, 4].map((d) => { const b = bed(schicht(e, d), "fahrt"); return [b.zustand, b.text, b.ohne]; })).toEqual([["ok", "3 Personen mit eingetragener Fahrt", 0], ["offen", "2 Personen: Fahrt da, Baustelle prüfen", 0], ["offen", "1 von 3 ohne eingetragene Fahrt, 1 Person: Fahrt da, Baustelle prüfen", 1]]);
+    const x = h.objekte.find((o) => o.id.startsWith("fahrtpruefen:2026-12-24")); expect(x).toMatchObject({ zustand: "offen", grund: "In der Fahrt steht „Anderer Ort“, im Wochenplan „Probeort“." }); expect(x.links).toContain("fahrgemeinschaft:b");
+    expect(h.objekte.find((o) => o.id.startsWith("fahrtpruefen:2026-12-25")).grund).toBe("In der Fahrt steht keine Baustelle, im Wochenplan „Probeort“."); expect(h.objekte.find((o) => o.id.startsWith("ohnefahrt:2026-12-25")).fuenf.getan).toMatch(/^1 davon mit eingetragener Fahrt/);
+  });
   it("deux Kästen de la même Baustelle le même jour sont deux Schichten ; les Fahrten écrites à la main pas lues : « nicht gelesen »", async () => {
     const s = (kasten, von, ma) => ({ baustelle: "Probeort", baustelleName: "Probeort", datum: "2026-12-24", von, bis: "15:00", kasten, ma, abwesend: false });
     const h = fahrgemeinschaft({ gelesen: { fahrgemeinschaften: [], vorschlaege: [], probleme: [], fahrten: [], fahrzeuge: [], scheine: [], autos: [], fzZuordnungen: [], schichten: [s(0, "07:00", "m1"), s(1, "09:00", "m2")], mitarbeiter: MA, baustellen: BS }, heute: HEUTE, rechte: ["fahrgemeinschaft"], profil: "chefin" });

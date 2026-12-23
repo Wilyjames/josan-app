@@ -36,3 +36,7 @@ it('eine vergangene Schicht und eine nicht gelesene Quelle zählen nicht mit', (
   const w = WELT(); w.BAU['profil/einsatzleiter'].m.objekte.push(sch(4, { zustand: 'blockiert' })); w.VORSCHLAG.woche.push(seg(4, 900, 0)); expect(laufen(w)['gefaehrdet.schichten'].stand).toBe('gleich')
   w.BAU.finanzen = { m: { objekte: [], nichtGelesen: ['Rechnungsausgang'] } }; w.D1.o = [{ k: 'zu' }]; const z = laufen(w); expect(z['rechnungen.offen'].stimmen[1][1]).toBe(null); expect(z['betten.belegt'].stimmen[1][1]).toBe(null)
 })
+it("« Baustelle prüfen » ne compte pas comme « ohne Fahrt » : c'est le nombre de personnes qui parle, pas le mot", () => {
+  const f = (ohne) => { const w = WELT(); w.BAU['profil/einsatzleiter'].m.objekte[1].bedingungen = [{ id: 'fahrt', zustand: 'offen', ohne }]; return laufen(w)['fahrt.fehlt'].stimmen[2][1] }
+  expect([f(0), f(1), f(undefined)]).toEqual([0, 1, 1])
+})
