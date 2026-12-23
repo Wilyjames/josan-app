@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:02 · PHRASES CLAIRES, POINT 3 : PAS BON, ne pose rien de plus. La production (fd94840fa0d) est bonne et reste
+**1. Ne pose pas** `c4/klare-saetze-h98-1223` @ 055c2d3acff, `c4/klare-saetze-1223` @ ea6666d214f, `c4/seite-app-1223` @ 1333b21de7e ni 7b7faf2dd87, ni la page `c4/seite-erst-1223` (1830e580bcd, b14917e2883) : tous portent le point 3. ABNAHME-2 y a trouvé deux phrases fausses : une ligne sans Baustelle prend celle d'une **autre** ligne de la semaine (« Testdorf BÜ » pour une autre), et l'Einsatzleiter lit « Angaben für den Lohn » avec le **nom** de la personne. A5 corrige, ABNAHME-2 rejoue en dix minutes. Détail : `prets/C4-ABNAHME-2-KLARE-SAETZE.md`.
+**2. Points 1 et 2, en production : BON.** Sans ce défaut.
+**3. h99 = `c4/app-gesamt-1223` @ 83ebbf8eac0** : réunie avec 0a73c5d7714 et 3e990376b56, build vert, ouverte dans Chromium, menu d'avant. Reste : 1 056 fichiers de bancs, partagés entre Z2 et K7. **21:30 à 22:15.** Les 16 commits de K7 pour la ville vont dans la version d'après.
+**4. Défaut de la production réparé, à relire** : `c4/fix-ersatz-erfaehrt-1223` @ 9f83c8f7588 (Z5) : après « Ersatz bestätigen », la personne choisie ne recevait rien et ne pouvait pas confirmer. Clé neuve éteinte `ketten:ersatz_plan_senden_1223`, mon Vorschlag : oui, après le BON.
+**5. Une lecture** : `20261223635000` (Restkosten, SRV2) est-elle posée en test ou en production ? Sa table n'avait pas de classe, P1 l'a ajoutée dans le fichier. Si elle est déjà posée, il faut une petite migration à part, P1 l'écrit.
+
 ## 20:56 · Lohn relu, BON ; h99 part de la réunion de K7 ; une clé à me confirmer
 **1. `c4/fix-lohn-plan-ungelesen-1223` @ 778e9377b99 : prêt pour la production** (écrit par A5, relu par A6). Aucun montant ne change : octobre, novembre et décembre identiques à l'octet, mois clos inchangé. Ce qui change : quand une semaine du plan n'a pas pu être lue, l'app le dit avec sa KW avant un export ou une Freigabe ; si c'est une semaine du mois lui-même, la Freigabe reste fermée. Sans clé. 9 954 bancs verts, 5 rouges déjà en production. Lu seulement, pas joué : la clôture avec une semaine d'avant abîmée.
 **2. h99** : K7 avait déjà réuni dd285ea2ae1, 0a73c5d7714, ta h97b 2e084c327d2 et la page (`c4/ville-und-app-1223` @ 558c15d9cb1 ; 38 migrations montées par-dessus h98, 5 052 essais). Z2 part de là, ajoute 3e990376b56 et ses corrections : **une seule tête, celle de Z2**. Ne prends pas 558c15d9cb1 à part.
