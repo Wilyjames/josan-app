@@ -106,6 +106,7 @@ const DIREKTKERN = (() => {
     if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
     if (recht) n.el.contentWindow.postMessage(recht, herkunft); if (dran) n.api.nachricht({ ...dran, h: [], dran: { ...dran.dran, h: [] } }); if (auto) n.api.nachricht(auto); else ersatz(n);
+    if (n.fragen && app) n.fragen.splice(0).forEach(d => app.postMessage(d, herkunft));
     melde(); anApp({ art: 'gezeigt', gelesen: n.meta.gelesen, ms: Math.round(performance.now() - n.ab) }); schau();
   }
   /* Eine Runde: Was ist zu tun? */
@@ -122,6 +123,7 @@ const DIREKTKERN = (() => {
   addEventListener('message', e => {
     if (e.origin !== herkunft) return;
     if (jetzt && e.source === jetzt.el.contentWindow) { if (app) app.postMessage(e.data, herkunft); return; }   // was die Seite ihrem parent sagt, meint die App: unverändert weiter
+    if (neu && e.source === neu.el.contentWindow) { (neu.fragen = neu.fragen || []).push(e.data); return; }   // sie fragt schon, bevor sie zu sehen ist (der Stand des Stopps): Die Frage geht nach dem Umschalten hinaus, nicht verloren
     if (!app || e.source !== app) return; const m = K.nachricht(e.data); if (!m) { if (jetzt && e.data && !(e.data.von === 'josan-app' && /^(stand|puls)$/.test(e.data.art))) jetzt.el.contentWindow.postMessage(e.data, herkunft); return; }
     meta.puls = Date.now();
     if (m.art === 'puls') { meta.verbunden = m.verbunden; meta.laeuft = m.laeuft; meta.takt = m.takt; if (jetzt && !offen && m.gelesen && K.ms(m.gelesen) >= K.ms(jetzt.meta.gelesen)) { jetzt.meta.gelesen = m.gelesen; if (m.ng) jetzt.meta.ng = m.ng; } return melde(); }

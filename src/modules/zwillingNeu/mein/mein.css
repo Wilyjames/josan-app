@@ -63,3 +63,5 @@
 .zn-unten{display:flex;flex-direction:column;min-width:0;border-top:1px solid var(--zn-linie)}
 .zn-unten>.zn-mehr+.zn-mehr{border-top:1px solid var(--zn-linie)}
 .zn-unten>.zn-mehr>summary>small{margin-inline-start:auto;font-size:var(--fs-sm);font-weight:400;color:var(--zn-leise)}
+/* au téléphone, « 164 offen · 5 von 21 Zeilen » passe sous le titre au lieu de le serrer */
+.zn[data-schirm=mein] [data-anker="zn.jetzt"]>h3{flex-wrap:wrap;gap:.125rem .75rem}
