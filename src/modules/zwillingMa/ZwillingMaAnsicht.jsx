@@ -157,7 +157,7 @@ function useKonten(drole, aktiv = true) {
       try {
         const { supabase } = await import("../../supabase.js");
         if (!supabase || !supabase.functions) throw new Error("Kein Konten-Server");
-        const { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
+        const { data, error } = await (await import("../../lib/kontenListe1223.js")).kontenListeRufen(supabase);
         if (!lebt) return;
         if (error || !data || !Array.isArray(data.profiles)) setKonten({ fehler: "Kontenliste für dieses Profil nicht lesbar" });
         else setKonten(kontenMerken(schl, data.profiles));
