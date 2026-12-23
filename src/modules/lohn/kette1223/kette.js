@@ -114,8 +114,8 @@ const JE = {
     // la porte de l'écran juge par personne : sans Stundensatz, avec une Klärung ou un document manquant, elle refuse ; qui a encore une heure ou une retenue ouverte attend aussi
     const hat = new Set(vorher.flatMap((v) => v.personen || []).flatMap((p) => [p.maId, txt(p.name).toLowerCase()]).filter(Boolean)), alle = (liste(D.klaerungen) || []).some((f) => !txt(f.name));
     const haelt = (A) => (+A.ohneSatz > 0 ? "ohne Stundensatz" : D.sperren && D.sperren.has(lohnZeileFreigabeId(D.sd, A.name, A)) ? "Dokumente fehlen" : alle || hat.has(A.maId) || hat.has(txt(A.name).toLowerCase()) ? "noch etwas offen" : "");
-    const zu = ohne.filter((A) => haelt(A) === "Dokumente fehlen").length, bereit = vorher.some((v) => v.offen == null) ? [] : ohne.filter((A) => !haelt(A));
-    return { offen: ohne.length, bereit: bereit.length, bereite: bereit.map((A) => ({ mitarbeiterId: lohnZeileFreigabeId(D.sd, A.name, A), name: A.name, auszahlung: A.auszahlung ?? null, brutto: A.brutto ?? null })), zahl: z.length, leer: !z.length, grund: ohne.length ? [`${ohne.length} von ${mz(z.length, "Person ist", "Personen sind")} nicht freigegeben`, ...(bereit.length ? [`${mz(bereit.length, "Person kann", "Personen können")} jetzt freigegeben werden`] : []), ...(zu ? [`${mz(zu, "Person ist", "Personen sind")} gesperrt, weil Dokumente fehlen`] : [])] : [],
+    const zu = ohne.filter((A) => haelt(A) === "Dokumente fehlen").length, bereit = D.planFrueher || vorher.some((v) => v.offen == null) ? [] : ohne.filter((A) => !haelt(A));
+    return { offen: ohne.length, bereit: bereit.length, bereite: bereit.map((A) => ({ mitarbeiterId: lohnZeileFreigabeId(D.sd, A.name, A), name: A.name, auszahlung: A.auszahlung ?? null, brutto: A.brutto ?? null })), zahl: z.length, leer: !z.length, grund: ohne.length ? [`${ohne.length} von ${mz(z.length, "Person ist", "Personen sind")} nicht freigegeben`, ...(bereit.length ? [`${mz(bereit.length, "Person kann", "Personen können")} jetzt freigegeben werden`] : []), ...(zu ? [`${mz(zu, "Person ist", "Personen sind")} gesperrt, weil Dokumente fehlen`] : []), ...(D.planFrueher ? [`Nicht gelesen: ${D.planFrueher}. Arbeitszeitkonto und Ausgleich können deshalb falsch sein`] : [])] : [],
       personen: ohne.map((A) => person(D, { maId: A.maId || null, name: A.name, text: haelt(A) || "bereit", betrag: A.auszahlung })), geste: LOHN("monat", "Lohn freigeben", "lohn-freigeben") };
   },
   abschluss(D, { monat }) {
@@ -160,7 +160,7 @@ export function lohnKette(D, { monat, heute, profil = null } = {}) {
             : !w.offen ? "fertig" : vor.length && !w.bereit ? "wartet" : spaet ? "haengt" : "offen";
     const tun = stand === "offen" || stand === "haengt";
     const v = { id: s.id, name: s.name, stand, wort: STAND_WORT[stand], zahl: vorbei ? 0 : w.offen, menge: w.zahl ?? null, dran: s.dran, beiMir: !!profil && tun && (s.dran === profil || profil === "master"),
-      grund: vorbei ? [] : stand === "nicht_gelesen" ? ["Nicht gelesen"] : w.leer ? ["Es gibt noch keine Schichten in diesem Monat"] : w.grund || [],
+      grund: vorbei ? [] : stand === "nicht_gelesen" ? [D.planFehlt ? `Nicht gelesen: ${D.planFehlt}` : "Nicht gelesen"] : w.leer ? ["Es gibt noch keine Schichten in diesem Monat"] : w.grund || [],
       blockiert: stand !== "wartet" ? [] : vor.length && !laeuft ? vor.map((x) => x.name) : laeuft ? [`Der Monat läuft bis ${ab(`${naechsterMonat(monat)}-01`, -1).split("-").reverse().join(".")}`] : [],
       geste: tun ? w.geste || null : null, personen: vorbei ? [] : w.personen || [], ...(w.bereite ? { bereite: tun ? w.bereite : [] } : {}) };
     je.set(s.id, v); schritte.push(v);

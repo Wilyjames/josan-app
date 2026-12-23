@@ -33,11 +33,13 @@ export function lohnMonatAus(D, K, heute) {
   return M && !D.konditionen ? { ...M, nichtGelesen: [...new Set([...M.nichtGelesen, "Verträge und Stundenlöhne"])] } : M;
 }
 
-const PORTEN = { jetzt: () => Date.now(), kette: () => Promise.all([import("../../../lohn/kette1223/lesen.js"), import("../../../lohn/kette1223/kette.js")]) };
+// la page qui montre déjà la chaîne tient sa lecture (lohnSicht.js, Z4) : le mois ne se calcule qu'une fois ; `kette` : bancs
+const PORTEN = { jetzt: () => Date.now(), gelesen: (profil) => import("../../ablaeufe/lohnSicht.js").then((m) => m.lohnMonatGeteilt(profil)), kette: () => Promise.all([import("../../../lohn/kette1223/lesen.js"), import("../../../lohn/kette1223/kette.js")]) };
 /** @returns [mois] ; null = nicht gelesen ; undefined = kein Recht (nichts wird gelesen) */
 export async function lohnLesen({ profil, porten = {} }) {
   if (!lohnSicht(profil)) return undefined;
   const p = { ...PORTEN, ...porten }, heute = berlin(p.jetzt()).tag;
-  try { const [{ lohnKetteLesen }, { lohnKette }] = await p.kette(), D = await lohnKetteLesen({ profil, heute }); if (!D || D.darf === false) return undefined; const M = lohnMonatAus(D, lohnKette(D, { monat: D.monat, heute, profil }), heute); return M ? [M] : null; }
+  try { if (!porten.kette && p.gelesen) { const { D, kette: K } = await p.gelesen(profil); if (!D || D.darf === false) return undefined; const M = lohnMonatAus(D, K, heute); return M ? [M] : null; }
+    const [{ lohnKetteLesen }, { lohnKette }] = await p.kette(), D = await lohnKetteLesen({ profil, heute }); if (!D || D.darf === false) return undefined; const M = lohnMonatAus(D, lohnKette(D, { monat: D.monat, heute, profil }), heute); return M ? [M] : null; }
   catch (e) { console.warn("[entscheidungen-lohn]", String((e && e.message) || e).slice(0, 160)); return null; }
 }
