@@ -127,6 +127,8 @@ html,body{overscroll-behavior:none}
 #rahmen #tafelR .teil{padding:var(--a4) var(--rand)}
 #rahmen #tourBar{height:52px;padding:0 var(--a1) 0 var(--a3);gap:0}#rahmen #tourBar button{min-width:44px;height:44px;font-size:14px}
 #seite>#fassung{position:static;padding:var(--a4) var(--rand) var(--a3);border:0;background:none;font-size:12px;line-height:16px;color:var(--txt3);text-align:left;white-space:normal}
+/* „Überblick“ steht dicht über dem Fall, zu dem es gehört */
+#rahmen #tafelR>.uebzur{padding:0 var(--rand)}#rahmen #tafelR>.uebzur+.teil{padding-top:0}
 #rahmen #innenKopf h2,#rahmen #innenKopf .antw{display:none}
 #rahmen #innenKopf .split:nth-child(2){position:absolute;right:var(--a2);margin-top:0;z-index:3}
 #rahmen #innenKopf .knopf{width:44px;height:44px;padding:0;border:0;background:none;font-size:0;gap:0;color:var(--txt2)}#rahmen #innenKopf .knopf .ico{width:20px;height:20px}

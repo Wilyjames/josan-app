@@ -27,6 +27,7 @@ const UEBER = (() => {
   const fristTag = f => { const m = /^(\d\d)\.(\d\d)\.(\d{4})(?:, (\d\d:\d\d))?/.exec(f.bis || ''); return m ? { tag: `${m[3]}-${m[2]}-${m[1]}`, uhr: m[4] || '' } : null; }, sonntag = () => { const t = new Date(HEUTE() + 'T12:00:00Z').getUTCDay(); return KERN.plusTage(HEUTE(), (7 - t) % 7); };
   function stufeVon(f) {
     const s = KLAR.offen(f)[0], g = KLAR.gruppe(f), q = fristTag(f); if (g === 0 && s && s.von <= J()) return 0;
+    if (g === 1 && s && s.tag <= HEUTE()) { const so = KLAR.sorte(f); if (so === 'material' && s.von <= J()) return 0; if (so === 'unterkunft' || so === 'material') return 1; }   /* das Team arbeitet schon ohne das Gerät ; das Bett wird heute Abend gebraucht */
     if ((g === 0 && s && s.tag === HEUTE()) || (q && q.tag === HEUTE() && !(q.uhr && KERN.berlinMinuten(q.tag, q.uhr) < J()))) return 1;
     return g < 2 || f.z === 'x' || (q && q.tag <= sonntag()) ? 2 : 3;
   }
@@ -36,6 +37,7 @@ const UEBER = (() => {
     const s = KLAR.offen(f)[0], fr = KLAR.frist(f), g = KLAR.gruppe(f), q = fristTag(f), seit = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(f.f.seit || ''), st = seit && `${seit[3]}-${seit[2]}-${seit[1]}`, sT = st ? (st === HEUTE() ? 'seit heute' : `seit ${seit[1]}.${seit[2]}.`) : '';
     if (g === 0 && s && s.von <= J()) return `seit ${KLAR.uhr(s.von)} Uhr, Schicht bis ${KLAR.uhr(s.bis)} Uhr`;
     if (g === 0 && s) return `${sT ? sT + ', ' : ''}Beginn ${KLAR.tagName(s.tag)}, ${KLAR.uhr(s.von)} Uhr`;
+    if (g === 1 && s && s.von <= J() && KLAR.sorte(f) === 'material') return `seit ${KLAR.uhr(s.von)} Uhr, Schicht bis ${KLAR.uhr(s.bis)} Uhr`;
     if (fr.ue) return gross(fr.t); return q ? `${sT ? sT + ', ' : ''}${fr.t}` : sT ? `${sT}, keine Frist eingetragen` : 'keine Frist eingetragen';
   }
   /** Was passiert, wenn niemand etwas tut: ein kurzer Halbsatz. Zahlen nur aus dem Fall. */
