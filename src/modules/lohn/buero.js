@@ -15,7 +15,7 @@
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sGetStand, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrSicher, sperreUnbekanntMelden, sperreUnbekanntFehler, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { schalterAn as p30SchalterAn } from "../../data/backendFlag.js";   /* parts P1 P27/P30 (LE-a, écrites par LM) */ import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
-import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionDatiertAn, konditionDatieren, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js"; import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js ·// 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
+import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionStand, konfigImMonat, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js"; import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js ·// 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -651,8 +651,8 @@ const _roh = {
     await wennOffen(m);
     const alt = await _roh.konfigListe();
     const vorher = alt[maId] || null;
-    const neu = { ...(vorher || {}), ...patch, von: akteur || "Lohnbüro", ts: new Date().toISOString() }; if (konditionDatiertAn()) konditionDatieren(vorher, neu, m);   // L04 (AN) : la condition prend effet au mois `m`, la précédente reste pour les mois d'avant
-    await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: neu });
+    const { neu, stand } = konditionStand(vorher, patch, { von: akteur || "Lohnbüro", ts: new Date().toISOString() }, m);   // L04 et P7-LOHN : bueroDatiert.js
+    await sSet(BUERO_KONFIG_KEY, { ...alt, [maId]: stand });
     const journal = () => logEreignis({ domaene: "lohn", aktion: "buero_kondition", akteur: neu.von,
       ref: maId, vorher: vorher ? JSON.stringify({ modus: vorher.modus, fixgehalt: vorher.fixgehalt }) : null,
       nachher: JSON.stringify({ modus: neu.modus, fixgehalt: neu.fixgehalt }),
@@ -1381,7 +1381,7 @@ const _monatPlus = (monat, d) => { const [j, m] = monat.split("-").map(Number); 
  *  NUR ANZEIGE : nichts davon fließt in `bueroLohnMonat`. Ohne Soll : []. */
 export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege = [], schulungen = [], konfig = {}, einsaetze = [], istKarte = null, befund = null }) {   // B1d : `istKarte` (state:ist) — `ist` est ici le nom des heures faites
   const ma = ((sd && sd.mitarbeiter) || []).find((m) => m && m.id === maId);
-  const sollTag = bueroSollTag((konfig || {})[maId]);
+  const sollTagAm = (m) => bueroSollTag(konfigImMonat(konfig, m)[maId]), sollTag = sollTagAm(bisMonat);   // P7-LOHN : la condition de chaque mois (AUS : la courante)
   if (!ma || sollTag == null || !/^\d{4}-\d{2}$/.test(String(bisMonat || ""))) return [];
   const beginn = [ma.einsatzbereichAb, ma.eintritt].filter((v) => /^\d{4}-\d{2}-\d{2}$/.test(String(v || ""))).sort().pop();
   let monat = beginn ? beginn.slice(0, 7) : bisMonat;
@@ -1390,7 +1390,7 @@ export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege
   const feiertage = (sd && sd.zuschlaege && sd.zuschlaege.feiertage) || [];
   const out = []; let stand = 0;
   for (; monat <= bisMonat; monat = _monatPlus(monat, 1)) {
-    const n = _tageImMonat(monat); let tage = 0;
+    const n = _tageImMonat(monat), sollTagM = sollTagAm(monat) ?? 0; let tage = 0;
     for (let d = 1; d <= n; d++) {
       const iso = `${monat}-${String(d).padStart(2, "0")}`;
       const wd = new Date(iso + "T12:00:00Z").getUTCDay();
@@ -1399,9 +1399,9 @@ export function bueroStundenkonto({ sd, maId, bisMonat, eintraege = [], antraege
       if (ma.austritt && iso > ma.austritt) continue;
       tage++;
     }
-    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTag, feiertage, einsaetze: einsaetze || [], sd, ist: istKarte, befund });
+    const kats = kategorienAusDaten({ monat, ma, antraege: antraege || [], schulungen: schulungen || [], buero: eintraege || [], stundenProTag: sollTagM || sollTag, feiertage, einsaetze: einsaetze || [], sd, ist: istKarte, befund });
     const ist = _r2(kats.reduce((a, x) => a + (+x.stunden || 0), 0));
-    const soll = _r2(tage * sollTag);
+    const soll = _r2(tage * sollTagM);
     const saldo = _r2(ist - soll);
     out.push({ monat, soll, ist, saldo, vortrag: stand, stand: _r2(stand + saldo) });
     stand = _r2(stand + saldo);

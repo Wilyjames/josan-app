@@ -5,7 +5,7 @@
 //  Le solde AZK du mois précédent se saisit UNE fois (la chaîne s'établit
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
-import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
+import { konfigImMonat } from "../bueroDatiert.js"; import { useMemo, useState } from "react"; import { useContext } from "react"; import { MonatGeteiltKontext } from "./monatGeteilt.js";   /* P28 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { bueroNachweisStundenProTag } from "../buero.js"; import { abschlussRepository as nwAbschluss } from "../../abschluss/repository.js"; import { schalterAn as ntSchalterAn } from "../../../data/backendFlag.js"; export const AZK_VORMONAT_MONAT_ZU_SCHALTER = "lohn:azk_vormonat_monat_zu";   /* L23 (M1.ba-03) : interrupteur AUS — « AZK Vormonat (h) » refuse un mois clos, comme azk.js#korrigieren */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // audit2 restes R1 : « 2,5 » ne devient plus « 25 »
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -77,7 +77,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // CHANTIER. Un férié travaillé est payé par ses heures + le FZ (① — déjà
       // le n°111) ; un férié chômé au chantier ne vaut RIEN (②) ; seul le côté
       // BÜRO en reçoit une, marquée `buero:true` (③, règle propre du n°143).
-      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroNachweisStundenProTag(ma, (quellen.bkonfig || {})[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
+      feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroNachweisStundenProTag(ma, konfigImMonat(quellen.bkonfig, monat)[ma.id]),   // L-M10 : l'absence Büro au Soll/Tag, comme la paie Büro
     });
   }, [ma, monat, quellen, sd, einsaetze, ist, befund]);
 
@@ -100,10 +100,10 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
   // chantier : 32 h de bureau jugées contre 168 h affichaient un compte-temps
   // massivement négatif sur un document officiel.
   const bueroSollMonat = useMemo(() => {
-    const k = ma && (quellen.bkonfig || {})[ma.id];
+    const k = ma && konfigImMonat(quellen.bkonfig, monat)[ma.id];
     const v = k && +k.stundenMonat;
     return Number.isFinite(v) && v > 0 ? v : null;
-  }, [ma, quellen]);
+  }, [ma, quellen, monat]);
   const sollAktiv = aktiv === "buero" ? bueroSollMonat : null;
 
   // Deux chaînes AZK, deux mémoires — sinon le Vormonat du chantier servirait au bureau.
