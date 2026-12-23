@@ -1,0 +1,1 @@
+const s = await neu("mab", "mitarbeiter", 390, { person: "pa-ma-02" }), p = s.page; await s.geh("/plan").catch(() => {}); await p.waitForTimeout(3000); await s.ruhig(4000); await p.screenshot({ path: "/tmp/claude-0/s/626725422917/scratchpad/bruno.png", fullPage: true }); log((await p.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 1500));
