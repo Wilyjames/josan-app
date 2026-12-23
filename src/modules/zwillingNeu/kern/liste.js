@@ -266,9 +266,14 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
 
   // les cas du Planspiel qui sont chez ce profil : chacun prend la place du fait qu'il raconte, jamais une deuxième ligne
   const weg = new Set(), faelle = [];
-  for (const x of F ? L(F.faelle) : []) {
-    if (!x || !x.id || x.zustand === "geschlossen") continue;
-    const q = D ? dranFuerFall(x, D) : null; if ((q && q.profil ? q.profil : x.zustaendig) !== p) continue;
+  for (const y of F ? L(F.faelle) : []) {
+    let x = y; if (!x || !x.id || x.zustand === "geschlossen") continue;
+    let q = D ? dranFuerFall(x, D) : null;
+    if ((q && q.profil ? q.profil : x.zustaendig) !== p) {
+      // une panne qui touche une Schicht : le Fuhrpark la porte, l'Einsatzleitung (ou qui la remplace) la voit aussi, avec son propre bouton
+      const r = Object.keys(x.auchBei || {}).find((k) => k === p || (vertretung && vertretung[k] === p)); if (!r) continue;
+      x = { ...x, gesten: x.auchBei[r] }; q = { profil: p, fuer: r === p ? null : r };
+    }
     const e = ausFall(x, p, q, heute, zeit), [regel, ganz] = SORTE[x.sorte] || [null, false];
     if (istLohn(regel) || x.zustaendig === "lohn") continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne
     const leer = ausfaelleVon(x);
