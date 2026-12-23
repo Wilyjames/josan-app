@@ -17,7 +17,7 @@ import { istSakra } from "../ln/logic.js";
 import { useAnschlaege } from "../anschlaege/hooks.js";
 import { chatsZeilen, chatsZahlen } from "./chatsZeilen.js";
 import { alleProfilRepository } from "../chat/alleProfil.js";   // 09.11 KOMM-12 : le nom et la photo de « Alle Mitarbeiter » (20261109110700)
-import { teamLeser } from "./teamLeser.js";
+import { teamLeser } from "./teamLeser.js"; import { usePrivatFaeden } from "../chat/privatFaeden.js";
 import { usePaletteTeam } from "./paletteLaden.js";
 
 const letzteVon = (list) => {
@@ -34,6 +34,7 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
   const unread = useSchichtUnread(konvIds, michId);
   const faeden = useQueries({ queries: konvIds.map((id) => ({ queryKey: chatQK(id), queryFn: () => chatRepository.nachrichten(id) })) });
   const abtFaeden = useMeineAbteilungsFaeden(name, michId, marke);
+  const privat = usePrivatFaeden(baustellen, name, michId, { aus: !!nurLesen });   // A5 : les messages privés entre collègues, jamais en vue empruntée
   const alle = useQuery({ queryKey: ["team-alle", "b1", marke, !!nurLesen], queryFn: les.alleLesen });
   const gruppen = useQuery({ queryKey: ["team-gruppen-meine", "b1", marke, !!nurLesen], queryFn: les.gruppenMeine });
   const alleP = useQuery({ queryKey: ["alle-profil", marke], queryFn: () => alleProfilRepository.lesen(), staleTime: 60_000 });
@@ -46,15 +47,15 @@ export function useTeamMaChats({ data, name, me, msgs = [], marke = 0, jetzt = n
   const stand = faeden.map((q) => q.dataUpdatedAt).join(",");
   return useMemo(() => {
     // B1-r5 : monde palette seulement → les lignes de team.png (SEED_MA_TEAM_B1), jamais les hooks ; ailleurs null
-    if (pal) { const z = chatsZeilen({ ...pal, jetzt: new Date(pal.jetzt) }); return { zeilen: z, zahlen: { ...chatsZahlen(z), ...pal.zahlen } }; }
+    if (pal) { const z = chatsZeilen({ ...pal, jetzt: new Date(pal.jetzt) }); return { zeilen: z, zahlen: { ...chatsZahlen(z), ...pal.zahlen }, privatFertig: true }; }
     const letzte = Object.fromEntries(konvIds.map((id, i) => [id, letzteVon(faeden[i] && faeden[i].data)]));
     const zeilen = chatsZeilen({ baustellen, unread, letzte, alle: alle.data ? { ...alle.data, profil: alleP.data || null } : null, gruppen: (gruppen.data && gruppen.data.gruppen) || [],
-      abtFaeden, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date(),
+      abtFaeden, privat: privat.liste, dispo: michId ? { maId: michId, msgs } : null, jetzt: jetzt || new Date(),
       sakra: sakraJa ? { nachrichten: kanal.nachrichten, bilanz: kanal.bilanz } : null, brett: { liste: brett.liste, ungelesen: brett.ungelesen }, glocke });
-    return { zeilen, zahlen: chatsZahlen(zeilen) };
+    return { zeilen, zahlen: chatsZahlen(zeilen), privatFertig: privat.fertig };
     // faeden : relu par `stand` (le tableau de useQueries change à chaque rendu)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [baustellen, unread, stand, alle.data, alleP.data, gruppen.data, abtFaeden, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen, glocke, pal]);
+  }, [baustellen, unread, stand, alle.data, alleP.data, gruppen.data, abtFaeden, privat, michId, msgs, jetzt, konvIds, sakraJa, kanal.nachrichten, kanal.bilanz, brett.liste, brett.ungelesen, glocke, pal]);
 }
 
 /** Le héros « Heute » : la Schicht du jour, les points ouverts de Für dich, et « Ich bin da » (D2). */

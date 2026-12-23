@@ -1,4 +1,4 @@
-import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
+import { glockenFaden } from "../chat/privatFaeden.js"; import { schalterAn } from "../../data/backendFlag.js";   // NUIT-1121 : notifications:ma_ziel_unterkunft_1121 (plus bas) ======================
 //  05.11.2026 · Lot E5 — LE LIEN PROFOND D'UNE CLOCHE DU MITARBEITER OUVRE
 //  TOUJOURS UN ONGLET QUI EXISTE.
 //  L'app du salarié a six onglets dans sa barre (App.jsx, tabbar `ma-tabbar`) et deux écrans hors barre. Le clic de
@@ -28,7 +28,9 @@ export function maZielTab(z) {
 
 // 18.11 HF-GLOCKE-ZIEL : la cible de départ de Team (teamZiel.js, teamStartUnter) pour une cloche de groupe ou d'Alle —
 // { gruppe: <id> } ouvre LE groupe, { alle: true } le fil Alle ; toute autre cloche : null (Team s'ouvre sur sa liste). Pur.
-export function maTeamStart(z) {
+export function maTeamStart(z, n = null) {
+  const f = glockenFaden(n); if (f) return f;   // A5 (23.12) : « Neue Nachricht » ouvre LE fil (avant : la liste de Team, la personne cherchait)
+  if (n && n.typ === "mitteilung") return { dispo: true };   // « Neue Mitteilung » : le fil de la Disposition
   const t = z && typeof z === "object" ? z.team : null;
   if (!t || typeof t !== "object") return null;
   if (t.art === "gruppe" && t.gruppeId) return { gruppe: String(t.gruppeId) };
