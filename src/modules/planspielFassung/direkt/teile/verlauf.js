@@ -4,7 +4,8 @@
 import { ohneAdresse } from '../ohneAdresse.js'
 import { berlin, kwVon } from '../kontext.js'
 import { korrekturAus } from '../korrektur.js'
-import { echteEreignisse, istEinteilung } from '../klareSaetze.js'
+import { echteEreignisse, istEinteilung, tagWort } from '../klareSaetze.js'
+import { NUR_TECHNIK, sachenAus, sacheVon, satzAus, teileVon } from '../verlaufWorte.js'
 export const NACH = { bestaetigung: 'einsatzleitung', plan: 'wochenplan', planung: 'wochenplan', durchfuehrung: 'baustelle', ln: 'berichte', kraftstoff: 'kraftstoff', koordination: 'signale', stammdaten: 'mitarbeiter', antraege: 'antraege', notation: 'mitarbeiter', zeitbefund: 'lohn', notifications: 'signale', chat: 'kommunikation', app: 'kommunikation', zugaenge: 'administrator', dateien: 'verwaltung', unterkunft: 'unterkunft', statistik: 'lohn', system: 'administrator', smart: 'zwilling', dossier: 'zwilling' }
 const GLEIS = { bestaetigung: 'g3', plan: 'g2', planung: 'g2', durchfuehrung: 'g4', ln: 'g5', zeitbefund: 'g6' }
 const VON = { mitarbeiter: 'mitarbeiter', einsatzleiter: 'einsatzleitung', administrator: 'administrator', kraftstoff: 'kraftstoff', ln_manager: 'berichte', projektmanager: 'projektmanager', chefin: 'chefin', material: 'material', verwaltung: 'verwaltung', fuhrpark: 'fuhrpark' }
@@ -13,20 +14,21 @@ const DROLE = { administrator: 'master', ln_manager: 'lnb' }
 const LOHN = new Set(['zeitbefund', 'geld', 'steuerfaelle', 'abschluss', 'monatsabschluss', 'bueroabschluss', 'lohnfreigabe', 'erloeszuordnung'])
 const istLohn = (dom, akt) => LOHN.has(dom) || /^lohn/.test(dom) || akt === 'lohnkosten_hinterlegt'
 const ERSATZ = { schicht_bestaetigt: 'Schicht bestätigt', schicht_abgelehnt: 'Schicht abgelehnt', schicht_pendeln: 'Schicht beantwortet: pendelt', plan_woche_ersetzt: 'Woche im Plan ersetzt', plan_material_zugeordnet: 'Material im Plan zugeordnet', vertrag_kontingent_freigabe: 'Stundenkontingent freigegeben', vertrag_kontingent_freigabe_zurueck: 'Freigabe des Stundenkontingents zurückgenommen', ausstand_automatisch_beiseitegelegt: 'Ausstehende Änderung beiseitegelegt' }
-const TAGN = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], zahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`
-const klein = (n) => String(n || '').toLowerCase().replace(/\s+/g, ' ').trim(), de = (iso) => iso.split('-').reverse().join('.')
+const zahl = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`
+const klein = (n) => String(n || '').toLowerCase().replace(/\s+/g, ' ').trim()
 const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10)
 /** Der Montag eines Wochennamens der App („21.12-27.12.26“); eine Woche über Neujahr beginnt im alten Jahr. */
 export function montagAusTag(t) { const m = /^(\d\d)\.(\d\d)-(\d\d)\.(\d\d)\.(\d\d)$/.exec(t || ''); return m ? `${2000 + +m[5] - (m[2] === '12' && m[4] === '01' ? 1 : 0)}-${m[2]}-${m[1]}` : null }
 
 /** Rein: die Einträge (aufsteigend) → { ereignisse, tage, zaehl … }. `welt`: wochen (Leitstand), mitarbeiter, montag; `mod`: aktionWort, berlinZeit, kwVon. */
-export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, heute, zusage }, { aktionWort, berlinZeit, kwVon }) {
+export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, heute, zusage, sachen, ketteWort, schrittWort }, { aktionWort, berlinZeit, kwVon }) {
   const WO = new Map(wochen.map((w) => [w.tag, w])), MA = new Map(mitarbeiter.map((m) => [String(m.id), m.name || m.n])), nach = new Map([...MA].map(([i, n]) => [klein(n), i])), idVon = (n) => nach.get(klein(n)) || null
   const kw = (t) => { const m = montagAusTag(t); return m ? 'KW ' + kwVon(m) : t }
   const bsVon = (t, b) => { const k = (((WO.get(t) || {}).blocks) || [])[b], n = k && (Array.isArray(k.titles) ? k.titles.find(Boolean) : k.titles); return n ? String(typeof n === 'object' ? n.name || n.t || '' : n).trim() : null }
-  const zeilen = [], tage = {}, zaehl = { art: {}, nach: {}, profil: {} }, plus1 = (o, k) => { o[k] = (o[k] || 0) + 1 }, neuW = new Map()
+  const zeilen = [], tage = {}, zaehl = { art: {}, nach: {}, profil: {} }, plus1 = (o, k) => { o[k] = (o[k] || 0) + 1 }, neuW = new Map(), jahr = (heute || montag || '').slice(0, 4), je = new Map(), kastenVon = new Map()   // je : ce qu'une autre ligne du même numéro a déjà nommé ; kastenVon : quelle Baustelle quelqu'un a prise en main
+  const tw = (iso) => tagWort(iso, jahr)
   for (const z of eintraege) {
-    if (!z.aktion) continue
+    if (!z.aktion || NUR_TECHNIK.test(z.aktion)) continue
     const ref = z.ref, r = ref && typeof ref === 'object' ? ref : {}, d = z.details && typeof z.details === 'object' ? z.details : {}, t = new Date(z.ts).toISOString(), dom = z.domaene || '', akt = z.aktion
     const lohn = istLohn(dom, akt), glocke = dom === 'notifications', e = { t, art: z.domaene + '.' + akt, nach: lohn && !NACH[dom] ? 'lohn' : NACH[dom] || 'zwilling', von: VON[z.rolle] || 'zwilling', profil: DROLE[z.rolle] || z.rolle }
     if (GLEIS[dom]) e.gleis = GLEIS[dom]
@@ -35,25 +37,32 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
       let wort = ERSATZ[akt] || aktionWort(akt), extra = ''
       const wt = d.woche || r.weekTag || (typeof r.tag === 'string' && /-/.test(r.tag) ? r.tag : null) || (typeof ref === 'string' && /^\d\d\.\d\d-/.test(ref) ? ref : null) || (Array.isArray(r.tags) ? r.tags[0] : null) || d.weekTag || (typeof d.tag === 'string' ? d.tag : null)
       let b = [d.block, r.block, r.bi].find(Number.isInteger) ?? null, ti = [d.tag, r.tag, r.d].find(Number.isInteger) ?? null
-      const sk = /^b(\d+):t(\d+)/.exec(r.schichtKey || ''), zu = /^([\d.-]+):(\d+):(\d+):/.exec(r.zuweisungRef || ''), sch = /^([\d.-]+)_(\d+)_(\d+)/.exec(d.schicht || '')
+      const sk = /^b(\d+):t(\d+)/.exec(r.schichtKey || ''), zu = /^([\d.-]+):(\d+):(\d+):/.exec(r.zuweisungRef || ''), sch = /^([\d.-]+)_(\d+)_(\d+)/.exec(d.schicht || '') || /^(\d\d\.\d\d-[\d.]+)\|(\d+)\|(\d+)$/.exec((typeof ref === 'string' ? ref : r.key) || d.key || '')   // LN: Woche|Baustelle|Tag
       if (sk) { b = +sk[1]; ti = +sk[2] } if (zu) { b = +zu[2]; ti = +zu[3] } if (sch) { b = +sch[2]; ti = +sch[3] }
       const woche = (zu && zu[1]) || (sch && sch[1]) || wt, m = woche ? montagAusTag(woche) : null
       const ohne = (x) => (typeof x === 'string' && /^[\s—–-]*$/.test(x) ? null : x); let wo = ohne(d.baustelle) || ohne(r.baustelle) || (typeof d.kasten === 'string' ? d.kasten : null) || (b != null && woche ? bsVon(woche, b) : null); if (wo && typeof wo !== 'string') wo = null
       const tag = r.schichtDatum && /^\d{4}/.test(r.schichtDatum) ? r.schichtDatum.slice(0, 10) : m && ti != null && ti >= 0 && ti < 7 ? plus(m, ti) : null
-      let wann = tag ? `${TAGN[(new Date(tag + 'T12:00:00Z').getUTCDay() + 6) % 7]} ${de(tag)}` : woche ? kw(woche) : null
-      let pid = d.maId || d.mitarbeiterId || (typeof d.mitarbeiter === 'string' ? (MA.has(d.mitarbeiter) ? d.mitarbeiter : idVon(d.mitarbeiter)) : null) || (dom === 'stammdaten' && typeof ref === 'string' ? ref : null) || idVon(d.person) || null
+      let wann = tag ? tw(tag) : woche ? kw(woche) : null
+      let pid = d.maId || d.mitarbeiterId || (typeof d.mitarbeiter === 'string' ? (MA.has(d.mitarbeiter) ? d.mitarbeiter : idVon(d.mitarbeiter)) : null) || (dom === 'stammdaten' && typeof ref === 'string' ? ref : null) || idVon(d.person) || (dom === 'bestaetigung' ? idVon(r.name) : null) || null
       if (dom === 'antraege' && akt === 'antrag_eingereicht') { wort = 'Antrag eingereicht'; pid = null; e.geschuetzt = true }
       if (akt === 'checkin_gebucht') { e.nach = 'baustelle'; e.gleis = 'g4' }
-      if (akt === 'notenvorschlag_erstellt' || /^vertrag_kontingent/.test(akt)) { pid = null; e.geschuetzt = true }
-      if (d.anzahl) extra = akt === 'aufgabe_erinnert' ? zahl(d.anzahl, 'Aufgabe', 'Aufgaben') : akt === 'woche_bestaetigt' ? zahl(d.anzahl, 'Schicht', 'Schichten') : akt === 'notifications_gesendet' ? `${d.anzahl} Meldungen` : ''
+      if (dom === 'notation' || /^vertrag_kontingent/.test(akt)) { pid = null; e.geschuetzt = true }
+      if (d.anzahl) extra = akt === 'aufgabe_erinnert' ? zahl(d.anzahl, 'Aufgabe', 'Aufgaben') : akt === 'woche_bestaetigt' ? zahl(d.anzahl, 'Schicht', 'Schichten') : ''
       if (akt === 'aenderung_uebertragen' && Array.isArray(d.nach)) extra = 'auf ' + zahl(d.nach.length, 'Tag', 'Tage')
-      if (akt === 'unterkunft_entscheidung_festgehalten' && d.von) wann = d.bis ? `${de(d.von)} bis ${de(d.bis)}` : `ab ${de(d.von)}`
-      if (akt === 'client_fehler') wort = wort || 'Fehler im Browser'
-      e.text = wort + [wo ? `: ${wo}` : '', wann ? `${wo ? ', ' : ': '}${wann}` : '', extra ? `${wo || wann ? ', ' : ': '}${extra}` : ''].join('')
+      if (akt === 'unterkunft_entscheidung_festgehalten' && d.von) wann = d.bis ? `${tw(d.von)} bis ${tw(d.bis)}` : `ab ${tw(d.von)}`
       const person = pid ? MA.get(String(pid)) || null : null
       if (person && akt !== 'mitarbeiter_geaendert') e.person = person
       if (pid) e.personId = pid
-      e.wer = glocke ? null : ohneAdresse(z.akteur); e.text = ohneAdresse(e.text); if (glocke) e.geschuetzt = true
+      e.wer = glocke ? null : ohneAdresse(z.akteur); if (glocke) e.geschuetzt = true
+      if (!istEinteilung(dom, akt)) {
+        const nr = typeof ref === 'string' && ref ? `${dom}:${ref}` : null, kasten = `${z.akteur}|${woche}`; if (akt === 'plan_kasten_uebernommen' && wo) kastenVon.set(kasten, wo); if (akt === 'plan_kasten_freigegeben' && !wo) { wo = kastenVon.get(kasten) || null; kastenVon.delete(kasten) }
+        const t0 = teileVon({ akt, dom, d, ref, vorher: z.vorher, nachher: z.nachher, wort, person: glocke || !pid ? null : person, akteur: z.akteur, sache: sacheVon(sachen, dom, ref, d) || (nr && je.get(nr)) || null, ketteWort, schrittWort })
+        if (nr && !t0.zu) je.set(nr, { ...je.get(nr), ...Object.fromEntries([['was', dom === 'kette' || dom === 'stammdaten' ? '' : t0.was], ['wer', person], ['bs', wo || t0.bs], ['tag', tag || t0.tag], ['kette', d.kette]].filter((x) => x[1])) })
+        const w = wann || (t0.tag ? tw(t0.tag) : t0.von ? tw(t0.von) + (t0.bis && t0.bis !== t0.von ? ` bis ${tw(t0.bis)}` : '') : t0.woche ? kw(t0.woche) : null)
+        e.text = satzAus(t0, { akt, dom, wo, wann: w, extra, person, kopfPerson: glocke ? null : z.akteur })
+        if (!wo && t0.bs) wo = t0.bs; if (!tag && t0.tag && dom === 'kraftstoff') e.tag = t0.tag
+      }
+      e.text = ohneAdresse(e.text)
       if (wo) e.baustelle = wo; if (tag) e.tag = tag; if (woche) e.kw = kw(woche)
       if (b != null && ti != null && m && m === montag && ti < 7) e.objekt = `schicht:${b}-${ti}`
       else if (dom === 'kraftstoff' && typeof ref === 'string' && /^[0-9a-f-]{36}$/.test(ref)) e.objekt = `anfrage:${ref}`
@@ -64,7 +73,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
     const kor = lohn ? null : korrekturAus(z, { tag: e.tag || null, am: berlinZeit(t).datum }); if (kor) e.korrektur = kor
     zeilen.push(e)
   }
-  const aus = echteEreignisse(zeilen, { jahr: (heute || montag || '').slice(0, 4), heute, nameVon: (id) => MA.get(String(id)) || null, idVon, zusage, ersetzt: (k, t) => (neuW.get(k) || '') > t })
+  const aus = echteEreignisse(zeilen, { jahr, heute, nameVon: (id) => MA.get(String(id)) || null, idVon, zusage, ersetzt: (k, t) => (neuW.get(k) || '') > t })
   for (const e of aus) { const dt = berlinZeit(e.t).datum, g = tage[dt] ||= { n: 0, je: {} }; g.n++; plus1(g.je, e.nach); plus1(zaehl.art, e.art); plus1(zaehl.nach, e.nach); plus1(zaehl.profil, e.profil) }
   return { von: aus.length ? aus[0].t : null, bis: aus.length ? aus[aus.length - 1].t : null, anzahl: aus.length, tage, zaehl, ereignisse: aus }
 }
@@ -77,10 +86,10 @@ async function zusagen(wochen, montag) {
 }
 
 export const teil = {
-  name: 'verlauf', behaelt: true, braucht: ['VERLAUFROH', 'Q', 'ST', 'IQ'], gern: ['WOCHE'], liefert: ['VERLAUF'], tabellen: [], egal: ['VERLAUF.stand'],   // die Einträge kommen durch VERLAUFROH, Plan und Stammdatei durch Q und ST ; nur eine andere Uhrzeit ist kein neuer Verlauf
+  name: 'verlauf', behaelt: true, braucht: ['VERLAUFROH', 'Q', 'ST', 'IQ'], gern: ['WOCHE', 'SACHEN'], liefert: ['VERLAUF'], tabellen: [], egal: ['VERLAUF.stand'],   // die Einträge kommen durch VERLAUFROH, Plan und Stammdatei durch Q und ST ; nur eine andere Uhrzeit ist kein neuer Verlauf
   async rechne(K) {
-    const { aktionWort } = await import('../../../planspiel1215/lesen/fil.js'), { liste, abgeschnitten } = K.VERLAUFROH, berlinZeit = (t) => ({ datum: berlin(t).tag })   // dieselbe Uhr wie fil.js#berlinZeit, einmal je Minute gefragt
+    const [{ aktionWort }, { ketteName }, { SCHRITT_WORT }] = await Promise.all([import('../../../planspiel1215/lesen/fil.js'), import('../../../tagesbericht/zwillingKetteFusion.js'), import('../../../ketten/wortlaut.js')]), { liste, abgeschnitten } = K.VERLAUFROH, berlinZeit = (t) => ({ datum: berlin(t).tag })   // dieselbe Uhr wie fil.js#berlinZeit, einmal je Minute gefragt
     const l = (K.Q.leitstand || {}).weeks, zusage = K.werte.has('WOCHE') ? await zusagen(l, K.montag) : undefined   // WOCHE : la porte des confirmations de la semaine est posée
-    return { VERLAUF: { stand: new Date(K.jetzt).toISOString(), quelle: 'Verlauf der App', abgeschnitten: !!abgeschnitten, ...verlaufForm([...liste].reverse(), { wochen: l || [], mitarbeiter: K.IQ.stammdatenMitarbeiter || K.ST.mitarbeiter || [], montag: K.montag, heute: K.heute, zusage }, { aktionWort, berlinZeit, kwVon }) } }
+    return { VERLAUF: { stand: new Date(K.jetzt).toISOString(), quelle: 'Verlauf der App', abgeschnitten: !!abgeschnitten, ...verlaufForm([...liste].reverse(), { wochen: l || [], mitarbeiter: K.IQ.stammdatenMitarbeiter || K.ST.mitarbeiter || [], montag: K.montag, heute: K.heute, zusage, sachen: K.werte.has('SACHEN') ? sachenAus(K.SACHEN) : null, ketteWort: ketteName, schrittWort: (c) => SCHRITT_WORT['kette.schritt.' + c] || '' }, { aktionWort, berlinZeit, kwVon }) } }
   },
 }
