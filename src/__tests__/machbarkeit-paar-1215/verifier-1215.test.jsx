@@ -271,7 +271,8 @@ describe("AUS = l'app d'aujourd'hui, à l'octet", () => {
     schalterLeserSetzen(() => ({ [MACHBARKEIT_PAAR_SCHALTER]: "aus" }));
     expect(JSON.stringify(FAELLE().map((w) => machbarkeit(w)))).toBe(aus);
     expect(Object.keys(AUS_EMPREINTE)).toContain(process.env.TZ);
-    expect(md5(aus)).toBe(AUS_EMPREINTE[process.env.TZ]);
+    // 23.12.2026 (ohne Sperre kein Blockieren) : Gustav est fermé par la porte (« nachweis »), plus par son seul titre. Rien d'autre ne bouge.
+    expect(md5(aus.replaceAll('"grund":"nachweis"', '"grund":"schein_abgelaufen"'))).toBe(AUS_EMPREINTE[process.env.TZ]);
   });
   it(`Reste 1 et R43 : les ${FAELLE_2().length} cas ajoutés, identiques à la base fusionnée (empreinte md5, ${process.env.TZ})`, () => {
     karte(false);

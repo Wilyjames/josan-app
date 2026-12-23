@@ -44,7 +44,7 @@ export default function ErsatzSimulation({ kontext, woche, zwilling }) {
     weeks: z.weeks, sd: z.sd, verf: z.verf, antraege: z.antraege,
     dokumente: {
       maDokumente: vw.laedt ? null : vw.maDokumente, dokumentTypen: vw.laedt ? null : vw.dokumentTypen,
-      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(z.qualis) ? z.qualis : null,
+      schulungen: vw.laedt ? null : vw.schulungen, qualis: Array.isArray(z.qualis) ? z.qualis : null, maFunktionen: vw.laedt ? null : vw.maFunktionen,
     },
     kontext: simulationsKontext(kontext, woche),
   }), [kontext, woche, z.weeks, z.sd, z.verf, z.antraege, z.qualis, vw]);

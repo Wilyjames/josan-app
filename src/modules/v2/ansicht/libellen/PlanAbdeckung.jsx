@@ -33,7 +33,7 @@ export function PlanMitAbdeckung(p) {
   const quelle = useMemo(() => (void medTakt, vorgegeben ? null : () => abdeckung4Wochen(bedarfsprognose({
     weeks: Array.isArray(weeks) ? weeks : null, sd: sd || null, verf: verf || null, antraege: Array.isArray(antraege) ? antraege : null,
     schulungen: vwOk && vw && Array.isArray(vw.schulungen) ? vw.schulungen : null, maDokumente: vwOk && vw && Array.isArray(vw.maDokumente) ? vw.maDokumente : null,
-    dokumentTypen: vwOk && vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null, qualis: Array.isArray(qualis) ? qualis : null, projekte: null, jetzt: new Date(),
+    dokumentTypen: vwOk && vw && Array.isArray(vw.dokumentTypen) ? vw.dokumentTypen : null, qualis: Array.isArray(qualis) ? qualis : null, projekte: null, jetzt: new Date(), maFunktionen: (vw && vw.maFunktionen) || null,
   }))), [vorgegeben, weeks, sd, verf, antraege, qualis, vw, medTakt, vwOk]);
   const spaeter = useNachDemZeichnen(quelle);
   const abdeckung = vorgegeben ? p.abdeckung : spaeter;

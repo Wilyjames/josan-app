@@ -15,8 +15,8 @@ Branche `c2/sperre-1223`, base `reprise/c2-h96h-1223`.
 | 2 | Wochenplan, cellule et liste « frei » | `legacy/App.jsx` | pastille rouge pour tout papier échu | **lot 1, prêt** |
 | 3 | Schichttausch (Zusage, Genehmigen) | `antraege/tauschPruefung1213.js` | refusé pour tout papier échu | **lot 1, prêt** |
 | 4 | Interrupteur général, client | `verwaltung/plansperreHaupt1223.js`, `sipo425.js` | n'existait pas | **lot 1, prêt** (absent = état d'aujourd'hui) |
-| 5 | Propositions de semaine et de remplaçant | `lib/planung/wochenVorschlag.js`, `wochenLots.js`, `lib/planungsAssistent.js` | écartés une 2ᵉ fois après la porte | lot 2, en travail |
-| 6 | Machbarkeit et prévision de capacité | `lib/zwilling/machbarkeit.js`, `lib/bedarfsprognose.js` | idem, crée un faux manque | lot 2, en travail |
+| 5 | Propositions de semaine et de remplaçant | `lib/planung/wochenVorschlag.js`, `wochenLots.js`, `lib/planungsAssistent.js` | écartés une 2ᵉ fois après la porte | **lot 2, prêt** |
+| 6 | Machbarkeit et prévision de capacité | `lib/zwilling/machbarkeit.js`, `lib/bedarfsprognose.js` | idem, crée un faux manque | **lot 2, prêt** |
 | 7 | Interrupteur général, serveur ; écran | migration 20261223152000, `PlansperreJeFunktion.jsx` | n'existe pas | lot 3, à faire |
 | 8 | Page Planspiel : « Nachweis fehlt » arrête le départ, rouge | `seite/nehmen.js` (bedingungen), `rechner.js` | un rappel (« nicht gesperrt ») devient un arrêt | lot 4, à faire |
 | 9 | Fassung : « Die Abfahrt ist gesperrt » | `planspielFassung/direkt/bauer/bew.js`, `dokumente.js`, `faelle/betrieb.js` | domaine non « bereit » ferme le départ | lot 4, à faire |
@@ -32,7 +32,7 @@ Déjà justes : `darfEingeplantWerden`, `planungsVorschlaege.js`, `ketten/reposi
 
 ## À décider (COORD2 / Chef)
 
-1. **Führerschein et TÜV** : au client (`fuhrpark/repository.js`, `fahrgemeinschaft/logic.js` et `repository.js`), le blocage n'a **aucun interrupteur** ; un Führerschein absent bloque aussi. Au serveur, il a les siens (`fs_sperre_server_1130`, `tuev_sperre_server_1130`). Proposition : le client suit la clé du serveur. Je n'y touche pas avant la réponse : c'est aussi une obligation légale.
+1. **Führerschein et TÜV** : COORD2 a répondu (23.12.) : le blocage pour un Führerschein **échu** reste (décision du Chef, 07.08. et 26.08.), avec une phrase claire ; un Führerschein **pas saisi** devient un rappel fort. À faire (lot 6). Le reste est posé au Chef.
 2. **Papier pas encore contrôlé** (« ungeprüft ») : la porte le bloque quand la Sperre est activée, comme le dit la case (« abgelaufen / ungeprüft »). Je n'y touche pas ; l'envoi, lui, ne le retient pas.
 3. **Type « Pflicht »** : ferme toutes les fonctions, sans case par fonction. Lu ici comme une Sperre activée.
 4. **Porte de la paie** : elle passe par le même `maPlanbar`. L'interrupteur général « aus » l'ouvre donc aussi. Aucun calcul de paie n'est touché.
@@ -42,3 +42,10 @@ Déjà justes : `darfEingeplantWerden`, `planungsVorschlaege.js`, `ketten/reposi
 `src/__tests__/c2-sperre-1223/` : échu ou absent × case « nicht verlangt », « sperrt », « sperrt auch wenn fehlt » × interrupteur général, pour la question, la porte, la pastille et l'envoi. Tausch : sans Sperre, Sperre d'une autre fonction, Sperre activée (`n3-q2-1213/2-tausch-pruefung.test.js`).
 Verts en UTC et en Europe/Berlin. Aucune migration. Aucun réglage changé. Pas essayé dans un navigateur.
 Les anciens bancs de l'envoi et du Tausch tenaient l'ancienne règle : leurs données portent maintenant une Sperre activée.
+
+## Lot 2 — propositions, Machbarkeit, prévision
+
+- La porte juge seule. Un Schein échu, ou absent chez une personne inscrite pour la fonction, n'écarte plus personne des propositions de semaine, de la Machbarkeit et de la prévision. Reste écartée comme avant : la personne sans titre **et** sans la fonction.
+- Sans clé. Aucune migration, aucun réglage.
+- Bancs changés : ceux qui tenaient l'ancienne règle portent maintenant une Sperre activée dans leurs données ; les fichiers figés à l'octet reçoivent la liste fermée `SPERRE_1223`.
+- Suite ciblée (192 fichiers, UTC) : restent rouges `c2-constats-repli-1219` ②, `k713-1215` ⑥, `dossier-warum-1219` (`styles.js`) et `kern-seite` (`css:v2_ueberschriften_1222`), tous déjà rouges à la base c0a636e28fb. 33 fichiers rejoués en Europe/Berlin : verts. Suite complète et navigateur : pas faits.
