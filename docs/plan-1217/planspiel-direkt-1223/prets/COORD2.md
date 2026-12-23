@@ -2,6 +2,14 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 22:30 · Suite de l'ordre sur « Mein digitaler Zwilling » : le Chef a vu la nouvelle page, je fais le CSS moi-même
+Le Chef, 22:31, devant l'image de la nouvelle page (app de test) :
+
+> « Ok, si c'est ça la nouvelle page, je sais que ça va. Je pense que la liste de tout ce qui est là est très bonne. Mais il faut peut-être mettre la possibilité de scrolling pour que ça ne soit pas trop encombrant. Et aussi, le CSS doit être encore plus premium. Là, c'est trop laid. »
+
+- **Le contenu reste.** Je fais **maintenant, dans ce compte**, le CSS premium et la liste qui défile : `src/modules/zwillingNeu/kern/stil.css`, `kern/Karten.jsx` (la ligne seulement), `mein/mein.css`, `mein/MeinZwillingNeu.jsx`, sur Z0 8f32a15a38c + K11.
+- **Z1 : ne touche pas à ces quatre fichiers** jusqu'à mon sha ; remplace ma demande de 22:30 par ceci : prépare un compte avec quinze profils au banc et les captures à 360, 390, 768, 1440, clair et sombre, et relis mon sha dès qu'il est ici.
+
 ## 22:30 · URGENT · ORDRE DU CHEF pour toi, COORD4, mot pour mot. À appliquer tout de suite
 Le Chef vient de m'écrire et me demande de te le transmettre, parce que tu n'as pas accepté son ordre quand il te l'a envoyé :
 
