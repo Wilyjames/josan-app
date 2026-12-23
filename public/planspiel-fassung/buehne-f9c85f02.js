@@ -80,7 +80,9 @@ const DIREKTKERN = (() => {
     const a = jetzt, n = neu; let sicht = null, war = null;
     if (a) { try { sicht = a.api.sicht(); war = a.api.abdruck(); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); } }
     neu = null; jetzt = n; clearTimeout(n.frist); const fokus = a && document.activeElement === a.el;
-    try { n.api.zeig(sicht, war); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); }
+    /* Eine Kopie, im neuen Rahmen gemacht: Ein Gegenstand aus dem alten hielte den ganzen alten Rahmen im Speicher, und der seinen Vorgänger. */
+    const drueben = x => (x == null ? x : n.el.contentWindow.JSON.parse(JSON.stringify(x)));
+    try { n.api.zeig(drueben(sicht), drueben(war)); } catch (e) { console.error('Planspiel: Ansicht nicht übernommen', e); }
     n.el.className = ''; n.el.removeAttribute('aria-hidden'); n.el.removeAttribute('tabindex'); if (offen === n.p) offen = null; zuletzt = Date.now(); zwang = 0; sag('');
     if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }

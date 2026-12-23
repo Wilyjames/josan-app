@@ -56,16 +56,19 @@ export async function eilen({ basis, teile, kontext, namen = null, melde = null,
  *   const d = mitEilweg({ teile, kontext, fertig }, dauerlaufNeu)
  * `melde` gehört dem ganzen Durchgang allein. Ein Zustand mit `eil: true` ist aus s.K zu lesen (s.K.werte, s.K.zeiten), nicht aus dem, was `melde` gesammelt hat.
  * `eil`, `istEilig` : eine andere schnelle Runde an derselben Stelle (wellen.js) ; sonst die der Ressourcen.
+ * `bildMs` : so lange nach einer schnellen Runde wartet der ganze Durchgang noch, damit die Seite zeichnen kann.
  * `kontextEil` : falls `kontext` beim Aufrufer etwas festhält (« der laufende Durchgang »), hier derselbe Kontext ohne diese Nebenwirkung.
  */
-export function mitEilweg({ teile, kontext, kontextEil = kontext, fertig, melde = null, ruheMs = 250, viele = null, atmen = durchatmen, eil = eilen, istEilig = eilig, ...mehr }, dauer) {
+export function mitEilweg({ teile, kontext, kontextEil = kontext, fertig, melde = null, ruheMs = 250, viele = null, atmen = durchatmen, eil = eilen, istEilig = eilig, bildMs = 0, ...mehr }, dauer) {
   let offen = new Set(), uhr = null, letzter = null, voll = null, aus = false, kette = Promise.resolve(), fehlt = null, vorrang = null, gesagt = new Set()   // gesagt : was seit dem letzten ganzen Durchgang gemeldet wurde
   // la base : le plus récent des deux
   const basis = () => (letzter && (!voll || letzter.K.jetzt >= voll.jetzt) ? letzter.K : voll)
   const zeigen = async (s) => { if (!aus && fertig) try { await fertig(s) } catch { /* l'écran ne casse pas la lecture */ } }
   const zustand = (r) => ({ K: r.K, bericht: r.bericht, fehler: [], gelesen: r.K.jetzt, teilweise: true, nichtGelesen: [], eil: true, unterschied: r.unterschied, einzelSpaeter: r.einzelSpaeter, ...(r.offen ? { offen: r.offen } : {}) })
   // solange der Eilweg rechnet, beginnt der ganze Durchgang keinen neuen Teil (was schon rechnet, rechnet zu Ende)
-  const lauf = (von, namen) => { const p = eil({ basis: von, teile, kontext: kontextEil, namen, viele, gesagt: [...gesagt] }).catch((e) => { fehlt = String((e && e.message) || e).slice(0, 200); return null }); vorrang = p; return p.finally(() => { if (vorrang === p) vorrang = null }) }
+  const lauf = (von, namen) => { const p = eil({ basis: von, teile, kontext: kontextEil, namen, viele, gesagt: [...gesagt] }).catch((e) => { fehlt = String((e && e.message) || e).slice(0, 200); return null }); 
+    // et le temps de dessiner ce qui vient d'arriver (`bildMs`) : la page et le passage entier partagent le même fil
+    const frei = p.then((r) => (r && bildMs ? new Promise((ok) => setTimeout(ok, bildMs)) : null)); vorrang = frei; frei.then(() => { if (vorrang === frei) vorrang = null }); return p }
   const warten = async () => { if (atmen) await atmen(); while (vorrang) await vorrang }
   const d = dauer({ teile, kontext, melde, ruheMs, ...mehr, atmen: warten, fertig: (s) => {
     // parti avant le dernier changement : ce changement est reposé sur lui avant d'être montré

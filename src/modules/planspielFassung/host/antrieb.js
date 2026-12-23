@@ -29,6 +29,8 @@ import { iso } from './protokoll.js'
  */
 /** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
 export const WEG_AB = 5
+/** Ce que la page prend pour dessiner la première vague ; la deuxième commence après. */
+export const BILD_MS = 900
 export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, ...dauer }) {
   let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', lesung = null, langsam = false, namen = new Set(), kopie = new Set()
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
@@ -64,7 +66,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
   const da = () => (holt = holt || (async () => {
     const a = await teile(); T = a.teile; for (const f of a.fehler || []) console.error('[planspiel-fassung] ' + f)
     lesung = autopilotLesungNeu(T, leseFehler); langsam = T.some((t) => t.tabellen.some((x) => x.startsWith('spaeter:')))
-    if (lebt) D = mitEilweg({ ruheMs: 0, eil: (o) => ersteWelle({ ...o, melde: (e) => messen(e, 'psf1:') }), istEilig: eiligAlles, ...dauer, teile: T, melde, fertig, kontextEil: kontext, kontext: async (alt) => { kopie = new Set(); arbeitet(true); jetzt = await kontext(alt); return jetzt } }, dauerlaufNeu)
+    if (lebt) D = mitEilweg({ ruheMs: 0, bildMs: BILD_MS, eil: (o) => ersteWelle({ ...o, melde: (e) => messen(e, 'psf1:') }), istEilig: eiligAlles, ...dauer, teile: T, melde, fertig, kontextEil: kontext, kontext: async (alt) => { kopie = new Set(); arbeitet(true); jetzt = await kontext(alt); return jetzt } }, dauerlaufNeu)
   })().catch((e) => { holt = null; throw e }))
   return {
     /** Tout relire (défaut), ou seulement ce que ces tables touchent. */

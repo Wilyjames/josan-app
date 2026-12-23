@@ -54,8 +54,8 @@ export async function ersteWelle({ basis, teile, kontext, namen = null, gesagt =
   if (!basis || !BRAUCHT.every((w) => basis.werte.has(w))) return null
   const alle = [...new Set([...(namen || []), ...gesagt])]; if (!alle.length) return null
   const K = await kontext(basis); if (!K || K.heute !== basis.heute || K.profil !== basis.profil) return null   // minuit passé, autre compte : passage entier
-  const von = new Map(teile.map((t) => [t.name, t])), sag = { u: null, einzelOffen: false }, altBau = basis.werte.get('BAU'), orte = wellenHaeuser(alle).filter((k) => altBau[k])
-  const kurz = (t) => ({ ...t, rechne: (k, o) => t.rechne(k, { ...o, welle: true }) }), vorlesen = { name: 'welle-lesen', braucht: [], liefert: ['WELLE'], tabellen: ['app_state'], async rechne(k) { if (von.has('faelle_b')) extraEinmal(k).catch(() => null); return { WELLE: k.jetzt } } }
+  const von = new Map(teile.map((t) => [t.name, t])), sag = { u: null, einzelOffen: false, spaeter: new Set() }, altBau = basis.werte.get('BAU'), orte = wellenHaeuser(alle).filter((k) => altBau[k])
+  const kurz = (t) => ({ ...t, rechne: (k, o) => t.rechne(k, { ...o, welle: true, spaeter: sag.spaeter }) }), vorlesen = { name: 'welle-lesen', braucht: [], liefert: ['WELLE'], tabellen: ['app_state'], async rechne(k) { if (von.has('faelle_b')) extraEinmal(k).catch(() => null); return { WELLE: k.jetzt } } }
   const liste = [vorlesen, ...WELLE_TEILE.map((n) => von.get(n)).filter(Boolean).map(kurz), haeuserTeil(orte), einzelTeil(altBau, orte, sag, viele), ...(einer(RESSOURCEN_SCHLUESSEL.bett.map(S), alle) && von.has('sakra') ? [von.get('sakra')] : [])]
   const a = await laufen(K, liste, { tabellen: alle, gleichzeitig: 4, melde }); if (a.bericht.some((e) => !['fertig', 'behalten'].includes(e.zustand))) return null
   // les pièces qui désignent une personne, un chantier ou une chose par son rang : relues seulement si un rang a bougé
@@ -63,16 +63,16 @@ export async function ersteWelle({ basis, teile, kontext, namen = null, gesagt =
   const bauer = teile.filter((t) => ['kern', 'rest', 'bauer-profil'].includes(t.name) || (rang && cite(t))), b = await laufen(K, bauer, { nur: new Set(bauer.map((t) => t.name)), gleichzeitig: 4, melde })
   if (b.bericht.some((e) => ['kern', 'rest'].includes(e.name) && e.zustand !== 'fertig')) return null
   const da = new Set([...a.bericht, ...b.bericht].filter((e) => e.zustand === 'fertig').map((e) => e.name)), offen = new Set([...betroffen(teile, alle)].filter((n) => !da.has(n)))
-  for (const n of ['quellen', 'graph', 'stunde', ...(sag.einzelOffen ? ['einzel'] : [])]) offen.add(n); if (!sag.einzelOffen) offen.delete('einzel'); offen.haeuser = orte   // lus en partie : la vague 2 les relit entiers
+  for (const n of ['quellen', 'graph', 'stunde', ...(sag.einzelOffen ? ['einzel'] : []), ...(sag.spaeter.size ? ['eingang'] : [])]) offen.add(n); if (!sag.einzelOffen) offen.delete('einzel'); offen.haeuser = orte   // lus en partie : la vague 2 les relit entiers
   // à moitié neufs : ils gardent l'heure de leur plus vieille moitié
-  for (const w of ['BAU', 'STUNDEOUT', 'GRAPH', 'Q', 'QSTAND', ...(sag.einzelOffen ? ['EINZEL'] : [])]) if (basis.zeiten.has(w)) K.zeiten.set(w, basis.zeiten.get(w))
+  for (const w of ['BAU', 'STUNDEOUT', 'GRAPH', 'Q', 'QSTAND', ...(sag.einzelOffen ? ['EINZEL'] : []), ...sag.spaeter]) if (basis.zeiten.has(w)) K.zeiten.set(w, basis.zeiten.get(w))
   return { K, bericht: [...a.bericht, ...b.bericht], unterschied: sag.u, offen }
 }
 
 /** Ce que la page montre elle-même (le reste se voit à travers lui). */
 const SICHTBAR = new Set(['BAU', 'EINZEL', 'SAKRA', 'BSALT', 'VERLAUF', 'FAELLE', 'MOTOREN', 'STUNDEOUT', 'PROFILE', 'SIGNALE', 'ABLAEUFE', 'EINSTELLEN']), GRUND = 'wird nachgerechnet'
 /** Se voit dans une pièce déjà neuve (Z_kern, d3.entschieden) : dit sous son propre nom. */
-const WORT = { KOSTENWELT: 'Kosten', ENTSCHIEDEN: 'Antworten und Entscheidungen', Z_woche: 'Zeitreise', Z_daten: 'Zeitreise', Z_dok: 'Dokumente', STUNDEOUT: 'Stunden der anderen Wochen' }
+const WORT = { KOSTENWELT: 'Kosten', ENTSCHIEDEN: 'Antworten und Entscheidungen', Z_woche: 'Zeitreise', Z_daten: 'Zeitreise', Z_dok: 'Dokumente', DRAN: 'Wer gerade dran ist', VORSCHLAG: 'Fälle', STUNDEOUT: 'Stunden der anderen Wochen' }
 const HAUS = { 'profil/einsatzleiter': 'einsatzleitung', 'profil/projektmanager': 'projektmanager', 'profil/statistiker': 'statistiker', 'profil/chefin': 'chefin', 'profil/master': 'administrator', 'profil/teamleiter': 'teamleiter' }
 /** `offen` → ce que la page doit dire : [{ was, grund: 'wird nachgerechnet', gelesen: ms, ausser?: [maisons déjà neuves] }] */
 export function nachgerechnet(offen, teile, K) {

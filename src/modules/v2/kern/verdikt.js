@@ -25,7 +25,8 @@ const txt = (v) => (v == null ? "" : String(v)).trim();
 /** FNV-1a 64 bits → 16 caractères hexadécimaux. */
 const HASH = new Map();   // 23.12.2026 : même texte, même empreinte ; les identifiants d'une semaine reviennent à chaque calcul
 export function fnv64(text) {
-  const s = String(text); let h = HASH.get(s);
+  const s = String(text); if (s.length > 256) return fnvRechnen(s);   // un long texte (des données entières) n'est jamais gardé : la mémoire grossirait sans fin
+  let h = HASH.get(s);
   if (h === undefined) { if (HASH.size >= 20000) HASH.clear(); HASH.set(s, h = fnvRechnen(s)); }
   return h;
 }
