@@ -7,7 +7,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 |---|---|---|---|
 | MA-1 | tête `c4/ma-tete-1223b` (h96g) | conducteur : la bonne date et « fährt nicht mit » | ses lignes MANQUE |
 | MA-2 | bouton « Sturm » hors écran, son tableau | signatures et photos sans réseau | ses lignes MANQUE |
-| MA-3 | lot 8 prêt : chaque nombre lié à ses propres lectures, GF-Cockpit, provenance Tank et Lohnabrechnung, D25 (`c4/ma-sachen-next-1223` @ d03056d4a67) | 43 FAIT, 13 MANQUE | libre pour un nouveau lot |
+| MA-3 | lot 10 prêt : Lage, Fahrgemeinschaft, Material et Datencenter en panne (`c4/ma-sachen-lage-1223` @ da5e058c008) | 44 FAIT, 12 MANQUE | libre pour un nouveau lot |
 | MA-TELEFON | f37676075ce puis R11 | heure du geste « vor Ort », file d'attente au bureau | installation et vieux téléphones |
 | MA-RECETTE | verdict sur `c4/ma-tete-1223b` | les 23 écrans jamais ouverts | deuxième tour après chaque lot |
 | CSS-BUERO | ordre du Chef : cartes dans une rangée, garde-fou | 1906 et sombre, tous les profils | fenêtres ouvertes |
@@ -23,7 +23,7 @@ Valent les ordres du Chef, rien de plus : aucune règle inventée. Les questions
 | S2 | « kein Konto » avant le oui, Tausch joué en entier | suite entière avec Z2 | réserve |
 | S5 | LN : un seul nombre partout | lectures avec SRV2 | réserve |
 | A1 | copie envoyée sur une Schicht retenue, R8, R13 | neuf corrections à l'écran | Zwilling d'un Kasten, vitesse |
-| A2 | FINI : l'image « fehlt · unbestätigt » est faite | réserve | réserve |
+| A2 | Quality Manager, `c4/qm-1223`, en réception chez ABNAHME-2 | réserve | réserve |
 | A3 | fait : congés PRÊT, INFO-STANDARD, Anträge à l'écran, Verlauf (`inventaire/A3-VERLAUF-WER-LIEST.md`) | grande série sur sa tête | ses lignes ouvertes de l'inventaire |
 | A4 | tests, PRÊT | vers la tête réunie | défauts restants |
 | A5 | `notify`, avis perdus | Baustellen-Postfach, réglages | vitesse des Mitteilungen |

@@ -75,7 +75,7 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-sachen-1223/lot1
 | 53 | Retard au Check-in | « +549′ » | « 9 Std. 9 Min. » | test | FAIT |
 | 54 | Formulaire laissé ouvert dans Team (D25) | Team montrait le formulaire | Team montre les chats (d03056d4a67) | écran 360, 1440 ; MA-RECETTE | FAIT |
 | 55 | Un 0 exact quand une autre lecture tombe | « – » | 0 reste 0 (QUELLE) | test | FAIT |
-| 56 | Bureau, serveur coupé, cinq profils et direction | textes faux | corrigés hors de la Lage | écran | MANQUE : la Lage (S5) ; un texte dans chacun de trois fichiers figés |
+| 56 | Bureau, serveur coupé, cinq profils et direction | textes faux | corrigés, Lage et trois fichiers figés compris | écran | FAIT (lots 9 et 10) |
 
 **Compte : 43 FAIT, 13 MANQUE. Le lot n'est pas FINI.**
 

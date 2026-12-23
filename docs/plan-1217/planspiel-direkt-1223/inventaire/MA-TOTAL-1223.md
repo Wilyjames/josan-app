@@ -1,10 +1,10 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 23.12., 22:30. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 23.12., 23:00. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : l'app du Mitarbeiter et sa page « Mein digitaler Zwilling » (h98) sont BON ; deux points restent PAS BON avec des clés pas encore allumées (S1, S2), un troisième attend le lot suivant (S3) ; pas FINI : restent D6, D7, D16, un vrai téléphone et les suites de tests.**
+**En une phrase : l'app du Mitarbeiter et sa page « Mein digitaler Zwilling » (h98) sont BON ; deux points restent PAS BON avec des clés pas encore allumées (S1, S2) ; pas FINI : restent D6, D7, D16, un vrai téléphone et les suites de tests.**
 
-## Les verdicts de 19:45 à 22:30
+## Les verdicts de 19:45 à 23:00
 | Sha | Quoi | Verdict | Joué |
 |---|---|---|---|
 | 15ca5eec40d | réunion du Mitarbeiter | BON | 180 vues, 17 gestes, 11 Feierabend, 15 lectures coupées |
@@ -20,6 +20,11 @@
 | d35ac6bcf01 | Wochenplan : une saisie pendant une panne du serveur ne se perd plus | BON | 503, 504, rechargement, deux personnes, refus simulés, dix minutes |
 | a12fb475a15 | cloche : le document qui empêche de travailler passe devant | BON | un, deux et trois avis, 360 et 1024 |
 | ae89ad025e8 | « Neue Fahrt » du bureau dans Heute et dans la Schicht | BON | clé éteinte puis allumée |
+| 2cccd3ca6e7 | Wochenplan : une saisie refusée revient à la valeur enregistrée ; le choix resté ouvert se dit après un rechargement | BON | trois refus simulés, « Meine behalten », « Die andere behalten » |
+| 9d9190f2b09 | écran d'ouverture : la nuit en cours après minuit | BON | 00:10, 05:59, 06:00 |
+| ad4a85e5b5a, 9ea24466f19 | MA-1 : Plan la nuit à 1440, Heute à 320, « Ist-Zeit eintragen » depuis la feuille du Zwilling | BON | avant et après pour la nuit ; pas les 180 vues |
+| 1f61ff82422, fda4fdc78b3 | MA-1 : étiquette dans sa carte ; qui saisit SAP-Nr. et Share-ID | BON | 360, 320, 1440 ; pas les 180 vues |
+| d03056d4a67 | MA-3, lot 8 réuni | BON | 180 vues, 17 gestes |
 | 1e2113937c9 | conducteur absent | clé éteinte : BON. Clé allumée : **PAS BON (S2)** | trois accords, deux « → offen », une annulation |
 
 ### Ce qui reste PAS BON
@@ -27,7 +32,7 @@
 |---|---|---|---|
 | S1 | Avec `josan:zwilling_eins_1223` : « SiPo-Schein: abgelaufen » alors qu'il vaut jusqu'au 01.01.2027 ; carte « Morgen » au-dessus de « Feierabend » dès 16 h ; « alles bereit » alors qu'une réponse manque | S3-PROFILE | MANQUE |
 | S2 | Conducteur absent, après « → offen » : le passager lit « Der Fahrer fährt doch » alors que rien n'est décidé | Z5 | MANQUE |
-| S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement ; la production fait pareil (dit par A1 et COORD4) | A1 | lot suivant |
+| S3 | Wochenplan : le choix « Meine behalten / Die andere behalten » disparaît au rechargement | A1 | FAIT, revu sur 2cccd3ca6e7 |
 
 ## Les verdicts du soir
 | Sha | Quoi | Verdict | Joué |
