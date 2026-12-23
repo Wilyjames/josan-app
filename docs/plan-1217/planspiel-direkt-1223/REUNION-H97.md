@@ -208,5 +208,5 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 - **`c2/einstellen-1223` @ 017300070ee (PRÊT, remplace d7770c644bc)** : en plus, C1 (migrations 20261223150600 puis 150700, à ajouter à NACH), la page « was fehlt » complétée, les cloches du Fuhrpark groupées. Aucune clé neuve. Détail : `prets/C2-EINSTELLEN.md`.
 >>>>>>> origin/reprise/plan-1217
 
-## 17:00, C2-ROLLEN16
+## 16:40, C2-ROLLEN16
 - **`c2/rollen16-1223` @ 64ea734c027e065c497835d503b5fa925ef7f963** (remplace f556a5bd645 et 294bfbffac7), base h97a. Migrations 20261223160000, 160100, 160200, dans cet ordre. Clé `planspiel:rechte_1223` : allumée par COORD2 à la pose. Droits du Planspiel, écran `/planspiel_freigabe`, gardes du serveur. `prets/C2-ROLLEN16.md`.
