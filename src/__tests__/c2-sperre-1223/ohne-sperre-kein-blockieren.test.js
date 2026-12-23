@@ -8,6 +8,7 @@ import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { sperreAktiv, nachweisMarke, erinnerungSatz } from "../../modules/verwaltung/sperreFrage1223.js";
 import { gesperrteEinsaetze } from "../../modules/einsatzsteuerung/nachweisSperre1213.js";
 import { darfEingeplantWerden } from "../../modules/einsatzsteuerung/logic.js";
+import { wochenVorschlag } from "../../lib/planung/wochenVorschlag.js";
 
 const JE_FN = { "plansperre.je_funktion": "ein" };
 const TAG = "2026-12-24";
@@ -51,6 +52,15 @@ describe.each(FAELLE)("papier %s, case « %s » → bloqué : %s", (papier, stuf
     const t = () => gesperrteEinsaetze(e, { dokumentTypen: typen(stufe), maDokumente: docs(papier) }, "2026-12-21", SD).length;
     expect(t()).toBe(zu ? 1 : 0);
     haupt(); expect(t()).toBe(0);
+  });
+  it("la proposition de semaine : proposée sauf si la Sperre ferme", () => {
+    const leer = () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" });
+    const perDay = Array.from({ length: 7 }, leer); perDay[3] = { ...leer(), funktion: "100 SI" };
+    const week = { tag: "21.12-27.12.26", monday: "2026-12-21", blocks: [{ titles: ["", "", "", "Bf Test", "", "", ""], addr: "",
+      days: Array.from({ length: 7 }, (_, d) => (d === 3 ? { uhrzeit: "08:00-16:00", kunde: "K" } : {})), pers: [{ perDay }] }] };
+    // Bernd a un titre valable mais n'est pas dans la liste : Anna est la seule libre
+    const r = wochenVorschlag({ week, ctxFuer: () => ({ sd: SD, namen: ["Anna Muster"], qualis: QUALIS(papier), tuerKontext: kontext() }) });
+    expect(r.zeilen.map((z) => z.vorschlag)).toEqual([zu ? null : "Anna Muster"]);
   });
 });
 

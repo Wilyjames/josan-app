@@ -224,17 +224,17 @@ export function unterweisungBefund({ mitarbeiter = [], schulungen = [], schichte
     }
   }
   zeilen.sort((a, b) => (a.art === b.art ? 0 : a.art === "ablauf" ? -1 : 1) || (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0));
-  const rot = zeilen.filter((z) => z.art === "ablauf");   // 23.12 : aucune Sperre ne tient à une Unterweisung ; à renouveler, donc orange, jamais rouge
-  const gefaehrdet = rot.reduce((s, z) => s + z.anzahl, 0);
+  const abl = zeilen.filter((z) => z.art === "ablauf");   // 23.12 : aucune Sperre ne tient à une Unterweisung ; à renouveler, donc orange, jamais rouge
+  const gefaehrdet = abl.reduce((s, z) => s + z.anzahl, 0);
   return {
-    titel: rot.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
+    titel: abl.length ? `${n1(gefaehrdet, "Schicht", "Schichten")} nach dem Ende einer Unterweisung geplant` : ohne ? `${n1(ohne, "Person", "Personen")} im Plan ohne erfasste Unterweisung` : "Jede Unterweisung gilt bis zu den geplanten Schichten",
     ruhig: !zeilen.length,
     ruhigText: `Jede erfasste Unterweisung gilt bis zu den geplanten Schichten (${horizont} Tage)`,
     ruhigSub: "Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — fehlende Themen werden nicht gemessen.",
     sub: "Erfasste Unterweisungen gegen den Tag der Schicht. Ein Katalog der Pflicht-Unterweisungen ist nicht hinterlegt — welches Thema fehlt, wird nicht gemessen.",
     zahlen: [
       { n: gefaehrdet, text: "Schichten danach geplant", ton: gefaehrdet ? "orange" : "ok" },
-      { n: new Set(rot.map((z) => z.maId)).size, text: new Set(rot.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: rot.length ? "orange" : "ok" },
+      { n: new Set(abl.map((z) => z.maId)).size, text: new Set(abl.map((z) => z.maId)).size === 1 ? "Person betroffen" : "Personen betroffen", ton: abl.length ? "orange" : "ok" },
       { n: ohne, text: "ohne Eintrag", ton: ohne ? "orange" : "ok" },
     ],
     zeilen,
