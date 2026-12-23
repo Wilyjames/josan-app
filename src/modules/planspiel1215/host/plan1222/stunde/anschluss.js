@@ -13,6 +13,7 @@ import { ansichtenVon } from "../../../../../lib/roles.js";
 import { aufschubFuer } from "../../../../../lib/kompass.js";
 import { aufschuebeLesen } from "../../../../../lib/smart/aufschub.js";
 import { zustandStand, zustandNurServer, zustandAbonnieren, gemesseneRegeln } from "../../../../zwillingZustand/zustand.js";
+import { ohneFremdeAbweichungen } from "../../../../zwillingZustand/abweichungSicht.js";
 import { neuMalen } from "../../neuMalen.js";
 import { standBauen } from "./stand.js";
 import { zieleAnhaengen } from "./ziele.js";
@@ -52,7 +53,7 @@ const torHolen = async (weekTag) => { const { v2BestaetigungLaden } = await impo
 /** La file que voit ce profil → { faelle, am } ; faelle null = pas lue (jamais « aucun cas »). */
 export function faelleDesProfils(profil, stand = zustandStand(), { speicher = geraet(), jetzt = new Date() } = {}) {
   let faelle, alle = null;
-  try { alle = zustandNurServer(profil, new Set(ansichtenVon(profil)), stand); faelle = ohneVertagte(alle, aufschuebeLesen(speicher), jetzt.toISOString()); } catch { faelle = null; }
+  try { alle = ohneFremdeAbweichungen(profil, zustandNurServer(profil, new Set(ansichtenVon(profil)), stand)); faelle = ohneVertagte(alle, aufschuebeLesen(speicher), jetzt.toISOString()); } catch { faelle = null; }
   return { faelle, regelStand: regelStandVon(alle), am: faelle && stand ? stand.gelesenAm || null : null };
 }
 const abdruck = (l) => (Array.isArray(l) ? l.map((f) => [f.id, f.regel, f.anzahl, f.sid, f.tag, f.baustelle, f.nichtGemessen ? 1 : 0].join("|")).sort().join("\n") : "nicht gelesen");

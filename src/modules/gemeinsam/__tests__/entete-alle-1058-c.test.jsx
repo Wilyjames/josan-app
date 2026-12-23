@@ -11,6 +11,7 @@ import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { lmvVorA, lmvQuelle } from "../../ln/__tests__/_ln-struktur-a.js"; import { lmvVorC } from "../../ln/__tests__/_ln-struktur-c.js";   // M9 (03.12) LN-STRUKTUR A : la vue est en trois fichiers (vue + EintragKarte + BoxKarte)
 import { ohneVerbunden } from "../../../__tests__/smart-verbunden-1223/_komplementeVerbunden.js"; import { ohneProjektierungNeu } from "../../projektierung/__tests__/_komplementeNach1058c.js";
+import { LAGE_JSX_WAHR, ohneWahr } from "../../../__tests__/smart-lage-1223/_wahr.js";
 const AN = { "ui:entete_alle_1123": "an" };
 const md5 = (s) => createHash("md5").update(s, "utf8").digest("hex");
 const lies = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8");
@@ -36,7 +37,7 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(' && !enteteVueAn("ln") && <ModulKopf', " && <ModulKopf");
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
-  if (rel.endsWith("Lage.jsx")) {
+  if (rel.endsWith("Lage.jsx")) { s = ohneWahr(s, LAGE_JSX_WAHR);   // S5-LAGE (23.12, second lot), liste fermée
     // S5-LAGE (23.12, clé josan:zwilling_eins_1223, AUS : la porte du plan comme hier) : « Tagesplan öffnen » ouvre le jour — pas de 1058-c : retiré d'abord (paires exactes).
     for (const [neu, alt] of [["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { herkunftVon }", "import { herkunftVon }"], ["function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {", "function Heute({ h, onPlan, onGehZu }) {"], ["data-anker=\"start.heute.plan\" onClick={onTag}>", "data-anker=\"start.heute.plan\" onClick={onPlan}>"], [", tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, \"cockpit\") ? () => onGehZu({ view: \"cockpit\", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine", ";"], ["<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} onTag={tagTuer} />", "<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} />"]]) s = s.replace(neu, () => alt);
     // A2-TERRAIN (23.12, lots 13 et 20) : « 1 Person fehlt » à côté de « unbestätigt », et la ligne d'une Baustelle qui ouvre sa carte — pas de 1058-c : défaits d'abord (paires exactes).
