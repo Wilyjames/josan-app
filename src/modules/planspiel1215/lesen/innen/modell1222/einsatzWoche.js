@@ -62,7 +62,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
   const arr = (k) => (Array.isArray(q[k]) ? q[k].filter(istObj) : null);
   const W = arr("weeks"), woche = W ? W.find((w) => { const m = isoTag(w.monday); return !!m && m >= g.von && m <= g.bis; }) || null : null;
   const FZ = arr("fahrzeuge"), ZU = arr("zuordnungen"), FG = arr("fahrgemeinschaften"), VS = arr("vorschlaege"), UN = arr("unterkuenfte"), SP = arr("sperren"), TA = arr("tankanfragen"), MAT = arr("material"), NW = arr("nachweise"), nwOffen = q.nachweise === null;
-  const nwVon = new Map(liste(NW).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])), fahrtVon = fahrtRegel(q), HAND_OFFEN = q.fahrten === null;
+  const nwVon = new Map(liste(NW).map((x) => [`${isoTag(x.montag)}|${x.bi}|${isoTag(x.datum)}|${txt(x.ma)}`, x.st])), fahrtVon = fahrtRegel(q, heute), HAND_OFFEN = q.fahrten === null;
   const LN = istObj(q.lnState) ? q.lnState : null;
   const N = namenRegel(profil, { selbst, mitarbeiter: q.mitarbeiter });
   const bauId = baustellenIndex(q.baustellen);
@@ -302,7 +302,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
       ["unterkunft", "Unterkunft", "unterkunft", ...(!UN ? ["ng", NG] : !n ? niemand : imBett === n ? ["ja", `${zahlWort(imBett, "Bett", "Betten")} belegt`] : imBett ? ["kein", `${imBett} von ${n} mit Bett`] : ["kein", "keine Unterkunft eingetragen"])],
       ["material", "Material", "material", ...(matZu.length && !s.vergangen ? ["offen", `${matZu.map((m) => `${m.name} (${m.status})`).join(", ")}`] : s.material == null ? ["ng", NG] : !matN ? ["kein", "kein Material eingetragen"] : lager === matN ? ["ja", `${zahlWort(matN, "Artikel", "Artikel")} aus dem Lager`] : ["offen", `${matN - lager} von ${matN} ohne Lagerartikel`])],
       ["kraftstoff", "Kraftstoff", "kraftstoff", ...(s.tank == null ? ["ng", NG] : tankOffen ? ["offen", zahlWort(tankOffen, "Tankanfrage offen", "Tankanfragen offen")] : liste(s.tank).length ? ["ja", "Tankanfrage beantwortet"] : ["kein", "keine Tankanfrage"])],
-      ["system", "System", "master", ...(typeof q.diagnose !== "number" ? ["ng", `${NG}: das sehen nur Geschäftsführung und Administrator`] : q.diagnose ? ["offen", zahlWort(q.diagnose, "wiederholter Fehler in 14 Tagen", "wiederholte Fehler in 14 Tagen")] : ["ja", "keine wiederholten Fehler in 14 Tagen"])],
+      ["system", "System", "master", ...(typeof q.diagnose !== "number" ? ["ng", profil === "chefin" || profil === "master" ? NG : `${NG}: das sehen nur Geschäftsführung und Administrator`] : q.diagnose ? ["offen", zahlWort(q.diagnose, "wiederholter Fehler in 14 Tagen", "wiederholte Fehler in 14 Tagen")] : ["ja", "keine wiederholten Fehler in 14 Tagen"])],
     ];
     return x.map((r) => c(...r));
   }

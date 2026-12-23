@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { abfahrtPruefen, bettPruefen, bezugRechnen, fahrtLesen, festeFahrten, kommende, personenIndex, teil, VORLAUF } from '../bauer/bew.js'
+import { abfahrtPruefen, bettPruefen, bezugRechnen, fahrtLesen, festeFahrten, kommende, ohneAbwesenheit, personenIndex, teil, VORLAUF } from '../bauer/bew.js'
 import { teilFehler, laufen } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
 import { rechnen } from '../../../planspiel1215/host/plan1222/simkern/index.js'
@@ -51,6 +51,13 @@ describe('planspielFassung · direkt · bew (Bezugsminute)', () => {
   it('eine Schicht, deren Probe schon begonnen hätte, wird übersprungen; über Mitternacht stimmt die Uhr', () => {
     expect(bau('2026-03-11T05:40').schicht.von).toBe('06:00'); expect(VORLAUF).toBe(20)
     const n = bau('2026-03-11T05:41'); expect(n.schicht).toMatchObject({ bs: 1, von: '22:00', bis: '06:00' }); expect(n.uhr[7]).toEqual([54, '06:00'])
+  })
+  it('eine Absage, die schon in der App steht, wird nicht übersprungen: dieselbe Rechnung, als echt markiert, die anderen Tage bleiben frei', () => {
+    const krank = (i, von = '2026-03-11', bis = von, mehr = {}) => ({ id: 'a', typ: 'krank', status: 'genehmigt', maId: LEUTE[i].id, name: LEUTE[i].name, von, bis, ...mehr }), mit = (...antraege) => bau('2026-03-11T03:00', { stand: { ...stand([W1, W2]), antraege } })
+    const vorher = bau('2026-03-11T03:00'), b = mit(krank(0)), { ausfallEcht, ...rest } = b; expect(ausfallEcht).toBe(true); expect(rest).toEqual(vorher); expect(vorher).not.toHaveProperty('ausfallEcht')
+    const zweite = mit(krank(2)); expect([zweite.ausfallEcht, zweite.aus, zweite.schicht.bs]).toEqual([true, 2, 0])   // nicht der Erste der Schicht, sondern wer wirklich fehlt
+    for (const a of [krank(0, '2026-03-11', '2026-03-11', { status: 'eingereicht' }), krank(0, '2026-03-12'), krank(0, '2026-03-11', '2026-03-11', { deletedAt: 'x' }), krank(0, '2026-03-11', '2026-03-11', { typ: 'vorschuss' })]) expect(mit(a)).toEqual(vorher)
+    const tage = ohneAbwesenheit({ antraege: [krank(0, '2026-03-09', '2026-03-13'), krank(1)] }, LEUTE[0].id, LEUTE[0].name, '2026-03-11', '2026-03-12').antraege; expect(tage.map((x) => [x.maId, x.von, x.bis])).toEqual([[LEUTE[0].id, '2026-03-09', '2026-03-10'], [LEUTE[0].id, '2026-03-13', '2026-03-13'], [LEUTE[1].id, '2026-03-11', '2026-03-11']])
   })
   it('kennt die Schicht der nächsten Woche, und verwechselt sie nicht mit der gleichen Nummer dieser Woche', () => {
     const b = bau('2026-03-14T12:00'); expect(b.schicht.tag).toBe('18.03.2026'); expect(b.schicht.obj).toEqual([]); expect(b.schicht.bedingungen).toBeNull()
