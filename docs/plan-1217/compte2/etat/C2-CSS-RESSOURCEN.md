@@ -78,3 +78,6 @@ Bancs : src/lib/__tests__/ressourcen-css-1222.test.jsx, ressourcen-css-1222-chro
 - R1 PRÊT : c2/css-v2-revue-1222 @42894ace368 (css:v2_lesbar_1222).
 - R2 poussé, bancs voisins à faire : c2/css-v2-titres-1222 @9f524114c68 (css:v2_ueberschriften_1222, empilé sur R1 + P8).
 - Mission 5 (textes de la ville) : c2/planspiel-woerter-1222 @5d5078d40d1 (planspiel:gruppen_namen_1222, base h92), CONTROLE-OK, voisins en cours.
+
+## 23.12. · ligne 25 (direct)
+PRÊT c2/direkt-einstieg-h95-1223 @ ae73c97e2a4 — fiche : planspiel-direkt-1223/prets/C2-CSS-RESSOURCEN.md
