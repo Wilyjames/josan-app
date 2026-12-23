@@ -1,8 +1,37 @@
 # C4-ABNAHME-2 · ligne 45 · Accord ≠ faisabilité, en direct
 
-EN COURS · K8 : départ fermé 18/18, **« Geklärt (Probe) » 0/4 et 0/6, pas encore accepté** · « In der App übernehmen » : 7 défauts, tous en épreuves rouges, pour C2-UEBERNEHMEN · c4/direkt-abnahme2-1223 @ 9fa113683e2
+**BON POUR H95 (ligne 45), avec 4 défauts à corriger, dont aucun ne se voit avec les données d'aujourd'hui.** Page du bus @ bc5016af4db (V2 · 23.12.2026 03:06 · d68aa606), 1440 et 390 · épreuves : c4/direkt-abnahme2-1223 @ 872c1181c93
 
-## 1. Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
+EN COURS · suite : `bew` définitif de K8, « In der App übernehmen » (7 défauts, section 2), l'app montée en direct.
+
+## 0. La page de 02:50 (h95)
+
+`h95-probe.mjs` : 32 verts sur 42 (21 cas, deux tailles, clics et doigts réels). Les 10 rouges sont les 4 défauts plus bas. Rejoué aussi : `test-11-machbar` de COORD2 **129/129** aux deux tailles.
+
+**Vu et juste :**
+- Accord reçu, mais lit manquant, trajet non lu ou distance inconnue : « Abfahrt gesperrt » avec la raison, 0 Std. gesichert ; ni le bouton ni l'action directe ne passent. La carte, la fenêtre et le panneau disent la même chose.
+- Tout est réuni : le départ s'ouvre.
+- « Geklärt (Probe) » : le point reste affiché en violet « erfüllt (Probe) », avec « Annahme lösen ». Un point impossible n'a pas ce bouton et garde le départ fermé. Ce sont mes défauts 1 à 4 de la page de K8 : corrigés.
+- Véhicule ou personne qui tombe après l'accord : départ refermé. Après le départ : pas d'arrivée.
+- Visite : sans trajet confirmé (échec, 16 Std. perdues), réussie, en retard, solution de rechange, et solution de rechange sans trajet : carte, compteur et texte vont ensemble.
+
+**Défauts qui trompent dès que la donnée existe :**
+| | Ce qu'on voit | Attendu |
+|---|---|---|
+| **M1** | Material **non lu** : la page dit en vert « Material erfüllt · Für diese Schichten ist kein Material eingetragen » et laisse partir. Le moteur rend `null` seulement quand il n'a pas lu. | `md == null` → « offen », « nicht gelesen » |
+| **M2** | Un article manque sur **un autre chantier** : ce départ se ferme avec « Material für diese Schichten: blockiert ». C'est faux. Vu avec le vrai moteur ; la ligne lit l'état de toute la semaine. | l'état des Schichten du chemin seulement |
+| **F1** | Véhicule de l'équipe **in Werkstatt ou stillgelegt** : la ligne reste verte, « Fahrzeug bleibt beim Team », et le mot n'est nulle part. Une fois le reste « geklärt », il part. Le moteur répond déjà `sicher: true`. | Werkstatt : le dire, sans interdire (décision du 02.09.) ; stillgelegt : fermer |
+| **B1** | Visite, durée réglée à la main à 3 Std. ou plus : le lit est « offen », mais la personne part et les heures comptent. | le lit nécessaire et ouvert ferme aussi la visite |
+
+Pourquoi « bon » quand même : dans le muster, le Material est lu et en ordre, aucun trajet à venir n'a de véhicule in Werkstatt ou stillgelegt, et B1 demande 18 clics sur « +10 ». **M1 passe en premier** : un profil ou une panne qui ne lit pas le Material suffit pour l'atteindre en direct.
+
+**Moins grave :** quand tout n'est qu'hypothèse, « 16 Std. gesichert » reste vert sans « (Probe) », et le panneau dit « Probe mit 1 Annahme ».
+
+**À ne pas oublier pour la pose :** sans la nouvelle forme de `bew`, la visite **disparaît sans un mot** (`BEZUG.da` faux). Le `muster/` du bus a encore l'ancienne. Le montage signale aussi que `zusatz-vorab.json` est plus ancien que le calculateur.
+
+**Limites :** mes essais de la visite utilisent des champs `bew` inventés (table des retards, Halte). `test-12-bezug` donne 73/76 avec eux : les 3 rouges demandent les chiffres du vrai moteur, donc non jugés. La distance inconnue est simulée, aucune donnée du muster ne l'a. Non fait : les vraies données, l'app montée. `abfahrt.mjs`, `geklaert-probe` et `blockiert-probe` valaient pour l'ancienne page ; `h95-probe.mjs` les remplace.
+
+## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
 Page V2 · 23.12.2026 02:33 · 61f403e2, `muster` anonyme, 1440 et 390 : `abfahrt.mjs` **10/10**, `abfahrt-uebernahme.mjs` **8/8** (avant : 2/10 et 2/8). Lit, véhicule, trajet : « Abfahrt gesperrt » avec la raison, personne ne bouge, aucune heure ne revient ; tout est réuni : le départ s'ouvre.
 Rejoué sur V2 · 23.12.2026 02:37 · e52998ea : toujours 10/10 et 8/8.

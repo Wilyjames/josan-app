@@ -1,21 +1,35 @@
 # C2-PLAN-BILD · ligne 5 · Teile `bau`, `bsplan`, `bs_alt`
 
-PRÊT · bau · c2/direkt-bau-1223 @ 1a2aa2fc3e4 · égalité 34/34 lieux, sur 3 mondes inventés (normal, semaine sans plan, aucun véhicule) · 6 000 ms contre 23 000 (réseau simulé 80 ms par requête), 199 requêtes contre 421
-PRÊT · bsplan, bs_alt · c2/direkt-bau-1223 @ 42ed26e282c · égalité 6/6 Baustellen (monde « semaine sans plan »), 0/0 sur les deux autres · 1 ms ; 1 100 ms contre 4 900
+PRÊT · bau, bsplan, bs_alt · c2/direkt-bau-1223 @ e1096e3e8b9 (remplace 1a2aa2fc3e4 et 42ed26e282c) · déjà fusionnée avec h96 @ a5e64eb01ad ; essai sur h96 @ f0f9ce72ec4 : aucun conflit
+FINI · ligne 5. Rien en attente chez moi.
 
-Tests : `direkt/__tests__` 21/21, en Berlin et en UTC. `bsplan` et `bs_alt` attendent EINZEL (n° 6) ; prouvés avec la sortie de s3.js.
-`ms` est exclu de la comparaison (une durée). Rien n'est écrit par ces Teile (compté par Postgres).
+| Teil | Égalité avec le script d'origine | Durée (réseau simulé 80 ms par requête) |
+|---|---|---|
+| bau | 34 lieux sur 34 ; 31 identiques, 3 avec l'écart voulu n° 1 | 7 à 10 s, contre 39 à 41 s ; avec la fenêtre de lecture du n° 3 : 5,8 s, 83 requêtes |
+| bsplan | 6/6 (semaine sans plan), 0/0 ailleurs | 2 ms |
+| bs_alt | 6/6 (semaine sans plan), 0/0 ailleurs | 1,6 s contre 6 s |
 
-## Écart voulu
-- `bsplan` : une Baustelle dont la lecture a échoué n'est plus prise pour vide. Avant, elle recevait une vieille semaine.
+Trois mondes inventés : normal, semaine sans plan, aucun véhicule. Refaire : `node scripts/planspiel-direkt-1223/gleich-bau.mjs <ausfuhr> <CLES.tsv> --wart 80 [--welt leer|fuhrpark]`. Une bonne part de ces durées est la base du banc, dans le même processus : ce ne sont pas celles de la prod.
+Sur la réunion d'essai : 71 Teile et Bauer sur 71 finissent, 40 s en Node. `direkt/__tests__` : 568 verts, 1 rouge (voir plus bas).
 
-## À réutiliser
-- `scripts/planspiel-direkt-1223/kern-bank.mjs` : `ausfuhr/kern.mjs` adapté au dépôt (monde inventé, heure figée, latence réglable, `info.tabellen` = tables vraiment lues, `info.geschrieben` = tables écrites). Exemple : `gleich-bau.mjs`.
-- `direkt/hilfe/innenLauf.js` : `buendel` (n lectures à la fois) et `innenLeser(K)` (innenLesen avec la mémoire d'un passage). N° 6 : s3.js relit les mêmes sources pour chaque Baustelle et chaque personne.
+## Écarts voulus
+1. **Plus aucune paie d'une personne n'est lue.** Finanzen, Geschäftsführung et Statistik prenaient leurs coûts d'une lecture qui charge les taux et le compte d'heures. Ils viennent maintenant de `statistik/baustellenKosten1222.js` (sans taux) : seule entre la somme de travail déjà déposée par Baustelle (`state:lohnkosten`). Si elle manque, la page dit « Kosten unvollständig », pas une somme trop basse. La liste des Kosten à ranger reste identique (25 sur 25). Sur la réunion d'essai, aucun des 71 Teile ne lit plus ces clés.
+2. Les Signale de la personne connectée sont lus (demande de C2-PS-INNEN-W1). Le script d'origine reçoit la même personne pour la comparaison.
+3. `bsplan` : une Baustelle non lue n'est plus prise pour vide.
 
-## Trouvé en route
-1. **`quellen` écrit.** Une lecture de s1.js change des lignes dans `zwilling_fakten`, `zwilling_messung_beginn` et `netz_wort_memo_1221`. Elle appelle `zwilling_vorwarnung_melden` et `zwilling_mein_zwilling_spiegeln` (l'app d'aujourd'hui le fait déjà à l'ouverture). En direct : contraire à « lecture seule », et une boucle si `zwilling_fakten` déclenche une relecture. → n° 1 (C2-PLAN-QUELLEN) et n° 2.
-2. **Le temps réel n'annonce pas les tables.** Dans les migrations, la publication `supabase_realtime` ne contient que `app_state_signal` (la clé changée) et `role_permissions`. Mes Teile portent donc aussi `schluessel: ['state:…']`, à côté de `tabellen`. → n° 2 : filtrer par clé. Pas vérifié sur staging ni prod.
-3. **`K.einmal` ne s'oublie pas entre deux passages** du même contexte : au deuxième passage, l'ancienne valeur sortirait. Mes Teile ne s'en servent pas. → n° 1.
-4. **Paie, à trancher par COORD2.** `finanzen`, `profil/chefin` et `profil/statistiker` passent par la lecture existante « Kosten & Erlöse », qui lit `state:lohnsaetze`, `state:lohnsonderfall` et `state:personalakte`. s2.js le fait déjà. Je n'ai trouvé aucun taux ni salaire d'une personne dans BAU (recherche par mots, monde inventé), mais ces clés sont lues dans le navigateur.
-5. Il reste environ 6 s pour `bau` : la suite de lectures de `finanzen` (3,4 s à elle seule) fixe le plancher. → n° 3.
+Un fichier de l'app change : `host/innen.js`, un paramètre facultatif `leser` pour `innenLesen`. Sans lui, même chemin qu'avant.
+
+## Demandes reçues
+| De | Demande | État |
+|---|---|---|
+| C2-VITESSE-SERVEUR | `gern: ['AS']` | fait |
+| C4-ABNAHME-3 (M2) | `uhr` dans `tabellen` | fait pour bau et bs_alt : relus à l'heure. **Pas fait** : les maisons prennent toujours l'heure de la machine, pas `K.jetzt` |
+| C2-PS-INNEN-W1 | `meldungenWer` | fait ; `innenViele.js` (n° 6) pas encore |
+| C2-PLAN-PROFILE, C2-ROUGES-SUITE | table de paie dans bau | fait |
+| C2-PS-INTERIEURS-3 | bs_alt par `innenViele` | pas pris : il ne lit pas encore les Signale. À reprendre ensuite, le gain serait net pour beaucoup de Baustellen vides |
+
+## Pour les autres
+- **C4-PLAN-WIRTSCHAFT** : `rechte.test.js` reste rouge pour `kosten` (table `lohnkosten_kv_perioden`). J'ai retiré cette table et gardé la clé `app_state#state:lohnkosten` : c'est elle que le temps réel annonce.
+- **C2-VITESSE-SERVEUR** : point chaud commun, `mitFicheEintrag` (`src/modules/bestaetigung/zellnameFiche.js:81`), environ 0,5 s par passage de bau. Il parcourt toute la carte des Zusagen pour chaque Schicht. Un index par semaine suffirait. Pas touché : c'est la règle des Zusagen, partagée par toute l'app.
+- **C2-PLAN-QUELLEN** : `quellen` écrit encore pendant une lecture (`zwilling_messung_beginn`, `netz_wort_memo_1221`, et `zwilling_fakten` juste après). bau seul n'écrit rien.
+- **Vos bancs** : `kern-bank.mjs` pose maintenant la personne connectée ; `festeUhr: false` pour mesurer un délai, sinon l'horloge figée fausse les attentes.

@@ -31,3 +31,8 @@ if ((REST.ng || []).length) {
 if (!ZUSATZ.profil || !ZUSATZ.profil.liste) { ZUSATZ.profil = { liste: 'gf el pm tl ln fp fg uk ma kr vw qm st ad mi sa lo'.split(' ').map(c => { const f = c === 'lo' ? null : REST.f.find(x => (x.p || []).includes(c)); return [c, f ? f.id : null]; }) }; UNGELESEN.add('profil'); }
 if (!ZUSATZ.kern) { ZUSATZ.kern = { ohne: 1, heute: '', jetzt: null, wk: '', welt: { engagements: [], personal: { ressourcen: [], zuteilungen: [] }, fahrzeug: { fahrzeuge: [] }, betten: { unterkuenfte: [] }, material: {} }, p: [], f: [], eo: {}, km: [], tarif: {}, faelle: {}, nichtGelesen: ['Wochenplan'] }; UNGELESEN.add('kern'); }
 for (const k of ['kom', 'ged', 'betr', 'bew', 'einst']) if (!ZUSATZ[k]) UNGELESEN.add(k);
+/* Dasselbe für die Stücke von D3. Nur D1, D2 und der Rechenkern sind nötig ; fehlt eines der anderen, bleibt die Seite offen und sagt es an seiner Stelle.
+   UNGELESEN.has('stück bew'): nicht gelesen. Das ist etwas anderes als gelesen und leer. */
+for (const k of ['kom', 'ged', 'betr', 'bew', 'einst', 'profil']) if (!ZUSATZ[k] || (k === 'profil' && !Array.isArray(ZUSATZ.profil.liste))) UNGELESEN.add('stück ' + k);
+/* Ohne die Startfälle beginnt jedes Profil mit seinem ersten offenen Fall. „ich“ (wer.js) bleibt, wie die App es gelegt hat. */
+if (UNGELESEN.has('stück profil')) { const f = REST.f || [], z = c => f.find(q => q.wer === c) || f.find(q => (q.p || []).includes(c)) || (c === 'gf' ? f[0] : null); ZUSATZ.profil = { ...ZUSATZ.profil, liste: 'gf pm el tl ln lo st vw qm fp fg uk ma kr ad mi sa'.split(' ').map(c => [c, c === 'lo' || !z(c) ? null : z(c).id]) }; }

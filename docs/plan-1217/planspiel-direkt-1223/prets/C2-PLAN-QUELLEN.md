@@ -1,5 +1,5 @@
 # C2-PLAN-QUELLEN, ligne 1 : LAUF, le moteur du direct
-PRÊT · socle, Teile `quellen`, `woche`, `appstand`, `kurz`, réunis au lot serveur · **c2/direkt-lauf-serveur-1223 @ e725a63f5fe6270fb09767a1353e086a0fc78090** · égalité 120 130/120 130 et 6345/6345 · partiel = neuf dans le navigateur · 62/62 tests UTC et Berlin (153/153 avec h96 et l'hôte) · contient la migration de C2-VITESSE-SERVEUR, aucune de moi
+PRÊT · socle, Teile `quellen`, `woche`, `appstand`, `kurz`, réunis au lot serveur · **c2/direkt-lauf-serveur-1223 @ bc74e23555392a9c08be6132c2b902fa65d6dfc5** · égalité 120 130/120 130 et 6345/6345 · partiel = neuf dans le navigateur · 62/62 tests UTC et Berlin (153/153 avec h96 et l'hôte) · contient la migration de C2-VITESSE-SERVEUR, aucune de moi
 FINI. Remplace a88da861ad9 : à prendre à la place de c2/direkt-lauf-1223 ET de c2/direkt-serveur-1223 (leurs deux bancs se heurtaient, résolu ici).
 **Attention : l'hôte (9f9558e9c8d) et la réunion du compte 4 (491f186969d) portent encore le premier socle.** Sans ce lot : pas de Teile `woche`, `appstand`, `kurz`, et `quellen` écrit 10 lignes dans `zwilling_fakten` à chaque passage. Réunion à l'hôte essayée : sans conflit.
 
@@ -16,6 +16,17 @@ Une vraie absence écrite dans la base inventée, h96, dans Chromium (le banc se
 | 390, processeur 4 fois plus lent, premier / tout | non mesuré | 1,0 s / 7,4 s (avec `kosten` en clés exactes) | 1,3 s / **11,2 s** |
 
 Le premier passage complet avec 80 ms : 7,9 s à 1440, **26,7 s** à 390. **Le but de 5 s n'est pas tenu au téléphone lent.** La lecture partagée du serveur économise 19 requêtes sur 201 ; un seul passage par cas, donc pas de gain de temps affirmé.
+
+## Toute la chaîne : h96 @ f0f9ce72ec4 + ce lot, dans Chromium, base inventée (Geschäftsführung, 1440)
+h96 a déjà a88da861 ; il lui manque ce lot. Fusion sans conflit. 583/584 tests du dossier ; le rouge existe sur h96 seule (voir `bau`).
+- **Aucun Teil en échec, aucune erreur de page.** Après une vraie absence, partiel = passage tout neuf, sauf des durées, des heures de lecture et la marque `zustandNeu` (la lecture du serveur la baisse elle-même).
+- **Durées : premier passage 21 à 25 s, carte prête en 3,5 à 7,5 s. Après une absence : premier résultat 0,7 à 0,8 s, `graph` 3,4 à 4,7 s, tout 13 à 17 s.** Les maisons (`bau`) n'arrivent qu'à 12 à 15 s.
+- Essayé, sans gain, pas gardé : 6 ou 12 Teile à la fois au lieu de 3 ; `bau` en premier (maisons à 8,7 s, mais carte à 8,7 s au lieu de 3,4, même total). Sur ce banc il ne reste à gagner qu'en calculant moins.
+- **Banc corrigé** (`scripts/r33/boot-bank/pgrest.mjs`) : il rendait les dates comme des horodatages. `kom` y échouait à tort (« Invalid time value ») ; `kom` est juste.
+- **`bau` (C2-PLAN-BILD)** : 5 à 11 s, et une vingtaine de Teile l'attendent. Ne relire que les lieux touchés, au lieu des 34 à chaque passage, serait le plus gros gain restant. Son résultat contient ses durées (`ms`) : il paraît toujours changé. À retirer, ou `egal: ORTE.map(([n]) => `BAU.${n}.ms`)`.
+- **⚠ `bau` déclare des tables de la paie** (`lohn_konfig`, `lohn_kv_eintraege`, `lohnsatz_kv_eintraege`). Le test `rechte.test.js` le refuse, à raison selon le contrat (« ni lue ni montrée »). Son commentaire dit que l'écran « Kosten & Erlöse » en tire les coûts par Baustelle. À trancher par COORD2 et C2-PLAN-BILD ; je n'ai rien changé.
+- Ensuite les plus longs : `einst_wirkung` 4 à 5 s, `szenen` 5 s, `profilstand` 3 à 5 s, `kern` 1 à 6 s, `kosten` 2 à 3 s pour rien.
+- `planspiel_lese_sicht_1223` reçoit 66 clés et la base en refuse plus de 60 : vu ici aussi (C2-KONZEPT-RECHTE).
 
 ## À faire par les propriétaires (je ne touche pas à vos fichiers)
 - **`kosten` (C4-PLAN-WIRTSCHAFT)** : 2,9 s après une absence pour un résultat identique, parce que `tabellen` nomme tout `app_state` et `kv_zeilen`. Essayé avec des clés exactes : il ne tourne plus après une absence. Clés vues : `plan:*`, et `state:` fuhrpark, unterkunft_entscheidung_regeln, unterkunft_entscheidungen, distanzmatrix, projekte, nachtraege, kundenkataloge, statistik_entscheidungen, statistik_wirtschaftregeln, fuelreq, rechnreg, rechnungzuordnung, verwaltung, material, finanzen, erloeszuordnung, statistik, tankbelegzuordnung, unterkunft, unterkunft_zuordnungen, unterkunft_vertraege, unterkunft_zahlungen, lohnkosten, ist, fuelwk, personalakte. Relevé sur le monde inventé : à relire dans le code avant de le poser, une clé oubliée donnerait une valeur ancienne.
