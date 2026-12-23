@@ -247,3 +247,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 **Tests :** planspielFassung entier, 1 402 verts, 1 rouge (`kern-seite` : la page ne connaît pas encore `css:v2_ueberschriften_1222`, réglé par la reconstruction). Le reste est en cours. Pas joués : suite entière, app montée, téléphone.
 
 **Congés A3, ses quatre migrations, dans cet ordre :** 520000 (aucune garde qui arrête) · 520100 (arrête si une fonction manque ou si le nombre de lectures du motif n'est pas celui attendu) · 520200 (arrête si 520100 n'est pas posée) · 520300 (arrête si une fonction manque ou si son texte n'est pas celui attendu ; de préférence après 624000). Les trois premières étaient déjà dans h97c ; seule 520300 est neuve.
+
+## einstellen, la preuve des réglages : `ff6f059e3a1` (h97b déjà dedans)
+- Trois clés neuves, éteintes : `fix:profilziel_wirkt_1223`, `fix:hausregeln_wirken_1223`, `fix:stufe_loesen_1223` (cette dernière après 20261223150800). Les trois : à allumer.
+- Preuve et liste : `prets/C2-EINSTELLEN.md`, `prets/JOSAN-Einstellungen.xlsx`.
