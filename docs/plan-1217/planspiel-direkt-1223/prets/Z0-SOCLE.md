@@ -1,15 +1,16 @@
-PRÊT · socle 4 · c4/zwilling-neu-socle-1223 @ e8165aba67e · FAELLE et DRAN hors du Planspiel · clé éteinte
+PRÊT · socle 4 · c4/zwilling-neu-socle-1223 @ 3efb0a2df91 · FAELLE et DRAN hors du Planspiel · clé éteinte
 
 **Pour un écran** : `const liste = useListe(profil, { personId, dazu })` (`kern/useListe.js`). `dazu` doit rester le même objet d'un rendu à l'autre. Nouveau dans la liste : `stand` (« Stand 08:52 »), `hinweis` (« Heute vertritt dich … »), `andere` (« Eilig bei anderen », direction seulement), `einheit` d'un groupe (« offene Punkte »), `meins`.
 **Pour Z5, deux fonctions attendues** (absentes : 404, l'écran attend simplement le calcul) :
 - `zwilling_neu_berechnet_lesen()` → `{ inhalt: { FAELLE, DRAN }, gelesen: timestamptz }` ou null ; seulement la ligne du compte connecté, sous ses droits d'aujourd'hui (comme planspiel_fassung_platz) ;
 - `zwilling_neu_berechnet_ablegen(p_gelesen timestamptz, p_inhalt jsonb)` ; au plus un envoi toutes les 5 minutes par écran ouvert. L'app ne montre rien de plus vieux que 24 heures.
 
-**Mesuré dans l'app montée** (banc PGlite, monde inventé, clés h96 de la prod, 360 × 780, processeur ×4, sans rien de gardé) : direction 8,2 s et 90 demandes, Einsatzleitung 6,3 s et 65, Fuhrpark 4,4 s et 53. La file de la Lage n'attend pas ce calcul.
-**PAS TENU : « aucun blocage de plus de 200 ms »**. 4 à 6 blocages par calcul, le plus long 637 ms ; 0 dans les 5 s d'avant. Les deux gros viennent du moteur, dans `eingang` (570 à 775 ms) et `faelle_a` (320 à 625 ms), que je n'ai pas changés. Remède proposé : ces deux calculs dans le Worker du Planspiel, ou le moteur par tranches.
+**Mesuré dans l'app montée** (banc PGlite, monde inventé, clés h96 de la prod, 360 × 780, processeur ×4, sans rien de gardé) : direction 8 à 9 s et environ 90 demandes, Einsatzleitung environ 6 s et 60 à 65, Fuhrpark 4,5 s et 54. La file de la Lage n'attend pas ce calcul.
+**PAS TENU : « aucun blocage de plus de 200 ms »**. 3 à 6 blocages par calcul, le plus long 691 ms ; 0 dans les 5 s d'avant. Les deux gros viennent du moteur, dans `eingang` (570 à 775 ms) et `faelle_a` (320 à 625 ms), que je n'ai pas changés. Remède proposé : ces deux calculs dans le Worker du Planspiel, ou le moteur par tranches.
 **PAS TENU : « une lecture par écran »** pour ce calcul d'arrière-plan.
 
-**Tests** : kern en UTC, vert ; kern sans useListe 49/49 en Europe/Berlin ; planspielFassung 910/910 ; style du dépôt 137/137. Pas joué : suite complète. Pas vu : un écran monté avec useListe (le calcul a été appelé dans l'app montée, pas dessiné), le direct entre deux postes, la garde de Z5.
+**Correction** : au premier envoi (e8165aba67e), cette fiche disait « vert » alors que le banc de useListe ne démarrait pas. Corrigé ici, prendre ce sha et pas l'autre.
+**Tests** : kern 50/50 en UTC et en Europe/Berlin, dont useListe dans Chromium ; planspielFassung 910/910 ; style du dépôt 137/137. Pas joué : suite complète. Pas vu : un écran monté avec useListe (le calcul a été appelé dans l'app montée, pas dessiné), le direct entre deux postes, la garde de Z5.
 **Correction chez un voisin** : `direkt/teile/faelle_b.js`, une sorte illisible disait « T » ou « E » dans l'app construite. À reprendre par COORD2 : le défaut est dans le code de h96.
 
 ---
