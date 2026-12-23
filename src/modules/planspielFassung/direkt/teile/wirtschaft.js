@@ -3,7 +3,7 @@
 import { merkVon } from '../hilfe/innenLauf.js'
 import { magasin } from '../schluessel.js'
 export const teil = {
-  name: 'wirtschaft', braucht: [], liefert: ['WL', 'WM', 'WIRT'],
+  name: 'wirtschaft', braucht: [], gern: ['Q'], liefert: ['WL', 'WM', 'WIRT'],   // `quellen` pose la Durchführung et la porte des confirmations (lib/woche.js) : calculés avant lui, les coûts sont faux
   // la somme par Baustelle (clé lohnkosten) n'est pas nommée ici, comme dans `kosten` : la garde de la paie ne l'admet pas ; elle suit au battement de 5 min, par sa table
   tabellen: [...magasin(['app:stammdaten', 'plan:*', 'state:erloeszuordnung', 'state:finanzen', 'state:fuelreq', 'state:fuelwk', 'state:fuhrpark', 'state:ist', 'state:kundenkataloge', 'state:material', 'state:nachtraege', 'state:personalakte', 'state:projekte', 'state:rechnreg', 'state:rechnungzuordnung', 'state:statistik', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln', 'state:tankbelegzuordnung', 'state:unterkunft', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:unterkunft_zuordnungen', 'state:verwaltung']),
     'app_config', 'plan_wochen', 'schichten', 'schicht_zeilen', 'statistik_kv_eintraege', 'rechnung_kv_eintraege', 'rest_kv_eintraege', 'kraftstoff_wochen', 'kraftstoff_kv_eintraege', 'unterkunft_kv_eintraege', 'planung_kv_eintraege', 'ist_zeiten', 'lohnkosten_kv_perioden'],
