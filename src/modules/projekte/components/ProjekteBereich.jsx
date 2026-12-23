@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import { sollLvGruppenAn, sollLvGruppen, sollGesamtLv } from "../sollLvGruppen1212.js"; import SollLvMatrix from "./SollLvMatrix.jsx";   /* 12.12 · projekte:soll_lv_gruppen_1212 */   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   /* 04.12 (M11) : le tri et le filtre de la liste — Wortlaut 459, pas de liste native */
-import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */ import { preisLueckeText } from "../preisLuecke.js"; import ProjektStammdaten from "./ProjektStammdaten.jsx"; import { stammdatenAn } from "../projektStammdaten.js"; import { nachtragAusGruppe, nachtragGruppeAn } from "../nachtragGruppe1223.js"; import KandidatenListe, { AlleZeigen } from "./KandidatenListe.jsx"; import { betreffAnzeige } from "../kandidatenGruppen.js"; import { PN19_SCHALTER } from "../logic.js"; /* P1 23.12 */ import { bautagebuchFuerKandidaten } from "../behinderungKandidaten.js";   /* N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213 */
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */ import { preisLueckeText } from "../preisLuecke.js"; import ProjektStammdaten from "./ProjektStammdaten.jsx"; import { stammdatenAn } from "../projektStammdaten.js"; import { nachtragGruppeAn } from "../nachtragGruppe1223.js"; import { gruppeErfassen } from "../nachtragGruppeGeste1223.js"; import KandidatenListe, { AlleZeigen } from "./KandidatenListe.jsx"; import { betreffAnzeige } from "../kandidatenGruppen.js"; import { PN19_SCHALTER } from "../logic.js"; /* P1 23.12 */ import { bautagebuchFuerKandidaten } from "../behinderungKandidaten.js";   /* N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -351,16 +351,6 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
         ? tt("Dieser Nachtrag ist schon erfasst — es wurde kein zweiter angelegt.")
         : tt("Nachtrag erfasst ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
-  };
-  // G 16 (K11, 23.12) : tout un groupe en un seul Nachtrag. La question dit la somme avant ; rien ne part sans elle.
-  const gruppeErfassen = async (g) => {
-    const { ohnePreis, ...n } = nachtragAusGruppe(g);
-    const a = await frage({ titel: `${g.anzahl} ${tt("Schichten als einen Nachtrag erfassen?")}`, text: n.betreff,
-      details: `${zahlDe(n.menge)} h${n.betrag > 0 ? `, ${euro(n.betrag)}` : ""}.${ohnePreis ? ` ${ohnePreis === g.anzahl ? tt("Kein Preis hinterlegt, der Betrag bleibt 0.") : `${tt("Ohne Preis")}: ${zw(ohnePreis, "Schicht", "Schichten")}.`}` : ""} ${tt("Wird er abgelehnt, erscheinen die Schichten hier wieder.")}`,
-      okLabel: tt("Als einen Nachtrag erfassen"), eingabe: { label: tt("Begründung (kommt ins Dokument)"), pflicht: false } });
-    if (!a || !a.ok) return;
-    try { const r = await projekteRepository.nachtragErfassen({ projektId: projekt.id, ...n, begruendung: a.text || "" }, akteur); toast && toast(`${tt("Nachtrag erfasst ✓")} ${r.nr || ""}`.trim()); }
-    catch (e) { toast && toast(e.message, "err"); }
   };
   const ntLaeuft = useRef({}); const statusSetzenEinmal = async (n, s) => { if (!fixGros3An()) return statusSetzen(n, s); if (ntLaeuft.current[n.id]) return; ntLaeuft.current[n.id] = true; try { await statusSetzen(n, s); } finally { delete ntLaeuft.current[n.id]; } };   /* gros-3 n°29 : un pas par Nachtrag à la fois (double appui) */ const statusSetzen = async (n, status) => {
     // §14.1 : l'écran ne fait que proposer les pas possibles — la commande
@@ -1007,7 +997,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               à gauche, objet qui replie au milieu, montant à droite en
               tabulaire, aligné d'une ligne à l'autre. La même forme que les
               constats juste au-dessus ; le `.uk-karte` en faisait des blocs. */}
-          <KandidatenListe kandidaten={kandidaten} alsEinen={darfSchreiben && nachtragGruppeAn() ? gruppeErfassen : null}
+          <KandidatenListe kandidaten={kandidaten} alsEinen={darfSchreiben && nachtragGruppeAn() ? (g) => gruppeErfassen(g, { projekt, akteur, toast }) : null}
           karte={(k) => (
             <div key={k.ref} className="kf-item orange">
               <div className="kf-item-h">

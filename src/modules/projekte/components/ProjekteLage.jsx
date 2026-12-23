@@ -11,10 +11,13 @@ import { projekteLage } from "../lage1223.js";
 let handBewegt = false;
 const wache = () => { handBewegt = false; const f = () => { handBewegt = true; }; for (const a of ["wheel", "touchmove", "keydown"]) window.addEventListener(a, f, { once: true, passive: true }); };
 /** Le projet s'ouvre, puis l'endroit du geste vient à l'écran dès qu'il est là ; une fois encore après, car la fiche se charge en plusieurs temps. */
+/** Les propositions d'Abruf vivent derrière un onglet du LV : il s'ouvre, comme au doigt. */
+const REITER = { "lv-abruf-vorschlaege-bereich": '[role="tab"][data-testid="trk-reiter-lose"], [role="tab"][data-testid^="nm-ansicht-los:"]' };
 const ort = (anker) => document.querySelector(`[data-anker="${anker}"], [data-testid="${anker}"]`);
 function hin(anker, bis = Date.now() + 5000, nochmal = true) {
   const el = ort(anker);
-  if (el) { const ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches; (el.closest(".sec") || el).scrollIntoView({ block: "start", behavior: ruhig || !nochmal ? "auto" : "smooth" }); if (nochmal) setTimeout(() => { const t = ort(anker); if (t && Math.abs(t.getBoundingClientRect().top) > window.innerHeight / 3 && !handBewegt) hin(anker, 0, false); }, 1200); return; }
+  if (el) { const ruhig = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches; (REITER[anker] ? el : el.closest(".sec") || el).scrollIntoView({ block: REITER[anker] ? "center" : "start", behavior: ruhig || !nochmal ? "auto" : "smooth" }); if (nochmal) setTimeout(() => { const t = ort(anker); if (t && Math.abs(t.getBoundingClientRect().top) > window.innerHeight / 3 && !handBewegt) hin(anker, 0, false); }, 1200); return; }
+  const reiter = REITER[anker] && document.querySelector(REITER[anker]); if (reiter && reiter.getAttribute("aria-selected") !== "true") reiter.click();
   if (Date.now() < bis) setTimeout(() => hin(anker, bis), 150);
 }
 

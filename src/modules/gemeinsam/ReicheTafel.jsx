@@ -40,12 +40,12 @@ function Punkt({ p, erst }) {
 export default function ReicheTafel({ titel, satz, punkte = [], hinweis = "", leer = "", anker }) {
   const [alle, setAlle] = useState(false); const sicht = alle ? punkte : punkte.slice(0, ERST_ZEIGEN);
   return (
-    <section className="sec rt" data-anker={anker} data-zahl={punkte.length} aria-label={tt(titel)}>
+    <section className="sec" data-anker={anker} data-zahl={punkte.length} aria-label={tt(titel)}><div className="sec-b rt">
       <p className="rt-satz">{tt(satz)}</p>
       {hinweis && <p className="rt-hinweis" role="status">{tt(hinweis)}</p>}
       {!punkte.length && leer && <p className="rt-hinweis">{tt(leer)}</p>}
       {GRUPPEN.map(([g, wort]) => { const l = sicht.filter((p) => p.gruppe === g); return l.length ? <div key={g} className="rt-gruppe"><h3>{tt(wort)} <span className="tnum">{punkte.filter((p) => p.gruppe === g).length}</span></h3><ul>{l.map((p) => <Punkt key={p.key} p={p} erst={p === punkte[0]} />)}</ul></div> : null; })}
       {punkte.length > ERST_ZEIGEN && <button type="button" className="linkbtn rt-alle no-print" aria-expanded={alle} onClick={() => setAlle((x) => !x)}>{alle ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (${punkte.length})`}</button>}
-    </section>
+    </div></section>
   );
 }

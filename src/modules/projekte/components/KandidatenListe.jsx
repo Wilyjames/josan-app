@@ -25,7 +25,7 @@ function Gruppe({ g, karte, alsEinen }) {
         {zeit && <span className="fns tnum">{zeit}</span>}
         <button type="button" className="btn-ghost sm no-print" aria-expanded={offen} onClick={() => setOffen((x) => !x)}>
           <span className="pj-rg-chev" aria-hidden="true" />{offen ? tt("Einzelne Schichten schließen") : tt("Einzelne Schichten zeigen")}</button>
-        {alsEinen && <button type="button" className="btn-dark sm no-print" data-anker="projekte.nachtrag-gruppe" disabled={laeuft}
+        {alsEinen && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.nachtrag-gruppe" disabled={laeuft}
           onClick={async () => { setLaeuft(true); try { await alsEinen(g); } finally { setLaeuft(false); } }}>
           <LinienIcon name="waage" size={16} />{`${g.anzahl} ${tt("Schichten als einen Nachtrag erfassen")}`}</button>}
       </div>

@@ -1,5 +1,5 @@
 /* INFO-STANDARD · la tafel de tête d'un module (K11). Jetons de la maison, 1px pour la seule ligne. */
-.rt{display:grid;gap:var(--sp-3);padding:var(--sp-4);min-width:0}
+.rt{display:grid;gap:var(--sp-3);min-width:0}
 .rt p,.rt h3,.rt ul,.rt dl{margin:0;padding:0}
 .rt ul{list-style:none;display:grid;min-width:0}
 .rt-satz{font-size:var(--fs-lg);font-weight:700;line-height:1.4;color:var(--tinte);overflow-wrap:anywhere}
