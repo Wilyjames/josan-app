@@ -35,6 +35,9 @@ function einzeilig(doc, text, maxW, fs, minFs) {
   return t;
 }
 
+/** A6 23.12 — un montant ne se coupe pas entre le chiffre et « € » / « % » : l'espace devient insécable, la colonne garde sa place. */
+export const betragGanz = (z) => (typeof z === "string" ? z.replace(/(\d) (?=[€%](?:\s|$))/g, "$1\u00A0") : z);
+
 /** Zeichnet Kopfband (+ Meta auf Seite 1) und Fußzeile auf EINE Seite. */
 function rahmen(doc, dok, seite, gesamt, logoBild) {
   const W = doc.internal.pageSize.getWidth();
@@ -382,8 +385,8 @@ export async function baueDokument(dok) {
       autoTable(doc, {
         startY: y,
         head: [block.kopf],
-        body: block.zeilen.length ? block.zeilen : [block.kopf.map(() => "—")],
-        foot: block.summe ? [block.summe] : undefined,
+        body: block.zeilen.length ? block.zeilen.map((z) => z.map(betragGanz)) : [block.kopf.map(() => "—")],
+        foot: block.summe ? [block.summe.map(betragGanz)] : undefined,
         margin: { left: M, right: M, top: marginTopCont, bottom: FUSS_RES + 6 },
         tableWidth: contentW,
         styles: {
