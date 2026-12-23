@@ -342,17 +342,17 @@
     [
      1,
      65,
-     "Seaux « ohne Baustelle » (mindest, kategorien, buero, gemeinkosten, offen, azk) calculés par les portes de la paie (mindestAusGeld, kategorienAusDaten, bueroLohnMonat, azkAuszahlungStatistik) ; lohnPforteMarkiert marque les Schichten non payées ; tageDerPeriode, ohneBaustelleVon. Calcul pur."
+     "Seaux « ohne Baustelle » (mindest, kategorien, buero, gemeinkosten, offen, azk) calculés par les portes de la paie (mindestAusGeld, kategorienAusDaten, bueroLohnMonat, azkAuszahlungStatistik) ; lohnPforteMarkiert marque les Schichten non payées ; tageDerPeriode, ohneBaustelleVon. Calcul pur. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      66,
      170,
-     "firmenSeaue (l.67) : plancher Mindestlohn, absences payées par fiche (firmenFichenGleichName sous lohn:gruppe_maid_1122), coût Büro avec borne du fixe (fixAbMonat), AZK des mois clos ; mitFirmenKosten ajoute les seaux au total de l'entreprise sans toucher aux lignes de chantier. Aucune écriture."
+     "firmenSeaue (l.67) : plancher Mindestlohn, absences payées par fiche (firmenFichenGleichName sous lohn:gruppe_maid_1122), coût Büro avec borne du fixe (fixAbMonat), AZK des mois clos ; mitFirmenKosten ajoute les seaux au total de l'entreprise sans toucher aux lignes de chantier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
      334,
-     "kostenPositionenFuer (mémo par geld/st/horizon), rentabilitaetGesamt, lohnDatenFehlenIn, lohnOhneSatz, mitFirmenSeaue, firmenErgebnis/ergebnisAusGeld/firmenErgebnisse (une seule règle pour Statistik, Cockpit GF et Finanzen), kostenPostenAus, mitLohnAgregat, ohneLohnKeinGewinn, baustellenVerdikt. Logique pure, aucune écriture."
+     "kostenPositionenFuer (mémo par geld/st/horizon), rentabilitaetGesamt, lohnDatenFehlenIn, lohnOhneSatz, mitFirmenSeaue, firmenErgebnis/ergebnisAusGeld/firmenErgebnisse (une seule règle pour Statistik, Cockpit GF et Finanzen), kostenPostenAus, mitLohnAgregat, ohneLohnKeinGewinn, baustellenVerdikt. Logique pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
