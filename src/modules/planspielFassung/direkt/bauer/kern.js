@@ -21,17 +21,18 @@ export const weltRoh = (K) => K.einmal('kern:roh', async () => {
 })
 
 export const teil = {
-  name: 'kern', braucht: ['IQ', 'APPSTAND', 'D1', 'KENN'], gern: ['FAELLE', 'WIRT'], liefert: ['Z_kern'],
+  name: 'kern', braucht: ['IQ', 'APPSTAND', 'D1', 'KENN'], gern: ['FAELLE', 'KOSTENWELT', 'WIRT'], liefert: ['Z_kern'],
   // la semaine, les personnes et les coûts arrivent par ce qu'il lui faut ; ici ce qu'il lit lui-même : les clés, les Tankanfragen, les contrats, et l'heure
   tabellen: ['app_config', 'app_state#state:fuelreq', 'app_state#state:projekte', 'kraftstoff_kv_eintraege', 'statistik_kv_eintraege', 'uhr'],
   async rechne(K) {
     const [roh, st, geld, tol, zeit, karte] = await Promise.all([weltRoh(K), import('../../../../lib/storage.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../kraftstoff/wegToleranz.js'), import('../../../v2/kern/zeit.js'), import('../../../../lib/schalterKarte.js')])
     const darf = geld.betraegeSicht(K.profil).darf   // les prix du contrat et les coûts : seulement avec le droit aux montants, comme dans l'app
-    const [T, V] = await Promise.all([lies(st, 'state:fuelreq'), darf ? lies(st, 'state:projekte') : { wert: null, gefallen: false }]), tank = T.wert, projekte = V.wert, wirt = darf && K.werte.has('WIRT') ? K.werte.get('WIRT') : null
+    const kosten = K.werte.has('KOSTENWELT') ? K.werte.get('KOSTENWELT') : null, NICHTS = { wert: null, gefallen: false }   // le Teil « kosten » a déjà tout lu : ces lectures ne servent que sans lui
+    const [T, V] = kosten ? [NICHTS, NICHTS] : await Promise.all([lies(st, 'state:fuelreq'), darf ? lies(st, 'state:projekte') : NICHTS]), tank = T.wert, projekte = V.wert, wirt = darf && K.werte.has('WIRT') ? K.werte.get('WIRT') : null
     const jetzt = Math.floor(K.jetzt / 60000), sd = roh.stand.sd || {}, zahl = (x) => (x == null || x === '' || !Number.isFinite(Number(x)) ? null : Number(x))
     const faelle = kernFaelle({ faelle: K.werte.has('FAELLE') ? K.werte.get('FAELLE') : null, welt: roh.welt, wk: roh.wk, heute: K.heute, sonntag: zeit.plusTage(K.montag, 6), jetzt, tagVon: zeit.tagVon })
     const mitSchalter = { ...roh, nichtGelesen: [...roh.nichtGelesen, ...(T.gefallen ? ['Entfernungen'] : []), ...(V.gefallen ? ['Verträge'] : [])], welt: { ...roh.welt, schalter: kernSchalter(karte.readFromKarte()) } }
     return { Z_kern: kernWelt(mitSchalter, { heute: K.heute, jetzt, wk: roh.wk, haeuser: K.D1, kennung: K.KENN, stamm: K.IQ.mitarbeiter, anfragen: tank && tank.anfragen, projekte, karten: wirt && wirt.bild ? wirt.bild.projekte : null,
-      tarif: { verbrauch: zahl(sd.verbrauch), preis: zahl(sd.preis), toleranz: tol.wegToleranzWert((tank && tank.verbrauchRegeln) || {}) }, faelle: (k) => faelleKurz(faelle, k) }) }
+      tarif: { verbrauch: zahl(sd.verbrauch), preis: zahl(sd.preis), toleranz: tol.wegToleranzWert((tank && tank.verbrauchRegeln) || {}) }, kosten, faelle: (k) => faelleKurz(faelle, k) }) }
   },
 }
