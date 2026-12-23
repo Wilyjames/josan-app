@@ -5,7 +5,7 @@
 //  Le seul geste — reprendre la proposition comme Soll général — passe par zwilling_leitstand_soll_setzen (droit vérifié
 //  côté serveur) et n'est offert qu'à qui peut régler (darf). Rien n'est appliqué seul.
 // ============================================================
-import { useMemo, useState } from "react";
+import { leerSatz, QUELLE as GELESEN } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";

@@ -61,7 +61,7 @@
 //    .fall.neubewertung, .fall.neubewertung.historie, .fall.neubewertung.ungeprueft
 // ============================================================
 import { fahrtMitStandard } from "../../standardwerte/katalog.js"; import { useStandardwerte } from "../../standardwerte/repository.js";   // C2-EINSTELLEN W8
-import { zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { zahlOderStrich, leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { memo, useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { anreiseAbreise, dossierMitVorabend, angebotAnlegbar, unterkunftAusAngebot } from "../angebotZurUnterkunft.js"; import { unterkunftRepository } from "../repository.js"; import { frage } from "../../../lib/frage.js";   // M1.ba-01 12.11 · T42
 import { FALL_SEITE, FALL_GESTEN, fallGleich } from "../fallListe.js";   // perf 03.11 : la liste des cas
 import { useQuery } from "@tanstack/react-query";
@@ -1528,7 +1528,7 @@ export default function UnterkunftEntscheidung({
 
       {!dossiers.length && (
         <LeerOderFehlerSchalter quelle={UNTERKUNFT_ENTSCHEIDUNG_KEY}><PlanNichtGelesen weeks={weeks} className="empty"><div className="empty" data-anker="unterkunft-entscheidung.leer">
-          {tt("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.")}
+          {tt(leerSatz("Kein geplanter Einsatz, für den eine Unterkunft zu prüfen wäre.", QUELLE.unterkunft))}
         </div></PlanNichtGelesen></LeerOderFehlerSchalter>
       )}
 

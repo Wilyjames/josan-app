@@ -181,7 +181,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
   return (
     <section className="sec" data-anker="einsatzfreigaben">
       <div className="sec-h"><span className="sec-n">{secIkone("⚖")}</span>
-        <span className="sec-t">{tt("EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT")} ({offen.length})</span>
+        <span className="sec-t">{tt("EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT")} ({zahlOderStrich(offen.length, QUELLE.abwesend)})</span>
       </div>
       <div className="sec-b">
         <div className="hint">{/* AUD-D06-G2-003 (04.11.2026) : le texte nommait la Verwaltung même quand le Teamleiter avait approuvé */}{tt("Der Urlaub ist genehmigt (Tage abgezogen). Ob der Mitarbeiter WIRKLICH aus seinen geplanten Schichten geht, entscheidet die Einsatzleitung — sie weiß, ob die Baustelle ohne ihn hält. Bis dahin bleibt die Schicht unverändert stehen.")}</div>
@@ -412,7 +412,7 @@ function AuFehlt({ antraege, setAntraege, toast, akteur, heuteTag = "" }) {
   return (
     <section data-anker="einsatzleiter-antr-au-fehlt" className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("📎")}</span>
-        <span className="sec-t">{tt("KRANKMELDUNG OHNE AU-BESCHEINIGUNG")} ({offen.length})</span></div>
+        <span className="sec-t">{tt("KRANKMELDUNG OHNE AU-BESCHEINIGUNG")} ({zahlOderStrich(offen.length, QUELLE.abwesend)})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist.")}</div>
         {offen.map((f) => (
@@ -535,7 +535,7 @@ export default function AbwesenheitenView({ antraege, verf, data, drole, akteur,
         <div className="sec-b">
           <div className="hint">{tt("Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen).")}</div>
           <div className="abw-heute">
-            <b>{tt("Heute abwesend")} ({zahlOderStrich(heute.length, "state:antraege")}):</b>
+            <b>{tt("Heute abwesend")} ({zahlOderStrich(heute.length, QUELLE.abwesend)}):</b>
             {!heute.length && abwUngelesen ? <span role="status">{tt("nicht gelesen — die Abwesenheiten konnten nicht geladen werden")}</span> : !heute.length && <span className="abw-alle-da">{tt("niemand — alle an Bord")} 💪</span>}
             {heute.map((h) => (
               <span key={h.name} className="abw-chip">{ART_IC[h.art] || "•"} {h.name}</span>))}

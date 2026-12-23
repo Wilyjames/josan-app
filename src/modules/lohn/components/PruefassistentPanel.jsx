@@ -127,7 +127,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     const vergangen = vergangeneMonate({ vormonate, statusMap, sd, heute, offenIm });
     return { zeilen, punkte, kopf, res, monat, sd, heute, offen, pruefung, gedaechtnis, vergangen, orte: gedaechtnisOrte([{ monat, zeilen, res, offen }, ...vergangen]) };
   }, [smart, vormonate, statusMap, sd, heute, offenIm, offen, pruefung, gedaechtnis, zeilen, punkte, kopf, res, monat]);
-  const nichtVoll = !luecke && nichtAllesGeladen() && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
+  const nichtVoll = !luecke && nichtAllesGeladen(QUELLE.lohn) && blocker.gesamt === 0;   /* MA-3 23.12 : aus nicht gelesenen Daten folgt kein « abschlussbereit » */ const bereit = blocker.gesamt === 0;
 
   return (
     // 05.09.2026 — `lohn-pruef` n'est qu'un ANCRAGE de territoire (`sec` reste
@@ -166,14 +166,14 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
             l'écart au mois précédent. Trois chiffres, pas un tableau. */}
         <div className="kf-zahlen" style={{ marginTop: 10 }}>
-          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto))}</b>
+          <div className="kf-zahl"><b className="tnum">{zahlOderStrich(euroDe(sim.brutto), QUELLE.lohn)}</b>
             <span>{tt("Brutto gesamt")}</span></div>
-          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h")}</b>
+          <div className="kf-zahl" data-anker="lohn-pa-stunden"><b className="tnum">{zahlOderStrich(zahlDe(sim.stunden) + " h", QUELLE.lohn)}</b>
             <span>{tt("Stunden")}</span>{sim.abwesenheitStunden > 0 && <small className="tnum">+ {zahlDe(sim.abwesenheitStunden)} h {tt("bezahlte Abwesenheit")}</small>}</div>
           {/* S08 — la tuile reste a l'ecran meme a 0 : c'est le passage de 1 a
               0 qui se mesure, et un chiffre qui s'efface ne se lit pas. */}
           <div className="kf-zahl"><b className={"tnum " + (blocker.ohneSatz > 0 ? "red" : "")}>
-            {zahlOderStrich(blocker.ohneSatz)}</b>
+            {zahlOderStrich(blocker.ohneSatz, QUELLE.lohn)}</b>
             <span>{tt("Null-Euro-Schicht")}</span></div>
           {/* n°72 — Proprietaire : « on doit voir le montant général ET le montant
               avec les Abzüge ». Les deux retenues se coupent au même endroit

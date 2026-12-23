@@ -75,8 +75,8 @@ export function ZpHeld({ wert = null, einheit = "", label = "", ton = undefined,
 
 export const ZpZahlen = ({ children, label = undefined }) => <ul className="zp-zahlen" aria-label={label}>{children}</ul>;
 /** Une tuile chiffrée. wert null = « nicht gemessen » en pointillés, jamais 0. */
-export function ZpZahl({ label, wert = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined, ziel = undefined }) {
-  const gemessen = wert != null && wert !== "";
+export function ZpZahl({ label, wert: wertRoh = null, einheit = "", fuss = "", ton = undefined, ungefaehr = false, anker = undefined, ziel = undefined }) {
+  const wert = zahlOderStrich(wertRoh) === wertRoh ? wertRoh : null, gemessen = wert != null && wert !== "";
   return (
     <li className="zp-zahl" data-ton={gemessen ? ton : "ungemessen"} data-anker={anker}>
       <span>{label}</span>

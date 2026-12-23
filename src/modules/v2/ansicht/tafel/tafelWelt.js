@@ -10,7 +10,7 @@
 //  ABSENTE → la ligne dit « nicht gelesen ». Aucun nom de Mitarbeiter, aucune ville, aucun montant de paie, aucun motif
 //  d'absence : le tableau ne compte que des heures et des unités.
 // ============================================================
-import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres)
+import { zahlOderStrich, QUELLE } from "../../../../lib/planUngelesen.js"; import { kennzahlenTafel } from "../../modell/tafel64.js"; export { distinkteStunden } from "../../modell/distinkt67.js";   // K-CONCEPT-TAFEL T2 : le moteur 6.7 pour tafelZusatz/distinktKlick.js (seul tafel/ importe les modules de chiffres)
 import { qualifizieren, qualifizierenText, gemeinsamTragfaehig, STANDARD_FRISCHE } from "../../modell/achsen62.js";
 import { FRISCHE_TEXT, frische } from "../../modell/messung.js";
 import { FELD_JE_QUELLE } from "../../anschluss/quellenZeit.js";   // C2 I148l : le champ du relais de chaque source
@@ -124,7 +124,7 @@ export function tafelBild(quelle = {}, { luecke = false, umfang54 = false, quell
   // C2 I148l : `quellenFrische` true seulement si fix:v2_tafel_quellen_frische_1219 est « an » ; sinon les puces d'avant.
   const quellen = quellenFrische === true ? quellenStand(verdikte, quelle.quellen, { zeiten: quelle.zeiten, gelesenAm, jetzt }) : quellenBasis;
   const gelesen = quellenBasis.filter((q) => q.frische === "frisch").map((q) => q.k);
-  const umfang = quelle.kopie ? "Kopie 17.2 · alle Daten erfunden" : `${verdikte.length} ${verdikte.length === 1 ? "Einsatz" : "Einsätze"} dieser Woche (gelesener Umfang)`;
+  const umfang = quelle.kopie ? "Kopie 17.2 · alle Daten erfunden" : `${zahlOderStrich(verdikte.length, QUELLE.plan)} ${verdikte.length === 1 ? "Einsatz" : "Einsätze"} dieser Woche (gelesener Umfang)`;
   const stand = quelle.stand ? String(quelle.stand) : null;
   const achsen = t.prozente.map((z) => {
     const gemessen = z.zustand === "gemessen";

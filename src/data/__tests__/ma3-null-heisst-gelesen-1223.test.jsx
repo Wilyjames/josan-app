@@ -35,3 +35,10 @@ describe("eine Lesung ist gefallen", () => {
     expect(berichteLibell({ erfasst: 0, gesamt: 12 }).zahl).toBe("nicht gemessen");
   });
 });
+it("Unterkunft : ohne gelesenen Plan nie « Buchung beenden? »", async () => {
+  const { default: Panel } = await import("../../modules/zwillingRegler/verhalten/UnterkunftZwilling.jsx");
+  const { QueryClientProvider } = await import("@tanstack/react-query"); const { queryClient } = await import("../queryClient.js");
+  const u = [{ id: "u1", name: "Haus Übung", plaetze: 2, belegung: [{ id: "b1", name: "Elif Übungsberg", maId: "x", von: "2026-12-01", bis: "" }], belegungen: [{ id: "b1", name: "Elif Übungsberg", maId: "x", von: "2026-12-01", bis: "" }] }];
+  const h = () => renderToStaticMarkup(<QueryClientProvider client={queryClient}><Panel an unterkuenfte={u} weeks={[]} heute="2026-12-23" /></QueryClientProvider>);
+  expect(h()).toContain("Buchung beenden?"); leseFehlerMelden("plan:index", new Error("503")); expect(h()).toBe("");
+});

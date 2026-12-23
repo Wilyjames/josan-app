@@ -296,7 +296,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
       <div className="vw-grid2" data-anker="verwaltung-radare-dokumente">
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚫")}</span>
-            <span className="sec-t">{tt("WER IST NICHT PLANBAR")} (<GeleseneZahl n={gesperrt.length} quelle={VW_PERSON_KEYS} />)</span></div>
+            <span className="sec-t">{tt("WER IST NICHT PLANBAR")} (<GeleseneZahl n={zahlOderStrich(gesperrt.length, QUELLE.personal)} quelle={VW_PERSON_KEYS} />)</span></div>
           <div className="sec-b">
             {/* 05.09.2026, premium — UN ETAT VIDE EST UNE FORME, PAS UNE PHRASE
                 PERDUE. Le mot ne change pas (meme clef tt) : il prend le cadre
@@ -362,7 +362,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 
         <section className="sec" data-anker="dokumente.bald">
           <div className="sec-h"><span className="sec-n">{secIkone("⏳")}</span>
-            <span className="sec-t">{tt(baldAb.some((d) => d.status === "abgelaufen") ? "ABGELAUFEN ODER BALD ABLAUFEND" : "LÄUFT DEMNÄCHST AB")} (<GeleseneZahl n={baldAb.length} quelle={VW_PERSON_KEYS} />)</span></div>
+            <span className="sec-t">{tt(baldAb.some((d) => d.status === "abgelaufen") ? "ABGELAUFEN ODER BALD ABLAUFEND" : "LÄUFT DEMNÄCHST AB")} (<GeleseneZahl n={zahlOderStrich(baldAb.length, QUELLE.personal)} quelle={VW_PERSON_KEYS} />)</span></div>
           <div className="sec-b">
             {!baldAb.length && <VwLeer ic="⏳" text="Kein Dokument in der Warnfenster-Zone (J-30/J-7)." />}
             <div className="kf-liste">
@@ -745,7 +745,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🗂️")}</span>
-        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={vw.dokumentTypen.length} quelle={VERWALTUNG_KEY} />)</span>
+        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={zahlOderStrich(vw.dokumentTypen.length, QUELLE.personal)} quelle={VERWALTUNG_KEY} />)</span>
         <span className="grow" />
         {!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,
@@ -1560,7 +1560,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
   return (
     <section data-anker="schulungen" className="sec rf-personal-root rf-personal-schulungen">
       <div className="sec-h"><span className="sec-n">{secIkone("🎓")}</span>
-        <span className="sec-t">{tt("AUSBILDUNG & SCHULUNGEN")} ({list.length})</span>
+        <span className="sec-t">{tt("AUSBILDUNG & SCHULUNGEN")} ({zahlOderStrich(list.length, QUELLE.personal)})</span>
         {/* §72 — ce qui reste DEVANT : la liste mélangeait passé et avenir. */}
         {kommend > 0 && <span className="kf-chip blau" style={{ marginLeft: 8 }}>
           {kommend} {tt("kommend")}</span>}
@@ -2258,7 +2258,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
   return (
     <section className="sec kos-bereich">
       <div className="sec-h"><span className="sec-n">{secIkone("💶")}</span>
-        <span className="sec-t">{tt("KOSTEN")} ({vw.kostenPositionen.length})</span>
+        <span className="sec-t">{tt("KOSTEN")} ({zahlOderStrich(vw.kostenPositionen.length, QUELLE.personal)})</span>
         <span className="grow" />
         {!form && !wacheFehler && <button className="btn-ghost sm no-print kos-akt"
           onClick={() => setForm({ kategorie: "steuern", kategorieFrei: "", bezeichnung: "", betrag: "", datum: "", baustelle: "", fahrzeugId: "", mitarbeiterId: "", verteilungsregel: "pro_kopf_tag", dateiId: null, fname: null })}>＋ {tt("Kostenposition")}</button>}
@@ -2277,7 +2277,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
         <div className="kf-lt-betraege kos-summen">
           <div className="kf-lt-b frei">
             <span className="lbl">{tt("Gesamt")}</span>
-            <b className="tnum">{euro(summe)}</b>
+            <b className="tnum">{zahlOderStrich(euro(summe), QUELLE.kosten)}</b>
             <span className="fns">{zahlOderStrich(rows.length)} {tt("Einträge")}</span>
           </div>
           {Object.entries(nachKat).map(([k, v]) => (
@@ -2561,7 +2561,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
     <div className="kf-lt">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🔒")}</span>
-          <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({docs.length})</span>
+          <span className="sec-t">{tt("MEDIZINISCHE UNTERLAGEN")} ({zahlOderStrich(docs.length, QUELLE.personal)})</span>
           <span className="grow" />
           {!form && !wacheFehler && medTypen.length > 0 && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }} data-anker="verwaltung-medizinisch-hochladen"
             onClick={() => setForm({ mitarbeiterId: "", typId: "", ausgestelltAm: "", ablaufAm: "", dateiId: null, fname: null, notiz: "" })}>＋ {tt("Hochladen")}</button>}
@@ -2660,7 +2660,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
       {/* Zugriffsprotokoll (DSGVO) */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📋")}</span>
-          <span className="sec-t">{tt("ZUGRIFFSPROTOKOLL")} ({vw.medizinischZugriffe.length})</span></div>
+          <span className="sec-t">{tt("ZUGRIFFSPROTOKOLL")} ({zahlOderStrich(vw.medizinischZugriffe.length, QUELLE.personal)})</span></div>
         <div className="sec-b">
           {!vw.medizinischZugriffe.length && <VwLeer ic="📋" text="Noch kein protokollierter Zugriff." />}
           <div className="table-scroll ts-karten">
@@ -2769,7 +2769,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       {/* --- Radar Unterbestand --- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("⚠")}</span>
-          <span className="sec-t">{tt("PSA UNTER MINDESTBESTAND")} ({unterMindest.length})</span></div>
+          <span className="sec-t">{tt("PSA UNTER MINDESTBESTAND")} ({zahlOderStrich(unterMindest.length, QUELLE.personal)})</span></div>
         <div className="sec-b">
           {!unterMindest.length && <VwLeer ic="✓" text={artikel.length ? "Alle PSA-Artikel über dem Mindestbestand." : "Noch kein PSA-Artikel erfasst — kein Bestand zu prüfen."} />}
           <div className="kf-liste">
@@ -2786,7 +2786,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       {/* --- Stock EPI --- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🦺")}</span>
-          <span className="sec-t">{tt("PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG)")} ({artikel.length})</span>
+          <span className="sec-t">{tt("PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG)")} ({zahlOderStrich(artikel.length, QUELLE.personal)})</span>
           <span className="grow" />
           {!artForm && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
             onClick={() => setArtForm({ name: "", groesse: "", einheit: "Stück", bestand: "", mindest: "" })}>＋ {tt("PSA-Artikel")}</button>}
@@ -2843,7 +2843,7 @@ export function PsaKleidungTab({ vw, toast, akteur, rolle = "", darfRueckweg = f
       {/* --- Bestellungen --- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("🛒")}</span>
-          <span className="sec-t" data-anker="psa.bestellungen">{tt("BESTELLUNGEN")} ({bestellungen.length})</span>
+          <span className="sec-t" data-anker="psa.bestellungen">{tt("BESTELLUNGEN")} ({zahlOderStrich(bestellungen.length, QUELLE.personal)})</span>
           <span className="grow" />
           {/* 17.09.2026 — L'ARTICLE NON PLUS NE SE CHOISIT PAS TOUT SEUL.
               Même leçon que le S21 du 05.09, deux écrans plus haut : le

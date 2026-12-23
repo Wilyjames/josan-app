@@ -17,7 +17,7 @@
 //  Le géocodage est celui de la maison (`adressePruefen`, lib/geo.js) : aucun
 //  service neuf ; un point trouvé est gardé avec l'adresse qu'il mesure.
 // ============================================================
-import { useMemo, useState, useRef, useEffect } from "react"; import { frage } from "../../lib/frage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { istBaustelleArchiviert, mitBaustelleArchiviert, ohneBaustelleArchiviert } from "../../lib/baustellenArchiv.js";   // audit 10.11 LN m1
+import { oderLuecke } from "../../lib/planUngelesen.js"; import { useMemo, useState, useRef, useEffect } from "react"; import { frage } from "../../lib/frage.js"; import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js"; import { istBaustelleArchiviert, mitBaustelleArchiviert, ohneBaustelleArchiviert } from "../../lib/baustellenArchiv.js";   // audit 10.11 LN m1
 import RueckgaengigLeiste, { useRueckgaengig } from "../rueckgaengig/RueckgaengigLeiste.jsx"; import { archivAngebot } from "./archivRueckgaengig.js";   // T29 12.11 : « Rückgängig » (8 s) derrière read_from["ui:toast_rueckgaengig"], AUS par défaut
 import { tt } from "../../i18n.js";
 import { heuteIso } from "../../lib/dates.js";
@@ -113,7 +113,7 @@ export default function BaustellenAdressenPanel({ weeks = [], stammdaten = {}, m
             <td data-lbl={tt("Prüfung")}><PruefZelle key={z.felder.text} zeile={z} darf={darf} schreiben={schreiben} /></td>
             <td className="r fns" data-lbl={tt("Einsätze")}><GeleseneZahl n={z.einsaetze} wochen={weeks} /></td><td data-lbl={tt("Archiv")}><button type="button" className="btn-ghost sm" data-testid="baustelle-archivieren" disabled={!darfArchiv} title={darfArchiv ? "" : tt("Archivieren dürfen nur Profile, die den Plan oder die Verwaltung schreiben.")} onClick={() => archivUmschalten(z.name)}>{istBaustelleArchiviert(stammdaten, z.name) ? `↩ ${tt("Zurückholen")}` : `🗄 ${tt("Archivieren")}`}</button></td>
           </tr>))}</tbody></table></div>
-        : <PlanNichtGelesen weeks={weeks} className="hint"><div className="hint">{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</div></PlanNichtGelesen>}
+        : <PlanNichtGelesen weeks={weeks} className="hint"><div className="hint">{tt(oderLuecke("Noch keine Baustellen — zuerst einen Einsatzplan importieren."))}</div></PlanNichtGelesen>}
     </div>
   );
 }

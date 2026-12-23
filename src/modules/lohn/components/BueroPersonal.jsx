@@ -19,7 +19,7 @@
 //  Schalter « nicht über die App abrechnen » (9′).
 //  Rechte aus EINER Quelle : `bueroPersonal.js` (wie am Server).
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   /* 11.11 · revue lohn2 Z-4 */ import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
+import { oderLuecke, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useMemo, useState } from "react"; import { ZAHL_UNLESBAR, zahlUnlesbar } from "./zahlLesbar.js";   /* 11.11 · revue lohn2 Z-4 */ import { aufFelderVerworfen } from "../../../lib/lohnsaetze.js";   // R355 : nie still verworfen
 import EinsatzbereichFeld from "./EinsatzbereichFeld.jsx"; import { baustellenPersonal } from "../../../lib/einsatzbereich.js";   // R355 (RETEST R1, #25 6481659420) : lohn stellt Baustelle ↔ Büro HIER um — lohn hat keine Ansicht `stamm`
 import { useQuery, useQueryClient } from "@tanstack/react-query"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import GeleseneZahl from "../../gemeinsam/GeleseneZahl.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";

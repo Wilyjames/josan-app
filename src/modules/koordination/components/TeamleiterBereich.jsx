@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { oderLuecke } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import { oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
@@ -294,7 +294,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
             rapport de chaque Abteilung. L'en-tete annoncait donc « (34) » au
             dessus de neuf lignes, et le bouton « Alle Berichte » n'expliquait
             pas l'ecart. Un compte nomme ce qu'on voit. */}
-        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({zeigen.length})</span>
+        <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({zahlOderStrich(zeigen.length, QUELLE.aufgaben)})</span>
         <span className="grow" />
         <button className="btn-ghost sm no-print" onClick={() => setAlle((o) => !o)}>
           {alle ? tt("Nur die letzten") : tt("Alle Berichte")}</button>
@@ -342,7 +342,7 @@ export function BerichteBlock({ ko, toast, akteur, drole = akteur, person = "" }
 
     <section data-anker="teamleiter-berichte-archiv" className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🗂")}</span>
-        <span className="sec-t">{tt("ARCHIV")} ({archiv.length})</span>
+        <span className="sec-t">{tt("ARCHIV")} ({zahlOderStrich(archiv.length, QUELLE.aufgaben)})</span>
         <span className="grow" />
         <button className="btn-ghost sm no-print" onClick={() => setArchivOffen((o) => !o)}>
           {archivOffen ? "▾ " + tt("Zuklappen") : "▸ " + tt("Aufklappen")}</button>
@@ -455,7 +455,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
 
       <section className="sec" data-anker={D4_ANKER.koordination}>
         <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gesamt})</span>
+          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({zahlOderStrich(radar.gesamt, QUELLE.aufgaben)})</span>
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
               <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
@@ -1100,7 +1100,7 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
       {ansicht === "kalender" && selIso &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">•</span>
-            <span className="sec-t">{tt("Aufgaben am")} {tagLbl(selIso)} ({tagListe.length})</span>
+            <span className="sec-t">{tt("Aufgaben am")} {tagLbl(selIso)} ({zahlOderStrich(tagListe.length, QUELLE.aufgaben)})</span>
             <span className="grow" />
             <button className="btn-ghost sm no-print" onClick={() => setSelIso(null)}>✕ {tt("Filter")}</button>
           </div>
@@ -1224,7 +1224,7 @@ export function ZielBlock({ titel, ziele, p, setStatus, loeschen, abschliessen, 
   return (
     <section className="sec">
       <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
-        <span className="sec-t">{tt(titel)} (<GeleseneZahl n={ziele.length} quelle={KOORD_KEY} />)</span>
+        <span className="sec-t">{tt(titel)} (<GeleseneZahl n={zahlOderStrich(ziele.length, QUELLE.aufgaben)} quelle={KOORD_KEY} />)</span>
         <span className="grow" />
         {p.quote != null && <span className={"kf-chip " + (p.quote >= 100 ? "gruen" : p.quote >= 50 ? "orange" : "rot")}>{p.erreicht}/{p.gesamt} · {p.quote}%</span>}
       </div>
@@ -1594,7 +1594,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
       return (
         <section className="sec" data-anker={D4_ANKER.abteilungen}>
           <div className="sec-h"><span className="sec-n">{secIkone("🏢")}</span>
-            <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zeilen.length})</span></div>
+            <span className="sec-t">{tt("ÜBERWACHUNG — ALLE ABTEILUNGEN")} ({zahlOderStrich(zeilen.length, QUELLE.aufgaben)})</span></div>
           <div className="sec-b">
             {!zeilen.length &&
               <LeerOderFehlerSchalter quelle={KOORD_KEY}><div className="empty">
@@ -1692,7 +1692,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
     })()}
     <section className="sec" data-anker={D4_ANKER.zugewiesen}>
       <div className="sec-h"><span className="sec-n">{secIkone("👁️")}</span>
-        <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({liste.length})</span></div>
+        <span className="sec-t">{tt("ÜBERWACHUNG — ZUGEWIESENE AUFGABEN")} ({zahlOderStrich(liste.length, QUELLE.aufgaben)})</span></div>
       <div className="sec-b">
         <div className="hint">{tt("Fortschritt der Aufgaben, die zugewiesen wurden: die Abteilung schlägt eine Organisation mit Frist vor, du akzeptierst — und überwachst bis alles erledigt ist.")}</div>
         {!liste.length &&
