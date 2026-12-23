@@ -377,9 +377,17 @@ export const AUTOMATIK_KOMPLEMENTE = Object.freeze({
   ]
 });
 
+/** A5 (23.12, clé glocke:erledigt_sieben_1223) : une sentinelle de plus derrière la même porte ; au plus une fois. */
+const ERLEDIGT = "<ErledigtWaechter weeks={data.weeks} msgs={msgs} antraege={props.antraege}/></AutomatikTor>";
+export function vorErledigt(pfad, quelle) {
+  if (!/legacy\/App\.jsx$/.test(pfad)) return quelle;
+  const n = quelle.split(ERLEDIGT).length - 1; if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : ErledigtWaechter trouvé ${n} fois`);
+  return quelle.replace(ERLEDIGT, "</AutomatikTor>");
+}
 /** Le fichier sans la porte des automates ; hors de la liste, ou texte d'hier : inchangé ; incomplet ou doublé : lève. */
 export function vorAutomatik(pfad, quelle) {
   const l = AUTOMATIK_KOMPLEMENTE[pfad]; if (!l) return quelle;
+  quelle = vorErledigt(pfad, quelle);
   const n = l.map(([neu]) => quelle.split(neu).length - 1);
   if (n.every((x) => x === 0)) return quelle;
   let s = quelle;

@@ -69,10 +69,12 @@ export function vonDerSeite(e, w = window) {
   try { return !!r && /^\/planspiel-fassung(\/|$)/.test(r.contentWindow.location.pathname); } catch { return false; }
 }
 export const antwort = (ruf, stand, satz = "") => ({ kanal: KANAL, v: VERSION, art: "stand", ruf: text(ruf, 80), stand, satz });
+/** Les phrases entières au début d'un texte ; « Std. » n'en finit pas une. Sans regard en arrière (lookbehind) : un iPhone d'avant iOS 16.4 ne lirait plus ce fichier du tout. */
+const ganzeSaetze = (t) => { const e = [...t.matchAll(/\.(?=\s+[A-ZÄÖÜ])/g)].map((m) => m.index).filter((i) => t.slice(Math.max(0, i - 3), i) !== "Std"); return e.length ? t.slice(0, e[e.length - 1] + 1) : ""; };
 /** Le chemin choisi et sa raison pour le journal des décisions (Verlauf) : les phrases avant la première énumération (« Davon … : Anna …, Ben … »), et le nom d'aucune personne. */
 export function wegFuerVerlauf(wahl) {
   const namen = [...new Set([...wahl.schichten.flatMap((s) => [...s.personen.map((p) => p.name), ...(s.fahrzeug ? [s.fahrzeug.fahrer] : [])]), ...wahl.faelltAus.map((x) => x.name)])].filter((n) => n.length > 2).sort((a, b) => b.length - a.length);
   const rein = (t) => namen.reduce((s, n) => s.split(n).join("die Person"), t);
-  const g = wahl.grund, k = g.indexOf(":"), kopf = k < 0 ? g : (/^.*(?<!Std)\.(?=\s+[A-ZÄÖÜ])/.exec(g.slice(0, k)) || [""])[0];
+  const g = wahl.grund, k = g.indexOf(":"), kopf = k < 0 ? g : ganzeSaetze(g.slice(0, k));
   return { titel: rein(wahl.titel), grund: rein(kopf) };
 }

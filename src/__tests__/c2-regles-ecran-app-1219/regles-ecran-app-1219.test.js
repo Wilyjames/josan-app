@@ -84,6 +84,25 @@ export function zeilePruefen(text, datei = "") {
 export const COMPTE1_TEXT = { "src/legacy/App.jsx": ['title={tt("Krankmeldung noch nicht entschieden — nur ein Hinweis, keine Sperre")}'] };
 export const ohneCompte1 = (z, d) => (COMPTE1_TEXT[d] || []).reduce((t, x) => t.replace(x, () => ""), z);
 
+/** 23.12 (h97b) — LA CHOSE, pas le motif d'une personne : un droit, un document, un écran ou une règle qui portent ce mot dans leur nom.
+ *  La règle protège la raison de l'absence de QUELQU'UN ; ces textes n'en disent aucune. Nommés à l'octet, un fichier ; le reste de la
+ *  ligne est jugé comme toujours, et un texte de plus reste rouge. */
+const H = "src/modules/planspiel1215/host/plan1222/heute/";
+export const SACHE_TEXT = {
+  "src/lib/assistent/wissen/fragen/folgen.js": ['"Den Urlaubsanspruch bei jeder Person eintragen."'],
+  [H + "titel1223.js"]: ['"Glocke: Krankmeldung fehlt"', '"Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage": "Krankmeldung ohne AU: Erinnerung nach 3, 7 und 14 Tagen"', '"Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen": "Urlaub oder Ausfall: passenden Ersatz zeigen"'],
+  [H + "worteTitel1223.js"]: ['"Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage": "Krankmeldung ohne Bescheinigung: Erinnerung nach 3, 7 und 14 Tagen"', '"Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen": "Urlaub oder Ausfall: beste Ersatzleute zuerst zeigen"', '"Urlaubsanspruch aus der Fiche übernehmen": "Urlaubsanspruch aus der Akte übernehmen"'],
+  // le compte (jours restants), jamais une absence ni sa raison
+  "src/modules/planspiel1215/lesen/innen/modell1222/domaenen/mitarbeiter.js": ['`Urlaub: ${NG}`', '`Urlaub: ${ZU}`', '`Urlaubsanspruch: ${LEER}`', '`Urlaub ${r.jahr}: noch ', '"Urlaubsanspruch eintragen"'],
+  "src/modules/planspielFassung/direkt/form/leerGrund.js": ["'Hierher kommen Krankheit, Panne und Planänderung, sobald sie eingetragen sind.'"],
+  "src/modules/projekte/lnVersand/LnVersandSchirm.jsx": ["Ist die zuständige Person im Urlaub oder krank und die Vertretung auch nicht bereit, sendet das LN-Management. Der genehmigte Urlaub wird von selbst gelesen"],
+  "src/modules/signale1216/signalStandard.js": ['urlaubverw: "Urlaub öffnen"'],
+  // l'écran où l'on décide, la sorte de papier qui attend : sans nom de personne
+  "src/modules/planspiel1215/host/plan1222/hand/handgriffe/buero.js": ['"Urlaub und Krankmeldung werden im Schirm „Anträge“ entschieden, dort wirkt die Entscheidung auch auf den Plan."'],
+  "src/modules/planspiel1215/lesen/innen/modell1222/domaenen/signale.js": ['"Urlaub"], [/krank/i, "Krankmeldung"]'],
+};
+export const ohneSache = (z, d) => (SACHE_TEXT[d] || []).reduce((t, x) => t.replace(x, () => "_"), z);
+
 const STAND = { dateien: [], c2: [], kandidaten: 0 };
 beforeAll(() => {
   STAND.dateien = alleDateien();
@@ -94,7 +113,7 @@ beforeAll(() => {
     STAND.kandidaten += treffer.length;
     if (!treffer.length || !c2.has(d)) continue;
     const autoren = blame(d);
-    for (const [i] of treffer) if (autoren[i] === "COMPTE2") { const e = zeilePruefen(ohneCompte1(zeilen[i], d), d); if (e.length) STAND.c2.push(`${d}:${i + 1} · ${e.join(" ; ")}`); }
+    for (const [i] of treffer) if (autoren[i] === "COMPTE2") { const e = zeilePruefen(ohneSache(ohneCompte1(zeilen[i], d), d), d); if (e.length) STAND.c2.push(`${d}:${i + 1} · ${e.join(" ; ")}`); }
   }
 }, 600000);
 
@@ -118,6 +137,14 @@ describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, l
         expect(zeilePruefen(ohneCompte1(`<i ${x}/><b>Krank</b>`, d), d)).toContain("R-motif");
         expect(zeilePruefen(ohneCompte1(`<i ${x}/>`, "src/x.jsx"), "src/x.jsx")).toContain("R-motif");
       }
+    }
+  });
+
+  it("les choses nommées existent une fois, et n'excusent qu'elles-mêmes", () => {
+    for (const [d, l] of Object.entries(SACHE_TEXT)) {
+      const s = fs.readFileSync(path.join(WURZEL, d), "utf8");
+      for (const x of l) expect(s.split(x).length - 1, x).toBe(1);
+      expect(zeilePruefen(ohneSache(`  a: ${l[0]}, b: "Krank gemeldet"`, d), d), d).toContain("R-motif");
     }
   });
 
