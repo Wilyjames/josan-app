@@ -1,0 +1,99 @@
+// ============================================================
+//  PLANSPIEL-FASSUNG · GESTE — L'OREILLE DE L'APP (clé planspiel:fassung_geste_1223). La page dit « In der App übernehmen » : ici le message
+//  est vérifié (vertrag.js), traduit en gestes (uebersetzen.js) et montré dans la vraie liste « Übernehmen » (plan1222/hand). Rien ne
+//  part avant le Ja d'un humain. La page apprend ce qui s'est passé ; la ville le voit par le direct.
+//  <dialog> : passe devant le cadre, même en plein écran, tient le focus, et la ville dessous ne bouge pas.
+// ============================================================
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { Blatt, Teil, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
+import { PLAN_DESIGN_CSS } from "../../planspiel1215/host/plan1222/design/stil.js";
+import { ALTBAU_CSS } from "../../planspiel1215/host/plan1222/design/altbau.css.js";
+import { handStilSetzen } from "../../planspiel1215/host/plan1222/hand/stil.js";
+import HandUebernehmen from "../../planspiel1215/host/plan1222/hand/HandUebernehmen.jsx";
+import { echtePorten } from "../../planspiel1215/host/plan1222/hand/porten.js";
+import { wahlLesen, ablageNehmen, vonDerSeite, antwort, KANAL, AN_MARKE } from "./vertrag.js";
+import { uebersetzen } from "./uebersetzen.js";
+
+// les jetons et les pièces de design/, sans la retouche de l'ancienne ville (ALTBAU) : cette clé ne change rien autour de la feuille
+const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.length)}
+.pfg-dialog{border:0;padding:0;margin:auto;background:transparent;color:inherit;width:min(46rem,calc(100vw - 1.5rem));max-width:none;max-height:calc(100dvh - 1.5rem);overflow:visible}
+.pfg-dialog[open]{display:flex}
+.pfg-dialog::backdrop{background:rgb(4 12 20 / .72)}
+.pfg-dialog>.psd-wurzel{display:flex;flex:1 1 auto;min-width:0;max-height:inherit;background:transparent}
+.pfg-dialog .psd-blatt{flex:1 1 auto}
+.pfg-selbst{list-style:none;margin:0;padding:0}
+`;
+const zahl = (n) => (n === 1 ? "1 Schritt" : `${n} Schritte`);
+
+/** Ce que l'app ne fait pas toute seule : la raison, et le vrai écran. */
+function Selbst({ liste, porten }) {
+  const [nein, setNein] = useState(-1);
+  const auf = (z, i) => { const f = porten.fenster(); if (!f || typeof f.ziel !== "function" || f.ziel(z) === false) setNein(i); };
+  return <Teil titel={`${zahl(liste.length)} von Hand`}><ul className="pfg-selbst" data-geste-selbst="">{liste.map((s, i) => (
+    <li className="hd-pas" key={`${s.text}|${i}`}><strong>{s.text}</strong><p className="hd-grund">{s.grund}</p>
+      <Gesten><Knopf onClick={() => auf(s.ziel, i)}>{s.ziel.view === "plan" ? "Im Wochenplan öffnen" : "Fahrzeuge öffnen"}</Knopf>{nein === i ? <span role="status">Dieser Schirm ist für dein Profil nicht offen.</span> : null}</Gesten></li>))}</ul></Teil>;
+}
+
+export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
+  const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
+  const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
+  useEffect(() => { handStilSetzen(); const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
+  useEffect(() => { let lebt = true; uebersetzen(wahl, porten).then((r) => { if (lebt) setDa(r); }, (e) => { console.warn("[geste]", e); if (lebt) setDa({ nichtGelesen: "Der Stand der App konnte nicht gelesen werden.", aktionen: [], selbst: [] }); }); return () => { lebt = false; }; }, [wahl, porten, nr]);
+  // l'app vient de s'ouvrir (retour de la page pleine) : ses semaines arrivent encore, on relit quelques fois avant de le dire
+  const wartet = !!da && !!da.nichtGelesen && nr < 8;
+  useEffect(() => { if (!wartet) return undefined; const t = setTimeout(() => { setDa(null); setNr((n) => n + 1); }, 1000); return () => clearTimeout(t); }, [wartet, nr]);
+  const neu = () => { setDa(null); setNr((n) => n + 1); };
+  // pendant l'exécution, Escape ne ferme pas : le résultat et son « Rückgängig » seraient perdus
+  const abbrechen = (e) => { e.preventDefault(); if (!ref.current || !ref.current.querySelector('[data-hand="liste"][aria-busy="true"]')) onZu(); };
+  const fertig = (erg) => onStand(["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", erg.satz || "");
+  const zuKnopf = <Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>;
+  return createPortal(
+    <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
+      <style>{CSS}</style>
+      <div className="psd-wurzel" data-nacht="">
+        <Blatt titel={wahl.titel} unter="Aus dem Planspiel" onZu={onZu} fuss={da && !da.aktionen.length ? zuKnopf : null}>
+          {wahl.grund ? <Teil titel="Warum"><p className="hd-neben">{wahl.grund}</p></Teil> : null}
+          {!da || wartet ? <Laden>Der Stand der App wird gelesen …</Laden>
+            : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
+              : <>
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={onZu} porten={porten} eingebettet />
+                  : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
+                {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
+                {da.planOffen ? <p className="hd-neben">Der Plan dieser Woche wird noch nicht gesendet: Erst müssen die Schritte von Hand fertig sein.</p> : null}
+              </>}
+        </Blatt>
+      </div>
+    </dialog>, document.body);
+}
+
+/** Écoute la page ; une seule liste à la fois. */
+export default function GesteEmpfang({ porten = null }) {
+  const [auf, setAuf] = useState(null), offen = useRef(null), stand = useRef("");
+  const melden = useCallback((an, ruf, st, satz) => { stand.current = st; try { if (an) an.postMessage(antwort(ruf, st, satz), window.location.origin); } catch { /* la page est partie : l'app garde son propre résultat */ } }, []);
+  const oeffnen = useCallback((r, an) => { const x = { ...(r.ok ? { wahl: r.wahl } : { nein: r.grund }), an, ruf: r.ok ? r.wahl.ruf : "" }; offen.current = x; setAuf(x); if (r.ok) melden(an, x.ruf, "offen", "Die Liste ist in der App offen. Noch ist nichts passiert."); }, [melden]);
+  useEffect(() => {
+    const hoeren = (e) => {
+      if (!e.data || e.data.kanal !== KANAL || e.data.art !== "uebernehmen" || !vonDerSeite(e)) return;
+      const r = wahlLesen(e.data), ruf = typeof e.data.ruf === "string" ? e.data.ruf : "";
+      if (offen.current) return void e.source.postMessage(antwort(ruf, "abgelehnt", "In der App ist schon eine Liste offen. Bitte zuerst dort abschließen."), window.location.origin);
+      if (!r.ok) return void e.source.postMessage(antwort(ruf, "abgelehnt", r.grund), window.location.origin);
+      oeffnen(r, e.source);
+    };
+    window.addEventListener("message", hoeren);
+    let sp; try { sp = window.sessionStorage; } catch { sp = null; }
+    try { if (sp) sp.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- une boîte du navigateur, lue une fois au montage
+    const r = sp && ablageNehmen(sp); if (r) oeffnen(r, null);   // la page pleine est revenue dans l'app avec son choix
+    return () => window.removeEventListener("message", hoeren);
+  }, [oeffnen]);
+  const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && x.wahl && stand.current === "offen") melden(x.an, x.ruf, "zu", "Die Liste ist geschlossen. Nichts wurde geändert."); };
+  if (!auf) return null;
+  if (auf.nein) return <NurSatz satz={auf.nein} onZu={zu} />;
+  return <GesteBlatt wahl={auf.wahl} porten={porten} onZu={zu} onStand={(st, satz) => melden(auf.an, auf.ruf, st, satz)} />;
+}
+function NurSatz({ satz, onZu }) {
+  const ref = useRef(null);
+  useEffect(() => { const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } }, []);
+  return createPortal(<dialog ref={ref} className="pfg-dialog" aria-label="Übernahme aus dem Planspiel" onCancel={(e) => { e.preventDefault(); onZu(); }}><style>{CSS}</style><div className="psd-wurzel" data-nacht=""><Blatt titel="Übernahme aus dem Planspiel" fuss={<Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>}><p>{satz}</p></Blatt></div></dialog>, document.body);
+}
