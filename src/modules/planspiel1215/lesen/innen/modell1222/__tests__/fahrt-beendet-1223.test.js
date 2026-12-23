@@ -5,7 +5,7 @@ import { objektVon } from "../einsatzWoche.js";
 import { modell, QUELLEN } from "./_szene.js";
 
 const g = (status, x = {}) => ["2026-12-14", "2026-12-16", "2026-12-17"].map((datum) => ({ id: `g-${datum}`, datum, baustelle: "Bahnhof Musterstadt", fahrer: { maId: "m1" }, mitfahrer: [{ maId: "m2" }], fahrzeugId: "f4", status, ...x }));
-const lesen = async (fahrgemeinschaft) => { const M = await modell({ quellen: { ...QUELLEN, fahrgemeinschaft } }); return [0, 2, 3].map((d) => objektVon(M, `schicht:0-${d}`).bedingungen.find((b) => b.key === "fahrt").zustand); };
+const lesen = async (fahrgemeinschaft) => { const M = await modell({ quellen: { ...QUELLEN, fahrgemeinschaft: { fahrten: [], ...fahrgemeinschaft } } }); return [0, 2, 3].map((d) => objektVon(M, `schicht:0-${d}`).bedingungen.find((b) => b.key === "fahrt").zustand); };
 
 describe("Fahrgemeinschaft « Beendet »", () => {
   it("passée : comptée ; en cours et à venir : non", async () => {

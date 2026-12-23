@@ -290,7 +290,7 @@ export function einsatzModell(q0 = {}, { profil = null, uhr = null, heute: h0 = 
     const F = s.fahrzeuge.map((x) => fahrzeuge.get(x.slice(9)));
     const sperre = F.find((f) => (f.befunde || []).some((b) => b.schwere === "blockiert"));
     const imBett = s.leute.filter((l) => l.maId && bettAm.has(`${l.maId}|${s.datum}`)).length;
-    const nichtDa = s.leute.filter((l) => l.maId && !l.abwesend), ohneF = nichtDa.filter((l) => !fahrtVon(l.maId, s.datum)), autoF = nichtDa.filter((l) => fahrtVon(l.maId, s.datum) === "auto").length, zuN = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend).length, unklarN = s.leute.some((l) => l.gilt === "unklar"), matZu = s.matStand.filter((m) => m.offen);
+    const nichtDa = s.leute.filter((l) => l.maId && !l.abwesend), fahrt = (l) => fahrtVon(l.maId, s.datum, { vorbei: s.vergangen, baustelle: s.titel }), ohneF = nichtDa.filter((l) => !fahrt(l)), autoF = nichtDa.filter((l) => fahrt(l) === "auto").length, zuN = s.leute.filter((l) => l.gilt === "ungueltig" && !l.abwesend).length, unklarN = s.leute.some((l) => l.gilt === "unklar"), matZu = s.matStand.filter((m) => m.offen);
     const lager = liste(s.material).filter((x) => txt(x.artikel)).length, matN = liste(s.material).length;
     const tankOffen = liste(s.tank).filter((x) => /offen|eingereicht|angefragt|neu/i.test(txt(x.status))).length;
     const x = [
