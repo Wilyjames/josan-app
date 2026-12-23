@@ -421,3 +421,45 @@ annonce	c4/ma-nachweise-1223b	À POSER	Le sha annoncé est dans h98 (ancêtre v�
 annonce	c4/ma-sachen-suite-1223	À POSER	Le sha annoncé est dans h98 (ancêtre vérifié par git). Ce que la branche a reçu depuis suit à la version d'après.	C2-REGISTRE	23.12. 18:40
 annonce	c4/app-tastatur-1223	À POSER	Le sha annoncé est dans h98 (ancêtre vérifié par git). Ce que la branche a reçu depuis suit à la version d'après.	C2-REGISTRE	23.12. 18:40
 annonce	c4/app-start-tete-1223	À POSER	Le sha annoncé est dans h98 (ancêtre vérifié par git). Ce que la branche a reçu depuis suit à la version d'après.	C2-REGISTRE	23.12. 18:40
+clé	arbeitsunfall:lage_zuerst_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	controlling:info_standard_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	durchfuehrung:lage_zuerst_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	fix:nachtrag_quelle_1223	À POSER	Dans h98 (en production) ; seulement après 20261222181100. COORD2 l'allume selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	fix:netz_schritt_eins_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	fix:ueberholt_neu_lesen_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	fix:v2_tuev_je_tag_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	fix:vorwarnung_eine_zeile_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	glocke:erledigt_sieben_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	glocke:info_standard_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	josan:oeffnung_buendel_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	josan:zwilling_eins_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	komm:ohne_antwort_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	komm:reiter_sichtbar_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	ln:box_datei_zuerst_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	ln:mail_einzeln_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	ln:monat_je_blatt_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	ln:postfach_je_baustelle_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	perf:app_start_spaeter_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	perf:ma_vorlesen_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	perf:start_lesen_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	perf:start_motoren_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	perf:wochen_nachlesen_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	personal:lage_zuerst_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	planspiel:rechte_1223	À POSER	Écran et fiche dans h98 (en production) ; seulement après nos migrations 160000, 160100, 160200, 662000. COORD2 l'allume.	C2-REGISTRE	23.12. 19:30
+clé	projekte:info_standard_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	projekte:nachtrag_gruppe_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	qm:lage_zuerst_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	ressourcen:info_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	sicherung:ohne_dateien_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	stammdaten:austritt_schichten_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	suche:info_standard_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	suche:tippfehler_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	tagesbericht:lage_zuerst_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	zeiterfassung:lage_zuerst_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	zwilling:nach_planspiel_1223	À POSER	Dans h98 (en production) ; seulement après les migrations 205000 à 213000. COORD2 l'allume selon sa fiche.	C2-REGISTRE	23.12. 19:30
+clé	zwilling:wege_folge_1223	À POSER	Code et fiche en production avec h98, clé absente donc éteinte. COORD2 l'allume ou la garde, selon sa fiche.	C2-REGISTRE	23.12. 19:30
+annonce	c4/app-a1-h98-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
+annonce	c4/app-a1-union-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
+annonce	c4/ma-union-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
+annonce	c4/z1-info-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30
+annonce	c4/z1-rechte-1223	À POSER	compte 4 : annoncé prêt après h98, entre quand COORD4 dit BON.	C2-REGISTRE	23.12. 19:30

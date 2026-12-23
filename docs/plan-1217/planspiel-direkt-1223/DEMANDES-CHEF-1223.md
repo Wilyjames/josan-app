@@ -5,6 +5,8 @@ Le Chef, 23.12., 13:09 : « Rappelle-toi de tout ce que je t'ai demandé de fair
 États : **EN PROD** (vérifié en production) · **EN PROD ?** (posé, preuve à refaire) · **PRÊT** (à poser) · **EN TRAVAIL** · **À FAIRE** · **PERMANENT** (ordre qui vaut toujours).
 La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou fiche. Une ligne sans preuve n'est pas finie.
 
+**19:35, C2-REGISTRE :** tous les lots du compte 2 sont réunis dans h97b (`c2/rattrapage-1223` @ 52cabbff3fd). Ce qui est noté ici EN TRAVAIL pour une fenêtre du compte 2 est donc PRÊT, pas encore en production ; ni app montée ni téléphone joués sur cette version.
+
 ## A. Le Planspiel
 
 | N° | Demande | État | Qui | Prochaine étape | Preuve |
