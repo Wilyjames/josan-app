@@ -1,13 +1,16 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 23.12., 16:45. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 23.12., 17:40. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : la tête 128bb9fb1a7 est BON ; le troisième sha 5aeddfe5f8d ne l'est pas encore, un seul défaut bloque (D20) ; rien n'est FINI tant qu'il reste un MANQUE.**
+**En une phrase : 128bb9fb1a7 et 17da3323127 sont BON ; fb899a1099f ne l'est pas encore, une porte du Feierabend reste (D20) ; rien n'est FINI tant qu'il reste un MANQUE.**
 
 ## Les verdicts de l'après-midi
 | Sha | Quoi | Verdict | Joué |
 |---|---|---|---|
 | 128bb9fb1a7 | tête du Mitarbeiter | BON | 180 vues claires, 90 sombres, 45 en couché sombre, 45 à 768 ; 17 gestes ; 1 444 essais de boutons à 360 |
+| fb899a1099f | quatrième sha de la tête | **PAS ENCORE BON : D20 depuis Plan** | 180 vues, 17 gestes, 11 variantes du Feierabend, 15 lectures coupées une par une |
+| 17da3323127 | MA-TELEFON réuni dans h97a | BON (sans fb899a1099f ni MA-3) | 180 vues, 17 gestes, 41 gestes sans réseau, 8 avec réseau affiché mais mort |
+| 0dde0bdb682 | MA-3 réuni dans h97 | BON pour le Mitarbeiter | 180 vues, 17 gestes |
 | 5aeddfe5f8d | troisième sha de la tête | **PAS ENCORE BON : D20** | 180 vues, 17 gestes, 15 lectures coupées une par une, Abmelden, Feierabend deux fois vite |
 | 37d1325646d | MA-2 : Nachweise, Dokumente, Zeiten | BON | 180 vues, 17 gestes, LN refusé sans raison |
 | 7ab489a46aa | app entière, avec MA-3 1dda2986cdd | BON pour le Mitarbeiter | 180 vues, 17 gestes |
@@ -83,11 +86,11 @@ Le tour des 180 vues a été refait sur les trois lots, sans régression vue : a
 | D17 | Fil de Baustelle vide : la phrase finit par deux points, « 25.12.. » | MA-3 | FAIT, revu sur la tête |
 | D18 | Team ouvert en premier dit « Ich bin da » à quelqu'un déjà signalé présent ; juste après un passage par Plan ou Heute | MA-1 | FAIT, revu sur la tête |
 | D19 | Feierabend refusé quand l'équipe avait noté l'arrivée | MA-1 | FAIT, revu sur 5aeddfe5f8d avec réseau ; sans réseau, voir D20 |
-| **D20** | Même geste sans réseau : la base garde l'heure du Feierabend comme heure d'arrivée, la journée fait 0 minute | MA-1 | **MANQUE, bloque 5aeddfe5f8d** |
-| D21 | Seule la semaine en cours n'est pas lue : le Plan s'ouvre sur KW 29, en juillet | MA-1 | MANQUE, déjà dans 128bb9fb1a7 |
-| D22 | Les confirmations ne sont pas lues : des Schichten confirmées redeviennent « offen » avec « Ablehnen » ; Stunden dit « 0:00 h, alles erfasst ». Seul le bandeau général « Nicht alles geladen » prévient | MA-1 | MANQUE, déjà dans 128bb9fb1a7 |
-| D23 | La clôture du mois n'est pas lue : « Dezember 2026 · abgeschlossen », et « Jetzt nachtragen » disparaît | MA-1 | MANQUE, déjà dans 128bb9fb1a7 |
-| D24 | Réseau affiché mais mort : Krankmeldung et absence arrivent, mais la cloche au bureau, « Vor Ort » au serveur et la photo de profil attendent la réouverture de l'app | MA-TELEFON | MANQUE |
+| **D20** | Même geste sans réseau : la fin de travail se perd (en production, l'écran dit « ✓ » et la base refuse) | MA-1 | Heute : FAIT sur fb899a1099f. **Depuis Plan : MANQUE** |
+| D21 | Seule la semaine en cours n'est pas lue : le Plan s'ouvre sur KW 29, en juillet | MA-1 | FAIT, revu sur fb899a1099f |
+| D22 | Les confirmations ne sont pas lues : des Schichten confirmées redeviennent « offen » avec « Ablehnen » ; Stunden dit « 0:00 h, alles erfasst ». Seul le bandeau général « Nicht alles geladen » prévient | MA-1 | presque : Plan dit encore « 3 Schichten warten auf deine Antwort » et offre « Wochenplan bestätigen » |
+| D23 | La clôture du mois n'est pas lue : « Dezember 2026 · abgeschlossen », et « Jetzt nachtragen » disparaît | MA-1 | FAIT, revu sur fb899a1099f |
+| D24 | Réseau affiché mais mort : Krankmeldung et absence arrivent, mais la cloche au bureau, « Vor Ort » au serveur et la photo de profil attendent la réouverture de l'app | MA-TELEFON | FAIT, revu sur 17da3323127 |
 
 **À revérifier :** « Datei nicht gefunden » en ouvrant un Tankbeleg. Mes données d'essai n'avaient pas de vrai envoi ; pas compté comme défaut.
 
