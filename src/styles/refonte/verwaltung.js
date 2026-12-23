@@ -263,4 +263,9 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 .rf-verwaltung-konto .rowbtns:has(>.lbl)>.btn-prim{min-height:44px}}
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus. */
 @media(min-width:641px){.content>.rf-verwaltung-speicher{margin-bottom:var(--sp-4)}}
+/* 23.12 · CSS-BUERO lot 10, tablette. Stammdaten, Kombinationen : le Kürzel (« SAS/BAE ») se lit en entier, « × » reste visible quand le
+   tableau glisse. */
+@media(min-width:641px) and (max-width:1024px){
+.shell .tbl tr:has([data-anker="stammdaten.kombinationen.entfernen"])>td:nth-child(2)>.inp{min-width:96px}
+.shell .tbl tr:has([data-anker="stammdaten.kombinationen.entfernen"])>td:last-child{position:sticky;right:0;z-index:1;background:var(--flaeche)}}
 `;
