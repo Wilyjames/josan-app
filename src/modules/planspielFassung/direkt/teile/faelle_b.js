@@ -1,6 +1,7 @@
 // Les Fälle 7 à 25 (scripts d'origine : ausfuhr/f/f4a.js, f4b.js, f4.js ; maquette-1222/echt/rechnen/f/f6.js, f6b.js, f7.js).
 // Livre FAELLE_B = { faelle, nichtGelesen: [{ sorte, grund }] } : un cas qu'on ne peut pas lire est dit, il n'efface pas les autres.
 // Attend FW (outils de la première moitié), et WO, FUNKNAME (f/a8.js). MELDTYP (rappels).
+import { kernMerk } from '../kern/merk.js'
 import { hilfen } from '../faelle/hilfe.js'
 import { BETRIEB } from '../faelle/betrieb.js'
 import { NACHLAUF } from '../faelle/nachlauf.js'
@@ -26,7 +27,8 @@ export const teil = {
   name: 'faelle_b', braucht: ['FW', 'BAU', 'ABL', 'Q', 'WO', 'FUNKNAME', 'VERLAUF', 'MELDTYP'], liefert: ['FAELLE_B'],
   tabellen: ['zwilling_fakten', 'unterkunft_entscheidungen', 'unterkunft_kandidaten', 'zwilling_vertretung', 'app_state#state:fuhrpark', 'app_state#state:koordination', 'schichten', 'schicht_zeilen', 'uhr'],
   async rechne(K) {
-    const E = await extraLesen(K), FW = { ...K.FW, WO: K.WO, FP: E.FP, funktion: K.FUNKNAME }
+    // FW peut venir d'un passage d'avant : la mémoire du moteur est celle de CE passage
+    const [E, merk] = await Promise.all([extraLesen(K), kernMerk(K)]), FW = { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }), WO: K.WO, FP: E.FP, funktion: K.FUNKNAME }
     return { FAELLE_B: await faelleBauen({ K, FW, H: hilfen(K, FW), E }, undefined, () => new Promise((r) => setTimeout(r, 0))) }
   },
 }

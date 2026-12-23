@@ -3,6 +3,7 @@
 // Les scripts nommaient un chantier, une plaque, des jours ; ici une règle les trouve (faelle/regeln.js), et prend par sorte le cas qui a le plus
 // d'heures en danger, puis le plus proche. Le reste est compté dans « weitere ». Une sorte absente ne donne aucun cas : rien d'inventé.
 // `rechnung` = ce que le Bauer du Rechenkern doit rejouer : ids (Schichten), ev (événements), kand (Schicht des candidats), wenn (supposition).
+import { kernMerk } from '../kern/merk.js'
 import { offeneSchichten, jeBaustelle, kennung, tageText, zahlwort, gross, zahl, de, plusTage, wochentag, zusagenOffen, absagen, tuevAbgelaufen, sonntagVon } from '../faelle/regeln.js'
 import { berlin, kwVon } from '../kontext.js'
 const JE_SORTE = 1, summe = (l, f) => Math.round(l.reduce((n, x) => n + (f(x) || 0), 0) * 10) / 10
@@ -107,7 +108,7 @@ function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute,
 export const teil = {
   name: 'faelle_a', braucht: ['FW', 'BAU', 'WO', 'SP', 'FUNKNAME', 'VERLAUF', 'VORSCHLAG', 'HEUTEROT'], liefert: ['FAELLE_A'], tabellen: [],   // tout vient des Teile nommés dans `braucht`
   async rechne(K) {
-    const [ZT, LAGE] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
-    return { FAELLE_A: faelleA({ FW: K.FW, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, LAGE, ZT, heute: K.heute, jetzt: K.jetzt }) }
+    const [merk, ZT, LAGE] = await Promise.all([kernMerk(K), import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lage.js')])
+    return { FAELLE_A: faelleA({ FW: { ...K.FW, kernR: (e, o) => K.FW.kernR(e, { ...o, merk }) }, BAU: K.BAU, WO: K.WO, SP: K.SP, FUNKNAME: K.FUNKNAME, VERLAUF: K.VERLAUF, VORSCHLAG: K.VORSCHLAG, HEUTEROT: K.HEUTEROT, LAGE, ZT, heute: K.heute, jetzt: K.jetzt }) }
   },
 }

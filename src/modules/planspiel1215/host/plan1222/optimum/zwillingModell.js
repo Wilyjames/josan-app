@@ -7,7 +7,7 @@
 // ============================================================
 import { rechnen } from "../simkern/index.js";
 import { optionLesen, optionTitel } from "../simkern/optionen.js";
-import { weltLesen, montagDes, scheinVon, mitWochen } from "../simkern/lesen.js";
+import { weltGemerkt, montagDes, scheinVon, mitWochen } from "../simkern/lesen.js";
 import { berlinMinuten, plusTage, tagVon, ueberlappt, stundenText } from "../../../../v2/kern/zeit.js";
 import { funktionName } from "../simkern/ereignisse.js";
 import { heuteRot } from "./heute.js";
@@ -16,11 +16,12 @@ import { wasMuessteSein } from "./umkehren.js";
 import { schwachstellenLauf } from "./schwach.js";
 import { liste, txt } from "./weltStoerung.js";
 
-/** La semaine de `heute` : { gelesen, grund } | { gelesen, welt, opt (heure, trajets, permis), bis, namen }. */
-export function wocheHolen(eingang) {
+/** `merk` partout ici : la mémoire de plusieurs calculs sur le même état (simkern/lesen.js, merkNeu) ; absente = tout est relu.
+ *  La semaine de `heute` : { gelesen, grund } | { gelesen, welt, opt (heure, trajets, permis), bis, namen }. */
+export function wocheHolen(eingang, merk = null) {
   const E = eingang || {};
   if (!E.stand || !Array.isArray(E.stand.weeks) || !E.stand.weeks.length) return { gelesen: false, grund: "Der Wochenplan ist nicht gelesen." };
-  const montag = montagDes(E.heute), stand = mitWochen(E.stand, [montag]), w = weltLesen(stand, [montag]);
+  const montag = montagDes(E.heute), stand = mitWochen(E.stand, [montag]), w = weltGemerkt(stand, [montag], merk);
   if (!w.gelesen) return { gelesen: false, grund: w.grund };
   const bis = berlinMinuten(plusTage(montag, 7), "00:00"), jetzt = Number.isInteger(E.jetzt) ? E.jetzt : berlinMinuten(E.heute, "00:00");
   return { gelesen: true, grund: null, welt: w.welt, bis, jetzt, namen: w.namen, opt: { jetzt, wege: E.wege || null, gruppen: E.gruppen || [], fuehrerscheine: scheinVon(stand, bis) } };
@@ -39,10 +40,10 @@ export function schonAusgefallen(welt, jetzt, bis = Infinity) {
 }
 
 /** M.4 : → l'ERGEBNIS de SIMKERN (umfang « alle »), plus `ueberblick` en mots. */
-export function vorschlagen(eingang) {
-  const w = wocheHolen(eingang);
+export function vorschlagen(eingang, { merk = null } = {}) {
+  const w = wocheHolen(eingang, merk);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, optionen: [] };
-  const r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt, w.bis), { umfang: "alle" });
+  const r = rechnen(eingang, schonAusgefallen(w.welt, w.jetzt, w.bis), { umfang: "alle", merk });
   if (!r.gelesen) return r;
   const o = r.optionen[0], offen = r.lage.danach.minutenOffen;
   // les heures sont dites une fois, par SIMKERN (le même compte que la semaine) : des raisons d’OPTIMUM on garde la comparaison
@@ -51,14 +52,14 @@ export function vorschlagen(eingang) {
     : `${stundenText(offen)} sind offen. ${r.ohneOption ? r.ohneOption.text : "Bisher keine Lösung."}` };
 }
 
-export function heuteLesen(eingang, mehr = {}) {
-  const w = wocheHolen(eingang);
+export function heuteLesen(eingang, { merk = null, ...mehr } = {}) {
+  const w = wocheHolen(eingang, merk);
   return w.gelesen ? { gelesen: true, grund: null, ...heuteRot(w.welt, { ...w.opt, funktionText: funktionName, ...mehr }) } : { gelesen: false, grund: w.grund, punkte: [] };
 }
 
 /** M.1 : les buts proposés : toute la semaine, puis chaque Baustelle qui ne tient pas. */
-export function zieleVon(eingang) {
-  const w = wocheHolen(eingang);
+export function zieleVon(eingang, { merk = null } = {}) {
+  const w = wocheHolen(eingang, merk);
   if (!w.gelesen) return { gelesen: false, grund: w.grund, ziele: [] };
   const kommend = liste(w.welt.engagements).filter((e) => e.segment.bis > w.jetzt && e.segment.von < w.bis);
   if (!kommend.length) return { gelesen: true, grund: null, ziele: [] };
@@ -69,8 +70,8 @@ export function zieleVon(eingang) {
     ...[...je].map(([n, l]) => ({ id: `bau:${n}`, titel: `„${n || "Baustelle ohne Namen"}“ hält`, engagementIds: alleVon(n), minutenOffen: l.reduce((s, b) => s + b.minuten, 0) })).sort((a, b) => b.minutenOffen - a.minutenOffen)] };
 }
 /** … et ce que la main peut exécuter tout de suite pour ce but : `uebernehmen` { titel, aktionen, handarbeit, minuten } | null. */
-export function umkehrenFuer(eingang, ziel) {
-  const w = wocheHolen(eingang);
+export function umkehrenFuer(eingang, ziel, { merk = null } = {}) {
+  const w = wocheHolen(eingang, merk);
   if (!w.gelesen) return { gelesen: false, grund: w.grund };
   const r = wasMuessteSein(w.welt, {}, { ...w.opt, funktionText: funktionName, ziel: ziel.engagementIds });
   return { gelesen: true, grund: null, ...r, uebernehmen: handFuer(r.option, w, eingang, new Set(ziel.engagementIds)) };
@@ -85,8 +86,8 @@ function handFuer(option, w, eingang, will) {
 }
 
 /** M.5 : le générateur des points fragiles jusqu'à dimanche ; null si rien n'est lu. */
-export function schwachLauf(eingang) {
-  const w = wocheHolen(eingang);
+export function schwachLauf(eingang, { merk = null } = {}) {
+  const w = wocheHolen(eingang, merk);
   return w.gelesen && w.jetzt < w.bis ? { lauf: schwachstellenLauf(w.welt, { ...w.opt, bis: w.bis }), welt: w.welt, grund: null } : { lauf: null, welt: null, grund: w.grund || "Die Woche ist zu Ende." };
 }
 /** Le nom d'un point : véhicule et maison par l'app ; la personne par la règle des noms de l'écran (`personName`). */

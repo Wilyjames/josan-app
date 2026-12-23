@@ -16,7 +16,7 @@ const jetzt = Date.UTC(2026, 11, 21, 9), mit = (werte, profil = 'chefin') => { c
 describe('planspielFassung · direkt · Motorteile', () => {
   it('Form des Vertrags', () => { for (const t of [wirtschaft, autopilot, motorstand, motorwerte]) expect(teilFehler(t)).toEqual([]) })
   it('wirtschaft: eine Lesung je Durchgang; ohne Recht auf Beträge keine Kosten; gefallen = null', async () => {
-    wirt.fn = vi.fn(async (o) => ({ o })); const K = mit({}); await wirtschaft.rechne(K); expect((await wirtschaft.rechne(K)).WIRT.o).toEqual({ heute: K.heute, kosten: true }); expect(wirt.fn).toHaveBeenCalledTimes(1)
+    wirt.fn = vi.fn(async (o) => ({ o })); const K = mit({}); await wirtschaft.rechne(K); expect((await wirtschaft.rechne(K)).WIRT.o).toEqual({ heute: K.heute, kosten: true, gleich: expect.any(Function) }); expect(wirt.fn).toHaveBeenCalledTimes(1)
     expect((await wirtschaft.rechne(mit({}, 'einsatzleiter'))).WIRT.o.kosten).toBe(false)
     wirt.fn = async () => { throw new Error('weg') }; const r = await wirtschaft.rechne(mit({})); expect(r.WIRT).toBeNull(); expect(r.WM.wirtschaftBild).toBeTypeOf('function')
   })

@@ -1,0 +1,17 @@
+// C2-PLAN-BILD · 23.12.2026 — L'OUVERTURE EN DEUX TEMPS DONNE LE MÊME ÉTAT QU'UN SEUL PASSAGE. Monde inventé, heure figée, tous les Teile et Bauer.
+//   node scripts/planspiel-direkt-1223/oeffnen-gleich.mjs <CLES….tsv> [--welt leer|fuhrpark] [--drole master]
+import path from "node:path"; import { kernStarten, abstand } from "./kern-bank.mjs"; const wahl = (n, s) => { const i = process.argv.indexOf("--" + n); return i < 0 ? s : process.argv[i + 1]; };
+const drole = wahl("drole", "chefin"), k = await kernStarten({ karte: path.resolve(process.argv[2]), an: ["planspiel:innen_modell_1222"], drole }), D = "/src/modules/planspielFassung/direkt/";
+const [{ alleTeile }, { kontextNeu }, { dauerlaufNeu }, F, { queryClient }] = await Promise.all([k.L(D + "lauf.js"), k.L(D + "kontext.js"), k.L(D + "dauerlauf.js"), k.L("/src/lib/frische.js"), k.L("/src/data/queryClient.js")]);
+const teile = (await alleTeile()).teile, klar = (x) => JSON.parse(JSON.stringify(x === undefined ? null : x)); let rot = 0;
+const lauf = async (zwei) => {
+  F.frischEreignis(null); queryClient.clear(); const zust = [], t0 = performance.now(), d = dauerlaufNeu({ teile, wiederMs: [], inZweiZeiten: () => zwei, kontext: async (alt) => kontextNeu({ sb: k.supabase, jetzt: k.K.jetzt, profil: drole, alt }), fertig: (s) => { zust.push({ erst: !!s.erst, ms: Math.round(performance.now() - t0), d: s.erst ? { D1: klar(s.K.D1), D2: klar(s.K.D2), BAU: klar(s.K.BAU) } : null }); } });
+  const s = await d.start(); d.halt(); const w = Object.fromEntries([...s.K.werte].filter(([n]) => n !== "I").map(([n, x]) => { try { return [n, klar(x)]; } catch { return [n, "nicht vergleichbar"]; } })); return { zust, w, schlecht: s.bericht.filter((e) => !["fertig", "behalten"].includes(e.zustand)).map((e) => `${e.name}: ${e.grund}`), namen: s.bericht.map((e) => e.name).sort().join() };
+};
+await lauf(false); const a = await lauf(false), a2 = await lauf(false), b = await lauf(true), flatter = new Set(Object.keys(a.w).flatMap((n) => abstand(a.w[n], a2.w[n], { max: 4000 }).map(([p]) => n + p)));
+const ms = (p) => /(^|\/)(ms|dauer|gelesenAm|quellenStand)$/.test(p), teilw = Object.keys({ ...a.w, ...b.w }).filter((n) => (n in a.w) !== (n in b.w)), ab = Object.keys(a.w).flatMap((n) => abstand(a.w[n], b.w[n], { max: 4000 }).filter(([p]) => !flatter.has(n + p) && !ms(p)).map(([p, ...x]) => [n + p, ...x]));
+console.log(`${teile.length} Teile · ein Durchgang ${a.zust.map((z) => z.ms).join()} ms · zwei Schritte ${b.zust.map((z) => (z.erst ? "Stadt " : "alles ") + z.ms).join(", ")} ms · schon von allein verschieden: ${flatter.size}`);
+console.log("nicht gelesen: ein Durchgang", a.schlecht.join("; ") || "nichts", "· zwei Schritte", b.schlecht.join("; ") || "nichts"); if (a.namen !== b.namen || teilw.length || a.schlecht.join() !== b.schlecht.join()) { rot++; console.log("ROT: andere Teile oder Werte", teilw); }
+if (ab.length) { rot++; console.log("UNGLEICH", ab.length, JSON.stringify(ab.slice(0, 12)).slice(0, 1600)); } else console.log(`gleich: ${Object.keys(a.w).length} Werte`);
+const e = b.zust.find((z) => z.erst); if (!e) { rot++; console.log("ROT: kein erster Schritt"); } else { const offen = Object.entries(e.d.BAU).filter(([, x]) => x.offen).map(([n]) => n); console.log("im ersten Schritt offen:", offen.join(", "), "· Häuser:", Object.entries(e.d.D1.h).filter(([, h]) => h.fehlt).map(([n, h]) => n + " „" + h.a + "“").join(", "), "· D2.wird", e.d.D2.wird, "· am Ende noch da:", b.w.D2 && b.w.D2.wird); if (b.w.D2 && b.w.D2.wird) rot++; }
+await k.zu(); process.exit(rot ? 1 : 0);
