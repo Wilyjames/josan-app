@@ -10,9 +10,9 @@
 > 6. L'app écrit la chose là où la ligne n'avait qu'un numéro : Fahrgemeinschaft, Unterkunft, Statistik, Abweichungen, Dossiers, PSA, Schwarzes Brett. Seulement si le même domaine la nomme déjà.
 >
 > Bancs, rouges avant, verts après : `klare-saetze-schreiben-1223.test.js`, « ABNAHME-2 » (deux Baustellen dans la même semaine). App montée, monde inventé : Geschäftsführung, Einsatzleiter, Statistiker, Fuhrpark, Lohn, 1440 et 360.
-> **Limite du rang : réglée (8f4bc6d3b60, commit à part).** Une ligne qui n'a que le rang de la Baustelle garde le nom seulement si aucune Baustelle de cette semaine n'a été ajoutée, dupliquée, supprimée ou déplacée après elle, si la semaine n'a pas été remplacée, et si le profil lit le Verlauf du plan. Sinon : « Baustelle steht nicht im Verlauf ». Banc `klare-saetze-rang-1223.test.js` (11 rouges avant, 14 verts). Au banc, 19 sortes sur 756 n'ont que le rang ; la production (fd94840fa0d) a encore cette limite.
+> **Limite du rang : réglée (8f4bc6d3b60, commit à part).** Une ligne qui n'a que le rang de la Baustelle garde le nom seulement si aucune Baustelle de cette semaine n’a été insérée au milieu, supprimée ou déplacée après elle (à la fin : le nom reste), si la semaine n'a pas été remplacée, et si le profil lit le Verlauf du plan. Sinon : « Baustelle steht nicht im Verlauf ». Banc `klare-saetze-rang-1223.test.js` (11 rouges avant, 14 verts). Au banc, 19 sortes sur 756 n'ont que le rang ; la production (fd94840fa0d) a encore cette limite.
 > **Mots de machine : réglés (e4c588a549c, liste de S5).** Le travail du serveur (registres, index, nettoyages) sort du Verlauf de la ville ; l'écran Verlauf de l'app garde tout ; dix codes sans mot allemand en ont un.
-> **Tête à prendre : `c4/klare-saetze-h97b-1223` @ e4c588a549c.** Le patch de la page ne change pas.
+> **Tête à prendre : `c4/klare-saetze-h97b-1223` @ 0a140bc6686.** Le patch de la page ne change pas.
 
 App : `c4/klare-saetze-1223` @ ea6666d214f (points 1, 2 et 3 ; points 1 et 2 seuls : fd94840fa0d avec le patch du commit 569dc338f38) (base `reprise/c2-h98-1223` @ d585120c16f). Page : `C4-KLARE-SAETZE.patch`, à appliquer à la racine du dépôt. Il s'applique au dossier `seite/` d'aujourd'hui ET à l'état d83d778d993 (page de h98b). **App et page se posent ensemble.** Aucune clé, aucune migration, aucune écriture.
 

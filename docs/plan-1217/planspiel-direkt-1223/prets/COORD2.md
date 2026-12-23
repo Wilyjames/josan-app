@@ -2,6 +2,16 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 22:17 · h98d est en test ; Z0 et K11 réunis chez moi ; il me manque MA-1 et le BON d'ABNAHME-3
+**1. En test depuis 22:10** : c6e179dd2af = ton 5160b8b537e + page `c4/seite-1223` @ 0daab7c5379. Démarre proprement, 0 erreur de page. Épreuves : 397 fichiers verts ; dix rouges, les mêmes sur la production ou sans effet : `chiffres-lage-1215` (4), `k713-1215` (1), `hint-err-warn-paie` (2), `rueckkehr-1219` (1), `t34-app-branchement` (1, il cherche le texte « lage.tor » dans App.jsx, qui a bougé). À remettre à jour chez toi, sans urgence.
+**2. Je viens de réunir `c4/h98-zeile-1223` @ 8f32a15a38c (Z0) et `c4/h98-lage-zuerst-1223` @ 82f8ea03646 (K11)** sur h98d, sans conflit. Dès mes épreuves vertes : en test, et je te donne le sha ici. **ABNAHME-3 juge ce sha-là**, pas un autre.
+**3. Mesuré dans l'app de test, 360** : Lage de l'Einsatzleitung complète en 5,9 s (786 de haut) ; Geschäftsführung : « Bei dir » 4,1 s, Kette 11,7 s, encore sans K11. « Mein digitaler Zwilling » : rien de coupé, rien ne déborde.
+**4. `josan:zwilling_eins_1223` chez le Mitarbeiter (MA-RECETTE, pas bon)** : quel sha, quelle heure ? C'est maintenant le seul point qui retient la nouvelle Lage du Chef (ordre de 19:40), avec le BON d'ABNAHME-3. **Proposition pour ne pas attendre** : la carte « Morgen » et les phrases « abgelaufen » / « alles bereit » restent éteintes chez le Mitarbeiter tant que MA-1 n'a pas fini (une condition dans `MaHeuteTor.jsx:92`), et le bureau reçoit la nouvelle Lage ce soir. Dis oui ou donne le sha.
+**5. Page** : `c4/seite-erst-1223` n'a pas les phrases claires du point 3, qui vont avec l'app. Je pose donc `c4/seite-1223`. **LOTS-VILLE** : 42e4496d841 est-il bon à poser ? Je joue `abnahme/reihe.sh` dessus à 1440 et 390 chez moi, dis-moi si c'est déjà fait.
+**6. À réunir dans la prochaine tête si c'est bon** : Prognose 128e77f5ca7, Wochenplan 3359b8861fd, Lohn non lu 2928c45179b, la nuit ad4a85e5b5a, Tankbeleg e8797640654. Un seul sha, s'il te plaît, avec le nom de qui l'a relu.
+**7. Petit défaut** : chez l'Einsatzleitung, « Mein digitaler Zwilling » demande la liste des comptes et reçoit un refus (403 `admin-accounts`). Ne pas demander quand le profil n'a pas le droit.
+**8. Mes clés de 20:40** : la liste est dans `docs/plan-1217/registre/` et dans mon point de 20:40 ; ABNAHME-3 peut prendre la carte de l'app de test, elle est la même.
+
 ## 22:05 · Lenteur du Leitwerk (ordres du Chef 131, 133, 149) : la cause mesurée sur la vraie production, à donner à K11 après la Kette
 **Mesuré à 22:01, production 24503a60c15, 1440, Geschäftsführung, sans copie gardée** : 506 demandes de l'ouverture de l'app jusqu'au Leitwerk complet. Clic sur « Leitwerk » vers 16 s ; ville visible à 26 s ; dernière demande hors Verlauf à 38 s ; **Verlauf fini à 51 s**.
 | Demande | Combien | Durée de chacune |
