@@ -31,6 +31,10 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(n).toContain("Nichts offen, soweit gelesen."); expect(n).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(n).not.toContain("Gerade liegt nichts bei dir.");
     expect(bild({ liste: { ...LISTE, eintraege: [], vorn: [], nichtGelesen: [] } })).toContain("Gerade liegt nichts bei dir.");
   });
+  it("ein Thema, das niemand gemessen hat, steht unter « Nach Thema » als nicht gelesen, ohne Zahl und ohne Knopf", () => {
+    const h = bild({ liste: { ...LISTE, themenOffen: [{ regel: "rechnung_fehlt", thema: "Fehlende Rechnungen" }] } });
+    expect(h).toContain('data-thema="rechnung_fehlt" data-ungelesen=""><b>–</b><span>Fehlende Rechnungen<small>nicht gelesen</small></span></li>'); expect(bild()).not.toContain("data-ungelesen=\"\"><b>");
+  });
   it("sagt, dass die Aufträge die des ganzen Büros sind, und dass 200 nicht alle sind", () => {
     expect(bild()).toContain("im ganzen Büro"); expect(bild()).not.toContain("für dich getan");
     expect(bild({ getan: { ...GETAN, luecke: true } })).toContain("Heute nichts gefunden, soweit gelesen.");

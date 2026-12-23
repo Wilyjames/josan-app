@@ -318,7 +318,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
-    nichtGelesen: [...new Set(nicht.filter(Boolean))], laedt,
+    nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen: L(file && file.ungelesen).map((r) => ({ regel: r, thema: wortVon(r).thema || r })), laedt,
   };
 }
 
