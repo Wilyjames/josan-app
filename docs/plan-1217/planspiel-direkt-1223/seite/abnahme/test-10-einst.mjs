@@ -49,6 +49,17 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   const G = await T.js(() => { const Z = EINST.Z, g = EINST.rid('selbst.global'), p = EINST.rid('selbst.bereich.projekte'); const folgt = Z.r.filter(r => r[1] === 'ablauf' && r[20] && r[20][7] === 0 && Z.zust[r[17]] !== 'zu'); return { g: [g[6], g[7]], p: [p[6], p[7]], gi: Z.r.indexOf(g), go: Z.opt[g[14]].map(o => o[0]), folgt4: folgt.filter(r => r[20][0] >= 4 && Z.doml[r[20][4]][0] !== 'projekte').length, folgt3: folgt.filter(r => r[20][0] === 3).length, folgt2: folgt.filter(r => r[20][0] === 2).length, t: document.getElementById('tafelR').innerText }; });
   T.pruefe('Überall gilt die gelesene Stufe, Projekte haben ihre eigene', G.g[0] === 4 && G.t.includes(G.g[1]) && G.p[0] === 2, `überall ${G.g[0]}, Projekte ${G.p[0]}`);
   await T.zeig('#tafelR'); await T.bild('stufen');
+  /* Die Stufen stellt in der App nur die Geschäftsführung ein. Ist die Lesung die eines anderen Kontos (Administrator), sagt jede Zeile das, statt Knöpfe zu zeigen, die nichts tun. */
+  const stellt = await T.js(() => !!EINST.rid('selbst.global')[15]);
+  if (!stellt) {
+    await T.tu('eAuf:r' + G.gi, 400);
+    const Ns = await T.js(() => { const z = document.querySelector('.ez.auf'); return { t: z ? z.innerText : '', k: z ? z.querySelectorAll('[data-do^="eWahl:"],[data-do^="eDreh:"]').length : -1, abl: EINST.Z.r.filter(r => r[1] === 'ablauf' && r[15]).length }; });
+    T.pruefe('Dieses Konto stellt keine Stufen ein: Die Zeile sagt, wer es darf, und zeigt keinen Knopf ohne Wirkung', Ns.t.includes('Hier nicht einstellbar: Das stellt nur die Geschäftsführung ein') && Ns.k === 0 && Ns.abl === 0, Ns.k + ' Knöpfe, ' + Ns.abl + ' Abläufe einstellbar');
+    await T.tu(`eWahl:${G.gi}:${G.go.indexOf(1)}`, 400);
+    T.pruefe('Auch ein Aufruf ohne Recht ändert nichts', await T.js((b) => JSON.stringify(EINST.bild().z) === b && !Object.keys(EINST.P.w).length, b0));
+    await T.tu('eAuf:r' + G.gi, 200);
+  }
+  if (stellt) {
   await T.tu(`eWahl:${G.gi}:${G.go.indexOf(3)}`, 500);
   const H = await T.js(() => ({ b: EINST.bild().z, n: EINST.bild().n, t: document.getElementById('tafelR').innerText }));
   T.pruefe('Probe „überall Stufe 3“: Wer dem Bereich folgt, wartet jetzt auf ein Ja', H.b.allein === D.b.allein - G.folgt4 && H.b.ja === D.b.ja + G.folgt4 && H.n === D.bn, `allein ${D.b.allein} → ${H.b.allein}, nach Ja ${D.b.ja} → ${H.b.ja}`);
@@ -65,17 +76,20 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   await T.tu(`eWahl:${G.gi}:${G.go.indexOf(4)}`, 400);
   T.pruefe('Zurück auf den Wert der App: wieder die Zahlen von heute', await T.js((b) => JSON.stringify(EINST.bild().z) === b && !Object.keys(EINST.P.w).length, b0));
   T.pruefe('Zurück auf den Wert der App: Der Autopilot steht wieder wie vorher', await T.js((s) => JSON.stringify(AUTO.st.akt.map(a => [a.art, a.s, a.stufeT, a.quelle])) === s, a0.s));
+  }
   const W = await T.js(() => { const P = EINST.Z.pult; act('eFam:2'); return { n: P.schritteN, frei: P.frei, fam: P.fam.map(f => [f[0], f[3]]), og: Object.values(P.ohneGrund).reduce((a, b) => a + b, 0), plan: P.technikPlan, t: document.getElementById('tafelR').innerText }; });
   T.pruefe('Warum nicht mehr von allein läuft: Jeder Schritt steht in genau einer Gruppe', W.frei + W.og + W.fam.reduce((a, f) => a + f[1], 0) === W.n && W.t.includes('Warum nicht mehr von allein läuft'), `${W.frei} frei + ${W.fam.map(f => f[1]).join(' + ')} + ${W.og} = ${W.n}`);
   T.pruefe('Die Gruppe „noch kein Schreibweg“ nennt ihre Gründe und sagt: Arbeit an der App, keine Einstellung', W.t.includes('Schritte ·') && W.t.includes('Arbeit an der App, keine Einstellung') && W.t.includes(`davon ${W.plan} rund um den Wochenplan`) && !/Porte|App\.jsx|setMsgs/.test(W.t));
   await T.js(() => { const e = document.querySelector('.efam[aria-expanded="true"]'); if (e) e.scrollIntoView({ block: 'start' }); }); await T.p.waitForTimeout(250); await T.bild('warum-nicht-allein'); await T.tu('eFam:2', 200);
   // ein Ablauf mit Obergrenze: mehr als die Obergrenze lässt sich nicht einstellen
+  if (stellt) {
   const A = await T.js(() => { const Z = EINST.Z, i = Z.r.findIndex(r => r[1] === 'ablauf' && r[20] && r[20][0] === 3 && r[15] && Z.pult.schritte[r[0].slice(7)] && Z.pult.schritte[r[0].slice(7)].some(q => q[2] >= 0)); return { i, id: Z.r[i][0], opt: Z.opt[Z.r[i][14]].map(o => o[0]) }; });
   await T.tu('eAuf:r' + A.i, 400);
   const At = await T.js(() => document.querySelector('.ez.auf') ? document.querySelector('.ez.auf').innerText : '');
   T.pruefe('Ein Ablauf zeigt seine Obergrenze, seine Schritte und den Grund', At.includes('Obergrenze') && At.includes('Stufe 3') && At.includes('höchstens Stufe'), At.slice(0, 60).replace(/\n/g, ' · '));
   T.pruefe('Über die Obergrenze hinaus gibt es keine Wahl', Math.max(...A.opt.filter(v => typeof v === 'number')) <= 3 || await T.js(() => [...document.querySelectorAll('.ez.auf .chips button')].filter(b => !b.disabled).length <= 4), 'Wahl: ' + A.opt.join(', '));
   await T.js(() => { const e = document.querySelector('.ez.auf'); if (e) e.scrollIntoView({ block: 'start' }); }); await T.p.waitForTimeout(250); await T.bild('ablauf-obergrenze');
+  }
   // Projekte
   await T.tu('eTab:0', 400); await T.tu('eAusf:projekte', 500);
   const Pj = await T.js(() => { const b = EINST.bild(); return { aus: b.z.aus, p: b.d.projekte, t: document.getElementById('tafelR').innerText }; });
