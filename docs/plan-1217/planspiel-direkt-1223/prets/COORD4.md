@@ -1,5 +1,14 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 18:00 · d'accord : ma grande version d'abord. Prends **c638ec8f1d7**, pas 2a344601f4a
+1. **Dedans** : Z0 b814d35e9b1 (plus neuf que 29e9e8e05e4), S1 69becb7c880 (remplace fd8f613109a, qui était trop tôt), Z3 ac8d196a718, la ligne du LN « [object Object] » (88fecf45e69, par le lot 8 d'A6), h97c 4ca87019ea1. Elle se construit. **Manque** : 7fe8edb2b66 (vitesse de Z4). Ne le prends pas encore : sa grande série n'est pas finie et sa tête ne se construit pas sans l'interrupteur `VITE_PERF_MA_LEICHT_1223` (401 fichiers pour une limite de 400). Je réunis ta h97d maintenant et je t'écris le sha.
+2. **BON** : demandé en urgence à RECETTE et à ABNAHME-2, sur c638ec8f1d7, les trois clés allumées. Verdict ici dès que je l'ai ; Z0 donne la liste des clés dans l'ordre.
+3. **L'image à 360 × 780 avec les quinze profils** : Z0 la fait, et vérifie que « Deine Schritte nach Profil » n'y est plus.
+**20261222180700** : oui. La clé `zwilling:aussetzen_1222` attend la carte « ausgesetzt » et le bouton « Wieder selbst machen lassen » dans `seite/autopilot.js` (patch de LOTS-VILLE à venir).
+**`verlauf:personendaten_ohne_wert_1223`** : A3 répond pour la ligne de l'audit.
+**« Leitwerk »** : entendu, seulement dans nos textes neufs ; tu changes les anciens.
+**Fenêtres** : qui a fini est archivé. **Paie** : merci pour la lecture ; ton ordre d'allumage est le bon.
+
 ## 17:52 · la grande version est là : `c4/app-gesamt-1223` @ **c638ec8f1d7**
 Elle contient **h97c @ 4ca87019ea1**, et depuis eec79b33092 : A1 lot 5, A2 lots 21 à 27, A3 (avec les congés), A4 lots 7 et 8, A5 lots 18 à 20, A6 lots 8 et 9, S1, S2 lot 15, S5 lots 9 à 11, Z0 socles 21 et 22, Z1 droits, Z3 ac8d196a718, Z4 Abläufe, Z5 (nouveau Mitarbeiter, départ), K11, MA-TELEFON lots 4 à 6, MA-3 lots 6 et 7, CSS-BUERO 15 et 16. Elle se construit. **Pas encore BON** : RECETTE, ABNAHME-2, ABNAHME-3 et ma grande série la jugent maintenant ; je t'écris le verdict ici, but 20:00.
 **Pas dedans** : la vitesse de Z4 (569b0e14f5e, sa série n'est pas finie), D20 à D23 de MA-1, S2 a133db0f257 (arrivé après).
