@@ -50,19 +50,21 @@ export function appBauen({ dist = path.join(TMP, "dist"), neu = false, zusatz = 
   return dist;
 }
 
+/** Une colonne `date` sort comme chez PostgREST (« 2026-12-28 »), pas comme un instant JS : sans cela, un Teil juste échoue ici et marche en ligne. */
+const ausDatei = (datei) => new PGlite({ extensions: { pgcrypto }, parsers: { 1082: (v) => v }, loadDataDir: new Blob([fs.readFileSync(datei)]) });
 /** Le monde inventé, gardé dans un fichier par (migrations, boot-bank, woche.mjs, jour). */
 async function weltHolen({ neu = false } = {}) {
   const h = crypto.createHash("sha1").update(new Date().toDateString());
   for (const f of fs.readdirSync("supabase/migrations").sort()) h.update(f + fs.statSync(path.join("supabase/migrations", f)).size);
   for (const f of ["scripts/r33/boot-bank/welt.mjs", "scripts/planspiel-abnahme-1222/woche.mjs", "src/lib/demoData.js"]) h.update(fs.readFileSync(f));
   const datei = path.join(TMP, `welt-${h.digest("hex").slice(0, 12)}.tar`);
-  if (!neu && fs.existsSync(datei)) return new PGlite({ extensions: { pgcrypto }, loadDataDir: new Blob([fs.readFileSync(datei)]) });
+  if (!neu && fs.existsSync(datei)) return ausDatei(datei);
   const { db, tags } = await weltBauen({ log, lesetuer: LESETUER_STAGING });
   const bericht = await wocheBauen(db, { tags, konten: KONTEN });
   for (const z of bericht) log(z);
   fs.mkdirSync(TMP, { recursive: true });
   fs.writeFileSync(datei + ".teil", Buffer.from(await (await db.dumpDataDir("none")).arrayBuffer())); fs.renameSync(datei + ".teil", datei);
-  return db;
+  await db.close(); return ausDatei(datei);
 }
 
 /** Les clés AN d'un fichier « clé<TAB>valeur » ou « une clé par ligne ». */
@@ -78,6 +80,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
   const DIST = bauen ? appBauen({ dist, zusatz }) : path.resolve(dist);
   const server = http.createServer((req, res) => {
     let f = path.join(DIST, decodeURIComponent(new URL(req.url, "http://x").pathname));
+    if (f.startsWith(DIST) && f !== DIST && fs.existsSync(path.join(f, "index.html"))) f = path.join(f, "index.html");   // /planspiel-fassung/ : sa propre page, comme en ligne
     if (!f.startsWith(DIST) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(DIST, "index.html");
     res.writeHead(200, { "content-type": MIME[path.extname(f)] || "application/octet-stream" }); fs.createReadStream(f).pipe(res);
   });

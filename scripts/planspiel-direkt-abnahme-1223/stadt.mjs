@@ -30,6 +30,7 @@ export async function stadtOeffnen(s, ms = 45000) {
     if (await reiter.waitFor({ timeout: 30000 }).then(() => true, () => false)) { await reiter.click().catch(() => {}); weg.push("Planspiel"); } else return { f: null, weg, grund: "Eingang „Planspiel“ nicht gefunden" };
   }
   const f = await stadtFinden(p, ms); if (f) return { f, weg };
+  const wirt = await p.evaluate(() => { const h = document.querySelector('[role="dialog"][data-phase]'); return h ? `Rahmen da, Phase ${h.dataset.phase}, ${h.querySelector("iframe") ? "Seite " + h.querySelector("iframe").getAttribute("src") : "keine Seite"}, es steht: ${[...h.querySelectorAll("p, button")].map((e) => e.innerText).join(" / ")}` : ""; }).catch(() => ""); if (wirt) return { f: null, weg, grund: wirt };
   const da = await p.evaluate(() => (window.PL_BEREIT ? "das bisherige Planspiel (ohne Direkt) ist offen" : "keine Stadt der neuen Fassung")).catch(() => "?");
   return { f: null, weg, grund: `keine Seite mit der neuen Stadt (${da})` };
 }
