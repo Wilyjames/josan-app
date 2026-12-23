@@ -79,6 +79,15 @@ export function meineOffenenAusgaben(zeilen, maId) {
     .map(ausgabeZeile);
 }
 
+/** MA-2 (23.12.2026) — celles qu'IL a déjà signées, la plus récente d'abord : « Meine Unterschriften » les garde, au lieu de les faire disparaître. */
+export function meineErledigtenAusgaben(zeilen, maId) {
+  const ich = maKennung(maId);
+  if (!ich || !Array.isArray(zeilen)) return [];
+  return zeilen.filter((z) => z && z.unterschrieben_am && !z.storniert_am && maKennung(z.mitarbeiter_id) === ich)
+    .sort((a, b) => String(b.unterschrieben_am).localeCompare(String(a.unterschrieben_am)) || String(a.id).localeCompare(String(b.id)))
+    .map(ausgabeZeile);
+}
+
 /** Le refus du serveur, dit en clair. */
 export function ausgabeFehlerText(e) {
   const m = String((e && e.message) || e || "");

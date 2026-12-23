@@ -9,7 +9,7 @@
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { arbeitsunfallRepository, neueUnfallId } from "../repository.js";
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import MeineUnfaelle from "./MeineUnfaelle.jsx";
 import { unfallFehler, jetztLokal, GESENDET_TEXT, AU_HINWEIS, WARTET_UNFALL_TEXT, WARTET_LISTE_TEXT, FOTO_SPAETER_TEXT, wannText } from "../logic.js";
 import { prepFile } from "../../../lib/files.js";
 import { unfallFotoAn } from "../fotoSchalter.js";
@@ -92,7 +92,7 @@ export default function ArbeitsunfallMelden({ onZurueck, onClose, toast = null, 
           </div>
         ) : (<>
           <div className="mx-sh-b">
-            <p className="mx-sd-warn sm">{tt("Bei einer schweren Verletzung zuerst den Notruf 112 wählen.")}</p>
+            <p className="mx-sd-warn sm">{tt("Bei einer schweren Verletzung zuerst den Notruf 112 wählen.")}</p><MeineUnfaelle />
             {warten.length > 0 && <div className="mx-fld" data-anker="arbeitsunfall.warteliste"><span>{tt(WARTET_LISTE_TEXT)}</span>
               {warten.map((w) => <small key={w.id} data-wartet={w.id}>⏳ {wannText(w.am)} · {w.baustelle}{w.fehler ? " — " + tt(w.fehler) : ""} <button type="button" className="mx-btn line sm" data-verwerfen={w.id} onClick={async () => { const r = await frage({ titel: tt("Meldung verwerfen?"), text: tt("Die Unfallmeldung wurde noch NICHT gesendet. Verworfen ist sie weg."), gefahr: true, okLabel: tt("Verwerfen") }); if (!r || r.ok === false) return; await arbeitsunfallRepository.verwerfen(w.id); wartenLesen(); }}>{tt("Verwerfen")}</button></small>)}</div>}
             <label className="mx-fld"><span>{tt("Wann ist es passiert?")}<i>*</i></span>

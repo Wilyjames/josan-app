@@ -21,7 +21,7 @@
 //  AUCUN NOMBRE DANS UN TEXTE. Les phrases sont des clés de traduction ; ce
 //  qui varie (les noms, les pièces) voyage dans `namen`.
 // ============================================================
-import { clean } from "../format.js"; import { isoDay } from "../dates.js";
+import { clean } from "../format.js";
 import { mappeKopf } from "../kompass.js";
 import { ABLAUF_STAND } from "../vorschauAblauf.js";
 import { antragOffen, antragWartetAufEntscheidung } from "../../modules/antraege/logic.js";
@@ -113,7 +113,7 @@ export const antragTypName = (typ) => ANTRAG_TYP_NAME[txt(typ)] || txt(typ);
  *           rien n'a été lu, la liste porte les phrases qui le disent.
  */
 export function beifahrerMitarbeiter({
-  data = null, person = null, welt = null, vorschau = null, tab = "heute", max = 3, jetzt = null,
+  data = null, person = null, welt = null, vorschau = null, tab = "heute", max = 3,
 } = {}) {
   const name = txt(person && typeof person === "object" ? person.name : person);
   const derTab = MA_TABS.includes(txt(tab)) ? txt(tab) : "heute";
@@ -136,22 +136,23 @@ export function beifahrerMitarbeiter({
   if (!vorschau || !Array.isArray(vorschau.dossiers)) {
     alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_NICHT_GELESEN, [], "heute"));
   } else {
+    // MA-2 (23.12.2026) : ABGELAUFEN se juge au jour de la SCHICHT (30 jours) ; une pièce encore valable aujourd'hui « läuft bald ab ».
+    // La même pièce lue deux fois (Nachweis et Akte) ne se dit qu'une fois.
+    const heuteIso = txt(vorschau.horizont && vorschau.horizont.von), gesagt = new Set();
+    const sage = (text, stueck) => { const k = `${text}|${stueck}`; if (stueck && gesagt.has(k)) return; gesagt.add(k); alle.push(satz("vorschau", text, [stueck], "heute")); };
     for (const d of vorschau.dossiers) {
       const stand = txt(d && d.stueck && d.stueck.stand);
       const stueck = txt(d && d.stueck && d.stueck.name);
-      //  MA-1 (23.12) : la Vorschau juge la pièce au jour de la SCHICHT ; une pièce encore valable aujourd'hui « läuft
-      //  bald ab », elle n'« ist » pas « abgelaufen ».
-      const heute = isoDay(jetzt instanceof Date ? jetzt : new Date()), bis = txt(d && d.stueck && d.stueck.gueltigBis).slice(0, 10);
-      const nochGueltig = /^\d{4}-\d{2}-\d{2}$/.test(bis) && bis >= heute;
-      if (stand === ABLAUF_STAND.ABGELAUFEN && !nochGueltig) {
-        alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_ABGELAUFEN, [stueck], "heute"));
+      const bis = txt(d && d.stueck && d.stueck.gueltigBis);
+      if (stand === ABLAUF_STAND.ABGELAUFEN) {
+        sage(heuteIso && bis && bis >= heuteIso ? BEIFAHRER_TEXT.VORSCHAU_BALD : BEIFAHRER_TEXT.VORSCHAU_ABGELAUFEN, stueck);
       } else if (stand === ABLAUF_STAND.UNBEKANNT) {
-        alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_UNBEKANNT, [stueck], "heute"));
+        sage(BEIFAHRER_TEXT.VORSCHAU_UNBEKANNT, stueck);
       } else if (d && d.stueck && d.stueck.befristet) {
         //  Une pièce VALABLE qui entre dans l'horizon de la Vorschau est une
         //  pièce qui expire bientôt : l'horizon est déjà la borne, on ne
         //  recompte pas les jours ici.
-        alle.push(satz("vorschau", BEIFAHRER_TEXT.VORSCHAU_BALD, [stueck], "heute"));
+        sage(BEIFAHRER_TEXT.VORSCHAU_BALD, stueck);
       }
     }
   }

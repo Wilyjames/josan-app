@@ -113,8 +113,8 @@ describe("④ « Kann nicht » laisse une trace", () => {
 });
 
 describe("⑤ une pièce encore valable « läuft bald ab »", () => {
-  const phrase = (bis) => beifahrerMitarbeiter({ data: { antraege: [] }, welt: { file: { gelesen: true, eintraege: [] } }, person: { name: "Anna Probe" }, tab: "heute", jetzt: JETZT,
-    vorschau: { dossiers: [{ person: { name: "Anna Probe", maId: "a" }, stueck: { name: "G25", stand: ABLAUF_STAND.ABGELAUFEN, befristet: true, gueltigBis: bis } }] } }).find((x) => x.dimension === "vorschau").text;
+  const phrase = (bis) => beifahrerMitarbeiter({ data: { antraege: [] }, welt: { file: { gelesen: true, eintraege: [] } }, person: { name: "Anna Probe" }, tab: "heute",
+    vorschau: { horizont: { von: "2026-12-23" }, dossiers: [{ person: { name: "Anna Probe", maId: "a" }, stueck: { name: "G25", stand: ABLAUF_STAND.ABGELAUFEN, befristet: true, gueltigBis: bis } }] } }).find((x) => x.dimension === "vorschau").text;
   it("jusqu'à aujourd'hui compris : bald ; hier, ou date inconnue : abgelaufen", () => {
     expect(phrase("2026-12-29")).toBe(BEIFAHRER_TEXT.VORSCHAU_BALD); expect(phrase("2026-12-23")).toBe(BEIFAHRER_TEXT.VORSCHAU_BALD);
     expect(phrase("2026-12-22")).toBe(BEIFAHRER_TEXT.VORSCHAU_ABGELAUFEN); expect(phrase("")).toBe(BEIFAHRER_TEXT.VORSCHAU_ABGELAUFEN);

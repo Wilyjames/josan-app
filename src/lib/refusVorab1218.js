@@ -63,7 +63,8 @@ const maSitzung = (a) => !!a && (a.drole === "mitarbeiter" || a.rolle === "mitar
 
 /** Un droit de la table vivante porté par un profil du compte : true / false ; null = on ne sait pas. */
 function recht(q, name) {
-  if (!q.geladen()) return null;
+  // MA-2 (23.12.2026) : une session Mitarbeiter ne charge pas la table des droits ; aucun de ces droits de bureau n'est le sien — non, sans demander.
+  if (!q.geladen()) return maSitzung(q.akteur()) ? false : null;
   const r = q.rollen(name); const a = q.akteur();
   if (!Array.isArray(r) || !a || !a.drole) return null;
   return profileVon(a).some((d) => r.includes(d));
@@ -83,8 +84,7 @@ export const REGEL = Object.freeze({
     if (typeof q.bautagebuch === "function") return q.bautagebuch();
     const k = q.karte();
     if (k && typeof k === "object" && Object.keys(k).length && k[BAUTAGEBUCH_KARTE] !== "an") return false;   // carte lue, module éteint
-    const r = recht(q, "baustellen.write");
-    return r === null && maSitzung(q.akteur()) ? false : r;   // MA-1 (23.12) : la table des droits ne se charge pas chez un Mitarbeiter ; cette liste est celle du bureau
+    return recht(q, "baustellen.write");
   },
   MA_KONTO: (q) => { const a = q.akteur(); return a ? maSitzung(a) : null; },
   // SRV1 : verbandbuch_lesen = arbeitsunfall_an ET hat_recht_fuer(ich, 'lesen.verbandbuch') (20261113432240)
