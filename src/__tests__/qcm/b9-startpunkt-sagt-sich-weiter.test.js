@@ -224,7 +224,8 @@ describe("T44.9 P60 (a) — l'écran VIVANT l'appelle, et seulement après une �
   });
 
   it("la cloche ne part que si la valeur a CHANGÉ (la garde d'avant est intacte)", () => {
-    expect(PM).toMatch(/const v = clean\(refA\.current \? refA\.current\.value : ""\); if \(v !== \(me\.start \|\| ""\)\)/);
+    // MA-3 (23.12) : même garde, dite dans l'autre sens — sans changement, la fonction SORT (avec une phrase) avant d'écrire et de sonner.
+    expect(PM).toMatch(/const v = clean\(refA\.current \? refA\.current\.value : ""\); if \(v === \(me\.start \|\| ""\)\) return nichtsGeaendert\(\); speichern\(\{ start: v \}/);
   });
 
   it("un refus d'écriture ne sonne pas : `nachOk` est hors du chemin `else`", () => {

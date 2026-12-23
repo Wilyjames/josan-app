@@ -315,7 +315,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
           <textarea className="inp ta" rows={2} value={f.grund} onChange={(e) => patch({ grund: e.target.value })} /></label>
         <label className="lbl fbreit">{tt("Dokument (optional)")}
           {/* MA-3 (23.12) : le champ natif parlait la langue du navigateur (« Choose File ») ; le bouton de la maison, comme Urlaub. */}
-          <button type="button" className="btn-ghost sm" disabled={nurLesen} onClick={() => { if (fRef.current) fRef.current.click(); }}>{tt(datei ? "Andere Datei wählen" : "Foto / PDF auswählen")}</button>
+          <button type="button" className="btn-ghost sm" disabled={nurLesen} title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined} onClick={() => { if (fRef.current) fRef.current.click(); }}>{tt(datei ? "Andere Datei wählen" : "Foto / PDF auswählen")}</button>
           <input ref={fRef} type="file" accept="image/*,application/pdf" hidden
             onChange={async (e) => { const x = e.target.files && e.target.files[0]; if (!x) return;
               try { setDatei(await prepFile(x, 1400)); } catch (err) { toast && toast(tt(err.message), "err"); } }} />
