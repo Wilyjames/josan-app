@@ -5,7 +5,7 @@
 .ebal{grid-template-columns:minmax(120px,38%) 1fr minmax(64px,auto)}
 .ebal span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ez{border:1px solid var(--haar);border-left:4px solid var(--t,#31475b);border-radius:var(--r2);margin-top:8px;background:var(--p2)}
-.ez.auf{border-color:var(--haar);background:var(--p2)}
+
 .ezk{display:grid;grid-template-columns:1fr auto;gap:3px 10px;width:100%;text-align:left;padding:10px 12px;align-items:start;min-height:44px}
 .ezk strong{font-size:14px;font-weight:620;color:var(--txt);line-height:1.3}
 .ezk .ew{grid-column:1/-1;font-size:12.5px;color:var(--txt);line-height:1.35}
@@ -17,11 +17,11 @@
 .edl dt{color:var(--txt2)}.edl dd{margin:0;color:var(--txt)}
 .edreh{margin-top:10px;gap:10px}.edreh .neben{width:48px;flex:none}.edreh b{font-size:15px;text-align:center;flex:1}
 .etab{margin-top:10px;border:1px solid var(--haar);border-radius:var(--r2);overflow:hidden;font-size:12.5px}
-.eth,.etr{display:grid;grid-template-columns:minmax(110px,1.6fr) repeat(4,1fr);gap:6px;padding:7px 10px;align-items:center}
+.eth,.etr{display:grid;gap:6px;padding:7px 10px;align-items:center}
 .eth{background:var(--p3);font-weight:620;font-size:12.5px;line-height:1.25}
 .etr{border-top:1px solid var(--haar);color:var(--txt)}
 .eth span:not(:first-child),.etr span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
-@media (max-width:700px){.edl{grid-template-columns:1fr}.edl dt{margin-top:4px}.eth,.etr{grid-template-columns:minmax(92px,1.4fr) repeat(4,1fr);padding:7px 8px;font-size:12.5px}.eth{font-size:12.5px}.ezk{grid-template-columns:1fr}.emk{justify-self:start}}
+@media (max-width:700px){.edl{grid-template-columns:1fr}.edl dt{margin-top:4px}.eth,.etr{padding:7px 8px;font-size:12.5px}.eth{font-size:12.5px}.ezk{grid-template-columns:1fr}.emk{justify-self:start}}
 .ez-probe{border-style:dashed;border-left-style:solid}
 .efam{display:block;width:100%;text-align:left;border-radius:var(--r1);padding:0 4px;margin:0 -4px}
 .efam[aria-expanded="true"]{background:var(--p3)}

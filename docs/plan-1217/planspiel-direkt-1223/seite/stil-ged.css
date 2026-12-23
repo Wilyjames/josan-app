@@ -12,10 +12,10 @@
 .ged-z{display:grid;grid-template-columns:82px minmax(0,1fr);gap:8px;padding-top:7px;font-size:12.5px;line-height:1.4}
 .ged-z small{color:var(--txt3);font-size:12.5px;padding-top:1px}
 .ged-z span{min-width:0;overflow-wrap:anywhere;color:var(--txt)}
-.ap-uhr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+.ap-uhr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .ap-uhr div{border:1px solid var(--haar);border-radius:var(--r1);padding:7px 8px;background:var(--p2);min-width:0}
 .ap-uhr small{display:block;font-size:12.5px;color:var(--txt3);line-height:1.25}
-.ap-uhr b{display:block;font-size:14px;font-weight:640;margin-top:3px;overflow-wrap:anywhere}
+.ap-uhr b{display:block;font-weight:640;margin-top:3px;overflow-wrap:anywhere}
 .ged-v{margin-top:8px}
 .ged-v div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 0;border-top:1px solid var(--haar)}
 .ged-v small{font-size:12.5px;color:var(--txt3);line-height:1.3;min-width:0}
