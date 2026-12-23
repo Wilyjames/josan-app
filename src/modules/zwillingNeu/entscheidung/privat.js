@@ -20,6 +20,8 @@ const HARMLOS = /schein|unterweisung|lehrgang|ausbildung|schulung|erste.?hilfe|b
 const IM_TEXT = /(?:[A-ZÄÖÜ][a-zäöüß]+(?:sche|sches|scher|che|ches)\s)?[\wäöüÄÖÜß-]*(?:[Uu]ntersuchung|[Aa]ttest|[Tt]auglichkeit)[\wäöüß-]*|Schwerbehindertenausweis/g;
 export const siehtMedizin = (profil) => !!profil && rechtOderStandard("dokumente.medizinisch.select", profil, [...LESEN]) === true;
 const geheim = (name) => MED.test(name) || !HARMLOS.test(name);
+/** Le nom d'une pièce seule, pour une ligne (kern/nachweisZeile.js) : une pièce médicale devient « ein Nachweis » sans le droit. */
+export const nachweisName = (name, profil) => (siehtMedizin(profil) || !geheim(name) ? name : "ein Nachweis");
 /** Un texte libre d'un Ablauf (l'occasion, la raison) : la même règle, pour une phrase seule. */
 export const textOhne = (t, profil) => (typeof t !== "string" || siehtMedizin(profil) ? t : tausche(t, []));
 
