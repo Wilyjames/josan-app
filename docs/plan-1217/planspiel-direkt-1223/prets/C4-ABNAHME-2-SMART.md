@@ -1,3 +1,30 @@
+# C4-ABNAHME-2 · réception de l'ordre 2 : troisième réunion
+
+**VERDICT : questions BONNES ; l'ensemble PAS ENCORE BON** (rouges 1 à 5 de la fiche suivante, plus le rouge 6 ci-dessous). Tête jugée : `c4/zwilling-smart-tete-1223` @ **0330fe33cd0** : elle contient 82c00466671, demandée par COORD4. Les réunions d'après (530ee9ebaed) ne sont pas jugées. Outils et chiffres : `c4/smart-josan-abnahme-1223` @ fcb5437ec3b.
+
+| Essai | Résultat |
+|---|---|
+| 44 questions, Geschäftsführung | **41 bonnes**, 3 écarts Josan / ville, 0 moins bonne |
+| 44 questions, Einsatzleiter | 30 bonnes, 10 hors de son droit, 2 « nicht gelesen », 2 sans nombre lu ; 0 moins bonne |
+| Clés Josan et Zwilling éteintes, contre la base 3ad4ba9ac80 | **44 réponses sur 44 identiques** |
+| Du doigt au cas dans la ville | **réparé** : TÜV, Ausfall du 24.12., « Joris fällt aus » (en Probe) et la maison Kraftstoff s'ouvrent 4 fois sur 4, dès la première ouverture ; le retour revient à Josan |
+| « Was brennt heute? » | une réponse chez les 13 profils de bureau joués (6 sur e722f641300, 7 ici) |
+| Mode sombre, 360 et 1440 | aucun texte mesuré trop faible, aucun débordement ; textes sur dégradé non mesurés |
+| Mitarbeiter, Tankbelege | répond maintenant (« Von dir fehlt kein Tankbeleg ») |
+| Lage, lectures matin / soir | Geschäftsführung 60 / 124, Einsatzleiter 57 / 106 : le soir reste le double |
+| Rouge 1 (Prüfassistent « Alle Schichten sind bestätigt ») | **toujours là** |
+| Rouges 2 à 5 (S2, S6, S7) | non rejoués ici : COORD4 les dit en travail |
+
+**Rouge 6, nouveau · Z0 / S7 : la même question, le même monde, deux comptes.** « Was brennt heute? » : Administrator « 2 blockiert, 4 offen », Geschäftsführung « 8 blockiert, 19 offen ». Redemandé deux fois dans la minute : pareil. Le total bouge aussi selon ce qui a été ouvert avant (Administrator 4 puis 7 ; Geschäftsführung 14 puis 19). Sur 1132842ae39 les deux disaient 7 et 14. Attendu : un seul compte, ou « noch nicht alles gelesen ».
+
+Autres :
+- S7 / ville : l'affichage de la ville dit « In Gefahr **157,5** Std. », Josan « Ab jetzt 135 Std. ». Mon outil trouve 135 dans la ville en recalculant à partir de maintenant ; il ne lit pas l'affichage. L'écart (22,5) semble être le passé de la semaine ; la ville doit le dire, ou compter pareil.
+- S1 : la prochaine Schicht du Mitarbeiter à 06:30 est encore fausse ici ; une réparation (bb2e8f80ba8) est arrivée après, non jugée.
+
+**Patch de lecture de S1** (`S1-FRAGEN-abnahme2-lesart.patch`) : juste sur le fond et presque le même que mes propres corrections, déjà posées ; je garde les miennes. Une ligne n'est pas juste : `ln-fehlt` cherche « Fehlend | nombre », mais une phrase se trouve entre les deux à l'écran.
+
+---
+
 # C4-ABNAHME-2 · réception de l'ordre 2 : deuxième réunion
 
 **VERDICT : PAS ENCORE BON, mais très proche pour les questions.** Tête jugée : `c4/zwilling-smart-tete-1223` @ **e722f641300** (S1 lots 17 et 18, S5, relais S2 dedans). Les retours et le mode sombre à 1440 ont d'abord été joués sur e4d0e36d1e1 ; c'est écrit à chaque ligne. La tête a encore avancé depuis (0330fe33cd0) : **non jugé**.

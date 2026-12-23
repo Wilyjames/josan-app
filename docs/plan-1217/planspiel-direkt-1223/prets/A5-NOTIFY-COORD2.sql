@@ -4,8 +4,9 @@
 with alt as (
   select x ->> 'id' as id, coalesce(x ->> 'typ', '?') as typ, split_part(coalesce(x ->> 'an', '?'), ':', 1) as art, x ->> 'titel' as titel, x ->> 'text' as text,
          (x ->> 'created_at')::timestamptz as am
-    from public.app_state s, jsonb_array_elements(case when jsonb_typeof(s.value::jsonb) = 'array' then s.value::jsonb else '[]'::jsonb end) x
-   where s.key = 'state:notifv2' and x ->> 'created_at' ~ '^\d{4}-\d\d-\d\dT' and (x ->> 'created_at')::timestamptz > now() - interval '14 days'
+    from (select e as x from public.app_state s, jsonb_array_elements(case when jsonb_typeof(s.value::jsonb) = 'array' then s.value::jsonb else '[]'::jsonb end) e where s.key = 'state:notifv2'
+          union select z.daten from public.kv_zeilen z where z.domaene = 'notifv2' and jsonb_typeof(z.daten) = 'object') q
+   where x ->> 'created_at' ~ '^\d{4}-\d\d-\d\dT' and (x ->> 'created_at')::timestamptz > now() - interval '14 days'
 ), urteil as (
   select a.*, exists (select 1 from public.notifications n where n.quelle_id = left(a.id, 160)) as da,
          exists (select 1 from public.notifications n where n.typ = a.typ and n.titel = left(a.titel, 200) and coalesce(n.text, '') = coalesce(left(a.text, 2000), '')

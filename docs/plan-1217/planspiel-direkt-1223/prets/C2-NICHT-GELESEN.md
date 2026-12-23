@@ -1,5 +1,13 @@
 PRÊT · app_config pas lue : aucun automate n'écrit · c2/fix-app-config-ungelesen-1223 @ 0c42e57d161692585df71fbea52a003617962004 · base 95cbba9b7a7, contient 84bcfdff1c5 (COORD4)
 
+## Suite du 23.12. après-midi (ordre COORD2 13:12)
+
+**PRÊT · lot 1, D10 à D16, les maisons** · c2/planspiel-haeuser-zahlen-1223 @ 686f9cc203a2d85f1e6edbec387e5ba0f3973c60. Le nombre d'une pièce = les choses que sa phrase nomme, chacune une fois. La phrase les dit : « Jetzt: 2 Fahrzeuge und 1 Führerschein. Geprüft und gültig: 5 Führerscheine. » Règle à un seul endroit : `direkt/form/raumInhalt.js`. Vérifié pour les 22 maisons (`scripts/planspiel-direkt-1223/raeume-zahlen.mjs`) et lu dans l'app montée pour 6 maisons.
+**PRÊT · lot 2, « Entfernung nicht gelesen » et « Kosten nicht gelesen »** · même branche @ 08eb541a181582f19111359a71a6371933b8598d, et trois fichiers de la page sur le bus : `seite/kosten.js`, `seite/nehmen.js`, `seite/teile/b9-sim.js` (page à reconstruire). L'ordre n'importe pas : sans le lot 2, la page dit « nicht gelesen » comme avant.
+**La cause, en production (comptages seulement)** : la distance n'est pas « pas lue », elle n'existe pas. Aucune Baustelle n'a d'adresse, la table des distances est vide ; 88 personnes sur 104 ont une adresse de départ. Seules les Tankanfragen donnent des kilomètres. La page dit maintenant « Entfernung fehlt: für die Baustelle ist keine Adresse eingetragen ». **Pour C2-EINSTELLEN** : sans adresses des Baustellen, ni distance, ni temps de route, ni coût complet.
+**Tests** : 6001 verts dans planspielFassung et planspiel1215 (2 rouges parce que les fichiers changeaient pendant la course ; rejoués, verts), puis 158/158 à Berlin.
+
+
 **La cause** : quand `app_config` tombe, `schalterAn` répond « non » à tout. `ln:auf_kommando` et `dokument:nachfuehren_auf_kommando`, allumées en production, retiennent justement « Wochenplan (automatisch) ». Non lues, elles passaient pour éteintes, et l'automate écrivait au nom de la personne connectée.
 **La réparation** : une seule porte, `src/lib/automatikTor.js`. Tant qu'aucune carte n'a été lue, aucun automate n'écrit ; il repart seul quand la carte arrive. Les clés déjà lues gardent leur valeur si une relecture tombe. Les gestes d'une personne passent toujours. Liste complète : `docs/plan-1217/AUTOMATIK-TOR-1223.md`.
 **Derrière la porte** : toutes les sentinelles de la coque (Material, Fuhrpark, Kraftstoff, Abwesenheit, Unterkunft, Koordination, Übertrag), alertes d'échéance, types standard, dossiers, absences, photo hebdomadaire du Bilanz, bascule du Schwarzes Brett, Autopilote Ressourcen, bande du Zwilling, Kraftstoff, Fahrgemeinschaft, Statistik, Projektierung. `komm_autopilot` ne fait que lire côté navigateur : rien à retenir.

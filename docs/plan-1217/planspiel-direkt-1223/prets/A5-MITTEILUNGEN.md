@@ -37,7 +37,17 @@ App montée, réglages en panne, ouverture et huit écrans : Administrator et Ge
 
 **Essais** : cloches et file 793 verts (courte) ; avec K5 848 verts. `dossier-audit-3-1219` a un rouge sur `src/styles.js`, déjà là sur 309f79cdf0e.
 
-**Reste** : réglages lus, l'écran Abwesenheiten envoie encore ses conflits un par un (8 appels à `glocke_senden` pour 8 cloches, pas à `notify`).
+
+9. **Lot 8 (f0fe9dc2a4c)** : « Foto hinzugefügt » ouvre la Baustelle et la semaine nommées dans le Baustellen-Postfach. Avant : toujours la première Baustelle de la semaine en cours. Vu à 1440 et 390.
+10. **Lot 9 (69db723a635)**, clé `glocke:ma_nachricht_buero_1223`, éteinte : un message d'un Mitarbeiter à la Disposition sonne à l'Einsatzleitung. Le clic ouvre son fil ; le lire au bureau, ou supprimer le message, ferme la cloche. Vu à 1440 et 390, dans le monde inventé.
+    Le plan ne nomme pas d'Einsatzleiter par Baustelle : la cloche va donc à toute l'Einsatzleitung. Une réponse au Thema Lohn, Kraftstoff, Material ou LN va à ce service, car l'Einsatzleitung n'a pas le droit de la lire.
+11. **Lot 10 (b2b07dd4583)** : les conflits d'Abwesenheit partent en un seul appel. App montée, Einsatzleitung : 10 appels avant, 3 après, pour les mêmes 10 cloches.
+
+Regardés sans défaut à corriger :
+- vitesse, avec 2 000 cloches inventées : ouvrir la cloche 0,2 s au bureau, 1,1 s à 390 ; « Alle als gelesen markieren » 1,3 s ;
+- réglages (Mein Konto, bureau 1440) : écran et textes. Les états « aktiv », « Testbenachrichtigung » et « Nicht stören » n'ont été lus que dans le code et leurs bancs : le banc n'a pas de push.
+
+Ce qui ferme chaque sorte de cloche : `inventaire/A5-CLOCHES-FERMETURE.md`.
 
 ## À poser (COORD2 seul)
 `supabase/migrations/20261223540000_a5_glocke_privat_baustelle_1223.sql`, retour `supabase/rollback/20261223540000_a5_glocke_privat_baustelle_1223_inverse.sql`.
@@ -49,9 +59,6 @@ App montée sur données inventées, tableau `inventaire/A5-MITTEILUNGEN.md`, im
 
 Vérifié juste, rien à corriger : une cloche par personne pour un message de Baustelle, d'Abteilung, de groupe, d'« Alle » et pour une Mitteilung ; lire une conversation retire toutes ses cloches ; l'adresse ouverte par un push (`/?notif=`) mène au bon écran, au bureau et chez le Mitarbeiter. Aucun vrai push n'a été envoyé : l'arrivée sur un vrai téléphone n'est pas prouvée.
 
-## Question pour Proprietaire
-Un message d'un Mitarbeiter à la Disposition ne fait sonner personne au bureau. Il se voit seulement dans les compteurs (Lage, Kommunikation). Faut-il une cloche, et pour qui ? Rien n'a été changé ; COORD4 pose la question.
-
 ## Reste
-- Baustellen-Postfach, réglages des Mitteilungen, vitesse : pas encore regardés.
+- Baustellen-Postfach : photo, cloche et clic regardés ; les LN qu'il contient sont à P4.
 - Les autres types de cloches n'ont été comparés au menu que par lecture automatique du code, sans clic.
