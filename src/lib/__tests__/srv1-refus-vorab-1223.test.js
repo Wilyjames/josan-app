@@ -18,7 +18,7 @@ vi.mock("../../supabase.js", () => ({ supabase: { rpc: (...a) => rpc(...a) } }))
 
 import { _refusVorabSetzen, REGEL } from "../refusVorab1218.js";
 import { arbeitsunfallRepository } from "../../modules/arbeitsunfall/repository.js";
-import { vertretungRepository } from "../../modules/tagesbericht/repository.js";
+import { tagesberichtRepository, vertretungRepository } from "../../modules/tagesbericht/repository.js";
 import { umfragenRepository } from "../../modules/chat/umfragen.js";
 import { VERW_UNFALL_AUSLOESER } from "../vernetzung/wirkung/verwUnfall.js";
 import { EREIGNIS_JOURNAL } from "../vernetzung/ereignis.js";
@@ -49,6 +49,7 @@ const FAELLE = [
   ["arbeitsunfaelle_eigene", "teamleiter", "mitarbeiter", () => arbeitsunfallRepository.eigene()],
   ["verbandbuch_lesen", "teamleiter", "verwaltung", () => arbeitsunfallRepository.verbandbuch()],
   ["tagesbericht_vertretungsplan", "einsatzleiter", "chefin", () => vertretungRepository.planLesen({ von: "2026-12-21", bis: "2026-12-27" })],
+  ["tagesbericht_team", "qm", "chefin", () => tagesberichtRepository.team({ von: "2026-12-21", bis: "2026-12-27" })],
   ["vernetzung_ereignis_melden", "mitarbeiter", "teamleiter", () => EREIGNIS_JOURNAL({ p_art: "x" })],
 ];
 describe("② qui n'a pas le droit ne demande pas, qui l'a demande", () => {
