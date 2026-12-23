@@ -146,13 +146,13 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
       const spaet = Math.max(0, nettoMinuten(x.segment) - nettoMinuten({ von: Math.max(x.beginn, x.segment.von), bis: x.segment.bis })) * plaetzeVon({ posten: (A.welt.engagements.find((e) => e.engagementId === id) || {}).posten });
       S.set(id, { ...s, zustand: x.zustand === "bereit" ? s.zustand : "zu_bestaetigen", ...(spaet ? { minutenOffen: Math.min(s.minuten, spaet), glied: 4 } : {}) }); }
     const danach = zuschnitt(S, { gerettet: new Set(wahl.keys()), nachgearbeitet: true }), je = new Map(danach.map((s) => [s.id, s]));
-    let gerettet = 0, sicher = 0;
-    for (const s of nach) { const d = je.get(s.id); if (!d) continue; const m = s.minutenOffen - d.minutenOffen; gerettet += m; if (d.zustand === "gedeckt") sicher += m; }
+    let gerettet = 0, sicher = 0, vorherOffen = 0;   // vorherOffen : les heures rendues à des Schichten déjà vides avant l'événement
+    for (const s of nach) { const d = je.get(s.id); if (!d) continue; const m = s.minutenOffen - d.minutenOffen; gerettet += m; if (d.zustand === "gedeckt") sicher += m; const a = alt1.get(s.id); if (m > 0 && a) vorherOffen += Math.min(m, a.minutenOffen); }
     const lage = lageVon(danach), t = o ? optionLesen(o, kontext) : { schritte: [], aktionen: [], handarbeit: [], effekte: [] };
     if (nachB) { t.schritte.push(...nachB.schritte); t.handarbeit.push(...nachB.handarbeit); t.aktionen.push(...nachB.aktionen); }
     return { id: `option-${rang}`, rang, titel: o ? [optionTitel(o), nachB ? "Nacharbeiten" : ""].filter(Boolean).join(", ") : "Nacharbeiten",
-      satz: gerettet > 0 ? `${stundenText(gerettet)} gerettet, davon ${stundenText(sicher)} sicher und ${stundenText(gerettet - sicher)} noch zu bestätigen.` : "Rettet keine Stunde.",
-      minutenGerettet: gerettet, minutenSicher: sicher, minutenOffen: lage.minutenOffen, woche: danach.map(wocheZeile), stunden: { gerettet: stundenText(gerettet), sicher: stundenText(sicher), offen: stundenText(lage.minutenOffen) }, lage,
+      satz: gerettet > 0 ? `${stundenText(gerettet)} gerettet, davon ${stundenText(sicher)} sicher und ${stundenText(gerettet - sicher)} noch zu bestätigen.${wirksam.length && vorherOffen ? ` ${stundenText(vorherOffen)} davon waren schon vorher offen.` : ""}` : "Rettet keine Stunde.",
+      minutenGerettet: gerettet, minutenSicher: sicher, minutenVorherOffen: wirksam.length ? vorherOffen : 0, minutenOffen: lage.minutenOffen, woche: danach.map(wocheZeile), stunden: { gerettet: stundenText(gerettet), sicher: stundenText(sicher), offen: stundenText(lage.minutenOffen) }, lage,
       effekte: effekteNetto(t.effekte, o, nach, danach, E.huellen), schritte: t.schritte, aktionen: t.aktionen.map((a, i) => ({ ...a, id: `a${i + 1}` })), handarbeit: t.handarbeit, mengen: { bettNaechte: bettNaechte(o), bis: alt.bis }, ...(opt.roh ? { kette: ketteBauen(verlustJeGlied(vor), verlustJeGlied(danach, weg)), bedingungen: bedingungenBauen(vor, danach, { gelesen }) } : {}), _o: o, _k: [...new Set([...danach.filter((s) => wahl.has(s.id)).flatMap((s) => s.klaeren || []), ...t.schritte.flatMap((x) => x.zuBestaetigen)].filter(Boolean))], warum: o ? [] : ["Ohne diese Nacharbeit bleiben die Stunden offen."] };
   };
   const roh = K.optionen.length ? K.optionen.map((o, i) => optionBauen(o, i + 1)) : nachB ? [optionBauen(null, 1)] : [];
