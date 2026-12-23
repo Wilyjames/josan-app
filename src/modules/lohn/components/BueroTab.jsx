@@ -419,7 +419,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
       // reçoit, sinon le reste de l'écran (freigabe, jetons) ne saurait
       // toujours pas de qui il parle.
       if (!k.maId) k.maId = maId;
-      k.buero = { stunden: b.stunden, betrag: b.betrag }; k.fixAbzug = bueroFixAbzugHinweis(b.fixAbzug);   // C.aud-lohn n°4 (07.11) : les jours retirés du Fixgehalt
+      k.buero = { stunden: b.stunden, betrag: b.betrag }; k.fixAbzug = bueroFixAbzugHinweis(b.fixAbzug); k.vma = +((b.vmaAussendienst || {}).betrag) || 0;   // C.aud-lohn n°4 (07.11) : les jours retirés du Fixgehalt
       k.fix = b.fix; k.erfasst = (erfasst[maId] || {}).stunden || 0;
       // La ligne orpheline qu'on vient de rattacher change de clef : sans
       // cela elle resterait aussi sous son nom, et se compterait deux fois.
@@ -1024,7 +1024,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       ? (z.v.buero.betrag ? euro(z.v.buero.betrag) : "—")
                       : bueroFoto != null
                         ? <span title={AUS_DER_FOTO}>{euro(bueroFoto)} <span className="fns">📷</span></span>
-                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bueroOk && z.fixAbzug && <span className="wchip" data-testid="lohn-buero-fixabzug" style={{ marginLeft: 6 }} title={`${tt("Fixgehalt-Abzug")}: ${z.fixAbzug.n}/${z.fixAbzug.basis} ${tt("Arbeitstage")} (${z.fixAbzug.tage}) = ${euro(z.fixAbzug.betrag)}`}>−{z.fixAbzug.n} {tt("T.")} ({z.fixAbzug.tage})</span>}</td>
+                        : <span className="fns" title={`${BETRAG_UNBEKANNT} — ${NUR_NACH_ABSCHLUSS}`}>—</span>}{euroJePerson && bueroOk && z.vma > 0 && <span className="wchip" data-testid="lohn-buero-vma" style={{ marginLeft: 6 }} title={tt("VMA Außendienst — steuerfrei, zusätzlich zum Büro-Betrag (Lohnart 1005)")}>+ {euro(z.vma)} VMA</span>}{euroJePerson && bueroOk && z.fixAbzug && <span className="wchip" data-testid="lohn-buero-fixabzug" style={{ marginLeft: 6 }} title={`${tt("Fixgehalt-Abzug")}: ${z.fixAbzug.n}/${z.fixAbzug.basis} ${tt("Arbeitstage")} (${z.fixAbzug.tage}) = ${euro(z.fixAbzug.betrag)}`}>−{z.fixAbzug.n} {tt("T.")} ({z.fixAbzug.tage})</span>}</td>
                     {/* Les deux colonnes « (€) » : `agenten-buero-foto-k1675` (③) et
                         `n392` épinglent la garde de rôle puis `betragZeigen` en
                         tête de cellule — le FOND (le droit de lire un euro).

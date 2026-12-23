@@ -13,6 +13,7 @@ Qui : le personnel du Büro. Sens : les mois après la correction gardent le mon
 ## Ce qu'elle change
 - Poser une condition pour un mois passé : elle prend sa place dans l'histoire, une condition plus tardive reste. Les champs non saisis viennent de la condition de ce mois.
 - Formulaire, calendrier Büro, colonne Büro-Soll, Stundenkonto, Nachweis Büro : la condition du mois affiché, plus la courante.
+- Nachweis Büro : la chaîne AZK et son journal comptent un jour d'absence au Soll par jour de la condition, comme le mois affiché (hier : 8 h). L'AZK Büro n'est pas payé.
 - Pas encore : le PDF du Mitarbeiter-Verlauf garde le Soll courant pour toute la série.
 
 ## Avant et après (données inventées)

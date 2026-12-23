@@ -50,7 +50,7 @@ import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachwei
 // dans `../farben.js`, avec les quatre contrastes mesures par la sonde.
 import { AMBER_LESBAR } from "../farben.js";
 // n°71 : les jours Büro validés nourrissent aussi le PDF du Verlaufs (Bloc 29).
-import { bueroRepository } from "../buero.js";
+import { bueroRepository, bueroKetteStundenProTag } from "../buero.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js";
 // 04.11.2026 · AUD-D16-G5-012 : CONF_KEY/CONF2_KEY se lisent dans ../lohnMonatQuelle.js (useLohnStatusMap).
 // Cahier §12 (Bloc 4.5) : « document manquant, expiré, invalide ou non
 // vérifié → ni planification, NI LIBÉRATION DU SALAIRE ».
@@ -1743,7 +1743,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // n°223 : la Vorlage-Serie voit aussi les fériés — mêmes sources que l'écran.
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
         schulungen: (verwaltung && verwaltung.schulungen) || [], buero,
-        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund });
+        feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroKetteStundenProTag(ma, bkonfig, m) });
       const bk = (bkonfig || {})[ma.id];
       const bueroSoll = bk && +bk.stundenMonat > 0 ? +bk.stundenMonat : null;
       // n°275 : le PDF remis au Mitarbeiter est le MÊME document que l'écran —
@@ -1751,8 +1751,9 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       // n°277 : …et c'est bien « le MÊME » : deux documents par mois quand le
       // Mitarbeiter a fait les deux, jamais un total commun.
       const ns = nachweisReihe({ name, sd: verlaufSicht.sd, einsaetze: verlaufSicht.einsaetze, kategorienVon, merk, maId: ma.id, monate, ist, bueroSoll, befund, azkKorrekturen: (Array.isArray(azkAlle) ? azkAlle : []).filter((k) => k && String(k.maId) === String(ma.id)), azkEinstellungen: (await sGet(AZK_EINSTELLUNGEN_KEY, [])) ?? [] });   // K1-AZK : la série PDF lit les réglages de l'AZK, comme l'écran du Nachweis   // R3.3 : le MÊME document que l écran — décompte (befund) et corrections AZK compris
-      const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js");
-      await nachweisVerlaufPdfErzeugen(ns);
+      const { nachweisVerlaufPdfErzeugen } = await import("../nachweisPdf.js"); const { nachweisBueroEuroAn, bueroNachweisEuro } = await import("../bueroNachweisEuro.js");
+      const abschluesse = nachweisBueroEuroAn() ? await bueroRepository.abschluesse() : {};   // P7-LOHN : la page Büro porte l'euro de la paie Büro (AUS : la page d'hier)
+      await nachweisVerlaufPdfErzeugen(ns.map((n) => (n.bereich !== "buero" ? n : bueroNachweisEuro(n, { ma, sd, monat: n.kopf.monat, eintraege: buero, bkonfig, antraege, schulungen: (verwaltung && verwaltung.schulungen) || [], einsaetze: bueroEinsaetzeFuer(einsaetze), ist, befund, abschluesse }))));
       // n°378 : le document officiel remis a l'homme — il laisse QUI l'a
       // edite, QUAND, pour QUI, et sur QUELS mois il porte.
       exportSpur("pdf", { modul: "Nachweis-Vorlage", mitarbeiter: name,
