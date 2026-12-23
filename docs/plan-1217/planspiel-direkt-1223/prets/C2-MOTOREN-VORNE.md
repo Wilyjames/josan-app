@@ -100,7 +100,7 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - Pas lu → « nicht gelesen ». En danger → « Nein, 1 Schicht: <raison> ». Zusage manquante → « noch ohne Zusage ». « Ja » seulement si rien ne reste.
 - Une Schicht déjà « gesichert » dans la Probe ne compte plus.
 - **Épreuve** : `test-46-wissen` 61/61 à 1440 et 390 (blocs K et L).
-- 07, 08, 11, 20, 27, 30 verts à 1440 et 390 sur la page d'avant la dernière réunion ; après la réunion (d6b2cd1b26d), seul 46 est rejoué : 61/61 aux deux tailles.
+- Page d'avant la dernière réunion : 07, 08, 11, 20, 27 verts à 1440 et 390. Page réunie (d6b2cd1b26d) : 27 (38/38), 30 (8/8) et 46 (61/61) verts aux deux tailles ; 07, 08, 11, 20 pas rejoués dessus.
 
 # Pour SEITE : poser sur une page gelée (gel-2-fix, h-zwei)
 - `python3 prets/C2-MOTOREN-VORNE-wahre-zahl.py <dossier seite>` : 16 endroits dans 5 fichiers. Tout ou rien, et sans effet la deuxième fois. Puis copier `abnahme/test-46-wissen.mjs`, bâtir, le jouer.
