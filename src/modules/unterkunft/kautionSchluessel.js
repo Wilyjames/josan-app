@@ -107,7 +107,7 @@ async function _kautionBuchen(vertragId, { art, betrag, datum, grund = "", beleg
     return { ...v, kautionBuchungen: [...liste(v, "kautionBuchungen"), buchung] };
   }, rechte);
   await logEreignis({ domaene: "unterkunft", aktion: "kaution_" + art, akteur, ref: vertragId,
-    details: { betrag: buchung.betrag, datum, grund: g || undefined, beleg: buchung.belegId ? "ja" : "nein" } });
+    details: { betrag: buchung.betrag, datum, grund: g || undefined, beleg: buchung.belegId ? "ja" : "nein", unterkunftId: nv.unterkunftId } });
   if (buchung.lohnabzugVorschlag)
     await melde({ id: `uk-kaution-lohnabzug:${buchung.id}`, an: "dispo:lohn", typ: "unterkunft_kaution", prioritaet: "wichtig",
       titel: "Lohnabzug vorgeschlagen (Kaution einbehalten)",
@@ -130,7 +130,7 @@ async function _schluesselAusgeben(vertragId, { bezeichnung, inhaber, inhaberMaI
       ts: new Date().toISOString(), von: akteur || "" };
     return { ...v, schluessel: [...liste(v, "schluessel"), k] };
   }, rechte);
-  await logEreignis({ domaene: "unterkunft", aktion: "schluessel_ausgegeben", akteur, ref: vertragId, details: { schluessel: b, an: i, seit } });
+  await logEreignis({ domaene: "unterkunft", aktion: "schluessel_ausgegeben", akteur, ref: vertragId, details: { schluessel: b, an: i, seit, unterkunftId: nv.unterkunftId } });
   return { vertrag: nv, schluessel: k };
 }
 
@@ -146,7 +146,7 @@ async function _schluesselZurueck(vertragId, schluesselId, { datum } = {}, akteu
     k = { ...alt, zurueckAm: datum, zurueckVon: akteur || "" };
     return { ...v, schluessel: liste(v, "schluessel").map((x) => (x.id === schluesselId ? k : x)) };
   }, rechte);
-  await logEreignis({ domaene: "unterkunft", aktion: "schluessel_zurueck", akteur, ref: vertragId, details: { schluessel: k.bezeichnung, von: k.inhaber, am: datum } });
+  await logEreignis({ domaene: "unterkunft", aktion: "schluessel_zurueck", akteur, ref: vertragId, details: { schluessel: k.bezeichnung, von: k.inhaber, am: datum, unterkunftId: nv.unterkunftId } });
   return { vertrag: nv, schluessel: k };
 }
 
@@ -163,7 +163,7 @@ async function _protokollAnlegen(vertragId, { art, datum, zustand, maengel = "",
     return { ...v, protokolle: [...liste(v, "protokolle"), p] };
   }, rechte);
   await logEreignis({ domaene: "unterkunft", aktion: "protokoll_" + art, akteur, ref: vertragId,
-    details: { datum, fotos: p.fotoIds.length, maengel: p.maengel ? "ja" : "nein" } });
+    details: { datum, fotos: p.fotoIds.length, maengel: p.maengel ? "ja" : "nein", unterkunftId: nv.unterkunftId } });
   return { vertrag: nv, protokoll: p };
 }
 
