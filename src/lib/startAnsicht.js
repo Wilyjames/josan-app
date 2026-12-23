@@ -32,6 +32,12 @@
 //  `?notif=` (la cloche s'ouvre, NotificationBell), `?mat=` (QR du matériel),
 //  le jeton d'auth du hash, `?dev=` du harnais.
 //
+//  23.12.2026 · UNE EXCEPTION DE PLUS, étroite (modules/pwa/rueckkehr.js) :
+//  quand l'APP se recharge elle-même pour une nouvelle version alors que le
+//  Planspiel est ouvert, ce démarrage-là, et lui seul, garde le chemin ; la
+//  session reprise du même compte aussi. Une déconnexion, un autre compte,
+//  un second rechargement dans les deux minutes : l'accueil, comme avant.
+//
 //  ANTI-BOUCLE. Ce module ne recharge JAMAIS la page et n'écrit jamais
 //  d'entrée d'historique : `history.replaceState` seul, sur l'entrée
 //  courante. Il n'agit qu'à trois instants (démarrage, connexion,
@@ -41,6 +47,7 @@
 // ============================================================
 import { ankunftGemerkt } from "./ankunft.js";
 import { MA_START_ADRESSE } from "./maStartPlan.js";
+import { rueckkehrNehmen, GILT_MS } from "../modules/pwa/rueckkehr.js";
 
 export const STARTSEITE = "/";
 
@@ -87,18 +94,27 @@ export function zurStartseite({ fenster = typeof window !== "undefined" ? window
 export function startWaechter() {
   let gestartet = false;
   let verbunden = null;   // l'identité de la connexion déjà conduite à l'accueil
+  let rueck = null;       // le retour après une mise à jour automatique (modules/pwa/rueckkehr.js) : vaut pour CE démarrage
+  const uhr = (opt) => (opt && opt.jetzt) || Date.now();
   return {
-    /** ① Démarrage de la page : une seule fois. */
-    beimStart(opt) { if (gestartet) return false; gestartet = true; return zurStartseite(opt); },
+    /** ① Démarrage de la page : une seule fois. Après une mise à jour automatique depuis le Planspiel, le chemin reste. */
+    beimStart(opt) {
+      if (gestartet) return false;
+      gestartet = true;
+      rueck = rueckkehrNehmen({ ...(opt && opt.fenster ? { fenster: opt.fenster } : {}), jetzt: uhr(opt) });
+      return rueck ? false : zurStartseite(opt);
+    },
     /** ② Connexion : une seule fois par compte connecté, jusqu'à la déconnexion. */
     beiAnmeldung(kennung, opt) {
       const k = kennung == null ? "" : String(kennung);
       if (!k || verbunden === k) return false;
       verbunden = k;
+      const r = rueck; rueck = null;
+      if (r && r.konto === k && uhr(opt) - r.um <= GILT_MS) return false;   // la session reprise du même compte, juste après la mise à jour
       return zurStartseite(opt);
     },
     /** ③ Déconnexion : la garde retombe, le chemin revient à l'accueil. */
-    beiAbmeldung(opt) { verbunden = null; return zurStartseite(opt); },
+    beiAbmeldung(opt) { verbunden = null; rueck = null; return zurStartseite(opt); },
     get zustand() { return { gestartet, verbunden }; },
   };
 }

@@ -15,7 +15,8 @@
 import { perfSchalterAn } from "../../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
-import { planspielAn } from "./schalter.js";
+import { planspielAn, fassungAn, PLANSPIEL_LEITUNG } from "./schalter.js";
+import { rechtOderListe1219 } from "../../../lib/rollenRecht1219.js";
 import { chiffresC1217An, heuteBerlin } from "../../../lib/hotfixChiffresC1217.js";
 
 export const PLANSPIEL_VORLADEN_SCHALTER = "perf:planspiel_vorladen_1219";
@@ -24,6 +25,9 @@ export const WARTE_MS = 1000;
 export const vorladenAn = () => perfSchalterAn(PLANSPIEL_VORLADEN_SCHALTER);
 const profilJetzt = () => { try { const a = verlaufAkteur(); return (a && a.drole) || null; } catch { return null; } };
 let SPAET = null;   // VITESSE 4 · 2 : le module des lectures, gardé dès le préchargement — le clic l'appelle SANS attendre (un import() attend une tâche, et la ville, ≈ 4 s de calcul, passerait devant)
+/** L'onglet ouvre-t-il la nouvelle page (planspiel:fassung_1223, même règle que fassungKnopf1223.jsx#fassungZeigen) ? Alors la ville d'avant n'est ni chargée ni lue d'avance :
+ *  ses 46 demandes passaient devant la lecture gardée (production, 23.12.2026). Derrière « Bisherige Ansicht », elle se charge à l'ouverture, comme sans cette clé. */
+export const neueSeite = (profil, an = fassungAn) => { try { return an() === true && rechtOderListe1219("sonder.vollzugriff", profil == null ? "" : String(profil), PLANSPIEL_LEITUNG); } catch { return false; } };
 const codeLaden = () => Promise.all([import("./planspiel.gen.js"), import("./spaet.js").then((m) => { SPAET = m; return m; })]);
 
 let geplant = false;
@@ -32,7 +36,7 @@ let geplant = false;
  * Planifie le chargement du code de la ville (une fois par page). Rend true si un chargement est planifié.
  * Les paramètres sont les portes des bancs.
  */
-export function codeVorladenPlanen({ an = vorladenAn, spiel = planspielAn, profil = profilJetzt, laden = codeLaden,
+export function codeVorladenPlanen({ an = vorladenAn, spiel = planspielAn, profil = profilJetzt, laden = codeLaden, neu = neueSeite,
   fenster = typeof window !== "undefined" ? window : null, dok = typeof document !== "undefined" ? document : null,
   uhr = (f, ms) => setTimeout(f, ms) } = {}) {
   try {
@@ -40,7 +44,7 @@ export function codeVorladenPlanen({ an = vorladenAn, spiel = planspielAn, profi
   } catch { return false; }
   geplant = true;
   klickLauschen(dok);   // VITESSE 4 · 2 : les lectures au clic (AN seulement : on n'arrive ici que clé AN)
-  const los = () => { try { Promise.resolve().then(laden).catch(() => {}); } catch { /* l'onglet recharge lui-même */ } };
+  const los = () => { if (neu(profil())) return; try { Promise.resolve().then(laden).catch(() => {}); } catch { /* l'onglet recharge lui-même */ } };
   const ruhig = () => { if (fenster && typeof fenster.requestIdleCallback === "function") fenster.requestIdleCallback(los, { timeout: 5000 }); else los(); };
   const warten = () => uhr(ruhig, WARTE_MS);
   if (!dok || dok.readyState === "complete" || !fenster || typeof fenster.addEventListener !== "function") warten();
@@ -61,11 +65,12 @@ const quellen = () => import("./spaet.js");
 /** Le geste (survol, appui, focus, clic) : seulement l'onglet « Planspiel » pas encore ouvert, clé AN, une fois par NOCHMAL_MS. Rend true si la lecture est lancée. */
 export const NOCHMAL_MS = 10000;
 let zuletzt = -Infinity;
-export function beimKlick(e, { an = vorladenAn, profil = profilJetzt, daten = quellen, heute = heuteWieAppDaten, sofort = () => SPAET, jetzt = () => Date.now() } = {}) {
+export function beimKlick(e, { an = vorladenAn, profil = profilJetzt, daten = quellen, heute = heuteWieAppDaten, sofort = () => SPAET, jetzt = () => Date.now(), neu = neueSeite } = {}) {
   try {
     const t = e && e.target && typeof e.target.closest === "function" ? e.target.closest(REITER) : null;
     if (!t || t.getAttribute("aria-selected") === "true" || !an()) return false;
     const p = profil(); const h = heute();
+    if (neu(p)) return false;
     if (jetzt() - zuletzt < NOCHMAL_MS) return false;   // déjà partie (survol, appui) : la même lecture sert
     zuletzt = jetzt();
     const M0 = sofort();

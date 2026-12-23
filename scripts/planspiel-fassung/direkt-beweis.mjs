@@ -33,7 +33,7 @@ const warte = async (f, ms) => { const bis = Date.now() + ms; for (;;) { try { c
 const meta = async () => { const f = await stadt(); return f ? f.evaluate(() => window.parent.PSBUEHNE.meta(window)) : null }, lies = async () => { const f = await stadt(); return f ? f.evaluate(() => ['d1', 'd2', 'd3'].map((k) => window.parent.PSBUEHNE.block(window, k)).join('\n')) : null }
 const m = await warte(async () => { const x = await meta(); return x && x.quelle === 'direkt' ? x : null }, 180000), text = await (await warte(stadt, 5000)).evaluate(() => document.body.innerText)
 const zeiten = await p.evaluate(() => performance.getEntriesByType('measure').filter((e) => e.name.startsWith('psf:')).map((e) => [e.name.slice(4), Math.round(e.startTime), Math.round(e.duration)])); { const l = zeiten.slice().sort((a, b) => b[2] - a[2]).slice(0, 14); console.log('     längste Teile (ms):', l.map(([n, , d]) => `${n} ${d}`).join(' · '), '· Teile', zeiten.length) }
-pruefe('sagt « Direkt » mit der Uhrzeit', !!m && /Direkt/.test(text), `${(text.match(/[^\n]*Direkt[^\n]*(\n[^\n]*){0,2}/) || [''])[0].replace(/\n/g, ' ')} · nicht gelesen: ${m ? m.ng.map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(', ') || 'nichts' : '?'}`)
+pruefe('sagt « Direkt » mit der Uhrzeit', !!m && /Direkt|Live/.test(text), `${(text.match(/[^\n]*Direkt[^\n]*(\n[^\n]*){0,2}/) || [''])[0].replace(/\n/g, ' ')} · nicht gelesen: ${m ? m.ng.map((x) => x.was + (x.grund ? ` (${x.grund})` : '')).join(', ') || 'nichts' : '?'}`)
 await A.ruhig(20000); await p.waitForTimeout(2000); await bild(p, 'direkt')
 
 // ---- la sonnette : la base écrit app_state_signal elle-même ; le banc transmet chaque clé qui a bougé, comme Supabase

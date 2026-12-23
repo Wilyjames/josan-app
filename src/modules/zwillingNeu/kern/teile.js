@@ -5,7 +5,7 @@ import { aufschuebeLesen } from "../../../lib/smart/aufschub.js";
 import { VORWARNUNG } from "./worte.js";
 import { faelleDesProfils } from "../../planspiel1215/host/plan1222/stunde/anschluss.js";
 import { geraeteSpeicher } from "../../smart/speicher.js";
-import { gemesseneRegeln, zustandStand } from "../../zwillingZustand/zustand.js";
+import { abgleichStand, gemesseneRegeln, zustandStand } from "../../zwillingZustand/zustand.js";
 import { wasLiegtBei } from "./liste.js";
 
 /** Un préavis (« Frist morgen: … ») est l'ombre d'un autre fait : le serveur le nomme, la file de la coque ne garde pas ce nom. Il lui est rendu ici, avec le lieu et la personne de ce fait. */
@@ -20,7 +20,7 @@ function mitQuelle(faelle, stand) {
 export function teileAusApp(profil, { jetzt = Date.now(), dazu = {}, stand = zustandStand(), speicher = geraeteSpeicher() } = {}) {
   const f = faelleDesProfils(profil, stand, { jetzt: new Date(jetzt), speicher: null });   // la file entière : la liste met elle-même les reports à part
   f.faelle = mitQuelle(f.faelle, stand);
-  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null } } };
+  return { SPAETER: aufschuebeLesen(speicher), ...dazu, FILES: { ...(dazu.FILES || {}), [profil]: { faelle: f.faelle, am: f.am, grund: f.faelle ? null : "nicht gelesen", abgeglichen: gemesseneRegeln() !== null && !abgleichStand(), abgleicht: abgleichStand() === "laeuft" } } };
 }
 /** La liste d'un profil depuis l'app, en un appel. */
 export const listeAusApp = (profil, { jetzt = Date.now(), personId = null, ...o } = {}) => wasLiegtBei({ profil, personId, jetzt, teile: profil === "mitarbeiter" ? o.dazu || {} : teileAusApp(profil, { jetzt, ...o }) });

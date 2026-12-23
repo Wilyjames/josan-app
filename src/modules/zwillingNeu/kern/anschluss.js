@@ -39,7 +39,7 @@ export function berechnetPorten(profil) {
   };
   return {
     wer, gilt: () => konto() === k, ablage: ablage(wer),
-    laden, lauf: (o) => (A ? A.lauf(o) : hier(o)), weg: () => { if (A) A.weg(); A = null; },
+    laden, lauf: (o) => (A ? A.lauf(o) : hier(o)), weg: () => { if (A) A.weg(); A = null; }, nebenan: () => (A ? A.nebenan : null),
     // sans « uhr » : elle ferait tout relire chaque minute ; horchen.js redemande de lui-même ce qui ne sonne pas, toutes les 5 minutes
     horcher: (o) => horchen({ ...o, tabellen: o.tabellen.filter((t) => t !== "uhr"), speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   };
