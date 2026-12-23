@@ -5,6 +5,7 @@
 //  Les autres lots du 22.12 posés sur les mêmes fichiers figés sont nommés ici aussi ; dans App.jsx, « Übernehmen » et le Lesejournal ont leur liste dans ohneReiterEmoji (à composer).
 // ============================================================
 import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
+import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     [" import WirkungAuswahl from \"../modules/zwillingRegler/vorSpeichern/WirkungAuswahl.jsx\"; import { frischDann } from \"../modules/zwillingRegler/vorSpeichern/wirkungAuswahl1222.js\";", ""],
@@ -13,6 +14,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ["<WirkungAuswahl week={week} bogen={bg} art=\"ueb\" gesperrt={(d)=>!!monatUrteil(d)}/>", ""],
     ["<WirkungAuswahl week={week} bogen={bg} art=\"dup\" gesperrt={(d)=>!!monatSperrt(d)}/>", ""],
     ...LAGE_APP,
+    ...STEUERUNG_APP,
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
