@@ -48,4 +48,5 @@ teile/d1-fenster.js
 teile/d2-befehl.js
 teile/d3-act.js
 teile/d4-eingabe.js
+uebergabe.js
 ende.js
