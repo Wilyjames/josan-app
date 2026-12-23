@@ -14,7 +14,7 @@ import { vertragAbFragen } from "../vertragAbFrage.js";
 const KEY = "lohn:vertrag_ab_datum_1223";
 const maison = process.env.P7_CLES ? Object.fromEntries(readFileSync(process.env.P7_CLES, "utf8").split("\n").filter(Boolean).map((l) => l.split("\t")).filter(([k]) => !/^kvs:|^lies_zeile|^schreib_zeile/.test(k))) : {};
 const mesure = (was, x) => { if (process.env.P7_MESURE) appendFileSync(process.env.P7_MESURE, `${was} ${JSON.stringify(x)}\n`); };
-const schalte = (an) => _readFromFuerBank({ "lohn:nachweis_feiertag_vertrag_am": "an", ...maison, ...(an ? { [KEY]: "an" } : {}) });
+const schalte = (an) => _readFromFuerBank({ "lohn:nachweis_feiertag_vertrag_am": "an", "lohn:minijob_baustelle_mindest": "an", ...maison, ...(an ? { [KEY]: "an" } : {}) });
 beforeEach(() => schalte(false));
 afterAll(() => _readFromFuerBank({}));
 

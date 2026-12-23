@@ -15,6 +15,7 @@ Qui : une personne dont on change la Vertragsart avant la fin du mois. Sens : le
 - Écran Stundenlöhne : la question « gültig ab? » (vide = 1er du mois suivant). Annuler, une date illisible ou un mois clos (celui-là ou un plus tardif) : rien n'est écrit, et l'écran le dit. Sous la case : « bis 31.12.2026: Vollzeit … » tant que l'ancien contrat court. Le premier contrat d'une personne ne pose pas de question.
 - Feiertag payé : jugé au contrat du jour férié, plus à celui de la fin du mois.
 - Limite Minijob : seulement si le contrat était déjà geringfügig le 1er du mois.
+- Va avec `lohn:nachweis_feiertag_vertrag_am` et `lohn:minijob_baustelle_mindest`, déjà allumées : sans elles, un contrat à venir touche encore le minimum de 8 h du mois en cours.
 - Sans changement de contrat dans le mois : rien ne change, au centime.
 
 ## Avant et après (données inventées, 16,00 €/h, clés de la production, même mois de décembre)

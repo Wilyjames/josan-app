@@ -22,7 +22,7 @@ import { useLohnabzuege } from "../../kraftstoff/hooks.js";
 // n°115 : et la COUPE au salaire du 15.
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { abzugStand, abzugFaelligkeit } from "../../antraege/logic.js";
-import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { abzugVerfuegbar, abzugAllesAn } from "../abzugVerfuegbar.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
+import { berechneLohnMonat } from "../logic.js"; import { useAzkAuszahlung } from "../useAzkAuszahlung.js"; import { useLohnAusgleich } from "../useLohnAusgleich.js"; import { abzugVerfuegbar, vorschussGrenze, abzugAllesAn } from "../abzugVerfuegbar.js"; import { fuhrparkAbzugRepository } from "../fuhrparkAbzug.js";   // B-13 Folge-2 (r363.6) : das AZK-Geld aus DERSELBEN Quelle wie Lohn-Monat und DATEV
 // 04.09 (R01 · A9) — « 39 OFFEN » a ete lu a 3,62:1 par la sonde ; l'encre
 // lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
@@ -386,8 +386,8 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
         //  portait pas. Même fonction que la porte : un seul mois pour un
         //  seul euro.
         // ============================================================
-        verfuegbar: verfuegbarFuer(a.name, zielMonat || a.abzugFaellig
-          || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt), a.mitarbeiterId || null) }); return antwort; } }); if (!gekuerzt) { setBusyId(null); return; }   // n°2 : « nein » au report — rien n'est écrit
+        verfuegbar: vorschussGrenze((m) => verfuegbarFuer(a.name, m, a.mitarbeiterId || null), zielMonat || a.abzugFaellig
+          || abzugFaelligkeit(a.entschiedenAm || a.updatedAt || a.createdAt)) }); return antwort; } }); if (!gekuerzt) { setBusyId(null); return; }   // n°2 : « nein » au report — rien n'est écrit
       setTeilFuer(null);
       // Même racine que le domaine : la coupe se voit aussi chez le Mitarbeiter
       // et la Verwaltung, pas seulement dans cet onglet.
@@ -412,7 +412,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
       const wirklich = gekuerzt && gekuerzt.abzugBetrag != null
         ? +gekuerzt.abzugBetrag
         : (teil == null ? a.betrag : teil);
-      toast && toast((gekuerzt.geschlossenVon ? `${anzeigeDatum(gekuerzt.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${anzeigeDatum(gekuerzt.abzugMonat)} · ` : "") + `✂ ${tt("Vom Lohn abgezogen")} — ${euro(wirklich)}`, gekuerzt.geschlossenVon ? "warn" : undefined);
+      toast && toast((gekuerzt.geschlossenVon ? `${anzeigeDatum(gekuerzt.geschlossenVon)} ${tt("ist abgeschlossen — Abzug mit Lohn")} ${anzeigeDatum(gekuerzt.abzugMonat)} · ` : "") + `✂ ${tt("Vom Lohn abgezogen")} — ${euro(wirklich)}${gekuerzt.abzugMonat && !gekuerzt.geschlossenVon ? ` · ${tt("Lohn")} ${anzeigeDatum(gekuerzt.abzugMonat)}` : ""}`, gekuerzt.geschlossenVon ? "warn" : undefined);
     } catch (e) { toast && toast(e.message, "err"); }
     setBusyId(null);
   };
