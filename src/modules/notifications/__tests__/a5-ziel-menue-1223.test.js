@@ -31,6 +31,13 @@ describe("A5 · cible d'une cloche du bureau", () => {
     }
     expect(sicheresZiel({ typ: "nachricht", ziel: { view: "msgs" } }, wer)).toEqual({ view: "msgs" });
   });
+  it("« dokumente » et « diagnose » : l'écran voisin de qui ne les a pas ; qui les a y va", () => {
+    expect(ziel("lohn", "dokumente").view).toBe("plan");
+    expect(ziel("einsatzleiter", "dokumente").view).toBe("plan");
+    expect(ziel("verwaltung", "dokumente").view).toBe("dokumente");
+    expect(ziel("chefin", "diagnose").view).toBe("verlauf");
+    expect(ziel("master", "diagnose").view).toBe("diagnose");
+  });
   it("sans menu donné, la matrice décide comme avant ; l'app passe le menu", () => {
     expect(sicheresZiel({ ziel: { view: "plan" } }, { art: "dispo", drole: "chefin" })).toEqual({ view: "plan" });
     expect(fs.readFileSync("src/legacy/App.jsx", "utf8")).toContain('sicheresZiel(n,{art:"dispo",drole,menu:allow})');
