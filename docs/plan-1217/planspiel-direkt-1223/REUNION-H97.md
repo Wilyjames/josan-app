@@ -264,3 +264,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 18:20, C2-ROLLEN16 : FINI
 - **`c2/rollen16-1223` @ d0febab2c8d48bb1f01d6275267bc617983d500f (PRÊT)**, remplace 48027e975cd et f188ef9811e, contient h97b @ 8eef81d18b0. Barre du bas par profil (clé `nav:mitte_je_profil_1223`, éteinte) ; un droit changé relu après 0,3 s (sans clé). Aucune migration de plus. `prets/C2-ROLLEN16.md`.
+
+## 18:35, C2-BAUSTELLE-GANZ
+- **`c2/baustelle-ganz-1223` : 59164982bc0 puis 877dea0c7bb (PRÊT À RELIRE)**, base h98. Migrations 146000 et 146100 avec inverses ; messages que l’app montre d’elle-même. Détail et reste ouvert : `prets/C2-BAUSTELLE-GANZ.md`. Attention : les lots 2 à 5 (4958fb74b81) ne sont pas dans h98.
