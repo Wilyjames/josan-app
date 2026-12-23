@@ -1,6 +1,6 @@
 // Weitere Räume der Häuser Finanzen, Statistik, Zwilling und Geschäftsführung (form/raeumePlus.js). Drei Schlüssel, die es schon gibt: planspiel:wirtschaft_1222 (Weg des Geldes, Geplant und
 // erreicht) und planspiel:ville_prognose_1222 (Was eingetroffen ist, Versprochen und gehalten),
-// planspiel:ville_passation_1222 (Was aus der Entscheidung wurde, Eilt). AUS: kein Raum, keine Lesung. LECTURE SEULE.
+// planspiel:ville_passation_1222 (Entschieden, Eilt). AUS: kein Raum, keine Lesung. LECTURE SEULE.
 // Beträge nur mit dem Recht darauf (betraegeSicht) ; der Plan nur mit dem Recht auf den Plan. Keine Lohn-Angabe wird hier gelesen.
 // PLUS = { finanzen?, statistiker?, zwilling?, chefin? } : je Haus { stufen, objekte }, von bauer/haeuser.js angehängt. Als `gern` : die Stadt öffnet, ohne darauf zu warten.
 import { magasin } from '../schluessel.js'

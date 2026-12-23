@@ -48,6 +48,7 @@ describe('Was eingetroffen ist', () => {
     expect(ort.map((o) => o.name).sort()).toEqual(['Übung A', 'Übung B']); expect(ort.find((o) => o.name === 'Übung B').links).toEqual(['baustelle:b1'])
     expect(B.jeBaustelle.reduce((a, g) => a + (g.ist || 0), 0)).toBe(B.gesamt.ist); expect(r.stufen[0].text).toMatch(/^Die Vorhersage vom Montag.*8 Wochen: .*eingetroffen\./)
   })
+  it('Vergangenes zählt nie als « wartet » oder « blockiert »', () => { const L = welt(), B = bilanz(L, geschlosseneWochen(L, JETZT).slice(0, 8), JETZT); expect(B.gesamt.ist).toBeGreaterThan(0); expect(eingetroffenRaum({ bilanz: B }).objekte.every((o) => ['ok', 'ohne'].includes(o.zustand))).toBe(true) })
   it('noch keine Woche ist etwas anderes als nicht gelesen', () => { expect(eingetroffenRaum({ bilanz: null }).stufen[0].leer).toBe('Nicht gelesen.'); expect(eingetroffenRaum({ bilanz: { wochen: [] } }).stufen[0].leer).toMatch(/^Noch keine abgeschlossene Woche/) })
 })
 describe('Versprochen und gehalten', () => {
@@ -62,7 +63,7 @@ describe('Was aus der Entscheidung wurde', () => {
   const S1 = { id: '21122026_0_1_0', datum: '2026-12-22', baustelle: 'Übung A', besetzt: true, stunden: 7.5, stufen: { 2: 'ja', 3: 'offen', 4: 'offen', 5: 'offen' }, bedingungen: { person_regel: 'ok' }, zeit: { von: '06:00', bis: '14:00' } }
   it('sieben Schritte, jeder für sich; eine gelungene Eingabe beweist keine Arbeit', () => {
     const r = schritteRaum({ faelle: faelleAus([e('erledigt')], { schichten: [S1], heute: '2026-12-22' }), baustellen: [{ id: 'b1', name: 'Übung A' }] }), o = r.objekte[0]
-    expect(o.weg.map((x) => [x.name, x.zustand])).toEqual([['Vorhergesagt', 'ja'], ['Übergeben', 'ja'], ['Angenommen', 'offen'], ['Besetzung geprüft', 'ja'], ['Gearbeitet', 'offen'], ['Nachweis angenommen', 'offen'], ['In Euro', 'ohne']]); expect(o.links).toEqual(['baustelle:b1']); expect(o.kurz).toBe('3 von 7 Schritten')
+    expect(o.weg.map((x) => [x.name, x.zustand])).toEqual([['Vorhergesagt', 'ja'], ['Übergeben', 'ja'], ['Angenommen', 'offen'], ['Besetzung geprüft', 'ja'], ['Gearbeitet', 'offen'], ['Nachweis angenommen', 'offen'], ['In Euro', 'ohne']]); expect(o.links).toEqual(['baustelle:b1']); expect(o.kurz).toBe('3 von 7 Schritten'); expect(o.zustand).toBe('ohne')   // grün erst, wenn auch der Nachweis angenommen ist
   })
   it('ein Schritt, der nicht ging, steht vorn; Verlauf nicht gelesen ist nicht leer', () => {
     const o = schritteRaum({ faelle: faelleAus([e('fehler')], { schichten: [S1], heute: '2026-12-22' }) }).objekte[0]; expect(o.zustand).toBe('offen'); expect(o.fuenf.fehlt).toMatch(/^Nicht gegangen: Ersatz einsetzen/)
