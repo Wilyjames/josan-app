@@ -27,6 +27,7 @@
 | Fichier | Où |
 |---|---|
 | tagesbericht : zwilling-verteilung, netz-stufe3-vorschlag, zwilling-rejeu-global (l'année dans « seit 30.11.2026 »), erfassungs-stand | rouges-5 |
+| ouverture-1219-browser (4) | déjà dans la tête, vert au rejeu |
 | lot4-emoji-toast ; agenten-axe-r24-a3 ; les neuf autres boutons de audit-knopf-ohne-grund | rouges-6 |
 
 ## Encore rouge : relevés à refaire UNE fois, sur la réunion finale
