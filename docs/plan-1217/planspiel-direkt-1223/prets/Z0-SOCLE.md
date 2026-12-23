@@ -153,3 +153,19 @@ PRÊT · socle 1 et 2 · c4/zwilling-neu-socle-1223 @ 4c7e87b72e8 · base c8df5b
 - Sans FAELLE et DRAN, la liste ne contient que la file de la Lage et nomme le reste dans `nichtGelesen`. « Niemand eingeteilt » n'existe que dans FAELLE : il manque tant que personne ne le fournit aux écrans hors du Planspiel. À régler avec Z5 et COORD2.
 - Le titre d'un cas du Planspiel et le groupe du même sujet peuvent porter deux nombres (Schichten à venir d'un côté, faits ouverts de l'autre). Pas encore réglé.
 - La direction ne voit pas les cas « Niemand eingeteilt » des autres profils dans sa liste.
+
+## Socle 20 · `c4/zwilling-neu-socle-1223` @ f6dfbcd9bf3 (contient la tête 4b0ff78be59)
+
+1. **Steuerung** : « kein Schritt des Zwillings wartet auf dich » ; « Tages-Abläufe beginnen von selbst » (plus de « Netz »).
+2. **« Direkt zu », deux clics au plus.** Clé `ui:direkt_zu_1223`, éteinte (fiche `docs/schalter/ui-direkt-zu-1223.md`). Une rangée sous les onglets d'une Zentrale : un clic ouvre l'onglet et le panneau fermé. Rien n'est ôté ; jamais un geste, seulement onglets, panneaux et listes ; seulement les onglets que le profil a déjà. Ajouter une fonction : une ligne dans `src/modules/gemeinsam/direkt/direktZu.js`.
+
+| Module | Fonctions à plus de 2 clics, clé éteinte | Clé allumée |
+|---|---|---|
+| QM | 22 | 1 (« Liste schließen », un bouton de fermeture) |
+| Abläufe | 31 sur 161 vues | 14 sur 210 vues |
+
+Mesuré avec l'outil de RECETTE, complété d'un clic par bouton « Direkt zu », monde inventé, clés du banc (`nach_planspiel_1223` allumée : d'où 31 et non 48). Les 14 : 13 viennent des « Hinweise aus dem Cockpit », leur bouton a été ajouté APRÈS la mesure et essayé seul ; « Zielgespräch planen » reste à trois clics (une ligne par personne).
+Controlling : cinq boutons, essayés un par un ; pas compté. Reste chez A6 : la Baustelle du Kostenmodell, DATEV, SKR (il manque une ancre).
+3. **Début des cas calculés** : la carte lit `lage.seit` (et bis, wen, warum, folge, quelle) de C2-INFO-FAELLE ; écrit dans leur fiche. Visible seulement quand `c2/stufe4-1223` sera réunie : pas vu ensemble à l'écran.
+
+Tests : 7 874 joués, 18 rouges, les mêmes que sur la tête 4b0ff78be59 sans mon travail (épingles sur App.jsx, PilotPult, ProjektierungBereich, buildGeld …). Vu : 1440 et 360, clair ; Controlling 360 en sombre. Pas vu : Safari, vrai téléphone.
