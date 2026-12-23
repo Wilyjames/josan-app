@@ -199,8 +199,10 @@ const AUTO = (() => {
     const verlangt = warteLesung && (r.neuer || d0.antwort); if (verlangt) { clearTimeout(warteLesung); warteLesung = 0; }
     if (r.neuer && !erste) datenNeu();
     const halt = wach();
-    if (verlangt || (st.z === 2 && r.neuer && st.gesagt !== W.lesungBeimStopp)) {
-      st.gesagt = W.lesungBeimStopp; const gut = r.neuer && !W.fehlt.length;
+    /* Gesagt wird jede neue Lage einmal: neue Daten, oder welche Teile fehlen. „Keine neueren Daten“ gilt nur bis zur nächsten jüngeren Lesung. */
+    const gut = r.neuer && !W.fehlt.length, lage = W.lesungBeimStopp + '|' + W.fehlt.join(',');
+    if (verlangt || (st.z === 2 && r.neuer && st.gesagt !== lage)) {
+      st.gesagt = r.neuer ? lage : '';
       log('daten', gut ? `Neue Daten gelesen um ${gelesenT()} Uhr.` : W.fehlt.length ? `Nicht gelesen: ${W.fehlt.join(', ')}.` : `Keine neueren Daten. Es gilt die Lesung von ${gelesenT()} Uhr.`, 'Lesung');
       melde(!gut ? (W.fehlt.length ? `Nicht gelesen: ${W.fehlt.join(', ')}.` : 'Es gibt keine neueren Daten.') + (st.z === 2 ? ' Der Autopilot bleibt unterbrochen.' : '') : st.z === 2 ? 'Neue Daten sind da. Der Autopilot bleibt unterbrochen, bis du ihn wieder freigibst.' : '');
     }

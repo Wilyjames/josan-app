@@ -56,12 +56,15 @@ export async function probe(test, datei, lauf) {
       js: (f, a) => p.evaluate(f, a),
       warte: (f, ms = 30000) => p.waitForFunction(alsFn(f), null, { timeout: ms }),
       bild: async (name) => { const f = path.join(aus, `${test}-${w}-${String(++nn).padStart(2, '0')}-${name}.png`); await p.screenshot({ path: f }); return f; },
-      pruefe: (was, wahr, mehr = '') => { ok.push([!!wahr, was, mehr]); if (!wahr) fehler.push('NICHT ERFÜLLT: ' + was + (mehr ? ' (' + mehr + ')' : '')); },
+      pruefe: (was, wahr, mehr = '') => { ok.push([!!wahr, was, mehr]); if (!wahr) { fehler.push('NICHT ERFÜLLT: ' + was + (mehr ? ' (' + mehr + ')' : '')); if (process.env.PS_LAUT) console.log('!! ' + was + (mehr ? ' (' + mehr + ')' : '')); } },
       text: (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel),
       rechnet: async (ms = 120000) => { await p.waitForFunction(alsFn('R.laeuft===0'), null, { timeout: ms }); await p.waitForTimeout(350); },
       klick: async (sel, ms = 350) => { await p.evaluate((s) => { const e = document.querySelector(s); if (!e) throw new Error('nicht gefunden: ' + s); e.click(); }, sel); await p.waitForTimeout(ms); },
       zeig: async (sel, y = 0) => { await p.evaluate(([s, y]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: 'start' }); const a = document.getElementById('seite'); if (a) a.scrollTop = y; if (y && innerWidth < 951) scrollBy(0, y); }, [sel, y]); await p.waitForTimeout(200); },
       hin: async (sel, wo = 'center') => { await p.evaluate(([s, wo]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: wo }); }, [sel, wo]); await p.waitForTimeout(250); },
+      /* nur an der direkten Seite: eine Nachricht der App schicken ; wie oft hat die Seite die App nach „art“ gefragt? ; Anfragen an fremde Rechner (die eigenen Dateien der Seite zählen nicht) */
+      app: async (m, ms = 250) => { await p0.evaluate(m => schick(m), m); await p.waitForTimeout(ms); }, gefragt: art => p0.evaluate(a => POST.filter(m => m.art === a).length, art),
+      fremd: () => p.evaluate(() => performance.getEntriesByType('resource').filter(r => !/^(data|blob|file):/.test(r.name) && !(/^https?:/.test(location.protocol) && r.name.startsWith(location.origin + '/'))).length),
       hat: async (sel, t) => (await p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel)).includes(t),
     };
     await lauf(T); alles.push({ breite: w, fassung, proben: ok.length, erfuellt: ok.filter(q => q[0]).length, fehler, liste: ok.map(q => [q[0], q[1]]) }); await p.close();

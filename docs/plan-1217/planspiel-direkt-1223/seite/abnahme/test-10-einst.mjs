@@ -40,7 +40,7 @@ const gut = await probe('test-10', process.argv[2], async (T) => {
   await T.tu('eJa', 500);
   T.pruefe('Vor dem Übernehmen: Liste der Änderungen und ihre Wirkung', await T.hat('#fenster', 'Diese Einstellungen übernehmen?') && await T.hat('#fenster', 'ändert das nichts') && await T.hat('#fenster', 'Grund'));
   await T.bild('vor-dem-uebernehmen'); await T.tu('eFertig', 500);
-  T.pruefe('Übernommen heißt im Entwurf: nichts gespeichert, zurücknehmbar', await T.hat('#toast', 'Im Planspiel übernommen') && await T.hat('#toast', 'Zurücknehmen') && await T.js(() => EINST.P.fest.length === 1));
+  T.pruefe('Übernommen heißt im Entwurf: nichts gespeichert, zurücknehmbar', /(Im Planspiel|In der Probe) übernommen/.test(await T.text('#toast')) && await T.hat('#toast', 'Zurücknehmen') && await T.js(() => EINST.P.fest.length === 1));
   await T.tu('eRueck', 500);
   const Fz = await T.js(() => ({ z: EINST.zahlen(), w: Object.keys(EINST.P.w).length, fest: EINST.P.fest.length }));
   T.pruefe('Nach „Zurücknehmen“ gilt wieder der Entwurf: kein eigener Wert, nichts fehlt', Fz.z.fehlt === 0 && Fz.z.stdN === D.fehlt && Fz.w === 0 && Fz.fest === 0, Fz.z.stdN + ' mit dem Standard');

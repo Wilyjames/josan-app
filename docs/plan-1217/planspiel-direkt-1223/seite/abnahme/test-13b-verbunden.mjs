@@ -8,7 +8,7 @@ import { probe, direktDa } from './lib.mjs';
 const GLEICH = direktDa ? 'gleiche Lesung' : 'gleiche Kopie';   /* die Spur nennt es in der App beim Wort der Lesung */
 
 const gut = await probe('test-13b-verbunden', process.argv[2], async (T) => {
-  let netz = 0; T.p.on('request', (r) => { if (!/^(file|data|blob):/.test(r.url())) netz++; });
+  let netz = 0;
   const flach = (t) => String(t || '').replace(/\s+/g, ' '), tafel = async () => flach(await T.text('#tafelR')), stand = () => T.js(() => AUTO.stand()), da = (d) => T.js((d) => !!document.querySelector(`#tafelR [data-do="${d}"]`), d);
   const lies = (vorMin, fehlt = []) => T.js(([m, f]) => { const g = Date.now() - Math.round(m * 6e4); AUTO.lesung({ gelesen: g, fehlt: f }); return g; }, [vorMin, fehlt]), wer = (m) => T.js((m) => AUTO.mensch(m), m);
   const frei = async () => { await T.js(() => AUTO.frei()); return T.js(() => AUTO.st.meld); }, GF = { name: 'Geschäftsführung', darf: true };
@@ -70,6 +70,6 @@ const gut = await probe('test-13b-verbunden', process.argv[2], async (T) => {
   await T.js(() => AUTO.hand()); await T.p.reload(); await T.warte('window.FERTIG===1', 90000); await T.p.waitForTimeout(400); await wer(GF); await lies(0); s = await stand(); const R0 = s.freigaben[0] || {};
   T.pruefe('V16 Neu laden gibt nichts frei: Er bleibt angehalten, und die alte Freigabe steht mit ihrem Alter noch da', s.z === 2 && s.freigaben.length === 1 && R0.wer === 'Geschäftsführung' && R0.alter === F.alter && R0.kopie === F.kopie);
   await frei(); s = await stand(); T.pruefe('V17 Danach gibt ein Berechtigter wieder frei: Er läuft, zwei Freigaben stehen in der Spur', s.z === 1 && s.freigaben.length === 2 && s.freigaben[1].nach === 'hand');
-  const breit = await T.js(() => document.documentElement.scrollWidth - innerWidth); T.pruefe('V18 Nichts ragt über den Bildschirm hinaus, kein Zugriff auf das Netz', breit <= 0 && netz === 0, `${breit} px, ${netz} Anfragen`);
+  const breit = await T.js(() => document.documentElement.scrollWidth - innerWidth); netz = await T.fremd(); T.pruefe('V18 Nichts ragt über den Bildschirm hinaus, kein Zugriff auf fremde Rechner', breit <= 0 && netz === 0, `${breit} px, ${netz} Anfragen`);
 });
 process.exit(gut ? 0 : 1);

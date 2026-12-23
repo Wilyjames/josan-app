@@ -120,11 +120,16 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
 
 
   /* ---------- D · Autopilot ---------- */
+  /* An der direkten Seite gibt es keine angenommene Kopie: Neuere Daten sind eine wirkliche, jüngere Lesung der App, und auf „Neu lesen“ antwortet die App. Die Nachrichten der App schickt hier die Probe (T.app). */
+  let GL = await T.js(() => ZUSATZ.kern.jetzt * 6e4);
+  if (direktDa) await T.app({ art: 'autopilot', mensch: { name: 'Geschäftsführung', darf: true } });
+  const neuere = async () => { if (!direktDa) return T.tu('apKopie'); GL = await T.js(() => Date.now()); return T.app({ art: 'autopilot', lesung: { gelesen: GL, fehlt: [] } }); };
+  const neuLesen = async () => { await T.tu('apLesen'); if (direktDa) await T.app({ art: 'autopilot', lesung: { gelesen: GL, fehlt: [], antwort: 1 } }); };
   await T.tu('mauto:0');
   const st = () => T.js(() => AUTO.stand()), art = (s, a) => s.aktionen.filter((q) => q.s === a);
   let s = await st();
-  const U = await probeUhr(T), PL = U.plan(s.naechster), NV = PL.nv, UM_ = (n) => U.zeit(PL.um(n)), ALT = PL.alt, MORGEN = (n) => U.tag(1) + ', ' + UM_(n), FR = (n) => PL.frische(ALT(n));
-  T.pruefe('D1 Am Anfang: führt aus, Daten frisch (0 Min.)', s.z === 1 && s.wort === 'führt aus' && s.alter === 0 && s.frische === 'frisch' && s.lauf === 0 && s.letzter === null && U.abs(s.naechster) > U.t0 && U.abs(s.naechster) <= U.t0 + 60, `${s.wort}, ${s.alter} Min., ${s.frische}`);
+  const U = await probeUhr(T), PL = U.plan(s.naechster), NV = PL.nv, UM_ = (n) => U.zeit(PL.um(n)), ALT = PL.alt, MORGEN = (n) => U.tag(1) + ', ' + UM_(n), FR = (n) => PL.frische(ALT(n)), G = (a, b) => a === b || (direktDa && !!a && !!b && (typeof a === 'number' ? Math.abs(a - b) <= 2 : Math.abs(U.abs(a) - U.abs(b)) <= 2)), RX = (n) => (direktDa ? '\\d+' : String(ALT(n)));   /* G: gleich, an der direkten Seite auf 2 Minuten genau */
+  T.pruefe('D1 Am Anfang: führt aus, Daten frisch (0 Min.)', s.z === 1 && s.wort === 'führt aus' && G(s.alter, 0) && s.frische === 'frisch' && s.lauf === 0 && s.letzter === null && U.abs(s.naechster) > U.t0 && U.abs(s.naechster) <= U.t0 + 60, `${s.wort}, ${s.alter} Min., ${s.frische}`);
   /* Wartet in diesen Daten gerade kein Schritt auf ein Ja, stellt die Probe zwei Schritte darauf um: So bleibt auch dieser Weg geprüft. */
   const gestellt = await T.js((n) => { const l = n > 0 ? AUTO.akt().filter((q) => !q.nimmt && !q.lohn && ['frist', 'vorschlag'].includes(q.s)).slice(-n) : []; l.forEach((a) => Object.assign(a, { art: 'ja', s: 'wartetJa', bis: null, ja: null })); return l.length; }, 2 - art(s, 'wartetJa').length); if (gestellt) s = await st();
   const sofort = art(s, 'bereit').map((q) => q.k), frist = art(s, 'frist').map((q) => q.k), wartet = art(s, 'wartetJa').map((q) => q.k), lohn = s.aktionen.filter((q) => q.lohn).map((q) => q.k);
@@ -136,51 +141,51 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
     T.pruefe('D3a Wählt ein Mensch in der Simulation selbst, ist die Aktion von Hand erledigt ; nimmt er es zurück, ist der Fall wieder offen', H.ok && H.vor === 'vorschlag' && H.in === 'hand' && H.ueb && H.log1 && H.nach === 'vorschlag' && H.log2 && H.ueberholt === 0 && H.an === 0, `${H.vor} → ${H.in} → ${H.nach}`);
   }
   await T.tu('apLauf'); s = await st();
-  T.pruefe(`D4 Erster Durchgang (Probe-Uhr ${UM_(1)}): Er führt aus, was er sofort darf`, s.uhr === UM_(1) && s.letzter === UM_(1) && s.naechster === UM_(2) && s.alter === ALT(1) && s.frische === FR(1) && s.z === 1 && s.getan === sofort.length && sofort.every((k) => s.aktionen[k].s === 'getan'), `${s.getan} ausgeführt, Daten ${s.alter} Min. alt (${s.frische})`);
-  T.pruefe('D5 Aktionen mit Einspruchsfrist sind verzögert und haben ein Datum', frist.every((k) => s.aktionen[k].s === 'frist' && s.aktionen[k].bis === MORGEN(1)), frist.length + ` verzögert bis ${MORGEN(1)} Uhr`);
+  T.pruefe(`D4 Erster Durchgang (Probe-Uhr ${UM_(1)}): Er führt aus, was er sofort darf`, G(s.uhr, UM_(1)) && G(s.letzter, UM_(1)) && G(s.naechster, UM_(2)) && G(s.alter, ALT(1)) && s.frische === FR(1) && s.z === 1 && s.getan === sofort.length && sofort.every((k) => s.aktionen[k].s === 'getan'), `${s.getan} ausgeführt, Daten ${s.alter} Min. alt (${s.frische})`);
+  T.pruefe('D5 Aktionen mit Einspruchsfrist sind verzögert und haben ein Datum', frist.every((k) => s.aktionen[k].s === 'frist' && G(s.aktionen[k].bis, MORGEN(1))), frist.length + ` verzögert bis ${MORGEN(1)} Uhr`);
   await bild('autopilot-fuehrt-aus');
   await T.tu('apT:1'); t0 = await tafel();
-  T.pruefe('D6 „Aktionen“: ausgeführt, vorgeschlagen, verzögert, blockiert, mit Grund, Verantwortlichem und Einspruch', ['ausgeführt', 'vorgeschlagen', 'verzögert', 'blockiert'].every((w) => t0.includes(w)) && t0.includes(`Einspruch möglich bis ${MORGEN(1)} Uhr (24 Std.)`) && /Verantwortlich: /.test(t0) && /Darf: /.test(t0) && /Vertretung: /.test(t0) && /Lohn ist geschlossen/.test(t0));
+  T.pruefe('D6 „Aktionen“: ausgeführt, vorgeschlagen, verzögert, blockiert, mit Grund, Verantwortlichem und Einspruch', ['ausgeführt', 'vorgeschlagen', 'verzögert', 'blockiert'].every((w) => t0.includes(w)) && (direktDa ? /Einspruch möglich bis \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr \(24 Std\.\)/.test(t0) : t0.includes(`Einspruch möglich bis ${MORGEN(1)} Uhr (24 Std.)`)) && /Verantwortlich: /.test(t0) && /Darf: /.test(t0) && /Vertretung: /.test(t0) && /Lohn ist geschlossen/.test(t0));
   { const A = await T.js(() => { const a = ZUSATZ.ged.auto.auftraege; return { n: a.n == null ? Object.values(a.status || {}).reduce((x, y) => x + y, 0) : a.n, einspruch: (a.einspruch || []).length }; }), m = /Echte Aufträge vom \d\d\.\d\d\.\d{4} \((\d+)\)/.exec(t0), bis = (t0.match(/Einspruch möglich bis \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr(?! \()/g) || []).length;
     T.pruefe('D7 Die echten Aufträge des Tages stehen gezählt da ; ist einer in der Einspruchsfrist, mit seinem echten Datum', !!m && +m[1] === A.n && (A.einspruch ? bis >= 1 : true), `${m ? m[1] : 'keine Zahl'} Aufträge, in der Frist ${A.einspruch}`); }
   await bild('autopilot-aktionen');
   await T.tu('apF:verz'); await bild('autopilot-verzoegert-einspruch', '#tafelR .ap-a'); await T.tu('apF:');
   await T.tu('apT:0'); for (let n = 2; n < NV; n++) await T.tu('apLauf'); s = await st();
-  T.pruefe(`D8 Nach ${NV - 1} Durchgängen (${UM_(NV - 1)}): Daten ${ALT(NV - 1)} Min. alt, er führt noch aus`, s.uhr === UM_(NV - 1) && s.alter === ALT(NV - 1) && s.frische === FR(NV - 1) && s.z === 1);
+  T.pruefe(`D8 Nach ${NV - 1} Durchgängen (${UM_(NV - 1)}): Daten ${ALT(NV - 1)} Min. alt, er führt noch aus`, G(s.uhr, UM_(NV - 1)) && G(s.alter, ALT(NV - 1)) && s.frische === FR(NV - 1) && s.z === 1);
   await T.tu('apJa:' + wartet[0]); s = await st();
   T.pruefe('D9 Ein Ja von Hand macht eine Aktion bereit', s.aktionen[wartet[0]].s === 'bereit' && s.aktionen[wartet[0]].ja);
   const getanVor = s.getan, ausgVor = await T.js(() => PROT.l.filter((e) => /^Autopilot hat ausgeführt/.test(e.titel || '')).length);
   await T.tu('apLauf'); s = await st(); t0 = await tafel();
-  T.pruefe(`D10 Durchgang ${NV} (${UM_(NV)}): Daten ${ALT(NV)} Min. alt, er unterbricht sich selbst`, s.uhr === UM_(NV) && s.alter === ALT(NV) && s.frische === 'veraltet' && s.z === 2 && s.selbst === 'veraltet' && !s.hand, `${s.wort}: ${s.selbst}`);
-  T.pruefe('D11 Er erklärt warum, und wer wieder freigeben darf', /Unterbrochen: Daten veraltet/.test(t0) && t0.includes(`Die Daten waren ${ALT(NV)} Min. alt. Erlaubt sind weniger als 60 Min.`) && t0.includes(`Unterbrochen vom Autopiloten selbst um ${UM_(NV)} Uhr`) && /Wieder freigeben darf das Büro, sobald eine neuere Kopie da ist/.test(t0) && /bis eine neuere Kopie da ist und eine berechtigte Person ihn wieder freigibt/.test(t0));
+  T.pruefe(`D10 Durchgang ${NV} (${UM_(NV)}): Daten ${ALT(NV)} Min. alt, er unterbricht sich selbst`, G(s.uhr, UM_(NV)) && G(s.alter, ALT(NV)) && s.frische === 'veraltet' && s.z === 2 && s.selbst === 'veraltet' && !s.hand, `${s.wort}: ${s.selbst}`);
+  T.pruefe('D11 Er erklärt warum, und wer wieder freigeben darf', /Unterbrochen: Daten veraltet/.test(t0) && new RegExp(`Die Daten waren ${RX(NV)} Min\\. alt\\. Erlaubt sind weniger als 60 Min\\.`).test(t0) && (direktDa ? /Unterbrochen vom Autopiloten selbst um \d\d:\d\d Uhr/.test(t0) && /Wieder freigeben darf nur, wer den Zwilling einstellen darf, sobald neuere Daten da sind/.test(t0) && /bis neuere Daten da sind und eine berechtigte Person ihn wieder freigibt/.test(t0) : t0.includes(`Unterbrochen vom Autopiloten selbst um ${UM_(NV)} Uhr`) && /Wieder freigeben darf das Büro, sobald eine neuere Kopie da ist/.test(t0) && /bis eine neuere Kopie da ist und eine berechtigte Person ihn wieder freigibt/.test(t0)));
   T.pruefe('D12 Die bereite Aktion wurde nicht ausgeführt', s.aktionen[wartet[0]].s === 'bereit' && s.getan === getanVor);
   await bild('autopilot-unterbrochen-daten-veraltet');
   await T.tu('apLauf'); s = await st();
   const ausgIn = await T.js(() => PROT.l.filter((e) => /^Autopilot hat ausgeführt/.test(e.titel || '')).length);
   T.pruefe(`D13 Auch im nächsten Durchgang (${UM_(NV + 1)}): nichts ausgeführt, solange er unterbrochen ist`, s.z === 2 && s.getan === getanVor && ausgIn === ausgVor && s.aktionen[wartet[0]].s === 'bereit' && s.protokoll[s.protokoll.length - 1].art === 'nichts', s.protokoll[s.protokoll.length - 1].text);
   await T.tu('apFrei'); s = await st(); t0 = await tafel();
-  T.pruefe('D14 Wieder freigeben geht nicht, solange die Kopie alt ist: Die Tafel sagt, was fehlt', s.z === 2 && s.freigaben.length === 0 && t0.includes(`Noch nicht: Die Kopie 1 von ${U.um} Uhr ist ${ALT(NV + 1)} Min. alt. Erlaubt sind weniger als 60 Min. Erst muss eine neuere Kopie ankommen.`) && /Neu lesen allein ändert das Alter nicht: Es zählt der Stand der Daten/.test(t0));
+  T.pruefe('D14 Wieder freigeben geht nicht, solange die Kopie alt ist: Die Tafel sagt, was fehlt', s.z === 2 && s.freigaben.length === 0 && (direktDa ? /Noch nicht: Die Daten sind \d+ Min\. alt\. Erlaubt sind weniger als 60 Min\. Erst neu lesen\./.test(t0) : t0.includes(`Noch nicht: Die Kopie 1 von ${U.um} Uhr ist ${ALT(NV + 1)} Min. alt. Erlaubt sind weniger als 60 Min. Erst muss eine neuere Kopie ankommen.`) && /Neu lesen allein ändert das Alter nicht: Es zählt der Stand der Daten/.test(t0)));
   await T.tu('apHand'); s = await st(); t0 = await tafel();
-  T.pruefe('D15 Von Hand übernommen: wer und wann', s.z === 2 && s.hand === 1 && /Unterbrochen: von Hand übernommen/.test(t0) && t0.includes(`Übernommen von Geschäftsführung um ${UM_(NV + 1)} Uhr`));
+  T.pruefe('D15 Von Hand übernommen: wer und wann', s.z === 2 && s.hand === 1 && /Unterbrochen: von Hand übernommen/.test(t0) && (direktDa ? /Übernommen von Geschäftsführung um \d\d:\d\d Uhr/.test(t0) : t0.includes(`Übernommen von Geschäftsführung um ${UM_(NV + 1)} Uhr`)));
   await bild('autopilot-von-hand-uebernommen');
-  await T.tu('apLesen'); s = await st(); t0 = await tafel();
-  T.pruefe(`D16 Neu gelesen: Es ist dieselbe Kopie, ihr Alter bleibt (${ALT(NV + 1)} Min.), er bleibt unterbrochen`, s.alter === ALT(NV + 1) && s.frische === 'veraltet' && s.z === 2 && s.kopieNr === 1 && s.kopie === U.um && !s.kopieProbe && s.zuletzt === UM_(NV + 1) && s.lesN === 1 && t0.includes(`Es ist dieselbe Kopie von ${U.um} Uhr: Das Alter bleibt (${ALT(NV + 1)} Min.). Der Autopilot bleibt unterbrochen.`), `Kopie ${s.kopieNr} von ${s.kopie} Uhr, ${s.alter} Min. alt, ${s.wort}`);
+  await neuLesen(); s = await st(); t0 = await tafel();
+  T.pruefe(`D16 Neu gelesen: Es ist dieselbe Kopie, ihr Alter bleibt (${ALT(NV + 1)} Min.), er bleibt unterbrochen`, G(s.alter, ALT(NV + 1)) && s.frische === 'veraltet' && s.z === 2 && s.kopie === U.um && !s.kopieProbe && (direktDa ? t0.includes('Es gibt keine neueren Daten. Der Autopilot bleibt unterbrochen.') : s.kopieNr === 1 && s.zuletzt === UM_(NV + 1) && s.lesN === 1 && t0.includes(`Es ist dieselbe Kopie von ${U.um} Uhr: Das Alter bleibt (${ALT(NV + 1)} Min.). Der Autopilot bleibt unterbrochen.`)), `Kopie ${s.kopieNr} von ${s.kopie} Uhr, ${s.alter} Min. alt, ${s.wort}`);
   await T.tu('apFrei'); s = await st();
-  T.pruefe('D16a Auch nach dem Neu-Lesen: keine Freigabe mit derselben Kopie', s.z === 2 && s.freigaben.length === 0 && s.alter === ALT(NV + 1));
+  T.pruefe('D16a Auch nach dem Neu-Lesen: keine Freigabe mit derselben Kopie', s.z === 2 && s.freigaben.length === 0 && G(s.alter, ALT(NV + 1)));
   await bild('autopilot-neu-gelesen-alter-bleibt');
-  await T.tu('apKopie'); s = await st(); t0 = await tafel();
-  T.pruefe('D16b Probe: Eine neuere Kopie ist angekommen. Alter 0 Min., er bleibt unterbrochen, bis ein Mensch freigibt', s.alter === 0 && s.frische === 'frisch' && s.z === 2 && s.kopieNr === 2 && s.kopie === UM_(NV + 1) && s.kopieProbe && s.freigaben.length === 0 && /Der Autopilot bleibt unterbrochen, bis eine berechtigte Person ihn wieder freigibt/.test(t0), `Kopie ${s.kopieNr} von ${s.kopie} Uhr (Probe), ${s.alter} Min. alt, ${s.wort}`);
+  await neuere(); s = await st(); t0 = await tafel();
+  T.pruefe('D16b Probe: Eine neuere Kopie ist angekommen. Alter 0 Min., er bleibt unterbrochen, bis ein Mensch freigibt', G(s.alter, 0) && s.frische === 'frisch' && s.z === 2 && s.freigaben.length === 0 && (direktDa ? /Neue Daten sind da\. Der Autopilot bleibt unterbrochen, bis du ihn wieder freigibst\./.test(t0) : s.kopieNr === 2 && s.kopie === UM_(NV + 1) && s.kopieProbe && /Der Autopilot bleibt unterbrochen, bis eine berechtigte Person ihn wieder freigibt/.test(t0)), `Kopie ${s.kopieNr} von ${s.kopie} Uhr (Probe), ${s.alter} Min. alt, ${s.wort}`);
   await T.tu('apFrei'); s = await st();
   { const f = s.freigaben[0] || {};
-    T.pruefe('D17 Wieder freigegeben: führt aus ; die Freigabe nennt wer, wann und welche Kopie', s.z === 1 && !s.hand && !s.selbst && s.freigaben.length === 1 && f.wer === 'Geschäftsführung' && f.profil === 'gf' && f.um === UM_(NV + 1) && f.kopieNr === 2 && f.kopie === UM_(NV + 1) && f.probe === true && f.alter === 0, `${f.wer}, ${f.um} Uhr, Kopie ${f.kopieNr} von ${f.kopie} Uhr`); }
+    T.pruefe('D17 Wieder freigegeben: führt aus ; die Freigabe nennt wer, wann und welche Kopie', s.z === 1 && !s.hand && !s.selbst && s.freigaben.length === 1 && f.wer === 'Geschäftsführung' && G(f.um, UM_(NV + 1)) && G(f.alter, 0) && (direktDa ? !!f.kopie && !f.probe : f.profil === 'gf' && f.kopieNr === 2 && f.kopie === UM_(NV + 1) && f.probe === true), `${f.wer}, ${f.um} Uhr, Kopie ${f.kopieNr} von ${f.kopie} Uhr`); }
   await T.tu('apLauf'); s = await st();
-  T.pruefe(`D18 Nach der Freigabe (${UM_(NV + 2)}) wird die Aktion mit dem Ja ausgeführt`, s.uhr === UM_(NV + 2) && s.aktionen[wartet[0]].s === 'getan' && s.getan === getanVor + 1);
+  T.pruefe(`D18 Nach der Freigabe (${UM_(NV + 2)}) wird die Aktion mit dem Ja ausgeführt`, G(s.uhr, UM_(NV + 2)) && s.aktionen[wartet[0]].s === 'getan' && s.getan === getanVor + 1);
   const P0 = await T.js(() => ({ auto: PROT.l.filter((e) => e.art === 'autopilot').map((e) => e.titel), korr: PROT.l.filter((e) => e.art === 'korrektur').map((e) => e.titel) })), P = { auto: P0.auto.map(wieKopie), korr: P0.korr.map(wieKopie) };
   const arten = s.protokoll.map((e) => e.art);
-  T.pruefe('D19 Das Protokoll enthält die Unterbrechung und jeden Eingriff von Hand', ['lauf', 'getan', 'stop', 'nichts', 'mensch', 'lesen', 'kopie', 'frei'].every((a) => arten.includes(a)) && s.protokoll.some((e) => e.art === 'stop' && e.text.includes(`Die Daten waren ${ALT(NV)} Min. alt`)) && s.protokoll.some((e) => e.art === 'mensch' && /Von Hand übernommen/.test(e.text) && e.wer === 'Geschäftsführung'), arten.length + ' Zeilen');
-  T.pruefe('D20 Dasselbe steht im Protokoll der Probe (PROT)', P.auto.includes('Autopilot unterbrochen: Daten veraltet') && ['Ja gegeben', 'Freigabe abgelehnt', 'Autopilot von Hand übernommen', 'Daten neu gelesen: dieselbe Kopie', 'Neuere Kopie angekommen (Probe)', 'Autopilot wieder freigegeben'].every((w) => P.korr.some((t) => t.startsWith(w))), `${P.auto.length} Einträge des Autopiloten, ${P.korr.length} Korrekturen von Hand`);
+  T.pruefe('D19 Das Protokoll enthält die Unterbrechung und jeden Eingriff von Hand', ['lauf', 'getan', 'stop', 'nichts', 'mensch', 'lesen', direktDa ? 'daten' : 'kopie', 'frei'].every((a) => arten.includes(a)) && s.protokoll.some((e) => e.art === 'stop' && new RegExp(`Die Daten waren \\d+ Min\\. alt`).test(e.text)) && s.protokoll.some((e) => e.art === 'mensch' && /Von Hand übernommen/.test(e.text) && e.wer === 'Geschäftsführung'), arten.length + ' Zeilen');
+  T.pruefe('D20 Dasselbe steht im Protokoll der Probe (PROT)', P.auto.includes('Autopilot unterbrochen: Daten veraltet') && ['Ja gegeben', 'Freigabe abgelehnt', 'Autopilot von Hand übernommen', ...(direktDa ? [] : ['Daten neu gelesen: dieselbe Kopie', 'Neuere Kopie angekommen (Probe)']), 'Autopilot wieder freigegeben'].every((w) => P.korr.some((t) => t.startsWith(w))), `${P.auto.length} Einträge des Autopiloten, ${P.korr.length} Korrekturen von Hand`);
   await T.tu('apT:3'); t0 = await tafel();
-  T.pruefe('D21 Die Tafel „Protokoll“ zeigt beides, dazu den echten Verlauf von 28 Tagen', t0.includes(`Unterbrochen: Die Daten waren ${ALT(NV)} Min. alt`) && /Von Hand übernommen/.test(t0) && /Eingriff von Hand/.test(t0) && /Echter Verlauf, 28 Tage/.test(t0) && /nichts selbst gemacht/.test(t0));
+  T.pruefe('D21 Die Tafel „Protokoll“ zeigt beides, dazu den echten Verlauf von 28 Tagen', new RegExp(`Unterbrochen: Die Daten waren ${RX(NV)} Min\\. alt`).test(t0) && /Von Hand übernommen/.test(t0) && /Eingriff von Hand/.test(t0) && /Echter Verlauf, 28 Tage/.test(t0) && /nichts selbst gemacht/.test(t0));
   await bild('autopilot-protokoll');
 
   /* Fehler wiederholt → dieselbe Unterbrechung */
@@ -189,7 +194,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await T.tu('apLauf'); s = await st(); t0 = await tafel();
   T.pruefe('D23 Zweiter Fehler in Folge: Er unterbricht sich selbst und wartet auf einen Menschen', s.z === 2 && s.selbst === 'fehler' && s.fehler === 2 && /Unterbrochen: Fehler wiederholt/.test(t0) && /Erst klären, dann wieder freigeben/.test(t0));
   await bild('autopilot-unterbrochen-fehler-wiederholt');
-  await T.tu('apStoer'); await T.tu('apKopie'); await T.tu('apFrei'); await T.tu('apLauf'); s = await st();
+  await T.tu('apStoer'); await neuere(); await T.tu('apFrei'); await T.tu('apLauf'); s = await st();
   T.pruefe('D24 Nach Klärung, neuerer Kopie (Probe) und Freigabe läuft er wieder und holt die Aktion nach', s.z === 1 && s.fehler === 0 && s.aktionen[wartet[1]].s === 'getan');
 
   /* Annahmen ändern sich, während Aktionen warten → überholt, Neurechnung angeboten */
@@ -215,14 +220,14 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   const KT = await T.js((ks) => ks.map((k) => { const e = document.querySelector(`#tafelR .ap-a[data-k="${k}"]`); return e ? e.innerText.replace(/\n/g, ' ') : ''; }), nim);
   T.pruefe('D29a Ist der Schritt das Übernehmen eines Weges, steht der Weg schon vorher da ; gibt es gerade keinen, steht auch das da', nim.length >= 1 && nim.every((k, i) => (s.aktionen[k].weg >= 0 ? /Danach übernimmt er in der Probe: Weg [A-H] · /.test(KT[i]) : /Im Moment gibt es dafür keinen gerechneten Weg/.test(KT[i]) && /entscheidet ein Mensch/.test(KT[i]))), `${nim.length} Aktionen, davon ${nim.filter((k) => s.aktionen[k].weg < 0).length} ohne Weg`);
   await T.tu('apNein:' + fr2[0]); s = await st();
-  T.pruefe('D30 Ein Einspruch von Hand: Diese Aktion führt er nicht aus', s.aktionen[fr2[0]].s === 'nein' && s.protokoll.some((e) => e.art === 'mensch' && /^Einspruch: /.test(e.text)));
+  T.pruefe('D30 Ein Einspruch von Hand: Diese Aktion führt er nicht aus', fr2.length > 0 && s.aktionen[fr2[0]].s === 'nein' && s.protokoll.some((e) => e.art === 'mensch' && /^Einspruch: /.test(e.text)));
   await T.tu('apTag'); await T.tu('apLauf'); s = await st();
   T.pruefe('D31 Einen Tag später ist die Frist vorbei, aber die Daten sind veraltet: Er unterbricht sich und führt nichts aus', s.z === 2 && s.selbst === 'veraltet' && s.alter > 1440 && s.getan === g3 && fr2.slice(1).every((k) => s.aktionen[k].s === 'frist'), `Daten ${s.alter} Min. alt`);
-  await T.tu('apLesen'); await T.tu('apFrei'); s = await st();
+  await neuLesen(); await T.tu('apFrei'); s = await st();
   T.pruefe('D31a Neu lesen genügt nicht: Die Kopie bleibt über einen Tag alt, die Freigabe wird abgelehnt', s.z === 2 && s.alter > 1440 && s.frische === 'veraltet');
-  await T.tu('apKopie'); await T.tu('apFrei'); await T.tu('apLauf'); s = await st();
+  await neuere(); await T.tu('apFrei'); await T.tu('apLauf'); s = await st();
   const NI = await T.js((ks) => ks.map((k) => { const a = AUTO.stand().aktionen[k]; return { k, s: a.s, nimmt: a.nimmt, weg: a.weg, wahl: PROT.l.some((e) => e.art === 'vorschlag' && e.wer === 'autopilot' && e.fall === a.fall && /^Gewählt: Weg [A-H] · /.test(e.titel)) }; }), fr2.slice(1));
-  T.pruefe('D32 Nach neuerer Kopie (Probe) und Freigabe: Was nicht widersprochen wurde, führt er aus ; der Einspruch bleibt', s.z === 1 && s.aktionen[fr2[0]].s === 'nein' && NI.length >= 1 && NI.every((a) => a.s === 'getan' || (a.nimmt && a.s === 'vorschlag')) && NI.some((a) => a.s === 'getan') && s.getan > g3, `${s.getan - g3} ausgeführt`);
+  T.pruefe('D32 Nach neuerer Kopie (Probe) und Freigabe: Was nicht widersprochen wurde, führt er aus ; der Einspruch bleibt', s.z === 1 && fr2.length > 0 && s.aktionen[fr2[0]].s === 'nein' && NI.length >= 1 && NI.every((a) => a.s === 'getan' || (a.nimmt && a.s === 'vorschlag')) && NI.some((a) => a.s === 'getan') && s.getan > g3, `${s.getan - g3} ausgeführt`);
   const NW = NI.filter((a) => a.nimmt);
   T.pruefe('D33 Ist der Schritt das Übernehmen eines Weges: Mit Weg steht die Wahl des Autopiloten im Protokoll, ohne Weg entscheidet ein Mensch', NW.length >= 1 && NW.every((a) => (a.s === 'getan' && a.wahl) || (a.s === 'vorschlag' && !a.wahl)), NW.map((a) => `Aktion ${a.k}: ${a.s}`).join(', '));
   const k18 = (NW.find((a) => a.s === 'getan') || NI.find((a) => a.s === 'getan') || { k: -1 }).k;
@@ -244,7 +249,7 @@ const gut = await probe('test-08', process.argv[2], async (T) => {
   await bild('autopilot-rechte');
   await bild('autopilot-schalter-und-grenzen', '#tafelR .teil:nth-child(4)');
   T.pruefe('D38 Nichts wird gespeichert, keine Nachricht geht hinaus: Das steht da', await T.js(() => { act('apT:0'); return /(In diesem Entwurf wird nichts gespeichert|Das Planspiel ändert in der App nichts)\. Es geht keine Nachricht hinaus\. Lohn bleibt geschlossen/.test(document.getElementById('tafelR').innerText); }));
-  const netz = await T.js(() => performance.getEntriesByType('resource').filter((r) => !/^(data|blob|file):/.test(r.name) && !r.name.startsWith(location.origin + '/planspiel-fassung/')).length);
+  const netz = await T.fremd();
   T.pruefe('D39 Kein Zugriff auf das Netz' + (direktDa ? ' außer den Dateien der Seite' : ''), netz === 0, netz + ' Anfragen');
 });
 process.exit(gut ? 0 : 1);
