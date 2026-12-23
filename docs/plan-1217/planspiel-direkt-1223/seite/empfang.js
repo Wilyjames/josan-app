@@ -56,7 +56,7 @@ const EMPF = (() => {
   const altS = auf => `<p>Diese vier haben früher jeder für sich verteilt. Jetzt soll eine Tabelle alles verteilen. Geplant ist, die alten Wege danach abzuschalten. Gebaut ist das noch nicht.</p>${ALT.map((_, i) => altT(i, auf === i)).join('')}<p class="kleinp">Woher: Beschreibung der Umstellung vom 13.12.2026. Ob ein alter Weg heute noch etwas verteilt hat, ist nicht gelesen.</p>`;
 
   /* ---------- Das Fenster ---------- */
-  const ARTN = ['Signale', 'Abläufe', 'Aufgaben'], st = { tab: 0, such: '', gr: '', mehr: 60, reg: -1, z: '', y: 0 };
+  const ARTN = ['Signale', 'Abläufe', 'Aufgaben'], st = { tab: 0, such: '', gr: '', mehr: innerWidth < 701 ? 20 : 60, reg: -1, z: '', y: 0 };
   const zeile = x => `<button class="emz" data-do="wbZ:${x.k}"><span><strong>${x.n}</strong><small>${kurzW(x)}</small></span>${ico('next')}</button>`;
   const liste = (l, je = 60) => l.slice(0, je).map(zeile).join('') + (l.length > je ? `<button class="mini emm" data-do="wbM">Weitere ${Math.min(60, l.length - je)} von ${tsd(l.length - je)} zeigen</button>` : '');
   const gruppen = l => { const m = new Map(); l.forEach(x => { if (!m.has(x.g)) m.set(x.g, []); m.get(x.g).push(x); }); return [...m].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)); };
@@ -81,7 +81,7 @@ const EMPF = (() => {
     if (behalte) $('fenster').scrollTop = st.y;
   }
   const mitY = f => { const y = $('fenster').scrollTop; f(); $('fenster').scrollTop = y; };
-  document.addEventListener('input', e => { if (e.target.id !== 'wbs') return; st.such = e.target.value; st.mehr = 60; $('wbl').innerHTML = geh(inhalt()); document.querySelectorAll('.emtabs button').forEach((b, i) => { const an = !st.such && i === st.tab; b.classList.toggle('an', an); b.setAttribute('aria-selected', an); }); });
+  document.addEventListener('input', e => { if (e.target.id !== 'wbs') return; st.such = e.target.value; st.mehr = innerWidth < 701 ? 20 : 60; $('wbl').innerHTML = geh(inhalt()); document.querySelectorAll('.emtabs button').forEach((b, i) => { const an = !st.such && i === st.tab; b.classList.toggle('an', an); b.setAttribute('aria-selected', an); }); });
 
   /* ---------- Die drei Prüf-Assistenten: kleine Orte neben ihrem Gebäude. Lohn: nur die Art der Auffälligkeit, nie ein Betrag, nie eine Person ---------- */
   const LOHN = [['Schichten nicht bestätigt', 'Einsatzleitung, Mitarbeiter'], ['Schicht abgelehnt, aber Istzeit freigegeben', 'Lohn, Einsatzleitung'], ['Stunden ohne Durchführung', 'Einsatzleitung, Mitarbeiter'], ['Abwesend und trotzdem Stunden', 'Einsatzleitung, Verwaltung'], ['Doppelte Stunden am selben Tag', 'Einsatzleitung'], ['Zu viele Stunden an einem Tag', 'Einsatzleitung'], ['Schicht mit gleichem Beginn und Ende', 'Einsatzleitung'], ['Schichten überschneiden sich am selben Tag', 'Einsatzleitung'], ['Schicht nach heute schon gezählt', 'Lohn'], ['Zulage passt nicht zur Funktion', 'Lohn, Verwaltung'], ['Zuschläge ungewöhnlich hoch', 'Lohn'], ['Arbeitszeitkonto weicht deutlich ab', 'Lohn, Verwaltung'], ['Über dem Vertrag', 'Lohn, Geschäftsführung'], ['Vertragsart fehlt, Abwesenheit unbezahlt', 'Verwaltung, Lohn'], ['Vorschuss noch nicht verrechnet', 'Lohn'], ['Abzug für Kraftstoff wartet auf Entscheidung', 'Kraftstoff, Lohn'], ['Kraftstoff über der Wochenschätzung', 'Kraftstoff'], ['Kein Stundensatz hinterlegt', 'Lohn']];
@@ -126,12 +126,12 @@ const EMPF = (() => {
   { const alt = act; act = s => { if (S.netzt && /^(modus|fall|fallId|stufe|live|folgen|tour|organ|sim|mfolgen|mgelernt|mauto|uebF|motor)(:|$)/.test(s)) S.netzt = 0; return alt(s); }; }
 
   /* ---------- Anmelden ---------- */
-  const start = o => { Object.assign(st, { tab: 0, such: '', gr: '', mehr: 60, reg: -1, z: '', y: 0, von: 0, alt: -1 }, o); zeig(); };
+  const start = o => { Object.assign(st, { tab: 0, such: '', gr: '', mehr: innerWidth < 701 ? 20 : 60, reg: -1, z: '', y: 0, von: 0, alt: -1 }, o); zeig(); };
   Object.assign(ACT, {
-    wb: () => start({}), wbT: n => { Object.assign(st, { tab: n, such: '', gr: '', mehr: 60, reg: -1, z: '', alt: -1 }); zeig(); },
-    wbR: n => { Object.assign(st, { tab: 0, such: '', mehr: 60, reg: n, z: '' }); zeig(); }, wbA: n => { start({ tab: 4, alt: n }); const e = $('emalt' + n); if (e) e.scrollIntoView({ block: 'center' }); },
-    wbG: (n, v, w, s) => mitY(() => { const g = s.slice(4); st.gr = st.gr === g ? '' : g; st.mehr = 60; zeig(); }), wbM: () => mitY(() => { st.mehr += 60; zeig(); }),
-    wbZ: (n, v) => { const auf = $('fenster').open && $('fenster').classList.contains('empf'); if (!auf) Object.assign(st, { tab: 0, such: '', gr: '', reg: -1, mehr: 60 }); if (!st.z) { st.y = auf ? $('fenster').scrollTop : 0; st.von = auf && !!$('wbl'); } st.z = v; zeig(); }, wbZu: () => { st.z = ''; zeig(true); },
+    wb: () => start({}), wbT: n => { Object.assign(st, { tab: n, such: '', gr: '', mehr: innerWidth < 701 ? 20 : 60, reg: -1, z: '', alt: -1 }); zeig(); },
+    wbR: n => { Object.assign(st, { tab: 0, such: '', mehr: innerWidth < 701 ? 20 : 60, reg: n, z: '' }); zeig(); }, wbA: n => { start({ tab: 4, alt: n }); const e = $('emalt' + n); if (e) e.scrollIntoView({ block: 'center' }); },
+    wbG: (n, v, w, s) => mitY(() => { const g = s.slice(4); st.gr = st.gr === g ? '' : g; st.mehr = innerWidth < 701 ? 20 : 60; zeig(); }), wbM: () => mitY(() => { st.mehr += 60; zeig(); }),
+    wbZ: (n, v) => { const auf = $('fenster').open && $('fenster').classList.contains('empf'); if (!auf) Object.assign(st, { tab: 0, such: '', gr: '', reg: -1, mehr: innerWidth < 701 ? 20 : 60 }); if (!st.z) { st.y = auf ? $('fenster').scrollTop : 0; st.von = auf && !!$('wbl'); } st.z = v; zeig(); }, wbZu: () => { st.z = ''; zeig(true); },
     netzH: (n, v) => { S.netzh = v || ''; malen({ alles: true, oben: true }); }, netzAus: () => netz(false), netzZu: () => { S.netzt = 0; malen({ alles: true, oben: true }); }, netzAn: () => { zuF(); netz(true); },
     ass: (n, v) => assistent(v), assN: (n, v) => { zuF(); if (v === 'ass.plan') oeffnen('sakra', 0); },
   });

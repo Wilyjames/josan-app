@@ -128,6 +128,7 @@ qm-leitwerk.js
 qm-stadt.js
 von-der-app.js
 auffaellig.js
+kurz.js
 blatt.js
 drehen.js
 rundgang.js
