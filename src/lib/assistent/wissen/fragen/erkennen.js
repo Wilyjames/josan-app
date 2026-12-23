@@ -1,0 +1,190 @@
+// ============================================================
+//  JOSAN · UNE PHRASE → UNE QUESTION DU CATALOGUE ET SES CASES (S1-FRAGEN, 23.12.2026 ; V5 §6). PUR.
+//  erkennen(text, { woerter, jetzt, ma, vorher }) → null | { id, zeit, person, baustelle, kunde, fahrzeug, artikel, haus, auftrag, offen, verstanden }
+//   · la phrase du catalogue elle-même (six langues) est reconnue mot pour mot (KATALOG_SAETZE, donné par l'appelant) ;
+//   · sinon par les idées de begriffe.js ; les noms de la maison sont retirés d'abord, pour qu'un chantier « Bahnhof Ruhe » ne parle pas de repos ;
+//   · une suite (« und am Samstag? ») reprend la question d'avant avec la case nouvelle ;
+//   · un ordre (« Fordere … an ») n'est jamais pris pour une question : null.
+//  Rien n'est inventé : deux personnes possibles → `offen`, et la réponse demande laquelle.
+// ============================================================
+import { normalisieren, datumAus, kwAus, monatVon, relativesDatum } from "../../lesehilfe.js";
+import { zeitAus, fastGleich, VERBEN } from "../../grammatik.js";
+import { berlinTag, berlinTagPlus, isoWeek, isoJahr } from "../../../dates.js";
+import { BEGRIFFE, MUSTER } from "./begriffe.js";
+
+export const flach = (t) => normalisieren(String(t == null ? "" : t).replace(/ß/g, "ss"));
+export const teile = (t) => flach(t).split(/[^a-z0-9]+/).filter(Boolean);
+const mittag = (iso) => { const [j, m, d] = iso.split("-").map(Number); return new Date(j, m - 1, d, 12); };
+
+// ------------------------------------------------------------ les idées
+const FERTIG = Object.entries(BEGRIFFE).map(([id, roh]) => [id, roh.split(/\s+/).filter(Boolean).map((w) => {
+  const genau = w.startsWith("="), kern = teile(w.replace(/^=/, "").replace(/_/g, " "));
+  return { genau, kern };
+}).filter((x) => x.kern.length)]);
+const trifftWort = (wort, stamm, genau, streng) => wort === stamm || (!genau && ((stamm.length >= 3 && wort.startsWith(stamm)) || (!streng && stamm.length >= 7 && fastGleich(wort, stamm))));
+function folge(worte, { genau, kern }, streng) {
+  for (let i = 0; i + kern.length <= worte.length; i++) {
+    if (kern.every((k, j) => (j === kern.length - 1 ? trifftWort(worte[i + j], k, genau, streng) : worte[i + j] === k))) return kern.join("").length;
+  }
+  return 0;
+}
+/** Deux mots qui trompent : « qu'est-ce qui » n'est pas « qui », et « Ist » (les heures réelles, avec sa majuscule) n'est pas le verbe « ist ». */
+const klar = (t) => String(t == null ? "" : t).replace(/qu['’ ]est[- ]ce qu(?=i\b|e\b|['’ ](?!un))/gi, "quoi ").replace(/\bquoi (i|e)\b/g, "quoi")
+  .replace(/(\S\s+)Ist(?=\b)(?![- ]?[Zz]eit)/g, "$1Istzeit");
+/** Les idées d'une phrase : Map idée → poids (la longueur du mot trouvé). */
+export function ideen(worte, { streng = false } = {}) {
+  const m = new Map();
+  for (const [id, formen] of FERTIG) { let best = 0; for (const f of formen) best = Math.max(best, folge(worte, f, streng)); if (best) m.set(id, best); }
+  return m;
+}
+const REGELN = Object.entries(MUSTER).flatMap(([id, zeilen]) => zeilen.map((z) => {
+  const w = z.split(/\s+/).filter(Boolean);
+  return { id, soll: w.filter((x) => !x.startsWith("!")).map((x) => x.split("|")), nie: w.filter((x) => x.startsWith("!")).map((x) => x.slice(1)) };
+}));
+/** Chaque nom d'idée d'une règle existe (le banc le tient). */
+export const musterFehler = () => REGELN.flatMap((r) => [...r.soll.flat(), ...r.nie].filter((x) => !BEGRIFFE[x]).map((x) => `${r.id}: ${x}`));
+
+function besteRegel(worte, ma) {
+  const da = ideen(worte);
+  let best = null;
+  for (const r of REGELN) {
+    if (r.id.startsWith("ma-") !== !!ma) continue;
+    if (r.nie.some((x) => da.has(x))) continue;
+    let gewicht = 0, alle = true;
+    for (const s of r.soll) { const g = Math.max(...s.map((x) => da.get(x) || 0)); if (!g) { alle = false; break; } gewicht += Math.min(g, 12); }
+    if (!alle) continue;
+    const punkte = r.soll.length * 100 + gewicht;
+    if (!best || punkte > best.punkte) best = { id: r.id, punkte };
+  }
+  return best;
+}
+
+// ------------------------------------------------------------ un ordre n'est pas une question
+const FRAGE_VERBEN = new Set(["wer", "was_fehlt", "zeig", "pruefe", "vergleiche", "erklaere", "such"]);
+const BEFEHL = new Set(Object.entries(VERBEN).filter(([id]) => !FRAGE_VERBEN.has(id)).flatMap(([, e]) => Object.values(e).flat()).map((w) => teile(w).join(" ")).filter((w) => w.length >= 4 && !w.includes(" ")));
+const KEIN_BEFEHL = new Set(["fragen", "plan", "demande", "record", "close", "report"]);   // aussi des noms : « Plan gegen Ist », « Fragen ohne Antwort »
+export function istAuftrag(text) {
+  if (/\?\s*$/.test(String(text || ""))) return false;
+  const erstes = teile(text).filter((w) => !["bitte", "please", "lutfen", "prosze", "josan"].includes(w))[0] || "";
+  return !KEIN_BEFEHL.has(erstes) && BEFEHL.has(erstes);
+}
+
+// ------------------------------------------------------------ les noms de la maison
+const FUELL = new Set(["der", "die", "das", "den", "von", "und", "bei", "les", "des", "the", "and", "bahnhof", "baustelle", "strecke", "gleis", "haus", "nord", "sud", "sued", "west", "ost", "bruecke", "brucke", "tunnel", "strasse"]);
+/** Le nom de la liste dit par la phrase : tous ses mots, sinon UN mot qui n'appartient qu'à lui. → { wert, worte } | { mehrere } | null */
+export function nameFinden(worte, liste, { teil = true } = {}) {
+  const namen = [...new Set((liste || []).map((x) => String(x || "").trim()).filter(Boolean))].map((wert) => ({ wert, t: teile(wert) })).filter((x) => x.t.length);
+  const sitzt = (w) => worte.find((x) => x === w || (w.length >= 5 && (x === `${w}s` || x === `${w}n` || fastGleich(x, w))));
+  const voll = namen.filter((n) => n.t.every(sitzt)).sort((a, b) => b.t.join("").length - a.t.join("").length);
+  if (voll.length) return { wert: voll[0].wert, worte: voll[0].t.map(sitzt) };
+  if (!teil) return null;
+  const treffer = new Map();
+  for (const n of namen) for (const w of n.t) {
+    if (w.length < 3 || /^\d+$/.test(w) || FUELL.has(w)) continue;
+    const x = worte.find((y) => y === w || (w.length >= 4 && y === `${w}s`)); if (!x) continue;
+    if (!treffer.has(n.wert)) treffer.set(n.wert, { wert: n.wert, worte: [] });
+    treffer.get(n.wert).worte.push(x);
+  }
+  if (treffer.size === 1) return [...treffer.values()][0];
+  if (treffer.size > 1) return { mehrere: [...treffer.keys()].sort(), worte: [...new Set([...treffer.values()].flatMap((x) => x.worte))] };
+  return null;
+}
+
+// ------------------------------------------------------------ le temps
+const RE = {
+  naechste: /\b(nachste[nrs]? woche|kommende[nr]? woche|semaine prochaine|next week|gelecek hafta|onumuzdeki hafta|przyszl\w+ tygodni\w*|nastepn\w+ tygodni\w*|saptamana viitoare)\b/,
+  letzte: /\b(letzte[nr]? woche|vergangene[nr]? woche|semaine derniere|last week|gecen hafta|zeszl\w+ tygodni\w*|ubiegl\w+ tygodni\w*|saptamana trecuta)\b/,
+  diese: /\b(diese[rn]? woche|cette semaine|this week|bu hafta|tym tygodniu|saptamana aceasta|saptamana asta)\b/,
+  naechsterMonat: /\b(nachste[nr] monat|mois prochain|next month|gelecek ay|przyszlym miesiacu|luna viitoare)\b/,
+  letzterMonat: /\b(letzte[nr] monat|mois dernier|last month|gecen ay|zeszlym miesiacu|luna trecuta)\b/,
+  dieserMonat: /\b(diese[nmr] monat|ce mois|this month|bu ay|tym miesiacu|luna aceasta|luna asta)\b/,
+  gestern: /\b(gestern|hier|yesterday|dun|dunden|wczoraj|ieri)\b/,
+  tage: /\b(\d{1,3})\s*(?:tag|tage|tagen|jours?|days?|gun|dni|zile)\b/,
+};
+const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
+const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
+/** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
+function naheJahr(monat, tag, heute) {
+  const j = +heute.slice(0, 4), z = (x) => String(x).padStart(2, "0");
+  return [j - 1, j, j + 1].map((y) => `${y}-${z(monat)}-${z(tag)}`).sort((a, b) => Math.abs(mittag(a) - mittag(heute)) - Math.abs(mittag(b) - mittag(heute)))[0];
+}
+function kwMontag(kw, jahr, heute) {
+  const j = jahr || +heute.slice(0, 4);
+  const von = (y) => { const d = mittag(`${y}-01-04`); return berlinTagPlus(montagVon(berlinTag(d)), (kw - 1) * 7); };
+  return jahr ? von(j) : [j - 1, j, j + 1].map(von).sort((a, b) => Math.abs(mittag(a) - mittag(heute)) - Math.abs(mittag(b) - mittag(heute)))[0];
+}
+export function zeitLesen(text, jetzt) {
+  const n = flach(text), heute = berlinTag(jetzt ? new Date(jetzt) : new Date());
+  const z = { heute, tag: null, woche: wocheAus(montagVon(heute)), monat: heute.slice(0, 7), monate: [], tage: null, genannt: null, spur: null };
+  const g = zeitAus(text, jetzt) || {}; z.spur = g.spur || null;
+  const mt = RE.tage.exec(n); if (mt) z.tage = +mt[1];
+  const kw = kwAus(text), d = datumAus(text);
+  for (const w of n.replace(/\bmai (am|are|putin|des|multe|mult)\b/g, " ").split(/[^a-z]+/)) { const m = w === "mar" || w === "dec" ? null : monatVon(w); if (m && !(d && d.roh.includes(w))) z.monate.push(m); }
+  const jahr = (/\b(20\d{2})\b/.exec(n) || [])[1];
+  z.monate = [...new Set(z.monate)].map((m) => (jahr ? `${jahr}-${String(m).padStart(2, "0")}` : naheJahr(m, 15, heute).slice(0, 7)));
+  const setzeTag = (iso) => { z.tag = iso; z.woche = wocheAus(montagVon(iso)); z.monat = iso.slice(0, 7); z.genannt = "tag"; };
+  if (RE.naechste.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, 7)); z.genannt = "woche"; }
+  else if (RE.letzte.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, -7)); z.genannt = "woche"; }
+  else if (kw != null) { z.woche = wocheAus(kwMontag(kw, jahr ? +jahr : null, heute)); z.genannt = "woche"; }
+  else if (RE.diese.test(n)) z.genannt = "woche";
+  if (d) setzeTag(d.jahr ? `${d.jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : naheJahr(d.monat, d.tag, heute));
+  else if (RE.gestern.test(n)) setzeTag(berlinTagPlus(heute, -1));
+  else if (relativesDatum(text, jetzt)) setzeTag(relativesDatum(text, jetzt));
+  else if (Number.isInteger(g.wochentag)) {
+    // Un jour de la semaine : dans la semaine dite ; sans semaine dite, le prochain (aujourd'hui compris).
+    let iso = berlinTagPlus(z.woche.montag, g.wochentag); if (z.genannt !== "woche" && iso < heute) iso = berlinTagPlus(iso, 7);
+    setzeTag(iso);
+  } else if (!z.genannt) {
+    if (RE.naechsterMonat.test(n) || RE.letzterMonat.test(n)) { const [j, m] = heute.split("-").map(Number), x = new Date(j, m - 1 + (RE.letzterMonat.test(n) ? -1 : 1), 15, 12); z.monat = `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}`; z.genannt = "monat"; }
+    else if (z.monate.length) { z.monat = z.monate[0]; z.genannt = "monat"; }
+    else if (RE.dieserMonat.test(n)) z.genannt = "monat";
+  }
+  return z;
+}
+
+// ------------------------------------------------------------ la phrase entière
+const SUITE = /^(und|et|and|ve|si|i|a|was ist mit|et pour|what about|peki|co z|dar)\b/;
+const satzNorm = (t) => teile(t).join(" ");
+let index = null;
+function katalogTreffer(text, saetze, ma) {
+  if (!saetze) return null;
+  if (!index || index.quelle !== saetze) index = { quelle: saetze, m: new Map(saetze.map(([id, s]) => [satzNorm(s), id])) };
+  const id = index.m.get(satzNorm(text)); return id && id.startsWith("ma-") === !!ma ? id : null;
+}
+export function erkennen(text, { woerter = {}, jetzt = null, ma = false, vorher = null, saetze = null } = {}) {
+  const alleWorte = teile(klar(text)); if (!alleWorte.length) return null;
+  const wort = katalogTreffer(text, saetze, ma);
+  if (!wort && istAuftrag(text)) return null;
+  const zeit = zeitLesen(text, jetzt);
+  const f = { zeit, person: null, baustelle: null, kunde: null, fahrzeug: null, artikel: null, haus: null, auftrag: null, offen: null, verstanden: [] };
+  const nr = /\ba[- ]?(\d{3,6})\b/i.exec(String(text)); if (nr) { f.auftrag = `A-${nr[1]}`; f.verstanden.push({ feld: "auftrag", wert: f.auftrag, text: nr[0] }); }
+  let rest = [...alleWorte]; const weg = new Set(); let idee;
+  if (wort) idee = { id: wort };
+  else {
+    // Les noms d'abord, du plus long au plus court ; un mot pris par l'un n'est plus à l'autre.
+    // Deux tours : les noms dits en entier, puis un mot seul (« Beispiel Ben » n'est pas le chantier « Gleis Beispiel »).
+    const felder = [["baustelle", woerter.baustellen, true], ["kunde", woerter.kunden, false], ["person", woerter.personen, true], ["fahrzeug", woerter.fahrzeuge, true], ["artikel", woerter.artikel, true], ["haus", woerter.haeuser, false]];
+    for (const runde of [false, true]) for (const [feld, liste, teil] of felder) {
+      if (f[feld] || (runde && !teil)) continue;
+      const x = nameFinden(rest, liste, { teil: runde }); if (!x) continue;
+      // Un seul mot, et c'est un mot du métier (« Plan », « Nacht ») : ce n'est pas un nom.
+      if (x.worte.length === 1 && !(liste || []).some((l) => teile(l).length === 1 && teile(l)[0] === x.worte[0]) && ideen(x.worte, { streng: true }).size) continue;
+      if (x.mehrere) { if (feld === "person" || feld === "baustelle") f.offen = f.offen || { feld, namen: x.mehrere }; }
+      else { f[feld] = x.wert; f.verstanden.push({ feld: feld === "baustelle" ? "ort" : feld, wert: x.wert, text: x.worte.join(" ") }); }
+      x.worte.forEach((w) => weg.add(w)); rest = rest.filter((w) => !x.worte.includes(w));
+    }
+    // Ce que la case nommée dit déjà : « Bahnhof Muster » vaut l'idée baustelle, une personne nommée vaut l'idée person.
+    const dazu = [...rest, ...(f.baustelle ? ["baustelle"] : []), ...(f.person ? ["person"] : []), ...(f.fahrzeug ? ["fahrzeug"] : []), ...(f.artikel ? ["material"] : []), ...(f.auftrag ? ["auftrag"] : []), ...(f.kunde ? ["kunde"] : [])];
+    idee = besteRegel(dazu, ma) || (weg.size ? besteRegel(alleWorte, ma) : null);
+    const nurCase = f.person || f.baustelle || f.kunde || f.fahrzeug || f.auftrag || zeit.genannt || f.offen;
+    if (vorher && vorher.id && nurCase && (SUITE.test(flach(text).trim()) || alleWorte.length <= 3) && (!idee || rest.length <= 4)) {
+      const alt = vorher; idee = { id: alt.id };
+      for (const k of ["person", "baustelle", "kunde", "fahrzeug", "artikel", "haus", "auftrag"]) if (!f[k] && alt[k]) f[k] = alt[k];
+      if (!zeit.genannt && alt.zeit) f.zeit = { ...alt.zeit, heute: zeit.heute };
+      f.suite = true;
+    }
+  }
+  if (!idee) return null;
+  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : w.monat }); }
+  return { id: idee.id, ...f };
+}
