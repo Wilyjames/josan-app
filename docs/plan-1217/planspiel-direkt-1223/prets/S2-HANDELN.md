@@ -1,3 +1,18 @@
+# PRÊT · S2-HANDELN · lot 19, les cartes ouvertes au toucher sont courtes (23.12.2026, soir)
+
+Branche `c4/s2-karte-1223` @ `1c258e2a93b`, un seul commit sur `c4/seite-1223` @ `eee04b0055c`. Le même en patch : `prets/S2-HANDELN-karte-seite.diff`. Ni clé ni migration, l'app ne change pas. Ordre du Chef de 19:40.
+
+- **En haut** : ce qui se passe, ce qui coince (depuis quand, qui est dran), **un** bouton juste dessous, puis les lignes du moment. Véhicule : qui le conduit, prochaine Fahrt et lieu, TÜV, Schaden. Personne : maintenant, ensuite, sa semaine. Baustelle : heute, morgen, unbesetzt. Schicht : Baustelle, qui, Fahrzeug.
+- **Fermé en bas**, par thème : Warum und Folge, Papiere, Zustand, Bedingungen, Weitere Handgriffe, Nicht eingetragen, Verlauf… Un groupe fermé montre un point de couleur et « 1 offen » quand quelque chose y coince. Ce que la personne ouvre reste ouvert.
+- **Personne et Baustelle** : la question de la maison passe sous la carte, dans un groupe fermé.
+- **Hauteur à 360**, données inventées, avant → après : véhicule 1531 → 843, Schicht 2470 → 983, Baustelle 2007 → 1356, personne 2175 → 1207, Projekt 1818 → 825. Une fois la carte remontée, le bouton du véhicule et de la Baustelle se voit ; avant, il était plus bas.
+- **Trouvé et réparé** : certaines cartes « Leistungsnachweis » (5 sur 26 regardées) retombaient sur l'ancien affichage à cause d'une erreur avalée dans `ordne`. Défaut d'avant ce lot.
+- **Preuve** : `test-56-karte-kurz` (neuve) 7 sur 7 à 1440, 390 et 360 : aucune ligne perdue, aucun groupe qui cache un point ouvert. Toute la série des épreuves jouée deux fois contre la page d'avant (360 sur l'ancienne tête, 390 sur la tête `eee04b0055c`) : aucun rouge neuf. Les rouges restants sont les mêmes avant et après avec nos données d'essai.
+- **Épreuves adaptées** : `test-40-faden`, `test-53-schmal` et `pruefen-gesten` ouvrent d'abord les groupes. **À rejouer avec vos données** : `test-40-faden` et la fin de `test-35-dingkarte` s'arrêtent avec les nôtres, avant comme après.
+- **Pas fait** : la page montée dans l'app n'a pas été essayée. Sous la carte, « Der Weg durch das Haus » reste long.
+
+---
+
 # PRÊT · S2-HANDELN · lot 18, le calendrier de la page : année, semaine, date (23.12.2026, soir)
 
 Branche `c4/s2-kalender-1223` @ `665eb10ef79`, sur `c4/seite-1223` : d'abord « Nächste Woche » (lot 17), puis ce lot. Le même en patch : `prets/S2-HANDELN-kalender-seite.diff` (après celui du lot 17). Ni clé ni migration, l'app ne change pas.
