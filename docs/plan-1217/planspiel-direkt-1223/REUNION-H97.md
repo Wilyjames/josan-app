@@ -119,7 +119,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Une ligne d'App.jsx (alerte « Nachweis ») ; l'empreinte de `_patchStand.js` ne change pas, la ligne est inscrite dans `c2-parcours-1222/_komplemente.js`. `prets/C2-ROLLEN16.md`.
 
 ## 14:00, C2-JAHRESWECHSEL
-- **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (PRÊT)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
+- **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (REMPLACÉ, voir 15:20)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
 - **Lots 2 et 3 : `c2/jahreswechsel-1223` @ 250ecf3908d (PRÊT, contient le lot 1), à poser avant le 01.01.** Compte de congés au passage d'année, échéances avec leur année. Aucune clé, aucune migration. Verts en UTC et à Berlin sauf `k713-1215`. Change une règle épinglée : un congé pris en avance se reporte en négatif (décisions du 30.11. et du 23.12.).
 - **MA-3, lot 3 : `c4/ma-sachen-1223b` @ c22c1eefdeb (PRÊT À RELIRE)**, base c4/ma-tete-1223b @ 17775954119. Chat, Check-in, Stellungnahme, Erklärung, Tank, menu. 34 FAIT, 11 MANQUE. Aucune clé, aucune migration.
 
@@ -161,7 +161,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 - **C2-PROFILE13, groupes B et C : `c2/profile13-1223` @ 4f5b385371a (PRÊT, remplace 21dba1e5885)**. Les 13 profils sont jugés : la clé peut être `an`. Même ordre de pose. `prets/C2-PROFILE13.md`.
 
 ## 15:20, C2-JAHRESWECHSEL
-- **Lot 4 : `c2/jahreswechsel-1223` @ 505204d8853 (PRÊT)**, contient les lots 1 à 3. À poser avant le 01.01. « Woche kopieren » et « Woche anlegen » laissent la semaine neuve ouverte (avant : retour à aujourd'hui, ou la mauvaise semaine). Aucune clé, aucune migration. 1 148 fichiers voisins : 4 rouges, tous déjà sur la base. Prendre le lot 4, pas les lots 1 à 3 seuls : ils laissaient `komplemente-1222` rouge. `prets/C2-JAHRESWECHSEL.md`.
+- **`c2/jahreswechsel-1223` @ f84f4939012 (PRÊT, remplace 424db36173b et 505204d8853)**, déjà réunie avec h97 @ 56af5fec3a1. Sans mon lot 2 : le compte de congés reste à A3 (`urlaubJahresregeln.js`), dont les clés sont à allumer avant le 01.01. Aucune clé, aucune migration de ma part. 1 259 fichiers voisins : les mêmes 26 rouges que h97. Deux conflits de listes de bancs : garder les deux côtés. `prets/C2-JAHRESWECHSEL.md`.
 - **C2-PROFILE13, étape 1 (13 profils en lecture) : `c2/h96l-1223` @ d4be11249b9 (PRÊT)**, base 2657317b786 ; remplace les lignes C2-PROFILE13 plus haut. Migration 149000, app et page ensemble, puis la clé.
 
 ## 15:45, C2-EINSTELLEN
