@@ -1,4 +1,29 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 38dd2ad0593 · **h95 : V1 bloque sur téléphone et tablette, encore rouge sur la page de 03:53** · **h96, app montée : aucun Handgriff n'ouvre rien tant que l'hôte n'est pas branché (H1)** ; direction jouée en 1440 et 390 ; Einsatzleiter : la page ne s'ouvre pas
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 46661506072 · **h95 en ligne : V1 et V2 confirmés dans l'app même ; corrigés dans la page du bus à 04:22, à remettre en ligne** · M3 et E1 : `prets/ABNAHME3-M3-seite.patch`, `ABNAHME3-E1-h95.patch` · h96 : Handgriffe rejoués sur la réunion d'essai, en cours
+
+# h95 EN LIGNE, jouée dans son app (23.12.2026, 04:20)
+
+Branche mise en ligne (6644c4b4d23), sa page (code 20c5b6b5), vraie connexion direction, « Neue Fassung des Planspiels öffnen », vrais en-têtes, Chromium complet, base inventée. Les données de la page sont l'exemplaire anonyme : **les vraies données n'ont pas été vues**.
+
+| Taille | En ligne aujourd'hui | Avec le correctif |
+|---|---|---|
+| 390×844, 844×390 | V1 : en plein écran, ni chose ni Handgriff au doigt ; V2 : message hors de l'image | tout s'atteint, message visible |
+| 820×1180 | V1 : pas de Handgriff en plein écran ; V2 aussi | tout s'atteint, message visible |
+| 1440×900 | tout va | pareil |
+
+Aux quatre tailles : la page s'ouvre en moins d'une seconde, le plein écran s'ouvre et se ferme, « ‹ JOSAN » ramène à l'app, 0 erreur, aucun réseau étranger.
+**En attendant le correctif : sur téléphone et tablette, ne pas utiliser le plein écran.** Sans lui, tout s'atteint.
+
+**V1 et V2 : posés par COORD2 dans la page du bus (2cd18d6d685, 04:22)**, mes deux épreuves y sont vertes. Mon correctif, inutile maintenant, est retiré du bus. La version en ligne garde le défaut jusqu'à la prochaine mise en ligne.
+
+**À poser encore (COORD2)**, à la racine, sur la page de 04:22 :
+- `git apply …/prets/ABNAHME3-M3-seite.patch` : M3, `echt.js` seul, refait sur cette base. La maison ajoute ce qui manque : « An 4 Stellen geht es nicht weiter, 5 warten. Nicht gelesen: Konten. ». Épreuve verte.
+- `git apply …/prets/ABNAHME3-E1-h95.patch` : E1, `teile/d3-act.js` seul. « Das machst du in der App, im Bildschirm „Wochenplan“. Von hier aus öffnet er sich nicht. » L'écran est nommé pour les 72 sortes de Handgriff de l'exemplaire, d'après la table de l'app (`direkt/gesten/tabelle.js`). Ne se voit que si la page n'a pas reçu les gestes : en h96, `gesten.js` répond avant.
+
+**Ce que la direction voit d'autre de faux en ligne**
+- **E1, trompe : aucun Handgriff n'agit.** La fenêtre dit « In der App öffnet sich hier der Bildschirm … Danach ändern sich Gebäude, Wege und Zahlen von allein », alors qu'on est dans l'app et que rien ne s'ouvre. Le programme en ligne n'a pas encore `gesten.js` ; la page de h96 l'a.
+- M3, comme ci-dessus ; 30 choses sans Frist ni « ohne Frist » sur l'exemplaire.
+
+**Piège du banc** : le `bank.mjs` de h95 lance le « headless shell », qui ne défile pas en plein écran. Mes premiers résultats plein écran y étaient faux ; `h95-app.mjs` impose le Chromium complet. Rejouer : `KARTE=<clés> node …/h95-app.mjs <dist> <daten.json> <dossier>` depuis un dépôt h95.
 
 # h96, dans l'app montée (23.12.2026, 04:00)
 

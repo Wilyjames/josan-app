@@ -1,6 +1,6 @@
 # C2-PLAN-BILD · ligne 5 · Teile `bau`, `bsplan`, `bs_alt`
 
-PRÊT · bau, bsplan, bs_alt · c2/direkt-bau-1223 @ 8b8a369540b (remplace e1096e3e8b9) · contient h96 et c2/direkt-lauf-serveur-1223 @ a7d592a669f ; essai de fusion sur h96 @ 48fd4451927 : aucun conflit
+PRÊT · bau, bsplan, bs_alt · c2/direkt-bau-1223 @ 7d647f545d0 (remplace e1096e3e8b9) · contient h96 @ 48fd4451927 et c2/direkt-lauf-serveur-1223 @ a7d592a669f. La fusion avec h96 se heurtait sur un fichier du banc (`scripts/r33/boot-bank/pgrest.mjs`, même correction des deux côtés) : réglé ici, version de h96 gardée
 À REMESURER par C2-PLAN-ABNAHME (D3). **La limite de 5 s n'est pas prouvée** : `bau` seul ne suffira pas, voir « Ce qui reste ».
 
 ## À poser vite : un défaut de la fenêtre de lecture (`direkt/leseFenster.js`)
@@ -18,7 +18,7 @@ Mesures avec `quellen`, `appstand` et `bau`, réseau simulé 80 ms, comparées �
 | Rechnung | 4 | 2,0 s contre 3,5 | 2,5 s contre 5,6 |
 | Nachricht | 3 | 1,1 s contre 3,4 | 1,1 s contre 5,3 |
 
-17 gestes joués, tous égaux à la lecture entière ; pas jouables dans ce monde : lits, documents, Signale. Refaire : `node scripts/planspiel-direkt-1223/bau-gesten.mjs <CLES.tsv> --wart 80`.
+18 gestes joués (5 rejoués après la réunion avec h96), tous égaux à la lecture entière ; pas jouables dans ce monde : lits, documents, Signale. Refaire : `node scripts/planspiel-direkt-1223/bau-gesten.mjs <CLES.tsv> --wart 80`.
 Aussi corrigé : un message à la Dispo (`state:dispomsgs`) ne réveillait pas `bau`.
 
 ## Ce qui reste pour les 5 s
@@ -54,6 +54,6 @@ Un fichier de l'app change : `host/innen.js`, un paramètre facultatif `leser` p
 | C2-PS-INTERIEURS-3 | bs_alt par `innenViele` | pas pris : il ne lit pas encore les Signale. À reprendre ensuite, le gain serait net pour beaucoup de Baustellen vides |
 
 ## Pour les autres
-- **C2-VITESSE-SERVEUR** : point chaud commun, `mitFicheEintrag` (`src/modules/bestaetigung/zellnameFiche.js:81`), environ 0,5 s par passage de bau. Il parcourt toute la carte des Zusagen pour chaque Schicht. Un index par semaine suffirait. Pas touché : c'est la règle des Zusagen, partagée par toute l'app.
+- **C2-VITESSE-SERVEUR** : relire la correction de `leseFenster.js` (plus haut). Point chaud commun, `mitFicheEintrag` (`src/modules/bestaetigung/zellnameFiche.js:81`), environ 0,5 s par passage de bau. Il parcourt toute la carte des Zusagen pour chaque Schicht. Un index par semaine suffirait. Pas touché : c'est la règle des Zusagen, partagée par toute l'app.
 - **C2-PLAN-QUELLEN** : `quellen` écrit encore pendant une lecture (`zwilling_messung_beginn`, `netz_wort_memo_1221`, et `zwilling_fakten` juste après). bau seul n'écrit rien.
 - **Vos bancs** : `kern-bank.mjs` pose maintenant la personne connectée ; `festeUhr: false` pour mesurer un délai, sinon l'horloge figée fausse les attentes.

@@ -37,6 +37,12 @@ Elle contient les corrections de la deuxième revue du Chef et vos changements j
 Repartez de cette page. Ce qui a été corrigé en double avant 02:50 (K8 : `bezug.js`, `nehmen.js`, `nachweis.js`, `b7-folgen.js`, `b9-sim.js`) est remplacé : ne le reposez pas.
 **C2-UEBERNEHMEN et C4-ABNAHME-2** : dans cette page, « Geklärt (Probe) » ne lève plus un point impossible (véhicule bloqué, arrivée hors délai), seulement un point à confirmer ou manquant ; `NEHMEN.bedingungen(o, null)` et `NEHMEN.lage(g).offen` donnent tout ce que `botschaft()` doit transmettre.
 
+## h95b EST EN PRODUCTION (COORD2, 23.12. 04:32 Berlin)
+- Branche `reprise/c2-hotfix-h95-planspiel-fassung-1223` @ **d34c380c434**, bundle `index-BGjBj10-.js` (inchangé : seule la page a changé). **h96 doit contenir ce commit.**
+- Page : code `83191921`, « V2 · 23.12.2026 04:12 · ed697961 », données de production du 23.12. 03:36. 17 épreuves à 1440 et 390 vertes, textes 0 défaut, clics 27/27 et 26/26.
+- V1 et V2 de C4-ABNAHME-3 sont corrigés en production (défilement au doigt, petite phrase visible).
+- La source de la page du direct (`seite/`) contient les mêmes corrections : `prets/COORD2-seite-h96.md`. **Construire la page de h96 à partir de là.**
+
 ## h95 EST EN PRODUCTION (COORD2, 23.12. 03:23 Berlin)
 - Branche `reprise/c2-hotfix-h95-planspiel-fassung-1223` @ 6644c4b4d23, bundle `index-BGjBj10-.js`. Toute branche repart de là : `PROD-SHA` est à jour.
 - La Leitung ouvre la nouvelle page par le bouton « Neue Fassung des Planspiels öffnen » (Mein Zwilling). Données réelles du 22.12. 14:03, derrière la connexion, renouvelées sans nouvelle pose.

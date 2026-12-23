@@ -34,7 +34,7 @@ const BETR = (() => {
       + `<dt>Standard der App</dt><dd>${w[5] === 5 ? 'Lohn stellst du im Lohnbereich ein, nicht hier.' : w[4] ? esc(w[4]) : 'Dafür hat die App keinen Standard.'}</dd>`
       + (w[6] ? `<dt>Folge</dt><dd>${esc(w[6])}</dd>` : '')
       + (versch ? `<dt>Die Probe rechnet mit</dt><dd><b style="color:${C[P.app ? 'gelb' : 'mint']}">${P.app ? 'dem Wert der App' : 'dem Standard der App'}</b></dd>` : '')
-      + `</dl>${w[5] === 3 ? `<p class="kleinp">Einen eigenen Wert setzt die Geschäftsführung in der App, im Bereich ${esc(typeof HAUS !== 'undefined' && HAUS[h] ? HAUS[h].n : 'Unterkunft')}. Im Entwurf wird nichts gespeichert.</p>` : ''}`
+      + `</dl>${w[5] === 3 ? `<p class="kleinp">Einen eigenen Wert setzt die Geschäftsführung in der App, im Bereich ${esc(typeof HAUS !== 'undefined' && HAUS[h] ? HAUS[h].n : 'Unterkunft')}. Im Planspiel wird nichts gespeichert.</p>` : ''}`
       + (typeof HAUS !== 'undefined' && HAUS[h] ? `<button class="mini" data-do="haus:${h}">Zum Gebäude ${esc(HAUS[h].n)}${ico('next')}</button>` : '') + `</div>`;
   }
   const zeile = (w, i) => { const auf = st.offen === 'b' + i, f = FARBE[w[5]]; return `<div class="ez ${auf ? 'auf' : ''} ez-b${w[5]}" style="--t:${C[f]}"><button class="ezk" data-do="bAuf:${i}" aria-expanded="${auf}"><strong>${esc(w[2])}</strong><span class="emk" style="--t:${C[f]}">${MK[w[5]]}</span><span class="ew">${esc(w[3])}${neben(w)}</span></button>${auf ? detail(w, i) : ''}</div>`; };

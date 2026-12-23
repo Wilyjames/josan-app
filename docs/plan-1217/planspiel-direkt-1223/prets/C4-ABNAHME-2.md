@@ -1,16 +1,16 @@
 # C4-ABNAHME-2 · ligne 45 · Accord ≠ faisabilité, en direct
 
-**BON POUR H95 (ligne 45), avec 4 défauts à corriger, dont aucun ne se voit avec les données d'aujourd'hui.** Page du bus @ 01a38c9b73a (V2 · 23.12.2026 03:15 · 7d16a461), 1440 et 390, même résultat que sur bc5016af4db (03:06) · épreuves : c4/direkt-abnahme2-1223 @ 872c1181c93
+**BON POUR H95 (ligne 45), avec 3 défauts à corriger (M1, M2, B1), dont aucun ne se voit avec les données d'aujourd'hui.** Page du bus @ 01a38c9b73a (V2 · 23.12.2026 03:15 · 7d16a461), 1440 et 390, même résultat que sur bc5016af4db (03:06) · épreuves : c4/direkt-abnahme2-1223 @ 872c1181c93
 
 **« In der App übernehmen » : ACCORD pour allumer la clé**, avec l'app c2/direkt-uebernehmen-1223 @ a8be26b1a3d **et** une page qui contient `in-app.js` @ 0fa7cde66f0 (section 2). La page de h95 ne l'a pas : pas d'allumage sur h95 seul.
 
-**h95 montée (6644c4b4d23, programme ps-20c5b6b5) : s'ouvre, plein écran, retour, refus des autres comptes : juste.** Elle porte M1, M2, F1 et B1 (section 0).
+**h95 montée (6644c4b4d23, programme ps-20c5b6b5) : s'ouvre, plein écran, retour, refus des autres comptes : juste.** Elle porte M1, M2 et B1 (section 0) ; F1 était un faux constat.
 
-**Visite avec le vrai Bauer `bew` (K8) : le départ est juste, le lit ne l'est pas** (B1 et B2, ci-dessous).
+**Pour h96, visite et lit : BON.** B2 (`bew`, c4/direkt-k8-1223 @ 90ccb8919d6) + `prets/K8-h95.patch` du bus @ bbc0a27a7ef : `h95-probe` 48/48, `besuch-live` 7/7 à 1440 et à 390. **Les deux vont ensemble** (section « B2 »).
 
-**Correctif de K8 (`prets/K8-h95.patch`, afa0bd5d03b) : ACCEPTÉ, à poser.** M1, M2, F1 et B1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
+**Correctif de K8 (`prets/K8-h95.patch`, version bbc0a27a7ef) : ACCEPTÉ, à poser.** M1, M2, B1 et le vrai trou F1 corrigés, vus à 1440 et 390 (section « Correctif de K8 »).
 
-EN COURS · suite : B2 dans le Bauer `bew` (K8), puis rejouer `h95-probe.mjs` (but 48/48) et `besuch-live.mjs` (but 7/7).
+FINI pour la ligne 45, sauf la section « Non fait ».
 
 ## 0. La page de 02:50 (h95)
 
@@ -75,6 +75,22 @@ App montée, base inventée : c4/direkt-naht-1223 @ 487c05cbb8b réunie avec c4/
 - Les 2 rouges : verdict ouvert, trajet de 160 km, pas de lit. La page croit le verdict de l'app sur le lit (`!app` dans `bettZu`), et ce verdict ne connaît pas encore la distance. Ils doivent passer au vert avec **B2** ; sans B2, B1 reste ouvert pour ce cas.
 - **App montée** (c4/direkt-h96-essai-1223 @ b4ef4e81d69, page corrigée, `neue-daten-live.mjs`, 1440 et 390 : 6/6) : un chemin est accepté, son véhicule est ensuite stillgelegt. En 17 à 18 s la page dit « Neue Daten sind da ». Tant qu'on ne clique pas, la Probe garde l'ancien état. Au clic, elle prévient, défait le chemin, l'écrit au Protokoll, et aucun des 13 nouveaux chemins ne prend ce véhicule. La question laissée ouverte par K8 est donc réglée.
 - Non fait : `kern/vorab.mjs` recalculé, les vraies données.
+
+### B2 : le lit jugé sur le trajet lu (dernier passage)
+App montée : c4/direkt-k8-1223 @ 90ccb8919d6 (= h96-essai b4ef4e81d69 + B2). Page : bus @ bbc0a27a7ef + `K8-h95.patch` (V2 · 04:15 · cadf08a1). Épreuves : c4/direkt-abnahme2-1223 @ 0ff1c88ab36 (la version commune avec K8). Base inventée.
+
+| Épreuve | 1440 | 390 |
+|---|---|---|
+| `besuch-live` (app montée, vrai `bew`) | 7/7 (avant 5/7) | 7/7 (avant 5/7) |
+| `neue-daten-live` (app montée) | 6/6 | 6/6 |
+| `h95-probe` (page seule) | 48/48 en tout (avant 46/48) | |
+| `test-11-machbar` | 129/129 | 129/129 |
+| `abfahrt`, `abfahrt-uebernahme` | 16/16 et 11/11 en tout | |
+
+- Trajet non lu : « nicht geprüft: Entfernung nicht gelesen », fermé. À 160 km : « nötig und nicht vergeben: 192 min ≥ 180 min », fermé. Plus de phrase « kein Bett nötig » à côté.
+- Relu dans le code : si les logements entiers ne sont pas lus, le départ reste fermé (« Bett nicht gelesen »). `bew.test.js` 17/17.
+- **Question de règle, pour le Chef** : la règle de l'Unterkunft demande aussi deux jours de suite. K8 ne la suit pas ici : après 3 heures de route, la personne dort sur place même pour un seul jour. C'est le choix prudent, et la page fait déjà pareil.
+- **Pas vu dans l'app montée** : un départ ouvert avec le vrai Bauer, un lit déjà attribué. La base inventée reste fermée pour une autre raison (Nachweis, Verfügbarkeit). Ces deux cas ne sont vus qu'en test (`bew.test.js`). Le verdict ouvert, lui, est vu sur la page seule.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
