@@ -252,8 +252,10 @@ export class PgRest {
       const konflikt = u.searchParams.get("on_conflict");
       satz = `insert into ${t} (${spalten.map(ident).join(", ")}) select ${spalten.map(ident).join(", ")} from json_populate_recordset(null::${t}, $1::json)`;
       if (upsert || ignore) {
-        const ziel = konflikt ? konflikt.split(",").map(ident).join(", ") : null;
-        if (!ziel) throw new Error("upsert ohne on_conflict nicht unterstützt");
+        // sans on_conflict, PostgREST prend la clé primaire (un INSERT pur en prenait un refus P0001 que la production ne connaît pas)
+        const pk = konflikt ? null : (await this.db.query("select a.attname n from pg_index i join pg_attribute a on a.attrelid = i.indrelid and a.attnum = any(i.indkey) where i.indisprimary and i.indrelid = to_regclass($1)", ["public." + ident(tab)])).rows.map((r) => r.n);
+        const ziel = (konflikt ? konflikt.split(",") : pk).map(ident).join(", ");
+        if (!ziel) throw new Error("upsert ohne on_conflict und ohne Primärschlüssel");
         satz += ignore ? ` on conflict (${ziel}) do nothing` : ` on conflict (${ziel}) do update set ${spalten.map((c) => `${ident(c)} = excluded.${ident(c)}`).join(", ")}`;
       }
       satz += " returning " + selectSql(sel);
