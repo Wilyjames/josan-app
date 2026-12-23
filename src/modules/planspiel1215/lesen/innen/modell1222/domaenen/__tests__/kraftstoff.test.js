@@ -71,13 +71,13 @@ describe("Kraftstoff — le chemin d'une Anfrage", () => {
   });
   describe("ce que l'app sait du plein (C2-ANSCHLUSS-MITTEL)", () => {
     const beleg = { id: "b1", status: "geprueft", geprueftAm: "2026-12-21T09:00:00Z", tankstelle: "Probetank", kmStand: 84200, ocrTickets: [{ datum: "2026-12-21", kraftstoff: "Diesel", menge: 42.5 }, { kraftstoff: "AdBlue", menge: 9, unsicher: ["menge"] }] };
-    const a = { ...tx(1), beleg, umwege: [{ adresse: "GEHEIM Weg 1", grund: "Werkzeug holen", km: 12.6 }, { adresse: "GEHEIM", grund: "Lager" }], besonderheit: true, motiv: "werkstatt" };
+    const a = { ...tx(1), beleg, umwege: [{ adresse: "GEHEIM Weg 1", grund: "GEHEIM Werkzeug", km: 12.6 }, { adresse: "GEHEIM" }], besonderheit: true, besonderheitGrund: "GEHEIM Text", motiv: "werkstatt" };
     const namen = (o) => Object.fromEntries(o.bedingungen.map((x) => [x.id, x.name]));
     const zeile = (...z) => ({ buchung: { zeilen: z.map((x) => ({ beleg: "b1", ...x })), ganz: true } });
-    it("station, articles, détours avec leur raison, compteur ; jamais l'adresse", () => {
+    it("station, articles, détours, compteur ; jamais l'adresse ni un Grund écrit à la main", () => {
       const r = m([an("a", "abgeschlossen", a)], {}, zeile({ status: "gesendet", gesendetAm: "2026-12-22T08:00:00Z" }));
       expect(namen(finde(r, "anfrage:a"))).toMatchObject({ tankstelle: "Getankt bei Probetank am 21.12.2026", artikel: "Auf dem Beleg: Diesel, 42,5 Liter", artikel1: "Auf dem Beleg: AdBlue, Menge nicht sicher gelesen", kmstand: "84.200 km auf dem Tacho beim Tanken",
-        umweg: "12,6 km Umweg, Grund: Werkzeug holen", umweg1: "Umweg, Kilometer nicht eingetragen, Grund: Lager", sonderfahrt: "Sonderfahrt, Grund: Werkstatt", buchung: "Beleg: an die Buchhaltung übergeben am 22.12.2026" });
+        umweg: "12,6 km Umweg, Grund eingetragen", umweg1: "Umweg, Kilometer nicht eingetragen, Grund nicht eingetragen", sonderfahrt: "Sonderfahrt, Grund: Werkstatt", buchung: "Beleg: an die Buchhaltung übergeben am 22.12.2026" });
       expect(JSON.stringify(r)).not.toContain("GEHEIM");
     });
     it("la comptabilité : refusée, tombée, coupée, absente et en erreur ne se confondent pas", () => {

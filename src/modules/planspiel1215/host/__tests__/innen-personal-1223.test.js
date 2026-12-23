@@ -4,7 +4,7 @@ import { personalAus, personalLesen, psaFlach, VERTRAG_RECHTE } from "../innenPe
 import { verwaltungAuszug } from "../verwaltungLesen1220.js";
 import { personalDazu } from "../../lesen/innen/modell1222/domaenen/mitarbeiter.js";
 import { verlangtWort, modell as verwaltung } from "../../lesen/innen/modell1222/domaenen/verwaltung.js";
-import { vertragsWochenstunden } from "../../../lohn/vertragsWochen.js";
+import { vertragsWochenstunden } from "../../../../lib/vertragsWochen.js";
 
 const zelle = (n, id) => ({ gemeldet: n, maId: id, funktion: "100 SI" });
 const WEEKS = [{ tag: "w52", monday: "21.12.2026", blocks: [{ titles: ["Gleis Nord", "", "", "", "", "", ""], days: [{}], pers: [{ perDay: [zelle("Anna Muster", "m1")] }, { perDay: [zelle("Bert Beispiel", "")] }] }] }], MO = "2026-12-21";

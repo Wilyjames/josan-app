@@ -10,8 +10,8 @@
 //  ÉCARTS VOULUS avec s7.js : une décision « fahrt » n'est pas un lit et une décision « offen » n'est pas tranchée ; un séjour à
 //  venir n'est pas « vorbei » ; un séjour sans fin court encore ; « aucune maison saisie » se lit, ne se suppose pas ; l'identifiant
 //  est celui de la décision, pas sa place dans la liste. Jamais un montant, une adresse, ni le nom d'une offre externe.
-//  LE GRUND (C2-ANSCHLUSS-MITTEL, 23.12.) : la raison écrite à la décision (champ `notiz`, « Grund » à l'écran) et celle d'un retrait sont dites,
-//  pour un profil qui ouvre la maison Unterkunft seulement ; un téléphone ou un e-mail n'en sort pas.
+//  LE GRUND (C2-ANSCHLUSS-MITTEL, 23.12.) : la raison d'une décision (champ `notiz`) et celle d'un retrait sont des textes libres, fermés à tous les
+//  profils : la carte dit seulement qu'un Grund est inscrit ou non. Aucune raison choisie dans une liste n'est gardée avec la décision.
 // ============================================================
 import { magasin } from '../schluessel.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
@@ -31,6 +31,8 @@ const D = (x) => { if (typeof x !== 'string') return x || {}; try { return JSON.
 const iso = (x) => (/^\d{4}-\d\d-\d\d/.exec(txt(x)) || [''])[0]
 const tt = (d) => { const [j, m, t] = iso(d).split('-'); return t ? `${t}.${m}.${j}` : '' }
 const norm = (x) => txt(x).toLowerCase().replace(/\s+/g, ' ')
+/** « von Name », sans e-mail ni téléphone ; rien si personne n'est inscrit. */
+const von_ = (x) => { const n = freiText(x, 60); return n && !/Kontakt ausgelassen/.test(n) ? ' von ' + n : '' }
 const mehr = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`
 const jetzt = (von, bis, tag) => !!von && von <= tag && (!bis || bis >= tag)
 
@@ -65,7 +67,7 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
   const gilt = leben.filter((e) => e.wahl === 'unterkunft' || e.wahl === 'fahrt'), untergebracht = []
   let fahrt = 0, offenVorbei = 0, schonBett = 0
   const ZU = 'für dein Profil nicht freigegeben', ohneKarte = []   // les décisions sans carte à elles gardent leur raison dans une seule carte
-  const grundVon = (e) => freiText(e.d.notiz), nenne = (e, was) => { const g = !verdeckt && grundVon(e); if (g) ohneKarte.push({ id: 'g:' + e.id, name: `${e.name || 'Name nicht eingetragen'}, ${e.baustelle || 'Baustelle nicht eingetragen'} ab ${tt(e.von)}: ${was}, Grund: ${g}`, zustand: 'ohne' }) }
+  const hatGrund = (x) => txt(x) !== '', nenne = (e, was) => { if (!verdeckt && hatGrund(e.d.notiz)) ohneKarte.push({ id: 'g:' + e.id, name: `${e.name || 'Name nicht eingetragen'}, ${e.baustelle || 'Baustelle nicht eingetragen'} ab ${tt(e.von)}: ${was}, Grund eingetragen`, zustand: 'ohne' }) }
   for (const e of E) {
     const { d, von, bis } = e, vorbei = !!bis && bis < heute, schritt = schrittVon(d), nun = !e.zurueck && jetzt(von, bis, heute) && schritt !== 'beendet', ende = !e.zurueck && (vorbei || schritt === 'beendet')
     if (e.wahl === 'fahrt') { if (!e.zurueck && !vorbei) fahrt++; nenne(e, e.zurueck ? 'Fahrt zurückgenommen' : 'Fahrt statt Bett'); continue }
@@ -84,9 +86,10 @@ export function unterkunftHaus({ heute, entscheidungen = null, kandidaten = null
       id: 'unterkunft:' + e.id, art: 'person', name: e.name || 'Name nicht eingetragen', unter: `${e.baustelle} · ${zeit}`, stufe, zustand, grund, verantwortlich: 'Unterkunft',
       frist: wach ? (nun && !ohneAngebot ? tt(bis) || null : tt(nun ? heute : von)) : null, stunden: null,
       bedingungen: [{ id: 'e', name: offen ? 'Entscheidung: noch offen' : 'Entscheidung: Unterkunft', zustand: e.zurueck ? 'ohne' : offen ? 'offen' : 'ok' }, { id: 'n', name: 'Nachtschicht: ' + (d.nachtSchicht == null ? 'nicht eingetragen' : d.nachtSchicht ? 'ja' : 'nein'), zustand: 'ohne' }, { id: 'b', name: 'Haus und Bett erfasst: nein', zustand: wach ? 'offen' : 'ohne' },
-        { id: 'w', name: verdeckt ? `Grund für das Bett: ${ZU}` : grundVon(e) ? `Bett nötig, weil: ${grundVon(e)}` : 'Grund für das Bett nicht eingetragen', zustand: 'ohne' },
-        ...(e.zurueck ? [{ id: 'r', name: verdeckt ? `Grund der Rücknahme: ${ZU}` : freiText(d.ruecknahmeGrund) ? `Zurückgenommen, weil: ${freiText(d.ruecknahmeGrund)}` : 'Grund der Rücknahme nicht eingetragen', zustand: 'ohne' }] : [])],
-      fuenf: { geplant: `${zeit}, ${e.baustelle}`, getan: offen ? 'Der Fall ist angelegt.' : d.entschiedenAm ? 'Entschieden am ' + tt(d.entschiedenAm) : 'Entschieden.', beweise: 'Eintrag in der App.', fehlt: !wach ? 'Nichts.' : offen ? 'Die Entscheidung.' : 'Haus und Bett.', geste: !wach ? 'Nichts zu tun.' : offen ? 'Unterkunft entscheiden' : 'Bett zuweisen' },
+        { id: 'w', name: verdeckt ? `Grund für das Bett: ${ZU}` : hatGrund(d.notiz) ? 'Grund für das Bett eingetragen, zu lesen im Modul Unterkunft' : 'Grund für das Bett nicht eingetragen', zustand: 'ohne' },
+        ...(verdeckt ? [] : [d.signalStark === true && { id: 's', name: 'Die App hat hier ein Bett empfohlen', zustand: 'ohne' }, !offen && { id: 'g', name: d.gebucht == null ? 'Buchung nicht eingetragen' : d.gebucht ? 'Gebucht: ja' : 'Gebucht: nein', zustand: 'ohne' }, Number(d.naechte) > 0 && { id: 'z', name: mehr(Number(d.naechte), 'Nacht', 'Nächte'), zustand: 'ohne' }].filter(Boolean)),
+        ...(e.zurueck ? [{ id: 'r', name: verdeckt ? `Grund der Rücknahme: ${ZU}` : `Zurückgenommen${tt(d.ruecknahmeAm) ? ' am ' + tt(d.ruecknahmeAm) : ''}${von_(d.ruecknahmeVon)}, ${hatGrund(d.ruecknahmeGrund) ? 'Grund eingetragen' : 'Grund nicht eingetragen'}`, zustand: 'ohne' }] : [])],
+      fuenf: { geplant: `${zeit}, ${e.baustelle}`, getan: offen ? 'Der Fall ist angelegt.' : d.entschiedenAm ? 'Entschieden am ' + tt(d.entschiedenAm) + von_(d.entschiedenVon) : 'Entschieden.', beweise: 'Eintrag in der App.', fehlt: !wach ? 'Nichts.' : offen ? 'Die Entscheidung.' : 'Haus und Bett.', geste: !wach ? 'Nichts zu tun.' : offen ? 'Unterkunft entscheiden' : 'Bett zuweisen' },
       links: [e.baustelle && 'baustelle:' + e.baustelle, e.ma && 'mitarbeiter:' + e.ma].filter(Boolean), gesten: !wach ? [] : offen ? [{ name: 'Unterkunft entscheiden' }] : [{ name: 'Bett zuweisen' }, { name: 'Belegung ändern' }],
     })
   }

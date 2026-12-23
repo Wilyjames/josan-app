@@ -81,12 +81,12 @@ function belegAuffaellig(b, { alle, a, schicht, auto, gezahlt, wer }) {
 /** Au plus tant de dossiers clos nommés un à un dans leur groupe. */
 const FRUEHER_MAX = 80;
 const MOTIV = Object.freeze({ materialabholung: "Materialabholung", werkstatt: "Werkstatt", buero: "Fahrt für das Büro", sonstiges: "Sonstiges" });   // kraftstoff/verbrauchSchaetzung.js#FAHRT_MOTIVE
-/** Le trajet : la raison d'une Sonderfahrt, chaque détour avec ses kilomètres et sa raison (jamais son adresse). */
+/** Le trajet : la raison d'une Sonderfahrt choisie dans la liste, chaque détour avec ses kilomètres. Un Grund écrit à la main reste fermé à tous : la carte dit seulement s'il est inscrit. */
 function fahrtZeilen(a) {
-  const text = freiText(a.besonderheitGrund), wort = MOTIV[txt(a.motiv)];
+  const wort = MOTIV[txt(a.motiv)], da = (v) => (txt(v) ? "Grund eingetragen" : "Grund nicht eingetragen");
   return [
-    a.besonderheit && bed("sonderfahrt", `Sonderfahrt, Grund: ${[wort, text].filter(Boolean).join(", ") || "nicht eingetragen"}`, null),
-    ...liste(a.umwege).filter(istObj).map((u, i) => bed(`umweg${i || ""}`, `${zahl(u.km) == null ? "Umweg, Kilometer nicht eingetragen" : `${kmDe(zahl(u.km))} km Umweg`}, Grund: ${freiText(u.grund) || "nicht eingetragen"}`, null)),
+    a.besonderheit && bed("sonderfahrt", `Sonderfahrt, ${wort ? `Grund: ${wort}` : da(a.besonderheitGrund)}`, null),
+    ...liste(a.umwege).filter(istObj).map((u, i) => bed(`umweg${i || ""}`, `${zahl(u.km) == null ? "Umweg, Kilometer nicht eingetragen" : `${kmDe(zahl(u.km))} km Umweg`}, ${da(u.grund)}`, null)),
   ];
 }
 const sicher = (t, k) => (lesbar(t, k) ? t[k] : null);
