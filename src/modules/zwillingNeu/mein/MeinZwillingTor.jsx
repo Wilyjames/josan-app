@@ -101,7 +101,7 @@ function useAuftraege(profil, porten, gelesenAm) {
     const r = await porten.unklarKlaeren(a.id, wie);
     if (!r || r.fehler) return { lief: false, text: r && r.code === "22023" ? "Das hat schon jemand beantwortet." : "Nicht gespeichert. Bitte noch einmal versuchen." };
     if (wie === "erledigt") return { lief: true, text: "Als erledigt gespeichert." };
-    const x = await auftragAusfuehren(r, {}, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
+    const x = await auftragAusfuehren(r, { mensch: true }, porten.auftraege); return x.lief ? { lief: true, text: "Ausgeführt." } : { lief: false, text: "Wieder freigegeben, aber noch nicht ausgeführt." };
   }, "", wo);
   const einer = (art, a) => (art === "ja" ? jaSagen(a, {}, porten.auftraege) : neinSagen(a, "", porten.auftraege));
   const gruppeLaden = async (g) => { try { const l = await porten.auftraege.lesen({ p_status: [g.status] }); return Array.isArray(l) ? await mitDokument(l.filter((a) => a.geste === g.geste), porten) : null; } catch { return null; } };
