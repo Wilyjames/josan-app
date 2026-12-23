@@ -143,6 +143,7 @@ const RANG = { gefahr: 2, warn: 1 };
  * @returns { verb, sub, knopf?, tuer?, quelle: "kette"|"fuerdich", glied? } | null
  */
 export function naechsterSchritt(kette, jetzt = null, tueren = {}) {
+  if (jetzt && jetzt.verb && jetzt.g === 0) return { ...jetzt, quelle: "fuerdich" };   // AU-4.2c : une ligne « Dringend » passe devant la chaîne
   const kandidaten = ((kette && kette.glieder) || []).filter((g) => g.aktion && RANG[g.stand]);
   let best = null;
   for (const g of kandidaten) if (!best || RANG[g.stand] > RANG[best.stand]) best = g;
@@ -152,4 +153,14 @@ export function naechsterSchritt(kette, jetzt = null, tueren = {}) {
     return { verb: a.verb, sub: a.sub, knopf: a.knopf, ...(tuer ? { tuer } : {}), quelle: "kette", glied: best.id, stand: best.stand };
   }
   return jetzt && jetzt.verb ? { ...jetzt, quelle: "fuerdich" } : null;
+}
+
+/** AU-4.2c — la première ligne de « Noch offen » (« Dringend » d'abord), dans la forme de `jetzt` : son mot, sa porte, et combien suivent.
+ *  offen = { liste, gelesen } (aufgabenQuellen.js#useHeuteAufgaben, déjà calculée par Heute) ; rien d'ouvert ou pas de liste : null. Pur. */
+export function ersteOffene(offen) {
+  const liste = offen && Array.isArray(offen.liste) ? offen.liste.filter((z) => z && z.verb) : [], g = (z) => z.g ?? 1;
+  const z = liste.reduce((a, x) => (!a || g(x) < g(a) ? x : a), null);
+  if (!z) return null;
+  const heute = /^(praesenz|psa|einweisung)-/.test(String(z.id || "")) ? "Heute" : "", rest = liste.length - 1;
+  return { verb: z.verb, zahl: z.zahl, g: g(z), sub: [heute, z.sub, rest ? `danach ${rest} weitere` : ""].filter(Boolean).join(" · "), ...(typeof z.tuer === "function" ? { tuer: z.tuer } : {}) };
 }
