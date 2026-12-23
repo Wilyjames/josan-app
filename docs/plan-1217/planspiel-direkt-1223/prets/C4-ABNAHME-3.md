@@ -539,3 +539,14 @@ Suite sur c638ec8f1d7 :
 | tout | Entscheidungen, Direction | « Alle 0 », « Kritisch 0 », avec une phrase honnête à côté | 3 et 1 |
 
 Non fait : Nachrichten (l'adresse ouvre un autre écran), Finanzen.
+
+### b718e821fd3 (reprise/c2-h98-1223), « Mein digitaler Zwilling », clé allumée : trois défauts
+
+360 × 780 et 1440 × 900, 15 profils, données inventées.
+
+1. **Nombre faux** : « Pflichten vor dem Einsatz » 2 chez Teamleiter et QM, 56 chez Direction et Administrator. Rectification : le 56 du QM noté plus haut venait d'un profil qui avait calculé avant lui. Chez Z0.
+2. Teamleiter, « Nachweis öffnen » après « Status der Aufgabe setzen » : le Wochenplan file en bas (360 et 1440). Chez A2.
+3. Einsatzleiter, « Antrag öffnen » du Schichttausch : la page reste en haut, la demande est plus de 4300 px plus bas (360, 5 fois sur 5). Chez Z0.
+
+Bon : 69 boutons à chaque largeur, 1 rouge (n° 2), 2 pas jugés dans la série (le n° 3 rejoué à part ; « Woche öffnen » chez Unterkunft). Liste, ouvertures des Entscheidungen, rien qui déborde chez Direction, Teamleiter, QM.
+Non fait : clé éteinte contre la production ; temps avec appareil ralenti.
