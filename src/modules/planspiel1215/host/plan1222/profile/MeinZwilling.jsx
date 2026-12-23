@@ -3,7 +3,7 @@
 //  sa boucle dessinée, ses trois mesures au plus avec « Übernehmen », ce qui la frappe, ce qu'elle attend des autres, ses objectifs.
 //  Leviers, charge et modules restent derrière « Mehr ». Une cause de lecture manquante est dite une fois, pas à chaque ligne.
 // ============================================================
-import { lazy, Suspense } from "react";
+import { Suspense } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { Teil, Liste, Zeile, Werte, Knopf, Gesten, Zustand, Leer } from "../design/Bauteile.jsx";
 import { NICHT_GELESEN, nameVon, zahlText } from "./daten.js";
 import { fensterVon, istLeitung } from "./quellen1222.js";
@@ -12,7 +12,7 @@ import KreisBild from "./KreisBild.jsx";
 import Massnahmen from "./Massnahmen.jsx";
 import PlanBStil from "./PlanBStil.jsx";
 
-const HandGesten = lazy(() => import("../hand/HandGesten.jsx"));
+const HandGesten = faul(() => import("../hand/HandGesten.jsx"), { still: true });
 const Z_FARBE = { erreicht: "ok", abweichung: "spaet", still: "neutral" };
 const ungelesen = (z) => z.stand === "nicht_gemessen" || z.stand === "nicht_messbar";
 const zeile = (id) => planBZeigen({ reiter: "zeilen", zeile: id });
