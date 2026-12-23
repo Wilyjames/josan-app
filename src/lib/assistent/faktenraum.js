@@ -494,6 +494,8 @@ export const SITUATION = Object.freeze({
   GESPERRT_OHNE_GRUND: "gesperrt_ohne_grund",
 });
 
+const NUR_NACHWEIS = new Set([SITUATION.DOKUMENT, SITUATION.SCHEIN_FEHLT]);
+const einsAn = () => { try { return wochentagSchalterAn("josan:zwilling_eins_1223") === true; } catch { return false; } };
 const SPERR_SITUATION = [
   [SPERRE.DOKUMENT, SITUATION.DOKUMENT], [SPERRE.ABWESEND, SITUATION.ABWESEND],
   [SPERRE.SCHULUNG, SITUATION.SCHULUNG], [SPERRE.NICHT_VERFUEGBAR, SITUATION.NICHT_VERFUEGBAR],
@@ -562,8 +564,11 @@ function werKannAntwort(p, welt) {
       situation: treffer ? treffer[1] : SITUATION.GESPERRT_OHNE_GRUND,
       schein: null, ruhe: null, verfuegbarkeit: null, gruende: g.gruende || [], fahrweg: null });
   }
-  const vorschlag = personen.find((x) => x.frei && x.situation === SITUATION.KOMPATIBEL) || null;
-  const zuFragen = personen.find((x) => x.frei && x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) || null;
+  // Une seule règle pour proposer (Chef, 18.12. ; partout le 23.12.) : proposé sauf si l'app le dit gesperrt. Le titre qui manque est déjà dit
+  // dans la phrase de la personne ; qui l'a passe devant. Sous josan:zwilling_eins_1223, sinon la règle d'hier.
+  if (einsAn()) for (const x of personen) if (x.frei && NUR_NACHWEIS.has(x.situation) && !(x.ruhe && x.ruhe.verstoss)) x.trotzNachweis = true;
+  const vorschlag = personen.find((x) => x.frei && x.situation === SITUATION.KOMPATIBEL) || personen.find((x) => x.trotzNachweis && x.verfuegbarkeit === "will_arbeiten") || null;
+  const zuFragen = personen.find((x) => x.frei && x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) || personen.find((x) => x.trotzNachweis && x.verfuegbarkeit !== "will_arbeiten" && x.verfuegbarkeit !== "nicht_bewertet") || null;
   const anfrage = { datum: p.datum, von: p.von, bis: p.bis, funktion: p.funktion, ort: p.ort,
     weekTag: week.tag, tag };
   for (const x of personen) x.gesten = gestenFuerPerson(x, anfrage, welt);
@@ -637,8 +642,9 @@ function fensterSchalterAn() { try { return wochentagSchalterAn(VERFUEGBARKEIT_F
 
 function gestenFuerPerson(x, a, welt) {
   const g = [{ id: "warum", art: "anzeigen", label: "Warum ansehen", person: x.name }];
-  if (x.situation === SITUATION.KOMPATIBEL) g.push(ersatzGeste(x, a, welt));
-  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN) g.push(frageGeste(x, a, welt));
+  const will = x.trotzNachweis && x.verfuegbarkeit === "will_arbeiten";
+  if (x.situation === SITUATION.KOMPATIBEL || will) g.push(ersatzGeste(x, a, welt));
+  if (x.situation === SITUATION.VERFUEGBARKEIT_OFFEN || (x.trotzNachweis && !will && x.verfuegbarkeit !== "nicht_bewertet")) g.push(frageGeste(x, a, welt));
   if (x.situation === SITUATION.DOKUMENT) {
     g.push({ id: "dokument_oeffnen", art: "navigation", label: "Nachweislücke öffnen", person: x.name,
       ziel: { view: "dokumente", maId: x.maId || null } });

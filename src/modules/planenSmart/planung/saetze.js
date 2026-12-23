@@ -8,7 +8,7 @@ import { planSatz, istPlanSatz, wochentagAus } from "../../../lib/planung/planSa
 import { emptyBlock } from "../../../lib/woche.js";
 import { vorschlagLauf, vorschlagGruende, uebergangenText, OFFEN_GRUND } from "../../../lib/planung/wochenVorschlag.js";
 import { clean, namensSchluessel } from "../../../lib/format.js"; import { dayDate, isoWeek } from "../../../lib/dates.js";
-import { STRATEGIE, planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
+import { STRATEGIE, planungsDistanz, MATRIX_ART, sperrText } from "../../einsatzsteuerung/logic.js";
 
 export const ART = Object.freeze({ PLANEN: "planen", FUELLEN: "fuellen", ERSATZ: "ersatz", TAUSCH: "tausch", DUPLIZIEREN: "duplizieren", WOCHE_KOPIEREN: "woche_kopieren",
   ENTFERNUNG: "entfernung", NAECHSTE: "naechste", STRECKEN: "strecken", STRATEGIE: "strategie", WARUM: "warum", WENN: "wenn", RUECKFRAGE: "rueckfrage" });
@@ -133,8 +133,9 @@ export function* tauschLauf({ week, a, b, d, ctxFuer, gewichte = null, stammdate
     const v = yield* vorschlagLauf({ week: sim, ctxFuer, gewichte, tage: [d], kaesten: [hier.bi], ausgeschlossen: alle.filter((x) => namensSchluessel(x) !== namensSchluessel(kommt)), richter });
     if (!v.gemessen || v.machbarGelesen === false) ungeprueft = true;   // pas lu n'est ni un oui ni un non
     const z = v.gemessen ? v.zeilen.find((x) => x.bi === hier.bi && x.pi === hier.pi && x.d === d) : null, u = z && z.uebergangen.find((x) => namensSchluessel(x.name) === namensSchluessel(kommt));
+    const zu = z && (z.gesperrtePersonen || []).find((x) => namensSchluessel(x.name) === namensSchluessel(kommt)), zuText = zu ? sperrText(zu.gruende) : "";
     const ok = !!(z && z.vorschlag && namensSchluessel(z.vorschlag) === namensSchluessel(kommt));
-    seiten.push({ stelle: hier, kommt, geht, ok, fakten: ok ? z.fakten : null, grund: ok ? null : u || (z && z.hindernis ? { text: z.hindernis.text, grund: "machbar" } : null) });
+    seiten.push({ stelle: hier, kommt, geht, ok, fakten: ok ? z.fakten : null, grund: ok ? null : u || (zuText ? { text: zuText, grund: "machbar" } : null) || (z && z.hindernis ? { text: z.hindernis.text, grund: "machbar" } : null) });
   }
   return { seiten, ...(ungeprueft ? { ungeprueft: true } : {}) };
 }

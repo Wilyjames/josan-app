@@ -19,7 +19,7 @@ export function MachbarKopf({ r = null }) {
 export function ZuBestaetigen({ fakten = null, onBett = null }) {
   const vomHost = useContext(BettZiel), zumBett = onBett || vomHost, l = zuBestaetigen(fakten, tt);
   if (!l.length) return null;
-  const m = fakten.machbar, bett = !!zumBett && m.gruende.some((g) => g.code === "BETT_BUCHEN");
+  const m = fakten.machbar || { gruende: [] }, bett = !!zumBett && m.gruende.some((g) => g.code === "BETT_BUCHEN");
   return (<>
     <p className="ps-satz ps-offen" data-anker="planung.zu-bestaetigen">{tt(m.nachrang ? "Noch zu tun" : "Noch zu bestätigen")}: {l.join(" · ")}</p>
     {bett ? <button type="button" className="pa2-btn" data-anker="planung.bett-buchen" onClick={() => zumBett()}>{tt("Zur Unterkunft")}</button> : null}
