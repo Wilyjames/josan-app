@@ -302,6 +302,7 @@ const DYNAMISCHE_STELLEN = [
   "modules/planspielFassung/host/leihe.js  k",
   // 23.12.2026 (ligne 15) : MARKE est la constante « josan-planspiel-josan-an » de josanStadt/vertrag.js, préfixe admis, valeur « 1 », retirée en quittant — lu, sain.
   "modules/planspielFassung/josanStadt/anschluss.js  MARKE",
+  "modules/planspielFassung/projekt/ProjektEmpfang.jsx  AN_MARKE",   // 23.12 (h97b) : constante de projekt/vertrag.js, « josan-planspiel-projekt-an »
   "modules/planspielFassung/rechte/planspielRechte.js  marke",
   "modules/projektierung/faTelefon.js  k",
   // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
@@ -336,9 +337,13 @@ const DYNAMISCHE_STELLEN = [
   //  et GROESSE_KEY (« tagesbericht:schriftgroesse ») du même fichier, dans schriftLesen() — lu, sain.
   //  Les deux noms eux-mêmes sont jugés par le cas « chaque clé que l'app écrit », pas ici.
   "modules/tagesbericht/schrift.js  key",
+  // 23.12.2026 (Z3) : la même ABLAGE de geste/vertrag.js (« josan-planspiel-geste », admise), déposée par la feuille d'une Entscheidung et prise une fois — lu, sain.
+  "modules/zwillingNeu/entscheidung/anschluss.js  ABLAGE",
   // 13.12.2026 (Z1 fusion, Q6 l.166) : q6/weitere.js `setzen(k, v)` / `nehmen(k)` ne reçoivent que PROJEKT_KEY
   //  « zwilling:projekt_vorlage » et NETZ_KEY « zwilling:netz_reiter » (sessionStorage, lus une fois puis ôtés) — lu, sain.
   "modules/zwillingRegler/q6/weitere.js  k",
+  // 23.12 (K11, fix:sitzung_haengt_1223) : LECTURE seule de la session qu'auth-js garde déjà (sb-<projet>-auth-token) ; aucun magasin nouveau.
+  "supabase.js  a.storageKey",
 ];
 
 describe("Le contrôle des clés suit le code, pas une photo", () => {

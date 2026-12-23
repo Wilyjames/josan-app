@@ -5,6 +5,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { APP_HEUTE_TUEREN, appHeuteTuerenAnwenden } from "../patchs/ba01-app-heute-tueren.js";
 
+// A5 (23.12) : « Neu in Team » ouvre SON fil, une porte de plus au milieu des trois : elle est dans `neu` du patch
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const gesetzt = APP.includes(APP_HEUTE_TUEREN.neu);
 

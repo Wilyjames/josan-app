@@ -178,7 +178,7 @@ describe("buero-foto ③ la règle n'est pas neuve : elle était dans l'écran",
     // recouvre pas avec le nôtre.
     teamMitLeserecht();
     await expect(bueroRepository.monatSchliessen(MONAT, "Material", "material"))
-      .rejects.toThrow(/schliessen einen Monat/);
+      .rejects.toThrow(/schließen einen Monat/);
     await expect(bueroRepository.monatSchliessen("august", "Lohnbüro", "lohn"))
       .rejects.toThrow(/JJJJ-MM/);
   });

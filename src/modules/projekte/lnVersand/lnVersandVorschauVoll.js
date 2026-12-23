@@ -4,7 +4,7 @@
 // ============================================================
 import { vorschauAufteilen, versandReihenfolge } from "./lnVersandAnhaenge.js";
 
-export const ABSENDER_GRUND = { ich: "Ihre Adresse", zustaendig: "zuständig", vertretung: "Vertretung" };
+export const ABSENDER_GRUND = { ich: "Ihre Adresse", zustaendig: "zuständig", vertretung: "Vertretung", ln_management: "LN-Management, in Vertretung" };
 export const QUELLE = { projekt: "Empfänger dieses Projekts", global: "Standard-Empfänger (alle Projekte)" };
 const VERSAND = { gesendet: "Bereits gesendet", laeuft: "Versand läuft", fehler: "Versand fehlgeschlagen" };
 const ABGEWIESEN = { anr_mehrdeutig: "A-Nummer mehrdeutig", variante: "Andere LN-Variante" };

@@ -5,7 +5,7 @@
 //  « ansicht.entscheidungen » lit ; sinon null (« nicht gelesen »), aucun appel. Clé AUS : dossierQuelleDazu rend la liste reçue (même objet).
 // ============================================================
 import { dossierLesen, messungenLesen, messungAn } from "../dossier/speicher.js";
-import { appSupabase, appHatRecht } from "../kern/appTor.js";
+import { appSupabase } from "../kern/appTor.js"; import { meinRecht } from "./meinRecht1223.js";
 import { zwillingBuero } from "../../zwillingRegler/freigabe1216.js";
 import { BUERO_PROFILE } from "../../zwillingRegler/stand.js";
 import { ANLEGEN_RECHT } from "../ansicht/entscheidung/schalter.js";
@@ -20,7 +20,7 @@ async function echtesRpc(name, args) {
     return data == null ? { fehler: true, code: "" } : data;
   } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
 }
-export const ECHTE_DIENSTE = Object.freeze({ rpc: echtesRpc, recht: appHatRecht, buero: zwillingBuero, bueroProfile: BUERO_PROFILE });
+export const ECHTE_DIENSTE = Object.freeze({ rpc: echtesRpc, recht: meinRecht, buero: zwillingBuero, bueroProfile: BUERO_PROFILE });
 
 /** → { dossiers, messungen } | null (nicht gelesen). `messungen` : { [id]: [...] } | null (G3 aus oder Lesefehler). */
 export async function dossierLaden(ctx, dienste = ECHTE_DIENSTE) {

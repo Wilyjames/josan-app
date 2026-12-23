@@ -162,12 +162,12 @@
    ]
   },
   "src/modules/tagesbericht/components/SchnellLeiste.jsx": {
-   "lignes": 56,
+   "lignes": 59,
    "tranches": [
     [
      1,
-     56,
-     "Barre basse collante de l'éditeur du jour (clé tagesbericht:schnell) : role=status « ✓ Gespeichert · hh:mm · x von n Aufgaben » ou « Automatisch gespeichert » ; « Tag fertig » appelle onFertig (le speichern du parent TagEditor) ; « Nächster offener Tag » (Soll des 14 jours) ; conflit 40001 → « Neu laden ». Aucune écriture propre."
+     59,
+     "Barre basse collante de l'éditeur du jour (clé tagesbericht:schnell) : role=status « ✓ Gespeichert · hh:mm · x von n Aufgaben » ou « Automatisch gespeichert » ; « Tag fertig » appelle onFertig (le speichern du parent TagEditor) ; « Nächster offener Tag » (Soll des 14 jours) ; conflit 40001 → « Neu laden ». Aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -317,7 +317,7 @@
     [
      1161,
      1358,
-     "Rendu : Arbeitszeit (Von/Bis/Std., « Die Stunden gehen in keine Lohnabrechnung »), ligne de jour sans travail (Urlaub/Krank/Schulung repliés), GeplantBlock + VorschlagPanel (« Seit deinem letzten Bericht »), HerkunftQuelle, une ThemaKarte par tâche (diktat, Schwärzen, Frist, ZielBezugWahl, fil du dialogue), Geplant du jour, FristenListe, JosanAbendKarte (≥ 16 h), alerte statut seul, conflit « Neu laden », SchnellLeiste « Tag fertig » ou bouton Speichern, AnhaengeBlock."
+     "Rendu : Arbeitszeit (Von/Bis/Std., « Die Stunden gehen in keine Lohnabrechnung »), ligne de jour sans travail (Urlaub/Krank/Schulung repliés), GeplantBlock + VorschlagPanel (« Seit deinem letzten Bericht »), HerkunftQuelle, une ThemaKarte par tâche (diktat, Schwärzen, Frist, ZielBezugWahl, fil du dialogue), Geplant du jour, FristenListe, JosanAbendKarte (≥ 16 h), alerte statut seul, conflit « Neu laden », SchnellLeiste « Tag fertig » ou bouton Speichern, AnhaengeBlock. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3956,10 +3956,10 @@
   {
    "id": "tagesbericht.zielbezugSetzen",
    "titre_de": "Bezug zu Ziel und Hindernis einer Tagesaufgabe setzen",
-   "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:150",
+   "fichier_ligne": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:46",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:153",
+    "src/modules/tagesbericht/components/ZielBezugWahl.jsx:49",
     "src/modules/tagesbericht/repository.js:668"
    ],
    "schreibt_in_lot": [
@@ -3981,7 +3981,7 @@
    "signaux": [
     {
      "type": "texte",
-     "ou": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:156",
+     "ou": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:52",
      "quoi": "« Gespeichert »",
      "devrait": false
     }
@@ -3989,7 +3989,7 @@
    "ereignis": {
     "art": "geste",
     "was": "une tâche du jour reçoit un texte",
-    "erkannt": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:161"
+    "erkannt": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:57"
    },
    "signal_aus": "compte de Bezüge dans la jauge GF (par fonction)",
    "auto": {
@@ -4009,7 +4009,7 @@
    "stufen": {
     "1": {
      "tut": "la personne choisit",
-     "pfad": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:167"
+     "pfad": "src/modules/tagesbericht/components/ZielBezugWahl.jsx:63"
     },
     "ref": "keiner",
     "regler": "aucun"

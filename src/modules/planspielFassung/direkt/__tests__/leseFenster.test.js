@@ -1,5 +1,7 @@
 import { describe, it, expect } from 'vitest'
-import { leseFensterAuf, mitLeseFenster, leseSchluessel, FENSTER_MS } from '../leseFenster.js'
+import { leseFensterAuf, mitLeseFenster, leseSchluessel, fensterNurLesend, FENSTER_MS } from '../leseFenster.js'
+import { gemeinsam } from '../arbeiter/gemeinsam.js'
+import { istLesen } from '../arbeiter/klient.js'
 import { frischEreignis } from '../../../../lib/frische.js'
 import { letzteLesung, ablageNeu, ABLAGE_ABSTAND_MS } from '../ablage.js'
 const U = 'https://bank.supabase.co/rest/v1/', kopf = { authorization: 'Bearer a' }
@@ -49,7 +51,34 @@ describe('planspielFassung · direkt · Lesefenster', () => {
     const a = get(sb, 'a', { signal: ab.signal }), b = get(sb, 'a'); ab.abort(); await expect(a).rejects.toThrow(); los(); expect(await (await b).json()).toEqual([1])
   })
   it('mitLeseFenster schließt auch nach einem Fehler', async () => { const { sb, echt } = neu(); await expect(mitLeseFenster(sb, async () => { expect(sb.rest.fetch).not.toBe(echt); throw new Error('x') })).rejects.toThrow('x'); expect(sb.rest.fetch).toBe(echt) })
+  it('die Liste der Konten (Edge-Funktion) geht einmal hinaus ; eine Änderung an einem Konto vergisst alles', async () => {
+    const { sb, rufe, echt } = neu(), F = 'https://bank.supabase.co/functions/v1/admin-accounts', konten = (b) => sb.fetch(F, { method: 'POST', body: JSON.stringify(b), headers: kopf }); sb.fetch = echt; const f = leseFensterAuf(sb)
+    const [a, b] = await Promise.all([konten({ action: 'list' }), konten({ action: 'list' })]); expect([await a.json(), await b.json()]).toEqual([[1], [1]]); await get(sb, 'a'); await konten({ action: 'list' }); expect(rufe).toHaveLength(2)
+    await konten({ action: 'setActive' }); await konten({ action: 'list' }); await get(sb, 'a'); expect(rufe).toHaveLength(5); f.zu(); expect(sb.fetch).toBe(echt); await konten({ action: 'list' }); expect(rufe).toHaveLength(6)
+  })
+  it('im Worker entscheidet der Leser des Clients: eine Lesung mit fremdem Namen wird geteilt, ein verweigertes Schreiben vergisst nichts', async () => {
+    fensterNurLesend(istLesen); try {
+      const { sb, rufe } = neu(); leseFensterAuf(sb); await get(sb, 'a'); await rpc(sb, 'planspiel_kom_lesen'); await rpc(sb, 'verlauf_anhaengen'); await rpc(sb, 'alle_kanal_profil_lesen_schlank'); await rpc(sb, 'alle_kanal_profil_lesen_schlank'); await get(sb, 'a')
+      expect(rufe.map((x) => x[1].replace(/^.*v1\//, ''))).toEqual(['a', 'rpc/planspiel_kom_lesen', 'rpc/verlauf_anhaengen', 'rpc/alle_kanal_profil_lesen_schlank'])
+    } finally { fensterNurLesend(null) }
+    const { sb, rufe } = neu(); leseFensterAuf(sb); await get(sb, 'a'); await rpc(sb, 'verlauf_anhaengen'); await get(sb, 'a'); expect(rufe).toHaveLength(3)
+  })
   it('ohne Client geschieht nichts', () => { const f = leseFensterAuf(null); f.vergessen(); f.zu(); expect(f.stand()).toEqual({ netz: 0, geteilt: 0 }) })
+})
+describe('planspielFassung · direkt · Worker: eine Frage unterwegs', () => {
+  const warten = () => { const los = [], rufe = [], g = gemeinsam((u) => { rufe.push(u); return new Promise((ja, nein) => los.push({ ja: (t, s = 200) => ja(new Response(t, { status: s, headers: { 'content-range': '0-1/2' } })), nein })) }); return { g, los, rufe } }, takt = () => new Promise((r) => setTimeout(r, 0))
+  it('zwei gleiche Fragen zur selben Zeit: eine geht hinaus, jeder hat seine Antwort ; danach wird neu gefragt', async () => {
+    const { g, los, rufe } = warten(), a = g('x', { headers: kopf }), b = g('x', { headers: { ...kopf } }), c = g('x', { headers: { authorization: 'Bearer b' } }); await takt(); expect(rufe).toHaveLength(2); los[0].ja('[7]'); los[1].ja('[8]')
+    expect(await (await a).json()).toEqual([7]); const zwei = await b; expect(zwei.headers.get('content-range')).toBe('0-1/2'); expect(await zwei.json()).toEqual([7]); expect(await (await c).json()).toEqual([8]); g('x', { headers: kopf }); await takt(); expect(rufe).toHaveLength(3)
+  })
+  it('nach einer Klingel bekommt niemand die Antwort einer Frage von vorher', async () => {
+    const { g, los, rufe } = warten(), alt = g('x'); await takt(); g.vergessen(); const neuer = g('x'), mit = g('x'); await takt(); expect(rufe).toHaveLength(2); los[0].ja('[1]'); expect(await (await alt).json()).toEqual([1]); const spaet = g('x'); await takt(); expect(rufe).toHaveLength(2)
+    los[1].ja('[2]'); expect(await Promise.all([neuer, mit, spaet].map(async (p) => (await p).json()))).toEqual([[2], [2], [2]])
+  })
+  it('ein Fehler kommt bei allen an und wird nicht behalten ; wer abbrechen kann, fragt allein', async () => {
+    const { g, los, rufe } = warten(), a = g('x'), b = g('x'), s = new AbortController().signal; g('x', { signal: s }); await takt(); expect(rufe).toHaveLength(2); los[1].nein(new TypeError('Failed to fetch')); await expect(a).rejects.toThrow('Failed'); await expect(b).rejects.toThrow('Failed')
+    const c = g('x'), d = g('x'); await takt(); expect(rufe).toHaveLength(3); los[2].ja('kaputt', 503); expect([(await c).status, (await d).status]).toEqual([503, 503])
+  })
 })
 describe('planspielFassung · direkt · Ablage', () => {
   const lesend = (r) => ({ from: () => { const q = { select: () => q, like: () => q, in: () => q, then: (ja, nein) => Promise.resolve(r).then(ja, nein) }; return q } })

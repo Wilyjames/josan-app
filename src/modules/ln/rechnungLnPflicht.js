@@ -70,11 +70,11 @@ export const R9_TEXT = "Keine Rechnung ohne akzeptierten Leistungsnachweis (R9)"
  *  `lnLesen` rend la carte state:ln (injecté : le repository LN, lu à l'appel) ; `dokLesen` (M3 AUDIT C7, facultatif)
  *  la liste des documents (dokumentAblage.liste) — illisible : on juge sur state:ln seul, comme avant.
  *  Interrupteur AUS : ne lit rien. */
-export async function rechnungLnPflichtPruefen(keys, lnLesen, dokLesen = null) {
+export async function rechnungLnPflichtPruefen(keys, lnLesen, dokLesen = null, titel = null) {
   if (!dbPflichtenAn()) return;   // « ein » seulement ; carte illisible = AUS (dbPflichtenAn)
   const ohne = await rechnungLnPflichtOhne(keys, lnLesen, dokLesen);
   if (ohne.length) {
-    throw Object.assign(new Error(`Keine Rechnung ohne akzeptierten Leistungsnachweis (R9) : ${ohne.join(", ")}`),
+    throw Object.assign(new Error(`${R9_TEXT}: ${ohne.map((k) => kastenLesbar(k, titel && titel[(keys || []).indexOf(k)])).join(", ")}`),
       { code: "R9_OHNE_LN", kaesten: ohne });
   }
 }

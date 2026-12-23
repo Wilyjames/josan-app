@@ -567,7 +567,7 @@ import { notificationsRepository } from "../notifications/repository.js"; import
 // fonctions (n°266).
 import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
   fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds, fgFahrerFehltGlockenId, fgStornoGlockenId, fgVorschlagGlockenIds, fgVorschlagNochOffen } from "./glocken.js"; import { mitfahrerZurueckId } from "../notifications/mitfahrerZurueck.js"; import { fgRetraitsNachWechsel, fgEntferntMerken, fgEmpfangWeg } from "./retraits1121.js"; export const FG_VORSCHLAG_GLOCKE_WEG_SCHALTER = "fahrgemeinschaft:vorschlag_glocke_weg_1121"; function vorschlagGlockeWeg() { try { return schalterAn(FG_VORSCHLAG_GLOCKE_WEG_SCHALTER) === true; } catch { return false; } }   // NUIT 21.11 (n°188) : Schalter neuf, Standard AUS (= hier) ; fiche docs/schalter/fahrgemeinschaft-vorschlag-glocke-weg-1121.md
-import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
+import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs, gleichePerson, fgDurchfuehrungFehler, berlinUhr } from "./logic.js"; import { tagDe, werPruefen, ohnePrivatadressen, simulationPruefen, entscheidungsRejeu, fgIstDabei, FG_NICHT_DABEI } from "./fgTueren1111.js";   // audit du domaine 11.11.2026
 
 // ------------------------------------------------------------
 //  BUGS-947 · 16.10.2026 — LE JOUR D UN EINSATZ EST CELUI DE BERLIN.
@@ -1222,7 +1222,7 @@ const _fahrgemeinschaften = {
     // vendredi se marquait « durchgeführt » le mercredi, et son économie
     // passait en « BESTÄTIGT REAL » (simulation s.174 ACHTUNG). Même règle que
     // Check-in/Ist : le jour même (Europe/Berlin) ou après.
-    if (ja) { const fehler = fgDurchfuehrungFehler(fg, berlinTag(new Date())); if (fehler) throw new Error(fehler); }
+    if (ja) { const fehler = fgDurchfuehrungFehler(fg, berlinTag(new Date()), berlinUhr()); if (fehler) throw new Error(fehler); }
     // §15 / règle 16 : une Ausfallschicht ou un Storno ne produit JAMAIS
     // d'économie réelle — l'écran fournit le statut de la Schicht.
     if (ja && schichtStatus != null && !fgWirksam({ ...fg, status: "Bestätigt" }, schichtStatus))

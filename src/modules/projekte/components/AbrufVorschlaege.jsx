@@ -26,7 +26,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt } from "../../../i18n.js";
-import { sGetStand } from "../../../lib/storage.js";
+import { ABRUF_DOK_QK, dokumenteLesen } from "../abrufDokumente.js";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx";   // G6 (30.10), comme ProjekteBereich
 import { abrufVorschlaegeFuerProjekt, abrufAusVorschlag, abrufHinzufuegen, abrufAbweichungen, posNr, GRUND_TEXT, QUELLE_TEXT } from "../../../lib/lv/lnAbrufTabelle.js";
@@ -87,19 +87,10 @@ const CSS = `
 }
 `;
 
-/** 07.12.2026 · M3 (W-C) : la lecture qui dit si elle est tombée (F27, `sGetStand`) — tombée sans rien, c'est une erreur,
- *  jamais `[]` ; tombée avec un miroir non vide : `{ doks, gefallen }` (le miroir reste visible, marqué). */
-async function dokumenteLesen() {
-  const { wert, gefallen } = await sGetStand("state:dokumente", []);
-  if (!gefallen) return wert;
-  if (Array.isArray(wert) && wert.length) return { doks: wert, gefallen };
-  throw new Error("state:dokumente nicht gelesen (" + gefallen + ")");
-}
-
 /** Les LN freigegeben du projet, proposés au Los `losId` ; « Übernehmen » = la porte existante (onLos). */
 export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, onLos }) {
   // lu SOUS la clé seulement (le composant n'est monté qu'AN) ; la Leitung lit state:dokumente sous RLS (banc D1 ⑦)
-  const q = useQuery({ queryKey: ["ln-abruf-dokumente"], queryFn: dokumenteLesen });
+  const q = useQuery({ queryKey: ABRUF_DOK_QK, queryFn: dokumenteLesen });
   const [wahl, setWahl] = useState({}); const [laeuft, setLaeuft] = useState("");
   const roh = q.data;   // un tableau (lecture réussie) ou `{ doks, gefallen }` (miroir d'une lecture tombée)
   const doks = Array.isArray(roh) ? roh : (roh && Array.isArray(roh.doks) ? roh.doks : OHNE);
@@ -164,7 +155,7 @@ export default function AbrufVorschlaege({ projekt, losId, positionen = OHNE, on
                         // 11.12.2026 · rot-i (n°39, banc interaktion.invalidation-clefs) : la racine propre de D1 n'avait AUCUNE
                         // invalidation ciblée. Après « Übernehmen », les LN sont relus tout de suite (pas dans 30 s) : un LN retiré
                         // ou refait entre-temps est signalé (abrufAbweichungen) sur la donnée fraîche. Lecture seule, rien d'écrit.
-                        queryClient.invalidateQueries({ queryKey: ["ln-abruf-dokumente"] });
+                        queryClient.invalidateQueries({ queryKey: ABRUF_DOK_QK });
                       }
                     }}>{uebernehmenText(n)}</button>
                 </div>

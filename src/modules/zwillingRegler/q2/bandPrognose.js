@@ -12,7 +12,7 @@
 //  Jamais de nom de personne, jamais de motif d'absence : des nombres et des KW.
 // ============================================================
 import { useEffect, useState } from "react";
-import { q2An } from "./schalter.js"; import { vorausblickSicht } from "../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS G2 : dans la bande aussi (AUS : le même objet)
+import { q2An } from "./schalter.js"; import { planWochenFehlen } from "../../../lib/planUngelesen.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { nichtLesbar } from "../../../lib/nichtLesbar1223.js"; import { vorausblickSicht } from "../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS G2 : dans la bande aussi (AUS : le même objet)
  import { chiffresEinsatzAn, prognoseAbdeckung, planAbdeckungLetzte, planAbdeckungAbonnieren } from "../../../lib/hotfixChiffresEinsatz1215.js";   // hotfix:chiffres_einsatz_1215 (AUS : rien)
 
 // --- le dépôt : le dernier résultat du Vorausblick (ce navigateur) -------------------------------------------------
@@ -35,6 +35,8 @@ const ART = Object.freeze({
 });
 export const prognoseArt = (view) => ART[view] || null;
 
+const QUELLE = { abwesenheit: ["state:antraege"], ablauf: ["state:qualis", "state:verwaltung"], lv: ["state:projekte"] };
+const NICHT_DA = { abwesenheit: "Prognose nicht gemessen — die Anträge sind nicht geladen.", ablauf: "Prognose nicht gemessen — die Nachweise sind nicht geladen.", lv: "Prognose nicht gemessen — die Projekte sind nicht geladen." };
 const NG = "nicht_gemessen";
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 
@@ -49,8 +51,11 @@ export function bandPrognose(view, letzter, { schutz = null, ansichten = null } 
   if (pa && (!letzter || !letzter.r || !(letzter.am > pa.am))) letzter = { r: { ...((letzter && letzter.r) || {}), abdeckung: pa.a }, am: pa.am };
   if (!letzter || !letzter.r) return offen("Prognose noch nicht berechnet — sie entsteht im Vorausblick der Lage.");
   const r = letzter.r;
+  if (art !== "lv" && planWochenFehlen([])) return offen("Prognose nicht gemessen — der Wochenplan ist nicht geladen.");   // MA-3 23.12 : aus einem leeren Plan folgt kein « kein Bedarf »
+  if (QUELLE[art] && leseFehlerFuer(QUELLE[art])) return offen(NICHT_DA[art]);
   if (art === "abdeckung") {
     const a = r.abdeckung;
+    if (nichtLesbar(a)) return offen(`Prognose ${nichtLesbar(a).kurz}`);   // R13 (23.12.2026)
     if (!a || a.stand === NG) return offen("Prognose nicht gemessen — der Wochenplan ist nicht geladen.");
     const luecke = (a.wochen || []).filter((w) => w.defizit > 0);
     const teil = a.stand === "teilweise" ? " (teilweise gemessen)" : "";
@@ -85,7 +90,7 @@ export function bandPrognose(view, letzter, { schutz = null, ansichten = null } 
     if (!t.length) return { art, ton: "ok", text: "Prognose: kein Nachweis läuft vor einem geplanten Einsatz ab" };
     const schichten = t.reduce((n, x) => n + (Number(x.schichten) || 0), 0);
     const erste = t[0] && /^\d{4}-(\d{2})-(\d{2})/.exec(String(t[0].ersteTag || ""));
-    return { art, ton: "gefahr", text: `Prognose: ${zahl(t.length, "Nachweis läuft", "Nachweise laufen")} vor ${zahl(schichten, "geplanten Schicht", "geplanten Schichten")} ab${erste ? ` · ab ${erste[2]}.${erste[1]}.` : ""}` };
+    return { art, ton: t.some((x) => x.sperrt) ? "gefahr" : "warn", text: `Prognose: ${zahl(t.length, "Nachweis läuft", "Nachweise laufen")} vor ${zahl(schichten, "geplanten Schicht", "geplanten Schichten")} ab${erste ? ` · ab ${erste[2]}.${erste[1]}.` : ""}` };
   }
   // lv
   const lv = r.lv;

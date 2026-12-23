@@ -15,9 +15,10 @@ describe("clé AUS", () => {
 });
 describe("clé AN", () => {
   it("une réponse change sans relecture du plan (maladie rapprochée) : l'état est refait à la lecture suivante, et la carte est repeinte une fois", async () => {
-    let t = { a: 1 }; const malen = vi.fn(), a = neu(); app = a; stundeAnlegen(a, { an: AN, bauen, malen, jetzt: () => new Date(uhr), lebt: () => true, tor: () => t });
-    const s = a.stunde; expect(a.stunde).toBe(s); t = { a: 2 }; expect(a.stunde).not.toBe(s); expect(bauen).toHaveBeenCalledTimes(2);
-    await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1); expect(a.stunde).toBe(a.stunde); await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1);
+    let t = { a: 1 }, st = "ja"; const malen = vi.fn(), b = vi.fn(() => ({ schichten: [{ id: "x", stufen: { 3: st } }] })), a = neu(); app = a; stundeAnlegen(a, { an: AN, bauen: b, malen, jetzt: () => new Date(uhr), lebt: () => true, tor: () => t });
+    const s = a.stunde; expect(a.stunde).toBe(s); t = { a: 2 }; st = "nein"; expect(a.stunde).not.toBe(s); expect(b).toHaveBeenCalledTimes(2);
+    await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1);
+    t = { a: 2 }; expect(a.stunde.schichten).toHaveLength(1); await Promise.resolve(); expect(malen).toHaveBeenCalledTimes(1);   // la porte reposée avec les mêmes réponses : aucune boucle
   });
   it("un état par lecture ; la file pas lue vaut null, jamais []", () => {
     const a = an(neu()); const s = a.stunde;

@@ -15,7 +15,7 @@ import { anrDerBoxen, boxenImZeitraum, boxenNachAnr, sakraZiele } from "../manag
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { lnEinreichungen } from "../lnTafelStand.js";
 import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";
-import { tt } from "../../../i18n.js"; import { werSchreibt } from "../../../lib/werDarf.js"; import { darfSchreiben } from "../../../lib/roles.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
+import { tt } from "../../../i18n.js"; import { werSchreibt } from "../../../lib/werDarf.js"; import { darfSchreiben } from "../../../lib/roles.js"; import LnIkon from "./LnIkon.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 
 /** la carte d'une Baustellenbox, Leistungszeitraum (BoxCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function boxKarte(box, ctx) {
@@ -57,7 +57,7 @@ export function boxKarte(box, ctx) {
           <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={box.quelle} />
           <span className="grow" />
-          {box.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
+          {box.needsLn && (box.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}
           {box.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
           {box.bestaetigt && box.zuordnungTyp === "manuell" && <span className="wchip blue">{tt("manuell")}</span>}
         </div>
@@ -74,7 +74,7 @@ export function boxKarte(box, ctx) {
           <div className="ln-card-z ln-ap">
             <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{box.ap.name || "—"}</b>
             <ContactActions name={box.ap.name} tel={box.ap.tel} mail={box.ap.mail} />
-            {box.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
+            {box.needsLn && box.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Statut par jour du Zeitraum */}
@@ -354,6 +354,6 @@ export function boxKarte(box, ctx) {
                   <button className="linkbtn" onClick={() => setBoxZuordZiel(null)}>{tt("Abbrechen")}</button>
                 </div>
               </div>);
-          })()}
+          })()}{zwillingEinsAn() && <VerbundenKnopf an objekt={{ art: "ln", baustelle: box.title, weekTag: String(box.key).split("|")[0] }} />}
       </div>);
   }

@@ -551,81 +551,88 @@ $r$, 1),
     (64, 'zwilling_regler_soll_setzen(text,numeric,text)', $r$not public.zwilling_selbst_darf(ich)$r$, $r$not (public.planspiel_tief_hat(ich) or public.zwilling_selbst_darf(ich))$r$, 1),
     (65, 'netz_frist_mindest_anwenden(boolean)', $r$v_wer text := public.netz_frist_mindest_gf();$r$, $r$v_wer text := coalesce(public.planspiel_tief_wer(), public.netz_frist_mindest_gf());$r$, 1),
     (66, 'netz_frist_mindest_zurueck()', $r$v_wer text := public.netz_frist_mindest_gf();$r$, $r$v_wer text := coalesce(public.planspiel_tief_wer(), public.netz_frist_mindest_gf());$r$, 1),
-    (67, 'tagesbericht_ziele_schreiben(jsonb)', $r$      v_typ := coalesce(v_z.art, o ->> 'typ');
+    (67, 'netz_vorgang_eindeutig_zurueck(uuid)', $r$v_wer text := public.netz_vorgang_eindeutig_gf();$r$, $r$v_wer text := coalesce(public.planspiel_tief_wer(), public.netz_vorgang_eindeutig_gf());$r$, 1),
+    (68, 'tagesbericht_ziele_schreiben(jsonb)', $r$      v_typ := coalesce(v_z.art, o ->> 'typ');
 $r$, $r$      v_typ := coalesce(v_z.art, o ->> 'typ');
       if v_typ = 'funktion' then perform public.planspiel_tief_garde(); end if;   -- RECHTE-1223
 $r$, 1),
-    (68, 'tagesbericht_ziele_schreiben(jsonb)', $r$      if v_konto <> 'leitung' then raise exception 'Keine Berechtigung — Ziele setzt die Leitung'$r$, $r$      if o ->> 'typ' = 'funktion' then perform public.planspiel_tief_garde(); end if;   -- RECHTE-1223
+    (69, 'tagesbericht_ziele_schreiben(jsonb)', $r$      if v_konto <> 'leitung' then raise exception 'Keine Berechtigung — Ziele setzt die Leitung'$r$, $r$      if o ->> 'typ' = 'funktion' then perform public.planspiel_tief_garde(); end if;   -- RECHTE-1223
       if v_konto <> 'leitung' then raise exception 'Keine Berechtigung — Ziele setzt die Leitung'$r$, 1),
-    (69, 'zwilling_frist_setzen(text,text,text,text,numeric,text,text)', $r$  v_alt public.zwilling_frist%rowtype;
+    (70, 'zwilling_frist_setzen(text,text,text,text,numeric,text,text)', $r$  v_alt public.zwilling_frist%rowtype;
 begin
 $r$, $r$  v_alt public.zwilling_frist%rowtype;
 begin
   perform public.planspiel_einstellen_garde();   -- RECHTE-1223
 $r$, 1),
-    (70, 'zwilling_vertretung_setzen(text,text)', $r$  v_neu text := nullif(btrim(coalesce(p_vertretung, '')), '');
+    (71, 'zwilling_vertretung_setzen(text,text)', $r$  v_neu text := nullif(btrim(coalesce(p_vertretung, '')), '');
 begin
 $r$, $r$  v_neu text := nullif(btrim(coalesce(p_vertretung, '')), '');
 begin
   perform public.planspiel_einstellen_garde();   -- RECHTE-1223
 $r$, 1),
-    (71, 'zwilling_profil_traeger_setzen(text,uuid[])', $r$  v_alt uuid[];
+    (72, 'zwilling_profil_traeger_setzen(text,uuid[])', $r$  v_alt uuid[];
 begin
 $r$, $r$  v_alt uuid[];
 begin
   perform public.planspiel_einstellen_garde();   -- RECHTE-1223
 $r$, 1),
-    (72, 'zwilling_vertretung_recht_entziehen(bigint,text)', $r$  ich uuid := auth.uid();
+    (73, 'zwilling_vertretung_recht_entziehen(bigint,text)', $r$  ich uuid := auth.uid();
 begin
 $r$, $r$  ich uuid := auth.uid();
 begin
   perform public.planspiel_einstellen_garde();   -- RECHTE-1223
 $r$, 1),
-    (73, 'zwilling_katalog_setzen(text,text[],text)', $r$  v_von text;
+    (74, 'zwilling_katalog_setzen(text,text[],text)', $r$  v_von text;
 begin
 $r$, $r$  v_von text;
 begin
   perform public.planspiel_einstellen_garde();   -- RECHTE-1223
 $r$, 1),
-    (74, 'zwilling_frist_setzen(text,text,text,text,numeric,text,text)', $r$v_wer := public.zwilling_regler_leitung(ich);$r$, $r$v_wer := public.planspiel_wer(ich, 'planspiel.einstellen');$r$, 1),
-    (75, 'zwilling_vertretung_setzen(text,text)', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
-    (76, 'zwilling_vertretung_setzen(text,text)', $r$case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen'), 'master')$r$, 1),
-    (77, 'zwilling_profil_traeger_setzen(text,uuid[])', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
-    (78, 'zwilling_profil_traeger_setzen(text,uuid[])', $r$case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen'), 'master')$r$, 1),
-    (79, 'zwilling_vertretung_recht_entziehen(bigint,text)', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
-    (80, 'zwilling_katalog_setzen(text,text[],text)', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
-    (81, 'zwilling_katalog_setzen(text,text[],text)', $r$case when v_von = 'inhaberin' then 'chefin' else 'master' end$r$, $r$case when v_von = 'inhaberin' then 'chefin' else coalesce(public.planspiel_wer(ich, 'planspiel.einstellen'), 'master') end$r$, 1),
-    (82, 'zwilling_szenario_annehmen(uuid)', $r$  v_alt text;
+    (75, 'zwilling_frist_setzen(text,text,text,text,numeric,text,text)', $r$v_wer := public.zwilling_regler_leitung(ich);$r$, $r$v_wer := public.planspiel_wer(ich, 'planspiel.einstellen');$r$, 1),
+    (76, 'zwilling_vertretung_setzen(text,text)', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
+    (77, 'zwilling_vertretung_setzen(text,text)', $r$case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen'), 'master')$r$, 1),
+    (78, 'zwilling_profil_traeger_setzen(text,uuid[])', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
+    (79, 'zwilling_profil_traeger_setzen(text,uuid[])', $r$case when 'chefin' = any (public.zwilling_konto_profile(ich)) then 'chefin' else 'master' end$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen'), 'master')$r$, 1),
+    (80, 'zwilling_vertretung_recht_entziehen(bigint,text)', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
+    (81, 'zwilling_katalog_setzen(text,text[],text)', $r$public.zwilling_darf_regeln(ich)$r$, $r$coalesce(public.planspiel_wer(ich, 'planspiel.einstellen') is not null, false)$r$, 1),
+    (82, 'zwilling_katalog_setzen(text,text[],text)', $r$case when v_von = 'inhaberin' then 'chefin' else 'master' end$r$, $r$case when v_von = 'inhaberin' then 'chefin' else coalesce(public.planspiel_wer(ich, 'planspiel.einstellen'), 'master') end$r$, 1),
+    (83, 'zwilling_szenario_annehmen(uuid)', $r$  v_alt text;
 begin
 $r$, $r$  v_alt text;
 begin
   perform public.planspiel_simulieren_garde();   -- RECHTE-1223
 $r$, 1),
-    (83, 'zwilling_szenario_annehmen(uuid)', $r$v_wer := public.zwilling_regler_leitung(ich);$r$, $r$v_wer := public.planspiel_wer(ich, 'planspiel.simulieren');$r$, 1),
-    (84, 'zwilling_szenario_uebernehmen(uuid,boolean)', $r$  v_jetzt text;
+    (84, 'zwilling_szenario_annehmen(uuid)', $r$v_wer := public.zwilling_regler_leitung(ich);$r$, $r$v_wer := public.planspiel_wer(ich, 'planspiel.simulieren');$r$, 1),
+    (85, 'zwilling_szenario_uebernehmen(uuid,boolean)', $r$  v_jetzt text;
 begin
 $r$, $r$  v_jetzt text;
 begin
   perform public.planspiel_simulieren_garde();   -- RECHTE-1223
 $r$, 1),
-    (85, 'zwilling_szenario_uebernehmen(uuid,boolean)', $r$v_wer := public.zwilling_regler_leitung(ich);$r$, $r$v_wer := public.planspiel_wer(ich, 'planspiel.simulieren');$r$, 1),
-    (86, 'zwilling_szenario_speichern(text,text,text,jsonb)', $r$public.zwilling_regler_leitung(ich) is null$r$, $r$public.planspiel_wer(ich, 'planspiel.simulieren') is null$r$, 1),
-    (87, 'zwilling_schutz_regler_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
-    (88, 'zwilling_stufe5_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
-    (89, 'zwilling_autonomie_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
-    (90, 'zwilling_autonomie_lesen_1222()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
-    (91, 'zwilling_ablauf_stufen_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
-    (92, 'zwilling_regler_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
-    (93, 'zwilling_regler_lesen_1222()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
-    (94, 'zwilling_bereich_stopp_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$(public.zwilling_regler_leitung(ich) is not distinct from 'chefin' or not public.planspiel_tief_zu(ich))$r$, 1),
-    (95, 'zwilling_regler_lesen()', $r$'darf_regeln', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
-    (96, 'zwilling_regler_lesen_1222()', $r$'darf_regeln', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
-    (97, 'zwilling_katalog_lesen()', $r$'darf_regeln', public.zwilling_darf_regeln(ich)$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
-    (98, 'zwilling_traeger_lesen()', $r$'darf_regeln', public.zwilling_darf_regeln(ich)$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
-    (99, 'zwilling_soll_lesen()', $r$'darf_regeln', public.zwilling_darf_regeln(ich)$r$, $r$'darf_regeln', public.planspiel_soll_offen(ich)$r$, 1),
-    (100, 'zwilling_profilziel_soll_lesen()', $r$'darf_regeln', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_regeln', public.planspiel_soll_offen(ich)$r$, 1),
-    (101, 'zwilling_stufe5_lesen()', $r$'darf_zurueck', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_zurueck', public.planspiel_soll_offen(ich)$r$, 1),
-    (102, 'zwilling_selbststaendigkeit_lesen()', $r$'darf', public.zwilling_selbst_darf(ich)$r$, $r$'darf', case when public.planspiel_rechte_an() then public.planspiel_tief_hat(ich) else public.zwilling_selbst_darf(ich) end$r$, 2)
+    (86, 'zwilling_szenario_uebernehmen(uuid,boolean)', $r$v_wer := public.zwilling_regler_leitung(ich);$r$, $r$v_wer := public.planspiel_wer(ich, 'planspiel.simulieren');$r$, 1),
+    (87, 'zwilling_szenario_speichern(text,text,text,jsonb)', $r$  v_id uuid;
+begin
+$r$, $r$  v_id uuid;
+begin
+  perform public.planspiel_simulieren_garde();   -- RECHTE-1223
+$r$, 1),
+    (88, 'zwilling_szenario_speichern(text,text,text,jsonb)', $r$public.zwilling_regler_leitung(ich) is null$r$, $r$public.planspiel_wer(ich, 'planspiel.simulieren') is null$r$, 1),
+    (89, 'zwilling_schutz_regler_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
+    (90, 'zwilling_stufe5_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
+    (91, 'zwilling_autonomie_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
+    (92, 'zwilling_autonomie_lesen_1222()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
+    (93, 'zwilling_ablauf_stufen_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
+    (94, 'zwilling_regler_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
+    (95, 'zwilling_regler_lesen_1222()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$not public.planspiel_tief_zu(ich)$r$, 1),
+    (96, 'zwilling_bereich_stopp_lesen()', $r$coalesce(public.zwilling_regler_leitung(ich) = 'chefin', false)$r$, $r$(public.zwilling_regler_leitung(ich) is not distinct from 'chefin' or not public.planspiel_tief_zu(ich))$r$, 1),
+    (97, 'zwilling_regler_lesen()', $r$'darf_regeln', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
+    (98, 'zwilling_regler_lesen_1222()', $r$'darf_regeln', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
+    (99, 'zwilling_katalog_lesen()', $r$'darf_regeln', public.zwilling_darf_regeln(ich)$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
+    (100, 'zwilling_traeger_lesen()', $r$'darf_regeln', public.zwilling_darf_regeln(ich)$r$, $r$'darf_regeln', public.planspiel_wer(ich, 'planspiel.einstellen') is not null$r$, 1),
+    (101, 'zwilling_soll_lesen()', $r$'darf_regeln', public.zwilling_darf_regeln(ich)$r$, $r$'darf_regeln', public.planspiel_soll_offen(ich)$r$, 1),
+    (102, 'zwilling_profilziel_soll_lesen()', $r$'darf_regeln', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_regeln', public.planspiel_soll_offen(ich)$r$, 1),
+    (103, 'zwilling_stufe5_lesen()', $r$'darf_zurueck', public.zwilling_regler_leitung(ich) is not null$r$, $r$'darf_zurueck', public.planspiel_soll_offen(ich)$r$, 1),
+    (104, 'zwilling_selbststaendigkeit_lesen()', $r$'darf', public.zwilling_selbst_darf(ich)$r$, $r$'darf', case when public.planspiel_rechte_an() then public.planspiel_tief_hat(ich) else public.zwilling_selbst_darf(ich) end$r$, 2)
   ) as t(nr, name, alt, neu, anzahl) order by nr loop
     v_oid := ('public.' || r.name)::regprocedure;
     v_def := pg_get_functiondef(v_oid);

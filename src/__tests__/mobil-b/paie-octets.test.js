@@ -24,7 +24,9 @@ const PIN = {
   datevBuchungen: "28a1d47aa750e0a1d8b05e6488a325823d54e9fed0b33e8ee5204159a37fa7d6",
   grundlage: "0caf7d6c3af06195579424d9621f6270c731c91f510ef35f9f4a8aedb944d913",
   // ExcelJS écrit des dates locales dans le classeur : l'empreinte dépend du fuseau (mesurée sur la base aux deux).
-  premium: { UTC: "52f780e1c184a6e260b5d3e6ac60ab8d3586dcacfd6821d257a4deed63798b5e", "Europe/Berlin": "6abbec2078535a5f5dd30b8287d5a27725e286f3af60610e4d85af419cff97fb" }[Intl.DateTimeFormat().resolvedOptions().timeZone] || "(fuseau non épinglé)",
+  // A6 23.12.2026 : seule la mise en page d'impression (`pageSetup`, excel.js) est entrée dans le fichier ; sans elle, les empreintes
+  // d'avant (52f780e1… / 6abbec20…) reviennent dans les deux fuseaux. Aucune cellule, aucun montant ne change.
+  premium: { UTC: "75daa934caae6b70887b369158354449d71730681e43f4bae2e06aa497a4db24", "Europe/Berlin": "c18f615408db6c9f41ca4792f99ee95bc6c63196712f1b4f7c1a13992e8f626f" }[Intl.DateTimeFormat().resolvedOptions().timeZone] || "(fuseau non épinglé)",
   buero: "8c8ccd902a7bc3cf60bb48c140cd98503d8098e2e1f862dfdd98cae15e3c0fc6",
 };
 // Entrées de banc : des noms et des montants inventés, la forme des fichiers réels.

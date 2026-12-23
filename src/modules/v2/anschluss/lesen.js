@@ -18,9 +18,10 @@
 import { personalEingabeAusApp, RUHE_MINUTEN } from "../personal/lesen/quellen.js";
 import { wocheEntpacken } from "../ziel/lesen/wocheEntpacken.js";
 import { fahrzeugeAusApp } from "../ressourcen/lesen/fahrzeugeLesen.js";
+import { tuevJeTag, tuevJeTagAn } from "../ressourcen/tuevJeTag1223.js";   // fix:v2_tuev_je_tag_1223 (AUS : la sortie d'avant)
 import { materialAusApp } from "../ressourcen/lesen/materialLesen.js";
 import { werkzeugeNehmen } from "../ressourcen/lesen/werkzeuge.js";
-import { berlinMinuten, istIsoTag, plusTage } from "../kern/zeit.js";
+import { berlinMinuten, istIsoTag, plusTage, tagVon } from "../kern/zeit.js";
 import { QUELLEN, pflichtQuellen } from "./quellen.js";
 import { fingerabdruck } from "./fingerabdruck.js";
 
@@ -76,6 +77,7 @@ export function anschlussLesen(app = {}, { von = "", bis = "", richter = {}, wer
     : pe.bedarfe.length ? Math.max(...pe.bedarfe.map((b) => b.segment.bis)) : null;
   const fzLesbar = liste(fp.fahrzeuge) && horizontEnde != null;
   const fz = fzLesbar ? fahrzeugeAusApp({ fahrzeuge: fp.fahrzeuge, zuordnungen: liste(fp.zuordnungen) ? fp.zuordnungen : [], pruefBis: horizontEnde }, w) : null;
+  if (fz && tuevJeTagAn()) fz.ressourcen = tuevJeTag(fz.ressourcen, { fahrzeuge: fp.fahrzeuge, von: istIsoTag(von) ? von : pe.bedarfe.length ? tagVon(Math.min(...pe.bedarfe.map((b) => b.segment.von))) : "", pruefBis: horizontEnde }, w.fahrzeugNutzungssperre);
 
   // ③ Material (R-C)
   const mt = materialTeilen(a);

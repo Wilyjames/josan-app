@@ -76,7 +76,7 @@ export const AKTION_LABEL = {
   // 01.10.2026 · S8 — le seul geste du Josan-Assistent qui ÉCRIT : la cloche
   // « Verfügbarkeit angefragt », partie par `notificationsRepository.sende`
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
-  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt",
+  assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt", assistent_auftrag_zurueckgenommen: "Assistent: Auftrag zurückgenommen",   // S2-HANDELN (23.12)
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
   aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
@@ -303,7 +303,7 @@ export const AKTION_LABEL = {
   baustellen_qr_entzogen: "Ausgabe-QR-Code der Baustelle gesperrt",
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
-  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
+  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen", kaskade_geklaert: "Unterbrochenes Löschen geklärt",
   // 06.11.2026 · hotfix des cascades (baustelleCascade.js, kaskadeVerweigern) : la reprise
   // d'une cascade refusée (droit, ou cascade ouverte qui ne repart jamais seule) est un acte.
   kaskade_wiederaufnahme_verweigert: "Wiederaufnahme der Kaskade verweigert",
@@ -861,7 +861,7 @@ export const AKTION_LABEL = {
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",
-  schreibrechte_geaendert: "Schreibrechte geändert",
+  schreibrechte_geaendert: "Schreibrechte geändert", planspiel_freigabe_geaendert: "Planspiel: Freigabe geändert",
   schuldfrage_entschieden: "Schuldfrage entschieden",
   schulung_angelegt: "Schulung angelegt",
   // 05.09.2026 · S23 — le paiement d'une formation est une DÉCISION D'ARGENT,
@@ -1069,7 +1069,7 @@ export const AKTION_LABEL = {
   steuerklasse_geaendert: "Steuerklasse geändert", datev_personalnr_geaendert: "DATEV-Personalnummer geändert",
   vertragsart_geaendert: "Vertragsart geändert", vertragsverlauf_nachgetragen: "Vertragsverlauf nachgetragen", urlaubkuerzung_entschieden: "Kürzung des Urlaubsanspruchs entschieden", urlaubkuerzung_zurueckgenommen: "Entscheidung zur Urlaubskürzung zurückgenommen",   // D1 (13.11) : lohn/vertragVerlaufNachtrag.js, sous lohn:vertrag_verlauf_nachtrag · B5 (13.11, demandé par M3.paiea39, posé au 41 par VERLAUF) : lohn/urlaubKuerzungRepository.js, sous lohn:urlaub_kuerzung_entscheidung
   verwaister_stundenlohn_entfernt: "Verwaister Stundenlohn entfernt",
-  zuschlag_regel_geaendert: "Zuschlagsregel geändert",
+  zuschlag_regel_geaendert: "Zuschlagsregel geändert", liste_eingelesen: "Liste „Fehlende Daten“ übernommen", liste_wert_geaendert: "Wert aus der Liste „Fehlende Daten“ übernommen", liste_zurueckgenommen: "Liste „Fehlende Daten“ zurückgenommen", baustelle_liste_eingetragen: "Adresse der Baustelle aus der Liste übernommen",
   zuschlag_regel_geloescht: "Zuschlagsregel gelöscht",
   zuschlag_regel_hinzugefuegt: "Zuschlagsregel hinzugefügt",
 
@@ -1406,6 +1406,27 @@ export const AKTION_LABEL = {
   erneut_abgelehnt: "Erneut abgelehnt",
 };
 
+/** S2 · Texte (23.12.2026) : codes écrits par le SERVEUR (migrations) ou par une constante, que le balayage des littéraux (K-1676) ne voit pas.
+ *  Ils se lisaient bruts au journal. */
+const AKTION_ANDERSWO = {
+  zwilling_band_gehandelt: "Im Zwilling gehandelt",
+  zwilling_band_rueckgaengig: "Handlung im Zwilling rückgängig gemacht",
+  arbzg_ausnahme: "Arbeitszeit: Ausnahme eingetragen",
+  arbzg_regelung: "Arbeitszeit: Regelung geändert",
+  vertrag_kontingent_freigabe: "Über das Vertragskontingent freigegeben",
+  vertrag_kontingent_freigabe_zurueck: "Freigabe über das Vertragskontingent zurückgenommen",
+  vertrag_kontingent_regelung: "Regelung zum Vertragskontingent geändert",
+  ausstand_automatisch_beiseitegelegt: "Wartende Eingabe automatisch beiseitegelegt",
+  ausstand_automatisch_zusammengefuehrt: "Wartende Eingabe automatisch zusammengeführt",
+  ausstand_schleife_gestoppt: "Wiederholtes Senden gestoppt",
+  ausstand_spur_zu_gross: "Wartende Eingabe zu groß — geparkt",
+  arbeitsunfall_gemeldet: "Arbeitsunfall gemeldet",
+  bestaetigung_verweigert: "Bestätigung verweigert",
+  material_baustellen_qr_erzeugt: "Baustellen-QR erzeugt",
+  material_baustellen_qr_entzogen: "Baustellen-QR entzogen",
+  konto_mit_akte_verknuepft: "Konto mit Mitarbeiterakte verknüpft",
+};
+
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
  *  le journal de production en porte. `aktionLabel` doit les rendre lisibles
  *  aussi longtemps que ces lignes existent, c.-à-d. toujours.
@@ -1489,6 +1510,7 @@ export function aktionLabel(code, uebersetzen) {
     const c = String(code == null ? "" : code).trim();
     if (!c) return "";
     if (Object.prototype.hasOwnProperty.call(AKTION_LABEL, c)) return t(AKTION_LABEL[c]);
+    if (Object.prototype.hasOwnProperty.call(AKTION_ANDERSWO, c)) return t(AKTION_ANDERSWO[c]);
     // Famille dynamique : le préfixe le plus long gagne.
     const pref = Object.keys(AKTION_PRAEFIX)
       .filter((p) => c.startsWith(p) && c.length > p.length)

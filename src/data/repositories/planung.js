@@ -490,7 +490,7 @@ const _h2Beantwortet = new Set();   // H2 · 1380 tour 2 : les tags pour lesquel
 export const PLAN_TABELLEN_REFUS = Object.freeze({
   kasten_geaendert: "Dieser Kasten wurde gerade von jemand anderem geändert. Deine Eingabe wurde NICHT gespeichert — bitte erneut eintragen.",   // PR-dispo-c-05 : dite seulement après 3 refusions (bas du fichier) ; plus de promesse de fusion
   struktur_geaendert: "Die Woche wurde gerade umgebaut (Kasten hinzugefügt, entfernt oder verschoben). Beim nächsten Speichern wird zusammengeführt.",
-  erst_lesen: "Die Woche muss zuerst neu geladen werden.",  nicht_planbar: "Mitarbeiter nicht planbar (Plansperre: Nachweis fehlt oder abgelaufen) — eine gesperrte Person kann nicht eingeplant werden. Die Woche wurde nicht übernommen, nichts wurde gespeichert.",   // 12.11.2026 · M2 (20261111429900, read_from[plan.sperre_serveur]=ein) : la RPC refuse l'AJOUT d'un homme gesperrt, rien n'est écrit, aucun nom dans la réponse ; jamais rejoué (rejeuGrund, erneut: false)
+  erst_lesen: "Die Woche muss zuerst neu geladen werden.",  nicht_planbar: "Mitarbeiter nicht planbar (Plansperre eingeschaltet: Nachweis abgelaufen, noch nicht geprüft oder fehlt) — eine gesperrte Person kann nicht eingeplant werden. Die Woche wurde nicht übernommen, nichts wurde gespeichert.",   // 12.11.2026 · M2 (20261111429900, read_from[plan.sperre_serveur]=ein) : la RPC refuse l'AJOUT d'un homme gesperrt, rien n'est écrit, aucun nom dans la réponse ; jamais rejoué (rejeuGrund, erneut: false)
   woche_ohne_montag: "Diese Woche hat keinen Montag und kann nicht in die Tabellen geschrieben werden.",  spalten_recht: "Keine Berechtigung für diese Spalte des Wochenplans — nur die eigene Spalte (plan_spalten_rechte). Die Woche wurde nicht übernommen.",  monat_geschlossen: "Monat abgeschlossen: keine Änderung mehr möglich. Die Woche wurde nicht übernommen.",   /* 12.11.2026 · T14 (20261112431130) : le serveur refuse un jour d'un mois clos — seulement sous read_from["planung:monat_zu_server"] = ein ; AUS, ce code n'arrive jamais */   // 04.11.2026 · AUD-BACK-G6-002 (Lot B, 20261104120000) : la RPC refuse au rôle « une colonne » un champ hors de sa famille ; « Keine Berechtigung » → istRechtRefus, pas de rejeu
 });
 
@@ -592,7 +592,7 @@ async function tabellenAbgleichen(tag, ausTabellen, ausKv, schreiben = true) {  
     const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag); abgleichZaehlen("planung", "nachgezogen");
     try {
       await logEreignis({ domaene: "plan", aktion: "plan_tabellen_nachgezogen", ref: tag,
-        details: { tag, grund: "KV ausserhalb der Tabellen geschrieben" } });
+        details: { tag, grund: "außerhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
     return neu;
   } catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); abgleichZaehlen("planung", "fehlgeschlagen"); return ausKv; }
@@ -1309,7 +1309,7 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
   const ausTab = tables ? await ((!basis && fondLesenOhneCasAn()) ? fondLesen(_fondKarten(), _fondBeiseite, liste, () => tabellenLesenViele(liste)) : tabellenLesenViele(liste)).catch(() => null) : null;   // M10-B1 (04.12, AUS = tabellenLesenViele seul)
   const kvWerte = await kvRoh;
   if (!kvWerte || (tables && !ausTab)) return einzeln();
-  const je = new Map();
+  const je = new Map(), gefallen = new Set();
   await Promise.all(liste.map(async (tag) => {
     try {
       const p = kvWerte["plan:week:" + tag];
@@ -1319,9 +1319,9 @@ export async function wochenLesen(tags, { basis = true, werfen = false } = {}) {
       const raus = w ? await tabellenAbgleichen(tag, w, ausKv, abgleichBeimLesen("planung")) : ausKv;
       if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
       je.set(tag, raus);
-    } catch (e) { if (werfen) throw e; je.set(tag, null); }
+    } catch (e) { if (werfen) throw e; je.set(tag, null); gefallen.add(tag); }
   }));
-  if (tables) funklochAlleNachholen(); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12
+  if (tables) funklochAlleNachholen(); wochenStandMerken(liste, gefallen); return tags.map((t) => (je.has(t) ? je.get(t) : null));   // K11 23.12 · MA-3 23.12 : welche Woche nicht gelesen wurde
 }
 import { sGetViele } from "../../lib/storage.js";   // R3.3 P1 — import en bas (hissé par le langage) : les lignes du haut sont citées par numéro
 /** Banc : la porte groupée est-elle à nouveau à essayer. */
@@ -2321,3 +2321,18 @@ planFunklochAnschliessen({
     setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); return streit.length ? "strittig" : "gesendet";
   },
 });
+
+// ============================================================
+//  23.12.2026 · MA-3 — welche Woche zuletzt NICHT gelesen werden konnte (lib/planUngelesen.js).
+//  `wochenLesen` gibt für sie `null`, und der Start ließ sie still weg : « Heute frei » für jemanden mit Schicht.
+//  Hier wird nur gemerkt ; was `readWeek` und `wochenLesen` zurückgeben oder werfen, bleibt gleich.
+// ============================================================
+import { wocheGelesen, wocheUngelesenMelden } from "../../lib/planUngelesen.js";
+function wochenStandMerken(liste, gefallen) { for (const t of liste) { if (gefallen.has(t)) wocheUngelesenMelden(t); else wocheGelesen(t); } }
+{
+  const _puReadWeek = planungRepository.readWeek;
+  planungRepository.readWeek = async function readWeek(tag, ...rest) {
+    try { const w = await _puReadWeek.call(this, tag, ...rest); wocheGelesen(tag); return w; }
+    catch (e) { wocheUngelesenMelden(tag); throw e; }
+  };
+}

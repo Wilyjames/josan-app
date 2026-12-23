@@ -12,6 +12,7 @@ vi.mock("../../supabase.js", () => ({ supabase: null, IST_STAGING: false, UMGEBU
 
 const WELT = vi.hoisted(() => ({ dokumente: [], kw: [], stand: null, zeiger: [] }));
 vi.mock("@tanstack/react-query", () => ({
+  onlineManager: { isOnline: () => true, subscribe: () => () => {} },   // 23.12 : data/queryClient.js les lit au chargement (reprise après une coupure)
   useQuery: ({ queryKey }) => ({
     data: String(queryKey && queryKey[0]) === "dokumente" ? WELT.dokumente
       : String(queryKey && queryKey[0]) === "dokumentregister" ? WELT.zeiger
@@ -19,7 +20,7 @@ vi.mock("@tanstack/react-query", () => ({
           : WELT.kw,
   }),
   useQueryClient: () => ({ invalidateQueries: () => {} }),
-  QueryClient: class { constructor() { this.inert = true; } invalidateQueries() {} },
+  QueryClient: class { getQueryCache() { return { subscribe: () => () => {} }; } constructor() { this.inert = true; } invalidateQueries() {} },
   QueryClientProvider: ({ children }) => children,
   useMutation: () => ({ mutate: () => {}, mutateAsync: async () => {}, isPending: false }),
 }));

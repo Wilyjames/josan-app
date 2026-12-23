@@ -8,11 +8,12 @@ import { startZeitraum } from "../../../../../lib/einFenster1222.js";
 import { regelVon } from "../../../../../lib/entscheidungen.js";
 import { ketteVoll } from "../../../../zwillingRegler/leitstand/kette.js";
 import { profilZieleVoll } from "../../../../zwillingRegler/leitstand/ziele.js";
+import { profilSollStand } from "../../../../zwillingRegler/eineSeite/sollZiele.js";
 import { messungAn } from "../../../../zwillingRegler/messung/schalter.js";
 import { wocheQuelle } from "../../../../zwillingRegler/quelle/zahlenQuelle1216.js";
 import { verteilungStand, katalogProfileFuerRegel, katalogGibt } from "../../../../zwillingRegler/stand.js";
 
-const FELDER = ["id", "text", "stand", "faelle", "spaet", "imTakt", "unbekannt", "stunden", "stundenArt", "schwelle", "grund"];
+const FELDER = ["id", "text", "stand", "faelle", "spaet", "imTakt", "unbekannt", "stunden", "stundenArt", "schwelle", "grund", "erlaubt"];
 
 /** → { ziele, aktionen (≤ 3), alleWahr } ; null : profil sans boucle. File pas lue : chaque objectif « nicht_gemessen ». */
 export function zieleDesProfils({ profil, daten = null, faelle = null, heute = "", jetzt = new Date(), gemerkt = (_, fn) => fn() }) {
@@ -22,7 +23,7 @@ export function zieleDesProfils({ profil, daten = null, faelle = null, heute = "
   const v = d ? gemerkt("ziele", () => ketteVoll(d.weeks, { lnState: d.lnState, istState: d.istState, projekte: d.projekte, stand: d.stand, vorschau: false, wahr: d.wahr || null })) : null;
   const w = d ? wocheQuelle(d, kompass.aufgaben, heute, startZeitraum(heute), { gemerkt }) : null;
   const verteilung = verteilungStand();
-  const r = profilZieleVoll(profil, kompass, { heute, jetzt: jetzt.toISOString(), fristen: d ? d.fristen : null, quellen: d ? d.quellen || {} : {}, ...(messungAn() && d && d.messung ? { messung: d.messung } : {}),
+  const r = profilZieleVoll(profil, kompass, { profilSoll: profilSollStand(), heute, jetzt: jetzt.toISOString(), fristen: d ? d.fristen : null, quellen: d ? d.quellen || {} : {}, ...(messungAn() && d && d.messung ? { messung: d.messung } : {}),
     einsaetze: v ? v.einsaetze : [], katalogGibt: (regel) => !verteilung || katalogProfileFuerRegel(regel, verteilung) == null || katalogGibt(profil, regel, verteilung),
     gewicht: w ? w.gewichte[profil] || null : null, gesamt: null, engpass: w && w.engpass ? w.engpass.nr : null });
   if (!r) return null;

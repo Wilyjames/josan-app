@@ -3206,7 +3206,8 @@
    "id": "app.zwillingFertig",
    "titre_de": "Zwilling fertig — nur Geänderte benachrichtigen",
    "appels": [
-    "src/legacy/App.jsx:8909"
+    "src/legacy/App.jsx:8909",
+    "src/legacy/App.jsx:8910"
    ],
    "ecrit": [
     {
@@ -3259,13 +3260,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1077",
+     "ou": "src/modules/bestaetigung/repository.js:1078",
      "quoi": "Einsatzleitung benachrichtigt (Zuweisung → « noch unsicher »)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1059",
+     "ou": "src/modules/bestaetigung/repository.js:1060",
      "quoi": "abwesenheit_abgeglichen (System)",
      "devrait": false
     }
@@ -6855,7 +6856,7 @@
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:86",
+     "ou": "src/modules/einsatzsteuerung/nachweisSperre1213.js:71",
      "quoi": "plan.nachweis_abgelaufen_freigegeben: Begründung der GF, eine Schicht nach Ablauf eines Nachweises zu senden (Schalter business:nachweis_abgelaufen_sperre_1213, AUS)",
      "devrait": false
     },
@@ -7152,7 +7153,7 @@
    "id": "einsatzsteuerung.strategieWaehlen",
    "titre_de": "Planungsstrategie wählen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:737",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:761",
     "src/modules/einsatzsteuerung/repository.js:115"
    ],
    "ecrit": [
@@ -7292,8 +7293,8 @@
    "id": "einsatzsteuerung.vorschlagUebernehmen",
    "titre_de": "Planungsvorschlag übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:240",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:282"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:247",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:289"
    ],
    "ecrit": [
     {
@@ -7321,7 +7322,7 @@
    "id": "einsatzsteuerung.vorschlagZuruecknehmen",
    "titre_de": "Übernommenen Vorschlag zurücknehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:246"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:253"
    ],
    "ecrit": [
     {
@@ -7349,7 +7350,7 @@
    "id": "einsatzsteuerung.kastenAusSatzAnlegen",
    "titre_de": "Baustelle aus einem Satz anlegen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:297"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317"
    ],
    "ecrit": [
     {
@@ -7368,7 +7369,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
+     "ou": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
      "quoi": "question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
      "devrait": false
     }
@@ -7381,8 +7382,8 @@
    "id": "einsatzsteuerung.relaisSchicken",
    "titre_de": "Reparatur an den Verantwortlichen schicken",
    "appels": [
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
-    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:323"
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:342",
+    "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:343"
    ],
    "ecrit": [
     {
@@ -7414,7 +7415,7 @@
    "id": "einsatzsteuerung.assistentVorschlagUebernehmen",
    "titre_de": "Vorschlag des Tagesassistenten übernehmen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:221"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:223"
    ],
    "ecrit": [
     {
@@ -7422,7 +7423,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
+   "ecran": "Wochenplan › Assistent des Tages (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131, monté App.jsx:10489 ; onUebernehmen → vorschlagAnwenden)",
    "bouton": "Übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -7448,7 +7449,7 @@
    "id": "einsatzsteuerung.kandidatEinplanen",
    "titre_de": "Kandidat direkt einplanen",
    "appels": [
-    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:468"
+    "src/modules/einsatzsteuerung/components/AssistentPanel.jsx:476"
    ],
    "ecrit": [
     {
@@ -7456,7 +7457,7 @@
      "cible": "planungRepository (semaine du plan, écrite par l'hôte App.jsx via updateWeek/setP/setZusatz/setNachweis/setDay)"
     }
    ],
-   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:130 ; onEinplanen → App einplanen)",
+   "ecran": "Wochenplan › Assistent des Tages › Kandidaten (AssistentPanel src/modules/einsatzsteuerung/components/AssistentPanel.jsx:131 ; onEinplanen → App einplanen)",
    "bouton": "einplanen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -8429,7 +8430,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:728",
+     "ou": "src/modules/projekte/repository.js:732",
      "quoi": "nachtrag_eingereicht à la GF",
      "devrait": false
     }
@@ -8466,7 +8467,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/projekte/repository.js:732",
+     "ou": "src/modules/projekte/repository.js:736",
      "quoi": "nachtrag_entschieden au Projektmanager (motif obligatoire si abgelehnt/storniert, befehle.metier.js:244)",
      "devrait": false
     }
@@ -13912,7 +13913,7 @@
      "cible": "state:conf (projiziere, depuis le board Unbestätigt seulement)"
     }
    ],
-   "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
+   "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
    "bouton": "↺ Ablehnung korrigieren → ✓ Doch bestätigen",
    "declencheur": "clic",
    "suivants": [
@@ -13995,10 +13996,10 @@
    "id": "bestaetigung.abwesenheitAbgleichen",
    "titre_de": "Abwesenheit mit bestätigter Zuweisung abgleichen (automatisch)",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1054",
-    "src/modules/bestaetigung/repository.js:1056",
-    "src/modules/bestaetigung/repository.js:1064",
-    "src/modules/bestaetigung/repository.js:1072"
+    "src/modules/bestaetigung/repository.js:1055",
+    "src/modules/bestaetigung/repository.js:1057",
+    "src/modules/bestaetigung/repository.js:1065",
+    "src/modules/bestaetigung/repository.js:1073"
    ],
    "ecrit": [
     {
@@ -14026,7 +14027,7 @@
     "bestaetigung.schichtBeantworten"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/modules/bestaetigung/repository.js:1096 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
+   "droit": "src/modules/bestaetigung/repository.js:1097 (torWache bestaetigung) → src/lib/roles.js:1101 ; supabase/migrations/20260717000002_tables_kern.sql (planungs_faelle)",
    "peutAussi": [
     "master",
     "chefin"
@@ -14034,13 +14035,13 @@
    "signaux": [
     {
      "type": "notification",
-     "ou": "src/modules/bestaetigung/repository.js:1076",
+     "ou": "src/modules/bestaetigung/repository.js:1077",
      "quoi": "abwesenheitNotif an dispo:einsatzleiter (absenz.js:111) + abwesenheitMaNotif an ma:<id> « Deine Zusage ist aufgehoben » (absenz.js:125)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/bestaetigung/repository.js:1058",
+     "ou": "src/modules/bestaetigung/repository.js:1059",
      "quoi": "abwesenheit_abgeglichen (akteur System)",
      "devrait": false
     }
@@ -14847,7 +14848,7 @@
      "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
     }
    ],
-   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:117 — hors part",
+   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
    "bouton": "⭐ Team melden (Sakra)",
    "declencheur": "clic",
    "suivants": [
@@ -16320,7 +16321,7 @@
      "cible": "app:stammdaten"
     }
    ],
-   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:673",
+   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:672",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
@@ -16344,7 +16345,7 @@
      "cible": "app:stammdaten"
     }
    ],
-   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:673",
+   "ecran": "Profil › GEBURTSTAG & NOTFALLKONTAKT — src/modules/ma-profil/ProfilMaquette.jsx:672",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
@@ -16366,7 +16367,7 @@
      "cible": "state:verf"
     }
    ],
-   "ecran": "Profil › MEINE VERFÜGBARKEIT — src/modules/ma-profil/ProfilMaquette.jsx:696",
+   "ecran": "Profil › MEINE VERFÜGBARKEIT — src/modules/ma-profil/ProfilMaquette.jsx:695",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -16434,7 +16435,7 @@
      "cible": "state:qualis"
     }
    ],
-   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:594",
+   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:593",
    "bouton": "Datei nachreichen",
    "declencheur": "clic",
    "suivants": [
@@ -16465,7 +16466,7 @@
      "cible": "state:qualis"
     }
    ],
-   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:596",
+   "ecran": "Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:595",
    "bouton": "Ja, entfernen",
    "declencheur": "clic",
    "suivants": [],
@@ -16543,7 +16544,7 @@
      "cible": "supabase.auth.updateUser (password)"
     }
    ],
-   "ecran": "Profil › PASSWORT ÄNDERN — src/modules/ma-profil/ProfilMaquette.jsx:738",
+   "ecran": "Profil › PASSWORT ÄNDERN — src/modules/ma-profil/ProfilMaquette.jsx:737",
    "bouton": "Passwort speichern",
    "declencheur": "clic",
    "suivants": [],
@@ -16570,7 +16571,7 @@
      "cible": "fuhrparkRepository.panneMelden"
     }
    ],
-   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:767",
+   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:766",
    "bouton": "Melden",
    "declencheur": "clic",
    "suivants": [
@@ -16595,7 +16596,7 @@
      "cible": "fuhrparkRepository.fahrzeugAnfrageStellen"
     }
    ],
-   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:790",
+   "ecran": "Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:789",
    "bouton": "Anfrage senden",
    "declencheur": "clic",
    "suivants": [
@@ -16620,7 +16621,7 @@
      "cible": "unterkunftProblemMelden"
     }
    ],
-   "ecran": "Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:821",
+   "ecran": "Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:820",
    "bouton": "Melden",
    "declencheur": "clic",
    "suivants": [
@@ -16651,7 +16652,7 @@
      "cible": "fgProblemRepository.melden"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:844",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:843",
    "bouton": "Melden",
    "declencheur": "clic",
    "suivants": [],
@@ -16681,7 +16682,7 @@
      "cible": "fahrgemeinschaftenRepository.empfangBestaetigen"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:871",
    "bouton": "Ich komme",
    "declencheur": "clic",
    "suivants": [
@@ -16705,7 +16706,7 @@
      "cible": "fahrgemeinschaftenRepository.empfangZurueckziehen"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:873",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
    "bouton": "Doch nicht mitfahren",
    "declencheur": "clic",
    "suivants": [],
@@ -16734,7 +16735,7 @@
      "cible": "fahrgemeinschaftenRepository.mitfahrtAbsagen"
     }
    ],
-   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:874",
+   "ecran": "Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:873",
    "bouton": "Kann nicht mitfahren",
    "declencheur": "clic",
    "suivants": [
@@ -16804,7 +16805,7 @@
      "cible": "ma_status_melden"
     }
    ],
-   "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:136",
+   "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:137",
    "bouton": "Ich bin da",
    "declencheur": "clic",
    "suivants": [
@@ -16980,7 +16981,7 @@
    "titre_de": "Neue Kraftstoff-Anfrage stellen",
    "appels": [
     "src/modules/maB3/TankBlattNeu.jsx:33",
-    "src/modules/maB3/TankMa.jsx:380",
+    "src/modules/maB3/TankMa.jsx:385",
     "src/modules/kraftstoff/repository.js:552"
    ],
    "ecrit": [
@@ -17015,7 +17016,7 @@
    "id": "maB3.tankAnfrageKorrigierenAssistent",
    "titre_de": "Offene Anfrage im Assistenten korrigieren",
    "appels": [
-    "src/modules/maB3/TankMa.jsx:365"
+    "src/modules/maB3/TankMa.jsx:370"
    ],
    "ecrit": [
     {
@@ -17023,7 +17024,7 @@
      "cible": "kraftstoffRepository (korrektur via KraftstoffAnfrage, state:fuelreq)"
     }
    ],
-   "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:365",
+   "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:370",
    "bouton": "Anfrage korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -17121,7 +17122,7 @@
    "id": "maB3.tankTeilbelegHinzufuegen",
    "titre_de": "Weiteren Teilbeleg hinzufügen",
    "appels": [
-    "src/modules/maB3/TankMa.jsx:362",
+    "src/modules/maB3/TankMa.jsx:367",
     "src/modules/kraftstoff/repository.js:4129"
    ],
    "ecrit": [
@@ -17227,7 +17228,7 @@
      "cible": "maNachtraeglichRepository.anfrageKorrigieren (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
    "bouton": "Korrigieren",
    "declencheur": "clic",
    "suivants": [
@@ -17260,7 +17261,7 @@
      "cible": "maNachtraeglichRepository.anfrageZurueckziehen (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
    "bouton": "Zurückziehen",
    "declencheur": "clic",
    "suivants": [],
@@ -17291,7 +17292,7 @@
      "cible": "maNachtraeglichRepository.belegVerlustMelden (state:fuelreq)"
     }
    ],
-   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:217",
+   "ecran": "Tank · tkDet · TankMaAktionen — src/modules/maB3/TankNachtraeglich.jsx:100",
    "bouton": "Beleg verloren",
    "declencheur": "clic",
    "suivants": [
@@ -17323,7 +17324,7 @@
    "appels": [
     "src/modules/maB3/MaterialBlattUebergabe.jsx:57",
     "src/modules/maB3/MaterialBlattUebergabe.jsx:58",
-    "src/modules/maB3/MaterialMa.jsx:415"
+    "src/modules/maB3/MaterialMa.jsx:421"
    ],
    "ecrit": [
     {
@@ -17480,7 +17481,7 @@
    "id": "maDesign2.schichtAblehnen",
    "titre_de": "Schicht ablehnen (mit Grund)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:93",
+    "src/modules/maDesign2/plan/planGesten.js:107",
     "src/modules/maDesign2/plan/Plan.jsx:476",
     "src/modules/maDesign2/plan/Plan.jsx:772",
     "src/modules/ma/MaPlan.jsx:284"
@@ -17549,7 +17550,7 @@
    "id": "maDesign2.kannNicht",
    "titre_de": "Kann nicht — Einsatzleitung informieren",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:48",
+    "src/modules/maDesign2/plan/planGesten.js:62",
     "src/modules/maDesign2/plan/Plan.jsx:766"
    ],
    "ecrit": [
@@ -17570,7 +17571,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:54",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:68",
      "quoi": "maMeldungSenden absage → rôles schreiben.plan (+ Sakra)",
      "devrait": false
     }
@@ -17582,8 +17583,8 @@
    "id": "maDesign2.notfallStandortSenden",
    "titre_de": "Notfall: meinen Standort senden",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:76",
-    "src/modules/maDesign2/plan/planGesten.js:78",
+    "src/modules/maDesign2/plan/planGesten.js:90",
+    "src/modules/maDesign2/plan/planGesten.js:92",
     "src/modules/maDesign2/plan/Plan.jsx:800"
    ],
    "ecrit": [
@@ -17602,7 +17603,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:78",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:92",
      "quoi": "maMeldungSenden notfall → rôles schreiben.plan",
      "devrait": false
     }
@@ -17614,11 +17615,11 @@
    "id": "maDesign2.praesenzMelden",
    "titre_de": "Tagesstatus melden (Unterwegs / Vor Ort / Feierabend)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:97",
-    "src/modules/maDesign2/plan/planGesten.js:99",
-    "src/modules/maDesign2/plan/planGesten.js:104",
+    "src/modules/maDesign2/plan/planGesten.js:111",
+    "src/modules/maDesign2/plan/planGesten.js:113",
+    "src/modules/maDesign2/plan/planGesten.js:118",
     "src/modules/maDesign2/plan/Plan.jsx:690",
-    "src/modules/maDesign2/plan/planGesten.js:106"
+    "src/modules/maDesign2/plan/planGesten.js:120"
    ],
    "ecrit": [
     {
@@ -17647,8 +17648,8 @@
    "id": "maDesign2.sakraTeamMelden",
    "titre_de": "Sakra: Anwesenheit des Teams melden",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:114",
-    "src/modules/maDesign2/plan/planGesten.js:117",
+    "src/modules/maDesign2/plan/planGesten.js:128",
+    "src/modules/maDesign2/plan/planGesten.js:131",
     "src/modules/maDesign2/plan/Plan.jsx:705"
    ],
    "ecrit": [
@@ -17683,9 +17684,9 @@
    "id": "maDesign2.lnEntfernen",
    "titre_de": "Leistungsnachweis entfernen",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:138",
-    "src/modules/maDesign2/plan/planGesten.js:140",
-    "src/modules/maDesign2/plan/planGesten.js:143",
+    "src/modules/maDesign2/plan/planGesten.js:152",
+    "src/modules/maDesign2/plan/planGesten.js:154",
+    "src/modules/maDesign2/plan/planGesten.js:157",
     "src/modules/maDesign2/plan/Plan.jsx:736"
    ],
    "ecrit": [
@@ -17710,7 +17711,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:141",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:155",
      "quoi": "ln_entfernt (seulement mois clos)",
      "devrait": false
     },
@@ -17850,7 +17851,7 @@
    "id": "maDesign2.fgIchKomme",
    "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:149",
+    "src/modules/maDesign2/plan/planGesten.js:163",
     "src/modules/maDesign2/plan/Plan.jsx:524"
    ],
    "ecrit": [
@@ -17881,7 +17882,7 @@
    "id": "maDesign2.fgMitfahrtAbsagen",
    "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:157",
+    "src/modules/maDesign2/plan/planGesten.js:171",
     "src/modules/maDesign2/plan/Plan.jsx:525"
    ],
    "ecrit": [
@@ -17914,7 +17915,7 @@
    "id": "maDesign2.fgProblemMelden",
    "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:164",
+    "src/modules/maDesign2/plan/planGesten.js:178",
     "src/modules/maDesign2/plan/Plan.jsx:528"
    ],
    "ecrit": [
@@ -18325,7 +18326,7 @@
    "id": "maTeamB2.unterweisungBestaetigen",
    "titre_de": "Unterweisung: Gelesen & verstanden",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:24",
+    "src/modules/maTeamB2/useMaGruppe.js:25",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:68"
    ],
    "ecrit": [
@@ -18349,7 +18350,7 @@
    "id": "maTeamB2.gruppeNachrichtSenden",
    "titre_de": "Nachricht in Gruppe senden",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:57",
+    "src/modules/maTeamB2/useMaGruppe.js:60",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:80"
    ],
    "ecrit": [
@@ -18358,7 +18359,7 @@
      "cible": "team_gruppe_senden / team_gruppe_zitat_senden"
     }
    ],
-   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:82",
+   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:83",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -18368,7 +18369,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/maTeamB2/useMaGruppe.js:57",
+     "ou": "src/modules/maTeamB2/useMaGruppe.js:60",
      "quoi": "message dans le groupe",
      "devrait": false
     }
@@ -18380,7 +18381,7 @@
    "id": "maTeamB2.gruppeVerlassen",
    "titre_de": "Gruppe verlassen",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:39",
+    "src/modules/maTeamB2/useMaGruppe.js:40",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:93"
    ],
    "ecrit": [
@@ -18389,7 +18390,7 @@
      "cible": "team_gruppe_verlassen"
     }
    ],
-   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:109",
+   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:110",
    "bouton": "Gruppe verlassen",
    "declencheur": "clic",
    "suivants": [],
@@ -22058,7 +22059,7 @@
      "geste": "bestaetigung.alleErinnern",
      "profil": "einsatzleiter",
      "ecran": "UnbestaetigtBoard",
-     "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:396)",
+     "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:115)",
      "teile": [
       [
        "bestaetigung.alleErinnern"
@@ -22133,7 +22134,7 @@
      "geste": "bestaetigung.abwesenheitAbgleichen",
      "profil": "einsatzleiter",
      "ecran": "Wochenplan (automatisch)",
-     "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:989) ; nie in einem geschlossenen Monat (repository.js:997)"
+     "frist": "nach dem Ladefenster (nachLadefenster, src/modules/bestaetigung/repository.js:990) ; nie in einem geschlossenen Monat (repository.js:997)"
     },
     {
      "geste": "bestaetigung.planungsfallErledigen",
@@ -22286,7 +22287,7 @@
      "geste": "durchfuehrung.situationBestaetigen",
      "profil": "einsatzleiter",
      "ecran": "PraesenzKontrolle",
-     "frist": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:45 ; src/modules/durchfuehrung/kontrolle.js:184)"
+     "frist": "nicht vor Schichtbeginn (src/modules/durchfuehrung/bestaetigenPruefung.js:46 ; src/modules/durchfuehrung/kontrolle.js:184)"
     },
     {
      "geste": "durchfuehrung.kontrolleAbschliessen",
@@ -24075,7 +24076,7 @@
   {
    "id": "bestaetigung.uhrzeitMarkeQuittieren",
    "appels": [
-    "src/modules/bestaetigung/logic.js:494",
+    "src/modules/bestaetigung/logic.js:496",
     "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
    ],
    "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage",
@@ -24102,10 +24103,10 @@
   {
    "id": "bestaetigung.demoSeed",
    "appels": [
-    "src/modules/bestaetigung/repository.js:1146",
-    "src/modules/bestaetigung/repository.js:1165",
+    "src/modules/bestaetigung/repository.js:1147",
     "src/modules/bestaetigung/repository.js:1166",
-    "src/modules/bestaetigung/repository.js:1167"
+    "src/modules/bestaetigung/repository.js:1167",
+    "src/modules/bestaetigung/repository.js:1168"
    ],
    "raison": "semis démo (seedeDemoBestaetigung) : conf2, warueck, planungsfaelle, erinner",
    "teil": "bestdurch"
@@ -24167,10 +24168,10 @@
    "appels": [
     "src/modules/ma-profil/ProfilMaquette.jsx:370",
     "src/modules/ma-profil/ProfilMaquette.jsx:371",
-    "src/modules/ma-profil/ProfilMaquette.jsx:649",
-    "src/modules/ma-profil/ProfilMaquette.jsx:656",
-    "src/modules/ma-profil/ProfilMaquette.jsx:658",
-    "src/modules/ma-profil/ProfilMaquette.jsx:663"
+    "src/modules/ma-profil/ProfilMaquette.jsx:648",
+    "src/modules/ma-profil/ProfilMaquette.jsx:655",
+    "src/modules/ma-profil/ProfilMaquette.jsx:657",
+    "src/modules/ma-profil/ProfilMaquette.jsx:662"
    ],
    "raison": "Anzeige-Präferenz (Thema, Schriftgröße, Schriftart) auf diesem Gerät",
    "teil": "abwma"
@@ -24304,7 +24305,7 @@
   {
    "id": "ma-profil.anzeige",
    "appels": [
-    "src/modules/ma-profil/ProfilMaquette.jsx:650"
+    "src/modules/ma-profil/ProfilMaquette.jsx:649"
    ],
    "raison": "Anzeige: dunkles Thema (relecture intégrale, lot abwma2)",
    "teil": "lecture"
@@ -24548,6 +24549,22 @@
    ],
    "raison": "Cloche dérivée des gestes « Änderung beantragen » et « Änderung ablehnen » (abwesenheit:aenderung_glocke_1223, AUS) ; aucune donnée métier écrite",
    "teil": "abwma"
+  },
+  {
+   "id": "maDesign2.dochKommenGlocke",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "« Ich kann doch kommen » : retire la cloche de l'Absage devenue fausse ; le message lui-même part par setMsgs de l'hôte et maMeldungSenden (notifications.maMeldungSenden). Une panne laisse la cloche.",
+   "teil": "mab"
+  },
+  {
+   "id": "maDesign2.dochKommenGlockeZurueck",
+   "appels": [
+    "src/modules/maDesign2/plan/planGesten.js:47"
+   ],
+   "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé",
+   "teil": "mab"
   }
  ],
  "nonEcritures": [
@@ -25026,7 +25043,7 @@
     "src/modules/abwesenheit/repository.js:371",
     "src/modules/abwesenheit/repository.js:380",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:4",
-    "src/modules/ma-profil/ProfilMaquette.jsx:895"
+    "src/modules/ma-profil/ProfilMaquette.jsx:894"
    ],
    "raison": "Kommentar",
    "teil": "abwma"
@@ -25091,6 +25108,13 @@
    ],
    "raison": "paie — hors dissection (Ist-Zeit nach Monatsabschluss → dispo:lohn, lohn_klaerung) ; ABL garde les titres existants",
    "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/ohneAntwort.js:36"
+   ],
+   "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
+   "teil": "dispoteam"
   }
  ],
  "ecrans": [
@@ -25894,7 +25918,7 @@
   },
   {
    "ecran": "GfCockpit › gfkontrolle / gfsteuerung (GfKontrolle, GfLeitlinien)",
-   "ou": "src/modules/koordination/components/GfKontrolle.jsx:21",
+   "ou": "src/modules/koordination/components/GfKontrolle.jsx:22",
    "profils_vue": [
     "chefin"
    ],
@@ -25970,7 +25994,7 @@
   },
   {
    "ecran": "BestaetigungsStand (Stand der ganzen Woche, lecture)",
-   "ou": "src/modules/bestaetigung/components/BestaetigungsStand.jsx:92",
+   "ou": "src/modules/bestaetigung/components/BestaetigungsStand.jsx:95",
    "profils_vue": [
     "master",
     "chefin",
@@ -25999,7 +26023,7 @@
   },
   {
    "ecran": "AblehnungKorrigieren",
-   "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216",
+   "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34",
    "profils_vue": [
     "master",
     "chefin",
@@ -26214,7 +26238,7 @@
   },
   {
    "ecran": "Material (MaterialMa + feuilles)",
-   "ou": "src/modules/maB3/MaterialMa.jsx:35",
+   "ou": "src/modules/maB3/MaterialMa.jsx:36",
    "profils_vue": [
     "mitarbeiter"
    ],
@@ -26582,7 +26606,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63)."
+   "text": "docs/ablaeufe-1216/dissection/D1.json — cite src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 alors que le fichier n'a que 103 lignes (référence morte ; l'écriture réelle est l.63)."
   },
   {
    "lot": "bestdurch1",
@@ -26610,7 +26634,7 @@
   },
   {
    "lot": "bestdurch1",
-   "text": "src/modules/bestaetigung/logic.js:456 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
+   "text": "src/modules/bestaetigung/logic.js:458 — optimistischeAntwort déplie la confirmation v1 avec alleSchichtenVon(week, e.name) sans maId : un homonyme peut être affiché vert de façon optimiste."
   },
   {
    "lot": "bestdurch1",
@@ -26994,7 +27018,7 @@
   },
   {
    "lot": "mab1",
-   "text": "src/modules/maDesign2/plan/planGesten.js:100 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux."
+   "text": "src/modules/maDesign2/plan/planGesten.js:114 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux."
   },
   {
    "lot": "mab1",
@@ -27010,7 +27034,7 @@
   },
   {
    "lot": "mab1",
-   "text": "src/modules/maB3/TankMa.jsx:296 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28)."
+   "text": "src/modules/maB3/TankMa.jsx:300 — sans la clé tank_ma_premium_1214, un solde POSITIF affiche « Kein offener Betrag. » (faux, reconnu par tankPremium1214.jsx:28)."
   },
   {
    "lot": "mab1",
@@ -27046,7 +27070,7 @@
   },
   {
    "lot": "mab2",
-   "text": "src/modules/maTeamB1/TeamChats.jsx:30 — libellés en dur hors tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten », « Archiviert »…), idem NeuNachrichtBlatt.jsx:24 et TeamKopf.jsx:34 : non traduits pour les MA non germanophones."
+   "text": "src/modules/maTeamB1/TeamChats.jsx:31 — libellés en dur hors tt (« Wähle einen Chat », « Chat Disposition », « Ich bin da », « Einschalten », « Archiviert »…), idem NeuNachrichtBlatt.jsx:24 et TeamKopf.jsx:34 : non traduits pour les MA non germanophones."
   },
   {
    "lot": "mab2",

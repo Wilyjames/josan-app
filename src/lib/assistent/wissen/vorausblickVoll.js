@@ -22,7 +22,7 @@ export function vorausblickZusatz(welt) {
   const q = welt && welt.wissen ? welt.wissen[VORAUSBLICK_QUELLE] : null;
   if (!q || typeof q !== "object") return {};
   return {
-    ...(Array.isArray(q.maDokumente) && Array.isArray(q.dokumentTypen) ? { maDokumente: q.maDokumente, dokumentTypen: q.dokumentTypen } : {}),
+    ...(Array.isArray(q.maDokumente) && Array.isArray(q.dokumentTypen) ? { maDokumente: q.maDokumente, dokumentTypen: q.dokumentTypen, ...(q.maFunktionen ? { maFunktionen: q.maFunktionen } : {}) } : {}),
     ...(Array.isArray(q.schulungen) ? { schulungen: q.schulungen } : {}),
   };
 }

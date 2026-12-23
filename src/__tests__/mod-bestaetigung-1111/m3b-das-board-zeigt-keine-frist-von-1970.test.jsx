@@ -40,11 +40,11 @@ describe("M3 (écran) · tampon d'envoi illisible", () => {
     expect(html).toContain("Ada Beispiel");
     expect(html).toContain("Plan gesendet");
     expect(html).not.toMatch(/NaN|Invalid Date/);
-    expect(html).toMatch(/Deadline\s*(<!-- -->)?\s*(<!-- -->)?—/);
+    expect(html).toMatch(/Frist\s*(<!-- -->)?\s*(<!-- -->)?—/);
   });
 
   it("GARDE · un tampon lisible affiche sa deadline (jour + heure)", () => {
     const html = rendu({ [wKey(TAG, "Ada Beispiel")]: new Date(2026, 9, 12, 7, 0).toISOString() });
-    expect(html).toMatch(/Deadline[^—]*07:00/);
+    expect(html).toMatch(/Frist[^—]*07:00/);
   });
 });

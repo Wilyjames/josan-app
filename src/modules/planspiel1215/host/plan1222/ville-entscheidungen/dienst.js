@@ -29,9 +29,11 @@ export const nameVon = (w, id) => { const p = w.tafel && w.tafel.personen ? w.ta
 /** L'entrée du moteur personnel pour toute la semaine lue (la même que celle de `lauf`). */
 export const eingabeVon = (l) => ({ ...(l.welt.personal || {}), bedarfe: liste(l.welt.engagements).map(personalBedarf), schnell: true });
 
-const OHNE_NACHWEIS = [GRUND.NACHWEIS_FEHLT_OFFEN, GRUND.NACHWEIS_ABGELAUFEN_OFFEN];
-/** Le titre de cette fonction manque ou est périmé : « nicht gesperrt » n'est pas « kann das » (7.4). */
-export const ohneNachweis = (k) => !!k && liste(k.gruende).some((g) => OHNE_NACHWEIS.includes(g));
+/**
+ * Ni titre ni fonction inscrite : « nicht gesperrt » n'est pas « kann das » (7.4). 23.12. (ohne Sperre kein Blockieren) : un titre échu, ou absent chez
+ * qui exerce la fonction (`mit`), n'écarte plus ; la raison reste écrite à côté du nom.
+ */
+export const ohneNachweis = (k, mit = false) => !!k && !mit && liste(k.gruende).includes(GRUND.NACHWEIS_FEHLT_OFFEN);
 /** Les personnes vraiment libres pour un poste : admises, et sans autre service au même moment (repos compris). */
 function freieVon(p, segment, belegt) {
   return liste(p.kandidaten).filter((k) => k.zulaessig && k.ressourceId !== p.ressourceId && !liste(belegt.get(k.ressourceId)).some((s) => nah(s, segment)));
@@ -64,6 +66,8 @@ export function dienstModell(w, verdikte, { jetzt = 0, gelesen = "", pruefen = t
   const mangelBei = new Map(); for (const m of maengel) for (const p of m.posten) if (!mangelBei.has(p.engagementId)) mangelBei.set(p.engagementId, m);
   const orte = new Map(liste(l.a.eingabe.bedarfe).map((b) => [b.engagementId, `${txt(b.baustelle) || "Baustelle ohne Namen"}, ${mitJahr(b.segment)}`]));
   const mangelSatz = (m) => `${m.posten.length} Posten brauchen zur selben Zeit ${m.posten.length} verschiedene Personen, möglich ${m.personen.length === 1 ? "ist nur 1" : `sind nur ${m.personen.length}`}.`;
+  const fnVon = new Map(liste(l.welt && l.welt.personal && l.welt.personal.ressourcen).map((r) => [String(r.id), (r.eigenschaften && r.eigenschaften.funktionen) || {}]));
+  const mitFn = (id, code) => { const f = fnVon.get(String(id)), q = f && f[code]; return !!(q && q.mitFunktion); };
   const zeilen = []; let vorbei = 0;
   for (const v of liste(l.r.verdikte)) {
     const s = sicht.get(v.engagementId); if (!s || !l.woche.has(v.engagementId)) continue;
@@ -71,7 +75,7 @@ export function dienstModell(w, verdikte, { jetzt = 0, gelesen = "", pruefen = t
     const je = liste(l.g.jeEngagement).find((x) => x.engagementId === v.engagementId), pruef = (l.pruef && l.pruef[v.engagementId]) || {};
     const posten = v.detail.teams.flatMap((t) => t.posten).map((p) => {
       const k = p.ressourceId ? liste(p.kandidaten).find((x) => x.ressourceId === p.ressourceId) : null;
-      const alle = freieVon(p, v.segment, belegt), frei = alle.filter((x) => !ohneNachweis(x)), weg = !p.fest && ohneNachweis(k);   // `weg` : une proposition sans titre n'en est pas une
+      const alle = freieVon(p, v.segment, belegt), frei = alle.filter((x) => !ohneNachweis(x, mitFn(x.ressourceId, p.funktion))), weg = !p.fest && ohneNachweis(k, k && mitFn(k.ressourceId, p.funktion));   // `weg` : une proposition sans titre n'en est pas une
       return { id: weg ? null : p.ressourceId, funktion: funktionText(p.funktion), code: p.funktion, wer: p.ressourceId && !weg ? nameVon(w, p.ressourceId) : null, fest: !!p.fest, sicher: !!p.sicher && !weg,
         fragbar: !!k && !weg && liste(k.gruende).includes(GRUND.VERFUEGBARKEIT_OFFEN), ohneNachweis: alle.length - frei.length + (weg ? 1 : 0),
         frei: frei.length, freiSicher: frei.filter((x) => x.sicher).length, freiIds: frei.map((x) => x.ressourceId), moeglich: liste(p.kandidaten).filter((x) => x.zulaessig).length,

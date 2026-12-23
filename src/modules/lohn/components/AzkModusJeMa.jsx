@@ -37,7 +37,7 @@ export default function AzkModusJeMa({ sd, setStammdaten, toast = null, drole = 
   return (
     <section className="card" data-testid="lohn-azk-modus-je-ma" style={{ marginTop: 12 }}>
       <b>{tt("AZK-Aufbau je Mitarbeiter")}</b>
-      <div className="hint" style={{ marginTop: 4 }}>{tt("Ab Dezember 2026 bleibt der Aufbau eines Monats im Konto (vortragen), außer hier steht « auszahlen » — dann wird er im Folgemonat ausgezahlt. Der Monatsentscheid geht vor.")}</div>
+      <div className="hint" style={{ marginTop: 4 }}>{tt("Ab Dezember 2026 bleibt der Aufbau eines Monats im Konto (vortragen), außer hier steht „auszahlen“ — dann wird er im Folgemonat ausgezahlt. Der Monatsentscheid geht vor.")}</div>
       <input className="inp" style={{ marginTop: 8, maxWidth: 320 }} placeholder={tt("Mitarbeiter suchen")} aria-label={tt("Mitarbeiter suchen")}
         value={suche} onChange={(e) => setSuche(e.target.value)} data-testid="lohn-azk-modus-suche" />
       <fieldset disabled={!darf} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>

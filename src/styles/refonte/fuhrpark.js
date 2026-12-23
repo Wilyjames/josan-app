@@ -61,7 +61,7 @@ ${k(".kf-item:not(.rf-fuhrpark-form):last-child")}{border-bottom:1px solid var(-
 /* 23.12 · CSS-BUERO : « Verbunden » flottait seul à droite, une ligne sous « Bearbeiten » et « Löschen ». Les trois gestes sur UNE ligne ; le volet ouvert prend sa largeur entière. */
 @media (min-width:621px){
  ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)")}{display:flex;flex-flow:row wrap;align-items:flex-start}
- ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)>*")}{flex:1 1 100%;min-width:0}
+ ${k(".kf-item:not(.rf-fuhrpark-form)>.vb-leiste,.kf-item:not(.rf-fuhrpark-form)>.vb-leiste~*,.kf-item:not(.rf-fuhrpark-form)>:has(~.vb-leiste)")}{flex:1 1 100%;min-width:0}
  ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)>.kf-lt-akt")}{flex:0 0 auto}
  ${k(".kf-item:not(.rf-fuhrpark-form)>.vb-leiste")}{flex:1 1 0;margin:0;justify-content:flex-start}
  ${k(".kf-item:not(.rf-fuhrpark-form)>.vb-leiste:has(>:nth-child(2))")}{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:8px}
@@ -210,4 +210,8 @@ ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
    d'une ligne ne garde plus 18 lettres : la date du TÜV reste sur la ligne. */
 .shell .rf-fuhrpark .btn-prim>.linien-icon.zeile-ic{color:inherit}
 @media(min-width:641px){.shell .rf-fuhrpark .kf-item-h>.grow:empty{min-width:0}}
+/* 23.12 · CSS-BUERO lot 11, tablette. En-tête d'une carte : ce qui passe à la ligne garde le retrait du titre (il collait au bord). */
+@media(min-width:641px) and (max-width:1024px){
+.shell .rf-fuhrpark-bedarf .sec-h:has(>.sec-n:first-child){padding-left:18px}
+.shell .rf-fuhrpark-bedarf .sec-h>.sec-n:first-child{padding-left:0}}
 `;

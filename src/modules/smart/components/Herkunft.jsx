@@ -15,7 +15,7 @@
 //  SANS PROVENANCE, PAS DE BOUTON. Un « Warum ? » qui ouvre du vide est pire
 //  que pas de bouton du tout : il promet une explication qui n'existe pas.
 // ============================================================
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { langDruck } from "../langDruck.js"; import { euro } from "../../../lib/format.js"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // S4-VERBUNDEN 23.12 : appui long sur le nombre (AUS : rien)
 import { tt } from "../../../i18n.js";
 import { HERKUNFT_STAND, fehlendeQuellen } from "../../../lib/smart/herkunft.js"; import { warumErstesAn } from "../warumErstes.js"; import { HerkunftZeitleiste } from "./WarumErstes.jsx";   // N4 13.12 · ligne 208 (zwilling:warum_erstes_1213, AUS : rien)
 
@@ -37,13 +37,15 @@ const datumZeit = (iso) => {
 
 const zahlText = (z) => (z === null || z === undefined || !Number.isFinite(Number(z)) ? "—" : String(z));
 
-export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null }) {
-  const [offen, setOffen] = useState(false);
+export default function Herkunft({ herkunft, titel = "", onSimulation = null, erstes = null, druckAuf = "" }) {
+  const [offen, setOffen] = useState(false); const ort = useRef(null), da = !!herkunft;
+  // Au téléphone, l'appui long sur le nombre (ce qui entoure le bouton, ou `druckAuf` : son sélecteur) ouvre la même explication.
+  useEffect(() => (da && ort.current && zwillingEinsAn() ? langDruck(druckAuf ? ort.current.parentElement.parentElement.querySelector(druckAuf) : ort.current.parentElement, () => setOffen(true)) : undefined), [da, druckAuf]);
   if (!herkunft) return null;
   const fehlt = fehlendeQuellen(herkunft);
 
   return (
-    <span className="hk-wrap">
+    <span className="hk-wrap" ref={ort}>
       <button type="button" className="hk-knopf" data-anker="herkunft.knopf"
         aria-expanded={offen} title={tt("Woher kommt diese Zahl?")}
         onClick={() => setOffen((x) => !x)}>
@@ -102,7 +104,7 @@ export default function Herkunft({ herkunft, titel = "", onSimulation = null, er
                 {herkunft.rechnung.map((r, i) => (
                   <li key={`${r.text}-${i}`} className="hk-schritt">
                     <span className="hk-schritt-text">{tt(r.text)}</span>
-                    <span className="hk-zahl">{zahlText(r.zahl)}</span>
+                    <span className="hk-zahl">{r.euro && r.zahl !== null ? euro(r.zahl) : zahlText(r.zahl)}</span>
                   </li>
                 ))}
               </ul>

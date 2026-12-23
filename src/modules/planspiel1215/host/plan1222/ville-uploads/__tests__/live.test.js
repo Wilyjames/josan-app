@@ -51,6 +51,16 @@ it("AU-4.6 : refusé, corrigé, envoyé deux fois : une seule pièce, au même d
   expect(neuAngekommen(doppelt, ja, wege)).toBe("Gerade geändert, jetzt „Angenommen“: Unterschriebener Leistungsnachweis");
 });
 
+it("relecture trop lente : l'image d'avant reste avec son heure, puis la neuve ; une source refusée ne garde rien", async () => {
+  let wie = "gut", los; const gut = { "w|0|1": { fileId: "1", st: "hochgeladen", quelle: "mitarbeiter" } }, neu = { ...gut, "w|0|2": { fileId: "2", st: "hochgeladen", quelle: "mitarbeiter" } };
+  const leser = { ...nichts, ln: () => (wie === "gut" ? Promise.resolve(gut) : wie === "langsam" ? new Promise((r) => { los = () => r(neu); }) : Promise.resolve(null)) };
+  const lies = () => belegeHausLesen("berichte", { heute: "2026-12-22", rechte: ANSICHT_IDS, leser, frist: 20, uhr: () => 1000 });
+  expect(await lies()).toMatchObject({ spaet: false, stand: null, zahlen: { gesamt: 1 } });
+  wie = "langsam"; belegeVergessen(); expect(await lies()).toMatchObject({ spaet: true, stand: 1000, zahlen: { gesamt: 1 } });
+  los(); await new Promise((r) => setTimeout(r, 5)); expect(await lies()).toMatchObject({ spaet: false, zahlen: { gesamt: 2 } });
+  wie = "nein"; belegeVergessen(); const m = await lies(); expect(m.spaet).toBe(false); expect(m.nichtGelesen).toContain("Unterschriebener Leistungsnachweis"); expect(m.zahlen.gesamt).toBe(0);
+});
+
 describe("belegeFuerEinsatz (Beleg · Stand)", () => {
   const ln = { "w|0|1": { fileId: "1", st: "hochgeladen", quelle: "mitarbeiter", baustelle: "Musterstadt", ts: "2026-12-20T08:00:00Z", name: "Erika Geheim" }, "w|1|1": { fileId: "2", st: "akzeptiert", quelle: "ln_manager", baustelle: "Probe" }, "w|2|1": { fileId: "3", st: "abgelehnt", quelle: "mitarbeiter", baustelle: "Probe" }, "w|3|1": { fileId: "4", st: "hochgeladen", quelle: "mitarbeiter" } };
   const dokumente = [{ id: "p", eingang: { art: "papier", am: "2026-12-21" }, rueckgabe: { dateiId: "x" } }];

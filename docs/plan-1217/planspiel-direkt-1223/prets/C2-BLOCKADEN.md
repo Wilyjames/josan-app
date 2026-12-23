@@ -1,4 +1,4 @@
-**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (19 essais, environ 30 s ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
+**Épreuve à lancer avant la pose** : `npx vitest run --config src/__tests__/c2-blockaden-1223/epreuve.config.js` (34 essais, environ 1 minute ; une fois avec `TZ=UTC`, une fois avec `TZ=Europe/Berlin`)
 
 # C2-BLOCKADEN — « An 263 Stellen geht es nicht weiter » (23.12.2026)
 
@@ -21,7 +21,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 
 - Anciens dossiers : la migration ne ferme rien. Le geste est dans `docs/plan-1217/compte2/besoins/blockaden-1223-ALTE-DOSSIERS.sql` : d'abord compter, puis fermer. Le retour est écrit.
 - Montée après 7 jours : c'est la cloche du jour (lot 5), qui compte les Vorschläge de plus de 7 jours chez la Geschäftsführung.
-- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 → 143100 → 143200 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
+- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 → 143100 → 143200 → 144200 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
 - Chaque migration se pose AVANT d'allumer sa clé. 142000 crée le job `zwilling-stau-waechter` (minute 38) ; clés AUS, il ne fait rien.
 - La limite de 1 000 lignes (140000) agit dès la pose, sans clé.
 - Ordre d'allumage conseillé : `warum_stau` (il ne fait que compter), regarder un jour, puis `ersatz_person`, `vorschlag_ja`, enfin `selbst_aufraeumen`.
@@ -32,7 +32,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 **Limite** : elle est dans la liste d'exclusion PGlite, comme tous les bancs PGlite du dépôt. Elle ne tourne donc PAS seule dans la suite ; COORD2 la lance à part avant la pose (accord du 23.12., 14:31).
 
 ## Joué
-- L'épreuve PGlite : 19/19 en UTC et à Berlin (jouée avant d'entrer dans la liste d'exclusion), inverses et nouvel aller compris.
+- L’épreuve PGlite : 21/21 en UTC et à Berlin, inverses et nouvel aller compris.
 - Dossiers touchés, à Berlin et en UTC : `lib/vernetzung`, `zwillingRegler`, `planspielFassung/direkt`, `modell1222/domaenen`, `tagesbericht` ; à Berlin seulement : `notifications`, `plan1222/ablaeufe`.
 - Gardes de textes, de gestes, de migrations et de la liste PGlite ; build ; lint (aucune erreur nouvelle).
 - Quelques essais dépassent 20 s quand plusieurs suites tournent ensemble ici ; rejoués seuls, ils sont verts.
@@ -62,3 +62,21 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 - Leur page « Zwilling-Steuerung » doit monter `<WarumStau />` ; leur « Mein Zwilling » doit offrir les mêmes boutons.
 - Si `ProjektAuftraege` et `auftraegeDazu` sont montés ensemble, les ordres des projets se voient deux fois : n'en garder qu'un.
 - Je n'ai touché ni `vernetzung_tick`, ni `zwilling_auftrag_nein`, ni `zwilling_bereich_stopp_aufheben`, ni `netz_motor_stufe`.
+
+## Ajouté le 23.12., après 16:29
+- La preuve pour le Chef, cause par cause, et la requête unique qui la vérifie : `C2-BLOCKADEN-NACHWEIS.md`.
+- Le premier passage des ordres échus à l'ouverture de l'app : `bb5d0aeea23`.
+- « Zuordnungsvorschläge suchen » au serveur : pas construit, un nombre est à lire d'abord : `C2-ZUORDNUNG-SUCHEN.md`.
+
+## « Das macht: … » (COORD2 16:29, point 2)
+Chaque étape du catalogue dit maintenant qui en répond, dans l'app et dans les données du Planspiel. Aucune migration, aucune clé, aucun droit changé. Détails et deux patchs à poser : `C2-WER-MACHT-ES.md`.
+Joué en UTC et en Berlin : `c2-plafonds-1223`, `c2-blockaden-1223`, `plan1222`, `planspielFassung`. Restent rouges, avec ou sans ce lot : `ansicht-1222-chromium`, `ville-autopilot-chromium` ; et, joués en UTC seulement, `ablaeufe-v2-1216`, `dossier-warum-1219`, `ueberwachung-r8`.
+
+## La recherche des Zuordnungen au serveur (COORD2 17:10)
+Migration 20261223144100 (après 140000 et 141000), clé `zuordnung:suchen_server_1223`, éteinte. Le serveur propose chaque heure une Baustelle pour les Tankbelege et les pièces des demandes ; une personne décide. Détails : `C2-ZUORDNUNG-SUCHEN.md`.
+Joué : `zuordnung-pglite` 11/11, `datencenter`, `r355-p20`, `t10-gs` en UTC et en Berlin ; en UTC aussi `m2-s-droits`, `zwillingRegler`, `lib/vernetzung`, `hygiene-base`. Restent rouges sans ce lot aussi : `dossier-warum-1219`, `ueberwachung-r8` (une ligne citée), `regler-1213-schirm` (délai de 20 s). Pas joué : une vraie base, l'écran dans un navigateur.
+
+## Une vieille information n'est pas un travail (COORD2 17:43)
+Migration 20261223144200, après 143200 ; aucune clé nouvelle (`zwilling:meldungen_ablegen_1223`). Les sortes et les règles sont dans `docs/schalter/zwilling-meldungen-ablegen-1223.md`.
+Une différence voulue avec l'ordre : un rappel `netz_motor` dont l'étape est encore ouverte reste, même après 14 jours. Le retirer cacherait un travail.
+Joué avec le lanceur du haut de cette fiche : 34/34 en UTC et en Berlin. Pas joué : une vraie base.

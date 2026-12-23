@@ -173,6 +173,7 @@ describe("le bouton « DATEV Buchungen » passe par cette porte", () => {
     expect(jsx).toMatch(/buchungsstapelExtf\(saetze, ctx\.st\.einstellungen && ctx\.st\.einstellungen\.datev/);
     expect(jsx).toMatch(/if \(!p\.ok\) \{/);
     expect(jsx).not.toMatch(/datevBuchungenCsv\(/);
-    expect(jsx).toMatch(/<DatevEinstellungen /);
+    // A6 23.12. : les réglages sont montés par DatevKonten, qui dit au-dessus ce qui n'a pas de compte.
+    expect(jsx).toMatch(/<DatevKonten /); expect(readFileSync("src/modules/statistik/components/DatevKonten.jsx", "utf8")).toMatch(/<DatevEinstellungen /);
   });
 });

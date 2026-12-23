@@ -74,7 +74,7 @@ export default function LohnkostenAblage({ data, fin, fuelwk, rechnreg, ist, bef
     : leer ? tt("Keine Einsätze in dieser Periode — nichts abzulegen.")
     : (ablegen && !satz) ? tt("Wird abgelegt …") : null;
   return (
-    <section className="lka" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
+    <section className="lka no-print" data-anker="lohn.lohnkosten-ablage" aria-label={tt("Lohnkosten für die Statistik")}>
       <style>{STIL}</style>
       <div className="lka-kopf">
         <b>{tt("Lohnkosten für die Statistik")}</b>

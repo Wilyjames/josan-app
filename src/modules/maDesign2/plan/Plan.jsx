@@ -28,7 +28,7 @@ import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnFotoPdf
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, dochKommen, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { ablehnGrund } from "../stunden/gemeldet.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
+import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnFehltSatz } from "../../ma/infoSatz.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";   // MA-1 23.12
@@ -454,7 +454,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
           <div className="mx-sc-a" data-testid="mc-ln-nachweis">
             <span className="mx-quiet mx-q-voll">{/* rangée qui passe à la ligne (C.rel-css M1, 320–375 px) */}
             <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : lnRec.st === "geprueft" ? "g" : "o") : "r"}`}>
-              {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}
+              {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}
             </span>
             {(!lnRec || lnRec.st === "abgelehnt") && (
               <>
@@ -503,7 +503,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
   const los = (g) => () => (nurLesen ? sperre() : g({ f, me, name, toast }));
   const fg = f.fg;
   const mit = (fg.mitfahrer || []).map((x) => x && x.name).filter(Boolean);
-  const zeit = fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || "";
+  const zeit = fg.abfahrtZeit || fg.abfahrtEmpfohlen || "";   // 23.12.2026 : nie der Schichtbeginn als Abfahrt
   const ort = fg.treffpunkt || fg.abfahrtOrt || (fg.fahrer && fg.fahrer.start) || "";
   return (
     <div className="mx-sd-sec mx-fg" data-anker="ma-plan-fahrgemeinschaft" data-id={fg.id}>
@@ -511,7 +511,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
       <p className="mx-hint2">{tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}</p>
       <div className="mx-kv2">
         <span>{tt("Rolle")}</span><b>{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</b>
-        {zeit ? <><span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit}</b></> : null}
+        <span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit || tt("noch offen")}</b>
         {ort ? <><span><Emo z="📍" /> {tt("Treffpunkt")}</span><b>{ort}</b></> : null}
         {f.binFahrer
           ? <><span>{tt("Mitfahrer")}</span><b>{mit.length ? mit.join(", ") : tt("niemand eingetragen")}</b></>
@@ -728,9 +728,9 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               </div>
             )}
             {darfLn && geplant ? (
-              <div className="mx-sd-r" data-testid="mc-ln-nachweis">
+              <><div className="mx-sd-r" data-testid="mc-ln-nachweis">
                 <span><small>{tt("Leistungsnachweis")}</small>
-                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
+                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
                   {lnZu ? <small><Emo z="🔒" /> {tt("Monat abgeschlossen")}</small> : null}</span>
                 {lnRec && (lnRec.st === "hochgeladen" || lnRec.st === "digital") && (
                   <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnEntfernen({ e, d, dd, key, rec: lnRec, lnState, setLnState, name, toast })}>{tt("entfernen")}</button>
@@ -744,10 +744,10 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
                     }}>{tt("hochladen")}</button>
                   </>
                 )}
-              </div>
+              </div>{!lnRec && !lnZu && schichtZuEnde(e, week) ? <p className="mx-hint2" data-anker="ma-ln-fehlt-satz">{tt(lnFehltSatz({ datum: dd ? isoDay(dd) : "", von: e.von, bis: e.bis }))}</p> : null}</>
             ) : sak && geplant ? (
               <div className="mx-sd-r"><span><small>{tt("Leistungsnachweis")}</small><b>{tt("macht der Sakra")} {sak.name}</b></span></div>
-            ) : null}{binSakra && geplant ? <BautagebuchKnopf me={me} toast={toast} nurLesen={nurLesen} schicht={{ weekTag: week.tag, block: e.block, tag: d, binSakra, baustelle: e.baustelle, funktion: e.funktion, dd, team }} /> : null}{/* MA-2 (23.12) : le Heute neuf ne montre plus l'ancien héros qui portait ce bouton (doku:bautagebuch) */}
+            ) : null}{binSakra && geplant ? <BautagebuchKnopf me={me} toast={toast} nurLesen={nurLesen} schicht={{ weekTag: week.tag, block: e.block, tag: d, binSakra, baustelle: e.baustelle, funktion: e.funktion, von: e.von, bis: e.bis, dd, team }} /> : null}{/* MA-2 (23.12) : le Heute neuf ne montre plus l'ancien héros qui portait ce bouton (doku:bautagebuch) */}
           </div>
         )}
         {geplant && !weg && (

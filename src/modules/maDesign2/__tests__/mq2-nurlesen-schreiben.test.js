@@ -45,7 +45,7 @@ const plan = (k) => renderToStaticMarkup(createElement(Plan, { k: { data: { week
   week: null, wi: 0, abs: new Map(), eins: [], all: [], karten: [], hinweise: [], onProfil: () => {}, wocheFreigegeben: true,
   best: { neueSeit: () => ({ neue: [] }), statusVon: () => ({}), faellige: [] }, ...k } }));
 const SPEICHERN = /<button className="mx-mini gold" disabled=\{nurLesen\} title=\{lesenGrund\(nurLesen\)\} onClick=\{\(\) => \{ if \(nurLesen\) return; Promise\.resolve\(saveIst\(e, dd, von, bis\)\)/;
-const KACHEL = '{nurLesen && miss.length ? null : <span>{miss.length ? tt("Jetzt nachtragen") + " ›" : tt("alles erfasst")}</span>}';
+const KACHEL = '{nurLesen && miss.length ? null : <span>{miss.length ? `${fehltTage(miss.map((r) => isoDay(r.e.date)))} · ${tt("Jetzt nachtragen")} ›` : tt("alles erfasst")}</span>}';   // MA-2 23.12. : die Kachel nennt die Tage, die sie zählt
 const FUSS = 'const fuss = nurLesen ? (onPlan ? <button className="mx-btn line" data-anker="ma-stunden-tag-lesen" onClick={onPlan}>{KAL}{tt("Im Plan öffnen")}</button> : null)';
 
 describe("MA-DESIGN-2b · vue empruntée : rien ne s'écrit, rien du compte qui regarde (7wro)", () => {

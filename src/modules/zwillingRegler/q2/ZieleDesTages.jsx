@@ -77,7 +77,7 @@ export default function ZieleDesTages({ drole = "", welt = null, bericht = null,
           ))}
         </ul>
       ) : null}
-      {z.aktionen.length && !z.uebernehmbar ? <p className="tb-hinweis">{tt(z.themaId ? "Für einen künftigen Tag wird nichts in Geplant übernommen." : "Heute ist dir keine Aufgabe zugeordnet — die Schritte stehen hier nur zur Ansicht.")}</p> : null}
+      {z.aktionen.length && !z.uebernehmbar ? <p className="tb-hinweis">{tt(z.themaId ? "Für einen künftigen Tag wird nichts in Geplant übernommen." : "In deinem Tagesbericht gibt es heute kein Aufgabenfeld — die Schritte lassen sich deshalb nicht dorthin übernehmen.")}</p> : null}
     </section>
   );
 }

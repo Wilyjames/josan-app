@@ -1112,7 +1112,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
           <div className="kfs-upl">
             {dateien.map((d, i) => (
               <span className="kfs-upok" key={`${d.name}|${i}`}><KfIc n="clip" />{d.name}
-                <button className="linkbtn del" title={tt("Dokument entfernen")}
+                <button aria-label={tt("Dokument entfernen")} className="linkbtn del" title={tt("Dokument entfernen")}
                   onClick={() => setDateien((alt) => alt.filter((_, k) => k !== i))}>✕</button></span>
             ))}
             {dateien.length < DATEIEN_MAX &&

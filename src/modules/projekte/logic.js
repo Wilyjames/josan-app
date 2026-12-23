@@ -25,7 +25,7 @@ import { dayDate, isoDay, montagVonWeekTag } from "../../lib/dates.js";
 import { clean, euro, zahlAusDe, namensSchluessel } from "../../lib/format.js";
 // n°114 : la règle « seul un Nachtrag accordé compte » vit déjà là — on la
 // réutilise plutôt que d'en écrire une seconde qui divergerait un jour.
-import { nachtragErloesCt } from "./nachtrag.js"; import { sollLvGruppenAn, sollLvGruppen, sollKandidatenLv } from "./sollLvGruppen1212.js";   // 12.12 · projekte:soll_lv_gruppen_1212
+import { funktionStandard, standardAn } from "../standardwerte/katalog.js"; import { nachtragErloesCt } from "./nachtrag.js"; import { sollLvGruppenAn, sollLvGruppen, sollKandidatenLv } from "./sollLvGruppen1212.js";   // 12.12 · projekte:soll_lv_gruppen_1212
 import { readFromKarte } from "../../lib/schalterKarte.js"; import { behinderungLabel } from "../bautagebuch/logic.js";   // N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213
 
 export const PROJEKTE_KEY = "state:projekte";
@@ -394,17 +394,22 @@ export function budgetStand(projekt, ist, nachtraege = []) {
   // et `abgerechnet`, et rien d'autre.)
   const nachtrag = R2((nachtraege || []).reduce((s, n) => s + nachtragErloesCt(n), 0) / 100);
   const gesamt = R2(basis + nachtrag);
-  const verbraucht = (ist && ist.verbraucht) || 0;
+  let verbraucht = (ist && ist.verbraucht) || 0;
   // 28.10.2026 · R3.4 P1 (test d'écran) — « 0 % Budget » sur un projet SANS
   // Preiskatalog : des heures travaillées, aucune chiffrée. 0 % disait « rien
   // consommé » ; la vérité est « pas mesurable ». Sans aucun prix pour les
   // heures faites, la quote se tait et l'état le dit : `ohne_preis`.
   const stunden = +((ist && ist.gesamtStunden) || 0);
   const ohnePreisStunden = +((ist && ist.ohnePreisStunden) || 0);
-  const ohnePreis = stunden > 0 && ohnePreisStunden >= stunden;
+  // C2-EINSTELLEN W8 (clé standardwerte:rechnen_1223) : les heures d'une fonction sans prix comptent au prix moyen du projet, et le résultat
+  // le dit (`standard`). Seulement ici, dans l'état du budget : ni facture, ni Nachtrag. Aucun prix dans le projet : « ohne Preis », comme hier.
+  const satzH = ohnePreisStunden > 0 && standardAn() ? funktionStandard(projekt) : null;
+  const standard = satzH ? { stunden: R2(ohnePreisStunden), preis: satzH, betrag: R2(ohnePreisStunden * satzH) } : null;
+  if (standard) verbraucht += standard.betrag;
+  const ohnePreis = !standard && stunden > 0 && ohnePreisStunden >= stunden;
   const quote = gesamt > 0 && !ohnePreis ? verbraucht / gesamt : null;
   return { gesamt, basis, nachtrag, verbraucht: R2(verbraucht), rest: R2(gesamt - verbraucht), quote,
-    ohnePreis, ohnePreisStunden: R2(ohnePreisStunden),
+    ohnePreis, ohnePreisStunden: R2(ohnePreisStunden), ...(standard ? { standard } : null),
     stufe: ohnePreis && gesamt > 0 ? "ohne_preis"
       : quote == null ? "offen" : quote >= 1 ? "ueber" : quote >= 0.8 ? "warnung" : "ok" };
 }
@@ -414,7 +419,7 @@ export function budgetStand(projekt, ist, nachtraege = []) {
 export function nachtragKandidaten({ projekt, ist, katalogKunde = {}, vorhandene = [], bautagebuch = null } = {}) {   // N3 6.T7 : `bautagebuch` = les entrées lues (bautagebuch_liste), lues seulement clé AN
   if (!projekt || !ist) return [];
   const g24 = schalterAn(NACHTRAG_G24_SCHALTER); const eigene = (vorhandene || []).filter((n) => n.projektId === projekt.id && n.status !== "abgelehnt" && !(g24 && n.status === "storniert"));   // G24 n°669 : sous AN, un Nachtrag storniert ne bloque plus son candidat (des heures saisies par erreur puis stornées reviennent) ; AUS = la ligne d'avant
-  const schon = new Set(eigene.map((n) => n.ref).filter(Boolean));
+  const schon = new Set(eigene.flatMap((n) => [n.ref, ...(Array.isArray(n.refs) ? n.refs : [])]).filter(Boolean));   // G 16 : `refs` = les Schichten d'un Nachtrag de groupe (nachtragGruppe1223.js)
   // PJ-02 (07.11.2026) : les Nachträge saisis AVANT la ref stable portent l'ancienne ref (rang de ligne).
   // Elle bloque encore son candidat tant que la ligne n'a pas bougé (`alt`), et, si elle a bougé,
   // par l'objet que le Nachtrag a gardé (date · chantier · nom — le début de son Betreff).
@@ -547,7 +552,7 @@ export function budgetHinweis({ projekt, ist, nachtraege = [] } = {}) {
   const herkunft = b.nachtrag ? ` (${euro(b.basis)} + ${euro(b.nachtrag)} Nachträge)` : "";
   return {
     stufe: b.stufe,
-    verbraucht: b.verbraucht, gesamt: b.gesamt,
+    verbraucht: b.verbraucht, gesamt: b.gesamt, ...(b.standard ? { standard: b.standard } : null),
     text: b.stufe === "ueber"
       ? `Budget überschritten: ${euro(b.verbraucht)} von ${euro(b.gesamt)}${herkunft}`
       : `80 % des Budgets erreicht: ${euro(b.verbraucht)} von ${euro(b.gesamt)}${herkunft}`,

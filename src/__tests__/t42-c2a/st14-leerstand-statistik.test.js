@@ -20,7 +20,7 @@ describe("ST-14 · Statistik · une seule règle pour la maison vide", () => {
     _readFromFuerBank(null);
     const k = lauf();
     expect(k.map((x) => x.id)).toEqual(["unterkunft:u1:2026-06", "unterkunft:u1:2026-07", "unterkunft:u1:2026-08"]);
-    expect(k[0].bezeichnung).toBe("Unterkunft WG Test · 2026-06");
+    expect(k[0].bezeichnung).toBe("Unterkunft WG Test · 06.2026");
     expect(k[0].betrag).toBe(1200);
     expect(k[0].baustelle).toBe("Baustelle A");
     expect(k[0].leerstandLautUebersicht).toBe(true);
@@ -32,7 +32,7 @@ describe("ST-14 · Statistik · une seule règle pour la maison vide", () => {
     _readFromFuerBank({ [LEERSTAND_EINE_REGEL_SCHALTER]: "an" });
     const k = lauf();
     expect(k.map((x) => x.id)).toEqual(["unterkunft:u1:2026-06", "unterkunft:u1:2026-07", "unterkunft:u1:2026-08"]);
-    expect(k[0].bezeichnung).toBe("Leerstand WG Test · 2026-06");
+    expect(k[0].bezeichnung).toBe("Leerstand WG Test · 06.2026");
     expect(k[0].betrag).toBe(1200);
     expect(k[0].baustelle).toBe(null);
     expect(k[0].leerstand).toBe(true);

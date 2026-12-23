@@ -41,9 +41,9 @@ export function Aufklapp({ titel, anker, n = 0, start = false, children }) {
 }
 
 /** Une ligne de la file : le jour, sa Baustelle, son fichier ; ouverte, la carte entière (tous les gestes d'hier). */
-function TagZeile({ e, karte, start = false, zusatz = null }) {
+function TagZeile({ e, karte, start = false, zusatz = null, baustelle = false }) {
   const [auf, setAuf] = useState(!!start);
-  const was = [tagText(e), e.kunde, e.anr].filter(Boolean).join(" · ");
+  const was = [tagText(e), baustelle ? e.title : "", !baustelle || e.kunde !== e.title ? e.kunde : "", e.anr].filter(Boolean).join(" · ");
   return (
     <details className="ln-struktur-zeile" data-anker="ln.struktur.zeile" data-key={e.key} open={auf} onToggle={(ev) => setAuf(!!(ev.currentTarget && ev.currentTarget.open))}>
       <summary>
@@ -105,7 +105,7 @@ export default function LnStrukturSicht({
         sub="Eingegangene Leistungsnachweise dieser Woche, je Baustelle und Tag, jeder einmal. Eine Zeile öffnet den Nachweis mit allen Werkzeugen: ansehen, annehmen, ablehnen, zuordnen.">
         {ziel ? <div data-anker="ln.struktur.ziel">{karte(ziel)}</div> : null}
         {gruppen.map((g) => (
-          <div key={g.key} className="ln-struktur-gruppe" data-anker="ln.struktur.baustelle">
+          <div key={g.key} className="ln-struktur-gruppe" data-bi={g.eintraege[0] && g.eintraege[0].bi} data-anker="ln.struktur.baustelle">
             <h4 className="ln-struktur-gruppe-t">{g.titel} <span className="fns">({g.eintraege.length})</span></h4>
             {g.eintraege.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={entscheidungFehlt(e) ? tt("Entscheidung fehlt") : null} />)}
           </div>))}
@@ -150,7 +150,7 @@ export default function LnStrukturSicht({
         sub="Je Baustelle der Leistungszeitraum ohne Leistungsnachweis. Anfordern, erinnern oder einen erhaltenen Nachweis zuordnen. Die Tage ohne LN öffnen ihre Karte.">
         {ohneLn.length
           ? ohneLn.map((box) => (
-            <div key={box.key} className="ln-struktur-box" data-key={box.key}>
+            <div key={box.key} className="ln-struktur-box" data-bi={box.bi} data-key={box.key}>
               {boxKarte(box)}
               <FehlTage tage={fehlTage(box.bi)} karte={karte} />
             </div>))
@@ -162,7 +162,7 @@ export default function LnStrukturSicht({
       {menage && <Aufklapp titel="Aufräumen" anker="ln.struktur.menage">{() => menage}</Aufklapp>}
       {erledigt.length > 0 &&
         <ErledigtHuelle n={erledigt.length} anker="ln.struktur.erledigt-fehlend">
-          {erledigt.map((box) => <div key={box.key} className="ln-struktur-box" data-key={box.key}>{boxKarte(box)}</div>)}
+          {erledigt.map((box) => <div key={box.key} className="ln-struktur-box" data-bi={box.bi} data-key={box.key}>{boxKarte(box)}</div>)}
         </ErledigtHuelle>}
     </>);
   }
@@ -175,12 +175,12 @@ export default function LnStrukturSicht({
       <LnSec n="💶" t={`RE setzen · ${wocheTag}`} anker="ln.struktur.re"
         sub="Tage mit Leistungsnachweis, aber ohne Rechnungsfreigabe.">
         {reTage.length
-          ? reTage.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} />)
+          ? reTage.map((e) => <TagZeile key={e.key} baustelle e={e} karte={karte} start={e.key === fokusKey} />)
           : <div className="okrow">✓ <span>{tt("Alle Tage mit LN haben ihre RE.")}</span></div>}
       </LnSec>
       {reErledigt.length > 0 &&
         <ErledigtHuelle n={reErledigt.length} anker="ln.struktur.erledigt-re">
-          {reErledigt.map((e) => <TagZeile key={e.key} e={e} karte={karte} start={e.key === fokusKey} zusatz={tt("RE gesetzt")} />)}
+          {reErledigt.map((e) => <TagZeile key={e.key} baustelle e={e} karte={karte} start={e.key === fokusKey} zusatz={tt("RE gesetzt")} />)}
         </ErledigtHuelle>}
     </>);
   }

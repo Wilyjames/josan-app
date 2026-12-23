@@ -20,11 +20,11 @@ describe("darfHandeln", () => {
   });
   it("toutes les clés allumées : chaque lecteur a les oreilles, qui refusent avec une phrase et ne posent leur marque qu'avec le droit (rechte-1223.test.js) ; le Stopp à la Leitung seule ; la fenêtre reste là pour ouvrir les écrans", () => {
     const je = Object.fromEntries(PLANSPIEL_PROFILE.map((p) => [p, ohren(() => p)]));
-    expect(je).toMatchObject({ master: 4, chefin: 4, einsatzleiter: 3, verwaltung: 3 });
-    expect(Object.values(je).every((n) => n >= 3)).toBe(true); expect(ohren(() => "mitarbeiter")).toBe(0);
+    expect(je).toMatchObject({ master: 7, chefin: 7, einsatzleiter: 6, verwaltung: 6 });
+    expect(Object.values(je).every((n) => n >= 6)).toBe(true); expect(ohren(() => "mitarbeiter")).toBe(0);
     ohren(() => "lnb"); expect(handFenster()).toEqual({ a: 1 });
   });
   it("sans profil donné, l'acteur de la session ; aucun acteur : aucune oreille", () => {
-    expect(ohren()).toBe(0); akteurLeserSetzen(() => ({ drole: "master" })); expect(ohren()).toBe(4); akteurLeserSetzen(() => ({ drole: "statistiker" })); expect(ohren()).toBe(3);
+    expect(ohren()).toBe(0); akteurLeserSetzen(() => ({ drole: "master" })); expect(ohren()).toBe(7); akteurLeserSetzen(() => ({ drole: "statistiker" })); expect(ohren()).toBe(6);
   });
 });

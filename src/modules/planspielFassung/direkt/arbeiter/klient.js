@@ -12,9 +12,12 @@ import { istLeseRpc, istLeseFunktion } from '../../../../lib/leseAufrufe.js'
 import { LESE_RUFE } from './leseRufe.gen.js'
 import { jeton, sitzungJetzt, sitzungHoeren } from './zugang.js'
 import { vorratNeu } from './vorrat.js'
+import { gemeinsam } from './gemeinsam.js'
 
 /** Lectures que le schéma dit VOLATILE pour une autre raison qu'une écriture. */
 export const LIEST_AUCH = Object.freeze({ netz_zwilling_verlauf: 'nur wegen gen_random_uuid (Pseudonyme je Lesung), 20261204200010' })
+/** So weist sich der Rechner des Planspiels beim Server aus : « alles lesen » gilt nur für seine Anfragen (planspiel_alles_lesen, 20261223149100). Eine Kopfzeile, die der Server schon durchlässt. */
+export const WER_FRAGT = 'josan-planspiel'
 const RUFE = new Set([...LESE_RUFE, ...Object.keys(LIEST_AUCH)])
 /** Une demande qui ne change rien au serveur ? */
 export function istLesen(url, methode = 'GET', koerper = null) {
@@ -31,10 +34,14 @@ export const nurLesen = (hole) => async (ein, init = {}) => {
   return new Response(JSON.stringify({ code: 'NUR_LESEN', message: 'Der Planspiel-Worker liest nur.' }), { status: 405, headers: { 'content-type': 'application/json' } })
 }
 const kanal = () => { const k = { on: () => k, subscribe: () => k, unsubscribe: async () => 'ok', send: async () => 'ok', track: async () => 'ok', untrack: async () => 'ok', presenceState: () => ({}), state: 'closed', topic: '' }; return k }
-/** Les lectures d'un passage, réunies (vorrat.js) ; `an` est posé par motor.js, quand la carte des clés est là. */
+/** Les lectures d'un passage, réunies (vorrat.js) ; `an` est posé par motor.js, quand la carte des clés est là. Dessous, entre deux passages : une même demande en route ne part qu'une fois (gemeinsam.js). */
 export const VORRAT = { an: () => false, dieser: null }
+let unterwegs = null
+/** Une sonnette : ce qui est encore en route est parti avant le changement et ne sert plus à qui demande maintenant. */
+export const unterwegsVergessen = () => { if (unterwegs) unterwegs.vergessen() }
 export function createClient(url, key, opts = {}) {
-  const g = opts.global || {}, V = VORRAT.dieser = vorratNeu({ hole: g.fetch || ((...x) => globalThis.fetch(...x)), an: () => VORRAT.an() }), sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, fetch: nurLesen(V.fetch) } })
+  const g = opts.global || {}; unterwegs = gemeinsam(g.fetch || ((...x) => globalThis.fetch(...x))); const V = VORRAT.dieser = vorratNeu({ hole: unterwegs, an: () => VORRAT.an() })
+  const sb = echt(url, key, { ...opts, auth: undefined, accessToken: () => jeton(), global: { ...g, headers: { ...g.headers, 'X-Client-Info': WER_FRAGT }, fetch: nurLesen(V.fetch) } })
   const nein = async () => ({ data: { session: null, user: null }, error: new Error('Der Planspiel-Worker meldet niemanden an oder ab.') })
   const auth = {
     getSession: async () => { await jeton(); return { data: { session: sitzungJetzt() }, error: null } }, getUser: async () => { await jeton(); const s = sitzungJetzt(); return { data: { user: s ? s.user : null }, error: null } },

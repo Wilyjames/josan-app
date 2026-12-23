@@ -27,6 +27,11 @@ describe('planspielFassung · direkt · haeuser', () => {
     const w = welt(); w.BAU.verwaltung.m.nichtGelesen = ['Dokumente der Mitarbeiter', 'Schulungen']; w.BAU.verwaltung.m.hinweise = ['Hinweis.']
     const { D1 } = haeuserForm({ ...w, verdeckt: (t) => /^Dokumente/.test(t) }); expect(D1.h.verwaltung.ng).toEqual(['Schulungen']); expect(D1.h.verwaltung.x).toEqual(['Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.', 'Hinweis.'])
   })
+  it('weitere Räume (PLUS) kommen hinter die eigenen, mit ihren Sachen; ohne PLUS bleibt das Haus gleich', () => {
+    const w = welt(), ohne = haeuserForm(w).D1, o = { id: 'geldweg:p1', art: 'projekt', name: 'Übungsprojekt', stufe: 'geldweg', zustand: 'offen', fuenf: { geplant: 'x' }, links: ['baustelle:Bau 1'] }
+    const { D1 } = haeuserForm({ ...w, PLUS: { finanzen: { stufen: [{ id: 'geldweg', name: 'Weg des Geldes', moebel: 'tresor', text: 'T', leer: 'L' }], objekte: [o] } } }), n = HAUS_LISTE.finanzen.r.length
+    expect(D1.def.finanzen.r).toEqual([...ohne.def.finanzen.r, ['Weg des Geldes', 'tresor']]); expect(D1.h.finanzen.r).toHaveLength(n + 1); expect(D1.o[D1.h.finanzen.r[n].d[0]]).toMatchObject({ n: 'Übungsprojekt', l: ['bs.1'] }); expect(D1.def.statistiker).toEqual(ohne.def.statistiker)
+  })
   it('hat die Form von muster/d1, und jede Verbindung zeigt auf etwas, das es gibt', () => {
     const { D1, KENN } = haeuserForm(welt())
     expect(Object.keys(D1)).toEqual(['bauStand', 'o', 'n', 'h', 'def', 'bs', 'ma', 'fz', 'achseBs', 'achseMa', 'bahn', 'bruecke']); expect(Object.keys(D1.h)).toEqual(Object.keys(HAUS_LISTE))
@@ -38,6 +43,18 @@ describe('planspielFassung · direkt · haeuser', () => {
   it('G2: jede Schicht trägt ihre Kennung (Kasten und Tag); eine neue Uhrzeit ändert sie nicht, das Zusammenlegen auch nicht', () => {
     const w = welt(), kn = (x) => haeuserForm(x).D1.o.filter((o) => o.a === 'schicht').map((o) => o.kn), vor = kn(w), n = haeuserForm(w).D1.o.length; expect(vor.length).toBeGreaterThan(1); for (const k of vor) expect(k).toMatch(/^\d+-2$/)
     for (const o of w.BAU['profil/einsatzleiter'].m.objekte) o.unter = o.unter.replace('Früh', 'Spät'); expect(kn(w)).toEqual(vor); expect(haeuserForm(w).D1.o).toHaveLength(n); expect(haeuserForm(w).D1.o.filter((o) => o.a !== 'schicht' && 'kn' in o)).toEqual([])
+  })
+  it('was der Plan über eine Schicht sagt, liegt einmal in D1.inf, und jedes Ding dieser Schicht zeigt darauf; ohne Angaben ändert sich nichts', () => {
+    const w = welt(), A = [{ k: 'treffpunkt', text: 'Tor <3>' }, { k: 'auftrag', text: 'A-2026-12' }, { k: 'hinweis', text: 'Notiz im Plan, öffnen', zu: 1, ziel: '/?ort=%2Fplan' }], S = w.BAU['profil/einsatzleiter'].m.objekte
+    S[0].auskunft = A; w.BAU.wochenplan.m.objekte = [{ ...S[0], kurz: 'anders' }]; const { D1 } = haeuserForm(w), ein = D1.o.filter((d) => d.a === 'schicht' && d.i != null)
+    expect(ein).toHaveLength(2); expect(ein.every((d) => d.i === 0)).toBe(true); expect(D1.inf).toEqual([[['treffpunkt', 'Tor &lt;3&gt;', ''], ['auftrag', 'A-2026-12', ''], ['hinweis', 'Notiz im Plan, öffnen', 'zu', '/?ort=%2Fplan']]]); expect(D1.infn.treffpunkt).toBe('Treffpunkt'); expect(haeuserForm(welt()).D1.inf).toBe(undefined)
+  })
+  it('andere Lesungen: ihre Zeilen stehen vor dem Plan, neue Dinge im ersten Haus, das gelesen ist, und was fehlt, wird gesagt', () => {
+    const w = welt(), S = w.BAU['profil/einsatzleiter'].m.objekte, id = S[0].id; S[0].auskunft = [{ k: 'auftrag', text: 'A-1' }]; w.BAU.qm = { art: 'verweigert' }
+    const o = { id: 'ziel:1', art: 'ziel', name: 'Ziel: Übung', zustand: 'offen', grund: 'Offen.', links: [id] }, ANSCHLUSS = { zeilen: { [id]: [{ k: 'vorort', text: 'Ada ist seit 06:00 Uhr vor Ort, 1 von 1 da.' }] }, dinge: [{ orte: [['qm', 's0'], ['chefin', 's1']], o }, { orte: [['qm', 's0']], o: { ...o, id: 'ziel:2', name: 'Nirgends' } }], luecken: [{ haus: 'chefin', was: 'Dossiers', zu: true }, { haus: 'berichte', was: 'Texte der Tagesberichte', zu: false }] }
+    const { D1, KENN } = haeuserForm({ ...w, ANSCHLUSS }), d = D1.o.find((x) => x.i != null); expect(D1.inf[d.i].map((x) => x[0])).toEqual(['vorort', 'auftrag']); expect(D1.infn.vorort).toBe('Vor Ort')
+    expect(KENN['ziel:1'][0].slice(0, 2)).toEqual(['chefin', 1]); expect(D1.o.some((x) => x.n === 'Nirgends')).toBe(false); expect(D1.h.chefin.x).toContain('Dossiers: für dein Profil nicht freigegeben.'); expect(D1.h.berichte.ng).toEqual(['Texte der Tagesberichte'])
+    expect(haeuserForm({ ...w, ANSCHLUSS: null }).D1.o.length).toBe(D1.o.length - 1)
   })
   it('eine stornierte Schicht steht an keinem Bahnhof', () => {
     const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: [{ zustand: 'entfaellt' }] })
@@ -55,7 +72,12 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.ng.map((x) => x[0])).toEqual(['sakra', 'fuhrpark', 'unterkunft', 'qm']); for (const h of ['sakra', 'fuhrpark', 'unterkunft', 'qm']) { expect(D1.h[h].a).toBe('Nicht gelesen.'); expect(D1.h[h].r).toHaveLength(D1.def[h].r.length); expect(D1.h[h].r.every((r) => r.l === 'Nicht gelesen.')).toBe(true) }
     expect(D1.ma[1].a).toBe('Nicht gelesen.'); expect(D1.fz).toEqual([])
   })
-  it('ohne die Schichten der Woche ist D1 ein Fehler mit Grund, keine leere Stadt', () => { const w = welt(); delete w.BAU['profil/einsatzleiter']; expect(() => haeuserForm(w)).toThrow(/Einsatzleitung: nicht gelesen/) })
+  it('ohne die Schichten der Woche stehen die Häuser trotzdem, und alles, was von ihnen lebt, sagt „nicht gelesen“', () => {
+    const w = welt(); delete w.BAU['profil/einsatzleiter']; const { D1 } = haeuserForm(w)
+    expect(D1.ohnePlan).toBe(1); expect(D1.ng.map((x) => x[1])).toContain('Wochenplan: nicht gelesen'); expect(D1.bahn).toHaveLength(7); expect(D1.bahn.flat(2)).toEqual([])
+    expect(D1.bs.length).toBe(haeuserForm(welt()).D1.bs.length); for (const b of D1.bs) expect(b.a).toBe('Nicht gelesen.'); if (!D1.h.fahrgemeinschaft.fehlt) expect(D1.h.fahrgemeinschaft.a).not.toMatch(/\d/)
+    expect(haeuserForm(welt()).D1.ohnePlan).toBeUndefined()
+  })
   it('hat für jede Baustelle einen eigenen Platz, auch bei 40 in einer Woche (das Skript brach bei der elften ab) und bei 250 insgesamt', () => {
     const { D1 } = haeuserForm(welt(41)); expect(new Set(D1.bs.map((b) => b.x + ',' + b.y)).size).toBe(41)
     const viele = baustellenSetzen(Array.from({ length: 250 }, (_, i) => ({ j: i < 20 ? 1 : 0, std: i, kw: '' }))); expect(viele.every((b) => Number.isFinite(b.x) && Number.isFinite(b.y))).toBe(true); expect(new Set(viele.map((b) => b.x + ',' + b.y)).size).toBe(250)
@@ -73,7 +95,7 @@ describe('planspielFassung · direkt · haeuser', () => {
     expect(D1.h.finanzen).toMatchObject({ a: 'Für dein Profil nicht sichtbar.', zu: 1, fehlt: 1, ng: [] }); expect(D1.h.qm.a).toBe('Nicht gelesen.'); expect(D1.h.qm.zu).toBe(undefined); expect((D1.ng || []).map((x) => x[0])).toEqual(['qm'])
     expect(zahl([D1.bruecke.person_regel.r])).toEqual(zahl([voll.bruecke.person_regel.r])); expect(D1.bruecke.person_regel.x).toBe(voll.bruecke.person_regel.x); expect(D1.bruecke.system).toEqual({ r: [[], [], []], x: 0, zu: 1 })
   })
-  it('Einsatzleitung zu und Wochenplan nicht gelesen: ein Fehler, keine leeren Bahnhöfe', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(() => haeuserForm(W)).toThrow('Wochenplan: nicht gelesen') })
+  it('Einsatzleitung zu und Wochenplan nicht gelesen: leere Bahnhöfe nur mit „nicht gelesen“ daneben', () => { const W = welt(); W.BAU['profil/einsatzleiter'] = { art: 'verweigert', m: null }; expect(haeuserForm(W).D1.ohnePlan).toBe(1) })
   it('eine Brücke ohne ihre Quelle sagt es: nicht gelesen ist nicht „nichts eingetragen“, und ohne Recht ist sie zu', () => {
     const IDS = ['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system'], bruecken = (f) => { const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.forEach((o, i) => { o.bedingungen = IDS.map((id) => ({ id, ...f(id, i) })) }); return haeuserForm(w).D1.bruecke }
     const voll = (text, zustand = 'ohne') => ({ zustand, text, name: 'X: ' + text }), kurz = (b) => [b.r.map((x) => x.length), b.ng, b.zu]
@@ -100,7 +122,7 @@ describe('planspielFassung · direkt · haeuser', () => {
   it('ohne Recht heißt „für dein Profil nicht sichtbar“, eine gefallene Lesung bleibt „nicht gelesen“', () => {
     const w = welt(); w.BAU.verwaltung.m = { ...w.BAU.verwaltung.m, antwort: null, nichtGelesen: ['Dokumente der Mitarbeiter', 'Eintritt und Austritt'], hinweise: ['Signale: nicht gelesen.'], achse: { stufen: stufen(HAUS_LISTE.verwaltung.r.length).map((q, i) => ({ ...q, leer: i ? 'Dokumente der Mitarbeiter, Eintritt und Austritt: nicht gelesen.' : 'Eintritt und Austritt: nicht gelesen.' })) } }
     const V = haeuserForm({ ...w, verdeckt: (t, h) => h === 'verwaltung' && t === 'Dokumente der Mitarbeiter' }).D1.h.verwaltung, zu = 'Dokumente der Mitarbeiter: für dein Profil nicht sichtbar.'
-    expect(V.ng).toEqual(['Eintritt und Austritt']); expect(V.x).toEqual([zu, 'Signale: nicht gelesen.']); expect(V.a).toBe(zu); expect(V.r[0].l).toBe('Eintritt und Austritt: nicht gelesen.'); expect(V.r[1].l).toBe('Eintritt und Austritt: nicht gelesen. ' + zu)
+    expect(V.ng).toEqual(['Eintritt und Austritt']); expect(V.x).toEqual([zu, 'Signale: nicht gelesen.']); expect(V.a).toBe(zu); expect(V.r[0].l).toBe('Eintritt und Austritt: nicht gelesen. Das heißt nicht, dass nichts da ist: Die App hat dazu keine Daten bekommen. Seite neu laden; bleibt es so, dem Administrator melden.'); expect(V.r[1].l).toBe('Eintritt und Austritt: nicht gelesen. ' + zu)
     expect(haeuserForm(w).D1.h.verwaltung.ng).toEqual(['Dokumente der Mitarbeiter', 'Eintritt und Austritt'])
   })
   it('die verdeckten Wörter folgen den Rechten der App, und ein Wort gilt nur in einem Haus, das diese Quelle liest', async () => {

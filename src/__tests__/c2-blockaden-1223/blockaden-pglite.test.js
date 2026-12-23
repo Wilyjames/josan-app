@@ -1,5 +1,5 @@
 // ============================================================
-//  C2-BLOCKADEN (23.12.2026) — 20261223140000 à 143200 dans le monde PGlite (toutes les migrations).
+//  C2-BLOCKADEN (23.12.2026) — 20261223140000 à 143200, et 144200, dans le monde PGlite (toutes les migrations).
 //  L'ÉPREUVE : aucun ordre, fait, étape ou cloche ne peut attendre sans personne d'actif et sans moyen d'être fermé.
 //   A ordres : doublon, fait disparu, fait revenu, Vorschlag pris, erreur reprise, plus de 200 ordres lus ; la paie et la main d'une personne intactes
 //   B profil sans compte : un remplaçant voit le fait et reçoit l'étape ; jamais la paie, jamais un fait protégé
@@ -11,7 +11,7 @@ import path from "node:path";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code, KONTEN, DROLES } from "../m2-s-droits/_welt.js";
 
-const NAMEN = ["20261223140000_zwilling_auftrag_pflege_1223", "20261223141000_zwilling_niemand_ohne_person_1223", "20261223142000_zwilling_stau_waechter_1223", "20261223143000_zwilling_frist_und_altes_1223", "20261223143100_zwilling_stau_pakete_1223", "20261223143200_zwilling_meldungen_erledigt_1223"];
+const NAMEN = ["20261223140000_zwilling_auftrag_pflege_1223", "20261223141000_zwilling_niemand_ohne_person_1223", "20261223142000_zwilling_stau_waechter_1223", "20261223143000_zwilling_frist_und_altes_1223", "20261223143100_zwilling_stau_pakete_1223", "20261223143200_zwilling_meldungen_erledigt_1223", "20261223144200_zwilling_auskunft_alt_1223"];
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const HIN = NAMEN.map((n) => lies(`supabase/migrations/${n}.sql`)), ZURUECK = NAMEN.map((n) => lies(`supabase/rollback/${n}_inverse.sql`));
 const AUF = "zwilling:selbst_aufraeumen_1223", JA = "zwilling:vorschlag_ja_1223", ERSATZ = "zwilling:ersatz_person_1223", WARUM = "zwilling:warum_stau_1223";
@@ -273,6 +273,67 @@ describe("E · rien n'attend sans fin", () => {
     expect(await eins("select public.zwilling_alte_dossiers_schliessen(true) r")).toMatchObject({ ausgefuehrt: false, dossiers: 0 });
     expect(await eins("select public.zwilling_alte_dossiers_zurueck() r")).toEqual({ dossiers: 1, aufgaben: 1 }); expect(await nur()).toEqual(vorher);
     for (const f of ["zwilling_alte_dossiers_schliessen(true)", "zwilling_alte_dossiers_zurueck()", "zwilling_meldungen_ablegen(now())", "zwilling_auftrag_frist(now())"]) expect(await code(rufe("master", `public.${f}`)), f).toBe("42501");
+  });
+});
+
+describe("E2 · une vieille information n'est pas un travail (144200)", () => {
+  it("même kritisch, plus de 14 jours : retirée avec la raison ; ce qui attend quelqu'un, la paie et un Mitarbeiter restent", async () => {
+    const AN = "zwilling:meldungen_ablegen_1223"; await leer(); await q("delete from public.notifications"); await alleAus();
+    const K = { prio: "kritisch", tage: 30 }, akt = async (anlass, stand) => { await q("insert into public.netz_motor_vorgaenge (ablauf_id, nr, anlass, herkunft, stand, geschlossen_am) values ('probe', 1, $1, 'motor', $2, $3)", [anlass, stand, stand === "offen" ? null : new Date().toISOString()]);
+      return "netz:motor:" + (await eins("insert into public.netz_motor_aktionen (schluessel, aktion, ablauf_id, nr, anlass, stufe, zustand) values ($1, 'erinnern', 'probe', 1, $2, 1, 'ausgefuehrt') returning id r", ["probe:" + anlass, anlass])); };
+    const zu = await akt("an:zu", "geschlossen"), auf = await akt("an:auf", "offen");
+    const LISTE = [["recht", { typ: "recht_geaendert", ...K }], ["bau", { typ: "baustelle_geloescht", ...K }], ["prob", { typ: "schicht_problem", ...K }], ["recht-neu", { typ: "recht_geaendert", prio: "kritisch", tage: 13 }],
+      ["ae-alt", { typ: "schicht_aenderung", ...K }], ["ae-neu", { typ: "schicht_aenderung", ...K }], ["ae-ohne", { typ: "schicht_aenderung", ...K }], ["lohn", { typ: "recht_geaendert", an: "dispo:lohn", ...K }],
+      [zu, { typ: "netz_motor", tage: 2 }], [auf, { typ: "netz_motor", tage: 30 }], ["netz:digest:x:1", { typ: "netz_motor", tage: 30 }], ["netz:digest:x:2", { typ: "netz_motor", tage: 3 }],
+      ["aufgabe-zugewiesen:t:1:chefin", { typ: "aufgabe_zugewiesen", ...K }], ["aufgabe-zugewiesen:t2:chefin", { typ: "aufgabe_zugewiesen", ...K }], ["antrag", { typ: "antrag_neu", ...K }], ["not", { typ: "ma_notfall", ...K }], ["nach", { typ: "dispo_nachricht", ...K }]];
+    for (const [id, o] of LISTE) await glocke("chefin", { id, ...o }); await glocke("ma", { id: "ma", typ: "schicht_problem", ...K });
+    await q("update public.notifications set ziel = '{\"weekTag\":\"26.10-01.11.26\"}' where quelle_id = 'ae-alt'"); await q("update public.notifications set ziel = '{\"weekTag\":\"28.12-03.01.2099\"}' where quelle_id = 'ae-neu'");
+    await q("insert into public.app_state (key, value, version) values ('state:koordination', $1, 1) on conflict (key) do update set value = excluded.value", [JSON.stringify({ todos: [{ id: "t:1", status: "erledigt" }, { id: "t2", status: "offen" }] })]);
+    const jetzt = "'2026-12-23T16:00:00Z'::timestamptz"; await q(`update public.notifications set created_at = created_at - (now() - ${jetzt})`);
+    expect(await eins(`select public.zwilling_auskunft_ablegen(${jetzt}) r`)).toBe(0);
+    await schalter({ [AN]: "an" }); expect(await eins(`select public.zwilling_auskunft_ablegen(${jetzt}) r`)).toBe(7); expect(await eins(`select public.zwilling_auskunft_ablegen(${jetzt}) r`)).toBe(0);
+    const weg = Object.fromEntries((await q("select quelle_id, daten ->> 'zurueck_grund' g from public.notifications where zurueckgezogen_am is not null")).map((x) => [x.quelle_id, x.g]));
+    expect(weg).toEqual({ recht: "info_abgelegt", bau: "info_abgelegt", prob: "info_abgelegt", "ae-alt": "vorbei", [zu]: "erledigt", "netz:digest:x:1": "info_abgelegt", "aufgabe-zugewiesen:t:1:chefin": "erledigt" });
+    expect(await eins("select count(*)::int r from public.notifications")).toBe(LISTE.length + 1);
+    await q("update public.app_state set value = '{}' where key = 'state:koordination'"); await schalter({ [AN]: "aus" }); expect(await code(rufe("master", "public.zwilling_auskunft_ablegen(now())"))).toBe("42501");
+  });
+});
+
+describe("F · la requête de preuve pour COORD2 (blockaden-1223-NACHWEIS.sql)", () => {
+  it("se lit avant et après le passage : les nombres tombent où c'est promis, le reste est dit, rien n'est écrit", async () => {
+    const SQL = lies("docs/plan-1217/compte2/besoins/blockaden-1223-NACHWEIS.sql"), zahlen = async () => Object.fromEntries((await q(SQL)).map((z) => [z.nr, z.jetzt]));
+    const KLEIN = { [AUF]: "an", "zwilling:meldungen_ablegen_1223": "an", "hotfix:alt_weg_1217": "an" };
+    await leer(); await alleAus(); await q("delete from public.app_state where key = 'state:ketten'");
+    await q("insert into public.app_state (key, value, version) values ('state:ketten', $1, 1)", [JSON.stringify([{ id: "funktion_folge:arbeitsunfall:a1", kette: "funktion_folge", abgebrochen: null, kontext: {} }, { id: "funktion_folge:d9_heute:a1", kette: "funktion_folge", abgebrochen: null }])]);
+    await auftrag("st.feldAendern:m1:adresse", { tage: 3 }); await auftrag("st.feldAendern:m1:iban", { tage: 1 }); await auftrag("x:alt", { tage: 20 }); await auftrag("x:lohn", { tage: 20, ablauf: "D1.lohn.probe" });
+    for (const [id, o] of [["i", { typ: "zuweisung_status", prio: "info", tage: 20 }], ["j", { typ: "zuweisung_status", prio: "info", tage: 2 }], ["w", {}], ["k", { prio: "kritisch" }]]) await glocke("chefin", { id, ...o });
+    await glocke("inaktiv", { id: "zu", tage: 40 }); await fakt("kompass:alt:9", { tage: 9 });
+    expect(await zahlen()).toEqual({ 1: 4, 2: 2, 3: 3, 4: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 0, 11: 0 });
+    await schalter(KLEIN); await eins("select public.zwilling_stau_aufraeumen(now()) r"); await eins("select public.zwilling_alte_dossiers_schliessen(true) r");
+    expect(await zahlen()).toEqual({ 1: 3, 2: 2, 3: 1, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 4, 11: 2 });
+    await schalter({ "zwilling:meldungen_ablegen_1223": "aus" });
+    expect(SQL.replace(/--.*$/gm, "")).not.toMatch(/\b(insert|update|delete|alter|create|grant)\b/i);
+  });
+});
+
+describe("F2 · ligne 2, quelles sortes (blockaden-1223-ZEILE2.sql)", () => {
+  it("compte par sorte ce que la ligne 2 compte, seulement pour le compte le plus chargé", async () => {
+    const SQL = lies("docs/plan-1217/compte2/besoins/blockaden-1223-ZEILE2.sql"), NACH = lies("docs/plan-1217/compte2/besoins/blockaden-1223-NACHWEIS.sql"); await leer();
+    await q("delete from public.notifications");
+    for (const [id, o] of [["a", { typ: "t_eins" }], ["b", { typ: "t_eins", tage: 400 }], ["c", { typ: "t_zwei", prio: "kritisch" }], ["d", { typ: "t_info", prio: "info" }]]) await glocke("chefin", { id, ...o });
+    await glocke("master", { id: "m", typ: "t_master" });
+    const z = await q(SQL); expect(z.map((x) => [x.typ, x.prioritaet, x.anzahl]).sort()).toEqual([["t_eins", "wichtig", 2], ["t_zwei", "kritisch", 1]]);
+    expect(z.reduce((s, x) => s + x.anzahl, 0)).toBe((await q(NACH)).find((x) => x.nr === 2).jetzt);
+    expect(SQL.replace(/--.*$/gm, "")).not.toMatch(/\b(insert|update|delete|alter|create|grant)\b/i);
+  });
+});
+
+describe("G · la lecture du registre (blockaden-1223-LECTURE.sql)", () => {
+  it("compte les pièces sans rattachement ouvert ; un rattachement clos ne compte pas, une pièce effacée non plus", async () => {
+    const setzen = (k, v) => q("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value", [k, JSON.stringify(v)]);
+    await setzen("state:dokumentregister", [["a", "tb"], ["b", "tb"], ["c", "tb"], ["d", null], ["x", "tb", true]].map(([wurzel, modul, geloescht = false]) => ({ wurzel, geloescht, herkunft: { modul } })));
+    await setzen("state:dokumentregister_zeiger", [{ wurzel: "a", herkunft: "quelle", geschlossenAm: null }, { wurzel: "b", herkunft: "vorschlag", geschlossenAm: "2026-12-01T00:00:00Z" }]);
+    expect(await q(lies("docs/plan-1217/compte2/besoins/blockaden-1223-LECTURE.sql"))).toEqual([{ modul: "tb", im_register: 3, durchsuchbar: 2, je_vorgeschlagen: 1 }, { modul: "ohne Modul", im_register: 1, durchsuchbar: 1, je_vorgeschlagen: 0 }]);
   });
 });
 

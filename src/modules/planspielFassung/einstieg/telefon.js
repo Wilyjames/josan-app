@@ -20,9 +20,10 @@ export function fensterFolgen(el, w = typeof window === "undefined" ? null : win
   if (!el || !v) return () => {};
   const messen = () => {
     if (v.scale > 1.01) return;   // zoom à deux doigts : le cadre ne suit pas, sinon il rétrécirait
-    el.style.setProperty("--psf-hoch", `${v.height / 16}rem`);
-    el.style.setProperty("--psf-oben", `${v.offsetTop / 16}rem`);
-    el.classList.toggle("psf-tastatur", w.innerHeight - v.height > 120);
+    const hoch = v.height, oben = v.offsetTop, ganz = w.innerHeight;   // tout lire avant d'écrire : chaque lecture après une écriture recalcule toute l'app (280 ms sur un téléphone lent)
+    el.style.setProperty("--psf-hoch", `${hoch / 16}rem`);
+    el.style.setProperty("--psf-oben", `${oben / 16}rem`);
+    el.classList.toggle("psf-tastatur", ganz - hoch > 120);
   };
   messen();
   v.addEventListener("resize", messen);

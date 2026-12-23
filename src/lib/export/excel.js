@@ -118,6 +118,8 @@ async function baueUndLade({ titel = "Export", untertitel = "", blaetter = [] },
     const spalten = bl.kopf.length;
     const ws = wb.addWorksheet(blattName(bl.name, vergeben, titel), {
       views: [{ state: "frozen", ySplit: 4 }],
+      // A6 23.12 : à l'impression, 12 colonnes sortaient coupées sur trois feuilles et l'en-tête manquait dès la deuxième page.
+      pageSetup: { paperSize: 9, orientation: spalten > 6 ? "landscape" : "portrait", fitToPage: true, fitToWidth: 1, fitToHeight: 0, printTitlesRow: "1:4" },
     });
     ws.columns = bl.kopf.map((_, i) => ({ width: (bl.breiten && bl.breiten[i]) || (i === 0 ? 30 : 16) }));
 

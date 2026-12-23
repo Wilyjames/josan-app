@@ -10,7 +10,7 @@
 //  horloge, ni magasin, ni reseau. L argent d une depense = `betragDerAnfrage`
 //  (le meme juge que le Verbrauch) ; seules les depenses LIBEREES comptent.
 // ============================================================
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag } from "../../lib/dates.js"; import { csvFeld } from "../../lib/export/datev.js";
 import { clean } from "../../lib/format.js";
 import { istGenehmigt, betragDerAnfrage, anfrageZeitpunkt } from "./logic.js";
 import { ausgabeTyp, wocheDerAusgabe, wochenSollIst, AUSGABE_TYP_WORT } from "./wochenPrognose.js";
@@ -148,10 +148,11 @@ export function kraftstoffBuchhaltung({ anfragen = [], weeks = [], klassen = {},
 // ------------------------------------------------------------
 //  L EXPORT CSV (separateur « ; », decimales a virgule — Excel allemand).
 // ------------------------------------------------------------
+/** Le mot de l'écran, aussi dans le fichier (A6 23.12 : le CSV sortait « im_rahmen », « nicht_berechnet »). */
+export const WOCHE_STATUS_WORT = Object.freeze({ im_rahmen: "im Rahmen", offen: "offen", erklaert: "erklärt", ohne_prognose: "ohne Prognose", nicht_berechnet: "Prognose nicht berechnet" });
 const zelle = (v) => {
   if (v == null) return "";
-  const s = typeof v === "number" ? String(v).replace(".", ",") : String(v);
-  return /[;"\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return typeof v === "number" ? String(v).replace(".", ",") : csvFeld(v);   // A6 23.12 : LE csvFeld de la maison (un « Grund » qui commence par « = » n'est pas une formule)
 };
 const zeileCsv = (xs) => xs.map(zelle).join(";");
 
@@ -170,8 +171,9 @@ export function buchhaltungCsv(buch) {
     "Ist nicht zugeordnet EUR", "Abweichung EUR", "Abweichung %", "Status", "Begründung", "Begründet von", "Begründet am"]));
   for (const w of (buch && buch.wochen) || []) {
     const b = w.begruendung || {};
-    z.push(zeileCsv([w.weekTag, w.soll, w.toleranzProzent, w.grenze, w.ist.plan, w.ist.punktuell, w.ist.nicht_zugeordnet,
-      w.abweichungEur, w.abweichungPz, w.status, b.text || "", b.von || "", b.am || ""]));
+    const offen = w.nichtBerechnet || w.mitPrognose === false;   // A6 23.12 : comme l'écran (« — ») : une prévision non calculée n'est pas 0 €
+    z.push(zeileCsv([w.weekTag, offen ? "" : w.soll, w.toleranzProzent, offen ? "" : w.grenze, w.ist.plan, w.ist.punktuell, w.ist.nicht_zugeordnet,
+      w.nichtBerechnet ? "" : w.abweichungEur, w.nichtBerechnet ? "" : w.abweichungPz, WOCHE_STATUS_WORT[w.status] || w.status, b.text || "", b.von || "", b.am || ""]));
   }
   return z.join("\r\n") + "\r\n";
 }

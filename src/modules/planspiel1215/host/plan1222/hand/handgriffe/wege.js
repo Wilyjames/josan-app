@@ -121,7 +121,7 @@ export const belegungAendern = { ...HAUS, art: ART.belegungAendern, titel: "Bele
     if (!l.haus || !l.person) return "Diese Belegung gibt es nicht mehr.";
     const n = patch(w), da = Object.keys(n);
     if (!da.length) return "Es ist nichts zu ändern angegeben.";
-    if (n.bis === "" && l.bis) return "Ein gesetzter Auszug wird im Schirm « Unterkunft » zurückgenommen.";
+    if (n.bis === "" && l.bis) return "Ein gesetzter Auszug wird im Schirm „Unterkunft“ zurückgenommen.";
     return da.every((k) => n[k] === l[k]) ? "Die Belegung steht schon so." : "";
   },
   satz: (w, l) => { const n = patch(w), t = []; if ("von" in n) t.push(`ab ${datum(n.von)}`); if ("bis" in n) t.push(`bis ${datum(n.bis)}`); if ("bett" in n) t.push(n.bett ? bettWort(n.bett) : "Bett frei wählbar"); return `${(l && l.person) || "Die Belegung"} in ${(l && l.haus) || "der Unterkunft"}: neu ${t.join(", ")}.${bisher(l)}${verloren(n, l)}${mitAchtung(l)}`; },

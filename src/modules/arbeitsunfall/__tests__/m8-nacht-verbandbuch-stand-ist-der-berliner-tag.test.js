@@ -9,7 +9,7 @@ const stand = (dok) => dok.meta.find((m) => m[0] === "Stand")[1];
 describe("Verbandbuch-PDF · le jour imprimé est celui de Berlin", () => {
   it("00:30 à Berlin le 21.11 (23:30Z le 20.11) : Stand et nom de fichier disent le 21", async () => {
     const dok = await verbandbuchPdf([], { erzeuge: vi.fn(async () => true), jetzt: new Date("2026-11-20T23:30:00Z") });
-    expect(stand(dok)).toBe("2026-11-21");
+    expect(stand(dok)).toBe("21.11.2026");   // A6 23.12 : le jour de Berlin, écrit à l'allemande
     expect(dok.dateiname).toBe("Verbandbuch_2026-11-21.pdf");
   });
   it("01:30 à Berlin en été (23:30Z la veille) : le jour de Berlin aussi", async () => {

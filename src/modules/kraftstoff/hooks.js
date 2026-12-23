@@ -9,10 +9,10 @@ import { useMemo, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { planungRepository, wochenLesen } from "../../data/repositories/planung.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 import { dayDate, today0 } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js"; import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
-import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme, FUELREQ_KEY } from "./repository.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";   // Z1 audit-fix 13.12 : Leitstand lu / non lu (modèle fuhrpark/hooks.js leseFehler)
+import { kraftstoffRepository, kraftstoffKorrektur, kraftstoffAusnahme, FUELREQ_KEY } from "./repository.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js";   // Z1 audit-fix 13.12 : Leitstand lu / non lu (modèle fuhrpark/hooks.js leseFehler)
 import { schichtWaehlbar, schichtWochenImFenster, schichtAuswahl } from "./logic.js";
 // Bloc 17 : « une Tank-Anfrage ne peut être créée que pour une Schicht
 // CONFIRMÉE » — l'état Bestätigung voyage avec chaque Schicht proposée.
@@ -41,7 +41,7 @@ export function useKraftstoff(me) {
     queryFn: () => kraftstoffRepository.uebersicht(maId),
     enabled: !!maId,
   });
-  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] };
+  const daten = q.data || { anfragen: [], bewegungen: [], saldo: 0, chats: [], lohnabzuege: [] }; const gefallen = !!useLeseFehler(FUELREQ_KEY);   // MA-3 23.12 : nicht gelesen ≠ 0,00 €
   const wartendN = useSyncExternalStore(wartendAbonnieren, wartendVersion, wartendVersion);   // BA-05 : une demande mise en file hors ligne redessine TOUTES les listes
   const schlange = useSyncExternalStore(aufSchreiben, () => neueInDerSchlange("state:fuelreq", "anfragen", "clientRequestId"), () => "");   // MA-TELEFON 23.12 : ce que la file garde vraiment
 
@@ -49,7 +49,7 @@ export function useKraftstoff(me) {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
-      laedt: q.isLoading,
+      laedt: q.isLoading, gefallen,
       anfragen: wartendeMarkieren(mitWartenden(maId, daten.anfragen), schlange),
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
@@ -103,7 +103,7 @@ export function useKraftstoff(me) {
       }, belegTeilHinzufuegen: async (args) => { const r = await kraftstoffRepository.belegTeilHinzufuegen({ ...args, maId, akteur: maName || "Mitarbeiter" }); refresh(); queryClient.invalidateQueries({ queryKey: ["notifications"] }); return r; },   // M9 (01.12) kraftstoff-mehrere-belege (hier : un Teilbeleg de plus, clé kraftstoff:mehrere_belege_1201, AUS)
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [maId, maName, q.data, q.isLoading, wartendN, schlange]);
+  }, [maId, maName, q.data, q.isLoading, gefallen, wartendN, schlange]);
 }
 
 function mitRelesen(opt, refresh) { const g = opt && opt.geschrieben; return { ...opt, geschrieben: (w) => { refresh(); if (typeof g === "function") g(w); } }; } export function useFahrzeuge() {   // R3.4 (mitRelesen) : la relecture part dès l'écriture, en fond

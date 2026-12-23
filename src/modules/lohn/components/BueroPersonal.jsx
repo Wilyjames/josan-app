@@ -288,7 +288,7 @@ export default function BueroPersonal({ sd, drole, toast = null, mutiere = null,
               title={tt("Setzt das Austrittsdatum (leer = heute). Die Fiche bleibt, der letzte Monat wird abgerechnet.")}
               onClick={austreten}>{tt("Austreten")}</button>}
             {loeschbar && loeschGrund === null && <button className="btn-ghost" disabled={laeuft} onClick={() => setLoeschGrund("")}
-              title={tt("Weiche Löschung : die Person verschwindet aus dem Büro-Personal und ab diesem Monat aus dem Büro-Lohn ; wiederherstellbar.")}>{tt("Löschen")}</button>}
+              title={tt("Weiche Löschung: die Person verschwindet aus dem Büro-Personal und ab diesem Monat aus dem Büro-Lohn; wiederherstellbar.")}>{tt("Löschen")}</button>}
             <button className="btn-ghost" disabled={laeuft} onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
           </div>
           {loeschbar && loeschGrund !== null && <div className="hint" role="group" data-anker="lohn.buero-personal.loeschen" style={{ marginTop: 8 }}>

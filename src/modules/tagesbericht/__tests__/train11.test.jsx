@@ -93,7 +93,7 @@ describe("A1 · Mein › Tag : Urlaub, Krank, Schulung (+ Feiertag) replient la 
     expect(t).toContain("Bereits Geschriebenes bleibt gespeichert.");
     expect(t).not.toContain("tb-funktion");
     expect(t).not.toContain("Erledigt — was genau?");
-    expect(t).not.toContain("Für diesen Tag sind keine Aufgaben hinterlegt.");
+    expect(t).not.toContain("In deinem Tagesbericht gibt es für diesen Tag keine eigenen Aufgabenfelder.");
     expect(D.geschrieben).toEqual([]);
     // le statut reste choisissable (pour rouvrir par un statut de travail)
     expect(t).toMatch(/role="radiogroup"/);

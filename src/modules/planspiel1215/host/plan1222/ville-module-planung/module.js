@@ -98,7 +98,7 @@ const PLANUNG = [
       teil("Abdeckung", async () => {
         const [weeks, sd, verf, antraege, qualis, n] = await Promise.all([p.wochen(heute), p.stammdaten(), p.verf(), p.antraege(), p.qualis(), nachweisQuellen(p)]);
         const [{ bedarfsprognose }, { abdeckung4Wochen }, { abdeckungBefund }] = await Promise.all([import("../../../../../lib/bedarfsprognose.js"), import("../../../../zwillingRegler/etape6/vorausblick.js"), import("../../../../zwillingRegler/verhalten/appZwilling.js")]);
-        return abdeckungBefund({ abdeckung: abdeckung4Wochen(bedarfsprognose({ weeks, sd, verf, antraege, qualis, schulungen: n.schulungen, maDokumente: n.maDokumente, dokumentTypen: n.dokumentTypen, projekte: null, jetzt })) });
+        return abdeckungBefund({ abdeckung: abdeckung4Wochen(bedarfsprognose({ weeks, sd, verf, antraege, qualis, schulungen: n.schulungen, maDokumente: n.maDokumente, dokumentTypen: n.dokumentTypen, maFunktionen: n.maFunktionen, projekte: null, jetzt })) });
       }),
       teil("Nächste Woche", async () => {
         const b = await bestaetigung(p, heute);

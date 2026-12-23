@@ -5,7 +5,7 @@
 //                 tun : "ja" | "nein" (un ordre qui attend un Ja) · "einspruch" (un ordre qui part seul) · "nein" (une simple proposition ; « ja » si C2-BLOCKADEN le permet : zusatzGeste)
 //    app → page : { kanal, v: 1, art: "antwort-stand", ruf, gelesen: true, um: ISO, lohn, gruppen: [GRUPPE] }
 //                 { kanal, v: 1, art: "antwort-stand", ruf, gelesen: false, satz }          jamais une liste vide à la place d'une lecture ratée
-//      GRUPPE   : { k, thema, status, anzahl, mindestens, seit, bis, wer: [profil lisible], darf: [tun], rueck, grenze, ort: { pfad, name } | null }
+//      GRUPPE   : { k, thema, status, anzahl, mindestens, seit, bis, wer: [profil lisible], darf: [tun], entscheidet? (« Das entscheidet: … », seulement si darf est vide faute de droit), rueck, grenze, ort: { pfad, name } | null }
 //    app → page : antwort(ruf, "offen"|"zu"|"ganz"|"teilweise"|"nichts"|"abgelehnt", satz)  la suite de la feuille (geste/vertrag.js)
 //  Une question = un sujet dans un état : 94 fois « Dokument anfordern » est UNE question. La page ne reçoit aucun nom de personne : ils sont dans la feuille.
 // ============================================================
@@ -40,7 +40,7 @@ export function fragenAus(listen, { gesteVon = () => null, zustaendig = null, zu
   let lohn = 0; const gruppen = [];
   for (const status of ["einspruch_frist", "wartet_ja", "vorschlag"]) {
     const roh = L(listen[status]), l = roh.filter((a) => a && !istLohnAblauf(a.ablauf)); lohn += roh.length - l.length;
-    for (const x of (auftraegeGruppieren(l, gesteVon) || { gruppen: [] }).gruppen) gruppen.push({ ...x, mindestens: gekappt(roh.length), g: gesteVon(x.geste), darf: moeglich(status, gesteVon(x.geste) || {}, zusatz(x.auftraege[0])), wer: werVon(x.auftraege, zustaendig), seit: x.auftraege.map((a) => a.erstellt_am).filter(Boolean).sort()[0] || null });
+    for (const x of (auftraegeGruppieren(l, gesteVon) || { gruppen: [] }).gruppen) gruppen.push({ ...x, mindestens: gekappt(roh.length), g: gesteVon(x.geste), darf: meine(x).length ? moeglich(status, gesteVon(x.geste) || {}, zusatz(meine(x)[0])) : [], wer: werVon(x.auftraege, zustaendig), seit: x.auftraege.map((a) => a.erstellt_am).filter(Boolean).sort()[0] || null });
   }
   return { gruppen, lohn };
 }
@@ -50,14 +50,18 @@ export function werVon(auftraege, zustaendig) {
   return (p.length ? p : ["chefin"]).map((k) => DROLE_LABEL[k] || k);
 }
 export const WARUM = Object.freeze({ aus: "Die Ausführung des Zwillings ist in der App ausgeschaltet.", 55000: "Die Ausführung des Zwillings ist am Server aus.", 42501: "Für dein Profil ist das nicht offen.", FREIGABE: "Für dein Profil ist das nicht offen." });
+/** zwilling:ja_nur_zustaendige_1223 : les ordres de la question que CETTE personne peut décider ; clé éteinte : tous. */
+export const meine = (x) => L(x && x.auftraege).filter((a) => a.darf_entscheiden !== false);
+/** « Das entscheidet: … » quand aucun ordre de la question n'est à elle ; sinon "". */
+export const entscheidetSatz = (x) => { const l = L(x && x.auftraege); return l.length && !meine(x).length ? l.map((a) => a.entscheidet).find(Boolean) || "" : ""; };
 /** Le résultat de `lesen` (tun.js) → le message pour la page. `darf` faux (sans planspiel.simulieren) : les questions se lisent, sans réponse, et la raison est dite. */
 export function standNachricht(r, ruf, um, darf = true) {
   const kopf = { kanal: KANAL, v: VERSION, art: "antwort-stand", ruf: text(ruf, 80) };
   if (!r || !r.gelesen) return { ...kopf, gelesen: false, satz: WARUM[r && r.code] || "" };
   return { ...kopf, gelesen: true, um: new Date(um).toISOString(), lohn: r.lohn, gruppen: r.gruppen.map((x) => ({
-    k: x.id, status: x.status, anzahl: x.anzahl, mindestens: x.mindestens, seit: x.seit, bis: x.bis, wer: x.wer, darf: darf ? x.darf : [], rueck: !!(x.g && x.g.rueckgaengig),
+    k: x.id, status: x.status, anzahl: x.anzahl, mindestens: x.mindestens, seit: x.seit, bis: x.bis, wer: x.wer, darf: darf ? x.darf : [], ...(entscheidetSatz(x) ? { entscheidet: entscheidetSatz(x) } : {}), rueck: !!(x.g && x.g.rueckgaengig),
     thema: x.auftraege.some((a) => istAbwesenheit(a.ablauf, a.schritt, a.geste)) ? "Schritt einer Abwesenheit" : x.thema,
-    grenze: !darf ? NUR_ANSEHEN : x.status === "vorschlag" && !x.darf.includes("ja") ? (x.g && x.g.deckelGrund) || (x.g ? gesteGrenzeText(x.g) : "") : "", ort: ortVon(x.auftraege[0].ablauf) || ortMehr(x.auftraege[0].ablauf) })) };
+    grenze: entscheidetSatz(x) || (!darf ? NUR_ANSEHEN : x.status === "vorschlag" && !x.darf.includes("ja") ? (x.g && x.g.deckelGrund) || (x.g ? gesteGrenzeText(x.g) : "") : ""), ort: ortVon(x.auftraege[0].ablauf) || ortMehr(x.auftraege[0].ablauf) })) };
 }
 /** Un module que la table de Z1 ne nomme pas, et dont l'écran est sûr. */
 const ortMehr = (ablauf) => (/^D4\.verwaltung\./.test(String(ablauf || "")) ? { pfad: "/dokumente", name: "Dokumente" } : null);

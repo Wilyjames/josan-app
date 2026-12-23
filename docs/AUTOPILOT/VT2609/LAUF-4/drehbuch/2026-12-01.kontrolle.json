@@ -84,7 +84,7 @@
      "grund": "G0",
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
-     "erwartung": "G0 : le motif est posé par la porte (ENTFALLEN_SCHICHT_STORNIERT, src/modules/antraege/repository.js:1522)"
+     "erwartung": "G0 : le motif est posé par la porte (ENTFALLEN_SCHICHT_STORNIERT, src/modules/antraege/repository.js:1524)"
     },
     {
      "porte": "sonstigeAntraegeRepository.schichtenAbgleichen",
@@ -274,7 +274,7 @@
      "grund": "G4",
      "bedeutung": "Protokoll-Tor: es macht nichts rückgängig, es SCHREIBT NIEDER, dass der Bildschirm abgelehnt hat — und trägt den berechneten Grund in seine Verlauf-Zeile",
      "ergebnis": "ok",
-     "erwartung": "G4 : le motif est facultatif, la porte pose ENTFALLEN_SCHICHT_STORNIERT à défaut (src/modules/antraege/repository.js:1469)"
+     "erwartung": "G4 : le motif est facultatif, la porte pose ENTFALLEN_SCHICHT_STORNIERT à défaut (src/modules/antraege/repository.js:1471)"
     },
     {
      "porte": "sonstigeAntraegeRepository.schichtStorniert",
@@ -839,7 +839,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    }
   },
   {
@@ -934,7 +934,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat ist bereits eingetragen.",
-      "quelle": "src/modules/unterkunft/repository.js:2108"
+      "quelle": "src/modules/unterkunft/repository.js:2111"
      },
      "gelesen": "un seul candidat actif pour m05, B07 et le 2026-12-02 : le second appel trouve le candidat déjà là et se fait refuser"
     },
@@ -988,7 +988,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    },
    "nach": [
     "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
@@ -1072,7 +1072,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
@@ -1177,7 +1177,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1514 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle"
@@ -1204,7 +1204,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Schritt zurück braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/entscheidung.js:1139"
+    "quelle": "src/modules/unterkunft/entscheidung.js:1141"
    },
    "lesen": [
     {
@@ -1226,7 +1226,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Schritt zurück braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/entscheidung.js:1139"
+     "quelle": "src/modules/unterkunft/entscheidung.js:1141"
     }
    ],
    "deckt": [
@@ -1245,7 +1245,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:944 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle"
@@ -1337,7 +1337,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Schritt ist bereits gesetzt.",
-      "quelle": "src/modules/unterkunft/entscheidung.js:1140"
+      "quelle": "src/modules/unterkunft/entscheidung.js:1142"
      },
      "gelesen": "une seule étape gebucht et une seule entrée dans schritte : le second appel trouve l'étape déjà posée et se fait refuser"
     },
@@ -1391,7 +1391,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:944 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -1470,7 +1470,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:944 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -1570,7 +1570,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:944 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
@@ -2618,7 +2618,7 @@
      "grund": "V1",
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "ok",
-     "erwartung": "V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant"
+     "erwartung": "V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1819) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant"
     }
    ],
    "deckt": [
@@ -2631,7 +2631,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LIVE RIGHT REMOVED (V1) de sonstigeAntraegeRepository.schichtenAbgleichen : V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant",
+   "text": "LIVE RIGHT REMOVED (V1) de sonstigeAntraegeRepository.schichtenAbgleichen : V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1819) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant",
    "rezept": {
     "schirm": "Anträge",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtenAbgleichen : ansicht « aucune », chemin « Anträge › ouverture de la vue (geste de fond, aucun bouton) »"
@@ -2691,7 +2691,7 @@
      "grund": "V1",
      "bedeutung": "Keine Rechteprüfung vorhanden: es gibt nichts, was lebendig bleiben müsste (siehe WRONG ACTOR)",
      "ergebnis": "ok",
-     "erwartung": "V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant"
+     "erwartung": "V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1819) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant"
     }
    ],
    "deckt": [
@@ -2704,7 +2704,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "LIVE RIGHT REMOVED (V1) de sonstigeAntraegeRepository.schichtStorniert : V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1817) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant",
+   "text": "LIVE RIGHT REMOVED (V1) de sonstigeAntraegeRepository.schichtStorniert : V1 : la porte ne juge aucun droit (ohneWache, src/modules/antraege/repository.js:1819) ; le droit retiré à l'Einsatzleitung ne change rien ici, la cascade passe comme avant",
    "rezept": {
     "schirm": "Plan",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche sonstigeAntraegeRepository.schichtStorniert : ansicht « aucune », chemin « Plan › une case › Schicht stornieren (cascade, aucun écran propre) »"
@@ -2932,7 +2932,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Entfernen braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:2144"
+    "quelle": "src/modules/unterkunft/repository.js:2147"
    },
    "lesen": [
     {
@@ -2954,7 +2954,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Entfernen braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:2144"
+     "quelle": "src/modules/unterkunft/repository.js:2147"
     }
    ],
    "deckt": [
@@ -3062,7 +3062,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat wurde bereits entfernt.",
-      "quelle": "src/modules/unterkunft/repository.js:2151"
+      "quelle": "src/modules/unterkunft/repository.js:2154"
      },
      "gelesen": "un seul retrait et une seule ligne unterkunft_kandidat_entfernt : le second appel trouve entfernt déjà posé et se fait refuser"
     },
@@ -3250,7 +3250,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Kandidat wurde bereits entfernt.",
-    "quelle": "src/modules/unterkunft/repository.js:2151",
+    "quelle": "src/modules/unterkunft/repository.js:2154",
     "werte": [
      {
       "was": "collision du magasin",
@@ -3290,7 +3290,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Kandidat wurde bereits entfernt.",
-     "quelle": "src/modules/unterkunft/repository.js:2151",
+     "quelle": "src/modules/unterkunft/repository.js:2154",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -3691,7 +3691,7 @@
     "anker": [
      "unterkunft-entscheidung.fall.schritt.weiter"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:942 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:944 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.schrittSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › étape suivante / étape précédente »"
    },
    "nach": [
     "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",

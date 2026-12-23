@@ -151,21 +151,21 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
             : <div className="okrow warte">{fzI("🪪")}<span>{tt("Führerschein")}: <b>{tt(fs.label)}</b> — {tt("Übernahme nicht möglich")}</span></div>)}
 
           <section className="jf-ab"><h4>1 {ABSCHNITT_1.titel}</h4>
-            {zeile(ABSCHNITT_1.datum, zeitAn ? <><DatumZeitFeld value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} /><span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></> : <b>{zeitText(new Date(offenSeit).toISOString())}</b>)}
-            {zeitAn && nachtrag && zeile("Begründung für die nachträgliche Erfassung", <input className="inp" value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} />)}
-            {zeile(ABSCHNITT_1.ort, <input className="inp" value={f.uebergabeort} onChange={(e) => setze("uebergabeort", e.target.value)} />)}
-            {uebernahme && zeile(ABSCHNITT_1.rueckgabe, <DatumZeitFeld value={f.rueckgabeGeplant} onChange={(e) => setze("rueckgabeGeplant", e.target.value)} />)}
-            {zeile(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber, maVorgabe ? <b>{maVorgabe.name}</b> : <><input className="inp" list="jf-ma" value={maName} onChange={(e) => setMaName(e.target.value)} /><datalist id="jf-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>{clean(maName) && !ma && <span className="hint orange">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</>, "jf-ma")}
-            {zeile(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person", <input className="inp" value={f.uebergeber} placeholder={tt("Name")} onChange={(e) => setze("uebergeber", e.target.value)} />)}
+            {zeile(ABSCHNITT_1.datum, zeitAn ? <><DatumZeitFeld aria-label={tt(ABSCHNITT_1.datum)} value={zeitLokal} max={isoNachLokal(new Date(offenSeit + 5 * 60000).toISOString())} onChange={(e) => setZeitLokal(e.target.value)} /><span className="hint">{tt(zeitLokal ? "Nachträglich erfasst — Erfassung und angegebene Zeit werden beide gespeichert." : "Leer = jetzt.")}</span></> : <b>{zeitText(new Date(offenSeit).toISOString())}</b>)}
+            {zeitAn && nachtrag && zeile("Begründung für die nachträgliche Erfassung", <input className="inp" aria-label={tt("Begründung für die nachträgliche Erfassung")} value={zeitGrund} onChange={(e) => setZeitGrund(e.target.value)} />)}
+            {zeile(ABSCHNITT_1.ort, <input className="inp" aria-label={tt(ABSCHNITT_1.ort)} value={f.uebergabeort} onChange={(e) => setze("uebergabeort", e.target.value)} />)}
+            {uebernahme && zeile(ABSCHNITT_1.rueckgabe, <DatumZeitFeld aria-label={tt(ABSCHNITT_1.rueckgabe)} value={f.rueckgabeGeplant} onChange={(e) => setze("rueckgabeGeplant", e.target.value)} />)}
+            {zeile(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber, maVorgabe ? <b>{maVorgabe.name}</b> : <><input className="inp" aria-label={tt(uebernahme ? ABSCHNITT_1.empfaenger : ABSCHNITT_1.uebergeber)} list="jf-ma" value={maName} onChange={(e) => setMaName(e.target.value)} /><datalist id="jf-ma">{(mitarbeiter || []).map((m) => <option key={m.id} value={m.name} />)}</datalist>{clean(maName) && !ma && <span className="hint orange">{tt("Nicht in der Mitarbeiterliste — bitte einen Namen aus der Liste wählen.")}</span>}</>, "jf-ma")}
+            {zeile(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person", <input className="inp" aria-label={tt(uebernahme ? ABSCHNITT_1.uebergeber : "Empfangende Person")} value={f.uebergeber} placeholder={tt("Name")} onChange={(e) => setze("uebergeber", e.target.value)} />)}
           </section>
 
           <section className="jf-ab"><h4>2 {ABSCHNITT_2.titel}</h4>
             {zeile(ABSCHNITT_2.kennzeichen, <b className="mono">{fahrzeug.kennzeichen}</b>)}
-            {zeile(ABSCHNITT_2.modell, <input className="inp" value={f.modell} onChange={(e) => setze("modell", e.target.value)} />)}
-            {zeile(t.km, <><ZahlFeld className="inp" min="0" nachkomma={0} value={km} onChange={(e) => setKm(e.target.value)} />{letzte && Number(letzte.km) >= 0 && <span className="hint">{fzI("📍")}{tt("Zuletzt eingetragen")}: {letzte.km} km</span>}</>, "jf-km")}
-            {zeile(ABSCHNITT_2.fin, <input className="inp" value={f.fin} onChange={(e) => setze("fin", e.target.value)} />)}
+            {zeile(ABSCHNITT_2.modell, <input className="inp" aria-label={tt(ABSCHNITT_2.modell)} value={f.modell} onChange={(e) => setze("modell", e.target.value)} />)}
+            {zeile(t.km, <><ZahlFeld className="inp" aria-label={tt(t.km)} min="0" nachkomma={0} value={km} onChange={(e) => setKm(e.target.value)} />{letzte && Number(letzte.km) >= 0 && <span className="hint">{fzI("📍")}{tt("Zuletzt eingetragen")}: {letzte.km} km</span>}</>, "jf-km")}
+            {zeile(ABSCHNITT_2.fin, <input className="inp" aria-label={tt(ABSCHNITT_2.fin)} value={f.fin} onChange={(e) => setze("fin", e.target.value)} />)}
             {zeile(ABSCHNITT_2.tank, <div className="jf-reihe" role="radiogroup" aria-label={ABSCHNITT_2.tank}>{TANK_KRANZ.map(([v, l]) => <label key={v} className="jf-kreuz"><input type="radio" name="jf-tank" checked={tank === v} onChange={() => setTank(v)} /><span>{l}</span></label>)}</div>, "jf-tank")}
-            {zeile(ABSCHNITT_2.schluessel, <ZahlFeld className="inp jf-kurz" min="0" nachkomma={0} value={f.schluesselAnzahl} onChange={(e) => setze("schluesselAnzahl", e.target.value)} />)}
+            {zeile(ABSCHNITT_2.schluessel, <ZahlFeld className="inp jf-kurz" aria-label={tt(ABSCHNITT_2.schluessel)} min="0" nachkomma={0} value={f.schluesselAnzahl} onChange={(e) => setze("schluesselAnzahl", e.target.value)} />)}
           </section>
 
           <section className="jf-ab"><h4>3 {t.zustand}</h4><p className="jf-hinweis">{ABSCHNITT_3.hinweis}</p>
@@ -182,10 +182,10 @@ export default function JosanProtokollSheet({ fahrzeug, fp, mitarbeiter = [], we
           </section>
 
           <section className="jf-ab"><h4>5 {ABSCHNITT_5.titel}</h4>
-            <textarea className="inp ta" rows={3} value={f.bemerkungen} onChange={(e) => setze("bemerkungen", e.target.value)} />
+            <textarea className="inp ta" aria-label={tt(ABSCHNITT_5.titel)} rows={3} value={f.bemerkungen} onChange={(e) => setze("bemerkungen", e.target.value)} />
             <div className="jf-reihe"><Kreuz checked={f.keineVorschaeden} onChange={(v) => setze("keineVorschaeden", v)}>{ABSCHNITT_5.keine}</Kreuz>
               <Kreuz checked={f.schaedenDokumentiert} onChange={(v) => setze("schaedenDokumentiert", v)}>{ABSCHNITT_5.dokumentiert}</Kreuz></div>
-            <div className="jf-zeile"><span className="jf-l">{tt("Schadensskizze")}</span><div className="jf-w"><SignaturPad onChange={setSkizze} height={120} /></div></div>
+            <div className="jf-zeile"><span className="jf-l">{tt("Schadensskizze")}</span><div className="jf-w"><SignaturPad onChange={setSkizze} height={120} worte={["Schäden hier einzeichnen", "eingezeichnet"]} /></div></div>
             <label className="jf-zeile" data-anker="jf-fotos"><span className="jf-l">{tt("Fotos")} <span className="hint">{fotos.length}/{FZ_FOTOS_MAX}</span></span>
               <div className="jf-w"><input className="inp" type="file" accept="image/*" multiple disabled={busy || fotos.length >= FZ_FOTOS_MAX} onChange={async (e) => { const liste = [...(e.target.files || [])]; e.target.value = ""; try { const neu = await fotosVorbereiten(liste, fotos); setFotos((a) => [...a, ...neu]); } catch (x) { setFehler(klartextBreit(tt(x.message))); } }} />
                 {fotos.length > 0 && <span className="hint">{fotos.map((x) => x.name).join(" · ")}</span>}</div></label>

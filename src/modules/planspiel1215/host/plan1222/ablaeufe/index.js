@@ -38,11 +38,11 @@ function orteBauen(modelle, punkte, stand) {
   });
 }
 
-export function ablaeufeLesen(quellen = {}, stand = null, { heute, profil = null, freitext = false, quelleText } = {}) {
+export function ablaeufeLesen(quellen = {}, stand = null, { heute, profil = null, freitext = false, quelleText, jaHaengt = false } = {}) {
   const q = quellen || {}, verlauf = da(q.netzVerlauf), messung = da(q.messung), dossiers = da(q.dossiers);
   const modelle = modelleBauen({ modelle: listeAus(da(q.modelle)), stufen: verlauf ? verlauf.stufen : null, funktionNamen: q.funktionNamen || null });
   const traeger = traegerAus(verlauf, heute), ketten = kettenBauen();
-  const D = dossiersLesen({ dossiers, kettenDossiers: listeAus(da(q.kettenDossiers)), ketten: new Map(ketten.map((k) => [k.code, k])), modelle, traeger, stand, heute, profil, freitext, profilBesetzt: q.profilBesetzt || null, funktionNamen: q.funktionNamen || null });
+  const D = dossiersLesen({ dossiers, kettenDossiers: listeAus(da(q.kettenDossiers)), ketten: new Map(ketten.map((k) => [k.code, k])), modelle, traeger, stand, heute, profil, freitext, jaHaengt, profilBesetzt: q.profilBesetzt || null, funktionNamen: q.funktionNamen || null });
   const punkte = D.punkte, haengt = punkte ? punkte.filter((p) => p.zustand !== "gruen") : null;
   const nichtGelesen = [...modelle.nichtGelesen, ...D.nichtGelesen];
   if (!stand) nichtGelesen.push({ quelle: "Stunden der Woche", text: "Stunden der Woche nicht gelesen: der Verzug steht nur in Werktagen." });

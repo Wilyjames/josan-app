@@ -78,3 +78,5 @@ export const ROLLEN_WORT = Object.freeze({
   ...Object.fromEntries(Object.entries(ROLLE_ZU_DROLE).map(([rolle, drole]) => [rolle, DROLE_LABEL[drole] || (drole === "mitarbeiter" ? "Mitarbeiter" : drole)])),
   ...DROLE_LABEL,
 });
+/** Le profil d'une entrée, en mot d'écran (S2) : la même table. */
+export const rolleWort = (r) => ROLLEN_WORT[r] || r;

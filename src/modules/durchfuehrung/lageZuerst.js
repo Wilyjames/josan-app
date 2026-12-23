@@ -1,0 +1,124 @@
+// ============================================================
+//  A2-TERRAIN · 23.12.2026 — INFO-STANDARD (ordre du Chef) : CE QUI COMPTE D'ABORD À LA DURCHFÜHRUNG.
+//
+//  Clé `durchfuehrung:lage_zuerst_1223`, livrée AUS (fiche docs/schalter/durchfuehrung-lage-zuerst-1223.md).
+//  Logique pure : l'écran apporte ce qu'il a déjà lu, rien n'est relu ici.
+//  · UNE CAUSE = UNE LIGNE, et chaque Einsatz ouvert n'est que dans UNE cause : la somme des lignes « à constater »
+//    est le nombre « Noch offen » de l'écran. `eintraege` est la liste exacte derrière le nombre.
+//  · Une réponse que l'app n'a pas se dit ; rien n'est inventé.
+//  Les suites pour la paie sont celles du code d'aujourd'hui : sans constat, une Schicht confirmée compte comme
+//  prévue (lib/woche.js, durchfuehrungStatus) ; non confirmée, elle n'est pas payée ; Krank ET Schicht le même jour
+//  se paient tous les deux (pruefassistent.js, « abwesend_mit_stunden »).
+// ============================================================
+import { schalterAn } from "../../data/backendFlag.js";
+import { DAYS_S, isoDay } from "../../lib/dates.js";
+
+export const LAGE_ZUERST_SCHALTER = "durchfuehrung:lage_zuerst_1223";
+export function lageZuerstAn() { try { return schalterAn(LAGE_ZUERST_SCHALTER) === true; } catch { return false; } }
+
+export const zeilenId = (z) => `${z.name}|${z.schichtKey}`;
+const ZWEI = (n) => String(n).padStart(2, "0");
+const uhr = (x) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(String(x || "").trim()); return m ? { h: +m[1], m: +m[2], text: `${ZWEI(+m[1])}:${m[2]}` } : null; };
+const plusTage = (d, n) => { const x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; };
+
+/** La fin de la Schicht (une nuit finit le lendemain) ; null sans date ou sans heure lisible. */
+export function endeVon(z) {
+  const b = uhr(z && z.bis), a = uhr(z && z.von);
+  if (!b || !(z.datum instanceof Date) || Number.isNaN(z.datum.getTime())) return null;
+  const d = plusTage(z.datum, a && b.h * 60 + b.m <= a.h * 60 + a.m ? 1 : 0);
+  d.setHours(b.h, b.m, 0, 0);
+  return d;
+}
+export const zeitText = (d) => (d ? `${DAYS_S[(d.getDay() + 6) % 7]} ${ZWEI(d.getDate())}.${ZWEI(d.getMonth() + 1)}., ${ZWEI(d.getHours())}:${ZWEI(d.getMinutes())} Uhr` : "");
+export const stundenText = (min) => `${(Math.round(min / 6) / 10).toLocaleString("de-DE")} Std.`;
+/** « Alba, Bruno und 3 weitere » : jamais une personne deux fois. */
+export function namenText(zeilen, max = 2) {
+  const n = [...new Set(zeilen.map((z) => z.name).filter(Boolean))];
+  return n.length <= max + 1 ? n.join(", ").replace(/, ([^,]*)$/, " und $1") : `${n.slice(0, max).join(", ")} und ${n.length - max} weitere`;
+}
+const ortText = (zeilen) => { const o = [...new Set(zeilen.map((z) => z.baustelle).filter(Boolean))]; return o.length === 1 ? o[0] : `${o.length} Baustellen`; };
+const einsaetze = (n) => `${n} ${n === 1 ? "Einsatz" : "Einsätze"}`;
+
+/**
+ *  @param liste      `df.liste` : les Einsätze finis de la semaine, par personne
+ *  @param abwesend   (z) => Antrag | null
+ *  @param statusVon  (z) => { st, grund } | undefined — la Zusage
+ *  @param gesperrt   (z) => bool — mois clos : jamais dans le geste en lot
+ *  @param heute      groupes d'aujourd'hui déjà commencés, pas finis : [{ bi, tag, baustelle, beginn, personen:[{name, da}] }]
+ */
+export function durchfuehrungLage({ liste = [], abwesend = () => null, statusVon = () => null, gesperrt = () => false, heute = [] } = {}) {
+  const offen = liste.filter((z) => z.status !== "durchgefuehrt" && z.status !== "nicht_durchgefuehrt");
+  const topf = { krank: [], frei: [], abgelehnt: [], ohneAntwort: [], zu: [], rest: [] };
+  for (const z of offen) {
+    const a = abwesend(z), s = statusVon(z) || {};
+    if (a) topf[a.typ === "krank" ? "krank" : "frei"].push(z);
+    else if (z.unbestaetigt) topf[s.st === "abgelehnt" ? "abgelehnt" : "ohneAntwort"].push(z);
+    else topf[gesperrt(z) ? "zu" : "rest"].push(z);
+  }
+  const faelle = [];
+  const fall = (id, zeilen, x) => {
+    if (!zeilen.length) return;
+    const enden = zeilen.map(endeVon).filter(Boolean).sort((a, b) => a - b);
+    const minuten = zeilen.reduce((n, z) => n + (Number.isFinite(+z.net) ? +z.net : 0), 0);
+    faelle.push({ id, gruppe: "woche", anzahl: zeilen.length, einheit: "Einsätze", minuten, eintraege: zeilen.map(zeilenId),
+      wen: `${namenText(zeilen)} · ${ortText(zeilen)}`, seit: enden.length ? `beendet seit ${zeitText(enden[0])}` : "Ende der Schicht nicht eingetragen", ...x(minuten) });
+  };
+  fall("krank", topf.krank, (m) => ({ was: `${einsaetze(topf.krank.length)} trotz Krankmeldung noch offen`,
+    warum: "Krankmeldung angenommen, die Schicht steht noch im Plan",
+    folge: topf.krank.every((z) => !z.unbestaetigt) ? `Der Lohn rechnet Krank und Schicht für denselben Tag (${stundenText(m)}), der Monat lässt sich nicht abschließen` : "Die Schicht bleibt ohne Feststellung",
+    tun: { art: "liste", text: "Öffnen und „Nicht durchgeführt“ wählen", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
+  fall("frei", topf.frei, () => ({ was: `${einsaetze(topf.frei.length)} trotz genehmigtem Frei noch offen`,
+    warum: "Urlaub oder Abwesenheit genehmigt, die Schicht steht noch im Plan",
+    folge: "Ohne Klärung zählt der Tag als Arbeit",
+    tun: { art: "liste", text: "Öffnen und klären, wer da war", dran: "Einsatzleitung" }, woher: "aus den genehmigten Anträgen" }));
+  fall("abgelehnt", topf.abgelehnt, (m) => {
+    const g = [...new Set(topf.abgelehnt.map((z) => String((statusVon(z) || {}).grund || "").trim()).filter(Boolean))];
+    return { was: `${einsaetze(topf.abgelehnt.length)} mit einer Absage noch ohne Feststellung`,
+      warum: g.length ? `Absage mit Grund: ${g.map((x) => `„${x}“`).join(", ")}` : "Absage ohne eingetragenen Grund",
+      folge: `${stundenText(m)} bleiben ohne Lohn, auch wenn doch gearbeitet wurde`,
+      tun: { art: "liste", text: "Öffnen und Absage klären", dran: "Einsatzleitung" }, woher: "aus der Bestätigung" };
+  });
+  fall("ohne_antwort", topf.ohneAntwort, (m) => ({ was: `${einsaetze(topf.ohneAntwort.length)} ohne Zusage`,
+    warum: "Die Schicht wurde nie bestätigt", folge: `${stundenText(m)} bleiben ohne Lohn, auch wenn gearbeitet wurde`,
+    tun: { art: "liste", text: "Öffnen und feststellen, wer da war", dran: "Einsatzleitung" }, woher: "aus der Bestätigung" }));
+  fall("rest", topf.rest, (m) => ({ was: `${einsaetze(topf.rest.length)} beendet, Durchführung nicht festgestellt`,
+    warum: "Zugesagt und beendet, niemand hat sie festgestellt", folge: `${stundenText(m)} zählen wie geplant in den Lohn, auch wenn jemand gefehlt hat`,
+    tun: { art: "alle", text: topf.rest.length === 1 ? "Als durchgeführt bestätigen" : `Alle ${topf.rest.length} als durchgeführt bestätigen`, dran: "Einsatzleitung" }, woher: "aus Plan und Bestätigung" }));
+  fall("monat_zu", topf.zu, () => ({ was: `${einsaetze(topf.zu.length)} in einem abgeschlossenen Monat ohne Feststellung`,
+    warum: "Der Monat wurde vorher abgeschlossen", folge: "Jede Änderung ist eine Korrektur und braucht einen Grund",
+    tun: { art: "liste", text: "Öffnen und einzeln mit Grund erfassen", dran: "Einsatzleitung" }, woher: "aus dem Monatsabschluss" }));
+  faelle.sort((a, b) => b.minuten - a.minuten || b.anzahl - a.anzahl);
+
+  const ohne = heute.map((g) => ({ ...g, fehlend: g.personen.filter((p) => !p.da) })).filter((g) => g.fehlend.length);
+  if (ohne.length) {
+    const leute = ohne.flatMap((g) => g.fehlend.map((p) => ({ name: p.name, baustelle: g.baustelle })));
+    const beginn = ohne.map((g) => g.beginn).filter(Boolean).sort()[0];
+    faelle.unshift({ id: "heute_ohne_anwesenheit", gruppe: "jetzt", anzahl: leute.length, einheit: "Personen", minuten: 0, eintraege: [],
+      ziel: { bi: ohne[0].bi, tag: ohne[0].tag }, was: `${leute.length} ${leute.length === 1 ? "Person" : "Personen"} gerade im Einsatz ohne Anwesenheit`,
+      wen: `${namenText(leute)} · ${ortText(leute)}`, seit: beginn ? `Beginn heute, ${beginn} Uhr` : "Beginn nicht eingetragen",
+      warum: "Weder Sakra noch Einsatzleitung hat sie eingetragen", folge: "Fehlt jemand, fällt es erst nach Schichtende auf",
+      tun: { art: "praesenz", text: "Anwesenheit eintragen", dran: "Sakra oder Einsatzleitung" }, woher: "aus der Präsenz-Kontrolle" });
+  }
+  const fertig = liste.length - offen.length;
+  const satz = !liste.length ? "Diese Woche ist noch keine Schicht beendet."
+    : !offen.length ? `Alle ${einsaetze(liste.length)} dieser Woche, die beendet sind, sind festgestellt.`
+      : `${fertig} von ${liste.length} beendeten Einsätzen dieser Woche sind festgestellt, ${offen.length} fehlen noch.`;
+  return { satz, faelle, offen: offen.length, gesamt: liste.length };
+}
+
+/** Les groupes d'aujourd'hui commencés et pas finis, avec qui est constaté (`praesenzVergleich`). */
+export function heuteLaufend(gruppen, datumVon, jetzt = new Date()) {
+  const heuteIso = isoDay(jetzt);
+  return (gruppen || []).flatMap((g) => {
+    const d = datumVon(g.tag);
+    if (!d || ![heuteIso, isoDay(plusTage(jetzt, -1))].includes(isoDay(d))) return [];
+    const da = (g.personen || []).filter((p) => {
+      const a = uhr(p.geplant && p.geplant.von), e = endeVon({ datum: d, von: p.geplant && p.geplant.von, bis: p.geplant && p.geplant.bis });
+      if (!a || !e) return false;
+      const von = new Date(d.getTime()); von.setHours(a.h, a.m, 0, 0);
+      return von <= jetzt && jetzt < e;
+    });
+    return da.length ? [{ bi: g.bi, tag: g.tag, baustelle: g.baustelle, beginn: uhr(da[0].geplant.von).text,
+      personen: da.map((p) => ({ name: p.name, da: !!p.anwesend || !!p.nichtDurchgefuehrt })) }] : [];
+  });
+}

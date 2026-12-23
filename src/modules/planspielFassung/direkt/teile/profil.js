@@ -4,6 +4,7 @@
 import { bauMit } from './glocke.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
 import { wochenTag } from '../profile/woche.js'
+import { lohnVon, offeneVon, wieViel } from '../profile/zaehlen.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NG = 'nicht gelesen'
 const ORT = { einsatzleiter: 'einsatzleitung', projektmanager: 'projektmanager', teamleiter: 'teamleiter', lnb: 'berichte', fuhrpark: 'fuhrpark', verwaltung: 'verwaltung', qm: 'qm', kraftstoff: 'kraftstoff', unterkunft: 'unterkunft', fahrgemeinschaft: 'fahrgemeinschaft', material: 'material', statistiker: 'statistiker', chefin: 'chefin', master: 'administrator', lohn: 'lohn' }
@@ -40,6 +41,8 @@ export function personenVon(p, { konten, gewaehlt }) {
 }
 
 /** Combien de fonctions sont tenues aujourd'hui. Pas lu : dit ; jour sans travail : dit, jamais « 0 von 17 ». */
+/** Fehlt der Träger heute: bis wann. Nie der Grund, nie der Name. Sind alle da oder ist nichts gelesen: null. */
+export const funktionZurueck = (x) => { const w = L(x && x.titular).filter((t) => t && t.abwesend); return w.length && w.length === L(x.titular).length ? { bis: w.map((t) => t.bis || null).some((b) => !b) ? null : w.map((t) => t.bis).sort((a, b) => a.split('.').reverse().join('').localeCompare(b.split('.').reverse().join('')))[0] } : null }
 export function funktionenSatz(l) {
   if (!l.length || l.every((x) => x.heute === NG)) return 'Funktionen: nicht gelesen'
   const ohne = l.filter((x) => !x.vertretung.length).length, zwei = `${ohne} ${ohne === 1 ? 'hat' : 'haben'} keine Vertretung.`
@@ -50,7 +53,7 @@ export function funktionenSatz(l) {
 export const gliedName = (label, fenster, montag) => (fenster && fenster.montag === montag && fenster.vorschau !== true ? `${label} bis jetzt` : label)
 
 export const teil = {
-  name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN', 'GLOCKE'], liefert: ['PROFIL15', 'PROFILE'],
+  name: 'profil', behaelt: true, braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN', 'GLOCKE'], liefert: ['PROFIL15', 'PROFILE'],
   tabellen: ['unterkunft_entscheidungen'],
   async rechne(K) {
     const [D, Q2, RK, EN, ZU] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js'), import('../../../../lib/rechteKatalog.js'), import('../../../../lib/entscheidungen.js'), import('../../../zwillingZustand/zustand.js')])
@@ -64,15 +67,13 @@ export const teil = {
     const ANZ = (r) => { for (const p of D.PROFILE) { const f = L(FILES[p].faelle).find((x) => x.regel === r && /gesamt/.test(x.id)); if (f) return f.anzahl } return null }
     // sans la liste des noms, une cause ne peut pas être nettoyée : elle n'est pas montrée
     const nameAus = (t) => { if (!NAMEN) return null; let s = String(t || ''); for (const n of L(NAMEN)) if (n && s.includes(n)) s = s.split(n).join('eine Person'); return s }
-    // un pas d'Ablauf porte le nombre de pas de son Ablauf (« Schritt 2 von 4 »), pas un nombre de cas : il compte pour un
-    const wieViel = (f) => (f.regel !== 'kette_schritt_wartet' && f.anzahl > 0 ? f.anzahl : 1)
     const ortFuer = (f, p) => ORT_REGEL[f.regel] || ORT[p] || null
     const naechster = MOTM && MOTM.lauf && MOTM.lauf.naechster ? MOTM.lauf.naechster.zeitText : null
 
     const dran = (p) => {
       const alle = FILES[p].faelle; if (!alle) return null
-      const lohn = alle.filter((f) => /^lohn_/.test(f.regel)), je = {}, g = new Map(), top = []
-      const l = alle.filter((f) => !/^lohn_/.test(f.regel) && !f.nichtGemessen).map((f) => ({ f, rang: EN.entscheidungRang(f, jetzt) })).sort((a, b) => b.rang - a.rang || String(a.f.frist || '9').localeCompare(String(b.f.frist || '9')))
+      const lohn = lohnVon(alle), je = {}, g = new Map(), top = []
+      const l = offeneVon(alle).map((f) => ({ f, rang: EN.entscheidungRang(f, jetzt) })).sort((a, b) => b.rang - a.rang || String(a.f.frist || '9').localeCompare(String(b.f.frist || '9')))
       for (const { f } of l) { const e = (je[f.regel] ||= { regel: f.regel, name: f.text, zahl: 0, rot: 0, ort: ortFuer(f, p) }); e.zahl += wieViel(f); if (f.schwere === 'rot') e.rot++ }
       for (const { f, rang } of l) {
         const n = g.get(f.regel) || 0; if (n >= 2) continue
@@ -126,7 +127,7 @@ export const teil = {
           stoerungen: rk ? rk.stoerungen.map((s) => ({ text: s.text, anzahl: s.anzahl, stand: s.stand, zustand: s.zustand })) : [], braucht: rk ? rk.braucht.map((b) => ({ id: b.id, name: b.label, profil: b.profil, text: b.text, zustand: b.zustand })) : [], totzeit: rk ? rk.totzeit : null, naechsterBlick: `Nächster Durchgang des Zwillings: ${naechster || NG}`,
         },
         massnahmen: L(me.massnahmen).map((x) => ({ text: x.text, fall: x.fall, wo: GES.has(x.regel) || /^lohn/.test(x.regel) ? null : x.wo, anzahl: x.anzahl, anzahlText: x.anzahlText, stunden: std(x.stunden), stundenText: x.stundenText, grund: x.grund, fenster: fenster(x.ziel), geste: x.faelle && x.faelle[0] ? x.faelle[0].geste : null, objekte: GES.has(x.regel) ? [] : ohneDoppel(L(x.faelle).map((f) => { const y = /_(\d+)_(\d+)_\d+$/.exec(f.id); return y ? `schicht:${y[1]}-${y[2]}` : objAus({ id: f.id }) }).filter(Boolean)).slice(0, 12) })),
-        hebel: k.hebel.map((h) => ({ text: h.text, stufe: h.stufe ? h.stufe.stufe : null, stufeText: h.stufe ? h.stufe.text : null })), erledigt: me.erledigt, dran: d, last: me.last ? { eigen: me.last.eigen, alle: me.last.alle, heute: me.last.heute } : null,
+        hebel: k.hebel.map((h) => ({ text: h.text, stufe: h.stufe ? h.stufe.stufe : null, stufeText: h.stufe ? h.stufe.text : null })), erledigt: me.erledigt, dran: d, last: me.last ? { eigen: me.last.eigen, alle: me.last.alle, heute: me.last.heute, uebernommen: me.last.uebernommen ?? null, abgegeben: me.last.abgegeben ?? null, von: L(me.last.von), an: me.last.an || null, bis: me.last.bis || null, stand: me.last.stand || null } : null,
         ansichten: [...Q2.fensterVon(p)].map((a) => ({ id: a, name: fenster(a) })), module: k.module.map((x) => ({ id: x.id, name: x.label, fenster: fenster(x.ansicht) })),
       }
     })
@@ -139,7 +140,7 @@ export const teil = {
     aus.push({ ...LEER, id: 'sakra', name: 'Sakra', ort: 'sakra', rolle: 'Spricht mit Mitarbeitern und Büro.', personen: { text: 'Assistent der App' }, vertretung: { profil: null, name: null, text: 'keine' }, zahlen: [N('Im Gebäude', nSa, 'Einträge', 'Sakra')],
       gebaeude: haus(sakra), regelkreisHinweis: 'Sakra ist kein Büro-Profil und hat keinen Regelkreis.', dranHinweis: 'Sakra hat keine eigene Liste.' })
 
-    const fun = PM.chefin.funktionen.funktionen.map((x) => ({ id: x.id, name: x.label, profil: x.abteilung, abteilung: x.abteilungText, traeger: L(x.titular).map((q) => q.name), vertretung: L(x.vertretung).map((q) => q.name), heute: x.zustandText, naechsteLuecke: x.naechsteLuecke }))
+    const fun = PM.chefin.funktionen.funktionen.map((x) => ({ id: x.id, name: x.label, profil: x.abteilung, abteilung: x.abteilungText, traeger: L(x.titular).map((q) => q.name), vertretung: L(x.vertretung).map((q) => q.name), heute: x.zustandText, naechsteLuecke: x.naechsteLuecke, zurueck: funktionZurueck(x) }))
     return { PROFIL15: aus, PROFILE: {
       stand: jetzt.toISOString(), gerechnetFuer: jetzt.toISOString(), heute: K.heute, kw: KW, anzahl: aus.length, engpass: eng ? { bahnhof: 'g' + eng.nr, name: eng.label, stunden: eng.stunden } : null,
       summe: STUNDE.summe ? { stunden: S.stunden, verloren: S.verlust, unterwegs: S.offen } : null, listen: gelesen ? 'gelesen' : NG,

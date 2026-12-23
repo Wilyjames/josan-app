@@ -537,6 +537,8 @@ export const monthLabel=(mk)=>{const m=/^(\d{4})-(\d{1,2})$/.exec(String(mk==nul
   if(!m)return"";
   const mo=Number(m[2]);if(mo<1||mo>12)return"";
   return formatFuer(activeLocale(),{month:"long",year:"numeric"}).format(new Date(Number(m[1]),mo-1,1));};
+/** « 2026-12 » (ou une date) → « 12.2026 », sans langue ; illisible : tel quel. */
+export const monatZahl=(mk)=>{const m=/^(\d{4})-(\d{2})/.exec(String(mk==null?"":mk).trim());return m?`${m[2]}.${m[1]}`:String(mk==null?"":mk);};
 export function quartalLabel(data){if(!data?.weeks?.length)return"";
   const set=new Set();
   data.weeks.forEach(w=>{const m=revDate(w.monday);if(!m)return;
@@ -690,9 +692,9 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
 //  changement d'heure bouge, et c'est précisément là qu'elle doit bouger.
 // ============================================================
 export function minutenSeitBasis(basis, tage, minuten) {
-  // r3638 TEMPO (Profil Deploy dates.js:646) : même basis (texte), mêmes jours, mêmes minutes → même nombre.
-  if (typeof basis === "string" && typeof tage === "number" && typeof minuten === "number") {
-    const k = basis + "\u0001" + tage + "\u0001" + minuten + (datesSchalterAn(MINUTEN_BERLIN) ? "\u0001B" : "");   // audit-1111 ⑦ : la position de l'interrupteur fait partie de la clé
+  // r3638 TEMPO (Profil Deploy dates.js:646) : même basis (texte), mêmes jours, mêmes minutes → même nombre. 23.12 (C2) : une Date vaut son instant (le Nachweis et la paie passent une Date) ; une Date illisible n'est pas retenue.
+  const txt = typeof basis === "string" ? basis : basis instanceof Date && !isNaN(basis) ? "\u0002" + basis.getTime() : null; if (txt !== null && typeof tage === "number" && typeof minuten === "number") {
+    const k = txt + "\u0001" + tage + "\u0001" + minuten + (datesSchalterAn(MINUTEN_BERLIN) ? "\u0001B" : "");   // audit-1111 ⑦ : la position de l'interrupteur fait partie de la clé
     let r = MINUTEN_MERK.get(k);
     if (r === undefined) { r = minutenSeitBasisRoh(basis, tage, minuten); if (MINUTEN_MERK.size >= 50000) MINUTEN_MERK.clear(); MINUTEN_MERK.set(k, r); }
     return r;
@@ -777,3 +779,10 @@ function minutenSeitBasisBerlin(b, t, m) {
 export const wochenImJahr=(jahr)=>isoWeek(new Date(jahr,11,28,12));
 /** La KW existe-t-elle dans cette année ? Sans année, on ne tranche pas. */
 export const kwGibtEs=(kw,jahr)=>!(kw==null||jahr==null)&&kw>=1&&kw<=wochenImJahr(jahr);
+// C2-JAHRESWECHSEL (23.12.2026) — der Wochenschlüssel « 28.12-03.01.27 » sortiert sich nicht als Text : « 04.01 » stünde vor « 28.12 ».
+/** Vergleicher für `sort` : Wochenschlüssel in Zeitfolge ; ein unlesbarer Schlüssel steht am Ende (untereinander als Text). */
+export function nachWoche(a,b){const A=montagVonWeekTag(a),B=montagVonWeekTag(b);return A&&B?A-B:A?-1:B?1:String(a==null?"":a).localeCompare(String(b==null?"":b));}
+/** Das Jahr eines Tags « TT.MM. » ohne Jahreszahl : das, das `bezug` (Montag der Woche, « heute ») am nächsten liegt.
+ *  In der KW 53/2026 gehört « 02.01. » zu 2027. Kein Kalendertag oder kein Bezug : null. */
+export function jahrOhneAngabe(tag,monat,bezug){const b=berlinTag(revDate(bezug));if(!b)return null;const p=(n)=>String(n).padStart(2,"0"),t0=Date.parse(b),j0=Number(b.slice(0,4));
+  let best=null,dist=Infinity;for(const j of[j0,j0-1,j0+1]){const s=`${j}-${p(monat)}-${p(tag)}`;if(!istTagesDatum(s))continue;const d=Math.abs(Date.parse(s)-t0);if(d<dist){best=j;dist=d;}}return best;}

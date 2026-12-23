@@ -7,6 +7,7 @@
 import { magasin } from '../schluessel.js'
 import { kernMerk } from '../kern/merk.js'
 import { montagVon } from '../kontext.js'
+import { sperreIn } from '../../../v2/ressourcen/sperreIn1223.js'
 import { abwesenheitInKraft } from '../../../abwesenheit/regeln.js'
 
 /** Minutes entre l'heure de la visite et le début de la Schicht. */
@@ -59,6 +60,8 @@ const DOMAENE = { personal: 'Team', fahrzeug: 'Fahrzeug', bett: 'Bett', material
 const GUT = new Set(['NUR_PERSONAL', 'FZ_ZUGETEILT', 'FAHRER_OK', 'BETT_NACHGEWIESEN', 'MAT_REICHT'])
 /** Ces domaines restent écrits à côté comme point ouvert ; ils ne retiennent pas l'équipe (décision de C4, 23.12.2026) : ils comptent pour le Leistungsnachweis et la facture. */
 const DANEBEN = new Set(['projekt'])
+// 23.12. (ordre du Chef : ohne Sperre kein Blockieren) : l'app dit « nicht gesperrt » ; un rappel à côté, jamais un arrêt
+const ERINNERUNG = new Set(['NACHWEIS_OFFEN', 'NACHWEIS_ABGELAUFEN_OFFEN', 'NACHWEIS_FEHLT_OFFEN'])
 const UHR = /^([01]?\d|2[0-3]):[0-5]\d$/, txt = (x) => String(x == null ? '' : x).trim()
 
 /**
@@ -122,7 +125,7 @@ export function abfahrtPruefen(M, { stand, r, ereignisse, id, montag, heute, aus
     if (!v) zu('Prüfung', 'nicht gelesen')
     else {
       zustand = v.zustand
-      for (const [d, x] of Object.entries(v.domaene)) if (x && x.zustand !== 'bereit') { const g = x.gruende.filter((q) => !GUT.has(q.code)); for (const q of g.length ? g : [{ text: x.zustand === 'nicht_moeglich' ? 'nicht möglich' : 'noch zu bestätigen' }]) in_(DANEBEN.has(d) ? daneben : gruende, DOMAENE[d] || d, String(q.text).replace(/\.$/, '')) }
+      for (const [d, x] of Object.entries(v.domaene)) if (x && x.zustand !== 'bereit') { const g = x.gruende.filter((q) => !GUT.has(q.code)); for (const q of g.length ? g : [{ text: x.zustand === 'nicht_moeglich' ? 'nicht möglich' : 'noch zu bestätigen' }]) in_(DANEBEN.has(d) || ERINNERUNG.has(q.code) ? daneben : gruende, DOMAENE[d] || d, String(q.text).replace(/\.$/, '')) }
       for (const [k, d] of [['fahrzeug', 'Fahrzeug'], ['betten', 'Bett'], ['material', 'Material']]) if (!W.welt[k]) zu(d, 'nicht gelesen')
       if (zustand !== 'bereit' && !gruende.length && !daneben.length) zu('Prüfung', 'noch zu bestätigen')
     }
@@ -164,7 +167,7 @@ export function schichtTatsachen(M, { stand, fall, ma, wo, text, uhr, hofBereit 
     const w = o._o ? L(o._o.wahl).find((x) => x.engagementId === ID) : null, b = w ? L(w.besetzung).find((x) => x.neu) : null
     return { ...person(erste.personId), fahrt: b && b.fahrt ? { art: b.fahrt.art, minuten: b.fahrt.minuten == null ? null : b.fahrt.minuten, text: text(b.fahrt.text) } : null, bett: b && b.unterkunft ? { art: b.unterkunft.art, text: b.unterkunft.art === 'nicht_noetig' ? 'in der App ist kein Bettbedarf eingetragen' : text(b.unterkunft.text) } : null, zustand: w ? w.zustand : null }
   }).filter(Boolean)
-  const flotte = L(F.fahrzeuge).map((f) => { const E = f.eigenschaften || {}; return { obj: fzObj(f.id), status: E.status || null, sperre: !!E.sperre, sitze: E.sitze == null ? null : E.sitze, belegt: L2(F.belegt).filter((b) => b.ressourceId === f.id && quer(b.segment, SEG)).length } })
+  const flotte = L(F.fahrzeuge).map((f) => { const E = f.eigenschaften || {}; return { obj: fzObj(f.id), status: E.status || null, sperre: !!sperreIn(E, SEG), sitze: E.sitze == null ? null : E.sitze, belegt: L2(F.belegt).filter((b) => b.ressourceId === f.id && quer(b.segment, SEG)).length } })
   const status = {}; for (const f of flotte) status[f.status || 'ohne'] = (status[f.status || 'ohne'] || 0) + 1
   const hof = { gesamt: flotte.length, status, sperre: flotte.filter((f) => f.sperre).length, belegtInDerSchicht: flotte.filter((f) => f.belegt).length, bereit: hofBereit,
     frei: flotte.filter((f) => f.obj != null && f.status === 'verfuegbar' && !f.sperre && !f.belegt).map((f) => ({ obj: f.obj, sitze: f.sitze, bereit: hofBereit.includes(f.obj) })), schichtenMitFahrzeug: welt.engagements.filter((x) => x.fahrzeug).length, schichten: welt.engagements.length, dieseSchicht: !!e.fahrzeug, fahrgemeinschaften: 'nicht gelesen' }

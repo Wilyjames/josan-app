@@ -29,8 +29,8 @@
 //  par l'humain (Wortlaut 26-27) qui décide comment elle se répartit, pas ce
 //  fichier.
 // ============================================================
-import { clean } from "../../lib/format.js"; import { berlinTag, dayDate } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
-import { artikelStand } from "../material/logic.js";
+import { clean } from "../../lib/format.js"; import { berlinTag, dayDate, monatZahl } from "../../lib/dates.js"; import { schalterAn as leerSchalterAn } from "../../lib/schalterKarte.js";
+import { artikelStand } from "../material/logic.js"; import { artikelPreis, STANDARD_WORT } from "../standardwerte/katalog.js"; import { standardJetzt } from "../standardwerte/jetzt.js";   // C2-EINSTELLEN W8
 import { istGenehmigt, betragDerAnfrage, zuordnungZieleFreigegeben, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { groessteResteCt } from "./logic.js";   // ST-01 : la part d'un Tankbeleg multi-chantier
 import { monateVon as unterkunftMonate, aufteilungJeBaustelle, sollKostenMonat } from "../unterkunft/logic.js"; export const LEERSTAND_EINE_REGEL_SCHALTER = "leerstand:eine_regel"; export function leerstandEineRegelAn() { try { return leerSchalterAn(LEERSTAND_EINE_REGEL_SCHALTER); } catch { return false; } }   // ST-14 : même clé que l'Übersicht (docs/schalter/leerstand-eine-regel.md)
@@ -69,7 +69,11 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
   const preisVon = new Map(inventar.map((a) => [a.id, zahl(a.preis)]));
   // 06.11.2026 (AUDIT-KOSTEN K05) : le prix FIGÉ sur le mouvement au changement de prix
   // (material/repository.js `preisEinfrieren`) fait foi ; sinon le prix actuel de l'article.
-  const preisDer = (x) => { const f = zahl(x && x.preis); return f > 0 ? f : (preisVon.get(x && x.artikelId) || 0); };
+  const preisDer = (x) => { const f = zahl(x && x.preis); return f > 0 ? f : (preisVon.get(x && x.artikelId) || standardVon(x)); };
+  // W8 (clé standardwerte:rechnen_1223) : un article sans prix compte avec le Standardwert, et la ligne le dit ; clé éteinte : 0, la règle d'hier
+  const satz = standardJetzt(), artikel = satz ? new Map(inventar.map((a) => [a.id, a])) : null;
+  const standardVon = (x) => (satz && x && artikel.has(x.artikelId) ? artikelPreis(artikel.get(x.artikelId), satz).preis : 0);
+  const marke = (x) => (satz && !(zahl(x && x.preis) > 0) && !(preisVon.get(x && x.artikelId) > 0) ? ` · ${STANDARD_WORT}` : "");
   const nameVon = new Map(inventar.map((a) => [a.id, a.name || "Artikel"]));
   const zurueck = rueckgabenJeSchluessel(bewegungen);
   const out = [];
@@ -106,7 +110,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
     out.push({
       id: "material:aus:" + b.id,
       kategorie: "material",
-      bezeichnung: `${nameVon.get(b.artikelId) || "Material"} ×${verbraucht}`,
+      bezeichnung: `${nameVon.get(b.artikelId) || "Material"} ×${verbraucht}${marke(b)}`,
       betrag: r2(verbraucht * preis),
       datum: tag(b.ts),
       baustelle: clean(b.baustelle) || null,
@@ -126,7 +130,7 @@ export function kostenAusMaterial(material = {}, { nurMitPreis = true } = {}) {
     out.push({
       id: "material:defekt:" + b.id,
       kategorie: "material",
-      bezeichnung: `${nameVon.get(b.artikelId) || "Material"} ×${menge} — defekt zurück`,
+      bezeichnung: `${nameVon.get(b.artikelId) || "Material"} ×${menge} — defekt zurück${marke(b)}`,
       betrag: r2(menge * preis),
       datum: tag(b.ts),
       baustelle: clean(b.baustelle) || null,
@@ -561,7 +565,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}zuordnung:${t.zuordnungId}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Unterkunft ${name} · ${monat} (${clean(t.baustelle)})${zusatz}`,
+          bezeichnung: `Unterkunft ${name} · ${monatZahl(monat)} (${clean(t.baustelle)})${zusatz}`,
           betrag: t.betrag,
           datum: monat + "-01", monatsposten: true,
           baustelle: clean(t.baustelle) || null, zuordnung: clean(t.baustelle) ? "automatisch" : null,   // R34 S3 : la Zuordnung nomme la Baustelle
@@ -573,7 +577,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}leerstand:${u.id}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+          bezeichnung: `Leerstand ${name} · ${monatZahl(monat)}${zusatz}`,
           betrag: teilung.leerstand.betrag,
           datum: monat + "-01", monatsposten: true,
           // Konzept Statistik §B.4 : le Leerstand se CLASSE (Gemeinkosten),
@@ -620,7 +624,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}belegung:${clean(b.id) || clean(b.maId) || clean(b.name)}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Unterkunft ${name} · ${monat} · ${n} ${n === 1 ? "Nacht" : "Nächte"}${zusatz}`,
+          bezeichnung: `Unterkunft ${name} · ${monatZahl(monat)} · ${n} ${n === 1 ? "Nacht" : "Nächte"}${zusatz}`,
           betrag: teilCt / 100,
           datum: monat + "-01", monatsposten: true,
           baustelle: clean(u.baustelle) || null,
@@ -636,7 +640,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
         out.push({
           id: `${vorsatz}leerstand:${u.id}:${monat}`,
           kategorie: "unterkunft",
-          bezeichnung: `Leerstand ${name} · ${monat}${zusatz}`,
+          bezeichnung: `Leerstand ${name} · ${monatZahl(monat)}${zusatz}`,
           betrag: leerCt / 100,
           datum: monat + "-01", monatsposten: true,
           baustelle: null, leerstand: true, wirkung: "nicht_umlegen",
@@ -656,7 +660,7 @@ export function kostenAusUnterkunft(unterkunft = {}, { bisMonat = null,
     out.push({
       id: `${vorsatz}${u.id}:${monat}`,
       kategorie: "unterkunft",
-      bezeichnung: `${eineRegel ? "Leerstand" : "Unterkunft"} ${name} · ${monat}${zusatz}`,
+      bezeichnung: `${eineRegel ? "Leerstand" : "Unterkunft"} ${name} · ${monatZahl(monat)}${zusatz}`,
       betrag: r2(eineRegel ? teilung.leerstand.betrag : betrag),
       datum: monat + "-01", monatsposten: true,   // 27.10.2026 R3.3 E2 (3) : tageweise anteilig
       baustelle: eineRegel ? null : (clean(u.baustelle) || null), ...(eineRegel ? { leerstand: true, wirkung: "nicht_umlegen", heimatBaustelle: clean(u.baustelle) || null } : {}),   // id inchangée : une Kosten-Zuordnung déjà prise garde son effet

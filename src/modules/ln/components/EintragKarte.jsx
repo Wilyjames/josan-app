@@ -19,7 +19,7 @@ import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx";   // M
 
 /** la carte d'un Baustellen-Tag (EintragCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function eintragKarte(e, ctx) {
-  const { CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, mussOeffnen, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, ungelesen, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel } = ctx;
+  const { nichtLesbar, CHIP, ContactActions, QuelleChip, ablehnZiel, ablehnenSenden, ablehnenStart, akteur, akzeptieren, alleKlaerungen, darfEntscheidungZurueck, darfLnSchreiben, data, dateiLoeschenFragen, dateienVon, drole, entkGrund, entkZiel, entschLaeuft, entschVon, fokusKey, fokusRef, geoeffnet, grundId, klaerDateien, klaerTxt, klaerZiel, korrKlaer, lauf, lnArtKarte, lnPapierAn, lnState, lnUploadStart, loescheEntsch, mgmt, mussOeffnen, note, oeffnen, reZuText, schreibTxt, schreibZiel, schreibenSenden, schreibenStart, setAblehnZiel, setEntkGrund, setEntkZiel, setGrundId, setKlaerDateien, setKlaerDcOffen, setKlaerTxt, setKlaerZiel, setKorrKlaer, setLnArtKarte, setNote, setSchreibTxt, setSchreibZiel, setZielKey, setZuordZiel, setZurueckGrund, setZurueckZiel, setzeEntsch, toast, ungelesen, week, zeigDateien, zeigLn, zielKey, zuordZiel, zuordnenSenden, zuordnenStart, zurueckGrund, zurueckZiel } = ctx;
     const meta = LN_STATUS_META[e.lnStatus] || LN_STATUS_META.angefordert;
     const chip = CHIP[e.lnStatus] || "amber";
     const ziele = zuordZiel === e.key ? reZuordnungZiele(week, e, lnState, data.stammdaten) : [];
@@ -41,7 +41,7 @@ export function eintragKarte(e, ctx) {
           <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={e.quelle} />
           <span className="grow" />
-          {e.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
+          {e.needsLn && (e.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}
           {e.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
         </div>
         <div className="ln-card-g">
@@ -62,7 +62,7 @@ export function eintragKarte(e, ctx) {
           <div className="ln-card-z ln-ap">
             <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
             <ContactActions name={e.ap.name} tel={e.ap.tel} mail={e.ap.mail} />
-            {e.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
+            {e.needsLn && e.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Bandeau de rejet */}
@@ -82,7 +82,7 @@ export function eintragKarte(e, ctx) {
               <button key={d.fileId || di} className="linkbtn" data-anker="lnb-ouvrir-avant-decider" data-id={d.fileId || e.key} onClick={() => oeffnen(e, d)}>
                 {geoeffnet.current.has(d.fileId) ? "✓ " : <LnIkon name="anhang" />}{d.fname || tt("Nachweis ansehen")}</button>)}
             {mussOeffnen(e) && <span className="fns" style={{ color: lesbar(C.amber) }}>
-              · {dateienVon(e).length > 1
+              · {nichtLesbar(e) ? tt("Datei lässt sich nicht öffnen: noch einmal versuchen, ablehnen oder neu anfordern. Annehmen geht erst, wenn sie gelesen ist.") : dateienVon(e).length > 1
                 ? `${ungelesen(e).length}/${dateienVon(e).length} ${tt("noch ungelesen")}`
                 : tt("zuerst öffnen")}</span>}
           </div>}
@@ -96,8 +96,8 @@ export function eintragKarte(e, ctx) {
             {zeigLn && <button className="btn-mini green" disabled={mussOeffnen(e) || entschLaeuft === e.key} aria-busy={entschLaeuft === e.key}
               title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="ln.ln-management.akzeptieren" data-ln-management-key={e.key}
               onClick={() => akzeptieren(e)}>✓ {tt(entschLaeuft === e.key ? "Wird gesendet …" : "Akzeptieren")}</button>}
-            {zeigLn && <button className="btn-mini red" disabled={mussOeffnen(e) || entschLaeuft === e.key}
-              title={mussOeffnen(e) ? tt("zuerst öffnen") : ""} data-anker="lnb-ablehnen" data-id={e.key}
+            {zeigLn && <button className="btn-mini red" disabled={(mussOeffnen(e) && !nichtLesbar(e)) || entschLaeuft === e.key}
+              title={mussOeffnen(e) && !nichtLesbar(e) ? tt("zuerst öffnen") : ""} data-anker="lnb-ablehnen" data-id={e.key}
               onClick={() => ablehnenStart(e)}>✕ {tt("Ablehnen")}</button>}
             {zeigLn && <button className="linkbtn" data-anker="lnb-box-neu-zuordnen" data-id={e.key} onClick={() => zuordnenStart(e)}>↔ {tt("Neu zuordnen")}</button>}
             {zeigDateien && <button className="linkbtn del" onClick={() => dateiLoeschenFragen(e)} data-anker="ln.ln-management.datei-loeschen" data-ln-management-key={e.key}><LnIkon name="loeschen" />{tt("Datei löschen")}</button>}
@@ -203,7 +203,7 @@ export function eintragKarte(e, ctx) {
             <JosanWahl className="inp" value={grundId} onChange={(ev) => setGrundId(ev.target.value)}>
               {ABLEHNUNG_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
             </JosanWahl>
-            <textarea className="inp" rows={2} placeholder={tt("Notiz an den Sakra (was genau korrigieren?)")}
+            <textarea className="inp" rows={2} placeholder={tt("Notiz an die Person (was genau korrigieren?)")}
               value={note} onChange={(ev) => setNote(ev.target.value)} />
             <div className="rowbtns">
               <button className="btn-mini red" disabled={entschLaeuft === e.key} aria-busy={entschLaeuft === e.key} onClick={() => ablehnenSenden(e)}>{tt(entschLaeuft === e.key ? "Wird gesendet …" : "Ablehnen & benachrichtigen")}</button>

@@ -28,7 +28,7 @@
 //  `blattWeitereWortlaut.js` : ce sont les mots d'un document, pas des
 //  libellés d'écran.
 // ============================================================
-import { SEITE } from "./blattPlan.js";
+import { SEITE } from "./blattPlan.js"; import { csvFeld } from "../../lib/export/datev.js";
 import { druckText } from "./druckText.js";
 import { kmSpanne, kmText } from "./schema.js";
 import { PARAMETER } from "./regelwerk.js";
@@ -1068,7 +1068,7 @@ export function bedarfSeiten(ctx, messen) {
 
 /** Les lignes de personnel du CSV : rôle, nombre, fonction, source. */
 export function personalCsv(personal) {
-  const feld = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const feld = (v) => csvFeld(v, { immerQuote: true });
   const zeilen = bedarfListen(personal, null).personal.map((r) => [r.wort, r.anzahl == null ? "Angabe fehlt" : `${r.anzahl}${r.offen ? "+" : ""}`, r.codes, r.quelle].map(feld).join(";"));
   return ["Personalbedarf je Schicht", ["Rolle", "Anzahl", "Funktion", "Quelle"].map(feld).join(";"), ...zeilen, "", ""].join("\r\n");
 }
