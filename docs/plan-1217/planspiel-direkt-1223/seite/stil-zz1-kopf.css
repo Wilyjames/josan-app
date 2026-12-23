@@ -1,0 +1,102 @@
+/* ==== KOPF UND STADT: Kopf, Leiste links, Zahlen, Farben, Werkzeug, Schilder, Meldung, Zeitleiste, Tafel „Jetzt“. Nimmt nur die Maße aus stil-zz0-grund.css. ==== */
+#flaeche{grid-template-columns:minmax(0,1fr) clamp(340px,27vw,420px)}
+
+/* ---- Kopf: eine ruhige Zeile. Links zurück, in der Mitte die vier Ansichten, rechts Stand, Tour, Legende, Profil, Josan ---- */
+header{background:var(--p1);border-bottom:1px solid var(--haar)}
+@media(min-width:741px){
+header{padding:0 var(--a4) 0 var(--a5);gap:var(--a4)}
+.marke{gap:var(--a3)}.marke b{font-size:14px;font-weight:600;letter-spacing:2.6px;color:#f0d9a4}
+#zurApp{min-height:40px;gap:10px}#zurApp span{font-size:22px;color:var(--txt3)}
+.marke .reiter span.an{font-size:15px;font-weight:500;color:var(--txt);border-left:1px solid var(--haar);padding:3px 0 3px 14px}
+header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px;border-radius:var(--r1)}header>nav button .ico{width:16px;height:16px;color:var(--txt3)}
+.rechts{gap:2px}.rechts .knopf,.rechts .rund{min-height:40px;border:0;background:none;color:var(--txt2);font-size:14px;font-weight:500;border-radius:var(--r2)}
+.rechts .knopf:hover,.rechts .rund:hover{background:var(--hauch);color:var(--txt)}
+.rechts .rund{width:40px;height:40px}.rechts .legk .ico{width:18px;height:18px}
+.rechts .knopf.tour .ico{color:var(--mode)}.rechts .knopf.tour.an{background:var(--p3);color:var(--txt)}
+.rechts .knopf.prof{color:var(--txt)}
+.rechts .rund.josan{width:36px;height:36px;min-height:36px;margin-left:var(--a2);border-radius:50%;font-size:14px;font-weight:600;color:#1c1403;background:linear-gradient(#ffffff40,#ffffff00) var(--gold)}.rechts .rund.josan:hover{color:#1c1403;filter:brightness(1.07)}
+/* Der Stand: Punkt, Wort, darunter leise die Uhrzeit. Kein Kasten. */
+#zband .zb1{border-radius:var(--r2)}#zband .zb1 .zchip,#zband .zb2z .zchip,#rahmen.voll #zband .zb2z .zchip{border-color:transparent;background:none;box-shadow:none;padding:5px 10px;font-weight:500}
+#zband .zb2z .dz1 b{font-size:12.5px;line-height:17px;font-weight:600;color:var(--txt)}#zband .zb2z .dz1 b.dles{font-weight:500;color:var(--txt2)}#zband .zb2z .k-teil .dz1 b.dles{color:var(--gelb)}
+#zband .zb2z .dz2{font-size:12.5px;line-height:17px;color:var(--txt3)}
+#zband .zb2z .pkt{box-shadow:0 0 0 4px color-mix(in srgb,var(--zc) 16%,transparent)}
+}
+@media(max-width:1240px) and (min-width:741px){header{padding:0 var(--a3);gap:var(--a2)}.rechts .knopf{padding:0 10px}.marke .reiter{display:none}}
+@media(max-width:950px) and (min-width:741px){.marke b{display:none}header>nav button{padding:0 9px}}
+
+@media(max-width:1700px) and (min-width:741px){#rahmen.voll .marke .reiter{display:none}#rahmen.voll .tour .lang{display:none}#rahmen.voll .tour .kurz{display:inline}#rahmen.voll header>nav button{padding:0 10px}#rahmen.voll header{gap:var(--a2);padding:0 var(--a3)}#rahmen.voll .rechts .knopf{padding:0 10px}}
+@media(max-width:1500px) and (min-width:741px){#rahmen.voll .prof .lang{display:none}}
+@media(max-width:1180px) and (min-width:741px){#rahmen.voll .marke b,#rahmen.voll header>nav .ico{display:none}}
+#rahmen.voll .vaus,#rahmen.voll .vaus:hover{border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:var(--p1);color:var(--gold);margin-left:var(--a2)}
+@media(max-width:1500px) and (min-width:741px){header{gap:10px;padding-left:var(--a4)}header>nav button{padding:0 11px}}
+@media(max-width:1300px) and (min-width:741px){header{gap:var(--a2)}header>nav button,#rahmen.voll header>nav button{padding:0 var(--a2);gap:6px}.rechts .knopf,#rahmen.voll .rechts .knopf{padding:0 var(--a2)}#zband .zb1 .zchip,#zband .zb2z .zchip{padding:5px var(--a1)}}
+@media(max-width:950px) and (min-width:741px){header>nav button,#rahmen.voll header>nav button{padding:0 7px}.rechts .rund{width:36px}}
+
+/* ---- Leiste links ---- */
+#leiste{background:var(--p1);border-right:1px solid var(--haar);gap:var(--a1);padding:var(--a3) 0}
+#leiste button{width:44px;height:40px;border-radius:var(--r2);color:var(--txt3)}#leiste button:hover{color:var(--txt);background:var(--hauch)}
+#leiste .an,#leiste .an:hover{color:var(--gold);background:var(--p3)}
+#leiste .an:before{content:"";position:absolute;left:-8px;top:10px;bottom:10px;width:2px;border-radius:0 2px 2px 0;background:var(--gold)}
+#leiste .zahl{top:2px;right:2px;min-width:16px;height:16px;padding:0 4px;display:grid;place-items:center;border-radius:99px;font-size:11px;font-weight:600;line-height:1;background:var(--gold);color:#1c1403;box-shadow:0 0 0 2px var(--p1)}
+/* Offen liegt die Leiste über der Seite. Kopf und Stadt behalten ihren Platz: Vorher rutschten sie in die schmale Spalte, und die Stadt war weg. */
+@media(min-width:951px){#rahmen:not(.voll)>header{grid-column:2;grid-row:1}#rahmen:not(.voll)>#flaeche{grid-column:2;grid-row:2}}
+#rahmen.menue #leiste{width:264px;background:var(--p1);box-shadow:var(--hebe2);gap:2px;z-index:30}#rahmen.menue #leiste button{font-size:14px;height:44px;font-weight:450;color:var(--txt2)}#rahmen.menue #leiste .an{color:var(--gold)}#rahmen.menue #leiste .an:before{left:-12px}#rahmen.menue #leiste .zahl{position:static;order:3;margin-left:auto;height:18px;min-width:18px;box-shadow:none}#rahmen.menue #leiste span.t{font-size:14px}
+
+/* ---- Zahlen, darunter die Farben, rechts das Werkzeug ---- */
+#werte{padding:var(--a3) 0}.wert{padding:0 var(--a4) 0 18px;border-right:1px solid var(--haar);border-radius:0}.wert:hover{background:none}.wert:hover small{color:var(--txt)}
+.wert small{font-size:12.5px;line-height:16px;margin-bottom:2px;color:var(--txt2)}.wert b{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.4px}.wert em{font-size:12.5px;color:var(--txt3);margin-left:6px}
+#legL{top:98px;padding:2px 4px;gap:14px;background:none;border:0;font-size:12.5px;font-weight:450;color:var(--txt2);text-shadow:0 1px 3px #04101a,0 0 8px #04101a}#legL:hover{background:none;color:var(--txt)}#legL i{width:7px;height:7px}
+#werkzeug{padding:var(--a1);gap:0}#werkzeug button{width:36px;height:36px;border-radius:var(--r1);color:var(--txt2)}#werkzeug button:hover{color:var(--txt);background:var(--hauch)}#werkzeug .an{background:var(--p3);color:var(--txt)}#werkzeug i{height:20px;background:var(--haar);margin:0 var(--a1)}
+#werkzeug .wt{font-size:12.5px;font-weight:500;color:var(--txt)}#werkzeug .wt.an{color:var(--gold);background:var(--p3)}
+#ebenen{top:70px}
+
+@media(max-width:1240px){.wert{padding:0 12px 0 14px}#werte .wert:nth-child(n+2) em{display:none}}
+
+/* ---- Schilder der Stadt: Der Name steht leise da. Nur was jetzt zählt, hat eine Fläche und seine Farbe. ---- */
+.s,.s.neb{font-size:12.5px;font-weight:500;padding:6px 8px;border:0;border-radius:var(--r1);color:#c4d3df;background:#081521cc;box-shadow:none}.s .ico{color:color-mix(in srgb,var(--t) 72%,#7f95a6);stroke-width:1.8}
+.s:after{background:linear-gradient(#ffffff38,#ffffff14)}.s:hover{color:var(--txt);background:var(--p3)}
+.s .nr{border-radius:50%;width:17px;height:17px;font-weight:600}.s .zs{width:5px;height:5px}
+.s.organ{color:var(--txt);background:var(--p1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t) 45%,transparent)}
+.s.h{color:var(--txt);font-weight:600;background:var(--p1);box-shadow:inset 0 0 0 1.5px var(--t),0 0 0 4px color-mix(in srgb,var(--t) 16%,transparent),var(--hebe1)}.s.h .ico{color:var(--t)}
+.s.ich{color:var(--txt);background:var(--p1);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--gold) 60%,transparent)}.s.ich .ico{color:var(--gold)}
+.s.ich:before{padding:0;font-size:12.5px;font-weight:500;color:var(--gold);background:none;text-shadow:0 1px 3px #04101a,0 0 6px #04101a}
+.s.kl{padding:4px 7px}
+.wl,.wl.jz,.wl.nx{font-size:12.5px;padding:2px 8px 2px 7px;font-weight:600;border:0;letter-spacing:0;background:var(--p1);color:var(--t);box-shadow:0 0 0 1px #04101a80,0 2px 8px #020a12b0}.wl.jz{background:var(--t);color:#1d0a06}
+
+/* ---- Meldung und „Folgen“ ---- */
+#meldung{min-height:36px;padding:0 var(--a4) 0 14px;border:1px solid var(--haar);border-radius:99px;background:color-mix(in srgb,var(--p1) 95%,transparent);box-shadow:var(--licht),var(--hebe1);font-size:12.5px;font-weight:500;color:var(--txt)}
+#folgK{min-height:36px;padding:0 14px;border-radius:99px;font-size:12.5px;font-weight:500;color:var(--txt)}
+
+/* ---- Zeitleiste ---- */
+#zeit{padding:14px var(--a4);gap:var(--a4)}
+#los,#los:hover{width:44px;height:44px;color:#06151c;background:linear-gradient(#ffffff30,#ffffff00 60%) var(--mode);box-shadow:inset 0 1px 0 #ffffff59}
+.uhr small{font-size:12.5px;line-height:16px;font-weight:500;letter-spacing:0}.uhr b{display:block;font-size:22px;line-height:26px;letter-spacing:-.4px}
+.gleis{height:3px;background:var(--schiene)}#zug::-webkit-slider-thumb{width:16px;height:16px;border:3px solid var(--p1);background:#fff;box-shadow:0 0 0 2px var(--mode),0 2px 6px #0008}#zug::-moz-range-thumb{width:11px;height:11px;border:3px solid var(--p1);background:#fff;box-shadow:0 0 0 2px var(--mode)}
+.marken button{font-size:12.5px;font-weight:450;color:var(--txt3)}.marken button:before{width:1px;background:#ffffff4d}.marken .plan{color:var(--txt2)}.marken .an,.marken .plan.an{color:var(--txt);font-weight:600}
+.tempo{min-width:44px;height:36px;border:0;border-radius:var(--r1);font-size:12.5px;font-weight:600;color:var(--txt2)}.zurueck{width:36px;height:36px;margin-left:-8px}
+
+/* ---- Tafel „Jetzt“ ---- */
+.t-kopf{padding-top:var(--a4)}.blaett{margin-right:-8px}.blaett button{width:32px;height:36px}.blaett .bl{width:auto;height:36px;padding:0 var(--a1);border:0;background:none;font-size:12.5px;font-weight:500;color:var(--txt2)}
+.t-kopf .karte{margin-top:var(--a5)}.t-kopf .karte.vor{margin-top:var(--a2)}
+.karte.vor .ob{color:var(--t);font-weight:600;margin-bottom:2px}.karte.vor .vzl{color:var(--txt2);margin-top:3px}
+.dran{font-size:12.5px;margin-top:var(--a4);color:var(--txt2)}.dran b{color:var(--txt)}.dran .bis{font-weight:500}.dran .ico{color:var(--txt3)}
+.wo7{gap:2px;margin-top:var(--a3)}.wo7 button{border:0;border-radius:var(--r1);padding:var(--a2) 1px}.wo7 .an{background:var(--p3)}.wo7 .sl{width:6px;border-radius:99px;background:var(--hauch)}.wo7 u{border-radius:99px;background:var(--txt3)}.wo7 b{font-size:14px}.wo7 em{font-size:12.5px;line-height:16px;font-weight:500}
+.mehrk strong{font-size:14px;font-weight:500}
+.rk4{grid-template-columns:1fr 1fr;gap:var(--a4)}.rk4 button,.rk4 div,.rk4:not(.gr) div{padding:0;border:0;background:none}.rk4 b{font-size:15px;line-height:20px;color:var(--txt)}.rk4>*{align-self:start}.rk4 .sp b{color:var(--gelb)}.rk4 .x b{color:var(--rot)}.rk4+.kleinp{margin-top:var(--a3)}
+.rk4.gr{gap:var(--a3)}.bedz{gap:2px}.bedz button{height:40px;border:0;background:none;border-radius:var(--r1)}.bedz button:hover{background:var(--hauch)}.kreis{margin-top:0;padding-top:0;border:0}
+#jetztM{background:#ffffff80;height:9px;top:-3px}
+
+/* ---- Telefon: nur was hier geändert ist ; der Rest steht in stil-zz4-telefon.css ---- */
+@media(max-width:740px){
+header{padding:0 var(--a2)}.rechts .knopf.tour:before{border:0;background:var(--hauch)}.rechts .rund,.rechts .knopf{color:var(--txt2)}
+header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zband .zb2z .dz1 b.dles{color:var(--txt2);font-weight:500}
+#werte{height:54px;padding:0}.wert+.wert{box-shadow:-1px 0 var(--haar)}.wert{padding:6px 11px 0}.wert small{line-height:16px;margin:0}.wert b{font-size:15px;line-height:24px}
+#werkzeug button{width:44px;height:44px}
+#zeit{padding:var(--a2) 10px;gap:10px}.uhr b{font-size:22px}.tempo{min-width:44px;height:44px}
+#meldung{min-height:32px;padding:6px var(--a3);border-radius:var(--r3)}#folgK{min-height:44px;border-radius:var(--r2);padding:0 var(--a2)}
+.marken button,#zeit.zvor .marken button{font-size:11px;letter-spacing:-.1px}
+.s,.s.neb{font-size:11px;padding:5px 7px}.s.p{padding:5px}.s.p.g{padding:0;background:none}.wl,.wl.jz,.wl.nx{font-size:11px}
+.blaett button{width:44px;height:44px}.blaett .bl{height:44px;margin:0}
+#zeit.zvor .uhr{min-width:0}#zeit.zvor .uhr b{font-size:15px;line-height:22px}#zeit.zvor .schiene{margin-left:var(--a3)}
+}
+@media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
