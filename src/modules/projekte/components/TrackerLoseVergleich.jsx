@@ -24,7 +24,7 @@ const monatKurz = (iso) => { const [y, m] = String(iso).split("-"); return `${m}
 /** X44 / X22 : les mots du statut d'un % Rest (le Cockpit répète la règle §4.1 : ≤ 0, ≤ Alarm, ≤ Warn). */
 const statusWort = (anteil, param) => (anteil <= 0 ? "Erschöpft" : anteil <= zahl(param && param.alarm) + 1e-12 ? "Alarm" : anteil <= zahl(param && param.warn) + 1e-12 ? "Achtung" : "OK");
 /** §7 l.628 : la teinte d'un badge du Handlungsbedarf. */
-const badgeKlasse = (b) => (/beantragen|nachfassen/i.test(b) ? "alarm" : /einplanen/i.test(b) ? "achtung" : /zahlung/i.test(b) ? "info" : "ok");
+const badgeKlasse = (b) => (/beantragen|nachfassen/i.test(b) ? "alarm" : /einplanen|nicht im LV/i.test(b) ? "achtung" : /zahlung|noch keine/i.test(b) ? "info" : "ok");
 
 function Kpi({ label, wert, unter, testid }) {
   return (
