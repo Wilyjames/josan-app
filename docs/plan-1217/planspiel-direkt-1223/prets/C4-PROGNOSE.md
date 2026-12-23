@@ -1,4 +1,5 @@
 FINI · Bauer `kom` + prévisions datées · c4/direkt-prognose-1223 @ 8d844b828b0 · égalité 3/3 · 12 à 31 ms (base du banc)
+EN COURS (23.12., ordre de COORD4) · Bauer `zeit` (`Z_zeit` : heures prévues, heures réelles, carburant, registre des prévisions) · C2-PLAN-STUNDE : ne pas le faire, c’est chez moi
 
 ## 1. Bauer `kom` → Z_kom
 - `direkt/bauer/kom.js` ; égal au script d'origine (joué tel quel dans le test) sur trois mondes inventés : semaine courante, nuit du Nouvel An (KW 53), été.
