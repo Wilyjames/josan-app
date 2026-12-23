@@ -1,5 +1,5 @@
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs
-index 38dfc760b47..85687b30c4f 100644
+index 997c2e45c0a..19694765f3e 100644
 --- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs
 +++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-23-stadt.mjs
 @@ -14,12 +14,13 @@ const HELFER = () => {
@@ -324,10 +324,10 @@ index 00000000000..ec2392f4acb
 +  window.PRUEFGANG = { vergleich, pruefe, abl, dom, sch, istLex };   // für die Probe (abnahme/test-47)
 +})();
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
-index c520d0a86e2..20cfd50cc04 100644
+index 923216c7912..8fbb3254b2f 100644
 --- a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
 +++ b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
-@@ -116,6 +116,9 @@ eine-antwort.js
+@@ -117,6 +117,9 @@ eine-antwort.js
  empfang.js
  bereiche.js
  einseite.js
@@ -380,15 +380,15 @@ index 7d82062a953..3a0b10ae3da 100644
 +.pge b{color:var(--t)}.pgl{margin:var(--a3) 0;padding:0;list-style:none;counter-reset:pg}.pgl li{position:relative;counter-increment:pg;padding:0 0 14px 40px}.pgl li::before{content:counter(pg);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--t);font-size:13px;line-height:26px;font-weight:600;text-align:center;color:var(--txt)}
 +.pgl li:not(:last-child)::after{content:"";position:absolute;left:12px;top:30px;bottom:4px;width:2px;background:#ffffff1c}.pgl b{display:block;font-size:14px;line-height:24px;font-weight:600}.pgl span{display:block;font-size:14px;line-height:20px;color:var(--txt2)}
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js
-index 137d57e0dbf..a0f8a78b10f 100644
+index 985c11acdf0..de9280fcb59 100644
 --- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js
 +++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8-verlauf.js
-@@ -69,7 +69,7 @@ function pVerlauf() {
-   let d = S.verl === 1 ? V.tag24() : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
+@@ -70,7 +70,7 @@ function pVerlauf() {
+   let d = S.verl === 1 ? V.tag24() : zr ? zr.l : V.vonTag(S.tag), g = V.gruppen(d), wann = S.verl === 1 ? 'In den letzten 24 Stunden' : zr ? 'Vom ' + TAGWAHL.zrName(zr.a, zr.b) : V.tagW(TAGL[S.tag].t).replace(/^(\w\w \d\d\.\d\d\.)$/, 'Am $1'), vor = '';
    /* An einem Tag, der gerade erst anfängt, steht darunter der letzte Tag, an dem sich etwas geändert hat */
-   if (!g.bau.length && !S.verl) { let i = S.tag - 1; while (i >= 0 && !V.gruppen(V.vonTag(i)).bau.length) i--; if (i >= 0) { const g2 = V.gruppen(V.vonTag(i)), k2 = V.kurz(V.vonTag(i)); vor = teil(`<h3>Zuletzt: ${V.tagW(TAGL[i].t)}</h3>${k2.t.length ? `<p class="kleinp">${k2.t.join(', ')}.</p>` : ''}${V.liste(g2.bau)}`, 'eng'); } }
--  const ltz = TAGL.length - 1, ruhig = !S.verl && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
-+  const ltz = TAGL.length - 1, ruhig = !S.verl && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], schr = d.filter(q => /^(planspiel_geste|szenario_uebernommen|kette_schritt_erledigt)$/.test(q.a)).length /* die App nennt dazu keine Baustelle */, satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : schr ? `${wann} steht zu den Baustellen nichts im Verlauf. Aber ${schr === 1 ? 'ein Schritt' : schr + ' Schritte'} aus dem Planspiel oder einer Kette ${schr === 1 ? 'steht' : 'stehen'} unter „Büro und App“.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
-   const buero = g.buero.length ? `<button class="vbuero" data-do="vbuero" aria-expanded="${!!S.vzb}"><span>Büro und App: ${zahl(g.buero.reduce((n, q) => n + q.l.length, 0), 'Eintrag', 'Einträge')}</span>${ico(S.vzb ? 'close' : 'next')}</button>${S.vzb ? `<div class="vchron">${g.buero.map(q => V.zeile(q, S.verl === 1)).join('')}</div><p class="kleinp">${zahl(d.length, 'echter Eintrag', 'echte Einträge')}${S.verl === 1 ? '' : ' an diesem Tag'}, ${de0(NE)} seit ${FAKT[0].tag.replace(/\.$/, '')}.</p><!--besuch2-->` : ''}` : '';
+   if (!g.bau.length && !S.verl && !zr) { let i = S.tag - 1; while (i >= 0 && !V.gruppen(V.vonTag(i)).bau.length) i--; if (i >= 0) { const g2 = V.gruppen(V.vonTag(i)), k2 = V.kurz(V.vonTag(i)); vor = teil(`<h3>Zuletzt: ${V.tagW(TAGL[i].t)}</h3>${k2.t.length ? `<p class="kleinp">${k2.t.join(', ')}.</p>` : ''}${V.liste(g2.bau)}`, 'eng'); } }
+-  const ltz = TAGL.length - 1, ruhig = !S.verl && !zr && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
++  const ltz = TAGL.length - 1, ruhig = !S.verl && !zr && S.tag === ltz - 1 && V.tagW(TAGL[ltz].t) === 'Heute' && !V.gruppen(V.vonTag(ltz)).bau.length ? 'Heute hat sich auf den Baustellen noch nichts geändert. ' : '', k = V.kurz(d), v = FAKT[S.vf], schr = d.filter(q => /^(planspiel_geste|szenario_uebernommen|kette_schritt_erledigt)$/.test(q.a)).length /* die App nennt dazu keine Baustelle */, satz = g.bau.length ? `${ruhig}${wann}: ${k.t.length ? k.t.join(', ') : zahl(g.bau.length, 'Änderung', 'Änderungen')}.` : schr ? `${wann} steht zu den Baustellen nichts im Verlauf. Aber ${schr === 1 ? 'ein Schritt' : schr + ' Schritte'} aus dem Planspiel oder einer Kette ${schr === 1 ? 'steht' : 'stehen'} unter „Büro und App“.` : `${wann} hat sich ${/^Heute/.test(wann) ? `bis ${UM} Uhr ` : ''}auf den Baustellen nichts geändert.`;
+   const buero = g.buero.length ? `<button class="vbuero" data-do="vbuero" aria-expanded="${!!S.vzb}"><span>Büro und App: ${zahl(g.buero.reduce((n, q) => n + q.l.length, 0), 'Eintrag', 'Einträge')}</span>${ico(S.vzb ? 'close' : 'next')}</button>${S.vzb ? `<div class="vchron">${g.buero.map(q => V.zeile(q, S.verl === 1 || !!zr)).join('')}</div><p class="kleinp">${zahl(d.length, 'echter Eintrag', 'echte Einträge')}${S.verl === 1 ? '' : zr ? ' an diesen Tagen' : ' an diesem Tag'}, ${de0(NE)} seit ${FAKT[0].tag.replace(/\.$/, '')}.</p><!--besuch2-->` : ''}` : '';
    return teil(chip('Aufgezeichnet', C.blau) + `<h2>Was ist passiert?</h2><p>${satz}</p>` + tabs + wahl + '<!--besuch-->')
-     + (g.bau.length ? teil(`<h3>Auf den Baustellen</h3><p class="kleinp">Tippe eine Zeile an: Die Stadt zeigt, was da passiert ist.</p>${V.liste(g.bau, S.verl === 1)}`, 'eng') : vor) + teil(buero, 'eng fuell')
+     + (g.bau.length ? teil(`<h3>Auf den Baustellen</h3><p class="kleinp">Tippe eine Zeile an: Die Stadt zeigt, was da passiert ist.</p>${V.liste(g.bau, S.verl === 1 || !!zr)}`, 'eng') : vor) + teil(buero, 'eng fuell')
