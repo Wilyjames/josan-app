@@ -22,7 +22,7 @@ const R2 = (x) => Math.round((+x || 0) * 100) / 100; const R2d = (x) => String(R
 // Même lecture rétrocompatible que antraege/repository.js#abzuegeVon : un
 // ancien Vorschuss soldé ne porte pas encore de tableau `abzuege`, et sans
 // cette lecture il repasserait pour entièrement dû.
-const vorschussAbzuegeVon = (x) => {
+export const vorschussAbzuegeVon = (x) => {
   if (x && Array.isArray(x.abzuege) && x.abzuege.length) return x.abzuege;
   if (!x || x.status !== "abgezogen") return [];
   return [{ monat: x.abzugMonat || "",

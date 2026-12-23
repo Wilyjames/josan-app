@@ -5,8 +5,7 @@
 //  sinon la valeur d'ici vaut. Une valeur propre (prix payé, prix de l'article, prix du projet) passe TOUJOURS devant.
 //  JAMAIS dans une facture, un Nachtrag, une retenue pour perte, ni la paie : ce sont des estimations.  PUR : ni réseau, ni React.
 // ============================================================
-import { schalterAn } from "../../lib/schalterKarte.js";
-import { euro } from "../../lib/format.js";
+import { schalterAn } from "../../lib/schalterKarte.js"; import { euro } from "../../lib/format.js";
 
 export const STANDARD_SCHALTER = "standardwerte:rechnen_1223";
 export function standardAn() { try { return schalterAn(STANDARD_SCHALTER) === true; } catch { return false; } }

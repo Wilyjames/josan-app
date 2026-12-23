@@ -108,10 +108,14 @@ function kommentareImCode(code, paquet = false) {
 async function bauen() {
   const vorher = process.env.NODE_ENV;
   process.env.NODE_ENV = "production";
+  // vite.config.js refuse un build sans les adresses de la Testumgebung : adresses inventées, rien n'est appelé (build en mémoire, write: false)
+  const NOETIG = { VITE_SUPABASE_URL_STAGING: "https://bank.staging.localhost", VITE_SUPABASE_KEY_STAGING: "sb_publishable_bank" }, gesetzt = Object.keys(NOETIG).filter((k) => !process.env[k]);
+  for (const k of gesetzt) process.env[k] = NOETIG[k];
   try {
     const r = await build({ configFile: path.join(RACINE, "vite.config.js"), root: RACINE, logLevel: "silent", build: { write: false } });
     return [].concat(r).flatMap((o) => o.output);
   } finally {
+    for (const k of gesetzt) delete process.env[k];
     if (vorher === undefined) delete process.env.NODE_ENV; else process.env.NODE_ENV = vorher;
   }
 }

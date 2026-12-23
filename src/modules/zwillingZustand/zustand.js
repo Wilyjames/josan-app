@@ -179,6 +179,7 @@ export function zustandFehltNoch(ids, stand = STAND) {
   const da = new Set(stand.fakten.filter((f) => f && f.id).map((f) => String(f.id).replace(/^kompass:/, "").toLowerCase()));
   return ids.some((id) => !da.has(String(id).toLowerCase())) && MELDUNG;
 }
+/** Z4 23.12 — la même question pour toute la dernière mesure d'ici : false = la file du serveur la connaît (ou rien de mesuré). */ export const eigenesFehltNoch = () => (GEMESSEN ? zustandFehltNoch(GEMESSEN.fakten.map((f) => f.id)) : false);
 // Z5 23.12 (fix:vorwarnung_eine_zeile_1223) — les préavis attendent que les cas soient publiés : avant eux, le serveur n'en voit aucun et n'en crée aucun.
 import { einzeilig, vorwarnungEineZeileAn } from "./vorwarnung1223.js"; import { eigeneSicht, fremdGemessen } from "../zwillingNeu/kern/teilweise.js"; import { fuerAlle, NACHWEIS_REGELN, nameFuer } from "../zwillingNeu/kern/nachweisName.js";
 export const VORWARNUNG_WARTE_MS = 30 * 1000;   // personne ne publie (rien de mesuré) : ils partent quand même, d'autres ont pu publier
@@ -232,7 +233,7 @@ function sofortPlanen(warte, jetzt, planen) {
   planen(() => { if (nr !== sofortNr) return; sofortBis = Infinity; sofortZahl += 1; zustandJetztMelden(); }, Math.max(0, Math.min(warte, sofortBis - jetzt)));
   return true;
 }
-function abgleichFehler() { if (ABGLEICH) { ABGLEICH = "fehler"; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
+function abgleichFehler() { if (ABGLEICH) { ABGLEICH = "fehler"; VERSION += 1; } HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); }
 /** La file a été relue APRÈS la publication (laden.js) : elle contient ce que ce navigateur a mesuré, sauf s'il a déjà mesuré autre chose. */
 export function abgleichGelesen() { if (ABGLEICH && !wartend) { ABGLEICH = null; VERSION += 1; HOERER.forEach((f) => { try { f(); } catch { /* rien */ } }); } }
 export const abgleichStand = () => ABGLEICH;

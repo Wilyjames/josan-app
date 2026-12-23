@@ -27,12 +27,30 @@ export function lohnGruppeMaIdAn() { try { return lohnGruppeSchalterLesen(LOHN_G
 const reg = (S) => (S && S.austritte && typeof S.austritte === "object" ? S.austritte : {});
 const lebende = (S) => (S && Array.isArray(S.mitarbeiter) ? S.mitarbeiter : []);
 
+/** A6 · 23.12.2026 — LA LISTE DU PERSONNEL SE LIT UNE FOIS, plus une fois par personne et par mois (la recherche normalisait
+ *  tous les noms à chaque appel). L'index vit avec SA liste ; avant chaque lecture il vérifie que les fiches, leurs noms et
+ *  leurs ids sont encore les mêmes : une liste changée sur place se relit, un index périmé ne peut pas répondre. */
+const INDEX = new WeakMap();
+function namenIndex(liste) {
+  const da = INDEX.get(liste);
+  if (da && da.stand.length === liste.length * 3 && liste.every((m, i) => da.stand[i * 3] === m && da.stand[i * 3 + 1] === (m && m.name) && da.stand[i * 3 + 2] === (m && m.id))) return da.karte;
+  const karte = new Map(), stand = [];
+  for (const m of liste) {
+    stand.push(m, m && m.name, m && m.id);
+    if (!m || !m.name) continue;
+    const k = namensSchluessel(m.name), id = clean(m.id) || "";
+    if (karte.has(k)) karte.get(k).push(id); else karte.set(k, [id]);
+  }
+  INDEX.set(liste, { karte, stand });
+  return karte;
+}
+
 /** Les ids des fiches qui portent ce nom — vivants d'abord ; les départs seulement si aucun vivant ne le porte
  *  (la règle de `lohnStamm` / `ausgeschiedenerStamm`). */
 export function fichenMitNamen(sd, name) {
   const S = sd || {};
-  const l = lebende(S).filter((m) => m && m.name && gleicherName(m.name, name)).map((m) => clean(m.id) || "");
-  if (l.length) return l;
+  const l = namenIndex(lebende(S)).get(namensSchluessel(name));
+  if (l) return l.slice();
   return Object.entries(reg(S)).filter(([, e]) => e && e.datum && e.name && gleicherName(e.name, name)).map(([id]) => id);
 }
 

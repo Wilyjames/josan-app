@@ -3,6 +3,8 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "f73658eae6d5d0eb6a3054156b02918d41eff5e3",   // S5 : Absage, « Fehlend », jamais « nichts » sans avoir lu (clé josan:zwilling_eins_1223)
+  "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // S5 : la Lage dans l'ordre du Chef (clé josan:zwilling_eins_1223)
   "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
   "79637f60b28294749cb62bbfa21ff6f6d10c3b92",   // fix(deux postes): la relecture après un refus est entière, la porte connaissait déjà la dernière version
   "fb5c3124a89980a0e4d177b58413200bc1893ac7",   // feat(deux postes): déjà changé par quelqu'un d'autre, l'écran se relit seul (clé fix:ueberholt_neu_lesen_1223,
@@ -87,6 +89,13 @@ export const COMMITS_APP_1223 = Object.freeze([
   "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
   "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
   "834737721563579851ad9c17c41fe7160ed052e1",   // Wochenplan : une saisie faite pendant une panne du serveur (5xx) reste gardée, se dit et repart
+  // Wochenplan : une saisie refusée revient à la valeur enregistrée, le choix entre deux saisies reste ouvert (réunis dans c4/h98-konto-1223)
+  "652b7bbffea3fbbfcd01198f03c0639a042b2521",   // Wochenplan : une saisie refusée (droit, mois clos, Plansperre) revient à la valeur enregistrée et ne repart pl
+  "3359b8861fd13a90b8d8fd99f57cd9f236e39a24",   // Wochenplan : la case remise à l'enregistré est nommée dans un message à part, après la raison
+  "b4cd6bd9b987758756439ecbdf7020bd6588edbd",   // Wochenplan : « Meine behalten / Die andere behalten » reste ouvert jusqu'à la réponse ; page rechargée, le ban
+  "17f82082d70eec92ad5a557636cbfac6f162b48a",   // Wochenplan : mêmes corrections, les lignes d'App.jsx que d'autres bancs citent restent mot pour mot
+  "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
+  "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([

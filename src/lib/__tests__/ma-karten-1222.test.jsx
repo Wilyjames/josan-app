@@ -9,8 +9,8 @@
 //    ajoutée ni retirée (contre h88) ; legacy/App.jsx intouché (épinglé par une dizaine de gardes).
 //  La vraie app : scripts/c2-css-ressourcen/releve.mjs --rollen mitarbeiter --probe (bord gauche du titre = bord du contenu).
 // ============================================================
-import { ohneMaKopf1223 } from "./_maKopf1223.js";
 import { vorParcours } from "../../__tests__/c2-parcours-1222/_komplemente.js";   // concept:v2_parcours_1222 : ses compléments nommés
+import { ohneHerkunft } from "../../__tests__/c2-parcours-1222/_komplementeMaKopf1223.js";   // 23.12 : le retour de « Mein digitaler Zwilling », liste fermée
 import { ohneLesejournal } from "../../__tests__/c2-konzept-rechte-1222/_komplementeLesejournal.js";
 import { ohneHand, ohneAu82, ohneStart } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // les compléments nommés d'App.jsx (onglets sans emoji, « Übernehmen »)
 import { describe, it, expect, afterEach } from "vitest";
@@ -67,10 +67,10 @@ describe("④ montage", () => {
     const A = "src/legacy/App.jsx", alt = git(["show", `dbfa2a166c2:${A}`]).split("\n"), jetzt = ohneLesejournal(ohneHand(ohneAu82(ohneStart(vorParcours(A, readFileSync(join(WURZEL, A), "utf8")), A), A), A), A).split("\n");
     expect(jetzt.length).toBe(alt.length); const app = jetzt.filter((z, i) => z !== alt[i]);
     expect(app.every((z) => /reiterEmoji/.test(z)) && app.length <= 6).toBe(true);
-    // depuis le 23.12. : d'abord sans les compléments nommés de « Mein digitaler Zwilling » (_maKopf1223.js), puis la même exigence qu'avant
-    const M = "src/modules/ma-design/MaKopfTor.jsx", vorher = git(["show", `dbfa2a166c2:${M}`]).split("\n"), kopf = ohneMaKopf1223(readFileSync(join(WURZEL, M), "utf8")).split("\n");
-    expect(kopf.length).toBe(vorher.length); const neu = kopf.filter((z, i) => z !== vorher[i]);
-    expect(neu).toHaveLength(6);   // 2 lignes de P7b, 2 de P8 (css:v2_titel_normal_ma_1222), 2 de MA-TELEFON (app:installieren_menue_1223 : import, fin de la ligne « Frag Josan »)
+    const K = "src/modules/ma-design/MaKopfTor.jsx", kopfAlt = git(["show", `dbfa2a166c2:${K}`]).split("\n"), kopf = ohneHerkunft(readFileSync(join(WURZEL, K), "utf8")).split("\n");
+    expect(kopf.length).toBe(kopfAlt.length);   // complétées, aucune ajoutée ni retirée
+    const neu = kopf.filter((z, i) => z !== kopfAlt[i]);
+    expect(neu.length).toBe(6);   // 2 lignes de P7b, 2 de P8 (css:v2_titel_normal_ma_1222), 2 de MA-TELEFON (app:installieren_menue_1223 : import, fin de la ligne « Frag Josan »)
     expect(neu.every((z) => /maKartenStil|titelMaCss|AppInstallieren/.test(z))).toBe(true); expect(neu.filter((z) => /AppInstallieren/.test(z)).length).toBe(2);
   });
 });

@@ -2,7 +2,7 @@
 //  FENÊTRE P · perf:planspiel_blatt_layout_1219 — la ville (planspiel.gen.js) dans Chromium, 1280 et 390 :
 //   ① clé AUS : 40 fiches ouvertes une par une (un geste par cadre), puis le repos : l'image (canvas), le SVG, tout le
 //      conteneur et le texte de chaque fiche ont l'EMPREINTE relevée sur la base 0dcde1d995 (hotfix-planspiel-1219)
-//      (fixtures/blatt-layout-1219-aus.json, écrit par CE fichier avec BLATT_DUMP=1 sur le planspiel.gen.js de la base) ; (refaite le 21.12.2026 par BLATT_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app)
+//      (fixtures/blatt-layout-1219-aus.json, écrit par CE fichier avec BLATT_DUMP=1 sur le planspiel.gen.js de la base) ; (refaite le 21.12.2026 par BLATT_DUMP=1 sur c2/planspiel-vivant-1221 : le Kreislauf n'est plus caché dans l'app ; refaite le 23.12.2026 : seul « ganz » change, « Leitwerk » à la place de « Planspiel », 7920a623274, prouvé sur la page d'avant)
 //   ② clé AN, même parcours : même empreinte que AUS (la caméra suit au cadre suivant, le résultat est le même) ;
 //   ③ clé AN, 160 ouvertures d'affilée sans rendre la main (le parcours du banc sicherheit) : le texte de chaque fiche est
 //      celui d'AUS, 0 erreur, et AUCUNE mise en page forcée par la ville pendant la boucle (getBoundingClientRect compté).
@@ -33,6 +33,9 @@ beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = awa
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 const sha = (t) => createHash("sha256").update(t).digest("hex");
+// 7920a623274 (ordre du Chef, 23.12.2026) : « Leitwerk » remplace « Planspiel » dans ce qui se lit. Liste fermée, remise au mot de la base AVANT l'empreinte : le reste se compare toujours à l'octet.
+const NAME_1223 = [['Mein Zwilling · Leitwerk</small>', 'Mein Zwilling · Planspiel</small>'], ['</i>Leitwerk', '</i>Planspiel'], ['Das Leitwerk', 'Der Planspiel']];
+const wieBasis = (t) => NAME_1223.reduce((x, [neu, alt]) => x.replace(neu, alt), t);
 async function stadt(breite, an) {
   const ctx = await c.browser.newContext({ viewport: { width: breite, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
   const anfragen = [];
@@ -51,7 +54,7 @@ async function stadt(breite, an) {
 const abdruck = (page) => page.evaluate(() => {
   const h = document.querySelector(".ps1215"), cv = h.querySelector("canvas.pl-stadt");
   return { bild: cv ? cv.toDataURL("image/png") : "", svg: (h.querySelector(".pl-svg") || {}).outerHTML || "", ganz: h.innerHTML };
-}).then((r) => ({ bild: sha(r.bild), svg: sha(r.svg), ganz: sha(r.ganz) }));
+}).then((r) => ({ bild: sha(r.bild), svg: sha(r.svg), ganz: sha(wieBasis(r.ganz)) }));
 
 async function einzeln(page) {   // un geste par cadre : ouvrir, lire la fiche, laisser passer deux cadres
   const texte = await page.evaluate(async () => {

@@ -10,3 +10,10 @@ describe("geraetHaeltText", () => {
     expect(t).toMatch(/^2 Eingaben sind/);
   });
 });
+
+describe("les deux écrans de panne le disent", () => {
+  it("la garde de démarrage ET « Keine Verbindung zum Server » (AuthGate) montrent la même phrase", async () => {
+    const { readFileSync } = await import("node:fs"), lies = (f) => readFileSync(new URL("../../" + f, import.meta.url), "utf8");
+    expect(lies("lib/startWache.js")).toContain("geraetHaeltText()"); expect(lies("AuthGate.jsx")).toMatch(/nur die Verbindung fehlt[^\n]*data-testid="geraet-haelt"[^\n]*\{geraetHaeltText\(\)\}/);
+  });
+});

@@ -35,7 +35,7 @@ import { kastenEigentumNormalisieren } from "../../modules/einsatzsteuerung/zusa
 import { sollNormalisieren } from "../../lib/sollBesetzung.js";
 // W2 (29.09.2026, clause 241 ②) — la fusion à trois voies, PURE et à part :
 // ce fichier-ci tient la porte, `planMerge.js` tient la règle.
-import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
+import { arbzgServerText } from "../../lib/arbzgWorte.js"; import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
 // F1 / update 15 (28.09.2026) : le second chemin d'enregistrement de la
 // semaine. Il porte les mêmes champs que `packWeek`, sous la MÊME règle —
 // une semaine passée par le backend tables ne doit pas perdre en silence ce
@@ -475,7 +475,7 @@ export function rowsToWeek(tag, schichtRows) {
 //      les empreintes lues, à renvoyer à la prochaine écriture.
 //  Concept : docs/KONZEPT-TABELLEN-MIGRATION-2026-10-10.md §3.
 // ============================================================
-const wurf = (error, wo, status) => { if (error) { const e = new Error(`${wo}: ${error.message || error}`); if (istServerPanne({ status })) e.status = Number(status); throw e; } };   // A1 23.12 : une PANNE du serveur (5xx) garde son statut, la saisie attend (planFunkloch.js) ; un refus : comme avant
+const wurf = (error, wo, status) => { if (error) { const az = arbzgServerText(error.message), e = new Error(az || `${wo}: ${error.message || error}`); if (az) e.code = "regel_arbzg"; if (istServerPanne({ status })) e.status = Number(status); throw e; } };   // A1 23.12 : une PANNE du serveur (5xx) garde son statut, la saisie attend (planFunkloch.js) ; un refus : comme avant
 
 /** Ce que CETTE page a lu au serveur, par tag : les empreintes de la
  *  structure et de chaque Kasten. C'est la condition de l'écriture suivante :
@@ -706,7 +706,7 @@ async function planRechtFehler(tag, week, basis = undefined) {   // R34 · R1′
   if (!drole) return null;
   const rechte = schreibRechteAktuell();
   if (darfSchreiben("plan", drole, rechte)) return null;
-  if (tag && week && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
+  if (tag && (week || basis === "vorab") && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
     if (basis === "vorab") return null; const alt = basis === "server" ? await _planungRepositoryRoh.readWeek(tag, { basis: false }) : basis !== undefined ? basis : await kv.readWeek(tag);
     if (alt) {
       // Wortlaut 410 ① : la date d'une Schicht n'est pas une colonne écrite.
@@ -844,7 +844,7 @@ const wocheAblage = {
     // relecture ici : elle avancerait la version lue, et le compare-and-swap
     // du n°428 laisserait une page périmée réécrire la semaine. Sans base,
     // rien n'est daté : on ne sait pas ce qui a changé.
-    const vorher = planBasis(tag); const arbzgFehler = (_t37Karte() || {})["planung:arbzg_streng"] === "an" ? await (async (m) => m.arbzgSchreibTor({ tag, alt: vorher, neu: roh, akteur: verlaufAkteur(), ...m.wochenNachbarn([..._basis.keys()].filter((t) => t !== tag).map(planBasis), roh) }))(await import("../../lib/arbzgSchreiben.js")) : null; if (arbzgFehler) throw new Error(arbzgFehler); const kontingentFehler = (_t37Karte() || {})["planung:vertrag_kontingent_durchgehend_1120"] === "an" ? await (await import("../../lib/planung/kontingentDurchgehend.js")).kontingentSchreibTor({ tag, alt: vorher, neu: roh }) : null; if (kontingentFehler) throw new Error(kontingentFehler);   /* 20.11 · Planung nach Vertrag DURCHGEHEND (AUS) : le blocage au-delà de la tolérance pour TOUTE écriture de la semaine (src/lib/planung/kontingentDurchgehend.js) ; AUS → ni import ni attente */   // T37 : la porte ArbZG de TOUTE écriture de la semaine (writeWeek, wocheSchreiben), read_from["planung:arbzg_streng"] = "an" ; Standard AUS → ni import ni attente, le dépôt KV garde son temps (src/lib/arbzgSchreiben.js) ; FAUTE-A2-plan-03 : les semaines voisines lues par cette page (wochenNachbarn)
+    const vorher = planBasis(tag); const arbzgFehler = (_t37Karte() || {})["planung:arbzg_streng"] === "an" ? await (async (m) => m.arbzgSchreibTor({ tag, alt: vorher, neu: roh, akteur: verlaufAkteur(), ...m.wochenNachbarn([..._basis.keys()].filter((t) => t !== tag).map(planBasis), roh) }))(await import("../../lib/arbzgSchreiben.js")) : null; if (arbzgFehler) throw Object.assign(new Error(arbzgFehler), { code: "regel_arbzg" }); const kontingentFehler = (_t37Karte() || {})["planung:vertrag_kontingent_durchgehend_1120"] === "an" ? await (await import("../../lib/planung/kontingentDurchgehend.js")).kontingentSchreibTor({ tag, alt: vorher, neu: roh }) : null; if (kontingentFehler) throw Object.assign(new Error(kontingentFehler), { code: "regel_kontingent" });   /* 20.11 · Planung nach Vertrag DURCHGEHEND (AUS) : le blocage au-delà de la tolérance pour TOUTE écriture de la semaine (src/lib/planung/kontingentDurchgehend.js) ; AUS → ni import ni attente */   // T37 : la porte ArbZG de TOUTE écriture de la semaine (writeWeek, wocheSchreiben), read_from["planung:arbzg_streng"] = "an" ; Standard AUS → ni import ni attente, le dépôt KV garde son temps (src/lib/arbzgSchreiben.js) ; FAUTE-A2-plan-03 : les semaines voisines lues par cette page (wochenNachbarn)
     const a = verlaufAkteur();
     const week = kopieTragen(vorher, planStandStempeln(vorher, roh, {   // HOTFIX PLAN SENDEN 07.11 : la copie envoyée ne vient jamais d'un écran — un jour qui ne la porte pas la reprend de la base (planKopie.js)
       jetzt: new Date().toISOString(), von: akteurPerson(a && a.name), ma: !!a && a.rolle === "mitarbeiter", // hotfix 06.11 a) : la saisie du MA ne cache pas sa Schicht
@@ -2285,10 +2285,10 @@ aufRejeu((key) => { const k = String(key || ""); if (k.startsWith("plan:week:") 
 planGeschriebenAbonnieren((tag) => { if (!_r7Rejeu.delete(tag)) return; setTimeout(() => { zustandNeuLesen(["plan:week:" + tag]).catch(() => {}); }, 1800); });
 import { funklochAblegen, funklochAlleNachholen, funklochBleibtText, funklochNachholen, funklochStreitText, gehalteneBasis, konfliktOhneWahlText, planFunklochAn, planFunklochAnschliessen } from "../../lib/planFunkloch.js"; import { vormerkungErledigt } from "../../lib/storage.js";
 // K11 23.12.2026 · fix:plan_funkloch_1223 (src/lib/planFunkloch.js) : ce que la règle emprunte au dépôt.
-const FUNKLOCH_NEIN = new Set(["nicht_planbar", "recht", "monat_geschlossen", "spalten_recht", "kv_aermer", "woche_ohne_montag"]);
+const FUNKLOCH_NEIN = new Set(["regel_arbzg", "regel_kontingent", "nicht_planbar", "recht", "monat_geschlossen", "spalten_recht", "kv_aermer", "woche_ohne_montag"]);
 /** `wurf` ne garde que la phrase du serveur (ni code ni statut) : le droit et le mois clos se reconnaissent donc aussi au texte. */
 function funklochGrund(e) {
-  const g = rejeuGrund(e), text = String((e && e.message) || "");
+  const g = rejeuGrund(e), text = String((e && e.message) || ""); if (/^regel_/.test(String((e && e.code) || ""))) return { grund: e.code, text };   // A1 23.12 : ArbZG et Kontingent, la règle de la maison dit non et le redirait
   if (g.grund !== "unbekannt") return g;
   if (/monat_geschlossen/.test(text)) return { grund: "monat_geschlossen", text: PLAN_TABELLEN_REFUS.monat_geschlossen };
   return /permission denied|row-level security/i.test(text) ? { grund: "recht", text: PLAN_REJEU_TEXT.recht } : g;
@@ -2338,12 +2338,12 @@ function wochenStandMerken(liste, gefallen) { for (const t of liste) { if (gefal
 }
 
 /** A1 23.12 : le serveur a dit non et le redirait (droit, colonne, mois clos, Plansperre). Une panne ou une collision : false. */
-const ENDGUELTIG_NEIN = new Set(["nicht_planbar", "recht", "monat_geschlossen", "spalten_recht"]);
+const ENDGUELTIG_NEIN = new Set(["regel_arbzg", "regel_kontingent", "nicht_planbar", "recht", "monat_geschlossen", "spalten_recht"]);
 export function planAbgelehnt(e) { return ENDGUELTIG_NEIN.has(funklochGrund(e).grund); }
 
 /** A1 23.12 : un conflit sans réponse reste ouvert (panneau « Meine behalten ») ; il est aussi noté sur l'appareil. La page qui montre le panneau
  *  ne le dit pas deux fois ; une page rouverte, elle, n'a plus le panneau : son bandeau nomme la case et les deux valeurs. */
-import { KONFLIKT_OHNE_WAHL, KONFLIKT_SEITE } from "../../lib/planKonfliktOffen1223.js";
+import { KONFLIKT_OHNE_WAHL, KONFLIKT_SEITE, konfliktNochNichtGesagt } from "../../lib/planKonfliktOffen1223.js";
 function konfliktHalten(tag, neue = [], woche = null, eigene = []) {
   const verloren = woche ? konflikteNachziehen(tag, woche, eigene) : []; if (neue.length) konflikteOffenHalten(tag, neue, woche);
   const offen = umbasierteKonflikte(tag, []), konto = kontoAktuell(), fach = rejeuFach(tag, konto) + "|konflikt|" + KONFLIKT_SEITE, n = { ...rejeuOffenAktuell() }, da = !!n[fach];
@@ -2355,6 +2355,6 @@ function konfliktHalten(tag, neue = [], woche = null, eigene = []) {
 /** Une ligne par semaine au bandeau : les conflits sans choix s'ajoutent à ce qui y est déjà dit. */
 function rejeuJeWoche(liste) {
   const raus = liste.filter((x) => x.grund !== KONFLIKT_OHNE_WAHL);
-  for (const k of liste.filter((x) => x.grund === KONFLIKT_OHNE_WAHL)) { const da = raus.find((x) => x.tag === k.tag); if (!da) raus.push({ ...k }); else if (!da.text.includes(k.text)) da.text = `${da.text} ${k.text}`; }
+  for (const k of liste.filter((x) => x.grund === KONFLIKT_OHNE_WAHL)) { const da = raus.find((x) => x.tag === k.tag); if (!da) raus.push({ ...k }); else { const t = konfliktNochNichtGesagt(k.text, da.text); if (t) da.text = `${da.text} ${t}`; } }
   return raus;
 }

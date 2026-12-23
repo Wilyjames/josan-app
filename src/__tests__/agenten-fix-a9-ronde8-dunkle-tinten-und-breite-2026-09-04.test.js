@@ -68,7 +68,8 @@ describe("K-1924 / K-1926 / K-1927 · la LARGEUR de pouce, la ou seule la hauteu
     expect(bloc).toMatch(/\.bub-akt \.linkbtn,\.chat-anhang-chip \.linkbtn\{min-width:44px;min-height:44px/);
     // les deux boutons vivent bien sous ces classes
     const chat = lire("src/modules/chat/components/MaChatSchichten.jsx");
-    expect(chat).toMatch(/className="bub-akt no-print">\s*<button className="linkbtn"/);
+    // 23.12.2026 : les deux boutons ont un nom pour le lecteur d'écran (aria-label), posé avant la classe ; LES DEUX sont vérifiés
+    expect(chat).toMatch(/className="bub-akt no-print">\s*<button aria-label=\{tt\("Bearbeiten"\)\} className="linkbtn"[\s\S]{0,300}?<button aria-label=\{tt\("Löschen"\)\} className="linkbtn"/);
     expect(chat).toMatch(/className="chat-anhang-chip">[\s\S]{0,300}?<button className="linkbtn"/);
   });
   it("le « · » de la matrice Dokumente (btn-ghost sm) fait au moins 44 px de large (K-1924)", () => {

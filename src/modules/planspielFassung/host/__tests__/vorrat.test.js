@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest'
 import { vorratNeu, zeilenFrage, ALT_MS } from '../../direkt/arbeiter/vorrat.js'
 import { einsetzen, muster } from '../../direkt/arbeiter/vorratDatum.js'
 import { RUFE } from '../../direkt/arbeiter/vorrat.gen.js'
+import { BUENDEL, BUENDEL_RUF, buendelNeu } from '../../direkt/arbeiter/buendel.js'
 import { istLesen } from '../../direkt/arbeiter/klient.js'
 
 const B = 'https://x.supabase.co/rest/v1/', DB = () => ({ 'state:a': { value: '{"a":1}', version: 3 }, 'state:b': { value: '"b"', version: 5 }, 'state:leer': { value: null, version: 1 }, 'plan:week:21.12-27.12.26': { value: '{}', version: 9 } })
@@ -53,6 +54,37 @@ describe('die Lesungen eines Durchgangs', () => {
     const n = W.rufe.length; expect(n).toBe(2); V.beginn(); expect((await lies(V.fetch, ...FRAGEN[0]))[1]).toHaveLength(1); expect((await lies(V.fetch, FRAGEN[10][0], { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json' } }))[0]).toBe(200); expect((await lies(V.fetch, 'app_state?select=value&key=eq.plan:week:21.12-27.12.26'))[1]).toEqual([{ value: '{}' }]); expect(W.rufe).toHaveLength(n); V.beginn(); await lies(V.fetch, ...FRAGEN[0]); expect(W.rufe).toHaveLength(n + 1)
   })
   it('andere Fragen an app_state werden nicht angefasst', () => { for (const u of ['app_state?select=key&limit=1', 'app_state?select=key,value&key=like.plan:*', 'app_state?select=version&key=eq.a&version=eq.3', 'app_state?select=key,value&updated_at=gt.x', 'app_state?select=count&key=eq.a', 'app_config?select=value&key=eq.a']) expect(zeilenFrage(B + u), u).toBe(null) })
+})
+describe('die kleinen Lesungen in einer Anfrage (K7)', () => {
+  const NAMEN = [...BUENDEL].slice(0, 15), P = 'rpc/' + BUENDEL_RUF
+  /** Ein Server, der das Paket kennt: jede Lesung antwortet mit ihrem Namen, `nein` gibt einen Fehler. */
+  const mit = (art) => {
+    const rufe = [], hole = vi.fn(async (u, o) => {
+      const f = u.slice(u.lastIndexOf('/') + 1), b = JSON.parse(o.body); rufe.push(f); const j = (x, s = 200) => new Response(JSON.stringify(x), { status: s })
+      if (f !== BUENDEL_RUF) return f === NAMEN[1] ? j({ code: '42501' }, 403) : j({ f }); if (art === 'fehlt') return j({ code: 'PGRST202' }, 404); if (art === 'weg') throw new TypeError('Netz'); if (art === 'still') return new Promise(() => {}); if (art === 'kurz') return j([])
+      return j(b.p_rufe.map((x) => (x.f === NAMEN[1] ? { ok: false, code: '42501' } : { ok: true, d: { f: x.f } })))
+    }); return { rufe, V: vorratNeu({ hole, planen: (f, ms) => setTimeout(f, Math.min(ms, 30)) }) }
+  }
+  const alle = (V) => Promise.all(NAMEN.map((f) => lies(V.fetch, 'rpc/' + f, post({})))), SOLL = NAMEN.map((f, i) => (i === 1 ? [403, '{"code":"42501"}'] : [200, [{ f }]]))
+  it('fünfzehn Lesungen: zwei Pakete, und nur die abgelehnte fragt selbst und bekommt IHREN Fehler', async () => { const { V, rufe } = mit(); V.beginn(); expect(await alle(V)).toEqual(SOLL); expect(rufe).toEqual([BUENDEL_RUF, BUENDEL_RUF, NAMEN[1]]) })
+  for (const art of ['fehlt', 'weg', 'still', 'kurz']) it(`Paket ${art}: jede fragt selbst, dieselben Antworten`, async () => {
+    const { V, rufe } = mit(art); V.beginn(); expect(await alle(V)).toEqual(SOLL); expect(rufe.filter((f) => f !== BUENDEL_RUF)).toHaveLength(15); const n = rufe.length; V.beginn(); await alle(V); expect(rufe.length - n).toBe(art === 'fehlt' ? 15 : 17)
+  })
+  it('eine einzelne, eine unbekannte und eine mit eigenem Kopf gehen wie bisher', async () => {
+    const { V, rufe } = mit(); V.beginn(); await lies(V.fetch, 'rpc/' + NAMEN[0], post({})); await lies(V.fetch, 'rpc/fremd', post({})); await lies(V.fetch, 'rpc/' + NAMEN[2], { ...post({}), headers: { accept: 'application/vnd.pgrst.object+json' } }); expect(rufe).toEqual([NAMEN[0], 'fremd', NAMEN[2]]); expect(P).toContain('1223')
+  })
+  it('ohne Durchgang: nichts wird aufgehoben, zusammen geht es trotzdem ; mit dem Ausschalter jede allein', async () => {
+    const { V, rufe } = mit(); expect(await alle(V)).toEqual(SOLL); await alle(V); expect(rufe).toHaveLength(6)
+    const X = vi.fn(async () => new Response('1')), A = buendelNeu({ hole: X, an: () => false }); await Promise.all(NAMEN.map((f) => A.fetch(B + 'rpc/' + f, post({})))); expect(X).toHaveBeenCalledTimes(15)
+  })
+  it('zwei Sitzungen nie in einem Paket ; wer abbricht, stört die anderen nicht', async () => {
+    const l = [], N = buendelNeu({ hole: async (u, o) => { const b = JSON.parse(o.body); l.push([new Headers(o.headers).get('authorization'), b.p_rufe.length]); return new Response(JSON.stringify(b.p_rufe.map(() => ({ ok: true, d: 1 })))) } }), S = new AbortController()
+    const p = ['eins', 'zwei'].flatMap((w) => NAMEN.slice(0, 3).map((f) => N.fetch(B + 'rpc/' + f, { ...post({}), headers: { authorization: w } }))), weg = N.fetch(B + 'rpc/' + NAMEN[3], { ...post({}), headers: { authorization: 'zwei' }, signal: S.signal }); S.abort(new Error('zu lang'))
+    await expect(weg).rejects.toThrow('zu lang'); for (const r of await Promise.all(p)) expect(await r.json()).toBe(1); expect(l).toEqual([['eins', 3], ['zwei', 4]])
+  })
+  it('vorab geholt: im Paket, und der Durchgang findet alles vor', async () => {
+    const { V, rufe } = mit(); await V.vorholen({ rufe: NAMEN.map((f) => ['POST', '/rest/v1/rpc/' + f, '{}', '']), heute: '2026-12-23', schicken: (p, o) => V.fetch('https://x.supabase.co' + p, o) }); expect(rufe).toHaveLength(3); V.beginn(); expect(await alle(V)).toEqual(SOLL); expect(rufe).toHaveLength(4)
+  })
 })
 describe('die Liste', () => {
   it('Daten hin und zurück, über den Jahreswechsel', () => {
