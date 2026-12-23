@@ -30,5 +30,12 @@ if (await P.$(zeile)) {
 } else ok("la bande est là", false);
 await s.geh("/lage"); await P.click('[data-anker="lage.alles"] .zn-knopf'); await s.ruhig(8000, 700);
 ok("l'ancienne Lage est entière, un clic plus loin", await P.evaluate(() => !!document.querySelector('[data-anker="lage.schirm"] [data-anker="lage.kompass"]')));
+// la mesure du §12 : le paquet part 15 s après l'ouverture ; la direction lit les comptes, sans nom
+await P.waitForTimeout(12000); await s.ruhig(5000, 600); const zaehl = s.rufe.filter(([, p]) => /josan_band_zaehlen/.test(p)).length; ok("les gestes comptés partent en un paquet", zaehl >= 1 && zaehl <= 3, zaehl);
+if (["chefin", "master"].includes(drole)) {
+  await P.click('[data-anker="lage.hilfe"] summary'); await P.waitForFunction(() => /Hinweis|nicht gelesen|gezählt\./.test(document.querySelector('[data-anker="lage.hilfe"]').innerText), null, { timeout: 15000 }).catch(() => {});
+  const h = await P.evaluate(() => document.querySelector('[data-anker="lage.hilfe"]').innerText.replace(/\s+/g, " ")); ok("« Hilft Josan? » montre les nombres du serveur", /Von \d+ Hinweisen/.test(h) && /Gesehen [1-9]/.test(h), h.slice(0, 260));
+  await P.locator('[data-anker="lage.hilfe"]').scrollIntoViewIfNeeded(); await s.bild(`${aus}/hilfe-${drole}.jpg`);
+}
 ok("aucune erreur de page", !s.konsole.some((x) => /pageerror/.test(x)), s.konsole.filter((x) => /pageerror/.test(x)));
 await bank.zu(); console.log(`${r.filter(Boolean).length}/${r.length}`); process.exit(r.every(Boolean) ? 0 : 1);

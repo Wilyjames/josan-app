@@ -1,6 +1,6 @@
 // S5-LAGE · 23.12.2026 — l'app montée (base inventée, clés de la prod) : la Lage et la bande de Josan.
 //  Ce qu'il mesure : lectures par fonction en une ouverture, hauteur de la bande, premier texte utile, captures.
-//  KARTE=<cles.tsv> BANK_TMP=<dossier> [AN=cle1,cle2] node scripts/smart-lage-1223/mass.mjs <sortie> <largeur> <profil,…> <vue,…>
+//  KARTE=<cles.tsv> BANK_TMP=<dossier> [AN=cle1,cle2] [DUNKEL=1] node scripts/smart-lage-1223/mass.mjs <sortie> <largeur> <profil,…> <vue,…>
 import fs from "node:fs";
 import path from "node:path";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
@@ -10,7 +10,7 @@ const bank = await bankStarten({ karte: process.env.KARTE, an: (process.env.AN |
 const B = +breite, bericht = [];
 for (const drole of profile.split(",")) {
   try {
-    const s = await bank.sitzung({ drole, breite: B, hoehe: B === 360 ? 780 : B === 768 ? 1024 : 900, planspiel: false });
+    const s = await bank.sitzung({ drole, breite: B, hoehe: B === 360 ? 780 : B === 768 ? 1024 : 900, planspiel: false, dunkel: process.env.DUNKEL === "1" });
     const zahl = (liste) => { const m = {}; for (const [, p] of liste) { const n = p.replace("/rest/v1/", ""); m[n] = (m[n] || 0) + 1; } return Object.entries(m).filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 12); };
     const start = s.page.url().replace(bank.APP, "");
     const smart = () => ({ gedaechtnis: s.rufe.filter(([, p]) => /josan_gedaechtnis_lesen/.test(p)).length, eins: s.rufe.filter(([, p]) => /josan_konto_lesen/.test(p)).length, konto: s.rufe.filter(([, p]) => /smart_konto_lesen/.test(p)).length, schreiben: s.rufe.filter(([, p]) => /smart_konto_schreiben|josan_gedaechtnis_schreiben/.test(p)).length });

@@ -4,19 +4,21 @@
 //    gezeigt    une phrase vraiment vue à l'écran, une fois par jour ;     geoeffnet  son bouton a été appuyé ;
 //    geloest    ouverte depuis Josan, puis partie de la liste ;            spaeter / abgelehnt  remise, refusée ;
 //    sprach / still   un écran où Josan avait, ou n'avait pas, quelque chose à dire, une fois par jour.
-//  Un paquet toutes les cinq minutes et quand l'app passe derrière ; jamais une écriture par phrase.
+//  Un paquet peu après l'ouverture puis toutes les cinq minutes ; jamais une écriture par phrase. En attendant il reste sur l'appareil : fermer ne perd rien.
 //  Ce qui a été vu aujourd'hui reste sur l'appareil (numéros des faits, comme « Später »), et part le lendemain ; ce qui a été ouvert, après 14 jours.
 //  Clé josan:zwilling_eins_1223 ; éteinte : rien n'est compté.
 // ============================================================
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 
-export const BAND_MESSUNG_KEY = "josan:band:heute", PAKET_MS = 5 * 60 * 1000, PAKET_MAX = 200, AUF_TAGE = 14;
+export const BAND_MESSUNG_KEY = "josan:band:heute", PAKET_KEY = "josan:band:paket", ERSTES_MS = 15 * 1000, PAKET_MS = 5 * 60 * 1000, PAKET_MAX = 200, AUF_TAGE = 14;
 const ORT = /^[a-z0-9_]{1,40}$/, FEHLT = new Set(["PGRST202", "42883", "42501", "55000"]);
 const L = (x) => (Array.isArray(x) ? x : []);
 
 export function bandMessungNeu({ rpc, speicher, an = zwillingEinsAn, uhr = () => Date.now() }) {
-  let paket = new Map(), zu = false, laeuft = false;
+  let P = null, zu = false, laeuft = false;
+  const holen = () => { if (!P) { try { P = new Map(Object.entries(JSON.parse(speicher()?.getItem(PAKET_KEY) || "{}")).filter(([k, n]) => /^[a-z0-9_]+\|[a-z-]+\|[a-z]+$/.test(k) && Number.isInteger(n) && n > 0)); } catch { P = new Map(); } } return P; };
+  const setzen = (x) => { P = x; try { speicher()?.setItem(PAKET_KEY, JSON.stringify(Object.fromEntries(P))); } catch { /* gardé en mémoire seulement */ } };
   const key = (profil) => `${BAND_MESSUNG_KEY}:${profil}`;
   const lesen = (profil) => {
     const tag = berlinTag(new Date(uhr())), neu = { tag, da: {}, orte: [], auf: {} };
@@ -27,7 +29,7 @@ export function bandMessungNeu({ rpc, speicher, an = zwillingEinsAn, uhr = () =>
     } catch { return neu; }
   };
   const merken = (profil, v) => { try { speicher()?.setItem(key(profil), JSON.stringify(v)); } catch { /* stockage plein ou refusé : on recompte au pire */ } };
-  const plus = (ort, dimension, geste, n = 1) => { const k = `${ort}|${dimension}|${geste}`; paket.set(k, (paket.get(k) || 0) + n); };
+  const plus = (ort, dimension, geste, n = 1) => { const k = `${ort}|${dimension}|${geste}`; setzen(new Map(holen()).set(k, (holen().get(k) || 0) + n)); };
   const geht = (ort) => !zu && an() === true && ORT.test(ort || "");
   return {
     /** Les phrases vues sur cet écran. */
@@ -62,19 +64,19 @@ export function bandMessungNeu({ rpc, speicher, an = zwillingEinsAn, uhr = () =>
       if (weg.length) merken(profil, v);
     },
     async senden() {
-      if (zu || laeuft || !paket.size || an() !== true) return false;
-      const alle = [...paket], weg = alle.slice(0, PAKET_MAX); paket = new Map(alle.slice(PAKET_MAX)); laeuft = true;
+      if (zu || laeuft || an() !== true || !holen().size) return false;
+      const alle = [...holen()], weg = alle.slice(0, PAKET_MAX); laeuft = true;
+      const raus = () => { const x = new Map(holen()); for (const [k, n] of weg) { const rest = (x.get(k) || 0) - n; if (rest > 0) x.set(k, rest); else x.delete(k); } setzen(x); };
       try {
         await rpc("josan_band_zaehlen", { p_liste: weg.map(([k, n]) => { const [ort, dimension, geste] = k.split("|"); return { ort, dimension, geste, n: Math.min(n, 999) }; }) });
-        return true;
+        raus(); return true;
       } catch (e) {
-        if (e && FEHLT.has(e.code)) { zu = true; paket = new Map(); }        // pas posée, éteinte, pas le droit : on se tait
-        else if (e && e.code === "22023") { /* paquet refusé : le renvoyer ne servirait à rien */ }
-        else for (const [k, n] of weg) paket.set(k, (paket.get(k) || 0) + n);   // réseau : au prochain passage
-        return false;
+        if (e && FEHLT.has(e.code)) { zu = true; setzen(new Map()); }        // pas posée, éteinte, pas le droit : on se tait
+        else if (e && e.code === "22023") raus();                            // paquet refusé : le renvoyer ne servirait à rien
+        return false;                                                        // réseau : il reste, au prochain passage
       } finally { laeuft = false; }
     },
-    _paket: () => Object.fromEntries(paket),
+    _paket: () => Object.fromEntries(holen()),
   };
 }
 

@@ -1,6 +1,6 @@
 // S5-LAGE · 23.12.2026 — la mesure du §12, branchée sur la coque (règles : bandMessung.js). Clé éteinte : rien.
 import { useEffect, useRef, useState } from "react";
-import { bandMessungNeu, messungSaetze, PAKET_MS } from "./bandMessung.js";
+import { bandMessungNeu, messungSaetze, ERSTES_MS, PAKET_MS } from "./bandMessung.js";
 
 let M = null;
 async function rpc(name, args) {
@@ -32,9 +32,8 @@ export function useBandMessung({ an, drole, view, band, liste, tiroir = false })
   useEffect(() => { if (an) bandMessung().abgleichen(drole, liste); }, [an, drole, liste]);
   useEffect(() => {
     if (!an) return undefined;
-    const senden = () => { bandMessung().senden(); }, hinten = () => { if (document.visibilityState === "hidden") senden(); }, t = setInterval(senden, PAKET_MS);
-    document.addEventListener("visibilitychange", hinten);
-    return () => { clearInterval(t); document.removeEventListener("visibilitychange", hinten); };
+    const senden = () => { bandMessung().senden(); }, erst = setTimeout(senden, ERSTES_MS), t = setInterval(senden, PAKET_MS);
+    return () => { clearTimeout(erst); clearInterval(t); };
   }, [an]);
   return {
     onGesehen: an ? (saetze) => bandMessung().gesehen(drole, view, saetze) : null,

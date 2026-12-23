@@ -18,13 +18,13 @@ describe("compter", () => {
   it("une phrase vue compte une fois par jour, aussi sur un autre écran et après un rechargement ; le lendemain, de nouveau", () => {
     const w = welt(), a = w.neu(); a.gesehen("lnb", "ln", [satz("x")]); a.gesehen("lnb", "ln", [satz("x")]); a.gesehen("lnb", "plan", [satz("x")]);
     expect(a._paket()).toEqual({ "ln|kompass|gezeigt": 1 });
-    const b = w.neu(); b.gesehen("lnb", "ln", [satz("x")]); expect(b._paket()).toEqual({});
-    w.t += 864e5; b.gesehen("lnb", "ln", [satz("x")]); expect(b._paket()).toEqual({ "ln|kompass|gezeigt": 1 });
+    const b = w.neu(); b.gesehen("lnb", "ln", [satz("x")]); expect(b._paket()).toEqual({ "ln|kompass|gezeigt": 1 });   // fermé sans envoi : le compte est resté
+    w.t += 864e5; b.gesehen("lnb", "ln", [satz("x")]); expect(b._paket()).toEqual({ "ln|kompass|gezeigt": 2 });
   });
   it("ouverte puis partie de la liste : réglée, une seule fois, même deux jours plus tard", () => {
     const w = welt(), a = w.neu(); a.geste("lnb", "ln", satz("x"), "geoeffnet"); a.geste("lnb", "ln", satz("x"), "geoeffnet"); a.abgleichen("lnb", liste("x"));
     expect(a._paket()).toEqual({ "ln|kompass|gezeigt": 1, "ln|kompass|geoeffnet": 1 });
-    w.t += 2 * 864e5; const b = w.neu(); b.abgleichen("lnb", liste("y")); b.abgleichen("lnb", liste("y")); expect(b._paket()).toEqual({ "ln|kompass|geloest": 1 });
+    w.t += 2 * 864e5; const b = w.neu(); b.abgleichen("lnb", liste("y")); b.abgleichen("lnb", liste("y")); expect(b._paket()).toEqual({ ...a._paket(), "ln|kompass|geloest": 1 });
   });
   it("pas « réglé » : liste non lue, remise à plus tard, seulement vue, cas du Planspiel, jour passé entre-temps, autre profil", () => {
     const w = welt(), a = w.neu(), n = () => a._paket()["ln|kompass|geloest"];
@@ -43,7 +43,7 @@ describe("envoyer", () => {
     const w = welt(), a = w.neu(); expect(await a.senden()).toBe(false); expect(w.rufe).toEqual([]);
     a.gesehen("lnb", "ln", [satz("ln_fehlt:geheim"), satz("b")]); a.schirm("lnb", "ln", { gelesen: true, saetze: [satz("b")] }); expect(await a.senden()).toBe(true);
     expect(w.rufe).toEqual([["josan_band_zaehlen", { p_liste: [{ ort: "ln", dimension: "kompass", geste: "gezeigt", n: 2 }, { ort: "ln", dimension: "-", geste: "sprach", n: 1 }] }]]);
-    expect(JSON.stringify(w.rufe)).not.toMatch(/geheim|lnb/); await a.senden(); expect(w.rufe).toHaveLength(1);
+    expect(JSON.stringify(w.rufe)).not.toMatch(/geheim|lnb/); await a.senden(); expect(w.rufe).toHaveLength(1); await w.neu().senden(); expect(w.rufe).toHaveLength(1);
   });
   it("coupure : le paquet repart au passage suivant ; fonction absente : on se tait pour de bon", async () => {
     const w = welt({ fehler: { code: "" } }), a = w.neu(); a.gesehen("lnb", "ln", [satz("x")]); await a.senden(); w.fehler = null; expect(await a.senden()).toBe(true); expect(w.rufe[1]).toEqual(w.rufe[0]);
