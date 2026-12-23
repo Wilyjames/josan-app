@@ -22,12 +22,14 @@ export function liegtForm(l) {
   ], gesten: vorn.filter((e) => e.ziel && e.ziel.view && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' })) }
 }
 
+// une question n'écrit rien : la garde du compte est lue, jamais rangée (c'est « Mein Zwilling » qui la range)
+export const nurLesen = (p) => ({ ...p, ablage: p.ablage && { holen: p.ablage.holen, ablegen: async () => {} } })
 const PORTEN = async (profil) => (await import('../../zwillingNeu/kern/anschluss.js')).berechnetPorten(profil)
 export async function liegtAntwort(profil, { zeig = () => {}, porten = PORTEN, liste = listeAusApp, wartenMs = WARTEN_MS } = {}) {
   const aus = (b) => liegtForm(liste(profil, { dazu: b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : { BERECHNET: { gelesen: null, frisch: false, rechnet: true } } }))
   zeig(aus(null)); let B = null, uhr = null
   try {
-    B = berechnetNeu(await porten(profil))
+    B = berechnetNeu(nurLesen(await porten(profil)))
     return aus(await new Promise((gib) => { const sieh = () => { const s = B.stand(); if (s.frisch || !s.rechnet) return gib(s); if (s.gelesen != null) zeig(aus(s)) }; uhr = setTimeout(() => gib({ ...B.stand(), rechnet: false }), wartenMs); B.abonnieren(sieh); sieh() }))
   } catch { return aus({ FAELLE: null, DRAN: null, gelesen: null, frisch: false, rechnet: false }) } finally { clearTimeout(uhr); if (B) B.halt() }
 }

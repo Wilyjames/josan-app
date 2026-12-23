@@ -13,10 +13,10 @@ describe('une seule liste', () => {
   })
   it('pas lu ≠ rien à faire', () => { const l = liste('einsatzleiter', {}), f = liegtForm(l); expect(f.saetze[0].text).toBe('Was bei dir liegt, ist gerade nicht gelesen.'); expect(f.saetze.some((s) => /^Nicht gelesen: /.test(s.text))).toBe(true) })
   it('d’abord ce que l’app tient, puis les cas calculés ; le moteur s’arrête après la réponse', async () => {
-    const halt = vi.fn(), zeig = vi.fn(), K = { werte: new Map([['FAELLE', T.FAELLE], ['DRAN', T.DRAN]]), jetzt: BEISPIEL_JETZT }
-    const porten = async () => ({ wer: 'probe|einsatzleiter', laden: async () => ({ teile: [] }), ruhe: (f) => { setTimeout(f, 0); return () => {} }, lauf: ({ fertig }) => ({ start: async () => fertig({ K }), geaendert() {}, halt }) })
+    const ablegen = vi.fn(async () => {}), halt = vi.fn(), zeig = vi.fn(), K = { werte: new Map([['FAELLE', T.FAELLE], ['DRAN', T.DRAN]]), jetzt: BEISPIEL_JETZT }
+    const porten = async () => ({ wer: 'probe|einsatzleiter', ablage: { holen: async () => null, ablegen }, laden: async () => ({ teile: [] }), ruhe: (f) => { setTimeout(f, 0); return () => {} }, lauf: ({ fertig }) => ({ start: async () => fertig({ K }), geaendert() {}, halt }) })
     const f = await liegtAntwort('einsatzleiter', { zeig, porten, liste: (p, { dazu }) => wasLiegtBei({ profil: p, jetzt: BEISPIEL_JETZT, teile: { FILES: T.FILES, ...dazu } }) })
-    expect(zeig).toHaveBeenCalled(); expect(f.saetze.map((s) => s.text)).toEqual(liegtForm(wasLiegtBei({ profil: 'einsatzleiter', jetzt: BEISPIEL_JETZT, teile: { ...T, BERECHNET: { gelesen: BEISPIEL_JETZT, frisch: true, rechnet: false } } })).saetze.map((s) => s.text)); expect(halt).toHaveBeenCalledTimes(1)
+    expect(zeig).toHaveBeenCalled(); expect(f.saetze.map((s) => s.text)).toEqual(liegtForm(wasLiegtBei({ profil: 'einsatzleiter', jetzt: BEISPIEL_JETZT, teile: { ...T, BERECHNET: { gelesen: BEISPIEL_JETZT, frisch: true, rechnet: false } } })).saetze.map((s) => s.text)); expect(halt).toHaveBeenCalledTimes(1); expect(ablegen).not.toHaveBeenCalled()   // une question n’écrit rien
     const g = await liegtAntwort('einsatzleiter', { porten: async () => { throw new Error('Netz') }, liste: (p, { dazu }) => wasLiegtBei({ profil: p, jetzt: BEISPIEL_JETZT, teile: { FILES: T.FILES, ...dazu } }) }); expect(g.saetze.some((s) => /Nicht gelesen: .*Berechnete Fälle/.test(s.text))).toBe(true)
   })
 })
