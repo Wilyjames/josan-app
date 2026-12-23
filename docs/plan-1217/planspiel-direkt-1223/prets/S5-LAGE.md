@@ -165,3 +165,17 @@ Base c4/h98-konto-1223 @ 593ffaf6b8b, avec la Zeile de Z0 (5f5a57012df). Sous `j
 - **« Bewerten » chez qui n'a pas le registre** : plus de bouton vers un écran vide ; la ligne, la feuille et le sujet disent « Das entscheidet: Qualitätsmanagement ». Pareil pour « Abweichung öffnen » et le préavis d'une échéance. Le nombre ne bouge pas, aucun droit ne change. Prouvé pour chaque profil ; à l'écran, vu avec une ligne posée à la main, car la base inventée n'a pas d'Abweichung ouverte.
 - « Alle zeigen » montre les lignes réunies de Z0 ; le nombre reste celui de chaque chose.
 - Tests : smart et zwillingNeu/kern, 668 verts ; `zeigen.test.js` ne démarre pas ici (navigateur). `entlasten-1215` est rouge à cause de MaKopfTor.jsx, hors de ce lot.
+
+## S5-LAGE · les quatre corrections de COORD2 (23.12)
+
+**(a), (b), (d)** : `c4/h98-lage-platz2-1223` @ 1ddc61286b6, déjà réunies dans konto (2660ee33efd). Une seule ligne « Bei dir » qui ouvre la liste ; marque de lecture à hauteur fixe ; le grand nombre est celui qui demande un geste.
+Correction : j'avais d'abord annoncé « six rouges, comme la base ». C'était incomplet : trois gardes étaient rouges à cause de mon lot (entete-alle-1058-c, heute-buero-1219, hotfix-1311-vorwarnung-gruppe). Réparées dans ce sha.
+
+**(c)** : `c4/h98-lage-zuerst-1223` @ 555fb7f396e, base platz2 (1ddc61286b6).
+- Cause : la lecture du Leitstand attendait plusieurs réponses l'une derrière l'autre et ne montrait rien avant la dernière.
+- Clé josan:zwilling_eins_1223 allumée : les étapes 1 à 3 paraissent dès que semaines, projets et confirmations sont lus ; le reste dit « wird geladen », jamais 0. Versandtermin et Messung partent avec la première vague. Clé éteinte : la lecture d'hier.
+- Mesure (banc, 360, processeur ×4, noms inventés, réseau 400 ms, 3 passages) : premiers chiffres 13,3-13,5 s → 8,5-9,3 s ; tout le haut 13,3-13,5 s → 8,8-9,6 s. Réseau 60 ms : pas de gain sûr (7,5-10,4 s avant, 7,9-9,6 s après, le bruit est plus grand).
+- h97b, clé éteinte, 400 ms : 16,7 et 18,0 s. h98 n'est donc pas plus lent sur ce banc. L'écart 15,8 s / 5,0 s vu par COORD2 n'est PAS expliqué par une mesure dans les vraies apps.
+- Tests : zuerst-1223 (8 verts, dont : les trois nombres d'avance = ceux de l'écran fini). 2 319 verts sur les fichiers du Leitstand ; les rouges restants sont aussi rouges sans ce lot, ou connus de konto, sauf meine-schritte-v2-1215 (délai de préparation dépassé en série, verte seule sur la base ; pas tranché). Réparé en plus : la date de LageNeu quand l'heure manque.
+- Vu : 360 clair et sombre, 768 et 1440 clairs. Non vu : 768 et 1440 sombres, un vrai téléphone.
+- Captures : S5-LAGE-ZUERST-360.jpg (à gauche d'avance, à droite fini), S5-LAGE-ZUERST-360-DUNKEL-1440.jpg.
