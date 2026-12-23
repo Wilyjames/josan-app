@@ -2,8 +2,11 @@
 //   { <domaene> | "profil/<métier>": { art, ms, m: le bâtiment dessiné ou null, alt: les angaben de l'intérieur } | { fehler } }.
 // Après un changement, seuls les lieux touchés sont relus (hilfe/orte.js) ; les autres gardent leur réponse, avec l'heure de leur lecture.
 // Un lieu qui ne se lit pas garde sa raison (`fehler`), les autres restent ; si aucun ne se lit, le Teil entier est en échec.
-import { buendel, innenLeser, grundVon, vorlesen, GLEICHZEITIG, tankZeuge } from "../hilfe/innenLauf.js";
+// Une clé tombée (la copie de l'appareil) ne touche que les lieux qui en dépendent : ils gardent leur dernière bonne réponse avec `fehlt` (les mots) et `seit`
+// (l'heure de leur lecture), ou disent « nicht gelesen » (hilfe/luecke.js) ; ils sont relus dès que la clé revient.
+import { buendel, glockeTot, innenLeser, grundVon, vorlesen, GLEICHZEITIG, tankSelbst } from "../hilfe/innenLauf.js";
 import { zuLesen } from "../hilfe/orte.js";
+import { fallenFuer, gehalten, worteFuer, davorVon } from "../hilfe/luecke.js";
 import { gleicherWert } from "../vergleich.js";
 import { REST, WIRD } from "../oeffnen.js";
 
@@ -20,7 +23,7 @@ export const FRUEH = ["wochenplan", "mitarbeiter", "baustelle", "fuhrpark", "fah
 const NAMEN = ORTE.map(([n]) => n);
 /** Un BAU → ce avec quoi il a été lu. Faible : oublié avec lui. */
 const WORAUS = new WeakMap();
-const schlecht = (o) => !o || !!o.fehler || o.art === "fehler";
+const schlecht = (o) => !o || !!o.fehler || o.art === "fehler" || !!o.fehlt;
 const angaben = (m) => ({ titel: m.titel, stand: m.stand, n: (m.objekte || []).length, ng: m.nichtGelesen, ablaeufe: m.ablaeufe, signale: m.signale, links: m.links });
 
 /** Ces lieux (une partie d'ORTE) avec ce lecteur → { lieu: { art, ms, m, alt } | { fehler } }. */
@@ -37,6 +40,10 @@ export async function orteLesen(lesen, namen = NAMEN) {
 /** Une maison → le lecteur qui l'a lue, avec ses sources : « glocke » refait ses compteurs sans rien relire d'autre. Par maison, car BAU en garde d'un passage à l'autre. */
 const LESER = new WeakMap();
 export const leserVon = (o) => (o && LESER.get(o)) || null;
+/** Cette maison dit-elle elle-même que les Tankanfragen (ou ce qui en vit) ne sont pas lues ? Sinon le trou se dit pour elle (`ohne`) : « Zwilling » perdait ses cas de Kraftstoff sans un mot. */
+const sagtTank = (m) => /(Tankanfragen|Kraftstoff|Fahrten)[^"]{0,40}: nicht gelesen/.test(JSON.stringify(m));
+/** Quand cette maison de ce BAU a été lue (ms), ou null. */
+export const gelesenAm = (BAU, n) => ((WORAUS.get(BAU) || {}).am || {})[n] ?? null;
 /** L'heure et la durée d'une lecture ne sont pas un changement : sans cela BAU n'était jamais « gleich », et tout ce qui en dépend repartait. */
 const EGAL = ORTE.flatMap(([n]) => [`BAU.${n}.ms`, `BAU.${n}.alt.stand.gelesenAm`]);
 
@@ -51,11 +58,7 @@ export const teil = {
     "app_state#app:stammdaten", "app_state#plan:index", "app_state#plan:week:*", "app_state#state:anschlaege", "app_state#state:antraege", "app_state#state:anwesen", "app_state#state:auditmappen", "app_state#state:baustellenfotos", "app_state#state:buero", "app_state#state:buerokonfig", "app_state#state:conf", "app_state#state:conf2", "app_state#state:dateien_status", "app_state#state:datencenter", "app_state#state:dispomsgs", "app_state#state:dokumentationen", "app_state#state:dokumente", "app_state#state:durchfuehrung", "app_state#state:erloeszuordnung", "app_state#state:fahrgemeinschaft", "app_state#state:fahrgemeinschaft_probleme", "app_state#state:fahrgemeinschaft_vorschlaege", "app_state#state:fahrgemeinschaften", "app_state#state:finanzen", "app_state#state:fuelreq", "app_state#state:fuelwk", "app_state#state:fuhrpark", "app_state#state:ist", "app_state#state:kundenkataloge", "app_state#state:ln", "app_state#state:lohnkosten", "app_state#state:material", "app_state#state:msgs", "app_state#state:nachtraege", "app_state#state:nachweis", "app_state#state:nichtkonformitaeten", "app_state#state:personalakte", "app_state#state:projekte", "app_state#state:qualis", "app_state#state:rechnreg", "app_state#state:rechnungzuordnung", "app_state#state:sonstige_antraege", "app_state#state:statistik", "app_state#state:statistik_befunde", "app_state#state:statistik_entscheidungen", "app_state#state:statistik_wirtschaftregeln", "app_state#state:tankbelegzuordnung", "app_state#state:unterkunft", "app_state#state:unterkunft_probleme", "app_state#state:unterkunft_vertraege", "app_state#state:unterkunft_zahlungen", "app_state#state:unterkunft_zuordnungen", "app_state#state:verwaltung", "app_state#state:wa", "app_state#state:wa_ohne", "app_state#state:zeitbefunde"],
   egal: EGAL,
   // la cloche n'est pas ici : un message ne refait que ses compteurs (Teil « glocke »)
-  // les lecteurs des maisons demandent eux-mêmes si les Tankanfragen sont tombées (host/innenQuellen1220.js#ohneLeseFehler) et disent « nicht gelesen » :
-  // une seule clé tombée ne fige plus les 34 maisons. Clé de ces lecteurs éteinte : ils ne demandent rien, alors tout le Teil est refusé (tankZeuge).
-  kopieSelbst: ["state:fuelreq"],
-  async rechne(K, { geaendert = null, alt = null } = {}) {
-    const tankGefallen = tankZeuge(K);
+  async rechne(K, { geaendert = null, alt = null, gefallen = () => [], luecke = () => {} } = {}) {
     if (!alt) vorlesen(K).catch(() => {});   // tout est à lire : ensemble
     const lesen = await innenLeser(K);
     const jetzt = { IQ: K.IQ, Q: K.Q, AS: K.werte.get("AS"), tor: K.spuren.get("quellen"), heute: K.heute, profil: K.profil }, vor = alt && WORAUS.get(alt.BAU);
@@ -65,10 +68,23 @@ export const teil = {
       ? zuLesen(NAMEN, { geaendert: grund, schlecht: NAMEN.filter((n) => schlecht(alt.BAU[n])), tor: vor.tor !== jetzt.tor || vor.AS !== jetzt.AS, leitstand: vor.Q !== jetzt.Q }) : null;
     jetzt.voll = nur ? vor.voll : K.jetzt;
     const neu = await orteLesen(lesen, K.erst === true ? FRUEH : nur || NAMEN);
-    // ces maisons comptent aussi les coûts, et la Statistik ne dit pas que ses Tankanfragen sont vieilles : « nicht gelesen », jamais un demi-compte
-    if (await tankGefallen()) for (const n of KOSTEN_HAEUSER) if (neu[n]) neu[n] = { fehler: "Tankanfragen: nicht gelesen" };
     const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst === true ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
     for (const o of Object.values(neu)) LESER.set(o, lesen);
+    // chaque lieu lu à l'instant : l'heure de ce passage ; les autres gardent la leur
+    const quelle = alt ? alt.BAU : davorVon(K, "BAU").wert, her = quelle && WORAUS.get(quelle), gilt = !!her && her.heute === jetzt.heute && her.profil === jetzt.profil, tot = gefallen();
+    jetzt.am = { ...(nur ? vor.am : {}), ...Object.fromEntries(Object.keys(neu).map((n) => [n, K.jetzt])) };
+    const weg = !tot.length || tot[0] === "*" ? [] : Object.keys(neu).map((n) => [n, fallenFuer(n, tot)]).filter(([n, keys]) => keys.length && BAU[n].art !== "verweigert");
+    // seules les Tankanfragen sont tombées, et rien d'avant à montrer : les lecteurs des maisons disent eux-mêmes ce trou (K7) ; sauf là où comptent aussi les coûts, jamais un demi-compte
+    const selbst = weg.length > 0 && await tankSelbst(tot);
+    for (const [n, keys] of weg) {
+      const davor = gilt ? quelle[n] : null; if (selbst && !(davor && davor.m) && !KOSTEN_HAEUSER.includes(n)) { if (BAU[n].m && !sagtTank(BAU[n].m)) { BAU[n] = { ...BAU[n], ohne: worteFuer(keys) }; LESER.set(BAU[n], lesen); } continue; } BAU[n] = gehalten({ keys, davor, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null;
+      if (BAU[n].m && leserVon(davor)) LESER.set(BAU[n], leserVon(davor));   // « glocke » refait ses compteurs sur les sources de CETTE lecture
+    }
+    // la cloche est tombée : la maison « Signale » ne vit que d'elle et garde sa dernière lecture ; les autres le disent par le Teil « glocke »
+    if (neu.signale && BAU.signale.art !== "verweigert") { const g = await glockeTot(); if (g.length) { const d = gilt ? quelle.signale : null; BAU.signale = gehalten({ keys: g, davor: d, am: gilt && her.am ? her.am.signale : null, gilt }); jetzt.am.signale = BAU.signale.seit ?? null; LESER.set(BAU.signale, lesen); } }
+    // rien de frais : le Teil échoue comme avant, avec la clé tombée pour raison (lauf.js)
+    if (tot.length && NAMEN.every((n) => schlecht(BAU[n]) || !BAU[n].art)) return { BAU };
+    if (tot.length && tot[0] !== "*") { const seit = NAMEN.map((n) => BAU[n].seit).filter((x) => x != null); luecke(tot, { worte: worteFuer(tot), seit: seit.length ? Math.min(...seit) : null }); }
     if (NAMEN.every((n) => schlecht(BAU[n]) || !BAU[n].art)) throw new Error("kein Ort gelesen: " + (BAU[NAMEN[0]].fehler || "nicht gelesen"));
     // le moteur garde l'ancien objet s'il est égal au nouveau : il vient alors de la même lecture. S'il diffère, il garde sa provenance (passage abandonné → relu)
     WORAUS.set(BAU, jetzt); if (alt && gleicherWert(alt.BAU, BAU, EGAL, "BAU")) WORAUS.set(alt.BAU, jetzt);

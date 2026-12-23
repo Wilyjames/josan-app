@@ -64,7 +64,7 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag }
 }
 
 export const teil = {
-  name: 'verlauf', braucht: ['Q', 'ST', 'IQ'], liefert: ['VERLAUF'], tabellen: ['event_log', 'uhr'],   // Plan und Stammdatei kommen durch Q und ST
+  name: 'verlauf', behaelt: true, braucht: ['Q', 'ST', 'IQ'], liefert: ['VERLAUF'], tabellen: ['event_log', 'uhr'],   // Plan und Stammdatei kommen durch Q und ST
  
   async rechne(K) {
     const [{ tabelleLesen }, { verlaufGanzAus }, { aktionWort, berlinZeit }, { kwVon }] = await Promise.all([import('../../../../lib/verlaufTabelle.js'), import('../../../../lib/verlaufGanzAus.js'), import('../../../planspiel1215/lesen/fil.js'), import('../kontext.js')])

@@ -50,7 +50,7 @@ export function funktionenSatz(l) {
 export const gliedName = (label, fenster, montag) => (fenster && fenster.montag === montag && fenster.vorschau !== true ? `${label} bis jetzt` : label)
 
 export const teil = {
-  name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN', 'GLOCKE'], liefert: ['PROFIL15', 'PROFILE'],
+  name: 'profil', behaelt: true, braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN', 'GLOCKE'], liefert: ['PROFIL15', 'PROFILE'],
   tabellen: ['unterkunft_entscheidungen'],
   async rechne(K) {
     const [D, Q2, RK, EN, ZU] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js'), import('../../../../lib/rechteKatalog.js'), import('../../../../lib/entscheidungen.js'), import('../../../zwillingZustand/zustand.js')])

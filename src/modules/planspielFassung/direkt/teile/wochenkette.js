@@ -9,7 +9,7 @@ const schmal = (o) => ({ id: o.id, art: 'schicht', name: o.name, stufe: null, zu
   bedingungen: (o.bedingungen || []).map((b) => ({ id: b.id, titel: b.titel, name: b.name, text: b.text, wer: b.wer, zustand: b.zustand, ...(ZU.test(b.text || '') ? { zu: true } : {}) })) })
 
 export const teil = {
-  name: 'wochenkette', braucht: ['BAU', 'IQ'], liefert: ['LEIT'], tabellen: [],
+  name: 'wochenkette', behaelt: true, braucht: ['BAU', 'IQ'], liefert: ['LEIT'], tabellen: [],
   async rechne(K) {
     const haus = K.BAU['profil/einsatzleiter']; if (!haus || haus.art !== 'verweigert') return { LEIT: { schichten: null } }
     const [{ einsatzModellLesen }, { einsatzleitungModell }, { ansichtenVon }] = await Promise.all([import('../../../planspiel1215/host/innenModellEinsatz1222.js'), import('../../../planspiel1215/lesen/innen/modell1222/einsatzleitung.js'), import('../../../../lib/roles.js')])
