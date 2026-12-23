@@ -23,7 +23,7 @@ import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { EntscheidungenNeu } from "../entscheidung/tor.jsx";
 import { hatRecht } from "../../../lib/rechte.js";
-import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
+import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl, NICHT_DU } from "./auftraege.js";
 import { lohnSatz, monatWort, useLohnStand } from "../../zwillingZustand/lohnStand1223.js";
 import { ansichtenVon } from "../../../lib/roles.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
@@ -119,7 +119,7 @@ function useAuftraege(profil, porten, gelesenAm) {
   // la réponse s'écrit à côté du bouton touché (`wo`, Reihe.jsx) ; ce qui n'est pas une erreur (NEUTRAL) a un ton neutre
   const tun = async (f, gut, wo) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "fehler" && !r.text ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
+    try { const r = await f(); setMeldung(r && r.lief ? { wo, text: r.text || gut } : { wo, fehler: !(r && NEUTRAL.has(r.grund)), text: r && ANDERSWO[r.grund] ? ANDERSWO[r.grund] : r && r.grund === "kein_recht" ? "Keine Berechtigung für diesen Schritt." : r && r.grund === "server" && r.code === "42501" && !r.text ? NICHT_DU : r && r.grund === "fehler" && !r.text ? "Nicht gelungen. Bitte selbst erledigen; der Zwilling versucht es nicht noch einmal." : (r && r.text) || "Nicht ausgeführt. Bitte noch einmal versuchen." }); await lesen(); } finally { setLaeuft(false); }
   };
   const unklar = useMemo(() => (auf && auf.unklar !== undefined ? unklareVon(auf.unklar, gesteVon) : undefined), [auf]);
   const onKlaeren = (a, wie, wo) => tun(async () => {
