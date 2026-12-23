@@ -30,9 +30,10 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
     const t = wochenTage(w);
     return t.length && (!bis || t[0] <= bis) && (!von || t[6] >= von);
   }), [weeks, von, bis]);
-  const { prognosen, regeln } = useWochenPrognosen({ weeks: imZeitraum, mitarbeiter, preisEurL });
+  const { prognosen, regeln, fehler } = useWochenPrognosen({ weeks: imZeitraum, mitarbeiter, preisEurL });
   const buchQ = useWochenBuch();
   const fz = useFahrzeuge();
+  const kaputt = !!(fehler || buchQ.isError);   // A6 23.12 : une lecture tombée n'est pas « Wird geladen » (l'écran attendait pour toujours, l'export restait gris sans raison)
   const buch = useMemo(() => {
     if (!lt || (imZeitraum.length && !prognosen) || !buchQ.isSuccess) return null;
     return kraftstoffBuchhaltung({ anfragen: lt.anfragen || [], weeks, klassen: buchQ.data.klassen,
@@ -48,9 +49,9 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
         <div className="kfv-wahl no-print">
           <label>{tt("Von")} <DatumFeld className="inp" value={von} onChange={(e) => setVon(e.target.value)} /></label>
           <label>{tt("Bis")} <DatumFeld className="inp" value={bis} onChange={(e) => setBis(e.target.value)} /></label>
-          <button type="button" className="btn sm" disabled={!buch} title={!buch ? tt("Die Daten werden noch geladen — der Export ist gleich möglich.") : ""} onClick={exportieren} data-anker="kraftstoff.buchhaltung-csv">⬇ {tt("CSV exportieren")}</button>
+          <button type="button" className="btn sm" disabled={!buch} title={!buch ? tt(kaputt ? "Die Daten konnten nicht gelesen werden — kein Export." : "Die Daten werden noch geladen — der Export ist gleich möglich.") : ""} onClick={exportieren} data-anker="kraftstoff.buchhaltung-csv">⬇ {tt("CSV exportieren")}</button>
         </div>
-        {!buch && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
+        {!buch && <div className="kfv-leer" role={kaputt ? "alert" : "status"}>{tt(kaputt ? "Die Daten konnten nicht gelesen werden. Bitte die Seite neu laden." : "Wird geladen …")}</div>}
         {buch && (<>
           <div className="kfv-schwelle"><b>{tt("Summe")}</b>: {euro(buch.summe.betrag)} · {buch.summe.anzahl} {tt("Anfragen")}</div>
           <h4>{tt("Wochen — Prognose, Ist, Abweichung, Begründung")}</h4>
