@@ -8338,7 +8338,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
   const sollSpeichern=(bogen)=>{if(nurLesen||!bogen)return;
     const soll=sollNormalisieren(bogen.zeilen);
     const b0=week.blocks[bogen.bi];if(!b0)return;
-    const zl=clean(b0.zeile);
+    const zl=clean(b0.zeile);if(!soll&&!week.blocks.some((b,i)=>b&&b.soll&&(i===bogen.bi||(zl&&clean(b.zeile)===zl)))){setSollBogen(null);return;}   /* A1 23.12 : rien avant, rien après : ni écriture ni « entfernt » */
     // La Sollbesetzung vaut pour la BAUSTELLE : toutes les Spuren de la ligne.
     const sollZurueck=(!soll&&b0.soll)?week.blocks.map((b,i)=>b&&(i===bogen.bi||(zl&&clean(b.zeile)===zl))?{wi,bi:i,vorher:JSON.parse(JSON.stringify(b)),nachher:(n=>{delete n.soll;return n;})(JSON.parse(JSON.stringify(b)))}:null).filter(Boolean):[];   /* T29 3e geste (M2 13:00Z) : la photo avant/après de chaque Spur de la ligne, pour « Rückgängig » */ mut(w=>{w.blocks.forEach((b,i)=>{if(!b)return;if(i===bogen.bi||(zl&&clean(b.zeile)===zl)){if(soll)b.soll=soll.map(x=>({...x}));else delete b.soll;}});});
     logEreignis({domaene:"plan",aktion:"sollbesetzung_gesetzt",ref:week.tag,
