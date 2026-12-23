@@ -12,7 +12,7 @@
 //  des Stammdaten) ne fait pas bouger le compteur : la comparaison se fait
 //  par source, sur une signature (identité d'objet ou texte).
 // ============================================================
-import { weltGueteMerken } from "./weltGuete1222.js";
+import { weltGueteMerken, weltSchlecht } from "./weltGuete1222.js"; import { perfSchalterAn } from "./imLeerlauf.js";
 let STAND = 0;
 const LETZTE = new Map(); const HOERER = new Set();
 
@@ -24,12 +24,23 @@ export function einsatzWeltStand() { return STAND; }
 export function einsatzWeltGeaendert(quelle, signatur) {
   if (arguments.length >= 2) {
     if (LETZTE.has(quelle) && Object.is(LETZTE.get(quelle), signatur)) return STAND;
+    const gleich = inhaltGleich(quelle, signatur), schlecht = weltSchlecht(quelle);
     LETZTE.set(quelle, signatur);
     weltGueteMerken(quelle);
+    if (gleich && weltSchlecht(quelle) === schlecht) return STAND;   // une lecture tombée puis réussie compte, même au même contenu
   }
   STAND += 1;
   for (const f of [...HOERER]) { try { f(STAND); } catch { /* un écouteur en erreur ne bloque aucun setter */ } }
   return STAND;
+}
+// Z5 23.12 (perf:start_lesen_1223, AUS : comme hier) — une carte relue du serveur est un objet NEUF au même contenu : à l'ouverture, la carte des
+// confirmations (442 kB au banc) arrivait deux fois et toutes les semaines étaient dépliées deux fois. Le contenu est noté quand il est posé, pas relu
+// après coup : une carte changée en place entre-temps compte comme un changement.
+const TEXTE = new Map();
+function inhaltGleich(quelle, wert) {
+  if (!wert || typeof wert !== "object" || !perfSchalterAn("perf:start_lesen_1223")) { TEXTE.delete(quelle); return false; }
+  let t; try { t = JSON.stringify(wert); } catch { TEXTE.delete(quelle); return false; }
+  const vor = TEXTE.get(quelle); TEXTE.set(quelle, t); return vor === t;
 }
 /** C2-PLAN-QUELLEN 1222 : la dernière valeur posée par `quelle` (undefined : jamais posée). */
 export function einsatzWeltWert(quelle) { return LETZTE.get(quelle); }
