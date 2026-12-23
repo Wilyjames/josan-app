@@ -55,13 +55,13 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 457 gestes. **374** sont repris par une dissection (une ligne de leur fonction est citée).
 
-### Du scan, classés techniques ou lectures par une dissection : 39 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
+### Du scan, classés techniques ou lectures par une dissection : 38 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
 | geste du scan | fonction | dissection | raison de la dissection |
 |---|---|---|---|
-| `src/legacy/App.jsx:1825` | sichtbar | D1 | mécanisme partagé d'écriture KV (sSet + gestion de collision ; projectionStillNeuLegen réécrit en silence une clé de projection après collision) — le geste métier est chez l'écran appelant |
+| `src/legacy/App.jsx:1808` | abgleichen | D1 | mécanisme partagé d'écriture KV (sSet + gestion de collision ; projectionStillNeuLegen réécrit en silence une clé de projection après collision) — le geste métier est chez l'écran appelant |
 | `src/legacy/App.jsx:2086` | setAnwesen | D1 | setter state:anwesen (unitaire → zeitbefundRepository ; sinon spiegelSchreiben) — geste chez l'appelant |
 | `src/modules/anschlaege/repository.js:441` | migriereVomLegacy | D2 | Migration unique et idempotente de state:brett/state:brettack vers les Anschläge au démarrage (src/legacy/App.jsx:1517 bootVorab, après le profil par aufAkteur l.465) avec Verlauf legacy_migriert : a… |
 | `src/modules/antraege/repository.js:1248` | antragLoeschen | D4 | porte sans appelant : aucun écran n'appelle sa.antragLoeschen (git grep) — écriture morte, la corbeille ne se remplit jamais |
@@ -87,7 +87,6 @@ Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de le
 | `src/modules/notifications/repository.js:977` | schreiben | D4 |  |
 | `src/modules/notifications/repository.js:1038` | schreiben | D4 |  |
 | `src/modules/notifications/repository.js:2525` | senden | D4 |  |
-| `src/modules/notifications/repository.js:2526` | zurueckziehen | D4 |  |
 | `src/modules/projekte/repository.js:381` | aendern | D2 | aendern(id, patch) : porte partagée de state:projekte (patch fonction de l'état relu, refus des prix/Soll < 0, rien si identique, Verlauf projekt_geaendert l.400). Les gestes sont chez les appelants … |
 | `src/modules/projekte/vertragsdaten.js:91` | vertragsdatenSpeichern | D2 | Porte vertragsdatenSpeichern (projekt_auftrag) ; geste neuf chez l'appelant ProjektAuftrag.jsx, sous planspiel:konzept_auftrag_daten_1222 (AUS), pas encore rangé dans un Ablauf |
 | `src/modules/projektierung/repository.js:311` | speichern | D2 | Porte speichern partagée (sSet dossier puis index, logEreignis Verlauf projektierung) ; le geste est chez l'appelant projektierung.dossierSpeichern (lot projektierung2, ProjektierungBereich.jsx:290).… |
@@ -793,7 +792,7 @@ Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de le
 | notifications.pushDeaktivieren | `src/modules/notifications/components/PushOptIn.jsx:53` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | notifications.pushAbgleich | `src/AuthGate.jsx:692` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | notifications.pushAbmelden | `src/AuthGate.jsx:853` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| notifications.maMeldungSenden | `src/modules/maDesign2/plan/planGesten.js:54` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| notifications.maMeldungSenden | `src/modules/maDesign2/plan/planGesten.js:68` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | notifications.absageGlockeZurueckziehen | `src/modules/maTeamB1/DispoFaden.jsx:83` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.spracheSenden | `src/modules/chat/components/MaChatSchichten.jsx:585` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.umfrageAnlegen | `src/modules/chat/components/MaChatSchichten.jsx:567` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -807,10 +806,10 @@ Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de le
 | chat.teamHeldCheckin | `src/modules/chat/components/MaTeamHeld.jsx:75` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.anforderungAntworten | `src/modules/chat/maKanaele/MaTodoKarten.jsx:78` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.eingangMelden | `src/modules/chat/teamRechte.js:58` | D4 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| chat.alleSenden | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:96` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| chat.alleGratulieren | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:123` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| chat.alleGelesen | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:65` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| chat.alleZurueckziehen | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:136` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| chat.alleSenden | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:99` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| chat.alleGratulieren | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:126` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| chat.alleGelesen | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:66` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| chat.alleZurueckziehen | `src/modules/chat/components/AlleMitarbeiterKanal.jsx:139` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.dispoSenden | `src/modules/chat/components/DispoChatFaeden.jsx:363` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.dispoAlsGelesen | `src/modules/chat/components/DispoChatFaeden.jsx:353` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | chat.abteilungAntworten | `src/modules/chat/components/DispoChatFaeden.jsx:363` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
@@ -899,7 +898,7 @@ Le scan voit 458 gestes. **374** sont repris par une dissection (une ligne de le
 | audit.nkWirksamkeitPruefen | `src/modules/audit/components/NkRegister.jsx:498` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | audit.nkErklaerungAnfordern | `src/modules/audit/components/NkRegister.jsx:475` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | audit.nkErklaerungZurueckziehen | `src/modules/audit/components/NkRegister.jsx:445` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| audit.nkErklaerungAbgeben | `src/modules/audit/components/MaNkErklaerungen.jsx:86` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
+| audit.nkErklaerungAbgeben | `src/modules/audit/components/MaNkErklaerungen.jsx:88` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | audit.nkSchliessen | `src/modules/audit/components/NkRegister.jsx:516` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | audit.nkWiedereroeffnen | `src/modules/audit/components/NkRegister.jsx:520` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | audit.mappeRahmenSetzen | `src/modules/audit/components/AuditParcours.jsx:199` | D4 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |

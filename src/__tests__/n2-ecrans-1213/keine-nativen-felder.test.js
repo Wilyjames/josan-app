@@ -23,9 +23,8 @@ const AUSNAHMEN = {
   "modules/lohn/components/AzkAuszahlungFelder.jsx": { date: 1 },   // paie intouchable (GeduldigesFeld type="date")
   "modules/lohn/components/LohnBereich.jsx": { date: 1 },           // paie intouchable
   "modules/lohn/einstellungen/LohnEinstellungen.jsx": { month: 1 }, // paie intouchable
-  "modules/abwesenheit/components/AbwesenheitenView.jsx": { month: 1 },   // fichier intouchable (règles de la propriétaire)
 };
-const PLAFOND = 4;
+const PLAFOND = 3;   // 4 → 3 le 23.12.2026 : le mois des Abwesenheiten est un MonatFeld (A3, 0bd05a4f61e)
 
 function lister(d) {
   const aus = [];

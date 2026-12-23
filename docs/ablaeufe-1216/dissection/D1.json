@@ -14847,7 +14847,7 @@
      "cible": "state:anwesen (écrit par l'hôte MaPlan, hors part)"
     }
    ],
-   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:117 — hors part",
+   "ecran": "MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
    "bouton": "⭐ Team melden (Sakra)",
    "declencheur": "clic",
    "suivants": [
@@ -17323,7 +17323,7 @@
    "appels": [
     "src/modules/maB3/MaterialBlattUebergabe.jsx:57",
     "src/modules/maB3/MaterialBlattUebergabe.jsx:58",
-    "src/modules/maB3/MaterialMa.jsx:415"
+    "src/modules/maB3/MaterialMa.jsx:417"
    ],
    "ecrit": [
     {
@@ -17480,7 +17480,7 @@
    "id": "maDesign2.schichtAblehnen",
    "titre_de": "Schicht ablehnen (mit Grund)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:93",
+    "src/modules/maDesign2/plan/planGesten.js:107",
     "src/modules/maDesign2/plan/Plan.jsx:476",
     "src/modules/maDesign2/plan/Plan.jsx:772",
     "src/modules/ma/MaPlan.jsx:284"
@@ -17549,7 +17549,7 @@
    "id": "maDesign2.kannNicht",
    "titre_de": "Kann nicht — Einsatzleitung informieren",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:48",
+    "src/modules/maDesign2/plan/planGesten.js:62",
     "src/modules/maDesign2/plan/Plan.jsx:766"
    ],
    "ecrit": [
@@ -17570,7 +17570,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:54",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:68",
      "quoi": "maMeldungSenden absage → rôles schreiben.plan (+ Sakra)",
      "devrait": false
     }
@@ -17582,8 +17582,8 @@
    "id": "maDesign2.notfallStandortSenden",
    "titre_de": "Notfall: meinen Standort senden",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:76",
-    "src/modules/maDesign2/plan/planGesten.js:78",
+    "src/modules/maDesign2/plan/planGesten.js:90",
+    "src/modules/maDesign2/plan/planGesten.js:92",
     "src/modules/maDesign2/plan/Plan.jsx:800"
    ],
    "ecrit": [
@@ -17602,7 +17602,7 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:78",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:92",
      "quoi": "maMeldungSenden notfall → rôles schreiben.plan",
      "devrait": false
     }
@@ -17614,11 +17614,11 @@
    "id": "maDesign2.praesenzMelden",
    "titre_de": "Tagesstatus melden (Unterwegs / Vor Ort / Feierabend)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:97",
-    "src/modules/maDesign2/plan/planGesten.js:99",
-    "src/modules/maDesign2/plan/planGesten.js:104",
+    "src/modules/maDesign2/plan/planGesten.js:111",
+    "src/modules/maDesign2/plan/planGesten.js:113",
+    "src/modules/maDesign2/plan/planGesten.js:118",
     "src/modules/maDesign2/plan/Plan.jsx:690",
-    "src/modules/maDesign2/plan/planGesten.js:106"
+    "src/modules/maDesign2/plan/planGesten.js:120"
    ],
    "ecrit": [
     {
@@ -17647,8 +17647,8 @@
    "id": "maDesign2.sakraTeamMelden",
    "titre_de": "Sakra: Anwesenheit des Teams melden",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:114",
-    "src/modules/maDesign2/plan/planGesten.js:117",
+    "src/modules/maDesign2/plan/planGesten.js:128",
+    "src/modules/maDesign2/plan/planGesten.js:131",
     "src/modules/maDesign2/plan/Plan.jsx:705"
    ],
    "ecrit": [
@@ -17683,9 +17683,9 @@
    "id": "maDesign2.lnEntfernen",
    "titre_de": "Leistungsnachweis entfernen",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:138",
-    "src/modules/maDesign2/plan/planGesten.js:140",
-    "src/modules/maDesign2/plan/planGesten.js:143",
+    "src/modules/maDesign2/plan/planGesten.js:152",
+    "src/modules/maDesign2/plan/planGesten.js:154",
+    "src/modules/maDesign2/plan/planGesten.js:157",
     "src/modules/maDesign2/plan/Plan.jsx:736"
    ],
    "ecrit": [
@@ -17710,7 +17710,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/maDesign2/plan/planGesten.js:141",
+     "ou": "src/modules/maDesign2/plan/planGesten.js:155",
      "quoi": "ln_entfernt (seulement mois clos)",
      "devrait": false
     },
@@ -17850,7 +17850,7 @@
    "id": "maDesign2.fgIchKomme",
    "titre_de": "Fahrgemeinschaft: Ich komme (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:149",
+    "src/modules/maDesign2/plan/planGesten.js:163",
     "src/modules/maDesign2/plan/Plan.jsx:524"
    ],
    "ecrit": [
@@ -17881,7 +17881,7 @@
    "id": "maDesign2.fgMitfahrtAbsagen",
    "titre_de": "Fahrgemeinschaft: Kann nicht mitfahren (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:157",
+    "src/modules/maDesign2/plan/planGesten.js:171",
     "src/modules/maDesign2/plan/Plan.jsx:525"
    ],
    "ecrit": [
@@ -17914,7 +17914,7 @@
    "id": "maDesign2.fgProblemMelden",
    "titre_de": "Fahrgemeinschaft: Problem melden (Plan)",
    "appels": [
-    "src/modules/maDesign2/plan/planGesten.js:164",
+    "src/modules/maDesign2/plan/planGesten.js:178",
     "src/modules/maDesign2/plan/Plan.jsx:528"
    ],
    "ecrit": [
@@ -18325,7 +18325,7 @@
    "id": "maTeamB2.unterweisungBestaetigen",
    "titre_de": "Unterweisung: Gelesen & verstanden",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:24",
+    "src/modules/maTeamB2/useMaGruppe.js:25",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:68"
    ],
    "ecrit": [
@@ -18349,7 +18349,7 @@
    "id": "maTeamB2.gruppeNachrichtSenden",
    "titre_de": "Nachricht in Gruppe senden",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:57",
+    "src/modules/maTeamB2/useMaGruppe.js:60",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:80"
    ],
    "ecrit": [
@@ -18358,7 +18358,7 @@
      "cible": "team_gruppe_senden / team_gruppe_zitat_senden"
     }
    ],
-   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:82",
+   "ecran": "Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:83",
    "bouton": null,
    "declencheur": "clic",
    "suivants": [],
@@ -18368,7 +18368,7 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/maTeamB2/useMaGruppe.js:57",
+     "ou": "src/modules/maTeamB2/useMaGruppe.js:60",
      "quoi": "message dans le groupe",
      "devrait": false
     }
@@ -18380,7 +18380,7 @@
    "id": "maTeamB2.gruppeVerlassen",
    "titre_de": "Gruppe verlassen",
    "appels": [
-    "src/modules/maTeamB2/useMaGruppe.js:39",
+    "src/modules/maTeamB2/useMaGruppe.js:40",
     "src/modules/maTeamB2/MaTeamUnterSchirm.jsx:93"
    ],
    "ecrit": [
@@ -18389,7 +18389,7 @@
      "cible": "team_gruppe_verlassen"
     }
    ],
-   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:109",
+   "ecran": "Team · Gruppe · Info — src/modules/maTeamB2/TeamGruppe.jsx:110",
    "bouton": "Gruppe verlassen",
    "declencheur": "clic",
    "suivants": [],
@@ -26994,7 +26994,7 @@
   },
   {
    "lot": "mab1",
-   "text": "src/modules/maDesign2/plan/planGesten.js:100 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux."
+   "text": "src/modules/maDesign2/plan/planGesten.js:114 — dd = new Date(week.monday) contourne revDate/DATUM_STRENG (Plan.jsx utilise dayDate/revDate) : avec un monday au format allemand, startIso de ma_status_melden devient invalide ou faux."
   },
   {
    "lot": "mab1",
