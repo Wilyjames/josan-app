@@ -67,7 +67,7 @@ export function VilleAutopilot({ ort: start, app = null, profil = "", onZiel = n
   const ficheZusatz = (F) => {
     const x = F.aufstieg; if (!x || (x.art !== "hoch" && x.art !== "runter")) return null;
     if (!m.aufstieg.darf) return <p className="el-wer">{tt("Die Stufe stellt nur die Geschäftsführung ein.")}</p>;
-    return <button type="button" className="el-geste" data-geste="autopilot-stufe" disabled={laeuft || m.wache.alt} onClick={() => stelle({ id: x.id, titel: x.titel, von: x.stufe, nach: x.ziel, grund: `Verlauf: ${verlaufText(x.verlauf)}` })}>{`${tt("Übernehmen")}: ${tt("Stufe")} ${x.ziel}`}</button>;
+    return <button type="button" className="el-geste" data-geste="autopilot-stufe" disabled={laeuft || m.wache.alt} title={m.wache.alt ? tt("Diese Zahlen sind alt. Erst „Neu lesen“ antippen.") : undefined} onClick={() => stelle({ id: x.id, titel: x.titel, von: x.stufe, nach: x.ziel, grund: `Verlauf: ${verlaufText(x.verlauf)}` })}>{`${tt("Übernehmen")}: ${tt("Stufe")} ${x.ziel}`}</button>;
   };
   return (
     <section className="va" aria-label={ort.titel} data-ort={ort.ort} data-anker="planspiel.ville-autopilot-1222">

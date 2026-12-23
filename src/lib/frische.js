@@ -85,7 +85,11 @@ export function frischVergessen(schluessel) {
 }
 
 /** Temps réel : `{ key }` d'app_state (la tête de cette clé), ou une famille (« rpc: »). */
+const ereignisHorcher = new Set();
+/** Être prévenu de CHAQUE événement temps réel (planspielFassung/direkt/leseFenster.js) ; rend le geste qui retire l'abonné. */
+export function aufFrischEreignis(fn) { ereignisHorcher.add(fn); return () => ereignisHorcher.delete(fn); }
 export function frischEreignis(was) {
+  for (const fn of ereignisHorcher) { try { fn(was); } catch { /* un abonné n'interrompt jamais le canal */ } }
   if (!eintraege.size) return;
   if (was && typeof was === "object" && typeof was.key === "string" && was.key) { frischVergessen("kv:kopf:" + was.key); return; }
   if (typeof was === "string" && was) { frischVergessen(was); return; }

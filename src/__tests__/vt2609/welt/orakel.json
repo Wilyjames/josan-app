@@ -4431,7 +4431,7 @@
         "porte": "le geste « + Mitarbeiter » de l'écran (legacy/App.jsx:18051) ; aucune porte de repository",
         "tuer": "seit 31.10.2026 : src/modules/verwaltung/mitarbeiterAnlegen.js (stammdaten.neuerMitarbeiterMitSpur, feste Kennung) ; « porte » ci-dessus est le constat d avant (gardé)",
         "spielbarAmBanc": true,
-        "exporte": 2,
+        "exporte": 4,
         "vorkommen": 6,
         "grund": "la fermeture d'App.jsx délègue à src/modules/verwaltung/mitarbeiterAnlegen.js, qui l'exporte : le banc la joue par une porte"
       }

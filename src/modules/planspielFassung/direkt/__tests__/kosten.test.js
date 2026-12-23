@@ -36,6 +36,16 @@ describe('planspielFassung · direkt · kosten', () => {
   it('eine Baustelle in zwei Verträgen bekommt keine Resthülle', () => {
     const v = (t, bs, ist = 2) => ({ t, bs, sollG: 5, ist }); expect(W.huellenAus([v('A', ['x', 'y']), v('B', ['y']), v('C', ['z'], null)])).toEqual({ x: { restMinuten: 180, quelle: 'Vertrag A' } })
   })
+  it('derselbe Name anders geschrieben ist dieselbe Baustelle: auch dann keine Resthülle', () => {
+    const v = (t, bs) => ({ t, bs, sollG: 5, ist: 2 }); expect(W.huellenAus([v('A', ['Probe Nord', 'Solo']), v('B', ['probe  nord '])])).toEqual({ Solo: { restMinuten: 180, quelle: 'Vertrag A' } }); expect(W.huellenAus([v('A', ['Probe Nord', 'probe nord'])])).toHaveProperty(['Probe Nord'])
+  })
+  it('eine Panne im Inneren hat einen Namen; kein Plan ist keine Panne; ohne Recht fehlen die Kosten mit Absicht', () => {
+    const q = (mehr) => ({ quellen: { Projekte: true, Nachträge: true, Kosten: true, Rechnungsausgang: true, Wochenplan: true, ...mehr }, wochenFehlen: 0 })
+    expect(W.wirtschaftFehlt(q())).toEqual([]); expect(W.wirtschaftFehlt(null)).toEqual([])
+    const ohnePlan = q({ Wochenplan: false, Kosten: false })
+    expect(W.wirtschaftFehlt(ohnePlan)).toEqual(['Wochenplan: nicht gelesen', 'Kosten der Baustellen: nicht gelesen']); expect(W.wirtschaftFehlt(ohnePlan, { plan: 'leer' })).toEqual(['Wochenplan: noch keine Woche angelegt'])
+    expect(W.wirtschaftFehlt(q({ Kosten: false, Rechnungsausgang: false }), { sicht: false })).toEqual([]); expect(W.wirtschaftFehlt({ ...q(), wochenFehlen: 1 })).toEqual(['1 Woche des Wochenplans: nicht gelesen'])
+  })
   it('ohne Recht auf Beträge: kein einziger Betrag geht hinaus', () => {
     const o = W.ohneBetraege(welt({ fehlt: ['Preis je Liter'] })), t = JSON.stringify(o)
     expect(o.sicht).toBe(false); for (const z of [41, 205, 900, 33, 55, 10, 12]) expect(t).not.toMatch(new RegExp(`[:,\\[]${z}[,}\\]]`)); expect(o.km).toEqual(welt().km); expect(o.vertrag[0]).toMatchObject({ sollG: 5, ist: 2 }); expect(o.fehlt).toEqual(['Beträge: für dein Profil nicht sichtbar'])

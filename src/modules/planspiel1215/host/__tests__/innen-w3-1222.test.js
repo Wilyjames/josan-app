@@ -32,6 +32,7 @@ const KEYS = {
   "app:stammdaten": SD,
   "state:sonstige_antraege": { antraege: [{ id: "a1", typ: "tausch", status: "pruefung", mitarbeiterId: "m1", name: "Anna Muster", zielMitarbeiterId: "m2", zielName: "Bernd Beispiel", kollegeAntwort: "ja", grund: "GEHEIM", createdAt: "2026-12-20T08:00:00Z", schichtRef: { weekTag: week.tag, block: 0, tag: 2, pi: 0 } }, { id: "v", typ: "vorschuss", status: "beantragt", betrag: 5 }] },
   "state:antraege": [{ id: "w1", typ: "krank", grund: "GEHEIM", name: "Anna Muster", status: "eingereicht", von: "2026-12-23", bis: "2026-12-23", erstellt: "2026-12-21T07:00:00Z" }],
+  "state:msgs": [{ id: "n1", from: "ma", name: "Bernd Beispiel", topic: "problem", rd: false, text: "GEHEIM", ts: "2026-12-21T08:00:00Z" }, { id: "n2", from: "ma", rd: true, ts: "2026-12-21T08:00:00Z" }, { id: "n3", from: "ma", rd: false, ts: "2026-10-01T08:00:00Z" }, { id: "n4", from: "buero", rd: false, ts: "2026-12-21T08:00:00Z" }],
   "state:statistik_befunde": { befunde: [{ id: "f1", baustelle: "Probebaustelle Nord", titel: "Fahrten prüfen", besitzerName: "Anna Muster", frist: "2026-12-30", nachweis: "Beleg", status: "offen" }] },
 };
 const zeile = (baustelle, mehr) => ({ baustelle, kosten: 100, erloes: 50, gewinn: -50, erloesFehlt: false, pauschalUmlage: 0, lohn: 77, ...mehr });
@@ -49,6 +50,7 @@ const leser = (mehr = {}) => ({
   rechnreg: vi.fn(async () => ({ stand: "", rows: [] })),
   tauschDaten: async (a) => { const T = await import("../../../antraege/tauschPruefung1213.js"); return { schicht: T.tauschSchichtLesen(week, a.schichtRef, a), stammdaten: SD, maFunktionen: null, qualis: [] }; },
   post: async () => ({ ich: { id: "u1", email: "ich@example.test" }, roh: [{ id: "x1", from: "bernd.beispiel@example.test", fromName: "Bernd Beispiel", to: ["ich@example.test"], art: "frage", antworten: ["Ja", "Nein"], text: "GEHEIM", ts: "2026-12-22T07:00:00Z", readBy: [] }, { id: "x2", from: "a@example.test", to: ["b@example.test"], text: "GEHEIM fremd", ts: "2026-12-22T07:00:00Z" }] }),
+  postfach: async () => [{ konvId: "abt_ln_anna", abteilungId: "chefin", abteilung: "Geschäftsführung", wer: "Anna Muster", ungelesen: 1, letzteTs: "2026-12-21T08:00:00Z", letzterText: "GEHEIM", vomBuero: false }, { konvId: "abt_alt", abteilungId: "chefin", wer: "Alt", ungelesen: 1, archiviert: true }],
   konten: async () => [{ id: "u1", role: "mitarbeiter", aktiv: true, email: "geheim@example.test", mitarbeiter_id: null, confirmed: true }],
   meldungen: vi.fn(async () => [{ id: "s1", typ: "fz_panne", an: "dispo:fuhrpark", created_at: "2026-12-21T08:00:00Z" }]), ...mehr,
 });
@@ -89,8 +91,8 @@ describe("les lectures W3", () => {
   it("Anträge : le Tausch vérifié par la règle de l'écran, l'absence sans motif, la paie absente", async () => {
     const m = vertrag(antraege(await lies("antraege"))), o = von(m, "antrag:a1");
     expect(bed(o)).toEqual({ zusage: "ok", funktion: "ok", nachweis: "ok", einweisung: "offen" });
-    expect(o).toMatchObject({ frist: "23.12.2026", stunden: 8, links: ["mitarbeiter:m1", "mitarbeiter:m2", "baustelle:b1"] });
-    expect(von(m, "abwesenheit:w1")).toMatchObject({ frist: "23.12.2026", stunden: 8 });
+    expect(o).toMatchObject({ frist: "23.12.2026", stunden: 7.5, links: ["mitarbeiter:m1", "mitarbeiter:m2", "baustelle:b1"] });
+    expect(von(m, "abwesenheit:w1")).toMatchObject({ frist: "23.12.2026", stunden: 7.5 });
     expect(m.nichtGelesen).toEqual([]);
     expect(JSON.stringify(m)).not.toMatch(/GEHEIM|krank|vorschuss/i);
   });
@@ -123,17 +125,18 @@ describe("les lectures W3", () => {
     expect(p.objekte.map((o) => o.id).sort()).toEqual(["nachtrag:n1", "projekt:p1"]);
     expect(gesten(von(p, "nachtrag:n1"))).toEqual([]);   // la Projektleitung ne décide pas son propre Nachtrag
     const v = vertrag(verwaltung(await lies("verwaltung", "verwaltung")));
-    expect(von(v, "dokument:d1")).toMatchObject({ zustand: "blockiert", stunden: 16 });
+    expect(von(v, "dokument:d1")).toMatchObject({ zustand: "blockiert", stunden: 15 });
     expect(von(v, "austritt:m2").zustand).toBe("ok");
     const k = vertrag(kommunikation(await lies("kommunikation")));
-    expect(k.objekte.map((o) => [o.name, o.stufe])).toEqual([["Frage von Bernd Beispiel", "frage"]]);
+    expect(k.objekte.map((o) => [o.name, o.stufe])).toEqual(expect.arrayContaining([["Anna Muster an Geschäftsführung", "ungelesen"], ["Problem gemeldet von Bernd Beispiel", "ungelesen"], ["Frage von Bernd Beispiel", "frage"], ["Abwesenheit – Anna Muster", "frage"], ["Schichttausch – Anna Muster", "frage"]]));
+    expect(k.objekte.filter((o) => /^(postfach|mitteilung):/.test(o.id))).toHaveLength(2); expect(k.objekte.some((o) => o.id.startsWith("bestaetigung:"))).toBe(true); expect(k.nichtGelesen).not.toContain("Bestätigungen");
     expect(JSON.stringify(k)).not.toMatch(/GEHEIM|@/);
     const a = vertrag(administrator(await lies("master", "master")));
     expect(a.objekte.map((o) => o.stufe)).toEqual(["signal", "ohne_zugang", "ohne_zugang", "ohne_akte"]);
     expect(JSON.stringify(a)).not.toMatch(/@|geheim/);
     const L = leser(), c = vertrag(chefin(await lies("chefin", "chefin", L)));
     expect(c.objekte.map((o) => o.stufe)).toEqual(expect.arrayContaining(["entscheidung", "geld", "qualitaet", "signal"]));
-    expect(L.statistik.mock.calls.map(([x]) => x.art).sort()).toEqual(["monat"]); expect(L.verwaltung).toHaveBeenCalledTimes(1); expect(L.projekte).toHaveBeenCalledTimes(1);
+    expect(L.statistik.mock.calls.map(([x]) => x.art).sort()).toEqual(["jahr"]); expect(L.verwaltung).toHaveBeenCalledTimes(1); expect(L.projekte).toHaveBeenCalledTimes(1);
   });
   it("sans l'écran : rien n'est lu ; lecture tombée : « nicht gelesen », jamais 0", async () => {
     const L = leser(), m = finanzen(await lies("finanzen", "material", L));

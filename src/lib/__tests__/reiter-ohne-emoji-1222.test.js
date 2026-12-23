@@ -16,6 +16,7 @@ import { createElement } from "react";
 import { schalterLeserSetzen } from "../schalterKarte.js";
 import { reiterEmoji, REITER_OHNE_EMOJI, _ohneEmojiZuruecksetzen } from "../ohneEmoji1222.js";
 import { ohneLesejournal } from "../../__tests__/c2-konzept-rechte-1222/_komplementeLesejournal.js";
+import { ohneAu82 } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // hotfix h93c (22.12, AU-8.2) : la 2e liste fermée, six compléments d'App.jsx
 
 const WURZEL = join(new URL(".", import.meta.url).pathname, "../../..");
 let karte = {};
@@ -55,7 +56,7 @@ describe("② les sites : l'emoji d'hier, rien d'autre", () => {
       let basis;
       try { basis = execFileSync("git", ["show", `${BASIS}:${f}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 256 * 1024 * 1024 }); }
       catch { return; }   // clone superficiel sans h88 : la contre-épreuve n'est pas jouable
-      const zurueck = ohneHand(jetzt, f).replace(/\{reiterEmoji\("([^"]*)"\)\}/g, "$1").replace(/ import \{ reiterEmoji \} from "[^"]*ohneEmoji1222\.js";/, "");
+      const zurueck = ohneAu82(ohneHand(jetzt, f), f).replace(/\{reiterEmoji\("([^"]*)"\)\}/g, "$1").replace(/ import \{ reiterEmoji \} from "[^"]*ohneEmoji1222\.js";/, "");
       expect(ohneLesejournal(vorParcours(f, zurueck), f)).toBe(basis);   // concept:v2_lesejournal_1222 : ses quatre compléments nommés
     });
   }

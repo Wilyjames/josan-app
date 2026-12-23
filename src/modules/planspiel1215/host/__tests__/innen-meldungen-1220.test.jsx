@@ -115,11 +115,11 @@ describe("l'hôte : appDatenLaden → innenLesen (PlanspielTor et appDaten.jsx i
     const r = await app.innen.lesen({ domaene: "signale" });
     expect(r.modell.stand.quellen.meldungen).toBe("nicht gelesen");
   });
-  it("les domaines qui la lisent : Signale ; sous L2 les 14 ; jamais Zwilling, Profil, Projekte", () => {
+  it("les domaines qui la lisent : Signale ; sous L2 les 15 (Projekte depuis le 23.12.) ; jamais Zwilling, Profil", () => {
     const an1 = () => false, an2 = (k) => k === INNEN_SIGNALE_1220_SCHALTER;
     expect(["signale", "fuhrpark", "zwilling"].map((d) => meldungenDomaene(d, an1))).toEqual([true, false, false]);
     expect([...LISTE, "baustelle", "mitarbeiter"].every((d) => meldungenDomaene(d, an2))).toBe(true);
-    expect(["zwilling", "profil", "projekte", "ablauf"].some((d) => meldungenDomaene(d, an2))).toBe(false);
+    expect(["zwilling", "profil", "ablauf"].some((d) => meldungenDomaene(d, an2))).toBe(false);
   });
 });
 

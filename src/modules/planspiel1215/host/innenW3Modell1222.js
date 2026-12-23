@@ -19,11 +19,11 @@ export const W3_MODELLE = Object.freeze({
  * `modell` (la sortie d'aujourd'hui) avec `modell1222`, ou `modell` lui-même (AUS, lieu d'une autre fenêtre, refus, échec).
  * @param {{ domaene: string, ziel?: string|null }} e  @param {object} modell  @param {object} quellen
  */
-export async function innenW3Modell1222(e, modell, quellen, { rechte = null, profil = null, heute = null, kw = null, selbst = null, an = schalterAn, leser = null, jetzt } = {}) {
+export async function innenW3Modell1222(e, modell, quellen, { rechte = null, profil = null, heute = null, kw = null, selbst = null, an = schalterAn, leser = null, merk = null, jetzt } = {}) {
   const ort = e && (e.domaene === "profil" ? `profil/${e.ziel}` : e.domaene);
   if (!Object.prototype.hasOwnProperty.call(W3_MODELLE, ort) || !innenModell1222An(an) || !modell || modell.verweigert === true) return modell;
   try {
-    const [m, gelesen] = await Promise.all([W3_MODELLE[ort](), innenW3Quellen1222(ort.replace("profil/", ""), quellen, { rechte, profil, heute, kw, an, leser, ...(jetzt ? { jetzt } : {}) })]);
+    const [m, gelesen] = await Promise.all([W3_MODELLE[ort](), innenW3Quellen1222(ort.replace("profil/", ""), quellen, { rechte, profil, heute, kw, an, leser, merk, ...(jetzt ? { jetzt } : {}) })]);
     return { ...modell, modell1222: m.modell({ gelesen: { ...gelesen, alt: modell }, heute, kw, rechte, profil, selbst }) };
   } catch { return modell; }
 }

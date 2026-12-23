@@ -11,7 +11,7 @@ let KP = null;
 /** Les calculs de l'app, chargés une fois (clé AN seulement). */
 export function rechnerLaden() {
   if (!KP) {
-    KP = Promise.all([import("../../TerrainOrt1221.jsx"), import("../../../../../lib/dates.js"), import("../../../../v2/ansicht/terrain/maModell.js"), import("../../../../maHeute/logic.js"),
+    KP = Promise.all([import("../../terrainOrtKern1221.js"), import("../../../../../lib/dates.js"), import("../../../../v2/ansicht/terrain/maModell.js"), import("../../../../maHeute/logic.js"),
       import("../../../../fuhrpark/logic.js"), import("../../../../unterkunft/logic.js"), import("../../../../v2/anschluss/juges/richter.js"), import("../../../../ln/logic.js"), import("../../../../../lib/smart/vorschauMitarbeiter.js")])
       .then(async ([T, D, M, H, F, U, R, L, V]) => { const kernK = await T.vueReelleLaden();
         return { kernK, weekEinsaetzeOhnePaie: kernK.weekEinsaetzeOhnePaie, wochenUmHeute: kernK.wochenUmHeute, echteSchichten: T.echteSchichten, echtePersonen: T.echtePersonen, bestaetigungenLesen: T.bestaetigungenLesen,

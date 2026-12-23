@@ -82,7 +82,9 @@ const QUELLE = quellenLesen();
 
 const ALLE_V2 = (() => { const s = new Set(); for (const q of QUELLE.values()) for (const m of q.matchAll(/"(concept:v2_[a-z0-9_]+)"/g)) s.add(m[1]); return [...s].filter((k) => !/lohn/i.test(k)); })();
 const SANS_KOPIE = "fix:v2_sans_kopie_1219";
-const LESER_ERLAUBT = ["src/modules/v2/pilot/plan.js"];   // la liste des clés du pilote (affichage de l'état, section ④)
+const LESER_ERLAUBT = ["src/modules/v2/pilot/plan.js",   // la liste des clés du pilote (affichage de l'état, section ④)
+  "src/modules/planspiel1215/host/plan1222/motor/motoren.js",   // 22.12 : la table des moteurs de la ville nomme la clé pour dire « an / aus » ; elle n'ouvre rien
+  "src/modules/planspielFassung/direkt/kern/schalter.js"];   // 23.12 : la liste des clés dont le Bauer « kern » transporte la valeur vers la page ; elle n'ouvre rien dans l'app
 const karte = ({ echt, motoren, sansKopie = true }) => { const k = {}; for (const s of ALLE_V2) k[s] = "an"; for (const s of Object.values(MOTOREN)) k[s] = motoren ? "an" : "aus"; k[V2_ECHTE_DATEN] = echt ? "an" : "aus"; k[SANS_KOPIE] = sansKopie ? "an" : "aus"; schalterLeserSetzen(() => k); _readFromFuerBank(k); return k; };
 
 const KETTE = { glieder: [{ nr: 1, gemessen: true, wirksam: 280.5 }, { nr: 2, gemessen: false }] };

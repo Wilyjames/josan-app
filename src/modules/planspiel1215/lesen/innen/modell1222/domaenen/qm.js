@@ -112,5 +112,5 @@ export function modell(ein = {}) {
     ...liste(U).filter((u) => txt(u.id) && (u.status !== "abgeschlossen" || inWoche(u.datum))).map((u) => unfall(k, u)), ...liste(A).filter((m) => txt(m.id)).map((m) => mappe(k, m)),
     ...belegObjekte(k, { neu: "festgestellt", pruefung: "wirksamkeit", fertig: "geschlossen" }),
   ].filter(Boolean);
-  return modellBauen(k, { frage: "Wird richtig gearbeitet, und ist jede Abweichung behoben?", stufen: STUFEN, ausgang: AUSGANG, orte: INHALT_ORT, objekte });
+  return modellBauen(k, { frage: "Wird richtig gearbeitet, und ist jede Abweichung behoben?", stufen: STUFEN, leer: "qm", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
 }

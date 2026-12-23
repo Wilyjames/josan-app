@@ -13,6 +13,11 @@ const BED = [['person_regel', 'verwaltung', 'verwaltung'], ['einweisung', 'qm', 
 const WEG = { ja: 'erledigt', offen: 'offen', ng: 'nicht gelesen', nein: 'fehlt' }
 const WORT = { ok: 'in Ordnung', offen: 'offen', fehlt: 'fehlt', kein: 'nichts eingetragen', nichtGelesen: 'nicht gelesen' }
 const haeufig = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([text, zahl]) => ({ text, zahl }))
+/** Les minutes sans confirmation, par Schicht (« Kasten-Tag ») : la porte de l'app, personne par personne. null : pas lue. */
+export function ohneZusage(einsaetze, { stand, zaehlt }) {
+  const je = new Map(); for (const e of einsaetze) if (zaehlt(e) && String(e.name || '').trim() && stand(e) === false) je.set(`${e.block}-${e.tag}`, (je.get(`${e.block}-${e.tag}`) || 0) + (Number(e.net) || 0))
+  return je
+}
 const summeStd = (l) => r1(l.reduce((s, o) => s + (o.stunden || 0), 0))
 const kwText = (montag) => 'KW ' + kwVon(montag)
 const engpassVon = (s) => { if (!s.engpass) return null; const g = s.glieder.find((x) => x.key === s.engpass.key) || {}; return { bahnhof: 'g' + g.nr, name: s.engpass.label || g.label, stunden: r1(s.engpass.stunden) } }
@@ -29,17 +34,21 @@ export function wocheZeile(montag, s) {
 }
 const ohnePlan = (montag, text) => ({ kw: kwText(montag), montag: de(montag), sonntag: de(plus(montag, 6)), geplant: false, fenster: null, text })
 
+import { NICHT_SICHTBAR } from '../rechte.js'
+
 export const teil = {
-  name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES', 'PROFIL15', 'MOTTEIL2'], liefert: ['STUNDEOUT'],
+  name: 'stunde', braucht: ['Q', 'STUNDE', 'CONF2', 'WA', 'BAU', 'FILES'], gern: ['PROFIL15', 'MOTTEIL2', 'LEIT'], liefert: ['STUNDEOUT'],
   tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
   async rechne(K) {
-    const [B, EF, D] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js')])
+    const [B, EF, D, W, LO, { DROLE_LABEL }] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js'),
+      import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/roles.js')])
     const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), f = K.FILES[K.profil] || K.FILES.chefin || {}
     if (!S || !S.fenster) throw new Error(((S && S.nichtGelesen && S.nichtGelesen[0]) || {}).text || 'Wochenplan nicht gelesen')
-    const haus = BAU['profil/einsatzleiter'], el = haus && haus.m && Array.isArray(haus.m.objekte) ? haus.m.objekte.filter((o) => o.art === 'schicht') : null
-    if (!el) throw new Error('Einsatzleitung nicht gelesen')
-    const T = (x) => (x == null ? 'nicht gelesen' : D.stdText(r1(x))), PN = new Map(K.PROFIL15.map((p) => [p.id, p]))
-    const wer = (p) => ({ profil: p, name: (PN.get(p) || {}).name || p, personen: ((PN.get(p) || {}).personen || {}).traeger || [] })
+    // l'app n'ouvre pas l'Einsatzleitung à ce profil : les Schichten de la semaine, lues avec ses droits, viennent de LEIT (C2-KONZEPT-RECHTE)
+    const elHaus = BAU['profil/einsatzleiter'], nurPlan = !!elHaus && elHaus.art === 'verweigert', LEIT = nurPlan && K.werte.has('LEIT') ? K.werte.get('LEIT') : null, haus = nurPlan ? { m: { objekte: LEIT && LEIT.schichten } } : elHaus, el = haus && haus.m && Array.isArray(haus.m.objekte) ? haus.m.objekte.filter((o) => o.art === 'schicht' && ((o.weg || [])[0] || {}).zustand !== 'entfaellt') : null   // une Schicht annulée n'est pas à faire : elle ne compte et n'attend nulle part
+    if (!el) throw new Error((nurPlan ? 'Wochenplan' : 'Einsatzleitung') + ' nicht gelesen')
+    const T = (x) => (x == null ? 'nicht gelesen' : D.stdText(r1(x))), da0 = (n) => (K.werte.has(n) ? K.werte.get(n) : null), PN = new Map((da0('PROFIL15') || []).map((p) => [p.id, p]))
+    const wer = (p) => ({ profil: p, name: (PN.get(p) || {}).name || DROLE_LABEL[p] || p, personen: ((PN.get(p) || {}).personen || {}).traeger || [] })
 
     // ── les semaines : celles d'avant, celle-ci, les suivantes ──
     const da = new Set(((Q.leitstand || {}).weeks || []).map((w) => EF.montagDer(w))), gefallen = new Set((Q.leitstand || {}).wochenGefallen || [])
@@ -60,25 +69,32 @@ export const teil = {
 
     // ── toute la semaine en cours, Schicht par Schicht ──
     const tagVon = (o) => { const m = /-(\d+)$/.exec(o.id); return m ? plus(K.montag, Number(m[1])) : null }
-    const bisHeute = (o) => { const t = tagVon(o); return !!t && t <= K.heute }, zahl = (l) => ({ schichten: l.length, stunden: summeStd(l), objekte: l.map((o) => o.id) })
-    const horizont = K.MOTTEIL2.kommt.ergebnis.horizonte.find((h) => h.key === '7') || {}, PRG = new Map((horizont.prognose || []).map((p) => [p.bahnhof, p]))
+    const bisHeute = (o) => { const t = tagVon(o); return !!t && t <= K.heute }, zahl = (l, std) => ({ schichten: l.length, stunden: r1(l.reduce((s, o) => s + std(o), 0)), objekte: l.map((o) => o.id) })
+    // « Bestätigt » compte par personne : 1 sur 2 a dit oui, la moitié des heures est sûre
+    const woche = ((Q.leitstand || {}).weeks || []).find((w) => EF.montagDer(w) === K.montag), offenMin = woche && W.bestaetigungsTorLesen()
+      ? ohneZusage(W.weekEinsaetze(woche), { stand: (e) => W.bestaetigungsStand({ ...e, monday: woche.monday }), zaehlt: (e) => LO.statusWirkung(e.status).zaehlt === true }) : null
+    const ganz = (o) => o.stunden || 0, ohneJa = (o) => { const k = (/(\d+-\d+)$/.exec(o.id) || [])[1]; return offenMin && offenMin.has(k) ? Math.min(ganz(o), offenMin.get(k) / 60) : ganz(o) }
+    const M2 = da0('MOTTEIL2'), horizont = (M2 && M2.kommt.ergebnis.horizonte.find((h) => h.key === '7')) || {}, PRG = new Map((horizont.prognose || []).map((p) => [p.bahnhof, p]))
     // le lundi, l'état commun montre la semaine d'avant, entière : chaque gare le dit
     const andere = S.fenster.montag !== K.montag, fenster = andere ? `${kwText(S.fenster.montag)}, ganze Woche` : 'Montag bis jetzt', vor = andere ? `${kwText(S.fenster.montag)}: ` : ''
     const bahnhoefe = BAHN.map(([n, ort, profil], i) => {
       const nr = i + 1, g = S.glieder[i], q = g.messung || {}, ng = q.nichtGelesen || null, fehlt = q.abstandStunden > 0, je = {}, gruende = {}, wartet = []
       for (const o of el) {
-        const w = (o.weg || [])[i] || {}, e = (je[WEG[w.zustand] || w.zustand || 'nicht gelesen'] ||= { schichten: 0, stunden: 0 }); e.schichten += 1; e.stunden = r1(e.stunden + (o.stunden || 0))
+        const w = (o.weg || [])[i] || {}, std = nr === 3 && w.zustand === 'offen' ? ohneJa(o) : ganz(o), in_ = (n) => (je[n] ||= { schichten: 0, stunden: 0 }), e = in_(WEG[w.zustand] || w.zustand || 'nicht gelesen')
+        e.schichten += 1; e.stunden += std; if (std < ganz(o)) in_('erledigt').stunden += ganz(o) - std
         if (w.zustand === 'offen' || w.zustand === 'nein') { wartet.push(o); gruende[w.text] = (gruende[w.text] || 0) + 1 }
       }
+      for (const e of Object.values(je)) e.stunden = r1(e.stunden)
       const satz = vor + (ng ? `${n}: nicht gelesen (${ng}).` : nr === 1 ? `${T(q.ist)} sind beauftragt, ein Soll gibt es hier nicht.` : fehlt ? `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht, ${T(q.abstandStunden)} fehlen.` : q.soll === 0 ? 'Hier ist bis jetzt nichts fällig.' : `${D.zahlText(r1(q.ist))} von ${T(q.soll)} erreicht.`)
       const p = PRG.get('g' + nr), t = g.totzeit
       return { id: 'g' + nr, nr, name: n, ort, verantwortlich: wer(profil), satz, engpass: (S.engpass && g.key === S.engpass.key) || undefined,
         jetzt: { fenster, soll: ng ? null : r1(q.soll), sollHerkunft: q.sollHerkunft ? q.sollHerkunft.text : null, ist: ng ? null : r1(q.ist), istQuelle: q.istQuelle || null, fehlt: ng ? null : fehlt ? r1(q.abstandStunden) : 0, unterwegs: r1(g.offenStunden), verloren: r1(g.verlustStunden), nichtGelesen: ng },
         wartezeit: t ? { text: t.text || null, medianTage: t.medianStunden != null ? r1(t.medianStunden / 24) : null, wartend: t.wartend ?? null } : null,
-        woche: je, wartetFaellig: zahl(wartet.filter(bisHeute)), wartetWoche: zahl(wartet), gruende: haeufig(gruende), prognose7: p ? { wert: p.wert, spanne: p.spanne, satz: p.satz } : null }
+        woche: je, wartetFaellig: zahl(wartet.filter(bisHeute), nr === 3 ? ohneJa : ganz), wartetWoche: zahl(wartet, nr === 3 ? ohneJa : ganz), gruende: haeufig(gruende), prognose7: p ? { wert: p.wert, spanne: p.spanne, satz: p.satz } : null }
     })
     const bedingungen = BED.map(([k, ort, profil]) => {
       const s = S.bedingungen.find((x) => x.key === k) || {}, q = s.messung || {}, inStd = !q.einheit || q.einheit === 'h', je = { ok: 0, offen: 0, fehlt: 0, kein: 0, nichtGelesen: 0 }, betroffen = [], texte = {}
+      if (nurPlan && el.length && el.every((o) => ((o.bedingungen || []).find((x) => x.id === (k === 'person_regel' ? 'person' : k)) || { zu: true }).zu)) return { id: 'bed.' + k, name: s.label || k, ort, verantwortlich: wer(profil), satz: `${s.label || k}: ${NICHT_SICHTBAR}.`, faelle: null, stundenBetroffen: null, nichtGelesen: null, zu: 1, woche: je, wocheText: '', betroffen, texte: haeufig(texte) }
       for (const o of el) {
         const b = (o.bedingungen || []).find((x) => x.id === (k === 'person_regel' ? 'person' : k)); if (!b) { je.nichtGelesen += 1; continue }
         const a = b.zustand === 'ok' ? 'ok' : b.zustand === 'offen' ? 'offen' : b.zustand === 'blockiert' ? 'fehlt' : /nicht gelesen/i.test(b.text || '') ? 'nichtGelesen' : 'kein'

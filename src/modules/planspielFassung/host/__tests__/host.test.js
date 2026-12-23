@@ -1,0 +1,169 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import fs from 'node:fs'
+import vm from 'node:vm'
+import { vonSeite, bloeckeVon, startFehlt, START_BRAUCHT, STUECKE, SEITE } from '../protokoll.js'
+import { sagen } from '../sagen.js'
+import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS } from '../horchen.js'
+import { antriebNeu } from '../antrieb.js'
+import { WIEDER_MS } from '../../direkt/dauerlauf.js'
+import { buehneNeu, sitzungVergessen, PULS_MS, GEDULD_MS } from '../buehne.js'
+import { kontextNeu } from '../../direkt/kontext.js'
+
+const lies = (f) => fs.readFileSync(new URL('../../../../../' + f, import.meta.url), 'utf8')
+beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] }); vi.setSystemTime(Date.UTC(2026, 11, 23, 8)); sitzungVergessen() })
+afterEach(() => vi.useRealTimers())
+const T = (name, braucht, liefert, tabellen, fn) => ({ name, braucht, liefert, tabellen, rechne: fn || (async () => Object.fromEntries(liefert.map((w) => [w, { von: name }]))) })
+const ruhe = async () => { for (let i = 0; i < 40; i++) await Promise.resolve() }
+
+describe('protokoll', () => {
+  it('hört nur die eigene Seite: Ursprung, Fenster, Marke, bekannte Art', () => {
+    const f = {}, o = { ursprung: 'https://a.de', fenster: f }, d = { von: 'josan-planspiel', art: 'bereit' }
+    expect(vonSeite({ origin: 'https://a.de', source: f, data: d }, o)).toBe(d)
+    for (const e of [{ origin: 'https://b.de', source: f, data: d }, { origin: 'https://a.de', source: {}, data: d }, { origin: 'https://a.de', source: f, data: { ...d, von: 'josan-app' } }, { origin: 'https://a.de', source: f, data: { ...d, art: 'stand' } }, { origin: 'https://a.de', source: f, data: 'bereit' }]) expect(vonSeite(e, o)).toBe(null)
+    expect(vonSeite({ origin: 'https://a.de', source: undefined, data: d }, { ursprung: 'https://a.de', fenster: undefined })).toBe(null)
+  })
+  it('Entscheidungen reisen in d3, wenn sie gelesen sind', () => { expect(bloeckeVon(new Map([['ENTSCHIEDEN', { a: 1 }]])).d3).toEqual({ entschieden: { a: 1 } }); expect(bloeckeVon(new Map([['ENTSCHIEDEN', null]])).d3).toEqual({}) })
+  it('gibt nur die Blöcke der Seite weiter', () => { expect(bloeckeVon(new Map([['BAU', { geheim: 1 }], ['D1', { a: 1 }], ['D2', 2], ['Z_kern', { k: 1 }], ['Z_kom', { m: 1 }]]))).toEqual({ d1: { a: 1 }, d2: 2, d3: { kern: { k: 1 }, kom: { m: 1 } } }) })
+})
+describe('sagen', () => {
+  const teile = [{ name: 'q', braucht: [], liefert: ['Q'], tabellen: [] }, { name: 'd', braucht: ['Q'], liefert: ['D1'], tabellen: ['ist_zeiten'] }]
+  it('Störung, Folge, kein Recht: drei verschiedene Sätze ; der alte Stand mit seiner Uhrzeit', () => {
+    const wann = new Map([['q', Date.UTC(2026, 11, 23, 7)]]); expect(sagen([{ name: 'q', zustand: 'fehler', grund: 'Failed to fetch' }, { name: 'd', zustand: 'ausgelassen', grund: 'es fehlt Q' }], teile, wann)).toEqual([{ was: 'Wochenplan und Regeln', grund: 'keine Antwort vom Server', stand: '2026-12-23T07:00:00.000Z' }, { was: 'Häuser und Dinge der Stadt', grund: 'es fehlt: Wochenplan und Regeln' }])
+    expect(sagen([{ name: 'q', zustand: 'gesperrt', grund: 'x' }], teile, wann)).toEqual([{ was: 'Wochenplan und Regeln', grund: 'für dein Profil nicht sichtbar' }])
+  })
+  it('kein innerer Name auf dem Schirm', () => { expect(sagen([{ name: 'd', zustand: 'ausgelassen', grund: 'es fehlt Q, FILES' }], [{ name: 'd', braucht: ['Q', 'FILES'], liefert: ['D1'], tabellen: [] }], new Map())).toEqual([{ was: 'Häuser und Dinge der Stadt', grund: 'es fehlt: Wochenplan und Regeln' }]) })
+  it('Quellen der App, die nicht gelesen sind: genannt, mit ihrer Uhrzeit oder dem Recht', () => { expect(sagen([], teile, new Map(), null, [{ name: 'Wochenplan', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null }, { name: 'Finanzen', zustand: 'kein_recht' }, { name: 'Lage', zustand: 'alt', gelesenAm: '2026-12-23T07:00:00.000Z' }])).toEqual([{ was: 'Wochenplan' }, { was: 'Finanzen', grund: 'für dein Profil nicht sichtbar' }, { was: 'Lage', stand: '2026-12-23T07:00:00.000Z' }]) })
+  it('gelesen, aber eine Quelle ist dem Profil verborgen: gesagt ; Rechte nicht gelesen: gesagt ; alles da: nichts', () => {
+    const b = [{ name: 'q', zustand: 'fertig' }, { name: 'd', zustand: 'fertig' }]; expect(sagen(b, teile, new Map(), { geprueft: true, sicht: { ist_zeiten: 'zu' } })).toEqual([{ was: 'Ist-Zeiten', grund: 'für dein Profil nicht sichtbar' }]); expect(sagen(b, teile, new Map(), { geprueft: false, sicht: {} })[0].was).toBe('Rechte'); expect(sagen(b, teile, new Map(), { geprueft: true, sicht: { ist_zeiten: 'offen' } })).toEqual([])
+  })
+})
+
+function hoerWelt(tabellen = ['app_state', 'schichten', 'fahrzeuge', 'plan_wochen']) {
+  const H = {}, ziel = (x) => ({ ...x, h: {}, addEventListener(t, f) { this.h[t] = f }, removeEventListener(t) { delete this.h[t] } })
+  const kanal = { on: vi.fn((a, b, f) => { H[b.table] = f; return kanal }), subscribe: vi.fn((f) => { H.status = f; return kanal }) }, sb = { channel: vi.fn(() => kanal), removeChannel: vi.fn() }
+  const speicher = { subscribe: vi.fn((f) => { H.kv = f; return () => { H.kv = null } }) }, fenster = ziel({ navigator: { onLine: true } }), dok = ziel({ hidden: false }), wecken = vi.fn(), zustand = vi.fn()
+  const h = horchen({ tabellen, wecken, zustand, sb, speicher, fenster, dok }); return { H, h, sb, kanal, fenster, dok, wecken, zustand, was: () => wecken.mock.calls.map(([s]) => [...s].sort()) }
+}
+describe('horchen', () => {
+  it('teilt die Tabellen: eigene Klingel der App, Kanal, stumm', () => { expect(tabellenAufteilen(['schichten', 'kv_zeilen', 'x', 'x'])).toEqual({ zwilling: [], speicher: ['kv_zeilen'], kanal: ['schichten'], stumm: ['kv_zeilen', 'x'] }) })
+  it('Schlüssel des Speichers: nur der erklärte Schlüssel oder seine Familie weckt ; die Uhr schlägt im Takt', () => {
+    const w = hoerWelt(['app_state#state:conf2', 'app_state#state:dt_*', 'schichten', 'uhr']); w.H.status('SUBSCRIBED'); w.H.kv({ key: 'state:fremd' }); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([]); w.H.kv({ key: 'state:conf2' }); w.H.kv({ key: 'state:dt_7' }); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([['app_state#state:conf2', 'app_state#state:dt_7']]); expect(w.h.stumm).toEqual([]); vi.advanceTimersByTime(NETZ_MS); expect(w.was().at(-1)).toEqual(['uhr']); w.h.stop()
+  })
+  it('300 Ereignisse in zwei Tabellen: ein einziges Wecken, sobald Ruhe ist ; eine Salve ohne Pause: spätestens nach 2 s', async () => {
+    const w = hoerWelt(); w.H.status('SUBSCRIBED'); for (let i = 0; i < 150; i++) { w.H.schichten(); w.H.fahrzeuge() } vi.advanceTimersByTime(RUHE_MS - 1); expect(w.was()).toEqual([]); vi.advanceTimersByTime(1); expect(w.was()).toEqual([['fahrzeuge', 'schichten']])
+    for (let i = 0; i < 20; i++) { w.H.schichten(); vi.advanceTimersByTime(FENSTER_MS / 20) } expect(w.was()).toHaveLength(2); w.h.stop()
+  })
+  it('stumme Tabellen im Takt; Kanal tot: alles im Takt; Kanal zurück: alles, einmal', () => {
+    const w = hoerWelt(); w.H.status('SUBSCRIBED'); expect(w.h.stumm).toEqual(['plan_wochen']); for (let i = 0; i < STUMM_MS / NETZ_MS - 1; i++) vi.advanceTimersByTime(NETZ_MS); expect(w.was()).toEqual([]); vi.advanceTimersByTime(NETZ_MS); vi.advanceTimersByTime(5); expect(w.was()).toEqual([['plan_wochen']])
+    w.H.status('CHANNEL_ERROR', new Error('x')); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('unterbrochen'); vi.advanceTimersByTime(NETZ_MS + 5); expect(w.was().at(-1)).toEqual([ALLES]); const n = w.was().length
+    w.H.status('SUBSCRIBED'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was().length).toBe(n + 1); expect(w.was().at(-1)).toEqual([ALLES]); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('live'); w.h.stop()
+  })
+  it('Signal des Zwillings: sofort, danach höchstens alle 30 s, und keins geht verloren (ein Durchgang weckt nie den nächsten)', () => {
+    let ruf; const weg = vi.fn(), wecken = vi.fn(), sb = { channel: () => ({ on() { return this }, subscribe() {} }), removeChannel() {} }, h = horchen({ tabellen: ['zwilling_fakten', 'zwilling_bild'], wecken, sb, fenster: null, dok: null, zwilling: (f) => { ruf = f; return weg } }); expect(h.stumm).toEqual(['zwilling_bild'])
+    const was = () => wecken.mock.calls.map(([s]) => [...s]); ruf(); vi.advanceTimersByTime(RUHE_MS + 1); expect(was()).toEqual([['zwilling_fakten']]); for (let i = 0; i < 5; i++) { ruf(); vi.advanceTimersByTime(1000) } expect(was()).toHaveLength(1); vi.advanceTimersByTime(ZWILLING_MS); expect(was()).toHaveLength(2); ruf(); h.stop(); expect(weg).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('alle 30 Minuten einmal alles, auch wenn nichts klingelt', () => { const w = hoerWelt(['schichten', 'uhr']); w.H.status('SUBSCRIBED'); for (let i = 0; i <= VOLL_MS / NETZ_MS; i++) vi.advanceTimersByTime(NETZ_MS); expect(w.was().filter(([t]) => t === ALLES)).toHaveLength(1); w.h.stop() })
+  it('verdeckt oder offline: nichts lesen, beim Zurückkommen genau einmal', () => {
+    const w = hoerWelt(); w.H.status('SUBSCRIBED'); w.dok.hidden = true; w.H.schichten(); vi.advanceTimersByTime(10000); expect(w.was()).toEqual([]); w.dok.hidden = false; w.dok.h.visibilitychange(); vi.advanceTimersByTime(0); expect(w.was()).toEqual([['schichten']])
+    w.fenster.navigator.onLine = false; w.fenster.h.offline(); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('offline'); w.H.kv(); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toHaveLength(1); w.fenster.navigator.onLine = true; w.fenster.h.online(); vi.advanceTimersByTime(0); expect(w.was()).toHaveLength(2); expect(w.was()[1]).toEqual([ALLES]); w.h.stop()
+  })
+  it('stop: Kanal zu, keine Uhr mehr, nichts wird mehr geweckt', () => { const w = hoerWelt(); w.H.status('SUBSCRIBED'); w.H.schichten(); w.h.stop(); w.h.stop(); expect(w.sb.removeChannel).toHaveBeenCalledTimes(1); expect(vi.getTimerCount()).toBe(0); expect(Object.keys(w.fenster.h)).toEqual([]) })
+})
+
+describe('antrieb', () => {
+  const bau = (teile, mehr = {}) => { const gib = vi.fn(), arbeitet = vi.fn(), gibDran = vi.fn(); const a = antriebNeu({ teile: async () => ({ teile, fehler: [] }), kontext: (alt) => kontextNeu({ alt }), gib: (s) => gib({ ...s, werte: new Map(s.werte) }), gibDran, arbeitet, atmen: async () => {}, ...mehr }); return { a, gib, gibDran, arbeitet, letzte: () => gib.mock.calls.at(-1)[0], wach: async (...t) => { await a.wecken(new Set(t)); vi.advanceTimersByTime(1); await ruhe(); await ruhe() } } }
+  it('ein Durchgang = eine Lieferung, ganz ; danach rechnet nur, was die Tabelle berührt ; eine Übergabe wartet nicht', async () => {
+    const n = { q: 0, x: 0 }, schritt = vi.fn(); const { a, gib, gibDran, letzte, wach, arbeitet } = bau([T('q', [], ['Q'], ['ta'], async () => ({ Q: { n: ++n.q } })), T('d1', ['Q'], ['D1'], []), T('d2', [], ['D2'], ['tb'], async () => ({ D2: { n: ++n.x } })), T('dran', [], ['DRAN'], [], async () => { expect(gib).not.toHaveBeenCalled(); return { DRAN: { um: 1 } } })], { fortschritt: schritt })
+    await a.wecken(); expect(schritt.mock.calls).toEqual([[1, 4], [2, 4], [3, 4], [4, 4]]); expect(gib).toHaveBeenCalledTimes(1); expect([...letzte().werte.keys()].sort()).toEqual(['D1', 'D2', 'DRAN', 'Q']); expect(gibDran).toHaveBeenCalledWith({ dran: { um: 1 }, faelle: null }); await wach('tb'); expect(n).toEqual({ q: 1, x: 2 }); expect(gib).toHaveBeenCalledTimes(2); expect(letzte().nichtGelesen).toEqual([]); expect(letzte().lesung.fehlt).toContain('Fälle'); expect(arbeitet.mock.calls.map(([x]) => x)).toEqual([true, false, true, false]); a.stop()
+  })
+  it('nie zwei Durchgänge zugleich ; eine Salve während des Lesens ergibt genau einen mehr', async () => {
+    let zugleich = 0, max = 0, n = 0, frei; const tor = () => new Promise((r) => { frei = r }); const { a, wach } = bau([T('d1', [], ['D1'], ['ta'], async () => { n++; max = Math.max(max, ++zugleich); await tor(); zugleich--; return { D1: { n } } })])
+    const p = a.wecken(); await ruhe(); for (let i = 0; i < 20; i++) await wach('ta'); frei(); await ruhe(); await ruhe(); frei(); await p; await ruhe(); expect([n, max]).toEqual([2, 1]); a.stop()
+  })
+  it('ein Fehler: der alte Stand bleibt, wird mit seiner Uhrzeit genannt und von selbst neu gelesen', async () => {
+    let kaputt = false; const { a, gib, letzte, wach } = bau([T('q', [], ['Q'], ['ta'], async () => { if (kaputt) throw new Error('Failed to fetch'); return { Q: Date.now() } }), T('d1', ['Q'], ['D1'], [], async (K) => ({ D1: { t: K.Q } }))])
+    await a.wecken(); const am = letzte().gelesen; kaputt = true; vi.setSystemTime(am + 60000); await wach('ta')
+    expect(letzte().nichtGelesen.map((x) => x.stand)).toEqual([new Date(am).toISOString(), new Date(am).toISOString()]); expect(letzte().werte.get('D1')).toEqual({ t: am })
+    kaputt = false; const n = gib.mock.calls.length; vi.advanceTimersByTime(WIEDER_MS[0]); await ruhe(); await ruhe(); await ruhe(); expect(gib.mock.calls.length).toBeGreaterThan(n); expect(letzte().nichtGelesen).toEqual([]); expect(letzte().werte.get('D1').t).toBeGreaterThan(am); a.stop(); await ruhe(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('die Bausteine laden nicht: gesagt, ohne Uhrzeit zu erfinden ; der nächste Versuch gelingt', async () => {
+    let da = false; const fehler = vi.spyOn(console, 'error').mockImplementation(() => {}), { a, gib, letzte } = bau([], { teile: async () => { if (!da) throw new Error('chunk'); return { teile: [T('d1', [], ['D1'], [])], fehler: [] } } })
+    await a.wecken(); expect(gib.mock.calls[0][0]).toMatchObject({ gelesen: null, nichtGelesen: [{ was: 'Neue Daten' }] }); da = true; await a.wecken(); expect(letzte().nichtGelesen).toEqual([]); expect(letzte().werte.has('D1')).toBe(true); a.stop(); fehler.mockRestore()
+  })
+})
+
+describe('bühne', () => {
+  const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf' } = {}) {
+    const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzteHolen: W.holen, ursprung: 'https://a.de', wer, ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
+    W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
+  }
+  const L = { d1: 'a', d2: 'b', d3: 'c', gelesen: 11000 }
+  it('Seite und Lesen starten zugleich ; „bereit“ bekommt die letzte Lesung mit ihrer Uhrzeit, dann das Direkte ; danach nur, was neu ist', async () => {
+    const W = welt({ letzte: L }); await W.B.los(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=1' }); expect(W.A.wecken).toHaveBeenCalled(); expect(W.post).toEqual([]); W.G.fortschritt(1, 2); expect(W.b().anteil).toBe(0); W.von('bereit'); expect(W.post.map((d) => d.art)).toEqual(['puls', 'stand']); expect(W.post[1]).toEqual({ von: 'josan-app', art: 'stand', quelle: 'letzte', gelesen: '1970-01-01T00:00:11.000Z', d1: 'a', d2: 'b', d3: 'c', nichtGelesen: [] })
+    W.von('gezeigt'); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
+    W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
+  })
+  it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
+    const W = welt({ letzte: L, k: 'ad' }); await W.B.los(); expect(W.holen).not.toHaveBeenCalled(); W.von('bereit'); expect(W.art('stand')).toEqual([]); W.pass(voll(), 5); expect(W.art('stand')).toHaveLength(1); expect(JSON.stringify(W.post)).not.toMatch(/1\.250/); expect(W.art('stand')[0].d1).toContain('••• €'); W.B.stop()
+    const G = welt({ letzte: null }); await G.B.los(); G.von('bereit'); expect(G.art('stand')).toEqual([]); G.B.stop()   // dasselbe Konto, anderes Profil: nichts von vorher
+  })
+  it('fehlt etwas Nötiges: nichts gesendet, gesagt ; der nächste gute Durchgang öffnet doch ; fehlt es später, bleibt der Stand und nennt es', async () => {
+    const W = welt(), w = voll(); w.delete('Z_kern'); expect(startFehlt(w)).toEqual(['Z_kern']); await W.B.los(); W.von('bereit'); W.pass(w, 5); expect(W.art('stand')).toEqual([]); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'daten' }); expect(W.b().src).toBeTruthy(); W.pass(voll(), 6); expect(W.b().phase).toBe('laden'); W.von('gezeigt'); expect(W.b().phase).toBe('seite')
+    W.G.gib({ gelesen: null, werte: voll(), nichtGelesen: [{ was: 'Neue Daten' }], lesung: null }); expect(W.art('stand').at(-1)).toMatchObject({ gelesen: '1970-01-01T00:00:00.006Z', nichtGelesen: [{ was: 'Neue Daten' }] }); W.B.stop()
+  })
+  const ohne = (k, x) => { const w = voll(x); w.delete('Z_' + k); return w }, d3 = (W) => JSON.parse(W.art('stand').filter((x) => x.d3).at(-1).d3)
+  it('ein Stück fehlt beim Öffnen: die Seite kommt trotzdem, das Stück ist genannt und nie erfunden ; der nächste Durchgang bringt es', async () => {
+    for (const k of STUECKE) {
+      sitzungVergessen(); const W = welt(); await W.B.los(); W.von('bereit'); W.pass(ohne(k), 5); expect(W.art('stand')).toHaveLength(1); expect(W.b().phase).toBe('laden'); expect(W.art('stand')[0].nichtGelesen).toHaveLength(1); expect(W.art('stand')[0].nichtGelesen[0].stand).toBe(undefined)
+      if (k !== 'profil') expect(d3(W)).not.toHaveProperty(k); expect(d3(W).profil.ich).toEqual({ k: 'gf', darf: ['gf'] }); W.pass(voll(), 6); expect(d3(W)[k]).toMatchObject({ n: 'Z_' + k }); expect(W.art('stand').at(-1).nichtGelesen).toEqual([]); W.B.stop()
+    }
+  })
+  it('neu geöffnet und ein Stück fällt aus: sein letzter Wert bleibt mit seiner eigenen Uhrzeit, auch über mehrere Öffnungen ; ein anderes Konto bekommt ihn nie', async () => {
+    const W = welt(); await W.B.los(); W.pass(voll(), 42000); W.B.stop()
+    for (const um of [90000, 95000]) { const X = welt(); await X.B.los(); X.von('bereit'); X.pass(ohne('bew'), um, [{ was: 'Führung an der nächsten Schicht', grund: 'keine Antwort vom Server' }]); expect(d3(X).bew).toEqual({ n: 'Z_bew' }); expect(X.art('stand').at(-1).nichtGelesen).toEqual([{ was: 'Führung an der nächsten Schicht', grund: 'keine Antwort vom Server', stand: '1970-01-01T00:00:42.000Z' }]); X.B.stop() }
+    const Y = welt({ wer: 'konto-2' }); await Y.B.los(); Y.von('bereit'); Y.pass(ohne('bew'), 99000); expect(d3(Y)).not.toHaveProperty('bew'); Y.B.stop()
+  })
+  it('alte Stücke mit Rängen nur, solange die Listen gleich sind: sonst träfen sie die falsche Person ; kein Recht: nichts Altes', async () => {
+    const mit = (w, ma) => w.set('D1', { ma: ma.map((n) => ({ n })), bs: [], o: [] }), G = 'frühere Entscheidungen', K2 = 'Vergleich von Plan und Ergebnis', W = welt(); await W.B.los(); W.von('bereit'); W.pass(mit(voll(), ['A', 'B']), 10000)
+    const alt = '1970-01-01T00:00:10.000Z', ng = [{ was: G, stand: alt }, { was: K2, stand: alt }]; W.pass(mit(voll(), ['A', 'B']), 20000, ng); expect(d3(W)).toHaveProperty('ged'); expect(W.art('stand').at(-1).nichtGelesen).toEqual(ng)
+    W.pass(mit(voll(), ['Neu', 'A', 'B']), 30000, ng); expect(d3(W)).not.toHaveProperty('ged'); expect(d3(W)).toHaveProperty('kom'); expect(W.art('stand').at(-1).nichtGelesen).toEqual([{ was: G }, { was: K2, stand: alt }])
+    W.pass(mit(voll(), ['Neu', 'A', 'B']), 40000, [{ was: K2, grund: 'für dein Profil nicht sichtbar' }]); expect(d3(W)).not.toHaveProperty('kom'); expect(d3(W)).toHaveProperty('ged'); W.B.stop()
+  })
+  it('Puls: alle 20 s und bei jeder Änderung der Verbindung', async () => {
+    const W = welt(); await W.B.los(); W.von('bereit'); await ruhe(); const n = W.art('puls').length; vi.advanceTimersByTime(PULS_MS * 3); expect(W.art('puls').length).toBe(n + 3); W.netz = 'unterbrochen'; W.HO.zustand(); expect(W.art('puls').at(-1)).toMatchObject({ verbunden: false, laeuft: false }); W.B.stop()
+  })
+  it('wieder geöffnet: sofort der letzte Stand dieser Sitzung, aber nie der eines anderen Kontos', async () => {
+    const W = welt(); await W.B.los(); W.pass(voll(), 42000); W.B.stop(); const X = welt(); await X.B.los(); X.von('bereit'); expect(X.art('stand')[0]).toMatchObject({ quelle: 'letzte', gelesen: '1970-01-01T00:00:42.000Z' }); expect(X.A.wecken).not.toHaveBeenCalled(); X.von('gezeigt'); expect(X.A.wecken).toHaveBeenCalledTimes(1); X.B.stop(); const Y = welt({ wer: 'konto-2' }); await Y.B.los(); Y.von('bereit'); expect(Y.art('stand')).toEqual([]); Y.B.stop()
+  })
+  it('ein Weg geht einmal zur Seite: nichts bei „kein Wechsel“ oder „nicht gelesen“, und nach dem Neuladen kein zweites Mal', async () => {
+    const W = welt(), l = [{ id: 'fuhrpark:1', von: 'fuhrpark', name: 'x', bruecken: ['fahrzeug'], orte: [], text: 'x', art: 'zu' }]; await W.B.los(); W.von('bereit')
+    W.G.gibWege({ um: 'a', l: [], basis: {}, nichtGelesen: null }); W.G.gibWege({ um: 'b', l, basis: {}, nichtGelesen: 'nicht gelesen' }); W.G.gibWege(null); expect(W.art('wege')).toHaveLength(0)
+    W.G.gibWege({ um: 'c', l, basis: { geheim: 1 }, nichtGelesen: null }); expect(W.art('wege').map((x) => x.wege)).toEqual([{ um: 'c', l }]); W.von('bereit'); expect(W.art('wege')).toHaveLength(1)
+  })
+  it('Übergabe: einmal mit Bewegung, nach einem Neuladen nur noch, wo sie liegt', async () => {
+    const W = welt(), d = { gelesen: 'x', nichtGelesen: [], hand: [{ id: 'v', von: 'a', nach: 'b' }] }; await W.B.los(); W.von('bereit'); W.G.gibDran({ dran: d, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toHaveLength(1); W.von('bereit'); W.pass(voll(), 9); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.G.gibDran({ dran: { ...d, nichtGelesen: ['Aufgaben'] }, faelle: [] }); expect(W.art('dran').at(-1).dran.h).toEqual([]); W.B.stop()
+  })
+  it('zurück, neu lesen ; Seite nicht im Build oder stumm: gesagt ; ein Fehler vor dem ersten Bild: gesagt, danach redet die Seite selbst', async () => {
+    const still = vi.spyOn(console, 'error').mockImplementation(() => {}), W = welt({ letzte: L }); await W.B.los(); W.B.geladen(W.el); expect(W.b().phase).toBe('laden'); W.von('zurueck'); expect(W.zu).toHaveBeenCalledTimes(1); const n = W.A.wecken.mock.calls.length; W.von('lesen'); expect(W.A.wecken.mock.calls.length).toBe(n + 1); W.von('fehler', { grund: 'x' }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'start' }); W.von('gezeigt'); W.von('fehler', { grund: 'y' }); expect(W.b().phase).toBe('seite')
+    W.B.geladen({ contentWindow: {} }); expect(W.b()).toMatchObject({ phase: 'fehler', grund: 'seite', src: null }); W.B.stop(); const X = welt(); await X.B.los(); vi.advanceTimersByTime(GEDULD_MS); expect(X.b()).toMatchObject({ phase: 'fehler', grund: 'seite' }); X.B.stop(); still.mockRestore()
+  })
+})
+
+describe('ringsum: Kopfzeilen und Service Worker', () => {
+  it('nur direkt.html und stadt.html dürfen gerahmt werden, und nur von uns ; die abgelegte Seite (h95) bleibt streng', () => {
+    const h = lies('public/_headers'), b = h.split(/\n(?=\/)/).map((x) => x.split('\n').filter((z) => z && !z.startsWith('#'))), alle = b.find((x) => x[0] === '/*').join('\n')
+    expect(alle).toMatch(/frame-ancestors 'none'/); expect(alle).toMatch(/X-Frame-Options: DENY/)
+    const offen = b.filter((x) => x.some((z) => /frame-ancestors 'self'/.test(z))); expect(offen.map((x) => x[0])).toEqual(['/planspiel-fassung/direkt*', '/planspiel-fassung/stadt*'])
+    for (const x of offen.map((y) => y.join('\n'))) { expect(x).toMatch(/! Content-Security-Policy\n/); expect(x).toMatch(/! X-Frame-Options\n/); expect(x).toMatch(/connect-src 'self';/); expect(x).toMatch(/X-Frame-Options: SAMEORIGIN/) }
+    expect(h.match(/X-Frame-Options: SAMEORIGIN/g).length).toBe(2)
+  })
+  it('sw.js fasst die direkte Seite nicht an: keine Antwort, nichts abgelegt ; andere Seiten wie gestern', () => {
+    const H = {}, ablage = vi.fn(), ctx = { self: { addEventListener: (t, f) => { (H[t] = H[t] || []).push(f) }, location: { origin: 'https://a.de', href: 'https://a.de/sw.js' }, registration: {}, clients: {} }, caches: { open: async () => ({ put: ablage }), match: async () => undefined, keys: async () => [] }, fetch: async () => new Response('x', { headers: { 'content-type': 'text/html' } }), URL, Response, Request, Set, Map, Promise, setTimeout, clearTimeout, console, Date }
+    ctx.globalThis = ctx; vm.createContext(ctx); vm.runInContext(lies('public/sw.js'), ctx); const ruf = (p) => { const respondWith = vi.fn((x) => { Promise.resolve(x).catch(() => {}) }); for (const f of H.fetch) f({ request: { method: 'GET', url: 'https://a.de' + p, headers: { get: () => null }, mode: 'navigate' }, respondWith, waitUntil: () => {} }); return respondWith.mock.calls.length }
+    for (const p of ['direkt.html?n=1', 'direkt', 'stadt.html', 'stadt', 'direkt-0a1b2c3d.js', 'buehne-0a1b2c3d.js']) expect(ruf('/planspiel-fassung/' + p), p).toBe(0);   // die abgelegte Seite (h95) hat ihre eigenen Regeln : planspiel-fassung-1223/passage-und-seite.test.js
+    expect(ruf('/mein_zwilling')).toBe(1); expect(ruf('/planspiel-fassung-laden')).toBe(1)
+  })
+})
