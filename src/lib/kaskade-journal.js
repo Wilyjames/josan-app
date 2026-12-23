@@ -161,14 +161,14 @@ async function journalSchreiben(wandeln) {
 /** Range la liste : les ouvertes d'abord (elles sont le sujet), puis les
  *  KASKADE_JOURNAL_ARCHIV dernières fermées. */
 const beschneiden = (liste) => {
-  const offen = liste.filter((e) => e && e.offen);
+  const offen = liste.filter((e) => e && (e.offen || e.sperrt));   // 23.12 : `sperrt` garde la borne contre un second décalage (absichtBeilegen, fin du fichier)
   // S066-4 — « LES VINGT DERNIERES » SE COMPTAIT PAR POSITION, PAS PAR DATE.
   // `absichtSchliessen` remplace l'entree EN PLACE (l.275) : une intention
   // ouverte depuis longtemps, puis fermee, reste a sa vieille place et tombe
   // du bord au premier rangement — pendant que vingt fermetures plus anciennes
   // restent. L'archive se range donc par instant de FERMETURE ; ce qui n'en a
   // pas garde l'ordre d'arrivee, derriere.
-  const zu = liste.filter((e) => e && !e.offen)
+  const zu = liste.filter((e) => e && !e.offen && !e.sperrt)
     .map((e, i) => [e, i])
     .sort((a, b) => {
       const ta = Date.parse((a[0] && a[0].beendetAm) || "") , tb = Date.parse((b[0] && b[0].beendetAm) || "");
@@ -510,3 +510,40 @@ function nachAnlage(a, b) {
   return a[1] - b[1];
 }
 export const _beschneidenFuerBank = (liste) => beschneiden(liste);
+
+// ============================================================
+//  23.12.2026 — UNE INTENTION SE BEILEGT PAR UN CONSTAT, JAMAIS PAR FORCE.
+//  `absichtSchliessen` ne ferme que si toutes les branches sont faites : une
+//  suppression interrompue dont il ne reste RIEN à faire (la Baustelle est
+//  partie, ou elle est restée entière) gardait donc son avis pour toujours.
+//  Ici elle se ferme en DISANT son issue : `ausgang` (l'un des trois),
+//  `beendetWeil`, `beendetVon`. Les branches gardent leurs marques telles
+//  quelles : rien n'est déclaré fait qui ne l'est pas, rien n'est effacé.
+//  · `stand` : l'entrée telle qu'elle a été jugée. Si le journal a bougé
+//    entre-temps (un geste vient de repartir), rien ne se ferme.
+//  · `sperrt` : la Baustelle reste au plan alors que des Chats ou des
+//    Positionen sont déjà décalés. L'entrée fermée continue de retenir une
+//    seconde suppression (incident du 06.11.) et ne tombe pas de l'archive.
+// ============================================================
+export const KASKADE_AUSGAENGE = Object.freeze(["erledigt", "bleibt", "behalten"]);
+/** L'empreinte d'une entrée jugée. */
+export const kaskadeEintragStand = (e) => JSON.stringify([e && e.id, !!(e && e.offen), (e && e.versuche) || 0, (e && e.letzterVersuchAm) || null,
+  +(e && e.wiederaufnahmen) || 0, (e && e.zweige) || [], (e && e.erledigt) || {}, (e && e.fehler) || {}]);
+export async function absichtBeilegen(id, { ausgang = null, weil = null, wer = null, stand = null, sperrt = false } = {}) {
+  const kid = clean(id);
+  if (!kid || !KASKADE_AUSGAENGE.includes(ausgang) || !clean(weil) || !stand) return null;
+  const jetzt = new Date().toISOString();
+  return journalSchreiben((alt) => {
+    const vorhanden = alt.find((e) => e && e.id === kid && e.offen) || null;
+    if (!vorhanden || kaskadeEintragStand(vorhanden) !== stand) return [null, null];
+    const eintrag = { ...vorhanden, offen: false, beendetAm: jetzt, ausgang, beendetWeil: clean(weil), beendetVon: clean(wer) || null, ...(sperrt ? { sperrt: true } : {}) };
+    return [beschneiden(alt.map((e) => (e === vorhanden ? eintrag : e))), eintrag];
+  });
+}
+/** Les fermées qui retiennent encore (`sperrt`), sous leur id d'origine. */
+export async function sperrendeAbsichten(art = null) {
+  const a = clean(art);
+  return (await journalListe()).filter((e) => e && !e.offen && e.sperrt && (!a || e.art === a)).map((e) => ({ ...e, id: e.archivVon || e.id }));
+}
+/** Un geste de cette page joue-t-il cette cascade en ce moment ? */
+export const kaskadeLaeuftGerade = (id, jetzt = Date.now()) => { const t = hierLaufend.get(clean(id)); return t != null && t <= jetzt && jetzt - t < HIER_LAUFEND_MAX_MS; };

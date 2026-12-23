@@ -424,10 +424,11 @@ describe("n°454 · la reprise d'une cascade infermable repartait à chaque ouve
     const LEISTE = nu(readFileSync(new URL("../../components/OfflineLeiste.jsx", import.meta.url), "utf8"));
     const effekt = (LEISTE.match(/useEffect\(\(\) => \{\s*if \(modus\(\) !== "team"\) return undefined;[\s\S]*?\}, \[\]\);/) || [""])[0];
     expect(effekt, "l'effet de montage existe").not.toBe("");
-    expect(effekt, "il LIT les cascades ouvertes").toMatch(/offeneKaskadenHinweise\(\)/);
+    expect(effekt, "il fait relire les faits, après la fenêtre de chargement (23.12.2026)").toMatch(/loeschResteKlaeren\(\)[\s\S]*?\}, 12000\)/);
     expect(effekt, "il ne rejoue plus rien").not.toMatch(/Wiederaufnehm|Wiederaufnahme|kaskadenGeste|kaskadenVormerken/);
     expect(effekt, "le retour du réseau relit l'avis").toMatch(/addEventListener\("online"/);
-    expect(LEISTE, "la reprise ne part que du bouton de l'avis").toMatch(/onClick=\{\(\) => \{[^}]*kaskadePruefen\(/);
+    expect(LEISTE, "aucune reprise dans la barre").not.toMatch(/Wiederaufnehm/);
+    expect(nu(readFileSync(new URL("../../components/LoeschResteKarte.jsx", import.meta.url), "utf8")), "la reprise ne part que du bouton de la ligne").toMatch(/onClick=\{\(\) => fertigLoeschen\(/);
 
     const MAIN = nu(readFileSync(new URL("../../main.jsx", import.meta.url), "utf8"));
     expect(MAIN, "la fenêtre de chargement s'ouvre au démarrage").toMatch(/bewaffneLadewache\(\)/);
