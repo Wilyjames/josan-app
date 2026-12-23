@@ -9,7 +9,8 @@ export function zurueckGeste({ offen, fenster = typeof window !== "undefined" ? 
   const h = fenster && fenster.history;
   if (!offen || !h || typeof h.pushState !== "function") return () => {};
   const marke = "team-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
-  try { h.pushState({ ...(h.state || {}), maTeamFaden: marke }, ""); } catch { return () => {}; }
+  // revenu de « Mein digitaler Zwilling » : l'entrée de la même conversation est encore là, on la reprend au lieu d'en poser une seconde
+  try { h[h.state && h.state.maTeamFaden && typeof h.replaceState === "function" ? "replaceState" : "pushState"]({ ...(h.state || {}), maTeamFaden: marke }, ""); } catch { return () => {}; }
   const an = () => { const st = h.state; if (st && st.maTeamFaden === marke) return; schliessen(); };
   fenster.addEventListener("popstate", an);
   return () => {
