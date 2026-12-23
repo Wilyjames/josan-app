@@ -16,12 +16,12 @@ import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { maByName } from "../../lib/lohn.js";
 import { txt, klein, nurZeichen, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten } from "./handelnBueroHilfe.js";
-import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js";
+import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
 /** Porte de l'aller → porte du retour (auftragLauf.js, WIDERRUF). */
-export const BUERO_ZURUECK = Object.freeze({ bittenStellen: "bittenZurueck", lnAnmahnen: "lnAnmahnenZurueck", aufgabeAnlegen: "aufgabeWeg", aufgabeFrist: "aufgabeFristZurueck", abteilungFragen: "abteilungFragenZurueck", fahrzeugPeriode: "fahrzeugPeriodeWeg", ...MEHR_ZURUECK });
+export const BUERO_ZURUECK = Object.freeze({ bittenStellen: "bittenZurueck", lnAnmahnen: "lnAnmahnenZurueck", aufgabeAnlegen: "aufgabeWeg", aufgabeFrist: "aufgabeFristZurueck", abteilungFragen: "abteilungFragenZurueck", fahrzeugPeriode: "fahrzeugPeriodeWeg", ...MEHR_ZURUECK, ...DRITTE_ZURUECK });
 
 // ---- les gestes --------------------------------------------------------------
 /** Demandes par personne : le moteur de S6 (`bittenBauen`), la porte des Anforderungen. */
@@ -174,7 +174,7 @@ const GESTEN = Object.freeze([
   { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:weise|gib|teile)\b.*\b(?:fahrzeug|auto|wagen|transporter|bus)\b/iu, lesen: fahrzeugLesen },
   { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: rueckgabeLesen },
   { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, lesen: besatzungLesen },
-  ...GESTEN_MEHR,
+  ...GESTEN_MEHR, ...GESTEN_DRITTE,
 ]);
 
 /** Sans nom, ces gestes écrivent à toutes les personnes concernées : un nom pas reconnu y arrête l'ordre. */
@@ -216,7 +216,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
   return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
 }
-const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR,
+const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE,
   ist: () => stand("state:ist"), ln: () => stand("state:ln"),
   todos: async (drole) => { const { koordinationRepository } = await import("../koordination/repository.js"); const s = await koordinationRepository.uebersicht({ drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; },
 });
@@ -230,7 +230,7 @@ export function mitBueroTueren(tueren) {
   const koord = async () => (await import("../koordination/repository.js")).koordinationRepository;
   const fuhr = async () => (await import("../fuhrpark/repository.js")).fuhrparkRepository;
   return {
-    ...tueren, ...mehrTueren(),
+    ...tueren, ...mehrTueren(), ...dritteTueren(),
     [BUERO_TUER.BITTEN]: async ({ bitten: l = [] } = {}) => {
       const { bittenSenden } = await import("../planenSmart/gemeinsam/bitte.js"); const repo = await anf(); const neu = [];
       const r = await bittenSenden(l, async (a) => { const x = await repo.stellen(a); if (!(x && x.neu === false)) neu.push(a.id); return x; });

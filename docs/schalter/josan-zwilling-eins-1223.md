@@ -29,6 +29,9 @@ Migrations à poser AVANT la clé, dans l'ordre : `20261223300000`, `301000`, `3
 - « Erinnere mich … », « Sag mir, wenn der LN … da ist » : le serveur veille toutes les 5 minutes et sonne une fois.
 - Une question à un autre profil : une seule réponse gagne ; elle revient dans la Lage de qui demandait.
 - Dix-huit gestes du bureau (`handelnBuero.js`, `handelnBueroMehr.js`) : la carte montre qui et quoi avant le oui. Argent, congé, maladie, matériel : Josan montre les faits et ouvre l'écran.
+- Neuf de plus (`handelnBueroDritte.js`) : Fahrt bestätigen, Wochenziel, Maßnahme, Schulung, Unterweisung, Ausgabe, Bedarf, Wochenbericht, Einladung. Tous ont un retour, sauf l'Einladung : l'e-mail est parti, la carte le dit avant le oui.
+- Au départ, « Aufgabe zuweisen » et « Fahrzeug zuordnen » sont à la Stufe 1 : Josan ouvre l'écran, il n'écrit pas. La Geschäftsführung les monte à 3 dans la Zwilling-Steuerung. Fahrt bestätigen suit sa propre ligne (« Fahrt anlegen aus erkanntem Vorschlag »).
+- Essai dans l'app entière : `scripts/josan-handeln-1223/app-bank.mjs`.
 - Ces ordres se comprennent en six langues (`handelnSprachen.js`). Un nom inconnu arrête l'ordre.
 - « Sag mir, wenn … » veille aussi sur une Bestätigung, un Nachweis, un TÜV et le Mindestbestand (304000).
 - Un ordre exécuté, et son retour, entrent dans ENTSCHIEDEN.

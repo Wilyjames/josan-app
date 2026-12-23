@@ -95,12 +95,12 @@ async function abweichungLesen(o) {
 }
 
 // ---- 6 à 9. les faits d'abord, la décision dans l'écran -------------------------------
-/** Les Schichten d'une personne dans une période, dans les semaines chargées. */
-function schichten(o, name, von, bis) {
-  const l = []; for (const w of (o.welt && o.welt.data && o.welt.data.weeks) || []) for (const e of weekEinsaetze(w)) { const d = dayDate(w.monday, e.tag); const t = d ? isoDay(d) : ""; if (t >= von && t <= bis && klein(e.name) === klein(name)) l.push({ t, ort: txt(e.baustelle) || txt(e.kunde) }); }
+/** Les Schichten d'une personne (`null` : de tout le monde) dans une période, dans les semaines chargées. */
+export function schichten(o, name, von, bis) {
+  const l = []; for (const w of (o.welt && o.welt.data && o.welt.data.weeks) || []) for (const e of weekEinsaetze(w)) { const d = dayDate(w.monday, e.tag); const t = d ? isoDay(d) : ""; if (t >= von && t <= bis && (name === null ? txt(e.name) : klein(e.name) === klein(name))) l.push({ t, ort: txt(e.baustelle) || txt(e.kunde), name: txt(e.name), status: e.status || "" }); }
   return l.sort((a, b) => a.t.localeCompare(b.t));
 }
-const schichtZeile = (l) => ["Schichten in dieser Zeit", l.length ? `${l.length}: ${kurz(l.map((x) => [anzeigeTag(x.t), x.ort].filter(Boolean).join(", ")))}` : "keine in den geladenen Wochen"];
+export const schichtZeile = (l) => ["Schichten in dieser Zeit", l.length ? `${l.length}: ${kurz(l.map((x) => [anzeigeTag(x.t), x.ort].filter(Boolean).join(", ")))}` : "keine in den geladenen Wochen"];
 async function tankLesen(o) {
   const q = wissen(o, "r_kraftstoff"); if (!q || !Array.isArray(q.anfragen)) return { halt: "Die Tankanfragen sind nicht gelesen." }; const p = person(o); if (p.halt) return p;
   const name = (a) => txt(a.name || a.maName) || txt((maVon(o.welt).find((m) => txt(m.id) === txt(a.maId)) || {}).name); const l = q.anfragen.filter((a) => a && a.status === "eingereicht" && (!p.person || txt(a.maId) === p.person.maId || klein(name(a)) === klein(p.person.name))).sort((a, b) => txt(a.createdAt).localeCompare(txt(b.createdAt)));

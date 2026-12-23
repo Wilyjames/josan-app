@@ -85,6 +85,15 @@ const S = Object.freeze({
   },
 });
 
+/** Les neuf derniers gestes (handelnBueroDritte.js) : verbe et objet, par langue. */
+const D = Object.freeze({
+  fr: { ja: "(?:confirmez?|validez?)", fahrt: "(?:trajet|covoiturage|voyage)", setzen: "(?:fixez?|definis(?:sez)?|mets|mettez)", ziel: "objectif (?:de (?:la )?semaine|hebdomadaire)", mass: "(?:mesure|action)s?(?: correctives?)?", schulung: "formations?", weisen: "(?:attribuez?|assignez?|affectez?|ajoutez?|inscris|inscrivez)", unterw: "instructions?(?: obligatoires?)?|consignes(?: obligatoires)?", ausgabe: "(?:sortie|remise)(?: de materiel)?", bedarf: "besoins?", schreiben: "(?:creez?|redigez?|ecris|ecrivez|etablis(?:sez)?|envoyez?|fais|faites)", bericht: "rapport (?:de (?:la )?semaine|hebdomadaire)", laden: "invitez?", app: "app(?:li(?:cation)?)?|josan" },
+  en: { ja: "(?:confirm|approve)", fahrt: "(?:trip|ride|carpool|drive)", setzen: "(?:set|define)", ziel: "(?:weekly goal|weekly target|goal (?:for|of) the week)", mass: "(?:corrective )?(?:measures?|actions?)", schulung: "(?:training|course)s?", weisen: "(?:assign|give|add)", unterw: "(?:mandatory |safety )?(?:instructions?|briefings?)", ausgabe: "(?:material )?(?:issue|handout)", bedarf: "(?:demand|need|requirement)s?", schreiben: "(?:create|write|send|make|prepare)", bericht: "weekly report", laden: "invite", app: "app|josan" },
+  tr: { ja: "onayla", fahrt: "(?:yolculug\\w*|sefer\\w*|arac paylasim\\w*)", setzen: "(?:belirle\\w*|koy\\w{0,3})", ziel: "hafta(?:lik|nin) hedef\\w*", mass: "onlem\\w*|tedbir\\w*", schulung: "egitim\\w*|kurs\\w*", weisen: "(?:ata\\w{0,3}|ver\\w{0,3}|ekle\\w*)", unterw: "zorunlu (?:talimat|bilgilendirme|egitim)\\w*", ausgabe: "malzeme (?:cikis|teslim|dagitim)\\w*", bedarf: "ihtiyac\\w*", schreiben: "(?:olustur\\w*|yaz\\w{0,3}|hazirla\\w*|gonder\\w*)", bericht: "haftalik rapor\\w*", laden: "davet et\\w*", app: "uygulama\\w*|app\\w*|josan\\w*" },
+  pl: { ja: "(?:potwierdz|zatwierdz)", fahrt: "(?:przejazd\\w*|wspolny przejazd|jazd\\w*)", setzen: "(?:ustaw|ustal|wyznacz)", ziel: "cel\\w* (?:tygodni\\w*|na tydzien)", mass: "(?:srodk\\w*|dzialani\\w*)(?: naprawcz\\w*| koryguj\\w*)?", schulung: "szkoleni\\w*|kurs\\w*", weisen: "(?:przydziel|przypisz|dodaj)", unterw: "(?:obowiazkow\\w* )?instruktaz\\w*|obowiazkow\\w* szkoleni\\w*", ausgabe: "wydani\\w*(?: materia\\w*)?", bedarf: "zapotrzebowani\\w*", schreiben: "(?:utworz|napisz|sporzadz|wyslij|przygotuj)", bericht: "raport\\w* tygodniow\\w*|tygodniow\\w* raport\\w*", laden: "zapros", app: "aplikacj\\w*|app|josan" },
+  ro: { ja: "(?:confirma|aproba)", fahrt: "(?:cursa|cursei|drumul|calatori\\w*)", setzen: "(?:seteaza|stabileste|fixeaza)", ziel: "(?:obiectiv\\w*|tint\\w*) (?:saptaman\\w*|de saptamana)", mass: "masur\\w*(?: corectiv\\w*)?", schulung: "(?:curs(?!a|ei)\\w*|instruir\\w*|formar\\w*)", weisen: "(?:atribuie|repartizeaza|adauga|da(?:-i)?)", unterw: "instructaj\\w*(?: obligator\\w*)?|instruiri\\w* obligator\\w*", ausgabe: "(?:eliberar\\w*|predar\\w*|iesir\\w*)(?: de material\\w*| materialel\\w*)?", bedarf: "necesar\\w*|nevo\\w*", schreiben: "(?:creeaza|scrie|fa|intocmeste|trimite|pregateste)", bericht: "raport\\w* saptamanal\\w*", laden: "invita", app: "aplicati\\w*|app|josan" },
+});
+
 /** Les services, dans les cinq langues ; le mot allemand que `abteilungIm` lit. */
 const ABTEILUNG = Object.freeze([
   ["Lohnbuchhaltung", "paie|service (?:de la )?paie|comptabilite salaires|payroll(?: department)?|wages department|bordro\\w*|maas birim\\w*|(?:dzial\\w* )?plac\\w*|kadr\\w* i plac\\w*|salarizar\\w*"], ["Verwaltung", "administration|admin department|yonetim\\w*|idar\\w+|administracj\\w+|administrati\\w+"],
@@ -158,11 +167,11 @@ const abteilungNehmen = (b) => { for (const [de, q] of ABTEILUNG) if (b.nimm(q))
  */
 export function satzAufDeutsch(roh, { namen = [], orte = [] } = {}) {
   const s = txt(roh); if (s.length < 6 || s.length > 600) return null;
-  for (const [sprache, L] of Object.entries(S)) { const r = lesen(s, L, namen, orte); if (r) return { satz: txt(r.satz).replace(/ ([:,])/g, "$1"), sprache, unklar: r.unklar || [] }; }
+  for (const [sprache, L] of Object.entries(S)) { const r = lesen(s, L, namen, orte, sprache); if (r) return { satz: txt(r.satz).replace(/ ([:,])/g, "$1"), sprache, unklar: r.unklar || [] }; }
   return null;
 }
 
-function lesen(s, L, namen, orte) {
+function lesen(s, L, namen, orte, sprache) {
   const i = s.search(/ ?:(?!\d)/u); const kopf = i > 0 ? s.slice(0, i) : s; const text = i > 0 ? txt(s.slice(s.indexOf(":", i) + 1)) : "";
   const neu = () => blatt(kopf); let b = neu(), m;
   const offen = (x) => { const k = KENN.exec(x.o); const kz = k ? txt(k[0]).toUpperCase() : ""; if (k) x.weg(k); const ort = namenNehmen(x, orte), wer = namenNehmen(x, namen); return { kz, ort, wer, ziel: [...ort, ...wer].join(", ") }; };
@@ -216,6 +225,18 @@ function lesen(s, L, namen, orte) {
     b.weg(nz.v); b.weg(nz.o); let grund = text; const w = b.find(L.weil); if (!grund && w) { grund = txt(b.o.slice(w.index + w[0].length)); b = blatt(b.o.slice(0, w.index)); }
     return { satz: `Lehn die Aufgabe ${txt(b.o).replace(/^(?:la|le|the|sarcina)\s+/iu, "").replace(/["„“”»«,]/gu, "")} ab${grund ? `: ${grund}` : ""}` };
   }
+  // ---- les neuf derniers gestes ----
+  const G = D[sprache]; const kein = (x) => x.replace(/^[,;\s]+|[.,;\s]+$/gu, "");
+  const teil = (t) => { const x = blatt(t); const wer = namenNehmen(x, namen), z = zeiten(x, L); return { wer, z, rest: kein(txt(x.o.replace(/\s+([,;])/gu, "$1").replace(/(?:[,;]\s*)+/gu, ", ").replace(new RegExp(`(?:^|\\s)(?:${L.fuell})\\s*$`, "iu"), ""))) }; };
+  b = neu(); m = passt(b, L, G.weisen, G.unterw); if (m && !b.find(L.aufgabe)) { b.weg(m.v); b.weg(m.o); const x = offen(b); return { satz: `Weise ${x.wer.join(", ")} die Pflichtunterweisungen zu`, unklar: x.wer.length ? [] : reste(b, L).filter((w) => /^\p{Lu}/u.test(w)) }; }
+  b = neu(); m = passt(b, L, G.laden, G.app); if (m) { b.weg(m.v); b.weg(m.o); const x = offen(b); return { satz: `Lade ${x.wer.join(", ")} zur App ein`, unklar: x.wer.length ? [] : reste(b, L).filter((w) => /^\p{Lu}/u.test(w)) }; }
+  b = neu(); m = passt(b, L, G.schreiben, G.bericht); if (m) { b.weg(m.v); b.weg(m.o); return { satz: `Erstell den Wochenbericht ${zeiten(b, L).zeit}${text ? `: ${text}` : ""}` }; }
+  b = neu(); m = passt(b, L, `${G.setzen}|${L.eintragen}`, G.ziel); if (m) { b.weg(m.v); b.weg(m.o); const an = abteilungNehmen(b); return { satz: `Setz das Wochenziel ${zeiten(b, L).zeit}${an ? ` für ${an}` : ""}${text ? `: ${text}` : ""}` }; }
+  b = neu(); m = passt(b, L, G.ja, G.fahrt); if (m) { b.weg(m.v); b.weg(m.o); const x = offen(b); const z = zeiten(b, L); return { satz: `Bestätige die Fahrt${x.wer.length ? ` von ${x.wer.join(", ")}` : ""}${x.ort.length ? ` nach ${x.ort.join(", ")}` : ""} ${z.zeit}`, unklar: x.wer.length || x.ort.length ? [] : reste(b, L).filter((w) => /^\p{Lu}/u.test(w)) }; }
+  b = neu(); m = passt(b, L, L.vorbereiten, G.ausgabe); if (m) { const x = blatt(text || kopf); if (!text) { const y = passt(x, L, L.vorbereiten, G.ausgabe); x.weg(y.v); x.weg(y.o); } const ort = namenNehmen(x, orte), wer = namenNehmen(x, namen), z = zeiten(x, L); return { satz: `Bereite die Ausgabe vor: ${reste(x, L).join(" ")}${wer.length ? ` für ${wer.join(", ")}` : ""}${ort.length ? ` in ${ort.join(", ")}` : ""} ${z.zeit}` }; }
+  b = neu(); m = passt(b, L, L.eintragen, G.mass); if (m) { b.weg(m.v); b.weg(m.o); const x = offen(b); const t = teil(text); return { satz: `Lege eine Maßnahme zu ${x.ort.join(", ") || kein(txt(b.o))} an${t.rest ? `: ${[t.rest, ...t.wer, t.z.frist ? `bis ${t.z.frist}` : ""].filter(Boolean).join(", ")}` : ""}` }; }
+  b = neu(); m = passt(b, L, L.eintragen, G.schulung); if (m) { b.weg(m.v); b.weg(m.o); const x = offen(b); const z = zeiten(b, L); const t = blatt(text); const zt = zeiten(t, L); const rest = kein(txt(t.o)); return { satz: `Lege eine Schulung für ${x.wer.join(", ")} ${z.zeit} an${rest ? `: ${rest}${zt.zeit ? `, ${zt.zeit}` : ""}` : ""}`, unklar: x.wer.length ? [] : reste(b, L).filter((w) => /^\p{Lu}/u.test(w)) }; }
+  b = neu(); m = passt(b, L, L.eintragen, G.bedarf); if (m) { b.weg(m.v); b.weg(m.o); const x = offen(b); const t = blatt(text); const zt = zeiten(t, L); const frist = zt.frist || zeiten(b, L).frist; const rest = kein(txt(t.o)); return { satz: `Lege den Bedarf für ${x.ort.join(", ")} an${rest ? `: ${rest}${frist ? `, bis ${frist}` : ""}` : ""}` }; }
   b = neu(); const ab = passt(b, L, L.eintragen, L.abw); if (ab) { b.weg(ab.v); b.weg(ab.o); return { satz: `Erfass eine Abweichung zu ${offen(b).ort.join(", ")}${text ? `: ${text}` : ""}` }; }
   b = neu(); const kr = passt(b, L, L.eintragen, L.krank); if (kr) { b.weg(kr.v); b.weg(kr.o); const x = offen(b); return { satz: `Trag eine Krankmeldung für ${x.wer.join(", ")} ein, ${zeiten(b, L).zeit}` }; }
   b = neu(); const we = passt(b, L, L.eintragen, L.werkstatt); if (we) { b.weg(we.v); b.weg(we.o); const x = offen(b); return { satz: `Lege einen Werkstatt-Termin für ${x.kz} ${zeiten(b, L, { uhr: true }).zeit} an${text ? `: ${text}` : ""}` }; }
