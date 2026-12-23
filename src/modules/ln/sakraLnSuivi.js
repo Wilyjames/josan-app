@@ -79,6 +79,8 @@ export const SUIVI_STIL = `.ln-suivi{display:grid;gap:var(--sp-3);min-width:0;te
 .ln-suivi-zeile+.ln-suivi-zeile{border-top:1px solid var(--linie-weich)}
 .ln-suivi-zeilen{padding-bottom:var(--sp-2)}
 .ln-suivi-tx{flex:1;min-width:0;display:grid;gap:2px}
+.ln-suivi-zeile>.ln-suivi-tx{flex:1 1 9rem}
+.ln-suivi-zeile>.mx-mini{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
 .ln-suivi-tx b{font-size:var(--mx-fs-lg);font-weight:var(--mx-fw-stark);line-height:1.25}
 .ln-suivi-tx small{color:var(--tx-muted);font-size:var(--mx-fs-sm);line-height:1.35;overflow-wrap:anywhere}
 .ln-suivi-ri{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--st-warn-fl);color:var(--st-warn)}

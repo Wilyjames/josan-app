@@ -1,11 +1,11 @@
 import { uebergabeNochUnterwegs } from "../material/logic.js";
 // Le salut et les initiales de l'en-tête MA (MaKopf).
 // Salut : après la Schicht « Gute Arbeit » (heute-nach.png), sinon selon l'heure — les mots déjà
-// traduits de la maison (Schöne Nacht / Guten Morgen / Hallo / Guten Tag / Guten Abend).
+// traduits de la maison (Schöne Nacht / Guten Morgen / Guten Tag / Guten Abend) ; « Hallo » de 11 à 14 h retiré le 23.12.2026 : les autres écrans disaient « Guten Tag » à la même minute.
 export function kopfGruss(jetzt = new Date(), phase = null) {
   if (phase === "nach") return "Gute Arbeit";
   const h = jetzt.getHours();
-  return h < 5 ? "Schöne Nacht" : h < 11 ? "Guten Morgen" : h < 14 ? "Hallo" : h < 18 ? "Guten Tag" : "Guten Abend";
+  return h < 5 ? "Schöne Nacht" : h < 11 ? "Guten Morgen" : h < 18 ? "Guten Tag" : "Guten Abend";
 }
 
 /** « MA-13 » → « 13 » (palette) ; « Mitarbeiter 114 » → « FN » ; « Dorian » → « D ». */

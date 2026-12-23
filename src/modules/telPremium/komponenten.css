@@ -96,6 +96,19 @@
     letter-spacing: 0;
     padding: var(--tp-s3) var(--tp-s4);
   }
+  /* CSS-TELEFON 23.12 : seuls l'icône et le titre portaient leur marge ; tout ce qui passait à la ligne (boutons, pastilles,
+     listes) collait au bord de la carte, et les boutons descendaient en escalier (marges de .sec-h button). L'en-tête porte
+     la marge, l'icône et les gestes n'en ajoutent plus. */
+  html[data-tel-premium] .shell .sec > .sec-h.sec-h {
+    padding: var(--tp-s1) var(--tp-s4) var(--tp-s2);
+    column-gap: var(--tp-s2);
+    row-gap: var(--tp-s2);
+  }
+  html[data-tel-premium] .shell .sec > .sec-h.sec-h > .sec-n { padding-left: 0; padding-right: 0; }
+  html[data-tel-premium] .shell .sec > .sec-h.sec-h > .sec-t { padding-inline: var(--tp-s1) 0; }
+  html[data-tel-premium] .shell .sec > .sec-h.sec-h > .grow:empty { display: none; }
+  html[data-tel-premium] .shell .sec > .sec-h.sec-h > :not(.sec-n, .sec-t) { margin: 0 !important; } /* !important : quatorze boutons portent leur marge en ligne (style) */
+  html[data-tel-premium] .shell .sec > .sec-h.sec-h > .sec-act { padding: 0; }
   html[data-tel-premium] .sec-h .linkbtn {
     color: var(--tp-gold-text);
   }
@@ -133,6 +146,13 @@
   html[data-tel-premium] .kpi > * {
     grid-column: 1 / -1;
   }
+  /* deux tuiles par rangée : le libellé passe au-dessus du chiffre (à côté, il ne lui restait que 24 à 40 : « IM ARC », « Nett Stun ») */
+  html[data-tel-premium] .shell :is(.wb-bilanz, .dispo-cockpit, .vlf, .ko-schirm) .kpis > .kpi {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.125rem;
+    align-content: start;
+  }
+  html[data-tel-premium] .shell :is(.wb-bilanz, .dispo-cockpit, .vlf, .ko-schirm) .kpis > .kpi > .kpi-row { grid-area: 2 / 1; }
   html[data-tel-premium] .kpi > .kl {
     grid-column: 1;
     grid-row: 1;
@@ -263,7 +283,8 @@
     color: var(--tp-leise);
     letter-spacing: var(--tp-ls-notiz);
     text-transform: none;
-    margin: var(--tp-s2) 0 var(--tp-s1);
+    margin-top: var(--tp-s2); /* haut et bas seulement : « margin » effaçait la marge de côté des fenêtres (Passwort, Urlaub : libellés collés au bord) */
+    margin-bottom: var(--tp-s1);
   }
   html[data-tel-premium] :is(.inp, .mx-fld input, .mx-fld textarea) {
     min-height: var(--tp-ziel);
@@ -307,6 +328,9 @@
     border-bottom: 1px solid var(--tp-linie-leise);
     padding: var(--tp-s4);
   }
+  /* l'en-tête est clair ici ; la croix restait blanche (styles.js : en-tête bleu nuit) : on ne voyait pas comment fermer */
+  html[data-tel-premium] .modal-h .m-x { color: var(--tp-tinte); }
+  html[data-tel-premium] .modal-h .m-x:is(:hover, :focus-visible) { background: var(--tp-grund); color: var(--tp-tinte); }
   html[data-tel-premium] :is(.modal-h, .mx-sh-h) {
     font-size: var(--tp-fs-titel);
     line-height: var(--tp-lh-titel);
@@ -334,6 +358,9 @@
     padding-left: var(--tp-s4);
     padding-right: var(--tp-s4);
   }
+
+  /* Anträge, conseils sous les Auswirkungen : l'opacité écrite dans l'élément les rend trop pâles (4:1) ; App.jsx est figé */
+  html[data-tel-premium] [data-anker="einsatzleiter-antr-krank-decider"] > .fns { opacity: 1 !important; }
 
   /* ---------- Barres du bas : Mitarbeiter (.mx-tabbar, .tabbar) et Zentrale (.mobbar), compactes ---------- */
   html[data-tel-premium] :is(.mx-tabbar, .tabbar, .mobbar) {

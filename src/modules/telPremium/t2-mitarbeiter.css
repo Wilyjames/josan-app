@@ -50,10 +50,26 @@
     letter-spacing: 0;
     color: var(--tp-tinte);
   }
-  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sec-h small {
+  html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sec-h small:not(.tkp-badge) { /* la pastille-compteur garde son encre claire (1,2:1 sinon) */
     font-size: var(--tp-fs-notiz);
     color: var(--tp-leise);
     font-weight: var(--tp-fw-text);
+  }
+  /* « Diese Woche » : dans une case de 38 à 44, le nom de la Baustelle ne laissait que « Mus… », cinq fois de suite.
+     Un point doré dit « Schicht » ; le nom reste lu à voix haute, et il est écrit en entier sous « Zum Plan ». */
+  html[data-tel-premium][data-tel-premium] .maapp .mx-week .mx-day:not(.off) i {
+    overflow: visible;
+    font-size: 0;
+    line-height: 0;
+  }
+  html[data-tel-premium][data-tel-premium] .maapp .mx-week .mx-day:not(.off) i::before {
+    content: "";
+    display: inline-block;
+    width: 0.375rem;
+    height: 0.375rem;
+    margin-top: 0.25rem;
+    border-radius: 50%;
+    background: var(--tp-gold-text);
   }
   /* « Alle », « Mehr » : lien texte en or du TEXTE (AA), zone tactile 2.75rem sans pousser la ligne. */
   html[data-tel-premium][data-tel-premium] :is(.maapp, .ma-c2-hote) .mx-sec-h .mx-r {
@@ -197,4 +213,10 @@
     padding-bottom: calc(var(--tp-s4) + env(safe-area-inset-bottom, 0rem));
     border-top: 1px solid var(--tp-linie-leise);
   }
+
+  /* Stunden : le solde du compte garde sa ligne, il se resserre avec l'écran */
+  html[data-tel-premium] .maapp .mx-kpi.mx-kpi.mx-kpi b.mx-q-saldo { font-size: clamp(1.05rem, 4.7vw, 1.1875rem); }
+
+  /* questions (Bestätigen) : le dernier bouton touchait le bord de l'écran */
+  html[data-tel-premium][data-maapp] .frage-bg .frage-box { padding-bottom: calc(var(--tp-s4) + env(safe-area-inset-bottom, 0rem)); }
 }

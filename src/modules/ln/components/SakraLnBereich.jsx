@@ -28,7 +28,10 @@ import { eingabeBeginnt } from "../../pwa/neue-version.js";
 import { LN_STATUS_META, sakraZeitraum, LN_EINHEIT_REGEL } from "../logic.js";
 import { useSakraLn } from "../hooks.js"; import { lnLohnWirkungText } from "../lnMonatSperre.js"; import { anzeigeTag } from "../../../lib/dates.js";   // n°211
 import { sakraLnGruppen, sakraLnGruppenTitel } from "../sakraLnGruppen.js"; import SakraLnSuivi from "./SakraLnSuivi.jsx"; import { lnSuiviV2An, suiviZeitraum } from "../sakraLnSuivi.js";   // AUD-D08-418 (05.11.2026) : les cartes se rangent par période
-import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js";   // T28 (12.11) : la panne n'est pas « rien »
+import DatumFeld from "../../../components/DatumFeld.jsx"; import { LeerOderFehlerSchalter } from "../../gemeinsam/FehlerZustand.jsx"; import { LN_KEY } from "../repository.js"; import { wortOderWartet, wartetInSchlange } from "../../../lib/ehrlicheRueckmeldung.js";   // T28 (12.11) : la panne n'est pas « rien »
+
+// MA-TELEFON 23.12 : ohne Netz sagt der Schirm, dass der Nachweis auf dem Telefon liegt — nicht « hochgeladen — danke! ».
+const LN_WARTET = "Kein Netz — dein Leistungsnachweis liegt auf dem Telefon und geht von allein raus.";
 
 //  `nurLesen` (n°303 · Wortlaut 162) — le bilan, les réclamations et les
 //  Nachweise déjà déposés restent LUS et ouvrables ; déposer, remplacer ou
@@ -81,9 +84,9 @@ export default function SakraLnBereich({ data, name, toast, onSync, onZurueck, n
       // type MIME d'un PDF (voir l'en-tête de `lib/dokument/nurPdf.js`).
       const pdfs = await lnFotosAlsPdf(fs); await nurPdfPruefen(pdfs);   // P75 · QCM D9 : sous AN ln:foto_pdf, une photo devient PDF avant ; AUS : fs tel quel
       const ein = await einreichen(ziel, pdfs, zeitraumVon(ziel)); const zu = ein && ein.lohnMonatZu ? lnLohnWirkungText(ein.lohnMonatZu) : ""; // R3.5.1 L-B1 (Inhaber-Entscheid 28.10 11:40Z) : Lohnmonat clos → le DIRE, pas de « danke! » sans effet
-      toast && toast(zu ? `${tt("Leistungsnachweis hochgeladen")} · ${tt(zu)}` : fs.length > 1
+      toast && toast(zu ? `${tt("Leistungsnachweis hochgeladen")} · ${tt(zu)}` : fs.length > 1 && !wartetInSchlange("state:ln")
         ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
-        : tt("Leistungsnachweis hochgeladen — danke!"));
+        : tt(wortOderWartet("Leistungsnachweis hochgeladen — danke!", "state:ln", LN_WARTET)));
     } catch (err) {
       // Le refus se NOMME, et dans la langue du lecteur : la phrase est une
       // clef, le nom du fichier se dit à côté d'elle.

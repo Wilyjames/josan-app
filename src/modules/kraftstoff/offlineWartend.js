@@ -45,4 +45,12 @@ export function mitWartenden(maId, anfragen) {
   return rest.length ? [...rest.slice().reverse(), ...server] : server;
 }
 
+/** MA-TELEFON 23.12.2026 — hors ligne, la liste relit la copie locale où la demande est DÉJÀ : `mitWartenden` la croyait revenue du serveur
+ *  et l'écran disait « eingereicht ». `schlange` = les clientRequestId neufs encore dans la file (lib/storage.js, neueInDerSchlange). */
+export function wartendeMarkieren(anfragen, schlange) {
+  if (!schlange || !offlineWartendAn()) return anfragen;
+  const s = new Set(String(schlange).split("|"));
+  return (anfragen || []).map((a) => (a && !a.offlineWartend && a.clientRequestId && s.has(String(a.clientRequestId)) ? { ...a, offlineWartend: true } : a));
+}
+
 export function _wartendLeeren() { WARTEND.clear(); version = 0; }
