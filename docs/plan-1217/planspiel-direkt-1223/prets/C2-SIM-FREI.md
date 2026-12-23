@@ -71,3 +71,27 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 - Même calcul que « Person fällt aus » et « Fahrzeug fällt aus » (égalité vérifiée). Rien n'est écrit ni supposé avant « Als Annahme dazunehmen ». Vérifié avec le profil Einsatzleitung.
 - Limites : pour un signal, l'effet vient de la table de l'app (`seite/signal-wirkung.js`, copie de `signale117.js` : à refaire si la table change). Pour un geste, l'app ne donne pas l'effet : il est déduit du nom, et c'est écrit sur la page. Lit, matériel, trajet, preuve : les heures de la Schicht sont comptées comme suspendues, le meilleur plan ne cherche pas de lit ni de matériel.
 - `seite/spielen.js`, `signal-wirkung.js`, `stil-spielen.css`. test-40-spielen 25/25 en 1440, 390, 360 ; test-36 23/23, test-38-rechte 43/43, pruefen-direkt 78/78 (390). test-25-was-waere attendait cinq cases, il attend maintenant exactement les sept. Pas essayé dans la vraie app.
+
+## Une neuve personne arrive, et la recette remise à jour (23.12.)
+
+- Simulation › « Was wäre wenn? » › « Neue Person » : ses fonctions, avec ou sans Führerschein, à partir de quel jour. Réponse : heures sauvées en plus par le meilleur plan, et dans quelles Schichten il la place. Le moteur de l'app le savait (« aufnahme »), la page non.
+- Règles tenues, vérifiées : seulement ses fonctions, jamais avant son jour, jamais à deux endroits. Son trajet n'est pas compté, la page le dit. Une personne inventée ne part jamais vers l'app : avec une hypothèse libre, « In der App übernehmen » est fermé.
+- `wenn-welt.js`, `rechner.js`, `was-waere.js`, `teile/a2-szene.js`. test-42-neue-person 13/13 en 1440, 390, 360 ; huit épreuves voisines et pruefen-direkt 78/78 vertes en 390.
+- `RECETTE-129-1223.md` : 12.5 ajoutée, lignes remplacées avec leur place, ce qui manque et à qui. Verte en 1440 et 390.
+
+## Une seule réponse, le réglage recommandé, les vraies règles des gestes (23.12., soir)
+
+- **Règles des gestes** : 25 gestes parmi les plus courants (le choix est de moi, l'usage réel n'est pas mesuré) sont rattachés un par un à la règle vérifiée dans l'app (table de C2-BLOCKADEN, patch `C2-FOLGE-SAETZE` appliqué dans `raum-lage.js`). L'écran dit « Regel der App ». Les autres gardent la phrase « aus seinem Namen hergeleitet ». test-40 27/27.
+- **« Probe » et « Der beste Plan »** : la salle « Probe » du Zwilling montrait une vieille photo (86,9 Std., personnes seulement). Elle lit maintenant les plans vivants : mêmes heures, mêmes véhicules. Les essais joués par l'app comptent seulement les personnes, et l'écran le dit en une phrase. `eine-antwort.js`, test-43 6/6.
+- **R.2** : « Einstellen », carte « Empfohlen » : valeur déjà choisie, raison, un seul bouton. `empfohlen.js`, test-44 8/8.
+- Tests en 1440, 390 et 360 pour 40, 43, 44 ; recette en 1440 et 390 ; voisins 25, 28, 35, 36, 38 et pruefen-direkt 78/78 en 390. Pas essayé dans la vraie app.
+
+## Abläufe : qui retient, les dix chaînes, ce qui déclenche quoi ; Nachtrag ; ce qui ne va pas ensemble (23.12., soir)
+
+- **« Wer hält Abläufe auf? »** (5.4, 5.7) : par Profil, le retard en heures (la App donne des Werktage, 8 heures par jour, dit à l'écran), étape sautée, étape sans porteur, Schichten du même Fahrzeug ou de la même Baustelle. Rien de nommé : « Keine Schicht genannt », jamais 0.
+- **« Die zehn Ketten »** (5.6) et **« Was löst was aus? »** (2B.5) : les 10 chaînes et les 118 liens, copiés du catalogue de l'app be16d63c59c (`netz.js`) dans `seite/ketten-daten.js`. À refaire si le catalogue change. Un lien refusé par la direction n'est pas connu ici, la page le dit.
+- **« Nachtrag nötig? »** (4.2) sur la fiche d'un projet : ja, à vérifier, non, ou pas jugeable, avec la raison. Position par position du LV : pas dans les données de la page.
+- **« Was passt nicht zusammen? »** (7.5) : deux Schichten en même temps, moins de 11 Std. de repos, plus de 6 jours de suite, plus de 10 Std. après 45 Min. de pause, un Fahrzeug à deux endroits. Exemplaire d'essai : 15 trouvées (10 et 5). Une exception accordée dans l'app n'est pas connue ici, la page le dit.
+- Où : recherche, légende, et sur la carte d'un Ablauf ou d'un projet.
+- **Défaut de ma livraison c2d59c0a2f1, corrigé** : la carte « Empfohlen » empêchait « trois réglages au plus » chez Einsatzleitung et Geschäftsführung (test-42-einst-vorn rouge). Elle a maintenant sa propre forme.
+- `ketten.js`, `ketten-daten.js`, `auffaellig.js`, `stil-zz8-ketten.css`. test-47-ketten 32/32 et test-44 8/8 en 1440, 390, 360 ; recette verte en 1440 et 390 : 81 oui, 31 en partie, 18 à juger dans l'app. Pas essayé dans la vraie app.

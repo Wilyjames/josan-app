@@ -1,4 +1,4 @@
-EN COURS · première version sur le bus, utilisable · les anciennes épreuves tournent encore avant / après (résultat ajouté ici)
+PRÊT sur le bus (23.12., 16:12) · données inventées seulement ; vu par C2-PLAN-ABNAHME dans l'app montée jusqu'à e8bbd961c68
 
 ## Ce qui est là
 La première vue du panneau « Jetzt » est un Überblick. Le cas reste à un clic ; « Überblick » (ou « Jetzt » une deuxième fois) y ramène. La ville n'a pas changé.
@@ -70,6 +70,20 @@ Fichier neuf `seite/zuerst.js`, `test-37-zuerst` 79 sur 79 à 1440 et à 390, `t
 Lücke der Woche : si l'app envoie `kz.luecke.ng` (liste de noms, par exemple `["Person", "Fahrzeug"]`), la ligne dit « mindestens 45 Std. » et ce qui n'est pas lu.
 Pas cherché : « TÜV abgelaufen » dit une fois Fuhrpark, une fois Materialwirtschaft. La page montre `lage.wer` tel quel ; la cause est dans l'app (déjà relevé par C2-PLAN-ABNAHME, « Materiallager (für Fuhrpark) »).
 
+## Derniers points de C2-PLAN-ABNAHME (15:29 et 16:00)
+Dans un étage : ce qui arrête une Schicht, puis aujourd'hui avant demain, puis les heures. Un Nachweis avec `lage.zahl.schichten` > 0 arrête une Schicht. La liste et la carte disent le même nom : « Jetzt », « Bis morgen », « Diese Woche », « Später ». `test-28` : 478 sur 478 aux deux largeurs.
+
+## Anciennes épreuves, avant mon travail et après (réunion de 15:33)
+Aucun nouvel échec causé par l'Überblick. 04, 07, 09, 14, 20, 22b, 24 et 26 ont moins d'échecs qu'avant, grâce au travail de toutes les fenêtres. 07 et 12 ne finissent pas chez moi à cause d'un dossier d'images absent : leurs points sont pourtant joués, sauf la fin de 12.
+- **À voir par une autre fenêtre** : `test-11` à 390, « Nichts ragt hinaus: Legende », 17 éléments dépassent ; pareil sans mes fichiers.
+- `test-23` B1 à 390 a échoué une fois, puis plus ; il échoue aussi sans mes fichiers.
+- Déjà rouges avant moi, avec les données inventées : 06, 09 (M3), 13, 17, 21 (A3, A16), 23 (A2, A3).
+
+## Troisième travail : liste G, n° 26
+- **Cent événements d'un coup** : `test-41-hundert`, 9 sur 9 à 1440 et à 390, page directe, données inventées. Cent changements en un message : un seul trajet, le plus grave, « Dazu 99 weitere ». Cent entrées de Verlauf : cent de plus, aucune double. Cent lectures à la suite : la dernière est affichée. Aucun code changé.
+- **Chaque maison aux neuf instants** : pas fait. `BEZUG.da` est faux avec `muster/` (`bew` sans `zeit` ni `kandidaten`) : la Probe n'existe pas. C'est aussi pourquoi 06, 12 et 13 ne finissent pas. Il faut un `bew` neuf dans `muster/`, ou jouer dans l'app montée.
+- **Côte à côte avec la maquette du Chef** : pas commencé.
+
 ## Pas fait
 - « La même personne est proposée dans quatre à cinq cas », dit une fois en tête : pas fait. « Ein Plan für alle » (liste « in Gefahr ») répond en partie.
 - `kz` avec les vrais chiffres de l'app : à voir après la pose de C2-ANTWORTEN (prendre la tête de sa branche, l'heure des Schichten y est corrigée).
@@ -83,3 +97,16 @@ Pas cherché : « TÜV abgelaufen » dit une fois Fuhrpark, une fois Materialwir
 | présence réelle | « Im Einsatz » vient du plan, et le dit | check-in, présence Sakra |
 | lits au total | on sait qui est logé, pas combien de lits restent | Unterkunft : maisons et lits |
 | montant par cas | « Noch nicht abgerechnet » compte des semaines et des heures, pas d'euros | commande ou contrat, seulement avec le droit |
+
+## Troisième travail : des réponses plus rapides (23.12., après 16:18)
+
+- Ce qui est sous le bord de l'écran dans l'Überblick n'est calculé qu'en descendant. Retour d'un dossier : la ville reste en place, seule la Tafel change. Un saut (« Fälle », « Betrieb », « Woche », « Neu ») arrive tout de suite au bon endroit ; avant, un calcul terminé en route l'arrêtait.
+- Mesuré avec `abnahme/tempo-klick.mjs`, même base avec et sans ce changement, données inventées, téléphone 390 ralenti 4 fois, deux séries, au calme :
+  - retour à l'Überblick : 143 et 134 ms avant, 113 et 99 ms après ;
+  - autres clics : pas de différence nette ; entre 120 et 230 ms, sauf ouvrir une maison (300 à 340 ms) ;
+  - premier affichage : 1,6 et 1,9 s avant, 2,1 et 1,5 s après. L'écart est dans le bruit, aucun gain.
+  - À cent événements, les temps varient trop d'une série à l'autre (147 et 293 ms pour le même clic) pour conclure.
+- Ordinateur 1440 : premier affichage 438 → 428 ms, clics de 33 à 145 ms, sans différence nette.
+- Reste le plus lent : le premier affichage au téléphone et l'ouverture d'une maison. Les deux passent surtout par la carte (`a3-karte.js`, à C2-PLAN-BILD), où je n'écris pas.
+- À relire, fichier commun : `abnahme/lib.mjs`. Dans les essais, tout l'Überblick est calculé d'emblée, sinon le texte pas encore affiché serait lu vide.
+- Essais sur la fusion du soir : 02, 22b, 24, 28, 35-haustakt, 36-liegt, 37, 41-hundert au téléphone et 24, 28, 37, 41 à 1440 passent. test-23 reste à 25/28 (A1, A2, A3), exactement pareil sans ce changement, à 1440 et 390. Attention : test-23 sort avec le code 0 même quand il est rouge, il faut lire le décompte.

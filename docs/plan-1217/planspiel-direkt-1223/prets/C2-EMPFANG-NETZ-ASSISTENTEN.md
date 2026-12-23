@@ -28,3 +28,9 @@ Points 9.4, 9.7, 11.2 et 8.6 de `compte2/ABNAHME-PLAN-VERDICT-1223.md`. Fichiers
 - Rouges avec et sans ce travail, à 1440 : `test-23` 23/27 (A2, A3, A3b, A6) et `test-30` (s'arrête sur `focus`).
 - Pas lancé : la suite entière, `pruefen-direkt.mjs`.
 Images (données inventées) : `captures/premium/empfang-netz-assistenten-1440.jpg` et `-390.jpg`.
+
+## Suite, 16:50 : les données de C2-STUFE4 (`c2/stufe4-1223` @ 040daefcb7c)
+- La page lit la règle dans `ZUSATZ.einst.kat`, colonne 12, quand elle est là ; sinon elle la déduit comme avant.
+- « Mitarbeiter », « Sakra », « Alle Büroprofile » et les noms des deux assistants sont reconnus sans autre changement.
+- Essayé avec des données inventées de cette forme : `test-36` 23/23 à 390 ; pas encore avec le vrai kern reconstruit.
+- `test-11` à 390 : 129/129.

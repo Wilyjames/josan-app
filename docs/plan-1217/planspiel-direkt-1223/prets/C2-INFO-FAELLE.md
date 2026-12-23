@@ -284,3 +284,31 @@ La carte de « Mein Zwilling » lit `FAELLE.faelle[i].lage`, sans rien recalcule
 - **« 1 Fahrzeug kommt dazu »** : faute chez moi. L'option comptait aussi un véhicule que l'équipe a déjà. Un tel véhicule ne compte plus ; un nouveau est nommé, avec ce qui reste à clarifier. Sans autre véhicule ni autre personne, le cas ne propose plus rien.
 
 Preuve : tout le Planspiel, 1 065 sur 1 065, UTC et Berlin. Pas vérifié : si c'est bien la cause sur le cas vu dans l'app montée.
+
+## Lots 14 et 15 : point 4 · `c2/stufe4-1223` @ 040daefcb7c (contient tout, et `c2/blockaden-1223` @ 67687e4151f)
+
+**Lot 14, sans clé (défaut).** La Sammelmeldung du matin écrit des noms : « 2 × Antworten auf den Wochenplan », plus « 2 × zuweisung_status ». Un type sans nom : « Weitere Meldung ». Migration `20261223147300`.
+
+**Lot 15, « réglé ».** Une seule règle, `signale1216/signalErledigt.js` ; le serveur porte la même (banc : 288 cas comparés). Accord écrit de C2-BLOCKADEN.
+- Une Meldung est réglée quand l'affaire l'est dans les données. La lire ne la règle pas.
+- Une Auskunft et une « info » s'en vont une fois lues. Une « info » n'est jamais « überfällig ».
+- Une Meldung qui préparait une Schicht passée n'a plus d'objet : elle ne devient plus « überfällig » (27 sortes).
+- 29 sortes n'ont aucune donnée qui dise quand c'est réglé (relevé A5). Pour elles seules, lue = réglée ; le fait reste dans la Lage.
+- Le serveur ferme seul, chaque heure : la Schicht passée, l'Antrag tranché, la tâche finie (`20261223147400`, sous `zwilling:meldungen_ablegen_1223`). Trace : « Erledigt, von selbst, um 14:27 Uhr, weil die Schicht vorbei ist ».
+
+**Lot 15, clé `signale:ein_name_1223` (AUS)** : mêmes noms dans la Lage et la cloche, Auskunft à part dans les trois, la trace dans « Störungen ». Fiche : `docs/schalter/signale-ein-name-1223.md`. Je propose OUI, après la pose de 147400 et un premier passage.
+
+**Les nombres** : `prets/C2-INFO-FAELLE-zahlen-2.sql`, lecture seule, à jouer par COORD2, même avant la pose. Il donne : überfällig, in der Zeit, ohne Frist, déjà réglé, Auskünfte. Contrôlé contre le calcul de la page sur 900 Meldungen inventées : mêmes nombres. Les vrais nombres ne sont pas encore connus.
+
+**Les quatre manques de C2-PREMIUM-TELEFON**
+| Manque | Fait |
+|---|---|
+| Règle par ligne | `ZUSATZ.einst.kat`, colonne 12 : la règle (1 à 10) de chaque profil, dans l'ordre de la colonne 7. Le serveur ne garde pas la règle ; elle est déduite du code du profil et de la maison. La règle 11 dépend du jour |
+| « Unbekanntes Profil », 284 lignes | « Mitarbeiter », « Sakra », « Alle Büroprofile ». Vérifié sur les 1 535 lignes : aucune sans nom |
+| Assistants sans nom | « Planungsassistent: Sakra fehlt im Team », « Planungsassistent: Funktion ohne Person », « LN-Prüfscore: Nachweis weicht vom Plan ab » |
+| Lohn-Prüfung | Pas ouverte. Elle est déjà branchée dans l'app (`zwilling:lohn_pruefung_1213`), mais le serveur écarte la paie de ce que lit le Planspiel. La page garde la liste des sortes |
+
+**À reprendre par la page** : `seite/empfang.js` peut lire la colonne 12 au lieu de deviner la règle.
+**Relevé de C2-PLAN-ABNAHME, corrigé** : « TÜV wird fällig » nomme son véhicule. La marque « (Standard) » manque exprès quand le plan des signaux avait déjà son délai.
+**Pas fait** : la Sammelmeldung ne prend toujours que les dernières 24 heures, et l'unité (cas ou messages) reste différente entre la Lage et la cloche.
+**Pas vérifié** : l'écran, les vraies données.

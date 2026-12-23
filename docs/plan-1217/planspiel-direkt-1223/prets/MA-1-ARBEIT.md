@@ -1,3 +1,22 @@
+PRÊT À RELIRE · troisième sha de la tête du Mitarbeiter · `c4/ma-tete-1223b` @ 5aeddfe5f8d08a7b4f1454ee69f548d0dd086d89 · base h96j @ 2be00040a3f · aucune migration nouvelle · **« prêt pour la pose » : pas encore, la série large tourne**
+
+**Dedans :** les lots de MA-2 (ae3b92be617), MA-3 (6f2d6daaf43), MA-TELEFON (4cb994bd671), CSS-TELEFON (c648b94e750), et les miens.
+
+**Ce qui se voit de neuf (mes lots) :**
+- Le plan ne se charge pas : plus jamais « Heute frei » ni « 0:00 h ». L'app dit « Dein Plan konnte gerade nicht geladen werden », montre le dernier plan connu avec son heure, et offre « Erneut laden ».
+- « Feierabend » sur Heute, en une touche, aussi quand c'est l'équipe qui a noté la présence.
+- « Ich bin vor Ort » à partir de 3 heures avant le début ; plus tôt, l'heure est dite.
+- Après « Kann nicht » : « Ich kann doch kommen ». Le conducteur lit qui ne vient plus.
+- Le Zwilling reste sur la Schicht du jour jusqu'à sa vraie fin.
+
+**À relire en priorité :** `ma-design/letzterPlan.js` (gardé sur le téléphone : jour, heure, lieu ; lié au compte ; effacé à l'Abmelden), `antraege/checkinStatus.js#vorOrtBestaetigen` (appelle `ma_status_nachmelden`, mêmes gardes serveur), `lib/planUngelesenHook.js`. Droits et paie : rien ne change.
+
+**Vu dans l'app montée :** plan en panne à 360 et 320, nuit de 22:00 à 09:00 et 19:30, Feierabend à 16:09, sept écrans de 320 à 1440. Verdict de MA-RECETTE sur b543bfe5b9a : BON, quatre restes, tous repris ici.
+**Pas essayé :** un vrai téléphone, une seule semaine en panne, l'effacement à l'Abmelden dans l'app (banc seulement).
+**Rouges déjà en production (h96j ou h96i, rejoués là) :** ma-optionen, dossier-audit-3, dossier-warum, b6bis, n301 ④, p057 (deux), praefixliste, w4, banc-spielen, sim5-fuhrpark-01, v10.loi. `r355 ⑧` demande les adresses du build : ne peut pas tourner ici.
+
+---
+
 PRÊT À RELIRE · lot 1 · `c4/ma-arbeit-1223` @ 7b837fe67ec66b5b511b50dc8149603c1953be26 · base 630a1ddafe2 (h96e) · aucune migration · aucune clé
 
 **Ce qui se voit :** Heute, Plan et Team disent la même chose au Mitarbeiter. « Vor Ort » ne se redemande plus. « Kann nicht » laisse une trace. La pastille rouge du Plan dit quelle semaine attend. Une Schicht refusée ne compte plus. La nuit en cours « läuft ». Plus d'erreur 403 à l'ouverture. 13 défauts, liste et essais dans `inventaire/MA-1-ARBEIT.md`, images dans `inventaire/ma1/`.

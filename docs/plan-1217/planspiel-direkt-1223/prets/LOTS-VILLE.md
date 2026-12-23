@@ -1,6 +1,17 @@
 # C4-LOTS-VILLE : les lots de la ville ramenés
 
-Branche `c4/lots-ville-1223` @ 37dfadb1ed6, posée sur h97a (`reprise/c2-h97-tete-1223` 869b425a197). `seite/`, `host/` et `dauerlauf.js` ne sont pas touchés : deux patchs, plus bas.
+Branche `c4/lots-ville-1223` @ ed6c32b5d78, posée sur h97a (`reprise/c2-h97-tete-1223` 73f4a546235). `seite/`, `host/` et `dauerlauf.js` ne sont pas touchés : deux patchs, plus bas.
+
+## Déjà réunis ici : à ne pas refaire ailleurs
+
+C2-NICHT-GELESEN, C2-PROFILE13 et K7 ont reçu ces lots en même temps. Ils sont dans cette branche :
+
+| Lot | Réuni par |
+|---|---|
+| `c4/h96e-tete-1223`, qui contient `c4/direkt-maisons-1223` | 227eb8ae9dc (la part `host/` et `dauerlauf.js` est dans le patch de l'hôte) |
+| `c4/direkt-profile-pannen-1223` | 81c0c15625a |
+| `c4/fix-ville-verlassen-1222` | 4cf5c4edf37, puis f1e48fe66ba |
+| `c4/fix-zurueck-zahl-1222` | 33a636a33f1 |
 
 ## Ce que la nouvelle page montre en plus (côté données seulement)
 
@@ -17,31 +28,42 @@ Aussi : une Einspruchsfrist passée n'est plus comptée « in der Einspruchsfris
 
 Règles : montants seulement avec le droit aux montants ; aucune donnée de paie lue ; une lecture tombée s'écrit « Nicht gelesen. » ; ce qui est passé et mesuré ne gonfle pas le compteur « warten ». Code : `direkt/teile/raeumePlus.js`, `direkt/form/raeumePlus.js`.
 
+## Défaut de la production corrigé ici (ancienne ville)
+
+Quand on ouvrait l'ancienne ville une deuxième fois (retour d'un autre écran), les étiquettes de `ville-terrain` et de `ville-modi` s'appelaient l'une l'autre sans fin : « Maximum call stack size exceeded », la carte ne se dessinait plus et « Szenarien » se refermait. Les deux clés sont allumées en production. Corrigé dans `ville-terrain/karte.js` et `ville-modi/stadt.jsx`, sans clé ; test `chip-rund-1223.test.js`, rouge sans la correction.
+
 ## À faire par COORD2
 
 1. **`prets/LOTS-VILLE-hote.patch`** (dauerlauf.js, host/antrieb.js, host/sagen.js, deux fichiers de tests) : la moitié « hôte » de h96e-tete. Sans lui, la maison dit bien ce qui manque, mais ne se relit pas d'elle-même pour une seule clé. Appliqué sur cette tête : 191 tests verts (les deux fichiers du patch et `planspielFassung/host`). `K11-ausfall-host.patch` touche aussi l'hôte : poser l'un après l'autre et regarder.
-2. **`prets/LOTS-VILLE-seite-autopilot.patch`** : `seite/autopilot.js` écrit « Frist vorbei, noch nicht ausgeführt ». Sans lui, le compte est juste mais ce mot manque. Vérifié par la syntaxe seulement, pas vu dans une page construite.
-3. Clé `planspiel:ville_prognose_1222` : à allumer pour voir les deux pièces de la prévision (Empfehlung: an).
-4. Migration `20261222180700_autopilot_aussetzen_1222.sql` (son inverse est à côté) et clé `zwilling:aussetzen_1222`, éteinte : après deux erreurs de suite, l'action ne fait plus que proposer. Écrite, jamais posée.
-
-5. Petit défaut de la page (`seite/`) : le titre des étapes est toujours « Weg der Stunde », même au-dessus d'étapes d'argent. Proposition : « Schritte ».
+2. `prets/LOTS-VILLE-seite-autopilot.patch` : **déjà posé** par COORD2 (d86e76c2148). Rien à faire.
+3. Clé `planspiel:ville_prognose_1222` : à allumer avec la pose (décision de COORD4, 23.12., 16:02 ; le Chef a dit de trancher).
+4. `zwilling:aussetzen_1222` et la migration `20261222180700_autopilot_aussetzen_1222.sql` (inverse à côté) : essai fini et vert, **attend le oui de COORD4**. Après deux erreurs de suite, l'action ne fait plus que proposer ; la Geschäftsführung la remet en marche. Limite : la carte « ausgesetzt » et le bouton « Wieder selbst machen lassen » sont dans l'ancienne ville. La nouvelle page ne les montre pas encore. Proposition : les porter dans `seite/autopilot.js` avant d'allumer.
+5. Clé `planspiel:ville_modi_netz_1223` : ancienne ville seulement, éteinte. Proposition : ne l'allumer que si l'ancienne ville reste en service.
+6. Page, téléphone, profil Lohn (390) : dans l'en-tête, « Letzte Lesung vollständig » passe sous « Tour » (image `profil-lohn-390.jpg`).
+7. Petit défaut de la page (`seite/`) : le titre des étapes est toujours « Weg der Stunde », même au-dessus d'étapes d'argent. Proposition : « Schritte ».
 
 ## À savoir avant de poser
 
-- Les pièces sous `wirtschaft_1222` et `ville_passation_1222` se voient dès la pose : ces clés sont déjà allumées. Les lots wirtschaft p2/p3 et prognose p1 portaient « ATTEND VALIDÉ » le 22.12. L'ordre du 23.12. (tout en production) est plus récent ; le Chef n'a pas encore vu ces pièces.
+- Les quatre pièces « Weg des Geldes », « Geplant und erreicht », « Entschieden », « Eilt » se voient dès la pose, sans clé neuve : tranché par COORD4 le 23.12. à 16:02, le Chef ayant dit de trancher.
+- Autres profils : « Was eingetroffen ist » pour tous ceux qui lisent le plan ; les pièces d'argent pour la direction seule ; « Versprochen » et « Entschieden » selon ce que le serveur laisse lire du Verlauf. Teamleiter et QM voient tout ; les autres lisent « Für dein Profil ist hier keine Entscheidung sichtbar. »
+- Aucun prix ni revenu d'une personne n'est lu ni montré : les montants sont par projet ou par Baustelle.
 - Les réunions touchent aussi l'ancienne ville, sous les mêmes clés.
 
 ## Doutes, avec proposition
 
-- **ville-modi** : le dernier commit (93f2fb09bd6) dit « EN PAUSE, attend la validation du Chef, essai pas terminé, ne pas livrer ». Le livrable d'avant, e712a25b82e, est en production. Pas réuni. Proposition : laisser, la nouvelle page a ses quatre modes. Si le Chef veut l'aller-retour avec le Wochenplan, l'écrire pour la nouvelle page.
+- **ville-modi** : la suite « en pause » est finie et réunie, derrière `planspiel:ville_modi_netz_1223` (éteinte). Elle ne sert que dans l'ancienne ville. La nouvelle page ne lit pas le lien « In der Stadt zeigen » ; le bouton n'y paraît donc pas. Proposition : si le Chef veut cet aller-retour, le porter dans `seite/`.
 - **prognose-p3, besoins par service** : la nouvelle page a déjà les échéances par service dans « Vorschau » (`seite/teile/b10-voraus.js`). Pas porté une deuxième fois.
 - **Einspruchsfrist** : le serveur ne rend que les cinq plus anciennes. Au-delà de cinq passées, le compte « in der Einspruchsfrist » reste trop haut.
 - `h96e-tete`, `direkt-profile-pannen`, `fix-ville-verlassen`, `fix-zurueck-zahl` avaient été donnés à d'autres fenêtres ; ils étaient déjà réunis ici. À prendre d'ici, ou à comparer si une autre version existe.
 
 ## Preuves
 
-- Bancs (`planspielFassung`, `plan1222`, `messung`, `leitstand`) : 2961 verts, 13 rouges. Rejoués seuls : 5 passent (trop de charge), **8 restent rouges, les mêmes 8 sur h97a nue** : 7 dans `worker-profil.test.js` (« Cannot convert object to primitive value ») et 1 dans `kern-seite.test.js` (`css:v2_ueberschriften_1222` et `plansperre.haupt_1223` absentes de la liste). Ils viennent de la tête, pas d'ici, et sont à regarder par COORD2.
+- Bancs sur la tête finale (`direkt`, Wirtschaft, Autopilot, modes, Terrain, Prognose, Passation, profils, clés) : 1416 verts, 3 rouges de charge, verts rejoués seuls. Juste avant, `planspielFassung` et `plan1222` entiers : aucun rouge d'ici.
+- Rouge de la tête, pas d'ici : `dossier-warum-1219` et `dossier-audit-3-1219` refusent un changement de `src/styles.js`, fichier identique ici et dans h97a.
 - Bancs de l'ancienne ville (`host/`, `lesen/`), sur une tête plus ancienne : restait rouge `ablaeufe-v2-1216` ①②, rouge aussi en production.
 - Fuseau de Berlin : 66 verts sur les fichiers des nouvelles pièces, du GED et du Dauerlauf.
-- À l'écran : app construite sur cette tête, profil Geschäftsführung, 1440 et 390, données inventées, aucune requête dehors : 50 contrôles verts, 0 rouge, aucune erreur de page. Script : `scripts/planspiel-direkt-1223/raeume-plus.mjs`.
-- Pas vu : les autres profils à l'écran, la page avec les deux patchs posés, le staging.
+- À l'écran : app construite sur cette tête, profil Geschäftsführung, 1440 et 390, données inventées, aucune requête dehors : 50 contrôles verts, 0 rouge, aucune erreur de page. Refait avec la page du bus (patch de la page compris) et le patch de l'hôte : 50 verts.
+- Les 14 autres profils du bureau, même montage, 1440 et 390 : tout vert. Pas de pièce d'argent, pas de montant dans les pièces neuves, rien de « nicht gelesen », rien ne déborde. Einsatzleitung et Lohn refaits sur la tête finale. Script : `scripts/planspiel-direkt-1223/raeume-plus.mjs`.
+- À l'écran, ville-modi (ancienne ville, clé allumée) : `scripts/planspiel-ville-modi-1222/essai.mjs`, 72 contrôles verts à 1440 et 390 ; rejoué à 1440 sur la tête finale, 36 verts.
+- `aussetzen` : banc du serveur sur tout l'arbre des migrations 8 verts (UTC et Berlin) ; dans l'app montée, ancienne ville, 1440 et 390, 22 verts (`scripts/planspiel-ville-autopilot-1222/aussetzen.mjs`).
+- Pas vu : le staging.

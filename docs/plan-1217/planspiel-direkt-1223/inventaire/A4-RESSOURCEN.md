@@ -170,3 +170,18 @@ Une cause = une ligne. La ligne dit quoi, quand, ce que ça coûte, et porte un 
 **Fichiers hôtes :** `KraftstoffLeitstand.jsx`, `UnterkunftBereich.jsx` et `FahrgemeinschaftBereich.jsx` ne changent pas ; les panneaux prennent les Verträge et les Probleme déjà lus par l'écran, sans lecture de plus.
 
 **Reste :** deux répétitions, parce que ces fichiers sont épinglés : la bande rouge du Kraftstoff au-dessus de la nouvelle ligne, et le manque de matériel dit aussi dans l'alerte Engpass et dans « Bestand ». L'app ne sait pas si du matériel est déjà commandé (aucun écran pour l'écrire).
+
+## Lot 6 · les listes (suite d'INFO-STANDARD)
+Même branche @ 48f0c874c89, même clé `ressourcen:info_1223`, éteinte.
+
+| Écran | Avant | Maintenant |
+|---|---|---|
+| Fahrzeugliste, chaque carte (clé) | ni km-Stand ni défauts | « Übergabe am 13.11.2026 · 48.200 km · Tank 1/2 · Mängel: Kratzer … », ou « Noch kein Übergabe-Protokoll: km-Stand und Mängel nicht bekannt » |
+| « Eingeplant, noch ohne Unterkunft » (clé) | « (32) » : une ligne par personne et par semaine | « (13 Personen) », la première nuit d'abord, « bis 08.01. · KW 52, 53, 1 ». Image `a4/info-ohne-unterkunft-390.jpg` |
+| Carte d'une voiture en Werkstatt (**sans clé**) | « Unwirtschaftlich · −25 Punkte · kaum genutzt » | « Nicht bewertet · steht in der Werkstatt ». La liste des véhicules inutiles suivait déjà cette règle |
+
+Vu à l'écran à 1440 et 390 : les deux premiers, avec un protocole inventé posé dans la base du banc. La carte Werkstatt : par test seulement.
+
+**Führerschein absent : rien changé, question au Chef.** COORD2 (14:46) écrit « pas saisi = rappel fort, ne bloque pas ». Le code porte l'ordre inverse du Chef : « pas de Zuordnung sans permis valable », 07.08., confirmé le 26.08. Aucun autre papier du conducteur trouvé qui bloque dans Fuhrpark ou Fahrgemeinschaft.
+
+**Reste :** la raison du besoin de lit est dite en mots courts (« Adresse fehlt »), pas en phrase ; les sous-pages chez Teamleiter, Einsatzleiter et Geschäftsführung.

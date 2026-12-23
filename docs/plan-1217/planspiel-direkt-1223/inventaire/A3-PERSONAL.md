@@ -110,3 +110,49 @@ Les lignes d'avant sont celles qui portaient le même fait, sur le même écran.
 | Profils | Einsatzleitung, Teamleitung, GF, Lohn, QM, Verwaltung, Unterkunft : chacun ne voit que le bouton qu'il a le droit d'utiliser. QM et Unterkunft lisent « Abwesenheit », jamais « Krankmeldung » |
 
 **Reste :** Schulungen, PSA, Bestätigungen, Kosten n'ont pas encore leur première vue. Les listes d'avant restent dessous : le même Nachweis y est encore répété, et le panneau du Zwilling aussi (fenêtres Zwilling).
+
+## Ohne Sperre kein Blockieren (ordre du Chef, 23.12.) : mes lignes de C2-SPERRE
+
+`c4/app-a3-personal-1223` @ 595b9f5e71d, sans clé (ordre du Chef). Aucun calcul ni réglage changé.
+
+| Ligne | Trouvé | Fait |
+|---|---|---|
+| 3 Tausch | déjà juste depuis le lot 1 de C2-SPERRE : « Tausch gesperrt » seulement avec une Sperre activée ou une fonction absente | rien à changer |
+| `VerwaltungBereich` 299, 1266, `logic.js` 424, `regimeVorschau.js` | la question passe déjà par la porte du plan (`maPlanbar`) | mots justes ; la phrase vide dit maintenant « Keine eingeschaltete Sperre greift » |
+| Listes et tableau des Nachweise | tout papier échu était rouge | rouge avec Sperre ; sinon orange, « Erinnerung, kein Sperrgrund: bitte erneuern » ; pièce cachée au profil : aucun jugement, couleur d'avant |
+| 795, « Pflicht » | promettait une Sperre même quand l'interrupteur général est éteint | une phrase le dit quand il est éteint |
+| 1667, Schulung en cours | ce n'est pas un papier : la personne est en cours | rien à changer |
+| `StammdatenSchirm` 189, 1046 | « nur ein abgelaufener Nachweis sperrt » | « mit eingeschalteter Sperre » |
+| Ma première vue | disait « gesperrt » pour un papier échu sans Sperre : **mon erreur** | deux lignes séparées, avec et sans Sperre |
+| 7, 13, 15 | faits par C2-SPERRE (lots 3 et 5), pas encore dans la tête réunie | à relire à l'écran après la réunion |
+
+Preuve : `a3-sperre-farbe-1223.test.js`, et au banc (images `inventaire/a3/sperre-nach-1440`, `-390`) : même jour, SiPo échu avec Sperre = rouge ; Erste Hilfe échue sans Sperre = orange.
+
+## INFO-STANDARD, suite : Schulungen et PSA & Kleidung (`c4/app-a3-personal-1223` @ 010c3ac1e7b, même clé, AUS)
+
+Trouvé : **aucun écran ne permet de saisir la fin de validité d'une Unterweisung** (depuis le n°72 une Schulung est une période). La ligne « Unterweisung gilt nicht mehr » ne peut donc venir que d'anciennes données. À décider par le Chef ; rien n'est inventé.
+
+| Fait (données inventées) | Réponses avant | Après |
+|---|---|---|
+| Une personne en Schulung est quand même dans le plan | 0, l'écran ne le disait pas | 7 |
+| Une Unterweisung finie avant des Schichten, 15 personnes | 2, une ligne par personne dans le panneau du Zwilling | 7, une seule ligne |
+| Personnes du plan sans aucun enregistrement | 2, une ligne par personne dans le panneau du Zwilling | 7, une seule ligne |
+| Article PSA sous le minimum, rien de commandé | 2 (quoi, combien) | 7 |
+| Article PSA sous le minimum, commande en cours | 2 | 7 |
+
+Les réponses « avant » sont comptées à la lecture. Nombre = liste sur les 5 listes ouvertes. Un clic : bon Wochenplan, bouton « Schulung », bloc « Bestellungen ». QM voit les lignes, sans bouton d'écriture. Rien ne dépasse à 390 et 1440, boutons à 44.
+
+**Vitesse, médiane de 5, deux passages (ms, AUS puis AN) :** Schulungen 349/357 puis 350/368 ; PSA 451/462 puis 446/493. Donc 8 à 18 ms de plus pour Schulungen, 11 à 47 pour PSA : la règle « pas plus lent » n'est pas tout à fait tenue. PSA ne juge déjà plus que ses Quittungen.
+
+Tests voisins : 3 024 verts, 0 rouge. Pas joué : la grande série sur ce sha. Bestätigungen : chez A1. Kosten : chez A6.
+
+## INFO-STANDARD, suite : Verwaltung & System (`c4/app-a3-personal-1223` @ 641aa68b8ec, même clé, AUS)
+
+- **System-Health** : une phrase (« 6 von 10 Prüfungen sind in Ordnung, 2 weitere konnten nicht laufen »), puis les contrôles qui ont trouvé quelque chose, avec leur suite et qui s'en occupe. Avant : quoi et geste, 2 réponses sur 7 ; après : 7, « seit wann » étant dit non inscrit quand le contrôle ne le sait pas. Nombre = liste sur 4 listes, 1 clic jusqu'au contrôle, rien ne dépasse à 390 et 1440. Le jugement reste celui de `diagnose()`. Vitesse : pas mesurée sur cet écran.
+- **Speicher** : rien ajouté, exprès. Son geste efface pour toujours les fichiers des Leistungsnachweise ; le mettre en premier pousserait à effacer des preuves. **Question au Chef : combien de temps ces fichiers doivent-ils être gardés, et faut-il bloquer « Dateien freigeben » avant ?**
+- **Speicher, semaines mal rangées** (02.11., 03.08., 05.10. …) : déjà corrigé par C2-JAHRESWECHSEL, pas encore dans la tête réunie du compte 4.
+- **Mein Konto** : que des réglages de sa propre personne, rien d'urgent à remonter. Pas de carte.
+- « Vollbackup vorher: — » et la phrase en français de la Divergenz viennent des données du banc, pas de l'écran.
+
+## Soir du 23.12. : reste chez A3
+Anträge avec h96g à l'écran ; profils et largeurs sur les écrans pas encore ouverts ; deux nombres de personnes dans Stammdaten ; corbeille des pièces médicales ; Fuhrpark, phrase et photo ; relire C2-SPERRE lots 3 et 5 après la réunion ; la grande série sur la tête finale.

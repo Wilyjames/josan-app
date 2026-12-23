@@ -2,6 +2,20 @@
 
 Base `reprise/c2-h96h-1223` @ c0a636e28fb, branche `c2/rollen16-1223`. Aucun droit changé par moi : tout ce qui suit est une proposition pour COORD2 et RECHTE.
 
+## Droits du Planspiel (ordre du Chef, 14:53) · PRÊT pour h97b : `c2/rollen16-1223` @ 64ea734c027e065c497835d503b5fa925ef7f963
+Base h97a 6ad2badd01c. Clé `planspiel:rechte_1223`, livrée éteinte ; COORD2 l'allume à la pose de h97b.
+
+- **À poser dans l'ordre** : 20261223160000, 20261223160100, 20261223160200 (inverses dans `supabase/rollback`, dans l'ordre contraire).
+- **Écran « Planspiel: Wer darf was? »** (`/planspiel_freigabe`, Administrator seul) : 15 profils, Ansehen, Simulieren und übernehmen, Einstellen ; quatrième colonne « Tiefe Einstellungen », fixe : « Nur Administrator ». Effet immédiat, « wer, wann », Rückgängig. Un clic depuis le menu, depuis le haut des Stammdaten, et depuis la page du Planspiel.
+- **Essayé dans l'app montée** à 1440 et 390 : 28 points sur 28 (`scripts/c2-rollen16/freigabe-wirklich.mjs`). L'ouverture depuis la page est essayée par le message de son bouton, pas par un clic sur le bouton de la page neuve.
+- **Serveur** : 58 fonctions refusent avec une phrase qui dit qui peut (`planspiel-rechte-bank.mjs`). Arrêter un Bereich ou mettre le Netz en pause : Geschäftsführung et Administrator. Relancer : Administrator seul.
+- **Classement tief / einfach** : `src/modules/planspielFassung/regeln/tiefe.json`.
+- **Tests** : 1015 fichiers qui lisent App.jsx et 1861 voisins à UTC ; les rouges restants sont les mêmes sur h97a. Suite entière et vraie base : pas jouées.
+- Images (données inventées) : `prets/bilder/C2-ROLLEN16-freigabe-1440.jpg`, `-390.jpg`.
+
+### Constat : « Ja » et « Nein » au serveur (demandé par COORD2)
+**Un profil peut dire Ja à un ordre dont il n'est ni responsable ni remplaçant.** Sur la base inventée, les 15 profils du bureau passent `zwilling_auftrag_ja` et `zwilling_auftrag_nein` ; seul le Mitarbeiter est refusé (`auftrag-ja-bank.mjs`). La fonction ne regarde ni l'Ablauf ni son responsable. Cela existait avant moi. Côté app, l'exécution qui suit le Ja se fait avec les droits de la personne. Pas corrigé : la décision est à COORD2.
+
 ## Comment c'est mesuré
 - App montée (vrai build), base inventée avec toutes les migrations et la RLS, clés de `CLES-PROD-1223-H96.tsv`, **droits de la production** (`supabase/baseline/rollenrechte-produktion.json`, relevé du 22.11.). Ce relevé diffère du standard des migrations sur 57 droits : un tour avec le seul standard aurait mesuré un autre monde.
 - **À confirmer par RECHTE** : le relevé a un mois. Toute ligne changée depuis se voit chez lui.

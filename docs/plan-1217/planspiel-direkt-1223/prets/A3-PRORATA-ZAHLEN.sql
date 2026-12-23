@@ -1,5 +1,5 @@
 -- A3-PERSONAL · 23.12.2026 · LECTURE SEULE pour COORD2, avant d'allumer « verwaltung:ad4_urlaub_anteilig » = "ein".
--- Accordée au code 14b91a55001 (relecture d'A6 : six mois juste = encore réduit).
+-- Accordée au code 87b6097d496 (même calcul que 14b91a55001) (relecture d'A6 : six mois juste = encore réduit).
 -- Règle corrigée le 23.12 : jamais sous le minimum légal (§§ 3, 4, 5 BUrlG). Rend TROIS NOMBRES, aucun nom, aucun jour :
 --   konten_anders : personnes dont le droit et le reste baissent à l'écran dès l'allumage (entrée ou sortie dans l'année de leur compte)
 --   unter_minimum : parmi elles, celles qui passeraient sous le minimum légal qui leur est dû. DOIT ÊTRE 0. Sinon : ne pas allumer.

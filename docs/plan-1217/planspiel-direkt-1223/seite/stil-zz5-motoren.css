@@ -16,7 +16,7 @@
 #motoren [data-z=ruft] .mvs{color:var(--t)}
 #motoren .mvz{height:28px;line-height:18px;display:flex;align-items:baseline;gap:4px;font-size:14px;color:var(--txt2);white-space:nowrap;font-variant-numeric:tabular-nums}
 #motoren .mvz b{color:var(--txt);font-weight:600;font-size:24px;line-height:28px;letter-spacing:-.3px}
-#motoren .mvz em{font-style:normal;color:var(--txt3)}
+#motoren .mvz em{font-style:normal;color:var(--txt3)}#motoren .mvl{display:inline-flex;align-self:center}#motoren .mvl .ico{width:18px;height:18px}
 #motoren .mvt{color:var(--txt);overflow-wrap:break-word}
 /* Wo kein Platz für das Wort ist, sagen es Punkt und Strich ; die Stimme liest es immer. */
 @media(max-width:1839px){#motoren .mvs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
@@ -58,3 +58,10 @@
 .mvda{animation:mvda 1.3s ease-out}
 @keyframes mvda{0%,40%{background:var(--p3)}100%{background:transparent}}
 #tafelR h3,#tafelR h4,#tafelR summary{scroll-margin-top:var(--a4)}
+/* ---- Was der Motor weiß, was fehlt, was er vorschlägt, seit wann (motoren-wissen.js) ---- */
+#tafelR .teil.mvw,#tafelR.modi>.teil.eng.mvw{padding-top:var(--a2);padding-bottom:calc(var(--a5) + var(--a2));border:0}
+#tafelR .mvw dl{display:grid;gap:6px;margin:0}
+#tafelR .mvw dl>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--a2)}
+#tafelR .mvw dt{font-size:12.5px;line-height:20px;color:var(--txt3)}
+#tafelR .mvw dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);overflow-wrap:break-word}
+#tafelR .mvw .fe dd{color:var(--gelb,#ffd27a)}

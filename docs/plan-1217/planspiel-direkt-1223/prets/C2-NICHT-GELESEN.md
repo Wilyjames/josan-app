@@ -54,10 +54,51 @@ Tests : 18/18 du dossier ; 507 tests voisins (migrations, signale1216, propagati
 | Titres des 705 Abläufe | `c2/worte-1223` @ 7b086cf97af | livré |
 | Maisons : cause, Dran, Nächster Schritt, Frist ; distances comme le moteur | `c2/info-1223` @ a2be14ff851 (contient le précédent) | livré, 5910 verts, 5 rouges déjà sur c0a636e28fb |
 | Page : environ 90 phrases | bus ca41710ab60 | livré, contrôles 02, 08 verts à 1440 ; 07 = 77/78, voir plus bas |
-| Adresses proposées d'un clic | `c2/adressen-1223`, clé `stammdaten:adress_vorschlag_1223`, AUS | en cours |
+| Adresses proposées, un oui humain par adresse | `c2/adressen-1223` @ 380eadbcaf5, clé `stammdaten:adress_vorschlag_1223`, AUS | livré, essayé dans l'app montée à 1440 et 390 |
+| 65 phrases de l'app sans mot d'informatique | `c2/worte-app-1223` @ 522467f3d40, clé `fix:klartext_1223`, AUS (contient les trois branches ci-dessus) | livré, 5 rouges déjà sur la base |
+| h96e-tete du compte 4 repris sur h96k, et pièces vides | `c2/leere-raeume-1223` @ 50a043c9ade (contient tout ce qui précède, base h96k 58eb38969ba) | livré, voir ci-dessous |
 
 Test 07, « keine internen Wörter » de la Vorschau : 78/78 avant la fusion des nouvelles vues, 77/78 après. À regarder par C2-PREMIUM-MODI.
 Non contrôlé : 390, et la lecture des vraies données après ces changements.
+
+### Pièces vides, avant et après (ville d'essai, 144 pièces, 62 vides)
+
+| Ce que dit une pièce vide | Avant | Après |
+|---|---|---|
+| rien du tout | 2 | 0 |
+| un mot creux (« Gerade hält hier keine Schicht. », « noch nichts ») | 18 | 0 |
+| seulement l'état (« Keine Maßnahme läuft. ») | 38 | 0 |
+| « nicht gelesen », sans dire quoi faire | 4 | 0 |
+| l'état, puis ce qui remplit la pièce ou quoi faire | 0 | 62 |
+
+Le nombre de pièces vides ne change pas : ce qui n'existe pas dans l'app n'est pas inventé. Quand l'app connaît la suite, la pièce la donne (« Als Nächstes: … am 24.12.2026 ») : journée de travail, Sakra, documents, factures, signaux. Les 144 pièces ont leur phrase, donc aussi celles qui sont vides en production et pas ici. Le relevé des 65 pièces de production n'a pas été refait.
+Fichier : `direkt/form/leerGrund.js`. Page : sur grand écran la phrase ne s'affiche plus deux fois et ne cache plus le dessin (`seite/teile/c1-haus.js`).
+« für dein Profil nicht sichtbar » : la phrase reste tant que le droit manque. Quand le serveur ouvre la source, la pièce prend d'elle-même la phrase normale, sans rien changer ici.
+
+### Retour de C2-PLAN-ABNAHME (15:52)
+
+- QM : une « Abweichung » n'est plus rangée sous « Leistungsnachweis fehlt ». Elle a sa cause, sa suite et son geste ; l'Unfall aussi.
+- Material : quatre causes nommées (Bestand zu klein, fehlt auf der Baustelle, noch draußen, defekt oder verloren). « Anderer Grund » dans les maisons, monde inventé : 7 avant, 0 après.
+- « Seit wann, ist nicht eingetragen » : 40 lignes sur 151 avant, 33 après ; la page prend maintenant le jour que la chose nomme elle-même. Les 33 qui restent n'ont aucun jour dans l'app.
+- Kraftstoff : « Anfrage ablehnen » n'est plus proposé seul, l'autre choix est dit.
+- Fuhrpark, Unterkunft, Kraftstoff qui ouvrent sur ce que fait le Zwilling : pas fait.
+
+### Essais
+
+App : planspielFassung 1130 essais, 8 rouges sur h96k avant moi (worker-profil 7, kern-seite 1) ; kern-seite est réparé, les 7 de worker-profil restent. `einstellen` : 8 sur 8 rejoué seul, sur h96k comme ici ; à froid il frôle sa limite de 20 s et peut tomber sur une machine chargée. planspiel1215, zwillingRegler (dossiers `__tests__`, messung, leitstand) et stammdaten : 6564 verts, 5 rouges ; quatre sont les rouges connus d'ablaeufe-v2 et katalog1217, le cinquième (nombre de lignes d'App.jsx) est rouge aussi sur h96k. Après la dernière retouche (« ablehnen »), seuls les 31 essais voisins ont été rejoués.
+Page à 1440 : 02 26/26, 07 78/78, 08 95/95. À 390 : seulement les pièces vides, 4 maisons, rien ne dépasse.
+Pas joué : la vraie base, Berlin, l'app montée.
+
+### Chaque nombre dit de quoi il parle, lot 1 (page seule)
+
+- Titres des bâtiments : « 8 stehen still » devient « 8 stehen still, 7 Schichten, 1 Fahrzeug » ou « 50 Schichten warten ». Titres relevés : 199, sans nom : 0. Pareil dans la liste « nach Ursache » et sous la pièce au téléphone.
+- « Geht es auf? 12 offen » devient « 12 Bedingungen, zuerst klären: … ».
+- Reste : les réponses de l'app à « An 13 Stellen », les petits nombres sous les pièces, « seit / Stand » par nombre (aujourd'hui l'heure est dite une fois, en haut).
+- Contrôles à 1440 : 08 95/95, 25-stellen 18/18, 27 38/38 ; 28 478/478 joué juste avant la dernière retouche. 23-stadt 26/28 avec mes données de la veille ; comparaison avec la page d'avant en cours.
+
+### c4/h96e-tete-1223 @ e971cd3e9a1, repris sur h96k
+
+Huit conflits réglés. Une clé tombée ne touche que les maisons qui en dépendent ; elles gardent la dernière valeur du jour avec son heure ; aucun Fall n'est annoncé disparu. Règle jointe : une photo, un dossier ou une statistique non lus ne ferment pas une maison à la première ouverture, elle nomme le trou. Vient aussi avec : `fix:controlling_jahreslohn_1223`, éteinte.
 
 ### Dix réponses de maisons, avant et après (monde inventé)
 | Maison | Avant | Après |
