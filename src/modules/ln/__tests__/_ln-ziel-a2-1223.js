@@ -2,9 +2,6 @@
 //  au caractère près, [aujourd'hui, avant] : la Baustelle visée sous les yeux, et « lu » seulement après l'ouverture réussie.
 //  Même règle que _ln-gros3-1208.js : la couche la plus récente se défait en premier ; toutes les paires, une fois chacune, sinon cela lève.
 export const PAARE_VUE = Object.freeze([
- // A3 (23.12) : « Keine Woche vorhanden. » nur, wenn der Plan gelesen ist.
- ["import { keineWocheText } from \"../../../lib/planUngelesen.js\"; import SucheKopf", "import SucheKopf"],
- ["{tt(keineWocheText())}", "{tt(\"Keine Woche vorhanden.\")}"],
  ["ort { boxKarte } from \"./BoxKarte.jsx\"; import { boxAbgelehnt, boxDateien, boxDateiZuerstAn } from \"../boxDateien.js\";   /* M9 (03.12) LN-STRUKTUR A : les deux",
   "ort { boxKarte } from \"./BoxKarte.jsx\";   /* M9 (03.12) LN-STRUKTUR A : les deux"],
  ["lnZielReiter } from \"../lnBereiche.js\"; import { lnZielElement, zielZeigen } from \"../zielZeigen.js\";   /* REV-LN 1111 · P032-1, P032-3 */ imp",
