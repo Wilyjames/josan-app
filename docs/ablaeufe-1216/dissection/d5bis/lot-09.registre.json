@@ -36,12 +36,12 @@
     [
      1,
      84,
-     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Kopf Leitung Berichte/Cockpit (Schalter zwilling:modul_verhalten_1213), reine Logik; aufgabeHemmnis (blockiert/kritisch/überfällig), berichteBefund: offener Bericht mit hemmender Aufgabe (refTabelle berichte) = kritisch, Status neu > 3 Tage = ungelesen; Aktion nur 'Bericht öffnen' (Navigation, keine Schreibung, keine Stufe). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
      129,
-     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "kettenBefund: misst die Stundenkette der Woche (wocheMessen/ketteSumme/bedingungenMessen aus stundenKette.js), Verlust je Glied und Projekt, Bedingungen aus faelle; Engpass rot; Aktion 'Zu den Entscheidungen' als Navigation. Keine Schreibung, kein Autonomie-Regler, Erkennung nur bei Anzeige. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -111,7 +111,7 @@
     [
      1,
      46,
-     "Kopf Monat/Quartal gemessen und vorhergesagt, reine Logik ohne Beträge; importiert weekEinsaetze aus lib/woche.js (Lohn — D-LOHN, nicht geöffnet); periodeGrenzen berechnet Monat/Quartal und Vorperiode, datierteSchichten datiert alle Einsätze."
+     "Kopf Monat/Quartal gemessen und vorhergesagt, reine Logik ohne Beträge; importiert weekEinsaetze aus lib/woche.js (Lohn — D-LOHN, nicht geöffnet); periodeGrenzen berechnet Monat/Quartal und Vorperiode, datierteSchichten datiert alle Einsätze. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,

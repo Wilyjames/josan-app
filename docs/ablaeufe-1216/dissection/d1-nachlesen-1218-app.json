@@ -11,7 +11,7 @@
     [
      301,
      600,
-     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "mitarbeiterUmbenennen : plan de renommage (umbenennenPlan), serveur d'abord (umbenennenAmServer → planNachServer, relecture) ; repli client imClient (updateWeek/wocheUmbenennen, setConf, WA sous mae:client, durchfuehrung sSet, antraege, bestaetigung/zeitbefund/sonderfall umhaengen) ; puis ouverture de l'objet shared · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
@@ -346,7 +346,7 @@
     [
      7637,
      7645,
-     "istAbwesend (suite : state:verf « nein » → nicht verfügbar) ; rueckRepository.abwesenheitAbgleichen (repasse en « noch unsicher », planungs_fall, Einsatzleitung avertie ; idempotent ; écriture déjà dans D1) + toast"
+     "istAbwesend (suite : state:verf « nein » → nicht verfügbar) ; rueckRepository.abwesenheitAbgleichen (repasse en « noch unsicher », planungs_fall, Einsatzleitung avertie ; idempotent ; écriture déjà dans D1) + toast · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7646,
@@ -1036,7 +1036,7 @@
     [
      12153,
      12170,
-     "confirmation de suppression de Schicht (Bestaetigen, delSchichtAusfuehren, Rückgängig si toastRueckgaengigAn) ; titre d'impression ; poignée de redimensionnement accessible (separator, clavier)"
+     "confirmation de suppression de Schicht (Bestaetigen, delSchichtAusfuehren, Rückgängig si toastRueckgaengigAn) ; titre d'impression ; poignée de redimensionnement accessible (separator, clavier) · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12171,
@@ -1046,7 +1046,7 @@
     [
      12184,
      12199,
-     "BaustellenPostfach embarqué (lnState undefined et non null pour rendre « nicht gemessen ») ; Empty « Noch keine Baustelle » ; fin de planBloecke"
+     "BaustellenPostfach embarqué (lnState undefined et non null pour rendre « nicht gemessen ») ; Empty « Noch keine Baustelle » ; fin de planBloecke · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12200,
@@ -1161,7 +1161,7 @@
     [
      12607,
      12616,
-     "barre des mois (‹ › nommées par le mois cible, « Kein früherer / späterer Monat mit Daten »), Gesamt, KPI Einsätze avec les non constatés"
+     "barre des mois (‹ › nommées par le mois cible, « Kein früherer / späterer Monat mit Daten »), Gesamt, KPI Einsätze avec les non constatés · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12617,
@@ -1171,7 +1171,7 @@
     [
      12619,
      12627,
-     "KPI Aktive Mitarbeiter, Erfolgreich, Kritisch, Auto-Einsätze, Doppel ; section Mitarbeiter — Stunden"
+     "KPI Aktive Mitarbeiter, Erfolgreich, Kritisch, Auto-Einsätze, Doppel ; section Mitarbeiter — Stunden · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      12628,
@@ -1261,7 +1261,7 @@
     [
      13065,
      13144,
-     "rendu WhatsApp : ZwillingWaErinnerung, Plan an alle senden (darfConf), « Unbestätigte erinnern » mène au board, copier tous / TXT, progrès envoyés / confirmés ; liste des personnes avec l'état des réponses ; détail : reprise (darfBest), Rückmeldung erfassen mène au board, Kopieren, WhatsApp, Als Bild senden, retrait jour par jour, aperçu texte / image ; vide dit en clair"
+     "rendu WhatsApp : ZwillingWaErinnerung, Plan an alle senden (darfConf), « Unbestätigte erinnern » mène au board, copier tous / TXT, progrès envoyés / confirmés ; liste des personnes avec l'état des réponses ; détail : reprise (darfBest), Rückmeldung erfassen mène au board, Kopieren, WhatsApp, Als Bild senden, retrait jour par jour, aperçu texte / image ; vide dit en clair · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      13145,
@@ -1451,7 +1451,7 @@
     [
      16339,
      16638,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      16639,
@@ -1466,7 +1466,7 @@
     [
      17239,
      17538,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      17539,
@@ -1476,7 +1476,7 @@
     [
      17839,
      18138,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      18139,
@@ -1506,7 +1506,7 @@
     [
      19639,
      19938,
-     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "paie : B — non lue (deux composants de fin de fichier liés aux Konditionen / taux, laissés à B) · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      19939,

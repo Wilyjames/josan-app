@@ -15978,7 +15978,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1232"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1234"
    },
    "schritte": [
     {
@@ -16245,7 +16245,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "suite_hors": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1371) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "trous": [

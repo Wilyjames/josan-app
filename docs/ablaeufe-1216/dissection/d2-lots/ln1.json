@@ -167,7 +167,7 @@
     [
      1,
      119,
-     "Unter rechnung.register_v5: Tabelle der Schichten mit mehreren Rechnungsnummern (entfernbare Marken, wenn darf → onEntfernen), Feld NummerFeld (Eingabe + datalist des Rechnungsausgangs, Akte rechnungFelder, vorschlaegeFuerSchicht nach A-Nr.) → onZuordnen([s.key], nr); zweite Tabelle « Rechnung für alle Schichten der Baustelle » (onZuordnen aller keys). Kein eigenes Schreiben: die Callbacks sind die von ErloesSchirm.setzen."
+     "Unter rechnung.register_v5: Tabelle der Schichten mit mehreren Rechnungsnummern (entfernbare Marken, wenn darf → onEntfernen), Feld NummerFeld (Eingabe + datalist des Rechnungsausgangs, Akte rechnungFelder, vorschlaegeFuerSchicht nach A-Nr.) → onZuordnen([s.key], nr); zweite Tabelle « Rechnung für alle Schichten der Baustelle » (onZuordnen aller keys). Kein eigenes Schreiben: die Callbacks sind die von ErloesSchirm.setzen. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

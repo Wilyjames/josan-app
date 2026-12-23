@@ -252,7 +252,7 @@
     [
      678,
      815,
-     "SelbstFormular : pièce jointe saveFile file:todo-<ts> (l.727), « Hinzufügen » l.736 → save → todoSpeichern(selbstTodo, clientRequestId) l.806 ; uebernehmen → vorschlagUebernehmen l.813. Compteurs bereichZaehler/meinArbeitstag/offeneFristen recalculés à chaque rendu."
+     "SelbstFormular : pièce jointe saveFile file:todo-<ts> (l.727), « Hinzufügen » l.736 → save → todoSpeichern(selbstTodo, clientRequestId) l.806 ; uebernehmen → vorschlagUebernehmen l.813. Compteurs bereichZaehler/meinArbeitstag/offeneFristen recalculés à chaque rendu. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      816,
@@ -282,7 +282,7 @@
    ]
   },
   "src/modules/verlauf/aktionen.js": {
-   "lignes": 1502,
+   "lignes": 1524,
    "tranches": [
     [
      1,
@@ -316,8 +316,13 @@
     ],
     [
      1220,
-     1502,
-     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture."
+     1519,
+     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1520,
+     1524,
+     "Fin de table (ronde ABC, Material, Zeitbefund, Wochenplan, zwilling_*), AKTION_HISTORISCH (codes morts lus), AKTION_PRAEFIX (familles dynamiques), aktionRepli et aktionLabel (table → préfixe le plus long → repli, ne lève jamais). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -357,7 +362,7 @@
     [
      1,
      234,
-     "Imports et aides d'affichage : dLabel/dIc, aktionLabel, tagName, personText (ne tombe jamais), gedeckteSchichtenText, betroffenText, squelette. Doc de nurDomaenen (journal borné aux domaines, sans correction). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Imports et aides d'affichage : dLabel/dIc, aktionLabel, tagName, personText (ne tombe jamais), gedeckteSchichtenText, betroffenText, squelette. Doc de nurDomaenen (journal borné aux domaines, sans correction). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      235,
@@ -367,12 +372,12 @@
     [
      344,
      409,
-     "Filtres (bereichsAuswahl, verlaufSuchen, bereichFiltern), tuile heute, groupes par jour ; csvExport : verlaufCsvText + downloadText (téléchargement local, aucune écriture de magasin)."
+     "Filtres (bereichsAuswahl, verlaufSuchen, bereichFiltern), tuile heute, groupes par jour ; csvExport : verlaufCsvText + downloadText (téléchargement local, aucune écriture de magasin). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      410,
      670,
-     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639)."
+     "Rendu : VerlaufZwillingPanel (clé zwilling:modul_verhalten_1213), tuiles 500+, filtres Bereich/Wer/Zeitraum/KwWahl/MonatFeld/Suche, bouton Archiv, lignes (QUI, Bezug, avant→après, motif, betroffen, Konsequenzen, korrigiertDurch) ; champs « Was war falsch? » / « Was ist richtig? » et bouton « Korrektur eintragen » (l.639). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -447,12 +452,12 @@
    ]
   },
   "src/modules/verlauf/wer.js": {
-   "lignes": 80,
+   "lignes": 82,
    "tranches": [
     [
      1,
-     80,
-     "istNurMail, werName (nom tiré d'une adresse seule), werMail (adresse en petit). Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     82,
+     "istNurMail, werName (nom tiré d'une adresse seule), werMail (adresse en petit). Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

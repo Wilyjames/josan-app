@@ -17,7 +17,7 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 5959 |
+| fichiers lus | 5970 |
 | fonctions qui écrivent | 751 |
 | gestes (atteints par un écran) = Schritte | 457 |
 | tâches du système (aucun écran) | 294 |
@@ -555,7 +555,7 @@
 | Kv | 4. Eigene Kosten Speichern | `src/modules/statistik/repository.js:584` | `src/modules/statistik/components/StatistikBereich.jsx:1539` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Kv | 5. Eigene Kosten Loeschen | `src/modules/statistik/repository.js:683` | `src/modules/statistik/components/StatistikBereich.jsx:1575` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 | Kv | 6. Eigene Kosten Wiederherstellen | `src/modules/statistik/repository.js:738` | `src/modules/statistik/components/StatistikBereich.jsx:1588` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
-| Statistik | 1. Datev Einstellungen Setzen | `src/modules/statistik/repository.js:996` | `src/modules/statistik/components/DatevEinstellungen.jsx:37` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
+| Statistik | 1. Datev Einstellungen Setzen | `src/modules/statistik/repository.js:996` | `src/modules/statistik/components/DatevEinstellungen.jsx:40` | statistiker | — | kosten (module, `src/lib/roles.js:1374`) |
 
 ## Module tagesbericht
 

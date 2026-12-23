@@ -38111,7 +38111,7 @@
     "d4_statistik_wirtschafts_alarme"
    ],
    "weiterOffen": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1371) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "teile": [
@@ -38405,7 +38405,7 @@
       "master"
      ],
      "gesteId": "statistik.datevEinstellungenSetzen",
-     "geste": "src/modules/statistik/components/DatevEinstellungen.jsx:37",
+     "geste": "src/modules/statistik/components/DatevEinstellungen.jsx:40",
      "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1273",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {

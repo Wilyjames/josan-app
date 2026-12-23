@@ -3816,8 +3816,8 @@
    "id": "statistik.datevEinstellungenSetzen",
    "titre_de": "DATEV-Einstellungen (Buchungsstapel) speichern",
    "appels": [
-    "src/modules/statistik/components/DatevEinstellungen.jsx:37",
-    "src/modules/statistik/components/DatevEinstellungen.jsx:69",
+    "src/modules/statistik/components/DatevEinstellungen.jsx:40",
+    "src/modules/statistik/components/DatevEinstellungen.jsx:72",
     "src/modules/statistik/repository.js:996",
     "src/modules/statistik/components/StatistikBereich.jsx:1273",
     "src/modules/statistik/repository.js:978",
@@ -20086,7 +20086,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "weiter_extern": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1371) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "schritte": [
@@ -20498,7 +20498,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -20525,7 +20525,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1232",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     },
@@ -20565,7 +20565,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "skrVorschlag(d.skr) (src/modules/statistik/components/DatevEinstellungen.jsx:33) et DATEV_KATEGORIEN",
+      "daten": "skrVorschlag(d.skr) (src/modules/statistik/components/DatevEinstellungen.jsx:36) et DATEV_KATEGORIEN",
       "schwelle": "ne remplir seul que les comptes vides avec la proposition SKR ; Berater/Mandant restent humains",
       "sichtbar": "Verlauf datev_einstellungen_gesetzt avec vorher/nachher",
       "zurueck": "fehlt (aucun retour : on ressaisit)"

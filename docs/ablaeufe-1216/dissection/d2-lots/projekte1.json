@@ -612,7 +612,7 @@
     [
      146,
      302,
-     "Absender (anlegen l.177, abwesend/aktiv l.168-169 → absenderAendern, testmail l.152), Zuständig/Vertretung, Empfänger (adressenLesen contrôle la forme), Standardnachricht (variables, vorschau réelle l.233), Zeitplan (rythme, jour, heure Berlin, période, « Später freigegebene LN » sofort/nächster Termin, erinnerung_tage, pausiert) → einstellungenSpeichern ; le Zeitplan est la borne que lit le cron ln-mail."
+     "Absender (anlegen l.177, abwesend/aktiv l.168-169 → absenderAendern, testmail l.152), Zuständig/Vertretung, Empfänger (adressenLesen contrôle la forme), Standardnachricht (variables, vorschau réelle l.233), Zeitplan (rythme, jour, heure Berlin, période, « Später freigegebene LN » sofort/nächster Termin, erinnerung_tage, pausiert) → einstellungenSpeichern ; le Zeitplan est la borne que lit le cron ln-mail. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      303,
@@ -627,7 +627,7 @@
     [
      1,
      181,
-     "Vorschau complète de l'e-mail (clé ln:versand_vorschau_voll_1212) : Von/An/CC/BCC/Betreff/Text, pièces (même anhangListe que l'envoi), LN de la période qui ne partent pas et pourquoi ; « Nur eine Vorschau — es wird nichts gesendet » (l.176) ; lecture seule (ouvre les PDF par useDateiAnsicht)."
+     "Vorschau complète de l'e-mail (clé ln:versand_vorschau_voll_1212) : Von/An/CC/BCC/Betreff/Text, pièces (même anhangListe que l'envoi), LN de la période qui ne partent pas et pourquoi ; « Nur eine Vorschau — es wird nichts gesendet » (l.176) ; lecture seule (ouvre les PDF par useDateiAnsicht). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -752,16 +752,16 @@
    ]
   },
   "src/modules/projekte/lvDb.js": {
-   "lignes": 313,
+   "lignes": 314,
    "tranches": [
     [
      1,
-     186,
-     "Clé projekte:lv_db_1208 : lecture du format josan-lv/1 (G-Nummer, positions OZ, EP, GB), contrôle au centime (Menge × EP = GB, sommes), aperçu lvDbVorschau (neu / aktualisiert, EP et Menge changés, positions hors LV) — rien n'est écrit ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     187,
+     "Clé projekte:lv_db_1208 : lecture du format josan-lv/1 (G-Nummer, positions OZ, EP, GB), contrôle au centime (Menge × EP = GB, sommes), aperçu lvDbVorschau (neu / aktualisiert, EP et Menge changés, positions hors LV) — rien n'est écrit ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     187,
-     313,
+     188,
+     314,
      "lvDbAnwenden fusionne sans rien perdre (Abrufe, Menge NT, budget, couleur) et ne complète le vertrag que là où il est vide ; ntBerechnen (EP du LV non modifiable, positions neuves « zur Freigabe ») ; ntAusLv prépare l'objet de nachtragErfassen (typ frei, ref lv:<losId>) ; ntFreigabeOffen liste les EP hors LV encore à valider — aucune cloche pour cette Freigabe."
     ]
    ]
@@ -942,7 +942,7 @@
     [
      1,
      137,
-     "Neuf, lu en entier le 23.12 : l'état de l'envoi des LN par projet, lu par la fonction de bord ; panne, droit refusé et rien : trois phrases ; le oui part avec la liste vue et l'état vu ; envoi et oui seulement si darfSenden."
+     "Neuf, lu en entier le 23.12 : l'état de l'envoi des LN par projet, lu par la fonction de bord ; panne, droit refusé et rien : trois phrases ; le oui part avec la liste vue et l'état vu ; envoi et oui seulement si darfSenden. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -983,6 +983,56 @@
      1,
      39,
      "Neuf, lu en entier le 23.12 : les trois positions les plus pressantes d'un Los et la première facture non payée, sorties mot pour mot d'alarmZentrale.js pour couper un cycle ; sans prognose, le dit ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/abrufDokumente.js": {
+   "lignes": 12,
+   "tranches": [
+    [
+     1,
+     12,
+     "Neuf, lu en entier le 23.12 : la lecture de state:dokumente partagée par la fiche du projet et la tafel ; tombée sans miroir : elle lève, tombée avec miroir : marqué ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/components/ProjekteLage.jsx": {
+   "lignes": 33,
+   "tranches": [
+    [
+     1,
+     33,
+     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/lage1223.js": {
+   "lignes": 200,
+   "tranches": [
+    [
+     1,
+     200,
+     "Neuf, lu en entier le 23.12 : la situation en une phrase et ses points (heures au-dessus du Soll, prévision, fonctions hors LV, Nachträge en attente, LN sans Abruf, projets sans Soll, numéros inconnus), chacun avec ses réponses et sa liste ; heures et nombres, aucun montant ; ce qui ne se sait pas est dit ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragGruppe1223.js": {
+   "lignes": 28,
+   "tranches": [
+    [
+     1,
+     28,
+     "Neuf, lu en entier le 23.12 : clé projekte:nachtrag_gruppe_1223 : un groupe de candidats devient les champs d'un seul Nachtrag, refs de chaque Schicht gardées, Betreff sans nom de personne ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/nachtragGruppeGeste1223.js": {
+   "lignes": 19,
+   "tranches": [
+    [
+     1,
+     19,
+     "Neuf, lu en entier le 23.12 : le geste : la question dit heures et somme, ou « Kein Preis hinterlegt », puis nachtragErfassen, la porte existante ; un refus est dit ; sans oui rien ne part."
     ]
    ]
   }
@@ -5236,7 +5286,7 @@
   },
   {
    "was": "Import LV / LV DB : rien de saisi n'est perdu à la fusion ; contrôle au centime",
-   "ou": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:192"
+   "ou": "src/modules/projekte/lvImport.js:102 ; src/modules/projekte/lvDb.js:193"
   },
   {
    "was": "Projekt-Doku : garde serveur de la signature",

@@ -96,7 +96,7 @@
     [
      79,
      178,
-     "BUERO_QUELLEN (nach_vertrag, ausnahme, manuell), rid, monatFehler, rolleFehler (darfSchreiben Bereich abschluss mit Ueberschreibung), laufenderMonat in Europe/Berlin, monatGeschlossen und wennOffen (wirft bei geschlossenem Buero-Monat; unter lohn:sperre_failclosed auch bei unsicherer Lesung, meldet sperreUnbekanntMelden)."
+     "BUERO_QUELLEN (nach_vertrag, ausnahme, manuell), rid, monatFehler, rolleFehler (darfSchreiben Bereich abschluss mit Ueberschreibung), laufenderMonat in Europe/Berlin, monatGeschlossen und wennOffen (wirft bei geschlossenem Buero-Monat; unter lohn:sperre_failclosed auch bei unsicherer Lesung, meldet sperreUnbekanntMelden). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      179,

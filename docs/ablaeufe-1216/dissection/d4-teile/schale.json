@@ -12,7 +12,7 @@
     [
      301,
      590,
-     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes."
+     "Rendu : points ouverts avec bouton goto(view) (navigation, aucune écriture), AbschlussHindernisse sous q2An l.322, boutons « Monat schließen » l.334 / « Trotzdem schließen » l.336 via nurEinmal, renvoi Lohn-Monat en mode nurZustand l.352. Mois clos : photo (brut, versé, gain), écarts brut/versé, bouton « Monat wieder öffnen » l.441 et champ motif + « Öffnen » l.453. SicherungHinweis (date du backup avant réouverture), ligne Werksreset. archivFolgen l.554 lit la promesse des Monatsbücher et toaste l'échec ; aucune écriture propre hors des deux gestes. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -97,10 +97,10 @@
     [
      1,
      260,
-     "Dépôt KV sérialisé state:monatsabschluss. rolleFehler (rôle obligatoire, darfSchreiben('abschluss', rolle, schreibRechte)), lohnGlocke (dispo:lohn sous lohn:glocken_nur_lohn, sinon chefin+lohn), zukunftFehler, exportZaehler/abschlussMeldungText. schliessen() : contrôles (forme, futur, mois courant sous interrupteur, motif erzwungen sous interrupteur, relecture des Klärungen ouvertes), enregistrement fusionné avec l'ancien (photo héritée, verlauf), sSet l.237, logEreignis lohn_monat_geschlossen l.246 (échec rendu en verlaufFehler)."
+     "Dépôt KV sérialisé state:monatsabschluss. rolleFehler (rôle obligatoire, darfSchreiben('abschluss', rolle, schreibRechte)), lohnGlocke (dispo:lohn sous lohn:glocken_nur_lohn, sinon chefin+lohn), zukunftFehler, exportZaehler/abschlussMeldungText. schliessen() : contrôles (forme, futur, mois courant sous interrupteur, motif erzwungen sous interrupteur, relecture des Klärungen ouvertes), enregistrement fusionné avec l'ancien (photo héritée, verlauf), sSet l.237, logEreignis lohn_monat_geschlossen l.246 (échec rendu en verlaufFehler). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     260,
+     261,
      492,
      "Suite schliessen : compte des fichiers (glockenDateien), cloche lohn_monat_geschlossen l.275 par destinataire (id déterministe), invalidation, monatsBuecher l.290 (dokumentationRepository.monatArchivieren l.419, en fond si hintergrund). oeffnen() l.302 : motif obligatoire, monatOeffnenSicherung (backup) l.333, enregistrement status offen l.361, logEreignis lohn_monat_wieder_geoeffnet l.364, cloche l.381 (même id, remplace). istGeschlossen fail-closed sous interrupteur, seriellesRepository + torWache('abschluss') l.401-406, archivMeldung, interrupteurs erzwungen_mit_notiz / laufender_monat_zu, sperrStandVon, enveloppe de list() qui pose les mois clos du congé."
     ]

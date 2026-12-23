@@ -172,12 +172,12 @@
     [
      1,
      64,
-     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture."
+     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      65,
      103,
-     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante."
+     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -597,7 +597,7 @@
     [
      1,
      64,
-     "FICHE_PFLICHT avec l'endroit où compléter, ficheAktiv, ficheLuecken (bestaetigteFunktionen, datevPnr, eintritt ISO), ficheLueckenListe avec compte par champ ; aucune écriture."
+     "FICHE_PFLICHT avec l'endroit où compléter, ficheAktiv, ficheLuecken (bestaetigteFunktionen, datevPnr, eintritt ISO), ficheLueckenListe avec compte par champ ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -957,7 +957,7 @@
     [
      1174,
      1233,
-     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1234,
