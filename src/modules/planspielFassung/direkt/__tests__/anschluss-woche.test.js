@@ -1,6 +1,6 @@
 // C2-ANSCHLUSS-PLAN lot 5 : Wochenbilanz et groupe de la Disposition. Données INVENTÉES. En UTC et à Berlin, le même résultat.
 import { describe, expect, it } from 'vitest'
-import { bilanzDing, gruppeDinge } from '../anschluss/woche.js'
+import { bilanzDing, gruppeDinge, josanDing } from '../anschluss/woche.js'
 import { computeWeek, weekEinsaetze } from '../../../../lib/woche.js'
 import { belegeAuszug } from '../../../planspiel1215/host/innenW3Belege1222.js'
 import * as DATENCENTER from '../../../datencenter/logic.js'
@@ -25,6 +25,10 @@ describe('planspielFassung · direkt · anschluss · Woche und Gruppe', () => {
     const r = gruppeDinge(g, 'a'); expect(r.map((x) => [x.stufe, x.o.id])).toEqual([['ungelesen', 'gruppe:neu'], ['ungelesen', 'gruppe:2'], ['aufgabe', 'gruppe:erinnerung:4']])
     expect(r[0].o.grund).toBe('Du hast 1 Nachricht noch nicht gelesen, von Ben Beispiel.'); expect(r[1].o.grund).toBe('1 von 2 haben sie gelesen. Es fehlen: Cleo Fremd.'); expect(r[0].o.unter).toBe('Zuletzt Ben Beispiel am 04.03.2026, 06:02 Uhr'); expect(JSON.stringify(r)).not.toContain('GEHEIM')
     expect(gruppeDinge(g, 'fremd')).toEqual([]); expect(gruppeDinge(null, 'a')).toEqual([])
+  })
+  it('Josan: wie viele Vorbereitungen auf ein Ja warten, nie der Satz; keine wartet: keine Karte', () => {
+    const v = (stand, faelligAm) => ({ dauerauftragId: 'x', faelligAm, satz: 'GEHEIM', stand }), o = josanDing([v('wartet_auf_ja', '2026-03-04T05:00:00Z'), v('wartet_auf_ja', '2026-03-03T05:00:00Z'), v('ja', '2026-03-01T05:00:00Z')])
+    expect([o.kurz, o.unter]).toEqual(['2 Vorbereitungen', 'Die älteste ist vom 03.03.2026, 06:00 Uhr']); expect(JSON.stringify(o)).not.toContain('GEHEIM'); expect(josanDing([v('nein', '')])).toBeNull(); expect(josanDing(null)).toBeNull()
   })
   it('Dateiname: der einer Rechnung ja, der eines Fotos und einer medizinischen Datei nie', () => {
     const lies = (fname) => belegeAuszug({ rechnungZuordnung: { [`${WOCHE.tag}|0`]: { nr: 'R-1', fname, fileId: 'f1', ts: '2099-03-03T08:00:00Z' } }, fotos: { [`${WOCHE.tag}|0`]: [{ id: 'x', name: 'GEHEIM.jpg', fname: 'GEHEIM.jpg', fileId: 'f2', ts: '2099-03-03T08:00:00Z' }] } }, { R: DATENCENTER, kategorien: ['rechnung', 'foto'], profil: 'chefin', weeks: [WOCHE], overlay: {}, status: {} }).zeilen

@@ -6,7 +6,7 @@ import { fmtH } from '../../../../lib/format.js'
 import { L, O, berlinAus, link, mehr, namen, tt, txt } from './hilfe.js'
 
 export const WOCHE_NAME = Object.freeze({ bilanz: 'Wochenbilanz' })
-export const WOCHE_QUELLE = Object.freeze({ bilanz: ['Wochenbilanz', 'wochenplan'], gruppe: ['Gruppe der Disposition', 'kommunikation'] })
+export const WOCHE_QUELLE = Object.freeze({ bilanz: ['Wochenbilanz', 'wochenplan'], gruppe: ['Gruppe der Disposition', 'kommunikation'], josan: ['Vorbereitungen des Josan-Assistenten', 'kommunikation'] })
 const TAGE = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], oeffnen = (name, view) => [{ id: 'oeffnen', name, ziel: link(view) }]
 
 /** b = { week, abwesend(e), abgelehnt(e), abschnitte: ['01', …] } → la carte, ou null sans une seule Schicht. */
@@ -23,6 +23,13 @@ export function bilanzDing(b, montag) {
   if (!reihen.length) return null
   const doppelt = darf('09') && S.doppel.length > 0
   return { id: `bilanz:${montag}`, art: 'woche', name: 'Wochenbilanz', unter: `Woche ab ${tt(montag)}`, kurz: darf('01') ? `${fmtH(S.net)} Stunden geplant` : 'Bilanz dieser Woche', zustand: doppelt ? 'offen' : 'ok', grund: doppelt ? 'Jemand ist an einem Tag doppelt eingeplant.' : null, verantwortlich: doppelt ? 'Einsatzleitung' : null, auskunft: reihen, gesten: oeffnen('Wochenbilanz öffnen', 'bilanz'), fuenf: { geplant: 'Die Stunden, die im Wochenplan stehen.' } }
+}
+
+/** L'Assistent a préparé quelque chose sur ordre du compte et attend son oui. Combien, depuis quand ; jamais la phrase de l'ordre (elle est à la personne). */
+export function josanDing(liste) {
+  const w = L(liste).filter((v) => v && v.stand === 'wartet_auf_ja'); if (!w.length) return null
+  const alt = berlinAus(w.map((v) => txt(v.faelligAm)).filter(Boolean).sort()[0])
+  return { id: 'josan:vorbereitungen', art: 'nachricht', name: 'Josan wartet auf dein Ja', unter: alt ? `Die älteste ist vom ${tt(alt.tag)}, ${alt.uhr} Uhr` : '', kurz: mehr(w.length, 'Vorbereitung', 'Vorbereitungen'), zustand: 'offen', grund: `Josan hat ${mehr(w.length, 'Sache', 'Sachen')} für dich vorbereitet. Ohne dein Ja geschieht nichts.`, verantwortlich: 'Du', gesten: oeffnen('Vorbereitung öffnen', 'assistent'), fuenf: { geplant: 'Du entscheidest über jede Vorbereitung.' } }
 }
 
 /** Le groupe : ce que je n'ai pas lu, mes messages que quelqu'un n'a pas lus, un rappel encore ouvert. `ich` = mon compte. */

@@ -2,6 +2,7 @@
 // Lecture seule. Chaque source est lue pour elle-même : l'une tombe, les autres restent, et la page nomme celle qui manque. Un profil sans l'écran de l'app ne demande rien.
 import { magasin } from '../schluessel.js'
 import { torLaden } from './woche.js'
+import { readFromKarte } from '../../../../lib/schalterKarte.js'
 const SCHLUESSEL = { plaene: 'state:projektierung_index', koordination: 'state:koordination', notation: 'state:notation', kontrolle: 'state:elkontrolle', faelle: 'state:planungsfaelle', dossiers: 'state:dossiers', akten: 'state:akten',
   durch: 'state:durchfuehrung', abwesenheiten: 'state:antraege', antraege: 'state:sonstige_antraege' }
 /** L'écran de l'app où chacun lit cette source ; il faut l'un d'eux. */
@@ -18,7 +19,7 @@ async function bilanzLesen(K, sicht, darf) {
 }
 export const teil = {
   name: 'anschluss', braucht: ['IQ'], gern: ['RECHTE'], liefert: ['ANSCHLUSS'],
-  tabellen: [...magasin(Object.values(SCHLUESSEL)), 'ma_checkin_status', 'tagesbericht_tage', 'tagesbericht_eintraege', 'team_alle_nachrichten', 'team_alle_gelesen', 'dispo_gruppe_nachrichten', 'dispo_gruppe_vermerke', 'dispo_gruppe_erledigt', 'schicht_bestaetigungen', ...magasin(['state:conf', 'state:conf2', 'state:verwaltung'])],
+  tabellen: [...magasin(Object.values(SCHLUESSEL)), 'ma_checkin_status', 'tagesbericht_tage', 'tagesbericht_eintraege', 'team_alle_nachrichten', 'team_alle_gelesen', 'dispo_gruppe_nachrichten', 'dispo_gruppe_vermerke', 'dispo_gruppe_erledigt', 'smart_vorbereitungen', 'schicht_bestaetigungen', ...magasin(['state:conf', 'state:conf2', 'state:verwaltung'])],
   schluessel: Object.values(SCHLUESSEL), kopieSelbst: Object.values(SCHLUESSEL),
   async rechne(K) {
     const [{ sGetStand }, R, { sichtVon, LEITUNG }, { anschlussBauen }, { notationFuerMa, notationRegelnMitStandard }, { dossierSichtbar }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/roles.js'), import('../rechte.js'), import('../anschluss/dinge.js'), import('../../../notation/logic.js'), import('../../../../lib/smart/dossierBestand.js')])
@@ -28,8 +29,9 @@ export const teil = {
         if (!SCHIRME[q].some((v) => sicht.includes(v)) || sichtVon(rechte, key) === 'zu') { stand[q] = 'zu'; return }
         try { const r = await sGetStand(key, null); stand[q] = r.gefallen ? 'nicht' : 'da'; wert[q] = r.wert } catch (e) { stand[q] = zustand(e) }
       }),
-      ...[['checkin', 'ma_status_lesen', { p_seit: K.montag }, true], ['berichte', 'planspiel_tagesberichte_kurz_1223', { p_tage: 7 }, LEITUNG.includes(K.profil)], ['team', 'team_alle_lesen', { p_seit: seit }, true], ['gruppe', 'dispo_gruppe_lesen', { p_seit: seit }, sicht.includes('showroom')]].map(async ([q, rpc, p, darf]) => {
+      ...[['checkin', 'ma_status_lesen', { p_seit: K.montag }, true], ['berichte', 'planspiel_tagesberichte_kurz_1223', { p_tage: 7 }, LEITUNG.includes(K.profil)], ['team', 'team_alle_lesen', { p_seit: seit }, true], ['gruppe', 'dispo_gruppe_lesen', { p_seit: seit }, sicht.includes('showroom')], ['josan', 'smart_vorbereitungen_lesen', {}, sicht.includes('assistent')]].map(async ([q, rpc, p, darf]) => {
         if (!darf) { stand[q] = 'zu'; return }
+        if (q === 'josan' && readFromKarte()['smart.dauerauftrag_server'] !== 'ein') { stand[q] = 'aus'; return }   // die App selbst zeigt es dann nicht
         try { const { data, error } = await K.sb.rpc(rpc, p); stand[q] = error ? zustand(error) : data == null ? 'zu' : 'da'; wert[q] = data } catch (e) { stand[q] = zustand(e) }
       }),
     ]
