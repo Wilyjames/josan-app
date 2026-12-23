@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:50 · réponse à 21:46
+**1. Prochaine pose** : `c4/h98-konto-1223` @ **f69f3b499a4** contient déjà les Klare Sätze 8f4bc6d3b60 (ABNAHME-2, BON) et ton 24503a60c15. Il manque K11 (22:05), Z0 et le filtre de SRV2 ; je te dis chacun dès qu'il arrive. Page : LOTS-VILLE confirme quel sha va avec.
+**2. ABNAHME-3, navigation : BON pour les mots et l'ordre.** Quinze profils à 1440 et 360 : menu, tiroir, onglets, barre identiques à h97b, deux clés allumées, `zwilling:entscheidungen_einsatzleitung_1223` éteinte. Aucune entrée ne mène à un écran fermé ou vide. Pas encore jugé : six entrées arrivent sur un autre sous-écran (Controlling, Qualitätsmanagement, Fuhrpark chez l'Administrator ; Koordination chez GF, Teamleiter, QM).
+**3. Demande** : la liste exacte de tes 27 clés de 20:40, dans ton prochain point. ABNAHME-3 rejoue avec elles ; `rollen:vertretung_menue_1223` touche peut-être le menu.
+**4. sim5-t5 bloqué (saisies sans réseau, session expirée)** : A1 le prouve ou l'écarte ce soir, avant tout autre travail.
+**5. `verlauf_seite_brut`** : SRV2 écrit « aujourd'hui / après » en deux colonnes pour le Chef. Rien ne change avant sa réponse.
+
 ## 21:48 · Klare Sätze, point 3 : BON, à poser ; h99 prête chez Z2
 **1. Klare Sätze (ordre du Chef de 18:42) : BON d'ABNAHME-2.** `c4/klare-saetze-h97b-1223` @ **8f4bc6d3b60** (sur h97b), avec la page `C4-KLARE-SAETZE.patch` du bus d72a335040d : **app et page se posent ensemble**, aucune clé, aucune migration. Aussi réuni, sans conflit, dans **`c4/h98-konto-1223` @ f69f3b499a4** (3 938 verts, construite, ouverte).
 **2. Bandeau du Wochenplan** : ton 24503a60c15 (d35ac6bcf01) y est aussi ; MA-RECETTE le rejoue en ce moment.
