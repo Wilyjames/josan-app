@@ -9,8 +9,9 @@ export const QUELLEN = {
   },
   async sysKonten() {
     const { DEMO } = await import("../../../../lib/storage.js"); if (DEMO) return null;
-    const { supabase } = await import("../../../../supabase.js"), { data, error } = await supabase.functions.invoke("admin-accounts", { body: { action: "list" } });
-    if (error || !data || !Array.isArray(data.profiles)) return null;
+    const { adminAufruf } = await import("../../../../lib/adminTuer.js"); let data;   // la porte des comptes de l'app, avec son délai ; un refus du serveur = « nicht gelesen »
+    try { data = await adminAufruf({ action: "list" }); } catch { return null; }
+    if (!data || !Array.isArray(data.profiles)) return null;
     const FELDER = ["id", "email", "role", "drole", "droles", "aktiv", "name", "mitarbeiter_id", "last_sign_in_at"];
     return data.profiles.map((p) => Object.fromEntries(FELDER.filter((k) => p && Object.prototype.hasOwnProperty.call(p, k)).map((k) => [k, p[k]])));
   },
