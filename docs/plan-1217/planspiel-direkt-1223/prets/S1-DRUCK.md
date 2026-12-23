@@ -1,6 +1,6 @@
 # S1-DRUCK : impressions et PDF (réserve)
 
-- Branche `c4/druck-pdf-1223` @ 437c82053b0 (**ne pas prendre 2a6e49d6d59** : il changeait le bulletin de paie), posée sur `c4/app-entiere-tete-1223` @ 6e4abeff5d9
+- Branche `c4/druck-pdf-1223` @ 8c59751c809 (**ne pas prendre 2a6e49d6d59** : il changeait le bulletin de paie), posée sur `c4/app-entiere-tete-1223` @ 6e4abeff5d9
 - Aucune clé, aucune migration. L'écran ne change pas : une partie est dans `@media print`, l'autre dans le fichier PDF. Dans App.jsx, une seule ligne : le fond du Einsatzplan garde sa couleur à l'impression. styles.js pas touché.
 
 ## FAIT
@@ -16,13 +16,25 @@
 
 **Bulletin de paie : inchangé, exprès.** Une garde (`m3-fix-tranche3`) le tient à l'octet près. J'avais ajouté la couleur d'impression, la garde a rougi, je l'ai retirée. Son bandeau sombre peut donc s'imprimer clair, selon le réglage du navigateur.
 
+**Ajouté dans 8c59751c809** (regardé page par page, listes longues inventées) :
+| Document | Avant | Maintenant |
+|---|---|---|
+| « Plan als PDF » | page suivante sans Baustelle ni jour ; une page presque vide par Baustelle | la Baustelle en haut de chaque page, un jour jamais coupé (8 pages, puis 7) |
+| Simulationsbericht du Netz | 3 pages blanches ; titres de colonnes hachés, dates coupées | aucune page blanche, titres entiers, debout (5 pages, puis 2) |
+| Audit-Mappe et tout PDF du moteur commun | la suite d'un tableau ne disait plus de quoi elle parle | « A-104 · … (Fortsetzung) » |
+
+Regardés sans défaut : Stundennachweis (62 lignes), Nachweis Büro, Verlauf, Leistungsnachweis (deux modèles), Dokument de 60 personnes, 60 étiquettes QR, dossier de Projektierung (16 pages), Abwesenheiten, Quartal, Finanzen.
+
 ## MANQUE
-- Regardés, sans défaut de page trouvé : Abwesenheiten, Quartal, Finanzen (11 pages ; pas de bouton « Drucken »).
-- Pas encore vus : « Plan als PDF », Lohnabrechnung, Stundennachweis, Leistungsnachweis, Fahrzeugprotokoll, Audit-Mappe, Projektierung, Netzbericht, QR-Code. À imprimer avec de longues listes.
-- Pas vu : le Plan en vue « Übersicht », impression depuis le téléphone, Safari et Firefox.
+- Pas vus : « Rechenweg drucken » (Projektierung), le Plan en vue « Übersicht », impression depuis un téléphone, Safari et Firefox.
+- Le Simulationsbericht écrit ses dates « 2026-11-25 – 2026-12-23 », à l'écran et sur papier. Règle : TT.MM.JJJJ. Pas corrigé : deux gardes (`netz-steuerung-tempo-1204`) tiennent ce texte à l'octet près. À trancher.
 - La page Lohn automatisch charge ses derniers blocs tard : imprimée trop tôt, « Monatsabschluss » manque sur le papier (vu deux fois dans le banc).
 
 ## Tests
+8c59751c809 : Export, styles, Audit-Mappe et bancs des compléments, 589 verts ; Netz, 281 verts, plus son banc navigateur (UTC). Tous les fichiers qui nomment App.jsx : en cours.
+
+Avant, sur les sha plus anciens :
+
 Tous les fichiers qui nomment App.jsx (1052 demandés, 1016 joués, UTC), joués sur 2a6e49d6d59 : 19 rouges, contre 16 sans moi. Les 3 de plus venaient du bulletin de paie ; ce test et ceux de la réception sont verts sur 437c82053b0 (52). La série entière n'a pas été rejouée après ce retrait. Un fichier de plus ne démarrait pas dans la série (`abmelden-nur-dieses-geraet`) ; joué seul, il est vert.
 
 Export, Dokumente, Dokumentation, Audit, Fuhrpark, Arbeitsunfall, Statistik, Wochenplan, Komponenten et styles : 3956 verts, 7 rouges, en UTC et à Berlin. Les 7 mêmes rouges existent sur la base sans moi (rejoués) : `c-stat-01` (5), `archivieren-kollision` (1), `ma-telefon-schaden-ohne-netz` (1) ; `c-stat-04` et `c-stat-09` ne démarrent pas, là non plus. Grande série pas jouée.
