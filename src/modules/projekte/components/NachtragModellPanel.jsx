@@ -81,9 +81,9 @@ function Uebersicht({ stand, projekt }) {
   return (
     <div className="nm-tbl-wrap">
       <table className="tbl" data-testid="nm-uebersicht"><thead><tr>
-        <Kopf kurz="Los" lang="Los" /><Kopf r kurz="Entwürfe" lang="Entwürfe" /><Kopf r kurz="Offen" lang="beantragt offen (Anz.)" /><Kopf r kurz="Überfällig" lang="davon überfällig" /><Kopf r kurz="o. Pos." lang="ohne Position" />
+        <Kopf kurz="Los" lang="Los" /><Kopf r kurz="Entwürfe" lang="Entwürfe" /><Kopf r kurz="Beantragt" lang="beantragt offen (Anz.)" /><Kopf r kurz="Überfällig" lang="davon überfällig" /><Kopf r kurz="o. Pos." lang="ohne Position" />
         <Kopf r kurz="Gen." lang="genehmigt (Anz.)" /><Kopf r kurz="Abgel." lang="abgelehnt (Anz.)" />
-        <Kopf r kurz="Offen netto" lang="Beantragt offen netto" /><Kopf r kurz="Gen. netto" lang="Genehmigt netto" /><Kopf r kurz="Gen. brutto" lang="Genehmigt brutto" />
+        <Kopf r kurz="Beantragt netto" lang="Beantragt offen netto" /><Kopf r kurz="Gen. netto" lang="Genehmigt netto" /><Kopf r kurz="Gen. brutto" lang="Genehmigt brutto" />
       </tr></thead><tbody>
         {stand.lose.map((t) => (
           <tr key={t.losId} data-testid={`nm-uebersicht-${t.losId}`}>
