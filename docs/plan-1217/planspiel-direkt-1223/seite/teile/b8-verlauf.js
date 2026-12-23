@@ -28,7 +28,8 @@ const VERLAUFK = (() => {
     if (g.k === 'bett') return [`Unterkunft für ${bn} geklärt`, nam(eins(l.map(ma)))]; const b = BUERO[g.k]; return [b ? (l.length === 1 ? b[0] : b[1](l.length)) : VORAUSK.fkt(l[l.length - 1].l) + (l.length > 1 ? ` (${l.length} Mal)` : ''), wer.length && g.k !== 'technik' && g.k !== 'lohn' ? nam(wer) : ''];
   }
   /** Alle Gruppen einer Liste von Einträgen, der Zeit nach: { bau: [...], buero: [...], n } */
-  function gruppen(l) {
+  const GRUPPEN = new WeakMap(), gruppen = l => { let g = GRUPPEN.get(l); if (!g) GRUPPEN.set(l, g = gruppiert(l)); return g; };
+  function gruppiert(l) {
     const bau = [], bu = new Map(), offen = new Map();
     for (const q of l) {
       const k = WAS[q.a]; if (!k) { const b = BKEY(q.a); if (!bu.has(b)) bu.set(b, { k: b, b: -1, l: [], c: 'soft' }); bu.get(b).l.push(q); continue; }
@@ -38,13 +39,15 @@ const VERLAUFK = (() => {
     const fertig = g => { const [t, x] = satz(g), a = g.l[0], e = g.l[g.l.length - 1]; return { ...g, t, x: [x, a.tag === e.tag && min(e) - min(a) >= 60 ? `bis ${e.z} Uhr` : ''].filter(Boolean).join(' · '), i: a.i, z: a.z, tag: a.tag }; }; return { bau: bau.map(fertig).sort((a, b) => a.l[0].i - b.l[0].i), buero: [...bu.values()].map(fertig).sort((a, b) => b.l.length - a.l.length), n: l.length };
   }
   /** Ein Tag in einem Satz: „2 Absagen, 14 Zusagen, 9 Personen aus Schichten genommen, 7 neu eingeteilt“ */
-  function kurz(l) {
+  const KURZ = new WeakMap(), kurz = l => { let k = KURZ.get(l); if (!k) KURZ.set(l, k = gekuerzt(l)); return k; };
+  function gekuerzt(l) {
     const z = k => l.filter(q => WAS[q.a] === k), sch = x => eins(x.map(q => tagL(q) + '|' + q.b + '|' + q.d + '|' + q.wer)).length, ab = sch(z('ab')), zu = sch(z('zu')) + z('wo').length, raus = eins(l.filter(q => /entfernt$/.test(q.a)).map(ma)).length, rein = eins(l.filter(q => q.a === 'schicht_zugewiesen').map(ma)).length, da = eins(z('da').map(q => q.wer)).length;
     return { ab, zu, raus, rein, da, t: [ab ? zahl(ab, 'Absage', 'Absagen') : '', zu ? zahl(zu, 'Zusage', 'Zusagen') : '', raus ? zahl(raus, 'Person', 'Personen') + ' aus Schichten genommen' : '', rein ? `${rein} neu eingeteilt` : '', da ? `${da} vor Ort eingecheckt` : ''].filter(Boolean) };
   }
   const HEUTE = () => VORAUSK.tagD(KERN.tagVon(ZUSATZ.kern.jetzt)), GESTERN = () => VORAUSK.tagD(plusT(KERN.tagVon(ZUSATZ.kern.jetzt), -1)), tagW = t => (t === HEUTE() ? 'Heute' : t === GESTERN() ? 'Gestern' : t);
   const zeile = (g, mitTag) => { const an = g.l.some(q => q.i === S.vf), auf = an && S.vz === g.i && g.l.length > 1; return `<button class="vc${an ? ' an' : ''}" style="--t:${C[g.c]}" data-do="vgr:${g.i}"${g.l.length > 1 ? ` aria-expanded="${auf}"` : ''}><time>${g.z}</time><i class="pkt"></i><span>${g.t}${g.x || mitTag ? `<small>${[mitTag ? tagW(g.tag) : '', g.x].filter(Boolean).join(' · ')}</small>` : ''}</span>${ico('next')}</button>${auf ? `<div class="vcd">${g.l.slice(-40).map(q => `<button class="${q.i === S.vf ? 'an' : ''}" data-do="fakt:${q.i}"><time>${q.z}</time><span>${VORAUSK.fkt(q.l)}${q.wer ? `<small>${q.wer}</small>` : ''}</span></button>`).join('')}${g.l.length > 40 ? `<p class="kleinp">Die letzten 40 von ${g.l.length}.</p>` : ''}</div>` : ''}`; };
-  const vonTag = i => FAKT.filter(q => q.tag === TAGL[i].t), tag24 = () => FAKT.filter(q => EVT[q.i][0] > EVT[NF - 1][0] - 86400);
+  /* Die Einträge stehen fest, solange diese Lesung da ist: einmal nach Tagen sortiert, einmal gruppiert. Bei tausenden Einträgen dauerte sonst jeder Klick auf „Verlauf“ spürbar länger. */
+  let NT = null; const LEERT = [], vonTag = i => { if (!NT) { NT = new Map(); for (const q of FAKT) { const l = NT.get(q.tag); if (l) l.push(q); else NT.set(q.tag, [q]); } } return NT.get(TAGL[i].t) || LEERT; }, tag24 = () => FAKT.filter(q => EVT[q.i][0] > EVT[NF - 1][0] - 86400);
   /** für den Kopf der Karte: der ganze gewählte Tag ; läuft er gerade ab, gezählt bis zu dem Eintrag, den die Stadt zeigt */
   function kopf() { const e = FAKT[S.live ? S.live.i : S.vf] || FAKT[NF - 1], i = TAGL.findIndex(q => q.t === e.tag), k = NE && i >= 0 ? kurz(vonTag(i).filter(q => !(S.spielt || S.live) || q.i <= e.i)) : { ab: 0, zu: 0, raus: 0, rein: 0 }; return { werte: [S.live ? ['Eintrag', S.live.i - S.live.von + 1, C.blau, 'von ' + (NF - S.live.von)] : ['Tag', e.tag || '', C.blau], ['Zugesagt', k.zu, C.mint], ['Abgesagt', k.ab, k.ab ? C.rot : C.ink], ['Umgeteilt', Math.max(k.raus, k.rein), C.gelb]], meldung: e.leer ? e.l : `${e.tag} ${e.z} · ${eintrag(e)}`, farbe: C[e.c] }; }
   /** ein einzelner Eintrag als Satz */

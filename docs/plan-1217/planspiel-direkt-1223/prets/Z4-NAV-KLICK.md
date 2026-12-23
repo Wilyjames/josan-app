@@ -1,6 +1,6 @@
 # Z4-NAV-KLICK — un clic dans la navigation répond tout de suite (23.12.2026)
 
-Branche `c4/app-nav-klick-1223` @ eacf52a3f77, base `reprise/c2-h97-tete-1223` @ efd25d6cf75. **PRÊT à poser, clé éteinte.** Aucune migration. App.jsx pas touché.
+Branche `c4/app-nav-klick-1223` @ 11090f7401f, base `reprise/c2-h97-tete-1223` @ 0fad5020b90. **PRÊT à poser, clé éteinte.** Aucune migration. App.jsx pas touché.
 Clé : `perf:nav_sofort_1223` (fiche `docs/schalter/perf-nav-sofort-1223.md`). COORD2 seul allume.
 
 ## Le défaut
@@ -20,6 +20,8 @@ L'entrée touchée n'était marquée qu'après le calcul et le dessin de tout l'
 ## Contrôlé
 - 6 945 tests verts autour des fichiers touchés. 3 rouges identiques sur h97 seul (`constats-repli-1219`, `css-kritisch-1221` ×2 : empreinte à renouveler avec `node scripts/c2-vitesse/css-kritisch.mjs --erneuern`). `css-start-schirme-1222` n'a pas pu tourner ici (navigateur absent), ici comme sur h97. La suite entière n'a pas tourné.
 - Leiste STEUERUNG : mêmes mots et nombres, clé éteinte et allumée (Koordination, Fuhrpark).
+- Animations réduites : la ligne dorée est là, immobile, pendant le calcul (testé dans le navigateur ; avant, elle ne se montrait pas).
+- Les mesures et les 6 945 tests datent de eacf52a3f77 ; après la réunion avec 0fad5020b90, 103 tests ciblés verts.
 - Un seul clic arrive à l'app ; la dernière touche gagne ; les droits sont jugés comme hier.
 
 ## Pour C2-VITESSE

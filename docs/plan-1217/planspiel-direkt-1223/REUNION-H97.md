@@ -100,7 +100,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Joué : planspielFassung, planspiel1215/host, zwillingRegler, lauf4 et voisins : 8 588 verts, 1 banc corrigé et 2 délais de 20 s sous charge, verts rejoués seuls. Preuve à deux navigateurs verte à b3abed3fa74 : ouverture 8,0 s, un changement visible en 7,7 s.
 - Suite entière UTC lancée sur 1d9463795f9 (il n'y manque que la correction du contrôle des clés et son banc) ; chaque rouge corrigé au fil de l'eau, puis Berlin sur la tête finale.
 - Dehors : K5 45d9150008e (« PRÊT À JUGER », pas de verdict), K11 14443fe59c6 (« pas encore prêt »), lignes 6 à 13 (COORD4 n'a pas dit PRÊT).
-- **A2-TERRAIN, lots 1 à 17 : `c4/app-a2-terrain-1223` @ 5143e71116b (PRÊT)**, base `c4/app-entiere-tete-1223` @ 667948fcc1e. Durchführung, Zeiterfassung, QM, Audit, Checkliste, Übergabe, Bautagebuch, Arbeitsunfall, onglet du LN-Management. 4 clés neuves éteintes : `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`. Aucune migration. `prets/A2-TERRAIN.md`.
+- **A2-TERRAIN, lots 1 à 21 : `c4/app-a2-terrain-1223` @ f742f391c8e (PRÊT)**, base `c4/app-entiere-tete-1223` @ 667948fcc1e. Durchführung, Zeiterfassung, QM, Audit, Checkliste, Übergabe, Bautagebuch, Arbeitsunfall, onglet du LN-Management, la Baustelle visée sous les yeux. Contient la ligne commune de Z0 (c447d2c7da9). 6 clés neuves éteintes : `durchfuehrung:lage_zuerst_1223`, `zeiterfassung:lage_zuerst_1223`, `arbeitsunfall:baustelle_heute_1223`, `lage:baustelle_oeffnet_karte_1223`, `durchfuehrung:masse_ohne_abwesende_1223`, `durchfuehrung:abschluss_eine_frage_1223`. Aucune migration. `prets/A2-TERRAIN.md`.
 - **MA-1 Meine Arbeit, lot 1 : `c4/ma-arbeit-1223` @ 7b837fe67ec (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Heute, Plan, Team du Mitarbeiter : 13 défauts. Aucune clé, aucune migration. `prets/MA-1-ARBEIT.md`.
 - **MA-3 Meine Sachen, lot 1 : `c4/ma-sachen-1223` @ 05e0694e241 (PRÊT À RELIRE, RECETTE pas passée)**, base 630a1ddafe2. Profil, Anträge, Tank, Suche, Tutorial, cloche du Tausch : 17 défauts. Aucune clé, aucune migration. `prets/MA-3-SACHEN.md`.
 
@@ -119,7 +119,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **597fdd950ecf54ba24dc41612c8a88738b6b8
 - Une ligne d'App.jsx (alerte « Nachweis ») ; l'empreinte de `_patchStand.js` ne change pas, la ligne est inscrite dans `c2-parcours-1222/_komplemente.js`. `prets/C2-ROLLEN16.md`.
 
 ## 14:00, C2-JAHRESWECHSEL
-- **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (PRÊT)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
+- **Lot 1 : `c2/jahreswechsel-1223` @ 424db36173b (REMPLACÉ, voir 15:20)**, base de1a6de72ff. Ordre KW 53 / KW 1, « 02.01. » sans année lu en 2027, Josan. Aucune clé, aucune migration. 339 fichiers voisins verts en UTC et à Berlin, sauf `k713-1215`, déjà rouge sur la base. App.jsx touché : recalculer l'empreinte de `_patchStand.js` après fusion. `prets/C2-JAHRESWECHSEL.md`.
 - **Lots 2 et 3 : `c2/jahreswechsel-1223` @ 250ecf3908d (PRÊT, contient le lot 1), à poser avant le 01.01.** Compte de congés au passage d'année, échéances avec leur année. Aucune clé, aucune migration. Verts en UTC et à Berlin sauf `k713-1215`. Change une règle épinglée : un congé pris en avance se reporte en négatif (décisions du 30.11. et du 23.12.).
 - **MA-3, lot 3 : `c4/ma-sachen-1223b` @ c22c1eefdeb (PRÊT À RELIRE)**, base c4/ma-tete-1223b @ 17775954119. Chat, Check-in, Stellungnahme, Erklärung, Tank, menu. 34 FAIT, 11 MANQUE. Aucune clé, aucune migration.
 
@@ -161,5 +161,12 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 - **C2-PROFILE13, groupes B et C : `c2/profile13-1223` @ 4f5b385371a (PRÊT, remplace 21dba1e5885)**. Les 13 profils sont jugés : la clé peut être `an`. Même ordre de pose. `prets/C2-PROFILE13.md`.
 
 ## 15:20, C2-JAHRESWECHSEL
-- **Lot 4 : `c2/jahreswechsel-1223` @ 505204d8853 (PRÊT)**, contient les lots 1 à 3. À poser avant le 01.01. « Woche kopieren » et « Woche anlegen » laissent la semaine neuve ouverte (avant : retour à aujourd'hui, ou la mauvaise semaine). Aucune clé, aucune migration. 1 148 fichiers voisins : 4 rouges, tous déjà sur la base. Prendre le lot 4, pas les lots 1 à 3 seuls : ils laissaient `komplemente-1222` rouge. `prets/C2-JAHRESWECHSEL.md`.
+- **`c2/jahreswechsel-1223` @ f84f4939012 (PRÊT, remplace 424db36173b et 505204d8853)**, déjà réunie avec h97 @ 56af5fec3a1. Sans mon lot 2 : le compte de congés reste à A3 (`urlaubJahresregeln.js`), dont les clés sont à allumer avant le 01.01. Aucune clé, aucune migration de ma part. 1 259 fichiers voisins : les mêmes 26 rouges que h97. Deux conflits de listes de bancs : garder les deux côtés. `prets/C2-JAHRESWECHSEL.md`.
 - **C2-PROFILE13, étape 1 (13 profils en lecture) : `c2/h96l-1223` @ d4be11249b9 (PRÊT)**, base 2657317b786 ; remplace les lignes C2-PROFILE13 plus haut. Migration 149000, app et page ensemble, puis la clé.
+
+## 15:45, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ 00d02704234 (PRÊT, remplace d4b5192abc6)**, base c0a636e28fb. En plus : W9, W8, page « Einstellungen: was fehlt ». Migrations 20261223150300 (après l'app), 150400, 150500, à ajouter à la liste NACH. Deux clés neuves, éteintes : `standardwerte:rechnen_1223`, `einstellungen:was_fehlt_1223`. Diff pour la page : `prets/C2-EINSTELLEN-w8-seite.diff`. Détail : `prets/C2-EINSTELLEN.md`.
+
+## 15:55, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.
+- **MA-2, lot 3 : `c4/ma-nachweise-1223b` @ 4f59cabeaca (PRÊT À RELIRE)**, remplace ae3b92be617. INFO-STANDARD pour Zeiten, LN, Nachweise, PSA, Bautagebuch ; Verlust sans réseau ne dit plus « gemeldet ». 45 FAIT, 3 MANQUE. Aucune clé, aucune migration. Conflit attendu avec A2-TERRAIN dans `BautagebuchEintrag.jsx`.

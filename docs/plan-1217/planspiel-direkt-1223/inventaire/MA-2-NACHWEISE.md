@@ -10,7 +10,7 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-nachweise-1223/a
 **CSS :** 8 onglets à 320, 360, 390, 414, 768, 1024, 1440 et 1920 : 64 vues, aucune page trop large. Mesuré avant les deux derniers commits, qui touchent le document ouvert (remesuré aux huit largeurs) et un titre de la Übergabe.
 **Rapide ? :** à 360, processeur ×4, 8 Mbit/s et 60 ms, avant → après : Heute 0,6–1,7 → 0,7–1,8 s ; Plan 0,1–0,3 → 0,2–0,3 s ; Stunden 0,2–0,5 → 0,2–0,5 s ; Material 0,2–0,3 → 0,3–0,4 s ; Profil 0,6–0,7 → 0,6–0,7 s. Mesuré sur 4e23508e6b6, avant la fusion de la tête.
 
-**Réseau coupé :** joué à 360 sur `c4/ma-nachweise-1223b` @ ae3b92be617 (tête 1223b @ 5d6a295fe04 plus deux commits), appels au serveur vraiment coupés. Lignes 35 à 41.
+**Réseau coupé :** joué à 360 sur `c4/ma-nachweise-1223b` @ ae3b92be617 (tête 1223b @ 5d6a295fe04 plus deux commits), appels au serveur vraiment coupés. Lignes 35 à 41. Le lot 3 est sur 4f59cabeaca.
 
 ## Écrans
 
@@ -53,7 +53,7 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-nachweise-1223/a
 | 30 | Reklamieren (mois fermé) | oui | même 400 → plus | rejoué, « offen — wartet auf Prüfung » | FAIT |
 | 31 | Nachweis ajouter, enlever, voir, « Datei nachreichen » | oui | fichier .txt accepté → photo ou PDF seulement | rejoué pour nachreichen ; le reste 11:46 | FAIT |
 | 32 | Jour futur | oui | aucun | 12:32 | FAIT |
-| 33 | Gestes à 1024 et 1440 | – | joués jusqu'au bout : Bautagebuch, Übergabe. Seulement ouverts : Schicht, Zeiten, feuille du jour, Nachmelden, Scan, Verlust, document, Unfall | aucune erreur | MANQUE : envoyer les autres à 1024 et 1440 |
+| 33 | Gestes à 1024 et 1440 | oui | aucun ; joués jusqu'au bout : Zeiten, LN, Nachweis, Verlust, Nachmelden, Reklamieren, Unfall, PSA, signature, Rückgabe, Bautagebuch, Übergabe. Mitnehmen : 1024 seulement (à 1440, le refus venait de mes articles en double) | compté au serveur | FAIT |
 | 34 | Démarrage à froid | – | recharger la page prend 21 s au banc, avant comme après ; cause pas cherchée | – | MANQUE : mesurer sur un vrai serveur |
 | 35 | Sans réseau : signer un document | oui, après correction | la signature restait sur l'appareil tant qu'on n'ouvrait pas Heute (100 s d'attente sur le document : rien) → part toute seule de tous les écrans (ae3b92be617) | 3 s après le retour ; 6 s après réouverture sur Stunden | FAIT |
 | 36 | Sans réseau : LN photo | oui | aucun | arrivé au retour | FAIT |
@@ -61,6 +61,18 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-nachweise-1223/a
 | 38 | Sans réseau : Unfall | oui | aucun | arrivé au retour | FAIT |
 | 39 | Sans réseau : Rückgabe avec photo | oui | « Bitte erneut zurückgeben » alors qu'elle part seule → « Nicht noch einmal zurückgeben » (ae3b92be617) | arrivé au retour | FAIT |
 | 40 | Sans réseau : signer une PSA, répondre à une Übergabe | non gardé, et c'est dit : « nicht gespeichert », « NICHT gesendet » | la bande du haut dit en même temps « Deine Eingaben werden gespeichert » | – | MANQUE : la bande contredit le message (MA-TELEFON) |
-| 41 | Sans réseau : Nachweis, Verlust, Zeiten, Nachmelden, Reklamieren | – | pas joué avec une vraie coupure | – | MANQUE |
+| 41 | Sans réseau : Nachweis, Verlust, Zeiten, Nachmelden, Reklamieren | oui, après correction | Verlust disait « gemeldet » alors qu'il attendait → « Auf diesem Gerät gespeichert » (10f8a28a650) | 360, vraie coupure ; tous arrivés au retour | FAIT |
 
-**Compte : 41 lignes, 36 FAIT, 5 MANQUE** (9, 33, 34, 40, 41).
+## Information (ordre du Chef, `INFO-STANDARD.md`)
+
+| # | Où | Avant → après | Preuve | État |
+|---|---|---|---|---|
+| 42 | Zeiten | « Ist-Zeit fehlt » sans jour → jour, heure, ce qui compte en attendant, fin du droit de saisir ; heures à contrôler : quand, combien de plus, qui est dran | 360, 390, 1440 | FAIT |
+| 43 | Resturlaub | « davon verplant: — » → « Anspruch nicht eingetragen » et à qui demander. Le chiffre reste « — » | 360, 390, 1440 | FAIT |
+| 44 | Leistungsnachweis | « fehlt » → depuis quand, et « ein Foto vom Blatt genügt » | 360, 390, 1440 | FAIT |
+| 45 | Nachweise, Unterweisungen | depuis combien de jours, quoi faire. Le motif de refus de la Verwaltung écrasait le nom à 1440 → sous la date | 360, 390, 1440 ; motif par le code et le test seulement | FAIT |
+| 46 | PSA | depuis combien de jours, et ce qui manque sans signature | 360, 390, 1440 | FAIT |
+| 47 | Bautagebuch (Tagesbericht) | rien → jour vide ou déjà écrit, ce qui se passe sans lui ; en attente de réseau : écrit sous le bouton | 360, 390, avec coupure ; refus du serveur à 390 ; 1440 | FAIT |
+| 48 | Meldungen envoyées | quand, qui est dran, ce qui compte en attendant | 390 pour une Nachmeldung ; phrase de la Reklamation par test seulement | FAIT |
+
+**Compte : 48 lignes, 45 FAIT, 3 MANQUE** (9 : CSS-TELEFON, 34 : Z4, 40 : MA-TELEFON).
