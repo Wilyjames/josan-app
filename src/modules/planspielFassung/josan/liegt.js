@@ -8,6 +8,7 @@ import { berechnetNeu, gemerkt } from '../../zwillingNeu/kern/faelle.js'
 import { werVon } from '../../zwillingNeu/kern/konto.js'
 import { wortVon } from '../../zwillingNeu/kern/worte.js'
 import { themaForm } from './thema.js'
+import { rechtOderStandard } from '../../../lib/rechteSpeicher.js'
 import { bisKopf } from '../../zwillingNeu/kern/zeit.js'
 import { abgleichStand, zustandAbonnieren } from '../../zwillingZustand/zustand.js'
 
@@ -16,11 +17,16 @@ export const WARTEN_MS = 45000, ZEIGEN = 6
 const L = (x) => (Array.isArray(x) ? x : []), Z = (n, e, v) => `${n.toLocaleString('de-DE')} ${n === 1 ? e : v}`, punkt = (t) => String(t).trim().replace(/[.\s]+$/, '') + '.'
 const zeile = (e) => [[e.wo, e.wann].filter(Boolean).join(' · '), e.bis ? `${bisKopf(e)} ${e.bis}` : '', e.warumDu, e.folge].filter(Boolean).map((t, i) => (i < 2 ? t : punkt(t))).join('\n')
 
+/** Le nom d'un Nachweis peut être une visite médicale : sans le droit de les lire, Josan dit la chose, jamais son nom (la garde de zwillingNeu/kern/liste.js, tenue ici une seconde fois pour chaque chemin vers la réponse). */
+const NACHWEIS = /nachweis|pflicht|planbar|dokument|zertifikat|unterlage|schulung/i, darfMedizin = (profil) => rechtOderStandard('dokumente.medizinisch.select', profil, ['master', 'chefin', 'verwaltung'])
+const ohneName = (e) => (!e || !NACHWEIS.test(`${e.regel || ''} ${e.id || ''}`) ? e : { ...e, was: (e.anzahl || 1) > 1 && /^[^:]+: \d+$/.test(e.was || '') ? e.was : (wortVon(e.regel) || {}).was || 'Ein Nachweis ist offen', kurz: undefined, dokument: undefined, wo: e.person || e.art === 'fall' ? e.wo : null })
+export const ohneMedizin = (l, profil) => (!l || darfMedizin(profil) ? l : { ...l, ...Object.fromEntries(['eintraege', 'danach', 'vorn', 'vertagt', 'andere', 'karten'].filter((k) => Array.isArray(l[k])).map((k) => [k, l[k].map(ohneName)])) })
+
 const karte = (e) => ({ name: e.was, pastille: e.dringend ? 'dringend' : '', zeile: zeile(e) })
 const nochOffen = (l) => L(l.laedt).length > 0 || L(l.nichtGelesen).some((x) => KERN.includes(x))   // une source entière manque ou arrive, ou ce poste a mesuré plus que la file n'en montre : un nombre provisoire se dit provisoire
 const gestenVon = (l, vorn, n, wege = new Set()) => [...(n ? [{ id: 'zwilling_liste', art: 'navigation', ziel: { view: 'lage' }, text: 'Zur Lage' }] : []), ...vorn.filter((e) => e.ziel && e.ziel.view && e.ziel.view !== 'lage' && !wege.has(e.ziel.pfad + e.geste) && wege.add(e.ziel.pfad + e.geste)).slice(0, 3).map((e) => ({ id: 'zwilling_liste', art: 'navigation', ziel: { view: e.ziel.view, ...(e.ziel.anker ? { anker: e.ziel.anker } : {}), ...(e.ziel.reiter ? { reiter: e.ziel.reiter } : {}) }, text: e.geste || 'Öffnen' }))]
 /** Une question sur une sorte (thema.js) : la même liste, seulement ses entrées. */
-export const themaVon = (id) => (l) => themaForm(id, l, { offen: nochOffen, karte, gesten: (x) => gestenVon(x, x.vorn, x.vorn.length), wort: (r) => (wortVon(r) || {}).thema })
+export const themaVon = (id, tag = null, profil = null) => (l) => themaForm(id, l, { tag, profil, offen: nochOffen, karte, gesten: (x) => gestenVon(x, x.vorn, x.vorn.length), wort: (r) => (wortVon(r) || {}).thema })
 
 /** La liste du socle → la forme de l'assistant. `zahlen.offen` null : pas lu, et dit. */
 export function liegtForm(l) {
@@ -41,11 +47,11 @@ const PORTEN = async (profil) => (await import('../../zwillingNeu/kern/anschluss
 const NOCH = { BERECHNET: { gelesen: null, frisch: false, rechnet: true } }
 const mit = (b) => (b ? { ...(b.FAELLE ? { FAELLE: b.FAELLE } : {}), ...(b.DRAN ? { DRAN: b.DRAN } : {}), BERECHNET: { gelesen: b.gelesen, frisch: b.frisch, rechnet: b.rechnet } } : NOCH)
 /** « Was brennt heute? », la première seconde : la liste que l'app tient déjà, et la phrase qui dit que la suite arrive (kopf.js). Aucune lecture. */
-export const liegtSofort = (profil, liste = listeAusApp) => { const f = liegtForm(liste(profil, { dazu: mit(gemerkt(werVon(profil))) })); return { ...f, saetze: [...f.saetze, { text: 'Das ist deine Liste. Die Fälle im Betrieb werden noch gelesen, das dauert ein paar Sekunden.', grenze: true }] } }
+export const liegtSofort = (profil, liste = listeAusApp) => { const f = liegtForm(ohneMedizin(liste(profil, { dazu: mit(gemerkt(werVon(profil))) }), profil)); return { ...f, saetze: [...f.saetze, { text: 'Das ist deine Liste. Die Fälle im Betrieb werden noch gelesen, das dauert ein paar Sekunden.', grenze: true }] } }
 export async function liegtAntwort(profil, { zeig = () => {}, porten = PORTEN, liste = listeAusApp, wartenMs = WARTEN_MS, form = liegtForm } = {}) {
   // une nouvelle question relit : jusqu'au nouveau résultat, le dernier entier de cette session reste (C4-ABNAHME-2 : 29 → 24 → 29)
   const alt = gemerkt(werVon(profil))
-  const aus = (b) => form(liste(profil, { dazu: mit(b) }))
+  const aus = (b) => form(ohneMedizin(liste(profil, { dazu: mit(b) }), profil))
   zeig(aus(alt)); let B = null, uhr = null, ab = null
   try {
     B = berechnetNeu(nurLesen(await porten(profil)))

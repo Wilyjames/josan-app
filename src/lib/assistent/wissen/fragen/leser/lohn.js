@@ -80,6 +80,7 @@ export const LOHN = {
   "lohn-f3": {
     titel: "Abrechnung einer Person", quelle: "Lohn (Klärungen, Bestätigungen, Ist-Zeiten), Verwaltung (Nachweise)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["verwaltung"],
     leser(x) {
+      if (/wie hoch/i.test(x.f.text || "")) return { gemessen: false, kopf: "Was eine Person verdient, sage ich nicht.", zeilen: [], grenze: "Löhne und Beträge zeigt nur das Modul Lohn.", ziel: LOHNZ };
       const L = lage(x), v = x.q.verwaltung, mein = (l, n = (e) => e.name, id = (e) => e.maId) => l.filter((e) => istPerson(x, n(e), id(e)));
       if (!x.f.person) {
         const namen = einmal([...L.klaerungen, ...L.unbestaetigt, ...L.istOffen].map((e) => e.name)).sort((a, b) => a.localeCompare(b));
@@ -117,10 +118,10 @@ export const LOHN = {
   "lohn-f6": {
     titel: "Ist unter Plan", quelle: "Zeiterfassung (bestätigte Ist-Zeiten gegen den Plan)", braucht: ["plan", "stammdaten", ...PRUEF],
     leser(x) {
-      const t = x.sd.istToleranz, toleranz = t === "" || t == null || Number.isNaN(+t) ? 15 : +t, z = zeitraum(x.f, "monat"), B = befunde(x, z);
-      const l = (istAbweichungFuerLohn(B, { toleranz }) || []).filter((e) => e.stand === "weniger").sort((a, b) => a.minuten - b.minuten), wer = einmal(l.map((e) => e.person)), offen = B.filter((zb) => istStand(zb) === "entscheiden").length;
-      return satz(l.length ? `${z.wort}: Bei ${zahlWort(wer.length, "Person", "Personen")} liegt die Ist-Zeit ohne Entscheidung unter dem Plan (${zahlWort(l.length, "Schicht", "Schichten")}).` : `${z.wort}: Keine bestätigte Ist-Zeit liegt ohne Entscheidung unter dem Plan.`,
-        l.map((e) => ({ text: `${e.person}: ${tagWort(e.tag)}, ${e.baustelle || "ohne Baustelle"}, ${-e.minuten} Minuten weniger`, ziel: AUTO })), { ziel: AUTO, grenze: `Bis ${toleranz} Minuten Unterschied zählt nicht.${offen ? ` ${zahlWort(offen, "Ist-Zeit ist", "Ist-Zeiten sind")} noch nicht bestätigt und nicht mitgezählt.` : ""}` });
+      const t = x.sd.istToleranz, toleranz = t === "" || t == null || Number.isNaN(+t) ? 15 : +t, z = zeitraum(x.f, "monat"), B = befunde(x, z), beide = /weich/i.test(x.f.text || "");
+      const l = (istAbweichungFuerLohn(B, { toleranz }) || []).filter((e) => beide || e.stand === "weniger").sort((a, b) => (beide ? Math.abs(b.minuten) - Math.abs(a.minuten) : a.minuten - b.minuten)), wer = einmal(l.map((e) => e.person)), offen = B.filter((zb) => istStand(zb) === "entscheiden").length;
+      return satz(l.length ? `${z.wort}: Bei ${zahlWort(wer.length, "Person", "Personen")} ${beide ? "weicht die Ist-Zeit ohne Entscheidung vom Plan ab" : "liegt die Ist-Zeit ohne Entscheidung unter dem Plan"} (${zahlWort(l.length, "Schicht", "Schichten")}).` : `${z.wort}: Keine bestätigte Ist-Zeit ${beide ? "weicht ohne Entscheidung vom Plan ab" : "liegt ohne Entscheidung unter dem Plan"}.`,
+        l.map((e) => ({ text: `${e.person}: ${tagWort(e.tag)}, ${e.baustelle || "ohne Baustelle"}, ${Math.abs(e.minuten)} Minuten ${e.minuten < 0 ? "weniger" : "mehr"}`, ziel: AUTO })), { ziel: AUTO, grenze: `Bis ${toleranz} Minuten Unterschied zählt nicht.${offen ? ` ${zahlWort(offen, "Ist-Zeit ist", "Ist-Zeiten sind")} noch nicht bestätigt und nicht mitgezählt.` : ""}` });
     },
   },
   "lohn-f7": {
