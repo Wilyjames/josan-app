@@ -45,6 +45,8 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 .content>${N}>.sec>.sec-b:has(>.st-period){display:flex;flex-direction:column}
 .content>${N}>.sec>.sec-b:has(>.st-period)>:is(${NOTIZ},details,.st-pausch,.st-fuelchips){order:1;flex:none}}
 @media screen and (min-width:1024px){
+.content .fg-bereich{display:flex;flex-direction:column}
+.content .fg-bereich>.v2e{order:1}
 .content:has(>[data-anker="lohnmonat"]){display:flex;flex-direction:column}
 .content:has(>[data-anker="lohnmonat"])>:is([data-anker="lohn.lohnkosten-ablage"],.skel-lade){order:1;margin-block:var(--sp-4)}
 .content:has(>.stamm-schirm){display:flex;flex-direction:column}

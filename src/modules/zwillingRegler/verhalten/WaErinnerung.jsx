@@ -4,7 +4,7 @@
 //  modul-verhalten ① : aucun import de verhalten/ dans App.jsx hors couche arbitrée). Lit les réponses passées (state:conf2) seulement
 //  sous la clé ; n'envoie rien : les boutons d'envoi de l'écran restent les seuls gestes.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import ZvhPlatz from "./ZvhPlatz.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
@@ -34,7 +34,7 @@ export default function WaErinnerung({ week, eins, statusVon, waState, an = unde
     if (!ein || !week || daten === undefined) return null;
     try { return erinnerungsPlan({ eins, statusVon, conf2: daten || {}, waState, monday: week.monday, jetzt: jetzt ? new Date(jetzt) : new Date() }); } catch { return null; }
   }, [ein, week, eins, statusVon, daten, waState, jetzt]);
-  if (!plan) return null;
+  if (!plan) return ein && week && daten === undefined && !q.isError ? <ZvhPlatz name="wa" hoehe={199} /> : null;   // la lecture court : la place de la carte est gardée
   const sofort = plan.filter((p) => p.jetzt).length;
   const sicht = alle ? plan : plan.slice(0, MAX);
   return (

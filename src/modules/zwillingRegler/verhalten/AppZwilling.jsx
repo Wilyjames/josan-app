@@ -29,7 +29,7 @@ import { abdeckungBefund, antrBefund, verhindertBefund, ausfallZellen, ausfallBe
 import { abwesenheitAm } from "../../einsatzsteuerung/logic.js";
 import ErsatzNachWirkung from "./ErsatzNachWirkung.jsx";
 import { KettenZwillingPanel } from "./LeitungZwilling.jsx";
-import ZwillingBefund from "./ZwillingBefund.jsx";
+import ZvhPlatz from "./ZvhPlatz.jsx"; import ZwillingBefund from "./ZwillingBefund.jsx";
 import { sGet } from "../../../lib/storage.js";
 import { bestaetigungRepository } from "../../bestaetigung/repository.js";
 import { wochenStatus } from "../../bestaetigung/logic.js";
@@ -154,7 +154,7 @@ const ohneRecht = () => ({ titel: "Wirtschaftlichkeit je Baustelle steht in der 
 export function FinanzenZwilling({ an = undefined, recht = false, ...p }) {
   if (!ein(an)) return null;
   if (!recht) return <ZwillingBefund an rechne={ohneRecht} daten={null} ueber="Zwilling · Wirtschaftlichkeit" anker="zwilling.finanzen" />;
-  return <FinanzenWirtschaft {...p} />;
+  return <ZvhPlatz name="finanzen" hoehe={616}><FinanzenWirtschaft {...p} /></ZvhPlatz>;   // la carte arrive après l'écran : sa place est gardée
 }
 
 // ------------------------------------------------------------------------------------------------
