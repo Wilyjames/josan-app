@@ -43,11 +43,13 @@ async function bitten(art, personen, { satz, welt, jetzt, zeilen: vorher, leer, 
 
 async function istLesen(o) {
   const wochen = wochenLesen(o.satz, o.welt, o.jetzt); if (!wochen) return { halt: "Diese Woche ist im Plan nicht geladen." };
-  const [ist, { istLuecken }] = await Promise.all([o.lesen.ist(), import("../planenSmart/planung/luecken.js")]);
+  const [ist, antraege, anwesen, durchfuehrung, { istLuecken }, { befundKarte }] = await Promise.all([o.lesen.ist(), o.lesen.antraege(), o.lesen.anwesen(), o.lesen.durchfuehrung(), import("../planenSmart/planung/luecken.js"), import("../zeitbefund/leser.js")]);
   if (!ist) return { halt: "Die Ist-Zeiten sind nicht gelesen. Es wird nichts gesendet." };
+  const befund = befundKarte({ ist, antraege, anwesen, durchfuehrung });          // wer krank oder abwesend war, bekommt keine Frage nach Arbeitszeiten
   const orte = orteIm(o.welt).filter((x) => klein(o.satz).includes(klein(x)));
-  const l = istLuecken({ einsaetze: wochen.flatMap((w) => weekEinsaetze(w).map((e) => ({ ...e, date: dayDate(w.monday, e.tag) }))).filter((e) => !orte.length || orte.some((x) => x === txt(e.baustelle))), ist, maIdVon: (n) => { const m = maByName(sdVon(o.welt) || { mitarbeiter: [] }, n); return m ? m.id : null; }, jetztMs: o.jetzt.getTime() });
-  return bitten("ist", l.personen, { ...o, zeilen: [["Woche", wochenWort(wochen)], ...(orte.length ? [["Baustelle", orte.join(", ")]] : [])], zahl: (p) => ["Beendete Schichten ohne Ist-Zeiten", String(p.reduce((n, x) => n + x.schichten.length, 0))], leer: "Zu jeder beendeten Schicht sind die Ist-Zeiten da." });
+  const l = istLuecken({ einsaetze: wochen.flatMap((w) => weekEinsaetze(w).map((e) => ({ ...e, date: dayDate(w.monday, e.tag) }))).filter((e) => !orte.length || orte.some((x) => x === txt(e.baustelle))), ist, maIdVon: (n) => { const m = maByName(sdVon(o.welt) || { mitarbeiter: [] }, n); return m ? m.id : null; }, jetztMs: o.jetzt.getTime(), befund });
+  const r = await bitten("ist", l.personen, { ...o, zeilen: [["Woche", wochenWort(wochen)], ...(orte.length ? [["Baustelle", orte.join(", ")]] : [])], zahl: (p) => ["Beendete Schichten ohne Ist-Zeiten", String(p.reduce((n, x) => n + x.schichten.length, 0))], leer: "Zu jeder beendeten Schicht sind die Ist-Zeiten da." });
+  return antraege && anwesen && durchfuehrung ? r : { ...r, offen: [...(r.offen || []), "Die Abwesenheiten sind nicht vollständig gelesen. Bitte prüf selbst, ob jemand gefehlt hat."] };
 }
 
 async function belegLesen(o) {
@@ -218,7 +220,7 @@ export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = 
   return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
 }
 const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE,
-  ist: () => stand("state:ist"), ln: () => stand("state:ln"),
+  ist: () => stand("state:ist"), anwesen: () => stand("state:anwesen", {}), durchfuehrung: () => stand("state:durchfuehrung", {}), ln: () => stand("state:ln"),
   todos: async (drole) => { const { koordinationRepository } = await import("../koordination/repository.js"); const s = await koordinationRepository.uebersicht({ drole }); return s && !s.leseFehler && Array.isArray(s.todos) ? s.todos : null; },
 });
 
