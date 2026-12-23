@@ -1,4 +1,25 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 46661506072 · **h95 en ligne : V1 et V2 confirmés dans l'app même ; corrigés dans la page du bus à 04:22, à remettre en ligne** · M3 et E1 : `prets/ABNAHME3-M3-seite.patch`, `ABNAHME3-E1-h95.patch` · h96 : Handgriffe rejoués sur la réunion d'essai, en cours
+EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ efdb0c9ff11 · **h95b en ligne (d34c380c434) : BON, le plein écran marche au doigt** · reste à poser : `prets/ABNAHME3-E1-h95.patch`, `prets/ABNAHME3-M3-seite.patch` · h96 : 91 Handgriffe sur 91 ouvrent l'écran prévu à 390 ; un écran est mal choisi (G1)
+
+# h95b EN LIGNE, vérifiée dans son app (23.12.2026, 05:05)
+
+d34c380c434, page 83191921, direction, base inventée, données anonymes, Chromium complet : 390×844, 844×390, 820×1180, 1440×900, avec et sans plein écran, **tout vert**. La fiche se tire au doigt jusqu'aux Handgriffe, le message reste dans l'image. 24 maisons à 1440 et 390, avec et sans plein écran : 0 erreur de page. Comparées à la page d'avant (20c5b6b5), sans plein écran : mêmes pièces, mêmes choses, mêmes manques, aucun écart. Pas essayé : un vrai téléphone, un iPhone, les vraies données.
+
+# h96 : chaque sorte de Handgriff, à 390 (réunion d'essai 2aa408dab43)
+
+« Est-ce l'écran de la chose choisie ? » 91 sortes (nom + écran visé), un vrai toucher pour chacune, puis le Retour. **91 sur 91 : l'écran est celui prévu, et le Retour rend la même maison et la même pièce.**
+
+| La chose choisie, dans l'écran ouvert | Combien |
+|---|---|
+| dans l'image tout de suite (Wochenplan ouvert sur la case, Leistungsnachweis sur le jour) | 38 |
+| sur l'écran, mais plus bas ; la page dit « suchst du dort: … » | 39 |
+| son nom n'y est pas ; la page dit aussi de chercher | 14 |
+
+(Comptes après un second essai de 14 gestes, avec un découpage des noms plus juste. Parmi les 14, trois visent une chose que le second essai a trouvée avec un autre geste (« Genehmigen », « Ablehnen », « Vorschlag ablehnen ») ; sept autres sont des messages ou des groupes, « TÜV wird fällig », « 3 Personen », sans nom propre à trouver. Restent G1 et G2.)
+
+- **G1, mauvais écran (C2-PLAN-DINGE)** : « An den Tagesbericht erinnern » ouvre « Berichte », qui dit lui-même : « Die täglichen Berichte der Büros stehen unter „Digitaler Zwilling“. » Remède proposé, non essayé : `tagesberichte_team` dans `gesten/tabelle.js`. Le modèle de l'app donne la même mauvaise adresse (`berichte.js`, `mitarbeiter.js`, `baustelle.js`).
+- **G2, à améliorer** : « Problem klären » (Fahrzeug nicht nutzbar) ouvre l'onglet « Vorschläge », où ce problème n'est pas. « Leistung abrechnen » et « Offene Leistungsnachweise ansehen » (un projet) ouvrent la liste de la semaine, sans le projet.
+
+**À savoir, pas un défaut du Planspiel** : après « Leistung abrechnen », l'app a envoyé une demande de Leistungsnachweis (« LN angefordert → … »). C'est l'automate de l'app (`zwilling:band_handeln_1213`, acteur « Zwilling »), qui agit quand l'écran des Leistungsnachweise s'ouvre. Rejoué **sans** le Planspiel, sur une base neuve : la même demande part après Wochenplan, Leistungsnachweise, Lage, Leistungsnachweise ; pas en ouvrant l'écran une seule fois. Dans la ville, avant le Handgriff, 20 s sans rien toucher : aucune écriture. Épreuve : `schreibt.mjs`.
 
 # h95 EN LIGNE, jouée dans son app (23.12.2026, 04:20)
 
