@@ -6,7 +6,7 @@
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Blatt, Teil, Knopf, Gesten, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
+import { Blatt, Teil, Knopf, Gesten, Zustand, Laden, Fehler } from "../../planspiel1215/host/plan1222/design/Bauteile.jsx";
 import { PLAN_DESIGN_CSS } from "../../planspiel1215/host/plan1222/design/stil.js";
 import { ALTBAU_CSS } from "../../planspiel1215/host/plan1222/design/altbau.css.js";
 import { handStilSetzen } from "../../planspiel1215/host/plan1222/hand/stil.js";
@@ -42,22 +42,36 @@ function Selbst({ liste, porten }) {
       <Gesten><Knopf onClick={() => auf(s.ziel, i)}>{s.ziel.view === "plan" ? "Im Wochenplan öffnen" : "Fahrzeuge öffnen"}</Knopf>{nein === i ? <span role="status">Dieser Schirm ist für dein Profil nicht offen.</span> : null}</Gesten></li>))}</ul></Teil>;
 }
 
+const Z_WORT = { x: ["blockiert", "geht so nicht"], f: ["blockiert", "fehlt"], w: ["spaet", "noch zu bestätigen"] };
+/** Avant le Ja : ce qui reste ouvert, le plus grave d'abord ; les points du même genre sous un seul titre. */
+function Offen({ punkte, haelt, stand }) {
+  if (!punkte.length && !haelt.length) return null;
+  const gr = new Map(); for (const z of ["x", "f", "w"]) for (const q of punkte.filter((x) => x.z === z)) { const k = z === "w" && q.name ? `w|${q.name}` : `${z}|${q.titel}`; gr.set(k, [...(gr.get(k) || []), q]); }
+  return <Teil titel="Vor deinem Ja noch offen"><ul className="pfg-selbst" data-geste-offen="">{[...gr].map(([k, l]) => (
+    <li className="hd-pas" key={k} data-z={l[0].z}><div className="hd-pas-kopf"><strong>{l.length === 1 || l[0].z !== "w" ? l[0].titel : `${l[0].name}: ${l.length} Punkte`}</strong><Zustand zustand={Z_WORT[l[0].z][0]} wort={l[0].hand && l[0].z === "w" ? "zu tun" : Z_WORT[l[0].z][1]} /></div>
+      {l.map((q, i) => { const t = [l.length > 1 && l[0].z === "w" ? q.titel : "", q.text].filter(Boolean).join(". "); return t ? <p className="hd-neben" key={i}>{t}</p> : null; })}</li>))}</ul>
+    {haelt.length ? <p className="hd-grund" data-geste-haelt="">« Plan senden » wartet. {haelt.join(" · ")}. Danach sendest du ihn im Wochenplan.</p> : null}
+    {stand ? <p className="hd-neben">Nach dem Stand des Planspiels von {stand}.</p> : null}</Teil>;
+}
+const uhr = (iso) => { const d = new Date(iso); return iso && !Number.isNaN(d.getTime()) ? d.toLocaleString("de-DE", { timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) : ""; };
+
 export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
   const porten = useMemo(() => gegeben || echtePorten(), [gegeben]);
   const [da, setDa] = useState(null), [nr, setNr] = useState(0), ref = useRef(null);
   useEffect(() => { handStilSetzen(); const d = ref.current; if (d && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); } return () => { if (d && d.open && d.close) d.close(); }; }, []);
-  useEffect(() => { let lebt = true; uebersetzen(wahl, porten).then((r) => { if (lebt) setDa(r); }, (e) => { console.warn("[geste]", e); if (lebt) setDa({ nichtGelesen: "Der Stand der App konnte nicht gelesen werden.", aktionen: [], selbst: [] }); }); return () => { lebt = false; }; }, [wahl, porten, nr]);
+  useEffect(() => { let lebt = true; uebersetzen(wahl, porten).then((r) => { if (lebt) setDa(r); }, (e) => { console.warn("[geste]", e); if (lebt) setDa({ nichtGelesen: "Der Stand der App konnte nicht gelesen werden.", aktionen: [], selbst: [], punkte: [], haelt: [] }); }); return () => { lebt = false; }; }, [wahl, porten, nr]);
   // l'app vient de s'ouvrir (retour de la page pleine) : ses semaines arrivent encore, on relit quelques fois avant de le dire
   const wartet = !!da && !!da.nichtGelesen && nr < 8;
   useEffect(() => { if (!wartet) return undefined; const t = setTimeout(() => { setDa(null); setNr((n) => n + 1); }, 1000); return () => clearTimeout(t); }, [wartet, nr]);
   const neu = () => { setDa(null); setNr((n) => n + 1); };
   // pendant l'exécution, Escape ne ferme pas : le résultat et son « Rückgängig » seraient perdus
+  // `accordAn` : tout est relu juste avant le Ja et avant « Rückgängig », sans dépendre de planspiel:ville_fristen_1222 (sinon un retour se dit fait alors qu'un collègue a changé la place)
   const laeuft = () => !!ref.current && !!ref.current.querySelector('.frage-bg,[data-hand]:not([data-hand="liest"])[aria-busy="true"]');
   const abbrechen = (e) => { e.preventDefault(); if (!laeuft()) onZu(); };
   const zuGeste = () => { if (!laeuft()) onZu(); };
   // un pas laissé à la main : la page n'entend jamais « tout est fait »
-  const fertig = (erg) => { const st = ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", n = da ? da.selbst.length : 0;
-    onStand(st === "ganz" && n ? "teilweise" : st, st === "ganz" && n ? `Die App hat ihre Schritte gemacht. ${zahl(n)} ${n === 1 ? "bleibt" : "bleiben"} von Hand.` : erg.satz || ""); };
+  const fertig = (erg) => { const st = ["ganz", "teilweise", "nichts", "zurueck"].includes(erg.stand) ? erg.stand : "teilweise", n = da ? da.selbst.length : 0, h = da ? da.haelt.length : 0;
+    onStand(st === "ganz" && (n || h) ? "teilweise" : st, st === "ganz" && (n || h) ? `Die App hat ihre Schritte gemacht.${n ? ` ${zahl(n)} ${n === 1 ? "bleibt" : "bleiben"} von Hand.` : ""}${h ? " Der Plan ist noch nicht gesendet." : ""}` : erg.satz || ""); };
   const zuKnopf = <Gesten><Knopf onClick={onZu}>Schließen</Knopf></Gesten>;
   return createPortal(
     <dialog ref={ref} className="pfg-dialog" aria-label={wahl.titel} onCancel={abbrechen} data-geste="">
@@ -68,10 +82,10 @@ export function GesteBlatt({ wahl, onStand, onZu, porten: gegeben = null }) {
           {!da || wartet ? <Laden>Der Stand der App wird gelesen …</Laden>
             : da.nichtGelesen ? <Fehler titel={da.nichtGelesen}><Gesten><Knopf onClick={neu}>Neu lesen</Knopf></Gesten></Fehler>
               : <>
-                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet />
+                <Offen punkte={da.punkte} haelt={da.haelt} stand={uhr(wahl.stand)} />
+                {da.aktionen.length ? <HandUebernehmen key={nr} aktionen={da.aktionen} titel="Das macht die App nach deinem Ja" onFertig={fertig} onZu={zuGeste} porten={porten} eingebettet accordAn />
                   : <p className="hd-satz" role="status">{da.selbst.length ? "Hier kann die App nichts von allein machen." : "Alles ist schon so eingetragen. Es gibt nichts zu tun."}</p>}
                 {da.selbst.length ? <Selbst liste={da.selbst} porten={porten} /> : null}
-                {da.planOffen ? <p className="hd-neben">Der Plan dieser Woche wird noch nicht gesendet: Erst müssen die Schritte von Hand fertig sein.</p> : null}
               </>}
         </Blatt>
       </div>

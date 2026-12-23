@@ -44,6 +44,11 @@ describe("AU-8.8 · die Stadt liest die Kosten ohne die Lohndaten", () => {
     expect(z.length).toBeGreaterThan(0);
     for (const x of z) { expect(x.kostenFehlen).toBe(true); expect(["defizit", "kein_defizit"]).not.toContain(x.urteil); }
   });
+  it("ohne das Recht auf die Summe (Planspiel im Direktbetrieb, nicht die Leitung) : sie wird nicht einmal gefragt, die Kosten « fehlen »", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); vi.setSystemTime(new Date("2026-10-26T10:00:00.000Z"));
+    const z = await lauf(() => W3_LESER.statistik(OKT, { lohnSumme: false })); expect(z.keys.filter((k) => /lohn/i.test(k))).toEqual([]);
+    for (const x of z.w.rent.zeilen) if (x.anzahl > 0) expect(x.lohnkostenFehlen).toBe(true);
+  });
   it("mit der hinterlegten Summe je Baustelle : genau diese Summe kommt dazu, nur bei dieser Baustelle", () => {
     const a = stadt.w.rent.zeilen.find((z) => z.baustelle === BS), b = stadt2.w.rent.zeilen.find((z) => z.baustelle === BS);
     expect(Math.round((b.kosten - a.kosten) * 100)).toBe(123400);

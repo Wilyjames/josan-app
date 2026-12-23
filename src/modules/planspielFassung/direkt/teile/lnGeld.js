@@ -1,11 +1,14 @@
 // K2 · LN et argent en direct : LNGELD = la semaine de K.montag, Schicht par Schicht, telle que la disent l'écran LN et l'écran Rechnung.
 // Lectures : les dépôts mêmes de ces écrans. Les montants du registre servent au rapprochement et ne sortent pas d'ici.
+import { magasin } from '../schluessel.js'
 import { lnGeldWoche, rechnungenZaehlen } from '../lnGeldRechnen.js'
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : null)
 
+const SCHLUESSEL = ['app:stammdaten', 'state:finanzen', 'state:rechnreg', 'state:rechnungzuordnung']
 export const teil = {
   name: 'lnGeld', braucht: ['Q'], liefert: ['LNGELD'],
-  tabellen: ['app_state', 'kv_zeilen', 'ln_kv_nachweise', 'rechnung_kv_eintraege', 'dokumentregister', 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'uhr'],
+  tabellen: [...magasin([...SCHLUESSEL, 'state:dokumente']), 'ln_kv_nachweise', 'rechnung_kv_eintraege', 'dokumentregister', 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'uhr'],
+  schluessel: SCHLUESSEL, kopieSelbst: ['app:stammdaten', 'state:finanzen', 'state:rechnreg', 'state:rechnungzuordnung'],
   async rechne(K) {
     const [{ sGet }, { leseFehlerFuer }, { queryClient }, { dokumenteListeAbfrage }, { dayDate, isoDay }] = await Promise.all([import('../../../../lib/storage.js'), import('../../../../lib/leseFehler.js'), import('../../../../data/queryClient.js'), import('../../../../lib/dokument/listenLeser.js'), import('../../../../lib/dates.js')])
     const kv = async (k) => { try { const w = await sGet(k, null); return leseFehlerFuer(k) ? null : w } catch { return null } }

@@ -49,7 +49,7 @@ export async function skriptBank({ karte, an = [], ohne = [], drole = "chefin", 
   await anmelden(drole); await (await lade("/src/data/backendFlag.js")).leseReadFrom();
   const werk = fs.mkdtempSync(path.join(TMP, "werk-")); fs.mkdirSync(path.join(werk, "final/echt/app"), { recursive: true }); fs.mkdirSync(path.join(werk, "final/echt/roh"), { recursive: true });
   const info = () => ({ http4, rufe: rufe.length });
-  return { db, sb: supabase, lade, anmelden, werk, http4, rufe, stoerung, chefin: KONTEN.find((x) => x.drole === "chefin").email,
+  return { db, sb: supabase, vite, lade, anmelden, werk, http4, rufe, stoerung, chefin: KONTEN.find((x) => x.drole === "chefin").email,
     roh(name, zeilen) { fs.writeFileSync(path.join(werk, "final/echt/roh", name + ".json"), JSON.stringify(zeilen)); },
     aus(name) { return JSON.parse(fs.readFileSync(path.join(werk, "final/echt/app", name + ".json"), "utf8")); },
     async skript(datei, ersetzen = (t) => t) { const F = Object.getPrototypeOf(async function () {}).constructor; return new F("L", "DB", "FS", "S", "INFO", "SB", ersetzen(fs.readFileSync(datei, "utf8")))(lade, db, fs, werk, info, supabase); },

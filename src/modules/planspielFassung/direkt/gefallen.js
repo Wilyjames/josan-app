@@ -7,6 +7,7 @@
 //   . sans bonne valeur d'avant (première ouverture), ou quand elle a plus de HALTEN_MS, il se livre quand même, et la source tombée est nommée ;
 //   . dans les deux cas il est relu de lui-même. Un Teil qui dit déjà ses nombres manquants (null) le déclare :
 //     `sagtSelbst: true` ; « quellen » garde lui-même la dernière réponse de chaque fonction serveur : `sagtSelbst: 'rpc'` (nommée et relue, rien n'est retenu).
+//  Les clés d'`app_state` ont leur propre témoin (frisch.js, K7) : ici elles ne sont que NOMMÉES, quand aucun Teil ne les porte.
 //  Un refus de droit n'est pas une panne : il est entendu ailleurs (rechte.js).
 // ============================================================
 import { leseSchluessel } from './leseFenster.js'

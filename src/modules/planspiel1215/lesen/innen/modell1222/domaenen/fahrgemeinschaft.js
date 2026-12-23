@@ -16,6 +16,8 @@ import {
 import { mitBestand } from "./_bestandW2.js";
 import { gebaeude, raum } from "./_gebaeudeW2.js";
 import { lesenInnenFahrgemeinschaft } from "../../fahrgemeinschaft.js";
+import { schichtZeit, uhrVon } from "../schichtZeit1223.js";
+import { fahrtRegel, FG_ZAEHLT, ohneDoppel } from "../fahrtRegel1223.js";
 
 export const DOMAENE = "fahrgemeinschaft";
 export const ANSICHTEN = Object.freeze(["fahrgemeinschaft"]);
@@ -94,7 +96,7 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
   // Qui roule quand : une personne ne peut pas être dans deux trajets confirmés du même jour vers deux Baustellen.
   const alleFahrten = [
-    ...liste(FG).filter((f) => ["Bestätigt", "Beendet"].includes(txt(f.status))).map((f) => ({ f, art: "fg" })),
+    ...liste(FG).filter((f) => FG_ZAEHLT.includes(txt(f.status))).map((f) => ({ f, art: "fg" })),
     ...liste(FT).map((f) => ({ f, art: "fahrt" })),
   ].map(({ f, art }) => ({ id: `${art}:${txt(f.id)}`, tag: tagAus(f.datum), bau: txt(f.baustelle), leute: leuteVon(f).map((p) => txt(p.maId)).filter(Boolean) }));
 
@@ -205,15 +207,17 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
 
   // Qui est prévu sur une Baustelle sans être dans aucun trajet. La case « Auto » du Wochenplan dit qui vient avec une voiture : cette personne
   // n'attend aucune Fahrt. Les autres : rien ne dit comment elles viennent, et on nomme la voiture déjà prévue sur leur Schicht.
-  const autoAm = new Set(liste(AU).map((a) => `${tagAus(a.datum)}|${txt(a.ma)}`));
+  // Une Schicht (un Kasten, un jour) = un objet : la même règle et le même compte que l'Einsatzleitung (fahrtRegel1223.js).
+  const fahrtVon = fahrtRegel({ fahrgemeinschaften: FG, fahrten: FT, autos: AU });
   const wagenVon = (ma, t) => { const z = liste(AZ).find((x) => txt(x.mitarbeiterId) === ma && tagAus(x.von) && tagAus(x.von) <= t && (!tagAus(x.bis) || t <= tagAus(x.bis))); return z ? fz.get(txt(z.fahrzeugId)) || null : null; };
   if (P.team && S && FG && FT && tage.length) for (const t of tage) {
     if (tag && t < tag) continue;
-    const je = new Map(), mitFahrt = new Set(alleFahrten.filter((x) => x.tag === t).flatMap((x) => x.leute));
-    for (const s of S) if (tagAus(s.datum) === t && txt(s.ma) && s.abwesend !== true && txt(s.baustelle)) je.set(txt(s.baustelle), [...(je.get(txt(s.baustelle)) || []), s]);
-    for (const [bid, sch] of je) {
-      const alle = [...new Set(sch.map((s) => txt(s.ma)))], offen = alle.filter((m) => !mitFahrt.has(m)), selbstFahrt = offen.filter((m) => autoAm.has(`${t}|${m}`)), ohne = offen.filter((m) => !selbstFahrt.includes(m));
-      const name = txt(sch[0].baustelleName) || "Baustelle", wer = (m) => P.name(m) || "eine Person", stunden = (l) => { const h = stundenSumme(sch.filter((s) => l.includes(txt(s.ma)))); if (h == null) ohneStunden = true; return h; };
+    const je = new Map();
+    for (const s of S) if (tagAus(s.datum) === t && txt(s.ma) && s.abwesend !== true && (txt(s.baustelle) || txt(s.baustelleName))) { const k = `${txt(s.baustelle) || txt(s.baustelleName)}|${s.kasten == null ? "" : s.kasten}`; je.set(k, [...(je.get(k) || []), s]); }
+    for (const sch of je.values()) {
+      const bid = txt(sch[0].baustelle), wo = bid || txt(sch[0].baustelleName), mehrere = [...je.values()].filter((l) => (txt(l[0].baustelle) || txt(l[0].baustelleName)) === wo).length > 1, eigen = mehrere ? `:${sch[0].kasten}` : "";
+      const alle = [...new Set(sch.map((s) => txt(s.ma)))], fahrt = (m) => fahrtVon(m, t, { vorbei: schichtZeit({ datum: t, von: sch[0].von, bis: sch[0].bis, heute: tag, uhr: tag ? uhrVon(tag) : null }).vorbei, baustelle: sch[0].baustelleName || sch[0].baustelle }), offen = alle.filter((m) => fahrt(m) !== "fahrt"), selbstFahrt = offen.filter((m) => fahrt(m) === "auto"), ohne = offen.filter((m) => !selbstFahrt.includes(m));
+      const name = `${txt(sch[0].baustelleName) || "Baustelle"}${mehrere && txt(sch[0].von) ? `, ${txt(sch[0].von)} Uhr` : ""}`, wer = (m) => P.name(m) || "eine Person", stunden = (l) => { const h = stundenSumme(sch.filter((s) => l.includes(txt(s.ma)))); if (h == null) ohneStunden = true; return h; };
       if (selbstFahrt.length) {
         const zeilen = selbstFahrt.map((m) => {
           const s = FS ? scheinVon.get(m) || null : null, bis = s ? tagAus(s.gueltigBis) : null, w = wagenVon(m, t), auto = w ? ` mit ${txt(w.kennzeichen) || "einem Fahrzeug"}` : "";
@@ -222,18 +226,18 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
         });
         const weg = zeilen.filter((z) => z.st === "blockiert").map((z) => z.m), leer = zeilen.filter((z) => z.st === false).map((z) => z.m);
         objekte.push({ ...objekt({
-          id: `selbstfahrt:${t}:${bid}`, art: "fahrzeug", name: `${name}: ${selbstFahrt.length === 1 ? "1 Person fährt" : `${selbstFahrt.length} Personen fahren`} selbst`, stufe: "abfahrt", zustand: weg.length ? "blockiert" : leer.length ? "offen" : "ok",
+          id: `selbstfahrt:${t}:${wo}${eigen}`, art: "fahrzeug", name: `${name}: ${selbstFahrt.length === 1 ? "1 Person fährt" : `${selbstFahrt.length} Personen fahren`} selbst`, stufe: "abfahrt", zustand: weg.length ? "blockiert" : leer.length ? "offen" : "ok",
           grund: weg.length ? `Der Führerschein von ${reihe(weg.map(wer))} ist an diesem Tag abgelaufen.` : leer.length ? `Für ${reihe(leer.map(wer))} ist kein Führerschein eingetragen, bitte prüfen.` : "Im Wochenplan mit Auto eingeplant.",
-          verantwortlich: weg.length || leer.length ? "Fuhrpark" : "Fahrgemeinschaft", frist: weg.length || leer.length ? t : null, stunden: stunden(selbstFahrt), links: [`baustelle:${bid}`, ...selbstFahrt.map(P.link)], bedingungen: zeilen.map((z) => z.b),
+          verantwortlich: weg.length || leer.length ? "Fuhrpark" : "Fahrgemeinschaft", frist: weg.length || leer.length ? t : null, stunden: stunden(selbstFahrt), links: [bid && `baustelle:${bid}`, ...selbstFahrt.map(P.link)], bedingungen: zeilen.map((z) => z.b),
           geplant: `${mehr(selbstFahrt.length, "Auto", "Autos")} für ${name}.`, getan: "Im Wochenplan ist „Auto“ angekreuzt.", beweise: "Der Wochenplan.", fehlt: weg.length || leer.length ? "Ein gültiger Führerschein." : "Nichts.", gesten: geste(ohne.length ? G.anlegen : null),
         }), tag: t });
       }
       if (!ohne.length) continue;
-      const da = alle.filter((m) => autoAm.has(`${t}|${m}`));
+      const da = alle.filter((m) => liste(AU).some((a) => txt(a.ma) === m && tagAus(a.datum) === t));
       objekte.push({ ...objekt({
-        id: `ohnefahrt:${t}:${bid}`, art: "schicht", name: `${name}: ${mehr(ohne.length, "Person", "Personen")} ohne eingetragene Fahrt`, stufe: "bedarf", zustand: da.length ? "offen" : "ohne",
+        id: `ohnefahrt:${t}:${wo}${eigen}`, art: "schicht", name: `${name}: ${mehr(ohne.length, "Person", "Personen")} ohne eingetragene Fahrt`, stufe: "bedarf", zustand: da.length ? "offen" : "ohne",
         grund: da.length ? `${reihe(da.map(wer))} ${da.length === 1 ? "fährt" : "fahren"} mit Auto zur selben Schicht, eine Mitfahrt ist nicht eingetragen.` : AU ? "Kein Auto eingeplant und keine Fahrt eingetragen. Ob sie anders anreisen, ist nicht eingetragen." : "Ob sie selbst anreisen, wurde nicht gelesen.",
-        verantwortlich: "Fahrgemeinschaft", frist: t, stunden: stunden(ohne), links: [`baustelle:${bid}`, ...ohne.map(P.link)], bedingungen: ohne.map((m) => bed(`ma-${m}`, `${P.name(m) || "Person"}: keine Fahrt eingetragen`, null)),
+        verantwortlich: "Fahrgemeinschaft", frist: t, stunden: stunden(ohne), links: [bid && `baustelle:${bid}`, ...ohne.map(P.link)], bedingungen: ohne.map((m) => bed(`ma-${m}`, `${P.name(m) || "Person"}: keine Fahrt eingetragen`, null)),
         geplant: `${mehr(alle.length, "Person", "Personen")} auf ${name}.`, getan: `${alle.length - offen.length} davon mit eingetragener Fahrt${AU ? `, ${selbstFahrt.length} mit eigenem Auto` : ""}.`, beweise: "Der Wochenplan und die eingetragenen Fahrten.",
         fehlt: `Die Fahrt von ${reihe(ohne.map((m) => P.name(m) || "einer Person"))}.`, gesten: geste(G.analyse, G.anlegen),
       }), tag: t });
@@ -244,13 +248,6 @@ export function modell({ gelesen = {}, heute = null, kw = null, rechte = null, p
   return gebaeude({ domaene: DOMAENE, frage: FRAGE, kw: g ? g.kw : null, objekte: mitBestand(ordnen(objekte), heutig, { raeume: RAEUME }), nichtGelesen: L.nichtGelesen }, { plan: PLAN, alt: heutig });
 }
 
-/** Une fahrt écrite à la main qui est DÉJÀ une Fahrgemeinschaft (même jour, même Baustelle, même conducteur) est le même trajet : compté une fois,
- *  sinon chaque voiture paraîtrait prise deux fois. */
-function ohneDoppel(fahrten, fg) {
-  const wer = (f) => { const p = fahrerVon(f); return p ? txt(p.maId) || txt(p.name).toLowerCase() : ""; }, k = (f) => `${tagAus(f.datum)}|${txt(f.baustelle).toLowerCase()}|${wer(f)}`;
-  const da = new Set(fg.filter((f) => istObj(f) && wer(f) && !["Abgelehnt"].includes(txt(f.status))).map(k));
-  return fahrten.filter((f) => !(istObj(f) && wer(f) && da.has(k(f))));
-}
 const EPOCHE = "2020-01-01";
 const minuten = (v) => { const m = /^(\d{1,2}):(\d{2})/.exec(txt(v)); return m && +m[1] < 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null; };
 /** Les places de passagers d'un véhicule, conducteur non compris (fahrgemeinschaft/logic.js#sitzplaetze). */

@@ -28,6 +28,17 @@ export const SAGT = Object.freeze({
   D1: ['Häuser und Dinge der Stadt', 'ganze Stadt'], D2: ['Fälle, Profile, Signale und Abläufe', 'ganze Stadt'],
   Z_kern: ['Welt des Rechenkerns', 'Proben'], Z_vorab: ['Ausgangslage der Probe', 'Proben'], Z_kom: ['Vergleich von Plan und Ergebnis', 'Zwilling'], Z_ged: ['frühere Entscheidungen', 'Gedächtnis'], Z_betr: ['Betriebswerte', 'Zwilling'], Z_bew: ['Führung an der nächsten Schicht', 'Bezugsfall'], Z_einst: ['Regler', 'Einstellungen'], Z_profil: ['Startfall des Profils', 'Profile'], Z_zeit: ['Zeitachse', 'Zeit'],
 })
+/** Les états d'un Teil sans valeur (« gesperrt » : refus du serveur, socle durci de C2-PLAN-QUELLEN). */
+const OFFEN = new Set(['fehler', 'gesperrt', 'ausgelassen'])
+/** Le mot d'un Teil dont aucune livraison n'est dans SAGT : la page ne montre jamais un nom technique, même pour une panne ou un refus. */
+export const TEIL_WORT = Object.freeze({
+  ablaeufe: 'Abläufe', ablaufKatalog: 'Katalog der Abläufe', autopilot: 'Autopilot', 'bau-dok': 'Dokumente', 'bau-zeitreise': 'frühere Wochen', dokumente: 'Dokumente', dran: 'Übergaben', einst_auswahl: 'Einstellungen der Häuser', einst_katalog: 'Einstellungen',
+  einst_pult: 'Steuerpult der Abläufe', einst_wirkung: 'Wirkung der Einstellungen', entschieden: 'Entscheidungen der Personen', faden: 'Weg der Fälle', faelle_a: 'Fälle', faelle_b: 'Fälle', faelle_werkzeug: 'Fälle', faktdaten: 'Angaben zu den Fällen',
+  files: 'Aufgaben der Profile', funk: 'Funktionen der Profile', gesten: 'Handgriffe', kommt: 'was als Nächstes kommt', kommt_bau: 'was als Nächstes kommt', kosten: 'Kosten', kurz: 'Zuständigkeiten', lnGeld: 'Leistungsnachweise und Rechnungen', machbarkeit: 'Prüfung der Wege',
+  motoren: 'Motoren', motoren2: 'Motoren', motorenlesen: 'Motoren', motorstand: 'Motoren', motorwerte: 'Motoren', netzv: 'Verlauf des Zwillings', profilstand: 'Stand der Profile', pruefungen: 'Prüfungen', rechte: 'Rechte', ressourcen: 'Ressourcen',
+  szenarien: 'Simulationen', szenarien_bau: 'Simulationen', szenen: 'Simulationen', vergangen: 'vergangene Wochen', wege: 'Wege zur Baustelle', wirtschaft: 'Kosten und Erlöse', woche: 'Woche', wochenkette: 'Stationen der Woche', wochenpruefung: 'Prüfung der Woche', zahlen: 'Zahlen der Stadt',
+})
+const wortVon = (name) => TEIL_WORT[name] || 'weitere Angaben'
 const datum = (ms) => { const { tag, uhr } = berlin(ms), [j, m, t] = tag.split('-'); return `${t}.${m}.${j} ${uhr}` }
 
 /** Après chaque passage : l'heure de la dernière vraie lecture par Teil (« behalten » garde la sienne). */
@@ -42,15 +53,15 @@ export function nichtGelesenListe(bericht, teile, zuletzt = new Map()) {
   const wurzeln = (name, weg = new Set()) => {
     if (weg.has(name)) return []
     weg.add(name); const e = z.get(name); if (!e || e.zustand !== 'ausgelassen') return [name]
-    return [...new Set(((teil.get(name) || {}).braucht || []).flatMap((b) => { const v = von.get(b); if (!v) return [b]; const y = z.get(v); return y && (y.zustand === 'fehler' || y.zustand === 'ausgelassen') ? wurzeln(v, weg) : [] }))]
+    return [...new Set(((teil.get(name) || {}).braucht || []).flatMap((b) => { const v = von.get(b); if (!v) return [b]; const y = z.get(v); return y && OFFEN.has(y.zustand) ? wurzeln(v, weg) : [] }))]
   }
-  const grundVon = (n) => { const e = z.get(n); return e ? nichtLesbar(e.grund) : NICHT_GELESEN }
-  return bericht.filter((e) => e.zustand === 'fehler' || e.zustand === 'ausgelassen').flatMap((e) => {
+  const grundVon = (n) => { const e = z.get(n); return !e ? NICHT_GELESEN : e.zustand === 'gesperrt' ? KEIN_RECHT : nichtLesbar(e.grund) }
+  return bericht.filter((e) => OFFEN.has(e.zustand)).flatMap((e) => {
     const weil = e.zustand === 'ausgelassen' ? wurzeln(e.name) : [], sagt = ((teil.get(e.name) || {}).liefert || []).map((w) => SAGT[w]).filter(Boolean)
     if (!sagt.length && e.zustand === 'ausgelassen') return []
-    const was = sagt.length ? [...new Set(sagt.map((x) => x[0]))].join(', ') : e.name, wo = [...new Set(sagt.map((x) => x[1]))].join(', ')
+    const was = sagt.length ? [...new Set(sagt.map((x) => x[0]))].join(', ') : wortVon(e.name), wo = [...new Set(sagt.map((x) => x[1]))].join(', ')
     const recht = weil.length ? weil.every((n) => grundVon(n) === KEIN_RECHT) : grundVon(e.name) === KEIN_RECHT, kurz = recht ? KEIN_RECHT : NICHT_GELESEN
-    const t = zuletzt.has(e.name) ? datum(zuletzt.get(e.name)) : null, ursache = weil.map((n) => { const s = ((teil.get(n) || {}).liefert || []).map((w) => SAGT[w]).find(Boolean); return s ? s[0] : n })
+    const t = zuletzt.has(e.name) ? datum(zuletzt.get(e.name)) : null, ursache = weil.map((n) => { const s = ((teil.get(n) || {}).liefert || []).map((w) => SAGT[w]).find(Boolean); return s ? s[0] : TEIL_WORT[n] || n })
     return [{ teil: e.name, was, wo, kurz, satz: `${was}: ${kurz}.${ursache.length && !recht ? ` Es fehlt: ${ursache.join(', ')}.` : ''}${t && !recht ? ` Letzter Stand: ${t}.` : ''}`, weil, zuletzt: recht ? null : t }]
   })
 }

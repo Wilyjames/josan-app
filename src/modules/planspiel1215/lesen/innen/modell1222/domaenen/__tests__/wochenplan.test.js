@@ -38,6 +38,11 @@ describe("Wochenplan : « Steht die Woche? »", () => {
     expect(S(3, 4)).toMatchObject({ zustand: "ohne", stunden: null, gesten: [], grund: "Storniert: die Schicht findet nicht statt." });
     expect(S(3, 5)).toMatchObject({ zustand: "ok", grund: null, verantwortlich: null }); expect(gesten(S(3, 5))).toEqual(["oeffnen"]);
   });
+  it("un Leistungsnachweis refusé n'empêche aucune Schicht d'avoir lieu : il est dit à part", () => {
+    const zahl = (m) => Number((/^Nein: (\d+)/.exec(m.antwort) || [])[1]), g = { ...GELESEN, lnStaende: [...GELESEN.lnStaende, { montag: "2026-12-14", bi: 3, d: 5, st: "abgelehnt", motiv: "Übung", am: "2026-12-16" }] }, N = modell(opt({ gelesen: g }));
+    expect(obj(N, "schicht:2026-12-14:3-5")).toMatchObject({ zustand: "blockiert", stufe: "nachweis" });
+    expect(zahl(N)).toBe(zahl(M)); expect(N.antwort).toMatch(/ 1 Leistungsnachweis ist abgelehnt\.$/);
+  });
   it("Sollbesetzung : ce qui manque est nommé et compté en heures", () => {
     const weeks = structuredClone(GELESEN.weeks); weeks[1].blocks[3].soll = [{ funktion: "150 SA", anzahl: 1 }, { funktion: "100 SI", anzahl: 2 }];
     const o = obj(modell(opt({ gelesen: { ...GELESEN, weeks } })), "schicht:2026-12-14:3-5");

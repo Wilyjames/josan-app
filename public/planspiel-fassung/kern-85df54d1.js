@@ -56,7 +56,7 @@ var RECHNER = (() => {
       const sp = Z.faelle[f.id]; if (!sp) r = { gelesen: false, grund: 'Für diesen Fall rechnet der Zwilling keinen Weg.' };
       else if (sp.ids) r = KERN.rechnen(E, ev, { umfang: sp.ids, anzahl: 3 });
       else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
-    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [...KERN.schonAusgefallen(w.welt, w.jetzt), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
+    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
     else if (f.art === 'bau') r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 });
     else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
     else r = { gelesen: false, grund: 'Unbekannte Frage.' };
@@ -68,8 +68,15 @@ var RECHNER = (() => {
   const lageS = (l, spaet = 0) => ({ gef: l.minutenGefordert, ged: l.minutenGedeckt - spaet, off: l.minutenOffen + spaet, zub: l.minutenZuBestaetigen, n: l.schichten, no: l.schichtenOffen });
   const ketteS = k => L(k).map(g => ({ nr: g.nr, key: g.key, label: g.label, profil: g.profil, min: g.minuten, text: g.text }));
   const bedS = b => L(b).map(q => ({ key: q.key, label: q.label, profil: q.profil, v: q.vorher, d: q.danach, neuRot: q.neuRot, min: q.minuten, faelle: q.faelle, saetze: q.saetze }));
-  function optS(o, spaet = 0) {
-    const wahl = (o._o ? o._o.wahl : []).filter(x => x.zustand !== 'nicht_moeglich').map(x => ({ id: x.engagementId, o: oi(x.engagementId), b: bi(x.baustelle), bn: x.baustelle, von: x.segment.von, bis: x.segment.bis, beginn: x.beginn, z: x.zustand, min: x.minutenEntsperrt,
+  /* Das Material je Schicht dieses Weges. Der Kern nennt nur den schlechtesten Stand der ganzen Woche: Ist der in Ordnung (oder nicht gelesen), gilt er für jede Schicht.
+     Sonst liest der Kern die Woche mit diesem Weg noch einmal, Schicht für Schicht: Ein Teil, das auf einer anderen Baustelle fehlt, hält diesen Weg nicht auf. ohne = für diese Schicht ist keines eingetragen. */
+  function matJe(o, r) {
+    const md = (L(o.bedingungen).find(q => q.key === 'material') || {}).danach; if (md !== 'rot' && md !== 'achtung') return () => md || null; if (!r || !r._a || !o._o) return () => undefined;
+    const m = KERN.schichtenLesen(KERN.fahrerSetzen(KERN.optionAnwenden(r._a, r._st, o._o, { fuehrerschein: r._schein }))); return id => (m.has(id) ? m.get(id).bed.material || 'ohne' : undefined);
+  }
+  function optS(o, spaet = 0, r = null) {
+    const mat = matJe(o, r);
+    const wahl = (o._o ? o._o.wahl : []).filter(x => x.zustand !== 'nicht_moeglich').map(x => ({ id: x.engagementId, o: oi(x.engagementId), b: bi(x.baustelle), bn: x.baustelle, von: x.segment.von, bis: x.segment.bis, beginn: x.beginn, z: x.zustand, min: x.minutenEntsperrt, mat: mat(x.engagementId),
       bes: x.besetzung.filter(q => q.neu).map(q => ({ p: mi(q.personId), fn: KERN.funktionName(q.funktion), sicher: !!q.sicher, gr: L(q.gruende).map(g => g.text), fahrt: q.fahrt ? { art: q.fahrt.art, min: q.fahrt.minuten == null ? null : q.fahrt.minuten, text: q.fahrt.text || '' } : null, uk: q.unterkunft ? { art: q.unterkunft.art, text: q.unterkunft.text || '' } : null })),
       fz: x.fahrzeug ? { f: fi(x.fahrzeug.fahrzeugId), fahrer: mi(x.fahrzeug.fahrerId), art: x.fahrzeug.art, sicher: !!x.fahrzeug.sicher, text: x.fahrzeug.text || '' } : null }));
     const p = [...new Set(wahl.flatMap(x => x.bes.map(q => q.p)))].filter(i => i >= 0), f = [...new Set(wahl.filter(x => x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0).map(x => x.fz.f))];
@@ -84,12 +91,21 @@ var RECHNER = (() => {
     const alle = [...je.values()], aus = alle.filter(k => k.stand === 'ausgeschlossen'), gr = new Map(); for (const k of aus) for (const g of k.gruende) gr.set(g.text, (gr.get(g.text) || 0) + 1);
     return { o: oi(id), g: alle.length, m: alle.length - aus.length, a: aus.length, w: [...gr].sort((x, y) => y[1] - x[1]).slice(0, 6), frei: alle.filter(k => k.stand === 'moeglich').sort((x, y) => x.gruende.length - y.gruende.length).slice(0, 8).map(k => mi(k.personId)).filter(i => i >= 0) };
   }
+  /* Mehrere Probleme auf einer Schicht: Was kommt zurück, wenn nur eins gelöst ist? Dieselbe Regel wie im Kern (simkern/lage.js): Ein Team ist unteilbar, eine
+     teilbare Schicht verliert ohne Leute nur die leeren Plätze. Trifft die Regel die Zahl des Kerns nicht genau, wird nichts behauptet (null). */
+  const LEUTE = new Set(['NACHWEIS_FEHLT', 'PERSON_FEHLT', 'POSTEN_OFFEN']);
+  function einzelnGeloest(s) {
+    const g = L(s.gruende); if (g.length < 2 || !s.minutenOffen) return null;
+    const e = L(Z.welt.engagements).find(x => x.engagementId === s.schichtId), n = e ? L(e.posten).reduce((m, p) => m + (Number(p.anzahl) || 0), 0) : 0, dauer = n ? s.minuten / n : 0;
+    const rest = l => !l.length ? 0 : e && e.teilbar === true && l.every(x => LEUTE.has(x.code)) ? l.reduce((m, x) => m + (parseInt(x.text, 10) || 1), 0) * dauer : s.minuten;
+    return rest(g) !== s.minutenOffen ? null : { je: g.map((x, i) => [x.text, s.minutenOffen - rest(g.filter((_, k) => k !== i))]), alle: s.minutenOffen };
+  }
   function schlank(r, an, mit = {}) {
     if (!r || !r.gelesen) return { gelesen: false, grund: (r && r.grund) || 'Nicht gelesen.' };
-    const { spaet, gen } = spaetVon(r, an), zeile = s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, z: s.zustand, gr: L(s.gruende).map(g => g.text) });
+    const { spaet, gen } = spaetVon(r, an), zeile = s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, z: s.zustand, gr: L(s.gruende).map(g => g.text), nur: einzelnGeloest(s) });
     const aus = { gelesen: true, lage: { v: lageS(r.lage.vorher, spaet), d: lageS(r.lage.danach, spaet) }, kette: ketteS(r.kette), bed: bedS(r.bedingungen), profile: L(r.profile).map(p => ({ key: p.key, label: p.label, rolle: p.rolle, grund: p.grund, min: p.minuten })),
       schichten: r.schichten.map(s => ({ id: s.schichtId, o: oi(s.schichtId), b: bi(s.baustelle), bn: s.baustelle, wann: s.wann, von: s.segment.von, bis: s.segment.bis, min: s.minuten, off: s.minutenOffen, v: s.vorher, d: s.danach, glied: s.glied, gr: L(s.gruende).map(g => g.text), p: L(s.personen).map(mi), weg: L(s.verloren).map(mi) })),
-      opt: r.optionen.map(o => optS(o, spaet)), ohne: r.ohneOption, suche: { voll: !!r.suche.vollstaendig, knoten: r.suche.knoten }, ng: L(r.nichtGelesen), summe: r.summe.minuten, er: L(r.ereignisse).map(e => ({ art: e.art, titel: e.titel, satz: e.satz, wirkt: !!e.wirkt })), abg: L(r.abgelehnt).map(a => a.grund) };
+      opt: r.optionen.map(o => optS(o, spaet, r)), ohne: r.ohneOption, suche: { voll: !!r.suche.vollstaendig, knoten: r.suche.knoten }, ng: L(r.nichtGelesen), summe: r.summe.minuten, er: L(r.ereignisse).map(e => ({ art: e.art, titel: e.titel, satz: e.satz, wirkt: !!e.wirkt })), abg: L(r.abgelehnt).map(a => a.grund) };
     /* übernommene Schichten: [Schicht-Id, gedeckte Minuten, verlorene Minuten durch späten Beginn]. Ob schon zugesagt ist, weiß die Probe (nehmen.js), nicht der Kern. */
     aus.gen = gen;
     if (mit.woche) aus.woche = r.woche.map(zeile);
@@ -110,7 +126,7 @@ var RECHNER = (() => {
   /* Motor 2: jede offene Baustelle für sich gerechnet, und alle zusammen. Dieselbe Person darf nicht zweimal gezählt werden. */
   function einzeln(f, an) {
     const w = woche({ art: 'woche' }, an); if (!w.gelesen) return w; const l = [], wer = new Map(), wagen = new Map(), offene = w.bau.filter(x => x.ids.length), wege = [];
-    for (const b of offene) { const r = roh({ art: 'bau', ids: b.ids }, an), o0 = r.gelesen && r.optionen[0] ? optS(r.optionen[0]) : null;
+    for (const b of offene) { const r = roh({ art: 'bau', ids: b.ids }, an), o0 = r.gelesen && r.optionen[0] ? optS(r.optionen[0], 0, r) : null;
       /* „für sich allein“ heißt: nur die Schichten DIESER Baustelle. Mit einer Annahme (jemand fällt aus) löst der Kern sonst auch die Schichten anderer Baustellen mit und zählt sie hier doppelt. */
       const eigen = o0 ? o0.wahl.filter(x => x.bn === b.bn) : [], o = o0 ? { wahl: eigen, ger: eigen.reduce((n, x) => n + x.min, 0), p: [...new Set(eigen.flatMap(x => x.bes.map(q => q.p)))].filter(i => i >= 0), f: [...new Set(eigen.filter(x => x.fz && x.fz.art !== 'bleibt' && x.fz.f >= 0).map(x => x.fz.f))] } : null;
       l.push({ b: b.b, bn: b.bn, off: b.off, ger: o ? o.ger : 0, p: o ? o.p : [], f: o ? o.f : [] }); wege.push({ b: b.b, bn: b.bn, wahl: o ? o.wahl : [] });
@@ -237,7 +253,10 @@ var RECHNER = (() => {
     if (L(b.welt && b.welt.engagements).some(e => [e.segment.von, e.segment.bis].some(t => t > a.jetzt && t <= b.jetzt))) return false;
     return JSON.stringify({ ...a, jetzt: 0 }) === JSON.stringify({ ...b, jetzt: 0 });
   }
-  return { los, frage, schluessel, zielWahl, AN0, vorabFolge, gleicheLage, faelle: () => Object.keys(Z.faelle), stand: () => ({ heute: Z.heute, jetzt: Z.jetzt, montag: MONTAG, sonntag: SONNTAG, bis: BIS }) };
+  return { los, frage, schluessel, zielWahl, AN0, vorabFolge, gleicheLage, faelle: () => Object.keys(Z.faelle),
+    /* Der Stand eines Fahrzeugs, wie ihn der Fuhrpark führt (nicht aus dem Zwischenspeicher): { status, sperre } ; null = nicht gelesen */
+    fzStand: o => { const f = Z && L(Z.welt && Z.welt.fahrzeug && Z.welt.fahrzeug.fahrzeuge).find(q => q.id === objFz[o]), e = f && f.eigenschaften; return e ? { status: e.status || '', sperre: e.sperre || '' } : null; },
+    stand: () => ({ heute: Z.heute, jetzt: Z.jetzt, montag: MONTAG, sonntag: SONNTAG, bis: BIS }) };
 })();
 /* Im Hintergrund: Fragen der Reihe nach beantworten ; veraltete Fragen (ältere Fassung der Annahmen) werden übersprungen.
    Ist nichts gefragt, rechnet er den Ausgangsstand vor, Frage für Frage, und schickt jede Antwort sofort. Eine Frage der Seite geht immer vor.
