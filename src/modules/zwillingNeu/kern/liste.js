@@ -89,7 +89,7 @@ export function zielAusGeste(g) {
   return { view: pfad.split("/")[1], anker: null, reiter: null, pfad };
 }
 
-const ABGLEICH = "Abgleich mit dem Wochenplan";
+export const ABGLEICH = "Abgleich mit dem Wochenplan";
 const EIGENE_AUFGABEN = Object.freeze({ view: "todos", pfad: "/todos", anker: null, reiter: null });
 /** Un bouton n'ouvre jamais un écran fermé à ce profil (`ansichtenVon`, la porte de l'app ; aucun droit n'est élargi). « Alle Aufgaben » fermé : « Meine Aufgaben ».
  *  Sinon la Lage, et la carte dit qui peut ouvrir l'écran : d'abord un métier, présent aujourd'hui, avant la direction. */

@@ -1,0 +1,14 @@
+/* La place tout en bas de la page, et une carte fermée sur une ligne (GanzUnten.jsx). `order` : la page peut être une colonne flex (css:neu_unten_1221), la place y reste la dernière. */
+.gu-platz{order:9;display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin-top:1rem}
+.gu-platz{margin-bottom:calc(56px + var(--sp-4))}
+:is(.content,.macontent):has(>.gu-platz)>.jd-band-ende{margin-bottom:0}   /* la place du bouton « J » reste libre, une seule fois, sous la dernière carte */
+.gu{border:1px solid var(--linie-weich);border-radius:var(--r-card,.75rem);background:var(--card);min-width:0}
+.gu-kopf{display:flex;align-items:center;gap:.625rem;min-height:2.75rem;padding:.25rem .875rem;cursor:pointer;list-style:none;font-size:.875rem;color:var(--tx-body)}
+.gu-kopf::-webkit-details-marker{display:none}
+.gu-kopf>b{flex:none;font-weight:600}
+.gu-kopf>span{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx-muted)}
+.gu-kopf::after{content:"";flex:none;margin-left:auto;width:.45rem;height:.45rem;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(45deg) translate(-.1rem,-.1rem)}
+.gu[open]>.gu-kopf::after{transform:rotate(225deg)}
+.gu[open]>.gu-kopf>span{visibility:hidden}
+.gu-kopf:focus-visible{outline:2px solid var(--prim);outline-offset:-2px;border-radius:var(--r-card,.75rem)}
+.gu-innen{padding:.25rem .875rem .875rem;min-width:0}

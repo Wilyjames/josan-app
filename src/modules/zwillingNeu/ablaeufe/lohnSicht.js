@@ -29,10 +29,15 @@ export async function lohnMonatLaden(profil) {
   const p = (async () => {
     const [{ lohnKetteLesen }, { lohnKette }] = await Promise.all([import("../../lohn/kette1223/lesen.js"), import("../../lohn/kette1223/kette.js")]);
     const heute = berlinTag(new Date()), D = await lohnKetteLesen({ profil, heute });
-    return { kette: D.darf ? lohnKette(D, { monat: D.monat, heute, profil }) : null, am: Date.now() };
+    return { D, kette: D.darf ? lohnKette(D, { monat: D.monat, heute, profil }) : null, am: Date.now() };
   })();
   const lauf = LAEUFT = { wer: w, p, alt: false };
   try { const r = await p; if (wer(profil) === w && (LAEUFT === lauf || !LAEUFT)) GEMERKT = { wer: w, ...r, alt: lauf.alt }; return r; } finally { if (LAEUFT === lauf) LAEUFT = null; }
+}
+/** Pour un autre bloc de la même page (les Entscheidungen de Z3) : la même lecture, { D, kette, am } ; une seule fois calculée. */
+export function lohnMonatGeteilt(profil) {
+  const g = GEMERKT && GEMERKT.wer === wer(profil) && !GEMERKT.alt && Date.now() - GEMERKT.am < FRISCH_MS ? GEMERKT : null;
+  return g ? Promise.resolve(g) : lohnMonatLaden(profil);
 }
 /** @returns { kette, am, laedt, fehler, neu } ; `bereit` : la liste de l'écran est là, la paie passe après elle */
 export function useLohnMonat(profil, { an, bereit, laden = lohnMonatLaden } = {}) {
