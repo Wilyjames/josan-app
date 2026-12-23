@@ -535,7 +535,7 @@ export default function AssistentFrage({
     if (x.befehl.blockiert) return;   // SMART JA5 : un contrôle refuse — rien ne part
     setLaeuft(true); jaRef.current = kontoHandelnAn();
     try { const nein = await nehmen(x, true); if (nein) { fadenSetzen(x.id, { lauf: { ok: false, refus: nein, bericht: [], rueckgaengig: [] }, stand: nein.code === "server_stumm" ? "offen" : "lauf" }); return; }
-      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitBueroTueren(mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren)))), speicher: sp, frage: x.text }); gemeldet(x, lauf);   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
+      const lauf = await auftragAusfuehren(x.befehl.auftrag, { akteur: akteurJetzt(), tueren: mitBueroTueren(mitEmpfaengerTueren(mitKontoTueren(mitVollTueren(tueren)))), speicher: sp, frage: x.text, wahl: kontoHandelnAn() }); gemeldet(x, lauf);   // Z1 josan:voll_handeln_1213 : + les portes du simulateur commun (AUS : `tueren` lui-même)
       fadenSetzen(x.id, { lauf, stand: "lauf" });
       if (x.entwurfId) entwurfNachLauf(sp, x.entwurfId, lauf);   // AUDIT2-1113 A2-outils-04 : la ligne prend l'état réel du lauf (SMART JA5 : le oui solde la ligne « wartet auf Ja »)
       if (gross) setAuftraege(auftraegeLesen(sp));
@@ -547,7 +547,7 @@ export default function AssistentFrage({
     if (laeuft || !x || !x.lauf) return;
     setLaeuft(true);
     try {
-      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur: akteurJetzt() });   // Z1 josan:voll_handeln_1213
+      const zurueck = await rueckgaengigAusfuehren(x.lauf, { tueren: mitBueroTueren(mitKontoTueren(mitVollTueren(tueren))), akteur: akteurJetzt(), wahl: kontoHandelnAn() });   // Z1 josan:voll_handeln_1213
       fadenSetzen(x.id, { zurueck, stand: "zurueck" });
     } finally { setLaeuft(false); }
   };
@@ -566,7 +566,7 @@ export default function AssistentFrage({
     setLaeuft(true); jaRef.current = true;
     try {
       const nein = await laufNehmen(`${x.entwurfId || x.laufId}:gegen`, a.titel);
-      const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text });
+      const r = nein ? { ok: false, refus: nein, bericht: [] } : await auftragAusfuehren(a, { akteur: akteurJetzt(), tueren, speicher: sp, frage: x.text, wahl: kontoHandelnAn() });
       fadenSetzen(x.id, nein && nein.code === "server_stumm" ? { gegenRefus: nein } : { gegen: r });
       if (gross) setAuftraege(auftraegeLesen(sp));
     } finally { setLaeuft(false); jaRef.current = false; }
@@ -670,7 +670,7 @@ export default function AssistentFrage({
       const auftrag = relaisAlsAuftrag(v);
       const eins = josanRelaisAn(); const r = await auftragAusfuehren(auftrag, {   // JOSAN HANDELN 2 : sous la clé, le serveur range la question ET sonne, d un seul geste
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren: eins ? { ...(tueren || {}), sende: () => josanRelaisStellen(v.meldung, { ansicht: v.ansicht }) } : tueren, speicher: sp, frage: eintrag.text,
+        tueren: eins ? { ...(tueren || {}), sende: () => josanRelaisStellen(v.meldung, { ansicht: v.ansicht }) } : tueren, speicher: sp, frage: eintrag.text, wahl: kontoHandelnAn(),
       });
       setErgebnis(relaisErgebnis(r)); if (r && r.ok) { fadenSetzen(eintrag.id, { relaisGesendet: true }); relaisStellen(v.meldung); }   // SMART CH4 (12.11) : la question rangée pour la Lage du profil cible (smart.staffelstab_lage ; AUS : aucun appel)   // audit 11.11 : le relais parti se dit, le relais refusé dit son motif ; revue 11.11 : parti, il ne repart pas au 2e clic
       if (gross) setAuftraege(auftraegeLesen(sp));

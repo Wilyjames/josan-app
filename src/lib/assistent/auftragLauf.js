@@ -31,6 +31,7 @@ import {
   STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson, auftraegeLesen,
 } from "./auftraege.js";
 import { TUER } from "./auftragKatalog.js";
+import { ausgangVon, ausgangZurueck } from "./auftragWahl.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -257,7 +258,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
         akteur: name,
         rolle: opt.akteur && typeof opt.akteur === "object" ? txt(opt.akteur.rolle) || null : null,
         ref: { auftrag: eintrag.id, aufgabe: opt.aufgabe || null, frage: opt.frage || null },
-        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })) },
+        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ...(opt.wahl === true ? { stufe: a.stufe || null, ausgang: ausgangVon(bericht) } : {}) },
       });
       spur = true;
     } catch { spur = false; }
@@ -339,6 +340,15 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
         refus: { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
       });
     }
+  }
+  //  S2 (23.12) `opt.wahl` : le retour est aussi une décision ; elle se lit dans ENTSCHIEDEN à côté de l'ordre (auftragWahl.js). Sans elle : hier.
+  const ausgang = opt.wahl === true && lauf && lauf.auftragId ? ausgangZurueck(bericht, vorschlaege.length) : null;
+  if (ausgang && typeof tueren.logEreignis === "function") {
+    try {
+      await tueren.logEreignis({ domaene: "assistent", aktion: "assistent_auftrag_zurueckgenommen", akteur: auftragPerson(opt.akteur) || null,
+        rolle: opt.akteur && typeof opt.akteur === "object" ? txt(opt.akteur.rolle) || null : null, ref: { auftrag: lauf.auftragId, aufgabe: null, frage: null },
+        details: { schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ausgang } });
+    } catch { /* le retour est fait ; seule sa ligne manque */ }
   }
   if (typeof tueren.jaMessen === "function" && plan.some((p) => p.art !== "nichts")) Promise.resolve().then(() => tueren.jaMessen({ lauf: lauf && lauf.auftragId, ausgang: "korrigiert" })).catch(() => {});   // Z1 J3 josan:voll_handeln_1213 : l'humain défait (ou reprend par un second message) ce que Josan a fait → « korrigiert »
   return { bericht, vorschlaege, ok: bericht.every((b) => b.stand !== SCHRITT_STAND.GESCHEITERT) };
