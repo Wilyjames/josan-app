@@ -1,6 +1,6 @@
 # P5-MAIL-LN · envoi des LN par e-mail et retours signés
 
-## PRÊT, lot 1 : `c4/app-mail-ln-1223` @ 2aa2a2ba731 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
+## PRÊT, lots 1 et 2 : `c4/app-mail-ln-1223` @ d939ae433a5 (base `reprise/c2-h96-tete-1223` @ c8df5beecde)
 
 **Pourquoi 0 mail est parti.** « gelaufen » veut dire « le lundi a été regardé », pas « envoyé ». Le passage pose cette marque avant de savoir s'il y a un LN à envoyer. Sans LN « freigegeben », il n'envoie rien et ne le dit nulle part. Rejoué dans le banc : trois lundis, trois « gelaufen », 0 envoi.
 Les 12 passages collent avec 3 semaines × 4 projets. **C'est une déduction** (code et nombres de l'ordre) : je n'ai pas lu la production. La requête plus bas le confirme.
@@ -12,6 +12,9 @@ Les 12 passages collent avec 3 semaines × 4 projets. **C'est une déduction** (
 3. « Jetzt versenden » reste possible à la main, sans ce oui.
 4. Une cloche dit que des LN attendent ce oui. La cloche « noch nicht freigegeben » ne dit plus « versendet » quand rien n'est parti.
 5. Retours : deux pièces du même nom dans un message ne se perdent plus ; une réponse sans PDF lisible sonne ; un refus de lecture par Microsoft se voit à l'écran.
+
+6. Lot 2 : le passage lit tous les documents une seule fois, au lieu d'une fois par projet et par semaine (4 projets : 1 lecture au lieu de 32). Compté au banc, pas mesuré en durée.
+7. Lot 2 : un LN libéré que le passage ne regarde plus (plus de 8 semaines) se montre ; il part seulement à la main.
 
 **Sans clé, exprès** : le oui est une protection. Derrière une clé éteinte, les mails pourraient partir sans lui.
 
@@ -34,11 +37,11 @@ select status, count(*) from public.ln_mail_versand group by 1;
 Attendu si la cause est la bonne : aucune ligne `freigegeben = true`, et rien dans `ln_mail_versand`.
 
 ## Tests
-- Joués, verts : tous les bancs de `lnVersand/__tests__` (PGlite compris), le nouveau banc de bout en bout (13, Edge livrée et faux Microsoft), l'écran dans Chromium à 390 et 1440, le banc d'écran voisin (31, avant la dernière retouche de mise en page), of3-einladung, circuit Offenbach PGlite (5 échecs déjà attendus par ce banc), gardes des migrations, eslint des fichiers du lot, build avec adresses factices.
+- Joués, verts : tous les bancs de `lnVersand/__tests__` (PGlite compris), le nouveau banc de bout en bout (16, Edge livrée et faux Microsoft), l'écran dans Chromium à 390 et 1440, le banc d'écran voisin (31, avant la dernière retouche de mise en page), of3-einladung, circuit Offenbach PGlite (5 échecs déjà attendus par ce banc), gardes des migrations, eslint des fichiers du lot, build avec adresses factices.
 - Trois anciens bancs comparent l'écran à l'octet : ils mettent la nouvelle carte à part, leurs empreintes ne sont pas réécrites. Le décor commun part de projets déjà confirmés. Un test attendait la phrase fausse de la cloche : il attend la vraie.
-- **Pas joués** : la suite entière, `offenbach-circuit-1204-browser` (lancé, résultat non relevé), le vrai Microsoft, staging, la vérification de types Deno, une mesure de durée de « lage » sur de vraies données.
+- **Pas joués** : la suite entière, `offenbach-circuit-1204-browser` jusqu'au bout (en cours sur le lot 1, résultat à suivre ici), le vrai Microsoft, staging, la vérification de types Deno, une mesure de durée de « lage » sur de vraies données.
 
 Images : `compte4/captures/p5-mail-ln/`.
 
 ## Compte du soir
-Trouvés 9, corrigés 7, restants 2 : voir `inventaire/P5-MAIL-LN.md`.
+Trouvés 9, corrigés 9, restants 0 connus : voir `inventaire/P5-MAIL-LN.md`.
