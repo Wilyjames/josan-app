@@ -22,6 +22,7 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfe-dialog>.psd-wurzel{display:flex;flex:1 1 auto;min-width:0;max-height:inherit;background:transparent}
 .pfe-dialog .psd-blatt{flex:1 1 auto}
 .pfe-dialog .psd-blatt-fuss .e22-leiste{position:static;width:100%;margin:0;padding:0;border:0;background:none}
+.pfe-dialog .psd-blatt-fuss button{overflow-wrap:normal;word-break:normal;white-space:nowrap;min-width:max-content}
 .pfe-nicht{list-style:none;margin:0;padding:0;display:grid;gap:var(--psd-a3)}
 `;
 const zahl = (n) => (n === 1 ? "1 Einstellung" : `${n} Einstellungen`);
