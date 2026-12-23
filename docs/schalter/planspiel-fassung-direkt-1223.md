@@ -8,14 +8,15 @@ la page (h95) et les Teile du direct (h96) dans la même version.
 **Rückweg** : `update public.app_config set value = value - 'planspiel:fassung_direkt_1223' where key = 'read_from';`
 
 ## Ce que fait la clé AN (`src/modules/planspielFassung/host/`)
-- L'onglet « Planspiel » de « Mein Zwilling » ouvre `/planspiel-fassung/` en plein cadre, dans l'app (même origine).
-- La page démarre avec la dernière lecture si elle va avec cette version de la page, sinon avec le premier passage direct.
-- Les tables des Teile sont écoutées ; les changements sont regroupés sur 2 s, puis seuls les Teile touchés sont relus. Une table que la
-  publication ne porte pas est relue toutes les 60 s ; canal coupé : tout, toutes les 60 s ; retour du réseau : tout, une fois.
-- Ce qui échoue garde sa dernière bonne valeur AVEC son heure, ou se dit « nicht gelesen » ; relu après 30 s. Jamais un 0 à la place.
-- Rien n'est écrit. AUS : le même élément qu'hier, aucun module chargé, aucun canal.
+- L'onglet « Planspiel » de « Mein Zwilling » ouvre `/planspiel-fassung/direkt.html` en plein cadre, dans l'app (même origine).
+- La page montre d'abord la dernière lecture connue, avec son heure, puis chaque passage direct en entier.
+- Tables écoutées : `app_state_signal`, un canal à nous, le signal « zwilling ». Une rafale = une relecture (400 ms de calme, 2 s au plus), et
+  seuls les Teile touchés sont relus. Une table sans sonnette : toutes les 5 min. Tout : toutes les 30 min, au retour du réseau, à minuit.
+- Ce qui échoue garde sa dernière bonne valeur AVEC son heure, ou se dit « nicht gelesen » ; relu tout seul. Jamais un 0 à la place.
+- Hors Geschäftsführung, les montants sont retirés des données avant qu'elles entrent dans la page.
+- L'hôte n'écrit rien. AUS : le même élément qu'hier, aucun module chargé, aucun canal.
 
 **Aussi, sans clé** : `public/_headers` laisse ce seul chemin se faire encadrer par nous (`frame-ancestors 'self'`) ; `public/sw.js` ne touche
 plus à ce chemin (sinon la page prenait la place de l'app hors ligne).
 
-**Bancs** : `src/modules/planspielFassung/host/__tests__/`.
+**Bancs** : `src/modules/planspielFassung/host/__tests__/` ; app entière et vraie page : `scripts/planspiel-fassung/host-bank.mjs`.
