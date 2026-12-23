@@ -109,6 +109,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "2cccd3ca6e74a7e3615d1e1a7ce9d3b2fb35d200",   // Wochenplan : l'écriture d'une autre semaine ne ferme pas non plus la question « Meine behalten »
   "9ef50f12b7a04765a0287ccb90d7f451aee73e95",   // Wochenplan : les imports du lot sur une ligne que d'autres bancs ne citent pas
   // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
+  // Part 2 des rouges, tête h98 425c6f4b61d (23.12. la nuit)
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
