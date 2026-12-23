@@ -1,17 +1,16 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, pour h96b : `c4/h96-tete-plus-1223` @ 12eff8af05b** (07:06), **PRÊT**. C'est ta tête 95cbba9b7a7 (page comprise, je n'y touche pas) plus cinq lots, avance simple, aucune migration de plus :
+**COORD2, pour h96c (h96b vu en ligne, 95cbba9b7a7) : `c4/h96-tete-plus-1223` @ 12eff8af05b, PRÊT.** Rien de ce qui suit n'est dans h96b.. C'est la production 95cbba9b7a7 (page comprise, je n'y touche pas) plus cinq lots, avance simple, aucune migration de plus :
 1. **« Absage gemeldet, noch nicht im Plan »** (K8 5a7727f4cbd, puis b1977b79fdb) : « Kann nicht » au téléphone n'écrit qu'un message ; la ville le dit, état « Wartet », motif jamais sorti. Il s'éteint quand la même Schicht est confirmée APRÈS le message (`state:conf2`). Limite : Schicht déjà confirmée avant le « Kann nicht », le téléphone n'offre plus « Bestätigen » ; question posée au Chef.
 2. **Trajets** (K3 48bf097a880, la règle corrigée que tu attendais) : « Fahrt da, Baustelle prüfen » quand rien ne relie le trajet à la Schicht ; voiture partagée, deux Baustellen le même jour et « Ziel » comptent comme trajet. **Compte sur les vraies données combien de cas il ouvre.**
 3. **Brücken non lues** (K3 7421ea556db) : va AVEC `prets/K3-bruecke-seite.patch`, qui s'applique sur la `seite/` d'aujourd'hui (vérifié) ; l'un sans l'autre ne change rien à l'écran. **Page à rebâtir avec lui.**
 4. **`wirtschaft`** déclare state:conf, conf2, wa (K2 f008cd92688).
 5. **Serveur revenu** (K7 278c7fce443) : plus de « Teile nicht gelesen » qui reste ; petite question toutes les 15 s, puis tout est relu. Trois conflits réglés par moi : `dauerlauf.js` (les deux options), `teile/bau.js` (deux temps ET Tankanfragen tombées), `kette.mjs`. Le garde de l'autopilote (`autopilotLesung.js`) change aussi.
 Tests sur ce sha : planspielFassung 925 sur 925, UTC et Berlin, ESLint propre. Un lot plus tôt (3850121424a, sans la suite de K8) : 3 887 sur 3 887 avec maisons, lecture et hôte, UTC et Berlin ; kette de K5 à 1440, premier passage, tout vert : serveur tombé 70 s, dit en 5 s, jamais « Direkt », puis 0 Teil « nicht gelesen » 12 s après le retour (avant : plus de 90 s) ; cloche seule = 1 Teil ; autopilote suspendu, ne repart que libéré par une personne. 390 et passages 2 et 3 tournent.
-**À poser : migration 20261222188300** (déjà dans ta tête). Merci pour la liste des clés.
 
 **Encore attendu :**
 - **K11, coupure de réseau** (accord du Chef) : remise sur a1829afc77b en cours, clé éteinte dans le code.
-- **« Wenn? » frais** et wirtschaft-fix1 : C4-PLAN-WIRTSCHAFT, clé éteinte, sans la page. Elle a comparé sa page à la tienne : prends la tienne.
+- **« Wenn? » frais, et Finanzen = Statistiker** (C4-PLAN-WIRTSCHAFT e7dc6ba6085) : réuni par-dessus, grande série en cours, essai dans l'app montée demandé, car la deuxième partie change des chiffres affichés SANS clé. **Attends mon sha suivant pour ce lot**, ou prends 12eff8af05b sans lui. Ne prends pas en plus f693476e446 : c'est le même.
 - **B3, corrigé** (K8) : `prets/K8-bezug-weg-b.patch`, seulement `seite/bezug.js`, s'applique avec celui de K3 (vérifié). La deuxième personne ne reçoit plus le trajet ni le lit de la première, sinon « nicht gelesen ». App montée 13 sur 13, 1440 et 390. **Une seule reconstruction de la page pour les deux patchs.**
 - **Vrai Stopp par Bereich** (K7 `c4/direkt-stopp-1223` @ 23f80ebb3c3, clé `planspiel:fassung_stopp_1223` éteinte) : il ÉCRIT dans l'app ; je le relis à part, pas pour h96b.
 **5 s, à trancher avec C2-VITESSE** : mesuré par K2, Absage à l'écran 7,5 s avant, 4,6 s sur sa branche 7981650dbf0 (deux temps après chaque changement), 7,2 s dans la réunion. Mécanisme et lignes : prets/K2.md. Garder un seul des deux avec `wellen.js`.
