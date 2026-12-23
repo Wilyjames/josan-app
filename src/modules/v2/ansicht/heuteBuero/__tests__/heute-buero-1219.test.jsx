@@ -23,6 +23,7 @@ import { appStandMelden, _appStandLeeren } from "../../../anschluss/appStand.js"
 import { leserAus } from "../../../anschluss/sicht.js";
 import { v2LageFuerLeser } from "../../../anschluss/lageTor.js";
 import Lage from "../../../../smart/components/Lage.jsx";
+import { LAGE_JSX_S5, ohneS5 } from "../../../../../__tests__/smart-lage-1223/_platz.js";
 import { lageFuer } from "../../../../../lib/smart/lage.js";
 import { HeuteBueroAnsicht, heuteBueroDazu, HeuteBuero } from "../HeuteBuero.jsx";
 import { offeneSchichtenHeute, wartendeAntraege, heuteBueroTeile, HEUTE_BUERO_PROFILE } from "../zaehlen.js";
@@ -42,7 +43,7 @@ const BLOECKE = [
 ];
 const anzahl = (s, t) => s.split(t).length - 1;
 function vorherQuelle() {
-  let s = readFileSync(LAGE_PFAD, "utf8");
+  let s = ohneS5(readFileSync(LAGE_PFAD, "utf8"), LAGE_JSX_S5);   // S5-LAGE (23.12, clé AUS) : liste fermée, défaite d'abord
   for (const b of BLOECKE) { if (anzahl(s, b.nachher) !== 1) throw new Error(`bloc trouvé ${anzahl(s, b.nachher)} fois : NON PROUVÉ`); s = s.replace(b.nachher, b.vorher); }
   return s;
 }
@@ -93,7 +94,7 @@ const melden = () => { karte(AN); appStandMelden(STAND(), { an: () => true }); }
 
 describe("① AUS : l'accueil est identique à l'octet à l'avant calculé, pour chaque profil", () => {
   it("les blocs du lot sont trouvés exactement 1 fois chacun ; l'avant n'a plus aucune trace du lot", () => {
-    const s = readFileSync(LAGE_PFAD, "utf8");
+    const s = ohneS5(readFileSync(LAGE_PFAD, "utf8"), LAGE_JSX_S5);
     for (const b of BLOECKE) expect(anzahl(s, b.nachher), b.nachher.slice(0, 40)).toBe(1);
     expect(vorherQuelle()).not.toMatch(/heuteBuero/);
   });

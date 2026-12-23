@@ -1,11 +1,11 @@
 // ============================================================
 //  S5-LAGE · 23.12.2026 — LA LAGE, REFAITE SUR LA LISTE COMMUNE (V5 §2.3 ; clé josan:zwilling_eins_1223).
 //  L'ORDRE DE LA PAGE est celui du Chef (23.12., 19:40) : 1. la Lage qu'il connaît : le salut en une ligne, la Kette der Stunde, les tuiles ;
-//   2. une seule ligne « Bei dir: n offen · n dringend », elle mène à la liste ;   3. tout en bas la liste, fermée, une ligne par chose (la feuille dit le reste) ;
-//   4. un seul bloc fermé « Mehr zur Lage » : chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
+//   2. une seule ligne « Bei dir: n offen · n dringend » : fermée ; un toucher ouvre la liste sur place, une ligne par chose (la feuille dit le reste) ;
+//   3. un seul bloc fermé « Mehr zur Lage » : chez les autres, le jour, les sujets, ce qui vient, les dimensions, les ordres à Josan, ce qui n'est pas lu, et le reste de l'ancienne Lage.
 //  RENDU PUR : rien n'est lu ni écrit ici. Josan n'est pas en haut (ordre 556). « nicht gelesen », jamais un faux 0.
 // ============================================================
-import { useEffect, useRef, useState } from "react"; import { flushSync } from "react-dom";
+import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { startDatum, startKw } from "../../../lib/smart/startseite.js";
@@ -83,11 +83,13 @@ function Auftraege({ auftraege, onAssistent }) {
 const kurzDatum = (d) => `${["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getDay()]} ${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}.`;
 const hatAnker = (a) => { try { return !!document.querySelector(`[data-anker="${CSS.escape(a)}"]`); } catch { return true; } };
 
-/** Un bloc fermé : son titre, son nombre ; ouvert, son contenu (monté seulement là). */
-function Block({ anker, titel, neben = null, auf, setAuf, kopf = null, children }) {
+/** Un bloc fermé, sur une ligne de hauteur fixe ; ouvert, son contenu, sur place (monté seulement là). `laedt` : une petite marque à droite, sa place est toujours gardée. */
+function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf, setAuf, children }) {
   return (
     <section className="lgn-block" data-anker={anker}>
-      <button ref={kopf} type="button" className="lgn-block-kopf" aria-expanded={auf} onClick={() => setAuf((x) => !x)}><b>{titel}</b>{neben ? <small>{neben}</small> : null}<i aria-hidden="true" /></button>
+      <button type="button" className="lgn-block-kopf" data-anker={knopf} data-ton={rot ? "rot" : undefined} aria-expanded={auf} onClick={() => setAuf((x) => !x)}>
+        <span>{titel}</span>{laedt === null ? null : <em data-laedt={laedt ? "" : undefined} role="status" aria-label={laedt ? tt("Wird geladen …") : undefined} title={laedt ? tt("Wird geladen …") : undefined} />}<i aria-hidden="true" />
+      </button>
       {auf ? <div className="lgn-block-inhalt">{children}</div> : null}
     </section>
   );
@@ -101,12 +103,11 @@ function Block({ anker, titel, neben = null, auf, setAuf, kopf = null, children 
  * @param messung    « Wie oft hilft Josan? », déjà rendu ; null = rien
  */
 export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen, oeffnen, onAssistent = null, alt = null, tag = null, messung = null, offen = false }) {
-  const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false), kopf = useRef(null);
+  const [auf, setAuf] = useState(offen), [mehr, setMehr] = useState(offen), [zahlen, setZahlen] = useState(false), [alle, setAlle] = useState(false), [themen, setThemen] = useState(false);
   const zeit = new Date(jetzt), vn = vorname(name), l = liste && Array.isArray(liste.eintraege) && Array.isArray(liste.vorn) ? liste : null, da = l && l.eintraege.length, nochNicht = !l || !l.gelesen;
   const karten = (l && l.karten) || (l && l.eintraege) || [];   // la même liste, ce qui se répète réuni en une ligne (Z0) ; le nombre reste celui de chaque fait
   const rest = da ? l.eintraege.length - l.vorn.length : 0, dringend = da ? l.eintraege.filter((e) => tonVon(e) === "rot").length : 0;
-  const stand = nochNicht ? tt("wird gelesen …") : da ? [`${l.eintraege.length} ${tt("offen")}`, dringend ? `${dringend} ${tt("dringend")}` : null, l.laedt && l.laedt.length ? tt("wird geladen …") : null].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : "nichts offen");
-  const zurListe = () => { flushSync(() => setAuf(true)); const k = kopf.current; if (!k) return; k.focus({ preventScroll: true }); if (k.scrollIntoView) k.scrollIntoView({ block: "start", behavior: "instant" }); };
+  const stand = nochNicht ? tt("wird gelesen …") : da ? [`${l.eintraege.length} ${tt("offen")}`, dringend ? `${dringend} ${tt("dringend")}` : null].filter(Boolean).join(" · ") : tt(l.nichtGelesen.length ? "soweit gelesen, nichts offen" : "nichts offen");
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },
@@ -116,14 +117,13 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
     <Zn data-anker="lage.neu" className="zn lgn">
       <header className="lgn-gruss"><h2>{tt(grussFuer(zeit))}{vn ? `, ${vn}` : ""}</h2><p title={startDatum(zeit)}>{kurzDatum(zeit)} · {startKw(zeit)}</p></header>
       {alt ? alt("oben") : null}
-      <button type="button" className="lgn-beidir" data-anker="lage.beidir" data-ton={dringend ? "rot" : undefined} onClick={zurListe}><span><b>{tt("Bei dir")}:</b> {stand}</span><i aria-hidden="true">›</i></button>
-      <Block anker="lage.liegt" titel={tt("Was jetzt bei dir liegt")} neben={nochNicht ? null : `${l.eintraege.length} ${tt("offen")}`} auf={auf} setAuf={setAuf} kopf={kopf}>
+      <Block anker="lage.liegt" knopf="lage.beidir" titel={<><b>{tt("Bei dir")}:</b> {stand}</>} rot={dringend > 0} laedt={nochNicht || !!(l.laedt && l.laedt.length)} auf={auf} setAuf={setAuf}>
         {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
         {nochNicht ? <p className="zn-hinweis" role="status">{tt("Wird gelesen …")}</p>
           : da ? <ZnListe eintraege={alle ? karten : l.vorn} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? l.eintraege.length : 0} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
             : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : "Bei dir liegt gerade nichts.")}</p>}
       </Block>
-      <Block anker="lage.mehr" titel={tt("Mehr zur Lage")} auf={mehr} setAuf={setMehr}>
+      <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-raster">
           <div className="lgn-spalte">
             {nochNicht ? null : <ZnAndere andere={l.andere} oeffnen={oeffnen} />}
