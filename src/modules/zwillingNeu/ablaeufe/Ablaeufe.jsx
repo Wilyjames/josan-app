@@ -12,6 +12,15 @@ import { zuerst as ZUERST, danach as DANACH, hoeren as HOEREN } from "./laden.js
 import { stilSetzen } from "./stil.js";
 
 const SEITE = 20;
+/** Le début de l'écran sous l'en-tête. Seulement la surface qui défile vraiment : scrollIntoView décalerait aussi la coque de l'app (bande blanche en haut). */
+function zumAnfang(el) {
+  if (!el || typeof getComputedStyle !== "function") return;
+  let r = el.parentElement;
+  while (r && r !== document.body && !(/auto|scroll/.test(getComputedStyle(r).overflowY) && r.scrollHeight > r.clientHeight)) r = r.parentElement;
+  const f = r && r !== document.body ? r : document.scrollingElement; if (!f) return;
+  const oben = el.getBoundingClientRect().top - (f === document.scrollingElement ? 0 : f.getBoundingClientRect().top), luft = 80;
+  if (oben < luft) f.scrollTop = Math.max(0, f.scrollTop + oben - luft);
+}
 const Knopf = ({ art = "sek", children, ...r }) => <button type="button" className="abn-knopf" data-art={art} {...r}>{children}</button>;
 const Stand = ({ z, text }) => <span className="abn-stand" data-z={z}>{tt(text)}</span>;
 
@@ -121,7 +130,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
   }, [quellen, holen, nachlesen, hoeren]);
   const s = useMemo(() => (q ? ablaeufeSicht(q, { heute, profil }) : null), [q, heute, profil]);
   const e = offen && s ? s.eintraege.find((x) => x.id === offen) || null : null;
-  const nachOben = () => { try { wurzel.current.scrollIntoView({ block: "start" }); } catch { /* sans défilement */ } };
+  const nachOben = () => zumAnfang(wurzel.current);
   const oeffnen = (id) => { setOffen(id); setMeldung(null); nachOben(); };
   const tun = async (fn, ok) => {
     if (sperre.current) return;
