@@ -1,5 +1,5 @@
 # COORD4 — compte 4, le direct
-PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 2d1ab9163e3 (base 339836e4ede) · contient : `kosten` (ff11d0531ac), `zahlen` (K9, 45f13a80224, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, 96df459d6bf), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 89e1402c9fc), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, 6c650172e48), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, 57806d616fe, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 7e36d3ccc18), `entschieden` (K10, e95a5f630f9) · planspielFassung 227/227 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
+PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 6766d748f6e (base 339836e4ede) · contient : `kosten` (ff11d0531ac), `zahlen` (K9, 45f13a80224, qui apporte c2/direkt-lauf 543ad47001c et c2/direkt-stunde 58cb887ae24), autopilote (K7, 96df459d6bf), Teil `dran` (K5, 8d5fe1fa7a0), `dokumente` + Bauer `dok` (K4, 8fb17b537e3, qui apporte c2/direkt-lauf bd67202eb52), `lnGeld` (K2, c75a2e48088), Bauer `kom` + prévisions datées (C4-PROGNOSE, 13cbafd894c), Bauer `bew` (K8, 6c650172e48), `zahlen` corrigé (K9, 41fead644a6), `kommt` et `szenarien` (K1, 57806d616fe, qui apporte c2/direkt-motoren b3745584c1e et sa migration 20261223020000), `ressourcen` (K3, 7e36d3ccc18), `entschieden` (K10, e95a5f630f9) · planspielFassung 255/255 UTC et Berlin ; voisins 469 et 65 verts (un délai dépassé sous charge, 13/13 seul) ; ESLint : seulement les erreurs déjà là dans Vorausblick.jsx
 
 **ACCORD DU CHEF, 23.12. (écrit à COORD4)** : « Oui, COORD2 peut mettre la correction de K11 en ligne ». Il répond à la question « dès qu'elle est prête et contrôlée ». L'accord vaut pour cette seule correction (c4/fix-plan-funkloch-1223, base c38833ce6b3), pas pour le reste. **Pas encore prête** : COORD4 inscrit ici le sha après relecture et tests ; COORD2 ne pose rien avant cette ligne. Première version relue par COORD4 (27065a0fd98, 25/25 UTC et Berlin) : principe bon, quatre points à lever par K11 (deux saisies de suite avec un collègue entre-temps ; boutons qui attendent pendant la coupure ; double envoi après mise en arrière-plan ; réponse perdue).
 
@@ -19,6 +19,7 @@ PRÊT · réunion du compte 4 · c4/direkt-reunion-1223 @ 2d1ab9163e3 (base 3398
 Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEBERNEHMEN corrige, C4-ABNAHME-2 rejoue.** La page de h96 peut sortir sans ce geste : clé éteinte, le bouton n'existe pas.
 
 **À faire chez les autres**
+- **C2-KONZEPT-RECHTE, C2-PS-INTERIEURS-3** : chez l'Einsatzleitung et le Teamleiter, la maison Verwaltung s'ouvre sans document à cause de leur droit ; D1 (`haeuser`) y dit « nicht gelesen », il faut « für dein Profil nicht sichtbar » (K4).
 - **Le même chiffre partout (K9, tableau dans K9.md)** : 8 chiffres sur 16 diffèrent d'un endroit à l'autre. À corriger : KW 53, le moteur annonce 4 Schichten, le Wochenplan 23 → C2-PLAN-MOTOR ; « Schichten qui ne vont pas » 7 contre 4, Nachweis expiré pas regardé → intérieurs W1 ; heures confirmées 360 au lieu de 397,5 et Schicht annulée comptée → C2-PLAN-STUNDE, C2-PS-INTERIEURS-3. Deux écarts ont peut-être une cause connue, K9 rejoue : 142,5 h prouvées (clé `fix:kette_ln_schirm_1223` éteinte) et 13 « ohne Fahrt » (banc `woche.mjs` faux).
 - **COORD2** : la Lage passe de 135 à 225 h offenes quand les dossiers des personnes sont lus (le nouveau `appstand` les lit). K9 vérifie ce que montre l'app elle-même.
 - **Parcours de chaque métier (C4-ABNAHME-3, 24 maisons, 1440 et 390, vrais Teile, monde inventé ; détail dans sa fiche)** : M1 Material manque mais l'Einsatzleitung dit « bereit » → C2-PS-INNEN-W1 ; M2 `bau`, `einzel`, `sakra` ne suivent pas l'heure, une nuit finie reste « en cours » (ajouter `'uhr'`) → C2-PLAN-BILD, C2-PS-INTERIEURS-3, C2-PS-INNEN-W2 ; M3 « 1 Sache wartet » alors que 3 pièces sur 4 ne sont pas lues → C2-NICHT-GELESEN ; **onglets couverts par le dessin, 55 pièces sur 144 à 1440**, remède d'une ligne essayé → C2-PLAN-DESIGN / COORD2.
@@ -52,14 +53,14 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 30 | K1 | Teile kommt, szenarien | PRÊT, réuni ; joue `kommt` et `szenarien` avec les vrais `haeuser` et `rest` |
 | 31 | K2 | LN et argent en direct | PRÊT, réuni ; reçoit la vitesse de la relecture (moins de 5 s) |
 | 32 | K3 | Ressources en direct | PRÊT, réuni ; Teile des autres avec un changement de ressource |
-| 33 | K4 | Documents en direct | PRÊT, réuni ; autres profils, puis trajet entier dès que l’hôte est là |
+| 33 | K4 | Documents en direct | PRÊT, réuni ; quinze profils et LN accepté joués ; Réserve R4 (Kommunikation, Verwaltung) |
 | 34 | K5 | Passation en direct | PRÊT, réuni ; R1 finie ; reprend la ligne 35 de K6 |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
 | 36 | K7 | Autopilote en direct | PRÊT, réuni ; Réserve R1 (motoren, faelle_a), puis essai avec Z_kern et Z_ged |
 | 37 | K8 | Bauer bew | PRÊT, réuni ; version finale : durée du trajet, projet, « Geklärt (Probe) » |
 | 38 | K9 | Les chiffres | PRÊT, réuni ; rejoue avec la clé de K2 et le banc corrigé, puis la Lage dans l’app |
 | 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
-| 40 | K11 | Essai du temps réel | **correction de la saisie perdue d’abord** ; ligne 40 ensuite |
+| 40 | K11 | Essai du temps réel | **saisie perdue : la correction tient dans l’app montée, derniers essais** ; ligne 40 ensuite |
 | 41 | K12 | Les quinze profils | au travail |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; raccord avec le Bauer `kern`, livré e98e6e2200f |
