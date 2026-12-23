@@ -23885,7 +23885,7 @@
     }
    ],
    "endSignal": {
-    "was": "écriture du dernier pas : nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:461) (aucun signal de fin)",
+    "was": "écriture du dernier pas : nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471) (aucun signal de fin)",
     "beleg": "src/modules/lohn/lohnAusgleich.js:116",
     "abgeleitet": "écriture du dernier pas"
    },
@@ -23917,7 +23917,7 @@
     {
      "geste": "lohn.azkEinstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:148",
+     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:149",
      "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
     },
     {
@@ -24008,32 +24008,32 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Im Lohn-Monat zeigt die Übersicht je MA mit AZK-Bewegung den Vorschlag; der Lohnmanager entscheidet auszahlen/vortragen/ausgleichen oder lässt den Vorschlag stehen.",
-    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58"
+    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56"
    },
    "schritte": [
     {
      "geste": "lohn.azkVorschlagRechnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58",
-     "beleg": "src/modules/lohn/azkAuszahlungMonat.js:241"
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56",
+     "beleg": "src/modules/lohn/azkAuszahlungMonat.js:242"
     },
     {
      "geste": "lohn.azkMonatsentscheid",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
      "beleg": "src/modules/lohn/azkEinstellungen.js:157"
     },
     {
      "geste": "lohn.azkVorschlagAnwenden",
      "profil": "system",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:78",
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:76",
      "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142"
     },
     {
      "geste": "lohn.azkEntscheiden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:38",
-     "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64"
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:36",
+     "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:62"
     },
     {
      "geste": "lohn.azkSchlussauszahlung",
@@ -24100,19 +24100,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf 'DATEV (Buero)'.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:518"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:519"
    },
    "schritte": [
     {
      "geste": "lohn.bueroDatevExportieren",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:549",
-     "beleg": "src/modules/lohn/components/BueroTab.jsx:527"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:550",
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:528"
     }
    ],
    "endSignal": {
     "was": "export_datev (Verlauf)",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:545"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:546"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24141,19 +24141,19 @@
     {
      "geste": "lohn.bueroKonditionSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:588",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:589",
      "beleg": "src/modules/lohn/buero.js:648"
     },
     {
      "geste": "lohn.bueroKonditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:138",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:139",
      "beleg": "src/modules/lohn/bueroPersonal.js:221"
     },
     {
      "geste": "lohn.bueroKonditionEntfernen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:593",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:594",
      "beleg": "src/modules/lohn/buero.js:686"
     }
    ],
@@ -24182,19 +24182,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager schliesst den Buero-Monat (alle Zeilen geprueft).",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:924"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:925"
    },
    "schritte": [
     {
      "geste": "lohn.bueroMonatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:924",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:925",
      "beleg": "src/modules/lohn/buero.js:710"
     },
     {
      "geste": "lohn.bueroMonatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:896",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:897",
      "beleg": "src/modules/lohn/buero.js:836"
     }
    ],
@@ -24270,31 +24270,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:121"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
    },
    "schritte": [
     {
      "geste": "lohn.bueroPersonAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:190",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:191",
      "beleg": "src/modules/lohn/bueroPersonal.js:252"
     },
     {
      "geste": "lohn.bueroFicheAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:286",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:287",
      "beleg": "src/modules/lohn/bueroPersonal.js:297"
     },
     {
      "geste": "lohn.bueroPersonLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:297",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:298",
      "beleg": "src/modules/lohn/bueroPersonal.js:379"
     },
     {
      "geste": "lohn.bueroPersonWiederherstellen",
      "profil": "chefin",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:238",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:239",
      "beleg": "src/modules/lohn/bueroPersonal.js:411"
     }
    ],
@@ -24329,25 +24329,25 @@
     {
      "geste": "lohn.bueroEintragen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:661",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:662",
      "beleg": "src/modules/lohn/buero.js:219"
     },
     {
      "geste": "lohn.bueroBearbeiten",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:798",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:799",
      "beleg": "src/modules/lohn/buero.js:390"
     },
     {
      "geste": "lohn.bueroLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:751",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:752",
      "beleg": "src/modules/lohn/buero.js:323"
     },
     {
      "geste": "lohn.bueroWiederherstellen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:840",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:841",
      "beleg": "src/modules/lohn/buero.js:353"
     }
    ],
@@ -24382,19 +24382,19 @@
     {
      "geste": "lohn.bueroPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:724",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:725",
      "beleg": "src/modules/lohn/buero.js:467"
     },
     {
      "geste": "lohn.bueroMonatPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:915",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:916",
      "beleg": "src/modules/lohn/buero.js:523"
     },
     {
      "geste": "lohn.bueroPruefungAufheben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:713",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:714",
      "beleg": "src/modules/lohn/buero.js:586"
     }
    ],
@@ -24427,7 +24427,7 @@
     {
      "geste": "lohn.datevPnrUebernehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/DatevPnrUebernahme.jsx:89",
+     "ecran": "src/modules/lohn/components/DatevPnrUebernahme.jsx:93",
      "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:42"
     },
     {
@@ -24439,7 +24439,7 @@
    ],
    "endSignal": {
     "was": "Ergebnis 'n uebernommen'",
-    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:96"
+    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:100"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24493,31 +24493,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine angebundene Einstellung (Schalter lohn:einstellungen).",
-    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:113"
+    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:115"
    },
    "schritte": [
     {
      "geste": "lohn.einstellungVorschau",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:137",
-     "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:70"
+     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:71"
     },
     {
      "geste": "lohn.einstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:141",
      "beleg": "src/modules/lohn/einstellungen/repository.js:53"
     },
     {
      "geste": "lohn.einstellungVersionAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:141",
      "beleg": "src/modules/lohn/einstellungen/repository.js:39"
     }
    ],
    "endSignal": {
     "was": "Toast „Gespeichert“",
-    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:79"
+    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:80"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24538,19 +24538,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Feiertag hinzufuegen, entfernen oder Jahr zuruecksetzen.",
-    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:28"
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:37"
    },
    "schritte": [
     {
      "geste": "lohn.feiertagListeAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FeiertageListe.jsx:61",
-     "beleg": "src/modules/lohn/components/FeiertageListe.jsx:20"
+     "ecran": "src/modules/lohn/components/FeiertageListe.jsx:70",
+     "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
     }
    ],
    "endSignal": {
     "was": "feiertag_liste_geaendert",
-    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:33"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24764,44 +24764,44 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager öffnet die Klärung; Kandidaten entstehen rein rechnerisch aus Einsätzen mit offenem Ausfall-Entscheid, unbestätigten Schichten oder unlesbarem Datum.",
-    "beleg": "src/modules/lohn/klaerung.js:295"
+    "beleg": "src/modules/lohn/klaerung.js:297"
    },
    "schritte": [
     {
      "geste": "lohn.klaerungAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:177",
-     "beleg": "src/modules/lohn/klaerung.js:478"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:178",
+     "beleg": "src/modules/lohn/klaerung.js:480"
     },
     {
      "geste": "lohn.klaerungFragen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:428",
-     "beleg": "src/modules/lohn/klaerung.js:520"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:429",
+     "beleg": "src/modules/lohn/klaerung.js:522"
     },
     {
      "geste": "lohn.klaerungAntworten",
      "profil": "einsatzleiter",
      "ecran": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:462",
-     "beleg": "src/modules/lohn/klaerung.js:574"
+     "beleg": "src/modules/lohn/klaerung.js:576"
     },
     {
      "geste": "lohn.klaerungGeklaert",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:459",
-     "beleg": "src/modules/lohn/klaerung.js:595"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:460",
+     "beleg": "src/modules/lohn/klaerung.js:597"
     },
     {
      "geste": "lohn.klaerungFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:491",
-     "beleg": "src/modules/lohn/klaerung.js:625"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:492",
+     "beleg": "src/modules/lohn/klaerung.js:627"
     },
     {
      "geste": "lohn.klaerungVerwerfen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:505",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:517"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:506",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:518"
     },
     {
      "geste": "lohn.klaerungNummerVergeben",
@@ -24818,7 +24818,7 @@
    ],
    "endSignal": {
     "was": "lohnklaerung-monat-frei:<monat> (Glocke) + Verlauf abschluss_klaerungen_erledigt",
-    "beleg": "src/modules/lohn/klaerung.js:410"
+    "beleg": "src/modules/lohn/klaerung.js:412"
    },
    "weiter": [
     "DL.lohn.freigabe"
@@ -24844,31 +24844,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager oder Geschäftsführung korrigiert eine Fehlentscheidung im Klärungsregister.",
-    "beleg": "src/modules/lohn/klaerung.js:704"
+    "beleg": "src/modules/lohn/klaerung.js:706"
    },
    "schritte": [
     {
      "geste": "lohn.klaerungVerwerfen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:517",
-     "beleg": "src/modules/lohn/klaerung.js:704"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:518",
+     "beleg": "src/modules/lohn/klaerung.js:706"
     },
     {
      "geste": "lohn.klaerungVerwerfenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:553",
-     "beleg": "src/modules/lohn/klaerung.js:744"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:554",
+     "beleg": "src/modules/lohn/klaerung.js:746"
     },
     {
      "geste": "lohn.klaerungFreigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:583",
-     "beleg": "src/modules/lohn/klaerung.js:646"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:584",
+     "beleg": "src/modules/lohn/klaerung.js:648"
     }
    ],
    "endSignal": {
     "was": "Verlauf-Zeile mit Grund (kein Signal)",
-    "beleg": "src/modules/lohn/klaerung.js:720"
+    "beleg": "src/modules/lohn/klaerung.js:722"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24889,19 +24889,19 @@
    "ereignis": {
     "art": "frist",
     "was": "Die optionale Frist eines offenen Falls ist abgelaufen.",
-    "beleg": "src/modules/lohn/klaerung.js:229"
+    "beleg": "src/modules/lohn/klaerung.js:231"
    },
    "schritte": [
     {
      "geste": "lohn.klaerungUeberfaelligZeigen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:343",
-     "beleg": "src/modules/lohn/klaerung.js:237"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:344",
+     "beleg": "src/modules/lohn/klaerung.js:239"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (Anzeige) (aucun signal de fin)",
-    "beleg": "src/modules/lohn/klaerung.js:237",
+    "beleg": "src/modules/lohn/klaerung.js:239",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2837"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2838"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2370",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2040"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2371",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2041"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2467",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1987"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2468",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1988"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2585",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2225"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2586",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2226"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -24989,7 +24989,7 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:63",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:64",
      "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:39"
     },
     {
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2064"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2065"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25245,13 +25245,13 @@
      "geste": "lohn.lohnmonatBerechnen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/lohnMonatQuelle.js:185",
-     "beleg": "src/modules/lohn/logic.js:289"
+     "beleg": "src/modules/lohn/logic.js:298"
     },
     {
      "geste": "lohn.abzuegeAnwenden",
      "profil": "lohn",
      "ecran": "src/modules/lohn/lohnMonatQuelle.js:185",
-     "beleg": "src/modules/lohn/logic.js:902"
+     "beleg": "src/modules/lohn/logic.js:914"
     },
     {
      "geste": "lohn.freigabeRueckfrage",
@@ -25263,7 +25263,7 @@
      "geste": "lohn.datevExport",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:1627"
+     "beleg": "src/modules/lohn/logic.js:1642"
     },
     {
      "geste": "lohn.sammelNachweisPdf",
@@ -25275,18 +25275,18 @@
      "geste": "lohn.abzuegeLesen",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:746"
+     "beleg": "src/modules/lohn/logic.js:758"
     },
     {
      "geste": "lohn.abzuegeDatev",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:1607"
+     "beleg": "src/modules/lohn/logic.js:1622"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Datei (aucun signal de fin)",
-    "beleg": "src/modules/lohn/logic.js:1607",
+    "beleg": "src/modules/lohn/logic.js:1622",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -25595,8 +25595,8 @@
     {
      "geste": "lohn.nachweisSammelErzeugt",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/NachweisSammelPdf.jsx:36",
-     "beleg": "src/modules/lohn/components/NachweisSammelPdf.jsx:29"
+     "ecran": "src/modules/lohn/components/NachweisSammelPdf.jsx:40",
+     "beleg": "src/modules/lohn/components/NachweisSammelPdf.jsx:33"
     }
    ],
    "endSignal": {
@@ -25637,7 +25637,7 @@
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:101",
-     "beleg": "src/modules/lohn/pruefassistent.js:589"
+     "beleg": "src/modules/lohn/pruefassistent.js:590"
     },
     {
      "geste": "lohn.pruefungMelden",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2790) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2791) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25902,12 +25902,12 @@
      "geste": "lohn.uezUmwandelnEintragen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:73",
-     "beleg": "src/modules/lohn/zuschlagSaetze.js:286"
+     "beleg": "src/modules/lohn/zuschlagSaetze.js:287"
     }
    ],
    "endSignal": {
     "was": "Journal zuschlag_regel_geaendert",
-    "beleg": "src/modules/lohn/zuschlagSaetze.js:288"
+    "beleg": "src/modules/lohn/zuschlagSaetze.js:289"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26000,7 +26000,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig).",
-    "beleg": "src/modules/antraege/repository.js:657"
+    "beleg": "src/modules/antraege/repository.js:659"
    },
    "schritte": [
     {
@@ -26025,7 +26025,7 @@
      "geste": "lohn.abzugVerfuegbar",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/abzugVerfuegbar.js:37"
+     "beleg": "src/modules/lohn/abzugVerfuegbar.js:42"
     },
     {
      "geste": "lohn.abzugBestaetigenMitAusweg",

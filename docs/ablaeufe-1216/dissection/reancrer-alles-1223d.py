@@ -1,8 +1,8 @@
 # C2-ROUGES-SUITE 23.12.2026 (h97) — RÉANCRAGE de D1, D2 et D5 en une fois, après une réunion : les lignes citées suivent leur code.
 # Une ligne dans un bloc réécrit est cherchée dans le bloc neuf par son TEXTE (exact, puis le plus proche) ; sinon le début du bloc.
 # Le constat ajouté le dit : le contenu des changements n'est PAS relu ici. Les fichiers neufs et les écritures neuves restent rouges : ils se
-# lisent et s'inscrivent à la main. Aucun fichier de paie (lohn/) n'est touché. Usage (racine du dépôt), UNE fois par base :
-#   python3 -I docs/ablaeufe-1216/dissection/reancrer-alles-1223d.py <base> [D3D4]
+# lisent et s'inscrivent à la main. La paie (lohn/) seulement avec LOHN : ses renvois de lignes, rien d'autre. Usage (racine du dépôt), UNE fois par base :
+#   python3 -I docs/ablaeufe-1216/dissection/reancrer-alles-1223d.py <base> [D3D4|LOHN]
 #   puis : d1-registre.mjs, d1-nachlesen.mjs, d2-zusammenfuehren.mjs, d2-md.mjs, d5bis/zusammenfuehren.mjs
 import json, re, subprocess, sys, glob, os, difflib
 BASE = sys.argv[1]; D = "docs/ablaeufe-1216/dissection"
@@ -14,6 +14,9 @@ CIBLES = sorted(glob.glob(f"{D}/d2-lots/*.json")) + [f"{D}/d2-korrekturen.json",
   + sorted(glob.glob(f"{D}/d5bis/lot-*.json")) + [f"{D}/d5bis/korrekturen.json", f"{D}/d5bis/verkettung.json", f"{D}/d5bis/D5-erzeugt.json"]
 if len(sys.argv) > 2 and sys.argv[2] == "D3D4":   # second passage du même jour : D3 et D4 seulement
     CIBLES = [f"{D}/D3.json", f"{D}/D3.md", f"{D}/D4.json", f"{D}/D4.md"] + sorted(glob.glob(f"{D}/d3/*.json")) + sorted(glob.glob(f"{D}/d4-teile/*.json"))
+if len(sys.argv) > 2 and sys.argv[2] == "LOHN":   # les renvois de la dissection paie (lignes seulement, aucune formule, aucune donnée)
+    LOHN = re.compile(r"(?!)")
+    CIBLES = sorted(glob.glob(f"{D}/lohn/lot-*.json")) + [f"{D}/lohn/{x}.json" for x in ("korrekturen", "verkettung", "einstiege-andere")]
 ALLES = "".join(open(p).read() for p in CIBLES)
 F = [f for f in git("diff", "--name-only", "--diff-filter=M", BASE, "HEAD", "--", "src", "supabase", "scripts").split() if f in ALLES and not LOHN.search(f)]
 H, NEU, ALT = {}, {}, {}

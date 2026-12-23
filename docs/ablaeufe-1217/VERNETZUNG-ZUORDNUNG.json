@@ -21946,7 +21946,7 @@
    "fall": "nie_gelesen",
    "regler": "Frist eines Klaerungsfalls",
    "brancher": "Die Frist wird nur als 'ueberfaellig' angezeigt; kein Code erinnert. Als Regler: Stufe 1 = Glocke bei Ablauf an die Einsatzleitung.",
-   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:277",
+   "beleg": "src/modules/lohn/components/KlaerungTab.jsx:278",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -22044,7 +22044,7 @@
    "fall": "nie_gelesen",
    "regler": "Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen",
    "brancher": "lohnKlaerungRepository liest keinen Regler; ein Anschluss wäre ein Leser vor anlegen/fragen, der nur Stufe 1–2 zulässt.",
-   "beleg": "src/modules/lohn/klaerung.js:765",
+   "beleg": "src/modules/lohn/klaerung.js:767",
    "domaene": "lohn",
    "lot": "V11",
    "gruppe": "lohn"
@@ -32868,7 +32868,7 @@
   {
    "quelle": "DL",
    "id": "DL.lohn_monat_zu",
-   "was": "monatVerriegelt verweigert Anlegen (unter lohn:klaerung_monat_real auch ohne Monat, src/modules/lohn/klaerung.js:481), Verwerfen und Rücknahmen in geschlossenem Monat.",
+   "was": "monatVerriegelt verweigert Anlegen (unter lohn:klaerung_monat_real auch ohne Monat, src/modules/lohn/klaerung.js:483), Verwerfen und Rücknahmen in geschlossenem Monat.",
    "beleg": "src/modules/lohn/klaerung.js:455",
    "art": "stufe",
    "standard": 0,
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2790) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2791) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",
