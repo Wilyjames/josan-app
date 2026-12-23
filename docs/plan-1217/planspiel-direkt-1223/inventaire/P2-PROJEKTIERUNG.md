@@ -23,10 +23,10 @@ Base : `reprise/c2-h96-tete-1223` @ c8df5beecde · branche `c4/app-projektierung
 | P9 | Enclenchement non décidé imprimé « HFE » | rejoué | 8bb09402573 | app-1223-plan : 19 essais rouges avant, 20 sur 20 verts après | FAIT |
 | P10 | TD + Lageplan : la feuille plante, le dossier sort sans feuille et sans le dire | rejoué | 8bb09402573 | app-1223-plan : 19 essais rouges avant, 20 sur 20 verts après | FAIT |
 | P11 | Zentrale hors étendue du Streckenband | rejoué | 8bb09402573 | app-1223-plan : 19 essais rouges avant, 20 sur 20 verts après | FAIT |
-| P12 | Étiquettes ZFS superposées | rejoué |  |  | MANQUE |
+| P12 | Étiquettes ZFS superposées | rejoué | une colonne par poste, jamais sur « WG » | app-1223-rest | FAIT b84813d972c |
 | P13 | Einweisung : retours de ligne imprimés « ? », mots longs coupés | rejoué | 8bb09402573 | app-1223-plan : 19 essais rouges avant, 20 sur 20 verts après | FAIT |
 | P14 | Feuille et dossier n'écrivent pas les mêmes signes spéciaux | rejoué | 8bb09402573 | app-1223-plan : 19 essais rouges avant, 20 sur 20 verts après | FAIT |
-| P15 | Le Deckblatt perd des lignes | rejoué |  |  | MANQUE |
+| P15 | Le Deckblatt perd des lignes | rejoué | l'écriture se resserre, puis la liste des voies s'abrège en le disant | app-1223-rest | FAIT 01cbbaa8fd8 |
 | L1 | Le formulaire s'ouvre sur la lecture brute, sans les corrections déjà faites | rejoué | 67fa7d25c86 | app-1223-lesung : 17 essais rouges avant, 19 sur 19 verts après | FAIT |
 | L2 | Une correction ancienne glisse sur une autre voie après le formulaire | rejoué | 67fa7d25c86 | app-1223-lesung : 17 essais rouges avant, 19 sur 19 verts après | FAIT |
 | L3 | Case douteuse comptée vide sans blocage | rejoué | 67fa7d25c86 | app-1223-lesung : 17 essais rouges avant, 19 sur 19 verts après | FAIT |
@@ -72,12 +72,15 @@ Base : `reprise/c2-h96-tete-1223` @ c8df5beecde · branche `c4/app-projektierung
 | B13 | Réservation d'un Kasten sans titre perdue | rejoué | réservation retrouvée par le Kasten | app-1223-bezug | FAIT 1608e4489b7 |
 | B14 | Bahnübergangsposten traités comme matériel | rejoué | compté comme personne, jamais commandé | app-1223-bezug | FAIT 1608e4489b7 |
 | B15 | Handschalter à un sens : 1 contre 2 | rejoué | l'écart avec la feuille est dit, personnel laissé à 2 | app-1223-bezug | FAIT 1608e4489b7 |
-| M1 | Liste à 1440 : boutons coupés à droite ; à 390 « Öffnen » hors écran | écran |  |  | MANQUE |
-| M2 | Panneau du Zwilling en tête de tous les onglets, tout le premier écran au téléphone | écran |  |  | MANQUE |
-| M3 | « Schicht ohne Sicherungsplan » : 59 lignes sans repli | écran |  |  | MANQUE |
-| M4 | Plan expiré : l'onglet Ergebnis ne le dit pas | écran |  |  | MANQUE |
-| M5 | Page du Lageplan gardée non chargée quand le dossier s'ouvre par un lien | lu |  |  | MANQUE |
-| M6 | Hinweis du second Abschnitt 1 perdu au dédoublonnage | lu |  |  | MANQUE |
+| M1 | Liste à 1440 : boutons coupés à droite ; à 390 « Öffnen » hors écran | écran | numéro cliquable (01cbbaa8fd8) ; la largeur reste à CSS-BUERO | app-1223-dossier-schirm | MANQUE (CSS) |
+| M2 | Panneau du Zwilling en tête de tous les onglets, tout le premier écran au téléphone | écran | après le résultat, et seulement sous Ergebnis et Personal | app-1223-dossier-schirm | FAIT b84813d972c |
+| M3 | « Schicht ohne Sicherungsplan » : 59 lignes sans repli | écran | dix, puis « Alle anzeigen (n) » | app-1223-rest | FAIT 01cbbaa8fd8 |
+| M4 | Plan expiré : l'onglet Ergebnis ne le dit pas | écran | « abgelaufen » à côté des dates | app-1223-dossier-schirm | FAIT 01cbbaa8fd8 |
+| M5 | Page du Lageplan gardée non chargée quand le dossier s'ouvre par un lien | lu | chargée aussi au montage | app-1223-dossier-schirm | FAIT 76cb8437748 |
+| M6 | Hinweis du second Abschnitt 1 perdu au dédoublonnage | lu | le contenu entre dans la clé quand deux alertes diffèrent | app-1223-rest | FAIT 01cbbaa8fd8 |
+| N1 | Annäherungsstrecke qui commence avant le km 0 : la feuille l'écrit sans rien dire | rejoué | Hinweis `as_beginn_vor_null`, à quittieren | app-1223-rest | FAIT 01cbbaa8fd8 |
+| N2 | Dessin fait d'objets posés à la main seulement : perdu sans un mot à la relecture | rejoué | repris, ou dit non repris | app-1223-rest | FAIT 01cbbaa8fd8 |
+| N3 | Zone courte : « Arbeitsstelle » coupé sur la feuille | rejoué | place prise à côté | app-1223-rest | FAIT b84813d972c |
 
 ## Questions pour le Chef (par COORD4)
 1. Le samedi compte-t-il comme « Werktag » dans une série de Schichten ? (B8 ; par défaut : oui, sens légal ; le dimanche est exclu.)
@@ -85,3 +88,4 @@ Base : `reprise/c2-h96-tete-1223` @ c8df5beecde · branche `c4/app-projektierung
 
 ## Pour les autres fenêtres
 - CSS-BUERO : liste des dossiers à 1440, « Öffnen / Als Vorlage / Löschen » coupés à droite (M1). Je rends le numéro cliquable, la largeur est à vous.
+- Fenêtre de la Einsatzsteuerung : `SchichtDetail.jsx` ne reçoit pas le statut de la Schicht ; une Schicht « Storniert » ouverte en détail est donc encore jugée contre son Sicherungsplan. Il suffirait de passer le statut à `SchichtProjektierung` ; je le lis ensuite dans `detailWoche`.
