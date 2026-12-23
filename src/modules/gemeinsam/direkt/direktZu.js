@@ -39,8 +39,11 @@ export const ZIELE = Object.freeze({
   ]),
   statistik: Object.freeze([
     z("verteilen", "Kosten auf Baustellen verteilen", "statzuord", [co("statzuord"), `${A("statistiker-kostenmodell-aendern")}[aria-expanded]`]),
+    z("erfassen", "Kosten für eine Baustelle erfassen", "statkosten", [co("statkosten"), `${A("statkosten.baustelle")}[aria-expanded]`]),
     z("sortieren", "Baustellen sortieren", "rentab", [co("rentab"), `${A("statistiker-rentab-export")} [aria-expanded]`]),
     z("belege", "Belege hinter dem Erlös", "defizit", [co("defizit"), A("wirtschaft.erloes.fakturiert.herkunft-schalter")]),
+    z("datev", "DATEV-Konten einstellen", "rentab", [co("rentab"), A("statistik.datev-einstellungen")]),
+    z("kontenrahmen", "Kontenrahmen wählen (SKR03, SKR04)", "rentab", [co("rentab"), A("statistik.datev-einstellungen"), `${A("statistik.datev-kontenrahmen")}[aria-expanded]`]),
     z("ansteht", "Was im Controlling ansteht", "finanzen", [co("finanzen"), '[data-anker="zwilling.modul-band"] [data-geste="liste"]']),
     z("hinweise", "Hinweise von Josan", "finanzen", [co("finanzen"), A("josan-band-zeile")]),
   ]),
