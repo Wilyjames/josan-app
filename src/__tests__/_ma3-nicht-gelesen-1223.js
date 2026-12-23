@@ -38,6 +38,10 @@ export const MA3_ZEILEN = {
   "DatencenterView.jsx": [
     [" import { zahlOderStrich } from \"../../../lib/planUngelesen.js\";", ""],
     ["OderStrich(zahl)", ""],
+    ["zahlOderStrich(dz.bilanz.neu)", "dz.bilanz.neu"],
+    ["zahlOderStrich(dz.bilanz.in_bearbeitung)", "dz.bilanz.in_bearbeitung"],
+    ["zahlOderStrich(dz.bilanz.bearbeitet)", "dz.bilanz.bearbeitet"],
+    ["zahlOderStrich(dz.bilanz.archiviert)", "dz.bilanz.archiviert"],
   ],
   "DatencenterDossiers.jsx": [
     [" import { leerSatz, zahlOderStrich } from \"../../../lib/planUngelesen.js\";", ""],
