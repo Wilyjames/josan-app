@@ -185,6 +185,7 @@ export const OBJEKT_TUER = Object.freeze({
   },
   // ---------- projekte (LOT 52) : le Dossier de la Projektierung, au nom de la session ----------
   ...Object.fromEntries(["pj.projektierung.planLesen.dossierSpeichern", "pj.projektierung.pruefung.dossierSpeichern", "pj.projektierung.tafelAufgaben.dossierSpeichern", "pj.projektierung.planErneuern.dossierSpeichern"].map((id) => [id, {
+    ...(id === "pj.projektierung.pruefung.dossierSpeichern" ? { vierAugen: true } : {}),   // la Prüfung : le nom de la session y est écrit, donc la bonne session
     entwurf: (c) => objektEntwurf(c),
     ausfuehren: async (e) => { const o = objektAus(e); if (!istObjekt(o.dossier)) throw new Error("Dossier fehlt"); const i = ichPflicht();
       const r = await projektierungRepository.speichern({ dossier: o.dossier, stand: o.stand ?? null, akteur: { id: i.name, name: i.name }, rolle: i.drole });

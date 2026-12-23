@@ -41,6 +41,9 @@ const geld = (text, entwurf, ausfuehren, rueckgaengig = null) => ({ text, entwur
 const lesen = (text, entwurf, ausfuehren) => ({ text, entwurf, ausfuehren, rueckgaengig: async () => {}, deckel: 4, deckelGrund: G.LESEN });
 
 const FREIGABE = (c) => ({ monat: txt(c.monat), mitarbeiterId: txt(c.mitarbeiterId), name: txt(c.name) || null, drole: rolle(c) });
+/** Ce geste valide le travail d'un autre : une personne, dans sa session (ausfuehren.js). `vorJa` : refusé avant le serveur, l'ordre reste pour une seconde personne. */
+const vierAugen = (geste, vorJa = null) => ({ ...geste, vierAugen: true, ...(vorJa ? { vorJa } : {}) });
+const eigeneStunden = async (e, ctx) => { const { bueroRepository, vierAugenFehler } = await import("../../../modules/lohn/buero.js"); const text = vierAugenFehler((await bueroRepository.liste()).find((x) => x && x.id === e.id), wer(ctx)); return text ? { ja: false, grund: "vier_augen", text } : { ja: true }; };
 const FREIGABE_ZURUECK = geld("Lohn-Freigabe zurücknehmen", (c) => ({ ...FREIGABE(c), grund: txt(c.grund) || GRUND }),
   async (e, ctx) => { await (await lohn()).freigabeZuruecknehmen({ monat: e.monat, mitarbeiterId: e.mitarbeiterId, grund: e.grund, akteur: wer(ctx), drole: e.drole }); return { monat: e.monat, mitarbeiterId: e.mitarbeiterId }; });
 const KL_VERWERFEN = geld("Klärungsfall verwerfen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
@@ -81,11 +84,11 @@ export const LOHN_REPRISE = Object.freeze({
   "lo.DL.lohn.klaerungRueckweg.klaerungFreigabeZuruecknehmen": geld("Freigabe des Klärungsfalls zurücknehmen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
     async (e, ctx) => { await (await klaerung()).freigabeZuruecknehmen(e.id, e.grund, wer(ctx), e.rolle); return { id: e.id }; }),
   // ---------- Büro ----------
-  "lo.DL.lohn.bueroStundenPruefen.bueroPruefen": geld("Büro-Stunden prüfen (zweites Augenpaar nach Ja)", (c) => ({ id: txt(c.id), rolle: rolle(c) }),
+  "lo.DL.lohn.bueroStundenPruefen.bueroPruefen": vierAugen(geld("Büro-Stunden prüfen (zweites Augenpaar nach Ja)", (c) => ({ id: txt(c.id), rolle: rolle(c) }),
     async (e, ctx) => { await (await buero()).pruefen(e.id, wer(ctx), e.rolle); return { id: e.id }; },
-    async (e, ctx) => { await (await buero()).pruefungAufheben(e.id, RUECK, wer(ctx), e.rolle); }),
-  "lo.DL.lohn.bueroStundenPruefen.bueroMonatPruefen": geld("Büro-Monat prüfen", (c) => ({ monat: txt(c.monat) }),
-    async (e, ctx) => { await (await buero()).monatPruefen(e.monat, wer(ctx)); return { monat: e.monat }; }),
+    async (e, ctx) => { await (await buero()).pruefungAufheben(e.id, RUECK, wer(ctx), e.rolle); }), eigeneStunden),
+  "lo.DL.lohn.bueroStundenPruefen.bueroMonatPruefen": vierAugen(geld("Büro-Monat prüfen", (c) => ({ monat: txt(c.monat) }),
+    async (e, ctx) => { await (await buero()).monatPruefen(e.monat, wer(ctx)); return { monat: e.monat }; })),
   "lo.DL.lohn.bueroStundenPruefen.bueroPruefungAufheben": geld("Prüfung der Büro-Stunden aufheben", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
     async (e, ctx) => { await (await buero()).pruefungAufheben(e.id, e.grund, wer(ctx), e.rolle); return { id: e.id }; }),
   "lo.DL.lohn.bueroStundenErfassen.bueroLoeschen": geld("Büro-Eintrag in den Papierkorb legen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),

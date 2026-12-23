@@ -1435,6 +1435,7 @@ export const VIER_AUGEN_TEXT = "Vier-Augen-Prinzip: Wer Büro-Stunden erfasst od
 export function vierAugenFehler(e, akteur) {
   const wer = String(akteur || "").trim().toLowerCase();
   if (!wer || wer === "lohnbüro") return null;
+  if (wer === "zwilling") return tt("Vier-Augen-Prinzip: Der Zwilling ist keine zweite Person. Bitte prüft eine Person.");   // 23.12.2026
   const autoren = [e && e.akteur, e && e.korrigiert && e.korrigiert.von]
     .map((x) => String(x || "").trim().toLowerCase()).filter((x) => x && x !== "lohnbüro");
   return autoren.includes(wer) ? VIER_AUGEN_TEXT : null;
