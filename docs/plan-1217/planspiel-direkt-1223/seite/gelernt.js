@@ -239,7 +239,7 @@ const GED = (() => {
   function tafel(tabs) {
     const l0 = RE.m.gelernt.l, v = S.gv || 0, zurueck = kn('modus:0', 'Zurück zu Jetzt', 'live');
     if (!v && !S.gm) return tKurz(l0, tabs, zurueck);
-    const kopfT = teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + `<p class="kleinp" style="margin-top:10px">${l0.x}</p><button class="mini vmehr an" data-do="gmehr" aria-expanded="true">Weniger zeigen${ico('close')}</button><div class="chips ged-nav">${NAV.map((n, i) => `<button class="${v === i ? 'an' : ''}" data-do="gv:${i}">${n}</button>`).join('')}</div>`);
+    const kopfT = teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + `<p class="kleinp" style="margin-top:10px">${l0.x}</p><button class="mini vmehr an" data-do="gmehr" aria-expanded="true">Weniger zeigen${ico('close')}</button>${auswahl('Bereich', NAV.map((n, i) => ['gv:' + i, n, v === i]), 'wGv')}`);
     if (v === 1) return kopfT + echt('tafel') + band('neu') + tEntsch(l0) + `<div class="tun"><div class="paar">${kn('sim2gv', 'Zur Simulation', 'sim', 'neben')}${zurueck}</div></div>`;
     if (v === 2) return kopfT + echt('gruende') + band('neu') + tAntw() + `<div class="tun">${zurueck}</div>`;
     if (v === 3) return kopfT + band('echt') + tVor() + `<div class="tun"><div class="paar">${kn('modus:3', 'Je Bahnhof', 'future', 'neben')}${zurueck}</div></div>`;

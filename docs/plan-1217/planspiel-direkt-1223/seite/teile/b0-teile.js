@@ -5,5 +5,8 @@ const chip = (t, c) => `<span class="chip" style="--t:${c}"><i class="pkt"></i>$
 const nz = (h, i, z) => HAUS[h].r[i][3].filter(d => !z || OBJ[d].z === z).length, LETZT_E = FAKT[NF - 1];
 /* Minuten des Rechenkerns → „Di 23.12., 05:10“ */
 const WTG = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], uhrM = m => { const [y, mo, t] = KERN.tagVon(m).split('-').map(Number); return WTG[new Date(Date.UTC(y, mo - 1, t)).getUTCDay()] + ' ' + String(t).padStart(2, '0') + '.' + String(mo).padStart(2, '0') + '., ' + KERN.berlinTeile(m).uhr; }, zeitW = (von, bis) => uhrM(von) + '–' + KERN.berlinTeile(bis).uhr, proz = (a, b) => (b ? (Math.round(a / b * 1000) / 10).toLocaleString('de-DE') + ' %' : 'nicht gelesen');
+/* Mehr als vier Möglichkeiten: eine Liste in einer Zeile statt einer Wand von Knöpfen. l = [[Befehl, Text, gewählt, gesperrt], …] ; die Wahl führt den Befehl aus */
+const auswahl = (name, l, id) => `<label class="wahlf"><span>${name}</span><select id="${id}" data-tu>${l.map(([d, t, an, zu]) => `<option value="${d}"${an ? ' selected' : ''}${zu ? ' disabled' : ''}>${t}</option>`).join('')}</select></label>`;
+document.addEventListener('change', e => { if (e.target.dataset && 'tu' in e.target.dataset) act(e.target.value); });
 /* eine Aufzählung in einem Satz: „A, B und C“ */
 const und = l => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' und ' + l[l.length - 1]);
