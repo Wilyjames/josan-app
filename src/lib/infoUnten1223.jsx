@@ -2,7 +2,8 @@
 //  css:info_unten_1223 (CSS-BUERO, 23.12.2026) — Chef, 19:40, mot pour mot : « Tout ça ne doit pas encombrer la page. Les trucs
 //  informatifs doivent être en bas. » (prets/CHEF-1940-LAGE-PLATZ.md). Ici le grand écran, dès 1024.
 //  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
-//  (le tableau des Baustellen), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
+//  (le tableau des Baustellen, ses notes après lui), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
+//  WhatsApp, dès 768 : la carte « jetzt erinnern » arrive en retard et poussait la liste de 199 ; elle passe après elle.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
 //  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
 //  Reste en haut : ce qui avertit (lecture tombée, « Nur Lesen »), un mode en cours (bord pointillé), une saisie ouverte (.gb-fokus).
@@ -29,7 +30,11 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 .content:has(>${S}+.iu-ort+${S})>${Z}{order:2}
 .content:has(>${S}+.iu-ort+${S})>[data-anker="josan-band-ende"]{order:3}
 .content :is([data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach){display:flex;flex-direction:column}
-.content :is([data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach)>${Z}{order:1;margin-top:var(--sp-4)}}
+.content :is([data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach)>${Z}{order:1;margin-top:var(--sp-4)}
+.content>${S}+.iu-ort+${S}>.sec>.sec-b:has(>.st-period){display:flex;flex-direction:column}
+.content>${S}+.iu-ort+${S}>.sec>.sec-b:has(>.st-period)>:is(.hint,details,.st-pausch,.st-fuelchips){order:1;flex:none}}
+@media screen and (min-width:768px){.content>.rf-komm-wa{display:flex;flex-direction:column}
+.content>.rf-komm-wa>${Z}{order:1;margin-top:var(--sp-4)}}
 .iu-ort{display:none}
 @media screen and (min-width:1024px){.iu-ort{display:block}}
 .iu-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--sp-4);margin:0 0 var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
@@ -42,7 +47,7 @@ export const ORTE = [
     ["Planungsassistent", ".dispo-plan>.pa2"], ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
     ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
   [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
-    ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`]]],
+    ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~.hint`]]],
 ];
 const finde = (wo) => { for (const [vor, ziele] of ORTE) { const e = wo.querySelector(vor); if (e) return { e, ziele: ziele.filter(([, z]) => wo.querySelector(z)) }; } return null; };
 const hin = (sel) => { const e = document.querySelector(sel); if (!e) return; if (!e.hasAttribute("tabindex")) e.tabIndex = -1; e.scrollIntoView({ block: "center" }); e.focus({ preventScroll: true }); };
