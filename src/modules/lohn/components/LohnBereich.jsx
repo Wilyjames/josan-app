@@ -93,7 +93,7 @@ import { lohnRepository, LOHN_FREIGABE_QK, istFreigegeben, lohnDokumentSperrText
 import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abschlussRechnerFuer } from "../../statistik/lohnkosten.js"; import AbwesenheitHinweise from "./AbwesenheitHinweise.jsx";   // QCM B5
 import { frage } from "../../../lib/frage.js"; import { datevPnrPruefliste, datevPnrVerweigern } from "../../../lib/datevPersonalnr.js"; import SammelFreigabeKnopf from "./SammelFreigabeKnopf.jsx"; import SammelRuecknahmeKnopf from "./SammelRuecknahmeKnopf.jsx"; import { freigabeFehler } from "../sammelfreigabe.js";   // 15-H1 (W2-e) : Sammel-Freigabe
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
-import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
+import { notificationsRepository } from "../../notifications/repository.js"; import PruefassistentPanel from "./PruefassistentPanel.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx";   // PLAN SMART 12.11 · CH5 : « Verbunden » sur le mois (AUS smart.verbunden_alle)
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
 import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
 // Clause 419 ④ : la semaine payee au-dela du seuil sur son estimation entre au
@@ -328,7 +328,7 @@ const KEINE_WOCHEN = Object.freeze([]);
 // de l'App la lit aussi) ; ré-exportée ici pour ses lecteurs.
 export { kategorienJeMaBauer }; export { MonatTab };   // ZF-04 (train 24) : MonatTab exporté pour le banc qui le rend avec une Ist-Zeit du mois
 
-function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, wer = null, lohnkostenRechnen = null,
+function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, goto, onZiel, lnState = {}, fremdJeWoche = [], monatZiel = null, sonderfaelle = undefined, wer = null, kontoId = null, lohnkostenRechnen = null,
   // S06 (KONF2) : les jours de chantier actifs avec leur clé de LN et leur
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
@@ -745,7 +745,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   //  par `toast`, il ne double pas la garde.
   // ============================================================
   const schreibRechte = (sd && sd.schreibrechte) || null;
-  const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte);
+  const darfFreigeben = darfLohn("lohn", drole || "", schreibRechte); const relaisLohn = useMemo(() => ({ profil: drole || null, kontoId, akteur: wer ? { name: wer, rolle: drole || null } : null, tueren: { sende: (n) => notificationsRepository.sende(n), logEreignis } }), [drole, kontoId, wer]);   // S6-PLANEN : « Schick das an … » du Prüfassistent
   const darfExport = darfLohn("lohn_export", drole || "", schreibRechte);
   const freigabenQ = useQuery(Q_FREIGABEN);
   const freigaben = freigabenQ.data || {};
@@ -1048,7 +1048,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate}
-        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
+        kraftstoffVerbrauch={kraftstoffVerbrauch} konstatOffen={konstatOffenAnzahl} bstStand={bstStand} abschluss={abschlussSatz} profil={drole || ""} darf={darfFreigeben} relais={relaisLohn} /><VerbundenKnopf objekt={{ art: "monat", monat: mk }} welt={verbundenWelt} profil={drole} onGehZu={onZiel || null} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t" data-anker="lohn-monat-ouvrir">{tt("LOHN-MONAT — AUTOMATISCH")}</span><span className="wchip" data-testid="abrechnung-baustelle-chip" style={{ marginLeft: 8 }} title={tt("Abrechnung Baustelle: Grundlohn + Funktionszusatz je Code, Zuschläge ÜZ/NZ/SZ/FZ auf den Grundlohn, VMA, AZK (Aufbau einbehalten, im Folgemonat ausgezahlt). Das Büro rechnet getrennt unter Lohn › Büro.")}>🛠 {tt("Abrechnung Baustelle")}</span>
@@ -2640,7 +2640,7 @@ function upRegelAbSetzen(sd, setStammdaten, journal, wert, toast = null) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null,   // G1 (Proprietaire 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
+export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStammdaten = null, toast, drole, goto, onZiel, lnState = {}, rechnreg = null, setRechnreg = null, kontoId = null,   // G1 (Proprietaire 09.11.2026) : le Rechnungsausgang, importé par Lohn chaque mois (onglet Büro)
   // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
   onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
@@ -2789,7 +2789,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, mutiereStam
   };
   const lohnkostenRechnen = abschlussRechnerFuer({ data, rechnreg, ist, befund, konfig: kfg, statusMap });   // T41 ST-03 (relecture paie) : la clôture dépose ce que la rentabilité dépose (lohnkosten.js)
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, lohnkostenRechnen, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, wer };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, sonderfaelle, alleWochen: data.weeks, onVorschau, wer, kontoId };
   /* 14.10.2026, ANC3 — la racine de l'écran porte le nom de la vue : `lohnauto`
      (7 cit., KONTROLLE) et `hoch474-lohnauto` (4 cit., V3) demandent la MÊME
      valeur, comme `BilanzSchirm.jsx:39`. Une seule pose. */
