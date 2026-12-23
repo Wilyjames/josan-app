@@ -1,6 +1,48 @@
 # Z1-MEIN · Mein digitaler Zwilling
 
-**PRÊT POUR LA RÉUNION (réception à faire) · lots 4 à 6** · `c4/zwilling-neu-mein-1223` @ b92f1cc69d4 · contient la base 3ad4ba9ac80, Z0 f93accf3e61, Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 b192bd87dcd · clé `zwilling:nach_planspiel_1223`, éteinte.
+**PRÊT POUR LA RÉUNION (réception à faire) · lot 7, le dernier** · `c4/zwilling-neu-mein-1223` @ d862a63146a · contient la base 3ad4ba9ac80, Z0 757f5d41314 (ses versions de `kern/`), Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 79e65420632 · clé `zwilling:nach_planspiel_1223`, éteinte · aucune migration de moi.
+
+**Ce qui change, clé allumée**
+- **La réponse à un geste s'écrit à côté du bouton touché.** Si la ligne a disparu parce que c'est fait, la réponse prend sa place. Vaut pour les cartes, « Rückgängig », les groupes, les ordres un par un, les ordres « unklar » et la carte de la Lage.
+- **Ordres « unklar »** (Z5) : « Ist das schon passiert? », sur quoi, où vérifier, puis « Ist erledigt » ou « Noch einmal ausführen ». Une seule réponse gagne.
+- **Question avant le Ja** (`vorJa`, P4) : un tel geste n'a jamais de « Alle ausführen ». Le refus et « Abbrechen » disent leur phrase.
+- **Un LN se nomme** par sa Baustelle, son numéro et sa période.
+- **Chaque nombre a son mot** (« 30 Vorschläge, noch offen », « 5 von 13 Fällen », « Stand 10:50 Uhr »).
+- **Un ordre arrive au bon métier.** Les ordres portent l'id du code (`D4.phasec.lnBuero`), `jumeau_katalog_1216` porte `d4_phasec_ln_buero`. La lecture de Z5 ne trouvait donc aucun métier : sauf pour la direction, tout tombait sous « Bei anderen ». Corrigé dans l'écran par une table tirée de `KATALOG.json` (14 Ko, chargée à part, `scripts/zwilling-neu-1223/zustaendig-bauen.mjs`).
+
+**Joué dans l'app montée** (base inventée, clés H96, 360 × 780, base relue après chaque geste)
+
+| | Résultat |
+|---|---|
+| LN de P4, sur un arbre d'essai avec c4/app-ln-auto-1223 @ f04718568b7 | visible en haut des Vorschläge pour la direction et le LN-Büro ; sous « bei anderen » pour le Fuhrpark |
+| LN sans signature du bureau | « Das LN-Management hat noch nicht unterschrieben: nichts freigegeben. », rien d'écrit |
+| LN signé | la boîte s'ouvre ; « Abbrechen » n'écrit rien ; « Jetzt freigeben » libère ce LN, et lui seul |
+| « Alle ausführen » 3 ordres, « Rückgängig » 1, « Alle verwerfen » 30 | justes dans la base |
+| Réseau coupé | rien d'écrit, l'écran le dit ; il se relit seul 1,4 s après le retour |
+| « unklar » : erledigt, noch einmal, déjà répondu ailleurs | justes ; « noch einmal » exécute une fois |
+| 8 profils (direction, Einsatzleiter, LN-Büro, QM, Fuhrpark, Projektmanager, Verwaltung, Unterkunft) | premier bouton entre 377 et 446 px, contenu en 0,15 à 0,27 s, rien ne déborde |
+
+**Clé éteinte, ordres qui attendent un Ja (rien changé).** `MeinZwilling.jsx:154` : si `zwilling:mein_fokus_1208` est allumée, l'écran « Fokus » sort avant `MeinZwillingD1`, le seul à monter `ZwillingAuftraege`. Un ordre `wartet_ja` n'y a donc aucun bouton. Il faudrait ajouter dans `MeinZwillingFokus.jsx`, ligne 212, à côté de `zusatz` : `ausfuehrerAn() && !zwillingNeuAn() ? <ZwillingAuftraege /> : null`. Cela change l'écran d'aujourd'hui : décision du Chef, ou allumer la clé neuve.
+
+**Tests :** UTC, `zwillingNeu`, `zwillingMa`, `maHeute`, `ma-design`, mz, einstieg, ancres, `zwillingRegler/vernetzung`, bancs `zwilling-*-1223` : 770 verts, 1 échec attendu, 1 sauté. Berlin, `zwillingNeu` et `zwillingMa` : 204 verts, le même échec attendu. `tagesbericht` : 3129 verts, 1 sauté. Après ces séries, un seul mot du titre a été raccourci ; `mein` et les ancres rejoués : 52 verts et l'échec attendu. ESLint propre.
+
+**Pas fait**
+1. La suite complète du dépôt.
+2. La réunion avec P4 n'a été qu'un essai jeté : 3 conflits, dans deux listes de bancs et `ausfuehrer-v5-pglite.test.js`, pas dans l'app.
+3. Les blocages de plus de 200 ms à processeur ×4 viennent du calcul en arrière-plan de Z0 (Worker de C2) ; pas remesurés dans ce lot.
+4. « Heute für dich getan » n'existe pas chez le Mitarbeiter : aucune lecture ne lui est ouverte.
+5. L'échec attendu : deux sessions exécutent un ordre deux fois tant que COORD2 n'appelle pas la réservation (`Z5-SERVER-einmal-p3.diff`).
+
+**Pour les autres**
+- **Z5 :** même défaut d'id dans `zwilling_schirm_getan_heute` : `fuer_dich` compte zéro, et « les miens d'abord » dans les 50 lignes ne marche pas. L'écran range bien les lignes lues, pas celles au-delà de 50.
+- **P4 :** un LN libéré par un Ja s'écrit « freigabe / Zwilling » : le nom de la personne qui a dit Ja n'est pas dans la décision du document.
+- **Z0 :** « Eine Abwesenheit ist nicht geklärt » ne dit ni où ni quand ; « eine 200 HELFER fällt aus » garde un code de fonction.
+
+Images : `z1-lot7-*.jpg`.
+
+---
+
+**DÉJÀ RÉUNI · lots 4 à 6** · `c4/zwilling-neu-mein-1223` @ b92f1cc69d4 · contient la base 3ad4ba9ac80, Z0 f93accf3e61, Z3 26d8332e3b8, Z4 81b5c957bc4, Z5 b192bd87dcd · clé `zwilling:nach_planspiel_1223`, éteinte.
 
 **Ce qui change, clé allumée**
 - **Liste complète** (`useListe`) : les cas calculés y sont, avec leur heure. « Nicht gelesen: Berechnete Fälle » a disparu.
