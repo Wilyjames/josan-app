@@ -15325,7 +15325,7 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
             onBlur={e=>{if(clean(e.target.value)!==clean((sd.baustellenAdr||{})[b.name]))setAdr(b.name,e.target.value);}} {...(darfBaustellenAdresseBearbeiten(drole)?{}:{onBlur:undefined})}/></td>   {/* HOTFIX 11.11 (M2.chef-serveur-2) : sans baustellen.adresse_bearbeiten, le serveur refuse (42501) — champ verrouillé avec son motif, et aucun onBlur → setAdr, comme le verrou W1 */}
           <td><AdressePruefChip adresse={(sd.baustellenAdr||{})[b.name]||""}/></td>
           <td className="r fns">{b.count}</td></tr>))}</tbody></table></div>
-        :<Empty>{tt("Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
+        :<Empty>{tt(planWochenFehlen(data.weeks)?keineWocheText():"Noch keine Baustellen — zuerst einen Einsatzplan importieren.")}</Empty>}
       {!darfBaustellenAdresseBearbeiten(drole)?<div className="hint" role="note" data-anker="kraftstoff-adressen.nur-lesen">{tt("🔒 Nur lesen — das Recht „Baustellen-Adressen bearbeiten“ fehlt (Stammdaten › Alle Rechte).")}</div>:jeKontoFreigabe("baustellen.adresse_bearbeiten",drole)&&<div className="hint" role="note" data-anker="kraftstoff-adressen.freigegeben">{tt("Freigegeben für dich")}</div>}<div className="hint" style={{marginTop:8}}>{tt("Genutzt für die km-Berechnung (Wohnort Mitarbeiter → Baustelle, Hin & Rück). Je genauer die Adresse, desto genauer der Kraftstoff. Eine für eine Woche gesetzte Kasten-Adresse hat Vorrang.")}</div>
     </Sec>}
   </div>);
