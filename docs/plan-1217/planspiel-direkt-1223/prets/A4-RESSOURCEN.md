@@ -87,3 +87,10 @@
 
 - Le bouton « Übernehmen » du Szenario n'est plus offert à qui le serveur refuse (Fahrgemeinschaft, Einsatzleiter) ; une panne ne le retire pas. Aucun droit changé. Contient le lot 15.
 - Tests : 30 verts, et joué au banc avec trois profils. Pas de clé, pas de migration. Pas joué : la suite entière du dépôt, la vraie base.
+
+## Anciens lots de mon domaine, 24.12. : 23 branches décidées ; PRÊT, `c4/anciens-ressourcen-1223` @ 0aff3544c7a
+
+- Registre rempli (`registre/ANCIENS-LOTS-1223.tsv`) : 1 REPRIS, 17 REMPLACÉ, 4 ABANDONNÉ, 1 qui n'est pas ancien (krank-morgen, de Z5).
+- Repris : « Noch aktuell » (Unterkunft, Übersicht) ne s'offre plus à Teamleiter et Fahrgemeinschaft, que la porte refuse après le clic. Clé neuve `unterkunft:nachfassen_nach_recht_1223`, **éteinte**, pas de migration. Le 10.11., il a été noté de ne rien changer avant la décision du propriétaire : la clé attend cette décision.
+- Posé sur h98-konto 4494228e4d4. Tests : 1 690 verts (Unterkunft), 529 verts (fiches et voisins), 0 rouge. Pas joué : l'écran dans le navigateur, la suite entière.
+- « Allumée » dans le registre vient du relevé de la production du 20.12., pas d'une lecture d'aujourd'hui.

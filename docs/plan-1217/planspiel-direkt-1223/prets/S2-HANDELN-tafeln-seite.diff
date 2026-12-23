@@ -1,0 +1,254 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/lib.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/lib.mjs
+index d25d7a2e9f2..fde2935d8e3 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/lib.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/lib.mjs
+@@ -51,6 +51,8 @@ export async function probe(test, datei, lauf) {
+   for (const [w, h] of GROESSEN) {
+     const p0 = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: w < 700, hasTouch: w < 700 }), fehler = [], ok = []; let nn = 0;
+     p0.on('pageerror', e => fehler.push('Seite: ' + String(e.message).slice(0, 200))); p0.on('console', m => { if (m.type() === 'error') fehler.push('Konsole: ' + m.text().slice(0, 200)); });
++    /* Am Telefon liegt, was nur informiert, in geschlossenen Gruppen (kurz.js) ; innerText wäre dort leer. Die Proben lesen alles, deshalb hier offen. Geschlossen, wie es die Person sieht, prüfen test-53, test-56 und test-58 */
++    if (!/^test-(53-schmal|56|58)/.test(test)) await p0.addInitScript(() => { window.KURZ_OFFEN = 1; });
+     const p = await oeffne(p0, html); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(400);
+     const fassung = await p.evaluate('window.VERSION||""');
+     const T = {
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-28.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-28.mjs
+index 01315f0a73d..a70ea1b3cde 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-28.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-28.mjs
+@@ -28,7 +28,7 @@ const gut = await probe('test-28', process.argv[2], async (T) => {
+     if (p === 'lo') { T.pruefe('U1 Lohn bleibt nur sichtbar', await T.js(() => !document.querySelector('.uebers') && /Lohn bleibt außen/.test(document.getElementById('tafelR').innerText))); continue; }
+     const q = await T.js(() => { const F = faelle(), A = FALL, u = document.querySelector('#tafelR .uebers'), ids = w => [...u.querySelectorAll(`.uebf[data-do^="${w}:"]`)].map(x => x.dataset.id), b = ids('fallId'), g = ids('uebR'), t = u.innerText, st = [...u.querySelectorAll('.uebs')], buero = !['mi', 'sa'].includes(S.profil), fall = id => A.find(x => x.id === id), std = id => (2 - UEBER.art(fall(id))) * 1e7 + (UEBER.stufe(fall(id)) < 2 && !UEBER.tag(fall(id)) ? 1e6 : 0) + (UEBER.stunden(fall(id)) || 0);
+       /* Reihenfolge: Stufen steigend, die ersten Zeilen der Ursachen und die Zeilen einer Ursache nach Stunden fallend ; zwei Fälle derselben Ursache stehen nie getrennt */
+-      let ord = true; for (const s of st) { const gr = [...s.children].filter(x => x.matches('.liste,details')).map(x => [...x.querySelectorAll('.uebf')].map(y => y.dataset.id)); for (const l of gr) { if (l.some(id => UEBER.stufe(fall(id)) !== +s.dataset.stufe)) ord = false; if (l.some((id, i) => i && std(id) > std(l[i - 1]))) ord = false; if (new Set(l.map(id => UEBER.schluessel(fall(id)))).size > 1) ord = false; } if (gr.some((l, i) => i && std(l[0]) > std(gr[i - 1][0]))) ord = false; const k = gr.map(l => UEBER.schluessel(fall(l[0]))); if (new Set(k).size !== k.length) ord = false; }
++      let ord = true; for (const s of st) { const gr = [...(s.querySelector(':scope>.kuz>div') || s).children].filter(x => x.matches('.liste,details')).map(x => [...x.querySelectorAll('.uebf')].map(y => y.dataset.id)); for (const l of gr) { if (l.some(id => UEBER.stufe(fall(id)) !== +s.dataset.stufe)) ord = false; if (l.some((id, i) => i && std(id) > std(l[i - 1]))) ord = false; if (new Set(l.map(id => UEBER.schluessel(fall(id)))).size > 1) ord = false; } if (gr.some((l, i) => i && std(l[0]) > std(gr[i - 1][0]))) ord = false; const k = gr.map(l => UEBER.schluessel(fall(l[0]))); if (new Set(k).size !== k.length) ord = false; }
+       for (const e of u.querySelectorAll('details.uebgr')) if (+e.dataset.n !== e.querySelectorAll('.uebf').length || !e.querySelector('summary').innerText.includes(e.dataset.n + ' Fälle')) ord = false;
+       const eig = b.map(id => fall(id).werc === S.profil), leit = KLAR.leitung(S.profil); if (!leit && eig.some((v, i) => i && v && !eig[i - 1])) ord = false;
+       const sag = [...u.querySelectorAll('.uebf')].every(x => (/Warum: \S/.test(x.textContent) || x.closest('.uebgr').querySelector('summary strong').innerText.length > 5) && /Quelle: \S/.test(x.textContent) && /dran: \S/.test(x.textContent));
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs
+index 00fbe33c015..a3bdccbc124 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-44-einseite.mjs
+@@ -24,6 +24,6 @@ await probe('test-44-einseite', '', async T => {
+   await js(() => { act('einstAlle:0'); }); await T.p.waitForTimeout(200); pruefe('Der Weg steht in „Alle Einstellungen“', await js(() => [...document.querySelectorAll('[data-do^="einseite:"]')].filter(b => !b.closest('#fenster')).length === 2)); pruefe('In der Suche', await js(() => SUCHL.filter(q => /^einseite:/.test(q[2])).length === 4));
+   pruefe('Lohnbuchhaltung: nur der Hinweis, keine Zeile', await js(() => { const p = S.profil; profil('lo'); /* mit den Daten der App nimmt S.profil nur, was wer.js erlaubt */ let r; try { act('einseite:0'); r = !document.querySelector('.eseite') && /Lohnbereich/.test(document.getElementById('fenster').innerText); } finally { act('zu'); profil(p); } return r; }));
+   /* I.1: jede Sorte, die in einem Haus vorkommt, steht mit ihrem eigenen Zeichen in der Legende */
+-  const Lg = await js(() => { const N = { schicht: 'Schicht', mensch: 'Person', helm: 'Person im Einsatz', bau: 'Baustelle', blatt: 'Leistungsnachweis', beleg: 'Tankbeleg', rechnung: 'Rechnung', ausweis: 'Nachweis', mappe: 'Akte', brief: 'Antrag', paket: 'Material', signal: 'Signal', uhr: 'Ablauf', plan: 'Plan', wagen: 'Fahrzeug', bus: 'Fahrzeug', schlaf: 'Bett', bett: 'Bett', funk: 'Funk', hand: 'Hand', werkzeug: 'Werkzeug' }; act('legende'); const h = [...document.querySelectorAll('#fenster h3')].find(x => /In den Gebäuden/.test(x.textContent)), z = [...h.nextElementSibling.querySelectorAll('.lz')], n = z.map(x => x.querySelector('b').textContent), d = z.map(x => x.querySelector('svg').innerHTML), s = [...new Set(OBJ.map(o => o.a))]; act('zu'); return { n: s.length, fehlt: s.filter(k => !n.includes(N[k])), gleich: d.length - new Set(d).size }; });
++  const Lg = await js(() => { const N = { schicht: 'Schicht', mensch: 'Person', helm: 'Person im Einsatz', bau: 'Baustelle', blatt: 'Leistungsnachweis', beleg: 'Tankbeleg', rechnung: 'Rechnung', ausweis: 'Nachweis', mappe: 'Akte', brief: 'Antrag', paket: 'Material', signal: 'Signal', uhr: 'Ablauf', plan: 'Plan', wagen: 'Fahrzeug', bus: 'Fahrzeug', schlaf: 'Bett', bett: 'Bett', funk: 'Funk', hand: 'Hand', werkzeug: 'Werkzeug' }; act('legende'); const h = [...document.querySelectorAll('#fenster h3')].find(x => /In den Gebäuden/.test(x.textContent)), z = [...(h.closest('.kuz') ? h.closest('.kuz').lastElementChild : h.nextElementSibling).querySelectorAll('.lz')], n = z.map(x => x.querySelector('b').textContent), d = z.map(x => x.querySelector('svg').innerHTML), s = [...new Set(OBJ.map(o => o.a))]; act('zu'); return { n: s.length, fehlt: s.filter(k => !n.includes(N[k])), gleich: d.length - new Set(d).size }; });
+   pruefe(`Alle ${Lg.n} Sorten stehen in der Legende, jede mit eigenem Zeichen`, Lg.n >= 15 && !Lg.fehlt.length && !Lg.gleich, `${Lg.fehlt} / ${Lg.gleich}`);
+ });
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-58-kurz.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-58-kurz.mjs
+new file mode 100644
+index 00000000000..e19af9b0a13
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-58-kurz.mjs
+@@ -0,0 +1,28 @@
++// Abnahme 58 · Tafeln und Fenster sind am Telefon kurz (Chef, 23.12.2026, 19:40). Nichts geht verloren, kein Punkt wird verschwiegen, jeder Sprung kommt an.
++//   PS_NUR=360 PS_DIREKT=<ordner> PS_APP_DATEN=<daten.json> node abnahme/test-58-kurz.mjs        Ausgabe: nur Kennungen und Zahlen, kein Text aus den Daten.
++import { probe } from './lib.mjs';
++await probe('test-58-kurz', process.argv[2], async T => {
++  const { js, pruefe, w } = T; await js(() => { S.spielt = false; S.ruhig = true; });
++  const r = await js(async () => {
++    const ruh = ms => new Promise(f => setTimeout(f, ms)), f = document.getElementById('fenster'), t = document.getElementById('tafelR'), o = { n: 0, fehlt: [], punkt: [], klein: [], breit: [], leer: [], tun: [], hoch: [], gr: 0 };
++    /* jedes Wort zählt, die Reihenfolge nicht ; was die Gruppe selbst dazuschreibt (Zahl rechts, „8 weitere“), zählt nicht mit */
++    const worte = e => { const c = e.cloneNode(true), m = new Map(); c.querySelectorAll('.kuz>summary').forEach(x => { if (!x.querySelector('h2,h3')) x.remove(); }); c.querySelectorAll('.kuzt').forEach(x => x.remove()); const g = document.createTreeWalker(c, NodeFilter.SHOW_TEXT); for (let x = g.nextNode(); x; x = g.nextNode()) (x.data.match(/\S+/g) || []).forEach(z => { if (!/\d\d:\d\d|^\d+$/.test(z)) m.set(z, (m.get(z) || 0) + 1); }); return m; };
++    const bau = async z => { try { act('zu'); } catch (e) { /* kein Fenster */ } S.einst = ''; S.dt = ''; act('raus'); act('modus:0'); for (const b of z) typeof b === 'number' ? zumDing(b) : act(b); await ruh(60); if (!f.open) KURZ.neu(); return f.open ? f : t; };
++    const orte = [['ueberblick', ['ueberblick']], ['legende', ['legende']], ['liste', ['liste']], ['suche', ['suche']], ['vreg', ['modus:3', 'vreg']], ['einst', ['haus:zwilling', 'einstAlle:0']], ['einst einsatz', ['haus:einsatzleitung', 'einst:einsatzleitung']], ['sim', ['modus:2']], ['verlauf', ['modus:1']], ['vor', ['modus:3']], ['vor einzeln', ['modus:3', 'mvMehr']], ...Object.keys(HAUS).filter(h => !/^(bs|ma)\./.test(h) || /\.[0-2]$/.test(h)).map(h => ['haus ' + h, ['haus:' + h]])]; const je = {};
++    OBJ.forEach((x, d) => { if (WOLIEGT.has(d) && (je[x.a] = (je[x.a] || 0) + 1) <= 2) orte.push(['karte ' + x.a, [d]]); });
++    for (const [n, z] of orte) { try { KURZ.st.aus = 1; let e = await bau(z); const h0 = e.scrollHeight, w0 = worte(e); KURZ.st.aus = 0; e = await bau(z); const h1 = e.scrollHeight, w1 = worte(e); o.n++; const l = [...e.querySelectorAll('details.kuz')]; o.gr += l.length;
++      const weg = [...w0].filter(([k, c]) => (w1.get(k) || 0) < c && !/^(Stand|vor|gerade)$/.test(k)).length; if (weg) o.fehlt.push(`${n}: ${weg} Wörter`); if (h1 > h0 + 60) o.hoch.push(`${n}: ${h0} → ${h1}`); if (h0 > 2000) (o.mass ||= []).push(`${n} ${h0}→${h1}`);
++      if (e.scrollWidth > e.clientWidth + 1) { KURZ.st.aus = 1; const v = await bau(z); if (v.scrollWidth <= v.clientWidth + 1) o.breit.push(n); KURZ.st.aus = 0; e = await bau(z); }
++      for (const d of e.querySelectorAll('details.kuz')) { const s = d.firstElementChild, i = d.lastElementChild; if (s.getClientRects().length && s.getBoundingClientRect().height < 43.5) o.klein.push(n + ' ' + d.dataset.dt); if (!i.textContent.trim() && !i.querySelector('svg,button')) o.leer.push(n); if (i.querySelector('input,select,textarea,.haupt') && !/kz-gebaeude/.test(d.dataset.dt)) o.tun.push(n + ' ' + d.dataset.dt); const rot = [...i.querySelectorAll('[style]')].some(x => (x.getAttribute('style') || '').includes(KURZ.rot)); if (rot && !/^(legende|liste)$/.test(n) && !/kz-(warum|gebaeude)/.test(d.dataset.dt) && !(s.querySelector(':scope>span .pkt') && s.querySelector(':scope>span .pkt').getAttribute('style').includes(KURZ.rot))) o.punkt.push(n + ' ' + d.dataset.dt); } if (o.n % 8 === 0) await ruh(0); } catch (e) { (o.fehler ||= []).push(n + ': ' + String(e).slice(0, 80)); } }
++    return o; });
++  if (w > 700) { pruefe('Am Rechner bleibt alles, wie es war: keine Gruppe', r.gr === 0, `${r.n} Orte`); return; }
++  pruefe('1 Kein Wort geht verloren: Offen und geschlossen steht dasselbe da', r.n > 60 && r.gr > 60 && !r.fehlt.length, `${r.n} Orte, ${r.gr} Gruppen ${r.fehlt.slice(0, 8).join(' | ')}`);
++  pruefe('2 Liegt in einer geschlossenen Gruppe etwas Rotes, sagt es ihr Punkt', !r.punkt.length, r.punkt.slice(0, 8).join(' | ')); pruefe('3 Keine Tafel wird höher (offene Gruppen: höchstens eine Zeile), keine Gruppe ist leer', !r.hoch.length && !r.leer.length, [...r.hoch, ...r.leer].slice(0, 6).join(' | '));
++  pruefe('4 Jede Zeile ist mindestens 44 Punkte hoch, nichts ragt neu hinaus', !r.klein.length && !r.breit.length, [...new Set([...r.klein, ...r.breit])].slice(0, 6).join(' | ')); console.log('Fehler: ' + (r.fehler || []).slice(0, 8).join(' | ')); console.log('Höhen: ' + (r.mass || []).join(' ; '));
++  pruefe('5 Kein Feld, kein Regler und kein voller Knopf liegt in einer geschlossenen Gruppe', !r.tun.length, r.tun.slice(0, 6).join(' | '));
++  const s = await js(async () => { const ruh = ms => new Promise(f => setTimeout(f, ms)), o = {}; try { act('zu'); } catch (e) { /* zu */ } S.dt = ''; act('raus'); act('modus:0'); act('ueberblick'); await ruh(400); KURZ.neu(); const g = () => document.querySelector('#ueb-b details.kuz'); o.zu = !!g() && !g().open; document.querySelector('[data-do^="uebHin:b"]').click(); await ruh(400); o.auf = !!g() && g().open; KURZ.neu(); o.bleibt = !!g() && g().open; g().querySelector('summary').click(); await ruh(60); KURZ.neu(); o.zuBleibt = !g().open;
++    act('modus:3'); act('mvMehr'); await ruh(300); const e = [...document.querySelectorAll('#tafelR h3')].find(x => /Worauf das beruht/.test(x.textContent)), d = e && e.closest('details.kuz'); o.sprung = !!e && (!d || d.open);
++    act('zu'); act('suche'); await ruh(200); const gz = () => document.querySelectorAll('#treffer details.kuz').length, f0 = document.getElementById('suche'); o.sucheZu = gz(); f0.value = 'fuhr'; f0.dispatchEvent(new Event('input', { bubbles: true })); await ruh(400); o.sucheAuf = gz() === 0 && !![...document.querySelectorAll('#treffer button')].find(x => /Fuhrpark/.test(x.textContent) && x.getClientRects().length); act('zu'); act('modus:3'); act('vreg'); await ruh(200); const b = document.querySelector('#fenster .kuzt'), z = () => [...document.querySelectorAll('#fenster .zregtab tbody tr')].filter(x => !x.hidden).length; o.zeilen = [z()]; if (b) { b.click(); o.zeilen.push(z()); } act('zu'); return o; });
++  pruefe('6 „Betrieb“ springt hin und öffnet ; offen bleibt offen, zu bleibt zu', s.zu && s.auf && s.bleibt && s.zuBleibt, JSON.stringify(s)); pruefe('7 „Im Einzelnen“ öffnet, wohin es springt ; die lange Liste zeigt auf einen Tipp alle Zeilen', s.sprung && (s.zeilen.length === 1 || s.zeilen[1] > s.zeilen[0]), JSON.stringify(s.zeilen));
++  pruefe('8 „Alles finden“: ohne ein Wort eine Zeile je Sorte, mit einem Wort stehen alle Treffer da', s.sucheZu >= 2 && s.sucheAuf, `${s.sucheZu} Gruppen`);
++});
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/einstell.js b/docs/plan-1217/planspiel-direkt-1223/seite/einstell.js
+index 2db482cc84c..ad39e3fcce8 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/einstell.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/einstell.js
+@@ -13,7 +13,7 @@ const EINST = (() => {
+   if (!Z) return { da: false, tafel: () => teil('<h2>Alle Einstellungen</h2><p>' + (RECHTP.ein() ? 'nicht gelesen' : 'Für dein Profil nicht sichtbar. Die Einstellungen deiner Häuser findest du in den Häusern.') + '</p>'), zahlen: () => null, bild: () => null, stufeGlobal: () => null };
+   const R = Z.r, K = Z.kat, ZU = Z.zust, HKL = Z.hkl, n0 = v => Number(v || 0).toLocaleString('de-DE'), esc = t => String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+   const idx = new Map(R.map((r, i) => [r[0], i])), rid = id => R[idx.get(id)];
+-  const st = { tab: 0, fil: 'alle', such: '', mehr: 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt der Entwurf mit dem Standard */
++  const st = { tab: 0, fil: 'alle', such: '', mehr: innerWidth < 701 ? 12 : 40, offen: '', haus: '', ber: -1, kl: '', von: '', fam: -1, mitStd: true };   /* mitStd: Was in der App leer ist, füllt der Entwurf mit dem Standard */
+   const P = { w: {}, ausf: {}, fest: [] };   /* die Probe: neue Werte je Einstellung · Ausführer eines Bereichs an · übernommene Fassungen */
+   const darf = () => RECHTP.ein(), zuTief = r => !!r && RECHTP.tiefId(r[0]) && !RECHTP.tief(), frei = r => darf() && !zuTief(r), lohnProfil = () => S.profil === 'lo';
+   const HAUSN = { einsatzleitung: 'Einsatzleitung', wochenplan: 'Wochenplan', baustelle: 'Baustellen', mitarbeiter: 'Mitarbeiter', sakra: 'Sakra', berichte: 'Berichte und Leistungsnachweise', projektmanager: 'Projektmanager', projekte: 'Projekte', teamleiter: 'Teamleiter', antraege: 'Anträge', fuhrpark: 'Fuhrpark', fahrgemeinschaft: 'Fahrgemeinschaft', kraftstoff: 'Kraftstoff', unterkunft: 'Unterkunft', material: 'Material', verwaltung: 'Verwaltung', qm: 'Qualitätsmanagement', kommunikation: 'Kommunikation', finanzen: 'Finanzen', statistiker: 'Statistiker', chefin: 'Geschäftsführung', signale: 'Signale', administrator: 'Administrator', zwilling: 'Zwilling', lohn: 'Lohn' };
+@@ -185,12 +185,12 @@ const EINST = (() => {
+   /* ----- Befehle ----- */
+   const neu = () => { tafelR(); if (typeof AUTO !== 'undefined' && AUTO.neuRechnen) try { if (AUTO.rechteNeu) AUTO.rechteNeu(); AUTO.neuRechnen(); } catch (x) { /* der Autopilot rechnet beim nächsten Öffnen */ } };
+   const grundwert = r => (st.mitStd && ZU[r[17]] === 'fehlt' && vorschlag(r) ? vorschlag(r)[2] : r[6]), setze = (r, v) => { if (v === grundwert(r)) delete P.w[r[0]]; else P.w[r[0]] = v; };
+-  ACT.einstAlle = (n, v) => { st.von = S.einst && S.einst !== '*' ? S.einst : ''; st.haus = v && HAUSN[v] ? v : ''; if (!st.haus && v !== undefined && v !== '' && !isNaN(n)) st.tab = n; st.fil = 'alle'; st.such = ''; st.mehr = 40; st.offen = ''; S.auto = 0; S.einst = '*'; tafelR(true); };
++  ACT.einstAlle = (n, v) => { st.von = S.einst && S.einst !== '*' ? S.einst : ''; st.haus = v && HAUSN[v] ? v : ''; if (!st.haus && v !== undefined && v !== '' && !isNaN(n)) st.tab = n; st.fil = 'alle'; st.such = ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; S.auto = 0; S.einst = '*'; tafelR(true); };
+   ACT.eZu = () => { S.einst = st.von || ''; st.von = ''; st.haus = ''; tafelR(true); };
+-  ACT.eTab = n => { st.haus = ''; st.tab = n > 7 ? 0 : n; st.fil = 'alle'; st.such = ''; st.mehr = 40; st.offen = ''; st.ber = -1; st.kl = ''; tafelR(true); };
+-  ACT.eFil = (n, v) => { st.fil = v || 'alle'; st.mehr = 40; st.offen = ''; tafelR(); };
+-  ACT.eBer = n => { st.ber = n; st.mehr = 40; st.offen = ''; tafelR(); };
+-  ACT.eKl = (n, v) => { st.kl = v || ''; st.mehr = 40; st.offen = ''; tafelR(); };
++  ACT.eTab = n => { st.haus = ''; st.tab = n > 7 ? 0 : n; st.fil = 'alle'; st.such = ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; st.ber = -1; st.kl = ''; tafelR(true); };
++  ACT.eFil = (n, v) => { st.fil = v || 'alle'; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
++  ACT.eBer = n => { st.ber = n; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
++  ACT.eKl = (n, v) => { st.kl = v || ''; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; tafelR(); };
+   ACT.eAuf = (n, v) => { st.offen = st.offen === v ? '' : v; tafelR(); };
+   ACT.eMehr = () => { st.mehr += 40; tafelR(); };
+   ACT.eFam = n => { st.fam = st.fam === n ? -1 : n; tafelR(); };
+@@ -208,7 +208,7 @@ const EINST = (() => {
+       + `<p class="kleinp">${EINAPP.geht() ? '' : 'In der App nennst du dazu einen Grund (3 bis 300 Zeichen). '}Jede Änderung steht im Verlauf und lässt sich zurücknehmen. Geld und Lohn: nur mit Ja der Geschäftsführung.</p>${a.length && EINAPP.geht() ? '<p class="kleinp">Ob ein Bereich selbst handelt, kannst du hier nur in der Probe umschalten.</p>' : ''}${EINAPP.knopf('alle')}<div class="paar">${kn('eFertig', 'Übernehmen (Probe)', 'check', EINAPP.geht() ? 'neben' : '')}${kn('zu', 'Nichts ändern', 'back', 'neben')}</div>`); };
+   ACT.eFertig = () => { const n = Object.keys(P.w).length + Object.keys(P.ausf).length; P.fest.push({ n, w: { ...P.w }, ausf: { ...P.ausf }, um: new Date() }); PROT.neu({ art: 'annahme', titel: `${zahl(n, 'Einstellung', 'Einstellungen')} in der Probe übernommen`, wer: 'du' }); zuF(); tafelR(true); toast(`Im Entwurf übernommen. ${ENTW}`, ['eRueck', 'Zurücknehmen']); };
+   ACT.eRueck = () => { if (!P.fest.length) return; P.fest.pop(); P.w = {}; P.ausf = {}; $('toast').hidden = true; PROT.neu({ art: 'zurueck', titel: 'Übernahme der Einstellungen zurückgenommen. Es gelten wieder die Werte der App.', wer: 'du' }); toast('Zurückgenommen. Es gelten wieder die Werte der App.'); neu(); };
+-  document.addEventListener('input', e => { const x = e.target; if (!x.dataset || !('esuch' in x.dataset)) return; st.such = x.value; st.mehr = 40; st.offen = ''; clearTimeout(EINST_T); EINST_T = setTimeout(() => { tafelR(); const f = document.querySelector('[data-esuch]'); if (f) { f.focus(); try { f.setSelectionRange(f.value.length, f.value.length); } catch (y) { /* Suchfeld ohne Auswahl */ } } }, 220); });
++  document.addEventListener('input', e => { const x = e.target; if (!x.dataset || !('esuch' in x.dataset)) return; st.such = x.value; st.mehr = innerWidth < 701 ? 12 : 40; st.offen = ''; clearTimeout(EINST_T); EINST_T = setTimeout(() => { tafelR(); const f = document.querySelector('[data-esuch]'); if (f) { f.focus(); try { f.setSelectionRange(f.value.length, f.value.length); } catch (y) { /* Suchfeld ohne Auswahl */ } } }, 220); });
+   TAFEL.push([() => S.einst === '*', tafel]);
+   /* Was in der App inzwischen gilt oder dort nicht mehr steht, ist keine Probe mehr */
+   const putzen = () => { for (const id of Object.keys(P.w)) { const r = rid(id); if (!r || P.w[id] === r[6]) delete P.w[id]; } };
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/empfang.js b/docs/plan-1217/planspiel-direkt-1223/seite/empfang.js
+index 1ab3d88c388..b7b12b63b38 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/empfang.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/empfang.js
+@@ -56,7 +56,7 @@ const EMPF = (() => {
+   const altS = auf => `<p>Diese vier haben früher jeder für sich verteilt. Jetzt soll eine Tabelle alles verteilen. Geplant ist, die alten Wege danach abzuschalten. Gebaut ist das noch nicht.</p>${ALT.map((_, i) => altT(i, auf === i)).join('')}<p class="kleinp">Woher: Beschreibung der Umstellung vom 13.12.2026. Ob ein alter Weg heute noch etwas verteilt hat, ist nicht gelesen.</p>`;
+ 
+   /* ---------- Das Fenster ---------- */
+-  const ARTN = ['Signale', 'Abläufe', 'Aufgaben'], st = { tab: 0, such: '', gr: '', mehr: 60, reg: -1, z: '', y: 0 };
++  const ARTN = ['Signale', 'Abläufe', 'Aufgaben'], st = { tab: 0, such: '', gr: '', mehr: innerWidth < 701 ? 20 : 60, reg: -1, z: '', y: 0 };
+   const zeile = x => `<button class="emz" data-do="wbZ:${x.k}"><span><strong>${x.n}</strong><small>${kurzW(x)}</small></span>${ico('next')}</button>`;
+   const liste = (l, je = 60) => l.slice(0, je).map(zeile).join('') + (l.length > je ? `<button class="mini emm" data-do="wbM">Weitere ${Math.min(60, l.length - je)} von ${tsd(l.length - je)} zeigen</button>` : '');
+   const gruppen = l => { const m = new Map(); l.forEach(x => { if (!m.has(x.g)) m.set(x.g, []); m.get(x.g).push(x); }); return [...m].sort((a, b) => b[1].length - a[1].length || (a[0] < b[0] ? -1 : 1)); };
+@@ -81,7 +81,7 @@ const EMPF = (() => {
+     if (behalte) $('fenster').scrollTop = st.y;
+   }
+   const mitY = f => { const y = $('fenster').scrollTop; f(); $('fenster').scrollTop = y; };
+-  document.addEventListener('input', e => { if (e.target.id !== 'wbs') return; st.such = e.target.value; st.mehr = 60; $('wbl').innerHTML = geh(inhalt()); document.querySelectorAll('.emtabs button').forEach((b, i) => { const an = !st.such && i === st.tab; b.classList.toggle('an', an); b.setAttribute('aria-selected', an); }); });
++  document.addEventListener('input', e => { if (e.target.id !== 'wbs') return; st.such = e.target.value; st.mehr = innerWidth < 701 ? 20 : 60; $('wbl').innerHTML = geh(inhalt()); document.querySelectorAll('.emtabs button').forEach((b, i) => { const an = !st.such && i === st.tab; b.classList.toggle('an', an); b.setAttribute('aria-selected', an); }); });
+ 
+   /* ---------- Die drei Prüf-Assistenten: kleine Orte neben ihrem Gebäude. Lohn: nur die Art der Auffälligkeit, nie ein Betrag, nie eine Person ---------- */
+   const LOHN = [['Schichten nicht bestätigt', 'Einsatzleitung, Mitarbeiter'], ['Schicht abgelehnt, aber Istzeit freigegeben', 'Lohn, Einsatzleitung'], ['Stunden ohne Durchführung', 'Einsatzleitung, Mitarbeiter'], ['Abwesend und trotzdem Stunden', 'Einsatzleitung, Verwaltung'], ['Doppelte Stunden am selben Tag', 'Einsatzleitung'], ['Zu viele Stunden an einem Tag', 'Einsatzleitung'], ['Schicht mit gleichem Beginn und Ende', 'Einsatzleitung'], ['Schichten überschneiden sich am selben Tag', 'Einsatzleitung'], ['Schicht nach heute schon gezählt', 'Lohn'], ['Zulage passt nicht zur Funktion', 'Lohn, Verwaltung'], ['Zuschläge ungewöhnlich hoch', 'Lohn'], ['Arbeitszeitkonto weicht deutlich ab', 'Lohn, Verwaltung'], ['Über dem Vertrag', 'Lohn, Geschäftsführung'], ['Vertragsart fehlt, Abwesenheit unbezahlt', 'Verwaltung, Lohn'], ['Vorschuss noch nicht verrechnet', 'Lohn'], ['Abzug für Kraftstoff wartet auf Entscheidung', 'Kraftstoff, Lohn'], ['Kraftstoff über der Wochenschätzung', 'Kraftstoff'], ['Kein Stundensatz hinterlegt', 'Lohn']];
+@@ -126,12 +126,12 @@ const EMPF = (() => {
+   { const alt = act; act = s => { if (S.netzt && /^(modus|fall|fallId|stufe|live|folgen|tour|organ|sim|mfolgen|mgelernt|mauto|uebF|motor)(:|$)/.test(s)) S.netzt = 0; return alt(s); }; }
+ 
+   /* ---------- Anmelden ---------- */
+-  const start = o => { Object.assign(st, { tab: 0, such: '', gr: '', mehr: 60, reg: -1, z: '', y: 0, von: 0, alt: -1 }, o); zeig(); };
++  const start = o => { Object.assign(st, { tab: 0, such: '', gr: '', mehr: innerWidth < 701 ? 20 : 60, reg: -1, z: '', y: 0, von: 0, alt: -1 }, o); zeig(); };
+   Object.assign(ACT, {
+-    wb: () => start({}), wbT: n => { Object.assign(st, { tab: n, such: '', gr: '', mehr: 60, reg: -1, z: '', alt: -1 }); zeig(); },
+-    wbR: n => { Object.assign(st, { tab: 0, such: '', mehr: 60, reg: n, z: '' }); zeig(); }, wbA: n => { start({ tab: 4, alt: n }); const e = $('emalt' + n); if (e) e.scrollIntoView({ block: 'center' }); },
+-    wbG: (n, v, w, s) => mitY(() => { const g = s.slice(4); st.gr = st.gr === g ? '' : g; st.mehr = 60; zeig(); }), wbM: () => mitY(() => { st.mehr += 60; zeig(); }),
+-    wbZ: (n, v) => { const auf = $('fenster').open && $('fenster').classList.contains('empf'); if (!auf) Object.assign(st, { tab: 0, such: '', gr: '', reg: -1, mehr: 60 }); if (!st.z) { st.y = auf ? $('fenster').scrollTop : 0; st.von = auf && !!$('wbl'); } st.z = v; zeig(); }, wbZu: () => { st.z = ''; zeig(true); },
++    wb: () => start({}), wbT: n => { Object.assign(st, { tab: n, such: '', gr: '', mehr: innerWidth < 701 ? 20 : 60, reg: -1, z: '', alt: -1 }); zeig(); },
++    wbR: n => { Object.assign(st, { tab: 0, such: '', mehr: innerWidth < 701 ? 20 : 60, reg: n, z: '' }); zeig(); }, wbA: n => { start({ tab: 4, alt: n }); const e = $('emalt' + n); if (e) e.scrollIntoView({ block: 'center' }); },
++    wbG: (n, v, w, s) => mitY(() => { const g = s.slice(4); st.gr = st.gr === g ? '' : g; st.mehr = innerWidth < 701 ? 20 : 60; zeig(); }), wbM: () => mitY(() => { st.mehr += 60; zeig(); }),
++    wbZ: (n, v) => { const auf = $('fenster').open && $('fenster').classList.contains('empf'); if (!auf) Object.assign(st, { tab: 0, such: '', gr: '', reg: -1, mehr: innerWidth < 701 ? 20 : 60 }); if (!st.z) { st.y = auf ? $('fenster').scrollTop : 0; st.von = auf && !!$('wbl'); } st.z = v; zeig(); }, wbZu: () => { st.z = ''; zeig(true); },
+     netzH: (n, v) => { S.netzh = v || ''; malen({ alles: true, oben: true }); }, netzAus: () => netz(false), netzZu: () => { S.netzt = 0; malen({ alles: true, oben: true }); }, netzAn: () => { zuF(); netz(true); },
+     ass: (n, v) => assistent(v), assN: (n, v) => { zuF(); if (v === 'ass.plan') oeffnen('sakra', 0); },
+   });
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/kurz.js b/docs/plan-1217/planspiel-direkt-1223/seite/kurz.js
+new file mode 100644
+index 00000000000..469771a6f6b
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/kurz.js
+@@ -0,0 +1,70 @@
++/* ---------- KURZ: Am Telefon steht oben, was einen Handgriff braucht. Was nur informiert, liegt geschlossen darunter ----------
++   Chef, 23.12.2026, 19:40: „Tout ça ne doit pas encombrer la page. Les trucs informatifs doivent être en bas.“ Für die Karten einer Sache macht es dingkarte.js (Los 19), hier die Tafeln und Fenster.
++   1 Nichts geht verloren: Jeder Teil wandert mit seiner Überschrift in eine Gruppe (klapp, .simd), genau so, wie er war. Ein Tipp öffnet sie ; was offen ist, bleibt offen (S.dt).
++   2 Ein Punkt an der geschlossenen Gruppe sagt, dass darin etwas Rotes oder Gelbes liegt. Rechts steht, wie viel.
++   3 Ein Feld, ein Regler oder der volle Knopf wird nie geschlossen.
++   4 Springt die Seite selbst an eine Stelle in einer Gruppe, geht die Gruppe zuerst auf. */
++const KURZ = (() => {
++  const Q = matchMedia('(max-width:700px)'), st = { aus: 0 }, an = () => Q.matches && !st.aus, T = () => $('tafelR'), F = () => $('fenster'), HOCH = 170, offen = k => !!window.KURZ_OFFEN || String(S.dt || '').split(',').includes(k), auf = k => { if (!offen(k)) S.dt = [...String(S.dt || '').split(',').filter(Boolean), k].join(','); };
++  const key = t => 'kz-' + t.toLowerCase().replace(/[^a-zäöüß]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
++  /* Liegt darin etwas Rotes oder Gelbes? Die Farbe steht an der Zeile selbst ; Zeichen einer Erklärung zählen nicht */
++  const farbe = l => { const da = c => l.some(e => e.matches && [e, ...e.querySelectorAll('[style]')].some(x => (x.getAttribute('style') || '').includes(c))); return da(C.rot) ? C.rot : da(C.gelb) ? C.gelb : ''; };
++  const hoch = l => l.reduce((n, e) => n + (e.offsetHeight || 0), 0), KN = 'button:not(.mini),summary', leer = e => !e.textContent.trim() && !e.querySelector('svg,button');
++  /* Womit man etwas einstellt oder tut, wird nie geschlossen: ein Feld, ein Regler, der volle Knopf */
++  const tun = e => e.matches('input,select,textarea,.haupt') || !!e.querySelector('input,select,textarea,.haupt');
++  /** Die Elemente l (Geschwister) kommen mit ihrer Überschrift in eine geschlossene Gruppe, an ihrer Stelle. titel: Text oder das Element der Überschrift */
++  function falte(l, titel, { wert = '', punkt = true, k, vor, drin } = {}) {
++    l = l.filter(e => e && !leer(e)); if (!l.length || (!drin && l.some(tun))) return null; const e0 = typeof titel === 'string' ? null : titel, name = e0 ? e0.textContent.trim() : titel, d = document.createElement('details'), id = k || key(name), c = punkt ? farbe(l) : '';
++    d.className = 'simd kuz'; d.dataset.dt = id; if (offen(id)) d.open = true; d.innerHTML = `<summary><b></b><span>${c ? `<i class="pkt" style="--t:${c}"></i>` : ''}${wert}</span>${ico('next')}</summary><div></div>`;
++    (vor || l[0]).before(d); if (e0) { d.querySelector('b').replaceWith(e0); } else d.querySelector('b').textContent = name; d.lastElementChild.append(...l); return d;
++  }
++  const zahlV = l => { const n = l.reduce((s, e) => s + (e.matches(KN) ? 1 : e.querySelectorAll(KN).length), 0); return n > 1 ? String(n) : ''; };
++  /** Ein Behälter mit mehreren Überschriften: Jede nimmt mit, was bis zur nächsten darunter steht. laesst: so viele bleiben offen */
++  function nachTitel(box, sel, laesst, o = {}) {
++    const kinder = [...box.children], T0 = kinder.filter(e => e.matches(sel) && !e.querySelector('button')); let n = 0;
++    T0.forEach((h, i) => { const l = []; for (let e = h.nextElementSibling; e && !T0.includes(e) && !e.matches('.tun,.fuell,.neben,details.kuz'); e = e.nextElementSibling) l.push(e); if (i < laesst || (hoch(l) < (o.ab || HOCH))) return; falte(l, h, { wert: zahlV(l), vor: h, ...o }); n++; }); return n;
++  }
++  const rest = (box, sel, n, wort) => { const l = [...box.children].filter(e => e.matches(sel)); if (l.length < n + 3) return; const r = l.slice(n); falte(r, `${r.length} weitere`, { wert: wort || '', k: key((S.haus || '').split('.')[0] + ' weitere ' + sel) }); };
++  /* ---------- Ein Haus ---------- */
++  function haus(teile, unterKarte) {
++    /* Unter einer offenen Karte steht noch einmal das ganze Haus: eine Zeile */
++    if (unterKarte) { const h = teile.map(t => t.querySelector('h2')).find(Boolean), H = HAUS[S.haus] && STAU.haus(S.haus), n = H ? H.kl.steht.length : 0, w = H ? H.kl.wartet.length : 0; if (hoch(teile) < HOCH) return; const zur = teile[0].querySelector(':scope>button[data-do="raus"]');
++      const d = falte(teile, `Das Gebäude${h ? ': ' + h.textContent : ''}`, { k: 'kz-gebaeude', punkt: false, drin: true, wert: n ? `<i class="pkt" style="--t:${C.rot}"></i>${tsd1(n)} ${n === 1 ? 'steht' : 'stehen'} still` : w ? `<i class="pkt" style="--t:${C.gelb}"></i>${tsd1(w)} ${w === 1 ? 'wartet' : 'warten'}` : '' }); if (d) { d.classList.add('teil', 'eng', 'kuzh'); if (zur) d.before(Object.assign(document.createElement('div'), { className: 'teil eng kuzz' })), d.previousElementSibling.append(zur); } return; }
++    for (const s of T().querySelectorAll('.stau section')) { const l = [...s.querySelectorAll(':scope>.stauu:not(.ohne)')]; if (l.length < 2 || (s.previousElementSibling === null && s.querySelector(`[data-do$=":steht"]`))) continue; falte(l, 'Warum und bei wem', { wert: String(l.length), punkt: false, k: 'kz-warum-' + (s.querySelector('.stauk').dataset.do || '').split(':').pop() }); }
++    /* Im Raum: Die erste Ursache steht da, mit dem Handgriff ; die anderen eine Zeile tiefer */
++    const rl = T().querySelector('.rlage'), u = rl ? [...rl.querySelectorAll(':scope>.rlz')] : []; if (u.length > 2) falte(u.slice(1), `${u.length - 1} weitere Ursachen`, { k: 'kz-ursachen' });
++    const st = T().querySelector('.stuecke'); if (st) rest(st, 'button', 6);
++    for (const t of teile) { const h = t.querySelector(':scope>h3'); if (!h) { if (!t.querySelector('h2,button.haupt,.dk') && t.offsetHeight > 130) falte([...t.children], 'Weitere Angaben zum Gebäude', { k: 'kz-angaben' }); continue; } if (/^Der Weg durch/.test(h.textContent)) continue; einzeln(t); }
++  }
++  const tsd1 = n => n.toLocaleString('de-DE');
++  /* Ein Teil mit einer Überschrift */
++  function einzeln(t, o = {}) { const h = [...t.children].find(e => e.matches('h3,h2.uebh,.split')); if (!h || t.querySelector(':scope>details.kuz')) return; const kopf = h.matches('.split') ? h.querySelector('h2,h3') : h; if (!kopf || h.querySelector('button')) return; const l = [...t.children].slice([...t.children].indexOf(h) + 1).filter(e => !e.matches('.tun')); if (hoch(l) < HOCH) return; const neben = h.matches('.split') && h.querySelector('small') ? h.querySelector('small').innerHTML : ''; const d = falte(l, kopf, { wert: neben || zahlV(l), vor: h, ...o }); if (d && h !== kopf) h.remove(); }
++  /* ---------- Die Tafel ---------- */
++  function tafel() {
++    const t = T(); if (!an() || !t || !window.FERTIG || t.querySelector('details.kuz')) return; const box = t.querySelector(':scope>.uebers') || t, teile = [...box.children].filter(e => e.matches('.teil')), k = teile.findIndex(e => e.matches('.dkarte'));
++    if (k >= 0) return haus(teile.slice(k + 1).filter(e => !e.querySelector(':scope>.tun')), true);
++    if (box !== t) { for (const u of box.querySelectorAll('section.uebs')) { const l = [...u.children].slice(1); if (u.matches('section.uebs:first-of-type') || hoch(l) < HOCH) continue; const h = u.firstElementChild, n = h.querySelector('small'); falte(l, h, { wert: n ? n.textContent : '', vor: h, k: 'kz-uebs-' + u.dataset.stufe }); if (n) n.remove(); } teile.forEach(e => { if (!e.matches('.t-kopf,.t-woche') && !/^Zuerst bei dir/.test(e.textContent.trim()) && !e.querySelector('section.uebs')) einzeln(e); }); return; }
++    if (S.haus && !S.einst && !S.auto) return haus(teile, false);
++    /* Vorschau „Im Einzelnen“: Was als Erstes hilft, steht da ; die anderen Fälle und woran man die Vorhersage misst, darunter */
++    if (S.modus === 3) for (const e of teile) { const v = e.querySelector(':scope>h3.vwahl'); if (v && S.vm) { nachTitel(e, 'h3', 0); continue; }   /* den Zeitraum wählt man auch oben */
++      const z = [...e.querySelectorAll(':scope>.zapp')]; if (z.length > 2) falte(z.slice(1), `${z.length - 1} weitere in dieser Zeit`, { k: 'kz-zapp' }); const b = e.querySelector(':scope>.vtreff'); if (b) falte([...e.children].slice([...e.children].indexOf(b)), 'Trifft die Vorhersage zu?', { k: 'kz-trifft' }); }
++    /* Einstellungen, Simulation, Vorschau, Verlauf: Der erste Teil mit einer Überschrift bleibt, darunter eine Zeile je Thema */
++    const mitH = teile.filter(e => [...e.children].some(x => x.matches('h3'))); teile.forEach(e => { const n = [...e.children].filter(x => x.matches('h3')).length; if (n > 1) nachTitel(e, 'h3', e === mitH[0] ? 1 : 0); else if (n && e !== mitH[0]) einzeln(e); }); t.querySelectorAll('.anft').forEach(e => nachTitel(e, 'h4', 0));
++  }
++  /* ---------- Ein Fenster ---------- */
++  function fensterT() {
++    const f = F(); if (!an() || !f.open || f.querySelector('details.kuz')) return; const box = f.querySelector('.fleib,.gitter') || f; if ([...box.children].filter(e => e.matches('h3.grp')).length > 3) nachTitel(box, 'h3.grp', 1, { ab: 100, punkt: !/^Legende/.test((f.querySelector('h2') || {}).textContent || '') });
++    const tb = f.querySelector('.zregtab tbody'); if (tb && tb.rows.length > 14) { const r = [...tb.rows].slice(8), k = 'kz-tabelle', b = document.createElement('button'), mal = () => { r.forEach(z => { z.hidden = !offen(k); }); b.textContent = offen(k) ? 'Weniger Zeilen zeigen' : `${r.length} weitere Zeilen zeigen`; b.setAttribute('aria-expanded', offen(k)); }; b.className = 'neben kuzt'; b.onclick = () => { if (offen(k)) S.dt = String(S.dt).split(',').filter(x => x !== k).join(','); else auf(k); mal(); }; tb.closest('.breit').after(b); mal(); }
++  }
++  /* ---------- Wer an eine Stelle springt, sieht sie auch ---------- */
++  const zeig = e => { for (let d = e.closest && e.closest('details.kuz'); d; d = d.parentElement && d.parentElement.closest('details.kuz')) { d.open = true; auf(d.dataset.dt); } }, hin0 = Element.prototype.scrollIntoView;
++  Element.prototype.scrollIntoView = function (...x) { zeig(this); return hin0.apply(this, x); };
++  { const alt = tafelR; tafelR = function (...x) { const o = alt(...x); try { tafel(); } catch (e) { console.warn('kurz', e); } return o; }; }
++  { const alt = fenster; fenster = function (...x) { const o = alt(...x); try { fensterT(); } catch (e) { console.warn('kurz', e); } return o; }; }
++  /* „Alles finden“ ohne ein Wort: Direkt öffnen steht da, Gebäude, Baustellen und Personen je eine Zeile. Wer schreibt, sieht alle Treffer */
++  { const alt = suchen; suchen = function (w, ...x) { const o = alt(w, ...x), t = $('treffer'); if (t && an() && !String(w || '').trim()) nachTitel(t, 'h3.grp', 1, { ab: 100 }); return o; }; }
++  { const alt = ACT.uebHin; if (alt) ACT.uebHin = (n, v, ...r) => { const e = $('ueb-' + (v || n)); if (e) { zeig(e); e.querySelectorAll(':scope>details.kuz').forEach(zeig); } return alt(n, v, ...r); }; }
++  Q.addEventListener('change', () => { if (window.FERTIG) tafelR(); });
++  return { an, st, zeig, neu: () => tafelR(), rot: C.rot };   // st.aus: für die Probe (abnahme/test-58), alles offen wie vorher
++})();
++window.KURZ = KURZ;
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+index 6499b0daf00..3635d6d1b8f 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/reihenfolge.txt
+@@ -126,6 +126,7 @@ ketten.js
+ qm-leitwerk.js
+ qm-stadt.js
+ auffaellig.js
++kurz.js
+ blatt.js
+ drehen.js
+ rundgang.js
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz7-kurz.css b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz7-kurz.css
+new file mode 100644
+index 00000000000..9e34beb0fc0
+--- /dev/null
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz7-kurz.css
+@@ -0,0 +1,8 @@
++/* Kurz am Telefon (kurz.js): eine geschlossene Zeile je Thema */
++@media(max-width:700px){
++.kuz>summary :is(h2,h3){flex:1;min-width:0;margin:0!important;padding:0;border:0;font-size:14px;line-height:20px;font-weight:560;color:var(--txt);letter-spacing:0;text-transform:none}
++.kuz>summary>span{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:45%}.kuz>summary .pkt{width:7px;height:7px;border-radius:50%;background:var(--t);color:var(--t);box-shadow:none;flex:none}
++.stuecke>.kuz{grid-column:1/-1}.stuecke>.kuz>div{display:grid;grid-template-columns:inherit;gap:inherit}
++#tafelR .teil:has(>.kuz:only-child){padding-block:3px}#tafelR .teil:has(>.kuz:only-child)>.kuz{border:0}#tafelR .kuzz{padding-bottom:0;border-bottom:0}
++.kuzh>div>.teil{padding-inline:0}.stau section>.kuz{border:0;margin-left:22px}.kuzt{width:100%;min-height:44px;margin-top:var(--a2)}
++}

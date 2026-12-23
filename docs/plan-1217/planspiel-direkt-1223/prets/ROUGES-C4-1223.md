@@ -95,13 +95,16 @@ Les trois « corrigé dans… » et `t40` : vus verts en réunissant app-gardes,
 | `chiffres-lage-1215` (4), `zahlen-1215` (6), `netz-t11-1204-aus`, `profil-verteilung-1207-aus` (2), `zwilling-katalog-1204-aus`, `hint-err-warn-paie` (2), `leitstand-ergaenzungen-1218`, `rueckkehr-1219`, `krise-selbst-1217`, `agenten-szenario-doppelrolle` | déjà réglés dans la tête 4494228e4d4 | leur version gardée |
 | `parcours-015-1111/garde-p015` (1) | la machine, pas l'app : vert sous `scripts/profils-1111/lanceur-sur.sh` | rien à corriger |
 
-## MA-2, part 6/6 sur 425c6f4b61d : `c4/rouges-6-1223` @ ecc85dee8e6 (réunie avec h98-konto 4494228e4d4)
-1856 fichiers joués en huit morceaux (heure de Berlin) : 16 818 verts, 31 rouges, 32 sautés ; 28 fichiers à corriger. Ces 28 fichiers rejoués ensemble sur la branche : 292 verts sur 292, avec `PLAYWRIGHT_BROWSERS_PATH` vers le Chromium de la machine. La part entière n'a pas été rejouée sur la nouvelle tête.
+## MA-2, part 6/6 sur 425c6f4b61d : `c4/rouges-6-1223` @ 999dee351f1 (réunie avec h98-konto 951edcbcf66)
+**Trouvés 28 fichiers · réparés 28 · restants 0.** Rejoués sur cette tête avec leurs voisins : 47 fichiers, 537 tests, tous verts.
+Réserve hors ligne du téléphone, mesurée sur un vrai build de cette tête : 39 fichiers, 5,56 Mo compressés, aucun paquet du bureau. Une seule façon de faire : celle d'A4.
+
+1856 fichiers joués en huit morceaux (heure de Berlin) : 16 818 verts, 31 rouges, 32 sautés ; 28 fichiers à corriger. Navigateur : `PLAYWRIGHT_BROWSERS_PATH` vers le Chromium de la machine. La part entière n'a pas été rejouée sur la nouvelle tête.
 
 | Banc | Cause | État |
 |---|---|---|
 | `start-ma-leicht` | **défaut de l'app** : la réserve hors ligne du téléphone prenait deux gros morceaux du bureau (7,7 → 5,55 Mo) | corrigé ; même ligne que A4, une seule gardée |
-| `audit-knopf-ohne-grund` (hors part) | **défaut de l'app** : dix boutons gris sans dire pourquoi (Anträge, Führerschein, Ersatz, Lage, Projekt, Adressen ×2, Standardwerte, Los, Bestätigung), puis celui de la Plansperre | corrigé, chacun dit sa raison |
+| `audit-knopf-ohne-grund` (hors part) | **défaut de l'app** : dix boutons gris sans dire pourquoi (Anträge, Führerschein, Ersatz, Lage, Projekt, Adressen ×2, Standardwerte, Los, Bestätigung), puis ceux de la Plansperre et du Lohn-Monat | corrigé, chacun dit sa raison |
 | `m4-rejeu-des-presumes`, `banc-spielen` (hors part) | **défaut de l'app** : la reprise des réglages (`backendFlag.js`) lisait `window` sans vérifier ; erreur hors des essais | corrigé |
 | `ecrans-echt-1218`, `lot5-bas-du-fichier` | textes figés de Leitstand et du menu | version de la tête reprise |
 | `reiter-ohne-emoji-1222` | garde : les imports ajoutés à App.jsx pas nommés | version de la tête reprise |

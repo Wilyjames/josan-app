@@ -87,7 +87,7 @@ Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 }
 ```
 
-**E. Pour le Chef : cinq clés qui changent un droit ou le menu, et une qui fait naître des tâches. Elles restent éteintes.**
+**E. Pour le Chef : cinq clés qui changent un droit ou le menu, une qui cache un bouton refusé, et une qui fait naître des tâches. Elles restent éteintes.**
 
 | Clé | Aujourd'hui | Après | Pour qui |
 |---|---|---|---|
@@ -96,7 +96,9 @@ Une clé déjà allumée peut y figurer : la rallumer ne change rien.
 | `rechte:gesundheit_lesen_katalog_1122` | Tant que la table des droits n'est pas lue, Teamleiter et Einsatzleitung ne voient pas les données de santé. | Ils les voient aussi pendant ce moment ou cette panne. | Teamleiter, Einsatzleitung. Table lue : rien ne change. |
 | `plan:treffpunkt_nur_uk_kraft` | Qui écrit le Wochenplan peut changer le Treffpunkt. | Seulement Unterkunft, Kraftstoff, Geschäftsführung et Administrator. | L'Einsatzleitung ne peut plus le changer. **Pas prête** : l'écriture par Unterkunft et Kraftstoff n'est pas prouvée sur le serveur. |
 | `zwilling:entscheidungen_einsatzleitung_1223` | L'Einsatzleitung n'a pas « Entscheidungen » dans son menu. | L'entrée s'ajoute à la fin de son menu ; elle lit les cas et ce qui a été décidé, sans montant. | Einsatzleitung. |
+| `unterkunft:nachfassen_nach_recht_1223` (A4 ; aucun droit ne change ; pas encore en production) | Unterkunft, Übersicht : tout le monde voit « Noch aktuell » ; qui ne peut que lire clique, puis lit « Nur die Unterkunft darf eine Belegung nachfassen. » | Seul qui peut écrire l'Unterkunft voit le bouton. La ligne reste visible pour tous. | Teamleiter et Fahrgemeinschaft ne voient plus le bouton. |
 | `koordination:wiederkehr_melden_1223` (C4-ABNAHME-2 ; ni droit ni menu) | Un même genre de problème, par exemple « LN fehlt », peut revenir chaque jour au cockpit : aucune tâche n'en naît. | Vu trois jours en quatre semaines, il devient une Aufgabe « Organisatorisches Problem klären: LN fehlt », avec une Glocke. Une seule ouverte par genre ; fermée sans régler le problème, elle revient après trois autres jours. | Teamleiter la reçoit. Seuls comptent les jours où la Geschäftsführung ouvre son cockpit. |
+| `planspiel:rechte_pult_1223` (LOTS-RESTES ; code dans `c4/lots-restes-suite-1223`, pas en production) | Dans la page du Planspiel, seuls la Geschäftsführung et l'Administrator lisent les réglages. La Geschäftsführung voit des boutons (Soll, Abläufe, Motoren) que le serveur refuse. | Tout le bureau lit. L'Einsatzleitung règle aussi Fristen, Vertretungen et Zuständigkeiten. Soll, Abläufe et Motoren : l'Administrator seul. | Tout le bureau, l'Einsatzleitung, la Geschäftsführung. |
 
 **F. Effacent ou enlèvent** : `notifications:purge_gelesen_1216` (90 jours, la règle du Chef est six mois), `sicherung:ohne_dateien_1223` (après une nuit de sauvegarde 650000), `verlauf:personendaten_ohne_wert_1223`.
 **G. Ne sont pas des interrupteurs à allumer** : § 1 (arrêts et pannes), `lohn:zb_team_nur_sakra_1119` (déjà en marche), les deux `vertrag_kontingent_…` (une valeur), `pose:c2_draehte_ja_1221` (une marque), les deux `perf:` de construction. `stammdaten:liste_einlesen_1223` : sans effet tant que la liste manque.
