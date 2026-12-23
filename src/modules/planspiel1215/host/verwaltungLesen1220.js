@@ -32,8 +32,15 @@ export function verwaltungLesenAn(an = schalterAn) {
  * JAMAIS repris : dateiId, fname, notiz, pruefung.notiz (la Personalakte), kosten, betrag, lieferant, thema, ni la remise de PSA
  * à une personne. Les types médicaux, leurs documents, les corbeilles et les lignes supprimées ne sortent pas.
  */
-export function verwaltungAuszug(roh) {
+export function verwaltungAuszug(roh, { maPlanbar = null, heute = new Date() } = {}) {
   const S = istObj(roh) ? roh : {};
+  // 23.12. (ohne Sperre kein Blockieren) : `sperrt` seulement si la porte de l'app ferme la personne aujourd'hui à cause de CE document ; un oui, jamais un motif
+  const jePerson = new Map(), zu = new Set();
+  if (maPlanbar) {
+    for (const d of liste(S.maDokumente)) if (!d.deletedAt) jePerson.set(text(d.mitarbeiterId), [...(jePerson.get(text(d.mitarbeiterId)) || []), d]);
+    for (const [ma, docs] of jePerson) { const fn = istObj(S.maFunktionen) && Array.isArray(S.maFunktionen[ma]) ? S.maFunktionen[ma] : null;
+      for (const g of maPlanbar(docs, liste(S.dokumentTypen), fn, heute, null, { maId: ma }).gruende) if (g.dokumentId) zu.add(text(g.dokumentId)); }
+  }
   const alleTypen = liste(S.dokumentTypen).filter((t) => text(t.id) && !t.deletedAt);
   const istMed = (t) => !text(t.kategorie).trim() || t.kategorie === "medizinisch" || t.medizinisch === true;   // la CATÉGORIE, comme au serveur (20261106120500) : médical, ou sans catégorie ; jamais le nom
   const medizinisch = new Set(alleTypen.filter(istMed).map((t) => text(t.id)));
@@ -41,7 +48,7 @@ export function verwaltungAuszug(roh) {
   const dokumente = liste(S.maDokumente).filter((d) => text(d.id) && !d.deletedAt && typen.some((t) => t.id === text(d.typId))).map((d) => ({
     id: text(d.id), mitarbeiterId: text(d.mitarbeiterId), typId: text(d.typId),
     status: istObj(d.pruefung) && PRUEF_STATUS.includes(d.pruefung.status) ? d.pruefung.status : null,
-    ausgestelltAm: d.ausgestelltAm || null, ablaufAm: d.ablaufAm || null,
+    ausgestelltAm: d.ausgestelltAm || null, ablaufAm: d.ablaufAm || null, ...(zu.has(text(d.id)) ? { sperrt: true } : {}),
   }));
   const schulungen = liste(S.schulungen).filter((s) => text(s.id) && !s.deletedAt).map((s) => ({
     id: text(s.id), mitarbeiterId: text(s.mitarbeiterId), datum: s.datum || s.von || null, ablaufAm: s.ablaufAm || null,
@@ -67,14 +74,14 @@ export async function verwaltungLesen1220({ ports = null } = {}) {
     let p = ports;
     if (!p) {
       const [st, lf] = await Promise.all([import("../../../lib/storage.js"), import("../../../lib/leseFehler.js")]);
-      p = { sGet: st.sGet, sicher: (k) => st.frischGelesen(k) && !lf.leseFehlerFuer(k) };
+      p = { sGet: st.sGet, sicher: (k) => st.frischGelesen(k) && !lf.leseFehlerFuer(k), maPlanbar: (await import("../../v2/anschluss/juges/richter.js")).RICHTER_OHNE_LOHN.maPlanbar };
     }
     const aus = { gefallen: null };
     const roh = await p.sGet(VERWALTUNG_STATE_KEY, null, aus);
     if (aus.gefallen && roh == null) return null;
     if (!p.sicher(VERWALTUNG_STATE_KEY)) return null;
     if (roh != null && !istObj(roh)) return null;
-    return verwaltungAuszug(roh);
+    return verwaltungAuszug(roh, { maPlanbar: p.maPlanbar || null });
   } catch { return null; }
 }
 

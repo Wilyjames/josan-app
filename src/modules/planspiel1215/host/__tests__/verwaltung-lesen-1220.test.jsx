@@ -189,8 +189,8 @@ describe("fix:planspiel_innen_verwaltung_lesen_1220", () => {
     const quelle = fs.readFileSync(path.join(__dirname, "..", "verwaltungLesen1220.js"), "utf8").replace(/\/\/.*$/gm, "");
     expect(/\b(sSet|sEntfernen|sSeriell|dualSchreiben|insert|upsert|delete|remove|setItem|rpc|fetch|setInterval|setTimeout|postMessage|sende|melde)\b|\.update\(/.test(quelle)).toBe(false);
     const imports = [...quelle.matchAll(/(?:import|from)\s*\(?\s*["']([^"']+)["']/g)].map((m) => m[1]).sort();
-    expect(imports).toEqual(["../../../lib/leseFehler.js", "../../../lib/schalterKarte.js", "../../../lib/storage.js", "../lesen/innen/_innen.js"]);
-    expect(new RegExp(["l", "ohn"].join(""), "i").test(quelle)).toBe(false);
+    expect(imports).toEqual(["../../../lib/leseFehler.js", "../../../lib/schalterKarte.js", "../../../lib/storage.js", "../../v2/anschluss/juges/richter.js", "../lesen/innen/_innen.js"]);   // 23.12. : le juge sans paie, pour « sperrt »
+    expect(new RegExp(["l", "ohn"].join(""), "i").test(quelle.replace("RICHTER_OHNE_LOHN", ""))).toBe(false);
     expect(/projekt/i.test(quelle)).toBe(false);
     expect(quelle.includes("state:personalakte")).toBe(false);
   });

@@ -705,7 +705,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
       unbekannt: {
         text: "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen",
         ursache: "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.",
-      },
+      }, fehlt: { text: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung", ursache: "Der Nachweis liegt nicht vor. Kein Sperrgrund: für diesen Nachweis und diese Funktion ist keine Sperre eingeschaltet." },   // 23.12.2026
     },
   },
   // ------------------------------------------------------------
