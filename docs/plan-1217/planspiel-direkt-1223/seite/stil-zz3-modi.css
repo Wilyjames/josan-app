@@ -1,0 +1,330 @@
+/* Verlauf, Simulation, Vorschau, Einstellen, Autopilot, Kosten: das rechte Feld (C2-PREMIUM-MODI).
+   #tafelR trägt „modi“, sobald es nicht „Jetzt“ und nicht das Innere eines Gebäudes zeigt (c2-malen.js), dazu data-m = v s k e a f l x.
+   Maße und Farben kommen aus stil-zz0-grund.css. Regel hier: Zeilen statt Karten, eine feine Linie statt eines Rahmens, eine Fläche nur für das Gewählte. */
+#tafelR.modi{--z:52px;font-size:14px;line-height:21px;color:var(--txt2);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+
+/* 1 · Abschnitte: Luft, dann eine feine Linie */
+#tafelR.modi .teil,#tafelR.modi .teil.eng{padding:var(--a5) var(--rand);border-bottom:1px solid var(--haar);background:none}
+#tafelR.modi>.teil:first-child{padding-top:20px}
+#tafelR.modi>.teil:has(+.tun),#tafelR.modi .teil.fuell{border-bottom:0}
+#tafelR.modi .teil:empty{padding:0;border:0}
+#tafelR.modi h2{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.018em;color:var(--txt);margin:var(--a3) 0 0;text-wrap:balance}
+#tafelR.modi h2+p{margin-top:var(--a2)}
+#tafelR.modi h3,#tafelR.modi h3.grp,#tafelR.modi h3.vwahl{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.006em;color:var(--txt);margin:0}
+#tafelR.modi *+h3:not(.teil>h3:first-child){margin-top:var(--a5)!important}
+#tafelR.modi h4{font-size:12.5px;line-height:18px;font-weight:600;color:var(--txt3);margin:var(--a4) 0 var(--a1)}
+#tafelR.modi p{font-size:14px;line-height:21px;color:var(--txt2);margin:var(--a2) 0 0}
+#tafelR.modi p b,#tafelR.modi p strong{color:var(--txt);font-weight:600}
+#tafelR.modi p.kleinp,#tafelR.modi small{font-size:12.5px;line-height:18px}
+#tafelR.modi p.kleinp{color:var(--txt3)}
+#tafelR.modi small{color:var(--txt3)}
+#tafelR.modi h3+p,#tafelR.modi .split+p{margin-top:var(--a1)}
+#tafelR.modi p.ge,#tafelR.modi .ge{color:var(--gelb)}#tafelR.modi p.ro,#tafelR.modi .ro{color:var(--rot)}#tafelR.modi p.gr,#tafelR.modi .gr{color:var(--mint)}
+#tafelR.modi p:is(.ge,.ro,.gr) b{color:inherit}
+
+/* 2 · Zustand: ein Punkt und ein Wort, nie ein Kasten */
+#tafelR.modi .chip,#tafelR.modi .zchip{padding:0;border:0;background:none;gap:7px;font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2);min-height:0}
+#tafelR.modi .chip .pkt{width:7px;height:7px;background:var(--t);color:var(--t);flex:none}
+#tafelR.modi .simk,#tafelR.modi>.teil:first-child>.split{margin:0;min-height:20px}
+#tafelR.modi .simk time{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .mb,#tafelR.modi .zart{border:0;background:none;padding:0;margin:0 12px 0 0;font-size:12.5px;line-height:18px;font-weight:500;color:var(--txt2)}
+#tafelR.modi .mb:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:2px;background:var(--mbf,var(--txt3))}
+#tafelR.modi .mb.ok{--mbf:var(--mint)}#tafelR.modi .mb.w{--mbf:var(--gelb)}#tafelR.modi .mb.x{--mbf:var(--rot)}
+
+/* 3 · Zahlen: die Zahl, darunter ein Wort. Kein Kasten, nur eine Linie dazwischen */
+#tafelR.modi .kz4{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:var(--a4) 0 0;border-top:1px solid var(--haar)}
+#tafelR.modi .teil>.kz4:first-child{margin-top:0;border-top:0}#tafelR.modi .teil>.kz4:first-child .kz:nth-child(-n+2){padding-top:0}
+#tafelR.modi .kz{border:0;border-radius:0;background:none;padding:var(--a3) var(--a3) var(--a3) 0;min-width:0}
+#tafelR.modi .kz:nth-child(n+3){border-top:1px solid var(--haar)}
+#tafelR.modi .kz:nth-child(even){padding-left:var(--a4);padding-right:0;border-left:1px solid var(--haar)}
+#tafelR.modi .kz b{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.02em;color:var(--txt)}
+#tafelR.modi .kz b:after{content:none}
+#tafelR.modi .kz small{display:block;font-size:12.5px;line-height:18px;margin-top:2px}
+#tafelR.modi .kz4+p{margin-top:var(--a3);padding-top:var(--a3);border-top:1px solid var(--haar)}
+/* lange Werte (Stunden und Minuten, Beträge): links das Wort, rechts der Wert, wie auf einem Kontoblatt */
+#tafelR.modi :is(.a5st>.kz4,.kz4.drei,.kz4.krz,.zkostK){display:block}
+#tafelR.modi :is(.a5st>.kz4,.kz4.drei,.kz4.krz,.zkostK) .kz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 var(--a4);align-items:baseline;border:0;padding:var(--a3) 0}
+#tafelR.modi :is(.a5st>.kz4,.kz4.drei,.kz4.krz,.zkostK) .kz+.kz{border-top:1px solid var(--haar)}
+#tafelR.modi :is(.a5st>.kz4,.kz4.drei,.kz4.krz,.zkostK) .kz b{grid-column:2;grid-row:1;font-size:15px;line-height:20px;letter-spacing:0;text-align:right;color:var(--t)}
+#tafelR.modi :is(.a5st>.kz4,.kz4.drei,.kz4.krz,.zkostK) .kz small{grid-column:1;grid-row:1;font-size:14px;line-height:20px;margin:0;color:var(--txt2)}
+#tafelR.modi .kz4.krz .kz small.kzo{color:var(--txt)}#tafelR.modi .kz4.krz .kz small:not(.kzo){grid-row:2;grid-column:1/-1;font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .gross{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.02em;color:var(--t,var(--txt));margin-top:var(--a1)}
+#tafelR.modi .gross small{font-size:14px;line-height:21px;letter-spacing:0;margin-top:var(--a1);color:var(--txt2)}
+
+/* 4 · Balken: Name, Spur, Zahl. Die Farbe liegt in der Spur, die Zahl bleibt lesbar */
+#tafelR.modi .balken{display:grid;grid-template-columns:minmax(0,1fr) 72px 88px;gap:var(--a3);align-items:center;padding:0;min-height:36px;font-size:14px;line-height:19px;color:var(--txt2);border-radius:0}
+#tafelR.modi .balken i{height:4px;border-radius:2px;background:#ffffff14}
+#tafelR.modi .balken i:before{border-radius:2px}
+#tafelR.modi .balken span:last-child{color:var(--txt);font-weight:600;font-size:14px}
+#tafelR.modi h3+.balken{margin-top:var(--a3)}
+#tafelR.modi button.balken{min-height:44px}
+#tafelR.modi .balken.bal3{grid-template-columns:minmax(0,1fr) auto;gap:var(--a1) var(--a3);padding:var(--a3) 0}
+#tafelR.modi .balken.bal3 i{grid-column:1/-1;grid-row:2}#tafelR.modi .balken.bal3 small{grid-column:1/-1}
+
+/* 5 · Wahl: eine Zeile je Möglichkeit ; das Gewählte liegt auf einer Fläche, bis an den Rand */
+#tafelR.modi .wahl{display:block;width:calc(100% + 2*var(--rand));margin:0 calc(-1*var(--rand));padding:var(--a4) var(--rand);border:0;border-top:1px solid var(--haar);border-radius:0;background:none;box-shadow:none;transition:background-color var(--ruhig);opacity:1}
+#tafelR.modi :is(h2,h3,p,.split,.chips,.kz4,.wahlf,.simh)+.wahl{margin-top:var(--a3)}
+#tafelR.modi button.wahl:hover{background:#ffffff08}
+#tafelR.modi .wahl.an{background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .wahl .split{align-items:baseline;gap:var(--a3)}
+#tafelR.modi .wahl .split .row{align-items:baseline;gap:var(--a3);min-width:0}
+#tafelR.modi .wahl .split b{font-size:15px;line-height:20px;font-weight:600;color:var(--txt);min-width:0;overflow-wrap:anywhere}
+#tafelR.modi .wahl .split strong{font-size:15px;line-height:20px;font-weight:600;color:var(--txt);white-space:nowrap}
+#tafelR.modi .wahl p{margin-top:var(--a1);font-size:14px;line-height:21px;font-weight:400}
+#tafelR.modi .wahl p.kleinp{font-size:12.5px;line-height:18px}
+#tafelR.modi .wahl .nrb{width:22px;height:22px;border-radius:50%;background:#ffffff12;color:var(--txt2);font-size:12.5px;font-weight:600;border:0;align-self:center}
+#tafelR.modi .wahl.an .nrb{background:var(--mode);color:#0b1724}
+#tafelR.modi .wahl .row>.ico{width:18px;height:18px;color:var(--txt3);align-self:center}
+
+/* 6 · Aufklappen: 52 hoch, Name links, Wert rechts, Pfeil dreht sich */
+#tafelR.modi .simd{border-top:1px solid var(--haar);border-bottom:0}
+#tafelR.modi .simd>summary{min-height:var(--z);font-size:14px;line-height:20px;gap:var(--a3);padding:var(--a2) 0}
+#tafelR.modi .simd>summary b{font-weight:500;color:var(--txt)}
+#tafelR.modi .simd>summary span{font-size:12.5px;line-height:18px;color:var(--txt3);max-width:52%}
+#tafelR.modi .simd>summary .ico,#tafelR.modi .simr button>.ico,#tafelR.modi .vz>.ico,#tafelR.modi .vc>.ico,#tafelR.modi .vbuero .ico{width:14px;height:14px;color:var(--txt3)}
+#tafelR.modi .simd>div{padding:0 0 var(--a5)}
+#tafelR.modi h3+.simd{margin-top:var(--a2)}
+#tafelR.modi p+.simd,#tafelR.modi .a5st+.simd,#tafelR.modi .wahl+.simd{margin-top:var(--a4)}
+
+/* 7 · Verzeichnis der anderen Rechnungen */
+#tafelR.modi .simr{margin-top:var(--a2)}
+#tafelR.modi .simr button{grid-template-columns:20px minmax(0,1fr) 14px;gap:var(--a3);min-height:var(--z);padding:var(--a3) 0;border-top:1px solid var(--haar);align-items:center}
+#tafelR.modi .simr button:first-child{border-top:0}
+#tafelR.modi .sym{background:none;border:0;width:20px;height:20px;border-radius:0}#tafelR.modi .sym .ico{width:18px;height:18px}
+#tafelR.modi .simr button b{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+#tafelR.modi .simr button small{margin-top:0;color:var(--txt3)}
+
+/* 8 · Protokoll- und Schrittzeilen */
+#tafelR.modi .log{display:grid;grid-template-columns:42px 7px minmax(0,1fr);gap:0 var(--a3);align-items:baseline;padding:var(--a2) 0;font-size:14px;line-height:20px;color:var(--txt2);border-radius:0}
+#tafelR.modi .log.oz{grid-template-columns:7px minmax(0,1fr)}
+#tafelR.modi .log time{font-size:12.5px;font-weight:500;color:var(--txt3)}
+#tafelR.modi .log b{font-weight:600;color:var(--txt)}
+#tafelR.modi .log .pkt{width:7px;height:7px;align-self:start;margin-top:7px;justify-self:center}
+#tafelR.modi .log:has(>.ico){grid-template-columns:minmax(18px,auto) 18px minmax(0,1fr)}
+#tafelR.modi .log>.ico{width:16px;height:16px;align-self:start;margin-top:2px}
+#tafelR.modi .log small{display:block}
+#tafelR.modi button.log{border-top:1px solid var(--haar);padding:var(--a3) 0;margin:0}
+#tafelR.modi :is(h3,p)+.log{margin-top:var(--a2)}
+
+/* 9 · Wählen: höchstens vier nebeneinander (Bahn), sonst eine Liste (wahlf) ; Ankreuzen als Zeilen */
+#tafelR.modi :is(.bahn,.vkt,.ged-nav,.ap-z,.fragen){display:flex;gap:2px;margin:var(--a4) 0 0;padding:3px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0)}
+#tafelR.modi :is(.bahn,.vkt,.ged-nav,.ap-z,.fragen) button{flex:1 1 auto;min-width:0;min-height:38px;padding:6px 8px;border:0;border-radius:9px;background:none;font-size:12.5px;line-height:16px;font-weight:500;color:var(--txt2);white-space:nowrap;justify-content:center;text-align:center;flex-direction:row;gap:7px;transition:background-color var(--ruhig),color var(--ruhig)}
+#tafelR.modi :is(.bahn,.vkt,.ged-nav,.ap-z,.fragen) button:hover:not(:disabled){color:var(--txt)}
+#tafelR.modi :is(.bahn,.vkt,.ged-nav,.ap-z,.fragen) button.an{background:var(--p3);color:var(--txt);font-weight:600;box-shadow:var(--licht),0 1px 3px #0007}
+#tafelR.modi :is(.fragen) button{white-space:normal}
+#tafelR.modi .ap-z button .ico{width:15px;height:15px}#tafelR.modi .ap-z button.an .ico{color:var(--t)}
+#tafelR.modi .wahlf{display:grid;gap:6px;margin-top:var(--a4);font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .wahlf select,#tafelR.modi input[type=search]{appearance:none;width:100%;height:44px;min-height:44px;margin:0;padding:0 40px 0 14px;border:1px solid var(--haar);border-radius:var(--r2);background-color:var(--p0);color:var(--txt);font:inherit;font-size:14px;line-height:20px;font-weight:500;text-align:left;text-overflow:ellipsis;cursor:pointer;transition:background-color var(--ruhig),border-color var(--ruhig)}
+#tafelR.modi .wahlf select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a9bccb' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 6.5 8 10l3.500-3.500'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:16px}
+#tafelR.modi .wahlf select:hover{background-color:#ffffff12;border-color:#ffffff26}
+#tafelR.modi .wahlf option{background:#0b1724;color:#eef4f9}
+#tafelR.modi .wahlf2{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--a3)}
+@media(max-width:350px){#tafelR.modi .wahlf2{grid-template-columns:1fr}}
+#tafelR.modi .feld.esu{display:grid;gap:6px;margin-top:var(--a3);font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi input[type=search]{padding:0 14px;font-weight:400;cursor:text}
+#tafelR.modi input::placeholder{color:var(--txt3)}
+#tafelR.modi .chips{display:grid;gap:0;margin-top:var(--a2)}
+#tafelR.modi .chips button{display:flex;align-items:center;justify-content:flex-start;gap:var(--a3);width:100%;min-height:44px;padding:var(--a2) 0;border:0;border-top:1px solid var(--haar);border-radius:0;background:none;font-size:14px;line-height:20px;font-weight:400;color:var(--txt2);text-align:left}
+#tafelR.modi .chips button:first-child{border-top:0}
+#tafelR.modi .chips button:not(:disabled):hover{color:var(--txt)}#tafelR.modi .chips button:disabled{opacity:.45}
+#tafelR.modi .chips button.an{color:var(--txt);font-weight:600}
+#tafelR.modi .chips button.an:after,#tafelR.modi .chips button[aria-pressed]:after{content:"";margin-left:auto;flex:none;width:18px;height:18px;border-radius:50%}
+#tafelR.modi .chips button[aria-pressed]:after{border-radius:6px;box-shadow:inset 0 0 0 1.5px #ffffff3d}
+#tafelR.modi .chips button.an:after{box-shadow:none;background:var(--mode) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230b1724' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9.300 2.700 2.700L13 6.500'/%3E%3C/svg%3E") center/18px}
+
+/* 10 · Felder und Haken */
+#tafelR.modi .feld{font-size:14px;line-height:20px;color:var(--txt2);gap:var(--a3);margin-top:var(--a3)}
+#tafelR.modi .feld:not(.esu) input{width:96px;height:44px;min-height:44px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0);color:var(--txt);font-size:14px;padding:0 14px}
+#tafelR.modi .feld span{color:var(--txt3);font-size:12.5px}
+#tafelR.modi .haken{display:flex;align-items:center;gap:var(--a3);min-height:44px;margin:var(--a1) 0 0;font-size:14px;line-height:20px;color:var(--txt2)}
+#tafelR.modi .haken input,#tafelR.modi .ap-haken i{appearance:none;flex:none;width:20px;height:20px;margin:0;border:0;border-radius:6px;background:none;box-shadow:inset 0 0 0 1.5px #ffffff3d;cursor:pointer}
+#tafelR.modi .haken input:checked,#tafelR.modi .ap-haken.an i{box-shadow:none;background:var(--mode) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%230b1724' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 9.300 2.700 2.700L13 6.500'/%3E%3C/svg%3E") center/18px no-repeat}
+#tafelR.modi input[type=range]{accent-color:var(--mode)}
+#tafelR.modi :is(button,select,input,summary):focus-visible{outline:2px solid var(--mode);outline-offset:2px}
+#tafelR.modi :is(.wahl,.vc,.ezk,.vhk-k,.log):focus-visible{outline-offset:-2px}
+
+/* 11 · Hinweise: ein Zeichen und ein Satz, kein Kasten */
+#tafelR.modi :is(.hinw,.vgl,.nblock,.probe,.simn,.genau,.ampel,.warte,.anband,.sperre,.ekz,.wbek){border:0;border-radius:0;background:none;padding:0;box-shadow:none}
+#tafelR.modi .hinw{display:grid;grid-template-columns:18px minmax(0,1fr);gap:var(--a3);margin-top:var(--a4);font-size:12.5px;line-height:18px;color:var(--txt2)}
+#tafelR.modi .hinw .ico{width:16px;height:16px;margin-top:1px;color:var(--txt3)}
+#tafelR.modi :is(.vgl,.nblock,.probe,.ekz){margin-top:var(--a4);padding-top:var(--a4);border-top:1px solid var(--haar)}
+#tafelR.modi .anband{margin:0;padding:var(--a4) var(--rand);border-bottom:1px solid var(--haar);background:color-mix(in srgb,var(--lila) 7%,transparent);font-size:14px;line-height:20px}
+#tafelR.modi .teil .anband{margin:var(--a4) calc(-1*var(--rand)) 0}
+#tafelR.modi .anband p{font-size:12.5px;line-height:18px}
+#tafelR.modi .anx{min-height:36px;padding:6px 12px;border:1px solid var(--haar);border-radius:var(--r1);background:none;font-size:12.5px;line-height:18px;color:var(--txt)}
+#tafelR.modi .warte{padding:var(--a4) 0;font-size:14px;line-height:20px;color:var(--txt)}
+
+/* 12 · Knöpfe im Text: eine feine Linie, 44 hoch ; kleine Wege als Wort mit Pfeil */
+#tafelR.modi .teil .neben{min-height:44px;padding:0 var(--a4);border:1px solid var(--haar);border-radius:var(--r2);background:none;color:var(--txt);font-size:14px;line-height:18px;font-weight:500}
+#tafelR.modi .teil .neben:hover:not(:disabled){background:#ffffff0a}
+#tafelR.modi .teil .neben .ico{width:16px;height:16px;color:var(--txt3)}
+#tafelR.modi .teil .paar{display:grid;grid-template-columns:1fr 1fr;gap:var(--a2);margin-top:var(--a4)}
+#tafelR.modi .teil .paar>:only-child{grid-column:1/-1}
+#tafelR.modi .mini{min-height:36px;padding:0;font-size:14px;line-height:20px;font-weight:500;color:var(--txt2);gap:6px}
+#tafelR.modi .mini:hover{color:var(--txt);background:none}
+#tafelR.modi .mini .ico{width:14px;height:14px;color:var(--txt3)}
+#tafelR.modi .simz{margin-top:var(--a3)}
+
+/* 13 · Fuß: der eine volle Knopf */
+#tafelR.modi>.tun{padding:var(--a4) var(--rand);gap:var(--a2);background:color-mix(in srgb,var(--p1) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--haar)}
+#tafelR.modi>.tun .kleinp{margin:0}
+
+/* 14 · Tabellen */
+#tafelR.modi :is(.tab,.etab){width:100%;margin-top:var(--a3);border:0;border-radius:0;background:none;border-collapse:collapse;font-size:12.5px;line-height:18px}
+#tafelR.modi :is(.tab th,.tab td){padding:10px 0 10px var(--a2);border:0;border-top:1px solid var(--haar);background:none;color:var(--txt2);text-align:right;vertical-align:baseline}
+#tafelR.modi :is(.tab th,.tab td):first-child{padding-left:0;text-align:left}
+#tafelR.modi .tab thead th{border-top:0;font-weight:500;color:var(--txt3)}
+#tafelR.modi .etab .eth,#tafelR.modi .etab .etr{background:none;border:0;border-top:1px solid var(--haar);padding:10px 0;gap:var(--a2);align-items:baseline}
+#tafelR.modi .etab .eth{border-top:0;font-weight:500;color:var(--txt3)}#tafelR.modi .etab .eth span{color:var(--txt3)!important;font-weight:500;font-size:12.5px;line-height:16px;hyphens:auto;overflow-wrap:normal}
+#tafelR.modi .etab .etr span{color:var(--txt2)}#tafelR.modi .etab .etr span+span{color:var(--txt)}
+#tafelR.modi dl:is(.edl,.nw){grid-template-columns:104px minmax(0,1fr);gap:var(--a2) var(--a4);margin:var(--a3) 0 0;font-size:14px;line-height:20px}
+#tafelR.modi dl:is(.edl,.nw) dt{color:var(--txt3);font-size:12.5px;line-height:20px}#tafelR.modi dl:is(.edl,.nw) dd{color:var(--txt2)}#tafelR.modi dl:is(.edl,.nw) dd b{color:var(--txt);font-weight:600}
+
+/* 15 · Einstellen: jede Einstellung eine Zeile (Name, Wert, Herkunft) */
+#tafelR.modi .ez{border:0;border-top:1px solid var(--haar);border-radius:0;background:none;margin:0 calc(-1*var(--rand));transition:background-color var(--ruhig)}
+#tafelR.modi :is(h3,p)+.ez{margin-top:var(--a3)}
+#tafelR.modi #eliste{padding-top:0}#tafelR.modi #eliste>.ez:first-child{border-top:0}
+#tafelR.modi .ezk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--a4);width:100%;min-height:var(--z);padding:var(--a3) var(--rand);border:0;border-radius:0;background:none;text-align:left;align-items:baseline}
+#tafelR.modi .ezk:hover{background:#ffffff08}
+#tafelR.modi .ezk strong{grid-column:1/-1;font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+#tafelR.modi .ezk .ew{grid-column:1;grid-row:2;font-size:12.5px;line-height:18px;color:var(--txt2);margin:0}
+#tafelR.modi .ezk .emk{grid-column:2;grid-row:2;display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt3);white-space:nowrap}
+#tafelR.modi .ezk .emk:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--t);flex:none}
+#tafelR.modi .ez.auf{background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .ezd{padding:0 var(--rand) var(--a5);border:0;background:none}#tafelR.modi .efd{padding:0 0 var(--a4)}
+#tafelR.modi .edreh{display:grid;grid-template-columns:44px 1fr 44px;gap:var(--a3);margin-top:var(--a4);align-items:center;text-align:center}
+#tafelR.modi .edreh b{font-size:15px;line-height:20px;font-weight:600;color:var(--txt)}#tafelR.modi .edreh .neben{padding:0;width:44px}
+
+/* 16 · Autopilot */
+#tafelR.modi .ap-stand{border:0;border-radius:0;background:none;padding:0;margin-top:var(--a4)}
+#tafelR.modi .ap-stand>b{display:flex;align-items:center;gap:8px;font-size:15px;line-height:20px;font-weight:600;color:var(--txt)}
+#tafelR.modi .ap-stand>b:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t);flex:none}
+#tafelR.modi .ap-alter{margin:var(--a5) 0 var(--a5)}
+#tafelR.modi .ap-uhr{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:var(--a4)}
+#tafelR.modi .ap-uhr>div{border:0;border-radius:0;background:none;padding:0 var(--a3)}
+#tafelR.modi .ap-uhr>div:first-child{padding-left:0}#tafelR.modi .ap-uhr>div+div{border-left:1px solid var(--haar)}
+#tafelR.modi .ap-uhr b{font-size:15px;line-height:20px;font-weight:600;color:var(--txt)}
+#tafelR.modi .ap-haken{border:0;background:none;padding:0;min-height:44px;gap:var(--a3);font-size:14px;line-height:20px;color:var(--txt2)}
+#tafelR.modi .ap-s{padding:var(--a3) 0;border-top:1px solid var(--haar);border-bottom:0;font-size:14px;line-height:20px;gap:var(--a4)}
+#tafelR.modi .ap-s span{color:var(--txt2)}#tafelR.modi .ap-s b{font-weight:500}
+#tafelR.modi details.ap-a{padding:0}
+#tafelR.modi details.ap-a>summary{display:grid;grid-template-columns:minmax(0,1fr) 14px;gap:2px var(--a3);align-items:start;padding:var(--a4) var(--rand);cursor:pointer;list-style:none}
+#tafelR.modi details.ap-a>summary::-webkit-details-marker{display:none}
+#tafelR.modi details.ap-a>summary>*{grid-column:1}#tafelR.modi details.ap-a>summary>.ico{grid-column:2;grid-row:1;width:14px;height:14px;margin-top:3px;color:var(--txt3);transition:transform var(--ruhig)}
+#tafelR.modi details.ap-a[open]>summary>.ico{transform:rotate(90deg)}
+#tafelR.modi details.ap-a>summary b{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}
+#tafelR.modi details.ap-a>summary small{font-size:12.5px;line-height:18px;color:var(--txt2)}
+#tafelR.modi details.ap-a>summary .chip{color:var(--txt3)}
+#tafelR.modi details.ap-a[open]{background:var(--p3);box-shadow:inset 2px 0 var(--t)}
+#tafelR.modi details.ap-a>div{padding:0 var(--rand) var(--a5)}
+#tafelR.modi .ap-bind{display:grid;grid-template-columns:16px minmax(0,1fr);gap:var(--a2);align-items:start}
+#tafelR.modi .ap-kz{display:grid;grid-template-columns:1fr 1fr;gap:var(--a2);margin-top:var(--a4)}
+#tafelR.modi .ap-kz .mini{justify-content:center;min-height:44px;padding:0 var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:none;font-size:12.5px;line-height:16px;color:var(--txt)}
+#tafelR.modi .ap-kz .mini:first-child{grid-column:1/-1;justify-content:flex-start;border:0;padding:0;font-size:14px}
+
+/* 17 · Vorschau: fünf Zeiträume untereinander, einer offen */
+#tafelR.modi .vhz{display:block;margin:var(--a3) calc(-1*var(--rand)) 0}
+#tafelR.modi .vhk{border:0;border-top:1px solid var(--haar);border-radius:0;background:none}
+#tafelR.modi .vhk.an{background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .vhk-k{padding:var(--a4) var(--rand);border-radius:0;min-height:var(--z);gap:var(--a4)}
+#tafelR.modi .vhk:not(.an) .vhk-k:hover{background:#ffffff08}
+#tafelR.modi .vhk-k b{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}#tafelR.modi .vhk.an .vhk-k b{font-size:15px;font-weight:600}
+#tafelR.modi .vhk-k em{font-size:12.5px;line-height:20px;font-weight:600;color:var(--gelb);text-align:right}
+#tafelR.modi .vhk-i{padding:0 var(--rand) var(--a5)}#tafelR.modi .vhk-i p{font-size:14px;line-height:21px;color:var(--txt2)}
+#tafelR.modi .vhk-i p.kleinp{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .vhk-i .vhilf{gap:var(--a3);margin-top:var(--a3);color:var(--txt2)}#tafelR.modi .vhk-i .vhilf .ico{color:var(--mint)}
+#tafelR.modi .vz{min-height:44px;padding:var(--a2) 0;border-top:1px solid var(--haar);font-size:14px;line-height:20px;color:var(--txt2);gap:var(--a3)}#tafelR.modi .vhk-i h4+.vz{border-top:0}
+
+/* 18 · Verlauf */
+#tafelR.modi .vchron{margin:var(--a3) calc(-1*var(--rand)) 0}
+#tafelR.modi .vc{display:grid;grid-template-columns:42px 7px minmax(0,1fr) 14px;gap:0 var(--a3);align-items:baseline;width:100%;margin:0;min-height:var(--z);padding:var(--a3) var(--rand);border:0;border-top:1px solid var(--haar);border-radius:0;background:none;box-shadow:none;font-size:14px;line-height:20px;color:var(--txt);text-align:left}
+#tafelR.modi .vc:hover{background:#ffffff08}#tafelR.modi .vc.an{background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .vc time{font-size:12.5px;font-weight:500;color:var(--txt3)}#tafelR.modi .vc .pkt{width:7px;height:7px;align-self:start;margin:7px 0 0}
+#tafelR.modi .vc>.ico{align-self:center}
+#tafelR.modi .vcd{margin:0;padding:0 var(--rand) var(--a4) calc(var(--rand) + 73px);border:0;background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .vbuero{min-height:44px;padding:0;border:0;font-size:14px;line-height:20px;font-weight:500;color:var(--txt2)}
+
+/* 19 · Feinheiten */
+#tafelR.modi h3+.wahlf{margin-top:var(--a2)}#tafelR.modi h3+.wahlf>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#tafelR.modi .teil>.a5st:first-child{margin-top:0}#tafelR.modi .teil>.a5st:first-child>.kz4{margin-top:0;border-top:0}#tafelR.modi .teil>.a5st:first-child .kz:first-child{padding-top:0}
+#tafelR.modi .teil:is(:has(>.vbuero),:has(>.vmehr:only-child)){padding-top:var(--a2);padding-bottom:var(--a2)}
+#tafelR.modi .teil.vmehrT{padding-top:var(--a3);padding-bottom:var(--a4)}#tafelR.modi .teil.vmehrT p{margin-top:0}
+#tafelR.modi .simh{min-height:28px;margin:0}#tafelR.modi .simh .mini{min-height:28px;color:var(--txt3);font-size:12.5px}
+#tafelR.modi .teil .paar button:not(:only-child) .ico{display:none}#tafelR.modi .teil .paar button{padding:var(--a2) var(--a3)}
+#tafelR.modi .vhk.an .vhk-k{padding-bottom:var(--a1)}#tafelR.modi .vhk-i>p:first-child{margin-top:0}
+#tafelR.modi .vhk-k em small{font-size:12.5px;line-height:18px;color:var(--txt3)}
+/* eine Aufgabe: Name und Art oben, wer sie bekommt in voller Breite darunter */
+#tafelR.modi .ez-k .ezk strong{grid-column:1;grid-row:1}#tafelR.modi .ez-k .ezk .emk{grid-row:1}#tafelR.modi .ez-k .ezk .ew{grid-column:1/-1}
+
+/* 20 · Kommt der Ersatz rechtzeitig, wer wird mehrfach verlangt: Name, darunter Wort und Wert je Zeile */
+#tafelR.modi .anft{margin-top:var(--a5)}#tafelR.modi :is(.anft>h4,.strt+h4,.bal3l+h4){font-size:15px;line-height:20px;color:var(--txt);margin:0}
+#tafelR.modi :is(.anfz,.strz){padding:var(--a4) 0;border-top:1px solid var(--haar)}#tafelR.modi .anfz:first-of-type{border-top:0;padding-top:var(--a3)}
+#tafelR.modi :is(.anfz,.strz) dl{display:block;margin:var(--a2) 0}
+#tafelR.modi :is(.anfz,.strz) dl>div{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--a4);padding:3px 0}
+#tafelR.modi :is(.anfz,.strz) dt{font-size:14px;line-height:20px;color:var(--txt2);flex:none}
+#tafelR.modi :is(.anfz,.strz) dd{font-size:14px;line-height:20px;font-weight:600;text-align:right;margin:0;color:var(--txt)}
+#tafelR.modi :is(.anfz dl>.gr dd,dd.gr){color:var(--mint)}#tafelR.modi :is(.anfz dl>.ge dd,dd.ge){color:var(--gelb)}#tafelR.modi :is(.anfz dl>.ro dd,dd.ro){color:var(--rot)}
+#tafelR.modi .strz>small{margin-top:var(--a1)}#tafelR.modi .anfq{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .feld.anff{font-size:14px;justify-content:flex-start}#tafelR.modi .feld.anff input{margin-left:auto}
+#tafelR.modi .anfb{border-top:1px solid var(--haar);padding:10px 0;font-size:14px;line-height:20px}
+#tafelR.modi .stw{border-top:1px solid var(--haar);padding:var(--a3) 0}#tafelR.modi .stw>p{font-size:14px;line-height:20px;margin:0 0 var(--a1)}
+#tafelR.modi .stk span,#tafelR.modi .stk b{font-size:12.5px;line-height:18px}
+#tafelR.modi .wbk li{border:0;border-top:1px solid var(--haar);border-radius:0;background:none;padding:10px 0;font-size:14px;line-height:20px;gap:var(--a3)}#tafelR.modi .wbk ul{gap:0}#tafelR.modi .wbk>p{font-size:14px}
+#tafelR.modi .wbk li i{width:7px;height:7px;margin-top:7px}
+#tafelR.modi .grz{padding:0;border:0;background:none;font-size:14px;line-height:21px}
+
+/* 21 · Ausfall und Krise */
+#tafelR.modi .genau{margin:0 calc(-1*var(--rand));padding:0 var(--rand) var(--a5);background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .genau .kz4{margin-top:0}
+#tafelR.modi .kz4.krz .kz small{min-height:0;margin:0}
+#tafelR.modi .ampel{margin-top:var(--a5)}
+#tafelR.modi .ampel .amw{font-size:15px;line-height:20px;font-weight:600;gap:9px;color:var(--txt)}#tafelR.modi .ampel .amw:before{width:8px;height:8px}
+#tafelR.modi .ampel p{font-size:14px;line-height:21px;margin-top:var(--a2);color:var(--txt)}#tafelR.modi .ampel p>small{font-size:12.5px;line-height:18px;color:var(--txt3)}#tafelR.modi .ampel p em{color:var(--txt2)}
+#tafelR.modi .ampel p.kleinp{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .kstufe{grid-template-columns:22px minmax(0,1fr) auto;gap:var(--a3);padding:var(--a4) 0;border-top:1px solid var(--haar)}
+#tafelR.modi .kstufe>i{border:0;background:#ffffff12;color:var(--t);font-size:12.5px;font-weight:600}
+#tafelR.modi .kstufe b,#tafelR.modi .kstufe>strong{font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}#tafelR.modi .kstufe small,#tafelR.modi .kkal small{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .kkal{grid-template-columns:56px minmax(0,1fr);gap:var(--a3);padding:var(--a3) 0;border-top:1px solid var(--haar)}
+#tafelR.modi .kkal span{font-size:14px;line-height:20px;color:var(--txt2)}#tafelR.modi .kkal span b{color:var(--txt);font-weight:600}#tafelR.modi .kkal time{font-size:12.5px;line-height:18px;color:var(--txt3)}#tafelR.modi .kkal time b{font-size:14px;line-height:20px;font-weight:600}
+
+/* 22 · Vorhersage gegen Ist: Fristen, Register, was heute angesagt ist */
+#tafelR.modi .fragen.zrf button{min-height:46px;flex-direction:column;gap:0}#tafelR.modi .fragen.zrf small{font-size:12.5px;line-height:16px;font-weight:400}
+#tafelR.modi .zGenau{padding:0;border:0;background:none;font-size:14px;line-height:21px;color:var(--txt2);margin-top:var(--a4)}#tafelR.modi .zfenZ{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .kz4.zvier .kz{border-left:0}#tafelR.modi .kz4.zvier .kz:nth-child(even){border-left:1px solid var(--haar)}
+#tafelR.modi .kz4.zvier .kz b.ngl{font-size:15px;line-height:28px;letter-spacing:0;color:var(--txt2)}#tafelR.modi .kz small span{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .zregl,#tafelR.modi .zheutel{gap:0;margin-top:var(--a3)}
+#tafelR.modi .zreg,#tafelR.modi .zheute{border:0;border-top:1px solid var(--haar);border-radius:0;background:none;padding:var(--a4) 0}
+#tafelR.modi .zreg{grid-template-columns:56px minmax(0,1fr);gap:var(--a4)}#tafelR.modi .zreg-n{text-align:left;padding:0}
+#tafelR.modi .zreg-n b{font-size:24px;line-height:28px;font-weight:600;letter-spacing:-.02em;color:var(--txt)}#tafelR.modi .zreg.null .zreg-n b{color:var(--txt3)}#tafelR.modi .zreg small{font-size:12.5px;line-height:18px;color:var(--txt3)}
+#tafelR.modi .zreg-t>b{font-size:14px;line-height:20px;color:var(--txt)}#tafelR.modi .zreg-t>span,#tafelR.modi .zheute span{font-size:14px;line-height:20px;color:var(--txt2)}#tafelR.modi .zheute b{font-size:14px;line-height:20px;font-weight:600;color:var(--txt)}
+#tafelR.modi .zab{border-left:0}#tafelR.modi .zab .split b{font-size:14px}#tafelR.modi .zabS{font-size:12.5px;font-weight:500}
+#tafelR.modi .ged-v{border-top:1px solid var(--haar);padding:10px 0;font-size:14px;line-height:20px}#tafelR.modi .ged-v b{font-size:14px;font-weight:600;color:var(--txt)}#tafelR.modi .ged-k{font-size:12.5px;line-height:18px;color:var(--gelb)}
+#tafelR.modi .log.lauf{width:calc(100% + 2*var(--rand));margin:0 calc(-1*var(--rand));padding:var(--a3) var(--rand)}#tafelR.modi .log.lauf small{display:inline}
+#tafelR.modi .log.lauf:is(.an,.neu){background:var(--p3);box-shadow:inset 2px 0 var(--mode)}
+#tafelR.modi .balken{padding:3px 0}#tafelR.modi .balken.bfn{grid-template-columns:minmax(0,1fr) 48px 116px}#tafelR.modi button.balken{grid-template-columns:minmax(0,1fr) 60px 94px}
+#tafelR.modi [data-logistik]>.split>:not(b){margin-left:0}
+#tafelR.modi .teil>.fragen:first-child,#tafelR.modi .teil>.vkt:first-child{margin-top:0}
+#tafelR.modi .fragen+.wahl,#tafelR.modi .vkt+p{margin-top:var(--a4)}
+#tafelR.modi .teil .neben>.ico{display:none}#tafelR.modi .teil .edreh .neben>.ico{display:block}
+#tafelR.modi .teil>button.mini{text-align:left;justify-content:space-between}#tafelR.modi .teil>button.mini:not(:has(>.ico:first-child)){max-width:100%}
+#tafelR.modi>.teil:first-child .ge{color:var(--txt)}
+#tafelR.modi .ged-v:first-of-type,#tafelR.modi .split+.ged-v{margin-top:var(--a2)}
+#tafelR.modi .wahl .ged-v:has(+*){border-bottom:0}
+#tafelR.modi dl.zdl{display:grid;grid-template-columns:104px minmax(0,1fr);gap:var(--a2) var(--a4);font-size:14px;line-height:20px}#tafelR.modi dl.zdl dt{font-size:12.5px;line-height:20px;font-weight:400;color:var(--txt3)}#tafelR.modi dl.zdl dd{color:var(--txt2)}
+#tafelR.modi .zeile{min-height:44px;padding:var(--a2) 0;border-radius:0;border-top:1px solid var(--haar);gap:var(--a3)}#tafelR.modi .liste{margin:var(--a2) 0 0}#tafelR.modi .zeile strong{font-size:14px;line-height:20px;font-weight:500;color:var(--txt)}#tafelR.modi .zeile .st{font-size:12.5px;line-height:18px;font-weight:500}
+#tafelR.modi .kz4:has(>.kz:nth-child(3):last-child):not(.drei){grid-template-columns:repeat(3,minmax(0,1fr))}#tafelR.modi .kz4:has(>.kz:nth-child(3):last-child):not(.drei) .kz{border-top:0;padding-top:var(--a3)}#tafelR.modi .kz4:has(>.kz:nth-child(3):last-child):not(.drei) .kz+.kz{border-left:1px solid var(--haar);padding-left:var(--a3)}
+#tafelR.modi .ap-kz .mini:not(:first-child) .ico{display:none}#tafelR.modi .ap-kz .mini:nth-child(even):last-child{grid-column:1/-1}
+#tafelR.modi .neben.zprobeK{border:1px solid var(--haar);background:none;color:var(--txt)}
+/* 23 · Finger: alles, was man antippt, ist 44 hoch */
+@media(max-width:950px){#tafelR.modi :is(.bahn,.vkt,.ged-nav,.ap-z,.fragen) button,#tafelR.modi .mini,#tafelR.modi .simh .mini,#tafelR.modi .efam .balken,#tafelR.modi .haken,#tafelR.modi .anx{min-height:44px}#tafelR.modi .tab button{min-height:44px;margin:-10px 0}#tafelR.modi .simh{min-height:44px;margin:-12px 0 0}#tafelR.modi>.teil:first-child:has(>.mini:first-child,>.split:first-child>.mini){padding-top:var(--a2)}}
+@media(max-width:740px){#tafelR.modi .wahlf select,#tafelR.modi input:is([type=search],[type=number],[type=text],[inputmode]){font-size:16px}} /* unter 16 vergrößert das iPhone die Seite */
+/* 24 · Alles, was die Ansicht kann, offen in einem Feld: zwei Spalten, eine Zeile 40, das Gewählte liegt oben auf */
+#tafelR.modi .fkt{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:var(--a4) 0 0;padding:3px;border:1px solid var(--haar);border-radius:var(--r2);background:var(--p0)}
+#tafelR.modi .fkt button{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-width:0;min-height:40px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--txt2);font-size:12.5px;line-height:16px;font-weight:500;text-align:left}
+#tafelR.modi .fkt button:hover{color:var(--txt);background:#ffffff08}
+#tafelR.modi .fkt button.an{background:var(--p3);color:var(--txt);font-weight:600;box-shadow:var(--licht),0 1px 3px #0007}
+#tafelR.modi .fkt .ico{width:16px;height:16px;flex:none;color:var(--txt3)}#tafelR.modi .fkt .an .ico{color:var(--mode)}
+#tafelR.modi .fkt span{flex:1;min-width:0}#tafelR.modi .fkt small{font-weight:400;color:var(--txt3)}
+#tafelR.modi .fkt button:last-child:nth-child(odd){grid-column:1/-1}
+#tafelR.modi .leer0{padding:0;border:0}
+@media(max-width:950px){#tafelR.modi .fkt button{min-height:44px}}

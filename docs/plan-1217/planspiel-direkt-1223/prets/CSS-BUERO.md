@@ -1,6 +1,20 @@
 # CSS-BUERO · écrans du bureau, 768 à 1906
 
-## PRÊT, lots 1 à 11 : `c4/app-css-buero-1223` @ fc4713ef7f3
+## PRÊT, lot 12 : `c4/app-css-buero-1223` @ 44a20b88474 (contient les lots 1 à 11)
+Base : `reprise/c2-h96i-1223` @ 7bed6130f5b, réunie dans ma branche. Aucune migration, aucune clé, aucune donnée.
+**Du code cette fois, pas seulement des feuilles** : `src/lib/smart/josanPlatz.js` (neuf), `JosanKnopf.jsx` (trois lignes), une règle de place dans quatre cartes du Zwilling, et le banc (`bank.mjs`, `woche.mjs`).
+
+1. **Garde-fou** (`scripts/css-messung-1223/`) : bouton plus haut que son texte et deux lignes, texte de bouton hors de vue, mot écrit lettre par lettre, nom sous 10 signes, rond « J » sur un bouton. Option `--voll` : la scène pleine, tout inventé. **Preuve** : sur h96f il voit la capture du Chef à 768, 1024, 1440 et 1906 ; après correction il ne la voit plus.
+2. **Le rond « J » ne couvre plus un bouton** (dès 768). S'il y a quelque chose à toucher à sa place, il devient petit et se range dans la marge ; sinon rien ne change. Fenêtre ouverte : il ne bouge pas. Téléphone et app du Mitarbeiter : rien ne change.
+3. **Une carte près de boutons** : le même défaut existait dans Fahrgemeinschaft, « Fahrt bearbeiten » : carte de 162 de large et 532 de haut. Corrigé dans la carte elle-même, donc partout où elle est posée dans une grille. Anträge : la Vorschau ouverte prend la moitié de la ligne, la liste ne la coupe plus. Bestätigungen, « Rückmeldung erfassen » : pareil.
+4. Vus en chemin : Lage à 1024, « Sicherungsposten » s'écrivait sur huit lignes ; Unterkunft, noms coupés à la moitié et lien en bleu du navigateur ; Wochenplan, « Frei geworden » à 768.
+
+**Images** (`inventaire/css-1223/`) : `buero-antraege-offen-1906`, `buero-fahrt-bearbeiten-1440`, `buero-rond-josan-1440` (`-avant-apres.jpg`).
+**Tests** : 86 fichiers voisins, 1884 verts, 1 rouge : `n301`, « un seul portail ». Il réclame une ligne pour `planspielFassung/stopp/StoppEmpfang.jsx`, arrivé avec h96i ; pas à moi.
+**Regardé, scène pleine** : Anträge, Fahrt bearbeiten, Bestätigungen à 1440 et 1906 en clair, 768 et 1440 en sombre. Unterkunft Bedarf et Baustelle ouverte en clair seulement.
+**Pas joué** : la suite entière, Safari, un vrai écran. Le garde-fou sur tous les écrans de **tous** les profils tourne encore ; joué jusqu'ici : chaque écran une fois, à 768, 1024, 1440 et 1906.
+
+## Lots 1 à 11 (dans le lot 12) : `c4/app-css-buero-1223` @ fc4713ef7f3
 **Prendre ce sha, plus 77d5d5af2f2** : il corrige un rouge du lot 1 que ma première liste de tests ne contenait pas (`v10.ein-wort-bricht-nicht-in-der-mitte`).
 Base : `c4/app-css-socle-1223` @ 7614daafc8d (contient `reprise/c2-h96-tete-1223` @ 3ad4ba9ac80). **À réunir après CSS-SOCLE.**
 Aucune migration, aucune clé, aucune donnée, aucun code d'écran : des feuilles seulement, des lignes ajoutées, rien d'enlevé.

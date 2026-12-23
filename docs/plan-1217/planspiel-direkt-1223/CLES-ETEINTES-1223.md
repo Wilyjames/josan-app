@@ -6,10 +6,11 @@ Lu dans `registre/stand-prod.json` (production, 12:51) et dans le code en servic
 
 | Clé | Ce que ça change | Pourquoi éteinte | Proposition |
 |---|---|---|---|
-| `fix:lesung_vollstaendig_1222` | La même semaine montre toujours le même nombre d'heures confirmées (elle disait 75 ou 82,5 selon le moment). | Oubliée après la pose. | **Allumer maintenant** |
-| `fix:planspiel_klingel_1222` | Une ville déjà ouverte se met à jour après une maladie ou un refus. | Oubliée après la pose. | **Allumer maintenant** |
-| `perf:planspiel_karte_ruhe_1222` | L'ancienne ville s'ouvre en 3 à 4 secondes au lieu de 13 à 18 (mesure au banc). | Oubliée après la pose. | **Allumer maintenant** |
-| `planspiel:inventar_1222` | La recherche de l'ancienne ville trouve aussi les modules, les règles et les bâtiments. | Attendait une confirmation. | **Allumer** |
+| `fix:lesung_vollstaendig_1222` | La même semaine montre toujours le même nombre d'heures confirmées (elle disait 75 ou 82,5 selon le moment). | Oubliée après la pose. | FAIT : allumée (état de 14:19) |
+| `fix:planspiel_klingel_1222` | Une ville déjà ouverte se met à jour après une maladie ou un refus. | Oubliée après la pose. | FAIT : allumée (état de 14:19) |
+| `perf:planspiel_karte_ruhe_1222` | L'ancienne ville s'ouvre en 3 à 4 secondes au lieu de 13 à 18 (mesure au banc). | Oubliée après la pose. | FAIT : allumée (état de 14:19) |
+| `planspiel:inventar_1222` | La recherche de l'ancienne ville trouve aussi les modules, les règles et les bâtiments. | Attendait une confirmation. | FAIT : allumée (état de 14:19) |
+| `fix:ln_frisch_nach_urteil_1222` | Un Leistungsnachweis déposé pendant que le bureau décide n'est plus effacé sans message. | Oubliée : le code n'avait jamais été réuni. | **Allumer** après la pose de `c2/rattrapage-1223` |
 | `start_wiederholt_1223` et `fix:plan_funkloch_1223` | Après une coupure de réseau, l'app repart seule et rien de ce qui a été saisi n'est perdu. | Attendent leur dernière correction. | **Allumer ensemble**, avec `c4/fix-start-wiederholt-1223` |
 | `planspiel:fassung_geste_1223` | Un choix fait dans la ville se fait vraiment dans l'app. | Attendait une décision. | **Allumer** (décidé à 13:20) |
 | `planspiel:fassung_einstellen_1223` | Un réglage changé dans la ville change vraiment l'app. | Attendait une décision. | **Allumer** (décidé à 13:20) |

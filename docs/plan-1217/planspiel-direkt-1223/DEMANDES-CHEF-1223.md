@@ -60,14 +60,14 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 |---|---|---|---|---|---|
 | C1 | Tous les paramètres réglés avec des valeurs standard, pour que tout tourne seul | À FAIRE | C2-EINSTELLEN | liste, staging, production | aucune liste trouvée sur le bus |
 | C2 | « Est-ce que tous les paramètres / droits sont bien réglés ? » | EN TRAVAIL | RECHTE, COORD2 | poser les corrections ; les autres points un par un | `RECHTE-EINSTELLUNGEN-1223.md` : non, pas tous ; 11 défauts certains (SQL prêts, pas joués), 10 choix |
-| C3 | Toutes les clés allumées, sauf les 14 qu'il veut éteintes | EN TRAVAIL | C2-REGISTRE, COORD2 | 3 à allumer tout de suite (code déjà en prod), 6 avec leur lot | 1 814 clés « an » sur 2 337 ; toutes les autres expliquées dans `CLES-ETEINTES-1223.md` |
+| C3 | Toutes les clés allumées, sauf les 14 qu'il veut éteintes | EN TRAVAIL | COORD2 | gestes et réglages de la ville : à allumer ; les autres avec leur lot | 4 allumées après h96i (état de 14:19) ; détail dans `CLES-ETEINTES-1223.md` |
 | C4 | Trancher soi-même selon le Vorschlag ; ne se donner aucune règle | PERMANENT | tous |  | `../compte4/DECISIONS-1223.md`, `ENTSCHIEDEN-C2-1223.md` |
 
 ## D. Le système de travail
 
 | N° | Demande | État | Qui | Prochaine étape | Preuve |
 |---|---|---|---|---|---|
-| D1 | Rien d'oublié : une liste de tout ce qui est fait et à venir, tenue avec l'autre compte ; tout ce qui est programmé arrive en production | EN TRAVAIL | C2-REGISTRE, COORD2 | registre après chaque pose | registre 13:35 : un vrai oubli de plus retrouvé, `c2/ps-konzept-daten-1222` |
+| D1 | Rien d'oublié : une liste de tout ce qui est fait et à venir, tenue avec l'autre compte ; tout ce qui est programmé arrive en production | EN TRAVAIL | C2-REGISTRE, COORD2 | registre après chaque pose | registre 14:35 : aucune ligne sans verdict ; 3 vrais oublis repris depuis midi (Art des Auftrags, LN effacé sans message, lits sur tout le séjour) ; 1 à reprendre (Frist par client, C2-EINSTELLEN) |
 | D2 | Ce qui change va directement en production (staging, puis production) | PERMANENT | COORD2 |  | ordre permanent ; `../PROD-SHA` |
 | D3 | Aucune fenêtre sans travail ; finie : nouveau travail, ou archivée et une nouvelle ouverte | PERMANENT | COORD2, COORD4 | `SUITE-C2-1223.md`, `../compte4/SUITE-1223.md` | `SUITE-C2-1223.md`, `../compte4/SUITE-1223.md` |
 | D4 | Se coordonner avec l'autre compte toutes les 10 minutes ; tout partager ; COORD2 coordonne d'abord | PERMANENT | COORD2, COORD4 | `prets/COORD2.md`, `prets/COORD4.md` | `prets/COORD2.md`, `prets/COORD4.md` |

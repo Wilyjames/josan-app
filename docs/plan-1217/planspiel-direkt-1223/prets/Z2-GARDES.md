@@ -23,3 +23,7 @@ Proposition : `Z2-garde-p015.patch` (à côté). Le banc lance lui-même un enfa
 ## Pas joué
 - `vertretung-pglite` : les bancs PGlite sont refusés par l'ordre n° 46 de COORD2 (`scripts/paie-garde.mjs`). Je n'ai pas contourné ce refus. Sa liste NACH est contrôlée par `c2-nach-vollstaendig-1219`, vert.
 - Bancs navigateur : la version de Chromium demandée (1248) manque sur ma machine, joués avec la 1243.
+
+## 23.12, 13:35 UTC
+- Paquet 5b en cours : titre du bouton « Senden » (audit-knopf), k713, registre des liens (lauf4). Le balayage des portes (gate-sweep.json) n'y est **pas** refait : la porte neuve de P3, `mehrleistungWiederOeffnen`, n'a pas de fiche dans `scripts/v10/lauf4/kontrollen.mjs`, et le refaire fait tomber une vingtaine de bancs. Dit à P1.
+- ma-optionen (App.jsx touché puis rendu) : P1 sait quel fichier prendre (764f9de3b93).
