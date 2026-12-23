@@ -353,6 +353,14 @@ export const A3_APP = Object.freeze([
   Object.freeze([":\"\"}${grund?` — ${ttFor(L,\"Grund steht im Antrag\")}`:\"\"}`,", ":\"\"}${grund?`: ${grund}`:\"\"}`,"]),
   Object.freeze(["text:grund?msgA.text.replace(/ — [^—]*$/,()=>`: ${grund}`):msgA.text,ziel:{tab:\"antr\"}", "text:msgA.text,ziel:{tab:\"antr\"}"]),
 ]);
+// A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
+// material/__tests__/a4-woche-zeile-1223. Même règle que A1.
+export const A4_APP = Object.freeze([
+  Object.freeze([" import { Kurz } from \"../modules/gemeinsam/Platz1223.jsx\"; import { blockZeile, wochenTitel } from \"../modules/material/wocheZeile1223.js\";   /* ressourcen:platz_1223 */", ""]),
+  Object.freeze(["<Kurz {...wochenTitel(planBloecke,engpass,{week,tt})}>{planBloecke.map(", "{planBloecke.map("]),
+  Object.freeze(["return(<Kurz key={bi} {...blockZeile(b,title,engpass,{week,tt})}><Sec anker=\"mat.baustelle\"", "return(<Sec key={bi} anker=\"mat.baustelle\""]),
+  Object.freeze(["le droit Material) */}\n      </Sec></Kurz>);})}</Kurz>", "le droit Material) */}\n      </Sec>);})}"]),
+]);
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const A6_APP = Object.freeze([
@@ -502,7 +510,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

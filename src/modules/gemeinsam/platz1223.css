@@ -13,7 +13,8 @@
 .pz[data-art=erklaerung]{border-style:dashed;background:none}
 .pz[data-art=erklaerung]>summary>b{font-weight:500;color:var(--tx-muted)}
 .pz>.pz-innen{min-width:0;padding:var(--sp-2)}
-.pz[open]>summary>:is(b,span){white-space:normal}
+.pz[open]>summary>:is(b,span),.pz[data-art=bereich]>summary>:is(b,span){white-space:normal}
+.mat-mod .pz-innen{display:grid;gap:var(--sp-2)}
 /* fermé en bas : le bloc qui contient une explication ou un réglage se range en colonne */
 :has(>.pz[data-unten]){display:flex;flex-direction:column;align-items:stretch;gap:var(--sp-2)}
 :has(>.pz[data-unten])>*{min-width:0}
