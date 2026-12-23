@@ -50,7 +50,9 @@ header>nav{padding:3px;border-radius:var(--r2)}header>nav button{min-height:38px
 #werkzeug .wt{font-size:12.5px;font-weight:500;color:var(--txt)}#werkzeug .wt.an{color:var(--gold);background:var(--p3)}
 #ebenen{top:70px}
 
-@media(max-width:1240px){.wert{padding:0 12px 0 14px}#werte .wert:nth-child(n+2) em{display:none}}
+@media(max-width:1240px){.wert{padding:0 12px 0 14px}}
+/* „n Änderungen ansehen“ und „Neue Daten sind da“ stehen neben den Farben, unter den Zahlen: Sie verdecken nichts */
+@media(min-width:951px){#rahmen:not(.voll) #zband .dwas,#rahmen:not(.voll) #zband .dda{left:452px;top:calc(100% + 94px);border-radius:99px;border:1px solid var(--haar);background:var(--p1);box-shadow:var(--licht),var(--hebe1);font-size:12.5px;font-weight:500;color:var(--txt)}}
 
 /* ---- Schilder der Stadt: Der Name steht leise da. Nur was jetzt zählt, hat eine Fläche und seine Farbe. ---- */
 .s,.s.neb{font-size:12.5px;font-weight:500;padding:6px 8px;border:0;border-radius:var(--r1);color:#c4d3df;background:#081521cc;box-shadow:none}.s .ico{color:color-mix(in srgb,var(--t) 72%,#7f95a6);stroke-width:1.8}
@@ -100,3 +102,15 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 #zeit.zvor .uhr{min-width:0}#zeit.zvor .uhr b{font-size:15px;line-height:22px}#zeit.zvor .schiene{margin-left:var(--a3)}
 }
 @media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
+@media(max-width:340px){.marke b{display:none}.wert{padding:6px 5px 0 8px}.wert b{letter-spacing:-.5px}}
+/* ---- Die Lage eines Falls: erst die Folge, dann Wen, Wann, Warum. Eine Liste ohne Kasten, die Worte links leise ---- */
+.t-kopf .folgeS{margin:var(--a2) 0 0;font-size:15px;line-height:22px;font-weight:600;color:var(--t);text-wrap:pretty}
+.lage{margin:var(--a4) 0 0;display:grid}.lage>div{display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--a3);padding:10px 0;border-top:1px solid var(--haar)}
+.lage dt{font-size:12.5px;line-height:20px;color:var(--txt3)}.lage dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);text-wrap:pretty}.lage dd b{font-weight:600}.lage dd b.ue{color:var(--rot)}.lfehlt{color:var(--txt3);font-weight:400}
+.t-kopf .lage .karte.lz{margin:-10px 0;padding:10px 0;width:100%;min-height:44px;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;gap:var(--a2)}.lage .karte.lz>span:first-child{flex:1;min-width:0}.lage .karte.lz:hover strong{color:var(--mode)}
+.lage .karte.lz strong{display:block;font-size:14px;line-height:20px;font-weight:600}.lage .karte.lz small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.lage dd>small{display:block;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}.t-kopf .lagetun{margin-top:var(--a3)}
+.lage+.karte.vor{margin-top:var(--a3)}.t-kopf .woher{margin:var(--a1) 0 0;font-size:12.5px;line-height:18px;color:var(--txt3)}
+/* Zwei Knöpfe stehen nebeneinander: So bleibt die Karte auch auf einem niedrigen Bildschirm ganz zu sehen */
+@media(min-width:741px){#tafelR .t-tun:has(>.neben:last-child:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#tafelR .t-tun>:is(.haupt,.neben){min-width:0;padding-inline:var(--a2)}
+.t-kopf{padding-top:var(--a3)}.t-kopf h2{margin-top:var(--a2)}.lage{margin-top:var(--a3)}.lage>div{padding:8px 0}.t-kopf .lage .karte.lz{margin:-8px 0;padding:8px 0}}
