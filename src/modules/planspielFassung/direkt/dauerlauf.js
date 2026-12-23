@@ -11,6 +11,7 @@
 //   . ce qui a échoué est relu de lui-même (10 s, 30 s, 1 min, puis toutes les 5 min) ; un refus de droit n'est pas relu en boucle ;
 //   . dans un passage, une même lecture ne part qu'une fois (leseFenster.js ; `fenster: false` pour mesurer sans), et la carte passe devant (vorn.js) ;
 //   . une lecture tombée sur la copie de l'appareil (frisch.js) est relue dès que l'app relit de nouveau ces clés, sans attendre le délai ;
+//   . le serveur entier est tombé : une petite question toutes les 15 s (`lebt`), et tout est relu dès qu'il répond, au lieu d'attendre jusqu'à 5 min ;
 //   . `gelesen` n'est jamais plus frais que ce que la page montre : maisons (D1) ou reste (D2) non relus → l'heure dite au dernier passage où ils l'étaient ;
 //   . à minuit (heure de Berlin) tout est relu : le jour, la semaine et les délais changent ;
 //   . un Teil qui dépend de l'heure le dit : tabellen: ['uhr'] ; l'hôte appelle alors geaendert(['uhr']) quand il veut les rafraîchir.
@@ -22,10 +23,16 @@ import { zeugeNeu, wiederDa } from './frisch.js'
 import { aufLeseFehler } from '../../../lib/leseFehler.js'
 
 export const WIEDER_MS = Object.freeze([10000, 30000, 60000, 300000]), GLEICH_MS = 1000
+/** Le serveur ne répond plus (tant de clés tombées) : on lui demande tous les quarts de minute, d'une seule petite lecture, s'il est revenu. */
+export const LEBT_MS = 15000, LEBT_AB = 5
 
-export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa } = {}) {
+export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = null, melde = null, ruheMs = 400, ruheMaxMs = 2000, gleichzeitig = 3, maxMs, wiederMs = WIEDER_MS, atmen, fenster = true, zeuge = zeugeNeu, auf = aufLeseFehler, wieder: daWieder = wiederDa, lebt = null, lebtMs = LEBT_MS } = {}) {
   const teile = vorn(alle), lesend = (sb, fn) => (fenster ? mitLeseFenster(sb, fn) : fn())
-  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false
+  let K = null, bericht = null, reihe = new Map(), laeuft = null, ganz = false, tab = new Set(), neuLesen = false, ruhe = null, seit = 0, wieder = null, fehlschlaege = 0, steuer = null, aus = false, paesse = 0, ganzNachholen = false, nurTeil = false, kopie = [], warKaputt = false, frageT = null
+  const fragen = () => { clearTimeout(frageT); frageT = setTimeout(async () => {
+    const da = () => !aus && !laeuft && wieder; if (!da()) return; let ok = false; try { ok = (await lebt()) === true } catch { /* encore parti */ }
+    if (!da()) return; if (ok) { clearTimeout(wieder); wieder = null; nochmal() } else fragen()
+  }, lebtMs) }
   const luecken = new Map()   // Teil → les clés tombées qu'il a dites lui-même : sa valeur reste, avec son trou, jusqu'à ce qu'elles se lisent de nouveau
   const halb = new Set()      // Teile qui rendent une réponse avec des sources à redemander (leur `nochmal(…)`)
   const nochmal = () => { for (const l of luecken.values()) for (const k of l) tab.add('app_state#' + k); for (const n of halb) tab.add('nochmal:' + n); neuLesen = true; los() }
@@ -76,6 +83,7 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
         // la clé se lit déjà de nouveau (un accroc, peut-être la lecture d'un autre écran) : une relecture tout de suite, une seule fois ; ensuite les délais ordinaires
         const ms = wiederMs[Math.min(fehlschlaege, wiederMs.length - 1)], gleich = !fehlschlaege && kopie.length && kopie[0] !== '*' && daWieder(kopie); fehlschlaege++
         wieder = setTimeout(() => { wieder = null; nochmal() }, gleich ? Math.min(ms, GLEICH_MS) : ms)
+        if (lebt && !gleich && ms > lebtMs && kopie.length >= LEBT_AB && kopie[0] !== '*') fragen()
       }
       if (letzter.gescheitert) break
     }
@@ -95,6 +103,6 @@ export function dauerlaufNeu({ teile: alle, kontext, fertig = null, stueck = nul
     },
     stand: () => ({ laeuft: !!laeuft, K, bericht, paesse }),
     /** Fin : page fermée, déconnexion, changement de profil. Plus rien n'est rendu ensuite. */
-    halt() { aus = true; clearTimeout(ruhe); clearTimeout(wieder); ruhe = wieder = null; if (typeof ab === 'function') ab(); if (steuer) steuer.abort(new Error('beendet')) },
+    halt() { aus = true; clearTimeout(ruhe); clearTimeout(wieder); clearTimeout(frageT); ruhe = wieder = null; if (typeof ab === 'function') ab(); if (steuer) steuer.abort(new Error('beendet')) },
   }
 }

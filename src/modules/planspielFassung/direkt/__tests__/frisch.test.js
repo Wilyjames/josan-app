@@ -90,6 +90,12 @@ describe('Kopie des Geräts im Dauerlauf', () => {
     let lage = 0; const t = [T('quellen', [], ['Q'], ['app_config'], async () => { if (lage === 0) throw new Error('Failed to fetch'); return { Q: lage++ > 1 } }, { nochmal: (r) => !r.Q })]
     const { d, st } = bau({ teile: t, wiederMs: [40, 40, 100000] }); await d.start(); await warte(250); expect(st).toHaveLength(3); lage = 1; await d.start(); await warte(200); expect(st.at(-1).K.werte.get('Q')).toBe(true); d.halt()
   })
+  it('der ganze Server war lange weg: er wird leise gefragt, und sobald er antwortet, wird gelesen ; bei einem einzelnen Schlüssel fragt niemand', async () => {
+    let da = false, gefragt = 0; const lebt = async () => { gefragt++; return da }, keys = ['a', 'b', 'c', 'd', 'e'].map((k) => 'state:' + k), viele = (l) => [T('viele', [], ['V'], l.map((k) => 'app_state#' + k), async () => { for (const k of l) await lies(k); return { V: 1 } })]
+    netz.aus = () => true; const { d, st } = bau({ teile: viele(keys), wiederMs: [100000], lebt, lebtMs: 30 }); await d.start(); await warte(110); expect(gefragt).toBeGreaterThan(1); expect(st).toHaveLength(1)
+    netz.aus = () => false; da = true; await warte(150); expect(st).toHaveLength(2); expect(st[1].nichtGelesen).toEqual([]); const n = gefragt; await warte(100); expect(gefragt).toBe(n); d.halt()
+    _leseFehlerVergessen(); netz.aus = () => true; const e = bau({ teile: viele(keys.slice(0, 1)), wiederMs: [100000], lebt, lebtMs: 30 }); await e.d.start(); await warte(100); expect(gefragt).toBe(n); e.d.halt()
+  })
   it('nach dem Ende hört niemand mehr zu', async () => { const { d, st } = bau(); netz.aus = () => true; await d.start(); d.halt(); netz.aus = () => false; for (const k of Object.keys(netz.wert)) await lies(k); await warte(30); expect(st).toHaveLength(1) })
   it('ohne Ausfall liest der Durchgang genau so oft wie vorher', async () => { const { d } = bau(); await d.start(); expect(netz.rufe).toBe(3); d.halt() })
 })
