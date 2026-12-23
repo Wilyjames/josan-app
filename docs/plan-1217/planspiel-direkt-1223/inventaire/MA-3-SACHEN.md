@@ -50,7 +50,7 @@ Image avant/après à 360 : `docs/plan-1217/compte4/captures/ma-sachen-1223/lot1
 | 28 | Erklärung de chaque écran | « Ein Bereich dieser Seite … » | six écrans expliqués | écran, les six visites jusqu'au bout | FAIT |
 | 29 | Chat : écrire, envoyer une photo | oui | aucun | écran | FAIT |
 | 30 | Chat : voix, réaction, Archiv, « Neue Nachricht » | le premier message d'un chat ne pouvait pas être un vocal : « Dafür fehlt die Berechtigung » | le chat naît d'abord (5236ee4e45c) | écran : vocal envoyé, écouté par un autre, 👍 ; tests | FAIT |
-| 31 | Unterschriften, Unterweisungen | oui | « 21.12-27.12.26 » → « Schicht am … » (c22c1eefdeb) | écran : PSA confirmée et Unterweisung listées ; test | MANQUE : ouvrir un document signé |
+| 31 | Unterschriften, Unterweisungen | oui | « 21.12-27.12.26 » → « Schicht am … » (c22c1eefdeb) | écran : PSA confirmée et Unterweisung listées ; test | MANQUE : le document signé s'ouvre, mais montre des mots de bureau (remis à MA-2) |
 | 32 | Abmelden | oui | aucun | écran | FAIT |
 | 33 | App installieren | la page d'installation s'ouvre (MA-RECETTE) | aucun | écran de MA-RECETTE | MANQUE : entrée dans l'app (question au Chef), vrai téléphone |
 | 34 | Sprache | aucun choix de langue dans l'app du Mitarbeiter | l'app est en allemand seulement | écran | MANQUE : décision du Chef |
