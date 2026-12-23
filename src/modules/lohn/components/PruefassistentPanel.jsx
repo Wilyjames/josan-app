@@ -12,7 +12,7 @@
 import { useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { tt } from "../../../i18n.js";
 import { euroTausend as euro, clean, gleicherName } from "../../../lib/format.js";   // 04.11.2026 · AUD-D16-G5-004 : l'euro des écrans Lohn porte son point de milliers
-import { heuteIso, monthLabel } from "../../../lib/dates.js";
+import { heuteIso, monatZahl, monthLabel } from "../../../lib/dates.js";
 import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker,
   pruefPunkte, pruefGruppen, beifahrerKopf, pruefGedaechtnis } from "../pruefassistent.js";
 // 07.10.2026 · SMART v2 §7.5 — le signe de la couche : la phrase de tête est
@@ -340,7 +340,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                   <div key={w.name + w.typ} className="kf-item" data-anker="lohn-pruef-wiederholt">
                     <div className="kf-item-h"><b className="kf-item-t">👤 {w.name}</b><span className="grow" />
                       <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
-                    <div className="fns">{tt(w.satz)} · {w.monate.join(", ")}</div>
+                    <div className="fns">{tt(w.satz)} · {w.monate.map(monatZahl).join(", ")}</div>
                   </div>))}
               </div>
               : <div className="fns">{tt("Nichts wiederholt sich in den gelesenen Monaten.")}</div>}

@@ -734,6 +734,8 @@ export default function Entscheidungsfeld({
           <div className={`ef-leer${filter !== "stumm" && zaehler.stumm > 0 ? " ef-warn" : ""}`}>
             {filter === "stumm"
               ? tt("Alle Quellen haben geantwortet.")
+              : filter !== "alle" && zaehler.alle > 0
+                ? `${tt("Hier steht nichts. Unter „Alle“:")} ${zaehler.alle}`
               : zaehler.stumm > 0
                 ? tt("Nichts wartet auf eine Entscheidung — aber nicht jede Quelle hat geantwortet.")
                 : tt("Nichts wartet auf eine Entscheidung — und jede Quelle hat geantwortet.")}
