@@ -109,10 +109,10 @@ describe("② la clé : AUS rien, AN le tableau", () => {
     expect(h).toContain("Abwesenheiten, Schulungen, Personalakte und Ruhezeiten prüft die Machbarkeit");
     expect(h).not.toMatch(/<select|type="date"|type="month"|type="time"|undefined|NaN|\[object/);
   });
-  it("AkteAnsicht : seulement l'import et le montage (deux lignes)", async () => {
+  it("AkteAnsicht : seulement l'import et le montage (deux lignes), jusqu'à c8df5beecde ; les lots suivants ont leurs bancs", async () => {
     const { execSync } = await import("node:child_process");
     let diff = "";
-    try { diff = execSync("git diff --unified=0 2c33c64399 -- src/modules/projekte/components/AkteAnsicht.jsx", { encoding: "utf8" }); } catch { return; }
+    try { diff = execSync("git diff --unified=0 2c33c64399 c8df5beecde -- src/modules/projekte/components/AkteAnsicht.jsx", { encoding: "utf8" }); } catch { return; }
     const plus = diff.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));
     const minus = diff.split("\n").filter((l) => l.startsWith("-") && !l.startsWith("---"));
     expect(minus).toEqual([]);
