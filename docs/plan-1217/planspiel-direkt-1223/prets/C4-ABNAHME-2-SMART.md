@@ -1,3 +1,18 @@
+# C4-ABNAHME-2 · tour court sur h98 b718e821fd3 (23.12., 19:00–19:20)
+
+**Rien de nouveau ne bloque.** Reste le point de droit du verdict juste en dessous (titre d'une Abweichung).
+
+- **Clés allumées, 44 questions, Geschäftsführung** : 40 bonnes (deux relues à la main), les 4 écarts Josan / ville déjà connus.
+- **Dix phrases, avec écriture** : trois Tausch, deux Fahrzeuge, Ist-Zeiten et Aufgabe exécutés puis annulés ; « Fülle » ouvre le plan ; les deux questions n'écrivent rien. Mieux qu'avant : les personnes sans compte sont maintenant dites avant le oui.
+- **Clés éteintes, contre h96m** : 41 réponses sur 44 identiques.
+  - Deux changent en bien : « Welche LN fehlen » et « Welche LN sind abgelehnt » disent 3 LN fehlen au lieu de 4. Le LN de Probeheim du 21.12. est bien là et geprüft dans la base ; la production le disait à tort manquant.
+  - La troisième, « Welche Entscheidungen warten auf die Geschäftsführung? », dit 101 en production et 171 ici en longue série, avec douze « Rechnung fehlt » en tête, devant TÜV et Nachweise. Au début d'une session, les deux versions disent pareil : 3, puis 7 après le plan (puis 9 en production, 7 ici, après les LN). Le nombre dépend donc de ce qui est déjà chargé, **déjà en production** ; pourquoi 171 et non 101, je ne l'ai pas établi. À suivre : S1.
+- **Non fait** : écrans clés éteintes, sombre sur cette tête, Mitarbeiter et Prüfassistent sur cette tête.
+
+Outils ajoutés : `mein-zwilling-profile.mjs`, `abweichung-titel.mjs` (branche c4/smart-josan-abnahme-1223).
+
+---
+
 # C4-ABNAHME-2 · verdict pour la production (23.12., 18:22–19:10)
 
 Clés allumées : `zwilling:nach_planspiel_1223`, `josan:zwilling_eins_1223`, `zwilling:entscheidungen_einsatzleitung_1223`. Bank monté, données inventées.
