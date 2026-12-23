@@ -157,7 +157,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });
   const unterschreiben = zurUnterschrift && zurUnterschrift.gemessen ? (zurUnterschrift.liste || []).filter((x) => x && x.art === ZU_ART.UNTERSCHREIBEN).length : undefined;
   const aush = Array.isArray(aushaenge) ? aushaenge.length : undefined;
-  return { schicht, fahrt, wagen, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush }, heute };
+  return { schicht, fahrt, wagen, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush }, heute, jetzt: zeit };
 }
 
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
