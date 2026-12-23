@@ -24,7 +24,7 @@ import DispoPosteingang from "../../modules/chat/components/DispoPosteingang.jsx
 import { DispoFaden } from "../../modules/chat/components/DispoChatFaeden.jsx";
 import KommTeam from "../../modules/dispoteam/komm/KommTeam.jsx";
 import { A5_KOMM } from "./_hoteKomplemente.js";
-import { ohneReiterEmoji, reiterKomplementListe } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
+import { ohneReiterEmoji } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../..");
 const BASIS = "96a863913d";
@@ -93,7 +93,7 @@ describe("② les écrans, clé AN", () => {
 describe("③ gardes", () => {
   const DATEIEN = ["src/modules/chat/components/DispoPosteingang.jsx", "src/modules/datencenter/components/DatencenterDossiers.jsx",
     "src/modules/datencenter/components/DatencenterView.jsx", "src/modules/ln/components/LnDossier.jsx", "src/modules/dispoteam/komm/KommTeam.jsx"];
-  const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen|jahrStelle\(|jahrStelle \}/;   // + fix:datum_jjjj_1222 (P4b, ordre COORD2 22.12 : TT.MM.JJJJ passe avant le gel)
+  const TRAEGT = /leerText\(|auditQuellen\(|dossierAudit3An\(|dossierAudit3_1219\.js|nichtGelesen|jahrStelle\(|jahrStelle \}|quellenNamen/;   // C2-ROLLEN16 (23.12) : les sources non lues par leur nom   // + fix:datum_jjjj_1222 (P4b, ordre COORD2 22.12 : TT.MM.JJJJ passe avant le gel)
   for (const p of DATEIEN) {
     it(`${p.split("/").pop()} : même nombre de lignes que ${BASIS}, chaque ligne changée porte la clé`, () => {
       const a = amBasis(p).split("\n"), n = lies(p).split("\n");
@@ -111,7 +111,7 @@ describe("③ gardes", () => {
     // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2) : un fichier changé n'est admis que si, ses compléments nommés retirés, il est la base à l'octet
     // 22.12.2026 : `--diff-filter=a` laisse de côté les fichiers NEUFS (plan1222/profile/MeinZwilling.jsx porte par hasard un nom épinglé, il n'existe pas à la base).
     // planspiel:fassung_1223 (ordre du Chef 23.12. ; AUS : le bouton rend null) : LISTE FERMÉE des deux compléments de PlanspielTor.jsx ; tout autre écart reste rouge.
-    const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];
+    const TOR_FASSUNG = [[" import { FassungKnopf } from \"./fassungKnopf1223.jsx\";   /* FASSUNG 1223 (planspiel:fassung_1223 ; AUS : null, rien) */", ""], ["<FassungKnopf profil={profil} />{/* FASSUNG 1223 */}", ""]];   // « Leitwerk » (le nouveau nom, 23.12) est nommé une seule fois : _komplemente.js
     const ohneFassung = (t, f) => (f.endsWith("/PlanspielTor.jsx") ? TOR_FASSUNG.reduce((x, [neu, alt]) => { expect(x.split(neu).length, neu).toBe(2); return x.replace(neu, alt); }, t) : t);
     // PlanspielTor.jsx et ZwillingModulBand.jsx (22.12, clés AUS) : leurs compléments sont dans la même liste fermée, _komplemente.js (vorParcours).
     expect(out.split("\n").filter(Boolean).filter((f) => ohneReiterEmoji(vorParcours(f, ohneFassung(lies(f), f)), f) !== amBasis(f)).join("\n")).toBe("");

@@ -217,7 +217,7 @@
     [
      346,
      530,
-     "autoTodos bâtit les brouillons (LN zuordnen, Tankbeleg fehlt, Dokument läuft ab, Rechnung fehlt, Kraftstoff-Anfrage unbearbeitet, Kosten-Anomalie → statistiker, Schichten nicht bestätigt) ; neueVorschlaege dédoublonne par clé/réf ; vorschlaegeFuer (sonder.vorschlaege_alle) ; selbstTodo normalise la tâche perso. Pure, aucune écriture."
+     "autoTodos bâtit les brouillons (LN zuordnen, Tankbeleg fehlt, Dokument läuft ab, Rechnung fehlt, Kraftstoff-Anfrage unbearbeitet, Kosten-Anomalie → statistiker, Schichten nicht bestätigt) ; neueVorschlaege dédoublonne par clé/réf ; vorschlaegeFuer (sonder.vorschlaege_alle) ; selbstTodo normalise la tâche perso. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      531,
@@ -232,7 +232,7 @@
     [
      1,
      186,
-     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "BerichtBox : useBerichtErsatz (tagesbericht:modul, lecture tagesberichtRepository à la demande) ; senden → ko.berichtSpeichern (l.121, state:koordination.berichte, clientRequestId) après berichtFehler ; « Meine Berichte » ; berichtAnlageEntfernen (l.173) archive une pièce. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -242,7 +242,7 @@
     [
      311,
      465,
-     "useVorschlaege : radar (Leitstand, Verwaltung, Unbestätigt, LN, Rechnung, Kosten) → autoTodos → vorratRuheVorschlaege → vorschlaegeFuer(drole) → neueVorschlaege ; Nachrichten : todoNachricht (l.403) vide le champ seulement si l'envoi passe ; aufgabeLoeschenMitFrage : boîte frage avec motif obligatoire avant loeschen (l.462). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "useVorschlaege : radar (Leitstand, Verwaltung, Unbestätigt, LN, Rechnung, Kosten) → autoTodos → vorratRuheVorschlaege → vorschlaegeFuer(drole) → neueVorschlaege ; Nachrichten : todoNachricht (l.403) vide le champ seulement si l'envoi passe ; aufgabeLoeschenMitFrage : boîte frage avec motif obligatoire avant loeschen (l.462). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      466,
@@ -307,12 +307,12 @@
     [
      820,
      919,
-     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      920,
      1219,
-     "Suite : Vertrag, Vorschlag, Woche, Zahlung, Ziel (gemeldet/unzureichend), aufgabe_unzureichend, zugriff_verweigert, codes de retour (ronde 6/7), formes historiques à espace et leurs formes soulignées, verlauf_archiv_grenze_ueberschritten, Unterkunft-Entscheidung. Pure."
+     "Suite : Vertrag, Vorschlag, Woche, Zahlung, Ziel (gemeldet/unzureichend), aufgabe_unzureichend, zugriff_verweigert, codes de retour (ronde 6/7), formes historiques à espace et leurs formes soulignées, verlauf_archiv_grenze_ueberschritten, Unterkunft-Entscheidung. Pure. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1220,

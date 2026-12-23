@@ -66,7 +66,7 @@ import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effiz
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
 import { useFuhrpark } from "../hooks.js"; import TeamFahrzeugeAnsicht from "./TeamFahrzeugeAnsicht.jsx";   // 13.11 (chef-39 …wam1) : l'écran fzteam voyage dans CE chunk — pas de fichier neuf (borne sw.js 140)
-import { darfFuhrparkSchreiben } from "../../../lib/roles.js";
+import { darfFuhrparkSchreiben } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { fzDeepLink } from "../../../lib/qr.js";
 import { druckeQrEtiketten } from "../../../components/QrCode.jsx";
@@ -2338,7 +2338,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
   return (
     <div>{kopf}
       <div className="hint" style={{ marginBottom: 8 }}>
-        {fzI("👁")}{tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")}
+        {fzI("👁")}{tt("Nur-Lese-Zugriff: Du siehst den kompletten Fuhrpark, kannst aber nichts ändern.")} {werSchreibt("fuhrpark", schreibRechte)}
       </div>
       <NurLesenKontext.Provider value={true}><fieldset disabled title={tt("Nur-Lese-Zugriff: Ändern ist für dein Profil gesperrt")} style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
         {inhalt}

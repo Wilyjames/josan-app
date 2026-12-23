@@ -41,7 +41,7 @@ export default function ReglerMatrixZiele({ profil = "", plan = undefined, jetzt
           <li key={x.id} data-ziel={x.id} data-messbar={x.messbar ? "ja" : "nein"}>
             <span>{tt(x.text)}</span>
             <small>{x.messbar ? `${tt("Quelle")}: ${x.quellen.map((q) => tt(q)).join(", ")}` : tt("noch nicht messbar")}</small>
-            {x.soll != null ? <small data-soll-herkunft={x.herkunft === "Leitung" ? "leitung" : "start"}>{tt("Soll")}: {x.soll > 0 ? `${tt("höchstens")} ${x.soll} ${tt(x.soll === 1 ? "offener Fall" : "offene Fälle")}` : tt("kein offener Fall")} · {tt(x.herkunft === "Leitung" ? "von der Leitung" : "Startwert")}</small> : null}
+            {x.soll != null ? <small data-soll-herkunft={x.herkunft === "Leitung" ? "leitung" : x.herkunft === "Standardwert" ? "standard" : "start"}>{tt("Soll")}: {x.soll > 0 ? `${tt("höchstens")} ${x.soll} ${tt(x.soll === 1 ? "offener Fall" : "offene Fälle")}` : tt("kein offener Fall")} · {tt(x.herkunft === "Leitung" ? "von der Leitung" : x.herkunft === "Standardwert" ? "Standardwert" : "Startwert")}</small> : null}
           </li>
         ))}
       </ul>

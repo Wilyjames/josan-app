@@ -98,7 +98,7 @@ import { clean, namensSchluessel } from "./format.js";
 import { funktionsCode, funktionsKuerzel, normFunktion } from "./funktionen.js";
 import { FUNKTION_SCHEIN, qualifikationFuer } from "./planungsAssistent.js";
 import { vorschauHorizont } from "./vorschauAblauf.js";
-import { maPlanbar } from "../modules/verwaltung/logic.js"; import { ohneFunktionUndTitel } from "../modules/verwaltung/sperreFrage1223.js"; import { medizinLage } from "../modules/verwaltung/medizinUrteil.js"; import { verwaltungLesestand } from "../modules/verwaltung/leseFehlerUrteil.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
+import { maPlanbar } from "../modules/verwaltung/logic.js"; import { medizinLage } from "../modules/verwaltung/medizinUrteil.js"; import { ohneFunktionUndTitel } from "../modules/verwaltung/sperreFrage1223.js"; import { verwaltungLesestand } from "../modules/verwaltung/leseFehlerUrteil.js"; import { hfAbdeckungAn, nurNichtGeprueft, scheinLage } from "./hotfixAbdeckung1214.js"; import { paarAn, tageGemeinsam } from "./zwilling/paar1215.js";
 import { abwesenheitAm, schulungAm } from "../modules/einsatzsteuerung/logic.js";
 import { gehoertZuProjekt } from "../modules/projekte/logic.js";
 

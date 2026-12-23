@@ -2072,7 +2072,7 @@
     "ou": "src/modules/statistik/components/Wirtschaft.jsx:203"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/components/Wirtschaft.jsx:203 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:206)",
+    "heute": "src/modules/statistik/components/Wirtschaft.jsx:203 (beitragsRangliste au rendu) ; le Leitstand du statistiker lit les Befunde ouverts (src/modules/zwillingRegler/leitstand/ziele.js:207)",
     "brancher": "calculer beitragsRangliste côté serveur et signaler un Beitrag bestätigt non suivi d'un Befund"
    },
    "signal_aus": [

@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { MODULE, MODULE_PLANUNG, MODULE_TERRAIN, TECHNISCH, darf } from "../module.js";
-import { portenBauen, NichtGelesen, teilen, torAbwarten } from "../quellen.js";
+import { KANN_FEHLEN, portenBauen, NichtGelesen, teilen, torAbwarten } from "../quellen.js";
 import { vereinen, heuteBefund, abwesenheitVorschau, zeitMeldungBefund } from "../befunde.js";
 import { HEUTE, JETZT, bankPorten, welt } from "./_welt.js";
 
@@ -49,11 +49,18 @@ describe("K1 · nicht gelesen, droits", () => {
     expect(gelesen).toBe(0); expect(MODULE.filter((m) => darf(m, { profil: "mitarbeiter" }))).toHaveLength(0);
     expect(darf(MODULE.find((m) => m.id === "arbeitsunfall"), { profil: "einsatzleiter" })).toBe(false);
   });
-  it("les portes réelles : une clé tombée lève, une clé vide est « rien », la lecture est partagée puis relue après un échec", async () => {
-    let n = 0, gefallen = true; const p = portenBauen({ stand: async () => { n++; return gefallen ? { wert: null, gefallen: "x" } : { wert: null, gefallen: null }; } });
+  it("les portes réelles : une clé tombée ou absente lève, une vraie liste vide est « rien », la lecture est partagée puis relue après un échec", async () => {
+    let n = 0, gefallen = true; const p = portenBauen({ stand: async () => { n++; return gefallen ? { wert: null, gefallen: "x" } : { wert: [], gefallen: null }; } });
     await expect(p.antraege()).rejects.toBeInstanceOf(NichtGelesen); gefallen = false;
     expect(await p.antraege()).toEqual([]); await p.antraege(); expect(n).toBe(2);
     let t = 0; const g = teilen({ jetzt: () => t, ms: 10 }); let r = 0; await g.lesen("a", () => ++r); t = 5; await g.lesen("a", () => ++r); t = 20; await g.lesen("a", () => ++r); expect(r).toBe(2);
+  });
+  it("une clé absente (jamais écrite, ou refusée à ce profil) est « nicht gelesen », jamais une liste vide ; quatre saisies facultatives peuvent manquer", async () => {
+    const p = portenBauen({ stand: async () => ({ wert: null, gefallen: null }) });
+    for (const k of ["qualis", "antraege", "msgs", "sonstige", "stammdaten", "verwaltung", "ln", "ist", "durchfuehrung", "conf2", "wa"]) await expect(p[k](), k).rejects.toBeInstanceOf(NichtGelesen);
+    for (const k of ["conf", "erinner", "verf", "anwesen"]) expect([k, await p[k]()]).toEqual([k, {}]);
+    expect(KANN_FEHLEN).toHaveLength(4);
+    const b = await lauf("einsatzsteuerung", { porten: bankPorten(welt(), { faellt: ["qualis"] }) }); expect(b.ruhig).toBe(false); expect(JSON.stringify(b)).toMatch(/Abdeckung/);
   });
   it("aucune écriture : le code n'appelle que des lectures", () => { for (const d of ["module.js", "quellen.js", "befunde.js"]) expect(readFileSync(path.join(hier, d), "utf8").replace(/\/\/.*$/gm, "")).not.toMatch(/sSet|\.insert\(|\.update\(|\.upsert\(|speichern|senden\(|logEreignis/); });
 });

@@ -74,14 +74,14 @@ describe("③ les maillons", () => {
   });
   it("Dokumente : la pièce qui expire et la Schicht qu'il perdrait ; déjà échue ; à signer ; Aushänge", () => {
     const bald = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Sehtest G25", bis: "2026-12-20", schichtTage: ["2026-12-21"], sperrt: true }], unterschreiben: 0, aushaenge: 0 } });
-    expect(g(bald, "dokumente")).toMatchObject({ wert: "Sehtest G25 läuft am 20.12. ab — sonst fällt deine Schicht am Mo 21.12. weg", stand: "gefahr" });
+    expect(g(bald, "dokumente")).toMatchObject({ wert: "Sehtest G25 läuft am 20.12.2026 ab — sonst fällt deine Schicht am Mo 21.12. weg", stand: "gefahr" });
     const vorbei = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Sehtest G25", bis: "2026-12-12", schichtTage: ["2026-12-14", "2026-12-15"], sperrt: true }], unterschreiben: 2, aushaenge: 1 } });
-    expect(g(vorbei, "dokumente").wert).toBe("Sehtest G25 ist am 12.12. abgelaufen — deine Schicht am Mo 14.12. fällt weg (und 1 weitere Schicht) · 2 zum Unterschreiben · 1 Aushang zu lesen");
+    expect(g(vorbei, "dokumente").wert).toBe("Sehtest G25 ist am 12.12.2026 abgelaufen — deine Schicht am Mo 14.12. fällt weg (und 1 weitere Schicht) · 2 zum Unterschreiben · 1 Aushang zu lesen");
     // 23.12. (ohne Sperre kein Blockieren) : la même pièce sans Sperre activée est un rappel
     const nurErinnerung = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Sehtest G25", bis: "2026-12-12", schichtTage: ["2026-12-14"] }], unterschreiben: 0, aushaenge: 0 } });
-    expect(g(nurErinnerung, "dokumente")).toMatchObject({ wert: "Sehtest G25 ist am 12.12. abgelaufen — deine Schicht bleibt geplant", stand: "warn" });
+    expect(g(nurErinnerung, "dokumente")).toMatchObject({ wert: "Sehtest G25 ist am 12.12.2026 abgelaufen — deine Schicht bleibt geplant", stand: "warn" });
     const ohneSchicht = maKette({ ...GUT, dokumente: { ablauf: [{ name: "Erste Hilfe", bis: "2027-01-31", schichtTage: [] }], unterschreiben: 0, aushaenge: 2 } });
-    expect(g(ohneSchicht, "dokumente")).toMatchObject({ wert: "Erste Hilfe läuft am 31.01. ab · 2 Aushänge zu lesen", stand: "warn" });
+    expect(g(ohneSchicht, "dokumente")).toMatchObject({ wert: "Erste Hilfe läuft am 31.01.2027 ab · 2 Aushänge zu lesen", stand: "warn" });
   });
 });
 
@@ -100,8 +100,8 @@ describe("④ ⑤ les mots et la carte", () => {
     // passe avant la signature de « Für dich » ; sa porte est la page Nachweise du Profil.
     const h = renderToStaticMarkup(createElement(DeinStandKetteKarte, { kette: maKette(VOLL), jetzt: { verb: "Dokumente zur Unterschrift", zahl: 2, sub: "LN BS-021", tuer: () => {} }, tueren: { profil: () => {} } }));
     expect(text(h)).toBe("Dein Stand für Mo 14.12. Schicht Mo 14.12. · 07:00 · Karlsruhe Gbf Fahrt bitte prüfen Du fährst · KA-JS 214 · Führerschein läuft in 9 Tagen ab "
-      + "Unterkunft Pension Muster · bis Mi 16.12. Material Für die Schicht: Warnweste Dokumente dringend Sehtest G25 ist am 12.12. abgelaufen — deine Schicht am Mo 14.12. fällt weg · 2 zum Unterschreiben · 1 Aushang zu lesen "
-      + "Als Nächstes Sehtest G25 erneuern Ist am 12.12. abgelaufen — deine Schicht am Mo 14.12. fällt weg Nachweise öffnen");
+      + "Unterkunft Pension Muster · bis Mi 16.12. Material Für die Schicht: Warnweste Dokumente dringend Sehtest G25 ist am 12.12.2026 abgelaufen — deine Schicht am Mo 14.12. fällt weg · 2 zum Unterschreiben · 1 Aushang zu lesen "
+      + "Als Nächstes Sehtest G25 erneuern Ist am 12.12.2026 abgelaufen — deine Schicht am Mo 14.12. fällt weg Nachweise öffnen");
     expect((h.match(/class="zp-st" data-stand=/g) || []).length).toBe(5);
     expect(h).toContain('data-geste="dein-stand.jetzt"');
     expect(renderToStaticMarkup(createElement(DeinStandKetteKarte, { kette: maKette(VOLL), nurLesen: true }))).toBe("");

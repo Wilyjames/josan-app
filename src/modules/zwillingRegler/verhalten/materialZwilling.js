@@ -60,8 +60,8 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
   const zeilen = [];
   let unter = 0, bald = 0;
   if (!nurRueckgaben) for (const a of Array.isArray(inventar) ? inventar : []) {
-    if (!a || a.mindest == null || a.mindest === "" || !Number.isFinite(+a.verfuegbar)) continue;
-    const mindest = +a.mindest, verf = +a.verfuegbar;
+    if (!a || ((a.mindest == null || a.mindest === "") && a.mindestStandard == null) || !Number.isFinite(+a.verfuegbar)) continue;
+    const mindest = +(a.mindest || a.mindestStandard || 0), verf = +a.verfuegbar;
     const rate = tagesVerbrauch(a.id, bewegungen, heute) * pf.faktor;
     const warum = [`${zahl(rate)} ${a.einheit || "Stück"} pro Tag erwartet (Verbrauch der letzten 8 Wochen${pf.vor ? `, Plan der nächsten 14 Tage ×${zahl(pf.faktor)}` : ""})`];
     if (verf < mindest) {

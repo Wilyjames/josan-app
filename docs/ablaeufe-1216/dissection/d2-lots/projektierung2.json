@@ -87,12 +87,12 @@
    ]
   },
   "src/modules/projektierung/components/RegelwerkEditor.jsx": {
-   "lignes": 173,
+   "lignes": 180,
    "tranches": [
     [
      1,
-     173,
-     "Éditeur des Rechenregeln de la maison : fonctions pures (wertPruefen bornes min/max/werte, entwurfSetzen, aenderungen, speicherSperre exigeant droit+changement+motif) ; brouillon local ; boutons « Rechenregeln speichern » → onSpeichern(stand, grund) et « Alle Regeln auf Standard zurücksetzen » → onZuruecksetzen(grund) du parent (regelwerkSpeichern/Zuruecksetzen) ; darfAendern = Boolean(akteur) seulement."
+     180,
+     "Éditeur des Rechenregeln de la maison : fonctions pures (wertPruefen bornes min/max/werte, entwurfSetzen, aenderungen, speicherSperre exigeant droit+changement+motif) ; brouillon local ; boutons « Rechenregeln speichern » → onSpeichern(stand, grund) et « Alle Regeln auf Standard zurücksetzen » → onZuruecksetzen(grund) du parent (regelwerkSpeichern/Zuruecksetzen) ; darfAendern = Boolean(akteur) seulement. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

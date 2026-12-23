@@ -298,13 +298,14 @@ const DYNAMISCHE_STELLEN = [
   "modules/planspiel1215/host/planspiel.gen.js  BLICK_SPEICHER",
   // 23.12.2026 (h96) : AN_MARKE et ABLAGE sont des constantes de geste/vertrag.js et regeln/vertrag.js (« josan-planspiel-geste », « …-geste-an »,
   //  « josan-planspiel-einstellen-an »), préfixes admis ; valeurs : « 1 », ou les identifiants d'un choix, pris une fois — lu, sain.
-  "modules/planspielFassung/geste/GesteEmpfang.jsx  AN_MARKE",
   "modules/planspielFassung/geste/vertrag.js  ABLAGE",
-  // 23.12.2026 (0929b54b349, le moteur du Planspiel dans un Worker) : `speicherVon(s)` lit `s.getItem(k)` pour des clés qu'il vient d'énumérer
-  //  dans le même magasin, filtrées par la liste fermée SPEICHER du fichier ; `leihen` ne pose ou ne retire que ces noms-là, et dans la mémoire
-  //  du Worker (jamais localStorage : un Worker n'en a pas). Aucun nom neuf — lu, sain.
+  // 23.12.2026 (h96f) : `leihen` ne tourne que dans le Worker du Planspiel, dont le « localStorage » est une doublure en mémoire (arbeiter/huelle.js) ; ses `k`
+  //  viennent de la liste nommée SPEICHER du même fichier, prêtées par l'hôte. Rien n'est écrit sur l'appareil — lu, sain.
   "modules/planspielFassung/host/leihe.js  k",
-  "modules/planspielFassung/regeln/EinstellenEmpfang.jsx  AN_MARKE",
+  // 23.12.2026 (ligne 15) : MARKE est la constante « josan-planspiel-josan-an » de josanStadt/vertrag.js, préfixe admis, valeur « 1 », retirée en quittant — lu, sain.
+  "modules/planspielFassung/josanStadt/anschluss.js  MARKE",
+  "modules/planspielFassung/projekt/ProjektEmpfang.jsx  AN_MARKE",   // 23.12 (h97b) : constante de projekt/vertrag.js, « josan-planspiel-projekt-an »
+  "modules/planspielFassung/rechte/planspielRechte.js  marke",
   "modules/projektierung/faTelefon.js  k",
   // 23.12.2026 (h96h) : `k` est une des deux marques nommées juste au-dessus (DATEI_MARKEN), lues seulement, dans le sessionStorage de cet onglet — lu, sain.
   "modules/pwa/rueckkehr.js  k",

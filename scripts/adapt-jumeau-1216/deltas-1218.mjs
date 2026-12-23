@@ -10,7 +10,6 @@
 //    auch master) : le catalogue du code a UN Ablauf et UN pas de plus que 20261216400000 (en prod). Le champ `dazu` liste les lignes
 //    que le code a et que le fichier posé n'a pas ; le générateur de la migration posée les RETIRE du catalogue du code, la migration
 //    delta les INSÈRE. Une migration delta n'écrit jamais une clé.
-//  · 20261223652000 (AJOUT, « dazu », 23.12.2026) : D2 range « Art des Auftrags und Vertragspriorität setzen » au pas 7 de « Projekt aufsetzen ».
 // ============================================================
 export const DELTAS_1218 = Object.freeze([
   Object.freeze({
@@ -30,12 +29,12 @@ export const DELTAS_1218 = Object.freeze([
     dazu: Object.freeze([Object.freeze({ ablaufGanz: true,
       zeile: Object.freeze({ ablauf_id: "d6_v2_lernen_lektion_entscheiden", ablauf_name: "Lektion aus dem Dossier übernehmen oder ablehnen", nr: 1, titel: "Lektion übernehmen oder ablehnen", profil: "chefin", auch: Object.freeze(["master"]), frist_werktage: null }) })]),
   }),
+  // C2-REGISTRE 23.12 : la saisie « Art des Auftrags / Vertragspriorität » (projekte/vertragsdaten.js) est le pas 7 de « Projekt aufsetzen » dans le code
   Object.freeze({
-    migration: "20261223652000_jumeau_katalog_vertragsdaten_1223",
+    migration: "20261223181000_jumeau_katalog_vertragsdaten",
     renvois: Object.freeze([]),
     weg: Object.freeze([]),
     zeilen: Object.freeze([]),
-    // l'Ablauf existe déjà dans le fichier posé : un pas de plus, aucun Ablauf de plus (ablaufGanz : false)
     dazu: Object.freeze([Object.freeze({ ablaufGanz: false,
       zeile: Object.freeze({ ablauf_id: "projekte_ablauf_projekt_aufsetzen", ablauf_name: "Projekt aufsetzen: anlegen, Baustellen zuordnen, Soll, Preise, Machbarkeit", nr: 7, titel: "Art des Auftrags und Vertragspriorität setzen", profil: "projektmanager", auch: Object.freeze(["master", "chefin"]), frist_werktage: null }) })]),
   }),

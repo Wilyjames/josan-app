@@ -104,6 +104,7 @@ export const SCHALTER = Object.freeze({
   chatEreignis: "zwilling:chat_ereignis_1219",
   ereignisStart: "n3:q2_reste_1213",
   nurRecht: "entscheidungen:nur_recht",
+  werKann: "fix:aufgabe_wer_kann_1223",
 });
 
 // --- petits outils purs ---------------------------------------------------------------------------------------------
@@ -142,7 +143,8 @@ const liste = (worte) => (worte.length <= 1 ? worte.join("") : `${worte.slice(0,
 // --- les signaux ----------------------------------------------------------------------------------------------------
 
 /** entscheidungen.js#regelDarf, recopié : sans nurRecht ou clé AUS → oui. */
-function regelDarf(r, p, nurRechtEin, rechtOderStandard) {
+function regelDarf(r, p, nurRechtEin, rechtOderStandard, werKannEin = false) {
+  if (werKannEin && r && r.werKann) return rechtOderStandard ? r.werKann.some((x) => rechtOderStandard(x, p, r.werKannFuer) === true) : null;   // C2-ROLLEN16
   if (!nurRechtEin || !r || !r.nurRecht) return true;
   if (!rechtOderStandard) return null;   // le droit ne peut pas être jugé : inconnu
   return rechtOderStandard(r.nurRecht, p, r.nurFuer) === true;
@@ -150,7 +152,7 @@ function regelDarf(r, p, nurRechtEin, rechtOderStandard) {
 
 /** entscheidungen.js#zustandInhaber : ceux qui atteignent l'écran de la règle (le chemin d'hier). null = pas lisible. */
 function zielschirmProfile(regel, q) {
-  const { regelVon, zielFuer, ansichtenVon, rechtOderStandard, nurRechtEin } = q;
+  const { regelVon, zielFuer, ansichtenVon, rechtOderStandard, nurRechtEin, werKannEin } = q;
   if (!regelVon || !zielFuer || !ansichtenVon) return null;
   const r = regelVon(regel);
   if (!r) return null;
@@ -159,7 +161,7 @@ function zielschirmProfile(regel, q) {
     const ziel = zielFuer(regel, p);
     const a = ansichtenVon(p);
     if (!Array.isArray(a) || !ziel || !a.includes(ziel)) continue;
-    const d = regelDarf(r, p, nurRechtEin, rechtOderStandard);
+    const d = regelDarf(r, p, nurRechtEin, rechtOderStandard, werKannEin);
     if (d === null) return null;
     if (d) out.push(p);
   }
@@ -183,7 +185,7 @@ function signalEintrag(regel, q, profil) {
   } else if (kat !== undefined) {
     // entscheidungenNachKatalog : le droit de la règle, puis l'écran — celui de la règle s'il est au menu, sinon la Lage
     // (ZWILLING_HEIM) ; sans l'un ni l'autre, le fait ne lui arrive pas.
-    const darf = (p) => regelDarf(r, p, q.nurRechtEin, q.rechtOderStandard);
+    const darf = (p) => regelDarf(r, p, q.nurRechtEin, q.rechtOderStandard, q.werKannEin);
     const ort = (p) => {
       if (!q.ansichtenVon || !q.zielFuer) return null;
       const a = q.ansichtenVon(p);
@@ -387,6 +389,7 @@ export function lesenSignale(quellen, { profil, heute } = {}) {
     chatEreignisEin: an(karte, SCHALTER.chatEreignis),
     ereignisStartEin: an(karte, SCHALTER.ereignisStart),
     nurRechtEin: an(karte, SCHALTER.nurRecht),
+    werKannEin: an(karte, SCHALTER.werKann),
     regelVon: fn(qs.regelVon),
     zielFuer: fn(qs.zielFuer),
     ansichtenVon: fn(qs.ansichtenVon),

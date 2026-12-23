@@ -16,7 +16,7 @@
    ]
   },
   "src/modules/diagnose/sammler.js": {
-   "lignes": 545,
+   "lignes": 552,
    "tranches": [
     [
      1,
@@ -25,17 +25,17 @@
     ],
     [
      152,
-     272,
-     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     278,
+     "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     273,
-     409,
+     279,
+     415,
      "Importe statistik/logic, roles DISPO_ALLOW, kontenFehler; kostenFuerDiagnose (Baustelle leer nur bei Wirkung direkt), kontenLeseHinweis (Text bei 403 von admin-accounts), rollenFuerDiagnose (nur role disposition), referenzenFuerDiagnose (Fahrzeug-Halter und offene Zuordnungen). Rein lesende Aufbereitung, kein Profil schreibt."
     ],
     [
-     410,
-     545,
+     416,
+     552,
      "meldungenFuerDiagnose (state:notifv2 global), gueltigeZieleFuerDiagnose (dispo, ma:*, dispo:<rolle>, ma:id, konto:id), aktionenFuerDiagnose liest Gate-Sweep-Register AUDIT-Kontrolle, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose waehlt aelteste offene Divergenzmarke mit Berliner Tag und deutscher Grundtext-Uebersetzung. Keine Schreibgeste, kein autonomer Ablauf: Diagnose erkennt Befunde, loest aber kein Signal und keinen Ablauf aus."
     ]
    ]
@@ -231,7 +231,7 @@
     [
      1,
      52,
-     "Simulation des Ersatzes auf dem Zwilling vor dem Ja (nur wenn smart.zwilling_woche an, montiert von ErsatzKetteHost): ersatzSimulieren oder bei q6An simulierenQ6('ersatz') mit simKopie, Dokumente aus useVerwaltung; ErsatzSimulationErgebnis zeigt Konfliktzahl, unsichere und ungelesene Quellen. Schreibt nichts, reine Information (Stufe 1). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Simulation des Ersatzes auf dem Zwilling vor dem Ja (nur wenn smart.zwilling_woche an, montiert von ErsatzKetteHost): ersatzSimulieren oder bei q6An simulierenQ6('ersatz') mit simKopie, Dokumente aus useVerwaltung; ErsatzSimulationErgebnis zeigt Konfliktzahl, unsichere und ungelesene Quellen. Schreibt nichts, reine Information (Stufe 1). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -311,7 +311,7 @@
     [
      1,
      77,
-     "Planspiel-Geste Fristen: pruefen weist Element mit lohn/paie ab (Zeile 31, Schutz Lohn 0), validiert Art/Portee/Einheit, Hebel (zielOhneHebelGrund) und Wert 0<w<=3650; listeNach und probe berechnen mit fristGefunden vorher/nachher ohne zu schreiben; ja prueft darf (reglerRegeln, Leitung) und ruft reglerPorten().fristSetzen -> RPC zwilling_frist_setzen mit Grund 'Regler · Fristen' (Zeile 74). Profil Leitung; Server 42501/22023. Fristen sind Regler fuer frist_cron-Ablaeufe."
+     "Planspiel-Geste Fristen: pruefen weist Element mit lohn/paie ab (Zeile 31, Schutz Lohn 0), validiert Art/Portee/Einheit, Hebel (zielOhneHebelGrund) und Wert 0<w<=3650; listeNach und probe berechnen mit fristGefunden vorher/nachher ohne zu schreiben; ja prueft darf (reglerRegeln, Leitung) und ruft reglerPorten().fristSetzen -> RPC zwilling_frist_setzen mit Grund 'Regler · Fristen' (Zeile 74). Profil Leitung; Server 42501/22023. Fristen sind Regler fuer frist_cron-Ablaeufe. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -331,17 +331,17 @@
     [
      1,
      77,
-     "Planspiel-Geste Netz steuern: pruefen verlangt gelesenen Verlauf, Grund GRUND_MIN..MAX und mindestens eine Aenderung; probe spielt vier Wochen mit simuliereEinstellung (alt/neu, werte+stufen) ohne Schreiben; ja (nur netzLeitung, Leitung master/chefin) verlangt Probe desselben Entwurfs (55000 sonst), ruft steuerungRepository.simulationMelden (RPC netz_steuerung_simulation_melden, Zeile 67) und anwenden (RPC netz_steuerung_anwenden, Zeile 72) mit p_stufen. Setzt die netzSteuerung-Stufen 0-3 als neue Version mit Grund."
+     "Planspiel-Geste Netz steuern: pruefen verlangt gelesenen Verlauf, Grund GRUND_MIN..MAX und mindestens eine Aenderung; probe spielt vier Wochen mit simuliereEinstellung (alt/neu, werte+stufen) ohne Schreiben; ja (nur netzLeitung, Leitung master/chefin) verlangt Probe desselben Entwurfs (55000 sonst), ruft steuerungRepository.simulationMelden (RPC netz_steuerung_simulation_melden, Zeile 67) und anwenden (RPC netz_steuerung_anwenden, Zeile 72) mit p_stufen. Setzt die netzSteuerung-Stufen 0-3 als neue Version mit Grund. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/planspiel1215/gesten/rechte.js": {
-   "lignes": 24,
+   "lignes": 29,
    "tranches": [
     [
      1,
-     24,
-     "LEITUNG = master, chefin (Administrator, Geschaeftsfuehrung); darfRegeln nur wenn Profil in LEITUNG und in profile und Serverrecht rechte[recht] === true; lokalNein liefert lokalen Refus {fehler, code, text, lokal}. Reine Rechtepruefung des Planspiels, Server bleibt Richter."
+     29,
+     "LEITUNG = master, chefin (Administrator, Geschaeftsfuehrung); darfRegeln nur wenn Profil in LEITUNG und in profile und Serverrecht rechte[recht] === true; lokalNein liefert lokalen Refus {fehler, code, text, lokal}. Reine Rechtepruefung des Planspiels, Server bleibt Richter. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -351,7 +351,7 @@
     [
      1,
      59,
-     "Planspiel-Geste Wie selbststaendig (Stufe 1-5 global oder pro Bereich): pruefen sperrt Bereich lohn/paie immer auf Stufe 1 (Zeile 23, Schutz), Stufe 5 nur wenn stufe5An() (Zeile 27), Bereich muss in SELBST_BEREICHE sein; probe zeigt Vorschau aus zwilling_selbststaendigkeit_lesen ohne Schreiben; ja nur Profil chefin mit selbstDarf, ruft selbstPorten().setzen -> RPC zwilling_selbststaendigkeit_setzen (Zeile 56), Server schreibt zwilling_regler_verlauf. Dies ist der zentrale Stufenregler (global/bereich)."
+     "Planspiel-Geste Wie selbststaendig (Stufe 1-5 global oder pro Bereich): pruefen sperrt Bereich lohn/paie immer auf Stufe 1 (Zeile 23, Schutz), Stufe 5 nur wenn stufe5An() (Zeile 27), Bereich muss in SELBST_BEREICHE sein; probe zeigt Vorschau aus zwilling_selbststaendigkeit_lesen ohne Schreiben; ja nur Profil chefin mit selbstDarf, ruft selbstPorten().setzen -> RPC zwilling_selbststaendigkeit_setzen (Zeile 56), Server schreibt zwilling_regler_verlauf. Dies ist der zentrale Stufenregler (global/bereich). · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -361,7 +361,7 @@
     [
      1,
      190,
-     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 20-21); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6 (Zeile 61); ja (76) nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 82). Zielwerte, keine Autonomiestufe. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A2 (planspiel:soll_gesten_1217) — abgeleitetJeBahnhof/alleListe (rein, Regel des Leitstands); alleProbe schreibt nichts; alleJa ruft je Bahnhof denselben Setter leitstandPorten().sollSetzen (RPC zwilling_leitstand_soll_setzen), Halt beim ersten Nein; nie Bahnhof 1 und 6. D5: Geste zwillingRegler.leitstand_soll_setzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "Planspiel-Geste Ziel der Stunden: GESPERRT glied:1 (Vertrag) und glied:6 (Freigabe-Status, Lohn bleibt aussen, Zeile 20-21); pruefen Wertebereich 0<w<=1; zeilenNach/probe berechnen sollJeGliederVoll vorher/nachher fuer Bahnhof 2-7 ohne 6 (Zeile 61); ja (76) nur Leitung mit sollRegeln, ruft leitstandPorten().sollSetzen -> RPC zwilling_leitstand_soll_setzen (Zeile 82). Zielwerte, keine Autonomiestufe. · Nachgelesen 18.12 (Diff seit aebd8d82f0): PLANSPIEL A2 (planspiel:soll_gesten_1217) — abgeleitetJeBahnhof/alleListe (rein, Regel des Leitstands); alleProbe schreibt nichts; alleJa ruft je Bahnhof denselben Setter leitstandPorten().sollSetzen (RPC zwilling_leitstand_soll_setzen), Halt beim ersten Nein; nie Bahnhof 1 und 6. D5: Geste zwillingRegler.leitstand_soll_setzen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -371,7 +371,7 @@
     [
      1,
      61,
-     "Planspiel-Geste Vertretung: pruefen verweigert Profil lohn und Vertretung lohn (Zeile 28, 32, Lohn bleibt aussen), Selbstvertretung, unbekannte Profile; probe liest zwilling_regler_lesen-Matrix und vorschlagFuer, zeigt heute niemand da; ja nur Leitung mit reglerRegeln, ruft vertretungSetzen -> RPC zwilling_vertretung_setzen (Zeile 58). Regelt Weiterleitung von Aufgaben bei Abwesenheit eines Profils."
+     "Planspiel-Geste Vertretung: pruefen verweigert Profil lohn und Vertretung lohn (Zeile 28, 32, Lohn bleibt aussen), Selbstvertretung, unbekannte Profile; probe liest zwilling_regler_lesen-Matrix und vorschlagFuer, zeigt heute niemand da; ja nur Leitung mit reglerRegeln, ruft vertretungSetzen -> RPC zwilling_vertretung_setzen (Zeile 58). Regelt Weiterleitung von Aufgaben bei Abwesenheit eines Profils. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -461,12 +461,12 @@
    ]
   },
   "src/modules/planspiel1215/host/quellen.js": {
-   "lignes": 94,
+   "lignes": 95,
    "tranches": [
     [
      1,
-     94,
-     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : LESER autonomie/modelle et rechteAus.netzLeitung par rechtOderListe1219(\"sonder.vollzugriff\", …) ; VITESSE 4 · 2 (perf:planspiel_vorladen_1219, AUS : jamais appelée) : quellenVorziehen part au clic, la première lecture par défaut (même profil, même jour, < VORGEZOGEN_MS 30 s) reprend la promesse, une fois ; _vorgezogenVergessen pour les bancs. Mêmes lectures, aucune écriture. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     95,
+     "LESER der Planspiel-Stadt: soll (zwilling_soll_lesen), regler (zwilling_regler_lesen), selbst (zwilling_selbststaendigkeit_lesen), meinZwilling, dossiers (ablaufGesten.liste: state:ketten + koordination), modelle nur Leitung (tagesbericht_ablaeufe_lesen) plus LESER_PLUS; quellenLesen parallel mit null bei Fehler, Schalterkarte; rechteAus: sollRegeln/reglerRegeln/selbstDarf aus Serverantwort, netzLeitung = master/chefin lokal (Zeile 64); schritteAus. Rein lesend. · Nachgelesen 18.12 (Diff seit 8cba4a8774): Neuer Leser autonomie: reglerPorten().autonomieLesen() nur für die Leitung; rechteAus.autonomieDarf aus darf_autonomie. Nur Lesen. · Nachgelesen 19.12c (Diff seit 93edc60ba5): fix:rollen_recht_1219 : LESER autonomie/modelle et rechteAus.netzLeitung par rechtOderListe1219(\"sonder.vollzugriff\", …) ; VITESSE 4 · 2 (perf:planspiel_vorladen_1219, AUS : jamais appelée) : quellenVorziehen part au clic, la première lecture par défaut (même profil, même jour, < VORGEZOGEN_MS 30 s) reprend la promesse, une fois ; _vorgezogenVergessen pour les bancs. Mêmes lectures, aucune écriture. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -616,7 +616,7 @@
    ]
   },
   "src/modules/planspiel1215/lesen/geschichten.js": {
-   "lignes": 608,
+   "lignes": 609,
    "tranches": [
     [
      1,
@@ -630,12 +630,12 @@
     ],
     [
      287,
-     426,
-     "faktName, ablaufTeil (Lohn grau, vier_augen beim Funktionstraeger, meldet/startet-Draehte), ablaufGeschichte, erkennenTeil (Lohn handelt nie, Freigabe der Verbindung durch GF aus tagesbericht_draehte_lesen), drahtGeschichte; signalEmpfaenger (geschuetzt -> Zielschirm, sonst Katalogzeile, Recht nurRecht), signalGeschichte: Lohn-Signal grau, sonst Draht oder 'Kein Ablauf verdrahtet' (Zeile 419). Rein lesend. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): KORREKTUR 16.12 — kat (Nummer im Katalog) neben nr (Platz am Schirm); Drähte und Ereignisse werden über schrittKat gepaart. Rein."
+     427,
+     "faktName, ablaufTeil (Lohn grau, vier_augen beim Funktionstraeger, meldet/startet-Draehte), ablaufGeschichte, erkennenTeil (Lohn handelt nie, Freigabe der Verbindung durch GF aus tagesbericht_draehte_lesen), drahtGeschichte; signalEmpfaenger (geschuetzt -> Zielschirm, sonst Katalogzeile, Recht nurRecht), signalGeschichte: Lohn-Signal grau, sonst Draht oder 'Kein Ablauf verdrahtet' (Zeile 419). Rein lesend. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): KORREKTUR 16.12 — kat (Nummer im Katalog) neben nr (Platz am Schirm); Drähte und Ereignisse werden über schrittKat gepaart. Rein. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     427,
-     608,
+     428,
+     609,
      "ketteTeil: Handlungsketten mit Ja pro Schritt, Machbarkeit nie gespielt (435), Lohn grau; ereignisProfile/ereignisGeschichte: Arbeitsunfall direkt an GF, Start nur bei n3:q2_reste_1213 an, START_ZIEL melden oder starten, Lohn-Erstschritt nur mit Ja (485); profilGeschichte/ausfallGeschichte mit Vertretung (eingestellt oder Vorschlag, Leitung setzt ein); Zusammenbau, zusehen-Reihen, durchspielen. Nur Erzaehlung, keine Schreibgeste. · Nachgelesen 18.12 (Diff seit 0da70f4e0c): KORREKTUR 16.12 — kat (Nummer im Katalog) neben nr (Platz am Schirm); Drähte und Ereignisse werden über schrittKat gepaart. Rein."
     ]
    ]

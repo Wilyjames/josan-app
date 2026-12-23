@@ -141,7 +141,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
         antragId: f.antragId, status, grund: grund[f.antragId] || null, akteur,
         drole, schreibRechte,
       });
-      queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+      queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); queryClient.invalidateQueries({ queryKey: ["vertretung"] });
     } catch (e) {
       // Le message de la porte, mot pour mot — « Monat 2026-08 ist
       // abgeschlossen … » nomme LE mois, et un refus muet ferait croire au clic.
@@ -169,7 +169,7 @@ function EinsatzFreigaben({ darfEntscheiden, akteur, drole, toast, schreibRechte
       await verwaltungRepository.einsatzFreigabeZurueckziehen({
         antragId: f.antragId, grund: (a.text || "").trim(), akteur, drole, schreibRechte,
       });
-      queryClient.invalidateQueries({ queryKey: ["verwaltung"] });
+      queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); queryClient.invalidateQueries({ queryKey: ["vertretung"] });
       toast && toast(tt("Entscheidung zurückgenommen — die Freigabe ist wieder offen"));
     } catch (e) {
       toast && toast(tt((e && e.message) || "Zurücknehmen fehlgeschlagen"), "err");

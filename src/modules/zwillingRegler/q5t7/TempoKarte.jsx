@@ -12,7 +12,7 @@ import { dayDate, isoDay } from "../../../lib/dates.js";
 import { schalterAn } from "../../../data/backendFlag.js";
 import { ketteVoll, anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
-import { leitstandPorten, refusText } from "../leitstand/laden.js";
+import { istStandard } from "../eineSeite/sollZieleRein.js"; import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js"; import { eineQuelleAn, engpassEinheitlich, ENGPASS_REGEL } from "../quelle/zahlenQuelle1216.js"; import { chiffresC1217An } from "../../../lib/hotfixChiffresC1217.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
 
 export const q5t7An = () => { try { return schalterAn(Q5_T7_SCHALTER) === true; } catch { return false; } };
@@ -22,7 +22,7 @@ const std = (h) => (h == null ? "—" : `${NF.format(h)} Std.`);
 const pz = (a) => (a == null ? "—" : `${NF.format(Math.round(a * 1000) / 10)} %`);
 const pkt = (p) => (p == null ? "—" : `${p > 0 ? "+" : p < 0 ? "−" : "±"}${NF.format(Math.abs(p))} Pkt.`);
 const isoVonWoche = (w) => { const m = w && w.monday ? dayDate(w.monday, 0) : null; return m ? isoDay(m) : ""; };
-const QUELLE = { leitung: "von der Leitung gesetzt", vertrag: "aus dem Vertrag", gesamt: "aus dem Gesamt-Soll", historie: "aus den besten Wochen", start: "Startwert" };
+const QUELLE = { leitung: "von der Leitung gesetzt", vertrag: "aus dem Vertrag", gesamt: "aus dem Gesamt-Soll", historie: "aus den besten Wochen", start: "Startwert", standard: "Standardwert" };
 const ART = { erstes: "Erstes Gesamt-Soll", anziehen: "Soll anziehen", zuruecknehmen: "Soll zurücknehmen" };
 
 const CSS = `
@@ -62,7 +62,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
     const tempo = monatsTempo(zeilen, { heute });
     const serverSoll = daten.soll ? daten.soll.soll : [];
     const g = (serverSoll || []).find((s) => s && s.ziel === "gesamt" && s.einheit === "anteil");
-    const gesamt = g ? { wert: Number(g.wert), quelle: "leitung" } : null;
+    const gesamt = g ? { wert: Number(g.wert), quelle: istStandard(g) ? "standard" : "leitung" } : null;
     let einsaetze = [], gemessen = null, kette = null;
     if (Array.isArray(daten.weeks)) {
       const f = zeitraumFenster("woche", heute);

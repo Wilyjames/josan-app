@@ -70,7 +70,7 @@ export function zeilePruefen(text, datei = "") {
   if (/<select\b/.test(t)) e.push("R-select");
   for (const m of t.match(/\b\d*\.?\d+px\b/g) || []) if (!/^(?:0*1|1\.0*)px$/.test(m)) { e.push(`R-px ${m}`); break; }
   const s = t.replace(/\bkey:\s*(["'`])[^"'`\n]*\1/g, "key:_").replace(/(["'`])\d+h\1\s*[:\]]/g, "_:").replace(/[!=]==?\s*(["'`])\d+h\1/g, "==_").replace(/(["'`])\d+h\1\s*[!=]==?/g, "_==").replace(/\bk\s*=\s*(["'`])\d+h\1/g, "k=_");
-  if (/["'`>]\s*\d+(?:[,.]\d+)?\s?h\b(?!["'`]\s*[:\]])|\$\{[^}]+\}\s?h\b|\}\s?h\s*</.test(s)) e.push("R-h");
+  if (/["'`>]\s*\d+(?:[,.]\d+)?\s?h\b(?![äöüß])(?!["'`]\s*[:\]])|\$\{[^}]+\}\s?h\b(?![äöüß])|\}\s?h\s*</.test(s)) e.push("R-h");
   if (MOTIF_TEXT.test(t) || MOTIF_KETTE.test(t)) e.push("R-motif");
   if (LOHNBETRAG.test(t) || (MA.test(datei) && /€|\bEUR\b/.test(t))) e.push("R-montant");
   if (/\{[^}]*toISOString\(\)\.slice\(0,\s*10\)[^}]*\}\s*</.test(t)) e.push("R-date");
@@ -84,6 +84,25 @@ export function zeilePruefen(text, datei = "") {
 export const COMPTE1_TEXT = { "src/legacy/App.jsx": ['title={tt("Krankmeldung noch nicht entschieden — nur ein Hinweis, keine Sperre")}'] };
 export const ohneCompte1 = (z, d) => (COMPTE1_TEXT[d] || []).reduce((t, x) => t.replace(x, () => ""), z);
 
+/** 23.12 (h97b) — LA CHOSE, pas le motif d'une personne : un droit, un document, un écran ou une règle qui portent ce mot dans leur nom.
+ *  La règle protège la raison de l'absence de QUELQU'UN ; ces textes n'en disent aucune. Nommés à l'octet, un fichier ; le reste de la
+ *  ligne est jugé comme toujours, et un texte de plus reste rouge. */
+const H = "src/modules/planspiel1215/host/plan1222/heute/";
+export const SACHE_TEXT = {
+  "src/lib/assistent/wissen/fragen/folgen.js": ['"Den Urlaubsanspruch bei jeder Person eintragen."'],
+  [H + "titel1223.js"]: ['"Glocke: Krankmeldung fehlt"', '"Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage": "Krankmeldung ohne AU: Erinnerung nach 3, 7 und 14 Tagen"', '"Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen": "Urlaub oder Ausfall: passenden Ersatz zeigen"'],
+  [H + "worteTitel1223.js"]: ['"Krankmeldung ohne AU — Server-Erinnerungen 3/7/14 Tage": "Krankmeldung ohne Bescheinigung: Erinnerung nach 3, 7 und 14 Tagen"', '"Urlaub oder Ausfall ohne Grund -> Ersatzleute nach Wirkung zeigen": "Urlaub oder Ausfall: beste Ersatzleute zuerst zeigen"', '"Urlaubsanspruch aus der Fiche übernehmen": "Urlaubsanspruch aus der Akte übernehmen"'],
+  // le compte (jours restants), jamais une absence ni sa raison
+  "src/modules/planspiel1215/lesen/innen/modell1222/domaenen/mitarbeiter.js": ['`Urlaub: ${NG}`', '`Urlaub: ${ZU}`', '`Urlaubsanspruch: ${LEER}`', '`Urlaub ${r.jahr}: noch ', '"Urlaubsanspruch eintragen"'],
+  "src/modules/planspielFassung/direkt/form/leerGrund.js": ["'Hierher kommen Krankheit, Panne und Planänderung, sobald sie eingetragen sind.'"],
+  "src/modules/projekte/lnVersand/LnVersandSchirm.jsx": ["Ist die zuständige Person im Urlaub oder krank und die Vertretung auch nicht bereit, sendet das LN-Management. Der genehmigte Urlaub wird von selbst gelesen"],
+  "src/modules/signale1216/signalStandard.js": ['urlaubverw: "Urlaub öffnen"'],
+  // l'écran où l'on décide, la sorte de papier qui attend : sans nom de personne
+  "src/modules/planspiel1215/host/plan1222/hand/handgriffe/buero.js": ['"Urlaub und Krankmeldung werden im Schirm „Anträge“ entschieden, dort wirkt die Entscheidung auch auf den Plan."'],
+  "src/modules/planspiel1215/lesen/innen/modell1222/domaenen/signale.js": ['"Urlaub"], [/krank/i, "Krankmeldung"]'],
+};
+export const ohneSache = (z, d) => (SACHE_TEXT[d] || []).reduce((t, x) => t.replace(x, () => "_"), z);
+
 const STAND = { dateien: [], c2: [], kandidaten: 0 };
 beforeAll(() => {
   STAND.dateien = alleDateien();
@@ -94,7 +113,7 @@ beforeAll(() => {
     STAND.kandidaten += treffer.length;
     if (!treffer.length || !c2.has(d)) continue;
     const autoren = blame(d);
-    for (const [i] of treffer) if (autoren[i] === "COMPTE2") { const e = zeilePruefen(ohneCompte1(zeilen[i], d), d); if (e.length) STAND.c2.push(`${d}:${i + 1} · ${e.join(" ; ")}`); }
+    for (const [i] of treffer) if (autoren[i] === "COMPTE2") { const e = zeilePruefen(ohneSache(ohneCompte1(zeilen[i], d), d), d); if (e.length) STAND.c2.push(`${d}:${i + 1} · ${e.join(" ; ")}`); }
   }
 }, 600000);
 
@@ -121,6 +140,14 @@ describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, l
     }
   });
 
+  it("les choses nommées existent une fois, et n'excusent qu'elles-mêmes", () => {
+    for (const [d, l] of Object.entries(SACHE_TEXT)) {
+      const s = fs.readFileSync(path.join(WURZEL, d), "utf8");
+      for (const x of l) expect(s.split(x).length - 1, x).toBe(1);
+      expect(zeilePruefen(ohneSache(`  a: ${l[0]}, b: "Krank gemeldet"`, d), d), d).toContain("R-motif");
+    }
+  });
+
   it("le patch du compte 1 (besoins/I162) existe et ne touche ni la paie ni un fichier épinglé", () => {
     const p = fs.readFileSync(path.join(WURZEL, PATCH), "utf8");
     const dateien = [...p.matchAll(/^diff --git a\/(\S+) b\//gm)].map((m) => m[1]);
@@ -136,6 +163,7 @@ describe("C2-REGLES-ECRAN-APP · les règles d'écran du Chef sur toute l'app, l
     expect(zeilePruefen(".x{border:1px solid}")).toEqual([]);
     expect(zeilePruefen("  const t = `${n} h`;")).toContain("R-h");
     expect(zeilePruefen("  <b>{fmtH(m)} h</b>")).toContain("R-h");
+    expect(zeilePruefen("  const t = `${n} hängen daran`;")).toEqual([]);   // « \\b » ne connaît pas l'umlaut : « hängen » n'est pas une heure
     expect(zeilePruefen('  if (k === "24h") return 1;')).toEqual([]);
     expect(zeilePruefen('  if (k === "jetzt") k = "24h";')).toEqual([]);
     expect(zeilePruefen("  <span>Krank</span>")).toContain("R-motif");

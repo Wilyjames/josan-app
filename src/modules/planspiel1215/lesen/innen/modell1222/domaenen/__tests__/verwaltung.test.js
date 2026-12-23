@@ -26,9 +26,9 @@ describe("Verwaltung : sind die Nachweise für die Woche gültig?", () => {
     expect(M({ gesperrt: [] })).toMatchObject({ zustand: "offen", stunden: null }); expect(M({ gesperrt: [] }).grund).toContain("kein Sperrgrund"); expect(bed(M({ gesperrt: [] })).woche).toBe("ok");
     expect(M({})).toMatchObject({ zustand: "offen", stunden: null }); expect(M({}).grund).toContain("nicht gelesen"); expect(bed(M({})).woche).toBe("ohne");
   });
-  it("un Pflichtdokument échu bloque, sauf si l'interrupteur général est éteint", () => {
-    const M = (mehr) => von(modell(ein({ personen: [], verwaltung: { typen, dokumente: [D("d1", "m1", "t1", "2026-12-15")], gesperrt: [], ...mehr } })), "dokument:d1").zustand;
-    expect([M({}), M({ sperreAus: true })]).toEqual(["blockiert", "offen"]);
+  it("un Pflichtdokument échu bloque seulement si la porte ferme une Schicht (ordre du Chef 23.12.), jamais si l'interrupteur général est éteint", () => {
+    const M = (mehr) => von(modell(ein({ personen: [], verwaltung: { typen, dokumente: [D("d1", "m1", "t1", "2026-12-15")], ...mehr } })), "dokument:d1").zustand;
+    expect([M({ gesperrt: ZU }), M({ gesperrt: [] }), M({ gesperrt: ZU, sperreAus: true })]).toEqual(["blockiert", "offen", "offen"]);
   });
   it("Austritt dans la semaine avec une Schicht après : bloqué", () => {
     const m = vertrag(modell(ein({ verwaltung: { typen, dokumente: [] }, personen: [{ id: "m1", eintritt: "2020-01-01", austritt: "2026-12-23" }, { id: "m2", eintritt: "2026-12-21", austritt: null }] })));

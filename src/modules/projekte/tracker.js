@@ -186,7 +186,7 @@ export function losTracker(los, { ln, register = [], param, heute = "" } = {}) {
   const lvNetto = positionen.reduce((s, p) => s + p.preis * p.mengeLV, 0);
   const T = L.tracker || {};
   const budgetBasis = istZahl(T.budgetNetto) ? num(T.budgetNetto) : lvNetto;
-  const genehmigtNetto = reg.filter((r) => schluessel(r.status) === "genehmigt").reduce((s, r) => { const p = positionen.find((x) => x.nr === txt(r.nr)); return s + (p ? p.preis * num(r.mengeGenehmigt) : 0); }, 0);
+  const genehmigtNetto = reg.filter((r) => schluessel(r.status) === "genehmigt").reduce((s, r) => { const p = positionen.find((x) => x.nr === txt(r.nr)); return s + (p ? p.preis * num(r.mengeGenehmigt) : num(r.betragFrei)); }, 0);   // betragFrei : Nachtrag genehmigt sans Position (trackerDaten.js)
   const budget = budgetBasis + num(T.ntManuellEur) + genehmigtNetto;
   const bezahltNetto = bezahlt.reduce((s, x) => s + x.rechnungBrutto, 0) / (1 + P.mwst);
   const restNetto = budget - bezahltNetto, restAnteil = budget === 0 ? 0 : restNetto / budget;

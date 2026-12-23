@@ -21,6 +21,7 @@ import { leerKurz } from "./leer.js";
 import { liveSatz } from "./live.js";
 import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
 import { PLANSPIEL_LEITUNG } from "../../schalter.js";
+import { innenModell1222An } from "../../innenW3Lesen1222.js";
 export { leerKurz };
 
 export const INNEN_GRUND_SCHALTER = "fix:planspiel_innen_grund_1222";
@@ -52,6 +53,9 @@ const VON_STADT = Object.freeze({ weeks: "leitstand", schichten: "leitstand", ma
 export const OHNE_QUELLE = Object.freeze({
   "qm.einweisungen": { text: "Dafür gibt es noch keine eigene Liste.", reparatur: "Eine eigene Liste der Einweisungen (Person, Datum, Baustelle, gültig bis) ; aujourd'hui elles ne se déduisent que du Wochenplan." },
 });
+
+/** Le modèle 1222 lit les Einweisungen dans le Wochenplan (host/innenW3Lesen1222.js#einweisungen) : la phrase « noch nicht in der App » n'est vraie que sans lui. */
+const gelesenSeit1222 = (domaene, id, an) => domaene === "qm" && id === "einweisungen" && innenModell1222An(an);
 
 const istObj = (v) => !!v && typeof v === "object" && !Array.isArray(v);
 const txt = (v) => (v == null ? "" : String(v).trim());
@@ -125,8 +129,9 @@ export async function innenHalten(domaene, kette, { basis = {}, rechte = null, p
 const SATZ = { ...GRUND_TEXT, antwort: "Keine Antwort, oder dein Profil darf diese Daten nicht lesen." };
 
 /** L'état d'une source que le modèle dit absente. */
-function zustandVon(domaene, id, g) {
+function zustandVon(domaene, id, g, an) {
   if (g) return g;
+  if (gelesenSeit1222(domaene, id, an)) return zustandVon(domaene, "weeks", null, an);   // C2-SPERRE 23.12 (I.5) : elles se lisent dans le Wochenplan ; ce qui manque est donc le Wochenplan, pas l'app
   if (OHNE_QUELLE[`${domaene}.${id}`]) return { zustand: "keine_quelle", grund: null, gelesenAm: null };
   const stadt = VON_STADT[id];
   if (stadt) { const e = (() => { try { return porten().stadt().find((x) => x && x.quelle === stadt) || null; } catch { return null; } })(); if (e && e.grund) return { zustand: e.zustand === "gehalten" ? "nicht_gelesen" : e.zustand, grund: e.grund, gelesenAm: null }; }
@@ -153,7 +158,7 @@ export function innenGrundDazu(domaene, modell, quellen, { an = schalterAn } = {
   const nichtGelesen = alt.filter((n) => !(live && istObj(n) && n.id === "live")).map((n) => {
     const id = istObj(n) ? n.id : null;
     if (!id || n.text !== `${quelleWort(id)}: nicht gelesen.`) { if (id && id !== "kw" && txt(n.text)) texte.push(txt(n.text)); return n; }   // une phrase déjà écrite par le lecteur reste
-    const z = zustandVon(domaene, id, G[id]);
+    const z = zustandVon(domaene, id, G[id], an);
     quellenGrund[id] = z;
     const text = grundSatz(domaene, id, z);
     texte.push(text);

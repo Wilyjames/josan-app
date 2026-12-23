@@ -10,7 +10,7 @@ import crypto from "node:crypto";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToStaticMarkup as roh } from "react-dom/server"; import { vorJahr } from "./_datumMitJahr1223.js"; const renderToStaticMarkup = (e) => vorJahr(roh(e));
 import AblaufVerwaltung from "../components/AblaufVerwaltung.jsx";
 import NetzVorschlaege from "../components/NetzVorschlaege.jsx";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";

@@ -14,7 +14,7 @@ export const nachtragErfassen = { ...NACHTRAG, art: ART.nachtragErfassen, titel:
     return { projekt: x ? txt(x.name || x.titel || x.nr) || "Projekt" : "", gleiche: na.filter((n) => n.projektId === w.projektId && gleich(n.betreff, w.betreff) && n.status !== "storniert").length };
   },
   pruefen: (w, l) => (!l.projekt ? "Dieses Projekt gibt es nicht mehr." : l.gleiche ? "Zu diesem Projekt gibt es schon einen Nachtrag mit diesem Betreff." : ""),
-  satz: (w, l) => `Neuer Nachtrag « ${w.betreff} » im Projekt ${(l && l.projekt) || "nicht gelesen"}. Er ist erst erfasst, beim Kunden kommt noch nichts an.`,
+  satz: (w, l) => `Neuer Nachtrag „${w.betreff}“ im Projekt ${(l && l.projekt) || "nicht gelesen"}. Er ist erst erfasst, beim Kunden kommt noch nichts an.`,
   betroffen: (w, l) => [l && l.projekt],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: der Nachtrag wird storniert und bleibt im Verlauf sichtbar." },
   async tun(w, l, p) {
@@ -37,9 +37,9 @@ export const nachtragStatus = { ...NACHTRAG, art: ART.nachtragStatus, titel: "Na
     const n = l.find((x) => x.id === w.nachtragId);
     return n ? { betreff: txt(n.betreff) || "Nachtrag", status: n.status, stand: b.wort[n.status] || n.status, neu: b.wort[w.status] || w.status, weg: b.naechste(n.status).includes(w.status) } : { betreff: "", status: "" };
   },
-  pruefen: (w, l) => (!l.betreff ? "Diesen Nachtrag gibt es nicht mehr." : l.status === w.status ? `Der Nachtrag steht schon auf « ${l.stand} ».` : !l.weg ? `Von « ${l.stand} » geht es nicht direkt nach « ${l.neu} ».`
+  pruefen: (w, l) => (!l.betreff ? "Diesen Nachtrag gibt es nicht mehr." : l.status === w.status ? `Der Nachtrag steht schon auf „${l.stand}“.` : !l.weg ? `Von „${l.stand}“ geht es nicht direkt nach „${l.neu}“.`
     : (w.status === "abgelehnt" || w.status === "storniert") && !txt(w.notiz) ? { fehlt: "Bitte einen Grund angeben." } : w.status === "abgerechnet" && !txt(w.rechnungNr) ? { fehlt: "Bitte die Rechnungsnummer angeben." } : ""),
-  satz: (w, l) => `Nachtrag « ${(l && l.betreff) || "nicht gelesen"} »: ${(l && l.stand) || "nicht gelesen"} → ${(l && l.neu) || w.status}.`,
+  satz: (w, l) => `Nachtrag „${(l && l.betreff) || "nicht gelesen"}“: ${(l && l.stand) || "nicht gelesen"} → ${(l && l.neu) || w.status}.`,
   betroffen: (w, l) => [l && l.betreff],
   zurueck: (w, l) => (l && (RUECKWEG[w.status] || {})[l.status] ? { moeglich: true, satz: "Rückgängig möglich: der Nachtrag geht einen Schritt zurück." } : { moeglich: false, satz: "Nicht rückgängig: dieser Schritt hat in der App keinen Rückweg." }),
   async tun(w, l, p) { await bewegen(w.nachtragId, w.status, { notiz: w.notiz || "", rechnungNr: w.rechnungNr || "" }, p); return { merk: (RUECKWEG[w.status] || {})[l.status] ? { status: l.status } : null, schluessel: ["state:nachtraege"] }; },
@@ -54,9 +54,9 @@ export const antrag = { art: ART.antrag, titel: "Antrag entscheiden", bereich: n
     return a ? { typ: a.typ, status: a.status, name: txt(a.name || a.maName), recht: b.darf(p.wer().drole, a.typ) === true } : { typ: "", status: "", name: "", recht: null };
   },
   pruefen(w, l) {
-    if (!l.typ) return { schirm: "Urlaub und Krankmeldung werden im Schirm « Anträge » entschieden, dort wirkt die Entscheidung auch auf den Plan." };
-    if (/vorschuss|lohn/i.test(l.typ)) return { schirm: "Geld an Mitarbeitende wird nur im Schirm « Anträge » entschieden." };
-    if (!["genehmigt", "abgelehnt"].includes(w.status)) return { fehlt: "Bitte « genehmigt » oder « abgelehnt » wählen." };
+    if (!l.typ) return { schirm: "Urlaub und Krankmeldung werden im Schirm „Anträge“ entschieden, dort wirkt die Entscheidung auch auf den Plan." };
+    if (/vorschuss|lohn/i.test(l.typ)) return { schirm: "Geld an Mitarbeitende wird nur im Schirm „Anträge“ entschieden." };
+    if (!["genehmigt", "abgelehnt"].includes(w.status)) return { fehlt: "Bitte „genehmigt“ oder „abgelehnt“ wählen." };
     if (l.status === "genehmigt" || l.status === "abgelehnt") return "Dieser Antrag ist schon entschieden.";
     if (l.recht === false) return { ohneRecht: "Nur die zuständige Stelle entscheidet diesen Antrag." };
     return w.status === "abgelehnt" && !txt(w.notiz) ? { fehlt: "Bitte einen Grund angeben." } : "";
@@ -125,7 +125,7 @@ export const aufgabe = { art: ART.aufgabe, titel: "Aufgabe zuweisen", bereich: "
     return s && Array.isArray(s.todos) ? { gleiche: s.todos.filter((t) => t.status !== "erledigt" && t.besitzerRolle === w.besitzerRolle && gleich(t.titel, w.titel)).length } : null;
   },
   pruefen: (w, l) => (l.gleiche ? "Diese Aufgabe ist schon offen." : ""),
-  satz: (w, l, p) => `${p.profilName(w.besitzerRolle)} bekommt die Aufgabe « ${w.titel} » bis ${datum(w.deadline)}.`,
+  satz: (w, l, p) => `${p.profilName(w.besitzerRolle)} bekommt die Aufgabe „${w.titel}“ bis ${datum(w.deadline)}.`,
   betroffen: (w, l, p) => [p.profilName(w.besitzerRolle)],
   zurueck: { moeglich: true, satz: "Rückgängig möglich: die Aufgabe wird gelöscht." },
   async tun(w, l, p) {
@@ -136,6 +136,6 @@ export const aufgabe = { art: ART.aufgabe, titel: "Aufgabe zuweisen", bereich: "
   ziel: () => ({ view: "todos" }), zielName: "Meine Aufgaben" };
 
 export const lexoffice = { art: ART.lexoffice, titel: "Rechnung an Lexoffice", bereich: null, neu: [],
-  lesen: async () => ({}), pruefen: () => ({ schirm: "Lexoffice läuft nie automatisch: ein Mensch löst es im Schirm « Kosten & Erlöse » aus." }),
+  lesen: async () => ({}), pruefen: () => ({ schirm: "Lexoffice läuft nie automatisch: ein Mensch löst es im Schirm „Kosten & Erlöse“ aus." }),
   satz: () => "Die Rechnung geht von Hand an Lexoffice.", betroffen: () => [], zurueck: { moeglich: false, satz: "Hier wird nichts gesendet." },
   tun: async () => { throw new HandNein("Lexoffice läuft nie automatisch."); }, ziel: () => ({ view: "finanzen" }), zielName: "Kosten & Erlöse" };

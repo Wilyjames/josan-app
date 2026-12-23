@@ -20,7 +20,7 @@ import { tt } from "../../../i18n.js"; import { Suspense } from "react"; import 
 import { frage } from "../../../lib/frage.js";
 import { isoDay, dateLabel, dayDate } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
-import { useMeineTodos } from "../hooks.js";
+import { useMeineTodos } from "../hooks.js"; import { rechnungFehltFuerTodo, useRechnungFehlt } from "../../ln/rechnungFehltStand.js";
 import { useKoordination } from "../../koordination/hooks.js";
 import Kalender from "./Kalender.jsx";
 // 04.09.2026 (16 h 35) — PROPRIETAIRE : « les Ziele fixés doivent être REÇUS par
@@ -309,7 +309,7 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, period
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
 
 // ---------- Auto-Vorschläge live (mêmes anomalies que le cockpit Teamleiter) ----------
-function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
+function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) { const rechnungFehlt = useRechnungFehlt();   // C2-UEBUNG M4 : la liste de la file ; null = clé éteinte
   const lt = useLeitstand({ enabled: true });
   const vw = useVerwaltung();
   const ub = useUnbestaetigt(week, {});
@@ -372,7 +372,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
     }
     const drafts = autoTodos({
       lnOffen, belegeFehlen, dokAblauf,
-      rechnungOffen, anfrageOffen, kostenAnomalie,
+      rechnungOffen: rechnungFehlt === null ? rechnungOffen : rechnungFehltFuerTodo(rechnungFehlt), anfrageOffen, kostenAnomalie,
       // n154, le cas le plus lourd : c etait un NOMBRE (`ub.badge`), donc il
       // n existait AUCUNE date a laquelle s ancrer. Or confirmer une Schicht
       // n a de sens qu AVANT qu elle ait lieu. `ub.zeilen` porte deja les
@@ -382,7 +382,7 @@ function useVorschlaege({ drole, week, lnState, mitarbeiter, todos }) {
     return neueVorschlaege(vorschlaegeFuer(vorratRuheVorschlaege(drafts), drole), todos || []);   // C4 : sans les 5 familles qui doublent la file
   // n154 : `ub.badge` a quitte cette liste avec son usage — la source est
 // desormais `ub.zeilen`, qui porte les Einsatze et donc leurs dates.
-}, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos]);
+}, [lt.anfragen, vw.maDokumente, vw.dokumentTypen, week, lnState, mitarbeiter, ub.zeilen, drole, todos, rechnungFehlt]);
 }
 
 // ============================================================

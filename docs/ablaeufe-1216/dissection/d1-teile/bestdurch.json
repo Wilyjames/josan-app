@@ -519,7 +519,7 @@
           "cible": "state:conf (projiziere, depuis le board Unbestätigt seulement)"
         }
       ],
-      "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
+      "ecran": "AblehnungKorrigieren src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34 (monté dans UnbestaetigtBoard.jsx:795 et DurchfuehrungBoard.jsx:538)",
       "bouton": "↺ Ablehnung korrigieren → ✓ Doch bestätigen",
       "declencheur": "clic",
       "suivants": [
@@ -1511,7 +1511,7 @@
           "geste": "bestaetigung.alleErinnern",
           "profil": "einsatzleiter",
           "ecran": "UnbestaetigtBoard",
-          "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:396)",
+          "frist": "Deadline 24 h nach Planversand (src/modules/bestaetigung/rueck.js:95) ; Eskalation nach Reststunden (src/modules/bestaetigung/versionierung.js:115)",
           "teile": [
             [
               "bestaetigung.alleErinnern"
@@ -1744,7 +1744,7 @@
     {
       "id": "bestaetigung.uhrzeitMarkeQuittieren",
       "appels": [
-        "src/modules/bestaetigung/logic.js:496",
+        "src/modules/bestaetigung/logic.js:497",
         "src/modules/bestaetigung/components/SchichtBestaetigung.jsx:55"
       ],
       "raison": "« Verstanden » sur la marque « Uhrzeit geändert » : mémoire « déjà vu » par appareil (localStorage), préférence d'affichage"
@@ -1879,7 +1879,7 @@
     },
     {
       "ecran": "AblehnungKorrigieren",
-      "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:216",
+      "ou": "src/modules/bestaetigung/components/AblehnungKorrigieren.jsx:34",
       "profils_vue": [
         "master",
         "chefin",

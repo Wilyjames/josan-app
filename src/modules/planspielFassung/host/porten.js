@@ -1,10 +1,10 @@
 // PLANSPIEL-FASSUNG · HÔTE — les pièces réelles de l'hôte (Host.jsx) et de la lecture d'avance (vorlesen.js) ; les bancs donnent les leurs.
+import { lesesicht } from '../direkt/lesesicht.js'
 import { supabase } from '../../../supabase.js'
 import { DROLE_LABEL } from '../../../lib/roles.js'
 import { rechtOderListe1219 } from '../../../lib/rollenRecht1219.js'
 import { alleTeile } from '../direkt/lauf.js'
 import { kontextNeu } from '../direkt/kontext.js'
-import { lesesicht } from '../direkt/lesesicht.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../lib/leseFehler.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { readFromKarte, schalterAn } from '../../../data/backendFlag.js'
