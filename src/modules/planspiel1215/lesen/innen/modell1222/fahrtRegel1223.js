@@ -21,17 +21,27 @@ export function ohneDoppel(fahrten, fg) {
 
 const ort = (x) => txt(x).normalize("NFC").toLowerCase().replace(/\s+/g, " ");
 /** → (ma, tag, schicht) ; schicht = { vorbei, baustelle } (le nom de la Baustelle). Sans Baustelle à comparer, un trajet confirmé compte.
+ *  `plan` = [{ ma, datum, baustelle }], les Schichten du Wochenplan (nom de la Baustelle) : l'app n'écrit qu'UNE Baustelle par trajet, même quand il en sert plusieurs.
+ *   1 · `zielOrt`, le Ziel écrit à part dans « Neue Fahrt », compte comme la Baustelle ;
+ *   2 · une personne prévue le même jour sur deux Baustellen n'a droit qu'à un trajet (« fährt an diesem Tag schon mit ») : il vaut pour les deux ;
+ *   3 · « Nicht optimiert » réunit des Baustellen proches et n'écrit que la première (fahrtAusVorschlag) : une Fahrt écrite à la main vaut pour tous à bord dès
+ *       qu'une autre personne à bord travaille à la Baustelle écrite. Une Fahrgemeinschaft est toujours calculée pour UNE Baustelle : là, le doute reste.
  *  `.zuPruefen(ma, tag, schicht)` : les trajets écrits ce jour-là pour cette personne dont la Baustelle n'est pas celle de la Schicht. */
-export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = null } = {}) {
+export function fahrtRegel({ fahrgemeinschaften = null, fahrten = null, autos = null, plan = null } = {}) {
+  const imPlan = new Set(liste(plan).filter(istObj).map((s) => `${txt(s.ma)}|${isoTag(s.datum)}|${ort(s.baustelle)}`));
   const je = new Map(), fg = liste(fahrgemeinschaften).filter((x) => istObj(x) && FG_ZAEHLT.includes(txt(x.status)));
   for (const f of [...fg, ...ohneDoppel(fahrten, fahrgemeinschaften).filter(istObj)]) for (const m of leuteDerFahrt(f)) { const k = `${m}|${isoTag(f.datum)}`; if (!je.has(k)) je.set(k, []); je.get(k).push(f); }
   const auto = new Set(liste(autos).filter(istObj).map((a) => `${txt(a.ma)}|${isoTag(a.datum)}`));
   const gilt = (ma, tag, vorbei) => (je.get(`${ma}|${tag}`) || []).filter((f) => vorbei || txt(f.status) !== "Beendet");
-  const passt = (f, wo) => (wo ? ort(f.baustelle) === wo : txt(f.status) !== "Beendet");
+  const passt = (f, wo, ma, tag) => {
+    if (!wo) return txt(f.status) !== "Beendet";
+    const orte = [ort(f.baustelle), ort(f.zielOrt)].filter(Boolean), dort = (m) => orte.some((o) => imPlan.has(`${m}|${tag}|${o}`));
+    return orte.includes(wo) || dort(ma) || (!fg.includes(f) && leuteDerFahrt(f).some(dort));
+  };
   const regel = (ma, tag, { vorbei = false, baustelle = null } = {}) => {
     const da = gilt(ma, tag, vorbei), wo = ort(baustelle);
-    return da.some((f) => passt(f, wo)) ? "fahrt" : auto.has(`${ma}|${tag}`) ? "auto" : da.length ? "pruefen" : null;
+    return da.some((f) => passt(f, wo, ma, tag)) ? "fahrt" : auto.has(`${ma}|${tag}`) ? "auto" : da.length ? "pruefen" : null;
   };
-  regel.zuPruefen = (ma, tag, { vorbei = false, baustelle = null } = {}) => gilt(ma, tag, vorbei).filter((f) => !passt(f, ort(baustelle)));
+  regel.zuPruefen = (ma, tag, { vorbei = false, baustelle = null } = {}) => gilt(ma, tag, vorbei).filter((f) => !passt(f, ort(baustelle), ma, tag));
   return regel;
 }
