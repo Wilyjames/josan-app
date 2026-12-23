@@ -4,7 +4,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const karte = vi.hoisted(() => ({ an: true }));
 vi.mock("../../data/backendFlag.js", async (echt) => ({ ...(await echt()), schalterAn: (k) => k === "fix:plan_funkloch_1223" && karte.an }));
 import { schreibFile } from "../schreibfile.js";
-import { funklochNachholen, gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
+import { funklochNachholen, funklochStreitText, gehalteneBasis, planFunklochAnschliessen } from "../planFunkloch.js";
 import { planZusammenfuehren } from "../planMerge.js";
 import { packWeek, unpackWeek, emptyBlock } from "../woche.js";
 
@@ -60,5 +60,9 @@ describe("Seite während der Unterbrechung neu geladen", () => {
     expect(await funklochNachholen(TAG)).toBe(null);   // cette page attend encore elle-même
     vi.resetModules(); const neu = await import("../planFunkloch.js"); neu.planFunklochAnschliessen({ ...anschluss, konto: () => "fremd" }); expect(await neu.funklochNachholen(TAG)).toBe(null);
     neu.planFunklochAnschliessen(anschluss); expect(await neu.funklochNachholen(TAG)).toBe("gesendet"); expect(await neu.funklochNachholen(TAG)).toBe(null); expect(geholt).toEqual([[TAG, "07:00-15:00", "09:00-17:00"]]);
+  });
+  it("même champ des deux côtés : le bandeau nomme le lieu, ma valeur et celle qui est enregistrée", () => {
+    const f = planZusammenfuehren(start(), mit(start(), (d) => { d.uhrzeit = "06:00-14:00"; }), mit(start(), (d) => { d.uhrzeit = "08:00-16:00"; }));
+    expect(funklochStreitText(f.ergebnis, f.konflikte)).toBe("Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. Halle, Do: deine Eingabe „06:00-14:00“ wurde nicht übernommen, gespeichert ist „08:00-16:00“. Bitte im Wochenplan prüfen.");
   });
 });

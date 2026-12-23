@@ -13,7 +13,7 @@ fond remettait l'ancienne à l'écran.
 **Ce que fait la clé** (`src/lib/planFunkloch.js`) : une écriture tombée faute de réseau attend et repart au retour, fusionnée sur la base du moment
 de la saisie. Le travail d'un collègue reste ; le même champ changé des deux côtés ouvre le choix habituel (« Meine behalten / Die andere behalten »).
 Page rechargée ou fermée pendant la coupure : la saisie reste sur l'appareil 24 h, pour le même compte, et part à la prochaine lecture du plan ; si un
-champ se contredit, rien n'est écrit et le bandeau demande l'accord. Un refus du serveur (droit, mois clos) n'est jamais rejoué. Pendant l'attente,
+champ se contredit, la valeur enregistrée reste et le bandeau nomme les deux, jusqu'à « Verstanden ». Un refus du serveur (droit, mois clos) n'est jamais rejoué. Pendant l'attente,
 un double-clic sur « ＋ Schicht » ou « ＋ Baustelle » reste bloqué jusqu'au retour (la même garde qu'aujourd'hui, plus longue).
 
 **Empfehlung: an**

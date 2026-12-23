@@ -12,11 +12,11 @@
 //  La base de fusion est celle du moment de la saisie : une relecture faite entre-temps ne fait pas passer le travail
 //  d'un collègue pour le mien. Même champ des deux côtés : le conflit se montre, comme toujours.
 //  Page rechargée ou fermée pendant la coupure : la saisie ET sa base restent sur l'appareil (24 h, même compte). À la
-//  première lecture de cette semaine, la même fusion ; si un champ se contredit, rien n'est écrit et le dépôt du dernier
-//  souffle demande l'accord (« wartet auf dein OK »), comme aujourd'hui.
+//  première lecture du plan, la même fusion ; si un champ se contredit, la valeur enregistrée reste et le bandeau nomme les
+//  deux (`funklochStreitText`) jusqu'à « Verstanden ».
 // ============================================================
 import { schalterAn } from "../data/backendFlag.js";
-import { istNetzAusfall } from "./netzAusfall.js";
+import { istNetzAusfall } from "./netzAusfall.js"; import { konfliktOrt } from "./planMerge.js";
 
 export const PLAN_FUNKLOCH_SCHALTER = "fix:plan_funkloch_1223";
 export function planFunklochAn() { try { return schalterAn(PLAN_FUNKLOCH_SCHALTER) === true; } catch { return false; } }
@@ -48,6 +48,16 @@ export async function funklochNachholen(tag) {
   finally { laeuft.delete(t); }
 }
 
+const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+/** Ce que le bandeau dit d'une saisie d'avant le rechargement qui contredit ce qui est enregistré. */
+export function funklochStreitText(woche, konflikte) {
+  const wert = (v) => (v == null || v === "" ? "leer" : typeof v === "object" ? "geändert" : `„${v}“`);
+  const teile = konflikte.slice(0, 3).map((k) => {
+    const o = konfliktOrt(k.pfad), b = o.bi != null && woche && woche.blocks ? woche.blocks[o.bi] : null, name = (b && b.titles && b.titles.find((t) => t)) || "";
+    return `${[name, o.d != null ? TAGE[o.d] : ""].filter(Boolean).join(", ") || "Wochenplan"}: deine Eingabe ${wert(k.meins)} wurde nicht übernommen, gespeichert ist ${wert(k.server)}`;
+  });
+  return `Während der Unterbrechung hat noch jemand dieselbe Stelle geändert. ${teile.join(" · ")}${konflikte.length > 3 ? ` · und ${konflikte.length - 3} weitere` : ""}. Bitte im Wochenplan prüfen.`;
+}
 /** Le plan vient d'être lu au serveur : tout ce que l'appareil garde encore, une semaine après l'autre, après le rendu. */
 export function funklochAlleNachholen() { if (!planFunklochAn()) return; const tags = Object.keys(ablage()); if (tags.length) setTimeout(async () => { for (const t of tags) await funklochNachholen(t); }, 0); }
 
