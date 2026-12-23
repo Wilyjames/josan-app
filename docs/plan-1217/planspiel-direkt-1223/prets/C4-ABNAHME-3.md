@@ -447,3 +447,24 @@ Clé `zwilling:nach_planspiel_1223` allumée, 360 × 780, base inventée. Aucun 
 
 Petit point : à 360, dans le LN, « Vorschlag » est coupé « Vorschl / ag: ».
 Non rejoué sur ce sha : clé éteinte, 768 et 1440 ; les 13 autres profils et la liste sont en cours.
+
+### Coupures sur h96k 58eb38969ba, une source à la fois : 157 sources différentes jouées, il en reste
+
+Le banc voit 193 ou 194 sources, dont app_config et profiles laissées de côté. Mes 8 parts se sont recoupées : 157 noms différents, donc environ 35 pas encore joués. Aucun faux « Alles in Ordnung. » ; le banc n'en montre aucun sans panne, ce n'est pas une preuve d'absence.
+
+- **12 sources donnent le même faux zéro** (Zeit : 6 pièces ; Werkstatt : « Noch nicht gebaut »), rien d'autre de faux :
+  - `rpc lohnkosten_je_baustelle`
+  - `rpc netz_leitung_lesen`
+  - `rpc verlauf_gezielt`
+  - `rpc zwilling_auftraege_lesen`
+  - `schluessel state:finanzen`
+  - `schluessel state:kundenkataloge`
+  - `schluessel state:lohnkosten`
+  - `schluessel state:statistik_befunde`
+  - `schluessel state:statistik_entscheidungen`
+  - `schluessel state:statistik_wirtschaftregeln`
+  - `schluessel state:tankbelegzuordnung`
+  - `schluessel state:unterkunft_zahlungen`
+- **25 sources ferment toute la ville**, avec une phrase honnête : « Die Daten für die Stadt sind gerade nicht vollständig lesbar. Es wird gleich noch einmal gelesen. » Rien de faux, mais une petite source suffit (par exemple `state:fahrgemeinschaft_probleme`, `state:wa_ohne`, `verbandbuch_lesen`). À COORD2 de dire si c'est voulu.
+- `role_permissions` : la ville garde la dernière lecture. `tabelle app_state` : pas demandée cette fois.
+- Suite : les sources pas encore jouées et les 12 rouges sont en file sur h97c (d2f77775280). Lu dans le code : la correction de COORD2 y est ; elle n'est ni dans h97a (9c343f137b7), ni dans c4/app-gesamt-1223 @ 6e865f8669b.

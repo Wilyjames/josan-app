@@ -89,6 +89,13 @@ App : planspielFassung 1130 essais, 8 rouges sur h96k avant moi (worker-profil 7
 Page à 1440 : 02 26/26, 07 78/78, 08 95/95. À 390 : seulement les pièces vides, 4 maisons, rien ne dépasse.
 Pas joué : la vraie base, Berlin, l'app montée.
 
+### Chaque nombre dit de quoi il parle, lot 1 (page seule)
+
+- Titres des bâtiments : « 8 stehen still » devient « 8 stehen still, 7 Schichten, 1 Fahrzeug » ou « 50 Schichten warten ». Titres relevés : 199, sans nom : 0. Pareil dans la liste « nach Ursache » et sous la pièce au téléphone.
+- « Geht es auf? 12 offen » devient « 12 Bedingungen, zuerst klären: … ».
+- Reste : les réponses de l'app à « An 13 Stellen », les petits nombres sous les pièces, « seit / Stand » par nombre (aujourd'hui l'heure est dite une fois, en haut).
+- Contrôles à 1440 : 08 95/95, 25-stellen 18/18, 27 38/38 ; 28 478/478 joué juste avant la dernière retouche. 23-stadt 26/28 avec mes données de la veille ; comparaison avec la page d'avant en cours.
+
 ### c4/h96e-tete-1223 @ e971cd3e9a1, repris sur h96k
 
 Huit conflits réglés. Une clé tombée ne touche que les maisons qui en dépendent ; elles gardent la dernière valeur du jour avec son heure ; aucun Fall n'est annoncé disparu. Règle jointe : une photo, un dossier ou une statistique non lus ne ferment pas une maison à la première ouverture, elle nomme le trou. Vient aussi avec : `fix:controlling_jahreslohn_1223`, éteinte.

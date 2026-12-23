@@ -54,3 +54,9 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - **Trouvé par l'épreuve et corrigé** (`teile/a2-szene.js`, `ZIEL`) : sans Wochenplan, « Vom Ziel her » restait pour toujours sur « rechnet ». Il dit maintenant pourquoi il ne calcule pas.
 - **Fichiers d'autres fenêtres touchés** : `teile/a2-szene.js` (une fonction), `teile/b8-verlauf.js` (onglet et détail), `faktdaten.js` (un bloc), `dingkarte.js` (l'ordre d'un bloc).
 - « Änderungen ansehen » : la correction de SEITE tient avec la bande. À 1906, 1440, 1280 et 1024, un bouton posé à cette place ne touche ni nombre, ni outil, ni plaque.
+
+# Point 22 : le doigt sur la carte, tourner le téléphone (même fenêtre)
+- **Le doigt** : rien à corriger. La page n'est jamais plus haute que l'écran ; la carte suit le doigt, et le tableau défile juste après, debout et couché. Mesuré avec des gestes tactiles.
+- **Tourner** : la vue, l'objet ouvert, la maison, la fenêtre et un texte commencé restaient déjà. Ce qui se perdait : l'endroit lu, dans quatre vues sur sept, parce que le texte se coupe autrement. `seite/drehen.js` garde la ligne du haut et la remet en place.
+- **Épreuve** `test-47-drehen.mjs` : 35/41 sans, 41/41 avec (deux des six rouges d'avant venaient de l'épreuve elle-même, qui touchait la barre d'outils). `test-31` 156/156 et `test-30` 8/8 à 390.
+- **Pas prouvé** : tourner un vrai iPhone ou un vrai téléphone Android ; la page dans l'app.
