@@ -1064,7 +1064,16 @@ function berlinVersatz(ms) {
   return alsWaereEsUtc - ms;
 }
 /** L instant du premier moment du jour donne, A BERLIN. */
+const MITTERNACHT = new Map();   // VITESSE 23.12 (Z4) : le même jour rend toujours le même instant ; mesuré 70 à 160 ms par tour de la file
 function berlinMitternacht(jahr, monat, tag) {
+  const k = `${jahr}|${monat}|${tag}`, da = MITTERNACHT.get(k);
+  if (da !== undefined) return da;
+  const ms = berlinMitternachtRechnen(jahr, monat, tag);
+  if (MITTERNACHT.size > 4000) MITTERNACHT.clear();
+  MITTERNACHT.set(k, ms);
+  return ms;
+}
+function berlinMitternachtRechnen(jahr, monat, tag) {
   const grob = Date.UTC(jahr, monat - 1, tag);
   const v1 = berlinVersatz(grob);
   let ms = grob - v1;

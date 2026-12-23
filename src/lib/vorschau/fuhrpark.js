@@ -16,7 +16,7 @@
 // ============================================================
 import { tuevWartungInfo, WARTUNG_WARNUNG, fuehrerscheinStatus, fahrzeugFuerMitarbeiterAm }
   from "../../modules/fuhrpark/logic.js";
-import { allEinsaetzeGemerkt as allEinsaetze, geplanteSchicht } from "../woche.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
+import { allEinsaetzeGemerkt as allEinsaetze, geplanteSchicht } from "../woche.js"; import { wocheBeruehrt } from "../start1223/istWoche.js";   // VITESSE 23.12 (Z4) : une semaine inchangée ne se redéplie plus (cache du 03.11, copie par lecteur)
 import { dayDate, isoDay } from "../dates.js";
 import { gleicherName } from "../format.js";
 
@@ -66,7 +66,7 @@ function bedienteSchichten({ weeks, mitarbeiter, zuordnungen, now }) {
   const heute = isoDay(now);
   const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + fuhrparkHorizontTage()); return isoDay(d); })();   // Q1 #65/#70 : le même horizon que la liste
   const je = new Map();
-  for (const e of allEinsaetze({ weeks })) {
+  for (const e of allEinsaetze({ weeks: weeks.filter((w) => wocheBeruehrt(w, heute, ende)) })) {
     if (!geplanteSchicht(e)) continue;
     const tag = isoDay(dayDate(e.monday, e.tag));
     if (!tag || tag < heute || tag > ende) continue;
@@ -98,7 +98,7 @@ export function fuehrerscheinQuelle({
   const heute = isoDay(now);
   const ende = (() => { const d = new Date(`${heute}T12:00:00`); d.setDate(d.getDate() + fuhrparkHorizontTage("fuehrerschein")); return isoDay(d); })();   // Q1 #65/#70
   const je = new Map();
-  for (const e of allEinsaetze({ weeks })) {
+  for (const e of allEinsaetze({ weeks: weeks.filter((w) => wocheBeruehrt(w, heute, ende)) })) {
     if (!geplanteSchicht(e)) continue;
     const datum = dayDate(e.monday, e.tag);
     const tag = isoDay(datum);

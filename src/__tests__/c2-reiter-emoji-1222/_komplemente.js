@@ -81,6 +81,71 @@ export function ohneBandPlan(text, pfad) {
   if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de planspiel:plan_konzept_1222 (${n.join(", ")})`);
   return BAND_PLAN.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
 }
+// ------------------------------------------------------------
+//  Z4 · 23.12.2026 (calcul au démarrage de l'app ; perf:app_start_spaeter_1223, AUS) — les DOUZE compléments de legacy/App.jsx, mot
+//  pour mot [après, avant] : deux imports en fin de ligne, `useMemo` → `useSpaeter` (AUS : `useMemo`) pour quatre sources du menu, la
+//  semaine sans heure réelle « ok » passée sans être dépliée. Aucune ligne ajoutée. Les douze, chacun UNE fois, ou aucun ; sinon lève.
+//  Même résultat avant / après : src/lib/start1223/__tests__/.
+// ------------------------------------------------------------
+export const START_APP = Object.freeze([
+  [
+    "import { istOkInWoche } from \"../lib/start1223/istWoche.js\";import { useSpaeter } from \"../lib/start1223/spaeter.js\";",
+    ""
+  ],
+  [
+    "const lohnAbrechnungUngesehen=useSpaeter(function*(){",
+    "const lohnAbrechnungUngesehen=useMemo(()=>{"
+  ],
+  [
+    "if(!w)return null;yield;",
+    "if(!w)return null;"
+  ],
+  [
+    "[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2],{leer:null,bereit:!!(zeitbefunde&&ist&&data&&data.weeks)}",
+    "[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2]"
+  ],
+  [
+    "const lohnIstAbweichung=useSpaeter(function*(){",
+    "const lohnIstAbweichung=useMemo(()=>{"
+  ],
+  [
+    "for(const w of wochen){yield;",
+    "for(const w of wochen){"
+  ],
+  [
+    "if(!w||!istOkInWoche(ist,w)||!weekEinsaetze(w)",
+    "if(!w||!weekEinsaetze(w)"
+  ],
+  [
+    "[zeitbefunde,data&&data.weeks,data&&data.stammdaten,anwesen,ist,durchfuehrung,antraege,conf2],{leer:null,bereit:!!(zeitbefunde&&ist&&data&&data.weeks)}",
+    "[zeitbefunde,data&&data.weeks,data&&data.stammdaten,anwesen,ist,durchfuehrung,antraege,conf2]"
+  ],
+  [
+    "const radarMenue=useSpaeter(",
+    "const radarMenue=useMemo("
+  ],
+  [
+    "data.weeks,props.qualis],{wer:drole});",
+    "data.weeks,props.qualis]);"
+  ],
+  [
+    "const pflichtMenue=useSpaeter(",
+    "const pflichtMenue=useMemo("
+  ],
+  [
+    "[drole,vwSchale,data.stammdaten,data.weeks],{wer:drole});",
+    "[drole,vwSchale,data.stammdaten,data.weeks]);"
+  ]
+].map((p) => Object.freeze(p)));
+export function ohneStart(text, pfad) {
+  const t = String(text);
+  if (!norm(pfad).endsWith("src/legacy/App.jsx")) return t;
+  const n = START_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de perf:app_start_spaeter_1223 (${n.join(", ")})`);
+  return START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), t);
+}
+const zeileOhneStart = (zeile, pfad) => (norm(pfad).endsWith("src/legacy/App.jsx") ? START_APP.reduce((x, [neu, alt]) => x.replace(neu, () => alt), String(zeile)) : zeile);
 const RUF = /\{reiterEmoji\("([^"]*)"\)\}/g;
 /** L'hôte nommé par ce chemin (relatif ou absolu), ou null. */
 export function reiterHost(pfad) {
@@ -117,7 +182,7 @@ export function zeileOhneAu82(zeile, pfad) {
  *  complément) → inchangé. Compléments présents mais pas EXACTEMENT ceux de la liste (nombre, ordre, emoji, import) → lève. */
 export function ohneReiterEmoji(text, pfad) {
   const h = reiterHost(pfad);
-  const t = ohneBandPlan(ohneHand(ohneAu82(text, pfad), pfad), pfad);
+  const t = ohneBandPlan(ohneHand(ohneAu82(ohneStart(text, pfad), pfad), pfad), pfad);
   if (!h) return t;
   const rufe = [...t.matchAll(RUF)].map((m) => m[1]);
   const imp = t.split(h.imp).length - 1;
@@ -131,7 +196,7 @@ export function ohneReiterEmoji(text, pfad) {
 export function zeileOhneReiterEmoji(zeile, pfad) {
   const h = reiterHost(pfad);
   if (!h) return au82Host(pfad) ? zeileOhneAu82(zeile, pfad) : zeile;
-  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), zeileOhneAu82(zeile, pfad)).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
+  return HAND.reduce((x, [neu, alt]) => x.replace(neu, () => alt), zeileOhneAu82(zeileOhneStart(zeile, pfad), pfad)).replace(h.imp, "").replace(RUF, (m, e) => (h.reiter.includes(e) ? e : m));
 }
 /** Les compléments au format des listes fermées [neu, alt] (outil K-R8, _komplemente.js) : l'import, puis chaque appel connu,
  *  puis les six compléments AU-8.2 de l'hôte s'il en porte. */
@@ -139,5 +204,5 @@ export function reiterKomplementListe(pfad) {
   const h = reiterHost(pfad);
   const au = (au82Host(pfad) || []).map(([neu, alt]) => [neu, alt]);   // hotfix h93c : les six compléments AU-8.2, même format [neu, alt]
   if (!h) return au;
-  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? LESEJOURNAL_APP.map((k) => [k, ""]) : []), ...au];
+  return [[h.imp, ""], ...[...new Set(h.reiter)].map((e) => [`{reiterEmoji("${e}")}`, e]), ...(norm(pfad).endsWith("src/legacy/App.jsx") ? [...LESEJOURNAL_APP.map((k) => [k, ""]), ...START_APP] : []), ...au];
 }
