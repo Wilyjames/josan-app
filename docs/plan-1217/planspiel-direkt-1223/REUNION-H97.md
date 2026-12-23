@@ -146,3 +146,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 ## 14:45, MA-CSS (CSS-TELEFON)
 - **`c4/css-telefon-1223b` @ c648b94e750 (PRÊT À RELIRE)**, base `c4/ma-tete-1223b` 5d6a295fe04. Forme de l'app du Mitarbeiter, 320 à 1440. Aucune clé, aucune migration. 68 FAIT, 49 MANQUE, donc pas fini. `prets/MA-CSS.md`.
 - **MA-2, lot 2 : `c4/ma-nachweise-1223b` @ ae3b92be617 (PRÊT À RELIRE)**, base c4/ma-tete-1223b @ 5d6a295fe04. Une signature faite sans réseau part enfin de tous les écrans. 36 FAIT, 5 MANQUE. Aucune clé, aucune migration.
+
+## 14:51, C2-EINSTELLEN
+- **`c2/einstellen-1223` @ d4b5192abc6 (PRÊT, cinq lots)**, base c0a636e28fb : K2, K1, K3, C7, W10. Migrations 20261223150000, 150100, 150200, à ajouter à la liste NACH. Edge `ln-mail` pour W10, après 150200. Quatre clés neuves, éteintes : `glocke:weg_ehrlich_1223`, `glocke:alle_profile_1223`, `rollen:vertretung_menue_1223`, `ln:mail_ersatz_lnb_1223`. W10 sur P4 : `prets/C2-EINSTELLEN-w10-sur-p4.diff`. Suite entière pas jouée sur cette tête. `prets/C2-EINSTELLEN.md`.
