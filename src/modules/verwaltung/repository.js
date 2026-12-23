@@ -2109,7 +2109,7 @@ const kv = {
       anspruch: anspruchStandard ? "" : feld("anspruch", bisher.anspruch),
       // Le compteur repris prime sur la saisie : ces jours-là ONT été pris, la
       // fiche du nouvel an ne peut pas les remettre à zéro sans mentir.
-      genommen: ueb.uebernommen
+      genommen: ueb.uebernommen && !(ueb.gewechselt && basis && +basis.jahr === +zielJahr)   // A3 23.12 (R12) : das Formular zeigte schon die Werte des neuen Jahres (`basis.jahr`) — dann gilt die getippte Zahl
         ? ueb.konto.genommen
         : feld("genommen", (ueb.gewechselt ? ueb.konto : bisher).genommen),   // P1 P37 (AN) · 18-H4 : après un passage, la différence saisie − basis s'applique au compte de l'année QUI S'OUVRE
       uebertrag: feld("uebertrag", (ueb.gewechselt ? ueb.konto : bisher).uebertrag), ...(ueb.gewechselt ? { uebertragJahr: ueb.konto.uebertragJahr ?? null } : uebertragJahrFeld(bisher, ueb, feld("uebertrag", bisher.uebertrag))),   // AD-2 : la marque d'année du report suit la bascule, et tombe sur une saisie neuve
