@@ -26,19 +26,19 @@ import { iso } from './protokoll.js'
  * @param o.gibWege   (wege) => void
  * @param o.leseFehler { liste, auf }                         (lib/leseFehler.js)
  * @param o.arbeitet   (bool) => void
- * @param o.inZweiZeiten () => bool                          rien à l'écran : ouvrir la ville d'abord, le reste ensuite (direkt/oeffnen.js)
+ * @param o.inZweiZeiten () => bool | 'wieder' (ou promesse)  rien à l'écran : la ville d'abord, le reste ensuite ; 'wieder' : la dernière lecture y est, les maisons d'abord (direkt/oeffnen.js)
  * @param o.fortschritt (fertig, von) => void                 pendant le premier passage
  */
 /** Tant de clés différentes tombées dans un passage : le serveur ne répond plus. */
 export const WEG_AB = 5
 /** Ce que la page prend pour dessiner la première vague ; la deuxième commence après. */
 export const BILD_MS = 900
-export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, inZweiZeiten = () => false, ...dauer }) {
+export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran = () => {}, gibWege = () => {}, leseFehler = { liste: () => [] }, arbeitet = () => {}, fortschritt = () => {}, inZweiZeiten = () => false, messung = (name, start, end, detail) => performance.measure(name, { start, end, detail }), ...dauer }) {
   let lebt = true, D = null, holt = null, T = [], jetzt = null, stand = null, gesagt = '', gefallen = [], lesung = null, langsam = false, namen = new Set(), kopie = new Set(), offen = []
   const gut = new Map(), zustand = new Map(), wann = new Map()   // gut : nom → dernière bonne valeur ; zustand : Teil → dernier état ; wann : Teil → dernière vraie lecture
   const ruf = (f, x) => { try { f(x) } catch (e) { console.error(e) } }
   // la durée de chaque Teil, dans les mesures du navigateur (Performance › « psf: », « psf1: » pour la première vague) : aucune donnée, seulement un nom et des ms
-  const messen = (e, vor = 'psf:') => { if (e.ms > 0) try { const n = performance.now(); performance.measure(vor + e.name, { start: Math.max(0, n - e.ms), end: n, detail: { stau: e.stau || 0 } }) } catch { /* ancien navigateur */ } }
+  const messen = (e, vor = 'psf:') => { if (e.ms > 0) try { const n = performance.now(); messung(vor + e.name, Math.max(0, n - e.ms), n, { stau: e.stau || 0 }) } catch { /* ancien navigateur */ } }
   const weg = () => kopie.has('*') || kopie.size >= WEG_AB, nennen = () => { const ng = sagen([...zustand.values()], T, wann, gut.get('RECHTE') || null, gut.get('QSTAND') || [], gefallen); return [...ng, ...offen.filter((x) => !ng.some((y) => y.was === x.was))] }
   // offen : entre les deux temps d'une ouverture, ce que la page n'a pas encore. Nommé jusqu'à la fin du second, aussi quand une lecture tombe entre-temps
   const melde = (e, t) => {
@@ -56,7 +56,7 @@ export function antriebNeu({ teile, kontext, gib, gibAusfall = () => {}, gibDran
     if (!lebt) return
     if (!s.eil) gefallen = s.gefallen || []   // la première vague ne sait rien du reste
     // premier temps d'une ouverture : la ville s'ouvre, le reste est nommé « wird gelesen ». Ce n'est ni un état à garder, ni une lecture pour l'autopilote (lesung: null, la page attend la vraie).
-    if (s.erst) { offen = nochOffen(T, s.erst); return ruf(gib, { erst: true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
+    if (s.erst) { offen = nochOffen(T, s.erst, s.wie); return ruf(gib, { erst: s.wie || true, gelesen: s.gelesen, werte: gut, nichtGelesen: nennen(), weg: weg(), lesung: null }) }
     if (!s.gescheitert && !s.eil) offen = []
     if (s.eil) for (const t of T) for (const w of t.liefert) if (s.K.werte.has(w)) { gut.set(w, s.K.werte.get(w)); wann.set(t.name, s.K.zeiten.get(w) ?? wann.get(t.name)) }
     const ng = nennen(); if (s.gescheitert) ng.unshift({ was: 'Neue Daten' })

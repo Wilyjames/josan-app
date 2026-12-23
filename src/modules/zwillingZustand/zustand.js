@@ -168,4 +168,4 @@ const pulsAn = () => { try { return schalterAn(UEBERWACHUNG_SERVER_SCHALTER) ===
 // PLAN 1222 (22.12) — ce que ce navigateur a mesuré, pour l'état commun du Planspiel (en bas : les lignes citées plus haut ne bougent pas)
 let GEMESSEN = null;   // la dernière mesure de ce navigateur (rien n'en sort de plus : lue par gemesseneRegeln)
 /** PLAN 1222 — les règles dont une source a répondu ici → { [regel]: nombre de faits ouverts } ; null = rien de mesuré. Une règle absente n'est PAS « 0 ». */
-export const gemesseneRegeln = () => (GEMESSEN ? Object.fromEntries(GEMESSEN.gemessen.map((r) => [r, GEMESSEN.fakten.filter((f) => f.regel === r).length])) : null);
+export const gemesseneRegeln = () => (GEMESSEN ? Object.fromEntries(GEMESSEN.gemessen.map((r) => [r, GEMESSEN.fakten.filter((f) => f.regel === r).length])) : null); export const messungJetzt = () => GEMESSEN; export const messungLeihen = (m) => { GEMESSEN = m || null; };   /* der Planspiel-Worker misst nicht selbst: die Seite leiht ihm ihre letzte Messung (planspielFassung/host/leihe.js) */
