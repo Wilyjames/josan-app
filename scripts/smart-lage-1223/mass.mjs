@@ -19,6 +19,7 @@ for (const drole of profile.split(",")) {
       const vor = s.rufe.length;
       if (drole !== "mitarbeiter") await s.geh("/" + v);
       await s.ruhig(15000, 900);
+      if (process.env.DUNKEL === "1") await s.page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });   // l'app règle le sombre par cet attribut
       const m = await s.page.evaluate(() => {
         const box = (sel) => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { oben: Math.round(r.top + scrollY), hoch: Math.round(r.height), text: e.innerText.replace(/\s+/g, " ").slice(0, 700) }; };
         return { ort: location.pathname, band: box('[data-anker="josan-band"]'), liste: box('[data-anker="lage.liegt"]'), lage: box('[data-anker="lage.neu"],[data-anker="lage.schirm"]'), knopf: box('[data-anker="josan-knopf"]'), mess: box('[data-anker="lage.messung"]'), seite: document.documentElement.scrollHeight, quer: document.documentElement.scrollWidth - innerWidth };
