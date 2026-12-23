@@ -4,6 +4,7 @@ import * as W from '../kosten/kostenWelt.js'
 import { magasin } from '../schluessel.js'
 import { torLaden } from './woche.js'
 import { merkVon } from '../hilfe/innenLauf.js'
+import { liestGruppe } from '../lesesicht.js'
 
 const SCHLUESSEL = ['app:stammdaten', 'plan:*', 'state:conf', 'state:conf2', 'state:wa', 'state:fuhrpark', 'state:unterkunft_entscheidung_regeln', 'state:distanzmatrix', 'state:nachtraege', 'state:kundenkataloge', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln', 'state:unterkunft_entscheidungen', 'state:projekte', 'state:fuelreq', 'state:rechnreg', 'state:rechnungzuordnung', 'state:verwaltung', 'state:material', 'state:finanzen', 'state:erloeszuordnung', 'state:statistik', 'state:tankbelegzuordnung', 'state:unterkunft', 'state:unterkunft_zuordnungen', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:ist', 'state:fuelwk', 'state:personalakte']
 export const teil = {
@@ -24,7 +25,7 @@ export const teil = {
       import('../../../projekte/logic.js'), import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../planspiel1215/host/wirtschaftLesen1222.js')])
     const sicht = WG.betraegeSicht(K.profil).darf === true, kv = (k, leer) => oder(() => schluesselLesen(k, leer))
     const [regeln, sd, fp, tank, uk, matrix, projekte, wirt] = await Promise.all([oder(() => UR.unterkunftEntscheidungRegelnRepository.lesen()), kv('app:stammdaten', null), kv('state:fuhrpark', {}), kv('state:fuelreq', {}),
-      kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), K.einmal(`wirtschaft:${sicht}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten: sicht })))])
+      kv(UR.UNTERKUNFT_ENTSCHEIDUNG_KEY, {}), kv(ER.DISTANZ_KEY, {}), kv(PL.PROJEKTE_KEY, []), K.einmal(`wirtschaft:${sicht}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten: sicht, ...(liestGruppe(K.wer ?? K.profil) ? { gruppe: true } : {}) })))])
     const S = sd || {}, einst = (fp && fp.einstellungen) || {}, adressen = S.baustellenAdr || {}, eintraege = (matrix && matrix.eintraege) || null
     const satz = await oder(async () => (await import('../../../standardwerte/repository.js')).standardLaden())
     const gelesen = regeln ? E.regelMitKraftstoff(regeln, { verbrauchL100: Number(einst.verbrauchAuto) > 0 ? einst.verbrauchAuto : S.verbrauch, preisEurL: S.preis }) : null, R = satz ? (await import('../../../standardwerte/katalog.js')).fahrtMitStandard(gelesen, satz) : gelesen

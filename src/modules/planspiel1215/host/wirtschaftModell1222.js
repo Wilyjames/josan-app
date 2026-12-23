@@ -18,6 +18,7 @@ import { eingangsZeile } from "../../../lib/geld.js";
 import { budgetAbweichung, defizitUrteil, erloesStufenJeBaustelle, lueckenJeBaustelle, pilotUebersicht, projektZeitraeume, szenarioRechnen, vollstaendigkeit, wirkungBewerten } from "../../statistik/wirtschaft.js";
 import { nachtragSummen, pjpZahlen, zeitAnteil } from "../../projekte/projektPremium.js";
 import { projektIstGemerkt } from "../../projekte/logic.js";
+import { NICHT_EINZELN } from "../../statistik/personalkostenSumme1223.js";
 
 export const NG = "nicht gelesen";
 const liste = (x) => (Array.isArray(x) ? x : []);
@@ -38,7 +39,7 @@ export function zeilenZusammen(jahre = []) {
   for (const j of liste(jahre)) for (const z of liste(j && j.zeilen)) {
     const name = clean(z && z.baustelle); if (!name || name === "—") continue;
     const k = key(name);
-    if (!M.has(k)) M.set(k, { baustelle: name, anr: "", kunde: "", kostenCt: 0, erloesCt: 0, eingegangenCt: 0, schichten: 0, arbeitFehlt: [], artCt: {} });
+    if (!M.has(k)) M.set(k, { baustelle: name, anr: "", kunde: "", kostenCt: 0, erloesCt: 0, eingegangenCt: 0, schichten: 0, arbeitFehlt: [], arbeitOffen: false, artCt: {} });
     const r = M.get(k), c = z._ct || {};
     if (!r.anr && z.anr) r.anr = z.anr;
     if (!r.kunde && z.kunde) r.kunde = z.kunde;
@@ -49,9 +50,10 @@ export function zeilenZusammen(jahre = []) {
     r.rechnungBasis = r.rechnungBasis || z.margeBasis === "rechnung";
     for (const [a] of KOSTEN_ARTEN) r.artCt[a] = (r.artCt[a] || 0) + (c[a] || 0);
     if (z.arbeitFehlt) r.arbeitFehlt.push(String(j.jahr));
+    if (z.arbeitFehlt && !z.arbeitVerborgen) r.arbeitOffen = true;
   }
   return [...M.values()].map((r) => ({ baustelle: r.baustelle, anr: r.anr, kunde: r.kunde, schichten: r.schichten,
-    basis: r.rechnungBasis ? "fakturiert" : "eingegangen", arbeitFehlt: r.arbeitFehlt,
+    basis: r.rechnungBasis ? "fakturiert" : "eingegangen", arbeitFehlt: r.arbeitFehlt, ...(r.arbeitFehlt.length && !r.arbeitOffen ? { arbeitVerborgen: true } : {}),
     kostenBekannt: eur(r.kostenCt), kosten: r.arbeitFehlt.length ? null : eur(r.kostenCt), erloes: eur(r.erloesCt), eingegangen: eur(r.eingegangenCt),
     pauschalUmlage: eur(r.artCt.pauschal || 0), arten: KOSTEN_ARTEN.map(([k, wort]) => ({ key: k, wort, betrag: eur(r.artCt[k] || 0) })).filter((a) => a.betrag !== 0) }));
 }
@@ -86,7 +88,7 @@ function karte({ id, titel, art, projekt = null, zeilen, alleZeilen, geteilt = [
   if (geteilt.length) luecken.push({ art: "betrag_unbekannt", text: `${geteilt.join(", ")}: gehört zu mehreren Projekten, Kosten und Erlös sind keinem Projekt zuzuordnen` });
   if (wochenFehlen > 0) luecken.push({ art: "betrag_unbekannt", text: `${wochenFehlen} ${wochenFehlen === 1 ? "Woche" : "Wochen"} des Wochenplans: ${NG}` });
   for (const { z, s } of stufen) {
-    if (z.arbeitFehlt.length) luecken.push({ art: "betrag_unbekannt", ref: z.baustelle, text: `${z.baustelle}: Arbeitskosten ${z.arbeitFehlt.join(", ")} nicht hinterlegt` });
+    if (z.arbeitFehlt.length) luecken.push({ art: "betrag_unbekannt", ref: z.baustelle, text: z.arbeitVerborgen ? `${z.baustelle}: ${NICHT_EINZELN}` : `${z.baustelle}: Arbeitskosten ${z.arbeitFehlt.join(", ")} nicht hinterlegt` });
     if (registerGelesen && !geteilt.length) for (const l of lueckenJeBaustelle({ zeile: { baustelle: z.baustelle, kosten: z.kostenBekannt, pauschalUmlage: z.pauschalUmlage }, stufen: s })) luecken.push({ ...l, text: `${z.baustelle}: ${l.text}` });
   }
   const urteil = zeilen.length ? defizitUrteil({ ergebnis, vollstaendig: vollstaendigkeit({ luecken }) }) : null;
@@ -116,7 +118,7 @@ function karte({ id, titel, art, projekt = null, zeilen, alleZeilen, geteilt = [
   const arten = KOSTEN_ARTEN.map(([k, wort]) => ({ key: k, wort, betrag: summe(zeilen.map((z) => { const a = z.arten.find((x) => x.key === k); return a ? a.betrag : 0; })) })).filter((a) => a.betrag);
   return { id, projektId: projekt ? projekt.id || null : null, titel, art, geteilt, projektBaustellen: projekt ? liste(projekt.baustellen).map(clean).filter(Boolean) : [titel], zeitraum: projekt && projekt.zeitraum ? { von: projekt.zeitraum.von || null, bis: projekt.zeitraum.bis || null } : null,
     baustellen: zeilen.map((z) => z.baustelle), vertrag, nachtraege: nt,
-    kosten: !da ? null : { betrag: kosten, bekannt: summe(zeilen.map((z) => z.kostenBekannt)), arten }, erloes, ergebnis, erloesFehlt: zeilen.some((z) => z.erloes === 0 && z.kostenBekannt > 0), urteil, status, budget, prognose, prognoseGrund, entscheidungen: E };
+    kosten: !da ? null : { betrag: kosten, bekannt: summe(zeilen.map((z) => z.kostenBekannt)), arten, ...(kosten == null && zeilen.every((z) => !z.arbeitFehlt.length || z.arbeitVerborgen) ? { nichtEinzeln: true } : {}) }, erloes, ergebnis, erloesFehlt: zeilen.some((z) => z.erloes === 0 && z.kostenBekannt > 0), urteil, status, budget, prognose, prognoseGrund, entscheidungen: E };
 }
 
 /**

@@ -2,6 +2,7 @@
 // Une seule lecture par passage, partagée avec le Teil `kosten` (K.einmal). Tombée : WIRT = null, « nicht gelesen ». Un profil sans droit aux montants : aucun coût n'est lu.
 import { magasin } from '../schluessel.js'
 import { merkVon } from '../hilfe/innenLauf.js'
+import { liestGruppe } from '../lesesicht.js'
 export const teil = {
   name: 'wirtschaft', behaelt: true, braucht: [], gern: ['Q'], liefert: ['WL', 'WM', 'WIRT'],   // `quellen` pose la Durchführung et la porte des confirmations (lib/woche.js) : calculés avant lui, les coûts sont faux
   // la somme par Baustelle (clé lohnkosten) n'est pas nommée ici, comme dans `kosten` : la garde de la paie ne l'admet pas ; elle suit au battement de 5 min, par sa table
@@ -12,6 +13,6 @@ export const teil = {
     const [WL, WM, WG, { oder }] = await Promise.all([import('../../../planspiel1215/host/wirtschaftLesen1222.js'), import('../../../planspiel1215/host/wirtschaftModell1222.js'),
       import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../statistik/baustellenKosten1222.js')])
     const kosten = WG.betraegeSicht(K.profil).darf === true
-    return { WL, WM, WIRT: (await K.einmal(`wirtschaft:${kosten}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten })))) ?? null }
+    return { WL, WM, WIRT: (await K.einmal(`wirtschaft:${kosten}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten, ...(liestGruppe(K.wer ?? K.profil) ? { gruppe: true } : {}) })))) ?? null }
   },
 }
