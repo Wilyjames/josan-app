@@ -37,7 +37,7 @@
 //  exclut (`ausnehmen`, p. ex. une catégorie réglée « nicht umlegen »).
 // ============================================================
 import { clean } from "../../lib/format.js";
-import { berlinTag } from "../../lib/dates.js";
+import { berlinTag, monatZahl } from "../../lib/dates.js";
 import { istGenehmigt, anfrageZeitpunkt } from "../kraftstoff/logic.js";
 import { fahrzeugFuerMitarbeiterAm } from "./logic.js";
 
@@ -168,7 +168,7 @@ export function fahrzeugPositionTeilen(kp, plan = {}) {
     verteilungsregel: "direkt",
     posten: "fahrzeug",
     bezeichnung: `Fahrzeug ${kennzeichen} — ${clean(kp.bezeichnung) || kp.kategorie || "Kosten"}`
-      + ` (${zahl(t.jeBaustelle[name])} von ${n} Fahrzeugtagen ${monat})`,
+      + ` (${zahl(t.jeBaustelle[name])} von ${n} Fahrzeugtagen ${monatZahl(monat)})`,
     fahrzeugAnteil: { fahrzeugId: kp.fahrzeugId, kennzeichen, monat, baustelle: name,
       tage: t.tage[name], tageBaustelle: t.jeBaustelle[name], tageGeplant: n,
       gesamtBetrag: gesamtCt / 100, ursprungId: kp.id },

@@ -27,8 +27,9 @@ describe("Mitarbeiter : Meine Lohnabrechnungen", () => {
     expect(abrechnungenUngelesen({ gefragt: true, vomServer: null, anzahl: 0 })).toBe(false);
   });
   it("beide Schirme fragen danach", () => {
-    for (const p of ["../../../legacy/App.jsx", "../../ma-profil/ProfilMaquette.jsx"])
-      expect(readFileSync(new URL(p, import.meta.url), "utf8")).toMatch(/abrechnungenUngelesen\(\{ ?gefragt: ?lohnGefragt/);
+    expect(readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8")).toMatch(/abrechnungenUngelesen\(\{ ?gefragt: ?lohnGefragt/);
+    // MA-3 (Réunion) : im Profil sagt lohnStand dasselbe, dazu « Wird geladen … » und « Erneut laden »
+    expect(readFileSync(new URL("../../ma-profil/ProfilMaquette.jsx", import.meta.url), "utf8")).toMatch(/lohnStand\(vomServer, meine\.length\)/);
   });
 });
 

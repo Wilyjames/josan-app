@@ -4,6 +4,7 @@
 import { bauMit } from './glocke.js'
 import { innenLeser } from '../hilfe/innenLauf.js'
 import { wochenTag } from '../profile/woche.js'
+import { lohnVon, offeneVon, wieViel } from '../profile/zaehlen.js'
 const L = (x) => (Array.isArray(x) ? x : [])
 const NG = 'nicht gelesen'
 const ORT = { einsatzleiter: 'einsatzleitung', projektmanager: 'projektmanager', teamleiter: 'teamleiter', lnb: 'berichte', fuhrpark: 'fuhrpark', verwaltung: 'verwaltung', qm: 'qm', kraftstoff: 'kraftstoff', unterkunft: 'unterkunft', fahrgemeinschaft: 'fahrgemeinschaft', material: 'material', statistiker: 'statistiker', chefin: 'chefin', master: 'administrator', lohn: 'lohn' }
@@ -64,15 +65,13 @@ export const teil = {
     const ANZ = (r) => { for (const p of D.PROFILE) { const f = L(FILES[p].faelle).find((x) => x.regel === r && /gesamt/.test(x.id)); if (f) return f.anzahl } return null }
     // sans la liste des noms, une cause ne peut pas être nettoyée : elle n'est pas montrée
     const nameAus = (t) => { if (!NAMEN) return null; let s = String(t || ''); for (const n of L(NAMEN)) if (n && s.includes(n)) s = s.split(n).join('eine Person'); return s }
-    // un pas d'Ablauf porte le nombre de pas de son Ablauf (« Schritt 2 von 4 »), pas un nombre de cas : il compte pour un
-    const wieViel = (f) => (f.regel !== 'kette_schritt_wartet' && f.anzahl > 0 ? f.anzahl : 1)
     const ortFuer = (f, p) => ORT_REGEL[f.regel] || ORT[p] || null
     const naechster = MOTM && MOTM.lauf && MOTM.lauf.naechster ? MOTM.lauf.naechster.zeitText : null
 
     const dran = (p) => {
       const alle = FILES[p].faelle; if (!alle) return null
-      const lohn = alle.filter((f) => /^lohn_/.test(f.regel)), je = {}, g = new Map(), top = []
-      const l = alle.filter((f) => !/^lohn_/.test(f.regel) && !f.nichtGemessen).map((f) => ({ f, rang: EN.entscheidungRang(f, jetzt) })).sort((a, b) => b.rang - a.rang || String(a.f.frist || '9').localeCompare(String(b.f.frist || '9')))
+      const lohn = lohnVon(alle), je = {}, g = new Map(), top = []
+      const l = offeneVon(alle).map((f) => ({ f, rang: EN.entscheidungRang(f, jetzt) })).sort((a, b) => b.rang - a.rang || String(a.f.frist || '9').localeCompare(String(b.f.frist || '9')))
       for (const { f } of l) { const e = (je[f.regel] ||= { regel: f.regel, name: f.text, zahl: 0, rot: 0, ort: ortFuer(f, p) }); e.zahl += wieViel(f); if (f.schwere === 'rot') e.rot++ }
       for (const { f, rang } of l) {
         const n = g.get(f.regel) || 0; if (n >= 2) continue

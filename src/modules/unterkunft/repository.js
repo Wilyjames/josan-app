@@ -1224,7 +1224,7 @@ export function nachfassGlocken(unterkuenfte = [], datum = new Date()) {
           // Titre en allemand, traduit chez le lecteur par `tt()` (n°23).
           titel: `Noch aktuell? ${z.bett || "ohne Bett"} · ${u.name}`,
           text: `${z.wer} · ${datumDe(z.von)} → ${z.bis ? datumDe(z.bis) : "offen"} — ${wo}. `
-            + `Seit ${NACHFASS_STUNDEN} h nicht mehr nachgefragt (fällig seit ${datumDe(z.faelligAm)}).`,
+            + `Seit ${NACHFASS_STUNDEN / 24} Tagen nicht mehr nachgefragt (fällig seit ${datumDe(z.faelligAm)}).`,
           ziel: { view: "unterkunft" } });
       }
     }

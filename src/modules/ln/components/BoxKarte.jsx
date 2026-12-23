@@ -15,7 +15,7 @@ import { anrDerBoxen, boxenImZeitraum, boxenNachAnr, sakraZiele } from "../manag
 import { lesbar } from "../../../lib/farbeLesbar.js";
 import { lnEinreichungen } from "../lnTafelStand.js";
 import { lnVorbereitetNurAufWunsch } from "../../../lib/lnPapier.js";
-import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
+import { tt } from "../../../i18n.js"; import LnIkon from "./LnIkon.jsx"; import VerbundenKnopf from "../../smart/components/VerbundenKnopf.jsx"; import { zwillingEinsAn } from "../../planspielFassung/josan/schalter.js";   // M13 (04.12) format LN : les icônes du module à la place des emoji (règle 9)
 
 /** la carte d'une Baustellenbox, Leistungszeitraum (BoxCard) ; `ctx` : l'état et les gestes de LnManagementView (mêmes noms qu'hier). */
 export function boxKarte(box, ctx) {
@@ -352,6 +352,6 @@ export function boxKarte(box, ctx) {
                   <button className="linkbtn" onClick={() => setBoxZuordZiel(null)}>{tt("Abbrechen")}</button>
                 </div>
               </div>);
-          })()}
+          })()}{zwillingEinsAn() && <VerbundenKnopf an objekt={{ art: "ln", baustelle: box.title, weekTag: String(box.key).split("|")[0] }} />}
       </div>);
   }

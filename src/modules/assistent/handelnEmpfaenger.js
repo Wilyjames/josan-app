@@ -1,0 +1,265 @@
+// ============================================================
+//  JOSAN HANDELN 4 (S2-HANDELN, 23.12.2026) — À QUI, ET QUEL TEXTE : clé `josan:zwilling_eins_1223` (AUS : le befehl lui-même).
+//
+//  Hier « Schick Max Muster eine Nachricht: Treffpunkt ist Tor Nord » envoyait la phrase ENTIÈRE de l'ordre, et « Erinnere alle, die noch
+//  nicht bestätigt haben » n'avait personne à qui écrire. Ici : le texte se sépare de l'ordre ; les personnes se trouvent dans les données
+//  de l'app ; et AVANT le oui la carte montre les noms et le texte exact. Une nouvelle par personne, jamais deux à la même.
+//
+//  Un nom qui désigne deux personnes n'est pas choisi : il est dit. Une source pas lue n'est pas « personne » : elle est dite, et rien ne
+//  part. Un groupe ne se lit que par qui a l'écran correspondant dans son menu (droits d'aujourd'hui, `ansichtenVon`).
+// ============================================================
+import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
+import { STUFE } from "../../lib/assistent/auftraege.js";
+import { ansichtenVon } from "../../lib/roles.js";
+import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
+import { weekEinsaetze } from "../../lib/woche.js";
+import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
+import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+const klein = (v) => txt(v).toLowerCase();
+const gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+const worte = (s) => klein(s).split(/[^\p{L}\p{N}-]+/u).filter(Boolean);
+export const GRUPPE = Object.freeze({ PERSONEN: "personen", UNBESTAETIGT: "unbestaetigt", NACHWEIS: "nachweis", TEAM: "team", TAUSCH: "tausch" });
+const ANSICHT = Object.freeze({ unbestaetigt: "unbest", nachweis: "dokumente", team: "plan" });
+export const ERINNERT_TUER = "bestaetigungErinnert";
+const ZU_VIELE = 200;
+
+/** « Remind everyone who has not confirmed » : la phrase en allemand, pour le catalogue des ordres. AUS, ou allemand : la phrase elle-même. */
+export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: (((welt && welt.data && welt.data.stammdaten) || {}).mitarbeiter || []).map((m) => m && m.name) }) || {}).satz) || satz;
+
+// ---- le texte ---------------------------------------------------------------
+/** Le texte de la nouvelle, sans les mots de l'ordre ; `null` si la phrase n'en porte pas. */
+export function nachrichtText(satz) {
+  const s = txt(satz).replace(/\s+/g, " ");
+  const nachDoppelpunkt = /:\s+(\S.*)$/u.exec(s) || /:\s*(["„»«].*)$/u.exec(s);
+  if (nachDoppelpunkt) return txt(nachDoppelpunkt[1].replace(/^["„“»«]+|["“”»«]+$/gu, "")) || null;
+  const an = /^erinner\S*\s+.+?\s+an\s+(?!alle\b)(.+?)[.!]*$/iu.exec(s);
+  if (an) return `Erinnerung an ${an[1]}`;
+  const fordere = /^fordere\s+(.+?)\s+(?:von|bei)\s+.+?\s+an[.!]*$/iu.exec(s);
+  if (fordere) return `Bitte einreichen: ${fordere[1].replace(/^(das|die|den)\s+/iu, "")}`;
+  const mahne = /^mahne\s+(.+?)\s+(?:von|bei)\s+.+$/iu.exec(s);
+  if (mahne) return `Bitte erledigen: ${mahne[1].replace(/^(das|die|den)\s+/iu, "")}`;
+  return null;
+}
+/** Ce qui précède le texte : là se cherchent les noms (un nom cité DANS le texte n'est pas un destinataire). */
+const kopf = (satz) => txt(satz).replace(/:\s+\S.*$/u, "").replace(/(\p{L}\s)an\s+(?:den|die|das|ihren?|seinen?|ihre|seine)\s+.+$/iu, "$1");
+
+// ---- les personnes ----------------------------------------------------------
+/**
+ *  Les personnes nommées : le nom entier, sinon un prénom ou un nom de famille qui ne désigne qu'UNE personne.
+ *  @returns `{ personen: [{ name, maId }], mehrdeutig: ["Stefan"] }`
+ */
+export function personenImSatz(satz, mitarbeiter) {
+  const liste = (Array.isArray(mitarbeiter) ? mitarbeiter : []).filter((m) => m && txt(m.name) && !m.deletedAt);
+  let rest = ` ${worte(kopf(satz)).join(" ")} `;
+  const aus = []; const mehrdeutig = [];
+  const dazu = (m) => { if (!aus.some((x) => x.maId === txt(m.id) && x.name === txt(m.name))) aus.push({ name: txt(m.name), maId: txt(m.id) }); };
+  for (const m of [...liste].sort((a, b) => txt(b.name).length - txt(a.name).length)) {
+    const n = ` ${worte(m.name).join(" ")} `;
+    if (n.trim().includes(" ") && rest.includes(n)) {
+      const gleich = liste.filter((x) => klein(x.name) === klein(m.name));
+      if (gleich.length > 1) mehrdeutig.push(txt(m.name)); else dazu(m);
+      rest = rest.split(n).join(" ");
+    }
+  }
+  for (const w of new Set(rest.trim().split(" ").filter((x) => x.length >= 3))) {
+    const wer = liste.filter((m) => worte(m.name).includes(w));
+    if (wer.length === 1) dazu(wer[0]); else if (wer.length > 1) mehrdeutig.push(gross(w));
+  }
+  return { personen: aus, mehrdeutig: [...new Set(mehrdeutig)] };
+}
+
+const wochenVon = (welt) => (welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null);
+const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
+/** La semaine visée : la KW dite, sinon celle du jour. Deux années possibles : la plus proche d'aujourd'hui. */
+export function wocheFinden(welt, zeit, jetzt = new Date()) {
+  const weeks = wochenVon(welt); if (!weeks) return null;
+  const heute = berlinTag(jetzt); const basis = new Date(jetzt); if (zeit && zeit.naechsteWoche) basis.setDate(basis.getDate() + 7);
+  const kw = zeit && zeit.kw != null ? Number(zeit.kw) : isoWeek(basis);
+  const abstand = (w) => Math.abs(new Date(isoDay(dayDate(w.monday, 0))) - new Date(heute));
+  return weeks.filter((w) => w && kwVon(w) === kw).sort((a, b) => abstand(a) - abstand(b))[0] || null;
+}
+function tagIso(zeit, welt, jetzt) {
+  const z = zeit || {};
+  if (z.iso) return txt(z.iso);
+  if (z.datum && z.datum.tag && z.datum.monat) {
+    const p = (n) => String(n).padStart(2, "0"); const j = Number(berlinTag(jetzt).slice(0, 4)); const heute = berlinTag(jetzt);
+    const f = (y) => `${y}-${p(z.datum.monat)}-${p(z.datum.tag)}`;
+    return z.datum.jahr ? f(z.datum.jahr) : f(j) >= heute ? f(j) : f(j + 1);
+  }
+  if (Number.isInteger(z.wochentag)) { const w = wocheFinden(welt, z, jetzt); return w ? isoDay(dayDate(w.monday, z.wochentag)) : null; }
+  return null;
+}
+
+/** Les personnes prévues sur une Baustelle un jour donné, une fois chacune. `null` : le plan de ce jour n'est pas lu. */
+export function teamAmTag(welt, ort, iso) {
+  const weeks = wochenVon(welt); if (!weeks) return null;
+  const w = weeks.find((x) => x && Array.from({ length: 7 }, (_, t) => isoDay(dayDate(x.monday, t))).includes(iso)); if (!w) return null;
+  const out = new Map();
+  for (const e of weekEinsaetze(w)) {
+    if (isoDay(dayDate(w.monday, e.tag)) !== iso) continue;
+    const bi = Number(txt(e.id).split("_").at(-3)); const b = (w.blocks || [])[bi];
+    if (klein(b && (b.titles || [])[e.tag]) !== klein(ort)) continue;
+    out.set(txt(e.maId) || klein(e.name), { name: txt(e.name), maId: txt(e.maId) });
+  }
+  return [...out.values()];
+}
+
+/** Qui n'a pas encore confirmé, avec les mêmes lectures que l'écran « Unbestätigt » ; les jours passés ne se rappellent plus. */
+async function unbestaetigtLesen(week, jetzt) {
+  const [{ bestaetigungRepository, rueckRepository }, { wochenStatus }, { unbestaetigteZeilen }] = await Promise.all([
+    import("../bestaetigung/repository.js"), import("../bestaetigung/logic.js"), import("../bestaetigung/rueck.js")]);
+  const [d, u] = await Promise.all([bestaetigungRepository.list(week.tag), rueckRepository.uebersicht(week.tag)]);
+  const heute = berlinTag(jetzt); const kommt = (e) => isoDay(dayDate(week.monday, e.tag)) >= heute;
+  return unbestaetigteZeilen(week, wochenStatus(week, d.conf, d.conf2), { erinnerungen: u.erinnerungen })
+    .map((z) => ({ name: z.name, maId: txt(z.maId) || txt((z.offen[0] || z.geaendert[0] || z.pendeln[0] || {}).maId), offen: [...z.offen, ...z.pendeln, ...z.geaendert].filter(kommt).length, erinnert: z.erinnerungen.length }))
+    .filter((z) => z.offen > 0);
+}
+
+// ---- le befehl --------------------------------------------------------------
+const UNBEST = /\b(un|nicht\s+)best(ä|ae)tigt|\bbest(ä|ae)tigung\b/iu;
+const ALLE = /\balle[nr]?\b/iu;
+const ICH = /^(?:bitte\s+)?(?:erinner\S*|sag\S*)\s+(?:mich|mir)\b/iu;
+
+/** Quel groupe la phrase vise, ou `null` (personnes nommées). Pur. */
+export function gruppeAusSatz(satz, lesart) {
+  const k = kopf(satz);
+  if (ALLE.test(k) && UNBEST.test(satz)) return GRUPPE.UNBESTAETIGT;
+  if (ALLE.test(k) && /\b(nachweis\S*|schein\S*|dokument\S*)\b/iu.test(satz)) return GRUPPE.NACHWEIS;
+  if (lesart && txt(lesart.ort) && (ALLE.test(k) || /\bteam\b/iu.test(k))) return GRUPPE.TEAM;
+  return null;
+}
+
+const offen = (text) => ({ art: "empfaenger", stand: "offen", text });
+const nein = (text) => ({ art: "empfaenger", stand: "verweigert", text });
+
+/**
+ *  « Tausche Max und Erika am Montag » : les deux noms, la date écrite, et qui va où, AVANT le oui (planTausch.js écrit).
+ *  « Kopiere die Woche … » : l'écran du plan a son geste, avec son contrôle et son retour ; Josan y mène au lieu d'offrir un oui qui échoue.
+ */
+function planBefehl(befehl, satz, welt, jetzt) {
+  const s0 = befehl.auftrag.schritte[0]; const was = /^(?:bitte\s+)?(?:kopier|duplizier)/iu.test(txt(satz)) ? "dupliziere" : s0 && s0.args && s0.args.was;   // « Kopiere … im Plan » : le mot « Plan » ne fait pas un « plane »
+  if (was === "dupliziere") {
+    const t = "Den Wochenplan öffnen: dort kopierst du den Tag, den Kasten oder die Woche selbst";
+    return { ...befehl, titel: "Im Plan kopieren", auftrag: { id: "oeffnen", titel: "Im Plan kopieren", stufe: STUFE.ZEIGEN, schritte: [{ porte: "gehZu", args: { ziel: "plan", view: "plan" }, text: t }], vorschau: [t, "Den Vorgang im Verlauf eintragen"] } };
+  }
+  if (was !== "tausche") return befehl;
+  const sd = welt && welt.data && welt.data.stammdaten;
+  const { personen, mehrdeutig } = personenImSatz(satz, sd && sd.mitarbeiter);
+  const titel = "Im Plan tauschen"; const iso = tagIso(befehl.lesart && befehl.lesart.zeit, welt, jetzt);
+  const fehlt = [...(personen.length !== 2 || mehrdeutig.length ? ["tausch_namen"] : []), ...(!iso ? ["zeit"] : [])];
+  if (fehlt.length) return { ...befehl, auftrag: null, titel, fehlt };
+  const namen = personen.map((p) => p.name); const args = { was, personen: namen, iso, person: namen.join(" und "), ort: null, zeit: { datum: { jahr: Number(iso.slice(0, 4)), monat: Number(iso.slice(5, 7)), tag: Number(iso.slice(8, 10)) } }, funktion: null };
+  const r = tauschPlaetze({ weeks: wochenVon(welt), args, stammdaten: sd });
+  const wohin = r.ok ? [[r.a.name, r.pb], [r.b.name, r.pa]].map(([n, p]) => `${n}: ${p.baustelle} (${txt(p.z.funktion) || "ohne Funktion"})`) : [];
+  return { ...befehl, titel, gruppe: { art: GRUPPE.TAUSCH, args }, wartetAufJa: true, blockiert: true, entwurf: { art: "schicht", zeilen: [["Person", namen.join(" und ")], ["Wann", anzeigeTag(iso)]] }, pruefungen: [{ art: "tausch", stand: "offen", text: "Der Tausch wird geprüft …" }],
+    auftrag: { ...befehl.auftrag, titel, schritte: [{ ...s0, args, text: `${namen.join(" und ")} am ${anzeigeTag(iso)} im Plan tauschen` }],
+    vorschau: [...wohin, "Beide Zeilen im Wochenplan in einem Schritt schreiben", "Den Vorgang im Verlauf eintragen"] } };
+}
+
+/**
+ *  Première passe, synchrone : l'ordre avec son texte, encore BLOQUÉ (les destinataires se lisent ensuite). AUS, ou un ordre qui n'envoie
+ *  rien : `befehl` lui-même.
+ */
+export function empfaengerBefehl(befehl, satz, { welt = null, jetzt = new Date() } = {}) {
+  if (!befehl || !befehl.auftrag || !kontoHandelnAn()) return befehl;
+  const id = befehl.auftrag.id;
+  if (id === "plan-schreiben") return planBefehl(befehl, satz, welt, jetzt);
+  if ((id !== "nachricht-senden" && id !== "erinnern") || ICH.test(txt(satz))) return befehl;
+  const art = gruppeAusSatz(satz, befehl.lesart) || GRUPPE.PERSONEN;
+  const text = nachrichtText(satz);
+  return { ...befehl, gruppe: { art, satz: txt(satz), text }, wartetAufJa: true, blockiert: true,
+    ...(ANSICHT[art] && art !== GRUPPE.TEAM ? { schirm: ANSICHT[art] } : null),
+    entwurf: { art: "nachfassen", zeilen: text ? [["Text", text]] : [] }, pruefungen: [offen("Empfänger werden gelesen …")] };
+}
+
+/**
+ *  Deuxième passe : les personnes trouvées, une étape par personne, et l'ordre s'ouvre au oui. Rien n'est écrit ici.
+ *  @param o.welt le monde de l'assistant · o.kontext · o.tueren (empfaengerFuer) · o.lesen (banc : le lecteur des non-confirmés)
+ */
+export async function empfaengerLesen(befehl, opt = {}) {
+  let r;
+  try { r = await lesenUndBauen(befehl, opt); } catch { r = { ...befehl, blockiert: true, pruefungen: [...(befehl.pruefungen || []).filter((p) => p && p.art === "autonomie"), nein(befehl.gruppe && befehl.gruppe.art === GRUPPE.TAUSCH ? "Der Tausch ist nicht geprüft. Es wird nichts getauscht." : "Die Empfänger sind nicht gelesen. Es wird nichts gesendet.")] }; }
+  if (!r || !r.gruppe || !/:vorbereitet$/.test(txt(befehl.auftrag && befehl.auftrag.id))) return r;
+  // La Stufe ne permet que de préparer : les personnes et le texte se lisent, l'ordre reste « ouvrir l'écran ».
+  return { ...r, auftrag: befehl.auftrag, blockiert: false, pruefungen: r.pruefungen.map((p) => (p.stand === "verweigert" ? { ...p, stand: "offen" } : p)) };
+}
+async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = null, jetzt = new Date(), lesen = unbestaetigtLesen } = {}) {
+  const g = befehl && befehl.gruppe;
+  if (!g) return befehl;
+  if (g.art === GRUPPE.TAUSCH) return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
+  const halt = (text, zeilen = []) => ({ ...befehl, blockiert: true, entwurf: { art: "nachfassen", zeilen: [...zeilen, ...(g.text ? [["Text", g.text]] : [])] }, pruefungen: [...autonomie, nein(text)] });
+  const menue = (() => { try { return ansichtenVon(kontext && kontext.drole) || []; } catch { return []; } })();
+  if (ANSICHT[g.art] && !menue.includes(ANSICHT[g.art])) return halt("Diese Liste gehört nicht zu deinem Bereich.");
+  const l = befehl.lesart || {}; const pruefungen = []; const mehr = []; let leute; let text = g.text; let woche = null; const zeilen = [];
+
+  if (g.art === GRUPPE.UNBESTAETIGT) {
+    woche = wocheFinden(welt, l.zeit, jetzt);
+    if (!woche) return halt("Diese Woche ist im Plan nicht geladen.");
+    try { leute = await lesen(woche, jetzt); } catch { return halt("Die Bestätigungen sind nicht gelesen. Es wird nichts gesendet."); }
+    zeilen.push(["Woche", `KW ${kwVon(woche)}`]);
+    if (!leute.length) return halt("In dieser Woche wartet keine Bestätigung mehr.", zeilen);
+    text = text || `Bitte bestätige deine Schichten in der KW ${kwVon(woche)}.`;
+    const schon = leute.filter((x) => x.erinnert > 0).length;
+    if (schon) pruefungen.push({ art: "erinnert", stand: "offen", text: `Davon schon einmal erinnert: ${schon}` });
+  } else if (g.art === GRUPPE.NACHWEIS) {
+    const f = (welt && welt.file) || {}; const a = [f.pflichtVorEinsatz, f.fuehrerscheinLaeuftAb];
+    if (!a.some(Array.isArray)) return halt("Die Nachweise sind nicht gelesen. Es wird nichts gesendet.");
+    if (!a.every(Array.isArray)) pruefungen.push(offen("Nur ein Teil der Nachweise ist gelesen."));
+    leute = a.filter(Array.isArray).flat().filter((x) => x && txt(x.person)).map((x) => ({ name: txt(x.person), maId: txt(x.maId) }));
+    if (!leute.length) return halt("Kein Nachweis mit einer Person steht gerade an.");
+    text = text || "Bitte bring deine Nachweise auf den neuen Stand.";
+  } else if (g.art === GRUPPE.TEAM) {
+    const iso = tagIso(l.zeit, welt, jetzt) || berlinTag(jetzt);
+    zeilen.push(["Baustelle", txt(l.ort)], ["Einsatztag", anzeigeTag(iso)]);
+    const t = teamAmTag(welt, l.ort, iso);
+    if (!t) return halt("Diese Woche ist im Plan nicht geladen.", zeilen);
+    if (!t.length) return halt("An diesem Tag ist dort niemand eingeplant.", zeilen);
+    leute = t;
+  } else {
+    const r = personenImSatz(g.satz, welt && welt.data && welt.data.stammdaten && welt.data.stammdaten.mitarbeiter);
+    leute = r.personen; mehr.push(...r.mehrdeutig);
+    if (!leute.length && !mehr.length && txt(l.person)) leute = [{ name: txt(l.person), maId: "" }];
+  }
+  // Une personne, une nouvelle ; sans adresse sûre, elle est nommée et ne reçoit rien.
+  const da = new Map(); const ohne = [];
+  for (const p of leute) {
+    let an = p.maId ? `ma:${p.maId}` : null;
+    if (!an && tueren && typeof tueren.empfaengerFuer === "function") { try { an = txt(await tueren.empfaengerFuer(p.name)) || null; } catch { an = null; } }
+    if (!an) { if (!ohne.includes(p.name)) ohne.push(p.name); } else if (!da.has(an)) da.set(an, { ...p, an });
+  }
+  const ziel = [...da.values()];
+  if (mehr.length) pruefungen.push(nein(`Mehrere Personen heißen so: ${mehr.join(", ")}. Bitte Vor- und Nachnamen nennen.`));
+  if (ohne.length) pruefungen.push(offen(`Bekommt nichts, weil keine eindeutige Person gefunden ist: ${ohne.join(", ")}`));
+  if (!ziel.length && !mehr.length) return halt("Empfänger unbekannt: niemand bekäme die Nachricht.", zeilen);
+  if (ziel.length > ZU_VIELE) return halt(`Das wären ${ziel.length} Personen, zu viele für einen Auftrag.`, zeilen);
+  if (!text) return halt("Es fehlt der Text. Schreib ihn nach einem Doppelpunkt.", [...zeilen, ["An", ziel.map((p) => p.name).join(", ")]]);
+  if (ziel.length) pruefungen.unshift({ art: "empfaenger", stand: "ok", text: ziel.length === 1 ? "Empfänger gefunden." : `Empfänger gefunden: ${ziel.length}` });
+
+  const erinnern = /^erinnern/.test(befehl.auftrag.id);
+  const wer = txt(kontext && kontext.person && kontext.person.name);
+  const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht";
+  const lauf = laufIdNeu();   // la clé de la cloche : ce brouillon et cette personne
+  const schritte = ziel.map((p) => ({ porte: "sende", args: { id: `josan-nachricht:${lauf}:${p.an}`, an: p.an, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text, betreff: text }, text: `Senden an ${p.name}` }));
+  if (g.art === GRUPPE.UNBESTAETIGT && ziel.length) schritte.push({ porte: ERINNERT_TUER, args: { woche: woche.tag, namen: ziel.map((p) => p.name) }, text: "Die Erinnerung bei den Bestätigungen vermerken" });
+  return {
+    ...befehl, blockiert: pruefungen.some((p) => p.stand === "verweigert"),
+    entwurf: { art: "nachfassen", zeilen: [...zeilen, [ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", text]] },
+    pruefungen: [...autonomie, ...pruefungen],
+    auftrag: { ...befehl.auftrag, stufe: STUFE.AUSFUEHREN, schritte,
+      vorschau: [ziel.length === 1 ? `Eine Nachricht an ${ziel[0].name} senden` : `Je eine Nachricht an ${ziel.length} Personen senden`,
+        ...(g.art === GRUPPE.UNBESTAETIGT ? ["Die Erinnerung bei den Bestätigungen vermerken"] : []), "Den Vorgang im Verlauf eintragen"] },
+  };
+}
+
+/** Les portes de ce lot, ajoutées au livre des ordres. AUS : `tueren` lui-même. */
+export const mitEmpfaengerTueren = (tueren) => (tueren && typeof tueren === "object" && kontoHandelnAn() ? { ...tueren, [ERINNERT_TUER]: erinnertTuer } : tueren);
+
+/** La porte du registre des relances : la même écriture que le bouton « Erinnern » de l'écran « Unbestätigt ». */
+export const erinnertTuer = async ({ woche, namen } = {}) => {
+  const { rueckRepository } = await import("../bestaetigung/repository.js");
+  await rueckRepository.erinnern(woche, namen);
+  return { ok: true };
+};

@@ -89,7 +89,7 @@ export function prognoseAbdeckung(a, { teil = "", heute = berlinHeute() } = {}) 
 // --- le dépôt de la carte du Wochenplan : la bande du même écran lit le même calcul, pas celui d'une autre visite ---
 let PLAN_ABD = null;
 const HOERER = new Set();
-const abdruck = (a) => { try { return JSON.stringify((a.wochen || []).map((w) => [w.kw, w.isoJahr, w.bedarf, w.defizit, sicherVon(w), w.unsicher])) + a.stand; } catch { return ""; } };
+const abdruck = (a) => { try { return JSON.stringify((a.wochen || []).map((w) => [w.kw, w.isoJahr, w.bedarf, w.defizit, sicherVon(w), w.unsicher])) + a.stand + (a.grund || ""); } catch { return ""; } };
 /** La carte « Abdeckung » vient d'être calculée (clé AN seulement). */
 export function planAbdeckungMelden(a, am = Date.now()) {
   if (!chiffresEinsatzAn() || !a || !Array.isArray(a.wochen)) return;

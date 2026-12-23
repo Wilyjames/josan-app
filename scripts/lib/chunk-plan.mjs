@@ -78,6 +78,22 @@ export const MA_SPAET = ["/src/modules/maTeamB1/TeamMaB1.jsx", "/src/modules/ant
 /** PR-ma-l-04 : écran MA à la demande (onglet « antr ») fondu DANS geteilt-ma, pour rester sous MAX_ASSETS
  *  (public/sw.js) — le morceau de plus est payé par le morceau de moins. */
 export const MA_EIGEN = ["/src/modules/notation/components/MaStellungnahme.jsx"];
+/** S1-FRAGEN (23.12.2026) : le catalogue des questions (`wissen/fragen`, chargé seulement avec josan:zwilling_eins_1223) partage des modules avec
+ *  AssistentFrage.jsx. Partagés par 2 morceaux et dans la Hülle, ils tombaient dans `geteilt` : tout le monde les chargeait au démarrage (+418 Ko bruts,
+ *  mesuré), même clé éteinte. Ce qui n'est qu'à ces deux-là va dans `geteilt-josan`, que seuls ils chargent. Aucun autre module ne change de morceau.
+ *  Banc : src/__tests__/s1-fragen-1223/geteilt-josan.test.js */
+export const JOSAN_WURZEL = "/src/modules/assistent/components/AssistentFrage.jsx";
+export const JOSAN_FRAGEN = /\/src\/(lib\/assistent\/wissen\/fragen|modules\/assistent\/wissen)\//;
+/** Rein : les modules de la Hülle statique d'AssistentFrage.jsx qu'aucun autre morceau que les questions ne charge. */
+export function josanEigen(ids, info) {
+  const w = ids.find((id) => norm(id).endsWith(JOSAN_WURZEL)); if (!w) return new Set();
+  const anders = new Set();
+  for (const id of ids) {
+    const j = info(id); if (!j || id === w || JOSAN_FRAGEN.test(norm(id))) continue;
+    if (j.isEntry || (j.dynamicImporters || []).some((d) => !JOSAN_FRAGEN.test(norm(d)))) huelleVon(id, info, anders);
+  }
+  return new Set([...huelleVon(w, info)].filter((id) => id !== w && !anders.has(id) && !NM.test(id) && SRC.test(norm(id))));
+}
 /** Q11 (13.12.2026, borne MAX_ASSETS 140 atteinte, marge nulle) — petits morceaux à la demande réunis en UN fichier.
  *  Chacun pesait 0,6 à 8,6 Ko et formait son propre fichier sous assets/. Critères (mesurés sur le build, banc
  *  src/__tests__/q11-perf-1213/faul-klein.test.js) :
@@ -173,19 +189,19 @@ export function bootPlan(ids, info, startDazu = START_DAZU, huelleDazu = HUELLE_
   const vergeben = new Set(), eigenVon = (wurzeln) => { const s = new Set(); if (leicht) for (const w of ids) if (am(wurzeln)(w)) for (const x of huelleVon(w, info)) if (frei(x) && !vergeben.has(x)) s.add(x); for (const x of s) vergeben.add(x); return s; };
   const frage = eigenVon([FRAGE_WURZEL]), lauf = eigenVon(LAUF_WURZELN), buero = eigenVon([BUERO_TEILE]);   // l'ordre compte : le téléphone du Mitarbeiter prend l'assistant et le moteur après « Heute », sans tirer le bureau
   geteiltVon(mzWurzeln, mzGeteilt); for (const x of vergeben) mzGeteilt.delete(x);
-  return { start, huelle, ma, maGeteilt, maSpaetGeteilt, mzGeteilt, frage, buero, lauf };
+  return { start, huelle, ma, maGeteilt, maSpaetGeteilt, mzGeteilt, frage, buero, lauf, josan: leicht ? new Set() : josanEigen(ids, info) };   // S1-FRAGEN : sous ma_leicht l'assistant a déjà son morceau (geteilt-frage), avec ce que `geteilt-josan` tiendrait
 }
 
 /** Plugin + Gruppen, die denselben Plan teilen. Ohne Graph (z. B. in einer Bank, die nur die Config liest) bleiben die Mengen leer. */
 export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, maDazu = MA_DAZU, maEigen = MA_EIGEN } = {}) {
-  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), frage: new Set(), buero: new Set(), lauf: new Set() };
+  let plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), josan: new Set() };
   const exportAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_VENDOR_EXPORT_1216 === "an";
   const leichtAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MA_LEICHT_1223 === "an";   // Z4 : scripts/lib/ma-leicht.mjs, AUS par défaut
   const mzAn = typeof process !== "undefined" && !!process.env && process.env.VITE_PERF_MZ_SCHNELL_1218 === "an";   // VITESSE 4 · V2-MZ : interrupteur de BUILD, AUS par défaut (« an » seul)
   const plugin = {
     name: "k4-chunk-plan",
     apply: "build",
-    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), frage: new Set(), buero: new Set(), lauf: new Set() }; },
+    buildStart() { plan = { start: new Set(), huelle: new Set(), ma: new Set(), maGeteilt: new Set(), maSpaetGeteilt: new Set(), mzGeteilt: new Set(), frage: new Set(), buero: new Set(), lauf: new Set(), josan: new Set() }; },
     buildEnd() {
       const ids = [...this.getModuleIds()];
       plan = bootPlan(ids, (id) => this.getModuleInfo(id), startDazu, huelleDazu, maDazu, maEigen, mzAn ? MZ_WURZELN : [], MA_SPAET);
@@ -206,7 +222,8 @@ export function chunkPlan({ startDazu = START_DAZU, huelleDazu = HUELLE_DAZU, ma
     // rolldown nimmt mit einem Modul seine Abhängigkeiten in die Gruppe (includeDependenciesRecursively) :
     // läge geteilt-spaet VOR geteilt, zöge es Boot-Module mit, und der Boot lüde es (gemessen 30.10. : 775 KB gz).
     // Darum greift `geteilt` (nur die Hülle, deren Abhängigkeiten wieder in der Hülle liegen) ZUERST.
-    { name: "geteilt", test: (id) => SRC.test(norm(id)) && plan.huelle.has(id), priority: 15, minShareCount: 2 },
+    { name: "geteilt", test: (id) => SRC.test(norm(id)) && plan.huelle.has(id) && !plan.josan.has(id), priority: 15, minShareCount: 2 },
+    { name: "geteilt-josan", test: (id) => plan.josan.has(id), priority: 14, minShareCount: 2 },   // S1-FRAGEN : APRÈS geteilt, qui a déjà pris leurs dépendances communes
     // PR-ma-l-04 : même raison d'ordre — la Hülle des écrans MA est fermée (ses dépendances y sont toutes) ; elle
     // passe AVANT geteilt-spaet, sinon geteilt-spaet la prendrait avec lui.
     { name: "geteilt-ma", test: (id) => plan.maGeteilt.has(id), priority: 12 },

@@ -38,7 +38,7 @@ describe("S10 · chaîne — la question de Proprietaire du 01.10 reçoit une r�
     const a = frageStellen(PROPRIETAIRE, EINSATZLEITUNG, mitAntraegen()).antwort;
     expect(a.geplant).toEqual([]);
     expect(a.frei).toEqual(["Adel Muster", "Stefan Beispiel", "Ion Muster", "Malik Beispiel"]);
-    expect(a.abwesend.map((x) => [x.name, x.typ, x.genehmigt])).toEqual([["Gerda Beispiel", "urlaub", true]]);
+    expect(a.abwesend.map((x) => [x.name, x.typ, x.genehmigt])).toEqual([["Gerda Beispiel", "abwesend", true]]);   // 23.12.2026 : ce profil ne lit pas le motif (krank-wort-1223)
   });
   it("le mercredi 30 septembre : trois planifiés, avec fonction, chantier et horaire", () => {
     const a = frageStellen("Wer arbeitet am 30.09.2026?", EINSATZLEITUNG, mitAntraegen()).antwort;
@@ -133,13 +133,14 @@ describe("S10 · chaîne — qui PEUT travailler, au-delà du plan (Wortlaut 327
     expect(g.bloecke[0].karten[0].name).toBe("Adel Muster");
     expect(g.hinweise.some((s) => /Ruhezeit und Pflichtdokumente prüft der Wochenplan/.test(s.text))).toBe(true);
   });
-  it("avec une fonction, qui n'a pas le Nachweis valable sort dans son propre bloc", () => {
+  it("avec une fonction, un Nachweis échu n'écarte personne : la personne reste dans « kann », son papier échu est dit (23.12, ohne Sperre kein Blockieren)", () => {
     const e = kann("Wer kann am 02.10.2026 die SA machen?");
     const g = gliedern(formulieren(e, "de"));
     expect(e.antwort.kann.funktion).toBeTruthy();
-    const ohne = g.bloecke.find((b) => b.id === "ohne_nachweis");
-    expect(ohne.karten.map((k) => k.name)).toEqual(["Ion Muster"]);
-    expect(g.kopf.text).toMatch(/können 3 Personen arbeiten/);
+    expect(g.bloecke.find((b) => b.id === "ohne_nachweis")).toBeUndefined();
+    const ion = g.bloecke.flatMap((b) => b.karten || []).filter((k) => k.name === "Ion Muster");
+    expect(ion).toHaveLength(1); expect(ion[0].zeile).toMatch(/abgelaufen: /);
+    expect(g.kopf.text).toMatch(/können 4 Personen arbeiten/);
   });
   it("la question complète, sans contexte du Planungsassistent, reçoit la même réponse et ne classe personne", () => {
     const e = kann("Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?");

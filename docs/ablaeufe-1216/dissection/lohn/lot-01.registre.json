@@ -276,12 +276,12 @@
     [
      282,
      358,
-     "lohnKarte, lohnAenderungen (Soll/Ist-Differenz je Satz/Zusatz mit alt-Wert), lohnAbgleichen: schreibt bei Abweichung lohnSchreiben in lohn_stundensaetze/funktionszusaetze und logEreignis lohn_tabellen_nachgezogen (Domäne lohn), Rechte-Refus gemerkt; lohnZuerst schreibt Änderungen vor dem KV, satz_geaendert -> tabelleNachziehen oder Kollision."
+     "lohnKarte, lohnAenderungen (Soll/Ist-Differenz je Satz/Zusatz mit alt-Wert), lohnAbgleichen: schreibt bei Abweichung lohnSchreiben in lohn_stundensaetze/funktionszusaetze und logEreignis lohn_tabellen_nachgezogen (Domäne lohn), Rechte-Refus gemerkt; lohnZuerst schreibt Änderungen vor dem KV, satz_geaendert -> tabelleNachziehen oder Kollision. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      359,
      462,
-     "fichenRechtVergessen, fichenNachDemProfil (wartet auf Akteur-Profil), fichenAbgleichen schreibt abweichende Mitarbeiter-Fiches per fichenSchreiben und logEreignis stammdaten_tabellen_nachgezogen (Domäne verwaltung), nur mit fichenServerLesbar; kollisionWegen; Kommentar zum Rechtsrefus beim Schreiben."
+     "fichenRechtVergessen, fichenNachDemProfil (wartet auf Akteur-Profil), fichenAbgleichen schreibt abweichende Mitarbeiter-Fiches per fichenSchreiben und logEreignis stammdaten_tabellen_nachgezogen (Domäne verwaltung), nur mit fichenServerLesbar; kollisionWegen; Kommentar zum Rechtsrefus beim Schreiben. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      463,
@@ -441,7 +441,7 @@
     [
      1,
      74,
-     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Kopf und Importe (react-query, verwaltungRepository, darfEinsatzFreigabe, notificationsRepository, logEreignis, resturlaub, luSchalter); tagLabel, ART_IC, StatusPille, Familie-Tabelle mit optionaler Resturlaub-Spalte; reine Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      75,
@@ -451,7 +451,7 @@
     [
      181,
      305,
-     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben."
+     "Render der Einsatz-Freigaben: offene Konflikte mit Schichten und Bestätigungsstand, Entscheidungsfelder nur bei darfEntscheiden, entschiedene mit Zeichen freigegeben/abgelehnt/hinfällig und Rücknahme-Knopf; Anzeige ohne eigenes Schreiben außer den Gesten oben. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ],
     [
      306,
@@ -466,7 +466,7 @@
     [
      521,
      573,
-     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Render der Übersicht: heute abwesend, Filter, CSV/Druck, Monatsraster, UrlaubArbeitHinweis, EinsatzFreigaben, AuFehlt, UrlaubAenderungen, Familien Urlaub/Krank/Abwesend/Nicht verfügbar; Lohnwirkung nur über Konditionen, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -586,12 +586,12 @@
    ]
   },
   "src/modules/lohn/abzugSperre.js": {
-   "lignes": 56,
+   "lignes": 61,
    "tranches": [
     [
      1,
-     56,
-     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     61,
+     "abzugSperreVon: sperrt Export und Abschluss solange Vorschuss-/Kraftstoff-/Fuhrpark-Abzüge laden oder fehlerhaft sind (Texte ABZUG_SPERRE_FEHLER/LAEDT); reine Garde, schreibt nichts, Schutz gegen Auszahlung ohne Lohnart 2000. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

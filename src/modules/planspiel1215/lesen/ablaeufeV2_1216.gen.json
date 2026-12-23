@@ -6842,7 +6842,7 @@
       "chefin"
      ],
      "gesteId": "einsatzsteuerung.kastenAusSatzAnlegen",
-     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293",
+     "geste": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:317",
      "schirm": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64",
      "rechtZeile": "src/lib/roles.js:1096",
      "ausloeser": {
@@ -18171,7 +18171,7 @@
        "art": "verlauf",
        "typ": "trace de nachtragStatus (abgerechnet)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:842"
+       "beleg": "src/modules/projekte/repository.js:846"
       }
      ],
      "quelle": "D2"
@@ -20711,6 +20711,37 @@
       }
      ],
      "quelle": "D2"
+    },
+    {
+     "nr": 7,
+     "titel": "Art des Auftrags und Vertragspriorität setzen",
+     "kennung": [
+      {
+       "funktion_id": null,
+       "titel": "Art des Auftrags und Vertragspriorität setzen"
+      }
+     ],
+     "profil": "projektmanager",
+     "auch": [
+      "master",
+      "chefin"
+     ],
+     "gesteId": "projekte.vertragsdatenSpeichern",
+     "geste": "src/modules/projekte/vertragsdaten.js:97",
+     "schirm": "src/modules/projekte/components/ProjektAuftrag.jsx:34",
+     "rechtZeile": "src/lib/roles.js:1574",
+     "ausloeser": {
+      "art": "klick"
+     },
+     "meldet": [
+      {
+       "art": "text",
+       "typ": "Gespeichert.",
+       "an": [],
+       "beleg": "src/modules/projekte/components/ProjektAuftrag.jsx:35"
+      }
+     ],
+     "quelle": "D2"
     }
    ],
    "weiter": [
@@ -21164,7 +21195,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "toast",
@@ -21176,7 +21207,7 @@
        "art": "cloche",
        "typ": "keine Glocke an die Prüfung: der erfasste Nachtrag wartet darauf, in der Liste gefunden zu werden",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673",
+       "beleg": "src/modules/projekte/repository.js:677",
        "soll": true
       }
      ],
@@ -21208,13 +21239,13 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
        "typ": "keine Glocke: der erfasste Nachtrag wartet darauf, gesendet zu werden",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673",
+       "beleg": "src/modules/projekte/repository.js:677",
        "soll": true
       }
      ],
@@ -21246,13 +21277,13 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst, dann nachtrag_pruefung / nachtrag_eingereicht",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
        "typ": "Nachtrag eingereicht → chefin, statistiker",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:731"
+       "beleg": "src/modules/projekte/repository.js:735"
       }
      ],
      "quelle": "D2"
@@ -21283,7 +21314,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
@@ -21321,7 +21352,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "cloche",
@@ -21359,7 +21390,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       },
       {
        "art": "toast",
@@ -21409,7 +21440,7 @@
        "art": "verlauf",
        "typ": "nachtrag_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:673"
+       "beleg": "src/modules/projekte/repository.js:677"
       }
      ],
      "quelle": "D2"
@@ -21440,13 +21471,13 @@
        "art": "verlauf",
        "typ": "nachtrag_geaendert",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:817"
+       "beleg": "src/modules/projekte/repository.js:821"
       },
       {
        "art": "verlauf",
        "typ": "nachtrag_geaendert (vorher → nachher)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:817"
+       "beleg": "src/modules/projekte/repository.js:821"
       }
      ],
      "quelle": "D2"
@@ -21483,7 +21514,7 @@
        "art": "verlauf",
        "typ": "nachtrag_nachweis_ergaenzt",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:931"
+       "beleg": "src/modules/projekte/repository.js:935"
       }
      ],
      "quelle": "D2"
@@ -21503,7 +21534,7 @@
       "chefin"
      ],
      "gesteId": "projekte.nachtragStatusSetzen",
-     "geste": "src/modules/projekte/repository.js:693",
+     "geste": "src/modules/projekte/repository.js:697",
      "schirm": "src/modules/projekte/components/ProjekteBereich.jsx:1121",
      "rechtZeile": "src/lib/befehle.metier.js:217",
      "ausloeser": {
@@ -21512,27 +21543,27 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:731-747) : eingereicht → chefin, statistiker ; genehmigt/abgelehnt → projektm…",
+       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:735-747) : eingereicht → chefin, statistiker ; genehmigt/abgelehnt → projektm…",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:731"
+       "beleg": "src/modules/projekte/repository.js:735"
       },
       {
        "art": "verlauf",
        "typ": "nachtrag_<status>",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:713"
+       "beleg": "src/modules/projekte/repository.js:717"
       },
       {
        "art": "cloche",
        "typ": "Nachtrag eingereicht → chefin, statistiker (wichtig)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:728"
+       "beleg": "src/modules/projekte/repository.js:732"
       },
       {
        "art": "cloche",
        "typ": "sendeAlle / zurueckziehenAlle (die Glocke vergeht mit ihrem Fakt, unter Schalter)",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:747"
+       "beleg": "src/modules/projekte/repository.js:751"
       }
      ],
      "quelle": "D2"
@@ -21561,15 +21592,15 @@
      "meldet": [
       {
        "art": "cloche",
-       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:731-747) : eingereicht → dispo:chefin, dispo:statistiker (repository.js:282) …",
+       "typ": "cloches de nachtragStatus (src/modules/projekte/repository.js:735-747) : eingereicht → dispo:chefin, dispo:statistiker (repository.js:282) …",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:731"
+       "beleg": "src/modules/projekte/repository.js:735"
       },
       {
        "art": "verlauf",
        "typ": "nachtrag_<status>",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:713"
+       "beleg": "src/modules/projekte/repository.js:717"
       }
      ],
      "quelle": "D2"
@@ -21599,7 +21630,7 @@
       "master"
      ],
      "gesteId": "projekte.nachtragEntscheiden",
-     "geste": "src/modules/projekte/repository.js:693",
+     "geste": "src/modules/projekte/repository.js:697",
      "schirm": "src/modules/projekte/components/ProjekteBereich.jsx:1084",
      "rechtZeile": "src/lib/befehle.metier.js:220",
      "ausloeser": {
@@ -21610,19 +21641,19 @@
        "art": "cloche",
        "typ": "Nachtrag genehmigt/abgelehnt → projektmanager ; abrechenbar → lnb, projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:737"
+       "beleg": "src/modules/projekte/repository.js:741"
       },
       {
        "art": "cloche",
        "typ": "Nachtrag N genehmigt/abgelehnt → projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:732"
+       "beleg": "src/modules/projekte/repository.js:736"
       },
       {
        "art": "cloche",
        "typ": "genehmigt — abrechenbar → lnb, projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:743"
+       "beleg": "src/modules/projekte/repository.js:747"
       },
       {
        "art": "cloche",
@@ -21659,7 +21690,7 @@
        "art": "cloche",
        "typ": "Nachtrag genehmigt/abgelehnt → projektmanager ; abrechenbar → lnb, projektmanager",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:737"
+       "beleg": "src/modules/projekte/repository.js:741"
       }
      ],
      "quelle": "D2"
@@ -21708,7 +21739,7 @@
        "art": "verlauf",
        "typ": "nachtrag_zahlung_erfasst",
        "an": [],
-       "beleg": "src/modules/projekte/repository.js:901"
+       "beleg": "src/modules/projekte/repository.js:905"
       }
      ],
      "quelle": "D2"
@@ -21957,7 +21988,7 @@
      "gesteId": "projekte.kontrolleErfassungSpeichern",
      "geste": "src/modules/projekte/kontrolleErfassungSpeichern.js:35",
      "schirm": "src/modules/projekte/components/KontrolleErfassung.jsx:226",
-     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:1032",
+     "rechtZeile": "src/modules/phasec/PhaseCSchirme.jsx:1029",
      "ausloeser": {
       "art": "klick"
      },
@@ -22211,8 +22242,8 @@
      ],
      "gesteId": "projekte.lnVersandAbsenderAnlegen",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:65",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:147",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:145",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
      "ausloeser": {
       "art": "klick"
      },
@@ -22221,13 +22252,13 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf (Änderungen der Einstellungen, trigger serveur)",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
       },
       {
        "art": "toast",
        "typ": "Absender hinzugefügt.",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115"
       }
      ],
      "quelle": "D2"
@@ -22247,8 +22278,8 @@
      ],
      "gesteId": "projekte.lnVersandTestmail",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:94",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:169",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:167",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
      "ausloeser": {
       "art": "klick"
      },
@@ -22257,7 +22288,7 @@
        "art": "toast",
        "typ": "Testmail gesendet / fehlgeschlagen",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:155"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:153"
       }
      ],
      "quelle": "D2"
@@ -22277,8 +22308,8 @@
      ],
      "gesteId": "projekte.lnVersandAbsenderAendern",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:68",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:164",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:162",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
      "ausloeser": {
       "art": "klick"
      },
@@ -22287,7 +22318,7 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
       }
      ],
      "quelle": "D2"
@@ -22307,8 +22338,8 @@
      ],
      "gesteId": "projekte.lnVersandEinstellungenSpeichern",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:76",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:137",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:135",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:84",
      "ausloeser": {
       "art": "klick"
      },
@@ -22317,13 +22348,13 @@
        "art": "verlauf",
        "typ": "ln_mail_einstellungen_verlauf",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:368"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:371"
       },
       {
        "art": "toast",
        "typ": "Gespeichert / Zeitplan gespeichert",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:116"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:115"
       }
      ],
      "quelle": "D2"
@@ -22355,8 +22386,8 @@
      ],
      "gesteId": "projekte.lnVersandSenden",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:94",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:304",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:302",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -22377,7 +22408,7 @@
        "art": "cloche",
        "typ": "Termin verpasst : liste seulement, aucune cloche",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:341",
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:344",
        "soll": true
       }
      ],
@@ -22399,8 +22430,8 @@
      ],
      "gesteId": "projekte.lnVersandRuecklaufErledigen",
      "geste": "src/modules/projekte/lnVersand/lnVersandDaten.js:106",
-     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:374",
-     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86",
+     "schirm": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:377",
+     "rechtZeile": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:85",
      "ausloeser": {
       "art": "klick"
      },
@@ -22409,13 +22440,13 @@
        "art": "toast",
        "typ": "Rücklauf zum LN gelegt.",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:321"
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:324"
       },
       {
        "art": "cloche",
        "typ": "unterschriebene Rückgabe eingegangen: keine Glocke, die Liste wartet",
        "an": [],
-       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:346",
+       "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:349",
        "soll": true
       }
      ],
@@ -22493,7 +22524,7 @@
       "teamleiter"
      ],
      "gesteId": "projekte.qmFreigabeErteilen",
-     "geste": "src/modules/projekte/qmFreigabe.js:154",
+     "geste": "src/modules/projekte/qmFreigabe.js:156",
      "schirm": "src/modules/phasec/PhaseCSchirme.jsx:829",
      "rechtZeile": "src/lib/roles.js:1608",
      "ausloeser": {
@@ -22504,19 +22535,19 @@
        "art": "verlauf",
        "typ": "qm_freigabe_erteilt (Version · Datum · Person)",
        "an": [],
-       "beleg": "src/modules/projekte/qmFreigabe.js:155"
+       "beleg": "src/modules/projekte/qmFreigabe.js:157"
       },
       {
        "art": "cloche",
        "typ": "QM-Freigabe erteilt (info) aux trois profils",
        "an": [],
-       "beleg": "src/modules/projekte/qmFreigabe.js:162"
+       "beleg": "src/modules/projekte/qmFreigabe.js:164"
       },
       {
        "art": "cloche",
        "typ": "die Einsatzleitung, die die Kontrollbögen vorbereitet, erfährt nicht, dass der Mangel qm_freigabe behoben ist",
        "an": [],
-       "beleg": "src/modules/projekte/qmFreigabe.js:160",
+       "beleg": "src/modules/projekte/qmFreigabe.js:162",
        "soll": true
       }
      ],
@@ -22538,8 +22569,8 @@
       "teamleiter"
      ],
      "gesteId": "projekte.qmFreigabeZurueckziehen",
-     "geste": "src/modules/projekte/qmFreigabe.js:189",
-     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1060",
+     "geste": "src/modules/projekte/qmFreigabe.js:191",
+     "schirm": "src/modules/phasec/PhaseCSchirme.jsx:1057",
      "rechtZeile": "src/lib/roles.js:1608",
      "ausloeser": {
       "art": "klick"
@@ -22549,13 +22580,13 @@
        "art": "verlauf",
        "typ": "qm_freigabe_zurueckgezogen avec motif",
        "an": [],
-       "beleg": "src/modules/projekte/qmFreigabe.js:190"
+       "beleg": "src/modules/projekte/qmFreigabe.js:192"
       },
       {
        "art": "cloche",
        "typ": "QM-Freigabe zurückgezogen (wichtig)",
        "an": [],
-       "beleg": "src/modules/projekte/qmFreigabe.js:198"
+       "beleg": "src/modules/projekte/qmFreigabe.js:200"
       }
      ],
      "quelle": "D2"
@@ -22814,7 +22845,7 @@
      ],
      "gesteId": "projektierung.dossierSpeichern",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:335",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:709",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:699",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22891,7 +22922,7 @@
      ],
      "gesteId": "projektierung.wochenplanUebernehmen",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:509",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:664",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:654",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -22901,7 +22932,7 @@
        "art": "toast",
        "typ": "In den Wochenplan übernommen.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:510"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:500"
       },
       {
        "art": "cloche",
@@ -22976,7 +23007,7 @@
        "art": "toast",
        "typ": "Der Materialbedarf steht in den Schichten des Wochenplans.",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:592"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:579"
       },
       {
        "art": "cloche",
@@ -23066,7 +23097,7 @@
      ],
      "gesteId": "projektierung.dossierLoeschen",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:794",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:789",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:779",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -23082,7 +23113,7 @@
        "art": "toast",
        "typ": "Refus (Stand veraltet, Grund fehlt)",
        "an": [],
-       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:795"
+       "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:785"
       }
      ],
      "quelle": "D2"
@@ -23103,7 +23134,7 @@
      ],
      "gesteId": "projektierung.hausregelnAendern",
      "geste": "src/modules/projektierung/components/ProjektierungBereich.jsx:807",
-     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:805",
+     "schirm": "src/modules/projektierung/components/ProjektierungBereich.jsx:795",
      "rechtZeile": "src/lib/roles.js:922",
      "ausloeser": {
       "art": "klick"
@@ -28422,7 +28453,7 @@
      ],
      "gesteId": "kraftstoff.tankbelegDirektLoeschen",
      "geste": "src/modules/kraftstoff/repository.js:2928",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1492",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
      "rechtZeile": "src/lib/roles.js:1338",
      "ausloeser": {
       "art": "klick"
@@ -32858,7 +32889,7 @@
      ],
      "gesteId": "unterkunft.problemUebernehmen",
      "geste": "src/modules/unterkunft/repository.js:2654",
-     "schirm": "src/modules/unterkunft/components/UkProbleme.jsx:40",
+     "schirm": "src/modules/unterkunft/components/UkProbleme.jsx:41",
      "rechtZeile": "src/modules/unterkunft/repository.js:2655",
      "ausloeser": {
       "art": "klick"
@@ -32897,7 +32928,7 @@
      ],
      "gesteId": "unterkunft.problemErledigen",
      "geste": "src/modules/unterkunft/repository.js:2673",
-     "schirm": "src/modules/unterkunft/components/UkProbleme.jsx:30",
+     "schirm": "src/modules/unterkunft/components/UkProbleme.jsx:31",
      "rechtZeile": "src/modules/unterkunft/repository.js:2674",
      "ausloeser": {
       "art": "klick"
@@ -37773,8 +37804,8 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "verwaltung.psaAusgabeUnterschreiben",
-     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
-     "schirm": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:49",
+     "geste": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
+     "schirm": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
      "rechtZeile": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:189",
      "ausloeser": {
       "art": "klick"
@@ -38080,7 +38111,7 @@
     "d4_statistik_wirtschafts_alarme"
    ],
    "weiterOffen": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1371) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "teile": [
@@ -38374,7 +38405,7 @@
       "master"
      ],
      "gesteId": "statistik.datevEinstellungenSetzen",
-     "geste": "src/modules/statistik/components/DatevEinstellungen.jsx:37",
+     "geste": "src/modules/statistik/components/DatevEinstellungen.jsx:40",
      "schirm": "src/modules/statistik/components/StatistikBereich.jsx:1273",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
@@ -42675,9 +42706,9 @@
       "master"
      ],
      "gesteId": "dateien.lnEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1083",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1373",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1392",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1084",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1374",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1393",
      "ausloeser": {
       "art": "klick"
      },
@@ -42699,9 +42730,9 @@
       "master"
      ],
      "gesteId": "dateien.rechnungZuordnungEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1121",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1424",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1459",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1122",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1425",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1460",
      "ausloeser": {
       "art": "klick"
      },
@@ -42710,7 +42741,7 @@
        "art": "verlauf",
        "typ": "Verlauf de la porte aufheben seulement sous ln:rechnung_aufheben_nr_1206 AN (nr passée)",
        "an": [],
-       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1146"
+       "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1147"
       }
      ],
      "quelle": "D4"
@@ -42768,9 +42799,9 @@
       "master"
      ],
      "gesteId": "dateien.tankbelegEntfernen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1187",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1464",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1492",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1188",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1465",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1493",
      "ausloeser": {
       "art": "klick"
      },
@@ -42841,9 +42872,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoVerschieben",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1053",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1546",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1546",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1054",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1547",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1547",
      "ausloeser": {
       "art": "klick"
      },
@@ -42879,9 +42910,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoLoeschen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:967",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1529",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1543",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:968",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1530",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1544",
      "ausloeser": {
       "art": "klick"
      },
@@ -42972,9 +43003,9 @@
       "master"
      ],
      "gesteId": "dateien.fotoWiederherstellen",
-     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1018",
-     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1578",
-     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1588",
+     "geste": "src/modules/dateien/components/BaustellenPostfach.jsx:1019",
+     "schirm": "src/modules/dateien/components/BaustellenPostfach.jsx:1579",
+     "rechtZeile": "src/modules/dateien/components/BaustellenPostfach.jsx:1589",
      "ausloeser": {
       "art": "klick"
      },
@@ -51526,7 +51557,7 @@
      "gesteId": "vorausblick.anzeigen",
      "geste": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:76",
      "schirm": "src/modules/zwillingRegler/premium/VorausblickPremium.jsx:71",
-     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:46",
+     "rechtZeile": "src/modules/zwillingRegler/q2/bandPrognose.js:48",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -53665,28 +53696,28 @@
   {
    "gesteId": "ln.mailVersenden",
    "titel": "ln.mailVersenden",
-   "geste": "supabase/functions/ln-mail/index.ts:176",
+   "geste": "supabase/functions/ln-mail/index.ts:153",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.versandNachholenGlocke",
    "titel": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-   "geste": "supabase/functions/ln-mail/index.ts:331",
+   "geste": "supabase/functions/ln-mail/index.ts:261",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.unterschriftErinnern",
    "titel": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-   "geste": "supabase/functions/ln-mail/index.ts:385",
+   "geste": "supabase/functions/ln-mail/index.ts:302",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.eingangAblegen",
    "titel": "ln.eingangAblegen",
-   "geste": "supabase/functions/ln-mail/index.ts:440",
+   "geste": "supabase/functions/ln-mail/index.ts:350",
    "ablauf": "d5_ln_ln_mail_versand",
    "quelle": "D5"
   },
@@ -54436,14 +54467,14 @@
   {
    "gesteId": "zwilling.bandVerlauf",
    "titel": "zwilling.bandVerlauf",
-   "geste": "src/modules/zwillingRegler/verhalten/bandHandeln.js:159",
+   "geste": "src/modules/zwillingRegler/verhalten/bandHandeln.js:157",
    "ablauf": "d5_zwilling_band_verlauf",
    "quelle": "D5"
   },
   {
    "gesteId": "ln.glocke",
    "titel": "ln.glocke",
-   "geste": "supabase/functions/ln-mail/index.ts:157",
+   "geste": "supabase/functions/ln-mail/index.ts:134",
    "ablauf": "d5_ln_glocke",
    "quelle": "D5"
   },

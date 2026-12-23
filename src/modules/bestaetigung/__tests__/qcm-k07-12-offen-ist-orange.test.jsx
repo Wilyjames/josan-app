@@ -83,10 +83,10 @@ describe("QCM K07.12 — « offen » ist orange", () => {
     expect(farbeFuer("")).toBe(FARBE.offen);
   });
 
-  it("⑤ fünf Zustände, fünf Wörter — der Vertrag von SIM5 A16 bleibt", () => {
-    expect(Object.keys(FARBE)).toHaveLength(5);
+  it("⑤ fünf Antworten und « abwesend » (23.12.2026), je ein Wort — der Vertrag von SIM5 A16 bleibt", () => {
+    expect(Object.keys(FARBE)).toHaveLength(6);
     expect(Object.keys(STAND_WORT).sort()).toEqual(Object.keys(FARBE).sort());
-    expect(new Set(Object.values(FARBE))).toEqual(new Set(["gruen", "orange", "rot"]));
+    expect(new Set(Object.values(FARBE))).toEqual(new Set(["gruen", "orange", "rot", "blau"]));
   });
 
   it("⑥ das Wochenbrett malt seine Puce der offenen Schichten orange, das Refus bleibt rot", () => {

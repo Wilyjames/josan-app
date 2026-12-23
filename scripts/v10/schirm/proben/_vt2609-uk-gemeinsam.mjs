@@ -12,7 +12,7 @@
 //      « + einquartieren » (minuscule au déclencheur, « Einquartieren »
 //      au bouton d'envoi — deux graphies distinctes, jamais un défaut de
 //      cette recette), les lignes de séjour (data-testid uk-haus-zeile-*
-//      et uk-bett-zeile-*), « ↩ auszieht heute », « ↺ Auszug zurücknehmen ».
+//      et uk-bett-zeile-*), « ↩ zieht heute aus », « ↺ Auszug zurücknehmen ».
 //    · UnterkunftVertraege.jsx — Verträge & Zahlungen : « Anlegen », « 📅
 //      Zahlungsplan bis heute », puis par échéance « 💶 erfassen », « ✎
 //      Betrag korrigieren », « 🗑 löschen ».

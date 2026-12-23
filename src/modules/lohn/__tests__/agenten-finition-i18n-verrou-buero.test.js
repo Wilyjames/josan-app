@@ -38,10 +38,10 @@ describe("finition i18n · le verrou Büro — les parties fixes sont des clefs"
   it("① les CINQ parties fixes du verrou passent par tt(), et aucune ne colle de fragment", () => {
     for (const clef of ["Büro-Monat", "ist geschlossen.", "ist bereits geschlossen.",
       "ist nicht geschlossen.", "hat keine Einträge — nichts zu schließen.",
-      "Nur", "schliessen einen Monat"])
+      "Nur", "schließen einen Monat"])
       expect(SRC, `« ${clef} » doit être une clef de tt()`).toContain(`tt("${clef}")`);
     expect(SRC, "plus AUCUN fragment collé au « + »")
-      .not.toContain('+ " schliessen einen Monat"');
+      .not.toContain('+ " schließen einen Monat"');
     expect(SRC, "le dépôt importe bien la porte des langues")
       .toMatch(/import \{ tt \} from "\.\.\/\.\.\/i18n\.js"/);
   });
@@ -76,7 +76,7 @@ describe("finition i18n · le verrou Büro — les parties fixes sont des clefs"
     await sSet(BUERO_ABSCHLUSS_KEY, {});
     await bueroRepository.eintragen({ maId: "m1", datum: `${MONAT}-05`, stunden: 4 });
     await expect(bueroRepository.monatSchliessen(MONAT, "Kolleg", "mitarbeiter"))
-      .rejects.toThrow(/^Nur .+ schliessen einen Monat$/);
+      .rejects.toThrow(/^Nur .+ schließen einen Monat$/);
   });
 
   

@@ -179,4 +179,11 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 .shell .vw-tbl td>.w-menge~.datum-feld{margin-top:6px}}
 @media(min-width:641px) and (max-width:1024px){
 .shell .vw-tbl:has(td>.w-menge)>tbody>tr>td.no-print:last-child{position:sticky;right:0;z-index:1;background:var(--flaeche)}}
+/* 23.12 · CSS-BUERO lot 11, tablette. En-tête d'une carte : ce qui passe à la ligne garde le retrait du titre (il collait au bord). */
+@media(min-width:641px) and (max-width:1024px){
+.shell .rf-personal-best .sec-h:has(>.sec-n:first-child){padding-left:18px}
+.shell .rf-personal-best .sec-h>.sec-n:first-child{padding-left:0}}
+@media(min-width:641px) and (max-width:1024px){.shell .rf-personal-best .sec-h>.rf-personal-best-ma{margin-bottom:10px}}
+/* 23.12 · CSS-BUERO. « Stunden ohne Person » en sombre : la carte lit --bg, que personne ne pose ; elle restait blanche sous un texte clair (1,21). */
+[data-anker="ze-ohne-person-dialog"]{--bg:var(--flaeche)}
 `;

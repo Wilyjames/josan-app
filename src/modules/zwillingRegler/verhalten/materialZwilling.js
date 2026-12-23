@@ -14,6 +14,7 @@
 //  La Projektierung (besoin d'un dossier) n'est pas relue ici : son écran la compare déjà au Lager (bedarfLager.js).
 //  Aucun montant (le prix de l'article n'est jamais lu).
 // ============================================================
+import { materialInfo } from "./ressourcenInfo1223.js";   // ressourcen:info_1223 (AUS : le Befund tel quel)
 import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { ueberfaelligGrundLabel } from "../../material/logic.js"; import { berlinTag } from "../../../lib/dates.js"; const TAG = 86400000; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
 const FENSTER = 56;
 const VORLAUF = 14;
@@ -53,7 +54,7 @@ export function tagesVerbrauch(artikelId, bewegungen = [], heute = "") {
 }
 
 /** Le Befund de l'écran Material (`nurRueckgaben` : l'écran Material-QR, les retours seuls). */
-export function materialBefund({ inventar = [], bewegungen = [], schichten = [], rueckgaben = [], heute = "", nurRueckgaben = false, zuSeg = null } = {}) {
+export function materialBefund({ inventar = [], bewegungen = [], schichten = [], rueckgaben = [], heute = "", nurRueckgaben = false, zuSeg = null, engpass = [] } = {}) {
   const h = tagMs(heute);
   const pf = planFaktor(schichten, heute);
   const zeilen = [];
@@ -84,7 +85,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
   const inPruefung = (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.ueberfaellig && r.inPruefung).length;   // A4 23.12 : « Keine Rückgabe überfällig » au-dessus de « Überfällig 1 »
   const pruefSatz = inPruefung ? `${inPruefung} überfällige ${inPruefung === 1 ? "Rückgabe ist" : "Rückgaben sind"} gemeldet und ${inPruefung === 1 ? "wartet" : "warten"} auf die Prüfung` : "";
   const titel = unter ? `${unter} ${unter === 1 ? "Artikel liegt" : "Artikel liegen"} unter dem Mindestbestand` : bald ? `${bald} ${bald === 1 ? "Artikel erreicht" : "Artikel erreichen"} bald den Mindestbestand` : faellig.length ? `${faellig.length} ${faellig.length === 1 ? "Rückgabe ist" : "Rückgaben sind"} fällig` : "Bestand und Rückgaben im Plan";
-  return materialBefund1215({
+  return materialInfo(materialBefund1215({
     titel,
     ruhig: !zeilen.length,
     ...(inPruefung ? { ruhigOffen: true } : {}),   // pas de point vert tant qu'une rückgabe dépassée attend le contrôle
@@ -104,5 +105,5 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     aktion: typeof zuSeg !== "function" ? null
       : unter + bald ? { text: "Zu Bestand & Radar", anker: "zwilling.mat-bestand", los: () => zuSeg("bestand") }
         : faellig.length ? { text: "Zu den Rückgaben", anker: "zwilling.mat-rueckgaben", los: () => zuSeg("ar") } : null,
-  }, nurRueckgaben ? null : inventar);
+  }, nurRueckgaben ? null : inventar), { inventar, rueckgaben, engpass, heute, zuSeg });
 }

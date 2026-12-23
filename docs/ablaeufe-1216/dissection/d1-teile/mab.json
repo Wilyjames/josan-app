@@ -21,7 +21,7 @@
       "titre_de": "Check-in aus Team: Ich bin da",
       "appels": ["src/modules/maTeamB1/useTeamMaChats.js:219", "src/modules/maHeute/checkin.js:25", "src/modules/maHeute/checkin.js:29"],
       "ecrit": [{"art": "repository", "cible": "sonstigeAntraegeRepository.checkinBuchen (state:sonstige_antraege)"}, {"art": "rpc", "cible": "ma_status_melden"}],
-      "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:136",
+      "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:137",
       "bouton": "Ich bin da",
       "declencheur": "clic",
       "suivants": ["maDesign2.praesenzMelden"],
@@ -109,7 +109,7 @@
     {
       "id": "maB3.tankAnfrageStellen",
       "titre_de": "Neue Kraftstoff-Anfrage stellen",
-      "appels": ["src/modules/maB3/TankBlattNeu.jsx:33", "src/modules/maB3/TankMa.jsx:380", "src/modules/kraftstoff/repository.js:552"],
+      "appels": ["src/modules/maB3/TankBlattNeu.jsx:33", "src/modules/maB3/TankMa.jsx:385", "src/modules/kraftstoff/repository.js:552"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository.einreichen (state:fuelreq)"}],
       "ecran": "Tank · Feuille « Neue Kraftstoff-Anfrage » (TankBlattNeu → KraftstoffAnfrage) — src/modules/maB3/TankBlattNeu.jsx:16",
       "bouton": "Neue Anfrage",
@@ -124,9 +124,9 @@
     {
       "id": "maB3.tankAnfrageKorrigierenAssistent",
       "titre_de": "Offene Anfrage im Assistenten korrigieren",
-      "appels": ["src/modules/maB3/TankMa.jsx:365"],
+      "appels": ["src/modules/maB3/TankMa.jsx:370"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository (korrektur via KraftstoffAnfrage, state:fuelreq)"}],
-      "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:365",
+      "ecran": "Tank · Detail-Feuille tkDet — src/modules/maB3/TankMa.jsx:370",
       "bouton": "Anfrage korrigieren",
       "declencheur": "clic",
       "suivants": ["kraftstoff.anfragePruefen"],
@@ -169,7 +169,7 @@
     {
       "id": "maB3.tankTeilbelegHinzufuegen",
       "titre_de": "Weiteren Teilbeleg hinzufügen",
-      "appels": ["src/modules/maB3/TankMa.jsx:362", "src/modules/kraftstoff/repository.js:4129"],
+      "appels": ["src/modules/maB3/TankMa.jsx:367", "src/modules/kraftstoff/repository.js:4129"],
       "ecrit": [{"art": "repository", "cible": "kraftstoffRepository.belegTeilHinzufuegen (state:fuelreq)"}],
       "ecran": "Tank · tkDet · Akte (TankBelegAkte → TeilbelegeMa) — src/modules/maB3/TankBelegAkte.jsx:42",
       "bouton": null,
@@ -259,7 +259,7 @@
     {
       "id": "maB3.materialUebergabeAnnehmen",
       "titre_de": "Material-Übergabe: alles annehmen",
-      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:417"],
+      "appels": ["src/modules/maB3/MaterialBlattUebergabe.jsx:57", "src/modules/maB3/MaterialBlattUebergabe.jsx:58", "src/modules/maB3/MaterialMa.jsx:421"],
       "ecrit": [{"art": "datei", "cible": "saveFile (Foto/Dokument, optionnel)"}, {"art": "repository", "cible": "materialRepository.uebergabeBestaetigen annahme=voll (state:material)"}],
       "ecran": "Material · Feuille Übergabe (MaterialBlattUebergabe art voll) — src/modules/maB3/MaterialBlattUebergabe.jsx:32",
       "bouton": "Ja, alles erhalten",
@@ -895,6 +895,7 @@
     ], "weiter": []}
   ],
   "techniques": [
+    {"id": "maDesign2.dochKommenGlockeZurueck", "appels": ["src/modules/maDesign2/plan/planGesten.js:47"], "raison": "Dérivée de « Ich kann doch kommen » (dochKommen) : retire la cloche de l'Absage après l'envoi du message neuf ; refusée, la cloche reste. Le geste lui-même (un message dans state:msgs et maMeldungSenden) n'est pas encore un geste de D1 : à inscrire au prochain relevé"},
     {"id": "maTeamB1.vollbildMerken", "appels": ["src/modules/maTeamB1/useTeamVollbild.js:18"], "raison": "préférence d'affichage (plein écran Team) en sessionStorage"},
     {"id": "maTeamB1.entwurfMerken", "appels": ["src/modules/maTeamB1/teamEntwurf.js:61"], "raison": "brouillon local par fil (sessionStorage)"},
     {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:85"], "raison": "invalidation de cache react-query"},
@@ -920,7 +921,7 @@
     {"ecran": "Karte Mitarbeiter-App (Autopilot Terrain) dans KommTeam · Anforderungen", "ou": "src/modules/maHeute/components/AutopilotTerrainKarte.jsx:34", "profils_vue": ["einsatzleiter", "teamleiter", "chefin"]},
     {"ecran": "AUTO · Selbstständigkeit (interrupteur Eskalation an die GF)", "ou": "src/modules/maHeute/autopilotTerrain/selbst.js:7", "profils_vue": ["chefin"]},
     {"ecran": "Tank (TankMa + feuilles)", "ou": "src/modules/maB3/TankMa.jsx:39", "profils_vue": ["mitarbeiter"]},
-    {"ecran": "Material (MaterialMa + feuilles)", "ou": "src/modules/maB3/MaterialMa.jsx:35", "profils_vue": ["mitarbeiter"]},
+    {"ecran": "Material (MaterialMa + feuilles)", "ou": "src/modules/maB3/MaterialMa.jsx:36", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Plan (palette)", "ou": "src/modules/maDesign2/plan/Plan.jsx:131", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Stunden (palette)", "ou": "src/modules/maDesign2/stunden/Stunden.jsx:153", "profils_vue": ["mitarbeiter"]},
     {"ecran": "Team (TeamMaB1 : Chats, Für dich, Gesendet, Fil, Disposition)", "ou": "src/modules/maTeamB1/TeamMaB1.jsx:67", "profils_vue": ["mitarbeiter"]},

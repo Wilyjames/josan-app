@@ -44,8 +44,8 @@ export const probe = {
         await warten(1000);
 
         // ② ferme aujourd'hui — précondition du geste à prouver.
-        const fermer = await klickEnLigneL3(page, HAUS, NOM, "auszieht heute");
-        if (!fermer.ok) { gesteErgebnis(o, g, "BLOCKED", { pose, fermer }, `le séjour vient d'être posé (ouvert), mais « auszieht heute » : ${fermer.grund}`); continue; }
+        const fermer = await klickEnLigneL3(page, HAUS, NOM, "zieht heute aus");
+        if (!fermer.ok) { gesteErgebnis(o, g, "BLOCKED", { pose, fermer }, `le séjour vient d'être posé (ouvert), mais « zieht heute aus » : ${fermer.grund}`); continue; }
         await toastsAttendreComplet(page, 8);
         await warten(1000);
 
@@ -70,14 +70,14 @@ export const probe = {
         await zuUnterkunft(page, o, "Unterkünfte");
         await warten(1200);
         // La DERNIÈRE ligne du nom (celle que ce geste vient d'écrire trois
-        // fois de suite) doit porter à nouveau « ↩ auszieht heute » — bis vide.
+        // fois de suite) doit porter à nouveau « ↩ zieht heute aus » — bis vide.
         let lu = null, rouvert = false, derniere = null;
         // 11.09.2026 — même patience que rz-uk-auszug-heute (charge mesurée
         // jusqu'à vingt Chrome concurrents) : 30 s plutôt que 7.
         for (let i = 0; i < 50 && !rouvert; i++) {
           lu = await zeilenInHausL3(page, HAUS, NOM);
           derniere = lu && lu.gefunden ? lu.lignes[lu.lignes.length - 1] : null;
-          rouvert = !!(derniere && derniere.includes("auszieht heute"));
+          rouvert = !!(derniere && derniere.includes("zieht heute aus"));
           if (!rouvert) await warten(600);
         }
         if (!rouvert) {

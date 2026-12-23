@@ -108,6 +108,8 @@ export const cockpitAlleRepository = Object.freeze({
       res = await supabase.rpc("netz_cockpit_teil", {});
     } catch (e) { return fehlerAus(e, COCKPIT_ALLE_NICHT); }
     const { data, error } = res || {};
+    // SRV2 (23.12.2026) : sous la clé serveur fix:403_cockpit_1223, un compte sans fonction reçoit { darf: false } au lieu de 403 — le même refus ici
+    if (!error && data && data.darf === false) return { fehler: COCKPIT_ALLE_NICHT, code: "42501" };
     return error ? fehlerAus(error, COCKPIT_ALLE_NICHT) : data;
   },
 });

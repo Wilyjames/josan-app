@@ -31,7 +31,7 @@ ${K} .zkr4-raster{align-items:start}
 ${K} .zkr4-block h4,${K} .kvl h4{font-size:var(--tbd-t-md);font-weight:700;letter-spacing:-.01em;line-height:1.3;color:var(--tbd-ink)}
 ${K} .kvl-kopf>span{font-size:var(--tbd-t-sm);font-weight:650;color:var(--tbd-body)}
 ${K} .kvl-kopf>b{font-size:var(--tbd-t-sm)}
-${K} .kvl-kopf>span,${K} .kvl-posten li>span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere}
+${K} .kvl-kopf,${K} .kvl-posten li{grid-template-columns:minmax(min(10em,55%),1fr) auto} ${K} .kvl-kopf>span,${K} .kvl-posten li>span{overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:break-word}
 ${K} .kvl-kopf>b,${K} .kvl-posten b{justify-self:end;text-align:end;white-space:normal;max-width:13rem}
 @media (max-width:40rem){${K} .kvl-kopf>b,${K} .kvl-posten b{max-width:none}}
 `;

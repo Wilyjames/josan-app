@@ -73,7 +73,7 @@ import { tt } from "../../i18n.js"; import { heuteIso } from "../../lib/dates.js
 const rolleFehler = (rolle, schreibRechte) => (!rolle
   ? tt("Rolle fehlt — der Monatsabschluss wird immer unter einem Profil geführt")
   : !darfSchreiben("abschluss", rolle, schreibRechte)
-  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schliessen einen Monat")}`
+  ? `${tt("Nur")} ${schreibRollen("abschluss", schreibRechte).map((r) => DROLE_LABEL[r] || r).join(", ")} ${tt("schließen einen Monat")}`
   : null);
 
 export const ABSCHLUSS_KEY = "state:monatsabschluss";   export const LOHN_GLOCKE = Object.freeze(["dispo:lohn"]); const LOHN_GLOCKE_AUS = Object.freeze(["dispo:chefin", "dispo:lohn"]); export const lohnGlocke = () => (lohnMineurAn(LOHN_MINEURS.GLOCKEN_NUR_LOHN) ? LOHN_GLOCKE : LOHN_GLOCKE_AUS);   // D1 (13.11) : AUS = chefin + lohn, comme avant   // m8 (07.11.2026, Wortlaut n°560 ②) : une cloche de paie va au profil Lohn — le master la voit (passtZuWho), la chefin plus
