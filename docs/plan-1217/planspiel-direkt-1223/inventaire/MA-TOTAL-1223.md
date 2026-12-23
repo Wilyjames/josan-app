@@ -1,6 +1,6 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 23.12., 13:25. MA-RECETTE n'écrit aucune correction. Avant = 630a1ddafe2 (h96e, en production). App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 23.12., 13:40. MA-RECETTE n'écrit aucune correction. Avant = 630a1ddafe2 (h96e, en production). App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
 **En une phrase : la tête réunie est BON, les 102 écrans ont été ouverts au moins une fois ; rien n'est FINI tant que les défauts plus bas sont MANQUE.**
 
@@ -14,7 +14,8 @@
 - 17 gestes rejoués à 360 : tous bons, « Vor Ort » compris (le seul PAS BON du matin).
 - « Ich bin vor Ort » dit sans réseau à 13:14:24, arrivé à 13:14:48 : la base garde 13:14:24. **La migration 20261223560000 doit être posée avant l'app** ; l'app sans elle n'a pas été essayée.
 - « Kann nicht » sans réseau : « wartet auf Netz », « ruf bitte an », puis l'absence part seule.
-- Pas couvert ici : les suites de tests du dépôt, et tous les boutons un par un sur cette tête.
+- Tous les boutons un par un, feuilles comprises : 1 414 essais à 360, 1 463 à 1440. 0 plantage, 0 erreur de page, 1 refus attendu et expliqué à l'écran (« Feierabend » avant « Vor Ort »).
+- Pas couvert ici : les suites de tests du dépôt, et les boutons à 390 et 1024.
 
 ## Verdicts par lot, le matin, avant et après, mêmes gestes à 360
 | Lot | Point | Avant | Après | Verdict |
@@ -54,7 +55,7 @@ Le tour des 180 vues a été refait sur les trois lots, sans régression vue : a
 | D3 | « Kann nicht » offert sur une Schicht passée | MA-1 | FAIT, revu sur la tête |
 | D4 | « vor Ort seit … · Anwesenheit noch nicht gemeldet » | MA-1 | FAIT, revu sur la tête |
 | D5 | Bas des écrans à 360 : la phrase de Josan est coupée | CSS-TELEFON | MANQUE |
-| D6 | Mots techniques : « (NotFoundError) », « (kein_schluessel) », « Eigentum der Maßnahme nicht gelesen » | MA-2, MA-3 | les deux premiers annoncés FAIT par MA-3, pas rejoués ici ; le troisième MANQUE |
+| D6 | Mots techniques : « (NotFoundError) », « (kein_schluessel) », « Eigentum der Maßnahme nicht gelesen » | MA-2, MA-3 | MANQUE sur la tête : vus tous les trois ; MA-3 les annonce enlevés dans e64743534d0, à rejouer |
 | D7 | Deux personnes écrivent en même temps : « Benachrichtigung nicht gesendet » | MA-1 | MANQUE : vu une fois, à reproduire |
 | D8 | Bautagebuch : « Frost » dépasse à 360 | CSS-TELEFON | MANQUE |
 | D9 | Un passager se retire : le conducteur lit « Fahrgemeinschaft geändert … am 2026-12-24 », jamais que le passager ne vient pas. En production, le jour est même faux (le 21) | MA-1 | jour corrigé ; le mot et la date MANQUE |
@@ -66,6 +67,7 @@ Le tour des 180 vues a été refait sur les trois lots, sans régression vue : a
 | D15 | Meine Lohnabrechnungen à 360 : « November 2026 » en six lignes | CSS-TELEFON | MANQUE |
 | D16 | Coupés à 360 : la date dans « Termin erstellen », « AL-LES » dans la remise de Material, le micro hors de son rond | CSS-TELEFON | MANQUE |
 | D17 | Fil de Baustelle vide : la phrase finit par deux points, « 25.12.. » | MA-3 | MANQUE |
+| D18 | Team ouvert en premier dit « Ich bin da » à quelqu'un déjà signalé présent ; juste après un passage par Plan ou Heute | MA-1 | MANQUE |
 
 **À revérifier :** « Datei nicht gefunden » en ouvrant un Tankbeleg. Mes données d'essai n'avaient pas de vrai envoi ; pas compté comme défaut.
 
