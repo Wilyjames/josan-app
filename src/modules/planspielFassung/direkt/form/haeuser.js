@@ -101,7 +101,8 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, he
 
   /* Sieben Bahnhöfe und acht Brücken: jede Schicht der Woche an ihrem Platz */
   const EL = L(leit.objekte).filter((o) => o.art === 'schicht'), ix = new Map(EL.map((o) => [o.id, nimm(o, 'einsatzleitung')]))
-  const bahn = Array.from({ length: 7 }, (_, i) => { const r = [[], [], []]; for (const o of EL) { const w = L(o.weg), z = (w[i] || {}).zustand, vor = i === 0 || (w[i - 1] || {}).zustand === 'ja'; r[z === 'ja' ? 2 : z === 'nein' || z === 'ng' || vor ? 1 : 0].push(ix.get(o.id)) } return r })
+  // eine stornierte Schicht steht an keinem Bahnhof und zählt nicht im Nenner
+  const bahn = Array.from({ length: 7 }, (_, i) => { const r = [[], [], []]; for (const o of EL.filter((x) => (L(x.weg)[0] || {}).zustand !== 'entfaellt')) { const w = L(o.weg), z = (w[i] || {}).zustand, vor = i === 0 || (w[i - 1] || {}).zustand === 'ja'; r[z === 'ja' ? 2 : z === 'nein' || z === 'ng' || vor ? 1 : 0].push(ix.get(o.id)) } return r })
   const bruecke = {}
   for (const id of BEDINGUNGEN) { const r = [[], [], []]; let x = 0; for (const o of EL) { const z = (L(o.bedingungen).find((y) => y.id === id) || {}).zustand; r[z === 'ok' ? 2 : z === 'offen' || z === 'blockiert' ? 1 : 0].push(ix.get(o.id)); if (z === 'blockiert') x++ } bruecke[id === 'person' ? 'person_regel' : id] = { r, x } }
 
