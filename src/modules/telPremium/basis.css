@@ -58,15 +58,15 @@
     --tp-linie-leise: #EEEAE1;
     --tp-tinte: #1C2027;         /* texte principal : 16:1 */
     --tp-tinte-2: #45505F;       /* texte secondaire */
-    --tp-leise: #5F6672;         /* notes : 5.26:1 sur --tp-grund */
+    --tp-leise: #525A66;         /* notes : 6.34:1 sur --tp-grund, 5.16:1 sur une ligne beige (4.28 avec #5F6672) */
     --tp-gold: #C9A44C;          /* or DÉCORATIF (jamais du texte) */
-    --tp-gold-text: #7A5A12;     /* or du TEXTE : 5.79:1 sur --tp-grund, 5.56:1 sur --tp-gold-weich */
+    --tp-gold-text: #6F5210;     /* or du TEXTE : 6.61:1 sur --tp-grund ; reste au-dessus de 4.5 dans une alerte rose */
     --tp-auf-gold: #FFFDF8;      /* texte sur bouton principal (fond --tp-gold-text) */
     --tp-gruen: #2A6B45;
     --tp-rot: #8E2A2A;
     --tp-schatten: 0 0.0625rem 0.125rem rgba(28, 32, 39, 0.06), 0 0.25rem 0.75rem rgba(28, 32, 39, 0.06);
     --tp-schatten-hoch: 0 0.5rem 1.5rem rgba(28, 32, 39, 0.14);
-    --tp-fokus-farbe: #7A5A12;
+    --tp-fokus-farbe: #6F5210;
     --tp-fokus: 0.125rem solid var(--tp-fokus-farbe);
     --tp-fokus-abstand: 0.125rem;
   }
