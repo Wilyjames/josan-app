@@ -1,6 +1,6 @@
 // ============================================================
-//  Z2-STEUERUNG — LA LECTURE : UNE fonction du serveur pour tout l'écran (zwilling_steuerung_lesen, Z5-SERVER). Tant qu'elle n'est pas posée
-//  (PGRST202 / 42883), les lectures d'aujourd'hui du Steuerpult ; rien d'autre ne change. Une part refusée = null (« nicht gelesen »).
+//  Z2-STEUERUNG — LA LECTURE : UNE fonction du serveur pour tout l'écran (zwilling_schirm_steuerung_lesen, Z5-SERVER). Tant qu'elle n'est pas
+//  posée (PGRST202 / 42883) ou ne connaît pas la partie « pult » (22023), les lectures d'aujourd'hui du Steuerpult ; rien d'autre ne change. Une part refusée = null (« nicht gelesen »).
 //  Le Steuerpult lui-même est fait par le lecteur du Planspiel (pupitreLesen) : mêmes niveaux, mêmes plafonds, des deux côtés.
 // ============================================================
 import { readFromKarte } from "../../../lib/schalterKarte.js";
@@ -10,7 +10,7 @@ import { pupitreGen } from "../../planspiel1215/lesen/katalogD1Schalter1222.js";
 import { stoppAus } from "../../planspiel1215/host/pupitre/stopp.js";
 import { tagVon, montagVon } from "./zeit.js";
 
-export const FUNKTION = "zwilling_steuerung_lesen", OHNE = Object.freeze(["PGRST202", "42883"]), GRENZE = 200;
+export const FUNKTION = "zwilling_schirm_steuerung_lesen", TEILE = Object.freeze(["stopp", "stufen", "pult"]), OHNE = Object.freeze(["PGRST202", "42883", "22023"]), GRENZE = 200;
 const obj = (x) => (x && typeof x === "object" && !Array.isArray(x) && !x.fehler ? x : null);
 
 async function rpcEcht(name, args = {}) {
@@ -18,7 +18,12 @@ async function rpcEcht(name, args = {}) {
   catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
 }
 
-/** La réponse du serveur → les parts de l'écran. */
+/** La réponse du serveur (form 1) → les parts, à plat. */
+export function flach(a) {
+  const t = a.teile || {}, p = obj(t.pult) || {}, st = obj(t.stufen);
+  return { gelesen_am: a.gelesen_am, darf: !!a.ich && a.ich.leitung === "chefin", stufen: st && obj(st.stufen), stopp: obj(t.stopp), bereiche: p.bereiche, netz: p.netz, woche: p.woche, heute: p.heute, verlauf: p.verlauf };
+}
+/** Les parts → ce que l'écran lit. */
 export function ausServer(r, { karte = null, gen = null } = {}) {
   const pult = pupitreLesen({ gen, karte, ablaufStufen: obj(r.stufen) ? { stufen: r.stufen, darf: r.darf === true } : null, autopilot: obj(r.bereiche), auftraege: null,
     netzVerlauf: Array.isArray(r.netz) ? { stufen: r.netz } : null, namen: DROLE_LABEL });
@@ -42,8 +47,8 @@ export function ausListe(liste, jetzt) {
 /** @returns {Promise<object|{ fehler: true, code: string }>} */
 export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, jetzt = () => new Date() } = {}) {
   let k; try { k = karte(); } catch { k = null; }
-  const r = await rpc(FUNKTION, {});
-  if (obj(r)) return ausServer(r, { karte: k, gen: gen() });
+  const r = await rpc(FUNKTION, { p_teile: [...TEILE] });
+  if (obj(r) && r.form === 1 && r.teile) return ausServer(flach(r), { karte: k, gen: gen() });
   if (!r || !OHNE.includes(r.code)) return { fehler: true, code: (r && r.code) || "" };
   return alt({ rpc, karte: k, gen: gen(), jetzt: jetzt() });
 }
