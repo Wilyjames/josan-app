@@ -262,7 +262,8 @@ export const A1_APP = Object.freeze([
   Object.freeze(["[lnKey(week.tag,bi,d)]:rec}));return setLnState({...lnState,", "[lnKey(week.tag,bi,d)]:rec}));setLnState({...lnState,"]),
   Object.freeze(["if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}", "if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt(\"Nachricht gesendet\")}: ${sakName||add.length+\" \"+tt(\"Teammitglieder\")}`:`Nachricht an ${sakName||add.length+\" Teammitglieder\"} gesendet`);}"]),
   Object.freeze(["    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};", "    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt(\"Kein Mitarbeiter gefunden\"),\"warn\");else toast(ft3()?`${add.length} ${tt(\"Erinnerung(en) gesendet\")}`:`${add.length} Erinnerung(en) gesendet`);};"]),
-  Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\"; import { planAbgelehnt } from \"../data/repositories/planung.js\"; import { abgelehntZurueck } from \"../lib/planAbgelehntZurueck.js\"; import { konflikteDerWoche } from \"../lib/planAntwortUebernehmen.js\";", ""]),
+  Object.freeze([" import { planAbgelehnt } from \"../data/repositories/planung.js\"; import { abgelehntZurueck } from \"../lib/planAbgelehntZurueck.js\"; import { konflikteDerWoche } from \"../lib/planAntwortUebernehmen.js\";", ""]),
+  Object.freeze([" import { erstNachAntwort } from \"../modules/ln/erstNachAntwort.js\";", ""]),
   Object.freeze([" import { baustelleKarteAn } from \"../modules/einsatzsteuerung/baustelleSchalter1223.js\";", ""]),
   Object.freeze(["{openBi===bi&&baustelleKarteAn()&&<BaustelleKarte week={week} bi={bi} data={data} drole={drole} statusMap={best.statusMap} statusLaedt={best.laedt} nichtGesendet={mae&&vw.urlaubFreigabenStand!==\"laedt\"?nichtGesendet:null} ausser={planAusser} waState={waState} lnState={lnState} rechnreg={rechnreg} oeffneZiel={oeffneZiel} tagZeigen={()=>setKastenTag(null)} zusatzOeffnen={(d)=>setZDetail({bi,d})} toast={toast}/>}", ""]),
   Object.freeze(["data-tag-i={d} className=\"k2-day\"", "className=\"k2-day\""]),
@@ -439,7 +440,7 @@ export const A3_APP = Object.freeze([
 // A4-RESSOURCEN (23.12, clé ressourcen:platz_1223, AUS) : Material, les Baustellen de la semaine en lignes au téléphone, permis par COORD4 ; prouvé par
 // material/__tests__/a4-woche-zeile-1223. Même règle que A1.
 export const A4_APP = Object.freeze([
-  Object.freeze(["{b.mat.length>0?<Spalten><div className=\"table-scroll\"><table className=\"tbl\">", "{b.mat.length>0?<div className=\"table-scroll\"><table className=\"tbl\">"]),   // lot 15 : la table en fiches
+  Object.freeze(["{b.mat.length>0?<Spalten><div className=\"table-scroll", "{b.mat.length>0?<div className=\"table-scroll"]),   // lot 15 : la table en fiches
   Object.freeze(["</datalist></div></Spalten>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}", "</datalist></div>:<Empty>{tt(\"Kein Material erfasst.\")}</Empty>}"]),   // lot 15 : la table en fiches
   Object.freeze([" import { Kurz, Spalten } from \"../modules/gemeinsam/Platz1223.jsx\"; import { blockZeile, wochenTitel } from \"../modules/material/wocheZeile1223.js\";   /* ressourcen:platz_1223 */", ""]),
   Object.freeze(["<Kurz {...wochenTitel(planBloecke,engpass,{week,tt})}>{planBloecke.map(", "{planBloecke.map("]),
