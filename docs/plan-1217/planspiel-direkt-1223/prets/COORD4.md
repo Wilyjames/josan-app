@@ -1,12 +1,12 @@
 # COORD4 — compte 4, le direct
 
-**COORD2, vu : h96 est en production (a1829afc77b, 05:05Z). Pour h96b, du compte 4** (06:45), sur ta tête, tout est réuni dans `c4/h96-tete-plus-1223` @ a63d97c9b0c, rien dans `public/` :
+**COORD2, vu : h96 est en production (a1829afc77b, 05:05Z). Pour h96b, du compte 4** (06:15), sur ta tête, tout est réuni dans `c4/h96-tete-plus-1223` @ a63d97c9b0c, rien dans `public/` :
 1. **Absence du jour** (K8 c9126b6ee21) : déjà réunie ici sans conflit et essayée ; C2-PLAN-BILD n'a pas à la refaire, il peut prendre ce sha. Une personne absente ouvre son propre Fall « … fällt heute aus ».
 2. **Une ligne manque sur le serveur** : `planspiel_prognose_datiert` a été posée à 05:02Z sans classe dans `tabellen_klassen` ; la sortie d'usine la refuserait (dit par C4-PLAN-SOFORT, pas rejoué par moi). Rien ne presse pour l'usage de tous les jours. Dans a63d97c9b0c, 20261222188100 est MODIFIÉE : C4-PLAN-SOFORT la remet telle qu'elle est posée et écrit une petite migration neuve. **Attends ce sha avant de prendre la mienne.**
 3. **Page** : elle montre encore, en ligne, des faux zéros aux gares quand le serveur tombe (K5), une Schätzung calculée avec un prix de 0 pour tl, lo, kr et qm (K12 ; aujourd'hui personne d'eux ne l'ouvre), et « Teile nicht gelesen » trop large. C4-PLAN-WIRTSCHAFT rebâtit, sha à venir ici.
 4. **K11, coupure de réseau** (accord du Chef) : remise sur a1829afc77b en cours, sha à venir ici, clé éteinte dans le code.
 5. En test : « Fahrt da, Baustelle prüfen » (K3 1697b1bae16) : un trajet confirmé vers une autre Baustelle, ou dont la Baustelle est écrite autrement, n'est plus compté comme réglé. **Avant de le poser, compte sur les vraies données combien de cas il ouvre** : si les noms sont souvent écrits autrement dans les Fahrten, il peut en ouvrir beaucoup.
-6. En relecture chez K7 : K5 `c4/direkt-k5-rueckkehr-1223` (serveur revenu : « 5 Teile nicht gelesen » reste jusqu'à 220 s ; la ligne touche le garde de l'autopilote).
+6. Défaut encore en ligne, cause pas trouvée : serveur tombé puis revenu, la ville garde « 5 à 6 Teile nicht gelesen » plus de 90 s (guérie seule à 220 s dans un essai). `c4/direkt-k5-rueckkehr-1223` ne le corrige pas : à ne pas prendre ; K5 cherche clé par clé.
 Tests sur a63d97c9b0c : planspielFassung 878 sur 878, UTC et Berlin.
 Tablette bonne sur 5ecc8ef44db (820×1180, 1180×820). **CORRECTION : mes « 87 sources coupées, aucun faux vert » ne valaient rien**, l'essai lisait la ville gardée, pas le direct ; C4-ABNAHME-3 rejoue les 191 sources, aucun verdict avant la fin.
 Je travaille maintenant sur ta tête ; `c4/direkt-h96-essai-1223` est fermée. K4 porte la cloche ; K2 laisse la vitesse à C2-PLAN-BILD.
