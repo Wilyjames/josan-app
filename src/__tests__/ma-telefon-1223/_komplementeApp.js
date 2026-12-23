@@ -1,0 +1,21 @@
+// ============================================================
+//  MA-TELEFON (23.12.2026, compte 4) — LISTE FERMÉE des cinq compléments de legacy/App.jsx, mot pour mot [aujourd'hui, avant], sur des
+//  lignes existantes (aucune ligne ajoutée). Lue par ohneLesejournal (c2-konzept-rechte-1222), que composent les gardes des autres
+//  lots : elles comparent le texte SANS eux à leur base. Les cinq ou aucun ; un mot changé → l'aide lève et la garde tombe.
+// ============================================================
+export const MA_TELEFON_APP = Object.freeze([
+  ['import WartetAufNetz from "../components/WartetAufNetz.jsx"; import { zeitraumZusatz } from "../modules/abwesenheit/zeitraumZusatz.js"; ', ""],
+  ['import { useReiterOben } from "../lib/reiterOben.js"; ', ""],
+  ["useReiterOben(tab);", ""],
+  ['{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}', '{a.von?` · ${berlinDatum(a.von)}→${berlinDatum(a.bis||a.von)}`:""}{a.fileId?tt("· 📎 AU"):""}'],
+  ['<WartetAufNetz schluessel="state:antraege" id={a.id}><span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span></WartetAufNetz>',
+    '<span className={"st-chip "+a.status} data-anker="ma-antrag-status">{statusWort(a.status)}</span>'],
+].map((p) => Object.freeze(p)));
+export function ohneMaTelefon(text, pfad) {
+  const t = String(text);
+  if (!String(pfad || "").replace(/\\/g, "/").endsWith("src/legacy/App.jsx")) return t;
+  const n = MA_TELEFON_APP.map(([neu]) => t.split(neu).length - 1);
+  if (n.every((x) => x === 0)) return t;
+  if (n.some((x) => x !== 1)) throw new Error(`${pfad} : complément inconnu de MA-TELEFON (${n.join(", ")})`);
+  return MA_TELEFON_APP.reduce((a, [neu, alt]) => a.replace(neu, () => alt), t);
+}

@@ -12,7 +12,7 @@ import { Ic, Sheet } from "./MaHeute.jsx";
 import { nichtStoerenLesen } from "../notifications/nichtStoeren.js";
 import { tt } from "../../i18n.js";
 import { kopfDatum, heuteSchichten, heuteHauptSchicht, schichtPhase } from "../maHeute/logic.js";
-import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js"; import { grussAn } from "../../lib/hotfixGutenTag1215.js"; import { grussWort } from "../../lib/hotfixEntlasten1215.js"; import { EntlastenMaGruss } from "../../components/EntlastenFalte.jsx";   // AUDIT2-1113 : jamais un identifiant dans le salut
+import { kopfGruss, initialen, kopfTitel, kopfOhneKw, nichtStoerenAbfrage, grussVorname } from "./kopfLogik.js"; import { grussAn } from "../../lib/hotfixGutenTag1215.js"; import { EntlastenMaGruss } from "../../components/EntlastenFalte.jsx";   // AUDIT2-1113 : jamais un identifiant dans le salut
 import { KopfSlotPlatz } from "./MaKopfSlot.jsx"; import { titelMaCss } from "../../lib/titelV2_1222.js";   // css:v2_titel_normal_ma_1222 (AUS : "")
 import { kopfAlt } from "./heuteSchalter.js"; import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)
 import { josanUeberKnopf } from "./josanOeffnen.js";
@@ -134,7 +134,7 @@ export default function MaKopfTor({ altEl = null, name = "", daten = null, meId 
       <span className="mx-hi">
         <small data-anker="ma-kopf-datum">{titel ? (grussAn() && !nurLesen ? <EntlastenMaGruss name={grussVorname(name)} jetzt={jetzt} datum={kopfOhneKw(kopfDatum(jetzt))} /> : kopfOhneKw(kopfDatum(jetzt))) : kopfDatum(jetzt)}{!nurLesen && ns && ns.moeglich && ns.an ? <span data-anker="ma-kopf-nicht-stoeren"> · 🌙 {tt("Nicht stören")}</span> : null}</small>
         {titel ? <b data-anker="ma-kopf-titel">{tt(titel)}</b>
-          : <b data-anker="ma-gruss">{tt(grussAn() && phase !== "nach" ? grussWort(jetzt) : kopfGruss(jetzt, phase))}{grussVorname(name) ? `, ${grussVorname(name)}` : ""}</b>}
+          : <b data-anker="ma-gruss">{tt(kopfGruss(jetzt, phase))}{grussVorname(name) ? `, ${grussVorname(name)}` : ""}</b>}
       </span>
       <KopfSlotPlatz />{titelMaCss() ? <style data-titel-ma-1222="">{titelMaCss()}</style> : null}
       {!saatBereit ? null : glocke}
