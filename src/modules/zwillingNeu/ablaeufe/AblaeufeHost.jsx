@@ -5,7 +5,7 @@ import { kontoAktuell } from "../../../lib/storage.js";
 import { ablaufSichtAn, sitzungsIch } from "../../tagesbericht/ablaufSicht.js";
 import Ablaeufe from "./Ablaeufe.jsx";
 const sicher = (f) => { try { return f(); } catch { return null; } };
-export default function AblaeufeHost({ heute = null, weiteres = null }) {
+export default function AblaeufeHost({ heute = null, weiteres = null, onVertretung = null }) {
   const [ich] = useState(() => { const a = sicher(verlaufAkteur), kontoId = sicher(kontoAktuell) || ""; return sicher(() => (ablaufSichtAn() ? sitzungsIch(kontoId, a) : null)) || { kontoId, name: (a && a.name) || "", drole: (a && a.drole) || "" }; });
-  return <Ablaeufe heute={heute} profil={ich.drole || null} ich={ich} darf weiteres={weiteres} />;
+  return <Ablaeufe heute={heute} profil={ich.drole || null} ich={ich} darf weiteres={weiteres} onVertretung={onVertretung} />;
 }

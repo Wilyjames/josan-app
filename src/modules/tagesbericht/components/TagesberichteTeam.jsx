@@ -466,7 +466,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
         {reiter === "vorschlaege" ? <LernVorschlaege heute={heute} namen={namen} onLage={melden.vorschlaege} /> : null}
         {reiter === "vertretung" ? <><Vertretungsplan heute={heute} namen={namen} onLage={melden.vertretung} />{designAn() && uebergabeAnSicher() ? <UebergabeLeitung namen={namen} /> : null}</> : null}
         {reiter === "ziele" ? <><ZieleTeam heute={heute} namen={namen} onLage={melden.ziele} />{zielgespraechAn() ? <ZielgespraecheTeam heute={heute} namen={namen} /> : null}</> : null}
-        {reiter === "ablauf" ? nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} weiteres={() => <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} />} /> : <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /> : null}
+        {reiter === "ablauf" ? nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} onVertretung={() => waehlen("vertretung")} weiteres={() => <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} />} /> : <AblaufVerwaltung heute={heute} {...(ablaufProps || {})} onLage={melden.ablauf} /> : null}
       </>
       <style data-anker="digzw.stil">{DIGZW_CSS}</style>
     </div>
@@ -541,7 +541,7 @@ export default function TagesberichteTeam({ heute: heuteVorgabe, start = "cockpi
           ? <><Vertretungsplan heute={heute} namen={namen} /><UebergabeLeitung namen={namen} /></>
           : <Vertretungsplan heute={heute} namen={namen} />)}
         {reiter === "ziele" && <ZieleTeam heute={heute} namen={namen} />}
-        {reiter === "ablauf" && (nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} weiteres={() => <AblaufVerwaltung heute={heute} />} /> : <AblaufVerwaltung heute={heute} />)}
+        {reiter === "ablauf" && (nachPlanspielAn() ? <AblaeufeNachPlanspiel heute={heute} onVertretung={() => waehlen("vertretung")} weiteres={() => <AblaufVerwaltung heute={heute} />} /> : <AblaufVerwaltung heute={heute} />)}
         {reiter === "ziele" && zielgespraechAn() && <ZielgespraecheTeam heute={heute} namen={namen} />}
       </div>)}
       {/* Design lot 7 (n° 2) : le Leitsatz EN BAS, une fois, AUSSI sous la bande (elle porte la phrase du Ressort) ;

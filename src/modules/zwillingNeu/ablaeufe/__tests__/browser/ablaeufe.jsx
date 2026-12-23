@@ -16,6 +16,6 @@ createRoot(document.getElementById("root")).render(
   <>
     <header style={{ display: "flex", alignItems: "center", height: "3.5rem", padding: "0 1rem", background: "var(--flaeche)", borderBottom: "1px solid var(--linie)" }}><b>Abläufe</b></header>
     <main style={{ padding: "1rem", maxWidth: "80rem", margin: "0 auto" }}>
-      <Ablaeufe heute={PROBE_HEUTE} profil={q.get("profil") || "einsatzleiter"} darf lesen={lesen} nachlesen={async () => (v === "nicht" ? {} : { netzVerlauf: probeVerlauf() })} hoeren={() => () => {}} gesten={gesten} weiteres={() => <p>Vorschläge und Vorlagen</p>} />
+      <Ablaeufe heute={PROBE_HEUTE} profil={q.get("profil") || "einsatzleiter"} darf lesen={lesen} nachlesen={async () => (v === "nicht" ? {} : { netzVerlauf: probeVerlauf() })} hoeren={() => () => {}} gesten={gesten} onVertretung={() => window.GERUFEN.push(["vertretung"])} oeffneSchirm={(v) => window.GERUFEN.push(["schirm", v])} weiteres={() => <p>Vorschläge und Vorlagen</p>} />
     </main>
   </>);

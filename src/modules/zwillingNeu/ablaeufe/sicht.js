@@ -8,6 +8,7 @@ import { ablaufName, katalogLesbar } from "../../planspielFassung/direkt/ablaufN
 import { weitergabePruefen, weitergebenText } from "../../tagesbericht/ablauf.js";
 import { rollenVon } from "../../tagesbericht/profilEmpfang.js";
 import { anlassText } from "../../tagesbericht/ablaufSicht.js";
+import { gesteFuer } from "./gesten.js";
 import { traegerVon } from "../../planspiel1215/host/plan1222/ablaeufe/traeger.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -24,27 +25,38 @@ export function seitWann(schritte, i, heute) {
   return { tag, text: tag === heute ? "heute" : n ? `${n} ${n === 1 ? "Werktag" : "Werktagen"} (${de(tag)})` : de(tag) };
 }
 
-function eintrag(p, kontext, heute) {
+/** D'abord ce qui est à moi, puis ce qui est arrêté ou en retard (le plus ancien d'abord, sans date : après), puis ce qui tourne. À égalité : l'ordre du Planspiel. */
+export const GRUPPEN = Object.freeze([["mir", "Bei dir"], ["haengt", "Es hängt"], ["laeuft", "Läuft gut"]]);
+export const gruppeVon = (e) => (e.beiMir ? "mir" : e.zustand !== "gruen" ? "haengt" : "laeuft");
+function ordnen(liste) {
+  const g = (e) => (e.beiMir ? 0 : 2) + (e.zustand !== "gruen" ? 0 : 1), seit = (e) => (e.zustand === "gruen" ? "" : (e.seit && e.seit.tag) || "9999");
+  return liste.map((e, i) => [e, i]).sort(([a, i], [b, j]) => g(a) - g(b) || (seit(a) < seit(b) ? -1 : seit(a) > seit(b) ? 1 : i - j)).map(([e]) => e);
+}
+
+function eintrag(p, kontext, heute, drole) {
   const i = p.schritt.position - 1, schritte = p.schritte.map((s, k) => ({ nr: s.nr, titel: ablaufName(s.titel), wer: wer(s),
     stand: s.stand === "erledigt" ? "fertig" : k === i ? "jetzt" : s.stand === "storniert" ? "storniert" : "offen", fertigAm: s.stand === "erledigt" ? de(s.erledigt) : null, frist: de(s.frist) }));
   const katalog = p.heute && p.heute.id ? katalogLesbar(katalogHeute()).je.get(p.heute.id) : null;
-  return {
+  const e = {
     id: p.id, name: ablaufName(p.name), anlass: kontext, zustand: p.zustand, zustandText: ZUSTAND[p.zustand], beiMir: p.duBistDran,
     jetzt: ablaufName(p.schritt.titel), nr: p.schritt.nr, schritt: p.schritt.position, von: p.schritt.von, wer: p.traeger.name, niemand: p.traeger.besetzt === false,
     seit: seitWann(p.schritte, i, heute), frist: p.frist.tag && !p.motive.some((m) => m.text === p.frist.text) ? p.frist.text : null, haengt: p.motive.map((m) => satz(m.text)), endet: p.schritt.ende && p.schritt.ende.text ? p.schritt.ende.text : null,
-    wartet: p.schritt.stand === "wartet", kette: !!p.kettenCode, schritte, danach: katalog ? katalog.folgt.map((x) => katalogLesbar(katalogHeute()).je.get(x)).filter((a) => a && !a.lohn).map((a) => ({ id: a.id, name: a.name })) : [],
+    wartet: p.schritt.stand === "wartet", stand: p.schritt.stand, kette: !!p.kettenCode, lohn: !!p.lohn, funktion: p.schritt.funktion, profile: p.schritt.profile, fertig: schritte.filter((s) => s.stand === "fertig").length, schritte, danach: katalog ? katalog.folgt.map((x) => katalogLesbar(katalogHeute()).je.get(x)).filter((a) => a && !a.lohn).map((a) => ({ id: a.id, name: a.name })) : [],
   };
+  // la raison écrite par la personne qui a bloqué : le texte de la tâche, déjà ouvert à la Leitung dans « Alle Aufgaben » ; jamais pour une étape de la paie
+  if (p.blockGrund && e.stand === "blockiert" && !e.lohn) e.haengt = [satz(`Blockiert: ${p.blockGrund}`), ...e.haengt.slice(1)];
+  return { ...e, geste: e.beiMir || e.zustand !== "gruen" ? gesteFuer(e, drole) : null };
 }
 
 /** → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
-export function ablaeufeSicht(quellen, { heute, profil = null } = {}) {
-  const A = ablaeufeLesen(quellen || {}, null, { heute, profil });
+export function ablaeufeSicht(quellen, { heute, profil = null, darf = false } = {}) {
+  const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf });
   const kontext = new Map(L(quellen && quellen.dossiers && quellen.dossiers.ketten).map((e) => [String(e.kette.id), anlassText(e.kette)]));
   for (const k of L(quellen && quellen.kettenDossiers)) kontext.set(String(k.id), String((k.kontext && k.kontext.baustelle) || ""));
   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail
   const nichtGelesen = A.nichtGelesen.filter((n) => ["Laufende Abläufe", "Ketten"].includes(n.quelle)).map((n) => n.text);
   if (!A.punkte) return { gelesen: false, zahl: null, eintraege: [], haengt: null, laeuft: null, beiMir: null, nichtGelesen };
-  const eintraege = A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute)), n = (f) => eintraege.filter(f).length;
+  const eintraege = ordnen(A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute, darf ? profil : null))), n = (f) => eintraege.filter(f).length;
   return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen };
 }
 
