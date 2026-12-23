@@ -1,6 +1,6 @@
 // D1, die Häuser der Stadt: Dinge, Namen, 24 Häuser, jede Baustelle, jede Person, Bahnhöfe, Brücken, Plätze (Werkstatt: bauer/bauen.mjs). Rein.
 // Ein Haus ohne Lesung bleibt stehen und sagt es: seine Räume heißen „Nicht gelesen.“, nie „hier wartet nichts“.
-import { buendeln } from './buendeln.js'
+import { buendeln, mitFahrern } from './buendeln.js'
 import { s, zc } from './worte.js'
 import { ding, linkId } from './ding.js'
 import { HAUS_LISTE } from './hausListe.js'
@@ -12,7 +12,7 @@ const PROFIL = { einsatzleitung: 'profil/einsatzleiter', projektmanager: 'profil
 const MOEBEL = { tafel: 'tafel', telefon: 'telefon', regal: 'regal', hof: 'schluessel', gleis: 'gleis', buero: 'buero', akten: 'akten', bank: 'bank', schalter: 'schalter', parkplatz: 'parkplatz', schreibtisch: 'buero', pult: 'pult', tresor: 'tresor', postfach: 'postfach', besprechung: 'runde', runde: 'runde', fach: 'postfach', betten: 'bett' }
 const FENSTER = { Fzliste: 'Fahrzeuge', Fzzuord: 'Fahrzeug zuordnen', Fzprotokoll: 'Übergabe-Protokoll', Fzpostfach: 'Fuhrpark-Postfach', Fzfuehrerschein: 'Führerscheine', Fzadac: 'ADAC', Fzwartung: 'Wartung', Fzereignis: 'Panne und Schaden', Fzfahrten: 'Fahrten', Fzversicherung: 'Kfz-Versicherung', Fzkosten: 'Fahrzeugkosten', Matverfolgung: 'Material-Verfolgung', Wa: 'Nachrichten senden', Unbest: 'Offene Bestätigungen', Durchfuehrung: 'Durchführung', Qmcockpit: 'QM-Cockpit', Gfcockpit: 'GF-Cockpit', Berichte: 'Berichte', Cockpit: 'Cockpit', Koord: 'Koordination', Todosall: 'Alle Aufgaben', Ziele: 'Ziele', Ueberwachung: 'Überwachung', Speicher: 'Speicher', Verlauf: 'Verlauf', Urlaubverw: 'Urlaubsverwaltung', Bestaetigungen: 'Bestätigungen', Kosten: 'Kosten', Psakleidung: 'PSA und Kleidung', Medizinisch: 'Medizinische Nachweise', Notation: 'Notation', Auditmappe: 'Audit-Mappe', Lohnauto: 'Lohn (bleibt außen)', Lohn: 'Lohn (bleibt außen)', Lohnmonat: 'Lohn (bleibt außen)', Loehne: 'Lohn (bleibt außen)' }
 const BEDINGUNGEN = ['person', 'einweisung', 'fahrzeug', 'fahrt', 'unterkunft', 'material', 'kraftstoff', 'system']
-const RZ = { blockiert: 0, offen: 1, ok: 2, ohne: 3 }, rang = (o) => (RZ[o.zustand] ?? 2) + (o.frist ? 0 : 0.5)
+const RZ = { blockiert: 0, offen: 1, ok: 2, ohne: 3 }, rang = (o) => (RZ[o.zustand] ?? 2) + (o.frist ? 0 : 0.5) - (o.vorn ? 1 : 0)
 const txt = (a) => (a == null ? '' : typeof a === 'string' ? s(a) : s(a.text || a.satz || a.kurz || ''))
 /** Was blockiert ist, aber in keinem Raum liegt (eine Person, eine Baustelle hinter einer Schicht), wird genannt statt verschwiegen. */
 const ohneRaum = (m) => {
@@ -52,7 +52,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   }
   const N = [], NM = new Map(), nam = (t) => { t = s(t); let i = NM.get(t); if (i == null) { i = N.length; N.push(t); NM.set(t, i) } return i }
   const zimmer = (m, h, nurObj) => {
-    const ob = nurObj ? L(m && m.objekte) : buendeln(m && m.objekte, h), inh = L(m && m.inhalte)
+    const ob = nurObj ? L(m && m.objekte) : buendeln(mitFahrern(m && m.objekte, modell('fuhrpark'), heute), h), inh = L(m && m.inhalte)
     return L(m && m.achse && m.achse.stufen).map((q, ri) => {
       const d = ob.filter((o) => o.stufe === q.id).sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) for (const id of o.auch || [o.id]) merke(id, h, ri, i); return i })
       const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(x.name)))

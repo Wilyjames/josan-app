@@ -5,6 +5,7 @@
 import { signalVon, neuVon, BUERO } from "../../../../../signale1216/signalPlan.js";
 import { WEITERE, VIEW_GESTE, familienName, einordnung, PLAN_KLASSE } from "../../../../../signale1216/signalStandard.js";
 import { EINFACH as NAME } from "../../../../../signale1216/signalName.js";
+import { ablaufStand, ablaufSache, meldungName, fahrzeugId } from "../../../../../signale1216/signalAblauf.js";
 import { istPaie } from "../../signale.js";
 import { erledigt, nurInfo, einsatzTag, vonSelbstSatz } from "../../../../../signale1216/signalErledigt.js"; export { erledigt, einsatzTag };
 import { txt, liste, istObj, isoTag, deDatum, tageBis, tagPlus, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
@@ -47,6 +48,8 @@ export function freieMeldung(m) {
 }
 /** TÜV et ADAC : le véhicule que la Meldung nomme en tête de son texte (« WI-AB 123 — TÜV läuft ab … ») ; rien d'autre n'en est lu. */
 const fahrzeugWort = (m) => { if (!/^(fz_tuev|fahrzeug_tuev|fz_adac)$/.test(txt(m.typ))) return ""; const t = txt(m.text).split(" — "); return t.length > 1 && t[0].length <= 40 ? t[0] : ""; };
+/** Le nom du signal ; « abgelaufen » a le sien (signalAblauf.js). */
+const nameVon = (m, s, tag) => { const a = ablaufStand(m, tag); return a && a.vorbei ? meldungName(m, tag) : NAME[s.typ] || txt(s.name); };
 const wochentag = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 /** Le jour dû : n jours ouvrés (la règle du moteur : lundi à vendredi, sans les jours fériés passés par l'hôte) après l'arrivée, ou les
  *  heures du délai ; null sans délai. */
@@ -65,7 +68,7 @@ export function faelligNach(m, mass, feiertage = null) {
   if (!mass) return null;
   const da = isoTag(m.created_at), z = istObj(m.ziel) ? m.ziel : {}, tag = einsatzTag(z);
   if (mass.vortag) { const v = tag && tagPlus(tag, -mass.vortag); return v && (!da || v >= da) ? v : da; }   // déjà la veille ou plus tard : tout de suite
-  if (mass.ablauf) return isoTag(z.ablauf || z.gueltigBis || z.frist) || (da && tagPlus(da, mass.ablauf[mass.ablauf.length - 1]));
+  if (mass.ablauf) return (ablaufStand(m) || {}).bis || isoTag(z.ablauf || z.gueltigBis || z.frist) || (da && tagPlus(da, mass.ablauf[mass.ablauf.length - 1]));
   const ab = mass.abEnde && tag && (!da || tag > da) ? tag : m.created_at;
   return typeof mass.tage === "number" ? isoTag(ab) && tagPlus(isoTag(ab), mass.tage) : faelligAm(ab, mass, feiertage);
 }
@@ -87,20 +90,20 @@ export function modell(ein = {}) {
     const z = istObj(m.ziel) ? m.ziel : {}, o = istObj(z.objekt) ? z.objekt : z, bauName = txt(z.baustelleKey) || (txt(o.art) === "baustelle" ? txt(o.id) : "");
     const maId = txt(z.maId) || (txt(o.art) === "person" ? txt(o.id) : "") || (/^ma:(.+)$/.exec(txt(m.an)) || [])[1] || "";
     // la même alarme sur la même chose ne fait qu'un objet : c'est la plus ancienne qui fixe l'échéance
-    const key = `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${bauName || maId ? "" : txt(m.id)}`, faellig = faelligNach(m, mass, k.q.feiertage);
+    const A = ablaufStand(m, k.tag), key = A ? `${A.vorbei}|${s.typ}|${ablaufSache(m)}` : `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${bauName || maId ? "" : txt(m.id)}`, faellig = faelligNach(m, mass, k.q.feiertage);
     const g = gruppen.get(key);
-    if (!g) gruppen.set(key, { m, s, E, info, auskunft, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) || txt(s.view) });
+    if (!g) gruppen.set(key, { m, s, E, A, info, auskunft, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) || txt(s.view) });
     else { g.ids.push(txt(m.id)); g.n += 1; if (!m.gelesen_am) g.neu += 1; g.info = g.info && info; if (txt(m.created_at) < txt(g.m.created_at)) { g.m = m; g.s = s; g.E = E; } if (faellig && (!g.faellig || faellig < g.faellig)) g.faellig = faellig; }
   }
-  const objekte = [...gruppen.values()].map(({ m, s, E, info, auskunft, bauName, maId, faellig, ids, n, neu, view }) => {
-    const rest = tageBis(k.tag, faellig), stufe = auskunft ? "auskunft" : stufeVon(rest);
+  const objekte = [...gruppen.values()].map(({ m, s, E, A, info, auskunft, bauName, maId, faellig, ids, n, neu, view }) => {
+    const weg = !!(A && A.vorbei), rest = tageBis(k.tag, faellig), stufe = auskunft ? "auskunft" : weg ? "ueberfaellig" : stufeVon(rest), fz = fahrzeugId(m);
     const wer = maId ? k.wer(maId) : null, idx = bauName ? k.bau(bauName) || (liste(k.q.baustellen).some((b) => txt(b && b.id) === bauName) ? `baustelle:${bauName}` : null) : null;
     const ort = idx ? txt((liste(k.q.baustellen).find((b) => `baustelle:${txt(b && b.id)}` === idx) || {}).name) : "", an = /^dispo:(.+)$/.exec(txt(m.an));
     const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || (maId ? wer || "Mitarbeiter" : HAUS_WEM[s.haus] || "wer die Meldung bekommen hat"), seit = tageBis(m.created_at, k.tag);
-    return { auch: ids.map((x) => `signal:${x}`), ...objekt({
-      id: `signal:${txt(m.id)}`, art: "signal", name: [NAME[s.typ] || txt(s.name), ort || wer || fahrzeugWort(m)].filter(Boolean).join(" – "), stufe, zustand: auskunft ? "ohne" : stufe === "ueberfaellig" ? "blockiert" : "offen",
-      grund: [auskunft ? NUR_WISSEN : stufe === "ueberfaellig" ? spaetWort(rest) : stufe === "heute" ? `Heute fällig${E.mass.uhr ? ` bis ${E.mass.uhr}:00 Uhr` : E.klasse === "sofort" ? ", sofort" : ""}` : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : isoTag(m.created_at) ? "Heute eingegangen" : "Ohne Datum", n > 1 && `${n} Meldungen dazu`],
-      verantwortlich: wem, frist: faellig, links: [idx, wer && `mitarbeiter:${maId}`],
+    return { auch: ids.map((x) => `signal:${x}`), ...(weg ? { vorn: true } : null), ...objekt({
+      id: `signal:${txt(m.id)}`, art: "signal", name: [nameVon(m, s, k.tag), [ort || wer || fahrzeugWort(m), A && A.bis && `${weg ? "seit" : "bis"} ${deDatum(A.bis)}`].filter(Boolean).join(", ")].filter(Boolean).join(" – "), stufe, zustand: auskunft ? "ohne" : stufe === "ueberfaellig" ? "blockiert" : "offen",
+      grund: [auskunft ? NUR_WISSEN : weg ? (A.bis ? `Abgelaufen seit ${deDatum(A.bis)}` : "Schon abgelaufen") : A && A.bis ? `Gilt noch bis ${deDatum(A.bis)}` : stufe === "ueberfaellig" ? spaetWort(rest) : stufe === "heute" ? `Heute fällig${E.mass.uhr ? ` bis ${E.mass.uhr}:00 Uhr` : E.klasse === "sofort" ? ", sofort" : ""}` : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : isoTag(m.created_at) ? "Heute eingegangen" : "Ohne Datum", n > 1 && `${n} Meldungen dazu`],
+      verantwortlich: wem, frist: faellig, links: [idx, wer && `mitarbeiter:${maId}`, fz && `fahrzeug:${fz}`],
       bedingungen: [bedingung("gelesen", "Gelesen", neu === 0), !auskunft && bedingung("erledigt", "Erledigt", stufe === "ueberfaellig" ? "blockiert" : false)],
       fuenf: { geplant: auskunft ? null : info ? "Zu lesen, ohne Frist" : E.wort ? [`Zu erledigen ${E.wort}${E.standard ? " (Standard)" : ""}`, E.grund.replace(/\.$/, "")] : fristWort(E.mass) && `Zu erledigen ${fristWort(E.mass)}`, getan: [deDatum(m.created_at) && `Gemeldet am ${deDatum(m.created_at)}`, neu === 0 && "gelesen"], fehlt: auskunft ? "Nichts" : "Bearbeitung" },
       gesten: [view && k.geste("oeffnen", VIEW_GESTE[view] || "An der Stelle öffnen", view)],
@@ -118,7 +121,7 @@ export function modell(ein = {}) {
   for (const m of liste(k.q.selbstErledigt)) {
     const satz = vonSelbstSatz(m), s = satz && (planTyp(m.typ) || freieMeldung(m));
     if (!s || !txt(m.id)) continue;
-    objekte.push(objekt({ id: `signal:${txt(m.id)}`, art: "signal", name: ABWESEND.test(txt(m.typ)) ? "Abwesenheit" : [NAME[s.typ] || txt(s.name), fahrzeugWort(m)].filter(Boolean).join(" – "), stufe: "auskunft", zustand: "ok", grund: [satz], verantwortlich: null, frist: null,
+    objekte.push(objekt({ id: `signal:${txt(m.id)}`, art: "signal", name: ABWESEND.test(txt(m.typ)) ? "Abwesenheit" : [nameVon(m, s, k.tag), fahrzeugWort(m)].filter(Boolean).join(" – "), stufe: "auskunft", zustand: "ok", grund: [satz], verantwortlich: null, frist: null,
       fuenf: { getan: [deDatum(m.created_at) && `Gemeldet am ${deDatum(m.created_at)}`, satz], fehlt: "Nichts" }, gesten: [] }));
   }
   return modellBauen(k, { frage: "Was braucht heute eine Hand?", stufen: STUFEN, leer: "signale", ausgang: AUSGANG, orte: INHALT_ORT, objekte });
