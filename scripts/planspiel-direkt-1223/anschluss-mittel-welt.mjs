@@ -47,6 +47,18 @@ export async function weltMittel(db) {
     if (x.draussen) M.bewegungen.push({ id: `am-x${i}`, typ: "ausgabe", artikelId: `am-m${i}`, artikel: x.name, menge: x.draussen, baustelle: `Probefeld ${i}`, ts: iso(1) }); W.artikel.push(x);
   }
   await legen(db, "state:material", M);
+  // Lot 4 : Nachweise, ihre Anforderungen, Rückmeldungen, Verträge, Kosten, Bewertungen
+  const L = await lies(db, "state:ln", {}), P = await lies(db, "state:projekte", []), woche = (n) => { const m = new Date(mo); m.setDate(m.getDate() - 7 * n); const s = new Date(m); s.setDate(s.getDate() + 6); const z = (x) => [x.getDate(), x.getMonth() + 1].map((y) => String(y).padStart(2, "0")).join("."); return `${z(m)}-${z(s)}.${String(s.getFullYear() % 100).padStart(2, "0")}`; };
+  W.ln = Object.entries(L).filter(([, r]) => r && r.fname && r.ts && /^(geprueft|hochgeladen)$/.test(r.st)).sort((a, b) => b[1].ts.localeCompare(a[1].ts)).slice(0, 55).map(([, r], i) => { r.fname = `Nachweis ${i}x.pdf`; if (r.st === "geprueft") { r.pruefer = `Prüfer ${i % 7}x`; r.pruefTs = r.ts; } return { datei: r.fname, pruefer: r.pruefer || null }; });
+  W.anfragen = [0, 1].map((i) => ({ titel: `Probefeld ${i}`, mahnungen: i + 1 })); W.rueck = []; W.kosten = []; W.noten = []; W.faelle = []; W.vertraege = [];
+  await legen(db, "state:lnanfragen", W.anfragen.map((x, i) => ({ id: `am-l${i}`, key: `${woche(1)}|${i}`, tag: woche(1), bi: i, titel: x.titel, von: tag(8), bis: tag(6), empfaenger: ["GEHEIM Eins"], status: "offen", mahnungen: x.mahnungen, letzteMahnung: iso(2), wer: "GEHEIM Zwei", createdAt: iso(5) })));
+  for (let i = 0; i < 77; i++) W.rueck.push({ wer: sd.mitarbeiter[i % 20].name, am: de(2 + Math.floor(i / 20)), nein: i % 3 === 0, tel: i % 2 === 1 });
+  await legen(db, "state:warueck", W.rueck.map((x, i) => ({ id: `am-r${i}`, tag: woche(0), name: x.wer, umfang: "woche", schichtKey: null, antwort: x.nein ? "abgelehnt" : "bestaetigt", grund: x.nein ? "GEHEIM Grund" : null, quelle: x.tel ? "telefon" : "whatsapp", empfangen_am: `${tag(2 + Math.floor(i / 20))}T10:00:00.000Z`, erfasst_am: iso(1), st: "validiert" })));
+  P.slice(0, 2).forEach((p, i) => { const x = { titel: p.titel, ag: `Probebahn ${i}x`, nr: `VG-${40 + i}x`, was: `Gleis ${i}x erneuern`, best: `BE-${i}x` }; p.vertrag = { auftraggeber: x.ag, auftraggeberStelle: "Stelle Probe", auftraggeberAdresse: "GEHEIM Weg 9", vergabeNr: x.nr, massnahme: x.was }; (p.lose || []).forEach((l) => { l.bestellNr = x.best; }); W.vertraege.push(x); });
+  V.kostenPositionen = V.kostenPositionen || []; for (let i = 0; i < 80; i++) { const x = `Probekosten ${i}x`; V.kostenPositionen.push({ id: `am-k${i}`, bezeichnung: x, kategorie: "Büro", betrag: 10 + i, datum: tag(3 + (i % 20)), wirkung: "global" }); W.kosten.push(x); }
+  const E = [], St = []; for (let i = 0; i < 33; i++) { const m = sd.mitarbeiter[i % 20]; E.push({ id: `am-e${i}`, mitarbeiterId: m.id, quelle: i % 2 ? "ln_verspaetung" : "dokument_verspaetung", delta: -2 - (i % 3), createdAt: `${tag(3 + i)}T10:00:00.000Z`, notiz: "GEHEIM Notiz" }); W.noten.push({ wer: m.name, punkte: 2 + (i % 3), am: de(3 + i) }); }
+  for (let i = 0; i < 4; i++) { const m = sd.mitarbeiter[i], da = i % 2 === 0; St.push({ id: `am-s${i}`, baustelle: "Musterstadt Gbf", betreff: `Vorfall ${i}x`, text: "GEHEIM Text", status: "offen", verursacher: [m.id], verteiler: [], antworten: da ? { [m.id]: { text: "GEHEIM Antwort", ts: iso(1) } } : {}, schuldfrage: {}, createdAt: iso(4) }); W.faelle.push({ wer: m.name, betreff: `Vorfall ${i}x`, da }); }
+  await legen(db, "state:notation", { bewertungEreignisse: E, stellungnahmen: St, notenVorschlaege: [] }); await legen(db, "state:ln", L); await legen(db, "state:projekte", P);
   await legen(db, "state:psaq", psaq); await legen(db, "app:stammdaten", sd); await legen(db, "state:verwaltung", V);
   return W;
 }
@@ -72,4 +84,14 @@ export const FELDER = [
   { lot: 3, name: "Artikel mit eigener Karte", soll: (W) => W.artikel.map((x) => [null, `"n":"${x.name}"`]) },
   { lot: 3, name: "im Lager und auf Baustellen", soll: (W) => W.artikel.map((x) => [x.name, `${x.frei} Stück im Lager, ${x.draussen} auf Baustellen`]) },
   { lot: 3, name: "unter dem Mindestbestand (freier Bestand)", soll: (W) => W.artikel.filter((x) => x.knapp).map((x) => [x.name, `Nur ${x.frei} Stück frei im Lager, mindestens ${x.mindest}`]) },
+  { lot: 4, name: "Datei des Leistungsnachweises", soll: (W) => W.ln.map((x) => [null, x.datei]) },
+  { lot: 4, name: "Prüfer des Leistungsnachweises", soll: (W) => W.ln.filter((x) => x.pruefer).map((x) => [null, new RegExp(`${x.datei}[^"]*geprüft von ${x.pruefer}`)]) },
+  { lot: 4, name: "Anforderung eines Nachweises", soll: (W) => W.anfragen.map((x) => [`Nachweis angefordert: ${x.titel}`, `${x.mahnungen}-mal erinnert`]) },
+  { lot: 4, name: "Rückmeldung per WhatsApp oder Telefon", soll: (W) => W.rueck.map((x) => [x.wer, new RegExp(`Antwort per ${x.tel ? "Telefon" : "WhatsApp"} am ${x.am}: ${x.nein ? "abgelehnt" : "bestätigt"}`)]) },
+  { lot: 4, name: "Auftraggeber", soll: (W) => W.vertraege.map((x) => [x.titel, `Auftraggeber: ${x.ag}`]) },
+  { lot: 4, name: "Vergabe-Nummer und Maßnahme", soll: (W) => W.vertraege.map((x) => [x.titel, `Vergabe ${x.nr}, Maßnahme ${x.was}`]) },
+  { lot: 4, name: "Bestellnummer des Loses", soll: (W) => W.vertraege.map((x) => [x.titel, `Bestellung ${x.best}`]) },
+  { lot: 4, name: "Kosten ohne Baustelle in einer Karte", soll: (W) => W.kosten.map((x) => [null, new RegExp(`Kosten ohne Baustelle".*${x},`)]) },
+  { lot: 4, name: "Punkte der Bewertung", soll: (W) => W.noten.map((x) => [`Bewertung – ${x.wer}`, new RegExp(`−${x.punkte} Punkte: [^"]* am ${x.am}`)]) },
+  { lot: 4, name: "Stellungnahme liegt vor oder fehlt", soll: (W) => W.faelle.map((x) => [x.betreff, new RegExp(`${x.wer}: Note [^"]*Stellungnahme ${x.da ? "liegt vor" : "fehlt"}`)]) },
 ];

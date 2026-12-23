@@ -32,4 +32,14 @@ describe("Berichte et LN-Management : chaque heure est-elle prouvée ?", () => {
   it("chaque partie selon son écran", () => {
     expect(modell(opt({ rechte: ["ln"] })).objekte.every((o) => o.art === "beleg")).toBe(true); expect(modell(opt({ rechte: ["berichte"] })).objekte.every((o) => o.art === "dokument")).toBe(true);
   });
+  it("le fichier et son contrôle ; les preuves acceptées d'avant en une carte ; les demandes envoyées", () => {
+    const D = { datei: "nachweis.pdf", dateien: 2, eingereichtAm: "2026-12-14", pruefer: "Carla Probe", prueftAm: "2026-12-15" };
+    const lnStaende = [{ montag: MO, bi: 0, d: 0, st: "geprueft", ...D }, { montag: MO, bi: 0, d: 1, st: "hochgeladen", ...D, pruefer: null, prueftAm: null }, { montag: "2026-12-07", bi: 0, d: 0, st: "geprueft", ...D, datei: null, dateien: 1 }];
+    const lnAnfragen = [{ id: "a1", montag: MO, bi: 0, name: "Gleis Nord", von: "2026-12-14", bis: "2026-12-15", status: "offen", am: "2026-12-15", mahnungen: 2, letzte: "2026-12-16", an: 1 }];
+    const m = modell(opt({ gelesen: { ...GELESEN, lnStaende, lnAnfragen } })); vertragPruefen(m);
+    expect(bed(obj(m, `ln:${MO}:0-0`), "datei").name).toBe("nachweis.pdf und 1 weitere, eingereicht am 14.12.2026, geprüft von Carla Probe am 15.12.2026");
+    expect(bed(obj(m, `ln:${MO}:0-1`), "datei").name).toMatch(/noch nicht geprüft$/);
+    expect(obj(m, "bestand:ln-frueher").bedingungen[0].name).toMatch(/Dateiname nicht eingetragen, eingereicht am 14\.12\.2026, geprüft von Carla Probe/);
+    expect(obj(m, "lnanfrage:a1")).toMatchObject({ zustand: "offen", grund: "Angefordert am 15.12.2026, 2-mal erinnert, zuletzt am 16.12.2026." });
+  });
 });

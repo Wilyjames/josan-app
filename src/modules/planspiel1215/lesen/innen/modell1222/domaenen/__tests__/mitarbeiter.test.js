@@ -28,4 +28,9 @@ describe("Mitarbeiter : qui peut travailler", () => {
     ohneQuelle(modell, ["sperren", "bestaetigungen", "unterkunft"]); ohneQuelle(modell, ["fahrgemeinschaft", "antraege", "tankanfragen", "nachrichten", "tagesberichte"], { ma: "m1" });
     expect(obj(modell(opt({ gelesen: ohne("sperren") })), "mitarbeiter:m5").zustand).toBe("ohne");
   });
+  it("les réponses reçues par WhatsApp ou téléphone : jour, sens, état ; jamais le motif ; un droit refusé est dit", () => {
+    const o = (rueckmeldungen) => obj(modell(opt({ gelesen: { ...opt().gelesen, rueckmeldungen } })), "mitarbeiter:m1").bedingungen.filter((b) => /^rueck/.test(b.id)).map((b) => b.name);
+    expect(o([{ ma: "m1", rueck: [{ montag: "2026-12-14", umfang: "woche", antwort: "abgelehnt", quelle: "whatsapp", am: "2026-12-12", stand: "validiert", grund: "Grippe" }] }])).toEqual(["Antwort per WhatsApp am 12.12.2026: abgelehnt für die ganze Woche ab 14.12.2026, übernommen"]);
+    expect(o([{ ma: "m1", rueck: [] }])).toEqual([]); expect(o([{ ma: "m1", zu: true }])[0]).toMatch(/^Antworten per WhatsApp und Telefon: .*nicht freigegeben/);
+  });
 });
