@@ -8,11 +8,11 @@ export async function grossMachen(db, f = 1) {
   // ordres du Zwilling : ouverts (331) + passés
   await q(`insert into public.zwilling_auftraege (schluessel, geste, ablauf, schritt, entwurf, stufe, status, einspruch_bis, erstellt_am, erstellt_von, ergebnis)
     select 'z5-offen-' || i, case when i <= 208 then 'stamm.feld_setzen' when i <= 302 then 'dokument.anfordern' else 'aufgabe.anlegen' end,
-           (array['d1_app_woche_anlegen','d1_app_erster_start','d2_app_beispiel'])[1 + i % 3], 's' || (1 + i % 4), jsonb_build_object('feld', 'feld_' || (i % 12), 'wert', 'erfunden'),
+           (array['D1.app.wocheAnlegen','D4.phasec.lnBuero','D5.zwilling.nkRelance'])[1 + i % 3], 's' || (1 + i % 4), jsonb_build_object('feld', 'feld_' || (i % 12), 'wert', 'erfunden'),
            2 + i % 3, case when i <= 302 then 'vorschlag' when i <= 316 then 'wartet_ja' when i <= 326 then 'einspruch_frist' else 'fehler' end,
            case when i between 317 and 326 then now() + interval '3 hours' end, now() - (i || ' hours')::interval, $1, null from generate_series(1, 331) i`, [CHEF]);
   await q(`insert into public.zwilling_auftraege (schluessel, geste, ablauf, schritt, entwurf, stufe, status, erstellt_am, erstellt_von, entschieden_am, ausgefuehrt_am, rueckgaengig_am, ergebnis)
-    select 'z5-alt-' || i, (array['stamm.feld_setzen','dokument.anfordern','aufgabe.anlegen'])[1 + i % 3], 'd1_app_woche_anlegen', 's1', '{}'::jsonb, 2 + i % 3,
+    select 'z5-alt-' || i, (array['stamm.feld_setzen','dokument.anfordern','aufgabe.anlegen'])[1 + i % 3], 'D1.app.wocheAnlegen', 's1', '{}'::jsonb, 2 + i % 3,
            (array['ausgefuehrt','abgelehnt','rueckgaengig','verworfen'])[1 + i % 4], now() - (i * 7 || ' minutes')::interval, $1, now() - (i * 7 || ' minutes')::interval,
            case when i % 4 in (0, 2) then now() - (i * 7 || ' minutes')::interval end, case when i % 4 = 2 then now() - (i * 7 || ' minutes')::interval end, '{"ok":true}'::jsonb from generate_series(1, $2::int) i`, [CHEF, 4000 * f]);
   // les faits de la file

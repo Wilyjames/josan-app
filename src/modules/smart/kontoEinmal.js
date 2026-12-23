@@ -17,7 +17,8 @@ export const KONTO_EINMAL_RPC = "josan_konto_lesen";
 export const KONTO_EINMAL_MS = 5000;
 const FEHLT = new Set(["PGRST202", "42883"]);
 
-export function kontoEinmal({ rpc, konto, an, uhr = () => Date.now() }) {
+/** `vorab(id)` : la même réponse déjà venue avec la première lecture de la Lage (lageErste.js), ou null. */
+export function kontoEinmal({ rpc, konto, an, vorab = null, uhr = () => Date.now() }) {
   let lauf = null;      // { id, t, p, weg:Set } : la lecture en vol ou fraîche
   let ohne = false;     // la fonction n'est pas posée sur ce serveur
   return async function tuer(name, args) {
@@ -26,7 +27,7 @@ export function kontoEinmal({ rpc, konto, an, uhr = () => Date.now() }) {
     const id = await konto();
     if (!id) return rpc(name, args);
     if (!lauf || lauf.id !== id || lauf.weg.has(art) || uhr() - lauf.t > KONTO_EINMAL_MS) {
-      lauf = { id, t: uhr(), p: rpc(KONTO_EINMAL_RPC, {}), weg: new Set() };
+      lauf = { id, t: uhr(), p: (async () => (vorab && await vorab(id)) || rpc(KONTO_EINMAL_RPC, {}))(), weg: new Set() };
     }
     lauf.weg.add(art);
     let alles;

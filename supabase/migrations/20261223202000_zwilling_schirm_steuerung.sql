@@ -85,6 +85,14 @@ end;
 $$;
 revoke all on function public.zwilling_schirm_ziele() from public, anon;
 grant execute on function public.zwilling_schirm_ziele() to authenticated, service_role;
+-- le filtre du numéro d'étape suit celui en vigueur en base (1–8 du fichier, ou 1–40 après jumeau_nr_filter_setzen(true), comme en production)
+do $z5$
+begin
+  if exists (select 1 from pg_proc p where p.oid = to_regprocedure('public.zwilling_schritt_aufgaben(text,integer)') and position('([1-9]|[1-3][0-9]|40)' in p.prosrc) > 0) then
+    execute replace(pg_get_functiondef('public.zwilling_schirm_ziele()'::regprocedure), '[1-8]', '([1-9]|[1-3][0-9]|40)');
+  end if;
+end
+$z5$;
 
 -- zwilling_kette_woche_lesen, les profils et la Vertretung UNE fois par (auteur, jour) au lieu d'une fois par ligne : même réponse
 create or replace function public.zwilling_schirm_kette_woche()
