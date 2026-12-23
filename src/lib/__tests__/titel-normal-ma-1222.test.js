@@ -8,6 +8,7 @@
 //  ③ les hôtes : ProfilMaquette.jsx et MaKopfTor.jsx, 2 lignes complétées chacun contre h90 ; legacy/App.jsx et
 //    DatencenterView.jsx intouchés.
 // ============================================================
+import { ohneMaKopf1223 } from "./_maKopf1223.js";
 import { describe, it, expect, afterEach } from "vitest";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -116,6 +117,7 @@ describe("③ les hôtes contre h90", () => {
   };
   const ohneFremd = (p) => {
     let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);
+    if (p === "src/modules/ma-design/MaKopfTor.jsx") t = ohneMaKopf1223(t);
     for (const [neu, alt, n] of FREMD[p] || []) { expect(t.split(neu).length - 1, `${p} : ${neu}`).toBe(n); t = t.split(neu).join(alt); }
     return t;
   };

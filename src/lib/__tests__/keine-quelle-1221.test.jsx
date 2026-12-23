@@ -64,6 +64,9 @@ const KONZEPT_1222 = {
   ]
  ],
  "src/modules/v2/ansicht/lage/fuenfFragen1220.js": [
+  // d898b1f2907 (LAGE KLAR, 23.12.) : une case sans mesure n'est plus montrée ; la quatrième question dit où ouvrir les Varianten
+  [".filter((g) => g.gemessen !== false).map((g) => `${g.eintraege.length} ${txt(g.text)}`)", ".map((g) => `${g.gemessen === false ? \"nicht gemessen\" : g.eintraege.length} ${txt(g.text)}`)"],
+  ["  // 4 « Was ändert jede Option ? » : les variantes ne sont calculées que dans le dossier — LAGE KLAR 23.12 : dire où, pas « nicht gelesen ».\n  if (gelesen && liste) a.optionen = { text: \"Wird gerechnet, sobald du unten bei einem Einsatz „Varianten öffnen“ wählst.\", quelle: LAGE };\n", "  // 4 « Was ändert jede Option ? » : les variantes ne sont calculées que dans le dossier, pas dans la Lage → « nicht gelesen ».\n"],
   [
    ", art = null } = {}) {   // C2 22.12 : `art` = auftragArt1222.js#artZeile (clé planspiel:konzept_auftrag_daten_1222) ; absent → le texte d'hier",
    " } = {}) {"

@@ -132,7 +132,9 @@ describe("KONF2 · S37 ① — « Mitarbeiter » n'est pas un profil : la tuile 
     // vient de la fiche reliee au compte, par sa propre porte.
     expect(APP).toMatch(/<ProfilWahl account=\{account\} droleList=\{droleList\.filter\(d=>d!==KEIN_PROFIL\)\}/);
     expect(APP).toContain("eigeneAkte={eigeneFiche} onPickAkte={chooseEigeneAkte}");
-    expect(APP).toMatch(/const droleList=useMemo\(\(\)=>droleListe\(account\),\[account\]\);/);
+    // 7ce792859cb (C2-EINSTELLEN K3, rollen:vertretung_menue_1223, AUS) : les profils du compte viennent toujours de `droleListe(account)` ; seule la Vertretung d'aujourd'hui s'y ajoute.
+    expect(APP).toMatch(/const droleListEigen=useMemo\(\(\)=>droleListe\(account\),\[account\]\);/);
+    expect(APP).toContain("const droleList=useMemo(()=>mitVertretung(droleListEigen,vertretungHeute),[droleListEigen,vertretungHeute]);");
   });
 });
 
