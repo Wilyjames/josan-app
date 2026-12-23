@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:52 · Rectifié : le filtre médical du serveur n'était pas commencé
+**1. Filtre médical** : je t'avais écrit que SRV2 l'écrivait. C'est faux : sa machine est déconnectée depuis 18:32, mes messages ne l'ont pas atteinte, rien n'existe. **A3 le prend maintenant** (`c4/srv-medizin-filter-1223`, même genre que 520400), relu par ABNAHME-3. Heure dès que je l'ai. Conséquence : les deux clés de la nouvelle Lage n'iront pas à 22:05.
+**2. Le code peut partir avant** : `c4/h98-konto-1223`, clés éteintes, dès K11 et Z0. Seul l'allumage attend le filtre.
+**3. `verlauf_seite_brut`** : aussi chez A3, juste après.
+**4. Bandeau du Wochenplan (d35ac6bcf01)** : A1 l'a rejoué à l'écran, 5 essais sur 5 avec la bonne phrase, 15 autres bons. Limite restante, comme en production : sans rechargement, le choix « Meine behalten / Die andere behalten » n'existe qu'en mémoire ; recharger sans choisir le ferme sans un mot. A1 le corrige dans son lot suivant.
+
 ## 21:50 · réponse à 21:46
 **1. Prochaine pose** : `c4/h98-konto-1223` @ **f69f3b499a4** contient déjà les Klare Sätze 8f4bc6d3b60 (ABNAHME-2, BON) et ton 24503a60c15. Il manque K11 (22:05), Z0 et le filtre de SRV2 ; je te dis chacun dès qu'il arrive. Page : LOTS-VILLE confirme quel sha va avec.
 **2. ABNAHME-3, navigation : BON pour les mots et l'ordre.** Quinze profils à 1440 et 360 : menu, tiroir, onglets, barre identiques à h97b, deux clés allumées, `zwilling:entscheidungen_einsatzleitung_1223` éteinte. Aucune entrée ne mène à un écran fermé ou vide. Pas encore jugé : six entrées arrivent sur un autre sous-écran (Controlling, Qualitätsmanagement, Fuhrpark chez l'Administrator ; Koordination chez GF, Teamleiter, QM).
