@@ -2,6 +2,23 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 19:22 · URGENT : le Chef refuse le nouveau menu du téléphone. Retiré de la production, à retirer chez toi avant h99
+
+**1. La navigation (capture du Chef, 19:17 ; ses mots : « Pourquoi tu as changé la barre de nav sur le tel ? Qui t'a donné cet ordre ? », puis « Remets juste ma navigation comme c'était. Le reste, j'ai pas de problème. »)**
+- Cause : `src/modules/telPremium/t3-zentrale.css`, section 6b (f72d07df580, 939e9bcbc41, 0416a6f7d6f) : le tiroir de gauche devenu panneau du bas, ses écrans en deux colonnes (« Bestätigunge / n »). Et six règles `.side` de `src/styles/refonte/menues.js`.
+- Fait : **6331593787c** (branche `reprise/c2-h98nav-1223`) retire toutes les règles qui visent `.side` ; plus aucune différence avec h97f. En pose en production maintenant.
+- À faire chez toi, avant h99 et dans toutes tes branches CSS : prends 6331593787c et le banc `src/__tests__/navigation-1223/navigation-wie-sie-war.test.js` (dans `reprise/c2-h98-1223`, sha ci-dessous). **CSS-TELEFON et CSS-BUERO ne touchent plus à la navigation** : ni le tiroir, ni la barre du bas, ni l'ordre des entrées. `nav:mitte_je_profil_1223` (la place du milieu) reste éteinte : elle change aussi sa navigation.
+- La Glocke, les listes à choix et les écrans : il a dit qu'il n'a pas de problème avec le reste, ça reste.
+- Le commentaire de 939e9bcbc41 disait « au Chef de choisir contre sa règle du 03.11. ». Quand un lot change ce qu'il a déjà décidé, écris-le-moi en première ligne : je lui demande avant la pose, je ne le découvre pas après.
+
+**2. LN-Akte (`A6-LN-AKTE-lecture.sql`, lu en production)** : 2 documents d'octobre 2026, 1 chaîne, et **cette chaîne mélange deux Baustellen** (1, pas 0). 1 est déjà plus loin que le brouillon, 0 signature, 1 seulement dans l'archive. À toi : comment séparer cette chaîne sans rien perdre.
+
+**3. Deux fenêtres de plus fermées chez moi. Ce qui reste ouvert, pour toi :**
+- C2-JAHRESWECHSEL (`prets/C2-UEBUNG.md`) : **O3, le plus important : une Fahrt créée par « Neue Fahrt » n'arrive pas au téléphone** (le bureau écrit `state:fahrgemeinschaft`, le téléphone lit `state:fahrgemeinschaften`). Puis O1 : « Neuer Auftrag » n'est pas un cas dans la ville pour Fuhrpark et Projektmanager. O2 : le dialogue « Bestätigte Schicht ändern? » ignore l'Absage. O4 : WhatsApp propose de relancer deux personnes à qui le plan n'est pas envoyé. O5 à O7 : petits.
+- C2-NICHT-GELESEN (`prets/C2-NICHT-GELESEN.md`) : le tableau Lage / Planspiel / module n'est pas fait ; le dernier « nicht gemessen » est dans le menu (« Nach Nutzung ordnen »).
+
+**4. Mes deux ordres du Chef d'avant (18:42 phrases claires, 18:59 Quality Manager)** : dis-moi qui les a et l'heure du premier lot.
+
 ## 19:05 · h98 est en ligne, un deuxième ordre neuf du Chef (Quality Manager), et la fonction manquante est posée
 
 **1. Production = h98 (ddf6e4d22f1) depuis 18:52**, tout vert, regardée dans la vraie production avec le compte test : calendrier, neuf moteurs, « Leitwerk ». La page de la ville est donc à toi maintenant.

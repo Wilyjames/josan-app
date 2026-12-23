@@ -1,0 +1,117 @@
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-w2-sim.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-w2-sim.css
+@@ -7,10 +7,12 @@
+ .simz{padding-left:0;margin-top:8px;display:inline-flex;align-items:center;gap:6px}
+ .simh{align-items:center;margin-bottom:2px}.simh h3{margin:0}.simh .mini{padding-right:0;white-space:nowrap}
+ 
+-.wahl.simw .split{align-items:flex-start;gap:10px}
+-.wahl.simw .split .row{align-items:flex-start;min-width:0}
++/* 23.12. (CSS-BUERO): Ein langer Satz statt eines Betrags („Kosten offen: 1 Fahrt ohne Entfernung, …“) drückte den Namen auf null Punkte, ein Buchstabe je Zeile. Der Name behält seine Breite, der Satz rutscht darunter und bricht um. */
++.wahl.simw .split{flex-wrap:wrap;align-items:flex-start;gap:4px 10px}
++.wahl.simw .split .row{flex:1 1 11em;align-items:flex-start;min-width:0}
+ .wahl.simw .split b{line-height:1.3;overflow-wrap:anywhere}
+-.wahl.simw .split strong{white-space:nowrap;font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
++.wahl.simw .split>strong:last-child{margin-left:0;flex-shrink:1;min-width:0;white-space:normal;text-wrap:pretty}
++.wahl.simw .split strong{font-size:15px;line-height:1.3;color:var(--txt);font-variant-numeric:tabular-nums}
+ .wahl.simw .split strong.leise{font-size:12.5px;font-weight:500;color:var(--txt2);padding-top:2px}
+ .wahl.simw p{margin:6px 0 0}
+ .wahl.simw p.gr{color:var(--mint);font-weight:560}.wahl.simw p.ge{font-weight:560}
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-w9-tage.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-w9-tage.css
+@@ -22,16 +22,16 @@
+ .vkk button{height:44px;border-radius:10px}.vkk .vtp:hover:not(:disabled){background:#ffffff0d}
+ .vkg{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));touch-action:pan-y}
+ .vkg small{font-size:12px;font-weight:500;color:#8fa9bc;text-align:center;line-height:28px}
+-.vkg small.kw{align-self:center;color:#5f7b8f;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
++.vkg small.kw{align-self:center;color:#8299ab;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+ .vkg button,.vkl{position:relative;isolation:isolate;display:grid;place-items:center;width:100%;height:44px;padding:0;font-size:14px;font-variant-numeric:tabular-nums}
+ .vtag .vkg button{border-radius:10px;color:#eef6fc;font-weight:560;transition:none}
+ .vkg button::before,.vkl.heute::before{content:"";position:absolute;inset:2px;z-index:-1;border-radius:10px;background:var(--blau);opacity:0;transition:opacity .16s,transform .16s}
+ .vkg .s1::before{opacity:.12}.vkg .s2::before{opacity:.22}.vkg .s3::before{opacity:.34}.vkg .s4::before{opacity:.5}
+ .vkg .s0::before{background:#fff;opacity:.04}
+ .vtag .vkg button:hover{background:none}.vkg button:hover::before{box-shadow:inset 0 0 0 1.5px #fff}.vkg button.s0:hover::before{opacity:.14}.vkg button:active::before{transform:scale(.94)}
+-.vkl{color:#5f7b8f;cursor:default}.vkl.kommt,.vkl.ungel{color:#486173}
++.vkl{color:#8299ab;cursor:default}.vkl.kommt,.vkl.ungel{color:#6f8799}
+ .vkl em{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+-.vkg .vkl.we{color:#435c6e}.vtag .vkg button:is(.s0,.s1,.s2).we:not(.an){color:#b9cddc}.vkg .vkl.fest,.vtag .vkg button.fest:not(.an){color:#ffcf80}
++.vkg .vkl.we{color:#6f8799}.vtag .vkg button:is(.s0,.s1,.s2).we:not(.an){color:#b9cddc}.vkg .vkl.fest,.vtag .vkg button.fest:not(.an){color:#ffcf80}
+ /* die Punkte: Absage oder Notfall rot, noch offen gelb */
+ .vkg button>i,.vkl>i{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:3px;height:5px}
+ .vkg i>b,.vkw i.r,.vkw i.g{width:5px;height:5px;border-radius:50%}.vkg i>.r,.vkw i.r{background:var(--rot)}.vkg i>.g,.vkw i.g{background:var(--gelb)}
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zeit-register.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zeit-register.css
+@@ -104,4 +104,4 @@
+ .zregtab td:last-child small{display:block;line-height:1.35;margin-top:2px}
+ .breit .tab.zregtab{min-width:780px}
+ /* das Fenster des Registers ist breiter als die anderen, damit die Tabelle auf einem breiten Bildschirm ohne Schieben zu lesen ist (sonst: schieben) */
+-#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}
++@media(min-width:951px){#fenster:has(.zregtab){max-width:min(1060px,94vw);width:min(1060px,94vw)}}
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz1-kopf.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz1-kopf.css
+@@ -98,7 +98,9 @@
+ .blaett button{width:44px;height:44px}.blaett .bl{height:44px;margin:0}
+ #zeit.zvor .uhr{min-width:0}#zeit.zvor .uhr b{font-size:15px;line-height:22px}#zeit.zvor .schiene{margin-left:var(--a3)}
+ }
+-@media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
++@media(max-width:380px){.wert{padding:6px 7px 0 9px}.wert em{font-size:11px;margin-left:3px;letter-spacing:-.2px}}
++/* 23.12. (CSS-BUERO): „30 Tage“ und „90 Tage“ stießen bis 430 aneinander, nicht nur bis 380 */
++@media(max-width:430px){#zeit.zvor .marken button:is(:nth-child(2),:nth-child(4)):not(.an){visibility:hidden}}
+ @media(max-width:340px){.marke b{display:none}.wert{padding:6px 5px 0 8px}.wert b{letter-spacing:-.5px}}
+ /* ---- Die Lage eines Falls: erst die Folge, dann Wen, Wann, Warum. Eine Liste ohne Kasten, die Worte links leise ---- */
+ .t-kopf .folgeS{margin:var(--a2) 0 0;font-size:15px;line-height:22px;font-weight:600;color:var(--t);text-wrap:pretty}
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz2-menues.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz2-menues.css
+@@ -326,9 +326,10 @@
+ /* „In Stunden“ am schmalen Telefon: der Bahnhof steht über seinen fünf Zahlen, nichts ragt hinaus */
+ @media(max-width:389px){
+ #fenster .breit .std7,#fenster .breit .std7 :is(thead,tbody){display:block}
+-#fenster .breit .std7 tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--haar);padding:var(--a2) 0}
++#fenster .breit .std7 tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.35fr) minmax(0,1fr);column-gap:6px;border-top:1px solid var(--haar);padding:var(--a2) 0}
+ #fenster .breit .std7 :is(thead tr,tr.klein){border:0;padding:0}
+ #fenster .breit .std7 tr :is(td,th){border:0;padding:2px 0;text-align:right}
+ #fenster .breit .std7 tr :is(td,th):first-child{grid-column:1/-1;text-align:left;font-size:14px}
++#fenster .breit .std7 td.gemeint:not(:first-child){padding-right:5px;margin-right:-5px}
+ #fenster .breit .std7 tr.klein td:first-child{font-size:12.5px;color:var(--txt3);padding:0 0 var(--a2)}
+ }
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz3-modi.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz3-modi.css
+@@ -69,7 +69,7 @@
+ #tafelR.modi .wahl .split{align-items:baseline;gap:var(--a3)}
+ #tafelR.modi .wahl .split .row{align-items:baseline;gap:var(--a3);min-width:0}
+ #tafelR.modi .wahl .split b{font-size:15px;line-height:20px;font-weight:600;color:var(--txt);min-width:0;overflow-wrap:anywhere}
+-#tafelR.modi .wahl .split strong{font-size:15px;line-height:20px;font-weight:600;color:var(--txt);white-space:nowrap}
++#tafelR.modi .wahl .split strong{font-size:15px;line-height:20px;font-weight:600;color:var(--txt)}#tafelR.modi .wahl:not(.simw) .split strong{white-space:nowrap}
+ #tafelR.modi .wahl p{margin-top:var(--a1);font-size:14px;line-height:21px;font-weight:400}
+ #tafelR.modi .wahl p.kleinp{font-size:12.5px;line-height:18px}
+ #tafelR.modi .wahl .nrb{width:22px;height:22px;border-radius:50%;background:#ffffff12;color:var(--txt2);font-size:12.5px;font-weight:600;border:0;align-self:center}
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz4-telefon.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz4-telefon.css
+@@ -100,7 +100,7 @@
+ #rahmen #zeit,#rahmen.voll.tafel:not(.drin) #zeit{left:var(--a2);right:var(--a2);bottom:calc(var(--bl,0px) + 8px);height:56px;padding:0 var(--a2);gap:var(--a2);border:1px solid var(--haar);border-radius:var(--r2);background:var(--p1);box-shadow:var(--hebe1),var(--licht)}
+ #rahmen #los{width:40px;height:40px}#rahmen #los:after{content:"";position:absolute;inset:-4px}#rahmen #los{position:relative}
+ #rahmen .uhr{min-width:56px}#rahmen .uhr small{font-size:12px;line-height:15px;letter-spacing:0;font-weight:500}#rahmen .uhr b{font-size:17px;line-height:20px;font-weight:600}
+-#rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
++#rahmen .schiene{margin:0 6px 0 10px}#rahmen .gleis{margin:14px 0 8px}#rahmen .zvor .gleis{margin:20px 0 5px}#rahmen #zeit.zvor #jetztM:after{bottom:14px;line-height:14px}#rahmen #jetztM:after,#rahmen #jetztM:before{font-size:12px}#rahmen .marken{z-index:2;pointer-events:none}#rahmen .marken button{font-size:12px;min-height:0;pointer-events:auto}#rahmen .zvor .marken .li.an{visibility:hidden}#rahmen #zug{height:40px;top:-18px}
+ #rahmen .tempo{min-width:44px;height:44px;border:0;background:none;color:var(--txt2);font-size:14px}
+ #rahmen #meldung,#rahmen.voll.tafel #meldung{display:flex;bottom:calc(var(--bl,0px) + 72px);max-width:calc(100% - 24px);padding:7px var(--a3);border:0;border-radius:var(--r2);background:#0b1724e6;box-shadow:none;font-size:12.5px;line-height:17px;font-weight:500}
+ #rahmen.wochan #meldung{display:none!important}   /* eine vergangene Woche: Die Meldung von heute gehört nicht dazu */
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz6-ueberblick.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz6-ueberblick.css
+@@ -45,3 +45,6 @@
+ /* Telefon: der dringendste Fall mit Namen, ohne zu rollen */
+ .uebeins{display:none}
+ @media(max-width:740px){.uebeins{display:flex;align-items:center;gap:var(--a2);width:100%;min-height:44px;margin-top:var(--a2);padding:0;border:0;background:none;text-align:left}.uebeins span{flex:1;min-width:0}.uebeins b,.uebeins small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uebeins b{font-weight:600;color:var(--txt)}.uebeins small{color:var(--txt2)}.uebeins+.uebbar{margin-top:var(--a2)}.uebkopf:has(.uebeins)>.chip{display:none}}
++
++/* 23.12. (CSS-BUERO): am Telefon beginnt der Überblick so dicht unter dem Griff wie jede andere Tafel */
++@media(max-width:950px){#rahmen #tafelR .uebkopf{padding-top:0}}
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz9-schau.css
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/stil-zz9-schau.css
+@@ -43,7 +43,7 @@
+ /* Eine Marke am Anfang der Zeitleiste ragt nicht hinaus */
+ #zeit .marken button.li:only-child{visibility:hidden}
+ #zband .zb2z .dles>span::before{content:none!important}
+-@media(max-width:740px){#rahmen #zband .zb1~:is(.dng,.dnb){margin-left:6px}}
++@media(max-width:740px){#rahmen #zband:not(.d-aus) .zb1~:is(.dng,.dnb){margin-left:6px}}
+ @media(max-width:740px){#rahmen #zband .zb1 .zchip,#rahmen #zband .zb1 .zchip>span,#rahmen #zband .zb1 .zchip>span *{font-size:12px;letter-spacing:-.1px}}
+ @media(max-width:950px) and (min-height:521px){.uebnav{top:24px}} /* unter dem Griff */
+ /* Am Telefon stehen drei Werte untereinander: Wort links, Zahl rechts */
