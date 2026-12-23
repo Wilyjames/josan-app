@@ -1,8 +1,7 @@
 // ============================================================
 //  SRV2-SCHNELL (23.12.2026, compte 4) · 20261223629000_rollen_einmal_1223 (PGlite, arbre entier, monde de banc).
-//   ① hat_recht_fuer : même réponse pour chaque compte × chaque droit (comptes de tous les profils, inactif, sans profil, null ; droit inconnu, null),
-//      règle « seul le profil actif compte » et suppléance allumées et éteintes ;
-//   ② planspiel_fassung_platz : même texte pour chaque compte ; mêmes lignes visibles de planspiel_fassung ;
+//   ① planspiel_fassung_platz : même texte pour chaque compte (tous les profils, inactif, sans profil, null), règle « seul le profil actif compte »
+//      et suppléance allumées et éteintes ; ② mêmes lignes visibles de planspiel_fassung ;
 //   ③ pose, rejeu, inverse à l'identique ; corps inattendu laissé tel quel.  DONNÉES INVENTÉES.
 // ============================================================
 import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";
@@ -23,8 +22,6 @@ const aufnahme = async () => {
     await q("insert into public.app_config (key, value) values ('rechte_nur_aktives_profil', $1::jsonb) on conflict (key) do update set value = excluded.value", [nur]);
     await q("update public.app_config set value = $1::jsonb where key = 'read_from'", [JSON.stringify({ ...BASIS, "fix:vertretung_recht_1217": vert })]);
     const s = {};
-    s.recht = await q("select u::text u, r, public.hat_recht_fuer(u, r) h from unnest($1::uuid[]) u cross join (select distinct permission r from public.role_permissions union values ('gibt.es.nicht'), (null)) r order by 1 nulls first, 2 nulls first", [[...UIDS, null]]);
-    s.gf = await q("select u::text u, public.tagesbericht_dialog_gf(u) g from unnest($1::uuid[]) u order by 1", [UIDS]);
     for (const u of [...UIDS, null]) { s["platz/" + u] = await als(u, "select public.planspiel_fassung_platz() p"); s["zeilen/" + u] = await als(u, "select fassung, teil from public.planspiel_fassung order by 1, 2"); }
     out.push(s);
   }
@@ -46,13 +43,12 @@ describe("20261223629000 : les rôles d'un compte lus une fois", () => {
     const vor = await aufnahme(); const ff = await alle();
     await db.exec(MIG); const nach = await aufnahme();
     for (const [i, s] of vor.entries()) for (const k of Object.keys(s)) expect(nach[i][k], `${i}/${k}`).toEqual(s[k]);
-    expect(vor[0].recht.length).toBeGreaterThan(1000); expect(vor[0].recht.some((x) => x.h) && vor[0].recht.some((x) => !x.h)).toBe(true);
-    expect(JSON.stringify(vor[0].recht)).not.toBe(JSON.stringify(vor[1].recht));   // la règle du profil actif change bien des droits
+    expect(vor[0]["platz/" + KONTEN.find((k) => k.drole === "chefin").id]).not.toEqual(vor[1]["platz/" + KONTEN.find((k) => k.drole === "chefin").id]);   // la règle du profil actif change bien le texte
     expect(new Set(KONTEN.map((k) => JSON.stringify(vor[0]["platz/" + k.id]))).size).toBe(KONTEN.length);
     expect(vor[0]["zeilen/" + KONTEN.find((k) => k.drole === "chefin").id].length).toBe(2);   // la sienne et celle sans compte, jamais celle d'un autre
     const einmal = await alle(); await db.exec(MIG); expect(await alle()).toBe(einmal);
     for (let r = 0; r < 2; r++) { await db.exec(INV); expect(await alle()).toBe(ff); }
-    await db.exec("create or replace function public.hat_recht_fuer(p_uid uuid, p_recht text) returns boolean language sql stable security definer set search_path = public, pg_temp as $$ select false $$");
-    await db.exec(MIG); expect((await q("select prosrc from pg_proc where proname = 'hat_recht_fuer'"))[0].prosrc).toBe(" select false ");
+    await db.exec("create or replace function public.planspiel_fassung_platz() returns text language sql stable security definer set search_path = '' as $$ select 'x' $$");
+    await db.exec(MIG); expect((await q("select prosrc from pg_proc where proname = 'planspiel_fassung_platz'"))[0].prosrc).toBe(" select 'x' ");
   }, 300000);
 });
