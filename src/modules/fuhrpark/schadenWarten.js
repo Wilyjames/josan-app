@@ -8,6 +8,6 @@ import { warteliste } from "../../lib/warteliste.js";
 
 export const SCHADEN_WARTET_TEXT = "Kein Netz — deine Meldung liegt auf dem Telefon und geht von allein raus. Der Fuhrpark weiß noch nichts.";
 export const schadenWarten = warteliste({
-  vor: "josan:fuhrpark:schaden:warten:", id: "clientRequestId",
+  vor: "josan:fuhrpark:schaden:warten:", karte: true, id: "clientRequestId",
   senden: async (e) => { const args = { ...e }; delete args.kennzeichen; const { fuhrparkRepository } = await import("./repository.js"); return fuhrparkRepository.schadenMelden(args); },
 });

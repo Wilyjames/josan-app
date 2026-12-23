@@ -3,6 +3,7 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
   "d750272663e95a538ad19c50db409d8ad4d9b793",   // Papier: Plan als PDF nennt auf jeder Seite die Baustelle und zerschneidet keinen Tag; eine Tabelle sagt auf de
   "79637f60b28294749cb62bbfa21ff6f6d10c3b92",   // fix(deux postes): la relecture après un refus est entière, la porte connaissait déjà la dernière version
   "fb5c3124a89980a0e4d177b58413200bc1893ac7",   // feat(deux postes): déjà changé par quelqu'un d'autre, l'écran se relit seul (clé fix:ueberholt_neu_lesen_1223,
@@ -34,4 +35,7 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "a649d35658a51f88ce680bf7f3c42a4055803017",   // Réunion : ma-tete-1223b @ 128bb9fb1a7 (Mitarbeiter)
   "b41e29191f72cd4a516dd3c9277b312d0f4ba04c",   // Réunion : app-a1-wochenplan @ 3c14b340e21
   "0889cb951f4030b9c2ac8ce8849c2155006d90cd",   // Réunion : a5-mitteilungen @ 01c36446730
+  "0f92953fd457ba605c2cb39dbbd99005393f4b57",   // Réunion : A1 lot 5 dans la grande version ; relue : deux conflits, le côté a6-lot10 pris entier (l'appel d'A1 y était déjà)
+  "f0edea4983475c2570ac452ec415da6cbc145cc2",   // Réunion : c4/app-gesamt-1223 @ c638ec8f1d7 dans h98 ; relue : le même conflit que 19f6ddeb0af, résolu pareil
+  "19f6ddeb0af0579272a4d406fa66627c8514666d",   // Réunion : h98 @ c22b3c0af98 ; relue : un conflit, la ligne d'A1 (useVorausNachholen) et celle de Z4 (useSpaeter), une de chaque côté
 ]);

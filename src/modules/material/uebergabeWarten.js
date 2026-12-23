@@ -10,7 +10,7 @@ import { warteliste } from "../../lib/warteliste.js";
 
 export const ANTWORT_WORT = { voll: "Alles angenommen", teilweise: "Teilweise angenommen", abgelehnt: "Abgelehnt" };
 export const uebergabeWarten = warteliste({
-  vor: "josan:material:uebergabe:warten:",
+  vor: "josan:material:uebergabe:warten:", karte: true,
   senden: async (e) => {
     const { materialRepository } = await import("./repository.js");
     try { return await materialRepository.uebergabeBestaetigen(e.id, e.maName, e.details); }

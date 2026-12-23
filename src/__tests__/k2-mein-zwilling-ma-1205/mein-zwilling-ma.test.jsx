@@ -12,6 +12,7 @@
 //  Données inventées (seed de DEV).
 // ============================================================
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { ohneInfo1223 } from "../_heute-info-1223.js";
 import { createHash } from "node:crypto";
 import { readFileSync, appendFileSync } from "node:fs";
 import { createElement } from "react";
@@ -75,7 +76,7 @@ describe("① AUS : Heute de la prod, au caractère près", () => {
         const h = heuteHtml(m);
         expect(h).not.toMatch(/mein-zwilling|Mein digitaler Zwilling/);
         if (process.env.K2_HIER_DRUCKEN) appendFileSync(process.env.K2_HIER_DRUCKEN, `${n} ${m} ${md5(h)}\n`);
-        if (!process.env.K2_HIER_DRUCKEN) expect(md5(h), m).toBe(HIER[m]);   // relevé (K2_HIER_DRUCKEN) : on écrit, on ne compare pas
+        if (!process.env.K2_HIER_DRUCKEN) expect(md5(ohneInfo1223(h)), m).toBe(HIER[m]);   // relevé (K2_HIER_DRUCKEN) : on écrit, on ne compare pas
       }
       const l = lageHtml();
       if (process.env.K2_HIER_DRUCKEN) appendFileSync(process.env.K2_HIER_DRUCKEN, `${n} lage ${md5(l)}\n`);
