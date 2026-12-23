@@ -143,6 +143,10 @@ export function passtZuWho(n, who) {
 /** Ordre de repli d'un clic Dispo quand la vue cible n'est pas autorisée :
  *  on cherche d'abord un écran de coûts/stats, puis le plan, puis le cockpit.
  *  (STATS_BASE garantit que tout profil Dispo possède au moins plan/monat.) */
+// A5 (23.12) : des noms de vue écrits par des cloches du SERVEUR qui ne sont l'écran de personne — les lignes déjà en base en profitent.
+//  · kraftstoff (20261214160000, Lexoffice) : l'écran s'appelle « fuel » ; · notifications (20261216300000, Sammelmeldung) : ce qui attend, « Meine Aufgaben ».
+export const BRETT_ZIEL = "brett";
+const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"] });
 const ZIEL_FALLBACK = ["finanzen", "monat", "bilanz", "quartal", "plan", "cockpit"];
 
 /** La vue cible d'une notification est-elle ouvrable par ce destinataire ?
@@ -214,8 +218,14 @@ export function sicheresZiel(n, who) {
   // seule la vue `konto` est concernée.
   if (istKontoZiel(n && n.an) && z.view === "konto") return z;
   // Q06/Q41 (03.09) : plus de repli sur le menu du Master pour un profil inconnu.
-  const allow = ansichtenVon(who.drole);   // W4 · 27.10.2026
-  if (allow.includes(z.view)) return z;
+  // A5 (23.12) : le menu RÉEL de la personne quand l'écran le donne (`who.menu`, sitzung.menu) — il porte des vues qui ne sont
+  // pas dans la matrice (Tagesbericht, Tagesberichte Team, Zwilling). Jugées sur la matrice seule, leurs cloches ouvraient « Finanzen »
+  // ou « Monat ». Aucun droit ne bouge : `go` reste le juge et refuse une vue hors du menu.
+  const allow = Array.isArray(who.menu) && who.menu.length ? who.menu : ansichtenVon(who.drole);   // W4 · 27.10.2026
+  // A5 : un avis du Schwarzes Brett nomme le Brett (KommTeam, fokusKonvId) ; avant : la liste des non-lus de Team.
+  if (allow.includes(z.view)) return z.view === "msgs" && !z.konvId && /^anschlag(_|$)/.test(String(n.typ || "")) ? { ...z, konvId: BRETT_ZIEL } : z;
+  const ersatz = (ZIEL_ERSATZ[z.view] || []).find((v) => allow.includes(v));
+  if (ersatz) return { ...z, view: ersatz };
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
   // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;
   // le jour où il sert, il envoie chez soi, pas chez le voisin.

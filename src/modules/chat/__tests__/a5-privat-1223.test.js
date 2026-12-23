@@ -4,7 +4,7 @@ import { privatKandidaten, privatFaedenLesen, glockenFaden, PRIVAT_MAX } from ".
 import { chatsZeilen, chatsZahlen, hinweisZiel } from "../../maTeamB1/chatsZeilen.js";
 import { teamUngelesenSumme, neuInTeamGemischt } from "../../maHeute/logic.js";
 import { chatNachrichtNotifs, chatNotifIdsFuerKanal } from "../../notifications/ereignisse.js";
-import { maTeamStart } from "../../notifications/maZiel.js";
+import { maTeamStart, glockeNeuLesen } from "../../notifications/maZiel.js";
 
 const BAU = [
   { id: "b_kw1_b0", baustelle: "Probe Nord", zeitraumLabel: "21.12. – 25.12.", teamOhneMich: [{ name: "Alba Testmann" }, { name: "Enno Sandmark" }] },
@@ -64,5 +64,13 @@ describe("A5 · fils privés du Mitarbeiter", () => {
     expect(id("a74d733b-6d9d-4aee-9870-9b05d31b9b95")).toBe(a);   // renvoyé : la même cloche
     expect(glockenFaden({ typ: "chat_nachricht", quelle_id: a }).konvId).toBe(faden);
     expect(chatNotifIdsFuerKanal([{ typ: "chat_nachricht", id: a }], faden, "ma:" + an)).toEqual([a]);
+  });
+  it("le clic relit le fil qu'il ouvre, et rien d'autre", () => {
+    const z = [], q = []; const o = { zustand: (k) => z.push(...k), abfragen: { invalidateQueries: ({ queryKey }) => q.push(queryKey) } };
+    glockeNeuLesen({ typ: "mitteilung", quelle_id: "mitteilung:m1:ma:x" }, o);
+    glockeNeuLesen({ typ: "chat_nachricht", quelle_id: `chat:${FADEN}:m1:ma:ma-2` }, o);
+    glockeNeuLesen({ typ: "urlaub", ziel: { tab: "antr" } }, o); glockeNeuLesen(null, o);
+    expect(z).toEqual(["state:msgs"]);
+    expect(q).toEqual([["chat", FADEN]]);
   });
 });
