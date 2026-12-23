@@ -69,7 +69,7 @@ export async function nachweisSperre({ week, eins, stammdaten = null, bestaetige
   let vw;
   try { vw = await verwaltungLesen(); } catch { vw = null; }
   if (!vw || !Array.isArray(vw.dokumentTypen)) { toast("Nachweise nicht gelesen — abgelaufene Nachweise konnten vor dem Senden nicht geprüft werden.", "warn"); return KEIN; }
-  const treffer = await medizinVorab(() => gesperrteEinsaetze(eins, vw, week && week.monday, stammdaten));   // qui ne lit pas les pièces médicales attend le oui / non du serveur
+  const treffer = (await medizinVorab(() => gesperrteEinsaetze(eins, vw, week && week.monday, stammdaten))).filter((t) => !abTag || t.datum >= abTag);   // A1 23.12 : une Schicht déjà passée ne se retient plus ; qui ne lit pas les pièces médicales attend le oui / non du serveur
   if (!treffer.length) return KEIN;
   const zeilen = treffer.map((t) => `${t.name} · ${de(t.datum)} · ${t.scheine.join(", ")}${t.fehlt ? " (fehlt)" : ""}`);
   const a = (() => { try { return akteur() || null; } catch { return null; } })();
@@ -92,7 +92,7 @@ export async function nachweisSperre({ week, eins, stammdaten = null, bestaetige
   const zu = new Set(treffer.map((t) => schluessel(t.e)));
   if (abTag) {   // A1 23.12 : tout ce qui vient est retenu → ses seuls jours PASSÉS ne font pas d'elle une destinataire (sinon « Plan gesendet » pour qui n'a rien reçu)
     const wer = (e) => namensSchluessel(e.name), kommt = (e) => isoDay(dayDate(week.monday, e.tag)) >= abTag, alle = eins.filter((e) => e && e.name && Number.isInteger(e.tag));
-    const frei = new Set(alle.filter((e) => kommt(e) && !zu.has(schluessel(e))).map(wer)), betroffen = new Set(treffer.filter((t) => t.datum >= abTag).map((t) => wer(t.e)));
+    const frei = new Set(alle.filter((e) => kommt(e) && !zu.has(schluessel(e))).map(wer)), betroffen = new Set(treffer.map((t) => wer(t.e)));
     for (const e of alle) if (betroffen.has(wer(e)) && !frei.has(wer(e))) zu.add(schluessel(e));
   }
   toast(`Nicht gesendet — ${treffer.every((t) => t.fehlt) ? "Nachweis fehlt" : "Nachweis abgelaufen"}: ${zeilen.join(" · ")}. Gesperrt, weil die Sperre dafür eingeschaltet ist (${SPERRE_ORT}).`, "warn");

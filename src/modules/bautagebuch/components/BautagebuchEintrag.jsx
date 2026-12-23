@@ -6,17 +6,19 @@
 //  Hors ligne : l'entrée reste sur l'appareil et part à la reconnexion ; une photo sans réseau
 //  ne part pas (n°416) et l'écran dit « Fotos nachreichen » (modèle K1-OFFLINE).
 // ============================================================
+import { createPortal } from "react-dom";
 import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { isoDay } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // pas de <select> natif : la liste maison
-import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js"; import { abgelehnterEntwurf } from "../abgelehntEntwurf.js";
+import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js"; import { abgelehnterEntwurf } from "../abgelehntEntwurf.js"; import { bautagebuchSatz } from "../../ma/infoSatz.js";
 import {
   WETTER, BEHINDERUNG_ARTEN, FOTOS_JE_EINTRAG_SAKRA, OHNE_NETZ_TEXT, FOTOS_NACHREICHEN_TEXT,
   eintragFehler, eintragFormen, personalAusSchicht, elementId, neueEintragId, tagDe,
 } from "../logic.js";
 
+const ZIEL = { minHeight: "var(--mx-ziel)" };   // une cible du pouce
 const X = "M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4Z";
 
 const ausServer = (e) => ({
@@ -28,7 +30,10 @@ const ausServer = (e) => ({
 export default function BautagebuchEintrag(props) {
   const schicht = props && props.schicht;
   if (!schicht || typeof schicht !== "object") return null;
-  return <BautagebuchBlatt {...props} />;
+  // A2-TERRAIN 1223 : la feuille vit à la racine de l'app MA (motif Blatt.jsx) ; née dans la carte de Heute, elle passait dessous.
+  const blatt = <div className="ma-c2-hote ma-c2-fix"><BautagebuchBlatt {...props} /></div>;
+  const wurzel = typeof document === "undefined" ? null : document.querySelector(".maapp");
+  return wurzel ? createPortal(blatt, wurzel) : blatt;
 }
 
 function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
@@ -52,7 +57,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
   // (le brouillon part à la reconnexion) ; tout autre refus de `schichtLesen` se dit, et l'envoi attend une relecture
   // réussie : sinon le formulaire vide remplaçait, champ par champ, l'entrée déjà écrite (par lui ou l'Einsatzleitung).
   const [lesFehler, setLesFehler] = useState("");
-  const [lesRunde, setLesRunde] = useState(0);
+  const [lesRunde, setLesRunde] = useState(0); const [da, setDa] = useState();   // undefined = (noch) nicht gelesen : dann sagt der Schirm nichts
   const patch = (p) => { setF((x) => ({ ...x, ...p })); setFehler(""); };
 
   useEffect(() => {
@@ -61,7 +66,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
     let lebt = true;
     // l'entrée déjà écrite (par lui ou par l'Einsatzleitung) : on la complète, on n'en crée pas une seconde
     if (!ausstehend().some((x) => ortSchluessel(x) === k))
-      bautagebuchRepository.schichtLesen(ort).then((e) => { if (!lebt) return; setLesFehler(""); if (e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } })
+      bautagebuchRepository.schichtLesen(ort).then((e) => { if (!lebt) return; setLesFehler(""); setDa(e || null); if (e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } })
         .catch((e) => { if (lebt && !(e && e.ohneNetz)) setLesFehler(klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar"))); /* hors ligne : le formulaire vide */ });
     return () => { lebt = false; ab(); };
   }, [k, lesRunde]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -127,9 +132,10 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
             {wartet && <p className="mx-info"><span>{tt(OHNE_NETZ_TEXT)}</span></p>}
             {lesFehler && <p className="mx-sd-warn sm" role="alert" data-anker="bautagebuch.lesefehler">{tt("Der Eintrag dieses Tages konnte nicht gelesen werden — erst nach dem Lesen kann gespeichert werden.")} {lesFehler} <button type="button" className="mx-lnk" onClick={() => setLesRunde((n) => n + 1)}>{tt("Erneut versuchen")}</button></p>}
             {abg && <p className="mx-sd-warn sm" role="alert">{tt("Vom Server abgelehnt")}: {abg.grund} <button type="button" className="mx-lnk" onClick={() => abgelehntVerstanden(k)}>{tt("Verstanden")}</button></p>}
+            {da !== undefined && !wartet && !abg && !lesFehler && <p className="mx-hint2" data-anker="bautagebuch.stand">{tt(bautagebuchSatz(da, { datum: schicht.dd ? isoDay(new Date(schicht.dd)) : "", von: schicht.von, bis: schicht.bis }))}</p>}
             <div className="mx-fld"><span>{tt("Wetter")}</span>
-              <div className="mx-seg" role="radiogroup" aria-label={tt("Wetter")}>
-                {WETTER.map((w) => <button key={w} type="button" className={"mx-lnk" + (f.wetter === w ? " on" : "")} aria-pressed={f.wetter === w} data-wetter={w} onClick={() => patch({ wetter: f.wetter === w ? "" : w })}>{tt(w)}</button>)}
+              <div className="mx-seg mtz" role="radiogroup" aria-label={tt("Wetter")}>
+                {WETTER.map((w) => <button key={w} type="button" style={ZIEL} aria-pressed={f.wetter === w} data-wetter={w} onClick={() => patch({ wetter: f.wetter === w ? "" : w })}>{tt(w)}</button>)}
               </div></div>
             <label className="mx-fld"><span>{tt("Temperatur °C (optional)")}</span>
               <input id="bt-temp" type="text" inputMode="decimal" value={f.temperatur} onChange={(e) => patch({ temperatur: e.target.value })} /></label>
@@ -138,37 +144,37 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
 
             <div className="mx-fld"><span>{tt("Behinderungen")} <small>{tt("gehen als Meldung an die Einsatzleitung")}</small></span>
               {f.behinderungen.map((b, i) => (
-                <div key={b.id} className="mx-prof-add">
+                <div key={b.id} style={{ display: "grid", gap: "var(--sp-2)" }}>
                   <JosanWahl aria-label={tt("Art der Behinderung")} value={b.art} onChange={(e) => beh.set(i, { art: e.target.value })}>
                     {BEHINDERUNG_ARTEN.map((a) => <option key={a.k} value={a.k}>{tt(a.t)}</option>)}
                   </JosanWahl>
                   <input type="text" aria-label={tt("Beschreibung")} value={b.text} onChange={(e) => beh.set(i, { text: e.target.value })} />
-                  <button type="button" className="mx-lnk" aria-label={tt("Entfernen")} onClick={() => beh.weg(i)}>✕</button>
+                  <button type="button" className="mx-btn line sm" style={ZIEL} onClick={() => beh.weg(i)}>{tt("Entfernen")}</button>
                 </div>))}
-              <button type="button" className="mx-lnk" onClick={beh.add}>＋ {tt("Behinderung")}</button></div>
+              <button type="button" className="mx-btn line sm" style={ZIEL} onClick={beh.add}>＋ {tt("Behinderung")}</button></div>
 
             <div className="mx-fld"><span>{tt("Mängel")}</span>
               {f.maengel.map((m, i) => (
-                <div key={m.id} className="mx-prof-add">
+                <div key={m.id} style={{ display: "grid", gap: "var(--sp-2)" }}>
                   <input type="text" aria-label={tt("Mangel")} value={m.text} onChange={(e) => mg.set(i, { text: e.target.value })} />
-                  <button type="button" className="mx-lnk" aria-label={tt("Entfernen")} onClick={() => mg.weg(i)}>✕</button>
+                  <button type="button" className="mx-btn line sm" style={ZIEL} onClick={() => mg.weg(i)}>{tt("Entfernen")}</button>
                 </div>))}
-              <button type="button" className="mx-lnk" onClick={mg.add}>＋ {tt("Mangel")}</button></div>
+              <button type="button" className="mx-btn line sm" style={ZIEL} onClick={mg.add}>＋ {tt("Mangel")}</button></div>
 
-            <label className="mx-fld"><span>{tt("Fotos")} ({f.fotos.length}/{FOTOS_JE_EINTRAG_SAKRA})</span>
-              <input id="bt-fotos" type="file" accept="image/*" capture="environment" multiple disabled={f.fotos.length >= FOTOS_JE_EINTRAG_SAKRA}
+            <label className="mx-file"><input id="bt-fotos" type="file" hidden accept="image/*" capture="environment" multiple disabled={f.fotos.length >= FOTOS_JE_EINTRAG_SAKRA}
                 onChange={(e) => { fotoNehmen(e.target.files); e.target.value = ""; }} />
+              <span className="mx-tx"><b className="mx-xs">📷 {tt("Foto hinzufügen")} ({f.fotos.length}/{FOTOS_JE_EINTRAG_SAKRA})</b>
               {f.fotos.map((x) => <small key={x.id}>📎 {x.name}</small>)}
-              {nachreichen > 0 && <small className="mx-sd-warn sm">{tt(FOTOS_NACHREICHEN_TEXT)} ({nachreichen})</small>}</label>
+              {nachreichen > 0 && <small className="mx-sd-warn sm">{tt(FOTOS_NACHREICHEN_TEXT)} ({nachreichen})</small>}</span></label>
 
             <div className="mx-fld"><span>{tt("Personal")} <small>{tt("aus dem Plan, änderbar")}</small></span>
               {f.personal.map((p, i) => (
-                <div key={i} className="mx-prof-add">
+                <div key={i} style={{ display: "grid", gridTemplateColumns: "minmax(0,1fr) minmax(0,.6fr) auto", gap: "var(--sp-2)", alignItems: "center" }}>
                   <input type="text" aria-label={tt("Name")} value={p.name} onChange={(e) => ps.set(i, { name: e.target.value })} />
                   <input type="text" aria-label={tt("Funktion")} value={p.funktion || ""} onChange={(e) => ps.set(i, { funktion: e.target.value })} />
-                  <button type="button" className="mx-lnk" aria-label={tt("Entfernen")} onClick={() => ps.weg(i)}>✕</button>
+                  <button type="button" className="mx-btn line sm" style={ZIEL} aria-label={tt("Entfernen")} onClick={() => ps.weg(i)}>✕</button>
                 </div>))}
-              <button type="button" className="mx-lnk" onClick={ps.add}>＋ {tt("Person")}</button></div>
+              <button type="button" className="mx-btn line sm" style={ZIEL} onClick={ps.add}>＋ {tt("Person")}</button></div>
           </div>
           <div className="mx-sh-f">
             {fehler ? <p className="mx-sd-warn sm" id="bt-err" role="alert">{tt(fehler)}</p> : null}{/* audit modA 08.12 : `hidden` perdait contre le display de .mx-sd-warn — une pastille rouge vide à côté du bouton (capture 440 px) */}

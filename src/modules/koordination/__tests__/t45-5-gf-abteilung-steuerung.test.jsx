@@ -126,7 +126,7 @@ describe("T45.5 · les outils d'une Abteilung (pur)", () => {
     expect(w.haupt).toBe(NICHT_GEMESSEN);
     const html = renderToStaticMarkup(createElement(GfAbteilungLeisteSicht, { w, gruppe: "LOHN" }));
     expect(html).toContain(NICHT_GEMESSEN);
-    expect(html).not.toMatch(/Aufgaben offen: <b>0<\/b>/);
+    expect(html).not.toMatch(/offen <b>0<\/b>/);
   });
   it("la Lage = la tuile du Zahlen-Cockpit (mêmes calculs) ; alarme de tuile → beobachten", () => {
     const { kacheln } = gfAbteilungsKontrolle({ fuhrpark: { kfzKosten: 100, fahrzeuge: 4, tuevFaellig: 2 } }, null, null);

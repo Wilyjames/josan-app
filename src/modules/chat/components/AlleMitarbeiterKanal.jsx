@@ -13,6 +13,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"; import { activeLocale } from "../../../i18n.js";
 import MitgliedPastille from "./MitgliedPastille.jsx";
 import { teamServer } from "../teamRechte.js";
+import { kanalWarten } from "../kanalWarten.js"; import { useWartende } from "../../../lib/wartelisteHook.js"; import WartendeBlasen from "./WartendeBlasen.jsx";   // MA-TELEFON 23.12 : sans réseau, le message attend
 import { alleKanalKopf, alleKanalZustand, alleKanalText, alleSendenSchritt, entwurfFuer, alleSeit, alleDeltaMischen } from "../alleKanal.js";
 import { useWiederLesen, nurNeueste } from "../wiederLesen.js";   // rev-chat K3 : le fil ouvert se relit (30 s, retour sur l'onglet)
 import { brouillonNachSenden } from "../logic.js";   // rev-chat K1 : ce qui est tapé pendant l'envoi reste
@@ -83,6 +84,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     return () => { aus = true; };
   }, [server, uebernehmen, zitateLaden, stehen]);
 
+  const wartend = useWartende(kanalWarten, laden).filter((e) => e.art === "alle");
   const senden = async () => {
     if (!z.darfSchreiben) { if (nurLesen && toast) toast(tt(MA_ANSICHT_SPERRWORT), "warn"); return; }
     const t = alleKanalText(txt);
@@ -93,7 +95,8 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
     setLaeuft(true);
     try {
       const weg = z0 ? { ...server, alleSenden: (id, tx) => server.alleZitatSenden(id, tx, z0) } : server;
-      const r = await alleSendenSchritt({ server: weg, zustand: z, text: t, id: geb ? geb.id : entwurfId.current.id });
+      const tuer = server === teamServer ? { ...weg, alleSenden: (id, tx) => kanalWarten.sendenOderWarten({ id, art: "alle", text: tx, zitat: z0, am: new Date().toISOString() }) } : weg;   // MA-TELEFON 23.12 : les mêmes portes, avec l'attente
+      const r = await alleSendenSchritt({ server: tuer, zustand: z, text: t, id: geb ? geb.id : entwurfId.current.id });
       if (!r.gesendet) { if (r.grund === "zu_lang" && toast) toast(tt("Nachricht zu lang (höchstens 2000 Zeichen)"), "warn"); return; }   // P087-F3 : le texte reste, la raison se dit
       if (geb) setGebEntw(null); else entwurfId.current = null;
       setTxt((jetzt) => brouillonNachSenden(t, jetzt)); setZitat((jetzt) => (jetzt && jetzt.id === z0 ? null : jetzt));
@@ -186,6 +189,7 @@ export default function AlleMitarbeiterKanal({ server = teamServer, tt = (s) => 
       </div>
       <div className="mx-msgs" ref={box}>
         {blasen}
+        <WartendeBlasen zeilen={wartend} tt={tt} />
         {karteGeb}
       </div>
       {!z.darfSchreiben ? <div className="mx-ro">{tt(nurLesen ? MA_ANSICHT_SPERRWORT : "Nur lesen")}</div> : (

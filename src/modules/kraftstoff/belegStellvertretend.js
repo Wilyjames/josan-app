@@ -17,7 +17,7 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { euro } from "../../lib/format.js";   // n91 (M3 ek9d, 29.11) : aucun euro composé à la main
+import { euro, zahlAusDe } from "../../lib/format.js";   // n91 (M3 ek9d, 29.11) : aucun euro composé à la main
 import { berlinTag, heuteIso } from "../../lib/dates.js";   // B3 (M3 t39p/b3cl, 29.11) : les jours se comptent à Berlin, comme la porte 901700
 import { belegTeilannahmeAn } from "./belegTeilannahme.js";   // M3 28.11 : « ersetzen » au montant du non-couvert (clé kraftstoff:beleg_teilannahme_1128, AUS = rien ne change)
 
@@ -56,10 +56,8 @@ const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
 export const BETRAG_PFLICHT_TEXT = "Betrag laut Beleg ist Pflicht";
 export function betragZahl(x) {
   if (typeof x === "number") return Number.isFinite(x) && x > 0 ? x : null;
-  const s = String(x == null ? "" : x).trim().replace(/\s/g, "").replace(",", ".");
-  if (!/^\d+(\.\d+)?$/.test(s)) return null;
-  const n = +s;
-  return Number.isFinite(n) && n > 0 ? n : null;
+  const n = zahlAusDe(x);   // P1 23.12 : « 1.250 » se lisait 1,25, « 1.250,50 » était refusé
+  return n != null && n > 0 ? n : null;
 }
 
 /** La plausibilité montrée AVANT de confirmer — mêmes règles que la porte serveur
@@ -82,7 +80,7 @@ export function plausibilitaet({ anfrage = null, transaktion = null, maId = null
     pruefungen.push({ regel: "betrag", ok: Math.abs(bBetrag - txBetrag) <= Math.max(1, txBetrag * 0.1), text: `Betrag passt zur Transaktion (${euro(txBetrag)})` });
   else pruefungen.push({ regel: "betrag", ok: null, text: "Betrag nicht bekannt — nicht geprüft" });
   const aLiter = zahl(anfrage && (anfrage.liter ?? (anfrage.nachtraeglich && anfrage.nachtraeglich.liter)));
-  const bLiter = zahl(liter);
+  const bLiter = betragZahl(liter);   // P1 23.12 : « 45,5 » passait pour « nicht bekannt »
   if (bLiter != null && aLiter != null && aLiter > 0)
     pruefungen.push({ regel: "liter", ok: Math.abs(bLiter - aLiter) <= Math.max(1, aLiter * 0.05), text: `Liter passen (${aLiter} l)` });
   else pruefungen.push({ regel: "liter", ok: null, text: "Liter nicht bekannt — nicht geprüft" });
@@ -178,7 +176,7 @@ export async function belegStellvertretend({ repo, aktion = "hochladen", file = 
   const prot = wieder || await protokollieren({
     p_aktion: aktion, p_transaktion_id: transaktionId, p_datei_id: dateiId, p_datei_name: datei ? datei.name : null,
     p_datei_groesse: groesse, p_sha256: sha256, p_eingang: eingang, p_begruendung: begruendung, p_eingang_am: eingangAm || null,
-    p_beleg_datum: belegDatum || null, p_beleg_betrag: betrag, p_liter: liter === "" ? null : liter,
+    p_beleg_datum: belegDatum || null, p_beleg_betrag: betrag, p_liter: betragZahl(liter),
     p_abweichung_grund: abweichungGrund || null,
   });
   if (versuch && typeof versuch === "object") Object.assign(versuch, { signatur, sha256, dateiId, prot });   // G12 : un essai tombé après ce point sera repris tel quel

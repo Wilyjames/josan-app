@@ -393,4 +393,35 @@ ${alle(".kf-item", "padding:12px 14px")}
 /* 23.12 · CSS-BUERO lot 5. La carte du Zwilling décollée de la carte du dessus ; Notation : les boutons décollés du cadre vide. */
 @media(min-width:641px){.content>.kf-lt.rf-dispo-notation{margin-bottom:var(--sp-4)}}
 .kf-lt.rf-dispo-notation :is(.hint,.st-akt)+.empty{margin-top:10px}
+/* 23.12 · CSS-BUERO lot 7. L'éditeur d'une Baustelle : ses marges automatiques annulaient l'étirement de la colonne, il prenait la
+   largeur de son contenu (1695 dans un écran de 768) et sa droite était coupée. Il a la largeur du plan ; le tableau de
+   l'équipe garde le nom entier, un seul cadre autour de la fonction, et l'avis de contrat en petit texte ; le nom de
+   l'unité ne passe plus sur sa puce, sans logement il n'y a plus d'ovale vide. */
+@media(min-width:641px){
+.dispo-plan>.k2-detail{width:100%;min-width:0;box-sizing:border-box}
+.dispo-plan .k2-teamwrap>.k2-team{min-width:0}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(2){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:nth-child(3){min-width:170px}
+.dispo-plan .k2-teamwrap>.k2-mat>tbody>tr>td:first-child{min-width:170px}
+.dispo-plan .k2-team .jw.k2-in{padding:0;border:0;background:transparent}
+.dispo-plan .k2-team .wchip.kontingent-marke{font-size:var(--t-klein);line-height:1.3;padding:4px 8px;border-radius:var(--r-s);white-space:normal}
+.dispo-plan .k2-team span.k2-in-uk{display:inline-block;width:auto;max-width:100%;box-sizing:border-box}
+.dispo-plan .k2-team span.k2-in-uk:empty{display:none}}
+/* 23.12 · CSS-BUERO (scène pleine). « Frei geworden » : la note prenait la ligne, le nom et le chantier tombaient à 12 signes de large ; elle passe dessous. */
+@media (min-width:431px){.dispo-plan .pa2-frei .pa2-zeile>.pa2-was{flex-basis:min(100%,24rem)}}
+/* 23.12 · CSS-BUERO : LE WOCHENPLAN COMMENCE PLUS HAUT à l'ordinateur (1950 avant le tableau). L'ordre des bandeaux vient d'ordres du Chef : il ne change pas.
+   Les petits se mettent à deux, puis à trois par ligne ; la question à Josan tient sur une ligne ; l'assistant au repos est plus court et défile. Un mode actif (bord pointillé) ou une saisie ouverte (.gb-fokus) garde toute la ligne. */
+@media (min-width:1024px){
+.content .dispo-plan[data-anker="plan"]{flex-flow:row wrap;column-gap:8px;align-content:flex-start}
+.dispo-plan>*{flex:0 0 100%;min-width:0;max-width:100%;box-sizing:border-box}
+.dispo-plan>#geo-lauf:has(+.dist-korr>[data-anker="distanz.korrektur-auf"]){flex:1 1 0}
+.dispo-plan>#geo-lauf+.dist-korr:has(>[data-anker="distanz.korrektur-auf"]){flex:0 0 auto;margin:0 8px 8px}
+.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex:1 1 calc(50% - 8px)}
+.dispo-plan>.geld-banner:has([data-anker="barem.feinjustierung"])>.jw{flex:0 1 18rem;width:auto;padding:0;border:0;background:none}
+.content .dispo-plan>.card.ja{flex-flow:row wrap;align-items:center;column-gap:16px}
+.content .dispo-plan>.card.ja>*{flex:1 1 100%}
+.content .dispo-plan>.card.ja>.lbl{order:-1;flex:0 0 auto;margin:0}
+.content .dispo-plan>.card.ja>.ja-eingabe{order:-1;flex:1 1 24rem}
+.dispo-plan>.pa2 .pa2-koerper:has([data-anker="planung.zutun"]):not(:has([aria-expanded="true"])){max-height:21rem}}
+@media (min-width:1600px){.dispo-plan>.pa2~.geld-banner.reihe:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has([data-anker="barem.feinjustierung"])){flex-basis:calc(25% - 8px)}}
 `;

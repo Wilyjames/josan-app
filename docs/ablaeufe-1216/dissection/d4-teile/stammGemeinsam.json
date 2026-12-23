@@ -407,12 +407,12 @@
    ]
   },
   "src/modules/gemeinsam/ueberlauf.js": {
-   "lignes": 27,
+   "lignes": 26,
    "tranches": [
     [
      1,
-     27,
-     "Ref à nettoyage : pose data-ueberlauf start/mitte/ende selon le défilement (delete n.dataset.ueberlauf = attribut DOM), ResizeObserver ; ueberlaufRef stable via WeakMap ; aucune écriture de données."
+     26,
+     "Ref à nettoyage : pose data-ueberlauf start/mitte/ende selon le défilement (delete n.dataset.ueberlauf = attribut DOM), ResizeObserver ; ueberlaufRef stable via WeakMap ; aucune écriture de données. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -777,7 +777,7 @@
     [
      1,
      70,
-     "Feuille PLANUNG_NACH_VERTRAG_CSS (pnv-, kontingent-panel, kt2-) posée une fois dans <head> par stilEinsetzen ; DOM d'affichage seulement."
+     "Feuille PLANUNG_NACH_VERTRAG_CSS (pnv-, kontingent-panel, kt2-) posée une fois dans <head> par stilEinsetzen ; DOM d'affichage seulement. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -807,7 +807,7 @@
     [
      1,
      38,
-     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture."
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -877,7 +877,7 @@
     [
      1,
      72,
-     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug)."
+     "Écran Stammdaten sorti d'App.jsx (T36) : imports (rôles, verwaltungRepository, distanzRepository, notificationsRepository, austrittLohnMelden, supabase, kontenHotfix, Eintritt…) ; composants restés dans App.jsx importés en cycle (BaustellenAdressenPanel, BueroPersonal, LohnSaetze, ZertPflege, KundenStammdaten, rechteGesten, meldeZugangEntzug). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      73,
@@ -907,22 +907,22 @@
     [
      388,
      531,
-     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis."
+     "del (Austritt) : austrittMonatsKarte, austrittSchichten/offeneZusagen comptés avant ; frage avec LÖSCHEN ; l.456 mitarbeiterEntfernt nurPruefen (refus mois clos), l.457 mitarbeiterEntfernen sur app:stammdaten ; l.471 updateWeek(austrittZelleLeeren) + Verlauf aus_schicht_entfernt l.472 ; toasts ; Verlauf mitarbeiter_entfernt l.491 (sans taux) ; l.509 austrittLohnMelden (cloche paie) ; l.528 cascade verwaltungRepository.mitarbeiterEntfernt('Austritt') puis relecture state:qualis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      532,
      638,
-     "Comptes : isAdmin, darfEinladen ; callAdmin l.551-559 = supabase.functions.invoke('admin-accounts') l.553 (demo : demoAdmin) ; loadKonten (cache 60 s) ; inviteMA l.565 ; einladeStand ; reinviteMA l.609 ; kontoAktivieren l.625 (setActive) ; kontoHierher l.631 (Umhängen) ; l.638 khfPruefung + khfVerknuepfen (RPC konto_akte_verknuepfen) + khfDeaktivieren (RPC konto_zweitkonto_deaktivieren), sous verwaltung:konten_hotfix_1213."
+     "Comptes : isAdmin, darfEinladen ; callAdmin l.551-559 = supabase.functions.invoke('admin-accounts') l.553 (demo : demoAdmin) ; loadKonten (cache 60 s) ; inviteMA l.565 ; einladeStand ; reinviteMA l.609 ; kontoAktivieren l.625 (setActive) ; kontoHierher l.631 (Umhängen) ; l.638 khfPruefung + khfVerknuepfen (RPC konto_akte_verknuepfen) + khfDeaktivieren (RPC konto_zweitkonto_deaktivieren), sous verwaltung:konten_hotfix_1213. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      639,
      713,
-     "Monde du tiroir Verbunden (verbundenWelt) ; stammVorladen au premier rendu ; alleEinladen l.672-713 : frage, envoi un par un invite/reinvite (sammel:true) l.688, arrêt sur versand_limit, compte rendu."
+     "Monde du tiroir Verbunden (verbundenWelt) ; stammVorladen au premier rendu ; alleEinladen l.672-713 : frage, envoi un par un invite/reinvite (sammel:true) l.688, arrêt sur versand_limit, compte rendu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      714,
      753,
-     "resetPw l.714 : frage gefahr, mot de passe temporaire, callAdmin resetPassword l.723, montré une fois ; deleteAcc l.735 : LÖSCHEN, callAdmin delete l.741, cloche meldeZugangEntzug l.751."
+     "resetPw l.714 : frage gefahr, mot de passe temporaire, callAdmin resetPassword l.723, montré une fois ; deleteAcc l.735 : LÖSCHEN, callAdmin delete l.741, cloche meldeZugangEntzug l.751. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      754,
@@ -952,12 +952,12 @@
     [
      1116,
      1173,
-     "Section Mitarbeiter : recherche, bouton + Mitarbeiter l.1139 (disabled !maDarf), FicheLueckenHinweis, OnboardingCheckliste, KontenPruefung (onVerknuepfen/onDeaktivieren/onEinladen), BueroPersonal (App) ; lignes : Name l.1163, Startpunkt l.1164, Telefon l.1166, Geburtstag/Eintritt l.1167 (EintrittFeld sous eintritt_fix), E-Mail l.1168 (emailWarnungen), Urlaub/J. l.1173 (upd + urlaubAnspruchAusFiche)."
+     "Section Mitarbeiter : recherche, bouton + Mitarbeiter l.1139 (disabled !maDarf), FicheLueckenHinweis, OnboardingCheckliste, KontenPruefung (onVerknuepfen/onDeaktivieren/onEinladen), BueroPersonal (App) ; lignes : Name l.1163, Startpunkt l.1164, Telefon l.1166, Geburtstag/Eintritt l.1167 (EintrittFeld sous eintritt_fix), E-Mail l.1168 (emailWarnungen), Urlaub/J. l.1173 (upd + urlaubAnspruchAusFiche). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1174,
      1233,
-     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226."
+     "Colonne Konto : Einladen l.1186, marque nicht verknüpft / Zweitkonto, Umhängen (verwaist) l.1196, Aktivieren l.1199, Erneut senden l.1202, Reset l.1203, Löschen + KontoUmhaengen l.1204 (isAdmin) ; Einsatzbereich (EinsatzbereichFeld du module lohn) l.1208 ; Verbunden l.1211 ; × entfernen l.1212 ; + Mitarbeiter l.1217 ; barre « Alle einladbaren einladen » l.1226. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1234,

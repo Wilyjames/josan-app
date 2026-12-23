@@ -15,7 +15,7 @@
 // 05.09.2026 · S23 (confirmation KONF2) — `istTagesDatum` est LE juge de forme
 // des jours de la maison ; la porte des absences ne s'en écrit pas un second,
 // elle l'appelle.
-import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { namensSchluessel } from "../../lib/format.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";   // audit ba-16 MA-05 : UNE règle de nom (celle de la liste du MA) ; Z1 N3 (13.12) : la clé des priorités
+import { isoDay, dateLabel, istTagesDatum, berlinDatum, berlinTag, berlinTageDiff } from "../../lib/dates.js"; import { namensSchluessel, gleicherName } from "../../lib/format.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";   // audit ba-16 MA-05 : UNE règle de nom (celle de la liste du MA) ; Z1 N3 (13.12) : la clé des priorités
 // 02.09.2026, agents — « Le bandeau des absences dit “Urlaub” là où la paie dit
 // “Krank” » : le barème « un jour porte UNE catégorie » existe déjà, et il ne
 // doit en exister QU'UN — celui du Nachweis (n°111, n°235, « Krank statt
@@ -414,7 +414,7 @@ export function krankOhneAU(antraege, heute = new Date()) {
       // Tant que l'arrêt court (ou finit aujourd'hui), rien n'est clos.
       const tageNachEnde = tageDiff(bis, h);
       const abgeschlossen = tageNachEnde > AU_ABSCHLUSS_TAGE;
-      return { id: a.id, name: a.name, von: tag(a.von), bis, tage, stufe,
+      return { id: a.id, name: a.name, ...(a.maId ? { maId: a.maId } : {}), von: tag(a.von), bis, tage, stufe,
         tageNachEnde, abgeschlossen, grund: abgeschlossen ? AU_ABSCHLUSS_GRUND : null };
     })
     .sort((x, y) => y.tage - x.tage);
@@ -465,7 +465,7 @@ export function krankOhneAU(antraege, heute = new Date()) {
 // ------------------------------------------------------------
 export function auMahnungen(antraege = [], mitarbeiter = [], jetzt = new Date()) {
   const idVon = new Map((mitarbeiter || [])
-    .filter((m) => m && m.name).map((m) => [String(m.name).trim().toLowerCase(), m.id]));
+    .filter((m, i, l) => m && m.name && !l.some((x, j) => j !== i && x && gleicherName(x.name, m.name))).map((m) => [String(m.name).trim().toLowerCase(), m.id]));
   const meldungen = [];
   const soll = [];
   for (const f of krankOhneAU(antraege, jetzt)) {
@@ -491,7 +491,7 @@ export function auMahnungen(antraege = [], mitarbeiter = [], jetzt = new Date())
     // doit pas figer le format de celui qui l'émet — `tagLabel` suit la
     // locale active, `berlinDatum` dit toujours le même jour de Berlin.
     const zeitraum = `${berlinDatum(f.von)} – ${berlinDatum(f.bis)}`;
-    const maId = idVon.get(String(f.name || "").trim().toLowerCase());
+    const maId = f.maId || idVon.get(String(f.name || "").trim().toLowerCase());   // A3-PERSONAL 23.12 : la fiche de la demande d'abord ; un nom porté par deux personnes ne désigne personne (la relance partait chez l'homonyme)
     if (maId) {
       soll.push(cle);
       meldungen.push({ id: cle, an: "ma:" + maId, typ: "au_fehlt",

@@ -208,6 +208,7 @@ src/modules/projekte/__tests__/b3-nachtrag-zahlung-doppelklick-1204-browser.test
 src/modules/projekte/__tests__/b3-porte-visuelle-1204-browser.test.js
 src/modules/projekte/__tests__/ln-stand-massgeblich-1211-browser.test.js
 src/modules/projekte/__tests__/nachtrag-modell-format-1204-browser.test.js
+src/modules/projekte/__tests__/p5-lage-1223-browser.test.js
 src/modules/projekte/__tests__/projekt-detail-lnversand-browser.test.js
 src/modules/projekte/__tests__/projekt-format-1204-browser.test.js
 src/modules/projekte/__tests__/projekt-format-css-grenze.test.js

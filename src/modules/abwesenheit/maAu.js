@@ -18,7 +18,7 @@ import { krankMitAU } from "./regeln.js";
 
 /** Une SIENNE Krankmeldung encore sans AU, sur laquelle déposer a un sens. */
 export function maAuOffen(a) {
-  return !!(a && a.typ === "krank" && !krankMitAU(a) && !a.deletedAt && a.status !== "abgelehnt");
+  return !!(a && a.typ === "krank" && !krankMitAU(a) && !a.deletedAt && a.status !== "abgelehnt" && a.status !== "storniert");   // MA-3 (23.12) : une Krankmeldung retirée n'attend plus d'AU
 }
 
 /** Le réseau manquait-il ? (le navigateur le sait, sinon le mot de l'erreur) */

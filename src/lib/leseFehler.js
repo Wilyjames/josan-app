@@ -71,11 +71,19 @@ function nachlesenPlanen(k) {
   if (versuch >= NACHLESEN_MS.length) return;
   const uhr = setTimeout(async () => {
     const e = NACHLESEN.get(k); if (!e) return; e.uhr = null; e.versuch = versuch + 1;
-    if (!VON_UNS_IM_BAND.has(k)) { NACHLESEN.delete(k); return; }
+    if (!VON_UNS_IM_BAND.has(k)) { NACHLESEN.delete(k); schirmNachziehen(k); return; }
     if (online() && leser) { try { await leser(k, null); } catch { /* der Stand entscheidet */ } }
-    if (VON_UNS_IM_BAND.has(k)) nachlesenPlanen(k); else NACHLESEN.delete(k);
+    if (VON_UNS_IM_BAND.has(k)) nachlesenPlanen(k); else { NACHLESEN.delete(k); schirmNachziehen(k); }
   }, NACHLESEN_MS[versuch]);
   NACHLESEN.set(k, { versuch, uhr });
+}
+// 23.12.2026 · MA-3 : das Band ging weg, der Schirm behielt aber den leeren Stand (« Heute frei » für jemanden, der gerade
+// arbeitet). Ist ein Schlüssel wieder gelesen, holt die App ihn auch auf den Schirm — alle zusammen, eine Runde.
+const NACHZIEHEN = new Set(); let nachziehUhr = null;
+function schirmNachziehen(k) {
+  if (FEHLER.has(k) || !relesen) return;
+  NACHZIEHEN.add(k); if (nachziehUhr) return;
+  nachziehUhr = setTimeout(() => { nachziehUhr = null; const keys = [...NACHZIEHEN]; NACHZIEHEN.clear(); zustandNeuLesen(keys); }, 200);
 }
 const nachlesenVergessen = (k) => { const e = NACHLESEN.get(k); if (e && e.uhr) clearTimeout(e.uhr); NACHLESEN.delete(k); };
 /** lib/leseFehlerProfil.js setzt hier « kein Profil, aber eines erwartet » ein (kein Importkreis über verlauf.js). */

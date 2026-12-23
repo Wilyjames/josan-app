@@ -42,7 +42,7 @@ describe("HOTFIX 09.11 · liste des chats Team Dispo", () => {
   });
   it("① à l'écran : un titre par côté (Disposition, Mitarbeiter), au changement de côté", () => {
     const k = readFileSync("src/modules/dispoteam/komm/KommTeam.jsx", "utf8");
-    expect(k).toContain('(i === 0 || zeilen[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3}');
+    expect(k).toContain('(i === 0 || zeilenSicht[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3}');
     expect(readFileSync("src/modules/dispoteam/komm/kommRahmen.css", "utf8")).toContain("#komm-maquette.teamapp #clist .km-seite{");
   });
   it("② Eingänge (avis automatiques) : ni ligne, ni compteur", () => {

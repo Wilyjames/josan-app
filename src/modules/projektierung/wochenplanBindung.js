@@ -30,6 +30,7 @@ import { berlinTag } from "../../lib/dates.js";
 import { ZUSTAND, modellMitKorrekturen, planVon } from "./dossier.js";
 import { FELD_STATUS, geltung, schichtSchluessel, schichtenLesen, vorschlagFuerSchicht, wochenplanPatch, zusatzAbgleich } from "./wochenplan.js";
 import { SICHERUNGS_CODES, STUFE, bedarfVon, besetzungPruefen } from "./besetzung.js";
+import { nummerKanon } from "./siplaNummer.js";
 
 export { STUFE };
 
@@ -118,9 +119,10 @@ export function arbeitszeiten(modell) {
     if (!text) continue;
     const t = RE_TAEGLICH.exec(text);
     if (t) {
+      const werktags = /^werktags/i.test(t[0]);
       const tage = RE_TAGE.exec(text);
       fenster.push({
-        art: "taeglich", vonZeit: zweistellig(t[1]), bisZeit: zweistellig(t[2]), text,
+        art: "taeglich", ...(werktags ? { werktags: true } : {}), vonZeit: zweistellig(t[1]), bisZeit: zweistellig(t[2]), text,
         vonTag: tage ? isoVonDe(tage[1], tage[2], tage[3]) : null, bisTag: tage ? isoVonDe(tage[4], tage[5], tage[6]) : null,
       });
       continue;
@@ -143,6 +145,8 @@ const ueberhang = (a, b) => Math.max(0, b[0] - a[0]) + Math.max(0, a[1] - b[1]);
 function gegenFenster(iv, s, f) {
   if (f.art === "taeglich") {
     if ((f.vonTag && s.datum < f.vonTag) || (f.bisTag && s.datum > f.bisTag)) return { urteil: "ausserhalb" };
+    // « werktags » : montags à samedi. Un dimanche n'en est pas un (les jours fériés dépendent du Land et ne se jugent pas ici).
+    if (f.werktags && new Date(`${s.datum}T12:00:00Z`).getUTCDay() === 0) return { urteil: "ausserhalb" };
     const a = minVon(f.vonZeit), b = minVon(f.bisZeit);
     const basis = tagZahl(s.datum) * 1440;
     // La fenêtre du jour, et celle de la veille quand elle passe minuit.
@@ -317,14 +321,14 @@ export function bindung({ dossier, plan = null, weeks = [], heute = null, qualis
   const werte = werteVon(parameter);
   const modell = modellMitKorrekturen(dossier.modell, dossier.korrekturen || {});
   const rechnung = plan || planVon(dossier, { haus });
-  const nummer = String(modell.kopf.nummer).toUpperCase();
+  const nummer = nummerKanon(modell.kopf.nummer);
   const g = geltung(modell.kopf);
   const bedarf = bedarfVon(rechnung);
   const vorschlag = vorschlagFuerSchicht(modell, rechnung, { zustand: dossier.zustand, bedarf });
   const zeiten = arbeitszeiten(modell);
   const k = { dossier, zustand: dossier.zustand, geltung: g, zeiten, werte, betra: modell.kopf.betra || "", ort: planOrt(modell, rechnung) };
 
-  const schichten = schichtenLesen(weeks).filter((s) => s.nummern.includes(nummer)).map((roh) => {
+  const schichten = schichtenLesen(weeks, nummer).filter((s) => s.nummern.includes(nummer)).map((roh) => {
     const tageBis = heute && roh.datum ? tageZwischen(heute, roh.datum) : null;
     const s = { ...roh, schluessel: schichtSchluessel(roh), tageBis, vergangen: tageBis != null && tageBis < 0 };
     const { befunde, lage } = schichtBefunde(s, k);
@@ -434,11 +438,11 @@ export function tafel({ weeks = [], eintraege = [], heute = null, geltungen = {}
   const jeNummer = new Map();
   for (const e of eintraege || []) {
     if (!e || !e.nummer) continue;
-    const n = String(e.nummer).toUpperCase();
+    const n = nummerKanon(e.nummer);
     jeNummer.set(n, [...(jeNummer.get(n) || []), e]);
   }
   for (const liste of jeNummer.values()) liste.sort((a, b) => String(b.angelegt || b.geaendert || "").localeCompare(String(a.angelegt || a.geaendert || "")));
-  const geltungVon = (e) => (e && (e.geltung || geltung({ inKraft: e.inKraft, ausserKraft: e.ausserKraft }) || geltungen[e.id] || geltungen[String(e.nummer).toUpperCase()])) || null;
+  const geltungVon = (e) => (e && (e.geltung || geltung({ inKraft: e.inKraft, ausserKraft: e.ausserKraft }) || geltungen[e.id] || geltungen[nummerKanon(e.nummer)])) || null;
 
   // ── Les Schichten par numéro cité ──
   const jeZitat = new Map();

@@ -48,7 +48,7 @@ import { slug, clean, gleicherName } from "../../lib/format.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 // 03.09.2026 — le journal universel (n°158) : envoi et déplacement de fils
 // s'y inscrivent. Le module n'y écrivait rien jusqu'ici.
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis } from "../../lib/verlauf.js"; import "./kanalWarten.js"; /* MA-TELEFON 23.12 : le rejeu écoute dès le départ */
 import { kommWelt } from "../../lib/demo/kommWelt.js"; import { paletteLaden } from "../maTeamB1/paletteLaden.js";   // V-03 (rev-chat) : import DYNAMIQUE sous DEV, comme gruppen.js   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 
 export const CHAT_KONV_KEY = (konvId) => "chat:konv:" + konvId;

@@ -14,12 +14,15 @@
 //  La Projektierung (besoin d'un dossier) n'est pas relue ici : son écran la compare déjà au Lager (bedarfLager.js).
 //  Aucun montant (le prix de l'article n'est jamais lu).
 // ============================================================
-import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
+import { materialInfo } from "./ressourcenInfo1223.js";   // ressourcen:info_1223 (AUS : le Befund tel quel)
+import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { ueberfaelligGrundLabel } from "../../material/logic.js"; import { berlinTag } from "../../../lib/dates.js"; const TAG = 86400000; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
 const FENSTER = 56;
 const VORLAUF = 14;
 const WARN = 21;
 const tagMs = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
 const kurz = (ms) => { const d = new Date(ms); return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.`; };
+// A4 (23.12) : les motifs du module sont des codes (« alter ») ; et « zu lange draußen » se date du jour de SORTIE, pas de la fin du chantier à venir.
+const rueckTag = (r) => { const t = tagMs(berlinTag(new Date((!r.einsatzVorbei && r.grund === "alter" ? r.seit : r.ende) || NaN)) || ""); return Number.isFinite(t) ? kurz(t) : "fällig"; };
 const zahl = (n) => (Math.round(n * 10) / 10).toLocaleString("de-DE");
 
 /** La charge prévue : Schichten/jour des 14 prochains jours rapportées à celles des 56 derniers. */
@@ -51,7 +54,7 @@ export function tagesVerbrauch(artikelId, bewegungen = [], heute = "") {
 }
 
 /** Le Befund de l'écran Material (`nurRueckgaben` : l'écran Material-QR, les retours seuls). */
-export function materialBefund({ inventar = [], bewegungen = [], schichten = [], rueckgaben = [], heute = "", nurRueckgaben = false, zuSeg = null } = {}) {
+export function materialBefund({ inventar = [], bewegungen = [], schichten = [], rueckgaben = [], heute = "", nurRueckgaben = false, zuSeg = null, engpass = [] } = {}) {
   const h = tagMs(heute);
   const pf = planFaktor(schichten, heute);
   const zeilen = [];
@@ -63,7 +66,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     const warum = [`${zahl(rate)} ${a.einheit || "Stück"} pro Tag erwartet (Verbrauch der letzten 8 Wochen${pf.vor ? `, Plan der nächsten 14 Tage ×${zahl(pf.faktor)}` : ""})`];
     if (verf < mindest) {
       unter++;
-      zeilen.push({ key: a.id, tag: "jetzt", klein: "unter Minimum", wer: a.name || "Artikel", was: `${verf} von mindestens ${mindest}`, grund: `${mindest - verf} ${a.einheit || "Stück"} fehlen zum Mindestbestand`, warum, ton: "rot", rang: 0, t: 0 });
+      zeilen.push({ key: a.id, tag: "jetzt", klein: "unter Minimum", wer: a.name || "Artikel", was: `${verf} von mindestens ${mindest}`, grund: `${mindest - verf} ${a.einheit || "Stück"} ${mindest - verf === 1 ? "fehlt" : "fehlen"} zum Mindestbestand`, warum, ton: "rot", rang: 0, t: 0 });
       continue;
     }
     if (rate <= 0) continue;
@@ -71,19 +74,22 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     if (tage <= WARN) {
       bald++;
       const am = h + Math.max(0, Math.floor(tage)) * TAG;
-      zeilen.push({ key: a.id, tag: kurz(am), klein: `in ${Math.max(0, Math.floor(tage))} Tagen`, wer: a.name || "Artikel", was: `${verf} verfügbar, Minimum ${mindest}`, grund: `erreicht den Mindestbestand voraussichtlich am ${kurz(am)}`, warum, ton: "orange", rang: 1, t: am });
+      zeilen.push({ key: a.id, tag: kurz(am), klein: tage < 1 ? "heute" : Math.floor(tage) === 1 ? "in 1 Tag" : `in ${Math.floor(tage)} Tagen`, wer: a.name || "Artikel", was: `${verf} verfügbar, Minimum ${mindest}`, grund: verf === mindest ? "steht genau auf dem Mindestbestand" : `erreicht den Mindestbestand voraussichtlich ${tage < 1 ? "heute" : `am ${kurz(am)}`}`, warum, ton: "orange", rang: 1, t: am });
     }
   }
   const faellig = (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.ueberfaellig && !r.inPruefung);
   for (const r of [...faellig].sort((a, b) => String(a.ende || a.seit || "").localeCompare(String(b.ende || b.seit || "")))) {
-    zeilen.push({ key: `r|${r.artikelId}|${r.baustelle}`, tag: r.ende ? kurz(tagMs(r.ende.slice(0, 10))) : "fällig", klein: r.einsatzVorbei ? "Baustellenende" : r.baustelleEntfallen ? "Baustelle entfallen" : "zu lange draußen", wer: r.name || "Artikel", was: `${r.menge} auf ${r.baustelle}`, grund: r.grund || "Rückgabe fällig", ton: "orange", rang: 2, t: 0 });
+    zeilen.push({ key: `r|${r.artikelId}|${r.baustelle}`, tag: rueckTag(r), klein: r.einsatzVorbei ? "Baustellenende" : r.baustelleEntfallen ? "Baustelle entfallen" : "zu lange draußen", wer: r.name || "Artikel", was: `${r.menge} auf ${r.baustelle}`, grund: ueberfaelligGrundLabel(r.grund) || r.grund || "Rückgabe fällig", ton: "orange", rang: 2, t: 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (a.t - b.t));
+  const inPruefung = (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.ueberfaellig && r.inPruefung).length;   // A4 23.12 : « Keine Rückgabe überfällig » au-dessus de « Überfällig 1 »
+  const pruefSatz = inPruefung ? `${inPruefung} überfällige ${inPruefung === 1 ? "Rückgabe ist" : "Rückgaben sind"} gemeldet und ${inPruefung === 1 ? "wartet" : "warten"} auf die Prüfung` : "";
   const titel = unter ? `${unter} ${unter === 1 ? "Artikel liegt" : "Artikel liegen"} unter dem Mindestbestand` : bald ? `${bald} ${bald === 1 ? "Artikel erreicht" : "Artikel erreichen"} bald den Mindestbestand` : faellig.length ? `${faellig.length} ${faellig.length === 1 ? "Rückgabe ist" : "Rückgaben sind"} fällig` : "Bestand und Rückgaben im Plan";
-  return materialBefund1215({
+  return materialInfo(materialBefund1215({
     titel,
     ruhig: !zeilen.length,
-    ruhigText: nurRueckgaben ? "Keine Rückgabe überfällig" : "Kein Artikel erreicht in den nächsten 3 Wochen den Mindestbestand, keine Rückgabe überfällig",
+    ...(inPruefung ? { ruhigOffen: true } : {}),   // pas de point vert tant qu'une rückgabe dépassée attend le contrôle
+    ruhigText: nurRueckgaben ? pruefSatz || "Keine Rückgabe überfällig" : `Kein Artikel erreicht in den nächsten 3 Wochen den Mindestbestand, ${pruefSatz || "keine Rückgabe überfällig"}`,
     sub: wahrerSatz(nurRueckgaben   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « angezeigt », rien n'est déclenché ; AUS : tel quel
       ? "Rückgaben am Baustellenende ausgelöst; überfällige zuerst."
       : "Mindestbestand vorhergesagt aus dem Verbrauch der letzten 8 Wochen und dem Plan der nächsten 14 Tage; Rückgaben am Baustellenende ausgelöst."),
@@ -99,5 +105,5 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
     aktion: typeof zuSeg !== "function" ? null
       : unter + bald ? { text: "Zu Bestand & Radar", anker: "zwilling.mat-bestand", los: () => zuSeg("bestand") }
         : faellig.length ? { text: "Zu den Rückgaben", anker: "zwilling.mat-rueckgaben", los: () => zuSeg("ar") } : null,
-  }, nurRueckgaben ? null : inventar);
+  }, nurRueckgaben ? null : inventar), { inventar, rueckgaben, engpass, heute, zuSeg });
 }

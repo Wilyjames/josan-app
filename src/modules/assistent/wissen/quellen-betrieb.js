@@ -47,7 +47,8 @@ export const QUELLEN = {
   }),
 
   /** Bautagebuch : les entrées des 14 derniers jours (bureau). Interrupteur éteint → { aus: true }. */
-  betriebBautagebuch: sicher(async () => {
+  betriebBautagebuch: sicher(async (ctx) => {
+    if (!ctx.drole || ctx.drole === "mitarbeiter") return null;   // A2 1223 : (Mitarbeiter = drole vide, useWissenQuellen) la porte du bureau ; le Mitarbeiter y reçoit un 403 à chaque ouverture de Heute. null = « nicht gelesen », comme après ce refus
     const { schalterAn } = await import("../../../data/backendFlag.js");
     const { BAUTAGEBUCH_SCHALTER } = await import("../../bautagebuch/logic.js");
     if (!schalterAn(BAUTAGEBUCH_SCHALTER)) return { aus: true };

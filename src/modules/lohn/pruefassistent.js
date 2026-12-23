@@ -433,7 +433,8 @@ export function gemischteStunden(zeile = {}) {
 
 /** §8.2 — la simulation AVANT clôture : la masse salariale, les effets
  *  Vorschüsse et Ausfallschichten, et l'écart au mois précédent. */
-export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = null } = {}) {
+export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = null, auszahlungBisher = null } = {})   // 23.12 : `auszahlungBisher` — la Summe du tableau (Brutto + VMA − ce qui est DÉJÀ retenu) ; sans elle, le Brutto comme avant
+  {
   const summe = (f) => R2((zeilen || []).reduce((s, z) => s + (+((z || {})[f]) || 0), 0));
   const brutto = summe("brutto");
   const stunden = summe("stunden");
@@ -462,7 +463,7 @@ export function lohnSimulation({ zeilen = [], anomalien = [], vormonatBrutto = n
   const offen = (anomalien || []).filter((a) => a.schwere === "hoch").length;
   return { brutto, stunden, vorschuesse, kraftstoff, abzuege,
     ausfallStunden: ausfall, abwesenheitStunden: summe("katStunden"),   // 27.10.2026 : « 0 h » à côté d'un brut d'absences disait faux
-    auszahlung: R2(brutto - abzuege),
+    auszahlung: R2((auszahlungBisher != null ? +auszahlungBisher || 0 : brutto) - abzuege),
     offeneKorrekturen: offen,
     vormonatBrutto: vormonatBrutto != null ? R2(vormonatBrutto) : null,
     // BUGS-947 · S168-2 — ZÉRO N'EST PAS « PAS DE MOIS PRÉCÉDENT ». Le test

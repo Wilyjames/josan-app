@@ -201,7 +201,12 @@ export function faelleAusPlan({
     //  qu'il a ailleurs, d'où part sa route — se prend au premier jour qui
     //  en porte un : c'est de là qu'il partira.
     // ============================================================
-    const bettTage = (tage.length ? tage : [tag])
+    // A4 23.12 : la question « a-t-il un lit ? » porte sur les jours qui viennent. Le plan garde les mois passés, et
+    // un homme logé depuis lundi restait « Unterkunft prüfen » à cause d'un jour d'août. Mission entièrement passée :
+    // ses jours, comme avant.
+    const abHeute = tage.filter((t) => t >= tag);
+    const fragTage = abHeute.length ? abHeute : tage.length ? tage : [tag];
+    const bettTage = fragTage
       .map((t) => bettFuerBaustelle(haeuser, (ma && ma.id) || e.name, t, e.baustelle));
     const mitBett = bettTage.filter((x) => x && x.hier).length;
     const vollHier = bettTage.length > 0 && mitBett === bettTage.length;
@@ -213,6 +218,11 @@ export function faelleAusPlan({
         belegung: (ersterAndere || bettTage[0] || {}).belegung || null,
         eigeneBaustelle: ersterAndere ? ersterAndere.eigeneBaustelle : "",
         tageMitBett: mitBett, tageOhneBett: bettTage.length - mitBett };
+    // A4 23.12 : un lit qui ne couvre qu'une partie des jours SE DIT (nom, jours, premier jour sans lit). La carte
+    // montrait « Angaben fehlen » ou « Unterkunft prüfen » à côté d'une maison où la personne dort cette semaine.
+    const teilBett = !vollHier && mitBett > 0
+      ? { name: clean((bettTage.find((x) => x && x.hier).hier || {}).name), tageMitBett: mitBett, tage: bettTage.length,
+        ohneAb: fragTage[bettTage.findIndex((x) => !(x && x.hier))] || "" } : null;
     // LE POINT DE DÉPART SUIT L'HOMME, PAS SA FICHE. S'il dort déjà dans un
     // logement pour un autre chantier, sa route quotidienne part de là.
     const startQuelle = bett.andere && clean(bett.andere.adresse) ? "unterkunft" : "wohnort";
@@ -247,7 +257,7 @@ export function faelleAusPlan({
       routeKm, routeMinuten: null,
       plzStufe: (start && adr) ? (naehe(start, adr).stufe || "") : "",
       vorhandeneUnterkunft: bett.hier,
-      andereUnterkunft: bett.andere,
+      andereUnterkunft: bett.andere, ...(teilBett ? { teilBett } : {}),
       freiePlaetze: freie, heute: tag,
       tankProTag: verlauf.proTag, tankTage: verlauf.tage,
       // LE TEMPS DE RÉCUPÉRATION entre deux Schichten, lu de l'autorité de la

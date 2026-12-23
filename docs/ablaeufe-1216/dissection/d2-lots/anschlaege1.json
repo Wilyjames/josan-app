@@ -82,17 +82,22 @@
    ]
   },
   "src/modules/anschlaege/repository.js": {
-   "lignes": 600,
+   "lignes": 611,
    "tranches": [
     [
      1,
      300,
-     "Stores KV state:anschlaege / state:anschlag_lesungen, MAX 200. rollenSperre (darfSchreiben('anschlaege') sur vonRolle connu). erstellen : idempotence par clientRequestId puis par contenu identique dans la minute, refus du vide ({leer}), sSet (l.133), Verlauf anschlag_erstellt (l.154), rétention qui évince et supprime les quittances orphelines avec Verlauf verdraengt (l.173-174). aendern : motif Pflicht, garde l'id et les signatures, inhaltGeaendertAm si titre/texte changent (rend les signatures caduques), sSet (l.264) + Verlauf anschlag_geaendert (l.273) avec entwerteteUnterschriften. Début lesungZuruecknehmen (motif Pflicht)."
+     "Stores KV state:anschlaege / state:anschlag_lesungen, MAX 200. rollenSperre (darfSchreiben('anschlaege') sur vonRolle connu). erstellen : idempotence par clientRequestId puis par contenu identique dans la minute, refus du vide ({leer}), sSet (l.133), Verlauf anschlag_erstellt (l.154), rétention qui évince et supprime les quittances orphelines avec Verlauf verdraengt (l.173-174). aendern : motif Pflicht, garde l'id et les signatures, inhaltGeaendertAm si titre/texte changent (rend les signatures caduques), sSet (l.264) + Verlauf anschlag_geaendert (l.273) avec entwerteteUnterschriften. Début lesungZuruecknehmen (motif Pflicht). · Relu 23.12 (diff depuis 3ad4ba9ac80) : migriereVomLegacy attend la carte des réglages (automatikDarf) ; migrationNachDerKarte (l.601-611) : une seule attente par page, puis brettMigrationErlaubt et la même migration (l.607) ; en attendant, { migriert: 0, wartet: true }. Aucune écriture nouvelle."
     ],
     [
      301,
      600,
-     "lesungZuruecknehmen : sSet (l.307) + Verlauf lesung_zurueckgenommen (l.308). loeschen : idempotence par anneau rufe, motif Pflicht, sSet (l.361), pièce jointe passée « archiviert » au Datencenter (dateienRepository.statusSetzen l.397), Verlauf geloescht (l.402), signatures gardées. alsGelesen : signature versionnée (signaturWert), re-signature si texte changé, sSet (l.434), sans Verlauf (Q8). migriereVomLegacy : attend le profil (aufAkteur, rappel l.465), refuse le Mitarbeiter, écrit les deux stores (l.485-486) + Verlauf legacy_migriert (l.497). seriellesRepository + torWache('anschlaege') avec alsGelesen/lesungZuruecknehmen sous « lesequittung ». seedeDemoAnschlaege : sSeriell (l.581) + sSet (l.596) de deux annonces démo."
+     "lesungZuruecknehmen : sSet (l.307) + Verlauf lesung_zurueckgenommen (l.308). loeschen : idempotence par anneau rufe, motif Pflicht, sSet (l.361), pièce jointe passée « archiviert » au Datencenter (dateienRepository.statusSetzen l.397), Verlauf geloescht (l.402), signatures gardées. alsGelesen : signature versionnée (signaturWert), re-signature si texte changé, sSet (l.434), sans Verlauf (Q8). migriereVomLegacy : attend le profil (aufAkteur, rappel l.465), refuse le Mitarbeiter, écrit les deux stores (l.485-486) + Verlauf legacy_migriert (l.497). seriellesRepository + torWache('anschlaege') avec alsGelesen/lesungZuruecknehmen sous « lesequittung ». seedeDemoAnschlaege : sSeriell (l.581) + sSet (l.596) de deux annonces démo. · Relu 23.12 (diff depuis 3ad4ba9ac80) : migriereVomLegacy attend la carte des réglages (automatikDarf) ; migrationNachDerKarte (l.601-611) : une seule attente par page, puis brettMigrationErlaubt et la même migration (l.607) ; en attendant, { migriert: 0, wartet: true }. Aucune écriture nouvelle."
+    ],
+    [
+     601,
+     611,
+     "Neu, lu 23.12 : migrationNachDerKarte : une seule attente de la carte par page, puis brettMigrationErlaubt repose la question du droit et relance la migration (l.607) ; l'échec va dans la console. Aucune écriture propre."
     ]
    ]
   },
@@ -222,17 +227,17 @@
    ]
   },
   "src/modules/bautagebuch/components/BautagebuchEintrag.jsx": {
-   "lignes": 182,
+   "lignes": 187,
    "tranches": [
     [
      1,
-     100,
-     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden)."
+     105,
+     "Feuille du Sakra (ouverte par BautagebuchKnopf depuis HeuteHeld) : départ du brouillon en attente, du refus (clé abgelehnt_entwurf) ou d'une feuille neuve avec Personal du plan ; schichtLesen (l.64, lecture) pour compléter l'entrée existante, lecture en échec bloque l'envoi ; fotoNehmen → anhangOderOhneNetz (upload, l.77 ; sans réseau « Fotos nachreichen ») ; speichern → bautagebuchRepository.speichern (l.92), toast, solde le refus (abgelehntVerstanden). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     101,
-     182,
-     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent)."
+     106,
+     187,
+     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -252,7 +257,7 @@
     [
      1,
      46,
-     "Bouton « 📓 Bautagebuch » de Heute (HeuteHeld.jsx:19) pour le Sakra de la Schicht seulement (schicht.binSakra), clé doku:bautagebuch, absent sous viewAs ; arme le rejeu (wacheStarten) au montage et affiche « ⚠ Vom Server abgelehnt » ou ⏳. Aucune écriture propre ; aucun rappel si le Sakra n'écrit pas sa journée."
+     "Bouton « 📓 Bautagebuch » de Heute (HeuteHeld.jsx:19) pour le Sakra de la Schicht seulement (schicht.binSakra), clé doku:bautagebuch, absent sous viewAs ; arme le rejeu (wacheStarten) au montage et affiche « ⚠ Vom Server abgelehnt » ou ⏳. Aucune écriture propre ; aucun rappel si le Sakra n'écrit pas sa journée. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -367,7 +372,7 @@
     [
      1,
      260,
-     "Écran Dokumentation d'une Abteilung : abteilungenFuer(drole) ; lecture des seuils regelnLesen (l.98) si sonder.doku_schwellen ; anzeigen → zusammenstellen sous mitNetzWache (l.114), refusé hors ligne, aperçu gardé avec clé et sendeRuf ; herunterladen → erstellen (l.152, archive la pièce) + archivMitBelegen (l.156, ZIP) ou PDF ; fuerAuftraggeber → erstellen variante kunde (l.183) ; senden → erstellen (l.199) + fuerEmpfaenger (l.201, fassung sans montants pour le Teamleiter) + pdfDatenUrl + senden (l.207) ; archivListe (l.231) ; regelnSpeichern (l.242). Tout part d'un clic : aucun envoi périodique."
+     "Écran Dokumentation d'une Abteilung : abteilungenFuer(drole) ; lecture des seuils regelnLesen (l.98) si sonder.doku_schwellen ; anzeigen → zusammenstellen sous mitNetzWache (l.114), refusé hors ligne, aperçu gardé avec clé et sendeRuf ; herunterladen → erstellen (l.152, archive la pièce) + archivMitBelegen (l.156, ZIP) ou PDF ; fuerAuftraggeber → erstellen variante kunde (l.183) ; senden → erstellen (l.199) + fuerEmpfaenger (l.201, fassung sans montants pour le Teamleiter) + pdfDatenUrl + senden (l.207) ; archivListe (l.231) ; regelnSpeichern (l.242). Tout part d'un clic : aucun envoi périodique. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      261,
@@ -397,7 +402,7 @@
     [
      561,
      844,
-     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle."
+     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      845,
@@ -572,7 +577,17 @@
     [
      1,
      202,
-     "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau."
+     "Personalbuch pur : documents (ablaufVon lit ablauf|gueltigBis|ablaufAm, S115-3), masque médical si mitGesundheit=false (typenMaskiert), Pflichttypen, Schulungen, absences via abwesenheitsListe/krankOhneAU, Anträge sonstige, PSA, Kosten ; Auffälligkeiten « Dokument abgelaufen », « Dokument läuft ab » (> dokumentTage 30), « Pflichtdokument fehlt », « AU fehlt » (Mahnstufe), « Antrag ohne Entscheidung » ; ouverture datée (S115-1) — aucun signal, aucun niveau. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/bautagebuch/components/BautagebuchHeute.jsx": {
+   "lignes": 16,
+   "tranches": [
+    [
+     1,
+     16,
+     "Neuf, lu en entier le 23.12 : le bouton Bautagebuch sur Heute : clé doku:bautagebuch, Sakra de la Schicht principale du jour, jamais en lecture seule ; le bouton rendu est celui d'avant, aucun droit neuf."
     ]
    ]
   }
@@ -1193,13 +1208,13 @@
    "titre_de": "Bautagebuch-Eintrag der Schicht speichern",
    "fichier_ligne": "src/modules/bautagebuch/repository.js:66",
    "appels": [
-    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:92",
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:97",
     "src/modules/bautagebuch/repository.js:66",
     "src/modules/bautagebuch/repository.js:61"
    ],
    "autres_lieux": [
     "src/modules/bautagebuch/repository.js:85 (brouillon localStorage bautagebuch:ausstehend sans réseau)",
-    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:77 (anhangOderOhneNetz : photo)"
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:82 (anhangOderOhneNetz : photo)"
    ],
    "ecrit": [
     {
@@ -1215,7 +1230,7 @@
      "cible": "bautagebuch-behinderung:<eintrag>:<b> à dispo:einsatzleiter (wichtig, ziel dokumentation) par Behinderung neuve"
     }
    ],
-   "ecran": "BautagebuchEintrag src/modules/bautagebuch/components/BautagebuchEintrag.jsx:85 (Heute › 📓 Bautagebuch)",
+   "ecran": "BautagebuchEintrag src/modules/bautagebuch/components/BautagebuchEintrag.jsx:90 (Heute › 📓 Bautagebuch)",
    "bouton": "« Bautagebuch speichern » (BautagebuchEintrag.jsx:175)",
    "declencheur": "clic",
    "suivants": [
@@ -1239,7 +1254,7 @@
     },
     {
      "type": "toast",
-     "ou": "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:93",
+     "ou": "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:98",
      "quoi": "« Bautagebuch gespeichert » ou texte hors ligne",
      "devrait": false
     },
@@ -1931,7 +1946,7 @@
     "src/modules/bautagebuch/repository.js:110",
     "src/modules/bautagebuch/repository.js:134",
     "src/modules/bautagebuch/components/BautagebuchBuero.jsx:27",
-    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:64"
+    "src/modules/bautagebuch/components/BautagebuchEintrag.jsx:69"
    ],
    "raison": "bautagebuch_schicht_lesen / bautagebuch_liste : lectures RPC (entrée du jour, liste de la période, livre Einsatzleitung)."
   },

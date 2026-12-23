@@ -24,7 +24,7 @@
 // ============================================================
 import { kmZahl } from "./regeln.js";
 import { STANDARD_PROFIL, profilVon } from "./systeme.js";
-import { zentraleKmFuer } from "./zentraleKm.js";
+import { zentraleKmFuer } from "./zentraleKm.js"; import { csvFeld } from "../../lib/export/datev.js";   // A6 23.12 : LE csvFeld de la maison (formules)
 
 const istZahl = (x) => typeof x === "number" && Number.isFinite(x);
 const zahlVon = (feld) => (feld && istZahl(feld.wert) ? feld.wert : null);
@@ -288,7 +288,7 @@ export function aufstellplan(modell, plan, aufbau, kontext = {}) {
   return { blaetter, hinweise };
 }
 
-const csvZelle = (v) => { const t = v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : String(v); return /[";\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+const csvZelle = (v) => { const t = v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : String(v); return csvFeld(t); };
 
 /**
  * Le tableau d'une feuille en CSV (point-virgule, virgule décimale : Excel allemand).

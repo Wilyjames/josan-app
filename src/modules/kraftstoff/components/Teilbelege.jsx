@@ -216,6 +216,7 @@ function TeilEntscheidung({ b, t, darf, belegTeilPruefen, belegTeilAblehnen, toa
   return (<>
     <div className="kf-item-z">{(t.dateien || []).map((id, k) => <DateiLink key={id} dateiId={id} name={`${tt("Öffnen")} ${k + 1}`} onOpened={() => setGeoeffnet((g) => new Set([...g, id]))} />)}</div>
     <div className="kf-lt-akt no-print">
+      {titel && <span className="hint" style={{ margin: 0 }} data-anker="kraftstoff.teilbeleg-grund">{titel}</span>}{/* A4 (23.12) : le motif des boutons gris, comme sur le Beleg unique */}
       <button className="bst-ok" data-anker="kraftstoff.teilbeleg-pruefen" disabled={gesperrt} title={titel} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>✓ {tt("Prüfen")} ({euro(t.betrag)})</button>
       {t.ocrBetrag != null && <button className="btn-ghost sm" disabled={gesperrt} title={titel} onClick={() => pruefe({ ocrUebernommen: true }, tt("OCR übernommen"))}>🔍 {tt("OCR übernehmen")} ({euro(t.ocrBetrag)})</button>}
       <button className={"btn-ghost sm" + (korrOffen ? " on" : "")} disabled={gesperrt} title={titel} onClick={() => setKorrOffen((o) => !o)}>✎ {tt("Korrigieren")}</button>

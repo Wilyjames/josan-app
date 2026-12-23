@@ -675,3 +675,14 @@ export function lnTagAkzeptiertGedeckt(lnState, { tag, bi, iso, key } = {}) {
   }
   return null;
 }
+
+// ============================================================
+//  S5-LAGE · 23.12.2026 — UN NACHWEIS NE PEUT MANQUER QU'APRÈS LA SCHICHT.
+//  L'alarme « LN fehlt » de la coque (menu, badge, Lage, Tagesstart, file du Zwilling : App.jsx, `lnOffen`) comptait aussi les jours à venir.
+//  La fin est celle de `lnSchichtEnde`, comme pour la demande faite au Sakra (`lnGrund`) ; la ville dit la même (schichtZeit1223.js), un banc le tient.
+//  Ne touche PAS à la règle du LN-Manager et de la facturation (m-L1 (i), plus haut) : Ausfall et refusés restent dus.
+// ============================================================
+export function lnSchichtBeendet(e, datum, jetzt = new Date()) {
+  const ende = lnSchichtEnde(e, datum);
+  return !!ende && jetzt >= ende;
+}

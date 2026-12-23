@@ -19,7 +19,7 @@ function kopie(c) {
   return k;
 }
 
-export default function SignaturPad({ onChange, height = 150, t = tt }) {
+export default function SignaturPad({ onChange, height = 150, t = tt, worte = ["Hier mit dem Finger unterschreiben", "unterschrieben"] /* A4 23.12 : la même surface sert aussi à dessiner un dégât */ }) {
   const canvasRef = useRef(null);
   const zeichnet = useRef(false); const zeiger = useRef(null); const fremd = (e) => zeiger.current != null && !!e && e.pointerId != null && e.pointerId !== zeiger.current;   // mod-components 1 : EIN Strich, EIN Zeiger — ein zweiter Finger oder der Handballen zeichnet nicht mit und beendet den Strich nicht
   // leerRef = vérité pour la LOGIQUE (un trait ultra-rapide peut finir avant
@@ -122,7 +122,7 @@ export default function SignaturPad({ onChange, height = 150, t = tt }) {
         onPointerDown={start} onPointerMove={move} onPointerUp={ende} onPointerLeave={ende}
         onPointerCancel={ende} onLostPointerCapture={ende} />
       <div className="signatur-fuss">
-        <span className="fns">{leer ? "✍ " + t("Hier mit dem Finger unterschreiben") : "✓ " + t("unterschrieben")}</span>
+        <span className="fns">{leer ? "✍ " + t(worte[0]) : "✓ " + t(worte[1])}</span>
         <button type="button" className="linkbtn" onClick={loeschen}>{t("Löschen")}</button>
       </div>
     </div>

@@ -10,8 +10,8 @@ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { kandidatenGruppen, SEITE } from "../kandidatenGruppen.js";
 import { zahlWort as zw } from "../feldWert.js";
 
-function Gruppe({ g, karte }) {
-  const [offen, setOffen] = useState(false); const [zeige, setZeige] = useState(SEITE);
+function Gruppe({ g, karte, alsEinen }) {
+  const [offen, setOffen] = useState(false); const [zeige, setZeige] = useState(SEITE); const [laeuft, setLaeuft] = useState(false);
   const zeit = g.von ? (g.von === g.bis ? berlinDatum(g.von) : `${berlinDatum(g.von)} – ${berlinDatum(g.bis)}`) : "";
   return (
     <div className="kf-item orange" data-testid="pj-kandidaten-gruppe" data-gruppe={g.schluessel}>
@@ -25,6 +25,9 @@ function Gruppe({ g, karte }) {
         {zeit && <span className="fns tnum">{zeit}</span>}
         <button type="button" className="btn-ghost sm no-print" aria-expanded={offen} onClick={() => setOffen((x) => !x)}>
           <span className="pj-rg-chev" aria-hidden="true" />{offen ? tt("Einzelne Schichten schließen") : tt("Einzelne Schichten zeigen")}</button>
+        {alsEinen && <button type="button" className="btn-ghost sm no-print" data-anker="projekte.nachtrag-gruppe" disabled={laeuft}
+          onClick={async () => { setLaeuft(true); try { await alsEinen(g); } finally { setLaeuft(false); } }}>
+          <LinienIcon name="waage" size={16} />{`${g.anzahl} ${tt("Schichten als einen Nachtrag erfassen")}`}</button>}
       </div>
       {offen && <div className="kf-liste pj-abstand">{g.liste.slice(0, zeige).map(karte)}
         {g.liste.length > zeige && <button type="button" className="btn-ghost sm no-print" onClick={() => setZeige((n) => n + SEITE)}>
@@ -34,9 +37,9 @@ function Gruppe({ g, karte }) {
   );
 }
 
-/** `karte(k)` : la carte d'UN candidat, celle de l'écran, inchangée. */
-export default function KandidatenListe({ kandidaten = [], karte }) {
-  return <div className="kf-liste">{kandidatenGruppen(kandidaten).map((z) => (z.art === "gruppe" ? <Gruppe key={z.schluessel} g={z} karte={karte} /> : karte(z.k)))}</div>;
+/** `karte(k)` : la carte d'UN candidat, celle de l'écran, inchangée. `alsEinen(g)` (G 16, sous sa clé) : le groupe en un seul Nachtrag. */
+export default function KandidatenListe({ kandidaten = [], karte, alsEinen = null }) {
+  return <div className="kf-liste">{kandidatenGruppen(kandidaten).map((z) => (z.art === "gruppe" ? <Gruppe key={z.schluessel} g={z} karte={karte} alsEinen={alsEinen} /> : karte(z.k)))}</div>;
 }
 
 /** Les `erste` premiers, puis un bouton qui dit combien il en reste. */

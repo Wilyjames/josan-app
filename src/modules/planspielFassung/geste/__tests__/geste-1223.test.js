@@ -51,7 +51,7 @@ describe("Schalter", () => {
   it("AUS: das Fenster bleibt leer und nichts wird gezeichnet ; AN: beides", () => {
     expect(fassungGesteAn(() => false)).toBe(false); expect(fassungGesteAn(() => "an")).toBe(false);
     expect(handFensterMelden({ a: 1 }, () => false)).toBe(null); expect(handFenster()).toBe(null);
-    expect(handFensterMelden({ a: 1 }, (k) => k === FASSUNG_GESTE_SCHALTER)).not.toBe(null); expect(handFenster()).toEqual({ a: 1 });
+    expect(handFensterMelden({ a: 1 }, (k) => k === FASSUNG_GESTE_SCHALTER, () => "chefin")).not.toBe(null); expect(handFenster()).toEqual({ a: 1 });
     expect(handFensterMelden({ a: 1 }, (k) => k === "planspiel:plan_konzept_1222")).toBe(null); handFensterMelden(null, () => false);
   });
 });

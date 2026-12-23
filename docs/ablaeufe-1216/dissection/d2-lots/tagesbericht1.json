@@ -512,12 +512,12 @@
     [
      1,
      190,
-     "Fokus (zwilling:mein_fokus_1208) : feuille CSS tb-mzf, tuiles Offen/Überfällig/Heute/Woche qui comptent ce qui est listé ; lit les étapes du moteur (meineNetzSchritte, netz_schritt_ende_meine) et les ferme par netzErledigt → schrittErledigt (netz_schritt_erledigt, zwillingSchrittEnde.js hors lot ; refus 55000 « das Netz führt gerade nichts aus », 42501, 22023) ; fokusEintraege fusionne Schritte, Netz, Aufträge, catalogue."
+     "Fokus (zwilling:mein_fokus_1208) : feuille CSS tb-mzf, tuiles Offen/Überfällig/Heute/Woche qui comptent ce qui est listé ; lit les étapes du moteur (meineNetzSchritte, netz_schritt_ende_meine) et les ferme par netzErledigt → schrittErledigt (netz_schritt_erledigt, zwillingSchrittEnde.js hors lot ; refus 55000 « das Netz führt gerade nichts aus », 42501, 22023) ; fokusEintraege fusionne Schritte, Netz, Aufträge, catalogue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     190,
+     191,
      375,
-     "Gestes par carte : katalog « Erledigt » si zwilling:schliessen_katalog_1213 sinon « Zur Kenntnis », Auftrag « Übernehmen », étape « Erledigt » et menu « … weitergeben » ; blocs Vertretung/Signale ; état vide qui distingue « nicht gelesen » de « Alles erledigt » (N1) ; premium FokusStufen ; katalogAllein sous zwilling:alt_rueckbau_1213. Écritures déléguées (melden, quittieren, schrittErledigt)."
+     "Gestes par carte : katalog « Erledigt » si zwilling:schliessen_katalog_1213 sinon « Zur Kenntnis », Auftrag « Übernehmen », étape « Erledigt » et menu « … weitergeben » ; blocs Vertretung/Signale ; état vide qui distingue « nicht gelesen » de « Alles erledigt » (N1) ; premium FokusStufen ; katalogAllein sous zwilling:alt_rueckbau_1213. Écritures déléguées (melden, quittieren, schrittErledigt). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -698,6 +698,16 @@
      1,
      84,
      "« Mein Teil des Netzes » (QV-2) : repo.leitstand() + Stamm en parallèle, 42501 → rien ; phrase, Laufend/Verspätet/Blockiert, Probleme, Läuft gerade, propositions en attente de la GF. Lecture seule, aucun bouton, aucun signal."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ruhigeSignale1223.jsx": {
+   "lignes": 17,
+   "tranches": [
+    [
+     1,
+     17,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture."
     ]
    ]
   }

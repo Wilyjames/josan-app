@@ -22,7 +22,7 @@ import { zuordnungVorwahl, ZUORDNUNG_WAEHLEN } from "../zuordnungVorwahl.js";   
 
 const STATUS_META = {
   manuell:  { farbe: "gruen",  ic: "🛠", label: "manuell zugeordnet" },
-  auto:     { farbe: "blau",   ic: "🔗", label: "automatisch (Schicht)" },
+  auto:     { farbe: "blau",   ic: "🔗", label: "automatisch (Schicht)" }, ausZiel: { farbe: "blau", ic: "🔗", label: "automatisch (Ziel der Fahrt)" },
   automatisch: { farbe: "blau", ic: "🔗", label: "automatisch zugeordnet" },   // R3.4 K3 : « manuell » seulement après un vrai geste
   pauschal: { farbe: "orange", ic: "Σ",  label: "pauschal (alle Baustellen)" },
   offen:    { farbe: "rot",    ic: "○",  label: "ohne Zuordnung" },
@@ -75,7 +75,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
   const autoUebernehmen = async (t) => {
     if (!t.autoKey) return;
     setBusy(true);
-    try { await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)")); }
+    try { await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, t.ausZiel ? tt("Automatisch übernommen (Ziel der Fahrt)") : tt("Automatisch übernommen (Schicht-Baustelle)")); }
     catch (e) { toast && toast(e.message, "err"); }
     setBusy(false);
   };
@@ -87,7 +87,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
     setBusy(true);
     try {
       for (const t of gruppen.auto)
-        if (t.autoKey) { try { await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, tt("Automatisch übernommen (Schicht-Baustelle)")); ok++; } catch (e) { if (!c5) throw e; fehl.push((e && e.message) || "Fehler"); } }
+        if (t.autoKey) { try { await onZuordnen(t.belegId, t.autoKey, t.autoBaustelle, t.ausZiel ? tt("Automatisch übernommen (Ziel der Fahrt)") : tt("Automatisch übernommen (Schicht-Baustelle)")); ok++; } catch (e) { if (!c5) throw e; fehl.push((e && e.message) || "Fehler"); } }
       if (fehl.length) toast && toast(`${ok} ${tt("von")} ${ok + fehl.length} ${tt("Tankbelege automatisch zugeordnet")} — ${fehl.length} ${tt("nicht")}: ${[...new Set(fehl)].join(" · ")}`, "err");
       else toast && toast(`✓ ${c5 ? ok : gruppen.auto.length} ${tt("Tankbelege automatisch zugeordnet")}`);
     } catch (e) { toast && toast(e.message, "err"); }
@@ -127,7 +127,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
   ));
 
   const Karte = (t) => {
-    const meta = (t.automatisch && STATUS_META.automatisch) || STATUS_META[t.status] || STATUS_META.offen;
+    const meta = (t.automatisch && STATUS_META.automatisch) || (t.ausZiel && STATUS_META.ausZiel) || STATUS_META[t.status] || STATUS_META.offen;
     return (
       <div key={t.belegId} className={"kf-item " + (t.status === "manuell" ? "gruen" : t.status === "pauschal" ? "orange" : t.status === "offen" ? "" : "blau")}>
         <div className="kf-item-h">
@@ -146,7 +146,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
             <span>🛠 <b>{t.baustelle}</b>{t.note ? ` · 📝 „${t.note}“` : ""}
               {t.herkunft ? ` · ${t.herkunft}` : ""}</span>}
           {(t.status === "auto") &&
-            <span>{tt("Vorschlag")}: 🛠 <b>{t.autoBaustelle}</b> — {tt("aus der Schicht des Mitarbeiters mit Auto")}</span>}
+            <span>{tt("Vorschlag")}: 🛠 <b>{t.autoBaustelle}</b> — {t.ausZiel ? tt("aus dem Ziel der Fahrt, ohne Schicht") : tt("aus der Schicht des Mitarbeiters mit Auto")}</span>}
           {(t.status === "pauschal") &&
             <span>{tt("Nicht zuordenbar — Kosten werden pauschal auf alle Baustellen verteilt.")}</span>}
           {(t.status === "offen") &&
@@ -208,7 +208,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
           🔗 {tt("Alle automatischen Vorschläge übernehmen")} ({gruppen.auto.length})
         </button>
         <span className="hint" style={{ margin: 0 }}>
-          {tt("Aus der Schicht-Konsum der Mitarbeiter mit Auto — jederzeit einzeln überschreibbar.")}
+          {tt("Aus der Schicht des Mitarbeiters mit Auto oder aus dem Ziel der Fahrt — jederzeit einzeln änderbar.")}
         </span>
       </div>
     )}
