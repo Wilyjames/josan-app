@@ -10,7 +10,7 @@ const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.a
 describe("S1-FRAGEN · Leistungsnachweise", () => {
   it("ln-f1: fehlende Nachweise der Woche, nur vergangene Tage", () => {
     const e = frag("Welche Leistungsnachweise fehlen in KW 51?");
-    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 3 Leistungsnachweise fehlen von 4.");
+    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 3 Leistungsnachweise fehlen von 4, dazu 1 noch zu prüfen.");
     expect(text(e)).toContain("Gleis Beispiel, Dienstag, 15.12.2026"); expect(e.antwort.grenze).toContain("zählen noch nicht als fehlend");
     expect(kopf("Fehlende LN KW 50")).toContain("2 Leistungsnachweise fehlen von 5, dazu 1 abgelehnt");
     expect(frag("Fehlende LN KW 50", welt(), "fuhrpark").refus.code).toBe("kein_recht");

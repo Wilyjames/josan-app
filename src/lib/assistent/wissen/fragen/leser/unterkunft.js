@@ -43,7 +43,7 @@ export const UNTERKUNFT = {
       const P = lage.personen.filter((p) => istOrt(x, p.baustelle) && istPerson(x, p.name, p.maId) && (x.f.zeit.genannt !== "tag" || p.tage.includes(x.f.zeit.tag)));
       if (!P.length) return satz(`${wort}: Es ist niemand eingeplant.`, [], { ziel: UK });
       const offen = P.filter((p) => p.status === "offen"), unklar = P.filter((p) => p.status === "pruefen");
-      if (!offen.length && unklar.length === P.length) return { gemessen: false, kopf: `${wort}: Ob jemand ein Bett braucht, lässt sich nicht sagen, bei ${unklar.length === 1 ? "einer Person" : `allen ${unklar.length} Einträgen`} fehlt eine Adresse.`, zeilen: unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK })), ziel: UK };
+      if (!offen.length && unklar.length === P.length) return satz(`${wort}: Ob jemand ein Bett braucht, lässt sich nicht sagen, bei ${unklar.length === 1 ? "einer Person" : `allen ${unklar.length} Einträgen`} fehlt eine Adresse.`, unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK })), { ziel: UK });
       return satz(`${wort}: ${offen.length ? zahlWort(einmal(offen.map((p) => p.name)).length, "Person braucht", "Personen brauchen") : "Niemand braucht"} noch ein Bett${unklar.length ? `, bei ${unklar.length} fehlt eine Adresse` : ""}.`,
         [...offen.map((p) => ({ text: `${p.name}: ${p.baustelle}, ${spanne(p.von, p.bis)}, ${nacht(p.naechte)}${p.andereBaustelle ? ", hat ein Bett auf einer anderen Baustelle" : ""}`, ziel: UK })),
           ...unklar.map((p) => ({ text: `${p.name}: ${p.baustelle}, nicht zu beurteilen, es fehlt: ${p.fehlt.join(", ") || "Adresse"}`, ziel: UK }))], { ziel: UK });

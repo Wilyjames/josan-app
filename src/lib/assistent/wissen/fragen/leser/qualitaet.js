@@ -19,6 +19,9 @@ function register(x) {
   const a = abweichungenAntwort({ drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }, { abweichungen: x.welt.abweichungen, jetzt: x.jetzt });
   return a.gemessen ? a : null;
 }
+/** Dieses Profil sieht nur, was es selbst betrifft (nkSichtbarFuer) : dann heißt „keine“ nicht, dass es keine gibt. */
+const nurEigene = (x) => !nkSichtbarFuer([{ id: "fremd", status: "erfasst" }], { drole: x.drole, person: x.person, schreibRechte: (x.kontext && x.kontext.schreibRechte) || null }).length;
+const eigene = (x, a) => (a.gemessen && nurEigene(x) ? { ...a, kopf: `Für dich sichtbar: ${a.kopf}`, grenze: [a.grenze, "Du siehst nur Abweichungen, die dich betreffen. Das ganze Register führt das Qualitätsmanagement."].filter(Boolean).join(" ") } : a);
 const passt = (x) => (k) => istOrt(x, k.ort) && (!x.f.auftrag || klein(k.ort).includes(klein(x.f.auftrag)));
 const ungelesen = (titel) => nichtGelesen(titel, "Das Register der Abweichungen konnte gerade nicht gelesen werden. Das ist keine Null.", ABW);
 const wo = (x) => (x.f.baustelle || x.f.auftrag ? ` auf ${x.f.baustelle || x.f.auftrag}` : "");
@@ -130,3 +133,4 @@ export const QUALITAET = {
     },
   },
 };
+for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x)); }

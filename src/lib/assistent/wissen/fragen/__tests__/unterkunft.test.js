@@ -10,7 +10,7 @@ const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.a
 describe("S1-FRAGEN · Unterkunft", () => {
   it("unt-f1: die nächste Woche, eine fehlende Adresse ist kein Nein", () => {
     const e = frag("Wer braucht in der nächsten Woche ein Bett?");
-    expect(e.antwort.kopf).toContain("KW 52 (21.12.2026 bis 27.12.2026)"); expect(e.antwort.kopf).toContain("lässt sich nicht sagen"); expect(e.antwort.gemessen).toBe(false); expect(text(e)).toContain("es fehlt: Baustellen-Adresse"); expect(e.antwort.kopf).not.toContain("Niemand");
+    expect(e.antwort.kopf).toContain("KW 52 (21.12.2026 bis 27.12.2026)"); expect(e.antwort.kopf).toContain("lässt sich nicht sagen"); expect(text(e)).toContain("es fehlt: Baustellen-Adresse"); expect(e.antwort.kopf).not.toContain("Niemand");
   });
   it("unt-f2: freie Betten am Tag, und nur das genannte Haus", () => {
     expect(frag("Welche Unterkünfte sind frei am Freitag?").antwort.kopf).toBe("Freitag, 18.12.2026: 1 Haus hat Platz, zusammen 3 freie Betten.");

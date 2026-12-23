@@ -13,6 +13,7 @@ for (const B of breiten.split(",").map(Number)) for (const drole of profile.spli
     const s = await bank.sitzung({ drole, breite: B, hoehe: B === 360 ? 780 : B === 768 ? 1024 : 900, planspiel: false, dunkel: !!dunkel });
     if (drole !== "mitarbeiter") await s.geh("/assistent"); else { await s.page.getByText("Heute", { exact: true }).first().click(); await s.ruhig(8000, 600); await s.page.locator('[data-anker="heute.josan"]').first().click(); }
     await s.ruhig(15000, 900);
+    if (dunkel) await s.page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
     const wieOft = {};
     await s.page.evaluate(() => { window.__lang = []; new PerformanceObserver((l) => l.getEntries().forEach((e) => window.__lang.push(Math.round(e.duration)))).observe({ entryTypes: ["longtask"] }); });
     for (const [i, q] of fragen.entries()) {

@@ -12,6 +12,7 @@ describe("S1-FRAGEN · Qualität", () => {
   it("qm-f1: offene Abweichungen, die schwerste zuerst, auch im Monat", () => {
     const e = frag("Welche Abweichungen sind offen?", W()); expect(e.antwort.kopf).toBe("3 Abweichungen sind offen, 1 davon mit hoher Schwere."); expect(e.antwort.zeilen[0].text).toContain("Schwere hoch");
     expect(frag("Welche Abweichungen sind im November offen?", W()).antwort.kopf).toBe("November 2026: 1 Abweichung ist offen.");
+    const f = frag("Welche Abweichungen sind offen?", W(), { drole: "fuhrpark", person: { name: "Fuhrpark Muster" } }); expect(f.antwort.kopf).toMatch(/^Für dich sichtbar: /); expect(f.antwort.grenze).toContain("Du siehst nur Abweichungen, die dich betreffen");
   });
   it("qm-f1 bis qm-f4: ohne Register « nicht gelesen »", () => {
     for (const t of ["Welche Abweichungen sind offen?", "Welche Maßnahmen sind überfällig?", "Welche Abweichungen gibt es auf einer Baustelle?", "Wessen Wirksamkeit ist noch zu prüfen?"]) { const e = frag(t, { ...welt(), abweichungen: undefined }); expect(e.antwort.gemessen, t).toBe(false); expect(e.antwort.kopf).toContain("nicht gelesen"); }
