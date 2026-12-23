@@ -85,6 +85,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
   return materialBefund1215({
     titel,
     ruhig: !zeilen.length,
+    ...(inPruefung ? { ruhigOffen: true } : {}),   // pas de point vert tant qu'une rückgabe dépassée attend le contrôle
     ruhigText: nurRueckgaben ? pruefSatz || "Keine Rückgabe überfällig" : `Kein Artikel erreicht in den nächsten 3 Wochen den Mindestbestand, ${pruefSatz || "keine Rückgabe überfällig"}`,
     sub: wahrerSatz(nurRueckgaben   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : « angezeigt », rien n'est déclenché ; AUS : tel quel
       ? "Rückgaben am Baustellenende ausgelöst; überfällige zuerst."

@@ -59,7 +59,8 @@ describe("Fuhrpark", () => {
 describe("Material und Unterkunft", () => {
   it("überfällig, aber in Prüfung: die Karte sagt es", () => {
     const r = materialBefund({ rueckgaben: [{ artikelId: "a", ueberfaellig: true, inPruefung: true }], heute: HEUTE, nurRueckgaben: true });
-    expect(r.ruhigText).toBe("1 überfällige Rückgabe ist gemeldet und wartet auf die Prüfung");
+    expect(r.ruhigText).toBe("1 überfällige Rückgabe ist gemeldet und wartet auf die Prüfung"); expect(r.ruhigOffen).toBe(true);
+    expect(materialBefund({ heute: HEUTE, nurRueckgaben: true }).ruhigOffen).toBeUndefined();
     expect(materialBefund({ heute: HEUTE, nurRueckgaben: true }).ruhigText).toBe("Keine Rückgabe überfällig");
   });
   it("« 1 Stück fehlt », « heute », « steht genau auf dem Mindestbestand »", () => {
