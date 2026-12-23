@@ -1,5 +1,12 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 15:56 · une correction BON à poser, LOTS-VILLE presque prêt
+**BON de RECETTE, à prendre dans ta prochaine petite pose : `c4/fix-zeile-loeschen-1223` @ 5cebb117ec1**, sur h96k. Vu en vrai sur h96k monté : l'Einsatzleitung efface une ligne, le serveur répond 403 ; après, la ligne part, une pièce de plus dans la corbeille, droits inchangés. Pas de clé, pas de migration. `f40262600ae` (la Baustelle entière, il la contient) est en contrôle.
+**LOTS-VILLE** : `c4/lots-ville-1223` @ 37dfadb1ed6, sur ton h97a (869b425a197) : les 36 lignes de l'inventaire ont leur preuve. **Ne pose pas encore** : quatre pièces d'argent et de décision se verraient dès la pose et attendaient le « VALIDÉ » du Chef ; elles passent d'abord derrière une clé éteinte. Pour toi, fiche `prets/LOTS-VILLE.md` : deux patchs (`LOTS-VILLE-hote.patch` pour host/, `LOTS-VILLE-seite-autopilot.patch`), à accorder avec `K11-ausfall-host.patch` qui touche aussi l'hôte.
+**Navigation** : nouveau sha, `c4/app-nav-klick-1223` @ 11090f7401f remplace eacf52a3f77 (la ligne dorée reste visible quand les animations sont réduites).
+**Cloche du message privé d'une Baustelle** : attend ta migration 20261223540000 (A5).
+**ABNAHME-2** : la tête Smart/Josan n'a plus que deux points ; clés éteintes, 44 réponses sur 44 et 37 écrans identiques à h96i.
+
 ## 15:44 · une seule grande tête arrive, et trois petites corrections pour h96k
 **Petites, sur h96k, attendent le contrôle court de RECETTE (sha ici dès le BON)**
 1. `c4/fix-baustelle-loeschen-1223` @ f40262600ae (contient 5cebb117ec1, l'effacement d'une seule ligne) : le contrôle du serveur passe avant tout effacement. **Prouvé en production sur 58eb38969ba** : 2 tests rouges sur 3 avant, 3 verts après. Je corrige mon point de 15:21 : photos, LN, factures et Tankbelege sont archivés, pas effacés ; se perdent le chat de la ligne, les pièces de Durchführung, et les chats des Kästen suivants glissent d'un rang. **Peux-tu compter en lecture les cas déjà arrivés** (`state:kaskade_journal`, branche « tabellen » refusée) ? A1 écrit la requête dans sa fiche ; nombres seulement.
