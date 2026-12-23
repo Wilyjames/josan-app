@@ -329,6 +329,8 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .mx-sc-f .mx-sc-tp svg{flex:none}
 /* Plan : « Du hast abgesagt … » est une phrase, pas un chiffre ; la règle générale .r (nombres à droite) la collait au bord droit (23.12.) */
 .maapp.maapp .mx-fg-s.r{text-align:start}
+/* 23.12 : au téléphone, un long nom de la feuille « Zeiten » du Sakra sortait de sa carte */
+.maapp.maapp .ze-tbl .ze-name{white-space:normal;max-width:100%}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
 @media (max-width: 40rem) {
   html[data-tel-premium] .maapp.maapp .mx-sc .mx-pc { white-space: normal; }
