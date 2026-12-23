@@ -1,4 +1,68 @@
-# C2-VITESSE-SERVEUR (ligne 3) : lire vite, garder la dernière lecture
+# C2-VITESSE-SERVEUR : le serveur en un seul jeu, sept migrations
+
+**PRÊT · `c2/serveur-eins-1223` @ 4681f6de04e** · base 3ad4ba9ac80 (h96d) · CONTROLE-OK · aucune clé à allumer, aucun fichier de l'app.
+Réunit `c2/vitesse-serveur-1223b` et `c4/app-srv-schnell-1223` @ ff2b07a6291. Ne pose plus rien de ces deux branches séparément.
+
+## Ordre de pose, strict
+| Migration | Ce qui change |
+|---|---|
+| 20261223134000 | Rappel horaire : une cloche n'est plus comparée à tout le plan |
+| 20261223135000 | Tick des 5 minutes : le personnel n'est recalculé que si quelque chose a changé, et une fois par heure |
+| 20261223620000 | La carte des clés (87 Ko) n'est plus décompressée à chaque lecture |
+| 20261223621000 | La décision « ce compte lit-il cette clé ? » garde son plan |
+| 20261223622000 | `kv_zeilen_lesen` lit chaque ligne une fois au lieu de deux |
+| 20261223623000 | `zwilling_fakten_melden` écrit tous les faits d'un coup |
+| 20261223624000 | Le journal et les profils du Zwilling gardent leur plan |
+
+- **`read_from` sans compression :** la version du compte 4 est gardée. Elle agit tout de suite et contrôle que la valeur n'a pas changé ; la mienne attendait une écriture de clé. **Aucune écriture de clé n'est donc nécessaire.**
+- **Aucune fonction n'est remplacée deux fois.** `dokumente_ablauf_pruefen` ne l'est que par 135000 ; `waechter_uhr_ticken` n'est pas touchée.
+
+## Quand
+Aucune ne demande d'arrêt. 620000 ferme `app_config` un instant et attend le verrou 5 s au plus : pose-la entre deux ticks (minutes 8 ou 9, 18 ou 19, 28 ou 29…), jamais aux minutes 0 à 6. Si elle échoue, rien n'est posé : relance-la. Le plus calme reste le soir, après 18 h.
+
+## Avant la pose
+Lance V1 et V2 de `docs/plan-1217/compte2/besoins/serveur-eins-1223-VOR-NACH.sql` (lecture seule).
+- **V1 doit rendre « true » partout.** « false » sur `v2_erinnerung_empfaenger_lauf` ou `dokumente_ablauf_pruefen` : ne pose pas cette migration, elle écraserait un autre corps. Ailleurs, la migration laisse la fonction telle quelle et avertit.
+- **V2 dit si P2 et P3 (20261222122000 et 20261222123000) sont en base.** Leur absence n'est pas voulue de mon côté. Si V2 dit « false », leurs clés sont allumées pour rien et il faut les poser.
+
+## 20261223621000 et les droits de lecture
+**Aucun profil ne lit une clé de plus ni de moins :** le texte de chaque règle est repris mot pour mot, seule son enveloppe change.
+Vérifié deux fois :
+- banc du compte 4 : 16 profils, plus service, anonyme, compte inconnu et compte désactivé, sur toutes les clés du banc et sous plusieurs cartes de clés ;
+- mon banc d'ensemble : mêmes lignes visibles et mêmes réponses pour les 16 profils, avec la carte des clés du 23.12.
+
+## Mesures (banc PGlite, données inventées, carte des clés du 23.12., ms, médiane)
+| | Avant | Après |
+|---|---|---|
+| Rappel horaire (800 cloches ouvertes) | 30 736 | 249 |
+| Tick des 5 minutes | 4 018 | 697 |
+| `kv_zeilen_lesen`, 20 clés, chefin | 60 | 28 |
+| `kv_zeilen_lesen`, 20 clés, einsatzleiter | 40 | 23 |
+| `kv_zeilen_lesen`, 20 clés, Mitarbeiter | 23 | 12 |
+| `kv_tabellen_lesen`, 20 clés, chefin | 62 | 40 |
+| `app_state`, 20 clés sous les droits, chefin | 50 | 17 à 22 |
+| `zwilling_fakten_lesen`, chefin | 25 | 19 |
+
+**Sans vrai gain :** `zwilling_regler_lesen`, `netz_eskalation_lesen`, `netz_zwilling_verlauf`, et les lectures d'un Mitarbeiter par `kv_tabellen_lesen` et `app_state_eigen_viele_lesen` (environ 350 à 530 ms sur ce banc). C'est la suite.
+Rien n'est mesuré en production. Mesures du compte 4 sur PostgreSQL 17 : `prets/SRV2-SCHNELL.md`.
+
+## Joué
+- Le jeu entier posé puis retiré : mêmes réponses pour 16 profils sur 15 lectures, seules les fonctions prévues changées, droits d'exécution égaux ; les sept inverses rendent chaque fonction à l'identique.
+- 232 bancs voisins, UTC et Berlin : 12 fichiers rouges, les mêmes sur la base. 6 autres étaient dus au jeu : corrigés, rejoués, verts. Parmi eux, ma table technique n'avait pas de classe, ce qui aurait bloqué la remise à zéro d'usine.
+- 2 rouges de chronomètre sous charge (`fakten-melden-auf-einmal`, `dat-dateien-perf`), verts une fois rejoués.
+- Pas joués : la suite entière, l'app montée, la préproduction.
+
+## Après la pose
+- **Tout de suite, N1 :** compression vide, 23 fonctions gardées, et une date au premier tick.
+- **Une heure après, N2 :** le tick doit passer nettement sous 3 s, le rappel horaire sous 1 s. Un tick par heure reste plus long : c'est le passage complet.
+- **Le lendemain :** L5 de `vitesse-serveur-1223-LECTURE.sql`, deux fois à 30 minutes d'écart.
+
+## Revenir
+`supabase/rollback/<numéro>_…_inverse.sql`, **dans l'ordre contraire** : 624000 d'abord, 134000 en dernier. Seul cet ordre est prouvé. La table `waechter_gemerkt_1223` reste, sans lecteur.
+
+---
+
+# Avant : ligne 3 : lire vite, garder la dernière lecture
 
 PRÊT · `leseFenster.js`, `vorn.js`, `vergessen.js`, `ablage.js`, branchés dans `dauerlauf.js` et `lauf.js` · migration 20261223110000 · c2/direkt-serveur-1223 @ 35d398688c3 · égalité 200 692/200 692 valeurs (BAU et EINZEL, avec et sans fenêtre, même ordre) · carte 2,4 à 2,5 s
 
