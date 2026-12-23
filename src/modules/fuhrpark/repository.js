@@ -1058,7 +1058,7 @@ const kv = {
     const wagen = (S.fahrzeuge || []).filter((f) => f && f.mitarbeiterId === mitarbeiterId);
     if (!offene.length && !wagen.length) return { perioden: 0, fahrzeuge: 0 }; const beiIhm = wagenBeiPerson(S, mitarbeiterId, jetzt);   // A4 23.12 : les voitures encore chez lui
     await sSet(FUHRPARK_KEY, { ...S,
-      fahrzeuge: S.fahrzeuge.map((f) => f.mitarbeiterId === mitarbeiterId ? { ...f, mitarbeiterId: null } : f),
+      fahrzeuge: S.fahrzeuge.map((f) => f.mitarbeiterId === mitarbeiterId ? { ...(beiIhm.some((w) => w.fahrzeug === f && !w.zuordnung) ? rueckholSpur(f, mitarbeiterId, mitarbeiterName, jetzt) : f), mitarbeiterId: null } : f),
       zuordnungen: (S.zuordnungen || []).map((z) => (z && z.mitarbeiterId === mitarbeiterId && !z.bis)
         ? { ...z, bis: (!z.von || jetzt >= String(z.von)) ? jetzt : z.von,
             beendetVon: (typeof akteur === "string" ? akteur : "") || "",
@@ -2209,10 +2209,19 @@ function fzGegenteilWeg(fahrzeug, neuMaId, altMaId, bis) {
   try { Promise.resolve(notificationsRepository.zurueckziehenAlle(ids)).catch((e) => console.warn("[fuhrpark] Gegenteil-Glocke", e)); }
   catch (e) { console.warn("[fuhrpark] Gegenteil-Glocke", e); }
 }
-import { wagenBeiPerson, rueckholMeldung, rueckholIdsWeg, fahrtenGelesen } from "./austrittRueckholung1223.js"; import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler, wertNorm } from "./gleichzeitig.js"; import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
+import { wagenBeiPerson, rueckholMeldung, rueckholIdsWeg, fahrtenGelesen, rueckholSpur, rueckholungBestaetigt } from "./austrittRueckholung1223.js"; import { gleichzeitigAn, gleichzeitigeFelder, gleichzeitigFehler, wertNorm } from "./gleichzeitig.js"; import { panneWerkstattAn, fahrzeugeNachPanne, fahrzeugeNachReparatur } from "./panneWerkstatt1213.js";   // Z1 N3 (13.12) — import en bas (aucune ligne citée ne bouge)
 import { fix403Tor } from "../../lib/fix403.js"; import "./schadenWarten.js"; /* MA-TELEFON 23.12 : le rejeu écoute dès que le Fuhrpark est chargé */   // ROUGES 403 (18.12) — import en bas (aucune ligne citée ne bouge)
 /** A4 23.12 — la demande « Fahrzeug und Schlüssel zurückholen » se retire : protocole signé ou nouveau conducteur. En tâche de fond. */
 function rueckholungErledigt(S, fahrzeugId) {
   const ids = rueckholIdsWeg(S, fahrzeugId); if (!ids.length) return;
   try { Promise.resolve(notificationsRepository.zurueckziehenAlle(ids)).catch((e) => console.warn("[fuhrpark] Rückhol-Glocke", e)); } catch (e) { console.warn("[fuhrpark] Rückhol-Glocke", e); }
 }
+/** A4 23.12 — « Fahrzeug und Schlüssel sind zurück », dit par le Fuhrpark quand la personne partie ne signe plus. Même droit que le Protokoll ; la ligne d'historique reste. */
+fuhrparkRepository.rueckholungZurueck = async ({ fahrzeugId, rolle = null, schreibRechte = null, akteur = null } = {}) => {
+  const rf = fuhrparkRechtFehler(rolle, schreibRechte); if (rf) throw new Error(rf);
+  const alt = norm(await sGet(FUHRPARK_KEY, null)), r = rueckholungBestaetigt(alt, fahrzeugId, { wer: typeof akteur === "string" ? akteur : "" });
+  if (!r) return { schon: true };
+  await sSet(FUHRPARK_KEY, r.S); rueckholungErledigt(r.S, fahrzeugId);
+  await spure({ aktion: "fahrzeug_zurueck", ref: fahrzeugId, akteur: akteur || null, vorher: r.z.mitarbeiterId || null, nachher: "zurück", details: { fahrzeugId, mitarbeiterId: r.z.mitarbeiterId || null } });
+  return { schon: false };
+};

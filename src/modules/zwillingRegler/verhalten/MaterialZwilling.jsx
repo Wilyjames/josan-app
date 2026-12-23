@@ -11,7 +11,7 @@ import { materialBefund } from "./materialZwilling.js"; import { infoAn } from "
 import { planSchichten } from "./UnterkunftZwilling.jsx";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
-export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = false, zuSeg = null, an = undefined, heute = undefined }) {
+export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = false, zuSeg = null, seg = "", an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const daten = useMemo(() => {
     if (!ein || !mat || mat.gelesen === false || !Array.isArray(mat.inventar)) return null;   // A4 (23.12) : pas encore lu ≠ « keine Rückgabe überfällig »
@@ -21,8 +21,8 @@ export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = fals
     try { inventar = nurRueckgaben ? [] : lagerInventar(mat.inventar, materialVerlauf(w, { inventar: mat.inventar, bewegungen, rueckgaben: mat.rueckgaben || [] }), { bewegungen, verbrauch: mat.verbrauch || null }); } catch { inventar = null; }
     try { rueckgaben = offeneRueckgaben(mat.inventar, bewegungen, w, new Date(), mat.rueckgaben || []); } catch { rueckgaben = null; }
     let engpass = null; if (infoAn() && !nurRueckgaben) try { const plan = materialVerlauf(w), tag = heute || heuteIso(); engpass = materialEngpass(mat.inventar, bewegungen, w).map((e) => ({ ...e, abTag: plan.filter((v) => String(v.dateIso || "").slice(0, 10) >= tag && v.baustelle === e.baustelle && [e.name, ...(e.planNamen || [])].includes(v.name) && !keinMaterialAusgang(v.dayStatus)).map((v) => v.dateIso.slice(0, 10)).sort()[0] || "" })); } catch { /* der Engpass zeigt sich selbst auf dem Schirm */ }   // ressourcen:info_1223 : welche Baustelle, ab wann
-    return { engpass, inventar, rueckgaben, bewegungen, schichten: planSchichten(w), heute: heute || heuteIso(), nurRueckgaben, zuSeg };
-  }, [ein, mat, weeks, nurRueckgaben, zuSeg, heute]);
+    return { engpass, inventar, rueckgaben, bewegungen, schichten: planSchichten(w), heute: heute || heuteIso(), nurRueckgaben, zuSeg, imAlarm: seg === "woche" };
+  }, [ein, mat, weeks, nurRueckgaben, zuSeg, seg, heute]);
   if (!daten) return null;
   return <ZwillingBefund an rechne={rechne} daten={daten} ueber={nurRueckgaben ? "Zwilling · Rückgaben" : "Zwilling · Material"} anker="zwilling.material" />;
 }
