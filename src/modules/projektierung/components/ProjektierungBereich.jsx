@@ -575,7 +575,11 @@ export default function ProjektierungBereich({ data, toast, oeffneZiel, akteur: 
   }
 
   // Le besoin du dossier, en lignes de matériel des Schichten : le chemin de la maison (`updateWeek`), une semaine à la fois.
+  const gemeldetFuer = useRef(null);
   function lagerMelden(meldung) {
+    // Un double clic, avant que le Wochenplan soit repeint : la même demande ne part pas deux fois.
+    if (gemeldetFuer.current === weeks) return;
+    gemeldetFuer.current = weeks;
     const jeWoche = new Map();
     for (const z of (meldung && meldung.zeilen) || []) {
       const ziel = z.wochenTag != null ? z.wochenTag : z.wi;

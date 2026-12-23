@@ -30,6 +30,7 @@
 // ============================================================
 import { ZUSATZ_TEXTFELDER } from "../einsatzsteuerung/zusatz.js";
 import { geltung, siplaNummern } from "./wochenplan.js";
+import { nummerKanon } from "./siplaNummer.js";
 
 export const STAND = Object.freeze({
   FEHLT: "fehlt", ENTWURF: "entwurf", ZUR_PRUEFUNG: "zur_pruefung", GEPRUEFT: "geprueft", ABGELAUFEN: "abgelaufen",
@@ -49,7 +50,7 @@ const RANG = Object.freeze({ entwurf: 1, zur_pruefung: 2, geprueft: 3, exportier
 
 const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
 const tag = (v) => (typeof v === "string" && ISO_TAG.test(v) ? v : null);
-const gross = (v) => String(v || "").toUpperCase();
+const gross = nummerKanon;
 const zeitraum = (g) => (g && tag(g.von) && tag(g.bis) ? { von: g.von, bis: g.bis } : null);
 
 /** Les numéros de Sicherungsplan cités par le Zusatz d'une Schicht. */
