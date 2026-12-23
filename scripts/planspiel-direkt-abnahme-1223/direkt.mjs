@@ -7,7 +7,7 @@
 // ============================================================
 import fs from "node:fs"; import path from "node:path";
 import { direktStarten } from "./bank-direkt.mjs"; import { weltDirekt, PERSON } from "./welt-direkt.mjs";
-import { antworten } from "./gesten-app.mjs"; import { stadtOeffnen, tip, text, zeilen, blick, finden, stand, SCHMUTZ } from "./stadt.mjs";
+import { antworten } from "./gesten-app.mjs"; import { stadtOeffnen, tip, text, zeilen, blick, finden, stand, ganzerText, SCHMUTZ } from "./stadt.mjs";
 const HAUS = "#innen, #seite", GRENZE = 5000, WARTEN = 20000, TMP = path.resolve(process.env.BANK_TMP || "/tmp/planspiel-abnahme"), BILD = path.join(TMP, "bilder-direkt"); fs.mkdirSync(BILD, { recursive: true });
 const bericht = [], schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
 const bank = await direktStarten({ karte: process.env.KARTE, an: (process.env.AN || "").split(",").filter(Boolean), dist: process.env.DIST, bauen: !process.env.DIST, weltFertig: weltDirekt });
@@ -21,7 +21,7 @@ async function lauf(breite, hoehe) {
   // le geste lui-même est prouvé même sans la ville : le rouge vient alors de la ville seule
   if (!f) { for (const [n, w] of [["Zusage", /^\s*Bestätigen\s*$/], ["Absage", /Ablehnen/]]) { const g = await antworten(ma, w); pruef(`Geste „${n}“ in der App schreibt`, !g.grund, g.grund); }
     for (const w of ["Zusage in der App → Stadt in unter 5 s", "Absage in der App → Stadt in unter 5 s", "Die Sicht bleibt, wo sie war", "Stand mit Sekunden, jünger als die Änderung", "Während einer Probe ändert sich nichts unter der Hand", "Eine Quelle fällt aus: „nicht gelesen“ steht da"]) pruef(w, false, "keine Stadt"); await chef.zu(); await ma.zu(); return fertig(); }
-  const marke = await f.evaluate(() => (window.__abnahme = Math.random()));   // disparaît si la page est rechargée
+  const marke = await chef.page.evaluate(() => (window.__abnahme = Math.random()));   // disparaît si la page est rechargée
   pruef("Der erste direkte Stand kommt", await (async () => { const bis = Date.now() + 90000; while (Date.now() < bis) { if (await stand(f)) return true; await schlaf(300); } return "kein „Stand HH:MM:SS“ nach 90 s"; })());
   pruef("Die Stadt hört auf Änderungen (Abonnements)", bank.abonniert(chef).filter((t) => t !== "role_permissions").length > 0, "keine Tabelle abonniert");
 
@@ -35,7 +35,7 @@ async function lauf(breite, hoehe) {
     await chef.page.screenshot({ path: path.join(BILD, `direkt-${name.split(" ")[0].toLowerCase()}-${breite}.png`) });
     pruef(name, ms != null && ms < GRENZE, ms == null ? `nach ${WARTEN / 1000} s nichts zu lesen (Daten der Seite ${dMs == null ? "unverändert" : "neu nach " + dMs + " ms"} ; geschrieben: ${g.wege.join(", ")} ; gemeldet: ${[...new Set(bank.post.filter((x) => x.wann >= g.ab && x.an === "chefin").map((x) => x.tabelle))].join(", ") || "keine Tabelle"})` : `erst nach ${ms} ms`, ms);
     const st = await stand(f); pruef(`${name}: „Stand“ mit Sekunden, jünger als die Änderung`, st != null && st + 999 >= g.ab, st == null ? "kein Stand" : `${Math.round((g.ab - st) / 1000)} s älter`);
-    const nach = await blick(f), anders = Object.keys(vor).filter((k) => JSON.stringify(vor[k]) !== JSON.stringify(nach[k])); pruef(`${name}: die Sicht bleibt, wo sie war`, !anders.length && (await f.evaluate(() => window.__abnahme).catch(() => null)) === marke, anders.length ? "geändert: " + anders.join(", ") : "die Seite wurde neu geladen");
+    const nach = await blick(f), anders = Object.keys(vor).filter((k) => JSON.stringify(vor[k]) !== JSON.stringify(nach[k])); pruef(`${name}: die Sicht bleibt, wo sie war`, !anders.length && (await chef.page.evaluate(() => window.__abnahme).catch(() => null)) === marke, anders.length ? "geändert: " + anders.join(", ") : "die Seite wurde neu geladen");
   };
   await messen("Zusage in der App → Stadt in unter 5 s", /^\s*Bestätigen\s*$/, /bestätigt|zugesagt|zusage/i);
   await messen("Absage in der App → Stadt in unter 5 s", /Ablehnen/, /abgelehnt|abgesagt|absage/i);
@@ -43,11 +43,11 @@ async function lauf(breite, hoehe) {
   // pendant une Probe : rien ne bouge sous la main, la page dit que du neuf attend
   await chef.page.keyboard.press("Escape"); await tip(f, /^Simulation$/i, { in: "nav" }); await schlaf(2500); await f.waitForFunction(() => !window.R || window.R.laeuft === 0, null, { timeout: 60000 }).catch(() => {});
   const probe = await text(f, "#seite"), g = await antworten(ma, /Bestätigen|Ablehnen|Doch zusagen|Ändern/);
-  if (g.grund) pruef("Während einer Probe ändert sich nichts unter der Hand", false, g.grund); else { let sagt = false; while (Date.now() - g.ab < GRENZE && !sagt) { sagt = /neue daten/i.test(await text(f, "body")); await schlaf(150); } pruef("Während einer Probe ändert sich nichts unter der Hand", (await text(f, "#seite")).replace(/neue daten[^\n]*/gi, "").trim() === probe.trim(), "die Tafel der Probe hat sich geändert"); pruef("Während einer Probe: „Neue Daten sind da“ in unter 5 s", sagt, "steht nirgends"); }
+  if (g.grund) pruef("Während einer Probe ändert sich nichts unter der Hand", false, g.grund); else { let sagt = false; while (Date.now() - g.ab < GRENZE && !sagt) { sagt = /neue daten/i.test(await ganzerText(f)); await schlaf(150); } pruef("Während einer Probe ändert sich nichts unter der Hand", (await text(f, "#seite")).replace(/neue daten[^\n]*/gi, "").trim() === probe.trim(), "die Tafel der Probe hat sich geändert"); pruef("Während einer Probe: „Neue Daten sind da“ in unter 5 s", sagt, "steht nirgends"); }
   await tip(f, /^Jetzt$/i, { in: "nav" });
 
   // une lecture tombe en panne : la page le dit, avec l'heure de la dernière lecture ; puis elle se remet
-  chef.stoerung = (pfad, m) => m === "GET" || /\/rpc\//.test(pfad); const h = await antworten(ma, /Bestätigen|Ablehnen|Doch zusagen|Ändern/); await schlaf(h.grund ? 0 : 9000); const t = await text(f, "body");
+  chef.stoerung = (pfad, m) => m === "GET" || /\/rpc\//.test(pfad); const h = await antworten(ma, /Bestätigen|Ablehnen|Doch zusagen|Ändern/); await schlaf(h.grund ? 0 : 9000); const t = await ganzerText(f);
   pruef("Eine Lesung fällt aus: die Stadt sagt es, mit der Uhrzeit des letzten Standes", h.grund ? h.grund : /nicht gelesen|unterbrochen|nicht verbunden|keine verbindung/i.test(t) && /\d{1,2}:\d\d/.test(t), "kein Hinweis"); await chef.page.screenshot({ path: path.join(BILD, `direkt-stoerung-${breite}.png`) }); chef.stoerung = null;
   const dreck = zeilen(await text(f)).filter((z) => SCHMUTZ.test(z)); pruef("Kein leeres Wort auf dem Bildschirm", !dreck.length, dreck.slice(0, 3).join(" | "));
   const seiten = chef.konsole.filter((x) => /pageerror/.test(x)); pruef("Kein Fehler der Seite", !seiten.length, seiten.slice(0, 2).join(" | "));

@@ -2,11 +2,24 @@
 //  C2-PLAN-ABNAHME · 23.12.2026 — TROUVER ET TOUCHER LA VILLE comme une personne : par ce qui est écrit, jamais par un identifiant de
 //  donnée ou de maison. Un clic est un VRAI clic (souris ou doigt) : une cible couverte ou hors écran échoue.
 // ============================================================
-/** La page de la ville, où qu'elle soit (cadre dans l'app, ou page entière) : prête = window.FERTIG === 1. null si elle n'arrive pas. */
+/** Le cadre de la ville que la personne VOIT : prêt (window.FERTIG === 1), et lui et ses cadres parents visibles. La page en direct prépare
+ *  chaque lecture dans un cadre caché puis échange : garder un cadre en main montrerait l'ancien. */
+async function sichtbar(page) {
+  const gut = [];
+  for (const f of page.frames()) {
+    if (!(await f.evaluate(() => window.FERTIG === 1).catch(() => false))) continue;
+    let ok = true, z = 0;
+    for (let k = f; k.parentFrame() && ok; k = k.parentFrame()) { const e = await k.frameElement().catch(() => null); const w = e && (await e.evaluate((x) => { let o = 1; for (let n = x; n; n = n.parentElement) { const c = getComputedStyle(n); if (c.visibility === "hidden" || c.display === "none") return null; o *= +c.opacity; } const r = x.getBoundingClientRect(); return r.width > 50 && r.height > 50 && r.right > 0 && r.left < innerWidth && o > 0.5 ? (+getComputedStyle(x).zIndex || 0) + 1 : null; }).catch(() => null)); if (w == null) ok = false; else z = z * 100 + w; }
+    if (ok) gut.push([z, f]);
+  }
+  return gut.length ? gut.sort((a, b) => b[0] - a[0])[0][1] : null;
+}
 export async function stadtFinden(page, ms = 45000) {
-  const bis = Date.now() + ms;
-  while (Date.now() < bis) { for (const f of page.frames()) if (await f.evaluate(() => window.FERTIG === 1).catch(() => false)) return f; await page.waitForTimeout(250); }
-  return null;
+  const bis = Date.now() + ms; let f = null; while (!(f = await sichtbar(page)) && Date.now() < bis) await page.waitForTimeout(250); if (!f) return null;
+  // une prise qui suit l'échange : chaque appel va au cadre visible à ce moment-là
+  let jetzt = f; const frisch = async () => (jetzt = (await sichtbar(page)) || jetzt);
+  const nochmal = async (tat) => { for (let i = 0; ; i++) { await frisch(); try { return await tat(jetzt); } catch (e) { if (i >= 5 || !/detached|destroyed|navigat/i.test(e.message)) throw e; await page.waitForTimeout(80); } } };   // l'échange tombe pendant la lecture : relire dans le nouveau cadre
+  return { page: () => page, locator: (...a) => jetzt.locator(...a), frisch, cadre: () => jetzt, evaluate: (...a) => nochmal((k) => k.evaluate(...a)), waitForFunction: (...a) => nochmal((k) => k.waitForFunction(...a)) };
 }
 /** L'entrée dans l'app : Mein digitaler Zwilling › Planspiel, par les mots du menu. Rend { f, weg } ; f = null avec la raison. */
 export async function stadtOeffnen(s, ms = 45000) {
@@ -22,7 +35,8 @@ export async function stadtOeffnen(s, ms = 45000) {
 }
 const sauber = (t) => String(t || "").replace(/\s+/g, " ").trim();
 /** Vrai clic sur le bouton visible qui porte ce nom (texte ou nom accessible) dans une zone. true, sinon la raison. */
-export async function tip(f, name, { in: zone = "body", welcher = 0, ms = 6000, rolle = "button, a, [role=button], summary, label" } = {}) {
+export async function tip(f, name, { bekannt = false, in: zone = "body", welcher = 0, ms = 6000, rolle = "button, a, [role=button], summary, label" } = {}) {
+  if (!bekannt && f.frisch) await f.frisch();
   const l = f.locator(zone).locator(rolle), re = name instanceof RegExp ? name : new RegExp("^" + name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i");
   const bis = Date.now() + ms; let i = -1;
   do {
@@ -46,8 +60,10 @@ export async function finden(f, name) {
 }
 /** « Direkt · Stand HH:MM:SS » : l'heure écrite à l'écran, en ms (aujourd'hui, heure de l'appareil). null si elle n'est pas là. */
 export async function stand(f) {
-  const m = /Stand\D{0,14}(\d{1,2}):(\d\d):(\d\d)/.exec(sauber(await text(f, "body"))); if (!m) return null;
-  return f.evaluate(([h, mi, s]) => { const d = new Date(); d.setHours(+h, +mi, +s, 0); return d.getTime(); }, m.slice(1));
+  for (const k of f.page().frames()) { const m = /Stand\D{0,14}(\d{1,2}):(\d\d):(\d\d)/.exec(sauber(await k.evaluate(() => (document.body ? document.body.innerText : "")).catch(() => ""))); if (m && (k === f.cadre() || !(await k.evaluate(() => window.FERTIG === 1).catch(() => true)))) return k.evaluate(([h, mi, s]) => { const d = new Date(); d.setHours(+h, +mi, +s, 0); return d.getTime(); }, m.slice(1)); }
+  return null;
 }
+/** Tout ce qui se lit dans la fenêtre, bandeau de la scène compris (cadres cachés exclus). */
+export async function ganzerText(f) { const aus = []; for (const k of f.page().frames()) if (k === f.cadre() || !(await k.evaluate(() => window.FERTIG === 1).catch(() => true))) aus.push(await k.evaluate(() => (document.body ? document.body.innerText : "")).catch(() => "")); return aus.join("\n"); }
 /** Les mots qui trahissent une donnée absente. */
 export const SCHMUTZ = /\bundefined\b|\bNaN\b|\[object |\bnull\b|‹(ORT|KZ|NAME)-/;
