@@ -9,3 +9,11 @@ Ce que la page montre en plus : distance mesurée du Wochenplan quand la personn
 **Fuite fermée** : les phrases « … € Kosten sind nur pauschal umgelegt » montraient un montant aux profils sans droit. La page les cache. Mais D2 (`rest`, moteur kosten) porte toujours ces montants : à retirer dans la donnée elle-même pour ces profils (C2-PS-KONZEPT-ENTSCHEIDUNG-2, C2-KONZEPT-RECHTE).
 Droits : aucun euro ni comparaison sans le droit (chefin, statistiker, einsatzleiter essayés) ; base sans aucune donnée de coût essayée.
 Pas essayé : la page dans l'app avec le Bauer `kern` en direct (il n'existe pas encore).
+Test `nichts-festes` de C2-PLAN-EINSTELLEN passé sur mon Teil : 3/3.
+
+## Réserve R4 : la maison Material, relue à l'écran (exemplaire anonyme, 1440 et 390)
+Sept pièces ouvertes, 0 erreur, aucun débordement. Le total est juste : 4 choses ouvertes = 3 (Bedarf klären) + 1 (Im Lager bereit). Chaque pièce vide dit pourquoi.
+À corriger, une chose (C2-NICHT-GELESEN) : la maison dit « Signale: nicht gelesen. » et la pièce 1 dit au même moment « Signale 6 ». Ce sont deux choses différentes : les messages reçus, et les règles de signal rangées dans la pièce. Les mots sont les mêmes : écrire par exemple « Eingegangene Meldungen: nicht gelesen ».
+Pas fait : comparer avec l'écran Material de l'app au même instant (l'exemplaire anonyme n'est pas dans l'app).
+
+FINI
