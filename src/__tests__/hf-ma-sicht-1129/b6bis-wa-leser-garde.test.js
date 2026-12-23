@@ -106,6 +106,7 @@ export const LESER = {
   "src/modules/planspiel1215/host/innenW3Lesen1222.js": [2, "objet", "23.12 : lit state:wa entière et la passe telle quelle à unbestaetigteZeilen (lecteur classé) ; ne lit aucune clé lui-même"],
   // ---- scripts --------------------------------------------------------------------------------------------
   "scripts/rechte/zurueck-auf-27-10.mjs": [1, "nennt", "liste"],
+  "scripts/srv2-schnell/messen17.mjs": [1, "nennt", "23.12 (SRV2) : mesure de vitesse d'une vue du serveur, monde inventé ; compte des lignes, ne montre aucune valeur"],
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs": [3, "nom", "SIDECAR_MAP_KEYS : retire « <tag>_… » ET « <tag>#… » (L1 30.11, l.229) : la clé « # » part avec la semaine retirée, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],
   "scripts/v10/balayage/reset-september.mjs": [2, "nom", "par le nom (minuscules)"],
   "scripts/v10/balayage/staging-sol.mjs": [1, "nennt", "liste"],
@@ -168,6 +169,7 @@ export const LESER = {
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
   "src/modules/planspielFassung/direkt/teile/bau.js": [1, "nennt", "23.12. : la liste des clés dont le Teil dépend (quand relire) ; la valeur est lue par host/planspiel1215, classé à part"],
+  "src/modules/zwillingNeu/kern/oeffnungsFenster.js": [1, "nennt", "23.12. (S5-LAGE, josan:zwilling_eins_1223) : liste des clés demandées d'avance en un seul appel ; ne lit pas la valeur, la réponse va telle quelle au lecteur classé qui la redemande"],
   "src/modules/planspielFassung/direkt/teile/bs_alt.js": [1, "nennt", "23.12. : même liste de clés, même raison"],
   "src/modules/planspielFassung/direkt/teile/entschieden.js": [1, "nennt", "23.12. (h96c) : la liste des clés dont un changement fait relire le Teil ; ne lit pas la valeur"],
   "src/modules/planspielFassung/direkt/teile/kosten.js": [2, "nennt", "23.12. (h96c) : même liste, et le commentaire qui dit pourquoi elle y est ; ne lit pas la valeur"],

@@ -126,11 +126,12 @@ async function fahrzeugLesen(o) {
   const zeilen = [...(personen.length === 1 ? [["Person", personen[0].name]] : []), ...(f.length === 1 ? [["Fahrzeug", f[0].kennzeichen]] : []), ...(wann ? [["Zeitraum", wann.von === wann.bis ? anzeigeTag(wann.von) : `${anzeigeTag(wann.von)} bis ${anzeigeTag(wann.bis)}`]] : [])];
   if (mehrdeutig.length) return { halt: homonym(mehrdeutig), zeilen };
   if (personen.length !== 1 || !personen[0].maId || f.length !== 1 || !wann) return { halt: "Josan braucht eine Person, ein Kennzeichen und den Zeitraum. Zum Beispiel: Weise Max Muster das Fahrzeug B-AB 123 zu, von Montag bis Freitag", zeilen };
-  const { zuordnungPeriodeFehler, fuehrerscheinSperrTextFuerZeitraum, fahrzeugNutzungssperre } = await import("../fuhrpark/logic.js");
+  const { zuordnungPeriodeFehler, fuehrerscheinSperrTextFuerZeitraum, fahrzeugNutzungssperre, fahrzeugWarnung } = await import("../fuhrpark/logic.js");
   // Les mêmes règles que la porte, dites avant le oui ; la porte les rejoue sur l'état du moment.
   const nein = fuehrerscheinSperrTextFuerZeitraum((q.fuehrerscheine || {})[personen[0].maId], personen[0].name, wann.von, wann.bis) || fahrzeugNutzungssperre(f[0], new Date(wann.von)) || fahrzeugNutzungssperre(f[0], new Date(wann.bis)) || zuordnungPeriodeFehler({ mitarbeiterId: personen[0].maId, von: wann.von, bis: wann.bis, fahrzeugId: f[0].id, zuordnungen: q.zuordnungen });
   if (nein) return { halt: nein, zeilen };
-  return { zeilen, schritt: { porte: BUERO_TUER.FAHRZEUG, args: { fahrzeugId: f[0].id, mitarbeiterId: personen[0].maId, mitarbeiterName: personen[0].name, zeitVon: wann.von, bis: wann.bis, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `${personen[0].name} für diesen Zeitraum als Fahrer eintragen` } };
+  const warnung = fahrzeugWarnung(f[0]);   // Werkstatt, stillgelegt : la phrase de l'écran « Zuordnung », mot pour mot (un avertissement, pas un refus)
+  return { zeilen, offen: warnung ? [warnung] : [], schritt: { porte: BUERO_TUER.FAHRZEUG, args: { fahrzeugId: f[0].id, mitarbeiterId: personen[0].maId, mitarbeiterName: personen[0].name, zeitVon: wann.von, bis: wann.bis, ruf: rufNeu(), profil: o.kontext.drole, schreibRechte: (sdVon(o.welt) || {}).schreibrechte || null }, text: `${personen[0].name} für diesen Zeitraum als Fahrer eintragen` } };
 }
 
 async function rueckgabeLesen(o) {

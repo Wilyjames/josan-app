@@ -109,6 +109,11 @@ it("Ausgabe : ce que la personne a prévu ce jour-là, dans la limite du stock ;
   expect(grund(await karte(`Bereite die Ausgabe vor: 4 Helme für Max Muster am ${de(DI)}`, { welt: await welt() }))).toContain("nicht im Lager"); expect(grund(await karte(`Bereite die Ausgabe vor: 1 Helm für Stefan Probe in Hanau am ${de(DI)}`, { welt: await welt() }))).toContain("nicht eingeplant");
   expect((await zurueck(lauf)).ok).toBe(true); expect((await l()).find((x) => x.id === lauf.bericht[0].ergebnis.id).storniert).toBe(true);
 });
+it("Ausgabe : un article au nom suivi d'une parenthèse se dit par son mot ; deux du même mot : on demande", async () => {
+  const mitArtikel = (...namen) => mit({ r_material: { inventar: namen.map((name, i) => ({ id: `a${i}`, name, bestand: 9 })), bewegungen: [] } }); const satz1 = `Bereite die Ausgabe vor: 2 Warnwesten für Max Muster am ${de(DI)}`;
+  expect((await karte(satz1, { welt: mitArtikel("Warnweste (orange)") })).entwurf.zeilen.slice(0, 2)).toEqual([["Material", "Warnweste (orange)"], ["Menge", "2 Stück"]]);
+  expect(grund(await karte(satz1, { welt: mitArtikel("Warnweste (orange)", "Warnweste (gelb)") }))).toContain("Mehrere Artikel");
+});
 
 it("Bedarf : une tâche au Material, avec délai ; le plan ne change pas ; le retour l'efface", async () => {
   const b = await karte(`Lege den Bedarf für den Auftrag Hanau an: 10 Helme, bis ${de(DI)}`); expect(b.blockiert, grund(b)).toBe(false); expect(wort(b)).toContain("Im Plan ändert sich nichts"); const l = async () => (await koordinationRepository.uebersicht({ drole: "master" })).todos;

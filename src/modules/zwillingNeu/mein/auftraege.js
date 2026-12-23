@@ -37,7 +37,7 @@ const traegt = (zustaendig, profil) => new Set(L(zustaendig && zustaendig[profil
 export function gruppenAusServer(teil, gesteVon = () => null, { profil = null, leitung = false, zustaendig = null } = {}) {
   const mein = traegt(zustaendig, profil);
   if (!teil || !Array.isArray(teil.gruppen)) return null;
-  return { mindestens: false, gruppen: reihen(teil.gruppen.filter((g) => g && g.status in RANG).map((g) => ({ ...gruppe(g.geste, g.status, gesteVon), anzahl: g.anzahl, ids: L(g.ids), auftraege: null, bis: g.status === "einspruch_frist" ? g.einspruch_bis || null : null,
+  return { mindestens: false, gruppen: reihen(teil.gruppen.filter((g) => g && g.status in RANG).map((g) => ({ ...gruppe(g.geste, g.status, gesteVon), anzahl: g.anzahl, ids: L(g.ids), auftraege: null, bis: g.status === "einspruch_frist" ? g.einspruch_bis || null : null, ...(g.angehalten === undefined ? {} : { angehalten: g.angehalten }),
     meins: leitung || L(g.ablaeufe).some((a) => L(a && a.profile).includes(profil) || mein.has(a && a.ablauf)) }))) };
 }
 
@@ -55,15 +55,29 @@ export function getanAusServer(teil, heute, gesteVon, { profil = null, leitung =
   return { zeilen: alle.filter(mein), andere: alle.filter((x) => !mein(x)), mehr: Math.max(0, (teil.anzahl || 0) - alle.length) };
 }
 
-/** Un geste pour plusieurs ordres : par petits paquets, s'arrête au premier échec et dit exactement où il en est. `weiter(fertig)` : l'avancement. */
+/** Un geste pour plusieurs ordres : par petits paquets, s'arrête au premier échec et dit exactement où il en est. `weiter(fertig)` : l'avancement.
+ *  Un Ja donné pendant un Stopp (grund « stopp ») est enregistré et attend : pas un échec, les autres continuent ; `gehalten` les compte. */
 export async function fuerAlle(liste, f, { gleichzeitig = 1, weiter = null } = {}) {
-  const alle = L(liste); let fertig = 0;
+  const alle = L(liste); let fertig = 0, gehalten = 0;
   for (let i = 0; i < alle.length; i += gleichzeitig) {
-    const r = await Promise.all(alle.slice(i, i + gleichzeitig).map(async (x) => { try { const y = await f(x); return !!(y && y.lief); } catch { return false; } }));
-    fertig += r.filter(Boolean).length; if (weiter) weiter(fertig);
-    if (r.includes(false)) return { fertig, offen: alle.length - fertig, gestoppt: true };
+    const r = await Promise.all(alle.slice(i, i + gleichzeitig).map(async (x) => { try { const y = await f(x); return y && y.lief ? true : y && y.grund === "stopp" ? "stopp" : false; } catch { return false; } }));
+    fertig += r.filter((x) => x === true).length; gehalten += r.filter((x) => x === "stopp").length; if (weiter) weiter(fertig + gehalten);
+    if (r.includes(false)) return { fertig, ...(gehalten ? { gehalten } : {}), offen: alle.length - fertig - gehalten, gestoppt: true };
   }
-  return { fertig, offen: 0, gestoppt: false };
+  return { fertig, ...(gehalten ? { gehalten } : {}), offen: 0, gestoppt: false };
+}
+/** Ce qui part seul : un Stopp du Bereich le retient. */
+export const PARTENT = Object.freeze(["faellig", "einspruch_frist"]);
+/** La lecture du Stopp (zwilling_bereich_stopp_lesen) → les Bereiche arrêtés ; fonction absente ou éteinte : aucun ne peut l'être ; null : nicht gelesen. */
+export function gestopptAus(r) {
+  if (r && (r.an === false || (r.fehler && ["PGRST202", "42883", "55000"].includes(r.code)))) return new Set();
+  return !r || r.fehler || !r.gestoppt || typeof r.gestoppt !== "object" ? null : new Set(Object.keys(r.gestoppt));
+}
+/** Ajoute à chaque groupe `angehalten` : combien de ses ordres attendent que leur Bereich redémarre (la paie ne se gouverne pas par le Stopp) ; null : nicht gelesen. */
+export function mitStopp(teil, gestoppt, domaeneVon) {
+  if (!teil || gestoppt === undefined) return teil;
+  const steht = (a) => { const d = domaeneVon(a && a.ablauf); return !!d && d !== "lohn" && gestoppt.has(d); };
+  return { ...teil, gruppen: L(teil.gruppen).map((g) => (!PARTENT.includes(g.status) ? g : { ...g, angehalten: gestoppt ? L(g.ablaeufe).filter(steht).reduce((n, a) => n + (a.anzahl || 0), 0) : null })) };
 }
 
 // Où vérifier : le module de l'Ablauf (2e mot de son id) → l'écran et son nom. Un module sans écran sûr n'est pas ici : la carte le dit sans bouton.

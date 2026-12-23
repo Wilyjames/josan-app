@@ -7,7 +7,6 @@ const { planSchreibenTuer, planSchichtVorbereiten, PLAN_REFUS } = await import("
 const { planZuruecknehmenTuer } = await import("../../lib/assistent/planZurueck.js");
 const { empfaengerBefehl } = await import("../../modules/assistent/handelnEmpfaenger.js");
 const { auftragAusSatz } = await import("../../lib/assistent/auftragAusSatz.js");
-const { handelnBefehl } = await import("../../modules/assistent/handeln.js");
 
 const SD = { mitarbeiter: [{ id: "m1", name: "Max Muster" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Ben Probe" }] };
 const tage = (f) => Array.from({ length: 7 }, (_, d) => f(d));
@@ -59,8 +58,8 @@ it("la phrase : les deux noms, la date écrite, qui va où, avant le oui ; un se
   const los = (satz) => empfaengerBefehl(auftragAusSatz(satz, { tueren: { planSchreiben: () => {} }, woerter: { personen: SD.mitarbeiter.map((m) => m.name), baustellen: ["Hanau", "Kandel"], kunden: [], funktionen: [] } }), satz, { welt: { data: { weeks, stammdaten: SD } }, jetzt: new Date("2026-12-23T09:00:00Z") });
   const b = los("Tausche Max und Erika am 28.12.2026");
   expect(b.auftrag.vorschau.slice(0, 2)).toEqual(["Max Muster: Kandel (SAKRA)", "Erika Beispiel: Hanau (SIPO)"]);
-  const v = await handelnBefehl(b, { tueren: { planSchreiben: () => {} } });
-  expect(v.entwurf.zeilen.slice(0, 2)).toEqual([["Person", "Max Muster und Erika Beispiel"], ["Wann", "28.12.2026"]]);
+  expect(b).toMatchObject({ blockiert: true, gruppe: { art: "tausch" } });   // le verdict vient en deuxième passe : tausch-urteil.test.js
+  expect(b.entwurf.zeilen).toEqual([["Person", "Max Muster und Erika Beispiel"], ["Wann", "28.12.2026"]]);
   expect(los("Tausche Max am 28.12.2026")).toMatchObject({ auftrag: null, fehlt: ["tausch_namen"] });
   expect(los("Kopiere die Woche im Plan").auftrag.schritte[0].porte).toBe("gehZu");
 });

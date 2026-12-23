@@ -70,6 +70,14 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const v = (id) => ({ id, geste: id, thema: id, status: "wartet_ja", sammel: null, meins: true, anzahl: 2, ids: [], bis: null, auftraege: null }), k = (ids) => [...bild({ vorschlaege: { mindestens: false, gruppen: ids.map(v) }, meldung: { text: "Ausgeführt.", wo: { liste: "mein", id: "q", index: 0, reihe: { liste: "q", id: "1", index: 0 } } } }).matchAll(/data-gruppe="(\w)"|(data-antwort)/g)].map((m) => m[1] || "!").join("");
     expect(k(["q", "r"])).toBe("q!r"); expect(k(["r"])).toBe("!r"); expect(k([])).toBe("!");
   });
+  it("gestoppter Bereich: « angehalten », nicht « gleich »; zum Teil; nicht gelesen; ein Fehler sagt, warum", () => {
+    const g = (p) => bild({ vorschlaege: { mindestens: false, gruppen: [{ id: "g", geste: "g", thema: "Thema", status: "faellig", sammel: null, meins: true, anzahl: 2, ids: [], bis: null, auftraege: null, ...p }] } });
+    expect(g({})).toContain("Aufträge, werden gleich ausgeführt"); expect(g({ angehalten: 0 })).toContain("Aufträge, werden gleich ausgeführt");
+    const h = g({ angehalten: 2 }); expect(h).toContain("Aufträge, angehalten, bis der Bereich wieder startet"); expect(h).not.toContain("gleich ausgeführt");
+    expect(g({ angehalten: 1 })).toContain("Aufträge, werden gleich ausgeführt, davon 1 angehalten, bis der Bereich wieder startet");
+    const u = g({ angehalten: null }); expect(u).toContain("Aufträge, bereit. Nicht gelesen, ob der Bereich gestoppt ist"); expect(u).not.toContain("gleich");
+    const f = g({ status: "einspruch_frist", anzahl: 1, angehalten: 1, bis: "2030-01-09T08:00:00Z" }); expect(f).toContain("Auftrag, angehalten, bis der Bereich wieder startet"); expect(f).not.toContain("09:00");
+  });
   it("Schlüssel AUS, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
     const Alt = (p) => <i>{JSON.stringify(p)}</i>, porten = new Proxy({}, { get: () => { throw new Error("gelesen"); } });
     const mal = (an, drole, p = {}) => { const W = mitZwillingNeu(Alt, { an: () => an, akteur: () => ({ drole }), porten }); return renderToStaticMarkup(<W {...p} />); };
