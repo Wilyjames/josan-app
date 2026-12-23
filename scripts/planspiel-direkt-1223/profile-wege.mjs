@@ -4,7 +4,7 @@
 // ankommen · eigener Fall · alle eigenen Fälle mit jedem Schritt · Regelkreis · eigenes Haus mit jedem Raum ·
 // alle Häuser · vier Ansichten · Einstellungen · Betriebswerte · Autopilot · Kosten · fremder Fall · Tour · zurück.
 // Nichts ist fest eingetragen: Profile, Fälle und Häuser kommen aus der Seite.
-import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { fuerProfil } from '../../src/modules/planspielFassung/direkt/ohneBetraege.js';
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { ichVon, SEITE_VON } from '../../src/modules/planspielFassung/direkt/ich.js'; import { fuerProfil } from '../../src/modules/planspielFassung/direkt/ohneBetraege.js';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [datei, aus = 'profile-wege'] = process.argv.slice(2);
 if (!datei) { console.error('Aufruf: node profile-wege.mjs <fassung.html> [ordner]'); process.exit(2); }
@@ -17,8 +17,8 @@ const html = fs.readFileSync(datei, 'utf8'), muster = id => new RegExp('(<script
 const lies = id => JSON.parse(zlib.inflateRawSync(Buffer.from(muster(id).exec(html)[2].trim(), 'base64')).toString('utf8'));
 const d1 = lies('d1'), d2 = lies('d2'), d3 = lies('d3'), ALLE = 'gf pm el tl ln lo st vw qm fp fg uk ma kr ad mi sa'.split(' '), LEITUNG = ['gf', 'ad'];
 const liste = d3.profil && d3.profil.liste ? d3.profil.liste : ALLE.map(k => { const l = k === 'lo' ? [] : d2.f.filter(f => f.id !== 'lohn-aussen' && f.p.includes(k)); return [k, ((l.find(f => f.wer === k) || l[0]) || { id: null }).id]; });
-const BETRAEGE = {};
-function fassungFuer(k) { const z = { ...d3, profil: { ...(d3.profil || {}), liste, ich: process.env.OHNE_ICH ? undefined : { k, darf: LEITUNG.includes(k) ? liste.map(q => q[0]) : [k] } } }; const ziel = path.join(aus, 'fassung-' + k + '.html');
+const BETRAEGE = {}, ICH = k => { const p = Object.keys(SEITE_VON).find(q => SEITE_VON[q] === k); return p ? ichVon(p) : { k, darf: [k] }; };
+function fassungFuer(k) { const z = { ...d3, profil: { ...(d3.profil || {}), liste, ich: process.env.OHNE_ICH ? undefined : ICH(k) } }; const ziel = path.join(aus, 'fassung-' + k + '.html');
   const P = process.env.UNGEFILTERT ? { d1, d2, d3: z } : fuerProfil({ d1, d2, d3: z }, k), pack = x => zlib.deflateRawSync(Buffer.from(JSON.stringify(x)), { level: 6 }).toString('base64'); BETRAEGE[k] = k === 'gf' ? [] : ['d1', 'd2', 'd3'].map(n => ({ block: n, ...betraege({ d: P[n], n }) })).filter(q => q.n);
   fs.writeFileSync(ziel, ['d1', 'd2', 'd3'].reduce((h, n) => h.replace(muster(n), (m, a, x, c) => a + pack(P[n]) + c), html)); return ziel; }
 
@@ -84,7 +84,7 @@ async function weg(k) {
   // Tour und zurück
   profil(k); S.spielt = false; for (const t of ['tourAlle', 'tourMot', 'tourFall']) { try { act(t); await warte(80); } catch (e) { fund('fehler', 'Tour', String(e.message).slice(0, 140)); } lies('Tour'); try { act('tourEnde'); } catch (e) { fund('fehler', 'Tour Ende', String(e.message).slice(0, 140)); } lies('Tour Ende'); }
   // kann das Profil auf ein anderes wechseln?
-  zuF(); const andere = document.querySelector('[data-do="profile"]'); let wechsel = false; if (andere) { act('profile'); wechsel = document.querySelectorAll('#fenster [data-do^="profil:"]').length > 1; zuF(); }
+  zuF(); const andere = document.querySelector('[data-do="profile"]'); let wechsel = false; if (andere) { act('profile'); if (k !== 'gf' && document.querySelector('#fenster [data-do="profil:gf"]')) fund('rechte', 'Profil wechseln', 'Die Geschäftsführung ist wählbar'); wechsel = document.querySelectorAll('#fenster [data-do^="profil:"]').length > 1; zuF(); }
   profil(k); S.spielt = false; malen({ alles: true, oben: true });
   return { k, texte, name, ankunft, z, einst, wechsel, funde: funde.map(({ art, wo, was, n }) => ({ art, wo, was, n })) };
 }

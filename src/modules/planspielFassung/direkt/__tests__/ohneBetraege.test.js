@@ -11,8 +11,8 @@ const paket = () => ({
     b: [[3, 'Baustelle A', 777.1, 0, -777, 'Verlust', 25, 'kein Hinweis', null, [['Umlage', 777.3]], null]],
   } } } },
   d3: {
-    kern: { tarif: { verbrauch: 7, preis: 1.777, toleranz: 10 }, km: [['p1', 3, 55.5]],
-      vertrag: [{ t: 'Projekt A', preis: { 100: 777.4 }, soll: { 100: 9000 }, sollG: 9000, ist: 120.5, summe: 777000, verbraucht: 0, quote: 0, budget: 777000, kosten: 777, arten: [['Kraftstoff', 777]], pos: [['01.01', 'h', 9000, 777.4, 'Einsatz', 'x']] }] },
+    kern: { tarif: { verbrauch: 7, preis: 1.777, toleranz: 10, kmSatz: 0.777 }, nacht: [[3, 77.77, '01.12.']], vergleich: { fahrt: { n: 3, est: 777, ist: 777 }, nacht: null }, km: [['p1', 3, 55.5]],
+      vertrag: [{ t: 'Projekt A', preis: { 100: 777.4 }, soll: { 100: 9000 }, sollG: 9000, ist: 120.5, summe: 777000, verbraucht: 0, quote: 0, budget: 777000, kosten: 777, warum: 'A: 777,20 € Kosten sind umgelegt', arten: [['Kraftstoff', 777]], pos: [['01.01', 'h', 9000, 777.4, 'Einsatz', 'x']] }] },
     betr: { w: [['kr.preis', 1, 'Kraftstoffpreis', '1,777 €', '1,777 €', 0, '', '', { k: 'preis', app: 1.777, std: 1.7771, e: '€' }], ['uk.km', 1, 'Bett ab', '777 km', '', 0, '', '', { k: 'bettKm', app: 250, std: 400, e: 'km' }]] },
   },
 });
@@ -21,13 +21,16 @@ describe('Paket eines Profils ohne Recht auf Beträge', () => {
   it('kein anderes Profil als die Geschäftsführung bekommt einen Betrag', () => {
     for (const k of Object.values(SEITE_VON).filter((x) => x !== 'gf')) {
       const s = JSON.stringify(fuerProfil(paket(), k)).replace('777 km', '');
-      expect(s, k).not.toMatch(/777/);
+      expect(s, k).not.toMatch(/77/);
     }
   });
   it('Stunden, Kilometer, Mengen und Quoten bleiben, und ob etwas gebucht ist', () => {
     const { d1, d2, d3 } = fuerProfil(paket(), 'el'), v = d3.kern.vertrag[0];
     expect(d1.o[0].u).toBe('Erlös ••• € · 12,5 Std.');
     expect(v).toMatchObject({ soll: { 100: 9000 }, sollG: 9000, ist: 120.5, preis: { 100: 1 }, kosten: 1, verbraucht: 0 });
+    expect(v.warum).toBe('A: Betrag verdeckt: Kosten sind umgelegt');
+    expect(d3.kern.nacht).toEqual([[3, 1, '01.12.']]);
+    expect(d3.kern.vergleich).toEqual({ fahrt: null, nacht: null });
     expect(v.pos[0]).toEqual(['01.01', 'h', 9000, 1, 'Einsatz', 'x']);
     expect(d3.kern.km).toEqual([['p1', 3, 55.5]]);
     expect(d2.m.kosten.c.g).toMatchObject({ kosten: null, erloes: 0, ergebnis: -1, unvollstaendig: 4 });

@@ -10,7 +10,7 @@ describe('Wer sitzt vor der Stadt', () => {
   it('nur die Leitung sieht andere Profile', () => {
     for (const p of ALLE_PROFILE) {
       const { k, darf } = ichVon(p);
-      if (p === 'chefin' || p === 'master') expect(darf).toHaveLength(17); else expect(darf).toEqual([k]);
+      if (p === 'chefin') expect(darf).toHaveLength(17); else if (p === 'master') { expect(darf).toHaveLength(16); expect(darf).not.toContain('gf'); } else expect(darf).toEqual([k]);
     }
   });
   it('ein unbekanntes Profil wird nie zur Geschäftsführung', () => {
