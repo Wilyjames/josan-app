@@ -1,0 +1,9 @@
+// RECETTE · compare deux passages de rundgang.mjs : lignes de texte parties ou venues, refus, erreurs, écritures.  node vergleich.mjs <avant/stand.jsonl> <après/stand.jsonl>
+import fs from "node:fs";
+const lies = (f) => new Map(fs.readFileSync(f, "utf8").split("\n").filter(Boolean).map((z) => JSON.parse(z)).map((z) => [`${z.p} · ${z.seite} · ${z.b}`, z])), [A, B] = [lies(process.argv[2]), lies(process.argv[3])];
+const glatt = (t) => String(t || "").split("\n").map((x) => x.replace(/\s+/g, " ").replace(/\b\d{1,2}:\d{2}(:\d{2})?\b/g, "HH:MM").replace(/vor \d+ (Sek|Min)\w*\.?/g, "vor N").trim()).filter(Boolean);
+const minus = (a, b) => { const m = new Map(); for (const x of b) m.set(x, (m.get(x) || 0) + 1); return a.filter((x) => { const n = m.get(x) || 0; if (n) m.set(x, n - 1); return !n; }); };
+let gleich = 0; for (const k of new Set([...A.keys(), ...B.keys()])) { const a = A.get(k), b = B.get(k); if (!a || !b) { console.log(`## ${k} : seulement ${a ? "avant" : "après"}`); continue; }
+  const z = []; for (const [n, f] of [["texte", (x) => glatt(x.text)], ["refus", (x) => (x.http4 || []).map((y) => y.slice(0, 120))], ["erreur", (x) => (x.konsole || []).filter((y) => /pageerror/.test(y))], ["écrit", (x) => x.schreiben || []]]) { const weg = minus(f(a), f(b)), neu = minus(f(b), f(a)); if (weg.length) z.push(`- ${n} : ${weg.slice(0, 8).map((x) => x.slice(0, 160)).join(" ⏎ ")}${weg.length > 8 ? ` (+${weg.length - 8})` : ""}`); if (neu.length) z.push(`+ ${n} : ${neu.slice(0, 8).map((x) => x.slice(0, 160)).join(" ⏎ ")}${neu.length > 8 ? ` (+${neu.length - 8})` : ""}`); }
+  if (a.ort !== b.ort) z.push(`adresse ${a.ort} → ${b.ort}`); if ((b.breit > b.b) !== (a.breit > a.b)) z.push(`largeur ${a.breit} → ${b.breit}`); if (z.length) console.log(`## ${k}\n${z.join("\n")}`); else gleich++; }
+console.log(`\n${gleich} vues identiques sur ${A.size}`);
