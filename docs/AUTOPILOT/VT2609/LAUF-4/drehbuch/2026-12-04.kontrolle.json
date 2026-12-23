@@ -100,9 +100,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:477)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:480)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:477",
+   "torOrt": "src/modules/datencenter/registerRepository.js:480",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -168,7 +168,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -176,7 +176,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:481",
+     "zeile": "src/modules/datencenter/registerRepository.js:484",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -186,7 +186,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:479",
+     "zeile": "src/modules/datencenter/registerRepository.js:482",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le Zeiger déjà confirmé est rendu tel quel (geaendert: false) : ni seconde écriture, ni seconde ligne de Verlauf ; un Zeiger clos est refusé (zeiger_geschlossen)",
@@ -196,7 +196,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:487",
+     "zeile": "src/modules/datencenter/registerRepository.js:490",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_bestaetigt",
@@ -206,7 +206,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:150",
+     "zeile": "src/modules/datencenter/registerRepository.js:153",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -260,9 +260,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:477)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:480)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:477",
+   "torOrt": "src/modules/datencenter/registerRepository.js:480",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Statistik",
@@ -297,7 +297,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -347,9 +347,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:477)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:480)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:477",
+   "torOrt": "src/modules/datencenter/registerRepository.js:480",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B02>betrifft",
     "von": "Geschäftsführung",
@@ -365,7 +365,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:484"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:487"
      },
      {
       "was": "état final",
@@ -395,14 +395,14 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:484",
+     "zeile": "src/modules/datencenter/registerRepository.js:487",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:484"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:487"
      },
      "endzustand": "la porte relit les Zeiger après la collision et confirme le second : les deux Zeiger sont confirmés, rien de perdu"
     }
@@ -441,9 +441,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:401)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:398",
+   "torOrt": "src/modules/datencenter/registerRepository.js:401",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -497,9 +497,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:401)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:398",
+   "torOrt": "src/modules/datencenter/registerRepository.js:401",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -559,7 +559,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -567,7 +567,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:403",
+     "zeile": "src/modules/datencenter/registerRepository.js:406",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -582,7 +582,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:400",
+     "zeile": "src/modules/datencenter/registerRepository.js:403",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la répétition est refusée par le modèle (zeiger_geschlossen) : le Zeiger garde le motif et la main du premier appel",
@@ -592,7 +592,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:407",
+     "zeile": "src/modules/datencenter/registerRepository.js:410",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_geschlossen",
@@ -602,7 +602,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:150",
+     "zeile": "src/modules/datencenter/registerRepository.js:153",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -643,9 +643,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:401)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:398",
+   "torOrt": "src/modules/datencenter/registerRepository.js:401",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Statistik",
@@ -674,7 +674,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -718,9 +718,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:401)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:398",
+   "torOrt": "src/modules/datencenter/registerRepository.js:401",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Geschäftsführung",
@@ -739,7 +739,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:404"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:407"
      },
      {
       "was": "état final",
@@ -756,7 +756,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:404",
+     "zeile": "src/modules/datencenter/registerRepository.js:407",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "zeiger_geschlossen",
@@ -765,7 +765,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:404"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:407"
      },
      "endzustand": "le Zeiger est clos une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà clos"
     }
@@ -798,9 +798,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:357)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:354",
+   "torOrt": "src/modules/datencenter/registerRepository.js:357",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -875,7 +875,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -883,7 +883,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:376",
+     "zeile": "src/modules/datencenter/registerRepository.js:379",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -893,7 +893,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:373",
+     "zeile": "src/modules/datencenter/registerRepository.js:376",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "l'identité du Zeiger se calcule (wurzel, objet, sens) : le même rattachement rejoué retrouve le sien et n'écrit rien ; un Zeiger clos ne se rouvre pas par un rejeu",
@@ -903,7 +903,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:380",
+     "zeile": "src/modules/datencenter/registerRepository.js:383",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_gesetzt",
@@ -913,7 +913,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:138",
+     "zeile": "src/modules/datencenter/registerRepository.js:141",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -967,9 +967,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:357)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:354",
+   "torOrt": "src/modules/datencenter/registerRepository.js:357",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -1013,7 +1013,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -1063,9 +1063,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:357)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:354",
+   "torOrt": "src/modules/datencenter/registerRepository.js:357",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -1090,7 +1090,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:377"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:380"
      },
      {
       "was": "état final",
@@ -1120,14 +1120,14 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:377",
+     "zeile": "src/modules/datencenter/registerRepository.js:380",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:377"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:380"
      },
      "endzustand": "la porte relit les Zeiger après la collision et ajoute le second : deux Zeiger proposés, deux cloches distinctes, rien de perdu"
     }
@@ -3834,9 +3834,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegen (src/modules/datencenter/registerRepository.js:227)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegen (src/modules/datencenter/registerRepository.js:230)",
    "tor": "dokumentregisterRepository.ablegen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:227",
+   "torOrt": "src/modules/datencenter/registerRepository.js:230",
    "eingabe": {
     "fiche": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -3880,7 +3880,7 @@
      "porte": "dokumentregisterRepository.ablegen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:551",
+     "zeile": "src/modules/datencenter/registerRepository.js:554",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3922,9 +3922,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegenViele (src/modules/datencenter/registerRepository.js:303)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegenViele (src/modules/datencenter/registerRepository.js:306)",
    "tor": "dokumentregisterRepository.ablegenViele",
-   "torOrt": "src/modules/datencenter/registerRepository.js:303",
+   "torOrt": "src/modules/datencenter/registerRepository.js:306",
    "eingabe": {
     "fichen": [
      {
@@ -3969,7 +3969,7 @@
      "porte": "dokumentregisterRepository.ablegenViele",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:551",
+     "zeile": "src/modules/datencenter/registerRepository.js:554",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4008,9 +4008,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ficheZuruecknehmen (src/modules/datencenter/registerRepository.js:274)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ficheZuruecknehmen (src/modules/datencenter/registerRepository.js:277)",
    "tor": "dokumentregisterRepository.ficheZuruecknehmen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:274",
+   "torOrt": "src/modules/datencenter/registerRepository.js:277",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
     "von": "LN-Management",
@@ -4039,7 +4039,7 @@
      "porte": "dokumentregisterRepository.ficheZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:551",
+     "zeile": "src/modules/datencenter/registerRepository.js:554",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4081,9 +4081,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:477)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:480)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:477",
+   "torOrt": "src/modules/datencenter/registerRepository.js:480",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "LN-Management",
@@ -4118,7 +4118,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4166,9 +4166,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:499)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:502)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:499",
+   "torOrt": "src/modules/datencenter/registerRepository.js:502",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "LN-Management",
@@ -4204,7 +4204,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4252,9 +4252,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:401)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:398",
+   "torOrt": "src/modules/datencenter/registerRepository.js:401",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "LN-Management",
@@ -4283,7 +4283,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSchliessen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4325,9 +4325,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:357)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:354",
+   "torOrt": "src/modules/datencenter/registerRepository.js:357",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -4371,7 +4371,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4419,9 +4419,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:509)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:512)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
-   "torOrt": "src/modules/datencenter/registerRepository.js:509",
+   "torOrt": "src/modules/datencenter/registerRepository.js:512",
    "eingabe": {
     "liste": [
      {
@@ -4459,7 +4459,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerSetzenViele",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -4498,9 +4498,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:434)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:431",
+   "torOrt": "src/modules/datencenter/registerRepository.js:434",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "LN-Management",
@@ -4529,7 +4529,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6054,9 +6054,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:698)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.boxManuellZuordnen (src/modules/ln/managementRepository.js:700)",
    "tor": "lnManagementRepository.boxManuellZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:698",
+   "torOrt": "src/modules/ln/managementRepository.js:700",
    "eingabe": {
     "tag": "23.11-29.11.26",
     "bi": 1,
@@ -6098,7 +6098,7 @@
      "porte": "lnManagementRepository.boxManuellZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6123,7 +6123,7 @@
     "anker": [
      "lnb-box-manuell"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:152 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:154 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxManuellZuordnen : ansicht « ln », chemin « Leistungsnachweise › Zuordnung manuelle (période ajustée à la main) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-manuell",
@@ -6147,9 +6147,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:963)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:965)",
    "tor": "lnManagementRepository.dateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:963",
+   "torOrt": "src/modules/ln/managementRepository.js:965",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "rec": {
@@ -6193,7 +6193,7 @@
      "porte": "lnManagementRepository.dateiLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6241,9 +6241,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:852)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.lnHochladen (src/modules/ln/managementRepository.js:854)",
    "tor": "lnManagementRepository.lnHochladen",
-   "torOrt": "src/modules/ln/managementRepository.js:852",
+   "torOrt": "src/modules/ln/managementRepository.js:854",
    "eingabe": {
     "key": "23.11-29.11.26|4|3",
     "fileId": "ln-vt2609-b05-ln-manager",
@@ -6288,7 +6288,7 @@
      "porte": "lnManagementRepository.lnHochladen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6313,7 +6313,7 @@
     "anker": [
      "lnb-ln-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:131 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.lnHochladen : ansicht « ln », chemin « Leistungsnachweise › Uploader lui-même un LN (3ᵉ source) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-hochladen",
@@ -6337,9 +6337,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1252)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegAufheben (src/modules/ln/managementRepository.js:1254)",
    "tor": "lnManagementRepository.tankbelegAufheben",
-   "torOrt": "src/modules/ln/managementRepository.js:1252",
+   "torOrt": "src/modules/ln/managementRepository.js:1254",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-1",
     "akteur": "LN-Management",
@@ -6375,7 +6375,7 @@
      "porte": "lnManagementRepository.tankbelegAufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6424,9 +6424,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1063)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1065)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1063",
+   "torOrt": "src/modules/ln/managementRepository.js:1065",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "dateiId": "datei-tankbeleg-anfrage-nr-6",
@@ -6462,7 +6462,7 @@
      "porte": "lnManagementRepository.tankbelegDateiLoeschen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -6510,9 +6510,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1224)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegMehrfachZuordnen (src/modules/ln/managementRepository.js:1226)",
    "tor": "lnManagementRepository.tankbelegMehrfachZuordnen",
-   "torOrt": "src/modules/ln/managementRepository.js:1224",
+   "torOrt": "src/modules/ln/managementRepository.js:1226",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-4",
     "ziele": [
@@ -6561,7 +6561,7 @@
      "porte": "lnManagementRepository.tankbelegMehrfachZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/managementRepository.js:1294",
+     "zeile": "src/modules/ln/managementRepository.js:1296",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7206,9 +7206,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:366)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.aufheben (src/modules/ln/rechnungRepository.js:370)",
    "tor": "rechnungRepository.aufheben",
-   "torOrt": "src/modules/ln/rechnungRepository.js:366",
+   "torOrt": "src/modules/ln/rechnungRepository.js:370",
    "eingabe": {
     "key": "23.11-29.11.26|0",
     "akteur": "LN-Management",
@@ -7244,7 +7244,7 @@
      "porte": "rechnungRepository.aufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -7292,9 +7292,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:242)",
+   "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:246)",
    "tor": "rechnungRepository.zeitraumZuordnen",
-   "torOrt": "src/modules/ln/rechnungRepository.js:242",
+   "torOrt": "src/modules/ln/rechnungRepository.js:246",
    "eingabe": {
     "keys": [
      "23.11-29.11.26|0",
@@ -7340,7 +7340,7 @@
      "porte": "rechnungRepository.zeitraumZuordnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/ln/rechnungRepository.js:425",
+     "zeile": "src/modules/ln/rechnungRepository.js:429",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -12502,9 +12502,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegen (src/modules/datencenter/registerRepository.js:227)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegen (src/modules/datencenter/registerRepository.js:230)",
    "tor": "dokumentregisterRepository.ablegen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:227",
+   "torOrt": "src/modules/datencenter/registerRepository.js:230",
    "eingabe": {
     "fiche": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -12569,9 +12569,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegenViele (src/modules/datencenter/registerRepository.js:303)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ablegenViele (src/modules/datencenter/registerRepository.js:306)",
    "tor": "dokumentregisterRepository.ablegenViele",
-   "torOrt": "src/modules/datencenter/registerRepository.js:303",
+   "torOrt": "src/modules/datencenter/registerRepository.js:306",
    "eingabe": {
     "fichen": [
      {
@@ -12634,9 +12634,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:477)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagBestaetigen (src/modules/datencenter/registerRepository.js:480)",
    "tor": "dokumentregisterZeigerRepository.vorschlagBestaetigen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:477",
+   "torOrt": "src/modules/datencenter/registerRepository.js:480",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -12709,9 +12709,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:398)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSchliessen (src/modules/datencenter/registerRepository.js:401)",
    "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:398",
+   "torOrt": "src/modules/datencenter/registerRepository.js:401",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -12772,9 +12772,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:357)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:354",
+   "torOrt": "src/modules/datencenter/registerRepository.js:357",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",
@@ -12856,9 +12856,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:509)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:512)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
-   "torOrt": "src/modules/datencenter/registerRepository.js:509",
+   "torOrt": "src/modules/datencenter/registerRepository.js:512",
    "eingabe": {
     "liste": [
      {
@@ -17306,9 +17306,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3033)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:3034)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:3033",
+   "torOrt": "src/lib/baustelleCascade.js:3034",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Inhaber"
@@ -19645,9 +19645,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:874)",
+   "herkunft": "src/diagnose/gate-sweep.json#ln.sakraAnschreiben (src/modules/ln/hooks.js:873)",
    "tor": "ln.sakraAnschreiben",
-   "torOrt": "src/modules/ln/hooks.js:874",
+   "torOrt": "src/modules/ln/hooks.js:873",
    "eingabe": {
     "key": "23.11-29.11.26|5",
     "baustelle": "VT2609-B06 Nürnberg",
@@ -19774,7 +19774,7 @@
     "anker": [
      "lnb-ln-anfordern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:127 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/BoxKarte.jsx:129 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnAnfrageRepository.anfordern : ansicht « ln », chemin « Leistungsnachweise › LN anfordern (réclamation formelle, avec suivi) »"
    },
    "funktion": [
     "BE|lnb|lnb-ln-anfordern",
@@ -23343,7 +23343,7 @@
     "anker": [
      "projektierung-regelwerk-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:166 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:173 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkSpeichern : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › Rechenregeln speichern (src/modules/projektierung/components/ProjektierungBereich.jsx:709) »"
    }
   },
   {
@@ -24931,7 +24931,7 @@
     "anker": [
      "unterkunft-entscheidung.parameter.bestaetigen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1412 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1419 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRegelnRepository.parameterSetzen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Parameter bearbeiten et bestätigen »"
    }
   },
   {
@@ -24999,7 +24999,7 @@
     "anker": [
      "unterkunft-entscheidung.kandidat-neu.anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1516 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1523 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche unterkunftEntscheidungRepository.kandidatHinzufuegen : ansicht « unterkunft », chemin « Unterkunft › Entscheidung › Kandidat hinzufügen »"
    }
   },
   {
@@ -27710,9 +27710,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ficheZuruecknehmen (src/modules/datencenter/registerRepository.js:274)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterRepository.ficheZuruecknehmen (src/modules/datencenter/registerRepository.js:277)",
    "tor": "dokumentregisterRepository.ficheZuruecknehmen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:274",
+   "torOrt": "src/modules/datencenter/registerRepository.js:277",
    "eingabe": {
     "wurzel": "dr:q:re:RE-VT2609-9001",
     "von": "Inhaber",
@@ -27762,9 +27762,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:499)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:502)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:499",
+   "torOrt": "src/modules/datencenter/registerRepository.js:502",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -27835,9 +27835,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:434)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:431",
+   "torOrt": "src/modules/datencenter/registerRepository.js:434",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -30234,9 +30234,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:963)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiLoeschen (src/modules/ln/managementRepository.js:965)",
    "tor": "lnManagementRepository.dateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:963",
+   "torOrt": "src/modules/ln/managementRepository.js:965",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -30307,9 +30307,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1063)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiLoeschen (src/modules/ln/managementRepository.js:1065)",
    "tor": "lnManagementRepository.tankbelegDateiLoeschen",
-   "torOrt": "src/modules/ln/managementRepository.js:1063",
+   "torOrt": "src/modules/ln/managementRepository.js:1065",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "dateiId": "datei-tankbeleg-anfrage-nr-22",
@@ -30372,9 +30372,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:1156)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungVerwerfen (src/modules/ln/managementRepository.js:1158)",
    "tor": "lnManagementRepository.tankbelegZuordnungVerwerfen",
-   "torOrt": "src/modules/ln/managementRepository.js:1156",
+   "torOrt": "src/modules/ln/managementRepository.js:1158",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-22",
     "akteur": "LN-Management",
@@ -31540,7 +31540,7 @@
     "anker": [
      "projektierung-regelwerk-alles-standard"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:168 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
+    "quelle": "ancre relevée dans le code : src/modules/projektierung/components/RegelwerkEditor.jsx:175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche projektierungRepository.regelwerkZuruecksetzen : ansicht « projektierung », chemin « aucun écran adressable tant que la clef projektierung:modul est AUS (son défaut, src/modules/projektierung/schalter.js:39) : la vue « projektierung » n'entre au menu que clef allumée (src/modules/projektierung/schalter.js:184) et l'inventaire de l'app ne la porte pas ; la porte est jouée au banc. Clef allumée, dans l'app : Projektierung › Alle Funktionen › Haus › Rechenregeln des Hauses › bouton du retour au standard (src/modules/projektierung/components/ProjektierungBereich.jsx:714) »"
    }
   },
   {
@@ -32982,9 +32982,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:1001)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.dateiWiederherstellen (src/modules/ln/managementRepository.js:1003)",
    "tor": "lnManagementRepository.dateiWiederherstellen",
-   "torOrt": "src/modules/ln/managementRepository.js:1001",
+   "torOrt": "src/modules/ln/managementRepository.js:1003",
    "eingabe": {
     "key": "30.11-06.12.26|4|3",
     "rec": {
@@ -33062,9 +33062,9 @@
     "konto": "p-rolle-lnb"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1109)",
+   "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegDateiWiederherstellen (src/modules/ln/managementRepository.js:1111)",
    "tor": "lnManagementRepository.tankbelegDateiWiederherstellen",
-   "torOrt": "src/modules/ln/managementRepository.js:1109",
+   "torOrt": "src/modules/ln/managementRepository.js:1111",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-6",
     "akteur": "LN-Management",
@@ -33761,9 +33761,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:499)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:502)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:499",
+   "torOrt": "src/modules/datencenter/registerRepository.js:502",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -33781,7 +33781,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "ohne_grund",
-    "quelle": "src/modules/datencenter/registerRepository.js:500"
+    "quelle": "src/modules/datencenter/registerRepository.js:503"
    },
    "lesen": [
     {
@@ -33799,11 +33799,11 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:500",
+     "zeile": "src/modules/datencenter/registerRepository.js:503",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "ohne_grund",
-     "quelle": "src/modules/datencenter/registerRepository.js:500"
+     "quelle": "src/modules/datencenter/registerRepository.js:503"
     }
    ],
    "deckt": [
@@ -33837,9 +33837,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:499)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:502)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:499",
+   "torOrt": "src/modules/datencenter/registerRepository.js:502",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -33900,7 +33900,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33908,7 +33908,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:403",
+     "zeile": "src/modules/datencenter/registerRepository.js:406",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33923,7 +33923,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:400",
+     "zeile": "src/modules/datencenter/registerRepository.js:403",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la répétition est refusée par le modèle (zeiger_geschlossen) : le Zeiger clos garde le motif et la main du premier appel, rien n'est réécrit",
@@ -33933,7 +33933,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:407",
+     "zeile": "src/modules/datencenter/registerRepository.js:410",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_geschlossen",
@@ -34013,9 +34013,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:499)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:502)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:499",
+   "torOrt": "src/modules/datencenter/registerRepository.js:502",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Statistik",
@@ -34051,7 +34051,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -34101,9 +34101,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:499)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.vorschlagVerwerfen (src/modules/datencenter/registerRepository.js:502)",
    "tor": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:499",
+   "torOrt": "src/modules/datencenter/registerRepository.js:502",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Geschäftsführung",
@@ -34152,7 +34152,7 @@
      "porte": "dokumentregisterZeigerRepository.vorschlagVerwerfen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:404",
+     "zeile": "src/modules/datencenter/registerRepository.js:407",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "zeiger_geschlossen",
@@ -34200,9 +34200,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:434)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:431",
+   "torOrt": "src/modules/datencenter/registerRepository.js:434",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -34231,7 +34231,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:436",
+     "zeile": "src/modules/datencenter/registerRepository.js:439",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -34263,9 +34263,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:434)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:431",
+   "torOrt": "src/modules/datencenter/registerRepository.js:434",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Inhaber",
@@ -34326,7 +34326,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34334,7 +34334,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:435",
+     "zeile": "src/modules/datencenter/registerRepository.js:438",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -34344,7 +34344,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:433",
+     "zeile": "src/modules/datencenter/registerRepository.js:436",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le Zeiger déjà ouvert est rendu tel quel (geaendert: false) : ni seconde écriture, ni seconde ligne de Verlauf, ni seconde cloche",
@@ -34354,7 +34354,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:441",
+     "zeile": "src/modules/datencenter/registerRepository.js:444",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokumentregister_zeiger_wieder_geoeffnet",
@@ -34364,7 +34364,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:138",
+     "zeile": "src/modules/datencenter/registerRepository.js:141",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -34431,9 +34431,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:434)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:431",
+   "torOrt": "src/modules/datencenter/registerRepository.js:434",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Statistik",
@@ -34462,7 +34462,7 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:556",
+     "zeile": "src/modules/datencenter/registerRepository.js:559",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -34506,9 +34506,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:431)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerWiederOeffnen (src/modules/datencenter/registerRepository.js:434)",
    "tor": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:431",
+   "torOrt": "src/modules/datencenter/registerRepository.js:434",
    "eingabe": {
     "id": "dr:q:re:RE-VT2609-9001>kasten:VT2609-B01>weistNach",
     "von": "Geschäftsführung",
@@ -34525,7 +34525,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:dokumentregister_zeiger",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:438"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:441"
      },
      {
       "was": "état final",
@@ -34542,14 +34542,14 @@
      "porte": "dokumentregisterZeigerRepository.zeigerWiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/datencenter/registerRepository.js:438",
+     "zeile": "src/modules/datencenter/registerRepository.js:441",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:dokumentregister_zeiger",
-      "clefQuelle": "src/modules/datencenter/registerRepository.js:438"
+      "clefQuelle": "src/modules/datencenter/registerRepository.js:441"
      },
      "endzustand": "le Zeiger est rouvert une seule fois, avec le motif du premier onglet ; le second, rejoué sur l'état frais, le trouve déjà ouvert et ne change rien"
     }
@@ -35753,9 +35753,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:354)",
+   "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:357)",
    "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
-   "torOrt": "src/modules/datencenter/registerRepository.js:354",
+   "torOrt": "src/modules/datencenter/registerRepository.js:357",
    "eingabe": {
     "eingabe": {
      "wurzel": "dr:q:re:RE-VT2609-9001",

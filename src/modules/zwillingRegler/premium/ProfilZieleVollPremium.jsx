@@ -6,7 +6,7 @@
 //  leviers) ; sur grand écran (≥ 1500 px de carte) une troisième colonne pour les leviers.
 //  Non lu = « nicht gemessen », jamais 0.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { werErledigt } from "../../../lib/werErledigt.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText, GLIEDER } from "../etape4/profilRegelkreis.js";
 import { ordnungGrund } from "../leitstand/ordnungRegel1220.js"; import { schalterAn as schalterAnOrdnung } from "../../../lib/schalterKarte.js";   // lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
@@ -16,7 +16,7 @@ import { zpStunden } from "./zahl.js"; import { STD } from "./zahlen.js"; import
 import { ruheText } from "../messung/ziele.js";   // MESURE (13.12) : seulement quand r.messung (clé zwilling:messung_alles_1213)
 
 const ZIEL = { erreicht: "ok", abweichung: "gefahr", nicht_gemessen: "ungemessen", nicht_messbar: "offen" };
-const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "nicht gemessen", nicht_messbar: "noch nicht messbar" };
+const ZIEL_WORT = { erreicht: "erreicht", nicht_gemessen: "noch ohne Zahl", nicht_messbar: "noch nicht messbar" };
 const ungefaehr = (art) => (art === "geschaetzt" ? "≈ " : "");
 const menge = (x) => (x.stunden != null ? `${ungefaehr(x.stundenArt)}${zpStunden(x.stunden)} ${STD}` : `${x.spaet} ${tt(x.spaet === 1 ? "Fall" : "Fälle")}`);
 const OHNE_ZIEL = "Für diesen Schritt gibt es kein Ziel-Fenster in deinem Menü.";
@@ -48,7 +48,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
         {erst ? (
           <ZpErst titel={`${tt(erst.text)}${erst.anzahl > 1 ? ` (${erst.anzahl})` : ""}`} anker="zwilling.regelkreis.zuerst"
             grund={`${erst.stunden != null ? `${ungefaehr(erst.stundenArt)}${zpStunden(erst.stunden)} ${STD} ${tt("werden frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${erst.anzahl} ${tt(erst.anzahl === 1 ? "Fall" : "Fälle")}`}${grundOrdnung(erst)}`}
-            knopf={<ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt("Jetzt öffnen")}</ZpAktion>} />
+            knopf={erst.aktion && erst.aktion.view && !geh(erst, 0) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(erst.regel)}</span> : <ZpAktion data-geste="regelkreis-aktion" data-regel={erst.regel} onClick={geh(erst, 0)} disabled={!geh(erst, 0)} title={ohne(erst, 0)}>{tt("Jetzt öffnen")}</ZpAktion>} />
         ) : r.alleWahr ? <ZpLeer titel={tt("Alles erledigt — dein Glied hält.")} anker="zwilling.regelkreis.ruhe" />
           : <ZpLeer neutral titel={tt(r.gelesen ? "Keine Aktion offen." : "Deine Liste wird gelesen …")} text={r.gelesen ? tt(r.messung ? ruheText(r) : "Einige Ziele sind noch nicht gemessen.") : ""} />}
         <div className="zp-raster" data-drei="">
@@ -67,7 +67,7 @@ export default function ProfilZieleVollPremium({ drole, r, meta, geh, gesten = n
                 {weiter.map((a, i) => (
                   <ZpZeile key={a.id} rang={i + 2} titel={`${tt(a.text)}${a.anzahl > 1 ? ` (${a.anzahl})` : ""}`}
                     meta={`${a.stunden != null ? `${ungefaehr(a.stundenArt)}${zpStunden(a.stunden)} ${STD} ${tt("frei")}${chiffresLageAn() ? tt(ZIEL_FENSTER) : ""}` : `${a.anzahl} ${tt(a.anzahl === 1 ? "Fall" : "Fälle")}`}${grundOrdnung(a)}`}
-                    rechts={<ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i + 1)} disabled={!geh(a, i + 1)} title={ohne(a, i + 1)}>{tt("Öffnen")}</ZpAktion>} />
+                    rechts={a.aktion && a.aktion.view && !geh(a, i + 1) ? <span className="zp-zeile-meta" data-wer="">{werErledigt(a.regel)}</span> : <ZpAktion art="leise" data-geste="regelkreis-aktion" data-regel={a.regel} onClick={geh(a, i + 1)} disabled={!geh(a, i + 1)} title={ohne(a, i + 1)}>{tt("Öffnen")}</ZpAktion>} />
                 ))}
               </ZpListe>
             ) : <ZpLeer neutral titel={tt(erst ? "Danach nichts weiter offen." : "Nichts weiter offen.")} />}

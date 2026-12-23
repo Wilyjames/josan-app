@@ -2,17 +2,17 @@
  "lot": "abwma2",
  "fichiers": {
   "src/modules/ma-design/MaKopfTor.jsx": {
-   "lignes": 154,
+   "lignes": 161,
    "tranches": [
     [
      1,
      84,
-     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b57c5ce32333216952a8fb50bc0f6fe02958ef12) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
-     154,
-     "Composant MaKopfTor : états locaux (ns, menu, lageBlatt, standBlatt), calcul de phase via heuteSchichten/heuteHauptSchicht, effet de lecture « Nicht stören » (sauté sous nurLesen/viewAs), effet glockePalette(glockeWer) à 0/4/10 s (écrit des avis démo seulement en monde palette DEV, voir paletteKopf.js:29), kopfMenuSetzen, paletteWeltMarkieren, écoute de l'événement MZ_OEFFNEN. Rendu : TeamRestZaehler sous interrupteur, header .mx-top (date/KW ou EntlastenMaGruss, salut prénom, cloche NotificationBell reprise de l'ancien header si saatBereit, bouton avatar « Menü »), feuilles Sheet du menu, de « Deine Lage » et de « Mein Stand ». Pas d'écriture propre au composant ; signal : la cloche est seulement réaffichée. Petite incohérence : glockeWer est recalculé à chaque rendu mais l'effet ne dépend que de werId (eslint-disable)."
+     161,
+     "Composant MaKopfTor : états locaux (ns, menu, lageBlatt, standBlatt), calcul de phase via heuteSchichten/heuteHauptSchicht, effet de lecture « Nicht stören » (sauté sous nurLesen/viewAs), effet glockePalette(glockeWer) à 0/4/10 s (écrit des avis démo seulement en monde palette DEV, voir paletteKopf.js:29), kopfMenuSetzen, paletteWeltMarkieren, écoute de l'événement MZ_OEFFNEN. Rendu : TeamRestZaehler sous interrupteur, header .mx-top (date/KW ou EntlastenMaGruss, salut prénom, cloche NotificationBell reprise de l'ancien header si saatBereit, bouton avatar « Menü »), feuilles Sheet du menu, de « Deine Lage » et de « Mein Stand ». Pas d'écriture propre au composant ; signal : la cloche est seulement réaffichée. Petite incohérence : glockeWer est recalculé à chaque rendu mais l'effet ne dépend que de werId (eslint-disable). · Lignes réancrées le 23.12 (diff depuis b57c5ce32333216952a8fb50bc0f6fe02958ef12) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -212,7 +212,7 @@
     [
      1,
      18,
-     "Patch textuel à appliquer à App.jsx (V-18/V-19) : constantes APP_HEUTE_TUEREN.alt/neu (ajout d'abschnitt à setSchichtZiel, onTeamGruppe(gid) → setTeamZiel + setTab(\"chat\"), onBrett → teamZiel {brett:true}) et appHeuteTuerenAnwenden(text) qui lève si l'ancre n'apparaît pas exactement une fois. Aucune écriture de données (setters d'état UI non persistants dans le texte), aucun profil, aucun signal ; code d'outillage, pas chargé par l'app."
+     "Patch textuel à appliquer à App.jsx (V-18/V-19) : constantes APP_HEUTE_TUEREN.alt/neu (ajout d'abschnitt à setSchichtZiel, onTeamGruppe(gid) → setTeamZiel + setTab(\"chat\"), onBrett → teamZiel {brett:true}) et appHeuteTuerenAnwenden(text) qui lève si l'ancre n'apparaît pas exactement une fois. Aucune écriture de données (setters d'état UI non persistants dans le texte), aucun profil, aucun signal ; code d'outillage, pas chargé par l'app. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -382,12 +382,12 @@
    ]
   },
   "src/modules/ma-profil/ProfilMaquette.jsx": {
-   "lignes": 929,
+   "lignes": 930,
    "tranches": [
     [
      1,
      150,
-     "En-tête (Profil MA palette, logique reprise de MaProfil/MaFahrzeugPanel/MaUnterkunftPanel/MaFahrgemeinschaftPanel, gardes nurLesen/viewAs) et ~45 imports (storage sGet/sSet, files, nachweisStand, nachweisEingangGlocke, push, nichtStoeren, notificationsRepository, fuhrpark, unterkunft, fahrgemeinschaft, profilHilfen, startpunktMeldung, meineMeldungen, profilStil…). Définit WT, tag, glockenMitStand (cloches de l'homme avec état lu, nom du type réclamé, jamais médical), VST, BUERO/NICHT_GESPEICHERT, hook useBuero (matchMedia ≥1024 px), PFS_IC, kleKey, PfIc, WARN, PROTOKOLL, Kopf, puis la signature de ProfilMaquette (l.129, citée D1) et ses premiers états (nurLesenFeld, bad/markBad/klar, sperrHinweis, qn/qd/qf, p1/p2, meineUw, vomServer, meineDok, push). Profil mitarbeiter ; aucune écriture dans la tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "En-tête (Profil MA palette, logique reprise de MaProfil/MaFahrzeugPanel/MaUnterkunftPanel/MaFahrgemeinschaftPanel, gardes nurLesen/viewAs) et ~45 imports (storage sGet/sSet, files, nachweisStand, nachweisEingangGlocke, push, nichtStoeren, notificationsRepository, fuhrpark, unterkunft, fahrgemeinschaft, profilHilfen, startpunktMeldung, meineMeldungen, profilStil…). Définit WT, tag, glockenMitStand (cloches de l'homme avec état lu, nom du type réclamé, jamais médical), VST, BUERO/NICHT_GESPEICHERT, hook useBuero (matchMedia ≥1024 px), PFS_IC, kleKey, PfIc, WARN, PROTOKOLL, Kopf, puis la signature de ProfilMaquette (l.129, citée D1) et ses premiers états (nurLesenFeld, bad/markBad/klar, sperrHinweis, qn/qd/qf, p1/p2, meineUw, vomServer, meineDok, push). Profil mitarbeiter ; aucune écriture dans la tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -432,12 +432,12 @@
     [
      791,
      860,
-     "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Formulaire de Fahrzeug-Anfrage (JosanWahl véhicule hors « stillgelegt » sous fuhrpark:audit_fix_1208, Grund obligatoire, « Abbrechen », « Anfrage senden » → anfrageSenden ; sinon bouton « Fahrzeug anfragen ») ; « Meine Meldungen » Fuhrpark (lecture seule), MeineAbzuege (lecture) ; carte MEINE UNTERKUNFT (Belegung, adresse, contact, Baustelle, MaUnterkunftKommendListe, textarea + « Melden » → problemMelden sous meldenZeigen) ; carte MEINE FAHRGEMEINSCHAFT : calcul par Fahrt (binFahrer, eigeneAbsage, eigenZurueck, planNeu, empfangen, statut affiché, abgesprungen sans motif d'autrui). Pas d'écriture nouvelle (déléguée aux gestes cités) ; profil mitarbeiter. Libellé « Grund (Pflicht) » et placeholders non traduits. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      861,
-     929,
-     "Rendu d'une Fahrgemeinschaft : en-tête, Fahrer/Mitfahrer, Abfahrt, Treffpunkt, messages d'Absage, boutons « ✓ Ich komme » (fgKomme l.871), « ↩ Doch nicht mitfahren » (fgZurueck l.872), « ✗ Kann nicht mitfahren » (fgAbsagen l.873), « Problem melden » (fgMelden) ; Handfahrten en lecture ; « Meine Meldungen » FG ; pied (« Ersteinrichtung ansehen », « 🔀 Profil wechseln », « Abmelden »/« Zurück zur Disposition ») ; aktRef (couture de banc exposant les gestes), sUnters, colonnes A/B ou BUERO_SPALTEN, DateiVorschau et FahrzeugProtokollSheet. Écritures citées D1 ; profil mitarbeiter. La couture aktionen expose les gestes au parent (aucun effet en app : App ne passe rien). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     930,
+     "Rendu d'une Fahrgemeinschaft : en-tête, Fahrer/Mitfahrer, Abfahrt, Treffpunkt, messages d'Absage, boutons « ✓ Ich komme » (fgKomme l.871), « ↩ Doch nicht mitfahren » (fgZurueck l.872), « ✗ Kann nicht mitfahren » (fgAbsagen l.873), « Problem melden » (fgMelden) ; Handfahrten en lecture ; « Meine Meldungen » FG ; pied (« Ersteinrichtung ansehen », « 🔀 Profil wechseln », « Abmelden »/« Zurück zur Disposition ») ; aktRef (couture de banc exposant les gestes), sUnters, colonnes A/B ou BUERO_SPALTEN, DateiVorschau et FahrzeugProtokollSheet. Écritures citées D1 ; profil mitarbeiter. La couture aktionen expose les gestes au parent (aucun effet en app : App ne passe rien). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

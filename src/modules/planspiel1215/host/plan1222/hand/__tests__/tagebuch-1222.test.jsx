@@ -6,6 +6,7 @@ import { objektVon } from "../objekt.js";
 import teil from "../teil.js";
 import HandGesten from "../HandGesten.jsx";
 import { handPlan, handAusfuehren, handZurueck } from "../index.js";
+import { schalterLeserSetzen } from "../../../../../../lib/schalterKarte.js";
 import { falscheWelt, AKTIONEN as A } from "./_falsch.js";
 import { probeStand } from "./_stand.js";
 
@@ -21,6 +22,11 @@ describe("hand — journal et effet réel", () => {
     expect(t[1]).toMatchObject({ titel: "LN eher holen", wer: "Dora Leitung", schritte: "Leistungsnachweis anfordern", wirkung: { art: "besser", satz: expect.stringContaining("100 Std. → 88 Std., also 12 Std. weniger") } }); expect(t[1].wirkung.satz).toContain("Erwartet waren 16 Std. weniger");
     expect(wirkung(log[0], messungAus({ ...probeStand(88), kw: "KW 01" })).satz).toContain("nicht vergleichbar"); expect(wirkung(log[0], null).satz).toContain("nicht gelesen"); expect(wirkung({}, null).satz).toContain("nicht gemessen");
     expect(tagebuchAus(null)).toBe(null); messungMerken(null);
+  });
+  it("C4-PROGNOSE : la case du plan entre dans la ligne du Verlauf seulement clé AN, et sans nom", async () => {
+    const zeile = async (an) => { schalterLeserSetzen(() => (an ? { "planspiel:ville_prognose_1222": "an" } : {})); try { const w = falscheWelt(); const e = await handAusfuehren(await handPlan([A.besetzen || A.ersatz], { porten: w.p, erwartetStunden: 8 }), { ja: true, porten: w.p }); return { e, d: w.ruf.find((r) => r[0] === "verlauf")[1].details }; } finally { schalterLeserSetzen(null); } };
+    const aus = await zeile(false), an = await zeile(true); expect(aus.d.schritte.every((s) => Object.keys(s).join() === "art,stand")).toBe(true);
+    expect(an.d.schritte[0].posten).toMatch(/^KW52\|\d+\|\d+\|\d+$/); expect({ ...an.d, schritte: null }).toEqual({ ...aus.d, schritte: null }); expect(JSON.stringify(an.d)).not.toMatch(/Beispiel|Muster/);
   });
   it("retour partiel : seules les étapes vraiment reprises sont nommées, et ce qui reste est dit", () => {
     const e = { id: "z", ts: "2026-12-22T09:00:00Z", aktion: "szenario_zurueckgenommen", akteur: "Dora Leitung", nachher: "teilweise", details: { titel: "Ausfall", schritte: [{ art: "plan.besetzen", stand: "zurueckgenommen" }, { art: "plan.besetzen", stand: "erledigt" }, { art: "plan.senden", stand: "ausgelassen" }] } };

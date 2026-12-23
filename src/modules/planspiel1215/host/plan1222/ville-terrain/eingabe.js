@@ -65,7 +65,7 @@ export function letzteSchicht({ eins, person, q, k, jetzt }) {
 export function ablaufVon({ person, q, k, jetzt }) {
   const p = q.papiere; if (!p || !Array.isArray(q.weeks)) return undefined;
   const v = k.vorschauFuerPerson({ ...p, weeks: q.weeks, sd: q.sd || null, person, jetzt, horizontTage: 30 }); if (!v) return undefined;
-  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean) }));
+  const liste = v.dossiers.filter((d) => d.stueck && txt(d.stueck.gueltigBis)).map((d) => ({ name: d.stueck.name, bis: d.stueck.gueltigBis, schichtTage: (d.schichten || []).map((x) => x && x.datum).filter(Boolean), sperrt: d.stueck.quelle === "maDokument" }));
   return liste.length || !((v.stand && v.stand.fehlendeQuellen) || []).length ? liste : undefined;
 }
 /** Pourquoi quelque chose n'est pas lu : l'écran que ce profil n'a pas. */
@@ -82,12 +82,15 @@ export function wegMitarbeiter({ person, q, k, jetzt, alle = undefined }) {
   const fahrt = !schicht ? null : !Array.isArray(q.fahrgemeinschaften) ? undefined : fgS ? { binFahrer: !!fgS.binFahrer, abgesagt: !!fgS.abgesagt, fahrer: (fgS.fg && fgS.fg.fahrer && fgS.fg.fahrer.name) || "" } : null;
   const fp = q.fuhrpark && Array.isArray(q.fuhrpark.fahrzeuge) ? q.fuhrpark : null;
   const fz = fp ? (k.meinFahrzeug(fp, maId ? { id: maId, name } : name) || {}).fahrzeug || null : undefined;
+  // A4 23.12 : la voiture du trajet (Fahrgemeinschaft, sinon celle de qui conduit), jugée comme au bureau : TÜV, atelier
+  const fgFahrer = fgS && fgS.fg && fgS.fg.fahrer, planFahrer = team.find((x) => x.auto && !istDiese(x, person));
+  const wagen = schicht && typeof k.wagenDerFahrt === "function" ? k.wagenDerFahrt({ bestand: fp, fg: fgS && fgS.fg, datum, fahrer: schicht.duFaehrst || (fgS && fgS.binFahrer) ? { id: maId, name } : fgFahrer ? { id: fgFahrer.maId, name: fgFahrer.name } : planFahrer ? { id: planFahrer.maId, name: planFahrer.name } : null }) : null;
   const fs = fp && fp.fuehrerscheine ? k.fuehrerscheinStatus(fp.fuehrerscheine[maId], new Date(`${datum}T12:00:00`)) : undefined;
   const uk = Array.isArray(q.unterkuenfte) ? k.maUnterkunftAm(q.unterkuenfte, maId || name, datum) : undefined;
   const ablauf = ablaufVon({ person: { name, maId }, q, k, jetzt }), blk = e ? ((e.woche.blocks || [])[e.block] || {}) : {};
   const wer = { person: { name, maId }, weeks: q.weeks, sd: q.sd || null, jetzt }, frage = (f, x) => { try { return typeof f === "function" ? f(x) : undefined; } catch { return undefined; } };
   const unterschreiben = frage(q.unterschriften, wer), aushaenge = frage(q.aushaenge, { ...wer, sakra: sakraEinsaetze(eins, person).length > 0 });
-  const kette = maKette({ schicht, fahrt, heute,
+  const kette = maKette({ schicht, fahrt, wagen, heute,
     fahrzeug: fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null, fuehrerschein: fs,
     unterkunft: uk === undefined ? undefined : uk ? { name: (uk.unterkunft && uk.unterkunft.name) || "", bis: uk.belegung && uk.belegung.bis } : null,
     material: e ? (Array.isArray(blk.mat) ? blk.mat : []).filter((m) => m && +m.tag === e.tag && txt(m.name)).map((m) => ({ name: m.name, menge: Number(m.menge) || null })) : [],
@@ -118,7 +121,7 @@ export function lnStatus(ln, e, k, jetzt) {
   const rec = k.lnRecMitInhalt(ln[key]) || (deckt && deckt.rec) || null;
   if (!rec && k.lnGrund(e, { datum: dd, jetzt })) return null;
   const status = k.mapStatus(rec, !!e.ln);
-  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "" };
+  return { status, motiv: status === "abgelehnt" ? txt(rec && rec.motiv) : "", ...(status === "abgelehnt" && txt(rec && rec.note) ? { note: txt(rec.note) } : {}) };
 }
 const OFFEN = new Set(["angefordert", "abgelehnt"]);
 /** Les Schichten dont cette personne porte le Nachweis (Sakra ou BÜP désigné). */

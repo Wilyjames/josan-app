@@ -86,6 +86,19 @@ export const ZIELE = Object.freeze({
     z("zeitraum", "Archiv nach Zeitraum", "archiv", [g("leistungsnachweise.archiv"), A("ln-postfach.sicht-zeitraum")]),
     z("deckung", "Woche abschließen", "archiv", [g("leistungsnachweise.archiv"), A("ln-postfach.sicht-deckung")]),
   ]),
+  // LnVersandSchirm.jsx est épinglé à l'octet : ses onglets se visent par leur place (Absender, Empfänger, Standardnachricht, Zeitplan, Verlauf)
+  projekt: Object.freeze([
+    z("vorlage", "Versand-Einstellung wählen", "lnversand", [g("projekt.lnversand"), `${A("ln-versand")} .jw-knopf[aria-expanded]`]),
+    z("nachricht", "Nachricht für Leistungsnachweise", "lnversand", [g("projekt.lnversand"), `${A("ln-versand")} .pa2-reit:nth-of-type(3)`]),
+    z("zeitplan", "Wann Nachweise verschickt werden", "lnversand", [g("projekt.lnversand"), `${A("ln-versand")} .pa2-reit:nth-of-type(4)`]),
+    z("empfaenger", "Wer Nachweise bekommt", "lnversand", [g("projekt.lnversand"), `${A("ln-versand")} .pa2-reit:nth-of-type(2)`]),
+  ]),
+  personal: Object.freeze([
+    z("bestaetigung", "Bestätigungen einer Person", "bestaetigungen", [g("personal.bestaetigungen"), '[data-testid="bestaetigungen-ma"]']),
+  ]),
+  lohn: Object.freeze([
+    z("datev", "Personalnummern aus DATEV", "loehne", [g("lohn.loehne"), '[data-testid="pnr-uebernahme-oeffnen"]']),
+  ]),
 });
 
 /** Les lignes d'une Zentrale : seulement celles dont ce profil a déjà l'onglet. */

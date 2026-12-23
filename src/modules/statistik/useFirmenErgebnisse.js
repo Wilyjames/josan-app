@@ -15,11 +15,11 @@ import { useStatistik } from "./hooks.js";
 import { useFirmenQuellen } from "./firmenQuellen.js";
 import { LOHNKOSTEN_QK, lohnkostenRepository, lohnkostenServerAn, lohnkostenLaden, serverMonate } from "./lohnkosten.js";   // ST-12 (41)
 import { useLohnPforte } from "./lohnPforte.js";   // LAUF 4 · R2 : la porte de la paie
-import { firmenErgebnisse, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { geldPlatz } from "./geldGeteilt1223.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
+import { firmenErgebnisse, firmenErgebnisseSchritte, ohneLohnKeinGewinn } from "./firmenkosten.js"; import { buildGeld } from "../../lib/geld.js"; import { geldPlatz, reihePlatz, useInSchritten } from "./geldGeteilt1223.js"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../ln/erloesSchicht.js"; import { useRechnregEineQuelle } from "../ln/useRechnregEineQuelle1213.js"; import { erloesSchichtRepository } from "../ln/erloesSchichtRepository.js";   // QCM A1 (K1-ERLOES)
 
 const ankerText = (a) => (a instanceof Date ? a.toISOString() : String(a || ""));
 
-export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden = [], befund = null }) {   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte l'a
+export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg: regRoh, ist, perioden = [], befund = null }) { const rechnreg = useRechnregEineQuelle(regRoh);   // LAUF 4 · R2 : `befund` (Zeitbefund) quand l'hôte l'a
   const st = useStatistik(); const lohnZaehlt = useLohnPforte(data);
   const fkQ = useFirmenQuellen();
   const lkServer = lohnkostenServerAn(); const lkMonate = lkServer ? serverMonate(perioden) : []; const lkQ = useQuery(lkServer ? { queryKey: [...LOHNKOSTEN_QK, "server", lkMonate.join(",")], queryFn: () => lohnkostenLaden(lkMonate, { an: true }) } : { queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() }); const ezQ = useQuery({ queryKey: ERLOES_SCHICHT_QK, queryFn: () => erloesSchichtRepository.list() });   // ST-12 (41) : EIN → les mois regardés viennent de la fonction serveur (clé à part, sous LOHNKOSTEN_QK) ; AUS → comme avant
@@ -35,13 +35,13 @@ export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden
   // Une semaine de plus au Cockpit ou une écriture du Statistiker ne le rejoue plus (mesuré, 19 008 Einsätze : 3,4 s).
   // Le reste est `firmenErgebnisse`, qui reçoit ce `geld` au lieu de le refaire.
   const rechenbar = !unterwegs && !!data && !!data.weeks && data.weeks.length > 0 && (perioden || []).length > 0;
-  const merken = ergebnisGemerktAn(); const eingaben = useMemo(() => [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st, fkQ.data, lkQ.data, schluessel], [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st, fkQ.data, lkQ.data, schluessel]); const schonDa = merken && rechenbar && ergebnisStelle(eingaben) >= 0; const geld = useMemo(() => {   // ST-08 (41) : EIN → geld fait seulement si le résultat de CES entrées manque
-    if (!rechenbar || schonDa) return null;
-    try { return geldPlatz([data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data], () => buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), planGemerkt: true })); }   // LAUF 4 · R2 · QCM A1 (K1-ERLOES)
+  const merken = ergebnisGemerktAn(); const eingaben = useMemo(() => [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st, fkQ.data, lkQ.data, schluessel], [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data, st, fkQ.data, lkQ.data, schluessel]); const schonDa = merken && rechenbar && ergebnisStelle(eingaben) >= 0; const geldRechnen = () => geldPlatz([data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data], () => buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(ezQ.data), planGemerkt: true })); const da = useInSchritten(rechenbar && !schonDa, reihePlatz, eingaben, function* () { const g = geldRechnen(); yield; return ohneLohnKeinGewinn(yield* firmenErgebnisseSchritte({ data, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, perioden, befund, geld: g })); }); const geld = useMemo(() => {   // 23.12 : en étapes (perf:app_tempo_1223), null comme pendant une lecture   // ST-08 (41) : EIN → geld fait seulement si le résultat de CES entrées manque
+    if (!rechenbar || schonDa || !da || reihePlatz.hat(eingaben)) return null;
+    try { return geldRechnen(); }   // LAUF 4 · R2 · QCM A1 (K1-ERLOES)
     catch (e) { console.warn("[statistik] firmenErgebnisse", e); return null; }
-  }, [rechenbar, schonDa, data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data]);
+  }, [rechenbar, schonDa, da, data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, ezQ.data]); // eslint-disable-line react-hooks/exhaustive-deps
   return useMemo(() => {
-    if (!rechenbar) return null; const rechne = () => { if (!geld) return { ok: false, wert: null };   // ST-08 (41) : le même calcul, rendu { ok, wert } pour la mémoire
+    if (!rechenbar || !da) return null; const rechne = () => { if (reihePlatz.hat(eingaben)) return { ok: true, wert: reihePlatz(eingaben, null) }; if (!geld) return { ok: false, wert: null };   // ST-08 (41) : le même calcul, rendu { ok, wert } pour la mémoire
     try {
       // R3.3 : sans Lohn (ni taux ni agrégat déposé), pas de Gewinn affiché — il serait trop haut.
       return { ok: true, wert: ohneLohnKeinGewinn(firmenErgebnisse({ data, ist, st, quellen: fkQ.data, lohnAgregate: lkQ.data, perioden, befund, geld })) };
@@ -49,7 +49,7 @@ export function useFirmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, perioden
       console.warn("[statistik] firmenErgebnisse", e);
       return { ok: false, wert: null };
     } }; return merken ? ergebnisGemerkt(eingaben, rechne) : rechne().wert;   // AUS : un calcul par montage, comme avant
-  }, [rechenbar, merken, eingaben, geld, data, ist, befund, st, fkQ.data, lkQ.data, schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [rechenbar, da, merken, eingaben, geld, data, ist, befund, st, fkQ.data, lkQ.data, schluessel]); // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 // ============================================================

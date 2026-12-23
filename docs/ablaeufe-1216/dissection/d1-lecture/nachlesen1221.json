@@ -455,6 +455,66 @@
      "Neuf, lu en entier le 23.12 : les raisons d'un signe de la carte : qui, quoi, ce qui manque ; pur."
     ]
    ]
+  },
+  "src/modules/zwillingRegler/leitstand/lageKlar1223.js": {
+   "lignes": 99,
+   "tranches": [
+    [
+     1,
+     99,
+     "Neuf, lu en entier le 23.12 : la raison d'un maillon sans heure (attend, non chargé, à venir) et sa phrase ; pur, aucun import."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstand/lagePlan1223.js": {
+   "lignes": 40,
+   "tranches": [
+    [
+     1,
+     40,
+     "Neuf, lu en entier le 23.12 : ce que le Wochenplan sait d'une période vide et d'une Baustelle sans bilan ; lecture seule, pur."
+    ]
+   ]
+  },
+  "src/modules/zwillingRegler/leitstandPremium/KetteKlar.jsx": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Neuf, lu en entier le 23.12 : les phrases de la Kette et ses boutons « Öffnen » / « Wochenplan öffnen » : ils changent de page (onGehZu), aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/PlanWirkungStill.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Neuf, lu en entier le 23.12 : la Wirkung sans effet en une ligne ; « Rückgängig » passe par planWirkung.js, comme le grand bandeau."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/ohneFolgen.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Neuf, lu en entier le 23.12 : rien ne bouge et tout est lu ? ; pur."
+    ]
+   ]
+  },
+  "src/modules/maHeute/ohneAbwesenheit.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Neuf, lu en entier le 23.12 : retire de la liste les jours où la personne est absente ; pur."
+    ]
+   ]
   }
  },
  "manques": [],

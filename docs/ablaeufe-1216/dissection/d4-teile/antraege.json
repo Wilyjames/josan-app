@@ -377,7 +377,7 @@
     [
      1,
      144,
-     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "CheckinBlock : liste les Schichten du MA de la semaine (weekEinsaetze, nom, schichtFindetStatt), lit ses lignes ma_checkin_status (eigeneStatusLesen) ; « 📍 Ich bin vor Ort » (l.118) → check → sa.checkinBuchen (l.76, KV) PUIS statusMelden « vorort » (l.79 → RPC ma_status_melden) ; boutons Unterwegs / Feierabend (l.122) → statusMelden seul. Verrou anti double appui sous auditFix1208 (Set unterwegs, .delete l.72 en mémoire). Check-in seulement le jour de la Schicht (checkinTagFehler) ; nurLesen bloque tout. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici."
     ],
     [
      145,
@@ -437,7 +437,7 @@
     [
      1,
      124,
-     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture."
+     "Carte d'impact calculé au bureau (clé n3:q2_reste_1213) : Schicht touchée, heures du plan, couverture avant/après, remplaçants classés, conséquences (lit, Einweisung, matériel) ; Vorschuss : « keine Schicht betroffen ». Lecture seule (useEinreichenImpakt), aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -457,7 +457,7 @@
     [
      1,
      124,
-     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture."
+     "Pur : eigeneZelle, deckungNachTausch (Sollbesetzung avant/après via sollAbgleich), deckungSatz, einreichenImpakt (Schicht, heures schichtStunden, couverture, remplaçants, conséquences wechselFolgen ; Vorschuss sans calcul ; santé exclue), ersatzOhne, kopfTon. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -477,7 +477,7 @@
     [
      1,
      215,
-     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     "Règle pure du Tausch vérifié (clé n3:q2_reste_1213 via readFromKarte) : geforderteCodes / gehalteneCodes, tauschSchichtLesen (fonction de la case, date, Einweisung Pflicht), tauschPruefen (a) fonction du collègue (funktionenVon), (b) Nachweis échu ce jour (expiredCerts), (c) Einweisung à confirmer ; zusageFehler / genehmigenFehler. Aucune écriture — c'est la donnée d'une règle automatique de décision. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -607,7 +607,7 @@
     [
      1,
      48,
-     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     "Verbandbuch (Verwaltung vue medizinisch, Lohn segment Büro) : lecture verbandbuch_lesen (l.20 ; 42501 → rien affiché) ; geste (l.17) → arbeitsunfallRepository.bearbeiten (RPC verbandbuch_bearbeiten) puis nkNachBearbeitung (Nichtkonformität sous arbeitsunfall:nk_auto_1130) ; export PDF (verbandbuchPdf, téléchargement) ; colonne Stand sous arbeitsunfall:bearbeitung_1130. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
@@ -2462,7 +2462,7 @@
    "endSignal": "statut « umgesetzt » (src/modules/antraege/repository.js:748) et plan écrit (src/legacy/App.jsx:5049)",
    "schutz": [
     {
-     "ou": "src/modules/autopilotPlanung/tauschAuto.js:21",
+     "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
      "plafond": "TAUSCH_AUTO_FREIGEGEBEN = false",
      "quoi": "l'inscription automatique reste éteinte même sous autopilote niveau 4"
     }
@@ -2516,7 +2516,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:27) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
+      "daten": "tauschAutoBereit (src/modules/autopilotPlanung/tauschAuto.js:32) : genehmigt, Schicht datée ≥ aujourd'hui, droit kannBearbeiten",
       "schwelle": "autopilotDarf('plan', 4)",
       "sichtbar": "toast « Tausch automatisch im Plan eingetragen », trace autopilot_planung_melden, cloches tausch_umgesetzt",
       "zurueck": "fehlt (aucune porte pour défaire un Tausch inscrit, src/modules/antraege/repository.js:1389)"
@@ -3597,7 +3597,7 @@
    "quoi": "antragLoeschen n'a aucun appelant (seul hooks.js:45 l'expose) : la corbeille et antragWiederherstellen ne servent jamais."
   },
   {
-   "ou": "src/modules/autopilotPlanung/tauschAuto.js:21",
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
    "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false : l'inscription automatique du Tausch est lue sous niveau 4 mais coupée en dur."
   },
   {
@@ -3882,7 +3882,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "gelesen ohne Wirkung",
-   "brancher": "décision de la propriétaire puis TAUSCH_AUTO_FREIGEGEBEN = true (src/modules/autopilotPlanung/tauschAuto.js:21)"
+   "brancher": "décision de la propriétaire puis TAUSCH_AUTO_FREIGEGEBEN = true (src/modules/autopilotPlanung/tauschAuto.js:23)"
   },
   {
    "ablauf": "D4.antraege.tauschEntscheiden",
@@ -4251,7 +4251,7 @@
  ],
  "schutz": [
   {
-   "ou": "src/modules/autopilotPlanung/tauschAuto.js:21",
+   "ou": "src/modules/autopilotPlanung/tauschAuto.js:23",
    "plafond": "Tausch auto 0",
    "quoi": "TAUSCH_AUTO_FREIGEGEBEN = false"
   }

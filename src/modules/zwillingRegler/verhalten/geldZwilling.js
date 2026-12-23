@@ -135,7 +135,7 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     let ton = "ok", grund;
     if (x.satz != null && x.pt > 0 && genug && med > 0 && x.satz > 2 * med) { ton = "rot"; grund = `${eur0(x.satz)} je Einsatztag — mehr als doppelt so viel wie der Schnitt (${eur0(med)})`; }
     else if (x.letzte > 0 && x.pt === 0) { ton = "orange"; grund = `Kosten laufen weiter (${eur0(x.letzte)} in 14 Tagen), aber kein Einsatztag geplant`; }
-    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.gem > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch nicht gemessen — keine Prognose"; }
+    else if (x.pt > 0 && x.satz == null) { ton = "info"; grund = x.gem > 0 ? "Kosten ohne gemessenen Einsatztag — keine Prognose" : "Noch keine Kosten gebucht — Kosten mit dieser Baustelle erfassen, dann kommt die Prognose"; }
     else if (x.satz != null) grund = `Prognose aus ${eur0(x.satz)} je Einsatztag × ${x.pt} ${x.pt === 1 ? "geplanter Tag" : "geplante Tage"}`;
     else grund = "Kein Einsatztag geplant — keine Prognose";
     if (ton === "rot" || ton === "orange") auffaellig += 1;
@@ -145,15 +145,18 @@ export function kostenBefund({ posten = [], einsaetze = [], heute = "", von = ""
     };
   }));
   const gem = liste.reduce((s, x) => s + x.gem, 0), prog = liste.reduce((s, x) => s + (x.prog || 0), 0);
+  // C2 23.12 : keine Baustelle mit Prognose = « noch nicht möglich », kein falsches « 0 € » (dieselben Worte wie fzKostenBefund)
+  const geplant = liste.filter((x) => x.pt > 0), mitProg = geplant.filter((x) => x.prog != null).length, ohneProg = geplant.length > 0 && !mitProg;
+  const teilProg = mitProg > 0 && mitProg < geplant.length ? ` (${mitProg} von ${geplant.length} Baustellen)` : "";
   return {
-    titel: auffaellig ? `${auffaellig} Baustelle${auffaellig === 1 ? "" : "n"} mit auffälligen Kosten` : `Kosten je Baustelle: ${eur0(gem)} gemessen, ${eur0(prog)} vorhergesagt`,
+    titel: auffaellig ? `${auffaellig} Baustelle${auffaellig === 1 ? "" : "n"} mit auffälligen Kosten` : `Kosten je Baustelle: ${eur0(gem)} gemessen, ${ohneProg ? "Prognose noch nicht möglich" : `${eur0(prog)} vorhergesagt${teilProg}`}`,
     ruhig: !liste.length,
     ruhigText: "Keine Kosten mit Baustelle gemessen und kein Einsatztag geplant",
     ruhigSub: "Sobald eine Position eine Baustelle nennt, erscheint hier ihre Prognose.",
     sub: `Gemessen ${kurz(von)}–${kurz(heute)} (${quelle}). Prognose aus den gemessenen Kosten je Einsatztag × den geplanten Einsatztagen der nächsten 8 Wochen.`,
     zahlen: [
       { n: eur0(gem), text: "gemessen", ton: "info" },
-      { n: eur0(prog), text: "Prognose 8 Wochen", ton: "info" },
+      { n: ohneProg ? "–" : eur0(prog), text: ohneProg ? "Prognose 8 Wochen — nicht gemessen" : `Prognose 8 Wochen${teilProg}`, ton: "info" },
       { n: auffaellig, text: "auffällig", ton: auffaellig ? "rot" : "ok" },
     ],
     zeilen,
@@ -196,7 +199,7 @@ export function wirtschaftBefund({ zeilen = [], einsaetze = [], heute = "", von 
     if (pt > 0 && prog != null && prog < 0 && !z.lohnkostenFehlen) { ton = "rot"; minus += 1; grund = `Prognose: ${eur0(prog)} in 8 Wochen (${pt} ${pt === 1 ? "geplanter Tag" : "geplante Tage"})`; }
     else if (pt > 0 && erloes <= 0 && kosten > 0) { ton = "orange"; grund = "Kosten laufen, kein Erlös zugeordnet — keine Prognose"; }
     else if (pt > 0 && z.lohnkostenFehlen) { ton = "info"; grund = "Lohn nicht hinterlegt — Prognose wäre zu hoch"; }
-    else if (pt > 0 && !mt) { ton = "info"; grund = "Noch nicht gemessen — keine Prognose"; }
+    else if (pt > 0 && !mt) { ton = "info"; grund = "Noch kein Einsatztag gelaufen — die Prognose kommt nach dem ersten"; }
     else if (prog != null) grund = `Prognose ${eur0(prog)} · Marge ${prozent(progMarge)}`;
     else grund = pt ? "Keine Prognose" : "Kein Einsatztag geplant";
     return {

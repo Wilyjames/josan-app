@@ -1,0 +1,15 @@
+/* „Einstellungen auf einer Seite“ (einseite.js) */
+.eseite{margin-top:var(--a3)}.eseite section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:0 var(--a3);padding:var(--a3) 0;border-top:1px solid #ffffff14}
+.eseite h3{grid-column:1/-1;margin:0;font-size:15px;line-height:22px;font-weight:600}
+#fenster .eseite button{display:block;min-height:48px;margin:0;padding:6px 0;border:0;background:none;color:var(--txt);text-align:left;cursor:pointer;min-width:0}
+.eseite small,.eseite b,.eseite em{display:block;overflow-wrap:break-word}.eseite small,.eseite em{font-size:12.5px;line-height:18px;font-style:normal;font-weight:400;color:var(--txt2)}.eseite b{font-size:14px;line-height:20px;font-weight:500;color:var(--t,var(--txt))}
+#fenster .eseite button[disabled]{cursor:default;opacity:1}.eseite button:not([disabled]):hover b{text-decoration:underline;text-underline-offset:3px}.eseite button:focus-visible{outline:2px solid var(--mode);outline-offset:2px;border-radius:var(--r1)}
+@media (min-width:900px){.eseite section{grid-template-columns:minmax(0,1.5fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.2fr);align-items:start}}
+#fenster .fadl.eskz{grid-template-columns:auto minmax(0,1fr) auto}.eskz strong{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--txt)}
+/* Legende: ein flaches Zeichen (Plan) wird unten nicht abgeschnitten */
+.lz svg{overflow:visible}
+/* Ziel im Vergleich, Darf er das? (pruefgang.js) */
+.pgv{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 var(--a3);padding:10px 0 14px}.pgv b,.pgv small{display:block}.pgv b{font-size:14px;line-height:20px;font-weight:500}.pgv small{font-size:12.5px;line-height:18px;color:var(--txt2)}
+.pgv strong{font-size:20px;line-height:28px;font-weight:600;font-variant-numeric:tabular-nums}.pgv i{position:absolute;left:0;right:0;bottom:4px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--t) var(--p),#ffffff12 var(--p))}
+.pge b{color:var(--t)}.pgl{margin:var(--a3) 0;padding:0;list-style:none;counter-reset:pg}.pgl li{position:relative;counter-increment:pg;padding:0 0 14px 40px}.pgl li::before{content:counter(pg);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--t);font-size:13px;line-height:26px;font-weight:600;text-align:center;color:var(--txt)}
+.pgl li:not(:last-child)::after{content:"";position:absolute;left:12px;top:30px;bottom:4px;width:2px;background:#ffffff1c}.pgl b{display:block;font-size:14px;line-height:24px;font-weight:600}.pgl span{display:block;font-size:14px;line-height:20px;color:var(--txt2)}

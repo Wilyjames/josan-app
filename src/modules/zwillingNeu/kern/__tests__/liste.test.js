@@ -24,6 +24,17 @@ describe("die Form", () => {
     const P = Object.keys(DROLE_LABEL); expect(P.length).toBe(15);
     for (const p of [...P, "mitarbeiter"]) { const r = wasLiegtBei({ profil: p, teile: {}, jetzt }); expect(r.eintraege).toEqual([]); expect(r.zahlen.offen).toBe(null); expect(r.nichtGelesen.length).toBeGreaterThan(0); }
   });
+  it("nie ein Code und nie seine Nummer: « ein Helfer fällt aus », « ein Sicherungsposten fehlt »", () => {
+    const x = (id, titel, mehr = {}) => ({ id, sorte: "Stelle unbesetzt", zustaendig: "einsatzleiter", zustand: "blockiert", baustelle: "Musterstadt", fristIso: "2030-01-10T06:00", titel, was: "Verlangt ist eine 100 SI, eingeteilt ist niemand.", ...mehr });
+    const F = [x("a", "Musterstadt: eine 200 HELFER fällt aus"), x("b", "Musterstadt: eine 100 SI fehlt", { lage: { warum: "Es fehlt: 1 × 150 SA.", fehlt: [] } }), x("c", "Musterstadt: zwei 200 HELFER fallen aus"), x("d", "Musterstadt: eine 425 WS HFE fehlt")], T = (p, D) => wasLiegtBei({ profil: p, jetzt, teile: { FAELLE: { faelle: F, nichtGelesen: [] }, DRAN: D } });
+    const r = T("einsatzleiter"), was = Object.fromEntries(r.eintraege.map((e) => [e.id, e.was]));
+    expect(was).toEqual({ a: "Musterstadt: ein Helfer fällt aus", b: "Musterstadt: ein Sicherungsposten fehlt", c: "Musterstadt: zwei Helfer fallen aus", d: "Musterstadt: ein Weichenschließer / HFE fehlt" });
+    expect(r.eintraege[0].warum).toBe("Verlangt ist eine Person als Sicherungsposten, eingeteilt ist niemand."); expect(r.eintraege.find((e) => e.id === "b").lage.warum).toBe("Es fehlt: 1 × Sakra."); expect(JSON.stringify([...r.eintraege, ...r.danach])).not.toMatch(/HELFER|100 SI|150 SA|WS HFE/);
+  });
+  it("auch der Ort nennt keinen Code", () => {
+    const r = wasLiegtBei({ profil: "einsatzleiter", jetzt, teile: { FAELLE: { faelle: [{ id: "a", sorte: "Stelle unbesetzt", zustaendig: "einsatzleiter", zustand: "offen", baustelle: "Projekt Muster · Funktion 200 HELFER", titel: "x" }], nichtGelesen: [] } } });
+    expect(r.eintraege[0].wo).toBe("Projekt Muster · Funktion Helfer");
+  });
   it("ohne Uhrzeit wird nichts geraten", () => { expect(() => wasLiegtBei({ profil: "qm", teile })).toThrow(/jetzt/); });
 });
 
@@ -196,6 +207,7 @@ describe("Worte, Ziele, Zeit, Schlüssel", () => {
     for (const w of Object.values(WORTE)) expect(`${w.thema} ${w.was} ${w.folge} ${w.geste}`).not.toMatch(/[;—]|Netz|Radar|Kompass|Eskalation/);
   });
   it("der Knopf öffnet die Schicht selbst", () => {
+    expect(zielVon({ regel: "nachweis_laeuft_ab", tag: "2027-01-04" }, "teamleiter").pfad).toBe("/plan/kw1-2027");   // une Schicht de la semaine prochaine n'ouvre pas la semaine en cours
     expect(zielVon({ regel: "schicht_problem", sid: "07.01-13.01.30_3_3_0", tag: "2030-01-10" }, "einsatzleiter").pfad).toMatch(/^\/plan\/kw0?2-2030\/kasten-3$/);
     expect(zielAusGeste({ ziel: "/?ort=%2Ffzzuord" }).view).toBe("fzzuord"); expect(zielAusGeste({ ziel: "https://x.invalid/?ort=//boese" })).toBe(null); expect(zielAusGeste(null)).toBe(null);
   });

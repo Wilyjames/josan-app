@@ -49,6 +49,7 @@ const formen = async () => q("select p.proname, l.lanname, p.provolatile, p.pros
 
 beforeAll(async () => {
   db = (await weltBauen({ log: () => {} })).db;
+  for (const m of ["20261223520300_verlauf_personendaten_ohne_wert_1223"]) await db.exec(lies(`supabase/rollback/${m}_inverse.sql`));   // A3 23.12 : en production 624000 passe AVANT celle-là ; le numéro la range avant. Le banc juge l'ordre de la production.
   await db.exec(INV);
   BASIS = (await q("select value from public.app_config where key = 'read_from'"))[0].value;
   MASKEN = [...new Set((await q("select prosrc from pg_proc where proname in ('verlauf_lohnsatz_maske_an', 'verlauf_austritt_satz_maske_an')")).flatMap((r) => [...r.prosrc.matchAll(/->>\s*'([^']+)'/g)].map((m) => m[1])))];

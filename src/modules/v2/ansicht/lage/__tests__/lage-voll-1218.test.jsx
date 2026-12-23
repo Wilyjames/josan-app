@@ -63,10 +63,10 @@ describe("① modèle", () => {
     const l = einsatzListe(v, { jetzt: KOPIE_JETZT + 4 * 60 - 30 });
     expect(l.gruppen.flatMap((g) => g.eintraege).every((x) => /unumkehrbar/.test(x.regel))).toBe(true);
   });
-  it("volet de décision : site, plage, rôle en défaut, temps restant, titulaire « nicht gelesen » (aucune source dans l'app)", () => {
+  it("volet de décision : site, plage, rôle en défaut, temps restant, titulaire « noch nicht benannt » (aucune source dans l'app)", () => {
     const b = kopieVerdikte().find((x) => x.baustelle === "B");
     const e = entscheidung(b, { jetzt: KOPIE_JETZT });
-    expect(e).toMatchObject({ ort: "B", zeit: "Mo 14.12., 22–6 Uhr", rolle: "1 × SA", frist: "noch 4 Std. bis Schichtbeginn", zustaendig: "nicht gelesen" });
+    expect(e).toMatchObject({ ort: "B", zeit: "Mo 14.12., 22–6 Uhr", rolle: "1 × SA", frist: "noch 4 Std. bis Schichtbeginn", zustaendig: "noch nicht benannt" });   // LAGE KLAR 23.12
     expect(entscheidung(b, { jetzt: KOPIE_JETZT + 300 }).frist).toBe("Schicht läuft");
     expect(entscheidung(b, { jetzt: KOPIE_JETZT + 2000 }).frist).toBe("Schicht vorbei");
     expect(entscheidung({ id: "x", zustand: "bereit" }, { jetzt: 1 }).frist).toBe("nicht gelesen");
@@ -173,7 +173,7 @@ describe("④ clé AN", () => {
 
 describe("⑤ gardes", () => {
   const D = "src/modules/v2/ansicht/lage";
-  const dateien = fs.readdirSync(path.join(WURZEL, D)).filter((f) => /\.(jsx?|mjs)$/.test(f)).map((f) => `${D}/${f}`);
+  const dateien = fs.readdirSync(path.join(WURZEL, D)).filter((f) => /^[^.].*\.(jsx?|mjs)$/.test(f)).map((f) => `${D}/${f}`);
   it("V2LageKopf.jsx : ligne existante complétée, aucune ligne ajoutée ; Leitstand.jsx à l'octet", () => {
     expect(lies("src/modules/v2/ansicht/V2LageKopf.jsx").split("\n").length).toBe(basis("src/modules/v2/ansicht/V2LageKopf.jsx").split("\n").length);
     expect(ohneErgaenzungen(lies("src/modules/zwillingRegler/leitstand/Leitstand.jsx"))).toBe(basis("src/modules/zwillingRegler/leitstand/Leitstand.jsx"));

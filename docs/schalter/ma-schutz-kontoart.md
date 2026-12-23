@@ -30,3 +30,6 @@ Contrôle à l'écran (local seulement) : écran Droits, colonne Mitarbeiter : c
 update public.app_config set value = value || '{"ma:schutz_kontoart":"an"}'::jsonb where key = 'read_from' returning value->>'ma:schutz_kontoart' as v;   -- AN
 update public.app_config set value = value - 'ma:schutz_kontoart' where key = 'read_from';                                                          -- retour
 ```
+
+## Depuis le 23.12.2026 (C1, 20261223150600)
+La garde des documents signés ne dépend plus des lignes de `role_permissions`. Le droit `ln.sakra_aendern` n'est donné à personne : le Chef l'a refusé le 23.12.2026 (20:26) ; la migration `20261223150700` est retirée et ne sera pas posée.

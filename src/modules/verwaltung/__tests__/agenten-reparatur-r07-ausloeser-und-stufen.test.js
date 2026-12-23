@@ -25,7 +25,7 @@ import { verwaltungRepository } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { laeuftAbListe, warnStufe } from "../logic.js";
 
-const MA = [{ id: "P-REP7-ma", name: "P-REP7, Max" }];
+const MA = [{ id: "P-REP7-ma", name: "P-REP7, Max", funktionen: ["100 SI"] }];
 const VERW = { art: "dispo", drole: "verwaltung" };
 // Le magasin des notifications porte un semis de demo et survit d'un `it()` a
 // l'autre : on ne compte JAMAIS « toutes les cloches », on compte celles de CE

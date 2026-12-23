@@ -70,7 +70,7 @@ describe("A21 · la Vernetzung plafonne à 4 : voulu (le niveau 5 n'existe pas c
   const GESTEN = quelle("../../../../lib/vernetzung/gesten.js");
   const MIG = quelle("../../../../../supabase/migrations/20261217120400_vernetzung_auftraege.sql");
   it("le client plafonne à 4 et n'a aucun effet de niveau 5", () => {
-    expect(AUS).toContain("const stufe = Math.min(r.wirksam, deckel, 4);");
+    expect(AUS).toContain("const stufe = Math.min(r.wirksam, deckel, g.vierAugen ? 3 : 4);");   // quatre yeux : au plus 3, jamais au-dessus de 4
     expect(AUS).toContain('const EFFEKT = Object.freeze({ 2: "vorschlag", 3: "wartet_ja", 4: "einspruch_frist" });');
     expect(GESTEN).toMatch(/Stufe 5 : V12 seulement/);
   });

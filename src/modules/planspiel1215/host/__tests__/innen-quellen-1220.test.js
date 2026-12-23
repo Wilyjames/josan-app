@@ -81,7 +81,8 @@ describe("fix:planspiel_innen_quellen_1220", () => {
     expect(r.modell.stand.quellen.fahrzeuge).toBe("gelesen");
     expect(Object.keys(r.modell.stand.gelesenAm || {})).toContain("leitstand");
     const q = await innenQuellenJe("kraftstoff", basis(), { an: nur(QUELLEN_1220_SCHALTER, INNEN_QUELLEN_SCHALTER), rechte: ["fuel"], mod: { ANSICHTEN: ["fuel"] }, jetzt: () => "2026-12-20T06:00:00.000Z", je1220: J });
-    expect(q.quellenAm).toEqual({ leitstand: "2026-12-20T06:00:00.000Z", fahrzeuge: "2026-12-20T06:00:00.000Z" });
+    expect(q.quellenAm).toEqual({ leitstand: "2026-12-20T06:00:00.000Z", fahrzeuge: "2026-12-20T06:00:00.000Z", buchung: "2026-12-20T06:00:00.000Z" });
+    expect(q.buchung).toEqual({ zu: true });   // sans profil, aucun droit : rien n'est demandé (host/innenBuchung1223.js)
     expect(q.fahrzeuge).toEqual(FAHRZEUGE);
     expect([...new Set(D.aufrufe)].sort()).toEqual(["fahrzeuge", "leitstand"]);   // seulement les deux lectures, rien d'autre
   });

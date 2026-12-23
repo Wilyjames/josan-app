@@ -21,7 +21,7 @@ import { clean, prozent } from "../../../lib/format.js";
 // rapports des Abteilungen exactement comme la GF les lit.
 import { frage } from "../../../lib/frage.js";
 import { problemSchichten } from "../../../lib/woche.js";
-import { DROLE_LABEL } from "../../../lib/roles.js";
+import { DROLE_LABEL, darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js"; import { werSchreibt } from "../../../lib/werDarf.js";
 // 03.09.2026 — Q7 bis : l'acteur de session, pour NOMMER qui tranche un Ziel.
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { useKoordination } from "../hooks.js";
@@ -39,7 +39,7 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import KraftstoffAbweichungen from "../../kraftstoff/components/KraftstoffAbweichungen.jsx"; import KostenJeAbteilung from "./KostenJeAbteilung.jsx"; import { ueberwachungKostenAn } from "../kostenAbteilung.js";   // n°1020 (22.11) : Kosten je Abteilung, sous ueberwachung:kosten_abteilung_1122 (AUS : non rendu, rien lu)
 import { useVerwaltung } from "../../verwaltung/hooks.js";
-import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { pflichtVorEinsatzFuerSchale } from "../../datencenter/deckungLage.js";   // P016-F2
+import { belegFehlt } from "../../kraftstoff/logic.js"; import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../../verwaltung/dossierGelesen.js"; import { pflichtVorEinsatzFuerSchale, mitNachweisErinnerungen } from "../../datencenter/deckungLage.js";   // P016-F2
 import { nichtPlanbar } from "../../verwaltung/logic.js"; import { medizinStand } from "../../verwaltung/medizinUrteil.js"; import { nurUeberfaellige, anfragenLage, aufgabeUnterKreuz, aufgabeUnterDazu, aufgabeDateiDazu } from "../schirmRegeln.js";   // 11.11.2026 · mod-koordination 11-13
 import { lnManagementListe, mgmtBilanz, eskalierteLn } from "../../ln/management.js"; import { lnZahlenSatz } from "../../ln/lnZahlen1223.js";
 import { LN_ESKALATION_SCHWELLE } from "../../ln/managementRepository.js";
@@ -143,9 +143,9 @@ export function useKennzahlen({ ko, week, lnState, mitarbeiter, einstellungen, w
       kraftstoffOffen, belegeFehlen, lnFehlt, anfragenGelesen: ltGelesen && !!week, anfragenLaedt: !!lt.laedt,
       // n°334 : le fait transporté est un nombre d'HOMMES bloqués, pas de
       // papiers périmés — `npl` est la liste rendue par `nichtPlanbar`.
-      maNichtPlanbar: npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE, comme le Cockpit GF
+      maNichtPlanbar: !dossierGelesen(vw) ? undefined : npl.map((x) => ({ title: x.name, person: x.name, id: x.id })),   // 066-F3 : la liste NOMMÉE, comme le Cockpit GF
       lnOffen: lnBil.fehlen + lnBil.pruefen, lnSatz: lnZahlenSatz(lnBil), lnAbgelehnt,
-      todosUeberfaellig, todosBlockiert, nachweisLaeuftAb: Array.isArray(qualis) && Array.isArray(weeks) ? vorschauQuelle(ablaufVorschau({ weeks, sd: einstellungen || null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis, jetzt: new Date() })) : undefined, pflichtVorEinsatz: Array.isArray(weeks) ? pflichtVorEinsatzFuerSchale({ verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined,   // P016-F2 : les deux sources que le GfCockpit mesure déjà (mêmes fonctions) ; sans `weeks`/`qualis`, la clé reste ABSENTE (« nicht gemessen »)
+      todosUeberfaellig, todosBlockiert, nachweisLaeuftAb: Array.isArray(qualis) && Array.isArray(weeks) && dossierGelesen(vw) ? mitNachweisErinnerungen(vorschauQuelle(ablaufVorschau({ weeks, sd: einstellungen || null, maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, qualis, jetzt: new Date() })), { verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined, pflichtVorEinsatz: Array.isArray(weeks) && dossierGelesen(vw) ? pflichtVorEinsatzFuerSchale({ verwaltung: { maDokumente: vw.maDokumente, dokumentTypen: vw.dokumentTypen, maFunktionen: vw.maFunktionen }, mitarbeiter, weeks, stammdaten: einstellungen || null, jetzt: new Date() }) : undefined,   // P016-F2 : les deux sources que le GfCockpit mesure déjà (mêmes fonctions) ; sans `weeks`/`qualis`, la clé reste ABSENTE (« nicht gemessen »)
       // S-075 : les Schichten marquées « Problem » de la semaine affichée.
       problemSchichten: week ? problemSchichten(week) : [],
       // 29.09.2026 · D4 — LE COMPTE DES CONFIRMATIONS, OU RIEN.
@@ -1378,10 +1378,10 @@ function ZieleTab({ ko, toast, akteur = "teamleiter", mitarbeiter = [] }) {
               neuf — et un objectif date d'hier naît deja hors de sa periode.
               Le champ est modifiable, mais une valeur par defaut fausse se
               valide sans qu'on la relise. Le jour se lit AU CLIC. */}
-          {!form && <button data-anker="teamleiter-ziel-anlegen" className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
+          {!form && darfSchreiben("ziele", akteur, schreibRechteAktuell()) && <button data-anker="teamleiter-ziel-anlegen" className="btn-ghost sm no-print koo-sec-btn" onClick={() => setForm({ ...LEER_ZIEL, datum: isoDay(new Date()) })}>＋ {tt("Ziel anlegen")}</button>}
         </div>
         <div className="sec-b">
-          <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>
+          <div className="hint">{tt("Der Teamleiter sorgt dafür, dass die Tages- und Wochenziele erreicht werden — hier festhalten und abhaken.")}</div>{!darfSchreiben("ziele", akteur, schreibRechteAktuell()) && <div className="hint" data-anker="teamleiter-ziel-nur-lesen">{tt("Nur ansehen.")} {werSchreibt("ziele", schreibRechteAktuell())}</div>}
           {form && (
             <div className="kf-item blau koo-form">
               <div className="fp-form">

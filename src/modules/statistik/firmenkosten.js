@@ -23,11 +23,11 @@
 //  ses heures sont l'affaire de `bueroLohnMonat`, et les passer deux fois
 //  paierait deux fois le même jour.
 // ============================================================
-import { firmenFichenGleichName, firmenQuellenDerFiche } from "./firmenkostenGruppe.js";   // lohn:gruppe_maid_1122 (M3.w12)
+import { durchziehen } from "../../lib/inSchritten1223.js"; import { firmenFichenGleichName, firmenQuellenDerFiche } from "./firmenkostenGruppe.js";   // lohn:gruppe_maid_1122 (M3.w12)
 import { mindestAusGeld } from "../lohn/logic.js";
 import { kategorienAusDaten } from "../lohn/nachweis.js";
 import { fixAbMonat } from "./fixAbMonat.js";
-import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { bueroEinsaetzeFuer } from "../../lib/lohnSchalter1117b1e.js"; import { azkAuszahlungStatistik } from "../lohn/azkAuszahlungMonat.js";
+import { bueroLohnMonat, bueroKategorienJeMa, bueroAbwesenheitDazu } from "../lohn/buero.js"; import { istBuero } from "../../lib/einsatzbereich.js"; import { bueroEinsaetzeFuer } from "../../lib/lohnSchalter1117b1e.js"; import { azkAuszahlungStatistikSchritte } from "../lohn/azkAuszahlungMonat.js";
 import { kategorienLohn, lohnStamm, geldLinie } from "../../lib/lohn.js"; import { namensSchluessel } from "../../lib/format.js";
 import { inPeriode, rentabilitaetJeBaustelle, expandRecurring, kostenHorizont, wirkungFuer, kostenmodell, lohnUnbekanntExportAn } from "./logic.js";
 import { fahrzeugKostenAnteilig } from "../fuhrpark/kostenAnteil.js";
@@ -64,7 +64,7 @@ export function ohneBaustelleVon(res) {
 }
 
 /** Les seaux de la période, en euros. `geld` absent : pas de plancher. */
-export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [], schulungen = [], buero = [],
+export const firmenSeaue = (q) => durchziehen(firmenSeaueSchritte(q)); function* firmenSeaueSchritte({ geld = null, sd = {}, einsaetze = [], antraege = [], schulungen = [], buero = [],
   bueroKonfig = {}, periode, anker, gemeinkosten = 0, offen = 0, ist = {}, befund = null, azk = null, sonderfaelle = undefined } = {}) {   // mod-statistik 2 (11.11.2026) : `sonderfaelle` — la carte `state:lohnsonderfall` de la paie (firmenQuellen.js) ; absente : le drapeau de module, comme avant
   const tage = new Set(tageDerPeriode(periode, anker)); einsaetze = lohnPforteMarkiert(einsaetze, geld);   // mod-statistik 1 (11.11.2026) : la Schicht que la paie ne paie pas porte `lohnZaehltNicht`, comme au Lohn-Monat
   const drin = (iso) => tage.has(String(iso || "").slice(0, 10));
@@ -81,7 +81,7 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
   const gesehen = new Set(); const jeSchluessel = (liste) => { const m = new Map(); for (const x of liste || []) if (x) { const k = namensSchluessel(x.name); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; }, einsaetzeJe = jeSchluessel(einsaetze), antraegeJe = jeSchluessel(antraege), lebend = new Map(); for (const m of (sd && sd.mitarbeiter) || []) if (m && !lebend.has(namensSchluessel(m.name))) lebend.set(namensSchluessel(m.name), m);   // deux graphies d'un même homme ne paient pas deux fois · R3.4 perf : gleicherName ≡ même namensSchluessel — chaque ligne rangée UNE fois
   for (const name of namen) {
     const st = lebend.has(namensSchluessel(name)) ? { ma: lebend.get(namensSchluessel(name)), sd: sd || {}, ausgeschieden: false } : lohnStamm(sd || {}, name);   // ≡ lohnStamm (maByName : la 1re fiche vivante de ce nom), sans relire la liste pour chaque nom
-    if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue;
+    if (!st || !st.ma || gesehen.has(st.ma.id || st.ma.name)) continue; yield;
     const fichen = firmenFichenGleichName(sd, st);   // lohn:gruppe_maid_1122 (M3.w12) : AUS / nom non partagé → null, le chemin d'aujourd'hui
     if (fichen) { for (const f of fichen) { if (gesehen.has(f.ma.id) || istBuero(f.ma)) continue; gesehen.add(f.ma.id);
       const q = firmenQuellenDerFiche({ ma: f.ma, antraege: antraegeJe.get(namensSchluessel(f.ma.name)) || [], einsaetze: einsaetzeJe.get(namensSchluessel(f.ma.name)) || [], sdVoll: sd || {} });
@@ -138,14 +138,14 @@ export function firmenSeaue({ geld = null, sd = {}, einsaetze = [], antraege = [
     const katsRoh = bueroKategorienJeMa({ sd, monat, eintraege: buero || [], antraege: antraege || [], schulungen: schulungen || [], konfig: bueroKonfig || {}, einsaetze: bueroEinsaetzeFuer(einsaetze), ist, befund });
     const kats = new Map(); for (const [maId, liste] of katsRoh) { const l = (liste || []).filter((k) => k && drin(k.datum)); if (l.length) kats.set(maId, l); }
     const je = bueroAbwesenheitDazu(bueroLohnMonat(imTag, sd, monat, fixe), sd, monat, kats);
-    for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag);
+    for (const v of Object.values(je)) bueroEur += geldLinie(v.betrag); yield;
   }
 
   // B-13 Folge : das AZK-Geld ist ein MONATS-Geld (wie der Büro-Fixlohn) — nur ganze Monate · Folge-2 (R6) : nur ABGESCHLOSSENE (der laufende Monat hätte am 3. fast nur Abbau).
   // `azk` = { merk, azkKorrekturen, azkEinstellungen } (firmenQuellen) ; ohne : 0.
   const azkMonate = azk && ganzeMonate ? monate.filter((m) => m < jetzt) : [];
-  const azkEur = azkMonate.length ? azkAuszahlungStatistik({ sd, einsaetze, antraege, schulungen, ist, befund,
-    merk: azk.merk || {}, azkKorrekturen: azk.azkKorrekturen || [], azkEinstellungen: azk.azkEinstellungen || [], monate: azkMonate }).betrag : 0;
+  const azkEur = azkMonate.length ? (yield* azkAuszahlungStatistikSchritte({ sd, einsaetze, antraege, schulungen, ist, befund,
+    merk: azk.merk || {}, azkKorrekturen: azk.azkKorrekturen || [], azkEinstellungen: azk.azkEinstellungen || [], monate: azkMonate })).betrag : 0;
 
   return { mindest: geldLinie(mindest), kategorien: geldLinie(kategorien), buero: geldLinie(bueroEur),
     gemeinkosten: geldLinie(+gemeinkosten || 0), offen: geldLinie(+offen || 0), ...(azkEur ? { [AZK_SEAU]: geldLinie(azkEur) } : {}) };
@@ -231,12 +231,12 @@ export function lohnDatenFehlenIn(geld, res) {
 /** Les seaux de l'entreprise posés sur un résultat. `quellen` absent (pas
  *  encore lu) ou taux absents : aucun seau de paie calculé ici, et
  *  `lohnSeaue` reste null — le dépôt n'emporte jamais un seau incomplet. */
-export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false, periode, anker, ist = {}, befund = null }) {
+export const mitFirmenSeaue = (res, q) => durchziehen(mitFirmenSeaueSchritte(res, q)); function* mitFirmenSeaueSchritte(res, { geld, sd, quellen, lohnDatenFehlen = false, periode, anker, ist = {}, befund = null }) {
   if (!res) return { res, lohnSeaue: null };
   const ankerIso = anker instanceof Date ? isoTag(anker) : String(anker || "").slice(0, 10);
   const mitLohn = !!quellen && !lohnDatenFehlen;
   const lohn = mitLohn
-    ? firmenSeaue({ geld, sd: sd || {}, einsaetze: (geld && geld.all) || [], antraege: quellen.antraege || [],
+    ? yield* firmenSeaueSchritte({ geld, sd: sd || {}, einsaetze: (geld && geld.all) || [], antraege: quellen.antraege || [],
       schulungen: quellen.schulungen || [], buero: quellen.buero || [], bueroKonfig: quellen.bueroKonfig || {}, periode, anker: ankerIso,
       ist: ist || {}, befund, azk: quellen.azk || null, sonderfaelle: quellen.sonderfaelle })
     : { mindest: 0, kategorien: 0, buero: 0 };
@@ -246,12 +246,12 @@ export function mitFirmenSeaue(res, { geld, sd, quellen, lohnDatenFehlen = false
 }
 
 /** Le résultat complet d'une période — ce que lisent la Statistik et le Cockpit. */
-export function firmenErgebnis({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null, lohnZaehlt = null }) {
+export const firmenErgebnis = (q) => durchziehen(firmenErgebnisSchritte(q)); export function* firmenErgebnisSchritte({ data, fin, fuelwk, rechnreg, ist, st, quellen, periode = "jahr", anker = new Date(), sortBy = "gewinn", lohnAgregate = null, schichtRechnung = null, befund = null, lohnZaehlt = null }) {
   const geld = buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2 : l'Ist par le Zeitbefund + la porte de la paie, quand l'appelant les a   // QCM A1 (K1-ERLOES) : la Nr. posée sur la Schicht
   // 27.10.2026 (liste des modules n°6) : le calcul d'une période vit dans
   // `ergebnisAusGeld` (fin de fichier) — `firmenErgebnisse` le rejoue sur
   // plusieurs périodes sans refaire `buildGeld`. Une règle, plusieurs lecteurs.
-  return ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode, anker, sortBy, ist, befund });
+  yield; return yield* ergebnisAusGeldSchritte({ geld, data, st, quellen, lohnAgregate, periode, anker, sortBy, ist, befund });
 }
 
 /** Les postes du Cockpit, lus sur le résultat de l'année : leur somme fait
@@ -298,10 +298,10 @@ export function mitLohnAgregat(roh, agregate) {
 
 /** Le résultat d'UNE période sur un `geld` déjà construit — le cœur de
  *  `firmenErgebnis`, mot pour mot. */
-export function ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate = null, periode = "jahr", anker = new Date(), sortBy = "gewinn", ist = {}, befund = null }) {
+export const ergebnisAusGeld = (q) => durchziehen(ergebnisAusGeldSchritte(q)); function* ergebnisAusGeldSchritte({ geld, data, st, quellen, lohnAgregate = null, periode = "jahr", anker = new Date(), sortBy = "gewinn", ist = {}, befund = null }) {
   const roh = rentabilitaetGesamt({ geld, st, periode, anker, sortBy });
   const lohnDatenFehlen = lohnDatenFehlenIn(geld, roh); const lk = mitLohnAgregat({ geld, res: roh, lohnDatenFehlen }, lohnAgregate);   // 27.10.2026 · Smoke R3 : sans taux, l'agrégat déposé — la règle de la Statistik
-  const { res, lohnSeaue } = mitFirmenSeaue(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
+  yield; const { res, lohnSeaue } = yield* mitFirmenSeaueSchritte(lk.res, { geld, sd: (data && data.stammdaten) || {}, quellen, lohnDatenFehlen, periode, anker, ist, befund });
   return { geld, res: lohnkostenFehlenAusSumme(margeRechnungAnwenden(res, geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => sortiereRentabilitaet(z, sortBy) })), lohnDatenFehlen, lohnSeaue, ausAgregat: lk.ausAgregat, fehlend: lk.fehlend, lohnFehlt: lohnDatenFehlen && !lk.ausAgregat, ...(lohnUnbekanntExportAn() ? { ohneSatz: lohnDatenFehlen ? 0 : lohnOhneSatz(geld, { periode, anker }) } : {}) };   // M2 hotfix marge : interrupteur `wirtschaft:marge_rechnung` (AUS : le même `res`)
 }
 
@@ -315,9 +315,9 @@ export function ohneLohnKeinGewinn(ergebnisse) {
 }
 
 /** Plusieurs périodes (`[{ periode, anker }]`), un seul `buildGeld`. */
-export function firmenErgebnisse({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null, geld: geldVorab = null }) {
+export const firmenErgebnisse = (q) => durchziehen(firmenErgebnisseSchritte(q)); export function* firmenErgebnisseSchritte({ data, fin, fuelwk, rechnreg, ist, st, quellen, lohnAgregate = null, perioden = [], sortBy = "gewinn", schichtRechnung = null, befund = null, lohnZaehlt = null, geld: geldVorab = null }) {
   const geld = geldVorab || buildGeld(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung });   // LAUF 4 · R2   // QCM A1 (K1-ERLOES) · c-stat 01 (11.11.2026) : `geld` déjà construit par l'appelant (useFirmenErgebnisse le garde d'un rendu au suivant) → pas de second buildGeld
-  return (perioden || []).map((p) => ergebnisAusGeld({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund }));
+  const aus = []; for (const p of perioden || []) { yield; aus.push(yield* ergebnisAusGeldSchritte({ geld, data, st, quellen, lohnAgregate, periode: p.periode, anker: p.anker, sortBy, ist, befund })); } return aus;
 }
 
 /** statistik C1 (10.11.2026) — LE VERDICT « + / − » PAR CHANTIER, compté une fois pour les tuiles du Cockpit.

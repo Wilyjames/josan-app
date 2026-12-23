@@ -59,7 +59,7 @@ describe("① ② le bandeau", () => {
   });
   it("AUS : la classe et le fond d'hier ; AN : .off-premium, sans fond en ligne ; sans profil, la saisie garée attend", () => {
     const src = fs.readFileSync("src/components/OfflineLeiste.jsx", "utf8");
-    expect(src).toContain('const offKlasse = premium ? "off-leiste off-premium no-print" : "off-leiste no-print";');
+    expect(src).toContain('const offBasis = premium ? "off-leiste off-premium no-print" : "off-leiste no-print";');
     expect(src).toContain("const leisteStil = (farbe) => (premium ? undefined : { background: farbe });");
     expect(src).toContain("if (online && premium && ohneProfil()) return null;");
     expect(src).not.toMatch(/style=\{\{ background/);

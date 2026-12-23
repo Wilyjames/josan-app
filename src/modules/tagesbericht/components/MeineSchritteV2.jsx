@@ -10,6 +10,7 @@ import { tt } from "../../../i18n.js";
 import { meineSchritteSicht } from "../meineSchritteV2.js";
 import { jumeauAn, kontoProfile } from "../../../lib/zwilling/katalogTor.js";   // ADAPT JUMEAU 16.12 (AUS : rien ne change)
 import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js";   // Z0 23.12 : sous zwilling:nach_planspiel_1223, ce bloc disparaît (AUS : comme hier)
 
 // ADAPT JUMEAU : clé AN, tous les profils du compte (drole + droles de la session) ; AUS : le profil reçu, à l'octet
 function profileVon(drole) {
@@ -23,7 +24,7 @@ function profileVon(drole) {
 /** @param {{ drole?: string }} props  le profil de la personne connectée (verlaufAkteur().drole). */
 export default function MeineSchritteV2({ drole = "" } = {}) {
   const [offen, setOffen] = useState(false);
-  const s = meineSchritteSicht(profileVon(drole));
+  const s = zwillingNeuAn() ? null : meineSchritteSicht(profileVon(drole));
   if (!s) return null;
   const zeilen = s.gf ? s.zeilen : s.eintraege;
   return (

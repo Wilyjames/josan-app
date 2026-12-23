@@ -6,9 +6,10 @@
 //  suivantes (plafond par semaine). Textes allemands ; jetons du thème seulement ; aucune grille à trous.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import { BILANZ_GRUND, beginntSatz, projektStandSatz } from "../leitstand/lageKlar1223.js";
 
 export const BILANZ_CSS = `
-.zq1b{display:flex;flex-direction:column;gap:var(--tbd-s3,12px);margin:0;padding:var(--tbd-s4,16px);border:1px solid var(--tbd-line-weich,var(--linie-weich));border-radius:var(--tbd-r-l,18px);background:var(--tbd-card,var(--flaeche));min-width:0;container-type:inline-size;container-name:zq1b}
+.zq1b{display:flex;flex-direction:column;gap:var(--tbd-s3,12px);margin:0;padding:var(--tbd-s4,1rem);border:1px solid var(--tbd-line-weich,var(--linie-weich));border-radius:var(--tbd-r-l,18px);background:var(--tbd-card,var(--flaeche));min-width:0;container-type:inline-size;container-name:zq1b}
 .zq1b-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--tbd-s2,8px)}
 .zq1b-kopf h3{margin:0;font-size:var(--tbd-t-lg,var(--fs-lg));font-weight:700;color:var(--tbd-ink,var(--tinte))}
 .zq1b-kopf p{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-muted,var(--tx-muted))}
@@ -24,6 +25,10 @@ export const BILANZ_CSS = `
 .zq1b-zeile[data-urteil="haelt"] .zq1b-marke{background:color-mix(in oklab,var(--tbd-ok,var(--st-ok)) 14%,var(--tbd-card,var(--flaeche)));color:var(--tbd-ok,var(--st-ok))}
 .zq1b-zahlen{font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-body,var(--tx-body));font-variant-numeric:tabular-nums}
 .zq1b-text{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));line-height:1.45;color:var(--tbd-body,var(--tx-body))}
+.zq1b-grund{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2,.5rem) var(--tbd-s3,.75rem);min-width:0}
+.zq1b-grund>p{flex:1 1 20rem;min-width:0}
+.zq1b-knopf{min-height:2.375rem;padding:0 var(--tbd-s4,1rem);border:1px solid var(--tbd-line,var(--linie));border-radius:999rem;background:var(--tbd-card,var(--flaeche));color:var(--tbd-ink,var(--tinte));font:inherit;font-size:var(--tbd-t-sm,var(--fs-sm));font-weight:600;cursor:pointer}
+@media(pointer:coarse){.zq1b-knopf{min-height:2.75rem}}
 .zq1b-leer{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-muted,var(--tx-muted))}
 `;
 
@@ -31,8 +36,10 @@ const URTEIL = Object.freeze({ nachtrag: "Nachtrag nötig", haelt: "Hält", nich
 const h = (x) => (x == null ? "—" : `${Number(x).toLocaleString("de-DE")} Std.`);
 
 /** @param bilanz q1Konzept.bilanzSchluss(...) */
-export function BilanzSchluss({ bilanz = [] }) {
+export function BilanzSchluss({ bilanz = [], onGehZu = null }) {
   const liste = Array.isArray(bilanz) ? bilanz : [];
+  const wartet = Object.keys(BILANZ_GRUND).map((k) => ({ k, g: BILANZ_GRUND[k], l: liste.filter((b) => b.urteil === "nicht_gemessen" && b.grund === k) })).filter((x) => x.l.length);
+  const rest = liste.filter((b) => !(b.urteil === "nicht_gemessen" && BILANZ_GRUND[b.grund]));
   return (
     <section className="zq1b" aria-label={tt("Bilanz der Projekte")} data-anker="zwilling.leitstand.bilanz">
       <style>{BILANZ_CSS}</style>
@@ -40,9 +47,9 @@ export function BilanzSchluss({ bilanz = [] }) {
         <h3>{tt("Bilanz schließt den Kreis")}</h3>
         <p>{tt("Abgerufene Stunden gegen den Auftrag — und was das für die nächsten Wochen heißt.")}</p>
       </div>
-      {liste.length ? (
+      {rest.length ? (
         <ul className="zq1b-liste">
-          {liste.map((b) => (
+          {rest.map((b) => (
             <li key={b.projekt} className="zq1b-zeile" data-urteil={b.urteil} data-projekt={b.projekt}>
               <span className="zq1b-marke">{tt(URTEIL[b.urteil] || b.urteil)}</span>
               <b>{b.name}</b>
@@ -51,7 +58,24 @@ export function BilanzSchluss({ bilanz = [] }) {
             </li>
           ))}
         </ul>
-      ) : <p className="zq1b-leer">{tt("Kein Projekt mit Auftrag und Zeitraum — die Bilanz hat noch nichts zu prüfen.")}</p>}
+      ) : null}
+      {wartet.map(({ k, g, l }) => (   /* LAGE KLAR 23.12 : une cause = une phrase et un accès, puis ce qu'on sait de chaque Baustelle */
+        <div key={k} data-grund={k} style={{ display: "contents" }}>
+          <div className="zq1b-grund"><p className="zq1b-text">{tt(g.satz(l.length))}</p>
+            {onGehZu && g.view ? <button type="button" className="zq1b-knopf" data-geste="bilanz-grund" onClick={() => onGehZu({ view: g.view, anker: null })}>{tt(g.knopf)}</button> : null}</div>
+          <ul className="zq1b-liste">
+            {l.map((b) => (
+              <li key={b.projekt} className="zq1b-zeile" data-urteil={b.urteil} data-projekt={b.projekt}>
+                <span className="zq1b-marke">{tt(g.marke)}</span>
+                <b>{b.name}</b>
+                <span className="zq1b-zahlen">{tt("Auftrag")} {h(b.soll_h)}{k === "erster_ln" ? <> · {tt("abgerechnet")} {h(b.verbraucht_h)}</> : null}</span>
+                <p className="zq1b-text">{[k === "beginnt" ? tt(beginntSatz(b.beginn)) : "", tt(projektStandSatz(b.stand))].filter(Boolean).join(" ")}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      {liste.length ? null : <p className="zq1b-leer">{tt("Kein Projekt mit Auftrag und Zeitraum — die Bilanz hat noch nichts zu prüfen.")}</p>}
     </section>
   );
 }

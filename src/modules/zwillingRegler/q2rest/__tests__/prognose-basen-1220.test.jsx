@@ -119,7 +119,6 @@ const R8 = [
   ["rolle.js\"; import { vorausblickSicht } f", "rolle.js\"; import { medizinVorab } from \"../../../verwaltung/medizinUrteil.js\"; import { nichtLesbar, gross } from \"../../../../lib/nichtLesbar1223.js\"; import { vorausblickSicht } f"],
   ["aufGegenPlan(abl) };", "aufGegenPlan(abl) }; const { grund } = raus.abdeckung;   // R8 (23.12.2026) : la Machbarkeit juge les mêmes Nachweise — sans eux, elle se tait aussi"],
   ["o2 = { machbarkeit: machbarkeitJeKw({ wo", "o2 = { machbarkeit: grund ? { stand: NICHT_GEMESSEN, grund, wochen: [] } : machbarkeitJeKw({ wo"],
-  // réunion c4/app-gesamt-1223 : R8 enveloppe le calcul que C2-VITESSE vient de sortir de son bloc (même valeur, une seule fois)
   ["        const r = vorausblickRechnen(q(), f); { if (lebt) setD(r)", "        const r = await medizinVorab(() => vorausblickRechnen(q(), f)); { if (lebt) setD(r)"],
   [" {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p", " {ab.stand === NICHT_GEMESSEN ? <p className=\"z6v-hinweis\">{nichtLesbar(ab) ? `${tt(gross(nichtLesbar(ab).kurz))} — ${tt(nichtLesbar(ab).satz)}` : tt(\"Nicht gemessen — der Wochenplan ist nicht geladen.\")}</p"],
   // A1 (de152eec4da) : le dossier pas encore lu se dit, et le calcul se refait dès qu'il est là au lieu d'attendre cinq minutes
@@ -135,7 +134,7 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
     expect(prod(KARTE).length).toBeGreaterThan(5000);
     expect(aktuell(KARTE)).toBe(prod(KARTE));
   });
-  it("Vorausblick.jsx = la prod + quatre éditions nommées (deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
+  it("Vorausblick.jsx = la prod + cinq éditions nommées (dossierGelesen, deux imports, un « {null} » clé AUS, une carte de plus clé AUS)", () => {
     const a = 'import { prognoseIstAn } from "../../q2rest/prognoseIst.js"; import PrognoseIstKarte from "../../q2rest/PrognoseIstKarte.jsx";';
     const b = "<>{karte}<PrognoseIstKarte v={vg} /></>";
     const p = prod(VORAUS);
@@ -149,7 +148,10 @@ describe("③ clé AUS = l'octet de la prod 437ee538df", () => {
       .replace("{ const r = vorausblickRechnen(q(), f); if (lebt)", "const r = vorausblickRechnen(q(), f); { if (lebt)").replace("d: vorausblickRechnen(qv, f), ", "d: r, ")
       .replace("{ weekEinsaetze }]", "{ weekEinsaetzeGemerkt }]").replace('import("../../../../lib/woche.js")]);', 'import("../../../../lib/weekEinsaetzeCache.js")]);').replace("weekEinsaetze(w).length", "weekEinsaetzeGemerkt(w).length");
     const mitR8 = R8.reduce((x, [alt, neu]) => { expect(x.split(alt)).toHaveLength(2); return x.replace(alt, () => neu); }, erwartet);
-    expect(aktuell(VORAUS)).toBe(mitR8);
+    // C2 23.12 (C2-BAUSTELLE-GANZ) : ein nicht gelesenes Personaldossier zählt nicht als leer — ein Import, eine Bedingung
+    const c2 = (x) => { expect(x).toContain(' import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js";'); expect(x).toContain("abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks");
+      return x.replace(' import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js";', "").replace("abl = q && q.vw && !dossierGelesen(vw) ? null : vorschau({ weeks", "abl = vorschau({ weeks"); };
+    expect(c2(aktuell(VORAUS))).toBe(mitR8);
   });
   it("bildschirme.js = la prod + le paramètre « einheit » (défaut « Std. ») : aucune autre ligne ne change", () => {
     const p = prod(MOTOR);

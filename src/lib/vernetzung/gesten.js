@@ -44,6 +44,7 @@ export const gestenAlle = () => [...registre.values()];
  *  fait donné (`ctx`), son `deckelFuer(ctx)`. Geste inconnu → 1 (signal seul). */
 export function gesteDeckel(g, ctx = undefined) {
   if (!g) return 1;
+  const h = hebung ? hebung(g, ctx) : null; if (h != null) return h;   // C2-PLAFONDS 23.12. (plafonds1223.js ; clé AUS : null, rien ne change)
   let d = !g.ausfuehren ? 2 : !g.rueckgaengig ? 3 : 4;
   if (g.deckel != null) d = Math.min(d, g.deckel);
   if (ctx !== undefined && typeof g.deckelFuer === "function") {
@@ -58,5 +59,8 @@ export function gesteGrenzeText(g) {
   const d = gesteDeckel(g);
   return d === 2 ? GESTE_TEXT.ohneAusfuehrer : d === 3 ? GESTE_TEXT.ohneRueckweg : "";
 }
+let hebung = null;
+/** C2-PLAFONDS (23.12.) : le seul endroit qui peut relever un plafond ; f(geste, ctx) → 0–4 ou null (= celui du code). */
+export function hebungSetzen(f) { hebung = typeof f === "function" ? f : null; }
 /** Bancs seulement. */
 export function _bancGestenLeeren() { registre.clear(); }

@@ -27,8 +27,8 @@ import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
 import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../../lib/lnPapier.js"; import BautagebuchKnopf from "../../bautagebuch/components/BautagebuchKnopf.jsx";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, dochKommen, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
-import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { ablehnGrund } from "../stunden/gemeldet.js"; import { lnFehltSatz } from "../../ma/infoSatz.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
+import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js"; import { useFuhrpark } from "../../fuhrpark/hooks.js"; import { wagenDerFahrt } from "../../fahrgemeinschaft/wagenDerFahrt1223.js";
+import { ablehnGrund, lnAblehnText } from "../stunden/gemeldet.js"; import { lnFehltSatz } from "../../ma/infoSatz.js"; import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, nachtLaeuft, laeuftWort, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx"; import { tagesStand, absageOffen, anwesenMerken } from "../../maHeute/tagesStand.js"; import { useSonstigeAntraege } from "../../antraege/hooks.js"; import { checkinRef, schichtStartIso } from "../../antraege/logic.js"; import { vorOrtZuFrueh } from "../../maHeute/vorOrtAb.js"; import { offeneAndereWochen } from "./andereWochen.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import { StatusHaken, StatusWort } from "../../antraege/components/StatusOffen.jsx";   // MA-1 23.12
@@ -454,7 +454,7 @@ export function Karte({ e, d, heute, vorbei, sel, k, bst, m, abw, neu, gesperrt,
           <div className="mx-sc-a" data-testid="mc-ln-nachweis">
             <span className="mx-quiet mx-q-voll">{/* rangée qui passe à la ligne (C.rel-css M1, 320–375 px) */}
             <span className={`mx-pc ${lnRec ? (lnRec.st === "abgelehnt" ? "r" : lnRec.st === "geprueft" ? "g" : "o") : "r"}`}>
-              {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={lnKey(week.tag, e.block, d)} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : tt("fehlt")}
+              {tt("LN")}{": "}{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={lnKey(week.tag, e.block, d)} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : tt("fehlt")}
             </span>
             {(!lnRec || lnRec.st === "abgelehnt") && (
               <>
@@ -489,7 +489,8 @@ const CHAT_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><pat
 const FG_I = <svg className="mx-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3.5 17V12l2-5h13l2 5v5" /><path d="M3.5 12h17" /></svg>;
 function useFg({ me, name, datum, baustelle }) {
   const fgQ = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"], queryFn: () => fahrgemeinschaftenRepository.liste() });
-  return fgDerSchicht(fgQ.data, { maId: (me && me.id) || "", name, datum, baustelle });
+  const fp = useFuhrpark(), f = fgDerSchicht(fgQ.data, { maId: (me && me.id) || "", name, datum, baustelle });
+  return f && { ...f, wagen: wagenDerFahrt({ bestand: fp && fp.geladen && !fp.lesefehler ? fp : null, fg: f.fg, fahrer: f.fg.fahrer ? { id: f.fg.fahrer.maId, name: f.fg.fahrer.name } : null, datum }) };   // A4 23.12 : TÜV, atelier — la règle du bureau
 }
 /** KOMM-12 : une personne du « Team » de la Schicht — bouton vers son chat privé (Team) quand c'est permis, sinon la ligne d'avant. */
 function TeamPerson({ an, onClick, name, children }) {
@@ -503,7 +504,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
   const los = (g) => () => (nurLesen ? sperre() : g({ f, me, name, toast }));
   const fg = f.fg;
   const mit = (fg.mitfahrer || []).map((x) => x && x.name).filter(Boolean);
-  const zeit = fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || "";
+  const zeit = fg.abfahrtZeit || fg.abfahrtEmpfohlen || "";   // 23.12.2026 : nie der Schichtbeginn als Abfahrt
   const ort = fg.treffpunkt || fg.abfahrtOrt || (fg.fahrer && fg.fahrer.start) || "";
   return (
     <div className="mx-sd-sec mx-fg" data-anker="ma-plan-fahrgemeinschaft" data-id={fg.id}>
@@ -511,13 +512,14 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
       <p className="mx-hint2">{tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}</p>
       <div className="mx-kv2">
         <span>{tt("Rolle")}</span><b>{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</b>
-        {zeit ? <><span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit}</b></> : null}
+        <span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit || tt("noch offen")}</b>
         {ort ? <><span><Emo z="📍" /> {tt("Treffpunkt")}</span><b>{ort}</b></> : null}
         {f.binFahrer
           ? <><span>{tt("Mitfahrer")}</span><b>{mit.length ? mit.join(", ") : tt("niemand eingetragen")}</b></>
           : <><span>{tt("Fahrer")}</span><b>{(fg.fahrer && fg.fahrer.name) || "—"}</b></>}
       </div>
       {f.abgesagt ? <div className="mx-fg-s r">↩ {tt("Du hast abgesagt")} — {tt("Die Einsatzleitung organisiert neu.")}</div>
+        : f.wagen && f.wagen.grund ? <div className="mx-fg-s r" data-anker="ma-plan-fg-gesperrt"><div>{tt("Fahrzeug gesperrt")} — {`${f.wagen.kennzeichen ? `${f.wagen.kennzeichen}: ` : ""}${tt(f.wagen.kurz)}`}. {tt("So kann die Fahrt nicht stattfinden.")}</div></div>
         : !f.binFahrer && f.zugesagt ? <div className="mx-fg-s g">✓ {tt("Bestätigt — gute Fahrt!")}</div> : null}
       {!f.binFahrer && !f.abgesagt && (
         <div className="mx-fg-a">
@@ -730,7 +732,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
             {darfLn && geplant ? (
               <><div className="mx-sd-r" data-testid="mc-ln-nachweis">
                 <span><small>{tt("Leistungsnachweis")}</small>
-                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={key} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
+                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnAblehnText(lnRec)}` : lnRec.st === "digital" ? tt("digital erfasst") : <WartetAufNetz schluessel="state:ln" id={key} klasse="">{tt("hochgeladen ✓")}</WartetAufNetz>) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
                   {lnZu ? <small><Emo z="🔒" /> {tt("Monat abgeschlossen")}</small> : null}</span>
                 {lnRec && (lnRec.st === "hochgeladen" || lnRec.st === "digital") && (
                   <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnEntfernen({ e, d, dd, key, rec: lnRec, lnState, setLnState, name, toast })}>{tt("entfernen")}</button>

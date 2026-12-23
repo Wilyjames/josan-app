@@ -15,7 +15,7 @@
 import { ereignisDef } from "../../../../v2/propagation/ereignisse.js";
 import { FAKT_ART } from "../../../../v2/propagation/dossierSichten1220.js";
 import { berlinTeile } from "../../../../v2/kern/zeit.js";
-import { ORT_VON, PROFIL_NAME, betroffene, pruefenText } from "./orte.js";
+import { DROHT, ORT_VON, PROFIL_NAME, betroffene, pruefenText } from "./orte.js";
 
 export const SEHEN_ALLES = new Set(["chefin", "master", "teamleiter"]);
 const F = new Intl.NumberFormat("de-DE", { maximumFractionDigits: 1 });
@@ -25,6 +25,8 @@ const uhr = (t) => `${zwei(t.stunde)}:${zwei(t.minute || 0)}`;
 export const stundenText = (min) => (Number.isFinite(min) ? `${F.format(min / 60)} Std.` : "nicht gelesen");
 export const wannText = (min) => { if (!Number.isInteger(min)) return null; const t = berlinTeile(min); return `${tagText(t.tag)}, ${uhr(t)} Uhr`; };
 export const schichtZeit = (s) => { const a = berlinTeile(s.von), b = berlinTeile(s.bis); return `${tagText(a.tag)}, ${uhr(a)}–${uhr(b)} Uhr`; };
+
+export const uhrText = (min) => (Number.isInteger(min) ? uhr(berlinTeile(min)) : null);
 
 /** Les Schichten que le fait touche lui-même : celles du dossier qui ne sont au bout d'aucun chemin de la propagation. */
 export function direkteSchichten(d) {
@@ -84,6 +86,7 @@ export function vorgaengeBilden(roh, { profil = null, L = null, geld = false, ha
     if (!SEHEN_ALLES.has(profil) && !rolle.has(profil)) continue;
     const direkt = [...new Set(g.flatMap(treffer))].filter((id) => S[id]), folge = [...new Set(g.flatMap((d) => d.engagements || []))].filter((id) => !direkt.includes(id) && inWoche(id));
     const schichten = direkt.map((id) => ({ id, baustelle: L.darf.plan ? S[id].baustelle : null, zeit: schichtZeit(S[id]), von: S[id].von, vorbei: Number.isInteger(roh.jetzt) && S[id].bis <= roh.jetzt,
+      gruende: U.filter((u) => g.some((d) => d.ursachen.some((x) => x.typ === u.typ) && treffer(d).includes(id))).map((u) => u.titel),
       ersatz: (roh.sperre || {})[id] && (roh.verdikt || {})[id] ? roh.verdikt[id] !== "nicht_moeglich" : null, minuten: S[id].bis - S[id].von })).sort((a, b) => a.von - b.von);
     const fristen = g.map((d) => d.frist).filter(Number.isInteger), kommt = fristen.filter((f) => !Number.isInteger(roh.jetzt) || f > roh.jetzt), frist = kommt.length ? Math.min(...kommt) : fristen.length ? Math.min(...fristen) : null;
     const offenS = schichten.filter((s) => !s.vorbei);
@@ -110,6 +113,7 @@ const ROLLE_TEXT = { handelt: "handelt", reagiert: "", prueft: "" };
 export function linien(v, ort = v && v.ort) {
   if (!v) return [];
   const L = v.ursachen.filter((u) => u.ort !== ort).map((u) => ({ von: u.ort, nach: ort, art: "fehlt", text: u.titel }));
+  const droht = v.offen ? v.ursachen.map((u) => DROHT[u.typ]).find(Boolean) : null; if (droht && droht !== ort) L.unshift({ von: ort, nach: droht, art: "fehlt", text: `${stundenText(v.minuten)} gefährdet` });
   for (const p of v.profile) if (p.ort && p.ort !== ort) L.push({ von: ort, nach: p.ort, art: p.rolle === "handelt" ? "handelt" : "stoerung", text: ROLLE_TEXT[p.rolle], leise: p.rolle === "prueft" });
   return L;
 }
@@ -140,8 +144,20 @@ export function geradeErledigt(alt, neu) {
     return weg.length ? { v, titel: weg.map((u) => u.titel).join(" · "), offen: rest.length ? da.get(rest[0]) : null } : null;
   }).filter(Boolean).sort((a, b) => !!a.offen - !!b.offen);
 }
+export const DRINGEND_MIN = 24 * 60;
+/** Les Urgences (audit §3, indicateur 3) : les incidents UNIQUES qui ont une échéance. rot : l'échéance est passée, ou elle tombe dans les 24 h, ou le moteur dit
+ *  « Priorität » ; orange : elle vient plus tard. Un incident compte une fois, quel que soit le nombre de métiers et de causes ; ses heures
+ *  aussi, même quand deux incidents touchent la même Schicht. Sans échéance : à part. null = pas lu. */
+export function dringende(stand, jetzt) {
+  if (!stand) return null;
+  const rot = [], orange = [], ohneFrist = [], je = new Map();
+  for (const v of stand.vorgaenge) { if (v.vorbei) continue; (v.prioritaet || (v.frist != null && v.frist - jetzt <= DRINGEND_MIN) ? rot : v.frist != null ? orange : ohneFrist).push(v); }
+  for (const v of [...rot, ...orange]) for (const s of v.schichten) if (!s.vorbei) je.set(s.id, s.minuten);
+  const l = [...rot, ...orange], fristen = l.map((v) => v.frist).filter((f) => f != null && f > jetzt);
+  return { rot, orange, ohneFrist, anzahl: l.length, minuten: je.size ? [...je.values()].reduce((a, b) => a + b, 0) : null, naechste: fristen.length ? Math.min(...fristen) : null };
+}
 /** Combien d'incidents ouverts à chaque lieu : { [ort]: n }. */
 export function offenJeOrt(stand) { const o = {}; for (const v of (stand && stand.vorgaenge) || []) if (!v.vorbei) for (const ort of new Set(v.ursachen.map((u) => u.ort))) o[ort] = (o[ort] || 0) + 1; return o; }
-/** L'étiquette d'un pont : jamais « in Ordnung » là où un incident est ouvert. */
-export const brueckenZeilen = (zeilen, n) => (n ? zeilen.map((z) => (z && z[0] === "in Ordnung" ? [n === 1 ? "1 Vorfall offen" : `${n} Vorfälle offen`, "z-gelb"] : z)) : zeilen);
+/** L'étiquette d'un pont : jamais « in Ordnung » ni « frei » là où un incident est ouvert. */
+export const brueckenZeilen = (zeilen, n) => (n ? zeilen.map((z) => (z && (z[0] === "in Ordnung" || z[0] === "frei") ? [n === 1 ? "1 Vorfall offen" : `${n} Vorfälle offen`, "z-gelb"] : z)) : zeilen);
 export const vorgangVon = (stand, id) => (stand && id ? stand.vorgaenge.find((v) => v.teile.includes(id)) || null : null);

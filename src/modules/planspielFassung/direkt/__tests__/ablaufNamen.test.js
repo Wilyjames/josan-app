@@ -7,7 +7,7 @@ import K1216 from '../../../planspiel1215/lesen/ablaeufeV2_1216.gen.json'
 const namen = (K) => K.ablaeufe.filter((a) => !a.lohn && !a.paie && a.bereich !== 'lohn').flatMap((a) => [a.name, ...a.schritte.filter((s) => s.profil !== 'lohn').map((s) => s.titel)])
 // ce qui trahit le code : « X glocke », un identifiant, « Rechte Setzen », une flèche, une copie de nom de fichier
 const CODE = [/ glocke$/, /_/, /[a-zäöü][A-Z](?!erf|SG|G)/, /\b(Roh|Kern|Kv|Fiche|Fakten?|Plafond|Veille|Client|Relais|Reglage|purge\w*|Server\w*|md5|Fil|GF|MA|TUEV)\b/, /→|->/, /^(Rechte|Backup|Files|Steuerung|Schreib Zeile|Dispatch|Purgen|Marke umschalten)\b.{0,20}$/]
-const ERLAUBT = /ArbZG|WhatsApp|SharePoint|„|Rechte vergeben|Rechte einer|Steuerung/
+const ERLAUBT = /ArbZG|MwSt|WhatsApp|SharePoint|„|Rechte vergeben|Rechte einer|Steuerung/
 
 describe('ablaufNamen : les noms que le bureau comprend', () => {
   it('aucun titre des deux catalogues ne trahit le code', async () => {

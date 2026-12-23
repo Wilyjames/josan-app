@@ -21,9 +21,11 @@ import { zustandStand, zustandAbonnieren } from "../../zwillingZustand/zustand.j
 import { zustandNeuLesen } from "../../zwillingZustand/laden.js";
 import { berlinJetzt, deTag } from "../kern/zeit.js";
 import { faul } from "../../../components/FaulerBildschirm.jsx";
-import { entscheidungDazu } from "../../v2/ansicht/entscheidung/EntscheidungAnlegen.jsx";
+import { EntscheidungenNeu } from "../entscheidung/tor.jsx";
 import { hatRecht } from "../../../lib/rechte.js";
 import { auftraegeGruppieren, dokumentWorte, fuerAlle, getanAusServer, getanHeute, gestopptAus, gruppenAusServer, inhaltVon, LESE_GRENZE, mitStopp, OFFEN, PARTENT, unklareVon, zahl } from "./auftraege.js";
+import { lohnSatz, monatWort, useLohnStand } from "../../zwillingZustand/lohnStand1223.js";
+import { ansichtenVon } from "../../../lib/roles.js";
 import MeinZwillingNeu, { MeinZwillingKarte } from "./MeinZwillingNeu.jsx";
 
 // le détail d'un Ablauf (Z4) apporte le catalogue : seulement au clic
@@ -35,7 +37,7 @@ async function rpc(name, args) {
 }
 const PORTEN = {
   unklarLesen: () => rpc("zwilling_auftrag_unklar_lesen", {}), unklarKlaeren: (id, wie) => rpc("zwilling_auftrag_unklar_klaeren", { p_id: id, p_wie: wie }),
-  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: (profil) => entscheidungDazu(undefined, (recht) => hatRecht(recht, profil)),   // ohne Profil antwortet hatRecht immer nein : der Bildschirm blieb allen verborgen
+  ablauf: (id, zu) => <AblaufEinzeln id={id} onSchliessen={zu} />, entscheidung: (profil) => (hatRecht("ansicht.entscheidungen", profil) ? <EntscheidungenNeu profil={profil} /> : null),   // dieselbe Liste wie der Schirm « Entscheidungen » ; das alte Formular bleibt unter « Alle Funktionen und Abläufe »
  
   dossier: { an: () => fassungGesteAn(), hat: (e, profil) => dossierLaden().then((m) => m.istEntscheidung(e.id, profil)), zeigen: (id, profil, zu) => <DossierEinzeln id={id} profil={profil} onSchliessen={zu} /> },
   // gesteOeffnen refuse cette adresse (« schon da » : il est écrit pour le Planspiel) ; même geste que son repli
@@ -50,6 +52,13 @@ const PORTEN = {
 // « Abbrechen » dans la question d'avant le Ja ; un Bereich arrêté (le Ja est gardé) ; un ordre qui attend une autre personne, ou pris par un autre poste
 const NEUTRAL = new Set(["abgebrochen", "stopp", "andere_person", "laeuft", "schon"]);
 const ANDERSWO = { laeuft: "Das wird gerade an einem anderen Gerät ausgeführt.", schon: "Das ist schon erledigt." };
+/** Le Lohn sur cette page. Seulement pour qui a l'écran « Lohn (automatisch) » ; pas encore contrôlé : dit à la Lohnbuchhaltung seule, avec le geste qui le contrôle. */
+function lohnZeile(profil, x) {
+  if (!ansichtenVon(profil).includes("lohnauto")) return null; const ziel = { pfad: "/lohnauto" }, eigen = profil === "lohn";
+  if (!x) return profil === "lohn" ? { was: "Ob sich der Monat abschließen lässt, ist noch nicht geprüft", unter: "Der Prüfassistent rechnet, sobald du den Lohn öffnest.", geste: "Lohn prüfen", ziel, eigen } : null;
+  const was = lohnSatz(x); if (was) return { was, unter: "Sonst verschiebt sich der Abschluss des Monats. Aus dem Prüfassistenten.", geste: "Punkte ansehen", ziel, eigen, punkte: x.punkte };
+  return profil === "lohn" ? { was: `${monatWort(x.monat)}: ${x.geschlossen ? "Der Monat ist abgeschlossen" : "Nichts verhindert den Abschluss"}`, unter: "Aus dem Prüfassistenten.", geste: "Lohn öffnen", ziel, eigen, punkte: 0 } : null;
+}
 /** Une file plus vieille que cela dit son heure. */
 const ALT_MS = 6 * 60 * 1000;
 const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
@@ -133,7 +142,7 @@ function useAuftraege(profil, porten, gelesenAm) {
 }
 
 export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
-  const useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
+  const lohnS = useLohnStand(), useL = porten.useListe, roh = useL(profil), stand = useSyncExternalStore(porten.abonnieren, porten.stand, porten.stand), gelesenAm = (stand && stand.gelesenAm) || null;
   const A = useAuftraege(profil, porten, gelesenAm), [standFehlt, setStandFehlt] = useState(false);
   useEffect(() => {
     let da = true;
@@ -148,7 +157,7 @@ export function MeinZwillingLive({ profil, Alt, props = {}, porten = PORTEN }) {
   const alt = gelesenAm && porten.jetzt() - Date.parse(gelesenAm) > ALT_MS ? berlinJetzt(Date.parse(gelesenAm)) : null;
   const dossier = useMemo(() => (porten.dossier && porten.dossier.an() ? { hat: (e) => porten.dossier.hat(e, profil), zeigen: (id, zu) => porten.dossier.zeigen(id, profil, zu) } : null), [porten, profil]);
   const zeigen = porten.entscheidung ? porten.entscheidung(profil) : null;   // droit vérifié là-bas ; null : rien
-  return <MeinZwillingNeu {...A} liste={liste} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { offen: A.offeneEntscheidungen, zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
+  return <MeinZwillingNeu {...A} liste={liste} heute={berlinJetzt(porten.jetzt()).tag} lohn={lohnZeile(profil, lohnS)} ablauf={porten.ablauf || null} dossier={dossier} entscheidungen={zeigen ? { zeigen: () => zeigen } : null} von={alt ? `${deTag(alt.tag)}, ${alt.uhr}` : null} weiteres={Alt ? () => <Alt {...props} /> : null} />;
 }
 /** Dans la Lage : la Lage montre déjà ce qui attend. La carte ne dit que ce que le Zwilling a fait, combien d'ordres attendent, et ouvre la page. */
 export function MeinZwillingKarteLive({ profil, porten = PORTEN }) {

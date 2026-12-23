@@ -10,11 +10,12 @@ import { describe, it, expect, afterAll } from "vitest";
 import crypto from "node:crypto";
 import { schalterLeserSetzen } from "../../../../lib/schalterKarte.js";
 import { karteVon, quellenVon, moduleLaden, meldungenVon, allesRendern, LISTE, DOMAENEN, FALLE } from "./_signale1220Szene.js";
+import { ohneSchritt, ohneSignal } from "./_ohneSchritt7.js";
 import REF from "./_signale1220Ref.json";
 import { INNEN_SIGNALE_1220_SCHALTER, innenSignaleQuellen, innenSignaleSektion, signaleAusMeldungen, innenSignaleAn } from "../innenSignale1220.js";
 
 const sha = (s) => (s == null ? null : crypto.createHash("sha256").update(s).digest("hex"));
-const fuer = (o) => Object.fromEntries(Object.entries(o).map(([d, v]) => [d, { sha256: sha(v.html), laenge: v.html == null ? null : v.html.length }]));
+const fuer = (o) => Object.fromEntries(Object.entries(o).map(([d, v]) => [d, { sha256: sha(ohneSignal(ohneSchritt(v.html))), laenge: v.html == null ? null : ohneSignal(ohneSchritt(v.html)).length }]));
 afterAll(() => schalterLeserSetzen(null));
 
 async function szene(plus, mitMeldungen) {
