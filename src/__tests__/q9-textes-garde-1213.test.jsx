@@ -96,10 +96,12 @@ const STADT_1222 = Object.freeze({
   "modules/planspiel1215/host/plan1222/ville-chiffres/ansicht2.js": ".875rem",
   "modules/planspiel1215/host/plan1222/ville-entscheidungen/malen.js": "1.25rem .875rem .75rem .8125rem 1.25rem",
   "modules/planspiel1215/host/plan1222/ville-fristen/stil.js": "1rem",
-  "modules/planspiel1215/host/plan1222/ville-modi/stil.js": ".875rem 1.125rem .9375rem .8125rem 1.375rem .8125rem .875rem .8125rem .75rem .8125rem .8125rem .8125rem",
+  "modules/planspiel1215/host/plan1222/ville-modi/stil.js": ".875rem 1.125rem .9375rem .8125rem 1.375rem .8125rem .875rem .8125rem .75rem .8125rem .8125rem .8125rem .8125rem .8125rem",
   "modules/planspiel1215/host/plan1222/ville-passation/stil.js": ".9375rem 1.0625rem 1rem .875rem .8125rem .875rem .875rem .8125rem .8125rem",
   "modules/planspiel1215/host/plan1222/ville-propagation/stil.js": ".875rem .9375rem .875rem .8125rem .8125rem .875rem .875rem .875rem .875rem .75rem",
   "modules/planspiel1215/lesen/innen/modell1222/bild/stil.js": ".5625rem",
+  "modules/planspiel1215/host/plan1222/wirtschaft/Mehrkosten.jsx": ".8125rem .75rem .875rem .8125rem 1rem",
+  "modules/planspiel1215/host/plan1222/zugang/teil.js": "0.71875rem",
 });
 const schriftErlaubt = (datei, stelle) => SCHRIFT_ERLAUBT.some((x) => x.datei === datei && (!x.stelle || stelle.includes(x.stelle)));
 
