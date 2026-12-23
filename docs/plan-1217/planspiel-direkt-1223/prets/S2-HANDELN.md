@@ -1,4 +1,36 @@
-# PRÊT · S2-HANDELN · FINI, lot 11 (23.12.2026)
+# PRÊT · S2-HANDELN · lot 12, les quatre rouges d'ABNAHME-2 (23.12.2026)
+
+- Branche `c4/smart-josan-handeln-1223`, sha `fb46bd760dd`. Y sont réunies la tête de COORD4 et `c4/tete-gardes-1223` (Z2).
+- Clé `josan:zwilling_eins_1223`, livrée AUS. Rien n'est posé, aucune clé n'est allumée, aucune migration neuve.
+
+## Les quatre rouges
+1. **Tausch** : Josan joue le calcul du Planungsassistent (`tauschLauf`). Refusé ou pas jugé : pas de oui, et la raison. Le Planungsassistent n'offre plus « eintragen » non plus quand véhicule, trajet et lit n'ont pas été lus. Code : `handelnTausch.js`, `saetze.js`.
+2. **Werkstatt** : la carte porte la phrase de l'écran, mot pour mot (`fahrzeugWarnung`). C'est un avertissement, pas un refus (décision du 02.09).
+3. **Phrases passées au plan** : la phrase déposée était lue par l'ancien lecteur. Elle passe maintenant par le même lecteur que la phrase tapée, une fois le plan chargé. Aussi : une date TT.MM.JJJJ est comprise, et « KW 52 » se lit sur le lundi de la semaine.
+4. **325 BÜP** : le Planungsassistent a raison, les deux personnes proposées n'ont ni titre ni pièce pour 325. La ville disait « noch nicht geprüft » faute de distinguer « rien enregistré ». Elle dit maintenant « kein Nachweis für 325 erfasst ». Corrigé à la lecture des personnes (`personenLesen.js`, `juges/richter.js`).
+
+## À décider par la Geschäftsführung (rouge 4)
+La ville propose encore ces personnes, avec la remarque « Nachweis fehlt ». Le Planungsassistent ne les propose pas. C'est la règle du 18.12 : « Ça ne propose pas SI ET SEULEMENT SI c'est gesperrt » (fiche `concept-v2-echte-daten-1217`). Je ne l'ai pas changée. Garder les deux règles, ou une seule : c'est à la Geschäftsführung de le dire.
+
+## Petits défauts corrigés
+Une Schicht storniert ne compte plus dans « Schichten in dieser Zeit ». Un Urlaub déjà genehmigt n'est plus montré comme ouvert. « Demande les pointages manquants » est compris. « Absperrgitter » suffit pour « Absperrgitter (…) » ; deux articles du même mot : Josan demande.
+
+## Les sept oui dans l'app entière
+`app-bank.mjs --teil rest` : Fahrt, Wochenziel, Maßnahme, Pflichtunterweisung, Ausgabe, Bedarf, Einladung, puis les quatre rouges. 47/47 à 1440 et 47/47 à 360. Les dix premiers gestes : 57/57 à 360. Clé éteinte : 12/12.
+L'Einladung est passée par un serveur simulé dans la page, à une adresse inventée. Aucun e-mail n'est parti.
+
+## Tests
+2584/2584 ; 1129/1129 ; 2549/2549 ; `modules/v2`, gardes de Z2 et audit-schirm-rendu : 9685 verts, 6 échecs attendus. Le banc a tourné juste avant le dernier commit, qui ajoute une clé à la liste de la page.
+
+## Pas fait, pas joué
+- Un Tausch accepté puis écrit dans le navigateur : l'échange essayé est refusé des deux côtés. Le oui est couvert par les tests seulement.
+- Ist-Zeiten et Tankbelege : une personne sans compte n'est toujours connue qu'après le oui.
+- La page `public/planspiel-fassung` n'est pas rebâtie : à faire par COORD2, sa liste de clés a une ligne de plus.
+- La suite entière et pg_cron réel.
+
+---
+
+# S2-HANDELN · lot 11 (23.12.2026)
 
 - Branche `c4/smart-josan-handeln-1223`, sha `f5bddcdca56` (la tête `9e00eb3b0ba` y est réunie).
 - Clé `josan:zwilling_eins_1223`, livrée AUS. Rien n'est posé, aucune clé n'est allumée. Pas de nouvelle migration.
