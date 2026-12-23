@@ -87,7 +87,10 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
     lage: (m, neues) => { M = m; NEUES = neues; if (window.FERTIG) zband(); },
     zeig: (v, war) => { M = BUEHNE.meta(ICH); let hin = ''; if (v) { hin = stelle(v); kopf(); malen({ alles: true }); $('seite').scrollTop = v.seite; $('raumtabs').scrollLeft = v.tabs; ICH.scrollTo(0, v.y); } if (war) { const u = K.unterschied(war, abdruck()); WAS = u; if (u.hell.length || u.zahl.length) leuchten(u); } zband(); if (hin) toast(hin); wecken(); },
     fokus: q => { const x = q && document.querySelector(q); if (x) x.focus({ preventScroll: true }); },
-    gescheitert: g => { FEHL = g; zband(); }, nachricht: d => ICH.dispatchEvent(new CustomEvent('ps-app', { detail: d })),
+    gescheitert: g => { FEHL = g; zband(); }, nachricht: d => {
+      if (d.art === 'autopilot' && typeof AUTO !== 'undefined' && AUTO.lesung) { AUTO.fragen = () => { BUEHNE.anApp({ art: 'lesen' }); }; if (d.mensch) AUTO.mensch(d.mensch); if (d.lesung) AUTO.lesung(d.lesung); return; }
+      if (d.art === 'dran' && typeof UEBERGABE !== 'undefined') { UEBERGABE.nimm(d.dran); return; }
+      ICH.dispatchEvent(new CustomEvent('ps-app', { detail: d })); },
   };
   window.PSDIREKT = API; setTimeout(() => BUEHNE.bereit(ICH, API), 0);
 }

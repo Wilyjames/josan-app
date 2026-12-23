@@ -1,0 +1,18 @@
+PRÊT · Teil `sakra` · c2/direkt-sakra-1223 @ 93c7b7b9c83 · égalité : maison Sakra identique, Unterkunft 5/5 décisions · 1 900 ms
+EN COURS · contrôle maison par maison, 2 : 18 chiffres sur 18 égaux à l'écran (base inventée) ; suite complète UTC et Berlin en cours
+
+**Pour le Bauer `haeuser` (D1)** : `K.SAKRA` = `{ sakra, unterkunft }`, la forme exacte de `sakra.json`. `unterkunft.nichtGelesen` peut être présent.
+
+**Écarts trouvés dans mes cinq maisons, corrigés à la source**
+| Maison | La page disait | Source | Maintenant |
+|---|---|---|---|
+| Unterkunft | vide, ou « kein Haus angelegt » en dur | décisions, candidats, Bedarf non lus ; date et texte supposés | les trois sources se complètent ; « Fahrt » n'est pas un lit, un séjour à venir n'est pas « vorbei » ; une personne une seule fois |
+| Fahrgemeinschaft | toutes les Schichten « Ohne Fahrt », « nicht eingetragen » | la case « Auto » du Wochenplan n'était pas lue | qui conduit part de « Ohne Fahrt » ; les autres voient la voiture de leur Schicht |
+| Fahrgemeinschaft | rien sur le permis | permis et voiture attribuée non lus | permis absent ou périmé dit, aussi pour qui conduit seul |
+| Fuhrpark (écran « Bedarf ») | voiture trop petite d'une place | la place du conducteur oubliée | clé existante `fix:v2_fahrzeug_plaetze_1222` (AUS = avant) |
+| Fuhrpark, Fahrgemeinschaft, Kraftstoff, Unterkunft, Material | « Ende der Schichten: nicht gelesen » | la fin écrite « 06:00–14:30 » n'était pas passée | heures lues, sans la pause, comme les autres maisons |
+
+**Attention, autres fenêtres** : les modèles de ces maisons changent (sous `planspiel:innen_modell_1222`) : une égalité prouvée contre l'ancien `bau.json` se rejoue sur ce commit.
+**Écarts voulus avec s7.js** : monde B de `sakra-gleich.mjs`.
+**Rejouer** : `KARTE=<clés>.tsv BANK_TMP=<dossier> node scripts/planspiel-innen-w2-1223/haus-schirm.mjs` ; `S7=<…>/s7.js … sakra-gleich.mjs A` (puis `B`). `bank-node.mjs` ouvre l'app en Node sur la base inventée en 7 s, sans navigateur : utilisable par toutes les fenêtres.
+**Pas vérifié** : la base réelle (pas d'accès d'ici).

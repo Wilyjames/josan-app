@@ -3,8 +3,10 @@
      { von:'josan-app', art:'stand', gelesen: ISO-Zeit der Lesung, quelle:'direkt' | 'letzte', d1, d2, d3, nichtGelesen:[{ was, grund?, stand?: ISO }] }
         d1, d2, d3: Objekt, JSON-Text oder gepackt (base64) ; fehlt ein Block, gilt der vorige weiter.
      { von:'josan-app', art:'puls', verbunden: true | false, laeuft?: true, gelesen?: ISO, nichtGelesen? }   mindestens alle 30 Sekunden
+     { von:'josan-app', art:'autopilot', lesung:{ gelesen: ms, fehlt:[…] }, mensch:{ name, darf } }   (K7) wird nach jedem Tausch wieder angelegt
+     { von:'josan-app', art:'dran', dran: { um, f, h } }   (K5, dranSeite) wird nach jedem Tausch ohne Weg (h) wieder angelegt
      Jede andere art geht unverändert an die Seite weiter (Ereignis „ps-app“).
-   Nachricht der Seite an die App: { von:'josan-planspiel', art:'bereit' | 'gezeigt' | 'zurueck' | …, gelesen? } */
+   Nachricht der Seite an die App: { von:'josan-planspiel', art:'bereit' | 'gezeigt' | 'fehler' | 'zurueck' | 'lesen' (bitte vollständig neu lesen), gelesen? } */
 const DIREKTKERN = (() => {
   const STUMM = 90000, BLOECKE = ['d1', 'd2', 'd3'];
   const FU = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }), FT = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' });

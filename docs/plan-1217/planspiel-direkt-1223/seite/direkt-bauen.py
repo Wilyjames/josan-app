@@ -26,18 +26,18 @@ tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(t):holen(t.trim()))(
 # (2) Uhr, Tag, Woche aus der Lesung
 m = re.search(r"const UM='\d\d:\d\d';", prog)
 if not m: sys.exit('ABBRUCH: Die Uhr (UM) ist nicht gefunden')
-tausch(m.group(0), "const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z'));", 'Uhr')
+tausch(m.group(0), "const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z')),SCHH=DATEN.bahn[0].reduce((n,r)=>n+r.length,0),FREIH=DATEN.bahn[5][2].length;", 'Uhr')
 WEICH = [  # (Muster, Ersatz): darf fehlen, wenn die Quelle es inzwischen selbst richtig macht
  (r"Kopie (?:der App )?vom 22\.12\.2026, ' \+", "Stand ' + TAGD + ', ' +"),
  (r"'Unterkunft gebraucht, KW 52': 'Bett gebraucht, KW 52'", "['Unterkunft gebraucht, KW ' + KWH]: 'Bett gebraucht, KW ' + KWH"),
  (r"j === '2026'", "j === TAGH.slice(0, 4)"), (r"t => t\.replace\(/\\\.2026/, '\.'\)", "t => t.replace('.' + TAGH.slice(0, 4), '.')"),
- (r"pad\(22 \+ t\) \+ '\.12\.2026, '", "(x => x.slice(8, 10) + '.' + x.slice(5, 7) + '.' + x.slice(0, 4))(KERN.plusTage(TAGH, t)) + ', '"),
  (r"'22\.12\.2026, ' \+", "TAGD + ', ' +"),
  (r"Date\.UTC\(2026, 11, 22,", "Date.UTC(+TAGH.slice(0, 4), +TAGH.slice(5, 7) - 1, +TAGH.slice(8, 10),"),
- (r"\bGES = 121\b", "GES = RE.sh.wo.schichten"),
- (r"'Freigegeben: 0 von 121 Schichten', 'KW 52', 'w', \{ k: '0 von 121' \}", "'Freigegeben: 0 von ' + RE.sh.wo.schichten + ' Schichten', 'KW ' + KWH, 'w', { k: '0 von ' + RE.sh.wo.schichten }"),
- (r"' von 121 Schichten", "' von ' + RE.sh.wo.schichten + ' Schichten"),
+ (r"\bGES = 121\b", "GES = SCHH"),
+ (r"'Freigegeben: 0 von 121 Schichten', 'KW 52', 'w', \{ k: '0 von 121' \}", "'Freigegeben: ' + FREIH + ' von ' + SCHH + ' Schichten', 'KW ' + KWH, 'w', { k: FREIH + ' von ' + SCHH }"),
+ (r"' von 121 Schichten", "' von ' + SCHH + ' Schichten"),
  (r"'KW 52, bis jetzt'", "'KW ' + KWH + ', bis jetzt'"),
+ (r"e: '0 von ' \+ GES", "e: FREIH + ' von ' + GES"), (r"seit dem 14\.12\.'", "seit dem ' + FAKT[0].tag"),
  (r"<p>KW 52: ", "<p>KW ${KWH}: "), (r"Schichten in KW 52<", "Schichten in KW ${KWH}<"),
  (r"'705 Abläufe'", "RE.ab.z.katalog + ' Abläufe'"),
 ]
@@ -61,6 +61,7 @@ WORTE = [
  (r"zum Stand der Kopie:", "jetzt:"), (r"mit dem Stand der Kopie vom", "mit dem Stand vom"),
  (r"mit der Kopie des Wochenplans von", "mit dem Wochenplan vom"), (r"mit der Kopie der Bücher von", "mit den Büchern von"), (r"auf der Kopie von", "mit dem Stand von"), (r"Stand: Kopie des Wochenplans von", "Stand: Wochenplan vom"),
  (r"In der Kopie von heute", "In der App"), (r"in der Kopie von heute", "in der App"), (r"'Kopie der App vom ' ?\+", "'Stand der App vom ' +"), (r"'Kopie von '", "'Lesung vom '"),
+ (r"dieselbe Kopie", "derselbe Stand"), (r"gleiche Kopie", "gleicher Stand"), (r"keine neuere Kopie", "keinen neueren Stand"), (r"`Kopie vom \$\{AN", "`Stand vom ${AN"),
  (r"in dieser Kopie", "in dieser Lesung"), (r"\b([Ii])n der Kopie\b", r"\1n der App"), (r"aus der Kopie\b", "aus der App"), (r"Entscheidungen der Kopie", "Entscheidungen der App"), (r"Die Kopie führt", "Die App führt"),
  (r"Die Kopie bleibt erhalten", "Der letzte Stand bleibt erhalten"), (r"Die Kopie bleibt, wie sie ist", "Der Stand bleibt, wie er ist"),
 ]
