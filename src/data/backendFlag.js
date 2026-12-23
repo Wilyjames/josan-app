@@ -441,3 +441,5 @@ export function karteNachholen() {
 }
 /** « Gefragt, und app_config hat noch nie geantwortet ». Anders als konfigAusstehend() : eine Antwort ohne Zeile read_from ist eine Antwort. */
 export function karteFehlt() { return konfigAusstehend() && !konfigHatGeantwortet(); }
+/** K11 (start_wiederholt_1223) : der Schirm der Panne fragt mit jeder Bitte auch die Karte. EINE Nachfrage im ganzen Modul (oben, ohne Schalter) : dieselbe Tür. */
+export function karteErneut() { karteNachholen(); }

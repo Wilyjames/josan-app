@@ -51,5 +51,6 @@ export const AUSFUEHRUNGS_WEGE = Object.freeze([
   { datei: "src/modules/v2/kanal/einmal.js", aufruf: "zwilling_ereignis_melden", klasse: "marke", braucht: "—" },
   { datei: "src/modules/v2/anschluss/zuordnungServer1220.js", aufruf: "upsert", klasse: "marke", braucht: "—" },   // cea452661ac (fix:v2_zuordnung_server_1220, ordre n°119, AUS) : « Zuordnung bestätigt » gardé au serveur, aucun geste métier
   { datei: "src/modules/v2/pilot/passage1220.js", aufruf: "insert", klasse: "marke", braucht: "—" },   // 212bfc1e392 (concept:v2_pilot_passage_1220, lot 26 n°105, AUS) : un point de passage du Pilot coché par son rôle, aucun geste métier
+  { datei: "src/modules/v2/ansicht/pilot/losStand1222.jsx", aufruf: "upsert", klasse: "marke", braucht: "—" },   // C2 22.12 (planspiel:konzept_auftrag_daten_1222, AUS) : le Stand d'un Los L0–L7 posé par la direction (17.4), aucun geste métier
   { datei: "src/modules/v2/ausfuehrung/ausfuehren.js", aufruf: "haende", klasse: "abgeschaltet", braucht: "Schlüssel AN: nichts wird gesendet" },
 ]);

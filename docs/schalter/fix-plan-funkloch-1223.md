@@ -23,6 +23,10 @@ saisie se dépose dans la file « wartet auf dein OK ».
 **Boutons** : dès que l'écriture n'attend plus que le réseau, un bouton (« ＋ Schicht », « ＋ Material ») ou une carte de l'assistant reprend la main, et
 l'échange se confirme sans attendre le serveur, comme hors ligne avant.
 
+**Page rechargée, puis écran de panne à l'ouverture** (23.12) : le plan pouvait être lu avant les clés ; la saisie restait sur l'appareil jusqu'au chargement
+suivant, et le bandeau pouvait dire « NICHT gespeichert ». Elle part maintenant dès que les clés arrivent, et ce bandeau s'en va. Les clés arrivent en secondes
+avec `start_wiederholt_1223`, au bout de 5 minutes sans elle : allumer les deux ensemble.
+
 **Empfehlung: an**
 
 **Banc** : `src/lib/__tests__/plan-funkloch-1223.test.js`, `src/data/__tests__/plan-funkloch-nachholen-1223.test.js` ; essai à deux navigateurs : `scripts/planspiel-direkt-1223/zwei.mjs` (branche c4/direkt-k11-1223).
