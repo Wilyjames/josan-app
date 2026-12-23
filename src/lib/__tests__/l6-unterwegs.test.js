@@ -596,6 +596,13 @@ describe("RENDU · UnterwegsLeiste et SakraMappe", () => {
     expect(k.html).not.toContain("kein Dokument");
   });
 
+  it("la lecture tombe alors que le réseau est là : jamais « Kein Netz »", async () => {
+    vi.stubGlobal("navigator", { onLine: true });
+    const k = await rendu({ unterwegs: { quelle: "keine", dokumente: null, grund: "keine" } }); expect(k.html).toContain(k.M.MAPPE_GRUND_TEXT.keine_trotz_netz); expect(k.html).not.toContain("Kein Netz");
+    const g = await rendu({ unterwegs: { quelle: "geraet", dokumente: [], gelesenAm: "2026-10-06T05:30:00.000Z", mappe: { schichten: [], dokumente: [] } } }); expect(g.html).toContain("Nicht neu gelesen"); expect(g.html).not.toContain("Kein Netz");
+    vi.stubGlobal("navigator", { onLine: false }); const o = await rendu({ unterwegs: { quelle: "keine", dokumente: null, grund: "keine" } }); expect(o.html).toContain(o.M.MAPPE_GRUND_TEXT.keine);
+  });
+
   it("un geste en file : la pastille « lokal erfasst, nicht bestätigt » et l'heure du geste ; jamais « gespeichert »", async () => {
     const { html } = await rendu({ unterwegs: null }, (M) => {
       M.gesteErfassen({ art: "unterschreiben", dokumentId: "d1", zone: "sakra", zoneLabel: "Sakra", bild: STRICH, gesteAm: GESTE_AM, konto: null, person: BERTA });

@@ -9,7 +9,7 @@ const f = (regel, o = {}) => ({ id: `${regel}:x`, regel, schwere: "orange", text
 describe("les sept réponses", () => {
   it("TÜV : dépassé « ist abgelaufen », seit … ; à venir « läuft bald ab » ; sans date « ist fällig »", () => {
     const alt = eins(f("fahrzeug_tuev_laeuft_ab", { frist: tag(-6), person: null, baustelle: "XX-UE 101", ursache: "Der Termin ist vorbei.", beleg: { zeit: `${tag(-5)}T08:00:00Z` } })), p = punktVon(alt, jetzt);
-    expect(alt.was).toBe("Der TÜV eines Fahrzeugs ist abgelaufen"); expect(p).toMatchObject({ gruppe: "jetzt", wen: "XX-UE 101", seit: de(tag(-6)), warum: "Der Termin ist vorbei.", tun: { dran: "Fuhrpark" } }); expect(p.woher).toMatch(/^aus der gemeinsamen Lage, zuerst gemeldet am \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr$/);
+    expect(alt.was).toBe("Der TÜV eines Fahrzeugs ist abgelaufen"); expect(p).toMatchObject({ gruppe: "heute", wen: "XX-UE 101", seit: de(tag(-6)), warum: "Der Termin ist vorbei.", tun: { dran: "Fuhrpark" } }); expect(p.woher).toMatch(/^aus der gemeinsamen Lage, zuerst gemeldet am \d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr$/);
     expect(eins(f("fahrzeug_tuev_laeuft_ab", { frist: tag(3) })).was).toBe("Der TÜV eines Fahrzeugs läuft bald ab"); expect(eins(f("fahrzeug_tuev_laeuft_ab")).was).toBe("Der TÜV eines Fahrzeugs ist fällig");
   });
   it("un sujet protégé ne donne ni nom ni raison", () => { const p = punktVon(eins(f("abwesenheit_offen", { person: "P-1 Probe", ursache: "krank seit gestern" }), "verwaltung"), jetzt); expect(JSON.stringify(p)).not.toMatch(/P-1|krank/); expect(antworten(p).fehlt).toContain("warum"); });
@@ -27,6 +27,7 @@ describe("les sept réponses", () => {
   it("un préavis réuni avec sa chose ne fait pas une deuxième chose : carte et thème disent le même nombre", () => {
     const n = [1, 2, 3], faelle = [...n.map((i) => f("pflicht_vor_einsatz", { id: `pflicht_vor_einsatz:${i}`, baustelle: `Probe ${i}`, tag: tag(0) })), ...n.slice(0, 2).map((i) => f("frist_droht", { id: `frist_droht:${i}`, text: "Frist heute: x", frist: tag(0), quelle: { regel: "pflicht_vor_einsatz", id: `pflicht_vor_einsatz:${i}` } }))];
     const l = wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle } } } }), k = l.karten.find((e) => /^Pflichten/.test(e.was));
+    const g = (e) => punktVon({ id: "x", was: "x", ...e }, jetzt).gruppe; expect([g({ tag: tag(-3) }), g({}), g({ dringend: true }), g({ tag: tag(2) }), g({ tag: tag(20) })]).toEqual(["heute", "spaeter", "heute", "woche", "spaeter"]);
     expect(l.zahlen.offen).toBe(5); expect(k.was).toBe("Pflichten vor dem Einsatz: 3"); expect(l.gruppen.find((g) => g.regel === "pflicht_vor_einsatz").anzahl).toBe(3); expect(punktVon(k, jetzt)).toMatchObject({ anzahl: 3 });
   });
 });
