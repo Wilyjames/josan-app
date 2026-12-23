@@ -2603,8 +2603,7 @@ export async function baustelleSidecarsLoeschen(plan, optionen = {}, sperre = nu
       akteur: wer, rolle: drole || null, grund,
       details: { geloescht: [...new Set([...(plan.refs || []).map((r) => clean(r.titel)),
         ...((plan.baustellen || []).map(clean))])].filter(Boolean),
-        kaesten: eintrag.kaesten, wochen: [...new Set((plan.refs || []).map((r) => r.weekTag).filter(Boolean))],   // quelles semaines : le rang des autres Baustellen n'y change que là (lu par le Verlauf de la ville)
-        bereiche, dateien: fileIds.size,
+        kaesten: eintrag.kaesten, wochen: [...new Set((plan.refs || []).map((r) => r.weekTag).filter(Boolean))], bereiche, dateien: fileIds.size,   // wochen : le rang des autres Baustellen ne change que dans ces semaines-là (Verlauf de la ville)
         indexzeilen: indexZeilen.length,
         // S33 bord (2) / S77 : le journal, les cloches, et si ce passage-ci
         // etait une REPRISE — sinon deux lignes identiques a une heure d'ecart

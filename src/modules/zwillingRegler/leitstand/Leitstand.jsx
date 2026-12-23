@@ -336,7 +336,7 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
 /** L'écran monté (Lage de la Geschäftsführung et de l'Administrator). Clé éteinte : null. */
 export default function Leitstand({ faelle = [], heute = "", darf = false, drole = "chefin", onGehZu = null, lesen = null, teil = null } = {}) {
   const an = leitstandAn();
-  const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole }); faelle = useStabilNachInhalt(faelle, leitstandSchnellAn()); const zuerst = useZuerst(heute, drole, !!daten || teil !== "oben");
+  const { daten, neu } = useLeitstandDaten(heute, { lesen, profil: drole, zuerst: teil === "oben" }); faelle = useStabilNachInhalt(faelle, leitstandSchnellAn()); const zuerst = useZuerst(heute, drole, !!daten || teil !== "oben");
   if (!an) return null;
   const Ansicht = leitstandPremiumAn() ? LeitstandPremiumAnsicht : LeitstandAnsicht;   // Z1 (13.12) : zwilling:leitstand_premium_1213 — AUS : la vue d'hier
   const darfR = darf && !!(daten && daten.soll && daten.soll.darf_regeln); if (teil === "oben") return <Ansicht teil={teil} zuerst={zuerst} daten={daten} faelle={faelle} heute={heute} darf={darfR} neu={neu} onGehZu={kachelGehZu(onGehZu, { heute })} zeitraumStart={kachelRueckZeitraum() || undefined} />;   /* S5-LAGE 23.12 : en haut de la Lage, la Kette et ses tuiles ; « rest » : dans « Mehr zur Lage » ; null : l'écran entier */

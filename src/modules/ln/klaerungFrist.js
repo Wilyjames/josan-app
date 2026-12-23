@@ -36,9 +36,11 @@ export function berlinerTag(iso) {
   const t = Date.parse(txt(iso));
   if (!Number.isFinite(t)) return "";
   try {
-    return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t));
+    BERLIN = BERLIN || new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" });   // construit une fois : appelé des milliers de fois par « Rechnung fehlt », le construire coûtait plus que tout le reste
+    return BERLIN.format(new Date(t));
   } catch { return ""; }
 }
+let BERLIN = null;
 
 /** n jours ouvrés (lundi–vendredi) après le jour donné. */
 export function plusWerktage(iso, n = KLAERUNG_FRIST_WERKTAGE) {

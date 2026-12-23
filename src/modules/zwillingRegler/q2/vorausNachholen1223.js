@@ -26,8 +26,9 @@ async function fabrikenLaden() {
 export async function nachholen(lesen, { lebt = () => true, fabriken = fabrikenLaden } = {}) {
   const { rechnen, f } = await fabriken();
   const r = await medizinVorab(() => rechnen(lesen(), f));
-  if (!lebt() || nochOffen(r)) return false;
+  if (!lebt()) return false;
   const l = vorausblickLetzter();
+  if (nochOffen(r)) { if (!l || (nochOffen(l.r) && l.r.abdeckung.grund !== r.abdeckung.grund)) vorausblickMelden({ ...((l && l.r) || {}), ...r }); return false; }   // R24 : la bande dit « wird geladen », plus « noch nicht berechnet »
   vorausblickMelden({ ...((l && l.r) || {}), ...r });
   return true;
 }
@@ -44,5 +45,5 @@ export function useVorausNachholen(q, an = true) {
     let lebt = true;
     const t = setTimeout(() => { nachholen(() => ref.current, { lebt: () => lebt }).catch((e) => console.warn("[prognose] nachholen", e)); }, l ? 0 : 1200);   // jamais avant le premier dessin de l'écran
     return () => { lebt = false; clearTimeout(t); };
-  }, [bereit, stand]);
+  }, [bereit, stand, q && q.sd, q && q.antraege, q && q.qualis, q && q.verf, q && q.vw && q.vw.maDokumente]);   // eslint-disable-line react-hooks/exhaustive-deps -- R24 : une source tombée puis revenue refait la prévision
 }
