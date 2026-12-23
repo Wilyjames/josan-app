@@ -19,7 +19,7 @@ export function bsPlan(bs, weeks) {
 }
 
 export const teil = {
-  name: "bsplan", braucht: ["EINZEL", "IQ"], liefert: ["BSPLAN"], tabellen: [], schluessel: [],
+  name: "bsplan", braucht: ["EINZEL", "IQ"], liefert: ["BSPLAN"], tabellen: [],
   async rechne(K) {
     if (!Array.isArray(K.IQ.weeks)) throw new Error("Wochenplan: nicht gelesen");
     return { BSPLAN: bsPlan(K.EINZEL.bs, K.IQ.weeks) };

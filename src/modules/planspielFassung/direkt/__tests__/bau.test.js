@@ -5,6 +5,7 @@ import { SAKRA_DOMAENE } from "../../../planspiel1215/host/innenW1Modell1222.js"
 import { PROFIL_INNEN } from "../../../planspiel1215/lesen/innen/profil/index.js";
 import { buendel, jeMerken } from "../hilfe/innenLauf.js";
 import { kontextNeu } from "../kontext.js";
+import { betroffen } from "../lauf.js";
 
 const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const mitK = (innenLesen) => { const K = kontextNeu({ jetzt: Date.UTC(2026, 11, 30, 9), profil: "chefin" }); K.werte.set("I", { innenLesen }); K.werte.set("Q", {}); K.werte.set("IQ", { weeks: [] }); return K; };
@@ -31,8 +32,16 @@ describe("planspielFassung · direkt · bau", () => {
     await expect(teil.rechne(mitK(async () => ({ art: "fehler" })))).rejects.toThrow(/kein Ort gelesen/);
   });
   it("die Tabellen, die eine Lesung selbst beschreibt, stehen nicht in der Liste (sonst liefe das Direkte im Kreis)", () => {
-    for (const t of ["zwilling_messung_beginn", "netz_wort_memo_1221", "medizinisch_zugriffe", "app_state_signal"]) expect(teil.tabellen).not.toContain(t);
-    expect(new Set(teil.tabellen).size).toBe(teil.tabellen.length); expect(new Set(teil.schluessel).size).toBe(teil.schluessel.length);
+    for (const t of ["zwilling_messung_beginn", "netz_wort_memo_1221", "medizinisch_zugriffe", "app_state_signal", "app_state"]) expect(teil.tabellen).not.toContain(t);
+    expect(new Set(teil.tabellen).size).toBe(teil.tabellen.length);
+  });
+});
+
+describe("planspielFassung · direkt · bau, was ihn neu rechnen lässt", () => {
+  it("eine Schicht, ein Antrag oder eine Woche ja; ein Schlüssel, den kein Ort liest, nein", () => {
+    const f = (t) => betroffen([{ ...teil, braucht: [] }], [t]).has("bau");
+    for (const t of ["schichten", "app_state#state:antraege", "app_state#plan:week:21.12-27.12.26", "app_state"]) expect(f(t)).toBe(true);
+    for (const t of ["app_state#app:ui", "geo_cache"]) expect(f(t)).toBe(false);
   });
 });
 
