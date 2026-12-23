@@ -100,3 +100,60 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 
 - `liegt.js` montre aussi les cas ouverts, ceux signalés après leur Frist et ceux qui ont seulement cessé d'être signalés ; une valeur vide dit « noch nicht gemessen ». Essayé avec la forme de aee057f70b2 et des nombres inventés : test-36-liegt 14/14 en 1440, 390, 360. Pas vu avec les données de l'app.
 - Recette : 83 oui, 26 en partie, 3 remplacées par un ordre plus récent (V.3, 2A.5, 4.3), 18 à juger dans l'app. 2C.3 et I.9 sont le travail de C2-SPERRE.
+
+## Les gestes du quotidien : jouables en deux clics, avec ce qui en suit (23.12., soir)
+
+Demande de COORD2, 17:06. Page : `taeglich.js` (nouveau), `spielen.js`, `teile/b9-sim.js`, `stil-zz8-taeglich.css`. Essai : `abnahme/test-49-taeglich.mjs`, 47/47 à 1440, 390 et 360.
+
+Chemin : **clic 1 « Simulation »** (la page « Dieser Fall » s'ouvre, le bloc « Handgriffe im Alltag » est plus bas, il faut défiler), **clic 2 le geste**. La prochaine schicht et la personne sont déjà choisies. Le même groupe est en tête sous « Was wäre wenn? », « Handgriff ». La recherche le filtre aussi.
+
+Pour chaque geste, « Was daraus folgt » montre : qui manque, heures, remplaçant, trajet, lit, coût, quoi faire. Un montant absent se dit « fehlt », jamais 0 €. Sans le droit : « Beträge sieht die Geschäftsführung ».
+
+| Geste | 30 jours | Clics | Ce que l'écran montre | Ce qui manque |
+|---|---:|---:|---|---|
+| Schicht bestätigen | 345 | 2 | sans confirmation : personnes, heures en danger, remplaçants, trajet, lit, coût | rien |
+| Plan-Kasten bearbeiten (repris 265, rendu 241) | 265 | 2 | aucune heure ne change ; heures, trajet, lit, coût de la schicht | rien : c'est la marque « j'y travaille », pas un acte de plan |
+| Schicht auf „Durchgeführt“ setzen | 240 | 2 | heures sans facture tant que c'est ouvert, trajet, lit, coût | rien |
+| Andere Person eintragen | 217 | 2 | qui sort, proposition pour la nouvelle personne, heures, trajet, lit, coût | choisir soi-même la nouvelle personne : le Zwilling propose, il n'y a pas de liste |
+| Person einplanen | 187 | 2 | places vides, heures, proposition, trajet, lit, coût | pareil |
+| Person aus der Schicht nehmen (177, et 116 lignes d'avis) | 177 | 2 | qui sort, heures, remplaçant, trajet, lit, coût | rien |
+| Ist-Zeit eintragen | 132 | 2 | heures sans facture, trajet, lit, coût | l'écart plan / réel n'est pas joué |
+| Kraftstoff anfragen | 97 | 2 | trajet et argent de la personne choisie | le montant est calculé, pas celui de la vraie demande |
+| Kraftstoff-Anfrage annehmen | 90 | 2 | pareil, puis « il manque le Tankbeleg » | pareil |
+| Anwesenheit qualifizieren | 80 | 2 | heures de la schicht, ce qui reste en suspens pour la paie | rien |
+| Änderung auf andere Tage übertragen | 72 | 2 | autres schichten du chantier jusqu'à dimanche, heures ouvertes | choisir les jours un par un |
+| Tankbeleg einreichen / zuordnen / prüfen / erinnern | 61 / 59 / 55 / 51 | 2 | aucune heure ; trajet et argent, l'étape suivante | le montant du vrai reçu |
+
+**Trois mots du journal voulaient dire autre chose** (lu dans le code) :
+- `plan_kasten_uebernommen` / `freigegeben` = case ouverte et enregistrée, puis refermée (`src/data/repositories/planung.js:1087-1113`). Pas une reprise de plan.
+- `anfrage_eingereicht` / `angenommen` = demandes de **carburant** (`src/modules/kraftstoff/repository.js:655` et `:1392`).
+- `schicht_empfaenger_geaendert` = une **autre personne** dans la ligne (`src/modules/einsatzsteuerung/personen.js:159`, `:233`), pas les destinataires d'un message.
+
+Bon à savoir : si on retire une personne dont la place est obligatoire, toute la schicht compte comme ouverte. L'écran le dit.
+
+## 331 ordres du Zwilling, un seul exécuté : pourquoi (23.12., soir)
+
+L'ordre s'écrit tout seul quand quelqu'un ouvre « Mein Zwilling » (`src/lib/vernetzung/lauf.js:117`). Personne ne l'a demandé. Ensuite trois causes s'ajoutent :
+
+1. **Pas de bouton « Ja »** : au niveau 2 (`vorschlag`) la carte n'offre que « Verwerfen » (`ZwillingAuftraege.jsx:58-59`), et le serveur n'accepte un Ja que depuis `wartet_ja` (`20261217120400_vernetzung_auftraege.sql:132`).
+2. **Carte absente** de la vue « Fokus » de « Mein Zwilling » (montée seulement dans `MeinZwillingD1.jsx:64` et `:137`).
+3. **Ligne illisible** : elle montrait « ma: 41 · dok: … ». On ne savait pas de qui il s'agit.
+
+| Geste | nombre / exécutés | Cause propre | Où | Qui corrige |
+|---|---:|---|---|---|
+| st.feldAendern | 104 / 0 | aucun exécuteur, plafond 2 : seule une personne connaît la valeur. Un ordre par personne | `verwStamm.js:99`, `:124` | C2-BLOCKADEN (« Stammdaten öffnen ») ; le Büro saisit |
+| st.wochenkontingent | 104 / 0 | pareil | `verwStamm.js:118`, `:142` | pareil |
+| vw.nachweisAblauf.dokumentAnfordern | 94 / 0 | exécuteur présent, plafond 3, bloqué par la cause 1 | `verwVerwaltungDok.js:76` | C2-BLOCKADEN ; C2-PLAFONDS (part seul après 24 h) |
+| vw.dokumentTypen.dokumentTypLoeschen | 11 / 0 | pareil, plafond 3 | `verwVerwaltungDok.js:87` | C2-BLOCKADEN |
+| vw.nachweisAblauf.dokumentLoeschen | 10 / 0 | pareil, plafond 3 | `verwVerwaltungDok.js:83` | C2-BLOCKADEN ; C2-PLAFONDS |
+| dok.archivieren | 4 / 0 | pareil, plafond 3 | `verwDokumente.js:40` | C2-BLOCKADEN |
+| km.todo…organisationVorschlagen | 2 / 1 | le seul exécuté : exécuteur et retour existent | `kommReprise.js:101` | rien |
+| qm.nachfassen | 2 / 0 | exécuteur présent, plafond 3 | `verwAudit.js:90` | C2-PLAFONDS |
+
+**Fait par moi** : la cause 3. App `c2/sim-frei-1223`, `47c2ed794f0`, clé `zwilling:auftrag_klartext_1223` (AUS), fiche `docs/schalter/zwilling-auftrag-klartext-1223.md`, aucune migration. La ligne dit « Person: … · Dokument: …, gültig bis … · Stand: … ». Les noms se lisent à l'affichage, l'ordre garde ses seuls ids. Une pièce médicale ne dit pas son type. Pour `dok.archivieren` l'écran dit que l'entrée n'est pas nommée.
+**Déjà fait par d'autres, clés AUS** (`c2/stufe4-1223`) : `zwilling:vorschlag_ja_1223`, `zwilling:selbst_aufraeumen_1223` (migration 20261223140000), `zwilling:plafonds_1223`. À poser et à allumer ensemble avec la mienne.
+**Fusion essayée** avec `c2/stufe4-1223` : `ZwillingAuftraege.jsx` passe sans conflit, 54/54. Trois autres fichiers se touchent : `hand/fenster.js` (garder les deux côtés), `schalterManifest.json` (garder les deux côtés), `fichenIndex.json` (relancer `node scripts/zwilling-fichen-index.mjs`).
+**Pas su** : l'état des 331 (combien « Vorschlag », combien « wartet »). Une lecture suffit : `select geste, status, stufe, count(*) from zwilling_auftraege where created_at > now() - interval '30 days' group by 1,2,3` (nom de la colonne de date à vérifier).
+
+**Essais** : page test-25, 28-geldende, 38, 40, 42, 43, 44, 48 verts à 390 ; recette verte. App 2119 verts en UTC (Regler et vernetzung), carte et exécuteurs verts aussi en Berlin. Pas essayé dans la vraie app.
+**Deux rouges qui ne viennent pas de moi** (pareils sur le bus sans mon lot) : `test-28` (bouton `uebS` introuvable) et `pruefen-direkt` « Letzte Lesung mit Datum » (77/78).
