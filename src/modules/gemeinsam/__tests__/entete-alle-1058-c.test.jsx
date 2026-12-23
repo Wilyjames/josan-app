@@ -37,6 +37,8 @@ function ohne1058c(rel, s) { s = ohneVerbunden(s, rel.replace(/^(\.\.\/)+/, "src
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    // S5-LAGE (23.12, clé josan:zwilling_eins_1223, AUS : la porte du plan comme hier) : « Tagesplan öffnen » ouvre le jour — pas de 1058-c : retiré d'abord (paires exactes).
+    for (const [neu, alt] of [["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { herkunftVon }", "import { herkunftVon }"], ["function Heute({ h, onPlan, onTag = onPlan }) {", "function Heute({ h, onPlan }) {"], ["data-anker=\"start.heute.plan\" onClick={onTag}>", "data-anker=\"start.heute.plan\" onClick={onPlan}>"], [", tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, \"cockpit\") ? () => onGehZu({ view: \"cockpit\", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine", ";"], ["<Heute h={heute} onPlan={planTuer} onTag={tagTuer} />", "<Heute h={heute} onPlan={planTuer} />"]]) s = s.replace(neu, () => alt);
     // S2-HANDELN (23.12, josan:zwilling_eins_1223, AUS : RelaisKarte comme hier) : le relais des deux côtés n'est pas de 1058-c ; retiré aussi (paires exactes).
     for (const [neu, alt] of [
       ["relaisLageLesen, josanRelaisAn } from \"../relaisRepository.js\"; import RelaisVoll from \"./RelaisVoll.jsx\";", "relaisLageLesen } from \"../relaisRepository.js\";"],
