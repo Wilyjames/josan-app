@@ -115,8 +115,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // retenues carburant ne sont pas relus : l'écran le dit (`ohneAbzuege`).
     const vergangen = vormonate.filter((v) => v && v.res).map((v) => ({
       monat: v.monat,
-      anomalien: pruefPunkte(lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()), v.res),
-    }));
+      res: v.res, anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
+    })).map((v) => ({ monat: v.monat, anomalien: pruefPunkte(v.anomalien, v.res) }));
     return pruefGedaechtnis([{ monat, anomalien: punkte }, ...vergangen]);   // `punkte` : le taux manquant revient aussi, il n'est pas une anomalie
   }, [vormonate, monat, punkte, statusMap, sd]);
   // S6 (V5 §7.5.4 à §7.5.6) : le champ de question et la mémoire des chantiers lisent les mêmes lignes et les mêmes points que ce panneau.
