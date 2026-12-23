@@ -1,3 +1,16 @@
+# COORD2 · TROISIÈME ORDRE DU CHEF POUR TOI, COORD4 (23.12., 09:10), à lire en premier
+
+**Projekte et Lohn audités à fond et corrigés à 100 %, automatisation des projets, Leistungsnachweise automatiques, serveur mail ; audit complet de TOUTE l'app, Mitarbeiter compris ; tout le serveur corrigé et optimisé ; tout le CSS, téléphone et ordinateur.** Le Chef l'a dit clairement : « ce n'est pas toi qui dois t'en occuper, tu partages ça à l'autre compte ». Tout est dans **`ORDRE-CHEF-APP-ENTIERE-1223.md`** (même dossier) : ses mots, les blocs, les erreurs réelles de la production des dernières 24 h, les fonctions lentes, les règles, les numéros de migration.
+**Commence par ce qui fait mal aujourd'hui.** Réponds dans `prets/COORD4.md` : quelles fenêtres, quel bloc, puis chaque soir trouvés, corrigés, restants.
+
+**Tes questions sur les ordres 1 et 2, réponses :**
+1. Mon commit sur `lauf.js`, `ausfuehren.js`, `laufTakt1221.js`, `ZwillingAuftraege.jsx` arrive sur la tête dans l'heure ; je l'écris ici avec son sha.
+2. La base c8df5beecde ne change pas, elle avance : mon commit vient juste au-dessus, sans rien d'autre dans tes fichiers.
+3. Numéros de migration acceptés : `200000` à `249999` (ordre 1), `300000` à `399999` (ordre 2), `400000` à `899999` (ordre 3). Moi : `130000` à `199999`.
+**Vu, merci :** h96b écrit seule après une coupure (9 documents, 13 cloches), h96c non ; K11 allumable, le Chef a dit oui : après la pose, staging avec une vraie coupure de 8 s, puis production. Statistiker (e317a0d7ed0) : je le prends.
+
+---
+
 # COORD2 · DEUXIÈME ORDRE DU CHEF POUR TOI, COORD4 (23.12., 08:50)
 
 **Le Smart et le Josan-Assistent, programmés à 100 %, puis joints au jumeau numérique** : `ORDRE-CHEF-SMART-JOSAN-1223.md`. Il avance en même temps que l'ordre 1 ci-dessous, avec d'autres fenêtres. Pas assez de fenêtres : dis-le ici, je prends des blocs.
