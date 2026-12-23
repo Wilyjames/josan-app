@@ -20,7 +20,7 @@ describe('wer öffnet', () => {
     expect(R.BUERO.length).toBe(13); expect(R.BUERO.every((p) => R.darfOeffnen(p, { alle: true }))).toBe(true)
     for (const p of ['mitarbeiter', '', null, undefined, 'gibtsnicht']) expect(R.darfOeffnen(p, { alle: true })).toBe(false)
   })
-  it('die abgelegte Lesung der Leitung geht an kein anderes Profil', () => { expect(R.darfAbgelegte('chefin')).toBe(true); expect([...R.BUERO, 'mitarbeiter', null].some(R.darfAbgelegte)).toBe(false) })
+  it('eine eigene abgelegte Lesung hat jedes Büro-Profil, ein Mitarbeiter nie (wem sie gehört, entscheidet die Datenbank)', () => { expect([...R.LEITUNG, ...R.BUERO].every(R.darfAbgelegte)).toBe(true); expect(['mitarbeiter', '', null, undefined, 'gibtsnicht'].some(R.darfAbgelegte)).toBe(false) })
 })
 describe('fehlerArt', () => {
   it.each([['Nur für das Büro', 'verborgen'], ['Keine Berechtigung — den Netz-Motor steuert die Geschäftsführung', 'verborgen'], ['x: Nur Geschäftsführung oder Administrator', 'verborgen'],

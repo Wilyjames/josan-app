@@ -11,6 +11,7 @@ export const HANDSCHALTER_TEXT = Object.freeze({
   hs_blatt_km_fehlt: "Im Projektierungsblatt fehlen Kilometer oder Annäherungsstrecke: Die Einschaltpunkte werden nicht berechnet.",
   hs_zentrale_km_angenommen: (h) => `Der Aufbauort der Zentrale ist nicht eingetragen: Angenommen wird die Mitte des Warnbereichs (km ${km(h.km)}).`,
   hs_zentrale_ausserhalb_warnbereich: "Der eingetragene Aufbauort der Zentrale liegt außerhalb des Warnbereichs.",
+  hs_nur_eine_richtung: (h = {}) => `Gewählt ist nur die Fahrtrichtung ${h.richtung || "—"}: Hier zählt nur dieser Einschaltpunkt. Projektierungsblatt, Stückliste und Personal rechnen weiter mit beiden Seiten.`,
   hs_fahrtrichtung_pruefen: "Die Fahrtrichtung ist nicht festgelegt: Es wird für beide Richtungen je ein Handschalter geplant.",
   hs_beginn_weicht_ab: "Der Beginn der Annäherungsstrecke im Blatt und der berechnete Einschaltpunkt stimmen nicht überein.",
   hs_km_vor_null: "Der Einschaltpunkt liegt rechnerisch vor Kilometer 0: Die Kilometrierung bitte prüfen.",

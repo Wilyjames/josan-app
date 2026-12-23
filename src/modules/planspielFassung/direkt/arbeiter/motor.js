@@ -2,13 +2,17 @@
 //  PLANSPIEL-FASSUNG, DIRECT : LE MOTEUR HORS DU FIL DE L'ÉCRAN (C2-PLAN-BILD, 23.12.2026) — ⑤ antrieb.js, ses Teile, et ce qu'ils attendent de l'app.
 // ============================================================
 import { supabase } from '../../../../supabase.js'
-import { _readFromFuerBank as karteSetzen } from '../../../../data/backendFlag.js'
+import { _readFromFuerBank as karteSetzen, schalterAn } from '../../../../data/backendFlag.js'
 import { frischEreignis } from '../../../../lib/frische.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../../lib/leseFehler.js'
 import { setVerlaufAkteur } from '../../../../lib/verlauf.js'
 import { rechteLaden } from '../../../../lib/rechte.js'
+import { medizinProfilSetzen } from '../../../verwaltung/medizinUrteil.js'
 import { alleTeile } from '../lauf.js'
-import { kontextNeu } from '../kontext.js'
+import { kontextNeu, berlin } from '../kontext.js'
+import { VORRAT } from './klient.js'
+import { AUS_SCHALTER } from './vorrat.js'
+import { RUFE } from './vorrat.gen.js'
 import { antriebNeu } from '../../host/antrieb.js'
 import { queryClient } from '../../../../data/queryClient.js'
 import { leihen } from '../../host/leihe.js'
@@ -20,8 +24,14 @@ import { ALLES } from '../../host/horchen.js'
 export const klar = (x) => { try { return structuredClone(x) } catch { return x === undefined ? undefined : JSON.parse(JSON.stringify(x)) } }
 
 const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
+const VORAB_ROLLEN = ['chefin', 'master']
 export async function motorStarten({ profil, karte, akteur, geliehen, fragen, senden }) {
-  karteSetzen(karte); setVerlaufAkteur(akteur); leihe(geliehen)
+  // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, un Nachweis que le serveur ne montre pas à ce profil passerait pour « en ordre »
+  karteSetzen(karte); setVerlaufAkteur(akteur); medizinProfilSetzen(profil); leihe(geliehen)
+  // ce que le moteur demande toujours part maintenant, d'un coup ; les Teile le trouvent en route ou déjà là (vorrat.js)
+  VORRAT.an = () => !schalterAn(AUS_SCHALTER); const V = VORRAT.dieser, basis = String(supabase.rest.url).replace(/\/rest\/v1\/?$/, '')
+  // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher
+  if (VORAB_ROLLEN.includes(profil)) V.vorholen({ rufe: RUFE, heute: berlin(Date.now()).tag, profil, schicken: (pfad, init) => supabase.rest.fetch(basis + pfad, init) }).catch((e) => console.error(e))
   // les écouteurs de l'app (mémoires d'un écran) entendent ce que l'hôte transmet, comme sur le fil de l'écran
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f) }
   // les droits des profils : l'app les charge à son démarrage, ici personne d'autre ne le fait. Pas lus : les Teile le disent, comme à l'écran
@@ -32,8 +42,8 @@ export async function motorStarten({ profil, karte, akteur, geliehen, fragen, se
   const A = antriebNeu({
     teile: alleTeile, leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase), inZweiZeiten: () => fragen('inZweiZeiten'),
     // ce que l'app garde 15 s est effacé chez elle par la sonnette ; ici, avant chaque passage
-    kontext: (alt) => { frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }) },
-    gib, gibAusfall: ruf('gibAusfall'), gibDran: ruf('gibDran'), gibWege: ruf('gibWege'), arbeitet: ruf('arbeitet'), fortschritt: (n, von) => senden({ art: 'fortschritt', n, von }),
+    kontext: (alt) => { V.beginn(); frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }) },
+    gib, gibAusfall: ruf('gibAusfall'), gibDran: ruf('gibDran'), gibWege: ruf('gibWege'), arbeitet: (an) => { if (!an) V.ende(); ruf('arbeitet')(an) }, fortschritt: (n, von) => senden({ art: 'fortschritt', n, von }),
     messung: (name, start, ende) => senden({ art: 'mess', name, start: performance.timeOrigin + start, ende: performance.timeOrigin + ende }),
   })
   return {

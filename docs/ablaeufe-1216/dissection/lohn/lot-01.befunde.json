@@ -505,10 +505,10 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Im Lohn-Monat zeigt die Übersicht je MA mit AZK-Bewegung den Vorschlag; der Lohnmanager entscheidet auszahlen/vortragen/ausgleichen oder lässt den Vorschlag stehen.",
-    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58"
+    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56"
    },
    "erkennung": {
-    "heute": "azkEntscheidUebersicht src/modules/lohn/azkAuszahlungMonat.js:214",
+    "heute": "azkEntscheidUebersicht src/modules/lohn/azkAuszahlungMonat.js:215",
     "fehlt_de": "Keine Glocke an die Lohnbuchhaltung, wenn ein MA AZK-Bewegung hat und noch kein Entscheid vorliegt; nur sichtbar beim Öffnen des Schirms."
    },
    "signal": {
@@ -520,7 +520,7 @@
      "nr": 1,
      "geste": "lohn.azkVorschlagRechnen",
      "titel_de": "Vorschlag der Regeln neben dem Entscheid rechnen",
-     "beleg": "src/modules/lohn/azkAuszahlungMonat.js:241",
+     "beleg": "src/modules/lohn/azkAuszahlungMonat.js:242",
      "schreibt": "nichts",
      "profil": "lohn",
      "auch": [
@@ -528,7 +528,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185",
-     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58",
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56",
      "stufen": {
       "1": "Regler ohne Wirkung: -",
       "2": "Zeigt den Vorschlag der Regeln je MA (betragVorschlag, abbauVorschlag).",
@@ -538,15 +538,15 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/azkAuszahlungMonat.js:241",
+      "2": "src/modules/lohn/azkAuszahlungMonat.js:242",
       "3": null,
-      "4": "src/modules/lohn/azkAuszahlungMonat.js:127",
+      "4": "src/modules/lohn/azkAuszahlungMonat.js:128",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/azkAuszahlungMonat.js:214"
+      "beleg": "src/modules/lohn/azkAuszahlungMonat.js:215"
      },
      "schutz": null
     },
@@ -562,7 +562,7 @@
       "master"
      ],
      "rechtZeile": "src/modules/lohn/azkEinstellungen.js:185",
-     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+     "schirm": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
      "stufen": {
       "1": "Regler ohne Wirkung: -",
       "2": "Regler ohne Wirkung: -",
@@ -1150,7 +1150,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnbuchhaltung bucht den Abzug eines genehmigten Vorschusses.",
-    "beleg": "src/modules/antraege/repository.js:843"
+    "beleg": "src/modules/antraege/repository.js:845"
    },
    "erkennung": {
     "heute": "vorschussZielMonat src/modules/antraege/lohnAuditFix1208.js:21",
@@ -1200,7 +1200,7 @@
      "nr": 2,
      "geste": "lohn.abzugVerfuegbar",
      "titel_de": "Obergrenze: Brutto minus bereits einbehaltene Abzüge",
-     "beleg": "src/modules/lohn/abzugVerfuegbar.js:37",
+     "beleg": "src/modules/lohn/abzugVerfuegbar.js:42",
      "schreibt": "nichts",
      "profil": "lohn",
      "auch": [
@@ -1218,7 +1218,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/abzugVerfuegbar.js:58",
+      "2": "src/modules/lohn/abzugVerfuegbar.js:63",
       "3": null,
       "4": null,
       "5": null
@@ -1226,7 +1226,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/abzugVerfuegbar.js:37"
+      "beleg": "src/modules/lohn/abzugVerfuegbar.js:42"
      },
      "schutz": null
     },

@@ -22,7 +22,7 @@
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
 import { verlaufAkteur } from "../../lib/verlauf.js";
-import { euro } from "../../lib/format.js";
+import { euro } from "../../lib/format.js"; import { betreffAnzeige } from "./kandidatenGruppen.js";
 
 export const NACHTRAG_AUTOR_SCHALTER = "projekte:nachtrag_autor_glocke_1130";
 
@@ -64,6 +64,6 @@ export function nachtragAutorGlocke(n, status) {
     an: "konto:" + konto, typ: "nachtrag_entschieden",
     prioritaet: status === "genehmigt" ? "wichtig" : "info",
     id: "nt-ent-autor:" + n.id, titel: `Nachtrag ${n.nr} ${status}`,
-    text: `${n.betreff} · ${euro(n.betrag)}`, ziel: { view: "projekte" },
+    text: `${betreffAnzeige(n.betreff)} · ${euro(n.betrag)}`, ziel: { view: "projekte" },
   };
 }

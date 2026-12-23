@@ -88,7 +88,7 @@ export function zieleIstBefund({ ziele = [], todos = [], gelesen = true, jetzt =
     const unbewertet = ohneUrteil.has(`ziel:${z.id}`);
     const erfasst = txt(z.status) || "offen";
     const abt = DROLE_LABEL[z.rolle] || txt(z.rolle) || (txt(z.an) ? "Mitarbeiter-Ziel" : "—");
-    const zeitraum = z.periode === "woche" ? `Woche ${kurz(tagVon(z.datum))}–${kurz(ende)}` : `Tag ${kurz(tagVon(z.datum))}`;
+    const zeitraum = z.periode === "woche" ? `Woche ${kurz(ende && tagPlus(ende, -6))}–${kurz(ende)}` : `Tag ${kurz(tagVon(z.datum))}`;
     const titel = txt(z.titel).length > 70 ? `${txt(z.titel).slice(0, 69)}…` : txt(z.titel) || "Ziel";
     if (!ist.gemessen) {
       nicht++;

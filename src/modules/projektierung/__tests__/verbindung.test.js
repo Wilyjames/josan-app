@@ -64,16 +64,16 @@ describe("l'état d'un numéro", () => {
     expect(codes(ohne)).toEqual(["geltung_unbekannt"]);
     expect(codes(standDerNummer(N1, [zeile("a", N1, "geprueft", { geltung: G })], {}))).toEqual(["bezugstag_fehlt"]);
   });
-  it("plusieurs dossiers : le plus avancé, puis le plus récent, et l'alerte", () => {
+  it("plusieurs dossiers : la lecture la plus récente fait foi, comme au tableau de bord, et l'alerte", () => {
     const e = [
       zeile("a", N1, "entwurf", { geaendert: "2026-03-09T10:00:00.000Z" }),
       zeile("b", N1, "geprueft", { geaendert: "2026-03-02T10:00:00.000Z" }),
       zeile("c", N1, "exportiert", { geaendert: "2026-03-03T10:00:00.000Z" }),
       zeile("x", N1, "unbekannt"),
     ];
-    expect(dossierZurNummer(e, N1)).toMatchObject({ eintrag: { id: "c" }, weitere: 2 });
+    expect(dossierZurNummer(e, N1)).toMatchObject({ eintrag: { id: "a" }, weitere: 2 });
     const r = standDerNummer(N1, e, {});
-    expect(r.id).toBe("c");
+    expect(r.id).toBe("a");
     expect(r.hinweise[0]).toEqual({ code: "mehrere_dossiers", anzahl: 3 });
   });
   it("chaque alerte rendue a sa phrase allemande", () => {

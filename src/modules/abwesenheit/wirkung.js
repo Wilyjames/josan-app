@@ -184,14 +184,14 @@ export function krankZurueckWirkung(a, { data = null, sage = stumm } = {}) {
  *  repris par la Zeiterfassung) : les jours reviennent au compte, la
  *  libération en attente devient « hinfällig ». Rend la phrase à dire —
  *  jamais avant de savoir (A7, 02.09.2026). */
-export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund = "", korrektur = null } = {}) {
+export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund = "", korrektur = null, kuerzung = null } = {}) {
   const m = maVonAntrag(a, data && data.stammdaten);
   if (!m) return { ok: false, tage: 0,
     satz: "Antrag storniert — kein Mitarbeiter zu diesem Namen: Konto NICHT geändert" };
   try {
     const r = await verwaltungRepository.urlaubStornieren({ maId: m.id, ma: m, antragId: a.id,
       akteur: akteur || "Verwaltung", grund: clean(grund) || "Antrag storniert — Urlaub zurückgebucht",
-      korrektur: korrektur && clean(korrektur.grund) ? korrektur : null });
+      korrektur: korrektur && clean(korrektur.grund) ? korrektur : null, ...(kuerzung ? { kuerzung } : {}) });
     return { ok: true, tage: r.tage || 0, satz: r.tage > 0
       ? `Antrag storniert — Tage zurückgebucht: ${r.tage}`
       : "Antrag storniert — 0 Tage zurückgebucht (nichts war abgezogen)" };
@@ -209,7 +209,8 @@ export async function urlaubStornoWirkung(a, { data = null, akteur = null, grund
  *  Rend { ok, zurueck, neu, delta, satz } — `delta` = jours rendus au solde. */
 export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = null } = {}) {
   const grund = neu && neu.aenderung && neu.aenderung.grund ? "Änderung angenommen — " + clean(neu.aenderung.grund) : "Änderung angenommen";
-  const s = await urlaubStornoWirkung(alt, { data, akteur, grund });
+  const rest = neu && neu.status !== "storniert" ? { von: neu.von, bis: neu.bis || neu.von } : null;
+  const s = await urlaubStornoWirkung(alt, { data, akteur, grund, kuerzung: rest });
   if (!s.ok) return { ok: false, zurueck: 0, neu: 0, delta: 0, satz: s.satz };
   if (!neu || neu.status === "storniert") return { ok: true, zurueck: s.tage, neu: 0, delta: s.tage, satz: s.satz };
   const sd = data && data.stammdaten;
@@ -217,6 +218,11 @@ export async function urlaubAenderungWirkung(alt, neu, { data = null, akteur = n
   try {
     const r = await verwaltungRepository.urlaubVerbuchen({ maId: m.id, ma: m, antragId: alt.id, von: neu.von, bis: neu.bis || neu.von,
       art: clean(alt.art) || null, feiertage: feiertageZeitraum(sd, neu.von, neu.bis || neu.von), akteur: akteur || "Verwaltung" });
+    // A3-PERSONAL (23.12.2026) : la libération encore ouverte est tombée avec l'ancienne période. Les Schichten des jours
+    // qui restent en demandent une neuve ; une libération déjà tranchée reste telle quelle (la porte la rend sans l'écrire).
+    const betroffen = data ? einsaetzeImZeitraum(data, alt.name, neu.von, neu.bis || neu.von) : [];
+    if (betroffen.length) await verwaltungRepository.einsatzFreigabeAnfordern({ antragId: alt.id, maId: m.id, maName: alt.name,
+      von: neu.von, bis: neu.bis || neu.von, schichten: betroffen }).catch((e) => console.warn("[urlaub] Freigabe nach Kürzung", e));
     const d = (s.tage || 0) - (r.tage || 0);
     return { ok: true, zurueck: s.tage || 0, neu: r.tage || 0, delta: d,
       satz: `Urlaub verkürzt — ${d} ${tt("Urlaubstag(e) zurückgebucht")}` };

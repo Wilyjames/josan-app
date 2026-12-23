@@ -67,7 +67,8 @@ describe("① clé AUS = à l'octet (référence calculée à l'exécution)", ()
   });
   it("TafelZusatz.jsx : calcul seulement clé AN + droit « plan » + données réelles ; V2Tafel.jsx sans ligne de T5 ; tafelWelt.js : 1 ligne complétée", () => {
     const z = lies("src/modules/v2/ansicht/tafelZusatz/TafelZusatz.jsx");
-    expect(z).toMatch(/const gewinn = useMemo\(\(\) => \(gewinnAn && darfPlan && an \? gewinnTafel\(stand, \{ heute: heuteIso\(\) \}\) : null\), \[gewinnAn, darfPlan, an, stand\]\);/);
+    expect(z).toMatch(/const gewinn = useMemo\(\(\) => \(gewinnAn && darfPlan && an \? gewinnTafel\(standG, \{ heute: heuteIso\(\) \}\) : null\), \[gewinnAn, darfPlan, an, standG\]\);/);   // C2-VITESSE (perf:app_tempo_1223) : standG = useSpaeter(stand, 1), AUS : stand
+    expect(z).toMatch(/standG = useSpaeter\(stand, 1\)/);
     expect(z).toMatch(/\{b\.gewinn \? <GewinnTeil g=\{b\.gewinn\} \/> : null\}/);
     expect(lies("src/modules/v2/ansicht/tafel/V2Tafel.jsx")).not.toMatch(/gewinn/i);
     expect(lies("src/modules/v2/ansicht/tafel/tafelWelt.js")).toMatch(/^import \{ bedarfsDeckungLuecke \} from "\.\.\/\.\.\/modell\/wahrheit06\.js"; export \{ gewinnMarginalVoll \} from "\.\.\/\.\.\/modell\/wahrheit06\.js";/m);

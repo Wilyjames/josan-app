@@ -87,10 +87,13 @@ describe("③ les hôtes contre h90", () => {
       ['toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));', 'toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));', 1],
       // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF
       ["import { dokumentAbgelaufen, nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung,", "import { nachweisPruefung,", 1],
+      ['{!(c === "g" && pr && pr.status === "ungueltig") && <span className={"mx-mst " + c}>{lab}</span>}', '<span className={"mx-mst " + c}>{lab}</span>', 1],
       ['tt(dokumentAbgelaufen(d.ablauf) ? "abgelaufen am" : "gültig bis")', 'tt("gültig bis")', 1],
       [' if (!nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn");', "", 1],
       ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1]],
-    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
+    "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1],
+      // MA-TELEFON (23.12.2026) : « App installieren » (app:installieren_menue_1223, AUS)
+      [' import AppInstallieren from "../pwa/AppInstallieren.jsx";', "", 1], ['<AppInstallieren form="ma" icon={<Ic n="plus" />} />', "", 1]],
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
   };
   const ohneFremd = (p) => {

@@ -4,11 +4,10 @@
 //  La règle vit dans les modules (bancs g2-logik) ; ici on vérifie que
 //  l'écran les APPELLE et ne lit plus le champ qui n'existe pas.
 // ============================================================
-import { zeitraumZusatz } from "../../modules/abwesenheit/zeitraumZusatz.js";
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import process from "node:process";
+import process from "node:process"; import { zeitraumZusatz } from "../../modules/abwesenheit/zeitraumZusatz.js";
 import { quelle } from "../_quelle.js"; import { mitN148Delta } from "../_n148-quelle-delta.js";   // T36 MaPlan (train 36) : App.jsx + écrans sortis (src/__tests__/_quelle.js)
 
 const APP = mitN148Delta(quelle());   // alignement n°148 (M3 q9r8) : delta NOMMÉ, strict (src/__tests__/_n148-quelle-delta.js)
@@ -107,8 +106,9 @@ describe("AUD-D04-G2-009 / AUD-D05-G2-005 / -004 / AUD-D06-G2-008", () => {
   });
   it("la liste MA des Anträge dit TT.MM.JJJJ", () => {
     expect(APP).not.toContain("{a.von?` · ${a.von}→${a.bis||a.von}`:\"\"}");
-    // MA-TELEFON 23.12.2026 : la règle vit dans zeitraumZusatz.js (la période une seule fois) — toujours en dates allemandes.
+    // MA-TELEFON 23.12.2026 : la période vient de zeitraumZusatz, une seule fois ; on lit ce qu'elle rend, plus la forme de la ligne.
     expect(APP).toContain("{zeitraumZusatz(a)}");
-    expect(zeitraumZusatz({ von: "2027-02-01", bis: "2027-02-05" })).toBe(" · 01.02.2027 – 05.02.2027");
+    expect(zeitraumZusatz({ von: "2026-12-28", bis: "2026-12-29" })).toBe(" · 28.12.2026 – 29.12.2026");
+    expect(zeitraumZusatz({ von: "2026-12-30", bis: "2026-12-30" })).toBe(" · 30.12.2026");
   });
 });

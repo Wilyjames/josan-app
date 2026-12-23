@@ -9,7 +9,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../../../i18n.js";
 import { V2Stil, NeuMarke } from "../Teile.jsx";
 import { appStand, appStandAbonnieren } from "../../anschluss/appStand.js";
-import { lauf } from "../../anschluss/echt.js";
+import { lauf } from "../../anschluss/echt.js"; import { useLaufRuhig } from "../../anschluss/laufRuhig1223.js";
 import { useLeser } from "../../anschluss/leserHook.js";
 import { tagVon } from "../../kern/zeit.js";
 import { naechste24Modell, NICHT_GELESEN } from "./naechste24.js";
@@ -43,7 +43,7 @@ export function Naechste24Host() {
   const L = useLeser();
   const [jetzt, setJetzt] = useState(minuteJetzt);
   useEffect(() => { const t = setInterval(() => setJetzt(minuteJetzt()), 60000); return () => clearInterval(t); }, []);
-  const heute = tagVon(jetzt);
-  const l = useMemo(() => { try { return stand && L && L.darf && L.darf.plan ? lauf(stand, { heute }) : null; } catch { return null; } }, [stand, L, heute]);
-  return <Naechste24Ansicht m={naechste24Modell({ stand, L, l, jetzt })} />;
+  const heute = tagVon(jetzt); const ruhig = useLaufRuhig(stand, heute);   // perf:app_tempo_1223 (AUS : stand)
+  const l = useMemo(() => { try { return stand && L && L.darf && L.darf.plan ? lauf(ruhig, { heute }) : null; } catch { return null; } }, [stand, ruhig, L, heute]);
+  return <Naechste24Ansicht m={naechste24Modell({ stand: ruhig, L, l, jetzt })} />;
 }

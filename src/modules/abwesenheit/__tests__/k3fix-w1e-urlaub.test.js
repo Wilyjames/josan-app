@@ -177,7 +177,7 @@ describe("18-H2 · Rest vorher → nachher bei der Genehmigung", () => {
   it("① rechnet wie `urlaubVerbuchen`: Werktage, ohne Feiertage", () => {
     const v = urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026, genommen: 10 }, standard: 24, now: JETZT });
     expect(v).toMatchObject({ art: "anrechenbar", tage: 5, vorher: 14, nachher: 9, insMinus: false });
-    expect(vorschauZeile(v)).toBe("Rest 14 → 9 (−5 Tag(e))");
+    expect(vorschauZeile(v)).toBe("Rest 14 → 9 (−5 Tage)");
     const f = urlaubGenehmigungVorschau({ antrag, konto: { jahr: 2026, genommen: 10 }, standard: 24, feiertage: ["2026-06-24"], now: JETZT });
     expect(f.tage).toBe(4);
   });
@@ -251,7 +251,7 @@ describe("Antragskarte · die Zeile malt Rest und Warnschild", () => {
     const { UrlaubVorschauZeile } = await import("../components/UrlaubGenehmigungZeile.jsx");
     const html = (v) => renderToStaticMarkup(createElement(UrlaubVorschauZeile, { v, id: "a1" }));
     expect(html({ art: "anrechenbar", tage: 5, folgejahr: 0, vorher: 2, nachher: -3, insMinus: true }))
-      .toMatch(/Rest 2 → -3 \(−5 Tag\(e\)\) · ⚠ Konto geht ins Minus/);
+      .toMatch(/Rest 2 → -3 \(−5 Tage\) · ⚠ Konto geht ins Minus/);
     expect(html({ art: "bezahltNichtVomKonto", tage: 0 })).toMatch(/Sonstiges\/Fortbildung = bezahlt, nicht vom Urlaubskonto/);
     expect(html(null)).toBe("");
   });

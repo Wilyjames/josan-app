@@ -581,7 +581,7 @@
     [
      1,
      44,
-     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel."
+     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -636,7 +636,7 @@
     [
      1,
      31,
-     "Kopf Kraftstoff (Betrag nur im Leitstand für Profil kraftstoff und in der eigenen Anfrage des Mitarbeiters); LeitstandInnen liest useVerbrauchsWochen, echterVerbrauch je Fahrzeug, Lexoffice-Zahl → kraftstoffBefund."
+     "Kopf Kraftstoff (Betrag nur im Leitstand für Profil kraftstoff und in der eigenen Anfrage des Mitarbeiters); LeitstandInnen liest useVerbrauchsWochen, echterVerbrauch je Fahrzeug, Lexoffice-Zahl → kraftstoffBefund. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      32,
@@ -671,7 +671,7 @@
     [
      1,
      28,
-     "MaterialZwillingPanel: Lagerinventar (lagerInventar, materialVerlauf) und offene Rückgaben aus Funktionen des Material-Schirms, Schichten des Plans → materialBefund; zuSeg nur Navigation — Anzeige, kein Schreiben."
+     "MaterialZwillingPanel: Lagerinventar (lagerInventar, materialVerlauf) und offene Rückgaben aus Funktionen des Material-Schirms, Schichten des Plans → materialBefund; zuSeg nur Navigation — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -796,7 +796,7 @@
     [
      1,
      29,
-     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige."
+     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -836,7 +836,7 @@
     [
      1,
      34,
-     "Kopf gemeinsames Panel der Verhaltensregeln (Schalter modul_verhalten; Befund-Form titel/sub/zahlen/zeilen/aktion/ruhig); ZVH_RUHIG_CSS — Darstellung."
+     "Kopf gemeinsames Panel der Verhaltensregeln (Schalter modul_verhalten; Befund-Form titel/sub/zahlen/zeilen/aktion/ruhig); ZVH_RUHIG_CSS — Darstellung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      35,
@@ -846,7 +846,7 @@
     [
      81,
      131,
-     "Ansicht: Kurzzeile EinsatzRuhig unter kurz1215, sonst Ruhig oder volles Panel in EntlastenFalte mit Aktion, Kennzahlen (ZahlenKnoepfe), Zeilen; Rechner fängt Rechenfehler; ZwillingBefund gibt null bei AUS/nicht bereit; TAGE_KURZ — kein Autonomie-Niveau wird gelesen, alle Gesten fest Stufe 3."
+     "Ansicht: Kurzzeile EinsatzRuhig unter kurz1215, sonst Ruhig oder volles Panel in EntlastenFalte mit Aktion, Kennzahlen (ZahlenKnoepfe), Zeilen; Rechner fängt Rechenfehler; ZwillingBefund gibt null bei AUS/nicht bereit; TAGE_KURZ — kein Autonomie-Niveau wird gelesen, alle Gesten fest Stufe 3. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -931,7 +931,7 @@
     [
      252,
      326,
-     "sidAusFall, vorDerSchicht; verhindertBefund: Fälle der Momentaufnahme, die per Geste vor Schichtbeginn geschlossen wurden, zählen als verhinderte Stunden (jede Schicht einmal), später/ohne Schicht getrennt; ohne Recht Josan-Bilanz nur Hinweis — Messung, kein Schreiben."
+     "sidAusFall, vorDerSchicht; verhindertBefund: Fälle der Momentaufnahme, die per Geste vor Schichtbeginn geschlossen wurden, zählen als verhinderte Stunden (jede Schicht einmal), später/ohne Schicht getrennt; ohne Recht Josan-Bilanz nur Hinweis — Messung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -976,7 +976,7 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/bandHandeln.js": {
-   "lignes": 178,
+   "lignes": 180,
    "tranches": [
     [
      1,
@@ -995,8 +995,8 @@
     ],
     [
      138,
-     178,
-     "bandHandelnAusfuehren: einmal je Tab und Verlauf-Prüfung (Schlüssel band_handeln|view|id), ruft handlung.schreiben, schreibt Verlauf zwilling_band_gehandelt (domaene zwilling, akteur 'Zwilling') und liefert rueckgaengig (umkehren + Verlauf zwilling_band_rueckgaengig); Verlauf unlesbar → nichts läuft; bandHandelnViews listet erlaubte Views."
+     180,
+     "bandHandelnAusfuehren: einmal je Tab und Verlauf-Prüfung (Schlüssel band_handeln|view|id), ruft handlung.schreiben, schreibt Verlauf zwilling_band_gehandelt (domaene zwilling, akteur 'Zwilling') und liefert rueckgaengig (umkehren + Verlauf zwilling_band_rueckgaengig); Verlauf unlesbar → nichts läuft; bandHandelnViews listet erlaubte Views. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1121,17 +1121,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js": {
-   "lignes": 81,
+   "lignes": 87,
    "tranches": [
     [
      1,
-     81,
-     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve."
+     87,
+     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zwillingRegler/verhalten/fuhrparkGeldZwilling.js": {
-   "lignes": 201,
+   "lignes": 204,
    "tranches": [
     [
      1,
@@ -1140,38 +1140,38 @@
     ],
     [
      52,
-     98,
-     "fzKostenBefund: Kfz-Kosten und Ereignisse 12 Monate je Fahrzeug, Satz je Einsatztag × geplante Tage 8 Wochen (PROGNOSE_TAGE); auffällig teuer (>2× Median), kostet ohne Einsatzplan — Anzeige, Beträge in Euro nur Fahrzeugkosten."
+     101,
+     "fzKostenBefund: Kfz-Kosten und Ereignisse 12 Monate je Fahrzeug, Satz je Einsatztag × geplante Tage 8 Wochen (PROGNOSE_TAGE); auffällig teuer (>2× Median), kostet ohne Einsatzplan — Anzeige, Beträge in Euro nur Fahrzeugkosten. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     99,
-     146,
+     102,
+     149,
      "fzFahrtenBefund: genehmigte Kraftstoff-Anfragen mit Fahrzeug der letzten 4 Wochen gegen Schicht im Plan (ohne Schicht, ohne Auto, anderes Fahrzeug), nur-im-Plan-Fahrten gezählt — Abgleich, kein Schreiben."
     ],
     [
-     147,
-     201,
-     "fzPostfachBefund: geplante Fahrzeuge ohne Fahrzeugschein/Versicherung im Postfach (rot), Rechnung ohne Kfz-Kosten in 14 Tagen (orange), neue Eingänge 7 Tage — Hinweise ('Erfassen unter Kfz-Kosten'), keine Erfassung durch den Zwilling."
+     150,
+     204,
+     "fzPostfachBefund: geplante Fahrzeuge ohne Fahrzeugschein/Versicherung im Postfach (rot), Rechnung ohne Kfz-Kosten in 14 Tagen (orange), neue Eingänge 7 Tage — Hinweise ('Erfassen unter Kfz-Kosten'), keine Erfassung durch den Zwilling. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js": {
-   "lignes": 132,
+   "lignes": 151,
    "tranches": [
     [
      1,
      52,
-     "Kopf Fuhrpark (Fahrzeug aus Plan, TÜV/Führerschein gegen künftige Schichten, Schaden macht Fahrzeug unverfügbar; pure); FZ_MOTIVE mit schaden/versicherung; montageAb 8 Wochen; offeneSchaeden (Panne/Unfall nicht erledigt); versicherungBis."
+     "Kopf Fuhrpark (Fahrzeug aus Plan, TÜV/Führerschein gegen künftige Schichten, Schaden macht Fahrzeug unverfügbar; pure); FZ_MOTIVE mit schaden/versicherung; montageAb 8 Wochen; offeneSchaeden (Panne/Unfall nicht erledigt); versicherungBis. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      53,
-     86,
-     "fuhrparkLage: fahrzeugBedarf (planBedarf) über 8 Wochen, Fahrzeug mit offenem Schaden als werkstatt behandelt, Motive schaden/versicherung ergänzt, je Tag ein freies Fahrzeug nur einmal vorgeschlagen — Rechnung, kein Schreiben."
+     91,
+     "fuhrparkLage: fahrzeugBedarf (planBedarf) über 8 Wochen, Fahrzeug mit offenem Schaden als werkstatt behandelt, Motive schaden/versicherung ergänzt, je Tag ein freies Fahrzeug nur einmal vorgeschlagen — Rechnung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     87,
-     132,
-     "fuhrparkBefund: Sicht je View (Führerschein, TÜV, Versicherung, Schaden), Zeilen mit Grund und Vorschlag; Aktion 'Vorschlag übernehmen' ruft uebernehmen(erst, vorschlag) = zuordnenPeriode des Hosts, gesperrt bei Nur-Lese (darf) — Stufe 3 fest per Klick; fuhrparkBefund1215 Hotfix-Hülle."
+     92,
+     151,
+     "fuhrparkBefund: Sicht je View (Führerschein, TÜV, Versicherung, Schaden), Zeilen mit Grund und Vorschlag; Aktion 'Vorschlag übernehmen' ruft uebernehmen(erst, vorschlag) = zuordnenPeriode des Hosts, gesperrt bei Nur-Lese (darf) — Stufe 3 fest per Klick; fuhrparkBefund1215 Hotfix-Hülle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1191,32 +1191,32 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/geldZwilling.js": {
-   "lignes": 278,
+   "lignes": 287,
    "tranches": [
     [
      1,
      46,
-     "Kopf Geld/Controlling (pure, keine Schreibung, kein Lohnbetrag: Kategorie lohn|gehalt|paie ausgeschlossen); PROGNOSE_TAGE 56, LOHN-Muster (Schutz), eur0, einsatzTage gemessen/geplant je Baustelle."
+     "Kopf Geld/Controlling (pure, keine Schreibung, kein Lohnbetrag: Kategorie lohn|gehalt|paie ausgeschlossen); PROGNOSE_TAGE 56, LOHN-Muster (Schutz), eur0, einsatzTage gemessen/geplant je Baustelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,
      109,
-     "zuordnungBefund: offene Kosten-Zuordnungsvorschläge (status vorschlag, ohne Lohn) mit Ziel-Baustelle oder Umlage, ohne Baustelle rot, alt >14 Tage orange — 'Entschieden wird in der Liste unten' (kein Zwillingsgeste); postenAusHerkunft und postenAusVerwaltung ohne Lohn und Schätzung."
+     "zuordnungBefund: offene Kosten-Zuordnungsvorschläge (status vorschlag, ohne Lohn) mit Ziel-Baustelle oder Umlage, ohne Baustelle rot, alt >14 Tage orange — 'Entschieden wird in der Liste unten' (kein Zwillingsgeste); postenAusHerkunft und postenAusVerwaltung ohne Lohn und Schätzung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      110,
      163,
-     "kostenBefund: Kosten je Baustelle gemessen und Prognose (Satz je Einsatztag × geplante Tage), auffällig >2× Median oder Kosten ohne geplanten Tag — Anzeige."
+     "kostenBefund: Kosten je Baustelle gemessen und Prognose (Satz je Einsatztag × geplante Tage), auffällig >2× Median oder Kosten ohne geplanten Tag — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      164,
      219,
-     "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige."
+     "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      220,
-     278,
-     "defizitUrsache (Erlös je Tag <80 % des Schnitts oder Kostenposten >5 Pkt. über Schnitt, sonst Einsatz); defizitBefund: Baustellen im Minus mit Ursache, ohne Erlös, ohne Lohn — Anzeige, kein Schreiben."
+     287,
+     "defizitUrsache (Erlös je Tag <80 % des Schnitts oder Kostenposten >5 Pkt. über Schnitt, sonst Einsatz); defizitBefund: Baustellen im Minus mit Ursache, ohne Erlös, ohne Lohn — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }

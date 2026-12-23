@@ -13,11 +13,11 @@ import { projekteRepository } from "../../../modules/projekte/repository.js";
 import { bautagebuchRepository } from "../../../modules/bautagebuch/repository.js";
 import { mehrleistungAusfuehren, mehrleistungZurueck, statusNochAktuell } from "./projekteAuto1223.js";   // P3 (23.12)
 import { dokumentationRepository } from "../../../modules/dokumentation/repository.js";
+import { wer } from "../wer.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const zahl = (v) => { const n = Number(String(v == null ? "" : v).replace(",", ".")); return Number.isFinite(n) ? n : null; };
 const nein = (v) => ["nein", "false", "0", "aus"].includes(txt(v).toLowerCase());
-const WER = "Zwilling";
 const GRUND = "Vorschlag des Zwillings";
 const RUECK = "Rückgängig (Zwilling)";
 const UNWIDERRUF = "Ohne Rückweg in der Porte: nur nach Ja";
@@ -51,7 +51,7 @@ export const PROJEKTE_REPRISE = Object.freeze({
   "pj.dokumentation.erstellenSenden.erstellen": nur(G.IDENTITAET, 2),
   "pj.dokumentation.erstellenSenden.senden": nur(G.DATEI),
   "pj.dokumentation.monatArchiv.monatArchivieren": drei((c) => ({ monat: txt(c.monat).slice(0, 7) }),
-    async (e) => { if (!/^\d{4}-\d{2}$/.test(e.monat)) throw new Error("Monat fehlt"); const r = await dokumentationRepository.monatArchivieren({ monat: e.monat, akteur: WER }); return { monat: e.monat, n: ((r && r.archiviert) || []).length }; }),
+    async (e, ctx) => { if (!/^\d{4}-\d{2}$/.test(e.monat)) throw new Error("Monat fehlt"); const r = await dokumentationRepository.monatArchivieren({ monat: e.monat, akteur: wer(ctx) }); return { monat: e.monat, n: ((r && r.archiviert) || []).length }; }),
   // ---------- Projektierung ----------
   ...Object.fromEntries(["schichtAusPlan.schichtAusPlanAnlegen", "besetzung.positionenAnlegen", "planLesen.dossierSpeichern", "pruefung.dossierSpeichern",
     "wochenplan.wochenplanUebernehmen", "wochenplan.schichtenSerieAnlegen", "wochenplan.lagerMelden", "tafelAufgaben.dossierSpeichern", "planErneuern.dossierSpeichern"]
@@ -63,26 +63,26 @@ export const PROJEKTE_REPRISE = Object.freeze({
   "pj.projekte.ablauf.nachtragKreislauf.mehrleistungAlsNachtrag": paar(
     (c) => (txt(c.mehrleistungId) ? { mehrleistungId: txt(c.mehrleistungId), baustelle: txt(c.baustelle), menge: txt(c.menge), einheit: txt(c.einheit) } : { projektId: txt(c.projektId), ref: txt(c.ref), typ: txt(c.typ) || "frei", betreff: txt(c.betreff), menge: txt(c.menge), einheit: txt(c.einheit),
       betrag: txt(c.betrag), begruendung: txt(c.begruendung) || GRUND, clientRequestId: txt(c.clientRequestId) }),
-    async (e) => {
-      if (e.mehrleistungId) return mehrleistungAusfuehren(e);   // P3 : la Mehrleistung relue, puis « übernommen »
+    async (e, ctx) => {
+      if (e.mehrleistungId) return mehrleistungAusfuehren(e, ctx);   // P3 : la Mehrleistung relue, puis « übernommen »
       const n = await projekteRepository.nachtragErfassen({ projektId: e.projektId, ref: e.ref || null, typ: e.typ, betreff: e.betreff, menge: zahl(e.menge) || 0,
-        einheit: e.einheit, betrag: zahl(e.betrag) || 0, begruendung: e.begruendung, clientRequestId: e.clientRequestId }, WER);
+        einheit: e.einheit, betrag: zahl(e.betrag) || 0, begruendung: e.begruendung, clientRequestId: e.clientRequestId }, wer(ctx));
       return { id: txt(n && n.id), schonVorhanden: !!(n && n.schonVorhanden) };
     },
-    async (e, ctx, erg) => { if (e.mehrleistungId) { await mehrleistungZurueck(e, erg); return; } if (!erg || !erg.id || erg.schonVorhanden) return; await projekteRepository.nachtragStatus(erg.id, "storniert", WER, RUECK); }),
+    async (e, ctx, erg) => { if (e.mehrleistungId) { await mehrleistungZurueck(e, erg, ctx); return; } if (!erg || !erg.id || erg.schonVorhanden) return; await projekteRepository.nachtragStatus(erg.id, "storniert", wer(ctx), RUECK); }),
   "pj.projekte.ablauf.nachtragKreislauf.nachtragAendern": paar(
     (c) => ({ id: txt(c.id), ...Object.fromEntries(NACHTRAG_FELDER.filter((k) => txt(c[k]) !== "").map((k) => [k, txt(c[k])])) }),
-    async (e) => {
+    async (e, ctx) => {
       const felder = Object.fromEntries(NACHTRAG_FELDER.filter((k) => k in e).map((k) => [k, ZAHLFELD.has(k) ? zahl(e[k]) || 0 : e[k]]));
       if (!Object.keys(felder).length) throw new Error("Keine Änderung");
-      const n = await projekteRepository.nachtragAendern(e.id, felder, WER);
+      const n = await projekteRepository.nachtragAendern(e.id, felder, wer(ctx));
       const letzte = n && !n.unveraendert ? (n.verlauf || []).slice(-1)[0] : null;
       return { id: e.id, vorher: letzte && letzte.aenderungen ? Object.fromEntries(Object.entries(letzte.aenderungen).map(([k, v]) => [k, v.vorher])) : null };
     },
-    async (e, ctx, erg) => { if (!erg || !erg.vorher) return; await projekteRepository.nachtragAendern(e.id, erg.vorher, WER); }),
+    async (e, ctx, erg) => { if (!erg || !erg.vorher) return; await projekteRepository.nachtragAendern(e.id, erg.vorher, wer(ctx)); }),
   "pj.projekte.ablauf.nachtragKreislauf.nachtragNachweisSetzen": nur(G.OBJEKT, 2),
   "pj.projekte.ablauf.nachtragKreislauf.ntAntragDatumFestschreiben": drei((c) => ({ id: txt(c.id), tag: txt(c.tag) }),
-    async (e) => { const n = await projekteRepository.antragDatumFestschreiben(e.id, e.tag, WER); return { id: e.id, antragDatum: txt(n && n.antragDatum) }; }),
+    async (e, ctx) => { const n = await projekteRepository.antragDatumFestschreiben(e.id, e.tag, wer(ctx)); return { id: e.id, antragDatum: txt(n && n.antragDatum) }; }),
   "pj.projekte.ablauf.nachtragKreislauf.nachtragStatusSetzen": drei((c) => ({ id: txt(c.id), status: txt(c.status), notiz: txt(c.notiz) || GRUND, ...(txt(c.von) ? { von: txt(c.von), nr: txt(c.nr) } : {}) }),
-    async (e) => { if (!e.status) throw new Error("Status fehlt"); if (!(await statusNochAktuell(e))) return { id: e.id, schonVorhanden: true }; await projekteRepository.nachtragStatus(e.id, e.status, WER, e.notiz); return { id: e.id, status: e.status }; }),
+    async (e, ctx) => { if (!e.status) throw new Error("Status fehlt"); if (!(await statusNochAktuell(e))) return { id: e.id, schonVorhanden: true }; await projekteRepository.nachtragStatus(e.id, e.status, wer(ctx), e.notiz); return { id: e.id, status: e.status }; }),
 });

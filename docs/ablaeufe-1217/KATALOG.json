@@ -141,12 +141,12 @@
      "geste": "abwesenheit.entscheidMaBenachrichtigen",
      "profil": "verwaltung",
      "ecran": "keine (Folge)",
-     "beleg": "src/modules/abwesenheit/wirkung.js:261"
+     "beleg": "src/modules/abwesenheit/wirkung.js:270"
     }
    ],
    "endSignal": {
     "was": "nachricht Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
-    "beleg": "src/modules/abwesenheit/wirkung.js:261",
+    "beleg": "src/modules/abwesenheit/wirkung.js:270",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -370,8 +370,8 @@
    "titel_de": "Verwaltung entscheidet die Urlaubsänderung",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Annehmen » — Abwesenheiten › URLAUB — ÄNDERUNG BEANTRAGT — src/modules/abwesenheit/components/UrlaubAenderungen.jsx:25",
-    "beleg": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:51",
+    "was": "clic · « Annehmen » — Abwesenheiten › URLAUB — ÄNDERUNG BEANTRAGT — src/modules/abwesenheit/components/UrlaubAenderungen.jsx:27",
+    "beleg": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -379,7 +379,7 @@
      "geste": "abwesenheit.urlaubAenderungAnnehmen",
      "profil": "verwaltung",
      "ecran": "Abwesenheiten › Urlaub — Änderung beantragt",
-     "beleg": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:51"
+     "beleg": "src/modules/abwesenheit/components/UrlaubAenderungen.jsx:56"
     }
    ],
    "endSignal": {
@@ -922,7 +922,7 @@
    "titel_de": "Ersatz über die Ersatzkette einplanen",
    "ereignis": {
     "art": "signal",
-    "was": "geste:ketten.ersatzBestaetigen — PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:214)",
+    "was": "geste:ketten.ersatzBestaetigen — PlanEdit › Ersatzkette-Fenster (src/legacy/App.jsx:12218 ; src/modules/ketten/components/ErsatzKetteHost.jsx:216)",
     "beleg": "src/legacy/App.jsx:12232",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -2672,7 +2672,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2766,7 +2766,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3082,7 +3082,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3356,7 +3356,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3497,7 +3497,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -4805,27 +4805,27 @@
    "titel_de": "Mitarbeiter anschreiben",
    "ereignis": {
     "art": "system",
-    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:21 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1064",
-    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:29",
+    "was": "chargement · « Alle als gelesen markieren » — Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:22 ; Team › Chat-Menü / Linkes Menü src/modules/dispoteam/komm/KommTeam.jsx:1064",
+    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:30",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
     {
      "geste": "dispoteam.maFadenGelesen",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:29"
+     "ecran": "Team › Mitarbeiter-Faden src/modules/dispoteam/komm/MaFaden.jsx:22",
+     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:30"
     },
     {
      "geste": "dispoteam.maNachrichtSenden",
      "profil": "einsatzleiter",
-     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:21",
-     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:40"
+     "ecran": "Team › Mitarbeiter-Faden (MaFaden) src/modules/dispoteam/komm/MaFaden.jsx:22",
+     "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:41"
     }
    ],
    "endSignal": {
     "was": "cloche mitteilungNotif an ma:<id> (notificationsRepository.sendeAlle, best-effort)",
-    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:43",
+    "beleg": "src/modules/dispoteam/komm/MaFaden.jsx:44",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5272,7 +5272,7 @@
    "titel_de": "Sakra meldet das Team vom Handy",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:109 — hors part",
+    "was": "clic · « ⭐ Team melden (Sakra) » — MaPlan (MA-App) src/modules/ma/MaPlan.jsx:586 et src/modules/maDesign2/plan/planGesten.js:131 — hors part",
     "beleg": "src/modules/durchfuehrung/repository.js:218",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -5427,7 +5427,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « STRATEGIE_LABEL[k] (Ausgewogen, …) » — Planungsassistent › Einstellungen (PlanungsPanel src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:64)",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:737",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -5435,7 +5435,7 @@
      "geste": "einsatzsteuerung.strategieWaehlen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:724"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:737"
     },
     {
      "geste": "einsatzsteuerung.baremSpeichern",
@@ -5447,12 +5447,12 @@
      "geste": "einsatzsteuerung.relaisSchicken",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent › Einstellungen › Prüfen",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322"
     }
    ],
    "endSignal": {
     "was": "cloche question routée au profil responsable de la réparation (Lohn, Verwaltung…) via le livre des ordres",
-    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:318",
+    "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:322",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5510,7 +5510,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5585,7 +5585,7 @@
      "geste": "einsatzsteuerung.kastenAusSatzAnlegen",
      "profil": "einsatzleiter",
      "ecran": "Planungsassistent",
-     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:293"
+     "beleg": "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:297"
     },
     {
      "geste": "einsatzsteuerung.zelleNameWaehlen",
@@ -5602,7 +5602,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:896",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -6333,8 +6333,8 @@
    "titel_de": "Mitarbeiter antwortet auf seine Fahrgemeinschaft",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:871",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:441",
+    "was": "clic · « Ich komme » — Profil › MEINE FAHRGEMEINSCHAFT — src/modules/ma-profil/ProfilMaquette.jsx:872",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:442",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6342,12 +6342,12 @@
      "geste": "ma-profil.fgEmpfangBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Profil › Meine Fahrgemeinschaft",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:441"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:442"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : repository:fahrgemeinschaftenRepository.empfangBestaetigen (aucun signal hors écran)",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:441",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:442",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -6367,8 +6367,8 @@
    "titel_de": "Mitarbeiter meldet Panne oder fragt ein Fahrzeug an",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Melden » — Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:766",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:389",
+    "was": "clic · « Melden » — Profil › MEIN FAHRZEUG — src/modules/ma-profil/ProfilMaquette.jsx:767",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:390",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6376,12 +6376,12 @@
      "geste": "ma-profil.panneMelden",
      "profil": "mitarbeiter",
      "ecran": "Profil › Mein Fahrzeug",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:389"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:390"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : datei:fotosAblegen (aucun signal hors écran)",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:389",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:390",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -6401,8 +6401,8 @@
    "titel_de": "Mitarbeiter pflegt seine Daten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Speichern » — Profil › MEINE DATEN — src/modules/ma-profil/ProfilMaquette.jsx:540",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:259",
+    "was": "clic · « Speichern » — Profil › MEINE DATEN — src/modules/ma-profil/ProfilMaquette.jsx:541",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:260",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6410,7 +6410,7 @@
      "geste": "ma-profil.startpunktAendern",
      "profil": "mitarbeiter",
      "ecran": "Profil",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:259"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:260"
     }
    ],
    "endSignal": {
@@ -6435,8 +6435,8 @@
    "titel_de": "Mitarbeiter hinterlegt Nachweise",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Speichern » — Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:567",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:289",
+    "was": "clic · « Speichern » — Profil › MEINE NACHWEISE — src/modules/ma-profil/ProfilMaquette.jsx:568",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:290",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6444,24 +6444,24 @@
      "geste": "ma-profil.nachweisHinzufuegen",
      "profil": "mitarbeiter",
      "ecran": "Profil › Meine Nachweise",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:289"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:290"
     },
     {
      "geste": "ma-profil.nachweisDateiNachreichen",
      "profil": "mitarbeiter",
      "ecran": "Profil › Meine Nachweise",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:301"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:302"
     },
     {
      "geste": "ma-profil.nachweisEntfernen",
      "profil": "mitarbeiter",
      "ecran": "Profil › Meine Nachweise",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:307"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:308"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:qualis (aucun signal hors écran)",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:307",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:308",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -6481,8 +6481,8 @@
    "titel_de": "Mitarbeiter meldet ein Problem in der Unterkunft",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Melden » — Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:820",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:414",
+    "was": "clic · « Melden » — Profil › MEINE UNTERKUNFT — src/modules/ma-profil/ProfilMaquette.jsx:821",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:415",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6490,12 +6490,12 @@
      "geste": "ma-profil.unterkunftProblemMelden",
      "profil": "mitarbeiter",
      "ecran": "Profil › Meine Unterkunft",
-     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:414"
+     "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:415"
     }
    ],
    "endSignal": {
     "was": "notification an UNTERKUNFT_PROBLEM_EMPFAENGER (unterkunft, verwaltung, einsatzleiter) über die Tür",
-    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:414",
+    "beleg": "src/modules/ma-profil/ProfilMaquette.jsx:415",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -6592,7 +6592,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Erhalt bestätigen und unterschreiben » — Profil › Meine Unterschriften — src/modules/ma/PsaAusgabeUnterschreiben.jsx:15",
-    "beleg": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:32",
+    "beleg": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:34",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6600,12 +6600,12 @@
      "geste": "ma.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
      "ecran": "Profil › Meine Unterschriften",
-     "beleg": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:32"
+     "beleg": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:34"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : rpc:psa_ausgabe_unterschreiben (aucun signal hors écran)",
-    "beleg": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:32",
+    "beleg": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:34",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -6876,8 +6876,8 @@
    "titel_de": "Schicht absagen (Kann nicht)",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:522",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:45",
+    "was": "clic · « Kann nicht — Einsatzleitung informieren » — Plan · Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:533",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:62",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6885,12 +6885,12 @@
      "geste": "maDesign2.kannNicht",
      "profil": "mitarbeiter",
      "ecran": "Plan · Schichtblatt",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:45"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:62"
     }
    ],
    "endSignal": {
     "was": "cloche maMeldungSenden absage → rôles schreiben.plan (+ Sakra)",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:51",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:68",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -6910,8 +6910,8 @@
    "titel_de": "Wochenplan beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:375",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:466",
+    "was": "clic · « Noch unsicher » — Plan · Karte / Schichtblatt — src/modules/maDesign2/plan/Plan.jsx:382",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:477",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6919,18 +6919,18 @@
      "geste": "maDesign2.schichtUnsicher",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:466"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:477"
     },
     {
      "geste": "maDesign2.schichtBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:467"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:478"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:conf2 (useBestaetigung.antworten) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:467",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:478",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -6950,8 +6950,8 @@
    "titel_de": "Zeiten nachmelden oder reklamieren",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:382",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:385",
+    "was": "clic · « Tag nachmelden » — Stunden · Feuille « Tag nachmelden » (NachmeldenForm) — src/modules/maDesign2/stunden/Stunden.jsx:385",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -6959,12 +6959,12 @@
      "geste": "maDesign2.tagNachmelden",
      "profil": "mitarbeiter",
      "ecran": "Stunden",
-     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:385"
+     "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:antraege (submit NACHMELDUNG) (aucun signal hors écran)",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:385",
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -7026,8 +7026,8 @@
    "titel_de": "Fahrgemeinschaft beantworten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:489",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:141",
+    "was": "clic · « ✓ Ich komme » — Plan · Schichtblatt · Meine Fahrgemeinschaft (FgSektion) — src/modules/maDesign2/plan/Plan.jsx:500",
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:163",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7035,7 +7035,7 @@
      "geste": "maDesign2.fgIchKomme",
      "profil": "mitarbeiter",
      "ecran": "Plan · Meine Fahrgemeinschaft",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:141"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:163"
     }
    ],
    "endSignal": {
@@ -7062,8 +7062,8 @@
    "titel_de": "Schichttag durchführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:739",
-    "beleg": "src/modules/maDesign2/plan/Plan.jsx:743",
+    "was": "clic · « PSA vollständig — hiermit bestätigt » — Plan · Schichtblatt · « PSA & Sicherheit » — src/modules/maDesign2/plan/Plan.jsx:754",
+    "beleg": "src/modules/maDesign2/plan/Plan.jsx:758",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7071,7 +7071,7 @@
      "geste": "maDesign2.psaBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Plan · PSA & Sicherheit",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:743"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:758"
     },
     {
      "geste": "maHeute.ichBinVorOrt",
@@ -7083,19 +7083,19 @@
      "geste": "maDesign2.praesenzMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Heute",
-     "beleg": "src/modules/maDesign2/plan/planGesten.js:90"
+     "beleg": "src/modules/maDesign2/plan/planGesten.js:111"
     },
     {
      "geste": "maDesign2.istZeitErfassen",
      "profil": "mitarbeiter",
      "ecran": "Plan · Nach der Schicht",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:712"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:727"
     },
     {
      "geste": "maDesign2.lnHochladen",
      "profil": "mitarbeiter",
      "ecran": "Plan · LN hochladen",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:837"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:860"
     }
    ],
    "endSignal": {
@@ -7178,12 +7178,12 @@
      "geste": "maTeamB1.dispoNachrichtBearbeiten",
      "profil": "mitarbeiter",
      "ecran": "Team · Disposition",
-     "beleg": "src/modules/maTeamB1/DispoFaden.jsx:70"
+     "beleg": "src/modules/maTeamB1/DispoFaden.jsx:71"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:msgs (aucun signal hors écran)",
-    "beleg": "src/modules/maTeamB1/DispoFaden.jsx:70",
+    "beleg": "src/modules/maTeamB1/DispoFaden.jsx:71",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -7274,8 +7274,8 @@
    "titel_de": "Im Team-Chat schreiben",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Privat schreiben » — Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:141",
-    "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:130",
+    "was": "clic · « Privat schreiben » — Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:152",
+    "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:133",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7283,18 +7283,18 @@
      "geste": "maTeamB1.privatChatOeffnen",
      "profil": "mitarbeiter",
      "ecran": "Team · Fil",
-     "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:130"
+     "beleg": "src/modules/maTeamB1/TeamMaB1.jsx:133"
     },
     {
      "geste": "maTeamB1.nachrichtSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Fil",
-     "beleg": "src/modules/maTeamB1/TeamFil.jsx:104"
+     "beleg": "src/modules/maTeamB1/TeamFil.jsx:115"
     }
    ],
    "endSignal": {
     "was": "nachricht message dans le fil (Baustelle / Abteilung / Privat)",
-    "beleg": "src/modules/maTeamB1/TeamFil.jsx:109",
+    "beleg": "src/modules/maTeamB1/TeamFil.jsx:120",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -7315,7 +7315,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Gelesen & verstanden » — Team · Gruppe (TeamGruppe) — src/modules/maTeamB2/TeamGruppe.jsx:56",
-    "beleg": "src/modules/maTeamB2/useMaGruppe.js:24",
+    "beleg": "src/modules/maTeamB2/useMaGruppe.js:25",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -7323,18 +7323,18 @@
      "geste": "maTeamB2.unterweisungBestaetigen",
      "profil": "mitarbeiter",
      "ecran": "Team · Gruppe",
-     "beleg": "src/modules/maTeamB2/useMaGruppe.js:24"
+     "beleg": "src/modules/maTeamB2/useMaGruppe.js:25"
     },
     {
      "geste": "maTeamB2.gruppeNachrichtSenden",
      "profil": "mitarbeiter",
      "ecran": "Team · Gruppe",
-     "beleg": "src/modules/maTeamB2/useMaGruppe.js:57"
+     "beleg": "src/modules/maTeamB2/useMaGruppe.js:60"
     }
    ],
    "endSignal": {
     "was": "nachricht message dans le groupe",
-    "beleg": "src/modules/maTeamB2/useMaGruppe.js:57",
+    "beleg": "src/modules/maTeamB2/useMaGruppe.js:60",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -8527,7 +8527,7 @@
    ],
    "endSignal": {
     "was": "cloches ln_unterschrift_angefordert chez les destinataires ; rappels J+2/J+4 et retrait à la signature par le serveur (ma-fristen-glocken)",
-    "beleg": "src/modules/ln/zurUnterschrift.js:79"
+    "beleg": "src/modules/ln/zurUnterschrift.js:80"
    },
    "weiter": [
     "D5.zwilling.netzVorschlagRechnen"
@@ -8774,7 +8774,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:sonstige_antraege.checkins insert",
-    "beleg": "src/modules/antraege/repository.js:1624"
+    "beleg": "src/modules/antraege/repository.js:1626"
    },
    "schritte": [
     {
@@ -9126,7 +9126,7 @@
    "ereignis": {
     "art": "frist",
     "was": "Geltung des Plans läuft in ≤ 7 Tagen ab oder ist abgelaufen, während Schichten ihn noch zitieren ; oder zweite Fassung derselben Nummer",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:352"
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:356"
    },
    "schritte": [
     {
@@ -9138,7 +9138,7 @@
    ],
    "endSignal": {
     "was": "Neue Fassung gelesen und im Index, Schichten innerhalb der Geltung (keine Marke abgelaufen/schichten_nach_ablauf)",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:474"
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:478"
    },
    "weiter": [
     "D2.projektierung.planLesen"
@@ -9162,7 +9162,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "PDF du Sicherungsplan (Vordruck 132.0118V10) choisi",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:394"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:446"
    },
    "schritte": [
     {
@@ -9223,7 +9223,7 @@
    ],
    "endSignal": {
     "was": "dossier geprueft puis document au registre",
-    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:506"
+    "beleg": "src/modules/projektierung/components/ProjektierungBereich.jsx:572"
    },
    "weiter": [
     "D2.projektierung.wochenplan"
@@ -9285,7 +9285,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "eine kommende Schicht zitiert eine SiPla-Nummer ohne Dossier oder mit ungeprüftem Dossier (aufgabe lesen/projektieren/pruefen, frist ≤ pruefFristTage)",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:481"
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:485"
    },
    "schritte": [
     {
@@ -9297,7 +9297,7 @@
    ],
    "endSignal": {
     "was": "Tafelzeile ohne aufgabe (Dossier geprüft, Schichten in der Geltung)",
-    "beleg": "src/modules/projektierung/wochenplanBindung.js:485"
+    "beleg": "src/modules/projektierung/wochenplanBindung.js:489"
    },
    "weiter": [
     "D2.projektierung.planLesen",
@@ -11136,8 +11136,8 @@
     }
    ],
    "endSignal": {
-    "was": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:991, 1415, 1083, 1348)",
-    "beleg": "src/modules/antraege/repository.js:991"
+    "was": "statut « pruefung » / « kollege » / « entfallen » / restauré (src/modules/antraege/repository.js:993, 1415, 1083, 1348)",
+    "beleg": "src/modules/antraege/repository.js:993"
    },
    "weiter": [
     "D4.antraege.tauschEntscheiden",
@@ -11178,8 +11178,8 @@
     }
    ],
    "endSignal": {
-    "was": "check-in écrit (src/modules/antraege/repository.js:1601) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
-    "beleg": "src/modules/antraege/repository.js:1601"
+    "was": "check-in écrit (src/modules/antraege/repository.js:1603) et ma_checkin_status.vor_ort_am (RPC ma_status_melden)",
+    "beleg": "src/modules/antraege/repository.js:1603"
    },
    "weiter": [
     "D4.antraege.checkinKorrigieren"
@@ -11216,8 +11216,8 @@
     }
    ],
    "endSignal": {
-    "was": "check-in corrigé + note reposée (src/modules/antraege/repository.js:1704, 1721)",
-    "beleg": "src/modules/antraege/repository.js:1704"
+    "was": "check-in corrigé + note reposée (src/modules/antraege/repository.js:1706, 1721)",
+    "beleg": "src/modules/antraege/repository.js:1706"
    },
    "weiter": [],
    "suite_hors": [
@@ -11279,7 +11279,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Mitarbeiter ouvre « Schicht-Tausch beantragen »",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:457"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:467"
    },
    "schritte": [
     {
@@ -11319,7 +11319,7 @@
    "ereignis": {
     "art": "signal",
     "was": "cloche tausch_entscheiden (ou antrag_neu pour un Tausch sans collègue)",
-    "beleg": "src/modules/antraege/repository.js:494"
+    "beleg": "src/modules/antraege/repository.js:496"
    },
    "schritte": [
     {
@@ -11336,8 +11336,8 @@
     }
    ],
    "endSignal": {
-    "was": "statut « umgesetzt » (src/modules/antraege/repository.js:746) et plan écrit (src/legacy/App.jsx:5049)",
-    "beleg": "src/modules/antraege/repository.js:746"
+    "was": "statut « umgesetzt » (src/modules/antraege/repository.js:748) et plan écrit (src/legacy/App.jsx:5049)",
+    "beleg": "src/modules/antraege/repository.js:748"
    },
    "weiter": [
     "D4.antraege.antragKorrigieren",
@@ -11413,7 +11413,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "formulaire Vorschuss du Mitarbeiter",
-    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:509"
+    "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:519"
    },
    "schritte": [
     {
@@ -12226,7 +12226,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Ouverture du fil Alle / anniversaire du jour (team_alle_geburtstage_heute)",
-    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:82"
+    "beleg": "src/modules/chat/components/AlleMitarbeiterKanal.jsx:83"
    },
    "schritte": [
     {
@@ -12243,8 +12243,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/teamRechte.js:61 (message posé dans team_alle_nachrichten)",
-    "beleg": "src/modules/chat/teamRechte.js:61"
+    "was": "src/modules/chat/teamRechte.js:64 (message posé dans team_alle_nachrichten)",
+    "beleg": "src/modules/chat/teamRechte.js:64"
    },
    "weiter": [
     "D4.chat.alleModeration"
@@ -12284,8 +12284,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/teamRechte.js:76 (true = message masqué)",
-    "beleg": "src/modules/chat/teamRechte.js:76"
+    "was": "src/modules/chat/teamRechte.js:79 (true = message masqué)",
+    "beleg": "src/modules/chat/teamRechte.js:79"
    },
    "weiter": [],
    "suite_hors": [],
@@ -12597,8 +12597,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/teamRechte.js:55 (Eingang posé, lu par team_eingaenge_lesen)",
-    "beleg": "src/modules/chat/teamRechte.js:55"
+    "was": "src/modules/chat/teamRechte.js:58 (Eingang posé, lu par team_eingaenge_lesen)",
+    "beleg": "src/modules/chat/teamRechte.js:58"
    },
    "weiter": [],
    "suite_hors": [
@@ -12648,8 +12648,8 @@
     }
    ],
    "endSignal": {
-    "was": "src/modules/chat/umfragen.js:92 (Umfrage geschlossen) / src/modules/chat/termine.js:103 (Termin abgesagt)",
-    "beleg": "src/modules/chat/umfragen.js:92"
+    "was": "src/modules/chat/umfragen.js:93 (Umfrage geschlossen) / src/modules/chat/termine.js:103 (Termin abgesagt)",
+    "beleg": "src/modules/chat/umfragen.js:93"
    },
    "weiter": [
     "D4.chat.maKorrigiert"
@@ -12725,7 +12725,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Saisie du Mitarbeiter dans ChatFil (texte, pièce jointe, son, Umfrage, Termin)",
-    "beleg": "src/modules/chat/components/MaChatSchichten.jsx:492"
+    "beleg": "src/modules/chat/components/MaChatSchichten.jsx:493"
    },
    "schritte": [
     {
@@ -12939,7 +12939,7 @@
     {
      "geste": "dateien.dokArchivieren",
      "profil": "chefin",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     }
    ],
@@ -12971,25 +12971,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "document de Phase C ouvert (Akte, Checkliste, Kontrolle)",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:879"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:881"
    },
    "schritte": [
     {
      "geste": "dateien.dokPdfAusgeben",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     },
     {
      "geste": "dateien.dokRueckgabeAblegen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     },
     {
      "geste": "dateien.dokZustandSetzen",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     }
    ],
@@ -13029,7 +13029,7 @@
     {
      "geste": "dateien.dokNeueVersion",
      "profil": "einsatzleiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     }
    ],
@@ -13068,19 +13068,19 @@
     {
      "geste": "dateien.dokUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     },
     {
      "geste": "dateien.dokBauueberwacherUnterschrift",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     },
     {
      "geste": "dateien.dokZurueckAnManager",
      "profil": "mitarbeiter",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     }
    ],
@@ -13172,13 +13172,13 @@
     {
      "geste": "dateien.dokKorrigieren",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     },
     {
      "geste": "dateien.dokFreigeben",
      "profil": "lnb",
-     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:879), MaDokument (src/c…",
+     "ecran": "DokumentAnsicht (src/modules/dateien/components/DokumentAnsicht.jsx:996) montée par PhaseCSchirme (src/modules/phasec/PhaseCSchirme.jsx:881), MaDokument (src/c…",
      "beleg": null
     }
    ],
@@ -13254,7 +13254,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "erreur de dépôt constatée dans le dossier",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1392"
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1393"
    },
    "schritte": [
     {
@@ -13272,7 +13272,7 @@
    ],
    "endSignal": {
     "was": "écriture du dernier geste : dateien.rechnungZuordnungEntfernen (aucun signal de fin relevé par D4)",
-    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1145",
+    "beleg": "src/modules/dateien/components/BaustellenPostfach.jsx:1146",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -13283,7 +13283,7 @@
     "Le retrait de Rechnung n'a pas de corbeille : brancher une sauvegarde de la Zuordnung avant aufheben"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1145 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1146 ln:rechnung_aufheben_nr_1206\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -13367,7 +13367,7 @@
     "Le domaine geld a un lecteur (geldAutopilot1214) mais le Postfach ne le consulte pas"
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1712 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/dateien/components/BaustellenPostfach.jsx:1713 darfDoppelbelegFreigeben\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -14143,19 +14143,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Absage / Notfall / Problem dans le plan MA",
-    "beleg": "src/modules/maDesign2/plan/planGesten.js:51"
+    "beleg": "src/modules/maDesign2/plan/planGesten.js:68"
    },
    "schritte": [
     {
      "geste": "notifications.maMeldungSenden",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maDesign2/plan/planGesten.js:51",
+     "ecran": "src/modules/maDesign2/plan/planGesten.js:68",
      "beleg": null
     },
     {
      "geste": "notifications.absageGlockeZurueckziehen",
      "profil": "mitarbeiter",
-     "ecran": "src/modules/maTeamB1/DispoFaden.jsx:81",
+     "ecran": "src/modules/maTeamB1/DispoFaden.jsx:83",
      "beleg": null
     },
     {
@@ -14168,7 +14168,7 @@
      "geste": "maDesign2.problemMelden",
      "profil": "mitarbeiter",
      "ecran": "Plan · Problem melden",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:802"
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:825"
     }
    ],
    "endSignal": {
@@ -14201,8 +14201,8 @@
     },
     {
      "art": "eingabe",
-     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:784",
-     "beleg": "src/modules/maDesign2/plan/Plan.jsx:802",
+     "was": "clic · « Jetzt melden » — Plan · Feuille « Problem melden » (ProblemBlatt) — src/modules/maDesign2/plan/Plan.jsx:807",
+     "beleg": "src/modules/maDesign2/plan/Plan.jsx:825",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.maDesign2.problemNotfall"
     }
@@ -14554,8 +14554,8 @@
     }
    ],
    "endSignal": {
-    "was": "version de Checkliste dans state:dokumente (dokumentAblage.nachfuehren src/modules/phasec/PhaseCSchirme.jsx:359)",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:359"
+    "was": "version de Checkliste dans state:dokumente (dokumentAblage.nachfuehren src/modules/phasec/PhaseCSchirme.jsx:360)",
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:360"
    },
    "weiter": [
     "D4.phasec.akteWaehlen",
@@ -14566,10 +14566,10 @@
    ],
    "trous": [
     "Aucune cloche vers le QM quand une Checkliste naît : brancher un signal vers D4.phasec.checklistePruefen.",
-    "Le suivi du plan n'existe que si l'écran est ouvert (src/modules/phasec/PhaseCSchirme.jsx:436)."
+    "Le suivi du plan n'existe que si l'écran est ouvert (src/modules/phasec/PhaseCSchirme.jsx:437)."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/phasec/PhaseCSchirme.jsx:346 (ln:auf_kommando)\",\"src/modules/phasec/PhaseCSchirme.jsx:437 (dokument:nachfuehren_auf_kommando)\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/phasec/PhaseCSchirme.jsx:347 (ln:auf_kommando)\",\"src/modules/phasec/PhaseCSchirme.jsx:438 (dokument:nachfuehren_auf_kommando)\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre côté niveau ; le contrôle QM attend l'ouverture de l'écran"
    },
    "paie": false,
@@ -14582,7 +14582,7 @@
    "ereignis": {
     "art": "signal",
     "was": "akteAnlegen rend mehrdeutig",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:303"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:304"
    },
    "schritte": [
     {
@@ -14593,8 +14593,8 @@
     }
    ],
    "endSignal": {
-    "was": "state:akten mis à jour (src/modules/phasec/PhaseCSchirme.jsx:292)",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:292"
+    "was": "state:akten mis à jour (src/modules/phasec/PhaseCSchirme.jsx:293)",
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:293"
    },
    "weiter": [
     "D4.phasec.checklistePruefen"
@@ -14619,7 +14619,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "case OK de la Checkliste",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:972"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:977"
    },
    "schritte": [
     {
@@ -14631,7 +14631,7 @@
    ],
    "endSignal": {
     "was": "écriture du dernier geste : phasec.punktAbzeichnen (aucun signal de fin relevé par D4)",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:972",
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:977",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [
@@ -14658,7 +14658,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "bouton Archivieren",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:915"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:920"
    },
    "schritte": [
     {
@@ -14693,7 +14693,7 @@
    "ereignis": {
     "art": "signal",
     "was": "document libéré / reçu",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:743"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:744"
    },
    "schritte": [
     {
@@ -14743,7 +14743,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "« Kontrolle vorbereiten » depuis l'Akte",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:1027"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:1032"
    },
    "schritte": [
     {
@@ -14766,8 +14766,8 @@
     }
    ],
    "endSignal": {
-    "was": "bogen dans state:dokumente (src/modules/phasec/PhaseCSchirme.jsx:570)",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:570"
+    "was": "bogen dans state:dokumente (src/modules/phasec/PhaseCSchirme.jsx:571)",
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:571"
    },
    "weiter": [
     "D4.phasec.dokumentVersand"
@@ -14779,7 +14779,7 @@
     "Aucune détection de chantier sans Kontrolle."
    ],
    "niveau": {
-    "regler": "{\"wo\":[\"src/modules/phasec/PhaseCSchirme.jsx:569 (qm:kontrolle_je_besuch)\",\"src/modules/phasec/freigabeSperre.js:10 (ui:qm_freigabe_sperre)\"],\"granularite\":\"aucun\"}",
+    "regler": "{\"wo\":[\"src/modules/phasec/PhaseCSchirme.jsx:570 (qm:kontrolle_je_besuch)\",\"src/modules/phasec/freigabeSperre.js:10 (ui:qm_freigabe_sperre)\"],\"granularite\":\"aucun\"}",
     "kette": "rien ne le démarre"
    },
    "paie": false,
@@ -14794,7 +14794,7 @@
    "ereignis": {
     "art": "signal",
     "was": "LN rendu au manager / demande de correction",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:729"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:730"
    },
    "schritte": [
     {
@@ -14846,7 +14846,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Administrator coche un droit pour une personne",
-    "beleg": "src/modules/rechte/RechteJeKonto.jsx:124"
+    "beleg": "src/modules/rechte/RechteJeKonto.jsx:125"
    },
    "schritte": [
     {
@@ -15229,7 +15229,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "ouverture de l'Akte d'un chantier (probe calculée)",
-    "beleg": "src/modules/projekte/components/AkteAnsicht.jsx:262"
+    "beleg": "src/modules/projekte/components/AkteAnsicht.jsx:263"
    },
    "schritte": [
     {
@@ -16189,7 +16189,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:396) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
+    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:397) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
    ],
    "trous": [
     "Aucune cloche alors que des milliers d'euros changent de chantiers → émettre une cloche vers chefin.",
@@ -16245,7 +16245,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "suite_hors": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1366) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1371) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "trous": [
@@ -17633,7 +17633,7 @@
     {
      "geste": "verwaltung.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:47)",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:49)",
      "beleg": null
     }
    ],
@@ -18189,7 +18189,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "state:ist case avec heures, st ≠ ok",
-    "beleg": "src/modules/zeitbefund/zeiterfassung.js:671"
+    "beleg": "src/modules/zeitbefund/zeiterfassung.js:674"
    },
    "schritte": [
     {
@@ -18213,7 +18213,7 @@
     "D4.zeitbefund.lohnAbrechnung"
    ],
    "suite_hors": [
-    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:671)",
+    "Leistungsnachweis : lnwZeile prend l'Ist ok au lieu du plan (src/modules/zeitbefund/zeiterfassung.js:674)",
     "Bestätigung et Durchführung rattrapées (bestaetigung/istzeitTor.js, durchfuehrung/repository.js)"
    ],
    "trous": [
@@ -18541,7 +18541,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "beleg": "src/modules/abwesenheit/wirkung.js:306"
+    "beleg": "src/modules/abwesenheit/wirkung.js:315"
    },
    "schritte": [
     {
@@ -18586,7 +18586,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA a travaillé un jour absent du plan",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:385"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:388"
    },
    "schritte": [
     {
@@ -18625,7 +18625,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le MA conteste une ligne de ses heures",
-    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:386"
+    "beleg": "src/modules/maDesign2/stunden/Stunden.jsx:389"
    },
    "schritte": [
     {
@@ -18899,19 +18899,19 @@
    "ereignis": {
     "art": "signal",
     "was": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53"
    },
    "schritte": [
     {
      "geste": "band.handeln",
      "profil": "einsatzleiter",
      "ecran": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
-     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47"
+     "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48"
     }
    ],
    "endSignal": {
     "was": "Verlauf band_handeln gehandelt",
-    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:28"
+    "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:29"
    },
    "weiter": [
     "D2.ln.anfordern",
@@ -19406,12 +19406,12 @@
      "geste": "fahrgemeinschaft.befund",
      "profil": "fahrgemeinschaft",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:49"
+     "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:49",
+    "beleg": "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js:55",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -19480,7 +19480,7 @@
     {
      "geste": "fuhrpark.zuordnenPeriode",
      "profil": "fuhrpark",
-     "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:128",
+     "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:147",
      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:32"
     }
    ],
@@ -19829,37 +19829,37 @@
     {
      "geste": "ketten.probe_ziehen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/auditProbe.js:50"
     },
     {
      "geste": "ketten.luecken_schliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/auditProbe.js:52"
     },
     {
      "geste": "ketten.nachweis_paket_erstellen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/auditProbe.js:54"
     },
     {
      "geste": "ketten.meldung_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/auditProbe.js:56"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben probe_ziehen, luecken_schliessen, nachweis_paket_erstellen, meldung_vorbereiten (ausserhalb der App) (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -19887,43 +19887,43 @@
     {
      "geste": "ketten.stammdaten_anlegen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/aufnahme.js:51"
     },
     {
      "geste": "ketten.pflichtdokumente_einholen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/aufnahme.js:53"
     },
     {
      "geste": "ketten.unterweisungen_zuweisen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/aufnahme.js:55"
     },
     {
      "geste": "ketten.konto_einladen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/aufnahme.js:60"
     },
     {
      "geste": "ketten.planbar_pruefen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/aufnahme.js:63"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben stammdaten_anlegen, pflichtdokumente_einholen, unterweisungen_zuweisen, konto_einladen (unumkehrbar), planbar_pruefen (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -19953,50 +19953,50 @@
     {
      "geste": "ketten.ln_abschliessen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/baustellenende.js:56"
     },
     {
      "geste": "ketten.material_zuruecknehmen",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/baustellenende.js:57"
     },
     {
      "geste": "ketten.unterkunft_beenden",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/baustellenende.js:58"
     },
     {
      "geste": "ketten.unterlagen_nachfordern",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/baustellenende.js:59"
     },
     {
      "geste": "ketten.abschluss_vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/baustellenende.js:60"
     },
     {
      "geste": "ketten.lektion_beachten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/repository.js:1224"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:239",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:241",
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242"
     },
     {
      "geste": "ketten.freigeben",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:261"
     },
     {
      "geste": "ketten.lektionBeachten",
@@ -20038,13 +20038,13 @@
     {
      "geste": "ketten.fuehrerschein_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:66"
     },
     {
      "geste": "ketten.fuehrerschein_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20080,13 +20080,13 @@
     {
      "geste": "ketten.materialrueckgabe_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:68"
     },
     {
      "geste": "ketten.materialrueckgabe_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20122,25 +20122,25 @@
     {
      "geste": "ketten.nachweis_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:62"
     },
     {
      "geste": "ketten.nachweis_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
      "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20172,13 +20172,13 @@
     {
      "geste": "ketten.tuev_erneuern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:64"
     },
     {
      "geste": "ketten.tuev_einsaetze_sichern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:57"
     }
    ],
@@ -20249,13 +20249,13 @@
     {
      "geste": "ketten.ersatz_schichten_suchen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:73"
     },
     {
      "geste": "ketten.ersatz_nachweis_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/erneuerung.js:75"
     }
    ],
@@ -20295,74 +20295,74 @@
     {
      "geste": "ketten.plan_ersetzen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/repository.js:342"
     },
     {
      "geste": "ketten.bestaetigung_anfordern",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/repository.js:391"
     },
     {
      "geste": "ketten.informationen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/repository.js:419"
     },
     {
      "geste": "ketten.dokumente_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/repository.js:443"
     },
     {
      "geste": "ketten.unterkunft_fahrt",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/repository.js:581"
     },
     {
      "geste": "ketten.kundeninformation",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/repository.js:599"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:161",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:256"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
     },
     {
      "geste": "ketten.starten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:307",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:258"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
     },
     {
      "geste": "ketten.freigeben",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:246",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:259"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:261"
     },
     {
      "geste": "ketten.schrittAusfuehren",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzVorbereiten.jsx:251",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:260"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
     },
     {
      "geste": "ketten.schrittZurueckziehen",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/KetteSteuerung.jsx:134",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:264"
     },
     {
      "geste": "ketten.ersatzAbgelehntWeiter",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/ErsatzAbgelehnt.jsx:20",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:252"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:254"
     },
     {
      "geste": "ketten.abbrechen",
@@ -20412,49 +20412,49 @@
     {
      "geste": "ketten.baustelle_anlegen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/neuerAuftrag.js:56"
     },
     {
      "geste": "ketten.machbarkeit_entscheiden",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/neuerAuftrag.js:152"
     },
     {
      "geste": "ketten.posten_eroeffnen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/neuerAuftrag.js:154"
     },
     {
      "geste": "ketten.material_planen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/neuerAuftrag.js:156"
     },
     {
      "geste": "ketten.unterkunft_pruefen",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/neuerAuftrag.js:158"
     },
     {
      "geste": "ketten.einweisung_vorbereiten",
      "profil": "einsatzleiter",
-     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:260",
+     "ecran": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "beleg": "src/lib/ketten/neuerAuftrag.js:160"
     },
     {
      "geste": "ketten.vorbereiten",
      "profil": "jedes",
      "ecran": "src/modules/ketten/components/AufgabenKetteBlock.jsx:106",
-     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240"
+     "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Kettenregister; Schritte baustelle_anlegen, machbarkeit_entscheiden, posten_eroeffnen, material_planen, unterkunft_pruefen, einweisung_vorbereiten als Aufgaben (aucun signal de fin)",
-    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:240",
+    "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:242",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -21011,32 +21011,32 @@
    "ereignis": {
     "art": "frist",
     "was": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:420"
+    "beleg": "supabase/functions/ln-mail/index.ts:514"
    },
    "schritte": [
     {
      "geste": "ln.mailVersenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:267"
+     "beleg": "supabase/functions/ln-mail/index.ts:341"
     },
     {
      "geste": "ln.versandNachholenGlocke",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:261"
+     "beleg": "supabase/functions/ln-mail/index.ts:331"
     },
     {
      "geste": "ln.unterschriftErinnern",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:302"
+     "beleg": "supabase/functions/ln-mail/index.ts:385"
     },
     {
      "geste": "ln.eingangAblegen",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:313"
+     "beleg": "supabase/functions/ln-mail/index.ts:396"
     },
     {
      "geste": "ln.mailTicken",
@@ -21065,7 +21065,7 @@
    ],
    "endSignal": {
     "was": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:163"
+    "beleg": "supabase/functions/ln-mail/index.ts:186"
    },
    "weiter": [
     "D5.ln.ruecklaufSignal"
@@ -23885,7 +23885,7 @@
     }
    ],
    "endSignal": {
-    "was": "écriture du dernier pas : nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:461) (aucun signal de fin)",
+    "was": "écriture du dernier pas : nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471) (aucun signal de fin)",
     "beleg": "src/modules/lohn/lohnAusgleich.js:116",
     "abgeleitet": "écriture du dernier pas"
    },
@@ -23917,7 +23917,7 @@
     {
      "geste": "lohn.azkEinstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:148",
+     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:149",
      "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
     },
     {
@@ -24008,32 +24008,32 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Im Lohn-Monat zeigt die Übersicht je MA mit AZK-Bewegung den Vorschlag; der Lohnmanager entscheidet auszahlen/vortragen/ausgleichen oder lässt den Vorschlag stehen.",
-    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58"
+    "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56"
    },
    "schritte": [
     {
      "geste": "lohn.azkVorschlagRechnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:58",
-     "beleg": "src/modules/lohn/azkAuszahlungMonat.js:241"
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:56",
+     "beleg": "src/modules/lohn/azkAuszahlungMonat.js:242"
     },
     {
      "geste": "lohn.azkMonatsentscheid",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:66",
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64",
      "beleg": "src/modules/lohn/azkEinstellungen.js:157"
     },
     {
      "geste": "lohn.azkVorschlagAnwenden",
      "profil": "system",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:78",
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:76",
      "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142"
     },
     {
      "geste": "lohn.azkEntscheiden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:38",
-     "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:64"
+     "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:36",
+     "beleg": "src/modules/lohn/components/AzkMonatsentscheid.jsx:62"
     },
     {
      "geste": "lohn.azkSchlussauszahlung",
@@ -24100,19 +24100,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Klick auf 'DATEV (Buero)'.",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:518"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:519"
    },
    "schritte": [
     {
      "geste": "lohn.bueroDatevExportieren",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:549",
-     "beleg": "src/modules/lohn/components/BueroTab.jsx:527"
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:550",
+     "beleg": "src/modules/lohn/components/BueroTab.jsx:528"
     }
    ],
    "endSignal": {
     "was": "export_datev (Verlauf)",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:545"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:546"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24141,19 +24141,19 @@
     {
      "geste": "lohn.bueroKonditionSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:588",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:589",
      "beleg": "src/modules/lohn/buero.js:648"
     },
     {
      "geste": "lohn.bueroKonditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:138",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:139",
      "beleg": "src/modules/lohn/bueroPersonal.js:221"
     },
     {
      "geste": "lohn.bueroKonditionEntfernen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:593",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:594",
      "beleg": "src/modules/lohn/buero.js:686"
     }
    ],
@@ -24182,19 +24182,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager schliesst den Buero-Monat (alle Zeilen geprueft).",
-    "beleg": "src/modules/lohn/components/BueroTab.jsx:924"
+    "beleg": "src/modules/lohn/components/BueroTab.jsx:925"
    },
    "schritte": [
     {
      "geste": "lohn.bueroMonatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:924",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:925",
      "beleg": "src/modules/lohn/buero.js:710"
     },
     {
      "geste": "lohn.bueroMonatOeffnen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:896",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:897",
      "beleg": "src/modules/lohn/buero.js:836"
     }
    ],
@@ -24270,31 +24270,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:121"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
    },
    "schritte": [
     {
      "geste": "lohn.bueroPersonAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:190",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:191",
      "beleg": "src/modules/lohn/bueroPersonal.js:252"
     },
     {
      "geste": "lohn.bueroFicheAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:286",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:287",
      "beleg": "src/modules/lohn/bueroPersonal.js:297"
     },
     {
      "geste": "lohn.bueroPersonLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:297",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:298",
      "beleg": "src/modules/lohn/bueroPersonal.js:379"
     },
     {
      "geste": "lohn.bueroPersonWiederherstellen",
      "profil": "chefin",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:238",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:239",
      "beleg": "src/modules/lohn/bueroPersonal.js:411"
     }
    ],
@@ -24329,25 +24329,25 @@
     {
      "geste": "lohn.bueroEintragen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:661",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:662",
      "beleg": "src/modules/lohn/buero.js:219"
     },
     {
      "geste": "lohn.bueroBearbeiten",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:798",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:799",
      "beleg": "src/modules/lohn/buero.js:390"
     },
     {
      "geste": "lohn.bueroLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:751",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:752",
      "beleg": "src/modules/lohn/buero.js:323"
     },
     {
      "geste": "lohn.bueroWiederherstellen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:840",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:841",
      "beleg": "src/modules/lohn/buero.js:353"
     }
    ],
@@ -24382,19 +24382,19 @@
     {
      "geste": "lohn.bueroPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:724",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:725",
      "beleg": "src/modules/lohn/buero.js:467"
     },
     {
      "geste": "lohn.bueroMonatPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:915",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:916",
      "beleg": "src/modules/lohn/buero.js:523"
     },
     {
      "geste": "lohn.bueroPruefungAufheben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroTab.jsx:713",
+     "ecran": "src/modules/lohn/components/BueroTab.jsx:714",
      "beleg": "src/modules/lohn/buero.js:586"
     }
    ],
@@ -24427,7 +24427,7 @@
     {
      "geste": "lohn.datevPnrUebernehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/DatevPnrUebernahme.jsx:89",
+     "ecran": "src/modules/lohn/components/DatevPnrUebernahme.jsx:93",
      "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:42"
     },
     {
@@ -24439,7 +24439,7 @@
    ],
    "endSignal": {
     "was": "Ergebnis 'n uebernommen'",
-    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:96"
+    "beleg": "src/modules/lohn/components/DatevPnrUebernahme.jsx:100"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24493,31 +24493,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine angebundene Einstellung (Schalter lohn:einstellungen).",
-    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:113"
+    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:115"
    },
    "schritte": [
     {
      "geste": "lohn.einstellungVorschau",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:137",
-     "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:70"
+     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:71"
     },
     {
      "geste": "lohn.einstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:141",
      "beleg": "src/modules/lohn/einstellungen/repository.js:53"
     },
     {
      "geste": "lohn.einstellungVersionAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:139",
+     "ecran": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:141",
      "beleg": "src/modules/lohn/einstellungen/repository.js:39"
     }
    ],
    "endSignal": {
     "was": "Toast „Gespeichert“",
-    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:79"
+    "beleg": "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:80"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24538,19 +24538,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Feiertag hinzufuegen, entfernen oder Jahr zuruecksetzen.",
-    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:28"
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:37"
    },
    "schritte": [
     {
      "geste": "lohn.feiertagListeAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/FeiertageListe.jsx:61",
-     "beleg": "src/modules/lohn/components/FeiertageListe.jsx:20"
+     "ecran": "src/modules/lohn/components/FeiertageListe.jsx:70",
+     "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
     }
    ],
    "endSignal": {
     "was": "feiertag_liste_geaendert",
-    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:24"
+    "beleg": "src/modules/lohn/components/FeiertageListe.jsx:33"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24764,44 +24764,44 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Lohnmanager öffnet die Klärung; Kandidaten entstehen rein rechnerisch aus Einsätzen mit offenem Ausfall-Entscheid, unbestätigten Schichten oder unlesbarem Datum.",
-    "beleg": "src/modules/lohn/klaerung.js:295"
+    "beleg": "src/modules/lohn/klaerung.js:297"
    },
    "schritte": [
     {
      "geste": "lohn.klaerungAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:177",
-     "beleg": "src/modules/lohn/klaerung.js:478"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:178",
+     "beleg": "src/modules/lohn/klaerung.js:480"
     },
     {
      "geste": "lohn.klaerungFragen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:428",
-     "beleg": "src/modules/lohn/klaerung.js:520"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:429",
+     "beleg": "src/modules/lohn/klaerung.js:522"
     },
     {
      "geste": "lohn.klaerungAntworten",
      "profil": "einsatzleiter",
      "ecran": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:462",
-     "beleg": "src/modules/lohn/klaerung.js:574"
+     "beleg": "src/modules/lohn/klaerung.js:576"
     },
     {
      "geste": "lohn.klaerungGeklaert",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:459",
-     "beleg": "src/modules/lohn/klaerung.js:595"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:460",
+     "beleg": "src/modules/lohn/klaerung.js:597"
     },
     {
      "geste": "lohn.klaerungFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:491",
-     "beleg": "src/modules/lohn/klaerung.js:625"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:492",
+     "beleg": "src/modules/lohn/klaerung.js:627"
     },
     {
      "geste": "lohn.klaerungVerwerfen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:505",
-     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:517"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:506",
+     "beleg": "src/modules/lohn/components/KlaerungTab.jsx:518"
     },
     {
      "geste": "lohn.klaerungNummerVergeben",
@@ -24818,7 +24818,7 @@
    ],
    "endSignal": {
     "was": "lohnklaerung-monat-frei:<monat> (Glocke) + Verlauf abschluss_klaerungen_erledigt",
-    "beleg": "src/modules/lohn/klaerung.js:410"
+    "beleg": "src/modules/lohn/klaerung.js:412"
    },
    "weiter": [
     "DL.lohn.freigabe"
@@ -24844,31 +24844,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager oder Geschäftsführung korrigiert eine Fehlentscheidung im Klärungsregister.",
-    "beleg": "src/modules/lohn/klaerung.js:704"
+    "beleg": "src/modules/lohn/klaerung.js:706"
    },
    "schritte": [
     {
      "geste": "lohn.klaerungVerwerfen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:517",
-     "beleg": "src/modules/lohn/klaerung.js:704"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:518",
+     "beleg": "src/modules/lohn/klaerung.js:706"
     },
     {
      "geste": "lohn.klaerungVerwerfenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:553",
-     "beleg": "src/modules/lohn/klaerung.js:744"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:554",
+     "beleg": "src/modules/lohn/klaerung.js:746"
     },
     {
      "geste": "lohn.klaerungFreigabeZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:583",
-     "beleg": "src/modules/lohn/klaerung.js:646"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:584",
+     "beleg": "src/modules/lohn/klaerung.js:648"
     }
    ],
    "endSignal": {
     "was": "Verlauf-Zeile mit Grund (kein Signal)",
-    "beleg": "src/modules/lohn/klaerung.js:720"
+    "beleg": "src/modules/lohn/klaerung.js:722"
    },
    "weiter": [],
    "suite_hors": [],
@@ -24889,19 +24889,19 @@
    "ereignis": {
     "art": "frist",
     "was": "Die optionale Frist eines offenen Falls ist abgelaufen.",
-    "beleg": "src/modules/lohn/klaerung.js:229"
+    "beleg": "src/modules/lohn/klaerung.js:231"
    },
    "schritte": [
     {
      "geste": "lohn.klaerungUeberfaelligZeigen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:343",
-     "beleg": "src/modules/lohn/klaerung.js:237"
+     "ecran": "src/modules/lohn/components/KlaerungTab.jsx:344",
+     "beleg": "src/modules/lohn/klaerung.js:239"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (Anzeige) (aucun signal de fin)",
-    "beleg": "src/modules/lohn/klaerung.js:237",
+    "beleg": "src/modules/lohn/klaerung.js:239",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -24959,26 +24959,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2837"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2838"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2370",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2040"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2371",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2041"
     },
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2467",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1987"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2468",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1988"
     },
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2585",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2225"
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2586",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2226"
     },
     {
      "geste": "lohn.zuschlagSatzEintragen",
@@ -24989,7 +24989,7 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:63",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:64",
      "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:39"
     },
     {
@@ -25007,7 +25007,7 @@
    ],
    "endSignal": {
     "was": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2064"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2065"
    },
    "weiter": [],
    "suite_hors": [],
@@ -25245,13 +25245,13 @@
      "geste": "lohn.lohnmonatBerechnen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/lohnMonatQuelle.js:185",
-     "beleg": "src/modules/lohn/logic.js:289"
+     "beleg": "src/modules/lohn/logic.js:298"
     },
     {
      "geste": "lohn.abzuegeAnwenden",
      "profil": "lohn",
      "ecran": "src/modules/lohn/lohnMonatQuelle.js:185",
-     "beleg": "src/modules/lohn/logic.js:902"
+     "beleg": "src/modules/lohn/logic.js:914"
     },
     {
      "geste": "lohn.freigabeRueckfrage",
@@ -25263,7 +25263,7 @@
      "geste": "lohn.datevExport",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:1627"
+     "beleg": "src/modules/lohn/logic.js:1642"
     },
     {
      "geste": "lohn.sammelNachweisPdf",
@@ -25275,18 +25275,18 @@
      "geste": "lohn.abzuegeLesen",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:746"
+     "beleg": "src/modules/lohn/logic.js:758"
     },
     {
      "geste": "lohn.abzuegeDatev",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/logic.js:1607"
+     "beleg": "src/modules/lohn/logic.js:1622"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : Datei (aucun signal de fin)",
-    "beleg": "src/modules/lohn/logic.js:1607",
+    "beleg": "src/modules/lohn/logic.js:1622",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -25595,8 +25595,8 @@
     {
      "geste": "lohn.nachweisSammelErzeugt",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/NachweisSammelPdf.jsx:36",
-     "beleg": "src/modules/lohn/components/NachweisSammelPdf.jsx:29"
+     "ecran": "src/modules/lohn/components/NachweisSammelPdf.jsx:40",
+     "beleg": "src/modules/lohn/components/NachweisSammelPdf.jsx:33"
     }
    ],
    "endSignal": {
@@ -25637,7 +25637,7 @@
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:101",
-     "beleg": "src/modules/lohn/pruefassistent.js:589"
+     "beleg": "src/modules/lohn/pruefassistent.js:590"
     },
     {
      "geste": "lohn.pruefungMelden",
@@ -25697,7 +25697,7 @@
    "weiter": [],
    "suite_hors": [],
    "trous": [
-    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2790) braucht das Register.",
+    "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2791) braucht das Register.",
     "frist_cron Monatsanfang — Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
    ],
    "niveau": {
@@ -25902,12 +25902,12 @@
      "geste": "lohn.uezUmwandelnEintragen",
      "profil": "lohn",
      "ecran": "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:73",
-     "beleg": "src/modules/lohn/zuschlagSaetze.js:286"
+     "beleg": "src/modules/lohn/zuschlagSaetze.js:287"
     }
    ],
    "endSignal": {
     "was": "Journal zuschlag_regel_geaendert",
-    "beleg": "src/modules/lohn/zuschlagSaetze.js:288"
+    "beleg": "src/modules/lohn/zuschlagSaetze.js:289"
    },
    "weiter": [],
    "suite_hors": [],
@@ -26000,7 +26000,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Vorschuss wurde genehmigt (Glocke vorschuss_genehmigt an Lohn); Fälligkeit am 15. (abzugStand: offen/überfällig).",
-    "beleg": "src/modules/antraege/repository.js:657"
+    "beleg": "src/modules/antraege/repository.js:659"
    },
    "schritte": [
     {
@@ -26025,7 +26025,7 @@
      "geste": "lohn.abzugVerfuegbar",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/abzugVerfuegbar.js:37"
+     "beleg": "src/modules/lohn/abzugVerfuegbar.js:42"
     },
     {
      "geste": "lohn.abzugBestaetigenMitAusweg",
@@ -26108,7 +26108,7 @@
     {
      "art": "eingabe",
      "was": "le Mitarbeiter ouvre « Vorschuss beantragen »",
-     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:503",
+     "beleg": "src/modules/antraege/components/MaSonstigeAntraege.jsx:513",
      "von": "D4.antraege.vorschuss"
     }
    ],
@@ -26979,7 +26979,7 @@
    "titel_de": "Bestätigte Fahrgemeinschaft pflegen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « ✏ ändern » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:591",
+    "was": "klick · « ✏ ändern » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:874",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -27025,7 +27025,7 @@
    "titel_de": "Problem gemeldet → geklärt → wieder offen",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « ⚠ Problem melden » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:611",
+    "was": "klick · « ⚠ Problem melden » — src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:612",
     "beleg": "src/modules/fahrgemeinschaft/repository.js:1585",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -27440,7 +27440,7 @@
    "titel_de": "Mein Fahrzeug: anfragen, übernehmen, melden, zurückgeben",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Fahrzeug anfragen » — src/modules/ma-profil/ProfilMaquette.jsx:400",
+    "was": "klick · « Fahrzeug anfragen » — src/modules/ma-profil/ProfilMaquette.jsx:401",
     "beleg": "src/modules/fuhrpark/repository.js:1813",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -27767,7 +27767,7 @@
      "geste": "kraftstoff.belegStellvertretend",
      "profil": "kraftstoff",
      "ecran": "BelegStellvertretend",
-     "beleg": "src/modules/kraftstoff/belegStellvertretend.js:151"
+     "beleg": "src/modules/kraftstoff/belegStellvertretend.js:149"
     },
     {
      "geste": "kraftstoff.belegverlustErfassen",
@@ -27985,7 +27985,7 @@
    "titel_de": "Kraftstoff anfragen (Mitarbeiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anfrage senden » — src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1133",
+    "was": "klick · « Anfrage senden » — src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:1135",
     "beleg": "src/modules/kraftstoff/repository.js:2860",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28412,8 +28412,8 @@
    "titel_de": "Unbeantwortete Übergabe nach 14 Tagen",
    "ereignis": {
     "art": "frist",
-    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:168 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:177",
-    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:163",
+    "was": "zeitplan:src/modules/material/components/MaterialVerfolgung.jsx:170 (fehlgeschlageneKandidaten, 14 jours sans réponse) — src/modules/material/components/MaterialVerfolgung.jsx:179",
+    "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:165",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28421,7 +28421,7 @@
      "geste": "material.fehlschlagAutomatisch",
      "profil": "system",
      "ecran": "MaterialVerfolgung",
-     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:163"
+     "beleg": "src/modules/material/components/MaterialVerfolgung.jsx:165"
     }
    ],
    "endSignal": {
@@ -28696,7 +28696,7 @@
    "titel_de": "Rückgabe prüfen (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:661",
+    "was": "klick · « Freigeben » — src/modules/material/components/MaterialVerfolgung.jsx:663",
     "beleg": "src/modules/material/repository.js:2971",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28793,7 +28793,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:755",
+    "was": "klick · « Doch voll erhalten | Doch abgelehnt | Teilannahme » — src/modules/material/components/MaterialVerfolgung.jsx:757",
     "beleg": "src/modules/material/repository.js:2960",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28831,7 +28831,7 @@
    "titel_de": "Übergabe nachbearbeiten (Lager) (chefin)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:563",
+    "was": "klick · « Material-Dashboard zurücksetzen » — src/modules/material/components/MaterialVerfolgung.jsx:565",
     "beleg": "src/modules/material/repository.js:2923",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -29051,7 +29051,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "contrôle fait sur place",
-    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:519"
+    "beleg": "src/modules/phasec/PhaseCSchirme.jsx:520"
    },
    "schritte": [
     {
@@ -29224,7 +29224,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "projet Büro nouveau ou adresse nouvelle",
-    "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:86"
+    "beleg": "src/modules/projekte/lnVersand/LnVersandSchirm.jsx:87"
    },
    "schritte": [
     {
@@ -29486,7 +29486,7 @@
    ],
    "endSignal": {
     "was": "mehrleistungBestaetigt posé + cloche mehrleistung_bestaetigt au projektmanager",
-    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:130"
+    "beleg": "src/modules/projekte/nachtragTerrainRepository.js:149"
    },
    "weiter": [
     "projekte.ablauf.nachtragKreislauf"
@@ -30492,7 +30492,7 @@
    "titel_de": "Kandidat → Entscheidung → Schritte → Zuordnung → Rückblick",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Kandidat eintragen » — src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1237",
+    "was": "klick · « Kandidat eintragen » — src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1239",
     "beleg": "src/modules/unterkunft/repository.js:2099",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30705,7 +30705,7 @@
    "titel_de": "Problem melden (Mitarbeiter)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Melden » — src/modules/ma-profil/ProfilMaquette.jsx:414",
+    "was": "klick · « Melden » — src/modules/ma-profil/ProfilMaquette.jsx:415",
     "beleg": "src/modules/unterkunft/repository.js:2573",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30925,7 +30925,7 @@
    "titel_de": "Zuordnung Baustelle ↔ Unterkunft",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Anlegen » — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:68",
+    "was": "klick · « Anlegen » — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:72",
     "beleg": "src/modules/unterkunft/repository.js:1289",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -31256,6 +31256,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/netzVorschlaege.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -32978,6 +32979,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",
@@ -33219,6 +33221,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/netzVorschlaege.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
@@ -33650,6 +33653,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
+    "src/modules/planspielFassung/direkt/arbeiter/vorrat.gen.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/tagesbericht/profilVerteilungV3.json",
     "src/modules/tagesbericht/zwillingLernenKomplett.js",

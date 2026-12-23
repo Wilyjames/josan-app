@@ -50,7 +50,7 @@ export function kraftstoffLibell(betraege = []) {
   if (!Array.isArray(betraege)) return { satz: "Kraftstoffkosten nicht gelesen", zahl: "nicht gelesen", umfang: "", aktion: null, ton: "ungemessen" };
   const s = summe(betraege.map((w) => messwert({ wert: Number.isFinite(w) ? w : null, einheit: "€" })));
   const nullen = s.nullen ? ` · ${s.nullen} × 0 € (erfasst)` : "";
-  if (s.zustand === "vollstaendig") return { satz: `Gesamtkosten ${euroSatz(s.summe, de(s.summe, 2))}`, zahl: `${betraege.length} Belege${nullen}`, umfang: "", aktion: "Belege prüfen", ton: "gut" };
+  if (s.zustand === "vollstaendig") return { satz: `Gesamtkosten ${euroSatz(s.summe, de(s.summe, 2))}`, zahl: `${betraege.length} ${betraege.length === 1 ? "Beleg" : "Belege"}${nullen}`, umfang: "", aktion: "Belege prüfen", ton: "gut" };
   if (s.zustand === "teilweise") return { satz: "Gesamtkosten offen", zahl: `${s.fehlen} ${s.fehlen === 1 ? "Betrag fehlt" : "Beträge fehlen"} · bekannt: ${euroSatz(s.summe, de(s.summe, 2))}${nullen}`, umfang: `${betraege.length} Belege`, aktion: "Belege prüfen", ton: "warnung" };
   return { satz: "Gesamtkosten offen", zahl: betraege.length ? `${s.fehlen} ${s.fehlen === 1 ? "Betrag fehlt" : "Beträge fehlen"} · kein Betrag bekannt` : "keine Belege", umfang: "", aktion: betraege.length ? "Belege prüfen" : null, ton: betraege.length ? "warnung" : "ungemessen" };
 }

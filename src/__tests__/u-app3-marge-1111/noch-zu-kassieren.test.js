@@ -15,7 +15,7 @@ describe("Noch zu kassieren · tuile et Bericht", () => {
     expect(l).toContain('c={SE&&SE.gewinn<0?C.red:C.green}/>' + TUILE);
   });
   it("le Bericht ajoute la mention après la Marge", () => {
-    expect(APP).toContain('${marge!=null?` (Marge ${marge} %)`:""}' + TEXT + '.\\n');
+    expect(APP).toContain('${marge!=null?` (Marge ${marge})`:""}' + TEXT + '.\\n');
   });
   it("sans zuKassieren : ni tuile ni texte", () => {
     const zeigt = (SE) => SE && SE.zuKassieren != null;

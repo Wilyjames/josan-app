@@ -17,7 +17,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { berechneLohnMonat } from "../logic.js";
 import { lohnMonatArgumente } from "../lohnMonatQuelle.js";
-import { LOHN_EINSTELLUNGEN, ENTSCHEIDUNG } from "./katalog.js";
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { LeseFehlerHinweis } from "../../../components/LeseFehler.jsx"; import { LOHN_EINSTELLUNGEN, LOHN_EINSTELLUNGEN_KEY, ENTSCHEIDUNG } from "./katalog.js";
 import { versionAm, verlaufVon, versionPruefen, vorschauVergleich, ersterOffenerMonat } from "./regel.js";   // P1 P49 : ersterOffenerMonat vit dans regel.js (un module de composant n'exporte que des composants)
 import { lohnEinstellungenRepository, darfLohnEinstellungen } from "./repository.js";
 
@@ -42,7 +42,8 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
   const abschluesse = abschlussQ.data || {};
   const ersterOffen = ersterOffenerMonat(abschluesse);
   const monat = ersterOffen || heuteIso().slice(0, 7);
-  const darf = darfLohnEinstellungen(drole);
+  const gefallen = !!useLeseFehler([LOHN_EINSTELLUNGEN_KEY]) || versionenQ.isError; const gelesen = !gefallen && versionenQ.data !== undefined;   // 23.12 : « Standard » ne se dit que si les versions ont été LUES
+  const darf = darfLohnEinstellungen(drole) && gelesen;
   const [nurGeaendert, setNurGeaendert] = useState(false);
   const [suche, setSuche] = useState("");
   const [offen, setOffen] = useState(null);   // { id, modus: "aendern" | "verlauf" }
@@ -86,8 +87,9 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
     <section className="sec" data-anker="lohn.einstellungen" data-testid="lohn-einstellungen">
       <div className="sec-h"><div className="sec-t">{tt("Lohn-Einstellungen")}</div></div>
       <div className="sec-b">
+        <LeseFehlerHinweis quelle={LOHN_EINSTELLUNGEN_KEY} fehler={versionenQ.isError} className="hint rot" />
         <p className="hint" data-testid="lohn-einstellungen-status">
-          {LOHN_EINSTELLUNGEN.length} {tt("Einstellungen")} · {tt("davon")} {abweichend} {tt("abweichend vom Standard")} · {tt("Bezugsmonat")} {monatDe(monat)}{naechste ? ` · ${tt("nächste Änderung ab")} ${monatDe(naechste)}` : ""}
+          {LOHN_EINSTELLUNGEN.length} {tt("Einstellungen")} · {tt("davon")} {gelesen ? abweichend : "?"} {tt("abweichend vom Standard")} · {tt("Bezugsmonat")} {monatDe(monat)}{naechste ? ` · ${tt("nächste Änderung ab")} ${monatDe(naechste)}` : ""}
         </p>
         <div className="no-print" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginBottom: 8 }}>
           <input className="inp w-text" type="search" value={suche} onChange={(ev) => setSuche(ev.target.value)} placeholder={tt("Suchen")} aria-label={tt("Suchen")} />
@@ -105,8 +107,8 @@ export default function LohnEinstellungen({ sd, konfig = null, einsaetze = [], i
                   <tr key={e.id} data-einstellung={e.id}>
                     <td className="tnum">{e.nr}</td>
                     <td>{tt(e.label)}{e.hinweis ? <div className="hint">{tt(e.hinweis)}</div> : null}{e.garde ? <div className="hint">⚠ {tt(e.garde)}</div> : null}{e.erklaerung ? <div className="hint" data-testid="einstellung-erklaerung">{tt(e.erklaerung)}</div> : null}{e.entscheidung ? <div className="hint" data-testid="entscheidung">{tt(ENTSCHEIDUNG[e.entscheidung])}</div> : null}</td>
-                    <td>{q.v ? wertDe(e, q.v.wert) : e.standard}</td>
-                    <td><span className={q.klasse}>{q.text}</span></td>
+                    <td>{q.v ? wertDe(e, q.v.wert) : e.art === "einstellung" && !gelesen ? "…" : e.standard}</td>
+                    <td><span className={q.klasse}>{e.art === "einstellung" && !gelesen ? tt(gefallen ? "nicht gelesen" : "wird gelesen …") : q.text}</span></td>
                     <td className="no-print" style={{ whiteSpace: "nowrap" }}>
                       {e.art === "editor" && onSeg ? <button type="button" className="btn-ghost sm" onClick={() => onSeg(e.editor.seg)}>{tt(e.editor.text)} →</button> : null}
                       {e.art === "einstellung" && !e.angebunden ? <span className="hint">{tt("Anbindung folgt")}</span> : null}

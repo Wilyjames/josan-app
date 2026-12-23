@@ -229,24 +229,24 @@
     {
       "id": "D5.band.bandHandeln",
       "titel_de": "Beste Aktion der Bande läuft selbst (Fähigkeit 9 Handeln)",
-      "ereignis": { "art": "signal", "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:52" },
-      "erkennung": { "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:57", "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet." },
+      "ereignis": { "art": "signal", "text_de": "Ein Fakt der Warteschlange steht als beste Aktion in der Modul-Bande und hat eine Modul-Schreibung mit Rückweg.", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:53" },
+      "erkennung": { "heute": "useBandHandeln (useEffect beim Anzeigen der Bande) src/modules/zwillingRegler/verhalten/useBandHandeln.js:58", "fehlt_de": "Ausführung ohne offenen Schirm (Server-Worker); heute handelt der Zwilling nur, wenn ein Mensch den Modul-Schirm öffnet." },
       "signal": { "name": "Fakt der Bande (zwilling_fakten_lesen)", "beleg": "src/modules/zwillingZustand/laden.js:27" },
       "schritte": [
         {
           "nr": 1, "geste": "band.handeln", "titel_de": "Modul-Schreibung einmal ausführen, im Verlauf mit Rückgängig",
-          "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "schreibt": "Modul-Schreibung der Handlung + Verlauf (logEreignis)", "profil": "einsatzleiter", "auch": [],
-          "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "schirm": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
+          "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "schreibt": "Modul-Schreibung der Handlung + Verlauf (logEreignis)", "profil": "einsatzleiter", "auch": [],
+          "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "schirm": "src/modules/zwillingRegler/etape5/ZwillingModulBand.jsx:null",
           "stufen": { "1": "Nichts läuft selbst; Fakt nur angezeigt (Stufe < 3 → grund 'stufe').", "2": "Nichts läuft selbst; Aktion bleibt Knopf.", "3": "Aktion läuft einmal selbst beim Anzeigen der Bande, mit Rückgängig.", "4": "Wie Stufe 3 (keine eigene Grenze, Schwelle >= 3).", "5": "Regler ohne Wirkung: kein Lernen." },
-          "ausfuehrung": { "1": null, "2": null, "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "5": null },
-          "regler": { "wo": "Regler", "ebene": "ablauf", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:44" },
+          "ausfuehrung": { "1": null, "2": null, "3": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "4": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "5": null },
+          "regler": { "wo": "Regler", "ebene": "ablauf", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45" },
           "schutz": "band_verbotene_bereiche"
         }
       ],
-      "endSignal": { "name": "Verlauf band_handeln gehandelt", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:28" },
+      "endSignal": { "name": "Verlauf band_handeln gehandelt", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:29" },
       "weiter": [],
       "weiter_soll": [{ "nach": "alle Fakt-Abläufe dieses Lots", "anschluss_de": "Server-seitige Ausführung bei Stufe 3/4, damit der Zwilling ohne geöffneten Schirm handelt." }],
-      "verkettung_stufe": { "art": "eigen", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45" },
+      "verkettung_stufe": { "art": "eigen", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46" },
       "katalog_alt": []
     },
     {
@@ -298,8 +298,8 @@
   ],
   "regler_ohne_wirkung": [
     { "id": "row.lot09.ereignisStufe", "art": "nie_gelesen", "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)", "beleg": "src/modules/zwillingZustand/laden.js:55", "anschluss_de": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen." },
-    { "id": "row.lot09.bandStufe4", "art": "gelesen_ohne_wirkung", "regler": "Stufe 4 'Selbst in Grenzen' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:45", "anschluss_de": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen." },
-    { "id": "row.lot09.bandStufe5", "art": "nie_gelesen", "regler": "Stufe 5 'Lernt selbst' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "anschluss_de": "Rückgängig-Quote und Verlauf als Lernsignal auswerten." },
+    { "id": "row.lot09.bandStufe4", "art": "gelesen_ohne_wirkung", "regler": "Stufe 4 'Selbst in Grenzen' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46", "anschluss_de": "Band-Schwelle ist >= 3; Stufe 4 verhält sich wie 3. Grenze (z. B. Stunden, Betrag) für Stufe 4 einführen bzw. HAND_NOETIG_ALLEIN nutzen." },
+    { "id": "row.lot09.bandStufe5", "art": "nie_gelesen", "regler": "Stufe 5 'Lernt selbst' der Bande", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "anschluss_de": "Rückgängig-Quote und Verlauf als Lernsignal auswerten." },
     { "id": "row.lot09.modulVerhalten", "art": "nie_gelesen", "regler": "Stufe für die Modul-Verhalten (zwilling:modul_verhalten_1213: LN, Material, Unterkunft, Personal, QM, Projekte, Kraftstoff)", "beleg": "src/modules/zwillingRegler/verhalten/schalter.js:126", "anschluss_de": "Nur An/Aus; Vorschläge wie 'Buchung beenden?', 'Aufgabe anlegen?', 'Nachtrag vorbereiten', 'LN anmahnen' an eine Stufe binden." },
     { "id": "row.lot09.ksWaechter", "art": "server_ignoriert", "regler": "Stufe für die Kraftstoff-Glocke des Servers", "beleg": "supabase/functions/ks-schaetz-waechter/kern.js:96", "anschluss_de": "Nur Schalter kraftstoff:alarm_server; Stufe aus autopilot_stufen_lesen lesen." }
   ],
@@ -339,10 +339,10 @@
     { "id": "zustand.ausfallMelden", "beleg": "src/modules/zwillingZustand/laden.js:69", "schreibt": "RPC zwilling_ausfall_melden", "profil": "einsatzleiter", "rechtZeile": "src/modules/zwillingZustand/laden.js:67" },
     { "id": "ln.planUploadVerbinden", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:136", "schreibt": "Glocke ln_eingereicht + Anforderung schliessen", "profil": "mitarbeiter", "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:131" },
     { "id": "nk.fotoAblegen", "beleg": "src/modules/zwillingZustand/uploadsVerbunden1214.js:158", "schreibt": "Dateispeicher (saveFile, nkf-Id)", "profil": "mitarbeiter", "rechtZeile": "src/modules/zwillingZustand/uploadsVerbunden1214.js:156" },
-    { "id": "band.handeln", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47", "schreibt": "Modul-Schreibung + Verlauf mit Rückgängig", "profil": "Profil des Schirms", "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:46" },
+    { "id": "band.handeln", "beleg": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:48", "schreibt": "Modul-Schreibung + Verlauf mit Rückgängig", "profil": "Profil des Schirms", "rechtZeile": "src/modules/zwillingRegler/verhalten/useBandHandeln.js:47" },
     { "id": "diagnose.vorhersageFesthalten", "beleg": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:128", "schreibt": "KV state:zwilling-vorhersage + Verlauf", "profil": "master", "rechtZeile": "src/modules/zwillingRegler/verhalten/vorhersageRepository.js:112" },
     { "id": "kraftstoff.schaetzGlockeFuehren", "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49", "schreibt": "RPC ks_schaetz_glocken_fuehren", "profil": "system", "rechtZeile": "supabase/functions/ks-schaetz-waechter/index.ts:25" },
-    { "id": "konten.verwalten", "beleg": "supabase/functions/admin-accounts/index.ts:790", "schreibt": "profiles, auth.users, event_log (verlauf_anhaengen)", "profil": "chefin", "rechtZeile": "supabase/functions/admin-accounts/index.ts:410" },
+    { "id": "konten.verwalten", "beleg": "supabase/functions/admin-accounts/index.ts:792", "schreibt": "profiles, auth.users, event_log (verlauf_anhaengen)", "profil": "chefin", "rechtZeile": "supabase/functions/admin-accounts/index.ts:410" },
     { "id": "backfill.phasen", "beleg": "supabase/functions/backfill/index.ts:558", "schreibt": "schichten, zuweisungen, fahrzeuge, kraftstoff_*, ma_konto_bewegungen, notifications, nachrichten, leistungsnachweise", "profil": "chefin", "rechtZeile": "supabase/functions/backfill/index.ts:163" },
     { "id": "konfig.setzen", "beleg": "supabase/functions/konfig/index.ts:257", "schreibt": "app_config read_from (RPC konfig_read_from_setzen), profiles.rolle", "profil": "chefin", "rechtZeile": "supabase/functions/konfig/index.ts:121" }
   ],

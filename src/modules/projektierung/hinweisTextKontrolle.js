@@ -97,6 +97,10 @@ const SAETZE = {
   // ── Le geste « Schicht im Wochenplan anlegen » ──
   anlegen_datum_fehlt: "Bitte ein Datum wählen.",
   anlegen_ausserhalb_geltung: "Das Datum liegt außerhalb der Gültigkeit des Sicherungsplans.",
+  anlegen_teils_ausserhalb: "Mit der Uhrzeit aus Abschnitt 1.4 läge ein Teil der Schicht außerhalb der Gültigkeit des Sicherungsplans.",
+  anlegen_schon_da: "An diesem Tag gibt es mit dieser Uhrzeit schon eine Schicht zu diesem Sicherungsplan. Eine weitere bitte im Wochenplan anlegen.",
+  person_doppelt: "{name} ist in dieser Schicht auf mehreren Positionen gesetzt. Ein Posten zählt nur einmal je Person.",
+  personal_sonder_offen: "{anzahl} × {position}: Die Projektierung verlangt sie, ob sie eingeteilt sind, wird hier nicht geprüft.",
   anlegen_vergangen: "In der Vergangenheit wird keine Schicht angelegt.",
   anlegen_woche_fehlt: "Die Woche dieses Datums ist im Wochenplan nicht geladen. Bitte die Woche im Wochenplan öffnen und erneut versuchen.",
   anlegen_kein_recht: "Dieses Profil darf den Wochenplan nicht ändern.",

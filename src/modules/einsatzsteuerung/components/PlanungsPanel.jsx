@@ -38,7 +38,7 @@ import { STRATEGIE_REIHENFOLGE, STRATEGIE_LABEL, STRATEGIE_SATZ } from "../logic
 import { relaisVorschlagen, relaisAlsAuftrag } from "../../../lib/assistent/staffelstab.js";
 import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { satzAbholen, satzHoeren } from "../../../lib/planung/satzPost.js"; import { planungsPanelFixAn, alleBisZumErstenNein } from "../planungsPanel1218.js";   // fix:planungspanel_1218 (AUS : rien ne change)
-import { dayDate, isoDay } from "../../../lib/dates.js";
+import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js"; import { zuTunVorbeiAn } from "../zuTunVorbei1223.js";
 import { zwillingBlaseLesen } from "../zwillingBlase.js";
 import { assistentObenAn, AssistentOben } from "../assistentOben1220.jsx"; import { tauschVerlaufDazu } from "../../v2/ansicht/tausch/TauschVerlauf.jsx";   // concept §4.1 l.250 (concept:v2_tausch_verlauf_1220, AUS : null)
 import { relaisStellen } from "../../smart/relaisRepository.js";   // SMART CH4 (12.11)
@@ -263,7 +263,11 @@ export default function PlanungsPanel({
   //  sans L-REFUS-7), le manque compte comme avant.
   const sollUngedeckt = sollLuecken.filter((l) => !liste.punkte.some((p) => p && p.bi === l.bi && p.d === l.d
     && (p.virtuell || p.grund === "soll_ohne_zeile" || p.offenGrund === "soll_ohne_zeile")));
-  const zahlZuTun = liste.gemessen ? liste.punkte.length + sollUngedeckt.length : null;
+  const vorbeiAn = zuTunVorbeiAn(); const heuteTag = vorbeiAn ? heuteIso() : "";   // planung:zutun_vorbei_1223 (AUS : la liste d'hier)
+  const istVorbei = (p) => !!(heuteTag && p && p.datum && p.datum < heuteTag);
+  const punkteVorbei = liste.gemessen && vorbeiAn ? liste.punkte.filter(istVorbei) : [];
+  const punkteJetzt = liste.gemessen ? (punkteVorbei.length ? liste.punkte.filter((p) => !istVorbei(p)) : liste.punkte) : [];
+  const zahlZuTun = liste.gemessen ? punkteJetzt.length + sollUngedeckt.filter((l) => !istVorbei(l)).length : null;
 
   // ---- lot E : « Ersatz vorschlagen », là où le conflit se voit ----
   const ersatzZeilen = ersatz.tag === wochenTag ? ersatz.zeilen : {};
@@ -427,7 +431,8 @@ export default function PlanungsPanel({
           {!liste.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
             : !liste.punkte.length ? (sollLuecken.length ? null : <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>)
               : (() => {
-                const g = zuTunGruppieren(liste.punkte, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter });
+                const g = zuTunGruppieren(punkteJetzt, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter });
+                const alt = punkteVorbei.length ? zuTunGruppieren(punkteVorbei, { offenArt: ZU_TUN.OFFEN, filter: ZU_TUN_FILTER.ALLE }) : null;
                 // Wortlaut 490 (08.10.2026) : « par defaut tous les menus du
                 // Planungsassistent doivent etre verborgen, avec la fleche » et
                 // « au niveau de Ersatz-Vorschlag, ca doit etre verborgen ».
@@ -486,17 +491,7 @@ export default function PlanungsPanel({
                   })() : null}
                 </div>
                 );
-                return (<>
-                  <div className="pa2-filter" role="group" aria-label={tt("Filter")} data-anker="planung.zutun-filter">
-                    {[[ZU_TUN_FILTER.ALLE, "Alle", g.anzahl], [ZU_TUN_FILTER.KONFLIKTE, "Konflikte", g.konflikte],
-                      [ZU_TUN_FILTER.OFFEN, "Offene Posten", g.offen]].map(([id, label, zahl]) => (
-                      <button key={id} type="button" className={"pa2-chip" + (zuTunFilter === id ? " pa2-chip-an" : "")}
-                        aria-pressed={zuTunFilter === id} disabled={!zahl && id !== ZU_TUN_FILTER.ALLE}
-                        title={!zahl && id !== ZU_TUN_FILTER.ALLE ? tt("Unter diesem Filter steht nichts offen.") : undefined}
-                        onClick={() => setZuTunFilter(id)}>{tt(label)} <span className="pa2-zahl">{zahl}</span></button>
-                    ))}
-                  </div>
-                  {g.tage.map((t) => {
+                const tagGruppe = (t) => {
                     const zu = istZu(t);
                     return (
                       <section key={t.d} className="pa2-tag-gruppe" data-anker="planung.zutun-tag">
@@ -534,7 +529,25 @@ export default function PlanungsPanel({
                             </div>
                           ))) : null}
                       </section>);
-                  })}
+                };
+                return (<>
+                  <div className="pa2-filter" role="group" aria-label={tt("Filter")} data-anker="planung.zutun-filter">
+                    {[[ZU_TUN_FILTER.ALLE, "Alle", g.anzahl], [ZU_TUN_FILTER.KONFLIKTE, "Konflikte", g.konflikte],
+                      [ZU_TUN_FILTER.OFFEN, "Offene Posten", g.offen]].map(([id, label, zahl]) => (
+                      <button key={id} type="button" className={"pa2-chip" + (zuTunFilter === id ? " pa2-chip-an" : "")}
+                        aria-pressed={zuTunFilter === id} disabled={!zahl && id !== ZU_TUN_FILTER.ALLE}
+                        title={!zahl && id !== ZU_TUN_FILTER.ALLE ? tt("Unter diesem Filter steht nichts offen.") : undefined}
+                        onClick={() => setZuTunFilter(id)}>{tt(label)} <span className="pa2-zahl">{zahl}</span></button>
+                    ))}
+                  </div>
+                  {!punkteJetzt.length ? <p className="pa2-stumm">{tt("Ab heute ist in dieser Woche nichts offen.")}</p> : null}
+                  {g.tage.map(tagGruppe)}
+                  {alt ? (
+                    <details className="pa2-vorbei" data-anker="planung.zutun-vorbei">
+                      <summary>{tt("Schon vorbei")} <span className="pa2-zahl">{alt.anzahl}</span></summary>
+                      {alt.tage.map(tagGruppe)}
+                    </details>
+                  ) : null}
                 </>);
               })()}
           {/* F-BA02-01 (M1.ba-02) — Wortlaut 374/375 : la fonction requise qui
@@ -572,7 +585,7 @@ export default function PlanungsPanel({
                           onClick={() => uebernehmen({ ...v, art: ZU_TUN.OFFEN }, f.name)}>→ {v.baustelle || tt("ohne Titel")} · {v.funktion}</button>
                       ))}
                     </span>
-                  ) : <span className="pa2-leer">{tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}
+                  ) : <span className="pa2-leer">{f.offeneAmTag === 0 ? tt("An diesem Tag ist kein Posten offen.") : tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}
                 </div>
               ))}
             </section>
