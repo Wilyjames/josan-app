@@ -145,7 +145,12 @@ export function passtZuWho(n, who) {
  *  (STATS_BASE garantit que tout profil Dispo possède au moins plan/monat.) */
 // A5 (23.12) : des noms de vue écrits par des cloches du SERVEUR qui ne sont l'écran de personne — les lignes déjà en base en profitent.
 //  · kraftstoff (20261214160000, Lexoffice) : l'écran s'appelle « fuel » ; · notifications (20261216300000, Sammelmeldung) : ce qui attend, « Meine Aufgaben ».
-const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"] });
+//  Et deux vues que leur destinataire n'a pas au menu : · dokumente (« Pflichtdokument geprüft — Planbarkeit neu bewertet », à Einsatzleitung et Lohn) : le Plan ;
+//  · diagnose (alarme KV-Spiegel, 20261113433230, à la Geschäftsführung) : « Verlauf », comme ses autres incidents de données (lib/backup.js). Le menu est lu, jamais changé.
+//  · dispo (« Check-in fehlt », 20261214140100, à l'Einsatzleitung) : la Durchführung, où se lit qui est « vor Ort » (C2-EINSTELLEN K2).
+const ZIEL_ERSATZ = Object.freeze({ kraftstoff: ["fuel"], notifications: ["todos"], dokumente: ["plan"], diagnose: ["verlauf"], dispo: ["durchfuehrung"] });
+/** L'écran voisin d'une vue que le menu n'a pas, ou null. */
+export const zielErsatz = (view, menu) => (ZIEL_ERSATZ[view] || []).find((v) => menu.includes(v)) || null;
 const ZIEL_FALLBACK = ["finanzen", "monat", "bilanz", "quartal", "plan", "cockpit"];
 
 /** La vue cible d'une notification est-elle ouvrable par ce destinataire ?
@@ -222,7 +227,7 @@ export function sicheresZiel(n, who) {
   // ou « Monat ». Aucun droit ne bouge : `go` reste le juge et refuse une vue hors du menu.
   const allow = Array.isArray(who.menu) && who.menu.length ? who.menu : ansichtenVon(who.drole);   // W4 · 27.10.2026
   if (allow.includes(z.view)) return z;
-  const ersatz = (ZIEL_ERSATZ[z.view] || []).find((v) => allow.includes(v));
+  const ersatz = zielErsatz(z.view, allow);
   if (ersatz) return { ...z, view: ersatz };
   // n°156 : dernier recours = l'accueil DÉCLARÉ du profil (startAnsicht), plus
   // la première entrée d'une liste. STATS_BASE rend ce recours quasi théorique ;

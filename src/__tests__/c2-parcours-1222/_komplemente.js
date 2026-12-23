@@ -6,6 +6,11 @@
 // ============================================================
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // C2-EINSTELLEN K2 (23.12.2026, glocke:weg_ehrlich_1223, AUS : sicheresZiel) : la cloche ouvre la chose dont elle parle ; le menu réel (lot 3 d'A5).
+    [" import { glockeWegAn, glockeOeffnen, zielNachWechsel, stelleZeigen } from \"../modules/notifications/glockeWeg.js\";", ""],
+    ["onOpen={(n)=>glockeWegAn()?glockeOeffnen(n,{drole,menu:allow,droles:props.droleList,hauptprofil:props.account&&props.account.drole,name:(v)=>NAVG.flatMap(g=>g[1]).find(x=>x[0]===v)?.[1]},{oeffne:oeffneZiel,wechsle:props.onProfilWaehlen,toast:props.toast,frage,tt}):oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole,menu:allow}))}/>", "onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:\"dispo\",drole}))}/>"],
+    ["useEffect(()=>{const z=zielNachWechsel(drole);if(z&&oeffneZiel(z)!==false)stelleZeigen(z.stelle);},[drole]);", ""],
+    ["onProfilWaehlen={chooseDrole} ", ""],
     // A3-PERSONAL (23.12.2026) : le motif d'une demande ne part dans la cloche que chez qui peut le lire.
     ["import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch,", "import { antragGlockenEmpfaenger, antragGlockeAuch,"],
     ["+antragGlockenMotiv(an,typ,payload.grund)+glockeNz,", "+(payload.grund?` — ${payload.grund}`:\"\")+glockeNz,"],
