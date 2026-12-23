@@ -104,3 +104,22 @@ EN CONTRÔLE · lots 2 à 4 · `c4/app-a3-personal-1223` @ 1c9185fec0e · contie
 **Berlin, sur ff4e0dbf2f0 (lots 2 et 3) :** deux parties sur trois lues ; la troisième est tombée faute de mémoire. La série entière rejoue sur 1c9185fec0e. Cette fiche passera à PRÊT quand elle sera lue.
 **Pas joué :** TZ=UTC, la vraie base, un vrai téléphone, la vitesse.
 **Images :** `inventaire/a3/lot2-*.jpg`.
+
+---
+
+PRÊT · tout jusqu'ici · `c4/app-a3-personal-1223` @ 6d70863682f · tête fa6f4e231a9 réunie dedans · **4 migrations** · **6 clés, toutes AUS**
+
+**Migrations, dans cet ordre, chacune avec son retour :** `20261223520000`, `520100`, `520200` (motif des absences), `520300` (Verlauf sans la valeur, de préférence après `20261223624000`). Posées par COORD2 seul.
+
+| Clé | Quand l'allumer |
+|---|---|
+| `abwesenheit:aenderung_glocke_1223` | quand le Chef veut |
+| `verlauf:personendaten_ohne_wert_1223` | après la migration 520300 |
+| `urlaub:dezember_korrektur_1223` et `urlaub:volles_jahr_1223` | **avant le premier « Jahreswechsel buchen » de janvier**, après la relecture d'A6 |
+| `urlaub:uebertrag_minus_1223` | après la relecture d'A6 |
+| `verwaltung:ad4_urlaub_anteilig` = « ein » | après les nombres de `A3-PRORATA-ZAHLEN.sql` (`unter_minimum` = 0) et la relecture d'A6 |
+
+**Tests, 3 065 fichiers, sur 999b1ce1b94 :** Berlin 26 108 verts, 26 rouges ; UTC 26 114 verts, 30 rouges. Les 26 rouges de Berlin, rejoués sur la tête seule : les mêmes, un pour un. Les 4 de plus en UTC sont verts rejoués seuls (machine chargée).
+**Ajouté après, 6d70863682f** (maladie de décembre déclarée en janvier) : 3 025 et 1 941 tests voisins verts, les rouges sont ceux de la tête. Pas rejoué dans la grande série.
+**Pas joué :** la vraie base, un vrai téléphone, la suite entière des 12 709 fichiers.
+**Droits :** aucun élargi. **Retour :** clés éteintes, migrations inverses, commit d'avant.
