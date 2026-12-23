@@ -30,3 +30,6 @@ Contrôle à l'écran (local seulement) : écran Droits, colonne Mitarbeiter : c
 update public.app_config set value = value || '{"ma:schutz_kontoart":"an"}'::jsonb where key = 'read_from' returning value->>'ma:schutz_kontoart' as v;   -- AN
 update public.app_config set value = value - 'ma:schutz_kontoart' where key = 'read_from';                                                          -- retour
 ```
+
+## Depuis le 23.12.2026 (C1, 20261223150600 et 20261223150700)
+Le rôle `mitarbeiter` porte une ligne : `ln.sakra_aendern`. **Ne plus éteindre cette clé** tant que la ligne existe : la garde Mitarbeiter tomberait pour tous. Pour l'éteindre quand même : d'abord `supabase/rollback/20261223150700_sakra_recht_1223_inverse.sql`.
