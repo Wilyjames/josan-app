@@ -282,17 +282,17 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 19:15, C2-REGISTRE : h97b et h98 réunies, la suite sha par sha
 
-**Tête : `c2/rattrapage-1223`** @ `52cabbff3fddee8f97a7fb029efd126c543316db`. Base : h98 `ddf6e4d22f1` (contient h97f, la production), tous les lots du compte 2.
+**Tête : `c2/rattrapage-1223`** @ `f7a83dfb2cd43fcfd28c04daf893ef00d1ddab41`. Base : h98 `d585120c16f` (h98a : la production, la navigation d'avant et les menus réparés), tous les lots du compte 2.
 
 | Lot | Sha dedans | Conflits, et comment ils sont tranchés |
 |---|---|---|
 | page de SEITE pour h97b | cc6d009ed1c | remplacée : la page de h98 est gardée telle quelle, COORD2 la refait à la pose depuis cet arbre |
 | h97d | 78127e36b35 | `verlauf.js` : le découpage de h97d (`VERLAUFROH`) avec notre « garde la dernière valeur » ; `vorrat.gen.js` : le sien ; import perdu d'`OfflineLeiste.jsx` remis |
-| h98 | ddf6e4d22f1 | 62 puis 28 fichiers, fusion mot par mot ; tranché à la main : voir dessous |
+| h98 | d585120c16f | 62 puis 28 fichiers, fusion mot par mot ; tranché à la main : voir dessous |
 | stufe4 | fc7bd6aa7c0 | `SERVER_JOBS` : l'union ; la semaine suivante (e2fbae40ca0) est dedans |
 | blockaden | f8dc3b94719 | aucun |
 | einstellen | efc3af258f2 | aucun |
-| jahreswechsel | dd8e43b3cee | `haeuser.js` : les Baustellen rouges d'abord, puis nos lectures (Plus, QM) |
+| jahreswechsel | 26a4bfb901d | `haeuser.js` : les Baustellen rouges d'abord, puis nos lectures (Plus, QM) |
 | rollen16 | d0febab2c8d | `PruefassistentPanel.jsx` : `offen` devient `hin`, le nom était déjà pris |
 | sim-frei | 47c2ed794f0 | `ZwillingAuftraege.jsx` : phrase claire si la clé est allumée, sinon les valeurs |
 | baustelle-ganz | 3dad81cdc20 | `OfflineLeiste.jsx` : une seule barre à la fois, la plus grave d'abord |
@@ -301,7 +301,7 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 | antworten | 0e4f70da8b4 | l'exécuteur unique pour Ja, Nein, défaire |
 | sperre | 71a5699146f | `GesteEmpfang.jsx` : les deux |
 | catalogue V2, renvois | 4346db44196 | aucun |
-| rouges-h98 | abd16ec2b87 | aucun |
+| rouges-h98, h97b-rouges | f991cd1fe5b | aucun |
 | lage-klar | 81dc765cf20 | aucun |
 | vitesse du serveur | ad36f6fc75a, 7e76dac2c77, fe5ecf58985, f7cfd7cbae9 | aucun ; migrations 654000 à 657000 |
 
@@ -317,26 +317,28 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 **Aussi corrigé :** « austritt_schichten_offen » (compte 4) n'avait pas de nom dans la cloche ; il l'a, dans l'app et sur le serveur.
 
-**Migrations, dans l'ordre** (toutes ont leur inverse). D'abord celles de h98, dont **213000 : elle doit être posée avant 160000**, sinon elle refuse.
+**Migrations, dans l'ordre** (toutes ont leur inverse). D'abord celles de h98, 200000 à 213000 comprises.
 1. 20261222180700 : attend le mot de COORD4.
 2. 140000, 141000, 142000, 143000, 143100, 143200, 144000, 144100, 144200, 145000 (145000 rend 631000 sans effet : sans danger).
 3. 147000, 147100, 147200, 147300, 147400, 147500, 147600, 147700, 147800, 147900. **147600 a changé après la préproduction** (un nom de plus) : la rejouer là-bas.
-4. 150000, 150100, 150200, 150400, 150500, 150600, 150700, 150800. 150300 après l'app. **150100 se rejoue après 147900.**
+4. 150000, 150100, 150200, 150400, 150500, 150600, 150700, 150800. 150300 après l'app. 150100 se rejoue après 147900 là où elle est entrée avant.
 5. 152000, 152100, 154000, 156000, 158000, 158100, 158200, 158300, 158400.
-6. 160000, 160100, 160200, 181000, 654000, 655000, 656000, 657000, puis 662000 en dernier.
+6. 181000, 654000, 655000, 656000, 657000.
 7. 149100 puis 659100 (après 621000) : leur code est déjà en production avec h98, mais elles n'y sont pas posées (état lu à 18:55).
+8. **661000, 661100, 661200** (hier 160000, 160100, 160200 : même contenu, textes « Leitwerk »), toujours après 213000, puis **662000 en dernier**. En préproduction, 160000 à 160200 sont déjà là : rejouer 661000 et 661100 pour les nouveaux textes, et inscrire les trois numéros.
 Edge : `ln-mail` change aussi, à poser après 150200.
 
 **Rouges qui restent :**
 | Banc | De qui | Cause |
 |---|---|---|
 | `start-ma-leicht-1223` | vieux (h98 aussi) | la réserve hors ligne du Mitarbeiter contient un gros morceau du bureau ; compte 4 |
+| `entlasten-1215` | vieux (h98a aussi) | MaKopfTor.jsx a 7 lignes de plus que sa base |
 | `ma-optionen-1219` ④ | vieux (h98 aussi) | sa liste de commits d'App.jsx ne connaît pas les réunions |
 | `hint-err-warn-paie-chromium` ⑥, 2 épreuves | vieux (h98 aussi) | AbwesenheitenView a changé depuis sa base ; aucun calcul de paie relu ici |
 | `c2-regles-ecran-app-1219` | vieux et de nous | des titres généraux contiennent « Urlaub » ou « Krank » (aide de Josan, titres d'Abläufe) ; c'est le mot, pas la raison d'une personne : à décider |
 | `wochen-vorrat` ⑤ | de nous, durée seulement | dépasse son délai de 20 s ; vert avec un délai plus long ; h98 tient encore dans les 20 s |
 
-**Joué :** 913 fichiers de tests sur d06d18899e7 (9 891 verts, 17 rouges et un fichier arrêté, corrigés sauf la liste ci-dessus), puis les bancs des sept derniers commits (2 389 verts, 1 rouge, le premier de la liste) et la construction (351 fichiers pour 460). ESLint : aucun nom non défini.
+**Joué :** 913 fichiers de tests sur d06d18899e7 (9 891 verts, 17 rouges et un fichier arrêté, corrigés sauf la liste ci-dessus), puis les bancs des sept derniers commits (2 389 verts, 1 rouge, le premier de la liste) et la construction (351 fichiers pour 460), rejouée sur le sha final. ESLint : aucun nom non défini.
 **Pas joué :** suite entière, app montée, téléphone, bancs PGlite hors suite (dont ceux de 654000, 656000, 657000).
 
 ## 19:40, C4-CSS-TOUT (CSS-TELEFON)

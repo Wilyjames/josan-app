@@ -1,23 +1,25 @@
-FINI · **c2/rattrapage-1223 @ 52cabbff3fddee8f97a7fb029efd126c543316db** · h97b, posée sur h98 (ddf6e4d22f1) · 19:35
+FINI · **c2/rattrapage-1223 @ f7a83dfb2cd43fcfd28c04daf893ef00d1ddab41** · h97b, posée sur h98 (d585120c16f) · 19:35
 
 # h97b : la réunion du compte 2, prête à poser
 
 Les lots pris et les conflits : `REUNION-H97.md`, section « 19:15, C2-REGISTRE ». La page `public/planspiel-fassung` est celle de h98 : à refaire depuis cet arbre.
 
-**Migrations, dans l'ordre** (toutes ont leur inverse). D'abord celles de h98, dont **213000 : elle doit être posée avant 160000**, sinon elle refuse.
+**Migrations, dans l'ordre** (toutes ont leur inverse). D'abord celles de h98, 200000 à 213000 comprises.
 1. 20261222180700 : attend le mot de COORD4.
 2. 140000, 141000, 142000, 143000, 143100, 143200, 144000, 144100, 144200, 145000 (145000 rend 631000 sans effet : sans danger).
 3. 147000, 147100, 147200, 147300, 147400, 147500, 147600, 147700, 147800, 147900. **147600 a changé après la préproduction** (un nom de plus) : la rejouer là-bas.
-4. 150000, 150100, 150200, 150400, 150500, 150600, 150700, 150800. 150300 après l'app. **150100 se rejoue après 147900.**
+4. 150000, 150100, 150200, 150400, 150500, 150600, 150700, 150800. 150300 après l'app. 150100 se rejoue après 147900 là où elle est entrée avant.
 5. 152000, 152100, 154000, 156000, 158000, 158100, 158200, 158300, 158400.
-6. 160000, 160100, 160200, 181000, 654000, 655000, 656000, 657000, puis 662000 en dernier.
+6. 181000, 654000, 655000, 656000, 657000.
 7. 149100 puis 659100 (après 621000) : leur code est déjà en production avec h98, mais elles n'y sont pas posées (état lu à 18:55).
+8. **661000, 661100, 661200** (hier 160000, 160100, 160200 : même contenu, textes « Leitwerk »), toujours après 213000, puis **662000 en dernier**. En préproduction, 160000 à 160200 sont déjà là : rejouer 661000 et 661100 pour les nouveaux textes, et inscrire les trois numéros.
 Edge : `ln-mail` change aussi, à poser après 150200.
 
 **Rouges qui restent :**
 | Banc | De qui | Cause |
 |---|---|---|
 | `start-ma-leicht-1223` | vieux (h98 aussi) | la réserve hors ligne du Mitarbeiter contient un gros morceau du bureau ; compte 4 |
+| `entlasten-1215` | vieux (h98a aussi) | MaKopfTor.jsx a 7 lignes de plus que sa base |
 | `ma-optionen-1219` ④ | vieux (h98 aussi) | sa liste de commits d'App.jsx ne connaît pas les réunions |
 | `hint-err-warn-paie-chromium` ⑥, 2 épreuves | vieux (h98 aussi) | AbwesenheitenView a changé depuis sa base ; aucun calcul de paie relu ici |
 | `c2-regles-ecran-app-1219` | vieux et de nous | des titres généraux contiennent « Urlaub » ou « Krank » (aide de Josan, titres d'Abläufe) ; c'est le mot, pas la raison d'une personne : à décider |
