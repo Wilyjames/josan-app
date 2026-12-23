@@ -38,9 +38,9 @@ const LAGE = (() => {
     const a = f.f.lage || {}, so = KLAR.sorte(f), S = saetze(KLAR.satz(f)), fr = KLAR.frist(f), fo = S.filter(q => RXF.test(q)), rest = S.filter(q => !RXF.test(q)), s = KLAR.offen(f)[0], sT = seit(f);
     const ohneGrund = so === 'niemand' || (so === 'posten' && !/aus der Schicht genommen/.test(rest.join(' '))), w = wen(f), F = new Set((a.fehlt || []).map(q => q.frage)), k = t => (t ? KLAR.fkt(t) : '');
     let folge = fo.join(' ').replace('Ohne ihn darf sie ', 'Ohne ihn darf die Person ').replace('Ohne ihn gibt es', 'Ohne Nachweis gibt es').replace(/^Bis dahin sind/, 'Bis zur Antwort sind'); if (!folge && FOLGE[so]) folge = FOLGE[so](f); if (!folge && f.st) folge = `${KLAR.hs(f.st)} hängen daran.`;
-    const v = a.vorort || {};
+    const v = a.vorort || {}, h = typeof UEBER !== 'undefined' && UEBER.haelt ? UEBER.haelt(f)[0] : null;   /* h: Diese Schicht steht seinetwegen still. Ihr Beginn ist die Frist, wie im Überblick. */
     return { was: KLAR.titel(f), wen: k(a.wen) || w[0], dazu: [...(a.wen ? kurzOrt(f, w) : [w[1]]), v.treffpunkt ? 'Treffpunkt: ' + v.treffpunkt : '', v.kontakt ? 'Vor Ort: ' + v.kontakt : ''].filter(Boolean),
-      seit: k(a.seit) || sT, seitDa: !F.has('seit') && !!(a.seit || sT), bis: k(a.bis) || (fr.t === 'ohne Frist' ? '' : /^läuft seit/.test(sT) && fr.ue ? `überfällig, Ende um ${KLAR.uhr(s.bis)} Uhr` : fr.t), bisDa: !F.has('bis'), ue: !!fr.ue,
+      seit: k(a.seit) || sT, seitDa: !F.has('seit') && !!(a.seit || sT), bis: k(a.bis) || (h && h.von > J() ? `bis ${KLAR.tagName(h.tag)}, ${KLAR.uhr(h.von)} Uhr, dann beginnt die Schicht` : fr.t === 'ohne Frist' ? '' : /^läuft seit/.test(sT) && fr.ue ? `überfällig, Ende um ${KLAR.uhr(s.bis)} Uhr` : fr.t), bisDa: !F.has('bis'), ue: !!fr.ue,
       warum: k(a.warum) || rest.join(' '), grund: a.warum ? !F.has('warum') : !ohneGrund, versucht: k(a.versucht), folge: k(a.folge) || folge, tun: k(a.tun), wer: a.wer || f.wer, woher: k(a.quelle) || (QUELLE[so] ? `${QUELLE[so]}, Stand ${KLAR.uhr(J())} Uhr` : '') };
   }
   /* Die Karte: eine Liste ohne Kasten. Was fehlt, steht leise und in Worten da. */

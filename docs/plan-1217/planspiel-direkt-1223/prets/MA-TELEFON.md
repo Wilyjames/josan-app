@@ -77,3 +77,12 @@
 **Tests existants modifiés** : `g2-app-quelle.test.js`, `audit-schirm-rendu.test.js`, `_komplementeLesejournal.js`, `_komplemente.js`, `komplemente-1222.test.js`, `sw-ma-vorrat.test.js`, `m8-nuit-monat-zu.test.js`, `e1-maplan-gleicher-text.test.js`, `n339-die-tote-sitzung-log-weiter.test.js`, `titel-normal-ma-1222.test.js`, `ma-checkin-status-pglite.test.js`, `praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js`, `dossier-audit-1219-lot2.test.jsx`, `audit-1011-m4-beleg-nicht-in-team.test.js`, `ba10-ma-vorrat-vollstaendig.test.js`.
 
 **Images** : `docs/plan-1217/compte4/captures/ma-telefon-1223/` (à gauche avant, à droite après). **Défauts** : `inventaire/MA-TELEFON.md`.
+
+## Correctif court pour la production et lot 7 (23.12.2026, soir)
+
+| Branche | Sha | Contenu |
+|---|---|---|
+| `c4/fix-reserve-app-1223` | 6519a3b089f (depuis la production 029389d24a4) | Une mise à jour installée juste avant une coupure ne laisse plus l'app fermée : 7 fichiers manquants → 0 sur Heute, Plan, Stunden, Team. 37 fichiers de tests, 804 verts. Aucune clé, aucune migration. |
+| `c4/app-ma-1223d` | 9b8e989f521 | « Arbeitsunfall melden » : l'heure suit les règles du champ de la date. Un seul fichier CSS et son test. 1 rouge déjà là avant (`keine-nativen-felder`). |
+
+Pas joué : un vrai téléphone ; la suite entière sur ces deux sha.

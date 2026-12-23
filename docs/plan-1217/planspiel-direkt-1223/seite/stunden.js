@@ -18,6 +18,16 @@ const STUNDEN = window.STUNDEN = (() => {
       const ab = A && A.l.length ? Math.min(...A.l.map(p => (p.ab == null ? Infinity : p.ab))) : null; return { ...x, s, A, moeg, mach, wartet, rest, restArt: art, grund, ab: ab === Infinity ? null : ab, schritt: !!s }; });
     const sum = f => l.reduce((n, q) => n + f(q), 0), G = genommen(z); return { z, l, n: l.length, off: sum(q => q.off), moeg: sum(q => q.moeg), mach: sum(q => q.mach), wartet: sum(q => q.wartet), nWartet: l.filter(q => q.wartet).length, verl: sum(q => (q.wartet ? 0 : q.moeg - q.mach)), rest: sum(q => q.rest), person: sum(q => (q.art === 'person' ? q.off : 0)), fahrzeug: sum(q => (q.art === 'fahrzeug' ? q.off : 0)), genommen: G, sicher: G.reduce((n, q) => n + q.sicher, 0), fremd: L(wahl).filter(s => !l.some(q => q.id === s.id)).length };
   }
+  /* Schritte des Plans für Schichten, die nicht in dieser Liste stehen (meist: nächste Woche). Sie zählen oben nie mit, stehen aber da, sonst fehlen sie. */
+  function danachT(T, wahl) {
+    const l = L(wahl).filter(s => !T.l.some(q => q.id === s.id)); if (!l.length) return ''; const so = RECHNER.stand().sonntag, spaeter = l.every(s => KERN.tagVon(s.von) > so), min = l.reduce((n, s) => n + s.min, 0);
+    return `<p class="kleinp" data-danach="${min}">${spaeter ? 'Für die Zeit nach Sonntag' : 'Für andere Schichten'} enthält der Plan noch ${d(min)} in ${zahl(l.length, 'Schicht', 'Schichten')}. Sie zählen oben nicht mit.</p>`;
+  }
+  /* Was die App in dieser Woche schon als gefährdet führt: dieselbe Zählung wie „in Gefahr“ im Überblick (UEBER.lage). Ohne sie hieße es „Ja“, obwohl ein Auto, ein Bett oder Material fehlt. Was in dieser Probe schon gesichert ist, zählt nicht mehr dazu. */
+  function gefahr() {
+    const A = UEBER.lage(); if (!A) return null; const eo = ZUSATZ.kern.eo || {}, ok = new Set(genommen(null).filter(q => q.stand === 'gesichert').map(q => eo[q.id])), rot = A.rot.filter(s => !(s.d >= 0 && ok.has(s.d))), n = rot.length, g = A.gelb.length, e = rot[0], gr = e ? e.gr || 'nicht vollständig' : '';
+    return { rot, n, gelb: g, erst: e, gr, satz: n === 1 ? `1 Schicht ist in Gefahr: „${e.bn}“, ${gr}` : n ? `${n} Schichten sind in Gefahr, zuerst „${e.bn}“: ${gr}` : g ? `${zahl(g, 'Schicht hat', 'Schichten haben')} noch keine Zusage` : '' };
+  }
   /* der Rest in einem Satz je Grund */
   function restT(T) {
     if (!T.rest) return ''; const je = new Map(); for (const q of T.l) if (q.rest) { const e = je.get(q.restArt) || { n: 0, m: 0, q }; e.n++; e.m += q.rest; je.set(q.restArt, e); }
@@ -43,7 +53,7 @@ const STUNDEN = window.STUNDEN = (() => {
   const vorbei = w => L(w && w.woche).filter(x => x.off && x.bis <= JZ()).reduce((n, x) => n + x.off, 0);
   /* „Jede Baustelle der Woche“: offen ist hier dasselbe wie oben im Streifen, je Baustelle. Fehlt nur das Fahrzeug, ist die Baustelle auch offen, nie „geht“. T fehlt (das Ziel rechnet noch): nur, was der Wochenplan führt, und kein „geht“. */
   const jeBau = (T, bau) => { const m = new Map(); if (T) for (const q of T.l) { const e = m.get(q.bn) || { off: 0, fz: 0 }; e.off += q.off; if (q.art === 'fahrzeug') e.fz += q.off; m.set(q.bn, e); } return bau.map(b => ({ ...b, plan: b.off, off: T ? (m.get(b.bn) || { off: 0 }).off : b.off, fz: (m.get(b.bn) || { fz: 0 }).fz, da: !!T })).sort((a, b) => b.off - a.off || (a.bn < b.bn ? -1 : 1)); };
-  return { jeBau, rechne, streifen, liste, volet, restT, vorbei, offenPlan, herkunft, genommen, hm };
+  return { gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, offenPlan, herkunft, genommen, hm };
 })();
 /* für die Abnahme (abnahme/test-20-kosten.mjs): Hilfen, die sonst nicht sichtbar sind */
 Object.assign(window, { A5K: { rat, puffer: FPUFFER, ziele: ZIELE } });

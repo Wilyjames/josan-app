@@ -1,3 +1,5 @@
 /* „Im Alltag am häufigsten“ und „Was daraus folgt“ (taeglich.js) */
 .tgl{display:grid;grid-template-columns:1fr;gap:0}.tgf{margin:0 0 10px}.tgf>div{display:grid;grid-template-columns:minmax(92px,34%) minmax(0,1fr);gap:10px;padding:8px 0;border-top:1px solid var(--haar)}.tgf dt{color:var(--txt2);margin:0}.tgf dd{margin:0;color:var(--txt);overflow-wrap:anywhere}
 .tgl .emz small,.spl .emz small{display:block;color:var(--txt2)}
+/* Selbst wählen (selbst-waehlen.js) */
+.wsp h4,.wst h4{margin:14px 0 4px}.wst h4 small{color:var(--txt2);font-weight:500}.wst .haken{align-items:flex-start;min-height:44px}.wst .haken small{display:block;color:var(--txt2)}#wsListe .emz small{display:block;color:var(--txt2)}

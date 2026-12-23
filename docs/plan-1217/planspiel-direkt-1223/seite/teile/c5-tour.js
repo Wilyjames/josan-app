@@ -50,7 +50,7 @@ function tourStart(a) {
 /* die Szene auf die Zeit z stellen ; ändert sich dabei das Bild (neuer Schritt), wird neu gezeichnet */
 const tourZeit = neu => { const T = TR; if (T && T.zeit(T.z, neu)) malen({ innen: false }); };
 /* Läuft die Karte gerade? Das zeigen auch der Knopf der Zeitleiste und die fließenden Striche. */
-const tourSpielt = () => { const T = TR; S.spielt = !!(T && !T.halt && !T.in && !T.fertig && !S.haus && !S.ruhig); takt(); };
+let tourSpielt = () => { const T = TR; S.spielt = !!(T && !T.halt && !T.in && !T.fertig && !S.haus && !S.ruhig); takt(); };
 function tourTakt(dt) {
   const T = TR; if (!T || T.halt || S.ruhig) return false;
   if (T.in) { T.in.t += dt * S.tempo; if (T.in.t >= T.in.d) tourRaus(); else tourLinie(); return true; }   /* im Halt: nur der Halt zählt, die Karte steht */

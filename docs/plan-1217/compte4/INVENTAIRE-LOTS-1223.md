@@ -8,8 +8,10 @@ Ordre du Chef, 23.12. : « Tout ce qui est programmé ici doit aller impérative
 
 Sur 242 branches `c4/…`. Les 44 autres ne sont pas à ramener : 22 n'ont que des bancs, des outils ou des commits déjà réunis sous une autre forme ; 22 ont une décision écrite dans le tableau du bas.
 
-**Mesuré** avec `compte4/outils/inventar.mjs` : production = h97a 029389d24a4 (en ligne depuis 16:28) ; puis la ville (`c4/h97-direkt-1223`, K7, sur h97c) ; puis `c4/app-gesamt-1223`. Pour une branche qui n'est dans aucune des trois, chaque ligne d'app ajoutée est cherchée une à une.
+**Mesuré** avec `compte4/outils/inventar.mjs` : production = h97a 029389d24a4 (en ligne depuis 16:28) ; puis la ville (`c4/h97-direkt-1223` @ 53a243044f3, K7, sur h97c) ; puis `c4/app-gesamt-1223`. Pour une branche qui n'est dans aucune des trois, chaque ligne d'app ajoutée est cherchée une à une.
 **Limite :** une ligne absente peut avoir été réécrite depuis. Le nombre sert à trouver, pas à juger.
+
+Les clés éteintes et les migrations pas posées : `compte4/CLES-ETEINTES-C4-1223.md`.
 
 ## Lignes effacées par une fusion
 
