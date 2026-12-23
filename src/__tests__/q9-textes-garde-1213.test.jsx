@@ -32,7 +32,7 @@ function dateien(dir, re) {
     const f = path.join(dir, e.name);
     if (lohnEcarte(f)) return [];
     if (e.isDirectory()) return e.name === "__tests__" || e.name === "node_modules" ? [] : dateien(f, re);
-    return re.test(e.name) ? [f] : [];
+    return re.test(e.name) && !e.name.startsWith(".") ? [f] : [];   // « .basis-… » : copie d'un instant d'un autre banc, pas une source
   }).filter((f) => !PAIE(rel(f)));
 }
 const ohneKommentare = (s) => String(s).replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:\\"'`])\/\/[^\n]*/g, "$1");
