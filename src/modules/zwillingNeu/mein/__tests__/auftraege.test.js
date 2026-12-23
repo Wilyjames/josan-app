@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { auftraegeGruppieren, fuerAlle, getanAusServer, getanHeute, dokumentWorte, gruppenAusServer, LESE_GRENZE } from "../auftraege.js";
+import { auftraegeGruppieren, fuerAlle, gestopptAus, getanAusServer, getanHeute, dokumentWorte, gruppenAusServer, LESE_GRENZE, mitStopp } from "../auftraege.js";
 const f = () => {}, G = { rueck: { text: "Aufgabe anlegen", ausfuehren: f, rueckgaengig: f }, fest: { text: "Unterlage anfordern", ausfuehren: f } }, von = (id) => G[id] || null;
 const A = (id, geste, status, mehr = {}) => ({ id, geste, status, ...mehr });
 
@@ -7,7 +7,7 @@ import ZUSTAENDIG from "../zustaendig.gen.json";
 import { zustaendigBauen } from "../../../../../scripts/zwilling-neu-1223/zustaendig-bauen.mjs";
 describe("Aufträge des Zwillings, nach Thema (Z1)", () => {
   it("331 ouverts, 200 lus : le nombre est un minimum, jamais un total", () => {
-    const l = Array.from({ length: LESE_GRENZE }, (_, i) => A(`a${i}`, "rueck", "vorschlag"));
+    const l = Array.from({ length: LESE_GRENZE, mitStopp }, (_, i) => A(`a${i}`, "rueck", "vorschlag"));
     expect(auftraegeGruppieren(l, von)).toMatchObject({ mindestens: true, gruppen: [{ anzahl: 200 }] });
     expect(auftraegeGruppieren(l.slice(1), von).mindestens).toBe(false);
   });
@@ -41,6 +41,20 @@ describe("Aufträge des Zwillings, nach Thema (Z1)", () => {
     const f = vi.fn(async (x) => ({ lief: x !== 2 })), w = []; expect(await fuerAlle([1, 2, 3], f, { weiter: (n) => w.push(n) })).toEqual({ fertig: 1, offen: 2, gestoppt: true }); expect(f).toHaveBeenCalledTimes(2); expect(w).toEqual([1, 1]);
     expect(await fuerAlle([1, 2, 3, 4, 5], async (x) => { if (x === 2) throw new Error("Netz"); return { lief: true }; }, { gleichzeitig: 4 })).toEqual({ fertig: 3, offen: 2, gestoppt: true });
     expect(await fuerAlle([1, 3], f)).toEqual({ fertig: 2, offen: 0, gestoppt: false });
+  });
+  it("un Ja donné pendant un Stopp n'est pas un échec : les autres continuent, et il est compté à part", async () => {
+    const w = [], f = vi.fn(async (x) => (x === 2 ? { lief: false, grund: "stopp" } : { lief: true }));
+    expect(await fuerAlle([1, 2, 3], f, { weiter: (n) => w.push(n) })).toEqual({ fertig: 2, gehalten: 1, offen: 0, gestoppt: false }); expect(w).toEqual([1, 2, 3]);
+    expect(await fuerAlle([2, 1, 9, 4], async (x) => (x === 2 ? { lief: false, grund: "stopp" } : { lief: x !== 9 }))).toEqual({ fertig: 1, gehalten: 1, offen: 2, gestoppt: true });
+    expect(await fuerAlle([2, 3], async () => ({ lief: false, grund: "stopp_ungelesen" }))).toEqual({ fertig: 0, offen: 2, gestoppt: true });   // pas su : on s'arrête
+  });
+  it("Stopp : seulement ce qui part seul, dans un Bereich arrêté, jamais la paie ; pas lu reste null", () => {
+    const dom = (id) => ({ A: "leistung", B: "plan", L: "lohn" })[id] || null, g = (status, ...ab) => ({ geste: "fest", status, anzahl: ab.length, ids: [], ablaeufe: ab.map((x) => ({ ablauf: x, anzahl: 1, profile: null })) });
+    const teil = { gruppen: [g("faellig", "A", "A"), g("faellig", "A", "B", "x"), g("einspruch_frist", "A"), g("wartet_ja", "A"), g("faellig", "L")] }, n = (st) => mitStopp(teil, st, dom).gruppen.map((x) => x.angehalten);
+    expect(n(gestopptAus({ an: true, gestoppt: { leistung: {}, lohn: {} } }))).toEqual([2, 1, 1, undefined, 0]); expect(n(null)).toEqual([null, null, null, undefined, null]); expect(mitStopp(teil, undefined, dom)).toBe(teil); expect(mitStopp(null, new Set(), dom)).toBeNull();
+    for (const r of [{ an: false }, { fehler: true, code: "55000" }, { fehler: true, code: "PGRST202" }, { an: true, gestoppt: {} }]) expect(gestopptAus(r)).toEqual(new Set());
+    for (const r of [null, { fehler: true, code: "" }, { fehler: true, code: "42501" }, { an: true }]) expect(gestopptAus(r)).toBeNull();
+    expect(gruppenAusServer(mitStopp(teil, new Set(["leistung"]), dom), von).gruppen.map((x) => x.angehalten)).toEqual([1, undefined, 1, 2, 0]);
   });
   it("lecture de Z5 : le vrai nombre, à moi ou à d'autres ; jamais lu reste null", () => {
     const teil = { offen: 331, gruppen: [{ geste: "rueck", status: "vorschlag", anzahl: 300, ids: ["1"], ablaeufe: [{ ablauf: "A", anzahl: 300, profile: ["fuhrpark"] }] }, { geste: "fest", status: "wartet_ja", anzahl: 31, ids: ["2"], ablaeufe: [{ ablauf: "B", anzahl: 31, profile: null }] }] };
