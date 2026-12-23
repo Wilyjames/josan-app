@@ -25,20 +25,13 @@ import { splitUhrzeit } from "../../lib/format.js";
 import { markeSetzen, tagGeplant } from "../../lib/tagMarken.js";
 import { emptyBlock } from "../../lib/woche.js";
 import { istAtws } from "../../lib/atws.js";
+import { nenntNummer, nummerKanon, siplaNummern } from "./siplaNummer.js";
 import { ROLLE, bedarfKurz, bedarfVon, personalDerSchicht } from "./besetzung.js";
 
-/** Numéro de Sicherungsplan du SiPla-Workflow : deux lettres et un chiffre, l'année, cinq chiffres (AB1-26-00001) */
-const NUMMER = /(?:^|[^A-Za-z0-9])([A-Za-z]{2}\d)-(\d{2})-(\d{5})(?!\d)/g;   // HF-IOS 30.11 : sans lookbehind (iOS < 16.4), mêmes groupes
+export { siplaNummern };
 
-/** Tous les numéros de Sicherungsplan cités dans un texte, en majuscules, sans doublon. */
-export function siplaNummern(text) {
-  const aus = [];
-  for (const m of String(text || "").matchAll(NUMMER)) {
-    const n = `${m[1].toUpperCase()}-${m[2]}-${m[3]}`;
-    if (!aus.includes(n)) aus.push(n);
-  }
-  return aus;
-}
+/** Les statuts d'une Schicht qui ne se tient pas (catalogue STATUS de lib/woche.js). */
+const ENTFAELLT = /^(storniert|ausfallschicht)/i;
 
 const isoVon = (datum) => {
   const m = /^(\d\d)\.(\d\d)\.(\d{4})$/.exec(String(datum || ""));
@@ -53,15 +46,21 @@ export function geltung(kopf) {
   return { von, bis, vonZeit: kopf.inKraft.uhrzeit || null, bisZeit: kopf.ausserKraft.uhrzeit || null };
 }
 
-/** Chaque cellule de jour du Wochenplan qui cite au moins un Sicherungsplan. */
-function zitate(weeks) {
+/** Le texte d'une cellule où un Sicherungsplan peut être cité. */
+const zitatText = (z) => ZUSATZ_TEXTFELDER.map((f) => (z && z[f]) || "").join("\n");
+
+/** Chaque cellule de jour du Wochenplan qui cite au moins un Sicherungsplan (ou `nummer`, même d'une forme inconnue). Une
+ *  Schicht annulée (« Storniert », « Ausfallschicht ») ne se tient pas : elle ne demande ni plan, ni matériel, ni heures. */
+function zitate(weeks, nummer = null) {
   const aus = [];
   (weeks || []).forEach((week, wi) => {
     ((week && week.blocks) || []).forEach((block, bi) => {
       ((block && block.days) || []).forEach((tag, d) => {
         const z = tag && tag.z;
-        if (!z) return;
-        const nummern = siplaNummern(ZUSATZ_TEXTFELDER.map((f) => z[f] || "").join("\n"));
+        if (!z || ENTFAELLT.test(String(tag.status || "").trim())) return;
+        const text = zitatText(z);
+        const nummern = siplaNummern(text);
+        if (nummer && !nummern.includes(nummer) && nenntNummer(text, nummer)) nummern.push(nummer);
         if (!nummern.length) return;
         aus.push({ wi, bi, tag: d, datum: isoDay(dayDate(week.monday, d)) || null, baustelle: block.addr || "", nummern });
       });
@@ -75,10 +74,10 @@ function zitate(weeks) {
  * validité. `imZeitraum` vaut null quand la date ou la validité manque.
  */
 export function schichtenZumPlan(weeks, kopf) {
-  const nummer = kopf && kopf.nummer ? String(kopf.nummer).toUpperCase() : null;
+  const nummer = kopf && kopf.nummer ? nummerKanon(kopf.nummer) : null;
   if (!nummer) return { schichten: [], hinweise: [{ code: "kein_sicherungsplan" }] };
   const g = geltung(kopf);
-  const schichten = zitate(weeks).filter((s) => s.nummern.includes(nummer)).map((s) => ({
+  const schichten = zitate(weeks, nummer).filter((s) => s.nummern.includes(nummer)).map((s) => ({
     wi: s.wi, bi: s.bi, tag: s.tag, datum: s.datum, baustelle: s.baustelle,
     imZeitraum: g && s.datum ? s.datum >= g.von && s.datum <= g.bis : null,
   }));
@@ -95,7 +94,7 @@ export function schichtenZumPlan(weeks, kopf) {
  * @param {Iterable<string>} bekannte  numéros qui ont déjà un dossier
  */
 export function offeneSipla(weeks, bekannte = []) {
-  const da = new Set([...bekannte].map((n) => String(n).toUpperCase()));
+  const da = new Set([...bekannte].map(nummerKanon));
   const nach = new Map();
   for (const s of zitate(weeks)) {
     for (const nummer of s.nummern) {
@@ -160,7 +159,7 @@ export function zusatzMitPlan(z, vorschlag) {
     const vorhanden = String((z && z[feld]) || "").trim();
     if (!vorhanden) { neu = textFeldSetzen(neu, feld, wert); gesetzt.push(feld); continue; }
     if (vorhanden === wert) continue;
-    if (feld === "sipla" && siplaNummern(vorhanden).includes(vorschlag.nummer)) continue;
+    if (feld === "sipla" && nenntNummer(vorhanden, vorschlag.nummer)) continue;
     konflikte.push({ feld, vorhanden, vorschlag: wert });
   }
   return { z: neu, gesetzt, konflikte };
@@ -181,8 +180,6 @@ export function zusatzMitPlan(z, vorschlag) {
 //      Wochenplan, qui enregistre par son chemin habituel (`updateWeek`).
 // ============================================================
 
-/** Les statuts d'une Schicht qui ne se tient pas (catalogue STATUS de lib/woche.js). */
-const ENTFAELLT = /^(storniert|ausfallschicht)/i;
 
 /** La clef d'une Schicht dans le Wochenplan : semaine, Kasten, jour. */
 export const schichtSchluessel = (s) => `${s.weekTag}|${s.bi}|${s.tag}`;
@@ -193,7 +190,7 @@ export const schichtSchluessel = (s) => `${s.weekTag}|${s.bi}|${s.tag}`;
  *   uhrzeit:string, von:string|null, bis:string|null, status:string, entfaellt:boolean, z:object|null, nummern:string[],
  *   personal:object, atwsMaterial:boolean, treffpunkt:string}>}
  */
-export function schichtenLesen(weeks) {
+export function schichtenLesen(weeks, nummer = null) {
   const aus = [];
   (weeks || []).forEach((week, wi) => {
     ((week && week.blocks) || []).forEach((block, bi) => {
@@ -204,7 +201,8 @@ export function schichtenLesen(weeks) {
         const D = block.days && block.days[d];
         if (!D) continue;
         const z = D.z && typeof D.z === "object" ? D.z : null;
-        const nummern = z ? siplaNummern(ZUSATZ_TEXTFELDER.map((f) => z[f] || "").join("\n")) : [];
+        const nummern = z ? siplaNummern(zitatText(z)) : [];
+        if (z && nummer && !nummern.includes(nummer) && nenntNummer(zitatText(z), nummer)) nummern.push(nummer);
         const personal = personalDerSchicht(block, d);
         // Du personnel posé sur un jour qui n'est pas planifié n'est pas une Schicht.
         if (!tagGeplant(D) && !nummern.length) continue;
@@ -323,7 +321,7 @@ export function zusatzAbgleich(z, vorschlag) {
     let status;
     if (!vorhanden) { status = FELD_STATUS.FREI; neu = textFeldSetzen(neu, feld, wert); gesetzt.push(feld); }
     else if (vorhanden === wert) status = FELD_STATUS.GLEICH;
-    else if (feld === "sipla" && vorschlag.nummer && siplaNummern(vorhanden).includes(vorschlag.nummer)) status = FELD_STATUS.NENNT_PLAN;
+    else if (feld === "sipla" && vorschlag.nummer && nenntNummer(vorhanden, vorschlag.nummer)) status = FELD_STATUS.NENNT_PLAN;
     else if (flach(wert) && flach(vorhanden).includes(flach(wert))) status = FELD_STATUS.ENTHAELT;
     else { status = FELD_STATUS.KONFLIKT; konflikte.push({ feld, vorhanden, vorschlag: wert }); }
     if (status === FELD_STATUS.NENNT_PLAN || status === FELD_STATUS.ENTHAELT) belegt.push(feld);
@@ -411,6 +409,8 @@ export function schichtAusPlan({ soll, datum, heute = null, weeks = [], darf = f
   if (!akteur) return { fehler: "anlegen_akteur_fehlt" };
   if (!/^\d{4}-\d\d-\d\d$/.test(String(datum || ""))) return { fehler: "anlegen_datum_fehlt" };
   if (soll.geltung && (datum < soll.geltung.von || datum > soll.geltung.bis)) return { fehler: "anlegen_ausserhalb_geltung" };
+  const uhrzeit = (soll.arbeitszeit && soll.arbeitszeit.uhrzeit) || "";
+  if (!inGeltung(soll.geltung, datum, uhrzeit)) return { fehler: "anlegen_teils_ausserhalb" };
   if (heute && datum < heute) return { fehler: "anlegen_vergangen" };
   let ziel = null;
   for (const w of weeks || []) {
@@ -418,8 +418,33 @@ export function schichtAusPlan({ soll, datum, heute = null, weeks = [], darf = f
     if (ziel) break;
   }
   if (!ziel) return { fehler: "anlegen_woche_fehlt" };
-  const uhrzeit = (soll.arbeitszeit && soll.arbeitszeit.uhrzeit) || "";
+  if (schonAngelegt((weeks || []).find((w) => w && w.tag === ziel.weekTag), ziel.tag, soll.nummer, uhrzeit)) return { fehler: "anlegen_schon_da" };
   return { ...ziel, datum, uhrzeit, mutator: kastenAusPlan(soll, [ziel.tag]) };
+}
+
+/**
+ * La Schicht de ce jour, avec les heures du plan, tient-elle ENTIÈRE dans la validité ? Une nuit du dernier jour
+ * finit le lendemain : elle peut dépasser « Außer Kraft ab ». Sans heures lues, seul le jour se juge.
+ */
+export function inGeltung(g, datum, uhrzeit = "") {
+  if (!g) return true;
+  if (datum < g.von || datum > g.bis) return false;
+  const [von, bis] = splitUhrzeit(uhrzeit);
+  const zwei = (t) => { const m = /^(\d{1,2})[:.](\d\d)$/.exec(String(t || "").trim()); return m ? `${m[1].padStart(2, "0")}:${m[2]}` : null; };
+  const a = zwei(von), b = zwei(bis);
+  if (!a || !b) return true;
+  const ende = b <= a ? isoDay(dayDate(new Date(`${datum}T12:00:00`), 1)) : datum;
+  if (zwei(g.vonZeit) && datum === g.von && a < zwei(g.vonZeit)) return false;
+  return !(ende > g.bis || (zwei(g.bisZeit) && ende === g.bis && b > zwei(g.bisZeit)));
+}
+
+/** Ce jour porte-t-il déjà une Schicht de ce plan, aux mêmes heures ? (un second clic n'en crée pas une deuxième) */
+function schonAngelegt(week, tag, nummer, uhrzeit) {
+  const glatt = (t) => String(t || "").replace(/\s+/g, "").replace(/[–—]/g, "-");
+  return ((week && week.blocks) || []).some((b) => {
+    const D = b && b.days && b.days[tag];
+    return Boolean(D && D.z) && !ENTFAELLT.test(String(D.status || "").trim()) && nenntNummer(zitatText(D.z), nummer) && glatt(D.uhrzeit) === glatt(uhrzeit);
+  });
 }
 
 /**
@@ -435,10 +460,13 @@ export function kastenAusPlan(soll, tage) {
   const adresse = (soll && soll.ort && soll.ort.adresse) || "";
   const liste = [...new Set((Array.isArray(tage) ? tage : []).filter((d) => Number.isInteger(d) && d >= 0 && d < 7))].sort((a, b) => a - b);
   return (week) => {
-    if (!week || !Array.isArray(week.blocks) || !liste.length) return;
+    if (!week || !Array.isArray(week.blocks)) return;
+    // Rejugé au moment d'écrire : ce qu'un clic d'avant (ou un collègue) a déjà posé ne se pose pas deux fois.
+    const offen = liste.filter((d) => !schonAngelegt(week, d, soll && soll.nummer, uhrzeit));
+    if (!offen.length) return;
     const nb = emptyBlock();
     nb.addr = adresse;
-    for (const d of liste) {
+    for (const d of offen) {
       const D = nb.days[d];
       markeSetzen(D, "geplant", true);
       if (uhrzeit) D.uhrzeit = uhrzeit;

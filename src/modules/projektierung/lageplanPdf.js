@@ -55,6 +55,7 @@ export const LAGEPLAN_DRUCK_TEXT = Object.freeze({
   [C.KM_DOPPELT]: "Zwei Referenzpunkte tragen denselben Kilometer. Das geht nur bei einem Plan in mehreren Zeilen: am Ende einer Zeile und am Anfang der nächsten, mit je einem weiteren Punkt in beiden Zeilen.",
   [C.PUNKT_DOPPELT]: "Zwei Referenzpunkte liegen an derselben Stelle.",
   [C.KM_NICHT_MONOTON]: "Die Kilometer laufen entlang der Linie nicht in einer Richtung: Ein Kilometer ist falsch eingetragen oder ein Punkt falsch gesetzt. Bei einem Bogen von mehr als 90° einen Zwischenpunkt setzen.",
+  [C.AUTO_VERALTET]: "Automatisch eingezeichnete Symbole passen nicht mehr zum Blatt oder zur Eichung und werden nicht gezeigt. Bitte „automatisch einzeichnen“ erneut ausführen.",
   [C.BLATT_KM_FEHLT]: "Im Projektierungsblatt fehlen Kilometer: Es kann nichts eingezeichnet werden.",
   [C.PUNKT_OHNE_KM]: "Ein Referenzpunkt hat noch keinen Kilometer und zählt nicht mit.",
   [C.PUNKT_AUSSERHALB_BILD]: "Ein Referenzpunkt liegt außerhalb des Bildes.",

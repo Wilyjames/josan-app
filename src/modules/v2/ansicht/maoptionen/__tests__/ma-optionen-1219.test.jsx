@@ -18,7 +18,7 @@ import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
-import { vorParcours, PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js"; import { ohneReiterEmoji, reiterKomplementListe, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
+import { vorParcours, ohneP7Vorhandene, PARCOURS_KOMPLEMENTE } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js"; import { ohneReiterEmoji, reiterKomplementListe, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12)
 
 const WURZEL = path.resolve(__dirname, "../../../../../..");
 const lies = (p) => fs.readFileSync(path.join(WURZEL, p), "utf8");
@@ -148,7 +148,9 @@ describe("concept 10.5 · ④ gardes", () => {
     const LOT_DIR = "src/modules/v2/ansicht/maoptionen";
     if (git("rev-parse", "--is-shallow-repository").trim() !== "false") throw new Error("NON PROUVÉ : clone superficiel (histoire incomplète)");
     expect(git("diff", "--name-only", "HEAD", "--", ...EPINGLES, p).trim(), "MaHeute.jsx / App.jsx / hôte non commités : lignes inattribuables (NON PROUVÉ)").toBe("");
-    const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR).split("\n").filter(Boolean);
+    const lot = git("log", "--no-merges", "--format=%H", "--", LOT_DIR, `:(exclude)${LOT_DIR}/__tests__`).split("\n").filter(Boolean);
+    // P7-LOHN 23.12 : le CODE du lot, comme pour les fusions plus bas — un commit qui ne complète que ce banc n'est pas un commit du lot ;
+    // s'il touche App.jsx, la règle ④ (fenêtre) le juge.
     if (lot.length === 0) throw new Error("NON PROUVÉ : aucun commit du lot trouvé dans l'histoire");
     for (const c of lot) {
       let eltern;
@@ -165,8 +167,9 @@ describe("concept 10.5 · ④ gardes", () => {
     // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = git("show", `${rev}:${A}`).replace(HAND_ERST, () => HAND_APP.auf);
-      return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t) : t, A); };
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, git("show", `${rev}:${A}`)).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
+     
+      return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t, { p7: false }) : t, A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];

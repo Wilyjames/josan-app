@@ -34,7 +34,7 @@ import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx"; import TarifFeld from "../../../components/TarifFeld.jsx"; import { kommaText } from "../../../lib/tarifZahl.js"; // EXT-08 : même ligne, les citations par numéro tiennent
 import { nachtragEinreichen as befehlNachtragEinreichen } from "../../../lib/befehle.metier.js";   // T51 W3 · E4 : l'alias ; statusSetzen (l.360) en tire `nachtragEinreichen`, et l'appel de la l.407 reste mot pour mot
 import MachbarkeitPanel from "./MachbarkeitPanel.jsx"; import LvLosePanel from "./LvLosePanel.jsx"; import TrackerRegister from "./TrackerRegister.jsx"; import TrackerLosWahl from "./TrackerLosWahl.jsx"; import TrackerMengeGenehmigt from "./TrackerMengeGenehmigt.jsx"; import { losPflicht, mengenFuerEntscheid, mengenGenehmigtAnwenden, betragGenehmigtVorschau } from "../trackerStatus.js";   /* T51 W3 (la clé NACHTRAG_TRACKER_SCHALTER : l.25, celle de W1) */ import { istAdmin } from "../../../lib/roles.js"; import { NACHTRAG_MODELL_SCHALTER, modellProjekt } from "../nachtragModell.js"; import { sollLvGruppenAn, sollLvGruppen, sollGesamtLv } from "../sollLvGruppen1212.js"; import SollLvMatrix from "./SollLvMatrix.jsx";   /* 12.12 · projekte:soll_lv_gruppen_1212 */   /* M11 (03.12) : NACHTRAG-MODELL-1203 */ import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* M11 04.12 PROJEKT-FORMAT-1204 : icônes du design system */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   /* 04.12 (M11) : le tri et le filtre de la liste — Wortlaut 459, pas de liste native */
-import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */ import { bautagebuchFuerKandidaten } from "../behinderungKandidaten.js";   /* N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213 */
+import { fokusMerken, feldGeaendert, nurGeaendert, zahlWort as zw } from "../feldWert.js"; /* m1/ba-04 (11.11) : revue F2/F5 — on n'écrit que ce que l'on a tapé */ import ZahlFeld from "../../../components/ZahlFeld.jsx"; /* AUD-D10-301 (04.11.2026) : un champ numérique avalait la virgule (« 7,5 » → 75) */    /* M9 (03.12) OF-1 Offenbach : le réglage LN du projet, sous ln:projekt_buero_1203 (AUS = rien) */ import ProjektLnModus from "./ProjektLnModus.jsx"; import { lnProjektBueroAn } from "../../ln/projektBuero.js" /* istAdmin : importé l.36 (train M3 04.12) */; import { PROJEKT_DETAIL_CSS, PjLinie, PjMehr } from "../projektDetailStil.js";   /* M12 hotfix 04.12 */ import { preisLueckeText } from "../preisLuecke.js"; import ProjektStammdaten from "./ProjektStammdaten.jsx"; import { stammdatenAn } from "../projektStammdaten.js"; import KandidatenListe, { AlleZeigen } from "./KandidatenListe.jsx"; import { betreffAnzeige } from "../kandidatenGruppen.js"; import { PN19_SCHALTER } from "../logic.js"; /* P1 23.12 */ import { bautagebuchFuerKandidaten } from "../behinderungKandidaten.js";   /* N3 6.T7 (13.12) : Behinderung → Nachtrag-Kandidat, clé n3:q2_reste_1213 */
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
 // le liseré de la carte (.kf-item), le jeton d'état (.kf-chip) et la jauge
@@ -386,7 +386,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           : status === "storniert" ? tt("Der Nachtrag wird storniert: er zählt nicht mehr als Forderung und hat keinen weiteren Schritt. Der Grund steht im Verlauf.") : tt("Dieser Schritt ist endgültig: ein abgerechneter Nachtrag hat keinen weiteren Schritt mehr.");
       const sicher = await frage({
         titel: tt("Bist du sicher?"),
-        text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
+        text: `${n.nr} · ${betreffAnzeige(n.betreff) || tt(n.typLabel || n.typ)} — ${+n.betrag > 0 ? euro(n.betrag) : tt("Betrag fehlt")}`,
         // 17.09.2026 — la boîte relisait le motif pour les TROIS pas. Or le
         // champ « Grund der Entscheidung » n'est rendu qu'en face d'un
         // genehmigt/abgelehnt offert (l.1035) : au pas « abgerechnet » il est
@@ -573,9 +573,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           {darfProjekt && vorschlaege.length > 0 && <>
             <div className="pj-notiz pj-abstand" data-pj-teil="register"><LinienIcon name="link" size={16} /><span>{tt("Nummern im Plan OHNE Projekt — übernehmen legt das Projekt an (nichts geschieht automatisch):")}</span></div>
             <div className="kf-lt-akt pj-vorschlaege" data-pj-teil="register">
-              {vorschlaege.slice(0, 8).map((v, i) => (
+              <AlleZeigen liste={vorschlaege}>{(v, i) => (
                 <button key={i} className="btn-ghost sm" onClick={() => anlegen(v)}>
-                  <LinienIcon name="plus" size={16} />{v.pnr ? tt("Projekt-Nr.") + " " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>))}
+                  <LinienIcon name="plus" size={16} />{v.pnr ? tt("Projekt-Nr.") + " " + v.pnr : "A-Nr " + v.anr}{v.kunde ? ` · ${v.kunde}` : ""}</button>)}</AlleZeigen>
             </div>
           </>}
           {/* n°108 : LE BAUSTELLEN-REGISTER — toutes les Baustellen du plan, classées Kunde → Projekt-Nr → A-Nummer
@@ -657,7 +657,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             </div></div>}
           </div>
         </div>
-      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
+      </section>{pjListe.sichtbar && <Suspense fallback={null}><LnVersandSchirm onProjekt={(k) => { setPjSeg("projekte"); setOffenId(k); }} projekte={projekte} drole={drole} akteur={akteurName} toast={toast} /></Suspense>}{pjGruppe === "dokumentation" && <Suspense fallback={null}><ProjektDokuModul projekte={projekte} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : l'onglet du module, monté seulement choisi */}{/* M12 (03.12) OF-2 ; hotfix 04.12 : sa PROPRE carte, hors de la section de la liste */}
     </div>
   ); }
 
@@ -707,7 +707,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               /* AUD-D14-009 (04.11.2026) : TT.MM.JJJJ, pas l'ISO du magasin. */
               <span><PjLinie name="plan" size={14} className="pj-ik" />{projekt.zeitraum.von ? berlinDatum(projekt.zeitraum.von) : "…"} → {projekt.zeitraum.bis ? berlinDatum(projekt.zeitraum.bis) : "…"}</span>}
           </div>
-          {/* Le budget en toutes lettres AVANT sa jauge : quatre cases —
+          {stammdatenAn() && darfProjekt && <ProjektStammdaten key={"st-" + projekt.id} projekt={projekt} kunden={kunden} speichern={sollSetzen} toast={toast} />}{/* P1 (23.12) : projekte:stammdaten_bearbeiten_1223 (AUS : rien) */}{/* Le budget en toutes lettres AVANT sa jauge : quatre cases —
               Budget · Soll · Ist · Abweichung — étiquette en petites
               capitales, chiffre tabulaire en dessous. La jauge illustre ; ce
               sont ces quatre nombres qu'on relit. */}
@@ -722,7 +722,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <MetaZahl label={tt("Verbraucht")} wert={euro(stand.verbraucht)} titel={(projekt.lose || []).length ? tt("Aus dem Plan (Stunden × Preis). Das LV unten zieht nur LN + bestätigte Rechnung ab — zwei Rechnungen, zwei Zahlen.") : undefined} hinweis={stand.gesamt && stand.ohnePreis ? tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar") : null} hinweisAnker="projekte.budget.ohne-preis" />{/* audit 10.11 (ln m3) */}
             <MetaZahl label={tt("Rest")} wert={stand.gesamt ? euro(stand.rest) : "—"} />
           </div>
-          {stand.gesamt && !stand.ohnePreis ? <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div> : null}</>}
+          {stand.gesamt && !stand.ohnePreis ? <div className="kf-liste pj-abstand"><BudgetBalken stand={stand} /></div> : null}</>}{preisLueckeText(stand) && <div className="fns pj-erkl" role="status" data-testid="pj-preis-luecke">{preisLueckeText(stand)}</div>}
           {/* n°116 — l'alerte de PILOTAGE, à côté du budget qu'elle commente.
               Elle informe ; elle ne propose plus de facturer un avenant.
               (Décision Proprietaire du 13.08, en jouant S-100.) */}
@@ -783,7 +783,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           sd={data && data.stammdaten ? data.stammdaten : null}
           verf={verf} antraege={antraege} qualis={qualis} katalogKunde={katalog}
           drole={drole} akteur={akteur} toast={toast} />
-      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} modellExtras={modell ? (n) => <><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}><LinienIcon name="doc" size={16} />{tt("PDF (für den Kunden)")}</button>{darfSchreiben && nachtragNaechste(n.status).includes("abgerechnet") && <button className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert="abgerechnet" onClick={() => statusSetzen(n, "abgerechnet")}>→ {tt(AKTION_LABEL.abgerechnet)}</button>}{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}</> : undefined} />{projektDokuAn() && <Suspense fallback={null}><ProjektDokumentation key={"doku-" + projekt.id} projekt={projekt} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : AUS = rien */}
+      </div><LvLosePanel key={"lv-" + projekt.id} projekt={projekt} darf={darfProjekt} darfNachtrag={darfSchreiben} akteur={akteur} toast={toast} darfEntscheiden={darfEntscheiden} drole={drole} darfLeitung={istAdmin(drole)} modellExtras={modell ? (n) => <><button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}><LinienIcon name="doc" size={16} />{tt("PDF (für den Kunden)")}</button>{darfSchreiben && nachtragNaechste(n.status).includes("abgerechnet") && <button className="btn-ghost sm" data-anker="projekte.nachtrag-status" data-wert="abgerechnet" onClick={() => statusSetzenEinmal(n, "abgerechnet")}>→ {tt(AKTION_LABEL.abgerechnet)}</button>}{darfSchreiben && <NachtragBearbeiten n={n} akteur={akteur} toast={toast} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragZahlung n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}{schalterAn(NACHTRAG_ZAHLUNG_SCHALTER) && <NachtragNachweis n={n} akteur={akteur} toast={toast} darfSchreiben={darfSchreiben} />}</> : undefined} />{projektDokuAn() && <Suspense fallback={null}><ProjektDokumentation key={"doku-" + projekt.id} projekt={projekt} weeks={weeks} nachtraege={nachtraege} drole={drole} toast={toast} /></Suspense>}{/* DOK (14.12) : AUS = rien */}
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
@@ -811,10 +811,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               {/* 14.10.2026, ANC3 — `pm-baustellen-uebernehmen` (1 cit.) : le geste
                   qui rattache les numéros de chantier au projet. La SECTION est
                   ancrée (`projekte.baustellen`), le geste ne l'était pas. */}
-              {bstVorschlaege.slice(0, 8).map((c, i) => (
+              <AlleZeigen liste={bstVorschlaege}>{(c, i) => (
                 <button key={i} className="btn-ghost sm" data-anker="pm-baustellen-uebernehmen" data-id={c.baustelle} onClick={() => uebernehmen(c)}
                   title={[...(c.anrs || []), ...(c.pnrs || [])].join(", ")}>
-                  <LinienIcon name="plus" size={16} />{c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {zw(c.schichten, "Schicht", "Schichten")}</button>))}
+                  <LinienIcon name="plus" size={16} />{c.baustelle}{(c.anrs || []).length ? ` · A-Nr ${c.anrs.join(", ")}` : ""} · {zw(c.schichten, "Schicht", "Schichten")}</button>)}</AlleZeigen>
             </div>
           </>}
           {/* La MAIN : n'importe quelle Baustelle du plan, ou un nom libre. */}
@@ -867,7 +867,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 onBlur={(e) => { if (!feldGeaendert("soll.von", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), von: v } })); }} /></label>
             <label>{tt("bis")}
               <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfProjekt} onFocus={fokusMerken("soll.bis")}
-                onBlur={(e) => { if (!feldGeaendert("soll.bis", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
+                onBlur={(e) => { if (!feldGeaendert("soll.bis", e)) return; const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>{projekt.zeitraum && projekt.zeitraum.von && projekt.zeitraum.bis && String(projekt.zeitraum.bis) < String(projekt.zeitraum.von) && <div className="hint f2" role="alert" data-testid="pj-zeitraum-verkehrt">{tt("Zeitraum: „bis“ liegt vor „von“ — bitte berichtigen, sonst gilt jede Schicht als außerhalb des Zeitraums.")}</div>}
           </div>
           <div className="fns pj-erkl">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           {/* 04.12.2026 · M11 PROJEKT-FORMAT-1204 (hotfix, « tableaux très mal formatés ») — la grille SOLL n'est plus un
@@ -916,14 +916,14 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec">
         <div className="sec-h"><span className="sec-n">{secIkone("📈")}</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
-          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")}<span className="pj-sec-zahl"> <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span></span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> {tt(PLAN_LAEDT_TEXT)}</span>}
+          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")}<span className="pj-sec-zahl"> <IstKopf ist={ist} /> · {stand.ohnePreis ? "—" : euro(ist.verbraucht)}</span></span>{planLaedt && <span className="fns" data-anker="projekte.verlauf.plan-laedt"> {tt(PLAN_LAEDT_TEXT)}</span>}
           <div className="sec-act no-print"><div className="pj-tabs pj-seg" role="group" aria-label={tt("Zeitraum")}>
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
           </div></div>
         </div>
         <div className="sec-b">
-          {ist.korrigiert && <div className="fns pj-erkl">{tt("Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
+          {ist.korrigiert && <div className="fns pj-erkl">{tt(schalterAn(PN19_SCHALTER) ? "Das Ist wurde von Hand korrigiert — Budget, Kandidaten und die Perioden unten folgen der Korrektur (verteilt nach den Stunden im Plan)." : "Das Ist wurde von Hand korrigiert — Budget und Kandidaten folgen der Korrektur; die Perioden unten zeigen den Plan.")}</div>}
           {!perioden.length && <div className="hint">{tt("Noch kein Einsatz trägt die Nummern dieses Projekts.")}</div>}
           {!!perioden.length && <div className="table-scroll ts-karten">
             {/* 04.09.2026, ronde RESPONSIVE — les periodes d'un projet sont une
@@ -939,7 +939,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <td className="b" data-lbl={tt("Zeitraum")}>{z.label}</td>
                   <td className="r tnum" data-lbl={tt("Schichten")}>{z.schichten}</td>
                   <td className="r tnum" data-lbl={tt("Stunden")}>{stunden(z.stunden)}</td>
-                  <td className="r tnum" data-lbl={tt("Verbraucht")}>{euro(z.verbraucht)}</td>
+                  <td className="r tnum" data-lbl={tt("Verbraucht")}>{stand.ohnePreis ? "—" : euro(z.verbraucht)}</td>
                   <td className="c no-print"><button className="linkbtn"
                     onClick={() => setAufgeklappt(aufgeklappt === z.key ? null : z.key)}>
                     <span className="pj-rg-chev" aria-hidden="true" />{aufgeklappt === z.key ? tt("zu") : zw(z.baustellen.length, "Baustelle", "Baustellen")}</button></td>
@@ -997,12 +997,12 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
               à gauche, objet qui replie au milieu, montant à droite en
               tabulaire, aligné d'une ligne à l'autre. La même forme que les
               constats juste au-dessus ; le `.uk-karte` en faisait des blocs. */}
-          <div className="kf-liste">
-          {kandidaten.map((k) => (
+          <KandidatenListe kandidaten={kandidaten}
+          karte={(k) => (
             <div key={k.ref} className="kf-item orange">
               <div className="kf-item-h">
                 <span className="kf-chip orange">{tt(k.typLabel)}</span>
-                <b className="kf-item-t">{k.betreff}</b>
+                <b className="kf-item-t">{betreffAnzeige(k.betreff)}</b>
                 {k.betrag > 0 && <ZahlBlock gross={euro(k.betrag)}
                   klein={k.menge ? `${zahlDe(k.menge)} ${k.einheit || ""}`.trim() : tt("geschätzt")} />}
               </div>
@@ -1012,8 +1012,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     onChange={(e) => setBegruendung({ ...begruendung, [k.ref]: e.target.value })} /></label>
                 <div className="fakt"><button className="btn-dark" data-anker="projekte.nachtrag-erfassen" onClick={() => erfassen(k)}><LinienIcon name="waage" size={16} />{tt("Als Nachtrag erfassen")}</button></div>
               </div>}
-            </div>))}
-          </div>
+            </div>)}
+          />
         </div>
       </section>}
 
@@ -1092,8 +1092,8 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                       état (nachtrag.js:155 cite déjà cette table). */}
                   <span className={"kf-chip " + (STATUS_CHIP[n.status] || "grau")}>
                     {tt(NACHTRAG_STATUS_WORT[n.status] || n.status)}</span>
-                  <b className="kf-item-t">{n.betreff}</b>
-                  <ZahlBlock gross={euro(n.betrag)}
+                  <b className="kf-item-t">{betreffAnzeige(n.betreff)}</b>
+                  <ZahlBlock gross={+n.betrag > 0 ? euro(n.betrag) : tt("Betrag fehlt")}
                     klein={n.menge > 0 ? `${zahlDe(n.menge)} ${n.einheit || ""}`.trim() : undefined} />{/* audit 10.11 (ln m3) : le type se lit une fois, juste dessous */}
                 </div>
                 <div className="kf-item-z">

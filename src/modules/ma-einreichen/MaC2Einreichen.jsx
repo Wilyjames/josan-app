@@ -53,7 +53,7 @@ export function C2Menu({ onAktion, nurLesen = false }) { useC2Escape(onAktion);
               </span>
               <span>
                 <b>Krank&shy;meldung</b>
-                <small>{"an " + krankEmpfaengerText()}</small>
+                <small>Geht sofort ans Büro</small>
               </span>
             </button>
             <button className="mx-c2-ok" onClick={(e) => tippe(e, onAktion)} data-a="w-form" data-v="urlaub">

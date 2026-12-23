@@ -11,7 +11,7 @@
 //  Il ne s'affiche QUE s'il y a quelque chose à dire. Un bandeau permanent
 //  finit par ne plus être lu.
 // ============================================================
-import { klartextBreit } from "../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
+import { klartextBreit } from "../lib/klartextBreit.js"; import { offHoeheFolgen } from "../lib/offLeisteHoehe.js"; import { useEffect, useRef, useState } from "react"; import { abgelehntGrundAn, abgelehntUrsache } from "../lib/abgelehntGrund.js";
 import { tt } from "../i18n.js";
 import { rejeuRecul } from "../lib/rejeuRecul.js";   // LENTEUR 06.11 : le rejeu automatique recule quand le serveur ne répond plus
 import { C } from "../styles.js";
@@ -225,6 +225,7 @@ export default function OfflineLeiste({ nurLesen = false } = {}) {
       clearInterval(autoTimer);
     };
   }, []);
+  useEffect(() => { offHoeheFolgen(); }); useEffect(() => () => { setTimeout(offHoeheFolgen, 0); }, []);   // MA-TELEFON 23.12 : la hauteur du bandeau, pour que l'en-tête et « Zurück » restent visibles dessous
 
   if (modus() !== "team") return null;
   const fehltGeteilt = ohneProfil() ? { lesefehler: [], eingeschraenkt: [] } : quelleFehltGeteilt(quelleFehlt, akteurRollen(verlaufAkteur()));   /* HOTFIX 10.11 (Profil wählen) : ohne gewähltes Profil kein Urteil — die Rechte fehlen noch, und vor dem Profil gefallene Lesungen werden beim Profil neu gelesen (lib/leseFehlerProfil.js) */ const fehltHinweis = fehltGeteilt.lesefehler.length > 0 ? (   // K4-NOTATION-BAU : « Lesefehler » nur für wen GANZ lesen darf (Lesezeile der Matrix) — die Zeile hätte kommen müssen

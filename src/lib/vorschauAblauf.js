@@ -644,7 +644,16 @@ export function ablaufVorschau({
     }
     // ③ LES TITRES.
     if (Array.isArray(qualis)) {
-      stuecke.push(...scheineJeStueck(qualis, person.name, person.maId, person.schichten));
+      // A3 23.12.2026 : le même papier vit aux deux endroits (Dokumente et `state:qualis`,
+      // `nachweisSicht`). Un papier = UN dossier : le document fait foi, ses Schichten s'unissent.
+      for (const schein of scheineJeStueck(qualis, person.name, person.maId, person.schichten)) {
+        const quelle = qualis.find((q) => q && text(q.id) === schein.dokumentId);
+        const gleich = stuecke.find((d) => d.quelle === STUECK_QUELLE.DOKUMENT
+          && ((quelle && quelle.ausDokument && text(quelle.ausDokument) === d.dokumentId)
+            || (d.gueltigBis === schein.gueltigBis && namensSchluessel(d.name) === namensSchluessel(schein.name))));
+        if (!gleich) { stuecke.push(schein); continue; }
+        for (const s of schein.schichten) if (!gleich.schichten.some((x) => x.einsatzId === s.einsatzId)) gleich.schichten.push(s);
+      }
     } else {
       stummMerken(STUECK_QUELLE.SCHEIN, person);
     }

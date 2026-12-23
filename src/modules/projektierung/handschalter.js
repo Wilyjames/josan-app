@@ -131,12 +131,14 @@ export function handschalterPlan(modell, plan, eingaben, { haus, einschaltstelle
     const kmKlein = Math.min(b.links.km, b.rechts.km);
     const kmGross = Math.max(b.links.km, b.rechts.km);
     const absteigend = b.links.km > b.rechts.km;
-    const zWahl = e.zentraleKm && zahl(e.zentraleKm[blatt]) ? e.zentraleKm[blatt] : null;
+    const zWahl = e.zentraleKm && zahl(e.zentraleKm[blatt]) ? e.zentraleKm[blatt] : zahl(b.zentraleKm) ? b.zentraleKm : null;
     const zentraleKm = zWahl ?? rund3((kmKlein + kmGross) / 2);
     if (zWahl == null) hinweise.push({ code: "hs_zentrale_km_angenommen", blatt, km: zentraleKm });
     else if (zWahl < kmKlein || zWahl > kmGross) hinweise.push({ code: "hs_zentrale_ausserhalb_warnbereich", blatt, km: zWahl });
     const wahl = e.richtungen && ["A", "B", "beide"].includes(e.richtungen[blatt]) ? e.richtungen[blatt] : null;
     if (!wahl) hinweise.push({ code: "hs_fahrtrichtung_pruefen", blatt });
+    // Un seul sens choisi : cette page compte un poste, la feuille et le personnel gardent les deux côtés. Dit, jamais tu.
+    else if (wahl !== "beide" && !td) hinweise.push({ code: "hs_nur_eine_richtung", blatt, richtung: wahl });
     const verbindung = VERBINDUNG.includes(e.verbindung) ? e.verbindung : null;
     const eigene = [];
 

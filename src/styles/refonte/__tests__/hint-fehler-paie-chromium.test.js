@@ -421,12 +421,12 @@ const RECENSEMENT = [   // controlling.js:28-34 : chaque racine, ses points de d
 // Le Lohn (refonte/lohn.js:4-8) : ses quatre racines, et ce qu'on y trouve.
 const LOHN = [
   { name: ".rf-lohn-auto (LohnBereich.jsx, racine lohnauto)", starts: [`${LB}#default`], marken: ["data-rf-form"],
-    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, MA_ROT, FPA_ROT, LAT_KR_ROT, `${VBU}:38`, ZF, ...[196, 267].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
-      "src/modules/lohn/components/NachweisTab.jsx:554", "src/modules/lohn/components/NachweisTab.jsx:561", "src/modules/lohn/components/KlaerungTab.jsx:243", "src/modules/lohn/components/KlaerungTab.jsx:313",
-      "src/modules/lohn/einstellungen/LohnEinstellungen.jsx:142", "src/modules/lohn/components/AzkEinstellungen.jsx:152", `${ZS}:96`, "src/modules/lohn/components/LohnabzuegeTab.jsx:473"] },
+    rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, MA_ROT, FPA_ROT, LAT_KR_ROT, `${VBU}:38`, ZF, ...[197, 268].map((z) => `src/modules/lohn/components/BueroPersonal.jsx:${z}`), "src/modules/lohn/components/NachweisTab.jsx:331", "src/modules/lohn/components/NachweisTab.jsx:511",
+      "src/modules/lohn/components/NachweisTab.jsx:554", "src/modules/lohn/components/NachweisTab.jsx:561", "src/modules/lohn/components/KlaerungTab.jsx:244", "src/modules/lohn/components/KlaerungTab.jsx:314",
+      ...[90, 144].map((z) => `src/modules/lohn/einstellungen/LohnEinstellungen.jsx:${z}`), ...[97, 153].map((z) => `src/modules/lohn/components/AzkEinstellungen.jsx:${z}`) /* P7-LOHN 23.12 : + 90 et 97, le refus d'enregistrer se dit sur place */, `${ZS}:96`, "src/modules/lohn/components/LohnabzuegeTab.jsx:473"] },
   { name: ".rf-lohn-monat (LohnBereich.jsx#MonatTab, App.jsx#LohnMonatView)", starts: [`${LB}#MonatTab`, `${APP}#LohnMonatView`], marken: [], rot: [`${LB}:${LBN.sperreRot}`, `${LB}:${LBN.klaerungRot}`, MA_ROT, ZF, "src/modules/lohn/components/ZuschlagRegelZusatz.jsx:85"] },
   { name: ".rf-lohnabr (App.jsx:13884)", starts: [`${APP}#LohnView`], marken: [], rot: [] },
-  { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, "src/modules/lohn/components/VwsZeileEingabe.jsx:57"] },
+  { name: "div.rf-lohn-zustaendig-loehne ~ (App.jsx:14246)", starts: [`${APP}#LohnSaetzeView`], marken: [], rot: [ZF, "src/modules/lohn/components/VwsZeileEingabe.jsx:57", "src/modules/lohn/components/DatevPnrUebernahme.jsx:62"] },
 ];
 // Les racines d'AUTRES feuilles dont la note bat la règle Lohn (spécificité ≥ (0,3,0), sans exclure .rot) : aucune ne vit sous le Lohn.
 const FREMDE_WURZELN = ["co-finanzen", "co-monat", "wis", "ko-schirm", "aufg", "rf-komm", "rf-log", "rf-personal-root", "rf-personal-med", "mat-mod", "mat-verf", "rf-kraft", "diagnose", "rf-verwaltung-konto", "rf-verwaltung-speicher", "ln-mgmt", "stamm-schirm"];

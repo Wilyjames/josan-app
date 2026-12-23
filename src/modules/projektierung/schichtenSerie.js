@@ -14,7 +14,7 @@
 //  a déjà une Schicht, ou quand sa semaine n'existe pas (encore) au Wochenplan
 //  — il reste affiché, avec sa raison.
 //  La présélection suit le plan : « täglich / jeweils … » de tel jour à tel
-//  jour coche ces jours-là ; sinon rien n'est coché d'avance.
+//  jour coche ces jours-là (« werktags » : sans le dimanche) ; sinon rien n'est coché d'avance.
 //
 //  Pur : aucune écriture ici. L'écran passe chaque mutateur à `updateWeek`.
 //  Banc : __tests__/schichtenSerie.test.js
@@ -22,11 +22,11 @@
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { tagPlus } from "./meldungen.js";
 import { abgleichKw } from "./besetzungAbgleich.js";
-import { kastenAusPlan } from "./wochenplan.js";
+import { inGeltung, kastenAusPlan } from "./wochenplan.js";
 
 /** Au plus tant de jours offerts d'un coup : la liste reste lisible sur un téléphone. */
 export const SERIE_MAX_TAGE = 62;
-export const SERIE_GRUND = Object.freeze({ SCHON: "serie_schon_angelegt", WOCHE: "anlegen_woche_fehlt" });
+export const SERIE_GRUND = Object.freeze({ SCHON: "serie_schon_angelegt", WOCHE: "anlegen_woche_fehlt", GELTUNG: "anlegen_teils_ausserhalb" });
 
 const ISO_TAG = /^\d{4}-\d{2}-\d{2}$/;
 const istTag = (v) => typeof v === "string" && ISO_TAG.test(v);
@@ -66,15 +66,16 @@ export function serieTage({ soll, zeiten = null, heute, weeks = [], belegt = [] 
   if (von > bis) return { ...leer, von, bis, quelle: ausPlan ? "arbeitszeit" : "gueltigkeit" };
   const taeglich = fenster.filter((f) => f.art === "taeglich");
   const schon = new Set(belegt);
+  const uhrzeit = (soll.arbeitszeit && soll.arbeitszeit.uhrzeit) || "";
   const tage = [];
   let gekuerzt = false;
   for (let datum = von; datum <= bis; datum = tagPlus(datum, 1)) {
     if (tage.length >= SERIE_MAX_TAGE) { gekuerzt = true; break; }
     const ort = wocheVon(weeks, datum);
-    const grund = schon.has(datum) ? SERIE_GRUND.SCHON : !ort ? SERIE_GRUND.WOCHE : null;
+    const grund = schon.has(datum) ? SERIE_GRUND.SCHON : !ort ? SERIE_GRUND.WOCHE : !inGeltung(g, datum, uhrzeit) ? SERIE_GRUND.GELTUNG : null;
     tage.push({
       datum, wt: wochentag(datum), kw: abgleichKw(datum), weekTag: ort ? ort.weekTag : null, tag: ort ? ort.tag : null, grund,
-      vorwahl: !grund && taeglich.some((f) => datum >= f.vonTag && datum <= f.bisTag),
+      vorwahl: !grund && taeglich.some((f) => datum >= f.vonTag && datum <= f.bisTag && !(f.werktags && wochentag(datum) === 6)),
     });
   }
   return { von, bis, gekuerzt, quelle: ausPlan ? "arbeitszeit" : "gueltigkeit", tage };
@@ -98,6 +99,7 @@ export function serieAusPlan({ soll, tage, heute = null, weeks = [], darf = fals
   const uebersprungen = [];
   for (const datum of gewaehlt) {
     if (soll.geltung && (datum < soll.geltung.von || datum > soll.geltung.bis)) { uebersprungen.push({ datum, grund: "anlegen_ausserhalb_geltung" }); continue; }
+    if (!inGeltung(soll.geltung, datum, (soll.arbeitszeit && soll.arbeitszeit.uhrzeit) || "")) { uebersprungen.push({ datum, grund: SERIE_GRUND.GELTUNG }); continue; }
     if (heute && datum < heute) { uebersprungen.push({ datum, grund: "anlegen_vergangen" }); continue; }
     if (schon.has(datum)) { uebersprungen.push({ datum, grund: SERIE_GRUND.SCHON }); continue; }
     const ort = wocheVon(weeks, datum);

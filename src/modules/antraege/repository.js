@@ -872,7 +872,7 @@ const kv = {
     //  mois ne porte RIEN, on refuse au lieu d'écrire une coupe de 0 € — un
     //  « 0 € abgezogen » dans le magasin ferait croire à un remboursement.
     // ------------------------------------------------------------
-    const kappe = abzugKappung({ rest: gewuenscht, verfuegbar });
+    const kappe = abzugKappung({ rest: gewuenscht, verfuegbar: typeof verfuegbar === "function" ? verfuegbar(lohnMonat) : verfuegbar });   // P7-LOHN 23.12 (lohn:vorschuss_grenze_monat_1223) : la fonction reçoit le mois qui porte la coupe
     if (kappe.gekappt && kappe.betrag <= 0)
       throw new Error(kappe.grund);
     const abzugBetrag = kappe.betrag;

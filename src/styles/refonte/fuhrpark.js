@@ -58,6 +58,14 @@ ${k(".kf-liste")}{gap:0;max-height:none;overflow:visible;padding-right:0}${k(".k
 ${k(".sec>.sec-b>.kf-liste")}{margin-left:-18px;margin-right:-18px}
 ${k(".kf-item:not(.rf-fuhrpark-form)")}{background:transparent;box-shadow:none;border-style:solid;border-width:1px 0 0 3px;border-top-color:var(--linie-weich);border-radius:0;padding:12px 18px 12px 15px;margin:0;gap:6px}
 ${k(".kf-item:not(.rf-fuhrpark-form):last-child")}{border-bottom:1px solid var(--linie-weich)}
+/* 23.12 · CSS-BUERO : « Verbunden » flottait seul à droite, une ligne sous « Bearbeiten » et « Löschen ». Les trois gestes sur UNE ligne ; le volet ouvert prend sa largeur entière. */
+@media (min-width:621px){
+ ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)")}{display:flex;flex-flow:row wrap;align-items:flex-start}
+ ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)>*")}{flex:1 1 100%;min-width:0}
+ ${k(".kf-item:not(.rf-fuhrpark-form):has(>.vb-leiste)>.kf-lt-akt")}{flex:0 0 auto}
+ ${k(".kf-item:not(.rf-fuhrpark-form)>.vb-leiste")}{flex:1 1 0;margin:0;justify-content:flex-start}
+ ${k(".kf-item:not(.rf-fuhrpark-form)>.vb-leiste:has(>:nth-child(2))")}{flex:1 1 100%;flex-direction:column;align-items:flex-start;gap:8px}
+}
 ${k(".kf-item.orange:not(.rf-fuhrpark-form)")}{background:var(--rf-fp-offen)}
 ${k(".kf-item.klickbar:hover,.kf-item.klickbar:focus-visible")}{background:var(--rf-fp-papier);box-shadow:none;transform:none}
 ${k(".kf-item-t")}{font-weight:650;color:var(--tinte)}
@@ -86,6 +94,7 @@ ${k(".btn-prim")}{background:var(--akzent);background-image:none;border:1px soli
 ${k(".btn-prim:hover:not(:disabled)")}{background:color-mix(in srgb,var(--akzent) 88%,var(--tinte));transform:none;box-shadow:none}
 ${k(".kf-item .btn-ghost.sm,.kf-item .btn-prim,.kf-item+.kf-lt-akt .btn-ghost,.kf-item+.kf-lt-akt .btn-prim")}{border-radius:8px;font-size:12px}
 ${k(".linkbtn:not(.del)")}{color:var(--rf-fp-gold-tx)}
+${k(".kf-hinweis .linkbtn:not(.del)")}{color:var(--tinte)}
 
 /* == onglets (.seg sur papier) == */
 ${k(".seg2")}{background:var(--rf-fp-papier);border:1px solid var(--linie);border-radius:10px;padding:3px;gap:2px;box-shadow:none}
@@ -174,6 +183,12 @@ ${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{margin:0;border:0
 ${k(".kf-lt-betraege>.kf-lt-b:first-child")}{border-left:0}
 @media (max-width:640px){
  ${k(".kf-lt-betraege>.kf-lt-b,.kf-lt-betraege>.kf-lt-b.frei")}{flex:1 1 calc(50% - 1px);border-left:0;border-top:1px solid var(--linie-weich)}
+}
+/* CSS-TELEFON 23.12 : « Bedarf · Wochenrückblick » collait au bord de la carte, la case « nur offene » flottait au-dessus de son mot */
+@media (max-width:760px){
+ .rf-fuhrpark-bedarf .sec-h>[role=tablist]{display:flex;gap:.5rem;flex:1 1 100%}
+ .rf-fuhrpark-bedarf .sec-h>[role=tablist]>button{margin:0}
+ .rf-fuhrpark-bedarf .sec-h>.lbl{display:inline-flex;flex-direction:row;align-items:center;gap:.5rem;min-height:var(--tap)}
 }
 /* ---- fin ANKER-css-seite-fuhrpark ---- */
 `;

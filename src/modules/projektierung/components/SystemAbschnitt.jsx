@@ -12,6 +12,7 @@
 import { tt } from "../../../i18n.js";
 import { GRENZEN_FELDER, HAUS_PROFILE, PROFILE, QUELLEN, STANDARD_PROFIL, profilVon, stueckliste } from "../systeme.js";
 import { einschaltstellenVon } from "../weichen.js";
+import { zentraleKmFuer } from "../zentraleKm.js";
 import { kmText } from "../schema.js";
 import { GRENZE_WORT } from "../hinweisTextSysteme.js";
 import { TextFeld, ZahlFeld } from "./felder.jsx";
@@ -24,7 +25,7 @@ const EINSCHALTUNG_WORT = { handschalter: "HFE – Handschalter (Sicherungsposte
 function listeMitFahrwegen(b, i, profil, optionen, werte) {
   const extra = einschaltstellenVon(b, i, optionen.handschalter, { werte }).punkte;
   if (!extra.length || !b.stueckliste || !profil) return b.stueckliste;
-  const r = stueckliste(b, profil, { abstandM: b.stueckliste.warngeber.abstandM, detektor: optionen.systemDetektor, zentraleKm: optionen.zentraleKm, ausschaltstellen: optionen.ausschaltstellen, zusatzEinschaltstellen: extra });
+  const r = stueckliste(b, profil, { abstandM: b.stueckliste.warngeber.abstandM, detektor: optionen.systemDetektor, zentraleKm: zentraleKmFuer(optionen, i).km, ausschaltstellen: optionen.ausschaltstellen, zusatzEinschaltstellen: extra });
   return r.fehler ? b.stueckliste : r;
 }
 const stueck = (v) => (v == null ? "—" : String(v));
@@ -82,7 +83,7 @@ export default function SystemAbschnitt({ plan, optionen: optionenRoh, setzen, g
                     {s.warngeber.nachAufstellregel != null && s.warngeber.nachAufstellregel !== s.warngeber.gesamt ? <>{" · "}{tt("nach Aufstellregel der DB")} {s.warngeber.nachAufstellregel}</> : null}</td></tr>
                 {s.einschaltstellen.map((e) => (
                   <tr key={`${e.seite}_${e.fahrweg || ""}`}><td>{tt("Einschaltstelle")} {tt(SEITE_WORT[e.seite])}{e.fahrweg ? ` · ${e.gleis || e.fahrweg}` : ""}</td><td className="r tnum b">1</td>
-                    <td className="fns">{e.km != null ? <>km {kmText(e.km)}</> : "—"}{e.entfernungZurZentraleM != null ? <>{" · "}{tt("bis zur Zentrale")} {Math.round(e.entfernungZurZentraleM)} m</> : null}</td></tr>))}
+                    <td className="fns">{e.km != null ? <>km {kmText(e.km)}</> : "—"}{e.entfernungZurZentraleM != null ? <>{" · "}{tt(e.entfernungHoechstens ? "bis zur Zentrale höchstens" : "bis zur Zentrale")} {Math.round(e.entfernungZurZentraleM)} m</> : null}</td></tr>))}
                 {s.handschalter > 0 && <tr><td>{tt("Handschalter")}</td><td className="r tnum b">{stueck(s.handschalter)}</td><td /></tr>}
                 {s.handschalter > 0 && <tr><td>{tt("Sicherungsposten mit Handschalter (ZFS)")}</td><td className="r tnum b">{stueck(s.handschalter)}</td><td className="fns">{tt("je Einschaltstelle ein Posten")}</td></tr>}
                 {b.einschaltArt === "technisch" && <tr><td>{tt("Zugdetektoren")}</td><td className="r tnum b">{stueck(s.detektoren)}</td><td className="fns">{s.detektor || tt("Zugdetektor nicht gewählt")}</td></tr>}

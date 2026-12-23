@@ -246,4 +246,13 @@ fieldset.diagnose .dg-mono{overflow-wrap:break-word;min-width:0}
 .konto-schirm.rf-verwaltung-konto>.zentrale{column-span:all}
 .konto-schirm.rf-verwaltung-konto>.sec{break-inside:avoid;display:block;width:100%;margin-top:0;margin-bottom:var(--sp-5)}
 }
+/* 23.12.2026 · CSS-BUERO : Büro-Personal (Stammdaten et Lohn). « Bearbeiten » était coupé au bord droit (« Bearb ») à 1440 :
+   les marges se resserrent, une longue adresse passe à la ligne, et le geste reste collé au bord droit quand la fenêtre est plus étroite. */
+@media (min-width:621px){
+ .shell .stamm-schirm .lbl>.inp{margin-top:5px}/* le nom du champ collait à son cadre (Parameter, Soziale Medien) */
+ .shell .tbl.tbl-karten:has(>tbody>tr[data-buero-key]) :is(th,td){padding-left:7px;padding-right:7px}
+ .shell .tbl.tbl-karten>tbody>tr[data-buero-key]>td:first-child{overflow-wrap:anywhere;min-width:150px}
+ .shell .tbl.tbl-karten>tbody>tr[data-buero-key]>td:last-child{position:sticky;right:0;z-index:1;background:var(--tbl-grund,var(--flaeche));white-space:nowrap;text-align:right}
+ .shell .tbl.tbl-karten>tbody>tr[data-buero-key]:nth-child(even)>td:last-child{background:var(--tbl-grund-zebra,var(--flaeche))}
+}
 `;
