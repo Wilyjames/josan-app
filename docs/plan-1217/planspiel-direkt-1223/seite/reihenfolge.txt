@@ -104,6 +104,8 @@ teile/e1-direkt.js
 weg.js
 haus-takt.js
 motoren-vorn.js
+empfohlen.js
+eine-antwort.js
 empfang.js
 blatt.js
 ende.js
