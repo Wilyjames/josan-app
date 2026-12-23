@@ -5,7 +5,7 @@
 //  (host/konzeptInverseModell1221.js, moteurs existants). La fragilité marque la ville (host/krisenStadt1221.js : le lieu
 //  « Der Zwilling » et les Baustellen qui tiennent à une seule personne, « Einzelpunkt · Probe »). Rien n'est écrit en base.
 // ============================================================
-import { lazy, Suspense, useState } from "react";
+import { Suspense, useState } from "react"; import { faul } from "../../../components/FaulerBildschirm.jsx";
 import { appStand } from "../../v2/anschluss/appStand.js";
 import { betragRolle } from "../../v2/ansicht/inverse/reelSchalter.js";
 import { fristenEchtLesen } from "../../v2/ansicht/fristen/fristenEcht.js";
@@ -15,7 +15,7 @@ import { stadtHalten, stadtLeeren, stadtMarke, stadtZeigen } from "./krisenStadt
 import { INVERSE_ORT } from "./konzeptInverse1221.js";
 import { planKonzeptAn } from "./plan1222/tor.js";
 
-const Zwilling = lazy(() => import("./plan1222/optimum/Zwilling.jsx"));   // PLAN 22.12 (clé planspiel:plan_konzept_1222 ; AUS : jamais chargé)
+const Zwilling = faul(() => import("./plan1222/optimum/Zwilling.jsx"), { still: true });   // PLAN 22.12 (clé planspiel:plan_konzept_1222 ; AUS : jamais chargé)
 
 const CSS = `
 .pki{display:flex;flex-direction:column;gap:.75rem;margin-top:1rem;padding:.75rem;border:1px solid var(--ps-rand,#1D3549);border-radius:1rem;background:var(--pl-glas,rgba(7,16,24,.72));color:var(--tinte,#F2F7FA)}
