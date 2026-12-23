@@ -811,3 +811,8 @@ Clés de production, données inventées, filtre 672000 posé pour M1/M2.
 - **Ordre de pose : Z0 d'abord dans l'app, puis 20261223674000.** Un onglet resté ouvert sur l'ancienne version compterait encore de travers.
 - **Anciens faux faits** : d'après Z0, ils ne partent que si le compte qui les a publiés rouvre l'app. Pas rejoué ; le nettoyage de P1 reste utile.
 - Non fait : l'enregistrement d'une Schulung ou d'un congé, à l'écran, par un profil sans le droit.
+
+### Suite de 459495a0c19 et 20261223674000 (24.12., 01:40) : BON
+- **Une Einsatzleitung ne ferme pas un vrai cas** : file remplie par Geschäftsführung et Verwaltung (161 faits, vrais manques médicaux compris) ; Teamleiter, Einsatzleitung, QM, LN-Beauftragte et Lohn l'ouvrent chacun seul : 0 fermé, 0 nouveau, 0 changé.
+- **Enregistrer sans le droit, masque posé** : Lohn, page Urlaub, « bearbeiten », « Speichern » : seul `urlaubKonto` change ; les vrais noms des types et les 31 documents restent. « Pflichtuntersuchung » n'entre jamais dans la base.
+- QM ouvre Dokumente, Schulungen, Urlaub sans aucun bouton pour écrire ; rien ne s'écrit. Teamleiter et Einsatzleitung n'ont pas d'écran pour créer une Schulung ; « Genehmigen » sur un Antrag n'a rien écrit dans state:verwaltung.
