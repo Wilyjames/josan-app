@@ -57,12 +57,12 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   const eins = q => (q.fall ? 'f' + q.fall : q.ding ? 'd' + q.ding : q.art + '|' + q.t + '|' + q.u), zusammen = (neu, alt) => { const da = new Set(neu.map(eins)); return [...neu, ...(alt || []).filter(q => !da.has(eins(q)))].slice(0, 400); };
   /* Beim Öffnen: was seit deinem letzten Besuch auf diesem Gerät im Verlauf dazukam. Gemerkt wird nur die Uhrzeit der letzten Lesung, die du gesehen hast. */
   const BESUCH = 'ps-zuletzt', seitBesuch = () => { let t = null; try { t = K.ms(localStorage.getItem(BESUCH)); } catch (e) { /* ohne Speicher: keine Liste */ } if (t == null || !NE) return null; const l = FAKT.map(faktA).filter(f => f.ms > t).reverse().map(f => ({ art: 'eintrag', t: f.l, u: f.z, k: f.ort })); return l.length ? { l, hell: [], zahl: [] } : null; };
-  ICH.addEventListener('pagehide', () => { if (!NE || BALD) return; try { localStorage.setItem(BESUCH, new Date(K.ms(M.gelesen)).toISOString()); } catch (e) { /* ohne Speicher: nichts zu merken */ } });
+  ICH.addEventListener('pagehide', () => { if (!NE || REST.wird) return; try { localStorage.setItem(BESUCH, new Date(K.ms(M.gelesen)).toISOString()); } catch (e) { /* ohne Speicher: nichts zu merken */ } });
   /* Für die Reise in den neuen Rahmen: Von den Einträgen braucht der Vergleich nur die Schlüssel und die jüngste Zeit. Tausende einzelne Gegenstände zu kopieren hielt den Tausch auf. */
   const TR = '\u0001', leicht = a => (a && Array.isArray(a.fakt) ? { ...a, fakt: { n: a.fakt.length, ms: a.fakt.reduce((m, f) => Math.max(m, f.ms), 0), k: a.fakt.map(f => f.k).join(TR) } } : a), schwer = a => (a && a.fakt && !Array.isArray(a.fakt) ? { ...a, fakt: a.fakt.n ? a.fakt.k.split(TR).map(k => ({ k, ms: a.fakt.ms })) : [] } : a);
   function abdruck() {
     const z = r => r.map(q => { const n = { ok: 0, w: 0, x: 0, s: 0 }; for (const d of q[3]) n[OBJ[d].z] = (n[OBJ[d].z] || 0) + 1; return n.ok + '.' + n.w + '.' + n.x + '.' + n.s; }).join('/');
-    const a = { bald: BALD, ohneV: !NE, gelesen: K.ms(M.gelesen), fall: {}, haus: {}, ding: {}, fakt: NE ? FAKT.map(faktA) : [], zahl: {} };
+    const a = { bald: !!REST.wird, ohneV: !NE, gelesen: K.ms(M.gelesen), fall: {}, haus: {}, ding: {}, fakt: NE ? FAKT.map(faktA) : [], zahl: {} };
     if (ohneFaelle()) a.fall = null; else for (const f of FALL) a.fall[f.id] = { n: f.karte[0], z: f.z, w: f.wer, s: f.j + '/' + f.s.length, ort: ortRaus(f.f.b >= 0 ? 'bs.' + f.f.b : oid(f.ort)) };
     for (const h in HAUS) { if (HAUS[h].modul) continue; const k = ortRaus(/^(bs|ma)\./.test(h) ? h : HAUS[h].o); a.haus[k] = (a.haus[k] || '') + h.replace(/\.\d+$/, '') + ':' + z(HAUS[h].r) + ';'; }
     OBJ.forEach((o, i) => { const w = WOLIEGT.get(i); a.ding[SL.obj[i]] = { n: o.n, u: o.u, z: o.z, ort: ortRaus(w ? (/^(bs|ma)\./.test(w[0]) ? w[0] : HAUS[w[0]].o) : ''), i: SL.obj[i] }; });
@@ -82,7 +82,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   ['pointerdown', 'pointermove', 'click', 'wheel', 'keydown', 'input', 'touchmove', 'scroll'].forEach(n => ICH.addEventListener(n, e => { if (n !== 'pointermove' || e.buttons) { tasten = performance.now(); if (n !== 'scroll') BUEHNE.beruehrt = Date.now(); } }, { capture: true, passive: true }));
   const probe = () => S.modus === 2 || AN.zahl() + AN.geldZahl() > 0 || S.live || S.tour || S.bezug || S.auto || (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) || Object.values(S.ein || {}).some(e => Object.keys(e).length) || (typeof EINST !== 'undefined' && EINST.P && (Object.keys(EINST.P.w).length || Object.keys(EINST.P.ausf).length || EINST.P.fest.length));
   const wartJ = () => (typeof JOSANHIER !== 'undefined' ? JOSANHIER.wart() : '');
-  function frei() { if (!BALD && probe()) return 'probe'; /* beim Öffnen (BALD) läuft keine Probe: Der zweite Teil der Lesung darf in jedem Reiter kommen */ const a = document.activeElement; return ($('fenster').open && !wartJ() /* Josan hat gesagt, dass seine Antwort von selbst kommt: Dafür darf getauscht werden */) || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
+  function frei() { if (!REST.wird && probe()) return 'probe'; /* beim Öffnen (BALD) läuft keine Probe: Der zweite Teil der Lesung darf in jedem Reiter kommen */ const a = document.activeElement; return ($('fenster').open && !wartJ() /* Josan hat gesagt, dass seine Antwort von selbst kommt: Dafür darf getauscht werden */) || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
   /* ---------- Die App lädt sich für eine neue Fassung selbst neu (app: src/modules/pwa/rueckkehr.js) ----------
      Vorher fragt sie über die Bühne, ob hier gearbeitet wird: 'probe' = eine Simulation, eine Annahme, eine Führung läuft ; 'hand' = eben berührt. Nach 10 Minuten ohne Berührung hält auch eine vergessene Probe nichts mehr auf.
      Kommt das Neuladen, merkt sich die Seite im selben Tab, wo du stehst (Profil, Fall, Ansicht, Annahmen, Vollbild). Danach stellt gesten.js (zurueck) alles wieder hin. Schließt du das Planspiel selbst, wird nichts gemerkt. */
@@ -106,12 +106,12 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
   /* ---------- Das Band ---------- */
   const ZU = 'für dein Profil nicht sichtbar', fehlt = () => K.ohneNach(M.ng).filter(q => q.grund !== ZU), zuP = () => M.ng.filter(q => q.grund === ZU);   // kein Recht ist kein Ausfall: das Band warnt nur vor Ausfällen, das Fenster nennt beides
   /* Alles, was fehlt, ist schon unterwegs (erste Öffnung) */
-  const wird = () => { const F = fehlt(); return F.length > 0 && F.every(q => q.grund === 'wird gelesen'); };
+  const wird = () => { const F = fehlt(); return !RESTFEHLT() && F.length > 0 && F.every(q => q.grund === 'wird gelesen'); };
   let LAUFT = 0;   // seit wann die App liest: Dauert es länger (langsames Gerät), sagt das Band es, auch wenn alles schon da ist
   const NEUMAX = 99;   // eine große Zahl sagt niemandem etwas: Dann steht dort „Neues ansehen“
   const zbandAlt = zband; zband = function () {
     const b = $('zband'); if (!b) return; if (S.live && S.live.aus) { b._h = ''; return zbandAlt(); }   // die Probe „Verbindung trennen“ behält ihr eigenes Band
-    const l = K.lage(M), F = fehlt(), n = F.length, nr = K.nach(M.ng).length, da = NEUES && !BALD && probe(), w = WAS && !WAS.gesehen && WAS.l.length;
+    const l = K.lage(M), F = fehlt(), n = F.length, nr = K.nach(M.ng).length, da = NEUES && !REST.wird && probe(), w = WAS && !WAS.gesehen && WAS.l.length;
     /* EINE Zeile, oben im Kopf: „Live · Stand 09:25“. „Live“ steht nur in „Jetzt“ und nur, solange die App verbunden ist ; in den anderen Ansichten steht ihr Name. */
     const an = !ANSICHTW(), gut = l.k === 'direkt', um = K.stand(M.gelesen).replace(/(\d\d:\d\d):\d\d$/, '$1').replace(/\.\d{4}, /, '., ');   /* ohne Sekunden ; an einem anderen Tag mit Tag und Monat */
     /* Verbindung und Lesung sind zwei Dinge: „Live“ und gleich daneben, gleich groß, „vollständig gelesen“ oder „teilweise gelesen“. Grün ist der Punkt nur, wenn alles gelesen ist. */

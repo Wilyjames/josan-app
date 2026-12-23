@@ -7,7 +7,7 @@ const GROESSEN = NUR === '390' ? [[390, 844], [844, 390]] : [[820, 1180], [1024,
 const pruefe = (n, ok, m = '') => { erg.push([n, !!ok, m]); if (!ok) console.log('NICHT ERFÜLLT: ' + n + (m ? ' (' + m + ')' : '')); };
 const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' });
 for (const [w, h] of GROESSEN) {
-  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p0 = await c.newPage(), err = []; p0.on('pageerror', e => err.push(String(e).slice(0, 140)));
+  const c = await b.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 }), p0 = await c.newPage(), err = []; await p0.addInitScript(() => { window.KURZ_OFFEN = 1; });   /* alle Gruppen offen (kurz.js), wie in lib.mjs: Jeder Knopf muss mit dem Finger zu erreichen sein, auch der in einer Gruppe */ p0.on('pageerror', e => err.push(String(e).slice(0, 140)));
   const p = await oeffne(p0, f); await p.waitForFunction(alsFn('window.FERTIG===1'), null, { timeout: 90000 }); await p.waitForTimeout(500);
   ver = await p.evaluate(() => window.VERSION || ''); const cdp = await c.newCDPSession(p0);
   /* Während gerechnet wird, baut die Seite die Tafel neu, sobald ein Ergebnis da ist. Wer gerade drückt, behält seinen Knopf: Drücken, warten, bis Ergebnisse kommen, loslassen, und der Klick zählt. */
