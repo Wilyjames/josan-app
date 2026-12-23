@@ -2432,7 +2432,7 @@
     },
     {
       "ecran": "GfCockpit › gfkontrolle / gfsteuerung (GfKontrolle, GfLeitlinien)",
-      "ou": "src/modules/koordination/components/GfKontrolle.jsx:21",
+      "ou": "src/modules/koordination/components/GfKontrolle.jsx:22",
       "profils_vue": [
         "chefin"
       ]

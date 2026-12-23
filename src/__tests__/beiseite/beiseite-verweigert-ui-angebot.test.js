@@ -169,7 +169,7 @@ describe("② state:notifv2 — « Erinnerung » nur, wo der Server die Frist an
   });
   it("der Hook der Glocke reicht die markierte Liste (die fremde Box trägt schon `nurAnsicht`)", () => {
     const HOOK = readFileSync(fileURLToPath(new URL("../../modules/notifications/hooks.js", import.meta.url)), "utf8");
-    expect(HOOK).toContain("list: erinnerungMarkieren(q.data || [], who),");
+    expect(HOOK).toContain("list: erinnerungMarkieren(letzteMitfahrerAntwort(q.data || []), who),");
   });
 });
 

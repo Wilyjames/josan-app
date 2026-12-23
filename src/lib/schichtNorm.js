@@ -61,7 +61,7 @@ const FP_MERK=new Map();
 const fpFelder=(v)=>{const k=String(v??"");let r=FP_MERK.get(k);if(r)return r;
   r=fpAltAnkern(fpTeile(k));r[0]=normFeld("d",r[0]);r[2]=normFeld("b",r[2]);r[3]=normFeld("t",r[3]);
   if(FP_MERK.size>=4000)FP_MERK.clear();FP_MERK.set(k,r);return r;};
-export function gleicherFingerprint(a,b){
+export function gleicherFingerprint(a,b){ if(a===b)return true;   // C2-TEMPO 1223 : le même texte (le cas courant) — toute comparaison ci-dessous rendrait vrai
   const A=fpFelder(a),B=fpFelder(b);
   const gleich=(i,feld)=>feld==="f"?normFeld(feld,A[i])===normFeld(feld,B[i]):A[i]===B[i];
   if(!(gleich(0,"d")&&gleich(2,"b")&&gleich(3,"t")))return false; // 22.10.2026, ordre de Proprietaire (15 h 12, famille clause 553) : l'Uhrzeit (champ u, index 1) ne périme plus une confirmation — l'empreinte stockée la garde, la comparaison l'ignore.

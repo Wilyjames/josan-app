@@ -5,6 +5,7 @@ import { NAECHTE_VOLL_SCHALTER, ZEITRAUM_ZU_LANG, KEIN_PREIS_GEKUERZT } from "..
 import { tageZwischen, tageAnzahl, kandidatFehler } from "../entscheidung.js";
 import { naechteDesDossiers, anreiseVorabendNoetig } from "../planFreigabe.js";
 import { buchungsNaechte } from "../../../lib/zwilling/paar1215.js";
+import { haeuserInDerNaehe } from "../ukBedarf.js";
 import { machbarkeit } from "../../../lib/zwilling/machbarkeit.js";
 
 const stellen = (wert) => schalterLeserSetzen(() => (wert ? { [NAECHTE_VOLL_SCHALTER]: wert } : {}));
@@ -68,5 +69,14 @@ describe("AUS : hier, à l'identique", () => {
       expect(kandidatFehler({ mitarbeiterName: "MA-01", baustelle: "BS-Nord", von: "2027-01-04", bis: "2206-04-03" })).toBeNull();
     }
     stellen(null); expect(lauf("2028-02-07").naechteJeKopf).toBe(62); expect(feld(lauf("2028-02-07"), "pendeln", "erloes").wert).toBeGreaterThan(0);
+  });
+});
+
+describe("lits libres d'une maison (ukBedarf)", () => {
+  const haus = { id: "H1", name: "Haus A", plaetze: 1, status: "Aktiv", belegungen: [{ id: "b1", mitarbeiter: "MA-01", von: "2027-03-20", bis: "2027-03-31" }] };
+  const frei = () => haeuserInDerNaehe({ baustelle: "BS-Nord", von: "2027-01-04", bis: "2027-04-03", unterkuenfte: [haus] })[0].freiMin;
+  it("AN : une maison prise au 76e jour n'est plus dite libre ; AUS : comme hier", () => {
+    stellen("an"); expect(frei()).toBe(0);
+    stellen(null); expect(frei()).toBe(1);
   });
 });

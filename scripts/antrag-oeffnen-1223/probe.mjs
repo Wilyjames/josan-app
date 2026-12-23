@@ -2,7 +2,7 @@
 //  DIST=<dist> KARTE=<cles.tsv> BANK_TMP=<dossier> node scripts/antrag-oeffnen-1223/probe.mjs <sortie> <largeurs> <profils> [mot du bouton]
 import fs from "node:fs"; import path from "node:path";
 import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
-const [aus, breiten = "360", profile = "einsatzleiter", mot = "Antrag öffnen|Abwesenheit öffnen|Abwesenheit entscheiden"] = process.argv.slice(2); fs.mkdirSync(aus, { recursive: true });
+const [aus, breiten = "360", profile = "einsatzleiter", mot = "Antrag öffnen|Abwesenheit öffnen|Abwesenheit entscheiden|Anfrage öffnen"] = process.argv.slice(2); fs.mkdirSync(aus, { recursive: true });
 const bank = await bankStarten({ dist: process.env.DIST, bauen: false, karte: process.env.KARTE, an: ["zwilling:nach_planspiel_1223", "josan:zwilling_eins_1223", ...(process.env.AN || "").split(",").filter(Boolean)] }), raus = [];
 const auf = async (s) => { await s.geh("/mein_zwilling"); await s.ruhig(20000, 1200); await s.page.evaluate(() => { const k = document.querySelector('[data-geste="zn-alle"]'); if (k) k.click(); const d = document.querySelector('[data-anker="zn.themen"]'); if (d) d.open = true; }); await s.page.waitForTimeout(500); };
 for (const B of breiten.split(",").map(Number)) for (const drole of profile.split(",")) {

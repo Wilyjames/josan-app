@@ -13,8 +13,8 @@
 import { useEffect, useState } from "react";
 import { tor, leitstandPorten } from "../leitstand/laden.js";
 import { BEDINGUNGEN } from "../stundenKette.js";
-import { profilSollKarte } from "./sollZieleRein.js";
-export { profilSollKarte, bedingungSollKarte, profilZielStand, eineSeiteSollAn } from "./sollZieleRein.js";
+import { profilSollKarte, profilzielWirktAn } from "./sollZieleRein.js";
+export { PROFILZIEL_WIRKT, profilzielWirktAn, profilzielErlaubt, BEDINGUNG_OHNE_STUNDEN, sollHerkunftText, istStandard, profilSollKarte, bedingungSollKarte, profilZielStand, eineSeiteSollAn } from "./sollZieleRein.js";
 
 
 /** Les portes. `rpc` : bancs ; sinon supabase.rpc. */
@@ -51,13 +51,15 @@ export function bedingungEinheit(key) {
 }
 
 // ---- une lecture commune pour toutes les cartes de la matrice (15 profils, un seul appel) ----
-let cache = null;
+let cache = null, gelesen = null;
 const hoerer = new Set();
 export function profilSollNeu() { cache = null; for (const f of [...hoerer]) f(); }
 export function profilSollHolen(porten = sollZielePorten()) {
-  if (!cache) cache = porten.profilLesen().then(profilSollKarte).catch(() => new Map());
+  if (!cache) cache = porten.profilLesen().then(profilSollKarte).catch(() => new Map()).then((k) => { gelesen = k; return k; });
   return cache;
 }
+/** La dernière lecture, tout de suite (les calculs hors React) ; rien de lu : null, et la lecture part. Clé AUS : null, rien n'est lu. */
+export function profilSollStand() { if (!profilzielWirktAn()) return null; if (!cache) profilSollHolen(); return gelesen; }
 /** Le hook : Map « profil:ziel » → Soll ; `an` false : rien n'est lu (null). */
 export function useProfilSoll(an) {
   const [karte, setKarte] = useState(null);

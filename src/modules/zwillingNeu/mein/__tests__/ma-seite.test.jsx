@@ -20,7 +20,7 @@ describe("Mein digitaler Zwilling, Mitarbeiter (Z1)", () => {
     expect(mit({ "zwilling:nach_planspiel_1223": "an" })).not.toContain("ma-zwilling-neu");   // sans la carte de Heute : la vue d'hier
   });
   it("dieselbe Liste und dieselbe Zahl wie auf Heute; nie die eines anderen Kontos", () => {
-    standSetzen("ma-1", Z(7)); const h = mit(NEU); expect((h.match(/data-eintrag=/g) || []).length).toBe(5); expect(h).toContain("5 von 7"); expect((h.match(/data-art="haupt"/g) || []).length).toBe(1);
+    standSetzen("ma-1", Z(7)); const h = mit(NEU); expect((h.match(/data-eintrag=/g) || []).length).toBe(5); expect(h.replace(/<!-- -->/g, "")).toContain("Alle zeigen (7)"); expect((h.match(/data-art="haupt"/g) || []).length).toBe(1);
     standSetzen("ma-2", Z(3)); expect(mit(NEU)).not.toContain("data-eintrag"); expect(mit(NEU)).toContain("„Heute“ öffnen");
   });
   it("die Präsenz des Teams steht einmal da, auch wenn der Weg sie ebenfalls nennt", () => {
@@ -43,6 +43,12 @@ describe("Mein digitaler Zwilling, Mitarbeiter (Z1)", () => {
     const kette = (grund) => ({ bereiche: [{ bereich: "netz", titel: "Abläufe", lesbar: false, grund, faeden: [] }, { bereich: "antraege", titel: "Anträge", lesbar: true, faeden: [] }], brueche: [], zusammenfassung: { nichtLesbar: ["netz"] } });
     standSetzen("ma-1", Z(1)); const tor = (g) => renderToStaticMarkup(<MaSeiteTor kette={kette(g)} daten={{ weeks: [] }} meId="ma-1" name="Erika Beispiel" />);
     expect(tor("Abläufe: nie lesbar")).toContain("Gerade ist nichts in Arbeit."); expect(tor("42501")).toContain("Nichts in Arbeit, soweit gelesen.");
+  });
+  it("eine Zeile je Sache (Chef 23.12.): Titel und Frist; das Detail steht im Blatt; was nur informiert, ist zu und ganz unten", () => {
+    const z = { id: "s", g: 0, verb: "Schein erneuern", sub: "sonst fällt deine Schicht weg", due: "dringend" }, h = bild({ stand: { ...beiDirRechnen({ aufgaben: [z] }), nichtGelesen: ["Material"] }, bereiche: [{ faeden: [{ id: "f", am: "buero", titel: "Urlaub", detail: "", zustand: "beantragt" }] }], weiteres: () => null }).replace(/<!-- -->/g, "");
+    expect(h).toContain("Schein erneuern"); expect(h).toContain("dringend"); expect(h).not.toContain("sonst fällt deine Schicht weg"); expect(h).toContain("nicht alles gelesen");
+    expect(renderToStaticMarkup(<ZnGrosseKarte eintrag={{ id: "s", was: z.verb, wann: z.due, warumDu: z.sub, geste: "Öffnen", nurBekannt: true }} />)).toContain(z.sub);
+    expect(h).not.toMatch(/<details[^>]* open/); expect(h.indexOf("zn.ma.danach")).toBeLessThan(h.indexOf("zn.ma.buero")); expect(h).toMatch(/Was das Büro für dich macht<small>1</); expect(h.match(/zn\.(ma\.buero|ma\.ungelesen|weiteres)/g)).toHaveLength(3);
   });
   it("ohne gelesenen Plan keine leere Schichtliste", () => { expect(schichtenVon({}, "Erika Beispiel", "ma-1")).toBeNull(); expect(schichtenVon({ weeks: [] }, "Erika Beispiel", "ma-1")).toEqual([]); });
   it("nach 20 s ohne Antwort: « nicht gelesen » und die bisherige Ansicht, nie ein ewiges Lesen", () => {

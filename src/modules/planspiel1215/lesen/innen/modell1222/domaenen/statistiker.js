@@ -26,6 +26,25 @@ const kosten = (k, p) => objekt({
   fuenf: { getan: deDatum(p.datum) ? `Entstanden am ${deDatum(p.datum)}` : null, beweise: euro(p.betrag), fehlt: "Entscheidung über die Zuordnung" },
   gesten: [zielVon(p) !== "fehlt" && k.geste("uebernehmen", "Vorschlag übernehmen", "statzuord", { bereich: "kosten" }), k.geste("zuordnen", "Manuell zuordnen", "statzuord", { bereich: "kosten" })],
 });
+/** À partir de combien de coûts avec la MÊME proposition une seule carte les porte (relevé : 80 cartes sur 83 disaient la même phrase). */
+export const KOSTEN_GRUPPE = 4;
+const GRUPPE = Object.freeze({ alle: "auf alle Baustellen verteilen", keine: "nicht umlegen" });
+/** Les coûts à ranger : une carte chacun, sauf ceux qui portent tous la même proposition sans Baustelle ; ils tiennent en une carte, ligne par ligne. */
+function kostenKarten(k, l) {
+  const eigene = [], aus = [];
+  const je = Object.fromEntries(Object.keys(GRUPPE).map((z) => [z, l.filter((p) => zielVon(p) === z)]));
+  for (const p of l) if (!((je[zielVon(p)] || []).length >= KOSTEN_GRUPPE)) eigene.push(kosten(k, p));
+  for (const [z, x] of Object.entries(je)) {
+    if (x.length < KOSTEN_GRUPPE) continue;
+    const ohne = x.filter((p) => !euro(p.betrag)).length, summe = Math.round(x.reduce((s, p) => s + (euro(p.betrag) ? Number(p.betrag) : 0), 0) * 100) / 100;
+    aus.push(objekt({
+      id: `kosten-gruppe:${z}`, art: "beleg", name: `${x.length} Kosten ohne Baustelle`, stufe: "zuordnen", zustand: "offen", grund: [`Vorschlag für alle: ${GRUPPE[z]}`, `zusammen ${euro(summe)}`, ohne > 0 && `bei ${ohne} fehlt der Betrag`], verantwortlich: "Statistik und Rechnung", links: [],
+      bedingungen: [bedingung("entschieden", "Zuordnung entschieden", false), ...x.map((p) => bedingung(`k:${txt(p.id)}`, [txt(p.bezeichnung) || "Kosten", euro(p.betrag) || "Betrag fehlt", deDatum(p.datum)].filter(Boolean).join(", "), null))],
+      fuenf: { getan: `${x.length} Kosten eingetragen`, beweise: euro(summe), fehlt: "Entscheidung über die Zuordnung" }, gesten: [k.geste("uebernehmen", "Vorschläge ansehen und übernehmen", "statzuord", { bereich: "kosten" })],
+    }));
+  }
+  return [...aus, ...eigene];
+}
 function befund(k, b) {
   const f = isoTag(b.frist) || null, spaet = f && k.tag && f < k.tag;
   return objekt({
@@ -38,7 +57,8 @@ function befund(k, b) {
 export function modell(ein = {}) {
   const k = kontext(ein), K = k.lies("kostenOffen"), E = k.lies("ergebnisse"), B = k.lies("befunde");
   const objekte = [
-    ...liste(K).filter((p) => txt(p.id) && !PAIE.test(txt(p.bezeichnung))).map((p) => kosten(k, p)),
+    ...kostenKarten(k, liste(K).filter((p) => txt(p.id) && !PAIE.test(txt(p.bezeichnung)))),
+    k.q && k.q.kostenTeil === true && objekt({ id: "kosten:zu", art: "beleg", name: "Kosten aus der Verwaltung", stufe: "zuordnen", zustand: "ohne", grund: "Für dein Profil nicht freigegeben, sie fehlen in dieser Liste", links: [], bedingungen: [], fuenf: {}, gesten: [] }),
     ...liste(E).filter((e) => txt(e.baustelle)).map((e) => {
       const o = ergebnisObjekt(k, e);
       // une Baustelle aux coûts incomplets n'est pas « complète » : elle attend aussi une main

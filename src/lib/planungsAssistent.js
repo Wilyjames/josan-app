@@ -693,6 +693,9 @@ export function kandidatenBefund(week, tag, ctx = {}, { funktion = null, adresse
     // maintenant : ils sont TOUS proposés, et voici ceux qui sont derrière
     // faute de titre. L'écran nomme le rang, plus jamais une disparition.
     nachgereiht: { anzahl: nachgereihtNamen.length, namen: nachgereihtNamen },
+    // 23.12.2026, ordre du Chef (« sans la Sperre il ne doit y avoir aucun blocage ») : qui un BROUILLON ne propose pas.
+    // Un papier échu ou absent n'écarte plus (la porte a jugé les Sperren) ; seul reste qui n'a ni titre ni fonction.
+    ohneFunktion: nachgereihtNamen.filter((n) => ohneFunktionUndTitel(stand(n), maByName(sd, n), (ctx.tuerKontext || {}).maFunktionen, funktion)),
     // Aucun titre enregistré nulle part : on le dit, au lieu de laisser croire
     // que tout le monde est habilité.
     keinScheinHinterlegt: !!funktion && kandidaten.length > 0
@@ -779,3 +782,4 @@ export function naeheStufe(ctx, start, adresse) {
   return naehe(start, adresse).stufe;
 }
 import { arbzgZelle } from "../modules/assistent/arbzgZelle.js";   // FAUTE-A2-plan-05 : le même juge que l'écran et la porte (import en bas : les lignes du haut ne bougent pas)
+import { ohneFunktionUndTitel } from "../modules/verwaltung/sperreFrage1223.js";   // 23.12.2026 : un papier n'écarte que par une Sperre activée

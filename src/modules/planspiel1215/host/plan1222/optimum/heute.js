@@ -106,7 +106,7 @@ export function heuteRot(welt = {}, opt = {}) {
   for (const r of liste(nach.personal && nach.personal.ressourcen)) for (const [f, q] of Object.entries((r && r.eigenschaften && r.eigenschaften.funktionen) || {})) {
     const l = liste(q && q.gueltig).filter(istSegment), ende = l.length ? Math.max(...l.map((s) => s.bis)) : null;
     if (ende == null || ende <= jetzt || ende > bis) continue;
-    const danach = liste(nach.personal.zuteilungen).filter((z) => z.ressourceId === r.id && z.rolle === f && z.segment.bis > ende);
+    const danach = liste(nach.personal.zuteilungen).filter((z) => z.ressourceId === r.id && z.rolle === f && z.segment.bis > ende && !liste(q.offen).some((o) => istSegment(o) && o.von < z.segment.bis && o.bis > ende));   // `offen` : la porte reste ouverte, donc un rappel (Fristen), pas un rouge (23.12.)
     if (!danach.length) continue;                                   // personne n'en a besoin : pas un point d'aujourd'hui
     punkt({ id: `NACHWEIS|${r.id}|${f}`, art: "NACHWEIS", titel: "Nachweis läuft heute ab", text: `Der Nachweis für ${fn(f)} endet um ${wann(ende)}. Danach ${danach.length === 1 ? "ist 1 Schicht" : `sind ${danach.length} Schichten`} damit geplant.`, gruende: [{ code: "NACHWEIS_ENDE", text: "keine Gültigkeit danach gelesen" }],
       rotUm: ende, handelnBis: ende, engagementIds: [...new Set(danach.map((z) => z.engagementId))], minuten: danach.reduce((n, z) => { const e = alle.find((x) => x.engagementId === z.engagementId); return n + (e ? plaetze(e) * netto(e.segment) : 0); }, 0), personIds: [r.id], quelle: "Qualifikationen",

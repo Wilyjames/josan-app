@@ -10,7 +10,7 @@
    "id": "F1",
    "zeile": 620,
    "vorher": "import { globalDemoStatus } from \"../modules/demo/global.js\";",
-   "nachher": "import { globalDemoStatus } from \"../modules/demo/global.js\"; import EinsatzProjektChip from \"../modules/projekte/components/EinsatzProjektChip.jsx\"; import ProjektFacette from \"../modules/projekte/components/ProjektFacette.jsx\";   /* T51-W1 : ligne remplacée, App.jsx reste à 22520 */"
+   "nachher": "import { globalDemoStatus } from \"../modules/demo/global.js\"; import { planAusProjekt } from \"../modules/projekte/planFelder1223.js\"; import EinsatzProjektChip from \"../modules/projekte/components/EinsatzProjektChip.jsx\"; import ProjektFacette from \"../modules/projekte/components/ProjektFacette.jsx\";   /* T51-W1 : ligne remplacée, App.jsx reste à 22520 */"
   },
   {
    "id": "F3",
@@ -27,8 +27,8 @@
   {
    "id": "F2",
    "zeile": 10284,
-   "vorher": "              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,\"pnr\",v)}/></span>",
-   "nachher": "              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setDay(bi,d,\"pnr\",v)}/></span><EinsatzProjektChip block={b} d={d} drole={drole} tt={tt}/>"
+   "vorher": "              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setNummer(bi,d,\"pnr\",v)}/></span>",
+   "nachher": "              pruefen={()=>monatUrteil(d)} onCommit={(v)=>setNummer(bi,d,\"pnr\",v)}/></span><EinsatzProjektChip block={b} d={d} drole={drole} tt={tt}/>"
   },
   {
    "id": "F5",
