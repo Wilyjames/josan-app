@@ -3,5 +3,8 @@ import { montagVon } from '../kontext.js'
 import { kommtVon } from '../kommt/rechnen.js'
 export const teil = {
   name: 'kommt', braucht: ['EIN', 'HEUTEROT', 'OZ'], liefert: ['KOMMT'], tabellen: [],   // le plan et l'heure viennent d'EIN : ses tables sont dans `appstand` et `eingang`
-  async rechne(K) { return { KOMMT: kommtVon(K.EIN, K.HEUTEROT, { OZ: K.OZ, Z: await import('../../../v2/kern/zeit.js'), montagVon, montag: K.montag }) } },
+  async rechne(K) {
+    const [Z, LE] = await Promise.all([import('../../../v2/kern/zeit.js'), import('../../../planspiel1215/host/plan1222/simkern/lesen.js')])
+    return { KOMMT: kommtVon(K.EIN, K.HEUTEROT, { OZ: K.OZ, Z, LE, montagVon, montag: K.montag }) }
+  },
 }
