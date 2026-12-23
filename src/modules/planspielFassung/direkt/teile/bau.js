@@ -4,7 +4,7 @@
 // Un lieu qui ne se lit pas garde sa raison (`fehler`), les autres restent ; si aucun ne se lit, le Teil entier est en échec.
 // Une clé tombée (la copie de l'appareil) ne touche que les lieux qui en dépendent : ils gardent leur dernière bonne réponse avec `fehlt` (les mots) et `seit`
 // (l'heure de leur lecture), ou disent « nicht gelesen » (hilfe/luecke.js) ; ils sont relus dès que la clé revient.
-import { buendel, glockeTot, innenLeser, grundVon, GLEICHZEITIG } from "../hilfe/innenLauf.js";
+import { buendel, glockeTot, innenLeser, grundVon, GLEICHZEITIG, tankSelbst } from "../hilfe/innenLauf.js";
 import { zuLesen } from "../hilfe/orte.js";
 import { fallenFuer, gehalten, worteFuer, davorVon } from "../hilfe/luecke.js";
 import { gleicherWert } from "../vergleich.js";
@@ -15,6 +15,8 @@ export const DOMAENEN = ["wochenplan", "mitarbeiter", "baustelle", "fuhrpark", "
 export const PROFILE = ["einsatzleiter", "chefin", "projektmanager", "statistiker", "master", "teamleiter", "lnb", "verwaltung", "qm", "fuhrpark", "unterkunft", "fahrgemeinschaft", "material", "kraftstoff", "mitarbeiter", "lohn"];
 const ORTE = [...DOMAENEN.map((d) => [d, { domaene: d, ziel: null }]), ...PROFILE.map((p) => ["profil/" + p, { domaene: "profil", ziel: p }])];
 
+/** Les maisons dont les chiffres viennent des coûts de la Statistik (host/innenW3Lesen1222.js : ergebnisse, wirtschaft, kostenOffen). */
+export const KOSTEN_HAEUSER = ["finanzen", "profil/chefin", "profil/statistiker"];
 export const VOLL_MS = 600000;
 /** Les maisons du premier temps d'une ouverture (oeffnen.js) : la semaine, les personnes, les chantiers et ce qui les porte. Les autres (argent, projets, Werkstatt) coûtent plus de la moitié du temps. */
 export const FRUEH = ["wochenplan", "mitarbeiter", "baustelle", "fuhrpark", "fahrgemeinschaft", "unterkunft", "material", "kraftstoff", "berichte", "verwaltung", "qm", "antraege", "kommunikation", "signale", "sakra", "profil/einsatzleiter", "profil/teamleiter", "profil/master"];
@@ -62,14 +64,17 @@ export const teil = {
     const nur = vor && !(uhr && alt10) && vor.heute === jetzt.heute && vor.profil === jetzt.profil && (vor.IQ === jetzt.IQ || gleicherWert(vor.IQ, jetzt.IQ))
       ? zuLesen(NAMEN, { geaendert: grund, schlecht: NAMEN.filter((n) => schlecht(alt.BAU[n])), tor: vor.tor !== jetzt.tor || vor.AS !== jetzt.AS, leitstand: vor.Q !== jetzt.Q }) : null;
     jetzt.voll = nur ? vor.voll : K.jetzt;
-    const neu = await orteLesen(lesen, K.erst ? FRUEH : nur || NAMEN), BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
+    const neu = await orteLesen(lesen, K.erst ? FRUEH : nur || NAMEN);
+    const BAU = Object.fromEntries(NAMEN.map((n) => [n, neu[n] || (K.erst ? { fehler: WIRD, offen: true } : alt.BAU[n])]));
     for (const o of Object.values(neu)) LESER.set(o, lesen);
     // chaque lieu lu à l'instant : l'heure de ce passage ; les autres gardent la leur
     const quelle = alt ? alt.BAU : davorVon(K, "BAU").wert, her = quelle && WORAUS.get(quelle), gilt = !!her && her.heute === jetzt.heute && her.profil === jetzt.profil, tot = gefallen();
     jetzt.am = { ...(nur ? vor.am : {}), ...Object.fromEntries(Object.keys(neu).map((n) => [n, K.jetzt])) };
     const weg = !tot.length || tot[0] === "*" ? [] : Object.keys(neu).map((n) => [n, fallenFuer(n, tot)]).filter(([n, keys]) => keys.length && BAU[n].art !== "verweigert");
+    // seules les Tankanfragen sont tombées, et rien d'avant à montrer : les lecteurs des maisons disent eux-mêmes ce trou (K7) ; sauf là où comptent aussi les coûts, jamais un demi-compte
+    const selbst = weg.length > 0 && await tankSelbst(tot);
     for (const [n, keys] of weg) {
-      const davor = gilt ? quelle[n] : null; BAU[n] = gehalten({ keys, davor, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null;
+      const davor = gilt ? quelle[n] : null; if (selbst && !(davor && davor.m) && !KOSTEN_HAEUSER.includes(n)) continue; BAU[n] = gehalten({ keys, davor, am: gilt && her.am ? her.am[n] : null, gilt }); jetzt.am[n] = BAU[n].seit ?? null;
       if (BAU[n].m && leserVon(davor)) LESER.set(BAU[n], leserVon(davor));   // « glocke » refait ses compteurs sur les sources de CETTE lecture
     }
     // la cloche est tombée : la maison « Signale » ne vit que d'elle et garde sa dernière lecture ; les autres le disent par le Teil « glocke »

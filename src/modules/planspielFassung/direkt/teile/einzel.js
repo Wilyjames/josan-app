@@ -2,7 +2,7 @@
 // les deux domaines en parallèle ; ensuite du calcul, par tranches de 12 ms. D'abord ce que la carte montre : les Baustellen et les
 // personnes de la semaine en cours. STAMM = les deux listes (stamm.json du script).
 import { innenViele, atemNeu } from '../innenViele.js'
-import { merkVon, quellenVon } from '../hilfe/innenLauf.js'
+import { merkVon, quellenVon, tankSelbst } from '../hilfe/innenLauf.js'
 import { berlin } from '../kontext.js'
 import { fallenFuer, worteFuer, davorVon } from '../hilfe/luecke.js'
 
@@ -56,6 +56,7 @@ export const teil = {
     if (tot.length && tot[0] !== '*') {
       const h = halten({ keys: tot, davor, heute: K.heute })
       if (h) { EINZEL = { ...aus, ...h }; const s = Object.values(h.luecke).map((x) => x.seit); luecke(tot, { worte: worteFuer(tot), seit: s.length ? Math.min(...s) : null }) }
+      else if (await tankSelbst(tot)) luecke(tot, { worte: worteFuer(tot), seit: null })   // rien d'avant : les lecteurs de l'intérieur disent eux-mêmes ce trou (K7)
     }
     return { EINZEL, STAMM: { baustellen: IQ.baustellen, mitarbeiter: IQ.mitarbeiter } }
   },

@@ -22,7 +22,7 @@ describe('was die Seite zeigt, bleibt mit seiner Uhr, wenn nur die Lesung fehlt'
     const K1 = K0(0); await laufen(K1, teile); aus = true; plaetze = ['a', 'b']; const K2 = K0(20, K1), r = await laufen(K2, teile)
     expect(K2.werte.get('D2')).toEqual({ f: { liste: [1] }, foto: 1, plaetze: 2 }); expect(K2.werte.has('LIVE')).toBe(false); expect(K2.werte.has('MITTE')).toBe(false)
     expect([K2.zeiten.get('FAELLE'), K2.zeiten.get('FOTO'), K2.zeiten.get('D2')]).toEqual([J, J, J + 20 * M]); expect(K2.gehalten.get('FAELLE')).toEqual(K2.gehalten.get('FOTO')); expect(K2.gehalten.get('FAELLE').length).toBe(1)
-    expect(von(r, 'faelle')).toMatchObject({ zustand: 'fertig', kopie: ['state:material'], luecke: { seit: J } }); expect(von(r, 'stand')).toMatchObject({ zustand: 'fehler', kopie: ['state:material'] }); expect(von(r, 'mitte').zustand).toBe('ausgelassen')
+    expect(von(r, 'faelle')).toMatchObject({ zustand: 'fertig', kopie: ['state:material'], gehalten: { seit: J } }); expect(von(r, 'stand')).toMatchObject({ zustand: 'fehler', kopie: ['state:material'] }); expect(von(r, 'mitte').zustand).toBe('ausgelassen')
   })
   it('auch beim zweiten Mal, und nach der Rückkehr ist alles frisch', async () => {
     const K1 = K0(0); await laufen(K1, teile); aus = true; const K2 = K0(20, K1); await laufen(K2, teile); const K3 = K0(21, K2); await laufen(K3, teile, { tabellen: ['app_state#state:material'] })

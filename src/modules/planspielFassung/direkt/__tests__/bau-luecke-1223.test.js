@@ -30,12 +30,12 @@ describe('ein Schlüssel fällt: nur die Häuser, die ihn lesen', () => {
   it('Tankanfragen weg: Fuhrpark behält seinen Stand mit SEINER Uhr und nennt, was fehlt; Material ist frisch', async () => {
     const A = K0(0); expect((await einer(A)).luecke).toBeUndefined(); aus.add('state:fuelreq'); stand = 2
     const B = K0(20, A), e = await einer(B), { BAU } = B
-    expect(e).toMatchObject({ zustand: 'fertig', kopie: ['state:fuelreq'], luecke: { worte: ['Kraftstoff-Anfragen'], seit: J } })
+    expect(e).toMatchObject({ zustand: 'fertig', kopie: ['state:fuelreq'], gehalten: { worte: ['Kraftstoff-Anfragen'], seit: J } })
     expect(BAU.fuhrpark).toMatchObject({ m: { stand: 1 }, fehlt: ['Kraftstoff-Anfragen'], seit: J }); expect(BAU.material).toMatchObject({ m: { stand: 2 } }); expect(BAU.material.fehlt).toBeUndefined()
     // zwei Durchgänge später immer noch weg: die Uhr bleibt die der letzten echten Lesung
     const C = K0(40, B); await einer(C); expect(C.BAU.kraftstoff).toMatchObject({ seit: J, m: { stand: 1 } })
     // wieder da: alles frisch, keine Lücke
-    aus.clear(); const D = K0(60, C), d = await einer(D, { tabellen: ['app_state#state:fuelreq'] }); expect(d.luecke).toBeUndefined(); expect(D.BAU.fuhrpark).toMatchObject({ m: { stand: 2 } }); expect(lochIn(D.BAU)).toEqual([])
+    aus.clear(); const D = K0(60, C), d = await einer(D, { tabellen: ['app_state#state:fuelreq'] }); expect(d.gehalten).toBeUndefined(); expect(D.BAU.fuhrpark).toMatchObject({ m: { stand: 2 } }); expect(lochIn(D.BAU)).toEqual([])
   })
   it('beim ersten Öffnen: „nicht gelesen“ mit dem Namen, nie der Inhalt der Kopie', async () => {
     aus.add('state:fuelreq'); const A = K0(0); expect((await einer(A)).zustand).toBe('fertig')
@@ -73,7 +73,7 @@ describe('der Rest der Kette', () => {
     const n = st.length; await warte(80); expect(st.length).toBe(n); d.halt()
   })
   it('die Seite nennt, was fehlt, mit der Uhr; ohne Lücke nichts', () => {
-    const e = { name: 'bau', zustand: 'fertig', kopie: ['state:fuelreq'], luecke: { worte: ['Kraftstoff-Anfragen'], seit: J } }
+    const e = { name: 'bau', zustand: 'fertig', kopie: ['state:fuelreq'], gehalten: { worte: ['Kraftstoff-Anfragen'], seit: J } }
     expect(sagen([e], [teil], new Map([['bau', J + M]]))).toEqual([{ was: 'Kraftstoff-Anfragen', grund: 'keine Antwort vom Server', stand: new Date(J).toISOString() }]); expect(sagen([{ name: 'bau', zustand: 'fertig' }], [teil], new Map())).toEqual([])
   })
   it('der Autopilot entscheidet nichts auf einem Haus von vorhin', () => {
@@ -90,7 +90,7 @@ describe('der Rest der Kette', () => {
       const { teil: glocke, bauMit } = await import('../teile/glocke.js'), alle = [quelle, teil, glocke], A = K0(0); await laufen(A, alle); expect(Object.values(bauMit(A)).some((x) => x.ohne || x.fehlt)).toBe(false)
       const tot = () => leseFehlerMelden('state:notifv2', { status: 503, message: 'aus' }), q = { ...quelle, rechne: async () => { tot(); fest.IQ = { weeks: [] }; return quelle.rechne() } }
       stand = 2; const B = K0(20, A), b = (await laufen(B, [q, teil, glocke])).bericht.find((e) => e.name === 'glocke'), W = bauMit(B)
-      expect(b).toMatchObject({ zustand: 'fertig', kopie: ['state:notifv2'], luecke: { worte: ['Signale'], seit: J } }); expect(W.signale).toMatchObject({ m: { stand: 1 }, fehlt: ['Signale'], seit: J }); expect(W.fuhrpark).toMatchObject({ m: { stand: 2 }, ohne: ['Signale'] }); expect(lochIn(W)).toEqual([])
+      expect(b).toMatchObject({ zustand: 'fertig', kopie: ['state:notifv2'], gehalten: { worte: ['Signale'], seit: J } }); expect(W.signale).toMatchObject({ m: { stand: 1 }, fehlt: ['Signale'], seit: J }); expect(W.fuhrpark).toMatchObject({ m: { stand: 2 }, ohne: ['Signale'] }); expect(lochIn(W)).toEqual([])
       leseFehlerFrei('state:notifv2'); fest.IQ = { weeks: [], meldungen: ['a', 'b'] }; const C = K0(21, B); await laufen(C, alle, { tabellen: ['app_state#state:notifv2'] })
       expect(Object.values(bauMit(C)).filter((x) => x.ohne || x.fehlt)).toEqual([])
     } finally { fest.IQ = A0 }
