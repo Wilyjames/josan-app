@@ -79,6 +79,10 @@ describe("③ les hôtes contre h90", () => {
   const FREMD = {
     "src/modules/ma-design/MaKopfTor.jsx": [[' import { maKartenStil } from "../../lib/maKarten1222.jsx";   // css:v2_ma_karten_1222 (AUS : null)', "", 1], ["{maKartenStil()}", "", 1]],
     "src/modules/datencenter/components/DatencenterView.jsx": [["heuteIso, jahrStelle }", "heuteIso }", 1], ["year: jahrStelle()", 'year: "2-digit"', 2]],
+    // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF (contrôle au choix du fichier et à « Datei nachreichen »).
+    "src/modules/ma-profil/ProfilMaquette.jsx": [["import { nachweisDateiErlaubt, NACHWEIS_DATEI_TEXT, nachweisPruefung,", "import { nachweisPruefung,", 1],
+      [' if (!nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn");', "", 1],
+      ['const f = e.target.files?.[0] || null; e.target.value = ""; if (f && !nachweisDateiErlaubt(f)) return toast(tt(NACHWEIS_DATEI_TEXT), "warn"); setQf(f); }}', 'setQf(e.target.files?.[0] || null); e.target.value = ""; }}', 1]],
   };
   const ohneFremd = (p) => {
     let t = ohneReiterEmoji(vorParcours(p, readFileSync(join(WURZEL, p), "utf8")), p);

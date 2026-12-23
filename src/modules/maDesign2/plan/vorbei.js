@@ -18,6 +18,12 @@ export function schichtVorbei(e, week, jetzt = new Date()) {
   return !!dd && isoDay(dd) < isoDay(jetzt) && istGeleistet({ ...e, date: dd }, jetzt);
 }
 
+/** MA-2 (23.12.2026) : la Schicht est finie, le jour même compris (la nuit jusqu'à sa vraie fin). Avant : le LN « fehlt » pendant le travail. */
+export function schichtZuEnde(e, week, jetzt = new Date()) {
+  const dd = datum(e, week);
+  return !!dd && istGeleistet({ ...e, date: dd }, jetzt);
+}
+
 export function zaehltImKopf(e, week, jetzt = new Date()) {
   if (!geplanteSchicht(e)) return false;
   if (e.wirk && e.wirk.zaehlt) return true;

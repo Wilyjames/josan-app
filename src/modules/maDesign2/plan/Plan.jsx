@@ -24,11 +24,11 @@ import { treffpunktTeile, treffpunktRoute } from "../../../lib/treffpunkt.js";
 import { normTel } from "../../../lib/format.js";
 import { selbstAntwortErlaubt, uhrzeitMarke, uhrzeitMarkeGesehen } from "../../bestaetigung/logic.js";
 import { lnKey, lnRecMitInhalt } from "../../ln/logic.js";
-import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
+import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js"; import { lnFotoPdfAn, LN_FOTO_ACCEPT } from "../../../lib/lnPapier.js"; import BautagebuchKnopf from "../../bautagebuch/components/BautagebuchKnopf.jsx";
 import { WOCHENPLAN_KNOPF } from "../../ma/maPlanLogik.js";
 import { kannNicht, standortSenden, ablehnen, praesenz, statusUhr, sakraMelden, lnEntfernen, fgKommen, fgAbsagen, fgProblem, kopieren, problemGrund, anwesenVon } from "./planGesten.js";
 import { fahrgemeinschaftenRepository } from "../../fahrgemeinschaft/repository.js";
-import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
+import { fgDerSchicht } from "../../maHeute/logic.js"; import { schichtVorbei, schichtZuEnde, zaehltImKopf } from "./vorbei.js"; import { istHM } from "../../../lib/bugs947/zeit.js"; import { nachVersandNurLesen, NACH_VERSAND_TEXT } from "../../einsatzsteuerung/nachVersandStreng.js";   // 22.11 (n°559) : « Bestätigen » suit le refus du serveur sous read_from["schicht:nach_versand_streng"] (« Ablehnen » reste : le serveur l'accepte)
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js"; import { maIstLage, MA_IST_GEPRUEFT_LESEN } from "../../zeitbefund/maLohnSicht.js";   // 30.11 : Istzeit Lohn → MA (affichage seul)
 import { avKlasse, mq2StilEinsetzen } from "../stil.js"; import { planChatZiel } from "../../maTeamB1/planChatZiel.js";
 import { Emo } from "../Emo.jsx";
@@ -709,13 +709,13 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               <div className="mx-sd-r" data-anker="mitarbeiter-ist-zeit" data-id={e.id} ref={istRef}>
                 <label className="mx-fld">{tt("von")}<ZeitFeld className="mx-q-zeit" value={von} readOnly={nurLesen} onChange={(ev) => setVon(ev.target.value)} /></label>
                 <label className="mx-fld">{tt("bis")}<ZeitFeld className="mx-q-zeit" value={bis} readOnly={nurLesen} onChange={(ev) => setBis(ev.target.value)} /></label>
-                <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; Promise.resolve(saveIst(e, dd, von, bis)).then((ok) => { if (istBisAntwort() && ok !== false && istHM(von) && istHM(bis)) setIstAuf(false); }).catch((err) => console.warn("[ma] Ist-Zeit", err)); /* P002-8 : heure illisible → la saisie reste ouverte. AUDIT2-1113 A2-ma-19 (interrupteur zeiten:ist_offen_bis_antwort) : EIN, elle ne se ferme qu'après la réponse sans refus ; AUS, comme avant (fermée au tap) */ if (!istBisAntwort() && istHM(von) && istHM(bis)) setIstAuf(false); }}>{tt("speichern")}</button>
+                <button className="mx-mini gold" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => { if (nurLesen) return; if (!istHM(von) || !istHM(bis)) return toast(tt("Bitte Beginn und Ende eintragen"), "warn"); Promise.resolve(saveIst(e, dd, von, bis)).then((ok) => { if (istBisAntwort() && ok !== false && istHM(von) && istHM(bis)) setIstAuf(false); }).catch((err) => console.warn("[ma] Ist-Zeit", err)); /* P002-8 : heure illisible → la saisie reste ouverte. AUDIT2-1113 A2-ma-19 (interrupteur zeiten:ist_offen_bis_antwort) : EIN, elle ne se ferme qu'après la réponse sans refus ; AUS, comme avant (fermée au tap) */ if (!istBisAntwort() && istHM(von) && istHM(bis)) setIstAuf(false); }}>{tt("speichern")}</button>
               </div>
             )}
             {darfLn && geplant ? (
               <div className="mx-sd-r" data-testid="mc-ln-nachweis">
                 <span><small>{tt("Leistungsnachweis")}</small>
-                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : tt("fehlt")}</b>
+                  <b>{lnRec ? (lnRec.st === "geprueft" ? "✓ " + tt("geprüft") : lnRec.st === "abgelehnt" ? `${tt("abgelehnt")}${lnRec.motiv ? ": " + lnRec.motiv : ""}` : lnRec.st === "digital" ? tt("digital erfasst") : tt("hochgeladen ✓")) : schichtZuEnde(e, week) ? tt("fehlt") : tt("nach der Schicht")}</b>
                   {lnZu ? <small><Emo z="🔒" /> {tt("Monat abgeschlossen")}</small> : null}</span>
                 {lnRec && (lnRec.st === "hochgeladen" || lnRec.st === "digital") && (
                   <button className="mx-mini" disabled={nurLesen} title={lesenGrund(nurLesen)} onClick={() => lnEntfernen({ e, d, dd, key, rec: lnRec, lnState, setLnState, name, toast })}>{tt("entfernen")}</button>
@@ -732,7 +732,7 @@ function SchichtBlatt({ e, k, bst, m, abw, gesperrt, onClose, onNotfall, istZiel
               </div>
             ) : sak && geplant ? (
               <div className="mx-sd-r"><span><small>{tt("Leistungsnachweis")}</small><b>{tt("macht der Sakra")} {sak.name}</b></span></div>
-            ) : null}
+            ) : null}{binSakra && geplant ? <BautagebuchKnopf me={me} toast={toast} nurLesen={nurLesen} schicht={{ weekTag: week.tag, block: e.block, tag: d, binSakra, baustelle: e.baustelle, funktion: e.funktion, dd, team }} /> : null}{/* MA-2 (23.12) : le Heute neuf ne montre plus l'ancien héros qui portait ce bouton (doku:bautagebuch) */}
           </div>
         )}
         {geplant && !weg && (
@@ -813,7 +813,7 @@ function LnBlatt({ k }) {
   const lnFehler = lnForm && lnForm.von && lnForm.bis && String(lnForm.bis) < String(lnForm.von) ? tt("Bis-Datum liegt vor Von-Datum.") : "";
 const lnWoche = lnForm && (ausserhalb(lnForm.von) || ausserhalb(lnForm.bis)) ? `${tt("Nur die Tage dieser Woche werden erfasst")} (${dateLabel(wMo)} – ${dateLabel(wSo)}).` : "";   /* A2-ma-09 */   return (
     <>
-      <input ref={lnFileRef} type="file" accept={PDF_ACCEPT} hidden onChange={upLn} />
+      <input ref={lnFileRef} type="file" accept={lnFotoPdfAn() ? LN_FOTO_ACCEPT : PDF_ACCEPT} hidden onChange={upLn} />
       <Blatt offen={!!lnForm} onClose={() => setLnForm(null)} label={tt("Leistungsnachweis hochladen")}>
         {lnForm && (
           <>
@@ -830,7 +830,7 @@ const lnWoche = lnForm && (ausserhalb(lnForm.von) || ausserhalb(lnForm.bis)) ? `
               <label className="mx-fld">{tt("bis")}
                 <DatumFeld className="mx-q-datum" value={lnForm.bis || ""} min={wVon || undefined} max={wBis || undefined} aria-invalid={lnFehler ? "true" : undefined} aria-describedby={lnFehler ? "ln-fehler-2c" : undefined} onChange={(ev) => setLnForm({ ...lnForm, bis: ev.target.value })} /></label>
               {lnFehler ? <p className="mx-q-fehler" id="ln-fehler-2c" role="alert">{lnFehler}</p> : null}{lnWoche ? <p className="mx-sd-warn sm" role="status">{lnWoche}</p> : null}
-              <p className="mx-hint2">{tt("Der LN gilt für alle deine Einsatztage dieser Woche auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</p>
+              <p className="mx-hint2">{lnFotoPdfAn() ? <><b>{tt("Foto oder PDF")}</b> · </> : null}{tt("Der LN gilt für alle deine Einsatztage dieser Woche auf dieser Baustelle im Zeitraum. Nach Prüfung durch das LN-Management wird er automatisch an der Baustelle und im Baustellen-Postfach eingetragen.")}</p>
             </div>
             <div className="mx-sh-f mx-q-stapel">
               <button className="mx-btn line" onClick={() => setLnForm(null)}>{tt("Abbrechen")}</button>

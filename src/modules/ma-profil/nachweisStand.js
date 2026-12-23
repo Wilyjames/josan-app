@@ -97,3 +97,11 @@ export function nachreichenZiel(qualis, id, fileId, fname, { neuId, maId, an = n
   return { liste: [...qualis, { id: neuId, maId: maId || q.maId, name: q.name, ablauf: q.ablauf || "", fileId, fname, nachgereichtFuer: q.ausDokument }],
     nachweisId: neuId };
 }
+
+/** MA-2 (23.12.2026) — « Foto oder PDF » : le sélecteur d'Android offre aussi « tous les fichiers », et un .txt passait. Un type vide
+ *  (certains gestionnaires de fichiers) se juge à l'extension. */
+export const NACHWEIS_DATEI_TEXT = "Bitte ein Foto oder ein PDF auswählen.";
+export function nachweisDateiErlaubt(f) {
+  const typ = String((f && f.type) || "").toLowerCase();
+  return typ ? typ.startsWith("image/") || typ === "application/pdf" : /\.(pdf|jpe?g|png|webp|heic|heif)$/i.test(String((f && f.name) || ""));
+}
