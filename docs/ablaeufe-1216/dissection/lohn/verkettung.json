@@ -69,7 +69,7 @@
   {
    "behalten": "DL.lohn.pruefAnomalien",
    "fusionner_in": "DL.lohn.pruefassistentMelden",
-   "grund_de": "même useLohnPruefMelden (PruefassistentPanel.jsx:101)"
+   "grund_de": "même useLohnPruefMelden (PruefassistentPanel.jsx:104)"
   },
   {
    "behalten": "DL.lohn.monatAbschluss",
