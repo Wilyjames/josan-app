@@ -7,15 +7,16 @@
 import { useState } from "react";
 import { tt } from "../../i18n.js";
 import { useSonstigeAntraege } from "../antraege/hooks.js";
+import { StatusHaken, StatusWort, useStatusOffen } from "../antraege/components/StatusOffen.jsx";
 import { tagesStand, anwesenZeile } from "../maHeute/tagesStand.js";
 import { praesenz as praesenzEcht, statusUhr } from "../maDesign2/plan/planGesten.js";
 
 export default function FeierabendHeute({ me, schicht, phase, nurLesen = false, toast = null, anwesen = null, mutiereAnwesen = null, wochen = [], praesenz = praesenzEcht }) {
-  const sa = useSonstigeAntraege(); const [laeuft, setLaeuft] = useState(false);
+  const sa = useSonstigeAntraege(); const [laeuft, setLaeuft] = useState(false), offen = useStatusOffen(schicht && schicht.ref, "feierabend");
   if (!schicht || !me || phase === "vor") return null;
   const checkin = (sa.checkins || []).find((c) => c.zuweisungRef === schicht.ref) || null;
   const anw = anwesenZeile(anwesen, { id: schicht.id, name: me.name || "", maId: me.id || "" }), stand = tagesStand({ anw, checkin });
-  if (stand && stand.st === "feierabend") return phase === "nach" ? <span className="mx-btn here" data-anker="heute.feierabend.ok" role="status">✓ {tt("Feierabend")} {statusUhr(stand.ts)}</span> : null;
+  if (stand && stand.st === "feierabend") return phase === "nach" ? <span className={"mx-btn " + (offen ? "glass" : "here")} data-anker={offen ? "heute.feierabend.offen" : "heute.feierabend.ok"} role="status" style={offen ? { flex: "1 1 100%", marginBottom: "var(--sp-2)" } : undefined}><span><StatusHaken schichtRef={schicht.ref} status="feierabend" ok="✓ " />{tt("Feierabend")} {statusUhr(stand.ts)}<StatusWort schichtRef={schicht.ref} status="feierabend" /></span></span> : null;
   const week = (wochen || []).find((w) => w && w.tag === schicht.weekTag) || null;
   if (nurLesen || !stand || stand.st !== "vorort" || typeof mutiereAnwesen !== "function" || !week) return null;
   const tun = async () => { setLaeuft(true); try { await praesenz({ e: schicht, s: "feierabend", week, me, name: me.name || "", mutiereAnwesen, toast: toast || (() => {}), anw: anw || stand }); } finally { setLaeuft(false); } };
