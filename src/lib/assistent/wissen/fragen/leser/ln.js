@@ -1,1 +1,99 @@
-export const LN = {};
+// JOSAN · Fragen des Katalogs : LEISTUNGSNACHWEISE (ln-f1 … ln-f6). Les statuts sont ceux du LN-Management (lnManagementListe), les dossiers ceux de l'écran (lnWarteschlange), les Scans ceux du Postfach (postfachRechnen).
+import { lnManagementListe, grundLabel } from "../../../../../modules/ln/management.js";
+import { lnWarteschlange, dossierDarfRaus } from "../../../../../modules/ln/dossier.js";
+import { postfachRechnen } from "../../../../../modules/ln/postfachLage.js";
+import { isoDay } from "../../../../dates.js";
+import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
+
+const LNZ = { view: "ln" };
+const STATUS = { angefordert: "fehlt noch", eingereicht: "ist eingereicht, aber noch nicht geprüft", akzeptiert: "ist angenommen", abgelehnt: "ist abgelehnt", abgeleitet: "liegt zur Unterschrift bereit", unterschrieben: "ist unterschrieben, aber noch nicht geprüft" };
+const statusWort = (s) => STATUS[s] || `hat den Stand „${txt(s).replaceAll("_", " ") || "unbekannt"}“`;
+const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
+const passt = (x, e) => istOrt(x, e.title) && (!x.f.kunde || txt(e.kunde).toLowerCase() === x.f.kunde.toLowerCase()) && (!x.f.auftrag || txt(e.anr).toUpperCase() === x.f.auftrag.toUpperCase());
+/** Chaque jour de chantier avec le statut de son LN : la liste de l'écran, sur les semaines données. */
+const tage = (x, weeks) => weeks.flatMap((w) => lnManagementListe(w, x.q.lnMagazin.lnState, x.sd, x.q.lnMagazin.dokumente)).map((e) => ({ ...e, iso: isoDay(e.dd) }))
+  .filter((e) => e.nachweisPflichtig && passt(x, e)).sort((a, b) => a.iso.localeCompare(b.iso));
+/** Les points de la Prüfliste du dossier (fehlerCheckliste), en mots courts. Le modèle du client n'est pas lu ici : ce point ne se dit pas. */
+const PUNKT = { ohne_baustelle: () => "der Name der Baustelle", ohne_kunde: () => "der Kunde im Plan", ohne_zeitraum: () => "der Leistungszeitraum", tage_ohne_datei: (n) => `eine Datei an ${zahlWort(n, "Tag", "Tagen")}`,
+  nur_plan_haken: (n) => `eine Prüfung an ${zahlWort(n, "Tag", "Tagen")} (nur ein Haken im Plan)`, status_unbekannt: (n) => `ein bekannter Status an ${zahlWort(n, "Tag", "Tagen")}` };
+const luecken = (d) => liste(d.checkliste).filter((c) => c.code !== "muster_unbekannt").map((c) => (PUNKT[c.code] ? PUNKT[c.code](c.anzahl) : txt(c.text)));
+const warum = (e) => einmal([grundLabel(e.grundId), e.motiv]).join(": ") || "kein Grund genannt";
+/** Sans période dite : toutes les semaines chargées. */
+const wannDann = (x) => (x.f.zeit.genannt ? zeitraum(x.f) : null);
+const imZeitraum = (x, z) => (z ? tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z)) : tage(x, x.weeks));
+
+export const LN = {
+  "ln-f1": {
+    titel: "Fehlende Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"],
+    leser(x) {
+      const z = zeitraum(x.f), alle = tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z));
+      if (!alle.length) return satz(`${z.wort}${ORT(x)}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
+      const da = alle.filter((e) => e.iso < x.heute), offen = da.filter((e) => e.lnStatus === "angefordert"), spaeter = alle.length - da.length, abgelehnt = da.filter((e) => e.lnStatus === "abgelehnt").length;
+      const zurueck = abgelehnt ? `, dazu ${abgelehnt} abgelehnt` : "";
+      const grenze = spaeter ? `${zahlWort(spaeter, "Tag ist", "Tage sind")} heute oder später und ${spaeter === 1 ? "zählt" : "zählen"} noch nicht als fehlend.` : null;
+      if (!da.length) return satz(`${z.wort}${ORT(x)}: Es fehlt noch nichts, die Schichten kommen erst.`, [], { ziel: LNZ, grenze });
+      return satz(offen.length ? `${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")} von ${da.length}${zurueck}.` : `${z.wort}${ORT(x)}: Es fehlt kein Leistungsnachweis${zurueck}.`,
+        offen.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ })), { ziel: LNZ, grenze });
+    },
+  },
+  "ln-f2": {
+    titel: "Abgelehnte Leistungsnachweise", quelle: "LN-Management (Prüfung mit Grund)", braucht: ["plan", "lnMagazin"],
+    leser(x) {
+      const z = wannDann(x), l = imZeitraum(x, z).filter((e) => e.lnStatus === "abgelehnt"), wo = `${z ? `${z.wort}` : "Im geladenen Plan"}${ORT(x)}`;
+      return satz(l.length ? `${wo}: ${zahlWort(l.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} abgelehnt und noch nicht ersetzt.` : `${wo}: Kein Leistungsnachweis ist abgelehnt.`,
+        l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}: ${warum(e)}${e.anzahlAblehnungen > 1 ? ` (${e.anzahlAblehnungen}-mal abgelehnt)` : ""}`, ziel: LNZ })), { ziel: LNZ });
+    },
+  },
+  "ln-f3": {
+    titel: "Scans ohne Baustelle", quelle: "Postfach der Leistungsnachweise", braucht: ["plan", "lnMagazin", "lnPostfach"],
+    leser(x) {
+      const { lnState, dokumente } = x.q.lnMagazin, { stand, zeiger } = x.q.lnPostfach, ziel = { view: "postfach" };
+      const l = postfachRechnen({ dokumente, lnState, weeks: x.weeks, stand, zeiger }).quellen.lnScanOhneZuordnung;
+      if (!Array.isArray(l)) return { gemessen: false, kopf: "Scans ohne Baustelle: nicht gelesen.", zeilen: [], ziel, grenze: "Das Postfach konnte die Zuordnung gerade nicht prüfen. Das ist keine Null." };
+      return satz(l.length ? `${zahlWort(l.length, "Scan ist", "Scans sind")} noch keiner Baustelle oder keinem Zeitraum sicher zugeordnet.` : "Alle Scans sind einer Baustelle zugeordnet.",
+        l.map((s) => ({ text: `${txt(s.titel) || txt(s.name) || "Scan ohne Namen"}${zeitpunkt(s.zeit || NaN) ? `, eingegangen ${zeitpunkt(s.zeit)}` : ""}${txt(s.grund) ? `: ${txt(s.grund)}` : ""}`, ziel })), { ziel });
+    },
+  },
+  "ln-f4": {
+    titel: "Stand der Leistungsnachweise", quelle: "Wochenplan und LN-Management", braucht: ["plan", "lnMagazin"],
+    leser(x) {
+      const z = zeitraum(x.f), alle = imZeitraum(x, z);
+      if (!x.f.baustelle && !x.f.auftrag && !x.f.kunde) {
+        const orte = einmal(alle.map((e) => e.title));
+        return orte.length ? rueckfrage(`${z.wort}: Welche Baustelle meinst du?`, orte) : satz(`${z.wort}: Es ist keine Baustelle geplant.`, [], { ziel: LNZ });
+      }
+      const wer = x.f.baustelle || x.f.auftrag || x.f.kunde;
+      if (!alle.length) return satz(`${wer}, ${z.wort}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
+      const je = zaehlen(alle, (e) => e.lnStatus);
+      const kopf = je.length === 1 ? `${wer}, ${z.wort}: Der Leistungsnachweis ${statusWort(je[0][0])} (${zahlWort(alle.length, "Tag", "Tage")}).`
+        : `${wer}, ${z.wort}: ${alle.filter((e) => e.lnStatus === "akzeptiert").length} von ${zahlWort(alle.length, "Tag", "Tagen")} angenommen${[["fehlen", alle.filter((e) => e.lnStatus === "angefordert" && e.iso < x.heute).length], ["abgelehnt", alle.filter((e) => e.lnStatus === "abgelehnt").length]].filter((p) => p[1]).map(([w, n]) => `, ${n} ${w === "fehlen" && n === 1 ? "fehlt" : w}`).join("")}.`;
+      return satz(kopf, alle.map((e) => ({ text: `${tagWort(e.iso)}${x.f.baustelle ? "" : `, ${e.title}`}: ${e.lnStatus === "angefordert" && e.iso >= x.heute ? "noch nicht fällig" : statusWort(e.lnStatus)}${e.lnStatus === "abgelehnt" ? ` (${warum(e)})` : ""}`, ziel: LNZ })), { ziel: LNZ });
+    },
+  },
+  "ln-f5": {
+    titel: "Entwürfe der Leistungsnachweise", quelle: "LN-Dossier (Prüfliste vor dem Versand)", braucht: ["plan", "lnMagazin"],
+    leser(x) {
+      const z = x.f.zeit.genannt || !(x.f.baustelle || x.f.auftrag) ? zeitraum(x.f) : null;
+      const l = lnWarteschlange(z ? wochenIn(x, z) : x.weeks, x.q.lnMagazin.lnState, { stammdaten: x.sd }).filter((d) => passt(x, { title: d.titel, kunde: d.kunde, anr: d.anr }) && !["akzeptiert", "archiviert"].includes(d.status));
+      const wo = [x.f.baustelle || x.f.auftrag || x.f.kunde, z && z.wort].filter(Boolean).join(", ");
+      if (!l.length) return satz(`${wo}: Es gibt keinen offenen Entwurf.`, [], { ziel: LNZ });
+      const offen = l.map((d) => ({ d, darf: dossierDarfRaus(d).darf, fehlt: luecken(d) })), zu = offen.filter((o) => !o.darf);
+      const sagt = (o) => (o.fehlt.length ? `es fehlt: ${o.fehlt.join(", ")}` : "alles da");
+      const kopf = l.length === 1 ? `${l[0].titel}: ${offen[0].fehlt.length ? `Dem Entwurf fehlt ${offen[0].fehlt.join(", ")}. ${zu.length ? "So geht er nicht hinaus." : "Der Versand ist trotzdem möglich."}` : "Dem Entwurf fehlt nichts, er kann hinausgehen."}`
+        : `${wo}: ${zu.length ? `${zahlWort(zu.length, "Entwurf kann", "Entwürfe können")} noch nicht hinausgehen` : offen.some((o) => o.fehlt.length) ? `Kein Entwurf ist gesperrt, aber bei ${offen.filter((o) => o.fehlt.length).length} fehlt noch etwas` : "Allen Entwürfen fehlt nichts"} (${l.length} offen).`;
+      return satz(kopf, offen.map((o) => ({ text: `${o.d.titel}${o.d.zeitraum ? `, ${spanne(o.d.zeitraum.von, o.d.zeitraum.bis)}` : ""}: ${sagt(o)}`, ziel: LNZ })), { ziel: LNZ, grenze: "Ob das Formular des Kunden passt, prüfe ich hier nicht." });
+    },
+  },
+  "ln-f6": {
+    titel: "Ablehnungen je Kunde", quelle: "LN-Management (Ablehnungen im geladenen Plan)", braucht: ["plan", "lnMagazin"],
+    leser(x) {
+      const z = wannDann(x), l = imZeitraum(x, z).filter((e) => !e.gedecktVon && (e.anzahlAblehnungen > 0 || e.lnStatus === "abgelehnt")), je = new Map(), wort = z ? z.wort : "Im geladenen Plan";
+      for (const e of l) { const k = txt(e.kunde) || "ohne Kunden im Plan", a = je.get(k) || { n: 0, g: [] }; a.n += Math.max(e.anzahlAblehnungen, 1); a.g.push(e.motiv || e.grundId ? warum(e) : ""); je.set(k, a); }
+      const s = [...je].sort((a, b) => b[1].n - a[1].n || a[0].localeCompare(b[0])), grenze = "Gezählt je Tag im Plan. Ein Grund ist nur bekannt, solange der Nachweis abgelehnt ist.";
+      if (!s.length) return satz(`${wort}: Kein Kunde hat einen Leistungsnachweis abgelehnt.`, [], { ziel: LNZ });
+      const erste = s.filter((e) => e[1].n === s[0][1].n);
+      return satz(`${wort}: Am häufigsten ${erste.length === 1 ? "lehnt" : "lehnen"} ${erste.map((e) => e[0]).join(" und ")} ab (${s[0][1].n}-mal).`,
+        s.map(([k, a]) => ({ text: `${k}: ${zahlWort(a.n, "Ablehnung", "Ablehnungen")}${einmal(a.g).length ? `, ${zaehlen(a.g, (g) => g)[0][0]}` : ""}`, ziel: LNZ })), { ziel: LNZ, grenze });
+    },
+  },
+};

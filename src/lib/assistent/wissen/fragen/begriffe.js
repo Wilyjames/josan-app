@@ -230,7 +230,7 @@ export const MUSTER = Object.freeze({
   "mat-f1": ["hinaus heute", "hinaus material"],
   "mat-f2": ["ueberfaellig zurueck", "ueberfaellig zurueck material", "zurueck material nicht", "zurueck material wer"],
   "mat-f3": ["fehlt material", "fehlt material schicht", "material komplett !nicht"],
-  "mat-f4": ["wer hatgeraet material !nicht !nichterhalten !faehrt", "wer hatgeraet material person", "wo material !fehlt !hinaus"],
+  "mat-f4": ["wer hatgeraet material !nicht !nichterhalten !faehrt", "wer hatgeraet material person", "wo material !fehlt !hinaus", "hatgeraet material person !fehlt !nicht"],
   "mat-f5": ["nichterhalten"],
   "mat-f6": ["braucht letzter vergleichbar", "letzter vergleichbar auftrag", "letzter vergleichbar material"],
   // Fuhrpark

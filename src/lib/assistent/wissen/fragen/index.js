@@ -36,11 +36,11 @@ export function quellenSchluessel(name, f) {
 function woerterVon(welt) {
   const weeks = weeksVon(welt) || [], sd = (welt.data && welt.data.stammdaten) || {}, orte = new Set();
   for (const w of weeks) for (const b of liste(w && w.blocks)) for (const t of liste(b.titles)) if (txt(t)) orte.add(txt(t));
-  const fr = (n) => { const e = welt.fragen && welt.fragen[n]; return e ? e.wert : null; };
-  const fz = fr("fuhrpark"), mat = fr("material"), uk = fr("unterkunft");
+  const fr = (n) => { const e = welt.fragen && welt.fragen[n]; return e ? e.wert : null; }, W = welt.wissen || {};   // W : ce que l'hôte a déjà lu à l'ouverture (les noms, avant la première question)
+  const fz = fr("fuhrpark") || W.r_fuhrpark, mat = fr("material") || W.r_material, uk = fr("unterkunft") || { liste: W.r_unterkuenfte };
   return {
     baustellen: [...orte], kunden: liste(sd.kunden).map((k) => txt(k && k.name ? k.name : k)), personen: liste(sd.mitarbeiter).map((m) => txt(m.name)),
-    fahrzeuge: liste(fz && fz.fahrzeuge).flatMap((v) => [txt(v.kennzeichen), txt([v.marke, v.modell].filter(Boolean).join(" "))]).filter(Boolean),
+    fahrzeuge: liste(fz && fz.fahrzeuge).flatMap((v) => [txt(v.kennzeichen), txt(v.name), txt([v.marke, v.modell].filter(Boolean).join(" "))]).filter(Boolean),
     artikel: liste(mat && mat.inventar).map((a) => txt(a.name || a.bezeichnung)), haeuser: liste(uk && uk.liste).map((u) => txt(u.name)),
   };
 }

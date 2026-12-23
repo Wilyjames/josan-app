@@ -1,0 +1,33 @@
+// S1-FRAGEN · Leistungsnachweise : une vraie réponse par question. Noms inventés.
+import { describe, it, expect } from "vitest";
+import { fragenStellen } from "../index.js";
+import { welt } from "./welt.js";
+
+const frag = (t, w = welt(), drole = "chefin") => fragenStellen(t, { drole, person: { name: "Muster Chefin" } }, w);
+const kopf = (t, w) => frag(t, w).antwort.kopf;
+const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n");
+
+describe("S1-FRAGEN · Leistungsnachweise", () => {
+  it("ln-f1: fehlende Nachweise der Woche, nur vergangene Tage", () => {
+    const e = frag("Welche Leistungsnachweise fehlen in KW 51?");
+    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 3 Leistungsnachweise fehlen von 4.");
+    expect(text(e)).toContain("Gleis Beispiel, Dienstag, 15.12.2026"); expect(e.antwort.grenze).toContain("zählen noch nicht als fehlend");
+    expect(kopf("Fehlende LN KW 50")).toContain("2 Leistungsnachweise fehlen von 5, dazu 1 abgelehnt");
+    expect(frag("Fehlende LN KW 50", welt(), "fuhrpark").refus.code).toBe("kein_recht");
+  });
+  it("ln-f2: abgelehnt, mit Grund", () => {
+    expect(text(frag("Warum wurde der LN Bahnhof Muster abgelehnt"))).toContain("Dienstag, 08.12.2026: Unterschrift fehlt: Unterschrift vom Kunden (2-mal abgelehnt)");
+    expect(kopf("Welche LN sind abgelehnt in KW 51 und warum?")).toContain("Kein Leistungsnachweis ist abgelehnt");
+  });
+  it("ln-f3: Scans ohne Baustelle, aus dem Postfach", () => { expect(kopf("Welche Scans sind keiner Baustelle zugeordnet?")).toContain("1 Scan ist noch keiner Baustelle"); });
+  it("ln-f4: Stand einer Baustelle in der genannten Woche", () => {
+    expect(kopf("Wie ist der Stand beim LN Bahnhof Muster KW 50")).toContain("1 von 5 Tagen angenommen, 2 fehlen, 1 abgelehnt");
+    expect(frag("Wo steht der Leistungsnachweis einer Baustelle?").antwort.rueckfrage).toBe(true);
+  });
+  it("ln-f5: was dem Entwurf fehlt", () => {
+    expect(kopf("Was fehlt dem Entwurf von Gleis Beispiel?")).toContain("Dem Entwurf fehlt eine Datei an 4 Tagen");
+    const w = welt(); for (const d of w.data.weeks[1].blocks[1].days) delete d.kunde;
+    expect(kopf("Was fehlt dem Entwurf von Gleis Beispiel?", w)).toMatch(/fehlt der Kunde im Plan.*So geht er nicht hinaus/);
+  });
+  it("ln-f6: welcher Kunde am häufigsten ablehnt", () => { expect(kopf("Welche Kunden lehnen am häufigsten ab?")).toBe("Im geladenen Plan: Am häufigsten lehnt Muster AG ab (2-mal)."); });
+});

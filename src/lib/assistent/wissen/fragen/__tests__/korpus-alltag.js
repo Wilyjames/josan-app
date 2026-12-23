@@ -228,4 +228,7 @@ export const ALLTAG = Object.freeze([
   ["-", "Wenn der Bagger ausfällt, was dann?"],
   ["-", "Ich habe Hunger"],
   ["-", "Übersetze das ins Polnische"],
+  ["mat-f4", "Welches Material hat Beispiel Ben?"],
+  ["fz-f5", "Was kostet uns der Sprinter?"],
+  ["fz-f6", "who drives the Sprinter this week"],
 ]);
