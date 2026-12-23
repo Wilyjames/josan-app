@@ -189,39 +189,58 @@ async function rufen(fragen) {
   return data;
 }
 
+/** SRV2 (23.12.2026) : 500 questions par demande, une demande APRÈS l'autre. Hier jusqu'à 2 000 d'un coup, et le reste au même instant : l'Einsatzleitung
+ *  et le Lohn dépassaient le délai du serveur, et TOUTES les personnes restaient « Prüfung nicht möglich ». Les réponses
+ *  s'affichent au fur et à mesure si c'est long (une fois par seconde au plus), sinon en une fois à la fin. */
+export const MEDIZIN_PAKET = 500;
+
 function senden() {
   if (!OFFEN.size) return null;
-  const paket = [...OFFEN.entries()].slice(0, 2000);
-  for (const [k] of paket) { OFFEN.delete(k); IM_FLUG.add(k); }
-  const fragen = paket.map(([, v]) => v), profil = PROFIL;
+  const alle = [...OFFEN.entries()], profil = PROFIL;
+  for (const [k] of alle) { OFFEN.delete(k); IM_FLUG.add(k); }   // en route : la même question ne repart pas, même si son paquet attend son tour
   const lauf = (async () => {
-    try {
-      const antworten = await rufen(fragen);
-      const zeit = Date.now();
-      paket.forEach(([k], i) => {
-        const a = Array.isArray(antworten) ? antworten[i] : null;
-        if (a && typeof a.planbar === "boolean") {
-          CACHE.set(k, { urteil: Object.freeze({ planbar: a.planbar,
-            gruende: Object.freeze((a.gruende || []).map((g) => Object.freeze({ motiv: String(g.motiv || ""),
-              funktionen: Object.freeze(Array.isArray(g.funktionen) ? g.funktionen.map(String) : []),
-              // Hotfix Sperre 10.11.2026 : `ausser` (migration 20261110111100) — les fonctions que ce motif Pflicht NE ferme PAS
-              ...(Array.isArray(g.ausser) && g.ausser.length ? { ausser: Object.freeze(g.ausser.map(String)) } : {}) }))) }), zeit });
-          FEHLER.delete(k);
-        } else FEHLER.set(k, zeit);
-      });
-    } catch (e) {
-      console.warn("[medizinUrteil] planbar_medizinisch", e && (e.message || e));
-      const zeit = Date.now(); if (e && String(e.code) === "42501" && PROFIL === profil) VERWEIGERT = true;
-      for (const [k] of paket) FEHLER.set(k, zeit);
-    } finally {
-      for (const [k] of paket) IM_FLUG.delete(k);
+    let gesperrt = false, gemeldet = Date.now();
+    for (let i = 0; i < alle.length; i += MEDIZIN_PAKET) {
+      const paket = alle.slice(i, i + MEDIZIN_PAKET);
+      if (PROFIL !== profil) break;                              // un autre compte : ses questions à lui repartiront ; celles-ci n'ont plus de destinataire
+      if (gesperrt) { const zeit = Date.now(); for (const [k] of paket) { FEHLER.set(k, zeit); IM_FLUG.delete(k); } continue; }
+      gesperrt = await paketSenden(paket, profil);
+      if (Date.now() - gemeldet >= 1000 && i + MEDIZIN_PAKET < alle.length) { gemeldet = Date.now(); melden(); }
     }
     melden();
   })();
   UNTERWEGS.add(lauf);
   lauf.finally(() => UNTERWEGS.delete(lauf));
-  if (OFFEN.size) planen();
   return lauf;
+}
+
+/** Un paquet : ses réponses rangées, ou son échec. → true : le serveur refuse ce compte (42501), les paquets suivants ne partent pas. */
+async function paketSenden(paket, profil) {
+  let gesperrt = false;
+  try {
+    const antworten = await rufen(paket.map(([, v]) => v));
+    if (PROFIL !== profil) return false;                         // le compte a changé pendant la réponse : jamais la réponse de l'un chez l'autre
+    const zeit = Date.now();
+    paket.forEach(([k], i) => {
+      const a = Array.isArray(antworten) ? antworten[i] : null;
+      if (a && typeof a.planbar === "boolean") {
+        CACHE.set(k, { urteil: Object.freeze({ planbar: a.planbar,
+          gruende: Object.freeze((a.gruende || []).map((g) => Object.freeze({ motiv: String(g.motiv || ""),
+            funktionen: Object.freeze(Array.isArray(g.funktionen) ? g.funktionen.map(String) : []),
+            // Hotfix Sperre 10.11.2026 : `ausser` (migration 20261110111100) — les fonctions que ce motif Pflicht NE ferme PAS
+            ...(Array.isArray(g.ausser) && g.ausser.length ? { ausser: Object.freeze(g.ausser.map(String)) } : {}) }))) }), zeit });
+        FEHLER.delete(k);
+      } else FEHLER.set(k, zeit);
+    });
+  } catch (e) {
+    console.warn("[medizinUrteil] planbar_medizinisch", e && (e.message || e));
+    if (PROFIL !== profil) return false;
+    const zeit = Date.now(); if (e && String(e.code) === "42501") { VERWEIGERT = true; gesperrt = true; }
+    for (const [k] of paket) FEHLER.set(k, zeit);
+  } finally {
+    if (PROFIL === profil) for (const [k] of paket) IM_FLUG.delete(k);
+  }
+  return gesperrt;
 }
 
 /** Attend que les questions posées jusqu'ici aient leur réponse (ou leur
@@ -312,3 +331,10 @@ export function maPlanbarVerdeckt(maDokumente, dokumentTypen, funktionen, now, e
   const gesperrteFunktionen = alleFunktionen ? [] : [...new Set(gruende.flatMap((g) => g.funktionen || []))];
   return { planbar: gruende.length === 0, gruende, gesperrteFunktionen, alleFunktionen, ...(lokal.hinweise ? { hinweise: lokal.hinweise } : {}) };   // HOTFIX PLANSPERRE 11.11.2026 : les Hinweise des types jugés ici (jamais un serverTyp)
 }
+
+// M2 (C4-ABNAHME-3, 23.12.2026) — CE QUE CE PROFIL NE LIT PAS, IL NE LE JUGE PAS. Le serveur lui retire les pièces médicales mais lui laisse
+// les types : tout calcul « exigé − présent » disait « fehlt » pour chacun, et le publiait pour tous les profils.
+/** Les types que le poste peut juger avec les pièces reçues. Avec le droit (ou hors session Dispo) : la liste même. */
+export const beurteilbareTypen = (typen) => (Array.isArray(typen) && medizinVerdeckt() ? typen.filter((t) => !serverTyp(t)) : typen);
+/** `liste` : ce que rend `nichtPlanbar`. Une seule personne sans réponse (en route, refusée, tombée) : le nombre n'est pas mesuré → `undefined`, jamais « alle ». */
+export const nurBeantwortet = (liste) => (Array.isArray(liste) && liste.some((x) => x && (x.gruende || []).some((g) => g && g.nichtMoeglich)) ? undefined : liste);
