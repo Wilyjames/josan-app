@@ -11,8 +11,10 @@ FINI · Bauer `zeit` (`Z_zeit`) + page · c4/direkt-zeit-1223 @ eaec4779e1e (= e
 - **Page** (bus, `seite/kommt.js` et `teile/b10-voraus.js`) : supporte chaque série absente. Bâtie dans cinq états (sans `zeit`, plein, vide, tout refusé, sans plan ni carburant), à 1440 et 390 : aucun « undefined », aucune erreur, rien ne déborde. **À rebâtir par C4-PLAN-WIRTSCHAFT.**
 - **À relire par K12** : `direkt/ohneBetraege.js`, une ligne de plus dans `fuerProfil`. Les montants des demandes sont des nombres nus dans une liste, le filtre ne pouvait pas les reconnaître : `zeit.tank` part à `null` sans droit au Tankgeld.
 - **Pour l'hôte (COORD2)** : `STUECKE` (`host/protokoll.js:26`) ne contient pas `zeit` : si sa lecture échoue plus tard, la page perd la dernière valeur au lieu de la garder. Pas changé.
-- **49810da596f est déjà dans l'essai ; il manque eaec4779e1e** : une ligne, `zeit` nomme ses clés sous leurs deux noms (`magasin`, règle de K3).
-- Environ 0,3 s sur le banc. Pas essayé : la vraie base, le bloc dans l'app montée.
+- Réuni par COORD4 dans 401a36d27bf. Reste à prendre : e1c2c0a17a8, seulement le script d'essai `zeit-app.mjs`.
+- **Dans l'app montée** (`zeit-app.mjs`, essai 401a36d27bf, page bâtie depuis le bus @ 493ddd14b15, direction, 1440 et 390, vrais clics) : 70/70. Avec la migration : 24 semaines prévues et déclarées, toutes les séries là. **Sans la migration** : « Zeitachse: nicht gelesen » en haut, « Messreihen: nicht gelesen » dans le registre ; 127 maisons, 13 Fälle et les quatre modes vivent, aucune erreur de page, rien de nouveau écrit.
+- Trouvé par cet essai et corrigé (493ddd14b15) : sans `zeit`, l'en-tête disait « Rückrechnung: 0 » et les Bahnhöfe disparaissaient. **La page est donc à rebâtir une dernière fois.**
+- Environ 0,3 s sur le banc. Pas essayé : la vraie base.
 - Tests de `planspielFassung` : 834 verts en UTC (31d3d7ef1dd), 831 en heure de Berlin (739fd6004e3). `rechte.test.js:30` (C2-KONZEPT-RECHTE) a été rouge une fois pendant que le banc chargeait la machine, puis vert trois fois de suite, seul : pas reproduit, cause non établie.
 - ESLint : rien dans mes fichiers ; 4 erreurs ailleurs (`einstieg/Direkt.jsx:14`, `laden.js:26, 36, 39`), à l'hôte.
 
