@@ -41803,7 +41803,7 @@
      "gesteId": "datencenter.vorschlaegeAuto",
      "geste": "src/modules/datencenter/registerNachfuehrung.js:81",
      "schirm": "src/modules/datencenter/components/DatencenterSituationen.jsx:98",
-     "rechtZeile": "src/modules/datencenter/registerRepository.js:556",
+     "rechtZeile": "src/modules/datencenter/registerRepository.js:559",
      "ausloeser": {
       "art": "folge",
       "von": "datencenter.registerNachfuehren"
