@@ -1,13 +1,15 @@
--- Retour de 20261223200000 (jamais joué d'office) : après les retours de 204000, 203000, 202000 et 201000. Rend le corps de 20261208034200 au caractère (md5 6ec1ff70f21a5d0a1c6b97bb345f7dba) ; n'efface aucune ligne.
+-- Retour de 20261223200000 (jamais joué d'office) : après les retours de 204000, 203000, 202000 et 201000. Rend le corps de 20261208034200 au caractère (md5 6ec1ff70f21a5d0a1c6b97bb345f7dba ; en production, filtre 1–40 : e6110b87e2e6c72e91826650ec095def) ; n'efface aucune ligne.
 do $z5$
 declare
   v_m text := (select md5(p.prosrc) from pg_proc p where p.oid = to_regprocedure('public.tagesbericht_mein_zwilling_profil_schritte(uuid,text[])'));
+  v_nr text;   -- le filtre du numéro d'étape en vigueur : '[1-8]' (corps du fichier) ou 1 à 40 (la production, où REPRISE a appelé jumeau_nr_filter_setzen(true) : md5 e6110b87…)
 begin
   if v_m is null then return; end if;
-  if v_m not in ('6ec1ff70f21a5d0a1c6b97bb345f7dba', 'd4bd435a9b899c99d3ed04c5a0523cdf') then
+  if v_m not in ('6ec1ff70f21a5d0a1c6b97bb345f7dba', 'd4bd435a9b899c99d3ed04c5a0523cdf', 'e6110b87e2e6c72e91826650ec095def', '12ae14c38ec98b5e0584956c35da6d6a') then
     raise exception 'inverse 20261223200000 : tagesbericht_mein_zwilling_profil_schritte porte un corps inconnu (md5 %) — rien n''est écrit', v_m using errcode = '55000';
   end if;
-  execute $ddl$
+  v_nr := case when v_m in ('e6110b87e2e6c72e91826650ec095def', '12ae14c38ec98b5e0584956c35da6d6a') then '([1-9]|[1-3][0-9]|40)' else '[1-8]' end;
+  execute replace($ddl$
 create or replace function public.tagesbericht_mein_zwilling_profil_schritte(p_ich uuid, p_meine text[])
 returns jsonb
 language plpgsql
@@ -113,7 +115,16 @@ end;
 $$;
 revoke all on function public.tagesbericht_mein_zwilling_profil_schritte(uuid, text[]) from public, anon, authenticated;
 grant execute on function public.tagesbericht_mein_zwilling_profil_schritte(uuid, text[]) to service_role;
-$ddl$;
+$ddl$, '[1-8]', v_nr);
+end
+$z5$;
+
+do $z5$
+declare v_d text := pg_get_functiondef(to_regprocedure('public.jumeau_nr_filter_setzen(boolean)'));
+begin
+  if v_d is not null and position('profil_schritte_1223' in v_d) > 0 then
+    execute replace(v_d, '''tagesbericht_mein_zwilling_profil_schritte_1223'', ''zwilling_schirm_ziele'', ', '');
+  end if;
 end
 $z5$;
 
