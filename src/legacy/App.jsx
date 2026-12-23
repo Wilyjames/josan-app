@@ -4752,7 +4752,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // l'écran : sans ce champ, il ramenait le lecteur sur la file « Nach Tag ».
     // Les cibles qui ne le portent pas se comportent exactement comme hier.
     if(z.view==="ln"&&z.lnKey)setLnZiel({key:z.lnKey,weekTag:z.weekTag||null,
-      unteransicht:z.unteransicht||null,t:Date.now()});else if(z.view==="ln"&&z.unteransicht)setLnZiel({key:"",weekTag:z.weekTag||null,unteransicht:z.unteransicht,t:Date.now()});
+      unteransicht:z.unteransicht||null,t:Date.now()});else if(z.view==="ln"&&(z.unteransicht||z.bi!=null))setLnZiel({key:"",weekTag:z.weekTag||null,unteransicht:z.unteransicht||null,...(z.bi!=null?{bi:z.bi}:{}),t:Date.now()});
     // 04.09.2026 (20 h 05) : « Neue Nachricht: <Baustelle> » ouvre LE fil, pas
     // l'écran. Même doctrine que le Kasten et le LN ci-dessus.
     if(z.view==="msgs"&&z.konvId)setChatZiel(z.konvId);
@@ -4839,7 +4839,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     if(!o)return;
     const nichtMehr=()=>props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");
     if(o.art==="kasten"){const w=data.weeks[idx];
-      if(a.view==="plan"&&w&&w.blocks&&w.blocks[o.bi])setPlanZiel({bi:o.bi,weekTag:w.tag,t:Date.now()});else nichtMehr();}
+      if(a.view==="plan"&&w&&w.blocks&&w.blocks[o.bi])setPlanZiel({bi:o.bi,weekTag:w.tag,t:Date.now()});else if(a.view==="ln"&&w&&w.blocks&&w.blocks[o.bi])setLnZiel({key:"",weekTag:w.tag,bi:o.bi,unteransicht:null,t:Date.now()});else nichtMehr();}
     else if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);
       if(k)phaseCOeffnen({schirm:"akte",baustelleKey:k});else nichtMehr();}
     else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}

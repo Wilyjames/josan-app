@@ -230,7 +230,7 @@ function Heute({ h, onPlan, onGehZu }) {
               <span className="sx-zeit">{b.von ? <>{b.von}<span className="sx-zeit-bis">{b.bis ? `–${b.bis}` : ""}</span></> : b.ohneUhrzeit ? <span className="sx-ohne-uhrzeit">{tt("ohne Uhrzeit")}</span> : "—"}</span>
               <span className="sx-ort"><b>{b.name}</b>{b.kunde ? <span className="sx-ort-k">{b.kunde}</span> : null}{b.nacht ? <span className="sx-ort-k" data-anker="start.heute.nacht">{tt("Nachtschicht seit gestern")}</span> : null}</span>
               <span className="sx-wer"><StartIcon name="leute" groesse={16} /><span>{b.leute}</span></span>
-              {b.fehlt ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.fehlt" title={tt("Abwesend gemeldet, noch kein Ersatz im Plan")}><i aria-hidden="true" />{b.fehlt} {tt(b.fehlt === 1 ? "Person fehlt" : "Personen fehlen")}</span> : b.unbestaetigt
+              {b.fehlt ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.fehlt" title={tt("Abwesend gemeldet, noch kein Ersatz im Plan")}><i aria-hidden="true" />{b.fehlt} {tt(b.fehlt === 1 ? "Person fehlt" : "Personen fehlen")}{b.unbestaetigt ? <span data-anker="start.heute.unbestaetigt"> · {b.unbestaetigt} {tt("unbestätigt")}</span> : null}</span> : b.unbestaetigt
                 ? <span className="sx-pille sx-pille-gelb" data-anker="start.heute.unbestaetigt"><i aria-hidden="true" />{b.unbestaetigt} {tt("unbestätigt")}</span>
                 : <span className="sx-pille sx-pille-ok"><StartIcon name="haken" groesse={14} />{tt("bestätigt")}</span>}
             </>);
