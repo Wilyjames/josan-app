@@ -1,5 +1,7 @@
 # Téléphone : chaque écran à deux touches (CSS-TELEFON, 23.12.)
 
+**RETIRÉ le 23.12. à 19:20, ordre du Chef : « Remets juste ma navigation comme c'était. »** Le menu est de nouveau celui d'avant. Ne plus prendre `c4/css-telefon-zwei-tipps-1223`, ni `c4/css-telefon-1223b` @ a391ff653fc : ils portent le menu retiré. La suite vit dans `c4/css-tout-1223`.
+
 Compté dans l'app montée à 360, monde inventé, menu de chaque profil. Une touche : la barre du bas. Deux : « Mehr », puis une ligne du menu. Trois : « Mehr », la Zentrale, puis l'onglet dans la bande.
 **Limite :** ce sont les écrans du menu. Les fenêtres et les boutons à l'intérieur d'un écran ne sont pas comptés ; l'app du Mitarbeiter non plus.
 

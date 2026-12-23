@@ -1,0 +1,49 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js b/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js
+index fd4d95e6524..61a779e5f18 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/buehne-direkt.js
+@@ -40,6 +40,7 @@
+     if (fokus || !a) n.el.contentWindow.focus(); if (fokus && sicht) n.api.fokus(sicht.fokus);
+     if (a) { a.el.className = 'geht'; setTimeout(() => weg(a), SAUM); }
+     if (recht) n.el.contentWindow.postMessage(recht, herkunft); if (dran) n.api.nachricht({ ...dran, h: [], dran: { ...dran.dran, h: [] } }); if (auto) n.api.nachricht(auto); else ersatz(n);
++    if (n.fragen && app) n.fragen.splice(0).forEach(d => app.postMessage(d, herkunft));
+     melde(); anApp({ art: 'gezeigt', gelesen: n.meta.gelesen, ms: Math.round(performance.now() - n.ab) }); schau();
+   }
+   /* Eine Runde: Was ist zu tun? */
+@@ -56,6 +57,7 @@
+   addEventListener('message', e => {
+     if (e.origin !== herkunft) return;
+     if (jetzt && e.source === jetzt.el.contentWindow) { if (app) app.postMessage(e.data, herkunft); return; }   // was die Seite ihrem parent sagt, meint die App: unverändert weiter
++    if (neu && e.source === neu.el.contentWindow) { (neu.fragen = neu.fragen || []).push(e.data); return; }   // sie fragt schon, bevor sie zu sehen ist (der Stand des Stopps): Die Frage geht nach dem Umschalten hinaus, nicht verloren
+     if (!app || e.source !== app) return; const m = K.nachricht(e.data); if (!m) { if (jetzt && e.data && !(e.data.von === 'josan-app' && /^(stand|puls)$/.test(e.data.art))) jetzt.el.contentWindow.postMessage(e.data, herkunft); return; }
+     meta.puls = Date.now();
+     if (m.art === 'puls') { meta.verbunden = m.verbunden; meta.laeuft = m.laeuft; meta.takt = m.takt; if (jetzt && !offen && m.gelesen && K.ms(m.gelesen) >= K.ms(jetzt.meta.gelesen)) { jetzt.meta.gelesen = m.gelesen; if (m.ng) jetzt.meta.ng = m.ng; } return melde(); }
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
+index 3d9834b0a61..31d0e56d52a 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/e1-direkt.js
+@@ -26,6 +26,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+       vf: S.vf >= NF - 1 ? null : raus('fakt', S.vf), merk: kopie(S.merk), kam: { an: KAM.an, hand: KAM.hand },
+       an: { ab: mb(AN.ab, 'ma'), aus: mb(AN.aus, 'ma'), fz: mb(AN.fz, 'obj'), wenn: WW.raus(raus), kmh: AN.kmh === TEMPO() ? null : AN.kmh, ohnePreis: AN.ohnePreis, bett: AN.geld.bett, wechsel: AN.geld.wechsel, min: Object.entries(AN.geld.min).map(([k, v]) => { const [m, b] = k.split('|'); return [raus('ma', m), raus('bs', b), v]; }), km: Object.entries(AN.geld.km).map(([k, v]) => { const [m, b] = k.split('|'); return [raus('ma', m), raus('bs', b), v]; }), weg: AN.genommen.length, titel: AN.genommen.map(g => g.kurz + ': ' + g.titel) }, prot: kopie(PROT.l) || [],
+       einst: typeof EINST !== 'undefined' && EINST.st ? { st: kopie(EINST.st), P: kopie(EINST.P) } : null,
++      auto: typeof AUTO !== 'undefined' && AUTO.st ? { tab: AUTO.st.tab, filter: AUTO.st.filter } : null,   // welcher Reiter des Autopiloten offen war („Rechte“ mit dem Stopp)
+       woche: typeof WOCHE !== 'undefined' && WOCHE.an() ? { von: WOCHE.w().von, wo: ortRaus(S.wo) } : null,
+       seite: $('seite').scrollTop, tabs: $('raumtabs').scrollLeft, y: ICH.scrollY, rahmen: $('rahmen').className.split(/\s+/).filter(c => c === 'menue'), fokus: a && a !== document.body ? (a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.do ? '[data-do="' + CSS.escape(a.dataset.do) + '"]' : '') : '' };
+   }
+@@ -42,6 +43,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+     setz('ab', 'ma', an.ab); setz('aus', 'ma', an.aus); setz('fz', 'obj', an.fz); AN.wenn = WW.hinein(an.wenn, rein); if (an.kmh != null) AN.kmh = an.kmh; AN.ohnePreis = an.ohnePreis; AN.geld.bett = an.bett; AN.geld.wechsel = an.wechsel == null ? null : an.wechsel; (an.min || []).forEach(([m, b, w]) => { const i = rein('ma', m), j = rein('bs', b); if (i >= 0 && j >= 0) AN.geld.min[i + '|' + j] = w; }); an.km.forEach(([m, b, w]) => { const i = rein('ma', m), j = rein('bs', b); if (i >= 0 && j >= 0) AN.geld.km[i + '|' + j] = w; });
+     if (an.weg) { PROT.neu({ art: 'zurueck', titel: 'Neue Daten der App: ' + (an.weg === 1 ? 'Der übernommene Vorschlag ist' : an.weg + ' übernommene Vorschläge sind') + ' gelöst. Bitte neu prüfen.', grund: an.titel.join(' · '), wer: 'du' }); hin = (an.weg === 1 ? 'Dein übernommener Vorschlag war' : 'Deine übernommenen Vorschläge waren') + ' mit dem alten Stand geprüft. Bitte prüfe neu.'; }
+     if (v.einst && typeof EINST !== 'undefined' && EINST.st) { Object.assign(EINST.st, v.einst.st); if (v.einst.P) Object.assign(EINST.P, v.einst.P); EINST.putzen(); }
++    if (v.auto && typeof AUTO !== 'undefined' && AUTO.st) Object.assign(AUTO.st, v.auto);
+     if (AN.zahl() + AN.geldZahl() !== war) AN.geaendert(); if (S.modus === 2) S.opt = Math.max(0, rat());
+     v.rahmen.forEach(c => $('rahmen').classList.add(c)); return hin;
+   }
+@@ -77,7 +79,7 @@ if (typeof BUEHNE !== 'undefined' && BUEHNE) {
+   const werteAlt = werte; werte = function () { werteAlt(); if (hellZahl.length && Date.now() < hellBis) document.querySelectorAll('#werte .wert').forEach(w => { if (hellZahl.includes(w.querySelector('small').textContent)) w.classList.add('dneu'); });
+     if (!S.live && (S.modus === 3 || S.modus === 0 && S.profil !== 'gf') && nachHier()) document.querySelectorAll('#werte .wert').forEach(w => { w.classList.add('dalt'); w.title = 'Wird nachgerechnet. Du siehst noch die Zahl von vorher.'; if (!w.querySelector('em')) w.insertAdjacentHTML('beforeend', '<em>' + K.NACH + '</em>'); }); };
+   /* ---------- Ist gerade frei? '' = ja · 'hand' = gleich wieder · 'probe' = erst, wenn du es sagst ---------- */
+-  ['pointerdown', 'pointermove', 'wheel', 'keydown', 'input', 'touchmove', 'scroll'].forEach(n => ICH.addEventListener(n, e => { if (n !== 'pointermove' || e.buttons) { tasten = performance.now(); if (n !== 'scroll') BUEHNE.beruehrt = Date.now(); } }, { capture: true, passive: true }));
++  ['pointerdown', 'pointermove', 'click', 'wheel', 'keydown', 'input', 'touchmove', 'scroll'].forEach(n => ICH.addEventListener(n, e => { if (n !== 'pointermove' || e.buttons) { tasten = performance.now(); if (n !== 'scroll') BUEHNE.beruehrt = Date.now(); } }, { capture: true, passive: true }));
+   const probe = () => S.modus === 2 || AN.zahl() + AN.geldZahl() > 0 || S.live || S.tour || S.bezug || S.auto || (typeof AUTO !== 'undefined' && AUTO.st && AUTO.st.lauf > 0) || Object.values(S.ein || {}).some(e => Object.keys(e).length) || (typeof EINST !== 'undefined' && EINST.P && (Object.keys(EINST.P.w).length || Object.keys(EINST.P.ausf).length || EINST.P.fest.length));
+   function frei() { if (!BALD && probe()) return 'probe'; /* beim Öffnen (BALD) läuft keine Probe: Der zweite Teil der Lesung darf in jedem Reiter kommen */ const a = document.activeElement; return $('fenster').open || FING.size || performance.now() - tasten < 1200 || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.id !== 'zug') || $('welt').classList.contains('flug') ? 'hand' : ''; }
+   /* ---------- Die App lädt sich für eine neue Fassung selbst neu (app: src/modules/pwa/rueckkehr.js) ----------

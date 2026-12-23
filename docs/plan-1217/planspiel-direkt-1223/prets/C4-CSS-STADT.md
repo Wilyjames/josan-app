@@ -1,5 +1,18 @@
 # CSS de la page de la ville (CSS-BUERO, compte 4)
 
+## PRÊT, lot 2 : `prets/C4-CSS-STADT-2.patch` (après le lot 1)
+Des feuilles de style seulement. Regardé : dix maisons, neuf sortes de cartes, les fenêtres, à 360, 768 et 1440.
+
+1. Cartes : l'image d'un projet était coupée ; elle est entière.
+2. Tableaux au téléphone : les titres des colonnes se touchaient (« Gemeldet Geschlossen Std. bis dahin ») ; ils sont séparés.
+3. Tablette debout : dans le dessin d'une maison, les noms faisaient 7 de haut, illisibles. Ils ne sont plus que dans la rangée dessous, comme au téléphone.
+4. Au doigt, 44 de haut : les liens d'une carte (32 avant), « Empfohlenen Wert übernehmen » (36), les boutons vers l'app (40), les gares du tableau (15).
+5. Téléphone bas (360 × 740) : le dessin de l'Einsatzleitung a plus de place ; l'épreuve 31, rouge avant, est verte (156/156).
+
+**Image** : `inventaire/css-1223/stadt-lot-2-avant-apres.jpg` (en haut avant, en bas après).
+**Épreuves** : 28, 28-menues, 31, 53 vertes, 17 et 39 vertes à 390. Rouges, pareilles sans mes lots : 10 (49/52), 35-dingkarte (3/22, s'arrête sur ces données), 36-innen (2/3).
+**Reste petit, exprès** : les points de la carte (17 à 27) ; les agrandir les ferait se couvrir. Chaque lieu s'ouvre aussi par « Alles finden », à 44.
+
 ## PRÊT, lot 1 : `prets/C4-CSS-STADT-1.patch`
 Se pose sur `seite/` du bus avec `git apply` (essayé sur l'état du 23.12., 19:20). Neuf feuilles de style, 31 lignes. Aucun programme, aucun texte changé.
 
@@ -21,4 +34,4 @@ Se pose sur `seite/` du bus avec `git apply` (essayé sur l'état du 23.12., 19:
 - « Die App hat nicht geantwortet. Es ist nichts passiert. » porte une coche verte.
 
 ## Suite
-Maisons, salles et cartes ; fenêtres ; 768 et 1440 ; doigt sous 150 ms ; règles du téléphone à nettoyer ; visite guidée en entier.
+Doigt sous 150 ms ; règles du téléphone à nettoyer ; visite guidée en entier.

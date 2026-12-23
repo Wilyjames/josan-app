@@ -202,3 +202,17 @@ Tests : dossiers touchés, série entière pas rejouée. Boutons essayés un par
 6. **Direkt zu** : Projekte 12 → 0 au-delà de deux clics, Personal 2 → 0, Lohn 7 → 2.
 
 Vu au banc, monde inventé, 360 × 780, principal Administrator et vue Geschäftsführung : `compte4/bilder-Z0-MEIN/`. Tests des dossiers touchés verts. Trois rouges d'épingles restent, sur des fichiers que je ne touche pas (PlanspielTor.jsx, tagesbericht/index.js) : mz-1218, dossier-warum-1219, dossier-audit-3-1219. Pas fait : série entière, Safari, vrai téléphone, vraie base.
+
+## h98 · `c4/h98-ma-seite-1223` @ f3fa5dcfc8b (sur `reprise/c2-h98-1223` @ ddf6e4d22f1)
+
+1. **Mitarbeiter** : « Mein digitaler Zwilling » ouvert depuis Plan (app rechargée) se remplit en moins de 2 s ; Heute s'ouvre derrière la feuille. Panne : après 20 s, « nicht gelesen » et l'ancienne vue ouverte. En fermant, la personne est sur Heute.
+2. **« Pflichten vor dem Einsatz » 2 / 56** : pas un droit, pas une réserve partagée. La base neuve du banc n'a que 4 Dokumenttypen ; la première ouverture de la direction en ajoute 15 dans `state:verwaltung`. Avant : 2 pour QM et Teamleiter ; après : 56 pour eux aussi, même en premiers, faits effacés. À vérifier en production, en lecture : le nombre de `dokumentTypen` dans `state:verwaltung`.
+3. **« Fehlende Rechnungen » 6 / 79 (Unterkunft)** : vraie différence. Un profil sans l'écran des LN ne mesure que la semaine ouverte. La carte dit « mindestens 6 » et « Dein Profil sieht hier nicht alles. Es können mehr sein. » ; 79 sans ajout dès qu'un autre a mesuré.
+4. **Schichttausch** : « Antrag öffnen » descend jusqu'au Tausch.
+5. Page du Chef : compte à plusieurs profils, et « Deine Schritte nach Profil » parti (voir socle 23).
+
+Ouvert : « Bestätigte Schichten ohne Leistungsnachweis » vu à 3 puis à 9 selon l'ordre d'ouverture ; cause pas cherchée. Pas fait : série entière, Safari, vrai téléphone.
+
+### Suite : `c4/h98-pflichten-1223` @ 456e411ea9b (sur `c4/h98-konto-1223` @ 8ddc9af5d72) — remplace f3fa5dcfc8b et b7f3e594e96
+
+Le tri se fait à la source commune (`zwillingZustand/zustand.js`, sous `zwilling:nach_planspiel_1223`) : Unterkunft lit toujours sa propre mesure, « Fehlende Rechnungen: mindestens 6 », dans les trois ordres d'ouverture essayés (79 chez la direction). QM et Teamleiter : 56 en ouvrant les premiers, catalogue présent. Tests : 773 verts, puis 282 verts sur 284 autour de la file ; les deux rouges (mz-1218, concept-reste-1213-rest) le sont déjà sur ddf6e4d22f1.

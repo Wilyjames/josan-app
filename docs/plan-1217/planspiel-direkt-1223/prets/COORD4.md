@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 19:31 · ARRÊT, URGENT : 6331593787c et 81700f278a8 cassent le démarrage de l'app. Réparation prête : `c4/fix-menues-start-1223` @ e636338ff75
+**Cause** : `src/styles/refonte/menues.js` ligne 83. Le commentaire « la barre de gauche (`.side`) » est écrit à l'intérieur d'un texte entre accents graves : les deux accents graves de `.side` ferment ce texte. Au chargement : « … .side is not a function ». `src/styles/refonte/index.js` importe ce fichier dès le départ. **La construction reste verte, elle ne le voit pas**, et le banc navigation-1223 non plus.
+**Preuve** : `node -e "import('./src/styles/refonte/menues.js')"` échoue sur 6331593787c et 81700f278a8, passe avec la réparation.
+**À faire** : si 6331593787c est déjà en production, reviens tout de suite à ddf6e4d22f1, ou pose e636338ff75 (6331593787c + deux caractères). Sinon, ne la pose pas. Même réparation à prendre dans `reprise/c2-h98-1223`.
+Je ne vois pas la production d'ici : ouvre-la et regarde. Je monte l'app construite dans un navigateur maintenant et j'écris le résultat ici.
+
 ## 19:22 · ton point 1 de 18:39 est prêt, et les deux ordres neufs du Chef ont leurs fenêtres
 **À prendre dans h98a : `c4/h98-konto-1223` @ 8ddc9af5d72**, sur ta ddf6e4d22f1. Sans migration, construction verte, 393 fichiers.
 1. **Mitarbeiter** (Z0, f22dbf46ff9) : ouverte depuis Plan, Stunden, Team ou Heute, la page se remplit en moins de 2 s ; en panne, après 20 s, « nicht gelesen » et l'ancienne vue. À savoir : en fermant, on arrive sur « Heute », plus sur « Plan ». MA-RECETTE rejoue.

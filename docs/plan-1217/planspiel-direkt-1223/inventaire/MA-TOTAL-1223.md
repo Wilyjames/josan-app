@@ -1,8 +1,27 @@
 # L'app du Mitarbeiter : le total (fenêtre MA-RECETTE)
 
-État le 23.12., 17:40. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
+État le 23.12., 19:45. MA-RECETTE n'écrit aucune correction. App montée, données inventées, clés de production (`CLES-PROD-1223-H96.tsv`). Banc : `scripts/ma-recette-1223/`, branche `c4/ma-recette-1223`.
 
-**En une phrase : 128bb9fb1a7 et 17da3323127 sont BON ; fb899a1099f ne l'est pas encore, une porte du Feierabend reste (D20) ; rien n'est FINI tant qu'il reste un MANQUE.**
+**En une phrase : la tête du Mitarbeiter 1d5b303d759, le téléphone 17da3323127 et la suite de MA-3 53d37a35920 sont BON ; la page « Mein digitaler Zwilling » de h98 ne l'est pas encore ; pas FINI : restent D7, D16 et D26 à D30, un vrai téléphone et les suites de tests.**
+
+## Les verdicts du soir
+| Sha | Quoi | Verdict | Joué |
+|---|---|---|---|
+| 1d5b303d759 | tête du Mitarbeiter, D20 à D23 | BON | 180 vues, 17 gestes, lectures coupées une par une |
+| 53d37a35920 | MA-3, « Schnell melden » | BON | 180 vues, gestes, les 27 fonctions comptées |
+| 782ae638f47 | MA-3, D25 | corrigé | 360 et 1440 ; pas les 180 vues |
+| 7938bf585e8 | MA-2, trois gestes sans réseau | BON pour ces gestes | Zeiten erfassen, Bautagebuch, Material ; pas les 180 vues |
+| ddf6e4d22f1 | h98, clé `zwilling:nach_planspiel_1223` allumée | **PAS BON : page Zwilling** | 180 vues, 17 gestes sans erreur ; la page, bouton par bouton |
+| f22dbf46ff9 | Z0, la page ouverte depuis Plan | corrigé ; page PAS ENCORE BON (D26 à D29) | 5 personnes à 390 ou 360, 1 à 1440, sans réseau |
+
+### Petites branches pour la production
+| Sha | Quoi | Verdict |
+|---|---|---|
+| 02170ef751b, 1b338e75485 | Feierabend sans réseau | BON |
+| 6519a3b089f | l'app garde sa réserve après une mise à jour | BON ; reste : réseau coupé dans les 8 s après la mise à jour |
+| 7bf530fc44f | personne qui part | BON |
+| 5a819c70445 | « wartet auf Netz » sous des messages déjà partis | BON, 360 et 1440 |
+| a3c2c1ebe2a | conducteur absent | clé éteinte : BON. Clé allumée : **PAS BON**, confirmer, rouvrir, confirmer de nouveau : aucune cloche, mais l'écran dit le contraire |
 
 ## Les verdicts de l'après-midi
 | Sha | Quoi | Verdict | Joué |
@@ -86,11 +105,17 @@ Le tour des 180 vues a été refait sur les trois lots, sans régression vue : a
 | D17 | Fil de Baustelle vide : la phrase finit par deux points, « 25.12.. » | MA-3 | FAIT, revu sur la tête |
 | D18 | Team ouvert en premier dit « Ich bin da » à quelqu'un déjà signalé présent ; juste après un passage par Plan ou Heute | MA-1 | FAIT, revu sur la tête |
 | D19 | Feierabend refusé quand l'équipe avait noté l'arrivée | MA-1 | FAIT, revu sur 5aeddfe5f8d avec réseau ; sans réseau, voir D20 |
-| **D20** | Même geste sans réseau : la fin de travail se perd (en production, l'écran dit « ✓ » et la base refuse) | MA-1 | Heute : FAIT sur fb899a1099f. **Depuis Plan : MANQUE** |
+| **D20** | Même geste sans réseau : la fin de travail se perd (en production, l'écran dit « ✓ » et la base refuse) | MA-1 | FAIT, revu sur 1d5b303d759 |
 | D21 | Seule la semaine en cours n'est pas lue : le Plan s'ouvre sur KW 29, en juillet | MA-1 | FAIT, revu sur fb899a1099f |
-| D22 | Les confirmations ne sont pas lues : des Schichten confirmées redeviennent « offen » avec « Ablehnen » ; Stunden dit « 0:00 h, alles erfasst ». Seul le bandeau général « Nicht alles geladen » prévient | MA-1 | presque : Plan dit encore « 3 Schichten warten auf deine Antwort » et offre « Wochenplan bestätigen » |
+| D22 | Les confirmations ne sont pas lues : des Schichten confirmées redeviennent « offen » avec « Ablehnen » ; Stunden dit « 0:00 h, alles erfasst ». Seul le bandeau général « Nicht alles geladen » prévient | MA-1 | FAIT, revu sur 1d5b303d759 |
 | D23 | La clôture du mois n'est pas lue : « Dezember 2026 · abgeschlossen », et « Jetzt nachtragen » disparaît | MA-1 | FAIT, revu sur fb899a1099f |
 | D24 | Réseau affiché mais mort : Krankmeldung et absence arrivent, mais la cloche au bureau, « Vor Ort » au serveur et la photo de profil attendent la réouverture de l'app | MA-TELEFON | FAIT, revu sur 17da3323127 |
+| D25 | Team montre les chats à la place du formulaire, qui se ferme | MA-3 | FAIT, revu sur 782ae638f47 |
+| D26 | Zwilling neu : « Fahrgemeinschaft: Ich komme? » arrive sur « Meine Verfügbarkeit » | Z0 | MANQUE |
+| D27 | Zwilling neu : « Mehr dazu » ne montre que des « nicht eingetragen » | Z0 | MANQUE |
+| D28 | Zwilling neu : « Nichts in Arbeit, soweit gelesen. » alors que tout ce qui est affiché est lu | Z0 | MANQUE |
+| D29 | Zwilling neu : ouvert depuis Plan puis fermé, on se retrouve sur Heute | Z0 | MANQUE |
+| D30 | « Ist-Zeit eintragen » d'un jour de la semaine passée ouvre le Plan de cette semaine | MA-1 | MANQUE |
 
 **À revérifier :** « Datei nicht gefunden » en ouvrant un Tankbeleg. Mes données d'essai n'avaient pas de vrai envoi ; pas compté comme défaut.
 
