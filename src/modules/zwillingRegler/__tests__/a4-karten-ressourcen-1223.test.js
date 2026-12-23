@@ -63,6 +63,13 @@ describe("Material und Unterkunft", () => {
     expect(materialBefund({ heute: HEUTE, nurRueckgaben: true }).ruhigOffen).toBeUndefined();
     expect(materialBefund({ heute: HEUTE, nurRueckgaben: true }).ruhigText).toBe("Keine Rückgabe überfällig");
   });
+  it("zu lange draußen: der Tag der Ausgabe und ein Satz, kein Code « alter »", () => {
+    const r = { artikelId: "a", name: "Leuchte (Übung)", menge: 2, baustelle: "Nord", ueberfaellig: true, seit: "2026-12-11T10:00:00Z", ende: "2027-01-08T00:00:00Z", grund: "alter" };
+    const z = materialBefund({ rueckgaben: [r], heute: HEUTE, nurRueckgaben: true }).zeilen[0];
+    expect([z.tag, z.klein, z.grund]).toEqual(["11.12.", "zu lange draußen", "letzter Stand älter als 7 Tage"]);
+    const v = materialBefund({ rueckgaben: [{ ...r, einsatzVorbei: true, ende: "2026-12-18T00:00:00Z", grund: "beides" }], heute: HEUTE, nurRueckgaben: true }).zeilen[0];
+    expect([v.tag, v.klein]).toEqual(["18.12.", "Baustellenende"]);
+  });
   it("« 1 Stück fehlt », « heute », « steht genau auf dem Mindestbestand »", () => {
     const bew = [{ artikelId: "y", typ: "ausgabe", menge: 56, ts: "2026-12-01" }];
     const r = materialBefund({ inventar: [{ id: "x", name: "X", mindest: 2, verfuegbar: 1 }, { id: "y", name: "Y", mindest: 8, verfuegbar: 8 }], bewegungen: bew, heute: HEUTE });

@@ -14,12 +14,14 @@
 //  La Projektierung (besoin d'un dossier) n'est pas relue ici : son écran la compare déjà au Lager (bedarfLager.js).
 //  Aucun montant (le prix de l'article n'est jamais lu).
 // ============================================================
-import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; const TAG = 86400000; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
+import { materialBefund1215 } from "../../../lib/hotfixChiffresRessourcen1215.js"; import { ueberfaelligGrundLabel } from "../../material/logic.js"; import { berlinTag } from "../../../lib/dates.js"; const TAG = 86400000; import { wahrerSatz } from "../../../lib/kohaerenz1216.js";   // hotfix:chiffres_ressourcen_1215 R5
 const FENSTER = 56;
 const VORLAUF = 14;
 const WARN = 21;
 const tagMs = (s) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : NaN; };
 const kurz = (ms) => { const d = new Date(ms); return `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.`; };
+// A4 (23.12) : les motifs du module sont des codes (« alter ») ; et « zu lange draußen » se date du jour de SORTIE, pas de la fin du chantier à venir.
+const rueckTag = (r) => { const t = tagMs(berlinTag(new Date((!r.einsatzVorbei && r.grund === "alter" ? r.seit : r.ende) || NaN)) || ""); return Number.isFinite(t) ? kurz(t) : "fällig"; };
 const zahl = (n) => (Math.round(n * 10) / 10).toLocaleString("de-DE");
 
 /** La charge prévue : Schichten/jour des 14 prochains jours rapportées à celles des 56 derniers. */
@@ -76,7 +78,7 @@ export function materialBefund({ inventar = [], bewegungen = [], schichten = [],
   }
   const faellig = (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.ueberfaellig && !r.inPruefung);
   for (const r of [...faellig].sort((a, b) => String(a.ende || a.seit || "").localeCompare(String(b.ende || b.seit || "")))) {
-    zeilen.push({ key: `r|${r.artikelId}|${r.baustelle}`, tag: r.ende ? kurz(tagMs(r.ende.slice(0, 10))) : "fällig", klein: r.einsatzVorbei ? "Baustellenende" : r.baustelleEntfallen ? "Baustelle entfallen" : "zu lange draußen", wer: r.name || "Artikel", was: `${r.menge} auf ${r.baustelle}`, grund: r.grund || "Rückgabe fällig", ton: "orange", rang: 2, t: 0 });
+    zeilen.push({ key: `r|${r.artikelId}|${r.baustelle}`, tag: rueckTag(r), klein: r.einsatzVorbei ? "Baustellenende" : r.baustelleEntfallen ? "Baustelle entfallen" : "zu lange draußen", wer: r.name || "Artikel", was: `${r.menge} auf ${r.baustelle}`, grund: ueberfaelligGrundLabel(r.grund) || r.grund || "Rückgabe fällig", ton: "orange", rang: 2, t: 0 });
   }
   zeilen.sort((a, b) => (a.rang - b.rang) || (a.t - b.t));
   const inPruefung = (Array.isArray(rueckgaben) ? rueckgaben : []).filter((r) => r && r.ueberfaellig && r.inPruefung).length;   // A4 23.12 : « Keine Rückgabe überfällig » au-dessus de « Überfällig 1 »
