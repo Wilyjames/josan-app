@@ -102,7 +102,16 @@ export function planNeuLesen() {
   const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => "plan:week:" + t);   // diese Woche zuerst
   if (leseFehlerFuer(["plan:index"])) keys.push("plan:index");
   for (const k of BESTAETIGUNG) if (leseFehlerFuer([k])) keys.push(k);
-  return keys.length ? zustandNeuLesen(keys) : Promise.resolve(true);
+  return keys.length ? zustandNeuLesen(keys).then((ok) => { zuHeute(); return ok; }) : Promise.resolve(true);
+}
+/** Die App (App.jsx) stellt hier ihren Schritt « auf die Woche von heute » ein. Die nachgelesenen Wochen kommen eine nach
+ *  der anderen ; erst wenn alle da sind, steht fest, an welcher Stelle die von heute liegt. Einmal, dann nie wieder. */
+let heuteZeigen = null;
+export function heuteZeigenSetzen(fn) { heuteZeigen = typeof fn === "function" ? fn : null; }
+function zuHeute() {
+  const h = berlinTag(new Date());
+  if (!heuteFehlte || !heuteZeigen || wochenUngelesen().some((t) => traegt(montagVonWeekTag(t), h))) return;
+  heuteFehlte = false; setTimeout(() => { if (heuteZeigen) heuteZeigen(); }, 400);
 }
 
 const abonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };

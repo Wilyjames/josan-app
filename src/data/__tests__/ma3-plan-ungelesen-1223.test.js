@@ -96,6 +96,16 @@ describe("kommt die Woche von heute nach, steht der Schirm auf ihr", () => {
     expect(wocheNeuVerankern([alt], [alt, jetzt], 0)).toBe(1);
     expect(wocheNeuVerankern([alt, jetzt], [alt, jetzt], 0)).toBe(0);
   });
+  it("nach dem Nachlesen geht die App einmal auf die Woche von heute, nicht jedes Mal", async () => {
+    const D = await import("../../lib/dates.js"); const mo = new Date(D.berlinTag(new Date()) + "T12:00:00Z"); mo.setUTCDate(mo.getUTCDate() - ((mo.getUTCDay() + 6) % 7));
+    const tag = D.weekTagFor(mo), zeigen = vi.fn(); let gut = false;
+    U.heuteZeigenSetzen(zeigen); L.leseFehlerRelesenSetzen(async () => { if (gut) { U.wocheGelesen(tag); U.wocheGelesen(A); } });
+    U.wocheUngelesenMelden(tag); U.wocheUngelesenMelden(A);
+    await U.planNeuLesen(); await vi.advanceTimersByTimeAsync(500); expect(zeigen).not.toHaveBeenCalled();
+    gut = true; await U.planNeuLesen(); await vi.advanceTimersByTimeAsync(500); expect(zeigen).toHaveBeenCalledTimes(1);
+    U.wocheUngelesenMelden(A); await U.planNeuLesen(); await vi.advanceTimersByTimeAsync(500); expect(zeigen).toHaveBeenCalledTimes(1);
+    U.heuteZeigenSetzen(null);
+  });
   it("« Erneut laden » : die nächste an heute zuerst", async () => {
     const neu = vi.fn(async () => {}); L.leseFehlerRelesenSetzen(neu);
     U.wocheUngelesenMelden("06.01-12.01.20"); U.wocheUngelesenMelden(B);
