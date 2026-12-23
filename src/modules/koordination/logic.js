@@ -1761,7 +1761,7 @@ export function abteilungsKacheln(d = {}) {
     rolle: "lnb", ic: abteilungIc("lnb"), titel: "LN-Management",
     haupt: `${num(ln.offen)} offen`,
     metriken: [
-      { label: "Baustellen-Tage", wert: num(ln.gesamt) },
+      { label: "Baustellen-Tage mit LN-Pflicht", wert: num(ln.gesamt) },
       { label: "abgelehnt", wert: num(ln.abgelehnt), alarm: num(ln.abgelehnt) > 0 },
     ],
     farbe: chip(num(ln.offen)),
