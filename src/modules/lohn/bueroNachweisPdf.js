@@ -43,7 +43,8 @@ export function bueroNachweisPdfZellen(n) {
       else if (p.c === "H" && std[p.r]) out[adr] = de2(std[p.r]);
       continue;
     }
-    if (p.r >= ERSTE && p.r <= LETZTE && "EFG".includes(p.c)) out[adr] = hmm(v);
+    if (p.c === "O" && typeof v === "number") out[adr] = `${de2(v)} €`;
+    else if (p.r >= ERSTE && p.r <= LETZTE && "EFG".includes(p.c)) out[adr] = hmm(v);
     else if (p.r >= ERSTE && p.r <= LETZTE && p.c === "C") out[adr] = String(v).padStart(2, "0");
     else if (p.r >= 4 && p.r <= 7 && "CEGIKN".includes(p.c) && typeof v === "number") out[adr] = de2(v);
     else out[adr] = String(v);

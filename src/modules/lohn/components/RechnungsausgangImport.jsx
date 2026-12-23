@@ -18,7 +18,7 @@ export default function RechnungsausgangImport({ drole, rechnreg, setRechnreg, d
     rd.onload = async (ev) => { try {   // 11.11 · revue lohn2 I-1 : un import qui lève se dit et rouvre le champ
       const excel = await import("../../../lib/excel.js");
       const r = await registerEinlesen({ buffer: ev.target.result, altReg: rechnreg, data, frageFn: frage, excel });
-      if (r.status === "ok") setRechnreg(r.reg);
+      if (r.status === "ok" && (await setRechnreg(r.reg)) === false) return;   // 23.12 : refusé → l'erreur est déjà dite, jamais « Register geladen » à côté
       for (const [text, art] of r.meldungen) if (toast) toast(tt(text), art === "ok" ? undefined : art);
     } catch (err) { console.warn("[rechnungsausgang]", err); if (toast) toast(tt("Register-Fehler: Datei nicht lesbar"), "err"); } finally { setLaeuft(false); }
     };
