@@ -28,6 +28,8 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 20 | C2-STUFE4, sans fenêtre ouverte : absence contre Schicht bestätigt, puis quatre gestes de niveau 4 de la Verwaltung (`prets/C2-STUFE4.md`) | c2/stufe4-1223 | 021c85df17a (lot 3 = c70f78f9879, h96j réunie) | 20261223147000, puis 147100, puis 147200 (première cloche regroupée, après 147000) | – | `abwesenheit:abgleich_server_1223` et `vernetzung:server_lauf_1223`, éteintes ; proposition : allumer |
 | 21 | C2-INFO-FAELLE lots 1 à 13, `lage` : sept réponses par cas, lieu, interlocuteur, ordre et heures sans contradiction, Vorgänge avec lieu, heures et personne, une cause = une ligne, crise et mandat, adresse de compte masquée, Störungen avec nom et délai, Auskunft à part (`prets/C2-INFO-FAELLE.md`) ; reconstruire le kern de la page | c2/stufe4-1223 | f1df9034ab9 | – | – | `zwilling:signal_fristen_1223` (AUS) pour régler les délais ; le reste sans clé : rien ne se voit tant que la page ne lit pas le champ |
 | 22 | Z5, un nouveau Mitarbeiter jusqu'à sa première Schicht finie ; **le mot de passe ne reste plus dans la porte après la fermeture automatique** (`prets/Z5-NEUER-MA.md`) | c4/neuer-ma-1223 | 0d54ec56111 | aucune | – | `ma:zeiten_nach_schicht_1223` éteinte ; le reste sans clé |
+| 23 | Z5, le mot de passe est vidé après la connexion, seul, depuis h96k (petite pose, demandé par COORD4) | c4/fix-anmelden-leer-1223 | 0725307663e | aucune | – | sans clé ; déjà contenu dans neuer-ma |
+| 24 | Z5, un Mitarbeiter retiré par la Verwaltung libère ses Schichten et l'Einsatzleitung l'apprend (`prets/Z5-MA-GEHT.md`) | c4/ma-geht-1223 | fd09ca11cf9 | aucune | – | `stammdaten:austritt_schichten_1223` éteinte ; le Verlauf corrigé sans clé |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
 
@@ -167,6 +169,10 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 ## 15:45, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ 00d02704234 (PRÊT, remplace d4b5192abc6)**, base c0a636e28fb. En plus : W9, W8, page « Einstellungen: was fehlt ». Migrations 20261223150300 (après l'app), 150400, 150500, à ajouter à la liste NACH. Deux clés neuves, éteintes : `standardwerte:rechnen_1223`, `einstellungen:was_fehlt_1223`. Diff pour la page : `prets/C2-EINSTELLEN-w8-seite.diff`. Détail : `prets/C2-EINSTELLEN.md`.
 
+<<<<<<< HEAD
+## 16:35, C2-NICHT-GELESEN
+- **`c2/leere-raeume-1223` @ 50a043c9ade (PRÊT)**, base h96k 58eb38969ba. Contient `c2/worte-1223` 7b086cf97af (bien à cette fenêtre : titres des 705 Abläufe), `c2/info-1223` a2be14ff851, `c2/adressen-1223` 380eadbcaf5, `c2/worte-app-1223` 522467f3d40 et `c4/h96e-tete-1223` e971cd3e9a1 : cette seule branche suffit. Aucune migration. Trois clés neuves, éteintes : `stammdaten:adress_vorschlag_1223`, `fix:klartext_1223`, `fix:controlling_jahreslohn_1223`. Page du bus à rebâtir (`stau.js`, `raum-lage.js`, `teile/c1-haus.js`). `prets/C2-NICHT-GELESEN.md`.
+=======
 ## 15:55, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ e07480bd478 (PRÊT, remplace 00d02704234)** : en plus, G13, 168 titres d'Abläufe en allemand simple. Aucune clé, aucune migration. Diff pour la page : `prets/C2-EINSTELLEN-g13-seite.diff`.
 - **MA-2, lot 3 : `c4/ma-nachweise-1223b` @ 4f59cabeaca (PRÊT À RELIRE)**, remplace ae3b92be617. INFO-STANDARD pour Zeiten, LN, Nachweise, PSA, Bautagebuch ; Verlust sans réseau ne dit plus « gemeldet ». 45 FAIT, 3 MANQUE. Aucune clé, aucune migration. Conflit attendu avec A2-TERRAIN dans `BautagebuchEintrag.jsx`.
@@ -200,3 +206,4 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **85c0725c714** : app entière 6e4abeff
 
 ## 16:25, C2-EINSTELLEN
 - **`c2/einstellen-1223` @ 017300070ee (PRÊT, remplace d7770c644bc)** : en plus, C1 (migrations 20261223150600 puis 150700, à ajouter à NACH), la page « was fehlt » complétée, les cloches du Fuhrpark groupées. Aucune clé neuve. Détail : `prets/C2-EINSTELLEN.md`.
+>>>>>>> origin/reprise/plan-1217

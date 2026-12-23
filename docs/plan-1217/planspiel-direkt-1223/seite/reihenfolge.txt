@@ -86,6 +86,8 @@ vergangen.js
 faktdaten.js
 ding-sieben.js
 dingkarte.js
+faden.js
+einst-vorn.js
 teile/c6-legende.js
 teile/d1-fenster.js
 teile/d2-befehl.js
@@ -107,5 +109,6 @@ haus-takt.js
 motoren-wissen.js
 motoren-vorn.js
 empfang.js
+bereiche.js
 blatt.js
 ende.js
