@@ -108,6 +108,8 @@ function kommentareImCode(code, paquet = false) {
 async function bauen() {
   const vorher = process.env.NODE_ENV;
   process.env.NODE_ENV = "production";
+  // depuis « banc-ohne-prod » un build sans adresses ne part pas : des adresses mortes, comme start-ma-leicht-1223 ; celles du lanceur gagnent
+  process.env.VITE_SUPABASE_URL_STAGING ||= "http://127.0.0.1:9"; process.env.VITE_SUPABASE_KEY_STAGING ||= "sb_publishable_banc_ohne_prod";
   try {
     const r = await build({ configFile: path.join(RACINE, "vite.config.js"), root: RACINE, logLevel: "silent", build: { write: false } });
     return [].concat(r).flatMap((o) => o.output);
