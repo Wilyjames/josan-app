@@ -40,8 +40,8 @@ export function GfAbteilungLeisteSicht({ w, gruppe = "", oeffne = () => {}, istE
         <div className="kf-item-z gf-kachel-metriken">
           {w.metriken.map((m, i) => (
             <span key={i} className={"gf-metrik" + (m.alarm ? " alarm" : "")}>{m.alarm ? "⚠ " : "• "}{tt(m.label)}: <b>{m.wert}</b></span>))}
-          <span className={"gf-metrik" + (w.aufgaben.ueberfaellig > 0 ? " alarm" : "")}>{w.aufgaben.ueberfaellig > 0 ? "⚠ " : "• "}{tt("Aufgaben offen")}: <b>{zahl(w.aufgaben.offen)}</b> · {tt("überfällig")}: <b>{zahl(w.aufgaben.ueberfaellig)}</b> · {tt("blockiert")}: <b>{zahl(w.aufgaben.blockiert)}</b></span>
-          <span className="gf-metrik">• {tt("Ziele offen")}: <b>{zahl(w.ziele.offen)}</b> · {tt("zu prüfen")}: <b>{zahl(w.ziele.zuPruefen)}</b></span>
+          <span className={"gf-metrik" + (w.aufgaben.ueberfaellig > 0 ? " alarm" : "")}>{w.aufgaben.ueberfaellig > 0 ? "⚠ " : "• "}{tt("Aufgaben dieser Abteilung")}: {tt("offen")} <b>{zahl(w.aufgaben.offen)}</b> · {tt("überfällig")} <b>{zahl(w.aufgaben.ueberfaellig)}</b> · {tt("blockiert")} <b>{zahl(w.aufgaben.blockiert)}</b></span>
+          <span className="gf-metrik">• {tt("Ziele dieser Abteilung")}: {tt("offen")} <b>{zahl(w.ziele.offen)}</b> · {tt("zu prüfen")} <b>{zahl(w.ziele.zuPruefen)}</b></span>
           <span className="gf-metrik">• {tt("Berichte neu")}: <b>{zahl(w.berichte.neu)}</b></span>
         </div>
         <div className="kf-item-z">

@@ -33,7 +33,7 @@
 //  Les styles vivent dans le bloc nommé « ANKER-D4-ENTSCHEIDUNGSSICHT » de
 //  `src/styles.js`, sur les jetons de P0 (`docs/DESIGN-PREMIUM.md`).
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { faktZeichen } from "../faktZeichen.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
@@ -109,7 +109,7 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
     >
       <div className="kf-item-h">
         <b className="kf-item-t">
-          <span aria-hidden="true">{e.ic}</span> {tt(e.text)}
+          <span aria-hidden="true">{faktZeichen(e.ic)}</span> {tt(e.text)}
           {e.anzahl > 1
             ? <span className="d4-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
             : null}
@@ -252,7 +252,7 @@ export default function EntscheidungsSicht({
                 <span key={e.id} className="kf-chip grau d4-stumm-chip"
                   data-entscheidung={e.id} data-regel={e.regel}
                   title={tt("Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet.")}>
-                  {e.ic} {tt(r ? r.text : e.text)}
+                  {faktZeichen(e.ic)} {tt(r ? r.text : e.text)}
                 </span>
               );
             })}
