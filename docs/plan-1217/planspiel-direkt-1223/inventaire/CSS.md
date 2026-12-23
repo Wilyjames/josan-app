@@ -7,12 +7,12 @@ Première mesure (base 3ad4ba9ac80) : 1 152 vues, 80 écrans, 145 causes à exam
 
 | Défaut | Preuve avant | Correction | Preuve après | État |
 |---|---|---|---|---|
-| La page saute au chargement : la bande Zwilling s'affiche en haut, puis est repoussée | 53 écrans au-dessus de 0,1 ; Fuhrpark 0,78 (390) et 0,45 (1440) | `src/styles.js` : le squelette garde la hauteur d'une page | Fuhrpark 0,01 et 0,00 ; sur 10 écrans repris, 7 sautaient, il en reste 2 | FAIT, sauf « Alle Aufgaben » (0,62) et « Schulungen » |
+| La page saute au chargement : la bande Zwilling s'affiche en haut, puis est repoussée | 53 écrans au-dessus de 0,1 ; Fuhrpark 0,78 (390) et 0,45 (1440) | `src/styles.js` : le squelette garde la hauteur d'une page | Fuhrpark 0,01 et 0,00 ; sur 10 écrans repris, 7 sautaient, il en reste 2 | FAIT ; « Alle Aufgaben » repris seul : 0,01 ; reste « Schulungen » (0,08 et 0,10) |
 | « Warum? » haut de 19 : trop petit pour un doigt | 31 écrans | `verhalten/stil.js` : zone de touche de 44, rien de visible ne change | 29 constats, puis 0, sur 10 écrans | FAIT |
 | Nombre de la cloche écrit en 10 | 68 écrans | `styles.js`, `styles/mobilFein.js` : 12 | plus signalé sur les écrans repris | FAIT |
 | Feuille critique incomplète sur les premières pages | jusqu'à 31 éléments différents dans la première image | 157 règles ajoutées à la liste | 0 différence sur 30 pages (15 profils, 390 et 1440) | FAIT, interrupteur éteint |
-| Titres de colonnes en 11 au téléphone | 10 écrans | | | MANQUE |
-| Nombre qui dépasse sa case (`zvh-zahl`) | 5 écrans | | | MANQUE |
+| Petits textes à 11 au téléphone (titres de colonnes, repères du plan…) | 15 écrans repris : 287 constats, 23 causes | `lib/ui-schrift.js` et `styles.js` : l'échelle du téléphone commence à 12 | 46 constats, 7 causes (4 écrans) ; aucun nouveau texte coupé | FAIT, reste 7 causes propres aux écrans |
+| Nombre qui dépasse sa case (`zvh-zahl`) | 5 écrans | `verhalten/stil.js` | repris à 360 sur « Monat » et « Wochen-Übersicht » : plus signalé | FAIT, 3 écrans pas repris |
 
 ## Fausses alertes écartées
 - « La barre du bas ou le bouton Josan cache la fin de page » : faux. Le script mesurait avant la fin du défilement, et comptait des lignes d'une liste qui défile elle-même. Images regardées à 390 et 1440 : rien n'est caché. Le contrôle est corrigé ; il n'est pas repris dans le tableau.
