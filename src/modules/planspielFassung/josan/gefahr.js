@@ -67,6 +67,6 @@ export function gefahrZahl(b) {
   const ohne = !(b.D2 && Array.isArray(b.D2.f)), bis = bisTag(b.kern.heute, l), h = summe(l), n = zahl(l.length, 'Schicht', 'Schichten')
   if (ohne && !l.length) return { zahl: null, grund: 'nicht gelesen: die Fälle' }
   if (!l.length) return { zahl: 0, satz: `Von jetzt bis ${bis} ist keine Stunde in Gefahr.`, dinge: [] }
-  const satz = h == null ? `${n} ${l.length === 1 ? 'ist' : 'sind'} ab jetzt bis ${bis} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.` : `${ohne ? 'Mindestens ' : ''}${komma(h)} Std. sind ab jetzt bis ${bis} in Gefahr, in ${n}.`
+  const satz = h == null ? `${n} ${l.length === 1 ? 'ist' : 'sind'} ab jetzt bis ${bis} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.` : `${ohne ? 'Mindestens in Gefahr' : 'In Gefahr'}, ab jetzt bis ${bis}: ${komma(h)} Std. Arbeit, ${n}.`
   return { zahl: h == null ? l.length : h, satz, dinge: [], karten: gruppen(l, b.kern.heute), regel: 'Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten. Was schon vorbei ist, zählt nicht mit.', ...(ohne ? { fehlt: ['die Fälle'] } : {}) }
 }

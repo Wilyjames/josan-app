@@ -5,6 +5,7 @@ import { berlinMinuten, berlinTeile } from '../../../v2/kern/zeit.js'
 import { gefahrVon, gefahrZahl, summe, bisTag, fkt } from '../gefahr.js'
 import { faelleVon, siehtGanzes } from '../stadt.js'
 import { stadt } from './_stadt.js'
+import { zahlenKarte } from '../../../assistent/antwortPremium/zahlen.js'
 import { antwortAus } from '../antwort.js'
 import { frageLesen } from '../frage.js'
 
@@ -46,7 +47,7 @@ describe('Stunden in Gefahr: un seul calcul', () => {
   })
   it('la phrase dit la période, le nombre de Schichten et la cause ; une cause = une ligne', async () => {
     const r = await antwortAus(frageLesen('Wie viele Stunden sind in Gefahr?'), welt(), null, { heute: HEUTE }), t = r.saetze.map((s) => s.text)
-    expect(t[0]).toBe('52,5 Std. sind ab jetzt bis Sonntag, 27.12.2026 in Gefahr, in 3 Schichten.')
+    expect(t[0]).toBe('In Gefahr, ab jetzt bis Sonntag, 27.12.2026: 52,5 Std. Arbeit, 3 Schichten.'); expect(zahlenKarte(t[0])).toMatchObject({ titel: 'In Gefahr, ab jetzt bis Sonntag, 27.12.2026', zahlen: [{ wert: '52,5 Std.' }, { wert: '3' }], rest: '' })
     const k = r.saetze.filter((s) => s.karte && s.block === 'fakten').map((s) => s.karte); expect(r.saetze.filter((s) => s.block === 'was_jetzt').map((s) => s.karte.name)).toEqual(['Wenn niemand etwas tut', 'Nächster Schritt'])
     expect(k).toEqual([
       { name: 'Musterbau', pastille: '30 Std.', zeile: '1 × Sakra nicht besetzt\n2 Schichten: heute, 07:00–15:00 Uhr · morgen, 07:00–15:00 Uhr.' },
@@ -55,7 +56,7 @@ describe('Stunden in Gefahr: un seul calcul', () => {
   })
   it('« Welche Schichten sind in Gefahr? » a la même réponse', () => expect(frageLesen('Welche Schichten sind diese Woche in Gefahr?')).toEqual({ art: 'zahl', id: 'stunden_gefahr' }))
   it('les cas manquent : « Mindestens » ; ni plan ni heures : nicht gelesen, jamais 0', () => {
-    expect(gefahrZahl(welt({ D2: null })).satz).toMatch(/^Mindestens 30 Std\. /)
+    expect(gefahrZahl(welt({ D2: null })).satz).toMatch(/^Mindestens in Gefahr, .*: 30 Std\. /)
     expect(gefahrZahl({ D1: null }).zahl).toBe(null)
     const b = welt(); expect(gefahrZahl({ ...b, D1: { o: o.map(({ q, ...x }) => x) } }).zahl).toBe(null)
   })

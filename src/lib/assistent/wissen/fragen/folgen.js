@@ -2,6 +2,7 @@
 //  JOSAN · WAS JETZT? (S1-FRAGEN, 23.12.2026 ; ordre du Chef, INFO-STANDARD.md : une information répond à sept questions). PUR.
 //  Les lecteurs disent was, wen, wann et warum. Ici : ce qui arrive si personne n'agit (`folge`), le geste (`tun`) et qui l'a en main (`dran`, un profil).
 //  Seulement pour les questions dont les LIGNES sont des manques : sans ligne, rien ne manque, et rien n'est dit.
+//  `wenn` : quand la ligne seule ne dit pas le manque (un absent n'en est un que s'il est encore planifié).
 //  Aucun nombre, aucun nom, aucune loi citée ici : seulement ce qui vaut pour chaque ligne de la réponse.
 // ============================================================
 import { DROLE_LABEL } from "../../../roles.js";
@@ -11,6 +12,8 @@ export const FOLGEN = Object.freeze({
   "plan-f5": { folge: "So eingeteilt fehlt der Person die nötige Ruhe zwischen zwei Schichten.", tun: "Beginn verschieben oder eine andere Person einteilen.", dran: "einsatzleiter" },
   "plan-f6": { folge: "Fehlt einer, kann das Team nicht arbeiten: Die Stunden fallen aus.", tun: "Ersatz suchen. Frag mich: „Wer kann das übernehmen?“", dran: "einsatzleiter" },
   "plan-f7": { folge: "Wer eingeteilt ist, weiß nicht alles, was er für die Schicht braucht.", tun: "Die fehlenden Angaben im Wochenplan eintragen.", dran: "einsatzleiter" },
+  "plan-f8": { wenn: (a) => (a.zeilen || []).some((z) => /noch im Wochenplan/.test(z.text)), folge: "Eine abwesende Person ist noch eingeteilt: Auf der Baustelle fehlt sie.", tun: "Für diese Schichten Ersatz suchen.", dran: "einsatzleiter" },
+  "pers-f5": { wenn: (a) => /kein Anspruch eingetragen/.test(a.kopf || ""), folge: "Der Resturlaub lässt sich nicht ausrechnen.", tun: "Den Urlaubsanspruch bei jeder Person eintragen.", dran: "verwaltung" },
   "pers-f1": { folge: "Ist der Nachweis abgelaufen, darf die Person diese Arbeit nicht machen.", tun: "Termin machen und den neuen Nachweis hochladen.", dran: "verwaltung" },
   "pers-f2": { folge: "Die Person fehlt im Plan, bis der Nachweis wieder gilt.", tun: "Den neuen Nachweis anfordern und eintragen.", dran: "verwaltung" },
   "pers-f4": { folge: "Ohne Unterweisung darf die Person dort nicht anfangen.", tun: "Vor der ersten Schicht unterweisen und unterschreiben lassen.", dran: "verwaltung" },
@@ -49,6 +52,8 @@ export const FOLGEN = Object.freeze({
 /** Les questions à un nombre que la ville répond (planspielFassung/josan/zahlen.js#FRAGEN). */
 export const FOLGEN_STADT = Object.freeze({
   stunden_gefahr: { folge: "Diese Schichten fallen aus. Die Stunden sind verloren und lassen sich nicht abrechnen.", tun: "Die nächste Schicht zuerst: Ersatz suchen. Frag mich: „Wer kann einspringen?“", dran: "einsatzleiter" },
+  entscheidungen_gf: { folge: "Solange nichts entschieden ist, bleibt alles dahinter stehen.", tun: "Zusagen oder ablehnen, der nächste Termin zuerst.", dran: "chefin" },
+  ohne_fahrt: { folge: "Ohne Fahrt kommt die Person vielleicht nicht zur Baustelle.", tun: "Eine Mitfahrt oder ein Fahrzeug eintragen.", dran: "fahrgemeinschaft" },
   nicht_durchgefuehrt: { folge: "Ohne diese Angabe fehlt die Grundlage für Leistungsnachweis und Lohn.", tun: "Bei der Baustelle nachfragen und die Schicht als durchgeführt oder ausgefallen eintragen.", dran: "teamleiter" },
   ohne_sakra: { folge: "Niemand vor Ort holt den Leistungsnachweis ein.", tun: "Für jede Schicht einen Sakra bestimmen.", dran: "einsatzleiter" },
   ln_rueckstand: { folge: "Diese Stunden bleiben ohne Rechnung.", tun: "Mit dem ältesten Nachweis anfangen und ihn beim Kunden holen.", dran: "lnb" },
@@ -58,6 +63,6 @@ export const FOLGEN_STADT = Object.freeze({
 });
 /** Les deux cartes « Was jetzt? » d'une réponse, ou []. `drole` : qui demande ; c'est son tour, la carte le tutoie. */
 export function wasJetzt(id, antwort, drole = null) {
-  const e = FOLGEN[id] || FOLGEN_STADT[id]; if (!e || !antwort || antwort.gemessen === false || antwort.rueckfrage || !(antwort.zeilen || []).length) return [];
+  const e = FOLGEN[id] || FOLGEN_STADT[id]; if (!e || !antwort || antwort.gemessen === false || antwort.rueckfrage || !(e.wenn ? e.wenn(antwort) : (antwort.zeilen || []).length)) return [];
   return [{ name: "Wenn niemand etwas tut", pastille: "", zeile: e.folge }, { name: "Nächster Schritt", pastille: e.dran ? (e.dran === drole ? "Du bist dran" : `Dran: ${DROLE_LABEL[e.dran] || e.dran}`) : "", zeile: e.tun }];
 }
