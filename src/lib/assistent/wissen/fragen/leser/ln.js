@@ -29,7 +29,7 @@ export const LN = {
       const z = zeitraum(x.f), alle = tage(x, wochenIn(x, z)).filter((e) => inZeit(e.iso, z));
       if (!alle.length) return satz(`${z.wort}${ORT(x)}: Es ist kein Tag geplant, der einen Leistungsnachweis braucht.`, [], { ziel: LNZ });
       const da = alle.filter((e) => e.iso < x.heute), offen = da.filter((e) => e.lnStatus === "angefordert"), spaeter = alle.length - da.length, abgelehnt = da.filter((e) => e.lnStatus === "abgelehnt").length;
-      const pruefen = da.filter((e) => !["angefordert", "abgelehnt", "akzeptiert"].includes(e.lnStatus)).length;   // eingereicht oder unterschrieben, noch nicht angenommen: die Lage zählt sie als „ohne Nachweis“, hier stehen sie mit ihrem Namen
+      const pruefen = da.filter((e) => !["angefordert", "abgelehnt", "akzeptiert"].includes(e.lnStatus)).length;   // eingereicht oder unterschrieben, noch nicht angenommen: gezählt wie im LN-Management; das Radar der Lage (lnLeistungOhneNachweis) zählt nach Schichten und Dossiers und kann abweichen
       const dazu = [abgelehnt ? `${abgelehnt} abgelehnt` : "", pruefen ? `${pruefen} noch zu prüfen` : ""].filter(Boolean).join(" und "), zurueck = dazu ? `, dazu ${dazu}` : "";
       const grenze = spaeter ? `${zahlWort(spaeter, "Tag ist", "Tage sind")} heute oder später und ${spaeter === 1 ? "zählt" : "zählen"} noch nicht als fehlend.` : null;
       if (!da.length) return satz(`${z.wort}${ORT(x)}: Es fehlt noch nichts, die Schichten kommen erst.`, [], { ziel: LNZ, grenze });
