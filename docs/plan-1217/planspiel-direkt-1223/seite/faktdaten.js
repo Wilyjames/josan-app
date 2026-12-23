@@ -10,3 +10,5 @@ const FAKTD = (() => {
 })();
 { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), x = FAKTD.karte(d); if (!x) return h; const i = ['<h4>Bedingungen', '<h4>Weg der Stunde', '<h4>Schritte', '<div class="frz">'].map(q => h.indexOf(q)).filter(q => q >= 0).sort((p, q) => p - q)[0]; return i == null ? h + x : h.slice(0, i) + x + h.slice(i); }; }
 window.FAKTD = FAKTD;
+/* Was an dieser Schicht korrigiert wurde, steht gleich unter den Daten des Fakts (korrektur.js) */
+{ const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo), x = KORREKTUR.karte(d); if (!x) return h; const i = ['<h4>Bedingungen', '<h4>Weg der Stunde', '<h4>Schritte', '<div class="frz">'].map(q => h.indexOf(q)).filter(q => q >= 0).sort((p, q) => p - q)[0]; return i == null ? h + x : h.slice(0, i) + x + h.slice(i); }; }

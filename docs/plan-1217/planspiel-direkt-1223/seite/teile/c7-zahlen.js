@@ -88,6 +88,8 @@ const ZAHLEN = (() => {
       const z = (t, u, h, i, c) => ({ t, u, z: c, d: -1, do: `zahlG:3:${i}`, i: 'check', r: komma(h) + ' Std.' });
       return zeigen({ titel: `${komma(be)} von ${komma(wo.stunden)} Std. sind zugesagt, KW ${KWH}`, fest: 1, satz: `${stand()}. Gezählt sind die Stunden jeder Person, die zugesagt hat.`, l: [z(zahl(r[2].length, 'Schicht', 'Schichten') + ': alle haben zugesagt', 'ganze Teams', ganz, 2, 'ok'), ...(rest.length ? [z(zahl(rest.length, 'Schicht', 'Schichten') + ': es fehlt noch eine Zusage', `schon zugesagt; offen sind ${komma(rund1(wo.stunden - be))} Std.`, mehr, r[1].length ? 1 : 0, 'w')] : [])], knopf: kn('zahl:bahnhoefe', 'Der Weg der Stunde', 'route'), zusatz: kn('zu', 'Schließen', 'check', 'neben') });
     },
+    /* der Engpass der Woche: dieselbe Zahl im Weg der Stunde, Spalte „Fehlt“ */
+    eng: () => { const g = RE.pr.eng, i = +String(g.bahnhof).slice(1) - 1; marke(`Engpass der Woche, ${(RE.sh.b[i] || g).n || g.name}`, [i, 2]); const p = $('fenster').querySelector('.gemeintT'); if (p) p.insertAdjacentHTML('beforeend', ` <button class="mini" data-do="haus:${g.bahnhof}">Bahnhof ${i + 1} ansehen${ico('next')}</button>`); },
     w: n => marke(n, BAHN[n]), bahnhoefe: () => bahnhoefe(),
     lohn: () => { const q = RE.pr.l.lo.z.find(x => /Abweichung/.test(x[0])); return fenster('Lohn: nur die Zahl', `<p>${q ? q[1].replace(/,.*$/, '') + ' Meldungen warten im Lohnbereich. ' : ''}Der Zwilling liest keine Abrechnung. Darum gibt es hier keine Liste.</p><div class="paar" style="margin-top:14px">${kn('haus:lohn', 'Gebäude ansehen', 'city', 'neben')}${kn('zu', 'Schließen', 'check')}</div>`); },
     /* die App nennt hier nur die Zahl: genau das steht da, mit dem Grund und dem Gebäude, in dem man weiterkommt */
@@ -118,7 +120,7 @@ const ZAHLEN = (() => {
   const werte0 = werte; werte = function () {
     werte0(); const W = $('werte'), jetzt = S.modus === 0 && !S.live;
     if (jetzt && KLAR.leitung(S.profil)) {
-      const b = W.querySelector('[data-do="haus:baustelle"]'), g = W.querySelector('[data-do="bahnhoefe"]'); if (b) b.dataset.do = 'zahl:bs'; if (g && /^Bestätigt/.test(g.textContent)) g.dataset.do = 'zahl:w52';
+      const b = W.querySelector('[data-do="haus:baustelle"]'), g = W.querySelector('[data-do="bahnhoefe"]'); if (b) b.dataset.do = 'zahl:bs'; if (g && /^Bestätigt/.test(g.textContent)) g.dataset.do = 'zahl:w52'; const en = W.querySelector('[data-do^="haus:g"]'); if (en) en.dataset.do = 'zahl:eng';
       const f = S.profil === 'ad' && fallVon('traeger'), k = f && anzahl(f), Zz = $('werkzeug'); if (k && !W.querySelector('[data-t]')) { W.insertAdjacentHTML('beforeend', `<button class="wert" data-t="1" data-do="zahl:f:${f.id}" title="Antippen zeigt, was dahinter steht"><small>Träger ohne Recht</small><b>${tsd(k)}</b> <em>${k === 1 ? 'Aufgabe' : 'Aufgaben'}</em></button>`); if (W.offsetLeft + W.offsetWidth > Zz.offsetLeft - 4 || W.scrollHeight > W.clientHeight + 4) W.lastElementChild.remove(); }
     } else if (!jetzt) W.querySelectorAll('[data-do="bahnhoefe"]').forEach(x => { x.dataset.do = 'zahlT'; });   /* Verlauf, Probe, Vorschau: Die Einzelheiten stehen in der Tafel, nicht im Weg der Stunde */
   };

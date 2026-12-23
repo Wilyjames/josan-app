@@ -78,3 +78,10 @@ Les mêmes nombres sur le bus sans mes changements ; test-04 est passé au vert.
 - Règles tenues, vérifiées : seulement ses fonctions, jamais avant son jour, jamais à deux endroits. Son trajet n'est pas compté, la page le dit. Une personne inventée ne part jamais vers l'app : avec une hypothèse libre, « In der App übernehmen » est fermé.
 - `wenn-welt.js`, `rechner.js`, `was-waere.js`, `teile/a2-szene.js`. test-42-neue-person 13/13 en 1440, 390, 360 ; huit épreuves voisines et pruefen-direkt 78/78 vertes en 390.
 - `RECETTE-129-1223.md` : 12.5 ajoutée, lignes remplacées avec leur place, ce qui manque et à qui. Verte en 1440 et 390.
+
+## Une seule réponse, le réglage recommandé, les vraies règles des gestes (23.12., soir)
+
+- **Règles des gestes** : 25 gestes parmi les plus courants (le choix est de moi, l'usage réel n'est pas mesuré) sont rattachés un par un à la règle vérifiée dans l'app (table de C2-BLOCKADEN, patch `C2-FOLGE-SAETZE` appliqué dans `raum-lage.js`). L'écran dit « Regel der App ». Les autres gardent la phrase « aus seinem Namen hergeleitet ». test-40 27/27.
+- **« Probe » et « Der beste Plan »** : la salle « Probe » du Zwilling montrait une vieille photo (86,9 Std., personnes seulement). Elle lit maintenant les plans vivants : mêmes heures, mêmes véhicules. Les essais joués par l'app comptent seulement les personnes, et l'écran le dit en une phrase. `eine-antwort.js`, test-43 6/6.
+- **R.2** : « Einstellen », carte « Empfohlen » : valeur déjà choisie, raison, un seul bouton. `empfohlen.js`, test-44 8/8.
+- Tests en 1440, 390 et 360 pour 40, 43, 44 ; recette en 1440 et 390 ; voisins 25, 28, 35, 36, 38 et pruefen-direkt 78/78 en 390. Pas essayé dans la vraie app.
