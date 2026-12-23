@@ -60,8 +60,8 @@ const code = async (p) => { try { await p; return "ok"; } catch (e) { return e.c
 
 describe("M40-I7 · intégration 7 — la chaîne entière", () => {
   beforeAll(async () => {
-    db = await weltAufbauen();
-    ohne = await weltAufbauen({ ohne: CHAINE.map((m) => `${m}.sql`) });
+    db = await weltAufbauen({ ohne: ["20261223649000_plan_fakten_gemerkt_1223.sql"] }); // C2-VITESSE-SERVEUR 23.12. : ce banc juge le corps d'avant 20261223649000 ; le nouveau a son banc (c2-plan-fakten-1223)
+    ohne = await weltAufbauen({ ohne: [...CHAINE.map((m) => `${m}.sql`), "20261223649000_plan_fakten_gemerkt_1223.sql"] });
   }, 900_000);
   afterAll(async () => { await db?.close(); await ohne?.close(); });
 
