@@ -1,4 +1,29 @@
-EN COURS · ligne 29, recette du direct · c2/direkt-abnahme-1223 @ 1c8b5bbdb07 · **sur h96 @ 57437778d44, tel quel, le direct marche de bout en bout, en 8 à 14 s au lieu de 5 ; c'est le seul point encore rouge** · quatre autres mondes inventés 11/11 chacun · gestes de la page seule 18/18 à 1440 et 390
+PRÊT · ligne 29 · c2/direkt-abnahme-1223 @ bb2eca4e2f6 (sur a1829afc77b) et page c2/direkt-abnahme-seite-1223 @ 0d32d8fd157 · **la dernière lecture gardée ne passe plus d'un compte à l'autre (migration 20261223120000 à poser)** · le direct tient en 10 à 12 s au lieu de 5 : toujours rouge
+
+## h96 EN PRODUCTION @ a1829afc77b, avec les clés de la production (23.12., 06:15 à 07:05)
+**1 · Texte coupé.** Mesuré dans les quatre vues, 7 cas et toutes les maisons, à 1440 et 390 : aucun texte tronqué par sa boîte. Vu sur les images :
+- à 1440, l'étiquette de version couvrait le bas des derniers boutons (« Hineingehen », « Einstellen », « Zurück zu Jetzt ») → **corrigé** (page @ 100f10f18cc) ;
+- à 390, un titre sur deux lignes passe à moitié derrière les boutons fixes ; il se lit en faisant défiler → non corrigé, à décider ;
+- sur la carte, un nom long est raccourci : « XX-UE 107 · Kleinwagen 8 … » → non corrigé.
+
+**2 · Dernière lecture partagée : fuite réelle, corrigée.** Une Geschäftsführung sans droits Unterkunft recevait une donnée de « Probleme der Unterkunft » lue par l'Administrator : dans la page pendant environ 15 s, à chaque ouverture, et aussi par la table elle-même. `ablage.mjs` : 2/4 avant, 5/5 après.
+- Le serveur calcule la place « fassung.compte.droits ». Un droit retiré rend l'ancienne lecture invisible, même à son auteur. `unter()` seul n'aurait pas fermé la table.
+- Une source fermée au compte n'empêche plus de garder sa lecture ; elle revient nommée « für dein Profil nicht sichtbar ». Une panne l'empêche toujours.
+- **À poser : 20261223120000** (inverse écrite). Ordre libre : sans elle, la page n'a plus d'ouverture rapide, mais rien ne fuit par la page.
+- **À décider : la ligne simple `f4cacc33` déjà en base.** Elle reste lisible à toute la direction (ancienne page statique) et peut contenir une lecture directe d'un autre compte. La migration ne l'efface pas.
+- Non rejoué : `fassung-ablegen-pglite.test.js`, adapté aux places par compte, mais la configuration l'exclut. `scripts/pglite-ausschluss-1219.json` et son `.txt` sont à régénérer (mon clone n'a pas `docs/`).
+
+**3 · Changement → ville**
+| Quoi | 1440 (13/16) | 390 (13/16) |
+|---|---|---|
+| Zusage | **10,3 s** | **11,5 s** |
+| Absage | **11,6 s** | **9,7 s** |
+| « Neue Daten sind da » pendant une Probe, en moins de 5 s | ROUGE | ROUGE |
+| Panne dite par la page | 3,9 s | 5,7 s |
+
+Moteur seul : 26,1 s, 77 Teile, 241 requêtes.
+
+**Autres corrections, page** (c2/direkt-abnahme-seite-1223, un commit chacune) : D7 et D8 ; « seit Mi 23.12.. » avec deux points. Gestes sur la page de h96b corrigée : 18/18 à 1440 et 390. Pas encore jouées dans l'app montée.
 
 ## Dernier passage (23.12., 05:51 à 06:09) : h96 @ 57437778d44 tel quel, aucune fusion de ma part
 | Quoi | 1440 (14/16) | 390 (14/16) |
@@ -101,8 +126,8 @@ Réunion d'ESSAI, locale, jamais poussée : h96 @ f0f9ce72ec4 + hôte c2/direkt-
 - D5 · Bestätigt 337,5 Std. sur la carte : même cause que l'écart 3 de K9 (heures comptées seulement si toute l'équipe a confirmé), à vérifier après sa correction.
 - D6 · Vollbild à 390 : une fois, le premier appui est resté sans effet ; pas reproduit en 24 appuis et 4 passages.
 
-- **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
-- **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; le bouton « TÜV abgelaufen » mène à `bed.person_regel`, « Führerschein gültig » à `bed.material` (lu sur la page ouverte) → page (C2-PLAN-DESIGN).
+- (corrigé sur ma branche) **D7 · une phrase s'arrête sur « : » dans la carte du cas** (« TÜV abgelaufen am …: », « Übernahme nicht unterschrieben: », « Heute gültig: »), à chaque condition sans texte. Cause : `seite/teile/b4-meldung.js` ligne 5 écrit toujours `${q[0]}: ${q[1]}`, même si `q[1]` est vide ; même chose dans `title` → page (C2-PLAN-DESIGN).
+- (corrigé sur ma branche) **D8 · les pictogrammes au-dessus ne correspondent pas à la condition** : même ligne, `BEDIC[i]` prend l'image par la place dans la liste. Un TÜV passé montre une PERSONNE en rouge, et la voiture est grise ; le bouton « TÜV abgelaufen » mène à `bed.person_regel`, « Führerschein gültig » à `bed.material` (lu sur la page ouverte) → page (C2-PLAN-DESIGN).
 - D9 · « Dran: Materialwirtschaft » pour un cas du Fuhrpark est juste (le Fuhrpark est absent, Material le remplace), mais « (für Fuhrpark) » ne s'affiche pas alors que `seite/uebergabe.js` sait l'écrire. Pistes non vérifiées : `dran` envoyé avant que les cas soient lus, ou au cadre qui va être échangé → hôte (C2-VITESSE).
 
 - D10 · Kraftstoff, pièce 2 : « Hier liegt das freigegebene Geld bis zur Fahrt. 1 Fahrzeug », sans dire lequel ni pourquoi, alors qu'aucune demande n'y attend. Le compte « 1 » se lit comme de l'argent en attente → contenu des maisons (`bau`, C2-PLAN-BILD).
