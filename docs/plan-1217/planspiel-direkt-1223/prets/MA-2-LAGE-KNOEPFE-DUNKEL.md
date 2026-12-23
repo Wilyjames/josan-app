@@ -77,3 +77,18 @@ Branche `c4/ma2-lage-1223` @ c502f477c8d (base `c4/app-gesamt-next-1223` @ ab3cb
 Cause commune trouvée : un lien avec une semaine change l'adresse avant que la recherche de la ligne commence ; elle ne partait donc jamais (aussi pour les autres profils).
 
 Limites : la facture de l'essai n'existe pas dans le Rechnungsausgang du monde inventé ; l'écran montre donc la ligne de la Baustelle, pas la facture elle-même. La semaine d'une facture en retard n'est pas dans le fait : l'écran garde la semaine ouverte. Un groupe (« 3 Fehlende Fahrzeuge ») ouvre le dossier d'un seul des cas.
+
+## 6. État du 23.12., soir : les trois restes et « Als Nächstes »
+Branche `c4/ma2-reste-1223` @ 8d1f01db53d (base `c4/app-gesamt-next-1223` @ 084f3df40cb). Trois commits, dans cet ordre. Aucune clé, aucune migration, aucun droit changé.
+
+| sha | Maintenant | Vu dans l'app construite |
+|---|---|---|
+| b0aac7bec8f | « Als Nächstes » : un Führerschein manquant ou échu, ou une voiture interdite, passe avant la PSA. La PSA reste juste après, dans « Vor deiner Schicht ». | Téléphone 360 réglé sur 06:20, sans Führerschein, avec et sans les clés du Zwilling. Voiture au TÜV échu : par test seulement. |
+| a2cdaf5854b | Un thème de plusieurs cas dont l'écran est fermé au profil dit « Alle zeigen » et déplie sa liste ; chaque ligne ouvre son dossier. Un thème qui a son écran s'ouvre comme avant. | Fuhrpark 360, Verwaltung 360, Material 1440 |
+| 8d1f01db53d | « Rechte öffnen » choisit la rôle du compte et encadre le droit qui manque. Rien n'est coché. « Rechnung öffnen » ouvre la semaine de la Baustelle qui porte le numéro et encadre la facture. | Administrator 360 et 1440 (Lage) ; Geschäftsführung 360 et 1440 (Lage), 1440 (Mein Zwilling) |
+
+La semaine d'une facture : la Baustelle du plan qui porte son numéro (plusieurs : la plus récente), sinon la Leistungszeit du registre. Ni l'un ni l'autre : la semaine n'est pas connue, l'écran garde la semaine ouverte.
+
+Correction de la partie 5 : la facture UE-1 existe bien dans le registre du monde inventé ; elle n'était inscrite sur aucune Baustelle. Pour cet essai, son numéro a été inscrit dans une semaine passée du banc.
+
+Limites : « 6 Aufgaben-Träger … » est une seule ligne, elle mène au premier des six. Un compte sans rôle connue : l'écran s'ouvre comme avant. « Noch kein Fahrzeug » reste orange et vient après la PSA. « Rechte öffnen » depuis Mein Zwilling : pas essayé (la carte n'y était pas).

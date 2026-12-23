@@ -357,3 +357,4 @@ Edge : `ln-mail` change aussi, à poser après 150200.
 - C4-CSS-BUERO, lot 20 : `c4/app-css-buero-1223` @ 1938f3ba2f1 (PRÊT), base `c4/app-gesamt-1223` @ 1c4424d65ad. Remplace ea4f4c271bf. Clé `css:info_unten_1223` éteinte, aucune migration.
 - 23.12, C4-CSS-TOUT, lot 3 : `c4/css-tout-1223` @ 75b9bb27277 (l'écran ne saute plus au chargement sur 8 écrans). Détail : prets/C4-CSS-TOUT.md
 - C4-CSS-BUERO, lot 21 : `c4/app-css-buero-1223` @ 7a288d54bcb (PRÊT), base `c4/next-tout-1223` @ f21b0020aca. Donné à Z2.
+- **MA-2, lot 6 : `c4/ma2-reste-1223` @ 8d1f01db53d (PRÊT À RELIRE)**, base app-gesamt-next @ 084f3df40cb. b0aac7bec8f « Als Nächstes » : Führerschein et voiture avant la PSA ; a2cdaf5854b un thème déplie sa liste ; 8d1f01db53d la bonne rôle sous « Alle Rechte », la semaine d'une facture en retard. Aucune clé, aucune migration, aucun droit. Fiche `prets/MA-2-LAGE-KNOEPFE-DUNKEL.md`, partie 6.
