@@ -15,7 +15,7 @@
 | Rouge 1 (Prüfassistent « Alle Schichten sind bestätigt ») | **toujours là** |
 | Rouges 2 à 5 (S2, S6, S7) | non rejoués ici : COORD4 les dit en travail |
 
-**Rouge 6, nouveau · Z0 / S7 : la même question, le même monde, deux comptes.** « Was brennt heute? » : Administrator « 2 blockiert, 4 offen », Geschäftsführung « 8 blockiert, 19 offen ». Redemandé 8 puis 33 secondes plus tard : pareil. Le total bouge aussi selon ce qui a été ouvert avant (Administrator 4 puis 7 ; Geschäftsführung 14 puis 19). Sur 1132842ae39 les deux disaient 7 et 14. Attendu : un seul compte, ou « noch nicht alles gelesen ».
+**Rouge 6, nouveau · Z0 / S7 : la même question, le même monde, deux comptes.** « Was brennt heute? » : Administrator « 2 blockiert, 4 offen », Geschäftsführung « 8 blockiert, 19 offen ». Redemandé deux fois dans la minute : pareil. Le total bouge aussi selon ce qui a été ouvert avant (Administrator 4 puis 7 ; Geschäftsführung 14 puis 19). Sur 1132842ae39 les deux disaient 7 et 14. Attendu : un seul compte, ou « noch nicht alles gelesen ».
 
 Autres :
 - S7 / ville : l'affichage de la ville dit « In Gefahr **157,5** Std. », Josan « Ab jetzt 135 Std. ». Mon outil trouve 135 dans la ville en recalculant à partir de maintenant ; il ne lit pas l'affichage. L'écart (22,5) semble être le passé de la semaine ; la ville doit le dire, ou compter pareil.
