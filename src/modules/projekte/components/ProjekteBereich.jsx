@@ -386,7 +386,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           : status === "storniert" ? tt("Der Nachtrag wird storniert: er zählt nicht mehr als Forderung und hat keinen weiteren Schritt. Der Grund steht im Verlauf.") : tt("Dieser Schritt ist endgültig: ein abgerechneter Nachtrag hat keinen weiteren Schritt mehr.");
       const sicher = await frage({
         titel: tt("Bist du sicher?"),
-        text: `${n.nr} · ${n.betreff || tt(n.typLabel || n.typ)} — ${euro(n.betrag)}`,
+        text: `${n.nr} · ${betreffAnzeige(n.betreff) || tt(n.typLabel || n.typ)} — ${+n.betrag > 0 ? euro(n.betrag) : tt("Betrag fehlt")}`,
         // 17.09.2026 — la boîte relisait le motif pour les TROIS pas. Or le
         // champ « Grund der Entscheidung » n'est rendu qu'en face d'un
         // genehmigt/abgelehnt offert (l.1035) : au pas « abgerechnet » il est
@@ -1093,7 +1093,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   <span className={"kf-chip " + (STATUS_CHIP[n.status] || "grau")}>
                     {tt(NACHTRAG_STATUS_WORT[n.status] || n.status)}</span>
                   <b className="kf-item-t">{betreffAnzeige(n.betreff)}</b>
-                  <ZahlBlock gross={euro(n.betrag)}
+                  <ZahlBlock gross={+n.betrag > 0 ? euro(n.betrag) : tt("Betrag fehlt")}
                     klein={n.menge > 0 ? `${zahlDe(n.menge)} ${n.einheit || ""}`.trim() : undefined} />{/* audit 10.11 (ln m3) : le type se lit une fois, juste dessous */}
                 </div>
                 <div className="kf-item-z">
