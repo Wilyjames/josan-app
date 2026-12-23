@@ -18,6 +18,11 @@ describe('planspielFassung · direkt · lauf', () => {
     const K = kontextNeu({ jetzt: Date.UTC(2026, 0, 5, 9) }), t = teile(); await laufen(K, t); const nur = betroffen(t, ['tb']); expect([...nur].sort()).toEqual(['b', 'c'])
     const { bericht } = await laufen(K, t, { nur }); expect(bericht.filter((e) => e.zustand === 'behalten').map((e) => e.name).sort()).toEqual(['a', 'x'])
   })
+  it('„gern“: kommt vorher, rechnet mit, und sein Fehlen hält nicht auf', async () => {
+    const g = { ...T('g', ['A'], ['G'], [], async (k) => ({ G: k.werte.has('B') ? 'mit' : 'ohne' })), gern: ['B', 'NIEMAND'] }, t = [g, ...teile()]
+    const { folge, fehler } = ordnen(t), n = folge.map((x) => x.name); expect(fehler).toEqual([]); expect(n.indexOf('b')).toBeLessThan(n.indexOf('g')); expect([...betroffen(t, ['tb'])].sort()).toEqual(['b', 'c', 'g'])
+    const K = kontextNeu({}); await laufen(K, t); expect(K.G).toBe('mit'); t.find((x) => x.name === 'b').rechne = async () => { throw new Error('weg') }; await laufen(K, t); expect(K.G).toBe('ohne'); expect(teilFehler({ ...g, gern: 'B' })).toEqual(['gern ist keine Liste'])
+  })
   it('ein vergessener Bedarf fällt sofort auf', async () => { const K = kontextNeu({}); const { bericht } = await laufen(K, [T('a', [], ['A'], [], async (k) => ({ A: k.BAU }))]); expect(bericht[0].grund).toMatch(/K\.BAU ist nicht da/) })
   it('Tag, Montag und Kalenderwoche kommen aus der Uhr der Lesung (Berlin)', () => {
     expect(berlin(Date.UTC(2026, 11, 22, 23, 30))).toEqual({ tag: '2026-12-23', uhr: '00:30' }); expect(montagVon('2026-12-27')).toBe('2026-12-21'); expect(kwVon('2026-12-23')).toBe(52); expect(kwVon('2027-01-01')).toBe(53)

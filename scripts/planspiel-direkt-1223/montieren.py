@@ -3,26 +3,22 @@
 # Ersatz, weil nicht im Depot: Stadtbild, Logo, Lage der Gebäude (Spirale). Z_profil fehlt im Muster: je Profil sein erster Fall.
 import sys, os, re, json, glob, math, shutil, subprocess, base64
 BUS, ZIEL = sys.argv[1].rstrip('/'), sys.argv[2].rstrip('/'); HIER = os.path.dirname(os.path.abspath(__file__))
-shutil.rmtree(ZIEL, ignore_errors=True); shutil.copytree(BUS + '/seite', ZIEL); os.makedirs(ZIEL + '/echt/bau', exist_ok=True); roh = ZIEL + '/muster'
+shutil.rmtree(ZIEL, ignore_errors=True); shutil.copytree(BUS + '/seite', ZIEL); os.makedirs(ZIEL + '/echt/bau'); roh = ZIEL + '/muster'
 subprocess.run(['node', BUS + '/muster/auspacken.mjs', roh], check=True, stdout=subprocess.DEVNULL)
 lies = lambda f: json.load(open(f, encoding='utf-8'))
 def schreib(f, x): json.dump(x, open(f, 'w', encoding='utf-8'), ensure_ascii=False)
 d2, d3 = lies(roh + '/d2.json'), lies(roh + '/d3.json')
 shutil.copy(roh + '/d1.json', ZIEL + '/echt/bau/haeuser.json'); schreib(ZIEL + '/echt/bau/rest.json', d2)
 d3.setdefault('profil', {'liste': [[c, next((q['id'] for q in d2['f'] if q.get('wer') == c), d2['f'][0]['id'])] for c in 'gf pm el tl ln lo st vw qm fp fg uk ma kr ad mi sa zw rs ko'.split()]})
-b = d3.get('bew')
-if b and 'zeit' not in b:  # altes Muster: die Felder der neuen Form ERFUNDEN ergänzen (sonst zeigt die Seite die Bezugsminute gar nicht)
-    m = lambda s: int(s[:2]) * 60 + int(s[3:]); von, bis, M = m(b['schicht']['von']), m(b['schicht']['bis']), b['summe']['minuten']; D = bis - von
-    b['zeit'] = dict(von=von, bis=bis, dauer=D, minuten=M, plaetze=2, antwort=4, antwortA='05:48', antwortB='05:52', fussKmh=5, gerettet=[M - i for i in range(D)] + [0], geprueft=[])
-    b['kandidaten'] = [dict(ma=o['ma'][0], haelt=[], schein=None, fahrt=dict(art='nicht_gelesen', minuten=None, text='Fahrzeit nicht gelesen'), bett=None, zustand='zu_bestaetigen') for o in b['optionen']]
-    n = {'person_regel': 'rot', 'einweisung': None, 'fahrzeug': None, 'fahrt': None, 'unterkunft': None, 'material': None, 'kraftstoff': None}
-    b['schichtBed'] = dict(vor=None, nach=dict(zustand='offen', offen=M, minuten=M, bed=n, gruende=b['schicht']['grund']), mit=None)
-    b.update(wocheBed=[], kollegen=[], hof=dict(gesamt=3, status={}, sperre=0, belegtInDerSchicht=0, bereit=[], frei=[], schichtenMitFahrzeug=0, schichten=121, dieseSchicht=False, fahrgemeinschaften='nicht gelesen'))
-    b['halte'] = [[12.7, 'einsatzleitung', 0], [28.5, 'unterkunft', 0], [33, 'material', 0], [36.5, 'fuhrpark', 0], [46, f"bs.{b['schicht']['bs']}", 0], [58.5, 'berichte', 0]]
-    print('bew: neue Felder erfunden ergänzt (Muster hat noch die alte Form)')
+# K8, 23.12.: neue Form von Z_bew (Tatsachen der Schicht). Fehlt sie im Muster noch, wird sie aus der Schicht des Musters abgeleitet, damit die Bezugsminute aufgeht ; sonst gilt die des Musters.
+b = d3['bew']
+if 'zeit' not in b:
+    mi = lambda s: int(s[:2]) * 60 + int(s[3:5]); von = mi(b['schicht']['von']); dauer = (mi(b['schicht']['bis']) - von) % 1440 or 1440; n = b['summe']['minuten']; an, ab = b['uhr'][4][1], b['uhr'][5][1]; warten = mi(ab) - mi(an); spaeter = (mi(ab) + warten) % 1440
+    b['zeit'] = {'von': von, 'bis': von + dauer, 'dauer': dauer, 'minuten': n, 'plaetze': sum(p[1] for p in b['schicht']['posten']), 'antwort': warten, 'antwortA': ab, 'antwortB': f'{spaeter // 60:02d}:{spaeter % 60:02d}', 'fussKmh': 5, 'gerettet': [round(n * (1 - i / dauer)) for i in range(dauer + 1)], 'geprueft': []}
+    b['schichtBed'] = {'vor': None, 'nach': {'gruende': b['schicht']['grund']}, 'mit': None}; b['wocheBed'] = None; b['kollegen'] = []; b['hof'] = {'gesamt': b['fzGesamt'], 'bereit': [], 'frei': []}
+    b['kandidaten'] = [{'ma': o['ma'][0], 'haelt': [], 'schein': None, 'fahrt': None, 'bett': None, 'zustand': None} for o in b['optionen'] if o['ma']]
 for k, v in d3.items(): schreib(f'{ZIEL}/echt/bau/zusatz-{k}.json', v)
-# Ab der Seite von 02:50 liegen Bilder, Schrift, module.json und maq/stadt.json im Depot: dann wird nichts ersetzt.
-if not os.path.exists(ZIEL + '/maq/stadt.json'):
+if not os.path.exists(ZIEL + '/maq/stadt.json'):   # seit 23.12., 02:48 bringt die Seite Stadt, Bilder und Schrift selbst mit ; der Ersatz bleibt für ältere Stände
     if len(sys.argv) > 3: stadt = os.path.abspath(sys.argv[3])
     else:
         t = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(ZIEL + '/*.js') + glob.glob(ZIEL + '/teile/*.js') + [roh + '/d1.json', roh + '/d2.json'])

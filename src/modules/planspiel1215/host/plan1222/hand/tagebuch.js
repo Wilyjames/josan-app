@@ -8,6 +8,15 @@ import { HANDGRIFFE } from "./katalog.js";
 import { ART, STAND } from "./_vertrag.js";
 
 export const TAGEBUCH_AKTIONEN = Object.freeze(["szenario_uebernommen", "szenario_zurueckgenommen", "planspiel_geste", "planspiel_geste_zurueck"]);
+/**
+ * Le chemin choisi et sa raison, tels que le Verlauf les garde : ni nom d'une personne touchée (« die Person »), ni montant, ni mot de santé.
+ */
+const HEIKEL = /krank|\bau\b|arzt|ärzt|klinik|unfall|schwanger|lohn|gehalt/i;
+export function wegMerken(weg, schritte = []) {
+  const namen = [...new Set((schritte || []).filter((s) => s && /^(plan|schicht|fahrzeug|fahrt|unterkunft|antrag)\./.test(s.art)).flatMap((s) => s.betroffen || []).map(txt).filter((n) => n.length > 2))].sort((a, b) => b.length - a.length);
+  const rein = (v, n) => { let s = txt(v).replace(/\s+/g, " "); for (const x of namen) s = s.split(x).join("die Person"); s = s.replace(/(?:ca\. )?\d[\d.,]*\s*(?:€|Euro\b|EUR\b)|(?:€|EUR)\s*\d[\d.,]*/g, "(Betrag)"); return HEIKEL.test(s) ? "" : s.slice(0, n); };
+  return { titel: rein(weg && weg.titel, 120), grund: rein(weg && weg.grund, 240) };
+}
 const zahl = (x) => (typeof x === "number" && Number.isFinite(x) ? x : null);
 
 let MESSUNG = null, QUELLE = null;
