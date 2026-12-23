@@ -62,20 +62,23 @@ const VORN = 5;
 export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan, weil = null, jeProfil = false, leitung = false, onZiel, onRueck, onEiner, onAlle, gruppeLaden, laeuft = false, meldung = null, ablauf = null, dossier = null, entscheidungen = null, unklar = undefined, onKlaeren = null, weiteres = null }) {
   const wurzel = useRef(null), zurueck = useRef(null), [kam] = useState(gemerkt), [alle, setAlle] = useState(!!(kam && kam.alle));
   // un autre écran s'ouvre par le haut ; « Zurück » revient à la carte touchée (rueckkehr.js) ; refusé : rien n'est noté
-  const hin = (z, x, ort) => { merken({ id: x && (x.id || x.regel), ids: x && x.id ? L(x.ids).slice(0, 8) : [], alle }); const grund = obenDanach(wurzel.current, () => onZiel(z, x, ort)); if (grund) vergessen(); return grund; };
+  const merke = (x) => merken({ id: x && (x.id || x.regel), ids: x && x.id ? L(x.ids).slice(0, 8) : [], alle }), hin = (z, x, ort) => { merke(x); const grund = obenDanach(wurzel.current, () => onZiel(z, x, ort)); if (grund) vergessen(); return grund; };
   useEffect(() => { if (!kam) return undefined; vergessen(); return zurKarte(wurzel.current, kam); }, [kam]);
   const [einzeln, setEinzeln] = useState(null), [entAuf, setEntAuf] = useState(false);
   // une étape d'un Ablauf s'ouvre ici même, dans son Ablauf ; tout le reste à son endroit dans l'app
-  const hinein = (art, id) => { const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id }); };
+  const hinein = (art, id, e) => { merke(e); const f = flaecheVon(wurzel.current); zurueck.current = f ? f.scrollTop : 0; setEinzeln({ art, id, karte: { id: e && (e.id || e.regel), ids: L(e && e.ids) } }); };
   const oeffnen = (ziel, e, ort) => {
-    const id = ablauf && ablaufVon(e); if (id) { hinein("ablauf", id); return undefined; }
+    const id = ablauf && ablaufVon(e); if (id) { hinein("ablauf", id, e); return undefined; }
     if (!dossier || !e || e.art === "ablauf") return hin(ziel, e, ort);
     // un choix entre plusieurs Wege s'ouvre ici, avec son dossier ; tout autre cas, ou un dossier pas chargé : son endroit dans l'app
-    return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id) : hin(ziel, e, ort)), () => hin(ziel, e, ort));
+    return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id, e) : hin(ziel, e, ort)), () => hin(ziel, e, ort));
   };
+  // « Zurück » du téléphone ferme le détail, il ne quitte plus la page. AVANT de remonter en haut : le navigateur retient la hauteur de la liste à cet instant, et la remet
+  useLayoutEffect(() => (einzeln ? blattAuf(() => setEinzeln(null)) : undefined), [einzeln]);
+  const vonKarte = useRef(null);   // la liste a pu bouger pendant ce temps : la carte touchée est reposée si elle n'est pas à l'écran
+  useEffect(() => { if (einzeln) { vonKarte.current = einzeln.karte; return undefined; } const k = vonKarte.current; vonKarte.current = null; return k && k.id ? zurKarte(wurzel.current, k) : undefined; }, [einzeln]);
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
   useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
-  useEffect(() => (einzeln ? blattAuf(() => setEinzeln(null)) : undefined), [einzeln]);   // « Zurück » du téléphone ferme le détail, il ne quitte plus la page
   const [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!liste && !zeig.length && eintraege.length > 0, ganz = !wartet && !laedt.length && !(liste && liste.vorlaeufig),   // `ganz` : tout est arrivé ; avant, un total bougerait sous les yeux (7, puis 103) : pas de total
