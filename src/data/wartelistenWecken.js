@@ -11,6 +11,7 @@ export const LISTEN = [
   ["josan:fuhrpark:schaden:warten:", () => import("../modules/fuhrpark/schadenWarten.js")],
   ["josan:chat:kanal:warten:", () => import("../modules/chat/kanalWarten.js")],
   ["josan:chat:reaktion:warten:", () => import("../modules/chat/reaktionWarten.js")],
+  ["josan:profil:warten:", () => import("../modules/ma-profil/profilWarten.js")],
   ["josan:arbeitsunfall:warten:", () => import("../modules/arbeitsunfall/repository.js")],
 ];
 /** Charge le module de chaque liste qui a une ligne sur l'appareil. Rend les préfixes réveillés. */

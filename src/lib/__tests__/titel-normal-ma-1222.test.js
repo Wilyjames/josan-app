@@ -78,7 +78,18 @@ describe("③ les hôtes contre h90", () => {
   //  · css:v2_reiter_ohne_emoji_1222 (95832b2c3b4) dans App.jsx, par sa propre liste fermée (ohneReiterEmoji lève sur un inconnu).
   const FREMD = {
     // MA-TELEFON (23.12.2026) : sans réseau, « gespeichert » et « gesendet » deviennent « Noch nicht gesendet » (wortOderWartet)
-    "src/modules/ma-profil/ProfilMaquette.jsx": [['import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; ', "", 1],
+    "src/modules/ma-profil/ProfilMaquette.jsx": [
+      // MA-TELEFON (23.12.2026) : photo de profil et « Nicht stören » attendent sans réseau (profilWarten.js)
+      ["import { sGet, schreibFehlerText } from \"../../lib/storage.js\";", "import { sGet, sSet, schreibFehlerText } from \"../../lib/storage.js\";", 1],
+      [" import { profilWarten, profilFotoSetzen, nichtStoerenOderWarten } from \"./profilWarten.js\";   // MA-TELEFON 23.12 : sans réseau, les deux attendent", "", 1],
+      ["const rF = await profilFotoSetzen(me.id, d);", "await sSet(\"foto:\" + me.id, d);", 2],
+      ["const rF = await profilFotoSetzen(me.id, null);", "await sSet(\"foto:\" + me.id, null);", 1],
+      ["toast(tt(rF && rF.wartet ? WARTET_TEXT : wortOderWartet(\"Profilfoto", "toast(tt(wortOderWartet(\"Profilfoto", 2],
+      ["toast(tt(rF && rF.wartet ? WARTET_TEXT : \"Profilfoto entfernt\"));", "toast(tt(\"Profilfoto entfernt\"));", 1],
+      [" if (r) profilWarten.wartende().then((w) => { const e = w.find((x) => x.id === \"nicht-stoeren\" && !x.fehler); if (lebt && e) setNs({ ...r, an: e.an === true }); }, () => {});", "", 1],
+      ["nichtStoerenOderWarten(!ns.an, nichtStoerenSetzen)", "nichtStoerenSetzen(!ns.an)", 1],
+      ["if (r.wartet) { setNs({ ...ns, an: r.an }); toast(tt(WARTET_TEXT)); } else if (r.ok)", "if (r.ok)", 1],
+      ['import { wortOderWartet } from "../../lib/ehrlicheRueckmeldung.js"; ', "", 1],
       ['toast(tt(wortOderWartet("Profilfoto gespeichert", "foto:" + me.id)));', 'toast(tt("Profilfoto gespeichert"));', 2],
       ['toast(tt(wortOderWartet("✓ Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich", FUHRPARK_KEY)));', 'toast("✓ " + tt("Fahrzeug-Anfrage gesendet — der Fuhrpark meldet sich"));', 1],
       // c4/ma-nachweise-1223 : un Nachweis est une photo ou un PDF
