@@ -45,8 +45,8 @@ const BASIS = "50274fbde6";   // la veille du lot M9 (30.11) — le rendu ⑥ et
 //   (b) la liste EXACTE des commits entre M9_SPITZE et BASIS_NEU sur les cinq JSX (NACH_M9 — un commit de plus rougit ici) ;
 //   (c) depuis BASIS_NEU (le dernier d'entre eux) jusqu'à la pointe : la même règle qu'en (a).
 const M9_SPITZE = "9bba50fb6c";
-const BASIS_NEU = "da219658ab";   // A3-PERSONAL 23.12 : base déplacée après la fusion de P7-LOHN et A3, commits nommés (hors du site M9, l. 473 intacte)
-const NACH_M9 = ["a1b9c50236", "7bbb85cc5d", "0bd05a4f61", "315c749549", "745320bef2", "909e594831", "b5aedc6454", "c57f6c1e13", "0666081097"];   // git log --no-merges M9_SPITZE..BASIS_NEU -- <les cinq JSX>, du plus récent au plus ancien
+const BASIS_NEU = "c7234f4d4a";   // A3-PERSONAL 23.12 : base déplacée après la première vue (LageZuerst) dans AbwesenheitenView, commits nommés (hors du site M9, l. 473 intacte)
+const NACH_M9 = ["c7234f4d4a", "a1b9c50236", "7bbb85cc5d", "0bd05a4f61", "315c749549", "745320bef2", "909e594831", "b5aedc6454", "c57f6c1e13", "0666081097"];   // git log --no-merges M9_SPITZE..BASIS_NEU -- <les cinq JSX>, du plus récent au plus ancien
 const lies = (rel) => fs.readFileSync(path.join(process.cwd(), rel), "utf8");
 const zeile = (rel, n) => (lies(rel).split("\n")[n - 1] || "").trim();
 /** 10.12 (rot-d) : la SEULE ligne qui porte `marke` (1-basé) — les citations de LohnBereich.jsx s'ancrent sur une marque, plus sur un
