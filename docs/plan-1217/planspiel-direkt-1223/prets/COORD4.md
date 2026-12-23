@@ -31,7 +31,7 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 - **C2-PLAN-MOTOR, avant d'ouvrir à un autre profil** : `motoren2.js` livre les sommes de contrat sans regarder le droit aux montants (K9) ; null si `betraegeSicht(K.profil).darf` est faux.
 - **C2-VITESSE** : poser l'acteur de la session (`setVerlaufAkteur`) avant le premier passage, sinon 15 s d'attente puis « nicht gelesen » (K8). Un Teil qui ne déclare que des tables n'est jamais relu : `namenAus` et `spaeter:` dans K3.md.
 - **C2-PLAN-BILD** : `bau` prend 5,6 à 9 s sur le petit monde ; clés de ressources à déclarer avec `spaeter:` (K3.md).
-- **COORD2, page** : le départ suit maintenant un verdict (K8, `seite/bezug.js` dbcd78f7dd9, `seite/nehmen.js` 4b3ff9ec457) ; épreuves de C4-ABNAHME-2 : 10/10 et 8/8, avant 2 et 2. Choix de COORD4, dits au Chef : durée de trajet = règle de la Fahrgemeinschaft (50 km/h + 15 min, « geschätzt »), pas de km = départ fermé ; un défaut de projet ou de LV reste écrit mais ne retient pas l'équipe. K8 les applique, ne reprendre la page qu'après.
+- **COORD2, page** : le départ suit maintenant un verdict (K8, `seite/bezug.js` dbcd78f7dd9, `seite/nehmen.js` 4b3ff9ec457) ; épreuves de C4-ABNAHME-2 : 10/10 et 8/8, avant 2 et 2. Choix de COORD4, dits au Chef : durée de trajet = règle de la Fahrgemeinschaft (50 km/h + 15 min, « geschätzt »), pas de km = départ fermé ; un défaut de projet ou de LV reste écrit mais ne retient pas l'équipe. K8 les applique, ne reprendre la page qu'après. **Pas encore accepté** : « Geklärt (Probe) » se lit comme un fait réel (heures en vert « sicher », point ouvert disparu ; geklaert-probe.mjs 0/4) ; K8 corrige dans la même version finale.
 - **C2-PLAN-STUNDE** : le 01.01.2027, gare LN fausse (« 303,8 Std. fehlen » à 00:30, « nicht gelesen » à 12:00) ; correction dans K2.md. À régler avant la nouvelle année.
 - **C2-PLAN-DESIGN** : hors direction, `Z_kom.warn` et `Z_kom.meld` valent null ; les fenêtres de `kommt.js` ne le supportent pas.
 - **C2-VITESSE / C2-PLAN-DESIGN** : remplacer D1 et appeler `DOK.setzen(Z_dok)` toujours ensemble. Relecture 4,2 à 4,6 s avec les vrais Bauer : les 5 s sont presque atteintes, à gagner sur `bau`.
@@ -54,7 +54,7 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 34 | K5 | Passation en direct | PRÊT, réuni ; R1 finie ; reprend la ligne 35 de K6 |
 | 35 | K6 | Propagation en direct | arrêtée ; ligne 35 passée à K5 |
 | 36 | K7 | Autopilote en direct | PRÊT, réuni ; Réserve R1 (motoren, faelle_a), puis essai avec Z_kern et Z_ged |
-| 37 | K8 | Bauer bew | PRÊT, réuni ; dernière main sur la durée du trajet |
+| 37 | K8 | Bauer bew | PRÊT, réuni ; version finale : durée du trajet, projet, « Geklärt (Probe) » |
 | 38 | K9 | Les chiffres | PRÊT, réuni ; le même chiffre partout |
 | 39 | K10 | Décisions en direct | PRÊT, réuni ; Réserve R1 (verlauf, signale, stunde, dran) |
 | 40 | K11 | Essai du temps réel | **correction de la saisie perdue d’abord** ; ligne 40 ensuite |
@@ -62,5 +62,5 @@ Aussi : Aufgabe sans date, et « hat noch nicht zugesagt » à écrire. **C2-UEB
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | au travail |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | PRÊT, réuni ; raccord avec le Bauer `kern`, livré e98e6e2200f |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; R1 finie ; rejoue la chaîne entière avec chaque nouveau lot |
-| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | départ (K8) accepté sur la page, 18/18 ; « übernehmen » : 6 défauts chez C2-UEBERNEHMEN, à rejouer |
+| 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | départ (K8) juste, 18/18, mais « Geklärt (Probe) » à corriger ; « übernehmen » : 6 défauts chez C2-UEBERNEHMEN, à rejouer |
 | 46 | C4-ABNAHME-3 | Le chemin de chaque métier | parcours joués, 0 erreur de page, défauts distribués ; épreuves à écrire, puis en direct avec h96 |
