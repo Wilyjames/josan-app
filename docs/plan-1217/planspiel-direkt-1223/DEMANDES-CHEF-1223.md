@@ -120,7 +120,7 @@ La colonne « Preuve » se remplit par C2-REGISTRE : version, clé, fichier ou f
 | 1 | Ouvrir la nouvelle page du Planspiel aux 13 autres profils | A18 |
 | 2 | La fiche d'une Schicht se ferme quand son heure change (3 fois sur 3) | A11b |
 | 3 | « Quelle fehlt » reste environ 15 s après le retour du réseau | B3.2 |
-| 4 | Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 » | E5 |
+| 4 | Compter les étapes d'Abläufe qui n'écrivent rien sans fenêtre ouverte (243 au relevé du 22.12.), puis les relier : « automatique jusqu'au niveau 4 ». **PRIS : C2-STUFE4** (compté : 360 étapes aux niveaux 2 à 4, 322 sans déclencheur ; 2 lots prêts, `prets/C2-STUFE4.md` ; la suite en cours) | E5 |
 | 5 | Simulation libre : Baustelle, délai, Nachweis, nouveau chantier ; puis en faire un vrai projet | A3 L5, L6 |
 | 6 | Répondre Ja, Nein ou Einspruch aux propositions depuis la page | A3 L3b |
 | 7 | Les réglages essayés comptent dans la panne simulée | A3 L1b |

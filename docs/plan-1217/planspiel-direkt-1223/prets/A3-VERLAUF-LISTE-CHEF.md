@@ -1,6 +1,6 @@
 # Ce que le Verlauf garde en clair, et qui le lit (A3-PERSONAL, 23.12.2026)
 
-Pour le Chef. Rien n'est changé. Une décision est demandée à la fin.
+Pour le Chef. La décision est à la fin. Tant que la clé est éteinte, rien ne change.
 
 ## Ce qui est écrit
 
@@ -35,12 +35,8 @@ Une donnée effacée dans la fiche reste donc lisible dans le Verlauf.
 
 **Comment c'est vérifié :** les profils du bureau, l'un après l'autre, sur une base inventée avec les droits copiés de la production le 22.11.2026. Pas lu dans la vraie base. Un droit changé depuis dans l'éditeur ne se voit pas ici.
 
-## La question
+## Décidé le 23.12
 
-Faut-il garder les anciennes valeurs en clair ?
+La trace reste (quoi, qui, quand), sans la valeur, pour Geburtstag, Adresse, Telefon et E-Mail, et pour tous les profils. Rien n'est effacé. Clé `verlauf:personendaten_ohne_wert_1223`, éteinte, avec la migration `20261223520300`.
 
-1. **Ma proposition : garder la trace sans la valeur.** Le Verlauf dirait « Telefon geändert », par qui et quand, sans l'ancien ni le nouveau numéro. Pour Geburtstag, Adresse, Telefon et E-Mail seulement. On perd la possibilité de retrouver une ancienne valeur tapée par erreur.
-2. Montrer la valeur à l'Administrator et à la Geschäftsführung seulement.
-3. Laisser comme aujourd'hui.
-
-Les choix 1 et 2 partiraient avec une clé éteinte. Le choix 1 vaudrait pour les nouvelles lignes ; les anciennes seraient cachées à la lecture, rien ne serait effacé.
+Reste en clair : Name, Eintritt, Urlaubstage, l'e-mail des comptes de l'app, et les vieilles archives d'avant la table.

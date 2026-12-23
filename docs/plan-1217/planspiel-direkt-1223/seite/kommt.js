@@ -310,11 +310,11 @@ function kfall(oi) {
 }
 const uhrK = m => KERN.berlinTeile(m).uhr;
 /* der Weg, den die Simulation für diesen Fall zuerst zeigt (wie rat() in a2-szene.js, hier für jede Kennung) */
-const ratVon = id => { const g = R.gegen(id), i = g && g.gelesen && g.rat ? g.rat - 1 : 0; return typeof GED !== 'undefined' && GED.rat ? GED.rat(id, i) : i; };
+const ratVon = id => { const i = ratIn(ALT(R.fall(id)), R.gegen(id)); return typeof GED !== 'undefined' && GED.rat ? GED.rat(id, i) : i; };
 /* Die Schicht in einer Rechnung des Falls. Sind die Wege für diese Schicht gleich (Minuten und Beginn), gilt diese Zahl ; sonst der empfohlene Weg. */
 function schichtIn(r, oi, rat) {
   if (!r) return { art: 'rechnet' }; if (!r.gelesen) return { art: 'ungelesen', text: r.grund || '' };
-  const mit = r.opt.map((o, i) => ({ i, w: o.wahl.find(w => w.o === oi) })).filter(x => x.w);
+  const mit = ALT(r).map((o, i) => ({ i, w: ANFAHRT.alle(o.x).find(w => w.o === oi) })).filter(x => x.w);
   if (!mit.length) return { art: r.st > 0 || r.opt.length ? 'keinweg' : 'nichts', text: r.ohne && r.ohne.text ? r.ohne.text : '', wege: r.opt.length };
   let x = mit[0]; const je = mit.some(y => y.w.min !== x.w.min || y.w.beginn !== x.w.beginn);
   if (je && rat) { const e = rat(); x = mit.find(y => y.i === e) || x; }
@@ -339,11 +339,12 @@ function stundeZeile(q) {
 function planSchritt(oi) {
   if (oi == null || typeof R === 'undefined' || !R || typeof R.woche !== 'function') return null;
   const r = R.woche(); if (r === null) return { art: 'rechnet' }; if (!r.gelesen || !r.opt.length) return null;
-  const w = r.opt[0].wahl.find(x => x.o === oi); return w ? { art: 'weg', w } : null;
+  const w = r.opt[0].wahl.find(x => x.o === oi); return w && !ANFAHRT.zuSpaet(w) ? { art: 'weg', w } : null;
 }
 /* was zu tun ist, mit den Worten der App, aus dem gerechneten Schritt */
 const stundeTun = w => [w.bes.length ? 'Ersatz einteilen (' + w.bes.map(b => b.fn).join(', ') + ')' : '', w.fz && ['uebergabe', 'neu'].includes(w.fz.art) ? w.fz.text : '', w.bes.some(b => b.uk && ['frei', 'suchen'].includes(b.uk.art)) ? 'Bett klären' : ''].filter(Boolean).join('; ');
-const fahrtOffen = w => w.bes.some(b => !b.fahrt || b.fahrt.min == null);
+/* Fahrzeit nicht gelesen: weder von der App noch aus der Entfernung noch von dir (dieselbe Regel wie in der Simulation, anfahrt.js) */
+const fahrtOffen = w => ANFAHRT.schicht(w).wartet > 0;
 
 /* ---------- Fenster: alle Arten von Warnungen, alle Arten von Mitteilungen, alle festgehaltenen Aufnahmen ---------- */
 const nn = v => v == null ? '<span class="ngl">nicht gemessen</span>' : komma(v), SCHIEB = `<p class="kleinp znurk">${ico('arrow')}Die Tabelle ist breiter als das Telefon: zur Seite schieben.</p>`;

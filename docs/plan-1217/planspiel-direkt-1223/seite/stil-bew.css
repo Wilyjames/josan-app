@@ -9,7 +9,7 @@
 /* der Stiel vom Weg zum Wort */
 .wls{position:absolute;left:0;top:0;height:0;border-top:1.5px solid var(--t);transform-origin:0 0;opacity:.75;pointer-events:none;z-index:4}
 .wl.probe,.wl.wartet{background:#0a1a29f2;color:var(--t)}
-.wl.probe{border-style:dashed}.wl.probe i{border-top:2.5px dashed var(--t)}
+.wl.probe{border-style:dashed;margin:0} /* .probe aus stil-sim.css schob das Wort 12 Punkte nach unten, auf seinen Nachbarn */.wl.probe i{border-top:2.5px dashed var(--t)}
 .wl.wartet{border-style:dotted}.wl.wartet i{border-top:2.5px dotted var(--t)}
 /* Durchgezogener Weg: Ein heller Schimmer läuft in Fahrtrichtung, der Strich selbst bleibt durchgezogen. */
 .zieht{stroke-dasharray:3 51;animation:zieht 1.6s linear infinite}

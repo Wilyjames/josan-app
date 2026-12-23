@@ -24,15 +24,16 @@ const GESTEN = (() => {
   /* ---------- öffnen ---------- */
   const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Zwilling“. Schließe dafür das Planspiel.' };
   const offenZ = i => { const q = Z() && Z().z[i]; return !!q && !q[4]; };
-  function auf(i) {
-    const q = Z() && Z().z[i]; if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
+  const auf = i => hin(Z() && Z().z[i]);
+  function hin(q) {   /* q = [Pfad, Name, am Ding?, Stelle?] ; auch für Orte, die nicht in z stehen (antwort-app.js) */
+    if (!q) return toast('Zu diesem Handgriff ist kein Fenster hinterlegt.'); if (q[4]) return toast(GRUND.nicht_offen); if (!netz()) return toast(`In der App öffnet sich hier: ${q[1]}. Diese Datei ist ohne die App geöffnet.`);
     merken(); if (!imRahmen()) { location.href = '/?ort=' + encodeURIComponent(q[0]); return; }
     const nr = ++NR; clearTimeout(WART); WART = setTimeout(() => { if (nr === NR) { vergessen(); toast('Die App hat nicht geantwortet. Es ist nichts passiert.'); } }, 4000);
     parent.postMessage({ art: 'geste-oeffnen', nr, pfad: q[0], ...(q[3] ? { ln: q[3] } : {}) }, location.origin);
   }
   addEventListener('message', e => { const d = e.data; if (!imRahmen() || e.source !== parent || e.origin !== location.origin || !d || d.art !== 'geste-antwort' || d.nr !== NR) return; clearTimeout(WART); if (!d.ok) { vergessen(); toast(GRUND[d.grund] || 'Das Fenster ließ sich nicht öffnen. Es ist nichts passiert.'); } });
   /* ---------- auf der Karte eines Dings ---------- */
-  const knopf = (ruf, t, i, c) => { const q = Z().z[i]; return `<button data-do="${ruf}" style="--t:${c}" title="Öffnet in der App: ${q[1]}">${ico('hand')}<b class="gtext">${t}<small>${q[1]}</small></b></button>`; };
+  const knopf = (ruf, t, i, c) => { const q = Z().z[i]; if (typeof ANTWAPP !== 'undefined' && ANTWAPP.entscheidet(t)) return `<button data-do="antwAuf" style="--t:${C.mint}">${ico('hand')}<b class="gtext">Ja oder Nein sagen<small>gleich hier, die App fragt nach</small></b></button>`; return `<button data-do="${ruf}" style="--t:${c}" title="Öffnet in der App: ${q[1]}">${ico('hand')}<b class="gtext">${t}<small>${q[1]}</small></b></button>`; };
   /* Karten, die erst die Seite baut: Eine Person, die mehrmals in einem Raum lag, ist eine Karte. Ihre Handgriffe kommen von ihren Quellen. */
   const quellen = d => { const o = OBJ[d], n = DATEN.o.length, l = []; if (d < n || !/^(mensch|helm)$/.test(o.a)) return l; for (let i = 0; i < n; i++) if (OBJ[i].n === o.n && /^(mensch|helm)$/.test(OBJ[i].a)) l.push(i); return l; };
   function ziele(d) {
@@ -57,7 +58,7 @@ const GESTEN = (() => {
     const g = w ? w[0] : eigen(d);
     return `<h4>Handgriffe</h4><p class="kleinp">${g}</p>${w && offenZ(w[1]) ? `<div class="dinge ohne">${knopf('gschau:' + d, 'In der App ansehen', w[1], C.soft)}</div>` : ''}`;
   }
-  return { da: () => !!Z(), karte, auf, zurueck, offen: offenZ, ziel: (d, i) => { const l = Z() && ziele(d); return l && offenZ(l[i]) ? l[i] : null; }, zu: (d, i) => { const l = Z() && ziele(d); return !!l && l[i] != null && !offenZ(l[i]); }, grund: d => (Z() ? grund(d) : null) };
+  return { da: () => !!Z(), karte, auf, hin, zurueck, offen: offenZ, ziel: (d, i) => { const l = Z() && ziele(d); return l && offenZ(l[i]) ? l[i] : null; }, zu: (d, i) => { const l = Z() && ziele(d); return !!l && l[i] != null && !offenZ(l[i]); }, grund: d => (Z() ? grund(d) : null) };
 })();
 { const alt = karteDing; karteDing = (d, wo) => { const h = alt(d, wo); if (!GESTEN.da() || !OBJ[d]) return h; const k = GESTEN.karte(d); if (k == null) return h; const i = h.lastIndexOf('<h4>Handgriffe</h4>'); return (i < 0 ? h : h.slice(0, i)) + k; }; }
 BEW.push(() => {
