@@ -4,6 +4,8 @@
 -- NACHHER : ohne dokumente.medizinisch.select heißt ein medizinischer Typ (oder einer ohne Kategorie, dieselbe Regel wie 20261106120500) « Pflichtuntersuchung »,
 --   das Wort von src/modules/verwaltung/medizinSicht.js, in dokumentTypen und in dokumentTypenPapierkorb. Nur der Name : Nummer, Pflicht, Warntage,
 --   Kategorie und Funktionen bleiben, die Rechnungen brauchen sie. Der Mitarbeiter behält den Namen der Typen, zu denen er selbst ein Dokument hat.
+-- DIE AUSNAHME VOM 10.11. (Helfer, Bahnerder, SAS) erkennt die App am Namen (pflichtAusnahme.js). Darum trägt der verdeckte Typ dafür « pflichtAusnahme : true »,
+--   nach derselben Regel wie planbar_medizinisch, das diesen Profilen « ausser » schon heute gibt : nichts Neues geht hinaus. In der Bank steht das Feld nie.
 -- SCHREIBEN : die Dispo schreibt über die Differenz (app_state_ma_einblenden) : ein Name, den sie nicht angefasst hat, bleibt der echte. Dazu verweigert die Garde
 --   jetzt (42501) jedes Schreiben, das den Namen eines solchen Typs ändert, ihn aus dem Papierkorb mit dem Ersatznamen zurückholt oder Typen ohne Nummer ersetzt.
 --   Der Mitarbeiter schreibt state:verwaltung nicht, wie gestern.
@@ -25,7 +27,9 @@ begin
                and not coalesce((x.t ->> 'id') = any (case when k = 'dokumentTypen' then p_frei else '{}'::text[] end), false)
                and not (k <> 'dokumentTypen' and nullif(x.t ->> 'kategorie', '') is not null and x.t ->> 'kategorie' <> 'medizinisch')
                and not coalesce((x.t ->> 'id') = any (p_eigen), false)
-             then x.t || '{"name": "Pflichtuntersuchung"}'::jsonb else x.t end order by x.n) from jsonb_array_elements(p_wert -> k) with ordinality x(t, n)), '[]'::jsonb));
+             then x.t - 'pflichtAusnahme' || '{"name": "Pflichtuntersuchung"}'::jsonb
+               || case when public.app_state_js_wahr(x.t -> 'pflicht') and translate(lower(coalesce(x.t ->> 'name', '')), 'äÄ', 'aa') ~ '(bahnarzt|psycholog)' then '{"pflichtAusnahme": true}'::jsonb else '{}'::jsonb end
+             else x.t end order by x.n) from jsonb_array_elements(p_wert -> k) with ordinality x(t, n)), '[]'::jsonb));
     end if;
   end loop;
   return p_wert;
