@@ -7,9 +7,10 @@
 //   · mouvement 180 ms, rien avec « Bewegung reduzieren ».
 // Les jetons de la maison donnent le clair et le sombre ; --me-* n'existe que pour ne pas répéter les mesures.
 const F = ".modal-bg>.modal";
+const BAND = '.shell .content .zentrale:not([data-rf-bande-pleine]):not([data-kompakt]):not([data-anker^="zentrale.tagesbericht"])';
 export const REFONTE_MENUES_CSS = `
-:root{--me-rund:18px;--me-schatten:0 1px 2px color-mix(in srgb,var(--navy) 8%,transparent),0 24px 64px -12px color-mix(in srgb,var(--navy) 34%,transparent);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
-[data-theme=dark]{--me-schatten:0 0 0 1px color-mix(in srgb,#000 40%,transparent),0 24px 64px -8px color-mix(in srgb,#000 70%,transparent)}
+:root{--me-rund:18px;--me-schatten:0 1px 2px rgba(16,26,44,.08),0 24px 64px -12px rgba(16,26,44,.34);--me-ruhig:.18s cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark]{--me-schatten:0 0 0 1px rgba(0,0,0,.4),0 24px 64px -8px rgba(0,0,0,.7)}
 @keyframes me-auf{from{opacity:0;transform:translateY(-6px)}}
 @media (min-width:768px){
 /* ── 1 · la liste de choix (JosanWahl) ── */
@@ -41,10 +42,10 @@ export const REFONTE_MENUES_CSS = `
 .nbell-panel[data-gl2] .nc-x{font-size:14px}
 .nbell-panel[data-gl2] .nc-akt{border-radius:12px;font-weight:600}
 /* ── 3 · les fenêtres : même tête partout, claire ── */
-.modal-bg{background:color-mix(in srgb,var(--navy) 52%,transparent);backdrop-filter:blur(6px)}
+.modal-bg{background:rgba(10,17,30,.5);backdrop-filter:blur(6px)}
 ${F}{border:1px solid var(--linie);border-radius:var(--me-rund);background:var(--flaeche);box-shadow:var(--me-schatten)}
 ${F}>.modal-h{background:transparent;color:var(--tinte);padding:20px 24px 12px;overflow:visible;font-size:18px}
-${F}>.modal-h:is(::before,::after){display:none}
+${F}>.modal-h::before,${F}>.modal-h::after{display:none}
 ${F}>.modal-h :is(b,h3){font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--tinte)}
 ${F}>.modal-h .antrag-ic{width:36px;height:36px;border-radius:12px;font-size:16px;box-shadow:none}
 ${F}>.modal-h .m-x{width:36px;height:36px;border-radius:12px;color:var(--tx-muted);font-size:20px}
@@ -61,15 +62,27 @@ ${F}>.m-actions,[data-theme=dark] ${F}>.m-actions{margin-top:24px;padding:16px 2
 .modal.suche-modal .suche-zeile.suche-zeile.suche-zeile{min-height:52px;padding:6px 12px;border:1px solid transparent;border-radius:12px;background:transparent;box-shadow:none;transform:none;outline-offset:-2px}
 .modal.suche-modal .suche-zeile.suche-zeile.suche-zeile:hover:not(:disabled){background:color-mix(in srgb,var(--flaeche-tief) 60%,transparent)}
 .modal.suche-modal .suche-zeile.suche-zeile.suche-zeile.suche-zeile-aktiv{outline:0;background:var(--flaeche-tief);box-shadow:inset 2px 0 0 var(--akzent)}
-.modal.suche-modal .suche-zeile.suche-zeile>.suche-ic{width:28px;height:28px;border:0;background:transparent;box-shadow:none;font-size:18px}
+.modal.suche-modal .suche-zeile.suche-zeile>.suche-ic{width:28px;height:28px;border:0;background:transparent;box-shadow:none;font-size:18px;display:inline-flex;align-items:center;justify-content:center;line-height:1}
 .modal.suche-modal .suche-zeile .suche-pfeil{color:var(--tx-muted)}
 /* ── 5 · la visite guidée et les petites confirmations suivent l'arrondi ── */
 .frage-bg>.modal{border-radius:var(--me-rund)}
-/* ── 6 · la barre de gauche : son choix de police s'ouvre dans la nuit, pas en feuille blanche ── */
-.side .lang-sel .jw-blatt.jw-blatt{border-color:var(--rf-nacht-linie);background:var(--rf-nacht)}
-.side .lang-sel .jw-blatt .jw-zeile{color:var(--rf-nacht-text)}
-.side .lang-sel .jw-blatt .jw-zeile:is(.jw-an,.jw-zeiger){background:var(--rf-nacht-hoch);color:#fff}
-.side .lang-sel .jw-blatt .jw-haken{color:var(--nacht-gold)}
+/* ── 6 · les onglets d'un module (bande marine) : des mots, et un trait d'or sous celui qui est ouvert ; plus de pilule cerclée ── */
+${BAND} .zentrale-glieder{gap:4px}
+${BAND} .zentrale-glied.zentrale-glied{position:relative;height:40px;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:transparent;box-shadow:none;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
+${BAND} .zentrale-glied .zentrale-glied-t{font-size:13.5px;font-weight:500;color:var(--nacht-dunst)}
+${BAND} .zentrale-glied:hover{background:color-mix(in srgb,var(--nacht-elfenbein) 7%,transparent)}
+${BAND} .zentrale-glied:hover .zentrale-glied-t{color:var(--nacht-elfenbein)}
+${BAND} .zentrale-glied.an .zentrale-glied-t{font-weight:600;color:var(--nacht-elfenbein)}
+${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:2px;border-radius:2px;background:var(--nacht-gold)}
+/* ── 7 · les gestes de la barre du haut : des signes, plus huit cadres côte à côte ; le fond vient au survol ── */
+.shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible){border-color:transparent;outline-color:transparent;border-radius:12px;background:transparent;box-shadow:none;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
+.shell .main>.mainbar .mainbar-tools.mainbar-tools :is(.mbt,.nbell,.tut-anstoss):not(:focus-visible):hover{background:var(--flaeche-tief);color:var(--tinte);transform:none}
+.shell .main>.mainbar .mainbar-tools.mainbar-tools{gap:4px}
+/* ── 8 · la barre de gauche : des lignes calmes, l'entrée ouverte sur un fond doux et un trait fin ── */
+.side .side-nav.side-nav .side-grp-items>button,.side .side-nav.side-nav .nav-fav-zeile>button:first-child{border-radius:12px;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
+.side .side-nav.side-nav .side-grp-items>button:not(.on):hover{background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent)}
+.side .side-suche.side-suche{height:44px;border-radius:12px}
+.side .side-foot.side-foot :is(.lang-sel,.side-out).lang-sel,.side .side-foot.side-foot .side-out.side-out{border-radius:12px}
 }
 @media (prefers-reduced-motion:reduce){.jw-blatt.jw-blatt,.nbell-panel.nbell-panel[data-gl2]{animation:none}}
 `;
