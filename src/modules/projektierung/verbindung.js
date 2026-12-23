@@ -19,8 +19,8 @@
 //
 //  CE QUI NE SE DÉCIDE PAS SE DIT. Un dossier sans validité lue n'est jamais
 //  dit « abgelaufen » ni « gültig » : il garde son état et porte l'alerte
-//  `geltung_unbekannt`. Plusieurs dossiers pour un même numéro : le plus
-//  avancé est montré, et l'alerte `mehrere_dossiers` le dit. Les phrases
+//  `geltung_unbekannt`. Plusieurs dossiers pour un même numéro : la
+//  lecture la plus récente est montrée, et l'alerte `mehrere_dossiers` le dit. Les phrases
 //  sont dans hinweisTextVerbindung.js.
 //
 //  Ce fichier n'importe aucun magasin. `verbindungLaden` reçoit la porte de
@@ -70,16 +70,19 @@ export function nummernImPlan(weeks) {
 }
 
 /**
- * Le dossier d'un numéro parmi les lignes d'index : le plus avancé (contrôlé
- * avant « zur Prüfung » avant « Entwurf »), et à égalité le plus récemment
- * modifié. `weitere` = le nombre d'autres dossiers du même numéro.
+ * Le dossier d'un numéro parmi les lignes d'index : la lecture la plus récente
+ * fait foi (la même règle que le tableau de bord, `tafel()`), même si elle n'est
+ * pas encore contrôlée : le contrôle de l'ancienne lecture ne vaut pas pour elle.
+ * À égalité, le plus avancé, puis le plus récemment modifié. `weitere` = le
+ * nombre d'autres dossiers du même numéro.
  */
 export function dossierZurNummer(eintraege, nummer) {
   const n = gross(nummer);
   const gleiche = (Array.isArray(eintraege) ? eintraege : [])
     .filter((e) => e && typeof e.id === "string" && gross(e.nummer) === n && RANG[e.zustand]);
   if (!n || !gleiche.length) return { eintrag: null, weitere: 0 };
-  gleiche.sort((a, b) => (RANG[b.zustand] - RANG[a.zustand])
+  const gelesen = (e) => String(e.angelegt || e.geaendert || "");
+  gleiche.sort((a, b) => gelesen(b).localeCompare(gelesen(a)) || (RANG[b.zustand] - RANG[a.zustand])
     || String(b.geaendert || "").localeCompare(String(a.geaendert || "")) || (a.id < b.id ? -1 : 1));
   return { eintrag: gleiche[0], weitere: gleiche.length - 1 };
 }

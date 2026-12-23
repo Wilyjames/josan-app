@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 567, via une aide : 1127, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 567, via une aide : 1128, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -1514,6 +1514,7 @@ src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-c5-antworten-pglite
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-defauts-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-pglite.test.js
 src/modules/projekte/lnVersand/__tests__/offenbach-mail-1204-regeln-aus-pglite.test.js
+src/modules/projektierung/__tests__/app-1223-vier-augen-pglite.test.js
 src/modules/projektierung/__tests__/droit-serveur-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-1216-pglite.test.js
 src/modules/signale1216/__tests__/signale-v2-verteilung-1217-pglite.test.js

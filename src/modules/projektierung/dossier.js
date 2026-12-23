@@ -181,6 +181,9 @@ export function hinweiseVon(dossier, optionen) {
   });
 }
 
+/** Une personne est son nom (l'app n'a pas d'autre identité ici) : « anna  planer » et « Anna Planer » sont la même. */
+export const personSchluessel = (p) => String((p && typeof p === "object" ? p.id : p) ?? "").normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("de-DE");
+export const gleichePerson = (a, b) => personSchluessel(a) !== "" && personSchluessel(a) === personSchluessel(b);
 const wer = (akteur) => (akteur && akteur.id ? { id: String(akteur.id), name: akteur.name || "" } : null);
 // Le fil du DOSSIER, pas le Verlauf de la maison : ces gestes vivent dans le
 // dossier et l'écran du parcours les nomme (DossierAblauf.jsx). Le nom évite
@@ -210,7 +213,7 @@ function geoeffnet(dossier, akteur, zeit) {
   if (dossier.zustand === ZUSTAND.ENTWURF) return dossier;
   const neu = { ...dossier, zustand: ZUSTAND.ENTWURF, version: dossier.version + 1, pruefer: null, gepruefterPlan: null };
   // Ce qui a été contrôlé ne se perd pas : la version contrôlée reste lisible.
-  if (istKontrolliert(dossier)) neu.versionen = archivMit(dossier, akteur, zeit, null);
+  if (istKontrolliert(dossier)) { neu.versionen = archivMit(dossier, akteur, zeit, null); unterschriftenNeu(neu); }
   neu.spur = fadenMit(neu, "wieder_geoeffnet", akteur, zeit, { aus: dossier.zustand });
   return neu;
 }
@@ -257,7 +260,8 @@ export function optionSetzen(dossier, { feld, wert, akteur, zeit }) {
   const basis = OHNE_WIEDEROEFFNEN.has(feld) ? dossier : geoeffnet(dossier, akteur, zeit);
   const optionen = { ...basis.optionen, [feld]: frei && wert != null ? JSON.parse(JSON.stringify(wert)) : wert };
   if (frei && wert == null) delete optionen[feld];
-  const neu = { ...basis, optionen, planer: wer(akteur), geaendert: zeit };
+  // Ces quatre champs ne sont pas de la planification : qui les remplit ne devient pas le Planer.
+  const neu = { ...basis, optionen, planer: OHNE_WIEDEROEFFNEN.has(feld) ? basis.planer : wer(akteur), geaendert: zeit };
   // Un champ libre peut être lourd : le fil dit qu'il a changé, pas ce qu'il contient.
   neu.spur = fadenMit(neu, "option_gesetzt", akteur, zeit, frei ? { feld, gesetzt: wert != null } : { feld, wert });
   return { dossier: neu };
@@ -345,10 +349,10 @@ export function pruefungAbschliessen(dossier, { akteur, zeit, ergebnis, grund },
   const pruefer = wer(akteur);
   if (!pruefer) return { fehler: "akteur_fehlt" };
   if (dossier.zustand !== ZUSTAND.ZUR_PRUEFUNG) return { fehler: "falscher_zustand" };
-  if (dossier.planer && dossier.planer.id === pruefer.id) return { fehler: "planer_darf_nicht_pruefen" };
+  if (gleichePerson(dossier.planer, pruefer)) return { fehler: "planer_darf_nicht_pruefen" };
   // Les quatre yeux, en entier : celui qui a saisi, réglé ou acquitté depuis
   // le dernier contrôle a planifié, même si un autre a remis le dossier.
-  if (planende(dossier).some((p) => p.id === pruefer.id)) return { fehler: "planer_darf_nicht_pruefen" };
+  if (hatGeplant(dossier, pruefer)) return { fehler: "planer_darf_nicht_pruefen" };
   if (ergebnis === "zurueck") {
     const motiv = String(grund || "").trim();
     if (!motiv) return { fehler: "grund_fehlt" };
@@ -399,6 +403,8 @@ export function unterschriftSetzen(dossier, { rolle, werte, akteur, zeit }) {
   if (dossier.archiv) return { fehler: "archiv_nur_lesen" };
   if (!UNTERSCHRIFT_ROLLEN.includes(rolle)) return { fehler: "unterschrift_rolle_unbekannt" };
   if (!werte || typeof werte !== "object" || Array.isArray(werte)) return { fehler: "wert_ungueltig" };
+  // La ligne du Planprüfer se signe par une deuxième personne, jamais depuis le compte de qui a planifié.
+  if (rolle === "pruefer" && werte.bild && hatGeplant(dossier, akteur)) return { fehler: "planer_darf_nicht_pruefen" };
   const zeile = { ...(((dossier.unterschriften || {})[rolle]) || {}) };
   const geaendert = [];
   for (const feld of ["firma", "name", "datum", "bild"]) {
@@ -453,7 +459,9 @@ export function blattOptionen(dossier, { firma = "", datum = (zeit) => (zeit ? (
   return {
     status: stand,
     planer: zeileMitUnterschrift(fertig ? zeile(dossier.planer, dossier.geaendert || dossier.angelegt) : dossier.zustand === ZUSTAND.ENTWURF ? null : zeile(dossier.planer, planZeit && planZeit.zeit), u.planer),
-    pruefer: zeileMitUnterschrift(dossier.pruefer ? zeile(dossier.pruefer, dossier.pruefer.zeit) : null, u.pruefer),
+    // Date et signature du Planprüfer : seulement quand le contrôle est fait, sinon la feuille dirait un contrôle qui n'a pas eu lieu.
+    pruefer: dossier.pruefer ? zeileMitUnterschrift(zeile(dossier.pruefer, dossier.pruefer.zeit), u.pruefer)
+      : zeileMitUnterschrift(null, u.pruefer && { firma: u.pruefer.firma, name: u.pruefer.name }),
     ...(montage ? { montage } : {}), ...(tfa ? { tfa } : {}),
   };
 }
@@ -663,16 +671,20 @@ export function quittungZuruecknehmen(dossier, { schluessel, grund, akteur, zeit
 
 // ── (c) Les quatre yeux ──────────────────────────────────────────────────
 
-/** Les gestes du fil qui sont de la planification. Créer le dossier, le
- *  renvoyer, le rouvrir ou sortir la feuille n'en sont pas. */
-const PLAN_GESTEN = new Set(["korrigiert", "option_gesetzt", "blatt_wert_gesetzt", "modell_ersetzt", "quittiert", "quittung_zurueckgenommen", "zeichnung_geaendert", "zur_pruefung", "zurueckgeholt"]);
+/** Ce que chaque geste du fil fait de l'état du dossier. */
+const STAND_NACH = Object.freeze({
+  zur_pruefung: ZUSTAND.ZUR_PRUEFUNG, zurueckgegeben: ZUSTAND.ENTWURF, zurueckgeholt: ZUSTAND.ENTWURF, wieder_geoeffnet: ZUSTAND.ENTWURF,
+  neue_version: ZUSTAND.ENTWURF, geprueft: ZUSTAND.GEPRUEFT, exportiert: ZUSTAND.EXPORTIERT,
+});
 
 /**
  * Ceux qui ont planifié ce qui attend le contrôle : le Planer du dossier, et
- * quiconque a saisi, réglé, acquitté ou remis depuis le dernier contrôle
+ * quiconque l'a créé, rouvert, ou y a écrit en Entwurf depuis le dernier contrôle
  * (« Die Person, die die Planung durchführt, darf nicht die Planprüfung
- * durchführen », Vordruck 132.0118V10). Ce qui a été contrôlé une fois l'a
- * été par une deuxième personne : ses auteurs ne comptent plus ensuite.
+ * durchführen », Vordruck 132.0118V10). La même règle que le serveur
+ * (20261130122000, ① « qui planifie ») : l'écran ne propose jamais un contrôle
+ * que le serveur refuserait. Ce qui a été contrôlé une fois l'a été par une
+ * deuxième personne : ses auteurs ne comptent plus ensuite.
  * @returns {Array<{id:string,name:string}>}
  */
 export function planende(dossier) {
@@ -680,13 +692,22 @@ export function planende(dossier) {
   let ab = 0;
   spur.forEach((s, i) => { if (s && s.aktion === "geprueft") ab = i + 1; });
   const personen = new Map();
-  const merken = (p) => { const x = wer(p); if (x && !personen.has(x.id)) personen.set(x.id, x); };
+  const merken = (p) => { const x = wer(p); if (x && !personen.has(personSchluessel(x))) personen.set(personSchluessel(x), x); };
   merken(dossier.planer);
-  // Repris d'un dossier qui n'était pas contrôlé : ses auteurs ont planifié ce dossier-ci.
+  // Repris d'un dossier qui n'était pas contrôlé, ou d'un fichier importé : ses auteurs ont planifié ce dossier-ci.
   if (!ab && dossier.uebernahme) (dossier.uebernahme.planende || []).forEach(merken);
-  for (const s of spur.slice(ab)) if (s && PLAN_GESTEN.has(s.aktion)) merken(s.von);
+  if (!ab && dossier.herkunft) (dossier.herkunft.planende || []).forEach(merken);
+  let stand = ab ? ZUSTAND.GEPRUEFT : ZUSTAND.ENTWURF;
+  for (const s of spur.slice(ab)) {
+    if (!s) continue;
+    stand = STAND_NACH[s.aktion] || stand;
+    // Rendre le dossier au Planer n'est pas planifier ; le remettre au contrôle, si.
+    if (s.aktion === "zur_pruefung" || (stand === ZUSTAND.ENTWURF && s.aktion !== "zurueckgegeben")) merken(s.von);
+  }
   return [...personen.values()];
 }
+/** Cette personne a-t-elle planifié ce dossier (depuis le dernier contrôle) ? */
+export const hatGeplant = (dossier, person) => planende(dossier).some((p) => gleichePerson(p, person));
 
 // ── (b) Retour en entwurf, et version suivante ───────────────────────────
 
@@ -702,10 +723,24 @@ export function zurueckInEntwurf(dossier, { akteur, zeit, grund }) {
   if (dossier.zustand !== ZUSTAND.ZUR_PRUEFUNG) return { fehler: "falscher_zustand" };
   const motiv = String(grund || "").trim();
   if (!motiv) return { fehler: "grund_fehlt" };
-  const selbst = planende(dossier).some((p) => p.id === person.id);
+  const selbst = hatGeplant(dossier, person);
   const neu = { ...dossier, zustand: ZUSTAND.ENTWURF, geaendert: zeit };
   neu.spur = fadenMit(neu, selbst ? "zurueckgeholt" : "zurueckgegeben", akteur, zeit, { grund: motiv });
   return { dossier: neu };
+}
+
+/** Une signature vaut pour la feuille signée : la version suivante repart sans date ni signature, et sans les noms du
+ *  Planer et du Planprüfer (le déroulement les redonne). La firme, et le nom du Montage et du TFA, restent proposés.
+ *  Ce qui a été signé est gardé dans la version archivée. */
+function unterschriftenNeu(neu) {
+  const alt = neu.unterschriften;
+  if (!alt) return;
+  const rest = {};
+  for (const [rolle, z] of Object.entries(alt)) {
+    const zeile = { ...(z && z.firma ? { firma: z.firma } : {}), ...(z && z.name && rolle !== "planer" && rolle !== "pruefer" ? { name: z.name } : {}) };
+    if (Object.keys(zeile).length) rest[rolle] = zeile;
+  }
+  if (Object.keys(rest).length) neu.unterschriften = rest; else delete neu.unterschriften;
 }
 
 /** La version contrôlée, telle qu'elle se garde : tout ce qu'il faut pour la
@@ -715,6 +750,7 @@ function archivMit(dossier, akteur, zeit, grund) {
     version: dossier.version, zustand: dossier.zustand, planer: dossier.planer, pruefer: dossier.pruefer,
     gepruefterPlan: dossier.gepruefterPlan, korrekturen: dossier.korrekturen || {}, optionen: dossier.optionen || {},
     quittiert: dossier.quittiert || {}, zeichnungen: dossier.zeichnungen || {}, geaendert: dossier.geaendert,
+    ...(dossier.unterschriften ? { unterschriften: dossier.unterschriften } : {}),
     abgeloest: { von: wer(akteur), zeit, grund: grund || null },
   });
   return [...(dossier.versionen || []).filter((v) => v && v.version !== dossier.version), eintrag];
@@ -735,6 +771,7 @@ export function neueVersion(dossier, { akteur, zeit, grund }) {
     ...dossier, zustand: ZUSTAND.ENTWURF, version: dossier.version + 1, pruefer: null, gepruefterPlan: null,
     versionen: archivMit(dossier, akteur, zeit, motiv), geaendert: zeit,
   };
+  unterschriftenNeu(neu);
   neu.spur = fadenMit(neu, "neue_version", akteur, zeit, { aus: dossier.zustand, grund: motiv });
   return { dossier: neu };
 }
