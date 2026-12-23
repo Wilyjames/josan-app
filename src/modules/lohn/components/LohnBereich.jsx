@@ -50,7 +50,7 @@ import { kategorienAusDaten, kategorienVerlauf, nachweisReihe } from "../nachwei
 // dans `../farben.js`, avec les quatre contrastes mesures par la sonde.
 import { AMBER_LESBAR } from "../farben.js";
 // n°71 : les jours Büro validés nourrissent aussi le PDF du Verlaufs (Bloc 29).
-import { bueroRepository, bueroKetteStundenProTag } from "../buero.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js";
+import { bueroRepository, bueroKetteStundenProTag } from "../buero.js"; import { konditionMonatAn, konfigImMonat } from "../bueroDatiert.js"; import { bueroEinsaetzeFuer } from "../../../lib/lohnSchalter1117b1e.js";
 // 04.11.2026 · AUD-D16-G5-012 : CONF_KEY/CONF2_KEY se lisent dans ../lohnMonatQuelle.js (useLohnStatusMap).
 // Cahier §12 (Bloc 4.5) : « document manquant, expiré, invalide ou non
 // vérifié → ni planification, NI LIBÉRATION DU SALAIRE ».
@@ -1744,8 +1744,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
       const kategorienVon = (m) => kategorienAusDaten({ monat: m, ma, antraege,
         schulungen: (verwaltung && verwaltung.schulungen) || [], buero,
         feiertage: (sd.zuschlaege && sd.zuschlaege.feiertage) || [], einsaetze, sd, ist, befund, stundenProTag: bueroKetteStundenProTag(ma, bkonfig, m) });
-      const bk = (bkonfig || {})[ma.id];
-      const bueroSoll = bk && +bk.stundenMonat > 0 ? +bk.stundenMonat : null;
+      const sollAus = (bk) => (bk && +bk.stundenMonat > 0 ? +bk.stundenMonat : null);
+      const bueroSoll = konditionMonatAn() ? (m) => sollAus(konfigImMonat(bkonfig, m)[ma.id]) : sollAus((bkonfig || {})[ma.id]);   // lohn:buero_kondition_monat_1223 : le Soll du mois de chaque page
       // n°275 : le PDF remis au Mitarbeiter est le MÊME document que l'écran —
       // il compte donc les heures réellement constatées, jamais le plan.
       // n°277 : …et c'est bien « le MÊME » : deux documents par mois quand le

@@ -191,7 +191,7 @@ export function ausgeschiedenerStamm(sd, idOderName) {
   const bau = (id, e) => (e && e.datum
     ? { id, name: clean(e.name), datum: e.datum,
       personalnr: e.personalnr || "", datevPersonalnr: e.datevPersonalnr || "", steuerklasse: e.steuerklasse ?? "",
-      vertrag: e.vertrag || "", satz: e.satz || null, ...(Array.isArray(e.vertragVerlauf) && e.vertragVerlauf.length ? { vertragVerlauf: e.vertragVerlauf } : {}) }
+      vertrag: e.vertrag || "", satz: e.satz || null, ...(Array.isArray(e.vertragVerlauf) && e.vertragVerlauf.length ? { vertragVerlauf: e.vertragVerlauf } : {}), ...(e.eintritt && austrittAbwesenheitAn() ? { eintritt: e.eintritt } : {}) }   // P7-LOHN : sans l'entrée, un Krank des quatre premières semaines passait pour payé
     : null);
   const direkt = reg[k];
   if (direkt && direkt.datum) return bau(k, direkt);

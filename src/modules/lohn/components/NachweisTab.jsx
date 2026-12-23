@@ -217,8 +217,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
       // panneau, la chaîne et le journal y lisent tous la même réponse.
       sollStunden: bueroSollMonat,
       ohneEigenenSoll: ohneEigenenSollFuer("buero", bueroSollMonat), azkEinstellungen: azkEinstellungenFuer(quellen.azkEinstellungen || [], { maId: ma.id, bereich: "buero" }), 
-      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) }),
-    { ma, sd, monat, eintraege: quellen.buero, bkonfig: quellen.bkonfig, antraege: quellen.antraege, schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], einsaetze: bueroEinsaetzeFuer(einsaetze), ist, befund, abschluesse: quellen.bueroAbschluesse });   // P7-LOHN : l'euro de la paie Büro (AUS : le document d'hier)
+      azkKorrekturen: azkKorrekturenFuer(quellen.azkKorrekturen || [], { maId: ma.id, bereich: "buero" }) }), { ma, sd, monat, eintraege: quellen.buero, bkonfig: quellen.bkonfig, antraege: quellen.antraege, schulungen: (quellen.verwaltung && quellen.verwaltung.schulungen) || [], einsaetze: bueroEinsaetzeFuer(einsaetze), ist, befund, abschluesse: quellen.bueroAbschluesse });   // P7-LOHN : l'euro de la paie Büro (AUS : le document d'hier)
   }, [ma, monat, nwSicht, aufteilung, bueroTage, azkVormonat, bueroSollMonat, quellen, aktiv, azkGuthaben, sd, einsaetze, ist, befund]);
 
   const quellenStand = nachweisQuellenStand(q); const n = quellenStand !== "gelesen" ? null : aktiv === "buero" ? nBuero : nBaustelle;   // 11.11.2026 · N-1 : aucun document (ni PDF, ni impression) avant la première lecture RÉUSSIE des sources — schirmRegeln.js

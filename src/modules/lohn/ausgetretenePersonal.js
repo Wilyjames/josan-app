@@ -9,6 +9,7 @@
 //  Fiche : docs/schalter/lohn-austritt-abwesenheit-1223.md
 // ============================================================
 import { namensSchluessel } from "../../lib/format.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { austritte, ausgeschiedenerStamm, austrittAbwesenheitAn } from "../../lib/stammdaten.js";
 
@@ -35,3 +36,25 @@ export const monatsPersonal = (sd, monat, einsaetze) => [...baustellenPersonal((
 /** Aucun jour d'absence payé après la sortie. Une fiche vivante passe telle quelle. */
 export const bisAustritt = (ma, kategorien) => (ma && ma.ausgeschieden && ma.austritt
   ? (kategorien || []).filter((k) => tag(k && k.datum) <= ma.austritt) : kategorien);
+
+// 23.12.2026 · lohn:nach_austritt_unbezahlt_1223 (AUS par défaut) : un Urlaub ou un Krank accordé au-delà de la sortie se payait au
+// chantier jusqu'à son dernier jour. Règle de la maison, déjà au Büro (buero.js#bueroImArbeitsverhaeltnis, décision A, AUDIT L-M1) :
+// hors du contrat, aucun jour d'absence. Fiche : docs/schalter/lohn-nach-austritt-unbezahlt-1223.md
+export const NACH_AUSTRITT_SCHALTER = "lohn:nach_austritt_unbezahlt_1223";
+const nachAustrittAn = () => { try { return schalterAn(NACH_AUSTRITT_SCHALTER) === true; } catch { return false; } };
+const lebt = (ma, sd) => ((sd && sd.mitarbeiter) || []).some((m) => m && m.id === ma.id);
+/** « Entfernen » archive les Anträge de la personne (verwaltung/repository.js#antraegeArchivieren, `mitarbeiter_entfernt`). Sous
+ *  lohn:austritt_abwesenheit_1223, ceux de CE sorti, par son id, comptent encore pour sa paie. AUS, ou fiche vivante : la liste telle quelle. */
+export function antraegeDesSortis(ma, sd, antraege) {
+  if (!ma || !ma.id || !austrittAbwesenheitAn() || !austritte(sd)[ma.id] || lebt(ma, sd)) return antraege;
+  return (antraege || []).map((a) => (a && a.deletedAt && a.archiviertGrund === "mitarbeiter_entfernt" && (a.maId === ma.id || a.mitarbeiterId === ma.id) ? { ...a, deletedAt: null } : a));
+}
+/** Les catégories sans les absences d'après la sortie : une fiche vivante sous cette clé, un sorti du registre aussi sous
+ *  lohn:austritt_abwesenheit_1223. Un jour Büro validé est du travail : il reste. AUS : la liste telle quelle. */
+export function ohneNachAustritt(ma, sd, kategorien) {
+  if (!ma) return kategorien;
+  const reg = austritte(sd)[ma.id], sorti = !!reg && !lebt(ma, sd);
+  if (!nachAustrittAn() && !(sorti && austrittAbwesenheitAn())) return kategorien;
+  const aus = tag(ma.austritt || (sorti && reg.datum));
+  return /^\d{4}-\d{2}-\d{2}$/.test(aus) ? kategorien.filter((k) => k.kuerzel === "Büro" || tag(k.datum) <= aus) : kategorien;
+}

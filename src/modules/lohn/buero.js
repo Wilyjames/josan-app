@@ -15,7 +15,7 @@
 // `DEMO` est un `export let` : le lien ESM est vivant, la bascule de
 // `setDemo()` se voit ici sans relire le module.
 import { sGet, sGetStand, sSet, seriellesRepository, DEMO, istTeamModus } from "../../lib/storage.js"; import { sperrSicher, sperreUnbekanntMelden, sperreUnbekanntFehler, sperreFailClosedAn } from "../../lib/sperrLesung.js"; import { schalterAn as p30SchalterAn } from "../../data/backendFlag.js";   /* parts P1 P27/P30 (LE-a, écrites par LM) */ import { csvDeutsch } from "../../lib/export/brand.js"; import { datevPnr } from "../../lib/datevPersonalnr.js";   // E06-4 (Inhaber 28.10) : Dezimalkomma + CRLF
-import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionStand, konfigImMonat, konditionMonatAn, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js"; import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js ·// 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
+import { torWache } from "../../lib/torwache.js"; import { konfigAm, konditionStand, konditionOhneAb, konfigImMonat, konditionMonatAn, bueroEchtesDatum } from "./bueroDatiert.js"; export { BUERO_KONDITION_DATIERT_SCHALTER, bueroKonditionAm, bueroEchtesDatum } from "./bueroDatiert.js"; import { krankInWartezeit, absenzBezahlt } from "../../lib/vertrag.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { abwesenheitInKraft, urlaubUnbezahlt } from "../abwesenheit/regeln.js"; // L04 (M1.ba-03, AUS) + L05 (M1.ba-03b) : voir bueroDatiert.js ·// 07.11 · Wartezeit EFZG, Fixgehalt (m3/m12)
 import { queryClient } from "../../data/queryClient.js";
 // 05.09.2026 (16 h) · DÉCISION 29 — la clôture du bureau compte SES fichiers,
 // dans le même journal que le chantier et par le même compteur, à un canal
@@ -691,8 +691,8 @@ const _roh = {
     const alt = await _roh.konfigListe();
     const vorher = alt[maId] || null;
     if (!vorher) throw new Error("Keine Kondition vorhanden");
-    const neu = { ...alt };
-    delete neu[maId];
+    const neu = { ...alt }, rest = konditionOhneAb(vorher, m, { von: akteur || "Lohnbüro", ts: new Date().toISOString() });   // P7-LOHN
+    if (rest) neu[maId] = rest; else delete neu[maId];
     await sSet(BUERO_KONFIG_KEY, neu);
     await logEreignis({ domaene: "lohn", aktion: "buero_kondition_entfernt", akteur: akteur || "Lohnbüro",
       ref: maId, grund: String(grund).trim(),

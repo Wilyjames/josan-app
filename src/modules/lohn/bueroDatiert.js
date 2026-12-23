@@ -45,14 +45,23 @@ export const konfigImMonat = (konfig, monat) => (konditionMonatAn() ? konfigAm(k
 export function konditionStand(vorher, patch, stempel, m) {
   if (konditionMonatAn() && vorher && vorher.abMonat && vorher.abMonat > m) {
     const basis = { ...(bueroKonditionAm(vorher, m) || {}) }; delete basis.frueher;
-    const neu = { ...basis, ...patch, ...stempel, abMonat: m };
+    const neu = { ...basis, ...patch, ...stempel, abMonat: m }; delete neu.entfernt;
     const frueher = [...(Array.isArray(vorher.frueher) ? vorher.frueher : []).filter((f) => f && String(f.abMonat || "") !== m), neu]
       .sort((a, b) => String(a.abMonat || "").localeCompare(String(b.abMonat || "")));
     return { neu, stand: { ...vorher, frueher } };
   }
-  const neu = { ...(vorher || {}), ...patch, ...stempel };
+  const neu = { ...(vorher || {}), ...patch, ...stempel }; delete neu.entfernt;
   if (konditionDatiertAn()) konditionDatieren(vorher, neu, m);   // L04 (AN) : la condition prend effet au mois `m`, la précédente reste pour les mois d'avant
   return { neu, stand: neu };
+}
+/** Retirer la condition À PARTIR du mois `m` (AN) : les mois d'avant gardent la leur (et leurs retraits passés), ensuite plus de Fixgehalt ni de Soll. `null` = rien ne
+ *  valait avant, ou clé AUS : la clé entière s'en va, comme hier. */
+export function konditionOhneAb(vorher, m, stempel) {
+  if (!konditionMonatAn() || !vorher) return null;
+  const { frueher = [], ...jetzt } = vorher;
+  const davor = [...(Array.isArray(frueher) ? frueher : []), jetzt].filter((f) => f && String(f.abMonat || "") < m);
+  if (!davor.some((f) => !f.entfernt)) return null;
+  return { modus: "stunden", fixgehalt: null, stundenTag: null, stundenWoche: null, stundenMonat: null, notiz: "", ...stempel, entfernt: true, abMonat: m, frueher: davor };
 }
 /** L05 : une date Büro est un jour réel du calendrier, écrit AAAA-MM-JJ. */
 export function bueroEchtesDatum(d) {

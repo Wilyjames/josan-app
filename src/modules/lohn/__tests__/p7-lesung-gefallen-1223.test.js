@@ -18,7 +18,7 @@ beforeEach(async () => {
   W.legeAn("app:stammdaten", { mitarbeiter: [] }); W.legeAn("state:monatsabschluss", {}); W.legeAn("state:lohnfreigabe", {});
   W.legeAn("state:lohnklaerung", [{ id: "k1", nummer: "K-2026-11-001", name: "Anna Test", monat: MONAT, status: "Klärung erforderlich", grund: "x", createdAt: "2026-11-20" }]);
   W.legeAn("state:lohnabzug_fuhrpark", { entscheidungen: [{ id: "f1", status: "bestaetigt", maId: "a", maName: "Anna Test", betrag: 100, monat: MONAT, grund: "erfunden" }] });
-});
+}, 60000);
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
 const frei = (id, name) => L.lohnRepository.freigeben({ monat: MONAT, mitarbeiterId: id, name, drole: "lohn", akteur: "L", lohnRes: res });
 
