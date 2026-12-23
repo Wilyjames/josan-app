@@ -236,6 +236,53 @@ ${alle(".kf-item", "padding:12px 14px")}
 .dispo-plan .wm .wm-zl{flex-wrap:wrap;row-gap:2px}
 .dispo-plan .wm .wm-zl .wm-zl-meta{white-space:nowrap}
 }
+/* 23.12.2026 · CSS-BUERO : LES NOMS SE LISENT EN ENTIER (« Enn… », « A.. » à 768 et 1024 ; « Dario … » à 1440).
+   La case garde la même taille pour toutes (clause 469), la grille ne défile pas, les sept jours restent visibles.
+   Case étroite (≤ 170 px) : les marges se resserrent et un nom trop long passe à la ligne, au mot.
+   Case très étroite (≤ 120 px, fenêtre de 621 à 1279 px) : la fonction et les repères sur une ligne, le nom entier dessous.
+   La hauteur commune grandit d'autant ; une équipe plus nombreuse défile toujours dans sa case. */
+@media screen and (min-width:621px){
+.dispo-plan .wm .wm-linien .wm-card{container:wm-karte/inline-size}
+.dispo-plan .wm .wm-linien .wm-mat>span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+}
+@media screen and (min-width:621px) and (max-width:1599px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:204px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:168px}
+}
+@media screen and (min-width:621px) and (max-width:1279px){
+.dispo-plan .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:276px}
+.dispo-plan .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:216px}
+.dispo-plan .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:92px}
+.dispo-plan .wm .wm-linien .wm-kopf{gap:4px}
+.dispo-plan .wm .wm-linien .wm-kopf .wm-today{letter-spacing:0;font-size:var(--fs-3xs)}
+}
+@container wm-karte (max-width:170px){
+.dispo-plan .wm .wm-linien .wm-crew{padding-left:6px;padding-right:6px}
+.dispo-plan .wm .wm-linien .wm-crow{column-gap:4px;line-height:1.3;padding-bottom:3px;white-space:normal}
+.dispo-plan .wm .wm-linien .wm-crow .wm-fn{white-space:nowrap}
+.dispo-plan .wm .wm-linien .wm-crow b{overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+.dispo-plan .wm .wm-linien .wm-mat{white-space:normal}
+.dispo-plan .wm .wm-linien .wm-mat>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:break-word;line-height:1.3}
+}
+@container wm-karte (max-width:120px){
+.dispo-plan .wm .wm-linien .wm-crew{padding-left:5px;padding-right:8px}
+.dispo-plan .wm .wm-linien .wm-crow{display:flex;flex-wrap:wrap;gap:0 3px;padding-bottom:4px;line-height:1.2}
+.dispo-plan .wm .wm-linien .wm-crow .wm-fn{flex:1 0 auto;max-width:none}
+.dispo-plan .wm .wm-linien .wm-crow b{order:2;flex:1 0 100%;letter-spacing:-.01em}
+.dispo-plan .wm .wm-linien .wm-crow>:not(.wm-fn,.wm-zusatz,b){order:3}
+}
+/* 23.12.2026 · CSS-BUERO : « Frage an Josan » et « Tausch-Anträge » collaient à la bande suivante ; le Filter empilait
+   son icône sur son mot ; sous 1700 px le champ « Datum wählen » restait seul à droite sur sa ligne. */
+@media screen and (min-width:621px){
+.dispo-plan>.card.ja,.dispo-plan>.v2e{margin-bottom:var(--sp-2)}
+.dispo-plan>.v2e ul:empty{display:none}
+.dispo-plan .fsearch-fbtn{display:inline-flex;align-items:center;gap:6px}
+}
+@media screen and (min-width:621px) and (max-width:1699px){
+.dispo-plan>.plan-toolbar::before{content:"";order:1;flex:0 0 100%;height:0;margin-bottom:-10px}
+.dispo-plan[data-anker="plan"]:has(>.wm)>.plan-toolbar>.conf-pill{order:2;margin-left:0}
+.dispo-plan>.plan-toolbar>.addweek{order:2;margin-left:auto;width:auto}
+}
 /* ⑤ Le Baustellenkasten ouvert (kasten-N) : pleine largeur comme la grille au-dessus (il était bridé à 980 px) ;
    « ⚠ Adresse unvollständig » passe sous l'adresse sur une seule ligne au lieu de s'enrouler sur quatre ;
    dans l'équipe, une pastille ne se coupe plus en deux (« ⚠ » sur une ligne, « >10h » sur l'autre) ;

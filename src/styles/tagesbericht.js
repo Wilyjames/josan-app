@@ -2142,7 +2142,7 @@ ${Array.from({ length: 32 }, (_, i) => `.tb-modul[data-design] .tb-tk-scroll:has
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glied{overflow:visible;height:auto;max-height:none}
 :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-auto-rows:auto;align-content:start;align-items:stretch;height:auto}
 @media(min-width:1180px){
-  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-template-columns:repeat(10,minmax(0,1fr))}
+  :root:has(.tb-modul[data-design][data-anker="tagesbericht.team"]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"] .zentrale-glieder{grid-template-columns:repeat(10,minmax(min-content,1fr))}/* 23.12 · CSS-BUERO : « Entscheidungen » sortait de sa tuile à 1440 ; chaque tuile garde au moins son mot */
 }
 @media(max-width:640px){
   :root:has(.tb-modul[data-design]) .shell .content .zentrale[data-anker^="zentrale.tagesbericht"]{flex-direction:column;align-items:stretch;gap:12px;padding:18px 16px;border-radius:16px;margin-inline:6px}

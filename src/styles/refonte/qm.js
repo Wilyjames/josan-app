@@ -109,6 +109,9 @@ ${k(".pj-zahl .fns", P)}{font-size:12px;color:var(--tx-muted)}
 ${k(".pj-mz .lbl", P)}{font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--tx-muted)}
 ${k(".pj-mz>b", P)}{font-weight:650;color:var(--tinte);font-variant-numeric:tabular-nums}
 ${k(".kf-lt-akt", P)}{gap:8px}
+@media(min-width:641px){
+ .shell ${P}{margin-bottom:16px}/* 23.12 · CSS-BUERO : la bande « Zwilling · Projekte » collait à la carte du dessus */
+}
 @media(max-width:640px){
  ${k(".sec>.sec-b>.kf-liste", P)}{margin-left:-12px;margin-right:-12px}
  ${k(".kf-liste>.kf-item", P)}{padding:12px 14px}
