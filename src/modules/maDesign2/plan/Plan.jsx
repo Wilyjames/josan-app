@@ -503,7 +503,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
   const los = (g) => () => (nurLesen ? sperre() : g({ f, me, name, toast }));
   const fg = f.fg;
   const mit = (fg.mitfahrer || []).map((x) => x && x.name).filter(Boolean);
-  const zeit = fg.abfahrtZeit || fg.abfahrtEmpfohlen || fg.uhrzeit || "";
+  const zeit = fg.abfahrtZeit || fg.abfahrtEmpfohlen || "";   // 23.12.2026 : nie der Schichtbeginn als Abfahrt
   const ort = fg.treffpunkt || fg.abfahrtOrt || (fg.fahrer && fg.fahrer.start) || "";
   return (
     <div className="mx-sd-sec mx-fg" data-anker="ma-plan-fahrgemeinschaft" data-id={fg.id}>
@@ -511,7 +511,7 @@ function FgSektion({ f, me, name, toast, nurLesen }) {
       <p className="mx-hint2">{tt("Mit wem du fährst, wann und wo ihr euch trefft. Absagen bitte MIT Grund — deine Schicht bleibt davon unberührt.")}</p>
       <div className="mx-kv2">
         <span>{tt("Rolle")}</span><b>{f.binFahrer ? tt("du fährst") : tt("du fährst mit")}</b>
-        {zeit ? <><span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit}</b></> : null}
+        <span><Emo z="🕓" /> {tt("Abfahrt")}</span><b>{zeit || tt("noch offen")}</b>
         {ort ? <><span><Emo z="📍" /> {tt("Treffpunkt")}</span><b>{ort}</b></> : null}
         {f.binFahrer
           ? <><span>{tt("Mitfahrer")}</span><b>{mit.length ? mit.join(", ") : tt("niemand eingetragen")}</b></>
