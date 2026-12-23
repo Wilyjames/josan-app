@@ -18,7 +18,7 @@ import { GETRENNT, OHNE_QUELLE } from "../../../../zwillingRegler/leitstand/ziel
 import { VERTRETUNG_VORSCHLAG } from "../../../../zwillingRegler/vertretungVorschlag.js";
 import { SELBST_BEREICHE } from "../../../../zwillingRegler/selbst/selbst.js";
 import { reglerDeckel } from "../../../lesen/pupitre.js";
-import { DROLE_LABEL } from "../../../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../../../lib/roles.js"; import { TIEFE_SATZ } from "../../../../planspielFassung/regeln/tiefe.js";
 
 const LOHN_RE = /lohn|paie|vorschuss/i;
 const LEITUNG = ["chefin", "master"];
@@ -36,6 +36,11 @@ export const profilName = (p) => DROLE_LABEL[p] || EMPFAENGER[p] || "Unbekanntes
 // ---------- les droits : le profil d'abord (la phrase la plus utile), puis ce que le serveur a dit ----------
 function darfVon(k, recht, nurGf = false) {
   const gelesenJa = k.rechte[recht] === true;
+  if (k.rechte.serverUrteil1223 === true) {   // RECHTE-1223 : le serveur a jugé ; la phrase nomme celui qui peut
+    const einfach = ["reglerRegeln", "traegerRegeln", "verteilungRegeln"].includes(recht);
+    if (nurGf && einfach && k.profil !== "chefin") return { ja: false, warum: "Das hat die Geschäftsführung entschieden. Ändern kann es nur sie." };
+    return gelesenJa ? { ja: true, warum: "" } : { ja: false, warum: TIEFE_SATZ[einfach ? "einfach" : "tief"] };
+  }
   if (nurGf && k.profil !== "chefin") return { ja: false, warum: "Das stellt nur die Geschäftsführung ein." };
   if (!LEITUNG.includes(k.profil)) return { ja: false, warum: "Das stellen nur die Geschäftsführung und der Administrator ein." };
   return gelesenJa ? { ja: true, warum: "" } : { ja: false, warum: "Dafür fehlt dir das Recht in der App." };
