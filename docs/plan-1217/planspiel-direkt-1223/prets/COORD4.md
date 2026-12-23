@@ -51,7 +51,12 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 
 **C2-ROUGES-SUITE : reprendre 31d3d7ef1dd dans h96.** Il contient ton 3ed3b0b17dc et n'y ajoute que : K12 (montants cachés, dernière lecture liée au compte et au droit), K9 5c49a42c0f8 (Fahrt « Beendet »), K3 bd193aa68dd (chaque Teil relu sur ses clés exactes : un message de chat ne relance plus rien, une cloche 5 s au lieu de 8 à 9), l'image umland de h95 retirée, un import inutile. Deux conflits réglés à la main, dans `host/buehne.js` et `host.test.js` : gardés ensemble, le droit relu à chaque passage (K12) et « nicht verbunden » quand le serveur tombe (K7). Tests planspielFassung : 844 sur 844, UTC et Berlin ; ESLint propre sur direkt/ et host/.
 
+**EN ESSAI, pas encore à prendre : c4/direkt-h96-essai-1223 @ 5ecc8ef44db.** En plus de 31d3d7ef1dd : K10 4ef6da1e7f6, K5 05530410f79 (`ressources` d'abord : du geste au parcours 3 à 5 s au lieu de 5,5 à 11), K8 00b4e36547d (Absage du matin), le Bauer `zeit` 49810da596f, la règle des véhicules c16417a881e, h95c 95445a3baf6. **31d3d7ef1dd a un défaut** : une Fahrgemeinschaft « Beendet » y compte pour les jours à venir ; corrigé ici, dans `fahrtRegel1223.js` (C2-PS-INNEN-W2 : à relire). Résultat des tests : je l'écris ici.
+
 **À faire chez les autres**
+- **COORD2, page : `prets/K8-h96.patch`** (bezug.js) : absence réelle dite « angenommen », lit attribué dit « zu suchen ».
+- **C2-PLAN-DINGE, `gesten/tabelle.js` (C4-ABNAHME-3, G1)** : « An den Tagesbericht erinnern » ouvre « Berichte », qui renvoie lui-même au « Digitaler Zwilling » ; proposé : `tagesberichte_team`. G2, petit : voir prets/C4-ABNAHME-3.md.
+- **C2-LUECKEN-A (K8)** : absence confirmée, Schicht dans une heure, aucun Fall ; un refus de 06:00 caché par un refus plus lourd de demain. K8 les prend si ta fiche n'a rien commencé.
 - **C2-KONZEPT-RECHTE** : dans `kosten` et `wirtschaft`, la somme par Baustelle suit en 5 min, car la garde de la paie n'admet pas la clé `state:lohnkosten` comme signal. Je n'ai pas touché à la garde ; 5 min me semblent suffire.
 - **COORD2, page : `planspiel-direkt-1223/compte4/k5-seite/faelle-ungelesen.diff` (K5)** : pendant une panne, les gares affichaient de FAUX ZÉROS (« Durchgeführt 0/23 ») ; maintenant « nicht gelesen ». Se pose après M3 et L14 (essayé). C4-PLAN-WIRTSCHAFT le met dans la page de h96.
 - **COORD2, SQL à poser avec h96** : 20261223005900 et 20261223110000, sinon la dernière lecture gardée n'existe pas. Avec elle, la ville est là en 2,7 s (mise à jour 33 s plus tard) ; sans elle, 28 à 30 s d'attente (K5, base inventée).
@@ -129,17 +134,17 @@ Ajouté ensuite : les gestes de la ville branchés dans `Host.jsx` ; c2/direkt-r
 | 30 | K1 | Teile kommt, szenarien | 15 profils ouvrent la page ; rejoue le reste de l’app sur la réunion h96 |
 | 31 | K2 | LN et argent en direct | vitesse PRÊTE, dans la réunion d’essai h96 ; suite : téléphone et ouverture |
 | 32 | K3 | Ressources en direct | PRÊT et réuni (bd193aa68dd) ; suite : animation de la ville en pause pendant un passage, `szenen` par morceaux |
-| 33 | K4 | Documents en direct | parcours aux clics vert ; sort les messages de `bau` (vitesse) |
-| 34 | K5 | Passation en direct | PRÊT : chaîne verte, faux zéros en panne corrigés ; dernier passage sur la réunion h96 |
+| 33 | K4 | Documents en direct | refus et cloche prêts (b006b971c89), à réunir avec la lecture par maison de bau.js |
+| 34 | K5 | Passation en direct | ressources d'abord : réuni ; dernier passage sur la réunion h96 |
 | 35 | K6 | Propagation en direct | archivée le 23.12. 04:50, ligne 35 finie par K5, tout est poussé (c4/ville-propagation-1222 @ 6b1b2da31aa) |
 | 36 | K7 | Autopilote en direct | panne prouvée dans l’app montée ; porte sa nouvelle version dans la réunion h96 |
-| 37 | K8 | Bauer bew | PRÊT, dans la réunion d’essai h96 ; patch h95 livré |
+| 37 | K8 | Bauer bew | Absage du matin jouée jusqu'au bout et réunie ; suite : Fall manquant pour une absence du jour |
 | 38 | K9 | Les chiffres | PRÊT, tout livré et réuni (5c49a42c0f8) ; L14 vu dans l'app montée à 1440 et 390 |
-| 39 | K10 | Décisions en direct | PRÊT, dans la réunion d’essai h96 ; lecture coupée dite « nicht gelesen » |
-| 40 | K11 | Essai du temps réel | trois points faits, deux branches (coupure ; curseur) sur h95 ; derniers essais en cours, **PAS ENCORE À POSER** |
+| 39 | K10 | Décisions en direct | lectures coupées : réuni ; suite : chaque maison dit ce qui lui manque |
+| 40 | K11 | Essai du temps réel | coupure : code relu et bon, d9dcb7a5ff5 (h95c dedans, clé éteinte) ; PAS ENCORE PRÊT, la suite complète tourne |
 | 41 | K12 | Les quinze profils | montants et dernière lecture par compte dans la réunion h96 ; 15 profils joués à 1440, 390 en cours |
 | 42 | C4-PLAN-SOFORT | Rouges de la réunion | rouges de h96 réglés, dans la réunion ; Berlin en cours |
 | 43 | C4-PLAN-WIRTSCHAFT | Coûts en direct | « Wenn? » relit les coûts : c4/wirtschaft-frisch-1223 @ 808d9a8a658, clé `planspiel:wenn_geld_frisch_1223` éteinte, accord du Chef demandé ; réunion avec h96 |
 | 44 | C4-PROGNOSE | Bauer kom, prévisions gardées | PRÊT, réuni ; gardien de la chaîne : 73 modules sur 73 pour la direction ; épreuve des montants, écritures du premier passage |
 | 45 | C4-ABNAHME-2 | Accord ≠ faisabilité | lit de K8 accepté ; essaie les quatre correctifs h95 ensemble |
-| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | V1, V2 : patch h95 prêt ; joue h95 puis la réunion h96 |
+| 46 | C4-ABNAHME-3 | Le chemin de chaque métier | h95b bonne ; 91 Handgriffe sur 91 à 390 ; suite : Einsatzleiter, tablette |
