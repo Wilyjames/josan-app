@@ -30,6 +30,7 @@ import { sidFuer } from "./schichtId.js";
 import { schichtInhalt, schichtHatInhalt } from "./planStand.js";
 import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "./nachweis.js";
 import { befundKarte } from "../modules/zeitbefund/leser.js";
+import { schalterAn } from "./schalterKarte.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const clean = txt;
@@ -269,6 +270,17 @@ export function lnwPlanKopf({ kasten = null, kopfKasten = null, kunde = null, ku
   };
 }
 
+/** A6 (23.12.2026), clé ln:kopf_alle_baustellen_1223, AUS par défaut : un LN réunit les Baustellen d'un même numéro de
+ *  projet, sa tête n'en nommait qu'une. AN : toutes, une fois chacune, d'abord celle d'hier. */
+export const KOPF_ALLE_BAUSTELLEN_SCHALTER = "ln:kopf_alle_baustellen_1223";
+export function kopfBaustellen(gruppe, paare) {
+  const eine = gruppe && gruppe.baustelle;
+  if (!schalterAn(KOPF_ALLE_BAUSTELLEN_SCHALTER)) return eine;
+  const namen = new Map();
+  for (const n of [eine, ...(paare || []).map((x) => x && x.kasten && x.kasten.title)]) { const w = txt(n).replace(/\s+/g, " "), k = w.toLocaleLowerCase("de"); if (w && !namen.has(k)) namen.set(k, w); }
+  return [...namen.values()].join(" / ") || eine;
+}
+
 /**
  *  TOUT CE QUI FAIT LE LN D'UNE GRAPPE, sauf le Kunde réglé ou non (que
  *  l'écran demande et que le planFolger remplace par le gabarit par défaut).
@@ -291,7 +303,7 @@ export function lnwPlanGrundlage(data, gruppe) {
   const kp = kundeFuerPlan(sd, kundeName);
   const { einsaetze, abwesende } = lnwOhneAbwesende(einsaetzeIso(bund), abwesenheitMagazine(data));   // AUD-D08-406 (04.11.2026)
   const eingaben = lnwPlanEingaben(weeks, gruppe);
-  const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp.kunde, kundeName, baustelle: gruppe.baustelle, anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
+  const kopf = lnwPlanKopf({ kasten: paare[0].kasten, kopfKasten: eingaben.kopfKasten, kunde: kp.kunde, kundeName, baustelle: kopfBaustellen(gruppe, paare), anrs: Array.isArray(bund.anrs) ? bund.anrs : [] });
   const offen = kp.offen.slice();
   const empfaenger = dokumentEmpfaenger(einsaetze, sd);
   if (!empfaenger.some((p) => p.grund === EMPFANG_GRUND.SAKRA)) {
