@@ -41,7 +41,9 @@ const STUNDEN = window.STUNDEN = (() => {
   /* warum hier mehr offen ist, als der Wochenplan zählt: Er führt eine Schicht mit Team, aber ohne nutzbares Fahrzeug nicht als offen */
   const herkunft = (T, w) => { const p = offenPlan(w), f = T.off - p; return p && f > 0 ? `<p class="kleinp" data-herkunft="${p}|${f}">${d(p)} davon führt der Wochenplan als offen. Bei weiteren ${d(f)} ist das Team eingeteilt, aber ohne nutzbares Fahrzeug.</p>` : ''; };
   const vorbei = w => L(w && w.woche).filter(x => x.off && x.bis <= JZ()).reduce((n, x) => n + x.off, 0);
-  return { rechne, streifen, liste, volet, restT, vorbei, offenPlan, herkunft, genommen, hm };
+  /* „Jede Baustelle der Woche“: offen ist hier dasselbe wie oben im Streifen, je Baustelle. Fehlt nur das Fahrzeug, ist die Baustelle auch offen, nie „geht“. T fehlt (das Ziel rechnet noch): nur, was der Wochenplan führt, und kein „geht“. */
+  const jeBau = (T, bau) => { const m = new Map(); if (T) for (const q of T.l) { const e = m.get(q.bn) || { off: 0, fz: 0 }; e.off += q.off; if (q.art === 'fahrzeug') e.fz += q.off; m.set(q.bn, e); } return bau.map(b => ({ ...b, plan: b.off, off: T ? (m.get(b.bn) || { off: 0 }).off : b.off, fz: (m.get(b.bn) || { fz: 0 }).fz, da: !!T })).sort((a, b) => b.off - a.off || (a.bn < b.bn ? -1 : 1)); };
+  return { jeBau, rechne, streifen, liste, volet, restT, vorbei, offenPlan, herkunft, genommen, hm };
 })();
 /* für die Abnahme (abnahme/test-20-kosten.mjs): Hilfen, die sonst nicht sichtbar sind */
 Object.assign(window, { A5K: { rat, puffer: FPUFFER, ziele: ZIELE } });
