@@ -16,7 +16,7 @@
 //  AUS (clé absente ou ≠ « an ») : neuUntenStil() → null ; le fil rend exactement l'arbre d'hier.
 //  Jetons seulement ; aucune unité px ; aucune liste déroulante.
 // ============================================================
-import { schalterAn } from "./schalterKarte.js"; import { infoUnten } from "./infoUnten1223.jsx";
+import { schalterAn } from "./schalterKarte.js"; import { infoUnten } from "./infoUnten1223.jsx"; import { platzStil } from "./platzStil1223.jsx";
 
 export const NEU_UNTEN = "css:neu_unten_1221";
 export const neuUntenAn = () => { try { return schalterAn(NEU_UNTEN) === true; } catch { return false; } };
@@ -71,7 +71,7 @@ export function neuUntenCss() {
 
 /** La feuille, posée dans le fil d'Ariane. AUS → null (aucun nœud). */
 export function neuUntenStil({ an = neuUntenAn } = {}) {
-  const info = infoUnten();   // css:info_unten_1223 (CSS-BUERO, 23.12) : AUS → null, rien ne change
+  const info = infoUnten() || platzStil();   /* allumée, la carte est en bas : aucune place à garder en haut */   // css:info_unten_1223 (CSS-BUERO, 23.12) : AUS → null, rien ne change
   if (!an()) return info;
   const stil = <style data-neu-unten="">{neuUntenCss()}</style>;
   return info ? <>{stil}{info}</> : stil;
