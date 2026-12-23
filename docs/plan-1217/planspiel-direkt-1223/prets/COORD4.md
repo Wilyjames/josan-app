@@ -4,7 +4,7 @@
 | Tête | Sha | Dedans |
 |---|---|---|
 | ordres 1 et 2 | `c4/zwilling-smart-tete-1223` @ 1132842ae39 | Z0 à Z5, S2, S3, S5, S6, S7. Contrôle d'avant : 8 308 verts, 1 rouge corrigé. S1 et S4 manquent |
-| ordre 3 | `c4/app-entiere-tete-1223` @ 113200bcdeb, **PAS PRÊT, ne pas poser** : MA-TELEFON refait son lot 1 (gardes rouges), nouveau sha attendu ; essais en cours. Les branches seules marquées urgentes (LN par mail, sauvegarde) ne sont pas concernées | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
+| ordre 3 | `c4/app-entiere-tete-1223` @ b243ad99cf4, **PAS PRÊT, ne pas poser** : contient maintenant h96e, SRV3 6b594059bbf, P4 7ece663f0a6, la trace qui nomme la personne (Z1 09ecd87498e), P3 lot 4, CSS-SOCLE 4, CSS-TELEFON 3, A3 lot 1. Attend : MA-TELEFON (nouveau sha), P7 lot 17 (relecture RECETTE), A6 ; essais lancés | P1 lot 3, P2 fini, P3 lots 1 à 3, P4 lot 7 et P5, P6 (branche « b »), P7 lots 1 à 15, SRV1, SRV2 (dix), SRV3 sans R9, A1 lot 1, CSS-SOCLE, CSS-TELEFON, MA lot 1 |
 
 **1. LN par e-mail, à poser avant lundi 28.12., 08:00 :** le défaut du oui est corrigé, RECETTE dit BON. Prends **`c4/app-ln-auto-1223` @ 7ece663f0a6** (P4 fini, contient P5 ; liste complète en tête de `prets/P4-LN-AUTO.md` ; plus jamais cda03d08355) : contrôle avant, migration `20261223440000` corrigée, Edge `ln-mail`, app, contrôle après.
 
