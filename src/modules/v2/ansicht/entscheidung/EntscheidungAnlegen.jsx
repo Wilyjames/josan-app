@@ -24,6 +24,10 @@ import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
 import { dossierVerlauf } from "./dossierVerlauf.js"; import { wirkungAn } from "./wirkungFelder1220.js"; import { WirkungEingabe, WirkungAnzeige } from "./WirkungFelder1220.jsx";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219 · C3 20.12 : concept:v2_dossier_wirkung_felder_1220 (AUS : rien)
 import { abweichungMehr } from "./abweichung1220.jsx"; import { statistikAn, bezuegeLesen } from "../../dossier/speicher.js"; import { KetteAbschnitt } from "./StatistikKette1220.jsx";   /* LOT 12 (concept:v2_dossier_statistik_1220, §16.2) : AUS = rien lu, rien monté */   // LOT concept:v2_vorpruefung_abweichung_1220 : AUS = l'élément d'avant, tel quel
+import { zwillingNeuAn } from "../../../zwillingNeu/kern/schalter.js";
+import { faul } from "../../../../components/FaulerBildschirm.jsx";
+
+const EntscheidungenNeu = faul(() => import("../../../zwillingNeu/entscheidung/Anschluss.jsx"));
 
 // La feuille de l'écran, posée en <style> avec lui seulement (clé AUS : rien de plus dans le DOM). rem seulement.
 const CSS = ".v2a-form{display:flex;flex-direction:column;gap:.5rem;min-width:0}.v2a-form label{display:flex;flex-direction:column;gap:.25rem;min-width:0}"
@@ -66,9 +70,12 @@ export const ECHTE_DIENSTE = Object.freeze({
 /** Le branchement de l'hôte : rien quand la clé est AUS, que le profil n'a pas le droit « ansicht.entscheidungen », ou
  *  (A44) que le compte n'a pas de profil du bureau (Mitarbeiter, profil absent ou inconnu : la garde du serveur). */
 export function entscheidungDazu(karte = undefined, recht = appHatRecht, buero = zwillingBuero) {
-  if (!anlegenAn(karte)) return null;
+  const neu = zwillingNeuAn();
+  if (!neu && !anlegenAn(karte)) return null;
   let darf = false;
   try { darf = recht(ANLEGEN_RECHT) === true && buero() === true; } catch { darf = false; }
+  // zwilling:nach_planspiel_1223 : les décisions du Planspiel d'abord ; l'écran d'hier, s'il est allumé, un clic plus loin
+  if (neu) return darf ? <EntscheidungenNeu weiteres={anlegenAn(karte) ? () => <EntscheidungAnlegen karte={karte} /> : null} /> : null;
   return darf ? <EntscheidungAnlegen karte={karte} /> : null;
 }
 

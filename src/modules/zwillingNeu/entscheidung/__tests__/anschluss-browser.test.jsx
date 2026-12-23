@@ -1,0 +1,45 @@
+// L'écran branché (Anschluss.jsx) dans Chromium : le vrai bouton, qui peut décider, l'heure d'une vieille lecture. Données inventées, aucun réseau.
+import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { buendeln, chromiumOeffnen } from "../../../../__tests__/mod-gemeinsam-1111/_chromium.js";
+import { zielOeffnen } from "../anschluss.js";
+import { WOCHE } from "./beispiel.js";
+const EINGANG = `
+import { createElement as h } from "react";
+import { createRoot } from "react-dom/client";
+import EntscheidungenNeu from "src/modules/zwillingNeu/entscheidung/Anschluss.jsx";
+import { FAELLE, ENTSCHIEDEN, JETZT } from "src/modules/zwillingNeu/entscheidung/__tests__/beispiel.js";
+window.__auf = (profil, extra = {}) => {
+  window.__z = { neu: 0, wahl: null, zeige: null }; const w = document.getElementById("wurzel"); if (window.__r) window.__r.unmount(); window.__r = createRoot(w);
+  const Blatt = ({ wahl, onZu, onStand }) => { window.__z.wahl = wahl; return h("div", { role: "dialog" }, h("button", { id: "ja", onClick: () => { onStand("ganz", "Erledigt."); onZu(); } }, "Ja"), h("button", { id: "zu", onClick: onZu }, "Zu")); };
+  const quelle = ({ zeige }) => { const b = { FAELLE, ENTSCHIEDEN, DRAN: null, gelesen: { FAELLE: JETZT }, alt: {}, ...extra }; zeige(b); window.__z.weg = (id) => zeige({ ...b, FAELLE: { ...FAELLE, faelle: FAELLE.faelle.filter((f) => f.id !== id) } }); return { neu: () => { window.__z.neu++; }, stop() {} }; };
+  window.__r.render(h(EntscheidungenNeu, { profil, porten: { quelle, jetzt: () => JETZT, handDa: () => true, Blatt, oeffnen: () => false } }));
+};`;
+const UMGEBUNG = '({ VITE_SUPABASE_URL_PRODUKTION: "http://127.0.0.1:9", VITE_SUPABASE_KEY_PRODUKTION: "bank", VITE_SUPABASE_URL: "http://127.0.0.1:9", VITE_SUPABASE_KEY: "bank" })';
+let C, p;
+beforeAll(async () => { C = await chromiumOeffnen(); if (C.grund) return; p = await C.seite((await buendeln(EINGANG)).replace(/(\{\}|import_meta\w*(?:\$\d+)?)\.env\b/g, UMGEBUNG)); await p.waitForFunction(() => !!window.__auf || !!window.__buendelFehler); }, 120000);
+afterAll(async () => { if (C && C.browser) await C.browser.close(); });
+const auf = async (profil, extra) => { await p.evaluate(([a, b]) => window.__auf(a, b), [profil, extra]); await p.waitForSelector(".zne"); };
+const NEHMEN = "[data-geste=zne-nehmen]", text = () => p.innerText(".zne");
+describe("l'écran branché", () => {
+  it("le bouton ouvre la feuille avec le Weg choisi ; après le Ja on relit ; sans Ja, non", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    await auf("einsatzleiter"); await p.click(NEHMEN); await p.click("#zu"); expect(await p.evaluate(() => window.__z.neu)).toBe(0);
+    await p.click(NEHMEN); expect(await p.evaluate(() => window.__z.wahl.schichten[0])).toMatchObject({ id: `${WOCHE}|3|3`, bau: "Nordhafen" });
+    await p.click("#ja"); await p.waitForSelector("text=Erledigt."); expect(await p.evaluate(() => window.__z.neu)).toBe(1); expect(await p.locator("[role=dialog]").count()).toBe(0);
+  }, 60000);
+  it("décidée ailleurs, elle disparaît ici et la suivante s'ouvre", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    await auf("einsatzleiter"); await p.evaluate(() => window.__z.weg("posten-nordhafen")); await p.waitForFunction(() => !document.querySelector('[data-fall="posten-nordhafen"]')); expect(await p.locator('[data-fall="abgesagt-lindenweg"] ' + NEHMEN).count()).toBe(1);
+  }, 60000);
+  it("un autre profil lit sans pouvoir décider à la place ; la Geschäftsführung peut", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    await auf("fuhrpark"); await p.click('[data-fall="posten-nordhafen"] .zne-zeile'); expect(await p.locator(NEHMEN).count()).toBe(0); expect(await text()).toMatch(/Entscheidet: Einsatzleitung/);
+    await auf("chefin"); expect(await p.locator(NEHMEN).count()).toBeGreaterThan(0);
+  }, 60000);
+  it("une vieille lecture dit son heure ; pas lu se dit, jamais 0", async (ctx) => {
+    if (C.grund) return ctx.skip();
+    await auf("einsatzleiter", { alt: { FAELLE: true } }); expect(await text()).toMatch(/Stand 23\.12\.2026, 09:30 Uhr/);
+    await auf("einsatzleiter", { FAELLE: null, ENTSCHIEDEN: null }); expect((await text()).match(/nicht gelesen/g)).toHaveLength(2); expect(p.fehler).toEqual([]);
+  }, 60000);
+});
+it("un Kasten s'ouvre dans la semaine lue", () => { const ziel = vi.fn(); expect(zielOeffnen({ ziel: "/?ort=" + encodeURIComponent("/plan/kw52-2026/kasten-3") }, WOCHE, { ziel })).toBe(true); expect(ziel).toHaveBeenCalledWith({ view: "plan", weekTag: WOCHE, bi: 3 }); });
