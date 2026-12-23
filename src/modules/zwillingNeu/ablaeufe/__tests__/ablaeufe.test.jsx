@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Ablaeufe from "../Ablaeufe.jsx";
-import { ablaeufeSicht, katalogSuchen, katalogSicht } from "../sicht.js";
+import { ablaeufeSicht, katalogSuchen, katalogSicht, meinSchritt } from "../sicht.js";
 import { hoeren } from "../laden.js";
 import { ablaeufeLesen } from "../../../planspiel1215/host/plan1222/ablaeufe/index.js";
 import { katalogHeute } from "../../../planspiel1215/host/plan1222/ablaeufe/katalog700.js";
@@ -42,6 +42,14 @@ describe("Abläufe nach dem Planspiel", () => {
     expect(katalogSicht().find((b) => b.id === "lohn").ablaeufe.every((a) => a.schritte.length === 0)).toBe(true);
     expect(katalogSuchen("lohn").every((a) => !a.lohn)).toBe(true);
     expect(katalogSuchen("tüv").length).toBeGreaterThan(0);
+  });
+  it("« Erledigt melden » : seulement pour la personne qui porte la tâche, jamais pour une étape qui attend", () => {
+    const D = probeDossiers(), v1 = D.ketten.find((x) => x.kette.id === "v1"); v1.lage.find((z) => z.nr === 2).aufgabe.besitzerId = "konto-a";
+    const q = { ...Q, dossiers: D };
+    expect(meinSchritt(q, "v1", 2, { kontoId: "konto-a", drole: "verwaltung" })).toMatchObject({ aufgabeId: "kette:v1:folge_2" });
+    expect(meinSchritt(q, "v1", 2, { kontoId: "konto-b", drole: "einsatzleiter" })).toBe(null);
+    expect(meinSchritt(q, "v1", 2, { kontoId: "" })).toBe(null);
+    expect(meinSchritt(q, "v3", 2, { kontoId: "konto-a" })).toBe(null);
   });
   it("en direct : seulement ketten et koordination réveillent l'écran, une fois par rafale", async () => {
     let ruf = null, n = 0, weg = 0;

@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { berlinTag } from "../../../lib/dates.js";
-import { ablaeufeSicht, katalogSicht, katalogSuchen, katalogEiner } from "./sicht.js";
+import { ablaeufeSicht, katalogSicht, katalogSuchen, katalogEiner, meinSchritt } from "./sicht.js";
 import { zuerst as ZUERST, danach as DANACH, hoeren as HOEREN } from "./laden.js";
 import { stilSetzen } from "./stil.js";
 
@@ -44,7 +44,7 @@ function Schritte({ schritte }) {
   );
 }
 
-function Detail({ e, laeuft, darf, onZurueck, onWeiter, onAbbrechen, onKatalog }) {
+function Detail({ e, mein, onErledigt, laeuft, darf, onZurueck, onWeiter, onAbbrechen, onKatalog }) {
   const [frage, setFrage] = useState(false), [grund, setGrund] = useState("");
   return (
     <>
@@ -60,6 +60,8 @@ function Detail({ e, laeuft, darf, onZurueck, onWeiter, onAbbrechen, onKatalog }
           {e.haengt.length ? <div className="abn-satz"><b>{tt("Es hängt")}:</b> {e.haengt.join(" ")}</div> : null}
           {e.endet ? <p className="abn-satz"><b>{tt("Fertig, wenn")}:</b> {e.endet}</p> : null}
           {e.wartet && darf && !e.kette ? <Knopf art="prim" data-geste="abn-weitergeben" disabled={laeuft} onClick={() => onWeiter(e)}>{tt("Weitergeben an")} {e.wer}</Knopf> : null}
+          {mein && mein.weiter ? <Knopf art="prim" data-geste="abn-erledigt-weiter" disabled={laeuft} onClick={() => onErledigt(mein, true)}>{tt(mein.weiter)}</Knopf> : null}
+          {mein ? <Knopf art={mein.weiter ? "sek" : "prim"} data-geste="abn-erledigt" disabled={laeuft} onClick={() => onErledigt(mein, false)}>{tt("Erledigt melden")}</Knopf> : null}
         </section>
         <section className="abn-karte" data-anker="abn.schritte"><h3>{tt("Alle Schritte")}</h3><Schritte schritte={e.schritte} /></section>
       </div>
@@ -127,7 +129,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
     let r;
     try { r = await fn(gesten || (await import("../../tagesbericht/ablaufRepository.js")).ablaufGesten); } catch { r = { fehler: "x" }; }
     const f = !r || r.refus || r.fehler;
-    setMeldung(f ? { fehler: true, text: (r && r.refus && r.refus.text) || tt("Nicht gespeichert – bitte erneut versuchen.") } : { text: tt(ok) });
+    setMeldung(f ? { fehler: true, text: (r && r.refus && r.refus.text) || (r && typeof r.fehler === "string" && r.fehler.length > 3 ? r.fehler : "") || tt("Nicht gespeichert – bitte erneut versuchen.") } : { text: tt(typeof ok === "function" ? ok(r) : ok) });
     try { await holen(); } finally { sperre.current = false; setLaeuft(false); }
   };
   const FILTER = [["alle", "Alle", s && s.zahl, () => true], ["haengt", "Es hängt", s && s.haengt, (x) => x.zustand !== "gruen"], ["mir", "Bei dir", s && s.beiMir, (x) => x.beiMir]];
@@ -141,7 +143,7 @@ export default function Ablaeufe({ heute: heuteVorgabe = null, profil = null, ic
       </nav> : null}
       {meldung ? <p className="abn-meldung" data-fehler={meldung.fehler ? "" : undefined} role={meldung.fehler ? "alert" : "status"}>{meldung.text}</p> : null}
       {ansicht === "katalog" ? <Katalog einer={einer} setEiner={(id) => { setEiner(id); nachOben(); }} /> : ansicht === "mehr" ? weiteres() : e
-        ? <Detail key={e.id} e={e} laeuft={laeuft} darf={darf} onZurueck={() => setOffen(null)} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
+        ? <Detail key={e.id} e={e} mein={meinSchritt(q, e.id, e.nr, ich)} onErledigt={(m, weiter) => tun((g) => g.weitergeben({ aufgabeId: m.aufgabeId, ich, heute, mitWeitergabe: weiter }), (r) => (weiter && r.weitergegeben ? "Erledigt und weitergegeben." : "Als erledigt gemeldet."))} laeuft={laeuft} darf={darf} onZurueck={() => setOffen(null)} onKatalog={(id) => { setAnsicht("katalog"); setEiner(id); nachOben(); }}
           onWeiter={(x) => tun((g) => g.leitungWeitergeben({ ketteId: x.id, nr: x.nr, ich }), "Weitergegeben.")} onAbbrechen={(x, grund) => tun((g) => g.abbrechen({ ketteId: x.id, grund, ich }), "Ablauf abgebrochen.")} />
         : <>
           {!s ? <p className="abn-ruhe" role="status">{tt("Wird gelesen …")}</p> : null}

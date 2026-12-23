@@ -5,6 +5,8 @@ import { ablaeufeLesen } from "../../planspiel1215/host/plan1222/ablaeufe/index.
 import { katalogHeute } from "../../planspiel1215/host/plan1222/ablaeufe/katalog700.js";
 import { werktageZwischen } from "../../planspiel1215/host/plan1222/ablaeufe/zeit.js";
 import { ablaufName, katalogLesbar } from "../../planspielFassung/direkt/ablaufNamen.js";
+import { weitergabePruefen, weitergebenText } from "../../tagesbericht/ablauf.js";
+import { rollenVon } from "../../tagesbericht/profilEmpfang.js";
 import { anlassText } from "../../tagesbericht/ablaufSicht.js";
 import { traegerVon } from "../../planspiel1215/host/plan1222/ablaeufe/traeger.js";
 
@@ -44,6 +46,17 @@ export function ablaeufeSicht(quellen, { heute, profil = null } = {}) {
   if (!A.punkte) return { gelesen: false, zahl: null, eintraege: [], haengt: null, laeuft: null, beiMir: null, nichtGelesen };
   const eintraege = A.punkte.map((p) => eintrag(p, kontext.get(p.id) || "", heute)), n = (f) => eintraege.filter(f).length;
   return { gelesen: true, zahl: eintraege.length, eintraege, haengt: n((e) => e.zustand !== "gruen"), laeuft: n((e) => e.zustand === "gruen"), beiMir: n((e) => e.beiMir), nichtGelesen };
+}
+
+/** « Erledigt melden » : la tâche de l'étape de maintenant, si l'app dit qu'elle est à cette personne (weitergabePruefen, la règle d'aujourd'hui) ; sinon null. */
+export function meinSchritt(quellen, id, nr, ich) {
+  const d = L(quellen && quellen.dossiers && quellen.dossiers.ketten).find((x) => String(x.kette.id) === id), z = d && L(d.lage).find((x) => x && Number(x.nr) === nr);
+  if (!z || !ich) return null;
+  for (const a of [z.aufgabe, ...L(z.teile).filter((t) => t && t.stand !== "erledigt").map((t) => t.aufgabe)].filter((x) => x && !["erledigt", "geprueft"].includes(x.status))) {
+    const p = weitergabePruefen({ kette: d.kette, aufgabe: a, kontoId: ich.kontoId, rollen: rollenVon(ich) });
+    if (!p.refus) return { aufgabeId: a.id, weiter: p.naechster ? weitergebenText(p.naechster) : null };
+  }
+  return null;
 }
 
 /** Le catalogue d'aujourd'hui, par domaine ; Lohn : le nom du domaine et le nombre, jamais une étape. */
