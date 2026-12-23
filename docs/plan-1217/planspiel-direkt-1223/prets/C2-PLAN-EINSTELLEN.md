@@ -1,6 +1,6 @@
 # C2-PLAN-EINSTELLEN (ligne 17)
 
-PRÊT · `einst_katalog`, `einst_auswahl`, `einst_wirkung`, `einstellen` · c2/direkt-einstellen-1223 @ 076f23cc6fa · égalité 15061/15061 · 1367 ms
+PRÊT · `einst_katalog`, `einst_auswahl`, `einst_wirkung`, `einstellen` · c2/direkt-einstellen-1223 @ 6de5892ba71 · égalité 15061/15061 · 1367 ms
 
 - **Livrent** RKAT et RQ (catalogue et ses lectures), EAUS (réglages par maison), EWIRK (effets), EINSTELLEN (forme de `einstellen.json`, lue par `rest.mjs` → `ei`).
 - **Besoins** : Q (`quellen`) et STUNDE (`graph`, C2-PLAN-DINGE). Sans STUNDE, `einst_wirkung` et `einstellen` sont « ausgelassen », avec la raison. Pour la preuve, STUNDE vient du script g2.
@@ -16,3 +16,6 @@ PRÊT · `einst_katalog`, `einst_auswahl`, `einst_wirkung`, `einstellen` · c2/d
 1. le Teil `quellen` n'est pas en lecture seule (règle 4) ;
 2. si `zwilling_fakten` est dans une liste `tabellen` et que l'hôte s'y abonne, chaque passage peut en déclencher un autre. Lu dans le code et les migrations, pas joué.
 À faire : ne pas appeler ces deux fonctions pendant un passage direct.
+
+## R3 pris (réserve) : dates et cas en dur
+PRÊT · `direkt/__tests__/nichts-festes.test.js` · même branche @ 6de5892ba71. Il lit chaque fichier de `teile/` et `bauer/`, présents et à venir : jour, semaine, `new Date()` sans K.jetzt, adresse, plaque, cas masqué « ‹…› ». Une fois dans h96, il contrôle tous les lots réunis. Un nom de personne ou de chantier écrit en clair ne se reconnaît pas ainsi : à relire à l'œil.
