@@ -72,3 +72,19 @@ Règle : ce qui se passe maintenant, puis encore à sauver aujourd'hui, puis la 
 | Texte du navigateur à 200 % | **Rien ne grandit** : le titre reste à 22 px. Ancienne page pareille (24 px) |
 | Clavier, 1440 | Tout ce que la souris atteint, Tab l'atteint ; chaque bouton a un nom et un anneau ; « Vorschlag übernehmen » puis Escape : juste. Deux gênes corrigées par moi : 111 Tab avant la Tafel (maintenant « Zum Inhalt », 1 Tab), et le focus perdu après chaque changement de vue. `tasten.js`, épreuve `test-30` : 4 sur 8 avant, 8 sur 8 après, à 1440 et 390 |
 | Cent lectures en 10 secondes | La dernière est à l'écran 0,6 s (1440) et 0,5 s (390) après la fin ; un seul cadre reste ; blocage au plus long 0,2 s ; aucune erreur. **C'est la page seule**, avec la même lecture dont seule l'heure change ; pas le chemin entier de l'app |
+
+## 7. Deuxième relevé : les cas avec la Lage (23.12., 14:47)
+App `c2/stufe4-1223` @ 505578108da, page du bus 014a03e050b avec le calcul refait, monde inventé, Geschäftsführung, 1440. 14 cas de 13 sortes, lus un par un (`faelle.mjs`). Les sortes Unterkunft, Planänderung, Stunden, Dokument, Rechte, Rechnung et Niemand eingeteilt n'existent pas dans ce monde : pas recomptées.
+
+**Net progrès.** Was, Folge, Tun et Woher : 14 sur 14. Wen : 12 sur 14 (manque chez Fahrzeug et Schaden). Warum : 12 sur 14 ; les deux autres disent « Grund nicht eingetragen ». Début de « Wann » : 9 fois « Beginn nicht eingetragen ».
+
+| Défaut | Où | À qui |
+|---|---|---|
+| **L'adresse de compte d'une personne est affichée** : « erinnert … durch …@… » | cas « Aufgaben überfällig », Warum | C2-STUFE4 |
+| **L'ordre n'est pas celui de l'urgence** : la page met vendredi (3) et lundi (4) avant demain 06:00, 30 Std. (5), avant une Schicht en cours, 45 Std. (6), et avant ce soir 22:00, 15 Std. (12). L'app envoie pourtant `lage.dringend` juste | liste de « Jetzt » | C2-UEBERBLICK |
+| **Le geste de l'app n'est pas montré** : elle envoie « Abwesenheit entscheiden », « Bestätigung nachfassen », « Leistungsnachweis anfordern » ; la page propose un remplaçant ou le premier pas du catalogue | Tafel d'un cas | C2-UEBERBLICK |
+| « Teamleiter macht das », puis « Dran: Leistungsnachweis-Büro » | Aufgaben überfällig | C2-UEBERBLICK |
+| « darf **oder** kann nicht fahren » : toujours pas tranché | Fahrzeug fehlt | C2-STUFE4 |
+| « Dran: Materiallager (für Fuhrpark) » pour un TÜV | TÜV, Fahrzeug fehlt | C2-STUFE4 (monde inventé : à vérifier) |
+
+Page 53a2475a (bus 7170ec3e0ae) : test-08 C13 rouge à 1440, vert à 390 ; vert avant (65fbf0aa). Cause pas encore cherchée.
