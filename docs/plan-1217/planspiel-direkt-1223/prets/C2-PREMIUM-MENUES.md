@@ -95,5 +95,29 @@ Contrôlé : toutes les cartes se construisent sans ligne vide ni lien mort ; Sc
 4. Par Fahrzeug : dernier kilométrage avec sa date, défauts de la dernière remise.
 5. Par Nachweis : la fonction qui le demande. Par lit : la raison du besoin. Par Beleg : station, détour et raison. Par Projekt : numéro d'attribution et Maßnahme.
 
+## Quatrième lot : les sept réponses sur chaque carte
+`seite/ding-sieben.js` (neuf), `seite/dingkarte.js`, `seite/raum-lage.js`. Images : `karten-3-sieben.jpg` (huit sortes, avant en haut, après en bas), `karten-4-sieben-telefon.jpg`.
+
+Ordre de la carte : nom et état en un mot de couleur ; ce qui compte maintenant ; les sept réponses ; **un seul bouton plein**, le geste qui aide le plus et que ce profil peut ouvrir ; les liens ; le reste. Quand ce bouton est là, « Nächster Schritt » devient discret.
+
+Réponses par carte où quelque chose attend (données inventées, sans `lage`). « Avant » = la page poussée à 14:55.
+
+| Sorte | Cartes | Avant | Après | Ce qui reste dit « nicht eingetragen » |
+|---|---|---|---|---|
+| Person | 21 | 4,9 | 5,9 | Grund 21, Beginn und Frist 2 |
+| Fahrzeug | 15 | 4,7 | 5,7 | Grund 15, Beginn und Frist 4 |
+| Baustelle | 87 | 4,0 | 6,0 | Grund 86 |
+| Bett | 3 | 4,0 | 7,0 | |
+| Dokument | 101 | 4,8 | 6,8 | Beginn und Frist 11, Grund 9, Person 4 |
+| Material | 4 | 5,0 | 7,0 | |
+| Rechnung, Leistungsnachweis | 324 (249 avant, 75 coûts n'avaient pas la nouvelle carte) | 4,0 | 6,2 | Grund 140, Beginn und Frist 106, Wen 1 |
+| Projekt | 8 | 4,3 | 5,3 | Grund 8, Beginn und Frist 6 |
+
+Décisions :
+1. **Le Grund n'est jamais deviné.** Un second point ouvert de la même chose n'est pas la cause du premier. Sans cause lue, la carte dit « nicht eingetragen » ; toucher ce mot ouvre la feuille qui nomme qui peut l'écrire et les fenêtres de l'app.
+2. Si le cas a sa `lage`, c'est elle qui répond (was, wen, seit, bis, warum, folge, tun, wer, quelle, versucht, geste). Mes phrases FOLGE ne servent que sans elle. Même règle dans les pièces, où « Aus: … » dit maintenant la source.
+3. Si rien n'attend : une ligne « Hier wartet nichts, du musst nichts tun » tient lieu de Grund, Folge et Tun.
+4. Champs neufs déjà dessinés, visibles dès que la donnée arrive : `D1.inf` (`i` : le plan de la Schicht, `m` : ce que l'app sait encore, sous « Alles dazu »), `Vertragsstunden`, `Urlaub`, `PSA`, « Verlangt für … ». Le lien « /?ort=… » passe par le canal de l'app. Contrôlé avec des valeurs d'essai au format annoncé, pas encore avec une vraie livraison des deux branches.
+
 ## Règle de la maison
 Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de boutons que le doigt fait glisser.

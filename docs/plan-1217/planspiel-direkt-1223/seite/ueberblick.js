@@ -71,8 +71,8 @@ const UEBER = (() => {
   }
   const ES = t => String(t).replace(/[&"<>]/g, c => `&#${c.charCodeAt(0)};`);
   document.addEventListener('toggle', e => { const d = e.target; if (d.classList && d.classList.contains('uebgr')) AUF.set(d.dataset.g, d.open); }, true);
-  function stufeT(l, i, wort, wo = 'm') {
-    const q = l.filter(x => x.st === i); if (!q.length) return ''; const m = new Map(); q.forEach(x => { const k = schl(x.f); if (!m.has(k)) m.set(k, []); m.get(k).push(x); });
+  function stufeT(l, i, wort, wo = 'm', max = 1e9) {
+    const q = l.filter(x => x.st === i); if (!q.length) return ''; const m = new Map(); q.slice(0, max).forEach(x => { const k = schl(x.f); if (!m.has(k)) m.set(k, []); m.get(k).push(x); });
     return `<section class="uebs" data-stufe="${i}" data-n="${q.length}"><h3 class="grp"><i class="pkt" style="color:${[C.rot, C.gelb, C.blau, C.soft][i]}"></i>${STUFE[i][0]} <small>${q.length}</small></h3>${[...m].map(([k, y]) => (y.length > 1 ? gruppeT(k, y, i, wort, wo) : `<div class="liste">${fallZ(y[0], wort)}</div>`)).join('')}</section>`;
   }
   function faelleT(l) {
@@ -169,7 +169,7 @@ const UEBER = (() => {
   /* Beim allerersten Zeichnen kommt nur, was man sieht (Satz und die dringenden Stufen) ; der Rest gleich danach. So öffnet die Seite nicht langsamer als mit einem einzigen Fall. Jedes weitere Zeichnen ist ganz. */
   let kurz = 1;
   function tafel() {
-    if (kurz === 1 && !UNGELESEN.size && faelle().length > 6) { kurz = 2; setTimeout(() => { if (kurz !== 2) return; kurz = 0; if (S.ueb && S.modus === 0 && !S.haus && document.querySelector('#tafelR .uebers')) tafelR(); }, 120); const l = faelleVon(S.profil), F = KLAR.leitung(S.profil) ? l : l.filter(f => f.werc === S.profil); return '<div class="uebers" aria-busy="true">' + kopfT(l) + `<div class="uebnav"><div class="bascule"><button data-do="uebS:f">Fälle <b>${l.length}</b></button><button data-do="uebS:b">Betrieb</button><button data-do="uebS:w">Woche</button><button data-do="uebS:n">Neu</button></div></div>` + teil('<div class="split"><h2 class="uebh">Das brennt</h2></div>' + (o => [0, 1].map(i => stufeT(o, i)).join('') || stufeT(o, 2))(ordne(F.length ? F : l)), 'eng uebt" id="ueb-f') + '</div>'; }
+    if (kurz === 1 && !UNGELESEN.has('faelle') && faelle().length > 6) { kurz = 2; const rest = () => { if (kurz !== 2) return; kurz = 0; if (S.ueb && S.modus === 0 && !S.haus && document.querySelector('#tafelR .uebers')) tafelR(); }; const wartF = () => (window.FERTIG ? setTimeout(rest, 120) : setTimeout(wartF, 40)); wartF(); const l = faelleVon(S.profil), F = KLAR.leitung(S.profil) ? l : l.filter(f => f.werc === S.profil); return '<div class="uebers" aria-busy="true">' + kopfT(l) + `<div class="uebnav"><div class="bascule"><button data-do="uebS:f">Fälle <b>${l.length}</b></button><button data-do="uebS:b">Betrieb</button><button data-do="uebS:w">Woche</button><button data-do="uebS:n">Neu</button></div></div>` + teil('<div class="split"><h2 class="uebh">Das brennt</h2></div>' + (o => stufeT(o, o.length ? o[0].st : 0, '', 'm', 4))(ordne(F.length ? F : l)), 'eng uebt" id="ueb-f') + '</div>'; }
     kurz = 0;
     const l = faelleVon(S.profil), k = betriebT(), w = wocheZ(), n = neues, neu = UNGELESEN.has('verlauf') ? null : n().l.length, erst = l.length ? ordne(l.filter(f => f.werc === S.profil).length && !KLAR.leitung(S.profil) ? l.filter(f => f.werc === S.profil) : l)[0].f : null;
     const sprung = `<div class="uebnav"><div class="bascule">${[['f', l.length ? `Fälle <b>${l.length}</b>` : 'Heute', 1], ['b', 'Betrieb', k], ['w', 'Woche', w], ['n', `Neu${neu ? ` <b>${neu}</b>` : ''}`, 1]].filter(q => q[2]).map(q => `<button data-do="uebS:${q[0]}">${q[1]}</button>`).join('')}</div></div>`;
