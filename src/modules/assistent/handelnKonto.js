@@ -164,7 +164,7 @@ export function mitKontoTueren(tueren, { rpc = standardRpc } = {}) {
 
 // ---- ③ un ordre ne part qu'une fois, sur un seul appareil -------------------
 /** Ces portes ne font qu'ouvrir un écran : rien à garder. */
-const NUR_OEFFNEN = new Set(["gehZu", "logEreignis", "antragVorbereiten"]);
+const NUR_OEFFNEN = new Set(["gehZu", "logEreignis", "antragVorbereiten", "planSatz"]);
 export const mussEinmal = (auftrag) => !!auftrag && (auftrag.schritte || []).some((s) => s && !NUR_OEFFNEN.has(s.porte));
 
 export const laufIdNeu = () => `lauf-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;

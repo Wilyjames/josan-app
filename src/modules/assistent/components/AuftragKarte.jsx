@@ -27,6 +27,7 @@ function Bericht({ bericht, anker }) {
           <span>{tt(b.text)}</span>
           <b className="jab-stand">{tt(STAND_WORT[b.stand] || b.stand)}</b>
           {b.refus && b.refus.text ? <span className="jab-grund">{tt(b.refus.text)}</span> : null}
+          {b.ergebnis && typeof b.ergebnis === "object" && b.ergebnis.hinweis ? <span className="jab-grund">{b.ergebnis.hinweis}</span> : null}
         </li>
       ))}
     </ol>
@@ -84,10 +85,12 @@ export default function AuftragKarte({ befehl, lauf = null, zurueck = null, stan
               </ul>
             </div>
           ) : null}
-          <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
-          <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
-            {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
-          </ol>
+          {befehl.blockiert && befehl.buero ? null : <>
+            <p className="jab-sub">{tt("Das passiert nach deinem Ja:")}</p>
+            <ol className="jab-vorschau" data-anker="assistent.befehl.vorschau">
+              {a.vorschau.map((v, i) => <li key={i}>{tt(v)}</li>)}
+            </ol>
+          </>}
           {stand === "offen" ? (
             <div className="ja-gesten">
               {typeof onJa === "function" && !befehl.blockiert

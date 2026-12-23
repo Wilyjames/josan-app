@@ -27,7 +27,7 @@ export async function alsKonto(db, wer, fn) {
 }
 export const rpcAls = (db, wer) => (name, args = {}) => alsKonto(db, wer, () => db.query(
   `select public.${name}(${Object.keys(args).map((k, i) => `${k} => $${i + 1}`).join(", ")}) r`,
-  Object.values(args).map((v) => (v !== null && typeof v === "object" ? JSON.stringify(v) : v)))).then((x) => x.rows[0].r, (e) => { const f = new Error(e.message); f.code = e.code; throw f; });
+  Object.entries(args).map(([k, v]) => (v !== null && typeof v === "object" && !["p_an", "p_ids"].includes(k) ? JSON.stringify(v) : v)))).then((x) => x.rows[0].r, (e) => { const f = new Error(e.message); f.code = e.code; throw f; });
 export const code = (p) => p.then(() => "ok", (e) => e.code);
 /** Les cloches vivantes d'un compte. */
 export const glocken = async (db, wer, typ) => (await db.query(
