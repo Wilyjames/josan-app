@@ -213,7 +213,7 @@ function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {
           {tt("Tagesplan öffnen")}<StartIcon name="pfeil" groesse={16} /></button> : null}
       </div>
       {!h.plan ? (
-        <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt("Für diese Woche ist noch kein Plan angelegt.")}</p>
+        heutePlanUngelesen(h) ? <PlanNichtGelesen /> : <p className="sx-leer" data-anker="start.heute.ohne-plan">{tt("Für diese Woche ist noch kein Plan angelegt.")}</p>
       ) : !h.schichten && !h.baustellen.length ? (
         <p className="sx-leer" data-anker="start.heute.leer">{tt("Heute ist niemand eingeplant.")}</p>
       ) : (<>
@@ -386,7 +386,7 @@ export default function Lage({
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []);   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const [alleAuf, setAlleAuf] = useState(false);
-  const l = lage || null;
+  const l = useLageEhrlich(lage);
   if (!l) return null;
   const vn = vorname(name);
   const saetze = l.horizonte[horizont] || [];
@@ -396,7 +396,7 @@ export default function Lage({
   const gruppen = startKacheln(k, 5);
   const offen = k && k.gelesen ? k.aufgaben.length : null;
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null }) : null;
-  const zeilen = Array.isArray(erledigen) ? erledigen : [];
+  const zeilen = Array.isArray(erledigen) ? erledigenEhrlich(erledigen) : [];
   const kw = startKw(zeit);
   const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null, tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, "cockpit") ? () => onGehZu({ view: "cockpit", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
@@ -597,4 +597,4 @@ export function radarOeffnenErlaubt(drole, karte = null) {
 function c3oxUtc(x) { if (x instanceof Date) return x; const s = String(x == null ? "" : x).trim(); return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(s) ? s + "Z" : s; } import { heuteBueroDazu } from "../../v2/ansicht/heuteBuero/HeuteBuero.jsx";   // K-HEUTE-BUERO (D9) : concept:v2_heute_buero_1219 + concept:v2_echte_daten_1217 (AUS : l'élément tel quel) — import en bas
 import { lageSichtErlaubt, baustelleZiel } from "../lageTuer.js";   // audit modC 08.12 : import en bas (les lignes du haut sont citées par numéro)
 import ZwillingAccueil from "../../zwillingRegler/raccord7/ZwillingAccueil.jsx"; import { raccord7An } from "../../zwillingRegler/raccord7/schalter.js"; import EntlastenFalte, { EntlastenGruppe, EntlastenGruss } from "../../../components/EntlastenFalte.jsx";   // Z1 raccordement 7 (13.12) : import en bas (les lignes du haut sont citées par numéro)
-import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas
+import Leitstand from "../../zwillingRegler/leitstand/Leitstand.jsx"; import ProfilZieleVoll from "../../zwillingRegler/leitstand/ProfilZieleVoll.jsx"; import { leitstandAn } from "../../zwillingRegler/leitstand/schalter.js"; import NachZahlen from "../../../components/NachZahlen.jsx"; import { useLageEhrlich, erledigenEhrlich, heutePlanUngelesen } from "../lageEhrlich.js"; import PlanNichtGelesen from "../../gemeinsam/PlanNichtGelesen.jsx";   // Z1 corrections après l'audit (13.12) : clé zwilling:leitstand_voll_1213 (AUS : la Lage d'hier) — import en bas

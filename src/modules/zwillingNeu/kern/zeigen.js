@@ -65,10 +65,11 @@ function rahmenHoehe(el) {
 }
 
 let laufend = null;
-/** @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param such  les clés de l'objet lui-même, avant tout mot ; @param sonst  l'endroit que la règle connaît (ENTSCHEIDUNG_ANKER), seulement si rien d'autre n'est trouvé ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
-export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, such = [], sonst = [], frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
+/** @param von  l'adresse d'avant l'ouverture : un lien avec une semaine change l'adresse tout de suite, avant l'appel ; sans `von`, on croirait n'être jamais parti
+ *  @param mote  les mots de la carte (peut être vide) ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param such  les clés de l'objet lui-même, avant tout mot ; @param sonst  l'endroit que la règle connaît (ENTSCHEIDUNG_ANKER), seulement si rien d'autre n'est trouvé ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
+export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, von = null, such = [], sonst = [], frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
   if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
-  const doc = fenster.document, start = fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, rang = Infinity, uhr = null;   // rang : le mot qui a trouvé la ligne, 0 = le plus précis
+  const doc = fenster.document, start = von || fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, rang = Infinity, uhr = null;   // rang : le mot qui a trouvé la ligne, 0 = le plus précis
   const halt = () => { fenster.clearInterval(uhr); for (const g of GESTEN) fenster.removeEventListener(g, halt, true); if (laufend === halt) laufend = null; };
   const schritt = () => {
     const t = Date.now(); if (t - t0 > frist || (seit && t - seit > ruhe)) { halt(); return; }

@@ -102,7 +102,7 @@ describe("③ clé AN : monté", () => {
     const fetchSpy = vi.spyOn(globalThis, "fetch");
     const { raus } = lauf({ drole: "lnb" });
     expect(raus[0].c2Menue).not.toBe(C2_LEER);
-    expect(raus[0].welt).toEqual({ rechnungFehlt: [{ id: "48|0", baustelle: "Nord", tag: "2026-11-23" }], ...HIER });
+    expect(raus[0].welt).toEqual({ rechnungFehlt: [{ id: "48|0", baustelle: "Nord", tag: "2026-11-23", woche: "KW 48", satz: expect.stringMatching(/^KW 48: /) }], ...HIER });
     const file = entscheidungenFuer("lnb", raus[0].welt);
     expect(file.some((e) => e && e.regel === "rechnung_fehlt")).toBe(true);
     expect(entscheidungenFuer("lnb", HIER).some((e) => e && e.regel === "rechnung_fehlt")).toBe(false);

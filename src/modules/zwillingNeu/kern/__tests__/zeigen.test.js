@@ -64,6 +64,11 @@ describe("la ligne de la carte sous les yeux", () => {
     await p.evaluate(() => { document.getElementById("v").style.height = "4000px"; }); await warte(300); expect(await oben("b")).toBe(96);
     await warte(1900); await p.evaluate(() => scrollTo(0, 0)); await warte(400); expect(await y()).toBe(0);
   });
+  it("un lien avec une semaine change l'adresse avant l'appel : la ligne vient quand même ; tant que les cartes sont là, on attend", async () => {
+    await p.evaluate(() => { const von = location.pathname; history.pushState(null, "", "/plan/kw52-2026"); zeigen(["Bus 1"], { von }); });
+    await warte(300); expect(await p.evaluate(() => document.querySelectorAll("[data-suchziel]").length)).toBe(0);
+    await p.evaluate(() => { document.body.innerHTML = `<main><div style="height:3000px"></div><b id="b">Bus 1</b></main>`; }); await warte(400); const o = await oben("b"); expect(o).toBeGreaterThan(0); expect(o).toBeLessThan(780);
+  });
   it("la personne touche : plus rien ne bouge ; rien de trouvé : la page reste en haut ; un ancrage de l'app : on ne remonte pas", async () => {
     await p.evaluate(() => { zeigen(["Bus 1"]); oeffne("<p>leer</p>"); }); await warte(300); await p.touchscreen.tap(50, 50); await p.evaluate(() => { document.querySelector("main").innerHTML = `<table>${zeilen(1, 80)}</table>`; }); await warte(400); expect(await y()).toBe(0);
     await p.evaluate(() => { history.pushState(null, "", "/x"); zeigen(["Zug 9"]); oeffne(`<table>${zeilen(1, 80)}</table>`); }); await warte(400); expect(await y()).toBe(0);

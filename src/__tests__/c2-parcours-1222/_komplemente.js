@@ -326,6 +326,12 @@ export const LN_APP = Object.freeze([
   Object.freeze([" import { lnSchichtBeendet } from \"../modules/ln/logic.js\";", ""]),
   Object.freeze(["if(!lnSchichtBeendet(D,dayDate(week.monday,d)))continue;", ""]),
 ]);
+// Z4 (23.12, c4/fix-ma-heute-6h-1223) : SANS clé, la carte « Heute » part d'hier 00:00 (la nuit qui court encore) — une Schicht commencée depuis plus de 6 h reste celle d'aujourd'hui ; banc ma-heute-6h-1223.
+export const Z4_HEUTE_APP = Object.freeze([
+  Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(-18,0,0,0))).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit,von:e.von,bis:e.bis}))", "zeilen:nextShifts(data,name).slice(0,15).map(e=>({tag:isoDay(e.start),ort:e.baustelle,zeit:e.uhrzeit}))"]),
+]);
+/** Z4 : la première écriture (b414d6a07cd), seulement pour lire chaque commit à part. */
+const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
   Object.freeze(["conf2=null,zeitbefunde=null,setWi,", "conf2=null,zeitbefunde=null,"]),
@@ -576,7 +582,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

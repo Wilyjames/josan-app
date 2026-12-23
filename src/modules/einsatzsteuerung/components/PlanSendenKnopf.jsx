@@ -23,7 +23,7 @@ import { tt } from "../../../i18n.js";
 import { DispoFalte } from "./DispoFalten.jsx"; import AutopilotPlanKarte from "../../autopilotPlanung/AutopilotPlanKarte.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx"; import { planGesendetMelden } from "../../zwillingZustand/planAenderung.js"; import Mitgezogen from "../../zwillingRegler/q3/Mitgezogen.jsx"; import { sendungMelden } from "../../zwillingRegler/q3/mitgezogenStand.js";   // Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 ; correctif 13.12 : la Planänderung part avec le plan (zwilling:ein_zustand_1213, AUS : rien) · Q3 G5 (13.12) : « Mit dem Plan mitgezogen » après l'envoi (clé zwilling:q3_konzept_1213, AUS : rien)
 import { planAnAlleSenden, planSendenLage, versandUnvollstaendig, waSicht, letzterVersand, versandWort } from "../planSenden.js";
 import { useWaOhne } from "../useWaOhne.js"; import { maeClientAn } from "../../bestaetigung/maeClient.js"; import { chiffresEinsatzAn, nichtGesendetText, isoWoche } from "../../../lib/hotfixChiffresEinsatz1215.js"; import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";   // hotfix:chiffres_einsatz_1215
-import { darfSchreiben } from "../../../lib/roles.js"; import { PlanSendenSipla } from "../../projektierung/components/KastenSipla.jsx"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js"; import PlanUnterkunftHinweis from "./PlanUnterkunftHinweis.jsx";   /* MANQUE n°312 (14.12) : concept:plan_unterkunft_1214 (AUS : rien) */   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
+import { darfSchreiben } from "../../../lib/roles.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { PlanSendenSipla } from "../../projektierung/components/KastenSipla.jsx"; import { nichtGesendetHinweisAn } from "../nichtGesendetSchalter.js"; import { sendenHinweisAn } from "../sendenHinweisSchalter.js"; import PlanUnterkunftHinweis from "./PlanUnterkunftHinweis.jsx";   /* MANQUE n°312 (14.12) : concept:plan_unterkunft_1214 (AUS : rien) */   /* T44 P39 (verdict M6 cfhu) : la phrase d'aide, ÉTEINTE */
 
 // ============================================================
 //  M1.ba-02 · F-BA02-03 (12.11.2026, faute terrain de ba-04 routée par M1) —
@@ -71,7 +71,7 @@ export function PlanNichtGesendetHinweis({ data, week, waState, drole, ausser = 
 }
 
 export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast,
-  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null, pruefung = "gelesen" }) {
+  setMsgs, setWaState, waState, telefon = false, schreibtPlan = false, ausser = null, pruefung = "gelesen" }) { const aktenFehlen = !!useLeseFehler("app:stammdaten") && !((data && data.stammdaten && data.stammdaten.mitarbeiter) || []).length;   // C4 23.12 : ohne gelesene Akten ist « 0 / 0 haben den Plan erhalten » keine Aussage
   // 27.10.2026 R3.3 (Koordinator-Entscheid, kein neues Recht) : role_permissions
   // entscheidet — `schreiben.plan`, dessen Halter gemessen genau master, chefin
   // und einsatzleiter sind (r33-schreiben-plan-halter-pglite). Vorher eine feste Liste.
@@ -135,12 +135,12 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
     <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null} offen={nichtGesendetHinweisAn() && n > 0}>
       <div className="geld-banner no-print reihe" data-anker={ANKER_ZEILE}>
         <b>📨 {tt("Plan senden")}</b>
-        <span className="fns">{n
+        <span className="fns">{aktenFehlen ? tt("Die Mitarbeiter sind gerade nicht geladen. Wer den Plan hat, steht hier noch nicht.") : n
           ? `${n} / ${lage.mitFiche.length} ${lage.veraltet.length ? tt("haben den aktuellen Plan noch nicht erhalten") : tt("haben den Plan noch nicht erhalten")}`   // revue 11.11 TRANCHÉ : la phrase reste vraie quand le compteur porte aussi les modifications
           : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
             : tt("Alle Eingeplanten haben den Plan erhalten")}</span>{letzter && <span className="fns" data-testid="plan-senden-letzter">{tt("Zuletzt gesendet")}: {versandWort(letzter)}</span>}
         {pruefung === "fehler" && <span className="wchip red" data-testid="plan-senden-pruefung">⚠ {tt("Prüfung nicht möglich")}</span>}
-        {ohneAkte.length > 0 && <span className="wchip amber"
+        {!aktenFehlen && ohneAkte.length > 0 && <span className="wchip amber"
           title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
         {lage.veraltet.length > 0 && <span className="wchip amber"
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {lage.veraltet.length === 1 ? tt("Änderung noch nicht gesendet") : tt("Änderungen noch nicht gesendet")}</span>}

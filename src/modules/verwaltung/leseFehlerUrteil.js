@@ -96,4 +96,10 @@ export function maPlanbarBeiLesefehler() {
 let LESESTAND = null;
 /** « laedt », « fehler », ou null = le dossier est là (ou personne ne l'a demandé ici). */
 export function lesestandMelden(stand) { LESESTAND = stand === "laedt" || stand === "fehler" ? stand : null; }
+/** MA-TELEFON 23.12 (R24) — la liste que le hook rend quand le dossier n'a AUCUNE valeur (pas encore lu, ou le serveur a répondu « rien ») : la même
+ *  liste, reconnue à son identité par celui qui calcule. Un dossier lu et vide est une autre liste. Ne jamais y écrire. */
+export const UNGELESENE_LISTE = Object.freeze([]);
+/** Une réponse sans valeur se relit seule : 3 s, 15 s, 1 min, puis 3 min, six fois au plus. `n` = réponses reçues. */
+export const OHNE_WERT_MS = Object.freeze([3000, 15000, 60000, 180000]);
+export const ohneWertNachlesen = (data, n) => (data && data.ohneWert && n <= 6 ? OHNE_WERT_MS[Math.min(Math.max(n, 1), OHNE_WERT_MS.length) - 1] : false);
 export const verwaltungLesestand = () => LESESTAND || (OHNE_SPIEGEL ? "fehler" : null);

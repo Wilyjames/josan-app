@@ -11,8 +11,8 @@ describe("nichts Unwahres in der Lage", () => {
   const woche = { tag: "W", monday: "2030-01-07T00:00:00", blocks: [kasten("Vorbei", [0, 1]), kasten("Heute", [1, 2]), kasten("Kommt noch", [3])] };
   it("eine Rechnung fehlt erst, wenn der letzte Arbeitstag vorbei ist", () => {
     const l = rechnungOffenListe(woche); expect(rechnungFehltQuelle(l).length).toBe(3);
-    expect(rechnungFehltQuelle(l, { heute: "2030-01-09" }).map((x) => x.baustelle)).toEqual(["Vorbei"]);
-    expect(rechnungFehltQuelle(l, { heute: "2030-01-11" }).length).toBe(3);
+    expect(rechnungFehltQuelle(l, "2030-01-09", { nurVergangen: true }).map((x) => x.baustelle)).toEqual(["Vorbei"]);
+    expect(rechnungFehltQuelle(l, "2030-01-11", { nurVergangen: true }).length).toBe(3);
   });
   it("« 0 unbesetzte Schichten » zählt auch, was der Server als Schicht ohne Besetzung meldet", () => {
     const k = { gelesen: true, stumm: [], aufgaben: [{ id: "a", regel: "ausfall", anzahl: 1 }, { id: "b", regel: "ausfall", anzahl: 1 }] };

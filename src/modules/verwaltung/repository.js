@@ -528,7 +528,7 @@ const PSA_STATUS_SET = new Set(["offen", "bestellt"]);
 const kv = {
   async uebersicht() {
     // n°403 : la Personalakte complète la lecture quand elle est lisible.
-    const aus = { gefallen: null }; const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null, aus), akteNoetig() ? akteLesen() : null]); lesungOhneSpiegelMelden(!!aus.gefallen && roh == null); return zusammenfuehren(norm(roh), akte);   /* VW-17, nuit 21.11 : tombée SANS miroir → leseFehlerUrteil.js */   // R3.4 Lohn-Perf : les deux lectures ensemble · H7 04-13 : la Personalakte seulement si on peut la lire (AUS : akteNoetig rend toujours true)
+    const aus = { gefallen: null }; const [roh, akte] = await Promise.all([sGet(VERWALTUNG_KEY, null, aus), akteNoetig() ? akteLesen() : null]); lesungOhneSpiegelMelden(!!aus.gefallen && roh == null); return roh == null && !aus.gefallen ? { ...zusammenfuehren(norm(roh), akte), ohneWert: true } : zusammenfuehren(norm(roh), akte);   /* VW-17, nuit 21.11 : tombée SANS miroir → leseFehlerUrteil.js */   // R3.4 Lohn-Perf : les deux lectures ensemble · H7 04-13 : la Personalakte seulement si on peut la lire (AUS : akteNoetig rend toujours true)
   },
 
   /** n°403 — LE DÉMÉNAGEMENT, idempotent : ce que state:verwaltung porte

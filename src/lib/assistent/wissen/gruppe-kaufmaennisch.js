@@ -470,8 +470,9 @@ function leserRechnungen(p, welt) {
     if (!w) return nichtGemessen(titel, ziel);
     liste = rechnungOffenListe(w).map((x) => ({ id: x.key, baustelle: x.baustelle, tag: x.datum instanceof Date ? isoDay(x.datum) : "" }));
   }
-  const zeilen = liste.map((x) => ({ text: `Rechnung fehlt: ${txt(x.baustelle) || "Baustelle"}${x.tag ? ` (letzter Tag ${tagDe(x.tag)})` : ""}`, ziel }));
-  const kopf = `Rechnungen: ${zahlWort(liste.length, ...(nachLn ? ["Baustellen-Woche mit angenommenem Leistungsnachweis", "Baustellen-Wochen mit angenommenem Leistungsnachweis"] : ["aktive Baustelle", "aktive Baustellen"]))} ohne Rechnung`;
+  const zeilen = liste.map((x) => ({ text: `Rechnung fehlt: ${txt(x.baustelle) || "Baustelle"}${txt(x.woche) ? ` (${txt(x.woche)})` : x.tag ? ` (letzter Tag ${tagDe(x.tag)})` : ""}`, ziel }));
+  const wochen = liste.reduce((n, x) => n + (x.zaehlt || 1), 0);   // A2 23.12 : une ligne peut réunir les vieilles semaines d'une Baustelle
+  const kopf = `Rechnungen: ${zahlWort(wochen, ...(nachLn ? ["Baustellen-Woche mit angenommenem Leistungsnachweis", "Baustellen-Wochen mit angenommenem Leistungsnachweis"] : ["aktive Baustelle", "aktive Baustellen"]))} ohne Rechnung`;
   if (p.ueberblick) return ueberblickAntwort(kopf, zeilen, ziel);
   return antwort(liste.length ? `${kopf}:` : nachLn ? "Jede Woche mit angenommenem Leistungsnachweis hat eine Rechnung oder den RE-Haken." : "Jede aktive Baustelle dieser Woche hat eine Rechnung oder den RE-Haken.", hat(p, ABSICHT.ZAEHLEN) ? [] : zeilen,
     { ziel, grenze: "Beträge nennt Josan nicht; sie stehen im Rechnungsausgang." });

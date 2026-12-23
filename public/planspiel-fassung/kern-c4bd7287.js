@@ -118,13 +118,16 @@ var RECHNER = (() => {
     const bed0 = key => S0.map(s => s.bed[key]).filter(x => x != null).reduce((a, x) => (a == null || RG[x] > RG[a] ? x : a), null);
     return { ...r, lage: { ...r.lage, vorher: KERN.lageVon(S0) }, kette: plus(r.kette), summe: { ...r.summe, minuten: plus(r.kette).reduce((n, g) => n + g.minuten, 0) }, bedingungen: L(r.bedingungen).map(b => (b.vorher == null ? b : { ...b, vorher: bed0(b.key) || 'gut' })), optionen: r.optionen.map(o => ({ ...o, kette: plus(o.kette) })) };
   }
+  /* Die nächste Woche (naechste.js): Ihr Kern bringt den Sonntag davor mit, wegen der Ruhezeit. Er zählt nicht zu ihr: Ein Ausfall davor gilt erst ab ihrem Montag, eine Schicht davor ist keine von ihr.
+     In der laufenden Woche ist TAG0 nie nach jetzt, dort ändert sich nichts. */
+  const nurHier = l => (TAG0 > Z.jetzt ? l.filter(x => x.bis == null || x.bis >= MONTAG).map(x => (x.von < MONTAG ? { ...x, von: MONTAG } : x)) : l), davor = e => TAG0 > Z.jetzt && e.segment.von < TAG0;
   function rohNeu(f, an) {
     const E = eingang(an), ev = ereignisse(an); let r;
     if (f.art === 'fall') {
       const sp = Z.faelle[f.id]; if (!sp) r = { gelesen: false, grund: 'Für diesen Fall rechnet der Zwilling keinen Vorschlag.' };
       else if (sp.ids) r = KERN.rechnen(E, ev, { umfang: sp.ids, anzahl: 3 });
       else { const b = anN(an), leer = !b.ab.length && !b.aus.length && !b.fz.length && !b.gen.length && !L(b.wenn).length; if (leer) r = KERN.rechnen(E, sp.ev, { anzahl: 3 }); else { const r0 = roh(f, AN0), ids = r0.gelesen ? r0._k.betroffen.map(x => x.engagementId) : []; r = KERN.rechnen(E, [...sp.ev, ...ev], { umfang: ids, anzahl: 3 }); } }
-    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
+    } else if (f.art === 'woche') { const w = KERN.wocheHolen(E); r = w.gelesen ? KERN.rechnen(E, [.../* eine Absage am Montag danach zöge sonst die ganze nächste Woche mit herein */ nurHier(KERN.schonAusgefallen(w.welt, w.jetzt).filter(x => x.von <= SONNTAG)), ...ev], { umfang: 'alle', anzahl: 3 }) : { gelesen: false, grund: w.grund }; }
     else if (f.art === 'bau') { r = KERN.rechnen(E, ev, { umfang: f.ids, anzahl: 1 }); if (f.zid != null && r.gelesen) zielWeg(r, f, an); }
     else if (f.art === 'person') r = KERN.rechnen(eingangPlus(an, Object.keys(maId).map(Number).filter(i => i !== f.p)), ev, { umfang: [f.sid], anzahl: 1 });   /* nur diese eine Person darf einspringen, die anderen behalten ihre Schichten */
     else if (f.art === 'punkt') r = KERN.rechnen(eingangPlus(an, f.ohne), [...ev, f.wie === 'fahrzeug' ? { art: 'panne', fahrzeugId: objFz[f.i], von: Z.heute, bis: SONNTAG } : { art: 'ausfall', personId: maId[f.i], von: Z.heute, bis: SONNTAG }], { anzahl: 2 });
@@ -260,7 +263,7 @@ var RECHNER = (() => {
   /* Motor 1: vom Ziel her. Wie zieleVon / umkehrenFuer der App, mit den Annahmen als Störung. */
   function ziel(f, an) {
     const w = KERN.wocheHolen(eingang(an)); if (!w.gelesen) return { gelesen: false, grund: w.grund };
-    const st = stoerung(an, w.welt), kommend = L(w.welt.engagements).filter(e => e.segment.bis > w.jetzt && e.segment.von < w.bis);
+    const st = stoerung(an, w.welt), kommend = L(w.welt.engagements).filter(e => e.segment.bis > w.jetzt && e.segment.von < w.bis && !davor(e));
     const K = kommend.length ? KERN.besteKombination(w.welt, st, { ...w.opt, umfang: kommend.map(e => e.engagementId), anzahl: 1, nebenwirkungen: false }) : { betroffen: [] }, je = new Map();
     for (const b of K.betroffen) je.set(b.baustelle, [...(je.get(b.baustelle) || []), b]);
     const offVon = ids => { const g = new Set(ids); return K.betroffen.reduce((n, b) => n + (g.has(b.engagementId) ? b.minuten : 0), 0); }, T3 = TAG0 + 3 * 1440, in3 = kommend.filter(e => e.segment.von < T3), nacht = e => { const h = +KERN.berlinTeile(e.segment.von).uhr.slice(0, 2); return h >= 20 || h < 4; }, n3 = in3.filter(nacht);

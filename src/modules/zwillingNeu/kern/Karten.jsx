@@ -12,7 +12,7 @@ import { kurzGeste, kurzTag, kurzTitel, ortVon } from "./zeile.js";
 import "./stil.css";
 
 // une adresse avec un Kasten ou un ancrage : l'app s'y pose elle-même ; `such` : la carte connaît l'objet, c'est lui qui vient sous les yeux
-export const hin = (oeffnen, x, mote) => { const r = oeffnen(x.ziel, x), such = x.such || [], anker = (x.ziel && x.ziel.anker) || null, selbst = !such.length && /\/kasten-/.test((x.ziel && x.ziel.pfad) || ""); zeigen(selbst ? [] : mote, { anker: selbst, such, sonst: anker ? [anker] : [] }); return r; };
+export const hin = (oeffnen, x, mote) => { const von = globalThis.location ? globalThis.location.pathname : null, r = oeffnen(x.ziel, x), such = x.such || [], anker = (x.ziel && x.ziel.anker) || null, selbst = !such.length && /\/kasten-/.test((x.ziel && x.ziel.pfad) || ""); zeigen(selbst ? [] : mote, { anker: selbst, von, such, sonst: anker ? [anker] : [] }); return r; };
 export const Zn = ({ children, ...p }) => <section className="zn" {...p}>{children}</section>;
 export const ZnTitel = ({ children }) => <h2 className="zn-titel">{children}</h2>;
 export const ZnAbschnitt = ({ titel, neben = null, children, ...p }) => <div className="zn-abschnitt" {...p}><h3>{titel}{neben ? <small>{neben}</small> : null}</h3>{children}</div>;
@@ -60,14 +60,14 @@ export function ZnBlatt({ eintrag: e, tun, tunTeil = null, onZu }) {
   );
 }
 
-/** Une chose à faire, en UNE ligne (Chef, 23.12., 19:40 : rien n'encombre la page) : titre court, jour, lieu ; trait rouge = urgent ; un bouton court.
+/** Une chose à faire, en UNE ligne (Chef, 23.12., 19:40 : rien n'encombre la page) : le titre court, dessous le jour (toujours entier) et le lieu ; trait rouge = urgent ; un bouton court.
  *  Toucher la ligne ouvre la feuille avec la grande carte. `erste` : son bouton est le bouton principal de l'écran. */
 export function ZnEintrag({ eintrag: e, erste = false, oeffnen }) {
-  const [auf, setAuf] = useState(false), tunTeil = (x) => hin(oeffnen, x, sucheVon(x)), tun = () => tunTeil(e), neben = [kurzTag(e).replace(/ /g, "\u00a0"), ortVon(e)].filter(Boolean).map((x) => ` ·\u00a0${tt(x)}`).join(""), titel = tt(kurzTitel(e));
+  const [auf, setAuf] = useState(false), tunTeil = (x) => hin(oeffnen, x, sucheVon(x)), tun = () => tunTeil(e), tag = tt(kurzTag(e)), wo = e.wo && !kurzTitel(e).includes(e.wo) ? e.wo : "", titel = tt(kurzTitel(e));
   return (
     <li className="zn-zeile" data-ton={tonVon(e)} data-eintrag={e.id}>
-      <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><span><strong>{titel}</strong>{neben}</span></button>
-      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={`${tt(e.geste)}: ${titel}${neben}`} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
+      <button type="button" className="zn-zeile-text" aria-haspopup="dialog" onClick={() => setAuf(true)}><strong>{titel}</strong>{tag || wo ? <small>{tag ? <b>{tag}</b> : null}{wo ? <span>{tag ? "· " : ""}{wo}</span> : null}</small> : null}</button>
+      {e.entscheidet ? <ZnEntscheidet wer={e.entscheidet} /> : <ZnKnopf haupt={erste} aria-label={[`${tt(e.geste)}: ${titel}`, tag, wo].filter(Boolean).join(" · ")} onClick={tun}>{kurzGeste(tt(e.geste))}</ZnKnopf>}
       {auf ? <ZnBlatt eintrag={e} tun={tun} tunTeil={tunTeil} onZu={() => setAuf(false)} /> : null}
     </li>
   );

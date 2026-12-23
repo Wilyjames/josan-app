@@ -67,6 +67,7 @@ const S = {
 // MSK.A — le jour d'aujourd'hui, calculé ici : ce fichier n'importe rien de `src/` (F4). Même calcul que
 // `lib/dates.js#isoDay`, sur l'horloge du téléphone (MSP.2 : les téléphones sont à l'heure allemande).
 const heuteIso = (d = new Date()) => { const p = (n) => String(n).padStart(2, "0"); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const jetztUhr = (d = new Date()) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 const WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
 const tagKurz = (iso) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ""); return m ? `${WT[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)).getUTCDay()]} ${m[3]}.${m[2]}.` : ""; };
 
@@ -122,7 +123,7 @@ export default function MaSchlank(props) {
   const jetzt = gewaehlt || (typeof window !== "undefined" && /^\/ma\/([a-z]+)/.exec(window.location.pathname || "")?.[1]) || MA_START_REITER;
   const name = (account && (account.name || account.anzeigename)) || "";
   // MSK.A : clé AUS → null, la coque d'hier à l'octet ; AN → la carte de CE compte pour AUJOURD'HUI (téléphone partagé).
-  const heuteBlock = heuteBlockAn() ? <HeuteBlock karte={heuteKarteLesen({ konto: account && account.id, heute: heuteIso() })} /> : null;
+  const heuteBlock = heuteBlockAn() ? <HeuteBlock karte={heuteKarteLesen({ konto: account && account.id, heute: heuteIso(), uhr: jetztUhr() })} /> : null;
   return (
     <div className="ma-schlank" data-anker="ma-schlank">
       <header style={S.kopf}><span>JOSAN</span>{name ? <span style={{ fontWeight: 400 }}>{name}</span> : null}</header>
