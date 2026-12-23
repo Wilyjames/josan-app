@@ -31,6 +31,11 @@ describe("P3 · 20261223421000 : niveaux du serveur", () => {
     const mit = await stand(); const M3 = "supabase/migrations/20261223422000_projekte_auto_los_stufe.sql"; const L = "projekte.ablauf.nachtragBeantragen";   // lot 2
     await q("insert into public.zwilling_ablauf_kette values ($1)", [L]); await db.exec(lies(M3)); await db.exec(lies(M3)); expect((await stufen())[L]).toBe(3);
     await db.exec(lies(M3.replace("migrations", "rollback").replace(".sql", "_inverse.sql"))); expect(await stand()).toEqual(mit);
+    const M4 = "supabase/migrations/20261223423000_projekte_auto_aushang_stufe.sql"; const E = "D2.anschlaege.erinnern";   // lot 4 : 1 → 2
+    await q("insert into public.zwilling_ablauf_kette values ($1)", [E]); await q("insert into public.zwilling_ablauf_deckel values ($1, 1, 'projekte')", [E]); await q("insert into public.zwilling_ablauf_stufe (ablauf_id, stufe, quelle) values ($1, 1, 'eigen')", [E]);
+    const vor4 = await stand(); await db.exec(lies(M4)); await db.exec(lies(M4)); expect((await stufen())[E]).toBe(2);
+    await db.exec(lies(M4.replace("migrations", "rollback").replace(".sql", "_inverse.sql"))); expect(await stand()).toEqual(vor4);
+    await q("delete from public.zwilling_ablauf_deckel where ablauf_id = $1", [E]); await q("delete from public.zwilling_ablauf_stufe where ablauf_id = $1", [E]); await q("delete from public.zwilling_ablauf_kette where ablauf_id = $1", [E]);
     await db.exec(lies(I2)); expect(await stand()).toEqual(vor);
     await q("update public.zwilling_ablauf_stufe set stufe = 2, gesetzt_von = gen_random_uuid() where ablauf_id = $1", [N]);
     await db.exec(lies(M2)); expect(await stufen()).toEqual({ [N]: 2, [P]: 3, x: 2 });
