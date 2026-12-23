@@ -20,7 +20,8 @@ export const teil = {
   async rechne(K) {
     const { BEREICH_WORT } = await import('../../../planspiel1215/lesen/fiche.js'), { MOTTEIL: A, MOTTEIL2: B } = K, [MOTM, AUTO, MOTLES, PROFIL15] = teil.gern.map((n) => (K.werte.has(n) ? K.werte.get(n) : null)), zusammen = (MOTSELBST) => ({ MOTSELBST, MOTOREN: { stand: new Date(K.jetzt).toISOString(), heute: K.heute, kw: 'KW ' + K.kw, quelle: K.MOTORENZ.quelle || 'Die neun Motoren der App', motoren: [A.ziel, A.geht, A.folgen, A.plan, A.halt, B.kommt, B.kosten, B.gelernt, MOTSELBST] } })
     // ohne das Modell des Motors: die acht anderen bleiben, dieser hat kein Ergebnis (die Seite sagt dann „nicht gelesen“)
-    if (!MOTM) return zusammen(kopfVon(K)('selbst', null))
+    // auch wenn die Stufen je Aktion fehlen (kein anderes Profil als die Leitung liest sie)
+    if (!MOTM || !MOTM.autonomie || !MOTM.autonomie.zeilen || !MOTM.autonomie.jeStufe) return zusammen(kopfVon(K)('selbst', null))
     const la = MOTM.lauf, le = la.letzter, na = la.naechster, z = MOTM.autonomie.zeilen
     const stufen = Object.fromEntries(MOTM.autonomie.jeStufe.map((s) => [s.n, s])), jeOrt = {}, vor = {}
     for (const x of z) { const e = jeOrt[x.ort || 'ohne'] ||= { aktionen: 0, machtSelbst: 0, schlaegtVor: 0, meldet: 0 }; e.aktionen++; if (x.stufe >= 4) e.machtSelbst++; else if (x.stufe >= 2) e.schlaegtVor++; else e.meldet++ }
