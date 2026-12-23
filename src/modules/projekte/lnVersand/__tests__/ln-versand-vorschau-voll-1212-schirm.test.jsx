@@ -104,7 +104,7 @@ describe("ln:versand_vorschau_voll_1212 — AN : l'e-mail entier", () => {
     expect(zahl(h, 'data-anker="ln-versand.vorschau-anhang"')).toBe(2);
     expect(h).toContain(">F-2026-0001.pdf</span>"); expect(h).toContain(">F-2026-0002.pdf</span>");
     expect(zahl(h, 'lnvv-oeffnen" disabled=""')).toBe(2);
-    expect(h).toContain("nach dem Update der Funktion ln-mail");
+    expect(h).toContain("Der Mailversand muss dafür erst aktualisiert werden");
     expect(zahl(h, 'data-anker="ln-versand.vorschau-nicht-ln"')).toBe(3);
   });
   it("refus : la phrase de l'edge, « Nichts würde gesendet », les LN freigegeben listés comme bloqués avec la cause", () => {

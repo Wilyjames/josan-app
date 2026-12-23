@@ -133,7 +133,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
     // panneau et le repli des tuiles de chiffres à 360 px.
     <section data-anker="lohn-pruefassistent" className="sec lohn-pruef">
       <div className="sec-h"><span className="sec-n">{secIkone("🔎")}</span>
-        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat)}` : ""}</span>
+        <span className="sec-t">{tt("PRÜFASSISTENT")} {monat ? `· ${monthLabel(monat) || monat}` : ""}</span>
         <span className="grow" />
         <span className={"kf-chip " + (kopf.geschlossen ? "blau" : !bereit ? "rot" : offenPunkte.length ? "orange" : "gruen")}>
           {kopf.geschlossen ? "🔒 " + tt("geschlossen") : luecke ? "⚠ " + tt("nicht geladen") : bereit ? offenPunkte.length ? `⚠ ${offenPunkte.length} ${offenPunkte.length === 1 ? tt("Punkt offen") : tt("Punkte offen")}` : "✓ " + tt("abschlussbereit")

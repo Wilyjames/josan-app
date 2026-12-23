@@ -7,6 +7,7 @@
 import { LAGE_APP } from "../smart-lage-1223/_komplemente.js";   // S5-LAGE (23.12, josan:zwilling_eins_1223, AUS) : sa propre liste fermée
 import { STEUERUNG_APP } from "../zwilling-steuerung-1223/_komplemente.js";   // Z2-STEUERUNG (23.12, zwilling:nach_planspiel_1223, AUS) : sa propre liste fermée
 import { PLANEN_KOMPLEMENTE_APP } from "../../modules/planenSmart/__tests__/_komplemente.js";   // S6-PLANEN 23.12, mêmes règles
+import { TEXTE_APP } from "../texte-1223/_komplemente.js";   // S2-HANDELN (23.12) : cinq textes corrigés
 import { ASSISTENT_FRAGE } from "../smart-assistent-1223/_komplemente.gen.js";   // S1, S2, S7 (23.12) : AssistentFrage.jsx, liste générée
 import { vorAutomatik } from "../c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates, sa propre liste fermée
 export const PARCOURS_KOMPLEMENTE = Object.freeze({
@@ -19,6 +20,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
     ...LAGE_APP,
     ...STEUERUNG_APP,
     ...PLANEN_KOMPLEMENTE_APP,
+    ...TEXTE_APP,
   ].map((p) => Object.freeze(p))),
   // PLAN 1222 T11 (6b81a9ad37d, « Im Planspiel zeigen » ; planLinkAn AUS : <Band/> seule, la bande d'avant) : l'import, le nom de la bande, l'enveloppe.
   // fix:planspiel_stand_heute_1222 (AUS : heuteLaden rend null) et PLAN 1222 T11 (plan_konzept AUS : planZielDa rend false, l'onglet « zwilling »).
@@ -339,6 +341,16 @@ export const A6_APP = Object.freeze([
   Object.freeze(["onatlich\"):anzeigeTag(a.datum)}</span>", "onatlich\"):a.datum}</span>"]),
   Object.freeze(["selM:selW}.csv`,\"\\uFEFF\"+csvDeutsch(out),\"text/csv\")", "selM:selW}.csv`,\"\\uFEFF\"+out,\"text/csv\")"]),
   Object.freeze(["const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace(/^(?=[=+@])/,\"'\").replace(", "const csv=()=>{const esc=(x)=>'\"'+String(x??\"\").replace("]),
+  Object.freeze(["import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from \"../modules/lohn/lohnGruppeMaId.js\"; import { grundlageFragen, FREIGEGEBEN_SPALTE } from \"../modules/lohn/grundlageFreigabe.js\";", "import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from \"../modules/lohn/lohnGruppeMaId.js\";"]),
+  Object.freeze(["    const fg=await grundlageFragen(rows,mk,sd,tt(\"CSV exportieren\"),frage);if(!fg)return;const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); let out=\"Mitarbeiter;", "    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); let out=\"Mitarbeiter;"]),
+  Object.freeze(["+VERMERK_SPALTEN+\";\"+FREIGEGEBEN_SPALTE+\"\\n\";", "+VERMERK_SPALTEN+\"\\n\";"]),
+  Object.freeze(["[String(+v.nachtraege||0)]:[]),vm,fg.wort(v)].join(\";\")+\"\\n\";});", "[String(+v.nachtraege||0)]:[]),vm].join(\";\")+\"\\n\";});"]),
+  Object.freeze(["{frage,toast})))return;if(!(await grundlageFragen(rows,mk,sd,tt(\"DATEV-Export\"),frage)))return;const vm=await vermerkFuerExport();   /* F2", "{frage,toast})))return;const vm=await vermerkFuerExport();   /* F2"]),
+  Object.freeze([" import { MonatInfo, EingangInfo } from \"../modules/statistik/components/ZahlenInfo.jsx\";", ""]),
+  Object.freeze(["    <MonatInfo zeitraum={mode===\"quartal\"?tt(\"Alle geladenen Wochen\"):monthLabel(mk)} liste={list} plan={mode===\"quartal\"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)} agg={agg} istVon={monatIstAn()?istVonQuelle(befund,ist):null} drole={drole} goto={goto} lohn={kannLohn?()=>goto(\"lohnauto\",{tab:\"monat\",monat:mk}):null}><div className=\"kpis big\">", "    <div className=\"kpis big\">"]),
+  Object.freeze(["    </div></MonatInfo>", "    </div>"]),
+  Object.freeze(["        <EingangInfo zeitraum={label} zeilen={()=>rowsB.map(r=>({...r,rechnr:clean((((data.weeks[r.wi]||{}).blocks||[])[r.bi]||{}).rechnr||\"\")}))} eingegangen={sum.ein} registerDa={!!(rechnreg&&rechnreg.stand)} drole={drole} goto={goto}><div className=\"kpis\">", "        <div className=\"kpis\">"]),
+  Object.freeze(["        </div></EingangInfo>", "        </div>"]),
 ]);
 /** La PREMIÈRE écriture de deux mots (lot 1), réécrite au lot 3 : seulement dans les commits d'avant. */
 const A6_ERST = Object.freeze([
@@ -364,7 +376,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n === 1) s = s.replace(neu, () => alt);
   }
   for (const [neu, alt] of [...liste, ...((p7 && P7_KOMPLEMENTE[pfad]) || [])]) {
-    if (ohnePlanen && PLANEN_KOMPLEMENTE_APP.some((p) => p[0] === neu)) continue;
+    if (ohnePlanen && [...PLANEN_KOMPLEMENTE_APP, ...TEXTE_APP].some((p) => p[0] === neu)) continue;
     const n = s.split(neu).length - 1;
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);

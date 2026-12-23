@@ -7,7 +7,7 @@
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js";
-import { berlinTag } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
+import { berlinTag, berlinDatum } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
 import { zeitKategorie } from "../../lib/funktionen.js";
@@ -335,7 +335,7 @@ export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
     if (z.abwesend && schichten.some((s) => +s.stunden > 0)) {
       const tage = (z.abwesendTage || []).filter(Boolean);
       add(z, "abwesend_mit_stunden", "hoch",
-        "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.join(", ")}` : ""),
+        "als abwesend geführt, aber Stunden erfasst" + (tage.length ? ` — ${tage.map((x) => berlinDatum(x)).join(", ")}` : ""),
         { view: "abwesenheiten" });
     }
 

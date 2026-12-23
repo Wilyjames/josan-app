@@ -32,7 +32,7 @@ import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/e
 import { ruheFuerAnfrage } from "../assistent/faktenraum.js"; import { arbzgMessung } from "../arbzg.js"; import { weekEinsaetze } from "../woche.js";
 import { dayDate, isoDay } from "../dates.js"; import { markenVon } from "../tagMarken.js";
 import { clean, splitUhrzeit, namensSchluessel } from "../format.js";
-import { maByName, netMinutes } from "../lohn.js";
+import { maByName, netMinutes } from "../lohn.js"; import { schalterAn } from "../schalterKarte.js"; import { ARBZG_STRENG } from "../arbzgSchreiben.js";
 
 const STORNIERT = "Storniert";
 
@@ -99,9 +99,12 @@ function kopie(week) {
 
 /** S6-PLANEN : à l'intérieur de l'ordre choisi, qui tient déjà passe devant qui reste à confirmer (ordre stable, sinon inchangé). */
 function bereiteZuerst(l) {
-  const rang = (x) => (x.fakten.nachweis ? 3 : 0) + (x.fakten.machbar && x.fakten.machbar.nachrang ? 2 : x.fakten.machbar && x.fakten.machbar.stand === "zu_bestaetigen" ? 1 : 0);   // qui a le titre d'abord
+  const rang = (x) => (zeitKnapp(x.fakten) ? 10 : 0) + (x.fakten.nachweis ? 3 : 0) + (x.fakten.machbar && x.fakten.machbar.nachrang ? 2 : x.fakten.machbar && x.fakten.machbar.stand === "zu_bestaetigen" ? 1 : 0);   // sans obstacle, puis le titre qui manque, puis le repos et les heures (COORD4, 23.12)
   l.sort((a, b) => rang(a) - rang(b));
 }
+
+/** Moins de 11 Std. de repos ou plus de 60 Std. dans la semaine : dit avant le oui, derrière les autres, jamais un refus (sauf réglage, `ARBZG_STRENG`). */
+const zeitKnapp = (f) => f.ruheKurz != null || f.wocheVoll != null || !!(f.machbar && (f.machbar.gruende || []).some((g) => g.code === "RUHE" || g.code === "WOCHE"));
 
 /** Pourquoi un poste reste vide. Des codes ; les phrases sont plus bas. */
 export const OFFEN_GRUND = Object.freeze({
@@ -172,11 +175,11 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
       // l'écran ; ici il est nommé avec sa cause.
       // Règle du Chef (18.12., une seule partout le 23.12.) : proposé sauf si l'app, avec ses réglages, le dit gesperrt (la porte l'a déjà
       // écarté). Avec le juge (clé AN), un titre qui manque se DIT (`fakten.nachweis`) ; sans lui, le brouillon d'hier.
-      if (!jeNachRegler && (hinten.has(name) || abgelaufen.has(name))) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
+      if (!jeNachRegler && (hinten.has(name) || abgelaufen.has(name))) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; } const woche = wochenLast(ctx, name, posten, dd); if (woche != null && !jeNachRegler) { uebergangen.push({ name, grund: UEBERGANGEN.WOCHE, minuten: woche }); continue; }
       const ruhe = posten.von && posten.bis
         ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle }, { einsaetze: basis, vorher: vorherFuer(vorherJe, sim, name, ctx, basis), vorwoche: (ctx && ctx.vorwoche) || null })
         : null;
-      if (ruhe && ruhe.verstoss) { uebergangen.push({ name, grund: UEBERGANGEN.RUHE, minuten: ruhe.minuten }); continue; }
+      if (ruhe && ruhe.verstoss && (!jeNachRegler || !(ruhe.minuten > 0) || schalterAn(ARBZG_STRENG))) { uebergangen.push({ name, grund: UEBERGANGEN.RUHE, minuten: ruhe.minuten }); continue; }
       let urteil = null;
       if (R) {   // la règle du Planspiel : une option impossible ne se propose pas
         yield name;
@@ -187,8 +190,8 @@ export function* vorschlagLauf({ week = null, ctxFuer = null, gewichte = null, t
         }
       }
       const fk = fakten(name, posten, ctx, ruhe);
-      passend.push({ name, fakten: { ...fk, ...(jeNachRegler && NACHWEIS_FEHLT[fk.schein] ? { nachweis: fk.schein } : {}), ...(urteil ? { machbar: urteil } : {}) } });
-      if (passend.filter((x) => !(x.fakten.machbar && x.fakten.machbar.nachrang)).length > ALTERNATIVEN) break;   // S6 : une personne sans lit enregistré ne prend pas la place d'une autre qui n'en a pas besoin
+      passend.push({ name, fakten: { ...fk, ...(jeNachRegler && NACHWEIS_FEHLT[fk.schein] ? { nachweis: fk.schein } : {}), ...(jeNachRegler && ruhe && ruhe.verstoss ? { ruheKurz: ruhe.minuten } : {}), ...(jeNachRegler && woche != null ? { wocheVoll: woche + (netMinutes(posten.von, posten.bis, dd) || 0) } : {}), ...(urteil ? { machbar: urteil } : {}) } });
+      if (passend.filter((x) => !(x.fakten.machbar && x.fakten.machbar.nachrang) && !zeitKnapp(x.fakten)).length > ALTERNATIVEN) break;   // S6 : une personne sans lit enregistré ne prend pas la place d'une autre qui n'en a pas besoin
     }
     if (R && !schichtHindernis) bereiteZuerst(passend);
     const erste = schichtHindernis ? null : passend[0] || null;
@@ -277,6 +280,7 @@ export const VORSCHLAG_SATZ = Object.freeze({
   offen_kein_nachweis: "Niemand mit gültigem Nachweis für diese Funktion ist frei.",
   offen_ruhe: "Wer frei ist, hätte zu wenig Ruhezeit.", offen_woche: "Wer frei ist, käme über 60 h in dieser Woche.", offen_soll_ohne_zeile: "Laut Sollbesetzung fehlt hier eine Person; im Kasten gibt es dafür noch keine Zeile.",
   gesperrt: "{zahl} Personen schließt die Planungsregel aus.",
+  ruhe_kurz: "nur {stunden} Std. Ruhe zwischen zwei Schichten (vorgesehen: 11 Std.)", woche_voll: "{stunden} Std. in dieser Woche (vorgesehen: höchstens 60 Std.)",
   km: "{km} km bis zur Baustelle", bett_belegt: "Bett schon auf den Namen belegt", bett_frei: "freies Bett, noch zu belegen",   // S6-PLANEN : la règle du Planspiel
   offen_machbar: "Wer frei ist, kann nicht kommen: {grund}.", offen_schicht: "Diese Schicht geht so nicht: {grund}.",
 });
@@ -293,7 +297,7 @@ export function vorschlagGruende(f, t = (x) => x) {
   if (f.gemeldet === true) satz("gemeldet");
   else if (f.gemeldet === false) satz("nicht_gemeldet");
   if (f.schein === "ja") satz("schein_ja");
-  if (f.ruheGemessen) {
+  if (f.ruheGemessen && f.ruheKurz == null) {
     if (f.ruheMinuten == null) satz("ruhe_ok");
     else satz("ruhe_stunden", { stunden: stunden(f.ruheMinuten) });
   }
@@ -307,8 +311,9 @@ export function vorschlagGruende(f, t = (x) => x) {
 }
 /** Ce qui reste à confirmer pour une proposition (S6-PLANEN) : [] quand tout est lu et tient. */
 export function zuBestaetigen(f, t = (x) => x) {
-  const g = f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((x) => !(x.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((x) => (x.km != null ? `${t(x.text)} (${Math.round(x.km)} km)` : t(String(x.text).replace(/^für [^,;]+ zulässig, noch zu bestätigen: /u, "")))) : [];   // la carte dit déjà « Noch zu bestätigen »
-  return f && f.nachweis && !g.some((x) => /Nachweis/.test(x)) ? [t(NACHWEIS_FEHLT[f.nachweis]), ...g] : g;   // le juge le dit déjà avec sa fonction : une seule fois
+  const g = f && f.machbar && f.machbar.gruende ? f.machbar.gruende.filter((x) => !(x.code === "RUHE" && f.ruheKurz != null) && !(x.code === "WOCHE" && f.wocheVoll != null) && !(x.code === "BETT" && f.machbar.unterkunft && f.machbar.unterkunft.art === "frei")).map((x) => (x.km != null ? `${t(x.text)} (${Math.round(x.km)} km)` : t(String(x.text).replace(/^für [^,;]+ zulässig, noch zu bestätigen: /u, "")))) : [];   // la carte dit déjà « Noch zu bestätigen »
+  const zeit = !f ? [] : [...(f.ruheKurz != null ? [fuellen(t(VORSCHLAG_SATZ.ruhe_kurz), { stunden: stunden(f.ruheKurz) })] : []), ...(f.wocheVoll != null ? [fuellen(t(VORSCHLAG_SATZ.woche_voll), { stunden: stunden(f.wocheVoll) })] : [])];
+  return f && f.nachweis && !g.some((x) => /Nachweis/.test(x)) ? [...zeit, t(NACHWEIS_FEHLT[f.nachweis]), ...g] : [...zeit, ...g];   // le juge le dit déjà avec sa fonction : une seule fois
 }
 
 /** Pourquoi un candidat est passé. */

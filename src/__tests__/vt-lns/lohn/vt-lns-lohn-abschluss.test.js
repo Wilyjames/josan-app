@@ -93,7 +93,7 @@ describe("① Abschluss · septembre se ferme à l'horloge, sous un profil et av
     await expect(abschlussRepository.schliessen({ monat: "2026-09", akteur: "Skript" }))
       .rejects.toThrow(/Rolle fehlt/);
     await expect(abschlussRepository.schliessen({ monat: "2026-09", akteur: "Jörg",
-      rolle: "material" })).rejects.toThrow(/schliessen einen Monat/);
+      rolle: "material" })).rejects.toThrow(/schließen einen Monat/);
     expect(await abschlussRepository.istGeschlossen("2026-09")).toBe(false);
   });
 
