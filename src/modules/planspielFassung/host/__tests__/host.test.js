@@ -4,11 +4,11 @@ import zlib from 'node:zlib'
 import vm from 'node:vm'
 import { vonSeite, nachricht, bloeckeAus, startFehlt, START_BRAUCHT, PAKET_SCHLUESSEL } from '../protokoll.js'
 import { packen, paketAus, paketGut } from '../paket.js'
-import { horchen, tabellenAufteilen, ALLES, FENSTER_MS, NETZ_MS } from '../horchen.js'
-import { antriebNeu, NOCHMAL_MS } from '../antrieb.js'
+import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS } from '../horchen.js'
+import { antriebNeu } from '../antrieb.js'
+import { WIEDER_MS } from '../../direkt/dauerlauf.js'
 import { buehneNeu, sitzungVergessen, HOERT_NICHT_MS } from '../buehne.js'
 import { codeHolen } from '../letzte.js'
-import * as lauf from '../../direkt/lauf.js'
 import { kontextNeu } from '../../direkt/kontext.js'
 
 const lies = (f) => fs.readFileSync(new URL('../../../../../' + f, import.meta.url), 'utf8')
@@ -46,12 +46,16 @@ function hoerWelt(tabellen = ['app_state', 'schichten', 'fahrzeuge', 'plan_woche
   const h = horchen({ tabellen, wecken, zustand, sb, speicher, fenster, dok }); return { H, h, sb, kanal, fenster, dok, wecken, zustand, was: () => wecken.mock.calls.map(([s]) => [...s].sort()) }
 }
 describe('horchen', () => {
-  it('teilt die Tabellen: eigene Klingel der App, Kanal, stumm', () => { expect(tabellenAufteilen(['schichten', 'kv_zeilen', 'x', 'x'])).toEqual({ speicher: ['kv_zeilen'], kanal: ['schichten'], stumm: ['x'] }) })
-  it('300 Ereignisse in zwei Tabellen: ein einziges Wecken nach 2 s', async () => {
-    const w = hoerWelt(); w.H.status('SUBSCRIBED'); for (let i = 0; i < 150; i++) { w.H.schichten(); w.H.fahrzeuge() } vi.advanceTimersByTime(FENSTER_MS - 1); expect(w.was()).toEqual([]); vi.advanceTimersByTime(1); expect(w.was()).toEqual([['fahrzeuge', 'schichten']]); w.h.stop()
+  it('teilt die Tabellen: eigene Klingel der App, Kanal, stumm', () => { expect(tabellenAufteilen(['schichten', 'kv_zeilen', 'x', 'x'])).toEqual({ speicher: ['kv_zeilen'], kanal: ['schichten'], stumm: ['kv_zeilen', 'x'] }) })
+  it('Schlüssel des Speichers: nur der erklärte Schlüssel oder seine Familie weckt ; die Uhr schlägt im Takt', () => {
+    const w = hoerWelt(['app_state#state:conf2', 'app_state#state:dt_*', 'schichten', 'uhr']); w.H.status('SUBSCRIBED'); w.H.kv({ key: 'state:fremd' }); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([]); w.H.kv({ key: 'state:conf2' }); w.H.kv({ key: 'state:dt_7' }); vi.advanceTimersByTime(FENSTER_MS); expect(w.was()).toEqual([['app_state#state:conf2', 'app_state#state:dt_7']]); expect(w.h.stumm).toEqual([]); vi.advanceTimersByTime(NETZ_MS); expect(w.was().at(-1)).toEqual(['uhr']); w.h.stop()
+  })
+  it('300 Ereignisse in zwei Tabellen: ein einziges Wecken, sobald Ruhe ist ; eine Salve ohne Pause: spätestens nach 2 s', async () => {
+    const w = hoerWelt(); w.H.status('SUBSCRIBED'); for (let i = 0; i < 150; i++) { w.H.schichten(); w.H.fahrzeuge() } vi.advanceTimersByTime(RUHE_MS - 1); expect(w.was()).toEqual([]); vi.advanceTimersByTime(1); expect(w.was()).toEqual([['fahrzeuge', 'schichten']])
+    for (let i = 0; i < 20; i++) { w.H.schichten(); vi.advanceTimersByTime(FENSTER_MS / 20) } expect(w.was()).toHaveLength(2); w.h.stop()
   })
   it('stumme Tabellen im Takt; Kanal tot: alles im Takt; Kanal zurück: alles, einmal', () => {
-    const w = hoerWelt(); w.H.status('SUBSCRIBED'); expect(w.h.stumm).toEqual(['plan_wochen']); vi.advanceTimersByTime(NETZ_MS); vi.advanceTimersByTime(5); expect(w.was()).toEqual([['plan_wochen']])
+    const w = hoerWelt(); w.H.status('SUBSCRIBED'); expect(w.h.stumm).toEqual(['plan_wochen']); for (let i = 0; i < STUMM_MS / NETZ_MS - 1; i++) vi.advanceTimersByTime(NETZ_MS); expect(w.was()).toEqual([]); vi.advanceTimersByTime(NETZ_MS); vi.advanceTimersByTime(5); expect(w.was()).toEqual([['plan_wochen']])
     w.H.status('CHANNEL_ERROR', new Error('x')); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('unterbrochen'); vi.advanceTimersByTime(NETZ_MS + 5); expect(w.was().at(-1)).toEqual([ALLES]); const n = w.was().length
     w.H.status('SUBSCRIBED'); vi.advanceTimersByTime(FENSTER_MS); expect(w.was().length).toBe(n + 1); expect(w.was().at(-1)).toEqual([ALLES]); expect(w.zustand.mock.calls.at(-1)[0].netz).toBe('live'); w.h.stop()
   })
@@ -63,21 +67,25 @@ describe('horchen', () => {
 })
 
 describe('antrieb', () => {
-  const bau = (teile) => { const gib = vi.fn(), arbeitet = vi.fn(); const a = antriebNeu({ teile: async () => ({ teile, fehler: [] }), lauf, kontext: ({ jetzt }) => kontextNeu({ jetzt }), gib, arbeitet }); return { a, gib, arbeitet, letzte: () => gib.mock.calls.at(-1)[0] } }
+  const bau = (teile) => { const gib = vi.fn(), arbeitet = vi.fn(); const a = antriebNeu({ teile: async () => ({ teile, fehler: [] }), kontext: (alt) => kontextNeu({ alt }), gib, arbeitet, atmen: async () => {} }); return { a, gib, arbeitet, letzte: () => gib.mock.calls.at(-1)[0], wach: async (...t) => { await a.wecken(new Set(t)); vi.advanceTimersByTime(1); await ruhe(); await ruhe() } } }
   it('gibt jeden Block, sobald er fertig ist ; danach nur, was die Tabelle berührt', async () => {
-    const n = { q: 0, x: 0 }; const { a, gib, letzte } = bau([T('q', [], ['Q'], ['ta'], async () => ({ Q: { n: ++n.q } })), T('d1', ['Q'], ['D1'], []), T('d2', [], ['D2'], ['tb'], async () => ({ D2: { n: ++n.x } }))])
-    await a.wecken(); expect(gib.mock.calls.map(([p]) => Object.keys(p.bloecke))).toEqual([['d1'], ['d2'], []]); await a.wecken(new Set(['tb'])); expect(n).toEqual({ q: 1, x: 2 }); expect(gib.mock.calls.slice(3).map(([p]) => p.bloecke)).toEqual([{ d2: { n: 2 } }, {}]); expect(gib.mock.calls.map(([p]) => p.nr)).toEqual([1, 2, 3, 4, 5]); expect(letzte().nichtGelesen).toEqual([]); const vor = gib.mock.calls.length; await a.wecken(new Set(['fremd'])); expect(gib.mock.calls.length).toBe(vor); a.stop()
+    const n = { q: 0, x: 0 }; const { a, gib, letzte, wach, arbeitet } = bau([T('q', [], ['Q'], ['ta'], async () => ({ Q: { n: ++n.q } })), T('d1', ['Q'], ['D1'], []), T('d2', [], ['D2'], ['tb'], async () => ({ D2: { n: ++n.x } }))])
+    await a.wecken(); expect(gib.mock.calls.map(([p]) => Object.keys(p.bloecke)).sort()).toEqual([[], ['d1'], ['d2']]); expect(Object.keys(letzte().bloecke)).toEqual([]); await wach('tb'); expect(n).toEqual({ q: 1, x: 2 }); expect(gib.mock.calls.slice(3).map(([p]) => p.bloecke)).toEqual([{ d2: { n: 2 } }, {}]); expect(gib.mock.calls.map(([p]) => p.nr)).toEqual([1, 2, 3, 4, 5]); expect(letzte().nichtGelesen).toEqual([]); expect(arbeitet.mock.calls.map(([x]) => x)).toEqual([true, false, true, false]); a.stop()
   })
   it('nie zwei Durchgänge zugleich ; eine Salve während des Lesens ergibt genau einen mehr', async () => {
-    let zugleich = 0, max = 0, n = 0, frei; const tor = () => new Promise((r) => { frei = r }); const { a } = bau([T('d1', [], ['D1'], ['ta'], async () => { n++; max = Math.max(max, ++zugleich); await tor(); zugleich--; return { D1: { n } } })])
-    const p = a.wecken(); await ruhe(); for (let i = 0; i < 20; i++) a.wecken(new Set(['ta'])); frei(); await ruhe(); frei(); await p; expect([n, max]).toEqual([2, 1]); a.stop()
+    let zugleich = 0, max = 0, n = 0, frei; const tor = () => new Promise((r) => { frei = r }); const { a, wach } = bau([T('d1', [], ['D1'], ['ta'], async () => { n++; max = Math.max(max, ++zugleich); await tor(); zugleich--; return { D1: { n } } })])
+    const p = a.wecken(); await ruhe(); for (let i = 0; i < 20; i++) await wach('ta'); frei(); await ruhe(); await ruhe(); frei(); await p; await ruhe(); expect([n, max]).toEqual([2, 1]); a.stop()
   })
-  it('ein Fehler: der alte Stand bleibt mit seiner Uhrzeit, wird genannt, und nach 30 s neu gelesen ; nie vorher gelesen: zuletzt null', async () => {
-    let kaputt = false; const { a, gib, letzte } = bau([T('d1', [], ['D1'], ['ta'], async () => { if (kaputt) throw new Error('kein Netz'); return { D1: { t: Date.now() } } }), T('d2', [], ['D2'], [], async () => { throw new Error('kein Recht') })])
-    await a.wecken(); const am = letzte().gelesen; expect(letzte().nichtGelesen).toEqual([{ name: 'd2', was: ['D2'], grund: 'kein Recht', zuletzt: null }]); kaputt = true; vi.setSystemTime(am + 60000); await a.wecken(new Set(['ta'])); expect(letzte().nichtGelesen.find((x) => x.name === 'd1')).toEqual({ name: 'd1', was: ['D1'], grund: 'kein Netz', zuletzt: am }); expect(a.werte().get('D1')).toEqual({ t: am })
-    kaputt = false; const n = gib.mock.calls.length; vi.advanceTimersByTime(NOCHMAL_MS); await ruhe(); await a.wecken(new Set()); expect(gib.mock.calls.length).toBeGreaterThan(n); expect(letzte().nichtGelesen.map((x) => x.name)).toEqual(['d2']); a.stop(); expect(vi.getTimerCount()).toBe(0)
+  it('ein Fehler: der alte Stand bleibt, wird mit seiner Uhrzeit genannt und von selbst neu gelesen ; kein Recht: anders gesagt ; Folge: nennt ihre Ursache', async () => {
+    let kaputt = false; const { a, gib, letzte, wach } = bau([T('q', [], ['Q'], ['ta'], async () => { if (kaputt) throw new Error('Failed to fetch'); return { Q: Date.now() } }), T('d1', ['Q'], ['D1'], [], async (K) => ({ D1: { t: K.Q } })), T('d2', [], ['D2'], [], async () => { const e = new Error('x'); e.gesperrt = true; throw e })])
+    await a.wecken(); const am = letzte().gelesen; expect(letzte().nichtGelesen).toMatchObject([{ teil: 'd2', kurz: 'für dein Profil nicht sichtbar', zuletzt: null }]); kaputt = true; vi.setSystemTime(am + 60000); await wach('ta')
+    const f = Object.fromEntries(letzte().nichtGelesen.map((x) => [x.teil, x])); expect(f.d1).toMatchObject({ kurz: 'nicht gelesen', weil: ['q'], zuletzt: '23.12.2026 09:00' }); expect(f.q.zuletzt).toBe('23.12.2026 09:00'); expect(a.werte().get('D1')).toEqual({ t: am })
+    kaputt = false; const n = gib.mock.calls.length; vi.advanceTimersByTime(WIEDER_MS[0]); await ruhe(); await ruhe(); await ruhe(); expect(gib.mock.calls.length).toBeGreaterThan(n); expect(letzte().nichtGelesen.map((x) => x.teil)).toEqual(['d2']); expect(a.werte().get('D1').t).toBeGreaterThan(am); a.stop(); await ruhe(); expect(vi.getTimerCount()).toBe(0)
   })
-  it('nach Mitternacht (Berlin) wird alles neu gerechnet', async () => { let n = 0; const { a } = bau([T('d1', [], ['D1'], ['ta'], async () => ({ D1: { n: ++n } })), T('d2', [], ['D2'], ['tb'])]); await a.wecken(); vi.setSystemTime(Date.UTC(2026, 11, 23, 23, 1)); await a.wecken(new Set(['tb'])); expect(n).toBe(2); a.stop() })
+  it('die Bausteine laden nicht: gesagt, und der nächste Versuch gelingt', async () => {
+    let da = false; const gib = vi.fn(), fehler = vi.spyOn(console, 'error').mockImplementation(() => {}), a = antriebNeu({ teile: async () => { if (!da) throw new Error('chunk'); return { teile: [T('d1', [], ['D1'], [])], fehler: [] } }, kontext: (alt) => kontextNeu({ alt }), gib, atmen: async () => {} })
+    await a.wecken(); expect(gib.mock.calls[0][0].nichtGelesen[0].satz).toBe('Neue Daten: nicht gelesen.'); da = true; await a.wecken(); expect(gib.mock.calls.at(-1)[0].nichtGelesen).toEqual([]); expect(a.werte().has('D1')).toBe(true); a.stop(); fehler.mockRestore()
+  })
 })
 
 describe('bühne', () => {

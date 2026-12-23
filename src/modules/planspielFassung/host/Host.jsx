@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { tt } from '../../../i18n.js'
 import { supabase } from '../../../supabase.js'
-import * as lauf from '../direkt/lauf.js'
+import { alleTeile } from '../direkt/lauf.js'
 import { kontextNeu } from '../direkt/kontext.js'
 import { antriebNeu } from './antrieb.js'
 import { horchen } from './horchen.js'
@@ -30,7 +30,7 @@ const CSS = `.pfh{position:fixed;inset:0;z-index:9000;background:#07121d;color:#
 
 /** Les pièces réelles ; les bancs donnent les leurs. */
 export const PORTEN = {
-  antrieb: (o, profil) => antriebNeu({ ...o, teile: lauf.alleTeile, lauf, kontext: ({ jetzt }) => kontextNeu({ sb: supabase, jetzt, profil }), atmen: () => new Promise((r) => setTimeout(r, 0)) }),
+  antrieb: (o, profil) => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }) }),
   horcher: (o) => horchen({ ...o, sb: supabase, speicher: typeof window === 'undefined' ? null : window.storage }),
   wer: () => { try { return window.storage.kontoId() || null } catch { return null } },
   codeHolen, letzteHolen,

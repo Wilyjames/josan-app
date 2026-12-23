@@ -68,7 +68,7 @@ export function buehneNeu({ antrieb, horcher, codeHolen, letzteHolen = async () 
     /** L'iframe est chargée : la marque « zurück » ferme l'hôte (sans quoi l'app s'ouvrirait dans son propre cadre). */
     geladen(el) {
       rahmen = el; if (warteT !== null) abbrechen(warteT)
-      let ort = null; try { ort = el.contentWindow.location.pathname; const z = el.contentDocument.getElementById('zurApp'); if (z) z.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); schliessen() }, true) } catch { ort = null }
+      let ort; try { ort = el.contentWindow.location.pathname; const z = el.contentDocument.getElementById('zurApp'); if (z) z.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); schliessen() }, true) } catch { ort = null }
       if (ort !== null && !ort.startsWith(PFAD)) { paketWeg(ablage); setz({ phase: 'fehler', grund: 'seite', src: null }); return }
       warteT = planen(() => { warteT = null; if (!lebt || bereit) return; setz({ taub: true, ...(A.ganz() && Object.keys(A.ganz().bloecke).length ? { neu: true } : {}) }) }, HOERT_NICHT_MS)
     },

@@ -7,8 +7,9 @@
 //        nr            numéro du passage (croissant : un numéro plus petit que le dernier reçu s'ignore)
 //        gelesen       instant de la lecture (ms) : l'heure du bandeau
 //        bloecke       SEULEMENT ce qui a changé : { d1?, d2?, d3? } ; d3 = { kern?, kom?, bew?, … } à fusionner clé par clé
-//        nichtGelesen  TOUT ce qui n'est pas lu en ce moment : [{ name, was: ['STUNDE'], grund, zuletzt }] ; zuletzt = instant de la
-//                      dernière bonne lecture encore montrée, ou null (rien à montrer : « nicht gelesen », jamais 0)
+//        nichtGelesen  TOUT ce qui n'est pas lu en ce moment, prêt à montrer (direkt/nichtGelesen.js) :
+//                      [{ teil, was, wo, kurz: 'nicht gelesen' | 'für dein Profil nicht sichtbar', satz, weil, zuletzt: 'TT.MM.JJJJ HH:MM' | null }]
+//                      le bloc déjà montré reste, avec cette heure ; zuletzt null = jamais lu : « nicht gelesen », jamais 0
 //    { …, art: 'stand', netz: 'live' | 'unterbrochen' | 'offline', seit, gelesen, liest }        (liest : un passage est en cours)
 //  Page → app
 //    { …, art: 'bereit', code }        la page est dessinée et écoute (l'hôte rend aussitôt « stand » puis le dernier passage entier)
