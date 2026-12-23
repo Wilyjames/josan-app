@@ -74,3 +74,15 @@ Tests : 8232 verts, 8 rouges avant la fusion de h99, les 8 rouges aussi sans ce 
 - 768 en sombre : 96 écrans regardés, lisibles.
 
 Tests : 4095 verts, 5 rouges, tous aussi rouges sur app-gesamt @ 493e00334e5 seul : `css-start-schirme`, `ma-karten-1222`, `n2-faden`, `hint-err-warn-paie` (2). Suite entière pas refaite.
+
+## Lot 6 : trois écrans ne sautent plus au téléphone
+
+`c4/css-spruenge-tel-1223` @ 99ea0224679 = `c4/app-css-buero-1223` @ b9c19b9046b + `c4/css-tout-1223` (lots 1 à 5) + ce lot.
+Saut mesuré à 390, cinq passages, avant → après : Kosten & Erlöse 0,77 → 0,01 ; Meine Aufgaben 0,30 → 0 ; Mein digitaler Zwilling 0,41 → 0,06. Pendant la lecture, un écran de place au plus reste réservé (8 secondes au plus pour la carte de Kosten & Erlöse).
+Vu à l'œil : les écrans chargés. L'image pendant le chargement n'a pas été prise.
+Reste, pas touché : « Heute » du Mitarbeiter 0,26 et les écrans à semaine 0,11 à 0,14, car c'est l'en-tête qui change de hauteur (ordre : on n'y touche pas) ; System-Health 0,28 (Administrator seulement).
+Tests : 5432 verts, 7 rouges, les 7 mêmes sur la branche de CSS-BUERO seule.
+
+## Quality Manager à 360
+
+`c4/qm-reste-1223` @ 8d7553b9e5e (remplace 8a97dc434f7). « 7 Rechnungen fehlen » dans le titre, « 7 ältere Wochen » devant le lieu, « 1 Fall » sur une ligne, bouton « Vorbereiten ». Image : `inventaire/css-1223/qm-360-rechnungen-fehlen.png` (texte exact posé dans une vraie ligne ; le monde inventé n'a pas ce cas, et les deux boutons du haut disent en vrai « Klären »). 1897 tests verts.

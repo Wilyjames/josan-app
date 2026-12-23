@@ -123,3 +123,22 @@ Réserve hors ligne du téléphone, mesurée sur un vrai build de cette tête : 
 
 Vus rouges sur ma branche, corrigés ailleurs : `ma-optionen-1219` (rouges-1, rouges-5), `d5-abdeckung` et `katalog-banc` (rouges-4). `dlohn-banc` : le relevé de paie a deux lignes de retard sur `lohn/abzugSperre.js` ; je n'y ai pas touché.
 À la fin de la réunion, dans l'ordre : `d1-registre.mjs`, `d1-nachlesen.mjs` (0 manque), `rassembler.mjs`, `recalage-par-motif.mjs --ecrire`, `kontrollen.mjs`, puis le catalogue.
+
+## Part 3/6 (CSS-BUERO, puis S5) : `c4/rouges-3-1223` @ 714847c598d, h98-konto 9b38214723a réuni
+Morceaux 17 à 24 sur 48, joués par S5 sur un arbre d'essai (h98-konto 4494228e4d4 + rouges 1 à 4) : **16 914 tests, 16 880 verts, 5 rouges, 29 sautés**, et un fichier qui ne démarrait pas. 5 fichiers rouges en tout, corrigés. Ce compte n'inclut pas les cinq bancs déjà réparés par CSS-BUERO. La part entière n'a pas été rejouée sur la tête finale.
+- `css-has-eben` (1) : **vrai défaut**, une règle `:has()` chère dans ma-shell.css faisait recalculer toute la page du Mitarbeiter ; réécrite, mêmes largeurs à 360, 768, 1440. Et « @supports » n'est pas une règle : version de P1.
+- `regles-ecran-app-1219` (1) : **vrai écart**, 2px dans zwillingNeu/kern/stil.css ; mis en rem. Venu avec la tête : le « h » d'un tracé SVG dans LageGruss.jsx était pris pour une heure ; le banc sait maintenant faire la différence.
+- `p095-f1-au-fehlt-entsperrt` (ne démarrait pas) : ouvrir l'AU ferme aussi sa cloche ; le banc le vérifie.
+- `cycles-scenes-1219` (2) : version de P1 reprise. `praefixliste` (1) : version de MA-2 reprise.
+- Reste de la part 1 : `blatt-layout` et `ouverture` : deux corrections du mot « Leitwerk » se contredisaient ; 84fbe525a86 n'en garde qu'une.
+
+## Part 3/6 (CSS-BUERO), arrêtée sur ordre : `c4/rouges-3-1223` @ 89d75ee0f87
+Joués : les morceaux 17, 18 et 19 sur 48 (696 fichiers), 5 rouges, tous des bancs dépassés, corrigés. **Pas joués : 20 à 24 sur 48.**
+
+| Banc | Cause | État |
+|---|---|---|
+| `css-start-schirme-1222` | lisait la valeur d'un attribut (« auditmappe.laedt ») comme une classe | corrigé |
+| `francais-sichtbar` | trois lignes connues ont changé d'un mot ; liste refaite par son outil, 3910 → 3897 | corrigé |
+| `keine-quelle-1221` | trois lignes de LAGE KLAR (d898b1f2907) pas reconnues | corrigé |
+| `autopilot-1214-interface` | cherchait `konfigSetzen` à un numéro de ligne fixe | corrigé |
+| `audit-1011-m11-ocr-dev` | `maVorrat()` prend une liste depuis 26548733537 | corrigé |

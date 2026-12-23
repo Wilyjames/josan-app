@@ -44,11 +44,18 @@ Mesures sur PostgreSQL 17.6 local, monde inventé, ouverture du Leitwerk relevé
 - Personne ne peut écraser le seul exemplaire, même depuis un ancien poste.
 - Retour : le script remet chaque fichier à l'octet et le vérifie. Le retour de la migration refuse tant qu'il reste un renvoi.
 
-**À savoir avant c) :**
-1. Une sauvegarde de la base ne contient alors plus ces fichiers. **Le stockage doit avoir sa propre sauvegarde d'abord.** Je n'ai pas vérifié s'il en a une.
-2. L'app avec ce lot doit être arrivée sur tous les postes : une version plus ancienne n'ouvre pas un fichier sorti.
-3. Le script a besoin du droit `session_replication_role` sur Supabase. Son essai à blanc le vérifie sans rien écrire.
-4. La place est réutilisée par la base ; le disque ne rétrécit pas tout de suite.
+**Deux étapes avant d'allumer `dateien:zeiger_1223` :**
+
+| Étape | Qui | Comment vérifier |
+|---|---|---|
+| **1. Sauvegarder le stockage.** La sauvegarde de nuit ne prend pas les fichiers du stockage (`docs/sicherung/WIEDERHERSTELLUNG.md`, ligne 91). Il faut une copie du casier `kv-dateien` hors de Supabase, refaite régulièrement | Le Chef choisit l'endroit ; COORD2 l'installe. **Rien n'est encore écrit pour cela** | 1. Autant de fichiers dans la copie que dans `kv-dateien`. 2. Cinq fichiers repris de la copie ont la même empreinte (sha256) que dans la base |
+| **2. L'app de ce lot sur tous les postes.** Une app plus ancienne n'ouvre pas un fichier sorti | COORD2, au déploiement | L'app se recharge seule : au démarrage, puis toutes les 5 minutes (`versionsWache.js`). Attendre 7 jours après la mise en ligne. Je n'ai trouvé aucune liste des versions par poste : c'est l'attente qui protège |
+
+Ensuite seulement : b) terminé et stable quelques jours, clé allumée, script à blanc, puis 20 fichiers, puis le reste.
+
+**À savoir aussi :**
+- Le script a besoin du droit `session_replication_role` sur Supabase. Son essai à blanc le vérifie sans rien écrire.
+- La place est réutilisée par la base ; le disque ne rétrécit pas tout de suite.
 
 ## 4. `planbar_medizinisch` : le délai dépassé pour Einsatzleitung et Lohn
 
@@ -77,20 +84,31 @@ Branche `c4/srv2-verlauf-brut-1223` (partie de h98, 7047c8bfa60), migration `202
 - Se pose avant ou après 520400 : même résultat, essayé dans les deux ordres.
 - Au plus 500 lignes par page, comme avant.
 
-### Ce que les profils voient dans le journal : à décider par le Chef
+### Question au Chef : qui voit les taux de paie dans le journal ?
 
-Rien n'est changé par cette migration.
+Le journal garde une ligne à chaque changement. Rien ne change avant la réponse du Chef.
 
-| | Aujourd'hui | Après, si le Chef dit oui |
+| | Aujourd'hui | Après, si oui |
 |---|---|---|
-| **Taux de paie communs** (Zuschläge, VMA, Lohn-Einstellungen) | Teamleitung et QM reçoivent l'ancien et le nouveau taux, sans avoir le droit de lire les Lohnsätze | La ligne reste (quoi, qui, quand) ; les taux deviennent « — ». Migration prête : `20261223520400` |
-| **Fiche d'une personne** (`mitarbeiter_geaendert`) sur un champ de paie | L'écran cache la valeur, mais le serveur l'envoie quand même à l'Einsatzleitung | Le serveur envoie « — » à qui n'a pas le droit de lire les Lohnsätze. Pas encore écrit |
+| **1. Quelqu'un change un taux de paie commun** (majoration de nuit, indemnité de repas) | Teamleitung et QM voient l'ancien taux et le nouveau taux. Ailleurs dans l'app, ils n'ont pas le droit de les voir | Ils voient qui a changé quoi, et quand. Le taux est remplacé par « — » |
+| **2. Quelqu'un change la paie sur la fiche d'une personne** | L'écran cache le montant à l'Einsatzleitung. Mais le serveur l'envoie quand même à l'appareil | Le serveur n'envoie plus le montant |
 
-Pour la deuxième ligne : dans l'app d'aujourd'hui, je n'ai trouvé aucun endroit qui écrit un champ de paie sous ce nom. Les champs trouvés sont le nom, l'anniversaire, l'entrée, l'adresse de départ, le téléphone, les congés et le contingent d'heures. D'anciennes lignes peuvent exister en production ; je ne l'ai pas vérifié.
+La Geschäftsführung et le Lohn gardent le droit de voir les taux.
 
-Le motif d'une ligne (texte libre) reste lisible, et les vieilles archives du journal ne sont pas filtrées.
+**Pour COORD2 :** ligne 1 = `20261223520400`, prête. Ligne 2 = pas encore écrite. Dans l'app d'aujourd'hui, je n'ai trouvé aucun endroit qui écrit un champ de paie dans `mitarbeiter_geaendert` ; d'anciennes lignes peuvent exister en production, je ne l'ai pas vérifié. Le motif d'une ligne (texte libre) reste lisible, et les vieilles archives du journal ne sont pas filtrées.
 
-## 6. Pas fait
+## 6. Tests voisins
+
+Chaque rouge est comparé à la même base sans la migration (636000, 638000 et 663000 : 5160b8b537e).
+
+| Migration | Branche, sha | Joué | Résultat |
+|---|---|---|---|
+| 636000, 638000 | `c4/srv2-leitwerk-1223` e26772d1c12 | 208 fichiers | 1 rouge vu seulement avec elles : un chronomètre (`netz-wortliste`, 554 ms pour 538 permis), sur une fonction non touchée ; à rejouer au calme |
+| 663000 | `c4/srv2-verlauf-brut-1223` 67db859a4a9 | 69 fichiers | aucun rouge neuf |
+| 639000 | `c4/srv2-planbar-medizin-1223` 7d5c86bb1c7 | 12 fichiers sur 36 | aucun rouge neuf ; reste en cours |
+| 637000 | `c4/srv2-dateien-zeiger-1223` d4964a5dece | 282 fichiers | en cours |
+
+## 7. Pas fait
 
 - Aucune mesure en production, ni staging, ni suite complète.
 - La réunion des petites lectures du Leitwerk est chez K7 (`planspiel_buendel_lesen_1223`).
