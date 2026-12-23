@@ -62,6 +62,8 @@ async function aufbauen() {
   vi.spyOn(console, "info").mockImplementation(() => {});
   const S = await import("../../storage.js");
   S.setDemo(false);
+  // 23.12.2026 : gelesene, leere Schalterkarte (alles AUS) ; ungelesen hält der planFolger an (planfolger-ohne-schalterkarte-1223.test.js)
+  (await import("../../../data/backendFlag.js"))._readFromFuerBank({});
   return S;
 }
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); vi.restoreAllMocks(); RPC.stand = null; });

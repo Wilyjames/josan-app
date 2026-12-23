@@ -75,6 +75,8 @@ async function laden({ demo }) {
   const S = await import("../lib/storage.js");
   S.setDemo(!!demo);
   if (!demo) window.storage = welt.host;
+  // 23.12.2026 : gelesene, leere Schalterkarte (alles AUS) ; ungelesen hält der planFolger an (planfolger-ohne-schalterkarte-1223.test.js)
+  (await import("../data/backendFlag.js"))._readFromFuerBank({});
   M = {
     S,
     R: await import("../lib/rechteSpeicher.js"),
