@@ -17,7 +17,7 @@ describe("gesprochen → geschrieben", () => {
     expect(s("wer is grad krank")).toBe("wer ist gerade krank");
     expect(s("wie viele leute hab ich heute draussen?")).toBe("Wer arbeitet heute?");
     expect(s("was steht morgen an")).toBe("Wer arbeitet morgen?");
-    expect(s("was kann ich diese woche abrechnen")).toBe("Was können wir diese woche abrechnen?");
+    expect(s("was kann ich diese woche abrechnen")).toBe("Welche Baustellen haben noch keine Rechnung?"); expect(s("wer hat noch nich bezahlt")).toBe("Welche Rechnungen sind überfällig?");
   });
   it("ein abgekürzter Ort wird nur ganz, wenn es genau einer sein kann", () => {
     expect(s("wer ist morgen in beispielh.")).toBe("wer ist morgen in Beispielhausen");

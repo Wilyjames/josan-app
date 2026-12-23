@@ -43,8 +43,8 @@ export const LN = {
       const kaesten = !ganz ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
       const zeile = (e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.lnStatus === "abgelehnt" ? ", abgelehnt" : ""}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ });
       if (!offen.length) return satz(`${z.wort}${ORT(x)}: Kein Leistungsnachweis ist offen.`, [], { ziel: LNZ, grenze });
-      const teile = lnZahlenSatz({ fehlen: fehlt.length, pruefen: im("pruefen").length, kommen: im("kommt").length, abgelehnt: ab.length }).replaceAll(" · ", ", ");
-      return satz(`${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} offen: ${teile}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), { ziel: LNZ, grenze });
+      const teile = lnZahlenSatz({ fehlen: fehlt.length, pruefen: im("pruefen").length, kommen: im("kommt").length, abgelehnt: ab.length }).replaceAll(" · ", ", ");   // la même phrase que l'écran, à voix haute : « 18 … sind offen, 6 davon fehlen (1 abgelehnt), 2 zu prüfen, 10 kommen noch »
+      return satz(`${z.wort}${ORT(x)}: ${fehlt.length ? `${zahlWort(offen.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} offen, ${teile.replace(/^(\S+) /, "$1 davon ")}` : teile.replace(/^0 [a-z]+/, "Kein Leistungsnachweis fehlt")}.${kaesten ? ` Zusammen betrifft das ${zahlWort(kaesten, "Baustelle", "Baustellen")}.` : ""}`, [...fehlt.filter((e) => !ab.includes(e)), ...ab].map(zeile), { ziel: LNZ, grenze });
     },
   },
   "ln-f2": {

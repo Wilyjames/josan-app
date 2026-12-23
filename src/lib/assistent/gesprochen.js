@@ -28,7 +28,9 @@ function ganz(kurz, namen) {
 /** Des tournures entières : la phrase de tous les jours → la question que la maison connaît. Le temps et les noms dits restent. */
 const ZEIT = "(?:heute|gerade|jetzt|morgen|übermorgen|diese woche|nächste woche|am \\S+)";
 const WENDUNGEN = [
-  [/^was kann ich(?= .*(?:abrechnen|in rechnung stellen|fakturieren)$)/i, "Was können wir"],   // die Rechnungen gehören der Firma, nicht der Person
+  [/^was (?:kann|darf|können|dürfen) (?:ich|wir)(?: .*)? (?:abrechnen|in rechnung stellen|fakturieren)$/i, "Welche Baustellen haben noch keine Rechnung"],
+  [/^wer hat (?:uns )?(?:noch )?(?:immer )?nicht (?:bezahlt|gezahlt|überwiesen)$/i, "Welche Rechnungen sind überfällig"],
+  [/^was (?:mach|mache|machen|tu|tue|tun) (?:ich|wir)(?: denn| dann| jetzt)?,? wenn (?:der |die |herr |frau )?(.+?) (ausfällt|fehlt|krank wird|krank ist|nicht kommt)$/i, "Was passiert, wenn $1 $2"],
   [/^wie viele (?:leute|mann|mitarbeiter|personen|kollegen)(?: (?:habe ich|haben wir|sind))?(.*?) (?:dr[ae]u(?:ss|ß)en|unterwegs|im einsatz|auf (?:dem )?bau|auf (?:der )?arbeit)(.*)$/i, "Wer arbeitet$1$2"],
   [new RegExp(`^was (?:steht|liegt|ist)( ${ZEIT})(?: noch)?(?: so)? an$`, "i"), "Wer arbeitet$1"],
   [new RegExp(`^was ist( ${ZEIT}) los$`, "i"), "Wer arbeitet$1"],
