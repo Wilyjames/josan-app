@@ -4,15 +4,16 @@
 //  instant ; donc, entre `beginn` et `ende` :
 //   ① la même demande ne part qu'une fois ; ② les lectures d'une clé d'app_state, ou de la porte kv_tabellen_lesen, faites au même moment partent en une seule demande, et une
 //     ligne déjà lue répond à toutes ses variantes (« seulement si la version a changé », « existe-t-elle ? ») comme le serveur l'aurait fait ;
-//   ④ les petites lectures rpc d'un même instant partent par douze en une demande (buendel.js) ; le serveur ne la connaît pas, la refuse ou tarde : chacune part seule ;
+//   ④ les petites lectures rpc d'un même instant partent par douze en une demande (buendel.js), aussi entre deux passages ;
 //   ③ à la première ouverture, ce que le moteur a l'habitude de demander (vorrat.gen.js, relevé) part tout de suite, avant même que les Teile soient chargés.
 //  Rien n'est deviné : une demande inconnue part telle quelle ; une réponse groupée qui échoue n'est pas interprétée, chacun redemande la sienne et reçoit SON erreur ;
 //  seule une réponse 2xx est gardée ; rien ne survit au passage. Clé de repli : planspiel:direkt_vorrat_aus_1223 = « an » → chaque demande part comme avant.
 // ============================================================
 import { einsetzen } from './vorratDatum.js'
-import { BUENDEL, BUENDEL_RUF, BUENDEL_MAX, BUENDEL_MS } from './buendel.js'
+import { AUS_SCHALTER, BUENDEL, buendelNeu } from './buendel.js'
 
-export const AUS_SCHALTER = 'planspiel:direkt_vorrat_aus_1223', SAMMEL_MS = 4, ZEILEN_MAX = 40, KV_MAX = 15, SPUREN = 20, ALT_MS = 120000
+export { AUS_SCHALTER }
+export const SAMMEL_MS = 4, ZEILEN_MAX = 40, KV_MAX = 15, SPUREN = 20, ALT_MS = 120000
 const SPALTEN = ['key', 'value', 'version', 'updated_at'], JSON_KOPF = { 'content-type': 'application/json; charset=utf-8' }
 const nenne = (k) => (/^[\w:.\-/#]+$/.test(k) ? k : `"${k.replace(/(["\\])/g, '\\$1')}"`)
 const liste = (t) => { const m = /^\((.*)\)$/s.exec(t); if (!m) return null; const aus = []; for (const x of m[1].matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)) aus.push(x[1] !== undefined ? x[1].replace(/\\(.)/g, '$1') : x[2]); return aus }
@@ -36,31 +37,17 @@ const kvFrage = (url, body) => {
 
 export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeout(f, ms), jetzt = () => Date.now() }) {
   let E = null; const Z = { gefragt: 0, netz: 0, vorab: 0, genutzt: 0 }
-  const netz = (u, i) => { Z.netz++; return hole(u, i) }
+  const B = buendelNeu({ hole: (u, i) => { Z.netz++; return hole(u, i) }, an, planen, sammelMs: SAMMEL_MS }), netz = B.fetch
   const neu = () => ({ am: jetzt(), antworten: new Map(), zeilen: new Map(), koepfe: new Map(), kv: new Map(), sammeln: null, vorab: false })
   // ——— ① une demande quelconque
   const lesbar = (u) => { try { return decodeURIComponent(u) } catch { return u } }
   const eine = (e, url, init, m) => {
     const k = kopfVon(init.headers), key = `${m} ${lesbar(url)} ${init.body || ''} ${JSON.stringify(k)}`; let a = e.antworten.get(key)
     if (!a) {
-      const allein = () => netz(url, { ...init, signal: undefined }), f = m === 'POST' && !ohneBuendel ? ruf(url, init, k) : null
-      a = (f ? mitBuendel(e, f, url, init).then((d) => (d ? new Response(d.t, { status: 200, headers: JSON_KOPF }) : spur(allein))) : allein()).then(async (r) => { const x = { text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }; if (!r.ok) e.antworten.delete(key); return x }, (x) => { e.antworten.delete(key); throw x })
+      a = netz(url, { ...init, signal: undefined }).then(async (r) => { const x = { text: await r.text(), status: r.status, statusText: r.statusText, headers: [...r.headers] }; if (!r.ok) e.antworten.delete(key); return x }, (x) => { e.antworten.delete(key); throw x })
       a.catch(() => {}); e.antworten.set(key, a)
     }
     return a.then((x) => new Response([204, 205, 304].includes(x.status) ? null : x.text, { status: x.status, statusText: x.statusText, headers: x.headers }))
-  }
-  // ——— ④ les petites lectures rpc : null = elle part seule et reçoit SA réponse, ou SON erreur
-  let ohneBuendel = false, frei = SPUREN; const warten = []
-  /** Après un paquet perdu, pas soixante demandes d'un coup : SPUREN à la fois. */
-  const spur = async (f) => { if (frei > 0) frei--; else await new Promise((ok) => warten.push(ok)); try { return await f() } finally { const n = warten.shift(); if (n) n(); else frei++ } }
-  const ruf = (url, init, k) => { const f = /\/rest\/v1\/rpc\/([a-z0-9_]+)$/.exec(url); if (!f || !BUENDEL.has(f[1]) || !einfach(k)) return null; try { const a = JSON.parse(init.body || '{}'); return a && typeof a === 'object' && !Array.isArray(a) ? { f: f[1], a } : null } catch { return null } }
-  const mitBuendel = (e, f, url, init) => new Promise((ok) => { if (!e.rufe) { const l = e.rufe = []; planen(() => { if (e.rufe === l) e.rufe = null; for (let i = 0; i < l.length; i += BUENDEL_MAX) buendelHolen(l.slice(i, i + BUENDEL_MAX)) }, SAMMEL_MS) } e.rufe.push({ f, ok, basis: url.slice(0, url.indexOf('/rest/v1/') + 9), headers: init.headers }) })
-  const buendelHolen = async (l) => {
-    const keiner = () => { for (const x of l) x.ok(null) }; if (l.length < 2 || ohneBuendel) return keiner(); const zeit = planen(keiner, BUENDEL_MS)
-    try {
-      const h = new Headers(l[0].headers); h.set('content-type', 'application/json'); h.set('accept', 'application/json'); const r = await netz(l[0].basis + 'rpc/' + BUENDEL_RUF, { method: 'POST', headers: h, body: JSON.stringify({ p_rufe: l.map((x) => x.f) }) }); if (r.status === 404) ohneBuendel = true   // la fonction n'est pas posée : on ne la redemande plus
-      const j = r.ok ? await r.json() : null; if (!Array.isArray(j) || j.length !== l.length) return keiner(); l.forEach((x, i) => x.ok(j[i] && j[i].ok === true ? { t: JSON.stringify(j[i].d ?? null) } : null))
-    } catch { keiner() } finally { if (zeit != null) clearTimeout(zeit) }
   }
   // ——— ② les demandes d'un même instant, réunies
   const sammle = (e, art, k, extra, url, init) => {
@@ -107,9 +94,9 @@ export function vorratNeu({ hole, an = () => true, planen = (f, ms) => setTimeou
     ende() { if (E && !E.vorab) E = null },
     /** ③ `rufe` : [[méthode, chemin, corps, accept]], `heute` : JJJJ-MM-TT, `profil`, `schicken(chemin, init)` : par le client, avec sa session. */
     async vorholen({ rufe = [], heute, profil, schicken, spuren = SPUREN }) {
-      if (!an()) return; const e = E = neu(); e.vorab = true; const klein = (r) => r[0] === 'POST' && !r[3] && BUENDEL.has(r[1].slice(r[1].lastIndexOf('/') + 1)), l = rufe.filter((r) => ohneBuendel || !klein(r))
+      if (!an()) return; const e = E = neu(); e.vorab = true; const klein = (r) => r[0] === 'POST' && !r[3] && BUENDEL.has(r[1].slice(r[1].lastIndexOf('/') + 1)), l = rufe.filter((r) => B.ohne() || !klein(r))
       const einer = async () => { for (let r = l.shift(); r; r = l.shift()) await los(r) }, los = async (r) => { if (E !== e) return; const [m, pfad, leib, accept] = r; Z.vorab++; await Promise.resolve().then(() => schicken(einsetzen(pfad, heute, profil), { method: m, headers: { ...(accept ? { accept } : {}), ...(leib ? { 'content-type': 'application/json' } : {}) }, ...(leib ? { body: einsetzen(leib, heute, profil) } : {}) })).catch(() => null) }
-      await Promise.all([...Array.from({ length: spuren }, einer), ...(ohneBuendel ? [] : rufe.filter(klein).map(los))])   // les petites toutes ensemble : elles ne font que quelques demandes
+      await Promise.all([...Array.from({ length: spuren }, einer), ...(B.ohne() ? [] : rufe.filter(klein).map(los))])   // les petites toutes ensemble : elles ne font que quelques demandes
     },
   }
 }

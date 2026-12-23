@@ -12,6 +12,8 @@ Verliehen wird nur, was diese Seite vollständig vom Server gelesen hat und was 
 Ändert jemand ein Recht, liest der Worker wie heute neu am Server.
 Kein Recht ändert sich: der Server prüft jede Lesung des Workers weiter selbst.
 
+**Auch im Planspiel** (K7): sein Worker bekam die Tabelle schon geliehen, las sie beim Öffnen aber trotzdem noch einmal ganz (drei Anfragen), weil sie aus dem Gerät stammen konnte. Mit `"an"` und derselben Bedingung (vollständig vom Server, gilt gerade) entfällt das. Sonst wie heute.
+
 **Reihenfolge**: App, dann Schlüssel. Keine Migration.
 
 **Rückweg**: Schlüssel entfernen, wirkt beim nächsten Öffnen.
