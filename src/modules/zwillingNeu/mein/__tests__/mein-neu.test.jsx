@@ -86,7 +86,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const k = [...LISTE.vorn, { ...LISTE.vorn[0], id: "mehr" }]; expect(bild({ liste: { ...LISTE, karten: k } })).toContain(`${LISTE.vorn.length} von ${k.length} Karten`);
   });
   it("ein anderer Bildschirm öffnet oben; ein Nein lässt die Seite, wo sie ist", () => {
-    const flaeche = { scrollTop: 900, scrollHeight: 2000, clientHeight: 700 }, el = { parentElement: flaeche }; vi.stubGlobal("document", { body: {}, scrollingElement: null }); vi.stubGlobal("getComputedStyle", () => ({ overflowY: "auto" }));
+    const flaeche = { scrollTop: 900, scrollHeight: 2000, clientHeight: 700, scrollTo({ top, behavior }) { if (behavior === "instant") this.scrollTop = top; } }, el = { parentElement: flaeche }; vi.stubGlobal("document", { body: {}, scrollingElement: null }); vi.stubGlobal("getComputedStyle", () => ({ overflowY: "auto" }));
     try { expect(obenDanach(el, () => "nicht_offen")).toBe("nicht_offen"); expect(flaeche.scrollTop).toBe(900); obenDanach(el, () => ""); expect(flaeche.scrollTop).toBe(0); } finally { vi.unstubAllGlobals(); }
   });
   it("Schlüssel AUS, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {

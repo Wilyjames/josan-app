@@ -12,7 +12,7 @@ import Auftraege from "./Auftraege.jsx";
 import Unklar from "./Unklar.jsx";
 import { Antwort, hier, Hinweis, Laedt, mitAntwort, Reihe, wo } from "./Reihe.jsx";
 import { zahl } from "./auftraege.js";
-import { flaecheVon, obenDanach } from "./rollen.js";
+import { flaecheVon, hoeheSetzen, obenDanach } from "./rollen.js";
 import "./mein.css";
 
 const L = (x) => (Array.isArray(x) ? x : []);
@@ -55,7 +55,7 @@ export default function MeinZwillingNeu({ liste, von = null, vorschlaege, getan,
     return Promise.resolve(dossier.hat(e)).then((ja) => (ja && wurzel.current ? hinein("dossier", e.id) : hin(ziel, e, ort)), () => hin(ziel, e, ort));
   };
   // le détail prend la place de l'écran, depuis le haut ; « Zurück » ramène à la carte d'où l'on vient
-  useLayoutEffect(() => { if (zurueck.current === null) return; const f = flaecheVon(wurzel.current); if (f) f.scrollTop = einzeln ? 0 : zurueck.current; if (!einzeln) zurueck.current = null; }, [einzeln]);
+  useLayoutEffect(() => { if (zurueck.current === null) return; hoeheSetzen(flaecheVon(wurzel.current), einzeln ? 0 : zurueck.current); if (!einzeln) zurueck.current = null; }, [einzeln]);
   const [alle, setAlle] = useState(false), [mehrOffen, setMehrOffen] = useState(false);
   // `karten` : la même liste, ce qui est à un autre et se répète en une ligne ; `vorlaeufig` sans carte : le premier calcul court, rien n'est encore sûr
   const eintraege = L(liste && liste.eintraege), karten = (liste && liste.karten) || eintraege, vorn = L(liste && liste.vorn), danach = L(liste && liste.danach), nicht = L(liste && liste.nichtGelesen), laedt = L(liste && liste.laedt), eilig = L(liste && liste.andere), zeig = alle ? karten : vorn, wartet = !!(liste && liste.vorlaeufig) && !zeig.length && karten.length > 0, neben = tt(jeProfil && !leitung ? "für dich" : "im ganzen Büro");
