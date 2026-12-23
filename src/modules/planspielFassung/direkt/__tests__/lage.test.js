@@ -1,8 +1,9 @@
 // La Lage d'un cas : sept réponses par sorte, dites même quand l'app ne les a pas ; ni montant, ni motif, ni mot médical ; la même au passage suivant.
 import { describe, it, expect } from 'vitest'
 import { lageWelt } from './_lageWelt.js'
-import { lageBauer, nurName, rein, WER, GRUND_VERDECKT } from '../faelle/lage.js'
+import { lageBauer, berufe, nurName, rein, WER, GRUND_VERDECKT } from '../faelle/lage.js'
 import { ohneAdresse } from '../ohneAdresse.js'
+import { ausfallAb } from '../faelle/hilfe.js'
 import { LAGE } from '../teile/faelle.js'
 import { restForm, ROLLE } from '../form/rest.js'
 import { d2Fuer } from '../form/ohneRecht.js'
@@ -59,7 +60,7 @@ describe('planspielFassung · direkt · Lage', () => {
   it('ohne Welt und ohne Fakten sagt sie weniger, nie etwas Falsches', async () => { const k = await lageWelt(); k.K.werte.delete('WO'); k.K.werte.delete('FAKT'); const l = je(await k.rechne()); expect(l['Niemand eingeteilt'].wen).toBe('3 Schichten'); expect(l['Rechnung fehlt'].quelle).not.toMatch(/bestätigt/) })
   it('auf der Seite: dieselben Felder, die Person als Platz, der Mensch von heute; für ein Profil ohne Beträge gleich', async () => {
     const k = await lageWelt(), r = await k.rechne(), S = seite(r, k), i = r.faelle.findIndex((f) => f.sorte === 'Antrag offen'); expect(S).toHaveLength(r.faelle.length); expect(S[i].lage).toMatchObject({ ursache: 'person:0', seit: 'gestellt am 20.12.2026', bisUm: '2026-12-25T06:00', wer: 'Verwaltung', dringend: 3 })
-    expect(seite(r, k, { vorgaenge: [], vertretung: { verwaltung: 'teamleiter' }, verdeckt: [] })[i].lage.wer).toBe('Teamleitung (für Verwaltung)'); expect(d2Fuer({ f: S, m: {} }, 'einsatzleiter').f.map((f) => f.lage)).toEqual(S.map((f) => f.lage)); expect(seite({ faelle: [{ id: 'x', titel: 'X' }] }, k)[0].lage).toBeNull()
+    expect(seite(r, k, { vorgaenge: [], vertretung: { verwaltung: 'teamleiter' }, verdeckt: [] })[i].lage.wer).toBe('Teamleitung (vertritt heute: Verwaltung)'); expect(d2Fuer({ f: S, m: {} }, 'einsatzleiter').f.map((f) => f.lage)).toEqual(S.map((f) => f.lage)); expect(seite({ faelle: [{ id: 'x', titel: 'X' }] }, k)[0].lage).toBeNull()
   })
   it('jedes Profil der Seite hat ein Wort', () => { expect(Object.keys(ROLLE).filter((p) => !WER[p] && p !== 'sakra')).toEqual([]) })
 })
@@ -87,6 +88,18 @@ describe('planspielFassung · direkt · Ordnung und Zahlen der Fälle', () => {
     const k = await lageWelt('2026-12-23', { vor: (w) => { for (const e of w.werte.VERLAUF.ereignisse) e.wer = 'max.probe@erfunden.example' } }); for (const f of k.K.werte.get('FAELLE_B').faelle) if (f.sorte === 'Aufgabe überfällig') f.blockGrund = 'erinnert am 20.12.2026 durch max.probe@erfunden.example.'
     const r = await k.rechne(); expect(JSON.stringify(r)).not.toMatch(/@/); expect(je(r)['Aufgabe überfällig'].warum).toBe('Blockiert gemeldet: erinnert am 20.12.2026 durch das Büro.')
     expect([ohneAdresse('von a.b@c.de, 10:00'), ohneAdresse('a@b.co'), ohneAdresse('3 @ Tor'), ohneAdresse(null)]).toEqual(['vom Büro, 10:00', 'das Büro', '3 @ Tor', null])
+  })
+  it('der Beruf statt des Codes, in jedem Feld jeder Lage', async () => {
+    expect([berufe('Nord: eine 200 HELFER fällt aus'), berufe('2 × 100 SI, 1 × 400 ATWS BED'), berufe('Nachweis für 250 BAE fehlt'), berufe('175 SA W und 150 SA'), berufe('Gleis 100 Süd'), berufe('999 XX')]).toEqual(['Nord: 1 × Helfer fällt aus', '2 × Sicherungsposten, 1 × ATWS-Bediener', 'Nachweis für Bahnerder fehlt', 'Sakra Weiche und Sakra', 'Gleis 100 Süd', '999 XX'])
+    const r = await (await lageWelt()).rechne(); expect(JSON.stringify(r.faelle.map((f) => f.lage))).not.toMatch(/\b(100 SI|150 SA|175 SA|200 HELFER|250 BAE|275 MO)\b/)
+  })
+  it('ohne vollständigen Plan sagt die Lage es, und nicht „12 möglich“; mehr als der Fall rettet kein Schritt', () => {
+    const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }), er = { geprueft: 24, moeglich: 12, personen: [{ person: 'Max', personId: 'm', stand: 'möglich', gruende: [] }] }
+    const l = b({ sorte: 'Stelle unbesetzt', titel: 'T', ersatz: er, optionen: [] }); expect(l.versucht).toBe('24 Personen geprüft, kein vollständiger Plan gefunden.'); expect(l.tun).toBe('Ersatz selbst suchen: Der Rechner findet keinen vollständigen Plan. 12 Personen dürften einspringen, das Team wird damit aber nicht vollständig')
+    expect(b({ sorte: 'Zusage abgelehnt', titel: 'T', stunden: 8, ersatz: er, optionen: [{ gerettet: 22.5, schritte: [{ personId: 'm' }] }] }).tun).toBe('Ersatz anfragen: Max, nichts steht dagegen')
+  })
+  it('der Antrag zählt nur die Schichten seiner Tage; außerhalb der Woche ist nichts betroffen', async () => {
+    const H = { ab: '2026-12-24', sonntag: '2026-12-27' }; expect(ausfallAb(H, 'p')).toEqual([{ art: 'ausfall', personId: 'p', von: '2026-12-24', bis: '2026-12-27' }]); expect(ausfallAb(H, 'p', '2026-12-25', '2026-12-26')[0]).toMatchObject({ von: '2026-12-25', bis: '2026-12-26' }); expect(ausfallAb(H, 'p', '2026-12-29')).toBeNull(); expect(ausfallAb(H, 'p', '2026-12-20', '2026-12-23')).toBeNull()
   })
   it('gerettet wird nur, was zum Fall gehört: schon vorher leere Schichten zählen nicht mit', () => {
     const b = lageBauer({ jetzt: Date.UTC(2026, 11, 23, 7), heute: '2026-12-23', sonntag: '2026-12-27' }); expect(b({ sorte: 'Zusage abgelehnt', titel: 'T', personId: 'x', ersatz: { geprueft: 1, moeglich: 1, personen: [{ person: 'Max', personId: 'm', stand: 'vorgeschlagen', gruende: [] }] }, optionen: [{ gerettet: 80, vorherOffen: 29, schritte: [{ personId: 'm' }] }] }).tun).toMatch(/rettet 51 Std\.$/)

@@ -7,6 +7,7 @@
 //  Jamais ici : un montant, un motif d'absence, un mot médical (`rein`). Le passage est déjà lu avec les droits du profil ; ceci s'ajoute.
 //  Heures : celle de Berlin. Aucune heure de lecture dans les textes : un passage qui ne trouve rien de neuf rend exactement la même Lage.
 // ============================================================
+import { FUNKTIONS_KATALOG } from '../../../../lib/funktionen.js'
 import { berlin } from '../kontext.js'
 import { treffpunktTeile } from '../../../../lib/treffpunkt.js'
 import { L, isoAusDe, komma, mz, slug, tagPlus } from './hilfe.js'
@@ -14,12 +15,18 @@ import { L, isoAusDe, komma, mz, slug, tagPlus } from './hilfe.js'
 /** Le profil de l'app, comme un humain le nomme. */
 export const WER = Object.freeze({ einsatzleiter: 'Einsatzleitung', fuhrpark: 'Fuhrpark', verwaltung: 'Verwaltung', lnb: 'Leistungsnachweis-Büro', unterkunft: 'Unterkunft', material: 'Materiallager', mitarbeiter: 'die Person selbst', teamleiter: 'Teamleitung', projektmanager: 'Projektleitung', master: 'Administrator', lohn: 'Lohnbüro', kraftstoff: 'Kraftstoff-Büro', fahrgemeinschaft: 'Fahrgemeinschaft', chefin: 'Geschäftsführung', statistiker: 'Controlling', qm: 'Qualitätsmanagement' })
 const PRIVAT = /krank|medizin|\barzt|ärztlich|attest|diagnos|schwanger|mutterschutz|elternzeit|\breha\b|unfall|urlaub|therap|operation|\bpflege/i, AU = /(^|[^\p{L}])AU(?![\p{L}])/u
+/** « 250 BAE » → « Bahnerder », « eine 100 SI » → « 1 × Sicherungsposten » : le code n'est que pour l'app. Le catalogue peut changer (Stammdaten) : relu à chaque fois. */
+export function berufe(t) {
+  if (!/\b\d{3} \p{Lu}/u.test(t)) return t
+  let x = t; for (const f of [...FUNKTIONS_KATALOG].sort((a, b) => b.kuerzel.length - a.kuerzel.length)) { const k = `${f.code} ${f.kuerzel}`; if (x.includes(k)) x = x.replace(new RegExp(`(\\bein(?:e|en|em|er)? )?${k.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(?![\\p{L}\\d])`, 'gu'), (m, ein) => `${ein ? '1 × ' : ''}${f.name}`) }
+  return x
+}
 export const GRUND_VERDECKT = 'Der Grund wird hier nicht gezeigt.'
 /** Une phrase sans montant ni motif privé ; `null` quand il ne reste rien. */
 export function rein(t) {
   const x = String(t ?? '').replace(/\s+/g, ' ').trim(); if (!x) return null
   if (PRIVAT.test(x) || AU.test(x)) return GRUND_VERDECKT
-  return /€|\bEuro\b|\bEUR\b/.test(x) ? null : x
+  return /€|\bEuro\b|\bEUR\b/.test(x) ? null : berufe(x)
 }
 /** L'Ansprechpartner est un contact du client : seulement pour les profils dont les écrans (Einsatzsteuerung, Leistungsnachweise) le montrent, et jamais son numéro ni son adresse. */
 export const KONTAKT_DARF = Object.freeze(['chefin', 'master', 'einsatzleiter', 'lnb'])
@@ -112,16 +119,18 @@ export function lageBauer({ jetzt, heute, sonntag, wk = null, welt = null, fakte
     const warum = letzter ? `${punkt(rein(letzter.text) || GRUND_VERDECKT)} Das war ${amTag(wann(letzter.t))}.` : !satz ? nein('warum') : platz && f.sorteId !== 'abwesend' ? `${punkt(satz)} ${nein('warum', 'Im Verlauf steht nicht, warum.')}` : punkt(satz)
 
     // tun : UN geste, le plus prêt : le remplaçant que le calcul propose, sinon la première option nommée, sinon le premier geste de l'app
-    const er = f.ersatz && f.ersatz.geprueft ? f.ersatz : null, p = S.ersatz && er ? L(er.personen).find((q) => q.person && q.stand === 'vorgeschlagen') || L(er.personen).find((q) => q.person) : null, op = L(f.optionen)[0] || null, hier = op ? op.gerettet - (op.vorherOffen || 0) : 0, hilft = hier > 0.04 && (!p || L(op.schritte).some((q) => q.personId === p.personId || L(q.personen).some((y) => y.personId === p.personId))) ? `, rettet ${komma(hier)} Std.` : ''
+    const er = f.ersatz && f.ersatz.geprueft ? f.ersatz : null, p = S.ersatz && er ? L(er.personen).find((q) => q.person && q.stand === 'vorgeschlagen') || L(er.personen).find((q) => q.person) : null, op = L(f.optionen)[0] || null, hier = op ? op.gerettet - (op.vorherOffen || 0) : 0, hilft = hier > 0.04 && !(typeof f.stunden === 'number' && f.stunden > 0 && hier > f.stunden + 0.05) && (!p || L(op.schritte).some((q) => q.personId === p.personId || L(q.personen).some((y) => y.personId === p.personId))) ? `, rettet ${komma(hier)} Std.` : ''
     let tun = S.tun ? S.tun(x) : null
-    if (tun) { /* la règle de la sorte le dit déjà */ } else if (p) { const g0 = rein(L(p.gruende)[0]), g = g0 === GRUND_VERDECKT ? 'die Verfügbarkeit' : g0; tun = `Ersatz anfragen: ${p.person}${p.funktion ? ` (${p.funktion})` : ''}${g ? `, noch zu klären: ${klein1(g).replace(/\.$/, '')}` : ', nichts steht dagegen'}${hilft}` }
+    const ohnePlan = S.ersatz && er && er.moeglich > 0 && !L(f.optionen).length   // des personnes peuvent venir, mais aucun plan complet n'existe : dit une seule fois, partout pareil
+    if (tun) { /* la règle de la sorte le dit déjà */ } else if (ohnePlan) tun = `Ersatz selbst suchen: Der Rechner findet keinen vollständigen Plan. ${mz(er.moeglich, 'Person dürfte', 'Personen dürften')} einspringen, das Team wird damit aber nicht vollständig`
+    else if (p) { const g0 = rein(L(p.gruende)[0]), g = g0 === GRUND_VERDECKT ? 'die Verfügbarkeit' : g0; tun = `Ersatz anfragen: ${p.person}${p.funktion ? ` (${berufe(p.funktion)})` : ''}${g ? `, noch zu klären: ${klein1(g).replace(/\.$/, '')}` : ', nichts steht dagegen'}${hilft}` }
     else if (S.ersatz && er && !er.moeglich) { const [g] = Object.entries(er.warumNicht || {}).sort((a, b) => b[1] - a[1])[0] || [], r = rein(g); tun = `Ersatz selbst suchen: von ${mz(er.geprueft, 'geprüfter Person', 'geprüften Personen')} passt niemand${r && r !== GRUND_VERDECKT ? `, meist: ${klein1(r).replace(/\.$/, '')}` : ''}` }
     else if (op && rein(op.titel) && !S.ersatz && !(S.eigen && geste)) tun = `${rein(op.titel)}${hilft}`
     else if (geste) tun = geste.name
     else { const j = L(f.ablauf && f.ablauf.schritte).find((q) => q.stand === 'jetzt'); tun = j ? j.titel : nein('tun') }
 
     // versucht : ce que l'historique et le calcul savent déjà
-    const v = [...ev].reverse().find((e) => VERSUCH.test(e.text)), vs = [v && rein(v.text) !== GRUND_VERDECKT && rein(v.text) ? `${rein(v.text)}, ${wann(v.t)}${v.wer ? (v.wer === 'Zwilling' ? ', durch den Zwilling' : `, durch ${v.wer}`) : ''}` : null, S.ersatz && er ? `${mz(er.geprueft, 'Person', 'Personen')} geprüft, ${er.moeglich ? `${er.moeglich} möglich` : 'keine möglich'}` : null].filter(Boolean)
+    const v = [...ev].reverse().find((e) => VERSUCH.test(e.text)), vs = [v && rein(v.text) !== GRUND_VERDECKT && rein(v.text) ? `${rein(v.text)}, ${wann(v.t)}${v.wer ? (v.wer === 'Zwilling' ? ', durch den Zwilling' : `, durch ${v.wer}`) : ''}` : null, S.ersatz && er ? `${mz(er.geprueft, 'Person', 'Personen')} geprüft, ${ohnePlan ? 'kein vollständiger Plan gefunden' : er.moeglich ? `${er.moeglich} möglich` : 'keine möglich'}` : null].filter(Boolean)
 
     // vorort : où et chez qui se présente l'équipe, pour la Schicht qui compte (en cours, sinon la prochaine)
     const e0 = laeuft || kommt, tagP = e0 && plan ? plan(...e0.engagementId.split('|').slice(-2).map(Number)) : null, tp = tagP && treffpunktTeile(tagP.tp), treff = tp && (tp.text ? rein(tp.text) : tp.url ? 'Karte im Plan' : null)
