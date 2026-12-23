@@ -487,11 +487,11 @@
    "tranches": [
     [
      1,
-     84,
+     88,
      "Aperçu avant accord (18-H2) : bezahltNichtVomKonto, urlaubGenehmigungVorschau (mêmes jours ouvrés, déjà réservés, fériés, borne d'année que urlaubVerbuchen ; Rest vorher/nachher, dans le négatif, sans compte, déjà réservé), vorschauZeile et genehmigungDetails (texte selon istUrlaubAnrechenbar). Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     85,
+     89,
      130,
      "P103 (clé abwesenheit:auswirkungen_urlaub, AUS = texte d'avant au bit près) : les conséquences d'abord ; stornoDetails ; urlaubKontoZiel (urlaubverw sinon abwesenheiten sinon rien, selon les vues du rôle). Pur."
     ]

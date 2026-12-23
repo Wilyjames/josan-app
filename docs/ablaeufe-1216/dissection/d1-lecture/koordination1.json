@@ -71,11 +71,11 @@
         ],
         [
           400,
-          592,
+          595,
           "Fin des boutons de Zeile : « Schließen », « Dossier öffnen » (onDossier, seulement si l'hôte le fournit) ; montage SchliessBox/DelegierBox. Écran Entscheidungsfeld : props (onAufgabe, onEntscheidungSchliessen, onFadenEroeffnen, onDossier, toast, startFilter), états filter/offenBox/busy/fehler, liste = entscheidungenFuer(profil, welt), zaehlerUnvollstaendig, sources de recherche, compteurs, filtres visibles, sichtbar, abteilungen, melden, oeffnen (onGoto). aufgabeAnlegen : refuse sans porte, construit uebernahmeAufgabe, besitzerRolle = rôle délégué, refuse un fait déjà porté par une tâche ouverte, clientRequestId = vorgangsSchluessel, puis ÉCRITURE onAufgabe(entwurf, e) l.587 (= ko.todoSpeichern chez GfCockpit). Remarque : startFilter « qualitaet » est accepté même pour un profil qui ne voit pas ce filtre (test sur FILTER, pas filterSichtbar). · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
         ],
         [
-          593,
+          596,
           789,
           "Suite aufgabeAnlegen : détecte une tâche déjà née (autre besitzer ou createdAt antérieur), puis logEreignis l.606 (domaene koordination, aktion entscheidung_delegiert/uebernommen, best-effort S140-2), ouverture du fil de chat onFadenEroeffnen l.621 si délégué (échec = message, la tâche reste). schliessen : motif obligatoire, ÉCRITURE onEntscheidungSchliessen l.656 (= koordinationRepository.entscheidungSchliessen, qui trace lui-même). Rendu : SucheKopf, en-tête « Entscheidungen » + ⓘ, barre de filtres avec compteurs, erreurs, avertissement todos non lus, avertissement sources muettes (schalterAn QUELLE_LABEL_SCHALTER), état vide honnête, liste des Zeile, pied « Vollzugriff » pour KOORD_UEBER. Profils : vue entscheidungen (chefin, teamleiter, qm, master…) ; droit d'écriture jugé à la porte todo/koordination. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
         ]

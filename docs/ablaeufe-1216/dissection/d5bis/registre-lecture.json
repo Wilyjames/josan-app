@@ -1164,16 +1164,16 @@
     ],
     [
      152,
-     282,
+     286,
      "Rest der Praefixliste inkl. zwilling:q1_regelschleife, zwilling:sim_absicht, zwilling:netz_reiter; LEGACY_PREFIXE; diagnoseDaten(q) baut aus geladenen Quellen das Datenobjekt (Schluessel, Schichten ueber weekEinsaetzeGemerkt mit WeakMap-Cache, Meldungen, Kosten, Rollen, Aktionen, Divergenz); syncFehlerAusJournal filtert Journal auf sync/409/conflict. Kein Schreiben, kein Ereignis, keine Stufe; Diagnose wird nur bei Bildschirmoeffnung berechnet. · Nachgelesen 19.12d (Diff seit 884df560b8): #284 PLANSPIEL FIL : préfixe localStorage « ps1215:seit-blick: » ajouté à la liste admise (une clé par profil, heure et ids du Verlauf déjà vus). Liste seule, aucune écriture neuve ici. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     283,
-     419,
+     287,
+     423,
      "Importe statistik/logic, roles DISPO_ALLOW, kontenFehler; kostenFuerDiagnose (Baustelle leer nur bei Wirkung direkt), kontenLeseHinweis (Text bei 403 von admin-accounts), rollenFuerDiagnose (nur role disposition), referenzenFuerDiagnose (Fahrzeug-Halter und offene Zuordnungen). Rein lesende Aufbereitung, kein Profil schreibt."
     ],
     [
-     420,
+     424,
      556,
      "meldungenFuerDiagnose (state:notifv2 global), gueltigeZieleFuerDiagnose (dispo, ma:*, dispo:<rolle>, ma:id, konto:id), aktionenFuerDiagnose liest Gate-Sweep-Register AUDIT-Kontrolle, aktionenQuelleFuerDiagnose, divergenzFuerDiagnose waehlt aelteste offene Divergenzmarke mit Berliner Tag und deutscher Grundtext-Uebersetzung. Keine Schreibgeste, kein autonomer Ablauf: Diagnose erkennt Befunde, loest aber kein Signal und keinen Ablauf aus."
     ]
@@ -3984,11 +3984,11 @@
    "tranches": [
     [
      1,
-     95,
+     96,
      "Gemeinsame Premium-Bausteine: ZpStil (Stylesheet einmal in head), FORM-Symbole je Status, ZwillingZeichen, ZpStatus, ZpKarte, ZpKopf/ZpHeld (wert null -> nicht gemessen, nie 0), ZpZahlen/ZpZahl (mit ZeilenKnopf unter hfTexteAn), ZpBalken. Keine Daten, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     96,
+     97,
      209,
      "ZpKette (klickbare oder statische Glieder), ZpUmschalter, ZpAktion, ZpErst, ZpListe/ZpZeile, ZpAbschnitt, ZpRuhig, ZpLeer, ZpFehler (Erneut laden), ZpChips/ZpChip/ZpFuss/ZpMeldung, Zp-Rahmen. Reine Darstellung, kein Stufen- oder Ablaufbezug. · Lignes réancrées le 23.12 (diff depuis c16644083630dd21ca39d02d3e0e4b8f676bfe55) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ]
@@ -7409,11 +7409,11 @@
     ],
     [
      63,
-     124,
+     125,
      "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     125,
+     126,
      238,
      "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ]

@@ -24,6 +24,7 @@ const SRC = path.resolve(process.cwd(), "src");
 
 function jsx(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    if (e.name.startsWith(".")) return [];   // une copie de passage posée par un autre banc, déjà repartie quand on l'ouvre
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : jsx(f);
     return e.name.endsWith(".jsx") ? [f] : [];

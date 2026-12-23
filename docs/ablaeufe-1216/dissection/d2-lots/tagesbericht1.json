@@ -41,11 +41,16 @@
     ],
     [
      302,
-     304,
+     302,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     303,
+     305,
      "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis 725577be7f3dafb90d11cf21228db9d2c6d53bc0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     305,
+     306,
      327,
      "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche."
     ]

@@ -23859,8 +23859,8 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorratAlsAufgabe",
-     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:118",
-     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:165",
+     "geste": "src/modules/tagesbericht/components/WochenVorrat.jsx:119",
+     "schirm": "src/modules/tagesbericht/components/WochenVorrat.jsx:166",
      "rechtZeile": "src/modules/koordination/repository.js:250",
      "ausloeser": {
       "art": "klick"
@@ -23870,7 +23870,7 @@
        "art": "texte",
        "typ": "« Aufgabe angelegt. » ; la ligne dit ensuite « Aufgabe läuft »",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:128"
+       "beleg": "src/modules/tagesbericht/components/WochenVorrat.jsx:129"
       }
      ],
      "quelle": "D2"
@@ -38641,8 +38641,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAnlegen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:349",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:637",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:354",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:644",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38684,8 +38684,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAufgabeVerknuepfen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:714",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:712",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:721",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:719",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -38721,8 +38721,8 @@
       "master"
      ],
      "gesteId": "statistik.befundAbschliessen",
-     "geste": "src/modules/statistik/components/Wirtschaft.jsx:741",
-     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:734",
+     "geste": "src/modules/statistik/components/Wirtschaft.jsx:748",
+     "schirm": "src/modules/statistik/components/Wirtschaft.jsx:741",
      "rechtZeile": "src/lib/roles.js:1374",
      "ausloeser": {
       "art": "klick"
@@ -40975,8 +40975,8 @@
       "master"
      ],
      "gesteId": "chat.faktFadenSenden",
-     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
-     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:622",
+     "geste": "src/modules/koordination/components/Entscheidungsfeld.jsx:625",
+     "schirm": "src/modules/koordination/components/Entscheidungsfeld.jsx:625",
      "rechtZeile": "src/modules/chat/faktFaden.js:89",
      "ausloeser": {
       "art": "klick"
@@ -43909,7 +43909,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.antragStellen",
      "geste": "src/modules/antraege/repository.js:415",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:468",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:469",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43948,7 +43948,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschZurueckziehen",
      "geste": "src/modules/antraege/repository.js:1085",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:557",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:558",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -43999,7 +43999,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.tauschKollegeAntwort",
      "geste": "src/modules/antraege/repository.js:479",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:482",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:483",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44393,7 +44393,7 @@
      "profil": "mitarbeiter",
      "gesteId": "antraege.checkinBuchen",
      "geste": "src/modules/antraege/repository.js:1603",
-     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:460",
+     "schirm": "src/modules/antraege/components/MaSonstigeAntraege.jsx:461",
      "rechtZeile": "src/modules/antraege/repository.js:1823",
      "ausloeser": {
       "art": "klick"
@@ -44689,7 +44689,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.nachmelden",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:25",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:399",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:410",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"
@@ -44730,7 +44730,7 @@
      "profil": "mitarbeiter",
      "gesteId": "zeitMeldung.reklamieren",
      "geste": "src/modules/zeitMeldung/ZeitMeldung.jsx:53",
-     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:400",
+     "schirm": "src/modules/maDesign2/stunden/Stunden.jsx:411",
      "rechtZeile": "src/legacy/App.jsx:20011",
      "ausloeser": {
       "art": "klick"

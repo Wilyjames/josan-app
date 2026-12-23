@@ -11,6 +11,7 @@
 //  Paie : jamais lue (wache stricte locale, sans attrape).
 // ============================================================
 import { describe, it, expect, afterEach, vi } from "vitest";
+vi.setConfig({ testTimeout: 60000 });   // 23.12 : le premier import des cinq écrans dure 17 s seul (mesuré) ; à côté de la suite, 20 s ne suffisaient plus. Le délai, pas la mesure
 
 const KEY = "fix:dossier_audit_3_1219";
 const LIB = "../../lib/dossierAudit3_1219.js";

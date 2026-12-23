@@ -656,11 +656,11 @@
    "tranches": [
     [
      1,
-     72,
+     74,
      "Sous smart.morgen_abend : morgenAusKompass range le Kompass déjà jugé par les lectures du matin du poste (MORGEN_JE_PROFIL), « zuerst » = première lecture avec tâche, sinon tâche la plus haute ; non lu → gelesen false. Pur. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     73,
+     75,
      101,
      "lageMorgenAbend : à partir de 16 h, abendBericht + abendSaetze sur l'Auftragsbuch de la Lage et le Kompass ; AUS → null. Pur, aucune écriture."
     ]
@@ -831,11 +831,11 @@
     ],
     [
      301,
-     542,
+     533,
      "DossierSchirm : non lu / clos, garde de lien (smart:dossier_link_sicht), tête du fait, Ursprung, Folgen, Kette, Beteiligte, Abschluss (« se ferme sur un fait »), Aufschub, Verlauf, VerbundenKnopf. Aucune écriture hors des gestes. · Lignes réancrées le 23.12 (diff depuis 493e00334e5) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     543,
+     534,
      567,
      "dossierLinkGesperrt (clé smart:dossier_link_sicht, dossierSichtbar) et DossierGesperrt. Garde d'affichage."
     ]
@@ -2614,7 +2614,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1668)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1669)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -2673,7 +2673,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1669 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -2706,7 +2706,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1640 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1641 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -2766,7 +2766,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1668) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1669) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -2777,7 +2777,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1668 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1669 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",

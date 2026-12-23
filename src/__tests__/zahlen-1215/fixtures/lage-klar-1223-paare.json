@@ -1,0 +1,81 @@
+{
+ "grund": "LAGE KLAR (d898b1f2907, 23.12.2026, sans clé, défaut signalé par le Chef) : « nicht gemessen » devient une valeur et sa raison, liste courte au téléphone, « Nichts zu öffnen » ne se lit plus sous une tuile sans suite. Paires [aujourd'hui, avant], chacune trouvée EXACTEMENT une fois.",
+ "paare": [
+  [
+   "@container zp (max-width:35rem){.zkk .zp-glied:not(:first-child)::after{top:calc(1.25rem - .3rem);right:calc(50% + .9375rem);width:.5rem;height:.6rem}.zkk .zp-glied[data-stand=warn]::after{right:calc(50% + 1.25rem)}.zkk-pfeile{display:none}.zkk-offen-zahl{display:block}}\n.zkk-tel{display:none;margin:.5rem 0 0;padding:0;list-style:none}\n.zkk-tel>li{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;padding:.35rem 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);color:var(--tx-body)}\n.zkk-tel b{color:var(--tinte);font-variant-numeric:tabular-nums;white-space:nowrap}\n@container zp (max-width:35rem){.zkk-tel{display:block}}\n.zkk-klar{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none;min-width:0}\n.zkk-klar>li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .75rem;padding:.6rem .75rem;border:1px solid var(--linie-weich);border-radius:.75rem;font-size:var(--fs-sm);line-height:1.45;color:var(--tx-body)}\n.zkk-klar>li>span{flex:1 1 18rem;min-width:0}\n.zkk-leer{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte)}\n.zkk-detail{min-width:0}\n",
+   "@container zp (max-width:35rem){.zkk .zp-glied:not(:first-child)::after{top:calc(1.25rem - .3rem);right:calc(50% + .9375rem);width:.5rem;height:.6rem}.zkk .zp-glied[data-stand=warn]::after{right:calc(50% + 1.25rem)}.zkk-pfeile{display:none}.zkk-offen-zahl{display:block}}\n.zkk-detail{min-width:0}\n"
+  ],
+  [
+   "<li class=\"zkk-pfeil\" data-von=\"5\" data-nach=\"6\" data-ton=\"leer\" style=\"grid-column:10 / 12\">456 Std. warten auf die Freigabe</li>",
+   "<li class=\"zkk-pfeil\" data-von=\"5\" data-nach=\"6\" data-ton=\"leer\" style=\"grid-column:10 / 12\"></li>"
+  ],
+  [
+   "<li class=\"zp-glied\" data-stand=\"ungemessen\" data-glied=\"freigegeben\"><button type=\"button\" aria-pressed=\"false\" aria-label=\"6. Freigegeben: 0 Std. · 456 Std. warten auf die Freigabe\"><span class=\"zp-knoten\">",
+   "<li class=\"zp-glied\" data-stand=\"ungemessen\" data-glied=\"freigegeben\"><button type=\"button\" aria-pressed=\"false\" aria-label=\"6. Freigegeben: nicht gemessen\"><span class=\"zp-knoten\">"
+  ],
+  [
+   "Freigegeben</span><span class=\"zp-glied-gross\">0 Std.</span></button>",
+   "Freigegeben</span><span class=\"zp-glied-gross\" data-ungemessen=\"\">nicht gemessen</span></button>"
+  ],
+  [
+   "</p><ol class=\"zkk-tel\" aria-hidden=\"true\"><li><span>1. Beauftragt</span><b>563,2 Std.</b></li><li><span>2. Geplant</span><b>563,2 Std.</b></li><li><span>3. Bestätigt</span><b>496 Std.</b></li><li><span>4. Durchgeführt</span><b>280 Std.</b></li><li><span>5. Nachgewiesen</span><b>72 Std.</b></li><li><span>6. Freigegeben</span><b>0 Std.</b></li><li><span>7. Bilanz</span><b>0 Std.</b></li></ol></div>",
+   "</p></div>"
+  ],
+  [
+   "</div><ul class=\"zkk-klar\" data-anker=\"zwilling.leitstand.kette.klar\"><li data-glied=\"freigegeben\" data-grund=\"wartet\"><span><b>Freigegeben:</b> 456 Std. aus beendeten Schichten warten auf die Freigabe. Die Arbeitszeiten werden nach dem Leistungsnachweis geprüft und freigegeben. Das macht das Lohnbüro.</span></li></ul></section>",
+   "</div></section>"
+  ],
+  [
+   "nichts blockiert</small></button></li>",
+   "nichts blockiert</small><i aria-hidden=\"true\">Nichts zu öffnen</i></button></li>"
+  ],
+  [
+   "kein offener Sonderfall</small></button></li>",
+   "kein offener Sonderfall</small><i aria-hidden=\"true\">Nichts zu öffnen</i></button></li>"
+  ],
+  [
+   ".zq1b-text{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));line-height:1.45;color:var(--tbd-body,var(--tx-body))}\n.zq1b-grund{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tbd-s2,8px) var(--tbd-s3,12px);min-width:0}\n.zq1b-grund>p{flex:1 1 20rem;min-width:0}\n.zq1b-knopf{min-height:2.375rem;padding:0 var(--tbd-s4,16px);border:1px solid var(--tbd-line,var(--linie));border-radius:999rem;background:var(--tbd-card,var(--flaeche));color:var(--tbd-ink,var(--tinte));font:inherit;font-size:var(--tbd-t-sm,var(--fs-sm));font-weight:600;cursor:pointer}\n@media(pointer:coarse){.zq1b-knopf{min-height:2.75rem}}\n.zq1b-leer{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-muted,var(--tx-muted))}\n",
+   ".zq1b-text{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));line-height:1.45;color:var(--tbd-body,var(--tx-body))}\n.zq1b-leer{margin:0;font-size:var(--tbd-t-sm,var(--fs-sm));color:var(--tbd-muted,var(--tx-muted))}\n"
+  ],
+  [
+   " · 563,2 von 563,2 Std · KW 50</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li><li class=\"zkr4-feu\" data-feu=\"rot\" data-glied=\"bestaetigt\" title=\"unter Soll\">",
+   " · 563,2 von 563,2 Std · KW 50</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li><li class=\"zkr4-feu\" data-feu=\"rot\" data-glied=\"bestaetigt\" title=\"unter Soll\">"
+  ],
+  [
+   " · 496 von 563,2 Std · KW 50</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li><li class=\"zkr4-feu\" data-feu=\"rot\" data-glied=\"durchgefuehrt\" title=\"unter Soll\">",
+   " · 496 von 563,2 Std · KW 50</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li><li class=\"zkr4-feu\" data-feu=\"rot\" data-glied=\"durchgefuehrt\" title=\"unter Soll\">"
+  ],
+  [
+   " · 280 von 563,2 Std · KW 50 · 176 Std. noch nicht erfasst</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li><li class=\"zkr4-feu\" data-feu=\"gruen\" data-glied=\"nachgewiesen\" title=\"im Soll\">",
+   " · 280 von 563,2 Std · KW 50 · 176 Std. noch nicht erfasst</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li><li class=\"zkr4-feu\" data-feu=\"gruen\" data-glied=\"nachgewiesen\" title=\"im Soll\">"
+  ],
+  [
+   " · 72 von 563,2 Std · KW 50 · 384 Std. noch nicht erfasst</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li><li class=\"zkr4-feu\" data-feu=\"gruen\" data-glied=\"bilanz\" title=\"im Soll\">",
+   " · 72 von 563,2 Std · KW 50 · 384 Std. noch nicht erfasst</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li><li class=\"zkr4-feu\" data-feu=\"gruen\" data-glied=\"bilanz\" title=\"im Soll\">"
+  ],
+  [
+   " · 0 von 563,2 Std · KW 50 · 456 Std. noch nicht erfasst</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li></ul>",
+   " · 0 von 563,2 Std · KW 50 · 456 Std. noch nicht erfasst</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li></ul>"
+  ],
+  [
+   "<small></small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — noch keine Zahlen\" aria-label=\"Nichts zu öffnen — noch keine Zahlen\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li><li data-totzeit=\"ln\" data-beobachter=\"\">",
+   "<small></small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — noch keine Zahlen\" aria-label=\"Nichts zu öffnen — noch keine Zahlen\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li><li data-totzeit=\"ln\" data-beobachter=\"\">"
+  ],
+  [
+   " · noch keine erledigt · 40 warten noch</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li><li data-totzeit=\"ruecklauf\">",
+   " · noch keine erledigt · 40 warten noch</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li><li data-totzeit=\"ruecklauf\">"
+  ],
+  [
+   "<small></small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — noch keine Zahlen\" aria-label=\"Nichts zu öffnen — noch keine Zahlen\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li></ul>",
+   "<small></small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — noch keine Zahlen\" aria-label=\"Nichts zu öffnen — noch keine Zahlen\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li></ul>"
+  ],
+  [
+   "Durchführung auf diesem Gerät nicht geladen · mindestens so viel laut Leistungsnachweisen · höchstens 965 Stunden (bestätigt)</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li><li data-beobachter-glied=\"5\" data-methode=\"keine\">",
+   "Durchführung auf diesem Gerät nicht geladen · mindestens so viel laut Leistungsnachweisen · höchstens 965 Stunden (bestätigt)</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li><li data-beobachter-glied=\"5\" data-methode=\"keine\">"
+  ],
+  [
+   "gemessen 472 Stunden · die Wartezeit ist noch nicht bekannt — ohne sie keine Schätzung</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"></i></button></li></ul>",
+   "gemessen 472 Stunden · die Wartezeit ist noch nicht bekannt — ohne sie keine Schätzung</small><button type=\"button\" class=\"hf-zeile-knopf\" data-geste=\"kachel-oeffnen\" title=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" aria-label=\"Nichts zu öffnen — dieses Modul ist nicht in deinem Menü\" disabled=\"\"><i aria-hidden=\"true\"><span>Nichts zu öffnen</span></i></button></li></ul>"
+  ]
+ ]
+}
