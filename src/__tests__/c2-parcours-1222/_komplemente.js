@@ -89,7 +89,7 @@ export const PARCOURS_KOMPLEMENTE = Object.freeze({
   "src/modules/zwillingRegler/leitstandPremium/LeitstandPremium.jsx": Object.freeze([
     // A3 (23.12) : la source tombée se dit, la phrase d'avant sinon
     Object.freeze([' import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";', ""]),
-    Object.freeze(['tt(leerSatz("Noch keine beauftragte Stunde gemessen.", QUELLE.plan))', 'tt("Noch keine beauftragte Stunde gemessen.")']),
+    Object.freeze(['tt(leerSatz("Noch keine Schicht ist zu Ende.", QUELLE.plan))', 'tt("Noch keine Schicht ist zu Ende.")']),
     Object.freeze(['tt(leerSatz("Noch kein Verlust zu verteilen."))', 'tt("Noch kein Verlust zu verteilen.")']),
     // Z4 23.12 : les Fälle pas encore lus ne se disent plus « keine » / « alle in Ordnung »
     Object.freeze([`titel={tt(faelle == null ? "Die Fälle sind nicht gelesen — keine Ausnahme wird geschätzt." : "Keine Ausnahme mit Handlung offen")}`, `titel={tt("Keine Ausnahme mit Handlung offen")}`]),

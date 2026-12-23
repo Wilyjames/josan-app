@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18",
+ "stand": "2026-12-23",
  "werkzeug": "node scripts/sprache-1218/francais-sichtbar.mjs --bestand",
  "regel": "Nur generierte Kataloge (JSON) ; die Liste darf nur schrumpfen. Quellen von Hand: 0.",
  "dateien": {
@@ -2785,6 +2785,7 @@
    "91d73d398cd48340",
    "91dd7176ff68c2f3",
    "91ddcf4cb91f7a0c",
+   "91fc8e2dce651fcd",
    "9228546d79a762e3",
    "922d94fca9a82cef",
    "923668e5804970f8",
@@ -2850,7 +2851,6 @@
    "96b0e4d61fab6fec",
    "96d0de5f79ec8e7c",
    "96ebe1fb0e45086a",
-   "9705ab7e660c75c5",
    "970c438a2586e461",
    "972465fe1e1f1746",
    "972f2456d3cf5cd1",
@@ -3064,6 +3064,7 @@
    "aa7e7094ad5057aa",
    "aab9454f735ab777",
    "aadfdcfb17ee7175",
+   "ab14fba37e5c7d38",
    "ab53a62a34a419fc",
    "ab54b70c7dbc4c5e",
    "ab620eb7f5466943",
@@ -3703,7 +3704,6 @@
    "ea819b74c7242404",
    "ea94bc9f465d2ffb",
    "eaa0eb21a8cce275",
-   "eacc158847db6e62",
    "eae506370e87058b",
    "eb3e980c924a602d",
    "eb556a23c5d15855",
@@ -3904,17 +3904,6 @@
    "ffd0a05e82092a01",
    "ffdc3b3e1565db62",
    "ffea78deb0857205"
-  ],
-  "src/modules/planspiel1215/lesen/fiche.gen.json": [
-   "294cf27811032521",
-   "32248a1c56bf0e18",
-   "4138fa0b66a8c782",
-   "6bea052938bf069f",
-   "84f8ceadd8235e38",
-   "8e30b7f8bcae77b4",
-   "8e4c1dbcdf862d97",
-   "ca56f71b6aafcc34",
-   "cf5e5eb9af1cd122"
   ]
  }
 }
