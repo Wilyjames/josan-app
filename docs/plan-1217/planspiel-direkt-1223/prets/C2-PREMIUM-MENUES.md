@@ -65,3 +65,35 @@ Images : `menues-5-raeume.jpg`, `menues-6-raeume-telefon.jpg` (avant à gauche, 
 
 ## Pour SEITE : la ville disparaissait quand on ouvre le menu de gauche (1440)
 Ouvert, `#leiste` passe en `position:fixed` et sort de la grille ; la tête et `#flaeche` glissent alors dans sa colonne étroite. Le remède est de fixer leur place : `#rahmen.menue>header{grid-column:2;grid-row:1}` et `#rahmen.menue>#flaeche{grid-column:2;grid-row:2}`. Il est dans `stil-zz2-menues.css`, section 10. Si ta nouvelle barre reste dans la grille, enlève ces deux lignes. `leiste.js` est à toi, je n'y touche pas.
+
+## Troisième lot : la carte de chaque chose
+`seite/dingkarte.js`, `seite/stil-zz7-dingkarte.css`, épreuve `test-33-dingkarte.mjs`. Images : `karten-1-gross.jpg`, `karten-2-telefon.jpg` (avant à gauche, après à droite).
+
+La même Schicht existe dans plusieurs maisons, et chacune en sait un morceau. La carte les réunit. Elle dit dans l'ordre : une phrase sur maintenant ou la suite ; ce qui bloque, la suite si personne n'agit, qui et la Frist ; les lignes utiles ; les Handgriffe ; ce qui n'est pas lu, avec le geste pour le compléter ; la source. L'ancienne carte entière reste derrière « Alles dazu ».
+
+| Carte | Ce qu'elle dit maintenant | Pas encore dans la donnée |
+|---|---|---|
+| Person | maintenant, ensuite, Zusage, départ au plus tard, la semaine en sept cases, heures, véhicule, lit, Nachweise à voir, Anträge, Tankbelege | heures du contrat |
+| Baustelle | équipe d'aujourd'hui et de demain avec Zusage, places vides, prochain début, trajet, LN, Rechnung, Material, Projekt | point de rendez-vous et interlocuteur |
+| Schicht | qui, fonction, Zusage, départ au plus tard, véhicule, conditions qui manquent, LN | point de rendez-vous et interlocuteur, Unterkunft |
+| Fahrzeug | qui conduit, prochaine Fahrt, TÜV, Versicherung, Panne, Werkstatt | kilomètres, défauts notés |
+| Dokument, Beleg, Antrag, Bett, Projekt, LN | la personne, la Baustelle, la Schicht touchée, les dates, ce qui manque | fonction qui demande le papier ; station et détour ; raison du lit ; numéro d'attribution |
+
+Décisions :
+1. La carte ouverte passe **au-dessus** du résumé de la maison. Avant, à 1440, elle s'ouvrait hors de la vue.
+2. Toucher un nom ouvre sa carte, « Zurück zu … » ramène au même endroit (douze pas en mémoire).
+3. Les Nachweise d'une personne : Geschäftsführung, Administrator, Verwaltung, Einsatzleitung, QM. Les autres profils lisent « Dein Profil sieht sie nicht ». Cette liste est mon choix, à confirmer. Elle vaut pour l'affichage de la carte ; « ce que la page reçoit » se règle côté app.
+4. « Arbeitet gerade laut Plan » : la page connaît le plan, pas l'arrivée réelle.
+5. Les Meldungen, Abläufe et coûts sans personne ni Baustelle gardent leur ancienne carte.
+
+Contrôlé : toutes les cartes se construisent sans ligne vide ni lien mort ; Schichten et heures de la semaine égales à celles de l'app pour les 22 personnes qui en ont ; aller et retour ; moins de 5 ms par carte.
+
+## Champs demandés à C2-STUFE4 (par ordre d'utilité)
+1. Par Schicht, pas seulement par cas : `treffpunkt`, `kontakt` (nom seul, selon le droit).
+2. Par personne : heures du contrat par semaine ; par Schicht, sa Zusage (ja / nein / offen) quand il y a plusieurs personnes.
+3. Par Schicht : heure d'arrivée réelle (`ma_checkin_status`).
+4. Par Fahrzeug : dernier kilométrage avec sa date, défauts de la dernière remise.
+5. Par Nachweis : la fonction qui le demande. Par lit : la raison du besoin. Par Beleg : station, détour et raison. Par Projekt : numéro d'attribution et Maßnahme.
+
+## Règle de la maison
+Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de boutons que le doigt fait glisser.

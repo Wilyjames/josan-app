@@ -11,20 +11,20 @@ const MEN = (() => {
     const r = k.getBoundingClientRect(), b = f.offsetWidth, oben = r.bottom + 8, links = Math.max(12, Math.min(innerWidth - b - 12, r.right - b));
     f.style.cssText = `margin:0;inset:${Math.round(oben)}px auto auto ${Math.round(links)}px;max-height:${Math.round(innerHeight - oben - 16)}px;transform-origin:${Math.round(r.left + r.width / 2 - links)}px 0`;
   }
-  /* Verzeichnis links (Telefon: eine Auswahl): springt zum Abschnitt und zeigt, wo man ist */
+  /* Verzeichnis links (Telefon: eine Reihe, die der Finger schiebt): springt zum Abschnitt und zeigt, wo man ist */
   function verzeichnis(f) {
     const l = [...f.querySelectorAll(':scope > h3.grp')]; if (l.length < 4) return;
     const leib = document.createElement('div'), v = document.createElement('div'); leib.className = 'fleib'; v.className = 'flist';
     [...f.children].slice(1).forEach(e => leib.append(e)); l.forEach((e, i) => { e.dataset.absatz = i; });
-    v.innerHTML = klein() ? `<select aria-label="Zum Abschnitt springen">${l.map((e, i) => `<option value="${i}">${e.textContent}</option>`).join('')}</select>` : l.map((e, i) => `<button data-do="absatz:${i}"${i ? '' : ' class="an"'}>${e.textContent}</button>`).join('');
-    f.append(v, leib); if (klein()) v.firstChild.addEventListener('change', e => springe(+e.target.value));
+    v.innerHTML = l.map((e, i) => `<button data-do="absatz:${i}"${i ? '' : ' class="an"'}>${e.textContent}</button>`).join('');
+    v.setAttribute('role', 'group'); v.setAttribute('aria-label', 'Zum Abschnitt springen'); f.append(v, leib);
   }
   const kopfHoch = f => (f.querySelector('.fkopf') || { offsetHeight: 0 }).offsetHeight + (klein() ? 60 : 8);
   function springe(i) { const f = $('fenster'), e = f.querySelector(`[data-absatz="${i}"]`); if (e) f.scrollTo({ top: e.offsetTop - kopfHoch(f), behavior: S.ruhig ? 'auto' : 'smooth' }); }
   function wo() {
     const f = $('fenster'), v = f.querySelector('.flist'); f.classList.toggle('gerollt', f.scrollTop > 4); if (!v) return;
     const l = [...f.querySelectorAll('[data-absatz]')], y = f.scrollTop + kopfHoch(f) + 24, ende = f.scrollTop + f.clientHeight >= f.scrollHeight - 4; let n = 0; l.forEach((e, i) => { if (e.offsetTop <= y) n = i; }); if (ende) n = Math.max(n, l.length - 1);
-    const s = v.querySelector('select'); if (s) s.value = n; else [...v.children].forEach((b, i) => { if (b.classList.toggle('an', i === n)) { if (b.offsetTop < v.scrollTop) v.scrollTop = b.offsetTop; else if (b.offsetTop + b.offsetHeight > v.scrollTop + v.clientHeight) v.scrollTop = b.offsetTop + b.offsetHeight - v.clientHeight; } });
+    [...v.children].forEach((b, i) => { if (b.classList.toggle('an', i === n)) { b.setAttribute('aria-current', 'true'); if (klein()) { const x = b.offsetLeft - (v.clientWidth - b.offsetWidth) / 2; if (Math.abs(v.scrollLeft - x) > 4) v.scrollLeft = x; } else if (b.offsetTop < v.scrollTop) v.scrollTop = b.offsetTop; else if (b.offsetTop + b.offsetHeight > v.scrollTop + v.clientHeight) v.scrollTop = b.offsetTop + b.offsetHeight - v.clientHeight; } else b.removeAttribute('aria-current'); });
   }
   function ort(f, art) { ART = art; f.className = art.split(':')[0]; f.style.cssText = ''; if (art === 'breit') verzeichnis(f); lege(f); }
   /* Ebenen: auf, zu, und der Fokus kehrt zum Knopf zurück */

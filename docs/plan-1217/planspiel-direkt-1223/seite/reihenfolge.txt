@@ -73,6 +73,7 @@ gesten.js
 zeit-neu.js
 vergangen.js
 faktdaten.js
+dingkarte.js
 teile/c6-legende.js
 teile/d1-fenster.js
 teile/d2-befehl.js
