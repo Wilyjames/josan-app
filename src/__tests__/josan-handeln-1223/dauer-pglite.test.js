@@ -54,7 +54,7 @@ describe("clé AN", () => {
     expect((await tom("josan_dauer_lage")).vorbereitungen[0].verpasst).toBe(0);
   });
   it("chacun chez soi : ni Eva, ni anon, ni un compte inactif", async () => {
-    expect(await rpcAls(db, "eva")("josan_dauer_lage")).toEqual({ auftraege: [], vorbereitungen: [] });
+    expect(await rpcAls(db, "eva")("josan_dauer_lage")).toEqual({ auftraege: [], vorbereitungen: [], wachen: [] });
     expect(await code(rpcAls(db, null)("josan_dauer_lage"))).toBe("42501");
     expect(await code(rpcAls(db, "alt")("josan_dauer_lage"))).toBe("42501");
   });
