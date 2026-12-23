@@ -96,7 +96,7 @@ export function V2Ausfuehrung({ dienste = ECHTE_DIENSTE, karte = undefined, adre
   useEffect(() => { lesen(); }, []);   // eslint-disable-line react-hooks/exhaustive-deps
   const tun = async (f, gut) => {
     setLaeuft(true);
-    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: r && r.grund === "vergeben" ? INZWISCHEN_GEAENDERT : r && r.grund === "kein_recht" ? NUR_BUERO : "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }   // RACCORD C1 §2 : « vergeben » n'existe que clé fix:vernetzung_rueckgaengig_1218 AN
+    try { const r = await f(); setMeldung(r && r.lief ? { fehler: false, text: gut } : { fehler: true, text: r && r.grund === "vergeben" ? INZWISCHEN_GEAENDERT : r && r.grund === "kein_recht" ? NUR_BUERO : r && r.text ? r.text : "Nicht ausgeführt — bitte erneut versuchen." }); setFrage(null); await lesen(); }   // RACCORD C1 §2 : « vergeben » n'existe que clé fix:vernetzung_rueckgaengig_1218 AN
     finally { setLaeuft(false); }
   };
   const zurueck = async (d) => {
