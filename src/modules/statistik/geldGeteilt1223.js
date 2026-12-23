@@ -5,9 +5,18 @@ import { useEffect, useState } from "react";
 import { merkPlaetze } from "../../lib/merkPlaetze1223.js";
 import { inSchritten } from "../../lib/inSchritten1223.js";
 import { appTempoAn } from "../../lib/appTempo1223.js";
+import { buildGeldSchritte } from "../../lib/geld.js";
+import { schichtRechnungKarte } from "../ln/erloesSchicht.js";
 
 /** Entrées : [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, erloesSchicht (lecture brute)] */
 export const geldPlatz = merkPlaetze(2);
+/** Le même `buildGeld` que les écrans, en étapes ; le résultat va dans `geldPlatz` et sort. */
+export function* geldSchritte(eingaben) {
+  if (geldPlatz.hat(eingaben)) return geldPlatz(eingaben, null);
+  const [data, fin, fuelwk, rechnreg, ist, befund, lohnZaehlt, schicht] = eingaben;
+  const geld = yield* buildGeldSchritte(data, fin, { fuelwk, rechnreg, ist, befund, lohnZaehlt, schichtRechnung: schichtRechnungKarte(schicht), planGemerkt: true });
+  return geldPlatz(eingaben, () => geld);
+}
 /** Entrées : celles de `geldPlatz`, puis les champs de `st` que le calcul lit, les sources, l'agrégat, la période et son jour. */
 export const jahrPlatz = merkPlaetze(2);
 export const stTeile = (st) => { const s = st || {}; return [s.alleKosten, s.zuordnungen, s.einstellungen, s.echterKraftstoff, s.fahrzeugPlan]; };

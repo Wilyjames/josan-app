@@ -8,8 +8,17 @@
 .zn-mehr{min-width:0}
 .zn-mehr>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:600;color:var(--zn-blau);cursor:pointer}
 .zn-mehr>div{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding-top:.25rem}
-@container zn (min-width:64rem){.zn-zwei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;align-items:start}}
-@container zn (max-width:63.99rem){.zn-zwei{display:contents}}
+/* Sous la liste : une ligne fermée par partie, son nombre à droite (ordre du Chef, 23.12, 19:40). */
+.zn-fach{display:flex;flex-direction:column;min-width:0;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche)}
+.zn-zu{padding:0 .75rem}
+.zn-zu+.zn-zu{border-top:1px solid var(--zn-linie)}
+.zn-zu>summary{justify-content:space-between;gap:.75rem;list-style:none;color:var(--zn-tinte)}
+.zn-zu>summary::-webkit-details-marker{display:none}
+.zn-zu>summary>span{min-width:0;overflow-wrap:anywhere}
+.zn-zu>summary>small{flex:0 0 auto;max-width:55%;margin-left:auto;font-size:var(--fs-sm);font-weight:500;color:var(--zn-leise);text-align:right}
+.zn-zu>summary::after{content:"›";color:var(--zn-leise);transition:transform .15s}
+.zn-zu[open]>summary::after{transform:rotate(90deg)}
+.zn-zu>div{padding-bottom:.75rem}
 /* Le bouton « Bisherige Ansicht » (la ville d'hier, einstieg/Direkt.jsx) passe sous l'écran : la première chose utile vient avant. Rien n'est retiré. */
 .ps1215-tor:has(>.zn-wurzel){display:flex;flex-direction:column}
 .ps1215-tor:has(>.zn-wurzel)>[data-anker="planspiel-1215.fassung"]{order:9;margin:1rem 0 0!important}
@@ -27,31 +36,27 @@
 .zn[data-schirm=ma] .zn-knopf.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf)}
 .zn-zwischen{margin:.25rem 0 0;font-size:var(--fs-sm);font-weight:600;color:var(--zn-leise)}
 /* Le bouton rond de Josan flotte en bas à droite du téléphone : les boutons larges lui laissent la place. */
-@container zn (max-width:34rem){.zn[data-schirm=mein] :is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
+@container zn (max-width:34rem){.zn[data-schirm=mein] li:is(.zn-karte,.zn-gruppe)>.zn-knopf{width:calc(100% - 3.25rem)}}
 .zn-wurzel{min-width:0}
 .zn[hidden]{display:none}
-.zn-unklar{grid-template-columns:minmax(0,1fr)}
 .zn-paar{display:flex;flex-wrap:wrap;gap:.5rem}
 .zn-link.zn-inline{align-self:auto}
 .zn-antwort{list-style:none;scroll-margin:5.5rem 0;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);font-weight:600}
 .zn-reihen>.zn-antwort{border:0;border-radius:0;background:none}
 .zn-reihen>.zn-antwort+.zn-reihe,.zn-reihen>.zn-reihe+.zn-antwort{border-top:1px solid var(--zn-linie)}
 @container zn (max-width:34rem){.zn-reihe:has(>.zn-paar){grid-template-columns:minmax(0,1fr)}}
-/* la place d'une carte qui arrive : la hauteur d'une carte ordinaire, sans texte (« wird geladen » est dit dessous) */
-.zn-platz{min-height:9.9rem;border-style:dashed;opacity:.45}
-@container zn (max-width:34rem){.zn-platz{min-height:13rem}}
 /* PREMIUM (ordre du Chef, 23.12.2026) : une ligne fine, de l'air, un seul niveau de surface, un seul bouton plein. Cinq tailles : titre, sous-titre, texte, détail, grand nombre. */
 .zn[data-schirm=mein]{--zn-karte:var(--zn-flaeche);--zn-schatten:none;gap:1.5rem;padding:1.5rem}
 .zn[data-schirm=mein] .zn-abschnitt{gap:.75rem}
-.zn[data-schirm=mein] .zn-karte::before{width:.125rem}
+
 .zn[data-schirm=mein] .zn-hinweis:not(.zn-antwort){padding:0;border:0;border-radius:0}
 .zn[data-schirm=mein] .zn-knopf{border-radius:.75rem}
 .zn[data-schirm=mein] .zn-knopf:not([data-art=haupt]){background:none}
 .zn-lage{display:flex;flex-direction:column;gap:.75rem;min-width:0}
-.zn-lage-satz{margin:0;font-size:var(--fs-lg);line-height:1.4;color:var(--zn-tinte);overflow-wrap:anywhere}
+.zn-lage-satz{margin:0;font-size:var(--fs-md);line-height:1.4;color:var(--zn-tinte);overflow-wrap:anywhere}
 .zn-stufen{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:1px;overflow:hidden;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-linie)}
-.zn-stufe{display:flex;flex-direction:column;align-items:flex-start;gap:.125rem;min-height:3.5rem;min-width:0;padding:.625rem .875rem;border:0;background:var(--zn-flaeche);color:var(--zn-leise);font:inherit;font-size:var(--fs-sm);line-height:1.35;text-align:left;cursor:pointer}
-.zn-stufe b{font-size:var(--fs-2xl);font-weight:600;line-height:1.2;color:var(--zn-tinte)}
+.zn-stufe{display:flex;align-items:center;gap:.5rem;min-height:2.75rem;min-width:0;padding:.375rem .625rem;border:0;background:var(--zn-flaeche);color:var(--zn-leise);font:inherit;font-size:var(--fs-sm);line-height:1.35;text-align:left;cursor:pointer}
+.zn-stufe b{font-size:var(--fs-lg);font-weight:600;line-height:1.2;color:var(--zn-tinte)}
 .zn-stufe[data-stufe=jetzt] b{color:var(--zn-rot)}
 .zn-stufe:hover,.zn-stufe[aria-pressed=true]{background:var(--zn-kasten);color:var(--zn-tinte)}
 .zn .zn-stufe:focus-visible{outline-offset:-.1875rem}
@@ -62,3 +67,23 @@
 .zn-suche input{width:100%;min-height:2.75rem;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:var(--fs-md)}
 @media(max-width:40rem){.zn[data-schirm=mein]{padding:1rem}.zn-stufen{grid-template-columns:repeat(2,minmax(0,1fr))}.zn-stufe:last-child:nth-child(odd){grid-column:1/-1}}
 @container zn (max-width:34rem){.zn-reihe[data-lohn]{grid-template-columns:minmax(0,1fr)}.zn-reihe[data-lohn]>.zn-knopf{justify-self:start}}
+/* la place d'une ligne qui arrive : sa hauteur, sans texte (« wird geladen » est dit dessous) */
+.zn-platz{border-style:dashed;opacity:.45}
+.zn-zeile.zn-unklar{display:block;padding:0 .625rem}
+.zn-unklar>details[open]{display:flex;flex-direction:column;gap:.25rem;padding-bottom:.625rem}
+.zn-unklar summary{display:flex;align-items:center;min-height:3.125rem;list-style:none;font-size:var(--fs-sm);line-height:1.3;color:var(--zn-leise);cursor:pointer}
+.zn-unklar summary::-webkit-details-marker{display:none}
+.zn-unklar summary>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.zn-unklar>details[open]>summary>span{-webkit-line-clamp:none}
+.zn-unklar summary strong{font-weight:620;color:var(--zn-tinte)}
+/* trois lignes serrées dans la même hauteur : le délai, écrit après le titre, reste toujours lisible */
+.zn[data-schirm=ma] .zn-zeile-text{padding:.0625rem 0;line-height:1.2}
+.zn[data-schirm=ma] .zn-zeile-text>span{-webkit-line-clamp:3}
+/* La page du Mitarbeiter : une ligne par chose ; ce qui informe seulement, fermé tout en bas. */
+.zn-reihe.zn-kurz{grid-template-columns:minmax(0,1fr);min-height:2.75rem;padding:.25rem .625rem;font-size:var(--fs-sm);line-height:1.3;color:var(--zn-leise)}
+.zn-kurz strong{display:inline;font-size:inherit;color:var(--zn-tinte)}
+.zn-unten{display:flex;flex-direction:column;min-width:0;border-top:1px solid var(--zn-linie)}
+.zn-unten>.zn-mehr+.zn-mehr{border-top:1px solid var(--zn-linie)}
+.zn-unten>.zn-mehr>summary>small{margin-inline-start:auto;font-size:var(--fs-sm);font-weight:400;color:var(--zn-leise)}
+/* au téléphone, « 164 offen · 5 von 21 Zeilen » passe sous le titre au lieu de le serrer */
+.zn[data-schirm=mein] [data-anker="zn.jetzt"]>h3{flex-wrap:wrap;gap:.125rem .75rem}

@@ -134,7 +134,7 @@ const roh = {
       // Chaque constat sous son code ÉCRIT EN CLAIR : le balayage K-1676 et le
       // gate-sweep lisent les codes là où ils sont émis ; un code passé par
       // variable leur serait invisible.
-      const b = { akteur: "Josan", rolle: profil || null, ref: ev.dossierId, details: { beobachtet: true } };
+      const b = { akteur: "Josan", rolle: profil || null, ref: ev.dossierId, details: { beobachtet: true, nr: (r.liste.find((x) => x && x.id === ev.dossierId) || {}).nr } };
       if (ev.aktion === "dossier_fakt_geaendert") await spure({ aktion: "dossier_fakt_geaendert", ...b });
       else if (ev.aktion === "dossier_loesung_festgestellt") await spure({ aktion: "dossier_loesung_festgestellt", ...b });
       else if (ev.aktion === "dossier_fakt_wieder_da") await spure({ aktion: "dossier_fakt_wieder_da", ...b });
@@ -167,7 +167,7 @@ const roh = {
         abdruck: faktAbdruck(d.fakt || {}) });
     } catch (e) { await sSet(DOSSIER_KEY, alt); return tuerRefus(e); }
     await spure({ aktion: "dossier_aufgeschoben", akteur: wer, rolle, ref: id, grund: clean(grund),
-      vorher: d.stand, nachher: DOSSIER_STAND.AUFGESCHOBEN, details: { faktId: d.faktId, bis } });
+      vorher: d.stand, nachher: DOSSIER_STAND.AUFGESCHOBEN, details: { faktId: d.faktId, bis, nr: d.nr } });
     return probe;
   },
 
@@ -189,7 +189,7 @@ const roh = {
     }
     await sSet(DOSSIER_KEY, probe.liste);
     await spure({ aktion: "dossier_entschieden", akteur: wer, rolle, ref: id, grund: clean(text),
-      vorher: d.stand, nachher: probe.dossier.stand, details: { faktId: d.faktId, erledigen: !!erledigen } });
+      vorher: d.stand, nachher: probe.dossier.stand, details: { faktId: d.faktId, erledigen: !!erledigen, nr: d.nr } });
     // Fermer prévient déjà le responsable par la Koordination ; une décision
     // qui ne ferme pas le prévient ici.
     if (!erledigen) await besitzerMelden(probe.dossier, { titel: "Entscheidung im Dossier",
@@ -208,7 +208,7 @@ const roh = {
     await sSet(DOSSIER_KEY, r.liste);
     await spure({ aktion: "dossier_loesung_bestaetigt", akteur: wer, rolle, ref: id, grund: clean(text) || null,
       vorher: d.stand, nachher: DOSSIER_STAND.ERLEDIGT,
-      details: { faktId: d.faktId, festgestelltAm: d.loesung ? d.loesung.festgestelltAm : null } });
+      details: { faktId: d.faktId, festgestelltAm: d.loesung ? d.loesung.festgestelltAm : null, nr: d.nr } });
     await besitzerMelden(r.dossier, { titel: "Dossier erledigt",
       text: `${clean(d.fakt && d.fakt.text)}: Lösung bestätigt (${clean(wer)})` });
     return r;
@@ -251,7 +251,7 @@ const roh = {
     }
     await sSet(DOSSIER_KEY, probe.liste);
     await spure({ aktion: "dossier_wieder_geoeffnet", akteur: wer, rolle, ref: id, grund: clean(grund),
-      vorher: d.stand, nachher: DOSSIER_STAND.OFFEN, details: { faktId: d.faktId } });
+      vorher: d.stand, nachher: DOSSIER_STAND.OFFEN, details: { faktId: d.faktId, nr: d.nr } });
     return probe;
   },
 
@@ -272,7 +272,7 @@ const roh = {
     } catch (e) { return tuerRefus(e); }
     await sSet(DOSSIER_KEY, probe.liste);
     await spure({ aktion: "dossier_weitergegeben", akteur: wer, rolle, ref: id, grund: clean(notiz) || null,
-      nachher: clean(anLabel) || clean(an), details: { faktId: d.faktId, an: clean(an) } });
+      nachher: clean(anLabel) || clean(an), details: { faktId: d.faktId, an: clean(an), nr: d.nr } });
     return probe;
   },
 

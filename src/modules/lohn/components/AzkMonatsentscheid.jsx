@@ -18,7 +18,7 @@ import { geldLinie } from "../../../lib/lohn.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { AZK_EINSTELLUNGEN_QK, AZK_AUSZAHLUNG_KETTE_QK, azkAuszahlungKetteLesen, azkEinstellungenLesen } from "../useAzkAuszahlung.js";
 import { azkEinstellungenRepository } from "../azkEinstellungen.js";
-import { azkEntscheidUebersicht } from "../azkAuszahlungMonat.js";
+import { azkEntscheidImLauf, azkEntscheidUebersicht } from "../azkAuszahlungMonat.js"; import { entscheidPlatz } from "../lohnGeteilt1223.js"; import { useInSchritten } from "../../statistik/geldGeteilt1223.js";
 import { ENTSCHEID_TEXT, monatVerschieben, azkVorschlagText } from "../azkMonatsentscheidRegel.js";
 
 const h = (x) => `${(Math.round((+x || 0) * 100) / 100).toLocaleString("de-DE")} h`;
@@ -53,10 +53,10 @@ function Wahl({ id, ent, vorschlag, optionen, max, darf, onWahl, testid }) {
 export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund = null, darf = false, monatZu = false, toast }) {
   const einstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: azkEinstellungenLesen });
   const ketteQ = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, queryFn: azkAuszahlungKetteLesen });
-  const zeilen = useMemo(() => (einstQ.data === undefined || ketteQ.data === undefined ? [] : azkEntscheidUebersicht({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund,
-    azkEinstellungen: Array.isArray(einstQ.data) ? einstQ.data : [], azkKorrekturen: (ketteQ.data && ketteQ.data.azkKorrekturen) || [], merk: (ketteQ.data && ketteQ.data.merk) || {} })),
-  [monat, sd, einsaetze, kategorienJeMaFuer, ist, befund, einstQ.data, ketteQ.data]);
-  if (!zeilen.length) return null;
+  const [gezeigt, setGezeigt] = useState(false), gelesen = einstQ.data !== undefined && ketteQ.data !== undefined, eingaben = [monat, sd, einsaetze, kategorienJeMaFuer, ist, befund, einstQ.data, ketteQ.data], frage = () => ({ monat, sd, einsaetze, kategorienJeMaFuer, ist, befund,
+    azkEinstellungen: Array.isArray(einstQ.data) ? einstQ.data : [], azkKorrekturen: (ketteQ.data && ketteQ.data.azkKorrekturen) || [], merk: (ketteQ.data && ketteQ.data.merk) || {} }), da = useInSchritten(gelesen && !gezeigt, entscheidPlatz, eingaben, () => azkEntscheidImLauf(frage())), zeilen = useMemo(() => (gelesen && da ? entscheidPlatz(eingaben, () => azkEntscheidUebersicht(frage())) : []),   // 23.12 (C2) : la première fois en étapes ; après un Entscheid, tout de suite, comme avant
+  [monat, sd, einsaetze, kategorienJeMaFuer, ist, befund, einstQ.data, ketteQ.data, gelesen, da]); if (gelesen && da && !gezeigt) setGezeigt(true); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!da) return <div className="hint no-print" role="status" aria-busy="true">{tt("Wird gerechnet …")}</div>; if (!zeilen.length) return null;
   const schreiben = darf && !monatZu;
   const vormonat = monatVerschieben(monat, -1), folgemonat = monatVerschieben(monat, 1);
   const speichern = async (z, wirkMonat, feld, wert) => {

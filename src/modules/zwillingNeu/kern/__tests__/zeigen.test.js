@@ -91,6 +91,11 @@ describe("la ligne de la carte sous les yeux", () => {
     await p.evaluate(() => { history.pushState(null, "", "/x"); zeigen(["Zug 9"]); oeffne(`<table>${zeilen(1, 80)}</table>`); }); await warte(400); expect(await y()).toBe(0);
     await p.evaluate(() => { history.pushState(null, "", "/x"); zeigen([], { anker: true }); oeffne(`<table>${zeilen(1, 80)}</table>`); scrollTo(0, 900); }); await warte(400); expect(await y()).toBe(900);
   });
+  it("der Ort, den die Regel kennt, nur wenn sonst nichts gefunden ist ; gibt es ihn nicht : die Seite bleibt oben", async () => {
+    const h = `<p style="height:4000px">viel</p><div class="kf" id="k" data-anker="regel.ort">Position</div><p style="height:900px"></p>`;
+    await p.evaluate((x) => { scrollTo(0, 500); zeigen([], { sonst: ["regel.ort"] }); oeffne(x); }, h); await warte(400); expect(await y()).toBe(0); await warte(3000); expect(await oben("k")).toBeLessThan(780); expect(await oben("k")).toBeGreaterThan(0);
+    await p.evaluate((x) => { history.pushState(null, "", "/x"); zeigen([], { sonst: ["regel.fehlt"] }); oeffne(x); }, h); await warte(3500); expect(await y()).toBe(0);
+  }, 20000);
   const antraege = (ids, mehr = "") => ids.map((id) => `<div class="antrag-row" ${id < "a3" ? `data-id="${id}"` : `data-such-key="antrag:${id}"`} id="${id}" style="height:300px"><b>Muster Anna</b>${id === mehr ? '<i data-anker="im-plan">trifft</i>' : ""}</div>`).join("");
   it("die Karte kennt den Antrag : genau er, auch wenn dieselbe Person drei hat und er später kommt ; auch in einer geschlossenen Liste", async () => {
     await p.evaluate((h) => { zeigen(["Muster Anna"], { such: ["antrag:a3"] }); oeffne(h); }, antraege(["a1", "a2"])); await warte(700); expect(await y()).toBe(0); expect(await p.evaluate(() => document.querySelector('[data-suchziel="an"]'))).toBe(null);

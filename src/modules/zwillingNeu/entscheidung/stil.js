@@ -7,21 +7,25 @@ export const ZNE_CSS = `
 .zne-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 .75rem;min-width:0}
 .zne-kopf h2{font-size:var(--fs-2xl);font-weight:750;line-height:1.2;letter-spacing:-.01em}
 .zne-kopf span{flex:0 1 auto;min-width:0;font-size:var(--fs-sm);color:var(--tx-muted)}
-.zne-liste{display:flex;flex-direction:column;gap:.625rem;min-width:0}
-.zne-fall{min-width:0;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);overflow-wrap:anywhere}
-.zne-fall[data-dringend]{border-color:color-mix(in srgb,var(--st-gefahr) 45%,var(--linie))}
-.zne-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .75rem;align-items:center;width:100%;min-height:2.75rem;padding:.75rem .875rem;border:0;border-radius:.875rem;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
-.zne-zeile>*{grid-column:1}
-.zne-zeile>.zne-pfeil{grid-column:2;grid-row:1/span 4;width:.625rem;height:.625rem;border:solid var(--tx-muted);border-width:0 .125rem .125rem 0;transform:rotate(45deg)}
-.zne-zeile[aria-expanded=true]>.zne-pfeil{transform:rotate(225deg)}
+.zne-liste{border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);min-width:0;overflow:hidden}
+.zne-fall{position:relative;min-width:0;overflow-wrap:anywhere}
+.zne-fall+.zne-fall{border-top:1px solid var(--linie-weich)}
+.zne-fall::before{content:"";position:absolute;inset:0 auto 0 0;width:.25rem;background:var(--st-warn)}
+.zne-fall[data-dringend]::before{background:var(--st-gefahr)}
+/* une ligne par chose : 44 à 56 px, deux lignes de texte au plus ; ouverte, le titre se lit en entier */
+.zne-zeile{display:flex;align-items:center;gap:.625rem;width:100%;min-height:3rem;padding:.375rem .625rem .375rem .875rem;border:0;background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer}
+.zne-titel{flex:1 1 auto;min-width:0;font-size:var(--fs-md);font-weight:650;line-height:1.3;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.zne-zeile[aria-expanded=true] .zne-titel{display:block}
+.zne-tun{flex:none;display:inline-flex;align-items:center;min-height:2.125rem;padding:.25rem .625rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;font-size:var(--fs-sm);font-weight:650}
+.zne-tag{white-space:nowrap;font-weight:500;color:var(--tx-muted)}
+.zne-hoer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .zne-oben{display:flex;flex-wrap:wrap;gap:.125rem .75rem;font-size:var(--fs-sm);color:var(--tx-muted)}
 .zne-bis{display:inline-flex;align-items:center;gap:.375rem;font-weight:700;color:var(--tinte)}
 .zne-bis::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--st-warn)}
 [data-dringend] .zne-bis{color:var(--st-gefahr)}
 [data-dringend] .zne-bis::before{border-radius:.125rem;background:var(--st-gefahr)}
-.zne-titel{font-size:var(--fs-lg);font-weight:700;line-height:1.3}
 .zne-kurz{font-size:var(--fs-sm);color:var(--tx-muted)}
-.zne-innen{display:flex;flex-direction:column;gap:.625rem;padding:0 .875rem .875rem}
+.zne-innen{display:flex;flex-direction:column;gap:.625rem;padding:.125rem .875rem .875rem}
 .zne-innen>.zne-knopf{align-self:stretch}
 .zne-satz{color:var(--tx-body)}
 .zne-weg{display:flex;flex-direction:column;gap:.5rem;min-width:0;padding:.75rem;border:1px solid var(--linie);border-radius:.75rem;background:var(--grund)}
@@ -47,6 +51,7 @@ export const ZNE_CSS = `
 .zne-knopf[data-art=prim]{border-color:var(--akzent);background:var(--akzent);color:var(--auf-akzent)}
 .zne-knopf[data-art=text]{align-self:flex-start;border-color:transparent;background:transparent;color:var(--akzent-tx);padding-inline:0}
 .zne :is(.zne-knopf,.zne-zeile,summary):focus-visible{outline:.125rem solid var(--fokus);outline-offset:.125rem}
+.zne .zne-zeile:focus-visible{outline-offset:-.1875rem}
 .zne-klappen{display:flex;flex-wrap:wrap;gap:0 1.5rem}
 .zne-klappen>details{min-width:0}
 .zne-klappen>details[open]{flex:1 0 100%}
@@ -63,7 +68,8 @@ export const ZNE_CSS = `
 .zne .zne-ruhe{padding:.875rem;border:1px solid var(--linie);border-radius:.875rem;background:var(--flaeche);color:var(--tx-body)}
 .zne .zne-nicht{padding:.625rem .875rem;border:1px dashed var(--st-warn);border-radius:.875rem;color:var(--tx-body);font-size:var(--fs-sm)}
 @media (min-width:45rem){.zne-innen .zne-knopf:not([data-art=text]){align-self:flex-start;min-width:14rem}.zne-mehr>.zne-knopf{width:fit-content}}
-@media (min-width:75rem){.zne{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start;gap:1.5rem}}
+.zne-unten>.zne-teil+.zne-teil{margin-top:1.25rem}
+@media (min-width:75rem){.zne{max-width:64rem}}
 `;
 export function stilSetzen(doc = typeof document !== "undefined" ? document : null) {
   if (!doc || !doc.head || doc.getElementById("zne-stil")) return;

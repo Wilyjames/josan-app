@@ -46,7 +46,7 @@ export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFe
     const wann = [tagDatum(l0.datum), l0.status === "abgelehnt" ? `${tt("abgelehnt")}${l0.motiv ? `: ${tt(l0.motiv)}` : ""}` : null].filter(Boolean).join(" ");
     tun.push({ id: "ln", verb: l.length === 1 ? "Leistungsnachweis offen" : "Leistungsnachweise offen", zahl: l.length > 1 ? l.length : null,
       // `seit` : la date que la ligne montre (A 08:54Z, « le plus ancien d'abord » dans aufgabenQuellen).
-      sub: [bsKurz(l0.baustelle), wann, l.length > 1 ? `+${l.length - 1} ${tt("weitere")}` : null].filter(Boolean).join(" · "), seit: l0.datum || null,
+      sub: [bsKurz(l0.baustelle), wann, l.length > 1 ? `+${l.length - 1} ${tt("weitere")}` : null].filter(Boolean).join(" · "), seit: l0.datum || null, aeltester: l.map((x) => x.datum).filter(Boolean).sort()[0] || null,   // la feuille du Zwilling : ouvert depuis le plus ancien
       // V-20 (ba-01) : la ligne ouvre LA Schicht du LN qu'elle nomme (l0) (semaine, jour, Kasten : lnOffenFuerMa les porte), plus
       // seulement la semaine en cours ; sans Kasten connu, le Plan comme avant.
       tuer: onSchicht && l0.weekTag && l0.block != null && l0.tag != null ? () => onSchicht({ weekTag: l0.weekTag, block: l0.block, tag: l0.tag, abschnitt: "ln" }) : onPlan });

@@ -13,7 +13,7 @@ import { sGet } from "../../lib/storage.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { AZK_KORREKTUR_KEY } from "./azk.js";
 import { AZK_EINSTELLUNGEN_KEY } from "./azkEinstellungenRegel.js";
-import { azkAuszahlungBauer, azkKategorienJeMaBauer } from "./azkAuszahlungMonat.js";
+import { azkAuszahlungBauer, azkKategorienJeMaBauer } from "./azkAuszahlungMonat.js"; import { azkPlatz } from "./lohnGeteilt1223.js";
 import { verwaltungRepository } from "../verwaltung/repository.js";
 import { azkAuszahlungEinstellungen, azkDatevSperre } from "./azkAuszahlungRegel.js";
 
@@ -52,9 +52,9 @@ export function useAzkAuszahlung({ sd, einsaetze, kategorienJeMaFuer, ist, befun
   const einstQ = useQuery({ queryKey: AZK_EINSTELLUNGEN_QK, queryFn: azkEinstellungenLesen });
   const abbauBezahlt = azkAuszahlungEinstellungen(sd).abbauBezahlt;
   const ketteQ = useQuery({ queryKey: AZK_AUSZAHLUNG_KETTE_QK, enabled: abbauBezahlt, queryFn: azkAuszahlungKetteLesen });
-  const fuer = useMemo(() => azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund,
+  const fuer = useMemo(() => azkPlatz([sd, einsaetze, kategorienJeMaFuer, ist, befund, einstQ.data, ketteQ.data], () => azkAuszahlungBauer({ sd, einsaetze, kategorienJeMaFuer, ist, befund,
     azkEinstellungen: einstQ.data || [], merk: (ketteQ.data && ketteQ.data.merk) || {},
-    azkKorrekturen: (ketteQ.data && ketteQ.data.azkKorrekturen) || [] }),
+    azkKorrekturen: (ketteQ.data && ketteQ.data.azkKorrekturen) || [] })),
   [sd, einsaetze, kategorienJeMaFuer, ist, befund, einstQ.data, ketteQ.data]);
   const sperre = azkDatevSperre(abbauBezahlt, [ketteQ, einstQ]);
   return { einstQ, ketteQ, abbauBezahlt, fuer, sperre };

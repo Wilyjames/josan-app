@@ -159,7 +159,7 @@ import PlanPraesenz from "../modules/einsatzsteuerung/components/PlanPraesenz.js
 //  (`setP` / « 1-Klick einplanen »), jamais par un chemin à lui.
 const AssistentPanel=faul(()=>import("../modules/einsatzsteuerung/components/AssistentPanel.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // 30.09.2026 · Wortlaut 254 — la marque « Eigentum der Maßnahme » du Kasten.
-import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx";
+import BaustelleEigentum from "../modules/einsatzsteuerung/components/BaustelleEigentum.jsx"; import { erstNachAntwort } from "../modules/ln/erstNachAntwort.js";
 //  W6 (clause 249) : aucune saisie ne refuse lettre par lettre. Le champ
 //  garde le texte, ne juge qu'une valeur COMPLÈTE — sortie, Entrée, choix
 //  dans la liste — et dit son refus UNE FOIS, sous lui, avec son motif.
@@ -5680,7 +5680,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
-      <ZentraleBand view={view} nav={NAV} go={go}/><ZwillingModulBand view={view} drole={drole} welt={menueWelt} ansichten={allow} go={go}/>{view==="lage"&&<MinutenTakt render={()=>{const lageDaten=()=>lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,ketten:lageZusatz.ketten,varianten:lageZusatz.varianten}});const lageBilanz=()=>bilanzSichtbar?<div data-anker="lage.bilanz-tor"><BilanzWoche wochen={bilanzW.wochen} fileJetzt={bilanzFile} verlauf={verlaufBilanzQ.isSuccess?(verlaufBilanzQ.data||[]):null} aufschuebe={bilanzAufschuebe} akten={bilanzAkten} jetzt={new Date().toISOString()}/></div>:null;const lagePlan=()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent});const lageAlt=()=><div data-anker="lage.tor"><LageSchirm ohneTag={lageNeu} drole={drole} warnungen={vorwarnZeilen({drole,week,jetzt:new Date().toISOString(),...vorwarnQuellen({drole})})} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date(),antraege:props.antraege}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,ungelesenView:postUngelesen?"showroom":null,/* P067-3 : la porte suit la source du compte */erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
+      <ZentraleBand view={view} nav={NAV} go={go}/><ZwillingModulBand view={view} drole={drole} welt={menueWelt} ansichten={allow} go={go}/>{view==="lage"&&<MinutenTakt render={()=>{const lageDaten=()=>lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,ketten:lageZusatz.ketten,varianten:lageZusatz.varianten}});const lageBilanz=()=>bilanzSichtbar?<div data-anker="lage.bilanz-tor"><BilanzWoche wochen={bilanzW.wochen} fileJetzt={bilanzFile} verlauf={verlaufBilanzQ.isSuccess?(verlaufBilanzQ.data||[]):null} aufschuebe={bilanzAufschuebe} akten={bilanzAkten} jetzt={new Date().toISOString()}/></div>:null;const lagePlan=()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent});const lageAlt=(teil=null)=><div data-anker={teil==="rest"?"lage.tor-rest":"lage.tor"}><LageSchirm ohneTag={lageNeu} teil={teil} drole={drole} warnungen={vorwarnZeilen({drole,week,jetzt:new Date().toISOString(),...vorwarnQuellen({drole})})} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()} heute={allow.includes("plan")?dispoHeute({weeks:data&&data.weeks,jetzt:new Date(),antraege:props.antraege}):null} erledigen={dispoErledigen({bestaetigung:(week&&!ub.laedt)?dispoBestaetigung(ub,week):null,lnOffen:week?lnOffen:null,antraegeOffen:openA,antraegeEntscheidbar:openAEnt,ungelesen:unread,ungelesenView:postUngelesen?"showroom":null,/* P067-3 : la porte suit la source du compte */erlaubt:allow,handeln:allow.filter(v=>v==="unbest"?darfSchreiben("bestaetigung",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):v==="antr"?darfSchreiben("antraege",drole,data&&data.stammdaten&&data.stammdaten.schreibrechte):true)})}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen,
             // Wortlaut 455, lot C : les chaînes qui courent et les variantes ouvertes.
@@ -5694,7 +5694,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
         onAuftragVerwerfen={(a)=>{if(a)bandZahl.geste({id:"auftrag:"+a.id,dimension:"assistent"},"abgelehnt");smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
         dossiers={dossierUebersicht} onDossiers={(k)=>{setSmartDossier(null);setDossierStapel(k);}}
-        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} vorausblick={zwillingVorausblickAn()?()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent}):null}/><CockpitMetier drole={drole} kontoId={emLow(props.account?.email)||null} welt={menueWelt} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/></div>;return lageNeu?<LageNeu liste={lageL} jetzt={Date.now()} name={akteurPerson(verlaufAkteur())||""} auftraege={smartAuftraegeLesen(smartSpeicher())} lektionen={erfahrungLage.lektionen} oeffnen={lageOeffnen} onAssistent={allow.includes("assistent")?()=>go("assistent"):null} alt={lageAlt} tag={<LageTag drole={drole} lage={lageDaten()} plan={lagePlan} jetzt={new Date().toISOString()} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} plan={allow.includes("plan")?lagePlan:null} messung={<LageHilfe zahlen={drole==="chefin"||drole==="master"} bilanz={bilanzSichtbar?lageBilanz:null}/>}/>:lageAlt();}}/>}
+        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)} vorausblick={zwillingVorausblickAn()?()=>({weeks:data&&data.weeks,sd:data&&data.stammdaten,verf:props.verf,antraege:props.antraege,qualis:props.qualis,vw:vwAssistent}):null}/>{teil!=="oben"&&<CockpitMetier drole={drole} kontoId={emLow(props.account?.email)||null} welt={menueWelt} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>}</div>;return lageNeu?<LageNeu liste={lageL} jetzt={Date.now()} name={akteurPerson(verlaufAkteur())||""} auftraege={smartAuftraegeLesen(smartSpeicher())} lektionen={erfahrungLage.lektionen} oeffnen={lageOeffnen} onAssistent={allow.includes("assistent")?()=>go("assistent"):null} alt={lageAlt} tag={<LageTag drole={drole} lage={lageDaten()} plan={lagePlan} jetzt={new Date().toISOString()} onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}/>} plan={allow.includes("plan")?lagePlan:null} messung={<LageHilfe zahlen={drole==="chefin"||drole==="master"} bilanz={bilanzSichtbar?lageBilanz:null}/>}/>:lageAlt();}}/>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Proprietaire, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
@@ -9470,7 +9470,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
     tageMitName.forEach(d=>{try{const eff=effektivePerson(row.perDay[d],data.stammdaten);meldeEntfernt(bi,pi,d,eff.name,eff.maId);meldeAenderung(bi,d,null,pi);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});   // 27.10.2026 R3.3 : die geloeschte Zeile verliert ihre Glocken und bekommt kein « neu bestätigen »
     mut(w=>{w.blocks[bi].pers.splice(pi,1);});
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
-      details:{bi,pi,grund:zeileGrund}}).catch(()=>{});
+      details:{bi,pi,grund:zeileGrund,baustelle:((week.blocks[bi]||{}).titles||[]).find(Boolean)||null}}).catch(()=>{});
     toast(tt("Zeile gelöscht"));
     // Wortlaut 456 ③ (08.10.2026) : les rangées sous `pi` sont remontées d'un
     // cran ; leurs Bestätigungen et leurs constats de Durchführung, clés par
@@ -9555,7 +9555,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
           lnOffen:!!(b&&b.days&&b.days[d]&&clean(b.days[d].ln))}});
       logEreignis({domaene:"planung",aktion:"aus_schicht_entfernt",
         ref:{weekTag:week.tag,block:bi,tag:d,baustelle},nachher:clean(altName),
-        details:entferntMitMaId({wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
+        details:entferntMitMaId({funktion:(((((b||{}).pers||[])[pi]||{}).perDay||[])[d]||{}).funktion||null,wirkung:{bestaetigungenZurueck:1,betroffene:[clean(altName)],
           fahrgemeinschaft:fgSt==="fahrer"||fgSt==="mitfahrer",
           material:(b&&b.mat?b.mat:[]).filter(m=>(+(m.tag??0))===d).length,
           notifikationen:1},folgen:imp.folgen},{maId:altId,name:altName,stammdaten:data.stammdaten})})   /* 22.11 (AUS) : + details.maId */
@@ -12228,7 +12228,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       return(<div className="modal-bg no-print" data-anker="kette.fenster" onClick={e=>e.target===e.currentTarget&&setErsatzKette(null)}>
         <div className="modal modal-weit" {...dialogA11y(tt("Ersatzkette"))}><div className="modal-b">
           <ErsatzKetteHost kontext={kontext} woche={week} maIdVon={(n)=>{const sd=data.stammdaten,a=maByName(sd,n),z=maByName({mitarbeiter:[...((sd&&sd.mitarbeiter)||[])].reverse()},n);return a&&a===z?a.id:null;}} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr,pd.funktion)} zwilling={{weeks:data&&data.weeks,sd:data&&data.stammdaten,verf,antraege,qualis}/* SMART CH9 (12.11.) : le remplaçant simulé avant le oui, AUS smart.zwilling_woche */} verfuegbarGelesen={verf!=null} meldung={(n)=>{const sd=data.stammdaten,a=maByName(sd,n),z=maByName({mitarbeiter:[...((sd&&sd.mitarbeiter)||[])].reverse()},n),id=a&&a===z?a.id:null;return (id&&verf&&verf[id]&&verf[id][isoDay(dd)])||null;}}/* AUD-D06-G2-006 : la Machbarkeit du Planungsassistent (déclarations state:verf), plus « nicht bewertet » par défaut */
-            drole={drole} darfEingeplant={darfEingeplant} toast={toast}
+            drole={drole} darfEingeplant={darfEingeplant} toast={toast} senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}
             onWoche={(wo,z)=>updateWeek(weekTag,(w)=>{if(z&&typeof z.uebernehmen==="function")z.uebernehmen(w);})} onNachziehen={(gesendet,wo)=>{if(wocheNachziehen)wocheNachziehen(weekTag,gesendet,wo);}}/* M3 audit-fix 08.12 (6) : SEULE la case {block,tag,pi} du geste (ErsatzKetteHost → planErsatz.ersatzZelleUebernehmen), jamais tous les blocs */
             onSchliessen={()=>setErsatzKette(null)}/>
         </div></div></div>);})()}
@@ -14397,7 +14397,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
     ziel.forEach(e=>{const m=maByName(data.stammdaten,e.name);if(!m)return;
       add.push({id:uid(),maId:m.id,name:e.name,from:"dispo",topic:"ln",
         text:`📄 LN fehlt: ${title} · ${dd?dateLabel(dd):""} — bitte den Leistungsnachweis in der App hochladen oder ein Foto an die Disposition senden. Danke!`,ts:now,rd:true,rm:false});});
-    if(add.length){setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));toast(ft3()?`${tt("Nachricht gesendet")}: ${sakName||add.length+" "+tt("Teammitglieder")}`:`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
+    if(add.length){erstNachAntwort(setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add)),toast,ft3()?`${tt("Nachricht gesendet")}: ${sakName||add.length+" "+tt("Teammitglieder")}`:`Nachricht an ${sakName||add.length+" Teammitglieder"} gesendet`);}
     else toast(tt("Kein Mitarbeiter gefunden"),"warn");};
   const sakraMsg=(r)=>sakraAn(r.title,r.dd,r.team,r.sak,r);
   // ============================================================
@@ -14600,7 +14600,7 @@ function LNView({data,week,updateWeek,lnState,setLnState,msgs,setMsgs,toast,drol
       ziele.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
         add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"ln",
           text:`📄 LN fehlt · ${r.title} · ${tt(DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""} — bitte hochladen.`,ts:now,rd:true,rm:false});});});
-    setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else toast(ft3()?`${add.length} ${tt("Erinnerung(en) gesendet")}`:`${add.length} Erinnerung(en) gesendet`);};
+    const lauf=setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));if(ft3()&&!add.length)toast(tt("Kein Mitarbeiter gefunden"),"warn");else erstNachAntwort(lauf,toast,ft3()?`${add.length} ${tt("Erinnerung(en) gesendet")}`:`${add.length} Erinnerung(en) gesendet`);};
   // 24.09.2026 — un rec SANS statut (st "") est un LN manquant, comme le dit
   // mapStatus (« angefordert ») : c'est l'état que laisse la reprise d'un LN
   // reçu hors app, qui garde sa trace `akzeptanzZurueck`. Mesuré sur le

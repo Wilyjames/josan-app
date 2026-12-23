@@ -86,10 +86,10 @@ export function echteEreignisse(liste, { jahr, heute = '', nameVon = () => null,
     const vorn = { tausch: `${NAME(x.neu)} für ${name2(x.alt)}`, raus: n > 1 ? `${NAME(x.alt)} aus ${n} Schichten genommen` : `${NAME(x.alt)} aus der Schicht genommen`, rein: n > 1 ? `${NAME(x.neu)} in ${n} Schichten eingeteilt` : `${NAME(x.neu)} eingeteilt`, funktion: `${NAME(x.neu)} mit anderer Funktion eingeteilt`, bleibt: `${NAME(x.neu)} herausgenommen und gleich wieder eingeteilt`, kurz: `${NAME(x.neu)} eingeteilt und gleich wieder herausgenommen` }[x.art]
     const hat = (y) => y.g.zurueck.some((p) => y.alt && gleich(p, y.alt))
     const folge = []; if (x.alt && f.some(hat)) folge.push(`Die Zusage von ${name2(x.alt)} gilt nicht mehr`)
-    if (x.neu && /^(tausch|rein|funktion)$/.test(x.art)) { const q = f.map((y) => (y.g.e.roh.b == null ? null : zusage(y.g.e.roh.woche, y.g.e.roh.b, y.g.e.roh.ti, y.neu))).filter((v) => v != null); if (q.length) folge.push(`${NAME(x.neu)} hat ${q.every(Boolean) ? 'zugesagt' : q.some(Boolean) ? 'erst für einen Teil zugesagt' : 'noch nicht zugesagt'}`) }
-    const pl = x.art === 'raus' ? platz(f) : '', { roh, ...rest } = e, o = { ...rest, art: ART[x.art], text: `${vorn}: ${ort}${pl ? '. ' + pl : ''}`, wer: z.wer || null, was: x.art, kopf: vorn + fn }
+    if (x.neu && /^(tausch|rein|funktion)$/.test(x.art)) { const q = f.map((y) => (y.g.e.roh.b == null || y.g.e.roh.platzSicher === false ? null : zusage(y.g.e.roh.woche, y.g.e.roh.b, y.g.e.roh.ti, y.neu))).filter((v) => v != null); if (q.length) folge.push(`${NAME(x.neu)} hat ${q.every(Boolean) ? 'zugesagt' : q.some(Boolean) ? 'erst für einen Teil zugesagt' : 'noch nicht zugesagt'}`) }
+    const pl = x.art === 'raus' ? platz(f) : '', o = { ...e, art: ART[x.art], text: `${vorn}: ${ort}${pl ? (ort.endsWith('.') ? ' ' : '. ') + pl : ''}`, wer: z.wer || null, was: x.art, kopf: vorn + fn }
     if (pl) o.platz = pl
-    delete o.person; delete o.personId; if (person && person.n) o.person = person.n; if (person && person.id) o.personId = person.id
+    delete o.roh; delete o.person; delete o.personId; if (person && person.n) o.person = person.n; if (person && person.id) o.personId = person.id
     if (x.alt && x.neu) { o.alt = x.alt.n || null; if (x.alt.id) o.altId = x.alt.id }
     if (tage.length) o.tage = tage; const ob = f.map((y) => y.g.e.objekt).filter(Boolean); if (ob.length) { o.objekt = ob[0]; if (ob.length > 1) o.objekte = ob } else delete o.objekt
     if (folge.length) o.folge = folge.join(', ') + '.'

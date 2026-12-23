@@ -4,6 +4,7 @@
 //        Lage ne rend plus son gros entête (header lage.kopf : date, KW, salut, phrase, « Aktualisiert ») ; il n'a aucun bouton.
 //  AUS : les trois fichiers, une fois les ajouts de n°1058-c retirés, sont ceux de la base de1b1cdadb, octet pour octet (md5).
 //  ROUGE sur de1b1cdadb (AN rend encore le gros entête ; aucune annonce), VERT avec le correctif. Données inventées.
+import { LAGE_JSX_S5, ohneS5 } from "../../../__tests__/smart-lage-1223/_platz.js";
 import { describe, it, expect, vi, afterEach, beforeAll } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -37,6 +38,7 @@ function ohne1058c(rel, s) { s = vorMa3Zeilen(rel, s); s = ohneVerbunden(s, rel.
     s = s.replace(/ import \{ enteteVueAn \} from "\.\.\/\.\.\/gemeinsam\/enteteModell\.js";[^\n]*?\*\//, "");
   }
   if (rel.endsWith("Lage.jsx")) {
+    s = ohneS5(s, LAGE_JSX_S5);   // S5-LAGE (23.12, ordre du Chef, 19:40), liste fermée
     // S5-LAGE (23.12, clé josan:zwilling_eins_1223, AUS : la porte du plan comme hier) : « Tagesplan öffnen » ouvre le jour — pas de 1058-c : retiré d'abord (paires exactes).
     for (const [neu, alt] of [["import { zwillingEinsAn } from \"../../planspielFassung/josan/schalter.js\"; import { herkunftVon }", "import { herkunftVon }"], ["function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {", "function Heute({ h, onPlan, onGehZu }) {"], ["data-anker=\"start.heute.plan\" onClick={onTag}>", "data-anker=\"start.heute.plan\" onClick={onPlan}>"], [", tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, \"cockpit\") ? () => onGehZu({ view: \"cockpit\", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine", ";"], ["<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} onTag={tagTuer} />", "<Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} />"]]) s = s.replace(neu, () => alt);
     // A2-TERRAIN (23.12, lots 13 et 20) : « 1 Person fehlt » à côté de « unbestätigt », et la ligne d'une Baustelle qui ouvre sa carte — pas de 1058-c : défaits d'abord (paires exactes).

@@ -164,7 +164,7 @@ const _entscheidungen = {
         von: akteur || null, notiz: clean(notiz) || null, clientRequestId: ruf }] };
     await sSet(ENTSCHEIDUNG_KEY, { entscheidungen: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "entscheidung_status", akteur,
-      grund: clean(notiz) || null, ref: id, vorher: e.status, nachher: status });
+      grund: clean(notiz) || null, ref: id, vorher: e.status, nachher: status, details: { baustelle: e.baustelle, massnahme: e.massnahme } });
     invalidiere();
     return neu;
   },
@@ -346,7 +346,7 @@ const _entscheidungen = {
       vorher: e.erreicht != null ? `${euro(e.erreicht)} · ${e.status}` : null,
       nachher: `${euro(+erreicht)} · ${w.urteil}`,
       details: { geplant: (+e.potenzialKosten || 0) + (+e.potenzialErloes || 0),
-        erreicht: +erreicht, urteil: w.urteil, quote: w.quote,
+        erreicht: +erreicht, urteil: w.urteil, quote: w.quote, baustelle: e.baustelle, massnahme: e.massnahme,
         korrektur: e.erreicht != null } });
     invalidiere();
     return neu;

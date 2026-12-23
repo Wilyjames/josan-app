@@ -21,7 +21,7 @@ import { tt } from "../../../i18n.js";
 import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
 import { KetteAbbrechen, FehlgeschlageneSchritte } from "./KetteSteuerung.jsx";
 import { abbrechenGeste, wiederholenGeste } from "../steuerung.js";
-import { spaeteLesungVerworfenAn } from "../spaeteLesung.js"; import { ersatzRuheAn, kandidatenMitRuhe } from "../ersatzRuhe1223.js";
+import { spaeteLesungVerworfenAn } from "../spaeteLesung.js"; import { ersatzRuheAn, kandidatenMitRuhe } from "../ersatzRuhe1223.js"; import { ersatzAntwort, ersatzPlanSendenAn, ersatzSendeLage } from "../ersatzPlanSenden1223.js"; import ErsatzPlanSenden from "./ErsatzPlanSenden1223.jsx";
 import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
 import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
 import { sidVon } from "../../../lib/ketten/planErsatz.js"; import ErsatzAbgelehnt from "./ErsatzAbgelehnt.jsx"; import { ersatzAbgelehntWeiter } from "../../../lib/ketten/ersatzAbgelehnt.js";   // L1 v2 · 30.11 (C03) : ketten:ersatz_abgelehnt_1130 (AUS)
@@ -67,7 +67,7 @@ export default function ErsatzKetteHost({
   // 11.11.2026 : l identifiant du remplaçant, quand l appelant le connaît.
   maIdVon = null,
   // SMART CH9 (12.11.2026) : les sources du Zwilling { weeks, sd, verf, antraege, qualis } ; absentes = pas de simulation.
-  zwilling = null,
+  zwilling = null, senden = null,   // Z5 23.12 : de quoi envoyer son plan au remplaçant (App.jsx ; null = ne peut pas envoyer)
 }) {
   const [vorschau, setVorschau] = useState(null);
   const [ketteRoh, setKette] = useState(null);
@@ -223,6 +223,17 @@ export default function ErsatzKetteHost({
   //  les refuse tous, `kette_abgebrochen`) : on ne pose pas de bouton sans effet.
   const beendet = !!(kette && kette.abgebrochen);
   const id = kette && !beendet ? kette.id : null;
+  // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS) : le remplaçant n'a pas encore son plan → c'est le prochain pas.
+  const [gesendetAn, setGesendetAn] = useState("");
+  const sendeLage = !ende && id && senden && gesendetAn !== id && ersatzPlanSendenAn() ? ersatzSendeLage({ kette, woche, waState: senden.waState }) : null;
+  // La personne répond pendant que la chaîne est ouverte : « noch nicht bestätigt » se relit.
+  const antwort = !ende && id && senden && ersatzPlanSendenAn() ? ersatzAntwort(kette, senden.statusMap) : "";
+  useEffect(() => {
+    if (!antwort) return undefined;
+    let lebt = true;
+    kettenRepository.dossierStand({ ketteId: id }).then((d) => { if (lebt && d && !d.refus) setDossier(d); }, (e) => console.warn("[kette] Antwort nicht gelesen", e));
+    return () => { lebt = false; };
+  }, [antwort, id]);
   return (
     <div className="kf-host" data-anker="kette.host">
       <div className="kf-item-h">
@@ -250,7 +261,7 @@ export default function ErsatzKetteHost({
       {!ende && zwilling && kette && !beendet && kette.kontext && kette.kontext.ersatz
         && (((kette.schritte || []).find((s) => s && s.code === "plan_ersetzen") || {}).stand !== "erledigt")
         && zwillingWocheAn() ? <ErsatzSimulation kontext={kette.kontext} woche={woche} zwilling={zwilling} /> : null}{!ende && id ? <ErsatzAbgelehnt kette={kette} dossier={dossier} kandidaten={kandidaten} laeuft={laeuft} onWeiter={mitVerrou(async (n) => nachGeste(await ersatzAbgelehntWeiter({ ketteId: id, naechster: n.name, naechsterMaId: n.maId || await ersatzKennung(n.name, maIdVon), woche, von, drole })))} /> : null}
-      <ErsatzVorbereiten titel={titel} laeuft={laeuft}
+      <ErsatzVorbereiten titel={titel} laeuft={laeuft} weiter={sendeLage ? <ErsatzPlanSenden lage={sendeLage} senden={{ ...senden, week: woche, toast }} laeuft={laeuft} onGesendet={() => setGesendetAn(kette.id)} /> : null}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
         onErsatzWaehlen={ende || beendet ? null : mitVerrou(async (name) => nachGeste(await kettenRepository.vorbereiten({

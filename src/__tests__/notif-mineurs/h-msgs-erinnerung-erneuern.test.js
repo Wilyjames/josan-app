@@ -45,10 +45,10 @@ describe("msgsErinnerungErneuern", () => {
   });
   it("⑦ App.jsx : « LN anmahnen » et « Sakra anschreiben » passent par la fonction (plus de [...msgs,...add])", () => {
     const src = fs.readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
-    const anmahnen = src.slice(src.indexOf("const anmahnen=async()=>"), src.indexOf("toast(`${add.length} Erinnerung(en) gesendet`)"));
+    const anmahnen = src.slice(src.indexOf("const anmahnen=async()=>"), src.indexOf("`${add.length} Erinnerung(en) gesendet`)"));
     const sakra = src.slice(src.indexOf("const sakraAn=("), src.indexOf("else toast(tt(\"Kein Mitarbeiter gefunden\")"));
-    expect(anmahnen).toContain("setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));");
-    expect(sakra).toContain("setMsgs(p=>msgsErinnerungErneuern(p||msgs||[],add));");
+    expect(anmahnen).toMatch(/erstNachAntwort\(setMsgs\(p=>msgsErinnerungErneuern\(p\|\|msgs\|\|\[\],add\)\),toast,|const lauf=setMsgs\(p=>msgsErinnerungErneuern\(p\|\|msgs\|\|\[\],add\)\);.*erstNachAntwort\(lauf,toast,/);
+    expect(sakra).toMatch(/erstNachAntwort\(setMsgs\(p=>msgsErinnerungErneuern\(p\|\|msgs\|\|\[\],add\)\),toast,|const lauf=setMsgs\(p=>msgsErinnerungErneuern\(p\|\|msgs\|\|\[\],add\)\);.*erstNachAntwort\(lauf,toast,/);
     expect(src).toMatch(/import \{ msgsErinnerungErneuern \} from "\.\.\/lib\/msgsErneuern\.js";/);
   });
 });

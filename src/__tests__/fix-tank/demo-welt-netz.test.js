@@ -19,7 +19,7 @@ const SUPA = readFileSync(fileURLToPath(new URL("../../supabase.js", import.meta
 // donc passe par demoWeltFetch ; son envoi (client_fehler_zaehlen) passe par supabase.rpc, donc par la même garde.
 // L'expression l'admet en option, comme frischeFetch ; la garde demoWeltFetch reste exigée au cœur, mot pour mot.
 const verdrahtet = (q) => /import \{ demoWeltFetch \} from "\.\/lib\/demoWeltNetz\.js";/.test(q)
-  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:fehlerZaehlerFetch\()?(?:frischeFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)?\)? \}(?:, auth: \{ storage: sitzungsSpeicher\(.*?\) \})? \}\)/.test(q);
+  && /createClient\(welt\.url, welt\.key, \{ global: \{ fetch: (?:fehlerZaehlerFetch\()?(?:frischeFetch\()?(?:teilenFetch\()?ohneSitzungFetch\(\(\) => demoWeltFetch\(globalThis\.fetch\)\)\)?\)?\)? \}(?:, auth: \{ storage: sitzungsSpeicher\(.*?\) \})? \}\)/.test(q);
 
 async function sendetNachAussen(wrap, aktiv) {
   const echt = vi.fn(async () => new Response("[]", { status: 200 }));
@@ -55,8 +55,8 @@ describe("Demo-Welt palette · kein Netz", () => {
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : le câblage déplacé hors de `global` → ROUGE", () => {
-    const mut = SUPA.replace("{ global: { fetch: fehlerZaehlerFetch(frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)))) }",
-      "{ global: { fetch: globalThis.fetch }, x: { fetch: fehlerZaehlerFetch(frischeFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch)))) }");
+    const mut = SUPA.replace("{ global: { fetch: fehlerZaehlerFetch(frischeFetch(teilenFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))))) }",
+      "{ global: { fetch: globalThis.fetch }, x: { fetch: fehlerZaehlerFetch(frischeFetch(teilenFetch(ohneSitzungFetch(() => demoWeltFetch(globalThis.fetch))))) }");
     expect(mut).not.toBe(SUPA); expect(verdrahtet(mut)).toBe(false);
   });
   it("Mutant : une garde qui laisse passer → ROUGE", async () => {

@@ -200,7 +200,7 @@ const _befunde = {
         ts: new Date().toISOString(), von: akteur || null, notiz: clean(grund) }] };
     await sSet(BEFUND_KEY, { befunde: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "befund_zurueckgenommen", akteur,
-      grund: clean(grund), ref: id, vorher: b.status, nachher: "zurueckgenommen" });
+      grund: clean(grund), ref: id, vorher: b.status, nachher: "zurueckgenommen", details: { baustelle: b.baustelle, titel: b.titel } });
     invalidiere();
     zieheZurueck(id); await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",   // n°1061-a : zurückgenommen → la cloche du Befund s'éteint
       titel: `Befund zurückgenommen: ${b.titel}`,
@@ -267,7 +267,7 @@ const _befunde = {
         von: akteur || null, notiz: "Wiedereröffnet: " + clean(grund) }] };
     await sSet(BEFUND_KEY, { befunde: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "befund_wiedereroeffnet", akteur,
-      grund: clean(grund), ref: id, vorher: b.status, nachher: neu.status });
+      grund: clean(grund), ref: id, vorher: b.status, nachher: neu.status, details: { baustelle: b.baustelle, titel: b.titel } });
     invalidiere();
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Befund wieder offen: ${b.titel}`,
@@ -341,7 +341,7 @@ const _befunde = {
         von: akteur || null, notiz: `Aufgabe getrennt (${b.aufgabeId}): ${clean(grund)}` }] };
     await sSet(BEFUND_KEY, { befunde: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "statistik", aktion: "befund_aufgabe_getrennt", akteur,
-      grund: clean(grund), ref: id, vorher: b.aufgabeId || "", nachher: "" });
+      grund: clean(grund), ref: id, vorher: b.aufgabeId || "", nachher: "", details: { baustelle: b.baustelle, titel: b.titel } });
     invalidiere();
     await melde({ an: "dispo:" + b.besitzerRolle, typ: "statistik_befund", prioritaet: "info",
       titel: `Aufgabe getrennt: ${b.titel}`,

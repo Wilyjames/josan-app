@@ -124,6 +124,7 @@ export const unterwegsRefus = (code, extra) => ({
  *  et « copie d'hier effacée » ne disent pas la même chose (cause de l'inconnu). */
 export const MAPPE_GRUND_TEXT = Object.freeze({
   keine: "Kein Netz, und auf diesem Gerät liegt keine Mappe von heute.",
+  keine_trotz_netz: "Die Dokumente lassen sich gerade nicht lesen, und auf diesem Gerät liegt keine Mappe von heute.",   // le réseau est là, la lecture non
   anderer_tag: "Die Mappe auf diesem Gerät war von einem anderen Tag und wurde gelöscht.",
   anderes_konto: "Die Mappe auf diesem Gerät gehörte zu einem anderen Konto und wurde gelöscht.",
   unlesbar: "Die Mappe auf diesem Gerät war nicht lesbar.",

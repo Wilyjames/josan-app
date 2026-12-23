@@ -20,6 +20,11 @@ dit, nouvel essai à la lecture suivante. Refus définitif (droit, mois clos, Pl
 envoyée, dite au bandeau avec sa valeur. Semaine montrée depuis la copie de l'appareil (aucune lecture du serveur, donc pas de fusion possible) → la
 saisie se dépose dans la file « wartet auf dein OK ».
 
+**Serveur en panne, réseau présent** (A1, 23.12) : une réponse 5xx (ou 429) comptait comme un refus, la saisie était oubliée au rechargement. Elle attend
+maintenant comme pendant une coupure : bandeau « noch nicht gespeichert » avec la valeur, nouvel essai de lui-même (5 s, puis de plus en plus espacé, 60 s au
+plus), aussi après un rechargement. Vu dans l'app montée avec `start_wiederholt_1223` : écriture en panne, puis serveur entier en panne, page rechargée,
+collègue qui change une autre case entre-temps : une seule écriture, les deux saisies là. Un refus (droit, mois clos, Plansperre) reste un refus.
+
 **Boutons** : dès que l'écriture n'attend plus que le réseau, un bouton (« ＋ Schicht », « ＋ Material ») ou une carte de l'assistant reprend la main, et
 l'échange se confirme sans attendre le serveur, comme hors ligne avant.
 

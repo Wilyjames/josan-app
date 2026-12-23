@@ -573,7 +573,7 @@ const _nkRoh = {
       await sSet(NK_KEY, alt.map((x) => (gleichesElement(x, zwilling) ? neu : x)));
       await spure({
         aktion: "nichtkonformitaet_ergaenzt", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
-        ref: zwilling.id, vorher: null, nachher: text, details: { herkunft: h },
+        ref: zwilling.id, vorher: null, nachher: text, details: { herkunft: h, titel: zwilling.titel },
       });
       await melde({
         id: `nk-ergaenzt:${zwilling.id}:${ergaenzungen.length + 1}`, typ: "nichtkonformitaet", prioritaet: "info",
@@ -1092,7 +1092,7 @@ async function aendern(id, von, drole, jetzt, machen) {
     };
   }
   await sSet(NK_KEY, alt.map((x) => (gleichesElement(x, n) ? r.neu : x)));   // LOT C : par sid, repli sur id (ancien dossier sans sid)
-  await spure({ akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref, ...r.spur });
+  await spure({ akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref, ...r.spur, details: { ...(r.spur && r.spur.details), titel: n.titel } });   // la ligne nomme son écart, comme « nichtkonformitaet_erfasst »
   if (r.meldung) await melde(r.meldung, r.rolleDesAktes);
   return {
     art: r.art,

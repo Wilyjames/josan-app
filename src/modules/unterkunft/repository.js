@@ -537,7 +537,7 @@ const _roh = {
     await logEreignis({ domaene: "unterkunft", aktion: "belegung_geaendert", akteur, ref: id,
       vorher: `${b.von}→${b.bis || "offen"}${b.bett ? " · " + b.bett : ""}`,
       nachher: `${nb.von}→${nb.bis || "offen"}${nb.bett ? " · " + nb.bett : ""}`,
-      details: { wer: nb.name || nb.maId, bett: clean(nb.bett) || null } });
+      details: { wer: nb.name || nb.maId, bett: clean(nb.bett) || null, haus: u.name } });
     // AUDIT-KOSTEN K10 — l'homme ne lisait que les ANCIENNES dates : sa cloche (même id) les remplace.
     if (nb.maId && (nb.von !== b.von || (nb.bis || "") !== (b.bis || ""))) await meldeBelegungMa(u, nb, "Unterkunft geändert");
     // 04.09.2026, décision C1 : déplacer un séjour (dates OU lit) peut créer
@@ -770,7 +770,7 @@ const _roh = {
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? { ...x, bis: ende } : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "freigegeben", akteur, ref: id,
-      vorher: b.bis || "offen", nachher: ende, details: { wer: b.name || b.maId } });
+      vorher: b.bis || "offen", nachher: ende, details: { wer: b.name || b.maId, haus: u.name } });
     // 17.09.2026 (Gate Sweep ⑩) — ET L'HOMME L'APPREND. L'entree lui ecrit
     // « Unterkunft zugewiesen » (l.291) ; la sortie ne lui ecrivait rien, et
     // sa cloche continuait d'annoncer un lit qu'il n'a plus. MEME id : l'avis
@@ -1563,7 +1563,7 @@ const _vertraege = {
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
       vorher: `${euro(v.betrag)} · ${v.von}→${v.bis || "offen"}`,
       nachher: `${euro(nv.betrag)} · ${nv.von}→${nv.bis || "offen"}`,
-      details: { felder: Object.keys(patch || {}) } });
+      details: { felder: Object.keys(patch || {}), partner: nv.partner, unterkunftId: nv.unterkunftId } });
     invalidiere();
     return nv;
   },
@@ -1665,7 +1665,7 @@ const _vertraege = {
       ...(ruf ? { beendetClientRequestId: ruf } : {}) };
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
-      grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
+      grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende, details: { partner: v.partner, unterkunftId: v.unterkunftId } });
     await _zahlungenNeu.planAbgleichen(nv, akteur); // AUDIT-KOSTEN F2-2 : pas d'échéance après le terme
     invalidiere();
     // n°328, même famille : l'avis nommait le seul `partner`, et retombait sur
@@ -1694,7 +1694,7 @@ const _vertraege = {
       storniertVorherStatus: v.status || "Aktiv", ...(ruf ? { storniertClientRequestId: ruf } : {}) };
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_storniert", akteur,
-      grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT });
+      grund: clean(grund), ref: id, vorher: `${v.status || "Aktiv"} · ab ${v.von}`, nachher: VERTRAG_STORNIERT, details: { partner: v.partner, unterkunftId: v.unterkunftId } });
     await _zahlungenNeu.planAbgleichen(nv, akteur); invalidiere();   // MOD-1111 : ses échéances ouvertes partent avec lui, comme à `beenden`
     const haus = (await _roh.liste()).find((x) => x.id === v.unterkunftId);
     ukZieheZurueck(UNTERKUNFT_VERTRAG_EMPFAENGER.map((drole) => `uk-vertrag-offen:${drole}:${v.id}`)); /* n°1061-a : storniert → idem */ for (const drole of UNTERKUNFT_VERTRAG_EMPFAENGER)
@@ -1768,7 +1768,7 @@ const _zahlungenNeu = {
     if (!weg.length && !geaendert.length) return;
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlungsplan_abgeglichen", akteur, ref: v.id,
-      details: { entfernt: weg.map((z) => z.monat), sollNeu: soll, angepasst: geaendert.map((z) => z.monat) } });
+      details: { entfernt: weg.map((z) => z.monat), sollNeu: soll, angepasst: geaendert.map((z) => z.monat), partner: v.partner, unterkunftId: v.unterkunftId } });
     invalidiere();
   },
 
@@ -1866,7 +1866,7 @@ const _zahlungenNeu = {
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "zahlung_erfasst", akteur, ref: id,
       vorher: String(z.betragIst || 0), nachher: String(nz.betragIst),
-      details: { monat: z.monat, betrag: +betrag, bezahltAm: nz.bezahltAm } });
+      details: { monat: z.monat, betrag: +betrag, bezahltAm: nz.bezahltAm, unterkunftId: z.unterkunftId } });
     invalidiere();
     return nz;
   },
@@ -1880,7 +1880,7 @@ const _zahlungenNeu = {
     const nz = { ...z, status: an ? "In Klärung" : "" };
     await sSet(UNTERKUNFT_ZAHLUNG_KEY, { zahlungen: alt.map((x) => (x.id === id ? nz : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: an ? "zahlung_in_klaerung" : "zahlung_klaerung_aufgehoben",
-      akteur, grund: grund || null, ref: id, details: { monat: z.monat } });
+      akteur, grund: grund || null, ref: id, details: { monat: z.monat, unterkunftId: z.unterkunftId } });
     invalidiere();
     await zahlungKlaerungMelden({ an, zahlung: nz, grund, hausLesen: async () => (await _roh.liste()).find((u) => u && u.id === nz.unterkunftId) || null,   // F4 (vague 3, C17) : la Klärung sonne chez le décideur, « geklärt » la retire — unterkunft:zahlung_klaerung_1130 (AUS), zahlungKlaerung.js
       senden: (n) => melde(n), zurueckziehen: async (gid) => imHintergrund(() => nachUnterwegs(gid, () => notificationsRepository.zurueckziehen(gid)), "[unterkunft] zurückziehen") });

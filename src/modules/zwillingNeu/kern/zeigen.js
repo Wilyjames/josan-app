@@ -71,12 +71,12 @@ function rahmenHoehe(el) {
   return Infinity;
 }
 
-const KARTEN = ".zn-karte, .lgn-ursachen";   // Mein Zwilling, la Lage
+const KARTEN = ".zn-zeile, .zn-karte, .lgn-ursachen";   // Mein Zwilling, la Lage
 let laufend = null;
 /** @param von  l'adresse d'avant l'ouverture : un lien avec une semaine change l'adresse tout de suite, avant l'appel ; sans `von`, on croirait n'être jamais parti
  *  @param mote  les mots de la carte (peut être vide) ; @param such  les clés de l'objet lui-même, avant tout mot ; @param ort  l'ancre de l'endroit : la ligne se cherche dedans, sinon c'est l'endroit lui-même ; pas dans la page : les mots seuls ;
- *  @param falten  ouvre ce qui est replié autour de cette ancre ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
-export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, such = [], ort = null, falten = null, von = null, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
+ *  @param falten  ouvre ce qui est replié autour de cette ancre ; @param sonst  l'endroit que la règle connaît (ENTSCHEIDUNG_ANKER), seulement si rien d'autre n'est trouvé ; @param anker  l'app se pose elle-même sur un endroit : on ne remonte pas ; @param stelle  le nom d'un data-anker : sa carte, avec son titre, reste sous les yeux, sous l'en-tête, tant que la page grandit ; à appeler juste après l'ouverture. → la fonction qui arrête */
+export function zeigen(mote, { fenster = globalThis.window, anker = false, stelle = null, such = [], sonst = [], ort = null, falten = null, von = null, frist = ZEIGEN_FRIST, ruhe = RUHE } = {}) {
   if (laufend) laufend(); if (!fenster || !fenster.document || !fenster.document.body) return () => {};
   const doc = fenster.document, start = von || fenster.location.pathname, t0 = Date.now(); let oben = !!anker, seit = 0, el = null, rang = Infinity, uhr = null, gefaltet = false, geholt = false;   // rang : le mot qui a trouvé la ligne, 0 = le plus précis
   const halt = () => { fenster.clearInterval(uhr); for (const g of GESTEN) fenster.removeEventListener(g, halt, true); if (laufend === halt) laufend = null; };
@@ -100,6 +100,7 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, stell
     const frei = !such.length || t - t0 >= VORRANG;
     if (frei) for (let i = 0; i < mote.length && i < rang && (!i || t - t0 > ERST_GENAU); i++) { const auf = !el && t - t0 > AUF_NACH, z = (orte.length ? orte : [wurzel]).reduce((a, w) => a || zeileMit(w, [mote[i]], auf), null); if (z) { neu = z; rang = i; break; } }
     if (!neu && frei && orte.length && (!mote.length || t - t0 > ERST_GENAU)) { const o = orte.find(zuSehen); if (o) { neu = o; rang = mote.length; } }
+    if (!neu && sonst.length && t - t0 >= VORRANG) { neu = stelleVon(doc, sonst); if (neu) rang = mote.length; }
     if (!neu) return;
     const r = neu.getBoundingClientRect(), h = fenster.innerHeight; if (neu === el && r.top >= 0 && r.top < h * .8) return;
     if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); } el = neu;

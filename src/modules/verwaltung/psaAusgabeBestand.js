@@ -182,7 +182,7 @@ export async function psaArtikelAusgabeBuchenKv(a = {}) {
   try {   // la trace (n°419 : le volet PSA trace ses gestes) — jamais bloquante, comme `spure`
     await ohneWarten(logEreignis({ domaene: "verwaltung", aktion: ergebnis.stand === "gebucht" ? "psa_bestand_ausgabe" : "psa_bestand_ausgabe_storniert",
       ref: ergebnis.artikelId, vorher: String(ergebnis.bestandVor), nachher: String(ergebnis.bestand),
-      details: { ausgabeId: clean(a.ausgabeId), menge: a.menge ?? null, abgebucht: ergebnis.abgebucht ?? null,
+      details: { artikel: (psaArtikel.find((x) => x && x.id === ergebnis.artikelId) || {}).name || null, ausgabeId: clean(a.ausgabeId), menge: a.menge ?? null, abgebucht: ergebnis.abgebucht ?? null,
         fehlt: ergebnis.fehlt ?? null, zurueck: ergebnis.zurueck ?? null } }));
   } catch (err) { console.warn("[verwaltung] Verlauf", err); }
   try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }

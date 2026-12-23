@@ -222,7 +222,7 @@ const _roh = {
     delete neu.fuehrerscheine;
     await sSet(FAHRG_KEY, { fahrten: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "fahrt_geaendert", akteur,
-      ref: id, details: { felder: Object.keys(patch || {}) } });
+      ref: id, details: { felder: Object.keys(patch || {}), datum: neu.datum, ziel: neu.zielOrt || neu.baustelle } });
     invalidiere(); await hfGeaendert(f, neu, alt.map((x) => (x.id === id ? neu : x)), melde, zieheZurueck);   // n°188 D (constat n°3)
     return neu;
   },
@@ -750,7 +750,7 @@ const _vorschlaege = {
     const roh = await _vorschlaege.roh();
     await sSet(FAHRG_VORSCHLAG_KEY, vorschlagWert(roh, alt.filter((v) => v.id !== id), vorschlagBereich(weg.datum, weg.baustelle)));
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "vorschlag_entfernt", akteur,
-      grund: grund || null, ref: id });
+      grund: grund || null, ref: id, details: { datum: weg.datum, baustelle: weg.baustelle } });
     invalidiereAlles(); if (vorschlagGlockeWeg() && !fgVorschlagNochOffen(alt, weg.datum, weg.baustelle, id)) await zieheZurueck(fgVorschlagGlockenIds(weg.datum, weg.baustelle, FG_VORSCHLAG_EMPFAENGER));   // NUIT 21.11 (n°188) : la DERNIÈRE proposition ouverte du jour × Baustelle est tranchée → « Fahrgemeinschaft möglich » part chez les deux profils (file des cloches du n°85 : le geste n'attend pas)
     return true;
   },
@@ -902,7 +902,7 @@ const _fahrgemeinschaften = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "geaendert", akteur, ref: id,
       vorher: `${fg.fahrer.name} · ${fg.abfahrtZeit || fg.uhrzeit || ""} · ${fg.treffpunkt || ""}`,
       nachher: `${neu.fahrer.name} · ${neu.abfahrtZeit || neu.uhrzeit || ""} · ${neu.treffpunkt || ""}`,
-      details: { felder: Object.keys(patch || {}) } });
+      details: { felder: Object.keys(patch || {}), datum: neu.datum, baustelle: neu.baustelle } });
     invalidiereAlles();
     await meldeTeilnehmer(neu, "fahrgemeinschaft_geaendert", "Fahrgemeinschaft geändert");
     return neu;
@@ -1206,7 +1206,7 @@ const _fahrgemeinschaften = {
     const neu = { ...fg, status };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "status_gesetzt", akteur,
-      grund: grund || null, ref: id, vorher: fg.status, nachher: status });
+      grund: grund || null, ref: id, vorher: fg.status, nachher: status, details: { datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles(); await statusTeilnehmerMelden(fg, neu, grund); // 27.10.2026 · audit FG n°2
     return neu;
   },
@@ -1237,7 +1237,7 @@ const _fahrgemeinschaften = {
     if (!!fg.durchgefuehrt === !!ja) return fg; const neu = { ...fg, durchgefuehrt: !!ja }; // 27.10.2026 · audit FG n°14 : le rejeu rend la pièce, sans écrire ni tracer
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft",
-      aktion: ja ? "durchgefuehrt" : "durchfuehrung_zurueckgenommen", akteur, ref: id });
+      aktion: ja ? "durchgefuehrt" : "durchfuehrung_zurueckgenommen", akteur, ref: id, details: { datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles();
     return neu;
   },
@@ -1257,7 +1257,7 @@ const _fahrgemeinschaften = {
     const neu = { ...fg, empfangen: { ...(fg.empfangen || {}), [wer]: new Date().toISOString() } };
     await sSet(FAHRGN_KEY, { fahrgemeinschaften: alt.map((x) => (x.id === id ? neu : x)) });
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "empfang_bestaetigt", akteur,
-      ref: id, details: { wer: name || maId } });
+      ref: id, details: { wer: name || maId, datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles();
     // 17.09.2026 (Gate Sweep ⑩) — CELUI QUI CONDUIT DOIT L'APPRENDRE. « Je
     // sais, je viens » était écrit dans la fiche et n'atteignait personne :
@@ -1412,7 +1412,8 @@ const _fahrgemeinschaften = {
       await logEreignis({ domaene: "fahrgemeinschaft",
         aktion: b.wirkung === "aufloesen" ? "storno_aufgeloest" : "storno_zu_pruefen",
         akteur: akteur || "System", grund, ref: fg.id,
-        vorher: fg.status, nachher: b.wirkung === "aufloesen" ? "Beendet" : "Problem" });
+        vorher: fg.status, nachher: b.wirkung === "aufloesen" ? "Beendet" : "Problem",
+        details: { datum: fg.datum, baustelle: fg.baustelle } });
       // Une FG dissoute n'appelle personne : ses membres ont déjà « Baustelle
       // storniert ». Celle qui SURVIT en partie, si — quelqu'un doit la reprendre.
       if (b.wirkung === "pruefen") { await stornoBesatzungMelden(b); // 27.10.2026 · audit FG n°3
