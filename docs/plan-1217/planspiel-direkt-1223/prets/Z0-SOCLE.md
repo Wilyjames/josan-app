@@ -1,3 +1,11 @@
+PRÊT · socle 5 · c4/zwilling-neu-socle-1223 @ 5671be67b37 · retours de S5, Z1 et Z2 · clé éteinte
+
+**Changé** : les « Später » se lisent là où le Kompass les garde (par compte si `smart.auftragsbuch_server` est allumé) et la liste se refait quand ils arrivent ; dix événements du serveur ont leurs mots (« Schicht ohne Besetzung », panne, Sperrpause…), et une Schicht vide passe devant une signature à heure égale ; « Bis » et « pourquoi toi » sur deux lignes ; `onClick` écrit sur le bouton (garde audit-gesten vert).
+**Tests** : kern 53/53 en UTC et en Europe/Berlin. Pas refait depuis : la mesure et les images dans l'app construite.
+**Reste possible** : une même Schicht vide peut donner deux lignes, l'événement du serveur et le cas calculé ; la référence du serveur est brouillée et ne dit pas laquelle.
+
+---
+
 PRÊT · socle 4 · c4/zwilling-neu-socle-1223 @ 3efb0a2df91 · FAELLE et DRAN hors du Planspiel · clé éteinte
 
 **Pour un écran** : `const liste = useListe(profil, { personId, dazu })` (`kern/useListe.js`). `dazu` doit rester le même objet d'un rendu à l'autre. Nouveau dans la liste : `stand` (« Stand 08:52 »), `hinweis` (« Heute vertritt dich … »), `andere` (« Eilig bei anderen », direction seulement), `einheit` d'un groupe (« offene Punkte »), `meins`.

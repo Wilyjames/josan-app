@@ -6,6 +6,7 @@ FAIT = code monté dans l'écran et alimenté. MANQUE = tout le reste. **Preuves
 Fichiers : volet `src/modules/einsatzsteuerung/components/PlanungsPanel.jsx` (P, monté `src/legacy/App.jsx:11322`), brouillon `src/lib/planung/wochenVorschlag.js` (W), variantes `wochenLots.js` (L), phrase `planSatz.js` (S), paie `src/modules/lohn/pruefassistent.js` (R) et `components/PruefassistentPanel.jsx` (RP, monté `LohnBereich.jsx:1048`).
 
 ## La règle de faisabilité (la même que le Planspiel)
+**ÉTAT D'AVANT. Tout ce qui est MANQUE ci-dessous est livré depuis, clé éteinte, sauf ce que la fiche `prets/S6-PLANEN.md` nomme sous « Reste ».**
 **Lot 1 livré, clé éteinte : véhicule, trajet, lit jugés dans le brouillon, l'Ersatz, les variantes, « Was wäre wenn » et le jour. Le tableau dit l'état d'avant.**
 
 | Ce qui est jugé avant de proposer quelqu'un | État |
@@ -22,7 +23,7 @@ Fichiers : volet `src/modules/einsatzsteuerung/components/PlanungsPanel.jsx` (P,
 | « Zu tun » rangé par jour, Baustelle, fonction | FAIT (`zuTunGruppen.js`) |
 | Raisons d'une proposition | En partie : Meldung, Nachweis, repos. MANQUE : les km, le lit, le véhicule, « Warum A und nicht B? » |
 | Pourquoi quelqu'un est écarté | FAIT pour Nachweis, repos, semaine ; MANQUE pour le reste |
-| Stratégies avec leur phrase | FAIT ; « depuis quand » : MANQUE |
+| Stratégies avec leur phrase | FAIT ; « depuis quand » : FAIT aussi (bandeau « Reihenfolge der Vorschläge », `baremAnzeige`), corrigé à la relecture |
 | Matrice des distances, sources, causes | FAIT ; MANQUE : les personnes derrière un nombre, et la question « Wie weit ist … von …? » |
 | Unterkunft-Fälle « nicht beurteilbar » | MANQUE : un nombre, les causes seulement au survol (`App.jsx:11717`) ; pas groupés par donnée manquante, ni qui la saisit |
 | Plan / Ist | MANQUE : ne dit pas à qui est l'écart, aucun « Ist anfordern » |

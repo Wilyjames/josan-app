@@ -19,9 +19,11 @@ Clé du lot : `josan:zwilling_eins_1223` (AUS = hier). Base lue : `c8df5beecde`.
 | 4 | Le même brouillon pouvait partir de deux appareils ; un brouillon de la liste n'avait aucun bouton | FAIT |
 | 5 | Seconde nouvelle après un retour en arrière : annoncée, sans bouton | FAIT |
 | 6 | « Mach das rückgängig » pas compris | FAIT |
-| 7 | La nouvelle envoyée porte toute la phrase de l'ordre, pas le texte ; la carte ne montre pas le texte | EN COURS (lot 4) |
-| 8 | « Erinnere alle, die … » : aucun destinataire réel, donc bloqué | EN COURS (lot 4) |
-| 9 | Tauschen, duplizieren, Woche kopieren : compris, toujours refusés par `planTuer.js` | À FAIRE (lot 4) |
-| 10 | Une cinquantaine d'ordres du catalogue ne font qu'ouvrir un écran | À FAIRE (lot 4, un par un) |
-| 11 | « Sag mir, wenn … » et « Erinnere mich morgen um 8 … » : notés, sans moteur ni cloche | À FAIRE (lot 5) |
-| 12 | Ordres écrits avant que le compte soit connu, sur un appareil partagé | À FAIRE |
+| 7 | La nouvelle envoyée portait toute la phrase de l'ordre, et la carte ne montrait pas le texte | FAIT |
+| 8 | « Erinnere alle, die … » : aucun destinataire réel, donc bloqué | FAIT pour les non-confirmés, les Nachweise, le team d'une Baustelle un jour dit, et plusieurs noms |
+| 9 | « Tausche A et B » : compris, toujours refusé | FAIT, le même jour seulement, avec retour |
+| 9b | Dupliquer un jour, un Kasten, une semaine | Josan ouvre le plan et dit où le faire ; il ne copie pas lui-même |
+| 10 | Une cinquantaine de phrases-ordres du catalogue ne font qu'ouvrir un écran | MANQUE : la personne fait le geste elle-même |
+| 11 | « Erinnere mich … » et « Sag mir, wenn … » : notés, sans moteur ni cloche | FAIT pour un moment et pour l'arrivée d'un LN ; les autres conditions sont refusées avec leur motif |
+| 12 | Poste partagé : liste d'une autre personne visible avant que le compte soit connu | FAIT |
+| 13 | Ordres permanents, rappels et nouvelles : les nouvelles phrases de l'écran hors allemand | MANQUE |

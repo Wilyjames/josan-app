@@ -11,3 +11,5 @@
 | 7 | Lecture des retours refusée par Microsoft : invisible | Dit à l'écran avec le code | FAIT |
 | 8 | Le passage relit tous les documents pour chaque projet et chaque semaine (jusqu'à 8 fois par projet, toutes les 10 min) | Une seule lecture par passage ; réponse coupée à 1000 lignes prise en compte | FAIT |
 | 9 | Un LN libéré plus de 8 semaines après son lundi n'est plus regardé et ne se montre pas | Montré dans la carte, part à la main | FAIT |
+| 10 | Retour signé refusé par l'app, marqué quand même « bestätigt » (signalé par P4) | Rangé d'abord, marqué ensuite, raison affichée | FAIT |
+| 11 | Retour rangé sous la version du dernier envoi, pas de celui auquel on a répondu | Version de cet envoi | FAIT |

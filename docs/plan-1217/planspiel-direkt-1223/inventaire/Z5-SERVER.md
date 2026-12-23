@@ -2,6 +2,8 @@
 
 **PRÊT, lot 1** · c4/zwilling-neu-server-1223 @ d9e0bf87425 · base reprise/c2-h96-tete-1223 @ c8df5beecde · clé `zwilling:nach_planspiel_1223` (AUS : 55000, l'app d'hier) · **rien n'est posé, COORD2 seul pose** · mesuré seulement sur la base inventée, pas sur la vraie.
 
+**PRÊT, lots 2 à 4** · @ eda835ec775, base 3ad4ba9ac80 (réservation d'un ordre, Stopp du Netz, « für dich », FAELLE et DRAN par compte, `pult`, le signal en direct) : tout est dans `prets/Z5-SERVER.md`, avec l'appel exact pour COORD2.
+
 ## Pour Z1 à Z4 : comment lire
 ```js
 import { schirmLesen, spiegelnDanach, STEUERUNG_SPAETER, WEIL_TEXT } from 'src/modules/zwillingNeu/server/schirm.js'
@@ -54,6 +56,18 @@ Meilleur de 2 ou 3 passages, base PGlite du banc. Premier passage : 178 à 240 m
 | Zwilling-Steuerung, direction | 34 | regler_ziel 7 fois, app_state 7 fois, kette_woche, regler_lesen, plan_wochen, soll 2 fois, messung, vorausblick… |
 
 Refaire : `scripts/zwilling-neu-1223/lese-spur.mjs` (requêtes), `messen.mjs` (durées, `--gross 1` = 331 ordres ouverts, 160 chaînes, 3 000 faits, 250 décisions).
+
+## Lot 2, essais et mesures
+- La course, avec de vraies connexions (`zwei-sitzungen.mjs`, Postgres jetable) : 12 sessions, 60 ordres ; sans réservation 118 à 664 écritures selon le passage, avec, 60. PGlite n'a qu'une connexion, elle ne pouvait pas le montrer.
+- `zwilling-einmal-1223` 8/8 et `zwilling-direkt-1223` 7/7, chacun en UTC et à Berlin : droits des 15 profils, Mitarbeiter et visiteur refusés, expiration, Stopp, inverses au caractère, pose rejouée.
+- Au grand volume (direction) : `stopp`, `stufen` et `pult` ensemble 15 ms, 19 kB ; `mein` entier 116 à 128 ms, inchangé ; lire le rangement 1 ms.
+- **Deux fautes à moi, trouvées en mesurant et en essayant :** la première version relisait les rôles à chaque ligne de la matrice (480 ms, réglé) ; la paie du Netz passait quand sa colonne `schutz` était vide (réglé, le moteur la juge en direct).
+- **Bancs voisins, 53 fichiers** (tous ceux qui touchent les ordres ou `netz_motor_stufe`) : au premier passage 15 fichiers rouges ; rejoués sur la base sans mon lot, 9 l'étaient déjà. Les rouges dus à mon lot, dans 7 fichiers, sont réglés, dont un vrai coût : ma ligne du Stopp relisait la carte des clés pour chaque élément du Netz. L'un des sept, `netz-echt-alles`, garde un rouge ancien, l'essai ⑩.
+- Deux bancs voisins complétés : `ausfuehrer-v5` (mon inverse passe avant le sien) et `netz-steuerung-1201` (la ligne du Stopp est connue, le reste du corps reste comparé).
+- Rouges aussi sur la base, pas à moi : garde-ausfuehrung-ma, reseau-n1-eine-hand ③, ja-veraltet-1220, wirkung-paie, netz-echt-schutz (C), netz-motor-2 ⓪, netz-motor-3 ⓪, mehrere-auftraege-1220, netz-echt-alles ⑩.
+- Lot 3, 46 bancs des tables qui sonnent maintenant : aucun rouge dû à mon lot ; 13 essais y sont rouges, les mêmes que sur 3ad4ba9ac80 sans lui.
+- Lot 4 (210000, pour Z4) : `ablaeufe` passe de 157 à 309 ms au grand volume, dont 110 pour `netz_dossier_profil_lesen`, que l'écran demandait à part ; le banc des écrans est à 8/8, UTC et Berlin.
+- **Pas essayé** : la vraie base, staging, le vrai canal en direct, le diff d'`ausfuehren.js` dans l'app montée.
 
 ## Reste
 - **Mitarbeiter** : ces quatre lectures sont au bureau (42501, comme aujourd'hui). Sa page garde ses lectures ; Z1, dis-moi ce qu'il lui faut en une fois.
