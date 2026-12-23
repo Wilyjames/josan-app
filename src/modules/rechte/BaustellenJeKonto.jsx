@@ -5,6 +5,7 @@
 // ============================================================
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DROLE_LABEL } from "../../lib/roles.js";
+import { klartextBreit } from "../../lib/klartextBreit.js";
 import JosanWahl from "../gemeinsam/JosanWahl.jsx";
 import { baustellenRechteLesen, baustellenRechteSetzen, baustellenNamenLaden, namenZusammen, standSatz } from "./baustellenJeKonto.js";
 
@@ -24,7 +25,7 @@ export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s)
   const imFlug = useRef(false);
 
   const rechteLesen = useCallback(async () => {
-    try { setRechte(await baustellenRechteLesen(supabase)); setFehler(""); } catch (e) { setFehler((e && e.message) || "Rechte je Baustelle nicht gelesen."); }
+    try { setRechte(await baustellenRechteLesen(supabase)); setFehler(""); } catch (e) { setFehler(klartextBreit((e && e.message) || "Rechte je Baustelle nicht gelesen.")); }
   }, [supabase]);
 
   useEffect(() => {
@@ -35,7 +36,7 @@ export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s)
       if (error || !Array.isArray(data)) { setKonten([]); setFehler("Konten nicht gelesen."); return; }
       setKonten([...data].sort((a, b) => String(a.email || "").localeCompare(String(b.email || ""), "de")));
     }, () => { if (!weg) { setKonten([]); setFehler("Konten nicht gelesen."); } });
-    baustellenRechteLesen(supabase).then((r) => { if (!weg) setRechte(r); }, (e) => { if (!weg) setFehler((e && e.message) || "Rechte je Baustelle nicht gelesen."); });
+    baustellenRechteLesen(supabase).then((r) => { if (!weg) setRechte(r); }, (e) => { if (!weg) setFehler(klartextBreit((e && e.message) || "Rechte je Baustelle nicht gelesen.")); });
     namenLaden().then((r) => { if (!weg) setNamen(r); }, () => { if (!weg) setNamen(null); });
     try {
       Promise.resolve(supabase.auth && supabase.auth.getSession && supabase.auth.getSession())
