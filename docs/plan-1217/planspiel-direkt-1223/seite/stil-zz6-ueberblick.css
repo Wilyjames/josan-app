@@ -38,5 +38,7 @@
 .liegF{display:flex;align-items:flex-start;gap:var(--a3)}.liegF strong{flex:1;min-width:0}.liegF small{display:block}.liegF .st{white-space:nowrap}.liegB .uebgr .uebgr>summary{margin:0}
 /* Was unter dem Rand liegt, rechnet der Browser erst, wenn man hinkommt: Der Klick zurück ist am Telefon dadurch schneller */
 .uebers:not(.ganz)>.teil~.teil{content-visibility:auto;contain-intrinsic-size:auto 560px}
+/* Sofort antworten: Was du drückst, wird heller, noch bevor gerechnet wird. */
+#tafelR button:active,#werte button:active{filter:brightness(1.35)}
 /* Auch innerhalb der langen Fall-Liste: Stufe für Stufe */
 .uebers:not(.ganz) .uebs~.uebs{content-visibility:auto;contain-intrinsic-size:auto 600px}

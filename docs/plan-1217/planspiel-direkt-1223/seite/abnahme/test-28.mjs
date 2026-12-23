@@ -11,6 +11,7 @@
 //   U8  Kein Stück Programm im Text, nichts ragt über den Rand, am Telefon ist jede Taste mindestens 44 hoch.
 //   U10 Die Sprünge oben landen genau am Teil, auch wenn der Browser den Rest erst beim Hinkommen rechnet.
 //   U9  Die Tafel steht in höchstens 60 ms.
+//   U11 Eine gedrückte Taste wird sofort heller, noch bevor gerechnet wird.
 // In der Ausgabe steht kein Name: nur Profil, Kachel, Anzahl.
 import { probe } from './lib.mjs';
 const gut = await probe('test-28', process.argv[2], async (T) => {
@@ -77,5 +78,8 @@ const gut = await probe('test-28', process.argv[2], async (T) => {
   T.pruefe('U10 Fälle, Betrieb, Woche, Neu: Der Sprung landet genau dort', !spr.some(Boolean), spr.join(' ')); T.pruefe('U10 Beim Hinkommen ist der Teil da', await T.js(() => document.getElementById('ueb-n').innerText.length > 20));
   const ms = await T.js(() => { act('ueberblick'); const l = []; for (let i = 0; i < 7; i++) { const t = performance.now(); UEBER.tafel(); l.push(performance.now() - t); } return l.sort((a, b) => a - b)[3]; }); T.pruefe('U9 Die Tafel ist schnell', ms < 60, ms.toFixed(1) + ' ms');
   const fil = await T.js(() => { act('uebW'); const b = [...document.querySelectorAll('#fenster [data-do^="uebWer:"]')].slice(1).map(x => [x.dataset.do, +x.querySelector('.st').innerText]), r = b.map(([d, n]) => { act(d); return document.querySelectorAll('.uebf').length === n; }); act('uebWer:'); return r; }); T.pruefe('U5 Filter „Wer ist dran“: Zahl = Liste', fil.length > 1 && fil.every(Boolean));
+  { /* U11: drücken, ansehen, daneben loslassen (kein Klick) */
+    await T.tu('profil:gf', 80); await T.tu('ueberblick', 200); const m = T.p.mouse, k = await T.js(() => { const r = [...document.querySelectorAll('#tafelR .uebers button')].find(b => b.getBoundingClientRect().height > 0).getBoundingClientRect(), i = window.frameElement ? window.frameElement.getBoundingClientRect() : { left: 0, top: 0 }; return [r.left + r.width / 2, r.top + r.height / 2, i.left, i.top]; });
+    const hell = () => T.js(k => { const b = document.elementFromPoint(k[0], k[1]).closest('button'); return b ? getComputedStyle(b).filter : 'keine Taste'; }, k), vor = await hell(); await m.move(k[0] + k[2], k[1] + k[3]); await m.down(); const da = await hell(); await m.move(1, 1); await m.up(); T.pruefe('U11 Eine gedrückte Taste wird sofort heller', vor === 'none' && /brightness/.test(da), vor + ' → ' + da); }
 });
 process.exit(gut ? 0 : 1);
