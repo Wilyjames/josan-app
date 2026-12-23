@@ -127,7 +127,7 @@ describe("Abläufe nach dem Planspiel", () => {
     const frisch = [{ code: "baustelle_anlegen", stand: "offen" }], begonnen = [{ code: "baustelle_anlegen", stand: "erledigt", freigabe: { von: "x", am: "2026-12-22T08:00:00Z" } }, { code: "machbarkeit_entscheiden", stand: "zu_genehmigen" }];
     expect(e(frisch)).toMatchObject({ ohneJa: true, wartetJa: true, geste: { art: "ja", text: "Ja geben" }, hand: { nein: false } });
     expect(e(begonnen)).toMatchObject({ ohneJa: false, wartetJa: true, geste: { art: "ja" }, hand: { nein: true } });
-    expect(e(begonnen, null).hand).toMatchObject({ recht: false, nein: false }); expect(e(frisch, null).geste).toBe(null);
+    expect(e(begonnen, null).hand).toMatchObject({ recht: false, nein: false }); expect(e(frisch, null)).toMatchObject({ zustand: "rot", geste: { text: "Ablauf öffnen" } });   // sie hängt : nie ohne Knopf
     const h = renderToStaticMarkup(<Ablaeufe quellen={K(frisch)} heute={PROBE_HEUTE} einzeln="neu" hand={handRecht("chefin", an)} profil="chefin" darf />);
     expect(h).toContain("wartet auf das Ja"); expect(h).not.toContain("jetzt in Arbeit"); expect(h).not.toContain("abn-abbrechen");
   });

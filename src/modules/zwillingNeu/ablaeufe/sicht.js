@@ -54,7 +54,7 @@ function eintrag(p, kontext, heute, drole, hand) {
 /** @param hand (kettenCode, schritt, stand) → ce profil peut-il donner son oui à ce pas ? (handRecht.js) ; null : pas de oui d'ici.
  *  → { gelesen, zahl, eintraege, haengt, laeuft, beiMir, nichtGelesen } ; `gelesen` faux : aucun nombre (null), jamais 0. */
 export function ablaeufeSicht(quellen, { heute, profil = null, darf = false, hand = null } = {}) {
-  const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf });
+  const A = ablaeufeLesen(quellen || {}, null, { heute, profil, freitext: darf, jaHaengt: true });
   const kontext = new Map(L(quellen && quellen.dossiers && quellen.dossiers.ketten).map((e) => [String(e.kette.id), anlassText(e.kette)]));
   for (const k of L(quellen && quellen.kettenDossiers)) kontext.set(String(k.id), String((k.kontext && k.kontext.baustelle) || ""));
   // seulement ce que CETTE lecture devait rendre ; la Besetzung, lue après, manque sans rien fausser et se dit au détail

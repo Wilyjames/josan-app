@@ -85,12 +85,20 @@ export function nachricht(e, w, { wochenTag, stand, ruf }) {
 /** Pourquoi on ne sait pas si quelqu'un d'autre décide aujourd'hui (direkt/dran.js, hand) : dit, jamais tu. */
 const VERTRETUNG = Object.freeze({ "Abwesenheit für dieses Profil nicht sichtbar": "Vertretung nicht gelesen" });
 const ORT_PROFIL = Object.freeze({ einsatzleitung: "einsatzleiter", berichte: "lnb" });
+/** Dieselben Personen für dieselben Schichten, nur die Tage getauscht : für die Entscheidung ein und derselbe Weg. Der erste bleibt, seine Zeile sagt, wer wann kommt. */
+const tauschKey = (w) => JSON.stringify([w.personen.map((p) => `${p.id || p.name}|${p.funktion}`).sort(), w.schichten.map((s) => `${s.id}|${s.personen.length}|${s.fahrzeug ? `${s.fahrzeug.name}|${s.fahrzeug.fahrer}` : ""}`).sort(), w.gerettet, w.sicher, w.huerde, w.bedingung, w.bett, w.fahrt]);
+function ohneTausch(wege) { const da = new Set(); return wege.filter((w) => { if (w.personen.length < 2) return true; const k = tauschKey(w); if (da.has(k)) return false; da.add(k); return true; }); }
+/** Mehrere Personen und nicht alle an jeder Schicht : bei jeder steht ihr Tag. */
+function mitTagen(f, heute) {
+  const mit = f.schichten.filter((s) => s.personen.length && s.von != null); if (!heute || f.personen.length < 2 || f.personen.every((p) => mit.every((s) => s.personen.some((q) => q.id === p.id)))) return f.personen;
+  return f.personen.map((p) => ({ ...p, wann: tageVon(mit.filter((s) => s.personen.some((q) => q.id === p.id)).map((s) => berlin(s.von * 60000).tag), heute) }));
+}
 function wegAus(o, i, kosten, auto, heute) {
   const f = lesen(o), geld = typeof kosten === "function" ? kosten(f.schichten) : null, zeile = (l) => (l.length ? l.join("; ") : f.ganz ? "" : NICHT);
   const hand = L(o.handarbeit).map((h) => ({ text: txt(h && h.text), profil: ORT_PROFIL[h && h.ort] || txt(h && h.ort) })).filter((h) => h.text && PROFILE.includes(h.profil) && !/^Im Wochenplan (eintragen|austauschen):/.test(h.text));
   const ohneBett = f.betten.some((b) => /Unterkunft suchen/.test(b)), offen = eins(f.personen.filter((p) => !p.sicher).flatMap((p) => (p.offen.length ? p.offen.flatMap((x) => x.split(/;\s*/)).filter(Boolean) : ["Zusage"])));
   return { nr: i + 1, huerde: huerdeVon(o), bedingung: bedingungVon(ohneBett, offen), offen, titel: wegTitel(o.titel, f.personen, [...new Map(f.schichten.filter((s) => s.fahrzeug).map((s) => [s.fahrzeug.name, s.fahrzeug])).values()], auto), zeitraum: heute ? tageVon(f.schichten.filter((s) => s.von != null).map((s) => berlin(s.von * 60000).tag), heute) : "", gerettet: o.gerettet ?? null, sicher: o.sicher ?? null, zuKlaeren: o.gerettet != null && o.sicher != null ? Math.max(0, Math.round((o.gerettet - o.sicher) * 10) / 10) : null,
-    personen: f.personen, fahrzeug: zeile(f.fahrzeuge), fahrt: zeile(f.fahrten), bett: zeile(f.betten), kosten: typeof kosten === "string" ? kosten : geld ? geld.zahl : NICHT, kostenDazu: geld ? geld.dazu : "",
+    personen: mitTagen(f, heute), fahrzeug: zeile(f.fahrzeuge), fahrt: zeile(f.fahrten), bett: zeile(f.betten), kosten: typeof kosten === "string" ? kosten : geld ? geld.zahl : NICHT, kostenDazu: geld ? geld.dazu : "",
     schichten: f.schichten, hand, warum: L(o.warum).map(txt).filter(Boolean), neben: eins(L(o.nebenwirkungen).map((n) => `${fkt(n.text)}${n.stunden ? ` (${std(n.stunden)})` : ""}`)) };
 }
 
@@ -110,12 +118,12 @@ export function entscheidungAus(f, { jetzt, profil = null, liegtBei = null, kost
     stunden: f.stunden ?? null, profil: wer, profilName: `${PROFIL_NAME[wer] || NICHT}${fuer ? ` (vertritt ${PROFIL_NAME[fuer] || fuer})` : liegtBei && liegtBei.offen ? ` (${VERTRETUNG[txt(liegtBei.offen)] || txt(liegtBei.offen)})` : ""}`, profilKurz: PROFIL_NAME[wer] || NICHT, meine: !!profil && wer === profil, folgen, folge: folgen.find((x) => SCHLIMM.has(x.zustand)) || folgen[0] || null,
     faelltAus: L(f.rechnung && f.rechnung.ev).filter((x) => x.art === "ausfall" && f.person && String(x.personId) === String(f.personId)).map((x) => ({ name: txt(f.person), id: txt(x.personId), von: x.von, bis: x.bis })),
     // l'ordre commun à l'app, au Planspiel et à Josan : direkt/wegeFolge.js
-    wege: wege.sort((a, b) => a.huerde - b.huerde || (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : wagen || "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.filter((r, i) => r.grund !== wagen || raus.findIndex((x) => x.grund === wagen) === i).map((r) => (r.grund === wagen ? `${r.titel}, aber ohne Fahrzeug.` : `${r.titel}: ${r.grund}`))]) },
+    wege: ohneTausch(wege.sort((a, b) => a.huerde - b.huerde || (b.gerettet ?? -1) - (a.gerettet ?? -1) || a.nr - b.nr)), raus, ohneWeg: wege.length ? null : { text: ohne && ohne.text === NICHT ? "Die Wege sind nicht gelesen." : wagen || "Die App findet keinen möglichen Weg.", gruende: eins([...L(Array.isArray(ohne) ? ohne : ohne && ohne.gruende).map(fkt), ...raus.filter((r, i) => r.grund !== wagen || raus.findIndex((x) => x.grund === wagen) === i).map((r) => (r.grund === wagen ? `${r.titel}, aber ohne Fahrzeug.` : `${r.titel}: ${r.grund}`))]) },
     ziel: L(f.gesten).find((g) => g && g.ziel) || null, ziele: zieleVon(f, griffe, wege.length > 0, wege.length > 0 && wege[0].schichten.some((s) => s.fahrzeug), auto), vorschlag: fallsWort(f), weitere: txt(f.weitere) };
 }
 
 /**
- * Toutes les décisions ouvertes, avec ou sans Weg : ce qui coûte une Schicht d'abord (la plus proche en tête), puis le reste par échéance. Une échéance sans heure vaut jusqu'à la fin de son jour. La Geschäftsführung et l'Administrator voient tout ; un autre profil aussi, mais « bei wem » est dit.
+ * Toutes les décisions ouvertes, avec ou sans Weg : ce qui coûte une Schicht d'abord (en retard, puis la plus proche, puis la plus grosse perte), puis le reste par échéance. Une échéance sans heure vaut jusqu'à la fin de son jour. La Geschäftsführung et l'Administrator voient tout ; un autre profil aussi, mais « bei wem » est dit.
  * @param o { FAELLE, jetzt (ms), profil, dran: Map(Fall-Id → { profil, fuer }), minuteVon: (Tag, « HH:MM », Berlin) → minute,
  *          kosten: (schichten) => { zahl, dazu } (kosten.js), ou le mot à dire à la place }
  * @returns { offen, nichtGelesen } ; null si FAELLE n'est pas lu
@@ -124,7 +132,7 @@ export function entscheidungen({ FAELLE, jetzt, profil = null, dran = null, minu
   if (!FAELLE || !Array.isArray(FAELLE.faelle)) return null;
   const min = Math.floor(jetzt / 60000), heute = berlin(jetzt).tag, offen = [];
   for (const f of FAELLE.faelle) { const m = /^(\d{4}-\d\d-\d\d)(?:T(\d\d:\d\d))?/.exec(txt(f && f.fristIso)), e = entscheidungAus(m ? { ...f, fristMin: minuteVon(m[1], m[2] || "23:59") } : f, { jetzt: min, profil, liegtBei: dran && dran.get(f.id), kosten, heute, minuteVon }); if (e) offen.push(e); }
-  offen.sort((a, b) => a.gruppe - b.gruppe || (a.gruppe ? 0 : a.beginn - b.beginn) || (a.bisMin ?? 9e15) - (b.bisMin ?? 9e15) || Number(b.meine) - Number(a.meine) || 0);
+  offen.sort((a, b) => a.gruppe - b.gruppe || (a.gruppe ? 0 : Number(b.vorbei) - Number(a.vorbei) || a.beginn - b.beginn || (b.stunden ?? -1) - (a.stunden ?? -1)) || (a.bisMin ?? 9e15) - (b.bisMin ?? 9e15) || Number(b.meine) - Number(a.meine) || 0);
   return { offen, vorlaeufig: FAELLE.vorlaeufig === true, nichtGelesen: L(FAELLE.nichtGelesen).map((x) => txt(x.sorte)).filter(Boolean) };
 }
 

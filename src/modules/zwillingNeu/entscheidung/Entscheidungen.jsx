@@ -20,7 +20,7 @@ function Weg({ w, erst, onNehmen, gesagt = "" }) {
     <section className="zne-weg" data-weg={w.nr} data-erst={erst ? "" : undefined}>
       <header className="zne-weg-kopf"><h4>{w.titel}</h4><b data-nicht={w.gerettet == null ? "" : undefined} data-huerde={w.huerde ? "" : undefined}>{gerettet(w)}</b></header>
       <dl className="zne-werte">
-        <Wert name="Person" wert={w.personen.map((p) => (p.funktion ? `${p.name} (${fkt(p.funktion)})` : p.name)).join(", ")} klein={w.offen.length ? `${tt("noch zu klären")}: ${w.offen.map(fkt).join(", ")}` : ""} />
+        <Wert name="Person" wert={w.personen.map((p) => `${p.name}${p.funktion ? ` (${fkt(p.funktion)})` : ""}${p.wann ? `, ${p.wann}` : ""}`).join("; ")} klein={w.offen.length ? `${tt("noch zu klären")}: ${w.offen.map(fkt).join(", ")}` : ""} />
         <Wert name="Fahrzeug" wert={w.fahrzeug} /><Wert name="Fahrt" wert={w.fahrt} /><Wert name="Bett" wert={w.bett} /><Wert name="Mehrkosten" wert={w.kosten} klein={w.kostenDazu} ruhig />
       </dl>
       {typeof onNehmen === "string" ? (onNehmen === gesagt ? null : <p className="zne-nicht">{tt(onNehmen)}</p>) : onNehmen ? <Knopf art={erst ? "prim" : "sek"} data-geste="zne-nehmen" onClick={onNehmen}>{tt("Diesen Weg nehmen")}</Knopf> : null}
@@ -78,11 +78,13 @@ export const HOECHSTENS = 5;
  */
 export default function Entscheidungen({ stand, gemacht, luecken = [], dossiers = undefined, nehmen = () => null, onZiel = () => {}, um = "", startFall = null }) {
   useInsertionEffect(() => { stilSetzen(); }, []);
-  const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false), [erstes, setErstes] = useState(null);
-  const offen = L(stand && stand.offen), offenId = auf !== undefined ? auf : offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
-  if (!erstes && offenId) setErstes(offenId);   // le cas que la personne lit reste ouvert quand d'autres arrivent
+  const [auf, setAuf] = useState(startFall || undefined), [alle, setAlle] = useState(false), [mehr, setMehr] = useState(false), [erstes, setErstes] = useState(null), [liest, setLiest] = useState(false);
+  const offen = L(stand && stand.offen), offenId = auf !== undefined ? auf : liest && offen.some((e) => e.id === erstes) ? erstes : (offen[0] || {}).id, sicht = alle ? offen : offen.slice(0, HOECHSTENS), nicht = L(stand && stand.nichtGelesen);
+  // toujours le premier de la liste ; dès que la personne touche l'écran, le cas qu'elle lit reste ouvert quand d'autres arrivent
+  if (!liest && offenId && offenId !== erstes) setErstes(offenId);
+  const beruehrt = liest ? undefined : () => setLiest(true);
   return (
-    <div className="zne" data-anker="entscheidungen-neu">
+    <div className="zne" data-anker="entscheidungen-neu" onPointerDown={beruehrt} onWheel={beruehrt} onKeyDown={beruehrt}>
       <section className="zne-teil" data-anker="zne.offen">
         <header className="zne-kopf"><h2>{tt("Entscheidungen")}</h2><span>{um ? `${tt("Stand")} ${um}` : stand && stand.vorlaeufig ? tt("weitere werden gelesen …") : stand && offen.length ? `${offen.length} ${tt("offen")}` : ""}</span></header>
         {stand === undefined ? <p className="zne-ruhe" role="status">{tt("Wird gelesen …")}</p>
