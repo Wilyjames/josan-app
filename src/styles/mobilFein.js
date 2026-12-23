@@ -72,6 +72,7 @@
 //  App.jsx (22520) et roles.js (1901) ne bougent pas d'une ligne. Jetons
 //  seuls, aucune couleur en dur, aucun !important.
 // ============================================================
+import { LANGE_TEXTE_1223_CSS } from "./langeTexte1223.js";   // 23.12 : longs noms à 768 et 1440, posé tout à la fin
 import { BUERO_ECRANS_CSS } from "./bueroEcrans.js";   // 11.11 HOTFIX-ECRANS bureau : posé en DERNIER (tablettes, iPad, cibles tactiles)
 export const MOBIL_FEIN_CSS = `
 /* 08.11.2026 B.css-mobile (décision B) : SOUS 360 px, la loupe se replie aussi. À 320 px il restait 104 px au titre ;
@@ -102,4 +103,4 @@ export const MOBIL_FEIN_CSS = `
  .maapp .tabbar button>span{letter-spacing:0}
  .shell .main>.mainbar>.wp .jw .jw-wert{font-size:min(var(--fs-xl),4.4vw);letter-spacing:-.01em}
 }
-` + BUERO_ECRANS_CSS;
+` + LANGE_TEXTE_1223_CSS + BUERO_ECRANS_CSS;
