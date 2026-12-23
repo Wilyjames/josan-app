@@ -15,7 +15,7 @@ import { kontextNeu } from "../../planspielFassung/direkt/kontext.js";
 import { leihen } from "../../planspielFassung/host/leihe.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
 import { teileLaden } from "./faelle.js";
-import { oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
+import { kontenEinmal, oeffnungsFenster, vorherHolen, VORHER_LEITUNG, VORHER_WORKER } from "./oeffnungsFenster.js";
 import { wocheFertig } from "../entscheidung/woche.js";
 import { ohneMedizin, schlank } from "../entscheidung/privat.js";
 import { HAEUSER, TAKT } from "./umfang.js";
@@ -31,10 +31,14 @@ function einrichten({ profil, karte, akteur, geliehen, senden }) {
   // les mémoires de lecture de l'app entendent les sonnettes que l'écran transmet
   const hoerer = new Set(); if (globalThis.window && window.storage) window.storage.subscribe = (f) => { hoerer.add(f); return () => hoerer.delete(f); };
   // le Worker a son propre client, qui n'écrit jamais dans le magasin : la lecture unique de l'ouverture (S5) s'ouvre ici aussi, 20 s, et oublie à chaque sonnette
-  oeffnungsFenster(supabase, { schreibtNie: true });
+  oeffnungsFenster(supabase, { schreibtNie: true }); kontenEinmal(supabase);
   const rechte = () => rechteLaden(supabase).catch((e) => console.warn("[zwilling-neu] Worker: Rechte nicht gelesen", e)); let rechteDa = rechte();
   return {
-    schicken, da: () => rechteDa, kontext: (alt) => { frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }); }, karte: karteSetzen, leihe,
+    schicken, da: () => rechteDa, karte: karteSetzen, leihe,
+    /** `weiter` : ein erster Lauf direkt nach der Liste ; was sie eben gelesen hat, gilt noch (höchstens 15 Sekunden, jedes Ereignis vergisst es). */
+    kontext: (alt, weiter = false) => { if (!weiter) frischEreignis(null); return kontextNeu({ sb: supabase, profil, alt }); },
+    /** Schlüssel, die gleich einzeln gebraucht werden, in einer Anfrage. Fällt sie aus, liest jeder wie bisher. */
+    async vorher(keys) { oeffnungsFenster(supabase, { schreibtNie: true }); try { await window.storage.getViele([...keys]); } catch { /* einzeln */ } },
     /** Des tables ont changé : les mémoires de lecture et les droits d'abord. */
     async gehoert(tabellen) {
       for (const n of tabellen) if (n.startsWith("app_state#")) for (const f of [...hoerer]) { try { f({ key: n.slice(10) }); } catch (e) { console.error(e); } }

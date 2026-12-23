@@ -1,7 +1,7 @@
 // S5-LAGE : beim Öffnen wird derselbe Schlüssel nur einmal gelesen, und nie etwas Altes gezeigt, sobald etwas geschrieben oder gemeldet wurde.
 import { describe, it, expect, afterEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
-import { BLEIBT, NUR_LESEN, SCHREIBT_ANDERSWO, VORHER, nachfrage, oeffnungsFenster, schluesselFensterAuf, vorherHolen, zerlegen } from "../oeffnungsFenster.js";
+import { BLEIBT, kontenEinmal, NUR_LESEN, SCHREIBT_ANDERSWO, VORHER, nachfrage, oeffnungsFenster, schluesselFensterAuf, vorherHolen, zerlegen } from "../oeffnungsFenster.js";
 import { FENSTER_MS } from "../../../planspielFassung/direkt/leseFenster.js";
 import { frischEreignis } from "../../../../lib/frische.js";
 
@@ -93,4 +93,17 @@ describe("beim Öffnen", () => {
     const geh = (n, weg) => { if (da.has(n)) return; da.add(n); const k = koerper(n); if (!k) return; for (const g of geschrieben) expect(new RegExp(`\\b${g}\\b`, "i").test(k), `${weg}${n} liest ${g}`).toBe(false); for (const m of k.matchAll(/public\.(\w+)\s*\(/g)) geh(m[1], `${weg}${n} > `); };
     for (const n of BLEIBT.filter((x) => x !== "plan_wochen")) { expect(koerper(n), n).toBeTruthy(); geh(n, ""); }
   }, 120000);
+});
+describe("die Liste der Konten im Worker", () => {
+  const U = "http://bank/functions/v1/admin-accounts", L = { method: "POST", body: '{"action":"list"}', headers: {} };
+  const bauen = (antwort = () => jz({ profiles: [1] })) => { let n = 0, f = null; const sb = { fetch: async () => { n++; return antwort(n); }, auth: { onAuthStateChange: (g) => { f = g; return { data: { subscription: { unsubscribe() {} } } }; } } }; const K = kontenEinmal(sb, { jetzt: () => uhr }); return { sb, K, n: () => n, sitzung: (e) => f(e) }; };
+  it("viermal dieselbe Frage geht einmal hinaus, jeder bekommt die ganze Antwort", async () => {
+    const B1 = bauen(), a = await Promise.all([1, 2, 3, 4].map(() => B1.sb.fetch(U, L).then((r) => r.json()))); expect(B1.n()).toBe(1); expect(a).toEqual(Array(4).fill({ profiles: [1] }));
+  });
+  it("ein anderer Auftrag geht immer hinaus ; Ereignis, Sitzungswechsel, Zeit und Fehler heben nichts auf", async () => {
+    const A = bauen(); for (const b of ['{"action":"create"}', '{"action":"create"}']) await A.sb.fetch(U, { ...L, body: b }); expect(A.n()).toBe(2);
+    await A.sb.fetch(U, L); frischEreignis(null); await A.sb.fetch(U, L); expect(A.n()).toBe(4); A.sitzung("SIGNED_IN"); await A.sb.fetch(U, L); expect(A.n()).toBe(5);
+    A.sitzung("TOKEN_REFRESHED"); await A.sb.fetch(U, L); expect(A.n()).toBe(5); uhr += FENSTER_MS + 1; await A.sb.fetch(U, L); expect(A.n()).toBe(6); A.K.zu(); await A.sb.fetch(U, L); await A.sb.fetch(U, L); expect(A.n()).toBe(8);
+    const F = bauen((n) => jz({}, n === 1 ? 500 : 200)); expect((await F.sb.fetch(U, L)).status).toBe(500); expect((await F.sb.fetch(U, L)).status).toBe(200); expect(F.n()).toBe(2);
+  });
 });
