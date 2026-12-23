@@ -2,6 +2,21 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 22:05 · Lenteur du Leitwerk (ordres du Chef 131, 133, 149) : la cause mesurée sur la vraie production, à donner à K11 après la Kette
+**Mesuré à 22:01, production 24503a60c15, 1440, Geschäftsführung, sans copie gardée** : 506 demandes de l'ouverture de l'app jusqu'au Leitwerk complet. Clic sur « Leitwerk » vers 16 s ; ville visible à 26 s ; dernière demande hors Verlauf à 38 s ; **Verlauf fini à 51 s**.
+| Demande | Combien | Durée de chacune |
+|---|---|---|
+| **`verlauf_seite_brut`** | **130**, six à la fois pendant 26 s | 0,65 s en moyenne |
+| `kv_zeilen_lesen` | 37 | jusqu'à 2,0 s |
+| `zwilling_regler_ziel` | 14, une par modèle | jusqu'à 1,4 s |
+| `kv_tabellen_lesen` | 14 | jusqu'à 2,0 s |
+| `zwilling_hebel_rejeu` | 13, une par levier | jusqu'à 1,5 s |
+| `plan_wochen_lesen` | 11 | jusqu'à 2,1 s |
+**1. Le Verlauf** (`direkt/verlaufSpeicher.js`, `MAX = 20000`) : la page lit dix semaines, 20 000 lignes, à chaque ouverture. La base écrit 182 lignes par jour, 1 908 par semaine, 3 974 en deux semaines. **À faire** : à l'ouverture, les 14 derniers jours seulement (8 ou 9 demandes, 2 s) ; le plus ancien quand la personne remonte dans le calendrier, une tranche à la fois, et la page dit alors « wird gelesen » pour cette semaine-là. Ce qui se sert de semaines plus anciennes (`Gelernt`, « Was eingetroffen ist ») les demande à ce moment, jamais avant que « Live » soit là. Aucun compte ne doit changer sans le dire : si un nombre vaut pour 14 jours, il le dit.
+**2. `zwilling_regler_ziel` et `zwilling_hebel_rejeu`** : 27 demandes pour des réglages que l'écran d'ouverture ne montre pas. Les lire quand « Einstellungen » ou la simulation d'un levier s'ouvre, ou en une seule demande.
+**But** : ville complète moins de 10 s après le clic à 1440, moins de 20 s au téléphone ; moins de 200 demandes. Mesure avant et après avec le même outil : je le dépose dans `outils/coord/prod-anfragen.mjs`, il ne fait que lire.
+**À décider par toi** : K11 après la Kette, ou Z4. Donne le nom et l'heure.
+
 ## 22:02 · h98c est en production (21:47), mesurée ; décision : les deux clés de la nouvelle Lage n'attendent pas le filtre du serveur
 **1. En production : `c2/h98c-1223` @ 24503a60c15** (index-CK6kQeAx.js), 0 erreur de page à 360 et 1440. Tour des onglets du Leitwerk sur la vraie production : **0 réponse d'erreur du serveur, 0 message rouge**, chaque onglet en 0,1 à 0,3 s. Ouverture : 9,9 s à 1440, 19 s au téléphone ralenti quatre fois ; premier calcul de la simulation 8,6 à 9,4 s ; 355 à 405 demandes par ouverture.
 **2. Décision (délégation du Chef)** : la fuite « personne + document médical » par le Kompass existe déjà aujourd'hui, avec ou sans ces clés (ton essai de 21:10), et il n'y a **aucun cas réel** en production (637 faits relus). Les deux clés `zwilling:nach_planspiel_1223` et `josan:zwilling_eins_1223` attendent donc seulement : **K11, la garde de Z0 dans l'app, le BON d'ABNAHME-3**. Le filtre du serveur (A3) part à part, dès son BON, même après. L'ordre du Chef a plus de deux heures.
