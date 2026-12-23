@@ -312,7 +312,6 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 /* Übergabe : « Alles annehmen » aussi large que « Ablehnen » */
 .maapp.maapp .mx-mtu-a>.mx-btn{flex:1 1 100%;justify-content:center}
 /* bureau : le nom de la Baustelle et ses dates entiers dans la liste étroite du Team */
-@media (min-width:1024px){.maapp.maapp .mx-trow .mx-l1 b{white-space:normal;overflow-wrap:break-word}}
 /* Verlust melden : la même feuille du bas que les autres Aktionen du Material, son bouton sur toute la largeur */
 .maapp .ma-mat-sheet>.modal-b>.btn-prim{width:100%;margin-bottom:var(--sp-3)}
 /* dans une fenêtre, le bouton principal perdait son fond et son centrage au bureau (règle générale des boutons « mx- ») */
@@ -323,12 +322,20 @@ html[data-theme=dark][data-maapp] .frage-bg,[data-theme=dark] .maapp .modal-bg.m
 .maapp.maapp .kfs-list>.lbl{padding:var(--sp-3) var(--sp-3) 0}
 /* Nachweis entfernen : le × avait 32 de large */
 .maapp.maapp .mx-mini{min-width:var(--mx-ziel)}
+/* textes longs (23.12.) : la Baustelle entière dans les listes, l'en-tête d'un bloc et le Treffpunkt, à toute largeur */
+.maapp.maapp .mx-trow .mx-l1 b{white-space:normal;overflow-wrap:break-word}
+.maapp.maapp .mx-sec-h small{white-space:normal;overflow-wrap:break-word}
+.maapp.maapp .mx-sc-f .mx-sc-tp{white-space:normal;overflow-wrap:break-word}
+.maapp.maapp .mx-sc-f .mx-sc-tp svg{flex:none}
 /* petits téléphones (moins de 384, puis 320 à 352) : deux colonnes au lieu de quatre, mots entiers */
+/* le prénom entier dans la tête, aussi quand le bouton « Antrag stellen » prend la place (23.12.) */
+@media (max-width: 40rem) {
+  html[data-tel-premium] .maapp.maapp.maapp .mx-top :is(.ef-ma-gruss-t, .ef-gruss-name) { white-space: normal; overflow: visible; }
+}
 @media (max-width: 24rem) {
   html[data-tel-premium] .maapp.maapp .mx-tkst:has(> span:nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--tp-s2); }
 }
 @media (max-width: 22rem) {
-  html[data-tel-premium] .maapp.maapp.maapp .mx-top:has(.mx-einr) :is(.ef-ma-gruss-t, .ef-gruss-name) { white-space: normal; overflow: visible; }
   html[data-tel-premium] .maapp.maapp .mx-sc .mx-pc { white-space: normal; }
   html[data-tel-premium] .maapp .mx-lage-h > small { letter-spacing: 0; text-transform: none; }
   html[data-tel-premium] .maapp .kfs .kfs-motiv.kfs-motiv { padding-inline: var(--tp-s1); }
