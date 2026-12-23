@@ -632,22 +632,22 @@
     [
      6901,
      7200,
-     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6901,
      7200,
-     "WochenboardGrid (suite) : filterAn, spurZeile(bi) (cartes par jour actif, treffer/offen, titre/anr/kunde, personnes), linien via zeilenOrdnen (ordre manuel/semaine d'avant/création) avec couverture 24 h tagesDeckung pour les lignes « rund um die Uhr », totalMatch, unvollstaendig, springe() (saut à la prochaine Schicht incomplète), dates localisées fmt/fmtJahr (n°164), tagKlasse. karteVon : miniature cliquable (onOpen(bi,d), setGewaehlt), heure ou « ohne Uhrzeit », pastille de statut, marque « fehlt », boutons « Tag duplizieren » (onDuplizieren), « Zwilling » (onZwilling), « Schicht löschen » / cascade « Letzte Schicht dieses Kastens » (onDelSchicht) — écritures déléguées au parent PlanEdit, non logées ici ; équipe (NichtGesendetMarke, ⛔ sperre, 🚗, 🏠), matériel, pied LN/RE/LO, ⚠, compteur confirmés. linieAnker/zuLinie/zuRand ; début du rendu (.wm-head : KW, plage de dates, « Treffer »). Fin de la plage à la l.6745 (en plein JSX). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "WochenboardGrid (suite) : filterAn, spurZeile(bi) (cartes par jour actif, treffer/offen, titre/anr/kunde, personnes), linien via zeilenOrdnen (ordre manuel/semaine d'avant/création) avec couverture 24 h tagesDeckung pour les lignes « rund um die Uhr », totalMatch, unvollstaendig, springe() (saut à la prochaine Schicht incomplète), dates localisées fmt/fmtJahr (n°164), tagKlasse. karteVon : miniature cliquable (onOpen(bi,d), setGewaehlt), heure ou « ohne Uhrzeit », pastille de statut, marque « fehlt », boutons « Tag duplizieren » (onDuplizieren), « Zwilling » (onZwilling), « Schicht löschen » / cascade « Letzte Schicht dieses Kastens » (onDelSchicht) — écritures déléguées au parent PlanEdit, non logées ici ; équipe (NichtGesendetMarke, ⛔ sperre, 🚗, 🏠), matériel, pied LN/RE/LO, ⚠, compteur confirmés. linieAnker/zuLinie/zuRand ; début du rendu (.wm-head : KW, plage de dates, « Treffer »). Fin de la plage à la l.6745 (en plein JSX). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6901,
      7200,
-     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6901,
      7200,
-     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      7201,
@@ -912,22 +912,22 @@
     [
      11101,
      11400,
-     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de useDemo (« Demo laden » dans le magasin RÉEL du mandant) : seedeDemoSakraKanal, Chat, Anschlaege, Dateien, Verwaltung, Statistik, Lohn, Material, Koordination, Notation, SonstigeAntraege, Diagnose, Unterkunft, Fahrgemeinschaft, Buero, LnKlaerung, seedeDemoNotifications (cloches démo dans la vraie table, l.3019), seedeDemoRest (l.3020) et seedeDemoOktober (l.3022) avec toast d'échec, puis « Demo geladen — alle Rollen & Szenarien aktiv ». D1 ne cite de ce bloc que l.3000 et l.3020 (technique app.demo.laden) : les écritures l.3001-3019 et 3022 ne sont citées nulle part. Rendu anticipé : verrou du mode client KundenModusSperre (gastgeberPruefen, Abmelden/Verlassen, l.3029) ; écran de chargement (logo, « wird geladen », PlanSpeicherWartet, BootWache) tant que !loaded. demoBanner (l.3043) : bandeau « GLOBALE DEMO — nichts hier zählt im echten Betrieb… » si la démo globale est active, sinon TutorialLeiste dans le monde d'exercice sans session. Aucune garde de profil dans useDemo lui-même. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11101,
      11400,
-     "WochenboardGrid (suite) : filterAn, spurZeile(bi) (cartes par jour actif, treffer/offen, titre/anr/kunde, personnes), linien via zeilenOrdnen (ordre manuel/semaine d'avant/création) avec couverture 24 h tagesDeckung pour les lignes « rund um die Uhr », totalMatch, unvollstaendig, springe() (saut à la prochaine Schicht incomplète), dates localisées fmt/fmtJahr (n°164), tagKlasse. karteVon : miniature cliquable (onOpen(bi,d), setGewaehlt), heure ou « ohne Uhrzeit », pastille de statut, marque « fehlt », boutons « Tag duplizieren » (onDuplizieren), « Zwilling » (onZwilling), « Schicht löschen » / cascade « Letzte Schicht dieses Kastens » (onDelSchicht) — écritures déléguées au parent PlanEdit, non logées ici ; équipe (NichtGesendetMarke, ⛔ sperre, 🚗, 🏠), matériel, pied LN/RE/LO, ⚠, compteur confirmés. linieAnker/zuLinie/zuRand ; début du rendu (.wm-head : KW, plage de dates, « Treffer »). Fin de la plage à la l.6745 (en plein JSX). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "WochenboardGrid (suite) : filterAn, spurZeile(bi) (cartes par jour actif, treffer/offen, titre/anr/kunde, personnes), linien via zeilenOrdnen (ordre manuel/semaine d'avant/création) avec couverture 24 h tagesDeckung pour les lignes « rund um die Uhr », totalMatch, unvollstaendig, springe() (saut à la prochaine Schicht incomplète), dates localisées fmt/fmtJahr (n°164), tagKlasse. karteVon : miniature cliquable (onOpen(bi,d), setGewaehlt), heure ou « ohne Uhrzeit », pastille de statut, marque « fehlt », boutons « Tag duplizieren » (onDuplizieren), « Zwilling » (onZwilling), « Schicht löschen » / cascade « Letzte Schicht dieses Kastens » (onDelSchicht) — écritures déléguées au parent PlanEdit, non logées ici ; équipe (NichtGesendetMarke, ⛔ sperre, 🚗, 🏠), matériel, pied LN/RE/LO, ⚠, compteur confirmés. linieAnker/zuLinie/zuRand ; début du rendu (.wm-head : KW, plage de dates, « Treffer »). Fin de la plage à la l.6745 (en plein JSX). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11101,
      11400,
-     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de la vue loehne (montage LohnSaetze, KonditionenGueltigAb dans SichtbarBlock, l.14276) puis helper lnName et début de LNView (vue Leistungsnachweise klassisch, profil lnb/chefin/master). Construit les lignes jour×Kasten (boxRec du Leistungszeitraum prime), définit les écritures : setRec → setLnState state:ln (l.14379), lnNotify → setMsgs topic ln (l.14387), waErhalten → setRec + updateWeek days[d].ln=X (l.14390-14391), sakraAn → setMsgs msgsErinnerungErneuern (l.14400), lnAblehnungZaehlen → notificationsRepository.sende ln_eskalation an dispo:teamleiter (l.14419) + lnAblehnungEskalieren (l.14430), lnLog → entfernenAnkuendigen + logEreignis domaene ln (l.14436-14445). Droit lu : darfSchreiben('ln') l.14414 (lnDarf), mais setRec/waErhalten/sakraAn ne le testent pas eux-mêmes ; gardes : lnMonatStop (mois clos) et nurLesenStop. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11101,
      11400,
-     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Fin de loadKonten (catch : ignore la réponse d'une clé périmée, pose Klartext d'erreur + toast) ; kontenAnfordern (cache 60 s, lecture différée à l'entrée en vue TEAM & ROLLEN, garde isAdmin||kontenLesen). Gestes de compte du profil admin : inviteRole → callAdmin invite (17817, cité app.zugangEinladen), toggleActive → callAdmin setActive (17858) + cloche meldeZugangEntzug(…,'deaktiviert') l.17864, deleteAcc → callAdmin delete (17870) + cloche 'geloescht' l.17874 (refus sur son propre compte via mine()), resetPw → callAdmin resetPassword (17885) avec mot de passe temporaire affiché par frage{geheimnis}, saveRollen → callAdmin setDroles avec vorher_droles (17926, 409 veraltet géré) puis une cloche rechtEntzogenNotif par droit retiré via notificationsRepository.sende (l.17970, signal non cité séparément). Début du rendu Mein Konto : bandeau KEIN_PROFIL, Sec « Mein Zugang » avec Avatar, upload/suppression de photo (upFoto/delFoto), champs Name/Telefon/Geburtstag et coche « Direkt auf den Wochenplan starten » (états locaux, l'écriture est ailleurs). Doute : toggleActive ne demande confirmation que sous FIX4() alors que deleteAcc confirme toujours. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11401,
@@ -2048,6 +2048,26 @@
      1,
      65,
      "Lecture RPC l.22 bestaetigung_erinnerungen_woche(p_tag) (SECURITY DEFINER, Dispo seulement, sinon 42501) → Map maId → {stufe, am} ou null si lecture tombée ; hook useErinnerungenWoche (TanStack, staleTime 60 s) ; erinnerungFuer (par maId des cellules puis fiche au nom via maByName de lib/lohn.js, fichier paie non ouvert) ; erinnerungText (Europe/Berlin). Lecture seule, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppe1223.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppen1223.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : réunit les Planungs-Fälle d'une même absence (personne, motif, Baustelle, semaine) ; un texte écrit autrement reste seul ; le compte de l'en-tête = ce que la liste montre ; pur."
     ]
    ]
   },
@@ -3791,6 +3811,16 @@
     ]
    ]
   },
+  "src/modules/einsatzsteuerung/karteGruende1223.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier."
+    ]
+   ]
+  },
   "src/modules/einsatzsteuerung/kastenAuftrag.js": {
    "lignes": 37,
    "tranches": [
@@ -4133,6 +4163,26 @@
      61,
      202,
      "ART_TEXT (ArbZG >10h, <11h Ruhe, Nacht > 8h), Feld, useStand (useSyncExternalStore sur planWirkung), useProjekte (lecture projekteRepository.liste via react-query), PlanWirkungInhalt : calcule wirkungRechnen, titre/pastilles Stunden/ArbZG/Abdeckung/LV, Échap ferme, boutons « Rückgängig » (ÉCRITURE indirecte : planWirkungRueckgaengig(stand) l.134 rejoue l'ancienne valeur par le chemin d'écriture du Wochenplan, désactivé si la cellule a rechangé), « Einzelheiten »/« Weniger », « Schließen ». Band + export par défaut avec QueryClientProvider. Profil : celui qui vient de modifier le Wochenplan (aucune garde ici). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/PlanWirkungStill.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Neuf, lu en entier le 23.12 : la ligne courte quand un changement du plan n'a aucun effet ; « Rückgängig » vient de l'appelant, éteint si la cellule a changé depuis ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/ohneFolgen.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Neuf, lu en entier le 23.12 : vrai seulement si tout est lu (projets, LV) et que rien ne bouge ; pur."
     ]
    ]
   },
@@ -5012,17 +5062,17 @@
    ]
   },
   "src/modules/ma-design/MaKopfTor.jsx": {
-   "lignes": 154,
+   "lignes": 161,
    "tranches": [
     [
      1,
      84,
-     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici."
+     "En-tête de commentaire (porte de l'en-tête MA, repli localStorage « ma.kopf »=alt) et imports (Sheet/Ic de MaHeute, nichtStoeren, kopfLogik, grussAn, KopfSlotPlatz, josanOeffnen, paletteKopf, kopfMenu, TeamRestZaehler, DeineLage, zwillingMa). Définit rechtsVon (extrait les enfants .mahead-r de l'ancien header), istAnstoss/istDekoAvatar/istHaupt, MENU_ICON, le composant KopfGesten (lignes du menu avatar : rejoue LES MÊMES onClick des gestes d'avant, ligne « Diese Seite erklären », ligne « Deine Lage », bouton « Frag Josan » → josanUeberKnopf) et lageFuerMenu. Aucune écriture persistante : uniquement délégation d'onClick existants ; profil mitarbeiter (en-tête de l'app MA). · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      85,
-     154,
-     "Composant MaKopfTor : états locaux (ns, menu, lageBlatt, standBlatt), calcul de phase via heuteSchichten/heuteHauptSchicht, effet de lecture « Nicht stören » (sauté sous nurLesen/viewAs), effet glockePalette(glockeWer) à 0/4/10 s (écrit des avis démo seulement en monde palette DEV, voir paletteKopf.js:29), kopfMenuSetzen, paletteWeltMarkieren, écoute de l'événement MZ_OEFFNEN. Rendu : TeamRestZaehler sous interrupteur, header .mx-top (date/KW ou EntlastenMaGruss, salut prénom, cloche NotificationBell reprise de l'ancien header si saatBereit, bouton avatar « Menü »), feuilles Sheet du menu, de « Deine Lage » et de « Mein Stand ». Pas d'écriture propre au composant ; signal : la cloche est seulement réaffichée. Petite incohérence : glockeWer est recalculé à chaque rendu mais l'effet ne dépend que de werId (eslint-disable)."
+     161,
+     "Composant MaKopfTor : états locaux (ns, menu, lageBlatt, standBlatt), calcul de phase via heuteSchichten/heuteHauptSchicht, effet de lecture « Nicht stören » (sauté sous nurLesen/viewAs), effet glockePalette(glockeWer) à 0/4/10 s (écrit des avis démo seulement en monde palette DEV, voir paletteKopf.js:29), kopfMenuSetzen, paletteWeltMarkieren, écoute de l'événement MZ_OEFFNEN. Rendu : TeamRestZaehler sous interrupteur, header .mx-top (date/KW ou EntlastenMaGruss, salut prénom, cloche NotificationBell reprise de l'ancien header si saatBereit, bouton avatar « Menü »), feuilles Sheet du menu, de « Deine Lage » et de « Mein Stand ». Pas d'écriture propre au composant ; signal : la cloche est seulement réaffichée. Petite incohérence : glockeWer est recalculé à chaque rendu mais l'effet ne dépend que de werId (eslint-disable). · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6631,6 +6681,16 @@
     ]
    ]
   },
+  "src/modules/maHeute/ohneAbwesenheit.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur."
+    ]
+   ]
+  },
   "src/modules/maHeute/planPastilleN1.js": {
    "lignes": 26,
    "tranches": [
@@ -6807,7 +6867,7 @@
     [
      1,
      145,
-     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Fil MA ↔ Disposition de Team (profil mitarbeiter) : brouillon useTeamEntwurf (dispo:maId), quittance automatique des messages Dispo via quittungAuto + setMsgs(alsGelesen) l.42 (kv state:msgs, seulement si quittiert), cloches « Neue Mitteilung » soldées par glockenLesen l.48, envoi bouton « Senden » → dispoNachricht + dispoSenden l.60 (setMsgs state:msgs, toast GESENDET_AN_STELLE / GESPEICHERT_OFFLINE) ou redirection vers le fil d'Abteilung (onAbteilung, rien écrit), « Bearbeiten »/OK → aendernGeste(bearbeiten) l.70, « Löschen » (frage) → aendernGeste(loeschen) l.78 + absageGlockeZurueck l.81 sous glocke:absage_zurueckziehen_1124 ; « Antworten » (citation, thème). Garde nurLesen (MA_ANSICHT_SPERRWORT) et darfAendern 30 min. Toutes les écritures citées dans D1. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

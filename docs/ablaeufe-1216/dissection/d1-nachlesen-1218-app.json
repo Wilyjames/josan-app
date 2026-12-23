@@ -196,7 +196,7 @@
     [
      6938,
      6960,
-     "PlanEdit (suite des props) : befund, conf2, zeitbefunde (volet Verbunden), josanBand, account ; hooks en tête : useTelefonHoch, vbSid, dupBogen/dupZurueck (feuille de duplication d'un jour) — état local · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "PlanEdit (suite des props) : befund, conf2, zeitbefunde (volet Verbunden), josanBand, account ; hooks en tête : useTelefonHoch, vbSid, dupBogen/dupZurueck (feuille de duplication d'un jour) — état local · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      6961,
@@ -886,7 +886,7 @@
     [
      11162,
      11170,
-     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "hinweis : ZeitumstellungHinweis, Nur-Lesen (colonne Auto pour qui peut) ; dispo : DispoFalten, bande « Josan denkt mit » au téléphone · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ],
     [
      11171,

@@ -3206,7 +3206,8 @@
    "id": "app.zwillingFertig",
    "titre_de": "Zwilling fertig — nur Geänderte benachrichtigen",
    "appels": [
-    "src/legacy/App.jsx:8909"
+    "src/legacy/App.jsx:8909",
+    "src/legacy/App.jsx:8910"
    ],
    "ecrit": [
     {
@@ -13958,7 +13959,8 @@
    "appels": [
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:886",
     "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:903",
-    "src/modules/bestaetigung/repository.js:963"
+    "src/modules/bestaetigung/repository.js:963",
+    "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520"
    ],
    "ecrit": [
     {
@@ -13988,7 +13990,7 @@
      "devrait": false
     }
    ],
-   "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change).",
+   "doutes": "l.903 : même geste pour les Fälle d'autres semaines (clé bestaetigung:planungsfaelle_alle_1130). Ne ferme pas la ligne planungs_faelle de la table (seul le KV change). « Alle n als entschieden markieren » (src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:520) : le même geste, Fall par Fall, pour une absence de plusieurs jours.",
    "teil": "bestdurch"
   },
   {
@@ -16487,6 +16489,7 @@
    "id": "ma-profil.fotoAendern",
    "titre_de": "Profilfoto ändern",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:332",
     "src/modules/ma-profil/ProfilMaquette.jsx:335"
    ],
@@ -16512,6 +16515,7 @@
    "id": "ma-profil.fotoEntfernen",
    "titre_de": "Profilfoto entfernen",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:12",
     "src/modules/ma-profil/ProfilMaquette.jsx:342"
    ],
    "ecrit": [
@@ -24157,6 +24161,7 @@
   {
    "id": "ma-profil.nichtStoeren",
    "appels": [
+    "src/modules/ma-profil/profilWarten.js:14",
     "src/modules/ma-profil/ProfilMaquette.jsx:375"
    ],
    "raison": "Präferenz « Nicht stören » (RPC nicht_stoeren_setzen) — Zustellungseinstellung, kein Geschäftsvorgang",
@@ -25107,6 +25112,20 @@
    ],
    "raison": "paie — hors dissection (Ist-Zeit nach Monatsabschluss → dispo:lohn, lohn_klaerung) ; ABL garde les titres existants",
    "teil": "abwma"
+  },
+  {
+   "appels": [
+    "src/legacy/App.jsx:8215"
+   ],
+   "raison": "Map en mémoire : la marque « geändert » de « auf alle Tage übernehmen » s'efface quand tous les autres jours l'ont",
+   "teil": "app2"
+  },
+  {
+   "appels": [
+    "src/modules/dispoteam/komm/ohneAntwort.js:36"
+   ],
+   "raison": "Map.delete en mémoire : un fil auquel le bureau a répondu n'attend plus (komm:ohne_antwort_1223)",
+   "teil": "dispoteam"
   }
  ],
  "ecrans": [

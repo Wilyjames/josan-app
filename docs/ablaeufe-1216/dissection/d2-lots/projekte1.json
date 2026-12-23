@@ -1055,6 +1055,56 @@
      "Neuf, lu en entier le 23.12 : clé tagesbericht:lage_zuerst_1223 : la situation du jour ; pur."
     ]
    ]
+  },
+  "src/modules/projekte/lnVersand/lnMailErsatz.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Neuf, lu en entier le 23.12 : l'expéditeur des LN quand la zuständige Adresse est absente : la personne connectée, puis zuständig, Vertretung, une adresse du LN-Management ; seulement une adresse active, testée et présente ; clé serveur ln:mail_ersatz_lnb_1223 AUS : le choix d'hier ; pur, partagé avec l'edge ln-mail."
+    ]
+   ]
+  },
+  "src/modules/projekte/planFelder1223.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : après la saisie de l'A-Nr. ou de la Projekt-Nr. au plan, les champs encore vides du jour viennent du projet s'il est unique ; écrit par la porte du plan de l'appelant (schreiben) et le dit ; projets illisibles : rien."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektAbschlussOffen.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Neuf, lu en entier le 23.12 : ce qui reste ouvert quand on archive un projet : jours à venir, sans LN, sans Rechnung, factures non payées, Nachträge sans décision ; LV pas lu : « nicht gelesen » ; ne bloque rien ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektZiel1223.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Neuf, lu en entier le 23.12 : une cloche de projet ouvre son projet : l'id en mémoire de page, pris une fois ; le cycle Nachtrag porte son projet et « 2. Einreichung » ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/projekte/rechnungOhneLv.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Neuf, lu en entier le 23.12 : les factures du Rechnungsausgang qu'aucun Los ne nomme, et une facture stornierte au LV : la ligne « Rechnung » du Handlungsbedarf le dit ; pur ; insBild fait venir la saisie à l'écran une fois."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -3199,7 +3249,8 @@
    "titre_de": "Nachtrag-Kandidat der Maschine als Nachtrag erfassen",
    "fichier_ligne": "src/modules/projekte/components/ProjekteBereich.jsx:346",
    "appels": [
-    "src/modules/projekte/components/ProjekteBereich.jsx:346"
+    "src/modules/projekte/components/ProjekteBereich.jsx:346",
+    "src/modules/projekte/nachtragGruppeGeste1223.js:17"
    ],
    "ecrit": [
     {
@@ -4478,6 +4529,12 @@
     "src/modules/projekte/components/AbrufRechnungVorschlag.jsx:17"
    ],
    "raison": "rechnungRepository.list : lecture de la facturation pour proposer un numéro (clé projekte:abruf_rechnung_vorschlag_1223, AUS)"
+  },
+  {
+   "appels": [
+    "src/modules/projekte/lnVersand/lnVersandDaten.js:71"
+   ],
+   "raison": "ln_mail_absender_heute_1223 : qui des expéditeurs est absent aujourd'hui (lecture) ; clé AUS ou échec : la liste d'hier"
   }
  ],
  "ablaeufe": [
@@ -4520,6 +4577,12 @@
      "geste": "projekte.machbarkeitVarianteVerwerfen",
      "profil": "projektmanager",
      "tut": "Variante verwerfen"
+    },
+    {
+     "geste": "projekte.vertragsdatenSpeichern",
+     "profil": "projektmanager",
+     "ecran": "ProjektAuftrag",
+     "tut": "Art des Auftrags und Priorität"
     }
    ],
    "endSignal": {

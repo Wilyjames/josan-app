@@ -425,6 +425,66 @@
      "Neuf, lu en entier le 23.12 : la table des annonces rapides ; pur."
     ]
    ]
+  },
+  "src/modules/bestaetigung/fallGruppen1223.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : réunit les Planungs-Fälle d'une même absence (personne, motif, Baustelle, semaine) ; un texte écrit autrement reste seul ; le compte de l'en-tête = ce que la liste montre ; pur."
+    ]
+   ]
+  },
+  "src/modules/bestaetigung/fallGruppe1223.jsx": {
+   "lignes": 23,
+   "tranches": [
+    [
+     1,
+     23,
+     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/karteGruende1223.js": {
+   "lignes": 48,
+   "tranches": [
+    [
+     1,
+     48,
+     "Neuf, lu en entier le 23.12 : le signe d'une carte dit sa raison : qui, quel Nachweis, quelle règle de temps ; « darf nicht » seulement si la personne est vraiment bloquée ; un seul manque se nomme, plusieurs se comptent ; pur, mêmes juges qu'hier."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/PlanWirkungStill.jsx": {
+   "lignes": 30,
+   "tranches": [
+    [
+     1,
+     30,
+     "Neuf, lu en entier le 23.12 : la ligne courte quand un changement du plan n'a aucun effet ; « Rückgängig » vient de l'appelant, éteint si la cellule a changé depuis ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/planWirkung/ohneFolgen.js": {
+   "lignes": 6,
+   "tranches": [
+    [
+     1,
+     6,
+     "Neuf, lu en entier le 23.12 : vrai seulement si tout est lu (projets, LV) et que rien ne bouge ; pur."
+    ]
+   ]
+  },
+  "src/modules/maHeute/ohneAbwesenheit.js": {
+   "lignes": 4,
+   "tranches": [
+    [
+     1,
+     4,
+     "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur."
+    ]
+   ]
   }
  },
  "manques": [],

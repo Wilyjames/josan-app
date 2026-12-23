@@ -2136,6 +2136,16 @@
     ]
    ]
   },
+  "src/modules/ln/rechnungFehltStand.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 23.12 : garde en mémoire la liste « Rechnung fehlt » que la file a calculée, pour les écrans qui la redisent ; null = clé éteinte, vide = rien ou pas lu ; aucune écriture au magasin."
+    ]
+   ]
+  },
   "src/modules/ln/rechnungInsPlan.js": {
    "lignes": 170,
    "tranches": [
@@ -3266,6 +3276,16 @@
     ]
    ]
   },
+  "src/modules/projekte/lnVersand/lnMailErsatz.js": {
+   "lignes": 49,
+   "tranches": [
+    [
+     1,
+     49,
+     "Neuf, lu en entier le 23.12 : l'expéditeur des LN quand la zuständige Adresse est absente : la personne connectée, puis zuständig, Vertretung, une adresse du LN-Management ; seulement une adresse active, testée et présente ; clé serveur ln:mail_ersatz_lnb_1223 AUS : le choix d'hier ; pur, partagé avec l'edge ln-mail."
+    ]
+   ]
+  },
   "src/modules/projekte/lnVersand/lnMailLage.js": {
    "lignes": 161,
    "tranches": [
@@ -3661,6 +3681,16 @@
     ]
    ]
   },
+  "src/modules/projekte/planFelder1223.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : après la saisie de l'A-Nr. ou de la Projekt-Nr. au plan, les champs encore vides du jour viennent du projet s'il est unique ; écrit par la porte du plan de l'appelant (schreiben) et le dit ; projets illisibles : rien."
+    ]
+   ]
+  },
   "src/modules/projekte/preisLuecke.js": {
    "lignes": 10,
    "tranches": [
@@ -3668,6 +3698,16 @@
      1,
      10,
      "Neuf, lu en entier le 23.12 : la phrase « Std. ohne Preis » quand une partie seulement des heures a un prix ; pur."
+    ]
+   ]
+  },
+  "src/modules/projekte/projektAbschlussOffen.js": {
+   "lignes": 51,
+   "tranches": [
+    [
+     1,
+     51,
+     "Neuf, lu en entier le 23.12 : ce qui reste ouvert quand on archive un projet : jours à venir, sans LN, sans Rechnung, factures non payées, Nachträge sans décision ; LV pas lu : « nicht gelesen » ; ne bloque rien ; pur."
     ]
    ]
   },
@@ -3741,6 +3781,16 @@
     ]
    ]
   },
+  "src/modules/projekte/projektZiel1223.js": {
+   "lignes": 39,
+   "tranches": [
+    [
+     1,
+     39,
+     "Neuf, lu en entier le 23.12 : une cloche de projet ouvre son projet : l'id en mémoire de page, pris une fois ; le cycle Nachtrag porte son projet et « 2. Einreichung » ; aucune écriture."
+    ]
+   ]
+  },
   "src/modules/projekte/punktFolge.js": {
    "lignes": 34,
    "tranches": [
@@ -3758,6 +3808,16 @@
      1,
      213,
      "Porte de la QM-Freigabe des modèles (state:qm_freigaben, seriellesRepository + torWache('qm_freigabe') l.210-211) : freigabeErteilen (l.143 : seule la version suivie KONTROLLE_INTERNE_VERSION, second appui sans réécriture, sSet l.154, Verlauf qm_freigabe_erteilt l.124 via spure, cloches info dispo:chefin/teamleiter/qm sauf l'auteur l.160-168) ; freigabeZurueckziehen (l.174 : motif obligatoire, delete de la clé, sSet l.189, Verlauf, cloches wichtig) ; cloches en tâche de fond ordonnée (imHintergrund, l.129-131, échec avalé). Les Kontrollbögen déjà préparés ne sont pas touchés : la nouvelle version vient de « Kontrollbogen vorbereiten » (nachfuehren). Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+    ]
+   ]
+  },
+  "src/modules/projekte/rechnungOhneLv.js": {
+   "lignes": 47,
+   "tranches": [
+    [
+     1,
+     47,
+     "Neuf, lu en entier le 23.12 : les factures du Rechnungsausgang qu'aucun Los ne nomme, et une facture stornierte au LV : la ligne « Rechnung » du Handlungsbedarf le dit ; pur ; insBild fait venir la saisie à l'écran une fois."
     ]
    ]
   },
@@ -6797,12 +6857,12 @@
    ]
   },
   "src/modules/tagesbericht/components/MeineSchritteV2.jsx": {
-   "lignes": 37,
+   "lignes": 38,
    "tranches": [
     [
      1,
-     37,
-     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture. · Relu 18.12 (diff depuis f3a5952189) : ADAPT JUMEAU — profileVon (jumeauAn, kontoProfile, verlaufAkteur) ; texte selon la clé. Lecture seule, aucune écriture."
+     38,
+     "Sous hotfix:meine_schritte_v2_1215 : « Deine Schritte nach Profil » selon la répartition v2 (meineSchritteSicht), étapes sans profil fixe (Lohn, vier Augen) comptées à part. Affichage seul, aucune écriture. · Relu 18.12 (diff depuis f3a5952189) : ADAPT JUMEAU — profileVon (jumeauAn, kontoProfile, verlaufAkteur) ; texte selon la clé. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 6d7c3f19d967c5c1abc0ad539c0fcdacbcf97b16) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8008,6 +8068,16 @@
      291,
      579,
      "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/ohneTechnik.js": {
+   "lignes": 21,
+   "tranches": [
+    [
+     1,
+     21,
+     "Neuf, lu en entier le 23.12 : sorti de netzCockpit.js tel quel : retire d'un texte montré les identifiants techniques ancrés (uuid, pt_…, :S31, préfixes en tête) ; n'importe rien, pour que le téléphone du Mitarbeiter ne charge pas le catalogue."
     ]
    ]
   },

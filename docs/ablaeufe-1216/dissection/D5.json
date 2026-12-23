@@ -3278,7 +3278,7 @@
   {
    "id": "plan1222.autopilot_stufe",
    "titel": "Autopilot-Stufe in der Stadt setzen",
-   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen",
+   "schreibt": "RPC zwilling_autonomie_setzen über reglerPorten().autonomieSetzen ; Verlauf « zwilling_autonomie »",
    "ecran": "Planspiel › Stadt › Autopilot",
    "ausloeser": "clic",
    "profil": "chefin",
@@ -3291,7 +3291,8 @@
    "aktiv": true,
    "wo": [
     "src/modules/planspiel1215/host/plan1222/ville-autopilot/VilleAutopilot.jsx:58",
-    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52"
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:52",
+    "src/modules/planspiel1215/host/plan1222/ville-autopilot/lesen.js:42"
    ]
   },
   {

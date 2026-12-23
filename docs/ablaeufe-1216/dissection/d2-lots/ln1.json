@@ -840,6 +840,16 @@
      "Neuf, lu en entier le 23.12 : les nombres fehlt, prüfen et kommt ; pur."
     ]
    ]
+  },
+  "src/modules/ln/rechnungFehltStand.js": {
+   "lignes": 14,
+   "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 23.12 : garde en mémoire la liste « Rechnung fehlt » que la file a calculée, pour les écrans qui la redisent ; null = clé éteinte, vide = rien ou pas lu ; aucune écriture au magasin."
+    ]
+   ]
   }
  },
  "gestes": [
@@ -2359,6 +2369,12 @@
     "src/modules/ln/abrechenbarGlocke.js:79"
    ],
    "raison": "rechnungRepository.list : lecture de la facturation avant de sonner « abrechenbar » (la cloche elle-même : ln.tech.abrechenbarGlocke)"
+  },
+  {
+   "appels": [
+    "src/modules/ln/useRechnregEineQuelle1213.js:38"
+   ],
+   "raison": "rechnregMitZahlungLesen : la Zuordnung relue pour la même règle sans React (Dossiers) ; illisible : le registre tel quel"
   }
  ],
  "ablaeufe": [
