@@ -27,7 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import * as W from "./k713.welt.js";
-import { ohneKetteCss } from "../zahlen-1215/_cssKette1223.js";   // CSS 23.12, nommée
+import { ohneBilanzRem, ohneKetteCss } from "../zahlen-1215/_cssKette1223.js";   // CSS 23.12, nommée
 
 vi.setConfig({ testTimeout: 300000 });
 afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); });
@@ -271,7 +271,7 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
 describe("④ R51 · AUS : la Lage d'aujourd'hui, à l'octet", () => {
   it("clé absente, « aus », « AN », vide : HTML identique à la base, fermé et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN", async () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) for (const v of AUS_WERTE) {
-      const html = ohneFadenCss(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen))), k = `${nom}|${offen}`;
+      const html = ohneFadenCss(ohneBilanzRem(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen)))), k = `${nom}|${offen}`;
       if (k in BASIS_LAGE_K8912) {
         expect(html).toContain('data-lesbar="rahmen"');
         expect(sha(html), `${k} · ${v} (base + K8/9/12 + E8)`).toBe(BASIS_LAGE_K8C[k]);
