@@ -1,3 +1,16 @@
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs
+index 0f127cf6973..8b54e4f05f4 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-26-tage.mjs
+@@ -49,7 +49,7 @@ const gut = await probe('test-26-tage', process.argv[2], async (T) => {
+   P('Links steht die Kalenderwoche', !o.dez || o.kw.join() === '49,50,51,52,53', o.kw.join()); P('Feiertage tragen ihren Namen', !o.dez || ['24. Heiligabend', '25. 1. Weihnachtstag', '26. 2. Weihnachtstag'].every(x => o.FE.includes(x)), o.FE.join(' · '));
+   P('Mehr Änderungen, kräftigere Füllung', o.st.length > 1 && o.st.every((x, i) => !i || x > o.st[i - 1]), o.st.join(' < ')); P(`Jeder Tag sagt in Worten, was seine Punkte zeigen (${o.rot} rot, ${o.gelb} gelb)`, !o.f.length && o.rot > 0 && o.gelb > 0, o.f.slice(0, 4).join(' | '));
+   /* die Blase: Maus oder langes Drücken */
+-  const mitte = sel => T.js(s => { const e = document.querySelector(s); if (e.getBoundingClientRect().top < 120 || e.getBoundingClientRect().bottom > innerHeight - 170) e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
++  const mitte = sel => T.js(s => { const e = document.querySelector(s); const s0 = document.getElementById('seite').getBoundingClientRect(); /* am Telefon beginnt das Blatt erst in der Mitte: Der Tag muss darin zu sehen sein, nicht nur auf dem Schirm */ if (e.getBoundingClientRect().top < Math.max(120, s0.top + 40) || e.getBoundingClientRect().bottom > innerHeight - 170) e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
+   const cdp = T.klein ? await T.p.context().newCDPSession(T.p) : null, finger = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: x == null ? [] : [{ x, y }] });
+   const tz = await T.js(() => { const p = TAGWAHL.plan().iso; return [p[0], p[Math.min(4, p.length - 1)]]; }), A = `#tafelR .vkg [data-t="${tz[0]}"]`, B = `#tafelR .vkg [data-t="${tz[1]}"]`;
+   await T.js(() => document.querySelector('#vkal').scrollIntoView({ block: 'center' })); await T.p.waitForTimeout(200); let a = await mitte(A);
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-55-kalender.mjs b/docs/plan-1217/planspiel-direkt-1223/seite/abnahme/test-55-kalender.mjs
 new file mode 100644
 index 00000000000..360fd2f8beb
@@ -35,6 +48,19 @@ index 00000000000..360fd2f8beb
 +  if (!T.klein) { await T.js(() => document.getElementById('ww-A-tag-dk').focus()); await taste('ArrowDown'); await taste('PageDown'); await taste('ArrowRight'); const n = await T.js(() => document.activeElement.dataset.d); await taste('Enter'); P('Tastatur: Monat vor, Tag vor, Enter', !!n && n > ziel && await T.js(n => document.getElementById('ww-A-tag').value === n, n), n); await taste('ArrowDown'); await taste('Escape'); P('Esc schließt nur den Kalender', await T.js(() => !document.querySelector('.dliste') && !!document.getElementById('ww-A-tag'))); }
 +});
 +process.exit(gut ? 0 : 1);
+diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js b/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js
+index 808e84487f1..1d16cabba48 100644
+--- a/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js
++++ b/docs/plan-1217/planspiel-direkt-1223/seite/blatt.js
+@@ -19,7 +19,7 @@ const BLATT = (() => {
+   /* ---------- Ziehen ---------- */
+   let Z = null; const v0 = { t: 0, y: 0, v: 0 };
+   s.addEventListener('pointerdown', e => { if (!an() || !e.isPrimary) return; const griff = !!e.target.closest('#griff'); if (!griff && (S.bl === 'gross' || e.pointerType === 'mouse' || e.target.closest('input,select,textarea'))) return; Z = { id: e.pointerId, x: e.clientX, y: e.clientY, h: s.offsetHeight, los: 0 }; v0.t = e.timeStamp; v0.y = e.clientY; v0.v = 0; });
+-  s.addEventListener('pointermove', e => { if (!Z || e.pointerId !== Z.id) return; const dy = Z.y - e.clientY, dx = Math.abs(e.clientX - Z.x); if (!Z.los) { if (Math.abs(dy) < 8 || Math.abs(dy) < dx) return; Z.los = 1; Z.y -= dy > 0 ? 8 : -8; s.setPointerCapture(e.pointerId); s.classList.add('zieht'); if (S.bl === 'zeile') r.dataset.blatt = 'halb'; }
++  s.addEventListener('pointermove', e => { if (!Z || e.pointerId !== Z.id) return; if (!Z.los && TAGWAHL.imZug()) { Z = null; return; } const dy = Z.y - e.clientY, dx = Math.abs(e.clientX - Z.x); if (!Z.los) { if (Math.abs(dy) < 8 || Math.abs(dy) < dx) return; Z.los = 1; Z.y -= dy > 0 ? 8 : -8; s.setPointerCapture(e.pointerId); s.classList.add('zieht'); if (S.bl === 'zeile') r.dataset.blatt = 'halb'; }
+     const dt = e.timeStamp - v0.t; if (dt > 12) { v0.v = (v0.y - e.clientY) / dt; v0.t = e.timeStamp; v0.y = e.clientY; } Z.z = Math.max(52, Math.min(mass('gross'), Z.h + Z.y - e.clientY)); s.style.height = Z.z + 'px'; });
+   const ende = e => { if (!Z || e.pointerId !== Z.id) return; const q = Z; Z = null; if (!q.los) return; s.classList.remove('zieht'); void s.offsetHeight; KEINKL = 1; setTimeout(() => { KEINKL = 0; }, 60); const ruht = e.timeStamp - v0.t > 90, ziel = q.z + (ruht ? 0 : v0.v * 180); zuletzt = ''; 
+     /* Wer deutlich zieht, kommt mindestens eine Höhe weiter ; wer weit oder schnell zieht, auch zwei */
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/datumfeld.js b/docs/plan-1217/planspiel-direkt-1223/seite/datumfeld.js
 new file mode 100644
 index 00000000000..d95a00ab809
@@ -169,7 +195,7 @@ index d7a6760b6a8..6142f60fa28 100644
 +.dknopf>span{white-space:nowrap}.wwz:has(.dknopf){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 +@media(max-width:400px){#rahmen button.dknopf{gap:6px;padding-inline:11px 9px}}
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js
-index 8cb40c9f303..69d8bbb0956 100644
+index 8cb40c9f303..638f93f9934 100644
 --- a/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js
 +++ b/docs/plan-1217/planspiel-direkt-1223/seite/teile/b8k-tagwahl.js
 @@ -4,8 +4,9 @@
@@ -252,7 +278,7 @@ index 8cb40c9f303..69d8bbb0956 100644
      R.addEventListener('touchcancel', () => { loesen(); zieht = null; F0 = null; }); R.addEventListener('contextmenu', e => { if (Date.now() - tipp < 3000 && e.target.closest('.vkg')) e.preventDefault(); });
    });
 -  return { zeile, plan, auf, zr, zrName, weiter };
-+  return { zeile, plan, auf, zr, zrName, weiter, MONAT, WT, kwVon, fest, plusM, heute, voll, de };
++  return { /* lange gedrückt: Der Finger wählt Tage, das Blatt bleibt stehen (blatt.js) */ imZug: () => !!(zieht && zieht.f), zeile, plan, auf, zr, zrName, weiter, MONAT, WT, kwVon, fest, plusM, heute, voll, de };
  })();
  window.TAGWAHL = TAGWAHL;
 diff --git a/docs/plan-1217/planspiel-direkt-1223/seite/vergangen.js b/docs/plan-1217/planspiel-direkt-1223/seite/vergangen.js
