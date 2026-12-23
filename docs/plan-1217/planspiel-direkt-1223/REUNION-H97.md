@@ -30,6 +30,7 @@ Règle : le DERNIER sha poussé de chaque branche dont la fiche dit PRÊT. Un lo
 | 22 | Z5, un nouveau Mitarbeiter jusqu'à sa première Schicht finie ; **le mot de passe ne reste plus dans la porte après la fermeture automatique** (`prets/Z5-NEUER-MA.md`) | c4/neuer-ma-1223 | 0d54ec56111 | aucune | – | `ma:zeiten_nach_schicht_1223` éteinte ; le reste sans clé |
 | 23 | Z5, le mot de passe est vidé après la connexion, seul, depuis h96k (petite pose, demandé par COORD4) | c4/fix-anmelden-leer-1223 | 0725307663e | aucune | – | sans clé ; déjà contenu dans neuer-ma |
 | 24 | Z5, un Mitarbeiter retiré : l'Einsatzleitung l'apprend, voit ses Schichten et les remplace ; **petite pose depuis h97a, le plan seul** (`prets/Z5-MA-GEHT.md`) | c4/fix-abgang-plan-1223 | **7bf530fc44f** (app réunie : c4/ma-geht-suite-1223 @ 983aae57d0f) | aucune | – | `stammdaten:austritt_schichten_1223` éteinte ; le Verlauf et la chaîne corrigés sans clé |
+| – | Z5, le conducteur est absent : ses passagers et la Dispo Fahrgemeinschaft l'apprennent ; petite pose depuis h97a (`prets/Z5-KRANK-MORGEN.md`) | c4/fix-fahrer-abwesend-1223 | **a3c2c1ebe2a** | aucune | – | `fahrgemeinschaft:fahrer_abwesend_1223` éteinte |
 | – | Serveur plus rapide | `c2/serveur-eins-1223`, en préparation chez C2-VITESSE-SERVEUR | – | une seule série | – | – |
 | – | Zwilling + Smart + Josan | `c4/zwilling-smart-tete-1223` : quand COORD4 la dit prête | – | – | – | – |
 

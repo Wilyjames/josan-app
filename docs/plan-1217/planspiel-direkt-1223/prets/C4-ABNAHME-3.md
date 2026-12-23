@@ -526,3 +526,16 @@ Suite sur c638ec8f1d7 :
 - Coupures une par une, Lage et 6 autres écrans : `state:ketten` → Lage « 0 läuft » (vrai 8), rien d'honnête à côté ; `app:stammdaten` → Dokumente « Wer ist nicht planbar (0) » (vrai 1), « Keine Mitarbeiter. ». `state:verwaltung`, `state:dokumente`, `state:projekte`, `state:unterkunft`, `tagesbericht_…` : aucun faux zéro.
 - Dokumente sans le plan : « Nachweise, die vor einer geplanten Schicht ablaufen (0) » est faux (vrai : 2).
 - h97c a déjà ces défauts, ou plus ; A et B sont chez Z3.
+- `state:chat` coupé : aucun faux zéro. La série une par une est finie sur c638ec8f1d7.
+
+### 66975ecc891, serveur coupé, écrans pas encore jugés : ROUGE (pas comparé avec h97c)
+
+| Coupure | Écran | Ce qui est écrit | Vrai |
+|---|---|---|---|
+| plan | Projekte (Direction, LN-Bearbeiter, Projektmanager) | « 0,0 / 3.600,0 Std. », « 0 % · Rest 3.600,0 Std. », 3 projets | 5.310 / 3.600, 147,5 %, dépassé |
+| plan | Lage, Direction | « Heute ist keine Schicht geplant. » (2 fois) | 10 |
+| plan et tout | Leistungsnachweise | « Keine Woche vorhanden. » | lecture manquante |
+| tout | Projekte | « Projekte & Nachträge (0) » | 3 |
+| tout | Entscheidungen, Direction | « Alle 0 », « Kritisch 0 », avec une phrase honnête à côté | 3 et 1 |
+
+Non fait : Nachrichten (l'adresse ouvre un autre écran), Finanzen.

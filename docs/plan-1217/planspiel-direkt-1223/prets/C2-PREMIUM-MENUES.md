@@ -185,5 +185,20 @@ Plus de `<select>` au téléphone dans Legende et Prüfen : une rangée de bouto
 - Bulle au survol, au focus ou à l'appui long. Glisser choisit une période (« 14. bis 18.12. ») ; au doigt : appui long puis glisser ; au clavier : Umschalt et flèches, puis Enter ; Umschalt et clic va du jour choisi au jour cliqué. La ville joue les changements de ces jours à la suite et s'arrête au dernier.
 - Mesure avec 20 139 entrées inventées : ouverture 24 ms à 1440, 12 ms à 390 ; entrer dans « Verlauf » 56 et 61 ms.
 - Épreuve `abnahme/test-26-tage.mjs` : 38/38 à 1440 et 1906, 29/29 à 390 et 360. `test-07` lisait les jours en ouvrant le calendrier : il l'ouvre maintenant seulement s'il est fermé.
-- Reste : vue « Jahr » (4), la même pièce dans Vorschau, Simulation et Steuerpult (6), les autres murs de boutons, puis les quatre `<select>`.
+- Pour la page en production (18350d405ee) : `prets/kalender-auf-18350d405ee.patch`, essayé sur cette page ; pas essayé sur 4300cb6 ni h-zwei, absents de GitHub.
 - Planches : `captures/premium/kalender-1` à `kalender-4`.
+
+## Les listes du navigateur remplacées (23.12., soir)
+
+- Une seule pièce, `seite/wahlknopf.js` et `seite/stil-zzb-wahl.css`, pose notre bouton et notre liste sur CHAQUE `<select>` de la page : `zwei-wege.js`, `was-waere.js`, `spielen.js`, `vorlieben.js`, et aussi Simulation, Einstellen et Autopilot (`auswahl()`). Le `<select>` reste caché et garde la valeur : aucun de ces fichiers n'est modifié. Une ligne en plus dans `reihenfolge.txt`.
+- Recherche au-dessus de 10 entrées ; clavier complet ; Esc ne ferme que la liste ; la liste reste ouverte quand un calcul redessine le panneau.
+- Le texte de l'heure de lecture passe à 12 px aussi sous 360 (`stil-zz9-schau.css`).
+- Épreuve `abnahme/test-53-auswahl.mjs` : 14/14 à 1440, 12/12 à 390 et 360. `test-37-vorlieben` 24/24 sur la page directe. Planche `captures/premium/auswahl-1-vorher-nachher.jpg`.
+
+## Ce qui reste ouvert
+
+- Calendrier, point 4 : la vue « Jahr » (la période est faite).
+- Calendrier, point 6 : la même pièce dans Vorschau, Simulation et Steuerpult ; les champs de date de « Was wäre wenn? » sont encore ceux du navigateur.
+- Autre mur de boutons trouvé : « Woche wählen » (`.wochz`, `vergangen.js`, 12 boutons).
+- Carte du véhicule : une vingtaine de lignes à grouper par thème (`dingkarte.js`).
+- Au téléphone, le mois est sous le pli du panneau : il faut faire défiler pour le voir entier.
