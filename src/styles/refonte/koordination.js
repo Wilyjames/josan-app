@@ -273,7 +273,8 @@ export const REFONTE_KOORDINATION_CSS = `
 /* 23.12 · CSS-BUERO : la même règle pour les écrans qui sautaient encore (mesuré : Unterkunft 0,47, Mein digitaler Zwilling 0,37, Assistent 0,33,
    Durchführung 0,13, Material 0,15, Lage 0,12). Seulement tant que la lecture court ; l'Assistent garde toujours la hauteur d'un écran. */
 @media (min-width:768px){
-.content .uk-bereich>.skel-karte[aria-busy="true"],.content .mat-mod>.skel-lade:not(:has(+.skel-lade)),.content .tb-mzf>.tb-mzf-hinweis:not([data-schritt-ende]),
+.content .uk-bereich>.skel-karte[aria-busy="true"],.content .tb-mzf>.tb-mzf-hinweis:not([data-schritt-ende]),
 .content .start-seite>[data-anker="zwilling.leitstand"]:has(.zpl-skelett),.content .rf-komm-df[aria-busy="true"]>.fsearch{margin-bottom:100vh;margin-bottom:100svh}
+.content .mat-mod>.skel-lade:not(:has(+.skel-lade)){margin-bottom:137px}
 .content>[data-anker="assistent.tor"]{min-height:100vh;min-height:100svh}}
 `;

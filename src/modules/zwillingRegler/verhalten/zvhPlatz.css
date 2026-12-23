@@ -1,6 +1,5 @@
 /* CSS-BUERO (23.12.2026) : la place de la carte du Zwilling pendant la lecture (ZvhPlatz.jsx). Dès 768 ; en dessous, rien ne change.
-   Vide seulement : dès que la carte est là, c'est elle qui donne la hauteur. Si elle ne vient pas, la place se rend après huit secondes. */
+   Vide seulement : dès que la carte est là, c'est elle qui donne la hauteur. */
 @media screen and (min-width: 768px) {
-  .zvh-platz:empty { min-height: var(--zvh-platz); animation: zvh-platz-zu 1ms 8s forwards; }
+  .zvh-platz:not([data-zu]):empty { min-height: var(--zvh-platz); }
 }
-@keyframes zvh-platz-zu { to { min-height: 0; } }

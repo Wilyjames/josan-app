@@ -34,7 +34,7 @@ export default function WaErinnerung({ week, eins, statusVon, waState, an = unde
     if (!ein || !week || daten === undefined) return null;
     try { return erinnerungsPlan({ eins, statusVon, conf2: daten || {}, waState, monday: week.monday, jetzt: jetzt ? new Date(jetzt) : new Date() }); } catch { return null; }
   }, [ein, week, eins, statusVon, daten, waState, jetzt]);
-  if (!plan) return ein && week && daten === undefined && !q.isError ? <ZvhPlatz name="wa" hoehe={199} /> : null;   // la lecture court : la place de la carte est gardée
+  if (!plan) return ein && week && daten === undefined && !q.isError ? <ZvhPlatz name="wa" hoehe={187} /> : null;   // la lecture court : la place de la carte est gardée
   const sofort = plan.filter((p) => p.jetzt).length;
   const sicht = alle ? plan : plan.slice(0, MAX);
   return (
