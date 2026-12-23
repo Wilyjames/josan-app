@@ -5,19 +5,23 @@
 //    FAELLE  { faelle, nichtGelesen }                     les cas du Planspiel (options, conséquences, heure)
 //    DRAN    { vorgaenge, nichtGelesen, vertretung }      les Abläufe et Aufgaben en cours, et qui les porte aujourd'hui
 //    MA      la sortie de lageMitarbeiter()               pour profil « mitarbeiter »
+//    SPAETER la liste des reports (lib/smart/aufschub.js) ; null = pas lue ; absente = l'appelant les a déjà retirés
 //  kern/teile.js les réunit depuis ce que l'app tient déjà, sans lecture de plus.
 //
 //  Rend { eintraege, vorn, gruppen, danach, zahlen, nichtGelesen } :
 //    eintraege  tout ce qui attend maintenant, le plus urgent d'abord ;
 //    vorn       les cinq premiers à montrer : au plus deux du même sujet, pour qu'un sujet ne cache pas les autres ;
 //    gruppen    [{ thema, anzahl, geste, ziel, regel, rot, ids }] ; anzahl = le compte du Planspiel (PROFILE.dran.jeArt) ;
+//    vertagt    ce que la personne a remis (« Später »), avec `spaeterBis` ; revient à l'heure dite ou dès que le fait change ;
 //    danach     ce qui vient plus tard, le plus proche d'abord ;
 //    zahlen     { offen, rot, lohn } : offen = PROFILE.dran.gesamt, `offen + lohn` = la Lage ; null = pas lu ;
 //    nichtGelesen  les mots de ce qui manque. Jamais un faux 0.
+//  Un eintrag porte aussi ziel.text (= geste) et `spaeter` : ce qu'un « Später » doit écrire, un report par ligne (aufschubNeu({ aufgabe })), pour que la chose parte partout.
 //  Un eintrag : { id, art, was, wo, wann, warumDu, folge, bis, dringend, ziel, quelle } + { geste, regel, anzahl, rang, ids, person, tag, warum, fall }.
 //    id = celui du cas dans le Planspiel quand il y est, sinon celui du fait de la Lage ; ids = tous les numéros que cette ligne couvre.
 // ============================================================
 import { entscheidungRang, zielFuer, ENTSCHEIDUNG_ANKER, reiterFuer, regelVon } from "../../../lib/entscheidungen.js";
+import { aufschubFuer } from "../../../lib/kompass.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
@@ -25,7 +29,7 @@ import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { SORTE, wortVon } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
-import { berlinInstant, berlinJetzt, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
+import { berlinInstant, berlinJetzt, bisText, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
 
 const L = (x) => (Array.isArray(x) ? x : []);
 const s = (x) => String(x ?? "").trim();
@@ -73,9 +77,9 @@ function ausFakt(f, profil, vertretung, heute, jetzt) {
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
     was, wo: schutz ? null : s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
-    warumDu: warumDu(profil, { fuer, traeger: netz ? null : traeger }), folge: w.folge, bis: frist ? deTag(frist) : tag && tag >= heute ? `vor der Schicht am ${deTag(tag)}` : null,
+    warumDu: warumDu(profil, { fuer, traeger: netz ? null : traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
     dringend: f.schwere === "rot" || (!!frist && frist < heute) || (!!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(f, profil), quelle: "Lage",
-    geste: w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : s(f.ursache) || (r && r.ursache) || null, fall: null,
+    geste: w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : s(f.ursache) || (r && r.ursache) || null, fall: null, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
   };
 }
 
@@ -87,10 +91,10 @@ function ausFall(x, profil, q, heute, jetzt) {
   const geste = L(x.gesten).map((g) => ({ g, z: zielAusGeste(g) })).find((y) => y.z) || null;
   return {
     id: s(x.id), art: "fall", was: lohn ? w.was : s(x.titel), wo: lohn ? null : s(x.baustelle) || s(x.person) || null, wann: wannText(iso, null),
-    warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? s(folge.was) : null), bis: s(x.frist) || null,
+    warumDu: warumDu(profil, { fuer: q && q.fuer, traeger: q ? null : x.zustaendig }), folge: lohn ? null : w.folge || (folge ? s(folge.was) : null), bis: bisText(iso, heute) || s(x.frist) || null,
     dringend: x.zustand === "blockiert" || (!!tag && tag <= tagePlus(heute, 1)), ziel: geste ? geste.z : zielVon({ regel, ziel: null }, profil), quelle: "Planspiel",
     geste: geste ? s(geste.g.name) : w.geste, regel: regel || s(x.sorteId) || s(x.sorte), schwere, anzahl: 1, rang, ids: [s(x.id)], person: lohn ? null : s(x.person) || null, tag, warum: lohn ? null : s(x.was) || s(x.ursache) || null,
-    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null },
+    fall: lohn ? null : { stunden: x.stunden ?? null, stundenText: x.stundenText || null, optionen: L(x.optionen).length, weitere: x.weitere || null }, spaeter: [{ id: s(x.id), stand: x.zustand ?? null, anzahl: null, schwere }],
   };
 }
 
@@ -99,9 +103,9 @@ function ausVorgang(v, profil, heute, jetzt) {
   const blockiert = v.stand === "blockiert", schwere = blockiert || (frist && frist < heute) ? "orange" : "info";
   return {
     id: s(v.id), art: v.art, was: s(v.titel) || "Ein Schritt wartet auf dich", wo: aufgabe || lohn ? null : s(v.name) || null, wann: v.seit ? `seit ${tagWort(isoTag(v.seit))}` : null,
-    warumDu: warumDu(profil, { fuer: v.fuer }), folge: aufgabe && !blockiert ? "Wer darauf wartet, kommt nicht weiter." : w.folge, bis: frist ? deTag(frist) : null, dringend: !!frist && frist < heute,
+    warumDu: warumDu(profil, { fuer: v.fuer }), folge: aufgabe && !blockiert ? "Wer darauf wartet, kommt nicht weiter." : w.folge, bis: bisText(frist, heute), dringend: !!frist && frist < heute,
     ziel: { view: aufgabe ? "todosall" : "lage", anker: null, reiter: null, pfad: aufgabe ? "/todosall" : "/lage" }, quelle: aufgabe ? "Aufgaben" : "Abläufe", geste: aufgabe ? "Aufgabe öffnen" : "Schritt öffnen",
-    regel: aufgabe ? "aufgabe" : "ablauf", schwere, anzahl: 1, rang: entscheidungRang({ frist, impakt: "termin", schwere }, jetzt), ids: [s(v.id)], person: null, tag: frist, warum: s(v.grund) || null, fall: null, schritt: v.schritt ? { nr: v.schritt, von: v.von } : null,
+    regel: aufgabe ? "aufgabe" : "ablauf", schwere, anzahl: 1, rang: entscheidungRang({ frist, impakt: "termin", schwere }, jetzt), ids: [s(v.id)], person: null, tag: frist, warum: s(v.grund) || null, fall: null, schritt: v.schritt ? { nr: v.schritt, von: v.von } : null, spaeter: [{ id: s(v.id), stand: v.stand ?? null, anzahl: null, schwere }],
   };
 }
 
@@ -132,8 +136,11 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   for (const x of D ? L(D.nichtGelesen) : ["Laufende Abläufe", "Aufgaben"]) nicht.push(s(x));
   if (!F || !Array.isArray(F.faelle)) nicht.push("Berechnete Fälle der Woche"); else for (const x of L(F.nichtGelesen)) nicht.push(s(x && x.sorte ? x.sorte : x));
 
-  const lohnF = lohnVon(alle || []).filter((f) => !f.nichtGemessen), offen = offeneVon(alle || []);
-  const jede = offen.map((f) => ausFakt(f, p, vertretung, heute, zeit));
+  // « Später » : la règle du Kompass (aufschubFuer), sur le fait tel que la file le donne ; la Lage compte de la même façon
+  const spaeterL = Array.isArray(T.SPAETER) ? T.SPAETER : null; if (T.SPAETER === null) nicht.push("Was du auf später gelegt hast");
+  const vertagtBis = (x) => { const a = spaeterL && aufschubFuer(x, spaeterL, zeit); return a && a.vertagt ? a.vertagt.bis : null; };
+  const lohnF = lohnVon(alle || []).filter((f) => !f.nichtGemessen && !vertagtBis(f)), gezaehlt = offeneVon(alle || []), offen = gezaehlt.filter((f) => !vertagtBis(f));
+  const bauen = (f) => ausFakt(f, p, vertretung, heute, zeit), jede = offen.map(bauen), vertagt = gezaehlt.filter((f) => vertagtBis(f)).map((f) => ({ ...bauen(f), spaeterBis: vertagtBis(f) }));
 
   // les cas du Planspiel qui sont chez ce profil : chacun prend la place du fait qu'il raconte, jamais une deuxième ligne
   const weg = new Set(), faelle = [];
@@ -142,21 +149,26 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
     const q = D ? dranFuerFall(x, D) : null; if ((q && q.profil ? q.profil : x.zustaendig) !== p) continue;
     const e = ausFall(x, p, q, heute, zeit), [regel, ganz] = SORTE[x.sorte] || [null, false];
     if (istLohn(regel) || x.zustaendig === "lohn") continue;   // le nombre de la paie est dans `zahlen.lohn`, jamais une ligne
-    const von = regel ? jede.filter((f) => f.regel === regel && !weg.has(f)) : [], deckt = ganz ? von : von.filter((f) => gleich(f, x)).slice(0, 1);
-    for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); }
+    const passt = (l) => { const von = regel ? l.filter((f) => f.regel === regel && !weg.has(f)) : []; return ganz ? von : von.filter((f) => gleich(f, x)).slice(0, 1); }, deckt = passt(jede);
+    // remis lui-même, ou tous ses faits remis ailleurs : le cas attend avec eux ; un fait neuf garde sa ligne
+    const eigen = vertagtBis(e.spaeter[0]), dort = passt(vertagt);
+    if (eigen) { vertagt.push({ ...e, spaeterBis: eigen }); continue; }
+    if (!deckt.length && dort.length) continue;
+    for (const f of deckt) { weg.add(f); e.ids.push(...f.ids); e.spaeter.push(...f.spaeter); }
     if (deckt.length) { e.anzahl = deckt.reduce((n, f) => n + f.anzahl, 0); e.rang = Math.max(e.rang, ...deckt.map((f) => f.rang)); e.dringend = e.dringend || deckt.some((f) => f.dringend); }
     faelle.push(e);
   }
-  const da = new Set(jede.flatMap((e) => e.ids).map((i) => i.toLowerCase()));
+  const da = new Set([...jede, ...vertagt].flatMap((e) => e.ids).map((i) => i.toLowerCase()));
   const gedeckt = (v) => { const id = s(v.id).toLowerCase(); return [...da].some((i) => i.startsWith(`netz:${id}#`) || i === `aufgabe_ueberfaellig:${id}` || i === `aufgabe_blockiert:${id}`); };
   const fallVorgang = new Set((F ? L(F.faelle) : []).map((x) => s(x && x.ablauf && x.ablauf.vorgang)).filter(Boolean));
-  const vorgaenge = D ? L(D.vorgaenge).filter((v) => v && v.dran === p && v.rolle !== "lohn" && !gedeckt(v) && !fallVorgang.has(s(v.id))).map((v) => ausVorgang(v, p, heute, zeit)) : [];
+  const vorgaenge = D ? L(D.vorgaenge).filter((v) => v && v.dran === p && v.rolle !== "lohn" && !gedeckt(v) && !fallVorgang.has(s(v.id))).map((v) => ausVorgang(v, p, heute, zeit)).filter((e) => { const b = vertagtBis(e.spaeter[0]); if (b) vertagt.push({ ...e, spaeterBis: b }); return !b; }) : [];
 
+  for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt]) e.ziel = { ...e.ziel, text: e.geste };
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
   const lohn = lohnF.length;
   return {
-    eintraege, vorn: vorneVon(eintraege), gruppen: gruppenVon(offen, jede, p), danach,
+    eintraege, vorn: vorneVon(eintraege), gruppen: gruppenVon(offen, jede, p), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))],
   };
