@@ -796,3 +796,18 @@ Stammdaten seules coupées, 1440, Verwaltung et Direction, `/dokumente` : « Nam
 
 ### Mitarbeiter, tête réunie 0894e3259ee, deux clés, contre 3e990376b56 (01:05) : BON
 360, six onglets : tous les boutons sont là, aucune erreur, rien ne déborde. Plan, Stunden, Team, Tank, Material : mêmes mots. Heute dit en plus « Dein Team hat dich um … vor Ort gemeldet » et la Schicht de demain.
+
+### M1, M2, M4, M5 rejoués, Z0, c4/m2-medizin-1223 @ 459495a0c19 (24.12., 00:35) : BON
+Clés de production, données inventées, filtre 672000 posé pour M1/M2.
+
+| Essai | Avant | 459495a0c19 |
+|---|---|---|
+| M1/M2, tout le monde a un document valable : lignes médicales dans la Lage, Teamleiter et Einsatzleitung | 12 | **0** |
+| M2, faux faits dans la base commune, après Verwaltung, Teamleiter, Einsatzleitung et QM | 12 | **0** |
+| M4, « Mitarbeiter nicht planbar », après Teamleiter, Einsatzleitung | 24 | **1**, le vrai |
+| M5, avec en plus la migration 20261223674000 de P1 : alertes médicales en trop | 6 | **0** ; nom lu « Pflichtuntersuchung » |
+
+- Les vrais manques restent annoncés : 24 faits médicaux vrais, publiés par la Verwaltung, et les 32 faits sur les documents ordinaires.
+- **Ordre de pose : Z0 d'abord dans l'app, puis 20261223674000.** Un onglet resté ouvert sur l'ancienne version compterait encore de travers.
+- **Anciens faux faits** : d'après Z0, ils ne partent que si le compte qui les a publiés rouvre l'app. Pas rejoué ; le nettoyage de P1 reste utile.
+- Non fait : l'enregistrement d'une Schulung ou d'un congé, à l'écran, par un profil sans le droit.
