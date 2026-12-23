@@ -7,6 +7,7 @@
 import { euro as euroApp } from "../../../../../../lib/format.js";   // la monnaie n'est jamais composée à la main (n°91)
 import { txt, liste, istObj, istFehler, isoTag, bueroSicht, baustellenIndex } from "../../_innen.js";
 import { kwGrenzen, kwVon } from "../../kw.js";
+import { arbzgArbeitsMinuten } from "../../../../../../lib/pauseRegel.js";
 import { adresseBauen, linkAdresse } from "../../../../../../lib/navigation/adresse.js";
 
 export { txt, liste, istObj, isoTag, kwGrenzen };
@@ -43,6 +44,8 @@ export function stundenZwischen(von, bis) {
   if (a == null || b == null || a === b) return null;
   return Math.round(((b - a + 1440) % 1440) / 6) / 10;
 }
+/** Les heures travaillées d'une Schicht : sa durée moins la pause légale (lib/pauseRegel.js), la règle du Wochenplan. */
+export const arbeitsStunden = (von, bis) => { const h = stundenZwischen(von, bis); return h == null ? null : Math.round((arbzgArbeitsMinuten(h * 60) / 60) * 100) / 100; };
 /** La somme des heures connues ; null si aucune ne l'est (jamais 0 inventé). */
 export function stundenSumme(xs) {
   const z = liste(xs).filter((x) => typeof x === "number" && Number.isFinite(x));
@@ -200,5 +203,5 @@ export function schichtenVon(k, maId, { ab = null } = {}) {
   if (!S || !k.woche) return null;
   const v = ab && ab > k.woche.von ? ab : k.woche.von;
   return S.filter((s) => txt(s.ma) && txt(s.ma) === txt(maId) && s.datum >= v && s.datum <= k.woche.bis)
-    .map((s) => ({ ...s, stunden: typeof s.stunden === "number" ? s.stunden : stundenZwischen(s.von, s.bis) }));
+    .map((s) => ({ ...s, stunden: typeof s.stunden === "number" ? s.stunden : arbeitsStunden(s.von, s.bis) }));
 }
