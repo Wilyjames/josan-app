@@ -632,3 +632,25 @@ Einsatzleitung et Verwaltung à 1440, plan seul, Ketten seules, Stammdaten seule
 - Lage 869f10ea605 : le haut est celui de la production. Hauteur à 360 : Direction 5405 → 1603 px, Einsatzleitung 4013 → 1522, Verwaltung 3781 → 1396, QM 3991 → 1583. Quatre points chez S5.
 - « Was jetzt bei dir liegt » : « 164 offen » dans la Lage, « 5 von 21 » dans Mein digitaler Zwilling. Avant : « 21 Karten ».
 - Barre du bas, Geschäftsführung : `josan:zwilling_eins_1223` ajoute l'entrée Audit-Probe (`src/modules/smart/auditProbeMenue.js`), qui prend la place de « Digitaler Zwilling ».
+
+### Ordre de 19:40 sur e9632bbc734 : premiers verdicts (22:35)
+« Avant » pour la hauteur : 593ffaf6b8b. « Avant » pour les choses et les gestes : code de production 3e990376b56, trois clés allumées.
+
+| Écran, 360 × 780 | Hauteur avant → après | Verdict |
+|---|---|---|
+| Mein digitaler Zwilling, Direction | 4618 → 1476 | clair ; gestes : en cours |
+| Mein digitaler Zwilling, Einsatzleitung | 2463 → 1003 | **BON** : 14 choses, même ordre, mêmes endroits, ligne et feuille |
+| Mein digitaler Zwilling, Verwaltung | 2676 → 1024 | clair ; gestes : en cours |
+| Mein digitaler Zwilling, QM | 2410 → 1087 | clair ; gestes : en cours |
+| Entscheidungen, Direction | 1914 → 780 | clair, jour devant ; contenu des cas : en cours |
+| Abläufe, Direction | 3025 → 1067 | clair ; contenu : en cours |
+
+À 1440 : les mêmes trois écrans de la Direction sont clairs.
+
+**PAS BON**
+1. « Audit-Probe » passe devant Cockpit dans le menu de la Geschäftsführung, et prend la place de « Digitaler Zwilling » dans la barre du bas, dès que `josan:zwilling_eins_1223` est allumée. Cause : `auditProbeNav` (`src/modules/smart/auditProbeMenue.js`) : sans groupe SMART dans le menu, l'entrée est posée tout devant.
+2. Le jour manque à 360 sur trois lignes (Direction : Handlampe, Fahrzeug ; Verwaltung : SiPo-Schein Musterstadt). Connu, chez Z0.
+3. « 5 von 21 » a perdu le mot « Karten » : deux nombres sous le même titre avec la Lage.
+
+« Bus 5 Panne: gemeldet » : absente chez l'Einsatzleitung déjà avec h97b, pas à cause de ce lot. À demander si c'est voulu.
+Non fait : Mitarbeiter, Steuerung, Leitwerk, clés éteintes, Lage après les corrections de S5.
