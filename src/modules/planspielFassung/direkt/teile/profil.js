@@ -45,11 +45,11 @@ export function funktionenSatz(l) {
 }
 
 export const teil = {
-  name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'MOTM', 'PM', 'PROFILKONTEN', 'STUNDE', 'NAMEN'], liefert: ['PROFIL15', 'PROFILE'],
+  name: 'profil', braucht: ['I', 'Q', 'IQ', 'BAU', 'FILES', 'PM', 'PROFILKONTEN', 'STUNDE'], gern: ['MOTM', 'NAMEN'], liefert: ['PROFIL15', 'PROFILE'],
   tabellen: ['unterkunft_entscheidungen'],
   async rechne(K) {
     const [D, Q2, RK, EN, ZU] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../planspiel1215/host/plan1222/profile/quellen1222.js'), import('../../../../lib/rechteKatalog.js'), import('../../../../lib/entscheidungen.js'), import('../../../zwillingZustand/zustand.js')])
-    const { BAU, FILES, PM, STUNDE, NAMEN, PROFILKONTEN: PK } = K, jetzt = new Date(K.jetzt), WK = wochenTag(K.montag), KW = `KW ${K.kw}`, SO = new Date(Date.parse(K.montag + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10)
+    const { BAU, FILES, PM, STUNDE, PROFILKONTEN: PK } = K, NAMEN = K.werte.get('NAMEN') || null, MOTM = K.werte.get('MOTM'), jetzt = new Date(K.jetzt), WK = wochenTag(K.montag), KW = `KW ${K.kw}`, SO = new Date(Date.parse(K.montag + 'T12:00:00Z') + 6 * 864e5).toISOString().slice(0, 10)
     const ukWoche = await K.alle('unterkunft_entscheidungen', 'id,von,bis,wahl,zurueckgenommen', (q) => q.lte('von', SO).gte('bis', K.montag).order('id')).then((l) => l.filter((x) => !x.zurueckgenommen && x.wahl === 'unterkunft').length, () => null)
     const objAus = objektFinder(BAU, WK), GES = new Set(ZU.GESCHUETZT), fenster = (z) => RK.ANSICHT_LABEL[z] || null
     // la maison de Sakra se lit par son adresse de personne (prof.sakra), pas par un domaine
@@ -57,11 +57,12 @@ export const teil = {
     const gelesen = D.PROFILE.some((p) => FILES[p].faelle), objekte = (d) => { const m = BAU[d] && BAU[d].m; return m ? L(m.objekte) : null }, zahlVon = (l, f = () => true) => (l ? l.filter(f).length : null)
     // le total d'une règle est porté par son cas « gesamt », chez n'importe quel profil qui le reçoit
     const ANZ = (r) => { for (const p of D.PROFILE) { const f = L(FILES[p].faelle).find((x) => x.regel === r && /gesamt/.test(x.id)); if (f) return f.anzahl } return null }
-    const nameAus = (t) => { let s = String(t || ''); for (const n of L(NAMEN)) if (n && s.includes(n)) s = s.split(n).join('eine Person'); return s }
+    // sans la liste des noms, une cause ne peut pas être nettoyée : elle n'est pas montrée
+    const nameAus = (t) => { if (!NAMEN) return null; let s = String(t || ''); for (const n of L(NAMEN)) if (n && s.includes(n)) s = s.split(n).join('eine Person'); return s }
     // un pas d'Ablauf porte le nombre de pas de son Ablauf (« Schritt 2 von 4 »), pas un nombre de cas : il compte pour un
     const wieViel = (f) => (f.regel !== 'kette_schritt_wartet' && f.anzahl > 0 ? f.anzahl : 1)
     const ortFuer = (f, p) => ORT_REGEL[f.regel] || ORT[p] || null
-    const naechster = K.MOTM && K.MOTM.lauf && K.MOTM.lauf.naechster ? K.MOTM.lauf.naechster.zeitText : null
+    const naechster = MOTM && MOTM.lauf && MOTM.lauf.naechster ? MOTM.lauf.naechster.zeitText : null
 
     const dran = (p) => {
       const alle = FILES[p].faelle; if (!alle) return null
