@@ -11,6 +11,8 @@ const NUR = +(process.env.PS_NUR || 0); export const GROESSEN = [[1440, 900], [3
 //   PS_DIREKT=<ordner-oeffentlich> PS_APP_DATEN=<daten.json> PS_BILDER=<ordner> node abnahme/test-0X.mjs
 const DIREKT = process.env.PS_DIREKT || '', APP_URL = DIREKT ? '' : process.env.PS_APP_URL || '', APP_DATEN = APP_URL || DIREKT ? fs.readFileSync(process.env.PS_APP_DATEN, 'utf8') : '';
 export const direktDa = !!DIREKT;
+/** In der App heißt die „Kopie“ des Entwurfs „Lesung“ (direkt-bauen.py, WORTE). Diese Proben vergleichen mit den Sätzen des Hefts: Hier kommen die Worte der Seite zurück in die der Kopie. */
+export const wieKopie = t => (direktDa ? String(t == null ? '' : t).replace(/Der letzte Stand bleibt erhalten/g, 'Die Kopie bleibt erhalten').replace(/mit demselben Stand/g, 'auf derselben Kopie').replace(/\bLesung\b/g, 'Kopie') : t);
 const auspacken = t => { const s = String(t).trim(); return JSON.parse(s[0] === '{' ? s : zlib.inflateRawSync(Buffer.from(s, 'base64')).toString('utf8')); };
 const IM_RAHMEN = new Set(['evaluate', 'evaluateHandle', 'waitForFunction', 'waitForSelector', '$', '$$', '$eval', '$$eval', 'locator', 'click', 'dblclick', 'tap', 'fill', 'hover', 'focus', 'press', 'type', 'check', 'textContent', 'innerText', 'innerHTML', 'isVisible', 'dispatchEvent', 'getAttribute']);
 let SERVER = null;
@@ -54,12 +56,15 @@ export async function probe(test, datei, lauf) {
       js: (f, a) => p.evaluate(f, a),
       warte: (f, ms = 30000) => p.waitForFunction(alsFn(f), null, { timeout: ms }),
       bild: async (name) => { const f = path.join(aus, `${test}-${w}-${String(++nn).padStart(2, '0')}-${name}.png`); await p.screenshot({ path: f }); return f; },
-      pruefe: (was, wahr, mehr = '') => { ok.push([!!wahr, was, mehr]); if (!wahr) fehler.push('NICHT ERFÜLLT: ' + was + (mehr ? ' (' + mehr + ')' : '')); },
+      pruefe: (was, wahr, mehr = '') => { ok.push([!!wahr, was, mehr]); if (!wahr) { fehler.push('NICHT ERFÜLLT: ' + was + (mehr ? ' (' + mehr + ')' : '')); if (process.env.PS_LAUT) console.log('!! ' + was + (mehr ? ' (' + mehr + ')' : '')); } },
       text: (sel) => p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel),
       rechnet: async (ms = 120000) => { await p.waitForFunction(alsFn('R.laeuft===0'), null, { timeout: ms }); await p.waitForTimeout(350); },
       klick: async (sel, ms = 350) => { await p.evaluate((s) => { const e = document.querySelector(s); if (!e) throw new Error('nicht gefunden: ' + s); e.click(); }, sel); await p.waitForTimeout(ms); },
       zeig: async (sel, y = 0) => { await p.evaluate(([s, y]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: 'start' }); const a = document.getElementById('seite'); if (a) a.scrollTop = y; if (y && innerWidth < 951) scrollBy(0, y); }, [sel, y]); await p.waitForTimeout(200); },
       hin: async (sel, wo = 'center') => { await p.evaluate(([s, wo]) => { const e = document.querySelector(s); if (e) e.scrollIntoView({ block: wo }); }, [sel, wo]); await p.waitForTimeout(250); },
+      /* nur an der direkten Seite: eine Nachricht der App schicken ; wie oft hat die Seite die App nach „art“ gefragt? ; Anfragen an fremde Rechner (die eigenen Dateien der Seite zählen nicht) */
+      app: async (m, ms = 250) => { await p0.evaluate(m => schick(m), m); await p.waitForTimeout(ms); }, gefragt: art => p0.evaluate(a => POST.filter(m => m.art === a).length, art),
+      fremd: () => p.evaluate(() => performance.getEntriesByType('resource').filter(r => !/^(data|blob|file):/.test(r.name) && !(/^https?:/.test(location.protocol) && r.name.startsWith(location.origin + '/'))).length),
       hat: async (sel, t) => (await p.evaluate((s) => { const e = document.querySelector(s); return e ? e.innerText : ''; }, sel)).includes(t),
     };
     await lauf(T); alles.push({ breite: w, fassung, proben: ok.length, erfuellt: ok.filter(q => q[0]).length, fehler, liste: ok.map(q => [q[0], q[1]]) }); await p.close();
@@ -84,4 +89,18 @@ export async function probeUhr(T) {
   /* der Autopilot: erster Durchgang wie in der Kopie, danach alle 15 Minuten ; ab 60 Minuten gelten die Daten als veraltet */
   const plan = naechster => { const p1 = abs(naechster), um2 = n => p1 + 15 * (n - 1), alt = n => um2(n) - t0; let nv = 1; while (alt(nv) < 60) nv++; return { um: um2, alt, nv, frische: a => (a <= 5 ? 'frisch' : a < 60 ? 'alternd' : 'veraltet') }; };
   return { datum, um, t0, tag, zeit, min, abs, rx, plan };
+}
+/** Rechnet einen Fall der Bezugsminute mit dem vollen Rechenkern der Seite nach: Weg A oder B, Antwort um „um“, Fahrt von N Minuten. Rein lesend, nichts daran ändert die Seite.
+    → { wer, ankunft, spaet, gerettet, verloren, gedeckt } oder { fehlt }. „wer“: Der Kern schlägt für diesen Fall dieselbe Person vor (Weg A als ersten Weg, Weg B unter seinen drei Wegen). */
+export async function bezugKern(T, weg, um, N) {
+  return T.js(([weg, um, N]) => {
+    const D = ZUSATZ.bew, K = ZUSATZ.kern, id = Object.keys(K.eo).find(k => K.eo[k] === D.schicht.obj[0]), e = K.welt.engagements.find(x => x.engagementId === id); if (!e) return { fehlt: 'Die Schicht liegt nicht in der gelesenen Woche' };
+    const P = m => 'p' + String(K.p.indexOf(m)).padStart(3, '0'), t = String(D.schicht.tag), TAG = /^\d\d\./.test(t) ? t.split('.').reverse().join('-') : t, A = P(D.kandidaten[0].ma), wer = weg === 'B' ? (D.kandidaten[1] ? P(D.kandidaten[1].ma) : null) : A;
+    RECHNER.los({ kern: K, bs: BS.map(b => b.n), ma: MA.map(m => m.n) });
+    const q = KERN.rechnen({ heute: K.heute, jetzt: KERN.berlinMinuten(TAG, um), gruppen: null, huellen: K.huellen, ln: null, katalog: null, stand: { weeks: [{ tag: 'x' }], ...(weg === 'B' ? { fremdPlus: [A] } : {}) }, wege: (p, en) => (en.engagementId === id ? { minuten: N, km: null, quelle: 'Probe' } : null) },
+      [{ art: 'ausfall', personId: P(D.aus), von: TAG, bis: TAG }], { anzahl: 3 });
+    if (!q.gelesen || !q.optionen.length) return { fehlt: q.grund || 'kein Weg' };
+    const o = q.optionen.find(x => x.schritte[0].personId === wer) || q.optionen[0], w = o._o.wahl.find(x => x.engagementId === id), b = w && w.besetzung.find(x => x.neu); if (!w || !b) return { fehlt: 'Die Schicht steht nicht im Weg' };
+    return { wer: o.schritte[0].personId === wer, minuten: N, ankunft: b.fahrt.ankunft == null ? null : KERN.berlinTeile(b.fahrt.ankunft).uhr, spaet: w.beginn - e.segment.von, gerettet: o.minutenGerettet, verloren: D.zeit.minuten - o.minutenGerettet, gedeckt: o.lage.minutenGedeckt };
+  }, [weg, um, N]);
 }

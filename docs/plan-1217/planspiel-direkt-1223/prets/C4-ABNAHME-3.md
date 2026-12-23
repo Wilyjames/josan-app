@@ -1,4 +1,42 @@
-EN COURS · ligne 46, le chemin de chaque métier · c4/direkt-abnahme3-1223 @ 44e3ccd4fb8 · **h95b : BON** · **h96, tablette : BON** · **h96 en ligne : « Alles in Ordnung. » peut mentir**, deux patchs prêts pour h96b (`ABNAHME-3-echt-gruen.patch`, puis `ABNAHME-3-echt-gruen-2.patch`) ; coupure des sources en cours
+EN COURS · c4/direkt-abnahme3-1223 · **correction app_config 84bcfdff1c5 : BONNE pour les documents, les notifications restent (K5)** · h96 tablette : BON · h96b (95cbba9b7a7) : trois cas de manque BONS, 24 maisons et coupures à refaire (ouverture en deux temps, jugée trop tôt)
+
+# app_config illisible : l'app écrit toute seule (23.12.2026, 08:15)
+
+L'app entière, pas le Planspiel. Base inventée. `ohne-schalter.mjs`, `schreibt-in-der-panne.mjs` (deux mondes neufs, appels et toutes les tables avant et après), `checkliste-knopf.mjs`.
+
+Écrit **seulement** quand app_config tombe (comparé à six ouvertures saines ; état de state:notifv2 et de toutes les tables avant et après) :
+
+| Profil (95cbba9b7a7, en ligne) | Documents | Notifications neuves |
+|---|---|---|
+| Direction | 9 (3 LNW-FWD, 6 Checklisten) | 13 : aufgabe_eskaliert 10, lv_alarm 2, au_fehlt 1 |
+| Administrator | 9 | 13 : les mêmes |
+| Projektmanager | 0 | 21 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1, lv_alarm 2 |
+| Verwaltung | 0 | 20 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1, au_fehlt 1 |
+| QM | 0 | 19 : aufgabe_eskaliert 10, fz_tuev 5, material_bestand_niedrig 3, material_rueckgabe_faellig 1 |
+| Einsatzleiter | 0 | 16 : aufgabe_eskaliert 10, fz_tuev 5, au_fehlt 1 |
+| Fuhrpark | 0 | 14 : aufgabe_eskaliert 10, material_bestand_niedrig 3, material_rueckgabe_faellig 1 |
+| Mitarbeiter (écran d'accueil seulement) | 0 | 0 |
+
+Vont à un Mitarbeiter : au_fehlt et une des fz_tuev. Plusieurs appareils en même temps : pas joué.
+
+**Correction 84bcfdff1c5, direction** : 0 document, 0 au retour de la carte ; les 13 notifications restent (K5). Carte lente de 6 s : rien de plus qu'une ouverture saine. Serveur muet 20 s : essai en cours (mon premier « bon » était sans valeur, aucun appel n'était sorti).
+
+- Mémoire du navigateur vidée : pareil. Seul le premier GET échoue : rien ne s'écrit, dans les deux versions.
+- Bouton « Entwurf in das Baustellen-Postfach legen » : crée la Checkliste au nom de la personne, carte lue et en panne. « Vorbereitung anlegen » (LN) : pas joué.
+- Cause : `ln:auf_kommando` pour les documents ; pour les notifications, probablement les clés « le serveur s'en charge » (lu dans le code).
+- **Pas prouvé** : que ce soit arrivé en production. Rien n'y a été regardé.
+
+# Sources coupées une à une, 326f3049fcc : 190 sur 190
+
+| Résultat | Combien |
+|---|---|
+| Faux « Alles in Ordnung. » | 0 (le vert est jugé à part, tableau plus bas) |
+| Faux vide « Hier liegt gerade nichts. » | 4 : planspiel_signale_zahlen, zwilling_autonomie_lesen, zwilling_fakten_lesen, zwilling_katalog_lesen ; corrigés dans h96b |
+| Faux « nichts eingetragen » | 1 : client_fehler_uebersicht, Brücke · System (K3) |
+| La ville ne s'ouvre pas, et le dit | 36 clés, même secondaires (state:kundenkataloge) ; avec une ville gardée, elle reste sur l'ancienne (essayé avec deux clés) |
+| Le Planspiel n'est pas atteint | 2 tables : app_config, profiles |
+
+Trois autres rouges (n3_prognose_ist, role_permissions, unterkunft_kandidaten) étaient une suite de la coupure de app_config ; rejoués seuls : rien.
 
 # « Alles in Ordnung. » alors qu'une source n'est pas lue (23.12.2026, 06:50)
 

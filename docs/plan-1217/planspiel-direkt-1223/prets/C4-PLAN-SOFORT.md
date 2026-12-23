@@ -1,8 +1,17 @@
-EN COURS · Rouges de la réunion (ligne 42) · c4/direkt-sofort-h96b-1223 @ a558e538c1f, à réunir dans h96b
+EN COURS · Rouges de la réunion (ligne 42) · liste finale de Berlin faite sur a558e538c1f (dans h96b) ; contrôle de h96c @ 7159756ce8d en cours
 
-**À poser par COORD2, staging puis prod** : 20261222188300 (classe de planspiel_prognose_datiert). Jusque-là, la sortie d'usine refuse tout en prod (23514). Banc PGlite vert, inverse fourni.
+**Rien à réunir de c4/direkt-sofort-h96b-1223 après a558e538c1f** : mon dernier commit (52d9997f94a, listes b6bis et k436) corrige ce que h96c a déjà corrigé de son côté. Gardez votre version.
 
-**Liste finale de Berlin** : en cours sur a558e538c1f, tous mes dossiers en entier.
+**Liste finale de Berlin** (src/__tests__, src/lib, v2, zwillingRegler, planspielFassung, plan1222/hand, demo)
+| Reste rouge | Cause | Propriétaire |
+|---|---|---|
+| p057-lohn-kommunikation ③ (deux copies) | rouge aussi dans la version h94 | paie : inscrit, rien touché |
+| garde-p015, verw-c-sondes | variables et build de la machine de test | aucun, pas l'app |
+| c8-kaskade ③ | seulement en parallèle : ohne-id-null-prod2-1219 pose un fichier provisoire dans src ; vert seul | v2, si vous le voulez stable |
+
+Corrigés : b6bis, k436 (nouveaux fichiers du direct). Tous les délais dépassés et navigateurs tombés sont verts rejoués seuls. Registre des liens : en retard sur 0a0573ab047, régénéré par COORD2 dans h96c.
+
+**20261222188300** : posée par COORD2, staging et prod.
 
 État d'avant, sur c4/direkt-sofort-1223 :
 

@@ -4,9 +4,10 @@
 //           „nachholen“ holt es in einem Schritt ; die Vorschau nennt je Zeitraum Grundlage, Annahmen, Rechenzeit und Unbekanntes, die Uhr steht bei 46 % des Weges ;
 //           „Vorhersage gegen Ist“ rechnet eine gemessene Woche mit dem Rechenkern der App noch einmal vor: vorhergesagt, eingetroffen, Abweichung.
 //           „+1 Std.“: Jede rote Zeile mit gerechnetem Fall nennt dieselben Stunden und denselben frühesten Beginn wie die Simulation dieses Falls ;
-//           mit einer Annahme ändern sich beide zusammen ; die übrigen Zeilen heißen „laut Vorschau der App, auf derselben Kopie gerechnet“.
+//           mit einer Annahme ändern sich beide zusammen ; die übrigen Zeilen heißen „laut Vorschau der App, auf derselben Kopie gerechnet“ (direkt: „mit demselben Stand“).
+// Direkt (PS_DIREKT): Oben steht „Direkt“ mit der Zeit der letzten Lesung statt „Nicht verbunden“, und die Tafel sagt, wann aus der App gelesen wurde.
 // Ausgaben: nur Zähler, Daten und Uhrzeiten, kein Name.
-import { probe, HIER, probeUhr } from './lib.mjs'; import fs from 'node:fs'; import path from 'node:path';
+import { probe, HIER, probeUhr, direktDa } from './lib.mjs'; import fs from 'node:fs'; import path from 'node:path';
 const ALLE = [];
 const gut = await probe('test-07', process.argv[2], async (T) => {
   /* jede einzelne Probe mit ihrem Messwert mitschreiben: abnahme/bilder/test-07-proben.txt */
@@ -18,9 +19,9 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   await T.tu('profil:gf'); await T.tu('modus:0'); await T.rechnet();
 
   /* ---- 1 · Bestätigter Stand ---- */
-  const j = await lage(), U = await probeUhr(T), KOP = `Kopie vom ${U.datum}, ${U.um} Uhr`, BEST = `Bestätigter Stand ${U.um} Uhr`;
-  T.pruefe('Jetzt: über der Karte steht „Nicht verbunden“ und das Datum der Kopie', /Nicht verbunden/.test(j.band) && j.band.includes(KOP));
-  T.pruefe('Jetzt: Die Ansicht heißt „Bestätigter Stand“', j.chip === 'k-best' && /Bestätigter Stand/.test(j.band));
+  const j = await lage(), U = await probeUhr(T), KOP = direktDa ? `Gelesen aus der App: ${U.datum}, ${U.um} Uhr.` : `Kopie vom ${U.datum}, ${U.um} Uhr`, BEST = `Bestätigter Stand ${U.um} Uhr`;
+  T.pruefe(direktDa ? 'Jetzt: über der Karte steht „Direkt“ und die Uhrzeit der letzten Lesung' : 'Jetzt: über der Karte steht „Nicht verbunden“ und das Datum der Kopie', direktDa ? /^Direkt/.test(j.band) && j.band.includes('Stand ' + U.um) : /Nicht verbunden/.test(j.band) && j.band.includes(KOP), j.band);
+  T.pruefe('Jetzt: Die Ansicht heißt „Bestätigter Stand“', j.chip === 'k-best' && /Bestätigter Stand/.test(direktDa && T.klein ? j.zst : j.band), direktDa && T.klein ? 'am Telefon über den Zahlen: ' + j.zst : '');
   T.pruefe(`Jetzt: Über den Zahlen steht „Bestätigter Stand · ${U.um} Uhr“`, j.zstK === 'best' && j.zst.includes(BEST), j.zst);
   T.pruefe('Das Wort „Live“ steht nirgends', j.n === 0, j.n + ' Mal');
   await oben(); await T.bild('bestaetigt');
@@ -31,8 +32,9 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   T.pruefe('Der Knopf im Kopf heißt „Wiedergabe“ und ist an', wt.knopf === 'Wiedergabe' && wt.an);
   T.pruefe('Wiedergabe: eigener Zustand in der Zeile, über den Zahlen und an der Uhr', w0.chip === 'k-wdg' && w0.zstK === 'wdg' && w0.uhrT === 'Wiedergabe', w0.chip + ' · ' + w0.zstK + ' · ' + w0.uhrT);
   T.pruefe('Wiedergabe: keine der vier Ansichten ist „an“, die Farbe ist das Blau des Vergangenen', w0.modiAn === 0 && w0.mode === '#83baff', w0.modiAn + ' an · ' + w0.mode);
-  T.pruefe(`Die Tafel sagt: nicht verbunden, ${KOP}`, /nicht verbunden/.test(wt.tafel) && wt.tafel.includes(KOP));
-  T.pruefe('„Live“ steht genau einmal da: im Satz, wann die App dieses Wort zeigt', w0.n === 1 && /„Live“ nur, wenn die letzte Synchronisierung geprüft ist/.test(wt.tafel), w0.n + ' Mal');
+  T.pruefe(direktDa ? 'Die Tafel sagt, wann aus der App gelesen wurde, und dass Neueres nach dem Beenden von selbst erscheint' : `Die Tafel sagt: nicht verbunden, ${KOP}`, wt.tafel.includes(KOP) && (direktDa ? /Neueres erscheint von selbst, sobald du die Wiedergabe beendest\./ : /nicht verbunden/).test(wt.tafel));
+  if (direktDa) T.pruefe('Auch in der Wiedergabe steht das Wort „Live“ nirgends', w0.n === 0, w0.n + ' Mal');
+  else T.pruefe('„Live“ steht genau einmal da: im Satz, wann die App dieses Wort zeigt', w0.n === 1 && /„Live“ nur, wenn die letzte Synchronisierung geprüft ist/.test(wt.tafel), w0.n + ' Mal');
   await T.warte(`S.live && S.live.i >= ${w0.i + 3}`, 20000); await T.p.waitForTimeout(150);
   const w1 = await lage(), e1 = await T.js(() => ({ z: FAKT[S.live.i].z, zaehler: document.querySelector('#tafelR .split small') ? document.querySelector('#tafelR .split small').innerText : '', liste: document.querySelectorAll('#tafelR .log.lauf').length }));
   T.pruefe('Die Wiedergabe läuft weiter', w1.i >= w0.i + 3, 'Eintrag ' + (w0.i + 1) + ' → ' + (w1.i + 1) + ' von ' + wt.n);
@@ -45,7 +47,7 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   T.pruefe('Unterbrochen: Die Zeile meldet „Datenstrom unterbrochen“ und nennt es eine Probe', a0.bandK === 'aus' && /Datenstrom unterbrochen/.test(a0.band) && at.probe);
   T.pruefe('Die genannte Uhrzeit ist die des letzten empfangenen Eintrags', at.letzt === soll.text && a0.uhrZ === soll.z, 'Zeile: ' + at.letzt + ' · Uhr: ' + a0.uhrZ + ' · Eintrag: ' + soll.text);
   T.pruefe('Über den Zahlen steht „Letzte empfangene Angabe“ mit derselben Zeit', a0.zstK === 'aus' && a0.zst.includes('Letzte empfangene Angabe') && a0.zst.includes(soll.text), a0.zst);
-  T.pruefe('Die Tafel sagt, was fehlen kann, und dass die Kopie bleibt', /Was fehlen kann/.test(at.tafel) && /Die Kopie bleibt erhalten/.test(at.tafel) && at.tafel.includes(soll.text));
+  T.pruefe('Die Tafel sagt, was fehlen kann, und dass der letzte Stand bleibt', /Was fehlen kann/.test(at.tafel) && /(Die Kopie|Der letzte Stand) bleibt erhalten/.test(at.tafel) && at.tafel.includes(soll.text));
   T.pruefe('Die Stadt ist als alter Stand zu erkennen (entfärbt)', at.getrennt && /saturate/.test(at.filter), at.filter);
   await T.p.waitForTimeout(3300);
   const a1 = await lage(), seit = await T.js(() => document.getElementById('zbSeit').innerText.trim());
@@ -109,7 +111,7 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   const zuStunde = async () => { await T.js(() => { S.vk = 0; S.hor = 0; }); if (await T.js(() => S.modus !== 3 || !!S.haus)) await T.tu('modus:3'); else await T.tu('hor:0', 200); };
   /* was auf der Tafel der Vorschau steht: je rote Zeile Art, Stunden, Beginn, Bezeichnung, Knöpfe (kein Name) */
   const stunde = () => T.js(() => [...document.querySelectorAll('#tafelR .zvk')].map((e, k) => { const t = e.innerText.replace(/\s+/g, ' '), m = /Ohne Handeln gehen (?:ab (\d\d:\d\d) Uhr )?([\d.,]+ Std\.) verloren\.(?: Die Schicht läuft seit (\d\d:\d\d) Uhr\.)?/.exec(t), q = RE.m.kommt.k.h[0].rot[k];
-    return { k, laeuft: /^\s*Schicht läuft/.test(t), art: e.dataset.art, fall: e.dataset.fall || '', o: e.dataset.o == null ? null : +e.dataset.o, schicht: String(q[2]).replace(' Uhr', ''), zahl: e.querySelector('.zvh').innerText.trim(), std: m ? m[2] : '', ab: m ? m[1] || m[3] || '' : '', seit: !!(m && m[3]), satz: (/Die Rechnung (?:findet keinen Weg|sagt): (.+?\.)(?= |$)/.exec(t) || [])[1] || '', app: /laut Vorschau der App, auf derselben Kopie gerechnet/.test(t),
+    return { k, laeuft: /^\s*Schicht läuft/.test(t), art: e.dataset.art, fall: e.dataset.fall || '', o: e.dataset.o == null ? null : +e.dataset.o, schicht: String(q[2]).replace(' Uhr', ''), zahl: e.querySelector('.zvh').innerText.trim(), std: m ? m[2] : '', ab: m ? m[1] || m[3] || '' : '', seit: !!(m && m[3]), satz: (/Die Rechnung (?:findet keinen Weg|sagt): (.+?\.)(?= |$)/.exec(t) || [])[1] || '', app: /laut Vorschau der App, (auf derselben Kopie|mit demselben Stand) gerechnet/.test(t),
       plan: (p => p ? { art: p.dataset.plan, std: p.dataset.std || '', ab: p.dataset.ab || '', knopf: !!e.querySelector('[data-do="vplan"]') } : null)(e.querySelector('.zvplan')),
       wege: [...e.querySelectorAll('[data-do^="vfall:"]')].map(b => b.innerText.trim()).join('|'), zurSchicht: !!e.querySelector('[data-ziel]'), probe: !!e.querySelector('.zprobe'), marke: e.querySelector('.zvq').innerText.replace(/\s+/g, ' ').trim(), appStd: q[4] == null ? '' : (Math.round(q[4] * 10) / 10).toLocaleString('de-DE') + ' Std.', appAb: (/ab (\d\d:\d\d) Uhr/.exec(q[1]) || [])[1] || '' }; }));
   const kurz = z => z.art === 'weg' ? z.zahl + (z.seit ? ', läuft seit ' : ' ab ') + z.ab : z.art === 'app' ? 'App ' + z.zahl : z.zahl, sig = l => l.map(z => z.art + '|' + z.std + '|' + z.ab + '|' + z.zahl).join(' ; ');
@@ -123,13 +125,13 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   const gleich = (z, s) => z.art === 'weg' ? s.schritt && s.std === z.std && s.ab === z.ab && z.zahl.replace('−', '') === z.std && (!z.seit || !s.spaet) : (z.art === 'keinweg' || z.art === 'nichts') && s.wege === 0 && !!z.satz && s.keinSatz === z.satz;
   const simT = s => s.schritt ? 'Weg ' + s.weg + ': ' + s.std + (s.spaet ? ', Beginn erst ' + s.ab : ', Beginn ' + s.ab) : s.wege ? 'Schritt nicht gefunden' : 'kein Weg';
   await zuStunde(); await T.rechnet(); const s0 = await stunde(), ger0 = s0.filter(z => z.art !== 'app');
-  T.pruefe('+1 Std.: Jede rote Zeile ist nachgerechnet (mit „Wege ansehen“) oder heißt „laut Vorschau der App, auf derselben Kopie gerechnet“', s0.length > 0 && s0.every(z => z.zurSchicht && (z.art === 'app' ? z.app && !z.wege : !z.app && /^Wege ansehen/.test(z.wege))) && ger0.length > 0, ger0.length + ' nachgerechnet, ' + (s0.length - ger0.length) + ' laut Vorschau der App');
+  T.pruefe('+1 Std.: Jede rote Zeile ist nachgerechnet (mit „Wege ansehen“) oder heißt „laut Vorschau der App, ' + (direktDa ? 'mit demselben Stand' : 'auf derselben Kopie') + ' gerechnet“', s0.length > 0 && s0.every(z => z.zurSchicht && (z.art === 'app' ? z.app && !z.wege : !z.app && /^Wege ansehen/.test(z.wege))) && ger0.length > 0, ger0.length + ' nachgerechnet, ' + (s0.length - ger0.length) + ' laut Vorschau der App');
   /* die Regel, hier unabhängig nachgebaut: Die Schicht der Zeile gehört zum Umfang genau eines gerechneten Falls im Rechenkern */
   const regel = await T.js(() => { const K = ZUSATZ.kern, mein = faelle().map(f => f.id); return RE.m.kommt.k.h[0].rot.map(q => { const o = q[5] ? q[5][2] : null, l = o == null || !/Ohne Handeln gehen ab /.test(q[1]) ? [] : FALL.filter(f => GERECHNET(f.id) && (K.faelle[f.id].ids || []).some(id => K.eo[id] === o)).map(f => f.id); return { soll: l.find(id => mein.includes(id)) || l[0] || '', n: l.length, schichten: l[0] ? K.faelle[l[0]].ids.length : 0, teilt: o == null ? 0 : FALL.filter(f => (f.f.ob || []).includes(o)).length }; }); });
   T.pruefe('Regel der Zuordnung: Die Zeile gehört zu dem gerechneten Fall, dessen Umfang im Rechenkern genau diese Schicht enthält', s0.every((z, k) => z.fall === regel[k].soll) && regel.every(q => q.n <= 1), s0.map((z, k) => 'Schicht ' + z.schicht + ': ' + (regel[k].soll ? 'Fall mit ' + regel[k].schichten + (regel[k].schichten === 1 ? ' Schicht' : ' Schichten') : 'kein gerechneter Fall') + (regel[k].teilt > regel[k].n ? ' (' + regel[k].teilt + ' Fälle nennen die Schicht)' : '')).join(' · '));
   T.pruefe('Nachgerechnete Zeilen nennen Stunden und Beginn der Rechnung, nicht die der App', ger0.every(z => z.art !== 'weg' || (z.zahl === '−' + z.std && z.ab === U.um) || z.ab > U.um) && ger0.some(z => z.art === 'weg'), ger0.map(z => 'Schicht ' + z.schicht + ': App ' + z.appStd + ' ab ' + z.appAb + ' → ' + kurz(z)).join(' · '));
   const rg = await T.js(() => document.getElementById('zRegel') ? document.getElementById('zRegel').innerText.replace(/\s+/g, ' ') : '');
-  T.pruefe('„Worauf das beruht“ nennt die Regel: frühester Beginn ist der Stand der Kopie, die Fahrzeit ist nicht gelesen', rg.includes(`Ein Ersatz beginnt frühestens zum Stand der Kopie: ${U.um} Uhr.`) && /Fahrzeit ist nicht gelesen: Sie ist nicht eingerechnet\./.test(rg) && /So rechnet auch die Simulation\./.test(rg) && rg.includes(ger0.length + ' von ' + s0.length + ' Zeilen sind nachgerechnet'), rg.slice(0, 120));
+  T.pruefe('„Worauf das beruht“ nennt die Regel: frühester Beginn ist der Stand der Lesung, die Fahrzeit ist nicht gelesen', rg.includes(`Ein Ersatz beginnt frühestens ${direktDa ? 'jetzt' : 'zum Stand der Kopie'}: ${U.um} Uhr.`) && /Fahrzeit ist nicht gelesen: Sie ist nicht eingerechnet\./.test(rg) && /So rechnet auch die Simulation\./.test(rg) && rg.includes(ger0.length + ' von ' + s0.length + ' Zeilen sind nachgerechnet'), rg.slice(0, 120));
   await still(); await hin('#tafelR .zvk'); await T.bild('stunde-nachgerechnet'); await hin('#zRegel'); await T.bild('stunde-regel');
   /* Zeile ohne eigenen Fall: Steht ihre Schicht im besten Plan der Woche, nennt sie diesen Schritt mit denselben Stunden, und der Knopf führt in den besten Plan */
   const appP = s0.filter(z => z.art === 'app' && z.plan && z.plan.art === 'weg'); let planOk = true; const planT = [];
@@ -145,7 +147,10 @@ const gut = await probe('test-07', process.argv[2], async (T) => {
   /* ein anderes Profil sieht dieselben Zahlen ; führt es den Fall nicht selbst, sagt der Knopf, wer ihn zeigt */
   const pr2 = await T.js((ids) => (PROFIL.map(q => q[0]).find(k => !['gf', 'lo'].includes(k) && ids.every(id => !FALL.find(f => f.id === id).p.split(' ').includes(k))) || ''), ger0.map(z => z.fall));
   if (pr2) { await T.tu('profil:' + pr2); await zuStunde(); await T.rechnet(); const sp = await stunde(); await T.klick('#tafelR .zvk[data-fall] [data-do^="vfall:"]'); await T.warte('S.modus === 2 && S.sim === 0', 60000);
-    T.pruefe('Jedes Profil sieht dieselben Zahlen ; führt es den Fall nicht selbst, steht am Knopf, welches Profil ihn zeigt', sig(sp) === sig(s0) && sp.filter(z => z.art !== 'app').every(z => /^Wege ansehen \(Profil Geschäftsführung\)/.test(z.wege)) && (await T.js(() => S.profil === 'gf')), 'Profil ' + (await T.js((k) => (PROFIL.find(q => q[0] === k) || [])[1] || k, pr2)));
+    const wer = await T.js(() => ({ da: typeof WER !== 'undefined' && WER.da, p: S.profil, toast: document.getElementById('toast').hidden ? '' : document.getElementById('toast').innerText.replace(/\s+/g, ' '), dran: FALL.find(f => f.id === S.fall) ? FALL.find(f => f.id === S.fall).wer : '' })), name = await T.js((k) => (PROFIL.find(q => q[0] === k) || [])[1] || k, pr2);
+    /* in der App wechselt nur eine bewusste Wahl das Profil: Der Knopf nennt, wer dran ist, die Ansicht bleibt, und die Seite sagt es noch einmal */
+    if (wer.da) T.pruefe('Jedes Profil sieht dieselben Zahlen ; führt es den Fall nicht selbst, steht am Knopf, wer dran ist, und die Ansicht bleibt beim gewählten Profil', sig(sp) === sig(s0) && sp.filter(z => z.art !== 'app').every(z => /^Wege ansehen \(dran: \S/.test(z.wege)) && wer.p === pr2 && /gehört nicht zu .*Dran: /.test(wer.toast), 'Profil ' + name + ' · dran ' + wer.dran);
+    else T.pruefe('Jedes Profil sieht dieselben Zahlen ; führt es den Fall nicht selbst, steht am Knopf, welches Profil ihn zeigt', sig(sp) === sig(s0) && sp.filter(z => z.art !== 'app').every(z => /^Wege ansehen \(Profil Geschäftsführung\)/.test(z.wege)) && wer.p === 'gf', 'Profil ' + name);
     await T.tu('profil:gf'); }
   /* eine Annahme, die eine Zeile wirklich ändert: jemand aus dem Team einer dieser Schichten fällt aus (höchstens vier Versuche, der Reihe nach) */
   const kand = await T.js((l) => { const K = ZUSATZ.kern; return l.flatMap(z => K.welt.personal.zuteilungen.filter(q => K.eo[q.engagementId] === z.o).map(q => ({ m: K.p[+String(q.ressourceId).slice(1)], schicht: z.schicht }))).filter(q => q.m != null); }, ger0);
