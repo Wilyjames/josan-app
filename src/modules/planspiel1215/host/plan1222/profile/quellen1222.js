@@ -13,16 +13,15 @@ import { planSchichten } from "../../../../zwillingRegler/conceptReste/plan.js";
 import { handFenster } from "../hand/fenster.js";
 import { faelleDesProfils } from "../stunde/anschluss.js";
 import { schalterAn, readFromKarte } from "../../../../../lib/schalterKarte.js";
-import { rechtOderListe1219 } from "../../../../../lib/rollenRecht1219.js";
 import { namenNachRecht } from "../../namenRecht.js";
-import { PLANSPIEL_LEITUNG, PLANSPIEL_PROFILE } from "../../schalter.js";
+import { PLANSPIEL_PROFILE } from "../../schalter.js";
 import { PROFILE, liste } from "./daten.js";
 import { standProfil } from "./kreise.js";
 import { profileModell } from "./modell.js";
 import { schirmeVon } from "./schirme.js";
 
 const sicher = (f, sonst = null) => { try { const r = f(); return r === undefined ? sonst : r; } catch { return sonst; } };
-export const istLeitung = (profil) => sicher(() => rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG) === true, false);
+import { istLeitung } from "./leitung.js"; export { istLeitung };
 /** Le même droit que la ville (host/appDaten.jsx) : la clé des noms, sinon la liste du bureau. */
 export const darfNamen = (profil) => sicher(() => namenNachRecht(profil, { an: schalterAn }) ?? PLANSPIEL_PROFILE.includes(profil), false) === true;
 /** Les fenêtres que ce profil peut ouvrir. */
