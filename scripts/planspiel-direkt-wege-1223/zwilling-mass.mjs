@@ -1,5 +1,5 @@
 // C4-ABNAHME-3 · 23.12.2026 — les écrans du Zwilling, mesurés pareil avant et après : la première chose utile est-elle visible sans défiler ? en combien de temps ? combien de lectures ?
-//   BANK_TMP=<cache> KARTE=<clés.tsv> [AN=clé,clé] [NUR=chefin,qm] [BREITEN=360x780,768x1024,1440x900] node …/zwilling-mass.mjs <dist> <dossier de sortie> [bild|zeit]
+//   BANK_TMP=<cache> KARTE=<clés.tsv> [AN=clé,clé] [NUR=chefin,qm] [SCHIRM=mein,steuerung,entscheidungen,ablaeufe] [BREITEN=360x780,768x1024,1440x900] node …/zwilling-mass.mjs <dist> <dossier de sortie> [bild|zeit]
 //  bild : une image et la place, par profil, écran et largeur. zeit : processeur ×4, session neuve par écran, à lancer SEUL sur la machine.
 //  « utile » (règle fixe) : le premier bouton hors du cadre de l'app, dans une carte qui nomme une chose concrète (Baustelle, personne, véhicule, jour) ; pour la Steuerung aussi un bouton qui règle ou arrête.
 //  « visible » : le bouton entier dans l'écran sans défiler, et touché au milieu (rien par-dessus). Le banc ne rend pas les temps du vrai serveur : les millisecondes servent à comparer, pas à promettre.
@@ -8,7 +8,7 @@ const [dist, aus, ART = "bild"] = process.argv.slice(2), NUR = process.env.NUR ?
 fs.mkdirSync(aus, { recursive: true }); const bank = await appStarten(dist, process.env.KARTE); if (process.env.AN) await bank.kartePosen(["planspiel:fassung_1223", "planspiel:fassung_direkt_1223", "planspiel:innen_modell_1222", ...process.env.AN.split(",")]);
 const { KONTEN } = await import(process.cwd() + "/scripts/r33/boot-bank/welt.mjs");
 const ORTE = { mein: { ort: "/mein_zwilling" }, steuerung: { ort: "/zwilling_regler", stellt: true }, entscheidungen: { ort: "/entscheidungen" }, ablaeufe: { ort: "/tagesberichte_team", reiter: "Entscheidungen & Abläufe" } };
-const PROFILE = KONTEN.map((k) => k.drole).filter((d, i, a) => a.indexOf(d) === i && (!NUR || NUR.includes(d))), wege = (d) => (d === "mitarbeiter" ? { mein: { ma: true } } : ORTE);
+const PROFILE = KONTEN.map((k) => k.drole).filter((d, i, a) => a.indexOf(d) === i && (!NUR || NUR.includes(d))), NURO = process.env.SCHIRM ? process.env.SCHIRM.split(",") : null, wege = (d) => (d === "mitarbeiter" ? { mein: { ma: true } } : Object.fromEntries(Object.entries(ORTE).filter(([n]) => !NURO || NURO.includes(n))));
 /** Dans la page : la première chose utile. Sans défiler. */
 const NUETZLICH = (stellt) => { const K = /Beispielhausen|Musterstadt|Modellingen|Probeheim|Testdorf|XX-UE|Testmann|Brachfeld|Probst-Probe|Musterfeld|Beispiel,|Übungsberg|Sandmark|Demowski|Platzhalter|Scheinbar|Fantasius|Erfunden\b|Fernbach|Tannreich|Modellmann|\b\d{1,2}\.\d{2}\.|Mo\.?,? \d|heute, \d/;
   const fest = (e) => { for (let x = e; x && x !== document.body; x = x.parentElement) { const p = getComputedStyle(x).position; if (p === "fixed") return true; } return false; }, B = [];
