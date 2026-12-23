@@ -3,7 +3,7 @@
 // puis la ligne qui porte le mot de la carte (Kennzeichen, Baustelle, Person) vient au milieu. Rien de trouvé : la page reste en haut.
 // La personne touche, roule ou tape : on arrête, la page ne bouge plus toute seule. Rien n'est lu ailleurs, rien n'est écrit.
 export const ZEIGEN_FRIST = 10000, RUHE = 1500, AUF_NACH = 1500;   // un <details> ne s'ouvre que si rien de visible ne porte le mot, la page déjà là
-const ZEILE = "[data-such-key], tr, li, article, [role='row'], [role='listitem']", STILL = "nav, header, option, script, style, template, [aria-hidden='true'], [data-josan-knopf]", GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
+const ZEILE = "[data-such-key], tr, li, article, [role='row'], [role='listitem']", STILL = "nav, header, option, script, style, template, [data-anker='josan-band'], [aria-hidden='true'], [data-josan-knopf]", GESTEN = ["wheel", "touchstart", "pointerdown", "keydown"];
 const glatt = (x) => String(x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 
 const WAGEN = /(?:^|[^\p{L}])((?:[A-ZÄÖÜ]{1,3}-[A-ZÄÖÜ]{1,2} ?\d{1,4}|Bus \d+)(?!\d))/gu;   /* kein Lookbehind : iOS vor 16.4 */   // un cas de véhicule porte son nom dans son titre
