@@ -139,3 +139,6 @@ EN COURS · `reprise/c2-h97-tete-1223` @ **861c6f03573a8916efbdd8f2d40e9e8a7b593
 - **Lot 1 : `c2/baustelle-ganz-1223` @ fea36cce364 (PRÊT)**, base c0a636e28fb. Rechnung et LN : une Rechnung ne bloque plus sur les jours sans LN, vrai montant, bonne Baustelle. Aucune clé, aucune migration. Tests : bancs du module LN et voisins verts en UTC, les bancs touchés aussi à Berlin ; prouvé à l'écran. App.jsx non touché.
 - **MA-2 Meine Nachweise, lot 1 : `c4/ma-nachweise-1223` @ f1b026c1c7a (PRÊT À RELIRE, RECETTE pas passée depuis 29a0c612be0)**. 26 défauts, 31 FAIT, 3 MANQUE. Aucune clé, aucune migration. Sur la tête 1223b, reprendre 4e23508e6b6, 3bf9d909303, 604d20b2a37, aebcbfae3d6, f1b026c1c7a un par un. `prets/MA-2-NACHWEISE.md`.
 - **C2-PROFILE13, groupe A : `c2/profile13-1223` @ 21dba1e5885 (PRÊT)**, base c0a636e28fb. Migration `20261223149000` d'abord, puis app et page rebâtie ensemble, puis la clé `planspiel:fassung_alle_profile_1223` = `einsatzleiter,verwaltung,projektmanager,lnb,teamleiter`. `prets/C2-PROFILE13.md`.
+
+## 14:45, MA-CSS (CSS-TELEFON)
+- **`c4/css-telefon-1223b` @ c648b94e750 (PRÊT À RELIRE)**, base `c4/ma-tete-1223b` 5d6a295fe04. Forme de l'app du Mitarbeiter, 320 à 1440. Aucune clé, aucune migration. 68 FAIT, 49 MANQUE, donc pas fini. `prets/MA-CSS.md`.
