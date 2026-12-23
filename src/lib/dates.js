@@ -690,9 +690,9 @@ export function monatsLeiste(monateMitDaten = [], heute = new Date()) {
 //  changement d'heure bouge, et c'est précisément là qu'elle doit bouger.
 // ============================================================
 export function minutenSeitBasis(basis, tage, minuten) {
-  // r3638 TEMPO (Profil Deploy dates.js:646) : même basis (texte), mêmes jours, mêmes minutes → même nombre.
-  if (typeof basis === "string" && typeof tage === "number" && typeof minuten === "number") {
-    const k = basis + "\u0001" + tage + "\u0001" + minuten + (datesSchalterAn(MINUTEN_BERLIN) ? "\u0001B" : "");   // audit-1111 ⑦ : la position de l'interrupteur fait partie de la clé
+  // r3638 TEMPO (Profil Deploy dates.js:646) : même basis (texte), mêmes jours, mêmes minutes → même nombre. 23.12 (C2) : une Date vaut son instant (le Nachweis et la paie passent une Date) ; une Date illisible n'est pas retenue.
+  const txt = typeof basis === "string" ? basis : basis instanceof Date && !isNaN(basis) ? "\u0002" + basis.getTime() : null; if (txt !== null && typeof tage === "number" && typeof minuten === "number") {
+    const k = txt + "\u0001" + tage + "\u0001" + minuten + (datesSchalterAn(MINUTEN_BERLIN) ? "\u0001B" : "");   // audit-1111 ⑦ : la position de l'interrupteur fait partie de la clé
     let r = MINUTEN_MERK.get(k);
     if (r === undefined) { r = minutenSeitBasisRoh(basis, tage, minuten); if (MINUTEN_MERK.size >= 50000) MINUTEN_MERK.clear(); MINUTEN_MERK.set(k, r); }
     return r;

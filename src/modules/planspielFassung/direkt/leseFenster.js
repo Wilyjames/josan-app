@@ -15,6 +15,7 @@
 //  Une fenêtre à la fois par client : la deuxième ouverture partage la première, la dernière fermée rend le client d'origine.
 // ============================================================
 import { istLeseRpc, aufFrischEreignis } from "../../../lib/frische.js"
+import { istLeseFunktion } from "../../../lib/leseAufrufe.js"
 export const FENSTER_MS = 15_000
 
 // Des lectures dont le nom ne suit pas la règle de la maison (« _lesen »). Chacune est STABLE en base, sauf les deux dernières : VOLATILE
@@ -22,7 +23,8 @@ export const FENSTER_MS = 15_000
 export const FENSTER_LESER = Object.freeze(["client_fehler_uebersicht", "dokumente_koepfe_stand_seit", "lohnkosten_je_baustelle", "netz_messung", "netz_signal_regler_waechter_tage",
   "push_erreichbarkeit", "tagesbericht_konten_namen", "tagesbericht_stand", "tagesbericht_team", "tagesbericht_vertretungsplan", "v2_erinnerungen_zurueckgezogen", "v2_selbst_faelle", "v2_sichtbare_baustellen_1220", "verlauf_gezielt",
   "zwilling_ersatz_offene", "zwilling_frist_wirkung", "zwilling_fristen_wirksam", "zwilling_hebel_rejeu", "zwilling_katalog_stand", "zwilling_kette_woche_spanne", "zwilling_regler_ziel",
-  "zwilling_vorausblick_fakten", "kv_tabellen_lesen_versioniert", "netz_zwilling_verlauf"])
+  "zwilling_vorausblick_fakten", "planspiel_fassung_fakten", "planspiel_gedaechtnis_zahlen", "planspiel_lese_sicht_1223", "planspiel_motoren_lesen_1223", "planspiel_regler_zahlen", "planspiel_signale_zahlen",
+  "planspiel_zeit_lesen_1223", "verlauf_seite_brut", "kv_tabellen_lesen_versioniert", "netz_zwilling_verlauf"])
 const LESER = new Set(FENSTER_LESER), liest = (name) => istLeseRpc(name) || LESER.has(name)
 
 // L'app prépare ses Aufträge en arrière-plan, un par un (39 au démarrage sur le banc) : cette écriture-là ne touche que la table zwilling_auftraege.
@@ -30,6 +32,11 @@ const LESER = new Set(FENSTER_LESER), liest = (name) => istLeseRpc(name) || LESE
 export const SCHREIBT_NUR_AUFTRAG = Object.freeze(["zwilling_auftrag_anlegen", "zwilling_auftraege_gesehen"])
 export const OHNE_AUFTRAG = Object.freeze(["kv_tabellen_lesen", "kv_tabellen_lesen_versioniert", "app_state_eigen_lesen", "app_state_eigen_viele_lesen", "plan_wochen_lesen", "dokumente_koepfe_stand_seit", "tagesbericht_team", "lohnkosten_je_baustelle"])
 const bleibt = new RegExp(`/rest/v1/(app_state|plan_wochen|rpc/(${OHNE_AUFTRAG.join("|")}))(\\?| |$)`), nurAuftrag = (u) => { const m = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(String(u || "")); return !!m && SCHREIBT_NUR_AUFTRAG.includes(m[1]) }
+
+// Dans le Worker, le client refuse toute écriture avant le réseau (arbeiter/klient.js) : son juge dit ce qui se lit, et une demande refusée n'a rien changé,
+// donc rien n'est oublié. Avant, chaque fonction au nom inconnu vidait la fenêtre au milieu du passage.
+let nurLesend = null
+export const fensterNurLesend = (f) => { nurLesend = typeof f === "function" ? f : null }
 
 const offen = new WeakMap()   // client.rest → fenêtre
 const kopfText = (h) => {
@@ -40,8 +47,8 @@ const kopfText = (h) => {
 /** La clé d'une lecture, ou null : la requête n'est pas une lecture (ou pas lisible d'ici) et doit partir telle quelle. */
 export function leseSchluessel(u, o = {}) {
   if (u && typeof u === "object" && "method" in u) return null   // un objet Request : son corps n'est pas lisible sans le consommer
-  const url = String(u || ""), art = String(o.method || "GET").toUpperCase(), rpc = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(url)
-  if (art === "GET" || art === "HEAD" || (art === "POST" && rpc && liest(rpc[1]))) {
+  const url = String(u || ""), art = String(o.method || "GET").toUpperCase(), rpc = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(url), fn = /\/functions\/v1\/([A-Za-z0-9-]+)/.exec(url)
+  if (art === "GET" || art === "HEAD" || (art === "POST" && ((rpc && liest(rpc[1])) || (fn && istLeseFunktion(fn[1], o.body)) || (nurLesend && nurLesend(url, art, o.body))))) {
     if (o.body != null && typeof o.body !== "string") return null
     const k = kopfText(o.headers); return k == null ? null : `${art} ${url} ${o.body || ""} ${k}`
   }
@@ -58,11 +65,11 @@ export function leseFensterAuf(sb, { jetzt = Date.now } = {}) {
     const echt = rest.fetch, merk = new Map(), z = { netz: 0, geteilt: 0 }
     const vergessen = () => merk.clear()
     let geschlossen = false
-    const lesen = (u, o) => {
+    const leser = (echt) => (u, o) => {
       if (geschlossen) return echt(u, o)   // un autre (dispoteam/teamBuendel.js) s'est posé PAR-DESSUS pendant le passage : on ne peut plus se retirer, on se tait
       const k = leseSchluessel(u, o)
       if (k == null) {
-        z.netz++; if (istLesend(u, o)) return echt(u, o)
+        z.netz++; if (nurLesend || istLesend(u, o)) return echt(u, o)
         const weg = nurAuftrag(u) ? () => { for (const x of [...merk.keys()]) if (!bleibt.test(x)) merk.delete(x) } : vergessen
         weg(); const p = echt(u, o); if (p && typeof p.then === "function") p.then(weg, weg); return p
       }
@@ -82,12 +89,14 @@ export function leseFensterAuf(sb, { jetzt = Date.now } = {}) {
       if (!s) return antwort
       return new Promise((ja, nein) => { const ab = () => nein(s.reason || new DOMException("Aborted", "AbortError")); if (s.aborted) return ab(); s.addEventListener("abort", ab, { once: true }); antwort.then(ja, nein).finally(() => s.removeEventListener("abort", ab)) })
     }
-    f = { n: 0, echt, lesen, vergessen, z, merk, schliessen: () => { geschlossen = true; merk.clear() }, stumm: aufFrischEreignis(vergessen) }; offen.set(rest, f); rest.fetch = lesen
+    // les fonctions du serveur hors de la base (la liste des comptes) passent par `sb.fetch`, pas par `rest` : même fenêtre
+    const lesen = leser(echt), fnEcht = typeof sb.fetch === "function" ? sb.fetch : null, fnLesen = fnEcht && leser(fnEcht); if (fnEcht) sb.fetch = fnLesen
+    f = { n: 0, echt, lesen, fnZu: () => { if (fnEcht && sb.fetch === fnLesen) sb.fetch = fnEcht }, vergessen, z, merk, schliessen: () => { geschlossen = true; merk.clear() }, stumm: aufFrischEreignis(vergessen) }; offen.set(rest, f); rest.fetch = lesen
   }
   f.n++; let auf = true
   return {
     vergessen: f.vergessen, stand: () => ({ ...f.z }),
-    zu() { if (!auf) return; auf = false; if (--f.n > 0) return; f.stumm(); f.schliessen(); offen.delete(rest); if (rest.fetch === f.lesen) rest.fetch = f.echt },
+    zu() { if (!auf) return; auf = false; if (--f.n > 0) return; f.stumm(); f.schliessen(); f.fnZu(); offen.delete(rest); if (rest.fetch === f.lesen) rest.fetch = f.echt },
   }
 }
 
