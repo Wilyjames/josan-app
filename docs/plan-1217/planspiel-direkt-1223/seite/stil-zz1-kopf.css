@@ -109,4 +109,8 @@ header>nav{padding:2px}#zband .zb2z .dz1 b{color:var(--txt);font-weight:600}#zba
 .lage dt{font-size:12.5px;line-height:20px;color:var(--txt3)}.lage dd{margin:0;font-size:14px;line-height:20px;color:var(--txt);text-wrap:pretty}.lage dd b{font-weight:600}.lage dd b.ue{color:var(--rot)}.lfehlt{color:var(--txt3);font-weight:400}
 .t-kopf .lage .karte.lz{margin:-10px 0;padding:10px 0;width:100%;min-height:44px;border:0;border-radius:0;background:none;box-shadow:none;display:flex;align-items:center;gap:var(--a2)}.lage .karte.lz>span:first-child{flex:1;min-width:0}.lage .karte.lz:hover strong{color:var(--mode)}
 .lage .karte.lz strong{display:block;font-size:14px;line-height:20px;font-weight:600}.lage .karte.lz small{display:block;font-size:12.5px;line-height:18px;color:var(--txt2)}
+.lage dd>small{display:block;margin-top:2px;font-size:12.5px;line-height:18px;color:var(--txt2)}.t-kopf .lagetun{margin-top:var(--a3)}
 .lage+.karte.vor{margin-top:var(--a3)}.t-kopf .woher{margin:var(--a1) 0 0;font-size:12.5px;line-height:18px;color:var(--txt3)}
+/* Zwei Knöpfe stehen nebeneinander: So bleibt die Karte auch auf einem niedrigen Bildschirm ganz zu sehen */
+@media(min-width:741px){#tafelR .t-tun:has(>.neben:last-child:nth-child(2)){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}#tafelR .t-tun>:is(.haupt,.neben){min-width:0;padding-inline:var(--a2)}
+.t-kopf{padding-top:var(--a3)}.t-kopf h2{margin-top:var(--a2)}.lage{margin-top:var(--a3)}.lage>div{padding:8px 0}.t-kopf .lage .karte.lz{margin:-8px 0;padding:8px 0}}
