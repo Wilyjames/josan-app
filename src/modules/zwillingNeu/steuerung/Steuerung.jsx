@@ -37,7 +37,7 @@ function Wahl({ d, ziel, jetzt, vorher = null, stufen, darf, laeuft, onUebernehm
         <>
           <div className="zst-folge" data-anker="zst.wirkung" role="status">
             {plan.art === "start" ? <p>{tt("Der Bereich läuft wieder.")}</p> : saetze.map((s) => <p key={s}>{tt(s)}</p>)}
-            <small>{tt(FOLGE[nach])} {plan.art === "start" ? "" : tt(plan.art === "stopp" ? stoppWeiter(d.netzMotor !== false) : "Das gilt für neue Fälle.")}</small>
+            <small>{tt(FOLGE[nach])} {plan.art === "start" ? "" : tt(plan.art === "stopp" ? stoppWeiter({ bereich: ziel.bereich, motor: d.netzMotor !== false, netzHaelt: d.netzHaelt }) : "Das gilt für neue Fälle.")}</small>
           </div>
           {braucht ? <label className="zst-feld">{tt("Warum? (steht im Verlauf)")}<input className="zst-eingabe" value={grund} maxLength={280} disabled={laeuft} onChange={(e) => setGrund(e.target.value)} /></label> : null}
           <div className="zst-paar">
@@ -100,16 +100,16 @@ function Bereich({ b, d, jetzt, ...rest }) {
   );
 }
 
-function Lage({ liste, h, stopp, netzMotor, darf, laeuft, onAlles, meinsAuf }) {
+function Lage({ liste, h, stopp, netzMotor, netzHaelt, darf, laeuft, onAlles, meinsAuf }) {
   const [frage, setFrage] = useState(false), stehen = liste.filter((b) => b.zustand === "gestoppt").length, alle = stehen > 0 && stehen === liste.length;
-  const kannStopp = darf && stopp.gelesen, wartet = h && h.wartet ? `${h.wartet} ${tt(h.wartet === 1 ? "wartet auf dein Ja" : "warten auf dein Ja")}` : "", weiter = tt(stoppWeiter(netzMotor !== false));
+  const kannStopp = darf && stopp.gelesen, wartet = h && h.wartet ? `${h.wartet} ${tt(h.wartet === 1 ? "wartet auf dein Ja" : "warten auf dein Ja")}` : "", weiter = tt(stoppWeiter({ motor: netzMotor !== false, netzHaelt }));
   const satz = !h ? tt("Was er heute getan hat, ist gerade nicht gelesen.")
     : `${tt("Heute")}: ${zahl(h.getan, tt("Schritt erledigt"), tt("Schritte erledigt"))}${h.wartet === 0 ? `, ${tt("nichts wartet auf dich")}` : h.wartet && !meinsAuf ? `, ${wartet}` : ""}.`;
   return (
     <section className="zst-lage" data-steht={alle ? "" : undefined} data-anker="zst.lage">
       <div>
         <h2>{tt(!stopp.gelesen ? "Ob dein Zwilling arbeitet, ist nicht gelesen" : alle ? "Dein Zwilling ist angehalten" : stehen ? `Dein Zwilling arbeitet, ${zahl(stehen, "Bereich steht", "Bereiche stehen")} still` : "Dein Zwilling arbeitet")}</h2>
-        <p>{frage ? `${tt("Der Zwilling beginnt nichts Neues und führt keinen seiner Aufträge aus, bis du ihn wieder startest. Die Einstellungen bleiben.")} ${weiter}` : alle ? `${satz} ${weiter}` : satz}</p>
+        <p>{frage ? `${tt("Der Zwilling beginnt nichts Neues, bis du ihn wieder startest. Die Einstellungen bleiben.")} ${weiter}` : alle ? `${satz} ${weiter}` : satz}</p>
       </div>
       <div className="zst-paar">
         {!kannStopp ? (stopp.gelesen ? null : <p className="zst-leise">{tt("Anhalten geht erst, wenn der Stand gelesen ist.")}</p>)
@@ -158,7 +158,7 @@ export default function Steuerung({ d, jetzt, laeuft = false, meldung = null, on
   const darf = d.darf === true;
   return (
     <Zn className="zn zst" data-anker="zwilling-steuerung">
-      <Lage liste={liste.filter((b) => b.stoppbar || !d.stopp.gelesen)} h={h} stopp={d.stopp} netzMotor={d.netzMotor} darf={darf} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} />
+      <Lage liste={liste.filter((b) => b.stoppbar || !d.stopp.gelesen)} h={h} stopp={d.stopp} netzMotor={d.netzMotor} netzHaelt={d.netzHaelt} darf={darf} laeuft={laeuft} onAlles={onAlles} meinsAuf={meinsAuf} />
       {meldung ? <p className="zst-meldung" data-fehler={meldung.ok ? undefined : ""} role={meldung.ok ? "status" : "alert"}>{tt(meldung.text)}{meldung.zurueck ? <Knopf art="text" disabled={laeuft} data-geste="zst-eben-zurueck" onClick={() => onZurueck(meldung.zurueck)}>{tt("Rückgängig")}</Knopf> : null}</p> : null}
       <div className="zst-raster">
         <section className="zst-teil" data-anker="zst.bereiche">

@@ -4,7 +4,7 @@
 // ============================================================
 import { BEREICH_VON, BEREICH_MAX, bereichPlan, einzelPlan, stufenWahl } from "../../planspiel1215/host/pupitre/regeln.js";
 import { probeBereich, probeAblauf, probeStopp } from "../../planspiel1215/host/pupitre/probe.js";
-import { STOPP_BEREICHE } from "../../planspiel1215/host/pupitre/stopp.js";
+import { STOPP_BEREICHE, AUFTRAEGE_HALTEN } from "../../planspiel1215/host/pupitre/stopp.js";
 import { BEREICH_NAME, REIHENFOLGE, TUT, satzVon } from "./namen.js";
 import { selbstVon } from "./beginn.js";
 import { ablaufName } from "../../planspielFassung/direkt/ablaufNamen.js";
@@ -108,7 +108,7 @@ export function wirkungSaetze(w) {
   else if (!w.geaendert) s.push(`Diese Woche wäre alles gleich gelaufen: ${w.gesamt === 1 ? "der eine Fall" : `alle ${w.gesamt} Fälle`}.`);
   else s.push(`Diese Woche wären ${w.geaendert} von ${w.gesamt} ${w.gesamt === 1 ? "Fall" : "Fällen"} anders gelaufen.`.replace("wären 1 ", "wäre 1 "));
   for (const g of w.gruppen) s.push(`${g.n} ${f1(g.n)}: „${TUT[g.nach]}“ statt „${TUT[g.von]}“.`);
-  if (w.wartend) s.push(`${w.wartend} davon ${w.wartend === 1 ? "wartet" : "warten"} noch und ${w.wartend === 1 ? "bleibt" : "bleiben"} liegen, bis du den Bereich wieder startest.`);
+  if (w.wartend) s.push(`${w.wartend} davon ${w.wartend === 1 ? "wartet" : "warten"} noch. ${AUFTRAEGE_HALTEN ? "Sie bleiben liegen, bis du den Bereich wieder startest." : "Der Stopp hält sie nicht auf."}`);
   if (w.ungezaehlt) s.push(`${w.ungezaehlt === 1 ? "Ein Ablauf meldet" : `${w.ungezaehlt} Abläufe melden`} bisher nur. Wie viele Fälle das waren, ist nicht gelesen.`);
   if (w.umgestellt) s.push("Hier wurde diese Woche schon umgestellt: die Zahl ist ungenau.");
   return s;

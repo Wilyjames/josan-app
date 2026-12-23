@@ -50,7 +50,7 @@ export function ausListe(liste, jetzt) {
 export async function steuerungLesen({ rpc = rpcEcht, karte = readFromKarte, gen = pupitreGen, alt = altLesen, jetzt = () => new Date() } = {}) {
   let k; try { k = karte(); } catch { k = null; }
   const r = await rpc(FUNKTION, { p_teile: [...TEILE] });
-  if (obj(r) && r.form === 1 && r.teile) return ausServer(flach(r), { karte: k, gen: gen() });
+  if (obj(r) && r.form === 1 && r.teile) return { ...ausServer(flach(r), { karte: k, gen: gen() }), netzHaelt: true };   // la partie « pult » (20261223208000) vient après 20261223206000 : le moteur du Netz lit alors le Stopp
   if (!r || !OHNE.includes(r.code)) return { fehler: true, code: (r && r.code) || "" };
   return alt({ rpc, karte: k, gen: gen(), jetzt: jetzt() });
 }

@@ -55,8 +55,10 @@ describe("Das Ja", () => {
     expect((await stoppTun(welt({ nichts: true }).P, { bereich: "geld", tun: "stopp" })).stand).toBe("nichts");
   });
   it("Z2: vor dem Ja steht, was weiterläuft ; die Seite bekommt denselben Satz", () => {
-    expect(stoppWas(true)).toContain("Nicht angehalten sind die Tages-Abläufe im Netz"); expect(stoppWas(false)).not.toContain("Netz"); expect(stoppWas(true)).not.toMatch(/Alles .* steht/);
-    expect(standNachricht({ an: true, darf: true, gestoppt: {} }, "r", 0, stoppWas(true)).was).toBe(stoppWas(true)); expect(standNachricht(null, "r", 0, "x")).toMatchObject({ gelesen: false });
+    expect(stoppWas({ bereich: "plan" })).toContain("Auch die Tages-Abläufe im Netz laufen weiter"); expect(stoppWas({ bereich: "plan", motor: false })).not.toContain("Netz");
+    expect(stoppWas({ bereich: "plan", netzHaelt: true })).toContain("Die stoppst du unter „Abläufe & Netz“"); expect(stoppWas({ bereich: "netz", netzHaelt: true })).toContain("schlagen nur noch vor");
+    for (const id of STOPP_BEREICHE) expect(stoppWas({ bereich: id })).toContain("läuft trotzdem, bis du widersprichst");
+    const m = standNachricht({ an: true, darf: true, gestoppt: {} }, "r", 0, (id) => stoppWas({ bereich: id })); expect(m.bereiche[0].was).toBe(stoppWas({ bereich: m.bereiche[0].id })); expect(standNachricht(null, "r", 0, () => "x")).toMatchObject({ gelesen: false });
   });
   it("die Antwort ging verloren: die neue Lesung sagt, was gilt ; ohne Lesung heißt es „nicht gelesen“", async () => {
     expect(await stoppTun(welt({ stumm: true }).P, { bereich: "geld", tun: "stopp" })).toMatchObject({ stand: "ganz", satz: "Geld: gestoppt." });

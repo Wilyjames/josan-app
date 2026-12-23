@@ -10,6 +10,7 @@ import { PLAN_DESIGN_CSS } from "../../planspiel1215/host/plan1222/design/stil.j
 import { ALTBAU_CSS } from "../../planspiel1215/host/plan1222/design/altbau.css.js";
 import { stoppAus, seitText, stoppWas, NETZ_MOTOR_SCHALTER } from "../../planspiel1215/host/pupitre/stopp.js";
 import { schalterAn } from "../../../lib/schalterKarte.js";
+import { zwillingNeuAn } from "../../zwillingNeu/kern/schalter.js";
 import { pultPorten } from "../../zwillingRegler/vernetzung/pultPorten.js";
 import { KANAL, vonDerSeite, antwort } from "../geste/vertrag.js";
 import { AN_MARKE, LESEN_WARUM, bereichName, stoppWahl, standNachricht } from "./vertrag.js";
@@ -24,8 +25,9 @@ const CSS = `${PLAN_DESIGN_CSS.slice(0, PLAN_DESIGN_CSS.length - ALTBAU_CSS.leng
 .pfs-grund{display:grid;gap:.375rem;margin-top:1rem}
 .pfs-grund input{min-height:2.75rem;font:inherit;color:inherit;background:transparent;border:1px solid currentColor;border-radius:.625rem;padding:.5rem .75rem;width:100%;box-sizing:border-box}
 `;
+const wasVon = (bereich) => stoppWas({ bereich, motor: schalterAn(NETZ_MOTOR_SCHALTER), netzHaelt: zwillingNeuAn() });
 const FRAGE = {
-  stopp: { titel: "Bereich stoppen", frage: "stoppen?", ja: "Ja, stoppen", schon: "ist schon gestoppt", was: () => stoppWas(schalterAn(NETZ_MOTOR_SCHALTER)) },
+  stopp: { titel: "Bereich stoppen", frage: "stoppen?", ja: "Ja, stoppen", schon: "ist schon gestoppt", was: (bereich) => wasVon(bereich) },
   start: { titel: "Bereich wieder starten", frage: "wieder starten?", ja: "Ja, wieder starten", schon: "läuft schon", was: () => "Der Bereich läuft wieder genau so, wie er vor dem Stopp eingestellt war." },
 };
 
@@ -46,7 +48,7 @@ export function StoppBlatt({ wahl, porten, onEnde, onZu }) {
               : !s.gelesen ? <Fehler titel={`Der Stand ist nicht gelesen. ${LESEN_WARUM[roh.code] || ""}`.trim()}><Gesten><Knopf onClick={() => { setRoh(null); setNr((n) => n + 1); }}>Neu lesen</Knopf></Gesten></Fehler>
                 : !s.darf ? <p role="status">Stoppen und wieder starten darf nur die Geschäftsführung.</p>
                   : !offen ? <p role="status">{`${name} ${F.schon}${ist && seitText(s.seit[wahl.bereich]) ? `, ${seitText(s.seit[wahl.bereich])}` : ""}.`}</p>
-                    : <><p><strong>{`${name}: ${F.frage}`}</strong></p><p>{F.was()}</p>
+                    : <><p><strong>{`${name}: ${F.frage}`}</strong></p><p>{F.was(wahl.bereich)}</p>
                       <label className="pfs-grund">Grund (freiwillig)<input type="text" maxLength={260} value={grund} disabled={laeuft} autoComplete="off" onChange={(e) => setGrund(e.target.value)} /></label>
                       {laeuft ? <p role="status">Wird umgestellt …</p> : null}</>}
         </Blatt>
@@ -62,7 +64,7 @@ export default function StoppEmpfang({ porten = null }) {
     const hoeren = (e) => {
       const d = e.data; if (!d || d.kanal !== KANAL || !["stopp", "stopp-lesen"].includes(d.art) || !vonDerSeite(e)) return;
       const ruf = typeof d.ruf === "string" ? d.ruf : "", an = e.source;
-      if (d.art === "stopp-lesen") { lesen(P).then((r) => sag(an, standNachricht(r, ruf, Date.now(), stoppWas(schalterAn(NETZ_MOTOR_SCHALTER))))); return; }
+      if (d.art === "stopp-lesen") { lesen(P).then((r) => sag(an, standNachricht(r, ruf, Date.now(), wasVon))); return; }
       const r = stoppWahl(d);
       if (offen.current) return sag(an, antwort(ruf, "abgelehnt", "In der App ist schon ein Stopp offen. Bitte zuerst dort abschließen."));
       if (!r.ok) return sag(an, antwort(ruf, "abgelehnt", r.grund));
@@ -72,7 +74,7 @@ export default function StoppEmpfang({ porten = null }) {
     try { window.sessionStorage.setItem(AN_MARKE, "1"); } catch { /* sans mémoire : la page garde son bouton caché */ }
     return () => { window.removeEventListener("message", hoeren); try { window.sessionStorage.removeItem(AN_MARKE); } catch { /* rien */ } };
   }, [P, sag]);
-  const onEnde = (r) => { const x = offen.current; if (!x) return; x.fertig = true; sag(x.an, antwort(x.wahl.ruf, r.stand, r.satz)); sag(x.an, standNachricht(r.roh, x.wahl.ruf, Date.now(), stoppWas(schalterAn(NETZ_MOTOR_SCHALTER)))); };
+  const onEnde = (r) => { const x = offen.current; if (!x) return; x.fertig = true; sag(x.an, antwort(x.wahl.ruf, r.stand, r.satz)); sag(x.an, standNachricht(r.roh, x.wahl.ruf, Date.now(), wasVon)); };
   const zu = () => { const x = offen.current; offen.current = null; setAuf(null); if (x && !x.fertig) sag(x.an, antwort(x.wahl.ruf, "zu", "Geschlossen. Nichts wurde geändert.")); };
   return auf ? <StoppBlatt wahl={auf.wahl} porten={P} onEnde={onEnde} onZu={zu} /> : null;
 }
