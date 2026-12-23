@@ -143,7 +143,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | N09 | `src/modules/zwillingRegler/q6/wirkung.js` · L26-L47 | vorhanden | an derselben Stelle · 17/18 Ankerzeilen |
 | N10 | `src/modules/zwillingRegler/q6/WirktAuf.jsx` · L11-L15 | vorhanden | an derselben Stelle · 4/5 Ankerzeilen |
 | N11 | `src/modules/zwillingRegler/reglerPremium/GliederPremium.jsx` · L130-L157 | vorhanden | an derselben Stelle · 22/23 Ankerzeilen |
-| N12 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L332-L341 | vorhanden | heute ~L334-L343 (+2) · 5/9 Ankerzeilen |
+| N12 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L332-L341 | vorhanden | heute ~L335-L344 (+3) · 5/9 Ankerzeilen |
 | N13 | `src/modules/zwillingRegler/reglerPremium/VergleichPremium.jsx` · L210-L222 | vorhanden | an derselben Stelle · 11/11 Ankerzeilen |
 | N14 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L95-L161 | vorhanden | an derselben Stelle · 54/56 Ankerzeilen |
 | N15 | `docs/autopilot/AUTO-1214-INVENTAR.md` · L47-L58 | vorhanden | an derselben Stelle · 8/8 Ankerzeilen |

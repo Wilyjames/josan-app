@@ -39,7 +39,7 @@ export const teil = {
   tabellen: ['uhr'],   // le jour et la semaine ; plan, confirmations, Durchführung, LN passent par Q, STUNDE et BAU
   async rechne(K) {
     const [B, EF, D, W, LO, { DROLE_LABEL }] = await Promise.all([import('../../../planspiel1215/host/plan1222/stunde/stand.js'), import('../../../../lib/einFenster1222.js'), import('../../../planspiel1215/host/plan1222/profile/daten.js'),
-      import('../../../../lib/woche.js'), import('../../../../lib/lohn.js'), import('../../../../lib/roles.js')])
+      import('../../../../lib/woche.js'), import('../../../../lib/schichtKern.js'), import('../../../../lib/roles.js')])
     const { STUNDE, BAU, Q } = K, S = STUNDE, jetzt = new Date(K.jetzt), f = K.FILES[K.profil] || K.FILES.chefin || {}
     if (!S || !S.fenster) throw new Error(((S && S.nichtGelesen && S.nichtGelesen[0]) || {}).text || 'Wochenplan nicht gelesen')
     const haus = BAU['profil/einsatzleiter'], el = haus && haus.m && Array.isArray(haus.m.objekte) ? haus.m.objekte.filter((o) => o.art === 'schicht' && ((o.weg || [])[0] || {}).zustand !== 'entfaellt') : null   // une Schicht annulée n'est pas à faire : elle ne compte et n'attend nulle part
