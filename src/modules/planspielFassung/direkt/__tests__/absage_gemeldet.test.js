@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { faelleWelt, faelleLauf } from './_faelleWelt.js'
-import { teil, absageLesen, absagenAus } from '../teile/absage_gemeldet.js'
+import { teil, absageLesen, absagenAus, ohneZugesagte } from '../teile/absage_gemeldet.js'
 import { ordnenFaelle } from '../teile/faelle.js'
 import { kernFaelle } from '../kern/faelle.js'
 import { kontextNeu } from '../kontext.js'
@@ -21,14 +21,24 @@ describe('absage_gemeldet: die Nachricht', () => {
     expect(aus([msg({ zurueckgezogen: true }), msg({ from: 'dispo' }), msg({ topic: 'ln' }), msg({ text: '✋ ABSAGE · Wagenau · Montag 21.12.26: x' })])).toMatchObject({ meldungen: [], ohneTag: 0 })
     const ohne = '✋ ABSAGE · Wagenau · Freitag: x'; expect(aus([msg({ text: ohne }), msg({ text: ohne, ts: '2026-11-01T00:00:00Z' })])).toMatchObject({ meldungen: [], ohneTag: 1 })
   })
+  it('es sich anders überlegt: eine Bestätigung nach der Nachricht löscht sie, jede andere Antwort nicht', () => {
+    const conf2 = (e = {}, k = '21.12-27.12.26_p4', oben = {}) => ({ [k]: { ...oben, schichten: { 'b4:t4:p0': { st: 'bestaetigt', ts: '2026-12-23T07:00:00.000Z', quelle: 'app', snap: { d: '2026-12-25', b: 'Wagenau', u: '22:00-23:30' }, ...e } } } }), lies = (karte, tag, name, id) => karte[`${tag}_${id}`] || karte[`${tag}_${name}`]
+    const rest = (c, m = msg()) => ohneZugesagte([m], c, lies).length
+    expect(rest(conf2())).toBe(0); expect(rest(conf2({ stellvertretend: true, quelle: 'telefon' }))).toBe(0); expect(rest(conf2({}, '21.12-27.12.26_Person p4'))).toBe(0)
+    for (const e of [{ ts: '2026-12-23T06:00:00.000Z' }, { ts: msg().ts }, { ts: null }, { st: 'pendeln' }, { st: 'abgelehnt' }, { snap: null }, { snap: { d: '2026-12-24', b: 'Wagenau' } }, { snap: { d: '2026-12-25', b: 'Testdorf' } }]) expect(rest(conf2(e)), JSON.stringify(e)).toBe(1)
+    expect(rest(conf2({}, '28.12-03.01.27_p4'))).toBe(1); expect(rest(conf2({}, '21.12-27.12.26_Person p4', { maId: 'p9' }))).toBe(1); expect(rest({})).toBe(1)
+    expect(rest(conf2(), msg({ ts: '2026-12-23T08:00:00.000Z' }))).toBe(1)   // danach noch einmal „Kann nicht“
+  })
   it('gefallen ist nicht leer, und ohne Recht wird nicht gelesen', async () => {
     const lies = vi.spyOn(SG, 'sGetStand'), lauf = async (profil) => (await teil.rechne(kontextNeu({ sb: {}, jetzt: Date.parse('2026-12-23T07:00:00Z'), profil }))).ABSAGEMSG
-    lies.mockResolvedValue({ wert: [msg()], gefallen: null }); expect((await lauf('einsatzleiter')).meldungen).toHaveLength(1)
-    lies.mockResolvedValue({ wert: null, gefallen: null }); expect(await lauf('einsatzleiter')).toEqual({ meldungen: [], ohneTag: 0, grund: null })
-    lies.mockResolvedValue({ wert: [msg()], gefallen: 'netz' }); expect(await lauf('einsatzleiter')).toEqual({ meldungen: null, ohneTag: 0, grund: 'nicht gelesen' })
+    const zwei = (m, c) => lies.mockImplementation(async (k) => (k === 'state:msgs' ? m : c)), leer = { wert: {}, gefallen: null }, da = { wert: [msg()], gefallen: null }
+    zwei(da, leer); expect(await lauf('einsatzleiter')).toMatchObject({ meldungen: [{ id: 'n1' }], zusagenOffen: false })
+    zwei(da, { wert: {}, gefallen: 'netz' }); expect(await lauf('einsatzleiter')).toMatchObject({ meldungen: [{ id: 'n1' }], zusagenOffen: true })   // Zusagen nicht gelesen: der Fall bleibt, und es wird gesagt
+    lies.mockResolvedValue({ wert: null, gefallen: null }); expect(await lauf('einsatzleiter')).toEqual({ meldungen: [], ohneTag: 0, grund: null, zusagenOffen: false })
+    lies.mockResolvedValue({ wert: [msg()], gefallen: 'netz' }); expect(await lauf('einsatzleiter')).toEqual({ meldungen: null, ohneTag: 0, grund: 'nicht gelesen', zusagenOffen: false })
     lies.mockClear(); expect(await lauf('gibtesnicht')).toMatchObject({ meldungen: null, grund: 'für dein Profil nicht sichtbar' }); expect(lies).not.toHaveBeenCalled()
   })
-  it('ist ein Teil des Vertrags', () => expect(teil).toMatchObject({ name: 'absage_gemeldet', liefert: ['ABSAGEMSG'], tabellen: ['app_state#state:msgs'], kopieSelbst: ['state:msgs'] }))
+  it('ist ein Teil des Vertrags', () => expect(teil).toMatchObject({ name: 'absage_gemeldet', liefert: ['ABSAGEMSG'], tabellen: ['app_state#state:msgs', 'app_state#state:conf2'], kopieSelbst: ['state:msgs', 'state:conf2'] }))
 })
 for (const heute of ['2026-12-23', '2027-02-10']) describe(`Fall „Absage gemeldet“, Tag ${heute}`, () => {
   const mit = (l, tun = () => {}) => { const w = faelleWelt(heute); w.werte.ABSAGEMSG = { meldungen: l.map(([personId, baustelle, d, ts = heute + 'T05:00:00.000Z'], i) => ({ id: 'n' + i, personId, baustelle, tag: w.tag(d), ts })), ohneTag: 0, grund: null }; tun(w); return w }
@@ -54,7 +64,7 @@ for (const heute of ['2026-12-23', '2027-02-10']) describe(`Fall „Absage gemel
   })
   it('nicht gelesen wird gesagt, und nimmt keinen anderen Fall mit', async () => {
     const vor = (await faelleLauf(faelleWelt(heute))).FAELLE_A
-    for (const [v, grund] of [[{ meldungen: null, ohneTag: 0, grund: 'nicht gelesen' }, 'Nachrichten: nicht gelesen'], [null, 'Nachrichten: nicht gelesen'], [{ meldungen: [], ohneTag: 1, grund: null }, 'Eine Absage-Nachricht ohne lesbaren Tag']]) {
+    for (const [v, grund] of [[{ meldungen: null, ohneTag: 0, grund: 'nicht gelesen' }, 'Nachrichten: nicht gelesen'], [null, 'Nachrichten: nicht gelesen'], [{ meldungen: [], ohneTag: 1, grund: null }, 'Eine Absage-Nachricht ohne lesbaren Tag'], [{ meldungen: [], ohneTag: 0, grund: null, zusagenOffen: true }, 'Bestätigungen nach der Nachricht: nicht gelesen']]) {
       const r = await faelleLauf(mit([], (w) => { if (v) w.werte.ABSAGEMSG = v; else delete w.werte.ABSAGEMSG })); expect(r.FAELLE_A).toEqual(vor); expect(r.nichtGelesen).toEqual([{ sorte: 'Absage gemeldet', grund }])
     }
   })

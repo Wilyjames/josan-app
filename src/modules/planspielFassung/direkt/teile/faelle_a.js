@@ -49,6 +49,7 @@ export function faelleA({ FW, WO, SP, FUNKNAME, BAU, VORSCHLAG, HEUTEROT, LAGE, 
   fall('Absage gemeldet', () => {
     if (!ABSAGEMSG || !ABSAGEMSG.meldungen) throw new Error(`Nachrichten: ${(ABSAGEMSG && ABSAGEMSG.grund) || 'nicht gelesen'}`)
     if (ABSAGEMSG.ohneTag) nichtGelesen.push({ sorte: 'Absage gemeldet', grund: `${ABSAGEMSG.ohneTag === 1 ? 'Eine Absage-Nachricht' : ABSAGEMSG.ohneTag + ' Absage-Nachrichten'} ohne lesbaren Tag` })
+    if (ABSAGEMSG.zusagenOffen) nichtGelesen.push({ sorte: 'Absage gemeldet', grund: 'Bestätigungen nach der Nachricht: nicht gelesen' })
     const leute = (BAU.mitarbeiter && BAU.mitarbeiter.m && BAU.mitarbeiter.m.objekte) || [], nein = (p, tag) => leute.some((o) => o.id === 'mitarbeiter:' + p && (o.bedingungen || []).some((q) => q.id === 'bestaetigt' && /abgelehnt am/.test(q.name) && q.name.includes(de(tag))))
     const l = gemeldeteAbsagen(WO.welt, WK, min, ZT.tagVon, ABSAGEMSG.meldungen, nein), x = l[0]; if (!x) return
     const id = x.id, oid = bauId(id), o = elObj(oid), da = WO.welt.personal.zuteilungen.filter((z) => z.engagementId === id).length, st = o && o.stunden != null && da ? Math.round((o.stunden / da) * 10) / 10 : dauer(id), b = beginn(x), name = x.baustelle, wo = x.tag === heute ? 'heute' : 'am ' + de(x.tag), wenn = `Gerechnet für den Fall, dass die Person ${wo} nicht kommt.`
