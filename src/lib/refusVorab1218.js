@@ -83,7 +83,8 @@ export const REGEL = Object.freeze({
     if (typeof q.bautagebuch === "function") return q.bautagebuch();
     const k = q.karte();
     if (k && typeof k === "object" && Object.keys(k).length && k[BAUTAGEBUCH_KARTE] !== "an") return false;   // carte lue, module éteint
-    return recht(q, "baustellen.write");
+    const r = recht(q, "baustellen.write");
+    return r === null && maSitzung(q.akteur()) ? false : r;   // MA-1 (23.12) : la table des droits ne se charge pas chez un Mitarbeiter ; cette liste est celle du bureau
   },
   MA_KONTO: (q) => { const a = q.akteur(); return a ? maSitzung(a) : null; },
   // SRV1 : verbandbuch_lesen = arbeitsunfall_an ET hat_recht_fuer(ich, 'lesen.verbandbuch') (20261113432240)

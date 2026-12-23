@@ -18,6 +18,14 @@ export function schichtVorbei(e, week, jetzt = new Date()) {
   return !!dd && isoDay(dd) < isoDay(jetzt) && istGeleistet({ ...e, date: dd }, jetzt);
 }
 
+/** MA-1 (23.12) : la Nachtschicht commencée HIER et pas encore finie (01:30) — elle « läuft », la carte le dit. */
+export function nachtLaeuft(e, week, jetzt = new Date()) {
+  const dd = datum(e, week);
+  return !!dd && isoDay(dd) < isoDay(jetzt) && !schichtVorbei(e, week, jetzt);
+}
+/** Son mot : « bestätigt » devient « läuft · bestätigt ». */
+export const laeuftWort = (wort, laeuft) => (laeuft && wort === "bestätigt" ? "läuft · bestätigt" : wort);
+
 export function zaehltImKopf(e, week, jetzt = new Date()) {
   if (!geplanteSchicht(e)) return false;
   if (e.wirk && e.wirk.zaehlt) return true;
