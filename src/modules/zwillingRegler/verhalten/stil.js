@@ -31,7 +31,7 @@ export const ZVH_CSS = `
 .zvh-pille[data-ton=orange]{background:var(--st-warn-fl);color:var(--st-warn)}
 .zvh-pille[data-ton=ok]{background:var(--st-ok-fl);color:var(--st-ok)}
 .zvh-warum{display:inline-block;min-width:0;max-width:100%;vertical-align:middle}
-.zvh-warum>summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border-radius:999px}
+.zvh-warum>summary{position:relative;display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;border-radius:999px}.zvh-warum>summary::after{content:"";position:absolute;inset:min(0px,calc((100% - var(--tap,2.75rem)) / 2)) -.4rem}
 .zvh-warum>summary::-webkit-details-marker{display:none}
 .zvh-warum-t{font-size:var(--fs-sm);font-weight:600;color:var(--tx-muted);text-decoration:underline;text-underline-offset:2px}
 .zvh-warum[open] .zvh-warum-t{display:none}

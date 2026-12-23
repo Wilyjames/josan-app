@@ -2457,7 +2457,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
    1 pour que la ligne ne depasse jamais la boite), le rayon suit la
    hauteur, et la largeur grandit avec le texte au lieu de le couper.
    Un seul chiffre garde un rond, parce que min-width vaut la hauteur. */
-.nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-3xs);font-weight:900;min-width:18px;height:18px;line-height:1;white-space:nowrap;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
+.nbell-badge{position:absolute;top:-5px;right:-5px;background:${C.red};color:#fff;font-size:var(--fs-sm);font-weight:900;min-width:18px;height:18px;line-height:1;white-space:nowrap;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px;font-style:normal;box-shadow:0 0 0 2px ${C.paper};font-variant-numeric:tabular-nums}
 /* .nbell-ov retiré le 12.09.2026 : voile cadré sur la barre, il ne fermait rien (NotificationBell.jsx) */
 .nbell-panel{position:absolute;top:calc(100% + 9px);right:0;width:384px;max-width:calc(100vw - 24px);background:${C.card};border:1px solid ${C.line};border-radius:16px;box-shadow:var(--sh2);z-index:45;overflow:hidden;animation:ncIn .18s cubic-bezier(.2,.9,.3,1.1)}
 @keyframes ncIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
@@ -7332,7 +7332,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* — 14 · LE CHARGEMENT D UN ECRAN A LA DEMANDE. Un ecran a une forme
      connue : trois barres la disent mieux qu une phrase seule. Le mot de la
      maison reste, sous le squelette. */
-.skel-lade{display:flex;flex-direction:column;gap:var(--sp-2)}
+.skel-lade{display:flex;flex-direction:column;gap:var(--sp-2)} .content>.skel-lade,.content>*>.skel-lade:only-child{margin-bottom:100vh;margin-bottom:100svh} /* 23.12 CSS-SOCLE : tant que l ecran se charge, il garde la hauteur d une page ; la bande Zwilling de fin de page ne monte plus en haut pour etre repoussee ensuite */
 .skel-lade .fns{margin-top:var(--sp-2);line-height:1.55;display:block}
 
 /* — 15 · LA MARQUE DE RECTIFICATION : un compte se lit a chasse fixe, et
