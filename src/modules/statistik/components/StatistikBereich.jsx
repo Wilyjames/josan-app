@@ -2074,7 +2074,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
     data, fin, fuelwk, rechnreg, ist, st, ksAnfragen: ks.anfragen,
     periode, anker, sortBy, befund,
   });
-  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st };
+  const ctx = { rentab, periode, setPeriode, anker, setAnker, sortBy, setSortBy, toast, fin, setFin, rechnreg, ist, drole, schreibRechte, data, fuelwk, st, goto };
   // SUCHE-MODULE L4 : la MÊME liste de Zuordnung que l'écran (ZuordnungTab), et la recherche des quatre écrans du Controlling.
   const suchZuordnung = useMemo(() => { const ein = allEinsaetze(data); const bs = [...new Set(ein.map((e) => `${clean(e.baustelle)}|${clean(e.anr)}`))].map((k) => { const [baustelle, anr] = k.split("|"); return { baustelle, anr }; }).filter((b) => b.baustelle && b.baustelle !== "—"); return kostenZuordnungListe({ kostenPositionen: unterkunftBelegungenAufloesen(st.alleKosten, ein), decisions: st.zuordnungen, einstellungen: st.einstellungen, baustellen: bs }); }, [st.alleKosten, st.zuordnungen, st.einstellungen, data]);
   const suchQuellen = useMemo(() => controllingSuchQuellen({ zeilen: rentab.res && rentab.res.zeilen, zuordnung: suchZuordnung, eigeneKosten: st.eigeneKosten, label: { kosten: kostenPositionLabel, kategorie: kostenKategorieLabel, status: (x) => tt(zuordnungStatusInfo(x).label) }, oeffnen: (zielView, k) => zuSchirm(zielView, k, { aktuelleView: view }), ohneLohn: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat) }), [rentab.res, rentab.lohnDatenFehlen, rentab.ausAgregat, suchZuordnung, st.eigeneKosten, view]);
@@ -2141,7 +2141,7 @@ export default function StatistikBereich({ view, data, fin, setFin, fuelwk, rech
   // Konzept 07.08 §M : le tableau de pilotage COIFFE la rentabilité —
   // rouges d'abord, Ursachen/Entscheidungen/Simulation par Baustelle.
   if (view === "rentab")    return (<>{suchKopf}
-    <WirtschaftCockpit ctx={ctx} goto={goto} />
+    <WirtschaftCockpit ctx={ctx} />
     <RentabilitaetTab ctx={ctx} goto={goto} />
   </>);
   if (view === "statkosten") return <>{suchKopf}<KostenTab st={st} data={data} toast={toast} drole={drole} schreibRechte={schreibRechte} /></>;

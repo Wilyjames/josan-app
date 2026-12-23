@@ -68,7 +68,7 @@ export function kraftstoffModusWort(info) {
   return tt(KRAFTSTOFF_MODUS_WORT[info.modus]);
 }
 
-export default function WirtschaftCockpit({ ctx, goto = null }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
+export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurzelMarke("data-rf-pilotage", unterSecKind); /* M3 11.11 PR-verw-l-06 : remplace :has(> .sec tr[data-baustelle]) */
   // 23.09.2026 : la surcharge des Stammdaten descend aussi, sinon l ecran juge
   // sur le standard pendant que la porte (torWache) juge sur la surcharge.
   const { rentab, toast, drole, schreibRechte = null } = ctx;   // drole : le profil, pour les droits (§14.2)
@@ -349,7 +349,7 @@ export default function WirtschaftCockpit({ ctx, goto = null }) { const pilotMar
   return (
     <div className="kf-lt stk" onPointerDownCapture={alarmGlockenGeste} onKeyDownCapture={alarmGlockenGeste}>
       {/* ---------- §P : les alertes, d'abord ---------- */}
-      {lage && <InfoLage lage={lage} drole={drole} goto={goto} oeffnen={alarmOeffnen} />}{!lage && (alarme.length > 0 || doppel.length > 0) &&
+      {lage && <InfoLage lage={lage} drole={drole} goto={ctx.goto} oeffnen={alarmOeffnen} />}{!lage && (alarme.length > 0 || doppel.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
             <span className="sec-t">{tt("WIRTSCHAFTS-ALARME")} · {zeitraum} ({alarme.length + doppel.length})</span></div>
