@@ -9,12 +9,23 @@ const INAPP = (() => {
   const rein = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const geht = () => { try { return /^https?:$/.test(location.protocol) && sessionStorage.getItem(MARKE) === '1'; } catch (e) { return false; } };
   /* Was der gewählte Weg sagt, Schicht für Schicht. g = schon in der Probe übernommen: abgesagte Schichten bleiben weg. */
-  function botschaft(o, kurz, fall, rolle, weg = []) {
+  function botschaft(o, kurz, fall, rolle, weg = [], g = null) {
     const K = ZUSATZ.kern, x = o.x, w = x.wahl.filter(s => !weg.includes(s.id)), iso = d => /^\d{4}-\d\d-\d\d$/.test(d || ''), sonntag = (() => { const d = new Date(K.heute + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + (7 - d.getUTCDay()) % 7); return d.toISOString().slice(0, 10); })();
     const aus = ((K.faelle[fall] || {}).ev || []).filter(e => e.art === 'ausfall' && iso(e.von) && iso(e.bis)).map(e => ({ i: K.p[+e.personId.slice(1)], von: e.von, bis: e.bis })).concat(Object.keys(AN.aus).filter(i => AN.aus[i]).map(i => ({ i: +i, von: K.heute, bis: sonntag })));
-    /* was die App gleich selbst einträgt, wird keine Aufgabe; Bett und Mitfahrt stehen nur beim Menschen, nicht in der Handarbeit des Kerns */
-    const offen = x.hand.filter(h => !/^Im Wochenplan (eintragen|austauschen):/.test(h.text)).map(h => ({ profil: h.profil, text: h.text })), dazu = (profil, text) => { if (!offen.some(q => q.text === text)) offen.push({ profil, text }); };
-    for (const s of w) for (const q of s.bes) { if (q.p < 0) continue; if (q.uk && q.uk.art === 'frei') dazu('unterkunft', 'Bett für ' + NM(q.p) + ' (' + s.bn + ')' + (q.uk.text ? ': ' + q.uk.text : '')); if (q.fahrt && q.fahrt.art === 'fahrgemeinschaft') dazu('fahrgemeinschaft', 'Mitfahrt für ' + NM(q.p) + ' (' + s.bn + ')' + (q.fahrt.text ? ': ' + q.fahrt.text : '')); } if (x.statisch) { const p = ROLLE[rolle] || rolle; if (p) offen.push({ profil: p, text: o.n + (o.t ? '. ' + o.t : '') }); }
+    /* Alles, was vor der Abfahrt noch offen ist, aus einer Quelle (NEHMEN): z = w zu bestätigen · f fehlt · x unmöglich. Eine Annahme der Probe („Geklärt“) ist in der App nicht geklärt: Es zählt der Zustand davor (roh). */
+    const B = x.statisch ? [] : (g ? NEHMEN.lage(g).B : NEHMEN.bedingungen(o, null)).filter(c => (c.probe ? c.roh : c.z) !== 'ok' && !c.nurAntwort), klar = t => String(t || '').replace(/<[^>]+>/g, '').trim();
+    const WER = { Unterkunft: 'unterkunft', Weg: 'fahrgemeinschaft', Qualifikation: 'verwaltung', Material: 'material' }, ZT = { w: 'noch zu bestätigen', f: 'fehlt', x: 'geht so nicht' };
+    const titelVon = (c, z) => { const wer = c.wer ? ' (' + c.wer + ')' : '';
+      if (c.name === 'Unterkunft') return (z === 'f' ? 'Bett fehlt: ' + (c.kurz || zahl(c.naechte || 0, 'Nacht', 'Nächte')) : c.naechte ? 'Bett noch zu vergeben: ' + zahl(c.naechte, 'Nacht', 'Nächte') : 'Bett: Bedarf nicht geprüft') + wer;
+      if (c.name === 'Weg') return (z === 'x' ? 'Schicht nicht zu erreichen' : c.sig === 'fehlt' ? 'Fahrzeit nicht gelesen' : 'Fahrzeit nur geschätzt') + wer;
+      return c.name + ' ' + ZT[z] + (c.kurz ? ': ' + c.kurz : '') + wer; };
+    const offen = B.map(c => { const z = c.probe ? c.roh : c.z; return { profil: c.name === 'Fahrzeug und Plätze' ? (String(c.key).startsWith('fz') ? 'fuhrpark' : 'fahrgemeinschaft') : WER[c.name] || 'einsatzleiter', name: c.name, z, titel: klar(titelVon(c, z)), text: klar(c.text), ids: c.ids }; });
+    /* der wahre Beginn: Der Wochenplan behält seine Uhrzeit, das soll vor dem Ja dastehen */
+    for (const s of w) if (s.beginn > s.von) { const t = KERN.berlinTeile(s.beginn).uhr + ' statt ' + KERN.berlinTeile(s.von).uhr + ' Uhr'; offen.push({ profil: 'einsatzleiter', name: 'Zeiten', z: 'w', titel: 'Späterer Beginn: ' + t + ' (' + s.bn + ')', text: 'Die Schicht kann erst später beginnen. Der Wochenplan behält seine Uhrzeit.', ids: [s.id] }); }
+    /* was die App gleich selbst einträgt oder oben schon steht, kommt nicht doppelt */
+    const bett = B.some(c => c.name === 'Unterkunft'); for (const h of x.hand || []) if (!/^Im Wochenplan (eintragen|austauschen):/.test(h.text) && !(bett && /^Unterkunft suchen/.test(h.text))) offen.push({ profil: h.profil, text: h.text });
+    for (const s of w) for (const q of s.bes) if (q.p >= 0 && q.fahrt && q.fahrt.art === 'fahrgemeinschaft') { const t = 'Mitfahrt für ' + NM(q.p) + ' (' + s.bn + ')' + (q.fahrt.text ? ': ' + q.fahrt.text : ''); if (!offen.some(y => y.text === t)) offen.push({ profil: 'fahrgemeinschaft', text: t }); }
+    if (x.statisch) { const p = ROLLE[rolle] || rolle; if (p) offen.push({ profil: p, text: o.n + (o.t ? '. ' + o.t : '') }); }
     return { kanal: KANAL, v: 1, art: 'uebernehmen', ruf: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), titel: kurz + ': ' + o.n, grund: (o.w || []).slice(0, 2).join(' '), stand: new Date(K.jetzt * 60000).toISOString(),
       schichten: w.map(s => ({ id: s.id, bau: s.bn, von: s.beginn, personen: s.bes.filter(q => q.p >= 0).map(q => ({ name: NM(q.p), funktion: q.fn })), fahrzeug: s.fz && s.fz.art !== 'bleibt' && s.fz.f >= 0 && s.fz.fahrer >= 0 ? { name: FZN(s.fz.f), fahrer: NM(s.fz.fahrer) } : null })).filter(s => s.personen.length || s.fahrzeug),
       faelltAus: aus.filter(a => a.i >= 0 && MA[a.i]).map(a => ({ name: NM(a.i), von: a.von, bis: a.bis })), offen: offen.filter(q => q.profil && q.text && !ZU.includes(q.profil)) };
@@ -35,6 +46,6 @@ const INAPP = (() => {
   /* Der Knopf für die beiden Fenster; ruf = der Befehl dahinter */
   const knopf = (ruf, fp) => (geht() ? `<div class="paar" style="margin-top:14px">${kn(ruf, 'In der App übernehmen', 'next')}</div><p class="kleinp" data-inapp role="status">${L && L.fp === fp ? satz() : 'Die App öffnet ihre Liste mit diesem Weg. Erst dein Ja dort ändert etwas.'}</p>` : '');
   ACT.inapp = () => { const V = NEHMEN.vorschlag; if (V) senden(botschaft(V.o, V.kurz, V.fall, V.rolle), V.fp); };
-  ACT.inappG = n => { const g = AN.genommen[n]; if (g) senden(botschaft(g.o, g.kurz, g.fall, (g.per[0] || {}).rolle, g.weg), g.fp); };
+  ACT.inappG = n => { const g = AN.genommen[n]; if (g) senden(botschaft(g.o, g.kurz, g.fall, (g.per[0] || {}).rolle, g.weg, g), g.fp); };
   return { geht, knopf, botschaft, get letzte() { return L; } };
 })();
