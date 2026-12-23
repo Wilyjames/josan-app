@@ -1,0 +1,10 @@
+// C2-PLAN-ABNAHME · 23.12.2026 — d1, d2, d3 EINER Lesung aus der ERFUNDENEN Welt, so wie die App sie der Seite schickt (mit bew).   AUS=<ordner> KARTE=… DIST=… node …/muster-auszug.mjs
+import { direktStarten } from "./bank-direkt.mjs"; import { stadtOeffnen, stand } from "./stadt.mjs"; import fs from "node:fs"; import zlib from "node:zlib";
+const bank = await direktStarten({ karte: process.env.KARTE, an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223"], dist: process.env.DIST, bauen: false }), s = await bank.sitzung({ drole: "chefin", planspiel: false });
+await s.page.addInitScript(() => { window.__st = []; addEventListener("message", (e) => { const d = e.data; if (d && d.art === "stand" && (d.d1 || d.d2 || d.d3)) window.__st.push({ um: Date.now(), gelesen: d.gelesen, quelle: d.quelle, ng: d.nichtGelesen, d1: d.d1, d2: d.d2, d3: d.d3 }); }, true); });
+const { f, grund } = await stadtOeffnen(s, 90000); if (!f) throw new Error(grund); while ((await stand(f)) == null) await s.page.waitForTimeout(300); await s.ruhig(60000, 3000); await s.page.waitForTimeout(12000);
+let alle = []; for (const k of s.page.frames()) alle.push(...(await k.evaluate(() => window.__st || []).catch(() => []))); alle.sort((a, b) => a.um - b.um);
+const art = (v) => (v == null ? "-" : typeof v === "string" ? (v.trim()[0] === "{" ? "json" : "gepackt") : "objekt"); for (const a of alle) console.log(a.gelesen, a.quelle, ["d1", "d2", "d3"].map((k) => k + ":" + art(a[k])).join(" "), "offen:", (a.ng || []).map((x) => x.was).join(", "));
+const g = alle.at(-1), obj = (v) => (typeof v !== "string" ? v : JSON.parse(v.trim()[0] === "{" ? v : zlib.inflateRawSync(Buffer.from(v, "base64")).toString("utf8")));
+fs.mkdirSync(process.env.AUS, { recursive: true }); for (const k of ["d1", "d2", "d3"]) { const o = obj(g[k] ?? alle.filter((a) => a[k]).at(-1)[k]); fs.writeFileSync(`${process.env.AUS}/${k}.b64`, zlib.deflateRawSync(Buffer.from(JSON.stringify(o)), { level: 9 }).toString("base64")); console.log(k, Object.keys(o).join(" ")); if (k === "d3") console.log("bew", o.bew && Object.keys(o.bew).join(" ")); }
+await bank.zu(); process.exit(0);
