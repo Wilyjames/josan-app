@@ -90,6 +90,11 @@ export const GEWOLLT = Object.freeze({
   ],
   // A3 lots 2 et 4 (7bbb85cc5de, 0e2e1334ea1) : motifs réservés, heure des check-ins
   "src/modules/antraege/components/SonstigeAntraegeBereich.jsx": [
+    // une durée se dit en mots (« 45 Minuten »), plus « +45′ »
+    [["  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo, dauerWort,"],
+      ["  ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBearbeiten, sichtbarTyp, puenktlichkeitInfo,"]],
+    [["                    <span className={\"kf-chip \" + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` · ${dauerWort(c.minuten)}` : \"\"}</span></div>"],
+      ["                    <span className={\"kf-chip \" + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ? ` +${c.minuten}′` : \"\"}</span></div>"]],
     [["import { dateLabel, berlinZeit } from \"../../../lib/dates.js\"; import { useTauschAutoUmsetzen } from \"../../autopilotPlanung/tauschAuto.js\";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)"],
       ["import { dateLabel } from \"../../../lib/dates.js\"; import { useTauschAutoUmsetzen } from \"../../autopilotPlanung/tauschAuto.js\";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)"]],
     [["const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : \"—\"); const zeitLbl = (iso) => (iso ? berlinZeit(iso) : \"—\");   // A3 23.12 : un check-in est une HEURE (de Berlin), pas un jour"],
