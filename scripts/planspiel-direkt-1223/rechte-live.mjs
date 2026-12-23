@@ -6,7 +6,7 @@ const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ?
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), TYP = "vw.dokumentTypen.dokumentTypLoeschen", GF = "geschaeftsfuehrung";
 const warte = (ms) => new Promise((r) => setTimeout(r, ms)); let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${String(d).slice(0, 500)}` : ""}`); if (!w) rot++; return w; };
 const bis = async (f, max = 20000) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(80); } return null; };
-const AN = ["planspiel:fassung_1223", "vernetzung:ausfuehrer_1217", "concept:vernetzung_1217", "vernetzung:wirkung_verw_1217", "planspiel:fassung_antwort_1223", "planspiel:fassung_geste_1223", "planspiel:fassung_einstellen_1223", "planspiel:fassung_alle_profile_1223"];
+const AN = ["planspiel:fassung_1223", "vernetzung:ausfuehrer_1217", "concept:vernetzung_1217", "vernetzung:wirkung_verw_1217", "planspiel:fassung_antwort_1223", "planspiel:fassung_geste_1223", "planspiel:fassung_einstellen_1223", "planspiel:fassung_alle_profile_1223", "planspiel:rechte_1223"];
 const NUR = "Nur ansehen. Freigeben kann der Administrator.", GERADE = /Dein Recht wurde gerade geändert\. Nichts wurde geschrieben\./;
 /** Ce que les droits de C2-ROLLEN16 poseront : le catalogue, puis une ligne par rôle. */
 const setz = async (db, w, an) => { await db.query(an ? "insert into public.role_permissions (rolle, permission) values ($1, $2) on conflict do nothing" : "delete from public.role_permissions where rolle = $1 and permission = $2", [GF, "planspiel." + w]); };
@@ -73,6 +73,15 @@ try {
     await db.query("insert into public.role_permissions (rolle, permission) values ('verwaltung', 'planspiel.simulieren')"); for (const [topic, k] of s.kanaele) k.pg.forEach((c, i) => { if (c.table === "role_permissions") { const x = { ids: [i + 1], data: { schema: "public", table: c.table, type: "INSERT", commit_timestamp: new Date().toISOString(), columns: [], record: {}, old_record: {}, errors: null } }; k.ws.send(JSON.stringify(k.arr ? [k.jr, null, topic, "postgres_changes", x] : { join_ref: k.jr, ref: null, topic, event: "postgres_changes", payload: x })); } });
     ok(N + "Recht gegeben: die Marke für „Übernehmen“ kommt, „Einstellen“ nicht", !!(await bis(async () => (await marken()) === "1,")), await marken()); const g = await schick(L[1]); ok(N + "„Übernehmen“ geht jetzt auf", /^offen/.test(g), g); await s.zu();
   }
+  // ⑧ une page qui contournerait l'app et parlerait elle-même au serveur, avec la session de la personne : le serveur refuse (C2-ROLLEN16, 20261223160000)
+  { const N = "Server · "; for (const w of ["lesen", "simulieren", "einstellen"]) await setz(db, w, true); const rolle = { chefin: GF, verwaltung: "verwaltung" };
+    const vor = async () => JSON.stringify([(await db.query("select count(*)::int n from public.zwilling_soll")).rows, (await db.query("select * from public.zwilling_frist order by 1, 2")).rows]), v0 = await vor();
+    for (const drole of ["chefin", "verwaltung"]) { await db.query("delete from public.role_permissions where rolle::text = $1 and permission in ('planspiel.simulieren', 'planspiel.einstellen')", [rolle[drole]]);
+      const s = await bank.sitzung({ drole, breite: 1440, planspiel: false }), ruf = (fn, a) => s.page.evaluate(async ([f, b]) => { const k = Object.keys(localStorage).find((x) => /auth-token$/.test(x)), t = JSON.parse(localStorage.getItem(k)).access_token, r = await fetch("https://bank.supabase.co/rest/v1/rpc/" + f, { method: "POST", headers: { apikey: "x", authorization: "Bearer " + t, "content-type": "application/json" }, body: JSON.stringify(b) }); return [r.status, await r.text()]; }, [fn, a]);
+      const R = await ruf("planspiel_rechte", {}); ok(N + drole + ": sagt selbst, was die Person darf", /"lesen": ?true/.test(R[1]) && !/true.*true/.test(R[1].replace(/"lesen": ?true/, "")) && !/"(simulieren|einstellen|tief)": ?true/.test(R[1]), R.join(" "));
+      for (const [was, fn, a] of [["Soll", "zwilling_soll_setzen", { p_ziel: "gesamt", p_geste: "setzen", p_wert: 71 }], ["Ablauf-Stufe", "zwilling_ablauf_stufe_setzen", { p_ablauf: "D4.verwaltung.dokumentTypen", p_stufe: 4, p_grund: "Übung am Prüfstand" }], ["Stufe des Zwillings", "zwilling_selbststaendigkeit_setzen", { p_stufe: 4 }], ["Frist", "zwilling_frist_setzen", { p_art: "objektiv", p_element: "ln_3t", p_portee: "firma", p_portee_ref: null, p_wert: 9, p_einheit: "werktage" }]]) { const x = await ruf(fn, a); ok(N + drole + `: „${was}“ abgelehnt`, x[0] >= 400 && /42501/.test(x[1]), x.join(" ")); }
+      await s.zu(); }
+    ok(N + "nichts hat sich geändert", v0 === await vor()); }
   await bank.zu();
 } catch (e) { ok("Ablauf ganz", false, String((e && e.stack) || e).slice(0, 1500)); }
 console.log(rot ? `ROT: ${rot}` : "ALLES GRÜN"); process.exit(rot ? 1 : 0);
