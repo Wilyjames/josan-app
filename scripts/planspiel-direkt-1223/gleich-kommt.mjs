@@ -1,6 +1,6 @@
 // K1 · 23.12.2026 — preuve d'égalité : f/x11.js, f/x4.js, kommt-neu.mjs et szen-neu.mjs (bus) contre direkt/teile et direkt/bauer, sur le monde inventé.
 //   BANK_TMP=<dossier> node scripts/planspiel-direkt-1223/gleich-kommt.mjs <planspiel-direkt-1223 du bus> <CLES….tsv> [profil] [leer]
-// Quatre heures de la même semaine. Aucun navigateur, aucun réseau. « leer » : la semaine en cours sans Schicht. rc 0 = égal.
+// Quatre heures de la semaine en cours, puis Silvester et Neujahr. Aucun navigateur, aucun réseau. « leer » : la semaine en cours sans Schicht. rc 0 = égal.
 import fs from "node:fs"; import path from "node:path"; import os from "node:os"; import { execFileSync } from "node:child_process";
 const [bus, karte] = process.argv.slice(2, 4).map((x) => path.resolve(x)), drole = process.argv[4] || "chefin", leere = process.argv[5] === "leer";
 process.env.TZ = "Europe/Berlin"; const FAKE = "https://bank.supabase.co", TOT = "http://127.0.0.1:9";
@@ -26,25 +26,29 @@ if (leere) { const s = AS.appStand(); AS.appStandMelden({ ...s, weeks: s.weeks.m
 for (const d of ["final/echt/bau", "final/echt/app", "final/kern", "final/anonym"]) fs.mkdirSync(path.join(W, d), { recursive: true });
 const w = (d, x) => fs.writeFileSync(path.join(W, "final", d), JSON.stringify(x)), r = (d) => JSON.parse(fs.readFileSync(path.join(W, "final", d), "utf8"));
 fs.copyFileSync(path.join(bus, "bauer/daten.mjs"), path.join(W, "final/echt/bau/daten.mjs")); w("anonym/tabelle.json", {});
-let gleich = 0, gewollt = 0; const weg = [], vgl = (a, b, p) => { if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) vgl(a[k], b[k], p + "." + k); } else if (Object.is(a, b)) gleich++; else weg.push([p, a, b]); };
+const stuecke = {}; let gleich = 0, gewollt = 0; const weg = [], vgl = (a, b, p) => { if (a && b && typeof a === "object" && typeof b === "object" && Array.isArray(a) === Array.isArray(b)) { for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) vgl(a[k], b[k], p + "." + k); } else if (Object.is(a, b)) gleich++; else weg.push([p, a, b]); };
 const teile = [{ name: "appstand (sortie du script)", braucht: [], liefert: ["AS"], tabellen: [], rechne: async () => ({ AS }) }, ...await Promise.all(["teile/eingang", "teile/szenen", "teile/kommt", "teile/szenarien", "bauer/kommt", "bauer/szenarien"].map(T))];
-const uhren = [["jetzt", Math.floor(Date.now() / 60000)], ["Mo 06:10", Z.berlinMinuten(montag, "06:10")], ["Do 13:03", Z.berlinMinuten(Z.plusTage(montag, 3), "13:03")], ["So 23:50", Z.berlinMinuten(Z.plusTage(montag, 6), "23:50")]];
+const uhren = [["jetzt", Math.floor(Date.now() / 60000)], ["Mo 06:10", Z.berlinMinuten(montag, "06:10")], ["Do 13:03", Z.berlinMinuten(Z.plusTage(montag, 3), "13:03")], ["So 23:50", Z.berlinMinuten(Z.plusTage(montag, 6), "23:50")], ["Silvester 23:40", Z.berlinMinuten(`${heute.slice(0, 4)}-12-31`, "23:40")], ["Neujahr 08:00", Z.berlinMinuten(`${+heute.slice(0, 4) + 1}-01-01`, "08:00")]];
 for (const [name, jetzt] of uhren) {
   const tag = Z.berlinTeile(jetzt).tag; w("echt/bau/zusatz-kern.json", { heute: tag, jetzt }); const t0 = Date.now();
   await skript("x2.js"); for (const id of Object.keys(globalThis.SZN.SZENARIEN)) globalThis.SZNEU[id] = { r: globalThis.SZN.szenarioRechnen(id, globalThis.EINK) }; await skript("x4.js");
   await skript("x11.js", [["2026-12-22T23:00:00Z", new Date(Z.berlinMinuten(Z.plusTage(tag, 1), "00:00") * 60000).toISOString()]]); const ms0 = Date.now() - t0;
   // les constructeurs d'origine, dans un dossier à eux ; seule leur semaine en dur suit ce monde. KENN inventé : un objet de ville par Schicht de la semaine
-  const E = (await L("/src/modules/planspiel1215/host/plan1222/optimum/zwillingModell.js")).wocheHolen(globalThis.EINK).welt.engagements, inWoche = E.filter((e) => montagVon(Z.tagVon(e.segment.von)) === montag), WK = inWoche.length ? inWoche[0].engagementId.replace(/\|\d+\|\d+$/, "") : "keine", KENN = {};
+  const E = (await L("/src/modules/planspiel1215/host/plan1222/optimum/zwillingModell.js")).wocheHolen(globalThis.EINK).welt.engagements, inWoche = E.filter((e) => montagVon(Z.tagVon(e.segment.von)) === montagVon(tag)), WK = inWoche.length ? inWoche[0].engagementId.replace(/\|\d+\|\d+$/, "") : "keine", KENN = {};
   inWoche.forEach((e, i) => { const m = /\|(\d+)\|(\d+)$/.exec(e.engagementId); KENN[`schicht:${m[1]}-${m[2]}`] = [["einsatzleitung", i % 5, i]]; }); w("echt/bau/kennung.json", KENN); w("echt/bau/rest.json", { m: { kommt: { k: { h: [{ k: "1h", rot: [], be: [] }, { k: "heute" }, { k: "7" }] } }, halt: { h: { s: [] } } } });
   for (const n of ["kommt-neu", "szen-neu"]) { fs.writeFileSync(path.join(W, "final/kern", n + ".mjs"), fs.readFileSync(path.join(bus, "bauer", n + ".mjs"), "utf8").replaceAll("'21.12-27.12.26'", JSON.stringify(WK))); execFileSync("node", [path.join(W, "final/kern", n + ".mjs"), "--schreiben", "--still"], { stdio: ["ignore", "ignore", "inherit"] }); }
   const alt = r("echt/bau/rest.json").m, K = kontextNeu({ sb: supabase, profil: drole, jetzt: jetzt * 60000 }); teile.push({ name: "haeuser (inventé)", braucht: [], liefert: ["KENN"], tabellen: [], rechne: async () => ({ KENN }) }); const l = await laufen(K, teile); teile.pop();
   for (const e of l.bericht) if (e.zustand !== "fertig") console.log("Teil", e.name, e.zustand, e.grund || ""); const da = (n) => J(K.werte.get(n)), KO = da("KOMMT"), SZ = da("SZENARIEN"), KB = da("D2_KOMMT_H"), SB = da("D2_HALT_S"), vor = gleich, vw = weg.length;
+  stuecke[name] = J({ kommtH: KB, haltS: SB });
   if (KO) for (const x of KO.rot) delete x.objekt;   // champ ajouté : l'objet de la ville, sans la semaine en dur
+  // écart voulu : les 7 jours comptent aussi la semaine d'après (l'original s'arrêtait au lundi suivant)
+  const alt7 = r("echt/app/kommt-1h-neu.json"), neu7 = KO && KO.sch7, orig7 = alt7.sch7; if (KO && JSON.stringify(neu7) !== JSON.stringify(orig7)) { if (neu7[0] < orig7[0]) throw new Error("7 Tage: weniger als vorher"); gewollt += 4; KO.sch7 = orig7; KB[7].sch = orig7; }
   vgl(r("echt/app/kommt-1h-neu.json"), KO, name + " KOMMT"); vgl(r("echt/app/szenarien-neu.json"), SZ, name + " SZENARIEN"); const h = alt.kommt.k.h;
   vgl({ "1h": { rot: h[0].rot, n: h[0].n, be: h[0].be, sch: h[0].sch }, heute: { sch: h[1].sch }, 7: { sch: h[2].sch }, uhr: alt.kommt.k.hUhr }, KB, name + " D2_KOMMT_H"); for (const [i, q] of alt.halt.h.s.entries()) if (!q[1].length && SB && SB[i][1].length === 1 && /keinen Fall/.test(SB[i][1][0][1])) { SB[i][1] = []; gewollt++; }   // écart voulu : la page lit toujours le premier pas, il porte la raison
   vgl(alt.halt.h.s, SB, name + " D2_HALT_S");
-  console.log(`${name}: gleich ${gleich - vor}, anders ${weg.length - vw} · rot ${KO && KO.rot.length} · Schichten 1h/heute/7 Tage ${KO && JSON.stringify([KO.sch1, KO.schHeute, KO.sch7])} · Schritte ${SZ && SZ.szenarien.map((x) => x.schritte.length).join(" ")} · Skripte ${ms0} ms · ` + l.bericht.filter((e) => /kommt|szen|eingang/.test(e.name)).map((e) => `${e.name} ${e.ms} ms`).join(", "));
+  console.log(`${name}: gleich ${gleich - vor}, anders ${weg.length - vw} · rot ${KO && KO.rot.length} · Schichten 1h/heute/7 Tage ${KO && JSON.stringify([KO.sch1, KO.schHeute, orig7])} → ${JSON.stringify(neu7)} · Schritte ${SZ && SZ.szenarien.map((x) => x.schritte.length).join(" ")} · Skripte ${ms0} ms · ` + l.bericht.filter((e) => /kommt|szen|eingang/.test(e.name)).map((e) => `${e.name} ${e.ms} ms`).join(", "));
 }
 for (const x of weg.slice(0, 30)) console.log("ANDERS", x[0], JSON.stringify(x[1])?.slice(0, 140), "→", JSON.stringify(x[2])?.slice(0, 140)); console.log(`${drole}: Gleichheit ${gleich}/${gleich + weg.length} · gewollt anders ${gewollt} · Aufrufe ${rufe} · fremde Hosts ${fremd} · Schreiben ${schreibt}`);
+if (process.env.STUECKE) fs.writeFileSync(process.env.STUECKE, JSON.stringify(stuecke));
 if (process.env.EINGANG) fs.writeFileSync(process.env.EINGANG, JSON.stringify({ stand: AS.appStand(), karte: (await L('/src/lib/schalterKarte.js')).readFromKarte(), werkzeug: Object.keys((await L('/src/modules/v2/anschluss/werkzeugTor.js')).v2Werkzeuge()) }));
 await vite.close(); await bank.zu(); process.exit(weg.length ? 1 : 0);
