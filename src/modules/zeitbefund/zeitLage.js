@@ -6,7 +6,7 @@
 //  UNE CAUSE = UNE LIGNE ; chaque journée n'est que dans la première cause qui l'arrête, et `eintraege` est sa liste exacte.
 // ============================================================
 import { schalterAn } from "../../data/backendFlag.js";
-import { endeVon, zeitText, namenText } from "../durchfuehrung/lageZuerst.js";
+import { endeVon, zeitText, namenText, postenText } from "../durchfuehrung/lageZuerst.js";
 
 export const ZEIT_LAGE_SCHALTER = "zeiterfassung:lage_zuerst_1223";
 export function zeitLageAn() { try { return schalterAn(ZEIT_LAGE_SCHALTER) === true; } catch { return false; } }
@@ -45,10 +45,10 @@ export function zeitLage(zeilen, { jetzt = new Date() } = {}) {
   const faelle = URSACHEN.filter((u) => topf.get(u.id).length).map((u) => {
     const l = topf.get(u.id), enden = l.map(endeVon).filter(Boolean).sort((a, b) => a - b), n = l.length;
     const orte = [...new Set(l.map((x) => x.baustelle).filter(Boolean))];
-    return { id: u.id, gruppe: "woche", anzahl: n, einheit: "Personentage", eintraege: l.map((x) => x.id),
+    return { id: u.id, gruppe: "woche", anzahl: n, einheit: n === 1 ? "Personentag" : "Personentage", eintraege: l.map((x) => x.id), posten: l.map((x) => ({ id: x.id, text: postenText(x) })), bis: "zum Monatsabschluss",
       was: u.was(`${n} ${n === 1 ? "Personentag" : "Personentage"}`),
       wen: `${namenText(l)}${orte.length === 1 ? ` · ${orte[0]}` : orte.length ? ` · ${orte.length} Baustellen` : ""}`,
-      seit: enden.length ? `beendet seit ${zeitText(enden[0])}` : "Ende der Schicht nicht eingetragen",
+      seit: enden.length ? zeitText(enden[0]) : "",
       warum: u.warum, folge: u.folge, tun: { art: "liste", text: u.tun, dran: "Einsatzleitung" }, woher: u.woher };
   });   // l'ordre des causes est déjà le bon : d'abord ce qui attend quelqu'un, puis ce qui change le Lohn, puis la clôture
   const laufend = flach.filter((x) => !x.z.zukunft).length - fertigeZeit.length;
