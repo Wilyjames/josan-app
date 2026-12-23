@@ -67,7 +67,8 @@ describe("für wen ein Nachweis verlangt ist", () => {
     expect(m({ hinweisFuer: ["100 SI"] }).zustand).toBe("offen");
   });
   it("der Auszug nimmt nur die Funktionen, ohne Einstellung kein Feld", () => {
-    const [a, b] = verwaltungAuszug({ dokumentTypen: [{ id: "a", name: "A", voraussetzungFuerFunktionen: ["100 SI"], hinweisFuerFunktionen: [] }, { id: "b", name: "B", voraussetzungFuerFunktionen: [] }] }).typen;
-    expect(a).toEqual({ id: "a", name: "A", pflicht: false, medizinisch: false, verlangtFuer: ["100 SI"] }); expect(b).toEqual({ id: "b", name: "B", pflicht: false, medizinisch: false });
+    const [a, b, ...mehr] = verwaltungAuszug({ dokumentTypen: [{ id: "a", name: "A", kategorie: "qualifikation", voraussetzungFuerFunktionen: ["100 SI"], hinweisFuerFunktionen: [] }, { id: "b", name: "B", kategorie: "qualifikation", voraussetzungFuerFunktionen: [] },
+      { id: "c", name: "ohne Kategorie" }, { id: "d", name: "Med", kategorie: "medizinisch" }] }).typen;
+    expect(a).toEqual({ id: "a", name: "A", pflicht: false, medizinisch: false, verlangtFuer: ["100 SI"] }); expect(b).toEqual({ id: "b", name: "B", pflicht: false, medizinisch: false }); expect(mehr).toEqual([]);   // médical, ou sans catégorie : ne sort pas
   });
 });

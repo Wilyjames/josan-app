@@ -237,7 +237,7 @@
     [
      187,
      310,
-     "BerichtFormular : choix Tag/Woche, date ramenée au lundi, titre/texte/baustelle/sid ; pièce jointe prepFile+saveFile (l.212, file:<uid>) avant l'envoi ; bouton « Senden » l.303. Aucune autre écriture."
+     "BerichtFormular : choix Tag/Woche, date ramenée au lundi, titre/texte/baustelle/sid ; pièce jointe prepFile+saveFile (l.212, file:<uid>) avant l'envoi ; bouton « Senden » l.303. Aucune autre écriture. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      311,
@@ -307,7 +307,7 @@
     [
      820,
      919,
-     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      920,

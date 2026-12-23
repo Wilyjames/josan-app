@@ -66,7 +66,7 @@ export function schichtenLesen({ weeks = null, conf2 = null, wa = null, durch = 
       const post = `b${block}:t${tag}:p${pi}`, A = (jePosten.get(`${week.tag}|${post}`) || []).slice().sort((x, y) => x.ts - y.ts);
       const leute = new Set([namensSchluessel(name), txt(maId), ...A.map((x) => x.wer)].filter(Boolean));
       const ausfall = [...leute].flatMap((k) => (jePerson.get(k) || []).filter((x) => x.von <= iso && x.bis >= iso).map((x) => ({ ts: x.ab, wer: k })));
-      const fragen = obj(wa) ? [...leute].map((k) => minuteVon(wa[`${week.tag}_${k}`])).filter((x) => x != null) : [];
+      const fragen = obj(wa) ? [...[...leute].map((k) => `${week.tag}_${k}`), ...(txt(maId) ? [`${week.tag}#${txt(maId)}`] : [])].map((k) => minuteVon(wa[k])).filter((x) => x != null) : [];
       const dw = obj(durch) ? [...leute].map((k) => durch[`${week.tag}_${k}`]).map((x) => (obj(x) && obj(x.schichten) ? x.schichten[post] : null)).find(obj) : null;
       const p0 = obj(anwesen) && anwesen[eid] ? praesenzBrancheVon(anwesen[eid]) : null, pr = p0 ? { st: p0.status, ts: minuteVon(p0.ts) } : null, ir = obj(ist) ? ist[eid] : null;
       const D = dw && minuteVon(dw.ts) != null ? { ts: minuteVon(dw.ts), ja: txt(dw.st) === "durchgefuehrt", nein: txt(dw.st) === "nicht_durchgefuehrt" }   // le constat d'abord, sinon la présence (même ordre que schichtWeg)

@@ -3,8 +3,13 @@ import { afterEach, describe, expect, it } from "vitest";
 import { HANDELN, darfHandeln } from "../fassungRecht1223.js";
 import { PLANSPIEL_PROFILE } from "../schalter.js";
 import { handFenster, handFensterMelden } from "../plan1222/hand/fenster.js";
+import { fahrtBeantworten } from "../../../planspielFassung/fahrt/tun.js";
+import { vorliebenBeantworten } from "../../../planspielFassung/vorlieben/tun.js";
+import { neuesProjektOeffnen } from "../plan1222/projekt/neuesProjekt1222.js";
 import { akteurLeserSetzen } from "../../../../lib/akteurKarte.js";
 
+// Projekt, Fahrt, Vorlieben : toujours posées ; elles relisent le droit à chaque question et refusent (fahrt/tun.js, vorlieben/tun.js, neuesProjekt1222.js)
+const SELBST = 3;
 const ohren = (profil) => { const e = handFensterMelden({ a: 1 }, () => true, profil); return e ? e.props.children.length ?? 1 : 0; };
 afterEach(() => { akteurLeserSetzen(null); handFensterMelden(null, () => false); });
 
@@ -20,11 +25,13 @@ describe("darfHandeln", () => {
   });
   it("toutes les clés allumées : chaque lecteur a les oreilles, qui refusent avec une phrase et ne posent leur marque qu'avec le droit (rechte-1223.test.js) ; le Stopp à la Leitung seule ; la fenêtre reste là pour ouvrir les écrans", () => {
     const je = Object.fromEntries(PLANSPIEL_PROFILE.map((p) => [p, ohren(() => p)]));
-    expect(je).toMatchObject({ master: 4, chefin: 4, einsatzleiter: 3, verwaltung: 3 });
-    expect(Object.values(je).every((n) => n >= 3)).toBe(true); expect(ohren(() => "mitarbeiter")).toBe(0);
+    expect(je).toMatchObject({ master: 4 + SELBST, chefin: 4 + SELBST, einsatzleiter: 3 + SELBST, verwaltung: 3 + SELBST });
+    expect(Object.values(je).every((n) => n >= 3 + SELBST)).toBe(true); expect(ohren(() => "mitarbeiter")).toBe(SELBST);
     ohren(() => "lnb"); expect(handFenster()).toEqual({ a: 1 });
   });
-  it("sans profil donné, l'acteur de la session ; aucun acteur : aucune oreille", () => {
-    expect(ohren()).toBe(0); akteurLeserSetzen(() => ({ drole: "master" })); expect(ohren()).toBe(4); akteurLeserSetzen(() => ({ drole: "statistiker" })); expect(ohren()).toBe(3);
+  it("sans profil donné, l'acteur de la session ; aucun acteur : aucune oreille qui agit, et les trois qui restent refusent", async () => {
+    const nein = await fahrtBeantworten({ ruf: "r" }, { lauf: null }, { weeks: [], sd: {} }); expect(nein.stand).toBe("abgelehnt");
+    const v = await vorliebenBeantworten({ ruf: "r" }, { sd: {} }); expect(v.stand).toBe("abgelehnt"); expect(neuesProjektOeffnen({}, { an: () => true }).ok).toBe(false);
+    expect(ohren()).toBe(SELBST); akteurLeserSetzen(() => ({ drole: "master" })); expect(ohren()).toBe(4 + SELBST); akteurLeserSetzen(() => ({ drole: "statistiker" })); expect(ohren()).toBe(3 + SELBST);
   });
 });

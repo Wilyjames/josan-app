@@ -326,7 +326,7 @@
    ]
   },
   "src/modules/zwillingRegler/ueberall.js": {
-   "lignes": 204,
+   "lignes": 249,
    "tranches": [
     [
      1,
@@ -335,18 +335,18 @@
     ],
     [
      57,
-     106,
-     "glockenUmleitenMitHerkunft/umleitenEine: Glocke mit Katalogzeile (glockeZeileQ1) an Büroadresse wird an Konten mit Hauptprofil (konto:<id>) oder an dispo:<profil> umgeleitet; ohne Rückbau oder bei Priorität kritisch wird nur ergänzt, nie entfernt (Schutz); keine Konten → alte Adresse; KV-Backend ohne mehrere → alte Adresse."
+     131,
+     "glockenUmleitenMitHerkunft/umleitenEine: Glocke mit Katalogzeile (glockeZeileQ1) an Büroadresse wird an Konten mit Hauptprofil (konto:<id>) oder an dispo:<profil> umgeleitet; ohne Rückbau oder bei Priorität kritisch wird nur ergänzt, nie entfernt (Schutz); keine Konten → alte Adresse; KV-Backend ohne mehrere → alte Adresse. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     107,
-     145,
+     132,
+     170,
      "zieleLesen: RPC zwilling_glocke_ziele(p_ids) für 10-stellige Katalog-IDs, Zwischenspeicher 2 Minuten, nur Büroprofile behalten; Antwortlücke = alter Weg."
     ],
     [
-     146,
-     204,
-     "katalogGlockeAnbringen umhüllt repo.sende und repo.sendeAlle der Notifications: unter Schalter AN Umleitung vor dem Schreiben in notifications (mehrere Adressen nur Backend tables), Rückgabe auf Emitter-Lot zurückgemappt inkl. Serverbericht; AUS exakt der alte Aufruf; Import glockeZeileQ1 am Ende."
+     171,
+     249,
+     "katalogGlockeAnbringen umhüllt repo.sende und repo.sendeAlle der Notifications: unter Schalter AN Umleitung vor dem Schreiben in notifications (mehrere Adressen nur Backend tables), Rückgabe auf Emitter-Lot zurückgemappt inkl. Serverbericht; AUS exakt der alte Aufruf; Import glockeZeileQ1 am Ende. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -426,7 +426,7 @@
     [
      46,
      83,
-     "PlanInnen: Abdeckung 4 Wochen aus bedarfsprognose nach erstem Zeichnen (Medizin-Takt unter hfAbdeckungAn), oeffnen springt zur KW; AusfallErsatz: ausfallZellen der Woche (Abwesenheit aus Anträgen) und je Zelle ErsatzNachWirkung (Serverpanel) max 3 — nur Anzeige."
+     "PlanInnen: Abdeckung 4 Wochen aus bedarfsprognose nach erstem Zeichnen (Medizin-Takt unter hfAbdeckungAn), oeffnen springt zur KW; AusfallErsatz: ausfallZellen der Woche (Abwesenheit aus Anträgen) und je Zelle ErsatzNachWirkung (Serverpanel) max 3 — nur Anzeige. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      84,
@@ -546,7 +546,7 @@
     [
      1,
      16,
-     "FahrgemeinschaftZwillingPanel: unter modul_verhalten fahrgemeinschaftBefund aus Wochen, Fahrgemeinschaften, Vorschlägen; Aktion öffnet nur Reiter Vorschläge (setSeg) — Anzeige, kein Schreiben."
+     "FahrgemeinschaftZwillingPanel: unter modul_verhalten fahrgemeinschaftBefund aus Wochen, Fahrgemeinschaften, Vorschlägen; Aktion öffnet nur Reiter Vorschläge (setSeg) — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -716,7 +716,7 @@
     [
      53,
      101,
-     "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben."
+     "Nachweise (nachweisBefund/psaBefund, Medizin nur wenn med), Unterweisungen, Urlaub (liest state:antraege), Bestätigungen (useUnbestaetigt, useBestaetigungRisiko, Sprung in Akte); PersonalZwilling wählt nach View — reine Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      102,
@@ -796,7 +796,7 @@
     [
      1,
      29,
-     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Import weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet); planSchichten flacht Plan ab; UnterkunftZwillingPanel: unterkunftBefund aus Unterkünften und Schichten, Aktion öffnet Haus — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -851,17 +851,17 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/abdeckungBefund1214.js": {
-   "lignes": 131,
+   "lignes": 132,
    "tranches": [
     [
      1,
      46,
-     "Kopf hotfix:abdeckung_1214; funktionKlar (Funktionsname mit Sigle), AUSNAHME_WORT_1214, UNSICHER_WORT_1214, nachZahl — Texte."
+     "Kopf hotfix:abdeckung_1214; funktionKlar (Funktionsname mit Sigle), AUSNAHME_WORT_1214, UNSICHER_WORT_1214, nachZahl — Texte. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      47,
-     131,
-     "abdeckungBefund1214: nicht gemessen wenn Plan/Stammdaten fehlen; je Woche Bedarf, Verfügbar, sicherer Mangel, unsicher mit Gründen, Knöpfe 'Es fehlen: n × Funktion' öffnen die KW; Kacheln Schichttage ohne Person, Wochen mit Lücken, Personen ohne Rückmeldung (Liste); Aktion öffnet erste Lücke im Plan — pure Funktion, nur Navigation."
+     132,
+     "abdeckungBefund1214: nicht gemessen wenn Plan/Stammdaten fehlen; je Woche Bedarf, Verfügbar, sicherer Mangel, unsicher mit Gründen, Knöpfe 'Es fehlen: n × Funktion' öffnen die KW; Kacheln Schichttage ohne Person, Wochen mit Lücken, Personen ohne Rückmeldung (Liste); Aktion öffnet erste Lücke im Plan — pure Funktion, nur Navigation. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -906,31 +906,31 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/appZwilling.js": {
-   "lignes": 326,
+   "lignes": 327,
    "tranches": [
     [
      1,
      31,
-     "Kopf Gruppe App (plan, antr, bilanz; pure Logik); Imports tauschImpakt, funktionsSchluessel, zusatzZusammenfassen/weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet), antraege-Logik, DROLE_LABEL, hfAbdeckungAn; Hilfen und ORDNUNG."
+     "Kopf Gruppe App (plan, antr, bilanz; pure Logik); Imports tauschImpakt, funktionsSchluessel, zusatzZusammenfassen/weekEinsaetze aus src/lib/woche.js (Lohn — D-LOHN, nicht geöffnet), antraege-Logik, DROLE_LABEL, hfAbdeckungAn; Hilfen und ORDNUNG. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
      32,
-     120,
-     "abdeckungBefund (unter hotfix:abdeckung_1214 an abdeckungBefund1214 delegiert): Bedarf gegen einsetzbare Personen je Woche, fehlende Quellen genannt, Aktion öffnet KW; ausfallZellen: Plan-Zellen, deren Person laut abwesend(ma, iso) fehlt (max 3, ohne Motiv); ausfallBefund leitet auf Server-Vorschläge — Anzeige."
+     121,
+     "abdeckungBefund (unter hotfix:abdeckung_1214 an abdeckungBefund1214 delegiert): Bedarf gegen einsetzbare Personen je Woche, fehlende Quellen genannt, Aktion öffnet KW; ausfallZellen: Plan-Zellen, deren Person laut abwesend(ma, iso) fehlt (max 3, ohne Motiv); ausfallBefund leitet auf Server-Vorschläge — Anzeige. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     121,
-     162,
+     122,
+     163,
      "tauschSchicht findet Schicht eines Tauschantrags im Plan (weekTag/block/pi/tag); fruehereSchichten zählt frühere Schichten der Person auf der Baustelle; isoAus; profilListe — pure Hilfen."
     ],
     [
-     163,
-     251,
-     "antrBefund: offene Tausch-Anträge prüfen Qualifikation (Funktion, maPlanbar-Nachweise), Einweisung (Zusatz des Tages, frühere Schichten), Wirkung (tauschImpakt); Vorschuss zeigt nur entscheidendes Profil (antragEntscheider), nie Betrag — 'bleibt in der Lohnbuchhaltung' (Schutz Lohn); keine Entscheidung, nur Information vor der Entscheidung."
+     164,
+     252,
+     "antrBefund: offene Tausch-Anträge prüfen Qualifikation (Funktion, maPlanbar-Nachweise), Einweisung (Zusatz des Tages, frühere Schichten), Wirkung (tauschImpakt); Vorschuss zeigt nur entscheidendes Profil (antragEntscheider), nie Betrag — 'bleibt in der Lohnbuchhaltung' (Schutz Lohn); keine Entscheidung, nur Information vor der Entscheidung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     252,
-     326,
+     253,
+     327,
      "sidAusFall, vorDerSchicht; verhindertBefund: Fälle der Momentaufnahme, die per Geste vor Schichtbeginn geschlossen wurden, zählen als verhinderte Stunden (jede Schicht einmal), später/ohne Schicht getrennt; ohne Recht Josan-Bilanz nur Hinweis — Messung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -1121,12 +1121,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/fahrgemeinschaftZwilling.js": {
-   "lignes": 87,
+   "lignes": 112,
    "tranches": [
     [
      1,
-     87,
-     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     112,
+     "fahrgemeinschaftBefund: bestätigte/Problem-Gruppen der nächsten 14 Tage mit Absagen oder nicht mehr eingeplanten Personen (fgPlanGeaendert) → neu zusammensetzen, übrige Mitfahrer als 'zu informieren' genannt, Ersatz-Vorschlag gleicher Tag/Baustelle; offene Vorschläge nach km-Ersparnis; Aktion nur 'Zu den Vorschlägen' — es wird niemand informiert, nichts geschrieben (Stufe 1/2). · Nachgelesen 19.12d (Diff seit 884df560b8): E2 fix:namen_ohne_id_1219 (AUS : comme hier) : l'affichage d'une personne sans nom dit « eine Person », jamais une maId ; l'appariement garde nameVon. Aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1176,22 +1176,22 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/gedaechtnisZwilling.js": {
-   "lignes": 108,
+   "lignes": 109,
    "tranches": [
     [
      1,
-     77,
-     "Kopf Gedächtnis (Verlauf und Speicher; pure, kein Schreiben); objektText; verlaufBefund: Einträge ohne Urheber (rot), Löschungen mit Hinweis Papierkorb, Spuren ≥3 Einträge je Objekt; Aktion 'Längste Spur nachspielen' setzt nur den Suchfilter des Schirms."
+     78,
+     "Kopf Gedächtnis (Verlauf und Speicher; pure, kein Schreiben); objektText; verlaufBefund: Einträge ohne Urheber (rot), Löschungen mit Hinweis Papierkorb, Spuren ≥3 Einträge je Objekt; Aktion 'Längste Spur nachspielen' setzt nur den Suchfilter des Schirms. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     78,
-     108,
-     "speicherBefund: LN-Dateien je Woche nicht freigegeben, ungeprüfte warnen ('Freigeben löscht den Beleg vor der Prüfung, endgültig'), aktion null — Information, Freigabe bleibt Geste des Schirms."
+     79,
+     109,
+     "speicherBefund: LN-Dateien je Woche nicht freigegeben, ungeprüfte warnen ('Freigeben löscht den Beleg vor der Prüfung, endgültig'), aktion null — Information, Freigabe bleibt Geste des Schirms. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zwillingRegler/verhalten/geldZwilling.js": {
-   "lignes": 287,
+   "lignes": 290,
    "tranches": [
     [
      1,
@@ -1205,17 +1205,17 @@
     ],
     [
      110,
-     163,
-     "kostenBefund: Kosten je Baustelle gemessen und Prognose (Satz je Einsatztag × geplante Tage), auffällig >2× Median oder Kosten ohne geplanten Tag — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     166,
+     "kostenBefund: Kosten je Baustelle gemessen und Prognose (Satz je Einsatztag × geplante Tage), auffällig >2× Median oder Kosten ohne geplanten Tag — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     164,
-     219,
+     167,
+     222,
      "kostenBis; wirtschaftBefund: Erlös/Kosten je Einsatztag, Prognose Gewinn und Marge 8 Wochen, Minus rot, Lohn nicht hinterlegt als info, ohneLohn-Hinweis für Profile ohne Lohnsicht; wirtschaftBefund1215-Hülle — Anzeige. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     220,
-     287,
+     223,
+     290,
      "defizitUrsache (Erlös je Tag <80 % des Schnitts oder Kostenposten >5 Pkt. über Schnitt, sonst Einsatz); defizitBefund: Baustellen im Minus mit Ursache, ohne Erlös, ohne Lohn — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]

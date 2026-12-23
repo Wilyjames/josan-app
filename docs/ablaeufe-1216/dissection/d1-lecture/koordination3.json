@@ -32,16 +32,16 @@
    ]
   },
   "src/modules/koordination/sichten.js": {
-   "lignes": 385,
+   "lignes": 388,
    "tranches": [
     [
      1,
-     200,
-     "En-tête doctrinal D4/U7 puis vues pures de la file des décisions : imports de lib/entscheidungen.js et BERICHT_ZIEL ; constantes D4_ANKER (5 ancres), BERICHT_ANKER_JE_PROFIL (chefin/master/teamleiter) et berichtZielMitAnker ; ESKALATION_REGEL (8 paramètres d'eskalationen → règle) ; zielMitAnker(e,profil) ; weltFuerKoordination (recopie seulement les clés mesurées, undefined exclu) ; BEKANNTE_QUELLEN/unbekannteQuellen ; fileGelesen ; radarSicht (faits mesurés vs stumm). Aucune écriture, aucun signal, aucune garde de droit (le profil n'est qu'un paramètre de entscheidungenFuer). Remarque : weltFuerKoordination accepte un monde non-objet en {} — fileGelesen devient alors vrai et un appelant sans mesure obtient une file 'lue' (tout en nicht gemessen), pas 'non lue'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     203,
+     "En-tête doctrinal D4/U7 puis vues pures de la file des décisions : imports de lib/entscheidungen.js et BERICHT_ZIEL ; constantes D4_ANKER (5 ancres), BERICHT_ANKER_JE_PROFIL (chefin/master/teamleiter) et berichtZielMitAnker ; ESKALATION_REGEL (8 paramètres d'eskalationen → règle) ; zielMitAnker(e,profil) ; weltFuerKoordination (recopie seulement les clés mesurées, undefined exclu) ; BEKANNTE_QUELLEN/unbekannteQuellen ; fileGelesen ; radarSicht (faits mesurés vs stumm). Aucune écriture, aucun signal, aucune garde de droit (le profil n'est qu'un paramètre de entscheidungenFuer). Remarque : weltFuerKoordination accepte un monde non-objet en {} — fileGelesen devient alors vrai et un appelant sans mesure obtient une file 'lue' (tout en nicht gemessen), pas 'non lue'. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     201,
-     385,
+     204,
+     388,
      "Suite des vues pures : DIGEST_AUSSERHALB (4 lignes hors file dokAb/baustellenMinus/baustellenOhneErloes/matUeberfaellig), digestSicht (zuerst = premier fait mesuré), abteilungsSicht (Map par besitzer) et faktenDerAbteilung, KACHEL_REGEL/kachelRegel (4 cases du Zahlen-Cockpit), faktenIds/ankerFuerRegel/faktenJeRegel, réexport NICHT_GEMESSEN, puis R3.3 : AUFGABE_ZU, aufgabenZurEntscheidung (tâches refTabelle=ENTSCHEIDUNG_REF_TABELLE et refId=id), offeneAufgabeZurEntscheidung, vorgangsSchluessel (id nu puis '<id>#<n>'). Aucune écriture ici (les lignes 259/338 citées par D1 sont des Map.set locaux, pas des écritures persistantes). Doute : AUFGABE_ZU contient 'verworfen' qui n'est pas forcément un statut de TODO_STATUS ; vorgangsSchluessel compte TOUTES les tâches du fait, une tâche supprimée fait donc revenir une clé déjà utilisée. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -216,7 +216,7 @@
   "src/modules/koordination/repository.js:715 — todoOrganisationZurueckziehen, todoPruefungAufheben (l. 765), zielRueckmelden (l. 1082) et les portes berichte jugent le droit sur `wer`/`rolle` fournis par l appelant, pas sur le profil de session (verlaufAkteur) ; seule torWache (domaine) juge la session.",
   "src/modules/koordination/repository.js:1126 — zielStatus n est pas idempotent : un double clic sur le même verdict réécrit entschiedenAm et ajoute une ligne de journal et une cloche.",
   "src/modules/koordination/repository.js:2236 — faktenGesehenLauf appelle queryClient.invalidateQueries hors try (le semis l. 2165 le protège) ; et l. 2227 une tâche erledigt non encore geprüft ne compte pas comme ouverte, une seconde tâche de récurrence peut naître.",
-  "src/modules/koordination/sichten.js:382 — vorgangsSchluessel compte toutes les tâches du fait, y compris supprimées par todoLoeschen ; après une suppression, le n retombe et une clé déjà utilisée (<id>#n) peut renvoyer l idempotence clientRequestId sur une tâche disparue (doute).",
+  "src/modules/koordination/sichten.js:385 — vorgangsSchluessel compte toutes les tâches du fait, y compris supprimées par todoLoeschen ; après une suppression, le n retombe et une clé déjà utilisée (<id>#n) peut renvoyer l idempotence clientRequestId sur une tâche disparue (doute).",
   "src/modules/koordination/schirmRegeln.js:48 — aufgabeUnterKreuz calcule la coche voulue depuis l instantané de l écran (!u.erledigt) : deux onglets périmés en sens inverse s annulent encore, contrairement au commentaire l. 46."
  ]
 }

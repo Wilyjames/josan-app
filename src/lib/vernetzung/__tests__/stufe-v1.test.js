@@ -33,7 +33,7 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   //   Schutz-Regler (stufe.js#netzDeckel, fichier pur) — lecteur pur du Planspiel, aucune écriture, aucun exécuteur
   // + 22.12 (C2-PLAN-1222 MOTOR, ee88d163ef3, clé planspiel:plan_konzept_1222 AUS : non chargé) : la ville lit la file des ordres par la
   //   porte existante (AUFTRAG_PORTEN.lesen, seulement si ausfuehrerAn()) — lecture seule, gardée ci-dessous
-  "src/modules/planspiel1215/host/plan1222/motor/lesen.js",
+  "src/modules/planspiel1215/host/plan1222/motor/lauf.js", "src/modules/planspiel1215/host/plan1222/motor/lesen.js",
   // + 22.12 (K7, compte 4, clé planspiel:ville_autopilot_1222 AUS : non chargé) : les traces de l'autopilote lisent la table générée
   //   ABLAUF_DOMAENE (domaenen.gen.js) pour nommer le domaine d'un ordre — fichier pur, aucun exécuteur ; gardé ci-dessous
   "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js",
@@ -46,7 +46,6 @@ const V2_LESER = ["src/lib/autopilot/autopilot.js", "src/lib/zwilling/katalog.js
   "src/modules/planspielFassung/direkt/bauer/ged.js", "src/modules/planspielFassung/direkt/teile/ablaufBild.js",
   // + 23.12 (C2-ANTWORTEN, clé planspiel:fassung_antwort_1223 AUS : non chargé) : l'oreille des réponses agit par l'exécuteur UNIQUE (jaSagen,
   //   neinSagen, rueckgaengigMachen), après le Ja d'une personne dans la feuille ; vertrag.js ne prend que le texte d'une limite — gardé ci-dessous
-  "src/modules/planspielFassung/antwort/AntwortEmpfang.jsx", "src/modules/planspielFassung/antwort/vertrag.js",
   "src/modules/planspiel1215/lesen/zentrale.js"].sort();   // + V6.verw.2 : l'inscription lit le niveau réglé (lauf.js, import dynamique sous la clé)   // + V5 : la carte des ordres   // + V3 : la carte des clés, l'écran des plafonds
 
 describe("VERNETZUNG V1 · stufeFuer : un ordre, une réponse", () => {
@@ -99,6 +98,11 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
     expect(t).toContain("ausfuehrerAn() ? AUFTRAG_PORTEN.lesen({}) : null");
     expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN\[/);
   });
+  it("plan1222/motor/lauf.js ne prend de la Vernetzung que la table des domaines", () => {
+    const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/motor/lauf.js"), "utf8");
+    expect([...t.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1])).toEqual(["domaenen.gen.js"]);
+    expect(t).not.toMatch(/stufeHandeln|auftragAusfuehren|neinSagen|AUFTRAG_PORTEN/);
+  });
   it("plan1222/ville-autopilot/spuren.js ne prend de la Vernetzung que la table des domaines", () => {
     const t = fs.readFileSync(path.join(RACINE, "src/modules/planspiel1215/host/plan1222/ville-autopilot/spuren.js"), "utf8");
     expect([...t.matchAll(/^import .*lib\/vernetzung\/.*$/gm)].map((m) => m[0])).toEqual(['import { ABLAUF_DOMAENE } from "../../../../../lib/vernetzung/domaenen.gen.js";']);
@@ -121,7 +125,9 @@ describe("VERNETZUNG V1 · fichier pur et clé AUS", () => {
   it("l'oreille des réponses : l'exécuteur commun seulement, par des portes données, aucune écriture à elle", () => {
     const A = "src/modules/planspielFassung/antwort/", liest = (f) => fs.readFileSync(path.join(RACINE, A + f), "utf8");
     const e = liest("AntwortEmpfang.jsx"), v = liest("vertrag.js"), t = liest("tun.js");
-    expect(e).toContain('import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";');
+    expect(e).toContain('import { AUFTRAG_PORTEN, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen } from "../../../lib/vernetzung/ausfuehren.js";');
+    // Blockaden lot 3 (72f5a322a4c) : un Vorschlag se prend par le même exécuteur, passé dans les mêmes portes
+    expect([...new Set([...e.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1]))].sort()).toEqual(["ausfuehren.js", "gesten.js", "lauf.js", "leser.js", "pflege1223.js"]);
     expect([...v.matchAll(/lib\/vernetzung\/([\w./]+)/g)].map((m) => m[1])).toEqual(["gesten.js"]);
     for (const q of [e, v, t]) expect(q).not.toMatch(/stufeHandeln|auftragAusfuehren|faelligeAusfuehren|\.(insert|update|upsert|delete)\(|\bsSet\(/);
   });

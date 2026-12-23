@@ -17,6 +17,8 @@ import { REGEL, vorabRpc, _refusVorabSetzen } from "../../lib/refusVorab1218.js"
 import { liveRollen, rechteGeladen, setRechteZeilen } from "../../lib/rechteSpeicher.js";
 
 const MIG = "20261223631000_netz_cockpit_teil_ohne_403_1223.sql";
+// ROLLEN16 (h97b) a corrigé le même défaut, plus tôt dans l'ordre et sans clé : hors du monde d'avant, et rejouée à part (⑦).
+const FRUEHER = "20261223145000_cockpit_teil_ohne_funktion_leer_1223.sql";
 const lies = (d, f) => fs.readFileSync(path.join(process.cwd(), "supabase", d, f), "utf8");
 const ALLE = [...DROLES, "ma", "inaktiv", "ohne", "anon"];
 let db;
@@ -36,7 +38,7 @@ const corps = async () => (await q("select md5(prosrc) h, proacl::text a, procon
 let vorher; let corpsVorher; let aus;
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [MIG] });
+  db = await weltAufbauen({ ohne: [MIG, FRUEHER] });
   await q("insert into public.tagesbericht_funktionen (id, name, position) values ('disposition_el', 'Disposition', 1), ('fuhrpark_pruefen', 'Fuhrpark', 2)");
   await q("insert into public.tagesbericht_funktion_abteilungen (funktion_id, rolle) values ('disposition_el', 'einsatzleiter'), ('fuhrpark_pruefen', 'fuhrpark')");
   await schalter({ "tagesbericht:modul": "an", "tagesbericht:ablauf": "an", "tagesbericht:netz": "an", "netz:leitstand_1201": "an", "netz:cockpit_alle_1204": "an" });
@@ -98,5 +100,14 @@ describe("20261223631000 · le cockpit en lecture sans 403", () => {
       }
       expect(rufe.ja).toEqual(["master", "chefin"]); expect(rufe.nein).toContain("einsatzleiter");
     } finally { _refusVorabSetzen(null); setRechteZeilen([]); }
+  });
+  it("⑦ avec la correction de ROLLEN16 déjà posée : 631000 laisse le corps tel quel, la réponse est { fehler, code 42501 }, clé ou pas", async () => {
+    await db.exec(lies("migrations", FRUEHER)); const vor = await corps(); expect(vor.h).not.toBe(corpsVorher.h);
+    await db.exec(lies("migrations", MIG)); expect(await corps()).toEqual(vor);
+    for (const w of ["aus", "an"]) {
+      await schalter({ "fix:403_cockpit_1223": w });
+      for (const k of ["qm", "lnb"]) expect(JSON.parse(await teil(k)), k).toMatchObject({ code: "42501" });
+      for (const k of ["chefin", "einsatzleiter", "fuhrpark"]) expect(await teil(k), k).toBe(vorher[k]);
+    }
   });
 });

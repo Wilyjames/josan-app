@@ -9,6 +9,7 @@ src/modules/abwesenheit/antragMaId.js
 src/modules/abwesenheit/arbeitStattUrlaub.js
 src/modules/abwesenheit/ausDurchfuehrung.js
 src/modules/abwesenheit/components/AbwesenheitWaechter.jsx
+src/modules/abwesenheit/components/ErsatzSuchenLinks.jsx
 src/modules/abwesenheit/components/GespraechTermin2Dialog.jsx
 src/modules/abwesenheit/components/GespraechTerminDialog.jsx
 src/modules/abwesenheit/components/GespraechTerminEntscheiderZeile.jsx
@@ -22,6 +23,7 @@ src/modules/abwesenheit/components/UrlaubAenderungen.jsx
 src/modules/abwesenheit/components/UrlaubArbeitHinweis.jsx
 src/modules/abwesenheit/components/UrlaubGenehmigungZeile.jsx
 src/modules/abwesenheit/deckung.js
+src/modules/abwesenheit/ersatzSchichten.js
 src/modules/abwesenheit/gespraechTermin.js
 src/modules/abwesenheit/gespraechTerminFrage.js
 src/modules/abwesenheit/krankDfSchalter.js
@@ -229,6 +231,7 @@ src/modules/einsatzsteuerung/fahrzeugTuevHinweis.js
 src/modules/einsatzsteuerung/kastenAuftrag.js
 src/modules/einsatzsteuerung/kastenFluss1121.js
 src/modules/einsatzsteuerung/kopieNurEigene.js
+src/modules/einsatzsteuerung/kostenLuecken1223.js
 src/modules/einsatzsteuerung/logic.js
 src/modules/einsatzsteuerung/maHeuteKarte.js
 src/modules/einsatzsteuerung/meineSchicht.js
@@ -244,6 +247,8 @@ src/modules/einsatzsteuerung/planSendenGespeichert.js
 src/modules/einsatzsteuerung/planStille.js
 src/modules/einsatzsteuerung/planUnterkunft1214.js
 src/modules/einsatzsteuerung/planWirkung/PlanWirkungBand.jsx
+src/modules/einsatzsteuerung/planWirkung/PlanWirkungStill.jsx
+src/modules/einsatzsteuerung/planWirkung/ohneFolgen.js
 src/modules/einsatzsteuerung/planWirkung/wirkungRechnen.js
 src/modules/einsatzsteuerung/planungsPanel1218.js
 src/modules/einsatzsteuerung/praesenzSchlag.js
@@ -454,6 +459,7 @@ src/modules/maHeute/kopfNichtStoeren.js
 src/modules/maHeute/logic.js
 src/modules/maHeute/maKette.js
 src/modules/maHeute/nurIch1219.js
+src/modules/maHeute/ohneAbwesenheit.js
 src/modules/maHeute/planPastilleN1.js
 src/modules/maHeute/sakraAushangMaId.js
 src/modules/maHeute/stil.js
