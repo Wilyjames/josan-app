@@ -38,7 +38,7 @@ export function einsatzleitungModell(M) {
     const F = ficheVon(M, o.id), b = F.befunde[0] || null, f = Object.fromEntries(F.fragen.map((q) => [q.frage, q.antwort.join(" · ")]));
     return { id: o.id, art, name: o.titel, stufe, zustand: ZUSTAND[F.zustand], grund: b ? b.titel : F.zustand === "storniert" || F.zustand === "ng" ? F.zustandText : null, verantwortlich: b ? b.zustaendig : null,
       frist: b && b.frist ? `${b.frist.slice(8, 10)}.${b.frist.slice(5, 7)}.${b.frist.slice(0, 4)}` : null, stunden: null, unter: F.unter, links: F.links.map((l) => l.id),
-      bedingungen: (F.bedingungen || []).map((c) => ({ id: c.key, name: `${c.titel}: ${c.text}`, titel: c.titel, text: c.text, wer: c.profil, zustand: BED[c.zustand] })),
+      bedingungen: (F.bedingungen || []).map((c) => ({ id: c.key, name: `${c.titel}: ${c.text}`, titel: c.titel, text: c.text, wer: c.profil, zustand: BED[c.zustand], ...(c.ohne != null && { ohne: c.ohne }) })),
       punkte: F.befunde.map((p) => ({ id: p.id, titel: p.titel, ursache: p.ursache, zustaendig: p.zustaendig, frist: p.fristText, stunden: p.stunden === NG ? null : p.stunden, stundenNg: p.stunden === NG && !["tuev", "werkstatt", "auszug", "ueberbelegt", "fahrt", "material"].includes(p.art), schwere: p.schwere })),
       weg: F.kette && F.kette.map((k) => ({ name: k.titel, text: k.text, zustand: k.zustand, wer: k.wer })),
       fragen: F.fragen, fuenf: { geplant: f["Was ist geplant?"], getan: f["Was ist erledigt?"], beweise: f["Welche Nachweise gibt es?"], fehlt: f["Was fehlt?"], geste: F.gesten.length ? F.gesten[0].titel : "Hier ist gerade nichts zu tun." },
