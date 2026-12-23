@@ -1,0 +1,101 @@
+// JOSAN · Fragen des Katalogs : LOHN MIT BETRÄGEN (lohn-f13 … lohn-f17). Ordre du Chef, 23.12.2026, 22:43 : « même sur la paye ».
+// Les montants sont ceux de l'écran Lohn-Monat (sa recette, par le livre Lohn) ; rien n'est calculé ici que la différence de deux mois. Droit : la vue Lohn-Monat ; un Vorschuss, son montant : la règle de l'écran.
+// Jamais un taux. Jamais le mot « krank » : une absence payée se dit « bezahlte Abwesenheit ».
+import { abzugStand, vorschussBetragSichtbar } from "../../../../../modules/antraege/logic.js";
+import { hatRecht } from "../../../../rechte.js";
+import { satz, zahlWort, istPerson, datum, tagVon, monatWort, txt, liste, lebt, euro, stunden, einmal } from "../werkzeug.js";
+
+/** Die Regel des Bildschirms (LohnBetragHinweis.jsx) : Beträge je Person nur für Lohn, Geschäftsführung und Administrator. Das QM öffnet den Lohn-Monat, aber ohne Beträge. */
+export const darfLohnGeld = (drole) => !!drole && ["lohn.betraege_lesen", "lohn.select"].every((r) => hatRecht(r, drole, ["master", "chefin", "lohn"]));
+
+const MONAT = { view: "lohnmonat" }, LOHNZ = { view: "lohn" };
+const rund = (n) => Math.round(n * 100) / 100;
+const TEILE = [["grund", "Grundlohn"], ["zuschlagSum", "Zuschläge"], ["katBetrag", "Bezahlte Abwesenheit"], ["mindest", "Aufstockung auf Mindeststunden"], ["azkAuszahlung", "Stundenkonto"], ["ausgleich", "Ausgleich aus einem früheren Monat"], ["vma", "Verpflegung"], ["abzuege", "Abzüge", -1], ["rundung", "Rundung"]];
+const laeuft = (x, mk) => mk >= x.heute.slice(0, 7);
+const grenzeVon = (...M) => { const n = einmal(M.flatMap((m) => (m ? m.nichtGelesen : []))); return n.length ? `Nicht gelesen: Abzüge aus ${n.join(" und ")}. Der Betrag kann deshalb niedriger sein.` : ""; };
+const frueher = (x) => (x.q.lohnGeld.frueherFehlt ? "Eine frühere Woche im Wochenplan ist nicht gelesen. Stundenkonto und Ausgleich können falsch sein." : "");
+const BUERO = "Das Büro wird getrennt abgerechnet und steht hier nicht.";
+const zeileVon = (x, M) => (M ? M.zeilen.filter((z) => istPerson(x, z.name, z.maId)) : []);
+/** Zwei Zeilen für eine Person (gleicher Name): nie addiert, der Mensch schaut nach. */
+const ohneSatz = (x, M, z) => (x.f.person ? z.ohneSatz : M.zeilen.reduce((n, e) => n + e.ohneSatz, 0));
+const doppelt = (x) => satz(`${x.f.person} steht mehrmals in der Abrechnung. Bitte im Lohn-Monat ansehen.`, [], { ziel: MONAT });
+const G = ["lohnGeld"];
+
+export const LOHN_GELD = {
+  "lohn-f13": {
+    titel: "Warum sich ein Betrag geändert hat", quelle: "Lohn-Monat (zwei Monate, mit Abzügen)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    leser(x) {
+      const { mk, vor, jetzt, davor } = x.q.lohnGeld, neu = monatWort(mk), alt = monatWort(vor);
+      if (laeuft(x, mk)) return satz(`${neu} läuft noch. Der Vergleich mit ${alt} geht erst am Monatsende.`, [], { ziel: MONAT });
+      if (!davor) return { gemessen: false, kopf: `${alt}: nicht gelesen.`, zeilen: [], grenze: "Ohne den Monat davor kann ich nicht vergleichen.", ziel: MONAT };
+      const a = x.f.person ? zeileVon(x, davor) : [davor.summe], n = x.f.person ? zeileVon(x, jetzt) : [jetzt.summe], wer = x.f.person || "Alle Personen der Baustellen";
+      if (a.length > 1 || n.length > 1) return doppelt(x);
+      if (!a.length && !n.length) return satz(`${wer} hat in ${alt} und ${neu} keine Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
+      if (!a.length || !n.length) return satz(a.length ? `${wer} hat für ${neu} keine Abrechnung. In ${alt} waren es ${euro(a[0].auszahlung)}.` : `${wer} hat erst ab ${neu} eine Abrechnung: ${euro(n[0].auszahlung)}.`, [], { ziel: MONAT, grenze: BUERO });
+      const luecke = [[alt, davor, a[0]], [neu, jetzt, n[0]]].map(([w, M, z]) => ({ w, n: ohneSatz(x, M, z) })).filter((e) => e.n);
+      if (luecke.length) return { gemessen: false, kopf: `${wer}: Der Vergleich geht noch nicht, es fehlen Stundensätze.`, zeilen: luecke.map((e) => ({ text: `${e.w}: ${zahlWort(e.n, "Schicht", "Schichten")} ohne Stundensatz`, ziel: MONAT })), grenze: "Ohne Stundensatz zählt eine Schicht mit 0 €. Der Unterschied wäre falsch.", ziel: MONAT };
+      const [A, N] = [a[0], n[0]], d = rund(N.auszahlung - A.auszahlung), min = N.netMin - A.netMin, sch = N.count - A.count;
+      const teile = TEILE.map(([k, wort, vz = 1]) => ({ k, wort, d: rund(vz * (N[k] - A[k])), a: A[k], n: N[k] })).filter((t) => t.d).sort((p, r) => Math.abs(r.d) - Math.abs(p.d));
+      const zeilen = teile.map((t) => ({ text: `${t.wort}: ${euro(Math.abs(t.d))} ${t.k === "abzuege" ? (t.d < 0 ? "höher" : "niedriger") : t.d > 0 ? "mehr" : "weniger"} (${euro(t.n)}, davor ${euro(t.a)})`, ziel: MONAT }));
+      if (min || sch) zeilen.push({ text: `Gearbeitet: ${stunden(N.netMin)} in ${zahlWort(N.count, "Schicht", "Schichten")}, davor ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT });
+      const erster = teile[0], grund = !erster ? "" : ` Der größte Grund: ${erster.k === "abzuege" ? (erster.d < 0 ? "höhere Abzüge" : "niedrigere Abzüge") : erster.k === "grund" && min && (min > 0) === (erster.d > 0) ? `${min > 0 ? "mehr" : "weniger"} gearbeitete Stunden` : erster.wort}.`;
+      return satz(d ? `${wer}: Im ${neu} sind es ${euro(Math.abs(d))} ${d > 0 ? "mehr" : "weniger"} als im ${alt} (${euro(N.auszahlung)} statt ${euro(A.auszahlung)}).${grund}` : `${wer}: Der ${neu} und der ${alt} sind gleich hoch, ${euro(N.auszahlung)}.`, zeilen, { ziel: MONAT, grenze: frueher(x) || grenzeVon(jetzt, davor) || "Auszahlung heißt hier: vor Steuern und Sozialabgaben." });
+    },
+  },
+  "lohn-f14": {
+    titel: "Abrechnung in Zahlen", quelle: "Lohn-Monat (mit Abzügen)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    leser(x) {
+      const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), bisher = laeuft(x, mk) ? " bisher" : "", Z = x.f.person ? zeileVon(x, jetzt) : [jetzt.summe];
+      if (Z.length > 1) return doppelt(x);
+      if (!Z.length || (!x.f.person && !jetzt.zeilen.length)) return satz(`${x.f.person || "Niemand"} hat für ${wort} ${x.f.person ? "keine" : "eine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
+      const A = Z[0], ohne = ohneSatz(x, jetzt, A), wer = x.f.person || `${zahlWort(jetzt.zeilen.length, "Person", "Personen")} der Baustellen`;
+      if (ohne && ohne >= A.count) return { gemessen: false, kopf: `${wer}, ${wort}: Der Betrag lässt sich nicht sagen, der Stundensatz fehlt.`, zeilen: [{ text: `Gearbeitet: ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT }], ziel: MONAT };
+      return satz(`${wer}, ${wort}:${bisher}${ohne ? " mindestens" : ""} ${euro(A.auszahlung)}.`,
+        [...TEILE.filter(([k]) => A[k]).map(([k, w]) => ({ text: `${w}: ${k === "abzuege" ? "minus " : ""}${euro(A[k])}`, ziel: MONAT })), { text: `Gearbeitet: ${stunden(A.netMin)} in ${zahlWort(A.count, "Schicht", "Schichten")}`, ziel: MONAT },
+          ...(ohne ? [{ text: `${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Stundensatz: Der Betrag ist zu niedrig`, ziel: MONAT }] : []), ...(x.f.person ? [{ text: A.frei ? "Lohn ist freigegeben" : "Lohn ist noch nicht freigegeben", ziel: MONAT }] : [])],
+        { ziel: MONAT, grenze: frueher(x) || grenzeVon(jetzt) || "Vor Steuern und Sozialabgaben." });
+    },
+  },
+  "lohn-f15": {
+    titel: "Offene Vorschüsse", quelle: "Anträge (Vorschuss) und Lohnabzüge", ansicht: "lohn", darf: darfLohnGeld, braucht: ["sonstige"],
+    leser(x) {
+      const darf = vorschussBetragSichtbar(x.drole), geld = (n) => (darf ? `, ${euro(n)}` : ""), V = x.q.sonstige.filter((a) => a && a.typ === "vorschuss" && lebt(a) && istPerson(x, a.name, a.mitarbeiterId));
+      const wartet = V.filter((a) => ["beantragt", "kollege", "pruefung", "rueckfrage"].includes(a.status)), offen = V.map((a) => ({ a, s: a.status === "genehmigt" ? abzugStand(a, x.jetzt) : null })).filter((e) => e.s && e.s.rest > 0).sort((p, r) => txt(p.s.faellig).localeCompare(txt(r.s.faellig)));
+      const wo = x.f.person ? `${x.f.person}: ` : "", summe = rund(offen.reduce((s, e) => s + e.s.rest, 0));
+      if (!offen.length && !wartet.length) return satz(`${wo}Kein Vorschuss ist offen.`, [], { ziel: LOHNZ });
+      return satz(`${wo}${offen.length ? `${zahlWort(offen.length, "Vorschuss ist", "Vorschüsse sind")} noch abzuziehen${darf ? `, zusammen ${euro(summe)}` : ""}` : "Kein Vorschuss ist noch abzuziehen"}${wartet.length ? `, ${zahlWort(wartet.length, "Antrag wartet", "Anträge warten")} auf Entscheidung` : ""}.`,
+        [...offen.map(({ a, s }) => ({ text: `${txt(a.name)}${geld(s.rest)} offen${s.teilweise && darf ? ` von ${euro(s.soll)}` : ""}${datum(s.faellig) ? `, ${s.stufe === "ueberfaellig" ? "fällig seit" : "fällig am"} ${datum(s.faellig)}` : ""}`, ziel: LOHNZ })),
+          ...wartet.map((a) => ({ text: `${txt(a.name)}${geld(+a.betrag || 0)}, beantragt am ${datum(tagVon(a.createdAt || a.erstellt))}`, ziel: LOHNZ }))], { ziel: LOHNZ });
+    },
+  },
+  "lohn-f16": {   // la règle de l'écran : une Freigabe dont le Brutto a changé ne vaut plus
+    titel: "Lohn noch nicht freigegeben", quelle: "Lohn-Monat (Freigaben)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    leser(x) {
+      const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), Z = x.f.person ? zeileVon(x, jetzt) : jetzt.zeilen, offen = Z.filter((z) => !z.frei).map((z) => z.name).sort((a, b) => a.localeCompare(b));
+      if (!Z.length) return satz(`${wort}: ${x.f.person || "Niemand"} hat ${x.f.person ? "keine" : "eine"} Abrechnung bei den Baustellen.`, [], { ziel: MONAT, grenze: BUERO });
+      if (x.f.person) return satz(`${wort}: Der Lohn von ${x.f.person} ist ${offen.length ? "noch nicht" : "schon"} freigegeben.`, [], { ziel: MONAT });
+      return satz(offen.length ? `${wort}: Bei ${offen.length} von ${zahlWort(Z.length, "Person", "Personen")} ist der Lohn noch nicht freigegeben.` : `${wort}: Der Lohn ist bei allen ${Z.length} Personen freigegeben.`, offen.map((n) => ({ text: n, ziel: MONAT })), { ziel: MONAT, grenze: `Hat sich der Betrag nach der Freigabe geändert, zählt sie nicht mehr. ${BUERO}` });
+    },
+  },
+  "lohn-f17": {
+    titel: "Fehlende Stundensätze", quelle: "Lohn-Monat (Schichten ohne Stundensatz)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    leser(x) {
+      const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), l = jetzt.zeilen.filter((z) => z.ohneSatz && istPerson(x, z.name, z.maId)).sort((a, b) => b.ohneSatz - a.ohneSatz), n = l.reduce((s, z) => s + z.ohneSatz, 0);
+      return satz(l.length ? `${wort}: Bei ${zahlWort(l.length, "Person", "Personen")} fehlt der Stundensatz, ${zahlWort(n, "Schicht zählt", "Schichten zählen")} mit 0 €.` : `${wort}: Kein Stundensatz fehlt.`, l.map((z) => ({ text: `${z.name}: ${zahlWort(z.ohneSatz, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT });
+    },
+  },
+};
+/** Der Vorschuss der Person selbst (Mitarbeiter) : ses demandes, avec les montants que son écran « Anträge » lui montre déjà. */
+export const MEIN_VORSCHUSS = {
+  "ma-f16": {
+    titel: "Mein Vorschuss", quelle: "Meine Anträge (Vorschuss)", braucht: ["maVorschuss"],
+    leser(x) {
+      const ziel = { view: "antraege" }, l = [...liste(x.q.maVorschuss)].sort((a, b) => txt(b.createdAt).localeCompare(txt(a.createdAt)));
+      if (!l.length) return satz("Du hast keinen Vorschuss beantragt.", [], { ziel });
+      const WORT = { beantragt: "wartet auf Antwort", kollege: "wartet auf Antwort", pruefung: "wird geprüft", rueckfrage: "das Büro hat eine Frage an dich", genehmigt: "genehmigt", abgelehnt: "abgelehnt", abgezogen: "ganz abgezogen", entfallen: "zurückgezogen" };
+      const z = l.map((a) => ({ a, s: abzugStand(a, x.jetzt) })), rest = rund(z.reduce((n, e) => n + (e.s && e.s.stufe !== "abgezogen" ? e.s.rest : 0), 0)), wartet = z.filter((e) => ["beantragt", "kollege", "pruefung", "rueckfrage"].includes(e.a.status)).length;
+      return satz(rest ? `Von deinem Vorschuss werden noch ${euro(rest)} abgezogen.${wartet ? ` ${zahlWort(wartet, "Antrag wartet", "Anträge warten")} auf Antwort.` : ""}` : wartet ? `${zahlWort(wartet, "Vorschuss-Antrag wartet", "Vorschuss-Anträge warten")} auf Antwort.` : "Dir wird gerade kein Vorschuss abgezogen.",
+        z.map(({ a, s }) => ({ text: `${euro(+a.betrag || 0)}${datum(tagVon(a.createdAt || a.erstellt)) ? `, beantragt am ${datum(tagVon(a.createdAt || a.erstellt))}` : ""}: ${WORT[a.status] || txt(a.status)}${s && s.teilweise ? `, noch ${euro(s.rest)} offen` : ""}${s && s.stufe !== "abgezogen" && datum(s.faellig) ? `, Abzug am ${datum(s.faellig)}` : ""}`, ziel })), { ziel });
+    },
+  },
+};

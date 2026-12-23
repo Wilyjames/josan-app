@@ -23,6 +23,13 @@ export const FRAGEN_NEU = Object.freeze([
   E("lohn-f10", "lohn", "Ist die DATEV-Datei aktuell?", "lohnmonat"),
   E("lohn-f11", "lohn", "Für wen fehlt der Stundennachweis?", "lohnmonat"),
   E("lohn-f12", "lohn", "Welche Lohn-Klärungen sind offen?", "lohn"),
+  // Mit Beträgen (Ordre du Chef, 23.12., 22:43) : das Recht ist der Bildschirm Lohn-Monat.
+  E("lohn-f13", "lohn", "Warum hat sich der Lohn einer Person geändert?", "lohnmonat"),
+  E("lohn-f14", "lohn", "Wie hoch ist die Abrechnung einer Person?", "lohnmonat"),
+  E("lohn-f15", "lohn", "Welcher Vorschuss ist offen?", "lohn"),
+  E("lohn-f16", "lohn", "Wessen Lohn ist noch nicht freigegeben?", "lohnmonat"),
+  E("lohn-f17", "lohn", "Wem fehlt der Stundensatz?", "lohnmonat"),
+  E("ma-f16", "mitarbeiter", "Was ist mit meinem Vorschuss?", null),
   E("fuel-f6", "kraftstoff", "Wer hat am meisten getankt?", "fuel"),
   E("fuel-f7", "kraftstoff", "Welche Tankbelege muss ich prüfen?", "fuel"),
   E("mat-f8", "material", "Welches Material ist defekt oder verloren?", "material"),

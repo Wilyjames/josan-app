@@ -30,6 +30,7 @@ const ZEIT = "(?:heute|gerade|jetzt|morgen|übermorgen|diese woche|nächste woch
 const WENDUNGEN = [
   [/^was (?:kann|darf|können|dürfen) (?:ich|wir)(?: .*)? (?:abrechnen|in rechnung stellen|fakturieren)$/i, "Welche Baustellen haben noch keine Rechnung"],
   [/^wer hat (?:uns )?(?:noch )?(?:immer )?nicht (?:bezahlt|gezahlt|überwiesen)$/i, "Welche Rechnungen sind überfällig"],
+  [/^(?:wie viel (?:verdiene|bekomme|kriege) ich(?: .*)?|(?:was|wie viel) habe ich(?: .*)? verdient|(?:warum|wieso) (?:habe|bekomme|kriege) ich(?: .*)? (?:weniger|mehr)(?: geld| lohn)?(?: bekommen| gekriegt| verdient)?(?: als .+)?)$/i, "Ist meine Lohnabrechnung da"],
   [/^was (?:mach|mache|machen|tu|tue|tun) (?:ich|wir)(?: denn| dann| jetzt)?,? wenn (?:der |die |herr |frau )?(.+?) (ausfällt|fehlt|krank wird|krank ist|nicht kommt)$/i, "Was passiert, wenn $1 $2"],
   [/^wie viele (?:leute|mann|mitarbeiter|personen|kollegen)(?: (?:habe ich|haben wir|sind))?(.*?) (?:dr[ae]u(?:ss|ß)en|unterwegs|im einsatz|auf (?:dem )?bau|auf (?:der )?arbeit)(.*)$/i, "Wer arbeitet$1$2"],
   [new RegExp(`^was (?:steht|liegt|ist)( ${ZEIT})(?: noch)?(?: so)? an$`, "i"), "Wer arbeitet$1"],
@@ -38,13 +39,14 @@ const WENDUNGEN = [
 /** Les questions du bureau (S1-FRAGEN, 23.12.) : chaque ligne était répondue à côté. Troisième case : seulement pour ces profils, le même mot n'y a qu'un sens. */
 const WANN = "((?: (?:heute|morgen|übermorgen|gestern|diese woche|nächste woche|letzte woche|diesen monat|nächsten monat|am \\S+))?)", NOCH = "(?: (?:noch|gerade|jetzt|schon|immer))*";
 const B = (quelle, neu, nur = null) => [new RegExp(`^${quelle}$`, "i"), neu, nur];
+const GELD = null;   // chez tout le bureau : sans le droit, la réponse est le refus, jamais un texte à côté ; le droit se vérifie dans la question (darfLohnGeld)
 const BUERO = [
   // Lohn
   B(`welche (?:ist-?)?(?:zeiten|stunden)(?: sind)?${WANN}${NOCH} (?:nicht|un)[- ]?(?:geprüft|entschieden|freigegeben)`, "Welche Ist-Zeiten fehlen noch$1"),
   B(`(?:bei wem|wo) (?:weicht|weichen) (?:die )?(?:zeit|zeiten|stunden|ist-zeit|ist-zeiten)${WANN} vom plan ab`, "Welche Ist-Zeit weicht vom Plan ab$1"),
   B("(?:bei wem|wo) (?:stimmt|stimmen|passt|passen) die (?:zeit|zeiten|stunden)(?: noch)? nicht", "Welche Ist-Zeit weicht vom Plan ab"),
   B("wie viele (?:leute|mann|kollegen) (?:haben wir|sind wir|gibt es)(?: insgesamt| bei uns)?", "Wie viele Mitarbeiter haben wir"),
-  B("(?:was|wie viel) (?:verdient|bekommt|kriegt) (.+?)(?: im monat| pro stunde| die stunde)?", "Wie hoch ist der Lohn von $1", ["lohn", "verwaltung", "chefin", "master", "teamleiter", "einsatzleiter"]),
+  B("(?:was|wie viel) (?:verdient|bekommt|kriegt) (.+?)(?: im monat| pro stunde| die stunde)?", "Wie hoch ist der Lohn von $1"),
   B(`(?:welche |bei wem sind )(?:zeiten|stunden|ist-zeiten)(?: sind)?${WANN}${NOCH} (?:offen|nicht genehmigt|nicht bestätigt)`, "Welche Ist-Zeiten fehlen noch$1", ["lohn"]),
   B("(?:wer hat|bei wem fehlt|wem fehlt)(?: noch)? (?:keinen|der|ein|den)? ?(?:nachweis|stundennachweis|lohnnachweis)(?: bekommen| erhalten)?", "Für wen fehlt der Stundennachweis", ["lohn"]),
   B("(?:was hält uns auf|was fehlt noch|warum können wir nicht abschließen|können wir (?:den monat )?(?:abschließen|zumachen|schließen)|ist der monat fertig|sind wir fertig)", "Was blockiert den Abschluss des Monats", ["lohn"]),
@@ -53,8 +55,14 @@ const BUERO = [
   B("was fällt(?: (?:im|in) (\\S+))? auf", "Prüfe den Monat $1 und sag mir, was auffällt", ["lohn"]),
   B("ist der (?:monat )?(\\S+)(?: schon)? (?:geschlossen|abgeschlossen|zu)", "Was blockiert den Abschluss im $1", ["lohn"]),
   B("(?:welche|gibt es)(?: lohn-?)? ?(?:fragen|klärungen|fälle|klärfälle|rückfragen)(?: sind)?(?: noch)? (?:offen|ungeklärt)", "Welche Lohn-Klärungen sind offen", ["lohn"]),
-  B("(?:warum|wieso) (?:hat|bekommt|kriegt|verdient) (.+?)(?: diesen monat| im .+)? (?:weniger|mehr)(?: geld| lohn)?(?: bekommen| gekriegt| verdient)?(?: als .+)?", "Wie hoch ist der Lohn von $1, geändert", ["lohn", "verwaltung", "chefin", "master", "teamleiter"]),
-  B("(?:wer|welcher|welche|wie viel)(?: hat)?(?: noch)?(?: einen| offene)? ?(?:vorschuss|vorschüsse|abzug|abzüge)(?: .+)?", "Wie hoch ist der Lohn mit Vorschuss", ["lohn", "chefin", "master", "teamleiter"]),
+  B("(?:warum|wieso) (?:hat|bekommt|kriegt|verdient) (.+?)((?: (?:diesen monat|letzten monat|im \\S+))?) (?:weniger|mehr)(?: geld| lohn)?(?: bekommen| gekriegt| verdient)?(?: als .+)?", "Warum ist der Lohn geändert von $1$2", GELD),
+  B("(?:warum|wieso) (?:ist|hat sich) (?:der |die )?(?:lohn|betrag|abrechnung|auszahlung)(?: von)? (.+?)((?: (?:diesen monat|letzten monat|im \\S+))?) (?:geändert|anders|niedriger|höher|gesunken|gestiegen|weniger|mehr)", "Warum ist der Lohn geändert von $1$2", GELD),
+  B("(?:wessen lohn|bei wem) (?:ist|fehlt)(?: der lohn| die freigabe| noch)*(?: noch)? ?(?:nicht freigegeben|nicht frei)?", "Wessen Lohn freigegeben, wer nicht", GELD),
+  B("ist (?:der lohn|die abrechnung) von (.+?)(?: schon)? freigegeben", "Lohnfreigabe von $1", GELD),
+  B("(?:was|wie viel) hat (.+?)((?: (?:diesen monat|letzten monat|im \\S+))?) (?:verdient|bekommen)", "Wie hoch ist der Lohn von $1$2", GELD),
+  B("wer hat(?: noch)? (?:keinen stundensatz|keinen satz)", "Wem fehlt der Stundensatz", GELD),
+  B("wie (?:hoch|viel) (?:ist|sind|macht) (?:die |der )?(?:lohnsumme|löhne|lohn insgesamt|gesamte lohn)(.*)", "Wie hoch ist die Lohnsumme$1", GELD),
+  B("(?:welche|gibt es|wie viele)(?: noch)?(?: offene)? (?:abzüge|abzug)(?: .+)?", "Welcher Vorschuss ist offen", GELD),
   // Fuhrpark
   B(`wer darf${WANN}(?: ein auto| autos)? fahren`, "Wer hat einen gültigen Führerschein"),
   B(`(?:welche |stehen |gibt es )?(?:reparatur|reparaturen)(?: stehen| sind| gibt es)?${WANN}${NOCH}(?: an| offen| fällig)?`, "Welche Fahrzeug-Ereignisse sind offen"),

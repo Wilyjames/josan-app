@@ -14,4 +14,11 @@ export const quellen = () => ({
     { typ: "DATEV", monat: "2026-12", mitarbeiter: "", personen: 2, ohneFreigabe: 1, kanal: "baustelle", ts: "2026-12-08T12:00:00Z" },
     { typ: "Nachweis", monat: "2026-12", mitarbeiter: "Max Muster", personen: null, ohneFreigabe: null, kanal: "baustelle", ts: "2026-12-09T12:00:00Z" },
   ],
+  // erfundene Beträge
+  lohnGeld: { mk: "2026-11", vor: "2026-10",
+    jetzt: { nichtGelesen: [], summe: { count: 30, netMin: 13500, grund: 3000, zuschlagSum: 100, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 3100, abzuege: 150, auszahlung: 2950, rundung: 0, ohneSatz: 0 }, zeilen: [
+      { name: "Max Muster", maId: "m1", count: 18, netMin: 8100, grund: 1800, zuschlagSum: 100, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 1900, abzuege: 150, auszahlung: 1750, rundung: 0, ohneSatz: 0, frei: true },
+      { name: "Beispiel Ben", maId: "m2", count: 12, netMin: 5400, grund: 1200, zuschlagSum: 0, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 1200, abzuege: 0, auszahlung: 1200, rundung: 0, ohneSatz: 2, frei: false } ] },
+    davor: { nichtGelesen: [], summe: { count: 20, netMin: 9000, grund: 2000, zuschlagSum: 0, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 2000, abzuege: 0, auszahlung: 2000, rundung: 0, ohneSatz: 0 }, zeilen: [
+      { name: "Max Muster", maId: "m1", count: 20, netMin: 9000, grund: 2000, zuschlagSum: 0, katBetrag: 0, mindest: 0, azkAuszahlung: 0, ausgleich: 0, vma: 0, brutto: 2000, abzuege: 0, auszahlung: 2000, rundung: 0, ohneSatz: 0, frei: true } ] } },
 });

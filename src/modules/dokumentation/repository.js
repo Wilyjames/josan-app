@@ -749,6 +749,8 @@ LESER.lohn = async (spanne) => {
   const [freigaben, klaerung, abschluss, bueroAbschluss] = await Promise.all([sGet(LOHN_FREIGABE_KEY, {}), sGet(LOHN_KLAERUNG_KEY, []), sGet(ABSCHLUSS_KEY, {}), sGet("state:bueroabschluss", {})]);
   return { monate: L.monate, freigaben: freigaben || {}, klaerung: leer(klaerung), abschluss: abschluss || {}, bueroAbschluss: bueroAbschluss || {}, buero: L.buero, mitarbeiter: sd.mitarbeiter || [], sd };
 };
+/** S1-FRAGEN 23.12 : le même livre « Lohn », pour Josan (deux mois). Aucune écriture, aucun calcul d'ici. */
+export const lohnBuchLesen = (von, bis) => LESER.lohn({ von: `${von}-01`, bis: `${bis}-28` });
 LESER.verwaltung = async () => {
   const { verwaltungRepository, QUALIS_KEY } = await import("../verwaltung/repository.js");
   const { sonstigeAntraegeRepository } = await import("../antraege/repository.js"); const { feiertageZeitraum } = await import("../abwesenheit/wirkung.js");

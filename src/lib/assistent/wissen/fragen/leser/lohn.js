@@ -1,5 +1,5 @@
-// JOSAN · Fragen des Katalogs : LOHN (lohn-f1 … lohn-f12). Les points ouverts sont ceux de la clôture (abschlussPruefung), les heures celles des Zeitbefunde (zeitbefundAus, wasFehlt, istAbweichungFuerLohn).
-// AUCUNE PAIE : ni montant, ni taux, ni salaire, ni décompte d'une personne. Ce qui demande la paie (montants suspects) se renvoie à l'écran Lohn, et la réponse le dit.
+// JOSAN · Fragen des Katalogs : LOHN (lohn-f1 … lohn-f12 ; les montants : lohnGeld.js). Les points ouverts sont ceux de la clôture (abschlussPruefung), les heures celles des Zeitbefunde (zeitbefundAus, wasFehlt, istAbweichungFuerLohn).
+// AUCUNE PAIE ICI : ni montant, ni taux, ni salaire, ni décompte d'une personne. Ce qui demande la paie (montants suspects) se renvoie à l'écran Lohn, et la réponse le dit.
 import { abschlussPruefung, monatLaeuftNoch, abschliessbarAb } from "../../../../../modules/abschluss/logic.js";
 import { lohnEinsaetzeAus, lohnMonatKonfig, lohnZaehltMarkiert } from "../../../../../modules/lohn/lohnMonatQuelle.js";
 import { statusMapAlle, konstatOffenImMonat } from "../../../../../modules/lohn/logic.js";
@@ -81,8 +81,6 @@ export const LOHN = {
   "lohn-f3": {
     titel: "Abrechnung einer Person", quelle: "Lohn (Klärungen, Bestätigungen, Ist-Zeiten), Verwaltung (Nachweise)", braucht: ["plan", "stammdaten", ...PRUEF], gern: ["verwaltung"],
     leser(x) {
-      if (/vorschu|vorschü|abzug|abzüge|geändert|weniger|mehr geld/i.test(x.f.text || "")) return { gemessen: false, kopf: "Beträge, Vorschüsse und Abzüge einer Person nenne ich nicht.", zeilen: [], grenze: "Den Vergleich mit dem Vormonat zeigt der Lohn-Monat, Vorschüsse und Abzüge zeigt das Modul Lohn.", ziel: MONAT };
-      if (/wie hoch/i.test(x.f.text || "")) return { gemessen: false, kopf: "Was eine Person verdient, sage ich nicht.", zeilen: [], grenze: "Löhne und Beträge zeigt nur das Modul Lohn.", ziel: LOHNZ };
       const L = lage(x), v = x.q.verwaltung, mein = (l, n = (e) => e.name, id = (e) => e.maId) => l.filter((e) => istPerson(x, n(e), id(e)));
       if (!x.f.person) {
         const namen = einmal([...L.klaerungen, ...L.unbestaetigt, ...L.istOffen].map((e) => e.name)).sort((a, b) => a.localeCompare(b));
