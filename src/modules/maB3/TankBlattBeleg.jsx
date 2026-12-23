@@ -17,7 +17,7 @@ import { euro, uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
 import ZahlFeld from "../../components/ZahlFeld.jsx";
 import { belegDifferenz } from "../kraftstoff/logic.js";
-import { belegModus, belegOptionen, belegZahlGrund } from "./tankBeleg.js";
+import { belegModus, belegOptionen, belegZahlGrund, unlesbarText } from "./tankBeleg.js";
 import { erkenneDateien } from "../kraftstoff/ocr.js";
 import { dateienVorbereiten, abgelehntText, einmalig, VORBEREITUNG_TEXT } from "../gemeinsam/dateiVorbereitung.js";   // AUDIT 08.12 (G9, G10)
 import { anfrageTitel } from "../kraftstoff/tankHeld.js"; import { tankFehlerMeldung } from "../kraftstoff/tankFehlerText.js";   // NUIT 21.11 : plus de « Kollision (veraltet): state:fuelreq » au toast
@@ -104,7 +104,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
       } else {
         const frei = a.betragFreigegeben != null ? +a.betragFreigegeben : (a.transaktion && a.transaktion.betrag);
         const diff = r && r.differenz != null ? r.differenz : belegDifferenz(b, frei);
-        toast && toast(diff < 0 ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}` : tt("Beleg gesendet — danke!"));
+        toast && toast(mitVorbehalt(diff < 0 ? `${tt("Beleg gesendet")} — ${tt("Differenz")} ${euro(diff)} ${tt("wird deinem Konto belastet")}` : tt("Beleg gesendet — danke!")));
       }
       setBusy(false);
       onClose && onClose();
@@ -170,7 +170,7 @@ export default function TankBlattBeleg({ anfrage: a, onEinreichen, onErgaenzen, 
             <ZahlFeld min="0" geld value={betrag} placeholder="0,00" onChange={(e) => { setBetrag(e.target.value); setNullFrage(false); }} onGueltig={(ok) => setUngueltig((u) => ({ ...u, betrag: !ok }))} onBlur={() => setUngueltig((u) => ({ ...u, betrag: false }))} /></label>
           {nullFrage && <div className="mx-sd-warn sm" role="alert" data-a="nullFrage"><span>{tt("Wirklich 0 € ? Der ganze Betrag wird deinem Konto belastet.")}</span></div>}{ocrLaeuft && <p className="mx-nk-h" data-ocr="laeuft">{tt("Beleg wird gelesen …")}</p>}
           {!ocrLaeuft && ocr != null && <p className="mx-nk-h" data-ocr="erkannt">{tt("Erkannt:")} <b>{euro(ocr)}</b>{tickets.length > 1 ? ` (${tickets.length} ${tt("Tickets")})` : ""} — {tt("nur ein Vorschlag, deine Eingabe zählt.")}</p>}
-          {!ocrLaeuft && ungelesen.length > 0 && <div className="mx-sd-warn sm"><Ic d="M12 3 2 21h20zM12 10v5M12 18h.01" /><span>{ungelesen.length} {tt("Datei(en) ohne lesbaren Betrag")} — {tt("Summe bitte selbst prüfen")}</span></div>}
+          {!ocrLaeuft && unlesbarText(ungelesen.length, fotos.length, fehltBetrag) && <div className="mx-sd-warn sm"><Ic d="M12 3 2 21h20zM12 10v5M12 18h.01" /><span>{tt(unlesbarText(ungelesen.length, fotos.length, fehltBetrag))}</span></div>}
           {!ocrLaeuft && tickets.length > 0 && <div className="mx-nk-sum" style={{ flexShrink: 0 }}>
             {tickets.map((t, i) => (
               <div key={i}>

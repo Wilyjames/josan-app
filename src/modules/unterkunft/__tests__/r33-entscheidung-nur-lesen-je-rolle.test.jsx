@@ -20,8 +20,9 @@ vi.mock("@tanstack/react-query", () => {
     const data = cle.includes("entscheidung-regeln") ? { ...ENTSCHEIDUNG_PARAMETER_STANDARD } : [];
     return { data, isLoading: false, isPending: false, isError: false, status: "success", isSuccess: true, refetch: async () => ({ data }) };
   };
-  class QueryClient {}
-  return { useQuery, useQueryClient: () => ({ invalidateQueries: () => {}, setQueryData: () => {} }),
+  class QueryClient { getQueryCache() { return { subscribe: () => () => {} }; } }
+  const onlineManager = { isOnline: () => true, subscribe: () => () => {} };   // 23.12 : data/queryClient.js les lit au chargement (reprise après une coupure)
+  return { onlineManager, useQuery, useQueryClient: () => ({ invalidateQueries: () => {}, setQueryData: () => {} }),
     QueryClient, QueryClientProvider: ({ children }) => children };
 });
 

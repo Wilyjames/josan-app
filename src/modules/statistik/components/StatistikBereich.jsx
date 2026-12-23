@@ -11,8 +11,8 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useWurzelMarke, stFormKette } from "../../gemeinsam/wurzelMarke.js";
-import { useMemo, useState, useEffect, useRef } from "react"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
-import { KAT_LABEL } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
+import { useMemo, useState, useEffect, useRef } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { controllingSuchQuellen } from "../sucheQuellen.js";   /* SUCHE-MODULE L4 */ import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { KAT_LABEL, datevOhneKontoText } from "../kostenKategorien.js"; import { fahrzeugHerkunftText } from "../../fuhrpark/kostenAnteil.js";   // R3.4 S4 : le nom de la catégorie dans la Herkunft ; EXT-01 : le véhicule et ses jours
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useRechnregEineQuelle } from "../../ln/useRechnregEineQuelle1213.js";   // Z1 N3 (13.12)
 import { queryClient } from "../../../data/queryClient.js"; import { mieteNichtGemessen, materialAusCache, MIETE_NICHT_GEMESSEN_TITEL, MIETE_NICHT_GEMESSEN_TEXT } from "../mieteNichtGemessen.js";   // audit 05.12 D4 (M11) : affichage seulement
@@ -359,9 +359,9 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
   //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
   //  qu'on ouvre dix fois n'ecrit pas dix fois.
   const ankerKey = roh.res && roh.res.ankerKey;
-  const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null); const [ablageFuer, setAblageFuer] = useState(null);   // mod-statistik 16b : la période que ce résultat concerne   // B.r33 : le Lohn-Monat dit ce que son geste a donné
+  const automatik = useAutomatikDarf(); const [ablageFehler, setAblageFehler] = useState(null); const [ablageStand, setAblageStand] = useState(null); const [ablageFuer, setAblageFuer] = useState(null);   // mod-statistik 16b : la période que ce résultat concerne   // B.r33 : le Lohn-Monat dit ce que son geste a donné
   useEffect(() => {
-    if (!ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
+    if (!automatik || !ablegen || roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length || !fertig.lohnSeaue) return;
     // Audit 10.11.2026 (écrans M4) : le dépôt ne se TENTE que pour un profil qui a le droit `lohnkosten_ablage` (le même
     // jugement que la porte, `torWache(...).still`). Avant, TL, Statistiker, PM et QM lisaient à l'ouverture le refus
     // technique « Keine Berechtigung … Lohnkosten-Ablage » sur l'écran dont c'est le métier : ils LISENT l'agrégat.
@@ -375,7 +375,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
         if (r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK });
       });
     return () => { vivant = false; };
-  }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue]);
+  }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue, automatik]);
 
   return useMemo(() => ({ ...fertig, res: lohnkostenFehlenAusSumme(margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) })), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
 }
@@ -1025,7 +1025,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
     { label: tt("Kosten"), wert: exU(summeRow.kosten) },
     { label: tt("Gewinn"), wert: exU(summeRow.gewinn), farbe: summeRow.gewinn == null && sicht.lohnUnbekannt ? FARBEN.amber : summeRow.gewinn < 0 ? FARBEN.red : FARBEN.green,
       sub: (summeRow.marge == null ? "" : `${tt("Marge")} ${prozent(summeRow.marge)}`) + (summeRow.zuKassieren != null ? ` · ${tt("Noch zu kassieren")} ${exEuro(summeRow.zuKassieren)}` : "") },
-    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0),
+    { label: tt("Baustellen im Minus"), wert: String(summeRow.defizitaer || 0), sub: summeRow.erloesFehlt ? `${summeRow.erloesFehlt} ${tt("ohne Erlös, nicht bewertbar")}` : "",   // A6 23.12 : « 3 im Minus » au-dessus de 6 lignes négatives — les lignes sans Erlös ne sont pas jugées, le document le dit
       farbe: summeRow.defizitaer ? FARBEN.red : FARBEN.green },
   ];
   const pauschalHinweis = res.pauschal.gesamt > 0
@@ -1229,8 +1229,8 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
       const lebendeNr = registerNummern((ctx.rechnreg && ctx.rechnreg.rows) || []);
       const saetze = extfSaetze({ regRows, manuelle, usedNr: lebendeNr, ausgaben, positionen }); const g = periodeGrenzen();   // EXT-06b · X1 : EXTF 700 complet, en-tête et comptes depuis les réglages
       if (!saetze.length) { ctx.toast && ctx.toast(tt("Keine Buchungen im Zeitraum.")); return; } const p = buchungsstapelExtf(saetze, ctx.st.einstellungen && ctx.st.einstellungen.datev, { von: g.von, bis: g.bis, bezeichnung: "Josan " + res.ankerKey });
-      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`);
-      const oh = p.ohneKonto.map((o) => `${o.kategorie} (${o.anzahl})`).join(", "); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
+      if (!p.ok) { ctx.toast && ctx.toast(tt("DATEV-Export gesperrt") + ": " + [...p.kopfFehlt, ...p.fehler].join(" · ") + " — " + tt("bitte die DATEV-Einstellungen ergänzen."), "err"); return; } const oh = datevOhneKontoText(p.ohneKonto, tt);
+      if (!p.zeilen.length) { ctx.toast && ctx.toast(tt("Keine DATEV-Datei: Für diese Buchungen ist kein Konto hinterlegt") + ": " + oh, "err"); return; } csvDownload(p.text, `DATEV_Buchungen_${res.ankerKey}.csv`); ctx.toast && ctx.toast("✓ " + tt("DATEV-Buchungen exportiert") + " (" + p.zeilen.length + ")" + (oh ? " — " + tt("ohne Konto, nicht im Stapel") + ": " + oh : ""), oh ? "warn" : undefined);
     } catch { ctx.toast && ctx.toast(tt("Export fehlgeschlagen"), "err"); }
   };
 

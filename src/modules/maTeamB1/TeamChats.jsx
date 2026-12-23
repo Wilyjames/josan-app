@@ -133,9 +133,9 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
               <span className="mx-site">{held.ort}</span>
             </button>
             <div className="mx-acts">
-              {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy}
-                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
-                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : "Ich bin da"}
+              {!nurLesen && !held.keinEinsatz && <button type="button" className={held.da ? "mx-btn here" : "mx-btn gold"} data-a="w-checkin" onClick={onCheckin} disabled={held.da || held.busy || !!held.frueh}
+                title={held.da ? "Du bist für heute schon vor Ort gemeldet." : held.frueh ? held.frueh.text : held.busy ? "Die Meldung wird gerade gesendet …" : ""}>
+                <I d={P.haus} />{held.da ? "Vor Ort gemeldet" : held.frueh ? `Beginn ${held.frueh.beginn}` : "Ich bin da"}
               </button>}
               {held.keinEinsatz ? <button type="button" className="mx-btn glass" data-a="w-open" data-v="dispo" onClick={() => onOeffne({ art: "dispo" })}>{"Chat Disposition"}</button>
                 : <button type="button" className="mx-btn glass" data-a="w-open" data-v={held.konvId} onClick={() => onOeffne({ art: "bau", konvId: held.konvId })}><I d={P.chat} />{"Chat"}</button>}
@@ -143,7 +143,7 @@ export default function TeamChats({ zeilen = [], mitteilungen = [], zahlen = {},
             {/* FIX-TEAM 09.11 (ordre de Proprietaire, maquette) : le pied est TOUJOURS là — offene Punkte, sinon Anträge en attente, sinon « Keine offenen Punkte » */}
             {fuss && (
               <button type="button" className="mx-team-held-fuss" data-a="w-tab" data-v="todo" data-anker="ma-team-b1.held-fuss" onClick={() => onTab("todo")}>
-                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}</span>
+                {fuss.zahl > 0 && <i className="mx-ub">{fuss.zahl}</i>}<span>{fuss.text}{fuss.text === "Keine offenen Punkte" ? " im Team" : "" /* MA-1 : ce pied ne compte que Team ; Plan a sa pastille */}</span>
                 {fuss.ueberfaellig > 0 && <em className="mx-team-ueber">{`${fuss.ueberfaellig} überfällig`}</em>}
                 <span aria-hidden="true">{"›"}</span>
               </button>

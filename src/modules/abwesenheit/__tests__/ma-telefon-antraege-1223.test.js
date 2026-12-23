@@ -23,4 +23,11 @@ describe("Meine Anträge", () => {
     expect(renderToStaticMarkup(el(Wartet, { schluessel: "state:antraege", id: "a" }, "Eingereicht"))).toBe("Eingereicht");
     ls.set("ausstand:schreiben", "{}"); expect(S.zeileWartet("state:antraege", "neu")).toBe(false);
   });
+  it("Vorschuss, Tausch (liste « antraege » dans un objet) : même règle", () => {
+    S.setDemo(false);
+    ls.set("ausstand:schreiben", JSON.stringify({ "state:sonstige_antraege": { json: JSON.stringify({ antraege: [{ id: "a" }, { id: "neu" }], checkins: [] }), ts: 1, grund: "netz" } }));
+    ls.set("ausstand:basis", JSON.stringify({ "state:sonstige_antraege": JSON.stringify({ antraege: [{ id: "a" }] }) }));
+    expect(["a", "neu"].map((id) => S.zeileWartet("state:sonstige_antraege", id, "antraege"))).toEqual([false, true]);
+    expect(renderToStaticMarkup(el(Wartet, { schluessel: "state:sonstige_antraege", liste: "antraege", id: "a" }, "beantragt"))).toBe("beantragt");
+  });
 });

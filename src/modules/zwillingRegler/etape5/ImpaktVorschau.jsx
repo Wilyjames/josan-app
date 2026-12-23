@@ -23,7 +23,7 @@ import { premiumUeberallAn } from "../premium/schalter.js"; import ImpaktPremium
 import { q2ImpaktAn, folgenPruefen, folgenZeilen, FOLGE_ART, FOLGE_WORT, FOLGE_TITEL } from "../q2rest/impaktFolgen.js"; import { useImpaktFolgen } from "../q2rest/impaktFolgenLesen.js";   // N3 Q2 6.P1 (13.12) : lit, Einweisung, matériel — clé n3:q2_reste_1213 (AUS : rien lu, rien rendu)
 
 const CSS = `
-.ziv{margin:8px 0 0;border:1px solid var(--linie-weich);border-radius:12px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 5%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;box-sizing:border-box}
+.ziv{grid-column:1/-1;margin:8px 0 0;border:1px solid var(--linie-weich);border-radius:12px;background:linear-gradient(120deg,color-mix(in oklab,var(--akzent) 5%,var(--flaeche)),var(--flaeche) 60%);color:var(--tinte);min-width:0;box-sizing:border-box}
 .ziv>summary{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:40px;padding:6px 12px;cursor:pointer;list-style:none;border-radius:12px}
 .ziv>summary::-webkit-details-marker{display:none}
 .ziv>summary:focus-visible{outline:2px solid var(--akzent);outline-offset:2px}

@@ -77,6 +77,51 @@ export const SEITEN = Object.freeze({
     s("sakra-mappe-zur-unterschrift", "Zur Unterschrift", "Hier liegen Dokumente zur Unterschrift. Du unterschreibst selbst."),
     s("ma-tabbar", "Navigation", "Unten wechselst du zwischen Heute, Plan, Stunden, Chat und den anderen Bereichen."),
   ] },
+  // MA-3 (23.12.2026) : sans visite écrite, ces écrans disaient « Ein Bereich dieser Seite. Sein Name sagt, worum es geht. »
+  "ma:stunden": { titel: "Stunden", schritte: [
+    s(null, null, "Stunden: was für dich gezählt wurde, Tag für Tag."),
+    s("ma-stunden-kopf", "Netto-Arbeitsstunden", "Deine Stunden in diesem Monat, ohne Pausen."),
+    s("ma-stunden-konto-wochen", "Stundenkonto", "Ein Tipp zeigt, aus welchen Wochen dein Stundenkonto kommt."),
+    s("ma-stunden-urlaub", "Urlaub", "Hier beantragst du Urlaub."),
+    s("ma-stunden-nachmelden-knopf", "Tag nachmelden", "Fehlt ein Tag, meldest du ihn hier nach. Das Büro prüft ihn."),
+  ] },
+  "ma:chat": { titel: "Team", schritte: [
+    s(null, null, "Team: deine Chats und alles, was du ans Büro schickst."),
+    s("ma-team-b1.antraege", "Anträge & Belege", "Urlaub, Krankmeldung und Belege schickst du von hier ans Büro."),
+    s("ma-team-b1.held-fuss", "Offene Punkte", "Was noch auf deine Antwort wartet."),
+    s("ma-team-b1.suche", "Suche", "Finde eine Baustelle, eine Person oder eine Abteilung."),
+    s("ma-team-b1.abteilungen", "Abteilungen", "Schreib direkt an die Abteilung, die dir hilft."),
+  ] },
+  "ma:tank": { titel: "Tank", schritte: [
+    s(null, null, "Tank: erst anfragen, dann tanken, dann den Beleg senden."),
+    s("ma-tank-neu", "Neue Anfrage", "Hier stellst du die Anfrage, bevor du tankst."),
+    s("ma-tank-konto", "Mein Kraftstoff-Konto", "Ist dein Beleg kleiner als das gesendete Geld, steht die Differenz hier."),
+    s("ma-tank-anfragen", "Meine Anfragen", "Alle deine Anfragen mit ihrem Stand. Ein Tipp öffnet eine; dort sendest du auch den Beleg."),
+    s("kraftstoff.meine-wochen", "Meine Wochen", "Deine früheren Wochen."),
+  ] },
+  "ma:material": { titel: "Material", schritte: [
+    s(null, null, "Material: was du mitgenommen hast und was zurück muss."),
+    s("ma-material-scan", "QR-Code scannen", "Scanne den Code, wenn du etwas mitnimmst und wenn du es zurückbringst."),
+    s("ma-material-stand", "Dein Stand", "Was offen ist, bei welcher Baustelle, und was das Lager noch prüft."),
+    s("ma-material-bei-mir", "Noch bei mir", "Was gerade bei dir ist. Ein Tipp öffnet das Teil."),
+  ] },
+  "ma:antr": { titel: "Anträge", schritte: [
+    s(null, null, "Anträge: alles, was du beim Büro beantragst oder meldest."),
+    s("ma-antrag-urlaub", "Urlaub", "Urlaub beantragen, mit Datum von und bis."),
+    s("mitarbeiter-gespraech", "Gespräch", "Du möchtest reden? Hier fragst du ein Gespräch an."),
+    s("mitarbeiter-sonstige", "Sonstiger Antrag", "Für alles andere, zum Beispiel fehlende Arbeitskleidung."),
+    s("mitarbeiter-tausch", "Schicht-Tausch", "Eine Schicht tauschen: erst sagt dein Kollege zu, dann entscheidet die Einsatzleitung."),
+    s("ma-antrag-status", "Stand", "Hier steht, wie weit dein Antrag ist."),
+  ] },
+  "ma:profil": { titel: "Profil", schritte: [
+    s(null, null, "Profil: deine Daten, deine Dokumente und deine Einstellungen."),
+    s("mitarbeiter-lohnabrechnung", "Meine Lohnabrechnungen", "Deine Abrechnungen zum Ansehen und Herunterladen."),
+    s("mitarbeiter-meine-daten", "Meine Daten", "Adresse und Telefon änderst du hier selbst."),
+    s("mitarbeiter-nachweise", "Meine Nachweise", "Lade einen Schein mit Ablaufdatum hoch. Die Verwaltung prüft ihn."),
+    s("ma-verfuegbarkeit", "Meine Verfügbarkeit", "Sag, an welchen Tagen du gern arbeitest und an welchen nicht."),
+    s("ma-profil.benachrichtigungen", "Benachrichtigungen", "Schalte Push ein, dann erfährst du Änderungen sofort."),
+    s("fuhrpark-qr-selfservice-ma", "Mein Fahrzeug", "Dein Fahrzeug, Übergabe und Rückgabe, und eine Panne melden."),
+  ] },
   msgs: { titel: "Mitteilungen", schritte: [
     s(null, null, "Mitteilungen: alles, was eine Antwort braucht, an einem Ort."),
     s("dispoteam.leiste", "Dispo-Team", "Das Dispo-Team: schreib einer Kollegin oder einem Kollegen direkt."),
@@ -129,7 +174,7 @@ export const SEITEN = Object.freeze({
     s(null, null, "Unterkunft: wer ein Bett braucht, und was du entscheidest."),
     s("unterkunft.kopf", "Kopf", "Oben steht der nächste Schritt, zum Beispiel „Bedarf entscheiden“."),
     s("unterkunft.bereiche", "Bereiche", "Die Bereiche: Entscheidung, Bestand, Baustellen und Verträge."),
-    s("unterkunft.neue-anfragen", "Neue Anfragen", "Neue Anfragen von Mitarbeitern, mit der Zahl."),
+    s("unterkunft.neue-anfragen", "Noch ohne Unterkunft", "Wer eingeplant ist und noch kein Bett hat, mit der Zahl."),
     s("unterkunft.seg-entscheidung", "Entscheidung oder Bedarf", "Hier wechselst du zwischen Entscheidung und Bedarf."),
     s("unterkunft-entscheidung.filter.alle", "Filter", "Die Filter ordnen die Fälle nach Prüfbedarf."),
     s("unterkunft-entscheidung.fall", "Ein Fall", "Ein Fall: Person, Baustelle, nächste Aktion. „Fakten und Entscheidung“ öffnet ihn."),
@@ -186,7 +231,7 @@ export function artVon(anker, tag = "") {
 
 /** Les ancres qui ne décrivent pas l'écran : la coque, le Tutorial lui-même,
  *  les sentinelles et les voiles. */
-const AUSSER = [/^schale-/, /^nav\./, /^tutorial\./, /^menue-/, /^ma-tutorial$/, /^lade\./, /^herkunft\./,
+const AUSSER = [/^schale-/, /^nav\./, /^tutorial\./, /^menue-/, /^ma-tutorial$/, /^ma-kopf/, /^ma-tabbar$/, /^lade\./, /^herkunft\./,
   /^datei-vorschau/, /^pdf-seiten/, /^josan-/, /^dispoteam\.kopf/, /^start\.push-einladung/];
 
 export function ankerZaehlt(anker) {

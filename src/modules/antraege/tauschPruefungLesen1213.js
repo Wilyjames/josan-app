@@ -6,6 +6,7 @@
 //  Les deux gardes du magasin (Zusage du collègue, Genehmigen) passent par ici ; clé AUS → null, sans rien lire.
 // ============================================================
 import { sGet, sGetStand } from "../../lib/storage.js";
+import { medizinVorab } from "../verwaltung/medizinUrteil.js";
 import { schichtLage } from "../../data/schichtTor.js";
 import { tauschPruefungAn, tauschSchichtLesen, tauschPruefen, zusageFehler, genehmigenFehler } from "./tauschPruefung1213.js";
 
@@ -32,12 +33,14 @@ export async function tauschPruefungDaten(antrag, { leser = STANDARD_LESER } = {
     stammdaten: stammdaten && typeof stammdaten === "object" ? stammdaten : null,
     maFunktionen: verwaltung && verwaltung.maFunktionen && typeof verwaltung.maFunktionen === "object" ? verwaltung.maFunktionen : null,
     qualis: Array.isArray(qualis) ? qualis : null, abwesenheiten: Array.isArray(abwesenheiten) ? abwesenheiten : null,
+    dokumente: verwaltung && Array.isArray(verwaltung.dokumentTypen) ? { dokumentTypen: verwaltung.dokumentTypen, maDokumente: verwaltung.maDokumente || [] } : null,
   };
 }
 
 /** Le verdict complet pour un Tausch ; `bestaetigt` = { von } quand l'Einweisung est confirmée. */
 export async function tauschPruefungLaden(antrag, { bestaetigt = null, leser = STANDARD_LESER } = {}) {
-  return tauschPruefen({ antrag: antrag || {}, ...(await tauschPruefungDaten(antrag, { leser })), bestaetigt });
+  const daten = await tauschPruefungDaten(antrag, { leser });
+  return medizinVorab(() => tauschPruefen({ antrag: antrag || {}, ...daten, bestaetigt }));   // 23.12 : qui ne lit pas les pièces médicales attend le oui / non du serveur
 }
 
 /** Garde de la Zusage (« ja ») du collègue : le refus (a)/(b), ou null. AUS : null sans rien lire. */

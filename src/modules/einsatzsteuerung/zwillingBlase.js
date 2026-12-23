@@ -20,7 +20,7 @@
 //  La bulle est un objet simple ({tag, kaesten, d, seit, zahl}) : la photo
 //  d'armement (`seit`) est faite de chaînes, elle se sérialise telle quelle.
 // ============================================================
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react"; import { blaseAusrichten } from "./zwillingAbschluss1223.js";
 
 export const ZWILLING_SPEICHER = "josan:zwillingBlase";
 
@@ -61,6 +61,12 @@ const abonnieren = (f) => { hoerer.add(f); return () => { hoerer.delete(f); }; }
 export function useZwillingBlase() {
   const wert = useSyncExternalStore(abonnieren, zwillingBlaseLesen, zwillingBlaseLesen);
   return [wert, zwillingBlaseSetzen];
+}
+
+/** Les positions ont bougé (un Kasten effacé ou copié) : le Zwilling suit les siens. */
+export function zwillingBlaseNachruecken(week) {
+  const alt = zwillingBlaseLesen(), neu = blaseAusrichten(alt, week);
+  if (neu !== alt) zwillingBlaseSetzen(neu);
 }
 
 /** Pour les bancs : oublie la copie en mémoire (relit le stockage). */

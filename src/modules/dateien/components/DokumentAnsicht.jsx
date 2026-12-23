@@ -116,7 +116,7 @@ import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/origina
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../../ln/lnOrdre.js";   /* LN-ORDRE W5 (12.11) */ import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
-import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js"; import { usePadEscape } from "../../../components/padEscape.js";
+import MehrZumDokument from "../einfacheAnsicht.jsx"; import { gesteMeldung } from "../../../lib/unterwegs-mappe.js"; import { unterschriftSpeichernAusfuehren } from "../../../lib/dokument/unterschriftSpeichern.js"; import { werWort } from "../../datencenter/hausWorte.js"; import { usePadEscape } from "../../../components/padEscape.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -322,10 +322,10 @@ export default function DokumentAnsicht({
   //  serait un geste mort.
   // ============================================================
   kundenDirekt = null,
-  onSchliessen, toast,
+  onSchliessen, toast, einfach = false,   // MA-2 : der Mitarbeiter, die Büroblöcke zu (einfacheAnsicht.jsx)
 }) {
   const ein = useEinDokument(dokumentVomHost && dokumentVomHost.id, dokumentVomHost); const dokument = vomServer(ein) ? ein.dokument : dokumentVomHost; const kette = useVolleVersionsKette(vomServer(ein) ? ein.kette : ketteVomHost, dokument && (dokument.wurzel || dokument.id)); const [laeuft, setLaeuft] = useState(false);   // EXT-28 D2 : en tables, la fiche et sa chaîne du serveur ; sinon (kv, dual) ce que l'hôte passe. K3-DOK-KETTE : et le crochet la complète de l'archive, comme MaDokument.jsx:133 — sans lui, `tables` + passage d'auslagerung montrait 1 version pour une chaîne de 5 (bévue D, #43 6534642391)
-  const [refusText, setRefusText] = useState("");
+  const [refusText, setRefusText] = useState(""); const [mehr, setMehr] = useState(false);
   // Wortlaut 510 — le motif du geste « In der App unterschreiben » quand une
   // porte refuse : sous le bouton, en une phrase. `""` = rien à dire.
   const [meinRefus, setMeinRefus] = useState("");
@@ -520,7 +520,7 @@ export default function DokumentAnsicht({
     if (!digital.length) return { zone: null, text: tt("Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.") };
     if (!offenZonen.length) return { zone: null, text: tt("Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.") };
     const meineZeilen = stand.zonen.filter((z) => z.recht && z.recht.art === RECHT_ART.ZEILE && gleicherName(z.recht.name, akteur));
-    if (meineZeilen.length && meineZeilen.every((z) => z.unterschrift)) {
+    if (meineZeilen.every((z) => z.unterschrift) && (meineZeilen.length || stand.zonen.some((z) => z.unterschrift && gleicherName(z.unterschrift.name, akteur)))) {   // MA-2 : aussi signé par sa fonction (la SA sur la Checkliste)
       return { zone: null, text: tt("Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.") };
     }
     const eigene = offenZonen.find((z) => z.recht && z.recht.art === RECHT_ART.ZEILE && gleicherName(z.recht.name, akteur))
@@ -551,7 +551,7 @@ export default function DokumentAnsicht({
   // ------------------------------------------------------------
   const bauue = bauueberwacherStand(stand.zonen);
   const bauueGrund = !bauue.zone ? tt(BAUUEBERWACHER_TEXT.keineZone)
-    : bauue.unterschrift ? `${tt(BAUUEBERWACHER_TEXT.schonUnterschrieben)}: ${unterschriftZeile(bauue.unterschrift)}` : "";
+    : bauue.unterschrift ? `${tt(BAUUEBERWACHER_TEXT.schonUnterschrieben)}: ${unterschriftZeile(bauue.unterschrift)}` : ""; const meinVorab = einfach && typeof onUnterschreiben === "function" ? meineZone() : null;   // MA-2 : « déjà signé » se lit avant le geste
   const bauueFelderWerte = (felder, angaben) => {
     const out = {};
     for (const f of Array.isArray(felder) ? felder : []) { const v = clean(angaben && angaben[f]); if (v) out[f] = v; }
@@ -993,7 +993,7 @@ export default function DokumentAnsicht({
   const abschnitte = G.abschnitte || []; /* V-C2-3 (M10-C2, 04.12) : UN SEUL geste plein — l étape SUIVANTE du chemin (libérer → signer en app, puis par le Bauüberwacher → reconnaître la pièce signée → envoyer) : le premier là ET ouvrable, sinon le premier là ; les autres en contour */ const PLEIN = [["freigeben", freigabeOffen && !freigabe, !laeuft && kannFreigeben], ["unterschreiben", typeof onUnterschreiben === "function", !laeuft && !signSperre], ["bauue", !!kundenDirekt, !laeuft], ["anerkennen", darfSchreiben && hatRueckgabe && d.zustand !== Z_UNTERSCHRIEBEN && (!fix || !uebergangPruefen(d.zustand, Z_UNTERSCHRIEBEN, d)), !laeuft], ["appSenden", !!(onAppSenden && darfSenden), !laeuft && !sperre && gewaehlt.length > 0]].filter(([, da]) => da); const plein = (PLEIN.find(([, , offen]) => offen) || PLEIN[0] || [])[0]; const knopf = (k) => (plein === k ? "btn-prim" : "btn-ghost"); const ik = (name) => <LinienIcon name={name} size={18} className="dka-ik" />;
 
   return (
-    <div className="dka" data-testid="dokument-ansicht" data-anker="dokument.schirm">
+    <div className="dka" data-testid="dokument-ansicht" data-anker="dokument.schirm" data-einfach={einfach ? (mehr ? "auf" : "zu") : undefined}>
       <div className="dka-kopf" data-anker="dokument.kopf">
         <div className="dka-titel">
           <b>{tt(G.titel)}</b>
@@ -1058,7 +1058,7 @@ export default function DokumentAnsicht({
       {(typeof onUnterschreiben === "function" || kundenDirekt) &&
         <div className="dka-akt dka-unterschrift-leiste" data-anker="dokument.unterschrift-leiste">
           {typeof onUnterschreiben === "function" &&
-            <button className={knopf("unterschreiben")} disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
+            <button className={meinVorab && !meinVorab.zone ? "btn-ghost" : knopf("unterschreiben")} disabled={laeuft || !!signSperre} onClick={inDerAppUnterschreiben}
               title={signSperre || tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
               data-anker="dokument.pdf-ansicht.unterschreiben">{ik("unterschrift")}{tt("In der App unterschreiben")}</button>}
           {kundenDirekt &&
@@ -1067,8 +1067,8 @@ export default function DokumentAnsicht({
               data-anker="dokument.pdf-ansicht.bauueberwacher"
               data-stand={!bauue.zone ? "keine-zone" : bauue.unterschrift ? "unterschrieben" : "offen"}>
               {ik("unterschrift")}{tt(BAUUEBERWACHER_TEXT.geste)}</button>}
-          {meinRefus &&
-            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus}</p>}
+          {(meinRefus || (meinVorab && meinVorab.text)) &&
+            <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus || meinVorab.text}</p>}
           {kundenDirekt && (bauueRefus || bauueGrund) &&
             <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.bauueberwacher-grund">{bauueRefus || bauueGrund}</p>}
         </div>}
@@ -1189,7 +1189,7 @@ export default function DokumentAnsicht({
           vient de `dokumentDimensionen`, composée de CLÉS que `tt()` traduit —
           l'écran ne l'écrit pas.
           ============================================================ */}
-      {dimensionen &&
+      <MehrZumDokument einfach={einfach} mehr={mehr} setMehr={setMehr} tt={tt} />{dimensionen &&
         <section className="dka-block" data-anker="dokument.dimensionen" data-testid="dka-dimensionen">
           <h4>{tt("Lage dieses Dokuments")}</h4>
           <p className="dka-e-label" data-testid="dka-synthese-satz">

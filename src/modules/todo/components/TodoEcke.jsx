@@ -288,7 +288,7 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, period
       <div className="kf-item-z koo-wrap no-print">
         {(f.anlagen || []).map((a) => (
           <span key={a.dateiId} className="kf-chip grau">📎 {a.dateiName}
-            <button className="linkbtn" title={tt("Anhang entfernen")}
+            <button aria-label={tt("Anhang entfernen")} className="linkbtn" title={tt("Anhang entfernen")}
               onClick={() => patch({ anlagen: (f.anlagen || []).filter((x) => x.dateiId !== a.dateiId) })}> ✕</button>
           </span>
         ))}

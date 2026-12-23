@@ -5,9 +5,9 @@
 // ============================================================
 import { useMemo } from "react";
 import { heuteIso } from "../../../lib/dates.js";
-import { lagerInventar, materialVerlauf, offeneRueckgaben } from "../../material/logic.js";
+import { keinMaterialAusgang, lagerInventar, materialEngpass, materialVerlauf, offeneRueckgaben } from "../../material/logic.js";
 import { modulVerhaltenAn } from "./schalter.js";
-import { materialBefund } from "./materialZwilling.js";
+import { materialBefund } from "./materialZwilling.js"; import { infoAn } from "./ressourcenInfo1223.js";
 import { planSchichten } from "./UnterkunftZwilling.jsx";
 import ZwillingBefund from "./ZwillingBefund.jsx";
 
@@ -20,7 +20,8 @@ export default function MaterialZwillingPanel({ mat, weeks, nurRueckgaben = fals
     let inventar, rueckgaben;
     try { inventar = nurRueckgaben ? [] : lagerInventar(mat.inventar, materialVerlauf(w, { inventar: mat.inventar, bewegungen, rueckgaben: mat.rueckgaben || [] }), { bewegungen, verbrauch: mat.verbrauch || null }); } catch { inventar = null; }
     try { rueckgaben = offeneRueckgaben(mat.inventar, bewegungen, w, new Date(), mat.rueckgaben || []); } catch { rueckgaben = null; }
-    return { inventar, rueckgaben, bewegungen, schichten: planSchichten(w), heute: heute || heuteIso(), nurRueckgaben, zuSeg };
+    let engpass = null; if (infoAn() && !nurRueckgaben) try { const plan = materialVerlauf(w), tag = heute || heuteIso(); engpass = materialEngpass(mat.inventar, bewegungen, w).map((e) => ({ ...e, abTag: plan.filter((v) => String(v.dateIso || "").slice(0, 10) >= tag && v.baustelle === e.baustelle && [e.name, ...(e.planNamen || [])].includes(v.name) && !keinMaterialAusgang(v.dayStatus)).map((v) => v.dateIso.slice(0, 10)).sort()[0] || "" })); } catch { /* der Engpass zeigt sich selbst auf dem Schirm */ }   // ressourcen:info_1223 : welche Baustelle, ab wann
+    return { engpass, inventar, rueckgaben, bewegungen, schichten: planSchichten(w), heute: heute || heuteIso(), nurRueckgaben, zuSeg };
   }, [ein, mat, weeks, nurRueckgaben, zuSeg, heute]);
   if (!daten) return null;
   return <ZwillingBefund an rechne={rechne} daten={daten} ueber={nurRueckgaben ? "Zwilling · Rückgaben" : "Zwilling · Material"} anker="zwilling.material" />;

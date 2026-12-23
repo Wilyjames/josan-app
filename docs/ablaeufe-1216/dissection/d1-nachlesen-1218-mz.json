@@ -193,17 +193,17 @@
     [
      1,
      72,
-     "« Änderung beantragen » du MA sur un Urlaub genehmigt (clé aenderung_nach_genehmigung, jamais en nurLesen) : storno ou kürzen dans la période, motif obligatoire, erreurs montrées après saisie (CONFORT 7), porte abwesenheitAenderungTor.aenderungBeantragen ; demande ouverte et refus avec motif affichés. Écriture : aenderung sur la ligne de l'Antrag."
+     "« Änderung beantragen » du MA sur un Urlaub genehmigt (clé aenderung_nach_genehmigung, jamais en nurLesen) : storno ou kürzen dans la période, motif obligatoire, erreurs montrées après saisie (CONFORT 7), porte abwesenheitAenderungTor.aenderungBeantragen ; demande ouverte et refus avec motif affichés. Écriture : aenderung sur la ligne de l'Antrag. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/abwesenheit/components/UrlaubAenderungen.jsx": {
-   "lignes": 78,
+   "lignes": 84,
    "tranches": [
     [
      1,
-     78,
-     "Bureau (monté par AbwesenheitenView — paie : B, non ouvert) : liste des Änderungen ouvertes, Annehmen/Ablehnen (motif obligatoire) par abwesenheitAenderungTor.aenderungEntscheiden avec la Wirkung de solde (wirkung.js urlaubAenderungWirkung) ; garde ref contre le double clic (M10-B4) ; toast du solde après la décision. Écritures : Antrag + Urlaubskonto."
+     84,
+     "Bureau (monté par AbwesenheitenView — paie : B, non ouvert) : liste des Änderungen ouvertes, Annehmen/Ablehnen (motif obligatoire) par abwesenheitAenderungTor.aenderungEntscheiden avec la Wirkung de solde (wirkung.js urlaubAenderungWirkung) ; garde ref contre le double clic (M10-B4) ; toast du solde après la décision. Écritures : Antrag + Urlaubskonto. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -328,7 +328,7 @@
     [
      1,
      60,
-     "Übersicht des absences (n°103), logique pure : imports (dates, KATEGORIE_VORRANG de lohn/nachweis.js — appel seulement, fichier de paie non ouvert, paie : B ; adapter du Zeitbefund ; urlaubstageListe ; csvFeld ; luSchalter ; zfMineurs), kalendertage (jours calendaires), periodenStatus via antragDecktTag (une seule écriture de l'encadrement)."
+     "Übersicht des absences (n°103), logique pure : imports (dates, KATEGORIE_VORRANG de lohn/nachweis.js — appel seulement, fichier de paie non ouvert, paie : B ; adapter du Zeitbefund ; urlaubstageListe ; csvFeld ; luSchalter ; zfMineurs), kalendertage (jours calendaires), periodenStatus via antragDecktTag (une seule écriture de l'encadrement). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
@@ -348,7 +348,7 @@
     [
      313,
      534,
-     "n°112 : étages de relance AU (3/7/14 jours), escalade verwaltung+lohn, clôture 30 jours après la fin (« AU nie erhalten », ligne gardée) ; krankOhneAU (jours de calendrier Berlin via berlinTageDiff, S089-7) ; auMahnungen (ids au-fehlt:<id>:<étage>[:rôle], ma:<maId> par nom, soll pour le balayage)."
+     "n°112 : étages de relance AU (3/7/14 jours), escalade verwaltung+lohn, clôture 30 jours après la fin (« AU nie erhalten », ligne gardée) ; krankOhneAU (jours de calendrier Berlin via berlinTageDiff, S089-7) ; auMahnungen (ids au-fehlt:<id>:<étage>[:rôle], ma:<maId> par nom, soll pour le balayage). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      535,
@@ -433,12 +433,12 @@
    ]
   },
   "src/modules/abwesenheit/resturlaub.js": {
-   "lignes": 33,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     33,
-     "Colonne Resturlaub (QCM ABW.1) : droit = vue urlaubverw du profil (aucun droit neuf) ; resturlaubJeName réutilise belegteTageAusFakten et urlaubRestAnzeige de la Verwaltung (Anspruch fixe sous la règle), fériés du compte. Lecture seule, profil verwaltung."
+     34,
+     "Colonne Resturlaub (QCM ABW.1) : droit = vue urlaubverw du profil (aucun droit neuf) ; resturlaubJeName réutilise belegteTageAusFakten et urlaubRestAnzeige de la Verwaltung (Anspruch fixe sous la règle), fériés du compte. Lecture seule, profil verwaltung. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -463,7 +463,7 @@
     [
      1,
      35,
-     "Sources de recherche du module (ModulSuche) : quatre familles depuis la liste déjà calculée (urlaub, krank, abwesend, nichtVerfuegbar), clé de ligne abw:<fam>:<antragId|name|von>, dates allemandes ; rien de neuf lu, rien écrit."
+     "Sources de recherche du module (ModulSuche) : quatre familles depuis la liste déjà calculée (urlaub, krank, abwesend, nichtVerfuegbar), clé de ligne abw:<fam>:<antragId|name|von>, dates allemandes ; rien de neuf lu, rien écrit. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -488,7 +488,7 @@
     [
      1,
      80,
-     "Aperçu avant accord (18-H2) : bezahltNichtVomKonto, urlaubGenehmigungVorschau (mêmes jours ouvrés, déjà réservés, fériés, borne d'année que urlaubVerbuchen ; Rest vorher/nachher, dans le négatif, sans compte, déjà réservé), vorschauZeile et genehmigungDetails (texte selon istUrlaubAnrechenbar). Pur."
+     "Aperçu avant accord (18-H2) : bezahltNichtVomKonto, urlaubGenehmigungVorschau (mêmes jours ouvrés, déjà réservés, fériés, borne d'année que urlaubVerbuchen ; Rest vorher/nachher, dans le négatif, sans compte, déjà réservé), vorschauZeile et genehmigungDetails (texte selon istUrlaubAnrechenbar). Pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      81,
@@ -548,7 +548,7 @@
    ]
   },
   "src/modules/abwesenheit/wirkung.js": {
-   "lignes": 335,
+   "lignes": 345,
    "tranches": [
     [
      1,
@@ -562,13 +562,13 @@
     ],
     [
      183,
-     265,
-     "urlaubStornoWirkung (urlaubStornieren, satz du résultat) et urlaubAenderungWirkung (storno puis nouvelle réservation, delta) ; maNachricht (message dans state:msgs, langue du MA, téléphone/Büro/décision, motif sur Rückfrage/Storno, expéditeur jamais une adresse) ; nachrichtEinfuegen sans doublon."
+     274,
+     "urlaubStornoWirkung (urlaubStornieren, satz du résultat) et urlaubAenderungWirkung (storno puis nouvelle réservation, delta) ; maNachricht (message dans state:msgs, langue du MA, téléphone/Büro/décision, motif sur Rückfrage/Storno, expéditeur jamais une adresse) ; nachrichtEinfuegen sans doublon. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     266,
-     335,
-     "abwesenheitUebergang (an/ab de genehmigt) ; abwesenheitWirkung : selon le passage, Urlaub verbucht/storniert, Krank im Urlaub + Schichten, Krank zurück ; suite Nachmeldung/Reklamation (zeitMeldung/folge.js) ; message au MA (nachrichtSicher) + cloche ma:<id> antrag_entschieden ; feiertageFuerKonto (années du compte)."
+     275,
+     345,
+     "abwesenheitUebergang (an/ab de genehmigt) ; abwesenheitWirkung : selon le passage, Urlaub verbucht/storniert, Krank im Urlaub + Schichten, Krank zurück ; suite Nachmeldung/Reklamation (zeitMeldung/folge.js) ; message au MA (nachrichtSicher) + cloche ma:<id> antrag_entschieden ; feiertageFuerKonto (années du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -748,17 +748,17 @@
    ]
   },
   "src/modules/bestaetigung/zellnameFiche.js": {
-   "lignes": 101,
+   "lignes": 120,
    "tranches": [
     [
      1,
-     36,
-     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel."
+     54,
+     "CONF2-2 (clé bestaetigung:zellname_fiche_1121, AUS) : cellule au maId dont le nom diffère de la fiche → écriture sous wKey(tag, nom de la fiche) ; l'en-tête cite un nom d'exemple dans un commentaire ; ficheSchluessel. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule."
     ],
     [
-     37,
-     101,
-     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais."
+     55,
+     120,
+     "ficheNameVon (compte qui répond pour lui, sinon app:stammdaten), ficheFelder, zellEintrag et mitFicheEintrag (fusion cellule + fiche, Schicht par Schicht la réponse la plus récente, à égalité la cellule). Lecture seule, ne lève jamais. · Nachgelesen 23.12 (Diff seit 3ad4ba9ac80): TEMPO 1223 : pendant un passage (ficheLauf, posé par weekEinsaetze, code d'un seul tenant), ficheKeys relève une seule fois par carte les clés zelleFiche, dans le même ordre ; hors passage, Object.keys comme avant ; sans aucune clé, mitFicheEintrag rend la base. Lecture seule."
     ]
    ]
   },
@@ -833,17 +833,17 @@
     [
      1,
      140,
-     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht."
+     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
      330,
-     "Gestes : setze → befehl durchfuehrungAbschliessen (planRef, maId par nom, droits, garde contre la ligne déjà en cours), avertissement si la cloche Krankmeldung est tombée ; nicht durchgeführt (motif de liste, boîte qui dit « nicht vergütet ») ; Feststellung zurücknehmen (motif obligatoire) ; alle bestätigen (mois clos sautés et dits). Écriture : state:durchfuehrung par le befehl."
+     "Gestes : setze → befehl durchfuehrungAbschliessen (planRef, maId par nom, droits, garde contre la ligne déjà en cours), avertissement si la cloche Krankmeldung est tombée ; nicht durchgeführt (motif de liste, boîte qui dit « nicht vergütet ») ; Feststellung zurücknehmen (motif obligatoire) ; alle bestätigen (mois clos sautés et dits). Écriture : state:durchfuehrung par le befehl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      331,
      560,
-     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen »."
+     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      561,
@@ -868,12 +868,12 @@
     [
      331,
      500,
-     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir)."
+     "Klärung vers l'Einsatzleitung (LN-Management), trace Verlauf, rendu des cartes par Schicht (personnes, statut, prévu/réel, contradictions check-in), droit de geste (darf, pas de mois clos, pas d'avenir). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      501,
      751,
-     "Saisie des Ist-Zeiten (HH:MM, durée 0 refusée, > 14 Std. confirmée, correction motivée en mois clos, marque st recalculée par istMarkeNachKorrektur, cloche d'Ist) → setIst (state:ist) ; Präsenz anwesend/abwesend avec motif → state:anwesen + trace ; clé durchfuehrung.abschluss_pruefung (séparateur « . », sans === true) : pruefungGilt."
+     "Saisie des Ist-Zeiten (HH:MM, durée 0 refusée, > 14 Std. confirmée, correction motivée en mois clos, marque st recalculée par istMarkeNachKorrektur, cloche d'Ist) → setIst (state:ist) ; Präsenz anwesend/abwesend avec motif → state:anwesen + trace ; clé durchfuehrung.abschluss_pruefung (séparateur « . », sans === true) : pruefungGilt. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -963,12 +963,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/components/PlanungsPanel.jsx": {
-   "lignes": 795,
+   "lignes": 808,
    "tranches": [
     [
      1,
      63,
-     "En-tête (n'écrit rien, pose au clic par onUebernehmen), imports planung/assistent/zwillingRegler r36 et medizinUrteil, SATZ_FEHLT, tagText (T12:00 local), schluessel bi|pi|d, isoAus. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture."
+     "En-tête (n'écrit rien, pose au clic par onUebernehmen), imports planung/assistent/zwillingRegler r36 et medizinUrteil, SATZ_FEHLT, tagText (T12:00 local), schluessel bi|pi|d, isoAus. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
@@ -977,13 +977,18 @@
     ],
     [
      149,
-     345,
-     "Logique : liste Zu tun + abgelehnteDerWoche, attente du serveur médical (medizinVerdeckt/medizinVorab), uebernehmen/zuruecknehmen/ersetzen par la porte ; alleUebernehmen enchaîne sans s'arrêter au premier refus ; useEffect sans dépendances réenregistre onZwillingBereit à chaque rendu ; relaisSchicken via auftragAusfuehren puis relaisStellen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture."
+     349,
+     "Logique : liste Zu tun + abgelehnteDerWoche, attente du serveur médical (medizinVerdeckt/medizinVorab), uebernehmen/zuruecknehmen/ersetzen par la porte ; alleUebernehmen enchaîne sans s'arrêter au premier refus ; useEffect sans dépendances réenregistre onZwillingBereit à chaque rendu ; relaisSchicken via auftragAusfuehren puis relaisStellen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     346,
-     795,
-     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture."
+     350,
+     649,
+     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     650,
+     808,
+     "Rendu : tiroir téléphone, champ phrase (Lot H) et Kasten anlegen, onglets Zu tun / Vorschlag / Vergleich / Einstellungen, filtres et chips frei, r36 (LueckeStunden, VorschlagWirkung), adresses, matrice, Verantwortung ; pas de <select>, gestes absents ou désactivés en nurLesen. · Nachgelesen 21.12 (Diff seit 3759a68df1): fix:planungspanel_1218 (f79f50541d, d697906225, 57b8c556cc ; AUS : rien) : ① « Alle übernehmen » passe par alleBisZumErstenNein (planungsPanel1218.js) — s'arrête au premier refus de onUebernehmen, état alleStopp, ligne role=status « Angehalten … Nicht eingetragen … » (data-anker planung.alle-gestoppt) ; ② la porte du Zwilling (onZwillingBereit) s'enregistre une fois au montage et lit le dernier état par useRef (zwAktuell) au lieu d'être reposée à chaque rendu ; ③ satzHoeren : le panneau déjà monté reprend la phrase que l'Assistent dépose (satzAbholen, postNeu, setSatz, tiroir ouvert). concept l.250 (5ecefc1f52, concept:v2_tausch_verlauf_1220, AUS : null) : tauschVerlaufDazu() rendu en bas du panneau ; fix:wochenplan_assistent_oben_1220 (05450dae4e, AUS : le rendu d'hier) : AN, le panneau entre dans AssistentOben (portail sous la barre des jours au téléphone), la carte Tausch reste hors de la ligne. Les écritures restent celles des portes de l'hôte (onUebernehmen, onZuruecknehmen, onKastenAnlegen) : aucun nouvel appel d'écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1003,27 +1008,27 @@
     [
      1,
      44,
-     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur)."
+     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
      105,
-     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen."
+     "COL/SANFT/fristKlasse, uhr/kurzTag sans timeZone explicite (heure de l'hôte, pas Europe/Berlin forcé), dauer en « Std. »/« Min. », useBreit (≥1200), Ring ; CheckinKnopf : seule écriture de l'écran, par checkinAusfuehren, absent en nurLesen. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      106,
      258,
-     "Cartes HeldSchicht, HeldFrei, AushaengeKarte (+useAushaengeOffen), AufgabenKarte (squelette tant que non lu), ZurUnterschriftKarte : gestes passés par l'hôte, boutons absents en nurLesen, aucune écriture propre."
+     "Cartes HeldSchicht, HeldFrei, AushaengeKarte (+useAushaengeOffen), AufgabenKarte (squelette tant que non lu), ZurUnterschriftKarte : gestes passés par l'hôte, boutons absents en nurLesen, aucune écriture propre. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      259,
      433,
-     "kontaktZeile, massnahmeZeile, materialZeile (compte « davon bei dir » sur les postes attendus), PanelInhalt, Sheet, AllesZurSchichtKarte, WocheKarte (code Baustelle à 3 chiffres), NeuInTeamKarte ; lecture seule."
+     "kontaktZeile, massnahmeZeile, materialZeile (compte « davon bei dir » sur les postes attendus), PanelInhalt, Sheet, AllesZurSchichtKarte, WocheKarte (code Baustelle à 3 chiffres), NeuInTeamKarte ; lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      434,
      542,
-     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte."
+     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1033,7 +1038,7 @@
     [
      1,
      98,
-     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte."
+     "Porte Heute avec repli alt : construit basis/naechste/josanHinweis, deineLageSetzen, UnterwegsLeiste ; Kopf, demoSaatKette et palettePastille statiques ; aucune écriture hors des portes de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1058,12 +1063,12 @@
    ]
   },
   "src/modules/ma-profil/nachweisStand.js": {
-   "lignes": 99,
+   "lignes": 109,
    "tranches": [
     [
      1,
-     99,
-     "Verdict nachweisPruefung lu de la Verwaltung, qualisDateiNachgereicht, clé ma:nachreichen_unklar_1130, dateiNachreichenMoeglich et nachreichenZiel ; calcul pur, aucune écriture."
+     109,
+     "Verdict nachweisPruefung lu de la Verwaltung, qualisDateiNachgereicht, clé ma:nachreichen_unklar_1130, dateiNachreichenMoeglich et nachreichenZiel ; calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1073,7 +1078,7 @@
     [
      1,
      157,
-     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width."
+     "Feuille PROFIL_STIL en chaîne (classes mx-prof-*, .mx-plak nowrap, grille 4+3 sous 390, bascule sombre fp1208) : jetons seulement, aucun hex/rgba ; les px n'apparaissent que dans les commentaires et les @container/max-width. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1098,12 +1103,12 @@
    ]
   },
   "src/modules/ma-suche/MaC2Suche.jsx": {
-   "lignes": 90,
+   "lignes": 92,
    "tranches": [
     [
      1,
-     90,
-     "Feuille de recherche de la palette (maSuchTreffer) : flèches ↑/↓, Entrée, Échap, useRueckTaste, useMaterial ; aucune écriture, lecture seule des sources passées par l'hôte."
+     92,
+     "Feuille de recherche de la palette (maSuchTreffer) : flèches ↑/↓, Entrée, Échap, useRueckTaste, useMaterial ; aucune écriture, lecture seule des sources passées par l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

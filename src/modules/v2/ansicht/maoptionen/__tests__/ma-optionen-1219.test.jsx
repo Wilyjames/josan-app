@@ -7,6 +7,7 @@
 //  ④ gardes : aucun motif d'absence affiché, pas de <select>, pas de px hors 1px, cibles ≥ 2.75rem, aucune écriture ;
 //    hôte V2TerrainMa.jsx sans ligne ajoutée (2 lignes complétées), MaHeute.jsx et App.jsx : aucun commit du lot ne les touche (base calculée).
 // ============================================================
+import { MA1_HEUTE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -14,7 +15,7 @@ import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../../../lib/schalterKarte.js";
-import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js";
+import { V2_MA_OPTIONEN, maOptionenAn } from "../schalter.js"; import { automatikHeute } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";
 import { maOptionen, maOptionenDazu, MaOptionenKarte, ANTRAG_TAB, MAO_CSS } from "../MaOptionen.jsx";
 import { V2_ECRAN_TERRAIN } from "../../terrain/schalter.js";
 import { v2TerrainHeld, V2TerrainMa } from "../../terrain/V2TerrainMa.jsx";
@@ -167,13 +168,26 @@ describe("concept 10.5 · ④ gardes", () => {
     // et du Lesejournal (ohneReiterEmoji), ceux des Wege (vorParcours), et la PREMIÈRE écriture de l'appel « Übernehmen » (93bdd43fbc9,
     // complétée par 432967d09ab : `wocheFertig` en plus). Un seul mot hors de ces listes → l'écart reste, ou l'aide lève : NON PROUVÉ.
     const HAND_ERST = HAND_APP.auf.replace("wocheFertig:props.wocheFertig,", "");
-    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, git("show", `${rev}:${A}`)).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
+    // 23.12 (réunion « app entière ») : LISTE FERMÉE des écritures PROVISOIRES d'App.jsx, faites par un commit et défaites par le suivant du même
+    // lot, mot pour mot [provisoire, avant]. Une révision en porte une fois ou aucune ; la tête n'en porte aucune (vérifié). Un mot de plus reste un écart.
+    const ZWISCHEN = [
+      ['<div key={vi} className="fns">→ {tt(v.text)}</div>', '<div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>'],   // Anträge f45b04402ab → 049bdae7342
+      ['color:"var(--tx-muted)"}}> {tt("· noch keine Rechnung zu den', 'color:"#8894A2"}}> {tt("· noch keine Rechnung zu den'],   // CSS-BUERO ae1f0fa9d84 → e8082671003
+      ['result?.delivery==="nicht_gesendet_testadresse"?tt("Konto angelegt, keine E-Mail gesendet (Test-Adresse)"):tt("Einladung gesendet"));   /* P6 23.12 */', 'tt("Einladung gesendet"));'],   // P6 0b99c101d6e → ed85b34fd10
+      ['e&&["mail_versand","ms_versand","mail_unklar"].includes(e.grund)?"err":"warn"', '"warn"'],   // P6, les mêmes
+      ['lnRecMitInhalt, lnSchichtBeendet } from', 'lnRecMitInhalt } from'],   // S5-LAGE 7827dea1bdf → e80f86c92b1 (l'import à part, dans LN_APP)
+      ['onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole,menu:allow}))}', 'onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}'],   // A5 lot 3 2c55740f8b4 → lot 6 71a14393ef4 (l'appel complet est dans A5_APP)
+      ['if(!automatik||nurLesen||!week||!week.tag||best.laedt)return;', 'if(nurLesen||!week||!week.tag||best.laedt)return;if(!automatik)return;'],   // C4-ABNAHME-3 83d8378b484 → 3d8cdf88660 : la même garde, déplacée ; l'écriture finale est dans vorAutomatik
+    ];
+    for (const [neu] of ZWISCHEN) expect(git("show", "HEAD:src/legacy/App.jsx").includes(neu), `écriture provisoire encore dans la tête : ${neu.slice(0, 60)}`).toBe(false);
+    const ohneZwischen = (q) => ZWISCHEN.reduce((s, [neu, alt]) => { const x = s.split(neu); if (x.length > 2) throw new Error(`écriture provisoire trouvée ${x.length - 1} fois : ${neu.slice(0, 60)}`); return x.join(alt); }, q);
+    const ohneBekannt = (rev) => { const A = "src/legacy/App.jsx", t = ohneP7Vorhandene(A, ohneZwischen(git("show", `${rev}:${A}`))).replace(HAND_ERST, () => HAND_APP.auf);   // P7-LOHN 23.12 : sa liste fermée, à part
      
       return ohneReiterEmoji(t.includes(PARCOURS_KOMPLEMENTE[A][0][0]) ? vorParcours(A, t, { p7: false }) : t, A); };
     // 22.12 (K8, planspiel:ville_terrain_1222, AUS : DeinStandKette ne lit pas `offen`) : LE complément de MaHeute.jsx, mot pour mot ; un autre mot → l'écart reste.
     const MA_OFFEN = [[" offen={{ liste, gelesen }} /> : null;", " /> : null;"],
       [" ; `offen` (planspiel:ville_terrain_1222) : la même liste que « Noch offen », lue seulement clé AN", ""]];
-    const maOhne = (rev) => MA_OFFEN.reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`));
+    const maOhne = (rev) => [...MA1_HEUTE_PAARE /* MA-1 23.12, mot pour mot */, ...MA_OFFEN].reduce((t, [neu, alt]) => { const x = t.split(neu); return x.length === 2 ? x.join(alt) : t; }, git("show", `${rev}:src/modules/ma-design/MaHeute.jsx`));
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté

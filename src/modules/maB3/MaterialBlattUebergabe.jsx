@@ -10,7 +10,7 @@
 //  Règles : materialUebergabe.js. Bancs : src/__tests__/fix-tank/material-uebergabe-blatt.test.jsx,
 //  scripts/fix-tank/material-uebergabe.cjs (navigateur).
 // ============================================================
-import { useRef, useState } from "react";
+import { wortOderWartet, WARTET_TEXT } from "../../lib/ehrlicheRueckmeldung.js"; import { useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import { uid } from "../../lib/format.js";
 import { prepFile, saveFile } from "../../lib/files.js";
@@ -57,9 +57,9 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
       if (foto) { const g = fotoIdRef.current; fotoId = g && g.foto === foto ? g.id : "matan-" + uid(); fotoIdRef.current = { foto, id: fotoId }; await saveFile(fotoId, foto); }
       await onBestaetigen(b.id, maName, { zustand, notiz: grund.trim(), maengel: maengel.trim(), fotoId, fotoName: foto ? foto.name : null,
         annahme: UEB_ARTEN[art], ...(art === "teil" ? { mengeErhalten: n } : {}) });
-      toast && toast(art === "voll" ? tt("Empfang bestätigt — alles angenommen ✓")
+      toast && toast(wortOderWartet(art === "voll" ? tt("Empfang bestätigt — alles angenommen ✓")
         : art === "teil" ? (strittigAuf ? `${tt("Teilannahme bestätigen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}` : tt("Teilannahme dokumentiert — der Rest geht zurück ✓"))
-          : (strittigAuf ? `${tt("Ablehnen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}` : tt("Ablehnung dokumentiert — Material geht zurück")));
+          : (strittigAuf ? `${tt("Ablehnen")} ✓ · ${tt("Ausgabe in Prüfung")}: ${strittigAuf}` : tt("Ablehnung dokumentiert — Material geht zurück")), "state:material", tt(WARTET_TEXT)));
       onClose && onClose();
       onFertig && onFertig(art);   // V-17 (ba-01) : l'hôte remet la page à l'endroit utile (plus de saut en haut)
     } catch (err) { toast && toast(err.message, "err"); }
@@ -71,7 +71,7 @@ export default function MaterialBlattUebergabe({ art, b, artikel, draussen, stri
       <div className="mx-sh-h">
         <span className="mx-tic" style={{ "--c": t.farbe[0], "--c-s": t.farbe[1] }}><Ic d={KISTE} /></span>
         <span>
-          <b>{tt(t.titel)}</b>
+          <b style={{ hyphens: "none" }}>{tt(t.titel)}</b>
           <small>{name + " · " + draussen + " " + (stk ? tt("Stück hingelegt") : String(einheit).trim() + " " + tt("hingelegt"))}</small>
         </span>
         <button className="mx-x mxb3-x" data-a="close" aria-label="Schließen" onClick={onClose}>

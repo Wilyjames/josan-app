@@ -42,12 +42,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/nachweisSperre1213.js": {
-   "lignes": 80,
+   "lignes": 100,
    "tranches": [
     [
      1,
-     80,
-     "Z1/N3 : garde d'envoi du plan pour Nachweis échu (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS → KEIN). abgelaufeneEinsaetze (pure, expiredCerts au jour de la Schicht, maId d'abord sinon nom) ; nachweisSperre lit sGet('state:qualis') (lecture), registre illisible → toast warn et rien bloqué ; GF (drole chefin|master, GF_PROFILE l.26, garde locale) : boîte 'Mit Begründung senden' avec motif obligatoire → ÉCRITURE l.71 logEreignis aktion 'plan.nachweis_abgelaufen_freigegeben' (Verlauf, domaine planung) ; hors GF ou sans motif → toast 'Nicht gesendet — Nachweis abgelaufen' et gesperrt(e). Profil einsatzleiter/chefin. D1 cite l.71. Doute : rolle: a.drole est lu sans garde sur a (mais a est non nul si gf)."
+     100,
+     "Z1/N3 : garde d'envoi du plan pour Nachweis échu (interrupteur business:nachweis_abgelaufen_sperre_1213, AUS → KEIN). abgelaufeneEinsaetze (pure, expiredCerts au jour de la Schicht, maId d'abord sinon nom) ; nachweisSperre lit sGet('state:qualis') (lecture), registre illisible → toast warn et rien bloqué ; GF (drole chefin|master, GF_PROFILE l.26, garde locale) : boîte 'Mit Begründung senden' avec motif obligatoire → ÉCRITURE l.71 logEreignis aktion 'plan.nachweis_abgelaufen_freigegeben' (Verlauf, domaine planung) ; hors GF ou sans motif → toast 'Nicht gesendet — Nachweis abgelaufen' et gesperrt(e). Profil einsatzleiter/chefin. D1 cite l.71. Doute : rolle: a.drole est lu sans garde sur a (mais a est non nul si gf). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -62,7 +62,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/logic.js": {
-   "lignes": 5462,
+   "lignes": 5464,
    "tranches": [
     [
      1,
@@ -91,92 +91,92 @@
     ],
     [
      1121,
-     1350,
-     "U1.2 planungsKontext(roh) : contexte gelé (Object.freeze) avec index abw (par id, typ urlaub/krank/abwesend en vigueur), abwName (sans id, par nom), sch (Schulungen nominatives) ; qualis null = non lu, stunden/stundenLage, distanzMatrix, fuehrerscheine, fahrzeuge, fahrzeugZuordnungen. wochenBefund (befund de chaque jour planifié de chaque bloc, doppelteAmTag mémoïsé par jour, adresse du bloc). dayDateVon (ISO nu construit en local, horodatage via new Date). U1.3 EBENE_TITEL ('Nicht möglich'/'Hinweise'/'Datenlage'), befundAnsicht (sections groupées par personne). U1.4 qualitaetsZeilen (compte des Schichten par code|texte, tri A>B>D). Pur, aucune écriture, aucun signal ; profil einsatzleiter. L'index confirme le filtre attendu par abwesenheitAm (doute de 201-430 levé)."
+     1352,
+     "U1.2 planungsKontext(roh) : contexte gelé (Object.freeze) avec index abw (par id, typ urlaub/krank/abwesend en vigueur), abwName (sans id, par nom), sch (Schulungen nominatives) ; qualis null = non lu, stunden/stundenLage, distanzMatrix, fuehrerscheine, fahrzeuge, fahrzeugZuordnungen. wochenBefund (befund de chaque jour planifié de chaque bloc, doppelteAmTag mémoïsé par jour, adresse du bloc). dayDateVon (ISO nu construit en local, horodatage via new Date). U1.3 EBENE_TITEL ('Nicht möglich'/'Hinweise'/'Datenlage'), befundAnsicht (sections groupées par personne). U1.4 qualitaetsZeilen (compte des Schichten par code|texte, tri A>B>D). Pur, aucune écriture, aucun signal ; profil einsatzleiter. L'index confirme le filtre attendu par abwesenheitAm (doute de 201-430 levé). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1351,
-     1580,
+     1353,
+     1582,
      "U1.5 meineAngaben(kontext, ma) : écran 'Meine Angaben' du MA — Scheine (id ou slug, tus si nom partagé ou registre non lu), absences validées (id d'abord, nom seulement si non partagé), adresse, luecken (PERSON_UNKLAR, KEINE_ADRESSE, ZERTIFIKAT sauf renouvelé, QUALIS_UNGELESEN non compté), verfuegbarTage à venir ('plus'/'nein'), heures lues (null = unbekannt). E2 U2.1 scoreBeitraege : contributions nommées du score (willArbeiten, Schein, Nähe via naeheStufe, Leistungsnote via zuverlaessigkeitFuer, Stundensatz rateFor au jour, minutes mois/semaine plafonnées, zertifikat, arbzg, bereitsGeplant). Pur, aucune écriture ni signal ; profils mitarbeiter (Meine Angaben) et einsatzleiter (assistant). Remarque : scoreBeitraege résout la personne par maByName (premier homonyme) — taux, note et Scheine d'un homonyme peuvent être prêtés à l'autre."
     ],
     [
-     1581,
-     1820,
+     1583,
+     1822,
      "Fin de scoreBeitraege (gesamt). U2.2 : NOTE_GEWICHT_PRO_PUNKT 0,4, ALT_BEWERTUNG_STICHTAG/LABEL 'alte Bewertung (bis 14.08.2026)', notenBeitrag (absente = 100). U2.3 : ABDECKUNG_SCHWELLE 0,5, ABDECKUNG_AUS_TEXT 'Zuverlässigkeit nicht berücksichtigt', median, zuverlaessigkeitsDimension (éteinte sous 50 % de couverture, inconnu = médiane). U2.4 bascheVergleich (ancien ★×8 vs nouveau 0–100×0,4, platzwechsel, alteNotenGesetzt). leereZelle/leereZeile (cellule vide avec maId/abMaId/zweitfunktion), zeileSichtbarAmTag (poste fraîchement ouvert visible). Début de l'en-tête S33 (branche Wochenplan de l'Austritt). Pur : aucune écriture ni signal ; profil einsatzleiter/chefin (assistant, plan)."
     ],
     [
-     1821,
-     2060,
+     1823,
+     2062,
      "S33 : AUSTRITT_PLAN_GRUND 'Mitarbeiter wurde aus dem Datencenter entfernt', austrittSchichten(weeks,{name,maId,stichtag,gesperrt}) — cases après le Stichtag à vider (gemeldet ET abgerechnet, id d'abord, nom si case sans id), jour du départ et avant = behalten, mois clos = gesperrt ; austrittZelleLeeren(week,…) MUTE EN PLACE la semaine dépliée (gemeldet/maId, abgerechnet/abMaId, auto si personne effective) — l'écriture persistante est faite par l'updater appelant (App.jsx, Austritt Datencenter, profil verwaltung/chefin), pas ici. S34 : austrittOffeneZusagen (cases gardées non confirmées via weekEinsaetze.unbestaetigt), stummeLohnzeilen (par namensSchluessel : nombre et minutes des Schichten non confirmées, aucun euro). Pas de signal. Incohérence : le commentaire ③ dit que 'abgerechnet ne se touche pas' puis la révision du 07.10 le vide après Stichtag — le texte de tête est contradictoire."
     ],
     [
-     2061,
-     2300,
+     2063,
+     2302,
      "E3 U3.1 : Fall à clé dérivée stable. FALL_ART (abwesenheit, unterkunft), FALL_STATUS (offen/uebernommen/geloest/hinfaellig), schluesselTeil (normalisation minimale, ':' → '-'), fallSchluessel 'fall:<art>:<baustelle>:<datum>' (vide si segment manque), schluesselKonflikt (deux libellés sous une clé), fallAnlegen (id = clé, betroffene = ids dédoublonnés, antwort = fil), fallEinordnen (pas de second cas, fusion des betroffene, statut gardé), istFallStatus. U3.2 : FAKT (besteht/weg/unklar), unterkunftFakt (tous les betroffene logés via maUnterkunftAm → weg), FALL_FAKT_PRUEFER (abwesenheit volontairement absent), fallFakt. Pur : construit des valeurs, l'écriture du stock est faite par l'appelant ; aucun signal ; profils einsatzleiter/unterkunft."
     ],
     [
-     2301,
-     2540,
+     2303,
+     2542,
      "U3.2 suite : schichtLageDesFalls (da/weg/unbekannt via aktiveSchichten), gegenstandslos, FALL_GRUND (gegenstandslos/fakt_weg/wieder_da) et textes allemands, fallGrundText, faelleAbgleichen (recalcul des statuts depuis les faits : hinfaellig si Schicht disparue, geloest si fait parti, rouvert si fait revient sauf uebernommen, hinfaellig → offen si Schicht revenue ; aenderungen avec motif ; kontext null toléré), jugeableArten. U3.3 : ESKALATION (ruhig/erinnerung/dringend/alarm), ESKALATION_TAGE 2/5/10, tageZwischen, fristAusSchicht (échéance depuis la date de Schicht, n°154), fristUeberschritten, eskalation (depuis seitTag), fallLebt, vorschlagKeyVon 'aufgabe:<clé>', début d'aufgabenVorschlaege. Pur ; aucune écriture (l'estampille 'seit' est rendue à l'appelant pour persistance), aucun signal. Note : défaut n°154 d'autoTodos (échéance glissante) nommé mais non corrigé ici."
     ],
     [
-     2541,
-     2780,
+     2543,
+     2782,
      "Fin d'aufgabenVorschlaege (propositions issues des cas vivants, besitzer vide, frist depuis la Schicht, ueberfaellig, seitTag = première vue sinon aujourd'hui, mémoire 'seit' rendue à repersister), vorschlagUebernehmen (refus 'kein_besitzer' si nom vide). U3.4 fallBeantworten (réponse ajoutée au fil antwort avec bereich/wer/text/am/vomZielbereich, statut jamais touché ; refus kein_fall/kein_absender/kein_text), letzteAntwort, beantwortetAberOffen. E4 U4.1 : MATRIX_ART (ma_bau/bau_bau), GEO_PAUSE_MS 1100, distanzSchluessel 'dist:<art>:<von>:<nach>' (bau_bau trié), distanzEintrag (km arrondi, 0 refusé pour chaîne vide/booléen, grund/endgueltig transmis), matrixLesen (absent = unbekannt, jamais 0), matrixSchreiben (rend une NOUVELLE matrice, pas de persistance ici), début de fehlendeStrecken. Pur, aucune écriture persistante, aucun signal ; profils einsatzleiter/unterkunft/kraftstoff (distances)."
     ],
     [
-     2781,
-     3020,
+     2783,
+     3022,
      "Fin de fehlendeStrecken (file des trajets manquants : case tranchée si km connu ou endgueltig ; MA×Baustelle depuis start/adresse, Baustelle×Baustelle sans A→A). darfGeoAufrufen (rythme sans horloge cachée). U4.2 : distanzSchluesselTeile (relit exactement 4 segments), zeilenAusMatrix (lignes pour l'écran DistanzKorrektur, filtre des deux côtés), matrixInvalidieren (retire seulement les cases touchant l'adresse normalisée, clés illisibles gardées), adresseGeaendert, adresseAktualisieren. U4.3 en-tête : DISTANZ_QUELLE (route/manuell/luftlinie), DISTANZ_LAGE (gemessen/berechnet/geschaetzt), distanzLage (inconnu = unbekannt), DISTANZ_GRUND (adresse_fehlt/nicht_berechnet/nicht_ermittelbar). Pur : valeurs rendues, l'écriture du store de matrice se fait ailleurs ; aucun signal ni droit."
     ],
     [
-     3021,
-     3260,
+     3023,
+     3262,
      "DISTANZ_TEXT ('Adresse fehlt'/'wird berechnet'/'nicht ermittelbar'), planungsDistanz (lecture synchrone de la matrice : adresse_fehlt, nicht_berechnet ou nicht_ermittelbar si endgueltig, sinon km + rankfaehig via darfRanken), distanzAnzeige ('geschätzt' marqué), streckenSumme (summe de posten). E5 U5.1 : KOSTEN_ART (lohn/fahrzeug/unterkunft/vma/kraftstoff), KOSTEN_LABEL, KOSTEN_REIHENFOLGE, MOTIV_STANDARD (motifs allemands des briques absentes), schichtKosten (assemble les briques fournies, montant vide = unbekannt), KOSTEN_GETEILT, jeKopf (fahrzeug et kraftstoff divisés par têtes). U5.2 en-tête : VERBRAUCH_QUELLE/LAGE/GRUND. Pur : aucun calcul de paie ici (les montants viennent de l'appelant), aucune écriture, aucun signal ; profils einsatzleiter/kraftstoff/fuhrpark."
     ],
     [
-     3261,
-     3500,
+     3263,
+     3502,
      "verbrauchJe100 (descente gemessen liter/km → norme du véhicule → moyenne maison geschaetzt, sinon inconnu), kraftstoffKosten (poste carburant : km/consommation/prix vides = unbekannt avec motif, lage = maillon le plus faible, motif nommé si geschaetzt), verbrauchAbweichung (réel contre la norme du véhicule seulement). U5.3 fahrtKostenTeilen (part par occupant, jamais division par 1 si occupants inconnus : 'Insassen unbekannt — Kosten werden niemandem zugerechnet' ; centime d'arrondi non attribué, décision en attente du propriétaire), fahrtPosten (poste au nom du trajet). U5.4 kostenText, kostenZeilen. E6 U6.1 en-tête (simulation = liste d'actions avec vorher), AKTION_ART (zuweisen/entfernen/funktion). Pur, aucune écriture ni signal ; profils kraftstoff/einsatzleiter. Remarque : km = 0 donne un coût carburant 0 avec lage réelle (distanzEintrag accepte 0 numérique)."
     ],
     [
-     3501,
-     3740,
+     3503,
+     3742,
      "U6.1 aktion (action nommant exactement bi/pi/tag entiers, wert, vorher ; refus des indices non entiers S129-7), zellSchluessel, simulationAnlegen (actions dédoublonnées par cellule, nom et fonction séparés, vorher de la première gardé, angelegtAm/gueltigBis/wer), aktionNochGueltig (zelle_geaendert), betroffeneZellen, simulationAbgelaufen. U6.2 UEBERNAHME (anwendbar/veraltet/gesperrt/ungueltig), aktionVerdikt (lesen + porte tuer, entfernen jamais bloqué), uebernahmePlan (quatre listes), uebernahmeBericht ('übernommen'/'inzwischen geändert'/'nicht mehr möglich'/'ungültig'). U6.3 SIMULATION_VERBOTEN, SIMULATION_FAEHIGKEITEN [lesen, tuer], simulationMarkieren ('SIMULATION', 'niemand wurde benachrichtigt'), nurLesefaehigkeiten. Pur : la simulation ne peut ni écrire ni notifier (structurel) ; profil einsatzleiter."
     ],
     [
-     3741,
-     3980,
+     3743,
+     3982,
      "U6.4 AENDERUNG (hinzugefuegt/entfernt/funktion_geaendert) et textes 'Neue Schicht zugewiesen'/'Schicht entfernt'/'Funktion geändert', aenderungText, betroffenePersonen (le partant aussi prévenu), benachrichtigungenBuendeln (une entrée par personne, seulement les actions applicables, triées par jour), benachrichtigungText. U6.5 en-tête + début de zellenEntscheidung({zelle, feld, wert, stammdaten, tuer, funktion, zweitfunktion, nurLesen}) : décision d'écriture d'une cellule sans effet ; champ fonction/zweitfunktion (paire dépliée, seconde ≠ première, la porte juge la paire si la cellule a déjà quelqu'un) ; champ nom via namensPatch, et écrire 'gemeldet' recopie dans 'abgerechnet' si vide ou identique à l'ancien. Pur : les écritures réelles (setP/updateWeek, cloches) restent dans App.jsx ; profil einsatzleiter (DISPO_PLAN_SCHREIBT côté appelant). Remarque : les bündel regroupent par NOM (wer), pas par maId — deux homonymes reçoivent un seul paquet."
     ],
     [
-     3981,
-     4220,
+     3983,
+     4222,
      "Fin de zellenEntscheidung : pour un nom, la porte tuer(ma résolu par le patch, funktion, nom nu, zweitfunktion) refuse sans écrire ; sinon calcul de entfernt/entferntId/zugewiesen par personne (maId d'abord, nom en recours), colonne gemeldet isolée de abgerechnet (wenDesFeldes), zelleVorher/zelleNachher pour empfaengerWechsel. zellenRefusText ('⛔ … kann nicht eingeplant werden — motifs'). E7 U7.1 : STRATEGIE (ausgewogen, guenstig, wenigste_aenderungen, freiwillige, erfahrung, last_teilen, benutzerdefiniert), STRATEGIE_LABEL et STRATEGIE_SATZ (phrases allemandes), STRATEGIE_REIHENFOLGE (sans benutzerdefiniert), GEWICHT_SCHLUESSEL, gewichteBasis (paresseuse, cycle d'import avec planungsAssistent), début de strategieGewichte. Pur, aucune écriture ni signal ; profil einsatzleiter (assistant de planification)."
     ],
     [
-     4221,
-     4460,
+     4223,
+     4462,
      "strategieGewichte (Günstig satz×3 arrondi, Wenigste Änderungen bereitsGeplant 120, Freiwillige willArbeiten×2, Erfahrung note×3, Last teilen charges×3), gewichteFuer (benutzerdefiniert : seules les clés connues), unbekannteSchluessel, STRATEGIE_UNANTASTBAR. U7.2 baremId (empreinte dérivée 'barem:<hash36>' des poids triés), vorschlagFestschreiben (proposition acceptée figée avec strategie, baremId, gewichte), festschreibungIntakt, baremAm (barème en vigueur à une date). U7.3 unantastbareGruende (= valeurs de SPERRE), verhandelbareSchluessel, grenzeIntakt, gfEinstellungPruefen (réglage GF : clés de verrou → 'gesetzliche_sperre', 'Eine gesetzliche Sperre lässt sich nicht gewichten'), sperreBleibtSperre. Pur ; l'enregistrement de la proposition figée est fait par l'appelant ; profil chefin/master (GF) et einsatzleiter. BUG : la stratégie ERFAHRUNG triple GEWICHT.note, mais ni scoreBeitraege (l.1559 : NOTE_GEWICHT_PRO_PUNKT fixe) ni kandidatScore (planungsAssistent.js l.392 : notenBeitrag fixe) ne lisent G.note — le choix 'Zuerst die erfahrensten Leute' ne change aucun classement, contrairement à sa phrase."
     ],
     [
-     4461,
-     4700,
+     4463,
+     4702,
      "U7.4 baremAnzeige (barème actif, 'Noch nichts gewählt: es gilt die übliche Abwägung', texte 'Label · seit JJ.MM.AAAA · wer'), baremWechsel (refus kein_barem/kein_urheber/kein_datum ; entrée d'historique abIso/wer/strategie/gewichte/baremId/geaendert/ohneWirkung), GEWICHT_LABEL (libellés métier allemands), gewichtRichtung (staerker/schwaecher/aus/neu/gleich), RICHTUNG_TEXT, baremWechselText. E8 U8.1 : ACHSE (stunden/kilometer/kraftstoff/anwesenheit/kosten), ACHSE_LABEL, ACHSEN_REIHENFOLGE, zahlOderNull (vide ≠ 0), achsenAbweichung (inconnu → keine_prognose/keine_messung/beides_unbekannt, pourcentage null si plan 0, lage = plus faible), ABWEICHUNG_GRUND_TEXT, début d'abweichungGrundText. Pur : baremWechsel construit l'entrée, la persistance est chez l'appelant ; aucun signal ; profil chefin/master (barème GF), einsatzleiter. Remarque : baremWechselText affiche abIso en ISO brut alors que baremAnzeige a été corrigé (S127-6) pour l'allemand — incohérence d'affichage."
     ],
     [
-     4701,
-     4940,
+     4703,
+     4942,
      "abweichungGrundText ; prognoseGegenRealitaet (cinq axes, fehlend nommés, vollstaendig, lagen null toléré). U8.2 : SYSTEMATIK_MIN_PROBEN 5, SYSTEMATIK_EINIGKEIT 0,7, SYSTEMATIK_SCHWELLE_PROZENT 5, systematischeFehler (groupes par clé choisie, seuls les axes comparables, médiane arrondie, motifs zu_wenige_proben/kein_gemeinsamer_sinn/unter_schwelle, axe porté par chaque constat), systematikText ('<groupe> : <axe> unterschätzt um X % (n Messungen)'). U8.3 : KORREKTUR_MAX 1,5 / MIN 0,5 / NEUTRAL 1, korrekturFaktor (depuis un constat systématique seulement, borné et le dit), korrigiertePrognose (toujours depuis la prévision brute, pas d'empilement), korrekturZuruecksetzen (rend 1, grund zurueckgesetzt), début de korrekturText. Pur, aucune écriture, aucun signal ; profils einsatzleiter/chefin (bilan)."
     ],
     [
-     4941,
-     5200,
+     4943,
+     5202,
      "Fin de korrekturText ('Korrektur ×f · groupe · n Messungen · seit … · begrenzt — Rohwert wäre ×r'). E9 U9.1 : BEWERTBAR_MIN_POSTEN 3, bewertbarkeit (keine_kosten/zu_wenige_posten/nicht_vergleichbar), optimierbareSchichten (bewertbar + nichtBewertbar + anteil), reparaturenListe (causes groupées et comptées). U9.2 : MAGERER_GEWINN_JE_PERSON 5, optimierungVorschlag (gain seulement si darfRanken, personnes dérangées dédoublonnées, verhaeltnis €/personne, mager), optimierungText ('X EUR gespart / N Bestätigungen erneut einholen · N Personen betroffen' ou 'keine Rückfragen nötig'), optimierungenEinzeln (jamais de somme). U9.3 : OPTIMIERER_BESCHRIFTUNG 'Lösungen vorschlagen', OPTIMIERER_VERBOTENE_BESCHRIFTUNG. Pur : rien n'applique, aucune écriture ni signal ; profil einsatzleiter."
     ],
     [
-     5201,
-     5462,
+     5203,
+     5464,
      "optimierungAnnehmen (refus kein_vorschlag/kein_einsatzleiter/kein_datum ; rend les actions pour U6.2 et la trace 'angenommen', n'applique rien), optimierungAblehnen (motif obligatoire, kein_motiv). Dette 5 : PERSONEN_FELDER, gruppiertNachPerson (clé produite comparée aux champs personnels, y compris clés composées), systematikOhnePersonenurteil (refus 'personenurteil_nicht_angefordert' sans ueberPersonen:true). Dette 1 : GEO_MAX_VERSUCHE 3, GEO_ERGEBNIS, geoTakt (un tour de file sans horloge ni réseau propre : gestoppt/gewartet/aufgegeben → case endgueltig 'Nach 3 Versuchen nicht ermittelbar', netz → essai compté, nicht_gefunden → endgueltig, geschrieben → matrixSchreiben) ; geoFortschritt (gesamt/fertig/offen/restSekunden). Pur : la matrice est rendue, sa persistance KV se fait chez l'appelant ; aucun signal. BUG : l.5444 une réponse sans lage est écrite 'berechnet' (rankfähig) avec quelle '' — un repli à vol d'oiseau (routeKm hav×1,3) non déclaré par holen redevient un nombre qui départage, contrairement à distanzLage (source inconnue = unbekannt)."
     ]
    ]
@@ -200,13 +200,13 @@
   }
  ],
  "bugs": [
-  "src/modules/einsatzsteuerung/logic.js:4249 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change.",
-  "src/modules/einsatzsteuerung/logic.js:5444 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4.",
-  "src/modules/einsatzsteuerung/logic.js:1517 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score.",
+  "src/modules/einsatzsteuerung/logic.js:4251 — la stratégie ERFAHRUNG (« Zuerst die erfahrensten Leute », phrase « Die Leistungsbewertung wiegt dreimal so schwer ») triple GEWICHT.note, mais aucun moteur ne lit G.note : scoreBeitraege l.1559 utilise NOTE_GEWICHT_PRO_PUNKT fixe et kandidatScore (src/lib/planungsAssistent.js:392) notenBeitrag fixe → ce choix ne change aucun classement, seule l empreinte baremId change.",
+  "src/modules/einsatzsteuerung/logic.js:5446 — geoTakt écrit une réponse de holen sans lage comme LAGE.BERECHNET (rankfähig) avec quelle vide : un repli vol d oiseau non déclaré redevient un nombre qui départage, à l inverse de distanzLage (source inconnue = unbekannt) et de l objectif d E4.",
+  "src/modules/einsatzsteuerung/logic.js:1519 — scoreBeitraege résout le candidat par maByName (premier homonyme) : Stundensatz, note, Scheine et proximité d un homonyme peuvent être prêtés à l autre dans l explication du score.",
   "src/modules/einsatzsteuerung/meineSchicht.js:63 — interrupteur mae:fiche_mehrdeutig_streng AUS par défaut : sans maId de session, le second homonyme reçoit la fiche (et les Schichten) du premier.",
-  "src/modules/einsatzsteuerung/logic.js:3815 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés.",
-  "src/modules/einsatzsteuerung/logic.js:4582 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date.",
-  "src/modules/einsatzsteuerung/logic.js:3387 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente.",
-  "src/modules/einsatzsteuerung/logic.js:1826 — en-tête S33 contradictoire : la règle ③ dit que la colonne abgerechnet « ne se touche pas », alors que austrittSchichten/austrittZelleLeeren la vident après le Stichtag (révision Wortlaut 378)."
+  "src/modules/einsatzsteuerung/logic.js:3817 — benachrichtigungenBuendeln regroupe par nom (wer) et non par maId : deux homonymes touchés reçoivent un seul paquet de changements mêlés.",
+  "src/modules/einsatzsteuerung/logic.js:4584 — baremWechselText écrit abIso en ISO brut (« 2026-08-10 ») alors que baremAnzeige l.4507 a été corrigé pour l allemand (S127-6) : incohérence d affichage de la même date.",
+  "src/modules/einsatzsteuerung/logic.js:3389 — fahrtKostenTeilen : la somme des parts arrondies peut manquer 1–2 centimes (10,00 € / 3 = 9,99 €), non attribués par choix, décision du propriétaire en attente.",
+  "src/modules/einsatzsteuerung/logic.js:1828 — en-tête S33 contradictoire : la règle ③ dit que la colonne abgerechnet « ne se touche pas », alors que austrittSchichten/austrittZelleLeeren la vident après le Stichtag (révision Wortlaut 378)."
  ]
 }

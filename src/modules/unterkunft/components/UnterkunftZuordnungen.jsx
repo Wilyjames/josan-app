@@ -269,12 +269,12 @@ export default function UnterkunftZuordnungen({ unterkuenfte = [], zuordnungen =
                               va comme son frère.
                             ============================================================ */}
                         <td className="r" data-label={tt("geplant")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0" key={`g:${z.geplant}:${neuZeichnen}`}
+                          ? <input aria-label={tt("geplant")} className="inp cell r w-menge" type="number" min="0" key={`g:${z.geplant}:${neuZeichnen}`}
                             defaultValue={z.geplant}
                             onBlur={(e) => +e.target.value !== +z.geplant && zahlSetzen(z, "geplant", e.target.value)} />
                           : <span className="tnum">{z.geplant}</span>}</td>
                         <td className="r" data-label={tt("tatsächlich")}>{darfIchSchreiben
-                          ? <input className="inp cell r w-menge" type="number" min="0" key={`t:${z.tatsaechlich}:${neuZeichnen}`}
+                          ? <input aria-label={tt("tatsächlich")} className="inp cell r w-menge" type="number" min="0" key={`t:${z.tatsaechlich}:${neuZeichnen}`}
                             defaultValue={z.tatsaechlich}
                             onBlur={(e) => +e.target.value !== +z.tatsaechlich && zahlSetzen(z, "tatsaechlich", e.target.value)} />
                           : <span className="tnum">{z.tatsaechlich}</span>}</td>

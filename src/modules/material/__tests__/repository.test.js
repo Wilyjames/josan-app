@@ -25,7 +25,7 @@ describe("inventaire — CRUD", () => {
     expect(a.id).toBeTruthy();
     expect(a.bestand).toBe(20);
     expect(a.einheit).toBe("Stück"); // défaut
-    await expect(materialRepository.inventarSpeichern({ rolle: "material", name: "", bestand: 5 })).rejects.toThrow(/Name/);
+    await expect(materialRepository.inventarSpeichern({ rolle: "material", name: "", bestand: 5 })).rejects.toThrow(/Bezeichnung ist Pflicht/);
     await expect(materialRepository.inventarSpeichern({ rolle: "material", name: "X", bestand: -1 })).rejects.toThrow(/negativ/);
     const a2 = await materialRepository.inventarSpeichern({ rolle: "material", id: a.id, name: "Leitkegel 75 cm", kategorie: "absperrung", bestand: 45, mindest: 40, preis: 14 });
     expect(a2.bestand).toBe(45);

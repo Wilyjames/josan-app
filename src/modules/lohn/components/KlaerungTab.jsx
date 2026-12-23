@@ -87,7 +87,7 @@ function Fakt({ k, v, breit }) {
 
 export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
   const { gemeinsamerMonat = null, onMonat = null } = useContext(MonatGeteiltKontext) || {}; const [monat, setMonatLokal] = useState(gemeinsamerMonat || monthKey(new Date())); const setMonat = (m) => { setMonatLokal(m); if (onMonat && m) onMonat(m); };   // P28 (16-M1, lohn:monat_geteilt) : le mois vient de LohnBereich (contexte) et y retourne ; AUS = {} → le mois d'avant
-  const [zeigeErledigte, setZeigeErledigte] = useState(false);
+  const [zeigeErledigte, setZeigeErledigte] = useState(false); const [alleKandidaten, setAlleKandidaten] = useState(false);
   // Formulaire « Fall anlegen »
   const [fName, setFName] = useState("");
   const [fSchicht, setFSchicht] = useState("");
@@ -249,8 +249,8 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
           {/* ---------- Candidats automatiques du mois ---------- */}
           {kandidaten.length > 0 &&
             <div className="ln-panel klr-kandidaten no-print">
-              <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length > 20 ? `20 ${tt("von")} ${kandidaten.length}` : kandidaten.length})</div>
-              {kandidaten.slice(0, 20).map((k, i) => (
+              <div className="ln-panel-t">{tt("Kandidaten aus dem Plan")} ({kandidaten.length > 20 && !alleKandidaten ? `20 ${tt("von")} ${kandidaten.length}` : kandidaten.length})</div>
+              {(alleKandidaten ? kandidaten : kandidaten.slice(0, 20)).map((k, i) => (
                 <div key={i} className="rowbtns klr-kandidat">
                   <span className="fns"><b>{k.name}</b> · {k.datumUnlesbar ? k.datum : berlinDatum(k.datum)}{k.baustelle ? ` · ${k.baustelle}` : ""} — {tt(k.grund)}</span>
                   <span className="grow" />
@@ -258,6 +258,7 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
                     anlegen({ name: k.name, schicht: schichtLabel(k), grund: k.grund })}>
                     {tt("Fall anlegen")}</button>}
                 </div>))}
+              {kandidaten.length > 20 && <button type="button" className="btn-ghost sm no-print" data-testid="lohn-klaerung-alle" onClick={() => setAlleKandidaten((a) => !a)}>{tt(alleKandidaten ? "weniger zeigen" : "alle zeigen")}</button>}
             </div>}
 
           {/* ---------- Fall von Hand anlegen (n°93 : grille étiquetée) ---------- */}

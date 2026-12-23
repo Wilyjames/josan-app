@@ -18,7 +18,7 @@
 //
 //  KETTE (le vrai repository, backend kv, storage en memoire, seul le client
 //  Supabase est un faux) :
-//   ④ une reemission identique n appelle pas notify ; un avis neuf ou change,
+//   ④ une reemission identique ne part pas au miroir ; un avis neuf ou change,
 //     adresse a un salarie ou a un compte, oui ; une adresse Disposition,
 //     jamais ; sans cle VAPID dans le build ou sans chaine installee, rien ;
 //   ⑤ un retrait reel part a notify (« zurueckziehen »), un retrait a vide non.
@@ -245,10 +245,11 @@ describe("KETTE · le miroir push du vrai repository", () => {
   });
   afterEach(() => { vi.unstubAllEnvs(); });
 
-  const attendre = () => new Promise((r) => setTimeout(r, 30));
-  const pousses = () => faux.invoke.filter((x) => x.nom === "notify" && !x.body.aktion);
+  const attendre = () => new Promise((r) => setTimeout(r, 1100));
+  // 23.12.2026 (A5) : le miroir part en lot par glocke_senden (spiegelSammler.js), plus un appel `notify` par cloche.
+  const pousses = () => faux.rpc.filter((x) => x.nom === "glocke_senden").flatMap((x) => x.args.p_liste.map((body) => ({ body })));
 
-  it("④ la reemission identique d une sentinelle n appelle pas notify ; le changement, oui", async () => {
+  it("④ la reemission identique d une sentinelle ne part pas au telephone ; le changement, oui", async () => {
     const n = { id: "tb-mahnung:42", an: "ma:m01", typ: "tankbeleg_mahnung", titel: "Tankbeleg fehlt", prioritaet: "wichtig" };
     await repository.notificationsRepository.sende({ ...n });
     await attendre();
@@ -293,17 +294,17 @@ describe("KETTE · le miroir push du vrai repository", () => {
     vi.stubEnv("VITE_VAPID_PUBLIC_KEY", CLE);
     faux.kette = { bereit: false, eingerichtet: false };
     await repository.notificationsRepository.sende({ id: "a2", an: "ma:m02", typ: "x", titel: "Neue Schicht zugewiesen" });
-    await attendre();
+    await attendre(); expect(pousses()).toEqual([]);
     expect(faux.invoke).toEqual([]);
   });
 
-  it("⑤ un retrait reel part a notify ; un retrait a vide ne derange personne", async () => {
+  it("⑤ un retrait reel part au serveur ; un retrait a vide ne derange personne", async () => {
     await repository.notificationsRepository.sende({ id: "r1", an: "ma:m03", typ: "x", titel: "Tankbeleg fehlt" });
     await attendre();
     await repository.notificationsRepository.zurueckziehen("r1");
     await repository.notificationsRepository.zurueckziehen("r1");
     await attendre();
-    const rueck = faux.invoke.filter((x) => x.body.aktion === "zurueckziehen");
-    expect(rueck).toEqual([{ nom: "notify", body: { aktion: "zurueckziehen", ids: ["r1"] } }]);
+    const rueck = faux.rpc.filter((x) => x.nom === "glocke_zurueckziehen");
+    expect(rueck).toEqual([{ nom: "glocke_zurueckziehen", args: { p_ids: ["r1"] } }]);
   });
 });

@@ -11,7 +11,7 @@
 import { weekEinsaetze } from "../../lib/woche.js"; import { N3_SCHALTER, n3An } from "../../lib/business1213.js";   // Z1 N3 (13.12)
 import { dayDate, isoDay, berlinTag } from "../../lib/dates.js";
 import { schalterAn } from "../../data/backendFlag.js";   // P3 P48
-import { sKey, schnappschuss } from "./logic.js";
+import { sKey, schnappschuss } from "./logic.js"; import { erledigtSiebenAn } from "../notifications/erledigtSieben1223.js";
 
 /** Détecte les Zuweisungen vertes en conflit avec une absence.
  *  statusMap = wochenStatus(week, conf, conf2).
@@ -110,7 +110,7 @@ export const abwesenheitGrundFuer = (k, st = "pendeln") =>
 /** Notification à l'Einsatzleiter (routage strict — SEUL ce profil). */
 export function abwesenheitNotif(k, st = "pendeln") {
   return {
-    an: "dispo:einsatzleiter", ...(r4IdAn() ? { id: `abwesenheit-konflikt:${k.tag}:${k.schichtKey}` } : {}),   // V2-RACCORD R4 (12.2, clé concept:v2_signal_zustaende_1218) : l'identifiant de la Schicht (même forme que la cloche MA, aucun motif) — rattachement au signal V2 ; AUS : la cloche d'hier
+    an: "dispo:einsatzleiter", ...(r4IdAn() || erledigtSiebenAn() ? { id: `abwesenheit-konflikt:${k.tag}:${k.schichtKey}` } : {}),   // V2-RACCORD R4 (12.2, clé concept:v2_signal_zustaende_1218) : l'identifiant de la Schicht (même forme que la cloche MA, aucun motif) — rattachement au signal V2 ; AUS : la cloche d'hier
     typ: "abwesenheit_konflikt",
     prioritaet: "wichtig",
     titel: "Abwesenheit kollidiert mit Zuweisung",

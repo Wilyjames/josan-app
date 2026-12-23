@@ -59,7 +59,7 @@ import { kommServer, terminAnzeige, FADEN_GRUPPE, GRUPPE_ANHANG_SERVER, gruppeEr
 import { teamPushHinweisSichtbar } from "../modern.js"; import { tagesberichtDialogAn } from "../../tagesbericht/schalter.js"; import { b4DmFaden, b4TermineLesen } from "./b4Termine.js";   /* couture jeton R1 : la clé du patch B4-3 */
 import { teamNamen, nameFuer, volleNamenFuerInfo, gruppeMitNamen, nameJeAdresse, volleMitProfilen, besserName, nameGuete } from "./teamNamen.js"; import { nachrichtBearbeiten, bearbeitbar, bearbeitenFehler, textVon, MAX_ZEICHEN } from "./nachrichtBearbeiten.js";   // KOMM-12 ⑦ : noms complets (fiche Stammdaten) au lieu des coupures d'e-mail
 import { frage } from "../../../lib/frage.js"; import { fixGros3An, postMaFinden, kontoSchluessel, blasenName } from "../../../lib/fixGros31208.js";   /* M3 08.12 : projekte:fix_gros3_1208 (AUS = comme avant), même ligne */
-import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
+import { maFaedenListe, maIdAus, maSuche, maZeilenId, msgsZielInChats, maGelesen } from "./maFaeden.js"; import PostfachAktionen from "./PostfachAktionen.jsx"; import { anrufHref } from "../../../lib/kontakt.js"; import MaFaden from "./MaFaden.jsx"; import { maNachrichtWeg } from "../../notifications/maNachrichtGlocke.js"; import OhneAntwort from "./OhneAntwort.jsx"; import { useOhneAntwort } from "./ohneAntwortHook.js"; import AnfragenRubrik, { AnfrageDetail } from "./AnfragenTeam.jsx";   // 09.11 KOMM-12 : les fils Dispo ↔ Mitarbeiter dans Team
 //  « Neue Gruppe » (créer, membres) : le composant des groupes, tel quel, dans le panneau « Neuer Chat ».
 const DispoFaden = faul(() => import("../../chat/components/DispoChatFaeden.jsx").then((m) => ({ default: m.DispoFaden })), { still: true }); const GruppeBearbeiten = faul(() => import("../../chat/components/TeamGruppen.jsx").then((m) => ({ default: m.GruppeBearbeiten })), { still: true }); const DispoGruppeProfil = faul(() => import("./DispoGruppeProfil.jsx"), { still: true });   /* KOMM-12 : le groupe Dispo n'a pas de liste de membres — sa composition EST le rôle ; sa fenêtre est donc la sienne */ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // Wortlaut 459 : pas de <select> natif   /* DispoFaden : le fil MA → Abteilung, le même composant que l'ancien écran (lire + répondre) */
 const DispoAnforderungen = faul(() => import("../../anforderungen/components/DispoAnforderungen.jsx"), { still: true });   // audit2 F2 : faul() et non lazy() nu — un chunk qui ne vient pas (hors ligne, déploiement) laisse l'écran Team debout
@@ -506,7 +506,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   const bsFaeden = useMemo(() => wochenFaeden(week).filter((f) => f && !f.archiviert), [week]);
   const bsUnread = useSchichtUnread(useMemo(() => bsFaeden.map((f) => f.id), [bsFaeden]), lesId);
   const bsLetzte = useQueries({ queries: bsFaeden.map((f) => ({ queryKey: chatQK(f.id), queryFn: () => chatRepository.nachrichten(f.id) })) });
-  const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(","); const [fokusFertig, setFokusFertig] = useState(null); if (!fokusKonvId && fokusFertig) setFokusFertig(null); else if (fokusKonvId && fokusKonvId !== fokusFertig) { const ziel = String(fokusKonvId), pf = (postFaeden || []).find((x) => x && x.konvId === ziel), bf = bsFaeden.find((x) => x && (x.id === ziel || "bs:" + x.id === ziel)); const br = ziel === FIX.brett && !!brettProps; if (pf || bf || br || (postFaeden || []).length > 0) { setFokusFertig(fokusKonvId); if (br) { setPostFaden(null); setRechts(""); setCur(FIX.brett); setAnsicht("thread"); setPanel("chats"); } else if (pf) { setRechts(""); setCur(""); setPanel("post"); setPostFaden(pf); setAnsicht("thread"); } else if (bf) { setPostFaden(null); setRechts(""); setCur("bs:" + bf.id); setAnsicht("thread"); setPanel("chats"); } } }   // rev P067-2 (prod) + P067-2 t-dispoteam (train 33) : la cloche « Neue Nachricht » ouvre le fil (Postfach ou Baustellen-Chat) ; un id inconnu, Postfach chargé, est consommé sans rien ouvrir
+  const bsStand = bsLetzte.map((q) => q.dataUpdatedAt).join(","); const [fokusFertig, setFokusFertig] = useState(null); if (!fokusKonvId && fokusFertig) setFokusFertig(null); else if (fokusKonvId && fokusKonvId !== fokusFertig) { const ziel = String(fokusKonvId), pf = (postFaeden || []).find((x) => x && x.konvId === ziel), bf = bsFaeden.find((x) => x && (x.id === ziel || "bs:" + x.id === ziel)); const br = ziel === FIX.brett && !!brettProps, mf = !!maIdAus(ziel) && Array.isArray(msgs); if (pf || bf || br || mf || (postFaeden || []).length > 0) { setFokusFertig(fokusKonvId); if (br) { setPostFaden(null); setRechts(""); setCur(FIX.brett); setAnsicht("thread"); setPanel("chats"); } else if (mf) { setPostFaden(null); setRechts(""); setCur(ziel); setAnsicht("thread"); setPanel("chats"); } else if (pf) { setRechts(""); setCur(""); setPanel("post"); setPostFaden(pf); setAnsicht("thread"); } else if (bf) { setPostFaden(null); setRechts(""); setCur("bs:" + bf.id); setAnsicht("thread"); setPanel("chats"); } } }   // rev P067-2 (prod) + P067-2 t-dispoteam (train 33) : la cloche « Neue Nachricht » ouvre le fil (Postfach ou Baustellen-Chat) ; un id inconnu, Postfach chargé, est consommé sans rien ouvrir
   useEffect(() => { if (fokusKonvId && fokusFertig === fokusKonvId && typeof onFokusVerbraucht === "function") onFokusVerbraucht(); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);
   useEffect(() => { if (!fokusKonvId || fokusFertig === fokusKonvId || typeof onFokusVerbraucht !== "function") return undefined; const uhr = setTimeout(() => onFokusVerbraucht(), 6000); return () => clearTimeout(uhr); }, [fokusKonvId, fokusFertig, onFokusVerbraucht]);   // rev P067-2 (prod) : Postfach jamais chargé → la consigne se rend à l'hôte après 6 s
   const bsKomm = kommWelt();   // monde « komm » (DEV seulement, kommWelt.js) : le fil des images à la place de ceux du plan de démo
@@ -615,7 +615,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   // P047-F2 (11.11) : une cible {view:"msgs"} (App : Lage « Nachrichten beantworten », avis, cloche) mène AU MESSAGE. Depuis KOMM-12 les messages des
   //  Mitarbeiter vivent dans Team › Chats (ligne du Mitarbeiter) : s'il y en a de non lus, la cible ouvre Chats › « Ungelesen » ; sinon, comme avant
   //  (KOMM-11), Team › Anfragen. Valeur précédente, pas d'effet.
-  const fokusOffen = !!fokusKonvId && ((String(fokusKonvId) === FIX.brett && !!brettProps) || (postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId))); /* A5 (23.12) : la cloche qui NOMME son fil vient de l'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus */ if (anfrAuf !== anfrAuf0) { setAnfrAuf0(anfrAuf); if (fokusOffen) { /* le fil reste ouvert */ } else if (anfrAuf && msgsZielInChats(maFaeden)) { setPanel("chats"); setFilter("ungelesen"); setQ(""); setCur(""); setRechts(""); setPostFaden(null); setAnsicht("list"); }
+  const fokusOffen = !!fokusKonvId && ((String(fokusKonvId) === FIX.brett && !!brettProps) || !!maIdAus(fokusKonvId) || (postFaeden || []).some((x) => x && x.konvId === String(fokusKonvId)) || bsFaeden.some((x) => x.id === String(fokusKonvId) || "bs:" + x.id === String(fokusKonvId))); /* A5 (23.12) : la cloche qui NOMME son fil vient de l'ouvrir plus haut, dans le même rendu — la liste des non-lus ne le referme plus */ if (anfrAuf !== anfrAuf0) { setAnfrAuf0(anfrAuf); if (fokusOffen) { /* le fil reste ouvert */ } else if (anfrAuf && msgsZielInChats(maFaeden)) { setPanel("chats"); setFilter("ungelesen"); setQ(""); setCur(""); setRechts(""); setPostFaden(null); setAnsicht("list"); }
     else if (anfrAuf && anfr) { setPanel("anfr"); setCur(""); setRechts(""); setAnfrVoll(true); setAnsicht("list"); } }
   const [meinArchiv, setMeinArchiv] = useState(null);
   const archivLaden = useCallback(() => chatArchiv.lesen().then(setMeinArchiv), []);
@@ -993,7 +993,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
     } else if (z.id.startsWith("ma:")) {   // AUDIT-1111 komm D2 : comme MaFaden à l'ouverture
       if (!setMsgs || !Array.isArray(msgs)) return;
       const n = maGelesen(msgs, maIdAus(z.id), themen);
-      if (n !== msgs) await (fixGros3An() ? setMsgs((alt) => maGelesen(Array.isArray(alt) ? alt : [], maIdAus(z.id), themen)) : setMsgs(n));   /* gros-3 n°12 : sous la clé, la quittance s'applique à la liste FRAÎCHE (setMsgs relit en cas de collision) */
+      if (n !== msgs) maNachrichtWeg(msgs.filter((m, i) => m && n[i] !== m)); if (n !== msgs) await (fixGros3An() ? setMsgs((alt) => maGelesen(Array.isArray(alt) ? alt : [], maIdAus(z.id), themen)) : setMsgs(n));   /* gros-3 n°12 : sous la clé, la quittance s'applique à la liste FRAÎCHE (setMsgs relit en cas de collision) */
     } else if (z.id.startsWith("bs:")) {   // AUDIT-1111 komm D2 : comme DispoFaden à l'ouverture (même lecteur, même canal)
       const k = z.id.slice(3);
       await chatRepository.alsGelesen(k, lesId, { kanal: dispoKanal(ich.drole) });
@@ -1015,7 +1015,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
       for (const z of offen) if (!z.id.startsWith("ma:")) await gelesenSetzen(z);
       // AUDIT-1111 komm D2 : les fils « ma: » partagent UNE liste (state:msgs) — une seule écriture pour tous, sinon la 2e efface la 1re.
       const ma = offen.filter((z) => z.id.startsWith("ma:"));
-      if (ma.length && setMsgs && Array.isArray(msgs)) { let n = msgs; for (const z of ma) n = maGelesen(n, maIdAus(z.id), themen); if (n !== msgs) await (fixGros3An() ? setMsgs((alt) => { let x = Array.isArray(alt) ? alt : []; for (const z of ma) x = maGelesen(x, maIdAus(z.id), themen); return x; }) : setMsgs(n)); }
+      if (ma.length && setMsgs && Array.isArray(msgs)) { let n = msgs; for (const z of ma) n = maGelesen(n, maIdAus(z.id), themen); maNachrichtWeg(msgs.filter((m, i) => m && n[i] !== m)); /* A5 */ if (n !== msgs) await (fixGros3An() ? setMsgs((alt) => { let x = Array.isArray(alt) ? alt : []; for (const z of ma) x = maGelesen(x, maIdAus(z.id), themen); return x; }) : setMsgs(n)); }
     }, "Nicht gespeichert");
     else if (toast) toast(tt("Keine ungelesenen Chats"), "info");
   };
@@ -1127,8 +1127,8 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
   };
 
   // --- la colonne gauche (renderLeft) ---
-  const zeileKnopf = (z) => (
-    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} style={{ "--c": z.farbe }} data-online={String(z.id).startsWith("dm:") && onlineMenge.has(String(z.id).slice(3)) ? "" : undefined} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
+  const { wartet: wartetListe, von: wartetVon, sicht: zeilenSicht } = useOhneAntwort({ msgs, themen, weeks: data && data.weeks, jetzt, alle: zeilenAlle, zeilen, filter }); /* A5 (23.12, clé komm:ohne_antwort_1223) */ const zeileKnopf = (z) => (
+    <button key={z.id} className={"row " + (z.u || marke.has(z.id) ? "unread" : "")} style={{ "--c": z.farbe, ...(wartetVon(z.id) ? { height: "auto", paddingBlock: "var(--sp-2)" } : null) }} data-online={String(z.id).startsWith("dm:") && onlineMenge.has(String(z.id).slice(3)) ? "" : undefined} aria-current={z.id === cur && !mobil ? "true" : "false"} onClick={() => oeffnen(z.id)} data-anker={"team.zeile." + z.id}>
       <Av z={mitFoto(z)} />
       <span className="body">
         <span className="l"><span className="nm">{tt(z.titel)}</span><span className="tm">{tt(z.tm)}</span></span>
@@ -1136,7 +1136,7 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
           <span className="ics">{stummZeilen.has(z.id) && <span className="km-stumm" title={tt("Stummgeschaltet")} aria-label={tt("Stummgeschaltet")} data-anker="team.zeile.stumm"><Ic n="mute" /></span>}{z.pin && <Ic n="pin" />}{z.u > 0 && <span className={"badge" + (z.urg ? " urg" : "")} data-anker={z.urg ? "team.zeile.dringend" : undefined}>{z.u}</span>}
             <span className="rowmenu" role="button" tabIndex={0} aria-label={tt("Chat-Menü")} aria-haspopup="menu" data-anker={"team.zeile.menue." + z.id}
               onClick={(e) => { e.stopPropagation(); const a = e.currentTarget; setMenue((x) => (x && x.anker === a ? null : { art: "zeile", anker: a, z })); }}
-              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); const a = e.currentTarget; setMenue({ art: "zeile", anker: a, z }); } }}><Ic n="chev" /></span></span></span>
+              onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); const a = e.currentTarget; setMenue({ art: "zeile", anker: a, z }); } }}><Ic n="chev" /></span></span></span>{wartetVon(z.id) && <span className="km-wartet-z" data-anker="team.zeile.wartet">{tt(wartetVon(z.id).satz)}</span>}
       </span>
     </button>);
   let links;
@@ -1185,9 +1185,9 @@ export default function KommTeam({ ich, nurLesen = false, dispoProfiles, setDisp
           <PersonAv foto={fotoVonAdresse(k.email)} ab={avatarFarbe(k.email)} ini={initialen(wer(k))} label={wer(k)} /><span className="km-on-n">{vornameAnzeige(wer(k))}</span></button>))}</div>}
     </div>
     <div className="list" id="clist">
-      {!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
-      {zeilen.map((z, i) => [(i === 0 || zeilen[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3} data-anker={"team.chats.seite." + (z.seite || "dispo")}>{tt(SEITEN[z.seite] || SEITEN.dispo)}</div>, zeileKnopf(z)])}   {/* HOTFIX 09.11 (Proprietaire) : Dispo et Mitarbeiter, deux côtés titrés */}
-      {!zeilen.length && <div className="empty-l">{tt(q ? "Keine Chats oder Kontakte gefunden" : "Keine Chats")}</div>}
+      {!q && wartetListe && <OhneAntwort liste={wartetListe} an={filter === "wartet"} onWahl={setFilter} />}{!q && zeilenArchiv.length > 0 && <ArchivZeile zahl={zeilenArchiv.filter((z) => z.u > 0).length} onClick={() => panelWahl("archived")} />}
+      {zeilenSicht.map((z, i) => [(i === 0 || zeilenSicht[i - 1].seite !== z.seite) && <div key={"seite-" + (z.seite || "dispo")} className="km-seite" role="heading" aria-level={3} data-anker={"team.chats.seite." + (z.seite || "dispo")}>{tt(SEITEN[z.seite] || SEITEN.dispo)}</div>, zeileKnopf(z)])}   {/* HOTFIX 09.11 (Proprietaire) : Dispo et Mitarbeiter, deux côtés titrés */}
+      {!zeilenSicht.length && <div className="empty-l">{tt(q ? "Keine Chats oder Kontakte gefunden" : "Keine Chats")}</div>}
     </div></>;
 
   // --- le rail (renderRail) : Chats · Mitteilungen · Postfach | Aufgaben · Anträge · Anforderung ---

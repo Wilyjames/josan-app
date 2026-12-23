@@ -118,6 +118,20 @@ export function geaenderteSchichten(data, schichten, tor = bestaetigungsTorLesen
   return n;
 }
 
+/** MA-1 (23.12) : les Schichten qu'il a REFUSÉES (statut « abgelehnt », le même que le Plan) — elles n'attendent plus sa
+ *  réponse. Porte non chargée → aucune (le compte d'avant). */
+export function abgelehnteSchichten(data, schichten, tor = bestaetigungsTorLesen()) {
+  const aus = new Set(), karten = new Map();
+  if (!tor || !data || !Array.isArray(data.weeks)) return aus;
+  for (const e of schichten || []) {
+    if (!e || e.wi == null) continue;
+    if (!karten.has(e.wi)) karten.set(e.wi, wochenStatus(data.weeks[e.wi], tor.conf || null, tor.conf2 || null));
+    const st = karten.get(e.wi).get(e.id);
+    if (st && st.st === "abgelehnt") aus.add(e);
+  }
+  return aus;
+}
+
 export function lageMitarbeiter({
   data = null, person = null, jetzt = null, welt = null,
   vorschau = null, auftraege = null, dossiers = undefined, zaehlt = null,   /* AUDIT2-1113 A2-ma-16 : (e) → bool, ce que le Plan laisse confirmer ; absent = comportement d'avant */
@@ -138,6 +152,8 @@ export function lageMitarbeiter({
   const planGelesen = !!(data && Array.isArray(data.weeks)) && !!name;
   const schichten = planGelesen ? naechsteSchichtenVon(data, name, maId, now) : [];   // n°139 : AUS = nextShifts(data, name, now) tel quel
 
+  const abgelehnt = abgelehnteSchichten(data, schichten), wartet = (e) => e.unbestaetigt && !abgelehnt.has(e);   // MA-1
+
   const horizonte = LAGE_HORIZONTE.map((h) => {
     const bis = plusTage(heute, h.tage - 1);
     //  BUGS-947/S084-2 — LE PLAN NON LU N'EFFACE PAS LES PIÈCES LUES. Cette
@@ -155,7 +171,7 @@ export function lageMitarbeiter({
     // Schicht que personne n'avait confirmée : le compteur « offen » ne lisait
     // que le Kompass. Une Schicht non confirmée (la porte de `weekEinsaetze`
     // la marque `unbestaetigt`) est ce que le Mitarbeiter a de plus ouvert.
-    const unbestaetigt = drin.filter((e) => e.unbestaetigt).length;
+    const unbestaetigt = drin.filter(wartet).length;
     return {
       id: h.id, wort: h.wort, von: heute, bis,
       stand: etwas ? LAGE_STAND.OFFEN : lesbarAn() && !(kompass.gelesen && nachweise.gelesen) ? LAGE_STAND.NICHT_GELESEN : LAGE_STAND.LEER,
@@ -196,7 +212,7 @@ export function lageMitarbeiter({
     // MA : les Schichten non confirmées de toutes les semaines publiées à venir (semaine en cours + suivantes), pas
     // seulement les 7 jours. Les horizons ne changent pas (le bandeau du Plan compte la semaine affichée). Sans plan : null.
     bestaetigen: planGelesen
-      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && e.unbestaetigt && (typeof zaehlt !== "function" || zaehlt(e))).length,
+      ? { unbestaetigt: schichten.filter((e) => schichtTag(e) >= heute && wartet(e) && (typeof zaehlt !== "function" || zaehlt(e))).length,
         geaendert: geaenderteSchichten(data, schichten.filter((e) => schichtTag(e) >= heute)) }
       : null,
     // r363.8 · DIE STARTSEITE, WARM : die nächste Schicht, die `nextShifts`
@@ -244,6 +260,18 @@ function kompassFuer(welt, schichten, name) {
   return { gelesen, punkte: gelesen ? [...punkte.values()] : [] };
 }
 
+/** MA-1 (23.12) : le même Nachweis tenu deux fois (la Qualifikation ET la pièce de la Verwaltung : même nom, même date) compte une fois ;
+ *  avant : « 2 Nachweise erneuern » pour un seul SiPo-Schein. Sans nom ou sans date, rien n'est rapproché. */
+export function jeStueckEinmal(liste) {
+  const da = new Map(), aus = [];
+  for (const d of liste) {
+    const s = (d && d.stueck) || {}, k = txt(s.name) && txt(s.gueltigBis) ? `${txt(s.name).toLowerCase()}|${txt(s.gueltigBis).slice(0, 10)}` : null;
+    if (k && da.has(k)) { const i = da.get(k); if (((d.schichten || []).length) > ((aus[i].schichten || []).length)) aus[i] = d; continue; }
+    if (k) da.set(k, aus.length);
+    aus.push(d);
+  }
+  return aus;
+}
 /** Les pièces qui ne seront plus valables à la fin de l'horizon : expirées,
  *  ou dont la fin de validité tombe avant `bis`. Une date illisible n'est
  *  pas « valable » : elle reste à vérifier, et elle compte. */
@@ -264,5 +292,5 @@ function nachweiseBis(meine, bis) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(g)) return true;
     return g <= bis;
   });
-  return { gelesen: true, liste };
+  return { gelesen: true, liste: jeStueckEinmal(liste) };
 }

@@ -535,9 +535,13 @@ export function mappeKopf(welt, { schicht = null, person = "", profil = null } =
 /** Un point de l'en-tête : le fait, nu, et de quoi y aller. La phrase reste
  *  traduisible (ni nombre ni nom dedans) ; les noms voyagent à côté. */
 function kopfPunkt(e) {
+  // MA-2 · 23.12.2026 : ce point est lu par le Mitarbeiter (sa Mappe, Josan). À qui appartient la mesure est une question
+  // du bureau : lui lit que c'est signalé. La réponse connue (Fremdfirma) reste dite, la file du bureau ne change pas.
+  const ma = text(e.regel) === "material_nicht_bereit" && /^Material nicht erhalten — (?!Bereitstellung)/.test(text(e.text))
+    ? { text: "Material nicht erhalten", ursache: "Das ist gemeldet. Die Materialwirtschaft ist informiert." } : null;
   return {
     id: e.id, regel: e.regel, ic: e.ic, schwere: e.schwere,
-    text: e.text, ursache: e.ursache,
+    text: ma ? ma.text : e.text, ursache: ma ? ma.ursache : e.ursache,
     baustelle: e.baustelle, tag: e.tag, person: e.person,
     objekte: e.objekte, anzahl: e.anzahl,
     abschluss: abschlussVon(text(e.regel)),   // SMART CH7

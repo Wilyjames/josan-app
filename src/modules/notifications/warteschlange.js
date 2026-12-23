@@ -11,6 +11,7 @@
 // ============================================================
 export const WS_KEY = "josan.glocke.warteschlange";
 export const WS_MAX = 200;
+export const WS_LOT = 100; export const WS_TEILEN = 8;
 export const WS_FRIST_MS = 24 * 3600 * 1000;
 
 const lesen = () => {
@@ -31,20 +32,23 @@ const schreiben = (l) => {
 export function istVorlaeufig(error) {
   if (!error) return false;
   const status = Number(error.status || 0);
-  if (status >= 500) return true;
+  if (status >= 500 || status === 408 || status === 429) return true;   // 23.12.2026 : délai, trop d'appels
   if (status >= 400) return false;
-  if (error.code) return false;
+  if (error.code) return false;   // sans statut seulement : un 503 de l'API porte aussi un code (PGRST002), voir mitStatus
   return /fetch|network|load failed|timeout|timed out|abort|offline|ECONN|ENOTFOUND|socket/i.test(String(error.message || error));
 }
+
+/** 23.12.2026 (A5) : supabase-js rend le statut À CÔTÉ de l'erreur ; sans lui, un 503 passait pour un refus et la cloche était perdue. */
+export const mitStatus = (error, status) => (error && error.status == null && Number(status) > 0 ? { message: error.message, code: error.code, status: Number(status) } : error);
 
 export function anzahl() { return lesen().length; }
 
 /** Das Lot merken — dasselbe Lot desselben Kontos nur einmal ; die ältesten fallen zuerst. */
-export function merken(uid, liste, jetzt = Date.now()) {
+export function merken(uid, liste, jetzt = Date.now(), mehr = null) {
   if (!uid || !Array.isArray(liste) || !liste.length) return;
   const sig = JSON.stringify(liste);
   const l = lesen().filter((e) => !(e.uid === uid && JSON.stringify(e.liste) === sig));
-  l.push({ uid, am: jetzt, liste });
+  l.push({ uid, am: jetzt, liste, ...(mehr || {}) });
   schreiben(l.slice(-WS_MAX));
 }
 
@@ -54,17 +58,38 @@ export async function abspielen({ uid, senden, jetzt = Date.now() } = {}) {
   const aus = { gesendet: 0, offen: 0, verworfen: 0 };
   const alle = lesen();
   if (!uid || !alle.length) return aus;
-  const bleibt = [];
+  const bleibt = [], dran = [];
   for (const e of alle) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
+    dran.push(e);
+  }
+  // 23.12.2026 (A5) : ce qui attend part en lots (au plus WS_LOT cloches), plus un appel par geste. Un lot refusé, ou un 500 (une seule cloche
+  // peut en être la cause), est coupé en deux jusqu'à elle, WS_TEILEN fois au plus ; ensuite un refus se cherche geste par geste, un 500 vaut
+  // une panne. Une panne arrête le passage : le reste attend le suivant (repository.js, `nachholTakt` : 2, 6, 18, 54, 120 s).
+  let panne = false, teilen = WS_TEILEN;
+  const spielen = async (lot) => {
+    if (panne) { aus.offen += lot.length; bleibt.push(...lot); return; }
     let r;
-    try { r = await senden(e.liste); }
+    try { const l = lot.flatMap((e) => e.liste); r = await (lot[0].karte ? senden(l, lot[0]) : senden(l)); }
     catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
-    if (!r || !r.error) { aus.gesendet++; for (const n of e.liste) if (ohneKennung(n)) nachgespieltMerk.set(inhalt(n), { am: Date.now(), n }); continue; }   // audit 11.11 (D2) : voir `nachgespielt`, en bas
-    if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
+    if (!r || !r.error) {
+      aus.gesendet += lot.length;
+      for (const n of lot.flatMap((e) => e.liste)) if (ohneKennung(n)) nachgespieltMerk.set(inhalt(n), { am: Date.now(), n });   // audit 11.11 (D2) : voir `nachgespielt`, en bas
+      return;
+    }
+    const fehler = mitStatus(r.error, r.status), spaeter = istVorlaeufig(fehler);
+    if (spaeter && (Number(fehler.status) !== 500 || (lot.length > 1 && teilen <= 0))) { panne = true; aus.offen += lot.length; bleibt.push(...lot); return; }
+    if (lot.length > 1 && teilen > 0) { teilen--; const m = Math.ceil(lot.length / 2); await spielen(lot.slice(0, m)); await spielen(lot.slice(m)); return; }
+    if (lot.length > 1) { for (const e of lot) await spielen([e]); return; }
+    if (spaeter) { aus.offen++; bleibt.push(...lot); if (teilen <= 0) panne = true; return; }
     aus.verworfen++;
-    console.warn("[notifications] nachgeholte Glocke abgewiesen", r.error.message || r.error);
+    console.warn("[notifications] nachgeholte Glocke abgewiesen", fehler.message || fehler);
+  };
+  for (let i = 0; i < dran.length;) {
+    const lot = [dran[i++]]; let zahl = lot[0].liste.length;
+    while (i < dran.length && !dran[i].karte === !lot[0].karte && zahl + dran[i].liste.length <= WS_LOT) { zahl += dran[i].liste.length; lot.push(dran[i++]); }
+    await spielen(lot);
   }
   // Was während des Nachspielens neu gemerkt wurde, bleibt erhalten.
   const neu = lesen().filter((e) => !alle.some((a) => a.uid === e.uid && a.am === e.am && JSON.stringify(a.liste) === JSON.stringify(e.liste)));
@@ -187,18 +212,49 @@ export async function rueckzugAbspielen({ uid, ruecknehmen, jetzt = Date.now() }
   if (!rueckzugAn()) return aus;
   const alle = rzLesen();
   if (!uid || !alle.length) return aus;
-  const bleibt = [];
+  const bleibt = []; let probe = WS_TEILEN;   // 23.12.2026 (A5) : une panne arrête le passage ; un 500, après huit
   for (const e of alle) {
     if (e.uid !== uid) { bleibt.push(e); continue; }
     if (jetzt - Number(e.am || 0) > WS_FRIST_MS) { aus.verworfen++; continue; }
+    if (probe <= 0) { aus.offen++; bleibt.push(e); continue; }
     let r;
     try { r = await ruecknehmen(e.ids); } catch (err) { r = { error: { message: String((err && err.message) || err) } }; }
     if (!r || !r.error) { aus.gesendet++; continue; }
-    if (istVorlaeufig(r.error)) { aus.offen++; bleibt.push(e); continue; }
+    if (istVorlaeufig(mitStatus(r.error, r.status))) { probe = Number(mitStatus(r.error, r.status).status) === 500 ? probe - 1 : 0; aus.offen++; bleibt.push(e); continue; }
     aus.verworfen++;
     console.warn("[notifications] nachgeholter Rückzug abgewiesen", r.error.message || r.error);
   }
   const neu = rzLesen().filter((e) => !alle.some((a) => a.uid === e.uid && a.am === e.am && JSON.stringify(a.ids) === JSON.stringify(e.ids)));
   rzSchreiben([...bleibt, ...neu]);
   return aus;
+}
+/** 23.12.2026 : liegt dieses Lot dieses Kontos wirklich in der Warteschlange ? (privates Fenster, Speicher voll : nein) */
+export function enthaelt(uid, liste) { const sig = JSON.stringify(liste); return lesen().some((e) => e.uid === uid && JSON.stringify(e.liste) === sig); }
+
+// ------------------------------------------------------------
+//  23.12.2026 · C4-ABNAHME-3 (Folge) — DIE GESTEN AN DER CLOCHE, die ohne Schalterkarte getippt wurden (gelesen, Quittung, Ablehnung, Rückzug …).
+//  Je Konto, in der Reihenfolge des Tippens. Eine Quittung ist ein Nachweis : 14 Tage (ein Tablet bleibt über das Wochenende zu) ;
+//  ein Rückzug 24 h wie das Senden (danach kann dieselbe Kennung etwas Neues sagen). Das Nachspielen steht in repository.js (gestenNachspielen).
+// ------------------------------------------------------------
+export const GESTEN_KEY = "josan.glocke.gesten";
+export const GESTE_FRIST_MS = 14 * 24 * 3600 * 1000;
+const istRueckzug = (e) => /^(zurueckziehen|mitarbeiterEntfernt)/.test(e.geste);
+export function gestenLesen(uid = null, jetzt = Date.now()) {
+  try {
+    const roh = window.localStorage.getItem(GESTEN_KEY); const l = roh ? JSON.parse(roh) : [];
+    return (Array.isArray(l) ? l : []).filter((e) => e && e.uid && e.geste && Array.isArray(e.args) && jetzt - Number(e.am || 0) <= (istRueckzug(e) ? WS_FRIST_MS : GESTE_FRIST_MS) && (!uid || e.uid === uid));
+  } catch { return []; }
+}
+const gestenSchreiben = (l) => { try { if (l.length) window.localStorage.setItem(GESTEN_KEY, JSON.stringify(l)); else window.localStorage.removeItem(GESTEN_KEY); } catch { /* gesteMerken prüft, ob es drin ist */ } };
+/** true = die Geste liegt wirklich auf dem Gerät (privates Fenster, Speicher voll : false, der Aufrufer sagt es der Person). */
+export function gesteMerken(e) {
+  const k = e.am + "-" + Math.random().toString(36).slice(2, 10);
+  gestenSchreiben([...gestenLesen(), { ...e, k }]);
+  return gestenLesen().some((x) => x.k === k);
+}
+export function gesteErledigt(k) { gestenSchreiben(gestenLesen().filter((e) => e.k !== k)); }
+/** Dieselbe Kennung wurde danach neu gesendet : ihr wartender Rückzug gilt nicht mehr. */
+export function gestenRueckzugVergessen(ids) {
+  const neu = new Set((Array.isArray(ids) ? ids : []).filter(Boolean).map(String)); const alle = gestenLesen(); if (!neu.size || !alle.some(istRueckzug)) return;
+  gestenSchreiben(alle.map((e) => (e.geste.startsWith("zurueckziehen") ? { ...e, geste: "zurueckziehenAlle", args: [[].concat(e.args[0]).filter((i) => !neu.has(String(i)))] } : e)).filter((e) => !e.geste.startsWith("zurueckziehen") || e.args[0].length));
 }

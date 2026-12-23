@@ -9,7 +9,7 @@ import { emptyBlock, weekEinsaetze, zusatzNormalisieren } from "./woche.js";
 // du gabarit. Citées, jamais recopiées.
 import { nachweisNormalisieren, buchstabeVon } from "./nachweis.js";
 import { matNormalisieren } from "./atws.js";
-import { funktionAnzeige, funktionenTeilen } from "./funktionen.js";
+import { funktionAnzeige, funktionenTeilen } from "./funktionen.js"; import { materialDesTages } from "./planMaterial1223.js";
 
 // ---------- Excel Import (liest auch A=Ansprechpartner, R=Treffpunkt) ----------
 // Bloc 27b : App.jsx charge ce fichier À LA DEMANDE (import dynamique) —
@@ -518,6 +518,7 @@ export async function exportBaukastenExcel(data,toast){
             const pr=ws.getRow(r);pr.getCell(1).value=pd.funktion||"";pr.getCell(2).value=pd.gemeldet||"";pr.getCell(3).value=pd.abgerechnet||"";pr.getCell(4).value=isX(pd.auto)?"🚗":"";
             pr.getCell(1).font={bold:true,color:{argb:GOLDD},size:10};pr.getCell(4).alignment={horizontal:"center"};
             for(let c=1;c<=4;c++)pr.getCell(c).border={bottom:{style:"hair",color:{argb:LINE}}};r++;});
+          materialDesTages(w,b,d,data.weeks,tt).forEach((text,i)=>{const mr=ws.getRow(r);mr.getCell(1).value=i?"":tt("Material");ws.mergeCells(r,2,r,6);mr.getCell(2).value=text;mr.eachCell(c=>{c.font={size:9,color:{argb:"FF5A6572"}};});r++;});   // A1 23.12 : le matériel du jour, comme au Kasten
           r++;});
         r++;});
     });

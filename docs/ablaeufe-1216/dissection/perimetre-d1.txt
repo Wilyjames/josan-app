@@ -2,6 +2,7 @@ src/legacy/App.jsx
 src/lib/befehle.js
 src/lib/befehle.metier.js
 src/modules/abwesenheit/aenderung.js
+src/modules/abwesenheit/aenderungGlocke.js
 src/modules/abwesenheit/aenderungMaId.js
 src/modules/abwesenheit/aenderungSpur.js
 src/modules/abwesenheit/antragMaId.js
@@ -45,6 +46,7 @@ src/modules/abwesenheit/useUrlaubVorschau.js
 src/modules/abwesenheit/vorschussTag.js
 src/modules/abwesenheit/wirkung.js
 src/modules/abwesenheit/zeitMeldungFolgeTor.js
+src/modules/abwesenheit/zeitraumZusatz.js
 src/modules/abwesenheit/zurueckziehenMaId.js
 src/modules/bestaetigung/absenz.js
 src/modules/bestaetigung/befehle.js
@@ -193,6 +195,7 @@ src/modules/einsatzsteuerung/assistentOben1220.jsx
 src/modules/einsatzsteuerung/auditFix1208.js
 src/modules/einsatzsteuerung/avisEinePlanWoche.js
 src/modules/einsatzsteuerung/aviseNurOffen.js
+src/modules/einsatzsteuerung/bogenEscape1223.js
 src/modules/einsatzsteuerung/components/AdressenErfassen.jsx
 src/modules/einsatzsteuerung/components/AssistentPanel.jsx
 src/modules/einsatzsteuerung/components/BaremEditor.jsx
@@ -257,6 +260,7 @@ src/modules/einsatzsteuerung/vorschlagZeilen.js
 src/modules/einsatzsteuerung/wmGriffSchalter.js
 src/modules/einsatzsteuerung/wocheKonflikt1215.jsx
 src/modules/einsatzsteuerung/wochePruefen.js
+src/modules/einsatzsteuerung/zuTunVorbei1223.js
 src/modules/einsatzsteuerung/zusatz.js
 src/modules/einsatzsteuerung/zwillingBlase.js
 src/modules/einsatzsteuerung/zwillingWocheSchalter.js
@@ -277,6 +281,7 @@ src/modules/koordination/components/MeineZiele.jsx
 src/modules/koordination/components/TeamleiterBereich.jsx
 src/modules/koordination/components/entscheidungsfeldZielStil.js
 src/modules/koordination/eskalationServer.js
+src/modules/koordination/faktZeichen.js
 src/modules/koordination/faktenVerlauf.js
 src/modules/koordination/gfAbteilungSteuerung.js
 src/modules/koordination/gfCockpitSchnell1220.js
@@ -337,6 +342,7 @@ src/modules/ma-einreichen/krankEmpfaenger.js
 src/modules/ma-einreichen/ma-c2-verdrahtung.js
 src/modules/ma-einreichen/mq.js
 src/modules/ma-profil/ProfilMaquette.jsx
+src/modules/ma-profil/ProfilOhneAkte.jsx
 src/modules/ma-profil/ProfilTeamNachweise.jsx
 src/modules/ma-profil/anforderungKarte.js
 src/modules/ma-profil/meineDokumente.js
@@ -345,11 +351,13 @@ src/modules/ma-profil/nachweisEingangGlocke.js
 src/modules/ma-profil/nachweisFolgen.js
 src/modules/ma-profil/nachweisStand.js
 src/modules/ma-profil/profilStil.js
+src/modules/ma-profil/profilTexte1223.js
 src/modules/ma-profil/seedPalette.profil.js
 src/modules/ma-profil/spalten.js
 src/modules/ma-suche/MaC2Suche.jsx
 src/modules/ma-suche/MaC2SucheTor.jsx
 src/modules/ma-suche/auswahl.js
+src/modules/ma-suche/bereiche.js
 src/modules/ma-suche/mq.js
 src/modules/ma/MaPlan.jsx
 src/modules/ma/MeineUnterschriften.jsx
@@ -405,6 +413,7 @@ src/modules/maDesign2/mq.js
 src/modules/maDesign2/paletteVersen.js
 src/modules/maDesign2/plan/EntzogeneSchichten.jsx
 src/modules/maDesign2/plan/Plan.jsx
+src/modules/maDesign2/plan/andereWochen.js
 src/modules/maDesign2/plan/istOffen.js
 src/modules/maDesign2/plan/lnDigitalAn.js
 src/modules/maDesign2/plan/planGesten.js
@@ -448,6 +457,7 @@ src/modules/maHeute/planPastilleN1.js
 src/modules/maHeute/sakraAushangMaId.js
 src/modules/maHeute/stil.js
 src/modules/maHeute/tagWechsel.js
+src/modules/maHeute/tagesStand.js
 src/modules/maHeute/teamRest.js
 src/modules/maTabbar/MaNav.jsx
 src/modules/maTabbar/MaTabIcon.jsx

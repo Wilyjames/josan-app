@@ -32,7 +32,7 @@
 //  pureté serait une façade et le banc mesurerait un décor.
 // ============================================================
 import { clean, namensSchluessel, gleicherName } from "../../lib/format.js"; import { abwesenheitInKraft } from "../abwesenheit/regeln.js"; import { schalterAn as zbSchalterAn } from "../../lib/schalterKarte.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js";
 import { dwKey, dsKey } from "../durchfuehrung/logic.js";
 import { sKey } from "../bestaetigung/logic.js";
 import { wochenEintrag } from "../../lib/wochenEintrag.js";
@@ -137,7 +137,7 @@ export function istBrancheVon(roh) {
   return { von: clean(roh.von) || null, bis: clean(roh.bis) || null,
     pause: roh.pause == null ? null : roh.pause,
     abgleich: clean(roh.st) || null, planNetto: roh.plan == null ? null : roh.plan,
-    ts: clean(roh.ts) || null, quelle: null, ...(roh.geprueft && typeof roh.geprueft === "object" ? { geprueft: roh.geprueft } : {}), ...(roh.meldung && typeof roh.meldung === "object" ? { meldung: roh.meldung } : {}) };   // EXT-20 : la Prüfung du Lohn-Manager et la Meldung du Sakra voyagent avec — le miroir les repose
+    ts: clean(roh.ts) || null, quelle: null, ...(clean(roh.st) === "abgelehnt" && clean(roh.motiv) ? { motiv: clean(roh.motiv) } : {}), ...(roh.geprueft && typeof roh.geprueft === "object" ? { geprueft: roh.geprueft } : {}), ...(roh.meldung && typeof roh.meldung === "object" ? { meldung: roh.meldung } : {}) };   // EXT-20 : la Prüfung du Lohn-Manager et la Meldung du Sakra voyagent avec — le miroir les repose
 }
 
 /** Le jour ISO d'un Einsatz dans sa semaine — "" quand la semaine n'a pas de

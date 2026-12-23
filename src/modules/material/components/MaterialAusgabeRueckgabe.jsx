@@ -28,7 +28,7 @@ export default function MaterialAusgabeRueckgabe({ mat, weeks = [], week = null,
   })), [laedt, mat, weeks, jetzt]);
   const { nav } = useOrdnung(teil === "anfragen" ? "material-ma-anfragen" : "material-ausgabe-rueckgabe", { weeks, week });
   if (!ar) return teil === "anfragen" ? null : <div className="empty" role="status">{tt("Wird geladen …")}</div>;
-  if (teil === "anfragen") {
+  if (teil === "anfragen") { if (mat.fehler) return null;   // A4 (23.12) : Lager nicht gelesen ≠ « keine Rückgabe wartet » — der Kopf sagt es
     return <MaAnfragen nav={nav} anfragen={ar.maAnfragen} titel="Neue Rückgaben von Mitarbeitern" einheit={["Rückgabe", "Rückgaben"]}
       leer="Keine eingereichte Rückgabe von Mitarbeitern wartet auf Prüfung." />;
   }

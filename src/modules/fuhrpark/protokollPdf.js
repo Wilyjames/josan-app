@@ -8,6 +8,7 @@
 //  `bilder` : { unterschrift: dataURL|null, fotos: [dataURL] } — lus par
 //  l'appelant (getFile), pour que ce fichier reste sans stockage.
 // ============================================================
+import { winAnsiSchuetzen } from "../../lib/export/winansi.js";
 import { protokollDateiname, zeitText } from "./fahrzeugAkte.js"; import { dateiAusgeben, ausgabeBlob } from "../../lib/dateiAusgabe.js";   // MOBIL-B : la porte de sortie commune
 
 const s = (x) => String(x == null ? "" : x).trim();
@@ -40,7 +41,7 @@ export function protokollZeilen(p, fahrzeug = null) {
  *  @returns le nom du fichier. */
 export async function protokollPdfLaden(p, fahrzeug = null, bilder = {}) {
   const { jsPDF } = await import("jspdf");
-  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const doc = winAnsiSchuetzen(new jsPDF({ unit: "mm", format: "a4" }));   // „Łukasz“ kam als „Aukasz“ heraus
   const R = 16, B = 210 - 2 * R;
   let y = 18;
   doc.setFont("helvetica", "bold"); doc.setFontSize(15);
@@ -53,8 +54,10 @@ export async function protokollPdfLaden(p, fahrzeug = null, bilder = {}) {
     const zeilen = doc.splitTextToSize(String(v), B - 58);
     if (y + zeilen.length * 5 > 280) { doc.addPage(); y = 18; }
     doc.setFont("helvetica", "bold"); doc.text(k, R, y);
-    doc.setFont("helvetica", "normal"); doc.text(zeilen, R + 58, y);
-    y += Math.max(1, zeilen.length) * 5 + 1.5;
+    doc.setFont("helvetica", "normal");
+    // Ein Text höher als eine Seite läuft auf der nächsten weiter; vorher fiel sein Ende unter den Blattrand.
+    for (let i = 0; i < zeilen.length;) { const teil = zeilen.slice(i, i + Math.max(1, Math.floor((280 - y) / 5))); doc.text(teil, R + 58, y); i += teil.length; if (i < zeilen.length) { doc.addPage(); y = 18; } else y += teil.length * 5 + 1.5; }
+    if (!zeilen.length) y += 6.5;
   }
   const fotos = (bilder.fotos || []).filter((d) => bildFormat(d));
   if (fotos.length) {
