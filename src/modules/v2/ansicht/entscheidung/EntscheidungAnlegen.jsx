@@ -24,7 +24,7 @@ import { anlegenAn, ANLEGEN_RECHT } from "./schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT, MAX_OPTIONEN } from "./modell.js";
 import { dossierVerlauf } from "./dossierVerlauf.js"; import { wirkungAn } from "./wirkungFelder1220.js"; import { WirkungEingabe, WirkungAnzeige } from "./WirkungFelder1220.jsx";   // I120b n° 03 (14-13, 14-18) : versions et conflit, lecture seule, clé concept:v2_audit_14_15_1219 · C3 20.12 : concept:v2_dossier_wirkung_felder_1220 (AUS : rien)
 import { abweichungMehr } from "./abweichung1220.jsx"; import { statistikAn, bezuegeLesen } from "../../dossier/speicher.js"; import { KetteAbschnitt } from "./StatistikKette1220.jsx";   /* LOT 12 (concept:v2_dossier_statistik_1220, §16.2) : AUS = rien lu, rien monté */   // LOT concept:v2_vorpruefung_abweichung_1220 : AUS = l'élément d'avant, tel quel
-import { zwillingNeuAn } from "../../../zwillingNeu/kern/schalter.js";
+import { zwillingNeuAn } from "../../../zwillingNeu/kern/schalter.js"; import { verlaufAkteur } from "../../../../lib/akteurKarte.js";
 import { faul } from "../../../../components/FaulerBildschirm.jsx";
 
 const EntscheidungenNeu = faul(() => import("../../../zwillingNeu/entscheidung/Anschluss.jsx"));
@@ -73,7 +73,8 @@ export function entscheidungDazu(karte = undefined, recht = appHatRecht, buero =
   const neu = zwillingNeuAn();
   if (!neu && !anlegenAn(karte)) return null;
   let darf = false;
-  try { darf = recht(ANLEGEN_RECHT) === true && buero() === true; } catch { darf = false; }
+  // sans profil nommé, hatRecht répond toujours non dans l'app (setRechteProfil n'est appelé nulle part) : la nouvelle porte nomme ceux de la session
+  try { const a = neu ? verlaufAkteur() : null; darf = (neu ? recht(ANLEGEN_RECHT, a ? [a.drole, ...(a.droles || [])].filter(Boolean) : []) : recht(ANLEGEN_RECHT)) === true && buero() === true; } catch { darf = false; }
   // zwilling:nach_planspiel_1223 : les décisions du Planspiel d'abord ; l'écran d'hier, s'il est allumé, un clic plus loin
   if (neu) return darf ? <EntscheidungenNeu weiteres={anlegenAn(karte) ? () => <EntscheidungAnlegen karte={karte} /> : null} /> : null;
   return darf ? <EntscheidungAnlegen karte={karte} /> : null;
