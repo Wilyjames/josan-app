@@ -79,3 +79,6 @@ export function planAuskunft(b, d, { profil = null, namen = null, ziel = null, v
   dazu('auftrag', txt(day.anr)); dazu('sap', txt(day.sap)); dazu('projekt', txt(day.pnr)); frei('kunde', day.kunde); frei('betra', z.betra); frei('sipla', z.sipla); frei('unterlagen', z.unterlagen)
   return aus
 }
+
+/** Un texte écrit au bureau (tâche, objectif, compte rendu, dossier), sans numéro ni e-mail ; `null` : il touche à du privé (absence, santé, paie, montant), il reste à son écran. */
+export function bueroText(t, max = 220) { const x = ohneNummer(t); return !x || PRIVAT.test(x) || AU.test(x) || PRIVAT_NOTIZ.test(x) || GELD.test(x) ? null : kurz(x, max) }

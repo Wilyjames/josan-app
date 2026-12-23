@@ -40,6 +40,13 @@ describe('planspielFassung · direkt · haeuser', () => {
     S[0].auskunft = A; w.BAU.wochenplan.m.objekte = [{ ...S[0], kurz: 'anders' }]; const { D1 } = haeuserForm(w), ein = D1.o.filter((d) => d.a === 'schicht' && d.i != null)
     expect(ein).toHaveLength(2); expect(ein.every((d) => d.i === 0)).toBe(true); expect(D1.inf).toEqual([[['treffpunkt', 'Tor &lt;3&gt;', ''], ['auftrag', 'A-2026-12', ''], ['hinweis', 'Notiz im Plan, öffnen', 'zu', '/?ort=%2Fplan']]]); expect(D1.infn.treffpunkt).toBe('Treffpunkt'); expect(haeuserForm(welt()).D1.inf).toBe(undefined)
   })
+  it('andere Lesungen: ihre Zeilen stehen vor dem Plan, neue Dinge im ersten Haus, das gelesen ist, und was fehlt, wird gesagt', () => {
+    const w = welt(), S = w.BAU['profil/einsatzleiter'].m.objekte, id = S[0].id; S[0].auskunft = [{ k: 'auftrag', text: 'A-1' }]; w.BAU.qm = { art: 'verweigert' }
+    const o = { id: 'ziel:1', art: 'ziel', name: 'Ziel: Übung', zustand: 'offen', grund: 'Offen.', links: [id] }, ANSCHLUSS = { zeilen: { [id]: [{ k: 'vorort', text: 'Ada ist seit 06:00 Uhr vor Ort, 1 von 1 da.' }] }, dinge: [{ orte: [['qm', 's0'], ['chefin', 's1']], o }, { orte: [['qm', 's0']], o: { ...o, id: 'ziel:2', name: 'Nirgends' } }], luecken: [{ haus: 'chefin', was: 'Dossiers', zu: true }, { haus: 'berichte', was: 'Texte der Tagesberichte', zu: false }] }
+    const { D1, KENN } = haeuserForm({ ...w, ANSCHLUSS }), d = D1.o.find((x) => x.i != null); expect(D1.inf[d.i].map((x) => x[0])).toEqual(['vorort', 'auftrag']); expect(D1.infn.vorort).toBe('Vor Ort')
+    expect(KENN['ziel:1'][0].slice(0, 2)).toEqual(['chefin', 1]); expect(D1.o.some((x) => x.n === 'Nirgends')).toBe(false); expect(D1.h.chefin.x).toContain('Dossiers: für dein Profil nicht freigegeben.'); expect(D1.h.berichte.ng).toEqual(['Texte der Tagesberichte'])
+    expect(haeuserForm({ ...w, ANSCHLUSS: null }).D1.o.length).toBe(D1.o.length - 1)
+  })
   it('eine stornierte Schicht steht an keinem Bahnhof', () => {
     const w = welt(); w.BAU['profil/einsatzleiter'].m.objekte.push({ ...schicht(7, 'Bau 0', []), weg: [{ zustand: 'entfaellt' }] })
     for (const r of haeuserForm(w).D1.bahn) expect(r.flat()).toHaveLength(2)

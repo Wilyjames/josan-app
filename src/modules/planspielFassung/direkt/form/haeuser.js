@@ -4,6 +4,7 @@ import { genau, s, zc } from './worte.js'
 import { NAME as INFO_NAME } from '../../../../lib/planAuskunft1223.js'
 import { ding, linkId } from './ding.js'
 import { MEHR_NAME, mehrVon } from './mehr.js'
+import { ANSCHLUSS_NAME, NICHT_FREI } from '../anschluss/dinge.js'
 import { HAUS_LISTE } from './hausListe.js'
 import { mitRecht, trennen } from '../rechteHaus.js'
 import { baustellenSetzen, personenSetzen } from './plaetze.js'
@@ -27,7 +28,7 @@ const eindeutig = (l) => [...new Set(l)]
  * @param {object} e  BAU, EINZEL, STAMM (Pflicht) ; SAKRA, BSALT (oder null = nicht gelesen) ; heute = JJJJ-MM-TT
  * @returns {{ D1: object, KENN: object, DINGE: object[][] }}  KENN: Kennung der App → [[Haus, Raum, Ding], …] ; DINGE[i]: die Objekte der App hinter dem Ding i, je Haus (für die Handgriffe: gesten/form.js)
  */
-export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, heute, verdeckt = () => false }) {
+export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LEIT = null, ANSCHLUSS = null, heute, verdeckt = () => false }) {
   const modell = (h) => { const m = h === 'sakra' ? SAKRA && SAKRA.sakra : h === 'unterkunft' ? SAKRA && SAKRA.unterkunft : (BAU[PROFIL[h] || h] || {}).m; return m && m.achse ? m : null }
   // refus ≠ panne (C2-KONZEPT-RECHTE) : l'app n'ouvre pas ce bâtiment à ce profil. Il reste debout, fermé, et le dit ; il n'est jamais « nicht gelesen ».
   const zu = (h) => { const b = BAU[PROFIL[h] || h] || BAU[h]; return !modell(h) && !!b && b.art === 'verweigert' }
@@ -46,8 +47,11 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const merke = (id, h, r, i) => { if (!id) return; const l = KENN[id] = KENN[id] || []; if (!l.some((x) => x[0] === h)) l.push([h, r, i]); const k = /^schicht:\d{4}-\d\d-\d\d:(\d+-\d+)$/.exec(id); if (k) merke('schicht:' + k[1], h, r, i) }
   // was der Wochenplan über eine Schicht sagt, liegt einmal in D1.inf ; jedes Ding dieser Schicht zeigt mit `i` darauf (dieselbe Schicht steht in bis zu fünf Häusern)
   const INF = [], INFM = new Map(), inf = (l) => { const z = l.map((x) => { const e = [x.k, NUMMER.has(x.k) ? genau(x.text) : s(x.text), x.fehlt ? 'fehlt' : x.zu ? 'zu' : '']; if (x.ziel) e.push(x.ziel); return e }), k = JSON.stringify(z); let i = INFM.get(k); if (i == null) { i = INF.length; INF.push(z); INFM.set(k, i) } return i }
+  // was andere Lesungen über dasselbe Ding sagen (vor Ort, Sicherungsplan, Prüfung …), steht vor dem, was der Plan sagt ; neue Dinge kommen in das erste Haus, das dieses Profil liest
+  const zeilen = (ANSCHLUSS && ANSCHLUSS.zeilen) || {}, dazu = (id) => (id && Object.prototype.hasOwnProperty.call(zeilen, id) ? L(zeilen[id]) : []), neu = new Map()
+  for (const x of L(ANSCHLUSS && ANSCHLUSS.dinge)) { const ort = L(x.orte).find(([h, r]) => { const m = modell(h); return m && L(m.achse.stufen).some((q) => q.id === r) }); if (ort) { if (!neu.has(ort[0])) neu.set(ort[0], []); neu.get(ort[0]).push({ ...x.o, stufe: ort[1] }) } }
   const nimm = (o, h) => {
-    const d = ding(o, h, lk); if (L(o.auskunft).length) d.i = inf(o.auskunft); const mehr = mehrVon(o); if (mehr.length) d.m = inf(mehr)
+    const d = ding(o, h, lk), plan = [...dazu(o.id), ...L(o.auskunft)]; if (plan.length) d.i = inf(plan); const mehr = mehrVon(o); if (mehr.length) d.m = inf(mehr)
     if (o.art === 'schicht') { const z = bsNam.get(d.n.toLowerCase()); if (z) { d.l = d.l.filter((x) => !/^baustelle:/.test(x)); if (!d.l.includes(z)) d.l.unshift(z) } }
     const k = JSON.stringify(d); let i = OM.get(k); if (i == null) { i = O.length; O.push(d); OM.set(k, i); DINGE.push([]) }
     if (!DINGE[i].some((x) => x.o === o)) DINGE[i].push({ o, h })
@@ -56,7 +60,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   }
   const N = [], NM = new Map(), nam = (t) => { t = s(t); let i = NM.get(t); if (i == null) { i = N.length; N.push(t); NM.set(t, i) } return i }
   const zimmer = (m, h, nurObj) => {
-    const ob = L(m && m.objekte), inh = L(m && m.inhalte)
+    const ob = [...L(m && m.objekte), ...(nurObj ? [] : L(neu.get(h)))], inh = L(m && m.inhalte)
     return L(m && m.achse && m.achse.stufen).map((q, ri) => {
       const d = ob.filter((o) => o.stufe === q.id).sort((a, b) => rang(a) - rang(b)).map((o) => { const i = nimm(o, h); if (!nurObj) merke(o.id, h, ri, i); return i })
       const w = (a) => eindeutig(inh.filter((x) => x.stufe === q.id && x.art === a).map((x) => nam(x.name)))
@@ -73,6 +77,7 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
     if (!m) { const bald = !!(BAU[PROFIL[h] || h] || {}).offen, satz = bald ? BALD : NICHT, zeile = `${a.n}: ${bald ? 'wird gelesen' : 'nicht gelesen'}`; ng.push([h, zeile]); H[h] = { r: a.r.map(([n]) => ({ n, t: '', l: satz, d: [], i: null })), q: '', a: satz, kw: '', x: [], ng: [zeile], fehlt: 1 }; def[h] = { ...a }; continue }
     const nie = (t) => verdeckt(t, h), fehlt = trennen(L(m.nichtGelesen).map((x) => txt(x) || s(x && x.name)).filter(Boolean), nie)   // refus ≠ panne, aussi pour une seule pièce de la maison
     const r = zimmer(m, h).map((x) => ({ ...x, l: mitRecht(x.l, nie) })), mehr = [fehlt.satz, ohneRaum(m)].filter(Boolean)
+    for (const x of L(ANSCHLUSS && ANSCHLUSS.luecken)) if (x.haus === h) { if (x.zu) mehr.push(`${x.was}: ${NICHT_FREI}.`); else fehlt.ng.push(x.was) }
     H[h] = { r, q: s(m.frage), a: txt(m.antwort) || (r.every((x) => !x.d.length) && fehlt.satz) || '', kw: s(m.kw), x: [...mehr, ...L(m.hinweise).map((x) => mitRecht(s(x), nie)).slice(0, 6)], ng: fehlt.ng }
     def[h] = { ...a, r: st.length === a.r.length ? a.r : st.map((q) => [s((q.raum && q.raum.name) || q.name), MOEBEL[(q.raum && q.raum.moebel) || q.moebel] || 'buero']) }
   }
@@ -130,5 +135,5 @@ export function haeuserForm({ BAU, EINZEL, STAMM, SAKRA = null, BSALT = null, LE
   const fz = H.fuhrpark.r.flatMap((r, ri) => r.d.map((i) => [i, ri])).filter(([i]) => /wagen|bus/.test(O[i].a)).map(([i, r], k) => ({ i, r, k }))
   for (let i = 0; i < N.length; i++) N[i] = N[i].replace(/^Bildschirm (\w+)$/, (_, x) => FENSTER[x] || x)
   const inh = L((modell('zwilling') || {}).inhalte), bauStand = [inh.filter((x) => x.stand === 'gebaut' && ['ablauf', 'signal', 'geste', 'schirm', 'haus'].includes(x.art)).length, inh.filter((x) => x.stand === 'noch nicht gebaut').map((x) => s(x.name))]
-  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(INF.length ? { inf: INF, infn: { ...INFO_NAME, ...MEHR_NAME } } : {}), ...(ng.length ? { ng } : {}) }, KENN, DINGE }
+  return { D1: { bauStand, o: O, n: N, h: H, def, bs, ma, fz, achseBs, achseMa, bahn, bruecke, ...(INF.length ? { inf: INF, infn: { ...INFO_NAME, ...MEHR_NAME, ...ANSCHLUSS_NAME } } : {}), ...(ng.length ? { ng } : {}) }, KENN, DINGE }
 }
