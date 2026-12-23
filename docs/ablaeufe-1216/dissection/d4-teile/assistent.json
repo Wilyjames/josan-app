@@ -82,7 +82,7 @@
    ]
   },
   "src/modules/assistent/components/AssistentFrage.jsx": {
-   "lignes": 951,
+   "lignes": 988,
    "tranches": [
     [
      1,
@@ -92,16 +92,16 @@
     [
      200,
      448,
-     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427)."
+     "Fin de VerstandenLeiste, MaVers, carte Antwort (l.239) avec boutons Vorschlag, Relais « Ja, fragen » (l.323, onRelais), gestes (l.335, onGeste). Composant principal (l.349) : stockage geraeteSpeicher (l.374), briefing d'ouverture par frageStellen avec le même droit FRAGEN[id].darf (l.391-400), lecture paresseuse verlauf/auftraege/rueckmeldungen/dauer sur l'appareil (l.411-429), lernenLesen RPC sous josan.lernen (l.422-427). · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      449,
      697,
-     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607."
+     "stellen() l.446 : branche MA (l.452), « Was kommt » (l.460), ordre reconnu → befehl posé dans le fil avec handelnBefehl/entwurfMerken (brouillon « wartet auf Ja », l.487-494), sinon réponse + verlaufMerken (l.509). ÉCRITURES : befehlJa → auftragAusfuehren l.528 + entwurfNachLauf l.530 ; befehlNein → entwurfSchliessen l.535 ; befehlZurueck → rueckgaengigAusfuehren l.540 ; dauerNeu → dauerauftragMerken l.547 ; dauerStand l.555 ; relaisSenden → auftragAusfuehren l.634 + relaisStellen l.638 ; ausfuehren → gesteAusfuehren l.647 ; auftragAnnehmen l.662/667, auftragVerwerfen l.676 ; beurteilen → rueckmeldungMerken l.681 + lernenMerken l.690 ; lernenZuruecksetzen l.693 ; favoritUmschalten l.696 ; dikatErlauben l.607. · Lignes réancrées le 23.12 (diff depuis 741bbe9fb08) ; le contenu du changement n'est pas relu ici."
     ],
     [
      698,
-     951,
+     988,
      "Rendu : onglets Heute/Unterhaltung/Aufträge/Favoriten/Verlauf (l.724), AuftraegeListe (l.734), HeuteReiter (l.739), Verlauf löschen verlaufLeeren l.775, fil avec AuftragKarte Ja/Nein/Zurück (l.822), AntwortPremium (l.828), plan-satz : satzAblegen (sessionStorage) puis gehZu plan (l.842), RueckmeldungLeiste (l.852), ligne ergebnis (l.862), consentement micro (l.879-886), champ et bouton « Fragen » (l.933). Aucun droit vérifié ici : l'écran est au socle STATS_BASE (roles.js:197), chaque porte juge."
     ]
    ]
@@ -442,12 +442,12 @@
    ]
   },
   "src/modules/assistent/wissen/quellen-betrieb.js": {
-   "lignes": 106,
+   "lignes": 107,
    "tranches": [
     [
      1,
-     106,
-     "Chargeurs de LECTURE pour Josan (groupe betrieb) : durchfuehrungRepository.list (l.22), zeitbefundRepository.list (l.29), sonstigeAntraege.uebersicht (l.36), koordination.uebersicht (l.44), bautagebuch.liste sous sa clé (l.53-56), tagesbericht.lesen (l.68), chat.abteilungPosteingang → nombre non lu (l.77), sGet state:msgs → nombre non lu (l.87), notifications.list de la cloche (l.97) ; toute chute → null (sicher l.14). Aucune écriture."
+     107,
+     "Chargeurs de LECTURE pour Josan (groupe betrieb) : durchfuehrungRepository.list (l.22), zeitbefundRepository.list (l.29), sonstigeAntraege.uebersicht (l.36), koordination.uebersicht (l.44), bautagebuch.liste sous sa clé (l.53-56), tagesbericht.lesen (l.68), chat.abteilungPosteingang → nombre non lu (l.77), sGet state:msgs → nombre non lu (l.87), notifications.list de la cloche (l.97) ; toute chute → null (sicher l.14). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -527,7 +527,7 @@
     [
      1,
      99,
-     "Écran Mitteilungen Dispo ↔ MA : sujets visibles par ROLE_TOPICS (allowed l.41), liste triée (l.56). ÉCRITURES state:msgs par setMsgs (sSet, App.jsx:1965) : quittance de lecture rd:true à l'ouverture d'un fil (quittungAuto l.63-65), envoi à un MA (send l.81) puis cloche mitteilungNotif par notificationsRepository.sendeAlle (laeute l.76-77, l.82), diffusion « An ALLE » après frage avec le mot SENDEN (broadcast l.84-98) ; réponse dans un fil d'Abteilung par pultAntwortSenden → chat (l.78)."
+     "Écran Mitteilungen Dispo ↔ MA : sujets visibles par ROLE_TOPICS (allowed l.41), liste triée (l.56). ÉCRITURES state:msgs par setMsgs (sSet, App.jsx:1965) : quittance de lecture rd:true à l'ouverture d'un fil (quittungAuto l.63-65), envoi à un MA (send l.81) puis cloche mitteilungNotif par notificationsRepository.sendeAlle (laeute l.76-77, l.82), diffusion « An ALLE » après frage avec le mot SENDEN (broadcast l.84-98) ; réponse dans un fil d'Abteilung par pultAntwortSenden → chat (l.78). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
      100,
@@ -637,12 +637,12 @@
    ]
   },
   "src/modules/rechte/RechteJeKonto.jsx": {
-   "lignes": 142,
+   "lignes": 143,
    "tranches": [
     [
      1,
-     142,
-     "« Einzelne Personen » sous rechte.je_konto : lit dispo_team_konten (RPC l.60) et rechte_je_konto (l.53, l.65) ; umschalten (l.81) ÉCRIT jeKontoGeben (l.90, refus de se donner à soi-même l.83, fin passée refusée par jeKontoBisIso) ou jeKontoBeenden (l.92), puis prévient la personne : notificationsRepository.sende recht_geaendert (standardMelden l.32-36, appel l.95). Droit serveur rechte.write (migration 20261113432720 l.161)."
+     143,
+     "« Einzelne Personen » sous rechte.je_konto : lit dispo_team_konten (RPC l.60) et rechte_je_konto (l.53, l.65) ; umschalten (l.81) ÉCRIT jeKontoGeben (l.90, refus de se donner à soi-même l.83, fin passée refusée par jeKontoBisIso) ou jeKontoBeenden (l.92), puis prévient la personne : notificationsRepository.sende recht_geaendert (standardMelden l.32-36, appel l.95). Droit serveur rechte.write (migration 20261113432720 l.161). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -692,12 +692,12 @@
    ]
   },
   "src/modules/rechte/zuruecksetzen.js": {
-   "lignes": 25,
+   "lignes": 40,
    "tranches": [
     [
      1,
-     25,
-     "« Passwort vergessen? » : traduit l'erreur de resetPasswordForEmail (zuruecksetzenFehlerText l.18), adresse invalide nommée (l.22), sinon renvoi à l'Administrator/GF (l.16) ; pur, aucune écriture."
+     40,
+     "« Passwort vergessen? » : traduit l'erreur de resetPasswordForEmail (zuruecksetzenFehlerText l.18), adresse invalide nommée (l.22), sinon renvoi à l'Administrator/GF (l.16) ; pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -2924,7 +2924,7 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/rechte/RechteJeKonto.jsx:134",
+      "1": "src/modules/rechte/RechteJeKonto.jsx:135",
       "2": "Regler ohne Wirkung — aucune proposition liée à une Vertretung",
       "3": "src/modules/rechte/RechteJeKonto.jsx:90",
       "4": "Regler ohne Wirkung — aucun don automatique",
@@ -2939,7 +2939,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "Administrator coche un droit pour une personne",
-    "ou": "src/modules/rechte/RechteJeKonto.jsx:124"
+    "ou": "src/modules/rechte/RechteJeKonto.jsx:125"
    },
    "erkennung": {
     "heute": null,

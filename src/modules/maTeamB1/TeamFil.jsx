@@ -6,11 +6,11 @@
 //   CH-08 useReaktionen + ReaktionenUnter (gesperrt en Nur-Ansicht / archivé / retiré) ;
 //   CH-10 ChatAnhang (pièce jointe ouverte en DateiVorschau) ; l'envoi d'une pièce : prepFile + saveFile, une rédaction = un fichier (R16) ;
 //   envoi : konv.senden({ text, dateiId, dateiName, baustelle, sendeSchluessel }, { nurLesen }) + sendeGelungen + brouillonNachSenden.
-//  DÉCIDÉ : Umfrage, Termin, Sprachnachricht, Korrektur/Zurückziehen et la feuille « Anträge & Belege » restent dans
+//  DÉCIDÉ : CRÉER une Umfrage ou un Termin, Korrektur/Zurückziehen et la feuille « Anträge & Belege » restent dans
 //  ChatFil de prod, ouvert par « Alle Funktionen » (onVoll) — parce que les recopier ici doublerait des règles
 //  (R6, MJ-V2/V3, t-3) ; le plus réversible : rien n'est perdu, la palette porte le fil de tous les jours.
 // ============================================================
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react"; import { abteilungWofuer } from "../ma-design/infoSatz.js";
 import { useKonversation } from "../chat/hooks.js";
 import { chatRepository } from "../chat/repository.js";
 import { neuerSendeSchluessel, sendeGelungen, brouillonNachSenden } from "../chat/logic.js"; import { sendeFehlerText } from "../chat/sendeFehler.js";
@@ -28,9 +28,13 @@ import TeamVollbildKnopf from "./TeamVollbild.jsx";
 import SpracheAufnahme from "../chat/components/ChatSprache.jsx";   // t-mateam · Team point 3 : le vocal côté Mitarbeiter, dans le fil de Team
 import SpracheInhalt from "./SpracheInhalt.jsx"; import { teamSpracheSenden } from "./teamSprache.js";
 import "./team-sprache.css";
+// A5 (23.12) : la carte d'une Umfrage / d'un Termin se touche ICI — avant, la bulle ne montrait que « 📊 Umfrage: … », sans réponse à toucher
+// (il fallait deviner « Alle Funktionen »). Mêmes cartes, mêmes crochets que ChatFil ; créer reste dans « Alle Funktionen ».
+import { UmfrageKarte } from "../chat/components/ChatUmfrage.jsx"; import { useUmfragen } from "../chat/useUmfragen.js";
+import { TerminKarte } from "../chat/components/ChatTermin.jsx"; import { useTermine } from "../chat/useTermine.js";
 import { nachAbschlussRest, nachAbschlussText } from "../chat/nachAbschluss.js";   // T11 (12.11) : derrière read_from["chat:nach_abschluss"] = "ein"
 import { useTeamEntwurf } from "./teamEntwurf.js"; import { entwurfPerson } from "./entwurfPerson.js";   // AUDIT2-1113 : brouillon par personne (interrupteur)
-import { IKONE } from "./teamIkonen.js";
+import { IKONE } from "./teamIkonen.js"; import WartetAufNetz from "../../components/WartetAufNetz.jsx";   // MA-TELEFON 23.12 : la bulle dit qu'elle attend
 import { abteilungIkone } from "../../lib/abteilungIkonen.js";
 import "./team-kontrast-1111.css";   // W3-ma (M3.css-ma, 11.11) : contraste et cibles — team-b1.css est à sa borne 79/80
 
@@ -48,17 +52,19 @@ const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(+d) ? "" : d.
 // ouverte ou fermée, ses gestes et la langue (spr : tt garde son identité quand la langue change) sont les mêmes. Banc : __tests__/lot-m-fil-frappe.test.jsx
 const rkVon = (rk, id) => (typeof rk.von === "function" ? rk.von(id) : null);
 const gleicheBulle = (a, b) => a.m === b.m && a.mine === b.mine && a.zu === b.zu && a.tt === b.tt && a.spr === b.spr && a.onOpen === b.onOpen
-  && a.rk.aus === b.rk.aus && a.rk.gesten === b.rk.gesten && a.rk.waehlen === b.rk.waehlen
+  && a.um === b.um && a.ter === b.ter && a.rk.aus === b.rk.aus && a.rk.gesten === b.rk.gesten && a.rk.waehlen === b.rk.waehlen
   && rkVon(a.rk, a.m.id) === rkVon(b.rk, b.m.id) && (a.rk.offen === a.m.id) === (b.rk.offen === b.m.id);
-const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen }) {
+const TeamFilNachricht = memo(function TeamFilNachricht({ m, mine, zu, rk, tt, onOpen, um = null, ter = null, gesten = null, onKarte = null, kvKey }) {
   return (
     <div data-anker={"ma-team-b1.nachricht." + m.id} className={mine ? "mx-bm me" : "mx-bm"} {...rk.gesten(m.id, zu)}>
       {!mine && <span className="mx-who">{m.vonName}</span>}
       <div className="mx-bb">
         {m.dateiId ? <span className="mx-fatt"><ChatAnhang dateiId={m.dateiId} name={m.dateiName} tt={tt} onOpen={onOpen} /></span>
           : (m.dateiName && <span className="mx-fatt"><I d={KLAMMER} />{m.dateiName}</span>)}
-        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt("Gelöscht") : <NachrichtText text={m.text} tt={tt} />}</span>
-        <span className="mx-tm2">{zeit(m.ts || m.zeit)}</span>
+        <span className="mx-txt">{m.sprache && m.sprache.id ? <SpracheInhalt m={m} tt={tt} /> : m.zurueckgezogen ? tt("Gelöscht")
+          : um ? <UmfrageKarte um={um} tt={tt} gesperrt={zu} onWaehlen={gesten.waehlen} onSchliessen={gesten.schliessen} />
+          : ter ? <TerminKarte termin={ter} tt={tt} gesperrt={zu} onZusagen={gesten.zusagen} onAbsagen={gesten.absagen} /> : <NachrichtText text={m.text} tt={tt} />}</span>{!zu && onKarte && !um && !ter && (m.umfrageId || m.terminId) ? <button type="button" className="mx-btn line sm" data-anker="ma-team-b1.karte-antworten" onClick={onKarte}>{tt(m.umfrageId ? "Abstimmen" : "Zusagen")}</button> : null}
+        <span className="mx-tm2">{mine && <WartetAufNetz schluessel={kvKey} id={m.id} liste="messages" klasse="" />}{zeit(m.ts || m.zeit)}</span>
       </div>
       <ReaktionenUnter rk={rk} id={m.id} tt={tt} gesperrt={zu} />
     </div>
@@ -86,6 +92,11 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
   const nimmtAuf = ["startet", "nimmt-auf", "stoppt", "fertig"].includes(sprachPhase);
   const spracheSenden = (e) => teamSpracheSenden(e, { aktiv, konv, nurLesen, archiviert, idRef: spracheIdRef });
   const anzahl = konv.list.length; const spr = activeLocale();
+  // A5 : lues seulement si le fil porte une Umfrage / un Termin (sinon aucune requête) ; un refus se dit sous le fil
+  const objektFehler = (e) => setHinweis("fehler:" + (e && e.code === "42501" ? "Dafür fehlt die Berechtigung." : "Das hat nicht geklappt — bitte erneut versuchen."));
+  const um = useUmfragen(aktiv.konvId, { aus: !konv.list.some((m) => m.umfrageId), stand: anzahl, ichName: name, nurLesen, onFehler: objektFehler });
+  const ter = useTermine(aktiv.konvId, { aus: !konv.list.some((m) => m.terminId), stand: anzahl, ichName: name, nurLesen, onFehler: objektFehler });
+  const gesten = { waehlen: um.waehlen, schliessen: um.schliessen, zusagen: ter.zusagen, absagen: ter.absagen };
   // CH-07 : la quittance de lecture — comme ChatFil, absorbée si le serveur la refuse ; jamais en Nur-Ansicht
   useEffect(() => { if (nurLesen) return; repo.alsGelesen(aktiv.konvId, michId).catch((e) => console.warn("[team] alsGelesen", e)); }, [aktiv.konvId, michId, anzahl, nurLesen, repo]);
   useEffect(() => { const e = endRef.current; if (e && e.parentElement) e.parentElement.scrollTop = e.parentElement.scrollHeight; }, [anzahl]);
@@ -132,7 +143,7 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
       <div className="mx-ch-h">
         <button type="button" className="mx-ib0" data-a="w-back" aria-label={tt("Zurück")} onClick={onZurueck}><I d={ZURUECK} /></button>
         <span className="mx-cav" data-ikone={g.motiv} style={{ "--c": g.farbe }}><I d={g.pfad} /></span>
-        <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt("Direkt an die Abteilung") : art === "direkt" ? [tt("Privat"), schicht && schicht.baustelle].filter(Boolean).join(" · ") : tt("Baustellen-Chat")}</small></span>
+        <span className="mx-tx"><b>{titel}</b><small>{art === "abteilung" ? tt(abteilungWofuer(abteilung && abteilung.id)) : art === "direkt" ? [tt("Privat"), schicht && schicht.baustelle].filter(Boolean).join(" · ") : tt("Baustellen-Chat")}</small></span>
         {vb && <TeamVollbildKnopf {...vb} tt={tt} stelle="fil" />}
         {onVoll && <button type="button" className="mx-ib0" data-a="w-voll" aria-label={tt("Alle Funktionen")} title={tt("Alle Funktionen")} onClick={onVoll}><I d={MEHR} /></button>}
       </div>
@@ -148,10 +159,11 @@ export default function TeamFil({ aktiv, name, michId, tt = (s) => s, nurLesen =
       <div className="mx-msgs">
         {anzahl ? konv.list.map((m) => {
           const mine = m.vonId ? m.vonId === michId : (!!name && m.vonName === name);   // S099-4 : l'id tranche, le nom n'est qu'un repli
-          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau} />;
+          return <TeamFilNachricht key={m.id} m={m} mine={mine} zu={gesperrt || !!m.zurueckgezogen} rk={rk} tt={tt} spr={spr} onOpen={setVorschau}
+            um={m.umfrageId ? um.von(m.umfrageId) : null} ter={m.terminId ? ter.von(m.terminId) : null} gesten={gesten} onKarte={onVoll} kvKey={"chat:konv:" + aktiv.konvId} />;
         }) : konv.gefallen ? <div className="mx-tempty" data-anker="ma-team-b1.fil-nicht-gelesen"><b>{tt("Nachrichten nicht gelesen.")}</b></div> : /* fix:dossier_audit_1219 · FIX-TEAM 09.11 (Proprietaire : fil Einsatzleitung vide, « c'est ça ici pour écrire ? ») : l'état vide de la palette (.mx-tempty), qui montre où écrire */
           <div className="mx-tempty" data-anker="ma-team-b1.fil-leer"><I d={IKONE[art === "abteilung" ? "gruppe" : "bau"]} /><b>{tt("Noch keine Nachrichten")}</b>
-            {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + "."}</small>}</div>}
+            {!gesperrt && <small>{tt("Schreib unten die erste Nachricht") + (titel ? " an " + titel : "") + (/\.$/.test(titel || "") ? "" : ".")}</small>}</div>}
         <span ref={endRef} />
       </div>
       {!archiviert && nachRest != null && <div className="mx-sysm" data-anker="ma-team-b1.nach-abschluss">{tt(nachAbschlussText(nachRest))}</div>}

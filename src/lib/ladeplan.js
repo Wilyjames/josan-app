@@ -10,7 +10,7 @@
 //  fait foi ; la semaine affichée se ré-ancre par TAG, jamais par index
 //  numérique (sinon l'écran sauterait quand l'historique arrive).
 // ============================================================
-import { today0, weekTagFor, revDate, berlinTag, berlinTagPlus } from "./dates.js";
+import { today0, weekTagFor, revDate, berlinTag, berlinTagPlus } from "./dates.js"; import { heuteFehlteImPlan } from "./planUngelesen.js";
 
 /** La FIN de semaine encodée dans le tag « 13.07-19.07.26 » → Date.
  *  yy < 70 → 20yy, sinon 19yy (personne ne planifie 1926). */
@@ -181,6 +181,8 @@ export function laufendeWocheFehlt(weeks, heute = today0(), idx = []) {
 export function wocheNeuVerankern(vorher, nachher, i, heute = today0()) {
   const neu = Array.isArray(nachher) ? nachher.filter(Boolean) : [];
   if (!neu.length) return 0;
+  const heuteIn = (liste) => { const h = berlinTag(heute); return h ? (liste || []).findIndex((w) => { const mo = w && berlinTag(w.monday); return !!mo && h >= mo && h <= berlinTagPlus(mo, 6); }) : -1; };
+  if (heuteFehlteImPlan() && heuteIn(vorher) < 0) { const j = heuteIn(neu); if (j >= 0) return j; }   // MA-3 23.12 : die Woche von heute war nicht gelesen und kommt nach
   const alt = Array.isArray(vorher) ? vorher[i] : null;
   const tag = alt && alt.tag != null ? alt.tag : null;
   if (tag != null) {

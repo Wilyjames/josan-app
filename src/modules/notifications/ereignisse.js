@@ -1731,7 +1731,7 @@ export const CHAT_VORSCHAU_MAX = 80;
 export function chatNotifBasis(konvId, msgId) {
   const k = clean(konvId);
   const m = clean(msgId);
-  return (k && m) ? `${CHAT_NACHRICHT_PRAEFIX}${k}:${m}` : null;
+  return (k && m) ? `${CHAT_NACHRICHT_PRAEFIX}${k}:${CHAT_NACHRICHT_PRAEFIX.length + k.length + 1 + m.length + 42 > 160 ? m.slice(-24).replace(/^[^a-zA-Z0-9]+/, "") : m}` : null;   // A5 (23.12) : le serveur coupe un id de cloche à 160 signes (quelleVon) et le destinataire, écrit à la FIN (« :ma:<uuid> », 42 signes au plus), tombait : cloche refusée (42501). Trop long → la fin de l'id du message (la fin de son uuid) ; court → l'id d'avant
 }
 
 /** L'aperçu : une seule ligne, bornée. Un message vide n'invente pas de texte

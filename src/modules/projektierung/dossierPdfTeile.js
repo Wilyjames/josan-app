@@ -28,7 +28,7 @@
 //  `blattWeitereWortlaut.js` : ce sont les mots d'un document, pas des
 //  libellés d'écran.
 // ============================================================
-import { SEITE } from "./blattPlan.js";
+import { SEITE } from "./blattPlan.js"; import { csvFeld } from "../../lib/export/datev.js";
 import { druckText } from "./druckText.js";
 import { kmSpanne, kmText } from "./schema.js";
 import { PARAMETER } from "./regelwerk.js";
@@ -279,7 +279,7 @@ export const W = Object.freeze({
   D_FIRMA: "Sicherungsunternehmen", D_DATEI: "Datei des Sicherungsplans", D_GEAENDERT: "Dossier zuletzt geändert", D_ERZEUGT: "PDF erzeugt am",
   D_FREIE_STRECKE: "Freie Strecke",
   D_ZUR_PRUEFUNG: "zur Planprüfung gegeben am", D_GEPRUEFT_AM: "geprüft am", D_NICHT_GEPRUEFT: "noch nicht geprüft", D_PRUEFER_OFFEN: "Bestätigung durch Unterschrift (siehe Unterschriften)",
-  D_INHALT: "Inhalt", D_SEITE: "Seite", D_SEITEN: "Seiten", D_NICHT_ENTHALTEN: "Nicht enthalten",
+  D_INHALT: "Inhalt", D_SEITE: "Seite", D_SEITEN: "Seiten", D_NICHT_ENTHALTEN: "Nicht enthalten", D_WEITERE: "… gekürzt, vollständig in Tabelle 3.1 oder im Sicherungsplan",
   D_FESTGESCHRIEBEN: "Die Berechnung ist seit der Planprüfung festgeschrieben: Ausgegeben wird, was geprüft wurde.",
   D_ENTWURF: "Dieses Dossier ist nicht geprüft. Die Berechnung kann sich bis zur Planprüfung noch ändern.",
   D_VOLLSTAENDIG: "Die Planung ist abgeschlossen: Alle Hinweise sind geklärt oder quittiert. Die Planprüfung bestätigt der Planprüfer mit seiner Unterschrift.",
@@ -485,7 +485,8 @@ export function ortText(modell) {
 }
 
 /**
- * La page de garde. Toujours une seule page : ce qui ne tient pas est coupé et signalé.
+ * La page de garde. Toujours une seule page : l'écriture se resserre, et si cela ne suffit pas c'est la liste
+ * des voies (complète en Tabelle 3.1) qui est abrégée, en le disant. Aucune ligne ne disparaît.
  * @param {{teile:Array<{titel:string, seite:number, seiten:number}>, fehlend:Array<{titel:string, grund:string}>}} inhalt
  */
 export function deckblattSeiten(ctx, messen, inhalt) {
@@ -513,13 +514,23 @@ export function deckblattSeiten(ctx, messen, inhalt) {
   ];
   const UNTEN = 520;
   let y = 146;
-  for (const [label, wert] of zeilen) {
-    const rechts = umbruch(wert == null || wert === "" ? STRICH : wert, 262, 8.5, true, messen);
-    const h = rechts.length * 11 + 3;
-    if (y + h > UNTEN) { z.ueberlaeufe.push({ feld: label, text: String(wert ?? "") }); continue; }
-    z.text(label, 40, y + 8.5, { size: 8.5, farbe: "dunkelgrau", max: 128, feld: label });
-    rechts.forEach((s, i) => z.text(s, 172, y + 8.5 + i * 11, { size: 8.5, fett: true }));
-    y += h;
+  const gesetzt = (g) => zeilen.map(([label, wert]) => ({ label, wert, rechts: umbruch(wert == null || wert === "" ? STRICH : wert, 262, g, true, messen) }));
+  const hoehe = (liste, g) => liste.reduce((s, r) => s + r.rechts.length * g * 1.3 + g * 0.35, 0);
+  let groesse = 8.5;
+  let block = gesetzt(groesse);
+  while (groesse > 6 && y + hoehe(block, groesse) > UNTEN) { groesse -= 0.5; block = gesetzt(groesse); }
+  // Encore trop long : le bloc le plus haut cède ses dernières lignes, et le dit.
+  while (y + hoehe(block, groesse) > UNTEN) {
+    const lang = block.reduce((a, b) => (b.rechts.length > a.rechts.length ? b : a));
+    if (lang.rechts.length < 3) break;
+    if (!lang.gekuerzt) z.ueberlaeufe.push({ feld: lang.label, text: String(lang.wert ?? "") });
+    lang.rechts = [...lang.rechts.slice(0, -2), W.D_WEITERE];
+    lang.gekuerzt = true;
+  }
+  for (const { label, rechts } of block) {
+    z.text(label, 40, y + groesse, { size: groesse, farbe: "dunkelgrau", max: 128, feld: label });
+    rechts.forEach((s, i) => z.text(s, 172, y + groesse + i * groesse * 1.3, { size: groesse, fett: true }));
+    y += rechts.length * groesse * 1.3 + groesse * 0.35;
   }
 
   // ── Sommaire ──
@@ -541,11 +552,15 @@ export function deckblattSeiten(ctx, messen, inhalt) {
     iy += 8;
     z.text(W.D_NICHT_ENTHALTEN, X + 6, iy, { size: 8, fett: true, farbe: "dunkelgrau" });
     iy += 12;
-    for (const f of inhalt.fehlend) {
-      const zeilenF = umbruch(`${f.titel}: ${f.grund}`, B - 12, 7.5, false, messen);
-      if (iy + zeilenF.length * 9.5 > 516) { z.ueberlaeufe.push({ feld: "nicht_enthalten", text: f.titel }); continue; }
-      zeilenF.forEach((s, i) => z.text(s, X + 6, iy + i * 9.5, { size: 7.5, farbe: "dunkelgrau" }));
-      iy += zeilenF.length * 9.5 + 2;
+    // Tout ce qui manque au dossier est nommé : l'écriture se resserre avant qu'une ligne ne sorte du cadre.
+    const listeF = (g) => inhalt.fehlend.map((f) => umbruch(`${f.titel}: ${f.grund}`, B - 12, g, false, messen));
+    const hoeheF = (g) => listeF(g).reduce((s, r) => s + r.length * g * 1.27 + 2, 0);
+    let gF = 7.5;
+    while (gF > 5 && iy + hoeheF(gF) > 518) gF -= 0.5;
+    for (const [k, zeilenF] of listeF(gF).entries()) {
+      if (iy + zeilenF.length * gF * 1.27 > 520) { z.ueberlaeufe.push({ feld: "nicht_enthalten", text: inhalt.fehlend[k].titel }); continue; }
+      zeilenF.forEach((s, i) => z.text(s, X + 6, iy + i * gF * 1.27, { size: gF, farbe: "dunkelgrau" }));
+      iy += zeilenF.length * gF * 1.27 + 2;
     }
   }
 
@@ -1053,7 +1068,7 @@ export function bedarfSeiten(ctx, messen) {
 
 /** Les lignes de personnel du CSV : rôle, nombre, fonction, source. */
 export function personalCsv(personal) {
-  const feld = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const feld = (v) => csvFeld(v, { immerQuote: true });
   const zeilen = bedarfListen(personal, null).personal.map((r) => [r.wort, r.anzahl == null ? "Angabe fehlt" : `${r.anzahl}${r.offen ? "+" : ""}`, r.codes, r.quelle].map(feld).join(";"));
   return ["Personalbedarf je Schicht", ["Rolle", "Anzahl", "Funktion", "Quelle"].map(feld).join(";"), ...zeilen, "", ""].join("\r\n");
 }

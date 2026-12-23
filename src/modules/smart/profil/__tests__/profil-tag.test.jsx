@@ -55,6 +55,13 @@ describe("les seize fiches", () => {
 
 describe("les calculs du jour", () => {
   const r = (n, k = roh, ff = f) => RECHNER[n](k, ff);
+  it("LN-Vorlage : le client au plan sans modèle choisi ; le nom ou la fiche suffit ; non lu = null", () => {
+    expect(r("kundeOhneVorlage")).toMatchObject({ zahl: 2, punkte: ["Kunde A · 2 Tage im Plan · ab Mi 23.12.", "Kunde B · 2 Tage im Plan · ab Mi 23.12."] });
+    expect(r("kundeOhneVorlage", { ...roh, sd: { ...roh.sd, kundenStammdaten: [{ name: "kunde a", lnwTyp: "FWD" }] } }).punkte).toEqual(["Kunde B · 2 Tage im Plan · ab Mi 23.12."]);
+    const infra = { ...roh.weeks[0], blocks: [{ ...roh.weeks[0].blocks[0], days: roh.weeks[0].blocks[0].days.map((d) => (d.kunde ? { ...d, kunde: "DB InfraGO AG" } : d)) }] };
+    expect(r("kundeOhneVorlage", { ...roh, weeks: [infra] })).toMatchObject({ zahl: 0, ton: "ok" });
+    expect(r("kundeOhneVorlage", { ...roh, sd: null })).toBeNull(); expect(r("kundeOhneVorlage", { ...roh, weeks: null })).toBeNull();
+  });
   it("plan", () => {
     expect(r("postenOffen").punkte).toEqual(["200 SiPo · Musterstadt Nord · Do 24.12. · 06:00-14:00"]);
     expect(r("ruheZuKurz").zahl).toBe(2);

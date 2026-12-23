@@ -288,7 +288,7 @@ export function BerichtFormular({ f, patch, onSenden, onAbbrechen, toast, period
       <div className="kf-item-z koo-wrap no-print">
         {(f.anlagen || []).map((a) => (
           <span key={a.dateiId} className="kf-chip grau">📎 {a.dateiName}
-            <button className="linkbtn" title={tt("Anhang entfernen")}
+            <button aria-label={tt("Anhang entfernen")} className="linkbtn" title={tt("Anhang entfernen")}
               onClick={() => patch({ anlagen: (f.anlagen || []).filter((x) => x.dateiId !== a.dateiId) })}> ✕</button>
           </span>
         ))}
@@ -698,7 +698,7 @@ function SelbstFormular({ onSave, onClose, toast = null }) {
           <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
           </JosanWahl></label>
-        <label className="lbl">{tt("Deadline")}
+        <label className="lbl">{tt("Frist")}
           <DatumFeld className="inp" value={f.deadline} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *
           <input className="inp" value={f.titel} onChange={(e) => patch({ titel: e.target.value })} /></label>

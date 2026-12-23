@@ -16,6 +16,7 @@ import { useEffect, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { JosanMarke } from "./JosanBand.jsx";
 import { rolltWache } from "../../../lib/smart/rolltWache.js";
+import { josanPlatzWache } from "../../../lib/smart/josanPlatz.js";
 
 /**
  * @param {object}   p
@@ -39,6 +40,7 @@ function useRollt(aktiv, ms = 900) {
 
 export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "", rolltWeg = false }) {
   const rollt = useRollt(!!rolltWeg);
+  const [platz] = useState(josanPlatzWache);   // 23.12.2026 (ordre du Chef) : au bureau, il s'écarte dès qu'un bouton est sous lui
   if (typeof onOeffnen !== "function") return null;
   const z = zahl && typeof zahl === "object" ? zahl : { gelesen: false, zahl: null, dringend: null };
   // Wortlaut 455, lot C : la pastille compte CET écran ; ce qui attend
@@ -49,7 +51,7 @@ export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "", 
     : tt("Josan hat die Warteschlange noch nicht gelesen.");
   const dringend = z.gelesen && Number.isFinite(+z.dringend) && +z.dringend > 0;
   return (
-    <button type="button"
+    <button type="button" ref={rolltWeg ? undefined : platz}
       className={"jd-knopf no-print" + (z.gelesen ? "" : " jd-knopf-stumm") + (dringend ? " jd-knopf-rot" : "") + (rollt ? " jd-knopf-rollt" : "")}
       data-anker="josan-knopf" title={titel} aria-label={tt("Josan öffnen")}
       onClick={onOeffnen}>

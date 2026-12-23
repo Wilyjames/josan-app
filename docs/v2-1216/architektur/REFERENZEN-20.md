@@ -43,7 +43,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | S05 | `src/modules/zwillingRegler/stundenKette.js` · L277-L315 | vorhanden | an derselben Stelle · 29/32 Ankerzeilen |
 | S06 | `src/modules/zwillingRegler/leitstand/kette.js` · L110-L193 | vorhanden | an derselben Stelle · 65/68 Ankerzeilen |
 | S07 | `src/modules/zwillingRegler/kettePremium/wahrheit.js` · L1-L35 | vorhanden | an derselben Stelle · 29/31 Ankerzeilen |
-| S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | heute ~L20-L54 (+1) · 22/31 Ankerzeilen |
+| S08 | `src/modules/zwillingRegler/leitstandPremium/modell.js` · L19-L53 | vorhanden | an derselben Stelle · 22/31 Ankerzeilen |
 | S09 | `src/modules/zwillingRegler/leitstand/ausnahmen.js` · L101-L128 | vorhanden | heute ~L102-L129 (+1) · 24/27 Ankerzeilen |
 | S10 | `src/modules/zwillingRegler/etape4/profilRegelkreis.js` · L105-L161 | vorhanden | an derselben Stelle · 45/47 Ankerzeilen |
 | S11 | `src/modules/tagesbericht/components/MeinZwillingFokus.jsx` · L31-L43 | vorhanden | an derselben Stelle · 10/10 Ankerzeilen |
@@ -84,7 +84,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | Réf. | Cible citée | Statut | Ligne approximative / indice |
 |---|---|---|---|
 | S38 | `src/modules/projekte/einsatzProjekt.js` · L29-L54 | vorhanden | an derselben Stelle · 21/21 Ankerzeilen |
-| S39 | `src/modules/projektierung/wochenplanBindung.js` · L313-L390 | vorhanden | an derselben Stelle · 56/56 Ankerzeilen |
+| S39 | `src/modules/projektierung/wochenplanBindung.js` · L313-L390 | vorhanden | heute ~L317-L394 (+4) · 54/56 Ankerzeilen |
 | S40 | `src/modules/projektierung/besetzungVorschlag.js` · L112-L159 | vorhanden | an derselben Stelle · 38/38 Ankerzeilen |
 | S41 | `src/modules/durchfuehrung/differenz.js` · L151-L187 | vorhanden | an derselben Stelle · 30/30 Ankerzeilen |
 | S42 | `src/modules/ln/erloesSchicht.js` · L1-L35 | vorhanden | an derselben Stelle · 28/28 Ankerzeilen |
@@ -152,7 +152,7 @@ Total : 114 références · Auszug teilweise : 2 · vorhanden : 112
 | N18 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L80-L86 | vorhanden | an derselben Stelle · 7/7 Ankerzeilen |
 | N19 | `supabase/migrations/20261214130000_autopilot_planung.sql` · L211-L213 | vorhanden | an derselben Stelle · 3/3 Ankerzeilen |
 | N20 | `supabase/migrations/20261214160200_geld_lexoffice_nie_automatisch.sql` · L50-L58 | vorhanden | an derselben Stelle · 8/8 Ankerzeilen |
-| N21 | `src/modules/autopilotRessourcen/RessourcenAutopilot.jsx` · L26-L47 | vorhanden | an derselben Stelle · 19/19 Ankerzeilen |
+| N21 | `src/modules/autopilotRessourcen/RessourcenAutopilot.jsx` · L26-L47 | vorhanden | an derselben Stelle · 16/19 Ankerzeilen |
 | N22 | `src/modules/autopilotRessourcen/planer.js` · L29-L47 | vorhanden | an derselben Stelle · 18/18 Ankerzeilen |
 | N23 | `docs/schalter/hotfix-abdeckung-1214.md` | vorhanden |  |
 | N24 | `docs/schalter/ma-mein-zwilling-sichtbar-1214.md` | vorhanden |  |

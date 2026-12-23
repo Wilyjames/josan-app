@@ -109,13 +109,13 @@ describe("② la clé : AUS rien, AN le tableau", () => {
     expect(h).toContain("Abwesenheiten, Schulungen, Personalakte und Ruhezeiten prüft die Machbarkeit");
     expect(h).not.toMatch(/<select|type="date"|type="month"|type="time"|undefined|NaN|\[object/);
   });
-  it("AkteAnsicht : seulement l'import et le montage (deux lignes)", async () => {
+  it("AkteAnsicht : seulement l'import et le montage (deux lignes), jusqu'à c8df5beecde ; les lots suivants ont leurs bancs", async () => {
     const { execSync } = await import("node:child_process");
     let diff = "";
     // S4-VERBUNDEN 23.12 : ses compléments nommés (liste fermée) se défont d'abord ; le reste se compare à la base comme avant.
     const AKTE = "src/modules/projekte/components/AkteAnsicht.jsx", { ohneVerbunden } = await import("../smart-verbunden-1223/_komplementeVerbunden.js"), os = await import("node:os");
     const ort = fs.mkdtempSync(path.join(os.tmpdir(), "akte-")), a = path.join(ort, "a"), b = path.join(ort, "b");
-    try { fs.writeFileSync(a, execSync(`git show 2c33c64399:${AKTE}`, { encoding: "utf8", maxBuffer: 1 << 26 })); } catch { return; }
+    try { fs.writeFileSync(a, execSync(`git show c8df5beecde:${AKTE}`, { encoding: "utf8", maxBuffer: 1 << 26 })); } catch { return; }
     fs.writeFileSync(b, ohneVerbunden(fs.readFileSync(AKTE, "utf8"), AKTE));
     try { execSync(`git diff --no-index --unified=0 ${a} ${b}`, { encoding: "utf8" }); } catch (e) { diff = e.stdout; } finally { fs.rmSync(ort, { recursive: true }); }
     const plus = diff.split("\n").filter((l) => l.startsWith("+") && !l.startsWith("+++"));

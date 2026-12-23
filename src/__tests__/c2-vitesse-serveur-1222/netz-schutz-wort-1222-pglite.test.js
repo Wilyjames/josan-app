@@ -180,6 +180,7 @@ describe("perf:netz_schutz_wort_1222", () => {
     const NEUE = ["perf_netz_schutz_wort_1222_an()", "schutz_wort_memo_1222(text,text)", "schutz_urteil_kern_1222(text,integer,text)", "netz_wort_memo_fuellen_1222()", "netz_motor_schutz(text,integer,text)"];
     const prosrc = async (n) => (await q("select prosrc from pg_proc where proname = $1", [n]))[0]?.prosrc;
     const M121 = "supabase/migrations/20261214121000_netz_schutz_einmal.sql";
+    await W.exec(lies("supabase/rollback/20261223625000_netz_schutz_memo_in_faechern_1223_inverse.sql"));   // SRV2-SCHNELL (23.12) posée par-dessus : son retour d'abord
     for (let i = 0; i < 2; i++) await W.exec(lies(MIG));
     for (const f of NEUE) expect((await q(`select has_function_privilege('authenticated', $1, 'execute') a, has_function_privilege('anon', $1, 'execute') n, has_function_privilege('service_role', $1, 'execute') s`, ["public." + f]))[0], f).toEqual({ a: false, n: false, s: true });
     expect(await prosrc("schutz_urteil_kern_1214")).toBe(korpus(M121, "schutz_urteil_kern_1214"));

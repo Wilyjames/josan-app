@@ -126,10 +126,10 @@ export const MITARBEITER = {
       const { z, e, l, geladen } = dieSchicht(x); if (!geladen) return nichtGelesen(this.titel, FEHLT_WOCHE, PLAN);
       if (!e) return satz(z ? `${wann(x, z.von)} hast du keine Schicht, also auch keinen Treffpunkt.` : "Du hast keine kommende Schicht im Plan, also auch keinen Treffpunkt.", [], { ziel: PLAN });
       const tp = treffpunktTeile(e.tp), F = x.q.maFahrten, fg = F && fgDerSchicht(F.fahrten, { maId: maId(x), name: name(x), datum: e.iso, baustelle: e.baustelle }), fp = fg && !fg.abgesagt ? treffpunktTeile(fg.fg.treffpunkt).text : "";
-      const zeilen = [{ text: schicht(e), ziel: zielTag(e) }, ...(fp ? [{ text: `Abfahrt mit der Fahrgemeinschaft: ${fp}${txt(fg.fg.abfahrtZeit || fg.fg.uhrzeit) ? `, ${txt(fg.fg.abfahrtZeit || fg.fg.uhrzeit)} Uhr` : ""}`, ziel: PROFIL }] : []), ...(z ? l.slice(1).map((y) => ({ text: `${schicht(y)}: Treffpunkt ${treffpunktTeile(y.tp).text || "nicht eingetragen"}`, ziel: zielTag(y) })) : [])];
+      const zeilen = [{ text: schicht(e), ziel: zielTag(e) }, ...(fp ? [{ text: `Einstieg in die Fahrgemeinschaft: ${fp}${txt(fg.fg.abfahrtZeit || fg.fg.uhrzeit) ? `, ${txt(fg.fg.abfahrtZeit || fg.fg.uhrzeit)} Uhr` : ""}`, ziel: PROFIL }] : []), ...(z ? l.slice(1).map((y) => ({ text: `${schicht(y)}: Treffpunkt ${treffpunktTeile(y.tp).text || "nicht eingetragen"}`, ziel: zielTag(y) })) : [])];
       const tag = wann(x, e.iso);
       if (!tp.text && tp.url) return satz(`${tag} steht der Treffpunkt als Karte in deiner Schicht.`, zeilen, { ziel: zielTag(e) });
-      return satz(tp.text ? `${tag} ist der Treffpunkt: ${tp.text}.` : `${tag} ist für ${txt(e.baustelle) || "deine Schicht"} noch kein Treffpunkt eingetragen.`, zeilen, { ziel: zielTag(e), ...(tp.text ? {} : { grenze: "Frag im Chat deiner Schicht nach." }) });
+      return satz(tp.text ? `${tag} ist der Treffpunkt auf der Baustelle: ${tp.text}.` : `${tag} ist für ${txt(e.baustelle) || "deine Schicht"} noch kein Treffpunkt eingetragen.`, zeilen, { ziel: zielTag(e), ...(tp.text ? {} : { grenze: "Frag im Chat deiner Schicht nach." }) });
     },
   },
   "ma-f3": {
@@ -278,7 +278,7 @@ export const MITARBEITER = {
       const abgesagt = (f) => Object.values(f.absagen || {}).some((a) => a && (ich(a) || txt(a.maId) === maId(x))) || (maId(x) && Object.keys(f.absagen || {}).includes(maId(x)));
       const weg = (f) => einmal([...Object.values(f.absagen || {}), ...Object.values(f.empfangZurueckgezogen || {})].filter((a) => a && !ich(a)).map((a) => a.name));
       const mit = (f) => (f.art === "hand" ? (f.binFahrer ? "du fährst" : "du fährst mit") : abgesagt(f) ? "du hast abgesagt" : ich(f.fahrer) ? `du fährst, mit dir ${einmal(liste(f.mitfahrer).map((m) => m.name)).filter((n) => !weg(f).includes(n)).join(", ") || "noch niemand"}` : `du fährst mit ${txt((f.fahrer || {}).name) || "einem Fahrer ohne Namen"}`);
-      const dazu = (f) => [txt(f.baustelle), txt(f.abfahrtZeit || f.uhrzeit) && `Abfahrt ${txt(f.abfahrtZeit || f.uhrzeit)}`, treffpunktTeile(f.treffpunkt).text && `Treffpunkt ${treffpunktTeile(f.treffpunkt).text}`, txt(f.kennzeichen)].filter(Boolean).join(", ");
+      const dazu = (f) => [txt(f.baustelle), txt(f.abfahrtZeit || f.uhrzeit) && `Abfahrt ${txt(f.abfahrtZeit || f.uhrzeit)}`, treffpunktTeile(f.treffpunkt).text && `Einstieg ${treffpunktTeile(f.treffpunkt).text}`, txt(f.kennzeichen)].filter(Boolean).join(", ");
       const neu = (f) => f.art === "fg" && x.weeks.length && fgPlanGeaendert(f, { eintraege: planEintraegeAm(x.weeks, f.datum), nur: { maId: maId(x), name: name(x) } }).length > 0;
       const zeile = (f) => ({ text: `${tagWort(f.datum)}: ${mit(f)}${dazu(f) ? `. ${dazu(f)}` : ""}${f.status === "Problem" ? " (Problem gemeldet)" : neu(f) ? " (Plan geändert, Fahrt wird geprüft)" : ""}${weg(f).length ? `. Abgesagt hat: ${weg(f).join(", ")}` : ""}`, ziel: PROFIL });
       return satz(`${wann(x, F[0].datum)}: ${mit(F[0]).replace(/^du/, "Du")}.`, F.map(zeile), { ziel: PROFIL, grenze: F.some((f) => f.art === "hand") ? "Wer sonst im Auto sitzt, steht bei einer von Hand eingetragenen Fahrt nicht hier. Frag die Einsatzleitung." : "" });

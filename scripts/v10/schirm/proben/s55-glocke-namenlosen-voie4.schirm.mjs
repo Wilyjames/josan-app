@@ -413,7 +413,7 @@ export const probe = {
 
     // ============================================================
     // (4) ACTE — Belegung SANS compte sur la maison B : « P-KETTE-S55-ZWEITER »,
-    //      puis FIN DE SEJOUR (« auszieht heute ») : la cloche NE DOIT PAS
+    //      puis FIN DE SEJOUR (« zieht heute aus ») : la cloche NE DOIT PAS
     //      se taire (règle 168 à l'envers de l'intuition).
     // ============================================================
     await carteSel(HAUS_B);
@@ -436,14 +436,14 @@ export const probe = {
     const clocheUk4A = clocheUk4.ouvert && t4.includes(NOM_2);
     o.mesure("s55_cloche_unterkunft_apres_belegen_zweiter", { ouvert: clocheUk4.ouvert, aLaCloche: clocheUk4A, extrait: t4.slice(0, 400) });
 
-    // ---- Fin de sejour (bis = aujourd'hui) via « auszieht heute ». ----
+    // ---- Fin de sejour (bis = aujourd'hui) via « zieht heute aus ». ----
     await carteSel(HAUS_B);
-    const finSejour = await boutonCliquer(page, /auszieht heute/i, ".uk-karte[data-s55-cible]");
-    o.ok(finSejour, `bouton « auszieht heute » cliquable sur l'occupation ${NOM_2}${finSejour ? "" : " — ABSENT"}`);
+    const finSejour = await boutonCliquer(page, /zieht heute aus/i, ".uk-karte[data-s55-cible]");
+    o.ok(finSejour, `bouton « zieht heute aus » cliquable sur l'occupation ${NOM_2}${finSejour ? "" : " — ABSENT"}`);
     await o.attendre(1500);
     const syncFin = await syncCommit(page, o, "fin_sejour_zweiter");
     // Verifie que la fin de sejour a REELLEMENT ete ecrite (le bouton
-    // « auszieht heute » devient « ↺ Auszug zurücknehmen » sur cette ligne,
+    // « zieht heute aus » devient « ↺ Auszug zurücknehmen » sur cette ligne,
     // et « offen » disparait de la colonne bis) — sinon un rejeu bloque en
     // file (session expiree) rendrait un « rien n'a change » qui ne prouve
     // RIEN sur la regle de la cloche.

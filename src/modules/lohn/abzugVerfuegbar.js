@@ -28,6 +28,11 @@ const altFormatAn = () => { try { return schalterAn(ABZUG_VERFUEGBAR_ALTFORMAT_S
 export const ABZUG_VERFUEGBAR_ALLES_SCHALTER = "lohn:abzug_verfuegbar_alles_1117";
 export const abzugAllesAn = () => lohnEntscheidAn(ABZUG_VERFUEGBAR_ALLES_SCHALTER);
 
+/** P7-LOHN (23.12.2026) : `lohn:vorschuss_grenze_monat_1223` — AUS = die Grenze des Fälligkeitsmonats, wie bisher. AN : die Grenze des
+ *  Monats, der den Abzug WIRKLICH trägt (die Porte überspringt einen freigegebenen Monat). Fiche docs/schalter/lohn-vorschuss-grenze-monat-1223.md. */
+export const VORSCHUSS_GRENZE_MONAT_SCHALTER = "lohn:vorschuss_grenze_monat_1223";
+export const vorschussGrenze = (fuer, monat) => { let an = false; try { an = schalterAn(VORSCHUSS_GRENZE_MONAT_SCHALTER) === true; } catch { an = false; } return an ? fuer : fuer(monat); };
+
 const monatVon = (x) => String(x || "").slice(0, 7);
 
 /** Le Brutto du mois encore disponible pour une retenue, au centime ; `null` si la ligne

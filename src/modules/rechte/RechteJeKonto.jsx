@@ -40,7 +40,7 @@ async function standardMelden(n) {
 export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => s, darf = true, melden = standardMelden, kontenStart = null, zeilenStart = [], wahlStart = "", ichStart = null }) {
   const [konten, setKonten] = useState(kontenStart);       // null = lädt ; [] = keine
   const [fehler, setFehler] = useState("");
-  const [zeilen, setZeilen] = useState(zeilenStart);
+  const [zeilen, setZeilen] = useState(zeilenStart); const [zeilenFehler, setZeilenFehler] = useState(false);   // A3-PERSONAL 23.12 : lecture tombée ≠ « kein Recht » (toutes les cases étaient vides)
   const [wahl, setWahl] = useState(wahlStart);
   const [bis, setBis] = useState({});
   const [grund, setGrund] = useState({});
@@ -51,7 +51,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
   const zeilenLesen = useCallback(async () => {
     if (!supabase) return;
     const { data, error } = await supabase.from("rechte_je_konto").select("konto, recht, gegeben_am, bis, grund");
-    if (!error && Array.isArray(data)) setZeilen(data);
+    if (!error && Array.isArray(data)) { setZeilen(data); setZeilenFehler(false); }
   }, [supabase]);
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
       setKonten([...data].sort((a, b) => String(a.email || "").localeCompare(String(b.email || ""), "de")));
     }, () => { if (!weg) { setKonten([]); setFehler(tt("Konten nicht lesbar.")); } });
     Promise.resolve(supabase.from("rechte_je_konto").select("konto, recht, gegeben_am, bis, grund"))
-      .then(({ data, error }) => { if (!weg && !error && Array.isArray(data)) setZeilen(data); }, () => {});
+      .then(({ data, error }) => { if (weg) return; if (!error && Array.isArray(data)) setZeilen(data); else setZeilenFehler(true); }, () => { if (!weg) setZeilenFehler(true); });
     try {
       Promise.resolve(supabase.auth && supabase.auth.getSession && supabase.auth.getSession())
         .then((r) => { const id = r && r.data && r.data.session && r.data.session.user && r.data.session.user.id; if (!weg && id) setIch(String(id)); }, () => {});
@@ -110,9 +110,10 @@ export default function RechteJeKonto({ supabase, toast = () => {}, tt = (s) => 
           {(konten || []).map((k) => <option key={k.id} value={k.id}>{kontoLabel(k)}</option>)}
         </JosanWahl></label>
       {(fehler || (!supabase && !kontenStart)) && <div className="hint" role="note" data-anker="rechte.je-konto.fehler">{fehler || tt("Konten nicht lesbar (keine Verbindung).")}</div>}
+      {zeilenFehler && <div className="hint rot" role="alert" data-anker="rechte.je-konto.zeilen-fehler">{tt("Die einzeln gegebenen Rechte konnten nicht gelesen werden. Bitte die Seite neu laden, bevor du etwas änderst.")}</div>}
       {selbst && <div className="hint" role="note" data-anker="rechte.je-konto.selbst">{tt("Ein Recht für sich selbst geben geht nicht — das entscheidet eine andere Person mit dem Recht „Rechte ändern“.")}</div>}
       {deaktiviert && <div className="hint" role="note" data-anker="rechte.je-konto.deaktiviert">{tt("Dieses Konto ist deaktiviert: ein Recht lässt sich schon geben, es wirkt aber erst, wenn das Konto wieder aktiv ist.")}</div>}
-      {person && <ul className="kf-liste ganz" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+      {person && !zeilenFehler && <ul className="kf-liste ganz" style={{ listStyle: "none", padding: 0, margin: 0 }}>
         {JE_KONTO_GEBBAR.map((recht) => {
           const vomProfil = !!person.drole && rollenMitRecht(recht).includes(person.drole);
           const z = zeilen.find((x) => x.konto === person.id && x.recht === recht);

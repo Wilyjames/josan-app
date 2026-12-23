@@ -47,7 +47,7 @@ describe("App.jsx · câblage sur place (jetons L718, L19795, L19915-19917, L209
   });
   it("barre : maison pour Heute, pastilles Plan / Team / Tank ; en-tête ; FG dans la Schicht", () => {
     expect(app).toContain('[["heute",tt("Heute"),<Ic key="haus"');
-    expect(app).toContain("<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread}/>");
+    expect(app).toContain("<MaCab.TeamPastille data={data} name={name} me={me} dispo={dispoUnread} nurLesen={nurLesen}/>");
     expect(app).toContain("<MaCab.PlanPastille data={data} name={name}");
     expect(app).toContain("<MaCab.TankPastille me={me}/>");
     expect(app).toContain("<MaCab.KopfZeile nurLesen={nurLesen}/>"); // 08.11 kopfzeile-viewas (jeton A cbsy)

@@ -15,8 +15,8 @@ describe('die Lesung vor dem Klick', () => {
     for (const x of [{ wer: 'k2' }, { profil: 'master' }, { jetzt: 1000 + FRISCH_MS }]) { vorabVergessen(); const W = welt(); vorabHolen(o(W)); await letzteMitVorab(o(W, x)).holen(); expect(W.holen).toHaveBeenCalledTimes(2) }
     let hoer; const sb = { auth: { onAuthStateChange: (f) => { hoer = f } } }; vorabVergessen(); const W = welt(); vorabHolen(o(W, { sb })); hoer('SIGNED_OUT'); await letzteMitVorab(o(W)).holen(); expect(W.holen).toHaveBeenCalledTimes(2)
   })
-  it('kein Konto oder kein Recht auf Beträge: nichts gefragt ; nichts da: der Klick fragt selbst', async () => {
-    const W = welt(null); expect(vorabHolen(o(W, { wer: null }))).toBe(false); expect(vorabHolen(o(W, { profil: 'mitarbeiter' }))).toBe(false); expect(vorabHolen(o(W, { profil: 'teamleiter' }))).toBe(false); expect(W.neu).not.toHaveBeenCalled()
+  it('kein Konto, kein Büro: nichts gefragt ; nichts da: der Klick fragt selbst', async () => {
+    const W = welt(null); expect(vorabHolen(o(W, { wer: null }))).toBe(false); expect(vorabHolen(o(W, { profil: 'mitarbeiter' }))).toBe(false); expect(vorabHolen(o(W, { profil: 'gibtsnicht' }))).toBe(false); expect(W.neu).not.toHaveBeenCalled(); expect(vorabHolen(o(welt(), { profil: 'teamleiter' }))).toBe(true); vorabVergessen()
     vorabHolen(o(W)); await Promise.resolve(); await Promise.resolve(); await Promise.resolve(); await letzteMitVorab(o(W)).holen(); expect(W.holen).toHaveBeenCalledTimes(2)
   })
 })

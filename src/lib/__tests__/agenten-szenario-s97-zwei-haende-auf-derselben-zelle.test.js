@@ -275,7 +275,9 @@ describe("④ S97 · le semis qui ne survivait pas au F5 : l'échec a enfin une 
     // H2 (06.11.2026, grappe « lecture ») a ajouté EXPRÈS quatre chemins de collision nommés — même
     // énumération que sim5-t6s ⑨ (2efe503db) : tout AUTRE chemin fait tomber le banc.
     const H2_WEGE = [
-      "if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
+      // MA-TELEFON (23.12.2026, a825d49a23c) : ce chemin redemande d'abord au serveur ; si c'est le réseau qui manque, c'est une panne, pas
+      // une collision (lib/netzOderWeiter.js, banc ma-telefon-netz-ist-keine-kollision-1223-pglite). Le serveur répond : la même collision.
+      "if (eigenSchluessel(key) && leseGefallen.has(key)) { await netzOderWeiter(() => SUPABASE_SPEICHER.get(key)); leseGefallen.add(key); } if (eigenSchluessel(key) && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",
       "if (zeile && erw && erw.da === false) throw await kollisionsFehler(key);",
       "if (!zeile && erwV != null) throw await kollisionsFehler(key);",
       "if (zeile && erwV == null && leseGefallen.has(key)) throw Object.assign(await kollisionsFehler(key), { leseGefallen: true });",

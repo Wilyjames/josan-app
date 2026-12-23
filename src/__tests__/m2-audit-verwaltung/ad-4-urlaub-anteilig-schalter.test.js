@@ -21,12 +21,12 @@ const rest = (ma, konto = { jahr: 2026, genommen: 0 }) =>
 describe("AD-4 — Urlaub au prorata, interrupteur verwaltung:ad4_urlaub_anteilig", () => {
   afterEach(() => { _readFromFuerBank(null); });
 
-  it("EIN · Eintritt au 15.03 : avril–décembre = 9 mois complets → 24 × 9/12 = 18", () => {
+  it("EIN · Eintritt au 15.03 : avril–décembre = 9 mois complets → 20 + 4 × 9/12 = 23 (minimum légal entier, 23.12.2026)", () => {
     EIN();
     expect(volleMonate("2026-03-15", "", 2026)).toBe(9);
     const ma = voll({ eintritt: "2026-03-15" });
-    expect(urlaubsAnspruchStandardAnteilig(ma, NOW)).toBe(18);
-    expect(rest(ma)).toBe(18);
+    expect(urlaubsAnspruchStandardAnteilig(ma, NOW)).toBe(23);
+    expect(rest(ma)).toBe(23);
   });
 
   it("EIN · Austritt au 30.06 : janvier–juin = 6 mois complets → 24 × 6/12 = 12", () => {
@@ -73,7 +73,7 @@ describe("AD-4 — Urlaub au prorata, interrupteur verwaltung:ad4_urlaub_anteili
     EIN();
     const ma = voll({ eintritt: "2026-03-15" });
     const konto = { jahr: 2026, genommen: 20 };
-    expect(urlaubRestAnzeige(konto, NOW, urlaubsAnspruchStandardAnteilig(ma, NOW)).wert).toBe(-2);   // 18 − 20
+    expect(urlaubRestAnzeige(konto, NOW, urlaubsAnspruchStandardAnteilig(ma, NOW)).wert).toBe(3);   // 23 − 20
     expect(konto.genommen).toBe(20);
     // un Anspruch saisi à la main garde le dernier mot
     expect(urlaubAnspruchAnzeige({ anspruch: 21 }, urlaubsAnspruchStandardAnteilig(ma, NOW)).wert).toBe(21);
@@ -115,7 +115,7 @@ describe("AD-4 — Urlaub au prorata, interrupteur verwaltung:ad4_urlaub_anteili
     const ma = voll({ eintritt: "2026-03-15" });
     expect(urlaubAnspruchStandardFest(ma, 2026)).toBe(urlaubsAnspruchStandard(ma, 2026));
     _readFromFuerBank({ [AD4_SCHALTER]: "ein" });
-    expect(urlaubAnspruchStandardFest(ma, 2026)).toBe(18);
+    expect(urlaubAnspruchStandardFest(ma, 2026)).toBe(23);
     expect(urlaubAnspruchStandardFest(ma, 2027)).toBe(24);
     expect(ad4Anteil(null, ma, 2026)).toBe(null);
   });

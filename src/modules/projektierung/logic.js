@@ -406,14 +406,21 @@ export function planen(modellGelesen, optionen = {}) {
     const { weggelassen } = schemaGleise(b);
     if (weggelassen) hinweise.push({ code: "schema_gleisbild_gekuerzt", gleis: b.schutzgleise.join(" / "), gezeichnet: (b.gleisbild || []).length - weggelassen, weggelassen });
   }
+  // Une Annäherungsstrecke qui commence avant le km 0 : ce km n'existe pas sur la voie, la feuille l'écrit quand même.
+  for (const b of liste) for (const seite of ["links", "rechts"]) {
+    const km = b[seite] && b[seite].beginnKm;
+    if (typeof km === "number" && km < 0) hinweise.push({ code: "as_beginn_vor_null", gleis: (b.schutzgleise || []).join(" / "), seite, beginnKm: km });
+  }
   // Une clé par Hinweis (elle sert à l'acquitter) : le côté entre dans la clé quand il
   // distingue deux alertes de la même feuille, et un doublon exact ne sort qu'une fois.
-  const gesehen = new Set();
-  ergebnis.hinweise = hinweise.map((h) => (h.seite && !h.feld ? { ...h, feld: h.seite } : h)).filter((h) => {
+  // Deux alertes de même clé et de contenu différent (deux Abschnitt 1) restent deux : leur contenu entre dans la clé.
+  const jeKlasse = new Map();
+  for (const h of hinweise.map((x) => (x.seite && !x.feld ? { ...x, feld: x.seite } : x))) {
     const k = [h.code, h.gleis || h.abschnitt || h.name || h.maschine || (h.km != null ? String(h.km) : ""), typeof h.feld === "string" ? h.feld : ""].join("|");
-    if (gesehen.has(k)) return false;
-    gesehen.add(k);
-    return true;
-  });
+    const inhalt = JSON.stringify(Object.keys(h).filter((f) => f !== "code" && h[f] !== undefined).sort().map((f) => [f, h[f]]));
+    if (!jeKlasse.has(k)) jeKlasse.set(k, new Map());
+    if (!jeKlasse.get(k).has(inhalt)) jeKlasse.get(k).set(inhalt, h);
+  }
+  ergebnis.hinweise = [...jeKlasse.values()].flatMap((m) => (m.size === 1 ? [...m.values()] : [...m].map(([inhalt, h]) => ({ ...h, inhalt }))));
   return ergebnis;
 }

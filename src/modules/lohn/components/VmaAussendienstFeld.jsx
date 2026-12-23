@@ -28,7 +28,7 @@ export default function VmaAussendienstFeld({ sd, setStammdaten, journal = null,
         </label>
       </div>
       <div className="hint" style={{ marginTop: 4 }}>
-        {tt("Gilt ab 01.12.2026 für Tage mit Code 999 und Büro-Tage, die als Außendienst markiert sind (Knopf « Außendienst » in der Tageszeile des Nachweises) — statt des Baustellen-VMA, nie doppelt. Leer = Standard")} {de(VMA_AUSSENDIENST_EUR)} €. {tt("Aktuell")}: <b data-testid="lohn-vma-aussendienst-aktuell">{de(satz)} €</b>
+        {tt("Gilt ab 01.12.2026 für Tage mit Code 999 und Büro-Tage, die als Außendienst markiert sind (Knopf „Außendienst“ in der Tageszeile des Nachweises) — statt des Baustellen-VMA, nie doppelt. Leer = Standard")} {de(VMA_AUSSENDIENST_EUR)} €. {tt("Aktuell")}: <b data-testid="lohn-vma-aussendienst-aktuell">{de(satz)} €</b>
       </div>
     </div>
   );
