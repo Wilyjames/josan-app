@@ -14,11 +14,14 @@ export async function packen(text) {
   let t = ''; for (let i = 0; i < b.length; i += 32768) t += String.fromCharCode.apply(null, b.subarray(i, i + 32768))
   return btoa(t)
 }
+/** Zurück: base64(deflate-raw) → Text. */
+export async function entpacken(t) { return new Response(new Blob([Uint8Array.from(atob(t), (z) => z.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text() }
 /** → { holen, ablegen } pour une page ouverte. Rien ici ne gêne la page : un échec rend null, ou n'est pas rangé. */
 export function letzteNeu(sb, { code = codeHolen, abstandMs = 300000, jetzt = () => Date.now() } = {}) {
   let c = null, ab = null, am = -Infinity; const fassung = () => (c = c || code().catch(() => null))
   return {
-    async holen() { const f = await fassung(); if (!f) return null; const l = await letzteLesung(sb, f, [...BLOECKE]); return l && l.teile ? { ...l.teile, gelesen: l.gelesen } : null },
+    // d3 kommt offen zurück: die Bühne setzt ein, wer jetzt davor sitzt
+    async holen() { const f = await fassung(); if (!f) return null; const l = await letzteLesung(sb, f, [...BLOECKE]); return l && l.teile ? { ...l.teile, d3: await entpacken(l.teile.d3), gelesen: l.gelesen } : null },
     /** `x` : { gelesen, d1, d2, d3 (textes), nichtGelesen }. Un passage troué n'est jamais rangé ; au plus un toutes les 5 minutes. */
     async ablegen(x) {
       if (x.nichtGelesen.length || jetzt() - am < abstandMs) return null
