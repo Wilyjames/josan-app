@@ -68,7 +68,7 @@ export async function dateienAblegen(ids, dateien, { ablegen = anhangOderOhneNet
     if (ohneNetz) break;
     const id = ids[i];
     const r = netzWeg ? { gespeichert: false, ohneNetz: true } : await ablegen(id, datei);
-    if (r.gespeichert) { gespeichert.push(id); continue; }
+    if (r.gespeichert) { gespeichert.push(id); if (r.wartet) { wartend++; netzWeg = true; } continue; }
     netzWeg = true;
     if (await warten(id, datei)) { gespeichert.push(id); wartend++; } else ohneNetz = true;
   }

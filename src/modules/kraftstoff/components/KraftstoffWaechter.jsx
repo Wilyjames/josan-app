@@ -21,7 +21,7 @@
 // ============================================================
 //  n°266 — et elle sait SORTIR : le Beleg arrivé (ou l'étage supérieur
 //  atteint) retire ses propres relances. Voir `hinfaelligeMeldungIds`.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react"; import { nachAnzeige } from "../../../lib/motorReihe1223.js";
 import { useLeitstand } from "../hooks.js";
 //  24.09.2026 · n°453 — LA FABRIQUE DES RELANCES A QUITTÉ CE FICHIER.
 //  Même patron que le KoordinationWaechter (l.18-21) : « la RÈGLE vit dans le
@@ -42,7 +42,7 @@ import { waechterTor, sollSignatur } from "../../notifications/waechterTor.js";
 import { waechterUhrLesen, serverFuehrt, WAECHTER_FAMILIEN } from "../../notifications/waechterUhr.js";
 
 
-export default function KraftstoffWaechter({ aktiv = true }) {
+function KraftstoffWaechter({ aktiv = true }) {   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   const lt = useLeitstand({ enabled: !!aktiv, bearbeiter: "Kraftstoff" });
   const gesendet = useRef(new Set());
   // 26.10.2026 · PERF WP3 : un tour par soll NEUF, jamais deux en parallèle
@@ -84,4 +84,4 @@ export default function KraftstoffWaechter({ aktiv = true }) {
   }, [aktiv, lt.anfragen, tor]);
 
   return null;
-}
+} export default nachAnzeige(KraftstoffWaechter, "KraftstoffWaechter");   // Z5 23.12 · perf:start_motoren_1223 (AUS : comme hier)

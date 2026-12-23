@@ -3,6 +3,8 @@ import { supabase } from "../../../supabase.js";
 import { horchen } from "../../planspielFassung/host/horchen.js";
 import { readFromKarte } from "../../../data/backendFlag.js";
 import { queryClient } from "../../../data/queryClient.js";
+import { rechteLeihgabe } from "../../../lib/rechte.js";
+import { schalterAn } from "../../../lib/schalterKarte.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { leiheNeu } from "../../planspielFassung/host/leihe.js";
 import { arbeiterNeu } from "./arbeiter.js";
@@ -10,7 +12,7 @@ import { teileLaden } from "./faelle.js";
 import { konto, werVon } from "./konto.js";
 import { HAEUSER, TAKT } from "./umfang.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
-import { vorherHolen } from "./oeffnungsFenster.js";
+import { leihgabe, vorherHolen } from "./oeffnungsFenster.js";
 
 /** La garde de Z5 : une lecture et un rangement, par compte et par droits. Fonction absente ou refusée : rien de gardé, et l'écran attend le calcul. */
 export const LESEN = "zwilling_neu_berechnet_lesen", ABLEGEN = "zwilling_neu_berechnet_ablegen", ABSTAND_MS = 5 * 60000;
@@ -30,7 +32,7 @@ export function berechnetPorten(profil) {
   let A = null, hier = null;
   // d'abord le Worker : il dit quelles tables le concernent, l'écran ne charge pas le moteur. Il ne démarre pas : le moteur ici
   const laden = async () => {
-    const w = arbeiterNeu({ profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    const w = arbeiterNeu({ profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), vorrat: leihgabe, rechte: () => (schalterAn("zwilling:rechte_geliehen_1223") ? rechteLeihgabe() : null), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
       sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null; },
       aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe(); } });
     A = w; const tabellen = await w.bereit; if (tabellen) return { teile: [{ tabellen }] };

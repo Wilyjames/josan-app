@@ -17,7 +17,7 @@ import { DEMO } from "../../lib/storage.js";
 import { tagesberichtNetzAn } from "./schalter.js";
 import { fehlerAus } from "./repository.js";
 import { GLOCKE_TEXT } from "./netzVorschlaege.js";   // M40-T14F (fusion, porte visuelle) : le nom lisible d'une Glocke, déjà montré par l'écran des propositions
-import { lesbarerName } from "./netzCockpit.js";        // M40-T14F : le repli lisible commun du jumeau (jamais l'id brut)
+import { lesbarerName } from "./netzCockpit.js";      import { nurAnsehen } from "../../lib/planspielRecht1223.js";   // M40-T14F : le repli lisible commun du jumeau (jamais l'id brut)
 
 export const STUFE3_VORSCHLAG_SCHALTER = "netz:stufe3_vorschlag_1204";
 export const PAIE_SCHRITT_SCHALTER = "netz:paie_schritt_1204";
@@ -118,7 +118,7 @@ export const stufe3Repository = Object.freeze({
 /** Une erreur du serveur, en mots. → { text, neuLaden, gesperrt } */
 export function stufe3Fehler(r) {
   const sql = String((r && r.sql) || ""); const roh = String((r && r.roh) || "");
-  if (sql === "42501") return { text: STUFE3_TEXT.kein_recht, neuLaden: false, gesperrt: true };
+  if (sql === "42501") return { text: nurAnsehen(STUFE3_TEXT.kein_recht), neuLaden: false, gesperrt: true };
   if (sql === "PT409") return { text: STUFE3_TEXT.konflikt, neuLaden: true, gesperrt: false };
   if (sql === "55000" && /Simulation/.test(roh)) return { text: STUFE3_TEXT.ohne_simulation, neuLaden: false, gesperrt: false };
   if (sql === "55000" && /Entscheidung/.test(roh)) return { text: STUFE3_TEXT.entscheidung_fehlt, neuLaden: false, gesperrt: true };

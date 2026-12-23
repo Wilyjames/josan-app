@@ -387,12 +387,12 @@
    ]
   },
   "src/modules/verwaltung/components/SchulungOrtFeld.jsx": {
-   "lignes": 32,
+   "lignes": 47,
    "tranches": [
     [
      1,
-     32,
-     "Champ facultatif « Ort » d'une Schulung : setForm local, l'écriture se fait par schulungSpeichern dans VerwaltungBereich ; aucune écriture ici."
+     47,
+     "Champ facultatif « Ort » d'une Schulung : setForm local, l'écriture se fait par schulungSpeichern dans VerwaltungBereich ; aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -402,7 +402,7 @@
     [
      1,
      49,
-     "Sentinelle montée dans la coquille Dispo (App.jsx:5568) sous LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER : à partir du 01.04, si la marque uebertragVerfallGebucht[jahr] manque et n'a pas été vue/retirée, appelle vw.uebertragVerfallBuchen l.43 une fois par année et par session (porte still sans droit) ; aucun écran."
+     "Sentinelle montée dans la coquille Dispo (App.jsx:5568) sous LU_SCHALTER.UEBERTRAG_VERFALL_WAECHTER : à partir du 01.04, si la marque uebertragVerfallGebucht[jahr] manque et n'a pas été vue/retirée, appelle vw.uebertragVerfallBuchen l.43 une fois par année et par session (porte still sans droit) ; aucun écran. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -522,7 +522,7 @@
    ]
   },
   "src/modules/verwaltung/leseFehlerUrteil.js": {
-   "lignes": 91,
+   "lignes": 99,
    "tranches": [
     [
      1,
@@ -531,8 +531,8 @@
     ],
     [
      52,
-     91,
-     "OHNE_SPIEGEL posé par la porte de lecture ; verwaltungLesefehlerVerdeckt ; maPlanbarBeiLesefehler rend planbar:false « Prüfung nicht möglich » pour toutes les fonctions. Drapeaux mémoire seulement, aucune écriture."
+     99,
+     "OHNE_SPIEGEL posé par la porte de lecture ; verwaltungLesefehlerVerdeckt ; maPlanbarBeiLesefehler rend planbar:false « Prüfung nicht möglich » pour toutes les fonctions. Drapeaux mémoire seulement, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -542,7 +542,7 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01c82af2eae) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
@@ -607,7 +607,7 @@
     [
      1560,
      1690,
-     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685."
+     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1691,
@@ -632,7 +632,7 @@
     [
      1907,
      2035,
-     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Rendu Vorlage (ouvrir, entfernen l.1932, 📤 l.1934) ; dossier Urlaub par MA (Anspruch, Genommen effectif, Übertrag, Rest, attente Jahreswechsel), « erneut übernehmen » l.2008-2013 ; Anträge du MA en lecture seule (aucune décision ici). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2036,
@@ -652,12 +652,12 @@
     [
      2230,
      2372,
-     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "loeschen → vw.kostenLoeschen l.2249 (motif) ; récap par catégorie ; Verpflegung je Baustelle ＋ l.2309 ; formulaire Kostenposition (Kategorie, Betrag, Datum, Verteilung, Baustelle, Fahrzeug, MA, Beleg) Speichern l.2369. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2373,
      2469,
-     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Tableau des positions (Zuordnung, Beleg, ✎/🗑 l.2401-2402), pied Gesamt ; corbeille → kostenWiederherstellen l.2454. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2470,
@@ -667,7 +667,7 @@
     [
      2559,
      2687,
-     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Formulaire médical, Speichern l.2598 ; cartes : 🔓 Öffnen l.2631, 🗑 l.2634 → dokumentLoeschen l.2649 (bouton NON masqué sous wacheFehler) ; Zugriffsprotokoll lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2688,
@@ -682,7 +682,7 @@
     [
      2843,
      2942,
-     "Bestellungen : ＋ l.2855, sommes offen/geliefert, formulaire, Speichern l.2892 ; 📦 geliefert l.2916, ✎ l.2917, Lieferung zurücknehmen l.2933, 🗑 l.2935. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Bestellungen : ＋ l.2855, sommes offen/geliefert, formulaire, Speichern l.2892 ; 📦 geliefert l.2916, ✎ l.2917, Lieferung zurücknehmen l.2933, 🗑 l.2935. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      2943,
@@ -702,7 +702,7 @@
     [
      1,
      34,
-     "useVerwaltung : requête ['verwaltung','uebersicht'] (avec échéance sous personal:lese_reprise_1122), lesefehlerMelden(q.isError) ; seconde requête urlaubFreigaben avec état de lecture."
+     "useVerwaltung : requête ['verwaltung','uebersicht'] (avec échéance sous personal:lese_reprise_1122), lesefehlerMelden(q.isError) ; seconde requête urlaubFreigaben avec état de lecture. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      35,
@@ -767,7 +767,7 @@
     [
      691,
      753,
-     "schulungFehler (Thema, date sous T44, Kosten ≥ 0, Stunden/Tag 0–24, Bis ≥ Von sur les deux graphies) ; schulungsSperren : Map id|jour (et *|jour pour la Gruppenschulung) qui bloque la planification. Pur."
+     "schulungFehler (Thema, date sous T44, Kosten ≥ 0, Stunden/Tag 0–24, Bis ≥ Von sur les deux graphies) ; schulungsSperren : Map id|jour (et *|jour pour la Gruppenschulung) qui bloque la planification. Pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      754,

@@ -27,21 +27,21 @@
    ]
   },
   "src/modules/verwaltung/medizinUrteil.js": {
-   "lignes": 297,
+   "lignes": 309,
    "tranches": [
     [
      1,
-     124,
-     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
      125,
-     240,
-     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+     "Mémoire client des réponses planbar_medizinisch (oui/non médical par personne/jour) pour les profils sans dokumente.medizinisch.select (repli master/chefin/verwaltung l.97). maIdVonName refuse les homonymes (AV-15). Maps/Sets en mémoire (CACHE, FEHLER, OFFEN, IM_FLUG, HOERER) : les .delete sont en mémoire, pas des écritures. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     241,
-     297,
+     126,
+     252,
+     "medizinFenster borne l'horizon (−45 j / mois précédent, +61 j) ; urteilLesen fail-closed ; senden() regroupe 2000 questions et appelle la RPC planbar_medizinisch l.165 — RPC de LECTURE (rend planbar/gruende), aucune écriture ; medizinAbwarten/medizinVorab rejouent un calcul après les réponses (portes paie/proposition). · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     253,
+     309,
      "maPlanbarVerdeckt : fusionne le jugement local (types non médicaux) avec la réponse serveur ; gère `ausser` (Bahnarzt/Psycho n'ferment pas Helfer/BAE/SAS) ; sans réponse : motif « wird geprüft » / « Prüfung nicht möglich », jamais planbar. Pure logique, aucune écriture."
     ]
    ]
@@ -242,7 +242,7 @@
     [
      71,
      151,
-     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "meineOffenenAusgaben (non signées, non stornées, du MA) ; ausgabenLesen = select psa_ausgaben (lecture) ; ausgabeAnlegen → RPC psa_ausgabe_anlegen l.105 (insert psa_ausgaben, authorize psa.write, idempotent par client_request_id) ; ausgabeUnterschreiben → RPC psa_ausgabe_unterschreiben l.117 (le MA signe la sienne une fois) ; psaAusgabeSchreibrecht = hatRecht psa.write (repli verwaltung/administrator/GF) ; ausgabeZeileMitStorno. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -742,7 +742,7 @@
     [
      3947,
      4121,
-     "Journal d'intentions de la cascade Austritt : intention l.4038, marques par branche, fermeture rendant les branches ouvertes. verwaltungKaskadenWiederaufnehmen rejoue la porte entière l.4099 et trace kaskade_wiederaufgenommen ; son appel dans OfflineLeiste n'est pas branché."
+     "Journal d'intentions de la cascade Austritt : intention l.4038, marques par branche, fermeture rendant les branches ouvertes. verwaltungKaskadenWiederaufnehmen rejoue la porte entière l.4099 et trace kaskade_wiederaufgenommen ; son appel dans OfflineLeiste n'est pas branché. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -913,7 +913,7 @@
    "id": "verwaltung.psaAusgabeUnterschreiben",
    "titre_de": "PSA-Ausgabe quittieren (Unterschrift)",
    "appels": [
-    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
+    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:58",
     "src/modules/verwaltung/psaAusgabe.js:130"
    ],
    "ecrit": [
@@ -922,7 +922,7 @@
      "cible": "psa_ausgabe_unterschreiben (psa_ausgaben.unterschrieben_am/von, unterschrift_sid)"
     }
    ],
-   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
+   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:58)",
    "bouton": "✍ Erhalt bestätigen und unterschreiben",
    "declencheur": "clic",
    "suivants": [],
@@ -4568,7 +4568,7 @@
     {
      "geste": "verwaltung.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:58)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -4587,7 +4587,7 @@
      "ausfuehrung": {
       "1": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:213 (psa_ausgabe_erinnern_ticken, hors niveau)",
       "2": "Regler ohne Wirkung",
-      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 (clic du MA)",
+      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 (clic du MA)",
       "4": "Regler ohne Wirkung",
       "5": "Regler ohne Wirkung"
      }
@@ -4835,17 +4835,17 @@
  "nonEcritures": [
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:181"
+    "src/modules/verwaltung/medizinUrteil.js:182"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:117",
-    "src/modules/verwaltung/medizinUrteil.js:189",
-    "src/modules/verwaltung/medizinUrteil.js:203",
-    "src/modules/verwaltung/medizinUrteil.js:211",
-    "src/modules/verwaltung/medizinUrteil.js:216"
+    "src/modules/verwaltung/medizinUrteil.js:118",
+    "src/modules/verwaltung/medizinUrteil.js:190",
+    "src/modules/verwaltung/medizinUrteil.js:204",
+    "src/modules/verwaltung/medizinUrteil.js:212",
+    "src/modules/verwaltung/medizinUrteil.js:217"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture"
   },
@@ -6687,21 +6687,21 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
   },
   {
    "ablauf": "D4.verwaltung.psaAusgabeUnterschrift",
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
   },
   {
    "ablauf": "D4.verwaltung.psaAusgabeUnterschrift",
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27"
   },
   {
    "ablauf": "D4.verwaltung.kosten",

@@ -30,11 +30,11 @@ import { nextShifts, weekEinsaetze } from "../../../lib/woche.js";
 import { schichtModell } from "../../../lib/planNachricht.js";
 import { isoDay } from "../../../lib/dates.js";
 import { ZU_ART } from "../../../lib/sakra-mappe.js";
-import { fgDerSchicht } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js";
+import { fgDerSchicht, heuteSchichten } from "../logic.js"; import { schichtZuEnde } from "../../maDesign2/plan/vorbei.js";
 import { maKette, naechsterSchritt, ersteOffene, STAND_WORT, NICHT_BEKANNT } from "../maKette.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
 import { meinFahrzeug, fuehrerscheinStatus } from "../../fuhrpark/logic.js";
-import { maUnterkunftAm } from "../../unterkunft/logic.js";
+import { wagenDerFahrt } from "../../fahrgemeinschaft/wagenDerFahrt1223.js"; import { maUnterkunftAm } from "../../unterkunft/logic.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 import { mappeSchichtVon } from "../../ma-design/mappeSchicht.js";
 import { eigeneEinsaetze, eigeneUnterkuenfte, eigeneFahrgemeinschaften, eigenesFahrzeug } from "../nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
@@ -113,7 +113,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null;
   const heute = isoDay(zeit);
-  let schicht, e = null;
+  let schicht, e = null, fahrer = null;
   if (!daten || !Array.isArray(daten.weeks)) schicht = undefined;
   else {
     // MA-1 (23.12) : la Schicht d'aujourd'hui jusqu'à sa vraie fin, la nuit comprise (avant : dès 6 h après le début, « Stand für » passait à demain).
@@ -122,6 +122,8 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
     const woche = e ? daten.weeks.find((w) => w && w.tag === e.weekTag) || null : null;
     let sm = null;
     try { sm = woche ? schichtModell(e, { week: woche, eins: weekEinsaetze(woche), name, sd: daten.stammdaten, wochen: daten.weeks }) : null; } catch { sm = null; }
+    // A4 23.12 : sans Fahrgemeinschaft, celui qui conduit au plan (sa fiche, jamais son nom seul) — sa voiture est celle du trajet
+    try { const n = sm && sm.fahrzeug && !sm.fahrzeug.du && (sm.fahrzeug.mit || [])[0]; fahrer = n ? weekEinsaetze(woche).find((x) => x && x.auto && x.maId && x.name === n.name && x.start instanceof Date && isoDay(x.start) === isoDay(e.start)) || null : null; } catch { fahrer = null; }
     schicht = e ? { datum: isoDay(e.start), von: (String(e.uhrzeit || "").match(/\d{1,2}[:.]\d{2}/) || [""])[0].replace(".", ":").padStart(5, "0"),
       ort: String(e.baustelle || "").split(" · ")[0], duFaehrst: sm && sm.fahrzeug ? !!sm.fahrzeug.du : !!e.auto,   // Z1 13.12 (C) : une Schicht qui n'a pas lieu (Ausfallschicht bezahlt) n'a pas de `fahrzeug`
       mit: sm && sm.fahrzeug && Array.isArray(sm.fahrzeug.mit) && sm.fahrzeug.mit.length ? sm.fahrzeug.mit.map((x) => x && x.name).filter(Boolean).join(", ") : "",
@@ -133,6 +135,8 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
     : fgS ? { binFahrer: !!fgS.binFahrer, abgesagt: !!fgS.abgesagt, fahrer: (fgS.fg && fgS.fg.fahrer && fgS.fg.fahrer.name) || "" } : null;
   const fpGelesen = !!(fp && fp.geladen && !fp.lesefehler);
   const fz = fpGelesen ? (eigenesFahrzeug(meinFahrzeug(fp, meId ? { id: meId, name } : name), meId) || {}).fahrzeug || null : undefined;   // I157c : AN, un véhicule repris par un protocole sans id (ou à l'id d'un autre) n'est pas le mien
+  const faehrtIch = !!(schicht && schicht.duFaehrst) || !!(fgS && fgS.binFahrer), fgFahrer = fgS && fgS.fg && fgS.fg.fahrer;
+  const wagen = schicht ? wagenDerFahrt({ bestand: fpGelesen ? fp : null, fg: fgS && fgS.fg, datum, fahrer: faehrtIch ? { id: meId, name } : fgFahrer ? { id: fgFahrer.maId, name: fgFahrer.name } : fahrer ? { id: fahrer.maId, name: fahrer.name } : null }) : null;
   const fahrzeug = fz === undefined ? undefined : fz ? { kennzeichen: fz.kennzeichen || "" } : null;
   const fsRoh = fpGelesen && fp.fuehrerscheine ? fp.fuehrerscheine[meId] : null;
   const fuehrerschein = fpGelesen ? fuehrerscheinStatus(fsRoh, schicht ? new Date(`${datum}T12:00:00`) : zeit) : undefined;
@@ -147,13 +151,13 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
   const monat = hz.find((h) => h && h.id === "monat") || null;
   const nw = monat && monat.nachweise;
   const ablauf = nw && nw.gelesen ? (nw.liste || []).map((dd) => ({ name: dd.stueck && dd.stueck.name, bis: dd.stueck && dd.stueck.gueltigBis,
-    schichtTage: (dd.schichten || []).map((x) => x && x.datum).filter(Boolean) })) : undefined;
+    schichtTage: (dd.schichten || []).map((x) => x && (/^\d{4}-/.test(String(x.tag || "")) ? x.tag : x.datum instanceof Date ? isoDay(x.datum) : x.datum)).filter(Boolean) })) : undefined;
   // Le permis qui expire alors qu'il ne conduit pas : une pièce comme les autres.
   if (Array.isArray(ablauf) && fuehrerschein && fuehrerschein.status === "laeuft_ab" && !(schicht && schicht.duFaehrst) && fsRoh && fsRoh.gueltigBis)
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });
   const unterschreiben = zurUnterschrift && zurUnterschrift.gemessen ? (zurUnterschrift.liste || []).filter((x) => x && x.art === ZU_ART.UNTERSCHREIBEN).length : undefined;
   const aush = Array.isArray(aushaenge) ? aushaenge.length : undefined;
-  return { schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush }, heute };
+  return { schicht, fahrt, wagen, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush }, heute };
 }
 
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };
@@ -225,7 +229,7 @@ const NICHT_BEREIT = Object.freeze({ bereit: false, naechste: null, zeilen: [], 
 export function DeinStandKette({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe, jetzt, nurLesen, offen = null }) {
   const S = useBeiDirStand(), meId = (q && q.me && q.me.id) || "";
   const ein = !einStandAn() || nurLesen ? null : S.stand && S.aktiv && S.person === meId ? S.stand : NICHT_BEREIT;
-  const d = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe });
+  const dRoh = useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe }), d = dRoh.schicht === null && q && q.data ? { ...dRoh, heuteFertig: heuteSchichten(q.data, name, meId, zeit).length > 0 } : dRoh;
   const tueren = { chat: q && q.onTab ? () => q.onTab("chat") : null, profil: (q && q.onProfil) || null };   // les portes de l'app (aufgabenQuellen : Team = onTab("chat"), Profil = onProfil(anker))
   // PLAN 22.12 (AU-4.2c) : `ein`, la liste commune ; sa première ligne est la prochaine action, la même partout. AUS : null, celle d'hier.
   const glieder = ein ? maKette(d).glieder.filter((g) => g.aktion) : null;

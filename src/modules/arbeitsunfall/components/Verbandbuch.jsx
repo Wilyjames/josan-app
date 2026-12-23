@@ -9,7 +9,7 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffec
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { VERBANDBUCH_KOPF, verbandbuchZeilen, BEARBEITUNG_SCHALTER, unfallStand } from "../logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { nkNachBearbeitung } from "../nkAuto.js";   // audit L6 (30.11) · C26 : la suite du registre, AUS = l'écran d'aujourd'hui
-import { verbandbuchPdf } from "../verbandbuchPdf.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
+import { verbandbuchPdf } from "../verbandbuchPdf.js"; import { unfallLage, unfallLageAn } from "../unfallLage.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { berlinTag } from "../../../lib/dates.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
 
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
@@ -22,7 +22,7 @@ export default function Verbandbuch({ toast = null }) {
     return () => { lebt = false; };
   }, []);
   if (verboten) return null;
-  const zeilen = verbandbuchZeilen(liste || []);
+  const zeilen = verbandbuchZeilen(liste || []); const lage = bearbeitungAn && !fehler && unfallLageAn() ? unfallLage(liste, berlinTag(new Date())) : null; const hin = ({ id }) => { const e = [...document.querySelectorAll("[data-unfall]")].find((x) => x.getAttribute("data-unfall") === id); if (e) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
   return (
     <section className="sec" data-anker="verbandbuch">
       <div className="sec-h"><span className="sec-n">🩹</span>
@@ -34,13 +34,13 @@ export default function Verbandbuch({ toast = null }) {
         </span>
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Vertraulich — Gesundheitsdaten. Nur Verwaltung und Lohn sehen diese Liste.")}</div>
+        <div className="hint">{tt("Vertraulich — Gesundheitsdaten. Nur Verwaltung, Lohn, Geschäftsführung und Administration sehen diese Liste.")}</div>{lage && <div data-anker="verbandbuch.lage-zuerst"><p data-testid="unfall-lage-satz"><b>{tt(lage.satz)}</b></p>{lage.punkte.length > 0 && <InfoListe punkte={lage.punkte} oeffnen={hin} />}</div>}
         {fehler ? <div className="hint rot" role="alert">{tt(fehler)}</div>   // M9 (29.11) : `hint rot`, l'erreur de la maison (hier : `hint err`, sans règle nulle part : l'erreur s'affichait en note neutre)
           : liste === null ? <div className="hint">{tt("Wird geladen …")}</div>
             : !zeilen.length ? <div className="hint">{tt("Noch keine Arbeitsunfälle gemeldet.")}</div>
               : <div className="tbl-wrap"><table className="tbl">
                   <thead><tr>{VERBANDBUCH_KOPF.map((k) => <th key={k}>{tt(k)}</th>)}{bearbeitungAn && <th>{tt("Stand")}</th>}</tr></thead>
-                  <tbody>{zeilen.map((z, i) => <tr key={(liste[i] && liste[i].id) || i} data-anker="verbandbuch.zeile">{z.map((c, j) => <td key={j}>{c}</td>)}{bearbeitungAn && <StandZelle r={liste[i]} busy={busy} bgAm={bgAm} setBgAm={setBgAm} geste={geste} />}</tr>)}</tbody>
+                  <tbody>{zeilen.map((z, i) => <tr key={(liste[i] && liste[i].id) || i} data-anker="verbandbuch.zeile" data-unfall={liste[i] && liste[i].id}>{z.map((c, j) => <td key={j}>{c}</td>)}{bearbeitungAn && <StandZelle r={liste[i]} busy={busy} bgAm={bgAm} setBgAm={setBgAm} geste={geste} />}</tr>)}</tbody>
                 </table></div>}
       </div>
     </section>

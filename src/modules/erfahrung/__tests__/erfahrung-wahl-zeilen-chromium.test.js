@@ -418,7 +418,7 @@ describe("④ garde statique : la règle bat les trois règles de la maison ; ri
     const ohneKommentar = FEUILLE.replace(/\/\*[\s\S]*?\*\//g, "");
     const selektoren = [...ohneKommentar.matchAll(/([^{}]+)\{[^{}]*\}/g)].flatMap((x) => x[1].split(",")).map((s) => s.trim()).filter(Boolean);
     expect(selektoren.length).toBe(3);
-    for (const s of selektoren) expect(s, s).toMatch(/^label\.kp-a-kopf\.erf-wahl:has\(> input\[type\]\)/);
+    for (const s of selektoren) expect(s, s).toMatch(/^label\.kp-a-kopf\.erf-wahl(?::has\(> input\[type\]\)| > input\[type\] ~ span$)/);   // 23.12 : le texte de la case sans :has() (même portée, 0,3,3) — sous un :has(), « > span » vise tous les span de la page
     expect(lies("src/styles.js")).not.toMatch(/erf-wahl/);
   });
   it("ErfahrungAbschnitt importe la feuille ; seules les deux listes portent erf-wahl ; aucune taille en px dans le JSX", () => {

@@ -11,7 +11,8 @@ import ZwillingBefund from "./ZwillingBefund.jsx"; import { useLeseFehler } from
 export default function FahrgemeinschaftZwillingPanel({ weeks, fahrgemeinschaften, vorschlaege, setSeg = null, an = undefined, heute = undefined }) {
   const ein = an === undefined ? modulVerhaltenAn() : !!an;
   const probleme = useAusSpeicher(["fahrgemeinschaft", "probleme"], ein && infoAn());   // ressourcen:info_1223 : la raison déjà connue
-  const daten = useMemo(() => (ein ? { weeks: weeks || [], fahrgemeinschaften: fahrgemeinschaften || [], vorschlaege: vorschlaege || [], probleme, zuSeg: typeof setSeg === "function" ? setSeg : null, heute: heute || heuteIso(), zuVorschlaegen: typeof setSeg === "function" ? () => setSeg("vorschlaege") : null } : null), [ein, weeks, fahrgemeinschaften, vorschlaege, probleme, heute, setSeg]);
+  const fpk = useAusSpeicher(["fuhrpark", "uebersicht"], ein), fahrzeuge = fpk ? fpk.fahrzeuge : null;   // A4 23.12 : le TÜV de la voiture, déjà lu par l'écran (null : pas lu, et la carte le dit)
+  const daten = useMemo(() => (ein ? { weeks: weeks || [], fahrgemeinschaften: fahrgemeinschaften || [], vorschlaege: vorschlaege || [], probleme, fahrzeuge, zuSeg: typeof setSeg === "function" ? setSeg : null, heute: heute || heuteIso(), zuVorschlaegen: typeof setSeg === "function" ? () => setSeg("vorschlaege") : null } : null), [ein, weeks, fahrgemeinschaften, vorschlaege, probleme, fahrzeuge, heute, setSeg]);
   const lf = useLeseFehler(FAHRGN_KEY); if (!daten || (lf && !daten.fahrgemeinschaften.length)) return null;   // A4 (23.12) : nicht gelesen ≠ « alle passen »
   return <ZwillingBefund an rechne={fahrgemeinschaftBefund} daten={daten} ueber="Zwilling · Fahrgemeinschaft" anker="zwilling.fahrgemeinschaft" />;
 }

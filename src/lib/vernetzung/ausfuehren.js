@@ -224,7 +224,14 @@ async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server" };
 }
 /** Exécute tous les ordres « faellig » (niveau 4 après le délai). → { gelesen, ausgefuehrt, fehler } */
-export async function faelligeAusfuehren(ctx = {}, porten = AUFTRAG_PORTEN) {
+let faelligeLaufen = null;
+/** 23.12.2026 : dans l'app, un seul passage à la fois — le battement et « Mein Zwilling » ouverts ensemble partagent le même. */
+export function faelligeAusfuehren(ctx = {}, porten = AUFTRAG_PORTEN) {
+  if (porten !== AUFTRAG_PORTEN) return faelligeEinmal(ctx, porten);
+  if (!faelligeLaufen) faelligeLaufen = faelligeEinmal(ctx, porten).finally(() => { faelligeLaufen = null; });
+  return faelligeLaufen;
+}
+async function faelligeEinmal(ctx, porten) {
   if (!ausfuehrerAn()) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
   const l = await porten.lesen({ p_status: ["faellig"] });
   if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };

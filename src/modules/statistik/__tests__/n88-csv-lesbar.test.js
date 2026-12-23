@@ -74,7 +74,7 @@ describe("n°88 · le CSV s'ouvre et s'additionne", () => {
 
   it("⑧ l'en-tête garde ses douze colonnes (R3.4 S2 : + Unterkunft), dans l'ordre de l'écran", () => {
     expect(lignes()[0].split(";")).toEqual(["Baustelle", "Kunde", "Erloes", "Lohn",
-      "Kraftstoff", "Material", "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn", "Marge%"]);
+      "Kraftstoff", "Material", "Unterkunft", "Sonstige", "Pauschal-Umlage", "Kosten", "Gewinn mit Plan", "Marge%"]);
   });
 
   it("⑨ chaque ligne porte autant de champs que l'en-tête", () => {

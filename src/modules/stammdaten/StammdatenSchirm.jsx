@@ -55,7 +55,7 @@ import { austrittLohnMelden } from "./austrittLohnGlocke.js";   // L8 v2 (30.11,
 import OnboardingCheckliste from "./OnboardingCheckliste.jsx";   // F4 vague 3 (30.11, C50) : verwaltung:onboarding_checkliste_1130 (AUS)
 import { rechteGeladen, schreibListeSetzen } from "../../lib/rechte.js";
 import { rechteKatalogEinmal } from "../../lib/rechteKatalogEinmal.js";
-import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js";
+import { sGet, schreibFehlerText } from "../../lib/storage.js"; import { krankAmAustrittHinweis } from "../lohn/krankAmAustritt.js"; import { austrittPlanMelden, planBleibtSatz } from "./austrittPlan1223.js";
 import { stammNeueFiche } from "../verwaltung/neueFiche.js";
 import { schalterAn as stammSchalterAn } from "../../data/backendFlag.js";
 import { FIX_GROS1, kaskadeFehlerText, schichtenMitFunktion } from "../../lib/fixGros1.js"; import { geprueftSchreiben } from "../lohn/stammdatenRueckleser.js";   // gros-1 (08.12) : interrupteur read_from["stamm:fix_gros1_1208"], AUS = comme avant
@@ -408,7 +408,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     //  accepte quand même un juge (`gesperrt`) — le jour où un écran voudra
     //  purger autre chose que le futur, il n'aura pas à réinventer la règle.
     // ============================================================
-    const stichtag=heuteIso();const krankHinweis=await krankAmAustrittHinweis(m,stichtag);
+    const stichtag=heuteIso();const planDarf=darfSchreiben("plan",drole,schreibRechte);const krankHinweis=await krankAmAustrittHinweis(m,stichtag);
     const austrittMonate=await austrittMonatsKarte((data&&data.weeks)||[],m,stichtag);const planFolgen=austrittSchichten((data&&data.weeks)||[],
       {name:m&&m.name,maId:m&&m.id,stichtag,gesperrt:(d)=>austrittMonatGesperrt(austrittMonate,d)});
     // S34 — ET CE QUI RESTE SANS PROMESSE. Une Schicht gardée mais jamais
@@ -449,7 +449,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
     // boîte, là où il ne s'interpose plus entre une question et sa conséquence.
     if(await frage({titel:tt("Mitarbeiter entfernen?"),text:m&&m.name,
       details:tt("Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.")
-        +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`
+        +"\n"+`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`+(planFolgen.entfernen.length&&!planDarf?" — "+tt(planBleibtSatz(planDarf)):"")
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
         +"\n"+tt("Dieser Schritt ist unwiderruflich.")+(krankHinweis?"\n"+krankHinweis:""),
       wort:tt("LÖSCHEN")})){
@@ -461,7 +461,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       // ligne de Verlauf pour dix conséquences » parmi ses signatures
       // d'échec : `aus_schicht_entfernt` s'écrit par case, avec sa
       // Baustelle, son jour et le poste qui reste à repourvoir.
-      if(updateWeek)for(const e of planFolgen.entfernen){
+      if(!planDarf)austrittPlanMelden({maId:m&&m.id,name:m&&m.name,datum:stichtag,schichten:planFolgen.entfernen}).catch(e=>console.warn("[stamm] Austritt-Glocke Plan",e));if(updateWeek&&planDarf)for(const e of planFolgen.entfernen){
         const tag2=e.weekTag||"";
         if(!tag2)continue;
         // L'updater de `setData` peut être rejoué (React) : il ne rend donc
@@ -475,7 +475,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
             baustelle:e.baustelle,funktion:e.funktion,maId:(m&&m.id)||null}}).catch(()=>{});
       }
       austrittGesperrteMelden(planFolgen.gesperrt,m,toast);if(planFolgen.entfernen.length)
-        toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`,"warn");
+        toast(`${planFolgen.entfernen.length} ${tt("geplante Schicht(en) betroffen")}`+(planDarf?"":". "+tt(planBleibtSatz(planDarf))),"warn");
       // S34 — le compte des promesses manquantes survit à la boîte : elle
       // disparaît au clic, l'argent qu'elle annonce, non.
       if(offeneZusagen.length)
@@ -751,7 +751,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
       meldeZugangEntzug(acc.id,acc.name||acc.email||"",verlaufAkteur()?.name||"","geloescht");
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
 
-  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammLage sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis} kontaktLesbar={maDarf} drole={drole}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
+  return(<div className="stamm-schirm" style={{display:"flex",flexDirection:"column"}}><StammKopf sd={sd} tt={tt} darf={{stamm:stammDarf,mitarbeiter:maDarf,email:emailDarf,funktionen:funktionenDarf,betriebsregeln:darfRegelnAendern,dokRegel:darfDokRegel,rechte:darfRechteRegeln}}/><StammLage sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis} kontaktLesbar={maDarf} drole={drole}/><StammZwilling sd={sd} weeks={data.weeks} vw={vwFn} qualis={qualis}/>{/* 19-M2 : Flex-Spalte, `ordnung` setzt Mitarbeiter nach oben und den Demo-Modus (19-K2) ans Ende */}
     {isAdmin&&<Sec n="🎭" t="DEMO-MODUS" ordnung={STAMM_ORDNUNG.demo} sub="Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung.">
       <div className="rowbtns">
         {demoOn
@@ -1058,7 +1058,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
         return <div className="hint" style={{marginTop:4}}>
           {tt("Vollständig")}: {F.vollstaendig} · {tt("Offen")}: {F.offen}
           {F.haeufigsterMangel?` · ${F.haeufigsterMangel.typName} (${F.haeufigsterMangel.anzahl})`:""}
-          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
+          {F.jeFunktion.length>0&&<><br/>{F.jeFunktion.map(e=>`${e.funktion==="ohne_funktion"?tt("ohne Funktion"):e.funktion}: ${e.vollstaendig}/${e.vollstaendig+e.offen}`).join(" · ")}</>}
         </div>;})()}</Sec>}
     {/* 01.10.2026 · S2 — L'HORIZON DE LA VORSCHAU, réglable et non caché.
         Trente jours est le DÉFAUT proposé, pas un nombre écrit dans le code :
@@ -1226,7 +1226,7 @@ export function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImpo
           onClick={alleEinladen}>
           ✉ <span>{tt("Alle einladbaren einladen (")}{einladbare.length})</span></button>
         {sammelLauf&&<span className="fns">{sammelLauf.fertig}/{sammelLauf.gesamt} · {sammelLauf.name}</span>}
-        {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {kontenFehler}</span>:!einladbare.length&&konten!==null&&
+        {kontenFehler?<span className="fns" role="status" data-testid="stamm-konten-fehler">⚠ {tt("Konten nicht gelesen")}: {kontenFehler} <button type="button" className="btn-ghost sm" data-testid="stamm-konten-neu" disabled={!!busyK} onClick={async()=>{setBusyK("konten-neu");try{await loadKonten();}finally{setBusyK("");}}}>{tt("Erneut laden")}</button></span>:!einladbare.length&&konten!==null&&
           <span className="fns">{(sd.mitarbeiter||[]).some(m=>einladeStand(m).st==="unbekannt")?tt("Stand der Konten nicht gelesen — bitte die Seite neu laden."):(()=>{const n=(sd.mitarbeiter||[]).filter(m=>["ohne_mail","doppelt"].includes(einladeStand(m).st)).length;return n?`${tt("Niemand einladbar")} · ${n} ${tt("ohne eigene E-Mail")}`:tt("Alle eingeladen — niemand offen.");})()}</span>}
       </div>}
       {(isAdmin||darfEinladen)&&<div className="hint" style={{marginTop:8}}>{kontoFixAn()?tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Das Konto hängt an dieser Personalakte (nicht am Namen); ein späterer Namenswechsel ändert nichts. Hängt ein Konto nur über die E-Mail an der Akte, zeigt die Liste es an — dann „Umhängen“ bzw. „Verknüpfen“."):tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}

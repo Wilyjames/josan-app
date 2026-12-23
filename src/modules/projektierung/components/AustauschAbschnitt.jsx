@@ -10,15 +10,20 @@
 // ============================================================
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
-import { dateiSpeichern } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
+import { dateiSpeichern, standWort } from "../ergebnis.js";   // MOBIL-B : la porte de sortie commune
 import { downloadText } from "../../../lib/files.js";
 import { csvMitBom } from "../../../lib/export/brand.js";
 import { zipBauen } from "../../dokumentation/zip.js";
+import { uebernahmeFeldWort } from "./DossierAblauf.jsx";
 import { dossierImport } from "../austausch.js";
 import { austauschDateien } from "../austauschCsv.js";
 import { austauschText } from "../hinweisTextAustausch.js"; import { berlinTag } from "../../../lib/dates.js";
 
 const CSV_WORT = { "tabelle-3-1": "Tabelle 3.1", blaetter: "Blätter", stueckliste: "Stückliste", hinweise: "Hinweise und Quittungen", schichten: "Schichten" };
+/** Ce que l'import laisse au dossier d'origine (austausch.js#NICHT_UEBERNOMMEN), en mots. */
+const BLEIBT_WORT = { pruefer: "Planprüfer", gepruefterPlan: "geprüfter Plan", versionen: "frühere Versionen", uebernahme: "Übernahme aus dem vorigen Plan", vorgaenger: "Verweis auf den vorigen Plan",
+  lesung: "Angaben zur Lesung der Datei", spur: "Verlauf", unterschriften: "Unterschriften", pruefPerson: "ausgewählte Prüfperson", lageplanDatei: "Datei des Lageplans" };
+const tagDe = (tag) => (tag ? tag.split("-").reverse().join(".") : tag);
 const idNeu = () => ((typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : `pj-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 
 export function AustauschAbschnitt({ dossier, plan, haus, schichten, toast, onImport, akteur, vorhandeneIds }) {
@@ -97,13 +102,13 @@ export function AustauschAbschnitt({ dossier, plan, haus, schichten, toast, onIm
                 <tbody>
                   <tr><th>{tt("Datei")}</th><td>{gelesen.name}</td></tr>
                   <tr><th>{tt("Sicherungsplan")}</th><td>{v.nummer}</td></tr>
-                  <tr><th>{tt("Herkunft")}</th><td>{[v.herkunft.zustand, `v${v.herkunft.version}`, v.herkunft.erzeugt ? berlinTag(c3oxUtc(v.herkunft.erzeugt)) || null : null /* M3 c3ox (29.11) : le JOUR DE BERLIN de l'export, « AAAA-MM-JJ » (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */, v.herkunft.anonym ? tt("ohne Namen") : null].filter(Boolean).join(" · ")}</td></tr>
+                  <tr><th>{tt("Herkunft")}</th><td>{[tt(standWort(v.herkunft.zustand)), `${tt("Version")} ${v.herkunft.version}`, v.herkunft.erzeugt ? tagDe(berlinTag(c3oxUtc(v.herkunft.erzeugt))) || null : null /* M3 c3ox (29.11) : le JOUR DE BERLIN de l'export, TT.MM.JJJJ (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */, v.herkunft.anonym ? tt("ohne Namen") : null].filter(Boolean).join(" · ")}</td></tr>
                   <tr><th>{tt("Gleise")}</th><td className="tnum">{v.gleise}</td></tr>
                   <tr><th>{tt("Eingetragene Werte")}</th><td className="tnum">{v.korrekturen}</td></tr>
-                  <tr><th>{tt("Einstellungen")}</th><td>{v.optionen.length ? v.optionen.join(", ") : "—"}</td></tr>
+                  <tr><th>{tt("Einstellungen")}</th><td>{v.optionen.length ? v.optionen.map((o) => tt(uebernahmeFeldWort(o))).join(", ") : "—"}</td></tr>
                   <tr><th>{tt("Quittungen übernommen")}</th><td className="tnum">{v.quittungen}</td></tr>
                   <tr><th>{tt("Quittungen nicht übernommen")}</th><td className="tnum">{v.quittungenVerworfen.length}</td></tr>
-                  <tr><th>{tt("Bleibt am Ursprung")}</th><td>{v.nichtUebernommen.length ? v.nichtUebernommen.join(", ") : "—"}</td></tr>
+                  <tr><th>{tt("Bleibt am Ursprung")}</th><td>{v.nichtUebernommen.length ? v.nichtUebernommen.map((k) => tt(BLEIBT_WORT[k] || k)).join(", ") : "—"}</td></tr>
                   <tr><th>{tt("Neues Dossier")}</th><td>{tt("Entwurf, Version 1")}</td></tr>
                 </tbody>
               </table>

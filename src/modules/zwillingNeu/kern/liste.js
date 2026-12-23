@@ -37,7 +37,7 @@ import { kurzHash } from "../../zwillingZustand/kurzHash.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
-import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
+import { istLeitung } from "../../planspiel1215/host/plan1222/profile/istLeitung.js";
 import { ablaufWort, EIGENER_TEXT, LEERE_URSACHE, SORTE, SORTE_BEI, VORWARNUNG, kurzText, lvSatz, ohneTag, wortVon, wortZu } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
@@ -59,7 +59,7 @@ export function zielVon(f, profil) {
   const eigen = GENAUER[f.regel], view = eigen && istProfil(profil) && ansichtenVon(profil).includes(eigen) ? eigen : zielFuer(f.regel, profil) || f.ziel || "lage";
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), tag = isoTag(f.tag);
   let pfad = `/${view}`;
-  if (view === "plan" && m && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}/kasten-${m[4]}`; }
+  if (view === "plan" && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}${m ? `/kasten-${m[4]}` : ""}`; }   // sans Kasten connu : au moins la bonne semaine
   const reiter = reiterFuer(f.regel);
   return { view, anker: f.anker || ENTSCHEIDUNG_ANKER[f.regel] || null, reiter, ...(view === "ln" && reiter ? { unteransicht: reiter } : {}), pfad };
 }
@@ -168,17 +168,20 @@ export function vorneVon(eintraege, n = VORN, je = VORN_JE_THEMA) {
   const wahl = new Set([...a, ...rest].slice(0, n)); return reihe.filter((e) => wahl.has(e));
 }
 
+/** Le nombre de choses : un préavis réuni avec sa chose reste compté dans les points, mais ne fait pas une deuxième chose (C4-ABNAHME-3 : 97 sur la carte, 56 au thème). */
+export const sachen = (e) => e.anzahl - (e.vorab || 0);
+
 /** Six fois « la facture manque » chez quelqu'un qui n'y peut rien : une seule des cinq places, avec le nombre et le premier lieu. La liste entière (`eintraege`) garde chaque fait ; ce que la personne porte elle-même n'est jamais réuni. */
 function fremdesZusammen(liste) {
   const g = new Map(), aus = [];
   for (const e of liste) {
     const k = e.meins === false && e.art === "meldung" && !e.fall ? `${e.regel}|${e.warumDu}` : null, z = k && g.get(k);
     if (!z) { const n = k ? { ...e, ids: [...e.ids], spaeter: [...e.spaeter], orte: e.wo ? [e.wo] : [] } : e; if (k) g.set(k, n); aus.push(n); continue; }
-    z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot"; z.mehr = true; if (e.wo) z.orte.push(e.wo);
+    z.ids.push(...e.ids); z.spaeter.push(...e.spaeter); z.anzahl += e.anzahl; z.vorab = (z.vorab || 0) + (e.vorab || 0); z.dringend = z.dringend || e.dringend; if (e.schwere === "rot") z.schwere = "rot"; z.mehr = true; if (e.wo) z.orte.push(e.wo);
   }
   for (const z of g.values()) {
     const orte = [...new Set(z.orte)]; delete z.orte; if (!z.mehr) continue; delete z.mehr;
-    z.was = `${wortZu(z).thema || z.was}: ${z.anzahl}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
+    z.was = `${wortZu(z).thema || z.was}: ${sachen(z)}`; z.wann = null; z.person = null; if (orte.length > 1) z.wo = `${orte[0]} und ${orte.length - 1} ${z.regel === "bestand_niedrig" ? (orte.length === 2 ? "weiterer" : "weitere") + " Artikel" : orte.length === 2 ? "weitere Stelle" : "weitere Stellen"}`;
   }
   return aus;
 }
@@ -237,7 +240,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const jeId = new Map([...faelle, ...jede.filter((f) => !weg.has(f))].flatMap((e) => e.ids.map((i) => [i.toLowerCase(), e])));
   for (const v of jede) {
     const z = v.vor && !weg.has(v) ? jeId.get(v.vor.toLowerCase()) : null; if (!z || z === v) continue;
-    weg.add(v); z.ids.push(...v.ids); z.spaeter.push(...v.spaeter); z.anzahl += v.anzahl; z.rang = Math.max(z.rang, v.rang); z.dringend = z.dringend || v.dringend; if (!z.bis) z.bis = v.bis;
+    weg.add(v); z.ids.push(...v.ids); z.spaeter.push(...v.spaeter); z.anzahl += v.anzahl; z.vorab = (z.vorab || 0) + v.anzahl; z.rang = Math.max(z.rang, v.rang); z.dringend = z.dringend || v.dringend; if (!z.bis) z.bis = v.bis;
   }
   const andere = istLeitung(p) && D && F && Array.isArray(F.faelle) ? L(F.faelle).filter((x) => x && x.id && x.zustand !== "geschlossen" && x.zustaendig !== "lohn" && !istLohn((SORTE[x.sorte] || [""])[0])).map((x) => ({ x, q: dranFuerFall(x, D) }))
     // chez un autre, pas pris (aucun Ablauf ni aucune Aufgabe en cours), et pas déjà dans ma liste par un de ses faits

@@ -4,6 +4,7 @@ import { DROLE_LABEL } from '../../../lib/roles.js'
 import { rechtOderListe1219 } from '../../../lib/rollenRecht1219.js'
 import { alleTeile } from '../direkt/lauf.js'
 import { kontextNeu } from '../direkt/kontext.js'
+import { lesesicht } from '../direkt/lesesicht.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../lib/leseFehler.js'
 import { zwillingEchtzeit } from '../../zwillingZustand/echtzeit.js'
 import { readFromKarte, schalterAn } from '../../../data/backendFlag.js'
@@ -29,7 +30,7 @@ export const PORTEN = {
     profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), rechte: () => rechteLeihen(), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
     sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null },
     aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() },
-    hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),
+    hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil: lesesicht(profil), wer: profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),
   }),
   horcher: (o) => horchen({ ...o, speicher: window.storage, zwilling: (f) => zwillingEchtzeit(f, { an: () => true }) }),
   wer: () => { try { return window.storage.kontoId() || null } catch { return null } },

@@ -1,9 +1,10 @@
 // C2-PLAN-BILD · 23.12.2026 — WER FRAGT WANN: vom Klick auf „Planspiel“ bis alles gelesen ist, jede Anfrage an den Server mit Beginn, Dauer und Absender (App oder Motor).
 // Der Server der Bank antwortet sofort; --verzug ms legt jeder Antwort diese Zeit zu (und höchstens --spuren gleichzeitig), sonst sieht man die Stufen nicht, die aufeinander warten.
-//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/anfragen.mjs --dist <dist> --karte <CLES.tsv> [--breite 1440] [--verzug 250] [--spuren 40] [--mit] [--drole chefin] [--an schluessel] [--liste] [--teile] [--roh <datei>]
-import fs from "node:fs"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs";
+//   BANK_TMP=<d> node scripts/planspiel-direkt-1223/anfragen.mjs --dist <dist> --karte <CLES.tsv> [--breite 1440] [--verzug 250] [--spuren 40] [--mit] [--eintraege 20000] [--drole chefin] [--an schluessel] [--liste] [--teile] [--roh <datei>]
+import fs from "node:fs"; import { bankStarten } from "../planspiel-abnahme-1222/bank.mjs"; import { vieleEintraege } from "./viele-eintraege.mjs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }, hat = (n) => process.argv.includes("--" + n), warte = (ms) => new Promise((r) => setTimeout(r, ms)), V = +arg("verzug", 250), N = +arg("spuren", 40);
 const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:innen_modell_1222", "fix:v2_fahrzeug_kette_1223", ...String(arg("an", "")).split(",").filter(Boolean)], dist: arg("dist") }), K = '[data-geste="planspiel-reiter-planspiel"]';
+await vieleEintraege(bank.db, +arg("eintraege", 0));
 if (!hat("mit")) await bank.db.query("delete from public.planspiel_fassung");
 else { const s = await bank.sitzung({ drole: arg("drole", "chefin"), planspiel: false }); await s.geh("/mein_zwilling"); await s.page.click(K); await warte(30000); await s.zu(); }
 const s = await bank.sitzung({ drole: arg("drole", "chefin"), breite: +arg("breite", 1440), planspiel: false }), p = s.page, R = []; let an = 0; const schlange = [];

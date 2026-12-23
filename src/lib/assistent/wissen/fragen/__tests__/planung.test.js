@@ -46,9 +46,11 @@ describe("S1-FRAGEN · Planung", () => {
     expect(e.antwort.zeilen[0].text >= "").toBe(true); expect(e.antwort.zeilen[0].text).toContain("16.12.2026");
   });
   it("plan-f11: Baustellen und Stunden der Woche, mit dem Zeitraum", () => {
-    expect(frag("Wie viele Baustellen haben wir diese Woche?").antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 2 Baustellen sind im Plan.");
+    expect(frag("Wie viele Baustellen haben wir diese Woche?").antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 2 Baustellen sind im Plan, 1 mehr als in der Woche davor.");
     const e = frag("Wie viele Stunden sind diese Woche geplant?"), net = weekEinsaetze(welt().data.weeks[1]).filter(geplanteSchicht).reduce((s, x) => s + x.net, 0) / 60;
-    expect(e.antwort.kopf).toBe(`KW 51 (14.12.2026 bis 20.12.2026): ${net.toLocaleString("de-DE")} Std. sind geplant.`); expect(net).toBeGreaterThan(50);
+    expect(e.antwort.kopf).toBe(`KW 51 (14.12.2026 bis 20.12.2026): ${net.toLocaleString("de-DE")} Std. sind geplant, 37,5 Std. mehr als in der Woche davor.`); expect(net).toBeGreaterThan(50);
+    const nur = welt(); nur.data = { ...nur.data, weeks: nur.data.weeks.slice(1) };   // die Woche davor ist nicht geladen: kein Vergleich, keine falsche Null
+    expect(frag("Wie viele Stunden sind diese Woche geplant?", nur).antwort.kopf).toMatch(/Std\. sind geplant\.$/);
     expect(frag("Wie viele Baustellen haben wir in KW 40?").antwort.kopf).toContain("noch keinen Wochenplan"); expect(frag("Wie viele Baustellen haben wir diese Woche?", { ...welt(), data: {} }).antwort.gemessen).toBe(false);
   });
   it("plan-f8: nächste Woche abwesend, nie der Grund", () => {

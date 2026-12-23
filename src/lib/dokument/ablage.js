@@ -64,7 +64,7 @@ import {
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js"; import { quittungenUebernehmen } from "./quittung.js"; import { fassungKandidatGleich } from "./fassungInhalt.js"; import { zeitraumKetteGleich, zeitraumSpur } from "./zeitraumKette.js";
-import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js";
+import { dokumentPdfDatei, messeDokumentPdf, normGabarit } from "./pdf.js"; import { gedruckterPlan } from "./ueberlaufSatz.js";
 import { versandSperre, appMeldungen, managerMeldungen, unterschriftMeldungen } from "./teilen.js";
 // K3-DOKUMENT-VERSIONEN · DOK-SCHLANK A (#43 6533064417) — la RÈGLE de « qui
 // peut quitter la clé chaude » et les deux portes serveur vivent dans
@@ -299,8 +299,8 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null, pruefungen = 
   // 02.10.2026 · Wortlaut 336 et 337 — la pièce sort sur le formulaire
   // original : ses pages sont celles de la pièce RÉELLE (le formulaire, puis
   // la feuille annexe), pas celles de la mesure. Le nombre rangé est le vrai.
-  const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass, pruefungen: pruefungen && typeof pruefungen === "object" ? pruefungen : null });
-  const gemessen = { ...mass, seiten };
+  const { datei, seiten, original, beiblattSeiten, gekuerzt } = await dokumentPdfDatei(gabarit, dok, { plan: mass, pruefungen: pruefungen && typeof pruefungen === "object" ? pruefungen : null });
+  const gemessen = { ...gedruckterPlan(mass, { original, gekuerzt }), seiten };
   const dateiId = "dokp-" + uid();
   await saveFile(dateiId, datei);
   const empreinte = await sha256VonDatenUrl(datei && datei.data);
@@ -1026,7 +1026,7 @@ const _ablageRoh = {
     // ne se libère.
     const G = gabarit || gabaritFuerDokument(dok);
     /* OF-1 (03.12, ln:projekt_buero_1203 ; AUS : null) — un LN Büro ne se libère qu'après la signature du bureau. */ const bueroNein = bueroFreigabeRefus({ dokument: dok, gabarit: G, projekt: bueroProjekt }); if (bueroNein) return { refus: refus(bueroNein.code, { text: bueroNein.text }) }; let plan;
-    try { plan = await messeDokumentPdf(G, dok); }
+    try { plan = await messeDokumentPdf(G, dok); if (plan.ueberlaeufe.length) plan = gedruckterPlan(plan, await dokumentPdfDatei(G, dok, { plan })); }   // un débordement se juge sur la feuille imprimée
     catch (e) {
       return { refus: refus("freigabe_ohne_pdf_mass", { grund: (e && e.message) || String(e) }) };
     }

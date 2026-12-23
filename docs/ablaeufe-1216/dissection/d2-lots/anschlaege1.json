@@ -192,7 +192,7 @@
     [
      71,
      139,
-     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite."
+     "speichern : contrôle eintragFehler, envoi, sinon brouillon local (wartet) ; ausstehendeSenden : rejeu de la file, un refus passe « abgelehnt » avec motif ; lectures schichtLesen/liste (l.108-110) ; freigeben (l.112, bureau) ; wacheStarten : rejeu automatique à l'événement « online » (l.120) et au montage (l.122) ; eintraegeFuerDoku : liste pour le livre Einsatzleitung (l.134), [] si clé AUS ou 42501, sinon erreur dite. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -372,7 +372,7 @@
     [
      1,
      260,
-     "Écran Dokumentation d'une Abteilung : abteilungenFuer(drole) ; lecture des seuils regelnLesen (l.98) si sonder.doku_schwellen ; anzeigen → zusammenstellen sous mitNetzWache (l.114), refusé hors ligne, aperçu gardé avec clé et sendeRuf ; herunterladen → erstellen (l.152, archive la pièce) + archivMitBelegen (l.156, ZIP) ou PDF ; fuerAuftraggeber → erstellen variante kunde (l.183) ; senden → erstellen (l.199) + fuerEmpfaenger (l.201, fassung sans montants pour le Teamleiter) + pdfDatenUrl + senden (l.207) ; archivListe (l.231) ; regelnSpeichern (l.242). Tout part d'un clic : aucun envoi périodique. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Écran Dokumentation d'une Abteilung : abteilungenFuer(drole) ; lecture des seuils regelnLesen (l.98) si sonder.doku_schwellen ; anzeigen → zusammenstellen sous mitNetzWache (l.114), refusé hors ligne, aperçu gardé avec clé et sendeRuf ; herunterladen → erstellen (l.152, archive la pièce) + archivMitBelegen (l.156, ZIP) ou PDF ; fuerAuftraggeber → erstellen variante kunde (l.183) ; senden → erstellen (l.199) + fuerEmpfaenger (l.201, fassung sans montants pour le Teamleiter) + pdfDatenUrl + senden (l.207) ; archivListe (l.231) ; regelnSpeichern (l.242). Tout part d'un clic : aucun envoi périodique. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ],
     [
      261,
@@ -417,7 +417,7 @@
     [
      1385,
      1650,
-     "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules."
+     "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

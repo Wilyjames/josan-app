@@ -87,15 +87,15 @@ describe("les informations utiles au travail portent <Hinweis>", () => {
 });
 
 describe("le Wochenplan : l'hôte des icônes, monté une fois, liste fermée, aucune ligne de la carte touchée", () => {
-  it("la liste nomme les six icônes du plan, et elles seules", () => {
+  it("la liste nomme les sept icônes du plan, et elles seules", () => {
     for (const k of [".wm-warn[title]", ".wm-car.wm-sperre[title]", ".wm-car[title]", ".wm-uk[title]", ".wm-fn[title]", ".conf-pill[title]"])
       expect(TIPP_HINWEIS_WAHL).toContain(k);
-    expect(TIPP_HINWEIS_WAHL.split(",")).toHaveLength(6);
+    expect(TIPP_HINWEIS_WAHL.split(",")).toHaveLength(7);
   });
   it("App.jsx monte DateiAusgabeHost et HinweisTippHost à côté de FrageHost ; la carte garde ses `title`", () => {
     const app = lies("src/legacy/App.jsx");
     expect(app).toContain("    <DateiAusgabeHost/><HinweisTippHost/><FrageHost/>");
-    expect(app).toContain('<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>');
+    expect(app).toContain('<span className="wm-warn" title={warnTitel(c.warn,tt)}>⚠');
     expect(app).toContain('className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>');
     expect(app).toContain('className="wm-fn" title={t.fn||""}');
   });

@@ -18,7 +18,7 @@
 //  RIEN N'EST ÉCRIT, RIEN N'EST APPELÉ : calcul au clic, en mémoire. Seul « Übernehmen » écrit (versionné, annulable).
 //  CE FICHIER EST PUR : ni React, ni I/O, ni horloge. Ids et nombres, aucun nom de personne, aucune donnée de paie.
 // ============================================================
-import { stufeVon, einstellungVon, berlinTag, berlinMitternacht, tagPlus } from "../../lib/zwilling/reglerSimulation.js";
+import { stufeVon, einstellungVon, berlinTag, berlinMitternacht, tagPlus } from "../../lib/zwilling/reglerSimulation.js"; import { nurAnsehen } from "../../lib/planspielRecht1223.js";
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const istObj = (x) => !!x && typeof x === "object" && !Array.isArray(x);
@@ -210,7 +210,7 @@ export function schwelleLastZeilen(r, { funktionen = [] } = {}) {
 /** La réponse d'erreur d'un dépôt ({ fehler, code }) en mots ; { text, gesperrt, neuLaden }. PT409 arrive en 40001 (fehlerAus). */
 export function schwelleFehler(r) {
   const code = txt(r && r.code); const f = txt(r && r.fehler);
-  if (code === "42501") return { text: SCHWELLE_TEXT.kein_recht, gesperrt: true, neuLaden: false };
+  if (code === "42501") return { text: nurAnsehen(SCHWELLE_TEXT.kein_recht), gesperrt: true, neuLaden: false };
   if (code === "PT409" || code === "40001") return { text: SCHWELLE_TEXT.konflikt, gesperrt: false, neuLaden: true };
   if (code === "55000" && (r.simulation === true || /Simulation/.test(f))) return { text: "Ohne aktuelle Simulation keine Übernahme — bitte erneut „Simulieren“.", gesperrt: false, neuLaden: false };
   if (code === "55000") return { text: SCHWELLE_TEXT.aus, gesperrt: true, neuLaden: false };

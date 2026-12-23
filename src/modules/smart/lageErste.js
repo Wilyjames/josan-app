@@ -7,6 +7,8 @@
 //  Avec elle s'ouvre oeffnungsFenster.js : pendant 20 s, ce qui vient d'être lu n'est pas redemandé.
 //  Migration absente, clé éteinte, refus, part vide, autre compte, plus d'une minute : null, et chacun lit comme hier. Jamais un faux 0.
 // ============================================================
+import { buendelHolen, oeffnungsFenster } from "../zwillingNeu/kern/oeffnungsFenster.js";
+import { vorabUnterwegs } from "../../lib/oeffnungVorab.js";
 import { schirmLesen } from "../zwillingNeu/server/schirm.js";
 import { ZWILLING_NEU_SCHALTER } from "../zwillingNeu/kern/schalter.js";
 import { zwillingEinsAn } from "../planspielFassung/josan/schalter.js";
@@ -60,9 +62,13 @@ export function bueroLautGeraet(id, lies = () => localStorage.getItem(PROFIL_OFF
   try { const p = gemerktesProfil(JSON.parse(lies()), id); return !!p && p.role !== "mitarbeiter" && p.role !== "ma" && [p.drole, ...(Array.isArray(p.droles) ? p.droles : [])].some((d) => BUERO_PROFILE.includes(d)); } catch { return false; }
 }
 /** Celle de l'app. Les deux clés allumées et un compte du bureau, sinon rien ne part. */
-const fensterAuf = async () => { try { const [{ supabase }, F] = await Promise.all([import("../../supabase.js"), import("../zwillingNeu/kern/oeffnungsFenster.js")]); F.oeffnungsFenster(supabase); } catch (e) { console.warn("[lage] Öffnen ohne Lesefenster", e); } };
-export const LAGE_ERSTE = lageErste({ lesen: () => { fensterAuf(); return schirmLesen("lage"); }, konto: sitzung, an: (id) => { if (!keys()) return false; const b = zwillingBuero(); return b == null ? bueroLautGeraet(id) : b; } });
+// Das Fenster geht vor der ersten Lesung auf, noch bevor das Konto feststeht (Rechte, Stammdaten) ; gehört das Gerät niemandem aus dem Büro, geht es wieder zu.
+let FENSTER = null;
+const fensterAuf = () => { if (!FENSTER) FENSTER = import("../../supabase.js").then(({ supabase }) => Object.assign(oeffnungsFenster(supabase), { buendel: () => buendelHolen(supabase) })).catch((e) => { console.warn("[lage] Öffnen ohne Lesefenster", e); return null; }); return FENSTER; };
+// SRV2 : die eine Anfrage, sobald feststeht, dass es ein Büro-Konto ist (oder das Tor sie schon losgeschickt hat ; nie für ein Mitarbeiter-Konto)
+const buendel = () => fensterAuf().then((f) => { if (f) f.buendel(); });
+export const LAGE_ERSTE = lageErste({ lesen: () => { buendel(); return schirmLesen("lage"); }, konto: sitzung, an: (id) => { if (!keys()) return false; const b = zwillingBuero(), buero = b == null ? bueroLautGeraet(id) : b; if (!buero && FENSTER) FENSTER.then((f) => { if (f) f.zu(); }); return buero; } });
 // Partir tôt : à l'arrivée du code de l'app, sinon quand l'app pose l'acteur. La Lage se dessine une à deux secondes plus tard (mesuré, processeur ×4) : la réponse est déjà là.
-const los = () => { if (keys()) LAGE_ERSTE.frueh(); };
+const los = () => { if (!keys()) return; if (vorabUnterwegs()) buendel(); else fensterAuf(); LAGE_ERSTE.frueh(); };
 aufAkteur(los);
 if (typeof window !== "undefined") los();

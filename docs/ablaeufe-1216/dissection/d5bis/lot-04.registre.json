@@ -21,7 +21,7 @@
     [
      329,
      438,
-     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein."
+     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -421,7 +421,7 @@
     [
      1,
      72,
-     "Schlüssel concept:faden_premium_1214: BandFaden (Faden unter Fakt der Premium-Bande, nicht bei schutz 'lohn') und ProjektFaden im Leitstand (Lesen erst beim ersten Klick über useConceptPlan/useServerFakten). Nutzt FadenKnoepfe-Kit, nur Anzeige und Navigation, kein Schreiben."
+     "Schlüssel concept:faden_premium_1214: BandFaden (Faden unter Fakt der Premium-Bande, nicht bei schutz 'lohn') und ProjektFaden im Leitstand (Lesen erst beim ersten Klick über useConceptPlan/useServerFakten). Nutzt FadenKnoepfe-Kit, nur Anzeige und Navigation, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -756,17 +756,17 @@
     [
      1,
      48,
-     "Kopf 'Profil einstellen' (Schlüssel zwilling:regler_eine_seite_1213) unter der Regler-Matrix, CSS zes-*. Nur Leitung (darf_regeln) stellt ein. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert."
+     "Kopf 'Profil einstellen' (Schlüssel zwilling:regler_eine_seite_1213) unter der Regler-Matrix, CSS zes-*. Nur Leitung (darf_regeln) stellt ein. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      49,
      100,
-     "EineSeite: Zustand je Profil, liest Träger (tLesen), Schreibgesten traegerSpeichern → tSetzen (zwilling_profil_traeger_setzen), vertretungSpeichern → vSetzen (zwilling_vertretung_setzen), sollSpeichern → P.sollSetzen({objektiv 'ablauf_fristgerecht:<modell>', wert}) (zwilling_regler_soll_setzen); Rückmeldung über melden."
+     "EineSeite: Zustand je Profil, liest Träger (tLesen), Schreibgesten traegerSpeichern → tSetzen (zwilling_profil_traeger_setzen), vertretungSpeichern → vSetzen (zwilling_vertretung_setzen), sollSpeichern → P.sollSetzen({objektiv 'ablauf_fristgerecht:<modell>', wert}) (zwilling_regler_soll_setzen); Rückmeldung über melden. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
      201,
-     "Rendering: Profil-Chips (abwesend), Träger wählen/aufheben, Vertretung wählen (alle anderen Profile), Ziele je Ablauf-Modell mit Ist-Quote/Soll und Eingabe, Stufen nur als Zusammenfassung 'Stufe n: Anzahl' mit Sprung zum Reiter autonomie — Stufe wird hier nicht gesetzt. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert."
+     "Rendering: Profil-Chips (abwesend), Träger wählen/aufheben, Vertretung wählen (alle anderen Profile), Ziele je Ablauf-Modell mit Ist-Quote/Soll und Eingabe, Stufen nur als Zusammenfassung 'Stufe n: Anzahl' mit Sprung zum Reiter autonomie — Stufe wird hier nicht gesetzt. · Nachgelesen 18.12 (Diff seit 5fc44831bd): FIX-PROFILS Lot 3 — Träger-Wahl gesperrt für Lohn, nur eigene Konten bei nur_eigene. Schreiben unverändert. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -806,12 +806,12 @@
     [
      1,
      63,
-     "Kopf 'Soll je Regelkreis' (zwilling:regler_eine_seite_1213), CSS zsz-*, Zeile-Komponente mit Eingabe, Speichern und 'Zurück zum Startwert' nur bei darf."
+     "Kopf 'Soll je Regelkreis' (zwilling:regler_eine_seite_1213), CSS zsz-*, Zeile-Komponente mit Eingabe, Speichern und 'Zurück zum Startwert' nur bei darf. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      64,
      156,
-     "SollZiele: liest zwilling_profilziel_soll_lesen und zwilling_soll_lesen, darf aus darf_regeln; zielSetzen → profilSetzen (zwilling_profilziel_soll_setzen, zulässige offene Fälle), bedSetzen → bedingungSetzen (zwilling_leitstand_soll_setzen ziel bedingung:<key>, Stunden oder Fälle). Schreibgesten Leitung; Soll steuert nur Anzeige erreicht/abweichung, keinen Ablauf."
+     "SollZiele: liest zwilling_profilziel_soll_lesen und zwilling_soll_lesen, darf aus darf_regeln; zielSetzen → profilSetzen (zwilling_profilziel_soll_setzen, zulässige offene Fälle), bedSetzen → bedingungSetzen (zwilling_leitstand_soll_setzen ziel bedingung:<key>, Stunden oder Fälle). Schreibgesten Leitung; Soll steuert nur Anzeige erreicht/abweichung, keinen Ablauf. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -856,22 +856,22 @@
    ]
   },
   "src/modules/zwillingRegler/etape4/profilRegelkreis.js": {
-   "lignes": 183,
+   "lignes": 185,
    "tranches": [
     [
      1,
-     92,
-     "Schlüssel zwilling:profil_regelkreis_1213; GLIEDER 1..7, BEDINGUNGEN; PROFIL_REGELKREISE: 15 Profile mit Rolle, Glied/Bedingung und Startzielen Kap. 11, je Ziel messende Regeln (leer = nicht messbar). Profil lohn: 'Die Lohnberechnung ändert der Zwilling nie' (nur Text, Ziele über Regelcodes monat_nicht_abschliessbar/lohn_ist_abweichung). Reine Tabelle."
+     94,
+     "Schlüssel zwilling:profil_regelkreis_1213; GLIEDER 1..7, BEDINGUNGEN; PROFIL_REGELKREISE: 15 Profile mit Rolle, Glied/Bedingung und Startzielen Kap. 11, je Ziel messende Regeln (leer = nicht messbar). Profil lohn: 'Die Lohnberechnung ändert der Zwilling nie' (nur Text, Ziele über Regelcodes monat_nicht_abschliessbar/lohn_ist_abweichung). Reine Tabelle. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     93,
-     128,
+     95,
+     130,
      "STUNDEN_JE_FALL Pauschale 8 h je Fall (geschätzt), stundenVon: echte Stunden sonst Pauschale, unter fix:stundenkette_wahrheit_1213 keine Pauschale (null). Rein."
     ],
     [
-     129,
-     183,
-     "profilRegelkreis: Ziele je Profil aus Kompass (erreicht/abweichung/nicht_gemessen/nicht_messbar), fremde Regeln über regelkreisLesen der Gesamtdatei (gesamt), Stunden mit hotfixChiffresZwilling1215, bis 3 Aktionen nach Stunden, alleWahr nur wenn alle Ziele erreicht; gliedText, regelnDesProfils, regelkreisRuhig. Reine Auswertung, keine Autonomie."
+     131,
+     185,
+     "profilRegelkreis: Ziele je Profil aus Kompass (erreicht/abweichung/nicht_gemessen/nicht_messbar), fremde Regeln über regelkreisLesen der Gesamtdatei (gesamt), Stunden mit hotfixChiffresZwilling1215, bis 3 Aktionen nach Stunden, alleWahr nur wenn alle Ziele erreicht; gliedText, regelnDesProfils, regelkreisRuhig. Reine Auswertung, keine Autonomie. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

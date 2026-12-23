@@ -65,7 +65,7 @@ export function lesungOhneSpiegelMelden(da) { OHNE_SPIEGEL = da === true; }
 export function lesungOhneSpiegel() { return OHNE_SPIEGEL; }
 
 /** Le banc repart d'une maison qui a lu. */
-export function lesefehlerVergessen() { LESEFEHLER = false; OHNE_SPIEGEL = false; }
+export function lesefehlerVergessen() { LESEFEHLER = false; OHNE_SPIEGEL = false; LESESTAND = null; }
 
 /** Faut-il juger « Prüfung nicht möglich » ? L'interrupteur est allumé ET la
  *  lecture n'a RIEN rendu : requête en erreur (`q.isError`) ou lecture tombée
@@ -89,3 +89,11 @@ export function maPlanbarBeiLesefehler() {
     alleFunktionen: true,
   };
 }
+
+//  23.12 (A1, constat de RECETTE) — « PAS ENCORE LU » N'EST PAS « NON ». Tant que le dossier du personnel n'est pas
+//  arrivé, la prévision de la Deckung comptait chaque personne comme pas sûre : « 32 von 35 » au lieu de « 5 von 35 »
+//  chez l'Einsatzleitung, une ouverture sur quatre. Le hook dit où en est SA lecture ; la prévision se tait d'ici là.
+let LESESTAND = null;
+/** « laedt », « fehler », ou null = le dossier est là (ou personne ne l'a demandé ici). */
+export function lesestandMelden(stand) { LESESTAND = stand === "laedt" || stand === "fehler" ? stand : null; }
+export const verwaltungLesestand = () => LESESTAND || (OHNE_SPIEGEL ? "fehler" : null);

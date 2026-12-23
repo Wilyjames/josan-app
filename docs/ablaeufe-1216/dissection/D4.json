@@ -2718,7 +2718,7 @@
    "id": "verwaltung.psaAusgabeUnterschreiben",
    "titre_de": "PSA-Ausgabe quittieren (Unterschrift)",
    "appels": [
-    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50",
+    "src/modules/ma/PsaAusgabeUnterschreiben.jsx:58",
     "src/modules/verwaltung/psaAusgabe.js:130"
    ],
    "ecrit": [
@@ -2727,7 +2727,7 @@
      "cible": "psa_ausgabe_unterschreiben (psa_ausgaben.unterschrieben_am/von, unterschrift_sid)"
     }
    ],
-   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
+   "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:58)",
    "bouton": "✍ Erhalt bestätigen und unterschreiben",
    "declencheur": "clic",
    "suivants": [],
@@ -5697,8 +5697,8 @@
    "titre_de": "Auf Nachricht reagieren",
    "appels": [
     "src/modules/chat/components/Reaktionen.jsx:22",
-    "src/modules/chat/useReaktionen.js:54",
-    "src/modules/chat/useReaktionen.js:74",
+    "src/modules/chat/useReaktionen.js:55",
+    "src/modules/chat/useReaktionen.js:75",
     "src/modules/chat/reaktionen.js:62",
     "src/modules/chat/reaktionen.js:69"
    ],
@@ -10534,7 +10534,7 @@
    "id": "antraege.statusMelden",
    "titre_de": "Status melden (Unterwegs, Vor Ort, Feierabend)",
    "appels": [
-    "src/modules/antraege/checkinStatus.js:73",
+    "src/modules/antraege/checkinStatus.js:80",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:61",
     "src/modules/antraege/components/MaSonstigeAntraege.jsx:130"
    ],
@@ -10554,7 +10554,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/antraege/checkinStatus.js:73",
+     "ou": "src/modules/antraege/checkinStatus.js:80",
      "quoi": "keine Glocke an die Einsatzleitung: sie liest alle 60 s neu (StatusHeute)",
      "devrait": true
     }
@@ -13268,8 +13268,8 @@
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:681",
     "src/modules/assistent/components/AssistentFrage.jsx:690",
-    "src/modules/assistent/lernenRepository.js:28",
-    "src/modules/assistent/lernenRepository.js:66"
+    "src/modules/assistent/lernenRepository.js:29",
+    "src/modules/assistent/lernenRepository.js:68"
    ],
    "ecrit": [
     {
@@ -13311,7 +13311,7 @@
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
     "src/modules/assistent/components/AssistentFrage.jsx:693",
-    "src/modules/assistent/lernenRepository.js:75"
+    "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
     {
@@ -13955,7 +13955,7 @@
     "todo.erledigungZuruecknehmen"
    ],
    "profil": "einsatzleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeMelden src/modules/koordination/logic.js:2151 ; nachweis/abhängigkeit src/modules/todo/aufgabe.js:332",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeMelden src/modules/koordination/logic.js:2152 ; nachweis/abhängigkeit src/modules/todo/aufgabe.js:332",
    "peutAussi": [
     "teamleiter",
     "kraftstoff",
@@ -14214,7 +14214,7 @@
     "todo.aufgabeStarten"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeZuweisen src/modules/koordination/logic.js:2300 (exclut NUR_VORSCHLAG_ROLLEN) appliqué src/modules/koordination/repository.js:270",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabeZuweisen src/modules/koordination/logic.js:2301 (exclut NUR_VORSCHLAG_ROLLEN) appliqué src/modules/koordination/repository.js:270",
    "peutAussi": [
     "einsatzleiter",
     "chefin",
@@ -14256,7 +14256,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2168 ; juge et partie refusé src/modules/todo/aufgabe.js:287",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2169 ; juge et partie refusé src/modules/todo/aufgabe.js:287",
    "peutAussi": [
     "chefin",
     "master",
@@ -14301,7 +14301,7 @@
     "todo.aufgabeErledigtMelden"
    ],
    "profil": "teamleiter",
-   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2168 ; motif src/modules/todo/aufgabe.js:328",
+   "droit": "src/lib/roles.js:1567 (koordination — standard ALLE_PROFILE : geste ouvert à tout profil Dispo) ; porte torWache src/modules/koordination/repository.js:2054 ; darfAufgabePruefen src/modules/koordination/logic.js:2169 ; motif src/modules/todo/aufgabe.js:328",
    "peutAussi": [
     "chefin",
     "master",
@@ -19885,7 +19885,7 @@
     {
      "geste": "verwaltung.psaAusgabeUnterschreiben",
      "profil": "mitarbeiter",
-     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:50)",
+     "ecran": "Profil Mitarbeiter › PSA erhalten (src/modules/ma/PsaAusgabeUnterschreiben.jsx:58)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -19904,7 +19904,7 @@
      "ausfuehrung": {
       "1": "supabase/migrations/20261130170200_psa_ausgabe_signatur.sql:213 (psa_ausgabe_erinnern_ticken, hors niveau)",
       "2": "Regler ohne Wirkung",
-      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 (clic du MA)",
+      "3": "src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 (clic du MA)",
       "4": "Regler ohne Wirkung",
       "5": "Regler ohne Wirkung"
      }
@@ -22637,7 +22637,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — niveau 1 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "2": "Regler ohne Wirkung — niveau 2 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
-      "3": "src/modules/chat/useReaktionen.js:54 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
+      "3": "src/modules/chat/useReaktionen.js:55 (le geste humain est aujourd'hui le seul « Ja » ; rien n'est préparé avant)",
       "4": "Regler ohne Wirkung — niveau 4 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)",
       "5": "Regler ohne Wirkung — niveau 5 du domaine komm jamais lu pour le chat (autopilotDarf src/lib/autopilot/autopilot.js:59 n'a aucun appelant « komm »)"
      },
@@ -28468,7 +28468,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:100)",
+      "daten": "checkins (state:sonstige_antraege) et ma_checkin_status.vor_ort_am (src/modules/antraege/checkinStatus.js:112)",
       "schwelle": "écart > 10 min entre les deux horodatages du même pointage",
       "sichtbar": "cloche checkin_korrigiert au MA, Verlauf",
       "zurueck": "nouvelle correction (même porte)"
@@ -29014,7 +29014,7 @@
      "soll": false
     }
    ],
-   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1645)",
+   "endSignal": "dossier écrit dans state:nichtkonformitaeten (src/lib/audit/nichtkonformitaeten.js:598), repris par la règle nk_bewertung_offen (src/lib/entscheidungen.js:1663)",
    "domaene": "terrain",
    "regler": {
     "wo": [],
@@ -29074,7 +29074,7 @@
     "ou": "src/lib/audit/nichtkonformitaeten.js:598"
    },
    "erkennung": {
-    "heute": "src/lib/entscheidungen.js:1645 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
+    "heute": "src/lib/entscheidungen.js:1663 (règle nk_bewertung_offen, clé qm:nk_bewertung_offen) ; cloche nichtkonformitaeten.js:604",
     "brancher": "allumer qm:nk_bewertung_offen par défaut et faire lire la règle par un moteur qui lance l'évaluation proposée"
    },
    "signal_aus": [
@@ -29107,7 +29107,7 @@
    "domaene": "terrain",
    "regler": {
     "wo": [
-     "src/lib/entscheidungen.js:1617 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
+     "src/lib/entscheidungen.js:1635 (interrupteur qm:nk_bewertung_offen — signal, pas de niveau)",
      "src/lib/audit/nichtkonformitaeten.js:59 (interrupteur qm:nk_eigene_glocke — signal)"
     ],
     "granularite": "aucun"
@@ -29167,7 +29167,7 @@
       "akteur": "autopilot",
       "daten": "herkunft, ziel et dossiers du même chantier (nkFuerBaustellen, src/lib/audit/nichtkonformitaeten.js:1175)",
       "schwelle": "proposer schwere/wesentlich ; l'acte reste humain au-delà du niveau 3",
-      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1645) + Verlauf",
+      "sichtbar": "fait nk_bewertung_offen (src/lib/entscheidungen.js:1663) + Verlauf",
       "zurueck": "fehlt (une nouvelle évaluation réécrit, aucun retour daté)"
      },
      "stufen": {
@@ -29178,7 +29178,7 @@
       "5": "apprendre la gravité à partir des évaluations passées"
      },
      "ausfuehrung": {
-      "1": "src/lib/entscheidungen.js:1645 (règle nk_bewertung_offen, sous clé)",
+      "1": "src/lib/entscheidungen.js:1663 (règle nk_bewertung_offen, sous clé)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -31329,7 +31329,7 @@
       "daten": "question corrigée juste après la réponse (korrigierteFrage src/modules/assistent/fadenRegeln.js:37) ou relance immédiate de la même famille",
       "schwelle": "correction ou reformulation dans la minute = « nicht hilfreich » implicite",
       "sichtbar": "« Weniger davon, weil du 3× Nein gesagt hast » (AssistentFrage.jsx:908)",
-      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:72"
+      "zurueck": "lernenZuruecksetzen src/modules/assistent/lernenRepository.js:74"
      },
      "stufen": {
       "1": "Indicateur de l'appareil",
@@ -31343,7 +31343,7 @@
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
       "3": "src/modules/assistent/components/AssistentFrage.jsx:681",
       "4": "Regler ohne Wirkung — aucun avis implicite",
-      "5": "src/modules/assistent/lernenRepository.js:87"
+      "5": "src/modules/assistent/lernenRepository.js:89"
      }
     },
     {
@@ -31389,7 +31389,7 @@
     {
      "art": "rpc",
      "typ": "josan_rueckmeldung_setzen",
-     "ou": "src/modules/assistent/lernenRepository.js:66",
+     "ou": "src/modules/assistent/lernenRepository.js:68",
      "soll": false
     }
    ],
@@ -31397,7 +31397,7 @@
    "domaene": "komm",
    "regler": {
     "wo": [
-     "src/modules/assistent/lernenRepository.js:22 (josan.lernen)"
+     "src/modules/assistent/lernenRepository.js:23 (josan.lernen)"
     ],
     "granularite": "aucun"
    },
@@ -35977,18 +35977,18 @@
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:181"
+    "src/modules/verwaltung/medizinUrteil.js:182"
    ],
    "raison": "RPC planbar_medizinisch de LECTURE (rend un oui/non par personne et jour), aucune écriture serveur",
    "lot": "verwaltungB"
   },
   {
    "appels": [
-    "src/modules/verwaltung/medizinUrteil.js:117",
-    "src/modules/verwaltung/medizinUrteil.js:189",
-    "src/modules/verwaltung/medizinUrteil.js:203",
-    "src/modules/verwaltung/medizinUrteil.js:211",
-    "src/modules/verwaltung/medizinUrteil.js:216"
+    "src/modules/verwaltung/medizinUrteil.js:118",
+    "src/modules/verwaltung/medizinUrteil.js:190",
+    "src/modules/verwaltung/medizinUrteil.js:204",
+    "src/modules/verwaltung/medizinUrteil.js:212",
+    "src/modules/verwaltung/medizinUrteil.js:217"
    ],
    "raison": "Set/Map.delete en mémoire (abonnés, file d'attente, cache des réponses) — pas une écriture",
    "lot": "verwaltungB"
@@ -36409,7 +36409,7 @@
   },
   {
    "appels": [
-    "src/modules/antraege/checkinStatus.js:89",
+    "src/modules/antraege/checkinStatus.js:101",
     "src/modules/antraege/hooks.js:23"
    ],
    "raison": "lectures : RPC ma_status_lesen ; requête de la corbeille (papierkorb)",
@@ -36525,7 +36525,7 @@
   },
   {
    "appels": [
-    "src/modules/assistent/lernenRepository.js:40"
+    "src/modules/assistent/lernenRepository.js:42"
    ],
    "raison": "RPC josan_rueckmeldung_lesen : lecture du stand appris.",
    "lot": "assistent"
@@ -41375,7 +41375,7 @@
    "schritt": 1,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 2) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41383,7 +41383,7 @@
    "schritt": 1,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 4) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -41391,7 +41391,7 @@
    "schritt": 1,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:50 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
+   "brancher": "appeler la porte src/modules/ma/PsaAusgabeUnterschreiben.jsx:58 derrière autopilotDarf('res', 5) (src/lib/autopilot/autopilot.js:57), sur le modèle de src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
    "lot": "verwaltungB"
   },
   {
@@ -43447,7 +43447,7 @@
    "schritt": 2,
    "stufe": 1,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 1) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43455,7 +43455,7 @@
    "schritt": 2,
    "stufe": 2,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 2) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43463,7 +43463,7 @@
    "schritt": 2,
    "stufe": 4,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 4) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {
@@ -43471,7 +43471,7 @@
    "schritt": 2,
    "stufe": 5,
    "fall": "nicht gelesen",
-   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/useReaktionen.js:54 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
+   "brancher": "brancher autopilotDarf('komm', 5) sur src/modules/chat/useReaktionen.js:55 : 1 cloche, 2 brouillon proposé, 4 envoi seul avec délai d'opposition, 5 apprentissage",
    "lot": "chat"
   },
   {

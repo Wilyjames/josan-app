@@ -17,7 +17,7 @@
         [
           1,
           149,
-          "Boîte des Berichte reçus, partagée GF/Admin/Teamleiter : SORT_LABEL (5 tris), BerichtFilterLeiste (compteur par état, filtres Status/Abteilung/Sortierung/Suche — setF local seulement), BerichtGelesenZeile (« gelesen von … » via berichtGelesenText + DROLE_LABEL), BerichtStatusAktionen (boutons d'état sauf l'actuel et « neu », appellent le callback onStatus de l'hôte), BerichtAnlagen (pièces non archivées, bouton « ✕ » Anhang entfernen grisé avec motif anlageEntfernenRefus, appelle onEntfernen de l'hôte). Aucune écriture directe : toutes passent par callbacks ; le droit berichte_lesen vit dans logic.js. Remarque : GfCockpit monte BerichtAnlagen SANS onEntfernen ni akteur/drole, donc le bouton de retrait n'existe pas dans la liste GF."
+          "Boîte des Berichte reçus, partagée GF/Admin/Teamleiter : SORT_LABEL (5 tris), BerichtFilterLeiste (compteur par état, filtres Status/Abteilung/Sortierung/Suche — setF local seulement), BerichtGelesenZeile (« gelesen von … » via berichtGelesenText + DROLE_LABEL), BerichtStatusAktionen (boutons d'état sauf l'actuel et « neu », appellent le callback onStatus de l'hôte), BerichtAnlagen (pièces non archivées, bouton « ✕ » Anhang entfernen grisé avec motif anlageEntfernenRefus, appelle onEntfernen de l'hôte). Aucune écriture directe : toutes passent par callbacks ; le droit berichte_lesen vit dans logic.js. Remarque : GfCockpit monte BerichtAnlagen SANS onEntfernen ni akteur/drole, donc le bouton de retrait n'existe pas dans la liste GF. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
@@ -42,32 +42,32 @@
       ]
     },
     "src/modules/koordination/components/EntscheidungsSicht.jsx": {
-      "lignes": 265,
+      "lignes": 274,
       "tranches": [
         [
           1,
           136,
-          "En-tête D4 (vue partagée de la file unique : radar Teamleiter, Morgen-Digest GF, filtre Überwachung). Tables SCHWERE_CHIP (info → libellé NICHT_GEMESSEN), IMPAKT_LABEL, SCHICHT_LABEL ; tagText (jour nu construit en date locale, corrige S140-1) ; rolleText ; Wert (« zu ergänzen ») ; Paar ; début de EntscheidungsZeile : zielMitAnker(e, profil), bouton neutre « Öffnen » grisé avec motif (nicht gemessen / pas d'écran / profil non autorisé) qui appelle onOeffnen(view, e, anker) — navigation seulement, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+          "En-tête D4 (vue partagée de la file unique : radar Teamleiter, Morgen-Digest GF, filtre Überwachung). Tables SCHWERE_CHIP (info → libellé NICHT_GEMESSEN), IMPAKT_LABEL, SCHICHT_LABEL ; tagText (jour nu construit en date locale, corrige S140-1) ; rolleText ; Wert (« zu ergänzen ») ; Paar ; début de EntscheidungsZeile : zielMitAnker(e, profil), bouton neutre « Öffnen » grisé avec motif (nicht gemessen / pas d'écran / profil non autorisé) qui appelle onOeffnen(view, e, anker) — navigation seulement, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
         ],
         [
           137,
-          265,
-          "Suite de EntscheidungsZeile : objets, cause, grille Baustelle/Schicht/Frist/Verantwortlich/Person/Nachweis/Auswirkung (sauf mode kompakt). Composant EntscheidungsSicht : si gelesen=false, phrase « Die Warteschlange wurde nicht gelesen … » ; liste vide rassurante seulement si aucune source muette ; sinon liste des lignes ; bloc « Nicht gemessen » avec la phrase nue de la règle (regelVon). Aucune écriture, aucune garde de droit propre (istErreichbar fourni par l'hôte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+          274,
+          "Suite de EntscheidungsZeile : objets, cause, grille Baustelle/Schicht/Frist/Verantwortlich/Person/Nachweis/Auswirkung (sauf mode kompakt). Composant EntscheidungsSicht : si gelesen=false, phrase « Die Warteschlange wurde nicht gelesen … » ; liste vide rassurante seulement si aucune source muette ; sinon liste des lignes ; bloc « Nicht gemessen » avec la phrase nue de la règle (regelVon). Aucune écriture, aucune garde de droit propre (istErreichbar fourni par l'hôte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
     "src/modules/koordination/components/Entscheidungsfeld.jsx": {
-      "lignes": 770,
+      "lignes": 784,
       "tranches": [
         [
           1,
           199,
-          "En-tête de l'écran Entscheidungen (trois gestes : Öffnen, Übernehmen/Delegieren, Mit Grund schließen). Imports (SucheKopf, quelleLabel + schalterAn, logEreignis, faktFadenEroeffnung, KOORD_UEBER, entscheidungenFuer/uebernahmeAufgabe, offeneAufgabeZurEntscheidung/vorgangsSchluessel, stil). Tables SCHWERE_CHIP, IMPAKT_LABEL, SCHICHT_LABEL, filtre Qualität réservé à chefin/teamleiter/master, FILTER, BETROFFEN_FENSTER=10 ; tagText par new Date(iso) (pas la correction S140-1 de EntscheidungsSicht) ; schichtTag ; Wert ; Paar ; SchliessBox (textarea motif obligatoire, boutons « Abbrechen » / « Mit Grund schließen ») ; début de DelegierBox. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+          "En-tête de l'écran Entscheidungen (trois gestes : Öffnen, Übernehmen/Delegieren, Mit Grund schließen). Imports (SucheKopf, quelleLabel + schalterAn, logEreignis, faktFadenEroeffnung, KOORD_UEBER, entscheidungenFuer/uebernahmeAufgabe, offeneAufgabeZurEntscheidung/vorgangsSchluessel, stil). Tables SCHWERE_CHIP, IMPAKT_LABEL, SCHICHT_LABEL, filtre Qualität réservé à chefin/teamleiter/master, FILTER, BETROFFEN_FENSTER=10 ; tagText par new Date(iso) (pas la correction S140-1 de EntscheidungsSicht) ; schichtTag ; Wert ; Paar ; SchliessBox (textarea motif obligatoire, boutons « Abbrechen » / « Mit Grund schließen ») ; début de DelegierBox. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ],
         [
           200,
           399,
-          "Fin de DelegierBox (sélecteur d'Abteilung, boutons « Abbrechen » / « Delegieren »). Zeile : carte d'un fait (data-entscheidung, data-such-key), pictogramme, pastille de sévérité, objets, cause, objets touchés (betroffen, fenêtre 10 + reste compté), grille des sept, mention « Bereits übernommen », boutons « Öffnen » (onOeffnen), « Übernehmen » (onUebernehmen), « Delegieren » (ouvre la boîte), début de « Schließen ». Aucune écriture directe dans cette tranche : les callbacks remontent à l'écran. Remarque : e.objekte.length (l.269) sans garde, alors que EntscheidungsSicht écrit (e.objekte || []). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+          "Fin de DelegierBox (sélecteur d'Abteilung, boutons « Abbrechen » / « Delegieren »). Zeile : carte d'un fait (data-entscheidung, data-such-key), pictogramme, pastille de sévérité, objets, cause, objets touchés (betroffen, fenêtre 10 + reste compté), grille des sept, mention « Bereits übernommen », boutons « Öffnen » (onOeffnen), « Übernehmen » (onUebernehmen), « Delegieren » (ouvre la boîte), début de « Schließen ». Aucune écriture directe dans cette tranche : les callbacks remontent à l'écran. Remarque : e.objekte.length (l.269) sans garde, alors que EntscheidungsSicht écrit (e.objekte || []). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
         ],
         [
           400,
@@ -76,8 +76,8 @@
         ],
         [
           590,
-          770,
-          "Suite aufgabeAnlegen : détecte une tâche déjà née (autre besitzer ou createdAt antérieur), puis logEreignis l.606 (domaene koordination, aktion entscheidung_delegiert/uebernommen, best-effort S140-2), ouverture du fil de chat onFadenEroeffnen l.621 si délégué (échec = message, la tâche reste). schliessen : motif obligatoire, ÉCRITURE onEntscheidungSchliessen l.656 (= koordinationRepository.entscheidungSchliessen, qui trace lui-même). Rendu : SucheKopf, en-tête « Entscheidungen » + ⓘ, barre de filtres avec compteurs, erreurs, avertissement todos non lus, avertissement sources muettes (schalterAn QUELLE_LABEL_SCHALTER), état vide honnête, liste des Zeile, pied « Vollzugriff » pour KOORD_UEBER. Profils : vue entscheidungen (chefin, teamleiter, qm, master…) ; droit d'écriture jugé à la porte todo/koordination."
+          784,
+          "Suite aufgabeAnlegen : détecte une tâche déjà née (autre besitzer ou createdAt antérieur), puis logEreignis l.606 (domaene koordination, aktion entscheidung_delegiert/uebernommen, best-effort S140-2), ouverture du fil de chat onFadenEroeffnen l.621 si délégué (échec = message, la tâche reste). schliessen : motif obligatoire, ÉCRITURE onEntscheidungSchliessen l.656 (= koordinationRepository.entscheidungSchliessen, qui trace lui-même). Rendu : SucheKopf, en-tête « Entscheidungen » + ⓘ, barre de filtres avec compteurs, erreurs, avertissement todos non lus, avertissement sources muettes (schalterAn QUELLE_LABEL_SCHALTER), état vide honnête, liste des Zeile, pied « Vollzugriff » pour KOORD_UEBER. Profils : vue entscheidungen (chefin, teamleiter, qm, master…) ; droit d'écriture jugé à la porte todo/koordination. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
@@ -87,7 +87,7 @@
         [
           1,
           103,
-          "T45.5 : barre de pilotage d'une Abteilung en tête de son écran quand la GF l'ouvre, sous clé gf:abteilung_steuerung_1119 (AUS : null avant tout hook). GfAbteilungLeiste (porte gfSteuerungZiel(drole, view, nav)), GfAbteilungLeisteSicht (Ampel, métriques, Aufgaben offen/überfällig/blockiert, Ziele, Berichte neu, boutons de navigation filtrés par istErreichbar), GfAbteilungLeisteInnen : lectures useKoordination, useGfZahlen (tout le cockpit GF, y compris lectures paie), useQuery nichtkonformitaeten (seulement pour le groupe QM), gfAbteilungsKontrolle/gfAbteilungWerkzeuge. Lecture seule, aucune écriture, profil chefin. Remarque : useKoordination({drole, akteur: drole}) et ko.gelesen sont bien utilisés ; useGfZahlen recalculé à chaque écran d'Abteilung (coût). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+          "T45.5 : barre de pilotage d'une Abteilung en tête de son écran quand la GF l'ouvre, sous clé gf:abteilung_steuerung_1119 (AUS : null avant tout hook). GfAbteilungLeiste (porte gfSteuerungZiel(drole, view, nav)), GfAbteilungLeisteSicht (Ampel, métriques, Aufgaben offen/überfällig/blockiert, Ziele, Berichte neu, boutons de navigation filtrés par istErreichbar), GfAbteilungLeisteInnen : lectures useKoordination, useGfZahlen (tout le cockpit GF, y compris lectures paie), useQuery nichtkonformitaeten (seulement pour le groupe QM), gfAbteilungsKontrolle/gfAbteilungWerkzeuge. Lecture seule, aucune écriture, profil chefin. Remarque : useKoordination({drole, akteur: drole}) et ko.gelesen sont bien utilisés ; useGfZahlen recalculé à chaque écran d'Abteilung (coût). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },
@@ -107,12 +107,12 @@
         [
           1,
           180,
-          "En-tête GfCockpit (Zahlen-Cockpit + Berichte) et imports très nombreux (lvCockpit, nichtkonformitaeten, archivAbrufen, firmenkosten, lohnPforte/lohnkosten — paie, non ouverte —, erloesSchicht, entscheidungen, Kompass, EntscheidungsSicht, Entscheidungsfeld, GfAufgabenblick, GfKontrolle, GfReiter, hooks fuhrpark/verwaltung/kraftstoff/bestaetigung/material, logic.js de koordination, BerichtChips/BerichtEingang/BerichtLeser, tagesbericht, LN Postfach, glockeToast). Ré-export kraftstoffModusInfo, composant KraftstoffModusPastille (chips ⛽ je Tag / gemittelt). Début de useGfZahlen (hooks de lecture). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici."
+          "En-tête GfCockpit (Zahlen-Cockpit + Berichte) et imports très nombreux (lvCockpit, nichtkonformitaeten, archivAbrufen, firmenkosten, lohnPforte/lohnkosten — paie, non ouverte —, erloesSchicht, entscheidungen, Kompass, EntscheidungsSicht, Entscheidungsfeld, GfAufgabenblick, GfKontrolle, GfReiter, hooks fuhrpark/verwaltung/kraftstoff/bestaetigung/material, logic.js de koordination, BerichtChips/BerichtEingang/BerichtLeser, tagesbericht, LN Postfach, glockeToast). Ré-export kraftstoffModusInfo, composant KraftstoffModusPastille (chips ⛽ je Tag / gemittelt). Début de useGfZahlen (hooks de lecture). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis la réunion c4/app-gesamt-1223) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
         ],
         [
           181,
           330,
-          "useGfZahlen : lectures dokVeille, statistik, lohnPforte, firmenQuellen, lohnkosten, erloesSchicht, lvCockpit, quelleGefallen ; calcul firmenErgebnis de l'année (ou période/anker), erloese/lohn/kraftstoff, heures par nom, geldFehler sur exception (S140-6) ; kfz, verwaltungKosten, gfKennzahlen + posten/lohnkostenFehlen ; baustellenVerdikt ; Kraftstoff offen/Belege ; nichtPlanbar ; ablaufVorschau ; dokAb ; LN ; matériel ; TÜV ; abteilungsKacheln (kachelNichtGemessenAn, einsatzKachelSchichten définies en fin de fichier) ; début du monde (lnFehltNamen). Calcul pur, aucune écriture. Remarque : useMemo appelé après des lectures conditionnelles correctes ; dépendances désactivées par eslint (l.360)."
+          "useGfZahlen : lectures dokVeille, statistik, lohnPforte, firmenQuellen, lohnkosten, erloesSchicht, lvCockpit, quelleGefallen ; calcul firmenErgebnis de l'année (ou période/anker), erloese/lohn/kraftstoff, heures par nom, geldFehler sur exception (S140-6) ; kfz, verwaltungKosten, gfKennzahlen + posten/lohnkostenFehlen ; baustellenVerdikt ; Kraftstoff offen/Belege ; nichtPlanbar ; ablaufVorschau ; dokAb ; LN ; matériel ; TÜV ; abteilungsKacheln (kachelNichtGemessenAn, einsatzKachelSchichten définies en fin de fichier) ; début du monde (lnFehltNamen). Calcul pur, aucune écriture. Remarque : useMemo appelé après des lectures conditionnelles correctes ; dépendances désactivées par eslint (l.360). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2c78c528fce9d7066dca2a9df33b5d4d6be46844) ; le contenu du changement n'est pas relu ici."
         ],
         [
           331,
@@ -132,7 +132,7 @@
         [
           851,
           1020,
-          "loeschenFragen : ÉCRITURE ko.berichtLoeschen(b.id, motif) l.859 avec toast d'erreur (S140-5). archivieren → ko.berichtArchivieren l.873 et wiederherstellen (frage motif obligatoire) → ko.berichtWiederherstellen l.888 — ces deux-là passent rolle: akteur au lieu de rolle: drole (incohérence avec les autres gestes). Lecteur plein écran : BerichtLeser câblé à setzeStatus, ko.berichtAnlageNachreichen l.913, ko.berichtAnlageEntfernen l.916, ko.todoSpeichern l.918/919. Liste : BerichteZwillingPanel, tuiles « BERICHTE DER ABTEILUNGEN » (bouton « Lesen »), renvoi « Zu Tagesberichte Team / Digitaler Zwilling », « ALLE BERICHTE » avec BerichtFilterLeiste, lignes (Kennzahlen, BerichtAnlagen sans onEntfernen, BerichtGelesenZeile, BerichtStatusAktionen, boutons « Archivieren » et 🗑 « Löschen »), début ARCHIV (« Aufklappen »/« Zuklappen »)."
+          "loeschenFragen : ÉCRITURE ko.berichtLoeschen(b.id, motif) l.859 avec toast d'erreur (S140-5). archivieren → ko.berichtArchivieren l.873 et wiederherstellen (frage motif obligatoire) → ko.berichtWiederherstellen l.888 — ces deux-là passent rolle: akteur au lieu de rolle: drole (incohérence avec les autres gestes). Lecteur plein écran : BerichtLeser câblé à setzeStatus, ko.berichtAnlageNachreichen l.913, ko.berichtAnlageEntfernen l.916, ko.todoSpeichern l.918/919. Liste : BerichteZwillingPanel, tuiles « BERICHTE DER ABTEILUNGEN » (bouton « Lesen »), renvoi « Zu Tagesberichte Team / Digitaler Zwilling », « ALLE BERICHTE » avec BerichtFilterLeiste, lignes (Kennzahlen, BerichtAnlagen sans onEntfernen, BerichtGelesenZeile, BerichtStatusAktionen, boutons « Archivieren » et 🗑 « Löschen »), début ARCHIV (« Aufklappen »/« Zuklappen »). · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
         ],
         [
           1021,
@@ -182,7 +182,7 @@
         [
           1,
           141,
-          "Sentinelle invisible montée dans la coque Dispo. Minuteur jetzt réarmé sur naechsteEskalationsZeit ; notifs = aufgabeEskalationNotifikationen(eskalationsFaelligeAufgaben(...)) ; effet gardé par ko.gelesen et eskalationServerFuehrt (L7) et une signature : ÉCRITURES notificationsRepository.sendeAlle l.94 (cloches d'escalade kritisch) et raeumeAuf l.98 (retrait des escalades obsolètes, préfixe AUFGABE_ESKALATION) ; signature remise à null sur erreur sauf refus de droit. Second organe (l.117-138) : minuteur de minuit, geste de l'utilisateur requis (aufErsteGeste), puis fristErinnerungTour l.136 → todoRepository.aufgabeErinnerungenSenden = ÉCRITURE cloches « heute fällig / überfällig » + state:aufgabenerinnerung + Verlauf, sous interrupteur todo:frist_erinnerung (AUS par défaut), droit darfSchreiben(koordination) dans src/modules/todo/repository.js:133. Monte aussi LvWaechter (cloche LV, écritures dans son propre fichier)."
+          "Sentinelle invisible montée dans la coque Dispo. Minuteur jetzt réarmé sur naechsteEskalationsZeit ; notifs = aufgabeEskalationNotifikationen(eskalationsFaelligeAufgaben(...)) ; effet gardé par ko.gelesen et eskalationServerFuehrt (L7) et une signature : ÉCRITURES notificationsRepository.sendeAlle l.94 (cloches d'escalade kritisch) et raeumeAuf l.98 (retrait des escalades obsolètes, préfixe AUFGABE_ESKALATION) ; signature remise à null sur erreur sauf refus de droit. Second organe (l.117-138) : minuteur de minuit, geste de l'utilisateur requis (aufErsteGeste), puis fristErinnerungTour l.136 → todoRepository.aufgabeErinnerungenSenden = ÉCRITURE cloches « heute fällig / überfällig » + state:aufgabenerinnerung + Verlauf, sous interrupteur todo:frist_erinnerung (AUS par défaut), droit darfSchreiben(koordination) dans src/modules/todo/repository.js:133. Monte aussi LvWaechter (cloche LV, écritures dans son propre fichier). · Lignes réancrées le 23.12 (diff depuis 367ea6fcb8e) ; le contenu du changement n'est pas relu ici."
         ]
       ]
     },

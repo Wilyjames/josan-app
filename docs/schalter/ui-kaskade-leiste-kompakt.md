@@ -1,5 +1,8 @@
 # ui:kaskade_leiste_kompakt
 
+> **Sans objet depuis le 23.12.2026.** Le bandeau « Löschung unterbrochen – prüfen » n'existe plus : une suppression interrompue se règle d'après les faits
+> (`src/lib/loeschReste.js`), le reste est une ligne de l'Administrator (`src/components/LoeschResteKarte.jsx`). Plus aucun code ne lit cette clé.
+
 - **Clé** : `ui:kaskade_leiste_kompakt` (carte `app_config.read_from`) — allumée : `"an"` (`schalterAn`). Absente ou autre valeur : éteinte.
 - **Lecteurs** : `src/components/OfflineLeiste.jsx` (la bannière) ; `src/components/KaskadeListe.jsx` (le repli) ;
   `src/components/kaskadeLeiste.js` (la clé, la mesure du téléphone) ; `src/components/kaskadeListe.css`.

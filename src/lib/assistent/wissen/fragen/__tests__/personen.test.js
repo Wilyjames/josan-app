@@ -36,12 +36,21 @@ describe("S1-FRAGEN · Personen", () => {
   it("pers-f6: offene Anträge, ohne Betrag und Grund", () => {
     const e = frag("Welche Anträge sind offen?");
     expect(e.antwort.kopf).toBe("2 Anträge warten auf eine Entscheidung.");
-    expect(text(e)).not.toMatch(/777|GEHEIM|krank/i);
+    expect(text(e)).not.toMatch(/777|GEHEIM|krank/i); expect(text(e)).toContain("wartet seit 2 Tagen");
+  });
+  it("pers-f6: wer an diesen Tagen noch im Wochenplan steht, steht so da", () => {
+    const w = welt(), son = { ...w, antraege: [{ id: "u1", typ: "urlaub", name: "Max Muster", maId: "m1", von: "2026-12-16", bis: "2026-12-16", status: "beantragt", createdAt: "2026-12-16T06:00:00Z" }] };
+    expect(text(frag("Welche Anträge sind offen?", son))).toMatch(/Max Muster: Abwesenheit 16\.12\.2026, steht an 1 Tag noch im Wochenplan, eingegangen .+, wartet seit heute/);
   });
   it("pers-f6: ein Vorschuss ist Lohn : nicht mitgezählt, ohne Namen, aber gesagt", () => {
     const w = welt(), son = [...w.fragen.sonstige.wert, { id: "v9", typ: "vorschuss", name: "Anna Musterfrau", mitarbeiterId: "m3", status: "beantragt", betrag: 555, createdAt: "2026-12-14T09:00:00Z" }];
     const e = frag("Welche Anträge sind offen?", { ...w, fragen: new Proxy({}, { get: (_, n) => (n === "sonstige" ? { ...w.fragen.sonstige, wert: son } : w.fragen[n]) }) });
     expect(e.antwort.kopf).toBe("2 Anträge warten auf eine Entscheidung."); expect(e.antwort.grenze).toContain("Dazu 1 Antrag aus dem Lohn"); expect(text(e)).not.toMatch(/Anna|555|Vorschuss/);
+  });
+  it("pers-f6: wer nicht alle Arten sehen darf, liest nie « kein Antrag »", () => {
+    const w = welt(), leer = { ...w, antraege: [], fragen: new Proxy({}, { get: (_, n) => (n === "antraege" ? { ...(w.fragen.antraege || w.fragen.sonstige), wert: [] } : w.fragen[n]) }) };
+    const e = frag("Welche Anträge sind offen?", leer, "qm"); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.kopf).toBe("Die offenen Anträge siehst du mit deinem Profil nicht vollständig."); expect(e.antwort.grenze).toMatch(/Sehen können es: .+/);
+    expect(JSON.stringify(frag("Welche Anträge sind offen?", leer, "chefin"))).not.toMatch(/siehst du/);
   });
   it("pers-f9: wie viele Mitarbeiter, nur die aktiven, kein Name", () => {
     const e = frag("Wie viele Mitarbeiter haben wir?"); expect(e.antwort.kopf).toBe("3 Mitarbeiter sind aktiv."); expect(text(e)).not.toContain("Muster");

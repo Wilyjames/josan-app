@@ -15,6 +15,7 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 import { clean, namensSchluessel } from "../../lib/format.js";
 import { kuenftige, schichtStunden, kurz, tagKurz, PLAN_HORIZONT } from "../zwillingRegler/verhalten/personalZwilling.js";
 import { antragWartetAufEntscheidung } from "../antraege/logic.js";
+import { psaUnterMindest } from "./logic.js";
 
 export const PERSONAL_LAGE_SCHALTER = "personal:lage_zuerst_1223";
 export function personalLageAn() { try { return schalterAn(PERSONAL_LAGE_SCHALTER) === true; } catch { return false; } }
@@ -222,3 +223,83 @@ export function stammLage({ befundZeilen = [], mitarbeiter = [], ohneAdresse = n
   return { satz, faelle: ordnen(faelle), verweis: nw ? { view: "dokumente", text: `${n1(nw, "Nachweis gilt", "Nachweise gelten")} nicht bis zur geplanten Schicht: bei Dokumente ansehen` } : null };
 }
 export { PLAN_HORIZONT };
+
+// ------------------------------------------------------------
+//  Schulungen : les Schichten posées dans une Schulung, puis ce qui est enregistré contre le plan
+// ------------------------------------------------------------
+/** @param unterweisung  les lignes de `unterweisungBefund` (personalZwilling.js) : le jugement reste là-bas */
+export function schulungLage({ schulungen = [], unterweisung = [], mitarbeiter = [], schichten = [], heute = "", uhrzeit = "" } = {}) {
+  const lebend = (schulungen || []).filter((s) => s && !s.deletedAt && iso(s.von || s.datum)).map((s) => ({ ...s, a: iso(s.von || s.datum), b: iso(s.bis || s.bisDatum || s.von || s.datum), thema: String(s.thema || "").trim() || "Schulung ohne Thema" })).filter((s) => s.b >= s.a);
+  const name = new Map((mitarbeiter || []).filter(Boolean).map((m) => [m.id, m.name || ""]));
+  const jetzt = lebend.filter((s) => s.a <= heute && s.b >= heute), kommt = lebend.filter((s) => s.a > heute);
+  const faelle = [];
+  for (const s of [...jetzt, ...kommt]) {
+    const wer = s.mitarbeiterId ? { maId: s.mitarbeiterId, name: name.get(s.mitarbeiterId) } : null;
+    const sch = vorne(schichten, heute, uhrzeit, 400).filter((x) => x.datum >= s.a && x.datum <= s.b && (!wer || passt(x, wer)));
+    if (!sch.length) continue;
+    const t = schichtenText(sch), zeit = s.b === s.a ? `am ${kurz(s.a)}` : `${kurz(s.a)} bis ${kurz(s.b)}`;
+    faelle.push({
+      id: `schulung|${s.id}`, gruppe: gruppeVon(sch[0], heute, uhrzeit), faellig: sch[0].datum, stunden: t.stunden || 0, anzahl: sch.length,
+      was: `${wer ? wer.name || "Eine Person" : "Die Gruppenschulung"} ${wer ? "ist in der Schulung und trotzdem eingeplant" : "liegt auf geplanten Schichten"}: ${s.thema}`,
+      wen: t.text, seit: `Schulung ${zeit} · erste betroffene Schicht ${naechste(sch[0], heute)}`,
+      warum: wer ? "Schulung und Schicht liegen auf demselben Tag" : "Die Schulung nennt keine einzelne Person und gilt deshalb für alle",
+      folge: `${t.verlust} fallen aus, oder die Schulung findet ohne ${wer ? "die Person" : "die Eingeplanten"} statt`,
+      woher: "aus den Schulungen und dem Wochenplan", liste: sch.map((x) => zeile(x, !wer)), listeText: "Schichten",
+      tun: { art: "plan", text: "Schicht neu besetzen", dran: "Einsatzleitung", datum: sch[0].datum },
+    });
+  }
+  // Une cause = une ligne : la même Unterweisung échue chez plusieurs = une ligne (Thema), les personnes dans la liste.
+  const jeThema = new Map();
+  for (const z of unterweisung) if (z.art === "ablauf") { if (!jeThema.has(z.was)) jeThema.set(z.was, []); jeThema.get(z.was).push(z); }
+  const betroffen = (z) => vorne(schichten, heute, uhrzeit).filter((x) => x.datum >= z.datum && passt(x, { maId: z.maId, name: z.wer }));
+  for (const [thema, zz] of jeThema) {
+    const sch = zz.flatMap(betroffen).sort((a, b) => (a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : 0)); if (!sch.length) continue;
+    const t = schichtenText(sch);
+    faelle.push({
+      id: `uw|${thema}`, gruppe: gruppeVon(sch[0], heute, uhrzeit), faellig: sch[0].datum, stunden: 0, anzahl: zz.length,
+      was: `Unterweisung „${thema}“ gilt nicht mehr für alle geplanten Schichten`, wen: `${n1(zz.length, "Kollege", "Kollegen")}, ${t.text}`,
+      seit: `erste Schicht danach ${naechste(sch[0], heute)}`, warum: "Eine neuere Unterweisung zu diesem Thema ist nicht eingetragen",
+      folge: "Die Kollegen arbeiten ohne gültige Unterweisung. Der Wochenplan sperrt sie dafür nicht",
+      woher: "aus den Schulungen und dem Wochenplan", liste: zz.map((z) => [z.wer, z.grund].filter(Boolean).join(" · ")), listeText: "Kollegen",
+      tun: { art: "schulung", text: "Schulung eintragen", dran: "Verwaltung" },
+    });
+  }
+  const ohne = unterweisung.filter((z) => z.art === "ohne");
+  if (ohne.length) faelle.push({
+    id: "uw|ohne", gruppe: "spaeter", faellig: ohne.map((z) => z.datum).sort()[0] || "", stunden: 0, anzahl: ohne.length,
+    was: "Eingeplant, aber keine einzige Schulung oder Unterweisung eingetragen", wen: n1(ohne.length, "Kollege", "Kollegen"),
+    seit: `die erste Schicht ist ${iso(ohne.map((z) => z.datum).sort()[0]) === heute ? "heute" : `am ${tagKurz(ohne.map((z) => z.datum).sort()[0])}`}`,
+    warum: "Weder eine eigene noch eine Gruppenschulung steht in der App", folge: "Bei einer Kontrolle fehlt der Beleg, dass sie unterwiesen sind",
+    woher: "aus den Schulungen und dem Wochenplan. Welche Themen Pflicht sind, ist nicht hinterlegt", liste: ohne.map((z) => [z.wer, `erste Schicht ${z.tag}`].filter(Boolean).join(" · ")), listeText: "Kollegen",
+    tun: { art: "schulung", text: "Schulung eintragen", dran: "Verwaltung" } });
+  const satz = `${jetzt.length ? `Heute ${jetzt.length === 1 ? "läuft eine Schulung" : `laufen ${jetzt.length} Schulungen`}` : "Heute läuft keine Schulung"}, ${kommt.length ? `${n1(kommt.length, "weitere kommt", "weitere kommen")} noch` : "geplant ist keine weitere"}${faelle.length ? "." : ". Keine Schicht liegt in einer Schulung."}`;
+  return { satz, faelle: ordnen(faelle) };
+}
+
+// ------------------------------------------------------------
+//  PSA & Kleidung : la Quittung avant la Schicht, puis le stock
+// ------------------------------------------------------------
+export function psaLage({ zeilen = [], artikel = [], bestellungen = [], schichten = [], heute = "", uhrzeit = "" } = {}) {
+  const lebend = (artikel || []).filter((a) => a && !a.deletedAt), unter = psaUnterMindest(lebend);
+  const offen = (bestellungen || []).filter((b) => b && !b.deletedAt && b.status !== "geliefert");
+  const zu = (a) => offen.filter((b) => (b.artikelId ? b.artikelId === a.id : b.artikelName && namensSchluessel(b.artikelName) === namensSchluessel(a.name || "")));
+  const leute = personen(vorne(schichten, heute, uhrzeit, 14));
+  const faelle = nachweisLage({ zeilen, schichten, heute, uhrzeit }).faelle;
+  for (const bestellt of [false, true]) {
+    const l = unter.filter((a) => (zu(a).length > 0) === bestellt), leer = l.filter((a) => !(+a.bestand > 0)); if (!l.length) continue;
+    const seitB = bestellt ? l.flatMap(zu).map((b) => iso(b.datum)).filter(Boolean).sort()[0] : "";
+    faelle.push({
+      id: bestellt ? "psa|bestellt" : "psa|offen", gruppe: leer.length && !bestellt ? "woche" : "spaeter", faellig: "", stunden: 0, anzahl: l.length,
+      was: `${n1(l.length, "PSA-Artikel liegt", "PSA-Artikel liegen")} unter dem Mindestbestand, ${bestellt ? "die Bestellung läuft" : "bestellt ist nichts"}`,
+      wen: `${n1(leute, "eingeplante Person", "eingeplante Personen")} in den nächsten 14 Tagen`,
+      seit: bestellt ? (seitB ? `älteste Bestellung vom ${kurz(seitB)}` : "Bestelldatum nicht eingetragen") : leer.length ? `${l.length === 1 ? "er ist" : leer.length === 1 ? "einer davon ist" : `${leer.length} davon sind`} schon aufgebraucht` : "noch ist überall etwas da",
+      warum: bestellt ? "Die Lieferung ist noch nicht gebucht" : "Für diese Artikel gibt es keine offene Bestellung",
+      folge: bestellt ? "Bleibt die Lieferung aus, fehlt der Nachschub" : "Neue Kollegen und wer Ersatz braucht, bekommen nichts, sobald der Rest ausgegeben ist",
+      woher: "aus dem PSA-Bestand und den Bestellungen", liste: l.map((a) => `${a.name || "Artikel"}${a.groesse ? ` ${a.groesse}` : ""} · Bestand ${+a.bestand || 0} von mindestens ${+a.mindest}`), listeText: "Artikel",
+      tun: { art: "bestellen", text: bestellt ? "Lieferung buchen" : "Bestellung anlegen", dran: "Verwaltung" },
+    });
+  }
+  const satz = !lebend.length ? "Noch ist kein PSA-Artikel erfasst, der Bestand ist deshalb nicht bekannt."
+    : unter.length ? `${lebend.length - unter.length} von ${n1(lebend.length, "PSA-Artikel", "PSA-Artikeln")} ${lebend.length - unter.length === 1 ? "ist" : "sind"} ausreichend da.` : `${lebend.length === 1 ? "Vom einzigen PSA-Artikel" : `Von allen ${lebend.length} PSA-Artikeln`} ist genug da${lebend.some((a) => a.mindest == null || a.mindest === "") ? ", soweit ein Mindestbestand eingetragen ist" : ""}.`;
+  return { satz, faelle: ordnen(faelle) };
+}

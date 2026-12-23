@@ -34,7 +34,7 @@
 //  `src/styles.js`, sur les jetons de P0 (`docs/DESIGN-PREMIUM.md`).
 // ============================================================
 import { tt } from "../../../i18n.js"; import { faktZeichen } from "../faktZeichen.js";
-import { clean } from "../../../lib/format.js";
+import { clean } from "../../../lib/format.js"; import { folgeVon, fristWorte, regelFuerKarte, titelJetzt, woherWorte } from "../../../lib/entscheidungKlar.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { NICHT_GEMESSEN, regelVon } from "../../../lib/entscheidungen.js";
@@ -95,10 +95,10 @@ function Paar({ dt, children }) {
 //  traduit pas.
 // ------------------------------------------------------------
 export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompakt, ankerBasis }) {
-  const chip = SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
+  const chip = e.schwere === "info" && !e.nichtGemessen ? { ...SCHWERE_CHIP.info, label: "Zur Info" } : SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
   const { view, anker } = zielMitAnker(e, profil);
   const erreichbar = !!(view && istErreichbar(view));
-  const regel = regelVon(e.regel) || {}, mehrere = e.anzahl > 1 ? tt("mehrere, siehe Liste") : "";   // A6 (23.12.) : ein Fakt des Servers bringt weder Verantwortlichen noch Auswirkung mit ; seine Regel kennt beide
+  const mehrere = e.anzahl > 1 ? tt("mehrere, siehe Liste") : "";   // A6 (23.12.) : ein Fakt des Servers bringt weder Verantwortlichen noch Auswirkung mit ; seine Regel kennt beide
   const kannGehen = !e.nichtGemessen && erreichbar && typeof onOeffnen === "function";
 
   return (
@@ -110,13 +110,13 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
     >
       <div className="kf-item-h">
         <b className="kf-item-t">
-          <span aria-hidden="true">{faktZeichen(e.ic)}</span> {tt(e.text)}
+          <span aria-hidden="true">{faktZeichen(e.ic)}</span> {tt(titelJetzt(e))}
           {e.anzahl > 1
             ? <span className="d4-zahl" title={tt("Betroffene Fälle")}>{e.anzahl}</span>
             : null}
         </b>
         <span className="grow" />
-        <span className={`kf-chip ${chip.klasse}`}>{tt(e.schwere === "info" && !e.nichtGemessen ? "Hinweis" : chip.label)}</span>
+        <span className={`kf-chip ${chip.klasse}`}>{tt(chip.label)}</span>
         <button
           type="button"
           className="btn-ghost sm no-print"
@@ -145,14 +145,14 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
         ? null
         : (
           <dl className="d4-gitter">
-            <Paar dt="Baustelle"><Wert wert={e.baustelle || mehrere} /></Paar>
-            <Paar dt="Schicht">
+            {e.baustelle || mehrere ? <Paar dt="Baustelle"><Wert wert={e.baustelle || mehrere} /></Paar> : null}
+            {!e.sid && !e.tag && !mehrere ? null : <Paar dt="Schicht">
               {e.sid
                 ? <span className="d4-mono">{e.sid}{e.tag ? ` · ${tagText(e.tag)}` : ""}</span>
                 : <Wert wert={e.tag ? tagText(e.tag) : mehrere} />}
-            </Paar>
-            <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
-            <Paar dt="Verantwortlich"><Wert wert={rolleText(e.besitzer || regel.besitzer)} /></Paar>{e.person ? <Paar dt="Person"><Wert wert={e.person} /></Paar> : null}   {/* P016-F4 : la carte dit QUI */}
+            </Paar>}
+            <Paar dt="Frist">{e.frist ? <Wert wert={[tagText(e.frist), (fristWorte(e.frist) || {}).worte].filter(Boolean).join(" · ")} /> : <span className="d4-offen">{tt("kein Datum hinterlegt")}</span>}</Paar>
+            <Paar dt="Verantwortlich"><span className="d4-w">{rolleText(e.besitzer || (regelVon(regelFuerKarte(e)) || {}).besitzer) || tt("noch niemand")}</span></Paar>{e.person ? <Paar dt="Person"><Wert wert={e.person} /></Paar> : null}   {/* P016-F4 : la carte dit QUI */}
             <Paar dt="Nachweis">
               {e.beleg && e.beleg.schicht
                 ? (
@@ -163,10 +163,10 @@ export function EntscheidungsZeile({ e, profil, istErreichbar, onOeffnen, kompak
                     {e.beleg.zeit ? <span> · {tagText(e.beleg.zeit)}</span> : null}
                   </span>
                 )
-                : <Wert wert="" />}
+                : <Wert wert={woherText(e)} />}
             </Paar>
             <Paar dt="Auswirkung">
-              <Wert wert={tt(IMPAKT_LABEL[e.impakt || regel.impakt] || e.impakt || "")} />
+              <span className="d4-w">{wirkungText(e)}</span>
             </Paar>
           </dl>
         )}
@@ -263,3 +263,12 @@ export default function EntscheidungsSicht({
     </>
   );
 }
+
+/** 23.12.2026 — l'effet, et ce qui se passe si personne n'agit (même lecture que la file, Entscheidungsfeld.jsx). */
+function wirkungText(e) {
+  const impakt = e.impakt || (regelVon(regelFuerKarte(e)) || {}).impakt;
+  const folge = folgeVon(e);
+  return [impakt ? tt(IMPAKT_LABEL[impakt] || impakt) : "", folge ? tt(folge) : ""].filter(Boolean).join(" · ") || tt("nicht bekannt");
+}
+/** « Vom Zwilling gemessen · seit 21.12.26 » ; rien de connu : vide, et la carte écrit « zu ergänzen ». */
+function woherText(e) { const w = woherWorte(e); return w ? [tt(w.wort), w.zeit ? `${tt("seit")} ${tagText(w.zeit)}` : ""].filter(Boolean).join(" · ") : ""; }

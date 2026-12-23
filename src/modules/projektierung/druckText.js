@@ -9,6 +9,7 @@ const WINANSI_OBEN = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜�
 const ERSATZ = Object.freeze({
   "→": "->", "←": "<-", "↔": "<->", "≤": "<=", "≥": ">=", "≈": "ca.", "−": "-", "‐": "-", "‑": "-", "‒": "-", "―": "-",
   "′": "'", "″": "\"", "ł": "l", "Ł": "L", "đ": "d", "Đ": "D", "ı": "i", "ẞ": "SS",
+  "⌈": "aufgerundet (", "⌉": ")",   // la police n'a pas ces signes : « n = ?L ÷ 2a? + 1 » au Materialbedarf
 });
 // Les signes sans largeur, les espaces de toute sorte et les accents combinants : écrits par leur numéro, pour qu'aucun éditeur ne les avale.
 const bereich = (...paare) => new RegExp(`[${paare.map(([von, bis]) => `\\u{${von.toString(16)}}-\\u{${bis.toString(16)}}`).join("")}]`, "gu");

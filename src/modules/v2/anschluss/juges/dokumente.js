@@ -10,7 +10,8 @@
 //  Recopié (banc d'empreinte contre la source : une modification de la source fait rougir) : PRUEF_STICHTAG, PRUEF_STATUS,
 //  la clef de fonction, istVoraussetzung, betroffeneFunktionen, tageBis, dokumentPruefung, dokumentRegel, strengFuer.
 //  Hors de la règle locale, et donc NON jugé ici (la source reste « nicht gelesen », jamais « planbar ») :
-//   · pièces médicales masquées (l'ancien juge demande alors au serveur, medizinUrteil) : l'hôte ne passe PAS le dossier ;
+//   · pièces médicales masquées : l'hôte ne passe PAS le dossier, sauf s'il a déjà le oui / non du serveur (23.12.2026) :
+//     alors l'hôte dépose aussi ce juge-là (medizinRichterSetzen, par lib/v2Zufuhr.js), et ces types se jugent par lui, comme dans la maison ;
 //   · lecture de state:verwaltung tombée (leseFehlerUrteil) : pas de dossier → « nicht gelesen ».
 //  Rendu : { planbar, gruende[{ typId, typName, funktionen, fehlt?, ablaufAm?, pruef? }] } (forme de la maison, sans `hinweise`).
 // ============================================================
@@ -110,8 +111,12 @@ export function maPlanbarLokal(maDokumente, dokumentTypen, funktionen, now = new
   return { planbar: gruende.length === 0, gruende, gesperrteFunktionen: alleFunktionen ? [] : [...new Set(gruende.flatMap((g) => g.funktionen || []))], alleFunktionen };
 }
 
+let MEDIZIN = null;   // (docs, typen, funktionen, now, einstellungen, opt, h) → urteil, ou null : rien n'est masqué, ou pas de réponse du serveur
+export function medizinRichterSetzen(f) { MEDIZIN = typeof f === "function" ? f : null; }
+const HILFEN = { maPlanbar: (a, b, c, d, e) => maPlanbarLokal(a, b, c, d, e), istVoraussetzung, betroffeneFunktionen, funktionsSchluessel, ausnahmeSchluessel };
+
 const SIPO = sipoPlanbarBauen({
-  maPlanbarRoh: (docs, typen, fn, now, e) => maPlanbarLokal(docs, typen, fn, now, e),
+  maPlanbarRoh: (docs, typen, fn, now, e, opt) => (MEDIZIN && MEDIZIN(docs, typen, fn, now, e, opt, HILFEN)) || maPlanbarLokal(docs, typen, fn, now, e),
   maPlanbarFuerEinsaetzeRoh: () => null, voraussetzungsFunktionen, tageBis, dokumentPruefung, funktionsLabel, funktionenVon: () => [],
 });
 /** `maPlanbar` sans paie : la règle locale + l'enveloppe Sipo⇒425 de la maison. Même signature que la maison. */
