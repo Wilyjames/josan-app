@@ -119,3 +119,5 @@ export function konflikteNachziehen(tag, woche, eigene = []) {
   for (const k of m.values()) { const was = konfliktNachziehen(k, woche, eigene); if (was === "offen") neu.set(k.pfad, k); else if (was === "verloren") verloren.push(k); }
   _umbasiert.set(tag, neu); return verloren;
 }
+/** Ce que l'écran demande pour la semaine montrée : l'écriture d'une AUTRE semaine ne ferme pas sa question. `stand` = { tag, liste } de la dernière réponse. */
+export function konflikteDerWoche(stand, tag) { return umbasierteKonflikte(tag, stand && stand.tag === tag ? stand.liste : []); }

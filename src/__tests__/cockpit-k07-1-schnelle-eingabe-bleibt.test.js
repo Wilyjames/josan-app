@@ -185,7 +185,7 @@ describe("K07.1 · der Wochenplan benutzt die Helfer", () => {
     expect(i).toBeGreaterThan(0);
     const fenster = src.slice(i, i + 1400);
     expect(fenster).toContain("const u=r&&r.woche?antwortUmbasieren(tag,w,r.woche,saveT.current):null;if(u)setData(d=>serverWocheUebernehmen(d,tag,u.ersetzt,u.woche));");
-    expect(fenster).toContain("const ko=umbasierteKonflikte(tag,(kl&&kl.liste)||[]);setPlanKonflikte(v=>ko.length?{tag,liste:ko}:v&&v.tag!==tag&&umbasierteKonflikte(v.tag).length?v:null);");
+    expect(fenster).toContain("const ko=umbasierteKonflikte(tag,(kl&&kl.liste)||[]);setPlanKonflikte(ko.length?{tag,liste:ko}:null);");
     expect(src).toContain("onSchliessen={()=>{umbasierteKonflikteVerwerfen(week.tag);setPlanKonflikte&&setPlanKonflikte(null);}}");
     const repo = readFileSync(new URL("../data/repositories/planung.js", import.meta.url), "utf8");
     expect(repo).toContain("_konflikte.set(tag, umbasierteKonflikte(tag, f.konflikte));");
