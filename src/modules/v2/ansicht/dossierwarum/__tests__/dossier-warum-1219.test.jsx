@@ -9,6 +9,7 @@
 //    pas de <select> ; aucune paie importée par le lot.
 // ============================================================
 import fs from "node:fs";
+import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // C4-ABNAHME-3 (23.12) : la porte des automates
 import { ohneBandPlan, HAND_APP } from "../../../../../__tests__/c2-reiter-emoji-1222/_komplemente.js";
 import { AUTOMATIK_KOMPLEMENTE } from "../../../../../__tests__/c4-abnahme3-1223/_komplemente.js";   // 23.12 : la porte des automates (réglages pas lus = rien ne s'écrit seul), ses ajouts exacts
 import { PARCOURS_KOMPLEMENTE, P7_KOMPLEMENTE, SPERRE_APP, A1_APP, A6_APP, MA_APP, LN_APP, A5_APP, A2_APP, A3_APP, MA3_APP, CSS_STYLES } from "../../../../../__tests__/c2-parcours-1222/_komplemente.js";   // V2 §4.2 (concept:v2_parcours_1222, AUS) : ses ajouts exacts retirés avant de comparer
