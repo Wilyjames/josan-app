@@ -3,6 +3,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { AuthClient } from "@supabase/auth-js";
 import { sitzungErneuernFetch, SPERRE_MS } from "../sitzungErneuern.js";
+import { sitzungTotMelden, sitzungErzwungen, sitzungNurAusfall, sitzungWiederDa, SITZUNG_SCHONFRIST_MS } from "../sitzung-tot.js";
 
 const URL_A = "https://bank.invalid/auth/v1", KEY = "sb-bank-auth-token", s = () => Math.floor(Date.now() / 1000);
 const sitzung = (n, ab = 3600) => ({ access_token: "a" + n, refresh_token: "r" + n, token_type: "bearer", expires_in: ab, expires_at: s() + ab, user: { id: "u-1", aud: "authenticated" } });
@@ -57,4 +58,14 @@ describe("renouvellement de session suspendu", () => {
     server.wie = () => "haengt"; kann = false; const z = holen(reiter()); await vi.advanceTimersByTimeAsync(300_000); expect(server.rufe).toHaveLength(1); magazin.delete(KEY); kann = true; await vi.advanceTimersByTimeAsync(40_000); expect(server.rufe).toHaveLength(1); expect(z).toMatchObject({ fertig: true, t: null });
   });
   it("les autres requêtes, et un navigateur sans verrou : le chemin d'hier", async () => { const w = vi.fn(async () => "x"); const f = (sp) => sitzungErneuernFetch(w, { gespeichert: () => null, an: () => true, sperre: () => sp }); const o = { body: '{"refresh_token":"r1"}' }; await f(sperre)("https://x/auth/v1/token?grant_type=password", o); await f(sperre)("https://x/rest/v1/profiles", undefined); await f(null)("https://x/auth/v1/token?grant_type=refresh_token", o); expect(w.mock.calls.map((c) => c[1])).toEqual([o, undefined, o]); });
+});
+
+describe("jeton expiré pendant la coupure : personne n'est déconnecté au retour", () => {
+  /** La porte de supabase.js#sitzungBeenden, jouée : `folge` = ce que rend chaque renouvellement. */
+  const porte = (folge, an) => { const z = { zu: 0, erneuert: 0 }; globalThis.window = { storage: { sitzungBeenden: async () => { if (sitzungErzwungen()) { z.zu += 1; return true; } z.erneuert += 1; const w = folge.shift(); if (w === "ausfall" && an) sitzungNurAusfall(); return w === "nein"; } } }; return z; };
+  const vierhundertEins = async () => { sitzungTotMelden(); await vi.advanceTimersByTimeAsync(SITZUNG_SCHONFRIST_MS + 100); };
+  let alt; beforeEach(() => { alt = globalThis.window; sitzungWiederDa(); }); afterEach(() => { sitzungWiederDa(); if (alt === undefined) delete globalThis.window; else globalThis.window = alt; });
+  it("clé AUS : comme hier, le 401 après un renouvellement tombé ferme la session", async () => { const z = porte(["ausfall", "ok"], false); await vierhundertEins(); await vierhundertEins(); expect(z).toEqual({ zu: 1, erneuert: 1 }); });
+  it("clé AN : le réseau n'a pas répondu, le 401 suivant redemande un renouvellement ; un seul par Schonfrist", async () => { const z = porte(["ausfall", "ausfall", "ok"], true); for (let i = 0; i < 50; i++) sitzungTotMelden(); await vi.advanceTimersByTimeAsync(SITZUNG_SCHONFRIST_MS + 100); expect(z).toEqual({ zu: 0, erneuert: 1 }); await vierhundertEins(); await vierhundertEins(); expect(z).toEqual({ zu: 0, erneuert: 3 }); });
+  it("clé AN : renouvelé sans effet (401 encore) ferme toujours ; un refus du serveur aussi", async () => { const z = porte(["ok"], true); await vierhundertEins(); await vierhundertEins(); expect(z).toEqual({ zu: 1, erneuert: 1 }); sitzungWiederDa(); const y = porte(["ausfall", "nein"], true); await vierhundertEins(); await vierhundertEins(); expect(y).toEqual({ zu: 0, erneuert: 2 }); });
 });
