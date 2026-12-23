@@ -49,7 +49,7 @@ export function heuteBasis({ lage = null, n = null, zurUnterschrift = null, lnFe
       sub: [bsKurz(l0.baustelle), wann, l.length > 1 ? `+${l.length - 1} ${tt("weitere")}` : null].filter(Boolean).join(" · "), seit: l0.datum || null,
       // V-20 (ba-01) : la ligne ouvre LA Schicht du LN qu'elle nomme (l0) (semaine, jour, Kasten : lnOffenFuerMa les porte), plus
       // seulement la semaine en cours ; sans Kasten connu, le Plan comme avant.
-      tuer: onSchicht && l0.weekTag && l0.block != null && l0.tag != null ? () => onSchicht({ weekTag: l0.weekTag, block: l0.block, tag: l0.tag }) : onPlan });
+      tuer: onSchicht && l0.weekTag && l0.block != null && l0.tag != null ? () => onSchicht({ weekTag: l0.weekTag, block: l0.block, tag: l0.tag, abschnitt: "ln" }) : onPlan });
   }
   if (hHeute && hHeute.kompass && hHeute.kompass.gelesen && Array.isArray(hHeute.kompass.punkte)) for (const p of hHeute.kompass.punkte.slice(0, 3)) tun.push({ id: "k-" + p.id, verb: p.text || "", sub: p.baustelle || "", tuer: onPlan });
   if (hMonat && hMonat.nachweise && hMonat.nachweise.gelesen && Array.isArray(hMonat.nachweise.liste) && hMonat.nachweise.liste.length) {   // revue 11.11 : lu sans liste → pas de ligne, pas d'exception
