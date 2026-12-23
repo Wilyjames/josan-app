@@ -303,7 +303,7 @@ export const AKTION_LABEL = {
   baustellen_qr_entzogen: "Ausgabe-QR-Code der Baustelle gesperrt",
   // 05.09.2026, S33 bord (2) : une cascade interrompue par une coupure est
   // reprise au demarrage suivant — la reprise est un acte, elle a son nom.
-  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen",
+  kaskade_wiederaufgenommen: "Kaskade wieder aufgenommen", kaskade_geklaert: "Unterbrochenes Löschen geklärt",
   // 06.11.2026 · hotfix des cascades (baustelleCascade.js, kaskadeVerweigern) : la reprise
   // d'une cascade refusée (droit, ou cascade ouverte qui ne repart jamais seule) est un acte.
   kaskade_wiederaufnahme_verweigert: "Wiederaufnahme der Kaskade verweigert",

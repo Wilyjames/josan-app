@@ -7,6 +7,7 @@
 //      (le montage lui-même se joue dans app2-c2-montage.test.jsx)
 //   ⑤ (réserve m3/tb-app2) seules les requêtes allumées sont montées : clé AUS → 0 requête, 0 observer dans le cache
 // ============================================================
+import { ohneStart } from "../../__tests__/c2-reiter-emoji-1222/_komplemente.js";   // Z4 23.12 : compléments nommés du calcul au démarrage (perf:app_start_spaeter_1223), retirés avant de lire
 import { describe, it, expect, afterEach, vi } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
@@ -63,7 +64,7 @@ describe("② une clé AN", () => {
 
 describe("③ le patch de la coque", () => {
   const ROOT = process.cwd();
-  const app = fs.readFileSync(path.join(ROOT, "src", "legacy", "App.jsx"), "utf8").split("\n");
+  const app = ohneStart(fs.readFileSync(path.join(ROOT, "src", "legacy", "App.jsx"), "utf8"), "src/legacy/App.jsx").split("\n");
   const doc = fs.readFileSync(path.join(ROOT, "docs", "tagesbericht", "C2-APP-PATCH.md"), "utf8");
   const re = /^## Ligne (\d+)\n[\s\S]*?#### avant\n\n~~~~text\n([\s\S]*?)\n~~~~\n\n#### après\n\n~~~~text\n([\s\S]*?)\n~~~~/gm;
   const bl = [...doc.matchAll(re)].map((m) => ({ n: +m[1], vor: m[2], nach: m[3] }));

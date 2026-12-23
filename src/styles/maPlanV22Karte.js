@@ -25,7 +25,7 @@ export const MA_PLAN_V22_KARTE_CSS = `
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mday-h .mday-name .today-dot{font-size:var(--fs-3xs)}
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mday-h>.wchip{max-width:100%;overflow-wrap:anywhere;text-align:center}
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mcard{grid-column:2}
- .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>:not(.mday-h,.mcard){grid-column:2}
+ .maapp .macontent .mpl-haupt .mdays>.mday>.mcard~:not(.mday-h,.mcard),.maapp .macontent .mpl-haupt .mdays>.mday>:not(.mday-h,.mcard):has(~.mcard){grid-column:2}
 
  /* Repliée : Fahrzeug, collègues et Treffpunkt restent visibles (« Details » ouvre le reste). */
  .maapp .macontent .mpl-haupt .mday .mcard.mc-zu>:is(.mc-kollegen,.tp-zeile){display:flex}
@@ -47,7 +47,7 @@ export const MA_PLAN_V22_KARTE_CSS = `
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mday-h{grid-column:1;flex-direction:row;align-items:center;justify-content:flex-start;gap:var(--sp-2)}
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mday-h .mday-name{font-size:var(--t-klein);flex-direction:row;gap:var(--sp-2)}
  .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mday-h>.wchip{text-align:left}
- .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mcard,.maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>:not(.mday-h,.mcard){grid-column:1}
+ .maapp .macontent .mpl-haupt .mdays>.mday:has(>.mcard)>.mcard,.maapp .macontent .mpl-haupt .mdays>.mday>.mcard~:not(.mday-h,.mcard),.maapp .macontent .mpl-haupt .mdays>.mday>:not(.mday-h,.mcard):has(~.mcard){grid-column:1}
 }
 @media (max-width:1099px){
  .maapp .macontent:has(>.ma-week){padding-bottom:calc(var(--sp-8,64px) + 72px)}
