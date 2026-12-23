@@ -1665,7 +1665,7 @@
    "definition": "src/modules/fuhrpark/bedarfGlocke.js:16",
    "schreibt": [],
    "ecran": {
-    "datei": "src/modules/fuhrpark/bedarfGlocke.js:31",
+    "datei": "src/modules/fuhrpark/bedarfGlocke.js:34",
     "komponente": "useFahrzeugBedarfGlocke (appelé FuhrparkWaechter.jsx:106)",
     "knopf_de": null
    },
@@ -1684,18 +1684,18 @@
       "dispo:fuhrpark",
       "dispo:chefin"
      ],
-     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:31 (BEDARF_GLOCKE_EMPFAENGER src/modules/fuhrpark/planBedarf.js:200)"
+     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:34 (BEDARF_GLOCKE_EMPFAENGER src/modules/fuhrpark/planBedarf.js:200)"
     },
     {
      "art": "raeumen",
      "typ": "fz_bedarf",
      "an": [],
-     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:32"
+     "fundstelle": "src/modules/fuhrpark/bedarfGlocke.js:35"
     }
    ],
    "fundstellen": [
-    "src/modules/fuhrpark/bedarfGlocke.js:31",
-    "src/modules/fuhrpark/bedarfGlocke.js:32"
+    "src/modules/fuhrpark/bedarfGlocke.js:34",
+    "src/modules/fuhrpark/bedarfGlocke.js:35"
    ]
   },
   {
@@ -1774,7 +1774,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:258",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:259",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Anlegen"
    },
@@ -1892,7 +1892,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:474",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:475",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "🗑 → In den Papierkorb legen"
    },
@@ -1952,7 +1952,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:423",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:424",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "Einsteigen"
    },
@@ -2003,7 +2003,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:438",
+    "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:439",
     "komponente": "FahrgemeinschaftBereich",
     "knopf_de": "↩ <Name des Mitfahrers>"
    },
@@ -2507,7 +2507,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:592",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:593",
     "komponente": "FgVorschlaege",
     "knopf_de": "✏ ändern"
    },
@@ -2559,7 +2559,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:496",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:497",
     "komponente": "FgVorschlaege",
     "knopf_de": "↩ Bestätigung zurücknehmen"
    },
@@ -2613,7 +2613,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:504",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:505",
     "komponente": "FgVorschlaege",
     "knopf_de": "↩ Ablehnung aufheben (mit Grund)"
    },
@@ -2676,7 +2676,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:533",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:534",
     "komponente": "FgVorschlaege",
     "knopf_de": "🔁 Fahrer wechseln"
    },
@@ -2889,7 +2889,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:611",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:612",
     "komponente": "FgVorschlaege",
     "knopf_de": "⚠ Problem melden / ⏹ beenden (l.640) / ↺ wieder aktivieren (l.511)"
    },
@@ -2943,7 +2943,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:574",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:575",
     "komponente": "FgVorschlaege",
     "knopf_de": "✓ durchgeführt / ↩ Durchführung zurücknehmen (l.484)"
    },
@@ -3327,7 +3327,7 @@
     }
    ],
    "ecran": {
-    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:612",
+    "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:613",
     "komponente": "FgVorschlaege",
     "knopf_de": "⚠ Problem melden"
    },
@@ -4252,7 +4252,7 @@
   },
   {
    "fundstellen": [
-    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:577"
+    "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:578"
    ],
    "raison": "Set.delete local : verrou « un clic à la fois » (durchVerrou) libéré après durchgefuehrtSetzen"
   },
