@@ -333,7 +333,7 @@ export const KRANK_AU_OHNE_NETZ_GLOCKE = " · AU-Foto noch nicht hochgeladen (ke
  *  autre échec lève, comme `saveFile`. */
 export async function anhangOderOhneNetz(id,f,{einmal=false,nurIn=null}={}){   // ma-audit-fix-1208 CONFORT 3 : `einmal` (dépôt sans doublon, dateiAblegen) rend l'id sous laquelle le contenu est au magasin ; sans lui, rien ne change
   try{if(einmal)return{gespeichert:true,id:await saveFile(id,f,{einmal:true,nurIn})};await saveFile(id,f);return{gespeichert:true};}
-  catch(e){if(istNetzAusfall(e))return{gespeichert:false,ohneNetz:true};throw e;}
+  catch(e){if(istNetzAusfall(e))return await dateiNachNetzausfallWarten(id,f)?{gespeichert:true,wartet:true,id}:{gespeichert:false,ohneNetz:true};throw e;}   // MA-TELEFON 23.12 : réseau annoncé mais mort (tunnel) → la pièce attend dans la file, comme hors ligne ; avant, elle était abandonnée et « bitte nachreichen »
 }
 // ============================================================
 //  11.11.2026 · P002-5 (parcours 002) — « LN entfernen » LAISSAIT UN NACHWEIS À MOITIÉ EFFACÉ.
@@ -484,5 +484,15 @@ export async function dateiNachNetzausfallWarten(id, f) {
   const sha256 = await sha256VonDatenUrl(roh.data);
   try { await dateiWartet(id, sha256 ? { ...roh, sha256 } : roh); } catch { return false; }
   try { await dateiIndexieren(id); } catch { indexNachholenMerken([id]); }
+  nochmalSpaeter();
   return true;
+}
+/** MA-TELEFON 23.12 — réseau mort sans que le navigateur le sache : « online » ne viendra jamais. Tant qu'une pièce attend, on repasse toutes les 30 s. */
+let spaeterUhr = null;
+export function nochmalSpaeter(ms = 30000) {
+  if (spaeterUhr) return;
+  spaeterUhr = setTimeout(async () => { spaeterUhr = null; await dateiWarteschlangeNachholen().catch(() => {}); if (await wartendeOhneRefus()) nochmalSpaeter(ms); }, ms);
+}
+async function wartendeOhneRefus() {
+  try { const l = await lager(); if (!l) return false; for (const k of await l.keys()) { const e = await l.get(k); if (e && !e.verweigert) return true; } return false; } catch { return false; }
 }
