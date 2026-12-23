@@ -76,7 +76,7 @@
 //  chiffre n'est fabriqué pour le justifier.
 // ============================================================
 
-import { zwillingGruppeNachOben, zwillingNavGestern, MOBBAR_NAV } from "./zwillingMenueOben1206.js"; import { navVorOrdnung, COCKPIT_GRUPPE } from "./navOrdnungPremium1214.js";   // hotfix 06.12 : clé ui:zwilling_menue_oben_1206 (AUS : rien ne bouge)
+import { zwillingGruppeNachOben, zwillingNavGestern, MOBBAR_NAV } from "./zwillingMenueOben1206.js"; import { navVorOrdnung, COCKPIT_GRUPPE } from "./navOrdnungPremium1214.js"; import { mitMitte } from "./mobbarMitte1223.js";   // hotfix 06.12 : clé ui:zwilling_menue_oben_1206 (AUS : rien ne bouge)
 
 /** Le réglage du menu vit dans le champ `menue` de `josan:anzeige`. La clé,
  *  elle, n'a qu'un propriétaire : `lib/ui-schrift.js` (« une file par clé :
@@ -383,5 +383,5 @@ export function mobbarAnsichten(nav, nutzung, opt) {
   const nimm = (it) => { if (it && !aus.some((x) => x[0] === it[0])) aus.push(it); };
   if (aktuell) nimm(alle.find((it) => it[0] === aktuell));
   for (const it of sortiert) { if (aus.length >= anzahl) break; nimm(it); }
-  return aus.slice(0, anzahl);
+  return mitMitte(aus.slice(0, anzahl), alle, text(o.mitte), anzahl);   // nav:mitte_je_profil_1223 : sans `mitte`, la barre d'hier
 }

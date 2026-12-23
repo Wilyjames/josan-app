@@ -20,6 +20,9 @@ const tag = (v) => (/^\d{4}-\d{2}-\d{2}/.test(txt(v)) ? txt(v) : null);
 const liste = (v) => (Array.isArray(v) ? v.filter(istObj) : []);
 const name = (v) => (txt(v) && !txt(v).includes("@") ? txt(v) : null);
 const MEDIZIN = /medizin|gesundheit|krank|arzt|ärzt|befund|\bau\b|attest|impf|pf[äa]nd|steuer|sozialvers|bank/i;
+/** Le nom d'un fichier de travail. Jamais celui d'une photo, d'un certificat ou d'une pièce de paie. */
+const DATEINAME = new Set(["rechnung", "ausgangsdokument", "systemerzeugt", "dokumentation", "anschlag"]);
+const dateiname = (kategorie, d) => { const n = txt(d.name); return DATEINAME.has(kategorie) && /\.[a-z0-9]{2,5}$/i.test(n) && !MEDIZIN.test(n) && !PAIE.test(n) ? n : null; };
 const PAIE = /lohn|gehalt|verdienst|vorschuss|\bazk\b/i;
 
 /** Ce que la SOURCE sait de sa pièce : personne, Baustelle, rattachement, décision. `urteil` null = aucune décision n'est prévue. */
@@ -59,7 +62,7 @@ export function belegeAuszug(q, { R, kategorien, profil, weeks = [], overlay = n
   const zeilen = [], dazu = (id, kategorie, roh, d) => {
     const m = /^([a-z-]+):(.+)$/.exec(id), x = AUS[kategorie]({ id: m[2], vor: m[1], roh, titelVon, idVonName, kasten });
     if (!x) return;
-    zeilen.push({ id, kategorie, titel: null, person: null, von: null, baustelle: null, frist: null, schluessel: null, bezug: null, ...x, am: tag(d.datum), datei: !!d.dateiId, freigegeben: roh.freigegeben === true,
+    zeilen.push({ id, kategorie, titel: null, person: null, von: null, baustelle: null, frist: null, schluessel: null, bezug: null, ...x, am: tag(d.datum), datei: !!d.dateiId, dateiname: dateiname(kategorie, d), freigegeben: roh.freigegeben === true,
       stand: status == null && !d.bearbStatus ? null : status == null && d.bearbStatus === "neu" ? null : d.bearbStatus });
   };
   for (const d of alle) {

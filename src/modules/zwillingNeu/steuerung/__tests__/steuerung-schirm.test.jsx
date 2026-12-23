@@ -9,4 +9,8 @@ describe("Zwilling-Steuerung : l'écran", () => {
   it("sans le droit : ni arrêt ni retour", () => { const h = html(daten({ darf: false })); expect(h).not.toContain("Alles anhalten"); expect(h).not.toContain("Rückgängig"); });
   it("lecture tombée ou profil non ouvert : dit", () => { expect(html({ fehler: true, code: "" })).toContain("hier nicht bekannt"); expect(html({ fehler: true, code: "42501" })).toContain("für dein Profil nicht offen"); });
   it("jamais de <select>", () => expect(html(daten())).not.toContain("<select"));
+  it("Ordre du Chef, 19:40 : une ligne par Bereich ; ce qui informe et ses retours dans un bloc fermé en bas", () => {
+    const h = html(daten()), unten = h.indexOf('<details class="zst-unten"'), vorn = h.slice(0, unten); expect(unten).toBeGreaterThan(h.lastIndexOf("data-bereich="));
+    expect(vorn).not.toMatch(/Diese Woche|Gezählt sind|Schritte erledigt|Zuletzt umgestellt/); for (const t of ["Heute passiert", "Zuletzt umgestellt", "Gezählt sind"]) expect(h.slice(unten)).toContain(t); expect(h).not.toMatch(/<details[^>]* open/);
+  });
 });

@@ -121,7 +121,7 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect((css.match(/[\d.]+px/g) || []).filter((x) => x !== "1px")).toEqual([]); expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
   });
   it("ordre du Chef, 19:40 : la liste d'abord, une ligne par chose ; tout le reste fermé dessous, avec son nombre ; « nicht gelesen » se voit sans ouvrir", () => {
-    const h = bild({ liste: { ...LISTE, nichtGelesen: ["Fuhrpark"], laedt: [] }, unklar: null, getan: null, weiteres: () => null }), vor = h.slice(0, h.indexOf("zn-unten"));
+    const h = bild({ liste: { ...LISTE, nichtGelesen: ["Fuhrpark"], laedt: [] }, unklar: null, getan: null, weiteres: () => null }), vor = h.slice(0, h.indexOf("zn-fach"));
     expect(vor).not.toMatch(/Sonst:|Mehr dazu|Stand \d|Nicht gelesen|class="zn-karte"/); expect(h).not.toMatch(/<details[^>]* open/);
     for (const a of ["zn.getan", "zn.danach", "zn.vorschlaege", "zn.weiteres", "zn.seite"]) expect(h.indexOf(a)).toBeGreaterThan(vor.length);
     expect(h).toContain("<small>2 Teile nicht gelesen</small>"); expect(h).toContain("<small>nicht gelesen</small>"); expect(h).toContain("Nicht gelesen: Unklare Aufträge · Fuhrpark");

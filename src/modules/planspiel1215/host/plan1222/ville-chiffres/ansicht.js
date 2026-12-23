@@ -5,6 +5,7 @@
 import { DROLE_LABEL } from "../../../../../lib/roles.js";
 import { std, wannDe, schichtName, datumDe } from "./zeit.js";
 import { ART_WORT } from "./quellen.js";
+import { schrittSatz } from "./lage.js";
 import { berlinTeile } from "../../../../v2/kern/zeit.js";
 
 export const esc = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -36,6 +37,7 @@ function distinktInnen(M) {
   if (d.ursachen.length) T.push(`<div class="pl-liste">${d.ursachen.map((u) => zeile(u.ursache, `${wer(u.profil)} · ${schichten(u.schichten.length)} · nur diese gelöst: ${u.gewinn ? `${std(u.gewinn)} zurück` : "0 Std., es fehlt noch etwas anderes"}`, `<em>${esc(std(u.minuten))}</em>`)).join("")}</div>`);
   if (d.teamMinuten > d.minuten) T.push(hinweis("Fehlt einer, kann das ganze Team nicht arbeiten. Darum kommen mehr Stunden zurück, als direkt fehlen."));
   if (d.schichten.length) T.push(h4("Dieselben Schichten für alle Büros"), schichtListe(d.schichten, (x) => schichtZeile(x.s, x.ursachen.map((u) => `${u.ursache} (${wer(u.profil)})`).join(" · "), marke("rot", n(x.ursachen.length, "Ursache", "Ursachen")))));
+  if (M.vier.posten) { const v = M.vier; T.push(h4("Offen vor uns, vier verschiedene Zahlen"), `<dl class="pl-dl vc-dl">${[["Offene Posten", v.posten], ["Gruppen, in denen jemand fehlt (Baustelle, Tag, Zeit, Funktion)", v.gruppen], ["Verschiedene Personen im Plan", v.ohnePerson ? `mindestens ${v.personen}` : v.personen], ["Offene Stunden", std(v.minuten)]].map(([x, y]) => `<div><dt>${esc(x)}</dt><dd>${esc(y)}</dd></div>`).join("")}</dl>`); }
   if (d.nichtGelesen.length) T.push(hinweis(`Nicht gelesen, also nicht mitgezählt: ${d.nichtGelesen.join(", ")}.`));
   if (a.leitstand || a.inFaellen.length) {
     T.push(h4(`Abgleich mit dem Leitstand (${M.stand.fenster.text})`));
@@ -46,9 +48,14 @@ function distinktInnen(M) {
 
 // ---------- 6.5 : en attente, en retard ----------
 const STAND = { ueberfaellig: ["Überfällig", "rot"], korrektur: ["Korrektur nötig", "warten"], wartet: ["Wartet", "warten"], zu_pruefen: ["Zu prüfen", "ruhig"] };
+/** Le chiffre de la gare ne compte que les Schichten finies : la part de cette liste qui y manque vraiment est nommée, le reste court encore. */
+function zaehltSchon(x, vor) {
+  const lauf = x.minuten - x.gezaehlt; if (!lauf) return "";
+  return `${vor}${x.gezaehlt ? `${std(x.gezaehlt)} davon fehlen schon in der Zahl oben, ` : ""}${std(lauf)} ${x.gezaehlt ? "" : "davon "}gehören zu Schichten, die noch laufen`;
+}
 function fristUnter(k, x, f) {
   const e = x.liste[0]; if (!e) return "";
-  if (k === "ueberfaellig") return `${schichten(x.liste.length)} · älteste fällig seit ${wannDe(e.faelligAm)} · zuständig: ${wer(f.profil)}`;
+  if (k === "ueberfaellig") return `${schichten(x.liste.length)}${zaehltSchon(x, " · ")} · älteste fällig seit ${wannDe(e.faelligAm)} · zuständig: ${wer(f.profil)}`;
   if (k === "wartet") return `${schichten(x.liste.length)} · nächste Frist ${wannDe(e.faelligAm)}`;
   if (k === "korrektur") return `${schichten(x.liste.length)} · Nachweis abgelehnt · zuständig: ${wer(f.profil)}`;
   return `${schichten(x.liste.length)} · die Quelle ist nicht gelesen, also kein Rot`;
@@ -56,7 +63,7 @@ function fristUnter(k, x, f) {
 function fristInnen(M, nr, offen) {
   const f = M.fristen.find((x) => x.nr === nr); if (!f) return "";
   const da = Object.keys(STAND).filter((k) => f[k].minuten);
-  const Z = da.map((k) => klapp(`g${nr}.${k}`, STAND[k][0], marke(STAND[k][1], std(f[k].minuten)), hinweis(fristUnter(k, f[k], f)) + schichtListe(f[k].liste, (x) => schichtZeile(x.s, `Frist ${wannDe(x.faelligAm)}`, `<em>${esc(std(x.s.stunden * 60))}</em>`)), offen));
+  const Z = da.map((k) => klapp(`g${nr}.${k}`, STAND[k][0], marke(STAND[k][1], std(f[k].minuten)), hinweis(fristUnter(k, f[k], f)) + schichtListe(f[k].liste, (x) => schichtZeile(x.s, (k === "ueberfaellig" && f[k].gezaehlt && f[k].gezaehlt < f[k].minuten ? (x.s.gezaehlt ? "Fehlt oben. " : "Läuft noch. ") : "") + schrittSatz(M.schritt(x.s)) || `Frist ${wannDe(x.faelligAm)}`, `<em>${esc(std(x.s.stunden * 60))}</em>`)), offen));
   return h4("Wartet oder zu spät?") + (Z.length ? Z.join("") : satz("Nichts offen: alles, was fällig war, ist da.")) + hinweis(`Frist: ${f.regel}. Vorher heißt es „wartet“, erst danach „überfällig“.`);
 }
 function fristSumme(M) { return M.fristen.reduce((a, f) => ({ spaet: a.spaet + f.ueberfaellig.minuten, warten: a.warten + f.wartet.minuten }), { spaet: 0, warten: 0 }); }
@@ -77,7 +84,8 @@ const streitListe = (M) => (M.widersprueche.length ? h4("Zwei Quellen, zwei Antw
 const FOLGE = { gilt: ["gut", "sicher"], begrenzt: ["warten", "teils sicher"], wartet: ["ruhig", "noch offen"], ausgesetzt: ["rot", "ruht"], ungueltig: ["warten", "neu lesen"] };
 function vertrauenInnen(M, nr) {
   const v = M.vertrauen[nr - 1], g = M.stand.glieder[nr - 1], [ton, wort] = g.messung.ist == null ? ["ruhig", "keine Aussage"] : FOLGE[v.schluss.folge];
-  const kopf = zeile(g.messung.ist == null ? "Keine Zahl" : `${v.art === "geschaetzt" ? "≈ " : ""}${std(g.messung.ist * 60)}`, [ART_WORT[v.art] || v.art, g.messung.ist == null ? null : v.frischeText, M.stand.fenster.text].filter(Boolean).join(" · "), marke(ton, wort));
+  const f = M.fristen.find((x) => x.nr === nr), nochNicht = g.messung.ist == null && f && f.wartet.minuten > 0 && !f.ueberfaellig.minuten && !v.quellen.some((q) => q.zustand === "nicht gelesen" || q.zustand === "nicht erlaubt");
+  const kopf = nochNicht ? zeile("Noch nicht fällig", `${std(f.wartet.minuten)} warten · Frist ${f.regel}`, marke("warten", "wartet")) : zeile(g.messung.ist == null ? "Keine Zahl" : `${v.art === "geschaetzt" ? "≈ " : ""}${std(g.messung.ist * 60)}`, [ART_WORT[v.art] || v.art, g.messung.ist == null ? null : v.frischeText, M.stand.fenster.text].filter(Boolean).join(" · "), marke(ton, wort));
   return h4("Wie sicher ist die Zahl?") + `<div class="pl-liste">${kopf}${v.quellen.map((q) => quelleZeile(q, M.jetzt)).join("")}</div>` + (nr === 4 ? streitListe(M) : "");
 }
 
@@ -117,4 +125,4 @@ export const STIL = `.vc-fuss{margin:1rem 0;padding:.25rem 1rem 1rem;border:1px 
 .vc .vc-k>summary::-webkit-details-marker{display:none}.vc .vc-k>summary::after{content:"";flex:none;width:.4375rem;height:.4375rem;margin:0 .25rem;border-right:.125rem solid currentColor;border-bottom:.125rem solid currentColor;transform:rotate(45deg)}
 .vc .vc-k[open]>summary::after{transform:rotate(-135deg)}.vc .vc-k>summary>span{flex:1;min-width:0}.vc .vc-k>summary:focus-visible{outline:.125rem solid var(--akzent);outline-offset:.125rem}
 .vc .vc-i{padding:0 0 .75rem}.vc button.pl-z{text-align:left;cursor:pointer}.vc .pl-bau-n{min-width:0;overflow-wrap:anywhere}.vc .pl-bau-n small{display:block;color:var(--tx-muted)}.vc .pl-z>em:not(.vc-st),.vc summary>em:not(.vc-st){font-style:normal;font-variant-numeric:tabular-nums;white-space:nowrap}
-.vc .vc-st{flex:none;max-width:48%;white-space:normal}.vc .vc-st.rot{background:var(--st-gefahr-fl);color:var(--st-gefahr)}`;
+.vc .vc-st{flex:none;max-width:48%;white-space:normal}.ps1215 .pl .vc .pl-z>em.vc-st{border-radius:1rem;padding:.25rem .625rem !important;font-weight:650 !important}.ps1215 .pl .vc .pl-z>em.vc-st.ok{background:var(--st-ok-fl) !important;color:var(--st-ok) !important}.ps1215 .pl .vc .pl-z>em.vc-st.offen{background:var(--st-warn-fl) !important;color:var(--st-warn) !important}.ps1215 .pl .vc .pl-z>em.vc-st.rot,.vc .vc-st.rot{background:var(--st-gefahr-fl) !important;color:var(--st-gefahr) !important}`;

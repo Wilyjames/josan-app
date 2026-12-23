@@ -6,7 +6,7 @@
 //  Ist / Soll · % · Rest et l'écart ne s'affiche que s'il existe (défaut 2), « 22.500,0 h » (défaut 3).
 //  Rien n'est tronqué : le texte replie, l'infobulle répète le chiffre entier.
 // ============================================================
-import { tt } from "../../i18n.js";
+import { tt } from "../../i18n.js"; import { standardSatzText } from "../standardwerte/katalog.js";
 import { euro, prozent } from "../../lib/format.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { useQuery } from "@tanstack/react-query";
@@ -111,6 +111,7 @@ export function PjpKacheln({ projekt, stand, lv, abgerufen, nt, h, verbraucht, o
       <div className="pjp-unter">
         {abgerufen.lv && <span>{tt("Verbraucht laut Plan")}: <b>{ohnePreis ? "—" : euro(verbraucht)}</b></span>}
         {lvAbweichend && <span data-testid="pjp-budgetfeld">{tt("Budget-Feld")}: <b>{euro(budgetFeld)}</b> — {tt("ersetzt durch den LV-Wert")}</span>}
+        {stand.standard && !abgerufen.lv && <span data-anker="projekte.budget.standardwert">{standardSatzText(stand.standard)}</span>}
         {ohnePreis && <span data-anker="projekte.budget.ohne-preis">{tt("Kein Preis hinterlegt — Budgetverbrauch nicht messbar")}</span>}
       </div>
     </div>

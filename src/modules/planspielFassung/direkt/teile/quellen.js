@@ -5,7 +5,8 @@
 //  · leitstandLesen sans le préavis (zwilling_vorwarnung_melden) : `vorwarnungMelden: null`, comme le fait déjà Josan (assistent/wissen) ;
 //  · « Mein Zwilling » par sa lecture pure (zwilling_mein_zwilling_profil_lesen), sans le miroir d'avant (…_spiegeln) : la file telle que l'app l'a laissée.
 import { LEITUNG } from '../rechte.js'
-import { liestAlles } from '../lesesicht.js'
+import { leseMehr, liestAlles } from '../lesesicht.js'
+import { sichtDesPasses } from './rechte.js'
 import { trifft } from '../lauf.js'
 import { direktAn } from '../schalterDirekt.js'
 import { torLaden, kurzSpur } from './woche.js'
@@ -66,6 +67,7 @@ export const teil = {
   nochmal: (r) => (r.QSTAND || []).some((x) => ['fehler', 'langsam', 'offline'].includes(x.grund)),
   // `welle` (wellen.js, première vague) : le Leitstand seul, il porte le plan ; les autres sources gardent leur réponse jusqu'au passage entier, qui suit
   async rechne(K, { geaendert = null, alt = null, welle = false } = {}) {
+    const sicht = sichtDesPasses(K).catch(() => null)   // tombée : rien n'est su, les sources se lisent quand même ; part tout de suite, attendue à la fin : ce que le serveur donne à cette personne
     glockeLesen(K).catch(() => {})   // la cloche ne dépend de rien d'ici ; les maisons l'attendent ensuite
     const [{ quellenLesen }, I, w] = await Promise.all([import('../../../planspiel1215/host/quellen.js'), import('../../../planspiel1215/host/innen.js'), leserOhneSchreiben(K)])
     // après un changement : seulement les sources qui en dépendent, et celles qui n'étaient pas lues ; les autres gardent leur réponse
@@ -89,6 +91,7 @@ export const teil = {
     if (tor.e) QSTAND.push({ quelle: 'bestaetigung', name: 'Bestätigungen der Schichten', zustand: 'nicht_gelesen', grund: 'fehler', gelesenAm: null })
     // la somme de la paie déposée par Baustelle est à la direction seule (AFFECTATION-1223, COORD2) : aux autres profils, les lecteurs des maisons ne la demandent pas
     if (!LEITUNG.includes(K.wer ?? K.profil) && IQ && typeof IQ === 'object') { IQ.ohneLohnSumme = true; if (liestAlles(K.wer ?? K.profil)) IQ.allesLesen = true }   // « alles lesen » : Kosten und Erlös je Projekt ; ohne die Lohnsumme steht dort « Kosten unvollständig »
+    if (IQ && typeof IQ === 'object') { const R = await sicht, mehr = leseMehr(K.wer ?? K.profil); if (R && R.geprueft) IQ.serverSicht = R.sicht; if (mehr.length) IQ.mehrAnsichten = mehr }
     return { Q, ST, I, IQ, QSTAND }
   },
 }

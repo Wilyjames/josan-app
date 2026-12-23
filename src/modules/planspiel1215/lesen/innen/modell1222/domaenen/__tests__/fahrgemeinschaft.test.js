@@ -107,4 +107,13 @@ describe("Fahrgemeinschaft — les trajets et les places", () => {
     expect(ich.objekte.map((o) => o.id)).toEqual(["fahrgemeinschaft:a"]);
     expect(JSON.stringify(ich)).not.toMatch(/Anna|Cora|Dirk/);
   });
+  it("sans Fahrt : la distance de chaque personne, avec son origine, ou ce qui manque (C2-ANSCHLUSS-MITTEL)", () => {
+    const zeilen = (q) => finde(modell({ gelesen: Q({ fahrgemeinschaften: [], ...q }), ...O }), "ohnefahrt:2026-12-23:bs1").bedingungen.map((x) => x.name), wege = [{ ma: "m1", wege: [{ ort: "bs nord", km: 40.27, art: "karte" }] }, { ma: "m2", wege: [{ ort: "BS Nord", km: null, art: null, fehlt: "start" }] }];
+    expect(zeilen({ wege }).join(" | ")).toMatch(/Anna Muster: keine Fahrt eingetragen, 40,3 km einfach, auf der Karte gemessen/); expect(zeilen({ wege }).join(" | ")).toMatch(/Adresse der Person nicht eingetragen/);
+    expect(zeilen({ quellenAm: {} })).toContain("Entfernung zur Baustelle nicht gelesen"); expect(zeilen({}).join()).not.toMatch(/Entfernung/);
+  });
+  it("aucune Fahrt dans l'app : une carte dit quoi faire et ce que cela change", () => {
+    const leer = modell({ gelesen: Q({ fahrgemeinschaften: [] }), ...O }); haeltVertrag(leer); const o = finde(leer, "erfassen:fahrten");
+    expect(o.gesten.map((x) => x.name)).toEqual(["Vorschläge neu berechnen", "Fahrt anlegen"]); expect(finde(modell({ gelesen: Q(), ...O }), "erfassen:fahrten")).toBeUndefined(); expect(finde(modell({ gelesen: Q({ fahrgemeinschaften: [], vorschlaege: null }), ...O }), "erfassen:fahrten")).toBeUndefined();
+  });
 });

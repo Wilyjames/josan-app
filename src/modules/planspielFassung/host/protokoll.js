@@ -3,7 +3,7 @@
 //  Il est écrit par la page : bus reprise/plan-1217, planspiel-direkt-1223/seite/DIREKT-SEITE.md (et direkt-kern.js, buehne-direkt.js).
 //  App → page   { von:'josan-app', art:'stand', gelesen: ISO, quelle:'letzte' | 'direkt', d1?, d2?, d3?, nichtGelesen:[{ was, grund?, stand?: ISO }] }
 //                  un bloc absent = inchangé ; ici chaque bloc part en texte JSON, seulement si son texte a changé
-//               { …, art:'puls', verbunden, netz:'live' | 'minute' | 'weg', laeuft }   ·   { …, art:'autopilot', lesung, mensch }   ·   { …, art:'dran', dran }   ·   { …, art:'wege', wege }
+//               { …, art:'puls', verbunden, netz:'live' | 'minute' | 'weg', laeuft }   ·   { …, art:'autopilot', lesung, mensch }   ·   { …, art:'dran', dran }   ·   { …, art:'wege', wege }   ·   { …, art:'rechte', planspiel:{ lesen, simulieren, einstellen, tief } } (../rechte/)
 //  Page → app   { von:'josan-planspiel', art:'bereit' | 'gezeigt' | 'fehler' | 'zurueck' | 'lesen' }
 //  « Frage an Josan » (../josan/anschluss.js) et « In der App übernehmen » (../geste/) ont leur propre contrat et leur propre oreille.
 // ============================================================

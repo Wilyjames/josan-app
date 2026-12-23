@@ -183,6 +183,7 @@ describe("gesehen in der montierten App (23.12.)", () => {
     expect(e("tausch_offen:t-1").such).toEqual(["antrag:t-1"]); expect(e("tausch_offen:gesamt").such).toEqual([]);
     expect(e("abwesenheit_offen:gesamt")).toMatchObject({ such: ["einsatzleiter-antr-krank-decider"], person: null, wo: null }); expect(e("abwesenheit_offen:gesamt").ziel.pfad).toBe("/antr");
     expect(l.gruppen.find((g) => g.regel === "tausch_offen").such).toEqual(["antrag:t-1", "antrag:t-2"]); expect(zielVon({ regel: "abwesenheit_offen" }, "unterkunft").pfad).toBe("/abwesenheiten");
+    expect(liste([f("kraftstoff_offen", { id: "kraftstoff_offen:gesamt", anzahl: 3 })]).eintraege[0].such).toEqual(["kraftstoff.anfrage.wartet"]);
     const fall = wasLiegtBei({ profil: "verwaltung", jetzt, teile: { FAELLE: [{ id: "antrag-offen", sorte: "Antrag offen", titel: "Abwesenheit ohne Antwort", objekt: "abwesenheit:u-7", person: "P-1 Probe", zustaendig: "verwaltung", zustand: "offen", gesten: [{ name: "Abwesenheit entscheiden", ziel: "/?ort=%2Fabwesenheiten" }] }] } }), x = [...fall.eintraege, ...fall.danach].find((y) => y.id === "antrag-offen"); expect(x).toMatchObject({ such: ["antrag:u-7"], geste: "Abwesenheit entscheiden", ziel: { pfad: "/antr" } });
   });
   it("Geld hat keine Abfahrt: eine Rechnung von heute steht nicht vor einer Zusage für morgen und hat keine Frist heute", () => {
@@ -196,6 +197,9 @@ describe("gesehen in der montierten App (23.12.)", () => {
     const g = r.karten.find((e) => e.teile); expect(g).toMatchObject({ was: "Fehlende Nachweise vor dem Einsatz: 3", kurz: "Fehlende Nachweise: 3", wo: "Musterstadt", person: null, anzahl: 3 }); expect(g.ids).toHaveLength(3); expect(g.spaeter).toHaveLength(3);
     expect(g.teile.map((t) => [t.person, t.dokument])).toEqual([["Alba Test", "Schein A"], ["Alba Test", "Schein C"], ["Zoe Muster", "Schein B"]]); expect(r.karten.filter((e) => !e.teile).map((e) => e.kurz)).toEqual(["Nachweis fehlt: Schein A", "Nachweis fehlt: Schein A"]);
     expect(r.eintraege.every((e) => e.was === "Vor dem Einsatz fehlt ein Pflicht-Nachweis")).toBe(true);
+    // der Name kann eine ärztliche Untersuchung sein: ohne das Recht steht er nirgends
+    const med = [x(1, "Alba Test", "Bahnarzt-Untersuchung"), x(2, null, "Bahnarzt-Untersuchung", null)];
+    for (const p of Object.keys(DROLE_LABEL)) { const t = JSON.stringify(wasLiegtBei({ profil: p, jetzt, teile: { FILES: { [p]: { faelle: med } } } })); expect([p, t.includes("Bahnarzt")]).toEqual([p, ["master", "chefin", "verwaltung"].includes(p)]); }
   });
   it("vorn steht zuerst, was die Person selbst trägt", () => { const r = liste([f("pflicht_vor_einsatz", { schwere: "rot", tag: "2030-01-09" }), f("tausch_offen")]); expect(r.eintraege[0].regel).toBe("pflicht_vor_einsatz"); expect(r.vorn.map((e) => e.regel)).toEqual(["tausch_offen", "pflicht_vor_einsatz"]); });
   it("wer heute vertreten wird, liest es, statt eine leere Liste für „nichts zu tun“ zu halten", () => {

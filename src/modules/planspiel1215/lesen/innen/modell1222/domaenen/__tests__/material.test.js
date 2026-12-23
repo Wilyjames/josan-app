@@ -1,14 +1,14 @@
 // C2-PS-INNEN-W2 · 22.12.2026 — banc du modèle « Material » (données inventées).
 import { describe, it, expect } from "vitest";
 import { modell, standVon, menge, RADAR_TAGE, MIETE_TAGE } from "../material.js";
-import { artikelStand, mengeZahl, offeneRueckgaben, RADAR_TAGE as APP_RADAR } from "../../../../../../material/logic.js";
+import { artikelStand, mengeZahl, offeneRueckgaben, RADAR_TAGE as APP_RADAR, lagerInventar } from "../../../../../../material/logic.js";
 import { MIETE_WARN_TAGE, mieteHinweise } from "../../../../../../material/miete.js";
 import { haeltVertrag, reineQuelle, finde, gesten } from "./_vertragW2.js";
 
 const HEUTE = "2026-12-22", JETZT = new Date("2026-12-22T11:00:00Z");
 const O = { heute: HEUTE, rechte: ["material", "matverfolgung", "psakleidung"], profil: "material" };
 const bw = (id, artikelId, typ, m, x = {}) => ({ id, artikelId, typ, menge: m, baustelle: "BS Nord", empfaenger: "Anna Muster", empfaengerId: "m1", ts: "2026-12-20T08:00:00Z", ...x });
-const inv = [{ id: "a1", name: "Warnanlage", einheit: "Stück", bestand: 10, mindest: 3, preis: 987 }, { id: "a2", name: "Leitkegel", einheit: "Stück", bestand: 2, mindest: 20 }, { id: "a3", name: "Lampe", bestand: 5, mindest: 1 }];
+const inv = [{ id: "a1", name: "Warnanlage", einheit: "Stück", bestand: 10, mindest: 3, preis: 45.5 }, { id: "a2", name: "Leitkegel", einheit: "Stück", bestand: 2, mindest: 20 }, { id: "a3", name: "Lampe", bestand: 5, mindest: 1 }];
 const Q = (x = {}, q = {}) => ({
   uebersicht: { inventar: inv, bewegungen: [], rueckgaben: [], nichtErhalten: [], miete: [], verlustMeldungenMa: [], verlustMeldungenMaEntscheid: [], ...x },
   bedarf: [], schichten: [{ ma: "m1", datum: "2026-12-23", baustelle: "bs1", von: "07:00", bis: "15:00" }], verwaltung: { psaArtikel: [], psaBestellungen: [] },
@@ -27,6 +27,10 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     expect(lager.gesten.map((g) => g.name)).toEqual(["Ausgabe buchen"]);
     const fehlt = finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8, { baustelle: "BS Süd" })] }, { bedarf: [b("a1", 5)] }), "bedarf:bs1|a1");
     expect(fehlt).toMatchObject({ stufe: "bedarf", zustand: "blockiert" }); expect(fehlt.grund).toBe("Es fehlen 3 Stück: 5 gebraucht, 0 auf der Baustelle, 2 frei im Lager. Auf BS Süd sind 8 Stück mehr, als der Wochenplan dort braucht.");
+  });
+  it("Mindestbestand : c'est le disponible qui compte, comme dans le module Material, pas tout ce que la maison possède", () => {
+    expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 8)] }), "artikel:a1")).toMatchObject({ stufe: "beschaffen", zustand: "offen", grund: "Nur 2 Stück frei im Lager, mindestens 3 sollen es sein." });
+    expect(m({ bewegungen: [bw("b", "a1", "ausgabe", 7)] }).objekte.some((o) => o.id === "artikel:a1" && (o.stufe === "beschaffen" || o.zustand === "offen"))).toBe(false);
   });
   it("deux Baustellen ne se partagent pas deux fois le même Lager : la première date est servie", () => {
     const r = m({}, { bedarf: [b("a1", 7, { baustelle: "bs2", datum: "2026-12-24" }), b("a1", 6)] });
@@ -55,9 +59,23 @@ describe("Material — l'endroit où il est, l'endroit où il manque", () => {
     }
     expect(finde(m({ bewegungen: [bw("b", "a1", "ausgabe", 2, { ts: "2026-12-01T08:00:00Z" })] }), "draussen:a1:bs nord").gesten.map((g) => g.name)).toEqual(["Rückgabe buchen", "Auf andere Baustelle umbuchen", "Verlust oder Schaden buchen"]);
   });
-  it("sous le seuil : un objet ; les articles tranquilles : un seul objet pour tous", () => {
-    const r = m();
-    expect(finde(r, "artikel:a2")).toMatchObject({ zustand: "offen", stufe: "beschaffen" }); expect(finde(r, "artikel-ruhig").name).toBe("2 weitere Artikel im Lager"); expect(r.objekte).toHaveLength(2);
+  it("chaque article a sa carte : combien au Lager, combien sur quelle Baustelle", () => {
+    const r = m({ bewegungen: [bw("x", "a1", "ausgabe", 4, { baustelle: "BS Süd" })] });
+    for (const a of inv) expect(finde(r, `artikel:${a.id}`), a.id).toBeDefined();
+    const o = finde(r, "artikel:a1"), s = standVon(inv[0], [bw("x", "a1", "ausgabe", 4, { baustelle: "BS Süd" })]);
+    expect(o.bedingungen.map((x) => x.name)).toEqual(expect.arrayContaining([`${s.imLager} Stück im Lager, 4 auf Baustellen`, "4 Stück auf BS Süd"]));
+    expect(finde(m(), "artikel:a2")).toMatchObject({ zustand: "offen", stufe: "beschaffen" });
+  });
+  it("le seuil se compare à ce qui est libre au Lager, comme dans l'app ; un seuil absent se dit", () => {
+    const a = { id: "s", name: "Leuchte", bestand: 10, einheit: "Stück" }, raus = [bw("x", "s", "ausgabe", 6)];
+    for (const [mindest, bews] of [[5, raus], [4, raus], [10, []], [5, []]]) {
+      const app = lagerInventar([{ ...a, mindest }], null, { bewegungen: bews })[0], o = finde(m({ inventar: [{ ...a, mindest }], bewegungen: bews }), "artikel:s");
+      expect(o.stufe === "beschaffen", `${mindest}/${bews.length}`).toBe(app.unterMindest);
+    }
+    expect(finde(m({ inventar: [{ ...a, mindest: 5 }], bewegungen: raus }), "artikel:s").grund).toBe("Nur 4 Stück frei im Lager, mindestens 5 sollen es sein.");
+    const ohne = m({ inventar: [a] }), o = finde(ohne, "artikel:s");
+    expect(o).toMatchObject({ zustand: "ok", stufe: "lager" }); expect(o.bedingungen[0].name).toBe("Mindestbestand nicht eingetragen"); expect(gesten(o)).toContain("material.inventarFeld");
+    expect(ohne.achse.stufen.find((x) => x.id === "beschaffen").leer).toBe("Für keinen Artikel ist ein Mindestbestand eingetragen.");
   });
   it("remise : attend une réponse seulement pour un dépôt sans réponse ; gestes selon la réponse", () => {
     const u = (x) => finde(m({ bewegungen: [bw("u", "a1", "ausgabe", 2, { ts: "2026-12-21T08:00:00Z", ...x })] }), "uebergabe:u");
@@ -106,5 +124,21 @@ describe("Material — une pièce à numéro jamais retirée deux fois (concept 
       [nr("1", "ausgabe", "BS Nord", "2026-12-18", { storniert: true }), nr("2", "ausgabe", "BS Süd", "2026-12-20")], [nr("1", "ausgabe", "BS Nord", "2026-12-18", { fehlgeschlagen: true }), nr("2", "ausgabe", "BS Süd", "2026-12-20")],
       [nr("1", "ausgabe", "BS Nord", "2026-12-18"), nr("2", "ausgabe", "BS Süd", "2026-12-20", { einheitNr: 8 })], [bw("1", "a1", "ausgabe", 1), bw("2", "a1", "ausgabe", 1)]])
       expect(m({ bewegungen: bews }).objekte.filter((o) => o.id.startsWith("stueckdoppelt:"))).toEqual([]);
+  });
+  describe("ce que l'écran Material sait de plus (C2-ANSCHLUSS-MITTEL)", () => {
+    const text = (r, id) => finde(r, id).bedingungen.map((x) => x.name);
+    const bews = [bw("b1", "a1", "ausgabe", 4, { ts: "2026-12-10T08:00:00Z" }), bw("b2", "a1", "rueckgabe", 1, { ts: "2026-12-19T08:00:00Z" }), bw("b3", "a1", "ausgabe", 9, { ts: "2026-12-21T08:00:00Z", storniert: true })];
+    it("dernier mouvement, prix, semaines suivantes ; ce qui manque se dit", () => {
+      const r = m({ bewegungen: bews }, { bedarf: [b("a1", 2), b("a1", 3, { datum: "2026-12-30" }), b("a1", 4, { datum: "2026-12-30", kasten: 1 }), b("a1", 1, { datum: "2027-01-04", baustelle: "bs2" })] });
+      const t = text(r, "artikel:a1"); expect(t).toEqual(expect.arrayContaining(["Zuletzt am 19.12.2026: 1 Stück zurückgegeben von Anna Muster, von BS Nord", "Nach dieser Woche eingeplant: bis zu 7 Stück an einem Tag, zuerst am 30.12.2026 für BS Nord"])); expect(t.find((x) => /^Preis/.test(x))).toMatch(/^Preis: 45,50\s€ je Stück$/);
+      expect(text(r, "artikel:a2")).toEqual(expect.arrayContaining(["Noch keine Bewegung gebucht", "Nach dieser Woche nichts eingeplant", "Preis nicht eingetragen"]));
+      const zu = m({ bewegungen: bews }, {}, { rechte: ["matverfolgung"] }); expect(text(zu, "artikel:a1")).toContain("Preis: für dein Profil nicht freigegeben"); expect(JSON.stringify(zu)).not.toContain("45,50");
+    });
+    it("le QR-Code des Baustellen : qui l'a, qui ne l'a pas ; jamais le jeton", () => {
+      const qr = { "bs nord": { baustelle: "BS Nord", token: "GEHEIM1234", erzeugtAm: "2026-12-01T08:00:00Z", alt: ["GEHEIMALT"] } };
+      const r = m({ baustellenQr: qr }, { bedarf: [b("a1", 1), b("a1", 1, { baustelle: "bs2" })] }), o = finde(r, "bestand:baustellenqr");
+      expect(o.bedingungen.map((x) => x.name)).toEqual(["BS Nord: QR-Code erstellt am 01.12.2026", "BS Süd: noch kein QR-Code"]); expect(o.fuenf.fehlt).toBe("Der QR-Code für BS Süd."); expect(JSON.stringify(r)).not.toContain("GEHEIM");
+      expect(finde(m({ baustellenQr: {} }), "bestand:baustellenqr")).toBeUndefined();
+    });
   });
 });

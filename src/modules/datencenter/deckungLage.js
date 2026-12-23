@@ -47,8 +47,8 @@ import { pflichtId } from "../../lib/pflichten/registre.js";
 import { geplanteSchicht } from "../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../lib/weekEinsaetzeCache.js"; import { wocheBeruehrt } from "../../lib/start1223/istWoche.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
 import { dayDate, isoDay, revDate } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
-import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js";
-import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js";
+import { dokumentRegel, funktionenVon } from "../verwaltung/logic.js"; import { mitStandardFunktion } from "../../lib/funktionen.js"; import { funktionsSchluessel } from "../verwaltung/logic.js"; import { strengFuer } from "../verwaltung/plansperreFunktion.js"; import { plansperreHauptAn } from "../verwaltung/plansperreHaupt1223.js";
+import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js"; import { dossierGelesen } from "../verwaltung/dossierGelesen.js";
 
 /** Les résultats qui ouvrent un fait AVANT une vacation. Les mêmes que S1
  *  (`OEFFNET_ENTSCHEIDUNG` : manquant, échu, refusé ou en conflit), traduits
@@ -159,7 +159,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   const fenster = fensterVon(jetzt, horizontTage);
   const fehlendeQuellen = [];
   const vwLesbar = !!verwaltung && typeof verwaltung === "object"
-    && Array.isArray(verwaltung.maDokumente) && Array.isArray(verwaltung.dokumentTypen);
+    && Array.isArray(verwaltung.maDokumente) && Array.isArray(verwaltung.dokumentTypen) && dossierGelesen(verwaltung);
   if (!vwLesbar) fehlendeQuellen.push("state:verwaltung");
   if (!Array.isArray(weeks)) fehlendeQuellen.push("weeks");
   if (!Array.isArray(mitarbeiter)) fehlendeQuellen.push("app:stammdaten");
@@ -177,6 +177,7 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   const jeFall = new Map();
   const jePruefung = new Map();   // EXT-10b : pièce présente, non contrôlée — porte fermée, aucun cas
   let ohnePerson = 0;
+  const hauptAn = plansperreHauptAn();   // 23.12.2026 : éteint, aucun papier ne ferme
   for (const e of einsaetze) {
     const p = personVon(e, mitarbeiter);
     if (!p) { ohnePerson += 1; continue; }
@@ -184,7 +185,8 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
       regime, autoritaet: katalog.anforderungen.find((a) => a.familie === "dokument")
         ? katalog.anforderungen.find((a) => a.familie === "dokument").autoritaet : null,
       ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: einsatzFunktionen(e, p.ma, verwaltung.maFunktionen), zugriff });
-    for (const r of d.ergebnisse) {
+    for (const roh of d.ergebnisse) {
+      const r = wieDieTuer(roh, hauptAn, verwaltung.dokumentTypen, e, p, verwaltung.maFunktionen);
       if (!r.nichtAnwendbar && r.ergebnis === DECKUNG.PRUEFUNG && r.blockierend === true) {
         const code = r.anforderung.code, key = `${p.id}|${code}`;
         if (!jePruefung.has(key)) jePruefung.set(key, { maId: p.id, person: p.name, code,
@@ -264,12 +266,22 @@ export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, we
   };
 }
 
+/** 23.12.2026 (ordre du Chef : ohne Sperre kein Blockieren) — `blockierend` dit ce que la porte du plan dit : jamais quand
+ *  l'interrupteur général est éteint ; un papier absent aussi quand la case de la fonction est « sperrt auch wenn fehlt ». */
+function wieDieTuer(r, hauptAn, typen, e, p, maFunktionen) {
+  if (!hauptAn) return r.blockierend === true ? { ...r, blockierend: false } : r;
+  if (r.ergebnis !== DECKUNG.FEHLT || r.blockierend === true || r.nichtAnwendbar) return r;
+  const typ = typen.find((t) => t && String(t.id || t.name) === r.anforderung.code);
+  return strengFuer(typ, funktionsSchluessel(einsatzFunktionen(e, p.ma, maFunktionen))).length ? { ...r, blockierend: true } : r;
+}
+
 /** LA SOURCE `pflichtVorEinsatz` DE LA FILE. `undefined` quand la lage n'a
  *  pas été mesurée : la fabrique du monde (`weltFuerKoordination`) n'écrit
  *  alors pas la source, et la file dit « nicht gemessen », jamais zéro. */
 export function pflichtVorEinsatzAusLage(lage) {
   if (!lage || !Array.isArray(lage.faelle)) return undefined;
-  return lage.faelle.map((f) => ({
+  // 23.12.2026 : un cas rouge seulement si une Sperre activée ferme ; le reste est un rappel (`nachweisErinnerungenAusLage`).
+  return lage.faelle.filter((f) => f.blockierend === true).map((f) => ({
     id: f.id,
     title: f.bezeichnung || f.person,   // 11.11 (parcours 066 F2) : la carte nomme SA pièce — `objektLesen` prend le premier de title·baustelle·name·titel ; la personne reste dans `person`
     person: f.person,
@@ -311,8 +323,36 @@ export function pflichtVorEinsatzAusLage(lage) {
 export function pflichtVorEinsatzFuerSchale({ verwaltung = null, stammdaten = null, weeks = null, mitarbeiter, jetzt = new Date() } = {}) {
   const ma = mitarbeiter !== undefined ? mitarbeiter
     : (stammdaten && Array.isArray(stammdaten.mitarbeiter) ? stammdaten.mitarbeiter : null);
-  return pflichtVorEinsatzAusLage(personenDeckungsLage({ verwaltung, mitarbeiter: ma,
+  return pflichtVorEinsatzAusLage(lageGemerkt({ verwaltung, mitarbeiter: ma,
     weeks: Array.isArray(weeks) ? weeks : null, stammdaten: stammdaten || null, jetzt }));
+}
+
+/** Les deux sources de la coque lisent la MÊME lage : calculée une fois tant que rien n'a changé (une seule case). */
+let gemerkt = null;
+function lageGemerkt(a) {
+  const v = a.verwaltung || {};
+  const k = [v.maDokumente, v.dokumentTypen, v.maFunktionen, a.mitarbeiter, a.weeks, a.stammdaten, isoDay(a.jetzt), readFromKarte(), plansperreHauptAn()];
+  if (!gemerkt || gemerkt.k.some((x, i) => x !== k[i])) gemerkt = { k, lage: personenDeckungsLage(a) };
+  return gemerkt.lage;
+}
+
+/** Les papiers qui manquent avant une Schicht SANS qu'une Sperre activée ferme : des rappels, dans la forme de la source
+ *  `nachweisLaeuftAb` (la règle orange). Un papier échu n'y vient que si l'interrupteur général est éteint. */
+export function nachweisErinnerungenAusLage(lage) {
+  if (!lage || !Array.isArray(lage.faelle)) return [];
+  return lage.faelle.filter((f) => f.blockierend !== true).map((f) => ({
+    id: f.id, title: f.bezeichnung || f.person, person: f.person, baustelle: f.ersteSchicht.baustelle,
+    tag: f.ersteSchicht.tag, frist: f.ersteSchicht.tag || "", stand: f.ergebnis === DECKUNG.ABGELAUFEN ? DECKUNG.ABGELAUFEN : DECKUNG.FEHLT, grund: DECKUNG_SATZ[f.ergebnis],
+    betroffen: f.schichten.map((s) => ({ tag: s.tag, baustelle: s.baustelle, funktion: s.funktion, person: f.person })),
+  }));
+}
+
+/** La source `nachweisLaeuftAb` avec ces rappels. Non lue (`undefined`) : elle le reste. */
+export function mitNachweisErinnerungen(quelle, { verwaltung = null, stammdaten = null, weeks = null, mitarbeiter, jetzt = new Date() } = {}) {
+  if (!Array.isArray(quelle)) return quelle;
+  const ma = mitarbeiter !== undefined ? mitarbeiter : (stammdaten && Array.isArray(stammdaten.mitarbeiter) ? stammdaten.mitarbeiter : null);
+  const mehr = nachweisErinnerungenAusLage(lageGemerkt({ verwaltung, mitarbeiter: ma, weeks: Array.isArray(weeks) ? weeks : null, stammdaten: stammdaten || null, jetzt }));
+  return mehr.length ? [...quelle, ...mehr] : quelle;
 }
 
 /** LE RADAR « NICHT PLANBAR » POUR AUJOURD'HUI, lu dans la même lage : les
@@ -339,3 +379,4 @@ export function radarAusLage(lage) {
   }
   return heute.size;
 }
+import { readFromKarte } from "../../lib/schalterKarte.js";   // en bas : aucune ligne décalée

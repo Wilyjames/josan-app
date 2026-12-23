@@ -136,6 +136,12 @@ export function schichtenSerieAn() {
  * matériel laissé en place. Une clé à part, ÉTEINTE par défaut : éteinte, seules les saisies du
  * dossier comptent, comme avant.
  */
+export const SCHALTER_REGELN_WIRKEN = "fix:hausregeln_wirken_1223";
+/** C2-EINSTELLEN (23.12.2026) : chaque règle de la maison agit, ou l'écran dit qu'elle n'agit pas. Éteinte par défaut. */
+export function hausregelnWirkenAn() {
+  try { return projektierungModulAn() && schalterAn(SCHALTER_REGELN_WIRKEN) === true; } catch { return false; }
+}
+
 export const SCHALTER_MATERIAL_HAUS = "projektierung:material_hausregeln";
 export function materialHausregelnAn() {
   try { return projektierungModulAn() && schalterAn(SCHALTER_MATERIAL_HAUS) === true; } catch { return false; }

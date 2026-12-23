@@ -170,7 +170,7 @@ function zeitenFaeden(d, { sicht }) {
   for (const e of liste(d.ohneIst)) out.push(faden({ id: `ist:${e.id || e.datum}`, bereich: "zeiten", titel: "Ist-Zeit fehlt",
     detail: [datumDe(e.datum), txt(e.baustelle)].filter(Boolean).join(" · "), zustand: "noch nicht erfasst", ton: "orange",
     am: e.sakra ? "buero" : "ma", wer: e.sakra ? WER.sakra : WER.ma, seit: e.datum,
-    geste: { text: sicht === "ma" ? "Ist-Zeit eintragen" : "Stunden ansehen", ziel: ziel(sicht, "plan", "plan") } }));
+    geste: { text: sicht === "ma" ? "Ist-Zeit eintragen" : "Stunden ansehen", ziel: sicht === "ma" && e.schicht ? { tab: "plan", schicht: e.schicht } : ziel(sicht, "plan", "plan") } }));
   for (const a of liste(d.meldungen)) {
     const st = txt(a.status);
     const reklam = a.typ === "reklamation";

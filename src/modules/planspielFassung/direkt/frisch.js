@@ -40,6 +40,15 @@ export function zeugeNeu({ liste = leseFehlerListe, auf = aufLeseFehler, sitzung
     },
   }
 }
+/**
+ * Les clés de ces Teile dont une erreur d'AVANT `seit` reste au registre, bien qu'ils viennent d'être calculés : leur lecteur ne l'efface pas (state:dokumente se lit par sa
+ * propre liste, pas par `sGet`). Les maisons, elles, demandent ce registre et diraient encore « nicht gelesen » longtemps après le retour. dauerlauf.js les fait relire.
+ */
+export const liegenGeblieben = (teile, seit, liste = leseFehlerListe) => liste().filter((f) => f.am < seit && teile.some((t) => schluesselVon(t).namen.some((n) => deckt(n, f.key)))).map((f) => f.key).sort()
+/** Une lecture de l'app par clé : réussie, elle efface l'erreur ; tombée, l'erreur reste, et elle est redemandée au délai ordinaire. Au plus `ms`. */
+export async function nachlesenLassen(keys, { lies = async (k) => (await import('../../../lib/storage.js')).sGet(k, null), ms = 8000 } = {}) {
+  let uhr; await Promise.race([Promise.all(keys.filter((k) => !k.endsWith('*')).map((k) => Promise.resolve().then(() => lies(k)).catch(() => null))), new Promise((r) => { uhr = setTimeout(r, ms) })]); clearTimeout(uhr)
+}
 /** L'échec d'un Teil dont une lecture n'a rendu que la copie. Le texte commence comme une coupure : la page dit « keine Antwort vom Server ». */
 export function kopieFehler(keys) {
   const e = new Error(keys[0] === '*' ? '401: die Anmeldung ist abgelaufen (jwt), nur die Kopie des Geräts' : `Failed to fetch: nur die Kopie des Geräts (${keys.slice(0, 4).join(', ')}${keys.length > 4 ? ` und ${keys.length - 4} weitere` : ''})`)
