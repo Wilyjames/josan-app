@@ -1,7 +1,7 @@
 // NETZV : quelle fonction n'a ni titulaire ni remplaçant, jour par jour (script d'origine : f/p15.js).
 export const teil = {
   name: 'netzv', braucht: ['Q'], liefert: ['NETZV'],
-  tabellen: ['tagesbericht_fenster', 'tagesbericht_zuordnung', 'tagesbericht_funktionen', 'profiles'],
+  tabellen: ['tagesbericht_fenster', 'tagesbericht_zuordnungen', 'tagesbericht_funktionen', 'profiles'],
   async rechne(K) {
     const wo = Object.entries(K.Q).find(([, v]) => v && typeof v === 'object' && Array.isArray(v.funktionen) && v.funktionen[0] && v.funktionen[0].ohne_vertretung)
     const { data, error } = await K.sb.rpc('netz_zwilling_verlauf', { p_tage: wo ? wo[1].tage : 30 })
