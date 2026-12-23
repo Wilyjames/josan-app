@@ -137,7 +137,7 @@ export const LOHN = {
       return satz(`${x.f.person ? `${x.f.person}, ` : ""}${L.wort}: ${n ? zahlWort(n, "Beleg fehlt", "Belege fehlen") : "Es fehlt kein Beleg"} für die Abrechnung.`, [
         ...(lnZahl ? [{ text: `${zahlWort(lnZahl, "Leistungsnachweis", "Leistungsnachweise")}, fehlend oder noch nicht angenommen`, ziel: { view: "ln" } }] : []),
         ...(tank || []).map((a) => ({ text: `Tankbeleg: ${txt(a.name)}, ${datum(a.schichtInfo.datum)}`, ziel: { view: "fuel" } })),
-        ...(au ? [{ text: `${zahlWort(au, "Bescheinigung", "Bescheinigungen")} zu einer Abwesenheit`, ziel: { view: "antraege" } }] : []),
+        ...(au ? [{ text: `${zahlWort(au, "Bescheinigung", "Bescheinigungen")} zu einer Abwesenheit`, ziel: { view: "antr" } }] : []),
       ], { ziel: LOHNZ, grenze: `${tank ? "" : "Die Tankbelege konnte ich nicht lesen. "}${x.f.person ? "Leistungsnachweise gehören zur Schicht, nicht zu einer Person. Papiere zu Abwesenheiten sind hier nicht mitgezählt. " : ""}Gezählt ist der Monat im geladenen Plan.` });
     },
   },
