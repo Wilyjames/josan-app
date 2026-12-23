@@ -60,7 +60,8 @@ export function zielVon(f, profil) {
   const m = /^(\d{2})\.(\d{2})[-.].*?(\d{2})_(\d+)_\d+_\d+$/.exec(s(f.sid)), tag = isoTag(f.tag);
   let pfad = `/${view}`;
   if (view === "plan" && m && tag) { const d = new Date(`${tag}T12:00:00`); pfad = `/plan/kw${isoWeek(d)}-${isoJahr(d)}/kasten-${m[4]}`; }
-  return { view, anker: f.anker || ENTSCHEIDUNG_ANKER[f.regel] || null, reiter: reiterFuer(f.regel), pfad };
+  const reiter = reiterFuer(f.regel);
+  return { view, anker: f.anker || ENTSCHEIDUNG_ANKER[f.regel] || null, reiter, ...(view === "ln" && reiter ? { unteransicht: reiter } : {}), pfad };
 }
 /** L'adresse d'un geste du Planspiel (« /?ort=%2Ffzzuord ») → la même forme. */
 export function zielAusGeste(g) {
