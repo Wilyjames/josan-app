@@ -62,11 +62,11 @@ describe("Message sans réseau, dernière lecture tombée", () => {
     ls.clear(); online(true); await legen("state:msgs", [NACHRICHT("x1", "m-1", "Hallo"), NACHRICHT("x2", "m-2", "Fremd")]);
     const S = await tab();
     const alt = await S.sGet("state:msgs", []); expect(alt.map((m) => m.id)).toEqual(["x1"]);
-    online(false);
     const rpc = (await import("../../supabase.js")).supabase;
     const rpcAlt = rpc.rpc, fromAlt = rpc.from; const tot = () => { const p = Promise.resolve({ data: null, error: { message: "TypeError: Failed to fetch", code: "" }, status: 0 }); const k = new Proxy(p, { get: (z, n) => (n === "then" || n === "catch" || n === "finally" ? z[n].bind(z) : () => k) }); return k; };
     rpc.rpc = tot; rpc.from = tot;
-    await S.sGet("state:msgs", []);                              // la relecture tombe
+    await S.sGet("state:msgs", []);                              // la relecture est en route quand le tunnel commence : elle tombe
+    online(false);
     await S.sSet("state:msgs", [...alt, NACHRICHT("x9", "m-1", "Aus dem Tunnel")]);   // avant : « Kollision », jetée à l'écran
     expect(S.ausstehendeSchreibungen().map((x) => [x.key, x.grund])).toEqual([["state:msgs", "netz"]]);
     rpc.rpc = rpcAlt; rpc.from = fromAlt; online(true);
