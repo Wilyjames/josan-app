@@ -1,0 +1,20 @@
+// PLANSPIEL-FASSUNG · HÔTE — LA PORTE : clé AN et direction, l'onglet « Planspiel » de « Mein Zwilling » ouvre la nouvelle page en plein cadre.
+//  AUS (défaut) ou autre profil : le composant d'hier, le même élément, rien de chargé. PlanspielTor.jsx (épinglé) n'est pas touché :
+//  le clic sur son onglet est pris au passage. Fermer rend « Mein Zwilling », où l'on était.
+import { lazy, Suspense, useState } from 'react'
+import { verlaufAkteur } from '../../../lib/verlauf.js'
+import { fassungDirektAn, darfFassung } from './schalter.js'
+export const FassungHost = lazy(() => import('./Host.jsx'))
+const KNOPF = '[data-geste="planspiel-reiter-planspiel"]'
+export function mitFassung(Inner, { an = fassungDirektAn, darf = darfFassung, akteur = verlaufAkteur, Host = FassungHost } = {}) {
+  function Offen({ profil, ...props }) {
+    const [offen, setOffen] = useState(false)
+    const klick = (e) => { if (!e.target.closest || !e.target.closest(KNOPF)) return; e.preventDefault(); e.stopPropagation(); setOffen(true) }
+    return <><div style={{ display: 'contents' }} onClickCapture={klick}><Inner {...props} /></div>{offen ? <Suspense fallback={null}><Host profil={profil} onZu={() => setOffen(false)} /></Suspense> : null}</>
+  }
+  return function MeinZwillingMitFassung(props) {
+    if (!an() || (props && props.eingebettet)) return <Inner {...props} />
+    let profil = null; try { profil = akteur().drole } catch { profil = null }
+    return darf(profil) ? <Offen {...props} profil={profil} /> : <Inner {...props} />
+  }
+}

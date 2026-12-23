@@ -296,7 +296,7 @@ self.addEventListener("activate", (e) => e.waitUntil((async () => {
 // « Impressum » et « App installieren » (liens du pied de l'écran de connexion, même onglet) sont des fichiers
 // HTML à eux : copiés là, ils remplaçaient l'app hors ligne jusqu'au retour du réseau. Liste = les .html de
 // public/ (banc src/__tests__/zero-pr-off-f-01/eigene-seiten-liste.test.js : elle suit le dossier).
-const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/download", "/download/", "/download/index.html"]);
+const EIGENE_SEITEN = new Set(["/datenschutz", "/datenschutz.html", "/impressum", "/impressum.html", "/download", "/download/", "/download/index.html", "/planspiel-fassung/", "/planspiel-fassung/index.html"]);
 
 // Savoir de quel build vient le Service Worker actif — utile le jour où un
 // poste se comporte autrement que les autres. `postMessage("build?")`.
@@ -444,6 +444,9 @@ self.addEventListener("fetch", (e) => {
   let url;
   try { url = new URL(req.url); } catch { return; }
   if (url.origin !== self.location.origin) return; // laisse passer Supabase & co.
+  // 23.12.2026 (Planspiel-Fassung) : cette page a ses propres fichiers à empreinte et vit dans un cadre de l'app. Jamais rangée comme coquille
+  // (elle remplacerait l'app hors ligne), jamais remplacée par elle en réseau lent (l'app s'ouvrirait dans son propre cadre).
+  if (url.pathname.startsWith("/planspiel-fassung/")) return;
   sahGleicheHerkunft = true;   // n-1 : la page parle à ce worker, le repli d'`activate` n'a plus à pousser
   // 04.11. : la Versionswache (src/lib/versionsWache.js) demande la page du
   // serveur, jamais une copie. 06.11 (notif-bout-en-bout P7) : ce garde était

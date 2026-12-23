@@ -103,3 +103,12 @@
 
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# 23.12.2026 · LE PLANSPIEL VIT DANS UN CADRE DE L'APP (src/modules/planspielFassung/host). Ce seul chemin se laisse encadrer, et par
+#  NOUS seulement : frame-ancestors 'self' (tout le reste garde 'none' et DENY). « ! » retire l'en-tête du bloc /* (sinon Cloudflare
+#  joint les deux et la plus sévère gagne). La page n'appelle aucun serveur : connect-src 'self', aucune empreinte de script en ligne.
+/planspiel-fassung/*
+  ! Content-Security-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+  X-Frame-Options: SAMEORIGIN
