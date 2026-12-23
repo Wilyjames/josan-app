@@ -1,6 +1,6 @@
 # A2-TERRAIN : Durchführung, Zeiten, Tagesbericht, Checkliste, QM, Arbeitsunfall (23.12.2026)
 
-**21 défauts trouvés chez moi, 17 corrigés en 4 lots, 4 restants. 10 signalés à d’autres. Le bloc n'est pas fini : la liste « Pas encore regardé » est en bas.**
+**25 défauts trouvés chez moi, 21 corrigés en 5 lots, 4 restants. 10 signalés à d’autres. Le bloc n'est pas fini : la liste « Pas encore regardé » est en bas.**
 
 Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clés de la production), base 3ad4ba9ac80. « Rouge avant » = le test échoue sur cette base et passe sur `c4/app-a2-terrain-1223`. Images : `compte4/captures/a2/`. Aucun calcul de paie touché.
 
@@ -27,6 +27,10 @@ Mesures : app montée sur le banc `planspiel-abnahme-1222` (monde inventé, clé
 | 19 | QM : l'âge des Urlaube est « — » pour le profil QM ; la direction voit 176 | Vu | Cause pas prouvée | RESTE |
 | 20 | Audit-Kennzahlen : presque tout « nicht gemessen », et « 0 von 0 » | Vu | | RESTE |
 | 21 | Unfall : la Baustelle est à taper à la main alors que la Schicht du jour est connue | Vu | Proposer celle du jour (nouveau comportement, donc une clé) | RESTE |
+| 22 | Sakra à 360, « mein Team » : trois phrases de bureau en tête | Vu (signalé par MA-2) ; rouge avant | Retirées pour lui ; le bureau les garde | FAIT, lot 5 |
+| 23 | Trois listes déroulantes pour trois personnes | Vu ; rouge avant | Cachées sous 6 personnes, pour lui seulement | FAIT, lot 5 |
+| 24 | « Vor dem Abschluss zu erfassen 3 » pendant la Schicht | Vu ; rouge avant | « Nach der Schicht zu erfassen » ; le compte ne change pas | FAIT, lot 5 |
+| 25 | « Uhrzeit wähl… » coupé | Vu ; rouge avant | « von » et « bis » | FAIT, lot 5 |
 
 **Vérifié, et juste :** déclarer un Arbeitsunfall au téléphone jusqu'au Verbandbuch de la Verwaltung, avec l'alerte BG. Präsenz : « anwesend », « abwesend » avec motif obligatoire, garde à la clôture, une Ist changée passe la carte en « Abweichung gemeldet · +1:30 ». Tagesbericht : Tag, KW, Monat, Jahr, « Tag fertig ». QM : Ursachen et Sofortmaßnahme s'enregistrent.
 
