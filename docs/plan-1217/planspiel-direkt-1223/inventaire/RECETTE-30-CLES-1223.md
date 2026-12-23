@@ -20,3 +20,22 @@ App montée sur **24503a60c15**, monde inventé, clés de production du registre
 **La navigation ne change pas** : 31 vues, 215 menus avec leurs onglets. Une différence est apparue (Qualitätsmanagement ouvrait /abweichungen, Fuhrpark ouvrait /fzfuehrerschein). Elle ne vient PAS des clés : ces deux menus s'ouvrent là où leur pastille compte quelque chose, et le banc éteint n'avait pas encore reçu les mêmes faits. Avec les mêmes faits, clés éteintes, ils s'ouvrent au même endroit.
 
 **Pas vu** : le Verbandbuch chez Lohn (l'onglet « Büro » n'est pas à l'écran avec les clés d'aujourd'hui) ; un vrai téléphone ; l'app de test. Les six clés étaient allumées ensemble ; personal et zeiterfassung aussi seules, plus tôt.
+
+## Les cartes tout en bas · `c4/h98-karten-unten-1223` @ 3038fb6c6af · 24.12., 00:25 Berlin
+
+App montée, les neuf clés ensemble, éteintes puis allumées, 33 écrans, 360 et 1440.
+
+| Clé | En bas, fermée sur une ligne ? | Le reste de la page |
+|---|---|---|
+| `personal:` | **oui**, huit écrans (Stammdaten, Abwesenheiten, Urlaub, Schulungen, Dokumente, PSA, Medizinisches, System-Health) | aucune ligne ne bouge ni ne manque ; +62 px tout en bas |
+| `durchfuehrung:`, `zeiterfassung:` | **oui** | pareil |
+| `qm:` | **oui** | le haut de la page est identique |
+| `arbeitsunfall:` | **non** : elle est dans la page Medizinisches, au-dessus du Verbandbuch | la suite descend de 366 px à 360 |
+| `tagesbericht:` | **non** : en haut de « Mein Tagesbericht » | tout descend de 179 px à 360, 120 px à 1440 |
+| `controlling:` | **non** : à la place des « Wirtschafts-Alarme » (Rentabilität), en haut de Kosten & Erlöse | |
+| `projekte:` | **non** : en haut de Projekte ; dans Projektierung, à la place de « Heute zu tun » | |
+| `ressourcen:info_1223` | **non** : à la place de la carte d'hier dans Material, Unterkunft, Fahrzeugliste, TÜV & Wartung | |
+
+Ouvrir la carte, puis ses boutons : essayés dans Dokumente, Abwesenheiten, Durchführung, Zeiterfassung et QM ; chacun mène au bon endroit. Quand on change de page, la carte ne reste pas. Aucune erreur, aucun refus nouveau, rien ne déborde.
+
+**Donc** : `personal`, `durchfuehrung`, `zeiterfassung`, `qm` peuvent s'allumer avec ce sha. Les cinq autres prennent encore une place en haut ou au milieu.
