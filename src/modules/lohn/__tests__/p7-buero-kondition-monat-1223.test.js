@@ -7,7 +7,7 @@ vi.mock("../../../lib/storage.js", async (echt) => ({ ...(await echt()),
   sGet: async (k, fb) => (k in lager.w ? structuredClone(lager.w[k]) : fb), sSet: async (k, v) => { lager.w[k] = structuredClone(v); return true; } }));
 
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
-import { bueroKonditionAm, konditionStand, konfigImMonat } from "../bueroDatiert.js";
+import { bueroKonditionAm, konditionStand, konditionOhneAb, konfigImMonat } from "../bueroDatiert.js";
 import { bueroRepository, bueroStundenkonto, bueroLohnMonat, bueroKetteStundenProTag } from "../buero.js";
 import { nachweisReihe, kategorienAusDaten } from "../nachweis.js";
 
@@ -106,5 +106,34 @@ describe("Nachweis Büro : la chaîne AZK au Soll du mois", () => {
   it("série PDF : le Soll de chaque page est celui de son mois", () => {
     const n = nachweisReihe({ name: ma.name, sd, maId: "b1", monate: ["2026-11", "2026-12"], bueroSoll: (m) => (m === "2026-11" ? 80 : 120), kategorienVon: (m) => kategorienAusDaten({ monat: m, ma, antraege: [], buero, sd }) });
     expect(n.map((x) => x.azk.soll)).toEqual([80, 120]);
+  });
+});
+
+describe("poser et retirer au hasard, comparé à un modèle simple (mois → salaire) — épreuve de RECETTE", () => {
+  const M = Array.from({ length: 12 }, (_, i) => `2027-${String(i + 1).padStart(2, "0")}`);
+  const spiel = (gesten) => {
+    let st = null, von = {};
+    for (const [art, i, g] of gesten) {
+      if (art === "setze") { st = konditionStand(st, { modus: "fix", fixgehalt: g }, { von: "x" }, M[i]).stand; von[i] = g; continue; }
+      if (!st) continue;
+      st = konditionOhneAb(st, M[i], { von: "x" }); for (const k of Object.keys(von)) if (+k >= i) delete von[k];
+      if (Object.values(von).some((v) => v != null)) von[i] = null; else von = {};
+    }
+    const soll = M.map((_, i) => Object.keys(von).map(Number).sort((a, b) => a - b).reduce((v, k) => (k <= i ? von[k] : v), null));
+    return { ist: M.map((m) => bueroKonditionAm(st, m)?.fixgehalt ?? null), soll };
+  };
+  it("1 000 € en janvier, retiré en mars, 2 000 € en mai, retiré en juillet : mars et avril restent sans salaire", () => {
+    _readFromFuerBank(AN);
+    const { ist } = spiel([["setze", 0, 1000], ["weg", 2], ["setze", 4, 2000], ["weg", 6]]);
+    expect(ist).toEqual([1000, 1000, null, null, 2000, 2000, null, null, null, null, null, null]);
+  });
+  it("5 000 suites au hasard : aucune fausse", () => {
+    _readFromFuerBank(AN);
+    let s = 7, falsch = 0; const r = (n) => ((s = (s * 1103515245 + 12345) % 2147483648) >> 8) % n;
+    for (let n = 0; n < 5000; n++) {
+      const { ist, soll } = spiel(Array.from({ length: 1 + r(5) }, () => (r(3) === 0 ? ["weg", r(12)] : ["setze", r(12), 100 * (1 + r(40))])));
+      if (JSON.stringify(ist) !== JSON.stringify(soll)) falsch++;
+    }
+    expect(falsch).toBe(0);
   });
 });

@@ -2,6 +2,8 @@
 
 **Position par défaut : AUS.** Clé CLIENT seule (aucune migration). Seul le texte `"an"` allume, et seulement avec `lohn:buero_kondition_datiert` (déjà allumée).
 
+> **NE PAS ALLUMER** avant la relecture de RECETTE sur le nouveau sha (23.12.2026). Le premier état perdait un retrait passé : 1 000 € en janvier, retiré en mars, 2 000 € en mai, retiré en juillet, et mars et avril redevenaient payés (R7). Corrigé depuis : l'épreuve de RECETTE, 5 000 suites au hasard, 0 fausse.
+
 ## Pour le Chef
 Quand on corrige le Fixgehalt d'un ancien mois, l'app garde le nouveau salaire déjà prévu pour plus tard ; aujourd'hui elle l'efface sans le dire.
 
