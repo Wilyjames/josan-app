@@ -29,7 +29,7 @@ if (!arg('ein')) {
     const r = spawnSync(process.execPath, [ICH, '--ein', p, '--welt', welt], { encoding: 'utf8', maxBuffer: 1 << 28, env: { ...process.env, TZ: 'Europe/Berlin' } }), z = r.stdout.split('\n').find((l) => l.startsWith('ERGEBNIS '))
     if (!z) { console.log(p, 'KEIN ERGEBNIS', r.stderr.slice(-600)); aus.push({ profil: p, zustand: 'kein Ergebnis' }); continue }
     const e = JSON.parse(z.slice(9)); aus.push(e); const je = (s) => e.bericht.filter((b) => b.zustand === s)
-    console.log(`${p.padEnd(17)} fertig ${je('fertig').length} · verborgen ${je('verborgen').length} · aus ${je('aus').length} · fehler ${je('fehler').length} · ausgelassen ${je('ausgelassen').length} · ${e.ms} ms · Paie ${e.paie.length} · schreibt: ${Object.keys(e.schreibt).join(', ') || 'nichts'}`)
+    console.log(`${p.padEnd(17)} fertig ${je('fertig').length} · verborgen ${je('verborgen').length} · aus ${je('aus').length} · fehler ${je('fehler').length} · ausgelassen ${je('ausgelassen').length} · ${e.ms} ms · Paie ${e.paie.length ? e.paie.join(' + ') : 'keine'} · schreibt: ${Object.keys(e.schreibt).join(', ') || 'nichts'}`)
     for (const s of e.rechte.saetze) console.log('    ' + s); for (const b of [...je('fehler'), ...je('ausgelassen')]) console.log(`    ${b.zustand} ${b.name}: ${b.grund}`)
   }
   if (arg('json')) fs.writeFileSync(arg('json'), JSON.stringify(aus, null, 1))
@@ -47,17 +47,17 @@ const antworten = async (url, init = {}) => {
   if (!/^https:\/\/bank\.supabase\.co\/(rest|auth)\/v1\//.test(u)) throw new TypeError('kein Netz')
   const h = {}; new Headers(init.headers || {}).forEach((v, k) => { h[k] = v }); const vor = hoert ? await stand() : null; let a
   try { a = await rest.behandeln({ method: init.method || 'GET', url: u, headers: h, body: init.body }) } catch (e) { a = { status: 400, body: JSON.stringify({ message: String(e.message) }) } }
-  if (hoert) rufe.push({ weg: new URL(u).pathname.replace('/rest/v1/', ''), status: a.status, schreibt: (await stand()) !== vor, body: typeof init.body === 'string' ? init.body : '' })
+  if (hoert) rufe.push({ weg: new URL(u).pathname.replace('/rest/v1/', ''), status: a.status, schreibt: (await stand()) !== vor, body: (typeof init.body === 'string' ? init.body : '') + ' ' + decodeURIComponent(new URL(u).search) })
   return new Response([204, 304].includes(a.status) ? null : a.body, { status: a.status, headers: { 'content-type': 'application/json', ...(a.headers || {}) } })
 }
 globalThis.fetch = (url, init) => { const p = kette.then(() => antworten(url, init)); kette = p.catch(() => {}); return p }   // l'un après l'autre : sinon une écriture serait attribuée au voisin
-await import(pathToFileURL(path.join(path.dirname(ICH), 'huelle.mjs')).href)
+await import(pathToFileURL(path.join(path.dirname(ICH), 'profile-huelle.mjs')).href)
 const { createServer } = await import('vite'), vite = await createServer({ root: WURZEL, logLevel: 'silent', mode: 'development', server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true } })
 const D = '/src/modules/planspielFassung/direkt/', lade = (p) => vite.ssrLoadModule(p), { supabase } = await lade('/src/supabase.js')
 const [{ alleTeile }, { kontextNeu }, { laufenMitRechten }, F] = [await lade(D + 'lauf.js'), await lade(D + 'kontext.js'), await lade(D + 'rechte.js'), await lade('/src/data/backendFlag.js')]
 const konto = KONTEN.find((k) => k.drole === arg('ein')), an = await supabase.auth.signInWithPassword({ email: konto.email, password: PASSWORT }); if (an.error) throw an.error
-await F.leseReadFrom(); const { teile, fehler } = await alleTeile(); hoert = true
+await F.leseReadFrom(); (await lade('/src/lib/verlauf.js')).setVerlaufAkteur({ name: konto.name || konto.drole, rolle: konto.drole, drole: konto.drole }); const { teile, fehler } = await alleTeile(); hoert = true
 const r = await laufenMitRechten(kontextNeu({ sb: supabase, profil: konto.drole }), teile), schreibt = {}, paie = new Set()
-for (const x of rufe) { if (x.schreibt) schreibt[x.weg] = (schreibt[x.weg] || 0) + 1; if (/^(rpc\/)?(lohn|gehalt)/.test(x.weg) || /"(state|app):lohn[a-z_]*"/.test(x.body)) paie.add(x.weg) }
+for (const x of rufe) { if (x.schreibt) schreibt[x.weg] = (schreibt[x.weg] || 0) + 1; if (/^(rpc\/)?(lohn|gehalt)/.test(x.weg) || (/state:lohn/.test(x.body) && !/lese_sicht/.test(x.weg))) paie.add(x.weg + ' ' + [...new Set(x.body.match(/state:lohn[a-z_]*/g) || [])].join(' ')) }
 console.log('ERGEBNIS ' + JSON.stringify({ profil: konto.drole, ms: r.ms, bericht: r.bericht, rechte: r.rechte, formfehler: [...fehler, ...r.fehler], rufe: rufe.length, abgelehnt: [...new Set(rufe.filter((x) => x.status >= 400).map((x) => x.weg))], schreibt, paie: [...paie] }))
 process.exit(0)

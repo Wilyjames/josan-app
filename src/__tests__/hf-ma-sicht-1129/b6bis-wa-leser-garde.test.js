@@ -40,7 +40,7 @@ function scan() {
 /** fichier → [lignes qui nomment state:wa/waState, classe, comment] */
 export const LESER = {
   // ---- client : src -------------------------------------------------------------------------------------
-  "src/legacy/App.jsx": [32, "nom", "l.13065 (couche F5B, Z1 13.12 ; M11 : version HF3) : waState passé en prop à ZwVh.ZwillingWaErinnerung (avec eins et best.statusVon de l'écran), qui ne lit rien lui-même ; l.1137 waGeladen → schluesselKarteNormalisieren (filtre, format.js:138) ; l.1964 setWaState : diff par clé (!==), les objets « # » gardés par référence ; l.3050 karteUmhaengen (nom) ; l.4351/6389/7237/9085/12874/12973/13083 par la clé par nom ou waPersonGesendet ; l.8882/8908 (couche L1PLAN, posée dans l'arbre par L1 v2, 269870688c) : schichtFreigegeben AVEC maId (m2.id / id) puis wocheAnMaIdGesendet — objet (hier : SANS maId, par le nom) ; l.19537 weltFuerMa (objet, zellUrteil δ) ; l.19790/19915/19962/20006 schichtFreigegeben (session MA : objet par sitzungsMaId, ②) ; l.12868 planAnAlleSenden écrit « # » ; l.13024 envoi individuel AUS : clé par nom seule (patch ④, docs/einsatzsteuerung/B6BIS-APP-PATCH.md) ; le reste : props"],
+  "src/legacy/App.jsx": [33, "nom", "22.12 (planspiel:plan_konzept_1222) : waState passé en prop à handFensterMelden (« Übernehmen », hand/handgriffe/plan.js, classé), qui ne lit rien ici ; l.13065 (couche F5B, Z1 13.12 ; M11 : version HF3) : waState passé en prop à ZwVh.ZwillingWaErinnerung (avec eins et best.statusVon de l'écran), qui ne lit rien lui-même ; l.1137 waGeladen → schluesselKarteNormalisieren (filtre, format.js:138) ; l.1964 setWaState : diff par clé (!==), les objets « # » gardés par référence ; l.3050 karteUmhaengen (nom) ; l.4351/6389/7237/9085/12874/12973/13083 par la clé par nom ou waPersonGesendet ; l.8882/8908 (couche L1PLAN, posée dans l'arbre par L1 v2, 269870688c) : schichtFreigegeben AVEC maId (m2.id / id) puis wocheAnMaIdGesendet — objet (hier : SANS maId, par le nom) ; l.19537 weltFuerMa (objet, zellUrteil δ) ; l.19790/19915/19962/20006 schichtFreigegeben (session MA : objet par sitzungsMaId, ②) ; l.12868 planAnAlleSenden écrit « # » ; l.13024 envoi individuel AUS : clé par nom seule (patch ④, docs/einsatzsteuerung/B6BIS-APP-PATCH.md) ; le reste : props"],
   "src/data/kvLeseQuellen.js": [1, "nennt", "registre de lecture « wa » (eigen, wochenplan_versand) : sous read_from[\"kvs:wa\"] = \"tables\" (prod 24.11) la porte recompose les clés par nom depuis wochenplan_versand et y FUSIONNE les clés « # » du KV (20261130180000 ; hier « casse » : perdues depuis 960200)"],
   "src/data/kvSpiegelKv4.js": [1, "nennt", "registre du miroir"],
   "src/lib/backup.js": [3, "ganz", "liste des clés sauvegardées, valeur entière ; défaut {}"],
@@ -88,6 +88,18 @@ export const LESER = {
   "src/modules/koordination/components/TeamleiterBereich.jsx": [1, "nennt", "commentaire"],
   "src/modules/ma-design/seedPalette.js": [1, "nom", "palette : écrit des clés par nom"],
   "src/modules/maDesign2/seedPalette.plan.js": [1, "nom", "palette : écrit des clés par nom"],
+  "src/lib/v2Zufuhr.js": [3, "objet", "22.12 (réunion h94, fix:planspiel_plan_stand_1222) : v2PlanVersandLaden donne state:wa et wa_ohne tels quels aux juges de planSenden.js (waSicht, waZelleGesendet, nichtGesendeteSchichten : maId comprise) ; seul, « au moins un envoi » par le préfixe « <tag>_ »"],
+  "src/modules/planspiel1215/host/plan1222/stunde/anschluss.js": [2, "nennt", "22.12 : versandLesen lit state:wa et la passe telle quelle à totzeit.js"],
+  "src/modules/planspiel1215/host/plan1222/stunde/stand.js": [1, "nennt", "22.12 : commentaire (paramètre wa)"],
+  "src/modules/planspiel1215/host/plan1222/stunde/totzeit.js": [1, "objet", "22.12 : zeitVon lit « <tag>#<maId> » par son .am ET la clé par nom (wKeySuchen) par Date.parse ; jamais une clé « # » comme heure"],
+  "src/modules/planspiel1215/host/plan1222/ville-module-planung/module.js": [4, "objet", "22.12 (planspiel:ville_module_planung_1222) : passe b.wa tel quel à planAblaufBefund, unbestaetigteZeilen, risikoBild et erinnerungsPlan (lecteurs classés) ; ne lit aucune clé lui-même"],
+  "src/modules/planspiel1215/host/plan1222/ville-module-planung/quellen.js": [2, "nennt", "22.12 : lit state:wa entière et la rend à module.js ; l'autre ligne est son nom allemand"],
+  "src/modules/planspiel1215/host/planStand1222.js": [1, "nennt", "22.12 : commentaire (v2PlanVersandLaden)"],
+  "src/modules/v2/ansicht/zeit/listeVersand1221.js": [1, "nennt", "22.12 : commentaire"],
+  "scripts/c2-nicht-gelesen/weltKomplett.mjs": [1, "nom", "22.12 : monde inventé du banc, écrit des clés par nom ; ne lit pas"],
+  "src/modules/planspiel1215/host/plan1222/ville-module-planung/inventar.js": [1, "nennt", "22.12 : liste des sources du module (nom allemand et clé) ; ne lit pas la valeur"],
+  "src/modules/planspiel1215/lesen/klingel.js": [1, "nennt", "22.12 : liste des clés dont un changement fait relire la Lage ; ne lit pas la valeur"],
+  "src/modules/planspielFassung/direkt/teile/graph.js": [1, "nennt", "23.12 (direct, Teil graph) : lit state:wa entière et la passe telle quelle à standBauen (plan1222/stunde, totzeit.js classé)"],
   // ---- scripts --------------------------------------------------------------------------------------------
   "scripts/rechte/zurueck-auf-27-10.mjs": [1, "nennt", "liste"],
   "scripts/v10/balayage/excel-import-zuruecknehmen.mjs": [3, "nom", "SIDECAR_MAP_KEYS : retire « <tag>_… » ET « <tag>#… » (L1 30.11, l.229) : la clé « # » part avec la semaine retirée, plus orpheline (hier : limite signalée) ; ne lit pas la valeur — M9, fusion b6bis-l1-garde"],
@@ -150,6 +162,8 @@ export const LESER = {
   "supabase/rollback/20261129960000_hf_b6bis_woche_gesendet_per_maid_inverse.sql": [2, "nom", "inverse : B6 par nom (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960100_hf_b6bis_wkarte_maid_schluessel_inverse.sql": [1, "nennt", "inverse (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261129960300_hf_b6bis_kvs_wa_paritaet_ohne_maid_inverse.sql": [1, "nennt", "inverse : la parité d'avant (JAMAIS JOUÉ D'OFFICE)"],
+  "src/modules/planspielFassung/direkt/teile/bau.js": [1, "nennt", "23.12. : la liste des clés dont le Teil dépend (quand relire) ; la valeur est lue par host/planspiel1215, classé à part"],
+  "src/modules/planspielFassung/direkt/teile/bs_alt.js": [1, "nennt", "23.12. : même liste de clés, même raison"],
   "supabase/rollback/20261130180000_hf_b6bis_kv_tabellen_lesen_maid_inverse.sql": [1, "nennt", "inverse : la porte de 20261030130400, sans fusion — rendrait « casse » la lecture par tables (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261130198600_g4fix_glocke_neues_senden_inverse.sql": [5, "nom", "inverse G4-fix : les corps de 150200 / 180100 (JAMAIS JOUÉ D'OFFICE)"],
   "supabase/rollback/20261219506301_v2_erinnerung_version_server_inverse.sql": [1, "nom", "inverse de 20261219506301 (053564a1ea) : remet v2_erinnerung_sofort de 20261218520000 — l.18 même lecture de state:wa entière (JAMAIS JOUÉ D'OFFICE)"],

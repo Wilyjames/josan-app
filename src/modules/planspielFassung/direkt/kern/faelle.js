@@ -19,7 +19,7 @@ export function kernFaelle({ faelle, welt, wk, heute, sonntag, jetzt, tagVon }) 
   const naechste = (l) => l.find((id) => E.get(id).segment.von > jetzt) || l[0] || null
   for (const f of Array.isArray(faelle) ? faelle : L(faelle && faelle.faelle)) {
     if (!f || !f.id) continue
-    const g = f.rechnung; if (g && (L(g.ids).length || L(g.ev).length)) { aus[f.id] = g; continue }
+    const g = f.rechnung; if (g && (L(g.ids).length || L(g.ev).length)) { const { wenn, ...r } = g; aus[f.id] = typeof wenn === 'string' && wenn ? { ...r, wenn } : r; continue }   // `wenn` est une phrase affichée telle quelle
     const s = schichten(f), kand = naechste(s)
     if (PLATZ.has(f.sorte)) { if (s.length) aus[f.id] = { ids: s, ...(f.sorte === 'Kein passendes Fahrzeug' ? {} : { kand }) }; continue }
     if (PERSON.has(f.sorte)) {

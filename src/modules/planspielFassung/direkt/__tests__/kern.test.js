@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { kernWelt, kennungen, scheinZeiten, entfernungen, vertraege, median } from '../kern/welt.js'
 import { kernFaelle, faelleKurz } from '../kern/faelle.js'
 import { teil } from '../bauer/kern.js'
+import { teil as vorab } from '../bauer/vorab.js'
 import { teilFehler } from '../lauf.js'
 import { berlinMinuten, tagVon } from '../../../v2/kern/zeit.js'
 
@@ -18,7 +19,7 @@ const EIN = { heute: HEUTE, jetzt: JETZT, wk: 'W', haeuser: { ma: [{ n: 'Person 
 const faelle = (l) => kernFaelle({ faelle: l, welt: welt(), wk: 'W', heute: HEUTE, sonntag: SO, jetzt: JETZT, tagVon })
 
 describe('planspielFassung · direkt · Bauer kern', () => {
-  it('hat die Form des Vertrags', () => { expect(teilFehler(teil)).toEqual([]) })
+  it('hat die Form des Vertrags; der Ausgangsstand bleibt leer, ihn rechnet der Worker der Seite', async () => { expect(teilFehler(teil)).toEqual([]); expect(teilFehler(vorab)).toEqual([]); expect(await vorab.rechne({})).toEqual({ Z_vorab: {} }) })
   it('ersetzt jede Kennung der App, in derselben Reihenfolge, und findet Person, Fahrzeug und Schicht in den Häusern wieder', () => {
     const z = kernWelt(roh(), EIN), t = JSON.stringify(z); expect(t).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/); expect(t).not.toMatch(/name:/)
     expect(z.p).toEqual([1, 0, 2]); expect(z.f).toEqual([9]); expect(z.eo).toEqual({ 'W|0|3': 42 }); expect(z.welt.fahrzeug.belegt[0]).toEqual({ ressourceId: 'f00', personId: 'p001', quelle: 'fuhrpark-zuordnung:z00' }); expect(z.welt.material.artikel[0].id).toBe('a00'); expect(z.schein).toEqual({ p001: 'gueltig' }); expect(z.fremd).toEqual(['p002'])
@@ -36,6 +37,15 @@ describe('planspielFassung · direkt · Bauer kern', () => {
     expect(vertraege(p, [{ titel: 'V', vertrag: { stundenSoll: 10, stundenIst: 4.5 } }]).huellen).toEqual({ Nord: { restMinuten: 330, quelle: 'Vertrag V' } }); expect(vertraege(null, null)).toEqual({ vertrag: [], huellen: {} })
   })
 })
+describe('planspielFassung · direkt · die Kosten im Kern', () => {
+  const kosten = (mehr) => ({ sicht: true, km: [[A, 'Nord', 12], ['fremd', 'Nord', 9]], kmMatrix: [[B, 'SÜD ', 33]], tarif: { regel: 'km_satz', kmSatz: 0.3 }, vertrag: [{ t: 'V' }], huellen: { Nord: { restMinuten: 60, quelle: 'Vertrag V' } }, nacht: [['Nord', 55, 'gleiche Baustelle', null]], vergleich: { fahrt: null, nacht: null }, fehlt: ['Wochenplan: nicht gelesen'], ...mehr })
+  it('ist der Teil „kosten“ da, gelten seine Werte, mit den Kennungen der Seite', () => {
+    const z = kernWelt(roh(), { ...EIN, kosten: kosten() })
+    expect(z).toMatchObject({ km: [['p001', 0, 12]], kmMatrix: [['p000', 1, 33]], tarif: { kmSatz: 0.3 }, vertrag: [{ t: 'V' }], huellen: { Nord: { restMinuten: 60 } }, nacht: [[0, 55, 'gleiche Baustelle', null]], geldSicht: true, geldFehlt: ['Wochenplan: nicht gelesen'], ohneOrt: 1 })
+    expect(z.p).toEqual([1, 0, 2]); expect(JSON.stringify(z)).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}/)
+  })
+  it('ohne ihn bleibt alles wie bisher', () => { const z = kernWelt(roh(), EIN); expect(z.tarif).toEqual(EIN.tarif); expect(z).not.toHaveProperty('geldSicht') })
+})
 describe('planspielFassung · direkt · was der Kern je Fall rechnet', () => {
   it('ein leerer Platz: genau diese Schichten; geprüft wird die nächste, die noch nicht läuft', () => { expect(faelle([{ id: 'x', sorte: 'Niemand eingeteilt', objekt: 'schicht:0-2', objekte: ['schicht:0-4', 'schicht:0-3', 'schicht:9-9'] }]).x).toEqual({ ids: ['W|0|2', 'W|0|3', 'W|0|4'], kand: 'W|0|3' }) })
   it('jemand kann nicht: ab der ersten Schicht, die noch nicht begonnen hat, bis Sonntag; eine Absage nur für ihre Schichten', () => {
@@ -47,5 +57,5 @@ describe('planspielFassung · direkt · was der Kern je Fall rechnet', () => {
     expect(r.t.ev).toEqual([{ art: 'tuev_ab', fahrzeugId: FZ, ab: HEUTE }]); expect(r.m.ev[0]).toMatchObject({ art: 'material_fehlt', baustelle: 'Nord', artikelId: ART, von: '2026-03-05', bis: '2026-03-05' }); expect(r.l.ev).toEqual([{ art: 'stunden_offen', glied: 5, schichtIds: ['W|0|2'] }])
     const k = kennungen(roh()); expect(faelleKurz(r, k).t.ev[0].fahrzeugId).toBe('f00'); expect(faelleKurz(r, k).m.ev[0].artikelId).toBe('a00')
   })
-  it('gibt der Fall seine Rechnung selbst an, gilt sie; was der Kern nicht rechnet, fehlt', () => { const rechnung = { ids: ['W|1|4'], kand: 'W|1|4', wenn: 'So.' }; expect(kernFaelle({ faelle: { faelle: [{ id: 'x', sorte: 'Zusage fehlt', personId: A, rechnung }, { id: 'y', sorte: 'Etwas anderes' }] }, welt: welt(), wk: 'W', heute: HEUTE, sonntag: SO, jetzt: JETZT, tagVon })).toEqual({ x: rechnung }); expect(faelle(null)).toEqual({}) })
+  it('gibt der Fall seine Rechnung selbst an, gilt sie; was der Kern nicht rechnet, fehlt', () => { const rechnung = { ids: ['W|1|4'], kand: 'W|1|4', wenn: 'So.' }; expect(kernFaelle({ faelle: { faelle: [{ id: 'x', sorte: 'Zusage fehlt', personId: A, rechnung }, { id: 'y', sorte: 'Etwas anderes' }] }, welt: welt(), wk: 'W', heute: HEUTE, sonntag: SO, jetzt: JETZT, tagVon })).toEqual({ x: rechnung }); expect(faelle(null)).toEqual({}); expect(faelle([{ id: 'x', rechnung: { ids: ['W|1|4'], wenn: true } }])).toEqual({ x: { ids: ['W|1|4'] } }) })
 })

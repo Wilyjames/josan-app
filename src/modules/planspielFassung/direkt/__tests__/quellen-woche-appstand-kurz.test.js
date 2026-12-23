@@ -5,7 +5,7 @@ const z = vi.hoisted(() => ({ tor: null, conf2: {}, wochen: ['05.01-11.01.26'], 
 vi.mock('../../../../data/repositories/planung.js', () => ({ planungRepository: { listWeeks: async () => z.wochen }, wochenLesen: async () => [] }))
 vi.mock('../../../../data/backendFlag.js', () => ({ konfigWarten: async () => null, schalterAn: () => false, readFromKarte: () => ({}) }))
 vi.mock('../../../zwillingRegler/stundenKetteLaden.js', async (echt) => ({ ...(await echt()), tagFuerMontag: (m) => (m === '2026-01-05' ? '05.01-11.01.26' : 'x') }))
-vi.mock('../../../bestaetigung/repository.js', () => ({ bestaetigungRepository: { list: vi.fn(async () => { if (z.conf2 === 'weg') return { conf: {}, conf2: {} }; z.tor = {}; return { conf: {}, conf2: z.conf2 } }) } }))
+vi.mock('../../../bestaetigung/repository.js', () => ({ bestaetigungRepository: { list: vi.fn(async () => { if (z.conf2 === 'weg') return { conf: {}, conf2: {} }; z.tor = { conf2: z.conf2 }; return { conf: {}, conf2: z.conf2 } }) } }))
 vi.mock('../../../../lib/woche.js', () => ({ bestaetigungsTorLesen: () => z.tor, setDurchfuehrung: (d) => { z.durch = d } }))
 vi.mock('../../../v2/kern/appTor.js', () => { const T = {}; return { appTorTeil: (n) => T[n] ?? null, appTorSetzen: (o) => Object.assign(T, o) } })
 vi.mock('../../../../lib/v2Zufuhr.js', () => ({ v2WocheLaden: async () => z.plan, v2VertretungLaden: async () => z.vertretung, v2ZusatzLaden: async () => { z.zusatz++; if (z.app) z.app = { ...z.app, material: 'M', fuhrpark: 'F' } } }))
@@ -24,7 +24,7 @@ vi.mock('../../../zwillingRegler/freigabe1216.js', async (echt) => ({ ...(await 
 vi.mock('../../../planspiel1215/host/innen.js', () => ({ innenStammdatenLesen: async () => ({ mitarbeiter: [{ id: 'a', name: 'Alba Testmann' }], carnet: null }), innenQuellen: () => ({ da: true }) }))
 const meine = (l) => l.filter((x) => ['soll', 'leitstand', 'meinZwilling', 'bestaetigung', 'durchfuehrung'].includes(x.quelle))   // les autres sources de l'app n'ont ni base ni réseau ici
 const { kontextNeu } = await import('../kontext.js'), { laufen } = await import('../lauf.js')
-const { teil: quellen } = await import('../teile/quellen.js'), { teil: woche } = await import('../teile/woche.js'), { teil: appstand } = await import('../teile/appstand.js'), { teil: kurzTeil, kurz, leise, namenAus } = await import('../teile/kurz.js'), { bestaetigungRepository } = await import('../../../bestaetigung/repository.js')
+const { teil: quellen, zuLesen, HAENGT_AN } = await import('../teile/quellen.js'), { teil: woche } = await import('../teile/woche.js'), { teil: appstand } = await import('../teile/appstand.js'), { teil: kurzTeil, kurz, leise, namenAus } = await import('../teile/kurz.js'), { bestaetigungRepository } = await import('../../../bestaetigung/repository.js')
 const rpc = vi.fn(), K = () => kontextNeu({ sb: { rpc }, jetzt: Date.UTC(2026, 0, 5, 9) }), je = (b) => Object.fromEntries(b.map((e) => [e.name, e]))
 beforeEach(() => { Object.assign(z, { tor: null, conf2: {}, wochen: ['05.01-11.01.26'], plan: { weeks: [1], week: null }, quellen: { soll: 1 }, halten: false, stand: [], recht: false, vertretung: null, app: null, gemeldet: [], zusatz: 0, gefallen: null, durch: null, durchDa: { a: 1 } }); rpc.mockReset(); rpc.mockImplementation(async (n) => ({ data: n === 'zwilling_traeger_lesen' ? { konten: [{ id: '1', name: 'Bruno Beispiel', drole: 'chefin', profile: ['chefin', 'qm'] }, { id: '2', name: 'x@bank.test', drole: 'qm' }], profile: [{ profil: 'qm', gewaehlt: [{ konto: '1' }] }] } : { schritte: [] } })); bestaetigungRepository.list.mockClear() })
 describe('quellen', () => {
@@ -37,6 +37,18 @@ describe('quellen', () => {
   it('ohne Bestätigungen wird der Rest trotzdem gelesen, und die Lücke gesagt', async () => { z.conf2 = 'weg'; const k = K(); await laufen(k, [quellen]); expect(k.Q.leitstand).toBeTruthy(); expect(meine(k.QSTAND).map((x) => x.quelle)).toEqual(['bestaetigung']) })
   it('„Durchgeführt“ steht bereit, bevor jemand rechnet; nicht gelesen heißt nicht 0', async () => { let k = K(); await laufen(k, [quellen]); expect(z.durch).toEqual({ a: 1 }); z.durch = null; z.durchDa = null; k = K(); await laufen(k, [quellen]); expect(z.durch).toBe(null); expect(meine(k.QSTAND).map((x) => x.quelle)).toEqual(['durchfuehrung']) })
   it('hört nicht auf Tabellen, die sein eigenes Lesen füllt', () => { for (const t of ['netz_wort_memo_1221', 'zwilling_messung_beginn']) expect(quellen.tabellen).not.toContain(t); expect(quellen.tabellen.filter((t) => /lohn/.test(t))).toEqual([]) })
+})
+describe('quellen, nach einer Änderung', () => {
+  const alle = Object.keys(HAENGT_AN)
+  it('liest nur, was davon abhängt; Rechte, Unbekanntes und nicht Gelesenes immer', () => {
+    expect(zuLesen(alle, ['app_state#state:conf2'])).toEqual(['leitstand']); expect(zuLesen(alle, ['app_state#state:notifv2'])).toEqual([]); expect(zuLesen(alle, ['zwilling_soll'])).toEqual(['soll', 'leitstand']); expect(zuLesen(alle, ['app_state#plan:week:05.01-11.01.26'])).toEqual(['leitstand'])
+    expect(zuLesen(alle, ['role_permissions'])).toBe(null); expect(zuLesen(alle, null)).toBe(null); expect(zuLesen([...alle, 'neueQuelle'], ['app_state#state:notifv2'])).toEqual(['neueQuelle']); expect(zuLesen(alle, [], ['modelle'])).toEqual(['modelle'])
+  })
+  it('jede Quelle der App hat ihre Zeile', async () => { const { LESER_PLUS } = await vi.importActual('../../../planspiel1215/host/quellenLeser.js'); for (const n of ['soll', 'regler', 'selbst', 'autonomie', 'meinZwilling', 'dossiers', 'modelle', ...Object.keys(LESER_PLUS)]) expect(alle, n).toContain(n) })
+  it('eine andere Antwort ändert die Spur, auch wenn die Zahlen gleich bleiben', async () => {
+    z.conf2 = { p: { schichten: { a: { st: 'bestaetigt' }, b: { st: 'abgelehnt' } } } }; const k = K(); await laufen(k, [quellen]); const k2 = kontextNeu({ sb: { rpc }, jetzt: k.jetzt, alt: k }); z.conf2 = { p: { schichten: { a: { st: 'abgelehnt' }, b: { st: 'bestaetigt' } } } }; let n = 0
+    const folge = { name: 'f', braucht: ['Q'], liefert: ['F'], tabellen: [], rechne: async () => ({ F: ++n }) }; await laufen(k, [folge]); k2.werte.set('F', 1); await laufen(k2, [quellen, folge], { tabellen: ['app_state#state:conf2'] }); expect(n).toBe(2)
+  })
 })
 describe('woche', () => {
   it('die Woche der Lesung, und das Tor nur einmal je Durchgang, aber in jedem neu', async () => {

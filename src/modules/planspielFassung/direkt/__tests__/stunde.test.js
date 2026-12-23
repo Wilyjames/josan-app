@@ -2,7 +2,7 @@
 import { describe, it, expect, vi } from 'vitest'
 vi.mock('../../../../lib/woche.js', async (orig) => ({ ...(await orig()), ...(await import('../../../../__tests__/_erfunden/wocheModellErfunden.js')).WOCHE_ERFUNDEN }))
 import { probeStand } from '../../../planspiel1215/host/plan1222/stunde/_probe.js'
-import { teil, wocheZeile } from '../teile/stunde.js'
+import { teil, wocheZeile, ohneZusage } from '../teile/stunde.js'
 import { teilFehler } from '../lauf.js'
 import { kontextNeu, kwVon } from '../kontext.js'
 const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10), de = (iso) => iso.split('-').reverse().join('.')
@@ -28,6 +28,21 @@ describe('planspielFassung · direkt · stunde', () => {
     expect(o.engpass && o.engpass.bahnhof).toBe(S.engpass ? 'g' + S.glieder.find((g) => g.key === S.engpass.key).nr : null)
     expect(o.bahnhoefe[2].wartetWoche.schichten).toBe(2); expect(o.bahnhoefe[2].wartetFaellig.schichten).toBe(1)   // dimanche n'est pas encore échu mercredi
     expect(o.bedingungen.find((b) => b.id === 'bed.fahrzeug').woche).toMatchObject({ ok: 1, fehlt: 1, offen: 1 })
+  })
+  it('K9: eine stornierte Schicht zählt nirgends', async () => {
+    const { K } = welt(), l = K.BAU['profil/einsatzleiter'].m.objekte, ohne = (await teil.rechne(K)).STUNDEOUT
+    l.push({ ...schicht(1, 'entfaellt', 'offen'), id: 'b2-1' }); const mit = (await teil.rechne(K)).STUNDEOUT
+    expect(mit.bahnhoefe).toEqual(ohne.bahnhoefe); expect(mit.bedingungen).toEqual(ohne.bedingungen)
+  })
+  it('K9: bestätigt zählt je Person, nicht je Schicht', () => {
+    const e = (name, ja, status = 'x', net = 450) => ({ block: 2, tag: 1, name, ja, status, net }), o = { stand: (x) => x.ja, zaehlt: (x) => x.status !== 'storniert' }
+    expect([...ohneZusage([e('A', true), e('B', false)], o)]).toEqual([['2-1', 450]])
+    expect([...ohneZusage([e('A', false), e('B', false), e('C', false, 'storniert'), e(' ', false)], o)]).toEqual([['2-1', 900]])
+    expect(ohneZusage([e('A', null)], o).size).toBe(0)   // nicht gelesen ist kein Nein
+  })
+  it('ohne Profile und ohne Prognose rechnet der Teil weiter, ohne erfundene Prognose', async () => {
+    const { K } = welt(); K.werte.delete('PROFIL15'); K.werte.delete('MOTTEIL2'); const { STUNDEOUT: o } = await teil.rechne(K)
+    for (const b of o.bahnhoefe) { expect(b.prognose7).toBe(null); expect(b.verantwortlich.name).toBeTruthy() }
   })
   it('am Montag zeigt der Stand die Vorwoche: jede Station nennt sie', async () => {
     const { K, S } = welt({ versatz: 7 }), { STUNDEOUT: o } = await teil.rechne(K), kw = 'KW ' + kwVon(S.fenster.montag)
