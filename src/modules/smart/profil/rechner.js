@@ -300,6 +300,28 @@ function heuteErledigt(k, f) {
     && txt(t.erledigtAm) && isoDay(new Date(t.erledigtAm)) === f.heute).map((t) => satz(t.titel)), "ok"), ton: "ok" };
 }
 
+/** Ce que le métier a fait aujourd'hui dans SON écran, en comptes (aucun nom, aucun montant). `undefined` : ce métier n'en a pas ici. */
+const WERK = {
+  material: (k) => [k.material && k.material.bewegungen, [["Ausgabe", "Ausgaben", (b) => b.typ === "ausgabe", "ts"], ["Rückgabe", "Rückgaben", (b) => b.typ === "rueckgabe", "ts"]]],
+  fuhrpark: (k) => [k.fuhrpark && k.fuhrpark.protokolle, [["Übergabe-Protokoll", "Übergabe-Protokolle", (p) => !p.widerrufen, "ts"]]],
+  kraftstoff: (k) => [k.kraftstoff && k.kraftstoff.bewegungen, [["Tankgeld-Auszahlung", "Tankgeld-Auszahlungen", (b) => b.typ === "auszahlung", "createdAt"]]],
+};
+function tagesWerk(k, f) {
+  if (!WERK[k.profil]) return undefined;
+  const [l, arten] = WERK[k.profil](k);
+  if (!Array.isArray(l)) return null;
+  const punkte = arten.map(([eins, viele, passt, feld]) => [l.filter((x) => x && passt(x) && txt(x[feld]) && berlinTag(new Date(x[feld])) === f.heute).length, eins, viele])
+    .filter(([n]) => n).map(([n, eins, viele]) => `${n} ${n === 1 ? eins : viele} eingetragen`);
+  return { zahl: punkte.length, punkte, ton: "ok" };
+}
+/** Combien de Schichten déjà planifiées tombent après l'échéance d'une pièce de cette personne. `null` : plan pas lu. */
+export function schichtenNach(weeks, person, frist) {
+  const l = einsaetzeDatiert(weeks);
+  if (!l || !txt(person) || !txt(frist)) return null;
+  const wer = namensSchluessel(txt(person));
+  return l.filter((e) => e.datumIso > txt(frist).slice(0, 10) && mitPerson(e) && namensSchluessel(txt(e.name)) === wer).length;
+}
+
 // ---------- Projekte, Kosten ----------
 function nachtraegeOffen(k) {
   if (!k.projekte || !Array.isArray(k.projekte.nachtraege)) return null;
@@ -407,7 +429,7 @@ function appFehler(k, f) {
 export const RECHNER = Object.freeze({
   postenOffen, unbestaetigt24, ruheZuKurz, ohneUhrzeit, einsatzAm, durchfuehrungOffen,
   materialRaus, fahrzeugeFrei, protokollFehlt, fahrzeugDoppelt, bettenFrei, bettenWechsel,
-  abfahrten, ohnePlatz, saldenOffen, tankEilig, antraegeOffen, neueLeute, doppelteNamen,
+  abfahrten, ohnePlatz, saldenOffen, tankEilig, antraegeOffen, neueLeute, doppelteNamen, tagesWerk,
   aufgabenOhneZustaendige, heuteErledigt, nachtraegeOffen, nachtraegeWarten, losKnapp, kostenOffen,
   kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, bettenKandidaten, lektionen,
 });

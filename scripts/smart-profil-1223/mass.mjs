@@ -27,6 +27,7 @@ for (const drole of profile.split(",")) {
     Object.assign(z, await s.page.evaluate((q) => { const l = [...document.querySelectorAll(q)], e = l[0]; return { lang: (window.__lang || []).sort((a, b) => b - a).slice(0, 5), ort: location.pathname, karten: l.length,
       text: l.map((x) => x.innerText.replace(/\s*\n\s*/g, " | ")).join(" || ").slice(0, 1500), oben: e ? Math.round(e.getBoundingClientRect().top + scrollY) : null, hoch: e ? Math.round(e.getBoundingClientRect().height) : null,
       quer: document.documentElement.scrollWidth - innerWidth, morgenAbend: !!document.querySelector('[data-anker="lage.morgen"]') }; }, sel));
+    if (E.DUNKEL) await s.page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));   // le thème de l'app, pas celui du système
     if (z.karten) { await s.page.locator(sel).first().scrollIntoViewIfNeeded(); await s.page.locator(sel).first().screenshot({ path: path.join(aus, name(drole) + ".jpg"), type: "jpeg", quality: 75 }); }
     z.konsole = s.konsole.slice(0, 4); z.http4 = s.http4.slice(0, 4);
     await s.zu();
