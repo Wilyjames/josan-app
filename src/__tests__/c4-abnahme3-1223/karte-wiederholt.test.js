@@ -1,4 +1,4 @@
-// K5, repris par la réunion h97 (23.12.2026) : la PREMIÈRE lecture d'app_config est tombée ; la carte est redemandée après 15 à 30 s au lieu de 5 minutes.
+// K5, repris par la réunion h97 (23.12.2026) : la PREMIÈRE lecture d'app_config est tombée ; la carte est redemandée après 15 s au lieu de 5 minutes.
 // Le vrai backendFlag.js, un faux serveur, des minuteries simulées ; données inventées.
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
@@ -21,8 +21,9 @@ describe("app_config tombé à l'ouverture : la carte est redemandée", () => {
     antwort = zeilen({ "nur:hier": "an" }); await ruhe(16500); expect(gefragt).toBe(2); expect(T.automatikDarf()).toBe(true); expect(F.schalterAn("nur:hier")).toBe(true);
     await ruhe(MIN5 - 40000); expect(gefragt).toBe(2);   // une réponse : plus aucun essai anticipé
   });
-  it("huit essais au plus, puis le rythme de 5 minutes", async () => {
-    F.schalterAn("x"); await ruhe(4 * MIN5); expect(gefragt).toBeGreaterThanOrEqual(1 + 8 + 3); expect(gefragt).toBeLessThanOrEqual(1 + 8 + 4); expect(T.automatikDarf()).toBe(false);
+  it("la panne dure : 15 s, puis toutes les 30 s, puis une fois par minute ; jamais plus (K5 45d9150008e, repris par h97)", async () => {
+    F.schalterAn("x"); await ruhe(4 * 60 * 1000); const n = gefragt; expect(n).toBeGreaterThanOrEqual(8); expect(n).toBeLessThanOrEqual(10);
+    await ruhe(16 * 60 * 1000); expect(gefragt - n).toBeGreaterThanOrEqual(14); expect(gefragt - n).toBeLessThanOrEqual(16 + 4); expect(T.automatikDarf()).toBe(false);
   });
   it("session expirée (401) : aucun essai anticipé", async () => {
     antwort = { data: null, error: { message: "JWT expired", code: "PGRST301" }, status: 401 }; F.schalterAn("x"); await ruhe(120000); expect(gefragt).toBe(1);
