@@ -353,6 +353,12 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
 .shell [data-anker="auditmappe.zustaendigkeit.tabelle"] th{letter-spacing:.02em}
 .shell .vlf .kpis>.kpi{padding-left:14px;padding-right:14px}
 .shell .vlf .kpis .kpi .kv{font-size:var(--fs-2xl)}}
+/* 23.12 · CSS-BUERO lot 4. Dokumentation : les libellés décollés, « Fokus » à la hauteur des autres champs ; Abweichungen : la
+   carte du Zwilling décollée. */
+@media(min-width:641px){
+.shell .content>[data-anker="abweichungen.tor"]{margin-bottom:var(--sp-4)}
+.dok-wahl .lbl:not(.dok-check)>.inp{margin-top:5px}
+.shell .rf-qm-doku .dok-wahl .lbl>input.inp:not(.jw):not(.datum-feld){min-height:44px}}
 `;
 
 export const REFONTE_QM_CSS = TOKENS + KIT + PROJEKTE + QMU + NK + AMP + VERLAUF + DOKU;

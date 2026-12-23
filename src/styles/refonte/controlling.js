@@ -217,4 +217,6 @@ ${KARTEN}${ERLOES}${TABELLEN}${KPI}${KNOEPFE}${FORM}${MONAT}${FINANZEN}${WIRTSCH
 .wis .wis-form>.field>input:not([type=checkbox]){min-height:44px}
 .wis ~ .sec .sec-b>.jw+*,.wis ~ .sec .table-scroll+.table-scroll,.wis ~ .sec [data-anker="erloes-mehrfach"]+.table-scroll{margin-top:var(--sp-3)}
 .wis ~ .sec [data-anker="erloes-mehrfach"]>.table-scroll:first-child td>.btn{margin-left:8px}}
+/* 23.12 · CSS-BUERO lot 4. Kosten & Erlöse : la note du Kraftstoff ne colle plus à la bande de chiffres. */
+.co-finanzen .kpis:has(+.hint){margin-bottom:var(--sp-3)}
 `;

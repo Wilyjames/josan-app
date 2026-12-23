@@ -162,4 +162,6 @@ ${R} .datum-feld .datum-anzeige{right:28px}
  .shell ${R} .kf-lt-betraege>.kf-lt-b,.shell ${R} .kf-lt-betraege>.kf-lt-b.frei{flex-basis:calc(50% - 1px)}
 }
 /* ---- fin ANKER-css-seite-personal-zahlen ---- */
+/* 23.12 · CSS-BUERO lot 4. Dokumente & Befähigungen : les Schichten touchées par un Nachweis se touchaient entre elles. */
+.rf-personal-root .kf-item-g>.kf-chip{margin:3px 6px 3px 0}
 `;

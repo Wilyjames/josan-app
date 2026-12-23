@@ -120,4 +120,6 @@ ${l(".fg-kpi", FG)}{border-radius:16px}
 .shell .rf-log.rf-log-fg .kf-lt-akt>label.lbl:has(>.datum-feld){display:inline-flex;align-items:center;gap:var(--sp-2);margin:0;max-width:100%}
 .shell .rf-log.rf-log-fg .kf-lt-akt>label.lbl>.datum-feld{flex:0 1 auto;min-width:0;max-width:calc(100% - 40px)}
 /* ---- fin ANKER-css-seite-fahrgemeinschaft ---- */
+/* 23.12 · CSS-BUERO lot 4. Fahrgemeinschaft : la carte du Zwilling décollée de la carte du dessus. */
+@media(min-width:641px){.shell .content>.rf-log.rf-log-fg{margin-bottom:var(--sp-4)}}
 `;

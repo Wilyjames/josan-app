@@ -304,4 +304,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
   [class*=rf-komm] input[type=checkbox]:checked{background:var(--akzent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;background-clip:padding-box;outline-color:var(--akzent)}
   [class*=rf-komm] input[type=checkbox]:focus-visible{outline:2px solid var(--fokus,var(--akzent));outline-offset:-12px}
 }
+/* 23.12 · CSS-BUERO lot 4. Krankmeldung ohne AU : la phrase « Name · von – bis · 3 Tage ohne AU » se lit sur une ligne ; chaque
+   morceau de texte tombait sur la sienne. */
+.shell [data-anker="einsatzleiter-antr-au-fehlt"] .kf-item{display:block;font-size:var(--fs-md);line-height:1.6}
 `;
