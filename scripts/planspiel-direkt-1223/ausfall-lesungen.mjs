@@ -17,13 +17,21 @@ globalThis.fetch = async (url, init = {}) => {
 }
 const { KONTEN } = await import('../r33/boot-bank/welt.mjs'), k = KONTEN.find((x) => x.drole === 'chefin'); (await bank.lade('/src/lib/verlauf.js')).setVerlaufAkteur({ id: k.id, name: 'Leitung (Übung)', rolle: 'disposition', drole: 'chefin', droles: ['chefin'] })
 const { kontextNeu } = await bank.lade('/src/modules/planspielFassung/direkt/kontext.js'), { laufen, alleTeile } = await bank.lade('/src/modules/planspielFassung/direkt/lauf.js'), { sagen } = await bank.lade('/src/modules/planspielFassung/host/sagen.js'), { teile } = await alleTeile()
-const jetzt = Date.now(), lauf = async () => { const K = kontextNeu({ sb: bank.sb, jetzt }), r = await laufen(K, teile); return { K, z: new Map(r.bericht.map((e) => [e.name, e])), sagt: sagen(r.bericht, teile, new Map(), K.werte.get('RECHTE') || null, K.werte.get('QSTAND') || [], r.gefallen).map((x) => x.was) } }
+const { antriebNeu } = await bank.lade('/src/modules/planspielFassung/host/antrieb.js'), LF = await bank.lade('/src/lib/leseFehler.js')
+// une ouverture entière par l'hôte, en deux temps : ce que la page reçoit au premier (erst) et au second (sagt)
+const jetzt = Date.now(), lauf = async () => {
+  let K = null, erst = null, ende = null; const z = new Map()
+  const a = antriebNeu({ teile: async () => ({ teile, fehler: [] }), kontext: (alt) => (K = kontextNeu({ sb: bank.sb, jetzt, alt })), inZweiZeiten: () => true, wiederMs: [], auf: () => () => {}, leseFehler: { liste: LF.leseFehlerListe }, gib: (s) => { const x = { sagt: s.nichtGelesen.filter((y) => y.grund !== 'wird gelesen').map((y) => y.was), offen: s.nichtGelesen.length, D1: s.werte.has('D1') }; if (s.erst) erst = { ...x, werte: new Map(s.werte) }; else ende = x } })
+  await a.wecken(); for (const t of teile) z.set(t.name, { name: t.name, zustand: t.liefert.every((w) => K.werte.has(w)) ? 'fertig' : 'fehler' }); a.stop(); return { K, z, erst, sagt: ende.sagt }
+}
 const flach = (v, p = '', o = new Map(), t = 0) => { if (t > 7 || o.size > 60000) return o; if (Array.isArray(v)) { o.set(p + '.#', v.length); { const da = new Set(); v.forEach((x, i) => { let k = x && typeof x === 'object' ? (Array.isArray(x) ? (typeof x[0] === 'string' ? x[0] : x[0] && x[0].o && x[0].o.schluessel ? x[0].o.schluessel : null) : x.id ?? x.key ?? x.name ?? (x.a && x.n ? [x.a, x.n, x.u].join('|') : null)) : null; k = k == null || typeof k === 'object' ? '#' + i : String(k); { let n = 1; const k0 = k; while (da.has(k)) k = `${k0}~${++n}` } da.add(k); flach(x, `${p}.${k}`, o, t + 1) }) } } else if (v && typeof v === 'object') { if (v instanceof Map || v instanceof Set) { o.set(p + '.#', v.size); return o } for (const q of Object.keys(v)) flach(v[q], `${p}.${q}`, o, t + 1) } else if (typeof v !== 'function') o.set(p, v); return o }
 const NICHTS = /^(0|0 .*|kein(e|er|es)?\b.*|still.*|heute still.*|nichts.*)$/i
 await lauf(); const vor = new Set(gesehen.keys()); gesehen.clear(); const A = await lauf(); const B = await lauf()
 sagt('Teile', teile.length, 'fertig', [...A.z.values()].filter((e) => e.zustand === 'fertig').length, 'Lesungen je Passage', gesehen.size, 'nur beim ersten:', [...vor].filter((x) => !gesehen.has(x)).length)
 for (const e of A.z.values()) if (e.zustand !== 'fertig') sagt('  schon ohne Ausfall:', e.name, e.zustand, e.grund)
 const base = new Map(), wackel = new Set(); for (const t of teile) for (const w of t.liefert) if (A.K.werte.has(w)) { const a = flach(A.K.werte.get(w)), b = flach(B.K.werte.get(w)); base.set(w, a); for (const [p, x] of a) if (!Object.is(b.get(p), x)) wackel.add(w + p) }
+const stummErst = [], baseErst = new Map(), wackelErst = new Set(); if (A.erst && B.erst) for (const [w, v] of A.erst.werte) { const a = flach(v), b = flach(B.erst.werte.get(w)); baseErst.set(w, a); for (const [p, x] of a) if (!Object.is(b.get(p), x)) wackelErst.add(w + p) }
+sagt('erstes Bild:', A.erst ? `${A.erst.werte.size} Lieferungen, ${A.erst.offen} „wird gelesen“` : 'KEINS')
 const [st, sv] = (process.env.STUECK || '1/1').split('/').map(Number), liste = [...gesehen.keys()].sort().filter((n, i) => i % sv === st - 1 && (!nur.length || nur.some((x) => n.includes(x)))); let summe = 0; const stumm = []; sagt('ohne Ausfall gesagt:', A.sagt.join(', ') || 'nichts')
 for (const n of liste) {
   aus = n; const C = await lauf().catch((e) => { sagt('ABSTURZ', n, e.message); return null }); aus = null; if (!C) continue; const N = process.env.HEIL ? await lauf().catch(() => null) : null   // HEIL=1: nach dem Ausfall wieder heil?
@@ -33,6 +41,10 @@ for (const n of liste) {
     for (const [p, x] of c) { const v = a.get(p); if (v === undefined || Object.is(v, x) || wackel.has(w + p)) continue; if (p.endsWith('.#') ? x === 0 : (x === 0 || (typeof x === 'string' && NICHTS.test(x)))) (p.endsWith('.#') ? leer : f).push(`${p.slice(1)}: ${JSON.stringify(v)} → ${JSON.stringify(x)}`.slice(0, 130)) }
     if (f.length || leer.length) aus2.push([t.name, w, f, leer]) } }
   const neu = C.sagt.filter((x) => !A.sagt.includes(x)); if (aus2.length && !neu.length) stumm.push(n)
+  // erster Teil der Öffnung: Karte da? und wenn dort schon ein Wert auf nichts fällt, ist es dann schon gesagt?
+  const e1 = C.erst ? C.erst.sagt.filter((x) => !A.sagt.includes(x)) : [], f1 = []; if (C.erst) for (const [w, v] of C.erst.werte) { const a = baseErst.get(w); if (a) for (const [p, x] of flach(v)) { const y = a.get(p); if (y !== undefined && !Object.is(y, x) && !wackelErst.has(w + p) && (p.endsWith('.#') ? x === 0 : x === 0 || (typeof x === 'string' && NICHTS.test(x)))) f1.push(w + p + ': ' + y + ' → ' + x) } }
+  if (f1.length && !e1.length) stummErst.push(n)
+  sagt(`\n§ ${n} · erstes Bild: ${C.erst ? (e1.join(', ') || (f1.length ? 'STUMM ' + f1.slice(0, 3).join(' | ') : 'nichts zu sagen')) : 'KEINE KARTE'} · Ende: Karte ${C.K.werte.has('D1') ? 'da' : 'fehlt'}`)
   if (aus2.length || kaputt.length || neu.length) sagt(`\n## ${n}\n   ${neu.length ? 'gesagt: ' + neu.join(', ') : 'STUMM'}${kaputt.length ? ' · ohne Ergebnis: ' + kaputt.join(', ') : ''}`)
   else sagt(`\n## ${n}\n   ohne Wirkung`)
   if (rest.length) sagt('   DANACH NICHT HEIL: ' + rest.join(', '))
@@ -44,4 +56,4 @@ if (process.env.OFFEN) for (const n of process.env.OFFEN.split(',')) {
   aus = n; const b = await eins(a.K, null); aus = null; const c = await eins(b.K, []), d1 = (K) => (K.werte.has('D1') ? 'neu' : K.letzte.has('D1') ? 'alt, mit Uhrzeit' : 'WEG')
   sagt(`\n# offen · ${n}\n   Ausfall: D1 ${d1(b.K)} · nicht gelesen: ${gz(b.r).join(' ; ') || '-'} · Lücken: ${b.r.bericht.filter((e) => e.luecken).map((e) => e.name).join(', ') || '-'}\n   danach: D1 ${d1(c.K)} · fertig ${c.r.bericht.filter((e) => e.zustand === 'fertig').length}, behalten ${c.r.bericht.filter((e) => e.zustand === 'behalten').length}, Rest ${c.r.bericht.filter((e) => !['fertig', 'behalten'].includes(e.zustand)).length}, Lücken ${c.K.luecken.size}`)
 }
-sagt('\nveränderte Stellen:', summe, '· STUMME Ausfälle:', stumm.length, stumm.join(', ')); await bank.zu(); process.exit(0)
+sagt('\nveränderte Stellen:', summe, '· STUMME Ausfälle:', stumm.length, stumm.join(', '), '· im ersten Bild:', stummErst.length, stummErst.join(', ')); await bank.zu(); process.exit(0)

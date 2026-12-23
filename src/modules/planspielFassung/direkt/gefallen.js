@@ -26,12 +26,20 @@ const EIGENE = {
   tagesbericht_konten_namen: 'Namen der Konten', tagesbericht_stamm_lesen: 'Aufgaben und Funktionen', tagesbericht_stand: 'Tagesberichte', tagesbericht_team: 'Team der Tagesberichte', v2_erinnerungen_zurueckgezogen: 'Erinnerungen', verbandbuch_lesen: 'Verbandbuch', verlauf_gezielt: 'Verlauf', verlauf_seite_brut: 'Verlauf',
   zwilling_ablauf_stufen_lesen: 'Stufen der Abläufe', zwilling_buero_offen_lesen: 'offene Aufgaben des Büros', zwilling_fakten_lesen: 'Fakten des Zwillings', zwilling_messung_lesen: 'Messung', zwilling_profilziel_soll_lesen: 'Ziele der Profile', zwilling_regler_ziel: 'Ziele der Regler', zwilling_stufe5_lesen: 'Stufen des Zwillings',
   zwilling_traeger_lesen: 'Zuständige je Aufgabe', zwilling_auftraege_lesen: 'Aufträge des Zwillings', zwilling_kette_woche_lesen: 'Woche des Zwillings', zwilling_mein_zwilling_profil_lesen: 'Mein Zwilling', zwilling_katalog_lesen: 'Katalog der Aufgaben',
+  'state:anschlaege': 'Aushänge', 'state:auditmappen': 'Auditmappen', 'state:dateien_status': 'Stand der Dateien', 'state:dokumentationen': 'Dokumentationen',
   app_config: 'Einstellungen der App', app_state: 'Daten der App', zwilling_fakten: 'Fakten des Zwillings', unterkunft_kandidaten: 'Unterkünfte',
 }
 /** Le mot humain d'une source ; null : elle n'en a pas, et son nom technique ne se montre jamais. */
 export const wortFuer = (n) => { const k = n.replace(/^(app_state#|rpc:)/, ''); return EIGENE[k] || WORTE[k] || (/^plan:/.test(k) ? 'Wochenplan' : null) }
 
 const NUR_LESEN = /^planspiel_.*(_lesen|_zahlen|_fakten)(_\d+)?$/
+/**
+ * Les clés sans lesquelles la carte dit encore vrai : photos, dossiers, statistiques. À la toute première ouverture, l'une d'elles tombée ne cache pas la carte :
+ * le Teil se livre, la source est nommée, et il est relu de lui-même. Dès qu'une bonne valeur existe, c'est elle qui reste (frisch.js).
+ * Un Teil qui nomme la clé dans `schluessel` calcule avec elle (les coûts) : pour lui elle n'est jamais accessoire.
+ */
+export const NEBENSACHE = new Set(['state:anschlaege', 'state:auditmappen', 'state:baustellenfotos', 'state:dateien_status', 'state:datencenter', 'state:dokumentationen', 'state:kundenkataloge', 'state:notifv2', 'state:statistik', 'state:statistik_befunde', 'state:statistik_entscheidungen', 'state:statistik_wirtschaftregeln'])
+export const nurNebensache = (t, keys) => keys.every((k) => NEBENSACHE.has(k) && !(t.schluessel || []).includes(k))
 /** Ce qu'une requête lit : ['app_state#state:conf'] | ['schichten'] | ['rpc:name']. Vide : ce n'est pas une lecture. */
 export function quellenDer(u, o = {}) {
   const f = /\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/.exec(String(u || ''))   // une fonction du Planspiel ne suit pas toujours la règle « _lesen »

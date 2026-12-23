@@ -90,6 +90,14 @@ it('Bauer « rest »: ein Teil fehlt, sein letzter Wert von heute bleibt stehen 
   expect([await mit(T0 - 60000), await mit(T0 - 86400000), await mit(null)]).toEqual([{ marke: 1 }, null, null]); rf.mockRestore()
   let zu = false; const t = [{ name: 'a', braucht: [], liefert: ['A'], tabellen: ['ta'], rechne: async () => { if (zu) throw Object.assign(new Error('permission denied'), { gesperrt: true }); return { A: 1 } } }], K1 = kontextNeu({ jetzt: T0 }); await laufen(K1, t, { atmen: null }); zu = true; const K2 = kontextNeu({ jetzt: T0 + 1000, alt: K1 }); await laufen(K2, t, { atmen: null }); expect([K2.werte.has('A'), K2.letzte.has('A')]).toEqual([false, false])
 })
+it('erstes Öffnen, eine Nebensache fällt (Auditmappen): die Karte kommt, die Quelle ist genannt, sie wird nachgelesen ; danach hält der gute Wert ; wer damit rechnet, wartet', async () => {
+  let aus = ['state:auditmappen']; const zeuge = () => ({ schau() {}, halt() {}, fuer: (t) => (t.liest ? aus : []) }), teile = [{ name: 'bau', braucht: [], liefert: ['BAU'], tabellen: ['app_state'], liest: 1, rechne: async () => ({ BAU: aus.length ? 'ohne' : 'ganz' }) }, { name: 'haeuser', braucht: ['BAU'], liefert: ['D1'], tabellen: [], rechne: async (K) => ({ D1: K.BAU }) }, { name: 'kosten', braucht: [], liefert: ['KOSTEN'], tabellen: ['app_state'], schluessel: ['state:auditmappen'], liest: 1, rechne: async () => ({ KOSTEN: 1 }) }]
+  const lauf = async (alt, t, tabellen = null) => { const K = kontextNeu({ jetzt: t, alt }), r = await laufen(K, teile, { atmen: null, zeuge, tabellen }); return { K, r, z: Object.fromEntries(r.bericht.map((e) => [e.name, e])) } }
+  const a = await lauf(null, T0); expect(a.K.D1).toBe('ohne'); expect(a.z.bau.luecken).toEqual(['app_state#state:auditmappen']); expect(a.z.kosten.zustand).toBe('fehler'); expect(sagen(a.r.bericht, teile, new Map())).toEqual([{ was: 'Auditmappen', grund: 'keine Antwort vom Server' }])
+  const b = await lauf(a.K, T0 + 1000, []); expect(b.z.bau.zustand).toBe('fertig'); aus = []; const c = await lauf(b.K, T0 + 2000, []); expect([c.K.D1, c.K.luecken.size]).toEqual(['ganz', 0])
+  aus = ['state:auditmappen']; const d = await lauf(c.K, T0 + 3000); expect(d.z.bau.zustand).toBe('fehler'); expect(d.K.letzte.get('D1')).toEqual({ wert: 'ganz', gelesen: T0 + 2000 })
+  aus = ['state:auditmappen', 'state:conf']; expect((await lauf(null, T0)).z.bau.zustand).toBe('fehler')
+})
 describe('im Dauerlauf', () => {
   afterEach(() => vi.useRealTimers())
   it('eine Lücke wird nach 10 s von selbst nachgelesen', async () => {

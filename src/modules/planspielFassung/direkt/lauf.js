@@ -24,7 +24,7 @@
 // ============================================================
 import { durchatmen } from './kontext.js'
 import { gleicherWert } from './vergleich.js'
-import { gefallenHoeren, wortFuer } from './gefallen.js'
+import { gefallenHoeren, nurNebensache, wortFuer } from './gefallen.js'
 import { sitzungVergessen } from './vergessen.js'
 import { zeugeNeu, kopieFehler } from './frisch.js'
 const L = (x) => (Array.isArray(x) ? x : [])
@@ -110,12 +110,12 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     try {
       const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      const kopie = Z ? Z.fuer(t, t1) : []; if (kopie.length) throw kopieFehler(kopie)
+      const kopie = Z ? Z.fuer(t, t1) : []; const neben = kopie.length > 0 && nurNebensache(t, kopie) && !L(t.liefert).every((w) => !luecken.has(w) && (K.werte.has(w) || K.letzte.has(w))); if (kopie.length && !neben) throw kopieFehler(kopie)
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // l'app a avalé une lecture dont ce Teil dépend : il n'est pas lu. La dernière bonne valeur tient, avec son heure
-      const erklaert = (n) => L(t.tabellen).some((x) => trifft(x, n)), eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : tot
-      for (const n of tot) gesagt.add(n)
+      const erklaert = (n) => L(t.tabellen).some((x) => trifft(x, n)), eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : [...tot]
+      if (neben) tot.push(...kopie.map((k) => 'app_state#' + k)); for (const n of tot) gesagt.add(n)
       if (halt.length) {
         // un autre calculait au même moment : lequel des deux l'a demandée ? Il recommence tout de suite, seul, avant que rien n'en dépende
         if (!m.allein && m.zuzweit && !halt.some((n) => erklaert(n))) { verdacht.add(t.name); m.nochmal = true; return }
