@@ -26,6 +26,7 @@ import { offeneVorschlaege } from "../../statistik/logic.js";
 import { planBedarfWoche } from "../../material/wochenRueckblick.js";
 import { schichtBereitsFreigegeben, doppelbelegSignale } from "../../kraftstoff/logic.js";
 import { lvCockpitStand } from "../../projekte/lvCockpit.js";
+import { bereichName } from "../../verlauf/bereiche.js";
 import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -399,6 +400,23 @@ function bettenKandidaten(k, f) {
     && !u.entscheidungen.some((e) => e && !e.zurueckgenommen && gleich(e.baustelle, c.baustelle) && (c.mitarbeiterId && e.mitarbeiterId ? c.mitarbeiterId === e.mitarbeiterId : gleich(e.mitarbeiterName, c.mitarbeiterName))));
   return mehrzahl(l.sort((a, b) => txt(a.von).localeCompare(txt(b.von))).map((c) => satz(c.mitarbeiterName, c.baustelle, c.von ? `ab ${tagKurz(c.von)}` : "")), "gelb");
 }
+/** Les cas que le veilleur n'a pas pu juger, avec ce qui manque. Il n'a pas tourné, ou sans ses données : « nicht gelesen ». */
+const LUECKE = ["wohnort_unbekannt", "baustellen_adresse_unbekannt", "nicht_beurteilbar"];
+function bettenUnklar(k) {
+  const l = k.ukLauf;
+  if (!l || !l.gelesen || !Array.isArray(l.bericht)) return null;
+  const b = l.bericht.filter((x) => x && LUECKE.includes(x.grund) && x.anzahl > 0), n = b.reduce((s, x) => s + x.anzahl, 0);
+  return { zahl: n, ton: n ? "gelb" : "ok", punkte: b.map((x) => satz(x.grund === "nicht_beurteilbar" ? "" : x.text, String(x.anzahl), L(x.namen).slice(0, 2).join(", "))) };
+}
+/** Ce que le journal a noté depuis hier, par domaine. Le contenu reste dans le Verlauf. */
+function seitGestern(k, f) {
+  if (!Array.isArray(k.verlauf)) return null;
+  const ab = plusTage(f.heute, -1);   // la lecture élargit d'un jour : on coupe ici
+  const je = new Map();
+  for (const e of k.verlauf) if (e && txt(e.ts) && berlinTag(new Date(e.ts)) >= ab) { const n = bereichName(e.domaene); je.set(n, (je.get(n) || 0) + 1); }
+  const zahl = [...je.values()].reduce((s, n) => s + n, 0);
+  return { zahl, ton: zahl ? "info" : "ok", punkte: [...je].sort((a, b) => b[1] - a[1]).map(([n, z]) => `${n} · ${z}`), ...(k.verlauf.unvollstaendig ? { mindestens: true } : {}) };
+}
 /** Les leçons gardées qui valent pour les chantiers de la semaine : la liste que la Lage compte déjà (`lektionen` de la coque). */
 function lektionen(k) {
   if (!Array.isArray(k.lektionen)) return null;
@@ -431,5 +449,5 @@ export const RECHNER = Object.freeze({
   materialRaus, fahrzeugeFrei, protokollFehlt, fahrzeugDoppelt, bettenFrei, bettenWechsel,
   abfahrten, ohnePlatz, saldenOffen, tankEilig, antraegeOffen, neueLeute, doppelteNamen, tagesWerk,
   aufgabenOhneZustaendige, heuteErledigt, nachtraegeOffen, nachtraegeWarten, losKnapp, kostenOffen,
-  kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, bettenKandidaten, lektionen,
+  kettenLaufen, variantenOffen, radar, appFehler, sollIst, befundeOffen, materialNaechsteWoche, tankDoppelt, belegDoppelt, bettenKandidaten, lektionen, bettenUnklar, seitGestern,
 });
