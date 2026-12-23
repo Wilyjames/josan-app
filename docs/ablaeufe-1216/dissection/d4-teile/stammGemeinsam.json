@@ -887,7 +887,7 @@
     [
      116,
      198,
-     "werKlassiert (nom de la personne pour la trace) ; droits darfBetriebsregeln/darfRechteAendern/stamm:rechte_zu ; darfDokumentRegel ; registerFortschritt ; dokRegelWechseln l.176-198 : prévision (vorschauSatz), frage gefahr, dokumentRegelSetzen avec schreiben l.194 = setStammdaten (relu sous stamm:fix_gros1_1208), toast « neu gesperrt »."
+     "werKlassiert (nom de la personne pour la trace) ; droits darfBetriebsregeln/darfRechteAendern/stamm:rechte_zu ; darfDokumentRegel ; registerFortschritt ; dokRegelWechseln l.176-198 : prévision (vorschauSatz), frage gefahr, dokumentRegelSetzen avec schreiben l.194 = setStammdaten (relu sous stamm:fix_gros1_1208), toast « neu gesperrt ». · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      199,
@@ -942,7 +942,7 @@
     [
      998,
      1086,
-     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace."
+     "KUNDEN (KundenStammdaten d'App, droit darfRegelnAendern) ; BAUSTELLEN-ADRESSEN (panneau) ; SPERRREGEL radio l.1042 → dokRegelWechseln, avancement du registre ; VORSCHAU-HORIZONT l.1075-1086 : sous fix_gros1 GeduldigesFeld + geprueftSchreiben l.1081 + Verlauf regeln_geaendert, sinon setStammdaten direct l.1085 sans trace. · Lignes réancrées le 23.12 (diff depuis 8c676cc8c4b) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1087,
