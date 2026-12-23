@@ -87,3 +87,9 @@ Vorschau et Autopilot ont la rangée de C2-PREMIUM-MODI : la mienne n'y montre q
 - **Les quatre phrases** avaient les mêmes deux défauts : corrigées ici (`motoren-wissen.js`). Sans distance connue, la proposition est de l'entrer ; sans le droit, le moteur 9 dit qu'il n'est pas visible pour ce profil.
 - **Épreuve** `test-46-wissen` 50/50 à 1440 et 390 (blocs G et H, pour les plaques et les phrases). Pas rejoué dans l'app d'essai de C2-PLAN-ABNAHME.
 - **Lire la vraie page** : `seite/abnahme/neun-saetze.mjs` reçoit une page déjà ouverte, rend plaque et phrases, noms et montants masqués avant de sortir du navigateur. COORD2 le joue.
+
+# « Der beste Plan » : un seul nombre d'heures (même fenêtre, vu par C2-PLAN-ABNAHME)
+- La phrase du haut additionnait les minutes des étapes ; le Streifen limite chaque Schicht à ce qui y est ouvert. Dans l'app d'essai : 112,5 Std. en haut, 67,5 en dessous. Les deux lisent maintenant la même fonction (`teile/a2-szene.js` KOMB, `stunden.js`), et la plaque avec eux.
+- « ohne Vorschlag » est remplacé par la raison, quand elle est la même pour toutes les Schichten du reste ; sinon la phrase renvoie à « Schicht für Schicht ».
+- **Épreuve** : `test-46-wissen` 54/54 à 1440 et 390 (bloc J, avec une étape gonflée exprès). 07, 08, 11 verts à 1440, 27 aux deux tailles.
+- **Pas prouvé** : pourquoi le plan comptait 45 Std. de plus dans l'app d'essai. Demandé à C2-PLAN-ABNAHME ; si le nombre du haut était le bon, c'est le Streifen qu'il faudra corriger.

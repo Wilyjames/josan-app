@@ -60,3 +60,10 @@ Vieilles règles de style à retirer.
 Vertes à 1440 et 390 : 07, 08, 10, 19, 23, 25-was-waere, 27, 29-zwei-wege, 30, 31, 33-nur-ansehen (119/119, bloc « gestes » vide), 38-rechte.
 Rouges : 11 à 390 (Legende, 17 éléments dépassent), 24 à 390 (des maisons disent « nicht gelesen » au lieu de « wird gelesen »).
 Pas repassées sur cette tête, rouges sur a02630669df : 06, 12, 13, 21 (A3, A16), 09 (M3 : l'épreuve compte les lignes ajoutées par L11).
+
+## Suite du 23.12., 16:44 (trois points de COORD2)
+- **Chiffres en tête** : dans « Vom Ziel her » et « Der beste Plan », les quatre chiffres du plan sont sous le titre, puis les fonctions en trois groupes, deux colonnes. À 1440 × 900 et au téléphone, les groupes sont repliés : une fonction y demande un clic de plus. Ouverts dès 1000 de haut. Une fonction nouvelle tombe dans le dernier groupe.
+- **« Nur ansehen »** : une seule fois, en tête ; plus rien en bas.
+- **Réglages selon les droits** : plus de liste de profils dans `einstell.js`, `b11-einst.js`, `proben.js`. Même partage que `tiefe.json` : frist, vertretung, traeger, verteilung sont simples, tout le reste est à l'Administrator (« Nur der Administrator »).
+- **À faire côté app pour l'Einsatzleitung** : `direkt/bauer/einst.js` rend `Z_einst: null` quand le Steuerpult n'est pas lu, donc la page n'a pas les clés des réglages. La page accepte maintenant la clé dans le champ 18 de chaque ligne de `ei.g[…].l`. `teile/einstellen.js` connaît cette clé (`id`), il faut la transmettre. Sans elle, pas de bouton « In der App übernehmen » pour ce profil.
+- Planche : `captures/premium/modi-6-chiffres-droits.jpg`.
