@@ -7,6 +7,7 @@
 import { schalterAn } from "../../../lib/schalterKarte.js";
 import { innenModellAn, innenW1Quellen } from "./innenW1Lesen1222.js";
 import { planStandQuellen } from "./planStand1222.js";   // C2-NICHT-GELESEN P11 (fix:planspiel_plan_stand_1222, AUS : le même objet)
+import { uhrVon } from "../lesen/innen/modell1222/schichtZeit1223.js";
 import { darfInnen, verweigert } from "../lesen/innen/_innen.js";
 
 export const SAKRA_DOMAENE = "sakra", SAKRA_ELEMENT = "prof.sakra";
@@ -24,12 +25,12 @@ export function sakraInnen(_quellen, { rechte = null } = {}) {
 }
 
 /** `modell` (la sortie d'aujourd'hui) avec `modell1222`, ou `modell` lui-même. */
-export async function innenW1Modell1222(e, modell, quellen, { rechte = null, profil = null, heute = null, kw = null, selbst = null, an = schalterAn, lesen, darf, jetzt, planLesen, herkunftLesen } = {}) {
+export async function innenW1Modell1222(e, modell, quellen, { rechte = null, profil = null, heute = null, kw = null, selbst = null, an = schalterAn, lesen, darf, jetzt, planLesen, herkunftLesen, uhr } = {}) {
   const ort = e && e.domaene;
   if (!Object.prototype.hasOwnProperty.call(W1_MODELLE, ort) || !innenModellAn(an) || !modell || modell.verweigert === true) return modell;
   try {
     const [m, gelesen] = await Promise.all([W1_MODELLE[ort](), innenW1Quellen(ort, quellen, { rechte, profil, an, ...(lesen ? { lesen } : {}), ...(darf ? { darf } : {}), ...(jetzt ? { jetzt } : {}) }).then((b) => planStandQuellen(ort, b, { rechte, an, ...(planLesen ? { lesen: planLesen } : {}), ...(herkunftLesen ? { herkunftLesen } : {}) }))]);
-    const M = m.modell({ gelesen, alt: ort === SAKRA_DOMAENE ? null : modell, heute, kw, rechte, profil, selbst, ziel: e.ziel });
+    const M = m.modell({ gelesen, alt: ort === SAKRA_DOMAENE ? null : modell, heute, uhr: uhr === undefined ? uhrVon(heute) : uhr, kw, rechte, profil, selbst, ziel: e.ziel });
     if (M.verweigert) return modell;
     if (ort !== SAKRA_DOMAENE) return { ...modell, modell1222: M };
     const objekte = M.objekte.map((o) => ({ id: o.id, art: o.art, titel: o.name, zustand: o.zustand, zustandText: o.grund || ZU[o.zustand], stand: "nicht gelesen", werte: {}, innen: null }));

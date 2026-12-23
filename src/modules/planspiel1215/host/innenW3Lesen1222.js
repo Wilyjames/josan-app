@@ -38,7 +38,6 @@ async function schluessel(k, leer = null) {
   const aus = { gefallen: null }, v = await S.sGet(k, null, aus);
   return (aus.gefallen && v == null) || !S.frischGelesen(k) || F.leseFehlerFuer(k) ? null : v ?? leer;
 }
-const monatVon = (tag) => ({ art: "monat", von: `${tag.slice(0, 7)}-01`, bis: `${tag.slice(0, 7)}-${String(new Date(Date.UTC(+tag.slice(0, 4), +tag.slice(5, 7), 0)).getUTCDate()).padStart(2, "0")}` });
 /** La période sur laquelle les écrans « Rentabilität », « Wirtschaft » et « Kosten-Zuordnung » s'ouvrent (statistik/logic.js#gemerktePeriode) : l'année en cours. */
 const jahrVon = (tag) => ({ art: "jahr", von: `${tag.slice(0, 4)}-01-01`, bis: `${tag.slice(0, 4)}-12-31` });
 
@@ -56,6 +55,7 @@ export const W3_LESER = Object.freeze({
     const { leseFehlerFuer } = await import("../../../lib/leseFehler.js");
     return leseFehlerFuer(["state:projekte", "state:nachtraege"]) ? null : w;
   },
+  lvDaten: async () => (await import("./projektVertrag1223.js")).lvDatenLesen(),
   wirtschaft: async (o) => { const { wirtschaftGemerkt } = await import("./wirtschaftLesen1222.js"); return (await wirtschaftGemerkt(o)).bild; },
   abweichungen: async (profil) => {
     const [N, R, V, F] = await Promise.all([import("../../../lib/audit/nichtkonformitaeten.js"), import("../../../lib/roles.js"), import("../../../lib/verlauf.js"), import("../../../lib/leseFehler.js")]);
@@ -164,11 +164,11 @@ const LADEN = {
   },
   async projekte(c) {
     const w = await c.projekte(); if (!w) return null;
-    const rechnen = async () => { const P = await import("../../projekte/logic.js");
-    return A.projekteAuszug(w.projekte, (p) => dSicher(() => {
-      const ist = P.projektIst({ weeks: w.weeks || [], projekt: p, katalogKunde: (w.kataloge || {})[p.kunde] || {}, heute: c.tag });
-      return { ...P.budgetStand(p, ist, (w.nachtraege || []).filter((n) => n && n.projektId === p.id)), stunden: ist.gesamtStunden };
-    })); };
+    const rechnen = async () => {
+      const [lvDaten, V] = await Promise.all([Promise.resolve().then(() => c.L.lvDaten()).catch(() => null), import("./projektVertrag1223.js")]);
+      const von = V.projektVertrag(w, { lvDaten, heute: c.tag });   // les chiffres de l'écran Projekte (Auftragswert du LV, abgerufen, Stunden Ist / Soll)
+      return A.projekteAuszug(w.projekte, (p) => { const v = von(p); return v ? { ...v, stunden: v.stundenIst } : null; });
+    };
     return c.passage ? c.passage.einmal(`projekte|${c.passage.nr(w)}|${c.tag}`, rechnen) : rechnen();
   },
   nachtraege: async (c) => { const w = await c.projekte(); return w ? A.nachtraegeAuszug(w.nachtraege, A.projekteAuszug(w.projekte, () => null)) : null; },
@@ -200,8 +200,7 @@ export async function innenW3Quellen1222(domaene, quellen, { rechte = null, prof
   const g = kwGrenzen(A.txt(kw)), h = isoTag(heute) || null, tag = h && (!g || (h >= g.von && h <= g.bis)) ? h : (g && g.von) || h;
   const L = { ...W3_LESER, ...(leser || {}) }, merk = new Map();
   const einmal = (name, f) => () => { if (!merk.has(name)) merk.set(name, Promise.resolve().then(f)); return merk.get(name); };
-  const spanne = tag ? monatVon(tag) : null;
-  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, passage, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => (spanne ? L.projekte(spanne) : null)),
+  const c = { domaene, quellen, rechte, profil, kw: g || null, tag: h || tag, jetzt, L, passage, plan: einmal("plan", () => (passage ? passage.einmal(`plan|${passage.nr(quellen.weeks)}|${passage.nr(quellen.baustellen)}|${passage.nr(quellen.mitarbeiter)}`, () => planAus(quellen)) : planAus(quellen))), statistik: einmal("statistik", () => (tag ? L.statistik(jahrVon(tag)) : null)), projekte: einmal("projekte", () => L.projekte(null)),
     verwaltung: einmal("verwaltung", () => L.verwaltung()), stammdaten: einmal("stammdaten", () => L.schluessel("app:stammdaten")) };
   const namen = [...new Set(W3_QUELLEN[domaene])], neu = {};
   const werte = await Promise.all(namen.map((n) => {

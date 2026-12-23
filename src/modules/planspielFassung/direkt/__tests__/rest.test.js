@@ -24,7 +24,7 @@ describe('planspielFassung · direkt · rest (D2)', () => {
   })
   it('die nächste Stunde und die Szenarien kommen, wenn sie da sind, von ihren eigenen Teilen', () => {
     const h = (k) => ({ key: k, titel: k, rot: [], beginnt: [] }), M = { motoren: [{ id: 'kommt', ergebnis: { horizonte: [h('1h'), h('heute')], voraus: [], letzteWoche: [] } }, { id: 'halt', ergebnis: { punkte: [], baustellen: [], szenarien: [] } }] }, x = { ...basis, BAU: {}, MOTOREN: M }
-    const d = restForm({ ...x, kommtH: { '1h': { n: 2, be: ['a', 'b'] }, uhr: '09:00' }, haltS: [['S', []]] }); expect(d.m.kommt.k.h.map((q) => [q.k, q.n])).toEqual([['1h', 2], ['heute', 0]]); expect(d.m.kommt.k.hUhr).toBe('09:00'); expect(d.m.halt.h.s).toEqual([['S', []]]); expect(restForm(x).m.kommt.k.hUhr).toBeUndefined()
+    const d = restForm({ ...x, kommtH: { h1: { n: 2, be: ['a', 'b'] }, heute: {}, h7: {}, hUhr: '09:00' }, haltS: { sUhr: '09:00', s: [['S', []]] } }); expect(d.m.kommt.k.h.map((q) => [q.k, q.n])).toEqual([['1h', 2], ['heute', 0]]); expect(d.m.kommt.k.hUhr).toBe('09:00'); expect(d.m.halt.h.s).toEqual([['S', []]]); expect(d.m.halt.h.sUhr).toBe('09:00'); expect(restForm(x).m.kommt.k.hUhr).toBeUndefined()
   })
   it('als Bauer: läuft auch ohne die anderen Teile und nimmt Tag und Woche aus dem Lauf', async () => {
     const K = kontextNeu({ jetzt: basis.jetzt }), g = { name: 'g', braucht: [], liefert: ['D1', 'KENN', 'IQ', 'VERLAUF'], tabellen: [], rechne: async () => ({ D1, KENN, IQ: { mitarbeiter }, VERLAUF: V }) }

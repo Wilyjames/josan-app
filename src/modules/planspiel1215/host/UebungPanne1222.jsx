@@ -77,7 +77,7 @@ export function UebungPanne({ profil = null, stand = undefined, heute = "", jetz
         {w.schichten.length > MAX && !alle ? <button type="button" className="pu-mehr" onClick={() => setAlle(true)}>{`Alle ${w.schichten.length} Schichten zeigen`}</button> : null}
         <h3>Was geht schief?</h3>
         <div className="pu-wahl" role="group" aria-label="Panne">{PANNEN.map((p) => { const zu = p.braucht === "haus" && !s.haus;
-          return <button type="button" key={p.id} disabled={zu} aria-pressed={panne === p.id} data-uebung-panne={p.id} onClick={() => setPanne(panne === p.id ? null : p.id)}><b>{p.titel}</b><span>{zu ? (w.hausGrund || "Diese Schicht hat keine eigene Unterkunft.") : p.text}</span></button>; })}</div>
+          return <button type="button" key={p.id} disabled={zu} title={zu ? w.hausGrund || "Diese Schicht hat keine eigene Unterkunft." : undefined} aria-pressed={panne === p.id} data-uebung-panne={p.id} onClick={() => setPanne(panne === p.id ? null : p.id)}><b>{p.titel}</b><span>{zu ? (w.hausGrund || "Diese Schicht hat keine eigene Unterkunft.") : p.text}</span></button>; })}</div>
         {panne ? (r ? (r.fehler ? <p>Die Übung ließ sich nicht rechnen.</p> : <UebungErgebnis r={r} />) : <p>Wird gerechnet …</p>) : null}
       </>}
     </section>

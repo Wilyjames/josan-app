@@ -1,7 +1,7 @@
 // C2-PS-INNEN-W3 · 22.12.2026 — ANTRÄGE : « Wer wartet auf eine Antwort? » (CONTRAT-INNEN-1222). PUR.
 // Placement : le chemin d'une demande, de la question à l'inscription au plan. Un Tausch montre ses quatre conditions une à une ;
 // une absence reste « Abwesenheit » (jamais son motif) ; une demande de paie n'existe pas ici (ni montrée, ni comptée).
-import { txt, liste, istObj, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, stundenZwischen } from "./_w3.js";
+import { txt, liste, istObj, isoTag, deDatum, tageBis, fristWort, kontext, objekt, bedingung, modellBauen, schichtenVon, stundenSumme, arbeitsStunden } from "./_w3.js";
 import { belegObjekte } from "./_belege.js";
 
 const PAIE = /vorschuss|gehalt|lohn|abschlag|abzug|zahlung|auszahl|verdienst|pr[äa]mie|zulage|spesen/i;
@@ -77,7 +77,7 @@ function antragObjekt(k, a) {
           : st === "genehmigt" ? "Genehmigt, aber der Plan zeigt noch die alte Einteilung"
             : [STATUS_WORT[st], seit != null && seit > 0 ? `wartet seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : seit === 0 ? "heute gestellt" : null],
     verantwortlich: fertig ? null : st === "kollege" ? kollege || "Der Kollege" : st === "rueckfrage" ? wer || "Antragsteller" : "Einsatzleitung",
-    frist: fertig ? null : tag, stunden: typeof p.stunden === "number" ? p.stunden : stundenZwischen(p.von, p.bis),
+    frist: fertig ? null : tag, stunden: typeof p.stunden === "number" ? p.stunden : arbeitsStunden(p.von, p.bis),
     links: [k.sieht(a.mitarbeiterId) && txt(a.mitarbeiterId) && `mitarbeiter:${txt(a.mitarbeiterId)}`,
       tausch && k.sieht(a.zielMitarbeiterId) && txt(a.zielMitarbeiterId) && `mitarbeiter:${txt(a.zielMitarbeiterId)}`, baustelle && k.bau(baustelle)],
     bedingungen: bed,
