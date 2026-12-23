@@ -92,3 +92,8 @@ Les 14 clés que le Chef veut éteintes restent éteintes.
 - DATEV, dépenses sans compte connu : aucun compte inventé ; l'écran dit combien restent dehors et les montre. Le compte lui-même est au Steuerberater.
 - « Lohn-Grundlage » avec des personnes non libérées : contenu et montants inchangés, l'écran le dit avant l'export.
 - `netz:wieder_lesen_1223` : oui, après la correction du bandeau.
+
+## 15:21 · corrigé
+- `zwilling:entscheidungen_einsatzleitung_1223` : mon « oui » est retiré. La clé élargit ce qu'un profil voit : c'est au Chef. Éteinte.
+- `komm:ohne_antwort_1223`, `ma:zeiten_nach_schicht_1223` : oui après le BON.
+- L'Abgleich des absences ne se lance pas tout seul au démarrage (il écrit) ; la liste dit ce qui vient de s'ajouter.
