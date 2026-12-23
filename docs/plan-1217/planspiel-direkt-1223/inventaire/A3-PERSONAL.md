@@ -236,4 +236,6 @@ Voisins : 2 943 verts, 2 rouges. L'un était à moi (un test qui tenait l'ancien
 - **System-Health** : 0,9 s chez l'administrateur (aussi à 390), 0,7 s chez QM, lecture comprise. Rien à corriger.
 - **Dokumente** : l'écran est là en 0,1 s. Le mot « Lädt … » reste 3 s dans la corbeille : le serveur du banc refuse cette lecture (`daten->>vorlage`) et l'app réessaie. Limite du banc, pas mesuré en vrai.
 
-**En attente :** le nombre 59 / 3 du menu « Personal », à rejouer sur `c4/h98-pflichten-1223` quand la branche existe.
+## Le nombre du menu « Personal » : réglé par Z0
+Même parcours, profil Verwaltung, base d'essai. Sur `c4/sperre-next-1223` : 59 puis 57 après rechargement. Sur `c4/h98-pflichten-1223` @ 5153e2e0069 : 3 tout de suite, encore 3 sur six écrans et une minute plus tard. J'avais supposé une limite du banc : c'était faux, le défaut était dans l'app.
+**Pour Z0, pas prouvé en vrai :** quand la liste du serveur part vide, le menu ne montre aucun nombre pendant la première minute. L'app publie à 57 s et relit aussitôt, mais le nombre n'arrive qu'au rechargement suivant (vu jusqu'à 80 s). En production la liste n'est pas vide au départ.
