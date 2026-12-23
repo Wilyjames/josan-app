@@ -1,12 +1,13 @@
 // C2-ANTWORTEN · G11 · les nombres de la tête (D2.kz) dans l'app montée, base inventée, recomptés depuis les Schichten que la page montre (OBJ), sans le code qui les calcule.
 //   BANK_TMP=<d> node scripts/planspiel-direkt-1223/kopfzahlen-live.mjs --dist <dist avec la page bâtie> --karte <CLES.tsv> [--droles chefin,teamleiter] (le premier est la mesure des suivants) [--aus d.json]     rc 0 = tout vert
+//   --gleich 1 : tous les profils lisent tout (planspiel:alles_lesen_1223, migrations de C2-PROFILE13) : les quatre nombres sont les mêmes pour tous et aucun ne dit « mindestens ». --an cle,cle : clés de plus.
 import fs from "node:fs";
 const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; }; process.env.TZ = "Europe/Berlin";
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs"), warte = (ms) => new Promise((r) => setTimeout(r, ms)); let rot = 0; const ok = (n, w, d = "") => { console.log(`${w ? "OK  " : "ROT "} ${n}${d ? ` · ${String(d).slice(0, 500)}` : ""}`); if (!w) rot++; };
 const bis = async (f, max = 90000) => { const t = Date.now(); while (Date.now() - t < max) { const x = await f().catch(() => null); if (x) return x; await warte(200); } return null; }, r1 = (n) => Math.round(n * 10) / 10, std = (l) => r1(l.reduce((n, x) => n + x.std, 0)), einmal = (l) => new Set(l.map((x) => x.d)).size === l.length && l.every((x) => x.d >= 0);
 try {
-  const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223"], dist: arg("dist") });
-  let mass = null;
+  const bank = await bankStarten({ karte: arg("karte"), an: ["planspiel:fassung_1223", "planspiel:fassung_alle_profile_1223", ...arg("an", "").split(",").filter(Boolean)], dist: arg("dist") });
+  let mass = null, vier = null;
   for (const drole of arg("droles", "chefin").split(",")) {
     const s = await bank.sitzung({ drole, breite: 1440, planspiel: false, skala: 1 }), p = s.page, K = '[data-geste="planspiel-reiter-planspiel"]', N = drole + " · ";
     await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForSelector("nav", { timeout: 90000 }); await s.ruhig(15000); await s.geh("/mein_zwilling"); await p.waitForSelector(K, { timeout: 60000 }); await s.ruhig(6000); await p.click(K);
@@ -28,6 +29,11 @@ try {
     // un autre profil lit moins : son nombre est le même, ou il dit « mindestens » et nomme ce qui manque
     const ueb = await bis(async () => { for (const f of p.frames()) if (/\/stadt\.html/.test(f.url())) { const t = await f.evaluate(() => (window.frameElement.className === "" ? (document.querySelector('[data-do="uebK:luecke:0"]') || {}).innerText || "" : null)); if (t != null) return { t: t.replace(/\s+/g, " ") }; } return null; }, 5000), ng = (L.ng || []).map((x) => x.name);
     if (mass == null) mass = L.kommt.std; else ok(N + "gleiche Lücke wie die Leitung, oder „mindestens“ mit Namen", L.kommt.std === mass || (L.kommt.std < mass && ng.length > 0 && (!ueb || !ueb.t || (/mindestens/.test(ueb.t) && ng.every((n) => ueb.t.includes(n))))), `${L.kommt.std} von ${mass} · ${ng} · ${ueb && ueb.t}`);
+    // les quatre nombres de la tête : la Lücke (offen, netto), la plus grande cause, Dringendes, geplant gegen gearbeitet
+    const V = { offen: L.kommt.std, netto: L.netto, ursache: kz.blockaden[kz.blockade] ? [kz.blockaden[kz.blockade].grund, kz.blockaden[kz.blockade].frei] : null, dringend: kz.dringend && kz.dringend.n, planIst: [kz.planIst.plan, kz.planIst.ist, kz.planIst.ausgefallen, kz.planIst.unbekannt] }, fehlt = (L.ng || []).map((x) => x.name || x); vier = vier || V;
+    const anders = Object.keys(V).filter((k) => JSON.stringify(V[k]) !== JSON.stringify(vier[k])).map((k) => `${k}: ${JSON.stringify(V[k])} statt ${JSON.stringify(vier[k])}`);
+    if (arg("gleich") === "1") ok(N + "dieselben vier Zahlen wie die Leitung, ohne „mindestens“", !anders.length && !fehlt.length, [...anders, fehlt.length ? "nicht gelesen: " + fehlt.join(", ") : ""].filter(Boolean).join(" · ") || "gleich");
+    else ok(N + "eine andere Zahl nennt, was nicht gelesen ist", !anders.length || fehlt.length > 0, [...anders, fehlt.join(", ")].join(" · "));
     await s.zu();
   }
   await bank.zu();
