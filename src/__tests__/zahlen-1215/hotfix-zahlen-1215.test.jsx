@@ -8,6 +8,8 @@
 //   ④ AN, Lage : le goulot choisi par le Soll se dit « liegt am weitesten unter seinem Soll: − 107,2 Std. » (pas « verliert
 //      die meisten Stunden: − 40 », faux : Bestätigt perd 67,2) ; les tuiles gardent la décimale (« 107,2 Stunden ») ;
 //   ⑤ le module ne lève jamais et ne lit que sa clé.
+//  LAGE KLAR (d898b1f2907, 23.12, défaut signalé par le Chef, sans clé) : l'empreinte de `lage_seite` seule est relevée à nouveau. Les deux rendus comparés balise par
+//  balise : la raison à la place de « nicht gemessen », la liste du téléphone, « Nichts zu öffnen » ôté sous un chiffre sans porte, leurs règles CSS ; rien d'autre.
 //  Horloge figée (15.12.2026, 10:00 Berlin), UTC et Europe/Berlin. DONNÉES INVENTÉES. Aucun appel à Lexoffice (supabase
 //  simulé), aucune donnée de paie.
 // ============================================================

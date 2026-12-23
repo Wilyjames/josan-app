@@ -53,7 +53,7 @@
 //     (règle Q32) : chaque ligne comptée est une ligne visible.
 // ============================================================
 import { readFromKarte } from "../../lib/schalterKarte.js";
-import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
+import { dokumentSperrt } from "./dokumentSperrt1223.js"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { PRIO_RANG, prioNorm, istOffen, zaehleUngelesen, gruppiere } from "./logic.js";
 
 export const BUENDEL_SCHALTER = "n3:q2_reste_1213";
@@ -95,7 +95,8 @@ const neuesteZuerst = (a, b) => zeitText(b).localeCompare(zeitText(a));
 
 function buendelBauen(schluessel, mitglieder) {
   const m = mitglieder.slice().sort(neuesteZuerst);
-  const spitze = m.reduce((a, b) => (rang(b) < rang(a) ? b : a), m[0]);
+  const vorn = (x) => rang(x) - (dokumentSperrt(x) ? 0.5 : 0);   // 23.12 : à priorité égale, le document qui empêche de travailler passe devant
+  const spitze = m.reduce((a, b) => (vorn(b) < vorn(a) ? b : a), m[0]), sperrend = m.filter(dokumentSperrt);
   const fristen = m.filter((x) => istOffen(x) && x.deadline).map((x) => String(x.deadline)).sort();
   const z = zeitVon(m[0]);
   return {
@@ -114,7 +115,8 @@ function buendelBauen(schluessel, mitglieder) {
     zaehlt: m.some(zaehlt),
     created_at: z,
     deadline: fristen[0] || null,
-    mitglieder: m,
+    sperrend,
+    mitglieder: sperrend.length ? [...sperrend, ...m.filter((x) => !dokumentSperrt(x))] : m,
   };
 }
 

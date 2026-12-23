@@ -38,6 +38,10 @@ export const A3_1223_STAMM_TEXT = [
     alt: "setQualis(frisch);}", anzahl: 1 },
   { neu: "Der Eintrag und sein Stundenlohn verschwinden. Seine Dokumente, Nachweise und Abwesenheiten werden archiviert (im Verlauf nachlesbar). Geleistete Schichten, Leistungsnachweise und der Verlauf bleiben.",   // la boîte disait que les Nachweise restent : ils sont archivés
     alt: "Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben.", anzahl: 1 },
+  { neu: " import { falteAnmelden } from \"../../lib/hotfixEntlasten1215.js\";",   // MA-2 (23.12) : « Rechte öffnen » de la Lage ouvre l'endroit des droits
+    alt: "", anzahl: 1 },
+  { neu: "useEffect(()=>falteAnmelden({enthaelt:(a)=>a===\"stammdaten.alle_rechte\",oeffnen:()=>setRechteOffen(true)}),[]);",
+    alt: "", anzahl: 1 },
 ];
 /** L'écran sans ces corrections ; une correction absente ou double = erreur. */
 export function vorA3(s) {

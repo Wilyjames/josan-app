@@ -344,7 +344,7 @@ ${alle(".kf-item", "padding:12px 14px")}
 /* 23.12 · textes longs : la Baustelle choisie s'écrit entière dans le Postfach ; la note « noch keine Rechnung »
    porte son gris en ligne dans App.jsx (2,89 de contraste) ; au téléphone, l'avertissement d'une carte à 12 au moins. */
 .ln-mgmt.rf-dispo-postfach .jw-knopf>.jw-wert{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
-.dispo-plan .geld-banner>span[style*="136, 148, 162"]{color:var(--tx-muted)!important}
+.dispo-plan .geld-banner>span[style*="136, 148, 162"]{-webkit-text-fill-color:var(--tx-muted)}
 @media (max-width:620px){
  .dispo-plan .wm .wm-warn>small{font-size:max(var(--fs-xs),.75rem)}
  .shell .content label.chk{min-width:var(--tap,44px)}

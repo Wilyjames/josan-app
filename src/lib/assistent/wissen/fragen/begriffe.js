@@ -335,6 +335,7 @@ export const MUSTER = Object.freeze({
   "unt-f3": ["wer schlaeft haus", "wer schlaeft haus wohnt", "wo wohnt !meine", "wohnt person !meine", "haus person wohnt !meine", "haus wohnt person", "person wohnt haus", "haus person !kosten !frei"],
   "unt-f4": ["kosten haus gegenfahrt", "haus gegenfahrt", "marge haus", "kosten haus !frei"],
   "unt-f5": ["entscheidung vorbereitet", "entscheidung vorbereitet pruefung"],
+  "unt-f7": ["haus endet !wer !person", "wann haus endet !wer !person", "haus endet woche !wer !person", "haus wann endet !wer !person"],
   "unt-f6": ["letzter aufenthalt", "aufenthalt beachten", "frueher haus", "letzter haus", "letzter haus beachten"],
   // Fahrgemeinschaft
   "fg-f1": ["wer faehrt baustelle !fahrzeug !platz", "wer faehrt baustelle morgen !fahrzeug !platz", "wer faehrt baustelle heute !fahrzeug !platz", "wer mitwem fahrzeug morgen", "wer sitzt fahrzeug", "wer sitzt fahrzeug morgen", "wer sitzt fahrzeug heute", "wer faehrt mitwem !fahrzeug", "wer mitwem faehrt fahrt !fahrzeug", "wer faehrt vonwo", "wer faehrt morgen !fahrzeug", "wer fahrt vonwo", "wer faehrt !fahrzeug !platz !mitmir", "fahrt wasda", "fahrt wann", "fahrt heute !geaendert !nicht", "fahrt morgen !geaendert !nicht", "fahrt woche !geaendert !nicht !kilometer !spart", "fahrgemeinschaft !nicht !geaendert !zupruefen !spart !kilometer !platz", "wann faehrt fahrzeug", "faehrt fahrzeug morgen wann"],

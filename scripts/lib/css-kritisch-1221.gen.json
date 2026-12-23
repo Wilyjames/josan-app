@@ -58,7 +58,7 @@
  "regeln_zahl": 1705,
  "behalten": 1965,
  "css_zeichen": 243449,
- "voll_zeichen": 3359629,
+ "voll_zeichen": 3363905,
  "dateien": [
   "src/modules/tagesbericht/konstanten.js",
   "src/modules/tagesbericht/schrift.js",
@@ -71,6 +71,7 @@
   "src/styles/dispoTeam.js",
   "src/styles/dunkel.js",
   "src/styles/hautDeGamme.js",
+  "src/styles/langeTexte1223.js",
   "src/styles/lnModul.js",
   "src/styles/lnZentrale.js",
   "src/styles/ma-app-tokens.js",
@@ -135,7 +136,7 @@
   "src/styles/wochenplan.js",
   "src/styles/zentraleV2.js"
  ],
- "hash": "d58c090976975974402b2ef04ff7fcef",
+ "hash": "6e196ca21f2d3e1664b07fb48b8c61ad",
  "jetons": [
   "C",
   "FONT_MONO",

@@ -10,7 +10,10 @@ const FG = { view: "fahrgemeinschaft" };
 const tagDer = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1));
 const tageDer = (x) => { if (x.f.zeit.genannt !== "woche") return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
 const wort = (x) => (x.f.zeit.genannt === "woche" ? zeitraum(x.f).wort : tagWort(tagDer(x)));
-const fahrten = (x, tag) => [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag), ...fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag)];
+/** Derselbe Fahrer, derselbe Tag, dieselbe Baustelle, dieselbe Abfahrt : une seule Fahrt, même si elle est dans les deux registres (MA-2 : 6 pour 3). Une heure vide d'un côté : la même. */
+const wer = (f) => txt(f.fahrerId) || txt(f.fahrerName).toLowerCase(), ort = (f) => txt(f.baustelle || f.zielOrt).toLowerCase();
+const dieselbe = (a, b) => !!wer(a) && (wer(a) === wer(b) || (!!txt(a.fahrerName) && txt(a.fahrerName).toLowerCase() === txt(b.fahrerName).toLowerCase())) && ort(a) === ort(b) && (!txt(a.abfahrtZeit) || !txt(b.abfahrtZeit) || txt(a.abfahrtZeit) === txt(b.abfahrtZeit));
+const fahrten = (x, tag) => { const fg = fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag); return [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag && !fg.some((g) => dieselbe(f, g))), ...fg]; };
 const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : ", allein";
 
 export const FAHRT = {

@@ -186,6 +186,4 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 @media(min-width:641px) and (max-width:1024px){.shell .rf-personal-best .sec-h>.rf-personal-best-ma{margin-bottom:10px}}
 /* 23.12 · CSS-BUERO. « Stunden ohne Person » en sombre : la carte lit --bg, que personne ne pose ; elle restait blanche sous un texte clair (1,21). */
 [data-anker="ze-ohne-person-dialog"]{--bg:var(--flaeche)}
-/* 23.12 : la deuxième pastille des coûts est décalée par un style en ligne ; elle s'aligne sur la première */
-.rf-personal-schulungen .conf-pill[style*="margin-left"]{margin-left:0!important}
 `;

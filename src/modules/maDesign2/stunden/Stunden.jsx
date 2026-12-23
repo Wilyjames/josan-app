@@ -12,7 +12,7 @@
 //  Anschluss bräuchte, bleibt sichtbar und leer : MQ2_MANQUE_STUNDEN.
 // ============================================================
 import { useEffect, useMemo, useState } from "react"; import { stundenSchichtGehoert, stundenFiche, stundenSitzungMaId } from "./stundenNachFiche.js";   // n°38 (21.11)
-import { useBreit } from "../breit.js"; import { maPlatzAn, STUNDEN_ZUERST } from "../../../lib/maPlatz1223.js"; import PlatzZu from "../../ma-design/PlatzZu.jsx";
+import { useBreit } from "../breit.js"; import { geplantTeilen, maPlatzAn, STUNDEN_ZUERST } from "../../../lib/maPlatz1223.js"; import PlatzZu from "../../ma-design/PlatzZu.jsx";
 import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
@@ -266,12 +266,14 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   // MA-2 (23.12.2026) : Woche und Monat zeigen das Netto OHNE 8-h-Minimum, Kopf und Tag MIT (128:00 oben, 120:00 im Monat). Die Zeile nennt jetzt, was dazukommt ; keine Zahl ändert sich.
   const dazuBoden = (passt) => { const b = rows.reduce((s, r) => s + (passt(r) ? boden.get(r.id) || 0 : 0), 0); return b > 0 ? ` · ${tt("dazu 8-h-Minimum")} +${fmtH(b)}` : ""; };
   const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
+  const plan = geplantTeilen(planned);
   const liste = seg === "tag"
     ? platz ? (<>
+      {plan.heute.length > 0 && <><div className="mx-grp-l">{tt("Heute")}</div>{plan.heute.map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
       <div className="mx-grp-l">{tt("Geleistet")}</div>
       {done.length ? done.slice().reverse().slice(0, alleZeigen ? undefined : STUNDEN_ZUERST).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />) : leer("Noch keine Einsätze.")}
       {!alleZeigen && done.length > STUNDEN_ZUERST ? <button type="button" className="mx-srow" data-anker="ma-stunden-alle" onClick={() => setAlleZeigen(true)}><span className="mx-tx"><b>{tt("Alle zeigen")} ({done.length})</b></span></button> : null}
-      {planned.length > 0 && <PlatzZu titel={`${tt("Geplant")} (${Math.min(5, planned.length)})`} anker="ma-stunden-geplant-zu" karte={false}>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</PlatzZu>}
+      {plan.danach.length > 0 && <PlatzZu titel={`${tt("Geplant")} (${plan.danach.length})`} anker="ma-stunden-geplant-zu" karte={false}>{plan.danach.map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</PlatzZu>}
     </>) : (<>
       {planned.length > 0 && <><div className="mx-grp-l">{tt("Geplant")}</div>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
       <div className="mx-grp-l">{tt("Geleistet")}</div>

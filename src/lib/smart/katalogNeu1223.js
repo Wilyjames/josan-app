@@ -9,6 +9,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("plan-f11", "planung", "Wie viele Baustellen haben wir diese Woche?", "plan"),
   E("pers-f9", "personen", "Wie viele Mitarbeiter haben wir?", "stamm"),
   E("mat-f7", "material", "Welche Artikel liegen unter dem Mindestbestand?", "material"),
+  E("unt-f7", "unterkunft", "Welche Unterkunft endet bald?", "unterkunft"),
   E("ma-f11", "mitarbeiter", "Was muss ich noch bestätigen?", null),
   E("ma-f12", "mitarbeiter", "Welche Belege fehlen von mir?", null),
   E("ma-f13", "mitarbeiter", "Ist meine Lohnabrechnung da?", null),
