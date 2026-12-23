@@ -131,3 +131,14 @@ Morceaux 17 à 24 sur 48, joués par S5 sur un arbre d'essai (h98-konto 4494228e
 - `p095-f1-au-fehlt-entsperrt` (ne démarrait pas) : ouvrir l'AU ferme aussi sa cloche ; le banc le vérifie.
 - `cycles-scenes-1219` (2) : version de P1 reprise. `praefixliste` (1) : version de MA-2 reprise.
 - Reste de la part 1 : `blatt-layout` et `ouverture` : deux corrections du mot « Leitwerk » se contredisaient ; 84fbe525a86 n'en garde qu'une.
+
+## Part 3/6 (CSS-BUERO), arrêtée sur ordre : `c4/rouges-3-1223` @ 89d75ee0f87
+Joués : les morceaux 17, 18 et 19 sur 48 (696 fichiers), 5 rouges, tous des bancs dépassés, corrigés. **Pas joués : 20 à 24 sur 48.**
+
+| Banc | Cause | État |
+|---|---|---|
+| `css-start-schirme-1222` | lisait la valeur d'un attribut (« auditmappe.laedt ») comme une classe | corrigé |
+| `francais-sichtbar` | trois lignes connues ont changé d'un mot ; liste refaite par son outil, 3910 → 3897 | corrigé |
+| `keine-quelle-1221` | trois lignes de LAGE KLAR (d898b1f2907) pas reconnues | corrigé |
+| `autopilot-1214-interface` | cherchait `konfigSetzen` à un numéro de ligne fixe | corrigé |
+| `audit-1011-m11-ocr-dev` | `maVorrat()` prend une liste depuis 26548733537 | corrigé |
