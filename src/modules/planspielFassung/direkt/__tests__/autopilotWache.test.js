@@ -198,6 +198,15 @@ describe('Autopilot · die wirkliche letzte Lesung hinter den Bauern', () => {
   })
 })
 
+describe('Autopilot · Seite und App sprechen nacheinander', () => {
+  it('sprach bisher nur die Seite, ersetzt das Wort der App ihre Zeit, auch wenn es eine ältere Lesung nennt ; danach gilt die Reihenfolge wieder', () => {
+    const w = lesungAn(wacheNeu({ jetzt: T0, lesung: T0 }), { gelesen: T0, fehlt: [], seite: true }, T0).w, r = lesungAn(w, { gelesen: T0 - 50 * M, fehlt: [] }, T0 + M)
+    expect(r.w).toMatchObject({ lesung: T0 - 50 * M, laeuft: true }); expect(r.neuer).toBe(false); expect(alterMin(r.w, T0 + M)).toBe(51)
+    expect(lesungAn(w, { gelesen: T0 - 65 * M, fehlt: [] }, T0 + M).w).toMatchObject({ laeuft: false, art: 'veraltet' })   // zu alt: Er hält sofort an
+    expect(lesungAn(r.w, { gelesen: T0 - 55 * M, fehlt: [] }, T0 + 2 * M).w).toBe(r.w)
+  })
+})
+
 describe('Autopilot · die Fassung für die Seite', () => {
   it('ist dieselbe Regel, ohne import und export', () => {
     const t = seiteText(), W = new Function(t + 'return WACHE')(); expect(t).not.toMatch(/^export |^import /m); const w = pruefen(wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M); expect(W.pruefen(W.wacheNeu({ jetzt: T0, lesung: T0 }), T0 + 70 * M)).toEqual(w); expect(W.freigeben(w, mensch, T0 + 70 * M)).toEqual(freigeben(w, mensch, T0 + 70 * M))

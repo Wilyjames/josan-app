@@ -94,10 +94,11 @@ export function pruefen(w, jetzt, vor = 0) {
  */
 export function lesungAn(w, d, jetzt, vor = 0) {
   const a = werten(d, jetzt, w.regel)
-  if (a.gut && (a.um != null ? a.um < (w.um ?? w.lesung ?? a.um) : istZeit(w.lesung) && a.gelesen < w.lesung)) return { w, neuer: false, belegt: [], mangel: '' }   // eine überholte Antwort, die spät ankommt
+  const ersetzt = a.gut && w.seite === true && !a.seite   // bisher sprach nur die Seite für die App: Ihr eigenes Wort gilt, auch wenn es eine ältere Lesung nennt. Sonst wären die Daten zu jung
+  if (!ersetzt && a.gut && (a.um != null ? a.um < (w.um ?? w.lesung ?? a.um) : istZeit(w.lesung) && a.gelesen < w.lesung)) return { w, neuer: false, belegt: [], mangel: '' }   // eine überholte Antwort, die spät ankommt
   const neuer = a.gut && (!istZeit(w.lesung) || a.gelesen > w.lesung), fehlt = a.gut ? a.fehlt : namen([...w.fehlt, ...a.fehlt]), anders = fehlt.join('|') !== w.fehlt.join('|')
   const quellen = quellenNach(w, a, jetzt), offen = new Set(offeneQuellen(w)), belegt = quellen.filter((q) => q.da != null && offen.has(q.name)).map(({ name, da }) => ({ name, da }))
-  let n = { ...w, fehlt, quellen, ...(a.gut ? { lesung: a.gelesen, um: a.um ?? w.um } : {}), ...(neuer ? { vor } : {}) }
+  let n = { ...w, fehlt, quellen, ...(a.gut ? { lesung: a.gelesen, um: a.um ?? w.um, seite: a.seite } : {}), ...(neuer ? { vor } : {}) }
   /* Lesungen kommen im Takt der Änderungen: Läuft er, steht nur in der Spur, was etwas ändert ; mehrere gleiche hintereinander sind EIN Eintrag (`mal`). */
   if (!w.laeuft || anders || !a.gut) {
     const grund = [a.gut || a.fehlt.length ? '' : a.mangel, fehlt.length ? `Nicht gelesen: ${fehlt.join(', ')}.` : ''].filter(Boolean).join(' ')
