@@ -365,8 +365,8 @@ ${k(".dok-regeln>summary", D)}{font-size:14px;font-weight:650;color:var(--tinte)
    le libellé ne colle plus à son champ. */
 @media(min-width:641px){
 .shell .nk-panel .nk-feld{gap:5px}
-.shell .nk-panel .jw.nk-inp{width:100%;max-width:26em;padding:0;border:0;background:transparent;box-shadow:none}
-.shell .nk-panel .jw.nk-inp>.jw-knopf{width:100%}
+.shell .nk-panel .jw.nk-inp{width:100%;max-width:26em;padding:0}
+.shell .nk-panel .jw.nk-inp>.jw-knopf{width:100%;border:0;background:transparent;box-shadow:none;border-radius:inherit}
 .shell .nk-panel .datum-feld.nk-inp{max-width:26em;height:44px;min-height:44px;padding-top:0;padding-bottom:0}}
 `;
 
