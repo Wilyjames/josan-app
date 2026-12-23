@@ -17,3 +17,6 @@
 .kzeile>i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--t);color:var(--t);font-style:normal;font-size:12px;font-weight:650;display:grid;place-items:center}
 .kzeile b{color:#eef7ff}.kzeile small{display:block;color:#b9cddc;font-size:12.5px;line-height:1.4;margin-top:2px}.kzeile strong{color:var(--t);font-weight:620}
 @media (max-width:560px){.mz3{grid-template-columns:minmax(0,1fr);gap:6px}.mz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:10px;align-items:center;padding:8px 10px}.mz small{grid-row:1 / span 2}.mz b{font-size:16px;margin:0}.kz4.vier{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Protokoll: Uhrzeit mit Sekunden, Punkt in der Farbe des Eintrags, Text daneben */
+.log.prot{grid-template-columns:62px 12px minmax(0,1fr);align-items:start;gap:8px}.log.prot time{font-variant-numeric:tabular-nums}.log.prot .pkt{color:var(--t);margin-top:6px}

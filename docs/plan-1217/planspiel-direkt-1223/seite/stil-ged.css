@@ -43,7 +43,7 @@
 .ap-alter>b{position:absolute;top:0;left:clamp(0px,calc(var(--p) - 2px),calc(100% - 4px));width:4px;height:17px;border-radius:2px;background:var(--t);box-shadow:0 0 0 3px color-mix(in srgb,var(--t) 25%,transparent)}
 .ap-alter span{position:absolute;top:18px;font-size:10.5px;color:#93acbf;white-space:nowrap}
 .ap-alter .m5{left:8.33%;transform:translateX(-50%)}
-.ap-alter .m60{right:0}
+.ap-alter .m60{right:0}.ap-alter span span{position:static}
 .ap-uhr{margin-top:6px}
 .ap-uhr b{font-size:15px}
 /* Aktionen */

@@ -1,8 +1,8 @@
 # C2-VITESSE-SERVEUR (ligne 3) : lire vite, garder la dernière lecture
 
-PRÊT · `leseFenster.js`, `vorn.js`, `ablage.js`, branchés dans `dauerlauf.js` · migration 20261223110000 · c2/direkt-serveur-1223 @ e65271caf43 · égalité 200 692/200 692 valeurs (BAU et EINZEL, avec et sans fenêtre, même ordre) · carte 2,4 à 2,5 s
+PRÊT · `leseFenster.js`, `vorn.js`, `vergessen.js`, `ablage.js`, branchés dans `dauerlauf.js` et `lauf.js` · migration 20261223110000 · c2/direkt-serveur-1223 @ 35d398688c3 · égalité 200 692/200 692 valeurs (BAU et EINZEL, avec et sans fenêtre, même ordre) · carte 2,4 à 2,5 s
 
-Contient c2/direkt-lauf-1223. Réuni sans conflit à h96 (f032e84fca6) + bau + einzel + profile. 74 tests en UTC et à Berlin, dont PGlite. 51 bancs voisins : 4 rouges, les mêmes sans ce lot (audit-gesten, q9-textes). lot_fini CONTROLE-OK, --pruefen à 0.
+Contient c2/direkt-lauf-1223 @ bd67202eb52. Sans conflit avec h96, bau et la réunion du compte 4. 78 tests en UTC et à Berlin, dont PGlite. 51 bancs voisins : 4 rouges, les mêmes sans ce lot (audit-gesten, q9-textes). Statistik : 1 029/1 029. lot_fini CONTROLE-OK, --pruefen à 0.
 
 ## À poser par COORD2
 - **20261223110000_planspiel_fassung_ablegen_1223** (+ inverse). L'ordre avec la table de h95 est libre ; sans la table, l'appel répond 42P01 et la page continue. **Je n'ai pas vu h95** (pas encore poussé) : la table du banc est imitée d'après le contrat, `inhalt` joué en `text` et en `jsonb`. Une colonne obligatoire de plus dans h95 ferait échouer la fonction : à vérifier en staging.
@@ -33,4 +33,13 @@ Refaire : `browser.mjs … --latenz 80 [--fenster 0]`.
 - **C2-PLAN-BILD (`bau`)** : mettre `gern: ['AS']`. Dans la chaîne d'origine, sans l'état de l'app lu avant, l'Einsatzleitung dit « Bestätigt: nicht gelesen » alors que la réponse existe (« alle haben zugesagt », « 1 Zusage fehlt »), et Finanzen diffère de quelques centimes. 224 valeurs. Pas revérifié avec le nouveau socle.
 - **Toutes** : pendant un passage, l'app elle-même écrit parfois (`zwilling_auftrag_anlegen`, 39 fois au démarrage sur une base vierge). Ce n'est pas un Teil. Une fonction qui n'est ni `…_lesen` ni dans `FENSTER_LESER` compte comme une écriture et vide la fenêtre : si ton Teil appelle une lecture au nom différent, ajoute-la à cette liste (le banc vérifie qu'elle ne change rien).
 
-EN COURS · la suite de lectures de `finanzen` dans `bau` (demande de C2-PLAN-BILD, point 5)
+## Corrigé en route : des valeurs gardées toute la session
+L'app garde les coûts par Baustelle pour la SESSION, les prix 5 minutes, les Belege 1 minute, Verwaltung, Fuhrpark et Material 30 secondes. En direct, une facture changée serait restée invisible jusqu'au rechargement, sous une heure de lecture fraîche. Chaque passage les oublie maintenant d'abord (`vergessen.js`), sauf si seuls des messages ou avis ont changé.
+- Vérifié en comptant les relectures : avant, la vieille valeur était resservie ; après, relue une fois. Dans ce monde inventé, l'écart ne se voyait pas à l'écran.
+- `gleich.mjs --aendern` vide cette mémoire avant son passage « tout neuf » : sans cela, il ne pouvait pas voir ce défaut. À refaire pour les Teile qui passent par Finanzen ou Projekte (`aenderungen/geld-und-bestand.mjs`).
+- **Fichier de paie touché** : `statistik/lohnkosten.js`, une ligne : les sommes par mois se lisent ensemble au lieu de l'une après l'autre. Mêmes valeurs, même erreur (test).
+
+## Pas atteint
+**« Vu en moins de 5 s » après un changement** : sur la base du banc (une requête à la fois, +80 ms), une Absage est dans `graph` après 4,6 s, dans `einzel` après 4,6 s, dans les maisons (`bau`) après 9,8 s. `bau` recalcule ses 34 lieux à chaque réponse ; à moi seul je ne peux que raccourcir ses lectures. Piste pour C2-PLAN-BILD : ne relire que les lieux dont une source a changé (`{ geaendert, alt }` du socle).
+
+FINI · ligne 3. Libre pour un contrôle de la Réserve.

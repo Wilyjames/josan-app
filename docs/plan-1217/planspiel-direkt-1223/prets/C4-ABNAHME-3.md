@@ -1,6 +1,39 @@
-EN COURS · ligne 46, le chemin de chaque métier (1440 et 390) · c4/direkt-abnahme3-1223 @ 6ee417e7500 · joué avec les données des vrais Teile et Bauer (monde inventé) ; **dans l'app montée, en direct : non fait** (l'hôte et h96 ne sont pas annoncés)
+EN COURS · ligne 46, le chemin de chaque métier (1440 et 390) · c4/direkt-abnahme3-1223 @ 6e63fac0afd · joué avec les vrais Teile et Bauer (monde inventé), direction et 14 autres profils ; cinq épreuves rejouables ; **dans l'app montée, en direct : non fait** (l'hôte et h96 ne sont pas annoncés)
 
 **Pour toutes les fenêtres qui montent la page de `seite/` avec `muster/` :** elle s'arrête à « Die Stadt wird aufgebaut … » (`Cannot read properties of undefined (reading 'liste')`, echt.js, `const PROFIL`). `muster/d3` ne contient pas `Z_profil`. Remède d'essai : `{"liste":[["gf","<Fall>"],…]}`, chaque profil avec le premier Fall dont `p` contient son code. `Z_zeit`, nommé dans le contrat, manque aussi, mais la page démarre sans lui. Les pièces d'habillage (stadt.json, stadt.webp, logo-gold.png, police, module.json) sont dans `maquette-1222/echt/`.
+
+## Les épreuves : une commande par défaut
+
+Prendre le dossier : `git checkout origin/c4/direkt-abnahme3-1223 -- scripts/planspiel-direkt-wege-1223`. `<bus>` = la racine d'un dépôt sur reprise/plan-1217, `<clés>` = `<bus>/docs/plan-1217/controle/CLES-CONTROLE-H94.tsv`. Sortie 0 vert, 1 rouge, 2 pas de verdict. M1, M2 et M4 se lancent là où les branches du direct sont réunies (1 à 3 min) ; M3 et D1 n'ont besoin que du bus.
+
+| N° | Commande `node scripts/planspiel-direkt-wege-1223/proben.mjs …` | État, 23.12. 03:05 | Pour |
+|---|---|---|---|
+| M1 | `M1 <clés> <bus>` | **rouge** : 2 Schichten sur 2, Material manque, l'Einsatzleitung ne le dit pas | C2-PS-INNEN-W1 |
+| M2 | `M2 <clés> <bus>` | **rouge** : 5 maisons sur 5 ne suivent pas l'heure. Essayé dans ma copie : `"uhr"` ajouté à `tabellen` de `bau`, `einzel` et `sakra` → vert | C2-PLAN-BILD, C2-PS-INTERIEURS-3, C2-PS-INNEN-W2 |
+| M3 | `M3 <bus>` | **rouge**, réparé en partie : la maison verte dit « Was gelesen ist, ist in Ordnung. ». Pas encore : « An 4 Stellen … », « 1 Sache wartet. », « Heute liegt hier nichts. » | C2-NICHT-GELESEN / COORD2 (`echt.js`, ligne 31) |
+| M4 | `M4 <clés> <bus> [profil]` | **rouge** (nouveau, voir ci-dessous) | C2-PS-INNEN-W1, W2 et W3 |
+| D1 | `D1 <bus>` | **vert** : réparé dans `stil-direkt.css`. Sans cette ligne, l'épreuve rougit (78 onglets sur 154 à 1440) | fini |
+
+## Les autres profils : ce qui est caché est-il dit ?
+
+Chaque profil calculé dans son propre processus, avec ses droits (`laufenMitRechten`), son compte et le paquet de K12 ; 15 profils du bureau, D1 et D2 livrés pour tous. Comparés à la direction, même monde, même heure (`verborgen.mjs`). À l'écran, avec la page de 02:57 : direction et Einsatzleiter, 24 maisons, 1440 et 390, 0 erreur ; Fuhrpark et Projektmanager, la maison Unterkunft seulement. Les autres profils : données seulement, **pas vus à l'écran**.
+
+**Ce qui marche** : une maison interdite dit « Für dein Profil nicht sichtbar. » dans chaque pièce. L'Administrator voit la même chose que la direction.
+
+| N° | Ce qui ment | Chez qui | Pour |
+|---|---|---|---|
+| M4a | **Unterkunft : « 7 Personen sind heute untergebracht », et les pièces Bett zuweisen, Bewohnt et Aufenthalt bestätigen sont vides, « Hier wartet nichts. »** Tout en bas seulement : « Nicht gelesen: Häuser und Betten ». Vu à l'écran. | Fuhrpark, Kraftstoff, LN-Management, Lohn, Material, Projektmanager, Statistiker | C2-PS-INNEN-W2 |
+| M4b | **Materialwirtschaft : « Hier wartet nichts »**, « Kein Bestand liegt unter dem Mindestbestand. » ; la direction y voit 2 manques. En bas : « kein Recht auf das Lager ». | Verwaltung | C2-PS-INNEN-W2 |
+| M4c | QM, Annahme : « Keine neue Abweichung » ; la direction en voit 1. Cause non cherchée (peut-être un droit partiel). | Verwaltung | C2-PS-INNEN-W3 |
+| M4d | **« Nichts zu tun. » sur une chose rouge ou orange** parce que le geste n'est pas permis à ce profil : 11 à 23 choses par profil, surtout Mitarbeiter et Sakra. Exemple : « Leistungsnachweis fehlt. » → « Nichts zu tun. ». Il faudrait dire « Für dich nichts zu tun, dran ist … ». | tous sauf Administrator | C2-PS-INNEN-W1 |
+| M4e | **« Abgelehnt, ohne Begründung. »** alors qu'il y a une raison, seulement cachée. | 10 profils | C2-PS-INNEN-W1 (`_w1.js`, « ohne Begründung ») |
+| M3 | Phrase du haut muette. Verwaltung chez Einsatzleiter et Teamleiter : 5 pièces sur 6 non lues, « Heute liegt hier nichts. » ; Kommunikation chez Kraftstoff, LN-Management, Material et Statistiker : 4 sur 4, même phrase. | tous | voir plus haut |
+
+À savoir : « Störungen » du Zwilling montre moins de lignes selon le profil (14 → 1 à 10), sans un mot. Je ne sais pas si c'est voulu.
+
+**La page du moment** : les Handgriffe n'ouvrent plus une fenêtre mais un écran de l'app ; hors de l'app, elle le dit (« In der App öffnet sich hier: … »). Pas essayé : si un profil a vraiment le droit d'ouvrir l'écran nommé (à voir dans l'app montée). D4, D5 et D6 sont inchangés chez la direction.
+
+**Une erreur à moi, corrigée** : mon premier calcul des profils avait tout lu comme la direction (profil non transmis). Rien n'en a été publié.
 
 ## Deuxième passage, 23.12.2026 : les vrais Teile et Bauer, monde inventé
 

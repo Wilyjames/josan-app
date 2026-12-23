@@ -11,7 +11,7 @@ PRÊT · L1 « Régler pour de vrai » · app : c2/direkt-einstellen-1223 @ 8e93
 - **Seulement en Probe** : l'Ausführer d'un domaine et les Betriebswerte (`betrieb.js`).
 - **Réglage d'une maison** : D2 n'a pas sa clé, la page la retrouve par le nom s'il est unique ; sinon elle dit « Nur in der App selbst einstellbar ».
 - **Fichiers partagés touchés, peu de lignes** : `teile/d3-act.js` (fenêtre `einstJa`), `teile/e1-direkt.js` (`EINST.putzen()`), `bauen.py` (EINAPP dans GLOB), `reihenfolge.txt`. Dans `einstell.js` : uhr, netz, key, selbst, Aufträge non lus → « gerade nicht gelesen » ; aucun Auftrag → « Im Moment wartet nichts ».
-- **Défaut trouvé, pas de L1 (pour C2-NICHT-GELESEN / C2-PLAN-DESIGN)** : `pruefen-direkt.mjs` s'arrête à l'étape « kaputte Lesung » (ligne 54), avec et sans mes changements (joué sur 2514e0b7ba2). La page ne signale plus `fehler` pour un D2 illisible. Cause probable, non prouvée : `ungelesen.js` remplit désormais les morceaux absents, donc une lecture cassée s'afficherait vide au lieu de garder l'ancienne page. Les étapes suivantes et la largeur 390 de ce contrôle n'ont pas tourné.
+- **Page réunie du 23.12. (015a703d74a)** : « Alle Einstellungen » plantait à l'ouverture (`R.basis is not a function`, `einstell.js` : dans EINST, `R` est la liste des réglages). Corrigé (`EINST_HALT`). Rejoué dessus : L1 40/40. `pruefen-direkt.mjs` 145/145, joué juste avant cette correction d'une ligne.
 
 ## Ligne 18
 
