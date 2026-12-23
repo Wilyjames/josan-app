@@ -40,6 +40,21 @@ describe('eine verschluckte Lesung', () => {
     teile.push({ name: 'haus', braucht: ['B'], liefert: ['C'], tabellen: [], rechne: async (K) => ({ C: K.B }) })
     const K1 = kontextNeu({ sb, jetzt: T0 }), a = await laufen(K1, teile, { atmen: null, gleichzeitig: 3 }), z = Object.fromEntries(a.bericht.map((e) => [e.name, e.zustand])); expect(z).toEqual({ schuld: 'fehler', nachbar: 'fertig', haus: 'fertig' }); expect(a.bericht).toHaveLength(3)
   })
+  it('eine Rechnung, die mehrere Teile teilen, verschluckt die Störung: Wer sie übernimmt, gilt nicht als gelesen, allein oder nebeneinander ; der Nachbar bleibt ganz', async () => {
+    for (const gleichzeitig of [1, 3]) {
+      let zu = true; const sb = { rest: { fetch: async (u) => new Response('[1,2]', { status: zu && /stand/.test(u) ? 500 : 200 }) } }, lies = (K, n) => K.sb.rest.fetch(U + 'rpc/' + n, { method: 'POST', body: '{}' })
+      const geteilt = (K) => K.einmal('haus', async () => { const r = await lies(K, 'tagesbericht_stand'); return r.ok ? (await r.json()).length : 0 })
+      const teile = ['a', 'b', 'c'].map((name) => ({ name, braucht: [], liefert: [name.toUpperCase()], tabellen: [], rechne: async (K) => ({ [name.toUpperCase()]: await geteilt(K) }) }))
+      teile.push({ name: 'nachbar', braucht: [], liefert: ['N'], tabellen: [], rechne: async (K) => ({ N: (await (await lies(K, 'zwilling_regler_ziel')).json()).length }) })
+      const K1 = kontextNeu({ sb, jetzt: T0 }), r1 = await laufen(K1, teile, { atmen: null, gleichzeitig }), z1 = Object.fromEntries(r1.bericht.map((e) => [e.name, e.zustand])); expect(z1).toEqual({ a: 'fehler', b: 'fehler', c: 'fehler', nachbar: 'fertig' })
+      expect(sagen(r1.bericht, teile, new Map()).map((x) => x.was)).toEqual(['Tagesberichte']); expect(K1.werte.get('N')).toBe(2); expect(K1.ohr).toBe(null)
+      zu = false; const K2 = kontextNeu({ sb, jetzt: T0 + 1000, alt: K1 }); await laufen(K2, teile, { atmen: null, gleichzeitig, tabellen: [] }); expect([K2.A, K2.B, K2.C]).toEqual([2, 2, 2])
+    }
+  })
+  it('zwei Schritte: Eine geteilte Rechnung aus dem ersten bringt ihre Lücke nicht stumm in den zweiten', async () => {
+    const sb = { rest: { fetch: async () => new Response('x', { status: 500 }) } }, teil = (name) => ({ name, braucht: [], liefert: [name.toUpperCase()], tabellen: [], rechne: async (K) => ({ [name.toUpperCase()]: await K.einmal('haus', async () => ((await K.sb.rest.fetch(U + 'rpc/tagesbericht_stand', { method: 'POST', body: '{}' })).ok ? 1 : 0)) }) })
+    const K = kontextNeu({ sb, jetzt: T0 }); await laufen(K, [teil('a')], { atmen: null }); const r = await laufen(K, [teil('b')], { atmen: null }); expect(r.bericht[0].zustand).toBe('fehler'); expect(K.werte.has('B')).toBe(false)
+  })
   it('eine Funktion des Servers, die während der Rechnung fällt, zählt auch ohne Erklärung ; « quellen » behält sie selbst und wird nur genannt und nachgelesen', async () => {
     let kaputt = false; const sb = { rest: { fetch: async () => (kaputt ? new Response('x', { status: 500 }) : new Response('[1]')) } }, teil = { name: 'einst', braucht: [], liefert: ['E'], tabellen: [], rechne: async (K) => { const r = await K.sb.rest.fetch(U + 'rpc/zwilling_ablauf_stufen_lesen', { method: 'POST', body: '{}' }); return { E: r.ok ? 1 : 0 } } }
     const lauf = async (alt, t) => { const K = kontextNeu({ sb, jetzt: t, alt }), r = await laufen(K, [teil], { atmen: null }); return { K, e: r.bericht[0] } }
@@ -48,6 +63,10 @@ describe('eine verschluckte Lesung', () => {
   })
   it('eine Funktion, die der Server nicht hat (404), ist keine Störung: genannt, nichts zurückgehalten, nichts im Kreis gelesen', async () => {
     const w = welt(); w.kaputt.add('zwilling_fakten'); w.status = 404; const a = await w.lauf(null, T0); expect(a.z.kosten.zustand).toBe('fertig'); expect(a.z.kosten.luecken).toBeUndefined(); expect(a.r.gefallen).toEqual(['zwilling_fakten'])
+  })
+  it('die Zahlen der Signale : gefallen, werden sie oben genannt und wieder gelesen', async () => {
+    const { teil: signale } = await import('../teile/signale.js'), { wortFuer: wort } = await import('../gefallen.js')
+    expect(signale.sagtSelbst).toBe('rpc'); expect(wort('rpc:planspiel_signale_zahlen')).toBe('Zahlen der Signale')
   })
   it('was niemand erklärt und keinen Namen hat (ein anderer Bildschirm der App), hält niemanden auf ; ein Refus oder eine ausgeschaltete Funktion ist keine Störung ; `sagtSelbst` bleibt frei', async () => {
     const w = welt(); let a = await w.lauf(null, T0); w.kaputt.add('andere_seite'); let b = await w.lauf(a.K, T0 + 1000); expect(b.z.chat.zustand).toBe('fertig'); expect(b.r.gefallen).toEqual(['andere_seite']); expect(sagen(b.r.bericht, w.teile, new Map(), null, [], b.r.gefallen)).toEqual([])
@@ -89,6 +108,14 @@ it('Bauer « rest »: ein Teil fehlt, sein letzter Wert von heute bleibt stehen 
   const mit = async (gelesen) => { K0.letzte.clear(); if (gelesen) K0.letzte.set('SIGNALE', { wert: { marke: 1 }, gelesen }); try { await teil.rechne(K0) } catch { /* nur was hineingeht, zählt hier */ } return rf.mock.calls.at(-1)?.[0].SIGNALE ?? null }
   expect([await mit(T0 - 60000), await mit(T0 - 86400000), await mit(null)]).toEqual([{ marke: 1 }, null, null]); rf.mockRestore()
   let zu = false; const t = [{ name: 'a', braucht: [], liefert: ['A'], tabellen: ['ta'], rechne: async () => { if (zu) throw Object.assign(new Error('permission denied'), { gesperrt: true }); return { A: 1 } } }], K1 = kontextNeu({ jetzt: T0 }); await laufen(K1, t, { atmen: null }); zu = true; const K2 = kontextNeu({ jetzt: T0 + 1000, alt: K1 }); await laufen(K2, t, { atmen: null }); expect([K2.werte.has('A'), K2.letzte.has('A')]).toEqual([false, false])
+})
+it('erstes Öffnen, eine Nebensache fällt (Auditmappen): die Karte kommt, die Quelle ist genannt, sie wird nachgelesen ; danach hält der gute Wert ; wer damit rechnet, wartet', async () => {
+  let aus = ['state:auditmappen']; const zeuge = () => ({ schau() {}, halt() {}, fuer: (t) => (t.liest ? aus : []) }), teile = [{ name: 'bau', braucht: [], liefert: ['BAU'], tabellen: ['app_state'], liest: 1, rechne: async () => ({ BAU: aus.length ? 'ohne' : 'ganz' }) }, { name: 'haeuser', braucht: ['BAU'], liefert: ['D1'], tabellen: [], rechne: async (K) => ({ D1: K.BAU }) }, { name: 'kosten', braucht: [], liefert: ['KOSTEN'], tabellen: ['app_state'], schluessel: ['state:auditmappen'], liest: 1, rechne: async () => ({ KOSTEN: 1 }) }]
+  const lauf = async (alt, t, tabellen = null) => { const K = kontextNeu({ jetzt: t, alt }), r = await laufen(K, teile, { atmen: null, zeuge, tabellen }); return { K, r, z: Object.fromEntries(r.bericht.map((e) => [e.name, e])) } }
+  const a = await lauf(null, T0); expect(a.K.D1).toBe('ohne'); expect(a.z.bau.luecken).toEqual(['app_state#state:auditmappen']); expect(a.z.kosten.zustand).toBe('fehler'); expect(sagen(a.r.bericht, teile, new Map())).toEqual([{ was: 'Auditmappen', grund: 'keine Antwort vom Server' }])
+  const b = await lauf(a.K, T0 + 1000, []); expect(b.z.bau.zustand).toBe('fertig'); aus = []; const c = await lauf(b.K, T0 + 2000, []); expect([c.K.D1, c.K.luecken.size]).toEqual(['ganz', 0])
+  aus = ['state:auditmappen']; const d = await lauf(c.K, T0 + 3000); expect(d.z.bau.zustand).toBe('fehler'); expect(d.K.letzte.get('D1')).toEqual({ wert: 'ganz', gelesen: T0 + 2000 })
+  aus = ['state:auditmappen', 'state:conf']; expect((await lauf(null, T0)).z.bau.zustand).toBe('fehler')
 })
 describe('im Dauerlauf', () => {
   afterEach(() => vi.useRealTimers())

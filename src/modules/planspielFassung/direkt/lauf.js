@@ -24,7 +24,7 @@
 // ============================================================
 import { durchatmen } from './kontext.js'
 import { gleicherWert } from './vergleich.js'
-import { gefallenHoeren, wortFuer } from './gefallen.js'
+import { gefallenHoeren, nurNebensache, wortFuer } from './gefallen.js'
 import { sitzungVergessen } from './vergessen.js'
 import { zeugeNeu, kopieFehler } from './frisch.js'
 const L = (x) => (Array.isArray(x) ? x : [])
@@ -99,7 +99,7 @@ const mitFrist = (p, ms, steuer) => { let uhr; return Promise.race([p, new Promi
  */
 export async function laufen(K, teile, { nur = null, tabellen = null, reihe = null, melde = null, atmen = durchatmen, maxMs = TEIL_MAX_MS, gleichzeitig = 1, abbruch = null, zeuge = zeugeNeu, vorher = [] } = {}) {
   const { folge, fehler, von } = ordnen(teile), bericht = [], t0 = Date.now(), offen = [...folge], laeuft = new Map(), fertig = new Set(), neuWert = new Set(), neuSpur = new Set(), tab = tabellen ? [...tabellen] : null
-  const ohr = gefallenHoeren(K.sb), luecken = K.luecken || new Map(), verdacht = new Set(), nurAllein = (t) => !!t.allein || verdacht.has(t.name), gesagt = new Set(), offenVon = (t) => L(t.liefert).some((w) => luecken.has(w))
+  const ohr = K.ohr = gefallenHoeren(K.sb), vergiss = () => { if (K.einmalVergessen) K.einmalVergessen() }, luecken = K.luecken || new Map(), verdacht = new Set(), nurAllein = (t) => !!t.allein || verdacht.has(t.name), gesagt = new Set(), offenVon = (t) => L(t.liefert).some((w) => luecken.has(w))
   const setz = (t, e) => { const z = { name: t.name, ...e }; bericht.push(z); if (melde) try { melde(z, t, K) } catch { /* l'écran ne casse pas la lecture */ } }
   // l'ancienne valeur ne passe pas pour une lecture fraîche : elle est retirée, gardée à part avec SON heure
   const weg = (t) => { for (const w of t.liefert) neuWert.add(w); K.spuren.delete(t.name); for (const w of t.liefert) if (K.werte.has(w)) { K.letzte.set(w, { wert: K.werte.get(w), gelesen: K.zeiten.get(w) ?? null }); K.werte.delete(w); K.zeiten.delete(w) } }
@@ -114,17 +114,18 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     try {
       const r = (await mitFrist(Promise.resolve().then(() => t.rechne(K, { signal: steuer.signal, geaendert, alt })), t.maxMs || maxMs, steuer)) || {}
       if (zu()) { setz(t, { zustand: 'abgebrochen', ms: Date.now() - t1 }); return }
-      const kopie = Z ? Z.fuer(t, t1) : []; if (kopie.length) throw kopieFehler(kopie)
+      const kopie = Z ? Z.fuer(t, t1) : []; const neben = kopie.length > 0 && nurNebensache(t, kopie) && !L(t.liefert).every((w) => !luecken.has(w) && (K.werte.has(w) || K.letzte.has(w))); if (kopie.length && !neben) throw kopieFehler(kopie)
       const luecke = Z && Z.selbst ? Z.selbst(t) : []   // il l'a dit lui-même : lu, mais à relire
       if (luecke.length) K.selbstLeer.set(t.name, luecke); else if (K.selbstLeer) K.selbstLeer.delete(t.name)
       const leer = t.liefert.filter((w) => r[w] === undefined)
       if (leer.length) throw new Error('nicht geliefert: ' + leer.join(', '))
       // l'app a avalé une lecture dont ce Teil dépend : il n'est pas lu. La dernière bonne valeur tient, avec son heure
-      const eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : tot
-      for (const n of tot) gesagt.add(n)
+      const eben = new Set(ohr.seit(m1)), tot = t.sagtSelbst === true ? [] : ohr.seit(0).filter((n) => !n.startsWith('app_state')).filter((n) => erklaert(n) || (eben.has(n) && wortFuer(n))), halt = t.sagtSelbst === 'rpc' ? tot.filter((n) => !n.startsWith('rpc:')) : [...tot]
+      if (neben) tot.push(...kopie.map((k) => 'app_state#' + k)); for (const n of tot) gesagt.add(n)
       if (halt.length) {
         // un autre calculait au même moment : lequel des deux l'a demandée ? Il recommence tout de suite, seul, avant que rien n'en dépende
-        if (!m.allein && m.zuzweit && !halt.some((n) => erklaert(n))) { verdacht.add(t.name); m.nochmal = true; return }
+        // ou bien il a repris un calcul partagé fait pendant la panne : seul et sans cette mémoire, il la demande lui-même ou il est innocent
+        if (!verdacht.has(t.name) && ((!m.allein && m.zuzweit) || ohr.erbeSeit(m1)) && !halt.some((n) => erklaert(n))) { verdacht.add(t.name); m.nochmal = true; return }
         throw Object.assign(new Error([...new Set(halt.map((n) => wortFuer(n) || 'weitere Angaben'))].join(', ') + ': nicht gelesen'), { quellen: halt })
       }
       for (const w of t.liefert) if (tot.length) luecken.set(w, tot); else luecken.delete(w)
@@ -139,7 +140,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       const weil = e && e.gesperrt ? [] : (e && e.quellen) || [...L(e && e.kopie).map((k) => 'app_state#' + k), ...ohr.seit(m1).filter((n) => !n.startsWith('app_state') && (erklaert(n) || wortFuer(n)))]
       for (const w of t.liefert) if (weil.length) luecken.set(w, weil); else luecken.delete(w)
       setz(t, { zustand: e && e.gesperrt ? 'gesperrt' : 'fehler', ms: Date.now() - t1, stau: m.stau, grund: String((e && e.message) || e).slice(0, 200), ...(e && e.kopie ? { kopie: e.kopie } : {}), ...(e && e.quellen ? { quellen: e.quellen } : {}) })
-    } finally { if (abbruch) abbruch.removeEventListener('abort', ende) }
+    } finally { if (abbruch) abbruch.removeEventListener('abort', ende); if (ohr.seit(m1).some((n) => !n.startsWith('app_state'))) vergiss() }
   }
   const bereit = (t) => [...L(t.braucht), ...L(t.gern)].every((b) => { const v = von.get(b); return !v || v === t || fertig.has(v) })
   const nehmen = (t) => {
@@ -148,6 +149,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
     if (!beruehrt && L(t.liefert).every((w) => K.werte.has(w))) { setz(t, { zustand: 'behalten', ms: 0 }); fertig.add(t); return false }
     const fehlt = L(t.braucht).filter((b) => !K.werte.has(b))
     if (fehlt.length) { weg(t); setz(t, { zustand: 'ausgelassen', ms: 0, grund: 'es fehlt ' + fehlt.join(', ') }); fertig.add(t); return false }
+    if (verdacht.has(t.name)) vergiss()
     const m = { stau: 0, allein: nurAllein(t) }; laeuft.set(t, m); if (laeuft.size > 1) for (const x of laeuft.values()) x.zuzweit = true; m.p = einer(t, m).then(() => { laeuft.delete(t); if (m.nochmal) offen.unshift(t); else fertig.add(t) }); return true
   }
   try {
@@ -163,7 +165,7 @@ export async function laufen(K, teile, { nur = null, tabellen = null, reihe = nu
       if (laeuft.size) await Promise.race([...laeuft.values()].map((m) => m.p))
       if (atmen) await atmen()   // laisse le navigateur dessiner entre deux Teile
     }
-  } finally { clearInterval(puls); ohr.ende(); if (Z) Z.halt() }
+  } finally { clearInterval(puls); if (ohr.seit(0).length) vergiss(); K.ohr = null; ohr.ende(); if (Z) Z.halt() }
   return { bericht, fehler, gefallen: [...new Set([...L(vorher).filter((n) => !ohr.da(n)), ...ohr.seit(0), ...ohr.fehlend()])].filter((n) => !gesagt.has(n) && !bericht.some((e) => (e.kopie || []).some((k) => k === '*' || 'app_state#' + k === n))), ms: Date.now() - t0, gelesen: K.jetzt, abgebrochen: zu() }
 }
 
