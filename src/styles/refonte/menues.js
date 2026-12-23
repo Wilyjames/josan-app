@@ -84,6 +84,7 @@ ${BAND} .zentrale-glied.an::after{content:"";position:absolute;left:12px;right:1
 .side .side-nav.side-nav .side-grp-items>button,.side .side-nav.side-nav .nav-fav-zeile>button:first-child{border-radius:12px;transition:background-color var(--me-ruhig),color var(--me-ruhig)}
 .side .side-nav.side-nav .side-grp-items>button:not(.on):hover{background:color-mix(in srgb,var(--nacht-elfenbein) 6%,transparent)}
 .side .side-suche.side-suche{height:44px;border-radius:12px}
+.side .side-nav .mvs-grp .av{background:var(--nacht-gold);color:var(--rf-nacht);font-weight:700}
 .side .side-nav.side-nav .side-grp.nav-fav>.side-grp-h.nav-fav-kopf{opacity:.92}
 .side .side-nav.side-nav .nav-fav-zeile>button:first-child>span:last-child{white-space:normal;line-height:1.25}
 /* ── 9 · dans une fenêtre : un bouton long passe à la ligne entier, une date se met sous son libellé comme les autres champs ── */
