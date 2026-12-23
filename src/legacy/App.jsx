@@ -590,7 +590,7 @@ import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBan
   // 05.09.2026 (ECART ABBILDUNG) : l ecran ou le Mitarbeiter repond lui-meme.
 const MaStellungnahme=faul(()=>import("../modules/notation/components/MaStellungnahme.jsx")); // K3-MA-SCHRITT : nur im Reiter « antr », nicht beim Start
 import { installFehlerCapture, seedeDemoDiagnose, ladeDiagnose } from "../modules/diagnose/errorLog.js";
-import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { antragGlockenEmpfaenger, antragGlockeAuch, antragGlockenId, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; import { detailZumZeigen, antragEntscheidetWirklich } from "../modules/antraege/logic.js"; import { antragZielMitGlocke, krankEmpfaengerText } from "../modules/ma-einreichen/krankEmpfaenger.js";   // audit 10.11 Urlaub m4
+import { seedeDemoSonstigeAntraege, sonstigeAntraegeRepository } from "../modules/antraege/repository.js"; import { antragGlockenMotiv, antragGlockenEmpfaenger, antragGlockeAuch, antragGlockenId, tauschImPlan, TAUSCH_REFUS, TAUSCH_REFUS_TEXT, ueberschneidungVerdikt, RUECKFRAGE_UEBERSCHNEIDUNG, nurUrlaubKrank, siehtAltAntrag, antragZiel, antragWochentag, antragSpanne, ANTRAG_SENDEN, antragDetailTeile } from "../modules/antraege/logic.js"; import { detailZumZeigen, antragEntscheidetWirklich } from "../modules/antraege/logic.js"; import { antragZielMitGlocke, krankEmpfaengerText } from "../modules/ma-einreichen/krankEmpfaenger.js";   // audit 10.11 Urlaub m4
 // 05.09.2026 — S62 : `AushangWarnung` est le jeton du Kasten (« il n a pas
 // signe l avis »). Il AVERTIT, il ne bloque pas.
 import { seedeDemoAnschlaege, anschlaegeRepository } from "../modules/anschlaege/repository.js"; import AushangWarnung from "../modules/anschlaege/components/AushangWarnung.jsx"; import { brettMigrationErlaubt, dispoLeser } from "../modules/anschlaege/logic.js";
@@ -19759,7 +19759,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
           id:antragGlockenId(antragId,an.split(":")[1]),
           titel:"Neu: "+(ANTRAG_WORT[typ]||"Antrag"),
           text:name+(payload.von?` · ab ${glockenTag(payload.von)}`:"")+(payload.bis?` bis ${glockenTag(payload.bis)}`:"")
-            +(payload.grund?` — ${payload.grund}`:"")+glockeNz,
+            +antragGlockenMotiv(an,typ,payload.grund)+glockeNz,
           ziel:{view:"antr"}});notificationsRepository.sendeAlle(glocken).catch(e=>console.warn("[antrag] notification",e));   /* Audit 02-M6 : UN lot — une lecture et une écriture de state:notifv2, au lieu d'une par destinataire */if(auOhneNetz)return toast(KRANK_AU_OHNE_NETZ_TEXT,"warn"),{ok:true};if(dokOhneNetz)return toast(tt(ANHANG_OHNE_NETZ_TEXT),"warn"),{ok:true};
       toast(wartetInSchlange("state:antraege")?WARTET_TEXT:(FIX4()?tt(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet"):(typ==="krank"?"Krankmeldung gesendet — gute Besserung!":"Antrag gesendet")));   /* BA01-APP-3 (M1.ba-01, hotfix 33a) : hors ligne, l’Antrag n’est que dans la file — on ne dit pas « gesendet » */return{ok:true};
     }catch(err){const fk=tt(fehlerKlartext(err));toast(fk,"err");return{ok:geschrieben,fehler:fk};}};

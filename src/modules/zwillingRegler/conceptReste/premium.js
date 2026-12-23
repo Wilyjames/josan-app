@@ -11,7 +11,7 @@
 //   · la tendance de la Lücke semaine contre semaine, avec une prognose dite « geschätzt » (ch. 15) ;
 //  Le temps mort (ch. 9) est mesuré par totzeit.js. Pur : ni React, ni réseau, rien de la paie.
 // ============================================================
-import { weekEinsaetze, sakraOf } from "../../../lib/woche.js";
+import { sakraOf } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";
 import { berlinTagPlus } from "../../../lib/dates.js";
 import { GLIEDER, BEDINGUNGEN } from "../stundenKette.js";
 import { schichtWeg, ketteWahrMessen, ketteWahrRechnen, montagIso, wahrheitAn } from "../kettePremium/wahrheit.js";

@@ -29,6 +29,7 @@ export const REFONTE_KOPF_CSS = `
 .shell .main>.mainbar+.nav-faden .nav-faden-hier{color:var(--tinte);font-weight:600}
 /* ② le nom de l'écran : sans la barrette d'or, en gras tenu */
 .shell .main>.mainbar>.mainbar-t{font-weight:700;letter-spacing:-.01em;color:var(--tinte)}
+@media screen and (max-width:379px){.shell .main>.mainbar>.mainbar-t{font-size:var(--fs-sm);letter-spacing:-.02em}}   /* « Leistungsnachweise » : 138 pour 128 de place à 360 */
 .shell .main>.mainbar>.mainbar-t::before{content:none}
 /* ③ la semaine en pastille : ‹ KW 45 · 02.11.-08.11.26 › — 13.11 (hotfix, capture du propriétaire : « boîte beige
    bordée, flèches minuscules ») : le rail des onglets segmentés de la maison (.seg, hautDeGamme : teinte à 5 %, rayon 14,

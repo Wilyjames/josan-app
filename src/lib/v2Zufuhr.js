@@ -202,7 +202,7 @@ export function v2LnNachweisLaden({ von = "", bis = "", lesen = null, frisch = n
   return Promise.all([plan || import("../data/repositories/planung.js"), import("./ladeplan.js"), import("./dates.js"), import("./storage.js"), import("../modules/ln/logic.js"), import("../modules/zwillingRegler/leitstand/fristenWirken.js"), import("./schichtKern.js")])
     .then(async ([pl, lp, da, st, ln, fw, { effektiveZelle }]) => {
       let f = fristen || (fw.fristenStand() ? fw.fristenStand() : null);
-      if (!f) { try { const { supabase } = await import("../supabase.js"); const r = await supabase.rpc("zwilling_fristen_wirksam", {}); f = !r.error && r.data && Array.isArray(r.data.fristen) ? r.data.fristen : null; } catch { f = null; } }
+      if (!f) { try { const { supabase } = await import("../supabase.js"); const { vorabRpc, REGEL } = await import("./refusVorab1218.js"); const r = await vorabRpc("zwilling_fristen_wirksam", REGEL.BUERO, () => supabase.rpc("zwilling_fristen_wirksam", {})); f = !r.error && r.data && Array.isArray(r.data.fristen) ? r.data.fristen : null; } catch { f = null; } }
       const g = f ? fw.fristGefunden("relance", "ln_nachweis", {}, f) : null;
       const ok = !!g && g.einheit === "tage" && Number(g.wert) > 0;
       const frist = { tage: ok ? Number(g.wert) : fw.LN_NACHWEIS_TAGE, gesetzt: ok, gelesen: !!f };

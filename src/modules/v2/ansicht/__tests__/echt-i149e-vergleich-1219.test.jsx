@@ -29,6 +29,7 @@ import { referenzVerdikte } from "../tranche172.js";
 import { V2Vergleich } from "../V2Vergleich.jsx";
 import { V2WochenplanBand } from "../V2WochenplanBand.jsx";
 import { V2TerrainLeitung } from "../terrain/V2TerrainLeitung.jsx";
+import { _ladephaseSetzen } from "../../../../lib/ladephase.js";
 
 const geladen = () => { const m = globalThis.__vitest_worker__?.evaluatedModules?.fileToModulesMap; return m && typeof m.keys === "function" ? [...m.keys()].map(String) : []; };
 afterAll(() => { const l = geladen(); expect(l.length).toBeGreaterThan(3); expect(l.filter((f) => /lohn|backendFlag|lib\/woche\.js/i.test(f))).toEqual([]); });
@@ -148,7 +149,8 @@ describe("concept 5.5 · Trois états de travail — « Real festgestellt » sur
   });
   it("CONSTAT I159 — CORRIGÉ I164 (fix:v2_constats_repli_1219 AN) : cartes terrain sans source → « Wochenplan: nicht gelesen », jamais « Real festgestellt » ni « kein Einsatz »", () => {
     karte({ ...K, "fix:v2_constats_repli_1219": "an" });
-    const t = r(h(V2TerrainLeitung));
+    _ladephaseSetzen(Date.now()); expect(r(h(V2TerrainLeitung))).toContain("Wochenplan: wird geladen …");   // 23.12. : au démarrage la première lecture court encore
+    _ladephaseSetzen(0); const t = r(h(V2TerrainLeitung));      // démarrage passé : c'est vraiment « nicht gelesen »
     expect(KOPIE(t)).toBe(0);                                   // pas de repli Kopie…
     expect(t).not.toContain('data-v2-arbeitsstand="real"');     // …ni de faux réel
     expect(t).not.toContain("Real festgestellt");

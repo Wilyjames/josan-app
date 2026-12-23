@@ -3,13 +3,13 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import vm from 'node:vm'
 import zlib from 'node:zlib'
-import { letzteNeu, codeHolen } from '../letzte.js'
+import { letzteNeu, codeHolen, packen } from '../letzte.js'
 import { vonSeite, bloeckeVon, startFehlt, START_BRAUCHT, STUECKE, SEITE } from '../protokoll.js'
 import { sagen } from '../sagen.js'
 import { horchen, tabellenAufteilen, ALLES, RUHE_MS, FENSTER_MS, NETZ_MS, STUMM_MS, VOLL_MS, ZWILLING_MS, KANAL_MS, ANLAUF_MS } from '../horchen.js'
 import { antriebNeu } from '../antrieb.js'
 import { WIEDER_MS } from '../../direkt/dauerlauf.js'
-import { buehneNeu, sitzungVergessen, PULS_MS, GEDULD_MS } from '../buehne.js'
+import { buehneNeu, sitzungVergessen, PULS_MS, GUT_MS, FRAGE_MS, GEDULD_MS } from '../buehne.js'
 import { kontextNeu } from '../../direkt/kontext.js'
 
 const lies = (f) => fs.readFileSync(new URL('../../../../../' + f, import.meta.url), 'utf8')
@@ -126,16 +126,21 @@ describe('antrieb', () => {
 
 describe('bühne', () => {
   const voll = (x = 1) => new Map([...START_BRAUCHT, ...STUECKE.map((k) => 'Z_' + k)].map((n) => [n, { n }]).concat([ ['D1', { x, t: '1.250,50 € offen' }], ['BAU', { geheim: 1 }]]))
-  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt } = {}) {
+  function welt({ letzte = null, wer = 'konto-1', k = 'gf', werJetzt, lebt } = {}) {
     const W = { bilder: [], post: [], G: null, zu: vi.fn(), holen: vi.fn(async () => letzte), ablegen: vi.fn(async () => null) }, A = W.A = { wecken: vi.fn(async () => {}), tabellen: async () => ['schichten'], stop: vi.fn() }; W.H = { zustand: () => ({ netz: W.netz || 'live' }), stop: vi.fn() }
-    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
+    W.B = buehneNeu({ antrieb: (o) => { W.G = o; return A }, horcher: (o) => { W.HO = o; return W.H }, letzte: { holen: W.holen, ablegen: W.ablegen }, ursprung: 'https://a.de', wer, ...(werJetzt ? { werJetzt } : {}), ...(lebt ? { lebt } : {}), ich: { k, darf: [k] }, mensch: { name: 'Geschäftsführung', darf: true }, zeige: (b) => W.bilder.push(b), schliessen: W.zu })
     W.fenster = { PSBUEHNE: {}, postMessage: (d, o) => { expect(o).toBe('https://a.de'); W.post.push(d) } }; W.el = { contentWindow: W.fenster }; W.B.rahmenSetzen(W.el)
     W.von = (art, x) => W.B.nachricht({ origin: 'https://a.de', source: W.fenster, data: { ...x, von: 'josan-planspiel', art } }); W.b = () => W.bilder.at(-1); W.art = (a) => W.post.filter((d) => d.art === a); W.pass = (werte, gelesen, ng = []) => { W.G.arbeitet(true); W.G.gib({ gelesen, werte, nichtGelesen: ng, lesung: { gelesen, fehlt: [] } }); W.G.arbeitet(false) }; return W
   }
   const L = { d1: 'a', d2: 'b', d3: '{"x":1,"profil":{"liste":[],"ich":{"k":"gf","darf":["gf"]}}}', gelesen: 11000 }, L3 = (k) => JSON.stringify({ x: 1, profil: { liste: [], ich: { k, darf: [k], geld: true, tank: true } } })
-  it('Seite und Lesen starten zugleich ; „bereit“ bekommt die letzte Lesung mit ihrer Uhrzeit, dann das Direkte ; danach nur, was neu ist', async () => {
-    const W = welt({ letzte: L }); await W.B.los(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=1' }); expect(W.A.wecken).toHaveBeenCalled(); expect(W.post).toEqual([]); W.G.fortschritt(1, 2); expect(W.b().anteil).toBe(0); W.von('bereit'); expect(W.post.map((d) => d.art)).toEqual(['puls', 'stand']); expect(W.post[1]).toEqual({ von: 'josan-app', art: 'stand', quelle: 'letzte', gelesen: '1970-01-01T00:00:11.000Z', d1: 'a', d2: 'b', d3: L3('gf'), nichtGelesen: [] })
-    W.von('gezeigt'); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil', 'zeit']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
+  it('gelesen wird sofort, wenn nichts da ist ; eine Stadt von vorher steht zuerst, höchstens 5 Sekunden lang', async () => {
+    const leer = welt(); await leer.B.los(); expect(leer.A.wecken).toHaveBeenCalledTimes(1); leer.B.stop()
+    const W = welt({ letzte: L }); await W.B.los(); W.von('bereit'); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(4999); expect(W.A.wecken).not.toHaveBeenCalled(); vi.advanceTimersByTime(1); expect(W.A.wecken).toHaveBeenCalledTimes(1); W.B.stop()
+    const lahm = welt(); lahm.holen.mockImplementation(() => new Promise(() => {})); const g = lahm.B.los(); vi.advanceTimersByTime(2500); await g; expect(lahm.A.wecken).toHaveBeenCalledTimes(1); lahm.B.stop()   // die Datenbank schweigt: gelesen wird trotzdem
+  })
+  it('„bereit“ bekommt die letzte Lesung mit ihrer Uhrzeit, dann das Direkte ; danach nur, was neu ist', async () => {
+    const W = welt({ letzte: L }); await W.B.los(); expect(W.b()).toMatchObject({ phase: 'laden', src: SEITE + '?n=1' }); expect(W.A.wecken).not.toHaveBeenCalled(); expect(W.post).toEqual([]); W.G.fortschritt(1, 2); expect(W.b().anteil).toBe(0); W.von('bereit'); expect(W.post.map((d) => d.art)).toEqual(['puls', 'stand']); expect(W.post[1]).toEqual({ von: 'josan-app', art: 'stand', quelle: 'letzte', gelesen: '1970-01-01T00:00:11.000Z', d1: 'a', d2: 'b', d3: L3('gf'), nichtGelesen: [] })
+    expect(W.HO).toBeUndefined(); W.von('gezeigt'); expect(W.A.wecken).toHaveBeenCalledTimes(1); await vi.advanceTimersByTimeAsync(0); expect(W.HO).toBeDefined(); expect(W.b().phase).toBe('seite'); W.pass(voll(), 50000); const s = W.art('stand').at(-1); expect(s).toMatchObject({ quelle: 'direkt', gelesen: '1970-01-01T00:00:50.000Z' }); expect(JSON.stringify(s)).not.toContain('geheim'); expect(JSON.parse(s.d1)).toEqual({ x: 1, t: '1.250,50 € offen' }); expect(Object.keys(JSON.parse(s.d3)).sort()).toEqual(['betr', 'bew', 'einst', 'ged', 'kern', 'kom', 'profil', 'zeit']); expect(W.art('autopilot').at(-1)).toMatchObject({ lesung: { gelesen: 50000 }, mensch: { darf: true } })
     W.pass(voll(2), 60000, [{ was: 'Motoren' }]); const t = W.art('stand').at(-1); expect(Object.keys(t).filter((k) => /^d\d$/.test(k))).toEqual(['d1']); expect(t.nichtGelesen).toEqual([{ was: 'Motoren' }]); W.B.stop(); expect(W.H.stop).toHaveBeenCalled(); expect(vi.getTimerCount()).toBe(0)
   })
   it('Server weg, Netz da: die alte Lesung behält ihre Uhrzeit, der Puls sagt „nicht verbunden“ NACH dem Stand, und sagt es wieder richtig, sobald gelesen ist', async () => {
@@ -144,10 +149,37 @@ describe('bühne', () => {
     W.G.gibAusfall({ nichtGelesen: [{ was: 'Kosten' }, { was: 'Fälle' }], weg: true }); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: false }); vi.advanceTimersByTime(PULS_MS); expect(W.art('puls').at(-1).verbunden).toBe(false)
     W.pass(voll(2), 60000); expect(W.post.at(-1)).toMatchObject({ art: 'puls', verbunden: true }); W.B.stop()
   })
+  it('„unterbrochen“ steht nur da, wenn nichts mehr antwortet: Kanal zu, aber die App liest → verbunden, jede Minute neu ; danach lange keine Lesung oder kein Netz → unterbrochen', async () => {
+    const W = welt(); await W.B.los(); W.von('bereit'); await ruhe(); W.netz = 'unterbrochen'; const P = () => W.art('puls').at(-1)
+    W.G.arbeitet(true); expect(P()).toMatchObject({ verbunden: true, netz: 'minute', laeuft: true })   // die erste Lesung läuft noch, der schnelle Kanal ist nicht offen
+    W.pass(voll(), 50000); expect(P()).toMatchObject({ verbunden: true, netz: 'minute', laeuft: false })
+    vi.advanceTimersByTime(GUT_MS + PULS_MS); expect(P()).toMatchObject({ verbunden: false, netz: 'weg' })
+    W.pass(voll(2), 60000); expect(P().netz).toBe('minute'); W.netz = 'live'; W.HO.zustand(); expect(P()).toMatchObject({ verbunden: true, netz: 'live' })
+    W.netz = 'offline'; W.G.arbeitet(true); expect(P()).toMatchObject({ verbunden: false, netz: 'weg', laeuft: true }); W.B.stop()
+  })
+  it('viele Schlüssel fallen auf einem langsamen Gerät: erst wird der Server gefragt ; antwortet er, bleibt die Seite verbunden ; schweigt er, nach 8 s unterbrochen ; antwortet er spät, stimmt es wieder', async () => {
+    let antwort; const lebt = vi.fn(() => new Promise((r) => { antwort = r })), W = welt({ lebt }), P = () => W.art('puls').at(-1), aus = { nichtGelesen: [{ was: 'Kosten' }], weg: true }
+    await W.B.los(); W.von('bereit'); W.pass(voll(), 50000); W.G.arbeitet(true); W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(1); expect(P()).toMatchObject({ verbunden: true, laeuft: true })
+    W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(1); antwort(true); await ruhe(); expect(P().verbunden).toBe(true); expect(W.art('stand').at(-1).nichtGelesen).toEqual([{ was: 'Kosten' }])   // was fehlt, bleibt genannt
+    vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); expect(lebt).toHaveBeenCalledTimes(2); vi.advanceTimersByTime(FRAGE_MS); expect(P()).toMatchObject({ verbunden: false, netz: 'weg' }); antwort(true); await ruhe(); expect(P().verbunden).toBe(true)
+    vi.advanceTimersByTime(FRAGE_MS); W.G.gibAusfall(aus); await ruhe(); antwort(false); await ruhe(); expect(P().verbunden).toBe(false); W.pass(voll(2), 60000); expect(P().verbunden).toBe(true)
+    W.G.gibAusfall(aus); await ruhe(); W.B.stop(); expect(vi.getTimerCount()).toBe(0)
+  })
   it('erste Öffnung in zwei Schritten: die Stadt steht, aber nur die ganze Lesung wird aufbewahrt', async () => {
     const W = welt(); await W.B.los(); expect(W.G.inZweiZeiten()).toBe(true); W.von('bereit'); const erst = { gelesen: 5, werte: new Map([['D1', {}], ['D2', { wird: 1 }], ['Z_kern', {}]]), nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen' }], lesung: null, erst: true }; W.G.gib(erst)
     expect(W.art('stand')).toHaveLength(1); expect(W.art('stand')[0].nichtGelesen[0]).toEqual({ was: 'Fälle', grund: 'wird gelesen' }); expect(W.ablegen).not.toHaveBeenCalled(); expect(W.G.inZweiZeiten()).toBe(false)
     W.G.gib({ ...erst, gelesen: 4 }); expect(W.art('stand')).toHaveLength(1); W.pass(voll(), 5); expect(W.art('stand')).toHaveLength(2); expect(W.ablegen).toHaveBeenCalledTimes(1); expect(JSON.stringify(W.art('stand')[1].nichtGelesen)).not.toMatch(/wird gelesen/); W.B.stop()
+  })
+  it('Wiederöffnen: zuerst die neuen Häuser unter dem alten Rest, der seine Uhrzeit behält ; nichts davon wird aufbewahrt', async () => {
+    const haus = (t, o) => ({ bauStand: t, o: o.map((n) => ({ a: 'person', n, u: '', l: [] })), n: {}, h: {}, def: {}, bs: [], ma: [], fz: [], achseBs: [], achseMa: [], bahn: [], bruecke: {} })
+    const W = welt({ letzte: { ...L, d1: await packen(JSON.stringify(haus('alt', ['A', 'B']))) } }); await W.B.los(); expect(W.G.inZweiZeiten()).toBe('wieder'); W.von('bereit'); expect(W.art('stand')).toHaveLength(1); const vorher = W.art('stand')[0]
+    const erst = (o) => ({ gelesen: 60000, erst: 'wieder', werte: new Map([['D1', haus('neu', o)]]), nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen' }, { was: 'Zoll' }], lesung: null })
+    await W.G.gib(erst(['A'])); expect(W.art('stand')).toHaveLength(1)   // B ist nicht mehr da: die alte Stadt bleibt ganz
+    await W.G.gib(erst(['B', 'A'])); const s = W.art('stand')[1]; expect(W.art('stand')).toHaveLength(2); expect(s).toMatchObject({ quelle: 'direkt', nichtGelesen: [{ was: 'Fälle', grund: 'wird gelesen', stand: vorher.gelesen }, { was: 'Zoll' }] })
+    expect(JSON.parse(s.d1)).toMatchObject({ bauStand: 'neu', o: [{ n: 'A' }, { n: 'B' }] }); expect(s.d2).toBeUndefined(); expect(s.d3).toBeUndefined(); expect(W.ablegen).not.toHaveBeenCalled()
+    W.von('bereit'); expect(W.art('stand')[2]).toMatchObject({ d1: s.d1, d2: vorher.d2, d3: vorher.d3 }); expect(W.G.inZweiZeiten()).toBe('wieder')   // die Seite lädt neu: dieselbe Mischung
+    await W.G.gib({ ...erst(['A', 'B']), werte: new Map([['D1', haus('alt', ['A', 'B'])]]) }); expect(W.art('stand')).toHaveLength(4); expect(W.art('stand')[3].d1).toBe(vorher.d1)   // unverändert: derselbe Text
+    W.pass(voll(), 70000); expect(W.ablegen).toHaveBeenCalledTimes(1); expect(JSON.stringify(W.art('stand').at(-1).nichtGelesen)).not.toMatch(/wird gelesen/); await W.G.gib(erst(['A', 'B'])); expect(W.art('stand')).toHaveLength(5); W.B.stop()
   })
   const TANK = 'Fahrt am 24.12.2026, 40 km, Vorschlag 12,50 €.', mitTank = () => voll().set('D1', { o: [{ t: '1.250,50 € offen' }, { q: [TANK] }] })
   it('ohne Recht auf Beträge: kein Betrag verlässt den Host, und die Lesung der Geschäftsführung wird nicht einmal geholt', async () => {
