@@ -122,7 +122,7 @@ Aucune clé, aucune migration, rien posé.
 
 ## Ordre du Chef de 19:40 sur les écrans du Mitarbeiter (23.12.2026, 20:40)
 
-`c4/ma-platz-ecrans-1223` @ 4cc6d44037a, réuni avec `c4/app-gesamt-next-1223` @ a16ea1150f7. Clé neuve `ma:platz_1223`, **éteinte**, Empfehlung: an, fiche `docs/schalter/ma-platz-1223.md`. Aucune migration, aucun droit changé. Images avant et après : `compte4/captures/ma-platz-1223/vorher-nachher-360.png`.
+`c4/ma-platz-ecrans-1223` @ 732688279a4, réuni avec `c4/app-gesamt-next-1223` @ a16ea1150f7. Clé neuve `ma:platz_1223`, **éteinte**, Empfehlung: an, fiche `docs/schalter/ma-platz-1223.md`. Aucune migration, aucun droit changé. Images avant et après : `compte4/captures/ma-platz-1223/vorher-nachher-360.png`.
 
 | Écran (360 × 780) | Hauteur avant → après | Ce qui change |
 |---|---|---|
