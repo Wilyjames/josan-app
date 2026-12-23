@@ -62,8 +62,10 @@ window.__start = () => {
 };
 // ouvrir le cas par son lien dans l'app : l'adresse de la maison + le paramètre du cas
 window.__fallOeffnen = (i) => {
-  const q = new URL(fallUrl(referenzVerdikte()[i])).search;
-  history.pushState(history.state, "", "/plan/kw51-2026" + q);
+  // la coque lit la marque ?ort= une fois, la retire et va à cet écran (legacy/App.jsx, P060-F6) : la scène fait de même
+  const u = new URL(fallUrl(referenzVerdikte()[i]));
+  window.__ort = u.searchParams.get("ort"); u.searchParams.delete("ort");
+  history.pushState(history.state, "", "/plan/kw51-2026" + u.search);
   dispatchEvent(new PopStateEvent("popstate", { state: null }));
 };
 `;
@@ -122,6 +124,7 @@ describe("V2-MZ Lot C·F · le parcours entier dans Chromium (clé AN)", () => {
       await ziel.waitFor();
       expect(await ziel.locator("[data-fall-ankunft]").innerText()).toContain("Über einen Link geöffnet · aktuell");
       expect(await page.evaluate(() => location.pathname)).toBe("/plan/kw51-2026");
+      expect(await page.evaluate(() => window.__ort)).toBe("/lage");   // le lien dit l'écran d'où il vient : ouvert à froid, il y mène
       expect(await page.evaluate(() => location.search)).toMatch(/^\?v2fall=/);
       await knipsen(page, `parcours-3-link-${wo}`);
       // ④ le dossier de la même Schicht

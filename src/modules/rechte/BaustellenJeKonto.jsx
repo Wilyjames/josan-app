@@ -104,8 +104,9 @@ export default function BaustellenJeKonto({ supabase, toast = () => {}, tt = (s)
       </>}
       {person && rechte && !leitung && <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6em" }}>
         {!selbst && <button type="button" className="btn-prim" data-anker="rechte.baustellen.speichern" disabled={zu || !entwurf || !gewaehlt.length}
+          title={!darf ? tt("Dein Profil darf das nicht ändern.") : !gewaehlt.length ? tt("Wähle mindestens eine Baustelle.") : !entwurf ? tt("Es gibt keine Änderung zum Speichern.") : undefined}
           onClick={() => speichern(gewaehlt)}>{tt("Nur diese Baustellen zeigen")}</button>}
-        {gespeichert && <button type="button" className="btn-ghost" data-anker="rechte.baustellen.aufheben" disabled={zu} onClick={() => speichern(null)}>{tt("Wieder alle Baustellen zeigen")}</button>}
+        {gespeichert && <button type="button" className="btn-ghost" data-anker="rechte.baustellen.aufheben" disabled={zu} title={darf ? undefined : tt("Dein Profil darf das nicht ändern.")} onClick={() => speichern(null)}>{tt("Wieder alle Baustellen zeigen")}</button>}
       </div>}
     </div>);
 }

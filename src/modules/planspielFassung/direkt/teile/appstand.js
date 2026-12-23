@@ -15,6 +15,7 @@ export const teil = {
   name: 'appstand', braucht: [], liefert: ['AS', 'APPSTAND'],
   tabellen: ['plan_wochen', 'plan_bloecke', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'tagesbericht_zuordnungen', 'tagesbericht_absagen', 'tagesbericht_funktionen',
     ...['plan:*', 'app:stammdaten', 'state:verf', 'state:antraege', 'state:qualis', 'state:conf', 'state:conf2', 'state:wa', ...Object.keys(ZUSATZ)].map((k) => 'app_state#' + k)],
+  spur: (K) => K.torSpur,   // qui lit AS lit peut-être aussi la porte de confirmation, posée ici : une réponse de plus le concerne
   async rechne(K) {
     const [T, Z, W, AS] = await Promise.all([import('../../../v2/kern/appTor.js'), import('../../../../lib/v2Zufuhr.js'), import('../../../v2/anschluss/wocheSelbst1221.js'), import('../../../v2/anschluss/appStand.js')])
     if (typeof T.appTorTeil('v2Zufuhr') !== 'function') T.appTorSetzen({ v2Zufuhr: () => Promise.resolve(Z) })
