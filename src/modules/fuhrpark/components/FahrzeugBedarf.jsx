@@ -9,7 +9,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
-import { berlinDatum } from "../../../lib/dates.js";
+import { berlinDatum } from "../../../lib/dates.js"; import { abHeute } from "../../../lib/abHeute1223.js";
 import { fahrzeugBedarf, bedarfWochen, bedarfUebersicht, wochenRueckblick, ortSchluessel, BEDARF_MOTIVE } from "../planBedarf.js";
 import { kfGeldMaske } from "../kfGeld.js";
 import { BETRAG_VERDECKT } from "../../dateien/postfachGeld.js";
@@ -62,7 +62,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
     return () => { aus = true; };
   }, [orte, aufloesen]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const zuordnen = async (b, v) => {
+  const zuordnen = async (roh, v) => { const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)
     if (nurLesen || busy || fsGesperrt(b) || !fp.zuordnenPeriode) return;
     const k = `${b.schluessel}|${v.fahrzeugId}`;
     if (!ruf.current.has(k)) ruf.current.set(k, neuerRuf());

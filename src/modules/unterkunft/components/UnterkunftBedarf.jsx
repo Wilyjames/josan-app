@@ -22,7 +22,7 @@
 // ============================================================
 import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { auswahlOffen } from "../schirmRegeln.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   // J2 13.12 (tableau C l. 201) : aperçu d'impact, clé zwilling:impakt_mehr_1213
 import { tt } from "../../../i18n.js";
-import { anrufHref } from "../../../lib/kontakt.js";
+import { anrufHref } from "../../../lib/kontakt.js"; import { abHeute } from "../../../lib/abHeute1223.js";
 import ModulNavigation, { ModulGruppe } from "../../gemeinsam/ModulNavigation.jsx";
 import { useModulNavigation } from "../../gemeinsam/useModulNavigation.js";
 import { optionenAus, datumDe, zahlDe, einheitFuer } from "../../gemeinsam/modulNavigation.js";
@@ -98,8 +98,9 @@ export function NeueAnfragen({ weeks = [], unterkuenfte = [], mitarbeiter = [], 
 }
 
 function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweisen, laeuft }) {
-  const von = g.eintraege.reduce((m, p) => (!m || (p.von && p.von < m) ? p.von : m), "");
+  const vonPlan = g.eintraege.reduce((m, p) => (!m || (p.von && p.von < m) ? p.von : m), "");
   const bis = g.eintraege.reduce((m, p) => (p.bis > m ? p.bis : m), "");
+  const { von } = abHeute({ von: vonPlan, bis });   // ressourcen:zuweisen_ab_heute_1223 : les lits libres se comptent sur les nuits à venir (AUS : toute la semaine)
   const adresse = (g.eintraege[0] && g.eintraege[0].baustellenAdresse) || "";
   const vorschlaege = haeuserInDerNaehe({ baustelle: g.schluessel, adresse, von, bis, unterkuenfte, zuordnungen }).slice(0, 4);
   const wahl = auswahlOffen(g.eintraege, gewaehlt, BEDARF_OFFEN);   // MOD-1111 : un coché devenu « versorgt » dans une autre KW ne part plus
@@ -217,7 +218,7 @@ export default function UnterkunftBedarf({ unterkuenfte = [], zuordnungen = [], 
     setLaeuft(true);
     // r363.6 DELTA : die Meldungen der Tür (Haus/Bett doppelt) und die Überbelegung
     // werden GESAGT, als « warn » — Regel 15 : geschrieben ist geschrieben, gewarnt wird trotzdem.
-    const erg = await sammelZuweisen({ haus, wahl, rufe: rufe.current, zuordnen: unterkunftZuordnen, akteur, drole, neuerRuf,
+    const erg = await sammelZuweisen({ haus, wahl: wahl.map((p) => abHeute(p)), rufe: rufe.current, zuordnen: unterkunftZuordnen, akteur, drole, neuerRuf,
       unterkunft: unterkuenfte.find((u) => u && u.id === haus.id) || null, zuordnungen });
     setLaeuft(false);
     setGewaehlt((s) => { const n = new Set(s); for (const id of erg.erledigt) n.delete(id); return n; });
