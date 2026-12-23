@@ -26,7 +26,7 @@ tausch('holen(PAKET[i])', "(t=>t.trim()[0]==='{'?JSON.parse(t):holen(t.trim()))(
 # (2) Uhr, Tag, Woche aus der Lesung
 m = re.search(r"const UM='\d\d:\d\d'(?:,DATUM='[\d.]*',KWH=\d+)?;", prog)   # die Seite trägt Uhr, Tag und Woche selbst aus der Lesung ein
 if not m: sys.exit('ABBRUCH: Die Uhr (UM) ist nicht gefunden')
-tausch(m.group(0), "const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z')),SCHH=DATEN.bahn[0].reduce((n,r)=>n+r.length,0),FREIH=DATEN.bahn[5][2].length;", 'Uhr')
+tausch(m.group(0), "if(!ZUSATZ.kern){const j=Math.floor(Date.parse(BUEHNE.meta(window).gelesen)/6e4);ZUSATZ.kern={ohne:1,jetzt:j,heute:KERN.berlinTeile(j).tag}}/* Welt des Rechenkerns nicht gelesen: Die Uhr ist die der Lesung */const UM=KERN.berlinTeile(ZUSATZ.kern.jetzt).uhr,TAGH=ZUSATZ.kern.heute,TAGD=TAGH.slice(8,10)+'.'+TAGH.slice(5,7)+'.'+TAGH.slice(0,4),DATUM=TAGD,KWH=(d=>{d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));return Math.ceil(((d-Date.UTC(d.getUTCFullYear(),0,1))/864e5+1)/7)})(new Date(TAGH+'T12:00:00Z')),SCHH=DATEN.bahn[0].reduce((n,r)=>n+r.length,0),FREIH=DATEN.bahn[5][2].length;", 'Uhr')
 WEICH = [  # (Muster, Ersatz): darf fehlen, wenn die Quelle es inzwischen selbst richtig macht
  (r"Kopie (?:der App )?vom 22\.12\.2026, ' \+", "Stand ' + TAGD + ', ' +"),
  (r"Kopie (?:der App )?vom ' \+ DATUM \+", "Stand ' + DATUM +"),

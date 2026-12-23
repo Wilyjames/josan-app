@@ -29,5 +29,5 @@ if ((REST.ng || []).length) {
 }
 /* Die Zusätze (D3) können genauso fehlen (C2-NICHT-GELESEN, 23.12.2026). „kom“, „ged“, „betr“, „bew“ und „einst“ fragt jede Ansicht selbst ab; ohne „profil“ oder „kern“ bliebe die Seite schwarz. */
 if (!ZUSATZ.profil || !ZUSATZ.profil.liste) { ZUSATZ.profil = { liste: 'gf el pm tl ln fp fg uk ma kr vw qm st ad mi sa lo'.split(' ').map(c => { const f = c === 'lo' ? null : REST.f.find(x => (x.p || []).includes(c)); return [c, f ? f.id : null]; }) }; UNGELESEN.add('profil'); }
-if (!ZUSATZ.kern) { ZUSATZ.kern = { ohne: 1, heute: '', jetzt: null, wk: '', welt: { engagements: [], personal: { ressourcen: [], zuteilungen: [] }, fahrzeug: { fahrzeuge: [] }, betten: { unterkuenfte: [] }, material: {} }, p: [], f: [], eo: {}, km: [], tarif: {}, faelle: {}, nichtGelesen: ['Wochenplan'] }; UNGELESEN.add('kern'); }
+if (!ZUSATZ.kern || ZUSATZ.kern.ohne) { ZUSATZ.kern = { heute: '', jetzt: null, ...ZUSATZ.kern, ohne: 1, wk: '', welt: { engagements: [], personal: { ressourcen: [], zuteilungen: [] }, fahrzeug: { fahrzeuge: [] }, betten: { unterkuenfte: [] }, material: {} }, p: [], f: [], eo: {}, km: [], tarif: {}, faelle: {}, nichtGelesen: ['Wochenplan'] }; UNGELESEN.add('kern'); }
 for (const k of ['kom', 'ged', 'betr', 'bew', 'einst']) if (!ZUSATZ[k]) UNGELESEN.add(k);
