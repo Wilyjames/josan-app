@@ -72,7 +72,7 @@
 //  `x || {}` sur une source.
 // ============================================================
 import { isoDay, revDate } from "../dates.js";
-import { weekEinsaetze, geplanteSchicht, emptyBlock } from "../woche.js";
+import { geplanteSchicht, emptyBlock } from "../woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
 import { clean, namensSchluessel, gleicherName, arbzgHinweise, splitUhrzeit, euro } from "../format.js";
 import { funktionsCode, funktionsKuerzel } from "../funktionen.js";
 import { netMinutes, statusWirkung } from "../lohn.js";

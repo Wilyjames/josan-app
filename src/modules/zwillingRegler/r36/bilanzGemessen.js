@@ -14,7 +14,7 @@
 //  estimée, jamais le plan à la place de l'Ist. Aucun module de paie lu ni importé, aucun montant. Fonctions PURES.
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { arbzgArbeitsMinuten } from "../../../lib/arbzg.js";
 import { sidFuer, SID_NEU_PRAEFIX, SID_ABGELEITET_PRAEFIX } from "../../../lib/schichtId.js";

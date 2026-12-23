@@ -4,7 +4,7 @@
 //  sa fin (instant), sa confirmation, son constat de Durchführung (et l'heure du constat quand l'état est lu) et son LN
 //  (état et heures, quand le magasin des LN est lu). Rien de la paie n'est lu : ni taux, ni montant, ni Zeitbefund.
 // ============================================================
-import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
+import { geplanteSchicht } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
 import { dayDate, isoDay, berlinInstant } from "../../../lib/dates.js";
 import { namensSchluessel, clean } from "../../../lib/format.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";

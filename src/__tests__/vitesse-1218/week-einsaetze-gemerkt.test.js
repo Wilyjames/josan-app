@@ -9,6 +9,8 @@
 //  ④ zwillingRegler/leitstand/kette.js RESTE sur l'appel direct : branché sur le cache (même cache toujours recalculé),
 //    hf1-zeile44-eine-einheit-1213 change de résultat (Leitstand vs Kette der Stunde) — le cache rend des COPIES, et ce
 //    chemin dépend de l'identité des Einsätze. Constaté, non branché.
+//    Z4 23.12 : la cause était l'objet NICHT_DURCHGEFUEHRT, comparé par identité ; la copie le garde maintenant (⑤). kette.js reste direct :
+//    src/lib/__tests__/lesung-vollstaendig-1222.test.js remplace woche.js, et le cache y resterait lié au vrai module.
 // ============================================================
 import fs from "node:fs";
 import path from "node:path";
@@ -88,6 +90,19 @@ describe("④ kette.js reste sur l'appel direct", () => {
     const s = fs.readFileSync(path.join(ROOT, "src/modules/zwillingRegler/leitstand/kette.js"), "utf8");
     expect(s).toContain('import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";');
     expect(s).not.toContain("weekEinsaetzeCache");
+  });
+});
+
+describe("⑤ « nicht durchgeführt » garde son identité dans la copie", () => {
+  it("wirk === NICHT_DURCHGEFUEHRT, comme un appel direct ; les autres wirk restent des copies", async () => {
+    const { setDurchfuehrung, weekEinsaetze, NICHT_DURCHGEFUEHRT } = await import("../../lib/woche.js"); const { weekEinsaetzeGemerkt } = await import("../../lib/weekEinsaetzeCache.js");
+    const { dwKey, dsKey } = await import("../../modules/durchfuehrung/logic.js"); const d = structuredClone(BASIS), w = d.weeks.find((x) => weekEinsaetze(x).some((e) => e.wirk.zaehlt)), e0 = weekEinsaetze(w).find((e) => e.wirk.zaehlt);
+    try {
+      setDurchfuehrung({ [dwKey(w.tag, e0.name)]: { schichten: { [dsKey(e0)]: { st: "nicht_durchgefuehrt" } } } });
+      const direkt = weekEinsaetze(w), a = weekEinsaetzeGemerkt(w), b = weekEinsaetzeGemerkt(w); const nd = (l) => l.map((e, i) => (e.wirk === NICHT_DURCHGEFUEHRT ? i : -1)).filter((i) => i >= 0);
+      expect(nd(direkt).length).toBeGreaterThan(0); expect(nd(a)).toEqual(nd(direkt)); expect(nd(b)).toEqual(nd(direkt)); expect(a).toEqual(direkt);
+      const k = a.findIndex((e) => e.wirk !== NICHT_DURCHGEFUEHRT && typeof e.wirk === "object"); expect(a[k].wirk).not.toBe(b[k].wirk);
+    } finally { setDurchfuehrung({}); }
   });
 });
 

@@ -20,7 +20,7 @@
 //  Fichier PUR : ni React, ni réseau. Paie : rien n'est lu de la paie (le maillon 6 reste « nicht gemessen »).
 // ============================================================
 import { schalterAn } from "../../../data/backendFlag.js";
-import { weekEinsaetze, geplanteSchicht, NICHT_DURCHGEFUEHRT } from "../../../lib/woche.js";
+import { geplanteSchicht, NICHT_DURCHGEFUEHRT } from "../../../lib/woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "../../../lib/weekEinsaetzeCache.js";   // Z4 23.12 : la semaine découpée une fois pour tous (copies)
 import { dayDate, isoDay, isoWeek, berlinTagPlus } from "../../../lib/dates.js";
 import { istKeinName } from "../../../lib/dispo/wocheErsetzenPlan.js";
 import { dwKey, dsKey } from "../../durchfuehrung/logic.js";
