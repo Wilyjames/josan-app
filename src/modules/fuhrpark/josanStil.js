@@ -28,7 +28,7 @@ export const JOSAN_CSS = `
 .jf-sig{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
 .jf-sig-zu{border:1px dashed var(--line,#cbd5e1);border-radius:8px;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-size:var(--fs-md);color:var(--mute,#64748b)}
 .jf-fuss{font-size:var(--fs-xs);color:var(--mute,#64748b);text-align:center;margin:6px 0 10px}
-@media screen{[data-theme=dark] :is(.jf-unter,.jf-hinweis,.jf-mk,.jf-fuss){color:var(--tx-muted)}}
+@media screen{[data-theme=dark] :is(.jf-unter,.jf-hinweis,.jf-mk,.jf-fuss,.jf-sig-zu){color:var(--tx-muted)}}
 @media (max-width:620px){
  .jf-zeile{grid-template-columns:1fr}
  .jf-mz{grid-template-columns:1fr 60px 60px 60px}
