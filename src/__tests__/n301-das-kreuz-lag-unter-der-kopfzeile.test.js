@@ -553,12 +553,18 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  23.12.2026 · les deux « oreilles » de l'app pour la page du Planspiel (clés planspiel:fassung_geste_1223 et
     //  planspiel:fassung_einstellen_1223, AUS : non chargées). La page vit dans un cadre plein écran ; la liste à valider vient de l'app et
     //  doit passer DEVANT ce cadre : un <dialog> ouvert par showModal(), posé dans le corps. Rien n'est écrit avant le Ja d'une personne.
+    expect(readFileSync(join(RACINE, "modules", "planspiel1215", "host", "plan1222", "design", "Bauteile.jsx"), "utf8"), "Blatt : onZu pose la croix")
+      .toContain('{onZu ? <Knopf art="zeichen" aria-label="Schließen" onClick={onZu}>×</Knopf> : null}');
     for (const [d, klasse] of [["geste/GesteEmpfang.jsx", "pfg-dialog"], ["regeln/EinstellenEmpfang.jsx", "pfe-dialog"]]) {
       const e = readFileSync(join(RACINE, "modules", "planspielFassung", d), "utf8");
       expect((e.match(/createPortal\(/g) || []).length, `${d} : la feuille et la phrase du refus, rien d'autre`).toBe(2);
       expect((e.match(new RegExp(`createPortal\\(\\s*<dialog ref=\\{ref\\} className="${klasse}"`, "g")) || []).length, `${d} : chaque portail est un <dialog>`).toBe(2);
       expect((e.match(/<\/dialog>, document\.body\)/g) || []).length, `${d} : et il vise le corps`).toBe(2);
       expect((e.match(/d\.showModal\(\)/g) || []).length, `${d} : ouvert en modal, au-dessus du cadre`).toBe(2);
+      // et chacun se ferme : la feuille par la croix de Blatt (onZu), la phrase du refus par « Schließen » ; les deux par Échap
+      expect(e, `${d} : la feuille a sa croix`).toMatch(/<Blatt titel=[^>]*? unter="Aus dem Planspiel" onZu=\{\w+\}/);
+      expect(e, `${d} : la phrase du refus a son bouton`).toMatch(/fuss=\{<Gesten><Knopf onClick=\{onZu\}>Schließen<\/Knopf><\/Gesten>\}><p>\{satz\}<\/p><\/Blatt>/);
+      expect((e.match(/onCancel=/g) || []).length, `${d} : Échap ferme les deux`).toBe(2);
     }
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
       .toEqual(["components/DateiVorschau.jsx", "components/DokumentLeser.jsx", "components/Hinweis.jsx", "components/KundenModus.jsx", "legacy/App.jsx",
