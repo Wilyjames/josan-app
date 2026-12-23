@@ -8,9 +8,11 @@
 // ============================================================
 import { bestaetigungsLuecke } from "../zeit/lage.js";
 import { anteil, messwert } from "../l0/messung.js";
+import { gliedKlar } from "../../zwillingRegler/leitstand/lageKlar1223.js";   // LAGE KLAR 23.12
 
 const wert = (g) => (g && g.gemessen ? (g.offen > 0 && typeof g.ist === "number" ? g.ist : g.wirksam) : null);
-const zustandWort = (g) => (!g || !g.gemessen ? "nicht gemessen" : g.geschaetzt ? "geschätzt" : "gemessen");
+const klar = (g) => gliedKlar(g, (n) => `${String(n).replace(".", ",")} Std.`);
+const zustandWort = (g) => (!g || !g.gemessen ? ((k) => (k ? [k.wert, k.kurz && `(${k.kurz})`].filter(Boolean).join(" ") : "nicht gemessen"))(klar(g)) : g.geschaetzt ? "geschätzt" : "gemessen");
 
 /**
  * @param kette  la chaîne de la Lage ({ glieder: [{ nr, gemessen, wirksam, ist?, offen?, geschaetzt? }] })
@@ -23,6 +25,7 @@ export function lageKopf(kette, tag = "") {
   const geplant = wert(g(2)), bestaetigt = wert(g(3));
   const folge = `Durchführung ${zustandWort(g(4))} · Nachweis ${zustandWort(g(5))}`;
   if (geplant == null || bestaetigt == null) {
+    if (gl.length && gl.every((x) => x && x.gemessen === false)) return { gemessen: false, satz: "Noch keine Schicht zu Ende", zahl: tag ? `Geplant und Bestätigt · ${tag}` : "Geplant und Bestätigt", quote: "noch keine Stunden", folge: "", luecke: null };   // LAGE KLAR 23.12 : lu, mais rien de fini
     return { gemessen: false, satz: "Bestätigung nicht gemessen", zahl: tag ? `Geplant und Bestätigt · ${tag}` : "Geplant und Bestätigt", quote: "nicht gemessen", folge, luecke: null };
   }
   const r = bestaetigungsLuecke([

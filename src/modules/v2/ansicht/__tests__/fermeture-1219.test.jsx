@@ -129,11 +129,11 @@ describe("fix:v2_fermeture_1219 · ② A49 quatre groupes", () => {
   });
   it("sans aucune mesure des points isolés : « fragil » n'est pas mesuré (jamais 0 inventé)", () => {
     const l = einsatzListe(V.map(({ einzelpunkte, ...v }) => v), { jetzt: 0, fermeture: true });
-    expect(l.gruppen.find((g) => g.key === "fragil").gemessen).toBe(false);
+    expect(l.gruppen.map((g) => g.key)).toEqual(["blockiert", "zu_pruefen", "bereit"]);   // LAGE KLAR 23.12 : pas de mesure, pas de groupe
     AN();
     const html = r(h(LageVollAnsicht, PROPS()));
     expect(html).toContain("zu prüfen");
-    expect(html).toMatch(/data-v2l-zaehler="fragil">nicht gemessen</);
+    expect(html).not.toMatch(/data-v2l-zaehler="fragil"/);
   });
   it("Karte : un Einsatz « zu prüfen » reste une tuile fragile (rien ne disparaît)", () => {
     const t = ortKarte(einsatzListe(V, { jetzt: 0, fermeture: true }));
