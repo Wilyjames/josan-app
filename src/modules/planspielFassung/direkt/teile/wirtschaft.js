@@ -13,6 +13,6 @@ export const teil = {
     const [WL, WM, WG, { oder }] = await Promise.all([import('../../../planspiel1215/host/wirtschaftLesen1222.js'), import('../../../planspiel1215/host/wirtschaftModell1222.js'),
       import('../../../planspiel1215/host/wirtschaftGeld1222.js'), import('../../../statistik/baustellenKosten1222.js')])
     const kosten = WG.betraegeSicht(K.profil).darf === true
-    return { WL, WM, WIRT: (await K.einmal(`wirtschaft:${kosten}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten, gruppe: liestGruppe(K.wer ?? K.profil) })))) ?? null }
+    return { WL, WM, WIRT: (await K.einmal(`wirtschaft:${kosten}`, () => oder(async () => WL.wirtschaftLesen({ heute: K.heute, gleich: (await merkVon(K)).gleich, kosten, ...(liestGruppe(K.wer ?? K.profil) ? { gruppe: true } : {}) })))) ?? null }
   },
 }
