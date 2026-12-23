@@ -12,7 +12,10 @@
 //  magasins ne dit une chose que l'autre ne dit pas.
 // ============================================================
 import { planungRepository } from "../../data/repositories/planung.js";
-import { rechnungRepository, lnRechnungRueckwegAn } from "./rechnungRepository.js";
+import { rechnungRepository, lnRechnungRueckwegAn, dokLesenR9 } from "./rechnungRepository.js";
+import { dbPflichtenAn, reOhneLnGrund, kastenHatAngenommenesDokument } from "./rechnungLnPflicht.js";
+import { DAYS_S, dayDate, isoDay } from "../../lib/dates.js";
+import { rechnungZeitraum } from "./rechnung.js";
 import { tt } from "../../i18n.js";
 import { clean } from "../../lib/format.js";
 import { kaestenJeRechnungsNr, istSammelZeile, nrmBst } from "../../lib/geld.js";
@@ -20,9 +23,86 @@ import { kaestenJeRechnungsNr, istSammelZeile, nrmBst } from "../../lib/geld.js"
 /** Le tag de semaine d'une box (`<tag>|<bi>`, management.js). */
 export const tagDerBox = (e) => clean(String((e && e.key) || "").split("|")[0]);
 
+// ============================================================
+//  23.12.2026 — LE RE JOUR PAR JOUR. Une facture de lundi ne pouvait pas être confirmée tant que mardi n'avait
+//  pas de LN : le geste posait le RE sur TOUS les jours du Kasten, le serveur (trg_05, R9) refusait la semaine
+//  entière et l'écran montrait son texte brut. Un jour sans LN reste maintenant sans RE ; l'écran le nomme.
+// ============================================================
+/** Les documents acceptés au Postfach, lus seulement si un jour du Kasten n'a pas de LN. Illisibles : null (aucun jour couvert, comme au serveur). */
+async function kastenGedeckt(key) {
+  try { return kastenHatAngenommenesDokument(await dokLesenR9(), key); } catch { return false; }
+}
+/** Pur : les jours qui reçoivent le RE, et ceux qui attendent leur LN. */
+export function reTageTeilen(block, tage, gedeckt = false) {
+  const mit = [], ohne = [];
+  for (const d of tage || []) {
+    const D = block && block.days && block.days[d]; if (!D) continue;
+    (gedeckt || clean(D.re) || !reOhneLnGrund(D) ? mit : ohne).push(d);
+  }
+  return { mit, ohne };
+}
+/** La même question pour plusieurs Kästen d'une semaine déjà lue ; `ziele` : { bi, key, gedeckteTage }. Rend Map bi → { mit, ohne }. */
+export async function reTageJeZiel(woche, ziele) {
+  const aus = new Map(), pflicht = dbPflichtenAn();
+  for (const z of ziele || []) {
+    const b = woche && woche.blocks && woche.blocks[z.bi];
+    let t = reTageTeilen(b, z.gedeckteTage, !pflicht);
+    if (t.ohne.length && await kastenGedeckt(z.key)) t = reTageTeilen(b, z.gedeckteTage, true);
+    aus.set(z.bi, t);
+  }
+  return aus;
+}
+/** « RE noch offen: Di, Mi (LN fehlt) », ou "". */
+export const reOffenText = (tage) => (tage && tage.length ? `${tt("RE noch offen")}: ${[...tage].sort((a, b) => a - b).map((d) => tt(DAYS_S[d])).join(", ")} (${tt("LN fehlt")})` : "");
+
+// ============================================================
+//  23.12.2026 — LE LN ET LE RE D'UN KASTEN DÉJÀ FACTURÉ MARCHENT ENSEMBLE.
+//  · LN accepté après la facture : le jour restait « RE fehlt » jusqu'à ce que quelqu'un y pense. Il reçoit son RE,
+//    sauf si la facture porte un Leistungszeitraum qui ne couvre pas ce jour (la personne décide alors).
+//  · LN repris ou refusé après la facture : le RE restait seul, et le serveur (trg_05, R9) refusait alors TOUTE la
+//    semaine — le refus du LN ne s'enregistrait pas dans le plan. Le RE du jour tombe avec son LN ; la Nr. reste.
+// ============================================================
+/** Pur : la facture `row` couvre-t-elle le jour `d` ? Sans Leistungszeitraum : oui, comme au geste « zuordnen ». */
+export function rechnungDecktTag(row, monday, d) {
+  const z = rechnungZeitraum(row); if (!z.hat) return true;
+  const tag = isoDay(dayDate(monday, d));
+  return isoDay(z.von) <= tag && tag <= isoDay(z.bis);
+}
+/** Écrit la case LN de `tage` dans le bloc (semaine en cours d'écriture), et le RE qui en découle. */
+export function lnSetzenMitRe(w, bi, tage, an, rechnreg = null) {
+  const b = w && w.blocks && w.blocks[bi]; if (!b) return;
+  const nr = clean(b.rechnr);
+  const row = nr ? ((rechnreg && rechnreg.rows) || []).find((r) => r && clean(r.nr) === nr) || null : null;
+  (tage || []).forEach((d) => {
+    const D = b.days && b.days[d]; if (!D) return;
+    D.ln = an ? "X" : "";
+    if (an) { if (nr && row && !clean(D.re) && rechnungDecktTag(row, w.monday, d)) D.re = "X"; }
+    else if (clean(D.re) && dbPflichtenAn()) D.re = "";
+  });
+}
+
+/** « RE fehlt », mit den Tagen und dem Grund: « RE fehlt: Mi · Di nicht im Leistungszeitraum · Do, Fr LN fehlt ».
+ *  Woche oder Kasten nicht lesbar: nur « RE fehlt ». */
+export function reFehltText(week, e, rechnreg = null) {
+  const b = week && week.blocks && week.blocks[e && e.bi]; const kurz = tt("RE fehlt");
+  if (!b) return kurz;
+  const nr = clean(e.rechnr), row = ((rechnreg && rechnreg.rows) || []).find((r) => r && clean(r.nr) === nr) || null;
+  const frei = [], fern = [], ohneLn = [];
+  for (const d of e.tage || []) {
+    const D = b.days && b.days[d]; if (!D || clean(D.re)) continue;
+    (row && week.monday && !rechnungDecktTag(row, week.monday, d) ? fern : reOhneLnGrund(D) ? ohneLn : frei).push(d);
+  }
+  const namen = (l) => l.map((d) => tt(DAYS_S[d])).join(", ");
+  const teile = [];
+  if (fern.length) teile.push(`${namen(fern)} ${tt("nicht im Leistungszeitraum der Rechnung")}`);
+  if (ohneLn.length) teile.push(`${namen(ohneLn)} ${tt("LN fehlt")}`);
+  return `${kurz}${frei.length ? `: ${namen(frei)}` : ""}${teile.length ? ` · ${teile.join(" · ")}` : ""}`;
+}
+
 /** Pose (ou retire) la Nr. et les RE de la box dans la semaine DU MAGASIN, et
- *  attend l'écriture. Rend la semaine écrite. Lève si le plan ne la porte pas. */
-export async function rechnungImPlanSetzen(e, nr, reOn) {
+ *  attend l'écriture. Rend la semaine écrite. Lève si le plan ne la porte pas.
+ *  `ohneLn` (tableau, facultatif) reçoit les jours laissés sans RE. */
+export async function rechnungImPlanSetzen(e, nr, reOn, ohneLn = null) {
   const tag = tagDerBox(e);
   const server = tag ? await planungRepository.readWeek(tag, { basis: false }) : null;
   if (!server || !server.blocks || !server.blocks[e.bi])
@@ -30,7 +110,13 @@ export async function rechnungImPlanSetzen(e, nr, reOn) {
   const w = JSON.parse(JSON.stringify(server));
   const b = w.blocks[e.bi];
   b.rechnr = nr || "";
-  (e.tage || []).forEach((d) => { if (b.days && b.days[d]) b.days[d].re = reOn ? "X" : ""; });
+  let tage = e.tage || [];
+  if (reOn && dbPflichtenAn()) {
+    let t = reTageTeilen(b, tage);
+    if (t.ohne.length && await kastenGedeckt(e.key)) t = reTageTeilen(b, tage, true);
+    tage = t.mit; if (ohneLn) ohneLn.push(...t.ohne);
+  }
+  tage.forEach((d) => { if (b.days && b.days[d]) b.days[d].re = reOn ? "X" : ""; });
   const r = await planungRepository.writeWeekZusammengefuehrt(tag, w);
   const woche = (r && r.woche) || w;
   const geschrieben = woche.blocks && woche.blocks[e.bi];
@@ -42,12 +128,13 @@ export async function rechnungImPlanSetzen(e, nr, reOn) {
 /** LE GESTE ENTIER : la Zuordnung (la porte, qui note un mois clos depuis le
  *  28.10.2026 au lieu de le refuser), puis le plan.
  *  Le plan refusé → la Zuordnung revient à son état d'avant, et l'erreur dit
- *  les deux choses. Rend `{ woche }`. */
+ *  les deux choses. Rend `{ woche, ohneLn }` (les jours sans LN, laissés sans RE). */
 export async function rechnungZuordnenMitPlan({ e, nr, betrag = null, akteur, manuell = false }) {
   const vorher = ((await rechnungRepository.list()) || {})[e.key] || null;
   await rechnungRepository.bestaetigen({ key: e.key, nr, betrag, akteur, baustelle: e.title, manuell, tage: e.tage });
   try {
-    return { woche: await rechnungImPlanSetzen(e, nr, true) };
+    const ohneLn = [];
+    return { woche: await rechnungImPlanSetzen(e, nr, true, ohneLn), ohneLn };
   } catch (err) {
     const grund = String((err && err.message) || err);
     try {

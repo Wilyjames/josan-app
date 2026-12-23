@@ -22,7 +22,8 @@
 //  le journal (une ligne par passage qui a posé quelque chose, avec son compte).
 // ============================================================
 import { logEreignis } from "../../lib/verlauf.js";
-import { registerRepository } from "./registerRepository.js";
+import { registerRepository, registerNeuLesen } from "./registerRepository.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
 import { datencenterRepository } from "./repository.js";
 import { leseDatencenter } from "../../lib/dokument/leser.js";
 import { vorschlaegeFuer, VORSCHLAEGE_AKTIV } from "../../lib/dokument/vorschlaege.js";
@@ -83,4 +84,20 @@ export async function vorschlaegeErzeugen({ weeks = [], von = null, textVon = nu
     } catch { /* la trace réessaiera */ }
   }
   return { aus: false, geprueft: ziele.length, gesetzt, schon, abgelehnt, vorschlaege };
+}
+
+// C2-BLOCKADEN (23.12.2026, migration 20261223144100) — LA RECHERCHE AU SERVEUR. Clé zuordnung:suchen_server_1223 AN : le bouton appelle la même
+// fonction que le passage de chaque heure ; clé AUS : la recherche d'hier, dans ce navigateur. Dans les deux cas une personne confirme.
+export const SUCHEN_SERVER_SCHALTER = "zuordnung:suchen_server_1223";
+const serverRuf = async () => {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc("zuordnung_suchen_1223", { p_hoechstens: 200 });
+  if (error) throw new Error(error.code === "42501" ? "Keine Berechtigung für Dokumente" : "Die Suche hat nicht geantwortet. Bitte erneut versuchen.");
+  return data || {};
+};
+export async function vorschlaegeSuchen({ weeks = [], von = null, an = () => schalterAn(SUCHEN_SERVER_SCHALTER) === true, rufen = serverRuf, nachlesen = registerNeuLesen } = {}) {
+  if (!an()) return vorschlaegeErzeugen({ weeks, von });
+  const r = await rufen();
+  if (!r.aus && !r.nicht_gelesen) { try { await nachlesen(); } catch { /* la liste se relit au prochain passage */ } }
+  return { aus: r.aus === true, nichtGelesen: r.nicht_gelesen === true, geprueft: r.geprueft || 0, gesetzt: r.gesetzt || 0, schon: 0, abgelehnt: [], ohne: Array.isArray(r.ohne) ? r.ohne : [], offen: r.offen ?? null, vorschlaege: [] };
 }

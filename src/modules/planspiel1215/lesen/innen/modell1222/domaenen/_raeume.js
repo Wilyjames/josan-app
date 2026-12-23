@@ -145,7 +145,7 @@ export const raumFuerAblauf = (plan, id) => raumFuer(ABLAUF_RAUM, plan, id, RAEU
 export const raumFuerSignal = (plan, id) => raumFuer(SIGNAL_RAUM, plan, id, RAEUME[plan]);
 
 const zahlOderNull = (v) => (typeof v === "number" && Number.isFinite(v) ? v : null), link = (v) => (/^\//.test(txt(v)) ? txt(v) : null);
-const KURZ = Object.freeze({ plan: "Planentwurf", uhrzeit: "Zeit fehlt", eingeteilt: "ohne Schicht", besetzt: "Person fehlt", anwesend: "abwesend", doppelt: "doppelt", gilt: "Nachweis gilt nicht", bestaetigt: "Zusage offen", einweisung: "Einweisung", material: "Material", problem: "Problem", durchgefuehrt: "Stand offen", nachweis: "Nachweis offen",
+const KURZ = Object.freeze({ plan: "Planentwurf", uhrzeit: "Zeit fehlt", eingeteilt: "ohne Schicht", besetzt: "Person fehlt", anwesend: "abwesend", doppelt: "doppelt", gilt: "Nachweis gilt nicht", bestaetigt: "Zusage fehlt", einweisung: "Einweisung", material: "Material", problem: "Problem gemeldet", durchgefuehrt: "nicht eingetragen", nachweis: "Nachweis offen",
   nummer: "Nummer fehlt", zeitraum: "Zeitraum fehlt", vertrag: "Stunden fehlen", verbrauch: "über Vertrag", ausserhalb: "außer Zeitraum", schichten: "Schicht steht", belegt: "Nachweise offen", nachtraege: "Nachtrag offen", projekt: "ohne Projekt", team: "Team unvollständig", sakra: "ohne Sakra", deckt: "Nacht fehlt", stand: "zu klären", entschieden: "nicht entschieden", eingetragen: "noch leer", beleg: "Beleg fehlt", schicht: "ohne Schicht" });
 /** L'étiquette : ce qui arrête, en deux mots ; la phrase entière est dans la fiche. */
 export function kurzVon(B, zustand, { vorbei = false, sonst = null } = {}) {

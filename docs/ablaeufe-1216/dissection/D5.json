@@ -1865,7 +1865,7 @@
    "folge": [],
    "signale": [],
    "fuer": null,
-   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:21 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
+   "notiz": "src/modules/autopilotPlanung/tauschAuto.js:23 : éteint (décision du 14.12), ne part jamais aujourd'hui.",
    "aktiv": false,
    "wo": [
     "src/modules/autopilotPlanung/tauschAuto.js:44",
@@ -3103,7 +3103,7 @@
    "ecran": "projekte/lnVersand/lnVersandDaten.js + cron ln-mail",
    "ausloeser": "appel de l'app ou du serveur",
    "profil": "lnb",
-   "recht": "supabase/functions/ln-mail/index.ts:134",
+   "recht": "supabase/functions/ln-mail/index.ts:158",
    "peutAussi": [
     "master",
     "chefin"
@@ -5434,7 +5434,7 @@
    "notiz": "D5bis, Lot 10",
    "aktiv": true,
    "wo": [
-    "supabase/functions/ln-mail/index.ts:134"
+    "supabase/functions/ln-mail/index.ts:158"
    ]
   },
   {
@@ -25623,7 +25623,7 @@
    "id": "S.tausch.freigabe_false",
    "art": "garde_aus",
    "deckel": 3,
-   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:21",
+   "beleg": "src/modules/autopilotPlanung/tauschAuto.js:23",
    "text_de": "Tausch nie automatisch, nur Knopf (Entscheidung der Eigentuemerin 11.08)",
    "als_regler_de": "Regler 'Tausch automatisch eintragen' an/aus, Default aus",
    "lot": 2

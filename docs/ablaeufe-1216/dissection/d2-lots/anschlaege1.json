@@ -2391,7 +2391,7 @@
   },
   {
    "was": "écriture du Brett réservée au droit anschlaege (darfVerwalten)",
-   "beleg": "src/modules/anschlaege/components/MsgsView.jsx:151"
+   "beleg": "src/modules/mitteilungen/MsgsView.jsx:151"
   },
   {
    "was": "anschlaege.write vérifié côté serveur",

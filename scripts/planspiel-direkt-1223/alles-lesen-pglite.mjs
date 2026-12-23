@@ -1,6 +1,6 @@
 // C2-PROFILE13 · 23.12.2026 — « alles lesen », Teil 1 (20261223149100) auf der erfundenen Datenbank : Schalter aus = gestern ; an = alle 15 Profile lesen ;
 // ohne das Recht, als Mitarbeiter, ohne Konto = zu ; kein Schreibweg geht auf ; Umkehr = Zeichen für Zeichen der Stand von vorher.
-//   node scripts/planspiel-direkt-1223/alles-lesen-pglite.mjs <CLES-PROD.tsv> <20261223160000….sql>
+//   node scripts/planspiel-direkt-1223/alles-lesen-pglite.mjs <CLES-PROD.tsv> <20261223661000….sql>
 import fs from "node:fs"; import { bankStarten, KONTEN } from "../planspiel-abnahme-1222/bank.mjs"; import { rechtePosen } from "./rechte-matrix.mjs";
 const [, , karte, rechteSql] = process.argv, SQL = "supabase/migrations/20261223149100_planspiel_alles_lesen_1_1223.sql", SQL2 = "supabase/migrations/20261223659100_planspiel_alles_lesen_schluessel_1223.sql", INV2 = SQL2.replace("migrations", "rollback").replace(".sql", "_inverse.sql"), INV = "supabase/rollback/20261223149100_planspiel_alles_lesen_1_1223_inverse.sql", KEY = "planspiel:alles_lesen_1223";
 const bank = await bankStarten({ karte, dist: "/tmp" }), db = bank.db; let gut = 0; const rot = []; const ok = (w, b, m = "") => { if (b) gut++; else { rot.push(w); console.log("ROT  " + w, m); } };
@@ -15,7 +15,7 @@ const chef = KONTEN.find((k) => k.drole === "chefin"), ma = KONTEN.find((k) => k
 const bild = async () => { const o = {}; for (const k of [...KONTEN, null]) for (const f of REIHE) { const r = await lies(k, f); o[(k ? k.drole : "ohne") + " " + f] = r.e ? "e " + r.e.slice(0, 60) : "ok"; } return o; };
 const schalter = async (an) => db.query("update public.app_config set value = case when $1 then value || jsonb_build_object($2::text, 'an') else value - $2::text end where key='read_from'", [an, KEY]);
 ok("die ganze Kette lässt jede Stelle stehen", (await db.query("select count(*)::int n from pg_proc where prosrc like '%/* 149100 */%' or prosrc like '%/* 659100 */%'")).rows[0].n === 30);
-await db.exec(fs.readFileSync(INV2, "utf8")); await db.exec(fs.readFileSync(INV, "utf8"));   // die Welt des Banks trägt schon jede Migration des Baums, auch diese : zuerst der Stand von gestern
+await db.exec(fs.readFileSync("supabase/rollback/20261223156000_planspiel_alles_lesen_felder_1223_inverse.sql", "utf8")); await db.exec(fs.readFileSync(INV2, "utf8")); await db.exec(fs.readFileSync(INV, "utf8"));   // die Welt des Banks trägt schon jede Migration des Baums, auch diese : zuerst der Stand von gestern
 ok("gestern: nichts davon da", (await db.query("select count(*)::int n from pg_proc where prosrc like '%planspiel_alles_lesen%' or proname = 'planspiel_alles_lesen'")).rows[0].n === 0);
 const EINZEL = new Set(["app_state_lesbar", "verlauf_seite", "planspiel_zeit_lesen_1223"]); FN.sort(); const REIHE = FN.filter((f) => !EINZEL.has(f));
 const vor0 = await bild(); await db.exec(fs.readFileSync(rechteSql, "utf8")); const fnVor = await alles(), vor = await bild();

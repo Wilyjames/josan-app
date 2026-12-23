@@ -11,7 +11,7 @@
 //  Probe : la ligne déjà lue (stufe, grenze) ; rien n'est écrit. Lohn : jamais réglé ici (Grenze 1, gris chez l'hôte).
 // ============================================================
 import { reglerPorten, refusText, REFUS, STUFEN } from "../../zwillingRegler/etape7/stand.js";
-import { darfRegeln, lokalNein } from "./rechte.js";
+import { darfRegeln, lokalNein, neinSatz } from "./rechte.js";
 
 export const ID = "autonomie";
 export const RECHT = "autonomieDarf";
@@ -71,7 +71,7 @@ export function probe(eingabe = {}, quellen = {}) {
 
 /** Ja : reglerPorten().autonomieSetzen({ id, stufe }), comme l'écran Regler d'aujourd'hui. */
 export async function ja(eingabe = {}, { profil, rechte, porten = null, lesen = null } = {}) {
-  if (!darf(profil, rechte)) return lokalNein("42501", NUR_GF);
+  if (!darf(profil, rechte)) return lokalNein("42501", neinSatz(rechte, NUR_GF));
   const nein = pruefenMitCode(eingabe, lesen);
   if (nein) return lokalNein(nein.code, nein.text);
   return (porten || reglerPorten()).autonomieSetzen({ id: eingabe.id, stufe: eingabe.stufe });

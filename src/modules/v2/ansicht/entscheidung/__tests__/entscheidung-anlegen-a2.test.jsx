@@ -18,7 +18,7 @@ import { VERNETZUNG_SCHALTER } from "../../../../../lib/vernetzung/stufe.js";
 import { vernetzungLeserKarteSetzen, AUSFUEHRER_SCHALTER } from "../../../../../lib/vernetzung/leser.js";
 import { gesteRegistrieren, gestenAlle, _bancGestenLeeren } from "../../../../../lib/vernetzung/gesten.js";
 import { stufeHandeln, neinSagen } from "../../../../../lib/vernetzung/ausfuehren.js";
-import { hatRecht, setRechteProfil } from "../../../../../lib/rechte.js";
+import { hatRecht } from "../../../../../lib/rechte.js"; import { akteurLeserSetzen } from "../../../../../lib/akteurKarte.js";
 import { SPEICHER_SCHALTER, VORPRUEFUNG_SCHALTER, ZWEI_TABS_SCHALTER, auftragSchluessel } from "../../../dossier/speicher.js";
 import { ANLEGEN_SCHALTER, ANLEGEN_RECHT, anlegenAn } from "../schalter.js";
 import { dossierBauen, gestenWahl, versionenAus, grundText, WIRKUNG_TEXT } from "../modell.js";
@@ -74,7 +74,7 @@ beforeEach(() => {
   gesteRegistrieren({ id: "lohn.vorschlag", ablauf: "D9.lohn", text: "Lohnvorschlag", entwurf: () => ({}) });
   vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
 });
-afterEach(() => { abbauen(); vernetzungLeserKarteSetzen(null); _bancGestenLeeren(); setRechteProfil(null); });
+afterEach(() => { abbauen(); vernetzungLeserKarteSetzen(null); _bancGestenLeeren(); akteurLeserSetzen(null); });
 
 async function bildschirm(k = karte()) {
   const el = createElement(EntscheidungAnlegen, { dienste: dienste(), karte: k });
@@ -113,8 +113,11 @@ describe("A2 · ① clé AUS, droit, hôte, pureté, UI", () => {
     expect(el && el.type).toBe(EntscheidungAnlegen);
     expect(hatRecht(ANLEGEN_RECHT, "master")).toBe(true);
     expect(hatRecht(ANLEGEN_RECHT, "mitarbeiter")).toBe(false);
-    setRechteProfil("mitarbeiter"); expect(entscheidungDazu(karte(), undefined, () => true)).toBe(null);
-    setRechteProfil("master"); expect(entscheidungDazu(karte(), undefined, () => true).type).toBe(EntscheidungAnlegen);   // A44 : + compte du bureau
+    // G14 (23.12.2026) : dans l'app personne n'appelle setRechteProfil ; le profil est celui de l'acteur (akteurKarte). Avant : refusé à tous.
+    akteurLeserSetzen(() => ({ rolle: "mitarbeiter", drole: "mitarbeiter" })); expect(entscheidungDazu(karte(), undefined, () => true)).toBe(null);
+    for (const drole of ["master", "chefin"]) { akteurLeserSetzen(() => ({ drole })); expect(entscheidungDazu(karte(), undefined, () => true).type).toBe(EntscheidungAnlegen); }   // A44 : + compte du bureau
+    akteurLeserSetzen(() => ({ drole: "master" })); expect(entscheidungDazu(karte(), undefined, () => false)).toBe(null); expect(entscheidungDazu({}, undefined, () => true)).toBe(null);
+    akteurLeserSetzen(null); expect(entscheidungDazu(karte(), undefined, () => true)).toBe(null);
   });
   it("l'hôte MeinZwillingD1 : l'import sur une ligne existante, l'appel sur les deux lignes existantes, aucune ligne ajoutée", () => {
     const s = fs.readFileSync("src/modules/zwillingRegler/premium/MeinZwillingD1.jsx", "utf8");

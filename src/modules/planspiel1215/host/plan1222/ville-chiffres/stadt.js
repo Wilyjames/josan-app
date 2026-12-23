@@ -66,7 +66,8 @@ export function inDieStadt(app, { fenster = typeof window !== "undefined" ? wind
     const b = e.target && e.target.closest && e.target.closest("[data-vc-schicht],[data-vc-ding],[data-vc-zurueck],[data-vc-a],[data-vc-b]"), vc = b && b.closest(".vc[data-vc-ort]"); if (!vc) return;
     e.stopPropagation(); e.preventDefault();
     const ort = vc.getAttribute("data-vc-ort"), at = (k) => b.getAttribute(`data-vc-${k}`), p = pfade.get(ort) || [];
-    if (at("a") || at("b")) { if (at("a")) wahl.a = at("a"); else wahl.b = at("b"); const k = at("a") ? "a" : "b", v = at(k); malen(ort).forEach((n) => { const x = n.querySelector(`[data-vc-${k}="${CSS.escape(v)}"]`); if (x) x.focus({ preventScroll: true }); }); return; }
+    if (at("a") || at("b")) { if (at("a")) wahl.a = at("a"); else wahl.b = at("b"); const k = at("a") ? "a" : "b"; offen.delete(`vg.${k}`);   // gewählt : la liste se referme, la réponse est là
+      malen(ort).forEach((n) => { const x = n.querySelector(`details[data-vc-k="vg.${k}"] > summary`); if (x) { x.focus({ preventScroll: true }); x.scrollIntoView({ block: "nearest" }); } }); return; }
     if (at("zurueck")) {
       const war = p[p.length - 1]; pfade.set(ort, p.slice(0, -1));
       malen(ort).forEach((n) => { const x = war && [...n.querySelectorAll(`[data-vc-${war.art}="${CSS.escape(war.id)}"]`)].find((y) => y.checkVisibility ? y.checkVisibility() : true); if (x) { x.setAttribute("aria-current", "true"); x.scrollIntoView({ block: "center" }); x.focus({ preventScroll: true }); } else n.scrollIntoView({ block: "start" }); }); return;

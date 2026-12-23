@@ -41,7 +41,7 @@ export function eintragKarte(e, ctx) {
           <span className={"wchip " + chip}>{tt(meta.label)}</span>
           <QuelleChip quelle={e.quelle} />
           <span className="grow" />
-          {e.needsLn && <span className="wchip red">{tt("ohne LN")}</span>}
+          {e.needsLn && (e.lnStatus === "eingereicht" ? <span className="wchip amber">{tt("LN noch nicht angenommen")}</span> : <span className="wchip red">{tt("ohne LN")}</span>)}
           {e.needsRe && <span className="wchip amber">{tt("ohne RE")}</span>}
         </div>
         <div className="ln-card-g">
@@ -62,7 +62,7 @@ export function eintragKarte(e, ctx) {
           <div className="ln-card-z ln-ap">
             <LnIkon name="person" />{tt("Ansprechpartner")}: <b>{e.ap.name || "—"}</b>
             <ContactActions name={e.ap.name} tel={e.ap.tel} mail={e.ap.mail} />
-            {e.needsLn && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
+            {e.needsLn && e.lnStatus !== "eingereicht" && <span className="fns"> · {tt("Kontakt bei fehlendem LN")}</span>}
           </div>}
 
         {/* Bandeau de rejet */}
@@ -203,7 +203,7 @@ export function eintragKarte(e, ctx) {
             <JosanWahl className="inp" value={grundId} onChange={(ev) => setGrundId(ev.target.value)}>
               {ABLEHNUNG_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
             </JosanWahl>
-            <textarea className="inp" rows={2} placeholder={tt("Notiz an den Sakra (was genau korrigieren?)")}
+            <textarea className="inp" rows={2} placeholder={tt("Notiz an die Person (was genau korrigieren?)")}
               value={note} onChange={(ev) => setNote(ev.target.value)} />
             <div className="rowbtns">
               <button className="btn-mini red" disabled={entschLaeuft === e.key} aria-busy={entschLaeuft === e.key} onClick={() => ablehnenSenden(e)}>{tt(entschLaeuft === e.key ? "Wird gesendet …" : "Ablehnen & benachrichtigen")}</button>
