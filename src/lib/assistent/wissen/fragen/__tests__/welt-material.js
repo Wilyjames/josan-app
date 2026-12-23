@@ -4,7 +4,7 @@ const raus = (id, artikelId, menge, baustelle, empfaenger, empfaengerId, ts, meh
 export const quellen = () => ({
   material: {
     inventar: [
-      { id: "i1", name: "Warnbake", bestand: 20, einheit: "Stück" }, { id: "i2", name: "GSM-R 7", bestand: 1, einheit: "Stück" }, { id: "i3", name: "Absperrband", bestand: 3, einheit: "Rollen" },
+      { id: "i1", name: "Warnbake", bestand: 20, mindest: 5, einheit: "Stück" }, { id: "i2", name: "GSM-R 7", bestand: 1, mindest: 2, einheit: "Stück" }, { id: "i3", name: "Absperrband", bestand: 3, einheit: "Rollen" },
       { id: "i4", name: "Altes Schild", bestand: 1, einheit: "Stück", deletedAt: `${T}01T08:00:00Z` },
     ],
     bewegungen: [

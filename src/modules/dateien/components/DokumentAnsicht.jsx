@@ -112,7 +112,7 @@ import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
 // 08.10.2026 · Wortlaut 475 : la feuille en entier, en grand, avant de signer.
 import DokumentLeser from "../../../components/DokumentLeser.jsx";
-import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js"; import { lnQrAusDatei, lnQrLesen, lnQrRueckgabeWarnung } from "../../ln/lnQr.js"; import { lnProjektBueroAn } from "../../ln/projektBuero.js";   /* OF-1 (03.12, AUS) : l'avertissement QR du retour */ import LnVersandBadge from "../../projekte/lnVersand/LnVersandBadge.jsx";   /* OF-2 (M12, 04.12, AUS) : état d'envoi du LN */
+import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js"; import { lnQrAusDatei, lnQrLesen, lnQrRueckgabeWarnung } from "../../ln/lnQr.js"; import { lnProjektBueroAn, bueroFreigabeRefus } from "../../ln/projektBuero.js"; import { istBueroLn } from "../../../lib/dokument/lnBueroKopf1212.js"; import { trouFragen, TROU_KNOPF } from "../../ln/freigabeVersand1223.js";   /* OF-1 (03.12, AUS) : l'avertissement QR du retour */ import LnVersandBadge from "../../projekte/lnVersand/LnVersandBadge.jsx";   /* OF-2 (M12, 04.12, AUS) : état d'envoi du LN */
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js"; import { lnOrdreUnterschriftAn, ZUR_UNTERSCHRIFT_SENDEN } from "../../ln/lnOrdre.js";   /* LN-ORDRE W5 (12.11) */ import { useEinDokument, vomServer } from "../../../lib/dokument/useEinDokument.js"; import { useVolleVersionsKette } from "../../../lib/dokument/useVersionenArchiv.js";   // K3-DOK-KETTE (R3, #36) : « Versionen » montre la chaîne ENTIÈRE, archive comprise, dans les trois modes
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
@@ -233,7 +233,7 @@ const geraetText = (g) => (String(g || "").startsWith(GERAET_DES_SAKRA)
   ? tt(GERAET_DES_SAKRA) + String(g).slice(GERAET_DES_SAKRA.length) : String(g || ""));
 
 export default function DokumentAnsicht({
-  dokument: dokumentVomHost, kette: ketteVomHost = [], gabarit, darfSchreiben = false, akteur = "",
+  dokument: dokumentVomHost, kette: ketteVomHost = [], gabarit, darfSchreiben = false, akteur = "", bueroProjekt = null, onPflichtQuittieren = null, freigabeFrage = null,
   onVersion, onExport, onDrucken, onRueckgabe, onZustand, onNeueVersion,
   // 01.10.2026 . décision 21-57 n°26 — l archivage, qui RETIRE de la
   // circulation sans rien effacer :
@@ -561,7 +561,7 @@ export default function DokumentAnsicht({
   //  01.10.2026 · palier 2 — TOUT CE QUI SUIT EST LU, PAS CALCULÉ ICI.
   // ------------------------------------------------------------
   const dimensionen = dokumentDimensionen(d, G, einsaetze, { kette });
-  const freigabe = freigabeStand(d); const signSperre = pflicht.length !== 0 && !freigabe ? `${tt(DOKUMENT_REFUS.pflicht_vor_unterschrift)} — ${pflicht.map((o) => tt(o.label)).join(", ")}` : "";   // AUD-D08-412 (04.11.2026) : le refus « pflicht_vor_unterschrift » se dit AVANT le clic (S38)
+  const bueroLn = istBueroLn(d); const freigabe = freigabeStand(d); const signSperre = pflicht.length !== 0 && !freigabe ? `${tt(DOKUMENT_REFUS.pflicht_vor_unterschrift)} — ${pflicht.map((o) => tt(o.label)).join(", ")}` : "";   // AUD-D08-412 (04.11.2026) : le refus « pflicht_vor_unterschrift » se dit AVANT le clic (S38)
   const umlauf = umlaufStand(d);
   const anfragen = korrekturAnfragen(d);
   // Les écarts que le TERRAIN a signalés : ils entrent dans la synthèse à
@@ -632,7 +632,7 @@ export default function DokumentAnsicht({
   // ------------------------------------------------------------
   const freigabeOffen = !!onFreigeben && darfSchreiben && istLnw;
   const freigabeNein = !freigabeOffen ? null
-    : (freigabePruefen(d, G, { plan: null, einsaetze, empfaenger, profile }).refus || null);
+    : (bueroFreigabeRefus({ dokument: d, gabarit: G, projekt: bueroProjekt }) || freigabePruefen(d, G, { plan: null, einsaetze, empfaenger, profile }).refus || null);   // LN Büro : d'abord la signature du bureau, dit AVANT le clic
   // Le seul refus que l'écran ne tient PAS pour un empêchement : « le PDF n'a
   // pas été mesuré ». C'est la porte qui le mesurera, au clic.
   const freigabeNurMass = !!freigabeNein && freigabeNein.code === "freigabe_ohne_pdf_mass";
@@ -812,8 +812,8 @@ export default function DokumentAnsicht({
   // §3.3 — LA LIBÉRATION. Le manager a vu le PDF (« PDF ansehen » le lui montre
   // juste à côté) ; la porte rejoue les quatre vérifications et range la
   // décision avec le PDF contrôlé. L'écran ne décide rien, il demande.
-  const freigeben = () => mitLauf(async () => {
-    const ja = await frage({
+  /* 23.12.2026, LN Büro : chaque trou restant est confirmé par la personne, avec son motif, avant de signer */ const quittieren = (o) => mitLauf(async () => { const motiv = await trouFragen(o); if (motiv && !melde(await onPflichtQuittieren(d, { feld: o.feld, label: o.label, motiv }))) toast && toast(tt("Offene Angabe bestätigt — sie steht im Verlauf")); }); const freigeben = () => mitLauf(async () => {
+    const ja = freigabeFrage && bueroLn ? await freigabeFrage(d) : await frage({
       // 07.10.2026 : rien n'est détruit ici ; sans cela, la boîte affiche la poubelle rouge.
       gefahr: false,
       titel: tt("Zur Unterschrift freigeben"),
@@ -997,7 +997,7 @@ export default function DokumentAnsicht({
       <div className="dka-kopf" data-anker="dokument.kopf">
         <div className="dka-titel">
           <b>{tt(G.titel)}</b>
-          <span className={"wchip " + chipVon(d.zustand)} data-testid="dka-zustand">{tt(d.zustand)}</span>
+          <span className={"wchip " + chipVon(d.zustand)} data-testid="dka-zustand">{tt(bueroLn && d.zustand === "zu ergänzen" && !pflicht.length ? "Entwurf" : d.zustand)}</span>
           {/* Wortlaut 260 — une fiche à moitié signée le dit dans SA pastille. */}
           {stand.unterschrieben > 0 && !stand.vollstaendig &&
             <span className="wchip blue" data-testid="dka-teilweise">
@@ -1452,7 +1452,7 @@ export default function DokumentAnsicht({
               <li key={o.feld + "|" + o.label} className={o.pflicht ? "dka-pflicht" : ""}>
                 <span className="dka-e-label">{tt(o.label)}</span>
                 {o.pflicht && <span className="wchip red">{tt("Pflicht")}</span>}
-                {o.grund && <span className="dka-e-grund">{tt(o.grund)}</span>}
+                {o.grund && <span className="dka-e-grund">{tt(o.grund)}</span>}{o.pflicht && !o.quittung && bueroLn && onPflichtQuittieren && darfSchreiben && !d.unterschriften.length && <button type="button" className="btn-ghost sm" data-testid="dka-quittieren" disabled={laeuft} onClick={() => quittieren(o)}>{tt(TROU_KNOPF)}</button>}
               </li>
             ))}
           </ul>}

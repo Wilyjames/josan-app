@@ -34,4 +34,10 @@ describe("S1-FRAGEN · Material", () => {
     expect(kopf("Was brauchte der letzte vergleichbare Auftrag für Gleis Beispiel?")).toContain("derselbe Kunde");
     expect(frag("Was brauchte der letzte vergleichbare Auftrag?").antwort.rueckfrage).toBe(true);
   });
+  it("mat-f7: unter dem Mindestbestand, dieselbe Zahl wie der Schirm Material; ohne eingetragenen Mindestbestand keine Null", () => {
+    const e = fragenStellen("Welche Artikel liegen unter dem Mindestbestand?", { drole: "chefin", person: { name: "Muster Chefin" } }, welt()); expect(e.frageStand.id).toBe("mat-f7");
+    expect(e.antwort.kopf).toBe("Heute im ganzen Lager: 1 Artikel liegt unter dem Mindestbestand."); expect(e.antwort.grenze).toContain("2 Artikel"); expect(e.antwort.zeilen[0].text).toBe("GSM-R 7: 0 von mindestens 2, 2 Stück fehlen zum Mindestbestand");
+    const w = welt(), M = w.fragen.material; w.fragen = { material: { ...M, wert: { ...M.wert, inventar: M.wert.inventar.map((a) => ({ ...a, mindest: undefined })) } } };
+    expect(fragenStellen("Welche Artikel liegen unter dem Mindestbestand?", { drole: "chefin", person: { name: "Muster Chefin" } }, w).antwort.kopf).toContain("lässt sich so nicht sagen");
+  });
 });

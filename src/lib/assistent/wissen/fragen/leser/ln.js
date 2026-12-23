@@ -33,11 +33,12 @@ export const LN = {
       const dazu = [abgelehnt ? `${abgelehnt} abgelehnt` : "", pruefen ? `${pruefen} noch zu prüfen` : ""].filter(Boolean).join(" und "), zurueck = dazu ? `, dazu ${dazu}` : "";
       // Der Schirm zählt unter „Fehlend“ Baustellen, auch mit Tagen, die erst kommen : dieselbe Funktion, damit beide Zahlen erklärt sind.
       const kaesten = x.f.baustelle || x.f.kunde || x.f.auftrag || z.art !== "woche" ? 0 : wochenIn(x, z).reduce((n, w) => n + boxenBilanz(lnBaustellenboxen(w, x.q.lnMagazin.lnState || {}, x.sd, x.q.lnMagazin.dokumente)).ohneLn, 0);
-      const spaet = spaeter ? `${zahlWort(spaeter, "Tag ist", "Tage sind")} heute oder später und ${spaeter === 1 ? "zählt" : "zählen"} noch nicht als fehlend.` : "";
-      const grenze = [spaet, kaesten ? `Der Zähler „Fehlend“ im LN-Management zählt Baustellen, auch mit kommenden Tagen: ${kaesten}.` : ""].filter(Boolean).join(" ") || null;
+      const spaet = spaeter ? `${zahlWort(spaeter, "Tag ist", "Tage sind")} heute oder später und ${spaeter === 1 ? "zählt" : "zählen"} noch nicht als überfällig.` : "", grenze = [spaet, zurueck ? `Dazu ${dazu}.` : ""].filter(Boolean).join(" ") || null;
+      const zeilen = offen.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ }));
+      // La semaine entière : d'abord le nombre que l'écran montre sous „Fehlend“ (des Baustellen, jours à venir compris), puis ce qui est déjà en retard.
+      if (kaesten) return satz(`${z.wort}: Auf ${zahlWort(kaesten, "Baustelle", "Baustellen")} fehlt noch ein Leistungsnachweis. ${offen.length ? `${offen.length} von ${da.length} vergangenen Tagen ${offen.length === 1 ? "ist" : "sind"} ohne Nachweis.` : da.length ? "Kein vergangener Tag ist ohne Nachweis." : "Die Schichten kommen erst."}`, zeilen, { ziel: LNZ, grenze });
       if (!da.length) return satz(`${z.wort}${ORT(x)}: Es fehlt noch nichts, die Schichten kommen erst.`, [], { ziel: LNZ, grenze });
-      return satz(offen.length ? `${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")} von ${da.length}${zurueck}.` : `${z.wort}${ORT(x)}: Es fehlt kein Leistungsnachweis${zurueck}.`,
-        offen.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}${e.sakra ? `, zuständig: ${e.sakra}` : ", kein Verantwortlicher im Plan"}`, ziel: LNZ })), { ziel: LNZ, grenze });
+      return satz(offen.length ? `${z.wort}${ORT(x)}: ${zahlWort(offen.length, "Leistungsnachweis fehlt", "Leistungsnachweise fehlen")} von ${da.length}${zurueck}.` : `${z.wort}${ORT(x)}: Es fehlt kein Leistungsnachweis${zurueck}.`, zeilen, { ziel: LNZ, grenze: spaet || null });
     },
   },
   "ln-f2": {

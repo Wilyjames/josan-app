@@ -105,7 +105,7 @@ export function nachtragAusMehrleistung(m, projektId) {
     betreff: `Mehrleistung: ${m.beschreibung}`, menge: +m.menge || 0, einheit: m.einheit || "", betrag: 0,
     begruendung: `Gemeldet vom Einsatz${m.tag ? " am " + m.tag : ""}${m.baustelle ? " · " + m.baustelle : ""}${m.gemeldetVon ? " · " + m.gemeldetVon : ""}`,
     dateien: (m.fotoIds || []).map((id, i) => ({ dateiId: id, name: `Mehrleistung-Foto-${i + 1}.jpg`, typ: "image/jpeg" })),
-    clientRequestId: "ml:" + m.id,
+    clientRequestId: "ml:" + m.id + (m.wiederOffen ? ":" + m.wiederOffen : ""),   // P3 (23.12) : rouverte après un storno → un Nachtrag NEUF, pas le storniert
   };
 }
 

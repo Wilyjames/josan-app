@@ -27,6 +27,13 @@ const ohneAkte = (x, titel, ziel) => (nurIchAn() && !maId(x) ? nichtGelesen(tite
 const meine = (x, l) => eigeneEinsaetze(l, maId(x)) || [];
 const amTag = (x, z) => meine(x, schichtenIn(x, z).filter((e) => gleicherName(e.name, name(x)))).sort((a, b) => a.iso.localeCompare(b.iso) || txt(a.von).localeCompare(txt(b.von)));
 const kommende = (x) => meine(x, nextShifts({ weeks: x.weeks }, name(x), x.jetzt)).map((e) => ({ ...e, iso: isoDay(e.start) }));
+/** L'heure du mur à Berlin, « AAAA-MM-JJTHH:MM » : elle se compare lettre à lettre, sans décalage ; ni le fuseau du téléphone ni le changement d'heure ne la dérangent. */
+const wand = (d) => { const t = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" }).formatToParts(d).map((y) => [y.type, y.value])); return `${t.year}-${t.month}-${t.day}T${t.hour}:${t.minute}`; };
+const beginn = (e) => `${e.iso}T${txt(e.von) || "00:00"}`;
+/** La fin : le lendemain pour une nuit ; sans heure écrite, la Schicht compte jusqu'à la fin du jour. */
+const ende = (e) => (!txt(e.bis) ? `${e.iso}T24:00` : txt(e.von) && e.bis <= e.von ? `${plusTage(e.iso, 1)}T${e.bis}` : `${e.iso}T${e.bis}`);
+/** Ses Schichten qui ne sont pas finies : celle qui court, celle de tout à l'heure, puis les suivantes. */
+const nochNicht = (x) => { const j = wand(x.jetzt); return amTag(x, { von: plusTage(x.heute, -1), bis: "9999-12-31" }).filter((e) => ende(e) > j); };
 /** « Heute », « Morgen » ou la date dite : la réponse commence par le jour. */
 const wann = (x, iso) => (iso === x.heute ? "Heute" : iso === plusTage(x.heute, 1) ? "Morgen" : `Am ${tagWort(iso)}`);
 const alsWas = (f) => { const c = funktionsCode(f), k = FUNKTIONS_KATALOG.find((y) => y.code === c); return k ? k.name : funktionsLabel(f); };
@@ -35,7 +42,7 @@ const zielTag = (e) => ({ tab: "plan", weekTag: (e.week || {}).tag || e.weekTag,
 const ort = (x, l) => (x.f.baustelle ? l.filter((e) => txt(e.baustelle).toLowerCase() === x.f.baustelle.toLowerCase()) : l);
 /** La Schicht dont parle la question : le jour dit, sinon la prochaine. */
 function dieSchicht(x) {
-  const z = x.f.zeit.genannt === "tag" ? zeitraum(x.f) : null, l = ort(x, z ? amTag(x, z) : kommende(x));
+  const z = x.f.zeit.genannt === "tag" ? zeitraum(x.f) : null, l = ort(x, z ? amTag(x, z) : nochNicht(x));
   return { z, e: l[0] || null, l, geladen: !z || !!wochenIn(x, z).length };
 }
 const FEHLT_WOCHE = "Für diesen Tag ist noch kein Plan geladen.";
@@ -86,14 +93,25 @@ const WEGE = [
   ["ma-heute", "vor ort|route|heute|einchecken|chat"],
 ];
 
+/** « meine nächste Schicht », « wann arbeite ich » sans jour dit : ce qui vient à partir de maintenant, aujourd'hui compris. */
+const NAECHSTE = /\b(naechste|nachste|kommende|prochaine?|next|siradaki|gelecek|sonraki|nastepn[a-z]*|najblizsz[a-z]*|urmatoare[a]?|viitoare[a]?|wann|quand|when|ne zaman|kiedy|cand)\b/;
+function naechsteSchicht(x, titel) {
+  if (!wochenIn(x, { von: x.heute, bis: x.heute }).length) return nichtGelesen(titel, FEHLT_WOCHE, PLAN);
+  const j = wand(x.jetzt), alle = ort(x, nochNicht(x)), jetzt = alle.filter((e) => txt(e.von) && beginn(e) <= j), l = alle.filter((e) => !jetzt.includes(e)), n = l[0], sag = (e) => `${wann(x, e.iso).toLowerCase().replace(/^am (.)/, (_, c) => `am ${c.toUpperCase()}`)}, ${schicht(e)}`;
+  const zeile = (e) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) }), tp = (e) => (treffpunktTeile(e.tp).text ? [{ text: `Treffpunkt: ${treffpunktTeile(e.tp).text}`, ziel: zielTag(e) }] : []);
+  if (jetzt.length) { const e = jetzt[0]; return satz(`Deine Schicht läuft gerade, ${e.bis ? `noch bis ${ende(e).slice(0, 10) > x.heute ? "morgen " : ""}${e.bis} Uhr` : "das Ende ist nicht eingetragen"}: ${txt(e.baustelle) || "ohne Baustelle"}. ${n ? `Die nächste ist ${sag(n)}.` : "Danach steht keine Schicht im Plan."}`, l.slice(0, 3).map(zeile), { ziel: zielTag(e) }); }
+  return n ? satz(`Deine nächste Schicht ist ${sag(n)}.`, [...tp(n), ...l.slice(1, 4).map(zeile)], { ziel: zielTag(n) }) : satz("In den geladenen Wochen steht keine Schicht mehr für dich.", [], { ziel: PLAN });
+}
+
 export const MITARBEITER = {
   "ma-f1": {
     titel: "Meine Schicht", quelle: "Mein Wochenplan", braucht: ["plan"],
     leser(x) {
       const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
-      const z = beide(x) || zeitraum(x.f, "tag"), l = ort(x, amTag(x, z)), n = kommende(x).find((e) => e.iso > z.bis), wort = z.art === "tag" ? wann(x, z.von) : `${z.wort}:`;
+      if (!x.f.zeit.genannt && NAECHSTE.test(glatt(x.f.text))) return naechsteSchicht(x, this.titel);
+      const z = beide(x) || zeitraum(x.f, "tag"), l = ort(x, amTag(x, z)), n = nochNicht(x).find((e) => e.iso > z.bis), wort = z.art === "tag" ? wann(x, z.von) : `${z.wort}:`;
       if (!wochenIn(x, z).length) return nichtGelesen(this.titel, FEHLT_WOCHE, PLAN);
-      const nacht = z.von === x.heute && z.art === "tag" ? amTag(x, { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1) }).find((e) => e.von && e.bis && e.bis <= e.von && x.jetzt < new Date(`${x.heute}T${e.bis}:00`)) : null;
+      const nacht = z.von === x.heute && z.art === "tag" ? amTag(x, { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1) }).find((e) => e.von && e.bis && e.bis <= e.von && ende(e) > wand(x.jetzt)) : null;
       const danach = n ? [{ text: `Danach: ${tagWort(n.iso)}, ${schicht(n)}`, ziel: zielTag(n) }] : [];
       if (nacht) return satz(`Deine Nachtschicht läuft noch bis ${nacht.bis} Uhr: ${txt(nacht.baustelle)}.`, [...l.map((e) => ({ text: `Heute: ${schicht(e)}`, ziel: zielTag(e) })), ...danach], { ziel: PLAN });
       if (!l.length) return satz(`${wort} hast du keine Schicht im Plan${n ? `. Die nächste ist am ${tagWort(n.iso)}` : ""}.`.replace(": hast", ": Du hast").replace("Du hast du", "Du hast"), n ? [{ text: schicht(n), ziel: zielTag(n) }] : [], { ziel: PLAN });

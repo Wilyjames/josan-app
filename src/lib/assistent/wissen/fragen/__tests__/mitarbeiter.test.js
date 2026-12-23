@@ -5,6 +5,7 @@ import { fragenStellen, frageAntworten } from "../index.js";
 import { GLOSSAR_MA, MITARBEITER } from "../leser/mitarbeiter.js";
 import { stundenModule, stundenRechner } from "../../../../../modules/assistent/wissen/fragen-quellen/mitarbeiter.js";
 import { welt as W, wochen } from "./welt.js";
+import { maFrageArt } from "../../../../../modules/assistent/maHeute.js";
 import { schalterLeserSetzen } from "../../../../schalterKarte.js";
 import { setBestaetigungsTor } from "../../../../woche.js";
 import { mappe, quellen } from "./welt-mitarbeiter.js";
@@ -21,8 +22,30 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     expect(frag("Was ist heute meine Schicht?").antwort.kopf).toBe("Heute arbeitest du 06:00–14:00, Bahnhof Muster, Sakra.");
     expect(frag("Was ist morgen meine Schicht?").antwort.kopf).toBe("Morgen hast du 2 Schichten."); expect(frag("Was ist am Samstag meine Schicht?").antwort.kopf).toContain("hast du keine Schicht im Plan");
     expect(text(frag("Was ist heute meine Schicht?"))).not.toMatch(/Ben|Anna/); expect(frag("Was ist heute meine Schicht?").antwort.ziel).toMatchObject({ tab: "plan", weekTag: "KW51", tag: 2 });
-    const w = welt(); w.jetzt = "2026-12-18T05:00:00"; w.fragen = {}; expect(frag("Was ist heute meine Schicht?", ich, w).antwort.kopf).toBe("Deine Nachtschicht läuft noch bis 06:00 Uhr: Gleis Beispiel.");
+    const w = welt(); w.jetzt = "2026-12-18T05:00:00+01:00"; w.fragen = {}; expect(frag("Was ist heute meine Schicht?", ich, w).antwort.kopf).toBe("Deine Nachtschicht läuft noch bis 06:00 Uhr: Gleis Beispiel.");
     const leer = { ...welt(), maWochen: wochen().slice(0, 1) }; expect(frag("Was ist heute meine Schicht?", ich, leer).antwort.gemessen).toBe(false);
+  });
+  describe("ma-f1: die nächste Schicht, ab jetzt", () => {
+    const plan = (montag, tage) => [{ tag: "KW", monday: `${montag}T00:00:00.000Z`, blocks: tage.map(([d, uhrzeit]) => ({ titles: Array.from({ length: 7 }, (_, i) => (i === d ? "Bahnhof Muster" : "")), days: Array.from({ length: 7 }, (_, i) => (i === d ? { uhrzeit, tp: "Tor Nord" } : {})), pers: [{ perDay: Array.from({ length: 7 }, (_, i) => (i === d ? { gemeldet: "Max Muster", maId: "m1", funktion: "SAKRA" } : {})) }] })) }];
+    const um = (jetzt, wochen, t = "Wann ist meine nächste Schicht?") => { const w = { jetzt, fragen: {}, maWochen: wochen }, e = frag(t, ich, w); expect(e.frageStand.id).toBe("ma-f1"); return e.antwort.kopf; };
+    const tag = plan("2026-12-14", [[2, "07:00-15:00"], [3, "07:00-15:00"]]), nacht = plan("2026-12-14", [[2, "22:00-06:00"], [3, "22:00-06:00"]]);
+    it("06:30: die um 07:00 am selben Tag, in sechs Sprachen", () => {
+      for (const t of ["Wann ist meine nächste Schicht?", "Wann arbeite ich?", "meine kommende Schicht", "ma prochaine vacation", "my next shift", "benim sıradaki vardiyam", "moja następna zmiana", "tura mea următoare"]) expect([t, um("2026-12-16T06:30:00+01:00", tag, t)]).toEqual([t, "Deine nächste Schicht ist heute, 07:00–15:00, Bahnhof Muster, Sakra."]);
+      expect(um("2026-12-15T23:50:00+01:00", tag)).toBe("Deine nächste Schicht ist morgen, 07:00–15:00, Bahnhof Muster, Sakra.");
+    });
+    it("00:10: der neue Tag zählt schon", () => { expect(um("2026-12-16T00:10:00+01:00", tag)).toContain("ist heute, 07:00"); expect(um("2026-12-16T00:10:00+01:00", tag, "Was ist heute meine Schicht?")).toBe("Heute arbeitest du 07:00–15:00, Bahnhof Muster, Sakra."); });
+    it("eine Nachtschicht, die schon läuft, vor und nach Mitternacht; zu Ende ist sie um 06:00", () => {
+      expect(um("2026-12-16T23:00:00+01:00", nacht)).toBe("Deine Schicht läuft gerade, noch bis morgen 06:00 Uhr: Bahnhof Muster. Die nächste ist morgen, 22:00–06:00, Bahnhof Muster, Sakra.");
+      expect(um("2026-12-17T00:10:00+01:00", nacht)).toBe("Deine Schicht läuft gerade, noch bis 06:00 Uhr: Bahnhof Muster. Die nächste ist heute, 22:00–06:00, Bahnhof Muster, Sakra.");
+      expect(um("2026-12-17T00:10:00+01:00", nacht, "Was ist heute meine Schicht?")).toBe("Deine Nachtschicht läuft noch bis 06:00 Uhr: Bahnhof Muster."); expect(um("2026-12-17T05:59:00+01:00", nacht)).toContain("läuft gerade"); expect(um("2026-12-17T06:00:00+01:00", nacht)).toBe("Deine nächste Schicht ist heute, 22:00–06:00, Bahnhof Muster, Sakra.");
+      expect(um("2026-12-18T06:00:00+01:00", nacht)).toBe("In den geladenen Wochen steht keine Schicht mehr für dich.");
+    });
+    it("Zeitumstellung: die Uhr an der Wand zählt, im Herbst und im Frühjahr", () => {
+      const herbst = plan("2026-10-19", [[5, "22:00-06:00"], [6, "07:00-15:00"]]), fruehjahr = plan("2027-03-22", [[5, "22:00-06:00"], [6, "07:00-15:00"]]);
+      for (const j of ["2026-10-25T02:30:00+02:00", "2026-10-25T02:30:00+01:00", "2026-10-25T05:59:00+01:00"]) expect([j, um(j, herbst)]).toEqual([j, "Deine Schicht läuft gerade, noch bis 06:00 Uhr: Bahnhof Muster. Die nächste ist heute, 07:00–15:00, Bahnhof Muster, Sakra."]);
+      expect(um("2026-10-25T06:30:00+01:00", herbst)).toContain("ist heute, 07:00"); expect(um("2027-03-28T03:10:00+02:00", fruehjahr)).toContain("läuft gerade, noch bis 06:00 Uhr"); expect(um("2027-03-28T06:30:00+02:00", fruehjahr)).toContain("ist heute, 07:00"); expect(um("2027-03-28T00:10:00+01:00", fruehjahr)).toContain("läuft gerade");
+    });
+    it("die alte Regel (erst ab morgen) antwortet nur noch, wenn der Schlüssel aus ist", () => { schalterLeserSetzen(() => ({ "josan:zwilling_eins_1223": "an" })); try { expect(maFrageArt("Wann ist meine nächste Schicht?")).toBe(null); } finally { schalterLeserSetzen(null); } expect(maFrageArt("Wann ist meine nächste Schicht?")).toBe("meine_schicht"); });
   });
   it("ma-f11: was ich noch bestätigen muss, nur meine kommenden Schichten; ohne Antwortstand keine Null", () => {
     setBestaetigungsTor(null); expect(frag("Was muss ich noch bestätigen?").antwort.gemessen).toBe(false);
