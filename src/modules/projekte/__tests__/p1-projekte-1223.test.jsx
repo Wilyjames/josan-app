@@ -1,0 +1,100 @@
+// P1-PROJEKTE (23.12.2026) — lot 1 : ce qui gênait dans la page d'un projet. Données inventées, aucune base réelle.
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MEM, setDemo, sGet } from "../../../lib/storage.js";
+import { setVerlaufAkteur } from "../../../lib/verlauf.js";
+import { _readFromFuerBank } from "../../../data/backendFlag.js";
+import { _resetDemo } from "../../notifications/repository.js";
+import { projekteRepository as R } from "../repository.js";
+import { PROJEKTE_KEY } from "../logic.js";
+import { kandidatenGruppen, betreffAnzeige } from "../kandidatenGruppen.js";
+import KandidatenListe, { AlleZeigen } from "../components/KandidatenListe.jsx";
+import ProjektStammdaten from "../components/ProjektStammdaten.jsx";
+import { STAMMDATEN_SCHALTER, stammdatenAn, stammdatenForm, stammdatenPatch } from "../projektStammdaten.js";
+import { nachtragModell } from "../nachtragModell.js";
+import { BUDGET_BESTELLT_SCHALTER } from "../trackerSchalter1204.js";
+import * as zentrale from "../alarmZentrale.js";
+import { projektDokument } from "../export.js";
+import { mengeDe } from "../trackerDaten.js";
+
+beforeEach(() => { for (const k of Object.keys(MEM)) delete MEM[k]; setDemo(true); _resetDemo(); });
+afterEach(() => { _readFromFuerBank(null); setVerlaufAkteur(null); });
+
+const kand = (i, o = {}) => ({ ref: `r${i}`, typ: "zeitraum", typLabel: "Einsatz außerhalb des Zeitraums", menge: 8.25, betrag: 100.1,
+  betreff: `2026-07-${String(1 + (i % 28)).padStart(2, "0")} · Musterstadt · Muster ${i} — außerhalb`, ...o });
+
+describe("candidats Nachtrag rangés", () => {
+  const viele = Array.from({ length: 300 }, (_, i) => kand(i));
+  it("300 candidats d'une Baustelle : une ligne, rien de perdu, sommes au centime", () => {
+    const g = kandidatenGruppen(viele); expect(g.length).toBe(1);
+    expect(g[0]).toMatchObject({ anzahl: 300, stunden: 2475, betrag: 30030, von: "2026-07-01", bis: "2026-07-28" });
+    expect(g[0].liste.map((k) => k.ref)).toEqual(viele.map((k) => k.ref));
+  });
+  it("jusqu'à trois, et les autres types, restent des cartes ; l'ordre reste", () => {
+    const l = [kand(1), { ref: "b", typ: "budget", betreff: "Budget" }, kand(2), kand(3)];
+    expect(kandidatenGruppen(l).map((z) => z.k.ref)).toEqual(["r1", "b", "r2", "r3"]);
+    expect(kandidatenGruppen([...l, kand(4)]).map((z) => z.art)).toEqual(["gruppe", "einzeln"]);
+    expect(kandidatenGruppen(null)).toEqual([]);
+  });
+  it("à l'écran : le groupe fermé ne dessine aucune des 300 cartes", () => {
+    const html = renderToStaticMarkup(<KandidatenListe kandidaten={viele} karte={(k) => <i key={k.ref} data-karte="1" />} />);
+    expect(html).toContain("300 Schichten"); expect(html).not.toContain("data-karte");
+  });
+  it("la date se lit à l'allemande ; un texte libre ne bouge pas", () => {
+    expect(betreffAnzeige("2026-07-13 · M · N — x")).toBe("13.07.2026 · M · N — x");
+    expect(betreffAnzeige("Bescheid 2026-07-13")).toBe("Bescheid 2026-07-13"); expect(betreffAnzeige(null)).toBe("");
+  });
+  it("une liste coupée à huit dit combien il y en a", () => {
+    const r = (n) => renderToStaticMarkup(<AlleZeigen liste={Array.from({ length: n }, (_, i) => i)}>{(i) => <i key={i} />}</AlleZeigen>);
+    expect(r(8)).not.toContain("<button"); expect(r(11)).toContain("Alle zeigen (11)");
+  });
+});
+
+describe("vue mensuelle : le budget du cockpit", () => {
+  const projekt = { lose: [{ id: "l1", kurz: "Los 1", projektNr: "X1", budgetNetto: 1500, abrufe: [], positionen: [{ nr: "01.01.0010", kurztext: "[h] Einsatz", preis: 10, mengeLV: 100 }] }] };
+  const rechne = () => nachtragModell(projekt, { param: { beginn: "2026-12-01", ende: "2027-02-28" }, heute: "2027-01-15" });
+  it.each([["an", 150000], ["aus", 100000]])("clé %s : cockpit et mois disent le même budget", (w, soll) => {
+    _readFromFuerBank({ [BUDGET_BESTELLT_SCHALTER]: w });
+    const r = rechne(); expect(r.lose[0].kpi.budgetCt).toBe(soll);
+    expect(JSON.stringify(r.monate[0])).toContain(String(soll)); expect(JSON.stringify(r.monate[0])).not.toContain(String(soll === 150000 ? 100000 : 150000));
+  });
+});
+
+describe("phrases vraies", () => {
+  it("sans nom d'Auftraggeber : « vom Auftraggeber », « des Auftraggebers » ; une société garde « der »", () => {
+    expect(zentrale.firmaMit("vom", "Auftraggeber")).toBe("vom Auftraggeber"); expect(zentrale.firmaMit("des", "")).toBe("des Auftraggebers");
+    expect(zentrale.firmaMit("vom", "Muster GmbH")).toBe("von der Muster GmbH"); expect(zentrale.firmaMit("des", "Muster GmbH")).toBe("der Muster GmbH");
+  });
+  it("Ist corrigé : le PDF dit ce que ses lignes font, clé allumée comme éteinte", () => {
+    const ist = { perioden: { kw: [] }, schichten: 0, gesamtStunden: 0, verbraucht: 0, korrigiert: true };
+    const pdf = () => JSON.stringify(projektDokument({ projekt: { titel: "P" }, ist, budget: { gesamt: 0, verbraucht: 0, rest: 0 } }));
+    _readFromFuerBank({ "projekte:ist_korrektur_perioden": "an" }); expect(pdf()).not.toContain("die Zeilen zeigen den Plan");
+    _readFromFuerBank({ "projekte:ist_korrektur_perioden": "aus" }); expect(pdf()).toContain("die Zeilen zeigen den Plan");
+  });
+  it("une Menge s'écrit partout « 2.520 »", () => { expect(mengeDe(2520)).toBe("2.520"); expect(mengeDe(1234.5)).toBe("1.234,5"); expect(mengeDe(7)).toBe("7"); });
+});
+
+describe("données de base corrigées (clé, AUS)", () => {
+  it("absente ou « aus » : éteint ; « an » : allumé", () => {
+    _readFromFuerBank({}); expect(stammdatenAn()).toBe(false); _readFromFuerBank({ [STAMMDATEN_SCHALTER]: "aus" }); expect(stammdatenAn()).toBe(false);
+    _readFromFuerBank({ [STAMMDATEN_SCHALTER]: "an" }); expect(stammdatenAn()).toBe(true);
+    expect(renderToStaticMarkup(<ProjektStammdaten projekt={{ id: "p" }} speichern={async () => true} />)).toContain("Projektdaten bearbeiten");
+  });
+  it("seuls les champs changés partent ; ceux d'un collègue restent", async () => {
+    setVerlaufAkteur({ drole: "projektmanager", name: "PM (erfunden)" });
+    const p = await R.anlegen({ titel: "Projekt (erfunden)", kunde: "K", pnr: "P-1", anrs: ["A1"] }, "PM (erfunden)");
+    const start = stammdatenForm(p), patch = stammdatenPatch(start, { ...start, pnr: " P-2 ", anrs: "A1, a1, A3" });
+    await R.aendern(p.id, { kunde: "K neu", anrs: ["A1", "A2"] }, "Kollege (erfunden)");
+    await R.aendern(p.id, patch, "PM (erfunden)");
+    const q = (await sGet(PROJEKTE_KEY, [])).find((x) => x.id === p.id);
+    expect(q).toMatchObject({ titel: "Projekt (erfunden)", kunde: "K neu", pnr: "P-2", anrs: ["A1", "A2", "A3"] });
+  });
+  it("rien changé : aucune écriture ; ni titre ni numéro : refus ; sans droit : refus", async () => {
+    setVerlaufAkteur({ drole: "projektmanager", name: "PM (erfunden)" });
+    const p = await R.anlegen({ titel: "T", kunde: "K", pnr: "" }, "PM (erfunden)"); const start = stammdatenForm(p);
+    expect(stammdatenPatch(start, { ...start, titel: " T " })).toBe(null);
+    await expect(R.aendern(p.id, stammdatenPatch(start, { ...start, titel: "" }), "PM")).rejects.toThrow(/Titel oder Projekt-Nr/);
+    setVerlaufAkteur({ drole: "teamleiter", name: "TL (erfunden)" });
+    await expect(R.aendern(p.id, stammdatenPatch(start, { ...start, titel: "X" }), "TL")).rejects.toThrow();
+  });
+});

@@ -6,6 +6,8 @@
 //  s'affichent à côté d'elle (hinweisBezug).
 // ============================================================
 
+import { kmText } from "./schema.js";
+
 /** Ce que dit la règle officielle sur le nombre de Warngeber (lu le 17.11.2026) :
  *  le Warnsignal doit être perçu dans TOUT le Signalempfangsbereich, au moins 3 dB(A) au-dessus du Störschall
  *  à l'oreille ; l'écart des Warngeber vient de l'acoustique (env. 30 m ou moins), ils se posent au bord du
@@ -20,6 +22,7 @@ export const SYSTEM_TEXT = Object.freeze({
   warngeber_wie_blaetter: (h) => `Warngeber auf dem Blatt: ${h && h.gesamt != null ? h.gesamt : "–"}${h && h.grund === "punktuelle_warnung" ? ` (punktuelle Warnung: einer je Richtung, wie auf den unterschriebenen Blättern des Hauses; sie decken${h.abstandM > 0 ? ` 2 × ${h.abstandM} m =` : ""}${h.abstandM > 0 ? ` ${2 * h.abstandM} m` : " den Bereich"} um den Arbeitsort und wandern mit ihm)` : h && h.grund === "auf_maschinen" ? " (Warngeber auf den Maschinen: Länge des Warnbereichs ÷ Abstand)" : " (Länge des Warnbereichs ÷ Abstand)"}. ${WARNGEBER_REGEL} Nach der Zählung Annäherungsstrecke ÷ Abstand (Vorgabe des Hauses, keine Regel der DB) wären es ${h && h.nachAnnaeherung != null ? h.nachAnnaeherung : "–"}; sie lässt sich in den Rechenregeln des Hauses einschalten oder je Blatt von Hand eintragen.`,
   system_profil_unbekannt: "Das gewählte Warnsystem ist nicht bekannt.",
   system_kein_warnsystem_blatt: "Dieses Blatt ist kein Blatt für ein Warnsystem, es gibt keine Stückliste.",
+  zentrale_km_widerspruch: (h) => `Der Standort der Zentrale ist zweimal verschieden eingetragen: für dieses Blatt km ${h && h.km != null ? kmText(h.km) : "–"}, für das Dossier km ${h && h.dossierKm != null ? kmText(h.dossierKm) : "–"}. Alle Ausgaben verwenden den Wert des Blatts. Bitte einen der beiden berichtigen.`,
   system_abstand_fehlt: "Der Abstand der Warngeber fehlt, die Stückliste wird nicht berechnet.",
   system_warnlaenge_fehlt: "Die Länge, die die Warngeber abdecken sollen, fehlt.",
   system_kettenlaenge_fehlt: "Die Länge einer ATWS-Kette fehlt, die Warnbereiche werden nicht geteilt.",
