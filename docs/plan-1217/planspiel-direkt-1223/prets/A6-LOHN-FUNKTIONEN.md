@@ -10,7 +10,7 @@ Règle : personne ne recalcule la paie. On lit, on appelle, on montre. Les noms 
 | Heures à faire, faites, compte AZK d'une personne | `nachweis.js#nachweisMonat(...).azk`, chaîne : `azkVormonatAuto` | un Soll lu dans le contrat : il change avec l'AZK, la date du contrat et le mois partagé |
 | AZK à décider ce mois | `azkAuszahlungMonat.js#azkEntscheidUebersicht` | |
 | Retenues et montant versé | `logic.js#mitAbzuegen(res, abzuegeJeMitarbeiter({ antraege, kraftstoff, monat, fuhrpark, sd }))` ; se lit dans `auszahlung` | `brutto - x` écrit à la main |
-| Vorschuss : ce qui reste | `antraege/logic.js#vorschussRest`, `abzugStand` ; retenir : `sonstigeAntraegeRepository.vorschussAbziehen` | |
+| Vorschuss : ce qui reste | `antraege/timeline.js#vorschussRest`, `antraege/logic.js#abzugStand` ; retenir : `sonstigeAntraegeRepository.vorschussAbziehen` | |
 | Ce qu'on peut encore retenir | `abzugVerfuegbar.js#abzugVerfuegbar` | |
 | Kraftstoff | `kraftstoffRepository.lohnabzugBestaetigen` | |
 | Mois prêt à fermer ? | `abschluss/logic.js#abschlussPruefung` ; fermer : `abschlussRepository.schliessen` avec `schnappschuss(...)` | |
