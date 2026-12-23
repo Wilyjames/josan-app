@@ -41,3 +41,19 @@ describe("was ein Bildschirm auch sieht, ist nicht durch Schweigen erreicht (23.
     for (const r of ["unterkunft_fehlt", "fahrt_nach_planaenderung", "ma_nicht_planbar", "fuehrerschein_laeuft_ab", "material_rueckgabe_ueberfaellig"]) { expect(SCHIRM_REGEL[r]).toBeTruthy(); expect(s.belegt(r, probeStand())).toBe(false); }
   });
 });
+
+describe("unbesetzt zählt Schichten, nicht Personen (23.12.)", () => {
+  const z = (b, d, pi) => ({ id: `W_${b}_${d}_${pi}`, besetzt: false, gezaehlt: false, stufen: {} }), e = (b, d, mehr) => ({ engagementId: `W|${b}|${d}`, datum: `2026-12-${21 + d}`, personen: [{ name: "Test" }], offenePosten: [], storniert: false, ...mehr });
+  const stand = { fenster: { montag: "2026-12-21" }, schichten: [z(0, 1, 0), z(0, 1, 1), z(1, 2, 0), z(1, 2, 1), { ...z(2, 3, 0), besetzt: true }] };
+  const plan = [e(0, 1, { storniert: true, personen: [] }), e(1, 2, { personen: [] }), e(2, 3, { offenePosten: ["100"] }), e(3, 3), e(4, 4, { storniert: true, offenePosten: ["100"] }), e(5, 8, { offenePosten: ["100"] })];
+  it("ohne die abgesagte, mit der, der ein Posten fehlt, nur diese Woche", async () => {
+    const { offeneSchichten } = await import("../schirme.js");
+    expect(offeneSchichten("schicht_problem", stand, plan)).toHaveLength(2);
+    expect(offeneSchichten("schicht_problem", stand)).toHaveLength(2);   // Plan nicht gelesen: zwei Schichten, nicht vier Personen
+    expect(offeneSchichten("schicht_problem", { ...stand, schichten: [] }, [e(3, 3)])).toEqual([]);
+  });
+  it("der Regelkreis der Einsatzleitung sagt „2 Schichten nicht besetzt“, ohne zu stürzen", () => {
+    const s = { ...probeStand(), ...stand }, def = PROFIL_REGELKREISE.einsatzleiter.ziele, m = profileModell({ stand: s, profil: "einsatzleiter", heute: "2026-12-22", quellen: { regelkreise: PROFIL_REGELKREISE, faelle: { einsatzleiter: [] }, schirme: { je: {}, schichten: plan }, ziele: { einsatzleiter: { ziele: def.map((x) => ({ id: x.id, text: x.text, stand: "erreicht" })) } } } });
+    expect(JSON.stringify(m)).toContain("2 Schichten nicht besetzt");
+  });
+});

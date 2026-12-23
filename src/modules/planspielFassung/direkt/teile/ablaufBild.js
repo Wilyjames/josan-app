@@ -6,7 +6,7 @@ export const teil = {
   name: 'ablaufBild', braucht: ['ABL', 'KH', 'Q', 'I', 'IQ'], liefert: ['ABLAEUFE', 'KHN'],
   tabellen: ['app_config', 'zwilling_ablauf_stufe', 'fahrzeuge', 'fahrzeug_zuordnungen', 'fuhrpark_kv_eintraege'],
   async rechne(K) {
-    const [{ nameVon }, LR, E, V8, auto, signale] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/vernetzung/leserRpc.js'), import('../../../../lib/vernetzung/ereignisse.gen.js'), import('../../../../lib/vernetzung/luecken.gen.js'), import('../../../../lib/vernetzung/autoMax.gen.json'), import('../ablaufSignale.gen.json')]), { verlaufAkteur } = await import('../../../../lib/akteurKarte.js')
+    const [{ nameVon }, LR, E, V8, auto, signale] = await Promise.all([import('../../../planspiel1215/host/plan1222/profile/daten.js'), import('../../../../lib/vernetzung/leserRpc.js'), import('../../../../lib/vernetzung/ereignisse.gen.js'), import('../../../../lib/vernetzung/luecken.gen.js'), import('../../../../lib/vernetzung/autoMax.gen.json'), import('../ablaufSignale.gen.json')]), { klarName } = await import('../../../planspiel1215/host/plan1222/heute/worte.js'), { verlaufAkteur } = await import('../../../../lib/akteurKarte.js')
     const nichtGelesen = []
     const [stufen, fahrzeuge] = await Promise.all([
       // sans acteur connu, la porte de l'app l'attend 15 s : ici le serveur juge tout de suite, un refus se dit
@@ -15,6 +15,6 @@ export const teil = {
     ])
     if (!K.ABL.punkte) nichtGelesen.push('Laufende Abläufe')
     const deckel = Object.fromEntries(Object.entries((auto.default || auto).ablaeufe).filter(([, v]) => !v.paie).map(([k, v]) => [k, v.deckel]))
-    return ablaeufeBauen({ KH: K.KH, ABL: K.ABL, stufen, deckel, folgen: folgenListe({ FOLGEN_ROH: E.FOLGEN_ROH, FOLGEN_V8: V8.FOLGEN_V8 }, signale.default || signale), fahrzeuge, profilName: nameVon, jetzt: K.jetzt, heute: K.heute, kw: K.kw, nichtGelesen })
+    return ablaeufeBauen({ KH: K.KH, ABL: K.ABL, stufen, deckel, folgen: folgenListe({ FOLGEN_ROH: E.FOLGEN_ROH, FOLGEN_V8: V8.FOLGEN_V8 }, signale.default || signale), fahrzeuge, profilName: nameVon, jetzt: K.jetzt, heute: K.heute, kw: K.kw, nichtGelesen, wort: klarName })
   },
 }
