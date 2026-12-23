@@ -149,7 +149,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 .rf-komm-wa .wax-prog b{color:var(--tinte)}
 .rf-komm-wa .wax-pd.sent{background:var(--rf-k-nacht)}
 .rf-komm-wa .wax-pd.ok{background:var(--st-ok)}
-.rf-komm-wa .wax-grid{grid-template-columns:340px minmax(0,1fr);gap:16px}
+.rf-komm-wa .wax-grid{grid-template-columns:clamp(340px,24vw,460px) minmax(0,1fr);gap:16px}
 .rf-komm-wa .wax-list{gap:0;padding:0;background:var(--flaeche);border:1px solid var(--linie);border-radius:20px;box-shadow:${SCHATTEN};overflow:auto}
 .rf-komm-wa .wax-row{gap:12px;min-height:58px;padding:12px 16px;border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:transparent;box-shadow:none}
 .rf-komm-wa .wax-row:first-child{border-top-color:transparent}
@@ -321,4 +321,7 @@ ${k(".seg2>button.on")}{background:var(--flaeche);color:var(--tinte);box-shadow:
 @media (min-width:1021px){.rf-komm-antr .antrag-btns:has(>:is(.zp-impakt[open],.zae)){flex-basis:min(56%,44rem)}}
 /* 23.12 · « → ablehnen », « → stornieren », « → offen » : 6 entre deux gestes qui décident (écrit dans App.jsx), un doigt prenait vite le voisin ; 12 */
 .rf-komm-antr .antrag-btns .linkbtn+.linkbtn{margin-inline-start:6px}
+/* 23.12 · CSS-BUERO : WhatsApp, le nom se lit en entier dans la liste ; il passe à la ligne au lieu d'être coupé. */
+@media(min-width:768px){.rf-komm-wa .wax-rn{white-space:normal;overflow-wrap:anywhere;line-height:1.35}
+.rf-komm-wa .wax-row{flex-shrink:0}.rf-komm-wa .wax-dname>span{white-space:nowrap}}
 `;
