@@ -3,6 +3,8 @@
 // personnes de la semaine en cours. STAMM = les deux listes (stamm.json du script).
 import { innenViele, atemNeu } from '../innenViele.js'
 
+const KEYS = ['conf', 'conf2', 'durchfuehrung', 'ln', 'wa', 'wa_ohne', 'antraege', 'sonstige_antraege', 'msgs', 'fuhrpark', 'fuelreq', 'fahrgemeinschaft', 'unterkunft', 'unterkunft_zuordnungen', 'verwaltung', 'dokumente', 'datencenter', 'dateien_status', 'baustellenfotos', 'rechnungzuordnung']
+
 /** Ceux de la semaine en cours d'abord ; l'ordre de départ sinon. */
 export function zuerst(liste, schichten, montag, feld) {
   const sonntag = new Date(Date.parse(montag + 'T00:00:00Z') + 6 * 86400000).toISOString().slice(0, 10), da = new Set()
@@ -12,10 +14,10 @@ export function zuerst(liste, schichten, montag, feld) {
 
 export const teil = {
   name: 'einzel', braucht: ['Q', 'IQ'], liefert: ['EINZEL', 'STAMM'],
-  // relevé sur le banc : chaque requête du passage, puis la table où sa clé vit (kv_lese_quellen)
-  tabellen: ['app_state', 'kv_zeilen', 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand', 'bestaetigung_kv_eintraege',
-    'durchfuehrung_kv_eintraege', 'ln_kv_nachweise', 'antraege_kv_eintraege', 'chat_kv_nachrichten', 'fahrgemeinschaft_kv_eintraege', 'unterkunft_kv_eintraege', 'rechnung_kv_eintraege',
-    'dateien_kv_eintraege', 'kraftstoff_kv_eintraege', 'fuhrpark_kv_eintraege', 'fahrzeuge', 'ausgangsdokumente', 'tagesbericht_tage', 'tagesbericht_eintraege', 'tagesbericht_zuordnungen'],
+  // relevé sur le banc, requête par requête : les clés du magasin (« state:… », la sonnette du serveur les nomme), puis les tables où elles vivent
+  tabellen: [...KEYS.map((k) => 'app_state#state:' + k), 'plan_wochen', 'schichten', 'schicht_zeilen', 'schicht_bestaetigungen', 'wochen_bestaetigungen', 'wochenplan_versand',
+    ...['bestaetigung', 'durchfuehrung', 'antraege', 'fahrgemeinschaft', 'unterkunft', 'rechnung', 'dateien', 'kraftstoff', 'fuhrpark'].map((k) => k + '_kv_eintraege'), 'ln_kv_nachweise', 'chat_kv_nachrichten',
+    'fahrzeuge', 'ausgangsdokumente', 'tagesbericht_tage', 'tagesbericht_eintraege', 'tagesbericht_zuordnungen'],
   async rechne(K) {
     const { Q, IQ } = K
     if (!Array.isArray(IQ.baustellen)) throw new Error('Baustellen: nicht gelesen')
