@@ -3,6 +3,7 @@
 // Seulement ce qui attend vraiment ; aucun type du catalogue sans Meldung. Jamais le texte d'une Meldung ; une absence est comptée, jamais reliée ;
 // un signal de paie n'existe pas ici.
 import { signalVon, neuVon, BUERO } from "../../../../../signale1216/signalPlan.js";
+import { WEITERE, VIEW_GESTE, familienName } from "../../../../../signale1216/signalStandard.js";
 import { istPaie } from "../../signale.js";
 import { txt, liste, istObj, isoTag, deDatum, tageBis, tagPlus, kontext, objekt, bedingung, modellBauen } from "./_w3.js";
 
@@ -23,8 +24,9 @@ const PROFIL_WORT = Object.freeze({ chefin: "Geschäftsführung", master: "Admin
 /** Les noms trop techniques du plan des signaux, en mots simples. */
 const NAME = Object.freeze({ kv_spiegel_fehler: "Fehler beim Speichern", v2_pilot_anhalten: "Probelauf der Planung angehalten", netz_motor: "Erinnerung", push_fehlt: "Benachrichtigungen nicht eingerichtet",
   quelle_veraltet: "Angaben veraltet", traeger_ohne_recht: "Zuständige Person ohne Recht", kette_woche_offen: "Abschluss der Woche offen", assistent_relais: "Weitergegebene Frage" });
-const VIEW_WORT = Object.freeze({ plan: "Im Wochenplan öffnen", antr: "Antrag öffnen", abwesenheiten: "Abwesenheit öffnen", fuel: "Kraftstoff öffnen", material: "Material öffnen", unterkunft: "Unterkunft öffnen", ln: "Leistungsnachweise öffnen",
-  abweichungen: "Abweichung öffnen", dokumente: "Dokumente öffnen", projekte: "Projekt öffnen", unbest: "Offene Bestätigungen öffnen", msgs: "Mitteilung öffnen", finanzen: "Finanzen öffnen", lage: "Lage öffnen" });
+/** Qui s'occupe d'une maison, quand la cloche ne nomme personne. */
+const HAUS_WEM = Object.freeze({ antraege: "Teamleitung", wochenplan: "Einsatzleitung", verwaltung: "Verwaltung", berichte: "Leistungsnachweise", kraftstoff: "Kraftstoff", fahrgemeinschaft: "Fahrgemeinschaft", fuhrpark: "Fuhrpark", unterkunft: "Unterkunft", material: "Material", qm: "Qualitätsmanagement",
+  projektmanager: "Projektleitung", finanzen: "Statistik und Rechnung", statistiker: "Statistik und Rechnung", teamleiter: "Teamleitung", chefin: "Geschäftsführung", administrator: "Administration" });
 
 export function planTyp(typ) {
   const t = txt(typ);
@@ -32,12 +34,14 @@ export function planTyp(typ) {
   const s = signalVon(t) || neuVon(`glocke:${t}`);
   return s && !istPaie(s) ? s : null;
 }
-/** Une Meldung de la cloche que le plan des signaux ne connaît pas (un Baustellen-Hinweis par exemple) : la cloche la compte, la maison aussi.
- *  Sans délai connu, avec le titre que la cloche montre à la même personne ; jamais la paie, jamais le titre d'un accident ou d'un sujet médical. */
+/** Une Meldung de la cloche que le plan des signaux ne connaît pas : la cloche la compte, la maison aussi. Son nom, sa maison et son geste sont dans
+ *  signalStandard.js#WEITERE ; un type que personne n'a nommé porte le titre que la cloche montre à la même personne, jamais son code.
+ *  Jamais la paie, jamais le titre d'un accident ou d'un sujet médical. */
 export function freieMeldung(m) {
-  const t = txt(m.typ), titel = txt(m.titel);
+  const t = txt(m.typ), titel = txt(m.titel), W = Object.prototype.hasOwnProperty.call(WEITERE, t) ? WEITERE[t] : null;
   if (!t || signalVon(t) || neuVon(`glocke:${t}`) || PAIE.test(`${t} ${titel}`)) return null;
-  return { typ: `frei:${t}`, name: /unfall|mediz|krank/i.test(`${t} ${titel}`) || !titel ? "Meldung" : titel, frist: null, an: [] };
+  const heikel = /unfall|mediz|krank/i.test(`${t} ${titel}`), titelOk = titel && !heikel && !/^[a-z0-9]+(_[a-z0-9]+)+$/.test(titel);
+  return { typ: `frei:${t}`, name: W ? W.name : titelOk ? titel : heikel ? "Meldung" : familienName(t), frist: null, an: [], view: W ? W.view : "", haus: W ? W.haus : null };
 }
 const wochentag = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 /** Le jour dû : n jours ouvrés (la règle du moteur : lundi à vendredi, sans les jours fériés passés par l'hôte) après l'arrivée, ou les
@@ -69,21 +73,21 @@ export function modell(ein = {}) {
     // la même alarme sur la même chose ne fait qu'un objet : c'est la plus ancienne qui fixe l'échéance
     const key = `${s.typ}|${bauName}|${maId}|${txt(z.wi)}|${bauName || maId ? "" : txt(m.id)}`, faellig = faelligAm(m.created_at, s.frist, k.q.feiertage);
     const g = gruppen.get(key);
-    if (!g) gruppen.set(key, { m, s, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) });
+    if (!g) gruppen.set(key, { m, s, bauName, maId, faellig, ids: [txt(m.id)], n: 1, neu: m.gelesen_am ? 0 : 1, view: txt(z.view) || txt(s.view) });
     else { g.ids.push(txt(m.id)); g.n += 1; if (!m.gelesen_am) g.neu += 1; if (txt(m.created_at) < txt(g.m.created_at)) { g.m = m; g.faellig = faellig; } }
   }
   const objekte = [...gruppen.values()].map(({ m, s, bauName, maId, faellig, ids, n, neu, view }) => {
     const rest = tageBis(k.tag, faellig), stufe = rest == null ? "ohne_frist" : rest < 0 ? "ueberfaellig" : rest === 0 ? "heute" : "spaeter";
     const wer = maId ? k.wer(maId) : null, idx = bauName ? k.bau(bauName) || (liste(k.q.baustellen).some((b) => txt(b && b.id) === bauName) ? `baustelle:${bauName}` : null) : null;
     const ort = idx ? txt((liste(k.q.baustellen).find((b) => `baustelle:${txt(b && b.id)}` === idx) || {}).name) : "", an = /^dispo:(.+)$/.exec(txt(m.an));
-    const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || (/^frei:baustellen_hinweis$/.test(s.typ) ? "Einsatzleitung" : maId ? wer || "Mitarbeiter" : "wer die Meldung bekommen hat"), seit = tageBis(m.created_at, k.tag);
+    const wem = (an && PROFIL_WORT[an[1]]) || PROFIL_WORT[liste(s.an).find((p) => BUERO.includes(p))] || (maId ? wer || "Mitarbeiter" : HAUS_WEM[s.haus] || "wer die Meldung bekommen hat"), seit = tageBis(m.created_at, k.tag);
     return { auch: ids.map((x) => `signal:${x}`), ...objekt({
       id: `signal:${txt(m.id)}`, art: "signal", name: [NAME[s.typ] || txt(s.name), ort || wer].filter(Boolean).join(" – "), stufe, zustand: stufe === "ueberfaellig" ? "blockiert" : "offen",
       grund: [stufe === "ueberfaellig" ? `Seit ${rest === -1 ? "1 Tag" : `${-rest} Tagen`} überfällig` : stufe === "heute" ? "Heute fällig" : seit > 0 ? `Offen seit ${seit === 1 ? "1 Tag" : `${seit} Tagen`}` : isoTag(m.created_at) ? "Heute eingegangen" : "Ohne Datum", n > 1 && `${n} Meldungen dazu`],
       verantwortlich: wem, frist: faellig, links: [idx, wer && `mitarbeiter:${maId}`],
       bedingungen: [bedingung("gelesen", "Gelesen", neu === 0), bedingung("erledigt", "Erledigt", stufe === "ueberfaellig" ? "blockiert" : false)],
       fuenf: { geplant: fristWort(s.frist) && `Zu erledigen ${fristWort(s.frist)}`, getan: [deDatum(m.created_at) && `Gemeldet am ${deDatum(m.created_at)}`, neu === 0 && "gelesen"], fehlt: "Bearbeitung" },
-      gesten: [view && k.geste("oeffnen", VIEW_WORT[view] || "An der Stelle öffnen", view)],
+      gesten: [view && k.geste("oeffnen", VIEW_GESTE[view] || "An der Stelle öffnen", view)],
     }) };
   });
   if (abwesend) objekte.push({ auch: abwIds, ...objekt({

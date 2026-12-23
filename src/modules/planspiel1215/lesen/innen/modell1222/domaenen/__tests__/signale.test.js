@@ -33,3 +33,16 @@ describe("la cloche et la maison comptent pareil", () => {
     expect(m.objekte.map((o) => [o.id, o.name, o.stufe])).toEqual([["signal:hinweis:0_0", "Baustellen-Hinweis", "ohne_frist"]]);
   });
 });
+
+describe("chaque Meldung a un nom, jamais un code (C2-STUFE4, 23.12)", () => {
+  const eine = (typ, mehr = {}) => modell(ein({ meldungen: [M("1", typ, "2026-12-21T08:00:00Z", mehr)] })).objekte[0];
+  it("les huit signaux relevés en production : nom, geste, qui s'en occupe", () => {
+    expect(["antrag_neu", "dokument_unterschrieben", "dokument_unterschrieben_zurueck", "recht_geaendert", "ln_unterwegs_reexamen", "ziel_rueckmeldung", "statistik_stunden_ohne_ln", "dashboards_zurueckgesetzt"].map((t) => eine(t, { titel: t }).name))
+      .toEqual(["Neuer Antrag", "Dokument unterschrieben", "Unterschrift zurückgenommen", "Rechte geändert", "Nachweis aus der E-Mail neu prüfen", "Rückmeldung zu einem Ziel", "Stunden ohne Leistungsnachweis", "Startseiten zurückgesetzt"]);
+    expect(eine("antrag_neu", { an: "" })).toMatchObject({ verantwortlich: "Teamleitung" }); expect(gesten(eine("antrag_neu"))).toEqual(["Antrag öffnen"]);
+  });
+  it("un type inconnu dont le titre est un code : le mot de sa famille ; un accident : jamais son titre ; un Vorschuss : absent", () => {
+    expect(eine("material_ganz_neu", { titel: "material_ganz_neu" }).name).toBe("Meldung zum Material"); expect(eine("arbeitsunfall", { titel: "Unfall GEHEIM" }).name).toBe("Meldung zur Sicherheit");
+    expect(eine("antrag_neu", { titel: "Vorschuss beantragt" })).toBeUndefined();
+  });
+});

@@ -18,7 +18,7 @@ describe('buendeln', () => {
     const M = [meldung('a', 'baustellen_hinweis', '2027-01-02'), meldung('b', 'baustellen_hinweis', '2027-01-04'), meldung('c', 'anderer_hinweis', '2027-01-04', { titel: 'Etwas anderes' })]
     const o = signale({ gelesen: { meldungen: M, baustellen: [], mitarbeiter: [] }, heute: '2027-01-05', profil: 'chefin', rechte: ['plan', 'statzuord'] }).objekte; expect(o).toHaveLength(3)
     const b = buendeln(o, 'signale'); expect(b).toHaveLength(2); for (const x of b) expect(x.grund).toMatch(/keine Frist festgelegt\.$/)
-    const g = b.find((x) => x.mitglieder); expect(g.name).toBe('2 × Hinweis'); expect(g.grund).toMatch(/^Die älteste ist seit 3 Tagen offen\. /); expect(g.auch.sort()).toEqual(['signal:a', 'signal:b'])
+    const g = b.find((x) => x.mitglieder); expect(g.name).toBe('2 × Baustellen-Hinweis'); expect(g.grund).toMatch(/^Die älteste ist seit 3 Tagen offen\. /); expect(g.auch.sort()).toEqual(['signal:a', 'signal:b'])
   })
   it('verschiedene Stufen und verschiedene Zustände werden nie vermischt', () => {
     const x = (id, stufe, zustand) => ({ id: 'signal:' + id, name: 'T – Ort ' + id, stufe, zustand, frist: '01.02.2027', grund: 'g', gesten: [], links: ['baustelle:' + id], verantwortlich: 'W' + id })
