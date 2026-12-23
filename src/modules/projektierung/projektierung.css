@@ -86,11 +86,11 @@
 .pj .tbl tbody tr:hover td { background: color-mix(in srgb, var(--pj-akzent) 5%, transparent) !important; }
 .pj .tbl .linkbtn { white-space: nowrap; }
 /* 23.12 · CSS-BUERO : les têtes de colonne longues passent à la ligne au lieu de pousser « Zur Schicht » hors de la carte à 768 */
-@media (min-width: 621px) { .pj .tbl th { white-space: normal; } }
+@media (min-width: 38.8125rem) { .pj .tbl th { white-space: normal; } }
 /* 23.12 · CSS-BUERO : la liste des dossiers tient dans sa carte dès 1024 px : « Öffnen », « Als Vorlage » et « Löschen »
    l'un sous l'autre (ils sortaient à droite à 1440), le nom du dossier passe à la ligne, les marges se resserrent. */
-@media (min-width: 621px) {
-  .pj [data-anker="projektierung-liste"] .tbl :is(th, td) { padding-left: 7px; padding-right: 7px; }
+@media (min-width: 38.8125rem) {
+  .pj [data-anker="projektierung-liste"] .tbl th, .pj [data-anker="projektierung-liste"] .tbl td { padding-left: 7px; padding-right: 7px; }
   .pj [data-anker="projektierung-liste"] .tbl th { letter-spacing: .03em; white-space: normal; }
   .pj [data-anker="projektierung-liste"] .tbl td { overflow-wrap: break-word; }
   .pj [data-anker="projektierung-liste"] .tbl td:last-child { position: sticky; right: 0; z-index: 1; background: var(--pj-flaeche) !important; }
@@ -413,7 +413,7 @@
 .pj .sec { border-radius: 18px; padding: 24px 26px; box-shadow: var(--pj-schatten-hoch); }
 .pj .sec-h { padding-bottom: 14px !important; align-items: center; }
 .pj .sec-t { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .1em; font-weight: 650; }
-.shell .pj .sec-t { padding-left: 0; } /* 23.12 · CSS-BUERO : le titre part du même bord que le texte dessous */
+.pj .sec .sec-h > .sec-t { padding-left: 0; } /* 23.12 · CSS-BUERO : le titre part du même bord que le texte dessous */
 .pj .sec-t::before { content: ""; flex: none; width: 3px; height: 14px; border-radius: 2px; background: var(--pj-akzent); }
 .pj .sec-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pj .pj-schritte { border-radius: 16px; box-shadow: var(--pj-schatten-hoch); overflow: hidden; }
@@ -559,7 +559,7 @@
 .pj .kpis .kpi .kl { margin-top: 4px; font-size: 12px; }
 /* 23.12 · CSS-BUERO : à 768 la dernière rangée laissait un aplat gris vide ; en ligne souple, les cases la remplissent */
 .pj [data-anker="projektierung-tafel-kennzahlen"] { gap: 1px; }
-@media (min-width: 621px) {
+@media (min-width: 38.8125rem) {
   .pj [data-anker="projektierung-tafel-kennzahlen"] { display: flex; flex-wrap: wrap; }
   .pj [data-anker="projektierung-tafel-kennzahlen"] .kpi, .pj [data-anker="projektierung-tafel-kennzahlen"] .kpi:first-child { flex: 1 1 130px; }
 }
