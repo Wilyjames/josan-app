@@ -245,7 +245,7 @@ import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
 // Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
-import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { inSichtHalten } from "../lib/navigation/inSichtHalten.js";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { materialDesTages } from "../lib/planMaterial1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
+import { tasteDeuten } from "../lib/navigation/tasten.js";import { tabZielFuer, tabFuer } from "../lib/navigation/kurzwege.js";import { inSichtHalten } from "../lib/navigation/inSichtHalten.js";import ErsatzSuchenLinks from "../modules/abwesenheit/components/ErsatzSuchenLinks.jsx";import { schichtZahlen } from "../lib/schichtZahlen1223.js";import { materialDesTages } from "../lib/planMaterial1223.js";import { neueLuecken, mieteBekannt, mitLuecken, unvollstaendig, lueckenNamen, lueckeMerken } from "../modules/einsatzsteuerung/kostenLuecken1223.js";
 import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";import { merkSpeicher } from "../lib/geraete-konto.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
@@ -5741,7 +5741,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
             `bestaetigung` (Stammdaten → Schreibrechte). Sans ce fil, la
             Geschäftsführung accordait le domaine au Teamleiter et l'écran
             n'en savait rien : le réglage était décoratif. */}
-        {view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap}/><UnbestaetigtBoard {...props} week={week} drole={drole}
+        {view==="unbest"&&(week?<><BestaetigungsStand week={week} statusMap={ub.statusMap} antraege={props.antraege}/><UnbestaetigtBoard {...props} week={week} drole={drole}
           schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null}/></>:<KeineWoche go={go}/>)}{/* SIM5 O1 23.10 — A16 du lot B (5c5c524c2) : lui ecrit le panneau, moi je le cable. Le `statusMap` vient du `ub` DEJA en portee (l.4372, meme fonction Dispo) : aucun second appel de useUnbestaetigt, parce que deux lectures du meme magasin donneraient deux comptes pour un seul fait. L import passe par le module (l.409) et non par un chemin profond — le lot B a ajoute sa ligne d export pour cela, et c est ce qui me laisse ETENDRE une liste au lieu d INSERER une ligne d import. */}
         {/* Wortlaut 24.07 : le constat APRÈS coup — le pendant du volet
             Bestätigung (promesse AVANT). */}
@@ -5828,7 +5828,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
               AUSSI les Urlaub/Krank (l'exclusion du 18.07 est levée). La
               DÉCISION Urlaub/Vorschuss appartient à la GF ou au Teamleiter
               (verrouillée dans le composant). */}
-          <Antraege {...props}/>
+          <Antraege {...props} oeffneZiel={allow.includes("plan")?oeffneZiel:null}/>
           <SonstigeAntraegeBereich drole={drole} toast={props.toast}
             mitarbeiter={data.stammdaten.mitarbeiter} tauschAnwenden={tauschAnwenden}/>
         </>}
@@ -6264,7 +6264,7 @@ function Cockpit({data,antraege,antraegeSicht,msgs,goto,qualis,drole,waState,fin
   //  On demande désormais à la MÊME source que l'écran qui fait autorité.
   // ============================================================
   const bestC=useBestaetigung(week);
-  const bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap),[week,bestC.statusMap]);const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st==="abgelehnt")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */
+  const abwC=useAbwesenheitsPruefer(antraege||[],{monday:week&&week.monday}),bilC=useMemo(()=>wochenBilanz(week,bestC.statusMap,abwC),[week,bestC.statusMap,abwC]),SZ=useMemo(()=>schichtZahlen(week,(e)=>abwC(e)||(bestC.statusMap&&(bestC.statusMap.get(e.id)||{}).st==="abgelehnt")),[week,abwC,bestC.statusMap]);   /* A1 23.12 : les mêmes nombres que la Wochenbilanz */
   const confN=bilC.gruen, confGesamt=bilC.gesamt;
   const openA=(antraegeSicht||antraege||[]).filter(a=>a.status==="eingereicht");
   /* « unread » (Neue Mitteilungen) retiré de l'accueil — ordre de Proprietaire 08.11 23:52Z ; le non-lu est compté sur l'entrée Team (altZaehler.showroom) */
@@ -13159,7 +13159,7 @@ const ANTRAG_META={urlaub:{label:"Urlaub / Abwesenheit",ic:"🏖",c:C.blue},abwe
   // n°214) → message au demandeur dans SA langue (`ttFor`) sont déjà ceux
   // des autres Anträge de cette famille.
   sonstige:{label:"Sonstiger Antrag",ic:"📝",c:C.slate},nachmeldung:{label:"Tag nachgemeldet",ic:"🕒",c:C.amber},reklamation:{label:"Stunden-Reklamation",ic:"⚠️",c:C.amber}};   /* T05 : demandes, jamais des heures (modules/zeitMeldung) */
-function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen}){
+function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst,anwesen,oeffneZiel=null}){
   const limited=nurUrlaubKrank(drole);const urlaubVorschau=useUrlaubVorschau(data,antraege);/* W1-e (18-H2) */   /* Koordinator #36 6493013719 : wer Urlaub/Krank entscheidet, aber keine sonstigen Anträge (Standard: einsatzleiter, lohn) */
   // n°96 : la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master
   // en secours). Exception : la KRANKMELDUNG reste décidable par
@@ -13555,9 +13555,9 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
                 if(!imp.anzahl)return null;
                 return(<div className="ln-panel" style={{marginTop:6}} data-anker="einsatzleiter-antr-krank-decider" data-id={a.id} data-anzahl={imp.anzahl}>
                   <div className="fns"><b>⚠ {tt("Auswirkungen")}:</b> {imp.betroffen.map(b=>tt(b.text)).join(" · ")}</div>
-                  {imp.vorschlaege.map((v,vi)=>(
+                  {imp.vorschlaege.filter(v=>!(oeffneZiel&&v.text==="Ersatz suchen oder Team umstellen")).map((v,vi)=>(
                     <div key={vi} className="fns" style={{opacity:.85}}>→ {tt(v.text)}</div>))}
-                </div>);})()}
+                </div>);})()}{(a.typ==="urlaub"||a.typ==="krank")&&st!=="abgelehnt"&&st!=="storniert"&&oeffneZiel&&(a.bis||a.von||"")>=ft3Heute(ft3())&&<ErsatzSuchenLinks antrag={a} einsaetze={gemerkt(data,"antraege.ersatz",(d=data)=>allEinsaetze(d))} wochen={data&&data.weeks} oeffneZiel={oeffneZiel}/>/* A1 23.12 : la ligne mène à la Schicht, et reste après la confirmation */}
               {/* 05.09.2026 · S37 — une pièce jointe n'est pas toujours une AU.
                   Le « sonstiger Antrag » porte la photo du pantalon déchiré :
                   l'étiquette nomme ce qu'on ouvre, sinon le Teamleiter croit
