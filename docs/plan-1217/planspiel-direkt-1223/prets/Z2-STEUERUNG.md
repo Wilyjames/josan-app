@@ -1,5 +1,5 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
-EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ 6548cc5a87f (= `c4/zwilling-smart-tete-1223`) · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
+EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ f0b455a57b9 (fusionne la tête commune 1132842ae39) · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
 
 ## Ce qui a changé depuis le lot 2
 - **La phrase d'un Bereich est vraie.** Elle compte ce que le Zwilling commence lui-même : « Macht 2 von 22 allein, fragt dich bei 1, schlägt 3 vor ». Un niveau 4 ne suffit pas : sans rien qui lance l'Ablauf, l'écran dit « Beginnt er nicht selbst ».
@@ -25,9 +25,17 @@ Les trois rouges venaient de mes deux lignes (225 et 6130). Mes trois ajouts son
 - Deux postes ouverts (`steuerung-direkt.mjs`) : 6/6. Niveau, « Alles anhalten », « Wieder starten » faits sur l'un se voient sur l'autre sans recharger, en 0,5 à 1,9 s, par les triggers de Z5. Un poste en retard n'écrase pas l'autre. Le service Realtime lui-même est simulé.
 - Tous les profils : la Geschäftsführung règle, le master voit sans régler, les autres n'entrent pas (comme aujourd'hui).
 
+- **Rückgängig d'un vrai ordre** : 6/6. L'app exécute l'ordre (valeur 42 écrite), le bouton remet l'ancienne valeur (70), l'ordre passe à « zurückgenommen » au serveur et à l'écran, sans second bouton. Base inventée.
+- **Stopp demandé depuis la page du Planspiel** : 5/5. La feuille dit ce qui continue, l'autre poste le montre, « Wieder starten » depuis la Steuerung, et la page relit « läuft ».
+- Deux rouges de la réunion : `ueberwachung-r8` vert (une ligne de `ZwillingAuftraege.jsx`, une de `register.js`, garde inchangée) ; `d5-push-einladung` ② déjà vert par S3 (c677b247437).
+- Script de réception (`zwilling-mass.mjs`, Geschäftsführung) : « Alles anhalten » visible sans défiler à 360, 768 et 1440, aucun débordement, une lecture.
+
 ## Vitesse
-App au calme, processeur ×4, 360, trois prises : 0,9 / 1,1 / 1,5 s (avant : 2,7 à 8,6 s). Il reste une tâche de 216 à 284 ms par prise, au-dessus des 200 ms.
+Processeur ×4, 360. Script de réception, une prise : utile en 583 ms, plus longue tâche 127 ms, aucune au-dessus de 200 ms.
+**Correction** : les « 216 à 284 ms » d'avant venaient en partie de l'outil de mesure, qui interrogeait la page (100 ms). Sans lui, app au calme, deux prises : 0,5 et 0,6 s, 190 ms au plus.
+**Reste, hors de mon écran** : sur cinq ouvertures faites 3 s après l'arrivée dans l'app, trois tombent pendant que l'app relit ses tables et refait la prévision. L'ouverture prend alors 1,6 s, 2,5 s et plus de 3 s, avec des tâches jusqu'à 1,3 s. Clé éteinte, pareil (jusqu'à 1,2 s). Une tâche de 461 ms a été suivie jusqu'à la page d'accueil : sa chaîne d'heures (`smart/components/Lage.jsx` → `StundenKette`). L'origine de celle de 1,3 s n'est pas prouvée.
 
 ## Pas joué
-La vraie base ; le geste fait depuis la page du Planspiel elle-même (mêmes portes, essayées ici depuis un second poste) ; le Rückgängig d'un vrai Auftrag ; la suite entière ; le script de réception. L'objet d'une ligne de « Heute » (Baustelle, personne, voiture) ne s'affiche que si le brouillon porte un nom : sinon il faut un champ `objekt` du serveur.
-Captures (×2, sans la bulle) : `compte4/captures/zwilling-1223/steuerung-*`.
+La vraie base ; le service Realtime réel ; la suite entière (en cours). L'objet d'une ligne de « Heute » (Baustelle, personne, voiture) ne s'affiche que si le brouillon porte un nom : sinon il faut un champ `objekt` du serveur.
+Rouge de la tête, pas à moi : `audit-schirm-rendu` ⑨, l'écran `smart/RelaisVoll` n'est pas inscrit dans la liste des écrans vides.
+Captures (×2, sans la bulle) : `compte4/captures/zwilling-1223/steuerung-*` ; nouvelles : 9 (Rückgängig) et 10 (Stopp depuis le Planspiel).

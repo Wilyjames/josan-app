@@ -19,7 +19,7 @@
 - Clé éteinte, comparée à la base (S7 sans moi) : 94 réponses sur 98 au mot près ; les 4 autres disent l'état du moment (journal, cloche, bilan de la semaine). Un test tient que le catalogue n'est alors pas chargé.
 
 ## Tests
-- L'Assistent, Smart et 105 fichiers voisins : 4446 verts en UTC et autant en Europe/Berlin, au lot 13 (9dbace0a222). Après, lots 14 et 15 : leurs bancs (20 et 41 verts, les deux fuseaux), pas la série entière.
+- L'Assistent, Smart et 105 fichiers voisins : 4446 verts en UTC et autant en Europe/Berlin, sur la version finale. Les bancs du découpage : 41 verts dans les deux fuseaux.
 - Un test ou plus par question ; eslint propre sur mes fichiers.
 - Joués aussi : la compréhension sur 1950 phrases (six langues), 0 fausse ; 458 phrases de tous les jours, 0 fausse.
 - **Pas joués** : la grande série entière ; `integration-josan-reiter-1213-browser.test.jsx` (il cherche un navigateur 1248, ici il y a le 1243) ; Projektmanager et les autres profils à l'écran ; 768 en sombre. Les lectures n'ont jamais touché de vraies données.
@@ -42,3 +42,6 @@
 
 ## Poids
 Les questions : 72 Ko et 7 Ko compressés, chargés seulement avec la clé. Au démarrage : +5 Ko bruts. Pour cela `scripts/lib/chunk-plan.mjs` a un groupe de plus, `geteilt-josan` (sans lui : +420 Ko bruts pour tout le monde, même clé éteinte).
+
+
+**FINI** : tout est poussé, rien ne tourne.

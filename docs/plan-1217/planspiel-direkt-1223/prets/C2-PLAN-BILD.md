@@ -108,3 +108,12 @@ Un fichier de l'app change : `host/innen.js`, un paramètre facultatif `leser` p
 - Banc 1440 sans frein : maisons neuves 6,2–6,9 s (avant 13,6–16,6) ; complet 12,7–14,2 s (avant 13,6–16,7). 360×780 ×4 : pas encore mesuré.
 - 934/934 après réunion, 141 valeurs égales, page 223/223.
 - En cours, étape 2 : le moteur entier dans un Worker.
+
+## 23.12.2026 — h96e, étape 2 (le moteur dans un Worker)
+- **sha : `258f6fc8ea4fab77583da560f65544130e79191c`** sur `c2/direkt-oeffnen-1223`, h96e `630a1ddafe2` fusionnée. Les deux vagues (C2-VITESSE) passent par le Worker.
+- `host/arbeiter.js` (côté écran) ; `direkt/arbeiter/` (côté Worker). Session prêtée sans jeton de renouvellement ; le client du Worker refuse toute écriture ; carte prêtée, jamais lue = rien d'allumé ; fermer = `terminate()` ; Worker impossible = même moteur dans la page, dit dans la console.
+- Même résultat : D1, D2, D3 identiques, chefin et master (1,66 million de caractères ; seules les heures de lecture diffèrent).
+- 360×780, ×4, réouverture : ville à 3,1–3,4 s ; blocage ensuite 0,9–1,3 s en tout (étape 1 : 17–18 s) ; le plus long 269–272 ms. Le frein du banc ne ralentit PAS le Worker : « complet » 13,5–14,2 s est optimiste pour un téléphone.
+- **Pas atteint** : moins de 200 ms par morceau (un ou deux passent au-dessus, quand la page construit la ville : C2-PLAN-DESIGN) ; 3 s dépassées de 0,1 à 0,4 s.
+- `assets/` : 376 fichiers, limite 400 (`public/sw.js`).
+- Qui ajoute une lecture serveur au moteur : relancer `scripts/planspiel-direkt-1223/lese-rufe.mjs`, sinon le Worker la refuse (r34-lese-aufrufe le vérifie, hors suite par défaut).
