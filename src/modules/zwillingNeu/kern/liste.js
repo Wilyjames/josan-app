@@ -22,6 +22,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { isoWeek, isoJahr } from "../../../lib/dates.js";
 import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
+import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { SORTE, wortVon } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
@@ -29,14 +30,10 @@ import { berlinInstant, berlinJetzt, deTag, isoTag, tagePlus, tagWort, wannText 
 const L = (x) => (Array.isArray(x) ? x : []);
 const s = (x) => String(x ?? "").trim();
 const SCHUTZ = new Set(GESCHUETZT);
-const istLohn = (r) => /^lohn_/.test(s(r));
 /** Combien de choses montrer d'abord, et combien au plus du même sujet. */
 export const VORN = 5, VORN_JE_THEMA = 2;
 /** Au-delà de ces jours, une chose sans gravité « vient plus tard ». */
 export const DANACH_TAGE = 7;
-
-/** Le nombre de cas d'un fait : la règle du Planspiel (teile/profil.js#wieViel). Un pas d'Ablauf compte pour un. */
-export const wieViel = (f) => (f.regel !== "kette_schritt_wartet" && f.anzahl > 0 ? f.anzahl : 1);
 
 const nameVon = (p) => DROLE_LABEL[p] || p;
 
@@ -64,7 +61,7 @@ function rangVon(e, heute, jetzt) {
 /** Pourquoi cette personne : son métier, ou le remplacement d'aujourd'hui. */
 function warumDu(profil, { fuer = null, traeger = null }) {
   if (fuer && fuer !== profil) return `Du vertrittst heute ${nameVon(fuer)}.`;
-  if (!traeger || traeger === profil) return `Das gehört zu deiner Aufgabe: ${nameVon(profil)}.`;
+  if (!traeger || traeger === profil) return `Deine Aufgabe als ${nameVon(profil)}.`;
   return `Zuständig ist ${nameVon(traeger)}. Du siehst es als ${nameVon(profil)}.`;
 }
 
@@ -135,7 +132,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   for (const x of D ? L(D.nichtGelesen) : ["Laufende Abläufe", "Aufgaben"]) nicht.push(s(x));
   if (!F || !Array.isArray(F.faelle)) nicht.push("Berechnete Fälle der Woche"); else for (const x of L(F.nichtGelesen)) nicht.push(s(x && x.sorte ? x.sorte : x));
 
-  const echt = (alle || []).filter((f) => !f.nichtGemessen), lohnF = echt.filter((f) => istLohn(f.regel)), offen = echt.filter((f) => !istLohn(f.regel));
+  const lohnF = lohnVon(alle || []).filter((f) => !f.nichtGemessen), offen = offeneVon(alle || []);
   const jede = offen.map((f) => ausFakt(f, p, vertretung, heute, zeit));
 
   // les cas du Planspiel qui sont chez ce profil : chacun prend la place du fait qu'il raconte, jamais une deuxième ligne
