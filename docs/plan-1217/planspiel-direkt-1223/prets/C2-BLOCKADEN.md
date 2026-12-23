@@ -21,7 +21,7 @@ Branche `c2/blockaden-1223`, base `309f79cdf0e`. Rien n'a été écrit ni lu en 
 
 - Anciens dossiers : la migration ne ferme rien. Le geste est dans `docs/plan-1217/compte2/besoins/blockaden-1223-ALTE-DOSSIERS.sql` : d'abord compter, puis fermer. Le retour est écrit.
 - Montée après 7 jours : c'est la cloche du jour (lot 5), qui compte les Vorschläge de plus de 7 jours chez la Geschäftsführung.
-- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 → 143100 → 143200 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
+- Migrations dans l'ordre 140000 → 141000 → 142000 → 143000 → 143100 → 143200 → 144200 (chacune a besoin des précédentes). Inverses dans l'ordre contraire ; les trois tables restent.
 - Chaque migration se pose AVANT d'allumer sa clé. 142000 crée le job `zwilling-stau-waechter` (minute 38) ; clés AUS, il ne fait rien.
 - La limite de 1 000 lignes (140000) agit dès la pose, sans clé.
 - Ordre d'allumage conseillé : `warum_stau` (il ne fait que compter), regarder un jour, puis `ersatz_person`, `vorschlag_ja`, enfin `selbst_aufraeumen`.
