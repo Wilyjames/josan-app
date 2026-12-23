@@ -8,7 +8,7 @@
 //   ④ AN sans chute : identique à AUS ;
 //   ⑤ source : lignes complétées seulement (nombre gardé), fiche, aucun lookbehind.
 // ============================================================
-import fs from "node:fs";
+import { vorMa3Zeilen } from "../../__tests__/_ma3-nicht-gelesen-1223.js"; import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { describe, it, expect, afterEach, afterAll, vi } from "vitest";
@@ -123,7 +123,7 @@ describe("fix:sget_ehrlich_1219", () => {
 
   it("⑤ source : lignes complétées (nombre gardé), fiche, aucun lookbehind", () => {
     for (const rel of Object.values(DATEIEN)) {
-      const jetzt = fs.readFileSync(path.join(WURZEL, rel), "utf8"), vorher = execFileSync("git", ["show", `${PROD}:${rel}`], { cwd: WURZEL, encoding: "utf8" });
+      const jetzt = vorMa3Zeilen(rel, fs.readFileSync(path.join(WURZEL, rel), "utf8")), vorher = execFileSync("git", ["show", `${PROD}:${rel}`], { cwd: WURZEL, encoding: "utf8" });
       expect(jetzt.split("\n").length, rel).toBe(vorher.split("\n").length);
       expect(/\(\?<[!=]/.test(jetzt), rel).toBe(false);
       for (const z of jetzt.split("\n").filter((l, i) => l !== vorher.split("\n")[i])) expect(z, rel).toMatch(/sgetGefallen|sgetEhrlich|ungelesen|archivGefallen|zuordnungQ\.isSuccess|r\.kommt \? "noch nicht begonnen"/);   // complément nommé A4 23.12 : la semaine à venir

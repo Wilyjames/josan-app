@@ -7,7 +7,7 @@
 //  Données : datenWahl (concept:v2_echte_daten_1217) — copie de référence 17.2 ou `v2Lage` réel ; Simulation = TOUJOURS
 //  la copie avec renfort fictif, bandeau permanent. Rien n'est écrit, envoyé ni affecté.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { nichtAllesGeladen, QUELLE } from "../../../../lib/planUngelesen.js";
 import { tt } from "../../../../i18n.js"; import { schalterAn } from "../../../../lib/schalterKarte.js"; import { anzeigeDatum } from "../../zeit/anzeigeDatum.js";   /* n1-stand 02 : fix:lage_voll_datum_1219 (AUS : la valeur brute, à l'octet) · fix:lage_voll_c1_1219 : l.84 et l.89 (C LANGUE 0f091c6ddc, NULL-STATT-0 a131179421) ; AUS : l'écran d'avant, à l'octet */
 /* T4 (QUELLEN, COORD 19.12) : plus d'import de leitstandPremium/modell.js (chaîne → paie) ; le RÉSULTAT arrive par la prop `lage` (V2LageKopf la transmet telle quelle) */
 import { lageKopf } from "../lageKopf.js"; import { ohneUngeleseneBestaetigung, kopfOhneUngeleseneBestaetigung } from "../quote/quoteEcht.js";   /* C2 I161b (besoin C1) : fix:v2_bestaetigt_ungelesen_1219 AUS → r et k inchangés (même objet) */
@@ -35,7 +35,7 @@ export function LageVollAnsicht({ quelle, kette, einsaetze = null, heute = "", o
   const q = sim ? { verdikte: simulationVerdikte(), kopie: true, jetzt: KOPIE_JETZT, stand: KOPIE_STAND, kopf: null, quellen: {} } : umfangQuelleDazu(quelle && Array.isArray(quelle.verdikte) ? quelle : { ...(quelle || {}), verdikte: [], ungelesen: true }, umf);   // NULL-STATT-0 (TERRAIN) : sans liste de verdicts, « nicht gelesen » et non un plantage
   const k = useMemo(() => kopfOhneUngeleseneBestaetigung(lageKopf(kette), kette), [kette]);
   const liste = useMemo(() => einsatzListe(q.verdikte, { modus, jetzt: q.jetzt, baustelle, fermeture: fermetureAn() }), [q, modus, baustelle]);
-  const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === "gelesen");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu
+  const alle = liste.gruppen.flatMap((g) => g.eintraege); const lageGelesen = !(!liste.gesamt && q.kopie !== true && nichtAllesGeladen(QUELLE.plan)) && !q.ungelesen && (q.kopie === true || (q.quellen || {}).Wochenplan === "gelesen");   // QUELLEN NULL-STATT-0 (18.12) : Lage non lue → « nicht gelesen », jamais « 0 » ; le vrai 0 reste quand c'est lu
   const gewaehlt = alle.find((v) => v.id === wahl) || alle[0] || null;
   const e = entscheidung(gewaehlt, { jetzt: q.jetzt }); const eq = e ? quellenOhneDoppel(e.quellen) : [];   // K-LAGE-CSS : fix:v2_lage_quellen_doppelt_1221 (AUS : le même tableau)
   const glieder = useMemo(() => kette7(kette, q.verdikte), [kette, q]);

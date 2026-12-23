@@ -102,6 +102,8 @@ export const QUELLE = Object.freeze({
   nachrichten: [...aus("chat", "*"), ...Z("msgs", "dispomsgs", "showroom")],
   ketten: Z("ketten*"),
   material: [...BESETZUNG, ...Z("material*")],
+  kraftstoff: [...BESETZUNG, ...Z("fuel*", "tankbeleg*", "fuhrpark", "kraftstoff")],
+  fuhrpark: [...BESETZUNG, ...Z("fuhrpark*", "verwaltung")],
   fahrgemeinschaft: [...BESETZUNG, ...Z("fahrgemeinschaft*")],
   warnungen: [...BESETZUNG, ...Z("qualis", "msgs", "verf")],
   aufgaben: Z("koordination"),
@@ -130,7 +132,7 @@ export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? 
 const NULL_WERT = /^[-−]?0([.,]0+)?(\s*(€|h|Std\.?|%))?$|^0:00(\s*h)?$/;
 export const zahlOderStrich = (v, quelle = null) => (NULL_WERT.test(String(v ?? "").replace(/\u00a0/g, " ").trim()) && zahlUngewiss(quelle) ? "–" : v);
 /** « Keine Einsätze … » → « Gerade ist nicht alles geladen … ». Ein Satz über die Suche oder die Rechte bleibt stehen. */
-const LEER_SATZ = /(^|[\s:—✓])(kein(e|en|er|em)?|nichts|niemand|alle|alles)(?=[\s.,]|$)/i, KEIN_LEER = /such|filter|gewählt(?!en)|auswähl|passt|sichtbar|Profil|(^|\s)(gelesen|geladen)/i;
+const LEER_SATZ = /(^|[\s:—✓])(kein(e|en|er|em)?|nichts|niemand|alle|alles)(?=[\s.,]|$)/i, KEIN_LEER = /such|filter|gewählt(?!en)|auswähl|passt|sichtbar|Profil|(^|\s)(gelesen|geladen)(?![a-z])/i;
 /** Dieselbe Regel für Bausteine mit Zahl und Wort daneben : « 0 Std. · kein Engpass » → « – · nicht gelesen ». */
 export const zahlenOhneNull = (zahlen, quelle = null) => (zahlUngewiss(quelle) ? (zahlen || []).map((z) => (z && zahlOderStrich(z.n, quelle) !== z.n ? { ...z, n: "–", ton: "info", text: LEER_SATZ.test(z.text || "") ? "nicht gelesen" : z.text } : z)) : zahlen);
 export const leerSatz = (t, quelle = null) => (typeof t === "string" && LEER_SATZ.test(t) && !KEIN_LEER.test(t) ? oderLuecke(t, quelle) : t);

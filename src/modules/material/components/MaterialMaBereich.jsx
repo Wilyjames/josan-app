@@ -5,7 +5,7 @@
 //  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
-import { heldSatz } from "../heldSatz.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { heldSatz } from "../heldSatz.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -445,7 +445,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   </div>))}
               </div>
             : !mein.length
-            ? <div className="ma-mat-empty"><span>✓</span><div><b>{tt("Alles zurückgegeben")}</b><small>{tt("Du hast aktuell kein Lager-Material bei dir.")}</small></div></div>
+            ? <div className="ma-mat-empty"><span>✓</span><div><b>{tt("Alles zurückgegeben")}</b><small>{tt(leerSatz("Du hast aktuell kein Lager-Material bei dir.", QUELLE.material))}</small></div></div>
             : <div className="ma-mat-grid">
                 {mein.map((m) => {
                   const a = inventar.find((x) => x.id === m.artikelId);

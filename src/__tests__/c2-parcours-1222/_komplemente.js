@@ -487,6 +487,12 @@ export const SPERRE_1223 = Object.freeze({
 const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
     // lot 11 : Material, Lager & Bestand
+    Object.freeze([", nichtAllesGeladen, LUECKE_TEXT", ""]),
+    Object.freeze(["zahlOderStrich(pg.basisWochen,QUELLE.kraftstoff)", "pg.basisWochen"]),
+    Object.freeze(["zahlOderStrich(pg.autoSchichten,QUELLE.kraftstoff)", "pg.autoSchichten"]),
+    Object.freeze(["oderLuecke(\"Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.\",QUELLE.kraftstoff)", "\"Noch keine berechnete Woche als Basis — berechne unten mindestens eine Woche für eine belastbare Prognose.\""]),
+    Object.freeze(["nichtAllesGeladen(QUELLE.kraftstoff)?tt(LUECKE_TEXT):<>{tt(\"Für\")} {monthLabel(selM)} {tt(\"noch keine Woche berechnet.\")}</>", "tt(\"Für\")} {monthLabel(selM)} {tt(\"noch keine Woche berechnet.\")"]),
+    Object.freeze(["zahlOderStrich(gefiltert.length,QUELLE.material)", "gefiltert.length"]),
     Object.freeze(["zahlOderStrich(invK.artikel,QUELLE.material)", "invK.artikel"]),
     Object.freeze(["zahlOderStrich(invK.draussen,QUELLE.material)", "invK.draussen"]),
     Object.freeze(["zahlOderStrich(invK.unterMindest,QUELLE.material)", "invK.unterMindest"]),

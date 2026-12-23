@@ -15,7 +15,7 @@ import { statusInfo, anfrageZeitpunkt, belegFehlt, fahrtenDerAnfrage, fahrtenFre
 import { useMeineWoche } from "../kraftstoff/components/VerbrauchMeineWoche.jsx"; import { MeineKraftstoffWochen } from "../kraftstoff/components/KraftstoffDossier.jsx"; // M2.reste-non-fait : Wortlaut 523 ① (collé)
 import { meineWocheKacheln, kwLabel } from "../kraftstoff/meineWoche.js";
 import { tankUebersicht, anfrageTitel, anfrageBetrag, zurAnfrageScrollen } from "../kraftstoff/tankHeld.js";
-import Blatt from "./Blatt.jsx"; import { tankPremiumAn, tankPremiumAttr, tankHilfe, TankLeerZeile, TANK_GUTHABEN_SATZ } from "./tankPremium1214.jsx";   // HOTFIX 14.12 hotfix:tank_ma_premium_1214 (AUS : rien)
+import Blatt from "./Blatt.jsx"; import { leerSatz, QUELLE } from "../../lib/planUngelesen.js"; import { tankPremiumAn, tankPremiumAttr, tankHilfe, TankLeerZeile, TANK_GUTHABEN_SATZ } from "./tankPremium1214.jsx";   // HOTFIX 14.12 hotfix:tank_ma_premium_1214 (AUS : rien)
 import TankBlattKonto from "./TankBlattKonto.jsx";
 import TankBlattDetail from "./TankBlattDetail.jsx";
 import TankBlattBeleg from "./TankBlattBeleg.jsx";
@@ -53,9 +53,9 @@ export default function TankMa({ me, name, sd, toast, nurLesen = false, mitKopf 
   const kacheln = meineWocheKacheln(mw.z);
   const pruef = anfragen.find((x) => x.status === "eingereicht" && !x.offlineWartend);   // MA-TELEFON 23.12 : une demande encore sur le téléphone n'est pas « in Prüfung »
   const wocheLead = mw.weeksQ.isError || mw.fehler ? "Dieser Bereich konnte nicht geladen werden."
-    : !mw.weeksQ.data ? "Keine Woche im Plan."
+    : !mw.weeksQ.data ? leerSatz("Keine Woche im Plan.", QUELLE.kraftstoff)
       : mw.laedt ? "Wird geladen …"
-        : !mw.z ? "Diese Woche keine Fahrt mit Auto im Plan."
+        : !mw.z ? leerSatz("Diese Woche keine Fahrt mit Auto im Plan.", QUELLE.kraftstoff)
           : (pruef ? (pruef.nummer ? pruef.nummer + " " : "") + "wartet auf die Prüfung" + (pruef.betragVorschlag != null ? " (Vorschlag " + euro(pruef.betragVorschlag) + ")" : "") + ". " : "") + "Tippe auf eine Zahl für die Details.";
   // 09.11 APRÈS-A (parité, point 1) : « Nachrichten zum Tankbeleg » ouvre LE fil de la transaction (TransaktionsChat, même chemin
   // serveur que l'ancien écran Kraftstoff du MA) ; sans transaction encore, le fil Kraftstoff de Team.

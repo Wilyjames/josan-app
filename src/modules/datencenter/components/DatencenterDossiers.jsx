@@ -19,7 +19,7 @@
 //  le compte, l'état) ; sa liste et la liste des dossiers ont leur borne en
 //  hauteur d'écran et défilent à l'intérieur.
 // ============================================================
-import { tt } from "../../../i18n.js";
+import { tt } from "../../../i18n.js"; import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js";
 import { ZIEL_ART_LABEL, ZEIGER_ROLLE_LABEL } from "../blicke.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { katMeta } from "../logic.js"; import { leerText, NICHT_GELESEN } from "../../../lib/dossierAudit3_1219.js";   // fix:dossier_audit_3_1219
@@ -90,7 +90,7 @@ export default function DatencenterDossiers({ dossiers, onFiche, nichtGelesen = 
                     {g.eintraege.map((x) => <DokZeile key={x.eintrag.wurzel} e={x.eintrag} rolle={x.rolle}
                       bestaetigt={x.bestaetigt} onFiche={onFiche} />)}
                   </ul>
-                  : <div className="fns dc-leer-zeile">{tt("Kein Dokument zeigt auf dieses Objekt.")}</div>}
+                  : <div className="fns dc-leer-zeile">{tt(leerSatz("Kein Dokument zeigt auf dieses Objekt."))}</div>}
               </details>
             );
           })}
@@ -100,7 +100,7 @@ export default function DatencenterDossiers({ dossiers, onFiche, nichtGelesen = 
         <summary className="dc-dossier-kopf dc-tap">
           <span className="dc-art">—</span>
           <b className="dc-name">{tt("Ohne Zuordnung")}</b>
-          <span className="dc-zahl">{d.ohneZeiger.length}</span>
+          <span className="dc-zahl">{zahlOderStrich(d.ohneZeiger.length)}</span>
         </summary>
         {d.ohneZeiger.length
           ? <ul className="dc-unterliste">

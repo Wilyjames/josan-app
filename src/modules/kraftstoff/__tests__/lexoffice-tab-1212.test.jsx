@@ -12,7 +12,7 @@
 //   ⑤ la feuille : chaque sélecteur borné sous [data-kf-lx="1212"], aucun !important.
 //  DONNÉES INVENTÉES (Testfahrer 01…).
 // ============================================================
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { vorMa3Zeilen } from "../../../__tests__/_ma3-nicht-gelesen-1223.js"; import { describe, it, expect, vi, beforeEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
@@ -176,7 +176,7 @@ const PAARE = {
 describe("② AUS = hier, à l'octet", () => {
   it("(a) retirer les paires ajoutées rend les fichiers d'hier (md5) — rien d'autre n'a bougé", () => {
     for (const [datei, { md5: soll, paare }] of Object.entries(PAARE)) {
-      let s = ohneReiterEmoji(lies(datei), fileURLToPath(new URL(datei, import.meta.url)));   // css:v2_reiter_ohne_emoji_1222 : ses compléments nommés défaits d'abord (liste fermée)
+      let s = ohneReiterEmoji(vorMa3Zeilen(datei, lies(datei)), fileURLToPath(new URL(datei, import.meta.url)));   // css:v2_reiter_ohne_emoji_1222 : ses compléments nommés défaits d'abord (liste fermée)
       for (const [neu, alt] of paare) {
         const n = s.split(neu).length - 1;
         expect(n, datei + " : " + neu.slice(0, 60)).toBeGreaterThan(0);

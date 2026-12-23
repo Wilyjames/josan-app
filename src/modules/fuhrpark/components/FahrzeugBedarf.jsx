@@ -6,7 +6,7 @@
 //  affecte : `fp.zuordnenPeriode` (le chemin existant : droit, collision, clef).
 //  Lecture seule : rien n'est écrit, les propositions restent lisibles.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { fz4Toast, fzI } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { berlinDatum } from "../../../lib/dates.js"; import { abHeute } from "../../../lib/abHeute1223.js"; import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";
@@ -112,7 +112,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
           <section className="sec" key={m} data-anker="fzbedarf-woche" data-montag={m}>
             <div className="sec-h"><span className="sec-t">{tt("KW")} {kw} · {tt("ab")} {datum(m)}</span></div>
             <div className="sec-b">
-              {!liste.length && <div className="hint">{nurOffen ? tt("Kein offener Fahrzeugbedarf in dieser Woche.") : tt("Niemand hat in dieser Woche „Auto“ im Wochenplan.")}</div>}
+              {!liste.length && <div className="hint">{nurOffen ? tt(leerSatz("Kein offener Fahrzeugbedarf in dieser Woche.", QUELLE.fuhrpark)) : tt(leerSatz("Niemand hat in dieser Woche „Auto“ im Wochenplan.", QUELLE.fuhrpark))}</div>}
               {liste.length > 0 && (
                 <div className="table-scroll">
                   <table className="tbl tbl-karten">
@@ -128,7 +128,7 @@ export default function FahrzeugBedarf({ fp: fpRoh = null, data = null, mitarbei
                           <td data-label={tt("Status")}>{b.status === "gedeckt" ? <span className="kf-chip gruen">{tt("gedeckt")}</span>
                             : <span className="kf-chip orange">{b.motive.map((x) => tt(BEDARF_MOTIVE[x])).join(" · ")}</span>}</td>
                           <td data-label={tt("Vorschlag")}>
-                            {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt("Kein freies Fahrzeug im Zeitraum")}</span>}
+                            {b.status === "offen" && !b.vorschlaege.length && (b.motive.some((x) => x !== "fuehrerschein" && x !== "unbekannt")) && <span className="hint">{tt(leerSatz("Kein freies Fahrzeug im Zeitraum", QUELLE.fuhrpark))}</span>}
                             {b.vorschlaege.map((v) => (
                               <div key={v.fahrzeugId} data-fahrzeug={v.fahrzeugId}>
                                 <span title={v.gruende.map((g) => tt(g)).join(" · ")}>{v.kennzeichen} <small>({v.gruende.map((g) => tt(g)).join(" · ")})</small></span>{" "}
@@ -169,7 +169,7 @@ function WochenRueckblick({ wochen, bedarf, data, fp, mitarbeiter, drole = "" })
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kilometer")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : <>{String(r.km).replace(".", ",")} km</>}</b></div>}
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kraftstoff")}</span><b>{keinFalschesGruenAn() && lt && lt.gelesen === false ? (lt.laedt ? "…" : tt("nicht gelesen")) : geld(r.kosten.kraftstoff)}</b></div>}
             {i === 0 && <div className="kf-lt-b"><span className="lbl" style={{ margin: 0 }}>{tt("Kfz-Kosten")}</span><b>{euro(r.kosten.kfz)}</b></div>}
-            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Freie Fahrzeuge")}</span><b>{r.frei.length}</b></div>
+            <div className="kf-lt-b frei"><span className="lbl" style={{ margin: 0 }}>{tt("Freie Fahrzeuge")}</span><b>{zahlOderStrich(r.frei.length, QUELLE.fuhrpark)}</b></div>
           </div>
           {i === 0 && r.fahrzeugeGenutzt.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-fahrzeuge">{tt("Genutzt")}: {r.fahrzeugeGenutzt.map((f) => `${f.kennzeichen} (${f.fahrten} · ${String(f.km).replace(".", ",")} km)`).join(" · ")}</div>}
           {r.tuevFaellig.length > 0 && <div className="hint" data-anker="fzbedarf-rueckblick-tuev">{fzI("⚠")}{tt("TÜV")}: {r.tuevFaellig.map((t) => `${t.kennzeichen} ${t.abgelaufen ? tt("abgelaufen") : ""} ${datum(t.tuevBis)}`.replace(/\s+/g, " ")).join(" · ")}</div>}

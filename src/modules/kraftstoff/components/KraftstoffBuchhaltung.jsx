@@ -4,7 +4,7 @@
 //  analyse et export CSV. Lecture seule : la Begründung s'écrit dans la
 //  Wochenprognose (onglet Verbrauch), ici on la lit avec son statut.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -73,7 +73,7 @@ export default function KraftstoffBuchhaltung({ lt, weeks = [], mitarbeiter = []
                   <td>{w.begruendung ? `${w.begruendung.text} — ${w.begruendung.von || "—"}` : ""}</td>
                 </tr>
               ))}
-              {!buch.wochen.length && <tr><td colSpan={9}><div className="hint">{tt("Keine Woche im Zeitraum.")}</div></td></tr>}
+              {!buch.wochen.length && <tr><td colSpan={9}><div className="hint">{tt(leerSatz("Keine Woche im Zeitraum.", QUELLE.kraftstoff))}</div></td></tr>}
             </tbody>
           </table></div>
           <h4>{tt("Aufteilung")}</h4>

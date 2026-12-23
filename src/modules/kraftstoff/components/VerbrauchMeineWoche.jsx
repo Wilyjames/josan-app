@@ -5,7 +5,7 @@
 //  ce qui a ete decaisse pour ses Schichten, le reste, et le hors planning.
 //  Meme lecture que le Leitstand (`useVerbrauchsWochen`), jamais une seconde.
 // ============================================================
-import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo } from "react"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -94,9 +94,9 @@ export default function VerbrauchMeineWoche({ me, name, sd = null }) {
             premier : l homme sait alors qu il doit reessayer, pas qu il n a
             rien roule cette semaine. */}
         {(weeksQ.isError || fehler) && <div className="kfv-leer">{tt("Dieser Bereich konnte nicht geladen werden.")}</div>}
-        {!weeksQ.isError && !fehler && !weeksQ.data && <div className="kfv-leer">{tt("Keine Woche im Plan.")}</div>}
+        {!weeksQ.isError && !fehler && !weeksQ.data && <div className="kfv-leer">{tt(leerSatz("Keine Woche im Plan.", QUELLE.kraftstoff))}</div>}
         {!weeksQ.isError && !fehler && weeksQ.data && laedt && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
-        {w && !z && <div className="kfv-leer">{tt("Diese Woche keine Fahrt mit Auto im Plan.")}</div>}
+        {w && !z && <div className="kfv-leer">{tt(leerSatz("Diese Woche keine Fahrt mit Auto im Plan.", QUELLE.kraftstoff))}</div>}
         {z && (
           <div data-anker="kfv-mein-zahlen" className="kfv-mein-zahlen">
             <div className="kfv-mein-z"><span>{tt("Schätzung")}</span><Schaetzung s={z.schaetzung} /><Quelle v={z.verbrauch} /></div>
