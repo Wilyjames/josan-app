@@ -39,6 +39,16 @@ describe("im Worker", () => {
   it("beim « los » gilt die neuere Tabelle der Seite", async () => { const m = await start({ rechte: T("a.lesen") }); await m.nachricht({ art: "los", rechte: T("c.lesen") }); expect(rechteRoh().katalog).toEqual(["c.lesen"]); expect(W.gelesen).toEqual([]); });
 });
 
+describe("supabase.js startet im Worker auch starteRechte", () => {
+  const frisch = async () => { vi.resetModules(); const R = await import("../../../../lib/rechte.js"), S = await import("../../../../lib/rechteSpeicher.js"), sb = { ...supabase, auth: { onAuthStateChange: (f) => { Promise.resolve().then(() => f("INITIAL_SESSION", { user: { id: "k1" }, access_token: "x" })); return { data: { subscription: { unsubscribe() {} } } }; }, getSession: async () => ({ data: { session: { user: { id: "k1" }, access_token: "x" } } }) }, channel: () => { const k = { on: () => k, subscribe: () => k }; return k; } }; return { R, S, sb }; };
+  const warten = () => new Promise((r) => setTimeout(r, 30));
+  it("ohne Leihgabe liest es bei der Anmeldung ; mit ihr nicht, auch wenn sie erst danach kommt", async () => {
+    const a = await frisch(); a.R.starteRechte(a.sb); await warten(); expect(W.gelesen).toContain("role_permissions"); W.gelesen.length = 0;
+    const b = await frisch(); b.R.starteRechte(b.sb); expect(b.R.rechteLeihen(T("a.lesen"))).toBe(true); await warten(); expect(W.gelesen).toEqual([]); expect(b.S.rechteRoh().katalog).toEqual(["a.lesen"]);
+    W.recht = "b.lesen"; await b.R.rechteLaden(b.sb); expect(b.S.rechteRoh().katalog).toEqual(["b.lesen"]);
+  });
+});
+
 describe("arbeiter.js schickt sie", () => {
   const lauf = async (rechte) => { const post = []; const w = arbeiterNeu({ profil: "qm", sitzung: async () => null, leihe: () => ({ abfragen: [], speicher: {} }), rechte, neu: () => ({ postMessage: (x) => post.push(x), terminate() {} }) }); await new Promise((r) => setTimeout(r)); const l = w.lauf({ fertig() {} }); return { post, l, w }; };
   it("beim Start ; beim ersten « los » nur, wenn sie neu ist ; danach nie mehr (der Worker hört selbst)", async () => {

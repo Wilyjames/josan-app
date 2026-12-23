@@ -132,9 +132,9 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   // 33 refus 42501 en 24 h, par salves : la minuterie temps réel qui part après la déconnexion, une session
   // morte (jeton refusé, deuxième onglet) pendant que l'écran charge. La session est demandée AU MOMENT de
   // la lecture : sans elle, aucune requête, l'état d'avant reste (jamais « personne »).
-  const lesen = (konto) => {
+  const lesen = (konto, erst = false) => {   // SRV2 23.12 : `erst`, die Lesung bei der Anmeldung ; im Worker mit geliehener Tabelle entfällt nur sie (Dateiende)
     const rollen = nurRollen;
-    const p = sitzungDa(supabase.auth).then((da) => (!da ? undefined : rechteLaden(supabase, undefined, { rollen })
+    const p = sitzungDa(supabase.auth).then((da) => (!da || (erst && GELIEHEN) ? undefined : rechteLaden(supabase, undefined, { rollen })
       .then((ok) => { gelesenFuer = konto; gelesenMit = rollen; if (ok) rechteStandMerken(konto, rollen); else rechteStandNehmen(konto, rollen); },
         (e) => { console.warn("[rechte] lecture", e); rechteStandNehmen(konto, rollen); rechteLesungFehlt(); })))   // 20-K4 : hors ligne, la table lue en dernier ; A2-droits-04 : sans table gardée, le standard reprend
       .finally(() => { if (imFlug === p) imFlug = null; });
@@ -144,7 +144,7 @@ export function starteRechte(supabase, { entprellen = 2000 } = {}) {
   const neu = (konto = null) => {
     if (imFlug) return imFlug;
     if (konto && gelesenFuer === konto && gelesenMit === nurRollen) return Promise.resolve();   // PR-ma-l-05 : une table partielle ne vaut pas pour une session qui lit tout
-    return lesen(konto);
+    return lesen(konto, true);
   };
   // 20-M7 · la vue salarié dort : ni lecture au login, ni relecture temps réel,
   // tant qu'aucun écran n'a demandé un droit. La première question la réveille.
@@ -356,11 +356,11 @@ import { kanalStatusLeser, kanalAbsichtlichSchliessen } from "./kanalstatus.js";
 //  Verliehen wird nur, was diese Seite VOLLSTÄNDIG VOM SERVER gelesen hat und was gerade gilt : nie der Stand aus dem Gerät,
 //  nie die Teiltabelle eines Mitarbeiters, nie ohne Katalog, nie nach dem Abmelden. Sonst null : der Worker liest wie bisher.
 // ============================================================
-var VOM_SERVER = null;   // var : rechteLaden steht weiter oben
+var VOM_SERVER = null, GELIEHEN = false;   // var : rechteLaden und starteRechte stehen weiter oben
 export const rechteLeihgabe = () => { const { zeilen, katalog } = rechteRoh(); return zeilen && katalog && zeilen === VOM_SERVER ? { zeilen, katalog } : null; };
 /** Im Worker. → true, wenn die Tabelle jetzt steht ; sonst liest er selbst. */
 export function rechteLeihen(l) {
   if (!l || !Array.isArray(l.zeilen) || !l.zeilen.length || !Array.isArray(l.katalog) || !l.katalog.length) return false;
   GESETZT_NR = ++LESUNG_NR;   // eine ältere Lesung, die noch unterwegs ist, überschreibt sie nicht
-  setRechteKatalog(l.katalog); return setRechteZeilen(l.zeilen);
+  setRechteKatalog(l.katalog); return (GELIEHEN = setRechteZeilen(l.zeilen));   // auch supabase.js startet im Worker starteRechte : die Tabelle gilt für alle Konten, also liest es sie dort nicht noch einmal
 }
