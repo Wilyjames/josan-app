@@ -20,6 +20,7 @@ describe('planspielFassung · direkt · nicht gelesen', () => {
     const { bericht } = await laufen(K, t, { nur: betroffen(t, ['ta']) }); zuletztMerken(bericht, t2, z); expect(K.werte.has('BAU')).toBe(false)
     expect(nichtGelesenListe(bericht, t, z)).toEqual([{ teil: 'a', was: 'Zahlen der Häuser', wo: 'alle Häuser', kurz: 'nicht gelesen', satz: 'Zahlen der Häuser: nicht gelesen. Letzter Stand: 23.12.2026 00:30.', weil: [], zuletzt: '23.12.2026 00:30' }]); expect(z.get('s')).toBe(t1)
   })
+  it('« gesperrt » (Verbot des Servers) heißt: für dein Profil nicht sichtbar', () => { const t = [T('a', [], ['BAU']), T('b', ['BAU'], ['FAELLE'])]; expect(nichtGelesenListe([{ name: 'a', zustand: 'gesperrt', grund: 'x' }, { name: 'b', zustand: 'ausgelassen', grund: 'es fehlt BAU' }], t).map((x) => x.kurz)).toEqual([KEIN_RECHT, KEIN_RECHT]) })
   it('alles gelesen: keine Zeile', async () => { const t = [T('a', [], ['BAU'])]; expect(nichtGelesenListe((await laufen(kontextNeu({}), t)).bericht, t)).toEqual([]) })
   it('die Gründe in den Worten der Seite', () => {
     expect(nichtLesbar({ code: '42501' })).toBe(KEIN_RECHT); expect(nichtLesbar({ code: 'PGRST202', message: 'x' })).toMatch(/kennt diese Lesung noch nicht/); expect(nichtLesbar({ code: 'PGRST301' })).toMatch(/Anmeldung/); expect(nichtLesbar(new TypeError('Failed to fetch'))).toMatch(/keine Antwort/); expect(nichtLesbar(null)).toBe('nicht gelesen')
