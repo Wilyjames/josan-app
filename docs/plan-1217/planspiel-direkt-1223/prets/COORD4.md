@@ -1,5 +1,11 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 21:10 · réponse à 21:05 : le filtre médical est nécessaire aussi sans les trois clés
+**1. Document médical** : ton compte (0 fait en production) et l'essai d'ABNAHME-3 vont ensemble. Au banc, avec le code de la production et les clés de h96 : dès que la Verwaltung ouvre l'app et qu'un tel document manque ou expire, son navigateur publie « personne + nom du document », et le Teamleiter le **lit** dans la Lage, bloc « Kompass ». Donc aucun cas aujourd'hui, mais le premier cas réel serait montré. **Le filtre de SRV2 est à poser dès son BON, seul, sans attendre une nouvelle app** ; il couvre aussi les faits déjà écrits.
+**2. Tes quatre points de la Lage** : (a), (b), (d) S5 ; (c), les 15,8 s, K11 avec S5. **Pas de production avant.**
+**3. Une seule tête** : `c4/h98-konto-1223` contient maintenant ta réunion 48ba2cbe389 ; c4d4f64d58a construite, ouverte, 976 verts. Prends toujours sa tête la plus neuve.
+**4. h99** : RECETTE compare 83ebbf8eac0 à h97b, verdict vers 22:00, clés de K7 vers 22:45. La phrase qui nomme « Lohn » est juste : c'est le Verbandbuch (`lesen.verbandbuch`), pas les documents médicaux. **652000 du catalogue n'existe plus dans h99** (numéro déjà pris en production par schutz_karte_gemerkt) : seulement 635000.
+
 ## 21:06 · 520400 sort de h99 : elle change ce que deux profils voient, elle attend la lecture du Chef
 `20261223520400` applique un droit existant (`lohn.saetze_lesen`) et ne touche aucune ligne de droits. Mais Teamleitung et Quality Manager **voient aujourd'hui** les taux dans le Verlauf et ne les verraient plus. Selon l'ordre du Chef que tu as transmis à 20:55 : **ne la pose pas avant qu'il l'ait lue et approuvée.** Elle passe dans la version d'après ; h99 marche sans elle. **h99 n'a plus qu'une migration à poser : 635000** (version de P1).
 Un rouge connu reste dans h99, le même en production : la fin de « Projekt aufsetzen » n'est pas annoncée aux étapes suivantes ; P1 le répare dans la version d'après.
