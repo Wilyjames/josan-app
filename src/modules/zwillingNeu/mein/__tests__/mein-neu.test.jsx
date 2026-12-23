@@ -1,9 +1,10 @@
 import { describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import MeinZwillingNeu from "../MeinZwillingNeu.jsx";
+import MeinZwillingNeu, { MeinZwillingKarte } from "../MeinZwillingNeu.jsx";
 import { mitZwillingNeu } from "../MeinZwillingTor.jsx";
 import { wasLiegtBei } from "../../kern/liste.js";
+import { lvSatz } from "../../kern/worte.js";
 import { BEISPIEL_JETZT, BEISPIEL_TEILE } from "../../kern/beispiel.js";
 const nichts = () => {};
 const LISTE = wasLiegtBei({ profil: "einsatzleiter", teile: BEISPIEL_TEILE, jetzt: BEISPIEL_JETZT });
@@ -40,12 +41,29 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     const l = { ...LISTE, eintraege: [], vorn: [], nichtGelesen: [], kommtNoch: true, hinweis: "Heute vertritt dich Büro.", andere: LISTE.vorn.slice(0, 1) }, h = bild({ liste: l });
     expect(h).toContain("Weitere Fälle werden noch gelesen"); expect(h).not.toContain("Gerade liegt nichts bei dir."); expect(h).toContain("Heute vertritt dich Büro."); expect(h).toContain("Eilig bei anderen");
   });
-  it("Schlüssel AUS, in der Lage, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
+  it("was nur mitgesehen wird, steht unter eigenem Titel, nach dem Eigenen", () => {
+    const [a, b] = LISTE.vorn, h = bild({ liste: { ...LISTE, vorn: [{ ...a, meins: false }, { ...b, meins: true }] } }), i = h.indexOf("zuständig sind andere");
+    expect(h.indexOf(`data-eintrag="${b.id}"`)).toBeLessThan(i); expect(h.indexOf(`data-eintrag="${a.id}"`)).toBeGreaterThan(i); expect(zahl(h, /data-art="haupt"/g)).toBe(1); expect(bild({ liste: { ...LISTE, vorn: [{ ...b, meins: true }] } })).not.toContain("zuständig sind andere");
+  });
+  it("LV-Wächter in einem einfachen Satz; eine Sammelkarte sagt, wo man anfängt", () => {
+    expect(lvSatz("LV-Wächter · Projekt Muster · Los 9: LV fast verbraucht (geleistet, LN, offene RE) — Nachtrag prüfen")).toEqual({ wo: "Projekt Muster, Los 9", was: "Fast alles ist abgerufen", geste: "Nachtrag prüfen" });
+    expect(lvSatz("LV-Wächter · Muster · Los 9: Leistung über dem LV — Nachtrag beantragen")).toMatchObject({ geste: "Nachtrag beantragen" }); expect(lvSatz("LV-Wächter · etwas anderes")).toBeNull();
+    const x = (id, baustelle, fristIso, mehr = {}) => ({ id, sorte: "Leistungsnachweis fehlt", zustaendig: "lnb", zustand: "offen", baustelle, fristIso, titel: "x", ...mehr });
+    const l = wasLiegtBei({ profil: "chefin", jetzt: BEISPIEL_JETZT, teile: { FILES: { chefin: { faelle: [{ id: "ln_fehlt:alle", regel: "ln_fehlt", text: "LN fehlen", anzahl: 16, schwere: "orange" }] } }, FAELLE: { faelle: [x("a", "Beispielheim", "2030-01-08T06:00"), x("b", "Musterstadt", "2030-01-07T06:00"), x("c", "Altdorf", "2030-01-01T06:00", { zustand: "geschlossen" })], nichtGelesen: [] } } });
+    expect(l.eintraege[0]).toMatchObject({ anzahl: 16, wo: "zuerst: Musterstadt, Mo 07.01.2030" });
+  });
+  it("Schlüssel AUS, ohne Büroprofil: genau der Schirm von gestern, nichts wird gelesen", () => {
     const Alt = (p) => <i>{JSON.stringify(p)}</i>, porten = new Proxy({}, { get: () => { throw new Error("gelesen"); } });
     const mal = (an, drole, p = {}) => { const W = mitZwillingNeu(Alt, { an: () => an, akteur: () => ({ drole }), porten }); return renderToStaticMarkup(<W {...p} />); };
     const gestern = renderToStaticMarkup(<Alt />);
     expect(mal(false, "chefin")).toBe(gestern); expect(mal(true, "mitarbeiter")).toBe(gestern); expect(mal(true, null)).toBe(gestern);
-    expect(mal(true, "chefin", { eingebettet: true })).toBe(renderToStaticMarkup(<Alt eingebettet />));
+    expect(mal(false, "chefin", { eingebettet: true })).toBe(renderToStaticMarkup(<Alt eingebettet />));
+  });
+  it("in der Lage: die kleine Karte, ohne zweite Liste; Zahlen der Aufträge und ein Knopf zur Seite", () => {
+    const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, stand: () => null, abonnieren: () => () => {} } });
+    const h = renderToStaticMarkup(<W eingebettet />); expect(h).toContain("mein-zwilling-karte"); expect(h).not.toContain("Was jetzt bei dir liegt"); expect(Alt).not.toHaveBeenCalled();
+    const g = (status, anzahl, meins = true) => ({ status, anzahl, meins }), k = (p) => renderToStaticMarkup(<MeinZwillingKarte getan={GETAN} vorschlaege={{ mindestens: false, gruppen: [g("wartet_ja", 1), g("vorschlag", 30), g("vorschlag", 9, false)] }} {...p} />);
+    expect(k()).toContain("1 Auftrag wartet auf ein Ja · 30 Vorschläge"); expect(k({ vorschlaege: null })).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(k({ vorschlaege: null, getan: null }).match(/Nicht gelesen/g)).toHaveLength(1);
   });
   it("Schlüssel AN: der alte Schirm wird erst auf Wunsch gebaut", () => {
     const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, useListe: () => LISTE, stand: () => null, abonnieren: () => () => {} } });

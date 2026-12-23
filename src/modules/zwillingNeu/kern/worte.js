@@ -27,6 +27,7 @@ export const WORTE = Object.freeze({
   rechnung_ueberfaellig: w("Überfällige Rechnungen", "Eine Rechnung ist nicht bezahlt", "Das Geld fehlt weiter.", "Rechnung öffnen"),
   stunden_ohne_lv: w("Stunden ohne LV-Position", "Geleistete Stunden haben keine Position im Leistungsverzeichnis", "Diese Stunden lassen sich so nicht abrechnen.", "Projekt öffnen"),
   lv_alarm: w("Projekte fast ausgeschöpft", "Das bestellte Budget ist fast verbraucht", "Weitere Stunden sind nicht mehr gedeckt.", "Projekt öffnen"),
+  lv_waechter: w("Projekte fast ausgeschöpft", "Bei einem Projekt ist fast alles abgerufen", "Weitere Stunden sind nicht mehr gedeckt.", "Nachtrag prüfen"),
   kraftstoff_offen: w("Tankanfragen", "Eine Tankanfrage wartet auf deine Antwort", "Die Person kann nicht tanken.", "Anfrage öffnen"),
   beleg_fehlt: w("Fehlende Tankbelege", "Ein Tankbeleg fehlt", "Die Ausgabe bleibt ohne Beleg.", "Belege öffnen"),
   fahrzeug_bedarf: w("Fehlende Fahrzeuge", "Für einen Einsatz fehlt ein passendes Fahrzeug", "Das Team kommt so nicht zur Baustelle.", "Fahrzeug zuordnen"),
@@ -83,6 +84,12 @@ const LEER = w("Weitere Hinweise", null, null, "Öffnen");
 export const EIGENER_TEXT = new Set(["kette_schritt_wartet", "frist_droht", "auftrag_offen"]);
 /** Un titre de l'app, lisible : la partie après « — » et les points de liaison partent au deuxième niveau (`warum`). */
 export const kurzText = (t) => String(t || "").split(/\s+—\s+/)[0].replace(/\s+·\s+/g, ", ").trim();
+/** L'alarme du LV-Wächter porte dans son titre « Projekt · Los N: LV fast verbraucht (…) — Nachtrag prüfen » : le lieu d'un côté, une phrase simple de l'autre. Autre forme : null. */
+export function lvSatz(titel) {
+  const m = /^LV-Wächter\s*·\s*(.+?):\s*(.+)$/.exec(String(titel || "").trim()); if (!m) return null;
+  const mehr = /über dem LV|erschöpft|überschritten/.test(m[2]), fast = /fast verbraucht/.test(m[2]); if (!mehr && !fast) return null;
+  return { wo: m[1].replace(/\s+·\s+/g, ", "), was: mehr ? "Mehr geleistet als bestellt" : "Fast alles ist abgerufen", geste: mehr ? "Nachtrag beantragen" : "Nachtrag prüfen" };
+}
 export const wortVon = (regel) => (Object.prototype.hasOwnProperty.call(WORTE, regel) ? WORTE[regel] : LEER);
 
 /** Un cas du Planspiel (sa sorte) → la règle de la Lage qui dit la même chose, et s'il en porte TOUS les faits (`alle`) ou un seul. Sans ligne ici : un cas que seul le Planspiel calcule. */

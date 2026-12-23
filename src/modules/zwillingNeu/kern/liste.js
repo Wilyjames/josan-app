@@ -33,7 +33,7 @@ import { GESCHUETZT } from "../../zwillingZustand/zustand.js";
 import { dranFuerFall } from "../../planspielFassung/direkt/dran.js";
 import { istLohn, lohnVon, offeneVon, wieViel } from "../../planspielFassung/direkt/profile/zaehlen.js";
 import { istLeitung } from "../../planspiel1215/host/plan1222/profile/quellen1222.js";
-import { EIGENER_TEXT, SORTE, SORTE_BEI, kurzText, wortVon } from "./worte.js";
+import { EIGENER_TEXT, SORTE, SORTE_BEI, kurzText, wortVon, lvSatz } from "./worte.js";
 import { mitarbeiterListe } from "./listeMitarbeiter.js";
 import { berlinInstant, berlinJetzt, bisText, deTag, isoTag, tagePlus, tagWort, wannText } from "./zeit.js";
 
@@ -85,13 +85,13 @@ function ausFakt(f, profil, vertretung, heute, jetzt) {
   const w = wortVon(f.regel), r = regelVon(f.regel), schutz = SCHUTZ.has(f.regel), n = wieViel(f), netz = f.regel === "kette_schritt_wartet", impakt = f.impakt || (r && r.impakt) || EREIGNIS_IMPAKT[f.regel] || null, fahrt = !ohneAbfahrt(impakt);
   const tag = isoTag(f.beginn) || isoTag(f.tag), frist = isoTag(f.frist), rang = rangVon({ ...f, impakt }, heute, jetzt) + (f.regel === "ausfall" ? 1 : 0);   // à poids égal, une Schicht vide passe devant une signature
   const traeger = r && r.besitzer ? r.besitzer : null, fuer = traeger && traeger !== profil && vertretung && vertretung[traeger] === profil ? traeger : null;
-  const titel = kurzText(f.text), was = !schutz && EIGENER_TEXT.has(f.regel) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
+  const titel = kurzText(f.text), lv = f.regel === "lv_waechter" ? lvSatz(f.text) : null, was = lv ? lv.was : !schutz && EIGENER_TEXT.has(f.regel) && titel ? titel : n > 1 && w.was ? `${w.thema}: ${n}` : w.was || titel;
   return {
     id: s(f.id), art: netz ? "ablauf" : f.regel === "aufgabe_ueberfaellig" || f.regel === "aufgabe_blockiert" ? "aufgabe" : "meldung",
-    was, wo: schutz ? null : s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
+    was, wo: schutz ? null : (lv && lv.wo) || s(f.baustelle) || s(f.person) || L(f.objekte).slice(0, 2).map(s).filter(Boolean).join(", ") || null, wann: wannText(f.beginn, f.tag),
     warumDu: warumDu(profil, { fuer, traeger: netz ? null : traeger }), folge: w.folge, bis: frist ? bisText(frist, heute) : fahrt && tag && tag >= heute ? bisText(f.beginn || f.tag, heute) : null,
     dringend: f.schwere === "rot" || (!!frist && frist < heute) || (fahrt && !!tag && tag >= heute && tag <= tagePlus(heute, 1)), ziel: zielVon(f, profil), quelle: "Lage",
-    geste: w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : s(f.ursache) || (r && r.ursache) || null, fall: null, meins: netz || EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
+    geste: (lv && lv.geste) || w.geste, regel: f.regel, schwere: f.schwere || "info", anzahl: n, rang, ids: [s(f.id)], person: schutz ? null : s(f.person) || null, tag: tag || frist || null, warum: schutz ? null : s(f.ursache) || (r && r.ursache) || null, fall: null, meins: netz || EIGENER_TEXT.has(f.regel) || !traeger || traeger === profil || !!fuer, spaeter: [{ id: s(f.id), stand: f.stand ?? null, anzahl: f.anzahl ?? null, schwere: f.schwere ?? null }],
   };
 }
 
@@ -184,6 +184,11 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const fallVorgang = new Set((F ? L(F.faelle) : []).map((x) => s(x && x.ablauf && x.ablauf.vorgang)).filter(Boolean));
   const vorgaenge = D ? L(D.vorgaenge).filter((v) => v && v.dran === p && v.rolle !== "lohn" && !gedeckt(v) && !fallVorgang.has(s(v.id))).map((v) => ausVorgang(v, p, heute, zeit)).filter((e) => { const b = vertagtBis(e.spaeter[0]); if (b) vertagt.push({ ...e, spaeterBis: b }); return !b; }) : [];
 
+  // « Fehlende Leistungsnachweise: 16 » ne dit pas par où commencer : le plus proche des cas du même sujet, son lieu et son jour (jamais une personne)
+  for (const e of [...jede, ...vertagt]) if (e.anzahl > 1 && !e.wo && !e.wann && !SCHUTZ.has(e.regel)) {
+    const z = (F ? L(F.faelle) : []).filter((x) => x && x.zustand !== "geschlossen" && (SORTE[x.sorte] || [])[0] === e.regel && s(x.baustelle)).sort((a, b) => s(a.fristIso || "9").localeCompare(s(b.fristIso || "9")))[0];
+    if (z) e.wo = `zuerst: ${[s(z.baustelle), tagWort(isoTag(z.fristIso))].filter(Boolean).join(", ")}`;
+  }
   for (const e of [...faelle, ...jede, ...vorgaenge, ...vertagt, ...(andere || [])]) e.ziel = { ...e.ziel, text: e.geste };
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));

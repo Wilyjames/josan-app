@@ -46,7 +46,7 @@ export function getanHeute(liste, heute, gesteVon = () => null) {
 /** Avec Z5 : ce qui touche cette personne, puis le reste du bureau, chacun avec son vrai nombre. → { zeilen, andere, mehr } ; mehr = faits aujourd'hui mais pas dans les 50 lus */
 export function getanAusServer(teil, heute, gesteVon, { profil = null, leitung = false } = {}) {
   const alle = teil ? getanHeute(teil.zeilen, heute, gesteVon) : null; if (!alle) return null;
-  const mein = (x) => leitung || L(x.auftrag.profile).includes(profil);
+  const mein = (x) => leitung || (typeof x.auftrag.fuer_dich === "boolean" ? x.auftrag.fuer_dich : L(x.auftrag.profile).includes(profil));   // fuer_dich : le serveur (20261223207000) connaît tous ses profils
   return { zeilen: alle.filter(mein), andere: alle.filter((x) => !mein(x)), mehr: Math.max(0, (teil.anzahl || 0) - alle.length) };
 }
 
