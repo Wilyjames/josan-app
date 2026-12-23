@@ -6,7 +6,9 @@
 
 **h95 montée (6644c4b4d23, programme ps-20c5b6b5) : s'ouvre, plein écran, retour, refus des autres comptes : juste.** Elle porte M1, M2, F1 et B1 (section 0).
 
-EN COURS · suite : la visite avec le vrai Bauer `bew` (K8), puis M1, M2, F1, B1 corrigés.
+**Visite avec le vrai Bauer `bew` (K8) : le départ est juste, le lit ne l'est pas** (B1 et B2, ci-dessous).
+
+EN COURS · suite : M1, M2, F1, B1, B2 corrigés, à rejouer.
 
 ## 0. La page de 02:50 (h95)
 
@@ -41,6 +43,22 @@ Build de 6644c4b4d23, ses en-têtes de sécurité, base inventée, données du m
 - Einsatzleiter (1440 et 390), Lohn, LN-Management et Projektmanager (390), adresse tapée à la main : « nicht freigegeben », rien ne reste dans l'onglet. Bouton absent : vu pour l'Einsatzleiter seulement. Administrator : pas de compte dans le banc, non fait.
 - `h95-probe.mjs` sur ce programme : 32/42, les mêmes 4 défauts que sur la page du bus.
 - Pas essayé : les vraies données, un vrai iPhone (plein écran simulé dans Chromium).
+
+### La visite avec le vrai Bauer `bew`
+App montée, base inventée : c4/direkt-naht-1223 @ 487c05cbb8b réunie avec c4/direkt-reunion-1223 @ 4606079435b (contient f50c3b08ba9), page du bus de 03:36. `besuch-live.mjs` @ 6d60f936a93 : la personne qui remplace reçoit une Tankanfrage de 40, 160 puis 700 km, et la ville la relit seule. 1440 et 390 : **5/7 chacun**, le rouge est B2.
+
+| Demandé | Vu |
+|---|---|
+| le départ suit le verdict de l'app | oui : fermé avec ses raisons (Team, Fahrt), 0 heure gagnée |
+| arrivée après la fin de la Schicht (700 km, 840 Min.) | fermé : « Die Fahrt dauert länger als die Schicht » |
+| durée = km à 50 km/h, sans la marge | oui : 40 km 48 Min., 160 km 192 Min. |
+| arrivée = départ + trajet, dite « geschätzt » | oui, sur la page seule : `abfahrt.mjs` de K8 16/16, `abfahrt-uebernahme.mjs` 11/11. **Pas vu avec le vrai Bauer** : dans la base inventée, le verdict reste fermé (Nachweis, Verfügbarkeit) |
+| un lit demandé dès 150 km | **non** |
+
+- **B1, plus grave qu'avant** : verdict ouvert et trajet de 160 km : la page écrit le lit « offen » et la personne part quand même. Il ne faut plus aucun réglage à la main.
+- **B2 (Bauer `bew`)** : à 160 et à 700 km, la visite dit « Bett: zu prüfen (Entfernung und Dauer unbekannt). Rechenkern: kein Bett nötig. » La distance est pourtant lue, et les deux phrases se contredisent. `bew.js` appelle `kandidatPruefen` avec `entfernung: null`, écrit en dur. Attendu : lui donner les km et les minutes de `abfahrt.fahrt`, et fermer le départ si un lit est nécessaire et manque.
+
+`h95-probe.mjs` sur cette page : 32/44, soit M1, M2, F1 et B1, pas encore corrigés.
 
 ## 1. ANCIENNE page (avant 02:50), remplacée par la section 0 · Départ fermé (K8, dbcd78f7dd9 et 4b3ff9ec457) : la fermeture est juste, « Geklärt » ne l'est pas
 
