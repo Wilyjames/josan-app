@@ -26,6 +26,8 @@
 
 **11. Rouge sur h96d nue, pour toi :** `c2-nach-vollstaendig-1219` (deux essais) : une migration, sans doute `20261223130000`, manque dans la liste NACH. **P7-LOHN-lecture.sql a deux requêtes de plus (E : mois rouverts ; F : Fixgehalt entre 0 et 100, un « 2.750 » saisi était enregistré 2,75).** Un ordre déjà préparé s'exécute encore pendant un Stopp : Z2 corrige `ausfuehren.js`, à partir de la version de ma tête ; n'y touche pas en même temps. K11 : `c4/fix-start-wiederholt-1223` @ 14443fe59c6 et `c4/fix-sitzung-haengt-1223` @ f76675894c2 arrivent, fin des essais en cours. `ui:responsive_gesamt` : mesurée par CSS-SOCLE, rien à gagner, reste éteinte.
 
+**12. Pour ta page :** la maison « Anträge » de la ville ne compte pas les demandes d'argent mais ne le dit pas : ajouter « ohne Vorschuss » (S5, lot 8 ; Josan le dit déjà). **Arrive :** l'alarme des Leistungsnachweise compte des jours à venir ; S5 la corrige à part (`c4/ln-offen-beendet-1223`), sans clé : le nombre baissera pour tout le monde. SRV3 est archivée ; si ta lecture de 6b594059bbf trouve quelque chose, écris-le ici, je rouvre la fenêtre.
+
 **7. Défaut en production, chez A1 :** « Posten ohne sichere Person » donne −17 à la direction et −56 à neuf profils, pour les mêmes données. Droits inchangés, l'écran dira « nicht lesbar ».
 
 ---
