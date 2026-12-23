@@ -46,7 +46,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   // ---- ① poser ---------------------------------------------------------------------------------------------
   const stand1 = fakten(stand0, gut, { sonntag });
   const gelesen1 = stand1 === stand0 ? alt : weltLesen(stand1, montage);
-  const A = anwenden(gelesen1.welt, alt.welt, gut, { sonntag, ln: E.ln, stand: E.stand });
+  const A = anwenden(gelesen1.welt, alt.welt, gut, { sonntag, ln: E.ln, stand: E.stand, jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null });
   abgelehnt.push(...A.abgelehnt);
 
   // ---- ② juger, avant et après, sans chercher ----------------------------------------------------------------
@@ -67,7 +67,11 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   // quelqu'un d'autre, avec permis, la prenne ; lui-même reste disponible ailleurs.
   const fahrerTausch = A.fahrerPruefen.filter((x) => { const s = S1.get(x.engagementId); return s && !vorbei(s) && s.zustand === "offen" && s.gruende.every((g) => g.code === "FAHRZEUG_FEHLT"); });
   let stoerungK = fahrerTausch.length ? { ...A.stoerung, ohnePersonen: [...A.stoerung.ohnePersonen, ...fahrerTausch.map((x) => ({ id: x.personId, ...S1.get(x.engagementId).segment }))] } : A.stoerung;
-  if (opt.umfang === "alle") {   // aussi les pannes que l'app connaît déjà : leur véhicule est cherché avec le reste
+  // aussi les pannes que l'app connaît déjà : leur véhicule est cherché avec le reste. De même quand l'événement rouvre tout le tableau
+  // (Baustelle finie, Schicht annulée, nouvelle personne) : c'est alors la même recherche que pour la semaine entière, véhicules compris,
+  // sinon deux écrans donnent deux plans pour la même semaine (l'un avec les véhicules qui ne servent plus, l'autre sans).
+  const ganz = opt.umfang === "alle" || A.auchOffene;
+  if (ganz) {
     const kaputt = new Set([...S1.values()].filter((s) => s.gruende.some((g) => g.code === "FAHRZEUG_WEG")).flatMap((s) => wagenVon(weltDanach, s, new Set(s.personen))));
     if (kaputt.size) stoerungK = { ...stoerungK, ohneFahrzeuge: [...stoerungK.ohneFahrzeuge, ...kaputt] };
   }
@@ -77,7 +81,7 @@ export function rechnen(eingang, ereignisse = [], opt = {}) {
   if (vielleicht.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...vielleicht.flatMap((z) => ohneEigene(z.ressourceId, { von: z.segment.von - RUHE_STANDARD, bis: z.segment.bis + RUHE_STANDARD }, alt.welt.personal.zuteilungen))] };
   // qui n'est que dans le plan garde sa place ; il n'est proposé nulle part ailleurs
   if (alt.fremd.length) stoerungK = { ...stoerungK, ohnePersonen: [...stoerungK.ohnePersonen, ...alt.fremd.flatMap((id) => ohneEigene(id, { von: 0, bis: 9e12 }, A.welt.personal.zuteilungen))] };
-  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: opt.umfang === "alle" ? "alle" : neuOffen, beweglich: opt.beweglich || [],
+  const K = besteKombination(A.welt, stoerungK, { jetzt: Number.isInteger(E.jetzt) ? E.jetzt : null, anzahl: opt.anzahl || 3, umfang: ganz ? "alle" : neuOffen, beweglich: opt.beweglich || [],
     wege: E.wege || null, gruppen: liste(E.gruppen).map((g) => ({ ...g, mitfahrerIds: liste(g.mitfahrerIds).filter((id) => !verloren.some((z) => String(z.ressourceId) === String(id) && liste(g.engagementIds).includes(z.engagementId))) })), huellen: E.huellen || null, fuehrerscheine: scheinVon(stand1, berlinMinuten(alt.bis, "23:59")), ...(opt.grenzeKnoten ? { grenzeKnoten: opt.grenzeKnoten } : {}) });
   /** Les coupures que le juge ne voit pas seul. `gerettet` : les Schichten qu'une option a réglées. */
   const zuschnitt = (S, { gerettet = new Set(), nachgearbeitet = false } = {}) => {
