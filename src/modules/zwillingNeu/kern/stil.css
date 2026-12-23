@@ -1,0 +1,35 @@
+/* ZWILLING NEU · LE STYLE COMMUN (Z0, 23.12.2026) — les couleurs, titres, cartes et états du nouveau Planspiel (planspiel-direkt-1223/seite/stil.css), en clair et en sombre.
+   Chaque écran a UN fichier CSS à lui et n'y prend que les jetons --zn-* et ces pièces. Pas de px sauf 1px. Tout vit sous .zn : rien ne sort. */
+.zn{--zn-grund:#f1f6fa;--zn-flaeche:#ffffff;--zn-kasten:#e8f0f6;--zn-karte:linear-gradient(120deg,#ffffff,#f3f8fb);--zn-linie:#c9d7e2;--zn-tinte:#0c1f2f;--zn-leise:#4b6376;
+--zn-mint:#0b7a62;--zn-rot:#b3321d;--zn-gelb:#8a5a00;--zn-blau:#1c5fad;--zn-lila:#6a45b5;--zn-gold:#80600f;--zn-knopf:#0b7a62;--zn-knopf-tinte:#ffffff;--zn-schatten:0 .25rem 1rem rgb(12 31 47/.08);
+display:flex;flex-direction:column;gap:.875rem;min-width:0;box-sizing:border-box;padding:.875rem;border-radius:1rem;background:var(--zn-grund);color:var(--zn-tinte);font-size:.9375rem;line-height:1.45;font-variant-numeric:tabular-nums;container-type:inline-size;container-name:zn}
+html[data-theme=dark] .zn{--zn-grund:#07121d;--zn-flaeche:#0c1a28;--zn-kasten:#132639;--zn-karte:linear-gradient(120deg,#142c40,#112333);--zn-linie:#2e465a;--zn-tinte:#f3f8fc;--zn-leise:#a0b6c8;
+--zn-mint:#61ebc5;--zn-rot:#ff8974;--zn-gelb:#ffcf80;--zn-blau:#83baff;--zn-lila:#c7a6ff;--zn-gold:#f1ca7e;--zn-knopf:#61ebc5;--zn-knopf-tinte:#06231d;--zn-schatten:none}
+.zn *,.zn *::before,.zn *::after{box-sizing:border-box}
+.zn-titel{margin:0;font-size:1.25rem;line-height:1.25;font-weight:680;letter-spacing:-.01em;color:var(--zn-tinte);overflow-wrap:anywhere}
+.zn-abschnitt{display:flex;flex-direction:column;gap:.625rem;min-width:0}
+.zn-abschnitt>h3{display:flex;align-items:baseline;justify-content:space-between;gap:.75rem;margin:0;font-size:1rem;font-weight:650;color:var(--zn-tinte)}
+.zn-abschnitt>h3>small{font-size:.8125rem;font-weight:500;color:var(--zn-leise)}
+.zn-liste{display:flex;flex-direction:column;gap:.5rem;margin:0;padding:0;list-style:none;min-width:0}
+/* une carte : ce qui se passe, où, quand, pourquoi moi, la suite, un bouton. --t : la couleur de l'état */
+.zn-karte{--t:var(--zn-blau);position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .875rem;align-items:center;min-width:0;padding:.75rem .875rem .75rem 1.125rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-karte);box-shadow:var(--zn-schatten);overflow:hidden}
+.zn-karte::before{content:"";position:absolute;inset:0 auto 0 0;width:.25rem;background:var(--t)}
+.zn-karte[data-ton=rot]{--t:var(--zn-rot)}.zn-karte[data-ton=gelb]{--t:var(--zn-gelb)}.zn-karte[data-ton=gut]{--t:var(--zn-mint)}.zn-karte[data-ton=ungelesen]{--t:var(--zn-leise);border-style:dashed}
+.zn-karte>div{display:flex;flex-direction:column;gap:.1875rem;min-width:0}
+.zn-karte strong{font-size:.9375rem;line-height:1.3;font-weight:650;overflow-wrap:anywhere}
+.zn-ort{margin:0;font-size:.875rem;color:var(--zn-tinte);overflow-wrap:anywhere}
+.zn-satz{margin:0;font-size:.8125rem;line-height:1.4;color:var(--zn-leise);overflow-wrap:anywhere}
+.zn-satz b{font-weight:620;color:var(--t,var(--zn-tinte))}
+.zn-stand{--t:var(--zn-blau);display:inline-flex;align-items:center;gap:.375rem;width:max-content;max-width:100%;padding:.1875rem .5rem;border-radius:.4375rem;font-size:.75rem;font-weight:600;color:var(--t);background:color-mix(in srgb,var(--t) 12%,transparent)}
+.zn-stand::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:var(--t)}
+.zn-stand[data-ton=rot]{--t:var(--zn-rot)}.zn-stand[data-ton=rot]::before{border-radius:.125rem}.zn-stand[data-ton=gelb]{--t:var(--zn-gelb)}.zn-stand[data-ton=gelb]::before{border-radius:.125rem;transform:rotate(45deg)}.zn-stand[data-ton=gut]{--t:var(--zn-mint)}.zn-stand[data-ton=ungelesen]{--t:var(--zn-leise)}.zn-stand[data-ton=ungelesen]::before{background:transparent;border:1px solid var(--t)}
+.zn-knopf{display:inline-flex;align-items:center;justify-content:center;gap:.4375rem;min-height:2.75rem;max-width:100%;padding:.5rem .875rem;border:1px solid var(--zn-linie);border-radius:.5625rem;background:var(--zn-flaeche);color:var(--zn-tinte);font:inherit;font-size:.875rem;font-weight:600;line-height:1.2;text-align:center;cursor:pointer}
+.zn-knopf[data-art=haupt]{border-color:var(--zn-knopf);background:var(--zn-knopf);color:var(--zn-knopf-tinte)}
+.zn-knopf:hover{filter:brightness(1.06)}.zn-knopf:disabled{opacity:.55;cursor:default}
+.zn :is(button,a,summary):focus-visible{outline:.1875rem solid var(--zn-blau);outline-offset:.125rem}
+.zn-gruppe{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.75rem;align-items:center;min-width:0;padding:.5rem .75rem;border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche)}
+.zn-gruppe>b{min-width:2ch;font-size:1.25rem;font-weight:700;text-align:right}
+.zn-gruppe>span{font-size:.875rem;font-weight:560;overflow-wrap:anywhere}
+.zn-hinweis{margin:0;padding:.625rem .75rem;border:1px dashed var(--zn-linie);border-radius:.625rem;font-size:.8125rem;line-height:1.45;color:var(--zn-leise);overflow-wrap:anywhere}
+@container zn (max-width:34rem){.zn-karte{grid-template-columns:minmax(0,1fr);gap:.5rem}.zn-karte>.zn-knopf{width:100%}}
+@media(max-width:40rem){.zn{padding:.625rem;border-radius:.75rem}}
