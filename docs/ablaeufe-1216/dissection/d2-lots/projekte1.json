@@ -4501,12 +4501,6 @@
      "tut": "Projekt aus Nummern im Plan anlegen"
     },
     {
-     "geste": "projekte.vertragsdatenSpeichern",
-     "profil": "projektmanager",
-     "ecran": "ProjektAuftrag",
-     "tut": "Art des Auftrags und Priorität"
-    },
-    {
      "geste": "projekte.baustelleZuordnen",
      "profil": "projektmanager",
      "tut": "Vorgeschlagene Baustellen übernehmen"
@@ -4530,6 +4524,12 @@
      "geste": "projekte.machbarkeitVarianteVerwerfen",
      "profil": "projektmanager",
      "tut": "Variante verwerfen"
+    },
+    {
+     "geste": "projekte.vertragsdatenSpeichern",
+     "profil": "projektmanager",
+     "ecran": "ProjektAuftrag",
+     "tut": "Art des Auftrags und Priorität"
     }
    ],
    "endSignal": {
