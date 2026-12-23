@@ -48,7 +48,7 @@ import {
 import MaterialAktionSheet from "./MaterialAktionSheet.jsx";
 import MaterialScan from "./MaterialScan.jsx";
 import MaterialVorschlaege from "./MaterialVorschlaege.jsx";
-import MaterialBaustellen from "./MaterialBaustellen.jsx"; import { echtzeitOrdnen, ECHTZEIT_SCHRITT } from "../echtzeitOrdnung.js";
+import MaterialBaustellen from "./MaterialBaustellen.jsx"; import { echtzeitOrdnen, echtzeitAnfang, ECHTZEIT_SCHRITT } from "../echtzeitOrdnung.js";
 import { zustandWort } from "../baustelleArtikelweise.js"; import { einheitenAufBaustelle } from "../baustellenSicht.js";
 import KpiKachel from "../../../components/KpiKachel.jsx"; import ZahlFeld from "../../../components/ZahlFeld.jsx";   // 11.11 · revue c-material : « 5,5 » d'un article au mètre devenait 55 dans un champ numérique natif (AUD-D09-301)
 import { verfolgungKpiKacheln, mengeKachel, einheitenWort } from "../verfolgungKpis.js"; import { useBerlinJetzt } from "../hooks.js";
@@ -155,7 +155,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
   // — sans elles, `materialPlanStatus` ne peut pas le dire.
   const echtzeit = useMemo(() => echtzeitUebersicht({ inventar, bewegungen, weeks, rueckgaben }),
     [inventar, bewegungen, weeks, rueckgaben]);
-  const [echtzeitStatus, setEchtzeitStatus] = useState(""), [echtzeitBis, setEchtzeitBis] = useState(ECHTZEIT_SCHRITT);   // A4 23.12 : le réel d'abord, puis « Weitere zeigen »
+  const [echtzeitStatus, setEchtzeitStatus] = useState(""), [echtzeitBis, setEchtzeitBis] = useState(echtzeitAnfang);   // A4 23.12 : le réel d'abord, puis « Weitere zeigen »
   const echtzeitZeilen = useMemo(() => ((echtzeitStatus === "storniert" || echtzeitStatus === "fehlgeschlagen") ? echtzeitHistorie({ inventar, bewegungen }) : echtzeitOrdnen(echtzeit, heuteIso()))
     .filter((r) => !echtzeitStatus || r.status === echtzeitStatus), [echtzeit, echtzeitStatus, inventar, bewegungen]);
   // Bloc 22 : « le matériel retourne AUTOMATIQUEMENT au Lager » — une

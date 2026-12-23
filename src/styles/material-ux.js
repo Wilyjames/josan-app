@@ -71,5 +71,20 @@ export const MATERIAL_UX_CSS = `
 .erf-kompakt details[open]>summary.erf-k-zeile{border-style:solid;border-color:var(--akzent);margin-bottom:var(--sp-2)}
 .erf-kompakt .erf-k-form{margin:0;padding:var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche)}
 .erf-kompakt .erf-k-form .btn-prim{min-height:var(--tap)}
+/* A6 · 23.12.2026, Telefon : eine Zelle ohne Angabe nimmt keine Zeile ; die zwei Knöpfe unten im Blatt stehen auf einer Linie */
+@media(max-width:620px){
+.tbl-karten .tbl td:empty{display:none}
+.shell .table-scroll.tbl-karten .tbl td{background:none}
+.shell.shell .table-scroll.tbl-karten .tbl td.b.b:first-child{width:auto;max-width:none;background:none}
+/* dichte Karte : der Name oben, darunter drei Angaben je Zeile, das Wort über der Zahl */
+.shell .tbl-karten.tk-dicht .tbl tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2) var(--sp-3)}
+.shell .tbl-karten.tk-dicht .tbl td{flex-direction:column;gap:0;padding:0;border:0;min-width:0}
+.shell .tbl-karten.tk-dicht .tbl td:before{flex:0 0 auto;max-width:none;padding:0}
+.shell .tbl-karten.tk-dicht .tbl td:is(.b:first-child,[colspan],.no-print){grid-column:1/-1}
+.shell .tbl-karten.tk-dicht .tbl td.b:first-child{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2)}
+.shell .tbl-karten.tk-dicht .tbl td:is(.b:first-child,.no-print):before{content:none}
+.shell .tbl-karten.tk-dicht .tbl td.no-print{flex-direction:row;justify-content:flex-end;gap:var(--sp-4)}
+}
+.modal-b .kf-lt-akt>.btn-prim{margin-top:0}
 /* ---- fin r3638 · Material-UX ---- */
 `;

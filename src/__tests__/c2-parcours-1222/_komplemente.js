@@ -362,6 +362,25 @@ export const A3_APP = Object.freeze([
 // A6-LEITUNG (23.12, c4/app-a6-leitung-1223) : corrections SANS clé de Trend, Monat & Statistik, Kosten & Erlöse et Wochenbilanz, prouvées par a6-leitung-1223/.
 // Même règle que A1 : absente, rien ; deux fois, elle lève.
 export const A6_APP = Object.freeze([
+  // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
+  Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
+  Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),
+  Object.freeze(["         <td data-l={tt(\"Material\")}><Geduldiges", "         <td><Geduldiges"]),
+  Object.freeze(["         <td data-l={tt(\"Menge\")}><Geduldiges", "         <td><Geduldiges"]),
+  Object.freeze(["         <td data-l={tt(\"Box\")}>{istAtws(m)", "         <td>{istAtws(m)"]),
+  Object.freeze(["         <td data-l={tt(\"Status\")}><JosanWahl ", "         <td><JosanWahl "]),
+  Object.freeze(["         <td data-l={tt(\"Standort\")}><Geduldiges", "         <td><Geduldiges"]),
+  Object.freeze(["table-scroll tbl-karten tk-dicht\"><table cla", "table-scroll\"><table cla"]),
+  Object.freeze(["lassName=\"b\" data-l={tt(\"Artikel\")}>{artikelLag", "lassName=\"b\">{artikelLag"]),
+  Object.freeze(["ssName=\"fns\" data-l={tt(\"Kategorie\")}>{tt(matKate", "ssName=\"fns\">{tt(matKate"]),
+  Object.freeze(["ssName=\"fns\" data-l={tt(\"Gruppe\")}>{a.gruppe||", "ssName=\"fns\">{a.gruppe||"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Gesamt\")}>{a.bestand}", "ame=\"r mono\">{a.bestand}"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Draußen\")}>{a.draussen", "ame=\"r mono\">{a.draussen"]),
+  Object.freeze(["me=\"r mono\" data-l={tt(\"Defekt\")} style={{colo", "me=\"r mono\" style={{colo"]),
+  Object.freeze(["=\"r mono b\" data-l={tt(\"Verfügbar\")} style={{colo", "=\"r mono b\" style={{colo"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Mindest\")}>{a.mindest?", "ame=\"r mono\">{a.mindest?"]),
+  Object.freeze(["ame=\"r mono\" data-l={tt(\"Wert €\")}>{a.preis?eu", "ame=\"r mono\">{a.preis?eu"]),
+  Object.freeze(["ssName=\"fns\" data-l={tt(\"Standort\")}>{a.standort", "ssName=\"fns\">{a.standort"]),
   Object.freeze(["  const send=async()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht", "  const send=()=>{const t=clean(txt);if(!t)return toast(tt(\"Bitte zuerst die Nachricht"]),
   Object.freeze(["    setTxt(\"\");if((await setMsgs(ft3()?(p=>[...(p||msgs||[]),...add]):[...msgs,...add]))===false){setTxt(x=>x||t);return;}   // A6 23.12 : abgelehnt → der Text kommt zurück, keine Glocke, kein « gesendet »", "    if(ft3())setMsgs(p=>[...(p||msgs||[]),...add]);else setMsgs([...msgs,...add]);setTxt(\"\");"]),
   Object.freeze(["if(!t)return toast(tt(\"Bitte zuerst die Nachricht schreiben.\"),\"warn\");", "if(!t)return;"]),
