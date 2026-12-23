@@ -541,7 +541,7 @@ import { NACHTRAG_SPALTE, mindestJeTag, mindestZeile } from "../modules/lohn/log
 //  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
 //  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
 // ------------------------------------------------------------
-import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js"; import { grundlageTeile, grundlageTeileSumme, grundlageCsvSpalten, grundlageTage } from "../modules/lohn/grundlageTeile.js"; import { lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge } from "../modules/lohn/lohnGruppeMaId.js"; import { useLohnMonatQuellen, lohnMonatArgumente } from "../modules/lohn/lohnMonatQuelle.js"; import { useGrundlageAusgleich, grundlageAusgleichArgument } from "../modules/lohn/grundlageAusgleich.js"; import { istKeinName } from "../lib/dispo/wocheErsetzenPlan.js";   // 04.11.2026 · AUD-D16-G5-012/-013
 import { useLohnSonderfaelle } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY, LOHN_KONDITIONEN_KEY } from "../modules/lohn/repository.js";
 import { konditionenAnwenden, lohnMotorNachziehen } from "../modules/lohn/konditionen.js"; import { StundensatzAbweichungen } from "../modules/lohn/components/StundensatzMatrix.jsx"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // Inhaber 30.10.2026 : Abweichungen alte Matrix ↔ Stundenlöhne, nur lesend
@@ -14088,7 +14088,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           return(<td key={f} className="r fns">{n?`${n}× eigen`:"—"}</td>);})}</tr></tbody>
       </table></div></Sec>
     <Sec n="h/M" t="VERTRAGSVOLUMEN (STD./MONAT) — JE VERTRAGSART"
-      sub="Bloc 12: Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
+      sub="Geringfügig 36 h (SAKRA) / 40 h · Teilzeit 80/100 h (mit oder ohne Zuschläge) · Werkstudent 80 h · Vollzeit 168 h sind die Ausgangswerte — alle Volumen bleiben einstellbar. Leeres Feld = Katalogwert; das AZK-Soll aller Nachweise folgt sofort.">
       <div className="table-scroll tarif-matrix"><table className="tbl loehne">
         <thead><tr>{VERTRAGSARTEN.map(v=><th key={v.id} className="r" title={v.label}>{v.label.split(" ")[0]}<small>{v.label.split(" ").slice(1).join(" ")}</small></th>)}</tr></thead>
         {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
@@ -14096,7 +14096,7 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
           value={(sd.vertragStunden||{})[v.id]??""} placeholder={String(v.stunden)}
           {...spur(`vol|${v.id}`,"vertragsvolumen_geaendert",{vertragsart:v.label,einheit:"h/Monat"})}
           onChange={e=>setVolumen(v.id,e.target.value)}/></td>))}</tr></tbody>
-      </table></div></Sec><Sec n="h/W" t="Vertragliche Wochenstunden — je Mitarbeiter (Stundenkonto)" sub="Inhaber 27.10.2026: das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
+      </table></div></Sec><Sec n="h/W" t="Vertragliche Wochenstunden — je Mitarbeiter (Stundenkonto)" sub="Das Stundenkonto folgt dem Vertrag JE Mitarbeiter. Eingetragen mit „gültig ab“ — sonst aus der Vertragsart (Monatsstunden × 12 ÷ 52); ohne Vertrag gilt der Standard und der Mitarbeiter liest „Vertragsstunden fehlen“."><VertragsWochenstunden sd={sd} setStammdaten={setStammdaten} gesperrt={!!lohnSperre} journal={journal} standard={+sd.zielStunden||40}/></Sec>{/* W4 → hatRecht('lohn.vertragsstunden_pflegen') — heute die lohnSperre dieses Schirms */}
     {/* EXT-08b : la section se pose quand la page l approche (racine = la fenetre) ; deep-link : tout de suite ; impression : tout */}<SichtbarBlock key={satzZiel&&satzZiel.t||"-"} hoehe="calc(62vh + 230px)" sofort={!!(satzZiel&&satzZiel.name)}><Sec n="€/h" t="STUNDENLÖHNE (BRUTTO €/H) — JE MITARBEITER & FUNKTION"
       sub="Std. = individueller GRUNDLOHN. Leere Funktions-Felder: Grundlohn + Zusatz DIESES Mitarbeiters (± je Zeile) — nur wenn dort nichts steht, greift der Ausgangswert oben. Ein ausgefülltes Feld übersteuert alles — es IST der Endsatz.">
       <div className="kf-lt-akt no-print" style={{marginBottom:8}}>
@@ -16509,13 +16509,13 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // classe d'imposition, l'autre sans — sans moyen de les distinguer.
     // n°224 : même colonne AbwesenheitBezahlt que le CSV du module — sans elle,
     // Grundlohn + Zuschlaege n'expliquait plus le Brutto.
-    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abgerechnet;"+(ntAn?NACHTRAG_SPALTE+";":"")+VERMERK_SPALTEN+"\n";
+    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); const teile=grundlageCsvSpalten(rows); let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;"+teile.kopf+"Brutto;Abgerechnet;"+(ntAn?NACHTRAG_SPALTE+";":"")+VERMERK_SPALTEN+"\n";
     // n°377 : le fichier du Steuerberater portait la CLÉ minuscule dans sa
     // colonne « Mitarbeiter ». Il porte le NOM ; l'`id` de la case
     // « abgerechnet » continue de naître de la clé, inchangé.
     Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
       const ma=maByName(sd,n)||lohnKarteFiche(sd,n);const id=(ma&&ma.id)||n;
-      out+=[esc(v.nom),esc(((ft3()&&v.maId&&maVonId(sd,v.maId))||ma||{}).steuerklasse||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm].join(";")+"\n";});
+      out+=[esc(v.nom),esc(((ft3()&&v.maId&&maVonId(sd,v.maId))||ma||{}).steuerklasse||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),...teile.werte(v),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm].join(";")+"\n";});
     // n°241 : cet ecran est LOHN-GRUNDLAGE — le brut seul. Son fichier le dit
     // maintenant dans son NOM (`Josan_Lohn-Grundlage_<mois>.csv`) : il ecrivait
     // le meme nom que le CSV du module, qui porte les Abzuege et l AUSZAHLUNG.
@@ -16731,7 +16731,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
                 {tt("ausgeschieden")} {berlinDatum(ausDatum)}</span>}
               {/* n°224 : l'argent des absences payées est nommé — il explique
                   l'écart entre Grundlohn et Brutto de la même ligne. */}
-              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}{(v.katTage||[]).some(k=>k&&k.kuerzel==="Krank")&&<span className="wchip red" style={{marginLeft:6}}>🤒 {(v.katTage||[]).filter(k=>k&&k.kuerzel==="Krank").length} {tt("Krank")}</span>}{Object.values(v.katJe||{}).some(k=>k&&k.bezahlt===false&&+k.stunden>0)&&<span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{marginLeft:6,color:AMBER_LESBAR}} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>⚠ {Object.values(v.katJe||{}).filter(k=>k&&k.bezahlt===false&&+k.stunden>0).map(k=>tt(k.kuerzel||"")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}
+              {v.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(v.katBetrag)}</span>}{grundlageTeile(v).map(t=><span key={t.feld} className="wchip" data-testid={`lohn-teil-${t.feld}`} style={{marginLeft:6}}>{tt(t.text)} {euro(t.betrag)}</span>)}{grundlageTage(v).map(t=><span key={t.art} className={`wchip ${t.ton}`} style={{marginLeft:6,...(t.ton==="amber"?{color:AMBER_LESBAR}:{})}}>{t.bild} {t.n} {tt(t.art)}</span>)}{(v.katTage||[]).some(k=>k&&k.kuerzel==="Krank")&&<span className="wchip red" style={{marginLeft:6}}>🤒 {(v.katTage||[]).filter(k=>k&&k.kuerzel==="Krank").length} {tt("Krank")}</span>}{Object.values(v.katJe||{}).some(k=>k&&k.bezahlt===false&&+k.stunden>0)&&<span className="wchip amber" data-testid="lohn-vertrag-fehlt-chip" style={{marginLeft:6,color:AMBER_LESBAR}} title={tt("Ohne Vertragsart werden Krank/UP nicht bezahlt — Vertragsart in den Stundenlöhnen hinterlegen.")}>⚠ {Object.values(v.katJe||{}).filter(k=>k&&k.bezahlt===false&&+k.stunden>0).map(k=>tt(k.kuerzel||"")).join(", ")} {tt("unbezahlt (kein Vertrag)")}</span>}
               {/* S34 · KONF2 2e passe — CE QUI MANQUE À CETTE LIGNE. L'homme
                   a des Schichten confirmées (elles font la ligne) ET des
                   Schichten que la porte retient : son Brutto est donc
@@ -16786,7 +16786,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
               (Wortlaut 154) — plus aucun excedent n entre dans la colonne
               Zuschlaege du parent ; il part au compte AZK. */}
         </React.Fragment>);})}
-        <tr className="totrow2"><td className="b">{tt("Summe")}</td><td className="r b">{tot.count}</td>
+        <tr className="totrow2"><td className="b">{tt("Summe")}{grundlageTeile(grundlageTeileSumme(rows)).map(t=><span key={t.feld} className="wchip" data-testid={`lohn-teil-summe-${t.feld}`} style={{marginLeft:6}}>{tt(t.text)} {euro(t.betrag)}</span>)}{tot.katBetrag>0&&<span className="wchip" style={{marginLeft:6}}>{tt("Abw. bez.")} {euro(tot.katBetrag)}</span>}</td><td className="r b">{tot.count}</td>
           <td className="r b">{fmtH(tot.net)}</td><td className="r b">{euro(tot.grund)}</td>
           <td className="r b">{tot.zu?euro(tot.zu):"–"}</td><td className="r pet">{euro(tot.brutto)}</td><td/><td/></tr>
         </tbody>
@@ -16834,7 +16834,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
           en avait, personne ne les avait confirmées. */}
       {!list.length&&!stumm.length&&<Empty>{tt("Keine Einsätze in diesem Monat.")}</Empty>}
     </Sec>
-    <Sec n="LO" t={`LOHN-FREIGABE (LO) — OFFEN IM ${monthLabel(mk).toUpperCase()}`}
+    <Sec rf="no-print" n="LO" t={`LOHN-FREIGABE (LO) — OFFEN IM ${monthLabel(mk).toUpperCase()}`}
       sub="Baustellen-Tage ohne LO-Haken: hier prüfen und direkt freigeben — Kernaufgabe der Lohnbuchhaltung.">
       {(()=>{const rowsLo=[];
         data.weeks.forEach((w,i)=>{blockDays(w).forEach(b=>{const dd=dayDate(w.monday,b.tag);
