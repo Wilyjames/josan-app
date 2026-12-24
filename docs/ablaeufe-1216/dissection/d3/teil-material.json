@@ -26,7 +26,7 @@
       "ausloeser": "klick",
       "folgende": [
         "material.verbrauchsartSetzen — même ligne du tableau Bestand (src/legacy/App.jsx:15871)",
-        "material.qrNeuErzeugen — l'article porte un QR ; « Neuen QR-Code erzeugen » (src/modules/material/components/MaterialVerfolgung.jsx:1777)",
+        "material.qrNeuErzeugen — l'article porte un QR ; « Neuen QR-Code erzeugen » (src/modules/material/components/MaterialVerfolgung.jsx:1778)",
         "material.bewegungBuchen — l'article est sortable depuis la fiche (src/modules/material/components/MaterialAktionSheet.jsx:387)",
         "material.inventarLoeschen — 🗑 sur la même ligne (src/legacy/App.jsx:15898)"
       ],
@@ -79,13 +79,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1768",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1769",
         "komponente": "QrNeuKnopf (MaterialVerfolgung)",
         "knopf_de": "Neuen QR-Code erzeugen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.qrEinzelKategorieSetzen — même onglet QR (src/modules/material/components/MaterialVerfolgung.jsx:1640)"
+        "material.qrEinzelKategorieSetzen — même onglet QR (src/modules/material/components/MaterialVerfolgung.jsx:1641)"
       ],
       "profil": "material",
       "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:781",
@@ -276,7 +276,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1747",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1748",
         "komponente": "qrKategorieRuf (case à cocher, MaterialVerfolgung:1636)",
         "knopf_de": null
       },
@@ -575,7 +575,7 @@
         "src/modules/material/repository.js:1040",
         "src/modules/material/repository.js:144"
       ],
-      "zweifel": "Second appelant : src/modules/material/components/MaterialVerfolgung.jsx:1705 (onGebucht de l'AktionSheet ouvert par un Vorschlag, bereitsGebucht:true). Le corps ne juge pas le droit (seule la garde)."
+      "zweifel": "Second appelant : src/modules/material/components/MaterialVerfolgung.jsx:1706 (onGebucht de l'AktionSheet ouvert par un Vorschlag, bereitsGebucht:true). Le corps ne juge pas le droit (seule la garde)."
     },
     {
       "id": "material.bewegungBuchen",
@@ -611,9 +611,9 @@
       "ausloeser": "klick",
       "folgende": [
         "material.uebergabeBestaetigen — le MA destinataire reçoit « Material übernommen » et répond (src/modules/material/repository.js:1051, src/modules/material/components/MaterialMaBereich.jsx:342)",
-        "material.ausgabeStornieren — « Ganze Position stornieren » / « Storno » (src/modules/material/components/MaterialVerfolgung.jsx:1092, 1556)",
+        "material.ausgabeStornieren — « Ganze Position stornieren » / « Storno » (src/modules/material/components/MaterialVerfolgung.jsx:1093, 1556)",
         "material.transferBuchen — la position dehors se transfère (src/modules/material/components/MaterialVerfolgung.jsx:227)",
-        "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1591-1589)"
+        "material.verlustBuchen — « Verlust » / « Schaden » sur la ligne (src/modules/material/components/MaterialVerfolgung.jsx:1592-1590)"
       ],
       "profil": "material",
       "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) ; le corps src/modules/material/repository.js:923-1030 ne juge aucun droit (seule la garde)",
@@ -672,7 +672,7 @@
         "src/modules/material/components/MaterialAktionSheet.jsx:209",
         "src/modules/material/components/MaterialBaustellen.jsx:173"
       ],
-      "zweifel": "Autres déclencheurs : MaterialBaustellen « Ausgeben » (src/modules/material/components/MaterialBaustellen.jsx:282, via sammelAusfuehren src/modules/material/baustellenSicht.js:312) et « Zurück » (l.399) ; Sammel-Rückgabe « Alles zurückbuchen » (src/modules/material/components/MaterialVerfolgung.jsx:634-633, bouton l.1012-1014) ; commande src/lib/befehle.metier.js:151 (befehl materialAusgeben) ; semis démo src/modules/demo/maB3Palette.js:90,129. Le même corps sert le MA (material.mitnehmen, material.baustellenAusgabeBuchen). La remise d'AktionSheet peut aussi réécrire la quantité du plan (onPlanMengeAendern, src/modules/material/components/MaterialAktionSheet.jsx:227-228, écriture du module plan non lue)."
+      "zweifel": "Autres déclencheurs : MaterialBaustellen « Ausgeben » (src/modules/material/components/MaterialBaustellen.jsx:282, via sammelAusfuehren src/modules/material/baustellenSicht.js:312) et « Zurück » (l.399) ; Sammel-Rückgabe « Alles zurückbuchen » (src/modules/material/components/MaterialVerfolgung.jsx:635-634, bouton l.1012-1014) ; commande src/lib/befehle.metier.js:151 (befehl materialAusgeben) ; semis démo src/modules/demo/maB3Palette.js:90,129. Le même corps sert le MA (material.mitnehmen, material.baustellenAusgabeBuchen). La remise d'AktionSheet peut aussi réécrire la quantité du plan (onPlanMengeAendern, src/modules/material/components/MaterialAktionSheet.jsx:227-228, écriture du module plan non lue)."
     },
     {
       "id": "material.transferBuchen",
@@ -737,7 +737,7 @@
         "src/modules/material/repository.js:144",
         "src/modules/material/components/MaterialVerfolgung.jsx:301"
       ],
-      "zweifel": "Second appelant : Sammel-Rückgabe avec exception « transfer » (src/modules/material/components/MaterialVerfolgung.jsx:620, bouton « Zurückbuchen — mit den Ausnahmen » l.1014)."
+      "zweifel": "Second appelant : Sammel-Rückgabe avec exception « transfer » (src/modules/material/components/MaterialVerfolgung.jsx:621, bouton « Zurückbuchen — mit den Ausnahmen » l.1014)."
     },
     {
       "id": "material.mitnehmen",
@@ -905,7 +905,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2924, src/modules/material/components/MaterialVerfolgung.jsx:1581-1583)",
+        "material.annahmeKorrigieren — le Lager corrige la réponse (@rueckweg src/modules/material/repository.js:2924, src/modules/material/components/MaterialVerfolgung.jsx:1582-1584)",
         "material.rueckgabeEinreichen — rendre plus tard (src/modules/material/components/MaterialMaBereich.jsx:713)",
         "material.nichtErhaltenMelden — si rien n'est arrivé (SakraMappe)"
       ],
@@ -983,7 +983,7 @@
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.rueckgabeEntscheiden — le Lager « Freigeben » / « Ablehnung senden » (src/modules/material/components/MaterialVerfolgung.jsx:1179, 1190)",
+        "material.rueckgabeEntscheiden — le Lager « Freigeben » / « Ablehnung senden » (src/modules/material/components/MaterialVerfolgung.jsx:1180, 1190)",
         "material.rueckgabenNachsenden — si le réseau manque, la Rückgabe part plus tard (src/modules/material/repository.js:1908 ausstehendMerken)"
       ],
       "profil": "mitarbeiter",
@@ -1189,7 +1189,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:757",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:758",
         "komponente": "MaterialVerfolgung (Journal)",
         "knopf_de": "Doch voll erhalten | Doch abgelehnt | Teilannahme"
       },
@@ -1234,7 +1234,7 @@
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
-      "zweifel": "Teilannahme passe par src/modules/material/components/MaterialVerfolgung.jsx:743 ; boutons src/modules/material/components/MaterialVerfolgung.jsx:1581,1580,1583."
+      "zweifel": "Teilannahme passe par src/modules/material/components/MaterialVerfolgung.jsx:744 ; boutons src/modules/material/components/MaterialVerfolgung.jsx:1582,1580,1583."
     },
     {
       "id": "material.fehlschlagVerbuchen",
@@ -1253,13 +1253,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1464",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1465",
         "komponente": "MaterialVerfolgung (Journal)",
         "knopf_de": "Nicht angekommen"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.fehlschlagAufheben — « Fehlschlag aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1501)"
+        "material.fehlschlagAufheben — « Fehlschlag aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1502)"
       ],
       "profil": "material",
       "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) ; le corps ne juge pas le droit",
@@ -1369,13 +1369,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1500",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1501",
         "komponente": "MaterialVerfolgung (Journal)",
         "knopf_de": "Fehlschlag aufheben"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.uebergabeBestaetigen — l'Übergabe est de nouveau « unterwegs » (src/modules/material/components/MaterialVerfolgung.jsx:1500)"
+        "material.uebergabeBestaetigen — l'Übergabe est de nouveau « unterwegs » (src/modules/material/components/MaterialVerfolgung.jsx:1501)"
       ],
       "profil": "material",
       "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:1545 + mois clos src/modules/material/repository.js:1553",
@@ -1425,13 +1425,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1560",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:1561",
         "komponente": "MaterialVerfolgung (Journal)",
         "knopf_de": "Storno"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.stornoAufheben — « Storno aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1577)"
+        "material.stornoAufheben — « Storno aufheben » (src/modules/material/components/MaterialVerfolgung.jsx:1578)"
       ],
       "profil": "material",
       "recht": "src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + src/modules/material/repository.js:1774 + mois clos src/modules/material/repository.js:1779",
@@ -1463,7 +1463,7 @@
         "src/modules/material/repository.js:3232",
         "src/modules/material/repository.js:143"
       ],
-      "zweifel": "Second bouton « Ganze Position stornieren » (src/modules/material/components/MaterialVerfolgung.jsx:1092 → boucle src/modules/material/components/MaterialVerfolgung.jsx:507)."
+      "zweifel": "Second bouton « Ganze Position stornieren » (src/modules/material/components/MaterialVerfolgung.jsx:1093 → boucle src/modules/material/components/MaterialVerfolgung.jsx:508)."
     },
     {
       "id": "material.stornoAufheben",
@@ -1482,7 +1482,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:767",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:768",
         "komponente": "MaterialVerfolgung (Journal)",
         "knopf_de": "Storno aufheben"
       },
@@ -1539,7 +1539,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:728",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:729",
         "komponente": "MaterialVerfolgung (Journal)",
         "knopf_de": "Menge"
       },
@@ -1594,7 +1594,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:543",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:544",
         "komponente": "MaterialVerfolgung (journalLoeschen)",
         "knopf_de": "Ja, Verlaufszeile löschen"
       },
@@ -1621,7 +1621,7 @@
         "src/modules/material/repository.js:3231",
         "src/modules/material/repository.js:3232"
       ],
-      "zweifel": "Bouton 🗑 (src/modules/material/components/MaterialVerfolgung.jsx:1595), rendu si admin || darfStorno ; le corps ne juge pas le droit."
+      "zweifel": "Bouton 🗑 (src/modules/material/components/MaterialVerfolgung.jsx:1596), rendu si admin || darfStorno ; le corps ne juge pas le droit."
     },
     {
       "id": "material.bewegungenLeeren",
@@ -1640,14 +1640,14 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:565",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:566",
         "komponente": "MaterialVerfolgung (journalLeeren)",
         "knopf_de": "Material-Dashboard zurücksetzen"
       },
       "ausloeser": "klick",
       "folgende": [],
       "profil": "chefin",
-      "recht": "bouton rendu si admin = istAdmin(drole) (src/modules/material/components/MaterialVerfolgung.jsx:1290, src/lib/roles.js:832-833 : sonder.vollzugriff, standard master, chefin) + garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + mois clos src/modules/material/repository.js:1223",
+      "recht": "bouton rendu si admin = istAdmin(drole) (src/modules/material/components/MaterialVerfolgung.jsx:1291, src/lib/roles.js:832-833 : sonder.vollzugriff, standard master, chefin) + garde src/lib/roles.js:1097 (material → MATERIAL_SCHREIBT) + src/lib/roles.js:930 (MATERIAL_SCHREIBT = master, chefin, einsatzleiter, material) + src/lib/torwache.js:61-86 (torWache(\"material\") posé à src/modules/material/repository.js:2980-2981) + mois clos src/modules/material/repository.js:1223",
       "peutAussi": [
         "master"
       ],
@@ -1683,13 +1683,13 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:663",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:664",
         "komponente": "MaterialVerfolgung (pruefen)",
         "knopf_de": "Freigeben"
       },
       "ausloeser": "klick",
       "folgende": [
-        "material.rueckgabeNeuEntscheiden — « Entscheidung ändern » (src/modules/material/components/MaterialVerfolgung.jsx:1231)",
+        "material.rueckgabeNeuEntscheiden — « Entscheidung ändern » (src/modules/material/components/MaterialVerfolgung.jsx:1232)",
         "material.defektErledigen — une pièce rentrée defekt se répare ou se jette (src/modules/material/repository.js:3159)"
       ],
       "profil": "material",
@@ -1731,7 +1731,7 @@
         "src/modules/material/repository.js:143",
         "src/modules/material/repository.js:144"
       ],
-      "zweifel": "« Ablehnung senden » : src/modules/material/components/MaterialVerfolgung.jsx:1194. Semis démo src/modules/demo/maB3Palette.js:108,115."
+      "zweifel": "« Ablehnung senden » : src/modules/material/components/MaterialVerfolgung.jsx:1195. Semis démo src/modules/demo/maB3Palette.js:108,115."
     },
     {
       "id": "material.rueckgabeNeuEntscheiden",
@@ -1750,7 +1750,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:686",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:687",
         "komponente": "MaterialVerfolgung (neuEntscheiden)",
         "knopf_de": "Entscheidung ändern"
       },
@@ -1850,7 +1850,7 @@
         }
       ],
       "ecran": {
-        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:809",
+        "datei": "src/modules/material/components/MaterialVerfolgung.jsx:810",
         "komponente": "MaterialVerfolgung (verlustMelden)",
         "knopf_de": "Verlust buchen"
       },
@@ -1888,7 +1888,7 @@
         "src/modules/material/repository.js:3232",
         "src/modules/material/repository.js:143"
       ],
-      "zweifel": "Boutons de ligne « Verlust » / « Schaden » (src/modules/material/components/MaterialVerfolgung.jsx:1591, 1589) puis boîte « Verlust buchen » / « Schaden buchen » (src/modules/material/components/MaterialVerfolgung.jsx:807)."
+      "zweifel": "Boutons de ligne « Verlust » / « Schaden » (src/modules/material/components/MaterialVerfolgung.jsx:1592, 1589) puis boîte « Verlust buchen » / « Schaden buchen » (src/modules/material/components/MaterialVerfolgung.jsx:808)."
     },
     {
       "id": "material.verlustFeststellen",
@@ -3142,7 +3142,7 @@
     },
     {
       "fundstellen": [
-        "src/modules/material/components/MaterialVerfolgung.jsx:1749"
+        "src/modules/material/components/MaterialVerfolgung.jsx:1750"
       ],
       "raison": "Map locale rufe.current.delete(schluessel) : verrou d'envoi de la case QR (qrKategorieRuf) ; aucune écriture."
     },

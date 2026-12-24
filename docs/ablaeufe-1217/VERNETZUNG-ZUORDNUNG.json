@@ -32781,7 +32781,7 @@
    "quelle": "DL",
    "id": "DL.S.lohn.freigabe_garden",
    "was": "Freigabe-Knopf gesperrt bei Dokumentsperre oder Vorab-Sperre (Monat zu, Klärung, ohne Satz; freigabeVorab.js:23). Die Tür lohnRepository.freigeben bleibt Richter.",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1412",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1413",
    "art": "stufe",
    "standard": 3,
    "paie": true,
@@ -32791,7 +32791,7 @@
   {
    "quelle": "DL",
    "id": "DL.S.lohn.export_garden",
-   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:891) verhindern Export/Abschluss mit falschem Plafond.",
+   "was": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:892) verhindern Export/Abschluss mit falschem Plafond.",
    "beleg": "src/modules/lohn/components/LohnBereich.jsx:512",
    "art": "stufe",
    "standard": 3,
@@ -40038,7 +40038,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "nr": 1,
-   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2800) braucht das Register.",
+   "text": "DL.lohn.monatAbschluss — Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2801) braucht das Register.",
    "art": "E1 Endsignal als Ereignis",
    "ziel": "DL.lohn.monatAbschluss",
    "domaene": "lohn",
