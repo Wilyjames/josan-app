@@ -13,7 +13,7 @@ export const LANG_TBL = ":has(>tbody>tr:nth-child(5))";
 
 const BOX = "max-height:62vh;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent";
 // les listes qui n'avaient de boîte à aucune largeur (mesure du 24.12., grand monde inventé : scripts/css-messung-1223/welt-gross.mjs)
-const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".fp-fahrten-liste", ".v2e-karte>ul"];
+const LISTEN = [".nk-liste", ".pjp-raster", ".wis-rang", ".wis-befunde", ".zp-liste", ".kp-liste", ".zq1b-liste", ".lnp-liste", ".sx-tun", ".fiche-luecken-liste", ".uke-liste", ".v2e-karte>ul"];
 /** « Il y a encore des lignes dessous » (RECETTE, 24.12. : à 390, la première carte remplissait exactement la boîte). Une ombre au bas de la boîte, la même partout ;
  *  lib/boxMehr.js pose `data-lb-mehr` tant qu'il reste des lignes, et l'enlève au bout. */
 export const BOXEN_1224 = [".kf-liste", ".table-scroll", ".tbl-wrap", ".sec-b", ".lange-liste", ".mat-engpass-grid", ".fin-bst-liste", ".pkx", ".feed-scroll", ".aufg-liste", ".fnl-liste", ".qmu-liste", ".matrix-scroll", ".vlf-koerper", '[data-anker="kraftstoff.ma-eingang-liste"]', ".zvh-liste", ".ki-tabelle", ".tbl-karten>.tbl", '[data-anker="datencenter.postfach"] ul', ...LISTEN];
