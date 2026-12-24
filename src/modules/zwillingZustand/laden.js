@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
-import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, leseMarke, meldungLaeuft } from "./zustand.js";
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, abgleichUngelesen, leseMarke, meldungLaeuft } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
@@ -18,6 +18,9 @@ async function echtesRpc(name, args) {
   if (error) throw error;
   return data;
 }
+// 24.12 : une demande qui ne répond jamais bloquait toutes les suivantes. Passé ce délai elle compte comme tombée ; sa réponse tardive, si elle vient, est encore prise.
+export const ANTWORT_MS = 25 * 1000;
+const mitFrist = (p, dann) => { let uhr; return Promise.race([p, new Promise((ok, nein) => { uhr = setTimeout(() => dann(ok, nein), ANTWORT_MS); })]).finally(() => clearTimeout(uhr)); };
 const fehler = (e) => ({ fehler: true, code: String((e && e.code) || "") });
 
 export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
@@ -33,15 +36,15 @@ export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
 
 let laufend = null;
 export function zustandNeuLesen(opt) {
-  if (!laufend) laufend = zustandLesen(opt).finally(() => { laufend = null; });
+  if (!laufend) laufend = mitFrist(zustandLesen(opt), (ok) => ok(null)).finally(() => { laufend = null; });
   return laufend;
 }
 /** La porte de publication qui relit aussitôt. Une lecture partie AVANT la publication ne compte pas : on relit derrière elle. */
 export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
   return Object.assign(async (n, a) => {
     const fertig = n === "zwilling_fakten_melden" ? meldungLaeuft() : null; let r;
-    try { r = await rpc(n, a); } finally { if (fertig) fertig(); }
-    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); }); }).catch(() => {});
+    try { r = await (fertig ? mitFrist(rpc(n, a), (_, nein) => nein(new Error("keine Antwort"))) : rpc(n, a)); } finally { if (fertig) fertig(); }
+    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); else abgleichUngelesen(marke); }); }).catch(() => {});
     return r;
   }, { liestNach: true });
 }
