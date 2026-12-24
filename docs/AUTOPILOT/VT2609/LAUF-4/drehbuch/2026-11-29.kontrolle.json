@@ -2695,7 +2695,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:684 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2777,7 +2777,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:684 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -2883,7 +2883,7 @@
     "anker": [
      "bau-postfach.foto-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:684 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:676 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dateienRepository.fotoHinzufuegen : ansicht « postfach », chemin « Baustellen-Postfach › Foto hinzufügen »"
    },
    "funktion": [
     "BE|einsatzleiter|einsatzleiter-postfach-foto"
@@ -16122,7 +16122,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/managementRepository.js:842"
+      "clefQuelle": "src/modules/ln/managementRepository.js:856"
      },
      {
       "was": "état final",
@@ -16159,7 +16159,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/managementRepository.js:842"
+      "clefQuelle": "src/modules/ln/managementRepository.js:856"
      },
      "endzustand": "state:ln porte les deux réassignations (B03 vers B04, B06 vers B07) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (la porte relit state:ln, l.702), rien n'est perdu"
     }
@@ -17997,7 +17997,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/managementRepository.js:745"
+      "clefQuelle": "src/modules/ln/managementRepository.js:758"
      },
      {
       "was": "état final",
@@ -18034,7 +18034,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/managementRepository.js:745"
+      "clefQuelle": "src/modules/ln/managementRepository.js:758"
      },
      "endzustand": "state:ln porte les recs de box de B06, B07 et B01 : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (la porte relit state:ln, l.620), rien n'est perdu"
     }
@@ -33361,7 +33361,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:778"
+    "quelle": "src/modules/ln/managementRepository.js:791"
    },
    "lesen": [
     {
@@ -33383,7 +33383,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:778"
+     "quelle": "src/modules/ln/managementRepository.js:791"
     }
    ],
    "deckt": [
@@ -33499,7 +33499,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-      "quelle": "src/modules/ln/managementRepository.js:783"
+      "quelle": "src/modules/ln/managementRepository.js:796"
      },
      "gelesen": "une seule reprise : une seule trace zuordnungZurueck et une seule ligne ln_zeitraum_aufgehoben ; le second appel relit la box (bestaetigt false) et refuse"
     },
@@ -33693,7 +33693,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-    "quelle": "src/modules/ln/managementRepository.js:783",
+    "quelle": "src/modules/ln/managementRepository.js:796",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33733,7 +33733,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Für diese Baustelle ist kein Leistungszeitraum bestätigt",
-     "quelle": "src/modules/ln/managementRepository.js:783",
+     "quelle": "src/modules/ln/managementRepository.js:796",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
@@ -33922,7 +33922,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -33957,7 +33957,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1258"
+    "quelle": "src/modules/ln/managementRepository.js:1272"
    },
    "lesen": [
     {
@@ -33979,7 +33979,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1258"
+     "quelle": "src/modules/ln/managementRepository.js:1272"
     }
    ],
    "deckt": [
@@ -34364,7 +34364,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:1069"
+    "quelle": "src/modules/ln/managementRepository.js:1083"
    },
    "lesen": [
     {
@@ -34386,7 +34386,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:1069"
+     "quelle": "src/modules/ln/managementRepository.js:1083"
     }
    ],
    "deckt": [
@@ -34527,7 +34527,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1096"
+      "clefQuelle": "src/modules/ln/managementRepository.js:1110"
      },
      {
       "was": "état final",
@@ -34564,7 +34564,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1096"
+      "clefQuelle": "src/modules/ln/managementRepository.js:1110"
      },
      "endzustand": "state:fuelreq porte les deux Belege sans fichier, chacun avec son billet dateiPapierkorb (Anfrage 6 puis 9) : la mutation passe par la file de state:fuelreq, la seconde écriture refusée par le serveur est rejouée sur l'état frais, rien n'est perdu"
     }
@@ -39160,7 +39160,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -39281,7 +39281,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1111"
+      "clefQuelle": "src/modules/ln/managementRepository.js:1125"
      },
      {
       "was": "état final",
@@ -39318,7 +39318,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/ln/managementRepository.js:1111"
+      "clefQuelle": "src/modules/ln/managementRepository.js:1125"
      },
      "endzustand": "les DEUX Belege retrouvent leur pièce (Anfrage 6 puis 9) : la mutation vit dans sSeriell(FUELREQ_KEY_LN) et relit l'état DANS le verrou (sGet au début du corps), si bien que la seconde écriture part de l'état frais, celui qui porte déjà la première. Il n'y a AUCUN numéro de version : ce qui tient est la file de la clé plus la relecture sous verrou, et la carte entière est réécrite ({ ...S, belege: S.belege.map(…) })"
     }
@@ -43084,7 +43084,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiLoeschen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"
@@ -43418,7 +43418,7 @@
     "anker": [
      "lnb-datei-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1402 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
+    "quelle": "ancre relevée dans le code : src/modules/dateien/components/BaustellenPostfach.jsx:1394 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.dateiWiederherstellen : ansicht « ln », chemin « Leistungsnachweise › 🗑 Datei löschen / Wiederherstellen (corbeille) »"
    },
    "funktion": [
     "BE|lnb|lnb-datei-loeschen"

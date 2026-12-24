@@ -2,7 +2,7 @@
 
 Relevé dans le CODE, lu ligne par ligne (registre `lohn/registre-lecture.json`, contrôle `scripts/lecture/registre-pruefen.mjs`). Rassemblé par `lohn/zusammenfuehren.mjs`. Exception de la Geschäftsführung : la paie est LUE, aucune ligne de code n'est modifiée.
 
-Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 301 fichiers · 55584 lignes.
+Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 303 fichiers · 55703 lignes.
 
 ## Zählung
 
@@ -131,15 +131,15 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 301 fichiers · 55584 lignes.
 ### `DL.lohn.ausgleichFolgemonat` — Wieder geöffneter (oder alt ausgezahlter) Monat: Ausgleich im Folgemonat (Lohnarten 1012/1013)
 
 - Ereignis (db_schreiben): Ein Monat in state:monatsabschluss wird wieder geöffnet (wiedergeoeffnetAm / Verlauf 'geoeffnet') oder steht in der Liste 'alte Regel ausgezahlt'. — `src/modules/lohn/lohnAusgleich.js:51`
-- Erkennung heute: src/modules/lohn/lohnAusgleich.js:64 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136) — fehlt: Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird.
-- Signal: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen) (`src/modules/abschluss/components/MonatsAbschluss.jsx:207`) · Endsignal: keines (`—`)
+- Erkennung heute: src/modules/lohn/lohnAusgleich.js:76 ausgleichNoetig, gelesen beim Rechnen (src/modules/lohn/lohnMonatQuelle.js:136) — fehlt: Das Wieder-Öffnen (lohn_monat_wieder_geoeffnet) als Fakt an die Paie geben, damit der Folgemonat neu geprüft wird.
+- Signal: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx, beim Wieder-Schließen) (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Endsignal: keines (`—`)
 - weiter: — · von: DL.lohn.monatAbschluss, DL.lohn.monatsabschlussOeffnen
 - weiter (Soll): DL.lohn.lohnmonatAbrechnen — Ausgleich als Prüfpunkt des Folgemonats melden.
 - Verkettung der Stufe: keine (`—`) · Altkatalog: —
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `lohn.ausgleichRechnen`<br><sub>Ausgleich je Person = neu − bereits ausgezahlt, AZK-Aufbau nicht doppelt · src/modules/lohn/lohnAusgleich.js:116</sub> | lohn<br><sub>src/lib/roles.js:354</sub> | keiner / keine<br><sub>src/modules/zwillingRegler/verhalten/register.js:144</sub><br>Schutz lohn_paie_deckel_1 | Spalte 'AusgleichVormonat' im Lohn-Monat/CSV zeigt den Betrag.<br><sub>src/modules/lohn/logic.js:1243</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine.<br><sub>—</sub> | Regler ohne Wirkung: keine.<br><sub>—</sub> | Regler ohne Wirkung: keine.<br><sub>—</sub> |
+| 1 | `lohn.ausgleichRechnen`<br><sub>Ausgleich je Person = neu − bereits ausgezahlt, AZK-Aufbau nicht doppelt · src/modules/lohn/lohnAusgleich.js:128</sub> | lohn<br><sub>src/lib/roles.js:354</sub> | keiner / keine<br><sub>src/modules/zwillingRegler/verhalten/register.js:144</sub><br>Schutz lohn_paie_deckel_1 | Spalte 'AusgleichVormonat' im Lohn-Monat/CSV zeigt den Betrag.<br><sub>src/modules/lohn/logic.js:1243</sub> | Regler ohne Wirkung: kein Vorschlag.<br><sub>—</sub> | Regler ohne Wirkung: keine.<br><sub>—</sub> | Regler ohne Wirkung: keine.<br><sub>—</sub> | Regler ohne Wirkung: keine.<br><sub>—</sub> |
 
 ### `DL.lohn.azkEinstellungenPflegen` — AZK-Einstellungen, AZK-Modus je MA und AZK-Auszahlungsschalter pflegen
 
@@ -840,7 +840,7 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 301 fichiers · 55584 lignes.
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `lohnmonat.sperreAuswerten`<br><sub>Schreibung gegen geschlossenen Monat pruefen und ablehnen · supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:147</sub> | system<br><sub>auch mitarbeiter, einsatzleiter, verwaltung</sub><br><sub>supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:123</sub> | keiner / keine<br><sub>supabase/migrations/20261118140000_lohn_monat_zu_conf2_durchfuehrung.sql:122</sub><br>Schutz S.lohnmonat.zu | Regler ohne Wirkung: die Ablehnung erreicht nur den Schreiber, niemand im Lohn wird informiert<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag 'Monat wieder oeffnen' wird erzeugt<br><sub>—</sub> | Regler ohne Wirkung: keine Wiederoeffnung nach Ja<br><sub>—</sub> | Regler ohne Wirkung: kein selbststaendiges Wiederoeffnen; Paie-Deckel 1<br><sub>—</sub> | Regler ohne Wirkung: nicht verfuegbar<br><sub>—</sub> |
-| 2 | `abschluss.monatOeffnen`<br><sub>Monat wieder oeffnen (menschlich, ausserhalb des Loses) · src/modules/abschluss/repository.js:364</sub> | lohn<br><sub>src/modules/abschluss/repository.js:364</sub> | keiner / keine<br><sub>supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:94</sub><br>Schutz S.lohnmonat.zu | Regler ohne Wirkung: kein Hinweis aus der Garde<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag<br><sub>—</sub> | Regler ohne Wirkung: kein Ja-Pfad aus der Garde<br><sub>—</sub> | Regler ohne Wirkung: Paie-Deckel<br><sub>—</sub> | Regler ohne Wirkung: nicht verfuegbar<br><sub>—</sub> |
+| 2 | `abschluss.monatOeffnen`<br><sub>Monat wieder oeffnen (menschlich, ausserhalb des Loses) · src/modules/abschluss/repository.js:365</sub> | lohn<br><sub>src/modules/abschluss/repository.js:365</sub> | keiner / keine<br><sub>supabase/migrations/20261118160000_lohn_monat_zu_antraege.sql:94</sub><br>Schutz S.lohnmonat.zu | Regler ohne Wirkung: kein Hinweis aus der Garde<br><sub>—</sub> | Regler ohne Wirkung: kein Vorschlag<br><sub>—</sub> | Regler ohne Wirkung: kein Ja-Pfad aus der Garde<br><sub>—</sub> | Regler ohne Wirkung: Paie-Deckel<br><sub>—</sub> | Regler ohne Wirkung: nicht verfuegbar<br><sub>—</sub> |
 
 ### `DL.lohnsaetze.stundensaetzeSpeichern` — Stundensätze, Zuschläge, Funktionszusätze und VMA speichern
 
@@ -934,11 +934,11 @@ Lots lus : 1, 2, 3, 4, 5, 6, 7, 8 · 301 fichiers · 55584 lignes.
 
 ### `DL.statistik.lohnkostenBeimAbschluss` — Lohnkosten-Foto (Monat und Jahr) bei Schließung des Lohn-Monats ablegen
 
-- Ereignis (signal): Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS). — `src/modules/abschluss/components/MonatsAbschluss.jsx:208`
+- Ereignis (signal): Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS). — `src/modules/abschluss/components/MonatsAbschluss.jsx:209`
 - Erkennung heute: src/modules/statistik/lohnkosten.js:476
-- Signal: Monat geschlossen (Promise des Abschlusses) (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Endsignal: Invalidierung LOHNKOSTEN_QK (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`)
+- Signal: Monat geschlossen (Promise des Abschlusses) (`src/modules/abschluss/components/MonatsAbschluss.jsx:209`) · Endsignal: Invalidierung LOHNKOSTEN_QK (`src/modules/abschluss/components/MonatsAbschluss.jsx:209`)
 - weiter: DL.statistik.lohnkostenAblegen · von: DL.lohn.monatAbschluss
-- Verkettung der Stufe: geerbt (`src/modules/abschluss/components/MonatsAbschluss.jsx:208`) · Altkatalog: monatsabschluss_lohn
+- Verkettung der Stufe: geerbt (`src/modules/abschluss/components/MonatsAbschluss.jsx:209`) · Altkatalog: monatsabschluss_lohn
 
 | # | Geste | Profil | Regler | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|---|---|
@@ -1215,7 +1215,7 @@ Nicht berührt durch diesen Perimeter (andere Dissektionen): abwesenheit_ersatz,
 | D5bis | regelschleife.js:37 GLIED 6 lohnmonat „Ist-Zeit freigeben“ | DL.lohn.monatAbschluss | `src/modules/lohn/istGilt.js:29` |
 | D4 | notifications.erledigteAufraeumen: aufraeumen.js:357 liest lohn/klaerung.js (Frage/Antwort-Glocken) | DL.lohn.klaerungFall | `src/modules/lohn/klaerung.js:470` |
 | D4 | zeitbefund.abrechnungSetzen: mindestGrundPruefen (lohn/mindestGrund.js) nicht gelesen | DL.lohn.mindestGrundPflicht | `src/modules/lohn/mindestGrund.js:55` |
-| D4 | abschluss.monatSchliessen: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx:207) | DL.lohn.ausgleichFolgemonat | `src/modules/lohn/lohnAusgleich.js:116` |
+| D4 | abschluss.monatSchliessen: Verlauf lohn/lohn_ausgleich_vorgemerkt (MonatsAbschluss.jsx:207) | DL.lohn.ausgleichFolgemonat | `src/modules/lohn/lohnAusgleich.js:128` |
 | D4 | abschluss.monatOeffnen: Verlauf lohn/lohn_monat_wieder_geoeffnet (abschluss/repository.js:364) | DL.lohn.ausgleichFolgemonat | `src/modules/lohn/lohnAusgleich.js:51` |
 | D4 | abschluss.monatSchliessen: Verlauf lohn/lohn_monat_geschlossen (abschluss/repository.js:246) | DL.lohn.lohnmonatAbrechnen | `src/modules/lohn/lohnPostfach.js:64` |
 | D4 | stammGemeinsam: Pausenregel wird unter Lohn › Konditionen geschrieben | DL.lohn.konditionDatiertWirken | `src/modules/lohn/konditionen.js:647` |

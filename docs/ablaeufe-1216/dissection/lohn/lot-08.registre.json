@@ -20,6 +20,16 @@
     ]
    ]
   },
+  "src/modules/lohn/auszahlung1224.js": {
+   "lignes": 32,
+   "tranches": [
+    [
+     1,
+     32,
+     "Bestätigung « Lohn bezahlt » je Monat und Person (nur Profil master) über die Server-Türen lohn_auszahlungen_lesen, _bestaetigen, _zuruecknehmen ; kein Betrag, keine Überweisung ; Verlauf ohne Name und Betrag ; fehlende Tür = Schritt gibt es nicht, gefallene Lesung = null."
+    ]
+   ]
+  },
   "src/modules/lohn/ausgetretenePersonal.js": {
    "lignes": 60,
    "tranches": [
@@ -121,7 +131,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 184,
+   "lignes": 209,
    "tranches": [
     [
      1,
@@ -135,7 +145,7 @@
     ],
     [
      111,
-     184,
+     209,
      "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts."
     ]
    ]
@@ -246,11 +256,11 @@
    ]
   },
   "src/modules/lohn/monatWunsch1223.js": {
-   "lignes": 5,
+   "lignes": 9,
    "tranches": [
     [
      1,
-     5,
+     9,
      "Merkt 30 Sekunden den Monat, mit dem der Lohn-Schirm öffnen soll. Nur Speicher im Fenster."
     ]
    ]
@@ -306,12 +316,22 @@
    ]
   },
   "src/modules/lohn/stunden1224/setzen.js": {
-   "lignes": 54,
+   "lignes": 56,
    "tranches": [
     [
      1,
-     54,
+     56,
      "Rechnet gewählte Schichten eine nach der anderen ab, durch das heutige Tor (abrechnungSetzen, bei geschlossenem Monat abrechnungNachtragen): Ist vorher neu gelesen, eine Ablehnung hält die anderen nicht auf, eine Glocke je Empfänger. Keine neuen Rechte."
+    ]
+   ]
+  },
+  "src/modules/lohn/tagBezahlt1224.js": {
+   "lignes": 44,
+   "tranches": [
+    [
+     1,
+     44,
+     "andereMinutenBezahlt: die anderen Schichten des Tages zählen nur, wenn der Lohn sie zählt (Grund unter 8 Stunden). Hook nur für wer abrechnet. Rein, schreibt nichts."
     ]
    ]
   },

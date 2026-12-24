@@ -299,3 +299,5 @@ src/modules/lohn/stunden1224/setzen.js
 src/modules/lohn/vertragAbDatum.js
 src/modules/lohn/vertragAbFrage.js
 src/modules/lohn/zeilenLauf1223.js
+src/modules/lohn/auszahlung1224.js
+src/modules/lohn/tagBezahlt1224.js

@@ -861,7 +861,7 @@
     "app.lnGeprueft"
    ],
    "profil": "lnb",
-   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1296",
+   "droit": "src/lib/roles.js:1159 (ln) ; torWache(\"ln\") src/modules/ln/managementRepository.js:1310",
    "peutAussi": [
     "master",
     "chefin"
@@ -869,13 +869,13 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:403",
+     "ou": "src/modules/ln/managementRepository.js:412",
      "quoi": "ln_akzeptanz_zurueckgenommen",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/ln/managementRepository.js:410",
+     "ou": "src/modules/ln/managementRepository.js:419",
      "quoi": "ln_akzeptanz_zurueck → ma:<id>",
      "devrait": false
     }
@@ -1230,7 +1230,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1215",
+     "ou": "src/modules/ln/managementRepository.js:1229",
      "quoi": "tankbeleg_zugeordnet",
      "devrait": false
     }
@@ -1269,7 +1269,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/managementRepository.js:1267",
+     "ou": "src/modules/ln/managementRepository.js:1281",
      "quoi": "tankbeleg_aufgehoben + grund",
      "devrait": false
     }

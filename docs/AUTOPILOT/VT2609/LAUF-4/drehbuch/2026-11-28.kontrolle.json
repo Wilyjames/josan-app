@@ -17011,7 +17011,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:ln",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/ln/managementRepository.js:661"
+      "clefQuelle": "src/modules/ln/managementRepository.js:670"
      },
      {
       "was": "état final",
@@ -17048,7 +17048,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:ln",
-      "clefQuelle": "src/modules/ln/managementRepository.js:661"
+      "clefQuelle": "src/modules/ln/managementRepository.js:670"
      },
      "endzustand": "state:ln porte les deux déplacements (B07 vendredi vers dimanche, B04 vendredi vers samedi) : la seconde écriture, refusée par le serveur, est rejouée sur la map fraîche (la porte relit state:ln, l.549), rien n'est perdu"
     }
@@ -47620,7 +47620,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/ln/managementRepository.js:378"
+    "quelle": "src/modules/ln/managementRepository.js:387"
    },
    "lesen": [
     {
@@ -47642,7 +47642,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/ln/managementRepository.js:378"
+     "quelle": "src/modules/ln/managementRepository.js:387"
     }
    ],
    "deckt": [

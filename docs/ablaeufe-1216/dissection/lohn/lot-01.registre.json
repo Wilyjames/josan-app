@@ -656,7 +656,7 @@
     [
      1,
      74,
-     "Kopfkommentar AZK-Handkorrektur (state:azkkorrektur append-only, Grund Pflicht, torWache lohn, Monat zu = Refus, Verlauf und Glocke); Importe; Fehlertexte; Hilfen monatVon, bereichVon (buero/baustelle), akteurVon, h2, liste(), monatZu über abschlussRepository.istGeschlossen, hText."
+     "Kopfkommentar AZK-Handkorrektur (state:azkkorrektur append-only, Grund Pflicht, torWache lohn, Monat zu = Refus, Verlauf und Glocke); Importe; Fehlertexte; Hilfen monatVon, bereichVon (buero/baustelle), akteurVon, h2, liste(), monatZu über abschlussRepository.istGeschlossen, hText. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      75,
@@ -726,12 +726,12 @@
     [
      1,
      68,
-     "Kopfkommentar K1-AZK-Porte (append-only, torWache lohn, gültig ab nicht in/vor geschlossenem Monat, Verlauf, Glocke, Doppelklickschutz); Importe; Fehlertexte; akteurVon, liste, geschlossenAbOderNach (abschlussRepository.list), wertText/werteText, einstellungPruefen (Ziel, Monat, Felder, Grenzen) rein."
+     "Kopfkommentar K1-AZK-Porte (append-only, torWache lohn, gültig ab nicht in/vor geschlossenem Monat, Verlauf, Glocke, Doppelklickschutz); Importe; Fehlertexte; akteurVon, liste, geschlossenAbOderNach (abschlussRepository.list), wertText/werteText, einstellungPruefen (Ziel, Monat, Felder, Grenzen) rein. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      69,
      139,
-     "setzen: prüft, verweigert geschlossenen Monat, Wiederholungsschutz, sSet state:azkeinstellungen-Liste anfügen, logEreignis azk_einstellung_gesetzt, Glocke ma:<ziel> außer Standard; zuruecknehmen: Grund Pflicht, Monatssperre (Monatsentscheid nach eigenem Monat), Markierung, logEreignis, Glocke; menschliche Geste des Lohn-Profils."
+     "setzen: prüft, verweigert geschlossenen Monat, Wiederholungsschutz, sSet state:azkeinstellungen-Liste anfügen, logEreignis azk_einstellung_gesetzt, Glocke ma:<ziel> außer Standard; zuruecknehmen: Grund Pflicht, Monatssperre (Monatsentscheid nach eigenem Monat), Markierung, logEreignis, Glocke; menschliche Geste des Lohn-Profils. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      140,
