@@ -6,6 +6,7 @@ La branche contient la production du moment (`git merge` de la dernière version
 Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) ou — | clé et valeur, ou —`
 
 ## À poser
+- **ORDRE DU CHEF, seul, en premier** : 4ac801dc98e0f389df4b1c791e921fb7f823e78a | c4/josan-ordre-vor-frage-1224 (sur c4/zug11-stand-1329, 80dd03f9558) | Josan : un ordre du catalogue n'est plus lu comme une question ; « Öffne … » ouvre l'écran tout de suite et dit son nom, sans « Ja » ni mot interne ; « Nimm den letzten Vorschlag zurück » répond toujours | — | — (josan:zwilling_eins_1223, déjà allumée)
 
 - **DEVANT TOUT (h198)** : 369099f699fc31fe4d96a537b5e76346541ae8a5 | c4/h110-ln-uhrzeit-plan-1224 (production h176 réunie, remplace 69aebacb263 et 6bb58787d4c) | LN préparés d'Offenbach : « Uhrzeit aus dem Wochenplan · Übernehmen » sur la carte et dans le LN, avec « Rückgängig » ; « Plan seither geändert », ligne par ligne ; « Kommen noch » rouvert | — | —
 - **ORDRE DU CHEF** : e4b06f789d21cd927fbfa733657ea3f678957bf7 | c4/bureau-tete-c-1224 (h195, sur h176 ; remplace 155e0d809b7, 953a83997fc, 4fe5c742190, 3f80f62895e, f5afe7c26bf, 2caac606744 et c597a0bc2b8) | Bureau sans boîtes : les listes sont entières, « Zurücksetzen » et « Nachfassen » avant l'information, Zwilling-Steuerung avec ses onglets, Finanzen avec la carte en haut, Fristketten de la Lage entières | aucune clé, aucune migration | environ 18 500 essais verts, un rouge déjà en production (ma-optionen-1219) ; hauteurs comparées au 22.12. à 1440 et 360
