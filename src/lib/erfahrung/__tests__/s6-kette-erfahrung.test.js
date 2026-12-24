@@ -407,7 +407,8 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
     expect(einsQ("eins.js")).not.toMatch(/lehrenRepository|import\(/);
     expect([...new Set([...einsQ("lesen.js").matchAll(/lehrenRepository\s*\.\s*(\w+)/g)].map((m) => m[1]))], "le lecteur : la lecture, clore, rouvrir — jamais écrire une leçon")
       .toEqual(["liste", "lehreSchliessen", "lehreWiederoeffnen"]);
-    expect(einsQ("lesen.js") + einsQ("eins.js")).not.toMatch(/planungRepository|lohnRepository|abschlussRepository|setSchreibRechte|darfEingeplantWerden/);
+    expect(einsQ("lesen.js") + einsQ("eins.js")).not.toMatch(/lohnRepository|abschlussRepository|setSchreibRechte|darfEingeplantWerden|writeWeek/);
+    expect([...new Set([...einsQ("lesen.js").matchAll(/planungRepository\s*\.\s*(\w+)/g)].map((m) => m[1]))], "du plan, le lecteur ne fait que RELIRE une semaine (prévu → réel)").toEqual(["readWeek"]);
     const heute = readFileSync(join(SRC, "modules", "assistent", "components", "HeuteListe.jsx"), "utf8");
     expect([...heute.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)), "« Heute » n'a que les fonctions pures de la Lage et le nom de son cache")
       .toEqual(["lektionenFuerLage", "baustellenDerWoche", "LEHREN_QK"]);

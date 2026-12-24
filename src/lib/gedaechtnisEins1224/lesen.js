@@ -9,7 +9,6 @@
 import { einGedaechtnisAn, gedaechtnisEins } from "./eins.js";
 
 export const FRISCH_MS = 60000;
-const nie = () => undefined;
 
 const PORTEN = {
   wer: () => { try { return window.storage.kontoId() || null; } catch { return null; } },
@@ -23,7 +22,15 @@ const PORTEN = {
     return STADT.holen(profil);
   },
   wily: (profil) => import("../../modules/assistent/lernenRepository.js").then((m) => m.lernenLesen(profil)),
-  plan: nie,   // lot 6 : prévu → réel
+  /** Lot 6, prévu → réel : la trace des plans pris par « Ja » (Verlauf), comparée aux semaines relues. Aucune table. */
+  async plan() {
+    const [I, V, G, R] = await Promise.all([import("../../modules/zielPlan1224/planIst.js"), import("../verlaufTabelle.js"), import("../verlaufGanzAus.js"), import("../../data/repositories/planung.js")]);
+    if (G.verlaufGanzAus()) return null;
+    const jetzt = Date.now(), r = await V.tabelleGezielt({ aktionen: [...I.PLAN_IST_AKTIONEN], von: new Date(jetzt - I.PLAN_IST_WOCHEN * 7 * 864e5).toISOString() });
+    const plaene = I.zielPlaeneAus(r.eintraege) || [], wochen = new Map();
+    await Promise.all([...new Set(plaene.filter((p) => !p.zurueck).map((p) => p.woche))].map(async (tag) => { try { wochen.set(tag, await R.planungRepository.readWeek(tag, { basis: false })); } catch { wochen.set(tag, null); } }));
+    return I.planIstAus(r.eintraege, wochen, { heute: new Date(jetzt).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }) });
+  },
   async darfKorrigieren(drole) { const R = await import("../roles.js"); return R.darfSchreiben("erfahrung", drole, R.schreibRechteAktuell()); },
   lehreSchliessen: (a) => import("../erfahrung/repository.js").then((m) => m.lehrenRepository.lehreSchliessen(a)),
   lehreOeffnen: (a) => import("../erfahrung/repository.js").then((m) => m.lehrenRepository.lehreWiederoeffnen(a)),

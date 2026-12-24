@@ -96,7 +96,7 @@ function ausWily(stand) {
 function ausPlan(liste) {
   return L(liste).filter((x) => x && txt(x.id) && txt(x.text)).map((x) => ({
     id: "plan:" + txt(x.id), quelle: "plan", text: punkt(x.text), wo: "Plan", gilt: txt(x.gilt) || null, seit: tagDe(x.seit), von: null,
-    stand: txt(x.stand) || "gemessen", zaehlt: true, beleg: txt(x.beleg) || null, korrektur: null,
+    stand: txt(x.stand) || "gemessen", zaehlt: x.zaehlt !== false, beleg: txt(x.beleg) || null, korrektur: null,
   }));
 }
 

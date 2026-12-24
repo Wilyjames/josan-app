@@ -17,11 +17,15 @@ Corriger passe par les portes qui existent : une Lehre se clôt ou se rouvre ave
 
 Lot 7 : la page calme « Das habe ich gelernt » (`src/modules/gedaechtnisEins1224/Gelernt1224.jsx`) : le nombre, la phrase, les lignes par source. Une seule action par ligne et seulement pour qui a le droit : « Stimmt nicht mehr » (clore une Lehre, motif obligatoire), « Gilt wieder », « Zurücksetzen ». Images : `docs/captures/ein-gedaechtnis-1224/`.
 
+Lot 6 : prévu → réel, sans table. Le « Ja » de « Ein Ziel, drei Pläne » laisse au Verlauf ce qu'il a prévu (par jour, des identifiants, aucun nom). `zielPlan1224/planIst.js` compare cette trace à la semaine relue : « Baustelle X, KW 2, Plan B: 13 von 15 geplanten Einsätzen blieben wie geplant, 2 wurden umbesetzt oder gestrichen », avec ce qui est abgerechnet. Un jour pas encore passé ne compte pas ; un plan repris par « Rückgängig » est dit. Ces lignes entrent dans la même liste (source « Geplant und wirklich gelaufen »).
+
 ## Ce qui ne change pas
 
 Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La page n'est pas encore montée dans Wily, Smart et la ville (à faire avec JUMEAU-1 et S2).
 
 ## Essais
+
+`src/modules/zielPlan1224/__tests__/plan-ist-1224.test.js` : avant, pendant, après la semaine ; repris ; semaine pas lue ; aucune personne dans la phrase.
 
 `src/modules/gedaechtnisEins1224/__tests__/gelernt-1224-chromium.test.js` : 1440 et 390, clair et sombre ; le nombre de la tête = les lignes comptées ; corriger puis relire ; sans droit, sans la ville, la ville qui tombe.
 
