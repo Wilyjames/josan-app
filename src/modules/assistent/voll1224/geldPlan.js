@@ -16,7 +16,8 @@ export async function planLage(tag, nur = null) {
   const [week, wa, sdRoh, hinweise, conf, conf2, antraege, akten] = await Promise.all([planungRepository.readWeek(tag, { basis: false }).catch(() => null), stand("state:wa", {}), stand("app:stammdaten"), stand("state:hinweise", {}), stand("state:conf", {}), stand("state:conf2", {}), stand("state:antraege", []), stand("state:verwaltung", {})]);
   if (!week || !Array.isArray(week.blocks) || !wa || !sdRoh || !hinweise || !conf || !conf2 || !antraege || !akten) return null;
   const stammdaten = normSd(sdRoh); const [weg, nein2] = await Promise.all([S.abwesenheitsLeser({ monday: week.monday }), S.abgelehntLeser({ week })]);
-  const alle = S.planSendenEinsaetze(week).filter((e) => !nur || (e.maId ? txt(e.maId) === nur.maId : txt(e.name).toLowerCase() === nur.name.toLowerCase()));
+  const ist = (p, e) => (e.maId ? txt(e.maId) === p.maId : txt(e.name).toLowerCase() === p.name.toLowerCase());
+  const alle = S.planSendenEinsaetze(week).filter((e) => !nur || (nur.viele || [nur]).some((p) => ist(p, e)));   // `viele` : genau diese Personen (Knopf im Zwilling)
   const eins = alle.filter((e) => !weg(e) && !nein2(e)); const lage = S.planSendenLage({ week, waState: wa, stammdaten, eins });
   return { week, wa, stammdaten, hinweise, eins, lage, abwesend: [...new Set(alle.filter((e) => !eins.includes(e)).map((e) => txt(e.name)))].filter((n) => !lage.alle.includes(n)), stempel: abdruck(eins, lage.zuSenden) };
 }

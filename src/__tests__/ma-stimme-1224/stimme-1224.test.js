@@ -35,3 +35,8 @@ it("welche Schutzkleidung brauche ich : die Liste der Schicht ; « ich brauche e
   for (const [q, de] of [["what safety gear do i need tomorrow", "Welche PSA brauche ich morgen?"], ["hangi iş kıyafeti lazım", "Welche PSA brauche ich?"], ["quels vêtements de sécurité il me faut", "Welche PSA brauche ich?"]]) { expect([q, maStimme(q)]).toEqual([q, de]); expect(lauf(q).ziel).toBe("ma-f29"); }
   for (const q of ["i need a helmet", "ich brauche helm", "j'ai besoin d'un casque"]) expect(maStimme(q) || "").not.toMatch(/Welche PSA/u);
 });
+
+it("Z0, Prüfung 24.12. : das Ende der Krankheit geht nie verloren, die Karte nimmt sonst nur heute", () => {
+  for (const [q, s] of [["noch krank, doktor sagt bis dreißig dezember", "Ich bin krank bis 30.12."], ["bin noch krank bis 30.12.", "Ich bin krank bis 30.12."], ["krankschein foto hier bis 30 dezember", "Ich bin krank bis 30.12."], ["krank bis zum dritten januar", "Ich bin krank bis 3.1."], ["ich krank bis montag", "Ich bin krank bis Montag"], ["bin noch krank bis freitag", "Ich bin krank bis Freitag"], ["ich krank", "Ich bin krank"]]) expect(maStimme(q), q).toBe(s);
+  expect(String(maStimme("bin ich noch krank bis 30.12.?"))).not.toMatch(/^Ich bin krank bis/u);
+});

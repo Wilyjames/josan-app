@@ -439,7 +439,7 @@ describe("T2 · lot 10 · « An die Einsatzleitung geben » : le profil qui n'é
     const { sicht } = teile(), z = (p) => renderToStaticMarkup(h(FolgenZeile, { sicht, geste: "fahrzeug_aus", onAuf: () => {}, ...p }));
     expect(z({ onWeiter: () => {} })).toContain(">An die Einsatzleitung geben</button>");
     expect(z({ onWeiter: () => {}, onNehmen: () => {} })).not.toContain("folgen-weitergeben");
-    expect(z({ onWeiter: () => {}, weiter: "gegeben" })).toMatch(/data-geste="folgen-weitergeben" disabled="" title="Liegt schon bei der Einsatzleitung.">Bei der Einsatzleitung/);
+    expect(z({ onWeiter: () => {}, weiter: "gegeben" })).toMatch(/data-geste="folgen-weitergeben" disabled="" title="Liegt schon bei der Einsatzleitung\.">Bei der Einsatzleitung/);
     expect(z({})).not.toContain("folgen-weitergeben");
   });
   it("la Frist : demandée seulement quand la règle des Aufgaben l'exige, saisie par la personne, jamais déduite", async () => {

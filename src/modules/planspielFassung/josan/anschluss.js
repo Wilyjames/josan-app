@@ -15,7 +15,9 @@ import { harmlos } from "../host/harmlos.js";
 import { startFrageLegen } from "../../assistent/startFrage.js";
 import { adresseBauen } from "../../../lib/navigation/adresse.js";
 import { zwillingEinsAn } from "./schalter.js";
-import { fallAus, fallLegen, zielSehen, zielErledigt, ZIEL_ART, ZIEL_DA } from "./post.js";
+import { auftragLegen } from "../../assistent/auftragPost.js";
+import { loesungAn } from "../../../lib/assistent/wissen/fragen/loesungSchalter1224.js";
+import { vorschlagNehmen, fallAus, fallLegen, zielSehen, zielErledigt, ZIEL_ART, ZIEL_DA } from "./post.js";
 
 export const JOSAN_FRAGE = "josan-frage";
 export const JOSAN_ANTWORT = "josan-antwort";
@@ -29,13 +31,13 @@ export function frageAus(d) {
 }
 
 /** Ouvre l'assistant de l'app, la phrase dans son champ. false : rien n'est ouvert et rien ne reste déposé. */
-export function assistentOeffnen(text, fenster) {
-  if (!startFrageLegen(text)) return false;
+export function assistentOeffnen(text, fenster, legen = startFrageLegen) {
+  if (!legen(text)) return false;
   try {
     fenster.history.pushState(fenster.history.state, "", adresseBauen({ view: "assistent" }));
     fenster.dispatchEvent(new fenster.PopStateEvent("popstate", { state: null }));
     return true;
-  } catch { startFrageLegen(""); return false; }
+  } catch { legen(""); return false; }
 }
 
 /** Écoute la page. Seuls comptent un message de NOTRE origine et venu de NOTRE iframe. Rend la fonction qui arrête l'écoute. */
@@ -50,7 +52,7 @@ export function josanAnschliessen({ rahmen, fenster = window, oeffnen = assisten
     if (e.origin === fenster.location.origin && e.data && (e.data.art === ZIEL_DA || e.data.art === "gezeigt")) { if (einsAn()) zielHoeren(e); return; }
     if (e.origin !== fenster.location.origin || !e.data || e.data.art !== JOSAN_FRAGE) return;
     const seite = rahmen(); if (!seite || e.source !== seite) return;
-    const text = frageAus(e.data), ok = !!text && oeffnen(text, fenster) === true; if (ok && einsAn()) fallLegen(fallAus(e.data));
+    const text = frageAus(e.data), auftrag = text && loesungAn() ? vorschlagNehmen(text) : "", ok = !!text && (auftrag ? oeffnen(auftrag, fenster, (satz) => auftragLegen({ satz })) : oeffnen(text, fenster)) === true; if (ok && einsAn()) fallLegen(fallAus(e.data));
     try { seite.postMessage(harmlos({ art: JOSAN_ANTWORT, nr: e.data.nr, ok, ...(ok ? {} : { grund: text ? "nicht_geoeffnet" : "frage_ungueltig" }) }), fenster.location.origin); } catch { /* la page est déjà partie */ }
   };
   fenster.addEventListener("message", hoeren);

@@ -309,3 +309,23 @@ describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () 
     expect(await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B - h })).toEqual({ ketteId: "k-77" });
   });
 });
+
+// Lot 6f (MA-TELEFON, ordre du Chef de 23:08) : le bouton doré nomme la personne et agit ; « Ansehen » passe en second.
+describe("la carte « Ersatz jetzt entscheiden » agit elle-même", () => {
+  const x = { key: "person:p1", wer: "Person eins", satz: "Die Schicht beginnt heute.", ersatz: ["Person zwei springt ein · Ort, 07–15 Uhr"], ersatzName: "Person zwei", panne: {}, eilt: [{ ctx: { n: 1 } }, { ctx: { n: 2 } }] }, los = () => {};
+  const bild = (o) => renderToStaticMarkup(<ErsatzEiltBild liste={[x]} onPlan={los} onTun={los} onZurueck={los} onSenden={los} {...o} />);
+  it("le bouton doré nomme la personne ; plusieurs remplaçants : « Ersatz einsetzen » ; aucun nom connu : seulement « Ansehen »", () => {
+    expect(bild()).toMatch(/btn-prim"[^>]*ersatz-eilt-einsetzen"[^>]*>Person zwei einsetzen</); expect(bild()).toMatch(/btn-ghost"[^>]*ersatz-eilt-uebernehmen/); expect(bild({ liste: [{ ...x, ersatzName: "" }] })).toContain("Ersatz einsetzen"); expect(bild({ liste: [{ ...x, ersatz: [] }] })).not.toContain("ersatz-eilt-einsetzen");
+  });
+  it("fait : la carte le dit, avec « Rückgängig », même si la liste ne l'a plus ; repris : la carte à décider revient", () => {
+    const g = bild({ liste: [], lauf: { [x.key]: { stand: "getan", x } } }); expect(g).toContain("Ersatz eingesetzt"); expect(g).toContain("Rückgängig"); expect(g).toContain("Noch weiß es niemand"); expect(g).not.toContain("Person zwei einsetzen");
+    const z = bild({ liste: [], lauf: { [x.key]: { stand: "zurueck", x } } }); expect(z).toContain("Zurückgenommen."); expect(z).toContain("Person zwei einsetzen"); expect(bild({ lauf: { [x.key]: { stand: "laeuft", x } } })).toMatch(/disabled=""[^>]*>Wird eingesetzt/);
+  });
+  it("chaque Schicht une fois ; au premier refus on s'arrête, on dit combien ; le retour défait tout, le dernier d'abord", async () => {
+    const { eiltEinsetzen, eiltZuruecknehmen } = await import("../eiltTun.js"), rufe = [], tun = async (c, o) => { rufe.push([c.n, o.jetzt]); return { ketteId: `k${c.n}` }; };
+    const r = await eiltEinsetzen(x, { tun }); expect(rufe).toEqual([[1, 0], [2, 0]]); expect(r.erg.map((e) => e.ergebnis.ketteId)).toEqual(["k1", "k2"]); expect(r.fehler).toBe("");
+    const nein = async (c) => { if (c.n === 2) throw Object.assign(new Error("Nichts geschrieben: Grund."), { sagbar: true }); return { ketteId: "k1" }; }; expect((await eiltEinsetzen(x, { tun: nein })).fehler).toBe("Nur 1 von 2 Schichten sind besetzt. Nichts geschrieben: Grund.");
+    const zu = []; expect(await eiltZuruecknehmen(r.erg, { zurueck: async (c) => { zu.push(c.n); } })).toEqual({ rest: [], fehler: "" }); expect(zu).toEqual([2, 1]);
+    const h = await eiltZuruecknehmen(r.erg, { zurueck: async (c) => { if (c.n === 1) throw new Error("x"); } }); expect(h.rest).toHaveLength(1); expect(h.fehler).toBeTruthy();
+  });
+});

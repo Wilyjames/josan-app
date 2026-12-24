@@ -64,6 +64,8 @@ export function ausfuehrungsZustand(d) {
   return r(AUS_AUFTRAG[a.status], (AUS_AUFTRAG[a.status] === "wartet" && a.darf_entscheiden === false && a.entscheidet) || GRUND_TEXT[a.status] || "", a.status);   // zwilling:ja_nur_zustaendige_1223 : statt « dein Ja » der Satz, wer entscheidet
 }
 
+const rueckGeht = (g, a) => !!g && typeof g.rueckgaengig === "function" && (typeof g.rueckGeht !== "function" || g.rueckGeht((a && a.ergebnis) || {}) === true);   // JUMEAU-2 24.12 : wie gesten.js rueckMoeglich (hier ohne Import)
+
 /**
  * Les gestes permis sur un dossier (dans l'ordre d'affichage).
  * @param geste le geste de la Vernetzung (gesten.js gesteVon) ou null
@@ -76,7 +78,7 @@ export function erlaubteAktionen(d, geste = null) {
   if (s === "wartet_ja") return ["ja", "nein"];
   if (s === "einspruch_frist") return ["einspruch"];
   if (s === "vorschlag") return ["verwerfen"];
-  if (s === "ausgefuehrt") return geste && typeof geste.rueckgaengig === "function" ? ["rueckgaengig"] : [];
+  if (s === "ausgefuehrt") return rueckGeht(geste, d.auftrag) ? ["rueckgaengig"] : [];
   if (z.zustand === "abgelehnt") return ["neu_entscheiden"];
   return [];
 }
@@ -87,7 +89,7 @@ export function erlaubteAktionen(d, geste = null) {
  * @returns {{ moeglich: boolean, stelltHer: string, bleibt: string }}
  */
 export function rueckgaengigSatz(d, geste = null) {
-  const ok = ausfuehrungsZustand(d).auftragStatus === "ausgefuehrt" && !!geste && typeof geste.rueckgaengig === "function";
+  const ok = ausfuehrungsZustand(d).auftragStatus === "ausgefuehrt" && rueckGeht(geste, d.auftrag);
   if (!ok) return { moeglich: false, stelltHer: "", bleibt: "" };
   return { moeglich: true, stelltHer: `Nimmt zurück: ${geste.text}`, bleibt: "nicht gelesen" };
 }

@@ -31,7 +31,7 @@ Modules : `src/lib/nachsendenDoppelt1224.js` (annoncé à `storage.js` par `src/
 
 - Leistungsnachweis : par Schicht, la pièce entière. Avant, celui envoyé sans réseau du premier téléphone remplaçait sans un mot celui du second, pourtant plus récent. Maintenant le plus récent vaut, l'autre est tracé, et la barre dit la même phrase. Accepté par le bureau entre-temps : il reste. Refusé par le bureau : le refus visait l'ancien, le nouveau part. Autre Baustelle sous le même numéro : une personne tranche.
 
-- Un « Ja » donné à Wily sans réseau (app du Mitarbeiter) : avant, rien ne partait et il fallait redire oui. Maintenant l'ordre attend sur le téléphone, la carte dit « wartet auf Netz », et il part seul au retour du réseau, sur tous les onglets et même si l'app a été fermée. Le même jeton est gardé : le serveur ne le prend qu'une fois. Un refus du serveur se dit avec son motif. Pas pour le Tankbeleg (il faut choisir une photo). Module : `src/modules/assistent/jaWarten1224.js`, essai `src/__tests__/wily-ja-ohne-netz-1224.test.js`.
+- Un « Ja » donné à Wily sans réseau (app du Mitarbeiter) : avant, rien ne partait et il fallait redire oui. Maintenant l'ordre attend sur le téléphone, la carte dit « wartet auf Netz », et il part seul au retour du réseau, sur tous les onglets et même si l'app a été fermée. Le même jeton est gardé : le serveur ne le prend qu'une fois. Un refus du serveur se dit avec son motif. Un ordre avec photo (Krankenschein, Tankbeleg, Notfall-Tankung, Rückgabe) la fait choisir au « Ja » ; elle attend avec les fichiers et part avec l'ordre. Module : `src/modules/assistent/jaWarten1224.js`, essai `src/__tests__/wily-ja-ohne-netz-1224.test.js`.
 
 ## Toujours (sans la clé)
 

@@ -193,6 +193,13 @@ describe("⑤ la mémoire de la session", () => {
     uhr = 1000; expect(nochGueltig(s.stand().teile, { plan: "p1", jetzt: uhr })).toEqual({}); await s.holen(O()); expect(t.n).toBe(2);
     await s.holen(O()); expect(t.n).toBe(2); expect(naechsteFrist(s.stand().teile)).toBe(null);   // plus rien n'est annoncé : aucune boucle
   });
+  it("la fenêtre du Wochenplan demande le plan seul : une fois tant qu'il vaut ; le reste est dit manquant, donc ailleurs aucun nombre ; l'onglet le complète sans refaire le plan", async () => {
+    uhr = 0; let gefolgt = 0; const p = teil("plan", { vomPlan: true }), b = teil("bericht"), e = { id: "entscheidungen", an: () => true, folgen: async () => { gefolgt += 1; return () => {}; } }, s = smartStandNeu({ teile: [b, p], lebende: [e], uhr: jetzt }); halte = s.abonnieren(() => {});
+    const N = (mehr) => O({ nur: ["plan"], frisch: STILL_MS, ...mehr }); await s.holen(N()); await s.holen(N()); expect([p.n, b.n, gefolgt]).toEqual([1, 0, 0]);
+    expect(s.stand().teile).toMatchObject({ plan: { stand: "da" }, bericht: { stand: "laedt" }, entscheidungen: { stand: "laedt" } }); expect(nochGueltig(s.stand().teile, { plan: "p1", jetzt: 0 })).toEqual({});
+    await s.holen(O()); await null; expect([p.n, b.n, gefolgt]).toEqual([1, 1, 1]);
+    uhr = RUHE_MS; const lauf = s.holen(N({ plan: "p2" })); expect(s.stand().teile.plan).toMatchObject({ stand: "laedt", wert: null }); await lauf; expect([p.n, b.n]).toEqual([2, 1]);
+  });
   it("un autre compte n'hérite de rien, même si l'ancien calcul finit après", async () => {
     let los; const warte = new Promise((ok) => { los = ok; }), t = teil("plan", { async holen({ wer }) { if (wer === "a") await warte; return { wer }; } }), s = smartStandNeu({ teile: [t], lebende: [], uhr: jetzt });
     const eins = s.holen(O()); s.holen(O({ wer: "b" })); expect(s.stand().wer).toBe("b"); los(); await eins; expect(s.stand().teile.plan.wert).toEqual({ wer: "b" });

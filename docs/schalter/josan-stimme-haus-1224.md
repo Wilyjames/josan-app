@@ -14,7 +14,9 @@
 
 Les noms sont seulement ceux que l'écran de cette personne montre déjà ; un Mitarbeiter n'en a aucun. Rien ne sort de l'appareil. Si la réécoute échoue ou tarde, la première phrase part. Rien ne s'exécute sans le « Ja ». Avec `josan:stimme_zweit_1224`, le gros écouteur du bureau ne sert plus que pour les phrases longues d'un sujet étranger.
 
-**Un mot entendu sûrement ne se remplace jamais** (sauf par un nom de la maison qui sonne pareil) : « mein Helm » reste « mein Helm ».
+**Un mot entendu sûrement ne se remplace jamais** (sauf par un nom de la maison qui sonne pareil) : « mein Helm » reste « mein Helm ». Et un mot hésitant n'est remplacé que si le nouveau se lit ainsi, trois mots de suite, dans une phrase de la maison.
+
+Sur 120 phrases jamais vues (examen de Z0, écrites par d'autres ; dites deux fois, propre et avec bruit ; texte seul) : mots faux 572 → 511 sur 2 112, phrases abîmées 2 sur 240. Sur les 120 phrases courantes de S5 : textes exacts 130 → 197 sur 240 (certaines ont servi ensuite au réglage).
 
 Le micro passe par le fil audio du navigateur (`public/stimme/mikro-1.js`) : un écran qui se fige un instant ne perd plus de son. L'écoute s'ouvre dès que le micro est permis, avant même la vérification des fichiers. Une phrase que le moteur ne ferme jamais part au bout de 7 s sans nouveau mot (aussi sans cette clé) ; avant, « Ich höre zu … » pouvait rester affiché.
 

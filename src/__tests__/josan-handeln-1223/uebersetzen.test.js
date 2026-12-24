@@ -46,7 +46,7 @@ describe("la carte", () => {
   });
   it("sans texte la carte demande ; sans personne, la traduction seule", async () => { n = 0; expect((await karte("Übersetz das für eine Person.")).pruefungen.at(-1).text).toContain("Für wen"); expect(n).toBe(0); const b = await karte("Übersetze ins Polnische: Guten Morgen".replace("ins", "auf").replace("Polnische", "Polnisch")); expect(b.antwort.saetze[0].text).toContain("[pl] Guten Morgen"); });
   it("pas mon domaine : qui le fait, et la tâche toute prête", async () => {
-    const b = await karte("Schreib eine Lektion für eine Baustelle.", { drole: "qm" }); expect(b.pruefungen.at(-1).text).toContain("nicht zu deinem Bereich"); expect(b.antwort.saetze[1].text).toContain("Das macht die Teamleitung"); const f = b.antwort.vorschlaege[0].frage; expect(f).toBe("Weise der Teamleitung eine Aufgabe zu: Schreib eine Lektion für eine Baustelle, bis 26.12.2026"); expect((await karte(f, { drole: "qm" })).buero.id).toBe("aufgabe");
+    const b = await karte("Schreib eine Lektion für eine Baustelle.", { drole: "qm" }); expect(b.pruefungen.at(-1).text).toContain("nicht zu deinem Bereich"); expect(b.antwort.saetze[1].text).toContain("Das macht die Teamleitung"); const f = b.antwort.vorschlaege[0].frage; expect(f).toBe("Frag die Teamleitung: Könnt ihr das bitte übernehmen? Schreib eine Lektion für eine Baustelle"); expect((await karte(f, { drole: "qm" })).buero.id).toBe("fragen");
     expect(werMacht({ ansichten: ["lohnmonat"], recht: ["abschluss"] }, "fuhrpark")).toEqual(["lohn"]);
   });
 });

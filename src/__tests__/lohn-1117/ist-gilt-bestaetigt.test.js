@@ -138,6 +138,6 @@ describe("Istzeit libérée = Schicht confirmée (« nur bestätigt »)", () => 
   });
   it("les cinq portes qui fabriquent la carte sont câblées", () => {
     for (const f of ["modules/lohn/lohnMonatQuelle.js", "modules/lohn/bueroEinsaetze.js", "modules/statistik/lohnPforte.js", "modules/lohn/lnAbgleichVergleich.js", "modules/dokumentation/repository.js"])
-      expect(quelle(f), f).toMatch(/statusMapMitIst\(statusMapAlle\(/);
+      expect(quelle(f), f).toMatch(/statusMapMitIst\(statusMapOhneAbwesende\(statusMapAlle\(/);
   });
 });
