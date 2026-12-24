@@ -12,6 +12,11 @@
 // ============================================================
 export const FELDER = ["id", "am", "baustelle", "hergang", "koerperteil", "zeuge", "ersteHilfe", "arbeitsunfaehig", "fotoDatei"];
 const SCHLUESSEL = (uid) => "josan:arbeitsunfall:warten:" + uid;
+/** MA-TELEFON 24.12 : la file a changé (components/UnfallAbgelehntHinweis.jsx la relit). */
+export const UNFALL_LISTE_EREIGNIS = "josan:unfall-warteliste";
+const sagen = () => { try { globalThis.window?.dispatchEvent?.(new Event(UNFALL_LISTE_EREIGNIS)); } catch { /* sans fenêtre */ } };
+/** Une déclaration attend-elle sur cet appareil, quel que soit le compte ? (Dit seulement s'il faut aller lire.) */
+export function unfallLiegtHier() { const l = lager(); try { return !!l && Array.from({ length: l.length }, (_, i) => String(l.key(i))).some((k) => k.startsWith(SCHLUESSEL(""))); } catch { return false; } }
 
 let lagerBanc = null;
 export function _lagerSetzen(l) { lagerBanc = l || null; }
@@ -32,7 +37,7 @@ export function wartende(uid) {
 }
 function schreiben(uid, liste) {
   const l = lager(); if (!uid || !l) return false;
-  try { if (liste.length) l.setItem(SCHLUESSEL(uid), JSON.stringify(liste)); else l.removeItem(SCHLUESSEL(uid)); return true; } catch { return false; }
+  try { if (liste.length) l.setItem(SCHLUESSEL(uid), JSON.stringify(liste)); else l.removeItem(SCHLUESSEL(uid)); sagen(); return true; } catch { return false; }
 }
 
 /** Pose une déclaration en attente (même id = remplacée, jamais doublée). Rend false si l'appareil ne peut rien garder. */
