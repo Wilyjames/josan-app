@@ -32,7 +32,7 @@ const GUT = new Set(["ok", "info"]);
  * @param fuehrerschein undefined | { status: fehlt|abgelaufen|laeuft_ab|gueltig, tage? }
  * @param unterkunft    undefined | null | { name, bis: ISO }
  * @param material      undefined | [{ name, menge? }]                              (le matériel de cette Schicht)
- * @param dokumente     { nichtZuSehen?: true (une de ses lectures manque), unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt: true | false | undefined (pas encore lu : aucune conséquence promise) }] }
+ * @param dokumente     { standVon?: « Stand von heute 07:10 » (vient de la copie de l'appareil), nichtZuSehen?: true (une de ses lectures manque), unterschreiben: n|undefined, aushaenge: n|undefined, ablauf: undefined | [{ name, bis: ISO, schichtTage: [ISO], sperrt: true | false | undefined (pas encore lu : aucune conséquence promise) }] }
  * @param heute         ISO du jour (Berlin) : une pièce déjà échue se dit « ist … abgelaufen »
  * @returns { tag, bereit, titel, glieder: [{ id, wort, wert, stand, hinweis? }] }
  *          stand ∈ ok | info | offen | warn | gefahr | ungemessen
@@ -119,10 +119,10 @@ export function maKette({ schicht, fahrt, fahrzeug, fuehrerschein, unterkunft, m
   if (d.aushaenge > 0) { teile.push(plural(d.aushaenge, "Aushang zu lesen", "Aushänge zu lesen")); if (dStand === "ok") dStand = "offen"; }
   const unbekannt = d.nichtZuSehen === true || ablauf === undefined || d.unterschreiben === undefined || d.aushaenge === undefined;
   if (!teile.length && unbekannt) glieder.push({ id: "dokumente", wort: "Dokumente", wert: d.nichtZuSehen ? DOKUMENTE_NICHT_ZU_SEHEN : NICHT_BEKANNT, stand: "ungemessen" });
-  else glieder.push({ id: "dokumente", wort: "Dokumente", wert: teile.length ? teile.join(" · ") : "Alles erledigt", stand: dStand, ...(dAktion ? { aktion: dAktion } : {}) });
+  else glieder.push({ id: "dokumente", wort: "Dokumente", wert: [teile.length ? teile.join(" · ") : "Alles erledigt", d.standVon].filter(Boolean).join(" · "), stand: dStand, ...(dAktion ? { aktion: dAktion } : {}) });
 
   const bereit = glieder.every((g) => GUT.has(g.stand));
-  const titel = bereit ? (schicht ? `Alles bereit für ${tag}` : "Alles erledigt") : (schicht ? `Dein Stand für ${tag}` : "Dein Stand");
+  const titel = bereit ? (schicht ? `Alles bereit für ${tag}` : "Alles erledigt") + (d.standVon ? ` · Dokumente: ${d.standVon}` : "") : (schicht ? `Dein Stand für ${tag}` : "Dein Stand");
   return { tag, bereit, titel, glieder };
 }
 
