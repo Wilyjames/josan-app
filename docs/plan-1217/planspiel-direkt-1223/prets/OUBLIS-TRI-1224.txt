@@ -107,7 +107,7 @@ planspiel:rechte_pult_1223|attend le Chef : change qui règle dans la ville
 pose:c2_draehte_ja_1221|pas un interrupteur
 projekte:nachtrag_teilbetrag_1204|une fiche seule, plus rien ne lit la clé
 ressourcen:platz_1223|éteinte à 09:21 ; « Einstellungen — Verbrauch » resterait comme le 22.12.
-seite:ein_block_1224|interdit : éteinte sur ordre du Chef (08:10, « tu tranches »), bloc unique refusé ce matin-là
+seite:ein_block_1224|éteinte le 24.12. à 08:10 sur décision (le Chef : « tu tranches ») ; ne pas rallumer sans lui
 verlauf:personendaten_ohne_wert_1223|attend le Chef (données de personnes) ; à l'essai en staging
 vernetzung:wirkung_lohn_1217|les niveaux sont posés par l'administrateur dans l'app, pas en base
 zwilling:entscheidungen_einsatzleitung_1223|attend le Chef : élargit ce qu'un profil voit
