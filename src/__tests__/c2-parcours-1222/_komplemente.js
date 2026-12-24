@@ -1026,6 +1026,10 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // 24.12 (train 36) : une cible exacte passe par oeffneZiel ; deux ancres du Kraftstoff
+  Object.freeze(["ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){oeffneZiel({...ziel,genau:false,view:v});return true;}/* FONCTIONS-1 24.12 : une cible exacte (la personne, la Schicht) passe par la porte qui sait la poser */if(", ""]),
+  Object.freeze(["data-anker=\"kraftstoff.auswertung\" ", ""]),
+  Object.freeze(["data-anker=\"kraftstoff.verlauf\" ", ""]),
   // 24.12 (beb5abd63c0, 0a96b9aa34c) : les ordres du Mitarbeiter à Wily, et un « Ja » donné sans réseau part seul
   Object.freeze(["JaWarten=faul(()=>import(\"../modules/assistent/components/JaWarten1224.jsx\")); const ", ""]),
   Object.freeze(["!nurLesen&&<JaWarten name={name} toast={toast} tueren={{maKern:{name,me,nurLesen,data,submit,mutiereAnwesen,setIst,setConf,setMsgs:setMsgsSicht,material:maMat}}}/>}{/* MA-3 24.12 : un « Ja » donné sans réseau part seul, sur tous les onglets */}{", ""]),
