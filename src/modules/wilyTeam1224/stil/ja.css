@@ -9,7 +9,7 @@
 
 /* le titre : le message lui-même quand il y en a un ; sinon le nom de l'ordre (« Krankmeldung ») */
 #wily-faden section.jab .jab-t{order:-2;margin:.75rem 0 0;font-size:var(--wtm-20);font-weight:600;line-height:1.32;letter-spacing:-.028em;color:#fbf8ef;font-variant-numeric:lining-nums;text-wrap:balance}
-#wily-faden section.jab[data-wort] .jab-t{order:-3;grid-column:2;grid-row:1;align-self:center;justify-self:end;margin:0;overflow:hidden;font-size:var(--wtm-12);font-weight:400;line-height:1.4;letter-spacing:0;color:#9fadc0;text-align:right;text-overflow:ellipsis;white-space:nowrap}
+#wily-faden section.jab[data-wort] .jab-t{order:-3;grid-column:2;grid-row:1;align-self:center;justify-self:end;margin:0;font-size:var(--wtm-12);font-weight:400;line-height:1.4;letter-spacing:0;color:#9fadc0;text-align:right;overflow-wrap:break-word}
 
 /* « Schon erledigt, nichts mehr zu tun », « Noch nicht gesendet. Drück auf „Ja“. » : une phrase longue, elle prend la ligne entière */
 #wily-faden section.jab[data-wort][data-breit] .jab-t{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
@@ -51,22 +51,30 @@
 #wily-faden section.jab [data-pruefung]:is([data-stand="warn"],[data-stand="offen"])::before{background:#f0b95c}
 #wily-faden section.jab [data-pruefung]:is([data-stand="verweigert"],[data-stand="gefahr"],[data-stand="blockiert"])::before{background:#ff9b8a}
 
-/* « Das passiert nach deinem Ja » : replié sur deux lignes ; un toucher l'ouvre en entier, étape par étape */
+/* un ordre que Wily ne sait pas encore faire : pas de mot d'état, puis ce qui manque, point par point */
+#wily-faden section.jab:not([data-zustand]) .jab-t{margin-top:0}
+#wily-faden section.jab .jab-fehlt{display:block;margin-top:.5rem;list-style:none}
+#wily-faden section.jab .jab-fehlt>li{position:relative;padding:.125rem 0 .125rem 1.125rem}
+#wily-faden section.jab .jab-fehlt>li::before{content:"";position:absolute;left:.1875rem;top:.625rem;width:.4375rem;height:.4375rem;border-radius:50%;background:#f0b95c}
+
+/* « Das passiert nach deinem Ja » : toute la phrase se lit avant le « Ja », jamais coupée ; un toucher la range étape par étape */
 #wily-faden section.jab>.jab-sub{margin:1rem 0 .25rem;font-size:var(--wtm-13);font-weight:600;letter-spacing:0;text-transform:none;color:var(--wtm-nacht-gold)}
 #wily-faden section.jab>.jab-sub:has(+[data-anker="assistent.befehl.vorschau"]){margin:.875rem 0 0;padding-top:.8125rem;border-top:1px solid #ffffff1f;font-size:var(--wtm-12);font-weight:600;color:#9fadc0}
-#wily-faden section.jab .jab-vorschau{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;list-style:none;font-size:var(--wtm-12);cursor:pointer}
+#wily-faden section.jab .jab-vorschau{display:block;overflow:visible;overflow-wrap:break-word;list-style:none;font-size:var(--wtm-12);cursor:pointer}
 #wily-faden section.jab .jab-vorschau>li{display:inline;font-size:inherit;color:#b7c3d3}
 #wily-faden section.jab .jab-vorschau>li+li::before{content:" · "}
-#wily-faden section.jab .jab-vorschau[data-auf]{display:block;overflow:visible}
 #wily-faden section.jab .jab-vorschau[data-auf]>li{display:block;position:relative;padding:.125rem 0 .125rem .875rem}
 #wily-faden section.jab .jab-vorschau[data-auf]>li::before{content:"";position:absolute;left:.125rem;top:.625rem;width:.25rem;height:.25rem;border-radius:50%;background:var(--wtm-nacht-gold)}
 
-/* les deux gestes */
+/* les deux gestes ; une carte plus haute que l'écran montre sa fin, donc ses boutons : le repère de fin d'AssistentFrage (insBild.js) compte ici, sans prendre de place */
+#wily-faden .ja-faden>.ja-wechsel:has(section.jab)+span:last-child{display:block;flex:none;height:1px;margin-top:calc(-1.25rem - 1px);scroll-margin-block:1.25rem}
 #wily-faden section.jab .ja-gesten{display:grid;grid-template-columns:1.6fr 1fr;gap:.625rem;margin:1.125rem 0 0;padding:0;border:0}
 #wily-faden section.jab .ja-gesten>.ja-btn:only-child{grid-column:1/-1}
 #wily-faden section.jab .ja-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:3.25rem;margin:0;padding:.5rem .75rem;border:1px solid #ffffff2b;border-radius:1rem;background:#ffffff14;box-shadow:none;font:inherit;font-size:var(--wtm-16);font-weight:600;line-height:1.2;letter-spacing:-.012em;color:#f4f1e8}
 #wily-faden section.jab.jab .ja-btn.ja-btn-stark:not(:disabled){border:0;background:var(--wtm-goldknopf);box-shadow:inset 0 1px 0 #ffffff99,0 .875rem 1.6rem -.875rem #d4ae5599;font-weight:650;color:var(--wtm-goldknopf-text)}
 #wily-faden section.jab .ja-btn:disabled{opacity:.6}
+/* « Soll ich das Büro fragen? » : ce « Ja, Büro fragen », dans une réponse, est un vrai bouton lui aussi */
+#wily-faden .ja-antwort .ja-rueck .ja-chips>.ja-btn.ja-btn-stark{flex:1 0 auto;display:flex;align-items:center;justify-content:center;width:auto;min-height:3rem;margin:0;padding:.5rem 1.125rem;border:0;border-radius:.94rem;background:var(--wtm-voll);box-shadow:inset 0 1px 0 #ffffff24;font:inherit;font-size:var(--wtm-15);font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--wtm-voll-text)}
 
 /* après : ce qui s'est passé, étape par étape, et le retour */
 #wily-faden section.jab .jab-bericht{display:flex;flex-direction:column;gap:.5rem;max-height:none;margin-top:.375rem;padding:0;overflow:visible;list-style:none;-webkit-mask:none;mask:none}
