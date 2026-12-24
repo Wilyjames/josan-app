@@ -129,7 +129,7 @@ Essayé dans l'app montée au banc, monde inventé, clés de production. Pas ess
 ### Les 12 lignes de S5-LAGE.md
 | Ligne | État | Preuve |
 |---|---|---|
-| Lisible au téléphone | remplacé par l'ordre du Chef du 24.12. (rien de replié) | la page reste longue à 360 : de 9 528 px (Fahrgemeinschaft) à 32 482 px (Geschäftsführung), environ 1 000 px de plus en moyenne avec B |
+| Lisible au téléphone | remplacé par l'ordre du Chef du 24.12. (rien de replié) | la page reste longue à 360 : de 9 528 px (Fahrgemeinschaft) à 32 482 px (Geschäftsführung), dont 616 à 1 158 px ajoutés par B |
 | D'abord ce qui est à la personne, avec un geste | fait, à la place voulue par le Chef (23.12., 19:40) | après le salut, la Kette et les tuiles, « Bei dir » vient entre 1 347 et 1 621 px à 360 chez les 15 profils du bureau ; donc pas dans le premier écran |
 | Une seule liste | fait pour « Bei dir », la bande et le bouton J | les trois lisent la même liste. Les anciennes listes (« Heute zuerst », « Jetzt erledigen » …) sont restées dessous, sur ordre du Chef |
 | Même chiffre | fait | Lage et bouton J au même moment : 25 sur 25. « 0 unbesetzte Schichten » est un but, pas un compte |
@@ -152,7 +152,7 @@ Essayé dans l'app montée au banc, monde inventé, clés de production. Pas ess
 ### Les 4 lignes de S4-VERBUNDEN.md
 | Ligne | État | Preuve |
 |---|---|---|
-| Les groupes et le clic, huit objets | fait | rejoué à 360 sur le contenu de A : sept objets verts ; la Baustelle non jugée, mon outil refermait son volet déjà ouvert (corrigé, pas rejoué) |
+| Les groupes et le clic, huit objets | fait | les huit rejoués à 360 sur le lot C : verts, ouverts en moins de 2 s avec un processeur ralenti 4 fois |
 | « Verbunden » sur chaque objet | fait, lot C | Unterkunft, Fahrt, Projekt et Material-Artikel en plus, soit douze ; essayés à 360, 390 ou 1440, chaque première ligne ouvre un écran |
 | « Was wäre, wenn » ailleurs que dans la Lage | fait | présent sur au moins 18 pages ; pas sur les pages de la paie |
 | Herkunft, appui long, écran Audit-Probe | fait par S4 | prets/S4-VERBUNDEN.md ; pas rejoué par moi |
