@@ -22,6 +22,23 @@ Le dépôt a 13 277 bancs. L'audit complet, en six parts, tourne sur 425c6f4b61d
 
 **Rouges qui n'existent qu'à cause d'une de nos gardes** : `rueckkehr-1219`, `ma-optionen-1219`, `t34-app-branchement`, `kern-seite`, `audit-schirm-rendu`. Les autres suivent avec l'audit.
 
+## 24.12. · Série entière, parts 1/6 à 3/6, sur `c4/h98-essai-1224` @ 9ed1a0987f6 (S5)
+| Part | Tests | Verts | Rouges | Sautés |
+|---|---|---|---|---|
+| 1/6 | 17 212 | 17 167 | 3 | 42 |
+| 2/6 | 18 374 | 18 335 | 10 | 29 |
+| 3/6 | 16 889 | 16 859 | 1 | 29 |
+
+14 rouges, 12 fichiers. Corrections : `c4/rouges-ganz-1-1224` @ 2c18a66ad306bbfa5821c91dd4f1cd145b5b7a4b, avec `c4/h98-suite-1224` @ abad7f0c93c et 02e8cb0e072 dedans.
+
+**Vrai défaut de l'App (petit)** : `q9-textes-garde` : une taille de police fixe dans `ganzUnten.css`, puis une autre dans `entwurfTelefon.js`. Corrigées. Les sept de `steuerung.css` (l. 37, 51, 52, 95, 108, 124, 130) sont à COORD2.
+
+**Test à mettre à jour (fait)** : table maxAlter ; ancre de `Kpi` ; portails (n301) ; `lot-g2/_welt.js` ; liste NACH, refaite : huit migrations manquaient, une était en trop ; `ma-optionen` : un commit et ses quatre lignes de MaHeute.jsx nommés. Partis avec la réunion : `code-anker-register`, `leser-anker-poser`, `tutorial-seiten`, `band-handeln`.
+
+**Prüfstand** : `parcours-015/garde-p015` demande le lanceur à piège, absent ici. Pas un défaut. `ma-optionen` relit tout l'historique : 4 min 40 seul ; délai porté à 10 minutes.
+
+**Encore rouges sur la tête, hors de mes parts, pas corrigés** : `gesten-an`, `brouillon-et-minute`, `k436-gemeldet`, `audit2-f2-kein-nacktes-lazy`, `faehigkeiten-1213`, `dossier-warum-1219`, `ueberwachung-namen-1219` (vus sur b57a84fab94).
+
 ## P1, grande série UTC sur 507db24decc, parts 0 à 35 sur 57 (24.12., 00:25 Berlin)
 26 fichiers vus rouges, rejoués ensemble sur `c4/app-gardes-1223` @ a22b7c61549 : 22 verts, 4 rouges. Les corrections sont là, à reprendre avant d'en refaire une.
 

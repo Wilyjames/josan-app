@@ -1,5 +1,22 @@
 # S5-LAGE : lots prêts (branche `c4/smart-josan-lage-1223`, base c8df5beecde + e783488af57 de S7)
 
+## 24.12. · Un seul nombre partout : `c4/h98-eine-zahl-1224` @ 9500f41b87eb403ade1f317d232616e7e2594234
+Base : `c4/rouges-ganz-1-1224` @ 2c18a66ad306bbfa5821c91dd4f1cd145b5b7a4b (contient `c4/h98-suite-1224` @ abad7f0c93c et koordination-gruppen @ 02e8cb0e072). Décision de COORD4 : `kompassZahl()`. Aucune clé, aucune migration. La bande du haut ne change pas de forme.
+
+- **Mein Überblick, Lage (« Bei dir ») et bouton J** disent les lignes du Kompass. Ce que le Kompass ne connaît pas (Aufgaben, Abläufe, cas calculés) est à côté : « 3 offen · 2 weitere Punkte · 4 dringend ». Rien ne disparaît.
+- **La paie** compte ses lignes (une par mois), sans numéro, sans nom, sans carte. Le nombre peut donc dépasser les cartes montrées dans Mein Überblick.
+- **Une carte peut réunir plusieurs lignes** du Kompass (« 2 Schichten ohne Zusage ») : là aussi, le nombre peut dépasser les cartes.
+- La Lage ouverte dit « 5 von 6 Karten » au lieu de « Zeilen ».
+- **Boîte qui défile** : la mienne est retirée, celle de CSS-BUERO sert partout ; `.kp-liste` ajoutée à sa liste. Les cas ouverts d'une ligne : 45 % de l'écran.
+- La réponse parlée de Josan (`planspielFassung/josan/liegt.js`) compte encore ses cartes : pas touchée.
+
+**Pour COORD2, Zwilling-Steuerung** (je n'y ai rien touché) :
+- depuis un Kompass : `import { kompassZahl } from "../../../lib/entscheidungZeilen.js"` puis `kompassZahl(kompassFuerProfil(profil, welt, { jetzt, aufschuebe }))` ; `null` = pas lu ;
+- depuis la liste commune (useListe) : `liste.bestand.offen`, et `liste.bestand.weitere` pour le reste.
+
+**Tests** : 150 fichiers touchés, puis `smart`, `zwillingNeu` et `planspielFassung/josan` : tout vert, sauf quatre déjà rouges sans mes lignes ou chez COORD2 (`audit-schirm-rendu`, `g15-teil-ablage`, `steuerung.test`, et `q9` : sept tailles de police dans steuerung.css). Construction bonne. Écrans : 360, 768, 1440, clair et sombre, aucun débordement. Série entière non jouée.
+Images : `s5-eine-zahl-*.png`, `s5-zeilen-*.png`.
+
 ## 24.12. · « 298 offene Entscheidungen » : `c4/h98-koordination-gruppen-1224` @ 02e8cb0e07283eabbcad72e0a955569649e0a36d
 Base : `c4/h98-essai-1224` @ b57a84fab94. Aucune clé, aucune migration, rien dans `zwillingNeu/steuerung/`. Répond à COORD2, 01:56.
 
