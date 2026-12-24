@@ -14,7 +14,7 @@ cat > "$W/eine.sh" <<'X'
 W=$1 n=$2 g=$3 o=$1/log/$2-$3.log; cd "$W/bau/seite"; export PS_NUR=$g PS_BILDER=$W/bilder
 # diese Proben brauchen eine Lesung mit nächster Woche. Alles erfunden ; neu holen: BANK_WELT=naechste node scripts/planspiel-direkt-1223/daten-holen.mjs (App), dann je Block gepackt
 case $n in test-54*|test-55-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/seite/abnahme/daten-naechste.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
-test-06|test-33-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/seite/abnahme/daten-naechste.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
+test-06|test-33-nur-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/seite/abnahme/daten-naechste.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 # diese rechnen die Vergangenheit nach: dieselbe Lesung mit einer Geschichte (daten-verlauf.mjs)
 test-12-*|test-13-*|test-21-*) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten-verlauf.json timeout 600 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;
 test-10-einst) PS_DIREKT=$W/bau/oeffentlich/planspiel-fassung PS_APP_DATEN=$W/bau/daten.json timeout 400 node abnahme/$n.mjs > "$o" 2>&1; r=$?;;

@@ -23,7 +23,7 @@ const GESTEN = (() => {
     oeffnen(h, Math.min(q.r || 0, HAUS[h].r.length - 1)); const l = HAUS[h].r[S.raum][3], k = q.d ? l.findIndex(d => name(d) === q.d) : -1; if (k >= 0) { S.ding = S.raum + ':' + k; S.seite = Math.floor(k / 60); } else if (q.d) { const d = OBJ.findIndex((o, i) => name(i) === q.d); if (d >= 0) S.karte = d; } S.nah = q.nah || 0; malen({ alles: true }); $('seite').scrollTop = q.y || 0; return true;
   }
   /* ---------- öffnen ---------- */
-  const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Zwilling“. Schließe dafür das Planspiel.' };
+  const GRUND = { nicht_offen: 'Dieses Fenster ist für dein Profil nicht offen.', schon_da: 'Das entscheidest du in „Mein Überblick“. Schließe dafür das Planspiel.' };
   const offenZ = i => { const q = Z() && Z().z[i]; return !!q && !q[4]; };
   const auf = i => hin(Z() && Z().z[i]);
   let DANACH = null; const sagt = (ok, grund) => !!(DANACH && DANACH(ok, grund));   /* wer die Antwort selbst sagt (leiste.js), gibt danach(ok, grund) mit und 1 zurück ; grund „still“: keine Antwort, „datei“: ohne die App geöffnet */
