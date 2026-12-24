@@ -17,7 +17,7 @@ export const FRISCH_MS = 8000;
 export const GEDULD_MS = 4000;
 const TAKT_MS = 150;
 /** Was von allein läuft (Glocken, Spur, Anwesenheit) ist nicht die Entscheidung. */
-const NEBENBEI = /notif|eventlog|anwesen|praesenz|diagnose|geraet|lesestand|gelesen/i;
+export const NEBENBEI = /notif|eventlog|anwesen|praesenz|diagnose|geraet|lesestand|gelesen/i;
 /** Diese Meldungen sagen es schon selbst, oder sie betreffen den Server nicht. */
 const SAGT_ES_SCHON = /noch nicht|sobald|offline|ohne netz|wartet|kopiert|heruntergeladen/i;
 
