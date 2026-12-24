@@ -18,7 +18,7 @@ import { ARBEITSUNFALL_SCHALTER } from "../arbeitsunfall/logic.js"; import { kra
 import { arbeitsunfallRepository } from "../arbeitsunfall/repository.js";
 import KrankUnfallFeld, { KRANK_UNFALL_WAEHLEN } from "../arbeitsunfall/components/KrankUnfallFeld.jsx";
 import { meldungAngenommen, meldungFehler, auditFix1208An, OHNE_ANHANG_SENDEN } from "../ma/auditFix1208.js";   // ma-audit-fix-1208 : G1/G2 (sans clé), CONFORT 1 et 10 (clé ma:audit_fix_1208)
-import { useRueckTaste } from "../maB3/rueckTaste.js";   // T01 (12.11) : la case « Arbeitsunfall », derrière read_from["ma:arbeitsunfall"]
+import { vorgabeFuer } from "../assistent/antragVorgabe.js"; import { useRueckTaste } from "../maB3/rueckTaste.js";   // T01 (12.11) : la case « Arbeitsunfall », derrière read_from["ma:arbeitsunfall"]
 
 
 const SICHT = { krank: C2Krank, gespraech: C2Gespraech, sonstige: C2Sonst, vorschuss: C2Vorschuss };
@@ -30,7 +30,7 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
   //  Le relais est valable quelques secondes et se lit DEUX fois (initialiseur de
   //  `useState` sous StrictMode) : il n'est donc pas vidé à la lecture, il expire.
   //  AUS, ou tout autre type que « sonstige » : chaîne vide, le formulaire part blanc.
-  const [textAnfang] = useState(() => (typ === "sonstige" && p57aAn() ? antragVorlageNehmen() : ""));
+  const [textAnfang] = useState(() => (typ === "sonstige" ? vorgabeFuer(typ).text || (p57aAn() ? antragVorlageNehmen() : "") : "")); const [vorgabe] = useState(() => vorgabeFuer(typ));   // MA-3 24.12 : ce que Josan a compris
   const sendetRef = useRef(false);
   const [busy, setBusy] = useState(false);
   // G2 : une pièce FACULTATIVE refusée (trop grande, illisible) ne bloque plus la demande — « Ohne Anhang senden » la renvoie sans elle.
@@ -92,6 +92,6 @@ export default function MaC2Antrag({ typ, onClose, onSubmit }) {
     sendetRef.current = false; setBusy(false);
   };
   const ohneAnhang = anhangFehlt && formRef.current ? <button type="button" className="mx-btn line full" data-anker="antrag.ohne-anhang" disabled={busy} onClick={() => onSenden(formRef.current, { ohneDatei: true })}>{tt(OHNE_ANHANG_SENDEN)}</button> : null;
-  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} textAnfang={textAnfang} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} nachFehler={ohneAnhang} /></div>;
+  const blatt = <div className="ma-c2-hote ma-c2-fix" data-anker={"antrag." + typ}><Sicht onAktion={onAktion} onSenden={onSenden} fehler={fehler} fehlerFeld={feld} onFeld={onFeld} busy={busy} textAnfang={textAnfang} vorgabe={vorgabe} zusatz={unfallAn ? <KrankUnfallFeld wert={unfall} onWert={setUnfall} liste={unfaelle} /> : null} nachFehler={ohneAnhang} /></div>;
   return blatt;
 }
