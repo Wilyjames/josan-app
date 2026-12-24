@@ -11,6 +11,8 @@ export const SEITE_VON = {
   chefin: 'gf', master: 'ad', teamleiter: 'tl', einsatzleiter: 'el', unterkunft: 'uk', fahrgemeinschaft: 'fg', statistiker: 'st',
   projektmanager: 'pm', lohn: 'lo', kraftstoff: 'kr', fuhrpark: 'fp', verwaltung: 'vw', material: 'ma', lnb: 'ln', qm: 'qm',
 }
+/** Les profils de l'app qu'une page de la ville montre (la page ne connaît que son code). */
+export const profileVonSeite = (k) => Object.keys(SEITE_VON).filter((p) => SEITE_VON[p] === k)
 export const ALLE_SEITEN = Object.freeze([...Object.values(SEITE_VON), 'mi', 'sa'])
 const LEITUNG = new Set(['chefin', 'master'])
 
