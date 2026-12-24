@@ -18,6 +18,8 @@
 #motoren .mvz b{color:var(--txt);font-weight:600;font-size:24px;line-height:28px;letter-spacing:-.3px}
 #motoren .mvz em{font-style:normal;color:var(--txt3)}#motoren .mvl{display:inline-flex;align-self:center}#motoren .mvl .ico{width:18px;height:18px}
 #motoren .mvt{color:var(--txt);overflow-wrap:break-word}
+/* Das Band ist zwei Zeilen hoch: Ein längerer Satz endet mit …, sonst liegt er über den Werkzeugen der Karte. Ganz steht er in der Ansicht des Motors */
+@media(min-width:951px){#rahmen:not(.voll)>#motoren .mvt{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
 /* Wo kein Platz für das Wort ist, sagen es Punkt und Strich ; die Stimme liest es immer. */
 @media(max-width:1839px){#motoren .mvs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(min-width:951px){

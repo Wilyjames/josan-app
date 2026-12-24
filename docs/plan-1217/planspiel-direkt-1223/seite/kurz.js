@@ -9,14 +9,14 @@ const KURZ = (() => {
   const key = t => 'kz-' + t.toLowerCase().replace(/[^a-zäöüß]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   /* Liegt darin etwas Rotes oder Gelbes? Die Farbe steht an der Zeile selbst ; Zeichen einer Erklärung zählen nicht */
   const farbe = l => { const da = c => l.some(e => e.matches && [e, ...e.querySelectorAll('[style]')].some(x => (x.getAttribute('style') || '').includes(c))); return da(C.rot) ? C.rot : da(C.gelb) ? C.gelb : ''; };
-  const hoch = l => l.reduce((n, e) => n + (e.offsetHeight || 0), 0), KN = 'button:not(.mini),summary', leer = e => !e.textContent.trim() && !e.querySelector('svg,button');
+  let HM = null; const hoch = l => l.reduce((n, e) => n + (HM && HM.has(e) ? HM.get(e) : e.offsetHeight || 0), 0), messen = l => { HM = new Map(); for (const e of l) HM.set(e, e.offsetHeight || 0); } /* erst alles messen, dann umstellen: Wechselt beides ab, setzt der Browser die Seite jedes Mal neu */, KN = 'button:not(.mini),summary', leer = e => !e.textContent.trim() && !e.querySelector('svg,button');
   /* Womit man etwas einstellt oder tut, wird nie geschlossen: ein Feld, ein Regler, der volle Knopf */
   const tun = e => e.matches('input,select,textarea,.haupt') || !!e.querySelector('input,select,textarea,.haupt');
   /** Die Elemente l (Geschwister) kommen mit ihrer Überschrift in eine geschlossene Gruppe, an ihrer Stelle. titel: Text oder das Element der Überschrift */
   function falte(l, titel, { wert = '', punkt = true, k, vor, drin } = {}) {
     l = l.filter(e => e && !leer(e)); if (!l.length || (!drin && l.some(tun))) return null; const e0 = typeof titel === 'string' ? null : titel, name = e0 ? e0.textContent.trim() : titel, d = document.createElement('details'), id = k || key(name), c = punkt ? farbe(l) : '';
     d.className = 'simd kuz'; d.dataset.dt = id; if (offen(id)) d.open = true; d.innerHTML = `<summary><b></b><span>${c ? `<i class="pkt" style="--t:${c}"></i>` : ''}${wert}</span>${ico('next')}</summary><div></div>`;
-    (vor || l[0]).before(d); if (e0) { d.querySelector('b').replaceWith(e0); } else d.querySelector('b').textContent = name; d.lastElementChild.append(...l); return d;
+    (vor || l[0]).before(d); if (e0) { d.querySelector('b').replaceWith(e0); } else d.querySelector('b').textContent = name; d.lastElementChild.append(...l); if (HM) for (let p = d.parentElement; p && p !== T(); p = p.parentElement) HM.delete(p); return d;
   }
   const zahlV = l => { const n = l.reduce((s, e) => s + (e.matches(KN) ? 1 : e.querySelectorAll(KN).length), 0); return n > 1 ? String(n) : ''; };
   /** Ein Behälter mit mehreren Überschriften: Jede nimmt mit, was bis zur nächsten darunter steht. laesst: so viele bleiben offen */
@@ -41,7 +41,7 @@ const KURZ = (() => {
   function einzeln(t, o = {}) { const h = [...t.children].find(e => e.matches('h3,h2.uebh,.split')); if (!h || t.querySelector(':scope>details.kuz')) return; const kopf = h.matches('.split') ? h.querySelector('h2,h3') : h; if (!kopf || h.querySelector('button')) return; const l = [...t.children].slice([...t.children].indexOf(h) + 1).filter(e => !e.matches('.tun')); if (hoch(l) < HOCH) return; const neben = h.matches('.split') && h.querySelector('small') ? h.querySelector('small').innerHTML : ''; const d = falte(l, kopf, { wert: neben || zahlV(l), vor: h, ...o }); if (d && h !== kopf) h.remove(); }
   /* ---------- Die Tafel ---------- */
   function tafel() {
-    const t = T(); if (!an() || !t || !window.FERTIG || t.querySelector('details.kuz') || t.querySelector('#lohnkette') /* die Kette des Lohns ist die Antwort selbst und hat schon eine Zeile je Schritt */) return; const box = t.querySelector(':scope>.uebers') || t, teile = [...box.children].filter(e => e.matches('.teil')), k = teile.findIndex(e => e.matches('.dkarte'));
+    const t = T(); if (!an() || !t || !window.FERTIG || t.querySelector('details.kuz') || t.querySelector('#lohnkette') /* die Kette des Lohns ist die Antwort selbst und hat schon eine Zeile je Schritt */) return; const box = t.querySelector(':scope>.uebers') || t, teile = [...box.children].filter(e => e.matches('.teil')), k = teile.findIndex(e => e.matches('.dkarte')); messen(t.querySelectorAll('.teil,.teil>*,.uebs>*'));
     if (k >= 0) return haus(teile.slice(k + 1).filter(e => !e.querySelector(':scope>.tun')), true);
     if (box !== t) { for (const u of box.querySelectorAll('section.uebs')) { const l = [...u.children].slice(1); if (u.matches('section.uebs:first-of-type') || hoch(l) < HOCH) continue; const h = u.firstElementChild, n = h.querySelector('small'); falte(l, h, { wert: n ? n.textContent : '', vor: h, k: 'kz-uebs-' + u.dataset.stufe }); if (n) n.remove(); } teile.forEach(e => { if (!e.matches('.t-kopf,.t-woche') && !/^Zuerst bei dir/.test(e.textContent.trim()) && !e.querySelector('section.uebs')) einzeln(e); }); return; }
     if (S.haus && !S.einst && !S.auto) return haus(teile, false);
@@ -59,7 +59,7 @@ const KURZ = (() => {
   /* ---------- Wer an eine Stelle springt, sieht sie auch ---------- */
   const zeig = e => { for (let d = e.closest && e.closest('details.kuz'); d; d = d.parentElement && d.parentElement.closest('details.kuz')) { d.open = true; auf(d.dataset.dt); } }, hin0 = Element.prototype.scrollIntoView;
   Element.prototype.scrollIntoView = function (...x) { zeig(this); return hin0.apply(this, x); };
-  { const alt = tafelR; tafelR = function (...x) { const o = alt(...x); try { tafel(); } catch (e) { console.warn('kurz', e); } return o; }; }
+  { const alt = tafelR; tafelR = function (...x) { const o = alt(...x); try { tafel(); } catch (e) { console.warn('kurz', e); } HM = null; return o; }; }
   { const alt = fenster; fenster = function (...x) { const o = alt(...x); try { fensterT(); } catch (e) { console.warn('kurz', e); } return o; }; }
   /* „Alles finden“ ohne ein Wort: Direkt öffnen steht da, Gebäude, Baustellen und Personen je eine Zeile. Wer schreibt, sieht alle Treffer */
   { const alt = suchen; suchen = function (w, ...x) { const o = alt(w, ...x), t = $('treffer'); if (t && an() && !String(w || '').trim()) nachTitel(t, 'h3.grp', 1, { ab: 100 }); return o; }; }
