@@ -34,7 +34,8 @@ async function monde(k) {
   await q("insert into public.app_state (key, value) values ('state:antraege', $1) on conflict (key) do update set value = excluded.value", [JSON.stringify(antraege)]);
 }
 beforeAll(async () => {
-  const w = await weltBauen({ log: () => {}, lesetuer: LESETUER_STAGING }); db = w.db; await wocheBauen(db, { tags: w.tags, konten: KONTEN });
+  const w = await weltBauen({ log: () => {}, lesetuer: LESETUER_STAGING }); db = w.db; await db.exec(lies("supabase/rollback/20261224015800_plaene_behalten_zwei_1224_inverse.sql"));   // posée plus tard, elle met à jour l'empreinte que ce lot vérifie
+  await wocheBauen(db, { tags: w.tags, konten: KONTEN });
   profile = (await q("select id from public.profiles where drole is not null order by id")).map((x) => x.id); fnk = (await q("select id from public.tagesbericht_funktionen order by id")).map((x) => x.id);
 }, 900000);
 afterAll(async () => { await db?.close(); });

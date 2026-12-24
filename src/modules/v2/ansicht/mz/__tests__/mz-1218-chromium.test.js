@@ -32,7 +32,7 @@ async function buendeln(quelle) {
     return await einSkript((zusatz) => rolldown({   // D3 19.12 (C) : les import() laissés à part (src/supabase.js → appTor, v2Zufuhr.js, unterkunft/entscheidung.js depuis A61) redeviennent statiques, l'IIFE reste d'un morceau
       input: eingang,
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "leer", load(id) { return /\.(?:css|webp)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [{ name: "leer", load(id) { return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || ""))) ? "\0leer:" + src : null) }, ...zusatz],
       logLevel: "silent",
     }));

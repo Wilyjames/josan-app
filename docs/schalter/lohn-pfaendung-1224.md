@@ -15,7 +15,7 @@
 
 **Ce qui ne change pas** : un mois clos refuse toute saisie. Sans Pfändung, aucun montant ne bouge.
 
-**À savoir** : le serveur protège `state:lohnpfaendung` comme toute la paie (lohn.select). Un autre profil qui a ce droit ne la voit pas à l'écran, mais le serveur la lui rendrait.
+**Qui lit au serveur** (migration `20261224015600`) : Lohnbuchhaltung, Geschäftsführung, Administrator, avec le droit `lohn.pfaendung_lesen`. Un autre profil qui reçoit `lohn.select` lit la personne, le montant et le mois par `lohn_weitere_abzuege_lesen()`, jamais le créancier ni le numéro : son Auszahlung reste juste.
 
 **Rückweg** : « aus » ou absente → rien n'est lu ni retenu. Les données restent.
 

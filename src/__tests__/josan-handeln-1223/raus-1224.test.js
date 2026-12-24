@@ -37,7 +37,8 @@ it("versetzen : beide Zellen in einem Schritt, die freie Zeile mit derselben Fun
 });
 it("nichts wird geschrieben : ohne Ja, Monat zu, nicht eingeplant, keine freie Zeile, Nachweis fehlt, Plan geändert", async () => {
   const code = (a = {}) => planSchreibenTuer(h)({ was: "versetze", person: "Max Muster", iso: "2026-12-28", ziel: "Kandel", von, ...a }).then(() => "ok", (e) => e.code);
-  expect(await code({ von: "" })).toBe("ohne_freigabe"); expect(await code({ person: "Ben Probe" })).toBe("nicht_geplant"); expect(await code({ ziel: "Hanau" })).toBe("schon_da"); expect(await code({ iso: "2026-12-29" })).toBe("keine_zeile"); expect(await code({ was: "raus", iso: "2027-05-01" })).toBe("keine_woche");
+  expect(await code({ von: "" })).toBe("ohne_freigabe"); expect(await code({ person: "Ben Probe" })).toBe("nicht_geplant"); expect(await code({ ziel: "Hanau" })).toBe("schon_da"); KARTE["josan:zwilling_eins_1223"] = "aus"; expect(await code({ iso: "2026-12-29" })).toBe("keine_zeile"); KARTE["josan:zwilling_eins_1223"] = "an";   // S2 24.12 : Schlüssel an, dann kommt eine neue Zeile dazu (plan-zeile-neu.test.js)
+  expect(await code({ was: "raus", iso: "2027-05-01" })).toBe("keine_woche");
   h.darf = () => ({ erlaubt: false, gruende: [{ code: "dokument", text: "SiPo-Schein", ablaufAm: "2026-12-01" }] }); await expect(planSchreibenTuer(h)({ was: "versetze", person: "Max Muster", iso: "2026-12-28", ziel: "Kandel", von })).rejects.toThrow("SiPo-Schein: gilt nur bis 01.12.2026."); h.darf = () => ({ erlaubt: true });
   h.istGeschlossen = async () => true; expect(await code()).toBe("monat_geschlossen"); h.istGeschlossen = async () => false; const echt = h.updateWeek; expect(echt).not.toHaveBeenCalled();
   h.updateWeek = (wi, m) => { Z(1, 1).gemeldet = "Ben Probe"; echt(wi, m); }; expect(await code()).toBe("geaendert"); expect(Z(0).gemeldet).toBe("Max Muster"); expect(spur).toEqual([]);

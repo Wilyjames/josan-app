@@ -10,7 +10,10 @@ for (const drole of [...new Set(L.map((x) => x.drole))]) {
   await s.ruhig(20000); await hin(); await s.ruhig(12000, 1200);
   for (const x of L.filter((y) => y.drole === drole)) { const t0 = performance.now(); let r; try {
       for (const q of [].concat(x.satz)) { await hin(); await p.locator("[data-anker='assistent.frage'] input, [data-anker='assistent.eingabe']").last().fill(q); await p.locator("[data-anker='assistent.fragen']").last().click(); await p.waitForTimeout(250); await s.ruhig(6000, 450); }
+      const letzte = p.locator("[data-anker='assistent.faden'] .ja-wechsel").last(), lies = async () => (await letzte.innerText()).replace(/\s+/g, " ").trim(); let nachJa = null, nachWeg = null;   // `ja` : bis zum Ende und wieder zurück, in der erfundenen Welt der Bank
+      if (x.ja && await letzte.locator("[data-anker='assistent.befehl.ja']").count()) { await letzte.locator("[data-anker='assistent.befehl.ja']").click(); await p.waitForTimeout(400); await s.ruhig(12000, 900); nachJa = await lies(); const z = letzte.getByRole("button", { name: /rückgängig|zurücknehmen/i }).first(); if (x.ja === "zurueck" && await z.count()) { await z.click(); await p.waitForTimeout(400); await s.ruhig(12000, 900); nachWeg = await lies(); } }
       r = await p.evaluate(() => { const l = document.querySelectorAll("[data-anker='assistent.faden'] .ja-wechsel"), e = l[l.length - 1]; const h = (a) => !!(e && e.querySelector(`[data-anker='${a}']`)); return { pfad: location.pathname, t: e ? e.innerText.replace(/\s+/g, " ").trim() : "", karte: h("assistent.befehl"), ja: h("assistent.befehl.ja") }; });
+      if (nachJa) r = { ...r, nachJa, nachWeg };
     } catch (e) { r = { fehler: String((e && e.message) || e).slice(0, 200) }; await p.keyboard.press("Escape").catch(() => {}); }
     fs.appendFileSync(aus, JSON.stringify({ id: x.id, drole, satz: x.satz, ...r, ms: Math.round(performance.now() - t0) }) + "\n"); }
   await s.ctx.close().catch(() => {}); console.log(drole, "fertig");

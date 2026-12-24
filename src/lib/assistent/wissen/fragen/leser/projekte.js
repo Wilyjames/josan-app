@@ -15,6 +15,8 @@ import { isoDay, dayDate } from "../../../../dates.js";
 import { satz, zahlWort, zeitraum, schichtenIn, plusTage, istOrt, datum, tagVon, txt, liste, einmal, zahl, rueckfrage, spanne } from "../werkzeug.js";
 
 const PROJEKTE_ZIEL = { view: "projekte" };
+/** La fiche de CE projet (projektZiel1223.js la prend). */
+const projektGenau = (id) => (typeof id === "string" && id ? { ...PROJEKTE_ZIEL, projektId: id } : PROJEKTE_ZIEL);
 const klein = (s) => txt(s).toLowerCase();
 export const projektName = (p) => txt(p.titel) || txt(p.pnr) || "Projekt ohne Titel";
 export const lebend = (l) => liste(l).filter((p) => !p.geloescht && !p.archiviert);
@@ -153,7 +155,7 @@ export const PROJEKTE = {
       const je = new Map(liste(x.q.projekteListe.projekte).map((p) => [p.id, p])), N = x.q.projekteListe.nachtraege.filter((n) => !wasGefragt(x) || (je.get(n.projektId) && projektPasst(x, je.get(n.projektId))));
       const u = nachtragUebersicht(N, { heute: x.heute }), nach = new Map(N.map((n) => [n.id, n])), offen = N.filter((n) => ["erfasst", "pruefung", "eingereicht", "genehmigt"].includes(n.status));
       const name = (n) => `${txt(n.betreff) || txt(n.nr) || "Nachtrag"}${je.get(n.projektId) ? ` (${projektName(je.get(n.projektId))})` : ""}`, wo = wasGefragt(x) ? `${wasGefragt(x)}: ` : "";
-      const alt = u.liegenGeblieben.map((l) => ({ id: l.id, text: `${name(nach.get(l.id))}: ${l.text}`, ziel: PROJEKTE_ZIEL })), rest = offen.filter((n) => !alt.some((a) => a.id === n.id)).map((n) => ({ text: `${name(n)}: ${NACHTRAG_STATUS_WORT[n.status] || n.status}`, ziel: PROJEKTE_ZIEL }));
+      const alt = u.liegenGeblieben.map((l) => ({ id: l.id, text: `${name(nach.get(l.id))}: ${l.text}`, ziel: projektGenau(nach.get(l.id).projektId) })), rest = offen.filter((n) => !alt.some((a) => a.id === n.id)).map((n) => ({ text: `${name(n)}: ${NACHTRAG_STATUS_WORT[n.status] || n.status}`, ziel: projektGenau(n.projektId) }));
       if (!offen.length) return satz(`${wo}Es ist kein Nachtrag offen.`, [], { ziel: PROJEKTE_ZIEL });
       return satz(alt.length ? `${wo}${zahlWort(alt.length, "Nachtrag ist", "Nachträge sind")} fällig, ${offen.length} sind insgesamt offen.` : `${wo}Kein Nachtrag ist fällig, ${zahlWort(offen.length, "ist", "sind")} in Arbeit.`, [...alt.map(({ text, ziel }) => ({ text, ziel })), ...rest],
         { ziel: PROJEKTE_ZIEL, grenze: "Fällig heißt: 14 Tage ohne Bewegung, oder 7 Tage nach dem Ja des Kunden ohne Rechnung." });
@@ -229,7 +231,7 @@ export const PROJEKTE = {
       const l = lebend(x.q.projekteListe.projekte).filter((p) => !wasGefragt(x) || projektPasst(x, p)).map((p) => ({ p, v: liste(p.varianten).filter((v) => v.status === "erfasst").sort((a, b) => txt(b.erfasstAm).localeCompare(txt(a.erfasstAm))), ja: liste(p.varianten).some((v) => v.status === "angenommen") })).filter((k) => k.v.length && !k.ja)
         .sort((a, b) => txt(b.v[0].erfasstAm).localeCompare(txt(a.v[0].erfasstAm)));
       return satz(l.length ? `${zahlWort(l.length, "Projektanfrage wartet", "Projektanfragen warten")} auf eine Entscheidung.` : "Keine Projektanfrage wartet auf eine Entscheidung.",
-        l.map(({ p, v }) => ({ text: `${projektName(p)}${txt(p.kunde) ? `, ${txt(p.kunde)}` : ""}${v[0].erfasstAm ? `: geprüft am ${datum(tagVon(v[0].erfasstAm))}` : ""}`, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: "Gezählt sind Anfragen, die im Projekt mit « Machbarkeit prüfen » gespeichert sind. Post und E-Mails liest Wily dafür nicht." });
+        l.map(({ p, v }) => ({ text: `${projektName(p)}${txt(p.kunde) ? `, ${txt(p.kunde)}` : ""}${v[0].erfasstAm ? `: geprüft am ${datum(tagVon(v[0].erfasstAm))}` : ""}`, ziel: projektGenau(p.id) })), { ziel: PROJEKTE_ZIEL, grenze: "Gezählt sind Anfragen, die im Projekt mit « Machbarkeit prüfen » gespeichert sind. Post und E-Mails liest Wily dafür nicht." });
     },
   },
 };

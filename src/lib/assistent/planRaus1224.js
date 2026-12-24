@@ -4,7 +4,7 @@
 //  Schritt oder keine, der Server bestätigt, die Spur nennt, wer Ja gesagt hat, und das Rückgängig stellt den genauen Stand wieder her.
 //  Wer schon zugesagt hatte, bekommt Bescheid, wie beim Entfernen von Hand. Die neue Schicht geht mit « Plan senden » an die Person.
 // ============================================================
-import { clean } from "../format.js"; import { isoDay, dayDate } from "../dates.js"; import { niemandVorOrt } from "../woche.js"; import { personDerZelle, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
+import { clean } from "../format.js"; import { isoDay, dayDate } from "../dates.js"; import { niemandVorOrt } from "../woche.js"; import { personDerZelle, maSuchen, leereZelle } from "../../modules/einsatzsteuerung/logic.js";
 import { NAMEN, TAUSCH_REFUS, bildDer, beideSchreiben, patchen, heimholen, traegt, tuerPruefen, monatPruefen, wirf } from "./planTausch.js";
 
 const R = (code, text) => Object.freeze({ code, text }), nein = (refus) => ({ ok: false, refus }), klein = (s) => clean(s).toLowerCase();
@@ -37,15 +37,15 @@ const seite = (p, tag, name, maId, patch) => ({ bi: p.bi, pi: p.pi, baustelle: p
 export const wocheOhne = (w, { bi, pi }, tag) => ({ ...w, blocks: w.blocks.map((b, i) => (i !== bi ? b : { ...b, pers: b.pers.map((z, j) => (j !== pi ? z : { ...z, perDay: z.perDay.map((c, d) => (d !== tag ? c : { ...c, ...Object.fromEntries(NAMEN.filter((k) => k in c).map((k) => [k, ""])) })) })) })) });
 
 /** Was geschrieben würde, rein. `einplanen` : planSchichtVorbereiten (planTuer.js) ; sie urteilt über den neuen Platz mit allen Regeln von « Plane … ein ». */
-export function rausVorbereiten({ weeks, args, stammdaten, darf, einplanen, jetzt } = {}) {
+export function rausVorbereiten({ weeks, args, stammdaten, darf, einplanen, jetzt, zeileNeu = false } = {}) {
   const r = rausPlatz({ weeks, args, stammdaten }); if (!r.ok) return r; const name = clean(r.ma.name), maId = clean(r.ma.id), { p, tag } = r;
   const weg = seite(p, tag, name, maId, Object.fromEntries(NAMEN.filter((k) => clean(p.z[k])).map((k) => [k, ""]))), kopf = { ok: true, art: "raus", wi: r.wi, tag, iso: r.iso, weekTag: r.weekTag, datum: r.datum, person: name, maId };
   if (clean(args.was) === "raus") return { ...kopf, seiten: [weg] };
   const ziel = clean(args.ziel); if (klein(ziel) === klein(p.baustelle)) return nein(RAUS_REFUS.schon_da);
-  const ohne = weeks.map((w, i) => (i === r.wi ? wocheOhne(w, p, tag) : w)), such = (funktion) => einplanen({ weeks: ohne, args: { was: "plane", person: name, ort: ziel, zeit: { iso: r.iso }, funktion }, stammdaten, darf, jetzt });
+  const ohne = weeks.map((w, i) => (i === r.wi ? wocheOhne(w, p, tag) : w)), such = (funktion) => einplanen({ weeks: ohne, args: { was: "plane", person: name, ort: ziel, zeit: { iso: r.iso }, funktion }, stammdaten, darf, jetzt, zeileNeu });
   let n = such(clean(args.funktion) || clean(p.z.funktion) || null); if (!n.ok && n.refus && n.refus.code === "keine_zeile" && !clean(args.funktion)) n = such(null);   // andere Funktion auf der neuen Baustelle : die Karte nennt sie vor dem Ja
-  if (!n.ok) return n; const z = weeks[r.wi].blocks[n.bi].pers[n.pi].perDay[tag];
-  return { ...kopf, seiten: [weg, seite({ bi: n.bi, pi: n.pi, baustelle: n.baustelle, z }, tag, name, maId, n.patch)] };
+  if (!n.ok) return n; const z = n.neueZeile ? leereZelle() : weeks[r.wi].blocks[n.bi].pers[n.pi].perDay[tag];
+  return { ...kopf, seiten: [weg, { ...seite({ bi: n.bi, pi: n.pi, baustelle: n.baustelle, z }, tag, name, maId, n.patch), ...(n.patch.funktion ? { funktion: n.funktion } : {}), ...(n.neueZeile ? { neueZeile: true } : {}) }] };
 }
 
 /** Hatte die Person für diese Schicht zugesagt? Nicht lesbar : nein, wie beim Rückgängig (planZurueck.js). */
@@ -72,7 +72,7 @@ async function bescheid(h, r, s, war) {
 }
 /** Der Hinweg, gerufen von `planSchreiben`. */
 export async function rausSchreiben(h, args, einplanen) {
-  tuerPruefen(h, args.von); const r = rausVorbereiten({ weeks: h.weeks ? h.weeks() : [], args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf: h.darf, einplanen, jetzt: h.jetzt ? h.jetzt() : undefined }); if (!r.ok) wirf(r.refus);
+  tuerPruefen(h, args.von); const r = rausVorbereiten({ weeks: h.weeks ? h.weeks() : [], args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf: h.darf, einplanen, jetzt: h.jetzt ? h.jetzt() : undefined, zeileNeu: h.zeileNeu === true }); if (!r.ok) wirf(r.refus);
   await monatPruefen(h, r.datum); const war = await zugesagt(h, r);
   await beideSchreiben(h, r, (z, s) => bildDer(z) === s.bild, patchen, heimholen); const ok = await spur(h, r, args.von, false);
   return { ok: true, art: "raus", raus: r, spur: ok, glocke: await bescheid(h, r, r.seiten[0], war) };
