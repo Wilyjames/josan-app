@@ -474,10 +474,10 @@ export default function PlanungsPanel({
                   <span className="pa2-was">
                     <b>{p.baustelle || tt("ohne Titel")}</b>
                     {p.art === ZU_TUN.OFFEN
-                      ? <span> · {p.funktion} · {tt("Posten offen")}</span>
+                      ? (p.ohneFunktion ? <span> · {tt("Niemand eingeteilt")} · {tt("Funktion fehlt")}</span> : <span> · {p.funktion} · {tt("Posten offen")}</span>)
                       : <span> · {p.name}{p.funktion ? ` (${p.funktion})` : ""} · {p.grund}</span>}
                   </span>
-                  {p.art === ZU_TUN.OFFEN && kannVorschlagen ? (
+                  {p.art === ZU_TUN.OFFEN && kannVorschlagen && !p.ohneFunktion ? (
                     <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
                       onClick={() => vorschlagen({ art: "schicht", tage: [p.d], kaesten: [p.bi], d: p.d, baustelle: p.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
                   ) : null}
@@ -536,10 +536,10 @@ export default function PlanungsPanel({
                             <div key={"o" + z.bi} className="pa2-zeile pa2-gruppe" data-anker={"planung.zutun-" + ZU_TUN.OFFEN}>
                               <span className="pa2-was">
                                 <b>{z.baustelle || tt("ohne Titel")}</b>
-                                <span> · {z.anzahl} {tt("Posten offen")}</span>
+                                {z.ohneFunktion && z.ohneFunktion === z.anzahl ? <span data-anker="planung.funktion-fehlt"> · {tt("Niemand eingeteilt")} · {tt("Funktion fehlt")}</span> : <span> · {z.anzahl} {tt("Posten offen")}</span>}
                                 <span className="pa2-funktionen">{funktionenText(z.funktionen)}</span>
                               </span>
-                              {kannVorschlagen ? (
+                              {kannVorschlagen && !(z.ohneFunktion && z.ohneFunktion === z.anzahl) ? (   /* sans fonction, le brouillon ne peut proposer personne */
                                 <span className="pa2-akt">
                                   <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
                                     onClick={() => vorschlagen({ art: "schicht", tage: [t.d], kaesten: [z.bi], d: t.d, baustelle: z.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
@@ -550,7 +550,7 @@ export default function PlanungsPanel({
                               ) : null}
                               {onKastenOeffnen ? (
                                 <button type="button" className="pa2-btn" data-anker="planung.kasten-oeffnen"
-                                  onClick={() => onKastenOeffnen(z.bi)}>{tt("Öffnen")}</button>
+                                  onClick={() => onKastenOeffnen(z.bi)}>{z.ohneFunktion ? tt("Funktion eintragen") : tt("Öffnen")}</button>
                               ) : null}
                             </div>
                           ))) : null}
