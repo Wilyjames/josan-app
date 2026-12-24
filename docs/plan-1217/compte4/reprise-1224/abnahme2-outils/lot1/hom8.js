@@ -1,0 +1,1 @@
+const al=(t)=>t.split("\n").filter(z=>/^(Alba|Summe)/.test(z)).join("\n");let t=await Z.monat();log("Nov",Z.kopf,"\n"+al(t),"Zeilen",t.split("\n").length);t=await Z.monat(/Dezember/i);log("Dez",Z.kopf,"\n"+al(t));t=await Z.monat();log("Nov 2",Z.kopf,"\n"+al(t),"Zeilen",t.split("\n").length);
