@@ -95,7 +95,7 @@ ${R} .pl-fragen.pl-fragen button+button{border-left:1px solid var(--psd-linie)}
 @container (min-width:23rem) and (max-width:26rem){${R} .pl-fragen.pl-fragen button{min-width:var(--psd-ziel)!important}}
 @container (max-width:22rem){
 ${R} .pl-titel b{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-${R} .pl-zeitleiste .zqz-woche{flex-wrap:nowrap;white-space:nowrap}
+${R} .pl-zeitleiste .zqz-woche{flex-flow:column nowrap;align-items:center;white-space:nowrap}
 ${R} .pl-titel{padding:0 .375rem}
 ${R} .pl-werk .pl-wk.quartiere{padding:0 var(--psd-a2)}
 ${R} .pl-zeitleiste .zqz-woche b{font-size:var(--psd-t-klein)}
@@ -137,6 +137,7 @@ ${R} .pl-seite:not([hidden])~.pl-fragen.pl-fragen button svg{display:none}
 }
 @container (min-width:90rem){${R} .pl-titel .pl-du{display:inline;order:3;font-size:var(--psd-t-klein);color:var(--psd-leise)}}`;
 
+const RUHE = `${R}:not([data-seite],[data-spielt],.pl-voll)`;
 // 3b. aucun panneau sur un autre : les modes de K12 ont leur rangée, la bande d'une autre semaine descend sous l'en-tête
 const RAENGE = `
 ${R} .pl-kopf>.vm-leiste{grid-column:1/-1;grid-row:4;order:0;min-width:0}
@@ -148,6 +149,15 @@ ${R} .pl-kopf .pl-zeitband{position:absolute;z-index:1;top:calc(100% + .5rem);ri
 @container (min-width:62rem){
 ${R} .pl-kopf:has(>.vm-leiste)>.vm-leiste{grid-column:2/-1;grid-row:2;justify-self:start}
 ${R} .pl-kopf:has(>.vm-leiste)>.pl-seit-platz{position:relative;grid-column:1;grid-row:2;top:auto;align-self:center}
+}
+/* au téléphone, ville au repos (24.12., ordre du 22.12. rétabli) : la ville d'abord ; les six questions, les modes et « So geht's » dessous.
+   Un panneau ouvert, le Rundgang ou le plein écran : la scène tient dans la fenêtre, questions en tête, comme avant ce lot. */
+@media (max-width:47.5rem){
+${RUHE}{--ps-scene:max(var(--psd-stadt-h,26rem),46.25rem);height:var(--ps-scene)}
+${RUHE} .pl-kopf{top:.5rem}
+${RUHE} .pl-fragen.pl-fragen{top:auto;bottom:0;border-top:1px solid var(--psd-linie);border-bottom:0}
+${RUHE} .pl-kopf>.vm-leiste.vm-leiste{position:absolute;grid-row:auto;left:0;right:0;top:calc(var(--ps-scene) - .75rem - var(--psd-ziel) - .5rem);transform:translateY(-100%)}
+${RUHE} :is(.pl-start,.pl-zeichen:not([open])){bottom:10rem}
 }`;
 
 // 4. le panneau : un seul cadre ; dedans, des filets. Titre, contenu, gestes.
