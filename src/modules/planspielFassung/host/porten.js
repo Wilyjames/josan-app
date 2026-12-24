@@ -29,6 +29,7 @@ export const PORTEN = {
   // le moteur tourne dans un Worker ; `hier` : le même, sur le fil de l'écran, si le navigateur n'en veut pas
   antrieb: (o, profil) => antriebImArbeiter(o, {
     profil, karte: readFromKarte, akteur: verlaufAkteur, leihe: leiheNeu({ client: queryClient, speicher: () => window.localStorage }), rechte: () => rechteFuerMotor(schalterAn('zwilling:rechte_geliehen_1223') ? rechteLeihgabe() : null), huelle: window.Capacitor && window.Capacitor.getPlatform ? window.Capacitor.getPlatform() : null,
+    netz: () => ({ url: supabase.rest.url, key: supabase.supabaseKey }),
     sitzung: async () => { const { data } = await supabase.auth.getSession(); return data ? data.session : null },
     aufSitzung: (f) => { const { data } = supabase.auth.onAuthStateChange((_e, s) => f(s)); return () => data.subscription.unsubscribe() },
     hier: () => antriebNeu({ ...o, teile: alleTeile, kontext: (alt) => kontextNeu({ sb: supabase, profil: lesesicht(profil), wer: profil, alt }), leseFehler: { liste: leseFehlerListe, auf: aufLeseFehler }, lebt: lebtNeu(supabase) }),
