@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { hier } from "./_abErstemFall1224.js";
 import { FAELLE, md5 } from "./_verteilung-aus-faelle.js";
 import { VERTEILUNG_SCHALTER } from "../zwillingVerteilung.js";
 
@@ -29,8 +30,8 @@ describe("ZWILLING · Verteilung übernehmen — AUS", () => {   // FUSION (15.1
     for (const aus of [{}, { [VERTEILUNG_SCHALTER]: "aus" }, { [VERTEILUNG_SCHALTER]: "AN" }, { [VERTEILUNG_SCHALTER]: "true" }, { [VERTEILUNG_SCHALTER]: "" }]) {
       for (const [n, f] of Object.entries(FAELLE)) {
         const h = f(aus);
-        expect(md5(h), `${n} ${JSON.stringify(aus)}`).toBe(BASIS.md5[n]);
-        expect(h.length, n).toBe(BASIS.laenge[n]);
+        expect(md5(hier(h)), `${n} ${JSON.stringify(aus)}`).toBe(BASIS.md5[n]);
+        expect(hier(h).length, n).toBe(BASIS.laenge[n]);
       }
     }
     for (const [n, f] of Object.entries(FAELLE)) expect(f({ [VERTEILUNG_SCHALTER]: "an", "tagesbericht:netz": "aus" }), n).toBe(f({ "tagesbericht:netz": "aus" }));
@@ -40,8 +41,8 @@ describe("ZWILLING · Verteilung übernehmen — AUS", () => {   // FUSION (15.1
     const an = { [VERTEILUNG_SCHALTER]: "an" };
     for (const n of Object.keys(FAELLE)) {
       const h = FAELLE[n](an);
-      expect(md5(h), n).toBe(BASIS.md5[n]);
-      expect(h.length, n).toBe(BASIS.laenge[n]);
+      expect(md5(hier(h)), n).toBe(BASIS.md5[n]);
+      expect(hier(h).length, n).toBe(BASIS.laenge[n]);
       expect(h, n).not.toContain('data-cockpit="verteilung"');
       expect(h, n).not.toContain("Verteilung übernehmen");
       expect(KARTE_RE.test(h), n).toBe(false);

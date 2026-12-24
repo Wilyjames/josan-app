@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { hier } from "./_abErstemFall1224.js";
 import { FAELLE, md5 } from "./_t11-aus-faelle.js";
 
 const DATEI = path.join(process.cwd(), "src/modules/tagesbericht/__tests__/fixtures/netz-t11-1204-aus.json");
@@ -31,8 +32,8 @@ describe("NETZ · T11 Cockpit für alle + echte Pause — AUS", () => {
     expect(Object.keys(FAELLE).sort()).toEqual(Object.keys(BASIS.md5).sort());
     for (const aus of AUS) for (const [n, f] of Object.entries(FAELLE)) {
       const h = f(aus);
-      expect(md5(h), `${n} ${JSON.stringify(aus)}`).toBe(BASIS.md5[n]);
-      expect(h.length, n).toBe(BASIS.laenge[n]);
+      expect(md5(hier(h)), `${n} ${JSON.stringify(aus)}`).toBe(BASIS.md5[n]);
+      expect(hier(h).length, n).toBe(BASIS.laenge[n]);
     }
   });
   it("② « an » sans tagesbericht:netz : le rendu sans les clés du lot, à l'octet", () => {

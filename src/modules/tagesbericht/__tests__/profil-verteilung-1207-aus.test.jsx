@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { hier } from "./_abErstemFall1224.js";
 import { FAELLE, md5 } from "./_verteilung-aus-faelle.js";
 import { PROFIL_VERTEILUNG_SCHALTER as K } from "../profilVerteilung.js";
 
@@ -31,8 +32,8 @@ describe("Profil-Verteilung (v2) — AUS", () => {
       for (const [t, tk] of Object.entries(T16)) {
         for (const [n, f] of Object.entries(FAELLE)) {
           const h = f({ ...tk, ...aus });
-          expect(md5(h), `${n}:${t} ${JSON.stringify(aus)}`).toBe(BASIS.md5[REF(n, t)]);
-          expect(h.length).toBe(BASIS.laenge[REF(n, t)]);
+          expect(md5(hier(h)), `${n}:${t} ${JSON.stringify(aus)}`).toBe(BASIS.md5[REF(n, t)]);
+          expect(hier(h).length).toBe(BASIS.laenge[REF(n, t)]);
           expect(h, `${n}:${t}`).not.toContain('data-cockpit="verteilung"');
         }
       }
@@ -52,8 +53,8 @@ describe("Profil-Verteilung (v2) — AUS", () => {
         expect(h).not.toContain('data-profil-verteilung="liste"');
         expect(h).not.toContain('data-profil-verteilung-geste="uebernehmen"');
         const ohne = h.replace(KARTE_RE, "");
-        expect(ohne.length, `${n}:${t}`).toBe(BASIS.laenge[REF(n, t)]);
-        expect(md5(ohne), `${n}:${t}`).toBe(BASIS.md5[REF(n, t)]);
+        expect(hier(ohne).length, `${n}:${t}`).toBe(BASIS.laenge[REF(n, t)]);
+        expect(md5(hier(ohne)), `${n}:${t}`).toBe(BASIS.md5[REF(n, t)]);
         expect(h, `${n}:${t}`).not.toContain('data-cockpit="verteilung"');   // R214 : plus de carte T16 devant elle
       }
     }

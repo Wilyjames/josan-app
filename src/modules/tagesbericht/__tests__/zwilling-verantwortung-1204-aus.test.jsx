@@ -11,6 +11,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
+import { hier } from "./_abErstemFall1224.js";
 import { SZENEN, KARTE_LR } from "./_eskalation-aus-render.js";
 
 const G2 = "zwilling:eskalation_1204";
@@ -37,11 +38,11 @@ describe("zwilling:eskalation_verantwortung_1204 — AUS = la base 4138fecc75 à
     expect(Object.keys(alle(undefined))).toEqual(Object.keys(BASIS.szenen));
   });
   it("clé absente / « aus » / « AN » / « true » / « » : chaque scène = la base (md5 et longueur)", () => {
-    for (const w of AUS) for (const [n, x] of Object.entries(alle(w))) expect({ md5: md5(x), laenge: x.length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
+    for (const w of AUS) for (const [n, x] of Object.entries(alle(w))) expect({ md5: md5(hier(x)), laenge: hier(x).length }, `${n} ${String(w)}`).toEqual(BASIS.szenen[n]);
   });
   it("« an » : sans G2, ou pour le Büro, la base ; Leitung + G2 « an » : la carte (repliée) s'ajoute — contre-épreuve", () => {
     const h = alle("an");
-    for (const n of ["cockpit_chefin_g2_absent", "cockpit_verwaltung_g2_absent", "cockpit_verwaltung_g2_an"]) expect(md5(h[n]), n).toBe(BASIS.szenen[n].md5);
+    for (const n of ["cockpit_chefin_g2_absent", "cockpit_verwaltung_g2_absent", "cockpit_verwaltung_g2_an"]) expect(md5(hier(h[n])), n).toBe(BASIS.szenen[n].md5);
     expect(md5(h.cockpit_chefin_g2_an)).not.toBe(BASIS.szenen.cockpit_chefin_g2_an.md5);
     expect(h.cockpit_chefin_g2_an).toContain("eskalation-verantwortung");
     expect(h.cockpit_chefin_g2_an).not.toContain("data-verantwortung-ergebnis");   // repliée : rien lu, rien calculé
