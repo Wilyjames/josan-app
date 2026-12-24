@@ -691,7 +691,7 @@ export default function Entscheidungsfeld({
           </h3>
         </div>
         <nav className="ef-filter" aria-label={tt("Entscheidungen filtern")}>
-          {filterSichtbar.map((f) => (
+          {filterSichtbar.filter((f) => f.code !== "stumm" || zaehler.stumm || filter === "stumm").map((f) => (   // N6 24.12 : « nicht gemessen » steht nur da, wenn etwas darin liegt
             <button
               key={f.code}
               type="button"

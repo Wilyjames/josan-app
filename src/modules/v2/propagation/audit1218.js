@@ -47,6 +47,9 @@ export function dossierZusatz(d, evs, { defVon, versionVon = null, getan = null 
     const v = versionVon && Object.prototype.hasOwnProperty.call(versionVon, o) ? versionVon[o] : undefined;
     return { objekt: o, version: Number.isInteger(v) ? v : null, gelesen: Number.isInteger(v) };
   });
-  const g = getan && Array.isArray(getan[d.id]) ? getan[d.id].map(txt).filter(Boolean) : null;
+  // JUMEAU-2 24.12 : les marques LUES sans aucune marque pour ce dossier = lu et vide (« noch nichts »), plus « nicht gelesen ».
+  //  `getan` null : la lecture est tombée (« nicht gelesen ») ; `getan.laedt` : pas encore lue (rien n'est dit, elle arrive).
+  if (getan && getan.laedt === true) return { abschluss, stand, getan: null };
+  const g = getan && typeof getan === "object" ? (Array.isArray(getan[d.id]) ? getan[d.id].map(txt).filter(Boolean) : []) : null;
   return { abschluss, stand, getan: g === null ? { gelesen: false, aktionen: [] } : { gelesen: true, aktionen: g } };
 }

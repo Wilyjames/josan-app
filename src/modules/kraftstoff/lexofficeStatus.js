@@ -326,6 +326,7 @@ const uhr = (ms) => tsLabel(new Date(ms).toISOString());
 const KLARTEXT = [
   [/^datei:fehlt/, "Beleg-Datei fehlt"],
   [/^datei:nicht_lesbar/, "Beleg-Datei gerade nicht lesbar"],
+  [/^datei:nicht_zugeschnitten/, "Beleg ist noch nicht zugeschnitten, nicht gesendet"],
   [/^datei:typ/, "Dateityp wird von Lexoffice nicht angenommen"],
   [/^datei:zu_gross/, "Datei zu groß für Lexoffice (höchstens 5 MB)"],
   [/^daten:name_fehlt/, "Bezeichnung fehlt"],

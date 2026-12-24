@@ -42,7 +42,7 @@ export function tagWort(tag, heute) {
 /** L'événement donné au moteur pour une panne (les champs de simkern/_vertrag.js, FELDER). */
 export function ereignisVon(art, id, tag, bis = tag) {
   if (art === "person") return { art: "ausfall", personId: id, von: tag, bis };
-  if (art === "fahrzeug") return { art: "panne", fahrzeugId: id, von: tag, bis };
+  if (art === "fahrzeug") return { art: "panne", fahrzeugId: id, von: tag, ...(bis ? { bis } : {}) };   // bis null : une panne dont personne ne connaît la fin
   return { art: "unterkunft_weg", hausId: id };
 }
 
@@ -73,7 +73,7 @@ export function abdruckVon(option) {
 /** UNE panne → son PLAN. Le seul calcul : `rechnen`. */
 export function einePanne(EIN, { art, id }, tag, merk = null, bis = tag) {
   const ereignis = ereignisVon(art, id, tag, bis), key = `${art}:${id}`;
-  const r = rechnen(EIN, [ereignis], { anzahl: 1, bis, ...(merk ? { merk } : {}) });
+  const r = rechnen(EIN, [ereignis], { anzahl: 1, ...(bis ? { bis } : {}), ...(merk ? { merk } : {}) });
   if (!r.gelesen || liste(r.abgelehnt).length) {
     return { plan: null, key, art, id, grund: r.gelesen ? txt(r.abgelehnt[0] && r.abgelehnt[0].grund) || "Dieser Ausfall lässt sich nicht rechnen." : r.grund, nichtGelesen: liste(r.nichtGelesen) };
   }
@@ -157,7 +157,7 @@ export function planSatz(p, vergleich) {
 /** … avec l'ERGEBNIS entier de `rechnen` (`ergebnis`) : ce que la feuille « Übernehmen » lit pour bâtir son geste. */
 export function planPruefenMitErgebnis(EIN, plan, { merk = null } = {}) {
   if (!plan || !plan.art) return { gelesen: false, grund: "Kein Plan zum Prüfen.", plan: null, gleich: false, vergleich: "neu", satz: "", ergebnis: null };
-  const e = einePanne(EIN, { art: plan.art, id: plan.id }, plan.tag, merk, plan.bis || plan.tag);
+  const e = einePanne(EIN, { art: plan.art, id: plan.id }, plan.tag, merk, plan.bis === null ? null : plan.bis || plan.tag);
   if (!e.plan) return { gelesen: false, grund: e.grund, plan: null, gleich: false, vergleich: "neu", satz: "", ergebnis: null };
   const p = e.plan, vergleich = plan.abdruck === undefined ? "neu" : p.zustand === plan.zustand && p.abdruck === plan.abdruck ? "gleich" : "anders";
   return { gelesen: true, grund: null, plan: p, gleich: vergleich === "gleich", vergleich, ergebnis: e.ergebnis, satz: planSatz(p, vergleich) };

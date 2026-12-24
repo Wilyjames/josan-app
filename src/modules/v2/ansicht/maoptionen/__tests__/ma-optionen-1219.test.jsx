@@ -14,7 +14,7 @@ import { PLANEN_KOMPLEMENTE_APP, PLANEN_COMMITS_APP } from "../../../../planenSm
 import { MA1_HEUTE_PAARE, MA1_REIHE_PAARE } from "../../../../ma-design/__tests__/_ma1-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
-import { execFileSync } from "node:child_process"; import { createHash } from "node:crypto";
+import { execFile, execFileSync } from "node:child_process"; import { availableParallelism } from "node:os"; import { createHash } from "node:crypto";
 import { describe, it, expect, afterEach, vi } from "vitest";
 import { createElement as h, Fragment } from "react";
 import { renderToStaticMarkup as r } from "react-dom/server";
@@ -108,7 +108,7 @@ describe("concept 10.5 · ④ gardes", () => {
   it("aucune écriture ni envoi : ni supabase, ni fetch, ni storage, ni repository", () => {
     for (const w of ["supabase", "fetch(", "localStorage", "repository", "insert", "upsert", "rpc("]) expect(src, w).not.toContain(w);
   });
-  it("hôte V2TerrainMa.jsx : même nombre de lignes, 2 lignes complétées ; MaHeute.jsx et App.jsx sans trace du lot", () => {
+  it("hôte V2TerrainMa.jsx : même nombre de lignes, 2 lignes complétées ; MaHeute.jsx et App.jsx sans trace du lot", async () => {
     const p = "src/modules/v2/ansicht/terrain/V2TerrainMa.jsx";
     // C2-CODIERT-GETESTET (I77) : la pose n a modifié l'hôte et les deux écrans d'avant par d'autres lots (MaEcht, quellen, pose n) — la
     // base figée 21031e1076 ne vaut plus. Preuve : nos deux compléments, une fois chacun ; l'hôte SANS eux n'a aucune trace du lot,
@@ -150,7 +150,22 @@ describe("concept 10.5 · ④ gardes", () => {
     //  ④bis D4 : toute fusion de la fenêtre qui touche ces fichiers est comparée à la fusion AUTOMATIQUE de ses 2 parents
     //    (git merge-tree --write-tree) : conflit sur ces fichiers, écart, ou plus de 2 parents → NON PROUVÉ.
     // LIMITE écrite : le lot est déjà posé dans l'essai : ce qui s'y est passé AVANT M n'est couvert que par ③ et ⑤.
-    const git = (...a) => execFileSync("git", a, { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+    // 24.12 : MÉMOIRE des réponses de git, pour cet essai seulement (rien sur le disque). Une même commande rend la même réponse, ou la même
+    // erreur. `show` n'est pas gardé (des textes de plusieurs Mo). `vorab` remplit cette mémoire avec les MÊMES commandes, plusieurs à la
+    // fois ; ce qui n'y est pas est demandé comme avant. La mesure ci-dessous ne change pas.
+    const OPT = { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }, antworten = new Map();
+    const git = (...a) => {
+      const k = a.join("\0"); let x = antworten.get(k);
+      if (!x) { try { x = { o: execFileSync("git", a, OPT).toString("utf8") }; } catch (e) { x = { e }; } if (a[0] !== "show") antworten.set(k, x); }
+      if (x.e) throw x.e;
+      return x.o;
+    };
+    const holen = (...a) => new Promise((fertig) => { execFile("git", a, { ...OPT, encoding: "buffer" }, (e, out) => {
+      // seul un code de sortie de git est gardé (conflit de merge-tree, objet absent) ; toute autre panne sera redemandée
+      if (!e) antworten.set(a.join("\0"), { o: out.toString("utf8") });
+      else if (typeof e.code === "number") antworten.set(a.join("\0"), { e: Object.assign(e, { status: e.code, stdout: out }) });
+      const x = antworten.get(a.join("\0")); fertig(!x ? "" : x.e ? String(x.e.stdout || "") : x.o);
+    }); });
     // 23.12 : le parent d'un commit est l'enfant d'un autre. Le texte ramené à la base n'est calculé qu'une fois par révision, gardé par son sha256 ;
     // un texte que l'aide refuse lève à chaque demande, comme avant.
     const einmal = (f) => { const da = new Map(); return (rev) => { if (!da.has(rev)) { try { da.set(rev, { h: createHash("sha256").update(f(rev)).digest("hex") }); } catch (e) { da.set(rev, { e }); } }
@@ -221,6 +236,15 @@ describe("concept 10.5 · ④ gardes", () => {
       ["ae1f0fa9d848c36df6955f3947e95b8f52a40ad7", "e808267100377397b16e365b28b08f51be42f434"],   // CSS-BUERO lots 1 et 2
     ];
     for (const [hin, zurueck] of HIN_UND_ZURUECK) expect(git("diff", "--name-only", `${hin}^`, zurueck, "--", ...EPINGLES).trim(), `aller-retour ${hin} … ${zurueck}`).toBe("");
+    const offen = [...fenster], vorab = async () => { for (let c = offen.pop(); c; c = offen.pop()) {
+      const eltern = (await holen("rev-list", "--parents", "-n", "1", c)).trim().split(" ").slice(1);
+      if (eltern.length !== 2) continue;
+      for (const par of eltern) if ((await holen("diff", "--name-only", par, c, "--", ...EPINGLES)).trim()) {
+        await holen("cat-file", "-e", `${par}:${LOT_DIR}/MaOptionen.jsx`); await holen("diff", "--name-only", par, c, "--", LOT_DIR, `:(exclude)${LOT_DIR}/__tests__`); }
+      const baum = (await holen("merge-tree", "--write-tree", "--name-only", eltern[0], eltern[1])).split("\n")[0].trim();
+      if (baum) await holen("diff", "--name-only", baum, c, "--", ...EPINGLES);
+    } };
+    await Promise.all(Array.from({ length: availableParallelism() }, vorab));
     for (const c of fenster) {
       const eltern = git("rev-list", "--parents", "-n", "1", c).trim().split(" ").slice(1);
       // règle STRICTE (D5) : tout commit non-fusion de la fenêtre qui touche ces fichiers, sur la ligne principale OU apporté par le côté

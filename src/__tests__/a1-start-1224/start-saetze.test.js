@@ -1,6 +1,6 @@
 // A1 (24.12.2026) — la page de démarrage, phrase par phrase : ce qui était faux ou flou. DONNÉES INVENTÉES.
 import { it, expect } from "vitest";
-import { fehltText, fehltTat, fehltTitel } from "../../modules/v2/ansicht/lage/fehltWort1224.js";
+import { fehltText, fehltTat, fehltTitel, fehltZiel } from "../../modules/v2/ansicht/lage/fehltWort1224.js";
 import { ortKurz, eskalationenBuendeln } from "../../modules/v2/anschluss/signaleWorte1224.js";
 import { sollKaskade } from "../../modules/zwillingRegler/q5t7/tempo.js";
 import { wochenMessenVoll } from "../../modules/zwillingRegler/leitstand/kette.js";
@@ -12,6 +12,8 @@ it("un matériel qui manque se commande, une personne se remplace", () => {
   expect([fehltTitel(["1 × SI"]), fehltTat(["1 × SI"])]).toEqual(["Offene Rolle", "Ersatz für 1 × SI suchen"]);
   expect([fehltTitel(["1 × SI", "2 × Material: Funkgerät"]), fehltTat(["1 × SI", "2 × Material: Funkgerät"])]).toEqual(["Es fehlt", "Ersatz für 1 × SI suchen und 2 × Funkgerät beschaffen"]);
   expect(fehltTitel([])).toBe("Offene Rolle");
+  expect([fehltZiel(["3 × Material: Handlampe"]), fehltZiel(["1 × Fahrzeug: zulässiges Fahrzeug"]), fehltZiel(["1 × SI", "1 × Unterkunft: Bett"]), fehltZiel([])]).toEqual([{ view: "material", wort: "Material öffnen" }, { view: "fzzuord", wort: "Fuhrpark öffnen" }, null, null]);
+  expect([fehltTitel(["1 × Unterkunft: Bett"]), fehltText(["1 × Fahrzeug: zulässiges Fahrzeug", "1 × Unterkunft: Bett"]), fehltTitel(["1 × Fahrzeug: zulässiges Fahrzeug", "1 × Unterkunft: Bett"])]).toEqual(["Unterkunft fehlt", "1 × zulässiges Fahrzeug, 1 × Bett", "Es fehlt"]);
 });
 
 it("les Schichten qui tournent encore comptent dans la journée ; un jour vide reste vide", () => {
