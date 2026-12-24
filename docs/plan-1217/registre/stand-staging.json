@@ -1,6 +1,6 @@
 {
- "am": "2026-12-24T03:59:12.921Z",
- "paket": "index-C2ZVrjqQ.js",
+ "am": "2026-12-24T04:25:59.294Z",
+ "paket": "index-DLB1xppD.js",
  "migrationen": [
   "20260717000000",
   "20260717000001",
@@ -1779,6 +1779,7 @@
   "20261223305000",
   "20261223306000",
   "20261223307000",
+  "20261223308000",
   "20261223360000",
   "20261223361000",
   "20261223410000",
@@ -1801,6 +1802,7 @@
   "20261223540400",
   "20261223550001",
   "20261223560000",
+  "20261223561000",
   "20261223600000",
   "20261223620000",
   "20261223621000",
@@ -1851,6 +1853,8 @@
   "20261223667000",
   "20261223668000",
   "20261223669000",
+  "20261223670000",
+  "20261223671000",
   "20261223672000",
   "20261223673100",
   "20261223675000",
@@ -1858,7 +1862,9 @@
   "20261223677000",
   "20261223678000",
   "20261223679000",
-  "20261224000100"
+  "20261224000100",
+  "20261224000200",
+  "20261224000500"
  ],
  "schalter": {
   "abschluss:lohnkosten_beim_abschluss": "an",
@@ -2422,6 +2428,7 @@
   "fix:feld_cursor_1223": "an",
   "fix:fragilitaet_doppel_1219": "an",
   "fix:frist_entfernen_1222": "an",
+  "fix:frist_kunde_1222": "an",
   "fix:fuhrpark_gleichzeitig_1218": "an",
   "fix:gf_cockpit_schnell_1220": "an",
   "fix:glocke_prioritaet_zusage_au_1213": "an",
@@ -3341,6 +3348,7 @@
   "ma:arbeitsunfall": "an",
   "ma:audit_fix_1208": "an",
   "ma:buerotage_anzeige": "an",
+  "ma:entwurf_bleibt_1224": "an",
   "ma:heute_block_1219": "an",
   "ma:heute_karte": "an",
   "ma:heute_karte_lesung": "an",
@@ -3516,6 +3524,7 @@
   "perf:dokumente_archiv_hinten_1216": "an",
   "perf:koepfe_ganz_geraet": "an",
   "perf:lauf_worker_1218": "an",
+  "perf:ma_heute_sofort_1223": "an",
   "perf:ma_heute_wartet": "an",
   "perf:ma_katalog_marke_sofort": "an",
   "perf:ma_leicht_1223": "an",
@@ -4362,6 +4371,41 @@
  },
  "funktionen": [
   {
+   "name": "ln-mail",
+   "version": 7,
+   "am": "2026-12-23T19:38:24.404Z"
+  },
+  {
+   "name": "admin-accounts",
+   "version": 24,
+   "am": "2026-12-23T15:01:12.351Z"
+  },
+  {
+   "name": "tagesbericht-anhang-loeschen",
+   "version": 4,
+   "am": "2026-11-28T14:56:00.999Z"
+  },
+  {
+   "name": "lexoffice-tankbeleg",
+   "version": 9,
+   "am": "2026-12-14T17:20:14.229Z"
+  },
+  {
+   "name": "assistent-ki",
+   "version": 8,
+   "am": "2026-11-11T17:00:13.137Z"
+  },
+  {
+   "name": "kartenlink",
+   "version": 7,
+   "am": "2026-12-24T03:00:09.338Z"
+  },
+  {
+   "name": "backfill",
+   "version": 19,
+   "am": "2026-11-11T23:07:05.862Z"
+  },
+  {
    "name": "netz-vorschlaege",
    "version": 15,
    "am": "2026-12-14T20:15:53.510Z"
@@ -4372,9 +4416,9 @@
    "am": "2026-12-23T12:35:19.981Z"
   },
   {
-   "name": "tagesbericht-anhang-loeschen",
-   "version": 4,
-   "am": "2026-11-28T14:56:00.999Z"
+   "name": "push-dispatch",
+   "version": 14,
+   "am": "2026-12-23T12:35:25.408Z"
   },
   {
    "name": "adressen",
@@ -4382,44 +4426,9 @@
    "am": "2026-12-24T03:03:12.217Z"
   },
   {
-   "name": "lexoffice-tankbeleg",
-   "version": 9,
-   "am": "2026-12-14T17:20:14.229Z"
-  },
-  {
-   "name": "backfill",
-   "version": 19,
-   "am": "2026-11-11T23:07:05.862Z"
-  },
-  {
-   "name": "push-dispatch",
-   "version": 14,
-   "am": "2026-12-23T12:35:25.408Z"
-  },
-  {
-   "name": "admin-accounts",
-   "version": 24,
-   "am": "2026-12-23T15:01:12.351Z"
-  },
-  {
    "name": "konfig",
    "version": 17,
    "am": "2026-12-23T12:35:15.103Z"
-  },
-  {
-   "name": "ln-mail",
-   "version": 7,
-   "am": "2026-12-23T19:38:24.404Z"
-  },
-  {
-   "name": "kartenlink",
-   "version": 7,
-   "am": "2026-12-24T03:00:09.338Z"
-  },
-  {
-   "name": "assistent-ki",
-   "version": 8,
-   "am": "2026-11-11T17:00:13.137Z"
   }
  ]
 }
