@@ -40,3 +40,11 @@ export function unfallLage(liste, heute) {
   const fertig = da.length - bg.length - rest.length;
   return { punkte, satz: !da.length ? "Noch kein Arbeitsunfall ist gemeldet." : punkte.length ? `${fertig} von ${da.length} gemeldeten Arbeitsunfällen ${fertig === 1 ? "ist" : "sind"} fertig bearbeitet, bei ${da.length - fertig} fehlt noch etwas.` : `Alle ${da.length} gemeldeten Arbeitsunfälle sind fertig bearbeitet.` };
 }
+
+/** Was die Bande des Zwillings über diesen Schirm sagt (24.12.) : sie zählt nur die Entscheidungen und sagte « 0 · ruhig » über einer offenen
+ *  BG-Anzeige. Eine Zahl und ein Wort, nie ein Name. null = nicht gelesen oder nichts offen. */
+export function unfallBefund(liste, heute) {
+  const l = unfallLage(liste, heute); if (!l || !l.punkte.length) return null;
+  const n = l.punkte.reduce((s, p) => s + p.anzahl, 0), ton = l.punkte.some((p) => p.id === "bg" && p.gruppe === "heute") ? "rot" : "orange";
+  return { zahlen: [{ n, text: n === 1 ? "Arbeitsunfall offen" : "Arbeitsunfälle offen", ton }], zeilen: [{ ton }] };
+}
