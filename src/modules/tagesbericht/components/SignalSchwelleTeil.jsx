@@ -9,7 +9,7 @@
 //  Lecture des Schwellen en vigueur au MONTAGE de la partie (la carte est ouverte, le choix fait) — jamais au rendu du Cockpit ;
 //  « nicht gelesen » quand elles manquent, jamais « in Ordnung ».
 // ============================================================
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -20,7 +20,7 @@ import { schwelleSignale, geltendeSchwelle, schwelleAenderung, schwelleVergleich
 import { zwillingSignalReglerAn } from "../zwillingSignalRegler.js";   // lot T6a (M10-A7, 04.12) : clé zwilling:signal_regler_1204
 import SignalReglerTeil from "./SignalReglerTeil.jsx";               import { tiefZu } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../../zwillingRegler/NurAnsehen.jsx";   // lot T6a
 
-const GRUND_MIN = 3;
+// der Grund ist freiwillig (lib/grundFrei.js)
 const GRUND_MAX = 300;
 const std = (n) => (n === 0 ? tt("keine") : `${n} ${tt(n === 1 ? "Stunde" : "Stunden")}`);
 
@@ -59,7 +59,7 @@ export default function SignalSchwelleTeil({ verlauf, artWahl = null, entwurf = 
   const roh = { art: "signal_schwelle", signal: sig, wert: wertJetzt === "" ? NaN : Number(wertJetzt), quelle, beleg: entwurf && entwurf.beleg ? entwurf.beleg : null };
   const schluessel = JSON.stringify([sig, wertJetzt, schwellen ? gilt.version : null]);
   const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
 
   const simulieren = () => {
     if (!schwellen) { setMeldung({ fehler: true, text: tt(T.schwellen_nicht_gelesen) }); return; }
@@ -86,7 +86,7 @@ export default function SignalSchwelleTeil({ verlauf, artWahl = null, entwurf = 
     setLaeuft(true); setMeldung(null);
     let res;
     try {
-      res = await repo.anwenden({ entwurf: { art: "signal_schwelle", signal: a.signal, wert: a.wert, quelle: a.quelle }, grund: grund.trim(), stand: a.stand, ergebnis: r.ergebnis });
+      res = await repo.anwenden({ entwurf: { art: "signal_schwelle", signal: a.signal, wert: a.wert, quelle: a.quelle }, grund: grundSatz(grund), stand: a.stand, ergebnis: r.ergebnis });
     } catch { res = { fehler: T.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(res)) { await fehler(res); return; }

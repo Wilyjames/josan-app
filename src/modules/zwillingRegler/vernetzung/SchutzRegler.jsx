@@ -7,12 +7,12 @@
 //  leur valeur, avec « Noch ohne Wirkung » : aucun lecteur ne les lit encore (V6.*), elles ne s'offrent donc pas au réglage
 //  ici (le setter serveur les accepte). Une « Grenze » est seulement affichée. Aucun nom de personne.
 // ============================================================
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { schutzReglerLaden } from "../../../lib/vernetzung/leser.js"; import "../../../lib/vernetzung/leserRpc.js";   // C21 : l'appel serveur par défaut
 import { PLAFOND_NAME, SCHUTZ_FEHLER } from "./schutzText.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js"; import NurAnsehen from "../NurAnsehen.jsx"; const fehlerWort = (c) => (c === "42501" ? nurAnsehen(SCHUTZ_FEHLER[c]) : SCHUTZ_FEHLER[c]);
 
-const GRUND_MIN = 3;
+// der Grund ist freiwillig (lib/grundFrei.js)
 const GRUND_MAX = 300;
 
 async function rpc(name, args) {
@@ -39,9 +39,9 @@ export default function SchutzRegler({ porten = null }) {
   const zeilen = Array.isArray(d.zeilen) ? d.zeilen : [];
   const plafonds = zeilen.filter((z) => z.leser);
   const inventar = zeilen.filter((z) => !z.leser);
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
   const stellen = async (z, n) => {
-    const r = await setzen({ p_id: z.id, p_wert: n, p_grund: grund.trim() });
+    const r = await setzen({ p_id: z.id, p_wert: n, p_grund: grundSatz(grund) });
     if (r && r.fehler) { setMeldung({ fehler: true, text: fehlerWort(r.code) || "Nicht gespeichert — bitte erneut versuchen." }); return; }
     setMeldung({ fehler: false, text: `${PLAFOND_NAME[z.id] || z.id}: Stufe ${n}` });
     setGrund("");
@@ -59,7 +59,7 @@ export default function SchutzRegler({ porten = null }) {
       {!z.leser ? <small className="zrg-hinweis">{tt("Noch ohne Wirkung: diese Stelle liest den Wert noch nicht.")}</small> : null}
       {d.darf && z.art === "stufe" && z.leser ? (
         <ul className="zrg-chips" aria-label={tt("Stufe wählen")}>
-          {[0, 1, 2, 3, 4, 5].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={String(n) === z.wert} disabled={!grundOk} title={grundOk ? "" : `Erst einen Grund schreiben (${GRUND_MIN} bis ${GRUND_MAX} Zeichen)`} onClick={() => stellen(z, n)}>{n}</button></li>)}
+          {[0, 1, 2, 3, 4, 5].map((n) => <li key={n}><button type="button" className="zrg-chip" aria-pressed={String(n) === z.wert} disabled={!grundOk} title={grundOk ? "" : `Der Grund ist zu lang (höchstens ${GRUND_MAX} Zeichen)`} onClick={() => stellen(z, n)}>{n}</button></li>)}
         </ul>
       ) : null}
     </li>
@@ -67,8 +67,8 @@ export default function SchutzRegler({ porten = null }) {
   return (
     <section className="zrg-block" aria-label={tt("Schutz als Regler")} data-vernetzung="schutz">
       <h3>{tt("Schutz als Regler")}</h3>
-      <p className="zrg-hinweis">{tt("Jeder Schutz hat eine Obergrenze. Standard ist der Wert von heute. Ändern nur mit Grund; jede Änderung steht im Verlauf.")}</p>
-      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={GRUND_MAX} placeholder={tt("Grund (Pflicht)")} aria-label={tt("Grund")} /> : <NurAnsehen klasse="zrg-hinweis" />}
+      <p className="zrg-hinweis">{tt("Jeder Schutz hat eine Obergrenze. Standard ist der Wert von heute. Jede Änderung steht im Verlauf.")}</p>
+      {d.darf ? <input className="zrg-eingabe" type="text" value={grund} onChange={(e) => setGrund(e.target.value)} maxLength={GRUND_MAX} placeholder={tt("Grund (freiwillig)")} aria-label={tt("Grund")} /> : <NurAnsehen klasse="zrg-hinweis" />}
       {meldung ? <p className="zrg-meldung" data-ton={meldung.fehler ? "fehler" : "ok"} role="status">{tt(meldung.text)}</p> : null}
       <ul className="zrg-liste">{plafonds.map(zeile)}</ul>
       <button type="button" className="zrg-chip" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? tt("Weitere Schutz-Stellen ausblenden") : `${tt("Weitere Schutz-Stellen")} (${inventar.length})`}</button>

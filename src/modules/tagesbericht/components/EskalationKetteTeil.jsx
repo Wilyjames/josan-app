@@ -9,14 +9,14 @@
 //  Lecture des chaînes (et du juge par étape) au MONTAGE de la partie — jamais au rendu du Cockpit ; « nicht gelesen » quand
 //  elles manquent, jamais « in Ordnung ».
 // ============================================================
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M10-V5 (04.12) porte visuelle : les icônes au trait du design system
 import { ketteRepository } from "../zwillingEskalation.js";
 import { entwurfLeeren } from "../zwillingEntwurf.js";
-import { lastZeilen, belegText, GRUND_MIN, GRUND_MAX } from "../rejeuReglage.js";
+import { lastZeilen, belegText, GRUND_MAX } from "../rejeuReglage.js";
 import { ketteNormal, ketteAenderung, kettePlanSchritte, ketteErgebnis, ketteText, ketteZeilen, ketteFehlerText, ketteVersionZeilen,
   geltendeKette, ketteWorte, KETTE_TEXT as T, KETTE_PALIER_TEXT, KETTE_SCHUTZ_ERLAUBT, KETTE_MAX_WERKTAGE } from "../eskalationKette.js";
 import { PALIER_NAMEN, werteVon } from "../../../lib/zwilling/reglerSimulation.js";
@@ -84,7 +84,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
   const roh = { art: "eskalation", ablaufId, nr: nrZahl, wert, quelle, beleg };
   const schluessel = JSON.stringify([ablaufId, nrZahl, wert, gilt ? gilt.version : null]);
   const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
 
   const anhalten = () => { const l = lauf.current; lauf.current = null; if (l) l.abbrechen(); setRechnet(null); };
   const simulieren = async () => {
@@ -138,7 +138,7 @@ export default function EskalationKetteTeil({ verlauf, entwurf = null, modelle =
     setLaeuft(true); setMeldung(null);
     let res;
     try {
-      res = await repo.anwenden({ entwurf: { art: "eskalation", ablauf_id: a.ablaufId, nr: a.nr, wert: a.wert, quelle: a.quelle }, grund: grund.trim(), stand: a.stand, ergebnis: r.ergebnis });
+      res = await repo.anwenden({ entwurf: { art: "eskalation", ablauf_id: a.ablaufId, nr: a.nr, wert: a.wert, quelle: a.quelle }, grund: grundSatz(grund), stand: a.stand, ergebnis: r.ergebnis });
     } catch { res = { fehler: T.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(res)) { await fehler(res); return; }

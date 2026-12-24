@@ -76,7 +76,7 @@ describe("① repliée, ouverte", () => {
 });
 
 describe("② Simulieren, Übernehmen, Verwerfen, Zurücksetzen", () => {
-  it("Simulieren 0 appel ; Übernehmen 1 appel (forme fermée, version lue 3, résumé) ; relu ; gris sans motif et après un changement non simulé", async () => {
+  it("Simulieren 0 appel ; Übernehmen 1 appel (forme fermée, version lue 3, résumé) ; relu ; gris seulement après un changement non simulé", async () => {
     const p = repo();
     const { m } = await offen(p);
     let r = m.r;
@@ -88,7 +88,7 @@ describe("② Simulieren, Übernehmen, Verwerfen, Zurücksetzen", () => {
     expect(attr(r, "data-regler-ergebnis").length).toBe(1);
     expect(r.text(attr(r, "data-regler-aenderung")[0])).toBe("TÜV (HU) läuft ab: 90 / 30 / 7 Tage vorher · Priorität normal → 120 / 30 / 7 Tage vorher · Priorität hoch");
     expect(attr(r, "data-regler-zeile", "offen").map((k) => r.text(k))).toEqual(["Heute in der Warnung: 5 → 5 (±0)"]);
-    expect(geste(r, "uebernehmen").props.disabled).toBe(true);   // sans motif
+    expect(geste(r, "uebernehmen").props.disabled).toBe(false);   // motif facultatif (24.12)
     attr(r, "data-regler-grund")[0].props.onChange({ target: { value: "Werkstatt-Termine früher" } }); r = zeichnen(m.el);
     expect(geste(r, "uebernehmen").props.disabled).toBe(false);
     // un changement après la simulation : gris jusqu'à la prochaine simulation
