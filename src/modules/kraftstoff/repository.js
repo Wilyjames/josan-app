@@ -2031,7 +2031,7 @@ const kv = {
     const jetzt = new Date().toISOString();
     const schuld = schuldVon(S.bewegungen, alt.maId);
     const betrag = rund2(Math.min(alt.betrag, schuld));
-    if (!(betrag > 0)) throw new Error("Keine offene Differenz mehr — nichts abzuziehen");
+    if (!(betrag > 0)) throw new Error("Keine offene Differenz mehr — nichts abzuziehen"); const restNach = rund2(schuld - betrag);   // 24.12.2026 : die Glocken nennen den wirklichen Rest
     const ausgleich = {
       id: uid(), maId: alt.maId, betrag, grund: "lohnabzug", refId: alt.id,
       notiz: `${alt.grund} — mit Lohn ${zielMonat || alt.monat} verrechnet${verschobenVon ? ` (verschoben von ${verschobenVon}: Lohn dort schon freigegeben)` : ""}`,
@@ -2049,7 +2049,7 @@ const kv = {
     await melde({ an: "ma:" + alt.maId, typ: "kraftstoff_lohnabzug", prioritaet: "wichtig",
       id: "ks-lohnabzug-ma:" + id,
       titel: "Vom Lohn abgezogen",
-      text: `${euro(betrag)} — ${alt.grund}, Lohn ${neu.monat}. Dein Kraftstoff-Konto ist wieder ausgeglichen.`,
+      text: `${euro(betrag)} — ${alt.grund}, Lohn ${neu.monat}. ${restNach ? `Auf deinem Kraftstoff-Konto sind noch ${euro(restNach)} offen.` : "Dein Kraftstoff-Konto ist wieder ausgeglichen."}`,
       ziel: { tab: "antr", bereich: "kraftstoff" } });
     if (verschobenVon)   // décision Proprietaire 10.11 : le Lohn apprend le report
       await melde({ an: "dispo:lohn", typ: "kraftstoff_lohnabzug_verschoben", prioritaet: "wichtig",
@@ -2060,7 +2060,7 @@ const kv = {
     await melde({ an: "dispo:kraftstoff", typ: "kraftstoff_lohnabzug", prioritaet: "normal",
       id: "ks-lohnabzug-kf:" + id,
       titel: "Lohnabzug bestätigt",
-      text: `${alt.maName || alt.maId}: ${euro(betrag)} abgezogen — Konto auf 0.`,
+      text: `${alt.maName || alt.maId}: ${euro(betrag)} abgezogen — ${restNach ? `am Konto noch ${euro(restNach)} offen` : "Konto auf 0"}.`,
       ziel: { view: "fuel" } });
     // 03.09.2026 — PROPRIETAIRE TRANCHE (Q7). Les quatre décisions d'argent de ce
     // module étaient MUETTES : la retenue sur salaire se décidait, s'appliquait,
@@ -3036,7 +3036,7 @@ const _kraftstoffRepositoryRoh = {
       ref: neu.id, vorher: alt.status, nachher: neu.status,
       details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
         art: neu.erledigtArt, anfrage: neu.anfrageId || null, grund: neu.grund, lohnabzug: lz ? lz.id : null, lohnMonat: lz ? lz.monat : null } });
-    return neu;
+    return lz ? { ...neu, lohnMonat: lz.monat } : neu;   // 24.12.2026 : der Schirm nennt den Monat der Lohnzeile (nicht gespeichert)
   },
 
   /** @rueckweg freigabeKorrigieren — une Freigabe se CORRIGE (montant, motif Pflicht, ligne de

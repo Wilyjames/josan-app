@@ -7,7 +7,7 @@
 import { useMemo, useState } from "react"; import { leerSatz, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { queryClient } from "../../../data/queryClient.js"; import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js"; import { leseFehlerFuer } from "../../../lib/leseFehler.js"; import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
-import { dateLabel } from "../../../lib/dates.js";
+import { dateLabel, monthLabel } from "../../../lib/dates.js";
 // 05.09.2026 — DÉCISION n°7 DE PROPRIETAIRE : l'écart d'un Beleg reste au
 // Kraftstoff-Konto ET se lit ici. Cas DÉRIVÉS, jamais écrits (voir l'en-tête
 // de `belegdifferenzFaelle` : une seconde ligne de dette retiendrait deux
@@ -135,8 +135,8 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   const erledigen = async (r, art, mitLohn = false) => {
     if (busy) return;
     nimm(r.id);
-    try { await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
-      toast && toast("✓ " + tt(mitLohn ? "Im Lohn dieses Monats abgezogen" : "Rückzahlung verbucht"));
+    try { const q = await lt.rueckzahlungErledigen({ id: r.id, art, mitLohn });
+      toast && toast("✓ " + (mitLohn ? `${tt("Wird vom Lohn abgezogen")} · ${monthLabel(q && q.lohnMonat)}` : tt("Rückzahlung verbucht")));
     } catch (e) { toast && toast(tt(e.message), "err"); }
     finally { gib(r.id); }
   };

@@ -2,7 +2,7 @@
 import { MEM, setDemo, sGet, sSet } from "../../../lib/storage.js";
 import { _readFromFuerBank } from "../../../data/backendFlag.js";
 import { kraftstoffRepository as ks, FUELREQ_KEY } from "../repository.js";
-import { _resetDemo } from "../../notifications/repository.js";
+import { _resetDemo, notificationsRepository } from "../../notifications/repository.js";
 import { berlinTag } from "../../../lib/dates.js";
 
 export const KF = { bearbeiter: "Test-Manager", rolle: "kraftstoff" };
@@ -26,3 +26,4 @@ export async function vorschuss({ betrag = 50, monat = null, id = "ma-x", name =
   return { a, tx: r.transaktionId };
 }
 export const fordern = (a, betrag = 50) => ks.rueckzahlungAnfordern({ anfrageId: a.id, maId: "ma-x", maName: "Test Person", betrag, grund: "Schicht storniert", ...KF });
+export const glocke = async (id) => (await notificationsRepository.meldungenVomTyp()).find((n) => n && n.id === id) || null;
