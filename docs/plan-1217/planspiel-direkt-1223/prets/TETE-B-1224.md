@@ -58,3 +58,14 @@ Dehors, voulu : 520400, 540100 (le Chef lit d'abord), 674000, 150700 (Sakra corr
 - Construction verte sur 26aece06856 (un commit avant). Registres refaits par leurs scripts : lecture prouvée sur 751 fichiers.
 - Migrations en plus de B : 20261223670000, 20261223671000, 20261223680000. 20261224000400 reste à ne pas poser.
 - **Pas encore prouvé** : page ouverte, entête et bandes, bancs ciblés, PGlite des migrations neuves. À ne pas poser avant mon mot.
+
+## 24.12 : POUR COORD2, 20261224000400 (Ketten) par-dessus l'ancienne version
+Essai en PGlite, arbre entier jusqu'à elle, données inventées, schéma comparé à l'octet.
+- **Elle se pose proprement par-dessus l'ancienne.** Elle n'ajoute qu'une chose : le déclencheur `probe_trg_12_ketten_medizin` sur `dokumente_wache_probe`. Rejouée, elle ne change plus rien. Le résultat est le même que posée seule.
+- Le nouveau retour arrière rend exactement l'état d'avant. L'**ancien** retour arrière est refusé dès que la table témoin est alignée (« cannot drop function ketten_medizin_wache() ») : prendre celui de c4/h98-naechste-1224 @ e95490ce4d8.
+- À faire : rejouer en staging la version de e95490ce4d8 ; en production, seulement celle-là.
+
+## 24.12 : l'entête et la page, 2825e8fb784 contre la production h102 (8e8b22d0e34)
+- Entête 87 images sur 87 et bande 68 sur 68 identiques. Page ouverte (Lage chefin 360 et 1440, Einsatzleitung 768, /ma/plan 360) : aucune erreur de l'app, rien ne dépasse.
+- Le menu ne change que par « Leistungsnachweise » (11 en h102, 7 ici, 7 est le vrai nombre).
+- La barre du bas ne change que par la pastille du bouton Josan : QM 37 puis « 99+ », chefin 3 puis 2. Cela vient du lot ce1477f0664 (« 5 Zeilen · 298 Fälle » : les pastilles comptent les cas, plus les lignes). **À savoir pour le Chef** : le QM verra « 99+ ».
