@@ -1,9 +1,9 @@
 -- Z2 · 24.12.2026 — FAUSSES ALERTES, AUTRES RÈGLES (Abläufe, Aufgaben, Eskalation, Zwilling) : lectures de contrôle, règle par règle. SELECT seuls, des COMPTES, aucun nom, aucune id.
 -- À jouer avant la pose de 20261224005800 (combien de faux aujourd'hui), puis après la pose et la nuit suivante (tout « faux » à 0).
 
--- @0 empreintes des six corps récrits, tels qu'ils sont aujourd'hui (les deux premiers changent quand 005500 de P1 est posée : c'est normal)
+-- @0 empreintes des six corps récrits, à jouer APRÈS la pose de 005500 (les deux premiers sont ceux de P1) et avant 005800 ; la migration s'arrête seule si l'un diffère
 select x.name, md5(replace(p.prosrc, E'\r', '')) lu, x.alt attendu, md5(replace(p.prosrc, E'\r', '')) = x.alt egal
-  from (values ('v2_befund_l2_ticken', '8729af3cfd0bc497626984dc5f1fd91c'), ('zwilling_tag_vorbei_schliessen', 'f9041d748aa44fe876d14d0e1302ccff'), ('zwilling_vorwarnung_melden', '9eaa62d69b0fcf35ff77ba1c3c7bfd25'),
+  from (values ('v2_befund_l2_ticken', '03405d9b76d4103273cf904279febbeb'), ('zwilling_tag_vorbei_schliessen', '8f02234be2834bc01d14a1eaa0e460bf'), ('zwilling_vorwarnung_melden', '9eaa62d69b0fcf35ff77ba1c3c7bfd25'),
     ('zwilling_mz_auftraege_spiegeln', '2ff667dfcae4b152b30e7e481f35ce10'), ('zwilling_stau_rechnen', '34299b6dd879a8bff57dec47b3544c4c'), ('verw_sicherheitsrisiko_melden', 'd53c2b072d7bc46633b8bbe62ecb55dd')) x(name, alt)
   left join pg_proc p on p.proname = x.name and p.pronamespace = 'public'::regnamespace order by 1;
 
