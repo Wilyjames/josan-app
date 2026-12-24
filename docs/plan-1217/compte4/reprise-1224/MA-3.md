@@ -5,9 +5,9 @@
 ## Fini, inscrit dans FILE-LOTS-1224.md
 - 6bbe5a175eb809a794b870482d002b133734f5bf, c4/ma3-beleg-ehrlich-1224 : « wartet auf Netz » dit vrai (J1, J8). Contient c246dc4469d (Tank, Material) et 8a9d5909807. MA-RECETTE doit le rejouer.
 - 2b83f130c300a2f6490809ffb195f7910f2d59b6, c4/h98-tunnel-1224 : retour après une panne.
-- 5a88c66025bb2095b6e6c2f6a9bd99b5f91d9303, c4/ma3-beleg-sicher-1224 : le Tankbeleg n'est plus perdu en panne. Clé `tank:beleg_ausgang_1224` à allumer avec.
+- 5a88c66025bb2095b6e6c2f6a9bd99b5f91d9303, c4/ma3-beleg-sicher-1224 : le Tankbeleg n'est plus perdu en panne. En production (zug5). Clé `tank:beleg_ausgang_1224` à allumer avec.
 - fcbf5f41a998b088b18fbfe69a6de6852aad962e, c4/ma3-meldungen-panne-1224 : Unfall, Schaden, PSA, Bautagebuch, Tagesbericht en panne. Sans clé.
-- 9c6fc1f3faedf06c127acc851991eeaed7dbe321, c4/ma3-rueckfrage-1224 : répondre à une Rückfrage (Vorschuss, Tausch). Sans clé. Contient 5a88c66025b : à poser après lui, ou à sa place avec sa clé.
+- 4f735eae4d308f6ca286d2066a7642a7ed9368c5, c4/ma3-rueckfrage-1224 : répondre à une Rückfrage (Vorschuss, Tausch). Sans clé.
 - 811be327bb294b9c053ae072d5c02d4a32b657c2, c4/ma3-beleg-satz-1224 : le bandeau sans réseau (J1). Sans clé.
 
 ## Prochain pas exact
@@ -21,6 +21,5 @@ Plus rien à coder. Ce qui a été vu et ce qui ne l'a pas été : prets/MA-3-SA
 - L'app rouverte en pleine panne montre « Keine Verbindung zum Server » : normal, elle revient seule.
 
 ## J'attends
-- Rien de MA-2 : il a répondu, les trois cas (Unterschrift, Tagesbericht, Unfall) sont tous à MA-3, ni joués ni commencés. Son a8a670e55b1 garde le fichier en cas de panne, pas les données de la demande ; vu à l'écran pour le LN seulement, Tankbeleg et Krankmeldung par test.
 - MA-RECETTE : verdict sur J1 et J8.
 - « Die Gesamtschleife ist noch nicht gelesen », environ 2 min après une panne : donné à Z2.
