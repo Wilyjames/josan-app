@@ -151,7 +151,7 @@ describe("r363.8 TEMPO-ARCH · Unterkunft öffnen", () => {
     const { html } = await oeffnen();
     expect(html).toContain('data-archiv="nicht-geladen"');
     expect(html).toContain("Archiv laden");
-    expect(html).toContain("Nicht geladen");
+    expect(html).toContain("Archiv wird geladen");   // N6 24.12 (38b31810384) : la carte va le chercher elle-même dès que l'écran est posé ; le premier rendu le dit
     expect(archivLesungen()).toEqual([]);
   });
 
