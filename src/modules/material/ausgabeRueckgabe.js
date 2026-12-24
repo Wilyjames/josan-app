@@ -31,7 +31,7 @@
 //  wird nichts. Die Dateien von fix/material-rueckgabe-pruefung
 //  (MaterialMaBereich, hooks, repository, rueckgabeTuer) werden nicht berührt.
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean } from "../../lib/format.js"; import { leerSatz, QUELLE } from "../../lib/planUngelesen.js";
 import { offeneRueckgaben, normName, MAT_ABGANG } from "./logic.js";
 
 const echt = (b) => b && !b.storniert && !b.fehlgeschlagen && b.quelle !== "storno" && b.quelle !== "fehlschlag"
@@ -87,8 +87,8 @@ export function materialArWorte(filter = {}) {
   return {
     ausgabeUnter: "Ausgabe-Buchungen an Baustelle oder Person.",
     rueckgabeUnter: "Rückgabe-Buchungen (mit Zustand) und eingereichte Rückgaben in Prüfung.",
-    leerAusgabe: gefiltert ? "Keine Ausgabe passt zu dieser Auswahl." : "In dieser Woche wurde nichts ausgegeben.",
-    leerRueckgabe: gefiltert ? "Keine Rückgabe passt zu dieser Auswahl." : "In dieser Woche ist nichts zurückgekommen.",
+    leerAusgabe: gefiltert ? "Keine Ausgabe passt zu dieser Auswahl." : leerSatz("In dieser Woche wurde nichts ausgegeben.", QUELLE.material),
+    leerRueckgabe: gefiltert ? "Keine Rückgabe passt zu dieser Auswahl." : leerSatz("In dieser Woche ist nichts zurückgekommen.", QUELLE.material),
   };
 }
 

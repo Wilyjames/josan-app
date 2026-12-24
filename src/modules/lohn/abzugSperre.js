@@ -14,7 +14,9 @@
 //  n'est calculé ici : la garde dit seulement si les entrées sont là.
 // ============================================================
 
-export const ABZUG_SPERRE_FEHLER = "Abzüge nicht geladen — Export und Abschluss gesperrt, sonst fehlten Vorschuss-, Kraftstoff- und Fuhrpark-Abzüge. Seite neu laden.";
+import { quellenText } from "../../lib/quellenText.js";
+
+export const ABZUG_SPERRE_FEHLER = "Abzüge nicht geladen — Freigabe, Export und Abschluss gesperrt, sonst fehlten Vorschuss-, Kraftstoff- und Fuhrpark-Abzüge. Seite neu laden.";
 export const ABZUG_SPERRE_LAEDT = "Abzüge werden geladen — gleich noch einmal versuchen.";
 
 /** `abfragen` : `[{ isError, error, isLoading }]` — une entrée `null`/`undefined` (lecture éteinte) ne compte pas. */
@@ -40,7 +42,9 @@ export function abzugSperreVon(abfragen = []) {
 export const LOHN_QUELLEN = Object.freeze(["state:sonstige_antraege", "state:fuelreq", "state:lohnabzug_fuhrpark",
   "state:antraege", "state:lohnsonderfall", "state:lohneinstellungen", "state:azkeinstellungen", "state:azkkorrektur", "state:nachweis",
   "app:stammdaten", "state:lohnsaetze", "state:conf", "state:conf2"]);   // A5 (23.12) : les taux et les Bestätigungen portent aussi le montant
-export const GRUNDLAGE_SPERRE_FEHLER = "Lohn-Grundlagen nicht geladen — Export, Abzug und Abschluss gesperrt, sonst wären Beträge falsch. Seite neu laden.";
+export const GRUNDLAGE_SPERRE_FEHLER = "Lohn-Grundlagen nicht geladen — Freigabe, Export, Abzug und Abschluss gesperrt, sonst wären Beträge falsch. Seite neu laden.";
+/** 24.12 : la phrase dit QUELLE lecture est tombée, avec le nom que le bandeau « Quelle fehlt » lui donne déjà. */
+export const grundlageFehlerText = (schluessel = []) => { const l = (schluessel || []).filter(Boolean); return l.length ? `Nicht gelesen: ${quellenText(l)}. ${GRUNDLAGE_SPERRE_FEHLER.replace(" Seite neu laden.", "")}` : GRUNDLAGE_SPERRE_FEHLER; };
 export const GRUNDLAGE_SPERRE_LAEDT = "Lohn-Grundlagen werden geladen — gleich noch einmal versuchen.";
 
 /** A5 (23.12, signalé par MA-3) : une semaine du mois non lue manque dans `einsaetze` ; le mois se lisait 0,00 €, « Keine Auffälligkeiten ». */
@@ -49,11 +53,11 @@ export const planSperreText = (kw = "") => `Der Wochenplan dieses Monats ist nic
 export const planFrueherText = (kw = "") => `Eine frühere Woche im Wochenplan ist nicht geladen${kw ? `: ${kw}` : ""}. AZK-Geld und Ausgleich dieses Monats können falsch sein. Vor Export, Freigabe und Abschluss kommt eine Rückfrage.`;
 
 /** La première raison de ne pas sortir ni fermer le mois, ou `null`. `abzug` : `abzugSperreVon(…)` ;
- *  `leseFehler` : `leseFehlerFuer(LOHN_QUELLEN)` ; `azk` : `azkDatevSperre(…)` (le Brutto porte l'AZK-Geld partout, pas au seul DATEV). */
-export function lohnSperreVon({ abzug = null, leseFehler = null, azk = null, laedt = false, planFehlt = false, planKw = "" } = {}) {
+ *  `leseFehler` : `leseFehlerFuer(LOHN_QUELLEN)` ; `gefallen` : toutes les clés tombées, pour les nommer toutes ; `azk` : `azkDatevSperre(…)` (le Brutto porte l'AZK-Geld partout, pas au seul DATEV). */
+export function lohnSperreVon({ abzug = null, leseFehler = null, azk = null, laedt = false, gefallen = null, planFehlt = false, planKw = "" } = {}) {
   if (planFehlt) return { art: "fehler", text: planSperreText(planKw), detail: "" };
   if (abzug && abzug.art === "fehler") return abzug;
-  if (leseFehler) return { art: "fehler", text: GRUNDLAGE_SPERRE_FEHLER, detail: leseFehler.key || "" };
+  if (leseFehler) return { art: "fehler", text: grundlageFehlerText(gefallen && gefallen.length ? gefallen : [leseFehler.key]), detail: leseFehler.key || "", benannt: true };
   if (azk && azk.art === "fehler") return { art: "fehler", text: GRUNDLAGE_SPERRE_FEHLER, detail: azk.detail || "" };
   if (abzug) return abzug;
   return azk || laedt ? { art: "laedt", text: GRUNDLAGE_SPERRE_LAEDT } : null;

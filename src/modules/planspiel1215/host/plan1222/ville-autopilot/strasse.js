@@ -5,7 +5,7 @@
 // ============================================================
 import { mehrzahl } from "../motor/_form.js";
 import { spurenVon } from "./spuren.js";
-import { aufstiegModell, seitAenderung } from "./aufstieg.js";
+import { aufstiegModell } from "./aufstieg.js";
 import { autopilotOrt } from "./schalter.js";
 
 export const HAEUSER = Object.freeze(["ap.netz", "ap.plan", "ap.terrain", "ap.ln", "ap.geld", "ap.res", "ap.verw", "ap.komm"]);
@@ -13,9 +13,8 @@ export const FENSTER = 12;   // fenêtres d'une maison : une allumée par action
 
 /** → { haeuser: [{ id, titel, getan, korrigiert, fehler, wartet, hoch, runter, teil, zustand, satz }], ohneHaus } */
 export function strasseModell(q = {}, { jetzt } = {}) {
-  const seit = seitAenderung(q, { jetzt });
   const haeuser = HAEUSER.map((id) => {
-    const ort = autopilotOrt(id), S = spurenVon(q, { jetzt, bereich: ort.bereich }), A = aufstiegModell(q.autonomie, { bereich: ort.bereich, seit }), titel = ort.titel.replace(/^Autopilot /, "");
+    const ort = autopilotOrt(id), S = spurenVon(q, { jetzt, bereich: ort.bereich }), A = aufstiegModell(q.autonomie, { bereich: ort.bereich }), titel = ort.titel.replace(/^Autopilot /, "");
     const n = (f) => (S.spuren ? S.spuren.filter(f).length : null);
     const h = { id, titel, getan: n((s) => s.art === "getan"), korrigiert: n((s) => s.art === "korrigiert"), fehler: n((s) => s.art === "fehler" || s.art === "steckt"), wartet: n((s) => s.art === "wartet" || s.art === "offen"),
       hoch: A.gelesen ? A.zahl.hoch : null, runter: A.gelesen ? A.zahl.runter : null, teil: !!S.spuren && S.nichtGelesen.length > 0 };

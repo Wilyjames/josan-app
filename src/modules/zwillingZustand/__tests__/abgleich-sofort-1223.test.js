@@ -2,12 +2,13 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 const KARTE = { an: new Set() };
 vi.mock("../../../data/backendFlag.js", async (orig) => ({ ...(await orig()), schalterAn: (k) => KARTE.an.has(k) }));
-import { abgleichStand, gemesseneRegeln, zustandBeobachten, zustandSetzen, zustandTorSetzen, _zustandZuruecksetzen } from "../zustand.js";
+import { abgleichStand, gemesseneRegeln, messungIstGanz, zustandBeobachten, zustandSetzen, zustandTorSetzen, _zustandZuruecksetzen } from "../zustand.js";
 import { nachMelden } from "../laden.js";
 import { teileAusApp } from "../../zwillingNeu/kern/teile.js";
 import { wasLiegtBei } from "../../zwillingNeu/kern/liste.js";
 
-const m = (n, regeln = ["ln_fehlt"]) => ({ gemessen: regeln, fakten: Array.from({ length: n }, (_, i) => ({ id: `${regeln[0]}:f${i}`, regel: regeln[0], titel: `P-${i}`, frist: null, schwere: "rot", daten: {} })) });
+// sans titulaire, seulement par le catalogue : ce poste ne sait pas si le fait lui revient, il attend la réponse
+const m = (n, regeln = ["ln_fehlt"], mehr = {}) => ({ gemessen: regeln, fakten: Array.from({ length: n }, (_, i) => ({ id: `${regeln[0]}:f${i}`, regel: regeln[0], titel: `P-${i}`, frist: null, schwere: "rot", daten: {}, katalog_id: "k", ...mehr })) });
 let gemeldet, server, lesen;
 const lauf = (ms) => vi.advanceTimersByTimeAsync(ms), liste = () => { const jetzt = Date.now(); return wasLiegtBei({ profil: "chefin", jetzt, teile: teileAusApp("chefin", { jetzt, speicher: null, dazu: { SPAETER: [] } }) }); };
 beforeEach(() => {
@@ -22,6 +23,20 @@ describe("l'écart entre ce qui est mesuré et ce qui est montré", () => {
     const t0 = Date.now(); zustandBeobachten(m(2)); await lauf(1000); zustandBeobachten(m(40)); await lauf(1000); zustandBeobachten(m(99));
     expect(abgleichStand()).toBe("laeuft"); expect(liste().nichtGelesen).toContain("Abgleich mit dem Wochenplan"); expect(liste().laedt).toContain("Abgleich mit dem Wochenplan");
     await lauf(2500); expect(gemeldet.map((x) => [x[0] - t0, x[1]])).toEqual([[4000, 99]]); expect(abgleichStand()).toBe(null); expect(liste().nichtGelesen).not.toContain("Abgleich mit dem Wochenplan");
+  });
+  it("23.12 : ce qui revient sûrement à ce profil est dans la liste tout de suite, entier, avant la publication ; la relecture n'y change rien", async () => {
+    const f = m(7, ["ln_fehlt"], { inhaber: ["chefin"] }); zustandBeobachten(f); expect(abgleichStand()).toBe("laeuft"); expect(gemeldet).toHaveLength(0);
+    const vorher = liste(); expect(vorher.nichtGelesen).not.toContain("Abgleich mit dem Wochenplan"); expect(vorher.zahlen.offen).toBeGreaterThan(0);
+    await lauf(3000); expect(gemeldet).toHaveLength(1); expect(abgleichStand()).toBe(null); expect(liste().zahlen).toEqual(vorher.zahlen);
+  });
+  it("24.12 : toutes les sources sont là, la mesure part aussitôt, une seule fois", async () => {
+    zustandBeobachten(m(4)); messungIstGanz(); messungIstGanz(); await lauf(10); expect(gemeldet).toHaveLength(1); expect(abgleichStand()).toBe(null); await lauf(5000); expect(gemeldet).toHaveLength(1); messungIstGanz(); await lauf(10); expect(gemeldet).toHaveLength(1);
+  });
+  it("24.12 : la relecture d'une publication d'avant ne clôt pas la comparaison ; le nombre ne recule pas", async () => {
+    const f = (n) => m(n, ["ln_fehlt"], { inhaber: ["chefin"] }), warte = (ms) => new Promise((ok) => setTimeout(ok, ms)); let ablage = [];
+    zustandTorSetzen(nachMelden({ an: () => true, rpc: async (n, a) => { if (n === "zwilling_fakten_melden") { await warte(500); ablage = a.p_fakten; return null; } const da = ablage; await warte(700); return { fakten: da.map((x) => ({ ...x, id: `kompass:${x.id}`, quelle: "kompass" })), ich: ["chefin"] }; } }));
+    zustandBeobachten(f(2)); messungIstGanz(); await lauf(550); zustandBeobachten(f(9)); const soll = liste().zahlen.offen; messungIstGanz(); const gesehen = []; for (let i = 0; i < 40; i++) { await lauf(100); gesehen.push(liste().zahlen.offen); }
+    expect([...new Set(gesehen)]).toEqual([soll]); expect(abgleichStand()).toBe(null);
   });
   it("des mesures sans pause ne repoussent pas l'envoi au-delà de cinq secondes ; un second lot part cinq secondes après le premier, pas une minute", async () => {
     const t0 = Date.now(); for (let i = 1; i <= 8; i++) { zustandBeobachten(m(i)); await lauf(1000); }

@@ -59,9 +59,9 @@ describe("le choix passe par le même contrat que la page", () => {
     expect(r.wahl.schichten[0]).toMatchObject([{ id: `${WOCHE}|3|3`, bau: "Nordhafen", personen: [{ name: "Tom Beispiel", id: "p1", funktion: "Bahnerder" }], fahrzeug: { name: "B-JO 123", fahrerId: "p1" } }, { id: `${WOCHE}|5|4`, bau: "Lindenweg", personen: [{ name: "Jan Probe", id: "p3", funktion: "Sicherungsposten" }], fahrzeug: { name: "B-JO 456", fahrer: "Jan Probe" } }][i]);
     if (i === 1) expect(r.wahl.faelltAus).toEqual([{ name: "Eva Probe", id: "p7", von: "2026-12-25", bis: "2026-12-25" }]);
   });
-  it("un lit qui manque retient l'envoi du plan", () => {
+  it("un lit qui manque est marqué « avant l'envoi »", () => {
     const e = fall(0), r = wahlLesen(nachricht(e, e.wege[1], opt));
-    expect(r.wahl.offen.find((x) => x.profil === "unterkunft")).toMatchObject({ z: "f", sperrt: true, ids: [`${WOCHE}|3|3`] });
+    expect(r.wahl.offen.find((x) => x.profil === "unterkunft")).toMatchObject({ z: "f", vorSenden: true, ids: [`${WOCHE}|3|3`] });
   });
   it("une Schicht d'une autre semaine garde son propre identifiant", () => { const e = fall(0), w = { ...e.wege[0], schichten: [{ ...e.wege[0].schichten[0], objekt: null, id: "28.12-03.01.27|2|1" }] }; expect(wahlLesen(nachricht(e, w, opt)).wahl.schichten[0]).toMatchObject({ weekTag: "28.12-03.01.27", block: 2, tag: 1 }); });
   it("Schicht introuvable : pas de bouton", () => { const e = fall(0), w = { ...e.wege[0], schichten: [{ ...e.wege[0].schichten[0], objekt: null }] }; expect(nachricht(e, w, opt)).toBeNull(); });

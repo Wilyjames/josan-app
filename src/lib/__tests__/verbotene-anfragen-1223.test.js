@@ -25,6 +25,10 @@ import { nurMitRecht, RECHT } from "../../modules/planspielFassung/direkt/arbeit
 import { RUFE } from "../../modules/planspielFassung/direkt/arbeiter/vorrat.gen.js";
 import { setVerlaufAkteur, verlaufAkteur } from "../verlauf.js";
 import { supabase } from "../../supabase.js";
+import { selbstPorten } from "../../modules/zwillingRegler/selbst/selbst.js";
+import { schalterLeserSetzen } from "../schalterKarte.js";
+import { automatikRepository } from "../../modules/tagesbericht/netzVorschlaege.js";
+import { gruppenServer } from "../../modules/chat/gruppen.js";
 
 const RECHTE = { "sonder.vollzugriff": ["chefin", "master"], "sonder.mitarbeiter_einladen": ["chefin", "master", "verwaltung"], "ansicht.diagnose": ["master", "qm"], "lesen.verbandbuch": ["chefin", "master", "verwaltung"],
   "baustellen.write": ["chefin", "master", "einsatzleiter"], "schreiben.plan": ["chefin", "master", "einsatzleiter"], "personalkosten.select": ["chefin", "master", "statistiker"], "lohn.select": ["chefin", "master", "lohn"] };
@@ -46,6 +50,12 @@ const FAELLE = [
   ["ma_status_lesen", "qm", "einsatzleiter", () => statusLesen("2026-03-02"), (r) => expect(r).toEqual({ ok: null })],
   ["bautagebuch_liste", "qm", "einsatzleiter", () => bautagebuchRepository.liste("2026-03-01", "2026-03-04"), (r) => expect(r).toEqual({ fehler: "42501" })],
 ];
+// 24.12.2026, relevé profil par profil sur c4/h98-essai-1224 : deux de plus, hors réserve d'ouverture
+const OEFFNEN = FAELLE.length;
+FAELLE.push(
+  ["netz_automatik_heute", "qm", "chefin", () => automatikRepository.heute(), (r) => expect(r.ok.code).toBe("42501")],
+  ["team_unterweisung_offen_buero", "teamleiter", "einsatzleiter", () => gruppenServer.unterweisungOffenBuero(), (r) => expect(r).toEqual({ fehler: "42501" })],
+);
 const zahl = (name) => rufe.filter((n) => n === name).length;
 describe.each(FAELLE)("%s", (name, ohne, mit, lesen, statt) => {
   it("ohne das Recht geht nichts hinaus, und es kommt ein Nein, keine leere Liste", async () => { welt(person(ohne)); const r = await ergebnis(lesen); expect(zahl(name)).toBe(0); if (statt) statt(r); });
@@ -63,7 +73,7 @@ describe.each(FAELLE)("%s", (name, ohne, mit, lesen, statt) => {
     welt(person(ohne), { rollen: () => null }); await ergebnis(lesen); expect(zahl(name)).toBeGreaterThan(0); rufe.length = 0;
     welt(person(ohne), { an: () => false }); await ergebnis(lesen); expect(zahl(name)).toBeGreaterThan(0);
   });
-  it("der Vorrat beim Öffnen", () => {
+  if (RECHT[name]) it("der Vorrat beim Öffnen", () => {
     const l = [...RUFE, ["POST", `/rest/v1/rpc/${name}`, "{}", ""]], da = (leitung) => nurMitRecht(l, leitung).filter(([, p]) => p.endsWith("/" + name)).length, alle = l.filter(([, p]) => p.endsWith("/" + name)).length;
     welt(liestAlles(ohne)); expect(da(false)).toBe(0); welt(liestAlles(mit)); expect(da(false)).toBe(alle); welt(person("chefin")); expect(nurMitRecht(l, true)).toEqual(l);
     welt(null); expect(da(false)).toBe(0); expect(da(true)).toBe(alle);   // Rechte noch nicht da: die Leitung fragt, die anderen fragen später selbst
@@ -79,18 +89,27 @@ describe("« alles lesen » gibt der Person kein Recht mehr", () => {
     setVerlaufAkteur(person("lohn")); expect(verlaufAkteur()).not.toHaveProperty("selbst"); expect(leseAkteur(person("lohn"), "lohn", { an: () => false })).not.toHaveProperty("selbst");
   });
 });
+it("Selbstständigkeit: die Zahl von heute fragt nur die Leitung ; ein anderer bekommt ein Nein, keine 0", async () => {
+  schalterLeserSetzen(() => ({ "hotfix:lesbar_1215": "an", "hotfix:automatik_alle_1216": "an" }));
+  try {
+    const da = [], T = selbstPorten(async (n) => { da.push(n); return {}; }); welt(liestAlles("qm")); expect(await T.heute()).toEqual({ fehler: true, code: "42501" }); expect(da).toEqual([]);
+    welt(person("chefin")); expect(await T.heute()).toEqual({ alle: {} }); expect(da.sort()).toEqual(["netz_automatik_heute", "zwilling_automatik_alle_heute"]);
+  } finally { schalterLeserSetzen(null); }
+});
 describe("die Regeln sind die des Servers", () => {
   const sql = (f, fn) => fs.readFileSync(`supabase/migrations/${f}`, "utf8").split(`function public.${fn}(`)[1].split(/\$\$;|\$f\$;|\$function\$;/)[0];
   it("wörtlich", () => {
-    expect(Object.keys(RECHT).sort()).toEqual(FAELLE.map((f) => f[0]).sort());
+    expect(Object.keys(RECHT).sort()).toEqual(FAELLE.slice(0, OEFFNEN).map((f) => f[0]).sort());
     expect(sql("20261108208100_ma_checkin_status.sql", "ma_status_lesen")).toContain("hat_recht('schreiben.plan')");
     expect(sql("20261223154000_planspiel_tagesberichte_kurz_1223.sql", "planspiel_tagesberichte_kurz_1223")).toContain("tagesbericht_konto() <> 'leitung'");
+    expect(sql("20261213730800_team_unterweisung_offen_buero.sql", "team_unterweisung_offen_buero")).toContain("hat_recht('schreiben.plan')");
+    expect(sql("20261214120100_autopilot_netz.sql", "netz_automatik_heute")).toContain("tagesbericht_ablauf_konto() is distinct from 'leitung'");
     const l = sql("20261113433299_t41_st12_lohnkosten_je_baustelle.sql", "lohnkosten_je_baustelle"); expect(l).toContain("personalkosten.select"); expect(l).toContain("lohn.select");
     const k = fs.readFileSync("supabase/functions/admin-accounts/index.ts", "utf8"); for (const r of ["sonder.vollzugriff", "sonder.mitarbeiter_einladen", "ansicht.diagnose"]) expect(k).toContain(`rechtFuer("${r}"`);
   });
   it("« alles lesen » öffnet keine dieser sechs am Server", () => {
     const offen = ["20261223149100_planspiel_alles_lesen_1_1223.sql", "20261223156000_planspiel_alles_lesen_felder_1223.sql", "20261223659100_planspiel_alles_lesen_schluessel_1223.sql"].map((f) => fs.readFileSync(`supabase/migrations/${f}`, "utf8")).join("\n").replace(/^\s*--.*$/gm, "");
-    for (const n of Object.keys(RECHT)) expect(offen).not.toContain(`'${n}'`);
+    for (const [n] of FAELLE) expect(offen).not.toContain(`'${n}'`);
   });
   it("keine Datei der App fragt die Kontenliste an der Regel vorbei", () => {
     const alle = []; const geh = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = `${d}/${e.name}`; if (e.isDirectory()) { if (e.name !== "__tests__") geh(p); } else if (/\.jsx?$/.test(p) && !p.endsWith("planspiel.gen.js") && /invoke\("admin-accounts", \{ ?body: ?\{ ?action: "list"/.test(fs.readFileSync(p, "utf8"))) alle.push(p); } }; geh("src");

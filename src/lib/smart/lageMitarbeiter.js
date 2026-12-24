@@ -33,7 +33,7 @@
 //  (`DIMENSION`) ; ce fichier n'importe pas la table : l'écran la reçoit de
 //  son hôte, et les mots, signes et phrases viennent d'une seule source.
 // ============================================================
-import { nextShifts, bestaetigungsTorLesen } from "../woche.js"; import { naechsteSchichtenVon } from "../homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé ma:homonym_rest_maid_1121, AUS)
+import { planGanzUngelesen, planTagUngelesen } from "../planUngelesen.js"; import { nextShifts, bestaetigungsTorLesen } from "../woche.js"; import { naechsteSchichtenVon } from "../homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé ma:homonym_rest_maid_1121, AUS)
 import { wochenStatus } from "../../modules/bestaetigung/logic.js"; import { lesbarAn } from "../lesbarErledigt1215.js";
 import { mappeKopf } from "../kompass.js";
 import { isoDay, dayDate } from "../dates.js";
@@ -149,7 +149,7 @@ export function lageMitarbeiter({
   // L'ASSISTENT : les Aufträge ouverts de l'appareil, ou « pas lus ».
   const auftragLage = auftraegeLage(auftraege, { jetzt: now.toISOString() });
 
-  const planGelesen = !!(data && Array.isArray(data.weeks)) && !!name;
+  const planGelesen = !!(data && Array.isArray(data.weeks)) && !!name && !planGanzUngelesen(data.weeks) && !planTagUngelesen(data.weeks, now);   // MA-1 24.12 : plan pas lu → « nicht gelesen », jamais « nichts offen »
   const schichten = planGelesen ? naechsteSchichtenVon(data, name, maId, now) : [];   // n°139 : AUS = nextShifts(data, name, now) tel quel
 
   const abgelehnt = abgelehnteSchichten(data, schichten), wartet = (e) => e.unbestaetigt && !abgelehnt.has(e);   // MA-1

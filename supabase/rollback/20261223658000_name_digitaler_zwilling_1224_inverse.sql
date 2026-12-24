@@ -14,7 +14,8 @@ begin
     ('planspiel_freigabe_setzen', '''Digitaler Zwilling: ''', '''Leitwerk: '''),
     ('planspiel_rechte_wache', 'Der Digitale Zwilling gehört zum Büro.', 'Das Leitwerk gehört zum Büro.')) as x(name, alt, neu)
   loop
-    select pg_get_functiondef(p.oid) into strict d from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = f.name;
+    select pg_get_functiondef(p.oid) into d from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname = f.name;
+    if d is null then continue; end if;   -- Neue Datenbank : 661000 und 661100 legen die Funktion erst später an. In der Produktion unverändert.
     if position(f.alt in d) > 0 then execute replace(d, f.alt, f.neu); end if;
   end loop;
 end $name$;

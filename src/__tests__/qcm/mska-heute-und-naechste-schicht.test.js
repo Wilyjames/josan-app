@@ -157,6 +157,10 @@ describe("MSK.A ③ die zwei Seiten laufen nicht auseinander", () => {
   it("und MaSchlank.jsx holt sich nichts Neues aus `src/`", () => {
     const erlaubt = [/^react$/, /^\.\.\/i18n\.js$/, /^\.\.\/components\/FaulerBildschirm\.jsx$/,
       /^\.\.\/styles\/tokens\.js$/, /^\.\/maSchale\.js$/, /^\.\.\/legacy\/App\.jsx$/];
+    // Z4 (23.12, perf:ma_heute_sofort_1223) : la carte demandée au serveur vit dans SON fichier, chargé seulement par import() et seulement sous la clé —
+    // la coque elle-même ne tire toujours rien de plus.
+    expect(SCHLANK).not.toMatch(/from\s+"\.\/heuteSofort\.js"/); expect(SCHLANK).toMatch(/if \(!fragt\) return undefined;[\s\S]{0,160}import\("\.\/heuteSofort\.js"\)/);
+    erlaubt.push(/^\.\/heuteSofort\.js$/);
     const quellen = [...SCHLANK.matchAll(/from\s+"([^"]+)"/g)].map((m) => m[1])
       .concat([...SCHLANK.matchAll(/import\("([^"]+)"\)/g)].map((m) => m[1]));
     for (const q of quellen)

@@ -23,6 +23,7 @@
 //    danach     ce qui vient plus tard, le plus proche d'abord ;
 //    zahlen     { offen, rot, lohn } : offen = PROFILE.dran.gesamt, `offen + lohn` = la Lage ; null = pas lu ;
 //    nichtGelesen  les mots de ce qui manque. Jamais un faux 0.
+//    themenOffen  les sujets de nichtGelesen qui n'ont aucune ligne : ils en reçoivent une dans « Nach Thema ».
 //    laedt      ceux de nichtGelesen qui sont encore en route (l'app démarre, le calcul tourne) : « wird geladen », pas une panne.
 //  Un eintrag porte aussi ziel.text (= geste) et `spaeter` : ce qu'un « Später » doit écrire, un report par ligne (aufschubNeu({ aufgabe })), pour que la chose parte partout.
 //  Un eintrag : { id, art, was, wo, wann, warumDu, folge, bis, dringend, ziel, quelle } + { geste, regel, anzahl, rang, ids, person, tag, warum, fall }.
@@ -246,15 +247,16 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
   if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
-  for (const r of L(file && file.ungelesen)) nicht.push(wortVon(r).thema || r);   // ni ce profil ne la mesure, ni un autre ne l'a fait savoir (teilweise.js)
+  const themen = new Map(), thema = (regel, wort) => { nicht.push(wort); if (!themen.has(regel)) themen.set(regel, wort); };   // un sujet pas lu a sa ligne dans « Nach Thema »
+  for (const r of L(file && file.ungelesen)) thema(r, wortVon(r).thema || r);   // ni ce profil ne la mesure, ni un autre ne l'a fait savoir (teilweise.js)
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
-  for (const f of alle || []) if (f.nichtGemessen) nicht.push(wortVon(f.regel).thema || s(f.text));
+  for (const f of alle || []) if (f.nichtGemessen) thema(f.regel, wortVon(f.regel).thema || s(f.text));
   const D = T.DRAN || null, F = T.FAELLE ? (Array.isArray(T.FAELLE) ? { faelle: T.FAELLE, nichtGelesen: [] } : T.FAELLE) : null, vertretung = (D && D.vertretung) || null;
   for (const x of D ? L(D.nichtGelesen) : ["Laufende Abläufe", "Aufgaben"]) nicht.push(s(x));
   if (rechnet) laedt.push(...(D ? [] : ["Laufende Abläufe", "Aufgaben"]), ...(F && Array.isArray(F.faelle) ? [] : ["Berechnete Fälle der Woche"]));
   if (!F || !Array.isArray(F.faelle)) nicht.push("Berechnete Fälle der Woche"); else for (const x of L(F.nichtGelesen)) {
     const sorte = s(x && x.sorte ? x.sorte : x), bei = SORTE_BEI[sorte];
-    if (!bei || istLeitung(p) || bei.some((q) => q === p || (vertretung && vertretung[q] === p))) nicht.push(sorte);
+    if (!bei || istLeitung(p) || bei.some((q) => q === p || (vertretung && vertretung[q] === p))) { if (SORTE[sorte]) thema(SORTE[sorte][0], sorte); else nicht.push(sorte); }
   }
 
   // « Später » : la règle du Kompass (aufschubFuer), sur le fait tel que la file le donne ; la Lage compte de la même façon
@@ -314,11 +316,13 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   for (const g of gruppen) { Object.assign(g, fuhrparkBei(g, p, false)); Object.assign(g, offenesZiel(g, p, vertretung, false)); }
   const alles = [...faelle, ...jede.filter((f) => !weg.has(f)), ...vorgaenge].sort(nachRang);
   const eintraege = alles.filter((e) => !spaeter(e, heute)), danach = alles.filter((e) => spaeter(e, heute)).sort((a, b) => a.tag.localeCompare(b.tag) || nachRang(a, b));
+  // COORD4, 24.12 : ce qui n'est pas lu se dit à sa place. Un sujet sans ligne en reçoit une ; un sujet qui a déjà son nombre n'en a pas deux
+  const themenOffen = [...themen].filter(([regel]) => !gruppen.some((g) => g.regel === regel)).map(([regel, w]) => ({ regel, thema: w }));
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
   return {
     eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
-    nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen: L(file && file.ungelesen).map((r) => ({ regel: r, thema: wortVon(r).thema || r })), laedt,
+    nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen, laedt,
   };
 }
 

@@ -8,7 +8,7 @@
 //  Lecture (réglages + 4 semaines) à l'OUVERTURE de la carte seulement — jamais au rendu du Cockpit ; « nicht gelesen » quand
 //  elle manque, jamais « in Ordnung ». Les plafonds sont affichés, jamais réglés ici.
 // ============================================================
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react"; import { grundFrei, grundSatz } from "../../../lib/grundFrei.js";
 import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
@@ -19,7 +19,7 @@ import { kanalRepository } from "../zwillingSignalKanal.js"; import { tiefZu } f
 import { kanalSignale, kanalZeile, kanalAenderung, kanalVergleich, kanalZeilen, kanalFehler, kanalVersionZeilen, kanalWorte,
   KANAL_TEXT as T, KANAL_WORT, KANAL_ALLE } from "../signalKanal.js";
 
-const GRUND_MIN = 3;
+// der Grund ist freiwillig (lib/grundFrei.js)
 const GRUND_MAX = 300;
 const STUNDEN = Array.from({ length: 24 }, (_, i) => i);
 const h2 = (n) => `${String(n).padStart(2, "0")}:00`;
@@ -86,7 +86,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
     ...(alle ? { digest_stunde: ds, wochenende: we } : {}) };
   const schluessel = JSON.stringify([roh, gilt ? gilt.version : null]);
   const simAktuell = !!(sim && sim.schluessel === schluessel && sim.r && !sim.r.fehler);
-  const grundOk = grund.trim().length >= GRUND_MIN && grund.trim().length <= GRUND_MAX;
+  const grundOk = grundFrei(grund);
   const setze = (k, w) => { setForm((f) => ({ ...f, [k]: w })); setMeldung(null); };
 
   const simulieren = () => {
@@ -114,7 +114,7 @@ export default function SignalKanalKarte({ verlaufRepo = steuerungRepository, re
     setLaeuft(true); setMeldung(null);
     let res;
     try {
-      res = await repo.anwenden({ entwurf: { art: "signal_kanal", signal: a.signal, ...a.neu }, grund: grund.trim(), stand: a.stand, ergebnis: r.ergebnis });
+      res = await repo.anwenden({ entwurf: { art: "signal_kanal", signal: a.signal, ...a.neu }, grund: grundSatz(grund), stand: a.stand, ergebnis: r.ergebnis });
     } catch { res = { fehler: T.nicht_gespeichert, code: null }; }
     setLaeuft(false);
     if (istFehler(res)) { await fehler(res); return; }

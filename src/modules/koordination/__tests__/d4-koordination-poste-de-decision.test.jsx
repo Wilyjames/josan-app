@@ -625,7 +625,8 @@ describe("la décision nommée ferme le fait, et elle se reprend", () => {
 describe("le Digest et le Zahlen-Cockpit montent bien la file", () => {
   it("le cockpit de la GF lit la file et ne recopie plus ses quatre lignes", () => {
     expect(GF).toContain("digestSicht(");
-    expect(GF).toContain("<EntscheidungsSicht");
+    // S5 (24.12) : la liste ne se montre qu'une fois par page, dans le Kompass ; le Digest y ramène avec le même nombre.
+    expect(GF.split("<Kompass ").length - 1).toBe(1); expect(GF).not.toContain("<EntscheidungsSicht"); expect(GF).toContain("-zur-liste`}");
     // Les phrases des quatre lignes REPRISES par la file ne sont plus écrites
     // à la main dans cet écran.
     expect(GF).not.toContain('text: "Schicht(en) nicht bestätigt"');

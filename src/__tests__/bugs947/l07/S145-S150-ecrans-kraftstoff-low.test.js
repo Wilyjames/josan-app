@@ -43,7 +43,7 @@
 //  maison elle-meme. Ce qui peut etre rejoue l est : `periodenKey`, le
 //  predicat de droit et la porte du depot le sont pour de vrai.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { vorMa3Zeilen } from "../../_ma3-nicht-gelesen-1223.js"; import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { periodenKey, darfFehlendesGeldBuchen } from "../../../modules/kraftstoff/logic.js";
@@ -379,7 +379,7 @@ describe("S149-3 — « non lu » existe enfin", () => {
 
 // ------------------------------------------------------------
 describe("S149-5 … S150-3 — les deux volets du Verbrauch", () => {
-  const MEIN = K("VerbrauchMeineWoche.jsx");
+  const MEIN = vorMa3Zeilen("VerbrauchMeineWoche.jsx", K("VerbrauchMeineWoche.jsx"));
   const WOCHE = K("VerbrauchWoche.jsx");
 
   it("S149-5 / S149-8 : la clef de la semaine porte le jour", () => {

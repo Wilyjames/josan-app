@@ -49,7 +49,7 @@ export function useKraftstoff(me) {
     const refresh = () =>
       queryClient.invalidateQueries({ queryKey: ["kraftstoff", "uebersicht", maId || "?"] });
     return {
-      laedt: q.isLoading, gefallen,
+      laedt: q.isLoading, gefallen, gelesen: !!q.data,
       anfragen: wartendeMarkieren(mitWartenden(maId, daten.anfragen), schlange),
       bewegungen: daten.bewegungen,
       saldo: daten.saldo,
