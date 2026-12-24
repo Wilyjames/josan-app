@@ -1,4 +1,15 @@
 # Z2-STEUERUNG · Zwilling-Steuerung
+
+## 24.12., 12:10 · Les chiffres de Finanzen, Statistik et Rentabilität · c4/z2-zahlen-1224 @ 0296b7e0867 (sur h182), essais en cours
+Sans clé, sans migration. App montée (clés du jour, monde inventé), 1440 et 390.
+| Écart | Avant | Maintenant |
+|---|---|---|
+| 1. Lohn | 13.464,25 et 12.671,25 sans un mot dans « Zeit & Trend » | la note sous la table dit la différence : 793,00 |
+| 2. Kraftstoff | 63,82 en haut, 62,40 dans « Pro Tag » et « Zeit & Trend » | 63,82 partout. Cause (pas celle supposée hier) : le Vorschuss d'une « Besondere Fahrt » se partage selon les Fahrzeugtage ; Finanzen ne le faisait pas |
+| 3. Gewinn | « GEWINN Dezember » avec les Schichten à venir | « GEWINN MIT PLAN », comme la Rentabilität, tant que la période a des jours à venir ; pareil dans le Bericht |
+| 4. Pauschalen | l'écran disait « mit allen Kosten … Pauschalen » | cause trouvée : `state:finanzen` (Pauschalen et Ausgaben) n'entre jamais dans la Statistik ; son « Kostenmodell » ne tient que les règles de répartition. Tranché : le Gewinn ne change pas (PSA, Schulung et Fahrzeuge y entrent déjà par leurs vraies dépenses, une Pauschale compterait double) ; l'Überblick dit le montant qui n'y est pas |
+| 5. Sans Lohnsatz | rien dans Rentabilität ni dans Überblick | « N Mitarbeiter ohne Lohnsatz », jamais un nom. Le même avis manquait toujours dans CSV, PDF et Excel de Rentabilität : le nombre n'y arrivait jamais ; réparé |
+
 EN COURS · lot 3 · c4/zwilling-neu-steuerung-1223 @ f0b455a57b9 (fusionne la tête commune 1132842ae39) · base 3ad4ba9ac80 (production), avec Z0 (socle), Z5 (serveur) et le Stopp de K7 (a8aa3b917ed) fusionnés · clé `zwilling:nach_planspiel_1223`, éteinte = la page d'hier
 
 ## Ce qui a changé depuis le lot 2
