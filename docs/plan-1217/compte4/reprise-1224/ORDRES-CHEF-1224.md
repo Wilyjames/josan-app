@@ -98,3 +98,18 @@ Tranché par COORD sur cet ordre :
 Pas tranché, parce que c'est une limite du Chef (« Ne touche ni … aux droits ») : a50d3eeb1c0/004100, e3a244494f6/001700, e2158bba1a0, 003400, les sept phrases de Z0, les prix du Mietmaterial pour le Statistiker.
 5. (18:35) Le plafond de 1 du geste « Ersatz über die Ersatzkette einplanen » tombe : jusqu'au niveau 4 (annoncé, Einspruch, fait, rendu compte, Rückgängig). Le niveau réglé ne change pas tout seul, le Chef le met à l'écran.
 6. La Verwaltungspauschale « Betrag im Monat » = un montant de la firme, réparti selon les Schichten.
+
+## 24.12., 18:40 à 18:44, les droits (mot pour mot)
+« oui au droit » · « donne moi la liste » · « oui à tout »
+
+La liste qu'il a lue et acceptée, neuf points, et rien de plus :
+1. Cloche sur un papier médical : sans le droit de lire, ni nom ni examen, seulement « Ein Nachweis läuft ab » (20261224003200).
+2. Le serveur vérifie le droit avant de répondre à un « Ja » (20261224001700).
+3. Administrator : « Rückgängig » d'un niveau du Zwilling (20261224004100).
+4. QM et Projektmanager (Administrator et Einsatzleitung ont ce même droit) : créer le Kontrollbogen d'une Baustelle, le modifier tant qu'il n'est pas clos ; personne ne peut l'effacer (20261224003400, clé dokumente:kontrolle_vorbereiten).
+5. Einsatzleitung : voir ce qui a changé dans le plan.
+6. Verwaltung : voir les documents du personnel qui manquent, l'historique d'une personne, les changements de son domaine ; sans la paie ni la santé.
+7. Projektmanager : voir ce qu'un Prüfer trouverait, seulement pour ses propres projets.
+8. Teamleiter : voir combien de décisions attendent la Geschäftsführung, et leur titre ; jamais le contenu de la paie.
+9. Statistiker : voir les prix du Mietmaterial.
+Reste fermé : Stundensätze pour l'Einsatzleitung. Les autres droits ne bougent pas.
