@@ -254,5 +254,11 @@ export const LANGE_TEXTE_1223_CSS = `
  .shell .content .ub-row .ub-name.ub-name{row-gap:.25rem}
  .shell .content [data-anker="bestaetigung.ablehnung-korrigieren"] .btn-ghost.btn-ghost,.shell .content .ub-meta.ub-meta>.linkbtn:only-child{flex:1 1 100%;width:100%;margin:0;justify-content:center;text-align:center}
 }
+/* ⑯ MA-TELEFON 24.12, téléphone, Leistungsnachweise : les trois gestes de la carte ont la même forme */
+@media (max-width:40rem){
+ .shell .content .zp-band-gesten.zp-band-gesten>.zp-aktion.zp-aktion{flex:1 1 100%;width:100%;margin:0;border-radius:.75rem;justify-content:center}
+ .shell .content .ln-mgmt.rf-ln.rf-ln{gap:.75rem}
+ .shell .content .ln-mgmt.rf-ln.rf-ln>.ln-done{margin-block:0}
+}
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;
