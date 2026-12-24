@@ -88,6 +88,10 @@ export function LohnKarte({ z, onOeffnen }) {
 const zumFall = (z) => { if (z.view === "lohnauto") { if (z.tab) lohnSegmentMerken(z.tab); if (z.monat) lohnMonatWuenschen(z.monat); } schirmOeffnen(z.view); if (z.anker) zeigen([], { stelle: z.anker }); };
 export const LohnBlatt = (p) => <div className="abn-rahmen"><Zn className="zn abn" aria-label={tt("Lohn-Monat")} data-anker="zn.lohn-blatt"><LohnDetail {...p} entscheidungen={<LohnTeil profil={p.profil} onZiel={zumFall} />} zurueck="Zurück" oeffneSchirm={schirmOeffnen} darfSehen={(v) => (ansichtenVon(p.profil) || []).includes(v)} /></Zn></div>;
 
+/** Was der Zwilling hier vorbereitet hat, wartet noch auf ein Ja : dann ist der Schritt nicht « Fertig ». */
+// eslint-disable-next-line react-refresh/only-export-components
+export const jaFehlt = (s, liste) => (s.stand === "fertig" && (liste || []).some((x) => x.schritt === s.id && !x.abgelehnt) ? { ...s, stand: "rest", wort: "Ja fehlt" } : s);
+
 /** @param oeffneSchirm(vue) la porte de navigation de l'app ; `darfSehen(vue)` : l'écran est-il dans le menu de cette personne ? */
 export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm, darfSehen, entscheidungen = null }) {
   const k = z.kette, A = useLohnAuftraege(k && k.monat, { am: z.am, neu: z.neu });
@@ -95,7 +99,7 @@ export function LohnDetail({ profil = null, z, zurueck, onZurueck, oeffneSchirm,
   if (!k) return null;
   const nochOffen = offen[k.monat] || 0;
   // la paie n'attend pas l'Abrechnung des heures, mais « Fertig » serait faux à côté de Schichten encore à régler
-  const schritte = k.schritte.map((s) => (s.id === "stunden" && s.stand === "fertig" && nochOffen ? { ...s, stand: "rest", wort: "Abrechnung offen", grund: [`${nochOffen} ${nochOffen === 1 ? "Schicht ist" : "Schichten sind"} noch nicht abgerechnet. Der Lohn wartet nicht darauf.`] } : s));
+  const schritte = k.schritte.map((s) => (s.id === "stunden" && s.stand === "fertig" && nochOffen ? { ...s, stand: "rest", wort: "Abrechnung offen", grund: [`${nochOffen} ${nochOffen === 1 ? "Schicht ist" : "Schichten sind"} noch nicht abgerechnet. Der Lohn wartet nicht darauf.`] } : s)).map((s) => jaFehlt(s, A.liste));
   const hin = (g) => { if (g.lohnSeg) { lohnSegmentMerken(g.lohnSeg); lohnMonatWuenschen(k.monat); } oeffneSchirm(g.view); if (g.anker) zeigen([], { stelle: g.anker }); };
   const erster = k.aktuell && k.aktuell.id;
   return <>
