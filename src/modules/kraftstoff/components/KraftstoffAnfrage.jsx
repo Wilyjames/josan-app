@@ -48,7 +48,7 @@ import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../ve
 import { heuteIso } from "../../../lib/dates.js";
 import { bestaetigungsZiel, nichtBestaetigtText } from "../bestaetigungsZiel.js"; import { gewaehlteSchichtFehler, zeitraumBasis } from "../schichtWahl.js";   // HOTFIX 07.12 (étape ①)
 import { kmOffenText } from "../kmOffen.js";
-import { anfrageQuittung } from "../offlineWartend.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
+import { anfrageQuittung } from "../offlineWartend.js"; import { belegLegen, belegErledigt, belegSollWarten, belegWartenLassen, ANFRAGE_BLEIBT_TEXT } from "../belegAusgang.js"; import { mitVorbehalt } from "../offlineVorbehalt.js";   // n°189 (AUS)
 import { istOffline } from "../freigabeQuittung.js";
 import { IC } from "../../ma-design/icons.jsx"; import { kfDesignAn, kfDesignAttr } from "../kfDesign1211.js"; import "../kf-design-1211.css";   // HOTFIX 11.12 kraftstoff:design_1211 (AUS : aucun attribut, rien ne change)
 // Icône de la palette (jeu IC de ma-design), taille --mx-ic-m, écart --sp-1 — plus d'emoji (charte premium R4).
@@ -604,16 +604,16 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // sans retenir le bouton. Un refus AVANT l'écriture garde le brouillon
     // entier et dit son motif, comme avant ; une panne APRÈS (cloche,
     // Verlauf) ne défait pas une demande déjà enregistrée.
-    let quittiert = false;
+    let quittiert = false, gelegt = null, bleibt = false;
     const fertig = () => {
       if (quittiert) return;
-      quittiert = true; lauf.current.neuerEntwurf(); /* HOTFIX TANKBELEG 07.12 (H1) : une préparation encore en route n'entre pas dans le brouillon suivant */ if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
+      quittiert = true; if (gelegt && !bleibt) belegErledigt(gelegt); lauf.current.neuerEntwurf(); /* HOTFIX TANKBELEG 07.12 (H1) : une préparation encore en route n'entre pas dans le brouillon suivant */ if (korrektur) { toast && toast(mitVorbehalt(tt("Anfrage korrigiert — die Disposition sieht die neue Fassung"))); setBusy(false); onFertig && onFertig(); return; }   // HOTFIX TANK (C) : le brouillon d'une demande neuve n'est pas touché
       try { localStorage.removeItem(entwurfKey(maId)); } catch { /* ok */ }
       // La clef ne se rejoue pas : la demande est partie, le brouillon suivant
       // est une AUTRE intention et reçoit la sienne.
       setEntwurf(mitClientRequestId({ ...LEERER_ENTWURF, startAdresse: startVorschlag(me) }));
       setDateien([]); setSchritt(1);
-      toast && toast(mitVorbehalt(tt(anfrageQuittung(istOffline()))));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
+      if (bleibt) toast && toast(tt(ANFRAGE_BLEIBT_TEXT)); else toast && toast(mitVorbehalt(tt(anfrageQuittung(istOffline()))));   // BA-05 : hors ligne, la demande est EN FILE, pas « gesendet »
       setBusy(false);
       onFertig && onFertig();
     };
@@ -632,10 +632,15 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
       // HOTFIX TANKBELEG 07.12 (H4) : réseau faible → la file hors ligne des fichiers (motif fuhrpark/fotoAnhang.js).
       //   Sans file (démo, poste seul) la demande ne part pas sans ses documents : refus AVANT l'écriture, brouillon gardé.
       const dateiIds = dateien.map((_, i) => `file-${ruf}-${i}`);
-      const abgelegt = await dateienAblegen(dateiIds, dateien);
-      if (abgelegt.ohneNetz) throw new Error(ANFRAGE_DOK_OHNE_NETZ_TEXT);
-      if (abgelegt.wartend) toast && toast(tt(BELEG_WARTET_TEXT), "warn");
-      const dateiId = dateiIds[0] || null; const kraftstoff = tore.kraftstoff;   // HOTFIX TANK (C) : en correction, la même porte d'envoi part vers `korrigieren`
+      const dateiId = dateiIds[0] || null; // HOTFIX TANK (C) : en correction, la même porte d'envoi (`tore.kraftstoff`) part vers `korrigieren`
+      const kraftstoff = { einreichen: async (anfrage, wie) => {
+        // MA-1 24.12 : serveur en panne, la demande était refusée et rien ne restait. Gardée AVANT le premier essai, comme le Tankbeleg (belegAusgang.js).
+        if (!korrektur && entwurf.clientRequestId && await belegLegen({ schluessel: "anfrage-" + ruf, art: "anfrage", maId, args: { ...anfrage, maId }, fotos: dateien })) gelegt = "anfrage-" + ruf;
+        const abgelegt = await dateienAblegen(dateiIds, dateien);
+        if (abgelegt.ohneNetz) throw Object.assign(new Error(ANFRAGE_DOK_OHNE_NETZ_TEXT), { wartet: true });
+        if (abgelegt.wartend) toast && toast(tt(BELEG_WARTET_TEXT), "warn");
+        return tore.kraftstoff.einreichen(anfrage, wie);
+      } };
       await kraftstoff.einreichen({
         name,
         // S50 bord ① : la clef du brouillon — deux envois du MÊME brouillon
@@ -683,7 +688,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // comme les controles locaux le font deja.
     } catch (err) {
       // après la confirmation (cloche, Verlauf) : la demande est enregistrée, rien à défaire
-      if (!quittiert) { toast && toast(tt(err.message), "err"); setFehler(klartextBreit(String(err && err.message || err || ""))); }
+      if (!quittiert && !(gelegt && belegSollWarten(err))) { if (gelegt) belegErledigt(gelegt); toast && toast(tt(err.message), "err"); setFehler(klartextBreit(String(err && err.message || err || ""))); }
+      else if (!quittiert) { bleibt = true; belegWartenLassen(gelegt); fertig(); }   // la demande attend sur le téléphone
       else console.warn("[kraftstoff] nach dem Senden", err);
     }
     if (!quittiert) setBusy(false);
