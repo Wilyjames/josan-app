@@ -1,5 +1,38 @@
 # Ce qui a bougé sur chaque page : 22.12. contre aujourd'hui (RECETTE, 24.12.2026)
 
+## Compte du 24.12., 13:41 : zug10 (e2751cee7a9) contre le 22.12. (LOTS-RESTES)
+
+**Mesuré** : petit monde, 1440 et 390, 16 profils, 186 vues de chaque côté. L'« avant » est refait à neuf (a638160e5ba, KARTE-2212b.tsv), l'« après » est zug10-stand-1324 avec les clés de production de 13 h, sans `ln:box_datei_zuerst_1223` et avec `stammdaten:wie_vorher_1224`.
+
+**L'outil sort 300 lignes, 245 sans les doublons** (la même phrase était comptée une fois par sous-onglet) :
+
+| Quoi | Nombre | À faire |
+|---|---|---|
+| Stammdaten au téléphone : une ligne par rubrique, « Alle öffnen » | 114 | rien, forme décidée (h135) |
+| Ordres du Chef (Schritte nach Profil, Mein Zwilling, Planspiel) | 34 | rien |
+| Autre mot, la chose est là | 23 | rien |
+| Dépend du moment (« nicht gemessen », cas du jour) | 29 | rien |
+| À relire à la main | 45 | relu, ci-dessous |
+
+**Relu un par un : aucun élément perdu.** Il reste des choses plus bas, toutes chez S5 :
+
+| Fenêtre | Page | Ce qui n'est pas comme le 22.12. | Largeur |
+|---|---|---|---|
+| S5 | Lage, Startseite | « Fälle » : 799 → 3.766 px ; « In die Aufgabenliste » : 2.155 → 6.365 px. ddf7bb61794 (S5) et fbe13c6ac32 (CSS-BUERO) ne sont pas dans zug10 : à remesurer avec eux | 1440, 390 |
+| S5 | Lage, Startseite | « Bilanz schließt den Kreis » 980 → 2.747 px, « Regelkreis » 1.553 → 3.441, « Was Stunden kostet » 3.153 → 5.824. Au-dessus : « Heute im Einsatz » et « Jetzt erledigen », qui étaient tout en bas. À 1440 l'ordre est revenu (793 → 1.469) | 390 |
+| S5 | Startseite Teamleiter | « LN fehlt » 1.414 → 3.339 px | 1440, 390 |
+| S5 | Koordination, Cockpit | « Quartal » et « Jahr » 1.131 → 3.138 px, à cause des listes entières au-dessus, surtout le Kompass (4 sortes, puis 22 ; c4/z0-kompass-gruppen-1224 le raccourcit) | 1440 |
+
+**Relu, là ou voulu** : « Fragil » ne se montre que si c'est mesuré (S5) · Stundenlöhne au téléphone : la table est revenue avec son en-tête, elle se dessine quand on y descend (vu, 390) · « Analyse der Woche öffnen » : le bouton est parti parce que les trois lignes sont tout de suite visibles · Chat : « Direkt an die Abteilung » est devenu une phrase propre à chaque service · Ist h, Netto h, Selbst €/h → « Std. » · Ergebnis, Gewinn, Prognose → « … mit Plan », « … bis Projektende » · Tankbeleg fehlt → « fehlt noch » · Dokumente, Wochenrückblick : plus bas parce que la liste du bureau est entière · Statistik-Zuordnung et Fahrgemeinschaft : même place que le 22.12. (deux mesures à la main).
+
+**Fausse alerte corrigée** : la page Profil du Mitarbeiter (une page chargée trop tard, relue maintenant).
+
+**Leistungsnachweise : zéro écart.** Pas encore mesurés : monde rempli, monde vide, liens à 390.
+
+Outils : `compte4/reprise-1224/outils-LOTS-RESTES/` (`inventar.mjs`, `tri2.py`).
+
+---
+
 **Comparé** : a638160e5ba avec les clés du 22.12. (08:16Z, page d'accueil = Lage), et **la réunion à blanc de toute la file, coord2/probe-reihe-0929 (86dd6ce37d6)** : h152 et tous les lots en attente, sauf h138 (écrans du bureau, 27031d035f8), 64b8b2af3c1 (Stammdaten au téléphone), le Zahlen-Cockpit et la paie. Clés de production, avec `stammdaten:wie_vorher_1224` allumée et `css:info_unten_1223`, `ma:platz_1223`, `ressourcen:platz_1223` éteintes. Petit monde inventé, 186 vues, 16 profils, 1440 et 390.
 
 | | h108, ce matin | Avec toute la file |
