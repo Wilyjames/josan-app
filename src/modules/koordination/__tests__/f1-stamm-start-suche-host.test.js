@@ -33,7 +33,7 @@ const ausdruck = (s, debut) => {
 // La tête de Dispo (ce qui suit « function Dispo(props){ » sur sa ligne), la fonction `go`, la balise des Stammdaten.
 const kopfZeile = eine("function Dispo(props){");
 const DISPO_KOPF = kopfZeile.slice(kopfZeile.indexOf("function Dispo(props){") + "function Dispo(props){".length);
-const goVon = APP.findIndex((l) => l.includes("const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){"));
+const goVon = APP.findIndex((l) => l.includes("const go=(v,ziel)=>{if(ziel&&ziel.genau&&allow.includes(v)){"));
 const goBis = APP.findIndex((l, i) => i >= goVon && l.includes("menueGo.current=go;"));
 const GO = APP.slice(goVon, goBis + 1).join("\n").replace(/menueGo\.current=go;.*$/s, "");
 const stammZeile = eine('{view==="stamm"&&<Stammdaten ');
@@ -51,9 +51,9 @@ function dispo() {
       return [zustand[k], (n) => { zustand[k] = typeof n === "function" ? n(zustand[k]) : n; }]; };
     const code = `${DISPO_KOPF}\n${GO}\nreturn { go, key: (${KEY}), startSuche: (${START}) };`;
     return new Function("useState", "stammdatenStartSucheAn", "stammStartSuche", "rechtNochDa", "allow", "setView", "setTabZiel",
-      "tabZielFuer", "zumAnker", "props", "tt", "DROLE_LABEL", "drole", code)(
+      "tabZielFuer", "zumAnker", "props", "tt", "DROLE_LABEL", "drole", "oeffneZiel", code)(
       useState, stammdatenStartSucheAn, stammStartSuche, () => true, ["stamm", "gfcockpit", "monat"], (v) => vu.push(v), () => {},
-      () => null, (a) => anker.push(a), { toast: () => {} }, (x) => x, {}, "chefin");
+      () => null, (a) => anker.push(a), { toast: () => {} }, (x) => x, {}, "chefin", () => {});
   };
   return { rendu, anker, vu };
 }
