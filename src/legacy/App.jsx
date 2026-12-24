@@ -11236,7 +11236,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       const zeilen=bannerZeilen;
       if(!zeilen.length)return null;
       const farbe={verboten:C.red,warnung:C.amber,datenlage:C.slate};
-      return(<DispoFalte k="qualitaet" telefon={telefon} titel={tt("Planungsqualität")} zahl={zeilen.reduce((n,z)=>n+(+z.anzahl||0),0)}><div className="geld-banner no-print reihe">
+      return(<DispoFalte k="qualitaet" telefon={telefon} punkte={zeilen} titel={tt("Planungsqualität")} zahl={zeilen.reduce((n,z)=>n+(+z.anzahl||0),0)}><div className="geld-banner no-print reihe">
         <b>{tt("Planungsqualität")}</b>
         {bannerVeraltet&&<em className="fns" style={{fontStyle:"normal",color:kvFarbe(C.slate)}}>{tt("Aktualisiert beim Schließen")}</em>}
         {zeilen.map(z=>(
