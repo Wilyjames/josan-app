@@ -52,8 +52,8 @@ export function tunVon(s, f, weg, D1) {
   const bes = L(o.wahl).flatMap((w) => L(w.bes)).filter((b) => b && b.p >= 0), wo = `am ${T(s.tag)} in ${s.bn}`
   if (!bes.length) return null
   const name = bes.length === 1 && L(o.wahl).length === 1 ? (L(D1 && D1.ma)[bes[0].p] || {}).n : null
-  if (name && /^(niemand|posten)(-|$)/.test(String(f.id))) { const fn = String(bes[0].fn || '').trim(); return { text: `Ja, ${name} einplanen`, frage: `Plane ${name} ${wo}${fn ? ` als ${fn}` : ''}`, satz: `Soll ich ${name} ${wo} einplanen? Sag „Mach das“.` } }
-  return { text: 'Ja, Ersatz suchen', frage: `Such einen Ersatz ${wo}`, satz: `Soll ich ${wo} einen Ersatz suchen? Sag „Mach das“.` }
+  if (name && /^(niemand|posten)(-|$)/.test(String(f.id))) { const fn = String(bes[0].fn || '').trim(); return { text: `Ja, ${name} einplanen`, frage: `Plane ${name} ${wo}${fn ? ` als ${fn}` : ''}`, satz: `Soll ich ${name} ${wo} einplanen?`, dort: `Soll ich ${name} dort einplanen?` } }
+  return { text: 'Ja, Ersatz suchen', frage: `Such einen Ersatz ${wo}`, satz: `Soll ich ${wo} einen Ersatz suchen?`, dort: 'Soll ich dort einen Ersatz suchen?' }
 }
 
 /** Une Schicht en danger en une carte, CALME : cinq lignes courtes au plus. La cause ; qui en dépend (les noms seulement : les phrases sont dans la ville, « Was daran hängt ») ; ce qui manque ; qui est dran ; le meilleur Weg. */
@@ -85,7 +85,7 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
   const h = summe(l), zeig = l.slice(0, MAX), s = [], gesten = [], da = new Set(); let tun = null
   for (const x of zeig) {
     const f0 = x.fall ? fallVon(b.D2, x.fall) : null, f = f0 && sicht.includes(f0) ? f0 : null   // un cas que ce profil ne voit pas : la Schicht se dit, le cas non
-    const weg = f ? await besterWeg(f, b, rechne) : null; tun = tun || tunVon(x, f, weg, b.D1)   // la première Schicht qui a un Weg : la phrase nomme le jour et le lieu
+    const weg = f ? await besterWeg(f, b, rechne) : null; if (!tun) { const t = tunVon(x, f, weg, b.D1); if (t) tun = { ...t, satz: x === zeig[0] ? t.dort : t.satz } }   // la première Schicht qui a un Weg : la phrase nomme le jour et le lieu
     s.push({ text: '', block: BLOCK, karte: karte(x, f, weg, !q.tag) })
     if (f && !da.has(f.id)) { da.add(f.id); gesten.push({ id: 'zwilling', art: 'zwilling', ziel: { fall: f.id }, text: `Im Digitalen Zwilling öffnen: ${f.ti}` }) }
   }
@@ -97,7 +97,7 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
     satz(`${kopf} Zuerst: ${erste.bn}, ${uhr(erste.von)} Uhr.`), ...s,
     ...(l.length > zeig.length ? [grenze(`${zahl(l.length - zeig.length, 'weitere Schicht steht', 'weitere Schichten stehen')} im Digitalen Zwilling.`)] : []),
     ...(ohneFaelle ? [grenze('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
-    ...(tun ? [{ text: tun.satz }] : []),
+    ...(tun ? [{ text: tun.satz }] : []),   // la question finit la phrase : dite à voix haute, le micro se rouvre (unterwegs.js#fragtZurueck) et « Mach das » ou « Ja » suffit ; « dort » = la Schicht nommée dans « Zuerst »
     grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.'), grenze(NUR_GERECHNET),
   ], gesten, zeig: q.zeig ? gesten[0].ziel : null,
     // « Mach das », « Ja », « ok » : unterwegs.js#antwortDarauf prend la première proposition qui commence par « Ja » d'une réponse `kurz`

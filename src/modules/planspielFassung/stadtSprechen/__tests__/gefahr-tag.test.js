@@ -13,7 +13,7 @@ import { gefahrVon, gefahrZahl, summe, sonntagVon } from '../../josan/gefahr.js'
 import { zwillingFragt, zwillingAntwort } from '../../josan/kopf.js'
 import { zielRein } from '../../josan/post.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
-import { unterwegs } from '../../../assistent/unterwegs.js'
+import { unterwegs, kurzGesagt } from '../../../assistent/unterwegs.js'
 import { stadt } from '../../josan/__tests__/_stadt.js'
 import { werkNeu } from '../../josan/__tests__/_werk.js'
 
@@ -110,7 +110,9 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
     const weg = (wahl) => async (q) => (q.id === 'posten-b' ? { gelesen: true, opt: [{ titel: 'x', p: [1], f: [], ger: 450, wahl }] } : { gelesen: false, grund: 'Probe' })
     const m = { art: 'gefahr', tag: MORGEN, zeig: false, roh: 'x' }, nur = (f) => ({ ...b, D2: { f: [FAELLE[1]] }, ...f })
     const r = await gefahrAntwort(m, nur(), weg([{ bes: [{ p: 1, fn: '150 SA' }] }]), { heute: HEUTE })
-    expect(r.kurz).toBe(true); expect(r.vorschlaege[0]).toEqual({ text: 'Ja, Marco Muster einplanen', frage: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }); expect(text(r)).toContain('Soll ich Marco Muster am 24.12.2026 in Musterbau einplanen? Sag „Mach das“.')
+    expect(r.kurz).toBe(true); expect(r.vorschlaege[0]).toEqual({ text: 'Ja, Marco Muster einplanen', frage: 'Plane Marco Muster am 24.12.2026 in Musterbau als 150 SA' }); expect(text(r)).toContain('Soll ich Marco Muster dort einplanen?')
+    // à voix haute : l'essentiel puis la question, rien après elle (le micro se rouvre sur une phrase qui finit par « ? »)
+    const wort = kurzGesagt({ f: r }); expect(wort).toMatch(/in Gefahr.*Zuerst: Musterbau.*Soll ich Marco Muster dort einplanen\?$/); expect(wort.length).toBeLessThanOrEqual(240)
     // deux personnes, ou une place qui n'est pas libre : le Planungsassistent cherche, avec sa Vorschau
     const zwei = await gefahrAntwort(m, nur(), weg([{ bes: [{ p: 0, fn: '150 SA' }, { p: 1, fn: '100 SI' }] }]), { heute: HEUTE }); expect(zwei.vorschlaege[0]).toEqual({ text: 'Ja, Ersatz suchen', frage: 'Such einen Ersatz am 24.12.2026 in Musterbau' })
     expect(tunVon({ tag: MORGEN, bn: 'Musterbau' }, { id: 'abwesend-x' }, { o: { wahl: [{ bes: [{ p: 1, fn: '150 SA' }] }] } }, b.D1).frage).toBe('Such einen Ersatz am 24.12.2026 in Musterbau')
