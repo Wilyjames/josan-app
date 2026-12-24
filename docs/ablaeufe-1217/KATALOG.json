@@ -619,7 +619,7 @@
   {
    "id": "D1.app.assistentMeldung",
    "quelle": "D1",
-   "titel_de": "Meldung über den Josan-Assistenten senden",
+   "titel_de": "Meldung über Wily senden",
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Ja » — AssistentFrage src/legacy/App.jsx:5969 ; src/modules/assistent/components/RueckmeldungLeiste.jsx:38",
@@ -653,7 +653,7 @@
   {
    "id": "D1.app.assistentPlan",
    "quelle": "D1",
-   "titel_de": "Einplanung über den Josan-Assistenten",
+   "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
     "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
@@ -1076,7 +1076,7 @@
   {
    "id": "D1.app.josanHandeln",
    "quelle": "D1",
-   "titel_de": "Josan im Plan handeln lassen",
+   "titel_de": "Wily im Plan handeln lassen",
    "ereignis": {
     "art": "eingabe",
     "was": "clic — JosanTiroir › AssistentFrage — src/legacy/App.jsx:6156",
@@ -5472,7 +5472,7 @@
    "titel_de": "Schicht-Detail und Nachweis vorbereiten",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Josan » — Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
+    "was": "clic · « Wily » — Wochenplan › Baustellenkasten (BaustelleEigentum src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:48, monté App.jsx:9908 → setKastenEigentum)",
     "beleg": "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx:59",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -11532,17 +11532,17 @@
   {
    "id": "D4.assistent.auftragMitJa",
    "quelle": "D4",
-   "titel_de": "Josan-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
+   "titel_de": "Wily-Auftrag: Entwurf, Ja, Ausführung, Rückgängig",
    "ereignis": {
     "art": "eingabe",
-    "was": "phrase tapée ou dictée dans le champ Josan, lue comme ordre (auftragAusSatz)",
+    "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
     "beleg": "src/modules/assistent/components/AssistentFrage.jsx:478"
    },
    "schritte": [
     {
      "geste": "assistent.entwurfVorbereiten",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Unterhaltung",
+     "ecran": "Wily › Unterhaltung",
      "beleg": null
     },
     {
@@ -11571,7 +11571,7 @@
    ],
    "trous": [
     "Niveau 4 sans effet : vollHandeln.js:152 garde wartetAufJa à tout niveau ≥ 3 — brancher : à stufe ≥ 4 appeler auftragAusfuehren sans carte, avec délai d'opposition et Rückgängig",
-    "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Josan : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
+    "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Wily : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
     "Aucun départ sans phrase humaine (voir erkennung)"
    ],
    "niveau": {
@@ -11597,7 +11597,7 @@
     {
      "geste": "assistent.auftragAnnehmen",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Aufträge",
+     "ecran": "Wily › Aufträge",
      "beleg": null
     }
    ],
@@ -11632,13 +11632,13 @@
     {
      "geste": "assistent.dauerauftragAnlegen",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Heute",
+     "ecran": "Wily › Heute",
      "beleg": null
     },
     {
      "geste": "assistent.dauerauftragGetan",
      "profil": "einsatzleiter",
-     "ecran": "Josan › Heute → fil",
+     "ecran": "Wily › Heute → fil",
      "beleg": null
     }
    ],
@@ -11667,7 +11667,7 @@
    "titel_de": "Vorgeschlagene Geste aus einer Antwort ausführen",
    "ereignis": {
     "art": "eingabe",
-    "was": "réponse de Josan portant un geste",
+    "was": "réponse de Wily portant un geste",
     "beleg": "src/modules/assistent/components/AssistentFrage.jsx:332"
    },
    "schritte": [
@@ -11699,7 +11699,7 @@
   {
    "id": "D4.assistent.lernen",
    "quelle": "D4",
-   "titel_de": "Josan lernt aus Rückmeldungen",
+   "titel_de": "Wily lernt aus Rückmeldungen",
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
@@ -11741,7 +11741,7 @@
    "titel_de": "Frage an das zuständige Profil weitergeben",
    "ereignis": {
     "art": "signal",
-    "was": "refus de droit dans une réponse de Josan",
+    "was": "refus de droit dans une réponse de Wily",
     "beleg": "src/modules/assistent/components/AssistentFrage.jsx:665"
    },
    "schritte": [
@@ -11784,7 +11784,7 @@
     {
      "geste": "assistent.szenarioSpeichern",
      "profil": "chefin",
-     "ecran": "Josan › réponse de domaine",
+     "ecran": "Wily › réponse de domaine",
      "beleg": null
     }
    ],
@@ -14981,7 +14981,7 @@
   {
    "id": "D4.smart.bilanzWochenbild",
    "quelle": "D4",
-   "titel_de": "Wochenbild der Josan-Bilanz festhalten",
+   "titel_de": "Wochenbild der Wily-Bilanz festhalten",
    "ereignis": {
     "art": "frist",
     "was": "ouverture de la Lage dans une nouvelle semaine",
@@ -15012,7 +15012,7 @@
    ],
    "niveau": {
     "regler": "{\"wo\":[],\"granularite\":\"aucun\"}",
-    "kette": "aucune suite : l'image est lue par la carte « Was hat Josan verhindert? »"
+    "kette": "aucune suite : l'image est lue par la carte « Was hat Wily verhindert? »"
    },
    "paie": false,
    "weitere_ereignisse": [
@@ -15096,14 +15096,14 @@
    "titel_de": "Dossier zu einer Entscheidung führen (Einsatzleitung)",
    "ereignis": {
     "art": "eingabe",
-    "was": "« Dossier öffnen » sur une phrase de Josan (bande ou Lage)",
+    "was": "« Dossier öffnen » sur une phrase de Wily (bande ou Lage)",
     "beleg": "src/modules/smart/components/JosanBand.jsx:98"
    },
    "schritte": [
     {
      "geste": "smart.dossierAnlegen",
      "profil": "einsatzleiter",
-     "ecran": "Lage / bande Josan › Dossier öffnen",
+     "ecran": "Lage / bande Wily › Dossier öffnen",
      "beleg": null
     },
     {
@@ -15160,7 +15160,7 @@
    "weitere_ereignisse": [
     {
      "art": "eingabe",
-     "was": "evenement:Dossier eines Fakts geöffnet — Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Josan-Band, cloche)",
+     "was": "evenement:Dossier eines Fakts geöffnet — Dossier-Tiroir src/legacy/App.jsx:5652 (ouvert depuis Lage, Suche, Wily-Band, cloche)",
      "beleg": "src/legacy/App.jsx:4891",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.app.dossier"
@@ -15192,7 +15192,7 @@
   {
    "id": "D4.smart.kiSchalter",
    "quelle": "D4",
-   "titel_de": "KI-Modell für Josan ein- oder ausschalten (Chefin)",
+   "titel_de": "KI-Modell für Wily ein- oder ausschalten (Chefin)",
    "ereignis": {
     "art": "eingabe",
     "was": "interrupteur KI dans l'assistant",
@@ -16498,7 +16498,7 @@
    "titel_de": "Aufgabe einer Abteilung zuweisen",
    "ereignis": {
     "art": "eingabe",
-    "was": "commande Zuweisen du panneau, ou phrase à Josan « Aufgabe zuweisen »",
+    "was": "commande Zuweisen du panneau, ou phrase à Wily « Aufgabe zuweisen »",
     "beleg": "src/modules/todo/components/AufgabePanel.jsx:309"
    },
    "schritte": [
@@ -16519,7 +16519,7 @@
    "suite_hors": [],
    "trous": [
     "Les niveaux 1 et 2 font la même chose, 4 ne fait rien de plus que 3 — brancher l'exécution seule",
-    "Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel"
+    "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel"
    ],
    "niveau": {
     "regler": "{\"wo\":[\"src/lib/assistent/wissen/vollHandeln.js:91\",\"src/lib/assistent/wissen/vollHandeln.js:142\"],\"granularite\":\"ablauf\"}",
@@ -20667,12 +20667,12 @@
      "geste": "kraftstoff.schaetzGlockeFuehren",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49"
+     "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : RPC ks_schaetz_glocken_fuehren (aucun signal de fin)",
-    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:49",
+    "beleg": "supabase/functions/ks-schaetz-waechter/index.ts:94",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [
@@ -20696,7 +20696,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
    },
    "schritte": [
     {
@@ -20720,7 +20720,7 @@
    ],
    "endSignal": {
     "was": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:249"
+    "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352"
    },
    "weiter": [],
    "suite_hors": [],
@@ -21011,32 +21011,32 @@
    "ereignis": {
     "art": "frist",
     "was": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-    "beleg": "supabase/functions/ln-mail/index.ts:521"
+    "beleg": "supabase/functions/ln-mail/index.ts:583"
    },
    "schritte": [
     {
      "geste": "ln.mailVersenden",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:348"
+     "beleg": "supabase/functions/ln-mail/index.ts:406"
     },
     {
      "geste": "ln.versandNachholenGlocke",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:338"
+     "beleg": "supabase/functions/ln-mail/index.ts:396"
     },
     {
      "geste": "ln.unterschriftErinnern",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:392"
+     "beleg": "supabase/functions/ln-mail/index.ts:450"
     },
     {
      "geste": "ln.eingangAblegen",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/ln-mail/index.ts:403"
+     "beleg": "supabase/functions/ln-mail/index.ts:461"
     },
     {
      "geste": "ln.mailTicken",
@@ -21065,7 +21065,7 @@
    ],
    "endSignal": {
     "was": "ln_mail_versand.status gesendet / ln_mail_eingang",
-    "beleg": "supabase/functions/ln-mail/index.ts:187"
+    "beleg": "supabase/functions/ln-mail/index.ts:245"
    },
    "weiter": [
     "D5.ln.ruecklaufSignal"
@@ -21506,25 +21506,25 @@
    "ereignis": {
     "art": "eingabe",
     "was": "App ruft Edge notify mit an/titel/typ (oder Server schreibt notifications direkt); push-dispatch holt fällige Zeilen",
-    "beleg": "supabase/functions/notify/index.ts:278"
+    "beleg": "supabase/functions/notify/index.ts:317"
    },
    "schritte": [
     {
      "geste": "notify.senden",
      "profil": "jedes",
      "ecran": null,
-     "beleg": "supabase/functions/notify/index.ts:548"
+     "beleg": "supabase/functions/notify/index.ts:589"
     },
     {
      "geste": "push.dispatch",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/push-dispatch/index.ts:403"
+     "beleg": "supabase/functions/push-dispatch/index.ts:443"
     }
    ],
    "endSignal": {
     "was": "notifications.push_ergebnis",
-    "beleg": "supabase/functions/push-dispatch/index.ts:432"
+    "beleg": "supabase/functions/push-dispatch/index.ts:472"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23040,7 +23040,7 @@
      "geste": "netz.vorschlaegeSchreiben",
      "profil": "system",
      "ecran": null,
-     "beleg": "supabase/functions/netz-vorschlaege/index.ts:100"
+     "beleg": "supabase/functions/netz-vorschlaege/index.ts:138"
     }
    ],
    "endSignal": {
@@ -31755,6 +31755,7 @@
    "urteil": "veraltet",
    "durch": [],
    "spuren": [
+    "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
    ],
    "quellen": [
@@ -32669,6 +32670,7 @@
    "spuren": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
@@ -33317,6 +33319,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
    ]
   },
@@ -33591,6 +33594,7 @@
    "dateien": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",

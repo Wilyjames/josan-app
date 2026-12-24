@@ -33,7 +33,7 @@ describe("S1-FRAGEN · Planung", () => {
   });
   it("plan-f6: offene Posten der genannten Woche", () => {
     const e = frag("Welche Posten sind in KW 51 offen?");
-    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 1 Posten ist ohne Person.");
+    expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): 2 Posten sind ohne Person.");   // Donnerstag ohne Namen, Freitag ganz leer (Regel vom 24.12, 17:24)
     expect(frag("Welche Posten sind in KW 52 offen?").antwort.kopf).toContain("Alle geplanten Posten sind besetzt");
     expect(frag("Welche Posten sind in KW 40 offen?").antwort.kopf).toContain("noch keinen Wochenplan");
   });
@@ -69,7 +69,7 @@ describe("S1-FRAGEN · Planung", () => {
     expect(schirm).toHaveLength(2); expect(e.antwort.kopf).toBe("Mittwoch, 16.12.2026: 2 Personen sind im ganzen Betrieb abwesend."); expect(JSON.stringify(e.antwort.zeilen)).toContain("Max Muster: 16.12.2026, steht noch im Wochenplan"); expect(e.antwort.grenze).toContain("1 davon steht an dem Tag noch im Wochenplan.");
     expect(frag("Wer ist heute abwesend?", welt({ tot: ["maVerfuegbar"] })).antwort.grenze).toContain("Selbst gemeldete freie Tage: nicht gelesen.");
   });
-  it("plan-f11: Stunden in Gefahr, nicht lesbar: warum, und wer sie sehen kann", () => { const e = frag("Wie viele Stunden sind diese Woche in Gefahr?"); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.grenze).toMatch(/nur der Digitale Zwilling\. (Sehen kann es|Sehen können es|Frag die Geschäftsführung)/); });
+  it("plan-f11: Stunden in Gefahr, nicht lesbar: warum, und wer sie sehen kann", () => { const e = frag("Wie viele Stunden sind diese Woche in Gefahr?"); expect(e.antwort.gemessen).toBe(false); expect(e.antwort.recht).toBe(true); expect(e.antwort.kopf).toContain("nur der Digitale Zwilling"); expect(e.antwort.grenze).toMatch(/(Sehen kann es|Sehen können es|Frag die Geschäftsführung)/); });
   it("plan-f9: Nächte einer Person im Monat", () => {
     expect(frag("Wie viele Nächte hat Beispiel Ben in diesem Monat?").antwort.kopf).toBe("Beispiel Ben hat im Zeitraum Dezember 2026 5 Nächte im Plan.");
     expect(frag("Wie viele Nächte hat Beispiel Ben im November?").antwort.kopf).toContain("keine Nacht");

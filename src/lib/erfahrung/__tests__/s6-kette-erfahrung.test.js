@@ -396,7 +396,19 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // 24.12.2026 · A1 SMART (V5 §7.4.7) : « Merke dir für … » au Wochenplan monte la MÊME carte et la même porte d'écriture (domaine `erfahrung`).
       // Écran seulement : aucune porte de plan, de paie ou de droits ne lit la leçon ; condition vérifiée juste dessous.
       "modules/planenSmart/planung/LehreAntwort.jsx", "modules/planenSmart/planung/LehrenDerWoche.jsx",
+      // 24.12.2026 · ZWILLING-SMART-4, T6 lot 5 (clé zwilling:ein_gedaechtnis_1224, éteinte) : « Ein Gedächtnis ». `eins.js` est PUR et ne prend que la forme
+      // d'une leçon ; `lesen.js` lit par `lehrenRepository.liste()` et corrige par les DEUX portes du domaine `erfahrung` qui existent (clore, rouvrir, avec motif).
+      // Aucune porte de plan, de paie ou de droits ; conditions vérifiées juste dessous.
+      "lib/gedaechtnisEins1224/eins.js", "lib/gedaechtnisEins1224/lesen.js",
     ]);
+    const einsQ = (n) => readFileSync(join(SRC, "lib", "gedaechtnisEins1224", n), "utf8");
+    expect([...einsQ("eins.js").matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)), "la liste unique ne prend que la forme pure d'une leçon")
+      .toEqual(["normLehre", "lehreStand", "letzterSchluss", "GELTUNG_TEXT"]);
+    expect(einsQ("eins.js")).not.toMatch(/lehrenRepository|import\(/);
+    expect([...new Set([...einsQ("lesen.js").matchAll(/lehrenRepository\s*\.\s*(\w+)/g)].map((m) => m[1]))], "le lecteur : la lecture, clore, rouvrir — jamais écrire une leçon")
+      .toEqual(["liste", "lehreSchliessen", "lehreWiederoeffnen"]);
+    expect(einsQ("lesen.js") + einsQ("eins.js")).not.toMatch(/lohnRepository|abschlussRepository|setSchreibRechte|darfEingeplantWerden|writeWeek/);
+    expect([...new Set([...einsQ("lesen.js").matchAll(/planungRepository\s*\.\s*(\w+)/g)].map((m) => m[1]))], "du plan, le lecteur ne fait que RELIRE une semaine (prévu → réel)").toEqual(["readWeek"]);
     const heute = readFileSync(join(SRC, "modules", "assistent", "components", "HeuteListe.jsx"), "utf8");
     expect([...heute.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)), "« Heute » n'a que les fonctions pures de la Lage et le nom de son cache")
       .toEqual(["lektionenFuerLage", "baustellenDerWoche", "LEHREN_QK"]);

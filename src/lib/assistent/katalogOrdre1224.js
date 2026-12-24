@@ -9,12 +9,12 @@ import { fragenAn } from "./wissen/fragen/schalter.js";
 import { normalisieren } from "./lesehilfe.js";
 import { SMART_KATALOG, ART } from "../smart/katalog.js";
 import { KATALOG_AUFTRAG_1219 } from "./auftragKatalog1219.js";
-import { ansichtenVon } from "../roles.js";
+import { ansichtenVon } from "../roles.js"; import { kolonneSatz } from "./kolonneSatz1224.js";
 
 const txt = (v) => String(v == null ? "" : v).replace(/\s+/g, " ").trim();
 const FRAGE = /^(?:wer|wen|wem|wessen|was|welche[rsnm]?|wie|wo|wohin|woher|wann|warum|wieso|gibt|ist|sind|hat|haben|habe|kann|konnen|darf|muss)$/;
 const NEIN = /\b(?:nicht|nie|kein\w*|niemals)\b/iu;
-const FUELL = new Set("bitte mal jetzt noch der die das den dem des ein eine einen einem einer eines ich du mir mich uns wir will mochte sollst kannst mochten und oder fur von vom zu zum zur auf an am in im mit ohne uber nach seiner seinem seine ihre ihrer ihren sein aus statt gegen josan heute sind ist nicht".split(" "));
+const FUELL = new Set("bitte mal jetzt noch der die das den dem des ein eine einen einem einer eines ich du mir mich uns wir will mochte sollst kannst mochten und oder fur von vom zu zum zur auf an am in im mit ohne uber nach seiner seinem seine ihre ihrer ihren sein aus statt gegen josan wily willy heute sind ist nicht".split(" "));
 const PARTIKEL = new Set(["ein", "an", "vor", "zu", "ab", "aus", "hoch", "fest", "zusammen", "zuruck", "nach", "um", "bei"]);
 /** « Trag … ein » et « … eintragen » : un seul verbe ; « Such », « Suche », « suchen » : un seul mot. */
 const stamm = (w) => { let s = w; for (let i = 0; i < 3; i += 1) { const k = s.replace(/(?:ungen|ung|ens|en|es|er|em|e|n|s|t)$/u, ""); if (k.length < 4) break; s = k; } return s.slice(0, 9); };
@@ -29,13 +29,13 @@ const index = () => (_index = _index || SMART_KATALOG.filter((e) => e.art === AR
 
 /** L'ordre du catalogue que dit cette phrase : { id, satz, regel, genau }, sinon `null`. */
 export function katalogOrdre(text) {
-  if (!fragenAn()) return null; const t = txt(text); if (!t || t.length > 200 || /\?\s*$/u.test(t)) return null;
+  if (!fragenAn()) return null; const t = txt(text); if (!t || t.length > 200 || /\?\s*$/u.test(t) || kolonneSatz(t)) return null;
   const erstes = normalisieren(t).split(/[^a-z0-9]+/).filter(Boolean)[0]; if (!erstes || FRAGE.test(erstes)) return null;
-  const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
+  const auf = schirmWort(t); if (auf) return auf; const w = worte(t); if (w.length < 2) return null; const k = w.join(" ");
   const neinSatz = NEIN.test(t); if (neinSatz && !index().some((x) => NEIN.test(x.e.satz) && x.w.every((y) => w.includes(y)))) return null;   // « … bitte nicht … » n'est jamais l'ordre
   const fertig = (x, genau) => ({ id: x.e.id, satz: x.e.satz, ansicht: x.e.ansicht, regel: KATALOG_AUFTRAG_1219[x.e.id] || null, genau });
   const da = index().find((x) => x.k === k); if (da) return fertig(da, true);
-  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
+  const l = index().map((x) => { const n = x.w.filter((y) => w.includes(y)).length; return { x, n, ab: n / x.w.length, zu: n / w.length }; }).filter((y) => y.n >= 2 && (w.length > 2 || w.includes(y.x.w[0])) && (y.ab >= 0.75 && y.zu >= 0.6 || y.ab >= 0.6 && y.zu === 1)).sort((a, b) => b.ab + b.zu - a.ab - a.zu);
   return l.length && (l.length === 1 || l[0].ab + l[0].zu > l[1].ab + l[1].zu) ? fertig(l[0].x, false) : null;
 }
 
@@ -46,6 +46,19 @@ export const SCHIRM_NAME = Object.freeze({
   material: "Material", matverfolgung: "Material-QR", fuel: "Kraftstoff", unterkunft: "Unterkunft", fahrgemeinschaft: "Fahrgemeinschaft", fzliste: "Fahrzeugliste", fzzuord: "Auto ↔ Mitarbeiter", fzprotokoll: "Übergabe-Protokolle", fzpostfach: "Fahrzeugpostfach", fzfuehrerschein: "Führerscheine", fzadac: "ADAC", fzwartung: "TÜV & Wartung", fzereignis: "Ereignisse", fzfahrten: "Fahrten je Fahrzeug", fzversicherung: "Versicherung", fzkosten: "Kfz-Kosten",
   berichte: "Berichte", rentab: "Rentabilität je Baustelle", statzuord: "Kosten-Zuordnung", finanzen: "Kosten & Erlöse", projekte: "Projekte & Nachträge", qmcockpit: "QM-Übersicht", abweichungen: "Abweichungen & Maßnahmen", notation: "Notation",
 });
+
+/** D'autres mots pour le même écran, comme on les dit. */
+const AUCH = Object.freeze({ plan: ["Plan", "Dienstplan", "Einsatzplan"], fzliste: ["Fahrzeuge", "Fuhrpark", "Autos"], todos: ["Aufgaben"], ln: ["LN", "LNW"], msgs: ["Nachrichten"], projekte: ["Projekte", "Nachträge", "Projekt"], fuel: ["Tanken"], stamm: ["Personal", "Mitarbeiter"], dokumente: ["Dokumente"], qmcockpit: ["Qualität"], finanzen: ["Finanzen", "Erlöse"], unbest: ["Unbestätigt"], rentab: ["Rentabilität"], statzuord: ["Kostenzuordnung"], abweichungen: ["Abweichungen", "Maßnahmen"], lohn: ["Lohn", "Löhne"], lohnauto: ["Lohnabzüge", "Abzüge", "Lohnabzug"], loehne: ["Stundensätze", "Stundenlohn", "Lohnsätze"], fzprotokoll: ["Protokolle"], fzwartung: ["TÜV", "Wartung"], unterkunft: ["Unterkünfte"], fahrgemeinschaft: ["Fahrgemeinschaften"], postfach: ["Postfach"], medizinisch: ["Medizinische Unterlagen"], psakleidung: ["PSA"], berichte: ["Bericht"] });
+const eng = (s) => normalisieren(txt(s)).replace(/[^a-z0-9]+/g, "");
+let _schirme = null; const MIT_MONAT = /\s+(?:(?:für|im|vom|des)\s+)?(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)(?:\s+20\d\d)?$/iu;
+const OEFFNE = /^(?:bitte\s+)?(?:öffne?|oeffne|geh\w*|spring\w*|wechs\w+|bring\s+mich|mach\w*|starte?|zeige?)\s+(?:bitte\s+)?(?:mir\s+)?(?:(?:zu|zum|zur|in|ins|auf|nach|den|die|das|dem|der|meine?n?|bereich|seite|schirm|bildschirm)\s+)*(.+?)(?:\s+(?:auf|bitte))*[.!]*$/iu;
+/** « Öffne den Lohn-Monat », « Geh zum Wochenplan » : l'écran nommé, tel qu'il s'appelle dans le menu. Un mot de plus, et ce n'est plus seulement un écran. */
+function schirmWort(t) {
+  const m = OEFFNE.exec(t); if (!m || (/^mach/iu.test(t) && !/\sauf[.!]*$/iu.test(t))) return null;
+  if (!_schirme) { _schirme = new Map(); for (const [v, l] of Object.entries(AUCH)) for (const w of l) _schirme.set(eng(w), v); for (const [v, n] of Object.entries(SCHIRM_NAME)) _schirme.set(eng(n), v); }
+  const v = _schirme.get(eng(m[1])) || _schirme.get(eng(m[1].replace(MIT_MONAT, "")));   // « Zeig mir den Lohn-Monat November » : le mois dit ne change pas l'écran
+  return v ? { id: null, satz: t, ansicht: v, regel: null, genau: true, schirm: true } : null;
+}
 
 /** Un ordre du catalogue que rien d'autre ne prépare : son écran, plutôt qu'une réponse à côté. */
 export const katalogSchirm = (kat) => (kat ? { titel: "Öffnen und zeigen", fehlt: [], lesart: { roh: kat.satz }, auftrag: { id: "oeffnen", titel: "Öffnen und zeigen", stufe: "zeigen", schritte: [{ porte: "gehZu", args: { ziel: kat.ansicht, view: kat.ansicht }, text: "Den Bereich öffnen" }], vorschau: ["Den Bereich öffnen"] } } : null);
@@ -62,5 +75,5 @@ export function schirmAuf(befehl, { kontext = null, kat = null, frei = true } = 
   if (!darf) return { ziel: null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [], saetze: [satz(`Das geht im Bereich „${name}“. Er gehört nicht zu deinem Profil.`, { kopf: true })] } };
   const ziel = { ...s.args, view }; delete ziel.ziel;
   return { ziel: frei ? ziel : null, f: { sprache: "de", art: "antwort", kurz: true, gesten: [{ id: view, art: "navigation", ziel, text: `${name} öffnen` }],
-    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat ? [satz("Dort machst du es selbst. Josan hat nichts geändert.")] : [])] } };
+    saetze: [satz(frei ? `Ich öffne „${name}“.` : `Das geht im Bereich „${name}“.`, { kopf: true }), ...(kat && !kat.schirm ? [satz("Dort machst du es selbst. Wily hat nichts geändert.")] : [])] } };
 }

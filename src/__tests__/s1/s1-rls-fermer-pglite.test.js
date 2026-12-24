@@ -51,7 +51,7 @@ const W = "02.11-08.11.26"; const WS = "02-11-08-11-26";
 const ZELLE = (name, id) => ["SAKRA", name, "", "", id];
 const WOCHE = { tag: W, blocks: [{ p: [[ZELLE("Anna Arndt", "anna-a")]] }, { p: [[ZELLE("Bert Brandt", "bert-b")]] }] };
 export const SCHLUESSEL = {
-  "app:stammdaten": { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", email: "ma@s1.test", pin: "1234" }, { id: "bert-b", name: "Bert Brandt", email: "ma2@s1.test", pin: "9999" }] },
+  "app:stammdaten": { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "anna-a", name: "Anna Arndt", email: "ma@s1.test", pin: "1234" }, { id: "bert-b", name: "Bert Brandt", email: "ma2@s1.test", pin: "9999" }] },
   "app:ui": {}, "plan:index": [W], [`plan:praesenz:${W}`]: {}, [`plan:week:${W}`]: WOCHE,
   "chat:konv:a_lohn_anna-arndt": { messages: [{ id: "n1", vonId: "lohn", text: "hallo" }] },
   "chat:konv:a_lohn_bert-brandt": { messages: [{ id: "n2", vonId: "bert-b", text: "privat" }] },

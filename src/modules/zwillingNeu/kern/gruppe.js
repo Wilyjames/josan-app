@@ -2,6 +2,7 @@
 // sept TÜV abgelaufen : un seul l'était, six véhicules n'avaient pas de date. Un groupe ne mêle donc jamais deux états, et le mot suit la chose
 // (Fahrzeuge, Personen, Baustellen, Rechnungen, Artikel). L'état vient du fait (`stand`, `frist`), jamais deviné ; pas dit : null, et le thème garde ses mots. PUR.
 import { istNachweis, nachweisZustand } from "./nachweisZeile.js";
+import { istRegisterLeer } from "../../ln/rechnungWochen1223.js";
 import { isoTag, tagePlus, tagWort } from "./zeit.js";
 
 const s = (x) => String(x ?? "").trim(), L = (x) => (Array.isArray(x) ? x : []);
@@ -12,6 +13,7 @@ export function zustandVon(f, regel, heute, frist) {
   if (istNachweis(regel)) return nachweisZustand(regel, stand, frist, heute);
   if (regel === TUEV) return frist ? (frist < heute ? "ab" : "bald") : stand === "unbekannt" || /TÜV-Datum .*fehlt/.test(s(f.text)) ? "ohne" : null;
   if (regel === SCHEIN) return stand === "fehlt" ? "fehlt" : frist ? (frist < heute ? "ab" : "bald") : null;
+  if (regel === "rechnung_fehlt" && istRegisterLeer(f)) return "register";   // une cause pour tous les Kästen : jamais mêlée aux anciennes lignes
   if (regel === LAGER) return stand === "leer" ? "leer" : "niedrig";
   return null;
 }

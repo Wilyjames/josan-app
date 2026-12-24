@@ -12,7 +12,7 @@ import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
 import { isoDay } from "../../../lib/dates.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";   // pas de <select> natif : la liste maison
-import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel } from "../repository.js"; import { abgelehnterEntwurf } from "../abgelehntEntwurf.js"; import { bautagebuchSatz } from "../../ma/infoSatz.js";
+import { bautagebuchRepository, wacheStarten, ausstehend, abgelehnt, abgelehntVerstanden, aufAenderung, ortSchluessel, vereintHinweis } from "../repository.js"; import { abgelehnterEntwurf } from "../abgelehntEntwurf.js"; import { bautagebuchSatz } from "../../ma/infoSatz.js";
 import {
   WETTER, BEHINDERUNG_ARTEN, FOTOS_JE_EINTRAG_SAKRA, OHNE_NETZ_TEXT, FOTOS_NACHREICHEN_TEXT,
   eintragFehler, eintragFormen, personalAusSchicht, elementId, neueEintragId, tagDe,
@@ -36,14 +36,23 @@ export default function BautagebuchEintrag(props) {
   return wurzel ? createPortal(blatt, wurzel) : blatt;
 }
 
+/** MA-3 · F2 : l'autre appareil avait aussi écrit ; rien n'est remplacé en silence. */
+function Vereint({ h }) {
+  if (!h) return null;
+  const wert = (feld, w) => (feld === "temperatur" ? `${String(w).replace(".", ",")} °C` : tt(w));
+  return <p className="mx-info" data-anker="bautagebuch.vereint"><span>{tt("Zu diesem Tag gab es schon einen anderen Eintrag. Beide sind jetzt zusammen gespeichert.")}
+    {(h.verworfen || []).map((v) => <span key={v.feld}> {tt(v.feld === "wetter" ? "Wetter" : "Temperatur")}: {wert(v.feld, v.gilt)} {tt("statt")} {wert(v.feld, v.nicht)}.</span>)}</span></p>;
+}
+
 function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
   const ort = { weekTag: schicht.weekTag, block: schicht.block, tag: schicht.tag };
   const k = ortSchluessel(ort);
   const [start] = useState(() => {
     const entwurf = ausstehend().find((x) => ortSchluessel(x) === k);
-    if (entwurf) return { id: entwurf.id, f: ausServer(entwurf.eintrag) }; const zurueck = abgelehnterEntwurf(abgelehnt(), k); if (zurueck) return { id: neueEintragId(), f: ausServer(zurueck.eintrag), zurueck: true };   // nuit 21.11 : le brouillon refusé revient (abgelehntEntwurf.js, sous sa clé)
+    if (entwurf) return { id: entwurf.id, f: ausServer(entwurf.eintrag), entwurf: true, basis: entwurf.basis || null }; const zurueck = abgelehnterEntwurf(abgelehnt(), k); if (zurueck) return { id: neueEintragId(), f: ausServer(zurueck.eintrag), zurueck: true };   // nuit 21.11 : le brouillon refusé revient (abgelehntEntwurf.js, sous sa clé)
     return { id: neueEintragId(), f: { wetter: "", temperatur: "", leistung: "", behinderungen: [], maengel: [], fotos: [], personal: personalAusSchicht(schicht, me) } };
   });
+  const basisRef = useRef(start.zurueck ? null : start.entwurf ? start.basis : eintragFormen(start.f));   // ce que la feuille montrait à l'ouverture (zusammen1224.js)
   const idRef = useRef(start.id);   // l'identité du brouillon : le même envoi rejoué ne fait qu'une entrée
   const [f, setF] = useState(start.f);
   const [wartet, setWartet] = useState(() => ausstehend().some((x) => ortSchluessel(x) === k));
@@ -66,7 +75,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
     let lebt = true;
     // l'entrée déjà écrite (par lui ou par l'Einsatzleitung) : on la complète, on n'en crée pas une seconde
     if (!ausstehend().some((x) => ortSchluessel(x) === k))
-      bautagebuchRepository.schichtLesen(ort).then((e) => { if (!lebt) return; setLesFehler(""); setDa(e || null); if (e) { idRef.current = e.id; if (!start.zurueck) setF(ausServer(e)); } })
+      bautagebuchRepository.schichtLesen(ort).then((e) => { if (!lebt) return; setLesFehler(""); setDa(e || null); if (e) { idRef.current = e.id; if (!start.zurueck) { basisRef.current = eintragFormen(ausServer(e)); setF(ausServer(e)); } } })
         .catch((e) => { if (lebt && !(e && e.ohneNetz)) setLesFehler(klartextBreit((e && e.message) || tt("Bautagebuch nicht lesbar"))); /* hors ligne : le formulaire vide */ });
     return () => { lebt = false; ab(); };
   }, [k, lesRunde]);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -94,7 +103,7 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
     if (fe) return setFehler(fe);
     laeuft.current = true; setBusy(true); setFehler("");
     try {
-      const r = await bautagebuchRepository.speichern({ id: idRef.current, ...ort, eintrag });
+      const r = await bautagebuchRepository.speichern({ id: idRef.current, ...ort, eintrag, basis: basisRef.current });
       if (r.gespeichert) { idRef.current = r.eintrag.id; toast && toast(tt("Bautagebuch gespeichert")); }
       else toast && toast(tt(OHNE_NETZ_TEXT));
       setFertig(true); if (start.zurueck) abgelehntVerstanden(k);   // renvoyé (ou remis en file) : le refus est soldé
@@ -124,11 +133,13 @@ function BautagebuchBlatt({ schicht, me, onClose, toast = null }) {
         {fertig ? (
           <div className="mx-sh-b">
             <p className="mx-info"><span>{wartet ? tt(OHNE_NETZ_TEXT) : tt("Bautagebuch gespeichert")}</span></p>
+            {!wartet && <Vereint h={vereintHinweis(k)} />}
             {nachreichen > 0 && <p className="mx-sd-warn sm">{tt(FOTOS_NACHREICHEN_TEXT)} ({nachreichen})</p>}
             <button className="mx-btn gold" type="button" onClick={() => onClose && onClose()}>{tt("Fertig")}</button>
           </div>
         ) : (<>
           <div className="mx-sh-b">
+            {!wartet && !abg && <Vereint h={vereintHinweis(k)} />}
             {wartet && <p className="mx-info"><span>{tt(OHNE_NETZ_TEXT)}</span></p>}
             {lesFehler && <p className="mx-sd-warn sm" role="alert" data-anker="bautagebuch.lesefehler">{tt("Der Eintrag dieses Tages konnte nicht gelesen werden — erst nach dem Lesen kann gespeichert werden.")} {lesFehler} <button type="button" className="mx-lnk" onClick={() => setLesRunde((n) => n + 1)}>{tt("Erneut versuchen")}</button></p>}
             {abg && <p className="mx-sd-warn sm" role="alert">{tt("Vom Server abgelehnt")}: {abg.grund} <button type="button" className="mx-lnk" onClick={() => abgelehntVerstanden(k)}>{tt("Verstanden")}</button></p>}

@@ -1,6 +1,6 @@
 // JOSAN · Fragen des Katalogs : UNTERKUNFT (unt-f1 … unt-f9). Les calculs sont ceux de l'écran Unterkunft (ukBedarf, kapazitaetsBilanz, faelleAusPlan, erfahrung.js).
 import { ukBedarf } from "../../../../../modules/unterkunft/ukBedarf.js";
-import { maUnterkunftAm, unterkunftStatus, kapazitaetsBilanz, vertragsHinweis, monatsKostenAm, zahlungStatus, zahlungDifferenz, rueckstandOhneFaelligkeit } from "../../../../../modules/unterkunft/logic.js";
+import { bettKonflikte, maUnterkunftAm, unterkunftStatus, kapazitaetsBilanz, vertragsHinweis, monatsKostenAm, zahlungStatus, zahlungDifferenz, rueckstandOhneFaelligkeit } from "../../../../../modules/unterkunft/logic.js";
 import { faelleAusPlan, signalFuerFall, motivText, motivListe } from "../../../../../modules/unterkunft/pruefung.js";
 import { entscheidungFuerMitarbeiter, regelMitKraftstoff } from "../../../../../modules/unterkunft/entscheidung.js";
 import { prognoseAusDossier, bekannteUnterkuenfte, preisProNachtAus } from "../../../../../modules/unterkunft/erfahrung.js";
@@ -32,6 +32,8 @@ function vergleich(x) {
   return { bekannt, faelle };
 }
 
+/** « Wie ist die Adresse der Unterkunft von … ? » : l'adresse de la maison, seulement pour qui a l'écran Unterkunft (la même garde que unt-f11). */
+const adresseZeile = (x, u) => (/^(?:⇢\S+\s+)?adresse\b/.test(txt(x.f.text)) && (x.menu || []).includes("unterkunft") ? [{ text: txt(u.adresse) ? `Adresse: ${txt(u.adresse)}` : "Adresse: nicht eingetragen", ziel: UK }] : []);
 export const UNTERKUNFT = {
   "unt-f1": {
     titel: "Betten-Bedarf", quelle: "Wochenplan, Adressen und Unterkünfte (Bedarf der Woche)", braucht: ["plan", "stammdaten", "unterkunft"],
@@ -59,6 +61,10 @@ export const UNTERKUNFT = {
       const frei = l.filter((h) => !h.zu && h.frei > 0).sort((a, b) => b.frei - a.frei), ohne = l.filter((h) => !h.kap), summe = frei.reduce((s, h) => s + h.frei, 0);
       const belegt = H.map((u) => ({ u, kap: +u.plaetze || 0, n: Math.max(...tage.map((t) => kapazitaetsBilanz(u, U.zuordnungen, mittag(t)).tatsaechlich)) }));
       if (/steht leer/i.test(x.f.text || "")) { const offen0 = belegt.filter((h) => !(l.find((e) => e.u === h.u) || {}).zu), l0 = offen0.filter((h) => h.n === 0); return satz(`${z.wort}: ${l0.length ? zahlWort(l0.length, "Haus steht", "Häuser stehen") : "Kein Haus steht"} leer.`, (l0.length ? l0 : offen0).map((h) => ({ text: `${h.u.name}: ${h.n}${h.kap ? ` von ${h.kap}` : ""} belegt`, ziel: UK })), { ziel: UK }); }
+      if (/^doppelt/i.test(x.f.text || "")) {   // « Gibt es Doppelbelegungen? » : dasselbe Bett, dieselben Nächte (bettKonflikte, wie der Bildschirm)
+        const paare = H.flatMap((u) => { const da = liste(u.belegungen).filter((b) => lebt(b) && txt(b.bett) && beruehrt(b.von, b.bis || "9999-12-31", z)); const g = new Set(); return da.flatMap((b) => bettKonflikte({ ...u, belegungen: da }, b, { ausser: b.id }).map((k) => [u.name, txt(b.bett), [txt(b.name), txt(k.wer)].sort().join(" und ")].join("|"))).filter((k) => !g.has(k) && g.add(k)); });
+        return satz(paare.length ? `${z.wort}: ${zahlWort(paare.length, "Bett ist", "Betten sind")} doppelt belegt.` : `${z.wort}: Kein Bett ist doppelt belegt.`, paare.map((k) => { const [h, b, w] = k.split("|"); return { text: `${h}, ${/^bett/i.test(b) ? b : `Bett ${b}`}: ${w}`, ziel: UK }; }), { ziel: UK, grenze: "Geprüft sind nur Aufenthalte mit eingetragenem Bett." });
+      }
       if (/überbeleg|uberbeleg|ueberbeleg/i.test(x.f.text || "")) {
         const viel = belegt.filter((h) => h.kap && h.n > h.kap);
         return satz(viel.length ? `${z.wort}: ${zahlWort(viel.length, "Haus ist", "Häuser sind")} überbelegt.` : `${z.wort}: Kein Haus ist überbelegt.`, (viel.length ? viel : belegt).map((h) => ({ text: `${h.u.name}: ${h.n}${h.kap ? ` von ${h.kap}` : ""} belegt`, ziel: UK })), { ziel: UK, ...(ohne.length ? { grenze: `Ohne eingetragene Plätze, nicht zu prüfen: ${ohne.map((h) => h.u.name).join(", ")}.` } : {}) });
@@ -91,7 +97,11 @@ export const UNTERKUNFT = {
       const m = x.leute.find((p) => gleicherName(p.name, x.f.person)), d = (m && txt(m.id) && maUnterkunftAm(alle, txt(m.id), tag)) || maUnterkunftAm(alle, x.f.person, tag);
       if (!d) return satz(`${x.f.person} ist am ${datum(tag)} in keiner Unterkunft eingetragen.`, [], { ziel: UK });
       const b = d.belegung, mit = einmal(liste(d.unterkunft.belegungen).filter((o) => beruehrt(o.von, o.bis || "9999-12-31", { von: tag, bis: tag }) && !gleicherName(o.name, x.f.person)).map((o) => o.name));
-      return satz(`${x.f.person} wohnt am ${datum(tag)} in ${d.unterkunft.name}${txt(b.bett) ? `, ${/^bett/i.test(txt(b.bett)) ? "" : "Bett "}${txt(b.bett)}` : ""}.`, [...(mit.length ? [{ text: `Im selben Haus: ${mit.join(", ")}`, ziel: UK }] : []), { text: `Seit ${datum(b.von)}${b.bis ? `, bis ${datum(b.bis)}` : ", ohne Ende"}`, ziel: UK }, ...(txt(d.unterkunft.baustelle) ? [{ text: `Baustelle: ${txt(d.unterkunft.baustelle)}`, ziel: UK }] : [])], { ziel: UK });
+      if (/^bis\b/i.test(x.f.text || "")) {   // « Wann zieht X aus? », « Wie lange wohnt X noch dort? » : das Ende zuerst
+        const rest = b.bis ? Math.round((Date.parse(txt(b.bis).slice(0, 10)) - Date.parse(x.heute)) / 864e5) : null;
+        return satz(b.bis ? `${x.f.person} wohnt bis ${datum(b.bis)} in ${d.unterkunft.name}${rest > 0 ? `, noch ${zahlWort(rest, "Tag", "Tage")}` : rest === 0 ? ", heute ist der letzte Tag" : ""}.` : `${x.f.person} wohnt in ${d.unterkunft.name}, ein Auszug ist nicht eingetragen.`, [{ text: `Seit ${datum(b.von)}`, ziel: UK }, ...(txt(d.unterkunft.baustelle) ? [{ text: `Baustelle: ${txt(d.unterkunft.baustelle)}`, ziel: UK }] : [])], { ziel: UK });
+      }
+      return satz(`${x.f.person} wohnt am ${datum(tag)} in ${d.unterkunft.name}${txt(b.bett) ? `, ${/^bett/i.test(txt(b.bett)) ? "" : "Bett "}${txt(b.bett)}` : ""}.`, [...(mit.length ? [{ text: `Im selben Haus: ${mit.join(", ")}`, ziel: UK }] : []), { text: `Seit ${datum(b.von)}${b.bis ? `, bis ${datum(b.bis)}` : ", ohne Ende"}`, ziel: UK }, ...(txt(d.unterkunft.baustelle) ? [{ text: `Baustelle: ${txt(d.unterkunft.baustelle)}`, ziel: UK }] : []), ...adresseZeile(x, d.unterkunft)], { ziel: UK });
     },
   },
   "unt-f4": {

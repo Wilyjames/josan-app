@@ -21386,7 +21386,7 @@
    "fall": "nie_gelesen",
    "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
    "brancher": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden).",
-   "beleg": "supabase/functions/ln-mail/index.ts:518",
+   "beleg": "supabase/functions/ln-mail/index.ts:580",
    "domaene": "netz",
    "lot": "V6.netz.1",
    "gruppe": "Zwilling-Stufe in Server-Läufen"
@@ -31055,7 +31055,7 @@
   {
    "quelle": "D4",
    "id": "D4.assistent.48",
-   "was": "zwilling_autonomie_grenze borne la ligne lue par Josan — lohn 1, ancres paie 2, geld 3, sinon 4",
+   "was": "zwilling_autonomie_grenze borne la ligne lue par Wily — lohn 1, ancres paie 2, geld 3, sinon 4",
    "beleg": "supabase/migrations/20261214120200_autopilot_autonomie.sql:107",
    "art": "stufe",
    "standard": 0,
@@ -32154,7 +32154,7 @@
    "quelle": "D5",
    "id": "D5.lexoffice_streng_schon_da",
    "was": "Streng (beide Schalter an): vor jedem Senden Suche nach gleichem Betrag ±1 Tag, Doch senden ignoriert, Lexware nicht erreichbar -> 502 und Client verweigert.",
-   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:668",
+   "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:674",
    "art": "stufe",
    "standard": 3,
    "paie": false,
@@ -32187,7 +32187,7 @@
    "quelle": "D5",
    "id": "D5.notify_rundmitteilung_nur_dispo",
    "was": "ma:* nur Disposition; Mitarbeiter nur an dispo/sich/Gesprächspartner; Dispo ohne Recht bei Schalter ein keine Rundmitteilung/kritisch an andere.",
-   "beleg": "supabase/functions/notify/index.ts:386",
+   "beleg": "supabase/functions/notify/index.ts:427",
    "art": "stufe",
    "standard": 1,
    "paie": false,
@@ -32198,7 +32198,7 @@
    "quelle": "D5",
    "id": "D5.notify_drossel",
    "was": "Höchstens 300 Zeilen je Absender in 10 Minuten, Nicht-Dispo zusätzlich 200 Aufrufe/600 s.",
-   "beleg": "supabase/functions/notify/index.ts:303",
+   "beleg": "supabase/functions/notify/index.ts:344",
    "art": "stufe",
    "standard": 1,
    "paie": false,
@@ -32209,7 +32209,7 @@
    "quelle": "D5",
    "id": "D5.push_nicht_stoeren",
    "was": "Außerhalb der Schicht kein Push (Glocke bleibt), Ausnahmen Notfall, kritisch, eigene Schicht heute/morgen.",
-   "beleg": "supabase/functions/push-dispatch/index.ts:216",
+   "beleg": "supabase/functions/push-dispatch/index.ts:254",
    "art": "stufe",
    "standard": 1,
    "paie": false,
@@ -35518,7 +35518,7 @@
   {
    "ablauf": "D4.assistent.auftragMitJa",
    "nr": 2,
-   "text": "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Josan : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
+   "text": "Le domaine autopilot (autopilot:plan_1214 / komm) n'est pas lu par Wily : deux échelles pour un même geste — brancher autopilotDarf(domaine, 4) en plus de la ligne",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "netz",
@@ -37138,7 +37138,7 @@
   {
    "ablauf": "D4.todo.aufgabeZuweisen",
    "nr": 2,
-   "text": "Le niveau n'est lu que par Josan, pas par le panneau AufgabePanel",
+   "text": "Le niveau n'est lu que par Wily, pas par le panneau AufgabePanel",
    "art": "E1 Endsignal als Ereignis",
    "ziel": null,
    "domaene": "komm",
@@ -41335,6 +41335,7 @@
   {
    "id": "inventur",
    "dateien": [
+    "src/modules/assistent/voll1224/projektAkte.js",
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json"
    ],
    "lot": "V10"
@@ -41617,6 +41618,7 @@
    "dateien": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",

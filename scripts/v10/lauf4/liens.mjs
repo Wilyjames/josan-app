@@ -1604,6 +1604,14 @@ export function fonctionsVon(erg, deps) {
     ruferVon.set(l.ecrivain.porte, deps.karte.referenzenAuf(l.ecrivain.datei, l.ecrivain.porte));
   const torNamen = new Set(erg.tore.map((t) => t.porte));
   const expose = hookPorten(erg.q, erg.tore);
+  // 24.12.2026 · TEMPO — les mêmes conditions, lues par le bout : au lieu de passer TOUS les liens (et leurs lecteurs) pour chaque
+  // fonction, on demande à chaque fichier de la fonction quels lecteurs et quels appelants il porte. Même résultat, à l'octet.
+  const rein = (m, k, x) => { const l = m.get(k); if (l) l.push(x); else m.set(k, [x]); };
+  const ruferJeDatei = new Map(), leserJeDatei = new Map(), liensJePorte = new Map(), liensJeVia = new Map();
+  for (const [porte, rufer] of ruferVon) for (const x of rufer || []) rein(ruferJeDatei, x.datei, [x.zeile, porte]);
+  liens.forEach((l, i) => { rein(liensJePorte, l.ecrivain.porte, i);
+    for (const x of l.lecteurs) { rein(leserJeDatei, x.datei, [x.zeile, i]); for (const v of x.via || []) rein(liensJeVia, v, i); } });
+  const zahl = (a, b) => a - b;
   const raus = {};
   for (const z of abdeckung.zeilen) {
     // UNE LIGNE SANS IDENTIFIANT N'EST PAS UNE FONCTION. Le Seitenabdeckung du
@@ -1645,7 +1653,8 @@ export function fonctionsVon(erg, deps) {
     }
     const jeDatei = new Map();   // 23.12.2026 · TEMPO : die meisten Orte liegen in keiner Datei der Funktion
     for (const b of bereiche) { const x = jeDatei.get(b.datei); if (x) x.push(b); else jeDatei.set(b.datei, [b]); }
-    const drin = (datei, zeile) => { const x = jeDatei.get(datei); return x !== undefined && x.some((b) => zeile >= b.von && zeile <= b.bis); };
+    /** ce que `index` porte dans les lignes de la fonction */
+    const drin = (index, hin) => { for (const [datei, x] of jeDatei) for (const [zeile, wert] of index.get(datei) || []) if (x.some((b) => zeile >= b.von && zeile <= b.bis)) hin.add(wert); return hin; };
     const zitiert = new Set(o.orte.filter((s) => s.art === "porte" && torNamen.has(s.wert)).map((s) => s.wert));
     // les portes que les unités de la fonction appellent sous le nom qu'un hook leur donne
     const ueberHook = new Set();
@@ -1664,12 +1673,10 @@ export function fonctionsVon(erg, deps) {
           for (const x of genau) ueberHook.add(x.porte);
         }
     }
-    const aval = [], amont = [];
-    for (const l of liens) {
-      if (zitiert.has(l.ecrivain.porte) || ueberHook.has(l.ecrivain.porte)
-        || (ruferVon.get(l.ecrivain.porte) || []).some((r) => drin(r.datei, r.zeile))) aval.push(l.id);
-      if (l.lecteurs.some((x) => drin(x.datei, x.zeile) || (zitiert.size > 0 && (x.via || []).some((v) => zitiert.has(v))))) amont.push(l.id);
-    }
+    const gestossen = drin(ruferJeDatei, new Set([...zitiert, ...ueberHook]));   // les portes que la fonction pousse
+    const gelesenNr = drin(leserJeDatei, new Set()); for (const v of zitiert) for (const i of liensJeVia.get(v) || []) gelesenNr.add(i);
+    const aval = [...gestossen].flatMap((porte) => liensJePorte.get(porte) || []).sort(zahl).map((i) => liens[i].id);
+    const amont = [...gelesenNr].sort(zahl).map((i) => liens[i].id);
     // DERNIER RECOURS : LA CLEF CITÉE EST UN FAIT, PAS UN LIEU. Une fiche qui ne
     // nomme qu'une clef (« state:conf2 ») désigne le fait que son geste touche ;
     // son ancrage en ligne tombe sur la première utilisation venue et ne vaut
@@ -1699,8 +1706,7 @@ export function fonctionsVon(erg, deps) {
     //  aval vide avec une porte poussée serait un trou de mon relevé et non
     //  une exclusion — c'est exactement ce que la classe le dit.
     // ------------------------------------------------------------
-    const pousse = Object.keys(erg.portes).filter((porte) => zitiert.has(porte) || ueberHook.has(porte)
-      || (ruferVon.get(porte) || []).some((r) => drin(r.datei, r.zeile))).sort(cmp);
+    const pousse = Object.keys(erg.portes).filter((porte) => gestossen.has(porte)).sort(cmp);
     const lit = new Map();                    // « art:valeur » → { modul, lieu } de la première unité qui lit
     const litPourReecrire = new Map();        // les mêmes, écartées, avec leur lieu
     for (const b of bereiche) for (let z = b.von; z <= b.bis; z++)
@@ -4193,15 +4199,17 @@ const SERVER = (() => {
     const nameOk = (s) => /^[A-Za-z_][A-Za-z0-9_]*$/.test(s);
 
     // importe : nom -> fichiers qui importent ce nom (approx., par texte d'import)
+    // 24.12.2026 · TEMPO : les noms importés de chaque fichier se relèvent une fois, au lieu de relire tous les fichiers pour chaque nom.
+    const importierte = new Map();
     const importiert = (datei, name) => {
-      const c = cache.get(datei);
-      for (let i = 0; i < c.T.length; i++) {
-        if (ji(c.T[i], "import")) {
-          let j = i + 1;
-          while (j < c.T.length && !ji(c.T[j], "from") && !jp(c.T[j], ";")) { if (ji(c.T[j], name)) return true; j++; }
-        }
+      let namen = importierte.get(datei);
+      if (!namen) {
+        namen = new Set(); const T = cache.get(datei).T;
+        for (let i = 0; i < T.length; i++) if (ji(T[i], "import"))
+          for (let j = i + 1; j < T.length && !ji(T[j], "from") && !jp(T[j], ";"); j++) if (ji(T[j])) namen.add(T[j].v);
+        importierte.set(datei, namen);
       }
-      return false;
+      return namen.has(name);
     };
 
     // resolution d'un identifiant `name` utilise au jeton idx de `datei`
@@ -4225,7 +4233,7 @@ const SERVER = (() => {
           gesehen.add(schluessel);
           let irgendwo = false;
           const kandidaten = [datei];
-          for (const d2 of cache.keys()) if (d2 !== datei && cache.get(d2).text.includes(f.name) && importiert(d2, f.name)) kandidaten.push(d2);
+          for (const d2 of cache.keys()) if (d2 !== datei && importiert(d2, f.name)) kandidaten.push(d2);
           for (const d2 of kandidaten) {
             const c2 = cache.get(d2);
             for (const s of aufrufStellen(c2.T, f.name, pi)) {
@@ -6522,6 +6530,8 @@ export async function liensBerechnen(racine = RACINE) {
     if (!importeureCache.has(rel)) importeureCache.set(rel, importeursJsxRoh(rel));
     return importeureCache.get(rel);
   };
+  // 24.12.2026 · TEMPO : le motif exige « from » ou « import( » ; on ne garde que ces lignes-là, une fois par fichier.
+  const importZeilen = [...erg.q].map(([datei, d]) => [datei, (d.zeilen || []).filter((z) => /from|import\(/.test(z))]).filter(([, z]) => z.length);
   const importeursJsxRoh = (rel) => {
     const nom = rel.replace(/^src\//, "").replace(/\.jsx?$/, "");
     const queue = [nom], vus = new Set([nom]), ecrans = new Set();
@@ -6529,8 +6539,8 @@ export async function liensBerechnen(racine = RACINE) {
       for (const cible of queue.splice(0, queue.length)) {
         const kurz = cible.split("/").slice(-2).join("/");
         const motif = new RegExp("(?:from|import\\()\\s*[\"'][^\"']*" + kurz.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:\\.jsx?)?[\"']");
-        for (const [datei, d] of erg.q) {
-          if (!(d.zeilen || []).some((z) => motif.test(z))) continue;
+        for (const [datei, zeilen] of importZeilen) {
+          if (!zeilen.some((z) => motif.test(z))) continue;
           if (/\.jsx$/.test(datei)) { ecrans.add(datei); continue; }
           const n2 = datei.replace(/^src\//, "").replace(/\.jsx?$/, "");
           if (!vus.has(n2)) { vus.add(n2); queue.push(n2); }

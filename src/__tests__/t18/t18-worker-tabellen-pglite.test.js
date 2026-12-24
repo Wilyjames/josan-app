@@ -110,15 +110,49 @@ async function paketVon(f, manifestSchluessel) {
   return buendelPruefen(await lesen3(new TextDecoder().decode(m), daten, paar.privat));
 }
 
+// L'export entier (la référence) coûte ~5 s : gardé tant que le plan, calculé à chaque demande, donne les mêmes tables, comptes et md5.
+let sollGemerkt = { marke: null, soll: null };
+async function sollHolen() {
+  const marke = JSON.stringify((await q1("select public.sicherung_export_plan() p")).p.tabellen.map((t) => [t.tabelle, t.anzahl, t.md5]));
+  if (sollGemerkt.marke !== marke) sollGemerkt = { marke, soll: JSON.parse((await q1("select public.sicherung_export_buendel()::text t")).t) };
+  return sollGemerkt.soll;
+}
+
 async function gleichWieBuendel(b) {
-  const soll = JSON.parse((await q1("select public.sicherung_export_buendel()::text t")).t);
-  expect(Object.keys(b.tabellen).sort()).toEqual(Object.keys(soll.tabellen).sort());
+  const soll = await sollHolen();
+  // 24.12.2026 (Z0) : depuis 20261224005900 la nuit du Worker copie AUSSI le schéma archiv, que l'export entier n'a jamais porté.
+  //  Rien ne manque : la nuit a plus. Ces tables sont comparées à la base elle-même, ligne pour ligne.
+  const archiv = Object.keys(b.tabellen).filter((t) => t.startsWith("archiv.")).sort();
+  expect(archiv).toEqual((await db.query("select 'archiv.' || c.relname t from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'archiv' and c.relkind in ('r', 'p') and not c.relispartition order by 1")).rows.map((x) => x.t));
+  expect(archiv.length).toBeGreaterThan(0);
+  for (const t of archiv) {
+    const ist = (await db.query(`select to_jsonb(t)::text x from archiv."${t.slice(7)}" t`)).rows.map((x) => JSON.stringify(JSON.parse(x.x))).sort();
+    expect(b.tabellen[t].zeilen.map((x) => JSON.stringify(x)).sort(), t).toEqual(ist);
+    expect(b.tabellen[t].anzahl, t).toBe(ist.length);
+  }
+  expect(Object.keys(b.tabellen).filter((t) => !t.startsWith("archiv.")).sort()).toEqual(Object.keys(soll.tabellen).sort());
   for (const t of Object.keys(soll.tabellen)) {
     expect([b.tabellen[t].anzahl, b.tabellen[t].md5], t).toEqual([soll.tabellen[t].anzahl, soll.tabellen[t].md5]);
     const sortiert = (z) => z.map((x) => JSON.stringify(x)).sort();
     expect(sortiert(b.tabellen[t].zeilen), t).toEqual(sortiert(soll.tabellen[t].zeilen));
   }
   expect(b.schema).toBe(soll.schema);
+}
+
+// 24.12 · VITESSE. sicherung_export_stuecke() (les ~660 morceaux de l'export, calculés au catalogue : ~8 ms) est appelée DEUX fois par tranche :
+// 16 des 17 ms d'une tranche, ~11 s par nuit, pour un schéma qui ne change pas pendant ce banc. Sa réponse est relevée UNE fois sur la vraie
+// fonction, rangée hors de l'export (schéma bank_t18) et rendue dans le même ordre ; corps seul remplacé (mêmes droits, mêmes options).
+// Prouvé avant tout essai : même liste, et même plan (tables, morceaux, comptes, md5) qu'avec la vraie fonction.
+async function stueckeFest() {
+  const liste = async () => (await db.query("select tabelle, stueck, rel::regclass::text rel from public.sicherung_export_stuecke()")).rows;
+  const plan = async () => (await q1("select public.sicherung_export_plan() p")).p.tabellen;
+  const vorher = [await liste(), await plan()];
+  await db.exec(`create schema bank_t18;
+    create table bank_t18.stuecke as select row_number() over () nr, s.* from public.sicherung_export_stuecke() s;
+    create or replace function public.sicherung_export_stuecke() returns table(tabelle text, stueck text, rel oid)
+      language sql stable security definer set search_path = public, pg_temp as 'select tabelle, stueck, rel from bank_t18.stuecke order by nr';`);
+  expect(vorher[0].length).toBeGreaterThan(600);
+  expect([await liste(), await plan()]).toEqual(vorher);
 }
 
 beforeAll(async () => {
@@ -128,10 +162,12 @@ beforeAll(async () => {
   for (const f of await migrationsReihenfolge(DIR)) await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(DIR, f), "utf8")));
   // une GROSSE ligne inventée (≈ 40 ko) dans app_state, comme les grosses clés de la prod
   await db.query("insert into public.app_state (key, value) values ('t18-banc-gross', $1)", [JSON.stringify({ x: "x".repeat(40000) })]);
+  await stueckeFest();
   paar = await schluesselpaarErzeugen();
 }, 600000);
 
-describe("T18 (C) v3 · la nuit du Worker par table", () => {
+// 60 s par essai : une nuit complète de ~660 tables dure quelques secondes, ② en fait ~2 800 tranches.
+describe("T18 (C) v3 · la nuit du Worker par table", { timeout: 60000 }, () => {
   it("① une nuit : manifeste + données, illisible pour le Worker, paquet ÉGAL à l'export entier, prouvée", async () => {
     const f = fach();
     const vorTx = transaktionen.length;
@@ -220,7 +256,7 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect([...f.o.keys()].some((x) => x.endsWith(".manifest.json"))).toBe(false);   // pas de manifeste sans relecture juste
     // AAD : le segment 1 présenté comme le segment 2 → refus
     const g = fach();
-    await nachtUm("2026-11-17T01:17:00Z", { fach: g, scheibe: 2000 });
+    await nachtUm("2026-11-17T01:17:00Z", { fach: g });   // 24.12 : plusieurs segments suffisent (un par table) ; les petites tranches sont l'affaire de ②
     const m = JSON.parse(new TextDecoder().decode(g.o.get(schluessel3Fuer("2026-11-17").taeglich.manifest).b));
     const aes = await umschlagOeffnen(m.umschlag, paar.privat);
     const s1 = m.segmente[1], daten = g.o.get(m.daten).b.subarray(s1.von, s1.von + s1.laenge);
@@ -245,12 +281,18 @@ describe("T18 (C) v3 · la nuit du Worker par table", () => {
     expect(h.o.size).toBe(0);
     expect((await q1("select r2_geprueft_am is null leer from public.sicherungen where source_key = 'taeglich|2026-11-18'")).leer).toBe(true);
     h.panneBeiTeil(null);
-    const r = await nachtUm("2026-11-18T01:19:00Z", { fach: h, scheibe: 2000, teil: 4096 });
+    const r = await nachtUm("2026-11-18T01:19:00Z", { fach: h, teil: 4096 });
     expect([r.taeglich.stand, r.bestaetigt]).toEqual(["neu", 1]);
   });
 
   it("⑥ la tranche : bornée en SQL, refuse les tables hors export ; le plan égale les empreintes de 432690", async () => {
-    const [s] = await alsRobot("select n, bytes, fertig from public.sicherung_export_scheibe('event_log', '(0,0)'::tid, 3000)");
+    // 24.12.2026 (Z0) : depuis 20261224005900 une table partagée se lit morceau par morceau (« stuecke » du plan), comme le fait le Worker ;
+    //  par son nom entier elle est refusée, pour qu'aucune ligne ne soit lue deux fois.
+    const stuecke = (await q1("select public.sicherung_export_plan() p")).p.tabellen.find((x) => x.tabelle === "event_log").stuecke;
+    expect(stuecke.length).toBeGreaterThan(1);
+    await expect(alsRobot("select * from public.sicherung_export_scheibe('event_log', '(0,0)'::tid, 3000)")).rejects.toThrow(/mehrere Stücke/);
+    let s = null;
+    for (const st of stuecke) { [s] = await alsRobot("select n, bytes, fertig from public.sicherung_export_scheibe($1, '(0,0)'::tid, 3000)", [st]); if (s.n > 0 && !s.fertig) break; }
     expect(s.n).toBeGreaterThan(0);
     expect(Number(s.bytes)).toBeLessThanOrEqual(3000);
     expect(s.fertig).toBe(false);

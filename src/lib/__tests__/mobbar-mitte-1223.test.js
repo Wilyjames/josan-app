@@ -3,7 +3,7 @@ import { describe, it, expect } from "vitest";
 import { mobbarAnsichten } from "../menue.js";
 import { MITTE, mitteFuer, verdraengt } from "../mobbarMitte1223.js";
 import { ansichtenVon } from "../roles.js";
-const nav = [["A", [["lage", "Lage", "·"], ["assistent", "Josan-Assistent", "·"]]], ["B", [["plan", "Wochenplan", "·"], ["fzliste", "Fahrzeuge", "·"]]]];
+const nav = [["A", [["lage", "Lage", "·"], ["assistent", "Wily", "·"]]], ["B", [["plan", "Wochenplan", "·"], ["fzliste", "Fahrzeuge", "·"]]]];
 const ids = (o) => mobbarAnsichten(nav, null, { anzahl: 2, ...o }).map((x) => x[0]);
 describe("la place du milieu", () => {
   it("arrivée, écran du milieu ouvert, autre écran ouvert, droit absent", () => {

@@ -30,7 +30,7 @@ export const MEHR_MATERIAL = {
       if (!wort) return rueckfrage("Welchen Artikel meinst du?", inv.map(name));
       if (!l.length) return rueckfrage(`Einen Artikel „${wort}“ gibt es im Lager nicht. Diese gibt es:`, inv.map(name));
       if (/^preis/.test(x.f.text)) {
-        if (!mieteGeldSicht(x.drole)) return { gemessen: false, kopf: "Preise siehst du mit deinem Profil nicht.", zeilen: [], ziel: MAT };
+        if (!mieteGeldSicht(x.drole)) return { gemessen: false, recht: true, kopf: "Preise siehst du mit deinem Profil nicht.", zeilen: [], ziel: MAT };
         const mit = l.filter((a) => +a.preis > 0); return satz(mit.length === 1 ? `${name(mit[0])}: ${euro(+mit[0].preis)} je ${txt(mit[0].einheit) || "Stück"}.` : mit.length ? `${zahlWort(mit.length, "Artikel passt", "Artikel passen")} dazu.` : `${l.map(name).join(", ")}: Es ist kein Preis eingetragen.`, mit.length > 1 ? mit.map((a) => ({ text: `${name(a)}: ${euro(+a.preis)} je ${txt(a.einheit) || "Stück"}`, ziel: MAT })) : [], { ziel: MAT });
       }
       const S = l.map((a) => ({ a, s: artikelStand(a, B) })), zeilen = [];
@@ -49,6 +49,11 @@ export const MEHR_MATERIAL = {
   "mat-f13": {   // eine Rückgabe hat keinen Termin : der letzte Tag der Baustelle im Plan sagt, wann sie fällig wird
     titel: "Was zurückkommt", quelle: "Lager (Ausgaben) und Wochenplan (letzter Tag der Baustelle)", ansicht: "matverfolgung", braucht: ["material", "plan"],
     leser(x) {
+      if (/^war\b/.test(x.f.text)) {   // « Was kam diese Woche zurück? » : les Rückgaben gebuchte, pas celles qu'on attend ; un transfert entre deux chantiers n'en est pas une
+        const w = zeitraum(x.f, "woche"), je = new Map(liste(x.q.material.inventar).map((a) => [a.id, a]));
+        const r = liste(x.q.material.bewegungen).filter((b) => lebt(b) && b.typ === "rueckgabe" && !b.storniert && !b.fehlgeschlagen && !txt(b.quelle).startsWith("transfer") && inZeit(tagVon(b.ts), w)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), pruefen = liste(x.q.material.rueckgaben).filter((e) => e.status === "pruefung").length;
+        return satz(`${w.wort}: ${r.length ? `${zahlWort(r.length, "Rückgabe ist", "Rückgaben sind")} gebucht` : "Es ist keine Rückgabe gebucht"}.`, r.map((b) => { const a = je.get(b.artikelId); return { text: `${a ? txt(a.name || a.bezeichnung) : "Artikel nicht mehr im Bestand"}, ${stueck(b.menge, txt(a && a.einheit))}${txt(b.baustelle) ? `, ${txt(b.baustelle)}` : ""}, ${datum(tagVon(b.ts))}${b.zustand === "defekt" ? ", defekt" : ""}`, ziel: VER }; }), { ziel: VER, max: 20, ...(pruefen ? { grenze: `${zahlWort(pruefen, "Rückgabe wartet", "Rückgaben warten")} noch auf die Prüfung und ${pruefen === 1 ? "ist" : "sind"} nicht mitgezählt.` } : {}) });
+      }
       const z = zeitraum(x.f, "tag"), alle = draussen(x).map((r) => ({ ...r, tag: r.ende ? tagVon(r.ende) : "" })), l = alle.filter((r) => r.tag && inZeit(r.tag, z)).sort((a, b) => a.tag.localeCompare(b.tag)), spaet = alle.filter((r) => r.ueberfaellig).length;
       const grenze = "Einen festen Termin für eine Rückgabe führt die App nicht. Ich nehme den letzten Tag der Baustelle im Wochenplan.";
       return satz(`${z.wort}: ${l.length ? `${zahlWort(l.length, "Position wird", "Positionen werden")} frei, weil die Baustelle endet` : "Keine Baustelle mit Material endet"}${spaet ? `. Schon überfällig: ${spaet}` : ""}.`, l.map((r) => ({ text: `${txt(r.name)}: ${stueck(r.menge, einheit(x, r))}, ${wo(r)}, letzter Tag ${datum(r.tag)}`, ziel: VER })), { ziel: VER, max: 20, grenze });

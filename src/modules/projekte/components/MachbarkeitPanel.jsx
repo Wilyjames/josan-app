@@ -119,7 +119,7 @@ export default function MachbarkeitPanel({
   // titre) ; les étiquettes longues gardent leur phrase entière en infobulle
   // et se réduisent à leur nom ; un seul geste plein à la fois — « prüfen »
   // avant la simulation, « Variante speichern » après.
-  const intro = tt("Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.");
+  const intro = tt("Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Wily schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.");
   return (
     <section className="sec mbk" data-anker="machbarkeit.panel">
       <div className="sec-h"><span className="sec-n">{secIkone("🧭")}</span>

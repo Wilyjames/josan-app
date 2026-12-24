@@ -96,7 +96,7 @@
 // ============================================================
 import { isoDay, dayDate, isoWeek, revDate } from "./dates.js";
 import { geplanteSchicht } from "./woche.js"; import { weekEinsaetzeGemerkt as weekEinsaetze } from "./weekEinsaetzeCache.js"; import { wocheBeruehrt } from "./start1223/istWoche.js";   // VITESSE 1218 : une fois par semaine et par état du monde (copies), même résultat
-import { clean, slug, namensSchluessel } from "./format.js";
+import { clean, slug, namensSchluessel } from "./format.js"; import { nichtAntretenPruefer, personenLage } from "../modules/abwesenheit/trittAn1224.js";
 import { funktionsCode, funktionsKuerzel, mitStandardFunktion } from "./funktionen.js";
 import { maByName } from "./lohn.js";
 import { qualifikationFuer, scheineFuer, qualisMitDokumenten } from "./planungsAssistent.js";
@@ -254,14 +254,15 @@ export const VORSCHAU_TEXT = Object.freeze({
 //  ET par ses faits : le jour, le chantier, la fonction. `sid: null` dit que
 //  l'identité de Schicht n'a pas été lue — jamais une chaîne fabriquée.
 // ------------------------------------------------------------
-function planSchichten(weeks, { vonIso, bisIso }) {
+function planSchichten(weeks, { vonIso, bisIso }, jetzt, mitarbeiter) {
   const out = [];
   for (const w of weeks) {
     if (!w || typeof w !== "object" || !wocheBeruehrt(w, vonIso, bisIso)) continue;
+    const weg = nichtAntretenPruefer({ monday: w.monday, jetzt, lage: { ...personenLage(), mitarbeiter } });   // 24.12 : ausgetreten, abwesend, Schicht zu Ende → kein Alarm
     for (const e of weekEinsaetze(w)) {
       // Une Schicht annulée ne concerne plus personne : la même règle que
       // `arbzgMap` et `tuerLage` appliquent déjà (n°177).
-      if (!geplanteSchicht(e)) continue;
+      if (!geplanteSchicht(e) || weg(e)) continue;
       const name = clean(e.name);
       if (!name) continue;
       const d = dayDate(w.monday, e.tag);
@@ -570,7 +571,7 @@ export function ablaufVorschau({
     standard: horizontJe === VORSCHAU_HORIZONT_STANDARD };
   if (keineStueckQuelle) return { dossiers: null, stand, horizont };
 
-  const alle = planSchichten(weeks, f);
+  const alle = planSchichten(weeks, f, revDate(jetzt), sd && sd.mitarbeiter);
   const schichten = alle.filter((s) => !s.unlesbar);
   stand.unlesbareTage = alle.length - schichten.length;
   stand.schichtenImFenster = schichten.length;

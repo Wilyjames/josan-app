@@ -21,7 +21,7 @@ export { ANSICHT_BRAUCHT };
 
 /** Les menus de la Disposition (NAVG, legacy/App.jsx) : vue → [libellé, groupe]. */
 export const ANSICHT_LABEL = Object.freeze({
-  lage: ["Lage", "Smart"], assistent: ["Josan-Assistent", "Smart"], entscheidungen: ["Entscheidungen", "Smart"],
+  lage: ["Lage", "Smart"], assistent: ["Wily", "Smart"], entscheidungen: ["Entscheidungen", "Smart"],
   gfcockpit: ["Zahlen-Cockpit", "Geschäftsführung"], berichte: ["Berichte", "Geschäftsführung"],
   koord: ["Koordination", "Koordination"], todosall: ["Alle Aufgaben", "Koordination"], ziele: ["Ziele", "Koordination"],
   ueberwachung: ["Überwachung", "Koordination"], cockpit: ["Cockpit", "Steuerung"], monat: ["Monat & Statistik", "Steuerung"],
@@ -116,8 +116,8 @@ export const SONDERRECHTE = Object.freeze([
     standard: ["chefin", "teamleiter", "master"] }, { recht: "sonder.smart_radar", gruppe: "Smart", label: "Compliance-Radar in der Lage", erklaerung: "Sieht in der Lage den Radar (Ergebnis der letzten Audit-Probe je Baustelle) und legt das Ergebnis einer Audit-Probe ab.", standard: ["master", "chefin", "teamleiter", "qm", "lnb", "projektmanager"] },   // SMART CH6 (12.11.2026, M2.smart-f2, remarque A.mig) : le Radar de la Lage juge sur ce droit réglable (audit_probe_ablegen / audit_probe_lage, 20261112420200, derrière read_from["smart.radar_lage"])
   // 27.10.2026 · W4, 2e vague : les listes écrites dans les modules et l'écran,
   // reprises 1:1 (le standard = la liste du code, le banc les compare).
-  ...[   ["sonder.josan_ki", "Smart", "Assistent KI ein-/ausschalten", "Schaltet im Josan-Assistenten die KI (Umformulierung durch das Sprachmodell) für alle ein oder aus. Wirkt nur, wenn der Schalter „smart.ki_knopf“ an ist.", ["master", "chefin"]],   // SMART · bouton Assistent KI (12.11.2026, train 36) : semé par 20261113432960 ; smart_ki_setzen refuse sans le droit
-    ["sonder.josan_bilanz", "Smart", "Josan-Bilanz sehen und anlegen", "Sieht in der Lage die Bilanz „Was hat Josan verhindert?“ und legt Momentaufnahmen an.", ["master", "chefin", "teamleiter", "qm"]],
+  ...[   ["sonder.josan_ki", "Smart", "Assistent KI ein-/ausschalten", "Schaltet bei Wily die KI (Umformulierung durch das Sprachmodell) für alle ein oder aus. Wirkt nur, wenn der Schalter „smart.ki_knopf“ an ist.", ["master", "chefin"]],   // SMART · bouton Assistent KI (12.11.2026, train 36) : semé par 20261113432960 ; smart_ki_setzen refuse sans le droit
+    ["sonder.josan_bilanz", "Smart", "Wily-Bilanz sehen und anlegen", "Sieht in der Lage die Bilanz „Was hat Wily verhindert?“ und legt Momentaufnahmen an.", ["master", "chefin", "teamleiter", "qm"]],
     ["sonder.datencenter_alles", "Planung", "Datencenter: alle Kategorien", "Sieht im Datencenter alle Kategorien, auch die vertraulichen anderer Abteilungen.", ["master", "chefin", "teamleiter"]],
     ["sonder.schicht_nachbearbeiten", "Kommunikation", "Abgeschlossene Schicht ändern", "Ändert eine bereits abgeschlossene Schicht (mit Pflicht-Grund).", ["einsatzleiter", "master", "chefin", "teamleiter"]],
     ["sonder.note_korrigieren", "Planung", "Notenpunkt korrigieren", "Nimmt einen Punkt der Notation (Bewertung) zurück oder korrigiert ihn.", ["master", "chefin", "teamleiter", "einsatzleiter"]],
@@ -183,6 +183,7 @@ export const SERVER_GEPRUEFT = Object.freeze([
   "sonder.aufgabe_geben",   // 07.11.2026 (Proprietaire 8ost, 2) : dispo_nachricht_senden refuse une « aufgabe » sans le droit (20261108210000)
   "planspiel.lesen", "planspiel.simulieren", "planspiel.einstellen", "planspiel.tief",   // RECHTE-1223 : planspiel_darf_fuer (20261223661000)
   "sonder.betriebsregeln",   // 09.11.2026 (KOMM-12, 20261109100000) : dispo_gruppe_profil_setzen refuse sans le droit (nom/photo du groupe Dispo)
+  "sonder.dokumentregel",   // 23.12.2026 (20261223152000) : plansperre_haupt_setzen refuse sans le droit
 ]);
 
 // C15 · E19/E21 (K1-BAU-E21K, 31.10.2026, Inhaber „alles einschalten" #43 6549378566) :

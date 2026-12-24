@@ -20,11 +20,19 @@
 // ============================================================
 import { zusatzZusammenfassen } from "../woche.js";
 import { tagGeplant } from "../tagMarken.js";
-import { dayDate, isoDay } from "../dates.js";
+import { dayDate, isoDay } from "../dates.js"; import { statusWirkung } from "../lohn.js"; import { splitUhrzeit } from "../format.js"; import { schichtVorbei } from "../../modules/abwesenheit/trittAn1224.js";
 import { KONTROLLE_VORLAGE_ID } from "../kontrolle.js";
 import { Z_ENTWURF, Z_ZU_ERGAENZEN, aktuelleVersion } from "../dokument/objekt.js";
 
 const heute = (jetzt) => { const d = jetzt ? new Date(jetzt) : new Date(); return isoDay(new Date(d.getFullYear(), d.getMonth(), d.getDate())); };
+
+/** 24.12.2026 — « vor der Schicht » : eine stornierte oder ausgefallene Schicht findet nicht statt, eine beendete liegt hinter uns. */
+function ohneEinsatz(D, d, monday, jetzt) {
+  const w = statusWirkung(D.status);
+  if (!w.zaehlt || /^Ausfall/.test(w.label)) return true;
+  const [von, bis] = splitUhrzeit(D.uhrzeit) || [];
+  return schichtVorbei({ tag: d, von, bis }, monday, jetzt ? new Date(jetzt) : new Date());
+}
 
 /** Jours de Schicht à venir dont l'Einweisung due n'est pas faite. */
 export function einweisungFehltZahl(week, jetzt = null) {
@@ -35,7 +43,7 @@ export function einweisungFehltZahl(week, jetzt = null) {
     (b && Array.isArray(b.days) ? b.days : []).forEach((D, d) => {
       if (!D || !D.z || !tagGeplant(D)) return;
       const dd = dayDate(week.monday, d);
-      if (!dd || isoDay(dd) < h) return;
+      if (!dd || isoDay(dd) < h || ohneEinsatz(D, d, week.monday, jetzt)) return;
       if (zusatzZusammenfassen(D.z).einweisungOffen) n += 1;
     });
   });
@@ -53,7 +61,7 @@ export function einweisungFehltListe(week, jetzt = null) {
     (b && Array.isArray(b.days) ? b.days : []).forEach((D, d) => {
       if (!D || !D.z || !tagGeplant(D)) return;
       const dd = dayDate(week.monday, d);
-      if (!dd || isoDay(dd) < h) return;
+      if (!dd || isoDay(dd) < h || ohneEinsatz(D, d, week.monday, jetzt)) return;
       if (!zusatzZusammenfassen(D.z).einweisungOffen) return;
       const baustelle = String((b.titles && (b.titles[d] || b.titles.find(Boolean))) || "").trim();
       out.push({ title: baustelle || "Einweisung", baustelle, tag: isoDay(dd) });

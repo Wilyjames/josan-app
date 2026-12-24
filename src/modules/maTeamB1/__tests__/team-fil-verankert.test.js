@@ -20,6 +20,6 @@ const R3 = ".maapp .macontent:has(> .mx-team-dispo, > .mx-team-fil) > .jd-band-e
 describe("Team MA · fil ouvert ancré en bas", () => {
   it("① colonne sans réserve", () => { expect(css).toContain(R1); });
   it("② le fil remplit et défile", () => { expect(css).toContain(R2); });
-  it("③ bande Josan muette dans un fil", () => { expect(css).toContain(R3); });
+  it("③ bande Wily muette dans un fil", () => { expect(css).toContain(R3); });
   it("④ du générateur", () => { for (const r of [R1, R2, R3]) expect(gen).toContain(r); });
 });

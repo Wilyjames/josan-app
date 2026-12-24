@@ -136,7 +136,7 @@ describe("① GeduldigesFeld `sichern` — le brouillon ne se perd pas", () => {
   });
 });
 
-describe("② le tic de minute LOCAL — Lage, Beifahrer, bouton Josan", () => {
+describe("② le tic de minute LOCAL — Lage, Beifahrer, bouton Wily", () => {
   it("MinutenTakt : une minute de plus, l'heure affichée change", async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-10-30T06:40:00+01:00"));
     const m = await mitMoteur();
@@ -148,7 +148,7 @@ describe("② le tic de minute LOCAL — Lage, Beifahrer, bouton Josan", () => {
     m.demontieren();
   });
 
-  it("la bande Josan : le Beifahrer est recalculé à la minute, la valeur du parent gagne dès qu'il rend", async () => {
+  it("la bande Wily : le Beifahrer est recalculé à la minute, la valeur du parent gagne dès qu'il rend", async () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date("2026-10-30T06:40:00+01:00"));
     const m = await mitMoteur();
     const { JosanBandImTakt } = await import("../../hooks/MinutenTakt.js");
@@ -166,7 +166,7 @@ describe("② le tic de minute LOCAL — Lage, Beifahrer, bouton Josan", () => {
     m.demontieren();
   });
 
-  it("App.jsx : la Lage, les deux bandes et le bouton Josan ont leur tic ; le menu reste mémorisé", () => {
+  it("App.jsx : la Lage, les deux bandes et le bouton Wily ont leur tic ; le menu reste mémorisé", () => {
     expect(APP).toMatch(/\{view==="lage"&&<MinutenTakt render=\{\(\)=>\{const lageDaten=.*const lageAlt=\(teil=null\)=><div data-anker=\{teil==="rest"\?"lage\.tor-rest":"lage\.tor"\}>.*/);   // S5-LAGE (23.12) : les deux Lagen, l'ancienne et la neuve, dans le même tic
     expect((APP.match(/<JosanBand beifahrer=\{josanBeifahrer\} onGesehen=\{bandZahl\.onGesehen\} frisch=\{lageNeu\?bandNeu:beifahrerJetzt\}/g) || []).length).toBe(2);
     // RECALAGE MOTIVÉ — T44 · 41 SM-04 : l'appel est enveloppé par

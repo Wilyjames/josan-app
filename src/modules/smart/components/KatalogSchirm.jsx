@@ -99,7 +99,7 @@ export default function KatalogSchirm({ profil, onFrage, onOeffnen = null }) {
             onClick={() => onOeffnen({ view: e.ansicht, anker: e.zeigt.anker })}>{tt("Öffnen")}</button>
         ) : null}
         {spaeter(e) && (
-          <span className="kat-hinweis" title={tt("Der Satz steht im Katalog, Josan kann ihn noch nicht lesen.")}>
+          <span className="kat-hinweis" title={tt("Der Satz steht im Katalog, Wily kann ihn noch nicht lesen.")}>
             {tt(OHNE_LESER[e.id] || "noch nicht lesbar")}
           </span>
         )}

@@ -52,7 +52,7 @@ describe("Alltag · Kontakte", () => {
 
 describe("Alltag · Nachweise", () => {
   it("nicht einplanbar und alle Nachweise", () => { expect(id(frag("verwaltung", "Wer darf nicht eingeplant werden?"))).toBe("pers-f2"); expect(id(frag("verwaltung", "Wie viele Mitarbeiter sind nicht planbar?"))).toBe("pers-f2"); const e = frag("verwaltung", "Hat Beispiel Ben alle Nachweise?"); expect(id(e)).toBe("pers-f3"); expect(e.antwort.kopf).toContain("Beispiel Ben"); });
-  it("planbar, aber ein Nachweis ist abgelaufen : Josan sagt beides", () => {
+  it("planbar, aber ein Nachweis ist abgelaufen : Wily sagt beides", () => {
     const w = welt(), v = w.fragen.verwaltung, wert = { ...v.wert, dokumentTypen: [...v.wert.dokumentTypen, { id: "t9", name: "Erste Hilfe", kategorie: "pruefung", pflicht: false, warnungTage: [30] }], maDokumente: [...v.wert.maDokumente, { id: "d9", mitarbeiterId: "m3", typId: "t9", ablaufAm: "2026-12-04", createdAt: "2026-01-01" }] };
     const e = frag("verwaltung", "Hat Anna Musterfrau alle Nachweise?", { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (k === "verwaltung" ? { ...v, wert } : t[k]) }) }); expect(e.antwort.kopf).toBe("Anna Musterfrau ist planbar, es fehlt kein Pflicht-Nachweis. 1 Nachweis ist aber abgelaufen."); expect(text(e)).toContain("Erste Hilfe: abgelaufen am 04.12.2026");
   });
@@ -94,7 +94,7 @@ describe("Alltag · eine Person", () => {
     expect(ad("Ist Beispiel Ben heute im Urlaub?")[2]).toContain("Später abwesend: 21.12.2026 bis 23.12.2026"); expect(ad("Wann fängt Max Muster morgen an?")[2]).toContain("06:00–14:00");
     for (const q of ["Wann ist die nächste Schicht von Anna Musterfrau?", "Wann hat Anna Musterfrau die nächste Schicht?", "Wann arbeitet Anna Musterfrau wieder?"]) expect(ad(q)[1], q).toMatch(/^Anna Musterfrau: Die nächste Schicht ist am Montag, 21\.12\.2026, Bahnhof Muster/);
   });
-  it("plan-f17 : ohne das Recht auf Abwesenheiten sagt Josan es, und nie « frei »", () => { const ohneA = welt({ tot: ["antraege"] }); const [, k, t] = ad("Ist Beispiel Ben am 22.12. im Urlaub?", "fuhrpark"); expect(k).toBe("Beispiel Ben hat am Dienstag, 22.12.2026 keine Schicht im Plan."); expect(t).toContain("siehst du mit deinem Profil nicht"); expect(t).not.toContain("23.12.2026"); expect(ad("Ist Anna Musterfrau heute frei?", "chefin", { ...ohneA, fragen: new Proxy(ohneA.fragen, { get: (t, k) => (k === "antraege" ? { wert: null } : t[k]) }) })[2]).toContain("nicht gelesen"); });
+  it("plan-f17 : ohne das Recht auf Abwesenheiten sagt Wily es, und nie « frei »", () => { const ohneA = welt({ tot: ["antraege"] }); const [, k, t] = ad("Ist Beispiel Ben am 22.12. im Urlaub?", "fuhrpark"); expect(k).toBe("Beispiel Ben hat am Dienstag, 22.12.2026 keine Schicht im Plan."); expect(t).toContain("siehst du mit deinem Profil nicht"); expect(t).not.toContain("23.12.2026"); expect(ad("Ist Anna Musterfrau heute frei?", "chefin", { ...ohneA, fragen: new Proxy(ohneA.fragen, { get: (t, k) => (k === "antraege" ? { wert: null } : t[k]) }) })[2]).toContain("nicht gelesen"); });
   it("ein Auto ist keine Person", () => expect(schriftlich("Ist der Bus 6 heute frei?", W, "chefin")).toBe("Ist der Bus 6 heute frei?"));
   it("pers-f15 : Eintritt, Geburtstag, Vertrag ; nur das Gefragte, nur mit den Stammdaten", () => {
     const w = welt(); w.data.stammdaten.mitarbeiter[0] = { ...w.data.stammdaten.mitarbeiter[0], eintritt: "2024-03-01", geburtstag: "1990-05-07", vertrag: "vollzeit_168" };
@@ -103,7 +103,7 @@ describe("Alltag · eine Person", () => {
   });
   it("pers-f16 : die nächsten Geburtstage, über den Jahreswechsel, ohne Jahr", () => {
     const w = welt(), M = w.data.stammdaten.mitarbeiter; M[0] = { ...M[0], geburtstag: "1990-01-05" }; M[1] = { ...M[1], geburtstag: "1991-12-20" }; const [i, k, t] = ad("Wer hat bald Geburtstag?", "chefin", w);
-    expect(i).toBe("pers-f16"); expect(k).toBe("In den nächsten 30 Tagen: 2 Personen haben Geburtstag."); expect(t).toContain("Dienstag, 05.01.2027: Max Muster"); expect(t).not.toMatch(/199\d/); expect(ad("Wer hat heute Geburtstag?", "chefin", w)[1]).toBe("Mittwoch, 16.12.2026: Niemand hat Geburtstag."); expect(frag("chefin", "Wer hat Geburtstag?").antwort.gemessen).toBe(false);
+    expect(i).toBe("pers-f16"); expect(k).toBe("In den nächsten 30 Tagen: 2 Personen haben Geburtstag."); expect(t).toContain("Dienstag, 05.01.2027: Max Muster"); expect(t).not.toMatch(/199\d/); expect(ad("Wer hat heute Geburtstag?", "chefin", w)[1]).toBe("Mittwoch, 16.12.2026: Niemand hat Geburtstag."); expect(frag("chefin", "Wer hat Geburtstag?").antwort).toMatchObject({ leer: true, kopf: "Geburtstage kann ich nicht nennen: Bei niemandem ist einer eingetragen." });
   });
   it("wer im selben Haus wohnt", () => { const w = welt(), u = w.fragen.unterkunft, wert = { ...u.wert, liste: u.wert.liste.map((h) => (h.id === "u1" ? { ...h, belegungen: [...h.belegungen, { id: "b2", maId: "m2", name: "Beispiel Ben", von: "2026-12-07", bis: "" }] } : h)) }; expect(ad("Wer wohnt mit Max Muster zusammen?", "unterkunft", { ...w, fragen: new Proxy(w.fragen, { get: (t, k) => (k === "unterkunft" ? { ...u, wert } : t[k]) }) })[2]).toContain("Im selben Haus: Beispiel Ben"); });
 });

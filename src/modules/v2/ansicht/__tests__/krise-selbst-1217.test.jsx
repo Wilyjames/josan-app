@@ -32,7 +32,7 @@ describe("Krise A · B · C", () => {
     expect(k.bedeutung).toEqual([{ was: "Fest (A + B)", wert: "32 Std." }, { was: "Mit C", wert: "48 Std." }, { was: "Ohne Verstärkung höchstens", wert: "2 vollständige Teams" }]);
     expect(k.bedeutungSatz).not.toMatch(/\.\./);
   });
-  it("le lit de C : « zu bestätigen », 1 von 2, une recherche humaine, Josan ne réserve pas", () => {
+  it("le lit de C : « zu bestätigen », 1 von 2, une recherche humaine, Wily ne réserve pas", () => {
     expect(k.bett.zustand).toBe("zu_bestaetigen");
     expect(k.bett.satz).toBe("1 von 2 Betten belegt. Für 1 Person fehlt 1 Nacht.");
     expect(k.bett.suche).toMatchObject({ anreise: "2026-12-15", abreise: "2026-12-16", naechte: 1, personen: 1, bucht: false });
@@ -44,10 +44,10 @@ describe("Krise A · B · C", () => {
     expect(k.rueckfall).toMatch(/^P0 · A und B halten, C absagen/);
   });
   it.each(AUS)("clé %s : rien", (v) => { schalterLeserSetzen(() => (v === undefined ? {} : { [V2_ECRAN_KRISE]: v })); expect(r(h(V2Krise))).toBe(""); });
-  it("AN : Simulation, Kopie, neu · V2, Booking / Airbnb / Suchfiche, « Josan bucht nie selbst »", () => {
+  it("AN : Simulation, Kopie, neu · V2, Booking / Airbnb / Suchfiche, « Wily bucht nie selbst »", () => {
     schalterLeserSetzen(() => ({ [V2_ECRAN_KRISE]: "an" }));
     const html = r(h(V2Krise));
-    for (const t of ["Simulation · keine Änderungen am Einsatzplan", "neu · V2", "Was passiert ist", "Was das bedeutet", "Drei Pläne", "Booking", "Airbnb", "Suchfiche kopieren", "Josan bucht nie selbst."]) expect(html).toContain(t);
+    for (const t of ["Simulation · keine Änderungen am Einsatzplan", "neu · V2", "Was passiert ist", "Was das bedeutet", "Drei Pläne", "Booking", "Airbnb", "Suchfiche kopieren", "Wily bucht nie selbst."]) expect(html).toContain(t);
     expect(html).not.toMatch(/https?:\/\//);   // aucun lien externe tant qu'on n'a pas cliqué
   });
   it("entscheidung.js n'est chargé qu'au clic (import dynamique), jamais en statique", () => {

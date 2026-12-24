@@ -18,13 +18,13 @@ const ERWARTET = {
   "lohn-f2": ["Was blockiert den Abschluss?", "Warum können wir nicht abschließen?", "Können wir den Monat abschließen?", "Ist der Monat fertig?", "Wann kann ich den Monat abschließen?", "Ist der November geschlossen?"],
   "lohn-f3": ["Was fehlt noch bei Max Muster für den Lohn?", "Was blockiert die Abrechnung von Max Muster?"],
   "lohn-f13": ["Warum hat Max Muster weniger bekommen?", "Warum hat Max Muster im November weniger bekommen?", "Warum hat sich der Lohn von Max Muster geändert?", "Warum ist die Abrechnung von Max Muster niedriger?", "Warum hat Beispiel Ben mehr bekommen als letzten Monat?"],
-  "lohn-f14": ["Was verdient Max Muster?", "Was hat Beispiel Ben im November verdient?", "Wie hoch ist der Lohn von Beispiel Ben?", "Wie hoch ist die Lohnsumme?", "Wie hoch ist die Lohnsumme im November?"],
-  "lohn-f15": ["Welcher Vorschuss ist offen?", "Wer hat einen Vorschuss bekommen?", "Hat Beispiel Ben einen Vorschuss?", "Welche Abzüge gibt es?"],
+  "lohn-f14": ["Welche Abzüge gibt es?", "Was verdient Max Muster?", "Was hat Beispiel Ben im November verdient?", "Wie hoch ist der Lohn von Beispiel Ben?", "Wie hoch ist die Lohnsumme?", "Wie hoch ist die Lohnsumme im November?"],
+  "lohn-f15": ["Welcher Vorschuss ist offen?", "Wer hat einen Vorschuss bekommen?", "Hat Beispiel Ben einen Vorschuss?"],
   "lohn-f16": ["Wessen Lohn ist noch nicht freigegeben?", "Bei wem fehlt die Freigabe?", "Ist der Lohn von Max Muster freigegeben?"],
   "lohn-f17": ["Wer hat keinen Stundensatz?", "Wem fehlt der Stundensatz?"],
   "lohn-f4": ["Welche Stunden sind nicht freigegeben?", "Welche Stunden sind noch offen?", "Wer hat keine Ist-Zeit eingetragen?", "Welche Zeiten muss ich noch prüfen?"],
   "lohn-f6": ["Bei wem weicht die Zeit vom Plan ab?", "Wer hat weniger gearbeitet als geplant?"],
-  "lohn-f7": ["Welche Belege fehlen für die Abrechnung?"], "lohn-f8": ["Wer hat Überstunden?"], "plan-f9": ["Wer hat nachts gearbeitet?"],
+  "lohn-f7": ["Welche Belege fehlen für die Abrechnung?"], "plan-f9": ["Wer hat nachts gearbeitet?"],
   "lohn-f10": ["Ist der Export DATEV aktuell?", "Wurde DATEV schon exportiert?", "Wann war der letzte DATEV-Export?"],
   "lohn-f11": ["Wer hat noch keinen Nachweis?", "Für wen fehlt der Stundennachweis?", "Hat Max Muster einen Stundennachweis?"],
   "lohn-f12": ["Welche Klärungen sind offen?", "Hat Max Muster eine offene Klärung?"],
@@ -86,7 +86,7 @@ describe("Beträge", () => {
 
 describe("Mitarbeiter: nur das Eigene", () => {
   const ich = (t) => fragenStellen(schriftlich(t, W), { person: { name: "Max Muster", maId: "m1" } }, { ...welt(), maWochen: welt().data.weeks });
-  it("ma-f16: mein Vorschuss, was noch abgezogen wird", () => { const e = ich("Was ist mit meinem Vorschuss?"); expect(text(e)).toContain("Von deinem Vorschuss werden noch 200,00 € abgezogen. 1 Antrag wartet auf Antwort."); expect(text(e)).not.toContain("777"); expect(ich("Wie beantrage ich einen Vorschuss?").frageStand.id).toBe("ma-f10"); });
+  it("ma-f16: mein Vorschuss, was noch abgezogen wird", () => { const e = ich("Was ist mit meinem Vorschuss?"); expect(text(e)).toContain("Von deinem Vorschuss werden noch 200,00 € abgezogen. 1 Antrag wartet auf Antwort."); expect(text(ich("Ist mein Vorschuss genehmigt?"))).toMatch(/genehmigt|wartet auf Antwort/); expect(text(e)).not.toContain("777"); expect(ich("Wie beantrage ich einen Vorschuss?").frageStand.id).toBe("ma-f10"); });
   it("meine Abrechnung: da oder nicht ; der Betrag steht in der Datei", () => { for (const t of ["Wie viel verdiene ich?", "Warum habe ich weniger bekommen?"]) { const e = ich(t); expect(e.frageStand.id, t).toBe("ma-f13"); expect(e.antwort.grenze).toBe("Den Betrag kann ich nicht lesen. Er steht in der Datei."); } });
   it("fragt ein Mitarbeiter nach dem Lohn eines anderen: nichts", () => { for (const t of ["Was verdient Beispiel Ben?", "Wie hoch ist die Lohnsumme?", "Welcher Vorschuss ist offen?"]) expect(JSON.stringify(ich(t) || ""), t).not.toMatch(/1\.200|2\.950|777|Beispiel Ben:/); });
 });

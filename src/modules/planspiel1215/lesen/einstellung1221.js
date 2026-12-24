@@ -9,6 +9,7 @@
 //  MODULE PUR : ni React, ni supabase, ni horloge. Il n'importe que des fichiers purs.
 // ============================================================
 
+import { historienSoll, historienWochen } from "../../zwillingRegler/historieRegel1224.js";   // JUMEAU-3 24.12 : la règle « Historie » une seule fois (dès deux semaines) ; fichier pur, sans import
 export const EINGESTELLT_SCHALTER = "planspiel:eingestellt_1221";
 export const HERKUNFT = Object.freeze({ standard: "Standard", auto: "Automatisch", manuell: "Manuell" });
 
@@ -41,13 +42,10 @@ export function gesamtAbgeleitet(g, start = {}) {
 
 export const eingestelltAn = (karte) => !!karte && typeof karte === "object" && karte[EINGESTELLT_SCHALTER] === "an";
 
-/** La médiane des quatre meilleures semaines sur les douze dernières (même règle que stundenKette.historienSoll). */
-export function historie(werte) {
-  const w = (Array.isArray(werte) ? werte : []).slice(-12).map(zahl).filter((x) => x !== null);
-  if (w.length < 4) return null;
-  const beste = w.sort((a, b) => b - a).slice(0, 4).sort((a, b) => a - b);
-  return Math.round(((beste[1] + beste[2]) / 2) * 10000) / 10000;
-}
+/** La même règle que le Regler, par la même fonction (historieRegel1224.js) : dès deux semaines, quatre meilleures au plus. */
+export const historie = (werte) => historienSoll(werte, { lesen: zahl });
+/** « aus den besten 4 von 12 Wochen », ou « aus 2 Wochen » tant qu'il y en a moins de quatre. */
+const grundHistorie = (werte) => { const n = historienWochen(werte, { lesen: zahl }); return n >= 4 ? "aus den besten 4 von 12 Wochen" : `aus ${n} Wochen`; };
 
 /**
  * Le Ziel d'un maillon (ziel = "gesamt" | "glied:<n>"), quand la Leitung n'a rien réglé.
@@ -57,7 +55,7 @@ export function historie(werte) {
 export function zielOhneEinstellung(ziel, { gesamtRow = null, anteile = null } = {}) {
   if (ziel === "gesamt") {
     const h = historie(anteile && anteile[7]);
-    if (h != null) return { wert: h, herkunft: HERKUNFT.auto, grund: "aus den besten 4 von 12 Wochen" };
+    if (h != null) return { wert: h, herkunft: HERKUNFT.auto, grund: grundHistorie(anteile && anteile[7]) };
     return { wert: GESAMT_STANDARD, herkunft: HERKUNFT.standard, grund: "Startwert" };
   }
   const nr = Number(String(ziel).replace(/^glied:/, ""));
@@ -66,7 +64,7 @@ export function zielOhneEinstellung(ziel, { gesamtRow = null, anteile = null } =
   const abg = g != null ? gesamtAbgeleitet(g, STARTWERTE) : null;
   if (abg && abg[nr] != null) return { wert: abg[nr], herkunft: HERKUNFT.auto, grund: "aus dem Gesamt-Ziel" };
   const h = historie(anteile && anteile[nr]);
-  if (h != null) return { wert: h, herkunft: HERKUNFT.auto, grund: "aus den besten 4 von 12 Wochen" };
+  if (h != null) return { wert: h, herkunft: HERKUNFT.auto, grund: grundHistorie(anteile && anteile[nr]) };
   return { wert: STARTWERTE[nr], herkunft: HERKUNFT.standard, grund: "Startwert" };
 }
 

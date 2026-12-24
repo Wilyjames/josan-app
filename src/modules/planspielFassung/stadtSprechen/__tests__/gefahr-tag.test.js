@@ -167,7 +167,7 @@ describe('« Was wäre, wenn … fehlt? » dans la ville : elle joue la panne el
 describe('« Mach weiter » : la Schicht en danger suivante, sans rien répéter', () => {
   const b = () => ({ ...welt(), gelesen: { D1: true, D2: true }, quelle: 'direkt', nichtGelesen: [] }), rechne = async () => null, lies = lesenMit(frageLesen, () => true, () => HEUTE)
   it('sans réponse « gefährlich » avant : personne ne lit « Mach weiter » ; l’assistant d’hier non plus', () => {
-    gefahrMerken(null); for (const t of ['Mach weiter', 'Weiter', 'Und dann?', 'Die nächste Schicht']) expect([t, lies(t)]).toEqual([t, null])
+    gefahrMerken(null); for (const t of ['Mach weiter', 'Weiter', 'Und dann?', 'Die nächste Schicht']) expect([t, lies(t)]).toEqual([t, t === 'Mach weiter' ? { art: 'liegt' } : null])   // S1 (b766fbf51b9) : sans danger dit avant, « Mach weiter » ouvre ce qui attend
     expect(unterwegs('Mach weiter', { kontext: { drole: 'chefin' }, welt: null, faden: [] })).toBe(null)
   })
   it('après la réponse : une carte par « weiter », la suivante, puis « Das waren alle … » ; dix minutes plus tard, oublié', async () => {
@@ -182,7 +182,7 @@ describe('« Mach weiter » : la Schicht en danger suivante, sans rien répéter
     expect(new Set(namen).size).toBe(n)
     const ende = await gefahrAntwort(lies('Und dann?'), b(), rechne, { heute: HEUTE }); expect(ende.saetze[0].text).toMatch(new RegExp(`^Das waren alle ${n} Schichten in Gefahr`)); expect(karten(ende)).toHaveLength(0); expect(ende.zeig).toBe(null)
     expect((await gefahrAntwort(lies('weiter'), b(), rechne, { heute: HEUTE })).saetze[0].text).toMatch(/^Das waren alle/)
-    expect(weiterLesen('Mach weiter', Date.now() + FALL_FRIST_MS + 1)).toBe(null); expect(lies('Mach weiter')).toBe(null)
+    expect(weiterLesen('Mach weiter', Date.now() + FALL_FRIST_MS + 1)).toBe(null); expect(lies('Mach weiter')).toEqual({ art: 'liegt' })
   })
   it('une phrase que Josan lisait déjà reste à lui, même après une réponse « gefährlich »', async () => {
     await gefahrAntwort({ art: 'gefahr', tag: null, zeig: false }, b(), rechne, { heute: HEUTE }); expect(lies('Was brennt heute?')).toEqual({ art: 'brennt' }); expect(lies('Zeig mir, was morgen gefährlich ist.')).toMatchObject({ art: 'gefahr', zeig: true }); expect(lies('Zeig mir, was morgen gefährlich ist.').ab).toBeUndefined(); gefahrMerken(null)

@@ -11,15 +11,17 @@ import { personenImSatz, wocheFinden } from "./handelnEmpfaenger.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
 import { vollBefehl } from "../../lib/assistent/wissen/vollHandeln.js";
 import { ansichtenVon, DROLE_LABEL } from "../../lib/roles.js";
-import { satzAufDeutsch } from "../../lib/assistent/handelnSprachen.js"; import { FAHRZEUG_GEBEN, fahrzeugGeben, werIstNeu } from "./handelnRessourcen.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../lib/assistent/fahrzeugImSatz.js";
+import { satzAufDeutsch, maSatzAufDeutsch } from "../../lib/assistent/handelnSprachen.js"; import { FAHRZEUG_GEBEN, fahrzeugGeben, werIstNeu } from "./handelnRessourcen.js"; import { fahrzeugeImSatz, fahrzeugWort } from "../../lib/assistent/fahrzeugImSatz.js";
 import { isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
-import { weekEinsaetze } from "../../lib/woche.js";
+import { weekEinsaetze } from "../../lib/woche.js"; import { planSatz } from "../../lib/planung/planSatz.js";
 import { maByName } from "../../lib/lohn.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
-import { txt, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten } from "./handelnBueroHilfe.js";
-import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js";
+import { weitergeben } from "./voll1224/werMacht.js"; import { txt, datumZahlen, klein, rufNeu, VERLAUF, homonym, ICH, NICHT_GELESEN, nein, RUECKNAHME, darf, abteilungIm, TAGWORT, tagLesen, kwIm, kwVon, sdVon, maVon, wochenLesen, orteIm, unbekannt, unbekanntText, wochenWort, stand, periodeLesen, nachrichten, orteImSatz, mitZitat } from "./handelnBueroHilfe.js";
+import { GESTEN_MEHR, LESEN_MEHR, MEHR_ZURUECK, mehrTueren } from "./handelnBueroMehr.js"; import { GESTEN_DRITTE, LESEN_DRITTE, DRITTE_ZURUECK, dritteTueren } from "./handelnBueroDritte.js"; import { HAUS_GESTEN, HAUS_LESEN, hausTueren } from "./voll1224/haus.js"; import { PROJEKT_GESTEN, PROJEKT_LESEN, projektTueren } from "./voll1224/projekt.js"; import { GELD_GESTEN, GELD_LESEN, geldTueren } from "./voll1224/geld.js"; import { MA_GESTEN, MA_LESEN, maBefehl } from "./voll1224/ma.js"; import { maTueren } from "./voll1224/maTueren.js";
 export { abteilungIm, periodeLesen } from "./handelnBueroHilfe.js";
-import { URLAUB_GESTEN } from "./handelnBueroUrlaub.js";
+import { mitQuelle } from "./voll1224/rsLesen.js"; import { RESSOURCEN_LESEN, ressourcenTueren } from "./handelnRessourcen.js";   // N3 : Fuhrpark, Kraftstoff, Material
+import { PERSONAL_GESTEN, personalTueren } from "./voll1224/personal.js";
+import { TEAM_GESTEN } from "./voll1224/teamBescheid.js";
 
 export const BUERO_TUER = Object.freeze({ BITTEN: "bittenStellen", LN: "lnAnmahnen", AUFGABE: "aufgabeAnlegen", FRIST: "aufgabeFrist", FRAGEN: "abteilungFragen", FAHRZEUG: "fahrzeugPeriode", PLAN: "planSatz" });
 /** Porte de l'aller → porte du retour (auftragLauf.js, WIDERRUF). */
@@ -51,7 +53,7 @@ async function istLesen(o) {
   const [ist, antraege, anwesen, durchfuehrung, { istLuecken }, { befundKarte }] = await Promise.all([o.lesen.ist(), o.lesen.antraege(), o.lesen.anwesen(), o.lesen.durchfuehrung(), import("../planenSmart/planung/luecken.js"), import("../zeitbefund/leser.js")]);
   if (!ist) return { halt: "Die Ist-Zeiten sind nicht gelesen. Es wird nichts gesendet." };
   const befund = befundKarte({ ist, antraege, anwesen, durchfuehrung });          // wer krank oder abwesend war, bekommt keine Frage nach Arbeitszeiten
-  const orte = orteIm(o.welt).filter((x) => klein(o.satz).includes(klein(x)));
+  const orte = orteImSatz(o.satz, o.welt);
   const l = istLuecken({ einsaetze: wochen.flatMap((w) => weekEinsaetze(w).map((e) => ({ ...e, date: dayDate(w.monday, e.tag) }))).filter((e) => !orte.length || orte.some((x) => x === txt(e.baustelle))), ist, maIdVon: (n) => { const m = maByName(sdVon(o.welt) || { mitarbeiter: [] }, n); return m ? m.id : null; }, jetztMs: o.jetzt.getTime(), befund });
   const r = await bitten("ist", l.personen, { ...o, zeilen: [["Woche", wochenWort(wochen)], ...(orte.length ? [["Baustelle", orte.join(", ")]] : [])], zahl: (p) => ["Beendete Schichten ohne Ist-Zeiten", String(p.reduce((n, x) => n + x.schichten.length, 0))], leer: "Zu jeder beendeten Schicht sind die Ist-Zeiten da." });
   return antraege && anwesen && durchfuehrung ? r : { ...r, offen: [...(r.offen || []), "Die Abwesenheiten sind nicht vollständig gelesen. Bitte prüf selbst, ob jemand gefehlt hat."] };
@@ -87,19 +89,32 @@ async function lnLesen(o) {
     schritt: { porte: BUERO_TUER.LN, args: { boxen: nur }, text: nur.length === 1 ? `Den Leistungsnachweis für ${nur[0].titel} anfordern` : `${nur.length} Leistungsnachweise anfordern` } };
 }
 
+/** « Erinnere die Verwaltung an die offene Miete » : une Abteilung, pas une personne → une Aufgabe pour elle (A5, 24.12.). */
+const ERINNERE_ABT = /^(?:bitte\s+)?erinner\S*\s+(?:bitte\s+)?(?:(?:der|die|das|den|dem)\s+)?(\p{Lu}[\p{L}-]+)\s+(?:bitte\s+)?(?:an\s+|daran,?\s+)(.+)$/iu;
+/** « Fordere die Unterschrift des Kunden für … an » : le client n'est pas dans l'app ; la demande va à qui porte le Leistungsnachweis sur place. */
+async function unterschriftLesen(o) {
+  const wochen = wochenLesen(o.satz, o.welt, o.jetzt); if (!wochen) return { halt: "Diese Woche ist im Plan nicht geladen." };
+  const [ln, { lnBaustellenboxen, verantwortlicheDerBox }] = await Promise.all([o.lesen.ln(), import("../ln/management.js")]); if (!ln) return { halt: "Die Leistungsnachweise sind nicht gelesen. Es wird nichts gesendet." };
+  const k = klein(o.satz), leute = new Map(), orte = new Set(), alle = new Set();
+  for (const w of wochen) for (const b of lnBaustellenboxen(w, ln, sdVon(o.welt), null)) { if (!b.needsLn || !txt(b.title)) continue; alle.add(b.title); if (!k.includes(klein(b.title))) continue; orte.add(b.title);
+    for (const p of verantwortlicheDerBox(w, b.bi, sdVon(o.welt)).personen) leute.set(txt(p.id) || klein(p.name), { maId: p.id, name: p.name, text: `Bitte hol für ${b.title} die Unterschrift des Kunden auf dem Leistungsnachweis ein.` }); }
+  const zeilen = [["Woche", wochenWort(wochen)], ...(orte.size ? [["Baustelle", [...orte].join(", ")]] : [])];
+  if (!orte.size) return { halt: alle.size ? `Für welche Baustelle? Zum Beispiel: Fordere die Unterschrift des Kunden für ${[...alle][0]} an` : "In diesen Wochen braucht keine Baustelle einen Leistungsnachweis.", zeilen: alle.size ? [...zeilen, ["Baustellen", [...alle].slice(0, 8).join(" · ")]] : zeilen };
+  return nachrichten([...leute.values()], { kontext: o.kontext, welt: o.welt, erinnern: true, zeilen });
+}
+
 const AUFGABE = /^(?:bitte\s+)?(?:(?:weise|gib|erteile|stell\S*|leg\S*)\s+.*?\baufgabe\b|(?:neue\s+)?aufgabe\s+(?:für|an)\b)/iu;
 const AM_ENDE = new RegExp(`[,;]?\\s*(?:bis\\s+(?:zum\\s+|am\\s+)?|fällig\\s+(?:am\\s+)?)(${TAGWORT})\\s*[.!]*$`, "iu");
 const BRAUCHT_TITEL = "Es fehlt, was zu tun ist. Schreib es nach einem Doppelpunkt, zum Beispiel: Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Freitag";
-async function aufgabeLesen(o) {
-  const i = o.satz.indexOf(":"); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const an = abteilungIm(kopf); const zeilen = an ? [["An", DROLE_LABEL[an]]] : [];
+async function aufgabeLesen(o0) {
+  const o = { ...o0, satz: mitZitat(o0.satz) }; const i = o.satz.indexOf(":"); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const an = abteilungIm(kopf); const zeilen = an ? [["An", DROLE_LABEL[an]]] : [];
   if (!an) return { halt: "Es fehlt die Abteilung, oder es sind zwei genannt. Zum Beispiel: Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis Freitag" };
   const rest = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const m = AM_ENDE.exec(rest); const titel = txt((m ? rest.slice(0, m.index) : rest).replace(/^["„“»«]+|["“”»«.!]+$/gu, "")); const bis = m ? tagLesen(m[1], o.jetzt) : null;
   if (!titel) return { halt: BRAUCHT_TITEL, zeilen };
   if (m && !bis) return { halt: "Dieser Tag ist schon vorbei.", zeilen: [...zeilen, ["Aufgabe", titel]] };
-  if (!bis) return { halt: "Es fehlt der Termin, zum Beispiel: bis Freitag.", zeilen: [...zeilen, ["Aufgabe", titel]] };
   const { darfAufgabeZuweisen } = await import("../koordination/logic.js");
   if (!darfAufgabeZuweisen(o.kontext.drole)) return { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen };
-  return { zeilen: [...zeilen, ["Aufgabe", titel], ["Bis", anzeigeTag(bis)]], schritt: { porte: BUERO_TUER.AUFGABE, args: { an, titel, bis, ruf: rufNeu(), profil: o.kontext.drole }, text: `Die Aufgabe an ${DROLE_LABEL[an]} geben` } };
+  return { zeilen: [...zeilen, ["Aufgabe", titel], ["Bis", bis ? anzeigeTag(bis) : "ohne Frist"]], ...(bis ? {} : { offen: ["Du hast keinen Termin genannt. Mit „bis Freitag“ am Ende bekommt die Aufgabe eine Frist."] }), schritt: { porte: BUERO_TUER.AUFGABE, args: { an, titel, bis, ruf: rufNeu(), profil: o.kontext.drole }, text: `Die Aufgabe an ${DROLE_LABEL[an]} geben` } };
 }
 
 const FRIST = new RegExp(`^(?:bitte\\s+)?versch(?:ieb|ieben)\\S*\\s+(?:die\\s+)?aufgabe\\s+(.+?)\\s+auf\\s+(?:den\\s+)?(${TAGWORT})\\s*[.!]*$`, "iu");
@@ -118,8 +133,11 @@ async function fristLesen(o) {
 }
 
 const FRAGEN = /^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:mal\s+)?(?:(?:bei\s+)?(?:der|die|das|den|dem|beim|im|in\s+der)\s+)?(\S+(?:\s+\S+)?)(?::\s*|,\s*)(.+)$/iu;
+/** « Frag die Einsatzleitung nach den fehlenden Bestätigungen » : la même question, dite sans deux-points. */
+const FRAG_NACH = /^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:mal\s+)?(?:(?:bei\s+)?(?:der|die|das|den|dem|beim|im|in\s+der)\s+)?(\S+(?:\s+\S+)?)\s+(?:nach|wegen)\s+([^:?]+?)[.!]*$/iu;
+const fragTeile = (s) => { const m = FRAGEN.exec(s); if (m && abteilungIm(m[1])) return m; const n = FRAG_NACH.exec(s); return n && abteilungIm(n[1]) ? [n[0], n[1], `Wie steht es mit ${txt(n[2])}?`] : m; };
 async function fragenLesen(o) {
-  const m = FRAGEN.exec(o.satz); const an = m ? abteilungIm(m[1]) : null;
+  const m = fragTeile(o.satz); const an = m ? abteilungIm(m[1]) : null;
   if (!m || !an) return { halt: "Zum Beispiel: Frag die Lohnbuchhaltung: Sind alle Zeiten der KW 51 da?" };
   if (an === o.kontext.drole) return { halt: "Das ist dein eigenes Profil." };
   const { josanRelaisAn } = await import("../smart/relaisRepository.js"); if (!josanRelaisAn()) return { halt: "Fragen an andere Abteilungen sind auf diesem Server noch nicht eingeschaltet." };
@@ -135,7 +153,7 @@ async function fahrzeugLesen(o) {
   if (f.length > 1) return { halt: `Mehrere Fahrzeuge passen: ${f.slice(0, 5).map(fahrzeugWort).join(" · ")}. Nenn bitte das Kennzeichen.`, zeilen };
   if (personen.length !== 1 || !personen[0].maId || f.length !== 1 || !wann) {   // seulement ce qui manque, avec une phrase qui reprend ce qui est déjà dit
     const fehlt = [personen.length !== 1 || !personen[0].maId ? "eine Person" : "", f.length !== 1 ? "ein Fahrzeug" : "", !wann ? "den Zeitraum" : ""].filter(Boolean); const neu = personen.length ? null : werIstNeu(o.satz);
-    return { halt: `${neu ? `${neu} ` : ""}Josan braucht ${fehlt.length > 1 ? `${fehlt.slice(0, -1).join(", ")} und ${fehlt.at(-1)}` : fehlt[0]}. Zum Beispiel: Weise ${personen.length === 1 ? personen[0].name : "Max Muster"} das Fahrzeug ${f.length === 1 ? txt(f[0].kennzeichen) || fahrzeugWort(f[0]) : "B-AB 123"} zu, von Montag bis Freitag`, zeilen };
+    return { halt: `${neu ? `${neu} ` : ""}Wily braucht ${fehlt.length > 1 ? `${fehlt.slice(0, -1).join(", ")} und ${fehlt.at(-1)}` : fehlt[0]}. Zum Beispiel: Weise ${personen.length === 1 ? personen[0].name : "Max Muster"} das Fahrzeug ${f.length === 1 ? txt(f[0].kennzeichen) || fahrzeugWort(f[0]) : "B-AB 123"} zu, von Montag bis Freitag`, zeilen };
   }
   const { zuordnungPeriodeFehler, fuehrerscheinSperrTextFuerZeitraum, fahrzeugNutzungssperre, fahrzeugWarnung } = await import("../fuhrpark/logic.js");
   // Les mêmes règles que la porte, dites avant le oui ; la porte les rejoue sur l'état du moment.
@@ -165,6 +183,11 @@ async function besatzungLesen(o) {
   const { personen, mehrdeutig } = personenImSatz(kopf, maVon(o.welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const leute = (f) => [f.fahrer, ...(f.mitfahrer || [])].filter((x) => x && txt(x.name)); const tag = (f) => txt(f.datum).slice(0, 10);
   const l = q.filter((f) => f && !f.deletedAt && ["Bestätigt", "Problem", "Änderung erforderlich"].includes(f.status || "Bestätigt") && tag(f) >= heute && (!p || (tag(f) >= p.von && tag(f) <= p.bis)) && (personen.length ? personen.every((x) => leute(f).some((y) => klein(y.name) === klein(x.name))) : txt(f.baustelle) && klein(kopf).includes(klein(f.baustelle)))).sort((a, b) => tag(a).localeCompare(tag(b)));
+  if (!personen.length && !l.length && p && p.von === p.bis) {   // A5 24.12 : « Informiere die Besatzung von morgen » : tous les autos de ce jour, chacun avec SA Fahrt
+    const alle = q.filter((f) => f && !f.deletedAt && ["Bestätigt", "Problem", "Änderung erforderlich"].includes(f.status || "Bestätigt") && tag(f) === p.von); if (!alle.length) return { halt: `Am ${anzeigeTag(p.von)} steht keine Fahrgemeinschaft im Plan.` };
+    const fuer = (f) => eigen || [`Deine Fahrt am ${anzeigeTag(tag(f))} nach ${txt(f.baustelle)}`, f.abfahrtZeit ? `Abfahrt ${txt(f.abfahrtZeit)} Uhr` : "", f.treffpunkt ? `Treffpunkt ${txt(f.treffpunkt)}` : "", (f.fahrer || {}).name ? `Fahrer ${txt(f.fahrer.name)}` : ""].filter(Boolean).join(", ");
+    return nachrichten(alle.flatMap((f) => leute(f).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: fuer(f) }))), { ...o, zeilen: [["Tag", anzeigeTag(p.von)], ["Autos", String(alle.length)]], mitText: false });
+  }
   if (!personen.length && !l.length) return { halt: "Nenn eine Person aus dem Auto oder die Baustelle. Zum Beispiel: Informiere die Besatzung von Max Muster am Montag: Treffpunkt ist um 5 Uhr" };
   if (!l.length) return { halt: "Für diesen Tag steht keine Fahrgemeinschaft im Plan." };
   if (l.length > 1 && (!p || tag(l[1]) === tag(l[0]) || p.von !== p.bis)) return { halt: `Mehrere Autos passen: ${l.slice(0, 4).map((f) => `${anzeigeTag(tag(f))}, ${txt((f.fahrer || {}).name) || "Fahrer offen"}`).join(" · ")}. Nenn bitte den Tag und eine Person.` };
@@ -172,64 +195,99 @@ async function besatzungLesen(o) {
   return nachrichten(leute(f).map((x) => ({ name: txt(x.name), maId: txt(x.maId), text: eigen || standard })), { ...o, zeilen: [["Fahrt", `${anzeigeTag(tag(f))}, ${txt(f.baustelle)}`]] });
 }
 
-const PLAN_WAS = [[/^(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"]];
+const PLAN_WAS = [[/^(?:bitte\s+)?(?:kopier|übernimm)\S*\b.*\b(?:woche|kw)\b/iu, "Woche kopieren"], [/^(?:bitte\s+)?(?:kopier|duplizier)/iu, "Tag kopieren"], [/^(?:bitte\s+)?(?:füll|besetz)\S*\b.*\b(?:posten|offene|woche|kw|lücken)\b/iu, "Offene Posten füllen"], [/^(?:bitte\s+)?(?:such|find)\S*\b.*\bersatz\b/iu, "Ersatz suchen"],
+  // Z0 24.12 (V5 §7.4.3, §7.4.4, §7.4.8) : ce que le Planungsassistent lit déjà (planenSmart/planung/saetze.js) part chez lui, au lieu de « Diese Frage kenne ich nicht ».
+  [/^wie weit\b(?!.*\b(?:unterkunft|haus|bett|hotel|pension)).*\bvon\b/iu, "Entfernung zeigen"], [/^wer\b.*\b(?:am nächsten|am nähesten|in der nähe)\b/iu, "Wer am nächsten wohnt"], [/^welche\s+(?:strecken|entfernungen)\b.*\b(?:nicht berechnet|fehlen)\b/iu, "Fehlende Strecken zeigen"],
+  [/^warum\b.+\bund nicht\b/iu, "Vorschlag erklären"], [/^(?:bitte\s+)?bevorzug\S*\b|^zurück auf\b/iu, "Reihenfolge der Vorschläge ändern"], [/^(?:bitte\s+)?vergleich\S*\b.*\bvarianten?\b|^(?:bitte\s+)?vergleich\S*\b.*\b(?:günstig\S*|ausgewogen|kurze wege|wenigste änderungen)\b/iu, "Varianten vergleichen"],
+  [/^(?:bitte\s+)?(?:speicher|merk|behalt)\S*\b(?!.*(?::\s|\bfür\b|\bweil\b|\bdiese\b)).*\bvariante\b/iu, "Variante merken"]   /* la variante d'un PROJET (« … diese Variante », « … für Hanau: … weil … ») reste le geste « Variante speichern » */, [/^was fehlt\b.*\b(?:optimierbar|bewertbar)\b/iu, "Was der Woche fehlt"]];
+const PLAN_MIT_JA = new Set(["Woche kopieren", "Tag kopieren", "Offene Posten füllen", "Ersatz suchen", "Baustelle planen"]);
 const planWas = (s) => (PLAN_WAS.find(([re]) => re.test(s)) || [])[1] || null;
+/** « Plane Hanau vom 28.12. bis 30.12. … mit einer SA und zwei SI » : une Besetzung comptée, sans nom de personne : le Planungsassistent pose la Baustelle. */
+const bedarfSatz = (s, welt) => { if (!/^(?:bitte\s+)?plan/iu.test(s)) return false; const r = planSatz(s); return !!(r.erkannt && r.werte && r.werte.posten.some((x) => !x.anzahlAngenommen) && !personenImSatz(s, maVon(welt)).personen.length); };
+/** Z0 24.12 : « Wer wohnt am nächsten …? », « Warum A und nicht B? » sont des questions, mais c'est le Planungsassistent qui les lit : pour qui écrit le plan, elles ne restent pas chez le catalogue. */
+export const planFrage = (roh, kontext) => { try { return kontoHandelnAn() && !!(kontext && kontext.drole) && !!planWas(txt(roh)) && (ansichtenVon(kontext.drole) || []).includes("plan") && darf(["plan"], kontext); } catch { return false; } };
 
 /** `auftrag` : la ligne du catalogue d'autonomie (vollHandeln.js) ; `ansichten` : l'un de ces écrans doit être dans le menu du profil ; `recht` : et l'un de ces droits d'écriture. */
 const GESTEN = Object.freeze([
-  ...URLAUB_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen (handelnBueroUrlaub.js)
+  ...PERSONAL_GESTEN,   // A6 24.12 : genehmigen, ablehnen, stornieren, eintragen, Vertrag (voll1224/personal.js)
   { id: "ist", titel: "Ist-Zeiten anfordern", auftrag: "erinnern", ansichten: ["plan", "lohnauto"], recht: ["plan", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne|erinnere)\b.*(?:\bist-?zeit|\barbeitszeit|\bstundenzettel)/iu, lesen: istLesen },
-  { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: belegLesen },
+  { id: "beleg", titel: "Tankbelege anfordern", auftrag: "erinnern", ansichten: ["fuel"], recht: ["kraftstoff", "lohn"], re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*(?:\btankbeleg|\b(?:fehlenden?|offenen?)\s+belege?\b)/iu, lesen: mitQuelle("r_kraftstoff", belegLesen) },
+  { id: "unterschrift", titel: "Unterschrift des Kunden anfordern", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere|hol\S*|besorg\S*)\b.*\bunterschrift\b.*\b(?:kunde\S*|auftraggeber\S*)/iu, lesen: unterschriftLesen },
   { id: "ln", titel: "Leistungsnachweise anmahnen", auftrag: "erinnern", ansichten: ["ln"], recht: ["ln", "ln_anforderung"], re: /^(?:bitte\s+)?(?:fordere\b(?!.*unterschrift).*(?:\bfehlend|\boffen|\balle\b)|mahne\b).*(?:\bleistungsnachweis|\blns?\b)/iu, lesen: lnLesen },
+  { id: "abteilung-erinnern", titel: "Abteilung erinnern", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: ERINNERE_ABT, passt: (s) => { const m = ERINNERE_ABT.exec(s); return !!m && !!abteilungIm(m[1]); }, lesen: (o) => { const m = ERINNERE_ABT.exec(o.satz); return aufgabeLesen({ ...o, satz: `${m[1]}: Erinnerung: ${txt(m[2]).replace(/[.!]+$/u, "")}` }); } },
   { id: "aufgabe", titel: "Aufgabe zuweisen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: AUFGABE, lesen: aufgabeLesen },
   { id: "frist", titel: "Aufgabe verschieben", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?verschieb\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: fristLesen },
-  { id: "fragen", titel: "Andere Abteilung fragen", auftrag: "nachricht-senden", ansichten: null, re: /^(?:bitte\s+)?frage?\b.*\babteilung\b|^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:die|den|das|bei|beim|im)\b/iu, passt: (s) => /\bandere\s+abteilung\b/iu.test(s) || !!(FRAGEN.exec(s) && abteilungIm(FRAGEN.exec(s)[1])), lesen: fragenLesen },
-  { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: FAHRZEUG_GEBEN, passt: fahrzeugGeben, lesen: fahrzeugLesen },
-  { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: rueckgabeLesen },
+  { id: "fragen", titel: "Andere Abteilung fragen", auftrag: "nachricht-senden", ansichten: null, re: /^(?:bitte\s+)?frage?\b.*\babteilung\b|^(?:bitte\s+)?frage?\s+(?:bitte\s+)?(?:die|den|das|bei|beim|im)\b/iu, passt: (s) => /\bandere\s+abteilung\b/iu.test(s) || !!(fragTeile(s) && abteilungIm(fragTeile(s)[1])), lesen: fragenLesen },
+  { id: "fahrzeug", titel: "Fahrzeug zuweisen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzzuord", "fzliste"], recht: ["fuhrpark"], re: FAHRZEUG_GEBEN, passt: fahrzeugGeben, lesen: mitQuelle("r_fuhrpark", fahrzeugLesen) },
+  { id: "rueckgabe", titel: "Rückgabe anmahnen", auftrag: "erinnern", ansichten: ["matverfolgung", "material"], recht: ["material"], re: /^(?:bitte\s+)?(?:mahne|erinnere|fordere)\b.*\brückgaben?\b/iu, lesen: mitQuelle("r_material", rueckgabeLesen) },
   { id: "besatzung", titel: "Besatzung informieren", auftrag: "nachricht-senden", ansichten: ["fahrgemeinschaft"], recht: ["fahrgemeinschaft"], re: /^(?:bitte\s+)?(?:informiere?|benachrichtige?|schick\S*|sag\S*)\b.*\b(?:besatzung|mitfahrern?|fahrgemeinschaft)\b/iu, lesen: besatzungLesen },
-  ...GESTEN_MEHR, ...GESTEN_DRITTE,
+  ...TEAM_GESTEN,   // « Sag allen in … Bescheid: … », « Schick dem Team die Adresse » (voll1224/teamBescheid.js)
+  ...GESTEN_MEHR, ...GESTEN_DRITTE, ...HAUS_GESTEN, ...PROJEKT_GESTEN, ...GELD_GESTEN,
 ]);
 
+/** « Kopiere Montag, den 28.12. … » : le Plan s'ouvre sur la semaine du premier jour dit, pas sur la semaine en cours. */
+function wocheDesTags(satz, welt, jetzt) {
+  const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(satz), iso = m ? tagLesen(m[1], jetzt) : null; if (!iso) return null;
+  return (((welt && welt.data && welt.data.weeks) || []).find((w) => w && Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.monday, d))).includes(iso))) || null;
+}
+/** Le Planungsassistent lit des jours (« Montag bis Mittwoch »), pas des dates : les dates de la semaine qui s'ouvre deviennent leur jour ; une date d'une autre semaine reste telle quelle. */
+const WOCHENTAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+export function planSatzFuer(satz, w) {
+  if (!w || !w.monday) return satz; const tage = Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.monday, d)));
+  return satz.replace(new RegExp(`(?:\\b(?:${WOCHENTAGE.join("|")}),?\\s+(?:den|dem)\\s+)?(\\d{1,2})\\.(\\d{1,2})\\.(?:\\d{4}|\\d{2}(?!\\d))?`, "giu"), (m, t, mo) => { const d = tage.findIndex((x) => x.slice(5) === `${mo.padStart(2, "0")}-${t.padStart(2, "0")}`); return d < 0 ? m : WOCHENTAGE[d]; })
+    .replace(new RegExp(`\\bvom\\s+(${WOCHENTAGE.join("|")})\\b`, "gu"), "$1");
+}
+/** « Valable dans tous les profils » (Chef, 24.12.) : dans l'app du Mitarbeiter, un ordre du bureau (un geste qui a son écran ou son droit au bureau, ou un ordre du plan) se refuse AVANT tout « Ja », en une phrase calme qui dit ce que la personne peut faire elle-même. */
+const MA_NICHT = "Das ist ein Auftrag für das Büro. In deiner App machst du deine eigenen Dinge: dich krank melden, Urlaub beantragen, deine Ist-Zeiten melden, Material melden, der Disposition schreiben.";
+function bueroFuerMa(satz) {
+  if (ICH.test(satz)) return null; const g = GESTEN.find((x) => (x.ansichten || x.recht) && x.re && x.re.test(satz) && (!x.passt || (() => { try { return x.passt(satz, null, { drole: null }); } catch { return true; } })())); const was = g ? g.titel : planWas(satz) || (/^(?:bitte\s+)?plan/iu.test(satz) && bedarfSatz(satz, null) ? "Baustelle planen" : null); if (!was) return null;
+  return { titel: was, fehlt: [], lesart: { roh: satz }, buero: { id: "ma-buero", satz, unklar: null, fremd: false, zu: MA_NICHT }, wartetAufJa: true, blockiert: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [{ art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }],
+    auftrag: { id: "oeffnen", titel: was, stufe: STUFE.ZEIGEN, schritte: [{ porte: "", args: {}, text: was }], vorschau: [was, VERLAUF] } };
+}
 /** Sans nom, ces gestes écrivent à toutes les personnes concernées : un nom pas reconnu y arrête l'ordre. */
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
 export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
-  if (!kontoHandelnAn() || !kontext || !kontext.drole) return null;
+  if (!kontoHandelnAn() || !kontext) return null; if (!kontext.drole) { if (!welt || !welt.ma) return null; const m = maSatzAufDeutsch(roh), sm = datumZahlen(m || roh); return maBefehl(sm, { welt }, { STUFE, VERLAUF }) || bueroFuerMa(sm); }   // l'app du Mitarbeiter : ses gestes à lui, pour lui
   const d = satzAufDeutsch(roh, { namen: maVon(welt).map((m) => m && m.name), orte: orteIm(welt) });   // fr, en, tr, pl, ro : la même phrase en allemand, puis les mêmes règles
-  const satz = d ? d.satz : txt(roh); if (ICH.test(satz)) return null; const was = planWas(satz); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
+  const satz = datumZahlen(d ? d.satz : roh); if (ICH.test(satz)) return null; const was = planWas(satz) || (bedarfSatz(satz, welt) ? "Baustelle planen" : null); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   if (was) {
     if (!menue.includes("plan") || !darf(["plan"], kontext)) return null;                 // le chemin d'hier dit le refus de la navigation
-    const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? null : wocheFinden(welt, { kw: Number(kw) }, jetzt);
-    const t = "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
-    return { titel: "Im Plan vorbereiten", fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
-      auftrag: { id: "oeffnen", titel: "Im Plan vorbereiten", stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz, weekTag: w ? w.tag : null }, text: t }], vorschau: [t, VERLAUF] } };
+    const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
+    const ja = PLAN_MIT_JA.has(was), titel = ja ? "Im Plan ausführen" : "Im Plan vorbereiten";   // un geste : ton Ja ici suffit ; une question : le plan répond là-bas
+    const t = ja ? "Im Plan ausführen, mit den Prüfungen des Plans. Braucht er noch eine Entscheidung, fragt er dort" : "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
+    return { titel, fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
+      auftrag: { id: "oeffnen", titel, stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz: planSatzFuer(satz, w), weekTag: w ? w.tag : null, ...(ja ? { ja: true } : {}) }, text: t }], vorschau: [t, VERLAUF] } };
   }
   const g = GESTEN.find((x) => x.re.test(satz) && (!x.passt || x.passt(satz, welt, kontext))); if (!g) return null;
-  const schirm = (g.ansichten || []).find((a) => menue.includes(a)) || null;
+  const schirm = (g.ansichten || g.schirme || []).find((a) => menue.includes(a)) || null;
   const platz = `${g.titel}: was passiert, steht auf der Karte`;
-  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
+  const b = { titel: g.titel, fehlt: [], lesart: { roh: satz }, buero: { id: g.id, satz, unklar: (d && d.unklar[0]) || ((EMPFAENGER.has(g.id) || g.alle) ? unbekannt(satz, welt) : null), fremd: (!!g.ansichten && !schirm) || (!!g.recht && !darf(g.recht, kontext)) || (!!g.wer && !g.wer(kontext.drole)) }, wartetAufJa: true, entwurf: { art: "buero", zeilen: [] }, pruefungen: [],
     auftrag: { id: g.auftrag, titel: g.titel, stufe: g.stufe || STUFE.AUSFUEHREN, schritte: [{ porte: "", args: {}, text: platz }], vorschau: [platz, VERLAUF] } };
   const v = vollBefehl(b, { welt, schirm });
-  return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", laeuft: true, text: "Josan liest nach …" }] };
+  return { ...v, blockiert: true, entwurf: b.entwurf, pruefungen: [...(v.pruefungen || []).filter((p) => p.art === "autonomie"), { art: "buero", stand: "offen", laeuft: true, text: "Wily liest nach …" }] };
 }
 
 /** Deuxième passe : ce qui manque, chez qui ; l'ordre s'ouvre au oui. Rien n'est écrit. `lesen` : bancs. */
 export async function bueroLesen(befehl, { welt = null, kontext = null, jetzt = new Date(), lesen = null } = {}) {
   const b = befehl && befehl.buero; if (!b) return befehl;
-  const g = GESTEN.find((x) => x.id === b.id); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
+  const g = GESTEN.find((x) => x.id === b.id) || MA_GESTEN.find((x) => x.id === b.id); const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const nurVorbereitet = !befehl.auftrag || /:vorbereitet$/.test(txt(befehl.auftrag.id));
   let r;
-  if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich." };
-  else if (b.unklar) r = { halt: unbekanntText(b.unklar) };
+  if (b.fremd) r = { halt: "Das gehört nicht zu deinem Bereich.", weiter: weitergeben(g, { satz: b.satz, kontext, jetzt }) };
+  else if (b.unklar || b.zu) r = { halt: b.zu || unbekanntText(b.unklar) };
   else { try { r = await g.lesen({ satz: b.satz, welt, kontext, jetzt, lesen: { ...STANDARD_LESEN, ...(lesen || {}) } }); } catch { r = { halt: NICHT_GELESEN }; } }
-  const pruefungen = [...(r.halt && !nurVorbereitet ? [] : autonomie), ...(r.offen || []).map((text) => ({ art: "offen", stand: "offen", text })), ...(r.halt ? [{ art: "halt", stand: nurVorbereitet && !b.fremd ? "offen" : "verweigert", text: r.halt }] : [])];
-  const entwurf = { art: "buero", zeilen: r.zeilen || [] };
-  if (nurVorbereitet) return { ...befehl, blockiert: !befehl.auftrag || b.fremd, entwurf, pruefungen };
+  // Un profil qui propose sans attribuer (QM) : tout geste qui finirait par donner une tâche le dit AVANT le « Ja », pas après un envoi à moitié fait.
+  if (!r.halt && [...(r.schritte || []), ...(r.schritt ? [r.schritt] : [])].some((x) => x && x.porte === "aufgabeAnlegen")) { const { darfAufgabeZuweisen } = await import("../koordination/logic.js"); if (!darfAufgabeZuweisen(kontext && kontext.drole)) r = { halt: "Dein Profil schlägt Aufgaben vor, es weist keine zu.", zeilen: r.zeilen }; }
+  const pruefungen = [...(r.halt && !nurVorbereitet ? [] : autonomie), ...(r.offen || []).map((text) => ({ art: "offen", stand: "offen", text })), ...(r.halt ? [{ art: "halt", stand: nurVorbereitet && !b.fremd ? "offen" : "verweigert", text: r.halt, ...(r.fertig ? { fertig: true } : {}) }] : [])];
+  const entwurf = { art: "buero", zeilen: r.zeilen || [] }; if (r.antwort) return { ...befehl, blockiert: true, entwurf, pruefungen: [], antwort: r.antwort };   // un calcul : la réponse remplace la carte, rien n'attend un « Ja »
+  if (nurVorbereitet) return { ...befehl, blockiert: !befehl.auftrag || b.fremd, entwurf, pruefungen, ...(r.weiter ? { antwort: r.weiter } : {}) };
+  if (r.weiter) return { ...befehl, blockiert: true, entwurf, pruefungen, antwort: r.weiter };
   const schritte = r.schritte || (r.schritt ? [r.schritt] : []);
   if (r.halt || !schritte.length) return { ...befehl, blockiert: true, entwurf, pruefungen };
   return { ...befehl, blockiert: false, entwurf, pruefungen, auftrag: { ...befehl.auftrag, schritte, vorschau: [...schritte.map((x) => x.text), VERLAUF] } };
 }
-const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE,
+const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE, ...HAUS_LESEN, ...PROJEKT_LESEN, ...GELD_LESEN, ...MA_LESEN, ...RESSOURCEN_LESEN,
   ohneKonto: async (ids = []) => {   // d'abord la règle de l'envoi lui-même (20261223306000), pour qui a le droit d'envoyer ; sinon la lecture d'hier, avec le droit du plan
     try { const [{ supabase }, { DEMO }] = await Promise.all([import("../../supabase.js"), import("../../lib/storage.js")]); if (DEMO) return null; const { data, error } = await supabase.rpc("team_anforderung_ohne_konto", { p_an: ids.slice(0, 200).map((x) => `ma:${x}`) }); if (!error && Array.isArray(data) && ids.length <= 200) return data.map((x) => txt(x).replace(/^ma:/, "")); } catch { /* la lecture d'hier suit */ }
     const { erreichbarkeitLesen } = await import("../notifications/erreichbarkeit.js"); const d = await erreichbarkeitLesen(); return d && d.aktiv > 0 && Array.isArray(d.ohne_konto) ? d.ohne_konto.map((x) => txt(x && x.ma)) : null; },
@@ -241,12 +299,13 @@ const STANDARD_LESEN = Object.freeze({ ...LESEN_MEHR, ...LESEN_DRITTE,
 /** AUS : `tueren` lui-même. Chaque porte est l'écriture que l'écran du module fait déjà. */
 export function mitBueroTueren(tueren) {
   if (!tueren || typeof tueren !== "object" || !kontoHandelnAn()) return tueren;
+  tueren = { ...tueren, ...personalTueren() };
   const anf = async () => (await import("../anforderungen/anforderungen.js")).anforderungenRepository;
   const lnR = async () => (await import("../ln/anfrageRepository.js")).lnAnfrageRepository;
   const koord = async () => (await import("../koordination/repository.js")).koordinationRepository;
   const fuhr = async () => (await import("../fuhrpark/repository.js")).fuhrparkRepository;
   return {
-    ...tueren, ...mehrTueren(), ...dritteTueren(),
+    ...tueren, ...mehrTueren(), ...dritteTueren(), ...hausTueren(tueren), ...projektTueren(tueren), ...geldTueren(tueren), ...ressourcenTueren(), ...(tueren && tueren.maKern ? maTueren(tueren.maKern) : {}),
     [BUERO_TUER.BITTEN]: async ({ bitten: l = [] } = {}) => {
       const { bittenSenden } = await import("../planenSmart/gemeinsam/bitte.js"); const repo = await anf(); const neu = [];
       const r = await bittenSenden(l, async (a) => { const x = await repo.stellen(a); if (!(x && x.neu === false)) neu.push(a.id); return x; });
@@ -303,10 +362,15 @@ export function mitBueroTueren(tueren) {
       const repo = await fuhr(); const d = await repo.uebersicht(); const z = ((d && d.zuordnungen) || []).find((x) => x && x.clientRequestId && x.clientRequestId === (ergebnis && ergebnis.ruf));
       if (!z) return nein("weg", "Dieser Eintrag ist nicht mehr da."); await repo.zuordnungPeriodeLoeschen({ id: z.id, rolle: profil, schreibRechte, grund: RUECKNAHME }); return { ok: true };
     },
-    [BUERO_TUER.PLAN]: async ({ satz, weekTag } = {}) => {
-      const { satzAblegen } = await import("../../lib/planung/satzPost.js");
-      if (typeof tueren.gehZu !== "function" || !satzAblegen(satz)) return nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.");
-      return tueren.gehZu({ view: "plan", ...(weekTag ? { weekTag } : {}) }) === false ? nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.") : { ok: true };
+    // 24.12 (ordre du Chef : « un seul Ja suffit dans Josan ») : `ja` → la phrase part avec le Ja déjà donné ; le Planungsassistent lance le geste par les portes
+    // de l'écran (dupAusfuehren, copyWeek, setP, kastenAngelegt) et rend ce qu'il est devenu. Sans retour (panneau fermé, clé éteinte) : le plan est ouvert, comme hier.
+    [BUERO_TUER.PLAN]: async ({ satz, weekTag, ja = false } = {}) => {
+      const { satzAblegen, planErgebnisAbwarten } = await import("../../lib/planung/satzPost.js");
+      const warten = ja ? planErgebnisAbwarten(tueren.planWarten || 15000) : null;
+      if (typeof tueren.gehZu !== "function" || !satzAblegen(satz, { ja })) return nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.");
+      if (tueren.gehZu({ view: "plan", ...(weekTag ? { weekTag } : {}) }) === false) return nein("ohne_tuer", "Der Plan lässt sich von hier nicht öffnen.");
+      const e = warten ? await warten : null; if (!e) return { ok: true };
+      return e.getan ? { ok: true, dort: true, hinweis: e.text } : nein("plan_offen", e.text || "Der Plan braucht dort noch eine Angabe.");
     },
   };
 }

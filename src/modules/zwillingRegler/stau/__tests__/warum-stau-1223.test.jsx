@@ -58,3 +58,19 @@ describe("la carte", () => {
 it("règles de l'app : pas de select, pas de px", () => {
   for (const f of ["stau.js", "WarumStau.jsx"]) { const s = fs.readFileSync(`src/modules/zwillingRegler/stau/${f}`, "utf8").replace(/\/\/.*$/gm, ""); expect(/<select\b/.test(s)).toBe(false); expect(/\b(?!1px)\d+px\b/.test(s)).toBe(false); }
 });
+
+// JUMEAU-3 · 24.12 (zwilling:ruhe_1224) : la question « Warum geht es nicht weiter? » et sa réponse « Alles geht weiter » se contredisaient.
+describe("Ruhe : rien ne bloque → la réponse est le titre", () => {
+  const leer = { lesen: async () => antwort() }, voll = { lesen: async () => antwort({ ursachen: [u("auftrag_doppelt", 2)] }) };
+  it("clé éteinte : la carte d'hier (la question, puis « Alles geht weiter »)", async () => {
+    const { r } = await bild(leer); expect(r.allesText()).toContain("Warum geht es nicht weiter?"); expect(r.allesText()).toContain("Alles geht weiter");
+  });
+  it("clé allumée, rien ne bloque : plus de question ; « Alles geht weiter », « Kein Punkt hängt fest. », le Stand reste", async () => {
+    karte = { [STAU_SCHALTER]: "an", "zwilling:ruhe_1224": "an" }; const { r } = await bild(leer);
+    const t = r.allesText(); expect(t).not.toContain("Warum geht es nicht weiter?"); expect(t).toContain("Alles geht weiter"); expect(t).toContain("Kein Punkt hängt fest."); expect(t).toContain("Stand 23.12.2026");
+  });
+  it("clé allumée, quelque chose bloque : la question reste, avec ses causes", async () => {
+    karte = { [STAU_SCHALTER]: "an", "zwilling:ruhe_1224": "an" }; const { r } = await bild(voll);
+    expect(r.allesText()).toContain("Warum geht es nicht weiter?"); expect(r.allesText()).toContain("Jeder Punkt zählt einmal."); expect(r.allesText()).not.toContain("Alles geht weiter");
+  });
+});

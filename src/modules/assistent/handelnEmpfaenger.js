@@ -10,7 +10,7 @@
 // ============================================================
 import { kontoHandelnAn, laufIdNeu } from "./handelnKonto.js";
 import { STUFE } from "../../lib/assistent/auftraege.js";
-import { ansichtenVon } from "../../lib/roles.js";
+import { ansichtenVon, darfSchreiben } from "../../lib/roles.js";
 import { isoWeek, isoDay, dayDate, berlinTag, anzeigeTag } from "../../lib/dates.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { tauschPlaetze } from "../../lib/assistent/planTausch.js";
@@ -26,7 +26,7 @@ export const ERINNERT_TUER = "bestaetigungErinnert";
 const ZU_VIELE = 200;
 
 /** « Remind everyone who has not confirmed » : la phrase en allemand, pour le catalogue des ordres. AUS, ou allemand : la phrase elle-même. */
-export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: (((welt && welt.data && welt.data.stammdaten) || {}).mitarbeiter || []).map((m) => m && m.name) }) || {}).satz) || satz;
+export const satzDeutsch = (satz, welt = null) => (kontoHandelnAn() && (satzAufDeutsch(satz, { namen: leuteVon(welt).map((m) => m && m.name) }) || {}).satz) || satz;
 
 // ---- le texte ---------------------------------------------------------------
 /** Le texte de la nouvelle, sans les mots de l'ordre ; `null` si la phrase n'en porte pas. */
@@ -64,13 +64,16 @@ export function personenImSatz(satz, mitarbeiter) {
     }
   }
   for (const w of new Set(rest.trim().split(" ").filter((x) => x.length >= 3))) {
-    const wer = liste.filter((m) => worte(m.name).includes(w));
+    let wer = liste.filter((m) => worte(m.name).includes(w));
+    if (!wer.length && w.length >= 4 && w.endsWith("s")) wer = liste.filter((m) => worte(m.name).includes(w.slice(0, -1)));   // Z0 24.12 : le génitif, « Cleos Ausweis », « Brunos Betrag »
     if (wer.length === 1) dazu(wer[0]); else if (wer.length > 1) mehrdeutig.push(gross(w));
   }
   return { personen: aus, mehrdeutig: [...new Set(mehrdeutig)] };
 }
 
 const wochenVon = (welt) => (welt && welt.data && Array.isArray(welt.data.weeks) ? welt.data.weeks : null);
+/** Les personnes des Stammdaten, telles que le profil les lit (liste vide : rien n'est deviné). */
+export function leuteVon(welt) { const sd = welt && welt.data && welt.data.stammdaten; return sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : []; }
 const kwVon = (w) => { const d = dayDate(w && w.monday, 0); return d ? isoWeek(d) : null; };
 /** La semaine visée : la KW dite, sinon celle du jour. Deux années possibles : la plus proche d'aujourd'hui. */
 export function wocheFinden(welt, zeit, jetzt = new Date()) {
@@ -146,7 +149,7 @@ function planBefehl(befehl, satz, welt, jetzt) {
   }
   if (was !== "tausche") return befehl;
   const sd = welt && welt.data && welt.data.stammdaten;
-  const { personen, mehrdeutig } = personenImSatz(satz, sd && sd.mitarbeiter);
+  const { personen, mehrdeutig } = personenImSatz(satz, leuteVon(welt));
   const titel = "Im Plan tauschen"; const iso = tagIso(befehl.lesart && befehl.lesart.zeit, welt, jetzt);
   const fehlt = [...(personen.length !== 2 || mehrdeutig.length ? ["tausch_namen"] : []), ...(!iso ? ["zeit"] : [])];
   if (fehlt.length) return { ...befehl, auftrag: null, titel, fehlt };
@@ -188,7 +191,12 @@ export async function empfaengerLesen(befehl, opt = {}) {
 async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = null, jetzt = new Date(), lesen = unbestaetigtLesen } = {}) {
   const g = befehl && befehl.gruppe;
   if (!g) return befehl;
-  if (g.art === GRUPPE.TAUSCH) return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  if (g.art === GRUPPE.TAUSCH) {
+    // Un profil qui n'écrit pas dans le plan l'apprend avant le « Ja » (avant : le « Ja » s'offrait, puis « Der Server hat nicht geantwortet »).
+    const darfPlan = !(kontext && kontext.drole) || (() => { try { return darfSchreiben("plan", kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } })();
+    if (!darfPlan) return { ...befehl, blockiert: true, entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] };
+    return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
+  }
   const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");
   const halt = (text, zeilen = []) => ({ ...befehl, blockiert: true, entwurf: { art: "nachfassen", zeilen: [...zeilen, ...(g.text ? [["Text", g.text]] : [])] }, pruefungen: [...autonomie, nein(text)] });
   const menue = (() => { try { return ansichtenVon(kontext && kontext.drole) || []; } catch { return []; } })();
@@ -219,7 +227,7 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
     if (!t.length) return halt("An diesem Tag ist dort niemand eingeplant.", zeilen);
     leute = t;
   } else {
-    const r = personenImSatz(g.satz, welt && welt.data && welt.data.stammdaten && welt.data.stammdaten.mitarbeiter);
+    const r = personenImSatz(g.satz, leuteVon(welt));
     leute = r.personen; mehr.push(...r.mehrdeutig);
     if (!leute.length && !mehr.length && txt(l.person)) leute = [{ name: txt(l.person), maId: "" }];
   }
@@ -243,14 +251,16 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
   const titel = erinnern ? "Erinnerung" : wer ? `Nachricht von ${wer}` : "Nachricht";
   const lauf = laufIdNeu();   // la clé de la cloche : ce brouillon et cette personne
   const schritte = ziel.map((p) => ({ porte: "sende", args: { id: `josan-nachricht:${lauf}:${p.an}`, an: p.an, anName: p.name, typ: erinnern ? "erinnerung" : "mitteilung", titel, text, betreff: text }, text: `Senden an ${p.name}` }));
-  if (g.art === GRUPPE.UNBESTAETIGT && ziel.length) schritte.push({ porte: ERINNERT_TUER, args: { woche: woche.tag, namen: ziel.map((p) => p.name) }, text: "Die Erinnerung bei den Bestätigungen vermerken" });
+  // La note « erinnert » s'écrit dans les Bestätigungen : seulement pour un profil qui y écrit (sinon la relance part, sans étape refusée après coup).
+  const vermerken = g.art === GRUPPE.UNBESTAETIGT && (() => { try { return darfSchreiben("bestaetigung", kontext && kontext.drole, (kontext && kontext.schreibRechte) || undefined); } catch { return false; } })();
+  if (vermerken && ziel.length) schritte.push({ porte: ERINNERT_TUER, args: { woche: woche.tag, namen: ziel.map((p) => p.name) }, text: "Die Erinnerung bei den Bestätigungen vermerken" });
   return {
     ...befehl, blockiert: pruefungen.some((p) => p.stand === "verweigert"),
     entwurf: { art: "nachfassen", zeilen: [...zeilen, [ziel.length === 1 ? "An" : `An (${ziel.length})`, ziel.map((p) => p.name).join(", ")], ["Text", text]] },
     pruefungen: [...autonomie, ...pruefungen],
     auftrag: { ...befehl.auftrag, stufe: STUFE.AUSFUEHREN, schritte,
       vorschau: [ziel.length === 1 ? `Eine Nachricht an ${ziel[0].name} senden` : `Je eine Nachricht an ${ziel.length} Personen senden`,
-        ...(g.art === GRUPPE.UNBESTAETIGT ? ["Die Erinnerung bei den Bestätigungen vermerken"] : []), "Den Vorgang im Verlauf eintragen"] },
+        ...(vermerken ? ["Die Erinnerung bei den Bestätigungen vermerken"] : []), "Den Vorgang im Verlauf eintragen"] },
   };
 }
 

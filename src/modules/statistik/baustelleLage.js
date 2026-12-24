@@ -3,7 +3,7 @@
 // neu gerechnet. Dazu ein Fall, den nur diese Seite braucht : warum sie im Minus ist (größter Kostenposten).
 // Schlüssel read_from["controlling:info_standard_1223"], derselbe wie dort ; AUS = die Seite wie bisher.
 import { clean, euro, prozent } from "../../lib/format.js";
-import { wirtschaftLageOderNull } from "./wirtschaftLage.js";
+import { seitMinus, wirtschaftLageOderNull } from "./wirtschaftLage.js";
 
 const POSTEN = [["lohn", "Lohn"], ["kraftstoff", "Kraftstoff"], ["material", "Material"], ["unterkunft", "Unterkunft"], ["sonstige", "Sonstige"], ["pauschalUmlage", "Pauschal-Umlage"]];
 /** Wohin der Knopf führt : eine Stelle weiter unten auf derselben Seite. */
@@ -24,7 +24,7 @@ export function baustelleLage({ zeile, forderung = 0, lohnUnbekannt = false, zei
     const teile = POSTEN.map(([k, name]) => ({ name, betrag: +zeile[k] || 0 })).filter((x) => x.betrag > 0 && !(lohnUnbekannt && x.name === "Lohn")).sort((a, b) => b.betrag - a.betrag);
     const groesster = teile[0], anteil = (b) => { const p = Math.round((b / zeile.kosten) * 1000) / 10; return p > 0 ? prozent(p) : "unter 0,1 %"; };
     faelle.unshift({ typ: "minus", gruppe: "geld", betrag: Math.abs(zeile.gewinn), was: `Im Minus: ${euro(zeile.gewinn)}${ohne}`,
-      seit: `im Zeitraum ${zeitraum}; der erste Tag im Minus wird nicht gemessen`,
+      seit: seitMinus([zeile], zeitraum),
       warum: groesster ? `Größter Posten ist ${groesster.name}: ${euro(groesster.betrag)}, das sind ${anteil(groesster.betrag)} der Kosten${ohne}.` : "Die Kosten sind nicht nach Posten aufgeteilt.",
       folge: "Es bleibt dabei, wenn kein weiterer Erlös dazukommt",
       tun: { wort: "Ursachen ansehen", baustelle: ZIEL_LUECKE }, dran: "Statistik, Geschäftsführung", woher: "aus Erlös minus Kosten, mit den geplanten Schichten",

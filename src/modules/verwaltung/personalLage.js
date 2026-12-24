@@ -271,7 +271,7 @@ export function schulungLage({ schulungen = [], unterweisung = [], mitarbeiter =
     was: "Eingeplant, aber keine einzige Schulung oder Unterweisung eingetragen", wen: n1(ohne.length, "Kollege", "Kollegen"),
     seit: `die erste Schicht ist ${iso(ohne.map((z) => z.datum).sort()[0]) === heute ? "heute" : `am ${tagKurz(ohne.map((z) => z.datum).sort()[0])}`}`,
     warum: "Weder eine eigene noch eine Gruppenschulung steht in der App", folge: "Bei einer Kontrolle fehlt der Beleg, dass sie unterwiesen sind",
-    woher: "aus den Schulungen und dem Wochenplan. Welche Themen Pflicht sind, ist nicht hinterlegt", liste: ohne.map((z) => [z.wer, `erste Schicht ${z.tag}`].filter(Boolean).join(" · ")), listeText: "Kollegen",
+    woher: "aus den Schulungen und dem Wochenplan. Eine Liste der Pflicht-Themen ist nicht eingetragen", liste: ohne.map((z) => [z.wer, `erste Schicht ${z.tag}`].filter(Boolean).join(" · ")), listeText: "Kollegen",
     tun: { art: "schulung", text: "Schulung eintragen", dran: "Verwaltung" } });
   const satz = `${jetzt.length ? `Heute ${jetzt.length === 1 ? "läuft eine Schulung" : `laufen ${jetzt.length} Schulungen`}` : "Heute läuft keine Schulung"}, ${kommt.length ? `${n1(kommt.length, "weitere kommt", "weitere kommen")} noch` : "geplant ist keine weitere"}${faelle.length ? "." : ". Keine Schicht liegt in einer Schulung."}`;
   return { satz, faelle: ordnen(faelle) };

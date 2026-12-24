@@ -7,15 +7,15 @@ import { dispoProfile, siehtBueroPersonal } from "../../../../../modules/lohn/bu
 import { gehoertZuProjekt } from "../../../../../modules/projekte/logic.js";
 import { baustellenAdresse } from "../../../../baustellen-adresse.js";
 import { bestaetigteFunktionen } from "../../../../funktionsliste.js";
-import { vertragVon } from "../../../../vertrag.js";
+import { ficheLueckenListe } from "../../../../../modules/stammdaten/ficheLuecken.js"; import { vertragVon } from "../../../../vertrag.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { abwesenheitsListe } from "../../../../../modules/abwesenheit/logic.js";
 import { funktionsLabel, funktionsCode } from "../../../../funktionen.js";
 import { gleicherName } from "../../../../format.js";
 import { teile } from "../erkennen.js";
 import { namensForm, nichtGefunden } from "../personFrage.js";
-import { mehrAls } from "./einsatz.js";
-import { satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne } from "../werkzeug.js";
+import { mehrAls } from "./einsatz.js"; import { freieNachweise } from "./nachweise1224.js";
+import { satz, zahlWort, zeitraum, stunden, beruehrt, uhr, tagWort, istPerson, istOrt, schichtenIn, datum, monatWort, plusTage, txt, liste, lebt, einmal, euro, aktive, rueckfrage, spanne, leerImFeld } from "../werkzeug.js";
 
 const PLAN = { view: "plan" }, STAMM = { view: "stamm" }, MAT = { view: "material" }, VER = { view: "matverfolgung" }, UK = { view: "unterkunft" }, PRO = { view: "projekte" }, DOK = { view: "dokumente" };
 const klein = (s) => txt(s).toLowerCase();
@@ -49,10 +49,17 @@ const FUNKTIONSWORT = [["100", /^(si|sipos?|sicherungsposten)$/], ["150", /^(sa|
 /** 5, 10, 15 … Jahre im Betrieb : im gesagten Zeitraum, sonst in den nächsten 90 Tagen. */
 function jubilaeum(x) {
   const jahr = x.heute.slice(0, 4), z = /diese[sm] jahr/.test(x.f.text) ? { von: `${jahr}-01-01`, bis: `${jahr}-12-31`, wort: `Im Jahr ${jahr}` } : x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 90), wort: "In den nächsten 90 Tagen" }, da = aktive(x), ohne = da.filter((m) => !datum(m.eintritt)).length, l = [];
-  if (ohne === da.length) return { gemessen: false, kopf: "Jubiläen: nicht gelesen.", zeilen: [], ziel: STAMM, grenze: "Bei niemandem ist der Eintritt eingetragen." };
+  if (ohne === da.length) return leerImFeld("Jubiläen kann ich nicht nennen: Bei niemandem ist der Eintritt eingetragen.", STAMM);
   for (const m of da) if (datum(m.eintritt)) for (const j of einmal([z.von.slice(0, 4), z.bis.slice(0, 4)])) { const n = +j - +txt(m.eintritt).slice(0, 4), iso = `${j}-${txt(m.eintritt).slice(5, 10)}`; if (n > 0 && n % 5 === 0 && iso >= z.von && iso <= z.bis) l.push({ iso, n, name: txt(m.name) }); }
   l.sort((a, b) => a.iso.localeCompare(b.iso) || a.name.localeCompare(b.name));
   return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} ein Jubiläum.`, l.map((e) => ({ text: `${e.name}: ${e.n} Jahre am ${datum(e.iso)}`, ziel: STAMM })), { ziel: STAMM, max: 20, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} fehlt der Eintritt.` } : {}) });
+}
+
+/** Wo Pflichtangaben in der Akte fehlen : dieselbe Regel wie der Hinweis in den Stammdaten (ficheLuecken.js). */
+function akteLuecken(x) {
+  const v = x.q.verwaltung, mitFunktion = !!(v && v.maFunktionen), r = ficheLueckenListe({ mitarbeiter: aktive(x).filter((m) => istPerson(x, m.name, m.id)) }, mitFunktion ? v.maFunktionen : null, x.heute);
+  const l = r.liste.map((e) => ({ ...e, fehlt: mitFunktion ? e.fehlt : e.fehlt.filter((f) => f !== "Funktion") })).filter((e) => e.fehlt.length).sort((a, b) => b.fehlt.length - a.fehlt.length || a.name.localeCompare(b.name));
+  return satz(l.length ? `Bei ${zahlWort(l.length, "Person", "Personen")} von ${r.aktiv} fehlen Pflichtangaben in der Akte.` : `Bei allen ${r.aktiv} aktiven Mitarbeitern sind die Pflichtangaben eingetragen.`, l.map((e) => ({ text: `${e.name}: es fehlt ${e.fehlt.map((f) => (f === "DATEV-PNr." ? "die DATEV-Personalnummer" : f === "Eintritt" ? "der Eintritt" : "die Funktion")).join(", ")}`, ziel: STAMM })), { ziel: STAMM, max: 30, grenze: `Pflichtangaben sind ${mitFunktion ? "Funktion, " : ""}DATEV-Personalnummer und Eintritt.${mitFunktion ? "" : " Die Funktion ist hier nicht mitgeprüft."} Fehlende Nachweise sage ich dir, wenn du fragst: „Wer ist nicht planbar?“` });
 }
 
 export const ALLTAG = {
@@ -112,8 +119,9 @@ export const ALLTAG = {
     },
   },
   "pers-f15": {
-    titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"],
+    titel: "Angaben zu einer Person", quelle: "Stammdaten", ansicht: "stamm", braucht: ["stammdaten"], gern: ["verwaltung"],
     leser(x) {
+      if (/akteluecken/.test(x.f.text)) return akteLuecken(x);
       if (!x.f.person && (x.f.zuletzt || x.f.zuerst) && /eintritt/.test(x.f.text)) {
         const da = aktive(x), l = da.map((m) => ({ n: txt(m.name), d: txt(m.eintritt).slice(0, 10) })).filter((e) => datum(e.d) && e.d <= x.heute).sort((a, b) => (x.f.zuletzt ? b.d.localeCompare(a.d) : a.d.localeCompare(b.d)) || a.n.localeCompare(b.n)), ohne = da.length - l.length, grenze = ohne ? `Bei ${zahlWort(ohne, "Person", "Personen")} ist kein Eintritt bis heute eingetragen.` : "";
         if (!l.length) return satz("Es ist kein Eintritt eingetragen.", [], { ziel: STAMM });
@@ -124,7 +132,7 @@ export const ALLTAG = {
       const m = aktive(x).find((p) => gleicherName(p.name, x.f.person)); if (!m) return satz(`${x.f.person} steht nicht bei den aktiven Mitarbeitern.`, [], { ziel: STAMM });
       if (/personalnummer/.test(x.f.text)) return satz(txt(m.personalnr) ? `${txt(m.name)}: Personalnummer ${txt(m.personalnr)}.` : `${txt(m.name)}: Es ist keine Personalnummer eingetragen.`, [], { ziel: STAMM });
       if (/geburtstag/i.test(x.f.text)) { const g = datum(m.geburtstag); return satz(g ? `${txt(m.name)} hat am ${g.slice(0, 6)} Geburtstag.` : `${txt(m.name)}: Es ist kein Geburtstag eingetragen.`, [], { ziel: STAMM }); }
-      if (/vertrag/i.test(x.f.text)) { const v = vertragVon(m), wort = txt(v && v.label) || txt(m.vertrag); return satz(wort ? `${txt(m.name)}: ${wort}.` : `${txt(m.name)}: Es ist kein Vertrag eingetragen.`, [], { ziel: STAMM }); }
+      if (/vertrag/i.test(x.f.text)) { const v = vertragVon(m), wort = txt(v && v.label) || txt(m.vertrag); return satz(wort ? `${txt(m.name)}: ${wort}.` : `${txt(m.name)}: Es ist kein Vertrag eingetragen.`, [], { ziel: STAMM, ...(/vertrag da/.test(x.f.text) ? { grenze: "Das ist die eingetragene Art des Vertrags. Ob ein Vertrag unterschrieben ist, führt die App nicht." } : {}) }); }
       const e = datum(m.eintritt); return satz(!e ? `${txt(m.name)}: Es ist kein Eintritt eingetragen.` : txt(m.eintritt).slice(0, 10) > x.heute ? `${txt(m.name)} fängt am ${e} bei uns an.` : `${txt(m.name)} ist seit ${e} bei uns.`, [], { ziel: STAMM });
     },
   },
@@ -133,7 +141,7 @@ export const ALLTAG = {
     leser(x) {
       const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: plusTage(x.heute, 30), wort: "In den nächsten 30 Tagen" }, da = aktive(x), ohne = da.filter((m) => !datum(m.geburtstag)).length, l = [];
       for (const m of da) if (datum(m.geburtstag)) for (const j of einmal([z.von.slice(0, 4), z.bis.slice(0, 4)])) { const iso = `${j}-${txt(m.geburtstag).slice(5, 10)}`; if (iso >= z.von && iso <= z.bis) l.push({ iso, n: txt(m.name) }); }
-      if (ohne === da.length) return { gemessen: false, kopf: "Geburtstage: nicht gelesen.", zeilen: [], ziel: STAMM, grenze: "Bei niemandem ist ein Geburtstag eingetragen." };
+      if (ohne === da.length) return leerImFeld("Geburtstage kann ich nicht nennen: Bei niemandem ist einer eingetragen.", STAMM);
       l.sort((a, b) => a.iso.localeCompare(b.iso) || a.n.localeCompare(b.n));
       return satz(`${z.wort}: ${l.length ? zahlWort(l.length, "Person hat", "Personen haben") : "Niemand hat"} Geburtstag.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${e.n}`, ziel: STAMM })), { ziel: STAMM, max: 20, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Person", "Personen")} ist kein Geburtstag eingetragen.` } : {}) });
     },
@@ -171,7 +179,7 @@ export const ALLTAG = {
     },
   },
   "pers-f12": {
-    titel: "Wer hat diesen Nachweis", quelle: "Verwaltung (Nachweise und Schulungen)", ansicht: "dokumente", braucht: ["verwaltung", "stammdaten"],
+    titel: "Wer hat diesen Nachweis", quelle: "Verwaltung (Nachweise und Schulungen), dazu die selbst eingetragenen", ansicht: "dokumente", braucht: ["verwaltung", "stammdaten"], gern: ["qualis"],
     leser(x) {
       const v = x.q.verwaltung, ohneWort = (w) => !["ohne", "wer", "hat", "schein", "nachweis", "einen", "eine", "den", "die", "gultigen", "gultige", "kurs", "lehrgang", "zertifikat", "ersthelfer"].includes(w);
       const roh = teile(x.f.text.replace(/\s*(?:von )?〔[^〕]*〕/g, "").replace(/ersthelfer/gi, "Erste Hilfe")).filter(ohneWort).map((w) => w.replace(/(schein|nachweis|kurs|lehrgang|zertifikat)$/, "")).filter(Boolean);
@@ -180,8 +188,10 @@ export const ALLTAG = {
       for (const d of liste(v.maDokumente)) if (lebt(d) && ids.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)) merke(txt(d.mitarbeiterId), txt(d.ablaufAm).slice(0, 10));
       const S = liste(v.schulungen).filter((s) => lebt(s) && passt(s.thema));
       for (const s of S) if (ids.has(txt(s.mitarbeiterId)) && txt(s.bisDatum || s.bis || s.datum).slice(0, 10) <= x.heute) merke(txt(s.mitarbeiterId), txt(s.ablaufAm).slice(0, 10));
-      if (!typen.length && !S.length) return rueckfrage("Diesen Nachweis finde ich nicht. Welchen meinst du?", einmal(T.map((t) => t.name)));
-      const wort = typen.length ? txt(typen[0].name) : txt(S[0].thema), name = (id) => txt(da.find((m) => txt(m.id) === id).name), alle = [...je].map(([id, bis]) => ({ n: name(id), bis })).sort((a, b) => a.n.localeCompare(b.n)), gut = alle.filter((e) => !e.bis || e.bis >= x.heute), weg = alle.filter((e) => e.bis && e.bis < x.heute);
+      const frei = freieNachweise(x).filter((n) => passt(n.name)); for (const n of frei) if (ids.has(n.maId)) merke(n.maId, n.bis);
+      if (!typen.length && !S.length && !frei.length && /ausweis|pass\b|aufenthaltstitel|arbeitserlaubnis/i.test(x.f.text)) { const was = `${roh.join(" ").replace(/^./, (c) => c.toUpperCase())}`; return leerImFeld(`„${was}“ ist in der Verwaltung nicht als Nachweis angelegt. Deshalb kann ich nicht sagen, wer ihn abgegeben hat.`, DOK); }
+      if (!typen.length && !S.length && !frei.length) return rueckfrage("Diesen Nachweis finde ich nicht. Welchen meinst du?", einmal(T.map((t) => t.name)));
+      const wort = typen.length ? txt(typen[0].name) : S.length ? txt(S[0].thema) : frei[0].name, name = (id) => txt(da.find((m) => txt(m.id) === id).name), alle = [...je].map(([id, bis]) => ({ n: name(id), bis })).sort((a, b) => a.n.localeCompare(b.n)), gut = alle.filter((e) => !e.bis || e.bis >= x.heute), weg = alle.filter((e) => e.bis && e.bis < x.heute);
       if (x.f.person) { const e = alle[0]; return satz(!da.length ? `${x.f.person} steht nicht bei den aktiven Mitarbeitern.` : `${x.f.person}: ${wort} ${!e ? "ist nicht eingetragen" : weg.length ? `ist am ${datum(e.bis)} abgelaufen` : e.bis ? `gilt bis ${datum(e.bis)}` : "ist eingetragen, ohne Ablaufdatum"}.`, [], { ziel: DOK }); }
       if (/^ohne\b/.test(x.f.text)) { const kein = da.filter((m) => !gut.some((g) => g.n === txt(m.name))); return satz(`${wort}: ${zahlWort(kein.length, "Person hat", "Personen haben")} keinen gültigen Eintrag.`, kein.map((m) => ({ text: `${txt(m.name)}${weg.some((w) => w.n === txt(m.name)) ? `: abgelaufen am ${datum(weg.find((w) => w.n === txt(m.name)).bis)}` : ""}`, ziel: DOK })), { ziel: DOK, max: 30, grenze: "Nicht jede Person braucht diesen Nachweis." }); }
       return satz(`${wort}: ${gut.length ? zahlWort(gut.length, "Person hat", "Personen haben") : "Niemand hat"} einen gültigen Eintrag${weg.length ? `, ${weg.length} ${weg.length === 1 ? "ist" : "sind"} abgelaufen` : ""}.`,

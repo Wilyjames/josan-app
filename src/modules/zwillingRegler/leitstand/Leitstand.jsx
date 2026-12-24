@@ -258,9 +258,9 @@ export function LeitstandAnsicht({ daten, faelle = [], heute, jetzt = new Date()
             <>
               <h4>{tt("Soll")}</h4>
               <p>{pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}{q2An() ? <span data-zwilling="zwilling.leitstand.soll-datum"> · {sollDatumText(sollDatum(selSoll, { zeilen: daten && daten.historie ? daten.historie.zeilen : [], nr: sel.nr }), tt)}</span> : null}
-                {selSoll.erreichbar != null ? ` · ${tt("erreichbar")}: ${pz(selSoll.erreichbar)}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</p>
-              {selSoll.nieErreicht ? <p className="zlv-hinweis">{tt("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</p> : null}{q2An() && selSoll.nieErreicht ? <p className="zlv-hinweis" data-zwilling="zwilling.leitstand.hauptursache">{hauptursacheText(hauptursache(selSoll, verl), { fmt, tt })}</p> : null}
-              {selSoll.vorschlag != null ? <p className="zlv-hinweis" data-ton="info">{tt("Vier Wochen gehalten — Vorschlag: enger stellen auf")} {pz(selSoll.vorschlag)}.</p> : null}
+                {selSoll.erreichbar != null ? ` · ${tt("erreichbar")}: ${pz(selSoll.erreichbar)}${selSoll.wochen >= 2 && selSoll.wochen < 4 ? ` (${tt("aus")} ${selSoll.wochen} ${tt("Wochen")})` : ""}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</p>
+              {selSoll.nieErreicht ? <p className="zlv-hinweis">{tt(selSoll.wochen >= 2 && selSoll.wochen < 8 ? `In den letzten ${selSoll.wochen} Wochen nie erreicht — Soll prüfen oder die Ursache beheben.` : "In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</p> : null}{q2An() && selSoll.nieErreicht ? <p className="zlv-hinweis" data-zwilling="zwilling.leitstand.hauptursache">{hauptursacheText(hauptursache(selSoll, verl), { fmt, tt })}</p> : null}
+              {selSoll.vorschlag != null ? <p className="zlv-hinweis" data-ton="info">{tt(`${["", "", "Zwei", "Drei"][selSoll.gehaltenWochen] || "Vier"} Wochen gehalten — Vorschlag: enger stellen auf`)} {pz(selSoll.vorschlag)}.</p> : null}
               {darf ? (
                 <div className="zlv-reihe">
                   {selSoll.vorschlag != null ? <button type="button" className="zlv-knopf" data-geste="soll-enger" disabled={laeuft || !selSoll.messbar} title={!selSoll.messbar ? tt("Dieses Glied wird noch nicht gemessen.") : undefined} onClick={() => geste(`glied:${sel.nr}`, "ersetzen", selSoll.vorschlag)}>{tt("Vorschlag übernehmen")}</button> : null}

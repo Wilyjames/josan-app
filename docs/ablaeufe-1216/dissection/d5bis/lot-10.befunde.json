@@ -7,15 +7,15 @@
       "ereignis": {
         "art": "db_schreiben",
         "text_de": "Freigegebener Tankbeleg liegt in der Warteschlange kraftstoff_lexoffice_belege (vom Cron */5 über kraftstoff_lexoffice_holen abgeholt)",
-        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
       },
       "erkennung": {
-        "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:105",
+        "heute": "pg_cron kraftstoff-lexoffice */5 -> pg_net -> Deno.serve supabase/functions/lexoffice-tankbeleg/index.ts:207",
         "fehlt_de": "Kein Zwilling-Signal bei Erfolg/Fehler: Ergebnis landet nur in kraftstoff_lexoffice_ergebnis; keine Glocke bei Klasse schluessel (401/403) in diesem Code."
       },
       "signal": {
         "name": "kraftstoff_lexoffice_holen (Warteschlange)",
-        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:222"
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:325"
       },
       "schritte": [
         {
@@ -28,7 +28,7 @@
           "auch": [
             "Nutzer mit kraftstoff.bearbeiten/sonder.vollzugriff (Aktion pruefen, serverseitig über kraftstoff_lexoffice_streng_auftrag)"
           ],
-          "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:87",
+          "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:188",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -47,7 +47,7 @@
           "regler": {
             "wo": "keiner",
             "ebene": "global",
-            "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:149"
+            "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:252"
           },
           "schutz": "lexoffice_streng_schon_da"
         },
@@ -59,7 +59,7 @@
           "schreibt": "Lexware POST /v1/vouchers + /files; RPC kraftstoff_lexoffice_ergebnis",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:112",
+          "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:214",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -85,7 +85,7 @@
       ],
       "endSignal": {
         "name": "kraftstoff_lexoffice_ergebnis (gesendet|trocken|fehler|bereits_in_lexoffice)",
-        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:249"
+        "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352"
       },
       "weiter": [],
       "weiter_soll": [
@@ -112,28 +112,28 @@
       "ereignis": {
         "art": "frist_cron",
         "text_de": "Termin des Versandplans (wöchentlich/täglich) eines Büro-Projekts ist erreicht; Tic über pg_cron ln-mail (aktion faellig)",
-        "beleg": "supabase/functions/ln-mail/index.ts:521"
+        "beleg": "supabase/functions/ln-mail/index.ts:583"
       },
       "erkennung": {
-        "heute": "faellig() supabase/functions/ln-mail/index.ts:287 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:498)",
+        "heute": "faellig() supabase/functions/ln-mail/index.ts:345 (Cron ln-mail, Dienstschlüssel supabase/functions/ln-mail/index.ts:558)",
         "fehlt_de": null
       },
       "signal": {
         "name": "aktion faellig",
-        "beleg": "supabase/functions/ln-mail/index.ts:521"
+        "beleg": "supabase/functions/ln-mail/index.ts:583"
       },
       "schritte": [
         {
           "nr": 1,
           "geste": "ln.mailVersenden",
           "titel_de": "Offene freigegebene LN der Periode senden (Termin oder Nachtrag)",
-          "beleg": "supabase/functions/ln-mail/index.ts:348",
+          "beleg": "supabase/functions/ln-mail/index.ts:406",
           "schreibt": "RPC ln_mail_versand_beginnen, ln_mail_versand_ergebnis, ln_mail_verlauf_eintragen; Microsoft Graph sendMail",
           "profil": "system",
           "auch": [
             "sonder.ln_mail_senden (aktion senden/erneut)"
           ],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:511",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:573",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -146,13 +146,13 @@
             "1": null,
             "2": null,
             "3": null,
-            "4": "supabase/functions/ln-mail/index.ts:349",
+            "4": "supabase/functions/ln-mail/index.ts:407",
             "5": null
           },
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/ln-mail/index.ts:518"
+            "beleg": "supabase/functions/ln-mail/index.ts:580"
           },
           "schutz": "ln_goldregel_freigabe"
         },
@@ -160,11 +160,11 @@
           "nr": 2,
           "geste": "ln.versandNachholenGlocke",
           "titel_de": "Verpasster Termin älter als eine Periode: nur Glocke « LN-Versand nachholen? »",
-          "beleg": "supabase/functions/ln-mail/index.ts:338",
+          "beleg": "supabase/functions/ln-mail/index.ts:396",
           "schreibt": "RPC ln_mail_glocke (art nachholen), ln_mail_termin_markieren verpasst",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:498",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:558",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -175,7 +175,7 @@
           },
           "ausfuehrung": {
             "1": null,
-            "2": "supabase/functions/ln-mail/index.ts:339",
+            "2": "supabase/functions/ln-mail/index.ts:397",
             "3": null,
             "4": null,
             "5": null
@@ -191,11 +191,11 @@
           "nr": 3,
           "geste": "ln.unterschriftErinnern",
           "titel_de": "Erinnerung « Unterschrift Bauüberwacher fehlt » nach N Werktagen",
-          "beleg": "supabase/functions/ln-mail/index.ts:392",
+          "beleg": "supabase/functions/ln-mail/index.ts:450",
           "schreibt": "RPC ln_mail_glocke (art erinnerung)",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:498",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:558",
           "schirm": null,
           "stufen": {
             "1": "Informiert das LN-Management per Glocke; kein automatischer Erneut-Versand",
@@ -205,7 +205,7 @@
             "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
           },
           "ausfuehrung": {
-            "1": "supabase/functions/ln-mail/index.ts:393",
+            "1": "supabase/functions/ln-mail/index.ts:451",
             "2": null,
             "3": null,
             "4": null,
@@ -222,13 +222,13 @@
           "nr": 4,
           "geste": "ln.eingangAblegen",
           "titel_de": "Rückläufe (PDF) aus den Absender-Postfächern lesen und Zuordnung vorschlagen",
-          "beleg": "supabase/functions/ln-mail/index.ts:403",
+          "beleg": "supabase/functions/ln-mail/index.ts:461",
           "schreibt": "RPC ln_mail_eingang_ablegen, ln_mail_eingang_seit",
           "profil": "system",
           "auch": [
             "sonder.ln_mail_senden (aktion eingang)"
           ],
-          "rechtZeile": "supabase/functions/ln-mail/index.ts:511",
+          "rechtZeile": "supabase/functions/ln-mail/index.ts:573",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -239,7 +239,7 @@
           },
           "ausfuehrung": {
             "1": null,
-            "2": "supabase/functions/ln-mail/index.ts:447",
+            "2": "supabase/functions/ln-mail/index.ts:505",
             "3": null,
             "4": null,
             "5": null
@@ -247,14 +247,14 @@
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/ln-mail/index.ts:518"
+            "beleg": "supabase/functions/ln-mail/index.ts:580"
           },
           "schutz": null
         }
       ],
       "endSignal": {
         "name": "ln_mail_versand.status gesendet / ln_mail_eingang",
-        "beleg": "supabase/functions/ln-mail/index.ts:187"
+        "beleg": "supabase/functions/ln-mail/index.ts:245"
       },
       "weiter": [],
       "weiter_soll": [
@@ -275,26 +275,26 @@
       "ereignis": {
         "art": "frist_cron",
         "text_de": "Tic alle 15 Minuten (tagesbericht_netz_ticken -> Edge netz-vorschlaege)",
-        "beleg": "supabase/functions/netz-vorschlaege/index.ts:42"
+        "beleg": "supabase/functions/netz-vorschlaege/index.ts:80"
       },
       "erkennung": {
-        "heute": "tagesbericht_netz_lage + tagesbericht_netz_ereignisse_<gruppe> supabase/functions/netz-vorschlaege/index.ts:52",
+        "heute": "tagesbericht_netz_lage + tagesbericht_netz_ereignisse_<gruppe> supabase/functions/netz-vorschlaege/index.ts:90",
         "fehlt_de": null
       },
       "signal": {
         "name": "tagesbericht_netz_lage",
-        "beleg": "supabase/functions/netz-vorschlaege/index.ts:52"
+        "beleg": "supabase/functions/netz-vorschlaege/index.ts:90"
       },
       "schritte": [
         {
           "nr": 1,
           "geste": "netz.vorschlaegeSchreiben",
           "titel_de": "Vorschläge berechnen (netzLauf mit Draht-Katalog) und schreiben",
-          "beleg": "supabase/functions/netz-vorschlaege/index.ts:100",
+          "beleg": "supabase/functions/netz-vorschlaege/index.ts:138",
           "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:46",
+          "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:84",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -305,7 +305,7 @@
           },
           "ausfuehrung": {
             "1": null,
-            "2": "supabase/functions/netz-vorschlaege/index.ts:101",
+            "2": "supabase/functions/netz-vorschlaege/index.ts:139",
             "3": null,
             "4": null,
             "5": null
@@ -313,14 +313,14 @@
           "regler": {
             "wo": "netzSteuerung",
             "ebene": "global",
-            "beleg": "supabase/functions/netz-vorschlaege/index.ts:100"
+            "beleg": "supabase/functions/netz-vorschlaege/index.ts:138"
           },
           "schutz": null
         }
       ],
       "endSignal": {
         "name": "tagesbericht_netz_vorschlaege",
-        "beleg": "supabase/functions/netz-vorschlaege/index.ts:101"
+        "beleg": "supabase/functions/netz-vorschlaege/index.ts:139"
       },
       "weiter": [],
       "weiter_soll": [
@@ -341,28 +341,28 @@
       "ereignis": {
         "art": "app_eingabe",
         "text_de": "App ruft Edge notify mit an/titel/typ (oder Server schreibt notifications direkt); push-dispatch holt fällige Zeilen",
-        "beleg": "supabase/functions/notify/index.ts:278"
+        "beleg": "supabase/functions/notify/index.ts:317"
       },
       "erkennung": {
-        "heute": "notify behandeln supabase/functions/notify/index.ts:278; push-uhr Cron jede Minute supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
+        "heute": "notify behandeln supabase/functions/notify/index.ts:317; push-uhr Cron jede Minute supabase/migrations/20260925090100_push_kette_die_uhr.sql:37",
         "fehlt_de": null
       },
       "signal": {
         "name": "notifications (Zeile) -> push_faellige_beanspruchen",
-        "beleg": "supabase/functions/push-dispatch/index.ts:296"
+        "beleg": "supabase/functions/push-dispatch/index.ts:336"
       },
       "schritte": [
         {
           "nr": 1,
           "geste": "notify.senden",
           "titel_de": "Adresse auflösen, Rechte und Drossel prüfen, notifications upserten",
-          "beleg": "supabase/functions/notify/index.ts:548",
+          "beleg": "supabase/functions/notify/index.ts:589",
           "schreibt": "RPC notification_upsert_gruppe / notification_upsert(_geplant) -> notifications",
           "profil": "jedes aktive Konto (Mitarbeiter eingeschränkt auf dispo/sich/Gesprächspartner)",
           "auch": [
             "disposition (ma:*, dispo:*, sichtbarAb)"
           ],
-          "rechtZeile": "supabase/functions/notify/index.ts:292",
+          "rechtZeile": "supabase/functions/notify/index.ts:331",
           "schirm": null,
           "stufen": {
             "1": "Reine Zustellung der Meldung (Informieren)",
@@ -372,7 +372,7 @@
             "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
           },
           "ausfuehrung": {
-            "1": "supabase/functions/notify/index.ts:548",
+            "1": "supabase/functions/notify/index.ts:589",
             "2": null,
             "3": null,
             "4": null,
@@ -381,7 +381,7 @@
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/notify/index.ts:402"
+            "beleg": "supabase/functions/notify/index.ts:443"
           },
           "schutz": "notify_rundmitteilung_nur_dispo"
         },
@@ -389,11 +389,11 @@
           "nr": 2,
           "geste": "push.dispatch",
           "titel_de": "Fällige Avise per Web-Push an Geräte senden, sammeln, Nicht-stören beachten",
-          "beleg": "supabase/functions/push-dispatch/index.ts:403",
+          "beleg": "supabase/functions/push-dispatch/index.ts:443",
           "schreibt": "RPC push_ergebnis_melden, push_abos_archivieren, push_subscriptions.abgelehnt_am, push_uhr_melden",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/push-dispatch/index.ts:265",
+          "rechtZeile": "supabase/functions/push-dispatch/index.ts:303",
           "schirm": null,
           "stufen": {
             "1": "Stellt zu (Informieren); bündelt ab 3 Avisen, hält außerhalb der Schicht zurück",
@@ -403,7 +403,7 @@
             "5": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 5 wird nie ausgeführt"
           },
           "ausfuehrung": {
-            "1": "supabase/functions/push-dispatch/index.ts:403",
+            "1": "supabase/functions/push-dispatch/index.ts:443",
             "2": null,
             "3": null,
             "4": null,
@@ -412,14 +412,14 @@
           "regler": {
             "wo": "keiner",
             "ebene": "keine",
-            "beleg": "supabase/functions/push-dispatch/index.ts:216"
+            "beleg": "supabase/functions/push-dispatch/index.ts:254"
           },
           "schutz": "push_nicht_stoeren"
         }
       ],
       "endSignal": {
         "name": "notifications.push_ergebnis",
-        "beleg": "supabase/functions/push-dispatch/index.ts:432"
+        "beleg": "supabase/functions/push-dispatch/index.ts:472"
       },
       "weiter": [],
       "weiter_soll": [
@@ -814,7 +814,7 @@
         "beleg": "supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:160"
       },
       "erkennung": {
-        "heute": "papierkorb_frist_leeren supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:118, s2_aufbewahrung_purgen supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:68, Edge tagesbericht-anhang-loeschen supabase/functions/tagesbericht-anhang-loeschen/index.ts:41",
+        "heute": "papierkorb_frist_leeren supabase/migrations/20261031123500_qcm_k12_8b_papierkorb_taegliche_purge_mit_sicherung.sql:118, s2_aufbewahrung_purgen supabase/migrations/20261103180320_s2_aufbewahrung_sechs_monate.sql:68, Edge tagesbericht-anhang-loeschen supabase/functions/tagesbericht-anhang-loeschen/index.ts:86",
         "fehlt_de": "Edge tagesbericht-anhang-loeschen laut Kopf nicht geplant (kein Cron in diesem Code)."
       },
       "signal": {
@@ -892,7 +892,7 @@
           "schreibt": "storage tagesbericht-anhang (remove), tagesbericht_anhang_loeschauftraege (delete)",
           "profil": "system",
           "auch": [],
-          "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:46",
+          "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:90",
           "schirm": null,
           "stufen": {
             "1": "Regler ohne Wirkung: kein Code liest eine Zwilling-Stufe für diesen Schritt; Stufe 1 wird nie ausgeführt",
@@ -1084,7 +1084,7 @@
       "id": "Zwilling-Stufe in Server-Läufen",
       "art": "nie_gelesen",
       "regler": "STUFEN 1–5 (Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen)",
-      "beleg": "supabase/functions/ln-mail/index.ts:518",
+      "beleg": "supabase/functions/ln-mail/index.ts:580",
       "anschluss_de": "Keine Edge Function und kein Cron dieses Lots liest eine Autonomiestufe; Verhalten ist fest verdrahtet (nur read_from-Schalter AN/AUS). Je Lauf die Stufe des Ablaufs lesen (z. B. ln-mail: 2 = nur Vorschau-Glocke, 4 = senden)."
     }
   ],
@@ -1101,7 +1101,7 @@
       "id": "lexoffice_streng_schon_da",
       "art": "garde_doppelt",
       "deckel": 3,
-      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:668",
+      "beleg": "supabase/functions/lexoffice-tankbeleg/kern.js:674",
       "text_de": "Streng (beide Schalter an): vor jedem Senden Suche nach gleichem Betrag ±1 Tag, Doch senden ignoriert, Lexware nicht erreichbar -> 502 und Client verweigert.",
       "als_regler_de": "Als Grenze des Reglers: Stufe 4 nur mit aktiver Doppelprüfung (heute Schalter kraftstoff:lexoffice_streng_1208)."
     },
@@ -1125,7 +1125,7 @@
       "id": "notify_rundmitteilung_nur_dispo",
       "art": "garde_recht",
       "deckel": 1,
-      "beleg": "supabase/functions/notify/index.ts:386",
+      "beleg": "supabase/functions/notify/index.ts:427",
       "text_de": "ma:* nur Disposition; Mitarbeiter nur an dispo/sich/Gesprächspartner; Dispo ohne Recht bei Schalter ein keine Rundmitteilung/kritisch an andere.",
       "als_regler_de": "Rechte-Grenze, kein Autonomieregler."
     },
@@ -1133,7 +1133,7 @@
       "id": "notify_drossel",
       "art": "garde_menge",
       "deckel": 1,
-      "beleg": "supabase/functions/notify/index.ts:303",
+      "beleg": "supabase/functions/notify/index.ts:344",
       "text_de": "Höchstens 300 Zeilen je Absender in 10 Minuten, Nicht-Dispo zusätzlich 200 Aufrufe/600 s.",
       "als_regler_de": "Zahl als Betriebsparameter einstellbar machen (Standard 300/200)."
     },
@@ -1141,7 +1141,7 @@
       "id": "push_nicht_stoeren",
       "art": "garde_ruhe",
       "deckel": 1,
-      "beleg": "supabase/functions/push-dispatch/index.ts:216",
+      "beleg": "supabase/functions/push-dispatch/index.ts:254",
       "text_de": "Außerhalb der Schicht kein Push (Glocke bleibt), Ausnahmen Notfall, kritisch, eigene Schicht heute/morgen.",
       "als_regler_de": "Persönlicher Schalter existiert (MA); als Regler pro Profil belassen."
     },
@@ -1201,80 +1201,80 @@
   "schreibgesten": [
     {
       "id": "kraftstoff.lexofficeVoucherSenden",
-      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:249",
+      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:352",
       "schreibt": "RPC kraftstoff_lexoffice_ergebnis",
       "profil": "system",
-      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:112"
+      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:214"
     },
     {
       "id": "kraftstoff.lexofficeAbgleich",
-      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:92",
+      "beleg": "supabase/functions/lexoffice-tankbeleg/index.ts:194",
       "schreibt": "RPC kraftstoff_lexoffice_schon_da_melden",
       "profil": "kraftstoff.bearbeiten/sonder.vollzugriff (RPC kraftstoff_lexoffice_streng_auftrag)",
-      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:87"
+      "rechtZeile": "supabase/functions/lexoffice-tankbeleg/index.ts:188"
     },
     {
       "id": "ln.mailVersenden",
-      "beleg": "supabase/functions/ln-mail/index.ts:177",
+      "beleg": "supabase/functions/ln-mail/index.ts:235",
       "schreibt": "RPC ln_mail_versand_beginnen / _ergebnis",
       "profil": "sonder.ln_mail_senden oder system",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:511"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:573"
     },
     {
       "id": "ln.glocke",
-      "beleg": "supabase/functions/ln-mail/index.ts:158",
+      "beleg": "supabase/functions/ln-mail/index.ts:216",
       "schreibt": "RPC ln_mail_glocke",
       "profil": "system",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:498"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:558"
     },
     {
       "id": "ln.testmailErgebnis",
-      "beleg": "supabase/functions/ln-mail/index.ts:537",
+      "beleg": "supabase/functions/ln-mail/index.ts:599",
       "schreibt": "RPC ln_mail_testmail_ergebnis",
       "profil": "sonder.ln_mail_senden",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:511"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:573"
     },
     {
       "id": "ln.eingangAblegen",
-      "beleg": "supabase/functions/ln-mail/index.ts:447",
+      "beleg": "supabase/functions/ln-mail/index.ts:505",
       "schreibt": "RPC ln_mail_eingang_ablegen",
       "profil": "system / sonder.ln_mail_senden",
-      "rechtZeile": "supabase/functions/ln-mail/index.ts:511"
+      "rechtZeile": "supabase/functions/ln-mail/index.ts:573"
     },
     {
       "id": "netz.vorschlaegeSchreiben",
-      "beleg": "supabase/functions/netz-vorschlaege/index.ts:101",
+      "beleg": "supabase/functions/netz-vorschlaege/index.ts:139",
       "schreibt": "RPC tagesbericht_netz_vorschlaege_schreiben",
       "profil": "system",
-      "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:46"
+      "rechtZeile": "supabase/functions/netz-vorschlaege/index.ts:84"
     },
     {
       "id": "notify.senden",
-      "beleg": "supabase/functions/notify/index.ts:548",
+      "beleg": "supabase/functions/notify/index.ts:589",
       "schreibt": "RPC notification_upsert_gruppe -> notifications",
       "profil": "aktives Konto",
-      "rechtZeile": "supabase/functions/notify/index.ts:292"
+      "rechtZeile": "supabase/functions/notify/index.ts:331"
     },
     {
       "id": "notify.zurueckziehen",
-      "beleg": "supabase/functions/notify/index.ts:355",
+      "beleg": "supabase/functions/notify/index.ts:396",
       "schreibt": "notifications.zurueckgezogen_am",
       "profil": "aktives Konto (eigene) / disposition mit Recht (alle)",
-      "rechtZeile": "supabase/functions/notify/index.ts:358"
+      "rechtZeile": "supabase/functions/notify/index.ts:399"
     },
     {
       "id": "push.dispatch",
-      "beleg": "supabase/functions/push-dispatch/index.ts:432",
+      "beleg": "supabase/functions/push-dispatch/index.ts:472",
       "schreibt": "RPC push_ergebnis_melden, push_subscriptions",
       "profil": "system",
-      "rechtZeile": "supabase/functions/push-dispatch/index.ts:265"
+      "rechtZeile": "supabase/functions/push-dispatch/index.ts:303"
     },
     {
       "id": "tagesbericht.anhangLoeschen",
-      "beleg": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:74",
+      "beleg": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:120",
       "schreibt": "tagesbericht_anhang_loeschauftraege delete, storage remove",
       "profil": "system",
-      "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:46"
+      "rechtZeile": "supabase/functions/tagesbericht-anhang-loeschen/index.ts:90"
     },
     {
       "id": "mitarbeiter.planbarSperren",

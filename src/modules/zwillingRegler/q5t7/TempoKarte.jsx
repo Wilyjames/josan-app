@@ -10,7 +10,7 @@ import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { dayDate, isoDay } from "../../../lib/dates.js";
 import { schalterAn } from "../../../data/backendFlag.js"; import { planTagUngelesen } from "../../../lib/planUngelesen.js";
-import { ketteVoll, anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
+import { ketteVoll, wochenMessenVoll, anteileAusHistorie, sollJeGliederVoll } from "../leitstand/kette.js";
 import { zeitraumFenster } from "../leitstand/ausnahmen.js";
 import { istStandard } from "../eineSeite/sollZieleRein.js"; import { leitstandPorten, refusText } from "../leitstand/laden.js";
 import { Q5_T7_SCHALTER, monatsTempo, sollKaskade, monatsLernen } from "./tempo.js"; import { eineQuelleAn, engpassEinheitlich, ENGPASS_REGEL } from "../quelle/zahlenQuelle1216.js"; import { chiffresC1217An } from "../../../lib/hotfixChiffresC1217.js"; import { nurAnsehen } from "../../../lib/planspielRecht1223.js";
@@ -63,16 +63,17 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
     const serverSoll = daten.soll ? daten.soll.soll : [];
     const g = (serverSoll || []).find((s) => s && s.ziel === "gesamt" && s.einheit === "anteil");
     const gesamt = g ? { wert: Number(g.wert), quelle: istStandard(g) ? "standard" : "leitung" } : null;
-    let einsaetze = [], gemessen = null, kette = null;
+    let einsaetze = [], gemessen = null, kette = null, tagGanz = null;   // tagGanz (A1, 24.12) : TOUTES les Schichten d'aujourd'hui, aussi celles qui tournent encore ; avant : « Heute ist keine Schicht geplant » jusqu'à la fin de la première
     if (Array.isArray(daten.weeks)) {
       const f = zeitraumFenster("woche", heute);
-      const v = ketteVoll(daten.weeks.filter((w) => isoVonWoche(w) === f.montag), { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: f.bis, stand: daten.stand, vorschau: false, ...(eineQuelleAn() ? { wahr: daten.wahr || null, historie: daten.historie } : {}) });   /* FIX-CHIFFRES 16.12 (audit 4, 1.2) : la même mesure que le Leitstand ; AUS : comme hier */
+      const woche = daten.weeks.filter((w) => isoVonWoche(w) === f.montag); tagGanz = wochenMessenVoll(woche, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: heute, stand: daten.stand, ganzeWoche: true }).einsaetze;
+      const v = ketteVoll(woche, { lnState: daten.lnState, istState: daten.istState, projekte: daten.projekte, bis: f.bis, stand: daten.stand, vorschau: false, ...(eineQuelleAn() ? { wahr: daten.wahr || null, historie: daten.historie } : {}) });   /* FIX-CHIFFRES 16.12 (audit 4, 1.2) : la même mesure que le Leitstand ; AUS : comme hier */
       einsaetze = v.einsaetze || []; gemessen = v.gemessen || null; kette = v.kette || null;
     }
     const soll = sollJeGliederVoll(serverSoll, anteileAusHistorie(zeilen), { gemessen });
     const jetzt = tempo.find((m) => !m.abgeschlossen) || null;
     const eU = chiffresC1217An() ? engpassEinheitlich(kette, soll) : undefined;   // C8 17.12 (hotfix:chiffres_c_1217) : LE goulot du Leitstand (lot 10) ; AUS : absent, la ligne d'hier
-    return { tempo, kaskade: sollKaskade({ gesamt, monat: jetzt, soll, einsaetze, heute }), lernen: monatsLernen(zeilen, { gesamt, heute }), ...(eU !== undefined ? { engpassU: eU } : {}) };
+    return { tempo, kaskade: sollKaskade({ gesamt, monat: jetzt, soll, einsaetze, tagGanz, heute }), lernen: monatsLernen(zeilen, { gesamt, heute }), ...(eU !== undefined ? { engpassU: eU } : {}) };
   }, [daten, heute]);
   if (!x) return null;
   const { tempo, kaskade: k, lernen: l, engpassU: eU } = x;
@@ -120,7 +121,7 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
           {k ? (
             <ul className="zq7-liste">
               <li data-stufe="gesamt"><span>{tt("Gesamt-Soll")}</span><b>{pz(k.gesamt.wert)}</b><small>{tt(QUELLE[k.gesamt.quelle] || "Startwert")}{k.unternehmen.bisLabel ? ` · ${tt("bis")} „${tt(k.unternehmen.bisLabel)}“` : ""}</small></li>
-              <li data-stufe="monat"><span>{tt("Monat")}{k.unternehmen.monatName ? ` · ${tt(k.unternehmen.monatName)}` : ""}</span><b>{std(k.unternehmen.soll_h)}</b><small>{`${tt("Ist bisher")} ${std(k.unternehmen.ist_h)} ${tt("von")} ${std(k.unternehmen.beauftragt_h)}`}</small></li>
+              <li data-stufe="monat"><span>{tt("Monat")}{k.unternehmen.monatName ? ` · ${tt(k.unternehmen.monatName)}` : ""}</span><b>{std(k.unternehmen.soll_h)}</b><small>{k.unternehmen.beauftragt_h == null ? tt("Für diesen Monat ist noch keine fertige Woche gespeichert.") : `${tt("Ist bisher")} ${std(k.unternehmen.ist_h)} ${tt("von")} ${std(k.unternehmen.beauftragt_h)}`}</small></li>
               {k.projekte.slice(0, 4).map((p) => (
                 <li key={p.baustelle} data-stufe="projekt"><span>{tt("Woche")} · {p.baustelle}</span><b>{std(p.soll_h)}</b><small>{`${tt("von")} ${std(p.beauftragt_h)} ${tt("beauftragt")}`}</small></li>
               ))}
@@ -140,9 +141,9 @@ export function TempoKarteAnsicht({ daten, heute, darf = false, porten = null, n
               <ul className="zq7-liste">
                 {l.monate.slice(-2).map((m) => (
                   <li key={m.monat} data-monat={m.monat}><span>{tt(m.name)}</span><b>{pz(m.ist)}</b>
-                    <small>{m.prognose == null ? tt("Keine Prognose: weniger als vier Wochen davor.") : `${tt("Prognose")} ${pz(m.prognose)} · ${pkt(m.abweichung_pkt)} · ${tt(m.getroffen ? "getroffen" : "verfehlt")}`}</small></li>
+                    <small>{m.prognose == null ? tt("Keine Prognose: weniger als zwei Wochen davor.") : `${tt("Prognose")} ${pz(m.prognose)} · ${pkt(m.abweichung_pkt)} · ${tt(m.getroffen ? "getroffen" : "verfehlt")}`}</small></li>
                 ))}
-                <li data-stufe="schwelle"><span>{tt("Erreichbar heute")}</span><b>{pz(l.schwelle)}</b><small>{tt("Mitte der vier besten der letzten zwölf Wochen")}</small></li>
+                <li data-stufe="schwelle"><span>{tt("Erreichbar heute")}</span><b>{pz(l.schwelle)}</b><small>{tt(l.schwelleAus >= 2 && l.schwelleAus < 4 ? `aus ${l.schwelleAus} Wochen` : "Mitte der vier besten der letzten zwölf Wochen")}</small></li>
               </ul>
               {eU !== undefined ? (eU ? <p className="zq7-klein" data-engpass={eU.nr} data-regel={eU.regel}>{`${tt("Engpass")}: „${tt(eU.label)}“ ${tt(ENGPASS_REGEL[eU.regel])} · ${std(eU.stunden)} · ${tt(DROLE_LABEL[eU.profil] || eU.profil)}`}</p> : null) : l.engpass ? <p className="zq7-klein" data-engpass={l.engpass.nr}>{`${tt("Am meisten verliert")} „${tt(l.engpass.label)}“ (${std(l.engpass.verlust_h)}) · ${tt(DROLE_LABEL[l.engpass.profil] || l.engpass.profil)}`}</p> : null}
               {l.vorschlag ? (

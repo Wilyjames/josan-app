@@ -15,7 +15,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { LV_ALARM_TYP, LV_ALARM_EMPFAENGER, nachtragMengenDesLos } from "./lvLose.js";
-import { trackerParameter } from "./trackerEinstellungen.js";
+import { trackerParameter } from "./trackerEinstellungen.js"; import { projektFertig } from "./projektFertig1224.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const LV_VERBRAUCH_ETAGE = "verbrauch";
 /** Préfixe PROPRE à la famille (≠ « lv-alarm: ») : le raeumeAuf de l'alarme payée ne range jamais ces cloches, et le
@@ -44,16 +44,25 @@ export function losVerbrauch(los, { nachtraege = [], geleistet = null, schwelle 
   });
 }
 
-/** Les cloches de la consommation. ctx = { nachtraege, geleistet }. Rend { meldungen, soll } (soll = ids attendus). */
+/** 24.12.2026 (falsche Alarme) : les positions de ce Los dont un Nachtrag est déjà en route (in Prüfung, beim Kunden) : on y « fasst nach », on ne le demande pas deux fois. */
+function nachtragLaeuft(losId, nachtraege) {
+  const s = new Set();
+  (Array.isArray(nachtraege) ? nachtraege : []).forEach((n) => { if (n && clean(n.ref) === `lv:${losId}` && ["pruefung", "eingereicht"].includes(clean(n.status))) (n.positionen || []).forEach((p) => { if (p && num(p.menge) > 0) s.add(nrKey(p.nr)); }); });
+  return s;
+}
+/** La phrase dit ce qui est : dépassé, vide ou presque vide ; et ce qu'il reste à faire. Miroir : _n3_lv_verbrauch_soll. */
+const verbrauchTitel = (alarm, laeuft) => `${alarm.some((z) => z.rest < 0) ? "Leistung über dem LV" : alarm.some((z) => z.stufe === "erschoepft") ? "LV ganz verbraucht" : "LV fast verbraucht (geleistet, LN, offene RE)"} — ${laeuft ? "Nachtrag läuft, nachfassen" : alarm.some((z) => z.stufe === "erschoepft") ? "Nachtrag beantragen" : "Nachtrag prüfen"}`;
+
+/** Les cloches de la consommation. ctx = { nachtraege, geleistet, heute }. Rend { meldungen, soll } (soll = ids attendus). */
 export function lvVerbrauchAlarme(projekte = [], ctx = {}) {
   const meldungen = [], soll = [];
   (projekte || []).filter((p) => p && !p.geloescht && !p.archiviert && Array.isArray(p.lose) && p.lose.length).forEach((p) => {
-    const schwelle = trackerParameter(p).alarm;
+    const schwelle = trackerParameter(p).alarm, fertig = projektFertig(p, ctx.heute || berlinTag(new Date()));
     p.lose.filter(Boolean).forEach((los) => {
-      const alarm = losVerbrauch(los, { nachtraege: ctx.nachtraege || [], geleistet: ctx.geleistet || null, schwelle }).filter((z) => z.stufe === "alarm" || z.stufe === "erschoepft");
+      const alarm = losVerbrauch(los, { nachtraege: ctx.nachtraege || [], geleistet: ctx.geleistet || null, schwelle }).filter((z) => (z.stufe === "alarm" || z.stufe === "erschoepft") && !(fertig && z.rest >= 0));
       if (!alarm.length) return;
-      const erschoepft = alarm.some((z) => z.stufe === "erschoepft");
-      const titel = `${clean(p.titel)} · Los ${clean(los.projektNr)}: ${erschoepft ? "Leistung über dem LV — Nachtrag beantragen" : "LV fast verbraucht (geleistet, LN, offene RE) — Nachtrag prüfen"}`;
+      const nt = nachtragLaeuft(los.id, ctx.nachtraege), laeuft = alarm.every((z) => nt.has(z.nr)), erschoepft = !laeuft && alarm.some((z) => z.stufe === "erschoepft");
+      const titel = `${clean(p.titel)} · Los ${clean(los.projektNr)}: ${verbrauchTitel(alarm, laeuft)}`;
       const text = alarm.map((z) => `${z.nr} ${z.kurztext}: verbraucht ${deZ(z.verbraucht, 1)} von ${deZ(z.soll, 1)} · Rest ${pct(z.restAnteil)}`).join(" · ");
       LV_ALARM_EMPFAENGER.forEach((an) => {
         const id = `${LV_VERBRAUCH_PRAEFIX}${p.id}:${los.id}:${an.split(":")[1]}`;

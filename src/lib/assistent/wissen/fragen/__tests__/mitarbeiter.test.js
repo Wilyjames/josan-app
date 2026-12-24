@@ -23,7 +23,7 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     expect(frag("Was ist morgen meine Schicht?").antwort.kopf).toBe("Morgen hast du 2 Schichten."); expect(frag("Was ist am Samstag meine Schicht?").antwort.kopf).toContain("hast du keine Schicht im Plan");
     expect(text(frag("Was ist heute meine Schicht?"))).not.toMatch(/Ben|Anna/); expect(frag("Was ist heute meine Schicht?").antwort.ziel).toMatchObject({ tab: "plan", weekTag: "KW51", tag: 2 });
     const w = welt(); w.jetzt = "2026-12-18T05:00:00+01:00"; w.fragen = {}; expect(frag("Was ist heute meine Schicht?", ich, w).antwort.kopf).toBe("Deine Nachtschicht läuft noch bis 06:00 Uhr: Gleis Beispiel.");
-    const leer = { ...welt(), maWochen: wochen().slice(0, 1) }; expect(frag("Was ist heute meine Schicht?", ich, leer).antwort.gemessen).toBe(false);
+    const leer = { ...welt(), maWochen: wochen().slice(0, 1) }; expect(frag("Was ist heute meine Schicht?", ich, leer).antwort).toMatchObject({ leer: true, kopf: expect.stringContaining("noch keinen Wochenplan") }); expect(frag("Was ist heute meine Schicht?", ich, { ...leer, ungelesen: { fehlt: (n) => n === "plan", teil: () => "" } }).antwort.gemessen).toBe(false);
   });
   describe("ma-f1: die nächste Schicht, ab jetzt", () => {
     const plan = (montag, tage) => [{ tag: "KW", monday: `${montag}T00:00:00.000Z`, blocks: tage.map(([d, uhrzeit]) => ({ titles: Array.from({ length: 7 }, (_, i) => (i === d ? "Bahnhof Muster" : "")), days: Array.from({ length: 7 }, (_, i) => (i === d ? { uhrzeit, tp: "Tor Nord" } : {})), pers: [{ perDay: Array.from({ length: 7 }, (_, i) => (i === d ? { gemeldet: "Max Muster", maId: "m1", funktion: "SAKRA" } : {})) }] })) }];
@@ -89,6 +89,7 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
     const e = frag("Läuft ein Nachweis von mir ab?"); expect(e.antwort.kopf).toBe("1 Nachweis ist abgelaufen, 1 läuft in den nächsten 30 Tagen ab."); expect(text(e)).toContain("Ersthelfer: abgelaufen am 10.12.2026"); expect(text(e)).toContain("gültig bis 30.12.2026, noch 14 Tage"); expect(text(e)).toContain("als ungültig geprüft"); expect(text(e)).not.toMatch(/Tauglich|G25/);
     expect(frag("Wann läuft mein Führerschein ab?").antwort.kopf).toBe("Führerschein: gültig bis 31.01.2030."); const N = quellen().maNachweise;
     const ohne = frag("Wann läuft mein Führerschein ab?", ich, mit("maNachweise", { ...N, fuehrerschein: undefined })); expect(ohne.antwort.gemessen).toBe(false); expect(frag("Wann läuft mein Führerschein ab?", ich, mit("maNachweise", { ...N, fuehrerschein: null })).antwort.kopf).toBe("Für dich ist kein Führerschein hinterlegt.");
+    expect(frag("Läuft ein Nachweis von mir ab?", ich, mit("maNachweise", { liste: [], fuehrerschein: undefined })).antwort).toMatchObject({ gemessen: false, kopf: "Mein Führerschein: nicht gelesen." });   // MA-1 24.12 : jamais « kein Nachweis » quand le Fuhrpark n'est pas lu
     expect(frag("Läuft ein Nachweis von mir ab?", ich, mit("maNachweise", { liste: [], fuehrerschein: null })).antwort.kopf).toBe("In deinem Profil ist kein Nachweis hinterlegt."); expect(frag("Läuft ein Nachweis von mir ab?", ich, mit("maNachweise", { liste: [N.liste[2]], fuehrerschein: null })).antwort.kopf).toBe("In den nächsten 30 Tagen läuft kein Nachweis ab. Der nächste am 01.08.2027.");
   });
   it("ma-f15: krank melden zeigt den Weg und schickt nichts; der Auftrag geht vor, wenn er an ist", () => {
@@ -113,7 +114,7 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
   });
   it("ma-f5: Stunden, nie ein Betrag; ein Monat ohne Plan ist keine Null", () => {
     const e = frag("Wie viele Stunden habe ich in diesem Monat?"); expect(e.antwort.kopf).toBe("Dezember 2026: Du hast 45,5 h."); expect(text(e)).not.toMatch(/€|EUR/);
-    expect(frag("Wie viele Stunden habe ich im März?").antwort.gemessen).toBe(false);
+    expect(frag("Wie viele Stunden habe ich im März?").antwort).toMatchObject({ leer: true, kopf: expect.stringContaining("noch keinen Wochenplan") });
   });
   it("ma-f5: der Rechner nimmt die Funktionen des Blattes « Stunden », nur seine Schichten", async () => {
     const r = stundenRechner({ ...(await stundenModule()), karte: null, sd: { mitarbeiter: [{ id: "m1", name: "Max Muster" }] } }), jetzt = new Date("2026-12-16T10:00:00");

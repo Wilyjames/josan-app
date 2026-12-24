@@ -81,7 +81,7 @@ describe("② statkosten / kosten — Kosten je Baustelle, gemessen und vorherge
     const b = kostenBefund({ posten, einsaetze, heute: HEUTE, von: "2026-12-01" });
     const z = Object.fromEntries(b.zeilen.map((x) => [x.wer, x]));
     expect(z.Teuer.ton).toBe("rot"); expect(z.Teuer.grund).toMatch(/500 € je Einsatztag — mehr als doppelt/);
-    expect(z.Alt.ton).toBe("orange"); expect(z.Neu.ton).toBe("info"); expect(z.Neu.was).toMatch(/nicht gemessen/);
+    expect(z.Alt.ton).toBe("orange"); expect(z.Neu.ton).toBe("info"); expect(z.Neu.was).toMatch(/noch keine Kosten eingetragen/);
     expect(z.Nord.ton).toBe("ok"); expect(z.Nord.grund).toBe("Prognose aus 50 € je Einsatztag × 5 geplante Tage"); expect(z.Nord.was).toBe("gemessen 500 € · Prognose 250 €");
     expect(b.sub).toMatch(/Prognose aus den gemessenen Kosten je Einsatztag/);
     expect(b.zahlen[0].n).toBe("2.800 €");
@@ -154,7 +154,7 @@ describe("⑤ Fuhrpark — Kosten je Fahrzeug, Fahrten gegen den Plan, Eingänge
     const b = fzKostenBefund({ fahrzeuge: FZ, kfzKosten: kfz, ereignisse: [{ fahrzeugId: "f1", kosten: 100, datum: "2026-10-01" }], plan, heute: HEUTE });
     const m = Object.fromEntries(b.zeilen.map((x) => [x.wer, x]));
     expect(m["XX-AA 4"].ton).toBe("rot"); expect(m["XX-AA 5"].ton).toBe("orange");
-    expect(m["XX-AA 1"].grund).toBe("Prognose aus 125 € je Einsatztag × 1 geplante Tage"); expect(m["XX-AA 1"].was).toBe("gemessen 500 € · Prognose 125 €");
+    expect(m["XX-AA 1"].grund).toBe("Prognose aus 125 € je Einsatztag × 1 geplante Tage"); expect(m["XX-AA 1"].was).toBe("Kfz-Kosten 500 € · Prognose 125 €");
     expect(b.sub).toMatch(/50 € Flottenkosten ohne Fahrzeug/);
     expect(fzKostenBefund({ fahrzeuge: FZ, kfzKosten: [], plan: [], heute: HEUTE }).ruhig).toBe(true);
   });
@@ -200,16 +200,18 @@ describe("⑥ AUS = l'écran d'hier ; AN = le panneau ; montage sur des lignes e
     const fp = { fahrzeuge: [{ id: "f1", kennzeichen: "XX-AA 1" }], kfzKosten: [{ fahrzeugId: "f1", betrag: 100, datum: "2026-12-01" }], dokumente: [], zuordnungen: [], ereignisse: [] };
     for (const view of ["fzkosten", "fzpostfach", "fzfahrten"]) expect(mitClient(h(FuhrparkZwillingPanel, { view, fp, data: { weeks: [] } }))).toBe("");
     expect(GELESEN.keys).toEqual([]);
-    expect(r(h(FuhrparkZwillingPanel, { an: true, view: "fzkosten", fp, data: { weeks: [] }, heute: HEUTE }))).toContain("Zwilling · Kosten je Fahrzeug");
+    expect(mitClient(h(FuhrparkZwillingPanel, { an: true, view: "fzkosten", fp, data: { weeks: [] }, heute: HEUTE }))).toContain("Zwilling · Kosten je Fahrzeug");
     expect(r(h(FuhrparkZwillingPanel, { an: true, view: "fzpostfach", fp, data: { weeks: [] }, heute: HEUTE }))).toContain("Fahrzeugschein und Versicherung");
     expect(mitClient(h(FuhrparkZwillingPanel, { an: true, view: "fzfahrten", fp, data: { weeks: [] }, heute: HEUTE }))).toBe("");   // le Leitstand pas encore lu : rien d'inventé
   });
+  // 24.12.2026 : 543fa3d424b (Statistik-Gegenprobe) dit la répartition des Pauschalen par une fonction commune (pauschalZusatz) : cinq lignes deviennent trois, deux de moins. Tout autre écart reste rouge.
+  const WENIGER = Object.freeze({ "src/modules/statistik/components/StatistikBereich.jsx": -2 });
   it("montage : sur des lignes existantes, nombre de lignes des hôtes = base", () => {
     aufBestehenderZeile("src/modules/statistik/components/StatistikBereich.jsx", "<GeldZwillingPanel view={view} rentab={rentab} zuordnung={suchZuordnung} periode={periode} anker={anker} />");
     aufBestehenderZeile("src/modules/statistik/components/StatistikBereich.jsx", 'import GeldZwillingPanel from "../../zwillingRegler/verhalten/GeldZwilling.jsx";');
     aufBestehenderZeile("src/modules/verwaltung/components/VerwaltungBereich.jsx", "<VerwaltungKostenZwilling vw={vw} weeks={weeks} />");
     aufBestehenderZeile("src/modules/verwaltung/components/VerwaltungBereich.jsx", 'import { VerwaltungKostenZwilling } from "../../zwillingRegler/verhalten/GeldZwilling.jsx";');
-    for (const f of ["src/modules/statistik/components/StatistikBereich.jsx", "src/modules/verwaltung/components/VerwaltungBereich.jsx", "src/modules/fuhrpark/components/FuhrparkBereich.jsx"]) expect(zeilenJetzt(f), f).toBe(zeilenBasis(f));
+    for (const f of ["src/modules/statistik/components/StatistikBereich.jsx", "src/modules/verwaltung/components/VerwaltungBereich.jsx", "src/modules/fuhrpark/components/FuhrparkBereich.jsx"]) expect(+zeilenJetzt(f), f).toBe(+zeilenBasis(f) + (WENIGER[f] || 0));
     expect(lies("src/modules/fuhrpark/components/FuhrparkBereich.jsx")).not.toMatch(/FuhrparkGeld/);
   });
 });

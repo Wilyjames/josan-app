@@ -288,8 +288,8 @@ describe("⑥ contre-calcul contre la maquette V23", () => {
     const gespielt = r.eintraege.reduce((s, g) => s + durchspielen(g).length, 0);
     if (process.env.O9_GEGENRECHNUNG) fs.writeFileSync(process.env.O9_GEGENRECHNUNG, JSON.stringify({ ...gr, prod: { ...r.stand.zaehler, gespielt } }, null, 1));   // pour le rapport, hors dépôt
     expect(gr.geschichten.geprueft + gr.geschichten.nurMaquette.length).toBe(330);
-    // la prod, mêmes familles : 330 histoires, 2351 pas (2071 joués par le parcours du banc) ; la maquette : 330, 2388 (2102 joués)
-    expect([r.stand.zaehler.geschichten, r.stand.zaehler.schritte, gespielt]).toEqual([330, 2351, 2071]);
+    // la prod, mêmes familles : 330 histoires, 2353 pas (2080 joués par le parcours du banc) ; la maquette : 330, 2388 (2102 joués)
+    expect([r.stand.zaehler.geschichten, r.stand.zaehler.schritte, gespielt]).toEqual([330, 2353, 2080]);   // 24.12 : + l'étape du Fuhrpark, dans la chaîne et dans l'histoire « Auftrag » (21 pas, comme la maquette)
     expect(MAQ.geschichten.reduce((x, g) => x + g.n, 0)).toBe(2388);
     expect(gr.geschichten).toMatchObject({ geprueft: 328, gleich: 282, anders: 46, nurMaquette: ["profil:mitarbeiter", "profil:sakra"], nurProd: ["ev:sperrpause", "ev:panne"] });
     expect(gr.schritte).toEqual({ geprueft: 995, gleich: 951, anders: 44 });
@@ -297,7 +297,8 @@ describe("⑥ contre-calcul contre la maquette V23", () => {
       "schritt:lohn": 18,      // les 7 pas Lohn « nicht_anwendbar » : la maquette les donne à un profil (katalogModelle-1204, source interdite) ; prod : gris, détenteur de la fonction
       "schritt:anzahl": 22,    // monatsabschluss_lohn (et S47) replié en 1 pas gris dans la maquette ; Planänderung et Arbeitsunfall n'y démarrent plus rien
       "schritt:funktion": 4,   // sicherungsplan#1, #2 (quatre yeux) : maquette « Einsatzleitung », prod : détenteur de la fonction
-      "anzahl:abl": 1, "anzahl:ev": 8, "anzahl:sig": 4, "anzahl:dr": 1, "anzahl:profil": 14,
+      "anzahl:abl": 1, "anzahl:ev": 7, "anzahl:kette": 1,   // 24.12 : « Auftrag » a maintenant ses 21 pas ; la chaîne a une étape de plus que la maquette
+       "anzahl:sig": 4, "anzahl:dr": 1, "anzahl:profil": 14,
     });
     expect(gr.jeProfil.einsatzleiter).toEqual({ maquette: 147, prod: 178, gleich: 140 });
     expect(gr.jeProfil.kraftstoff).toEqual({ maquette: 48, prod: 49, gleich: 47 });

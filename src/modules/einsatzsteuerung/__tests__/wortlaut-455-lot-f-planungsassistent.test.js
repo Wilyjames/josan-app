@@ -168,7 +168,7 @@ describe("V5 §7.4.3 · les réparations rangées par responsable", () => {
   });
 });
 
-describe("§9 · « Plane … » passe du Josan-Assistent au Planungsassistent, une seule fois", () => {
+describe("§9 · « Plane … » passe du Wily au Planungsassistent, une seule fois", () => {
   it("déposée, retirée une fois, puis vide", () => {
     expect(satzAblegen("  ")).toBe(false);
     expect(satzAblegen("Plane Hanau am Montag, 22 bis 6, eine SA")).toBe(true);
@@ -216,6 +216,6 @@ describe("CÂBLAGE · le panneau, l'assistant et l'hôte", () => {
   it("l'assistant reconnaît « Plane … » et dépose la phrase avant d'ouvrir le plan", () => {
     expect(A).toContain('data-anker="assistent.plan-satz"');
     expect(A).toContain('if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" });');
-    expect(P).toContain("const [post] = useState(() => satzAbholen());");
+    expect(P).toContain("const [post0] = useState(() => satzAbholenMitJa()), post = post0.text");   // 24.12 : la phrase et sa marque « Ja déjà donné »
   });
 });

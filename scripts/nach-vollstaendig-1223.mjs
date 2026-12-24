@@ -12,6 +12,7 @@ const DATEI = "src/modules/tagesbericht/__tests__/vertretung-pglite.test.js";
 const D1 = "20261125200000_tagesbericht_vertretung.sql";
 let s = fs.readFileSync(DATEI, "utf8");
 const a = s.indexOf("const NACH = ["), b = s.indexOf("const liste = migrationsListe()");
+if (s.includes("NACH = liste.slice(liste.indexOf(MIG) + 1);")) { console.log("NACH se calcule : rien à compléter"); process.exit(0); }   // 24.12.2026
 if (a < 0 || b < a) throw new Error("NACH introuvable dans " + DATEI);
 let teil = s.slice(a, b);
 const da = new Set([...teil.matchAll(/"(\d{14}_[^"]+\.sql)"/g)].map((m) => m[1]));

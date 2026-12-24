@@ -25,7 +25,7 @@ const Verstanden = () => <div className="ja-verstanden">Verstanden</div>;
 function Karte({ eintrag, onGeste, mitSeite = true }) {
   return (
     <article className={"ja-antwort ja-art-" + eintrag.f.art} data-anker="assistent.antwort">
-      <header className="ja-antwort-kopf"><span className="ja-wer">Josan</span></header>
+      <header className="ja-antwort-kopf"><span className="ja-wer">Wily</span></header>
       <Verstanden />
       <p className="ja-kopf">{eintrag.f.kopf}</p>
       {null}

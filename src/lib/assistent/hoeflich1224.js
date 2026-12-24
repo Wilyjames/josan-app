@@ -20,24 +20,24 @@ const DE = Object.freeze(Object.fromEntries(`
 planen:Plane einplanen:Plane+ein einteilen:Plane+ein einsetzen:Plane+ein eintragen:Trag+ein nachtragen:Trag+nach
 anfordern:Fordere+an fordern:Fordere mahnen:Mahne anmahnen:Mahne+an erinnern:Erinnere
 schicken:Schick verschicken:Schick senden:Sende schreiben:Schreib informieren:Informiere benachrichtigen:Benachrichtige sagen:Sag geben:Gib
-verschieben:Verschieb ablehnen:Lehn+ab anlegen:Lege+an ablegen:Lege+ab legen:Lege erfassen:Erfass melden:Melde krankmelden:Melde+krank
+verschieben:Verschieb ablehnen:Lehn+ab freigeben:Gib+frei genehmigen:Genehmige abziehen:Zieh+ab anlegen:Lege+an ablegen:Lege+ab legen:Lege erfassen:Erfass melden:Melde krankmelden:Melde+krank
 vorbereiten:Bereite+vor bearbeiten:Bearbeite bestätigen:Bestätige setzen:Setz festlegen:Setz
 zuweisen:Weise+zu zuteilen:Teile+zu zuordnen:Ordne+zu kopieren:Kopiere duplizieren:Dupliziere übernehmen:Übernimm
 füllen:Fülle auffüllen:Fülle besetzen:Besetze suchen:Such finden:Finde fragen:Frag nachfragen:Frag anfragen:Frag tauschen:Tausche zurücknehmen:Nimm+zurück
 erstellen:Erstell machen:Mache zusammenstellen:Stell+zusammen einladen:Lade+ein hochladen:Lade+hoch buchen:Buche beantragen:Beantrage beenden:Beende abschließen:Schließ+ab
-simulieren:Simuliere vergleichen:Vergleiche prüfen:Prüfe vorschlagen:Schlag+vor speichern:Speichere starten:Starte übersetzen:Übersetz genehmigen:Genehmige bewilligen:Bewillige stornieren:Storniere einspielen:Spiel+ein bereinigen:Bereinige vorlesen:Lies+vor
+simulieren:Simuliere vergleichen:Vergleiche prüfen:Prüfe vorschlagen:Schlag+vor speichern:Speichere starten:Starte übersetzen:Übersetz genehmigen:Genehmige bewilligen:Bewillige stornieren:Storniere einspielen:Spiel+ein bereinigen:Bereinige ändern:Ändere umstellen:Stell+um entfernen:Entferne vorlesen:Lies+vor
 `.trim().split(/\s+/).map((z) => { const [inf, r] = z.split(":"), [imp, zu = ""] = r.split("+"); return [inf, { imp, zu }]; })));
 /** « … einzuplanen », « … zu planen » : après « Wärst du so nett, … ». */
 const MIT_ZU = Object.freeze(Object.fromEntries(Object.entries(DE).map(([inf, v]) => [v.zu ? `${v.zu}zu${inf.slice(v.zu.length)}` : `zu ${inf}`, v])));
 
-const HALLO = "(?:(?:hallo|hey|hi|josan|bitte|sag mal|und|also)[ ,!]+)*";
-const DU = "(?:(?:kannst|könntest|koenntest|würdest|wuerdest|magst|möchtest|willst) du|(?:können|könnten|würden) sie|kannste|(?:kann|könnte) josan)";
+const HALLO = "(?:(?:hallo|hey|hi|josan|w[iy]l+(?:[iy]e?|ey)|bitte|sag mal|und|also)[ ,!]+)*";
+const DU = "(?:(?:kannst|könntest|koenntest|würdest|wuerdest|magst|möchtest|willst) du|(?:können|könnten|würden) sie|kannste|(?:kann|könnte) (?:josan|w[iy]l+(?:[iy]e?|ey)))";
 const FUELL = "(?:(?:bitte|mal|kurz|doch|vielleicht|eben|gleich|auch|noch|schnell|so nett sein und|so gut sein und)[ ,]+)*";
 const FRAGE = new RegExp(`^${HALLO}${DU}\\s+${FUELL}(.+)$`, "iu");
 const NETT = new RegExp(`^${HALLO}(?:wärst du so (?:nett|lieb|gut)|wäre es möglich|(?:könnte|darf) ich dich bitten),?\\s+${FUELL}(.+)$`, "iu");
 /** « Ich möchte Urlaub beantragen » ; « Ich muss … » n'est pas demandé à Josan. */
 const ICH = new RegExp(`^${HALLO}ich (?:möchte|moechte|will|würde gerne?|wuerde gerne?|hätte gerne?)\\s+${FUELL}(?!dass\\b|wissen\\b)(.+)$`, "iu");
-const BITTE = /^(?:(?:hallo|hey|hi|josan)[ ,!]+)*bitte[ ,]+(.+)$/iu;
+const BITTE = /^(?:(?:hallo|hey|hi|josan|w[iy]l+(?:[iy]e?|ey))[ ,!]+)*bitte[ ,]+(.+)$/iu;
 /** À qui l'ordre rend service, pas à qui il s'adresse : « Kannst du mir … suchen? ». */
 const FUER_MICH = /^(?:mir|uns|für mich|für uns)\s+(?:(?:bitte|mal|kurz)\s+)*/iu;
 const AN_MICH = new Set(["sagen", "geben", "schicken", "senden", "schreiben", "vorlesen"]);

@@ -78,7 +78,7 @@ describe("PORTE — un Antrag supprimé n'est plus détruit : il va au Papierkor
     expect(nach.papierkorb[0].deletedAt, "la corbeille date la suppression").toBeTruthy();
 
     const zurueck = await sonstigeAntraegeRepository.antragWiederherstellen({
-      id: a.id, grund: "versehentlich gelöscht", akteur: "Frau Josan", rolle: "master" });
+      id: a.id, grund: "versehentlich gelöscht", akteur: "Frau Wily", rolle: "master" });
     expect(zurueck.status, "elle revient DANS L'ÉTAT où le clic l'avait prise").toBe(a.status);
     expect(zurueck.betrag).toBe(300);
     const wieder = await liste();
@@ -94,13 +94,13 @@ describe("PORTE — un Antrag supprimé n'est plus détruit : il va au Papierkor
       id: a.id, grund: "x", akteur: "X", rolle: "mitarbeiter" }))
       .rejects.toThrow(/zust[äa]ndige Stelle/);
     await expect(sonstigeAntraegeRepository.antragWiederherstellen({
-      id: a.id, grund: "   ", akteur: "Frau Josan", rolle: "master" }))
+      id: a.id, grund: "   ", akteur: "Frau Wily", rolle: "master" }))
       .rejects.toThrow(/Grund/);
 
     await sonstigeAntraegeRepository.antragWiederherstellen({
-      id: a.id, grund: "ok", akteur: "Frau Josan", rolle: "master" });
+      id: a.id, grund: "ok", akteur: "Frau Wily", rolle: "master" });
     await expect(sonstigeAntraegeRepository.antragWiederherstellen({
-      id: a.id, grund: "ok", akteur: "Frau Josan", rolle: "master" }),
+      id: a.id, grund: "ok", akteur: "Frau Wily", rolle: "master" }),
     "ce qui n'est pas à la corbeille ne se sort pas de la corbeille")
       .rejects.toThrow(/Papierkorb/);
   });
@@ -109,7 +109,7 @@ describe("PORTE — un Antrag supprimé n'est plus détruit : il va au Papierkor
     const a = await vorschuss();
     await sonstigeAntraegeRepository.antragLoeschen(a.id, "Antrag hat sich erledigt");
     await sonstigeAntraegeRepository.antragWiederherstellen({
-      id: a.id, grund: MOTIF, akteur: "Frau Josan", rolle: "master" });
+      id: a.id, grund: MOTIF, akteur: "Frau Wily", rolle: "master" });
 
     const e = await spur("antrag_wiederhergestellt");
     expect(e, "n°158 — l'ancien, le nouveau, l'auteur et le motif").toBeTruthy();

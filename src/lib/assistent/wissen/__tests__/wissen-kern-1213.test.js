@@ -21,7 +21,7 @@ const { formulieren } = await import("../../formulierung.js");
 
 beforeEach(() => { karte = {}; });
 
-describe("Josan voll — le cœur", () => {
+describe("Wily voll — le cœur", () => {
   it("lit l'intention en plusieurs langues", () => {
     expect(absichtenAus("Wie viele Fahrzeuge?")).toContain(ABSICHT.ZAEHLEN);
     expect(absichtenAus("Où perdons-nous des heures ?")).toContain(ABSICHT.VERLUST);

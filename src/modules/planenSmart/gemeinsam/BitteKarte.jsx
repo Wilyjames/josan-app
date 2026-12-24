@@ -21,7 +21,7 @@ export default function BitteKarte({ art, personen = [], nurLesen = false, stell
       {entwurf ? (<>
         {(entwurf.antworten || []).map((a) => <p key={a.wort} className="psg-satz" data-anker="josan.bitte-antwort"><b>{tt(a.wort)}</b>: {a.namen}</p>)}
         {entwurf.antworten && !entwurf.bitten.length ? <p className="psg-satz psg-offen">{tt(entwurf.frist ? "Alle möglichen Personen sind schon gefragt." : "Die Schicht beginnt gleich oder läuft schon. Bitte ruf direkt an.")}</p>
-          : <p className="psg-satz">{tt(BITTE[art].kopf || "Josan fragt jede Person einzeln, nur nach ihren eigenen Schichten. Frist")}: {entwurf.frist.text}.</p>}
+          : <p className="psg-satz">{tt(BITTE[art].kopf || "Wily fragt jede Person einzeln, nur nach ihren eigenen Schichten. Frist")}: {entwurf.frist.text}.</p>}
         <ul className="psg-liste">{entwurf.bitten.map((b) => <li key={b.id}><b>{b.name}</b>{b.details.dokument ? <span>{b.details.dokument}</span> : null}<span>{b.details.text}</span></li>)}</ul>
         {entwurf.ohneAkte.length ? <p className="psg-satz psg-offen">{tt("Ohne Eintrag in den Stammdaten, bitte selbst ansprechen")}: {entwurf.ohneAkte.join(", ")}</p> : null}
         <div className="psg-akt">

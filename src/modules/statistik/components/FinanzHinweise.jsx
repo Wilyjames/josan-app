@@ -3,6 +3,7 @@
 //  · Pauschalen und Ausgaben (Stammdaten von Kosten & Erlöse) stehen in den Selbstkosten, nicht im Gewinn der Statistik ;
 //  · eine nicht gelesene Kostenquelle ist keine 0 : beide Seiten nennen sie (quellenGelesen1224.js) ;
 //  · die Tabellen zeigen den Lohn je Einsatz, oben steht der ganze Lohn.
+import { OHNE_SATZ_UNBEKANNT } from "../wirtschaftGleich1224.js";
 import { tt } from "../../../i18n.js"; import { euro } from "../../../lib/format.js";
 import { LOHN_JE_EINSATZ, nichtGelesenText } from "../finanzSumme1224.js";
 
@@ -25,4 +26,10 @@ export function LohnJeEinsatz({ rest = 0, label = "", anker }) {
 export function NichtGelesen({ von }) {
   const t = nichtGelesenText(von);
   return t ? <div className="hint orange" role="status" style={{ marginBottom: 12 }} data-anker="finanzen.nicht-gelesen">⚠ {tt("Nicht gelesen")}: {t}. {tt("Gewinn und Marge stehen ohne diese Kosten.")}</div> : null;
+}
+
+/** D4 (24.12.2026) : ein Profil ohne Lohnsätze. Oben steht der Lohn aus der hinterlegten Summe, die Tabellen darunter rechnen ohne Sätze und zeigen 0,00 €. Das wird gesagt. */
+export const LOHN_AUS_ABLAGE = "Dieses Profil sieht keine Lohnsätze. Die Tabellen zeigen deshalb keinen Lohn je Einsatz. Oben steht der Lohn aus der hinterlegten Summe";
+export function LohnAusAblage({ an = false, lohn = null, anker }) {
+  return an ? <div className="hint" role="note" data-anker={anker}>ℹ {tt(LOHN_AUS_ABLAGE)}{lohn != null ? <>: <span style={{ whiteSpace: "nowrap" }}>{euro(lohn)}</span></> : null}. {tt(OHNE_SATZ_UNBEKANNT)}</div> : null;
 }

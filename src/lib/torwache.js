@@ -59,7 +59,7 @@ import { verlaufAkteur, zugriffVerweigert } from "./verlauf.js"; import { tt } f
  *             (`{ zielSpeichern: "ziele" }`) — un repository n'a pas toujours
  *             un seul métier.
  */
-export function torWache(bereich, { ohneWache = [], je = null } = {}) {
+export function torWache(bereich, { ohneWache = [], je = null, auch = null } = {}) {   // `auch` (24.12.2026) : { porte: () => boolean }, un droit PROPRE à cette porte qui vaut à la place du domaine
   const ausnahmen = new Set(ohneWache);
   return Object.assign(function wache(porte) {
     if (ausnahmen.has(porte)) return null;
@@ -75,7 +75,7 @@ export function torWache(bereich, { ohneWache = [], je = null } = {}) {
     // la Disposition ; devant tout autre mot, la garde se tait — c'est déjà
     // mot pour mot ce que fait `rollenSperre` (anschlaege/repository.js:61).
     if (!istProfil(drole)) return null;
-    if (darfSchreiben(b, drole, schreibRechteAktuell())) return null;
+    if (darfSchreiben(b, drole, schreibRechteAktuell()) || (auch && typeof auch[porte] === "function" && auch[porte]() === true)) return null;
     const label = (SCHREIB_BEREICHE[b] && SCHREIB_BEREICHE[b].label) || b;
     const text = tt("Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben")
       .replace("{rolle}", DROLE_LABEL[drole] || drole).replace("{bereich}", label);

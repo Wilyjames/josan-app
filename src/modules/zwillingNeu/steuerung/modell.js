@@ -17,14 +17,29 @@ const kappt = (n) => Math.max(0, Math.min(n, BEREICH_MAX));
 export const tutVon = (a) => (Number.isInteger(a.wirksam) ? kappt(Math.min(a.wirksam, a.deckel)) : null);
 /** Tous les Bereiche, le Lohn compris (le Steuerpult le tient à part). */
 const alleGruppen = (pult) => [...L(pult && pult.domaenen), ...(pult && pult.lohn && L(pult.lohn.ablaeufe).length ? [pult.lohn] : [])];
-export const gruppeVon = (pult, id) => alleGruppen(pult).find((g) => g.id === id) || null;
-export const ablaufVon = (pult, id) => { for (const g of alleGruppen(pult)) { const a = g.ablaeufe.find((x) => x.id === id); if (a) return a; } return null; };
+/** VITESSE (24.12., ordre du Chef) : un index par lecture du Steuerpult, fait une seule fois ; la réponse est celle de la recherche ligne à ligne (le premier trouvé). */
+const INDEX = new WeakMap();
+function indexVon(pult) {
+  if (!pult || typeof pult !== "object") return null;
+  let m = INDEX.get(pult);
+  if (!m) { m = { g: new Map(), a: new Map() }; for (const g of alleGruppen(pult)) { if (!m.g.has(g.id)) m.g.set(g.id, g); for (const x of g.ablaeufe) if (!m.a.has(x.id)) m.a.set(x.id, x); } INDEX.set(pult, m); }
+  return m;
+}
+export const gruppeVon = (pult, id) => { const m = indexVon(pult); return (m && m.g.get(id)) || null; };
+export const ablaufVon = (pult, id) => { const m = indexVon(pult); return (m && m.a.get(id)) || null; };
 
 /** Les cas de la semaine d'un Bereich ; null si la semaine n'est pas lue. */
 export function faelleVon(woche, gruppe) {
   if (!woche || !Array.isArray(woche.faelle) || !gruppe) return null;
+  if (gruppe.ablaeufe.length === 1) return [...(faelleJe(woche.faelle).get(gruppe.ablaeufe[0].id) || [])];   // un seul Ablauf : ses cas, rangés une fois par lecture, dans le même ordre
   const ids = new Set(gruppe.ablaeufe.map((a) => a.id));
   return woche.faelle.filter((f) => ids.has(f.ablauf));
+}
+const FAELLE = new WeakMap();
+function faelleJe(faelle) {
+  let m = FAELLE.get(faelle);
+  if (!m) { m = new Map(); for (const f of faelle) { const l = m.get(f.ablauf); if (l) l.push(f); else m.set(f.ablauf, [f]); } FAELLE.set(faelle, m); }
+  return m;
 }
 const summe = (l) => l.reduce((n, f) => n + (Number(f.n) || 0), 0);
 
