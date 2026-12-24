@@ -20,9 +20,11 @@ it("avec le titre du catalogue : deux faits, deux lignes différentes ; chacune 
   expect(n).toEqual(["Frist erreicht, Ergebnis nicht geprüft · Fahrer fällt aus · Probeheim · Mo 21.12., 7–15 Uhr", "Frist erreicht, Ergebnis nicht geprüft · Schicht ohne Besetzung · Probeheim · Mo 21.12., 7–15 Uhr"]);
   expect(new Set(n).size).toBe(2);
 });
-it("sans la clé du titre : la ligne d'hier, à la lettre", () => {
-  expect(namen(welt(), {})).toEqual(Array(2).fill("Frist erreicht, Ergebnis nicht geprüft · Probeheim · Mo 21.12., 7–15 Uhr"));
+it("sans la clé du titre : la même ligne deux fois n'en fait qu'une, et dit combien (A1, 24.12)", () => {
+  const z = meineV2Signale(welt(), "chefin", {});
+  expect(z.map((x) => x.signalName)).toEqual(["Frist erreicht, Ergebnis nicht geprüft · Probeheim · Mo 21.12., 7–15 Uhr"]);
+  expect(z[0].funktion).toMatch(/zuständig: Einsatzleitung · Eskalation an dich · seit .* · 2 Fristen vorbei$/); expect(z[0]).not.toHaveProperty("eskalationAb");
 });
 it("santé : ni fait, ni lieu, avec ou sans la clé", () => {
-  for (const o of [{ l1: true }, {}]) expect(namen(welt(true), o)).toEqual(Array(2).fill("Frist erreicht, Ergebnis nicht geprüft"));
+  for (const o of [{ l1: true }, {}]) expect(namen(welt(true), o)).toEqual(["Frist erreicht, Ergebnis nicht geprüft"]);
 });

@@ -49,13 +49,13 @@ export function schleifenLast(faelle) {
  *     anteilFaelle (0–100|null), glied (texte du maillon ou de la condition) }
  * Le total est l'union de la file entière et de celle du profil : la part ne dépasse jamais 100 %.
  */
-export function profilGewicht({ profil, welt } = {}) {
+export function profilGewicht({ profil, welt, meine = null } = {}) {   // `meine` (A1, 24.12) : la liste que l'écran montre (Kompass) ; sans elle, « 0 von 22 » à côté de « Bei dir: 2 Fälle »
   const r = profilRegelkreis(profil, null);
   const glied = r ? gliedText(r) : "";
   if (!welt || typeof welt !== "object") return { gelesen: false, glied };
   const lies = (f) => { try { return liste(f()); } catch { return []; } };
   const alle = lies(() => entscheidungen(welt));
-  const mein = lies(() => entscheidungenFuerOhneVeroeffentlichung(profil, welt));
+  const mein = Array.isArray(meine) ? meine : lies(() => entscheidungenFuerOhneVeroeffentlichung(profil, welt));
   const m = schleifenLast(mein);
   const g = schleifenLast([...gemessen(alle), ...gemessen(mein)]);
   if (nichtAllesGeladen()) return { gelesen: false, glied };   /* C4 23.12 : la part d'un total incomplet ne dit rien (« 0 % der offenen Punkte » au lieu de 86 %) */ const anteil = stundenOderNull(g.stunden != null && g.stunden > 0 ? Math.min(100, Math.round(((m.stunden || 0) / g.stunden) * 100)) : null, stundenVollstaendig([...gemessen(alle), ...gemessen(mein)], stundenVon, STUNDEN_JE_FALL));

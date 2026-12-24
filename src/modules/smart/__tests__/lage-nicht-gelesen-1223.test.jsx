@@ -42,7 +42,7 @@ describe("Lage : nicht gelesen ist nicht null", () => {
     expect(ketten(LEER)).toContain("Keine Kette wartet auf dich.");
     aus("state:ketten");
     expect(ketten(LEER)).toContain("Die Ketten wurden nicht gelesen."); expect(ketten(LEER)).not.toContain("läuft");
-    expect(ketten({ ...LEER, laeuft: 2 })).toContain("2 läuft");
+    expect(ketten({ ...LEER, laeuft: 2 })).toContain("2 laufen");
   });
   it("die Kacheln der Verwaltung und die leere Woche", () => {
     const k = () => renderToStaticMarkup(<CockpitMetierAnsicht kennzahlen={[{ regel: "x", wort: "Nachweise laufen ab", ziel: "dokumente", wert: 0 }]} aufgaben={[]} />);

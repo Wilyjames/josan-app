@@ -85,7 +85,7 @@ export function kapazitaetJeArtikel(material, von, bis) {
     if (kap == null) { out.push({ name, kapazitaet: null, spitze: null, ueber: null, text: `${name}: Bestand nicht gelesen` }); continue; }
     const b = slotBelegung({ kapazitaet: kap, segment: fenster }, mitNach, { an: () => true });
     out.push({ name, kapazitaet: kap, spitze: b.spitze, ueber: b.ueber,
-      text: `${name}: höchstens ${b.spitze} von ${kap} gleichzeitig gebunden (mit Kontrolle und Transport)${b.ueber > 0 ? ` · ${b.ueber} zu viel` : ""}` });
+      text: b.ueber > 0 ? `${name}: ${b.spitze} gleichzeitig gebraucht, ${kap} im Bestand – ${b.ueber} ${b.ueber === 1 ? "fehlt" : "fehlen"} (Kontrolle und Transport eingerechnet)` : `${name}: höchstens ${b.spitze} von ${kap} gleichzeitig unterwegs (Kontrolle und Transport eingerechnet)` });
   }
   return out;
 }

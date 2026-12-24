@@ -41,9 +41,9 @@ describe("A42 · Widerspruch in der Lage", () => {
     const w = lageWidersprueche({ stand: STAND, zeiten: ZEITEN, leser: BUERO, jetzt: JETZT, an });
     expect(w.befunde).toHaveLength(1);   // Anna le 22.12 ; le 21.12 elle n'est pas absente ; Bert : Antrag non genehmigt
     const b = w.befunde[0];
-    expect(b.text).toBe("Widerspruch · Anna Beispiel · 22.12.2026: abwesend (Abwesenheiten, Stand 09:15) ≠ eingeteilt (Wochenplan, Stand 07:30) · Abgleich nötig");
+    expect(b.text).toBe("Anna Beispiel ist am 22.12.2026 abwesend (Abwesenheiten, Stand 09:15), steht im Wochenplan (Stand 07:30) aber auf Baustelle Nord.");
     expect(b.schluss.folge).toBe("ausgesetzt");
-    expect(b.schluss.text).toMatch(/^Schicht Baustelle Nord · 22\.12\.2026 besetzt · ausgesetzt \(Wochenplan widersprüchlich: Abgleich nötig; Abwesenheiten widersprüchlich: Abgleich nötig\)$/);
+    expect(b.schluss.text).toBe("Die Schicht gilt nicht als besetzt, bis die Einsatzleitung den Plan oder die Abwesenheit ändert.");
     expect(JSON.stringify(w)).not.toMatch(/urlaub|krank|Familie|grund/i);
   });
 

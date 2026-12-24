@@ -42,7 +42,7 @@ const schwelleText = (s) => {
   if (s.art === "vor_woche") return `${s.wert} ${einh(s)} ${tt("vor Wochenbeginn")}`;
   if (s.art === "wochenende") return tt("bis Wochenende");
   if (s.art === "nach_woche") return `${s.wert} ${einh(s)} ${tt("nach der Woche")}`;
-  return `${tt("nach")} ${s.wert} ${einh(s)}`;
+  return `${tt("nach")} ${s.wert} ${Number(s.wert) !== 1 && s.einheit !== "stunden" ? tt(s.einheit === "tage" ? "Tagen" : s.einheit === "werktage" ? "Werktagen" : s.einheit) : einh(s)}`;
 };
 
 const CSS = `
