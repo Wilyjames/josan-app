@@ -41,7 +41,21 @@ export function mitPersonId(ereignisse, stand) {
  * @param ereignisse  les événements du geste (ereignis.js)
  * @returns {{ r, stand, titelVon }} | null   null : l'état de l'app n'est pas là, la ligne se tait.
  */
-export async function folgenRechnen(ereignisse, { jetzt = Date.now(), standVon = null } = {}) {
+export async function folgenRechnen(ereignisse, o = {}) {
+  if (o.standVon) return rechnenJetzt(ereignisse, o);
+  const k = JSON.stringify(ereignisse), da = GEMERKT.get(k);
+  if (da && Date.now() - da.am < MERK_MS) return da.p;
+  const p = (REIHE = REIHE.then(() => rechnenJetzt(ereignisse, o), () => rechnenJetzt(ereignisse, o)));   // un seul calcul à la fois, dans l'ordre des demandes
+  GEMERKT.set(k, { am: Date.now(), p }); p.then((x) => { if (!x) GEMERKT.delete(k); }, () => GEMERKT.delete(k));
+  if (GEMERKT.size > 200) for (const [s, v] of GEMERKT) if (Date.now() - v.am >= MERK_MS) GEMERKT.delete(s);
+  return p;
+}
+/** Le même geste redemandé dans la minute (une liste qui se redessine) rend le même calcul ; au-delà, il est refait sur l'état du moment. */
+export const MERK_MS = 60000;
+const GEMERKT = new Map(); let REIHE = Promise.resolve();
+/** Banc : oublie la mémoire courte. */
+export function _folgenVergessen() { GEMERKT.clear(); REIHE = Promise.resolve(); }
+async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null } = {}) {
   const [AS, EI, SK, TL, KG, ZF, MO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
     import("../planspiel1215/host/plan1222/simkern/index.js"), import("../planspielFassung/direkt/faelle/tuevLuecke.js"),
     import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("../planspielFassung/direkt/teile/motoren.js")]);

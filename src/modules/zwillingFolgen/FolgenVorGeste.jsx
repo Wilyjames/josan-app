@@ -107,10 +107,11 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
 
 /**
  * @param geste   un nom de ereignis.js#GESTEN ; `daten` : ce que l'écran tient déjà (antrag …)
+ * @param still   dans une liste (une ligne par carte) : seulement quand le geste touche quelque chose ; ni « rechnet », ni « nichts betroffen »
  * @param mehr    l'aperçu d'hier : montré seul tant que rien n'est lu, sous « Ansehen » ensuite. Rien n'est perdu.
  * @param rechnen, uebergeben, oeffnen, rechte, preis   portes de banc (défaut : rechnen.js, chargé à la demande)
  */
-export default function FolgenVorGeste({ geste, daten, mehr = null, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
+export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
   const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
   const schluessel = gesteSchluessel(q);
@@ -135,8 +136,8 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, toast = () =
   const sicht = useMemo(() => (e ? folgenSicht(e.r, { geld: e.geld, bettJeNacht: e.bett, titelVon: e.titelVon || ((o) => o.titel) }) : null), [e]);
   const plan = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
   if (!q) return mehr;                                             // geste inconnu, ou pas le droit de lire le plan : l'écran d'hier
-  if (e === undefined) return <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
-  if (!sicht) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
+  if (e === undefined) return still ? mehr : <FolgenZeile sicht={{ art: "rechnet" }} geste={geste} mehr={mehr} />;
+  if (!sicht || (still && sicht.art === "ruhig")) return mehr;                                         // pas lu, ou refusé par le moteur : l'écran d'hier, rien d'inventé
   const nehmen = async () => {
     const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
