@@ -1,10 +1,7 @@
 // MA-3 · 24.12.2026 — une réponse gardée sans réseau, arrivée trop tard : la remise avait déjà une autre réponse (un autre téléphone).
 // La carte a quitté la liste, et UebergabeWartet avec elle : la personne croyait sa réponse comptée. Ici elle lit laquelle compte.
 import { tt } from "../../../i18n.js";
-import { ANTWORT_WORT, uebergabeWarten } from "../uebergabeWarten.js";
-
-/** Les réponses refusées dont la carte n'est plus à l'écran (`offen` : les remises encore affichées). */
-export const nichtGezaehlt = (warten, offen) => (warten || []).filter((w) => w && w.fehler && !(offen || []).some((b) => b.id === w.id));
+import { ANTWORT_WORT, nichtGezaehlt, uebergabeWarten } from "../uebergabeWarten.js";
 
 export default function UebergabeNichtGezaehlt({ warten, offen, bewegungen, artikelVon, knopf = "btn-ghost sm" }) {
   const zeilen = nichtGezaehlt(warten, offen); if (!zeilen.length) return null;
