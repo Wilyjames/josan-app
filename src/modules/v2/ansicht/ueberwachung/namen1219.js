@@ -28,6 +28,7 @@ export const JOB_NAMEN = Object.freeze({
   "g6-event-log-pflege": "System: Warnlisten und Pflege des Verlaufs",                              // audit_g6_event_log_pflege
   "geld-lexoffice-auto-abgleich": "Geld: täglicher Abgleich mit Lexoffice",                         // geld_lexoffice_auto_abgleichen
   "geld-lexoffice-auto-freigabe": "Geld: Freigabe der Tankbelege an Lexoffice (mit Einspruchsfrist)", // geld_lexoffice_auto_freigeben
+  "ketten-medizin-kopie-weg": "Ketten: Kopien ersetzter Namen nach 30 Tagen löschen",              // ketten_medizin_kopie_weg
   "komm-autopilot-1214": "Kommunikation: läuft von allein",                                         // komm_autopilot_1214_ticken
   "kraftstoff-lexoffice": "Kraftstoff: Tankbelege an Lexoffice",                                    // kraftstoff_lexoffice_ticken
   "kv-spiegel-fehler-alarm": "System: Alarm bei Fehlern der Datenspiegel",                          // kv_spiegel_fehler_alarm

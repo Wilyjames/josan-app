@@ -4,7 +4,7 @@
 //  LA RÈGLE, la même pour aujourd'hui et pour le passé rejoué :
 //   · à court terme (Stunde, Heute, Woche, nächste Wochen), Schicht par Schicht : parmi les Schichten déjà finies, celles qui étaient dans
 //     LE MÊME ÉTAT, AUSSI LONGTEMPS AVANT leur début ; la part qui s'est perdue à cette station × les minutes de la Schicht.
-//     Au moins MIN_FAELLE cas, sinon aucune estimation : la Schicht est « ohne Vergleich », ses minutes sont dites à part ;
+//     Dès le premier cas (le nombre est dit) ; aucun cas : aucune estimation : la Schicht est « ohne Vergleich », ses minutes sont dites à part ;
 //   · à 30 et 90 jours, semaine par semaine : la règle M.6 de optimum/prognose.js (médiane des 8 dernières semaines), appliquée aux heures
 //     PERDUES à chaque station.
 //  Trois nombres jamais mélangés : `wert` = attendu (estimation), `sichtbar` = ce qui manque déjà (un fait), `ungewiss` = sans comparaison.
@@ -19,7 +19,7 @@ import { dayDate, isoDay } from "../../../../../lib/dates.js";
 import { prognoseJeGare } from "../optimum/prognose.js";
 import { ausgangAm, faelligBei, lageAm, tagesEnde, LAGEN, LN_TAGE } from "./fakten.js";
 
-export const MIN_FAELLE = 5;
+export const MIN_FAELLE = 1;   // ordre du 24.12 : plus de minimum inventé ; le nombre de cas est dit à côté de l’estimation
 export const STATIONEN = Object.freeze([
   { nr: 1, name: "Beauftragt", profil: "projektmanager", verlust: "im Vertrag, aber nicht geplant" }, { nr: 2, name: "Geplant", profil: "einsatzleiter", verlust: "niemand auf dem Posten" },
   { nr: 3, name: "Bestätigt", profil: "einsatzleiter", verlust: "ohne Zusage" }, { nr: 4, name: "Durchgeführt", profil: "einsatzleiter", verlust: "nicht durchgeführt" },
@@ -146,8 +146,8 @@ export function prognoseTafel(L, { T, historie = null, weeks = null, projekte = 
         if (!L.gelesen.plan) return { ...leer, grund: "Wochenplan nicht gelesen." };
         if ((s.nr === 3 && !L.gelesen.antworten) || (s.nr === 4 && !L.gelesen.durch) || (s.nr === 5 && !L.gelesen.ln)) return { ...leer, grund: `${{ 3: "Zusagen", 4: "Durchführung", 5: "Leistungsnachweise" }[s.nr]}: nicht gelesen.` };
         const z = F.stationen[s.nr], g = (guete && guete[h.key] && guete[h.key][s.nr]) || null;
-        return { ...leer, ...z, geprueft: g ? g.geprueft : 0, fehler: g ? g.fehler : null, spanne: z.wert != null && g && g.geprueft >= 4 ? { von: Math.max(0, z.wert - g.groesster), bis: z.wert + g.groesster + z.ungewiss } : null,
-          grund: !z.schichten ? "Hier ist in dieser Zeit nichts fällig." : z.wert == null ? `Weniger als ${MIN_FAELLE} vergleichbare Schichten: keine Schätzung.` : null };
+        return { ...leer, ...z, geprueft: g ? g.geprueft : 0, fehler: g ? g.fehler : null, spanne: z.wert != null && g && g.geprueft >= 1 ? { von: Math.max(0, z.wert - g.groesster), bis: z.wert + g.groesster + z.ungewiss } : null,
+          grund: !z.schichten ? "Hier ist in dieser Zeit nichts fällig." : z.wert == null ? "Keine vergleichbare Schicht: keine Schätzung." : null };
       }
       const g = V.gelesen ? V.gares[s.nr - 1] : null, x = g ? g.horizonte.find((y) => y.key === h.key) : null;
       if (!x || x.wert == null) return { ...leer, grund: x ? x.satz : V.gelesen ? "Verlauf dieser Station: nicht gelesen." : V.grund };

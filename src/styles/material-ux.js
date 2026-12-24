@@ -85,20 +85,6 @@ export const MATERIAL_UX_CSS = `
 .shell .tbl-karten.tk-dicht .tbl td:is(.b:first-child,.no-print):before{content:none}
 .shell .tbl-karten.tk-dicht .tbl td.no-print{flex-direction:row;justify-content:flex-end;gap:var(--sp-4)}
 }
-/* Z4 · 24.12.2026, Telefon, « Planung & Ausgabe » : eine geplante Position war eine Karte von 590 px, die Woche 2 800 px länger als vorher.
-   Jetzt drei Zeilen : Material und ×, Tag und Status, Menge (Box) und Standort. Jede Angabe bleibt zu sehen und zu ändern. */
-@media(max-width:620px){
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--sp-2);align-items:start}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td{grid-column:span 4;order:5;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;min-width:0}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td:before{flex:0 0 auto;max-width:none;padding:0}
-.shell .content .table-scroll.tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td>:is(.gf,.inp),.shell .content .table-scroll.tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td>.gf>.inp{width:100%;max-width:100%;min-width:0}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td:nth-child(2){grid-column:span 5;order:1}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td:nth-child(7){grid-column:span 1;order:2;align-self:end}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td:nth-child(1){grid-column:span 2;order:3}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td:nth-child(5){order:4}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td:is(:nth-child(3),:nth-child(4)){grid-column:span 2}
-.shell .tbl-karten .tbl tr:has([data-anker="mat.position-status"])>td:nth-child(4):not(:empty)~td:nth-child(6){grid-column:1/-1}
-}
 .modal-b .kf-lt-akt>.btn-prim{margin-top:0}
 /* ---- fin r3638 · Material-UX ---- */
 `;

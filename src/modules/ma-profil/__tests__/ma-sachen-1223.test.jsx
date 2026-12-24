@@ -42,7 +42,7 @@ describe("Profil : chaque bouton répond, chaque ligne se comprend", () => {
   it("Unterkunft : des mots devant les valeurs, plus d'emoji ; le bouton d'aide dit ce qu'il fait", () => {
     const uk = PROFIL.slice(PROFIL.indexOf('id="pf-unterk"'));
     for (const w of ["Zeitraum", "Adresse", "Kontakt", "Baustelle"]) expect(uk, w).toContain(w);
-    expect(PROFIL).not.toContain("Ersteinrichtung ansehen"); expect(PROFIL).toContain("Diese Seite erklären");
+    expect(PROFIL).toContain('data-anker="ma-profil-tutorial" onClick={onTutorial}>{tt("Ersteinrichtung ansehen (erste Anmeldung)")}');   // 24.12 : le Chef veut les écrans du 22.12, le nom d'avant est revenu
   });
 });
 

@@ -46,7 +46,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte d'écran passe par `tt()`.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { nachfuehrenAufKommandoAn } from "../../../lib/dokument/nachfuehrenAufKommando.js";
+import { KONTROLLE_SCHLUESSEL, ehrlichToast } from "../ehrlichToast1224.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { nachfuehrenAufKommandoAn } from "../../../lib/dokument/nachfuehrenAufKommando.js";
 // 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
 import {
   nachfuehrEntscheid, planStaendeDesKastens, vorbereitungInhalt,
@@ -94,8 +94,9 @@ export default function KontrolleVorbereiten({
   // la donner, tel que la matrice le règle aujourd'hui.
   freigabeGelesen: qmGelesen = true, freigabeGefallen = false, akteGelesen = true, akteGefallen = false, darfFreigeben = false, freigabeRollen = null,
   onFreigeben, onFreigabeZurueckziehen,
-  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast, onErfassungSpeichern, onFoto, darfErfassen = darfSchreiben, // R34 : la saisie « In der App ausfüllen » (dateien || qm_freigabe)
+  onRueckgabe, onZustand, onNeueVersion, onVersion, onSchliessen, toast: rohToast, onErfassungSpeichern, onFoto, darfErfassen = darfSchreiben, // R34 : la saisie « In der App ausfüllen » (dateien || qm_freigabe)
 }) {
+  const toast = useMemo(() => ehrlichToast(rohToast, KONTROLLE_SCHLUESSEL), [rohToast]);   // P1 24.12 : « vorbereitet » seulement quand le serveur l'a
   const freigabeGelesen = qmGelesen && akteGelesen;   // P1 23.12 : sans le registre des Akten, le bogen partait (et se suivait) sans son Aktennummer
   const [umfang, setUmfang] = useState(UMFANG_SCHICHT);
   const [gewaehlt, setGewaehlt] = useState(

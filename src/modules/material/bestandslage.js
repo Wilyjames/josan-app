@@ -14,7 +14,7 @@ import { clean, euro } from "../../lib/format.js";
 import { mengeZahl } from "./logic.js";
 import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { einheitFamilie, einheitWort } from "./materialName.js";   // §17.24 : la table des familles, une seule autorité
-import { verlaufEhrlichAn, MATERIAL_MINDEST, materialVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : aucune différence)
+import { verlaufEhrlichAn, materialVerlaufText } from "../../lib/zwilling/verlaufEhrlich.js";   // Z1 V394 (13.12) : clé zwilling:verlauf_ehrlich_1213 (AUS : aucune différence)
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
 const norm = (s) => clean(s).toLowerCase();
@@ -187,28 +187,23 @@ export function bedarfPrognose(einsatz = {}, historie = [], regeln = {}) {
     g.summe += proEinheit; g.n += 1;
     jeArtikel.set(k, g);
   }
-  // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : sous la clé, un article vu sur moins de MATERIAL_MINDEST Baustellen
-  // semblables n'a PAS de quantité proposée (une ou deux observations ne font pas une moyenne) ; la liste porte alors
-  // `verlauf` — la base réelle (le plus grand nombre de Baustellen trouvé pour un article), dite à l'écran. `g.n` compte
+  // Z1 V394 (13.12, clé zwilling:verlauf_ehrlich_1213) : sous la clé, chaque article vu au moins une fois a sa quantité, avec sa
+  // base (ordre du Chef, 24.12.2026 : plus de minimum de 3 Baustellen) ; sans aucune Baustelle semblable, la liste porte
+  // `verlauf` et l'écran le dit. `g.n` compte
   // une ligne d'historique par article et par Baustelle passée (l'hôte en pousse une par ligne Material du bloc). AUS :
   // la boucle d'hier, aucun champ de plus.
   const ehrlich = verlaufEhrlichAn();
-  let faelle = 0; let ohnePrognose = 0; let mitPrognose = 0;
+  let faelle = 0;
   for (const [, g] of jeArtikel) {
     faelle = Math.max(faelle, g.n);
-    if (ehrlich && g.n < MATERIAL_MINDEST) { ohnePrognose += 1; continue; }
-    mitPrognose += 1;
     add(g.artikelId, g.name, (g.summe / g.n) * team * tage,
-      `Ø aus ${g.n} ähnlichen Baustelle(n)`);
+      ehrlich ? `Ø aus ${g.n} ${g.n === 1 ? "ähnlicher Baustelle" : "ähnlichen Baustellen"}` : `Ø aus ${g.n} ähnlichen Baustelle(n)`);
   }
 
   const liste = [...out.values()]
     .map((x) => ({ ...x, quelle: x.herkunft.join(" + "), vorschlag: true }))
     .sort((a, b) => b.menge - a.menge);
-  if (ehrlich && (!faelle || ohnePrognose > 0)) {
-    const v = { faelle, ohnePrognose, mitPrognose, mindest: MATERIAL_MINDEST };
-    liste.verlauf = { ...v, kein: !faelle, text: materialVerlaufText(v) };
-  }
+  if (ehrlich && !faelle) liste.verlauf = { faelle, kein: true, text: materialVerlaufText() };
   return liste;
 }
 

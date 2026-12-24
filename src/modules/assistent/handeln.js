@@ -41,7 +41,7 @@
 // ============================================================
 import { readFromKarte, schalterAn } from "../../data/backendFlag.js";
 import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js"; import { gefallenerSchritt, laufOffen } from "../../lib/assistent/auftragLauf.js";
-import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
+import { anzeigeTag } from "../../lib/dates.js"; import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
 
 export const HANDELN_SCHALTER = "josan.handeln";
 export const HANDELN_ART = Object.freeze({ SCHICHT: "schicht", ANTRAG: "antrag", NACHFASSEN: "nachfassen" });
@@ -69,7 +69,7 @@ const zeitWort = (z) => {
   if (!z) return "";
   if (typeof z === "string") return z;
   if (z.datum) return [z.datum.tag, z.datum.monat, z.datum.jahr].filter((x) => x != null).join(".");
-  if (z.iso) return z.iso;
+  if (z.iso) return schalterAn("josan:zwilling_eins_1223") === true ? anzeigeTag(z.iso) : z.iso;   // « Wann 25.12.2026 », jamais « 2026-12-25 » (S1-FRAGEN, AUS : comme hier)
   if (z.kw != null) return `KW ${z.kw}`;
   return "";
 };

@@ -62,16 +62,14 @@ describe("U8.2 — un biais, pas un accident", () => {
     expect(txt).toMatch(/6/);
   });
 
-  it("F2 · trop peu de mesures → on ne conclut PAS", () => {
-    // Deux Schichten ne font pas une tendance — et on le DIT, plutot que de
-    // laisser un chiffre s'afficher comme s'il valait quelque chose.
-    const z = [40, 45].map((p) => zeile("Mainz", p));
+  it("F2 · dès la première mesure, l’écart se dit AVEC son nombre (ordre du 24.12, hier 5)", () => {
+    // La personne juge ce que vaut un chiffre tiré d'une seule Schicht : le nombre est à côté.
+    const z = [40].map((p) => zeile("Mainz", p));
     const [f] = systematischeFehler(z, { achse: ACHSE.STUNDEN });
-    expect(f.systematisch).toBe(false);
-    expect(f.grund).toBe("zu_wenige_proben");
-    expect(f.medianProzent, "aucun chiffre a afficher").toBe(null);
-    expect(systematikText(f), "et aucune phrase").toBe("");
-    expect(SYSTEMATIK_MIN_PROBEN).toBe(5);
+    expect(f.systematisch).toBe(true);
+    expect(f.n).toBe(1);
+    expect(systematikText(f)).toMatch(/40 % \(1 Messung\)$/);
+    expect(SYSTEMATIK_MIN_PROBEN).toBe(1);
   });
 
   it("F3 · des écarts qui s'annulent ne sont PAS un système", () => {
@@ -115,8 +113,7 @@ describe("U8.2 — un biais, pas un accident", () => {
     const [f] = systematischeFehler(z, { achse: ACHSE.STUNDEN });
     expect(f.n, "seules les trois mesurables comptent").toBe(3);
     expect(f.verworfen).toBe(3);
-    expect(f.systematisch, "…et trois ne suffisent pas").toBe(false);
-    expect(f.grund).toBe("zu_wenige_proben");
+    expect(f.medianProzent, "le 999 n'entre pas").toBe(11);
   });
 
   it("F7 · un groupe dont on ne peut rien dire ne DISPARAÎT pas", () => {
@@ -124,7 +121,7 @@ describe("U8.2 — un biais, pas un accident", () => {
     // probleme. C'est le contraire de ce qu'on veut dire.
     const z = [
       ...[10, 14, 11, 13, 12, 15].map((p) => zeile("Frankfurt", p)),
-      ...[40, 45].map((p) => zeile("Mainz", p)),
+      ...[40, 45].map((p) => zeile("Mainz", p, { vergleichbar: false })),
     ];
     const r = systematischeFehler(z, { achse: ACHSE.STUNDEN });
     expect(r.map((x) => x.gruppe).sort()).toEqual(["Frankfurt", "Mainz"]);

@@ -63,9 +63,12 @@ function besteRegel(worte, ma) {
 const LEER = new Set(["jemand", "haben", "da", "bleibt", "losgehen", "waslos", "zeig", "moechte", "koennte", "alles", "passt", "funktioniert", "bringen", "zwischen", "sitzt", "zuerst", "wiekommt", "wiegross", "rechnenmit", "bereit", "freietage", "stehtum", "sindwir", "hinterher", "wer", "wo", "wann", "wieviel", "warum", "kann", "nicht", "heute", "morgen", "gestern", "woche", "monat", "vonwem", "fehlt", "meine", "meins", "baustelle", "person", "wasist", "wasda", "kommt", "komplett", "gegen", "hatgeraet", "braucht", "wenig", "viele", "offen", "letzter", "stehtwo", "laeuft", "machen", "andere", "fueruns", "system", "josan"]);
 /** « Was passiert, wenn … » est une hypothèse, pas une question du catalogue. */
 const waereWenn = (t) => /^(was ware wenn|was passiert wenn|wenn|et si|what if)\b/.test(teile(t).join(" "));
+/** « Max Muster morgen einplanen », « Max Muster yarın planla » : l'ordre est au bout. Un ordre ne reçoit pas de question à la place. */
+const AM_ENDE = new Set(["einplanen", "einteilen", ...Object.values(VERBEN).flatMap((e) => e.tr || []).map((w) => teile(w).join(" ")).filter((w) => w.length >= 5 && !w.includes(" "))]);
+const endetAlsAuftrag = (t) => { const w = teile(t); return !/\?\s*$/.test(String(t)) && AM_ENDE.has(w[w.length - 1]) && !w.some((x) => ["wer", "wen", "kim", "wann", "kac", "hangi", "nasil", "neden"].includes(x)); };
 /** « Meintest du … ? » : les questions les plus proches (au plus `max`), quand aucune n'est sûre. Un sujet doit être dit ; sinon rien. */
 export function naechste(text, { ma = false, max = 3 } = {}) {
-  if (istAuftrag(text) || waereWenn(text)) return [];
+  if (istAuftrag(text) || endetAlsAuftrag(text) || waereWenn(text)) return [];
   const da = ideen(teile(klar(text))), je = new Map();
   if (![...da.keys()].some((x) => !LEER.has(x))) return [];
   for (const r of REGELN) {
@@ -140,7 +143,7 @@ const FEST = [
 const FESTNAME = /^(noel|silvester|sylvester|craciun)$/;
 const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
-const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt)\b/;
+export const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt|getankt|gemacht|passiert|ausgegeben|bekommen|verdient|eingegangen|geschlafen)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */

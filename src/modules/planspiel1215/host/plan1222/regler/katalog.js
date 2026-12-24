@@ -26,7 +26,7 @@ const R1 = (x) => Math.round(x * 10) / 10;
 const txt = (v) => (v == null ? "" : String(v).replace(/\s+/g, " ").trim());
 const liste = (x) => (Array.isArray(x) ? x : []);
 const her = (key, text = HERKUNFT_TEXT[key]) => ({ key, text });
-const herSoll = (s) => (istStandard(s) ? her("start", "Standardwert") : her("leitung"));   // C2-EINSTELLEN W9 : posé par la migration, pas encore choisi par une personne
+const herSoll = (s) => (istStandard(s) ? { ...her("start", "Standardwert"), gespeichert: true } : her("leitung"));   // C2-EINSTELLEN W9 : posé par la migration, pas encore choisi par une personne
 const gelesen = (wert, text, herkunft, seit = null) => ({ wert, text, herkunft, seit });
 const nicht = (quelle) => ({ wert: null, text: TEXT.nichtGelesen, herkunft: null, seit: null, nichtGelesen: quelle });
 /** Trois destinataires du catalogue ne sont pas des profils du bureau (zwilling_zeile_profile, 20261213030000) : la personne concernée, le Sakra de la Schicht, tout le bureau. */

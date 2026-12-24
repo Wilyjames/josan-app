@@ -14,3 +14,8 @@ d'un collègue reste) ; un projet garde toujours un titre ou une Projekt-Nr. ; t
 **AUS / Rückweg** : aucun bouton. Les corrections déjà faites restent (elles sont au Verlauf).
 
 **Banc** : `src/modules/projekte/__tests__/p1-projekte-1223.test.jsx`.
+
+**24.12.2026, « Auftragssumme (netto) »** : le même formulaire porte ce champ, rangé dans `projekt.erloes` (la marge le lisait déjà, aucun
+écran ne l'écrivait). Même droit `projekte` ; vu dans la fiche, à côté du budget. Sans lui, la marge se compte sur les Rechnungen du projet
+au Rechnungsausgang et l'écran le dit ; une facture sans montant ou partagée avec un autre projet est nommée, pas comptée.
+Banc : `src/modules/projekte/__tests__/auftragssumme-1224.test.jsx`.

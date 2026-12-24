@@ -26,6 +26,7 @@ const SAETZE = {
   in_arbeitszeit: "Die Schicht ({schicht}) liegt in der Dauer der Arbeiten nach Abschnitt 1.4 ({plan}).",
   schichtzeit_fehlt: "Die Schicht hat keine lesbare Uhrzeit[ ({uhrzeit})], der Abgleich mit der Dauer der Arbeiten nach Abschnitt 1.4 ist nicht möglich.",
   schicht_ausserhalb_arbeitszeit: "Die Schicht ({schicht}) liegt außerhalb der Dauer der Arbeiten nach Abschnitt 1.4 ({plan}).",
+  schicht_an_feiertag: "Der {datum} ist ein gesetzlicher Feiertag[ in {land}]: Der Sicherungsplan erlaubt die Arbeiten nach Abschnitt 1.4 nur werktags ({plan}).",
   schicht_ueberragt_arbeitszeit: "Die Schicht ({schicht}) reicht[ {minuten} Minuten] über die Dauer der Arbeiten nach Abschnitt 1.4 ({plan}) hinaus, bitte prüfen.",
   schicht_ausserhalb_tageszeit_des_plans: "Die Schicht ({schicht}) liegt außerhalb der in Abschnitt 1.4 genannten Uhrzeiten ({plan}), bitte prüfen.",
   arbeitszeit_nicht_lesbar: "Die Dauer der Arbeiten nach Abschnitt 1.4 ist nicht in lesbarer Form angegeben[ ({text})], die Uhrzeit der Schicht wird nicht geprüft.",
