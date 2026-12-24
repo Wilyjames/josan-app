@@ -27,5 +27,10 @@ Clé : aucune nouvelle. Migration : aucune.
 - Tous les modules : la bande « Josan denkt mit » est partie ou réduite à une ligne (S1).
 - Heute du Mitarbeiter : la petite semaine montre des points au lieu du nom de la Baustelle (CSS-TELEFON).
 
+## Comparé, rien de perdu
+- Abweichung ouverte (QM, 1440) : dialogues Bewerten, Sofortmaßnahme, Ursachen, Erklärung anfordern, Maßnahme hinzufügen.
+- Audit créé (QM, 1440) : étapes 2, 3 et 4 ; seules les dates sont passées en allemand.
+- Verbandbuch avec deux accidents inventés : Verwaltung 1440, Chefin 390.
+
 ## Non fait
-- Écrans avec un accident enregistré ; dialogues d'une Abweichung ouverte, geste par geste ; étapes 2 à 6 d'un Audit créé ; profils autres que les quatre.
+- Dialogue « Dossier schließen » (le bouton n'a répondu dans aucune des deux versions : clic pas possible dans mon essai) ; Audit, étapes 5 et 6 ; feuille « Arbeitsunfall melden » ouverte sur le téléphone ; autres profils que QM, Chefin, Verwaltung, Mitarbeiter.
