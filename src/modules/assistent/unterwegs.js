@@ -179,7 +179,7 @@ function urlaub(q, { welt, kontext, jetzt }) {
 }
 
 function defekt(q, { welt, kontext, jetzt }) {
-  if (!DEFEKT.test(q) || FRAGT.test(q)) return null;
+  if (!DEFEKT.test(q) || FRAGT.test(q) || /\b(?:versicherung|unfallbericht|schadens?meldung|werkstatt)\b/iu.test(q)) return null;   // S2 24.12 : « Bereite die Meldung an die Versicherung vor: Panne » ist ein eigener Auftrag, kein Ausfall von heute
   const src = welt && welt.wissen && welt.wissen.r_fuhrpark, l = src && Array.isArray(src.fahrzeuge) ? src.fahrzeuge.filter((f) => f && txt(f.kennzeichen)) : null, da = fahrzeugeImSatz(q, l || []);
   const f = da.length === 1 ? da[0] : null; if (!f && !WAGEN.test(q)) return null;
   const was = (k) => `Weise dem Fuhrpark eine Aufgabe zu: ${k} ist ausgefallen, bitte Ersatzfahrzeug für heute stellen, bis ${anzeigeTag(berlinTag(jetzt))}`, gesten = nurSichtbar([zu("fzliste", "Fahrzeuge öffnen")], kontext);

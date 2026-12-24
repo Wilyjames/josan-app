@@ -1,6 +1,6 @@
 // JOSAN HANDELN 15 (A4, 24.12.2026, N3) — Material : rendre, abîmer, perdre, commander, « nicht erhalten ». Appelé par handelnRessourcen.js ; les portes sont celles des écrans.
 import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js"; import { txt, klein, nein, maVon, orteIm, tagLesen, rufNeu, TAGWORT, RUECKNAHME } from "../handelnBueroHilfe.js";
-import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT, oeffnen } from "./rsLesen.js";
+import { fragenStatt } from "./werMacht.js"; import { holen, frisch, schreiben, recht, ohneRecht, GEAENDERT, oeffnen } from "./rsLesen.js";
 
 export const MT_TUER = Object.freeze({ PRUEFEN: "rueckgabeAnnehmen", ZURUECK: "rueckgabeBuchen", SCHADEN: "schadenBuchen" });
 const repo = async () => (await import("../../material/repository.js")).materialRepository; const logik = () => import("../../material/logic.js");
@@ -46,7 +46,7 @@ const BIS = new RegExp(`\\bbis\\s+(?:zum\\s+|am\\s+)?(${TAGWORT})`, "iu");
 export async function bestellenLesen(o0, h) {
   const r = await holen(o0, "rsMaterial"); if (r.halt) return r; const { q } = r, o = mitDaten(o0, q); const l = h.artikel(o.satz, o.welt); if (l.length > 1) return { halt: "Mehrere Artikel heißen so. Nenn bitte den ganzen Namen." }; const a = l[0] || null, wort = h.wort(o.satz), was = a ? txt(a.name) : wort && wort[0].toUpperCase() + wort.slice(1); if (!was) return { halt: "Was soll bestellt werden? Nenn bitte Menge und Artikel." };
   const m = mengeIm(h.ziffern(o.satz)), menge = typeof m === "number" ? m : null; const b = BIS.exec(o.satz), bis = b ? tagLesen(b[1], o.jetzt) : berlinTagPlus(berlinTag(o.jetzt), 7); if (!bis) return { halt: "Dieser Tag ist schon vorbei." }; const zeilen = [["Artikel", was], ["Menge", menge ? zahl(menge) : "nicht genannt"], ...(a ? [["Im Lager", zahl((await lage(q, a)).lager)]] : []), ["Bis", anzeigeTag(bis)]]; if (!menge) return { halt: `Wie viele? Zum Beispiel: Bestell 10 ${a ? txt(a.name) : was} nach`, zeilen };
-  const { darfAufgabeZuweisen } = await import("../../koordination/logic.js"); if (!darfAufgabeZuweisen(o.kontext.drole)) return { halt: "Bestellen kann die App nicht, und dein Profil weist keine Aufgaben zu.", zeilen }; const titel = `${zahl(menge)} × ${was} nachbestellen`;
+  const { darfAufgabeZuweisen } = await import("../../koordination/logic.js"); if (!darfAufgabeZuweisen(o.kontext.drole)) return { halt: "Bestellen kann die App nicht, und dein Profil weist keine Aufgaben zu.", zeilen, weiter: fragenStatt("material", `${zahl(menge)} × ${was} nachbestellen, bis ${anzeigeTag(bis)}`) }; const titel = `${zahl(menge)} × ${was} nachbestellen`;
   return { zeilen, offen: ["Die App bestellt nicht selbst beim Händler. Es wird eine Aufgabe für das Material."], schritt: { porte: "aufgabeAnlegen", args: { an: "material", titel, bis, ruf: rufNeu(), profil: o.kontext.drole }, text: `Die Aufgabe anlegen: ${titel}` } };
 }
 

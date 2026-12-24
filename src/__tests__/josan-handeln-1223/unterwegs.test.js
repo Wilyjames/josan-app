@@ -47,6 +47,7 @@ describe("Wily unterwegs", () => {
   });
   it("Urlaub, Fahrzeug, Anruf, mein Einsatz", () => {
     const r = u("Ida Fantasius möchte am Freitag Urlaub"); eineFrage(r); expect(r.f.vorschlaege[0].frage).toBe("Trag für Ida Fantasius Urlaub ein vom 25.12.2026 bis 25.12.2026"); const tag = u("Ida Fantasius möchte Urlaub"); expect(texte(tag).at(-1)).toBe("An welchem Tag?"); expect(texte(u("Freitag", { faden: [{ id: "a", text: "x", f: tag.f }] }))[0]).toMatch(/morgen nicht eingeteilt/);
+    for (const q of ["Bereite die Meldung an die Versicherung für XX-UE 101 vor: Panne am 22.12.", "Lege einen Werkstatt-Termin für XX-UE 101 an: Kupplung defekt"]) expect(JSON.stringify(u(q)), q).not.toContain("fällt aus");   // ein eigener Auftrag, kein Ausfall von heute
     const d = u("Das Auto XX-UE 101 springt nicht an"); eineFrage(d); expect(texte(d)).toEqual(["XX-UE 101 fällt aus.", "Zugeordnet ist es Dario Beispiel.", "Soll der Fuhrpark ein Ersatzfahrzeug stellen?"]); const w = u("Das Auto ist kaputt"); expect(texte(w).at(-1)).toBe("Welches Kennzeichen hat es?"); expect(texte(u("XX-UE 101", { faden: [{ id: "a", text: "x", f: w.f }] }))[0]).toBe("XX-UE 101 fällt aus.");
     expect(texte(u("Ruf Ida Fantasius an"))).toEqual(["Anrufen kann ich nicht.", "Soll ich Ida Fantasius schreiben?"]); expect(texte(u("Wo bin ich heute eingesetzt"))).toEqual(["Du bist heute nicht im Wochenplan eingeteilt."]);
   });

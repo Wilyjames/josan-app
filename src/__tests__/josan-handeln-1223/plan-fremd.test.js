@@ -11,7 +11,7 @@ describe("les ordres du plan, profil par profil", () => {
     for (const drole of Object.keys(DROLE_LABEL).filter((d) => d !== "mitarbeiter")) for (const s of ORDRES) {
       const k = await karte(s, drole), schreibt = (ansichtenVon(drole) || []).includes("plan") && darf(["plan"], { drole }); expect(k, `${drole} · ${s}`).toBeTruthy();
       if (schreibt) { eigen += 1; expect(k.blockiert, drole).not.toBe(true); continue; }
-      fremd += 1; expect(k.blockiert).toBe(true); const t = JSON.stringify(k.antwort); expect(t, drole).toContain("Das macht die Einsatzleitung"); expect(t).toContain("Weise der Einsatzleitung eine Aufgabe zu: ");
+      fremd += 1; expect(k.blockiert).toBe(true); const t = JSON.stringify(k.antwort); expect(t, drole).toContain("Das macht die Einsatzleitung"); expect(t, drole).toContain(drole === "qm" ? "Frag die Einsatzleitung: " : "Weise der Einsatzleitung eine Aufgabe zu: ");
     }
     expect(fremd).toBeGreaterThan(0); expect(eigen).toBeGreaterThan(0);
   });
@@ -28,5 +28,10 @@ describe("les ordres du plan, profil par profil", () => {
     const eins = f({ ansichten: ["fzwartung"], recht: ["fuhrpark"] }, "Leg einen Termin an"); expect(eins.vorschlaege).toHaveLength(1);
     expect(sagt("Ja", eins)).toEqual({ satz: eins.vorschlaege[0].frage }); expect(sagt("Ja, bitte", eins).satz).toBe(eins.vorschlaege[0].frage); expect(JSON.stringify(sagt("Nein", eins))).toContain("ich mache nichts");
     const zwei = { ...eins, vorschlaege: [{ text: "An die Einsatzleitung", frage: "A" }, { text: "An die Verwaltung", frage: "B" }] }, r = sagt("Ja", zwei); expect(JSON.stringify(r.f)).toContain("An wen?"); expect(r.f.vorschlaege).toHaveLength(2); expect(sagt("Verwaltung", r.f)).toEqual({ satz: "B" });
+  });
+  it("QM schlägt vor, es weist nicht zu : die Frage an die Abteilung statt einer Sackgasse", async () => {
+    const { NUR_VORSCHLAG_ROLLEN } = await import("../../modules/koordination/logic.js"), { NUR_FRAGEN } = await import("../../modules/assistent/voll1224/werMacht.js"); expect([...NUR_FRAGEN]).toEqual([...NUR_VORSCHLAG_ROLLEN]);
+    const a = await karte("Weise der Verwaltung eine Aufgabe zu: Vertrag prüfen, bis 12.01.2099", "qm"), f = a.antwort.vorschlaege[0].frage; expect(f).toBe("Frag die Verwaltung: Könnt ihr das bitte übernehmen? Vertrag prüfen"); expect(bueroBefehl(f, { welt, kontext: { drole: "qm" }, jetzt }).buero.id).toBe("fragen");
+    const b = await karte("Lade Max Muster zur App ein", "qm"); expect(JSON.stringify(b.antwort)).toContain("Frag die "); expect(JSON.stringify(b.antwort)).not.toContain("Weise ");
   });
 });
