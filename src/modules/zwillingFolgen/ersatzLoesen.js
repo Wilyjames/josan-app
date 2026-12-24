@@ -53,8 +53,8 @@ export async function absagenLesen(schichten, weeks, { bestaetigung = null, msgs
   }
   return aus;
 }
-/** Absent ce jour-là d'après l'Antrag de l'app ; le moteur le sait, la feuille doit le nommer pour prendre SA place. */
-const abwesend = async (stand, p, iso) => { const { abwesendGemeldet } = await import("../planspiel1215/host/plan1222/hand/handgriffe/plan.js"); return abwesendGemeldet(L(stand.antraege), p.name, iso); };
+/** Qui est absent, d'après la règle avec laquelle l'app envoie le plan (genehmigt et pas repris) : un Antrag encore ouvert n'enlève personne, sinon le mauvais nom serait remplacé (vu au banc). */
+const abwesendLeser = async (stand) => { const { abwesenheitsLeser } = await import("../einsatzsteuerung/planSenden.js"), je = new Map(); return async (s, p) => { if (!je.has(s.weekTag)) je.set(s.weekTag, await abwesenheitsLeser({ antraege: L(stand.antraege), monday: stand.weeks.find((w) => txt(w.tag) === s.weekTag).monday })); return !!je.get(s.weekTag)({ name: p.name, maId: p.maId || null, weekTag: s.weekTag, block: s.block, tag: s.tag, pi: p.pi }); }; };
 
 const teilVon = (g, ids) => { const M = new Set(ids), schichten = g.schichten.filter((s) => M.has(s.id)); return { ...g, schichten, offen: L(g.offen).filter((o) => !Array.isArray(o.ids) || o.ids.some((i) => M.has(i))) }; };
 export const kennungVon = (g) => g.schichten.map((s) => `${s.id}=${s.personen.map((p) => p.id || p.name).sort().join("+")}`).sort().join(";");
@@ -81,8 +81,8 @@ async function wegeJetzt(dinge, { standVon, jetzt, absagen, anzahl }) {
   for (const d of dinge) { const mm = /^(?:mitarbeiter|mensch|person):(.+)$/.exec(txt(d.id)), person = mm && txt((leute.find((x) => txt(x.id) === mm[1]) || {}).name); von.set(d.id, { person, l: schichtenVon(d, alle, stand.weeks, { heute, person }) }); }
   const S = [...new Map([...von.values()].flatMap((x) => x.l).map((s) => [s.id, s])).values()];
   if (!S.length) { for (const d of dinge) je[d.id] = { wege: [], grund: KEINE_SCHICHT }; return { je }; }
-  const weg = await (absagen || absagenLesen)(S, stand.weeks), faelltAus = [], ev = [], mitWeg = new Set();
-  for (const s of S) for (const p of s.leute) { const nein = L(weg[s.id]).some((x) => gleicherName(x.name, p.name)), krank = !nein && await abwesend(stand, p, s.iso); if (!nein && !krank) continue; mitWeg.add(`${s.id}|${klein(p.name)}`); faelltAus.push({ name: p.name, id: p.maId, von: s.iso, bis: s.iso }); if (nein) ev.push({ art: "ausfall", personId: p.maId || `name:${p.name}`, von: s.iso, bis: s.iso }); }
+  const weg = await (absagen || absagenLesen)(S, stand.weeks), faelltAus = [], ev = [], mitWeg = new Set(), abwesend = await abwesendLeser(stand);
+  for (const s of S) for (const p of s.leute) { const nein = L(weg[s.id]).some((x) => gleicherName(x.name, p.name)), krank = !nein && await abwesend(s, p); if (!nein && !krank) continue; mitWeg.add(`${s.id}|${klein(p.name)}`); faelltAus.push({ name: p.name, id: p.maId, von: s.iso, bis: s.iso }); ev.push({ art: "ausfall", personId: p.maId || `name:${p.name}`, von: s.iso, bis: s.iso }); }
   // d'une personne, seules les Schichten où ELLE manque ; d'une Baustelle ou d'une Schicht, tout ce qui y manque
   for (const x of von.values()) if (x.person) x.l = x.l.filter((s) => mitWeg.has(`${s.id}|${klein(x.person)}`));
   // Ici seule la personne est cherchée. Du Material qui manque est une autre cause de la ville, avec ses propres boutons : il ne doit pas cacher qui est libre. De même un véhicule ou un lit introuvable,
@@ -142,7 +142,7 @@ export async function wegeTun(auftraege, { hand = handHolen, senden = planAn } =
   for (const tag of new Set([...gs.keys()].map((id) => id.split("|")[0]))) {
     const { H, U, V, porten } = await hand(tag), schichten = [...gs.values()].filter((s) => s.id.startsWith(`${tag}|`)), f = porten.fenster(), titel = "Ersatz einsetzen", rest = [];
     const { ok, wahl, grund } = V.wahlLesen({ kanal: V.KANAL, v: V.VERSION, art: "uebernehmen", ruf: "loesung", titel, schichten, faelltAus: [...aus.values()], offen: [...offen.values()].filter((o) => !Array.isArray(o.ids) || o.ids.some((i) => i.startsWith(`${tag}|`))) });
-    const T = ok && f ? await U.uebersetzen(wahl, porten) : { nichtGelesen: grund || "Der Wochenplan ist hier gerade nicht geladen.", aktionen: [], selbst: [] };
+    const T = ok && f ? await U.uebersetzen({ ...wahl, genau: true }, porten) : { nichtGelesen: grund || "Der Wochenplan ist hier gerade nicht geladen.", aktionen: [], selbst: [] };
     if (T.nichtGelesen) { for (const s of schichten) schlecht.set(s.id, T.nichtGelesen); continue; }
     const tun = async (aktionen) => { const plan = await H.handPlan(aktionen, { titel, porten, accord: false }), erg = await H.handAusfuehren(plan, { ja: true, porten, accord: false }); if (erg.schritte.some((s) => H.kannZurueck(s))) ergebnisse.push({ weekTag: tag, erg }); return erg.schritte; };
     const wer = new Map(); for (const a of T.aktionen) { if (a.art === H.ART.planSenden) continue; if ([H.ART.besetzen, H.ART.ersatz].includes(a.art)) wer.set(a.objekt.id, [...(wer.get(a.objekt.id) || []), a]); else rest.push(a); }

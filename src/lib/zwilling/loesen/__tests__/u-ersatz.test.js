@@ -30,6 +30,10 @@ describe("die Wege", () => {
     expect(w).toBeTruthy(); expect(w.namen).not.toContain("Person p3"); expect(w.g.faelltAus).toEqual([{ name: "Person p3", id: "p3", von: MI, bis: MI }]);
     expect((await ersatzWege([{ id: "mitarbeiter:p4", name: "Person p4" }], { standVon: () => st, jetzt: JETZT, absagen: nein("Person p3") })).je["mitarbeiter:p4"].grund).toBe("Hier fehlt niemand mehr.");
   });
+  it("ein offener Antrag nimmt niemanden heraus, ein genehmigter schon : ersetzt wird genau, wer fehlt", async () => {
+    const mit = (status) => { const st = voll(); st.antraege = [{ id: "a1", typ: "urlaub", status, name: "Person p4", mitarbeiterId: "p4", maId: "p4", von: MI, bis: MI }]; return ersatzWege([D], { standVon: () => st, jetzt: JETZT, absagen: nein("Person p3") }); };
+    expect((await mit("offen")).je[D.id].wege[0].g.faelltAus.map((x) => x.name)).toEqual(["Person p3"]); expect((await mit("genehmigt")).je[D.id].wege.flatMap((w) => w.g.faelltAus.map((x) => x.name))).toEqual(expect.arrayContaining(["Person p3", "Person p4"]));
+  });
   it("alles besetzt : kein leerer Knopf, der Grund ; die Aufgabe bleibt", async () => {
     const r = await ersatzWege([D], { standVon: () => voll(), jetzt: JETZT, absagen: ohne }); expect(r.je[D.id]).toEqual({ wege: [], grund: "Hier fehlt niemand mehr." }); ersatzWissenSetzen("person", r.je);
     expect(knoepfeFuer("person", [D], EL).knoepfe.map((k) => k.id)).toEqual(["aufgabe-person"]);
