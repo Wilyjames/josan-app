@@ -50,6 +50,10 @@ Décision de COORD4 pour le téléphone : exactement comme le 22.12., table là 
 - Playwright : `executablePath: /opt/pw-browsers/chromium` pour les bancs avec navigateur.
 - Deux grandes séries de tests jamais en même temps.
 
+- **L'« avant » du 22.12. est juste ici.** La carte `KARTE-2212b.tsv` a bien les 384 clés « ein » et aucune valeur « autre ». Comparée à `controle/CLES-AVANT-1222-CORRIGE.tsv` : 1 clé différente sur 2.247, `concept:v2_erstes_bild_1219`, éteinte exprès pour ouvrir sur la Lage. Le compte 731 → 267 ne change donc pas à cause de cette erreur.
+- « Als entschieden markieren » (Unbestätigt) existe toujours. Pour le voir : profil Geschäftsführung, ouvrir d'abord Wochenplan, Koordination et Durchführung, puis Unbestätigt, avec une personne malade et déjà confirmée. Pas une perte.
+- Z5 propose de partager la suite d'essais sur probe-reihe-0945, référence 24770a4dcf7 : Z5 prend src/modules, RECETTE src/__tests__ et src/lib. Pas commencé, à cause de l'arrêt.
+
 ## J'attends
 - De S5, A5, A4/Z4, S2 : leurs sha. De COORD2 : une réunion avec h138 et le Zahlen-Cockpit.
 
