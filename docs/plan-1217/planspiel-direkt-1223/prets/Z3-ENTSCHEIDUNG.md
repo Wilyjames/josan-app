@@ -179,6 +179,6 @@ Pas essayé : production, sombre à part (la feuille est toujours sombre), tél�
   - refus : la copie envoyée entre-temps (« tu es remplacé ») passait pour une nouvelle demande et annulait le refus (`modules/bestaetigung/logic.js`). Vaut pour toute l'app.
   - véhicule : personne ne tenait plus de véhicule, donc le calcul ne voyait plus de manque. Pour le calcul seul, l'équipe garde sept jours son véhicule sans TÜV rendu, tant qu'aucun autre ne lui est donné (`direkt/faelle/tuevLuecke.js`). Rien n'est écrit.
 - Repris, même en partie : la réservation rouvre le cas, l'autre personne peut décider tout de suite.
-- Rejoué à 360 : les cas 0 à 6 reviennent après « Rückgängig » et restent dans la liste 40 s plus tard ; les cas 5 et 6 aussi chez une deuxième personne. Cas 7 pas rejoué en arrière.
+- Rejoué à 360 : les 8 cas reviennent après « Rückgängig » et restent dans la liste 40 s plus tard ; les cas 5 et 6 aussi chez une deuxième personne.
 - « geht an 2 Personen » puis « 2 von 2 » : déjà juste avec ae178fef865.
 - À savoir : une équipe qui rend un véhicule sans TÜV et n'en a plus besoin garde ce cas ouvert sept jours au plus.
