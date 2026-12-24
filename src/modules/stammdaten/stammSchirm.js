@@ -23,6 +23,7 @@ export const darfPersonalakte = (drole) => darfSchreiben("verwaltung", drole, sc
 export const STAMM_ORDNUNG = Object.freeze({
   sprungleiste: -20,
   mitarbeiter: -10,
+  neu: 90,   // 24.12. : „Was fehlt“ und „Liste einlesen“ nach den Abschnitten, die vorher da waren
   demo: 100,
 });
 
@@ -41,6 +42,9 @@ export const STAMM_SPRUENGE = Object.freeze([
   { sprung: "rechte", label: "Rechte" },
   { sprung: "export", label: "Excel" },
 ]);
+
+// Nur mit einstellungen:was_fehlt_1223 ; steht unten, der Knopf oben führt hin.
+export const SPRUNG_WAS_FEHLT = Object.freeze({ sprung: "was_fehlt", label: "Was fehlt", anker: "stammdaten.was_fehlt_abschnitt" });
 
 export const sprungId = (sprung) => `stamm-${sprung}`;
 
