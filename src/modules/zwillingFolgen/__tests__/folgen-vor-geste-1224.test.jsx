@@ -306,3 +306,22 @@ describe("T2 · lot 5 · la chaîne « Genehmigen und Ersatz übernehmen » (ket
     expect(html).toContain(">Genehmigen und Ersatz übernehmen</button>");
   });
 });
+
+describe("T2 · lot 6 · Rückmeldung : l'Einsatz de l'app, tel que l'écran le tient (weekEinsaetze : week.tag + jour, pas de date)", () => {
+  const e = (tag, mehr = {}) => ({ id: `x_1_${tag}_0`, weekTag: "KW52-2026", tag, name: "Person p3", maId: "p3", block: 1, status: "", ...mehr });
+  it("un événement par jour, désigné par sa semaine et son rang ; la date vient de la semaine chargée, quel que soit son nom", () => {
+    const q = ereignisseAus("bestaetigung", { einsaetze: [e(2), e(3), e(2, { block: 2 })] });
+    expect(q.ereignisse).toEqual([{ art: "ausfall", personId: "p3", zelle: { woche: "KW52-2026", tag: 2 } }, { art: "ausfall", personId: "p3", zelle: { woche: "KW52-2026", tag: 3 } }]);
+    expect(mitSchichtId(q.ereignisse, voll())).toEqual([{ art: "ausfall", personId: "p3", von: MI, bis: MI }, { art: "ausfall", personId: "p3", von: DO, bis: DO }]);
+    const anders = { weeks: [{ tag: "21.12-27.12.26", monday: "2026-12-21T11:00:00.000Z", blocks: [] }] };
+    expect(mitSchichtId(ereignisseAus("bestaetigung", { einsaetze: [e(2, { weekTag: "21.12-27.12.26" })] }).ereignisse, anders)).toEqual([{ art: "ausfall", personId: "p3", von: MI, bis: MI }]);
+    expect(mitSchichtId(q.ereignisse, { weeks: [] })).toEqual([{ art: "ausfall", personId: "p3" }, { art: "ausfall", personId: "p3" }]);   // semaine pas chargée : le moteur refuse, la ligne se tait
+    expect(ereignisseAus("bestaetigung", { einsaetze: [e(2, { status: "Storniert" })] })).toBeNull();
+    expect(ereignisseAus("bestaetigung", { einsaetze: [e(9)] })).toBeNull();
+  });
+  it("la ligne, de bout en bout sur la semaine inventée : la personne refuse mercredi", () => {
+    const st = voll(), q = ereignisseAus("bestaetigung", { einsaetze: [e(2)] }), s = folgenSicht(R(st, mitSchichtId(q.ereignisse, st)));
+    expect(s.art).toBe("folgen");
+    expect(s.satz).toBe(folgenSicht(spiel("p3", MI, MI)).satz);
+  });
+});
