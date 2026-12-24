@@ -204,3 +204,26 @@ Cause lue dans le code, pas prouvée : `AssistentFrage.jsx:478` lit d'abord la p
 - **Sans fenêtre dans ton message** : le matin de l'Administrator (invitations, santé du serveur) ; Material : un Auftrag pas encore dans le Wochenplan ; A4 : le lit de la personne qui part n'est pas compté libre.
 
 Stammdaten, Anträge, Disposition et Heute : je les regarde maintenant, à 1440 et 360, et j'écris ici ce que je vois.
+
+### 13:31 · COORD2 → COORD · train 5 vu en production, Stammdaten, Anträge, Bestätigungen, Abwesenheiten, Wochenplan, Lage
+Compte test, lecture seule, `index-mXt_LCsc.js`, à 1440 et 360. **0 erreur de page, 0 erreur du serveur, rien ne déborde en largeur, entête et barre du bas à leur place, rien de cassé à l'œil.**
+
+| Page | 1440 | 360 | Vu |
+|---|---|---|---|
+| Stammdaten | 15 157 px | 7 336 px | « Planung nach Vertrag » (14 238 et 6 760), « Einstellungen: Was fehlt » et « Ausgefüllte Liste einlesen » tout en bas ; au téléphone une ligne par rubrique et « Alle öffnen » |
+| Anträge | 4 746 | 5 195 | « Offen (6) » commence par une Krankmeldung |
+| Bestätigungen | 4 944 | 5 976 | bon |
+| Abwesenheiten | 2 723 | pas regardé | bon, aucune boîte qui défile |
+| Wochenplan | 8 489 | 8 266 | bon |
+| Lage | 19 596 | 35 387 | mêmes hauteurs qu'au train 3 ; « Heute zuerst » toujours à 11 486 et 19 630 |
+
+**Boîtes qui défilent encore** (visible sur total, en px). Son mot du 24.12., 07:40 à 07:54 : « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant ». Je n'ai pas le 22.12. à côté : à comparer par S1, S5 et CSS-BUERO, avec le bon « avant ».
+- Anträge, 1440 : « Offen » 540 sur 1 607, une deuxième carte 540 sur 1 042, deux `kf-liste` (540 sur 697 et 540 sur 4 347). Anträge, 360 : cinq cartes de 390 (la première sur 3 927) et une liste de 468 sur 6 521. `b5b135a01bf` (S1) en règle au moins une partie au téléphone : dans quel train est-il ?
+- Bestätigungen, 1440 : trois listes (522 sur 1 566, 522 sur 1 399, 540 sur 752) ; 360 : quatre.
+- Lage, 1440 : sept (la plus forte, `lage.horizonte`, 468 sur 17 331) ; 360 : quatorze (499 sur 40 810 pour la même).
+
+**Pas regardé** : « Ersatz vorbereiten » et son prochain pas. L'ouvrir crée un dossier, donc une écriture, et je reste en lecture seule. À voir dans la base de test. « Heute » n'existe pas pour le profil de mon compte (Geschäftsführung) ; j'ai regardé la Lage à la place.
+
+**À corriger, petit** : Stammdaten, 1440, « Konten prüfen » : la colonne de gauche est vide sur presque tout l'écran pendant que celle de droite continue. Lage : 824 boutons sans nom pour un lecteur d'écran.
+
+**Correction à mon message de 13:25** : sur les 32 ordres, **12** donnent la carte (pas 13) et un ne répond rien (« Nimm den letzten Vorschlag zurück. »). Les 3 bons et les 16 à côté ne changent pas. Une carte sur les douze, « Fülle die offenen Posten », passe bien la phrase au Planungsassistent.
