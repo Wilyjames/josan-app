@@ -43,6 +43,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { abschlussRepository } from "../abschluss/repository.js";
 import { maPlanbar, maPlanbarFuerEinsaetze, funktionenVon } from "../verwaltung/logic.js";
 import { medizinVerdeckt, medizinAbwarten } from "../verwaltung/medizinUrteil.js";   // DROITS-FUITES B2
+import { freigabeWartetMerken } from "./freigabeWartet.js";
 import { STAMMDATEN_KEY } from "../../lib/lohnsaetze.js";
 
 /** Dieselbe Frische wie der Schirm (Q_VERWALTUNG, 30 s) — nur für die Vorschau. */
@@ -192,11 +193,15 @@ const _roh = {
       neu[k] = rec;
       return { k, rec, vorher: (alt && alt.status) || "offen" };
     });
-    await sSet(LOHN_FREIGABE_KEY, { ...plan.alle, ...neu }).catch(freigabeServerRefus(monat));   // PR-lohn-c-02 : refus de la garde serveur dit en clair
+    await sSet(LOHN_FREIGABE_KEY, { ...plan.alle, ...neu }).catch(freigabeServerRefus(monat)); const glocken = recs.map(({ k, rec, vorher }) => ({ k, ts: rec.freigabeTs, erneut: vorher === ZURUECKGENOMMEN, n: { an: "ma:" + rec.mitarbeiterId,
+      typ: "lohn_freigabe", prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
+      titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`
+        + (vorher === ZURUECKGENOMMEN ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""), ziel: { tab: "stunden" } } }));
+    const wartet = freigabeWartetMerken(recs.map((x) => x.k), glocken);   // 24.12 : in der Schlange ≠ freigegeben · PR-lohn-c-02 : refus de la garde serveur dit en clair
     await Promise.all(recs.map(({ k, rec, vorher }) => Promise.resolve().then(() => logEreignis({ domaene: "lohn", aktion: "lohn_freigegeben",
       akteur: von, ref: k, vorher, nachher: rec.status,
-      details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null } })).catch(() => { /* c-lohn1 11.11 : la trace ne défait pas une écriture déjà vraie (comme à l'unité) */ })));
-    try {
+      details: { monat: rec.monat, mitarbeiterId: rec.mitarbeiterId, name: rec.name || null, ...(wartet ? { wartetAufServer: true } : {}) } })).catch(() => { /* c-lohn1 11.11 : la trace ne défait pas une écriture déjà vraie (comme à l'unité) */ })));
+    if (!wartet) try {   // 24.12 : wartet die Karte, warten die Glocken mit (freigabeWartet.js)
       // S4 (c-lohn1, 11.11.2026) : comme à l'unité (repository.js:623, 05.11.2026) — une Freigabe APRÈS une
       // reprise est un fait neuf : les deux cloches d'avant se retirent et le texte le dit.
       for (const { k, vorher } of recs) {
@@ -206,13 +211,10 @@ const _roh = {
           await notificationsRepository.zurueckziehen(`lohn-freigabe:${k}`);
         } catch { /* retirer une cloche ne défait pas la Freigabe */ }
       }
-      await notificationsRepository.sendeAlle(recs.map(({ k, rec, vorher }) => ({ an: "ma:" + rec.mitarbeiterId,
-        typ: "lohn_freigabe", prioritaet: "wichtig", id: `lohn-freigabe:${k}`,
-        titel: tt("Lohn freigegeben"), text: `${rec.monat} — ${rec.freigegebenVon}`
-          + (vorher === ZURUECKGENOMMEN ? ` (${tt("erneut freigegeben nach Rücknahme")})` : ""), ziel: { tab: "stunden" } })));
+      await notificationsRepository.sendeAlle(glocken.map((g) => g.n));
     } catch (e) { console.warn("[lohn-sammelfreigabe]", e); }
     try { queryClient.invalidateQueries({ queryKey: LOHN_FREIGABE_QK }); } catch { /* hors React */ }
-    return { freigegeben: recs.map((x) => x.rec), draussen, schon: plan.schon };
+    return { freigegeben: recs.map((x) => x.rec), draussen, schon: plan.schon, ...(wartet ? { wartet: true } : {}) };
   },
 
   /**

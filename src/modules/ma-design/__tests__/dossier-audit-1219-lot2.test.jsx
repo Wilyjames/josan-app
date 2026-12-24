@@ -114,6 +114,7 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  "import WartetAufNetz from ", "<span className={\"kf-chip \" + st.farbe}>{tt(st.label)}</span><WartetAufNetz ",   // A5 24.12 : la carte tranchée porte « noch nicht beim Server »
   "ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBea",   // MA-3 23.12 : « 9 Std. 9 Min. »
   "<span className={\"kf-chip \" + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ?",   // MA-3 23.12 : « 9 Std. 9 Min. »
   // 23.12 (h97b, ui:tastatur_1223) : quatre boutons de MaChatSchichten.jsx ont un nom pour le lecteur d'écran, rien d'autre

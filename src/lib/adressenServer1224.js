@@ -3,6 +3,7 @@
 // ③ il rend la réponse à la base, « introuvable » compris, pour toute l'entreprise. Un refus n'est jamais rendu. La base refuse ce que rend un
 // Mitarbeiter (droit d'hier) : il lit. Base muette : le chemin d'hier. Fiche : docs/schalter/fix-adressen-server-1224.md ; migration 20261224000500.
 import { readFromKarte } from "./schalterKarte.js";
+import { karteHolen, karteRuht } from "./kartenRuhe1224.js";
 
 export const ADRESSEN_SERVER_SCHALTER = "fix:adressen_server_1224";
 export const adressenServerAn = () => { try { return readFromKarte()[ADRESSEN_SERVER_SCHALTER] === "an"; } catch { return false; } };
@@ -41,8 +42,8 @@ const dran = () => (reihe = reihe.then(async () => { const w = Math.max(0, zulet
 async function fragen(url) {
   const dienst = DIENST[new URL(url).hostname], key = dienst ? await empreinte(url) : null; let da = !!key;
   if (key) try { const g = await basis("adressen_gemerkt_1224", { p_schluessel: key }); if (g != null) return { status: 200, daten: g }; } catch { da = false; }
-  if (dienst === "nominatim") await dran();
-  const r = await fetch(url); if (!r.ok) return { status: r.status };
+  if (dienst === "nominatim" && !karteRuht(dienst)) await dran();
+  const r = await karteHolen(url); if (!r.ok) return { status: r.status };
   let j; try { j = await r.json(); } catch (e) { return { status: 200, kaputt: e }; }
   const k = da ? kuerzen(dienst, j) : null;
   if (k) basis("adressen_merken_1224", { p_schluessel: key, p_dienst: dienst, p_daten: k }).catch(() => {});   // refusée (Mitarbeiter) ou base muette : la réponse vaut quand même

@@ -137,12 +137,12 @@
     [
      1,
      135,
-     "alsMeldung projette une cloche en fait §11 ; Ruecknahme (l.71-134) : boutons « Als ungelesen markieren », « Quittung zurücknehmen » (avec frage gefahr) et « Grund der Ablehnung korrigieren », motif Pflicht, montés seulement si onKorrigieren existe (pas en vue empruntée). Les écritures passent par onKorrigieren de la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "alsMeldung projette une cloche en fait §11 ; Ruecknahme (l.71-134) : boutons « Als ungelesen markieren », « Quittung zurücknehmen » (avec frage gefahr) et « Grund der Ablehnung korrigieren », motif Pflicht, montés seulement si onKorrigieren existe (pas en vue empruntée). Les écritures passent par onKorrigieren de la cloche. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
      330,
-     "KontaktOeffnen (ouvre le fil, pas d'écriture), AnrufMelder (lien tel:), Anhaenge lit file:<id> au clic (getFile, lecture) ; Eintrag : ligne de cloche, actions de aktionenFuer (bestaetigen/ablehnen avec champ motif, snooze 3 h et 24 h) envoyées à onAktion ; indication E3 hochgeholt. Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "KontaktOeffnen (ouvre le fil, pas d'écriture), AnrufMelder (lien tel:), Anhaenge lit file:<id> au clic (getFile, lecture) ; Eintrag : ligne de cloche, actions de aktionenFuer (bestaetigen/ablehnen avec champ motif, snooze 3 h et 24 h) envoyées à onAktion ; indication E3 hochgeholt. Aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
     ],
     [
      331,
@@ -217,12 +217,12 @@
    ]
   },
   "src/modules/notifications/components/glockeBuendel1213.jsx": {
-   "lignes": 66,
+   "lignes": 69,
    "tranches": [
     [
      1,
-     66,
-     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     69,
+     "Ligne-paquet N3 (clé n3:q2_reste_1213) : en-tête repliable (titre, nombre, jour, non lus, Frist), déplié rend chaque membre par Zeile=Eintrag avec ses gestes. N'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,12 +537,12 @@
    ]
   },
   "src/modules/notifications/tagesBuendel1213.js": {
-   "lignes": 191,
+   "lignes": 193,
    "tranches": [
     [
      1,
-     191,
-     "Clé n3:q2_reste_1213 : regroupement à l'écran par sujet (typ+titel) et jour de Berlin, kritisch jamais regroupée ; buendelBauen, buendelnAbschnitte, zaehleBuendel (pastille), buendelTagWort/buendelLabel. Module pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici."
+     193,
+     "Clé n3:q2_reste_1213 : regroupement à l'écran par sujet (typ+titel) et jour de Berlin, kritisch jamais regroupée ; buendelBauen, buendelnAbschnitte, zaehleBuendel (pastille), buendelTagWort/buendelLabel. Module pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis cc8930c5703~1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -662,7 +662,7 @@
     [
      1941,
      2081,
-     "rechtEntzogenNotif (konto:<id> kritisch), chatNachrichtNotifs (une cloche par destinataire, jamais à l'émetteur), mitteilungNotif, chatNotifIdsFuerKanal, schulungAngekuendigtNotif (ma:<id> ou ma:*), entscheidungGeschlossen/Vertagt/Abgelehnt/AufschubZurueck/GeoeffnetNotif (dispo:<besitzer>). Fabriques pures appelées par les modules émetteurs (hors lot). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "rechtEntzogenNotif (konto:<id> kritisch), chatNachrichtNotifs (une cloche par destinataire, jamais à l'émetteur), mitteilungNotif, chatNotifIdsFuerKanal, schulungAngekuendigtNotif (ma:<id> ou ma:*), entscheidungGeschlossen/Vertagt/Abgelehnt/AufschubZurueck/GeoeffnetNotif (dispo:<besitzer>). Fabriques pures appelées par les modules émetteurs (hors lot). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

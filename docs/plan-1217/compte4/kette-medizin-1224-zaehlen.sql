@@ -1,5 +1,5 @@
 -- KETTEN MIT MEDIZINISCHEM NACHWEIS : NUR ZÄHLEN (24.12.2026, Z0-SOCLE für COORD2). Liest nur, schreibt nichts, gibt keine Namen und keine Kennungen zurück.
--- Braucht 20261224000400 nicht. Alles 0 : der Bestand ist sauber, das Aufräumen ist nicht nötig.
+-- Zählt nach dem Wort, also eher zu viel (die Datei selbst urteilt nach der Kategorie des Typs). Braucht 20261224000400 nicht. Alles 0 : der Bestand ist sauber, das Aufräumen ist nicht nötig.
 begin transaction read only;
 with k as (
   select x.k ->> 'id' id, x.k #>> '{kontext,name}' n, coalesce(x.k #>> '{kontext,person}', '') person,

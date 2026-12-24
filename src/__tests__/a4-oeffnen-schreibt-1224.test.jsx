@@ -57,7 +57,7 @@ describe("la file du Zwilling : ce qui n'est plus redit se ferme au serveur", ()
 });
 
 describe("feuilleter vers une autre semaine ne règle rien", () => {
-  const W = [{ tag: "21.12-27.12.26" }, { tag: "28.12-03.01.27" }], welt = { jetzt: "2026-12-24T09:00:00Z", problemSchichten: [], lnFehlt: 0, bestandNiedrig: [] };
+  const W = [{ tag: "21.12-27.12.26" }, { tag: "28.12-03.01.27" }], welt = { jetzt: "2026-12-24T09:00:00Z", problemSchichten: [], lnFehlt: 0, lnLeistungOhneNachweis: [], bestandNiedrig: [] };
   afterEach(() => offeneWocheMelden(null, null, -1));
   it("semaine d'aujourd'hui, ou aucune : le même monde ; une autre : les règles de la semaine ne sont pas mesurées", () => {
     offeneWocheMelden(W[0], W, 0); expect(weltZumMelden(welt)).toBe(welt);
@@ -70,6 +70,12 @@ describe("feuilleter vers une autre semaine ne règle rien", () => {
     const h1 = tor.mock.calls.length ? tor.mock.calls[0][1].p_herkunft : []; expect(h1).not.toContain("ln_fehlt"); expect(h1).not.toContain("schicht_problem");
     offeneWocheMelden(W[0], W, 0); entscheidungenFuer("chefin", { ...welt }); await zustandJetztMelden();
     expect(tor.mock.calls.at(-1)[1].p_herkunft).toEqual(expect.arrayContaining(["ln_fehlt", "schicht_problem"]));
+  });
+  it("la liste des Leistungsnachweise pas encore lue : le total de secours ne part pas, il fermerait les cas nommés ; la liste lue, tout part", async () => {
+    offeneWocheMelden(W[0], W, 0); const tor = vi.fn(async () => ({})); zustandTorSetzen(tor);
+    const roh = { problemSchichten: [], lnFehlt: 4 }; expect(weltZumMelden(roh)).toEqual({ problemSchichten: [] }); expect(roh.lnFehlt).toBe(4);   // l'écran garde son total
+    entscheidungenFuer("chefin", { ...roh, antraegeOffen: 1 }); await zustandJetztMelden(); expect(tor.mock.calls.at(-1)[1].p_herkunft).not.toContain("ln_fehlt");
+    entscheidungenFuer("chefin", { ...roh, antraegeOffen: 1, lnLeistungOhneNachweis: [] }); await zustandJetztMelden(); expect(tor.mock.calls.at(-1)[1].p_herkunft).toContain("ln_fehlt");
   });
   it("chaque source de la liste existe dans la file (rechnungFehlt : seulement avec sa clé)", () => { for (const k of WOCHEN_QUELLEN.filter((x) => x !== "rechnungFehlt")) expect(BEKANNTE_QUELLEN).toContain(k); });
 });
