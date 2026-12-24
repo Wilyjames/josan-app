@@ -5,7 +5,7 @@ import { aufLeseFehler, leseFehlerFuer } from "../../lib/leseFehler.js";
 import { schaetzungFehlt } from "./quellenGelesen1224.js";
 import { dreiQuellenNeuLesen } from "./hooks.js";
 
-const KOSTEN_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq", "state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_zahlungen"];
+const KOSTEN_QUELLEN = ["state:statistik", "state:verwaltung", "state:fuhrpark", "state:material", "state:fuelreq", "state:unterkunft", "state:unterkunft_zuordnungen", "state:unterkunft_vertraege", "state:unterkunft_zahlungen", "state:finanzen"];
 
 /** → { schaetzung, gefallen, lohn } für `mitLuecken`. Folgt der Tabelle der Rechte und dem Register der gefallenen Lesungen. */
 export function useLuecken({ fuelwk, ungelesen = null, lohn = false }) {

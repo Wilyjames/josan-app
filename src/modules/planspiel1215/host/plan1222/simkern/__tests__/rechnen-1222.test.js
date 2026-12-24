@@ -95,13 +95,13 @@ describe("② les 8 perturbations", () => {
     expect(o.minutenSicher).toBe(0);
     expect([arten(o), o.handarbeit.map((h) => h.profil)]).toEqual([[], ["verwaltung"]]);
   });
-  it("Nachweis läuft ab, règle LOT 4g (titre manquant = « bitte bestätigen ») : 0 heure perdue, 3 Schichten à confirmer, dit en mots", () => {
+  it("Nachweis läuft ab, sans Sperre (ordre du Chef du 23.12.) : 0 heure perdue, aucune Schicht à confirmer ; la condition le signale", () => {
     const r = stimmt(R([{ art: "nachweis_ab", personId: "p1", ab: DI }]));
     expect(kette(r)).toEqual([0, 0, 0, 0, 0, 0, 0]);
-    // le titre finit lundi 24:00 : la nuit de lundi finit mardi 06:00, elle est donc touchée aussi
-    expect(ids(r)).toEqual([NORD_MO, NORD_DI, WEST]);
+    // le titre manque, la personne travaille : rien à confirmer, la condition passe seulement à « achtung »
+    expect(ids(r)).toEqual([]);
     expect(r.bedingungen[0]).toMatchObject({ vorher: "gut", danach: "achtung", neuRot: false });
-    expect(r.ohneOption.text).toMatch(/neu bestätigt/);
+    expect(r.ohneOption.text).toMatch(/^Nichts zu retten/);
   });
   it("LN abgelehnt Süd : 900 au maillon Nachgewiesen ; la seule réponse est de le redemander", () => {
     const r = stimmt(R([{ art: "ln_abgelehnt", baustelle: "Süd" }]));

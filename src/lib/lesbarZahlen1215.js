@@ -54,7 +54,7 @@ export function rahmenText({ von = null, bis = null, basis = null, letzte = null
   const f = a ? fensterText(a, bis == null ? plus(a, 6) : bis) : "";
   return [
     f ? `Zeitraum ${f}` : "",
-    zahl(basis) ? `Basis ${std(basis)} beauftragt` : "",
+    zahl(basis) ? `Basis ${std(basis)}${bis == null ? " beauftragt" : " aus beendeten Schichten"}` : "",
     letzte && letzte.label && Number.isInteger(letzte.nr) ? `gemessen bis „${letzte.label}“ (Schritt ${letzte.nr} von ${GLIEDER_ANZAHL})` : "",
   ].filter(Boolean).join(" · ");
 }
