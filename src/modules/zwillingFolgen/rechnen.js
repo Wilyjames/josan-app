@@ -46,9 +46,22 @@ export function mitSchichtId(ereignisse, stand) {
       return d ? { ...ohne, von: d, bis: d } : ohne;
     }
     if (!e || !e.schicht) return e;
-    const { schicht: c, ...rest } = e, da = wochen.filter((w) => w && txt(w.tag) && tagIso(w, c.tag) === c.datum && Array.isArray(w.blocks) && w.blocks[c.block]);
+    const { schicht: c, ...rest } = e, da = wochen.filter((w) => w && txt(w.tag) && (c.woche ? txt(w.tag) === c.woche : tagIso(w, c.tag) === c.datum) && Array.isArray(w.blocks) && w.blocks[c.block]);
     return da.length === 1 ? { ...rest, schichtId: `${txt(da[0].tag)}|${c.block}|${c.tag}` } : rest;
   });
+}
+/** Un changement déjà fait à l'écran (« vorher » : { uhrzeit } ou { status } d'avant) : l'état reçoit l'heure d'avant dans cette case, pour que le moteur rejoue le changement
+ *  lui-même, que l'app ait déjà déposé la nouvelle heure ou pas encore. Rien n'est écrit : une copie, pour ce calcul seulement. */
+export function vorherSetzen(stand, ereignisse) {
+  let st = stand;
+  const ev = ereignisse.map((e) => {
+    if (!e || e.vorher == null) return e;
+    const { vorher, ...ohne } = e, c = e.schicht;
+    if (c && Array.isArray(st && st.weeks)) st = { ...st, weeks: st.weeks.map((w) => (w && Array.isArray(w.blocks) && w.blocks[c.block] && Array.isArray(w.blocks[c.block].days) && mitSchichtId([{ schicht: c }], { weeks: [w] })[0].schichtId
+      ? { ...w, blocks: w.blocks.map((b, i) => (i === c.block ? { ...b, days: b.days.map((D, j) => (j === c.tag ? { ...(D || {}), ...vorher } : D)) } : b)) } : w)) };
+    return ohne;
+  });
+  return { stand: st, ereignisse: ev };
 }
 
 /**
@@ -74,9 +87,10 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null } 
     import("../planspiel1215/host/plan1222/simkern/index.js"), import("../planspielFassung/direkt/faelle/tuevLuecke.js"),
     import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("../planspielFassung/direkt/teile/motoren.js")]);
   if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
-  const stand = standVon ? standVon() : AS.appStand();
-  if (!stand || !Array.isArray(stand.weeks)) return null;
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitSchichtId(mitPersonId(ereignisse, stand), stand);
+  const roh = standVon ? standVon() : AS.appStand();
+  if (!roh || !Array.isArray(roh.weeks)) return null;
+  const { stand, ereignisse: ev0 } = vorherSetzen(roh, ereignisse);
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitSchichtId(mitPersonId(ev0, stand), stand);
   let r = await imHintergrund(EIN, ev);                // hors du fil de l'écran : le téléphone ne se fige pas
   if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev); }   // pas de Worker : dans la page, comme le Zwilling
   return { r, stand, titelVon: MO.optionsTitel };

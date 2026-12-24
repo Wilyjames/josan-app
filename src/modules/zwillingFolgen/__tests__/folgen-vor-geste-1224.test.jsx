@@ -17,12 +17,12 @@ import { rechnen } from "../../planspiel1215/host/plan1222/simkern/index.js";
 import { voll, KARTE, MO, MI, DO, SUED, materialWerkzeuge } from "../../planspiel1215/host/plan1222/simkern/__tests__/_woche.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
-import { ereignisseAus, personId, GESTEN_NAMEN } from "../ereignis.js";
+import { ereignisseAus, personId, GESTEN_NAMEN, ausPlanAenderung } from "../ereignis.js";
 import { folgenSicht, kostenSatz, std, sendenSicht } from "../sicht.js";
 import { planSendenImpakt } from "../../zwillingRegler/etape5/impakt.js";
 import { BesterPlanZeile } from "../../einsatzsteuerung/besterPlan/BesterPlanVorSenden.jsx";
-import { mitPersonId, mitSchichtId, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
-import FolgenTor from "../FolgenTor.jsx";
+import { mitPersonId, mitSchichtId, vorherSetzen, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
+import FolgenTor, { FolgenImBand } from "../FolgenTor.jsx";
 import { nachGeste, gesteKnopf, antragGenehmigt, ohneAbwesenheitSchritt, _ketteHalt } from "../kette.js";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
@@ -76,7 +76,7 @@ describe("T2 · du geste à l'événement (ereignis.js)", () => {
     expect(ereignisseAus("urlaub", {})).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
-    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen"]);
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen", "schicht_zeit"]);
   });
   it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
     const stand = voll();
@@ -357,5 +357,48 @@ describe("T2 · lot 7 · « Plan senden » : les suites de l'envoi dans la carte
     const bester = { art: "bester", satz: "Dein Plan ist der beste, der heute geht." };
     expect(karte(bester)).not.toContain("zwilling.folgen");
     expect(r.gelesen).toBe(true);
+  });
+});
+
+describe("T2 · lot 9 · Schicht ändern : dans le bandeau « Wirkung dieser Änderung », après le geste", () => {
+  const band = (aenderungen, mehr = {}) => ({ id: 1, tag: "KW52-2026", aenderungen, rueckgaengig: false, ...mehr });
+  const zeit = { pfad: ["blocks", "1", "days", "2", "uhrzeit"], alt: "06:00-14:00", neu: "7.30 - 15:30" };
+  it("le bandeau enregistre le geste ; la pièce n'en rejoue que deux, dans une seule case : l'heure, et « Storniert »", () => {
+    expect(ausPlanAenderung(band([zeit]))).toEqual({ geste: "schicht_zeit", daten: { woche: "KW52-2026", block: 1, tag: 2, alt: "06:00-14:00", neu: "7.30 - 15:30" } });
+    expect(ausPlanAenderung(band([{ pfad: ["blocks", "1", "days", "2", "status"], alt: "", neu: "Storniert" }]))).toEqual({ geste: "schicht_absagen", daten: { woche: "KW52-2026", block: 1, tag: 2, vorher: { status: "" } } });
+    expect(ausPlanAenderung(band([zeit], { rueckgaengig: true }))).toBeNull();
+    expect(ausPlanAenderung(band([zeit, { ...zeit, pfad: ["blocks", "1", "days", "3", "uhrzeit"] }]))).toBeNull();   // deux cases : un autre geste
+    expect(ausPlanAenderung(band([{ pfad: ["blocks", "1", "pers", "0", "perDay", "2", "gemeldet"], alt: "", neu: "x" }]))).toBeNull();
+    expect(ausPlanAenderung(band([{ ...zeit, neu: "07:00-15:0" }]))).toBeNull();
+    expect(ausPlanAenderung(null)).toBeNull();
+  });
+  it("l'heure : l'événement porte l'heure d'avant ; le moteur rejoue le changement sur elle, que l'app ait déjà la nouvelle ou pas", () => {
+    const g = ausPlanAenderung(band([{ ...zeit, neu: "22:00-06:00" }])), q = ereignisseAus(g.geste, g.daten);
+    expect(q.ereignisse).toEqual([{ art: "plan_aenderung", schicht: { woche: "KW52-2026", block: 1, tag: 2 }, von: "22:00", bis: "06:00", vorher: { uhrzeit: "06:00-14:00" } }]);
+    expect(q.fall).toBe("Neue Zeit 22:00–06:00 statt 06:00–14:00");
+    const schon = voll(); schon.weeks[0].blocks[1].days[2] = { ...schon.weeks[0].blocks[1].days[2], uhrzeit: "22:00-06:00" };
+    const a = vorherSetzen(schon, q.ereignisse), b = vorherSetzen(voll(), q.ereignisse);
+    expect(a.stand.weeks[0].blocks[1].days[2].uhrzeit).toBe("06:00-14:00");
+    expect(schon.weeks[0].blocks[1].days[2].uhrzeit).toBe("22:00-06:00");   // l'état de l'app n'est pas touché
+    expect(mitSchichtId(a.ereignisse, a.stand)).toEqual([{ art: "plan_aenderung", schichtId: SUED, von: "22:00", bis: "06:00" }]);
+    const ra = R(a.stand, mitSchichtId(a.ereignisse, a.stand)), rb = R(b.stand, mitSchichtId(b.ereignisse, b.stand));
+    expect(ra.abgelehnt).toEqual([]);
+    expect(folgenSicht(ra)).toEqual(folgenSicht(rb));
+    // sur la semaine inventée, ce changement n'ouvre rien (le moteur : « keine Änderung ») : pas de suite, donc pas de ligne
+    expect(ra.summe.minuten).toBe(0);
+    expect(folgenSicht(ra).art).toBe("ruhig");
+  });
+  it("« Storniert » déjà posé : le moteur rejoue l'annulation sur la Schicht d'avant, et dit les heures qui sortent de l'Auftrag", () => {
+    const g = ausPlanAenderung(band([{ pfad: ["blocks", "1", "days", "2", "status"], alt: "", neu: "Storniert" }])), q = ereignisseAus(g.geste, g.daten);
+    const schon = voll(); schon.weeks[0].blocks[1].days[2] = { ...schon.weeks[0].blocks[1].days[2], status: "Storniert" };
+    const a = vorherSetzen(schon, q.ereignisse);
+    expect(a.stand.weeks[0].blocks[1].days[2].status).toBe("");
+    expect(q.fall).toBe("Die Schicht ist abgesagt");
+    expect(folgenSicht(R(a.stand, mitSchichtId(a.ereignisse, a.stand))).satz).toBe("15 Std. fallen aus dem Auftrag. 2 Personen werden frei. Betroffen: LN-Management, Fahrgemeinschaft, Fuhrpark, Materialwirtschaft, Unterkunft.");
+  });
+  it("clé éteinte : rien dans le bandeau ; allumée et geste que le moteur ne rejoue pas : rien non plus", () => {
+    expect(renderToStaticMarkup(h(FolgenImBand, { stand: band([zeit]) }))).toBe("");
+    folgenVorGesteSetzen(true);
+    expect(renderToStaticMarkup(h(FolgenImBand, { stand: band([{ pfad: ["blocks", "1", "kunde"], alt: "a", neu: "b" }]) }))).toBe("");
   });
 });

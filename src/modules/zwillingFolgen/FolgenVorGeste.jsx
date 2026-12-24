@@ -74,7 +74,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen" }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", onZurueck = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -93,6 +93,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
+    {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
   </div>;
   const blatt = auf && amTelefon();
   const satz = <div className="zfg-satz" role="status">
@@ -130,10 +131,11 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
  * @param still   dans une liste (une ligne par carte) : seulement quand le geste touche quelque chose ; ni « rechnet », ni « nichts betroffen »
  * @param sonst   la phrase quand le moteur ne lit pas le geste (ligne demandée par un clic) ; sans elle : silence
  * @param kette   Anträge : « Übernehmen » devient « Genehmigen und Ersatz übernehmen » (kette.js) ; sans bouton du geste à côté : la feuille seule, comme avant
+ * @param onZurueck  un geste déjà fait (l'heure d'une Schicht) : le bouton « Rückgängig » de l'écran, à côté de « Ansehen »
  * @param mehr    l'aperçu d'hier : montré seul tant que rien n'est lu, sous « Ansehen » ensuite. Rien n'est perdu.
  * @param rechnen, uebergeben, oeffnen, rechte, preis   portes de banc (défaut : rechnen.js, chargé à la demande)
  */
-export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", kette = false, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
+export default function FolgenVorGeste({ geste, daten, mehr = null, still = false, sonst = "", kette = false, onZurueck = null, toast = () => {}, rechnen = null, uebergeben = null, oeffnen = null, rechte = null, preis = null, jetzt = null }) {
   const R = useMemo(() => rechte || rechteJetzt(), [rechte]);
   const q = useMemo(() => (R.lesen ? ereignisseAus(geste, daten) : null), [R.lesen, geste, daten]);
   const schluessel = gesteSchluessel(q);
@@ -187,7 +189,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
       if (!f(q.ziel)) toast(tt("Der Digitale Zwilling lässt sich gerade nicht öffnen."), "err");
     } catch (x) { toast(x && x.message ? x.message : String(x), "err"); }
   };
-  return <FolgenZeile nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
+  return <FolgenZeile onZurueck={onZurueck} nehmenText={mitKette ? "Genehmigen und Ersatz übernehmen" : "Übernehmen"} sicht={sicht} plan={plan} geste={geste} fall={q.fall || ""} auf={auf} onAuf={() => setAuf(!auf)} mehr={mehr}
     onNehmen={R.nehmen && kann ? nehmen : null} onStadt={e.stadt ? stadt : null} />;
 }
 

@@ -10,7 +10,7 @@ import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js"; import { dossierAuditAn } from "../../../lib/dossierAudit1219.js"; import { ohneFolgen } from "./ohneFolgen.js"; import { PlanWirkungStill } from "./PlanWirkungStill.jsx";
 import { planWirkungJetzt, planWirkungAbonnieren, planWirkungSchliessen, planWirkungRueckgaengig, nochAktuell } from "../../../lib/planung/planWirkung.js";
-import { wirkungRechnen, stundenText } from "./wirkungRechnen.js";
+import { wirkungRechnen, stundenText } from "./wirkungRechnen.js"; import { FolgenImBand } from "../../zwillingFolgen/FolgenTor.jsx";   /* T2 (24.12) : la phrase du Zwilling dans CE bandeau, clé zwilling:folgen_vor_geste_1224 (AUS : rien) */
 
 const CSS = `
 .pwb{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:49;width:min(760px,calc(100vw - 32px));max-height:min(70vh,560px);overflow:auto;box-sizing:border-box;display:flex;flex-direction:column;gap:12px;padding:16px 18px;border:1px solid var(--linie-weich);border-radius:18px;background:linear-gradient(135deg,color-mix(in oklab,var(--akzent) 9%,var(--flaeche)) 0%,var(--flaeche) 55%);color:var(--tinte);box-shadow:0 18px 48px -18px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.08);animation:pwb-ein .18s ease-out} @media screen and (max-width:620px){.pwb{z-index:75}} /* A1 23.12 : 49 = au-dessus de la page (15 à 45), SOUS toute fenêtre (.modal-bg 50 au bureau) ; au téléphone, 75 : au-dessus du Kasten ouvert (70), sous .modal-bg (80) */
@@ -97,7 +97,7 @@ export function PlanWirkungInhalt({ stand, projekte }) {
     return () => document.removeEventListener("keydown", esc);
   }, [stand]);
   if (!stand || !w) return null;
-  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} />;
+  const aktuell = nochAktuell(stand); if (ohneFolgen({ stand, w, projekte, nichtGelesen: projekte === PROJEKTE_NICHT_GELESEN })) return <PlanWirkungStill css={CSS} aktuell={aktuell && !weg} geaendert={!aktuell} zurueck={() => { setWeg(true); planWirkungRueckgaengig(stand); }} mehr={<FolgenImBand stand={stand} />} />;
   const rot = w.arbzg.neu.length > 0 || w.abdeckung.some((a) => a.fehltNach > a.fehltVor) || w.lv.zeilen.some((z) => !z.imLv && z.deltaMin > 0);
   const gut = !rot && (w.arbzg.behoben.length > 0 || w.abdeckung.some((a) => a.fehltNach < a.fehltVor));
   const titel = stand.rueckgaengig ? tt("Änderung zurückgenommen") : rot ? tt("Diese Änderung hat Folgen") : tt("Diese Änderung im Überblick");
@@ -139,7 +139,7 @@ export function PlanWirkungInhalt({ stand, projekte }) {
           <button type="button" className="pwb-k" data-art="sek" data-anker="plan-wirkung.schliessen" onClick={planWirkungSchliessen}>{tt("Schließen")}</button>
         </div>
       </div>
-      <ul className="pwb-kurz" aria-hidden="true">
+      <FolgenImBand stand={stand} /><ul className="pwb-kurz" aria-hidden="true">
         {[["stunden", "Stunden"], ["arbzg", "ArbZG"], ["abdeckung", "Abdeckung"], ["lv", "LV"]].map(([k, t]) => <li key={k} data-ton={ton[k]}><i />{tt(t)}: {pille[k]}</li>)}
       </ul>
       <ul className="pwb-raster">
