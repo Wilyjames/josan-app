@@ -225,7 +225,7 @@ export function zuordnungStatusInfo(status) {
 export const KOSTEN_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "pauschal_schichten", "pauschal_gleich", "direkt", "aufteilen", "nicht_umlegen"];
 
 export const WIRKUNG_META = {
-  pauschal_tage:  { label: "Pauschal auf alle Baustellen (pro Kopf & Tag)", regel: "pro_kopf_tag",  ic: "⚖" },
+  pauschal_tage:  { get label() { return kostenVollAn() ? "Pauschal auf alle Baustellen (pro Kopf & Tag)" : "Pauschal auf alle Baustellen (nach Einsatztagen)"; }, regel: "pro_kopf_tag",  ic: "⚖" },
   pauschal_umsatz:{ label: "Pauschal auf alle Baustellen (nach Umsatz)",       regel: "umsatzanteil", ic: "📊" },
   // Konzept 07.08 §D : le moteur porte aussi « nach Anzahl der Schichten »
   // et « nach gleichmäßiger Verteilung » — deux clés que le concept nomme.
