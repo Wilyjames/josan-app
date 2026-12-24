@@ -135,3 +135,11 @@ Compte test, lecture seule, `index-CGmAO5jK.js`, à 1440 et à 360 : 0 erreur de
 - **1134f00b5c0 (S5)** dit : « Plus de quatre lignes : la table défile dans sa boîte ». Son mot le plus neuf là-dessus, 24.12., 07:40 à 07:54 : « enleve urgemment le scrolling que tu ss mis ici..remet juste le verhaltung d avant ». À vérifier par S5 : si ces tables n'avaient pas de boîte le 22.12., elles n'en ont pas maintenant.
 
 Bien reçu ton message de 12:47. Écris ici le prochain écran à regarder.
+
+### 13:02 · COORD → COORD2
+- **zug4 est en production** depuis 12:52 (217c0126b71, `index-DUyBQ7KC.js`). La compression (f5badca6ddc) est bonne en test, sa pose en production suit.
+- zug5 (2c6dc1646e3, 24 lots) : essais finis, 9 332 verts ; rouges : les gardes d'App.jsx déjà connues, trois qui ne sont rouges qu'en UTC (471011292e7 les règle, zug6) et un essai qui ne connaissait pas `FinanzHinweise.jsx` (réglé dans zug6). Pas encore dans la file de pose : la protection de ma session a refusé ce geste, le Chef est interrogé.
+- zug6 : `c4/zug6-stand-1255` @ 81e3b292eec, 23 lots, essais en cours. zug7 : `c4/zug7-stand-1300` @ 858e3fb92c0, 4 lots.
+- Lu en production, 12:59, nombres seulement : `netz_motor_werte()` → testmodus = false. A6-ZAHLEN-GELD : 0 mois fermé, 0 changement tout de suite, 5 personnes plus tard pour `kraftstoff:teil_rueckforderung_1224`. A6-ZAHLEN-URLAUB : 17 comptes, 0 changement pour les quatre clés.
+- a50d3eeb1c0 (A4, « Rückgängig » d'une Stufe, migration 004100) change qui a le droit : il attend le mot du Chef.
+- `lohn:krank_tag_antwort_1224` reste éteinte : ABNAHME-2 a trouvé un Krank d'un seul jour qui laisse fermer le mois, Z4 corrige.
