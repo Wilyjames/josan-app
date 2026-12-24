@@ -82,7 +82,7 @@ const RATLOS = /^(?:ich\s+)?(?:versteh\S*\s+(?:das|es|dich|die\s+app)?\s*(?:nich
 const ANRUFEN = /\b(?:büro|dispo\S*|chef\S*|einsatzleit\S*|jemand\S*|verwaltung)\b.*\b(?:telefonier\S*|anrufen|sprechen|erreichen)\b/iu;
 const AUFGABE = /^was\s+(?:ist|sind)\s+(?:(?:heute|morgen|übermorgen)\s+)?meine\s+(?:aufgaben?|arbeit)(?:\s+(?:heute|morgen|übermorgen))?[?.!\s]*$/iu;
 const FINDE_NICHT = /\b(?:find\S*|seh\S*)\b.*\b(?:baustelle|treffpunkt|adresse|ort|weg)\b.*\bnicht\b/iu;
-const KOLLEGE_WEG = /^(?:(?:der|mein|ein|die|meine)\s+)?(?:kolleg\S*|fahrer\S*|sakra|mann|sipo)\b.*\b(?:nicht\s+(?:da|gekommen|hier|erschienen|aufgetaucht)|fehlt|kommt\s+nicht)\b/iu, ZUSCHLAG = /\b(?:zuschl[aä]g\S*|zulagen?)\b/iu;
+const KOLLEGE_WEG = /^(?:(?:der|mein|ein|die|meine)\s+)?(?:kolleg\S*|fahrer\S*|sakra|mann|sipo)\b.*\b(?:nicht\s+(?:da|gekommen|hier|erschienen|aufgetaucht)|fehlt|kommt\s+nicht)\b/iu, ZUSCHLAG = /\b(?:\S*zuschl[aä]g\S*|zulagen?)\b/iu;
 const HAUS_SACHE = /\bschlüssel\b.*\b(?:wohnung|unterkunft|zimmer|haus|pension|hotel)\b.*\b(?:fehlt|weg|verloren|passt\s+nicht|kaputt)\b|\b(?:heizung|warmwasser|strom|licht|dusche|toilette|internet|wlan)\b.*\b(?:fehlt|weg|kaputt|defekt|geht\s+nicht|funktioniert\s+nicht|kalt)\b|\b(?:wohnung|unterkunft|zimmer|bett|matratze)\b.*\b(?:schmutzig|dreckig|kaputt|defekt|kalt|nass|schimmel)\b/iu;
 const UNTERLAGEN = /^(?:welche\s+(?:dokumente|unterlagen)\s+(?:(?:fehl|brauch)\S*)|(?:fehlt|fehlen)\s+(?:noch\s+)?(?:eine?\s+|meine\s+)?(?:dokumente?|unterlagen?|papiere?|nachweise?)\b)/iu;
 export const MA_WORTE = Object.freeze({ FERTIG, NICHT_FERTIG, LEUTE, TANKEN, DING_FEHLT, URLAUB, WUNSCH_URLAUB });   // les mêmes mots au bureau (unterwegsBaustelle.js)
@@ -104,8 +104,10 @@ export function unterwegsMa(q, { welt = null, kontext, jetzt = new Date(), folge
   if ((UNFALL.test(q) || notfallJetzt(q)) && !FRAGE.test(q)) return { f: F("Zuerst helfen. Bei einer schweren Verletzung sofort 112 anrufen.", { mehr: ["Danach melden: im Bereich Team oben auf „Unfall“."], gesten: [TEAM] }) };
   const da = warumDa(q, { maId: person.maId, F, heute: zu("heute", "Heute öffnen") }); if (da) return { f: da };
   const kommt = KOMME.exec(q.replace(/[.!]+$/u, "")); if (kommt) return { satz: `Bestätige meine Schicht ${/morgen|heute/iu.test(kommt[1]) ? kommt[1].toLowerCase() : `am ${kommt[1]}`}` };
+  if (q === "Es ist nichts zu melden") return { f: F("Gut. Dann melde ich nichts.") };
+  if (/^arbeiten wir bei regen weiter\?$/iu.test(q)) return { f: F("Ob es bei dem Wetter weitergeht, sagt der Sakra auf der Baustelle.") };
   if (RATLOS.test(q)) return { f: F("Kein Problem. Sag mir in einem kurzen Satz, was du brauchst.", { frage: "Zum Beispiel:", chips: [{ text: "Wo arbeite ich morgen?", frage: "Wo arbeite ich morgen?" }, { text: "Wen kann ich anrufen?", frage: "Wen kann ich anrufen?" }, { text: "Was kannst du?", frage: "Was kannst du?" }] }) };
-  if (ANRUFEN.test(q)) return { satz: "Wen kann ich anrufen?" };
+  if (ANRUFEN.test(q) && !/^schreib\b/iu.test(q)) return { satz: "Wen kann ich anrufen?" };
   if (AUFGABE.test(q)) return { satz: tage === 1 ? "Was ist morgen meine Schicht?" : tage ? "Was ist übermorgen meine Schicht?" : "Was ist heute meine Schicht?" };
   if (FINDE_NICHT.test(q)) return { satz: "Wie ist die Adresse der Baustelle?" };
   if (KOLLEGE_WEG.test(q)) return { f: F("Sag es gleich der Einsatzleitung.", { mehr: [`Sie sucht Ersatz. ${problem}`], gesten: melden }) };
