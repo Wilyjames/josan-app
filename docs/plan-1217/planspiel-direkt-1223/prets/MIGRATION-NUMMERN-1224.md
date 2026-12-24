@@ -192,3 +192,5 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224013600 | lexoffice_wieder_bereit_1224 (`kraftstoff_lexoffice_wieder_bereit` : une ligne abandonnée pendant le contrôle redevient « bereit » ; aucun envoi) | A4, c4/a4-lexoffice-gardes-1224 |
 | 20261224013700 | dok_ablauf_eine_glocke_1224 (« Dokument läuft ab » : une cloche-liste par personne et par jour ; déjà dit ne repart plus) | Z1, c4/z1-dok-glocke-liste-1224, donné par COORD |
 | 20261224013500 | vernetzung_frist_minute_1224 (les délais d'Einspruch finis sont vus chaque minute au lieu de 15 ; sortie immédiate si rien n'est fini ; `vernetzung_naechste_frist` pour l'app) ; inverse et banc PGlite | ZWILLING-SMART-3, c4/zwilling-smart-3b-1224, donné par COORD |
+| 20261224015000 | dok_ablauf_bestand_liste_1224 (les cloches « Dokument läuft ab » déjà posées, réunies par compte) | Z1, c4/z1-dok-glocke-app-1224, donné par COORD |
+| 20261224015100 | dok_eskalation_eine_glocke_1224 (l'escalade du jour d'expiration en une liste) | Z1, c4/z1-dok-glocke-app-1224, donné par COORD |
