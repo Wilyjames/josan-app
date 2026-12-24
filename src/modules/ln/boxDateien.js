@@ -11,6 +11,7 @@ import { ungeleseneDateien } from "./management.js";
 import { lnRecAkzeptiert } from "./logic.js";
 import { lnRecZaehltNicht } from "./digitalOhneDokument.js";
 import { lnEinreichungen } from "./lnTafelStand.js";
+import { abgelehnteTage } from "./abgelehnteTage.js";
 
 export const BOX_DATEI_SCHALTER = "ln:box_datei_zuerst_1223";
 export function boxDateiZuerstAn() { try { return schalterAn(BOX_DATEI_SCHALTER) === true; } catch { return false; } }
@@ -20,7 +21,7 @@ export function boxDateien(box, lnState, gelesen = null) {
   const da = new Map(), st = lnState && typeof lnState === "object" ? lnState : {};
   for (const t of (box && Array.isArray(box.tage) ? box.tage : [])) {
     const rec = t && st[t.key];
-    if (!rec || typeof rec !== "object" || lnRecAkzeptiert(rec) || rec.st === "abgelehnt" || lnRecZaehltNicht(rec)) continue;
+    if (!rec || typeof rec !== "object" || lnRecAkzeptiert(rec) || rec.st === "abgelehnt" || lnRecZaehltNicht(rec) || t.lnStatus === "akzeptiert") continue;
     for (const d of ungeleseneDateien({ rec, fileId: rec.fileId, fname: rec.fname }, gelesen)) if (!da.has(d.fileId)) da.set(d.fileId, { fileId: d.fileId, fname: d.fname || "" });
   }
   return [...da.values()];
@@ -32,4 +33,10 @@ export function boxAbgelehnt(box, lnState) {
   if (!box || box.lnStatus !== "abgelehnt") return null;
   const l = lnEinreichungen(box, lnState), n = l.filter((e) => e.st === "abgelehnt").length;
   return n ? { abgelehnt: n, alle: n === l.length } : null;
+}
+
+/** 24.12.2026 — combien de jours de la carte « Akzeptieren » laissera refusés (dit AVANT le clic ; la porte relit l'état frais). */
+export function boxBleibtAbgelehnt(box, lnState) {
+  if (!box || !box.key || !Array.isArray(box.zaehlendTage)) return 0;
+  return abgelehnteTage(lnState, { tag: String(box.key).split("|").slice(0, -2).join("|"), bi: box.bi, tage: box.zaehlendTage }).length;
 }

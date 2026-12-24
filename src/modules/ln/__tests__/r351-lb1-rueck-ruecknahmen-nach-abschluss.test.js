@@ -169,6 +169,6 @@ describe("R3.5.1 · L-B1-rück — « entfernen » du Mitarbeiter passe après l
     expect(HOOKS).toContain("(r.nachAbschluss ? lnNachAbschlussText : lnLohnWirkungText)(r.lohnMonatZu)");
     expect(HOOKS).toContain('toast(tt("Entscheidung zurückgenommen") + ohneLohn(r));');
     expect(HOOKS).toContain('toast(tt("Baustelle entfallen — Nachweis wird neu zugeordnet") + ohneLohn(r));');
-    expect(HOOKS).toContain("toast(`${tt(\"LN neu zugeordnet\")} → ${zielBox.title}${ohneLohn(r)}`);");
+    expect(HOOKS).toContain("toast(`${tt(\"LN neu zugeordnet\")} → ${zielBox.title}${ohneLohn(r)}${bleibtAbgelehnt(abZiel.length)}`);");   // 24.12.2026 : + « 1 Tag bleibt abgelehnt » (karte-abgelehnt-1224)
   });
 });
