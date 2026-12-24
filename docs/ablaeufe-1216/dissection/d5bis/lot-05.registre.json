@@ -186,7 +186,7 @@
     [
      1,
      60,
-     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Vorausblick-Karte in der Lage (Schlüssel zwilling:ablauf_kontrolle_1213, Zusatz zwilling:alle_sinne_1213): Importe Prognose-Ist (n3:q2_reste_1213), Q2-Abwesenheitsprognose, Q3-O2; NEU_MS 5 Minuten, QUELLE_TEXT, CSS. Keine Schreibgeste. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      61,
@@ -201,7 +201,7 @@
     [
      138,
      246,
-     "Darstellung: Abdeckung je KW mit Defizit/Funktionen, fehlende Quellen 'teilweise gemessen', ablaufende Nachweise vor Einsatz, Abwesenheiten je KW, LV-Budget bis Projektende (geschätzt markiert), ungewöhnliche Planwerte. Reines Informieren (Stufe 1), keine Aktion, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "Darstellung: Abdeckung je KW mit Defizit/Funktionen, fehlende Quellen 'teilweise gemessen', ablaufende Nachweise vor Einsatz, Abwesenheiten je KW, LV-Budget bis Projektende (geschätzt markiert), ungewöhnliche Planwerte. Reines Informieren (Stufe 1), keine Aktion, keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -656,26 +656,26 @@
    ]
   },
   "src/modules/zwillingRegler/leitstand/laden.js": {
-   "lignes": 403,
+   "lignes": 411,
    "tranches": [
     [
      1,
-     73,
-     "Lesungen des Leitstands; REFUS (42501 nur Geschäftsführung/Administrator, 23514 Glied ohne Messung); leitstandPorten: RPCs zwilling_kette_woche_lesen/spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+App-Verlauf), zwilling_autonomie_melden (katalog_id, ref, ergebnis), zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     77,
+     "Lesungen des Leitstands; REFUS (42501 nur Geschäftsführung/Administrator, 23514 Glied ohne Messung); leitstandPorten: RPCs zwilling_kette_woche_lesen/spanne, zwilling_hebel_rejeu, zwilling_ersatz_offene, zwilling_vorausblick_fakten, zwilling_vorwarnung_melden, zwilling_q6_titulare, zwilling_kette_woche_schreiben, zwilling_leitstand_soll_setzen (+App-Verlauf), zwilling_autonomie_melden (katalog_id, ref, ergebnis), zwilling_autonomie_einheitlich, zwilling_fristen_wirksam, zwilling_prognose_schreiben, zwilling_lernen_lesen. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 866f655f557) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     74,
-     175,
-     "wochenLesen3/wochenLesenZwischen über planungRepository; nurFreigabeStatus reduziert state:ist auf Status, nurIstErfasst auf Zeugen; wahrLesenLeitstand liest state:durchfuehrung, state:ist, state:anwesen, state:monatsabschluss (Lohn-nahe Speicher, auf Status reduziert); ohneBetrag entfernt Vorschuss-Beträge; f2bQuellenLesen je Profil (Diagnose client_fehler_uebersicht, Konto ohne Akte, Fuhrpark-Ereignisse, Unterkunft, Material, Fahrgemeinschaft). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici."
+     78,
+     179,
+     "wochenLesen3/wochenLesenZwischen über planungRepository; nurFreigabeStatus reduziert state:ist auf Status, nurIstErfasst auf Zeugen; wahrLesenLeitstand liest state:durchfuehrung, state:ist, state:anwesen, state:monatsabschluss (Lohn-nahe Speicher, auf Status reduziert); ohneBetrag entfernt Vorschuss-Beträge; f2bQuellenLesen je Profil (Diagnose client_fehler_uebersicht, Konto ohne Akte, Fuhrpark-Ereignisse, Unterkunft, Material, Fahrgemeinschaft). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 866f655f557) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     176,
-     281,
-     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     180,
+     286,
+     "leitstandLesen: unter q6An ruft bei jedem Lesen porten.vorwarnungMelden() (Server-Vorwarnung ausgelöst durch Öffnen des Schirms, nicht durch Zeit); liest Plan, state:ln, state:ist (Leitung), LV-Cockpit, Soll, Historie, Fristen, Koordination, Befunde, Vorschuss-Anträge (profil lohn/chefin, ohne Betrag), Ersatz offen, Vorausblick-Fakten, Erreichbarkeit (q1), ln_mail_einstellungen (q1), Messung, LV-Alarme. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 866f655f557) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     282,
-     403,
+     287,
+     411,
      "vorwocheSichern schreibt die abgeschlossene Vorwoche einmal in zwilling_kette_woche (RPC zwilling_kette_woche_schreiben), prognoseSichern schreibt die Prognose der nächsten Woche (zwilling_prognose_schreiben) — beide nur wenn Profil chefin/master den Leitstand öffnet (kein Cron: ohne Öffnen keine Historie, keine fünfte Schleife); geteilteLesung entdoppelt; useLeitstandDaten mit Perioden-Jeton (hotfix 1215). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]

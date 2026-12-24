@@ -169,7 +169,7 @@ export const LOHN_GELD = {
     },
   },
   "lohn-f17": {
-    titel: "Stundensätze", quelle: "Lohn-Monat (Schichten ohne Stundensatz)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
+    titel: "Stundensätze", quelle: "Lohn (Stundensätze und Lohn-Monat)", ansicht: "lohnmonat", darf: darfLohnGeld, braucht: G,
     leser(x) {
       const { mk, jetzt } = x.q.lohnGeld, wort = monatWort(mk), l = jetzt.zeilen.filter((z) => z.ohneSatz && istPerson(x, z.name, z.maId)).sort((a, b) => b.ohneSatz - a.ohneSatz), n = l.reduce((s, z) => s + z.ohneSatz, 0);
       const S0 = x.q.lohnGeld.saetze, eur = (s) => `${euro(s.satz)} je Stunde`;   // die Zellen des Schirms « Stundensätze je Mitarbeiter & Funktion »

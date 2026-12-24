@@ -232,9 +232,9 @@ export function formulieren(ergebnis, sprache = "de") {
   const gestenText = (liste) => (liste || []).map((g) => ({ ...g, text: fuellen(t(g.label), g.werte) }));
 
   if (e.refus) {
-    satz(e.refus.code === "nicht_erkannt" ? "nicht_erkannt" : e.refus.code === "leer" ? "leer" : e.refus.text,
+    satz(e.refus.code === "nicht_erkannt" && !e.auftragOffen ? "nicht_erkannt" : e.refus.code === "leer" ? "leer" : e.refus.text,
       null, e.refus.code === "kein_recht" || e.refus.code === "keine_person" ? "rechte" : "frage");
-    if (e.refus.ausgang) satz(e.refus.ausgang, null, "rechte", true);
+    if (e.refus.ausgang && !e.auftragOffen) satz(e.refus.ausgang, null, "rechte", true);
     return { sprache: lang, art: "refus", saetze, gesten: [] };
   }
   // Wortlaut 320 — la journée, en phrases. Sert la réponse entière ET la

@@ -23,7 +23,11 @@ export function namenDerWelt(welt, drole) {
   return Object.fromEntries(Object.entries(alle).map(([k, l]) => [k, sicht[k] ? l : []]));
 }
 const WELCHE = { person: "Welche Person", baustelle: "Welche Baustelle", kunde: "Welchen Kunden", fahrzeug: "Welches Fahrzeug", haus: "Welche Unterkunft" };
-export function namenDavor(q, { welt, kontext } = {}) {
+/** Eine Antwort zum Antippen : wer oder was ist gemeint ? Nichts wird gewählt. */
+const frageNach = (kopf, zeilen) => ({ e: { erkannt: true, spracheDerFrage: "de", frage: "wissen:frage_name", parameter: {}, fehlend: [], praezisierung: null, refus: null, verstanden: [], antwort: { art: "wissen", domain: "frage_name", titel: "Name", quelle: "Stammdaten und Wochenplan", gemessen: true, rueckfrage: true, kopf, zeilen } } });
+export function namenDavor(q, { welt, kontext, gleich = null } = {}) {
+  //  Gesprochen, und zwei Namen des Hauses klingen gleich (« Meier », « Mayer ») : das Ohr kann sie nicht trennen (lib/stimme/hausSprache.js).
+  if (gleich && Array.isArray(gleich.namen) && gleich.namen.length > 1 && txt(q).includes(gleich.von)) return frageNach(`„${gleich.von}“: Wen oder was meinst du?`, gleich.namen.map((n) => ({ text: n, ersetzen: txt(q).replace(gleich.von, () => n) })));
   if (!namenAn() || !txt(q) || !(kontext && kontext.drole)) return null;   // l'app du Mitarbeiter ne lit aucun nom : toujours la personne de la session
   let r; try { r = namenRichten(q, namenDerWelt(welt, kontext.drole)); } catch { return null; }
   const m = r.mehrere;

@@ -7,12 +7,12 @@ import { antraegeFuer, antragWartetAufEntscheidung, typInfo, sichtbarTyp, ANTRAG
 import { einweisungFehltListe } from "../../../../smart/qmQuellen.js";
 import { unterweisungStand } from "../../../../unterweisung-stand.js";
 import { funktionsLabel } from "../../../../funktionen.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, istPerson, datum, tagWort, txt, liste, lebt, einmal, zaehlen, euro, zahl, aktive, nameVon, plusTage, rueckfrage, zeitpunkt, sehenKann, siehtNicht, wartetSeit, leerImFeld } from "../werkzeug.js";
 import { BUERO_PROFILE } from "../../szenario.js";
 import { istBuero } from "../../../../einsatzbereich.js";
 import { kontaktVon } from "./alltag.js"; import { freieNachweise } from "./nachweise1224.js";
 import { gleicherName } from "../../../../format.js";
-import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js";
+import { gesperrte, gruendeFuer, nurAls } from "../../planbar1224.js"; import { scheineZwischen } from "../../../../../modules/verwaltung/scheineEnde1224.js";
 
 const DOK = { view: "dokumente" }, SCHULUNG = { view: "schulungen" };
 const tageWort = (t) => (t == null ? "" : t < 0 ? `seit ${zahlWort(-t, "Tag", "Tagen")} abgelaufen` : t === 0 ? "läuft heute ab" : `noch ${zahlWort(t, "Tag", "Tage")}`);
@@ -20,9 +20,13 @@ const tageWort = (t) => (t == null ? "" : t < 0 ? `seit ${zahlWort(-t, "Tag", "T
 function frist(x) {
   const z = x.f.zeit;
   if (z.tage) return { von: x.heute, bis: plusTage(x.heute, z.tage), wort: `in den nächsten ${z.tage} Tagen` };
-  if (z.genannt) { const p = zeitraum(x.f); return { ...p, wort: p.wort }; }
+  if (z.genannt) { const p = zeitraum(x.f); return { ...p, wort: p.art === "monat" ? `im ${p.wort}` : p.art === "tag" ? `am ${p.wort}` : p.art === "woche" ? `in der ${p.wort}` : p.wort }; }
   return { von: x.heute, bis: plusTage(x.heute, 30), wort: "in den nächsten 30 Tagen" };
 }
+/** Die Einsatzleitung plant mit den Scheinen und sieht genau sie (dieselbe Liste wie die Zeile in der Lage, COORD 24.12., 22:06), kein anderes Dokument. */
+const NUR_SCHEINE = ["einsatzleiter"];
+/** « Scheine » sind kein Vertrag, kein Aufenthaltstitel und keine Quittung (Z3 24.12). */
+const KEIN_SCHEIN = new Set(["vertrag", "aufenthalt_arbeit", "psa_quittung", "sonstiges"]), fragtSchein = (x) => NUR_SCHEINE.includes(x.drole) || /\bschein(?:e|en|s)?\b/iu.test(x.f.text || "");
 const sperren = (x) => gesperrte(x.q.verwaltung, aktive(x), x.jetzt, x.sd.einstellungen || null);
 const OFFEN = (n) => (n ? { grenze: `${nachweiseOffenText()}.` } : {});
 /** Les motifs que CE profil peut lire : la pièce médicale par son nom seulement avec le droit, sinon « Pflichtnachweis » (wissen/planbar1224.js). */
@@ -51,7 +55,7 @@ function urlaubsKonto(x, l, t, tage, ziel) {
 
 export const PERSONEN = {
   "pers-f1": {
-    titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], gern: ["qualis"],
+    titel: "Nachweise", quelle: "Verwaltung (Nachweise der Mitarbeiter), dazu die selbst eingetragenen", braucht: ["verwaltung", "stammdaten"], ansichtFrei: NUR_SCHEINE, gern: ["qualis"],
     leser(x) {
       if (/untersuchung|vorsorge/i.test(x.f.text || "")) return { gemessen: false, recht: true, kopf: "Untersuchungen nenne ich hier nicht.", zeilen: [], grenze: "Gesundheits-Nachweise zeigt nur die Verwaltung, unter Dokumente & Scheine. Wer nicht planbar ist, sage ich dir.", ziel: DOK };
       if (/ungeprüft|nicht geprüft/i.test(x.f.text || "")) {   // la règle du Prüfbüro du Zwilling (dokumentPruefung), sans la santé, comme lui
@@ -66,18 +70,24 @@ export const PERSONEN = {
       }
       const v = x.q.verwaltung, z = frist(x), aktiv = new Set(aktive(x).map((m) => txt(m.id)));
       // Tout ce qui a une échéance dans la fenêtre, avec la règle « un exemplaire plus long couvre » de la Verwaltung : laeuftAbListe reçoit une fenêtre d'alerte assez large.
-      const typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie)).map((t) => ({ ...t, warnungTage: [400] }));
-      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
+      const schein = fragtSchein(x), typen = liste(v.dokumentTypen).filter((t) => !istMedizinisch(t.kategorie) && !(schein && KEIN_SCHEIN.has(t.kategorie))).map((t) => ({ ...t, warnungTage: [400] }));
+      const l = laeuftAbListe(liste(v.maDokumente).filter((d) => aktiv.has(txt(d.mitarbeiterId)) && typen.some((t) => t.id === d.typId)), typen, x.leute, x.jetzt).concat(freieNachweise(x).filter((n) => n.bis && n.bis <= plusTage(x.heute, 400)).map((n) => ({ frei: true, maName: n.maName, mitarbeiterId: n.maId, typName: n.name, ablaufAm: n.bis, tage: Math.round((Date.parse(n.bis) - Date.parse(x.heute)) / 864e5) }))).filter((d) => istPerson(x, d.maName, d.mitarbeiterId));
       const bald = l.filter((d) => d.tage >= 0 && inZeit(d.ablaufAm, z)), weg = l.filter((d) => d.tage < 0);
       const zeile = (d) => ({ text: `${d.maName}: ${d.typName}, bis ${datum(d.ablaufAm)} (${tageWort(d.tage)})`, ziel: DOK });
       // Le plus pressé d'abord (INFO-STANDARD §2) : ce qui est déjà périmé, puis la prochaine échéance.
-      const nachTag = (a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm)), kommt = `${bald.length ? zahlWort(bald.length, "Nachweis läuft", "Nachweise laufen") : "Kein Nachweis läuft"} ${z.wort} ab`;
-      return satz(weg.length ? `${zahlWort(weg.length, "Nachweis ist", "Nachweise sind")} schon abgelaufen${bald.length ? `, ${bald.length} ${bald.length === 1 ? "läuft" : "laufen"} ${z.wort} ab` : `. ${kommt}`}.` : `${kommt}.`,
+      const wort1 = schein ? "Schein" : "Nachweis", wortN = schein ? "Scheine" : "Nachweise", nachTag = (a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm)), kommt = `${bald.length ? zahlWort(bald.length, `${wort1} läuft`, `${wortN} laufen`) : `Kein ${wort1} läuft`} ${z.wort} ab`;
+      // Ein Zeitraum ist genannt (Z3 24.12, « Welche Scheine laufen im Dezember ab? ») : erst was in ihm endet, je Sorte gezählt, dann das alte.
+      if (schein && x.f.zeit.genannt && bald.some((d) => !d.frei)) {   // die Zahl ist die der Zeile in der Lage : die Scheine der Verwaltung ; selbst eingetragene stehen dabei, mit eigener Zahl
+        const amt = bald.filter((d) => !d.frei).sort(nachTag), frei = bald.filter((d) => d.frei).sort(nachTag), n = einmal(amt.map((d) => d.mitarbeiterId)).length;
+        return satz(`${zahlWort(amt.length, "Schein läuft", "Scheine laufen")} ${z.wort} ab${amt.length > 1 ? `, bei ${zahlWort(n, "Person", "Personen")}` : ""}.${frei.length ? ` Dazu ${zahlWort(frei.length, "selbst eingetragener", "selbst eingetragene")}.` : ""}${weg.length ? ` Schon abgelaufen: ${weg.length}.` : ""}`,
+          [...(amt.length > 8 ? zaehlen(amt, (d) => txt(d.typName)).map(([name, k]) => ({ text: `${k} × ${name}`, ziel: DOK })) : []), ...[...amt, ...frei, ...weg.sort(nachTag)].map(zeile)], { ziel: DOK, grenze: "Ohne Gesundheits-Nachweise." });
+      }
+      return satz(weg.length ? `${zahlWort(weg.length, `${wort1} ist`, `${wortN} sind`)} schon abgelaufen${bald.length ? `, ${bald.length} ${bald.length === 1 ? "läuft" : "laufen"} ${z.wort} ab` : `. ${kommt}`}.` : `${kommt}.`,
         [...weg.sort(nachTag), ...bald.sort(nachTag)].map(zeile), { ziel: DOK, grenze: "Ohne Gesundheits-Nachweise." });
     },
   },
   "pers-f2": {
-    titel: "Nicht planbar", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"],
+    titel: "Nicht planbar", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"], ansichtFrei: NUR_SCHEINE,
     leser(x) {
       // Z0 24.12 : « Wer ist nächsten Monat nicht planbar? » gab den Stand von heute unter « Januar 2027 ». Ein genannter Zeitraum in der Zukunft : der Stand an seinem letzten Tag, was bis dahin abläuft zählt mit.
       const z = x.f.zeit && x.f.zeit.genannt ? zeitraum(x.f, "monat") : null, spaeter = z && z.bis > x.heute ? z : null;
@@ -87,6 +97,12 @@ export const PERSONEN = {
         if (wen) return satz(eine.length ? `${wen}: Es fehlt ein Pflicht-Nachweis oder er ist abgelaufen.` : offen ? `Ob bei ${wen} ein Pflicht-Nachweis fehlt, kann ich nicht sagen.` : `Bei ${wen} fehlt kein Pflicht-Nachweis.`, eine.flatMap((p) => gruendeFuer("", x.q.verwaltung, p.gruende)).map((text) => ({ text, ziel: DOK })), { ziel: DOK, grenze: [offen ? `${nachweiseOffenText()}.` : "", "Lohn und Gesundheit nenne ich hier nicht."].filter(Boolean).join(" ") });
         const z = l.map((p) => ({ text: `${p.name}: ${gruendeFuer("", x.q.verwaltung, p.gruende).join(", ")}`, ziel: DOK })), grenze = [offen ? `${nachweiseOffenText()}.` : "", "Gezählt sind die Pflicht-Nachweise je Funktion. Lohn und Gesundheit nenne ich hier nicht."].filter(Boolean).join(" ");
         return satz(l.length ? `Beim Personal fehlt bei ${zahlWort(l.length, "Person", "Personen")} ein Pflicht-Nachweis oder er ist abgelaufen.` : offen ? "Ob beim Personal ein Pflicht-Nachweis fehlt, kann ich nicht sagen." : "Beim Personal fehlt kein Pflicht-Nachweis.", z, { ziel: DOK, grenze });
+      }
+      // Z3 24.12 : « Wer darf ab dem 1. Januar nicht mehr arbeiten? » : auch wessen Schein bis dahin endet und wen keine Sperre zurückhält. Sonst hieße es « alle planbar », und 46 Personen haben keinen gültigen Schein mehr.
+      if (spaeter) {
+        const v = x.q.verwaltung, da = new Set(l.map((p) => txt(p.id))), stehtSchon = (d) => da.has(txt(d.maId)), enden = scheineZwischen({ maDokumente: v.maDokumente, dokumentTypen: v.dokumentTypen, mitarbeiter: aktive(x), jetzt: x.jetzt, von: x.heute, bis: plusTage(spaeter.von, spaeter.art === "tag" ? -1 : 0) }).filter((d) => !stehtSchon(d));
+        const leute = einmal(enden.map((d) => d.maId)); if (leute.length) return satz(`${vor}${l.length ? `${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar. Dazu endet bei ` : "Bei "}${zahlWort(leute.length, "Person", "Personen")}${l.length ? "" : " endet"} vorher ein Schein, ohne neuen Schein dürfen sie diese Arbeit nicht machen.`,
+          [...l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), ...leute.map((id) => { const k = enden.filter((d) => d.maId === id); return { text: `${k[0].name}: ${k.map((d) => `${d.typ} bis ${datum(d.bis)}`).join(", ")}`, ziel: DOK }; })], { ziel: DOK, grenze: `Die Plansperre hält sie nicht von selbst zurück.${offen ? ` ${nachweiseOffenText()}.` : ""}` });
       }
       if (!l.length) return satz(offen ? `${vor}Ob alle planbar sind, kann ich nicht sagen.` : `${vor}Alle aktiven Mitarbeiter sind planbar.`, [], { ziel: DOK, ...dann });
       return satz(`${vor}${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,

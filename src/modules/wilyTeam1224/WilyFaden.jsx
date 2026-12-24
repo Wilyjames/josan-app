@@ -14,7 +14,7 @@ import WilyKopf from "./WilyKopf.jsx";
 import WilyStart, { WER_ICH_BIN } from "./WilyStart.jsx";
 import { useFadenMarken, letzterLeseKnopf } from "./useFadenMarken.js";
 import { tuerenImTeam, erstDerFinger } from "./tueren.js";
-import "./stil/grund.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
+import "./stil/grund.css"; import "./stil/gemeinsam.css"; import "./stil/zeichen.css"; import "./stil/start.css"; import "./stil/feld.css"; import "./stil/antwort.css"; import "./stil/ja.css"; import "./stil/hoert.css";
 
 const KEINE_BEISPIELE = ["-"];   // les exemples sont à l'accueil : au-dessus du champ, rien ; le champ garde « Frag mich etwas … »
 const KLASSEN = { faden: "mx-msgs", eingabe: "mx-comp mx-wa-comp" };   // celles des fils de Team : tastaturRand.js et ma-shell.css les cherchent
@@ -36,7 +36,7 @@ export default function WilyFaden({ wily, name = "", onZurueck, onListe = onZuru
     const aus = () => setBegruesst(false);
     setBegruesst(vorlesen(`${tt("Hallo")}${vorname ? ` ${vorname}` : ""}. ${tt(WER_ICH_BIN)}`, { sprache: "de", onEnde: aus, onFehler: aus }) === true);
   };
-  // « Das passiert nach deinem Ja » tient sur deux lignes ; un toucher l'ouvre, un autre le replie.
+  // « Das passiert nach deinem Ja » se lit en entier, à la suite ; un toucher le range étape par étape, un autre le remet à la suite.
   const auf = (e) => { const l = e.target.closest && e.target.closest("section.jab .jab-vorschau"); if (l) l.toggleAttribute("data-auf"); };
   return (
     <div className="mx-chat mx-team-fil wtm" id="wily-faden" data-wtm={beginn ? "start" : "gespraech"} data-anker="ma-team.wily" ref={wurzel} onClick={auf}>

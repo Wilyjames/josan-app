@@ -317,8 +317,8 @@ export function wirkungFuer(kp, modell = null) {
  *  l'écran, lui, passe toujours la sienne, et il l'affiche.
  */
 export function kostenInventar({ kostenPositionen = [], einstellungen = null,
-  periode = null, ankerIso = new Date(), satzBasis = {} } = {}) {
-  const modell = kostenmodell(einstellungen);
+  periode = null, ankerIso = new Date(), satzBasis = {}, mitPosten = false } = {}) {   // mitPosten (Z2 24.12) : je Kostenart ihre Positionen (kostenTeile1224.js)
+  const modell = kostenmodell(einstellungen), basisVon = (kp) => (kp && kp.satzAb && satzBasis.jeSatz && satzBasis.jeSatz[kp.id]) || satzBasis;   // ST-06 : la base bornée du moteur
   const alle = periode
     ? positionenDerPeriode(expandRecurring(kostenPositionen || [], { bis: kostenHorizont(periode, ankerIso), jeMonat: true }), periode, ankerIso)
     : (kostenPositionen || []);
@@ -357,7 +357,7 @@ export function kostenInventar({ kostenPositionen = [], einstellungen = null,
       gemischt: effektiv.length > 1,
       istStandard: modellWirkung === (KOSTENMODELL_STANDARD[kat] || "pauschal_tage"),
       anzahl: pos.length,
-      summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, (kp && kp.satzAb && satzBasis.jeSatz && satzBasis.jeSatz[kp.id]) || satzBasis), 0)),   // ST-06 : la base bornée du moteur
+      summe: eur2(pos.reduce((s, kp) => s + positionBetragCt(kp, basisVon(kp)), 0)), ...(mitPosten ? { posten: pos.map((kp) => ({ kp, betrag: eur2(positionBetragCt(kp, basisVon(kp))) })) } : {}),
       // Celles qui échappent au modèle : il faut le dire, sinon on croit régler
       // quelque chose qui ne bougera pas.
       eigeneRegel: pos.filter((kp) => wirkungFuer(kp, modell) !== modellWirkung).length,

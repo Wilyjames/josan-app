@@ -189,6 +189,7 @@ src/modules/ln/rechnungWochen1223.js
 src/modules/ln/registerErsatz.js
 src/modules/ln/registerV5.js
 src/modules/ln/repository.js
+src/modules/ln/rueckweg1224.js
 src/modules/ln/sakraLnGruppen.js
 src/modules/ln/sakraLnSuivi.js
 src/modules/ln/speicherFreigabe.js
@@ -676,6 +677,7 @@ src/modules/tagesbericht/erinnerung.js
 src/modules/tagesbericht/eskalationKette.js
 src/modules/tagesbericht/eskalationVerantwortung.js
 src/modules/tagesbericht/farben.js
+src/modules/tagesbericht/fehlerAus.js
 src/modules/tagesbericht/fristen.js
 src/modules/tagesbericht/fristenHooks.js
 src/modules/tagesbericht/fristenRepository.js

@@ -175,7 +175,7 @@ export const PLANUNG = {
         const zk = (a, mehr) => ({ text: `${txt(a.name)}: ${datum(a.von)}${a.bis && a.bis !== a.von ? ` bis ${datum(a.bis)}` : ""}${mehr}`, ziel });
         return satz(`${z.wort}: ${n ? `${zahlWort(n, "Person ist", "Personen sind")} krank gemeldet` : ohne ? "Keine Krankmeldung, die dein Profil mit der Art sieht" : "Niemand ist krank gemeldet"}${kb.length ? `, ${zahlWort(kb.length, "Krankmeldung wartet", "Krankmeldungen warten")} noch auf Entscheidung` : ""}.`,
           [...k.map((a) => zk(a, geplant(a.name) ? ", steht noch im Wochenplan" : "")), ...kb.map((a) => zk(a, " (noch nicht entschieden)"))], { ziel, grenze: dazu }); }
-      if (!fest.length && !beantragt.length) return satz(`${z.wort}: Niemand ist abwesend gemeldet.`, [], { ziel, grenze });
+      if (!fest.length && !beantragt.length) return satz(x.f.person ? `${z.wort}: Es ist keine Abwesenheit gemeldet, auch kein Urlaub.` : `${z.wort}: Niemand ist abwesend gemeldet.`, [], { ziel, grenze });
       return satz(`${z.wort}: ${wer.length ? zahlWort(wer.length, "Person ist", "Personen sind") : "Niemand ist"}${wo} abwesend${beantragt.length ? `, ${zahlWort(beantragt.length, "Antrag wartet", "Anträge warten")} noch auf Entscheidung` : ""}.`,
         [...fest.map((a) => zeile(a, geplant(a.name) ? ", steht noch im Wochenplan" : "")), ...beantragt.map((a) => zeile(a, " (beantragt)"))], { ziel, grenze });
     },

@@ -4,8 +4,8 @@
 //  Colonnes sans boîte (un trait fin entre elles), une liste vide se montre à 1440 (« keine ») et se tait au téléphone ; plus de quatre
 //  comptes : la liste de la maison sur une ligne, les choisis en dessous.
 // ============================================================
-import { tt } from "../../../../i18n.js";
-import JosanWahl from "../../../gemeinsam/JosanWahl.jsx";
+import { useState } from "react"; import { tt } from "../../../../i18n.js"; import { buendeln } from "./bueroBuendel1224.js";
+import { bueroJaAn } from "./bueroVorschlag1224.jsx"; import JosanWahl from "../../../gemeinsam/JosanWahl.jsx";
 
 const VIELE = 4;
 const uhr = (d) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d);
@@ -33,36 +33,43 @@ ${A} .bn-wer{display:block;font-size:var(--fs-sm);line-height:1.125rem;color:var
 @container v2e (min-width:60rem){${A} .bn-spalten{grid-template-columns:repeat(4,minmax(0,1fr))}${A} .bn-spalte:nth-child(n+2){padding-inline-start:1rem;border-inline-start:1px solid var(--linie-weich)}}
 `;
 
+const KURZ = 6;
 function Spalte({ titel, zeilen, anker, profilName, fristText, durch = false, zusatz = "" }) {
+  const [alle, setAlle] = useState(false), an = bueroJaAn(), reihen = an ? buendeln(zeilen) : zeilen, zeigt = an && !alle ? reihen.slice(0, KURZ) : reihen;
   return (
     <div className="bn-spalte" data-buero-liste={anker} data-leer={zeilen.length ? undefined : ""}>
       <h3>{tt(titel)}{zeilen.length ? ` · ${zeilen.length}` : ""}</h3>
-      {zeilen.length ? zeilen.map((z) => (
-        <div key={z.id} className="bn-punkt"><b>{z.titel}</b>
-          <span className="bn-wer"><span className="bn-frist">{tt(fristText(z.frist))}</span> · {durch && z.durch ? `${tt(profilName(z.anProfil))}: ${z.durch.join(", ")}` : z.grund ? tt(z.grund) : z.profile.map((p) => tt(profilName(p))).join(", ")}{zusatz ? ` · ${tt(zusatz)}` : ""}</span></div>
+      {zeilen.length ? zeigt.map((z) => (
+        <div key={z.id} className="bn-punkt"><b>{z.anzahl > 1 ? `${z.anzahl} × ` : ""}{z.titel}</b>
+          <span className="bn-wer">{z.anzahl > 1 && z.frist ? `${tt("ab")} ` : ""}<span className="bn-frist">{tt(fristText(z.frist))}</span> · {durch && z.durch ? `${tt(profilName(z.anProfil))}: ${z.durch.join(", ")}`.replace(/: —(?:, —)*$/, "") : z.grund ? tt(z.grund) : z.profile.map((p) => tt(profilName(p))).join(", ")}{zusatz ? ` · ${tt(zusatz)}` : ""}</span></div>
       )) : <p>{tt("keine")}</p>}
+      {an && reihen.length > KURZ ? <button type="button" className="bn-mehr" data-geste="v2-buero-mehr" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? tt("Weniger zeigen") : `${reihen.length - KURZ} ${tt("weitere zeigen")}`}</button> : null}
     </div>
   );
 }
 
-export function BueroAnsicht1224({ konten, bild: b, weg, setWeg, um, erneut, profilName, fristText, fuss = null }) {
+export function BueroAnsicht1224({ konten, bild: b, weg, setWeg, um, erneut, profilName, fristText, fuss = null, vorschlag = null }) {
   const um_ = (id) => setWeg(weg.includes(id) ? weg.filter((x) => x !== id) : [...weg, id]);
   const viele = konten.length > VIELE, frei = konten.filter((k) => !weg.includes(k.id));
   const knoepfe = viele ? konten.filter((k) => weg.includes(k.id)) : konten, mit = b.mitPerson || [], P = { profilName, fristText };
+  const ruf = (k) => (bueroJaAn() && k.name === "—" ? `${tt("Ohne Namen")} (${(k.profile || []).map((p) => tt(profilName(p))).join(", ")})` : k.name);
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.buero" data-buero-neu="">
       <h3>{tt("Wer fehlt im Büro?")}</h3>
-      <p className="v2e-leise">{tt("Echte offene Punkte des Büros; die Abwesenheit ist nur angenommen, nichts wird eingetragen.")}</p>
+      <p className="v2e-leise">{tt(bueroJaAn() ? "Echte offene Punkte des Büros; die Abwesenheit ist nur angenommen." : "Echte offene Punkte des Büros; die Abwesenheit ist nur angenommen, nichts wird eingetragen.")}</p>
       {um && erneut ? <p className="v2e-leise bn-kopf" data-gelesen-um=""><span>{tt("Gelesen um")} {uhr(um)}</span><button type="button" data-geste="v2-buero-erneut" onClick={erneut}>{tt("Erneut lesen")}</button></p> : null}
       {viele && frei.length ? <JosanWahl className="inp" aria-label={tt("Wer fehlt")} value="" data-geste="v2-buero-wer" onChange={(e) => e.target.value && um_(e.target.value)}>
-        <option value="">{tt(weg.length ? "Noch jemand fehlt …" : "Wer fehlt?")}</option>{frei.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}</JosanWahl> : null}
+        <option value="">{tt(weg.length ? "Noch jemand fehlt …" : "Wer fehlt?")}</option>{frei.map((k) => <option key={k.id} value={k.id}>{ruf(k)}</option>)}</JosanWahl> : null}
       {knoepfe.length ? <div className="bn-konten" role="group" aria-label={tt("Wer fehlt")}>
-        {knoepfe.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} title={viele ? tt("Nicht mehr annehmen") : undefined} onClick={() => um_(k.id)}>{k.name}{viele ? " ×" : ""}</button>)}
+        {knoepfe.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} title={viele ? tt("Nicht mehr annehmen") : undefined} onClick={() => um_(k.id)}>{ruf(k)}{viele ? "\u00a0×" : ""}</button>)}
       </div> : null}
-      {mit.length ? <p className="v2e-leise" data-mit-person-satz="">{tt(mit.length === 1 ? "Dieselbe Person hat noch ein Konto, es fehlt mit" : `Dieselbe Person hat noch ${mit.length} Konten, sie fehlen mit`)}: <b>{mit.map((k) => k.name).join(", ")}</b></p> : null}
+      {mit.length ? <p className="v2e-leise" data-mit-person-satz="">{tt(mit.length === 1 ? "Dieselbe Person hat noch ein Konto, es fehlt mit" : `Dieselbe Person hat noch ${mit.length} Konten, sie fehlen mit`)}: <b>{mit.map(ruf).join(", ")}</b></p> : null}
       {weg.length ? <>
         <p data-buero-text=""><b>{tt(b.text)}</b></p>
         {b.ersteFrist ? <p className="v2e-leise" data-erste-frist="">{tt("Erste Frist ohne Empfänger")}: <b className="bn-frist">{tt(fristText(b.ersteFrist))}</b></p> : null}{b.risiko && b.risiko.liste === "kapazitaet" ? <p className="v2e-leise" data-risiko-frist="">{tt("Erste Frist in Gefahr")}: <b className="bn-frist">{tt(fristText(b.risiko.frist))}</b> · {tt("die Vertretung ist da, ihre Kapazität ist nicht gemessen")}</p> : null}
+      </> : null}
+      {vorschlag}
+      {weg.length ? <>
         <div className="bn-spalten">
           <Spalte {...P} titel="Fällig" zeilen={b.faellig} anker="faellig" />
           <Spalte {...P} titel="Übernommen" zeilen={b.uebernommen} anker="uebernommen" durch />

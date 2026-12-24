@@ -228,8 +228,8 @@ describe("④ le niveau est lu, jamais écrit", () => {
   });
   it("la phrase de l'annonce : l'heure de Berlin, aucun nom", () => {
     const j = Date.parse("2026-12-24T19:00:00Z");
-    expect(ankuendigungSatz([{ bis: "2026-12-24T21:30:00Z" }], j)).toBe("Angekündigt: Wily setzt den Ersatz heute ab 22:30 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
-    expect(ankuendigungSatz([{ bis: "2026-12-25T07:00:00Z" }, { bis: "2026-12-25T09:00:00Z" }], j)).toBe("Angekündigt: Wily setzt die 2 Ersatzleute am 25.12. ab 08:00 Uhr und am 25.12. ab 10:00 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
+    expect(ankuendigungSatz([{ bis: "2026-12-24T21:30:00Z" }], j)).toBe("Angekündigt: Wily setzt den Ersatz heute um 22:30 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
+    expect(ankuendigungSatz([{ bis: "2026-12-25T07:00:00Z" }, { bis: "2026-12-25T09:00:00Z" }], j)).toBe("Angekündigt: Wily setzt die 2 Ersatzleute am 25.12. um 08:00 Uhr und am 25.12. um 10:00 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
     expect(ankuendigungSatz([], j)).toBe("");
   });
 });
@@ -298,10 +298,10 @@ describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () 
   it("la Lage : devant « Bei dir », la plus proche d'abord, seulement au niveau 4 et sans ordre en cours", async () => {
     const schon = { gelesen: true, plaene: [plan], stand: { weeks: [WOCHE], ...STANDW } };
     expect(eiltAus(schon, { jetzt: spaet.jetzt }).map((x) => x.eilt.length)).toEqual([1]); expect(eiltAus(schon, { jetzt: B - 40 * h })).toEqual([]); expect(eiltAus(null)).toEqual([]);
-    const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/);
+    const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/); expect(l[0].ersatz).toHaveLength(1); expect(l[0].ersatz[0]).toMatch(/^Person \S+ springt ein · .*14–/);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([], 3) })).toEqual([]);
     expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([{ schluessel: `ersatz:${E.weekTag}:0:1:2:p2` }]) })).toEqual([]);
-    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
+    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(html).toContain("springt ein"); expect(html).toContain(">Ansehen<"); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
   });
   it("aucun poste ouvert à temps : jamais écrit après le début de la Schicht", async () => {
     const H = hand(), f = await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B + 1 }).catch((x) => x);

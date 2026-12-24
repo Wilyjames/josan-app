@@ -62,9 +62,10 @@ function passage({ laden, jetzt, ruhe, bereit, seit }) {
       await lauf.wirkungLaden();
       const faellige = async () => { try { return (aus && typeof aus.faelligeAusfuehren === "function" && await aus.faelligeAusfuehren({})) || {}; } catch { return {}; } };
       const f = await faellige();
+      const wecken = () => { import("./puenktlich1224.js").then((m) => m.puenktlichWecken(async () => { await faellige(); wecken(); })).catch(() => {}); }; wecken();   // T5 lot 6d : à l'heure dite, pas au passage suivant (aucun geste `puenktlich` : rien)
       const rest = ruhe - (Date.now() - seit); if (rest > 0) await schlafen(rest);
       const r = await lauf.vernetzungLauf();
-      if ((r && r.neu) || f.gelesen > f.ausgefuehrt) await faellige();   // rien de neuf, rien resté : pas de seconde lecture
+      if ((r && r.neu) || f.gelesen > f.ausgefuehrt + (f.fakt_weg || 0)) await faellige();   // rien de neuf, rien resté : pas de seconde lecture ; retenu parce que son fait manque : la réponse serait la même
       return r;
     } catch { return null; }
   })().finally(() => { laeuft = null; });
