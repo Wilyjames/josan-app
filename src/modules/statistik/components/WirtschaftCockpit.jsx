@@ -12,7 +12,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { useAutoma
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query"; import { useSinnMelden, statistikKonstate } from "../../zwillingZustand/assistenten.js"; import { heuteIso as sinnHeute } from "../../../lib/dates.js";   // Z1 fix 4 (zeilenneutral)
 import { tt } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
-import InfoLage from "./InfoLage.jsx"; import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { SPALTEN_WORT, NICHT_GELESEN, fehltSpalte, ohneText } from "../quellenGelesen1224.js"; import { controllingInfoAn, wirtschaftLageOderNull } from "../wirtschaftLage.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
+import InfoLage from "./InfoLage.jsx"; import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { SPALTEN_WORT, NICHT_DEIN_BEREICH, NICHT_GELESEN, kraftstoffOhneRecht, fehltSpalte, ohneText } from "../quellenGelesen1224.js"; import { controllingInfoAn, wirtschaftLageOderNull } from "../wirtschaftLage.js"; import { fuenfMaengelAn } from "../../../lib/fuenfMaengel.js";   // M9 (01.12) : ui:fuenf_maengel_1201 — le clic souris sur la puce Status déplie la ligne (hier : rien)
 // BUGS-947 L13 : l'analyseur de nombres allemands vient de `lib/format.js`
 // depuis l'unification — un seul endroit décide ce que vaut « 1.150,50 ».
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
@@ -187,7 +187,7 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
       // unique (`logic.js#kraftstoffModusInfo`), jamais d'une quatrième
       // copie ; le régime qualifie ici TOUTES les semaines qui versent, ce
       // cockpit ne filtrant aucune période (comme le cockpit du patron).
-      for (const k of z.ohne || []) f.push({ text: `${tt(SPALTEN_WORT[k])} ${tt(NICHT_GELESEN)}`, gewicht: k === "lohn" ? 6 : k === "kraftstoff" ? 1 : 3 });   /* 24.12. : nicht gelesen ist ein Mangel der Daten, keine 0 */ if (z.kraftstoff > 0 && !echt.has(z.baustelle))
+      for (const k of z.ohne || []) f.push({ text: `${tt(SPALTEN_WORT[k])} ${tt(k === "kraftstoff" && kraftstoffOhneRecht() ? NICHT_DEIN_BEREICH : NICHT_GELESEN)}`, gewicht: k === "lohn" ? 6 : k === "kraftstoff" ? 1 : 3 });   /* 24.12. : nicht gelesen ist ein Mangel der Daten, keine 0 */ if (z.kraftstoff > 0 && !echt.has(z.baustelle))
         f.push({ text: tt("Kraftstoff geschätzt — keine echten Belege")
           + (kraftstoffModus ? " · " + kraftstoffModusWort(kraftstoffModus) : ""), gewicht: 1 });
       if (f.length) by[k] = f;

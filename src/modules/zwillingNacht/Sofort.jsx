@@ -10,7 +10,7 @@ import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
 import { namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { merkLesen } from "./merken.js";
-import { panneAusAbwesenheit, gemerktFuer, sofortSicht, sofortGeste } from "./sofort.js";
+import { panneAusAbwesenheit, panneAusFahrzeug, gemerktFuer, sofortSicht, sofortGeste } from "./sofort.js";
 
 const CSS = `.zes{position:fixed;z-index:60;right:24px;bottom:24px;width:min(30rem,calc(100vw - 32px));max-height:min(70vh,36rem);overflow-y:auto;padding:16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh)}
 .zes-kopf{display:flex;align-items:flex-start;gap:10px;min-width:0}
@@ -55,8 +55,8 @@ export function SofortBild({ sicht, onNehmen, onSpaeter, fehler = "" }) {
   </>);
 }
 
-/** @param pruefen, uebergeben : portes de banc (défaut : rechnen.js et la feuille de l'app, chargés à la demande) */
-export function Sofort({ antrag, onZu, pruefen = null, uebergeben = null, jetzt = null }) {
+/** @param quelle { antrag } (une absence accordée) | { fahrzeugId } (un véhicule tombé) */
+export function Sofort({ quelle, onZu, pruefen = null, uebergeben = null, jetzt = null }) {
   const [lage, setLage] = useState(null), [fehler, setFehler] = useState("");
   useEffect(() => {
     let lebt = true;
@@ -64,17 +64,17 @@ export function Sofort({ antrag, onZu, pruefen = null, uebergeben = null, jetzt 
       try {
         const R = await import("./rechnen.js"), ms = jetzt == null ? Date.now() : jetzt, e = await R.eingangHolen({ jetzt: ms });
         if (!e) { if (lebt) onZu(); return; }
-        const panne = panneAusAbwesenheit(antrag, e.stand, e.EIN.heute);
+        const q = quelle || {}, panne = q.antrag ? panneAusAbwesenheit(q.antrag, e.stand, e.EIN.heute) : panneAusFahrzeug(q.fahrzeugId, e.stand, e.EIN.heute);
         if (!panne) { if (lebt) onZu(); return; }
         const pr = await (pruefen || R.planNeuPruefen)(panne, { jetzt: ms }), a = verlaufAkteur() || {};
         const gemerkt = gemerktFuer(merkLesen(`${a.drole || ""}|${a.email || a.id || a.name || ""}`, panne.tag), panne), stand = (pr && pr.stand) || e.stand;
-        const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), abwesenheitDa: true });
+        const sicht = sofortSicht(pr, { gemerkt, name: namenAus(stand), fahrzeug: fahrzeugeAus(stand), abwesenheitDa: !!q.antrag });
         if (!lebt) return;
         if (!sicht) onZu(); else setLage({ pr, sicht });
       } catch (f) { console.warn("[nacht-probe] Ersatzplan nicht gerechnet", f); if (lebt) onZu(); }
     })();
     return () => { lebt = false; };
-  }, [antrag, onZu, pruefen, jetzt]);
+  }, [quelle, onZu, pruefen, jetzt]);
   if (!lage) return null;
   const nehmen = async () => {
     const geste = sofortGeste(lage.pr, lage.sicht, { ruf: `ersatzplan-${Date.now()}` });

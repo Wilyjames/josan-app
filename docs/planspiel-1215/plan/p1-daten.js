@@ -237,7 +237,7 @@ window.PL = (() => {
   const KANAELE = [
     { id: "glocke", name: "Glocke", satz: "Die Glocke meldet jedem, was ihn betrifft.", re: /Glocke|Benachrichtigung/i },
     { id: "chat", name: "Chat", satz: "Chat im Team, auf der Baustelle und für Anträge und Belege.", re: /Chat|Faden|Kanal „|Posteingang/i },
-    { id: "josan", name: "Wily", satz: "Wily antwortet, erinnert und nimmt Aufträge an.", re: /Josan|Assistent/i },
+    { id: "josan", name: "Wily", satz: "Wily antwortet, erinnert und nimmt Aufträge an.", re: /Wily|Josan|Assistent/i },
     { id: "entscheid", name: "Entscheidungen", satz: "Was eine Entscheidung braucht, steht im Entscheidungsfeld des Profils.", re: /Entscheidung|Kompass/i },
     { id: "lage", name: "Lage und Verlauf", satz: "Die Lage, das Dossier und der Verlauf: wer hat was getan.", re: /./ },
   ];

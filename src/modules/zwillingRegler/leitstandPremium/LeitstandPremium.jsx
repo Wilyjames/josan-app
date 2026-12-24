@@ -78,7 +78,7 @@ function GliedDetail({ g, s, basis, verl, darf, P, neu, hist = [], faelle = null
         <div className="zls-soll">
           <div className="zls-soll-text">
             <b>{tt("Soll")} {anteil(s.wert)}{basis != null ? ` · ${std(sollJeGlied(basis, s.wert))}` : ""}</b>
-            <small>{tt(quelle)}{q2An() ? <span data-zwilling="zwilling.leitstand.soll-datum"> · {sollDatumText(sollDatum(s, { zeilen: hist, nr: g.nr }), tt)}</span> : null}{s.erreichbar != null ? ` · ${tt("erreichbar")} ${anteil(s.erreichbar)}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</small>
+            <small>{tt(quelle)}{q2An() ? <span data-zwilling="zwilling.leitstand.soll-datum"> · {sollDatumText(sollDatum(s, { zeilen: hist, nr: g.nr }), tt)}</span> : null}{s.erreichbar != null ? ` · ${tt("erreichbar")} ${anteil(s.erreichbar)}${s.wochen >= 2 && s.wochen < 4 ? ` (${tt("aus")} ${s.wochen} ${tt("Wochen")})` : ""}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</small>
             {s.nieErreicht ? <Marke ton="warn">{tt("In den letzten Wochen nie erreicht")}</Marke> : null}{q2An() && s.nieErreicht ? <small data-zwilling="zwilling.leitstand.hauptursache">{hauptursacheText(hauptursache(s, verl), { fmt: std, tt })}</small> : null}
             {s.vorschlag != null ? <Marke ton="ok">{tt("Vier Wochen gehalten — enger möglich")}: {anteil(s.vorschlag)}</Marke> : null}
           </div>

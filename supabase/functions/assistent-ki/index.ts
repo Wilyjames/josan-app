@@ -163,7 +163,7 @@ function jsonAus(inhalt: unknown): { art?: string; satz?: string; text?: string 
 }
 
 const SYSTEM = [
-  "Du bist der Übersetzer des Josan-Assistenten (Disposition einer Bahn-Sicherungsfirma).",
+  "Du bist der Übersetzer von Wily, dem Assistenten der App (Disposition einer Bahn-Sicherungsfirma).",
   "Deine EINZIGE Aufgabe: die Frage oder Bitte des Nutzers in GENAU EINEN deutschen Satz umformulieren,",
   "der so gebaut ist wie einer der Beispielsätze. Du beantwortest die Frage NICHT und erfindest keine Fakten.",
   "Platzhalter wie ⟦P1⟧ (Person), ⟦B1⟧ (Baustelle), ⟦K1⟧ (Kunde) übernimmst du unverändert; erfinde keine neuen.",

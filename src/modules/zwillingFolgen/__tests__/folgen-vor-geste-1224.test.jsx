@@ -19,7 +19,7 @@ import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../../einsatz
 import { wahlLesen } from "../../planspielFassung/geste/vertrag.js";
 import { ereignisseAus, personId, GESTEN_NAMEN } from "../ereignis.js";
 import { folgenSicht, kostenSatz, std } from "../sicht.js";
-import { mitPersonId, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
+import { mitPersonId, mitSchichtId, folgenRechnen, _workerFabrik, _folgenVergessen } from "../rechnen.js";
 import FolgenTor from "../FolgenTor.jsx";
 import { FolgenZeile } from "../FolgenVorGeste.jsx";
 import { folgenVorGesteAn, folgenVorGesteSetzen, FOLGEN_VOR_GESTE } from "../schalter.js";
@@ -73,7 +73,7 @@ describe("T2 · du geste à l'événement (ereignis.js)", () => {
     expect(ereignisseAus("urlaub", {})).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
-    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende"]);
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen"]);
   });
   it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
     const stand = voll();
@@ -222,5 +222,39 @@ describe("T2 · la clé", () => {
     expect(renderToStaticMarkup(h(FolgenTor, { geste: "fahrzeug_aus", daten: { fahrzeugId: "F1" } }))).toBe("");   // la porte des écrans : éteinte, rien
     // éteinte, la Krankmeldung ne reçoit rien (elle n'avait pas d'aperçu hier)
     expect(renderToStaticMarkup(h(ImpaktVorschau, { geste: "krank", antrag: { ...antrag("p3", MI, MI), typ: "krank" }, welt: null, profil: "chefin", lektionen: [] }))).toBe("");
+  });
+});
+
+describe("T2 · lot 4 · Schicht absagen (Wochenplan)", () => {
+  const zelle = { datum: MI, block: 1, tag: 2, baustelle: "Süd" };
+  it("le geste désigne la case ; le moteur reçoit son id « semaine|block|tag », ou rien si la semaine n'est pas chargée", () => {
+    const q = ereignisseAus("schicht_absagen", zelle);
+    expect(q).toEqual({ ereignisse: [{ art: "plan_aenderung", schicht: { datum: MI, block: 1, tag: 2 }, faelltAus: true }], wer: "Süd", fall: "Wenn die Schicht ausfällt", ziel: null });
+    expect(mitSchichtId(q.ereignisse, voll())).toEqual([{ art: "plan_aenderung", schichtId: SUED, faelltAus: true }]);
+    expect(mitSchichtId(q.ereignisse, { weeks: [] })).toEqual([{ art: "plan_aenderung", faelltAus: true }]);
+    expect(mitSchichtId(ereignisseAus("schicht_absagen", { ...zelle, block: 9 }).ereignisse, voll())).toEqual([{ art: "plan_aenderung", faelltAus: true }]);
+    expect(ereignisseAus("schicht_absagen", { datum: MI, block: "1", tag: 2 })).toBeNull();
+    expect(ereignisseAus("schicht_absagen", { datum: "", block: 1, tag: 2 })).toBeNull();
+  });
+  it("la ligne dit les heures qui sortent de l'Auftrag, l'équipe libre et qui est touché ; aucune « solution », aucun « Übernehmen »", () => {
+    const st = voll(), r = R(st, mitSchichtId(ereignisseAus("schicht_absagen", zelle).ereignisse, st)), s = folgenSicht(r);
+    expect(r.summe.minuten).toBe(900);
+    expect(s.satz).toBe("15 Std. fallen aus dem Auftrag. 2 Personen werden frei. Betroffen: LN-Management, Fahrgemeinschaft, Fuhrpark, Materialwirtschaft, Unterkunft.");
+    expect(s.loesung.da).toBe(false);
+    expect(s.wer).toContain("LN-Management: ohne Schicht kein Leistungsnachweis.");
+    const html = renderToStaticMarkup(h(FolgenZeile, { sicht: s, geste: "schicht_absagen", fall: "Wenn die Schicht ausfällt", onNehmen: () => {}, onAuf: () => {} }));
+    expect(html).toContain("fallen aus dem Auftrag");
+    expect(html).not.toContain("folgen-uebernehmen");
+  });
+  it("une case que le moteur ne connaît pas : il refuse, la ligne ne dit rien d'inventé (null)", () => {
+    const st = voll();
+    expect(folgenSicht(R(st, mitSchichtId(ereignisseAus("schicht_absagen", { ...zelle, block: 9 }).ereignisse, st)))).toBeNull();
+  });
+  it("derrière une question : clé éteinte, rien ; allumée, un bouton discret et rien n'est calculé avant le clic", () => {
+    const el = () => renderToStaticMarkup(h(FolgenTor, { geste: "schicht_absagen", frage: "Was löst eine Absage aus?", daten: zelle, rechnen: () => { throw new Error("pas avant le clic"); } }));
+    expect(el()).toBe("");
+    folgenVorGesteSetzen(true);
+    expect(el()).toContain('data-geste="folgen-fragen"');
+    expect(el()).not.toContain("zwilling.folgen\"");
   });
 });

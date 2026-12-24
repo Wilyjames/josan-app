@@ -11,3 +11,7 @@ it("sans ordre connu, l'ordre court est complété comme avant ; et un ordre con
   expect(FAELLE.filter(([d, s]) => { const r = uw(d, s, false); return r && r.zeigt; }).length).toBeGreaterThan(3);
   const r = uw("fuhrpark", "Fordere das Protokoll von Enno Sandmark an", true); expect(r && r.satz).toContain("Protokoll");
 });
+it("« Schick dem Team in <Baustelle> die Adresse » reste au geste qui lit l'adresse ; sans Baustelle, la question « Welches Team? » d'avant", () => {
+  expect(uw("einsatzleiter", "Schick dem Team in Musterstadt Gbf am 29.12. die Adresse", true)).toBe(null); expect(uw("einsatzleiter", "Sag allen in Testdorf BÜ Bescheid", true)).toBe(null);
+  const r = uw("einsatzleiter", "Schick dem Team die Adresse", true); expect(r === null || !!r.f).toBe(true);
+});

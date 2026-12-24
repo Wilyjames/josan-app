@@ -37,6 +37,7 @@ export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.material_planen": "Material planen",
   "kette.schritt.unterkunft_pruefen": "Unterkunft prüfen",
   "kette.schritt.einweisung_vorbereiten": "Einweisung vorbereiten",
+  "kette.schritt.fahrzeug_bereitstellen": "Fahrzeug bereitstellen",
   // — l'entrée d'une personne.
   "kette.schritt.stammdaten_anlegen": "Stammdaten anlegen",
   "kette.schritt.pflichtdokumente_einholen": "Pflichtdokumente einholen",
@@ -78,7 +79,7 @@ export const WIRKUNG_WORT = Object.freeze({
   // 07.10.2026 · clause 385 — les trois chaînes du lot J partie 2 : la phrase
   // de la maison, sauf deux étapes qui ont quelque chose de plus à dire.
   ...Object.fromEntries(["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen",
-    "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten", "stammdaten_anlegen",
+    "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten", "fahrzeug_bereitstellen", "stammdaten_anlegen",
     "pflichtdokumente_einholen", "unterweisungen_zuweisen", "planbar_pruefen", "probe_ziehen",
     "luecken_schliessen", "nachweis_paket_erstellen",
     // SMART CH8 (12.11.2026) — les chaînes qu'une échéance propose.

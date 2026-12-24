@@ -24,7 +24,7 @@ export function gliederZiele(anteile = {}, soll = {}, woche = null) {   // FIX-C
     const stand = ist == null ? "ungemessen" : gapPkt == null || gapPkt >= 0 ? "ok" : gapPkt > -5 ? "warn" : "gefahr";
     return {
       nr: g.nr, key: g.key, label: g.label, profil: g.profil, modul: g.modul,
-      ist, soll: sw, quelle: s ? s.quelle : null, erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null,
+      ist, soll: sw, quelle: s ? s.quelle : null, erreichbar: s && s.erreichbar != null ? Number(s.erreichbar) : null, erreichbarAus: s && s.erreichbar != null ? Math.min(4, Number(s.wochen) || 4) : null,
       verlauf: w.slice(-8), gapPkt, stand, engpass: false, ...(woche ? { woche: woche.text } : {}),
       nieErreicht: !!(s && s.nieErreicht), ...(s && s.nieErreicht && chiffresC1217An() ? { nieWochen: s.wochen } : {}), enger: !!(s && s.vorschlag != null), vorschlag: s && s.vorschlag != null ? Number(s.vorschlag) : null,
     };
@@ -36,12 +36,12 @@ export function gliederZiele(anteile = {}, soll = {}, woche = null) {   // FIX-C
   return { glieder, gemessen: gemessen.length, unter: unter.length, engpass: eng ? eng.nr : null, ungemessen: glieder.filter((g) => g.stand === "ungemessen") };
 }
 
-/** La tendance d'un maillon en points : moyenne des 2 dernières semaines contre les 2 d'avant (null sans 4 semaines). */
+/** La tendance d'un maillon en points : les 2 dernières semaines contre les 2 d'avant ; avec 2 ou 3 semaines, la dernière contre celle d'avant (`wochen` le dit). */
 export function gliedTrend(verlauf = []) {
   const w = (verlauf || []).map(Number).filter(Number.isFinite);
-  if (w.length < 4) return null;
-  const m = (a) => a.reduce((x, y) => x + y, 0) / a.length;
-  return { werte: w.map((x) => x * 100), delta: R1((m(w.slice(-2)) - m(w.slice(-4, -2))) * 100) };
+  if (w.length < 2) return null;
+  const m = (a) => a.reduce((x, y) => x + y, 0) / a.length, k = w.length < 4 ? 1 : 2;
+  return { werte: w.map((x) => x * 100), delta: R1((m(w.slice(-k)) - m(w.slice(-2 * k, -k))) * 100), wochen: 2 * k };
 }
 
 export const FRIST_ARTEN = Object.freeze([["objektiv", "Ziel"], ["schritt", "Schritt"], ["relance", "Erinnerung"], ["vorwarnung", "Vorwarnung"], ["veraltet", "Veraltet nach"]]);
@@ -108,6 +108,6 @@ export function gesamtZiel(anteile = {}, serverSoll = []) {
   const g = (Array.isArray(serverSoll) ? serverSoll : []).find((s) => s && s.ziel === "gesamt" && s.einheit === "anteil");
   const soll = g ? Number(g.wert) : null;
   const beste = w.slice(-12).sort((a, b) => b - a).slice(0, 4);
-  const erreichbar = w.length >= 4 ? R2((beste[1] + beste[2]) / 2 * 100) / 100 : null;
-  return { bis: letzte.nr, bisLabel: letzte.label, ist, soll, quelle: g ? "leitung" : null, erreichbar, gapPkt: soll == null ? null : Math.round((ist - soll) * 1000) / 10 };
+  const erreichbar = w.length >= 2 ? R2((beste[(beste.length - 1) >> 1] + beste[beste.length >> 1]) / 2 * 100) / 100 : null;
+  return { bis: letzte.nr, bisLabel: letzte.label, ist, soll, quelle: g ? "leitung" : null, erreichbar, erreichbarAus: erreichbar == null ? null : beste.length, gapPkt: soll == null ? null : Math.round((ist - soll) * 1000) / 10 };
 }

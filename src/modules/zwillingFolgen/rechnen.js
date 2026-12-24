@@ -36,6 +36,16 @@ export function mitPersonId(ereignisse, stand) {
     return da.length === 1 ? { ...e, personId: String(da[0].id) } : e;
   });
 }
+/** Une Schicht désignée par sa case (« schicht: { datum, block, tag } ») reçoit l'id du moteur « <semaine>|<block>|<tag> ». Semaine pas chargée : pas d'id, le moteur refuse, la ligne le dit. */
+export function mitSchichtId(ereignisse, stand) {
+  const wochen = Array.isArray(stand && stand.weeks) ? stand.weeks : [];
+  const tagIso = (w, d) => { const t = new Date(w && w.monday).getTime() + d * 864e5; return Number.isFinite(t) ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t)) : ""; };
+  return ereignisse.map((e) => {
+    if (!e || !e.schicht) return e;
+    const { schicht: c, ...rest } = e, da = wochen.filter((w) => w && txt(w.tag) && tagIso(w, c.tag) === c.datum && Array.isArray(w.blocks) && w.blocks[c.block]);
+    return da.length === 1 ? { ...rest, schichtId: `${txt(da[0].tag)}|${c.block}|${c.tag}` } : rest;
+  });
+}
 
 /**
  * @param ereignisse  les événements du geste (ereignis.js)
@@ -62,7 +72,7 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null } 
   if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
   const stand = standVon ? standVon() : AS.appStand();
   if (!stand || !Array.isArray(stand.weeks)) return null;
-  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitPersonId(ereignisse, stand);
+  const EIN = EI.eingangAusApp({ stand: TL.mitTuevLuecke(stand, jetzt), katalog: KG.default || KG, jetzt }), ev = mitSchichtId(mitPersonId(ereignisse, stand), stand);
   let r = await imHintergrund(EIN, ev);                // hors du fil de l'écran : le téléphone ne se fige pas
   if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev); }   // pas de Worker : dans la page, comme le Zwilling
   return { r, stand, titelVon: MO.optionsTitel };

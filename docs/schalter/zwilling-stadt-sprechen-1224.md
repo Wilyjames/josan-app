@@ -11,6 +11,10 @@ Module : `src/modules/planspielFassung/stadtSprechen/schalter.js`.
 - La même phrase reçoit la même réponse dans l'assistant et dans la fenêtre de Josan de la ville.
 - Un seul calcul : les Schichten sont celles de la tuile « In Gefahr » (`josan/gefahr.js#gefahrVon`), filtrées sur le jour. La somme des jours de la semaine est le nombre de « Wie viele Stunden sind in Gefahr? » (essai `stadtSprechen/__tests__/gefahr-tag.test.js`).
 
+- « Zeig mir … » dans la ville : la réponse porte un but (`zeig`) et la page y va d'elle-même : le cas, sa chaîne « Was daran hängt », la réponse de Josan rangée au bord (page : `seite/stadt-sprechen.js`, branche `c4/zwilling-smart-1-seite-1224`).
+- « Was wäre, wenn … fehlt? » dans la ville : la page pose la panne elle-même dans « Was wäre wenn? » (simulation ; rien n'est écrit).
+- « Mach das » (aussi « Ja », « ok ») après la réponse : le meilleur Weg devient une phrase d'ordre que Josan exécute déjà, avec sa carte « Ja » et son Rückgängig : « Plane <Name> am <Datum> in <Baustelle> als <Funktion> » quand une place est libre et qu'une seule personne entre, sinon « Such einen Ersatz am <Datum> in <Baustelle> » (Planungsassistent). Un véhicule seul ou aucun Weg : rien n'est proposé.
+
 ## Ce que la clé ne change pas
 
 Les droits (seul qui ouvre la ville reçoit ces réponses ; un cas qu'un profil ne voit pas n'est pas dit), la paie, l'entête, le menu, la navigation. Rien n'est écrit : « Gerechnet, nicht ausgeführt. » Une lecture qui manque se dit, jamais 0. Demande `josan:zwilling_eins_1223` allumée.

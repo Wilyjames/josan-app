@@ -4,6 +4,14 @@
 export const inAnf = (s) => `"${String(s).replace(/["\\]/g, "\\$&")}"`;
 /** [[Schlüssel, { version, am }]] → der Inhalt der Klammer */
 export const seitText = (l) => l.map(([k, e]) => `and(key.eq.${inAnf(k)},${e.am ? `or(version.neq.${Number(e.version)},updated_at.neq.${inAnf(e.am)})` : `version.neq.${Number(e.version)}`})`).join(",");
+const TEIL = /and\(key\.eq\."((?:[^"\\]|\\.)*)",(?:or\(version\.neq\.(\d+),updated_at\.neq\."([^"]*)"\)|version\.neq\.(\d+))\)/g;
+/** « (…) » → Map Schlüssel → { v, am }, oder null : eine andere Frage */
+export function seitLesen(t) {
+  const m = new Map(), rest = String(t).replace(TEIL, (_, k, v, am, v2) => { m.set(k.replace(/\\(.)/g, "$1"), { v: v ?? v2, am: am ?? null }); return ""; });
+  return /^\(,*\)$/.test(rest) && m.size ? m : null;
+}
+/** Hat sich diese Zeile seit dem Stand `e` geändert ? */
+export const seitNeu = (z, e) => String(z.version) !== e.v || (e.am !== null && z.updated_at !== e.am);
 
 // LA MÊME GARDE POUR UN LOT DE CLÉS. `get` (supabase.js#pufferGet) ne reprend une clé que si sa version a changé ; `getViele` reprenait tout, à chaque
 // écran (mesuré : state:durchfuehrung et state:anwesen huit fois, inchangées). Les clés déjà en tampon partent avec leur version : seules les changées
@@ -33,4 +41,29 @@ export function vieleNurNeues(speicher, h) {
     }
     return aus;
   };
+}
+
+// CE QUE LA PAGE A LU, PRÊTÉ AU FIL DE CALCUL (Mein Zwilling, Planspiel). Il a ses propres tampons, vides : à chaque ouverture il retéléchargeait 2 Mo
+// que la page venait de lire. Il reçoit les valeurs avec leur version et demande « changé depuis ? » ; le serveur juge la version de chaque clé, comme
+// pour la page. Jamais une part (eigen), jamais un fichier, jamais pour un autre compte.
+let dort = null;   // der Tab, sobald supabase.js geladen ist
+export const gelesenLeihen = () => (dort ? dort.gelesenLeihen() : null), gelesenNehmen = (l) => !!l && !!dort && dort.gelesenNehmen(l), leiheNachholen = () => { if (dort) dort.leiheNachholen(); };
+/** h : { konto(), puffer(konto) → Map, tuerGelesen(), tuerNehmen(l), versionDa() } — supabase.js */
+export function leihenBauen(speicher, h) {
+  const nur = (l) => l.filter(([k]) => /^(state|app|plan):/.test(k));
+  let spaeter = null;   // lib/liesZeile.js n'est peut-être pas encore chargé
+  dort = {
+    gelesenLeihen() {
+      const konto = h.konto(); if (!konto) return null;
+      return { konto, zeilen: nur([...h.puffer(konto)].filter(([, e]) => e.am)), kv: nur(h.tuerGelesen()), stand: speicher.zeilenGelesen ? nur(speicher.zeilenGelesen()) : [] };
+    },
+    gelesenNehmen(l) {
+      if (!l || !l.konto || l.konto !== h.konto()) return false;
+      const p = h.puffer(l.konto); h.versionDa(); for (const [k, e] of l.zeilen || []) if (!p.has(k)) p.set(k, e);
+      h.tuerNehmen(l.kv); if (speicher.zeilenNehmen) speicher.zeilenNehmen(l.stand); else spaeter = l;
+      return true;
+    },
+    leiheNachholen() { if (spaeter && spaeter.konto === h.konto() && speicher.zeilenNehmen) speicher.zeilenNehmen(spaeter.stand); spaeter = null; },
+  };
+  return dort;
 }

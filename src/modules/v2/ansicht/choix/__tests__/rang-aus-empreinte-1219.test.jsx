@@ -6,6 +6,7 @@
 //  Fixture rang-aus-empreinte-1219.json : écrite par CE fichier (RANG_AUS_SCHREIBEN=1), d'abord sur la pose n 1127c6eda2, puis (I145, après hotfix3/4 et #149) sur b5537e74a9 SANS le lot (câblage de StrategieGF/Choix/choixWelt défait) ;
 //  ce banc n'importe aucun fichier du lot (il tourne tel quel sur la pose n). Données fictives des écrans. UTC et Berlin.
 // ============================================================
+import { nameVorher } from "../../../../../__tests__/wily-1224/_nameVorher.js";   // WILY-1224 : l'empreinte d'avant se prend avec l'ancien nom
 import fs from "node:fs";
 import crypto from "node:crypto";
 import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
@@ -21,7 +22,7 @@ import { Inhalt } from "../Choix.jsx";
 
 const DATEI = new URL("./rang-aus-empreinte-1219.json", import.meta.url);
 const LOT = ["concept:v2_inverse_reel_1219", "concept:v2_abwaegung_rang_1219"];
-const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
+const sha = (s) => crypto.createHash("sha256").update(nameVorher(s)).digest("hex");
 // K-ROUGES-ZERO (c3, 20.12.2026) : l'horloge est FIXÉE au jour de la fixture (19.12.2026, 04:00 Berlin). Sans elle le DOM du
 // Vergleich « chefin · inverse an » dépend du jour de la course et le banc rougissait chaque jour suivant (preuve : sous cette
 // horloge, la tête 8e88ae71b3 + F12/F17 = l'ancienne fixture sur les 14 entrées, UTC et Berlin). Seule Date est simulée.
@@ -36,13 +37,13 @@ function releve(lotWert) {
     akteurLeserSetzen(() => ({ drole }));
     schalterLeserSetzen(() => ({ [V2_ECRAN_VERGLEICH]: "an", [V2_INVERSE]: inv, [V2_ECRAN_CHOIX]: choix, ...lot }));
     const m = r(h(V2Vergleich));
-    out[`vergleich · ${drole} · inverse ${inv} · choix ${choix}`] = [sha(m), m.length];
+    out[`vergleich · ${drole} · inverse ${inv} · choix ${choix}`] = [sha(m), nameVorher(m).length];
   }
   for (const drole of ["chefin", "disposition"]) {
     akteurLeserSetzen(() => ({ drole }));
     schalterLeserSetzen(() => ({ [V2_ECRAN_CHOIX]: "an", ...lot }));
     const m = r(h(Inhalt));
-    out[`choix · ${drole}`] = [sha(m), m.length];
+    out[`choix · ${drole}`] = [sha(m), nameVorher(m).length];
   }
   return out;
 }
