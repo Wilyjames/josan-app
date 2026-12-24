@@ -1,0 +1,28 @@
+// Abnahme 62 · Mit der Stadt sprechen (T1, App-Schalter zwilling:stadt_sprechen_1224): Trägt Josans Antwort `zeig`, geht die Stadt von selbst zum Fall und zeigt, was daran hängt; das Fenster bleibt offen.
+//   PS_NUR=390 PS_DIREKT=<oeffentlich> PS_APP_DATEN=<daten.json> node abnahme/test-62-stadt-sprechen.mjs       Ausgabe: nur Kennungen und Zahlen.
+import { probe, mitD3 } from './lib.mjs';
+mitD3.ruhe = true;
+await probe('test-62-stadt-sprechen', process.argv[2], async T => {
+  const { js, pruefe } = T; await T.p.reload(); await T.warte('window.FERTIG===1'); await js(() => { S.spielt = false; S.ruhig = true; sessionStorage.setItem('josan-planspiel-josan-an', '1'); });
+  const l = await js(() => faelle().map(f => f.id)), ziel = l[1] || l[0], frage = 'Zeig mir, was morgen gefährlich ist.';
+  const antwort = (mehr = {}) => ({ titel: 'Morgen: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Probe, 06:00 Uhr.', saetze: [], karten: [{ name: 'Probe · 06:00–14:00 Uhr', zahl: '16 Std.', zeilen: ['Fahrzeug oder Fahrer fehlt.', 'Das hängt daran: Fuhrpark: kein Fahrzeug nutzbar.', 'Dran ist: Fuhrpark.'] }], grenzen: ['Gerechnet, nicht ausgeführt. Du entscheidest.'], knoepfe: [{ text: 'Öffnen', ziel: { fall: ziel } }], fragen: [], quelle: { art: 'gefahr' }, gelesen: null, alt: false, ...mehr });
+  const frag = async (a) => { await js(f => JOSAN.schicken(f), frage); await T.p.waitForTimeout(200); const nr = (await T.letzte('josan-hier') || {}).nr; await T.app({ von: 'josan-app', art: 'josan-hier-stand', nr, stand: 'antwort', antwort: a }, 700); return nr; };
+  const lage = () => js(() => ({ fall: S.fall, folgen: S.folgen, modus: S.modus, offen: document.getElementById('fenster').open, titel: (document.querySelector('#fenster [data-jo="da"] .sprich') || {}).innerText || '', px: S.px, py: S.py, haus: S.haus }));
+  /* 1 · ohne zeig: Die Antwort steht da, die Stadt bleibt, wo sie war */
+  await T.tu('fallId:' + l[0]); const vor = await lage(); const nr1 = await frag(antwort()); const a1 = await lage();
+  pruefe('Die Frage ging an die App', nr1 > 0); pruefe('ohne zeig: Antwort im Fenster', a1.offen && /31 Std/.test(a1.titel)); pruefe('ohne zeig: Fall und Folgen unverändert', a1.fall === vor.fall && !a1.folgen);
+  /* 2 · mit zeig: derselbe Text, und die Stadt geht hin */
+  await frag(antwort({ zeig: { fall: ziel } })); const a2 = await lage(); await T.bild('zeig-fall');
+  pruefe('mit zeig: der Fall ist gewählt', a2.fall === ziel, a2.fall); pruefe('mit zeig: Was daran hängt ist an', a2.folgen === 1); pruefe('mit zeig: Jetzt', a2.modus === 0); pruefe('mit zeig: das Fenster von Josan bleibt offen', a2.offen && /31 Std/.test(a2.titel));
+  const r = await js(() => { const f = document.getElementById('fenster').getBoundingClientRect(), k = document.getElementById('welt').getBoundingClientRect(); return { cls: document.getElementById('fenster').className, frei: innerWidth > 950 ? (f.left - k.left) / k.width : f.top / innerHeight }; });
+  pruefe('mit zeig: das Fenster steht am Rand', /josanrand/.test(r.cls)); pruefe('mit zeig: die Stadt bleibt zu sehen (mindestens 45 % frei)', r.frei >= .45, String(Math.round(r.frei * 100)));
+  /* 3 · dieselbe Antwort ein zweites Mal geschickt (die Bühne liefert doppelt): kein zweiter Sprung */
+  await js(() => { act('folgenZu'); }); const nrX = (await T.letzte('josan-hier')).nr; await T.app({ von: 'josan-app', art: 'josan-hier-stand', nr: nrX, stand: 'antwort', antwort: antwort({ zeig: { fall: ziel } }) }, 400); pruefe('eine Antwort, ein Sprung', (await lage()).folgen === 0);
+  /* 4 · ein Fall, den es nicht gibt, und ein Ziel in fremder Form: nichts geschieht, kein Fehler */
+  await frag(antwort({ zeig: { fall: 'gibt-es-nicht' } })); const a4 = await lage(); pruefe('unbekannter Fall: die Stadt bleibt', a4.fall === ziel && a4.offen);
+  pruefe('fremde Form: false', await js(() => SPRICH.zeig({ irgendwas: 1 }) === false && SPRICH.zeig(null) === false));
+  /* 5 · ein Haus: Die Karte fliegt hin, das Haus geht nicht auf */
+  const v5 = await lage(); await frag(antwort({ zeig: { haus: 'fuhrpark' } })); const a5 = await lage(); await T.bild('zeig-haus');
+  pruefe('Haus: die Karte hat sich bewegt', a5.px !== v5.px || a5.py !== v5.py); pruefe('Haus: kein Haus offen, Fenster offen', !a5.haus && a5.offen);
+  await js(() => { document.getElementById('fenster').close(); }); await T.tu('fallId:' + ziel); await T.tu('folgen', 600); await T.bild('kette-ohne-fenster');
+});
