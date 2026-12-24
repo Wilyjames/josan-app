@@ -8,7 +8,7 @@ import { sGet } from "../../lib/storage.js";
 import { RECHNUNG_ZUORDNUNG_KEY } from "../ln/rechnungRepository.js";
 import { NACHTRAG_KEY } from "./logic.js";
 import { vertragZusammenfuehren } from "./trackerEinstellungen.js";
-import { lvAusWorkbook, loseZusammenfuehren } from "./lvImport.js";
+import { lvAusWorkbook, importMeldung, loseZusammenfuehren } from "./lvImport.js";
 import { modellStatus, losCode, ntNummer } from "./nachtragModell.js";
 
 const deZ = (x, n = 1) => (Math.round((+x || 0) * 10 ** n) / 10 ** n).toFixed(n).replace(".", ",");
@@ -31,7 +31,7 @@ export async function lvImportieren(file, { speichern, melde, an = false }) {
     const r = lvAusWorkbook(leseWorkbook(new Uint8Array(await file.arrayBuffer())));
     if (!r.lose.length) { melde(tt("Keine LV-Tabelle gefunden (Spalten Positionen · Kurztext · Preis · Menge - LV)."), "err"); return; }
     if (!(await speichern((p) => ({ vertrag: vertragZusammenfuehren(p.vertrag, r.vertrag, an), lose: loseZusammenfuehren(p.lose || [], r.lose, { an }) })))) return;   // audit 11.11 : pas de « importiert » après un refus
-    melde(`${r.lose.length} ${tt(r.lose.length === 1 ? "Los importiert" : "Lose importiert")}${r.fehler.length ? ` · ${tt("nicht als LV gelesen")}: ${r.fehler.map((x) => x.blatt).join(", ")}` : ""}`, r.fehler.length ? "warn" : undefined);
+    melde(...importMeldung(r, tt));
   } catch (e) { melde(String((e && e.message) || e), "err"); }
 }
 
