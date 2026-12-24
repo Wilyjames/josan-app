@@ -92,12 +92,12 @@
    ]
   },
   "src/modules/einsatzsteuerung/planStille.js": {
-   "lignes": 99,
+   "lignes": 101,
    "tranches": [
     [
      1,
-     99,
-     "Hotfix 24.10 : la planification est silencieuse. PLANUNG_IST_STILL, zuweisungStill (remplace melde dans six gestes d'écriture du plan, rend false sans rien envoyer), zuweisungAvise (un avis schichtZuweisungNotif par maId, premier jour/Kasten/ligne, ziel.schichten et texte « N Schichten, bitte bestätigen » si plusieurs), offeneEmpfaenger (noms sans clé state:wa). Aucune écriture ici : les avis sont envoyés par planAnAlleSenden. Incohérence : offeneEmpfaenger ne lit que les clés par nom, pas les clés <tag>#<maId> introduites par M9 B6bis."
+     101,
+     "Hotfix 24.10 : la planification est silencieuse. PLANUNG_IST_STILL, zuweisungStill (remplace melde dans six gestes d'écriture du plan, rend false sans rien envoyer), zuweisungAvise (un avis schichtZuweisungNotif par maId, premier jour/Kasten/ligne, ziel.schichten et texte « N Schichten, bitte bestätigen » si plusieurs), offeneEmpfaenger (noms sans clé state:wa). Aucune écriture ici : les avis sont envoyés par planAnAlleSenden. Incohérence : offeneEmpfaenger ne lit que les clés par nom, pas les clés <tag>#<maId> introduites par M9 B6bis. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): deux Schichten du même jour : la plus tôt d'abord ; sans heure lisible, en dernier. Pur."
     ]
    ]
   },

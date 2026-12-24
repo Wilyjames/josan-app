@@ -346,16 +346,16 @@
    ]
   },
   "src/modules/lohn/lohnGruppeMaId.js": {
-   "lignes": 227,
+   "lignes": 245,
    "tranches": [
     [
      1,
-     104,
-     "Kopf (Lohnzeile folgt der Fiche statt dem Namen, Schalter lohn:gruppe_maid_1122 AUS Standard) und lohnGruppeMaIdAn, fichenMitNamen (Lebende vor Austritten), sicht/OHNE_FICHE/merke (WeakMap der Sichten), lohnGruppeResolver (einsatz(e) → Schlüssel/sd/e nach maId, Homonym ohne maId als '?name' ohne Satz), lohnStammZeile. Rein; Schalter ist fachlich, kein Autonomieregler."
+     122,
+     "Kopf (Lohnzeile folgt der Fiche statt dem Namen, Schalter lohn:gruppe_maid_1122 AUS Standard) und lohnGruppeMaIdAn, fichenMitNamen (Lebende vor Austritten), sicht/OHNE_FICHE/merke (WeakMap der Sichten), lohnGruppeResolver (einsatz(e) → Schlüssel/sd/e nach maId, Homonym ohne maId als '?name' ohne Satz), lohnStammZeile. Rein; Schalter ist fachlich, kein Autonomieregler. · Relu 24.12 : namenIndex : les noms de la liste se lisent une fois dans un index gardé avec sa liste, vérifié (fiches, noms, ids) avant chaque lecture ; fichenMitNamen rend les mêmes ids, dans le même ordre ; rien d'écrit."
     ],
     [
-     105,
-     227,
+     123,
+     245,
      "Schlüsselhelfer für Legacy-Karte und Exporte: lohnKarteSchluessel, lohnKarteFiche, lohnKarteZeile, lohnKartePrueflinge, lohnFicheSchluessel, lohnZeileSchluessel, lohnZeileFreigabeId ('?name' ohne Freigabe), lohnZeileAnzeigeKey, lohnSonderfallName; lohnSonderfallNameSchreiben verweigert das Schreiben eines Sonderfalls bei unlesbaren Stammdaten oder Homonym ohne maId (Fehlertexte SONDERFALL_STAMM_FEHLT/FICHE_FEHLT). Nur Schutz gegen Fehlzuordnung, keine eigene Schreibstelle."
     ]
    ]

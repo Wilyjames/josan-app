@@ -25134,6 +25134,13 @@
    ],
    "raison": "lectures (projekteRepository.kataloge, projektierungRepository.auflisten) de la carte de la Baustelle, clé baustelle:karte_1223 AUS",
    "teil": "einsatz"
+  },
+  {
+   "appels": [
+    "src/modules/koordination/wiederkehrMelden1223.js:62"
+   ],
+   "raison": "Set.delete en mémoire : un fait dont la note a échoué se redit au tour suivant (koordination:wiederkehr_melden_1223 AUS)",
+   "teil": "koordination"
   }
  ],
  "ecrans": [
