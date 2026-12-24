@@ -44,6 +44,8 @@ Une règle ajoutée par le Lohn-Manager (samedi, Überstunden) suit le même che
 
 **Différence sur un samedi ou un dimanche prévu** : le jour Krank entier n'y est pas payé du tout (0 h), tant que `zeit:zf_mineurs` est éteinte (clé verrouillée). Le reste d'une Schicht commencée ce jour-là, lui, est payé.
 
+Nombre de cas réels depuis le 01.11. : à demander à COORD2, en lecture seule, avec `docs/schalter/lohn-krank-zuschlaege-zaehlen-1224.sql` (des nombres, aucun nom).
+
 Ces montants peuvent être dus (§ 4 EFZG, à confirmer par le Lohnbüro). Décision du Chef.
 
 ## Droits
