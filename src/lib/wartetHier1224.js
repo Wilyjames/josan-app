@@ -13,6 +13,7 @@ export function wartetVorAnmeldung() {
   try {
     if (!zweiGeraeteAn()) return false;
     const voll = (x) => !!x && typeof x === "object" && Object.keys(x).length > 0;
-    return voll(lesen("ausstand:schreiben")) || Object.values(lesen("ausstand:fremd")).some(voll) || statusWartende().some((x) => !x.abgelehnt) || belege().some((x) => !x.refus) || listen().length > 0;
+    const eigen = (o) => voll(o) && Object.values(o).some((x) => x && !x.geparkt);   // garé pour une décision : ne part pas « von selbst »
+    return eigen(lesen("ausstand:schreiben")) || Object.values(lesen("ausstand:fremd")).some(eigen) || statusWartende().some((x) => !x.abgelehnt) || belege().some((x) => !x.refus) || listen().length > 0;
   } catch { return false; }
 }

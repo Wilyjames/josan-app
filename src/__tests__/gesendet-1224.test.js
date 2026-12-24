@@ -25,6 +25,7 @@ describe("vor der Anmeldung", () => {
   it.each([["ausstand:schreiben", '{"state:antraege":{"json":"[]"}}'], ["ausstand:fremd", '{"k":{"state:x":{}}}'], ["josan:ma:status_wartet", '[{"konto":"k","ref":"r","status":"vorort"}]'], ["v2:beleg-ausgang", '{"a":{"konto":"k"}}'], ["josan:psa:unterschrift:warten:k", '[{"id":1}]']])("%s: Satz", (k, v) => { platte.set(k, v); expect(wartetVorAnmeldung()).toBe(true); });
   it("nur ein Eingang-Hinweis oder eine Ablehnung: kein Satz; Schalter aus: kein Satz", () => {
     platte.set("josan:chat:eingang:warten:k", '[{"id":1}]'); platte.set("v2:beleg-ausgang", '{"a":{"refus":"zu"}}'); expect(wartetVorAnmeldung()).toBe(false);
-    platte.set("ausstand:schreiben", '{"x":{}}'); schalterLeserSetzen(() => ({})); expect(wartetVorAnmeldung()).toBe(false);
+    platte.set("ausstand:schreiben", '{"state:fileindex":{"json":"[]","geparkt":{"ursache":"konto_unbekannt"}}}'); expect(wartetVorAnmeldung()).toBe(false);
+    platte.set("ausstand:schreiben", '{"x":{}}'); expect(wartetVorAnmeldung()).toBe(true); schalterLeserSetzen(() => ({})); expect(wartetVorAnmeldung()).toBe(false);
   });
 });
