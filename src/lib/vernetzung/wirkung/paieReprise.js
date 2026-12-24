@@ -53,9 +53,11 @@ const FREIGABE_ZURUECK = geld("Lohn-Freigabe zurücknehmen", (c) => ({ ...FREIGA
 const KL_VERWERFEN = geld("Klärungsfall verwerfen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
   async (e, ctx) => { await (await klaerung()).fallVerwerfen(e.id, e.grund, wer(ctx), rolleJetzt(e, ctx)); return { id: e.id }; },
   async (e, ctx) => { await (await klaerung()).verwerfenZuruecknehmen(e.id, RUECK, wer(ctx), rolleJetzt(e, ctx)); });
+/** Der Abzug, den dieser Auftrag gebucht hat ; ein alter Auftrag kennt ihn nicht : {} = nur wenn es einen einzigen gibt. */
+const ABZUG = (r) => (r && r.abzugAm ? { am: r.abzugAm, monat: r.abzugMonat, betrag: r.abzugBetrag } : {});
 const VORSCHUSS = mitMonat("vorschuss", geld("Genehmigten Vorschuss vom Lohn abziehen", (c) => ({ id: txt(c.id), monat: txt(c.monat) || null, betrag: zahl(c.betrag), rolle: rolle(c) }),
-  async (e, ctx) => { await (await antraege()).vorschussAbziehen({ id: e.id, abgezogenVon: wer(ctx), monat: e.monat, betrag: e.betrag, rolle: rolleJetzt(e, ctx) }); return { id: e.id }; },
-  async (e, ctx) => { await (await antraege()).abzugStornieren({ id: e.id, abzugIndex: 0, grund: RUECK, akteur: wer(ctx), rolle: rolleJetzt(e, ctx) }); }));
+  async (e, ctx) => { const a = await (await antraege()).vorschussAbziehen({ id: e.id, abgezogenVon: wer(ctx), monat: e.monat, betrag: e.betrag, rolle: rolleJetzt(e, ctx) }), z = ((a && a.abzuege) || []).at(-1); return { id: e.id, ...(z ? { abzugAm: z.am, abzugMonat: z.monat, abzugBetrag: z.betrag } : {}) }; },
+  async (e, ctx, erg) => { await (await antraege()).abzugStornieren({ id: e.id, abzug: ABZUG(erg), grund: RUECK, akteur: wer(ctx), rolle: rolleJetzt(e, ctx) }); }));
 const MONAT_OEFFNEN = geld("Geschlossenen Lohnmonat wieder öffnen", (c) => ({ monat: txt(c.monat), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
   async (e, ctx) => { await (await abschluss()).oeffnen({ monat: e.monat, grund: e.grund, akteur: wer(ctx), rolle: rolleJetzt(e, ctx) }); return { monat: e.monat }; });
 
@@ -141,7 +143,7 @@ export const LOHN_REPRISE = Object.freeze({
   "lo.DL.lohn.vorschussAbziehen.vorschussAbziehen": VORSCHUSS,
   "lo.DL.lohn.vorschussEntscheiden.vorschussAbziehen": VORSCHUSS,
   "lo.DL.lohn.vorschussAbziehen.abzugStornieren": geld("Vorschuss-Abzug zurücknehmen", (c) => ({ id: txt(c.id), grund: txt(c.grund) || GRUND, rolle: rolle(c) }),
-    async (e, ctx) => { await (await antraege()).abzugStornieren({ id: e.id, abzugIndex: 0, grund: e.grund, akteur: wer(ctx), rolle: rolleJetzt(e, ctx) }); return { id: e.id }; }),
+    async (e, ctx) => { await (await antraege()).abzugStornieren({ id: e.id, abzug: {}, grund: e.grund, akteur: wer(ctx), rolle: rolleJetzt(e, ctx) }); return { id: e.id }; }),
   // ---------- Monat ----------
   "lo.DL.lohn.monatsabschlussOeffnen.monatOeffnen": MONAT_OEFFNEN,
   "lo.DL.lohnmonat.schreibversuchGeschlossen.monatOeffnen": MONAT_OEFFNEN,

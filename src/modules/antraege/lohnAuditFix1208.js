@@ -60,3 +60,15 @@ export async function stornoFreigabePruefen(antrag, monat) {
   if (wer.some((w) => ((wert || {})[`${monat}|${w}`] || {}).status === "freigegeben"))
     throw new Error(`Lohn ${monat} ist bereits freigegeben — erst die Freigabe zurücknehmen, dann den Abzug`);
 }
+
+/** A6 (24.12.2026) — où est la coupe à retirer ? `abzug` dit laquelle ({ am, monat, betrag }, seuls les champs donnés
+ *  comptent) : le rang bouge dès qu'une autre fenêtre en retire une. Sans `abzug` : le rang, comme avant. */
+export function abzugStelle(liste, index, abzug) {
+  if (!abzug) return index;
+  const wert = (z, k) => (k === "betrag" ? Number(z[k]) || 0 : String(z[k] ?? ""));
+  const felder = ["am", "monat", "betrag"].filter((k) => abzug[k] !== undefined);
+  const treffer = liste.map((_, i) => i).filter((i) => felder.every((k) => wert(liste[i], k) === wert(abzug, k)));
+  if (!treffer.length) throw new Error("Diesen Abzug gibt es nicht mehr — bitte neu laden");
+  if (treffer.length > 1 && felder.length < 3) throw new Error("Mehrere Abzüge — bitte im Lohn-Bereich den richtigen zurücknehmen");
+  return treffer.includes(index) ? index : treffer[0];
+}
