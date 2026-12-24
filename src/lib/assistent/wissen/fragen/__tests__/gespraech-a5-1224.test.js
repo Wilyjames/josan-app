@@ -18,12 +18,14 @@ describe("Josan, das Gespräch", () => {
     const H = { satz: "Wer ist im November freigegeben?", stand: { id: "lohn-f16", person: null, zeit: { genannt: "monat", monat: "2026-11" }, text: "frei" }, kopf: "x", zeilen: [], personen: [], orte: [] };
     expect(folgeLesen("Und wer nicht?", H, {}).satz).toBe("Wessen Lohn ist im November 2026 noch nicht freigegeben?"); expect(folgeLesen("Und wer schon?", H, {}).satz).toBe("Wer ist im November 2026 freigegeben?");
     expect(folgeLesen("Warum?", G, {}).f).toBeTruthy();
+    expect(folgeLesen("Wie viele Stunden hat er gearbeitet?", G, { woerter: { personen: ["Max Muster"] } }).satz).toBe("Wie viele Stunden hat Max Muster gearbeitet im November 2026?");
     expect(folgeLesen("Gib sie alle frei", H, {}).satz).toBe("Gib alle Löhne im November 2026 frei"); expect(folgeLesen("Gib sie alle frei", G, {})).toBeNull();
   });
   it("« Schick ihm die Adresse », « Verlängere seine Unterkunft … », « Bis wann? » : die Person der letzten Antwort", () => {
     const G = { satz: "Wo schläft Max Muster?", stand: { id: "unt-f3", person: "Max Muster", zeit: { genannt: null }, text: "" }, kopf: "x", zeilen: [], personen: ["Max Muster"], orte: [] };
     expect(folgeLesen("Schick ihm die Adresse", G, {}).satz).toBe("Schick Max Muster die Adresse seiner Unterkunft"); expect(folgeLesen("Verlängere seine Unterkunft bis Ende Januar", G, {}).satz).toBe("Verlängere Unterkunft von Max Muster bis Ende Januar");
-    expect(folgeLesen("Bis wann?", G, {}).satz).toBe("Wann zieht Max Muster aus?"); expect(folgeLesen("Leg ihn in Bett 2", G, {}).satz).toBe("Leg Max Muster in Bett 2"); expect(folgeLesen("Verlängere ihn bis zum 15.01.", G, {}).satz).toBe("Verlängere die Unterkunft von Max Muster bis zum 15.01.");
+    expect(folgeLesen("Bis wann?", G, {}).satz).toBe("Wann zieht Max Muster aus?"); expect(folgeLesen("Leg ihn in Bett 2", G, {}).satz).toBe("Leg Max Muster in Bett 2"); expect(folgeLesen("Schreib ihm, dass seine Stunden fehlen", G, {}).satz).toBe("Schreib Max Muster, dass seine Stunden fehlen");
+    const V = { ...G, satz: "Wer hat einen Vorschuss beantragt?", stand: { id: "lohn-f20", person: null, zeit: { genannt: null }, text: "" } }; expect(folgeLesen("Genehmige ihn", V, {}).satz).toBe("Genehmige den Vorschuss von Max Muster"); expect(folgeLesen("Lehne ihn ab", V, {}).satz).toBe("Lehne den Vorschuss von Max Muster ab"); expect(folgeLesen("Verlängere ihn bis zum 15.01.", G, {}).satz).toBe("Verlängere die Unterkunft von Max Muster bis zum 15.01.");
     expect(folgeLesen("Schick ihm das", G, {}).satz).toMatch(/^Schick Max Muster eine Nachricht: /); expect(folgeLesen("Schick ihm die Adresse", G, { auftragOffen: true })).toBeNull(); expect(folgeLesen("Und Max Muster auch", G, { auftragOffen: true, woerter: { personen: ["Max Muster"] } })).toBeNull();
   });
   it("« Und in Haus Rose? », « … dort … » : das Haus der letzten Antwort", () => {

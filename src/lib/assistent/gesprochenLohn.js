@@ -67,6 +67,7 @@ export const lohnSaetze = ({ B, Z, ZEIT }) => {
     person(`(?:wie viele stunden|was) hat (.+?)(?: noch| gerade)? auf (?:dem|seinem|ihrem) (?:stundenkonto|zeitkonto|arbeitszeitkonto|konto|azk)`, Z("lohn-f8", "〔$1〕")),
     // Eine Person
     person(`(?:hat|macht|bekommt) (.+?)${M}(?: viele| bezahlte)? (?:überstunden|plusstunden)(?: gemacht| bekommen)?${M}`, Z("lohn-f14", "ueberstunden 〔$1〕$2$3"), 1, LOHN),
+    person(`was fehlt(?: noch| denn)?${M} (?:bei|für|von) (.+?)${M}`, Z("lohn-f16", "〔$2〕$1$3"), 2, LOHN),
     person(`(?:wie viele|wieviele) stunden (?:hat|bekommt|bekam) (.+?)${M} (?:abgerechnet|bezahlt bekommen|bezahlt gekriegt|im lohn|in der abrechnung)${M}`, Z("lohn-f14", "stunden 〔$1〕$2$3"), 1, LOHN),
     person(`(?:warum|wieso|weshalb) (?:ist|war|fällt|hat sich)(?: das| der| die)? ${GELD}(?: von| für| bei)? (.+?)${M} ${ANDERS}(?: aus)?${M}${ALS}`, Z("lohn-f13", "netto 〔$1〕$2$3")),
     person(`(?:wie hoch|was) (?:ist|war)(?: das| der| die)? (?:netto|netto-?lohn|brutto|brutto-?lohn|gehalt|auszahlung)(?: von| für| bei)? (.+?)${M}`, Z("lohn-f14", "netto 〔$1〕$2")),

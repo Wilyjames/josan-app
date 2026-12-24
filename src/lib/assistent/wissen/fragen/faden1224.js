@@ -40,9 +40,11 @@ const DANKE = /^(?:(?:ok|okay|super|gut|prima|alles klar|sehr gut)[\s,!.]+)?(?:d
 const AUFTRAG_VERB = /^(?:bitte\s+)?(?:schick|schreib|send|sag|gib|verl[aä]nger|trag|leg|setz|zieh|stornier|buch|nimm|mach|ruf|frag|erinner|informier|genehmig|lehn|beend|zahl|überweis|kündig)\p{L}*(?=\s)/iu;
 const BIS_WANN = /^(?:bis wann|wie lange(?: noch)?|wann zieht (?:er|sie) aus|bis wann (?:wohnt|bleibt) (?:er|sie)(?: dort| noch)*)$/iu;
 /** Ein Auftrag mit « ihm », « ihn », « seine Unterkunft » : der Name der Person, von der gerade die Rede war. `null` : kein Auftrag, kein Fürwort, oder « das/es » (das schickt schicken()). */
-function fuerwortImAuftrag(k, name) {
+function fuerwortImAuftrag(k, name, vorschuss = false) {
   if (!AUFTRAG_VERB.test(k) || /:/.test(k) || GEGENSTAND.test(k)) return null;
-  let s = k.replace(/(^|\s)(?:sein|ihr)(?:e[nmrs]?)?\s+(\p{Lu}[\p{L}-]+)/u, `$1$2 von ${name}`); if (s === k) s = k.replace(/(^|\s)(?:ihm|ihn|ihr)(?=\s|$)/u, `$1${name}`); if (s === k) return null;
+  // « Schreib ihr, dass ihre Stunden fehlen » : zuerst die Person, der man schreibt ; « Verlängere seine Unterkunft » : sonst das, was ihr gehört
+  let s = k.replace(/(^|\s)(?:ihm|ihn|ihr)(?=,|\s+(?!\p{Lu})|$)/u, `$1${name}`); if (s === k) s = k.replace(/(^|\s)(?:sein|ihr)(?:e[nmrs]?)?\s+(\p{Lu}[\p{L}-]+)/u, `$1$2 von ${name}`); if (s === k) return null;
+  const g = /^((?:bitte\s+)?(?:genehmig|lehn)\p{L}*)\s+/iu.exec(s); if (g && s.slice(g[0].length).startsWith(name) && vorschuss) s = `${g[1]} den Vorschuss von ${s.slice(g[0].length)}`;   // « Genehmige ihn » nach der Liste der Vorschüsse
   const v = /^((?:bitte\s+)?verl[aä]nger\p{L}*)\s+/iu.exec(s); if (v && s.slice(v[0].length).startsWith(name)) s = `${v[1]} die Unterkunft von ${s.slice(v[0].length)}`;   // « Verlängere ihn bis zum 15.01. » : seinen Aufenthalt
   s = s.replace(/(^|\s)(\d{1,2}\.\d{1,2})$/u, "$1$2.");   // « bis zum 15.01. » : der Punkt gehört zum Datum
   return /\b(?:adresse|anschrift)\s*$/iu.test(s) ? `${s} seiner Unterkunft` : s;
@@ -135,7 +137,7 @@ export function folgeLesen(roh, G, o = {}) {
   if (WARUM.test(k)) return !G ? nichts : leer ? nochNicht() : fehlt || { f: warumAntwort(G, heute) };
   if (ZEIG.test(k)) return !G ? nichts : leer ? nochNicht() : G.geste ? { geste: G.geste } : { f: F("Dazu gibt es keine eigene Seite zum Öffnen.", { mehr: ["Alles, was ich dazu gelesen habe, steht in der Antwort."] }) };
   // « Schick ihm die Adresse », « Verlängere seine Unterkunft bis Ende Januar », « Bis wann? » : die Person der letzten Antwort (A5, 24.12.)
-  if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine) : null; if (s) return { satz: s };
+  if (G && !leer && !o.auftragOffen) { const eine = (G.stand && G.stand.person) || (L(G.personen).length === 1 ? G.personen[0] : null), s = eine ? fuerwortImAuftrag(k, eine, /vorschuss|vorschüsse/iu.test(txt(G.satz))) : null; if (s) return { satz: s };
     if (eine && G.stand && /^fg-/.test(G.stand.id || "")) { const tagDa = /(\d{2}\.\d{2}\.\d{4})/.exec(txt(G.kopf)), fs = fahrtImAuftrag(k, eine, zeitText(G.stand.zeit, heute, G.zeitWort) || (tagDa ? `am ${tagDa[1]}` : ""), z.woerter.personen); if (fs) return { satz: fs }; }
     if (G.stand && G.stand.haus && AUFTRAG_VERB.test(k) && !/:/.test(k) && /(^|\s)dort(?=\s|$)/iu.test(k)) return { satz: k.replace(/(^|\s)dort(?=\s|$)/iu, (_, v) => `${v}in ${G.stand.haus}`) };   // « Buche Enno Sandmark dort ein Bett »
     if (eine && G.stand && G.stand.id === "unt-f3" && BIS_WANN.test(k)) return { satz: `Wann zieht ${eine} aus?` }; }
@@ -160,7 +162,7 @@ export function folgeLesen(roh, G, o = {}) {
   let s = n, neu = false; const eine = wer || (L(G.personen).length === 1 ? G.personen[0] : null);
   if (dort) { s = txt(s.replace(DORT, " ")); neu = true; }
   if (!c.person && !c.offen && FUERWORT.test(s) && !VIELE.test(s)) {
-    if (eine) { s = s.replace(FUERWORT, eine); neu = true; }
+    if (eine) { s = s.replace(FUERWORT, eine); neu = true; if (G.stand && /^lohn-/.test(G.stand.id || "") && /stunden/iu.test(s) && !c.zeit) { const wann = zeitText(G.stand.zeit, heute, G.zeitWort); if (wann) s = anhaengen(s, wann); } }   // « Wie viele Stunden hat er gearbeitet? » nach dem Lohn im November : derselbe Monat
     else if (L(G.personen).length > 1 && !SIE_KEINE.test(s)) return { f: F("Da sind mehrere Personen.", { frage: "Wen meinst du?", chips: G.personen.slice(0, 8).map((p) => ({ text: p, frage: `${s.replace(FUERWORT, p)}?` })) }) };
   }
   if (mitUnd || korrektur || dort) {
