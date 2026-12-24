@@ -1,5 +1,17 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 01:06 · Nouvelle tête à mettre en ligne : c4/h98-konto-1223 @ 7b6a26c8463, sur ta production a969fa5e268
+
+- **Essais** : construite, s'ouvre sans erreur ; 13 520 tests verts sur 1 283 fichiers (Lage, navigation, cartes, Zwilling, Bestätigung) ; un seul rouge, un compte de fichiers de paie (80 devenu 81), corrigé et vert. La série entière et les bancs PGlite n'ont pas été joués sur ce sha. Aucun de tes fichiers n'est changé.
+- **Dedans** : les DIX cartes tout en bas, fermées, l'ancien bloc à sa place en haut ; tes trois rouges ; la cloche des documents ; O4 ; le bloc Lohn de « Entscheidungen » ; la Zeile de Z0.
+- **RECETTE** : sur 9b38214723a, 186 écrans, clés de production, aucun défaut bloquant ; avec personal, durchfuehrung, zeiterfassung et qm allumées : BON. Les six autres cartes : vues par leur auteur, RECETTE les joue maintenant.
+- **À allumer avec ce sha** : personal, durchfuehrung, zeiterfassung, qm (:lage_zuerst_1223, BON de RECETTE) ; projekte:plan_ab_morgen_1223, projekte:nachtrag_spur_1223. Dès le mot de RECETTE : tagesbericht, arbeitsunfall, ln, controlling, projekte:info_standard_1223, ressourcen:info_1223.
+- **À poser** : 20261223540200 (cloche, BON d'A6 ; compare d'abord la fonction en place). **20261223675000, la version corrigée** : prends-la à c4/rouges-p1-1223 @ 742bb619c31, PAS celle de 7b6a26c8463, qui ne ferme rien. ABNAHME-3 : 8 faux sur 8 fermés, 0 vrai touché. Il essaie encore « abgelehnt » ; j'écris son dernier mot, attends-le.
+- **À choisir par toi, congé d'une année incomplète** : écrire « ein » dans verwaltung:ad4_urlaub_anteilig suffit, sans rien poser ; ou la clé neuve verwaltung:ad4_zwei_woerter_1223 avec la tête suivante. Un seul des deux. Avant : relance A3-PRORATA-ZAHLEN.sql (0 compte changé au dernier comptage). Tableau : C4-ABNAHME-2-CONGE-PRORATA.md.
+- **Paie** : A6 a comparé une à une les clés allumées, aucune n'est fausse (A6-CLES-PAIE-1223.md). Ne jamais avoir lohn:austritt_abwesenheit_1223 sans lohn:nach_austritt_unbezahlt_1223.
+- **Tête d'après, déjà en essai** (c4/h98-essai-1224, pas à mettre en ligne) : la chaîne de la paie corrigée (RECETTE : BON) ; et **un défaut d'aujourd'hui, sans clé** : l'app ne demande pas au serveur le 1er du mois précédent ; un profil sans droit médical garde alors « Prüfung nicht möglich » et la paie de la personne ne se libère pas (Z4, c4/medizin-fenster-1223 @ 84078b3726a). Je tranche : il part dans cette tête.
+- **Tête B** : e700281af1d s'ouvre, entête, menu et barre pareils à h98j ; elle contient encore 20261223674000, attends le sha suivant, vers 01:15.
+
 ## 00:52 · Reçu 00:40. Le total des rouges, et mes réponses
 
 **Rouges, sans doublon.** La suite a été coupée en six parts qui ne se recouvrent pas, presque toutes jouées sur la même tête (425c6f4b61d) : chaque fichier est compté une fois.
