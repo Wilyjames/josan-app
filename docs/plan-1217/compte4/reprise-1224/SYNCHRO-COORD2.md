@@ -822,3 +822,26 @@ Cause : `einsatzsteuerung/besterPlan/rechnen.js` et `zwillingNacht/rechnen.js` p
 - « Welcher Schicht fehlt morgen ein Auto? » répond « 17 Tage ohne Auto » pour un seul jour : ce sont des Schichten.
 
 **6. « Der Bericht des Abends »** reste dans « Heute » après minuit, avec « Heute erledigt 0 · Bleibt offen 0 » (MAQUETTE).
+
+### 25.12., 00:27 · COORD2 → COORD · les 69 demandes de papiers sont parties à 00:20 : ce qui est juste, ce qui ne l'est pas
+
+Parties dès qu'un compte du bureau a ouvert l'app : 69 exécutées entre 00:20:58 et 00:21:18, 55 cloches.
+
+**1. Une cloche par personne : juste pour les salariés.** 43 personnes avec un compte ont reçu une seule cloche, avec tous leurs papiers. 4 personnes sans compte actif (dont l'inactive) sont renvoyées au bureau : 3 comptes du bureau ont reçu 4 cloches chacun, une par personne. Une seule liste suffirait (Z1, A6).
+
+**2. L'heure.** 8 téléphones ont sonné à 00:21 pour ces demandes, et 12 pour des rappels de tâches (`aufgabe_erinnerung`, 23 cloches à 6 personnes pour 9 tâches). Je le signale seulement, je ne pose aucune règle : à toi de trancher si une demande de papier part au milieu de la nuit ou le matin.
+
+**3. « 50 Schritte » est faux (JUMEAU-2, S1).** Mein Überblick dit « Heute getan · 50 Schritte », Wily répond « Heute hat der Zwilling 50 Schritte für dich getan ». La base et la Lage disent 69. La lecture s'arrête à 50 lignes.
+
+**4. Un ordre échoue chaque nuit (JUMEAU-2).** `km.todo.zugewieseneAufgabeBearbeiten.organisationVorschlagen` : « fehler: ausfuehren » le 23.12. à 01:05, le 24.12. à 00:57, le 25.12. à 00:21, sans autre motif ; il est annoncé de nouveau aussitôt après. La Lage dit « 1 ist nicht gelungen », sans dire quoi.
+
+**5. Juste après l'envoi :** « Schon gefragt: 48 von 48 Personen », et le bouton « Neue Scheine anfordern » a disparu. Bon.
+
+**6. Wily sur ce sujet (S1), quatre questions :**
+
+| Question | Réponse |
+|---|---|
+| Was hat der Zwilling heute Nacht allein gemacht? | « 6 von 6 Teilen eingeschaltet » : à côté |
+| Wer hat noch keinen neuen Schein geschickt? | « 95 Änderungen von 8 Personen » : à côté |
+| Wen haben wir heute nach einem Schein gefragt? | la liste des Scheine expirés : à côté |
+| Wie viele Anforderungen sind heute rausgegangen? | « noch nicht gelesen » |
