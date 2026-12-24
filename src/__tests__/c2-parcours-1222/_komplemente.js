@@ -1097,6 +1097,10 @@ const ZUG25_APP = Object.freeze([
   Object.freeze(["if(matKorbAn())zeilen.push(tt(MAT_KORB_SATZ));else{", ""]),
   Object.freeze(["zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));}\n    // 17.09.2026 (Gate Sweep ⑤)", "zeilen.push(tt(\"Dieser Schritt ist unwiderruflich.\"));\n    // 17.09.2026 (Gate Sweep ⑤)"]),
   Object.freeze(["<MatPapierkorb art=\"artikel\" mat={mat} akteur={verlaufAkteur()?.name||\"Material\"} rolle={drole||null} schreibRechte={(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null} toast={toast} nurLesen={!kannMaterial}/>", ""]),
+  Object.freeze([",verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})}/></div>}", ",drole})}/></div>}"]),   // S5/S2 (ad8840522bd, 24.12.) : Wily liest für das Einplanen auch Verfügbarkeit, Anträge und Nachweise ; Leser, keine Zeile mehr
+  Object.freeze([",verf:()=>props.verf,antraege:()=>props.antraege,dokumente:()=>({maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,qualis:props.qualis,schulungen:vwAssistent.schulungen}),drole})}/>", ",drole})}/>"]),   // dieselbe Tür im Tiroir
+  Object.freeze(["v={heute.filter(e=>!abwC(e)).length}", "v={heute.length}"]),   // Cockpit (06c6707767b, 24.12.) : wer abwesend ist, zählt nicht als Einsatz
+  Object.freeze(["{abwC(e)&&<span className=\"wchip amber\">{tt(\"abwesend\")}</span>}{e.kritisch", "{e.kritisch"]),   // und steht mit « abwesend » in der Zeile
 ]);
 /** WILY-1224 (ordre du Chef, 24.12.) : l'assistant s'appelle Wily. LISTE FERMÉE des mots changés, par fichier (AssistentFrage.jsx : ses mots sont dans la liste générée de smart-assistent-1223) ; toute autre ligne reste rouge. */
 export const WILY_1224 = Object.freeze({ "src/legacy/App.jsx": Object.freeze([
