@@ -1,6 +1,6 @@
 // S1-FRAGEN · zwanzig neue Fragen für das Qualitätsmanagement (24.12.), wie man spricht : ein Test je Frage. Erfundene Namen.
 import { describe, it, expect } from "vitest";
-import { jede, frag, text } from "./hilfe-neu-1224.js";
+import { jede, frag, text, id } from "./hilfe-neu-1224.js";
 import { welt } from "./welt.js";
 
 const N = (f) => { const w = welt(), a = structuredClone(w.abweichungen); f(a); return { ...w, abweichungen: a }; };
@@ -22,4 +22,12 @@ describe("Qualitätsmanagement", () => {
     expect(frag("kraftstoff", "Wer ist für die Maßnahme verantwortlich?").refus || text(frag("kraftstoff", "Wer ist für die Maßnahme verantwortlich?"))).toBeTruthy();
   });
   it("offen, aber ohne Tag : dieselbe Zahl wie « offene Abweichungen », nie « keine offen »", () => { const t = text(frag("qm", "Welche Abweichung ist am ältesten?", N((a) => { for (const n of Array.isArray(a) ? a : Object.values(a).flat()) if (n && typeof n === "object") n.erfasstAm = null; }))); expect(t).toMatch(/\d+ Abweichungen sind offen, der Tag der Erfassung fehlt\./); expect(t).not.toContain("keine Abweichung offen"); });
+});
+describe("QM : Kontrollen und was zum Schließen fehlt (Z3, 24.12.)", () => {
+  it("Welche Kontrollen fehlen? : die Zahl der QM-Tafel ; nicht gelesen ist keine Null", () => {
+    for (const q of ["Welche Kontrollen fehlen?", "Wo fehlt noch eine Kontrolle?", "Welche Baustellen wurden noch nicht kontrolliert?"]) { const e = frag("qm", q); expect(e, q).toBeTruthy(); expect(id(e), q).toBe("qm-f15"); expect(text(e), q).toMatch(/Kontrolle|nicht gelesen/); }
+  });
+  it("Was fehlt, um den Mangel zu schließen? ; Wer schuldet noch eine Erklärung?", () => {
+    const e = frag("qm", "Was fehlt noch, um den Mangel zu schließen?"); expect(id(e)).toBe("qm-f16"); expect(text(e)).toContain("noch offen:"); expect(id(frag("qm", "Wer muss noch eine Erklärung abgeben?"))).toBe("qm-f16");
+  });
 });

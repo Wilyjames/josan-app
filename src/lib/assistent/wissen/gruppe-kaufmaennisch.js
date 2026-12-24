@@ -20,7 +20,7 @@
 // ============================================================
 import { nichtGemessen, antwort, quelleVon, ABSICHT, zahlWort } from "./vertrag.js";
 import { normalisieren as _n } from "../lesehilfe.js";
-import { ansichtenVon, DROLE_LABEL } from "../../roles.js";
+import { ansichtenVon, DROLE_LABEL, personName } from "../../roles.js";
 import { weekEinsaetze } from "../../woche.js";
 import { istStorniert } from "../../istStorniert.js";
 import { dayDate, isoDay } from "../../dates.js";
@@ -452,11 +452,15 @@ function leserVerlauf(p, welt) {
   const bereich = Object.entries(DOMAENE_LABEL).find(([k, w]) => k !== "app" && (n.includes(` ${_n(w)}`) || n.includes(` ${k} `)));
   // Z0 24.12 : « Erzähl mir den Verlauf von gestern » zeigte die Aktionen von heute. Ein genannter Tag (heute, gestern, vorgestern) gilt.
   const zurueck = /\bvorgestern\b/.test(n) ? 2 : /\bgestern\b/.test(n) ? 1 : /\bheute\b/.test(n) ? 0 : null, tag = zurueck == null ? null : plusTage(heuteVon(welt), -zurueck), amTag = (e) => { const d = new Date(e.ts); return !Number.isNaN(d.getTime()) && isoDay(d) === tag; };
-  const auswahl = (bereich ? q.filter((e) => bereichName(e.domaene) === bereichName(bereich[0])) : q).filter((e) => !tag || amTag(e));
+  // S2 24.12 : la personne nommée compte (hier toutes les actions de tous) ; et jamais une adresse e-mail à la place d'un nom.
+  const akteur = (e) => { const a = txt(e.akteur); return a.includes("@") ? personName(a, null) : a; }, leute = ((welt.data && welt.data.stammdaten && welt.data.stammdaten.mitarbeiter) || (welt.ma && welt.ma.stamm) || []).filter((m) => m && txt(m.name).includes(" ") && n.includes(` ${_n(m.name)} `));   // `p.person` est celui qui demande, pas celui qu'il nomme
+  const wen = leute.length === 1 ? txt(leute[0].name) : "", wenId = wen ? txt(leute[0].id) : "";
+  const betrifft = (e) => { if (!wen) return true; if (_n(akteur(e)) === _n(wen)) return true; return (Array.isArray(e.zu) ? e.zu : []).some((z) => txt(z) === wenId || _n(txt(z)) === _n(wen)); };
+  const auswahl = (bereich ? q.filter((e) => bereichName(e.domaene) === bereichName(bereich[0])) : q).filter((e) => (!tag || amTag(e)) && betrifft(e));
   const zeit = (ts) => { const d = new Date(ts); return Number.isNaN(d.getTime()) ? "" : `${tagDe(isoDay(d))} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
-  const zeilen = auswahl.slice(0, 10).map((e) => ({ text: [zeit(e.ts), bereichName(e.domaene), aktionLabel(e.aktion) || txt(e.aktion), txt(e.akteur)].filter(Boolean).join(" · "), ziel }));
-  if (tag) return antwort(auswahl.length ? `${tagDe(tag)}: ${zahlWort(auswahl.length, "Aktion", "Aktionen")} im Verlauf${bereich ? ` (${bereichName(bereich[0])})` : ""}${auswahl.length > 10 ? ", die letzten 10" : ""}:` : `Am ${tagDe(tag)} steht im Verlauf keine Aktion${bereich ? ` (${bereichName(bereich[0])})` : ""}.`, zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
-  return antwort(auswahl.length ? `Die letzten Aktionen${bereich ? ` (${bereichName(bereich[0])})` : ""}:` : "Im Verlauf steht dazu nichts aus den letzten 7 Tagen.", zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
+  const zeilen = auswahl.slice(0, 10).map((e) => ({ text: [zeit(e.ts), bereichName(e.domaene), aktionLabel(e.aktion) || txt(e.aktion), akteur(e)].filter(Boolean).join(" · "), ziel }));
+  if (tag) return antwort(auswahl.length ? `${tagDe(tag)}: ${zahlWort(auswahl.length, "Aktion", "Aktionen")} im Verlauf${wen ? ` zu ${wen}` : ""}${bereich ? ` (${bereichName(bereich[0])})` : ""}${auswahl.length > 10 ? ", die letzten 10" : ""}:` : `Am ${tagDe(tag)} steht im Verlauf keine Aktion${bereich ? ` (${bereichName(bereich[0])})` : ""}.`, zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
+  return antwort(auswahl.length ? `Die letzten Aktionen${bereich ? ` (${bereichName(bereich[0])})` : ""}${wen ? ` zu ${wen}` : ""}:` : wen ? `Im Verlauf steht zu ${wen} nichts aus den letzten 7 Tagen.` : "Im Verlauf steht dazu nichts aus den letzten 7 Tagen.", zeilen, { ziel, grenze: "Lohn-Einträge zeigt Wily hier nicht." });
 }
 
 // ============================================================

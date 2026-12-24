@@ -5,6 +5,7 @@
 //  porte que l'écran du module utilise ; elle juge le droit. La carte dit d'avance ce que le geste ne fait PAS (coûts, plan) et, pour
 //  l'Einladung, qu'un e-mail parti ne se rappelle pas.
 // ============================================================
+import { mehrereAusgeben } from "./voll1224/rsMaterialMehr.js";
 import { urteil, ANTWORT_FEHLT } from "../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../lib/antwortSpur.js";
 import { mitQuelle } from "./voll1224/rsLesen.js"; import { MATERIAL_GEBEN, materialGeben, mitZiffern, artikelFehlt, werIstNeu } from "./handelnRessourcen.js";
 import { personenImSatz } from "./handelnEmpfaenger.js"; import { mitGrenze } from "../../lib/wortGrenze.js";
@@ -78,7 +79,10 @@ async function massnahmeLesen(o) {
 const ZEITRAUM = new RegExp(`[,;]?\\s*(?:\\bvo[nm]\\s+${TAGWORT}\\s+bis\\s+(?:zum\\s+)?${TAGWORT}|\\b(?:am\\s+)?${TAGWORT})(?=[\\s,;.]|$)`, "iu"); const ORT = /[,;]?\s*\bort:?\s+(.+)$/iu;
 async function schulungLesen(o) {
   const { kopf, text } = teilen(mitZitat(o.satz)); const p = eine(kopf, o); if (p.halt) return p; const wann = periodeLesen(kopf, o.jetzt) || periodeLesen(text, o.jetzt); const wo = ORT.exec(text); const ort = wo ? txt(wo[1].replace(ZEITRAUM, "")).replace(/[.,;]+$/u, "") : "";
-  const thema = txt(text.replace(ORT, "").replace(ZEITRAUM, "")).replace(/^[,;\s]+|[.,;\s]+$/gu, ""); const zeilen = [["Person", p.person ? p.person.name : "fehlt"], ["Thema", thema || "fehlt"], ["Zeitraum", wann ? spanne(wann) : "fehlt"], ...(ort ? [["Ort", ort]] : [])];
+  let thema = txt(text.replace(ORT, "").replace(ZEITRAUM, "")).replace(/^[,;\s]+|[.,;\s]+$/gu, "");
+  // A6 24.12 : « Trag für … eine Schulung Brandschutz am 15.01. ein » : das Thema steht gleich nach dem Wort Schulung
+  if (!thema && p.person) { const k = kopf.replace(ORT, "").replace(ZEITRAUM, "").split(p.person.name).join("·"), m = /\b(?:schulung|unterweisung|lehrgang)\s+(?:(?:in|zu|zum|zur|über)\s+)?(.+)$/iu.exec(k); if (m) thema = txt(m[1].replace(/\s*\b(?:für|von|mit)\s+·.*$/iu, "").replace(/·/gu, " ").replace(/\s+(?:ein|an)[\s.!]*$/iu, "")).replace(/^(?:ein|an|für|von|mit)$/iu, "").replace(/[.,;:\s]+$/u, ""); }
+  const zeilen = [["Person", p.person ? p.person.name : "fehlt"], ["Thema", thema || "fehlt"], ["Zeitraum", wann ? spanne(wann) : "fehlt"], ...(ort ? [["Ort", ort]] : [])];
   // Z0 24.12 : « am 23.10. » dit en décembre est la formation d'octobre dernier, pas celle de l'an prochain ; la carte le dit, et l'année dite l'emporte toujours.
   let ohneJahr = ""; if (wann && !/\d{1,2}\.\d{1,2}\.\d{2,4}/u.test(kopf + text) && (new Date(`${wann.von}T12:00:00Z`) - o.jetzt) / 864e5 > 183) { const z = (iso) => `${Number(iso.slice(0, 4)) - 1}${iso.slice(4)}`; wann.von = z(wann.von); wann.bis = z(wann.bis); zeilen[2] = ["Zeitraum", spanne(wann)]; ohneJahr = `Ohne Jahr gesagt: gelesen als ${spanne(wann)}. Für das nächste Jahr sag das Jahr dazu.`; }
   if (!p.person || !thema || !wann) return { halt: "Wily braucht die Person, das Thema und den Zeitraum. Zum Beispiel: Lege eine Schulung für Max Muster an: Erste Hilfe, von 12.01.2027 bis 13.01.2027", zeilen };
@@ -157,8 +161,8 @@ export const GESTEN_DRITTE = Object.freeze([
   { id: "massnahme", titel: "Maßnahme anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_massnahme"], re: /^(?:bitte\s+)?(?:leg|trag|erfass)\S*\b(?:.*[^\p{L}\n\r])?ma(?:ß|ss)nahme/iu, lesen: massnahmeLesen },
   { id: "schulung", titel: "Schulung anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["schulungen"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:leg|trag|plan)\S*\b.*\bschulung/iu, lesen: async (o) => { const x = await mitQuelle("r_verwaltung", schulungLesen)(o); return x.ausfall ? schulungLesen(o) : x; } },
   { id: "unterweisung", titel: "Unterweisung zuweisen", auftrag: "aufgabe-zuweisen", ansichten: null, re: /^(?:bitte\s+)?weis\S*\b.*unterweisung/iu, lesen: unterweisungLesen },
-  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", ausgabeLesen) },
-  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: mitQuelle("r_material", ausgabeLesen) },
+  { id: "ausgabe", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], alle: true, re: /^(?:bitte\s+)?bereite\b.*\bausgabe\b/iu, lesen: mitQuelle("r_material", mehrereAusgeben(ausgabeLesen)) },
+  { id: "ausgabe_geben", titel: "Material ausgeben", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: MATERIAL_GEBEN, passt: materialGeben, lesen: mitQuelle("r_material", mehrereAusgeben(ausgabeLesen)) },
   { id: "bedarf", titel: "Bedarf anlegen", auftrag: "aufgabe-zuweisen", ansichten: ["material", "plan"], re: /^(?:bitte\s+)?(?:leg|trag|meld)\S*\b.*\bbedarf\b/iu, lesen: bedarfLesen },
   { id: "bericht", titel: "Wochenbericht senden", auftrag: "nachricht-senden", ansichten: ["berichte", "todos"], recht: ["koordination"], re: /^(?:bitte\s+)?(?:erstell|schreib|send|mach)\S*\b.*\bwochenbericht/iu, lesen: berichtLesen },
   { id: "einladung", titel: "Zur App einladen", auftrag: "aufgabe-zuweisen", ansichten: ["stamm"], wer: darfMitarbeiterEinladen, alle: true, re: /^(?:bitte\s+)?lade?\b.*\b(?:app|josan)\b/iu, lesen: einladungLesen },

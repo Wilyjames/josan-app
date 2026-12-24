@@ -9,7 +9,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, auftragAusfuehren, fehlerKlaeren, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen } from "../../../lib/vernetzung/ausfuehren.js";
-import { klartext, klartextAn, klartextLaden } from "../../zwillingRegler/vernetzung/auftragKlartext.js";
+import { getanKlartext, klartext, klartextAn, klartextLaden } from "../../zwillingRegler/vernetzung/auftragKlartext.js";
 import { wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { ABLAUF_DOMAENE } from "../../../lib/vernetzung/domaenen.gen.js";
 import { gesteOeffnen } from "../../planspielFassung/direkt/gesten/anschluss.js";
@@ -69,6 +69,8 @@ function lohnZeile(profil, x) {
   const was = lohnSatz(x); if (was) return { was, unter: "Sonst verschiebt sich der Abschluss des Monats. Aus dem Prüfassistenten.", geste: "Punkte ansehen", ziel, eigen, punkte: x.punkte };
   return profil === "lohn" ? { was: `${monatWort(x.monat)}: ${x.geschlossen ? "Der Monat ist abgeschlossen" : "Nichts verhindert den Abschluss"}`, unter: "Aus dem Prüfassistenten.", geste: "Lohn öffnen", ziel, eigen, punkte: 0 } : null;
 }
+/** 24.12 : le calme après une relecture de la file avant de relire les ordres. */
+const GLEICH_DANACH_MS = 400;
 /** Une file plus vieille que cela dit son heure. */
 const ALT_MS = 6 * 60 * 1000;
 const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
@@ -111,6 +113,11 @@ async function mitKlartext(l, porten) {
   let k; try { k = await (porten.klartext || klartextLaden)(l); } catch { k = null; }
   return k ? l.map((a) => (a.worauf || !Object.keys(a.entwurf || {}).length ? a : { ...a, worauf: klartext(a.entwurf, k) })) : l;
 }
+/** « Heute getan » : { id de l'ordre : sur quoi il portait }, lu quand la case s'ouvre. */
+async function getanNamen(l, porten) {
+  if (!klartextAn()) return {}; const mit = await mitWorauf(await mitDokument(l, porten)), k = await (porten.klartext || klartextLaden)(mit).catch(() => null);
+  return Object.fromEntries(mit.map((a) => [a.id, a.worauf || (k ? getanKlartext(a, k) : "")]));
+}
 /** Un ordre « unklar » a sa carte en haut : il ne compte pas une deuxième fois parmi les « nicht gelungen ». */
 function ohneUnklare({ auftraege: t, unklar: u }) {
   if (!t || !u) return t;
@@ -129,7 +136,7 @@ function useAuftraege(profil, porten, gelesenAm) {
   })), [porten]);
   useEffect(() => { da.current = true; Promise.resolve().then(() => { if (da.current) lesen(); }); return () => { da.current = false; }; }, [lesen]);
   // la coque relit la file au signal du serveur (canal « zwilling ») et toutes les 2 minutes : les ordres suivent, sans deuxième abonnement
-  useEffect(() => { const alt = vorher.current; vorher.current = gelesenAm; if (alt && gelesenAm && alt !== gelesenAm) lesen(); }, [gelesenAm, lesen]);
+  useEffect(() => { const alt = vorher.current; vorher.current = gelesenAm; if (!alt || !gelesenAm || alt === gelesenAm) return undefined; const t = setTimeout(() => { if (da.current) lesen(); }, GLEICH_DANACH_MS); return () => clearTimeout(t); }, [gelesenAm, lesen]);   // deux relectures de la file coup sur coup (deux publications au démarrage) : les ordres se relisent une fois, derrière la dernière
   const heute = berlinJetzt(porten.jetzt()).tag, leitung = !!(auf && auf.ich && auf.ich.leitung);
   const vorschlaege = useMemo(() => (!auf ? undefined : auf.server ? gruppenAusServer(ohneUnklare(auf), gesteVon, { profil, leitung, zustaendig: auf.zustaendig }) : auftraegeGruppieren(auf.auftraege, gesteVon)), [auf, profil, leitung]);
   const getan = useMemo(() => {
@@ -157,8 +164,9 @@ function useAuftraege(profil, porten, gelesenAm) {
     const halt = r.gehalten ? ` ${n(r.gehalten)}: Dein Ja ist gespeichert, angehalten, bis der Bereich wieder startet.` : "";
     return r.gestoppt ? { lief: false, text: `${n(r.fertig)} erledigt, dann abgebrochen.${halt} ${n(r.offen)} noch offen.` } : { lief: true, text: `${r.fertig || !halt ? `${n(r.fertig)} ${g.sammel === "ja" ? "ausgeführt" : g.sammel === "nein" ? "verworfen" : "gestoppt"}.` : ""}${halt}`.trim() };
   }, "", wo);
+  const nennen = useCallback((l) => getanNamen(l, porten), [porten]);
   const oeffnen = (ziel, e, wo) => { const g = porten.oeffnen(ziel && ziel.pfad, (ziel && ziel.unteransicht) || null);   /* l'onglet du LN-Management */ setMeldung(g ? { wo, fehler: true, text: GRUND[g] || "Der Bildschirm ließ sich nicht öffnen." } : null); return g; };
-  return { unklar, onKlaeren, offeneEntscheidungen: (auf && auf.entscheidungen && auf.entscheidungen.offen) || 0, vorschlaege, getan, weil: auf && auf.weil, jeProfil: !!(auf && auf.server), leitung, laeuft, meldung, gruppeLaden, onAlle, onZiel: oeffnen,
+  return { unklar, onKlaeren, offeneEntscheidungen: (auf && auf.entscheidungen && auf.entscheidungen.offen) || 0, vorschlaege, getan, weil: auf && auf.weil, jeProfil: !!(auf && auf.server), leitung, laeuft, meldung, gruppeLaden, nennen, onAlle, onZiel: oeffnen,
     onEiner: (art, a, wo) => { const was = a.worauf || inhaltVon(a.entwurf); return tun(() => einer(art, a), `${art === "ja" || art === "vorschlag_ja" || art === "noch_einmal" ? "Ausgeführt" : a.status === "einspruch_frist" ? "Einspruch eingelegt" : "Verworfen"}${was ? `: ${was}` : ""}.`, wo); }, onRueck: (a, wo) => tun(() => rueckgaengigMachen(a, {}, porten.auftraege), "Rückgängig gemacht.", wo) };
 }
 

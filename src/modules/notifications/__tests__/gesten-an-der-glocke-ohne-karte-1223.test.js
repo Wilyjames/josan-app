@@ -10,7 +10,7 @@ const anfrage = (tab) => {
     const l = [...S.zeilen.values()].filter((z) => !z.weg && f.every((g) => g(z))); if (patch) for (const z of l) Object.assign(z, patch);
     return { data: l.map((z) => ({ ...z })), error: null };
   };
-  const q = { select: () => q, limit: () => q, order: () => q, range: () => q, update: (p) => { patch = p; return q; }, eq: (s, w) => { f.push((z) => String(z[s]) === String(w)); return q; }, is: (s, w) => { f.push((z) => (z[s] == null) === (w == null)); return q; },
+  const q = { select: () => q, neq: () => q, limit: () => q, order: () => q, range: (von) => { if (von > 0) f.push(() => false); return q; }, update: (p) => { patch = p; return q; }, eq: (s, w) => { f.push((z) => String(z[s]) === String(w)); return q; }, is: (s, w) => { f.push((z) => (z[s] == null) === (w == null)); return q; },
     in: (s, w) => { if (tab === "app_config") return Promise.resolve(S.karte ? { data: [{ key: "read_from", value: S.karte }], error: null, status: 200 } : { data: null, error: { message: "Störung" }, status: 503 }); f.push((z) => w.map(String).includes(String(z[s]))); return q; }, then: (a, b) => Promise.resolve().then(lauf).then(a, b) };
   return q;
 };
@@ -24,7 +24,7 @@ vi.mock("../../../supabase.js", () => ({ supabase: {
     return { data: null, error: { code: "PGRST202", message: "fehlt" } };
   },
 } }));
-vi.mock("../../../lib/verlauf.js", async (o) => ({ ...(await o()), verlaufEintrag: async (e) => { S.verlauf.push(e); }, spur: async (e) => { S.verlauf.push(e); }, verlaufListe: async () => S.verlauf }));
+vi.mock("../../../lib/verlauf.js", async (o) => ({ ...(await o()), verlaufEintrag: async (e) => { S.verlauf.push(e); }, logEreignis: async (e) => { S.verlauf.push(e); }, spur: async (e) => { S.verlauf.push(e); }, verlaufListe: async () => S.verlauf }));
 const zeile = (id, o = {}) => ({ quelle_id: id, an: "dispo:qm", typ: "aufgabe_zugewiesen", titel: "Muster " + id, created_at: "2026-12-23T06:00:00.000Z", gelesen_am: null, bestaetigt_am: null, abgelehnt_am: null, ablehnung_grund: null, ...o });
 const TABELLEN = { notifications: "tables", "notifications:kv": "aus" }, WER = { art: "dispo", drole: "qm" }, T0 = "2026-12-23T07:00:00.000Z";
 let speicher, app;
@@ -88,5 +88,41 @@ describe("Gesten an der Glocke ohne Schalterkarte", () => {
   });
   it("die Karte nennt das alte Magazin : die Geste geht dorthin", async () => {
     await app.tun("bestaetigen", WER, "a"); await app.karte({ andere: "an" }); await ruhe(1000); expect(S.zeilen.get("a").bestaetigt_am).toBe(null); expect(altesMagazin()).toContain("state:notifstatus"); expect(gesten()).toEqual([]);
+  });
+});
+
+// K7 · 24.12.2026 : die wartende Geste des Administrators, nachgespielt unter `glocke:kopien_zusammen_1224`.
+describe("nachgespielt mit allen Kopien (glocke:kopien_zusammen_1224)", () => {
+  const AN = { ...TABELLEN, "glocke:kopien_zusammen_1224": "an" }, ADMIN = { art: "dispo", drole: "master" };
+  const kopie = (r, o = {}) => zeile("k:" + r, { id: "z" + r, empfaenger_id: "u1", an: "dispo:" + r, titel: "Muster", text: "", ...o });
+  it("alle Kopien, mit der Zeit des Tippens ; eine später gesendete Kopie bleibt offen", async () => {
+    for (const r of ["qm", "lohn"]) S.zeilen.set("k:" + r, kopie(r)); await app.tun("bestaetigen", ADMIN, "k:qm"); await ruhe(3600_000);
+    S.zeilen.set("k:fuhrpark", kopie("fuhrpark", { created_at: new Date().toISOString() })); await app.karte(AN); await ruhe(500);
+    expect(S.zeilen.get("k:qm").bestaetigt_am).toBeTruthy(); expect(S.zeilen.get("k:lohn").bestaetigt_am).toBe(S.zeilen.get("k:qm").bestaetigt_am); expect(S.zeilen.get("k:qm").bestaetigt_am.slice(0, 13)).toBe("2026-12-23T07"); expect(S.zeilen.get("k:fuhrpark").bestaetigt_am).toBe(null); expect(gesten()).toEqual([]);
+  });
+  it("auch mit netz:signal_einmal_1204 (so steht die Produktion) : die später gesendete Kopie bleibt offen", async () => {
+    for (const r of ["qm", "lohn"]) S.zeilen.set("k:" + r, kopie(r)); await app.tun("bestaetigen", ADMIN, "k:qm"); await ruhe(3600_000);
+    S.zeilen.set("k:fuhrpark", kopie("fuhrpark", { created_at: new Date().toISOString() })); await app.karte({ ...AN, "netz:signal_einmal_1204": "an" }); await ruhe(500);
+    expect(["qm", "lohn", "fuhrpark"].map((r) => !!S.zeilen.get("k:" + r).bestaetigt_am)).toEqual([true, true, false]); expect(gesten()).toEqual([]);
+  });
+});
+
+// K7 · 24.12.2026 : mit netz:signal_einmal_1204 (in Produktion an) trug die nachgespielte Quittung die Zeit des Nachspielens.
+describe("die Zeit des Tippens gilt auch mit netz:signal_einmal_1204", () => {
+  const AN = { ...TABELLEN, "netz:signal_einmal_1204": "an" }, FP = { art: "dispo", drole: "fuhrpark" };
+  const tuev = (id, o = {}) => S.zeilen.set(id, zeile(id, { id: "z" + id, empfaenger_id: "u1", an: "dispo:fuhrpark", typ: "fz_tuev", titel: "TÜV-Termin planen", text: "Muster", prioritaet: "wichtig", ...o }));
+  const E30 = "fz-tuev:fz-t3-1:2027-01-31:30:dispo:fuhrpark", E14 = "fz-tuev:fz-t3-1:2027-01-31:14:dispo:fuhrpark", E7 = "fz-tuev:fz-t3-1:2027-01-31:7:dispo:fuhrpark";
+  for (const [geste, spur] of [["bestaetigen", "notification_bestaetigt"], ["ablehnen", "notification_abgelehnt"]]) it(`${geste} : Zeile und Verlauf nennen die Zeit des Tippens`, async () => {
+    await app.tun(geste, WER, "a", "Grund"); await ruhe(3600_000); await app.karte(AN); await ruhe(500);
+    const z = S.zeilen.get("a"); expect(z.bestaetigt_am.slice(0, 13)).toBe("2026-12-23T07"); expect(S.verlauf.find((x) => x.aktion === spur)).toMatchObject({ nachher: z.bestaetigt_am }); expect(gesten()).toEqual([]);
+  });
+  it("die Meldungen desselben Sachverhalts : dieselbe Zeit ; was erst danach gesendet wurde, bleibt offen", async () => {
+    tuev(E30); tuev(E14); await app.tun("bestaetigen", FP, E30); await ruhe(3600_000); tuev(E7, { created_at: new Date().toISOString() });
+    await app.karte(AN); await ruhe(500); const t = S.zeilen.get(E30).bestaetigt_am;
+    expect(t.slice(0, 13)).toBe("2026-12-23T07"); expect(S.zeilen.get(E14).bestaetigt_am).toBe(t); expect(S.zeilen.get(E7).bestaetigt_am).toBe(null); expect(gesten()).toEqual([]);
+  });
+  it("mit Netz und Karte bleibt es die Zeit jetzt, auch für die Geschwister", async () => {
+    S.karte = AN; const s = await seite(); tuev(E30); tuev(E14); await ruhe(3600_000); await s.tun("bestaetigen", FP, E30);
+    expect(S.zeilen.get(E30).bestaetigt_am.slice(0, 13)).toBe("2026-12-23T08"); expect(S.zeilen.get(E14).bestaetigt_am.slice(0, 13)).toBe("2026-12-23T08");
   });
 });

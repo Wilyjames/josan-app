@@ -16,12 +16,20 @@ beforeAll(async () => {
 }, 600000);
 afterAll(async () => { if (W) await W.close(); });
 
+// Namen, die eine spätere Migration dazugesetzt hat (20261224015100, 20261224015700) : die alte Datei kennt sie nicht, der Server wohl (nächste Zeile)
+const NEU = ["dokument_ablauf_liste", "eskalation_dokument_ablauf_liste", "krank_tag_gearbeitet"];
 describe("20261223147300 Sammelmeldung", () => {
   it("les noms du serveur = signalName.js, sans code ni doublon", async () => {
-    expect(fs.readFileSync("supabase/migrations/20261223147600_signale_faelle_zu_2_1223.sql", "utf8")).toContain(namenSql());
+    expect(fs.readFileSync("supabase/migrations/20261223147600_signale_faelle_zu_2_1223.sql", "utf8")).toContain(namenSql().split("\n").filter((z) => !NEU.some((n) => z.includes(`('${n}'`))).join("\n"));
     const r = await q("select typ, name, auskunft from public.signal_namen_1223() order by typ collate \"C\"");
     expect(r).toEqual(alleNamen()); expect(r.length).toBeGreaterThan(400);
     for (const x of r) { expect(x.name, x.typ).toMatch(/^\p{Lu}[^_×]+$/u); expect(x.typ).not.toMatch(/lohn|vorschuss|gehalt/); }
+  });
+  it("20261224015700 : l'inverse retire le nom, la reprise le rend, même sur un corps aux fins de ligne Windows", async () => {
+    const lies = (p) => __anwenden(() => fs.readFileSync(`supabase/${p}`, "utf8")), koerper = async () => (await q("select replace(pg_get_functiondef('public.signal_namen_1223()'::regprocedure), e'\\r', '') d"))[0].d, neu = await koerper();
+    const MN = lies("migrations/20261224015700_signal_name_krank_tag_1224.sql"), IN = lies("rollback/20261224015700_signal_name_krank_tag_1224_inverse.sql");
+    expect(neu).toContain("krank_tag_gearbeitet"); await W.exec(IN); expect(await koerper()).toBe(neu.replace(/.*krank_tag_gearbeitet.*\n/, "")); await W.exec(IN);
+    await W.exec((await koerper()).replace(/\n/g, "\r\n")); await W.exec(MN); expect(await koerper()).toBe(neu); await W.exec(MN); expect(await koerper()).toBe(neu);
   });
   it("tout type que le plan du serveur met en Sammelmeldung a un nom", async () => {
     expect(await q("select distinct p.neu_typ from public.signale_v2_plan p left join public.signal_namen_1223() n on n.typ = p.neu_typ where p.kanal = 'digest' and n.typ is null")).toEqual([]);

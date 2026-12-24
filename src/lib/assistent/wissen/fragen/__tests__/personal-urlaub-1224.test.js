@@ -33,6 +33,8 @@ describe("Verwaltung", () => jede("verwaltung", [
   ["Welche Urlaubsanträge wurden abgelehnt?", "pers-f6", "Kein Urlaubsantrag ist abgelehnt."],
   ["Wie viele Krankheitstage hatte Max Muster dieses Jahr?", "pers-f32", "Max Muster, 2026: keine Krankmeldung."],
   ["Wie viele Krankheitstage hatten wir im November?", "pers-f32", "November 2026"],
+  ["Warum ist Max Muster krank?", "koo-f7", "Warum jemand krank ist, sage ich nicht."],
+  ["Welche Krankheit hat Max Muster?", "koo-f7", "Warum jemand krank ist, sage ich nicht."],
   ["Welche Verträge laufen aus?", "pers-f18", "In der Verwaltung liegt noch kein Arbeitsvertrag"],
   ["Bis wann läuft der Vertrag von Max Muster?", "pers-f18", "Von Max Muster liegt kein Arbeitsvertrag in der Verwaltung"],
   ["Verlängere den Vertrag von Max Muster", "pers-f18", "Von Max Muster liegt kein Arbeitsvertrag in der Verwaltung"],

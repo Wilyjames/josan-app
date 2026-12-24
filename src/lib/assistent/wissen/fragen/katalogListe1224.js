@@ -8,7 +8,7 @@ import { ALLE_FRAGEN, darfFrage, MIT_PERSON } from "./index.js";
 import { FUEHRT_NICHT } from "./leser/fuehrtNicht.js";
 import { SAETZE, themaSatz } from "../../themenSatz1224.js";
 import { THEMEN } from "../../themen1224.js";
-import { BUERO_PROFILE } from "../szenario.js";
+import { BUERO_PROFILE } from "../szenario.js"; import { SMART_KATALOG } from "../../../smart/katalog.js"; import { KATALOG_AUFTRAG_1219 } from "../../auftragKatalog1219.js"; import { ansichtenVon } from "../../../roles.js";
 const KATALOG = new Map(ALLE_FRAGEN.map((e) => [e.id, e]));
 
 const DING = { P: "person", F: "fahrzeug", B: "baustelle", K: "kunde", J: "projekt", H: "haus", M: "artikel" };
@@ -68,6 +68,15 @@ const SO_FRAGT_MAN = {
   "zw-f5": ["Bei wem liegt der nächste Schritt?"],
   "zw-f6": ["Was soll ich bei „Schicht ohne Besetzung, Bahnhof Muster“ tun?", "Was soll ich bei „Schicht ohne Besetzung“ tun?"],
 };
+/** Die Angaben eines Auftrags, aus seinem Satz. */
+const BRAUCHT = [["person", /Person|Besatzung|\balle\b|Ersatz/], ["baustelle", /Baustelle|Schicht|Auftrag/], ["zeit", /Tag|Woche|Monat|Nächte|Termin|Schicht/], ["kunde", /Kunde/], ["fahrzeug", /Fahrzeug|\bAutos?\b|Fahrt/], ["haus", /Unterkunft/], ["projekt", /Auftrag|Nachtrag/], ["artikel", /Material|Ausgabe|Bedarf/]];
+/** Aufträge : dieselbe Form wie eine Frage, `art` « auftrag ». `tut` : « karte » (Wily bereitet vor, du sagst Ja) oder « schirm » (Wily öffnet, du machst es dort). */
+export function auftraegeListe() {
+  return SMART_KATALOG.filter((e) => e.art === "auftrag").map((e) => {
+    const r = KATALOG_AUFTRAG_1219[e.id], profile = e.id.startsWith("ma-") ? ["mitarbeiter"] : BUERO_PROFILE.filter((p) => !e.ansicht || (ansichtenVon(p) || []).includes(e.ansicht));
+    return { id: e.id, art: "auftrag", titel: e.satz.replace(/[.]$/u, ""), saetze: [e.satz], felder: BRAUCHT.filter(([, re]) => re.test(e.satz)).map(([n]) => n).sort(), profile, ...(e.ansicht ? { ansicht: e.ansicht } : {}), tut: r && r.oeffnen ? "schirm" : "karte" };
+  });
+}
 export function katalogListe() {
   const je = new Map(Object.keys(LESER).map((id) => [id, { saetze: new Set(), dinge: new Set() }]));
   for (const [id, k] of KATALOG) if (je.has(id) && k.satz) je.get(id).saetze.add(k.satz);
@@ -77,8 +86,8 @@ export function katalogListe() {
   const themen = [...je].filter(([id]) => id !== "koo-f7").sort((a, b) => a[0].localeCompare(b[0], "de", { numeric: true })).map(([id, e]) => {
     const L = LESER[id], k = KATALOG.get(id) || {}, text = String(L.leser || ""), felder = [...new Set([...LIEST.filter(([, re]) => re.test(text)).map(([n]) => n), ...e.dinge, ...(MIT_PERSON.has(id) ? ["person"] : [])])].filter((n) => n !== "person" || !L.ohnePerson || e.dinge.has("person")).sort();
     const ma = id.startsWith("ma-"), profile = ma ? ["mitarbeiter"] : BUERO_PROFILE.filter((p) => darfFrage(id, { drole: p }));
-    return { id, titel: L.titel || k.satz || id, saetze: [...e.saetze].slice(0, 6), felder, profile, ...(L.ansicht || k.ansicht ? { ansicht: L.ansicht || k.ansicht } : {}), ...(L.quelle ? { quelle: L.quelle } : {}) };
+    return { id, art: "frage", titel: L.titel || k.satz || id, saetze: [...e.saetze].slice(0, 6), felder, profile, ...(L.ansicht || k.ansicht ? { ansicht: L.ansicht || k.ansicht } : {}), ...(L.quelle ? { quelle: L.quelle } : {}) };
   });
   const nicht = Object.entries(FUEHRT_NICHT).map(([schluessel, [kopf, statt]]) => ({ schluessel, satz: beispiel(`koo-f7/${schluessel}`) || null, kopf, ...(statt ? { statt } : {}) }));
-  return { aufruf: "⇢<id> <Satz der Person> : so ruft das Modell ein Thema auf ; Recht, Zahl und Text kommen immer vom Leser", angaben: ["person", "baustelle", "kunde", "projekt", "fahrzeug", "haus", "artikel", "zeit", "rangfolge"], themen, nichtInDerApp: nicht };
+  return { aufruf: "⇢<id> <Satz der Person> : so ruft das Modell ein Thema (art « frage ») auf ; Recht, Zahl und Text kommen immer vom Leser. Ein Auftrag (art « auftrag ») geht als Satz an den Weg der Aufträge, nie mit ⇢ ; geschrieben wird erst nach « Ja »", angaben: ["person", "baustelle", "kunde", "projekt", "fahrzeug", "haus", "artikel", "zeit", "rangfolge"], themen, auftraege: auftraegeListe(), nichtInDerApp: nicht };
 }

@@ -15,7 +15,7 @@ import MeinStatus from "../chat/components/ChatStatus.jsx";
 import { FuerDichRechts } from "./TeamChats.jsx";
 import { ChatFil } from "../chat/components/MaChatSchichten.jsx";
 import { abteilungKonvId, partnerAus } from "../chat/logic.js";
-import TeamFil from "./TeamFil.jsx"; import { WilyFaden, mitWilyZeile, mitWilyFuerDich, wilyFadenAn } from "../wilyTeam1224/imTeam.js";   // 24.12 : « Frag Wily », un chat de plus (clé team:wily_faden_1224 ; AUS : rien, ni ligne ni téléchargement)
+import TeamFil from "./TeamFil.jsx"; import { WilyFaden, mitWilyZeile, mitWilyFuerDich, nachDerFeuille, wilyFadenAn } from "../wilyTeam1224/imTeam.js";   // 24.12 : « Frag Wily », un chat de plus (clé team:wily_faden_1224 ; AUS : rien, ni ligne ni téléchargement)
 import { unterSchirmZiel } from "./teamUnterSchirm.js"; import { teamStartUnter } from "./teamZiel.js";
 // MA-13 : le plein écran de Team au bureau (ordre de Proprietaire : « il faut également le vollbild modus »)
 import { useTeamVollbild } from "./useTeamVollbild.js";
@@ -152,7 +152,7 @@ function TeamMaB1Innen({ data, name, me, antraege: hostAntraege = null, msgs = [
   useEffect(() => {
     const s = fadenStart.current; if (!s) return;
     standardOffen.current = true;
-    if (s.dispo) { fadenStart.current = null; oeffne({ art: "dispo" }); return; } if (s.wily) { fadenStart.current = null; oeffne({ art: "wily" }); return; }
+    if (s.dispo) { fadenStart.current = null; oeffne({ art: "dispo" }); return; } if (s.wily) { fadenStart.current = null; nachDerFeuille(() => oeffne({ art: "wily" })); return; }
     const z = zeilen.find((x) => x.konvId === s.konvId || (x.fragmente || []).includes(s.konvId));
     if (!z && !(privatFertig && String(s.konvId).startsWith("d_"))) return;   // pas encore lu ; un fil inconnu laisse la liste
     fadenStart.current = null;

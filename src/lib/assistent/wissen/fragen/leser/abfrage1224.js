@@ -1,7 +1,7 @@
 // JOSAN · l'outillage des questions neuves (S1, 24.12.2026) : le temps dit en entier, un seuil, une liste classée. PUR.
 import { berlinTag } from "../../../../dates.js";
 import { flachWorte } from "../../../themaWahl1224.js";
-import { txt, datum, plusTage, zeitraum, liste, aktive, zahl } from "../werkzeug.js";
+import { txt, datum, plusTage, zeitraum, liste, aktive, zahl, monatWort } from "../werkzeug.js";
 
 export const wortlaut = (x) => flachWorte(x.f.roh || x.f.text);
 export const hat = (x, re) => re.test(` ${wortlaut(x)} `);
@@ -21,6 +21,15 @@ export function zeitDer(x, sonst = "monat") {
   else if (/\bin den nachsten (\w+) (wochen|monaten|tagen)\b/.test(t) || /\bin (\w+) (wochen|monaten)\b/.test(t)) { const m = /\bin (?:den nachsten )?(\w+) (wochen|monaten|tagen)\b/.exec(t), n = +m[1] || { zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, acht: 8, zehn: 10, zwolf: 12, paar: 3 }[m[1]] || 4; r = { art: "ab", von: h, bis: plusTage(h, n * (m[2] === "wochen" ? 7 : m[2] === "tagen" ? 1 : 30)), wort: `In den nächsten ${n} ${m[2] === "wochen" ? "Wochen" : m[2] === "tagen" ? "Tagen" : "Monaten"}` }; }
   if (r.art !== "tag" && r.von <= h && r.bis > h && /\bbis jetzt|\bbis heute|\bbisher|\bbislang|\bschon\b|\bwarens?\b|\bwar\b|\bgemacht\b|\bgearbeitet\b|\bgetankt|\bvertankt|\bausgegeben|\bgekloppt|\bgeleistet/.test(t)) r = { ...r, bis: h, bisJetzt: true, wort: `${r.wort || "Alles"}, bis heute` };
   return r;
+}
+/** Zwei Zeiten im Vergleich (« Oktober und November », « mehr als letzten Monat ») → [die frühere, die spätere], sonst null. */
+export function zweiZeiten(x) {
+  const t = ` ${wortlaut(x)} `, h = x.heute, mk = h.slice(0, 7), M = (k) => { const [j, m] = k.split("-").map(Number); return { art: "monat", von: `${k}-01`, bis: `${k}-${monatsEnde(j, m)}`, wort: monatWort(k) }; }, davor = (k) => plusTage(`${k}-01`, -1).slice(0, 7), laeuft = (z) => (z.von <= h && z.bis >= h ? { ...z, bis: plusTage(h, -1), wort: `${z.wort} bis gestern` } : z);
+  const l = [...new Set(x.f.zeit.monate || [])].sort(); if (l.length === 2) return l.map(M).map(laeuft);
+  if (!/ (?:mehr|weniger|vergleich\w*|gegen|gegenuber|statt|besser|schlechter) /.test(t)) return null;
+  if (/ (?:letzten|vorigen|letzter|vergangenen) monat | vormonat/.test(t)) return [M(davor(mk)), laeuft(M(mk))];
+  if (/ (?:letzte|vorige|vergangene|letzter) woche | vorwoche/.test(t)) { const mo = plusTage(h, -((new Date(`${h}T12:00:00`).getDay() + 6) % 7)); return [{ art: "woche", von: plusTage(mo, -7), bis: plusTage(mo, -1), wort: "Letzte Woche" }, laeuft({ art: "woche", von: mo, bis: plusTage(mo, 6), wort: "Diese Woche" })]; }
+  return l.length === 1 && l[0] < mk && / als /.test(t) ? [M(l[0]), laeuft(M(mk))] : null;
 }
 /** « unter 16 Euro », « über 120 », « mehr als 48 » → { op, zahl } ou null. */
 export function schwelle(x) {

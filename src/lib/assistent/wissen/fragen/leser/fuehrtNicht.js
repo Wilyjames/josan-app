@@ -1,6 +1,13 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, txt } from "../werkzeug.js";
+import { schalterAn } from "../../../../schalterKarte.js";
+import { kontoProfile } from "../../../../lohnKontoProfile.js";
+
+/** 24.12.2026 (lohn:pfaendung_1224) : la Pfändung existe. Où elle se saisit se dit à la Lohnbuchhaltung ; aux autres, seulement qui les voit. */
+const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null : kontoProfile(x.drole).includes("lohn")
+  ? satz("Pfändungen stehen im Lohn unter „Abzüge“.", [], { grenze: "Dort trägst du den Betrag vom Steuerbüro ein und siehst, was noch offen ist." })
+  : satz("Pfändungen sieht nur die Lohnbuchhaltung.", [], { grenze: "Dazu sage ich hier nichts." }));
 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
@@ -34,6 +41,7 @@ export const FUEHRT_NICHT = Object.freeze({
   umsatzperson: ["Umsatz je Mitarbeiter rechnet die App nicht.", "Umsatz gibt es je Baustelle und je Kunde. Frag mich: „Welcher Kunde bringt am meisten Umsatz?“"],
   probezeit: ["Das Ende einer Probezeit führt die App nicht.", "Ich kenne den Tag des Eintritts. Frag mich: „Wer ist neu bei uns?“"],
   vertretung: ["Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht.", "Ersatz für eine Schicht suche ich dir. Frag mich zum Beispiel: „Wer kann morgen für Max Muster einspringen?“"],
+  krankgrund: ["Warum jemand krank ist, sage ich nicht.", "Der Grund einer Krankmeldung gehört nur der Person. Frag mich „Wer fehlt heute?“, dann nenne ich dir die Tage ohne den Grund."],
   krankheit: ["Wie oft eine Person krank war, sage ich nicht.", "Wann jemand fehlt, kann ich dir sagen, ohne den Grund. Die Krankmeldungen stehen unter Abwesenheiten, für alle, die sie dort lesen dürfen."],
   nationalitaet: ["Die Nationalität führt die App nicht.", "In den Stammdaten gibt es dafür kein Feld. Welche Nachweise eingetragen sind, sage ich dir."],
   sprachen: ["Welche Sprachen jemand spricht, führt die App nicht.", "Dafür gibt es in den Stammdaten kein Feld."],
@@ -73,6 +81,7 @@ export const FUEHRT_NICHT = Object.freeze({
   spritbudget: ["Ein Budget für Kraftstoff führt die App nicht.", "Was dieses Jahr getankt wurde, sage ich dir. Frag mich: „Was haben wir dieses Jahr getankt?“"],
   verbrauchverlauf: ["Wie sich der Verbrauch entwickelt, misst die App nicht.", "Am Fahrzeug steht ein fester Wert in Litern auf 100 km. Beträge je Monat sage ich dir."],
   eigentum: ["Ob ein Fahrzeug gekauft, geleast oder gemietet ist, führt die App nicht.", "Im Fuhrpark stehen nur gebuchte Leasingkosten."],
+  bewerbung: ["Bewerbungen führt die App nicht.", "Neue Personen stehen in den Stammdaten, sobald sie angelegt sind."],
   autoausstattung: ["Verbandskasten, Feuerlöscher, Anhängerkupplung und Winterreifen führt die App nicht als Feld.", "Eine Notiz am Fahrzeug hilft. Schäden und Termine in der Werkstatt kenne ich."],
   inventur: ["Eine Inventur führt die App nicht.", "Bestand, Mindestbestand und jede Buchung im Lager sage ich dir."],
   ausschreibung: ["Ausschreibungen mit Abgabefrist führt die App nicht.", "Offene Angebote und neue Projektanfragen sage ich dir."],
@@ -88,12 +97,13 @@ export const FUEHRT_NICHT = Object.freeze({
 });
 const antwort = (x) => {
   const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+  const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {
   "ma-f90": { titel: "Das führt die App nicht", quelle: "Felder der App", braucht: [], leser: antwort },   // dieselbe Antwort auf dem Telefon des Mitarbeiters
   "koo-f7": {
-    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", braucht: [],
+    titel: "Das führt die App nicht", quelle: "Felder der App", ansicht: "assistent", nenntSelbst: true, braucht: [],
     leser: antwort,
   },
 };

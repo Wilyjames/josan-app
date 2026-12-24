@@ -36,7 +36,7 @@ import { darfLohn, rechtEntzogenText } from "../rechte.js"; import { abzugSperre
 // 04.09.2026 — RÈGLE (1) DE PROPRIETAIRE : couper un salaire est l'acte le plus
 // direct de tout l'écran, et il partait au premier clic — `frage` n'était même
 // pas importé dans ce fichier (audit A1-4 et A1-5).
-import { auditFix1208An } from "../auditFix1208.js"; import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx"; import ZuVielAbgezogenTeil from "./ZuVielAbgezogenTeil.jsx"; import { erstattetSumme, erstattungen } from "../../kraftstoff/erstattung1224.js";   // T07
+import { auditFix1208An } from "../auditFix1208.js"; import { frage } from "../../../lib/frage.js"; import { abzugBestaetigenMitAusweg } from "../abzugFolgeMonat.js"; import FuhrparkAbzuegeTeil from "./FuhrparkAbzuegeTeil.jsx"; import PfaendungTeil from "./PfaendungTeil.jsx"; import { pfaendungAn, pfaendungRepository, PFAENDUNG_QK } from "../pfaendung.js"; import ZuVielAbgezogenTeil from "./ZuVielAbgezogenTeil.jsx"; import { erstattetSumme, erstattungen } from "../../kraftstoff/erstattung1224.js";   // T07
 
 const STATUS_CHIP = {
   vorgeschlagen: { klasse: "amber", ic: "⏳", label: "Wartet auf Entscheidung" },
@@ -239,7 +239,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // transformait en liste vide : l'écran annonçait « Keine Vorschuss-Anträge »
   // au lieu de « je n'ai pas pu lire ». Aucun Vorschuss n'était donc jamais
   // visible, et la coupe du 15 (n°115) ne pouvait pas s'appliquer.
-  const vq = useQuery({ queryKey: ["sonstige_antraege", "lohn"], queryFn: () => sonstigeAntraegeRepository.uebersicht() }); const fpAbzQ = useQuery({ queryKey: ["lohn", "fuhrpark_abzug", "bestaetigt"], queryFn: () => fuhrparkAbzugRepository.bestaetigte(), enabled: abzugAllesAn() });   // D2 : derselbe Schlüssel wie LohnBereich ; AUS = keine Lesung
+  const vq = useQuery({ queryKey: ["sonstige_antraege", "lohn"], queryFn: () => sonstigeAntraegeRepository.uebersicht() }); const fpAbzQ = useQuery({ queryKey: ["lohn", "fuhrpark_abzug", "bestaetigt"], queryFn: () => fuhrparkAbzugRepository.bestaetigte(), enabled: abzugAllesAn() }), pfQ = useQuery({ queryKey: PFAENDUNG_QK, queryFn: () => pfaendungRepository.stand(), enabled: pfaendungAn() });   // D2 : derselbe Schlüssel wie LohnBereich ; AUS = keine Lesung
   const vorschuesse = useMemo(() => (((vq.data || {}).antraege) || [])
     .filter((a) => a.typ === "vorschuss")
     .filter((a) => !suche || String(a.name || "").toLowerCase().includes(String(suche).toLowerCase()))
@@ -326,7 +326,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
     // La soustraction (Brutto − Vorschüsse déjà coupés − carburant confirmé du
     // même mois) vit dans `abzugVerfuegbar.js`, où un banc la joue.
     return abzugVerfuegbar({ name, maId, monat: m, zeilen: (monat || {}).rows || [],
-      vorschuesse: ((vq.data || {}).antraege) || [], kraftstoff: az.liste || [], fuhrpark: fpAbzQ.data || [] });   // D2 (17.11) : unter lohn:abzug_verfuegbar_alles_1117 auch der bestätigte Fuhrpark-Abzug
+      vorschuesse: ((vq.data || {}).antraege) || [], kraftstoff: az.liste || [], fuhrpark: fpAbzQ.data || [], pfaendungen: pfQ.data || null });   // D2 (17.11) : unter lohn:abzug_verfuegbar_alles_1117 auch der bestätigte Fuhrpark-Abzug
     // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
     // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
     // (LOT K 1 : ligne laissée pour garder le fichier à sa longueur)
@@ -647,7 +647,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
             darfZurueck={darfZurueck} darfAbzug={darfAbzug} rechtText={rechtText} toast={toast} />
         ))}
       </div>
-    </section><ZuVielAbgezogenTeil bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darf={darfZurueck && darfAbzug} /><FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
+    </section><PfaendungTeil sd={sd} drole={drole} bearbeiter={bearbeiter} toast={toast} /><ZuVielAbgezogenTeil bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darf={darfZurueck && darfAbzug} /><FuhrparkAbzuegeTeil monat={monat} bearbeiter={bearbeiter} toast={toast} drole={drole} schreibRechte={schreibRechte} darfAbzug={darfAbzug} rechtText={rechtText} />{/* T07 : rien tant que fuhrpark:bussgeld_abzug est AUS */}
     </>
   );
 }

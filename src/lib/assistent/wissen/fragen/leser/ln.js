@@ -11,6 +11,8 @@ import { istStorniert } from "../../../../istStorniert.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, datum, plusTage, tagVon, spanne, tagWort, txt, liste, einmal, zaehlen, zeitpunkt, rueckfrage } from "../werkzeug.js";
 
 const LNZ = { view: "ln" };
+/** La porte de l'app ouvre ce Leistungsnachweis-là (App.jsx, `lnKey` : « semaine|Kasten|jour »). */
+const genau = (e) => (e.gedecktVon || e.key ? { view: "ln", lnKey: e.gedecktVon || e.key, weekTag: String(e.gedecktVon || e.key).split("|")[0] } : LNZ);
 const STATUS = { angefordert: "fehlt noch", eingereicht: "ist eingereicht, aber noch nicht geprüft", akzeptiert: "ist angenommen", abgelehnt: "ist abgelehnt", abgeleitet: "liegt zur Unterschrift bereit", unterschrieben: "ist unterschrieben, aber noch nicht geprüft" };
 const statusWort = (s) => STATUS[s] || `hat den Stand „${txt(s).replaceAll("_", " ") || "unbekannt"}“`;
 const ORT = (x) => (x.f.baustelle ? ` für ${x.f.baustelle}` : "");
@@ -57,7 +59,7 @@ export const LN = {
     leser(x) {
       const z = wannDann(x), l = imZeitraum(x, z).filter((e) => e.lnStatus === "abgelehnt"), wo = `${z ? `${z.wort}` : "Im geladenen Plan"}${ORT(x)}`;
       return satz(l.length ? `${wo}: ${zahlWort(l.length, "Leistungsnachweis ist", "Leistungsnachweise sind")} abgelehnt und noch nicht ersetzt.` : `${wo}: Kein Leistungsnachweis ist abgelehnt.`,
-        l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}: ${warum(e)}${e.anzahlAblehnungen > 1 ? ` (${e.anzahlAblehnungen}-mal abgelehnt)` : ""}`, ziel: LNZ })), { ziel: LNZ });
+        l.map((e) => ({ text: `${e.title}, ${tagWort(e.iso)}: ${warum(e)}${e.anzahlAblehnungen > 1 ? ` (${e.anzahlAblehnungen}-mal abgelehnt)` : ""}`, ziel: genau(e) })), { ziel: LNZ });
     },
   },
   "ln-f3": {
@@ -115,7 +117,7 @@ export const LN = {
     titel: "Leistungsnachweise prüfen", quelle: "LN-Management (Eingang und Prüfung)", braucht: ["plan", "lnMagazin"],
     leser(x) {
       const t = x.f.text || "", l0 = tage(x, x.weeks), je = new Map(); for (const e of l0) { const k = e.gedecktVon || e.key; if (e.rec && !je.has(k)) je.set(k, e); }   // un Nachweis qui couvre plusieurs jours compte une fois
-      const l = [...je.values()], zeile = (e, wann) => ({ text: `${e.title}, ${tagWort(e.iso)}${wann ? `, ${wann}` : ""}`, ziel: LNZ }), z = zeitraum(x.f, "tag"), grenze = "Gezählt sind die Leistungsnachweise im geladenen Plan.";
+      const l = [...je.values()], zeile = (e, wann) => ({ text: `${e.title}, ${tagWort(e.iso)}${wann ? `, ${wann}` : ""}`, ziel: genau(e) }), z = zeitraum(x.f, "tag"), grenze = "Gezählt sind die Leistungsnachweise im geladenen Plan.";
       if (/eingegangen|eingang/i.test(t)) {
         const da = l.filter((e) => inZeit(tagVon(e.rec.ts), z)), ohne = l.filter((e) => !tagVon(e.rec.ts)).length;
         return satz(`${z.wort}: ${da.length ? zahlWort(da.length, "Leistungsnachweis ist", "Leistungsnachweise sind") : "Kein Leistungsnachweis ist"} eingegangen.`, da.map((e) => zeile(e, `eingegangen ${zeitpunkt(e.rec.ts)}`)), { ziel: LNZ, grenze: `${grenze}${ohne ? ` Bei ${ohne} fehlt der Tag des Eingangs.` : ""}` });

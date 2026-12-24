@@ -68,7 +68,7 @@ const LESER = {
       const vor = (/(?:^|\s)(ein|eine|der|die|das|unser|unsere)\s/iu.exec(klar) || [])[1]; return `${vor ? `${gross(vor.toLowerCase())} ` : ""}${gross(wort)} ist ${/geklaut|gestohlen|verschwunden|verloren|weg$/.test(schaden) ? "weg" : "kaputt"}`;
     }
     if (/\b(?:bestell\w*|nachbestell\w*|kauf\w*|order\w*|nachkaufen)\b/.test(t) || (/\bbrauche?n?\b/.test(t) && /\b(?:wir|ich)\b/.test(t) && /\b(?:neue\w*|mehr|nachschub)\b/.test(t))) return a ? fuge("Bestell", n, a, "nach") : null;
-    if (a && (p || ort) && !/\b(?:hat|hatte|bestand|nicht)\b/.test(t) && (n || /\b(?:gib|gebt|schick\w*|bring\w*|liefer\w*|bekommt|kriegt|braucht|pack\w*|rausgeben|ausgeben|geben)\b/.test(t))) return p ? fuge("Gib", p, n, a, ort ? `für ${ort}` : "", z) : fuge("Gib", n, a, "aus für", ort, z);
+    if (a && (p || ort) && !/\b(?:hat|hatte|bestand|nicht)\b|\bvon .* nach |\b(?:umlager\w*|geklaut|gestohlen|verbraucht|geliefert|lieferung|repariert)\b/.test(t) && (n || /\b(?:gib|gebt|schick\w*|bring\w*|liefer\w*|bekommt|kriegt|braucht|pack\w*|rausgeben|ausgeben|geben)\b/.test(t))) return p ? fuge("Gib", p, n, a, ort ? `für ${ort}` : "", z) : fuge("Gib", n, a, "aus für", ort, z);
     return null;
   },
   unterkunft({ t, klar, p, ort, leute }) {
@@ -93,6 +93,7 @@ const LESER = {
     return null;
   },
   kraftstoff({ t, klar, p }) {
+    if (/\b(?:ruckzahlung\w*|zuruckgezahlt|aufrechnung\w*|verrechnung\w*|tankkarten?)\b/.test(t)) return null;   // A4 24.12 : ces mots ont leur propre décision (voll1224/rsKraftGeld.js)
     if (/\b(?:lohn|gehalt)\b/.test(t)) return /^(?:zieh|behalt)/.test(t) ? (p && /\b(?:ab|ein)$/.test(t) ? null : p ? `Zieh ${p} das Tankgeld vom Lohn ab` : null) : p && /\b(?:abziehen|einbehalten|verrechne\w*)\b/.test(t) ? `Zieh ${p} das Tankgeld vom Lohn ab` : null;
     if (/\blex(?:office|ware)?\b/.test(t)) return /^(?:schick|send|lad|ubertrag|buch|gib)/.test(t) ? null : "Schick die Belege an Lexoffice";
     if (p && /\b(?:verrechnen|verrechne)\b/.test(t)) return `Zieh ${p} das Tankgeld vom Lohn ab`;
@@ -106,6 +107,10 @@ const LESER = {
   },
   qm({ t, klar, p, ort }) {
     const z = zeitWorte(klar), ORT = ort ? [nameWeg(ort)] : [];
+    if (/\bbeinahe ?unfall\b/.test(t) && !/^(?:(?:bitte|und) )*(?:zeig|offne|such|find|list|wie|wer|was|wo|wann|welche|gab|gibt|hat|ist|sind|war)/.test(t)) {   // Z0 24.12 : au QM, un Beinahe-Unfall dicté est une Abweichung à enregistrer, pas un blessé
+      const was = inhalt(klar, /^(?:bitte\s+)?(?:nimm(?: mal)?|leg\p{L}*|trag\p{L}*|erfass\p{L}*|meld\p{L}*|schreib\p{L}*|notier\p{L}*)\b/iu, /\b(?:(?:einen|ein|den|neuen)\s+)*beinahe\s*-?\s*unfall\b/iu, /\b(?:rein|eintragen|erfassen|anlegen|aufnehmen|melden)\b/iu, ...ORT).replace(/(?:\s*,)+\s*/g, ", ");
+      return abweichung(was ? `Beinahe-Unfall, ${was}` : "Beinahe-Unfall", ort);
+    }
     if (/\b(?:probe ?audit|audit ?probe|testaudit)\b|\b(?:ub|ube|uben)\b.*\baudit\b|\baudit\b.*\b(?:uben|durchspielen|proben|simulieren)\b/.test(t) && !/^(?:bitte )?(?:zeig|offne|offene|geh zu|wo|wie|was|welche|wann|wer)/.test(t)) return ort ? `Starte die Audit-Probe für ${ort}` : "Starte die Audit-Probe für einen Auftrag.";
     if (/\bnachweis ?paket\b|\b(?:nachweise|unterlagen|mappe)\b.*\b(?:zusammenstellen|vorbereiten|packen|zusammen|sammeln)\b|\b(?:stell|bereite|pack|sammel)\w*\b.*\b(?:nachweise|unterlagen)\b.*\baudit/.test(t)) return ort ? fuge("Bereite das Nachweis-Paket für", `${ort}${z ? "," : ""}`, z, "vor") : "Bereite das Nachweis-Paket vor.";
     if (/\b(?:qualitatsbericht|bericht|meldung)\b/.test(t) && /\b(?:kunden?|auftraggeber|ag|gmbh)\b/.test(t)) return ort ? `Bereite die Meldung an den Auftraggeber für ${ort} vor` : "Bereite die Meldung an den Auftraggeber vor.";

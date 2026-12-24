@@ -10,7 +10,7 @@
 // ============================================================
 import { stufeFuer } from "./stufe.js"; import { sicherNichtBuero } from "./bueroTor1222.js";   /* fix:auftrag_nur_buero_1222 (AUS : rien) */
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
-import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
+import { gesteVon, gesteDeckel, rueckMoeglich } from "./gesten.js"; import { INZWISCHEN } from "../rueckweg.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
@@ -68,10 +68,12 @@ export async function stufeHandeln({ geste, ablauf = null, schritt = null, ausge
   if (!String(schluessel || "").trim()) return { lief: false, grund: "ohne_schluessel", stufe };
   let entwurf;
   try { entwurf = flach(g.entwurf(ctx)); } catch { return { lief: false, grund: "entwurf", stufe }; }
+  let stunden = g.einspruchStunden;
+  if (stufe === 4 && g.einspruchFuer) { try { stunden = g.einspruchFuer(ctx); } catch { stunden = null; } if (!Number.isInteger(stunden) || stunden < 1 || stunden > 168) return { lief: false, grund: "frist_zu_kurz", stufe }; }   // T5 lot 6c : le délai suit le fait ; trop court = une personne décide
   const s5 = stufe === 4 && r.wirksam >= 5 && stufe5An() ? stufe5Pruefen({ r, g, gesteDeckel: gesteDeckel(g, ctx), extraDeckel, ablauf: a, ausgeloestVon, quellen }) : null;   // concept:v2_stufe5_messung_1220 : clé AUS → null, rien ne change
   const vorher = s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null;   // mesure AVANT, lecture seule
   const auftrag = await porten.anlegen({ p_geste: g.id, p_ablauf: a, p_schritt: s, p_entwurf: entwurf, p_stufe: stufe,
-    p_schluessel: String(schluessel).trim(), p_einspruch_stunden: g.einspruchStunden });
+    p_schluessel: String(schluessel).trim(), p_einspruch_stunden: stunden });
   if (!auftrag || auftrag.fehler) return mitStufe5({ lief: false, grund: "server", code: auftrag ? auftrag.code : "", stufe }, s5, vorher, null);
   if (jaVeraltetAn() && auftrag.neu === false && auftrag.status === "wartet_ja" && !entwurfGleich(auftrag.entwurf, entwurf)) return jaFaellt(auftrag, entwurf, porten, { stufe, deckel, grund: r.grund });   // fix:v2_ja_veraltet_1220 (AUS : rien)
   return mitStufe5({ lief: true, stufe, effekt: EFFEKT[stufe], auftrag, deckel, grund: r.grund }, s5, vorher, s5 && s5.verfuegbar ? await stufe5Messen(porten, g.id) : null);
@@ -88,7 +90,7 @@ function mitStufe5(o, s5, vorher, nachher) {
 /** fix:vernetzung_einmal_1223 (AUS : rien) : réserver au serveur AVANT d'écrire ; une seule session gagne. RPC absente : le chemin d'hier. */
 export const EINMAL_SCHALTER = "fix:vernetzung_einmal_1223";
 const einmalAn = () => { try { return schalterAn(EINMAL_SCHALTER) === true; } catch { return false; } };
-const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp", "andere_person"]);   // une autre session l'a, il est déjà fait, il attend la personne du Ja (Vier Augen), ou le Bereich est arrêté : rien d'écrit, pas une erreur
+const NICHT_DRAN = Object.freeze(["laeuft", "schon", "stopp", "andere_person", "nicht_bereit"]);   // une autre session l'a, il est déjà fait, il attend la personne du Ja (Vier Augen), ou le Bereich est arrêté : rien d'écrit, pas une erreur
 /**
  * Z2 (23.12.2026) — UN STOPP RETIENT AUSSI L'ORDRE DÉJÀ PRÉPARÉ (clé zwilling:nach_planspiel_1223, AUS : hier).
  * La réservation du serveur (20261223205000) relit le Stopp dans la même transaction et ne laisse passer qu'une session : elle est donc toujours
@@ -160,12 +162,15 @@ async function reservierenEinmalFragen(porten, p_id) {
   if (r && r.fehler && OHNE_MIGRATION.includes(r.code)) reservierenFehlt.set(f, { am: Date.now(), code: r.code }); else reservierenFehlt.delete(f);
   return r;
 }
+/** T5 lot 6b (24.12.) : cette page tient-elle ce dont le geste a besoin ? Une question qui échoue = pas encore. */
+const bereitFragen = async (g, auftrag) => { try { return (await g.bereit((auftrag && auftrag.entwurf) || {})) === true; } catch { return false; } };
 /** Exécute un ordre « faellig » par le geste enregistré, puis le marque. → { lief, status, grund? } */
 export async function auftragAusfuehren(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" }; const halt1223 = await hebungHalt(auftrag, { porten }); if (halt1223) return halt1223;   // C2-PLAFONDS : fait relu, droit de la session ; seulement les sept pas relevés
   if (!auftrag || auftrag.status !== "faellig") return { lief: false, grund: "nicht_faellig" };
   const g = gesteVon(auftrag.geste);
   if (g && g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3 : l'ordre reste « faellig » pour une session qui a le droit ; AVANT de réserver
+  if (g && g.bereit && !(await bereitFragen(g, auftrag))) return { lief: false, grund: "nicht_bereit", text: "Es läuft, sobald die App im Büro den Wochenplan geladen hat." };   // T5 lot 6b : l'ordre reste « faellig », jamais « nicht gelungen »
   ctx = mitPerson(auftrag, ctx); const halt4 = vierAugenHalt(g, ctx); if (halt4 && halt4.grund === "andere_person") return halt4;   // Vier Augen : AVANT de réserver, l'ordre attend sa session
   const pflicht = !!(g && g.reservieren);   // P3 : ce geste ne s'exécute JAMAIS sans réservation, même clé éteinte
   const halt = haltAn();
@@ -263,16 +268,18 @@ export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {
   const r = await porten.nein({ p_id: auftrag && auftrag.id, p_grund: grund || null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", code: r ? r.code : "" };
 }
+/** Le refus dit pourquoi quand la porte a une phrase fixe à montrer (`sagbar`). */
+const sagt = (x) => (x && x.message && (x.sagbar === true || x.message === INZWISCHEN) ? { text: String(x.message) } : {});
 /** Rückgängig d'un ordre exécuté : le geste défait son écriture, puis le serveur note « rueckgaengig ». */
 export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
   ctx = { ...ctx, mensch: true };   // défaire est toujours le geste d'une personne
   const g = gesteVon(auftrag.geste);
-  if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
+  if (!rueckMoeglich(g, auftrag)) return { lief: false, grund: "ohne_rueckweg" };
   if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3
   if (vernetzungRueckReserviertAn() && typeof porten.rueckReservieren === "function" && typeof porten.rueckAbschliessen === "function") return rueckgaengigReserviert(auftrag, ctx, porten, g);   // RACCORD C1 §2
-  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler" }; }
+  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler", ...sagt(x) }; }
   if (await wartetHier(vorher, porten)) return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet };
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
@@ -285,7 +292,7 @@ async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
   const res = await porten.rueckReservieren({ p_id: auftrag.id });
   if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "", ...(stumm(res) ? { text: "Der Server hat nicht geantwortet. Nichts wurde zurückgenommen." } : {}) };
   const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
-  catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler" }; }
+  catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler", ...sagt(x) }; }
   if (await wartetHier(vorher, porten)) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet }; }
   const r = await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: true, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
@@ -302,7 +309,7 @@ async function faelligeEinmal(ctx, porten) {
   if (!ausfuehrerAn()) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
   const l = await porten.lesen({ p_status: ["faellig"] });
   if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
-  let ok = 0; let ko = 0; const angehalten = [];
-  for (const gr of sammelGruppen(l, gesteVon)) { const R = await gruppeAusfuehren(gr, gesteVon(gr[0] && gr[0].geste), ctx, (a, sammelnMit) => auftragAusfuehren(a, sammelnMit ? { ...ctx, sammelnMit } : ctx, porten)); R.forEach((r, i) => { if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(gr[i].id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }); }
-  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}) };   // angehalten : clé Stopp AN seulement
+  let ok = 0; let ko = 0; let weg = 0; const angehalten = [];
+  for (const gr of sammelGruppen(l, gesteVon)) { const R = await gruppeAusfuehren(gr, gesteVon(gr[0] && gr[0].geste), ctx, (a, sammelnMit) => auftragAusfuehren(a, sammelnMit ? { ...ctx, sammelnMit } : ctx, porten)); R.forEach((r, i) => { if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(gr[i].id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; if (r.grund === "fakt_weg") weg += 1; }); }
+  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}), ...(weg ? { fakt_weg: weg } : {}) };   // angehalten : clé Stopp AN seulement · fakt_weg : retenus, leur fait manque (laufTakt1221.js)
 } import { appTorSetzen } from "../../modules/v2/kern/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (kern/appTor.js) — A2 et Lot E n'importent plus ce fichier

@@ -27,7 +27,7 @@ export async function buendelnOhnePaie(quelle) {
     const b = await rolldown({
       input: eingang, shimMissingExports: true, logLevel: "silent",
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [paieHorsScene(bouchons), { name: "leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [paieHorsScene(bouchons), { name: "leer", load(id) { return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }],
     });
     const out = await b.generate({ format: "esm", codeSplitting: false });

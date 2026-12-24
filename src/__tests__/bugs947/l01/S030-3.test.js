@@ -22,7 +22,7 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
     // R3.4 S5 : la Bilanz reçoit aussi `lnState` (LN accepté = LN).
     // AUD-D07-G2-005 (04.11.2026, lot G2) : la Bilanz reçoit EN PLUS les
     // `antraege` (absence accordée) — `anfragen` et `lnState` restent.
-    expect(APP).toContain("function Bilanz({week,sd,drole,anfragen,lnState,antraege}){");
+    expect(APP).toContain("function Bilanz({week,sd,drole,anfragen,lnState,antraege,goto}){");
   });
 
   it("elles arrivent par la MEME clef de requete que l ecran Kraftstoff", () => {

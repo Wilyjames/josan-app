@@ -42,6 +42,11 @@ export const GESTEN = Object.freeze({
     if (!id || !tage.size) return null;
     return { ereignisse: [...tage.keys()].sort().map((k) => ({ art: "ausfall", personId: id, ...tage.get(k) })), wer: wer[0], fall: "Wenn abgelehnt", ziel: { ausfall: { wie: "person", name: wer[0] } } };
   },
+  /** Präsenz feststellen · la personne est notée « abwesend » : elle manque à sa Schicht de ce jour (`datum`). Le motif écrit par le bureau ne passe pas. */
+  praesenz_fehlt({ datum, name = "", maId = "" } = {}) {
+    const q = abwesend("ausfall", { name, maId, von: datum, bis: datum });
+    return q ? { ...q, fall: `${txt(name)} fehlt` } : null;
+  },
   /** Fuhrpark · ein Fahrzeug geht in die Werkstatt oder wird stillgelegt : il manque à partir d'aujourd'hui (ou de `von`), comme une panne. */
   fahrzeug_aus({ fahrzeugId, kennzeichen = "", von = "", bis = "" } = {}) {
     const id = txt(fahrzeugId); if (!id) return null;

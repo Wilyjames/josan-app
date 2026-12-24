@@ -76,7 +76,7 @@ describe("T2 · du geste à l'événement (ereignis.js)", () => {
     expect(ereignisseAus("urlaub", {})).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", "23.12.", MI) })).toBeNull();
     expect(ereignisseAus("urlaub", { antrag: antrag("p3", DO, MI) })).toBeNull();
-    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen", "schicht_zeit", "person_weg"]);
+    expect(GESTEN_NAMEN).toEqual(["urlaub", "krank", "bestaetigung", "praesenz_fehlt", "fahrzeug_aus", "unterkunft_ende", "schicht_absagen", "schicht_zeit", "person_weg"]);
   });
   it("① un nom sans fiche retrouve l'id si UNE seule personne le porte", () => {
     const stand = voll();
@@ -439,7 +439,7 @@ describe("T2 · lot 10 · « An die Einsatzleitung geben » : le profil qui n'é
     const { sicht } = teile(), z = (p) => renderToStaticMarkup(h(FolgenZeile, { sicht, geste: "fahrzeug_aus", onAuf: () => {}, ...p }));
     expect(z({ onWeiter: () => {} })).toContain(">An die Einsatzleitung geben</button>");
     expect(z({ onWeiter: () => {}, onNehmen: () => {} })).not.toContain("folgen-weitergeben");
-    expect(z({ onWeiter: () => {}, weiter: "gegeben" })).toMatch(/data-geste="folgen-weitergeben" disabled="">Bei der Einsatzleitung/);
+    expect(z({ onWeiter: () => {}, weiter: "gegeben" })).toMatch(/data-geste="folgen-weitergeben" disabled="" title="Liegt schon bei der Einsatzleitung\.">Bei der Einsatzleitung/);
     expect(z({})).not.toContain("folgen-weitergeben");
   });
   it("la Frist : demandée seulement quand la règle des Aufgaben l'exige, saisie par la personne, jamais déduite", async () => {

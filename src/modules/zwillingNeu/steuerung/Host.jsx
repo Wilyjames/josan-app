@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { pultPorten } from "../../zwillingRegler/vernetzung/pultPorten.js";
 import { zwillingEchtzeit } from "../../zwillingZustand/echtzeit.js";
-import { gesteVon } from "../../../lib/vernetzung/gesten.js";
+import { gesteVon, rueckMoeglich } from "../../../lib/vernetzung/gesten.js";
 import { rueckgaengigMachen } from "../../../lib/vernetzung/ausfuehren.js";
 import { steuerungLesen } from "./lesen.js";
 import { uebernehmen, zurueck, alles, vonAllem, gesteMitNachlesen } from "./tun.js";
@@ -16,12 +16,13 @@ import { simAbsichtDa } from "../../zwillingRegler/q6/simAbsicht.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
 import { stauAn, stauZeilen, STAU_PORTEN } from "../../zwillingRegler/stau/stau.js";   // JUMEAU-3 24.12 (COORD 18:13) : la page calme dit combien de points ne vont pas plus loin, et y mène
 import { stauAbsichtNehmen } from "./stauAbsicht1224.js";
+import { stelleAnmelden, stelleHolen } from "./stelle1224.js";
 import { ruheAn } from "./ruhe1224.js";   // JUMEAU-3 24.12 : zwilling:ruhe_1224 (AUS : les pages d'hier restent ouvertes sous la nouvelle, sans clic)
 
 export const NEU_MS = 60000;
 const RUECK = Object.freeze({ kein_recht: "Das darfst du nicht zurücknehmen.", vergeben: "Jemand nimmt das gerade zurück.", ohne_rueckweg: "Dieser Schritt lässt sich nicht zurücknehmen.", nicht_ausgefuehrt: "Das ist schon zurückgenommen." });
 const AUFTRAEGE = Object.freeze({ laden: () => import("../../../lib/vernetzung/lauf.js").then((m) => m.wirkungLaden()),   // les gestes ne sont enregistrés que là : sans eux, on ne sait pas encore
-  kann: (a) => { const g = a && gesteVon(a.geste); return g ? !!g.rueckgaengig : null; }, zurueck: (a) => rueckgaengigMachen(a) });
+  kann: (a) => { const g = a && gesteVon(a.geste); return g ? rueckMoeglich(g, a) : null; }, zurueck: (a) => rueckgaengigMachen(a) });
 /** Le profil de cet onglet : la page montre ce qui est à lui (fuerWen.js). */
 const profilEcht = () => { try { const a = verlaufAkteur(); return (a && a.drole) || null; } catch { return null; } };
 const tabVerlangt = () => { try { return simAbsichtDa(); } catch { return false; } };
@@ -58,6 +59,8 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   useEffect(() => { if (da && ziel && unten.current) unten.current.scrollIntoView({ block: "start" }); }, [da, ziel]);
   // Ruhe (ordre du Chef, 14:32, tranché par COORD) : les pages d'hier sont derrière « Alle weiteren Einstellungen », un clic ; ouvertes d'office si un autre écran en demande un onglet
   const [vonGlocke] = useState(() => stauAbsichtNehmen());   // la cloche « Punkte gehen nicht weiter » vient d'être cliquée : les pages s'ouvrent et la carte des raisons vient sous les yeux
+  // Wily hat eine Zeile dieser Seite geöffnet (« Zuletzt umgestellt », ein Bereich) : aufklappen und hinbringen, nichts einstellen
+  const gelesen = d !== null && !d.fehler; useEffect(stelleAnmelden, []); useEffect(() => (gelesen ? stelleHolen() : undefined), [gelesen]);
   const ruhe = ruheAn() && !!bisher, [auf, setAuf] = useState(() => !!ziel), geklickt = useRef(false), mehr = ruhe ? { onMehr: () => { geklickt.current = !auf; setAuf(!auf); }, mehrAuf: auf } : {};
   useEffect(() => { if (vonGlocke) setAuf(true); }, [vonGlocke]);
   // « N Punkte gehen nicht weiter » : la cloche renvoie ici ; les raisons sont dans les pages d'hier → une ligne en haut les ouvre et y descend
@@ -69,5 +72,5 @@ export default function Host({ lesen = steuerungLesen, porten = null, hoeren = h
   useEffect(() => { if (ruhe && auf && geklickt.current && unten.current) { geklickt.current = false; unten.current.scrollIntoView({ block: "start", behavior: "smooth" }); } }, [ruhe, auf]);
   return <><Steuerung d={d} jetzt={jetzt()} profil={profil()} laeuft={laeuft} meldung={meldung} meinsAuf={meinsAuf} onNeu={frisch} kannZurueck={auftraege.kann} {...mehr} stau={stau}
     onUebernehmen={(p, grund) => geste((spaeter) => uebernehmen(p, { porten: P, frisch, grund, spaeter }))} onAlles={(tun) => geste(() => alles(tun, { porten: P }))} onZurueck={(z) => geste((spaeter) => zurueck(z, { porten: P, frisch, spaeter }))}
-    onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} />{da && (!ruhe || auf) ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}</>;
+    onAuftragZurueck={(a) => geste(async () => { const r = await auftraege.zurueck(a); return r && r.lief ? { ok: true, text: "Zurückgenommen." } : { ok: false, text: RUECK[r && r.grund] || (r && r.text) || "Nicht zurückgenommen. Bitte noch einmal versuchen." }; })} />{da && (!ruhe || auf) ? <div ref={unten} data-zst-seiten="">{bisher}</div> : null}</>;
 }

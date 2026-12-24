@@ -69,7 +69,7 @@ export async function szeneBauen(quelle, paie = []) {
       shimMissingExports: true,
       plugins: [paieHorsScene(paie), ...zusatz, { name: "langsam-leer",
         resolveId(id, _von, extra) { if (/\?(url|raw|worker|inline)(&|$)/.test(id)) return "\0leer:" + id; return extra && extra.kind === "dynamic-import" ? { id, external: true } : null; },
-        load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; } }],
+        load(id) { return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; } }],
       logLevel: "silent",
     }));
     const m = minifySync("szene.js", roh, { compress: true, mangle: true });

@@ -171,7 +171,7 @@ export const GEFRAGT = [
   ["fuhrpark", "Bei wem ist die Führerscheinkontrolle überfällig?", "fz-f24"],
   ["fuhrpark", "ersatzschlüssel kombi 4 wo is der", "koo-f7"],
   ["fuhrpark", "Welcher Wagen stand im Dezember die meiste Zeit ungenutzt herum?", "fz-f22"],
-  ["fuhrpark", "wer hat dies jahr am meisten schäden gebaut", "fz-f7"],
+  ["fuhrpark", "wer hat dies jahr am meisten schäden gebaut", "fz-f21"],
   ["fuhrpark", "elif und sverre mit welchem auto fahrn die nach beispielhausen", "fz-f6"],
   ["fuhrpark", "Hat die Versicherung den Unfall vom Kastenwagen 2 schon bezahlt?", "fz-f20"],
   ["fuhrpark", "Gibt es Termine in der Werkstatt für Januar?", "fz-f10"],

@@ -65,7 +65,7 @@ async function buendeln() {
         "import.meta.env.VITE_SUPABASE_URL_STAGING": '"https://fiktiv-staging.invalid"', "import.meta.env.VITE_SUPABASE_KEY_STAGING": '"fiktiver-schluessel"',
       } },
       plugins: [...zusatz, 
-        { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+        { name: "css-leer", load(id) { return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
           resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) },
         // Nur der Bank sieht KontoView : ein Export mehr, hinten angehängt (die Quelle bleibt wie sie ist).
         { name: "kontoview-export", transform(code, id) { return id.split("\\").join("/").endsWith("/src/legacy/App.jsx") ? { code: code + "\nexport { KontoView };\n", map: null } : null; } },

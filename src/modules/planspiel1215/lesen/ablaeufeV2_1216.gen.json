@@ -17342,7 +17342,7 @@
        "art": "verlauf",
        "typ": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1332"
+       "beleg": "src/modules/dokumentation/repository.js:1333"
       },
       {
        "art": "toast",
@@ -17389,7 +17389,7 @@
      "gesteId": "dokumentation.senden",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:194",
-     "rechtZeile": "src/modules/dokumentation/repository.js:1370",
+     "rechtZeile": "src/modules/dokumentation/repository.js:1371",
      "ausloeser": {
       "art": "klick"
      },
@@ -17398,13 +17398,13 @@
        "art": "cloche",
        "typ": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1448"
+       "beleg": "src/modules/dokumentation/repository.js:1449"
       },
       {
        "art": "verlauf",
        "typ": "dokumentation_gesendet",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1461"
+       "beleg": "src/modules/dokumentation/repository.js:1462"
       }
      ],
      "quelle": "D2"
@@ -17433,7 +17433,7 @@
      "gesteId": "dokumentation.schwellenSpeichern",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:238",
-     "rechtZeile": "src/modules/dokumentation/repository.js:970",
+     "rechtZeile": "src/modules/dokumentation/repository.js:971",
      "ausloeser": {
       "art": "klick"
      },
@@ -17442,7 +17442,7 @@
        "art": "verlauf",
        "typ": "dokumentation_regeln_geaendert (vorher/nachher)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:989"
+       "beleg": "src/modules/dokumentation/repository.js:990"
       }
      ],
      "quelle": "D2"
@@ -23179,7 +23179,7 @@
      ],
      "gesteId": "tagesbericht.ablaufVorlageSpeichern",
      "geste": "src/modules/tagesbericht/ablaufRepository.js:86",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:148",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:149",
      "rechtZeile": "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:212",
      "ausloeser": {
       "art": "klick"
@@ -23189,7 +23189,7 @@
        "art": "toast",
        "typ": "Meldung « Ablauf gespeichert. » à l'écran seulement",
        "an": [],
-       "beleg": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:122"
+       "beleg": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:123"
       }
      ],
      "quelle": "D2"
@@ -23209,7 +23209,7 @@
      ],
      "gesteId": "tagesbericht.qeAnlegen",
      "geste": "src/modules/tagesbericht/ablaufRepository.js:108",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:176",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:177",
      "rechtZeile": "supabase/migrations/20261202000100_netz_qe_saisie.sql:149",
      "ausloeser": {
       "art": "klick"
@@ -23241,7 +23241,7 @@
      ],
      "gesteId": "tagesbericht.ablaufStarten",
      "geste": "src/modules/tagesbericht/ablaufKette.js:155",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:206",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:207",
      "rechtZeile": "src/lib/roles.js:1721",
      "ausloeser": {
       "art": "klick"
@@ -23408,7 +23408,7 @@
      ],
      "gesteId": "tagesbericht.ablaufDossierLeitung",
      "geste": "src/modules/tagesbericht/ablaufKette.js:155",
-     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317",
+     "schirm": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:318",
      "rechtZeile": "src/lib/roles.js:1721",
      "ausloeser": {
       "art": "klick"
@@ -23719,7 +23719,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.tagSpeichern",
-     "geste": "src/modules/tagesbericht/repository.js:224",
+     "geste": "src/modules/tagesbericht/repository.js:191",
      "schirm": "src/modules/tagesbericht/components/TagEditor.jsx:1095",
      "rechtZeile": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:335",
      "ausloeser": {
@@ -23774,7 +23774,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorschlagHerkunftSetzen",
-     "geste": "src/modules/tagesbericht/repository.js:399",
+     "geste": "src/modules/tagesbericht/repository.js:366",
      "schirm": "src/modules/tagesbericht/components/VorschlagPanel.jsx:215",
      "rechtZeile": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:296",
      "ausloeser": {
@@ -23817,7 +23817,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.vorschlagAbschalten",
-     "geste": "src/modules/tagesbericht/repository.js:405",
+     "geste": "src/modules/tagesbericht/repository.js:372",
      "schirm": "src/modules/tagesbericht/components/VorschlagPanel.jsx:207",
      "rechtZeile": "supabase/migrations/20261125280000_tagesbericht_vorschlag.sql:353",
      "ausloeser": {
@@ -24073,7 +24073,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.leitungSchwaerzen",
-     "geste": "src/modules/tagesbericht/repository.js:332",
+     "geste": "src/modules/tagesbericht/repository.js:299",
      "schirm": "src/modules/tagesbericht/components/PersonLeser.jsx:167",
      "rechtZeile": "src/modules/tagesbericht/components/PersonLeser.jsx:16",
      "ausloeser": {
@@ -24273,7 +24273,7 @@
       "mitarbeiter"
      ],
      "gesteId": "tagesbericht.vertretungHeuteEintragen",
-     "geste": "src/modules/tagesbericht/repository.js:531",
+     "geste": "src/modules/tagesbericht/repository.js:498",
      "schirm": "src/modules/tagesbericht/components/Vertretungsplan.jsx:138",
      "rechtZeile": "supabase/migrations/20261125200000_tagesbericht_vertretung.sql:368",
      "ausloeser": {
@@ -25327,7 +25327,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.zielAnlegen",
-     "geste": "src/modules/tagesbericht/repository.js:654",
+     "geste": "src/modules/tagesbericht/repository.js:621",
      "schirm": "src/modules/tagesbericht/components/ZieleTeam.jsx:258",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:352",
      "ausloeser": {
@@ -25357,7 +25357,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.zielFortschreiben",
-     "geste": "src/modules/tagesbericht/repository.js:659",
+     "geste": "src/modules/tagesbericht/repository.js:626",
      "schirm": "src/modules/tagesbericht/components/ZieleTeam.jsx:47",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:641",
      "ausloeser": {
@@ -25387,7 +25387,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.zielAbschliessen",
-     "geste": "src/modules/tagesbericht/repository.js:654",
+     "geste": "src/modules/tagesbericht/repository.js:621",
      "schirm": "src/modules/tagesbericht/components/ZieleTeam.jsx:70",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:352",
      "ausloeser": {
@@ -25595,7 +25595,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.erinnerungSenden",
-     "geste": "src/modules/tagesbericht/repository.js:254",
+     "geste": "src/modules/tagesbericht/repository.js:221",
      "schirm": "src/modules/tagesbericht/components/ErfassungsStand.jsx:207",
      "rechtZeile": "supabase/migrations/20261124230000_tagesbericht_erinnerung.sql:184",
      "ausloeser": {
@@ -25606,7 +25606,7 @@
        "art": "cloche",
        "typ": "Direktnachricht des Dispo-Teams im Namen des Absenders, mit seiner Glocke (dispo_nachricht_senden)",
        "an": [],
-       "beleg": "src/modules/tagesbericht/repository.js:619"
+       "beleg": "src/modules/tagesbericht/repository.js:586"
       }
      ],
      "quelle": "D2"
@@ -25666,7 +25666,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.lernenAnnehmen",
-     "geste": "src/modules/tagesbericht/repository.js:475",
+     "geste": "src/modules/tagesbericht/repository.js:442",
      "schirm": "src/modules/tagesbericht/components/LernVorschlaege.jsx:148",
      "rechtZeile": "supabase/migrations/20261125230000_tagesbericht_lernen.sql:205",
      "ausloeser": {
@@ -25688,7 +25688,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.lernenAblehnen",
-     "geste": "src/modules/tagesbericht/repository.js:491",
+     "geste": "src/modules/tagesbericht/repository.js:458",
      "schirm": "src/modules/tagesbericht/components/LernVorschlaege.jsx:148",
      "rechtZeile": "supabase/migrations/20261125230000_tagesbericht_lernen.sql:266",
      "ausloeser": {
@@ -25794,7 +25794,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.hinweisAngabenSchreiben",
-     "geste": "src/modules/tagesbericht/repository.js:315",
+     "geste": "src/modules/tagesbericht/repository.js:282",
      "schirm": "src/modules/tagesbericht/components/HinweisAngaben.jsx:195",
      "rechtZeile": "supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql:179",
      "ausloeser": {
@@ -25828,7 +25828,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.hinweisBestaetigen",
-     "geste": "src/modules/tagesbericht/repository.js:300",
+     "geste": "src/modules/tagesbericht/repository.js:267",
      "schirm": "src/modules/tagesbericht/components/DatenschutzHinweis.jsx:67",
      "rechtZeile": "supabase/migrations/20261125330000_tagesbericht_hinweis_angaben.sql:391",
      "ausloeser": {
@@ -25855,7 +25855,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.verlaufSchwaerzen",
-     "geste": "src/modules/tagesbericht/repository.js:332",
+     "geste": "src/modules/tagesbericht/repository.js:299",
      "schirm": "src/modules/tagesbericht/components/MeineDaten.jsx:174",
      "rechtZeile": "supabase/migrations/20261126100000_tagesbericht_kompakt.sql:334",
      "ausloeser": {
@@ -25878,7 +25878,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.stufenSchwaerzen",
-     "geste": "src/modules/tagesbericht/repository.js:704",
+     "geste": "src/modules/tagesbericht/repository.js:671",
      "schirm": "src/modules/tagesbericht/components/MeineDatenStufen.jsx:49",
      "rechtZeile": "supabase/migrations/20261125310000_tagesbericht_dsgvo_etapes.sql:332",
      "ausloeser": {
@@ -25905,7 +25905,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.vertretungAbsagen",
-     "geste": "src/modules/tagesbericht/repository.js:532",
+     "geste": "src/modules/tagesbericht/repository.js:499",
      "schirm": "src/modules/tagesbericht/components/MeineVertretung.jsx:269",
      "rechtZeile": "supabase/migrations/20261125200000_tagesbericht_vertretung.sql:539",
      "ausloeser": {
@@ -25943,7 +25943,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.zielStandMelden",
-     "geste": "src/modules/tagesbericht/repository.js:654",
+     "geste": "src/modules/tagesbericht/repository.js:621",
      "schirm": "src/modules/tagesbericht/components/MeineZiele.jsx:68",
      "rechtZeile": "supabase/migrations/20261125240000_tagesbericht_ziele.sql:641",
      "ausloeser": {
@@ -25976,7 +25976,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.auftragAbteilungSetzen",
-     "geste": "src/modules/tagesbericht/repository.js:338",
+     "geste": "src/modules/tagesbericht/repository.js:305",
      "schirm": "src/modules/tagesbericht/components/AuftraegeLeitung.jsx:98",
      "rechtZeile": "supabase/migrations/20261125260000_tagesbericht_auftrag.sql:303",
      "ausloeser": {
@@ -28545,7 +28545,7 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeAbgleichen",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:520",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:525",
      "schirm": "src/modules/kraftstoff/components/LexofficeAbgleich.jsx:58",
      "rechtZeile": "supabase/migrations/20261208032000_kraftstoff_lexoffice_schon_da.sql:279",
      "ausloeser": {
@@ -28569,7 +28569,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:186",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28592,7 +28592,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeVorschauSenden",
      "geste": "src/modules/kraftstoff/lexofficeVorschau1214.js:146",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28614,8 +28614,8 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeDochSenden",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:494",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:499",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28637,8 +28637,8 @@
       "chefin"
      ],
      "gesteId": "kraftstoff.lexofficeErledigt",
-     "geste": "src/modules/kraftstoff/lexofficeStatus.js:507",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:203",
+     "geste": "src/modules/kraftstoff/lexofficeStatus.js:512",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:214",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28692,7 +28692,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeErneutFreigeben",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:202",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -28715,7 +28715,7 @@
      ],
      "gesteId": "kraftstoff.lexofficeBearbeiten",
      "geste": "src/modules/kraftstoff/lexofficeStatus.js:218",
-     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:219",
+     "schirm": "src/modules/kraftstoff/components/LexofficeStatus.jsx:230",
      "rechtZeile": "supabase/migrations/20261201005120_kraftstoff_lexoffice_bearbeiten.sql:104",
      "ausloeser": {
       "art": "klick"
@@ -29500,7 +29500,7 @@
      "profil": "mitarbeiter",
      "gesteId": "material.uebergabeBestaetigen",
      "geste": "src/modules/material/repository.js:2925",
-     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:348",
+     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:349",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -29590,7 +29590,7 @@
      "profil": "mitarbeiter",
      "gesteId": "material.mitnehmen",
      "geste": "src/modules/material/repository.js:2903",
-     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:584",
+     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:585",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -29986,7 +29986,7 @@
      "profil": "mitarbeiter",
      "gesteId": "material.rueckgabeEinreichen",
      "geste": "src/modules/material/repository.js:2941",
-     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:596",
+     "schirm": "src/modules/material/components/MaterialMaBereich.jsx:597",
      "rechtZeile": "src/lib/torwache.js:77",
      "ausloeser": {
       "art": "klick"
@@ -35687,7 +35687,7 @@
        "art": "glocke",
        "typ": "dokument-angefordert:<maId>:<typId> (id, die das Tor schreibt)",
        "an": [],
-       "beleg": "src/modules/verwaltung/anforderungGlocke.js:38"
+       "beleg": "src/modules/verwaltung/anforderungGlocke.js:39"
       },
       {
        "art": "glocke",
@@ -35719,7 +35719,7 @@
       "master"
      ],
      "gesteId": "verwaltung.dokumentAnfordernAuto",
-     "geste": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63",
+     "geste": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:60",
      "schirm": "src/modules/verwaltung/components/VerwaltungBereich.jsx:239",
      "rechtZeile": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:27",
      "ausloeser": {
@@ -35730,7 +35730,7 @@
        "art": "glocke",
        "typ": "dieselbe Glocke dokument-angefordert wie bei der menschlichen Geste",
        "an": [],
-       "beleg": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:63"
+       "beleg": "src/modules/verwaltung/autopilot/dokumentAnfordernAuto.js:60"
       }
      ],
      "quelle": "D4"
@@ -36173,7 +36173,7 @@
        "art": "glocke",
        "typ": "retrait de la réclamation dokument-angefordert (clé verwaltung:anforderung_erledigt_1121)",
        "an": [],
-       "beleg": "src/modules/verwaltung/anforderungGlocke.js:53"
+       "beleg": "src/modules/verwaltung/anforderungGlocke.js:60"
       },
       {
        "art": "verlauf",
@@ -38111,7 +38111,7 @@
     "d4_statistik_wirtschafts_alarme"
    ],
    "weiterOffen": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1375) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "teile": [
@@ -41769,7 +41769,7 @@
      ],
      "gesteId": "datencenter.registerNachfuehren",
      "geste": "src/modules/datencenter/registerNachfuehrung.js:100",
-     "schirm": "src/main.jsx:190",
+     "schirm": "src/main.jsx:193",
      "rechtZeile": "src/modules/datencenter/domaenen.js:40",
      "ausloeser": {
       "art": "ereignis"
@@ -46161,7 +46161,7 @@
      ],
      "gesteId": "smart.kiSetzen",
      "geste": "src/modules/smart/components/KiSchalter.jsx:31",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:795",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:802",
      "rechtZeile": "src/lib/rechteKatalog.js:119",
      "ausloeser": {
       "art": "klick"
@@ -46201,7 +46201,7 @@
      ],
      "gesteId": "smart.relaisStellen",
      "geste": "src/modules/smart/relaisRepository.js:42",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:704",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:711",
      "rechtZeile": "supabase/migrations/20261112420300_smart_relais.sql:77",
      "ausloeser": {
       "art": "ereignis"
@@ -46401,7 +46401,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.entwurfVorbereiten",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:492",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:495",
      "schirm": "src/legacy/App.jsx:5969",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46444,7 +46444,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.befehlAblehnen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:571",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:575",
      "schirm": "src/modules/assistent/components/AuftragKarte.jsx:109",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46479,7 +46479,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:564",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:568",
      "schirm": "src/modules/assistent/components/AuftragKarte.jsx:106",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46522,7 +46522,7 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragZuruecknehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:576",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:580",
      "schirm": "src/modules/assistent/components/AuftragKarte.jsx:128",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
@@ -46574,7 +46574,7 @@
      ],
      "gesteId": "assistent.szenarioSpeichern",
      "geste": "src/modules/assistent/vollHandelnTueren.js:77",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:717",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:724",
      "rechtZeile": "src/modules/assistent/vollHandelnTueren.js:98",
      "ausloeser": {
       "art": "klick"
@@ -46619,8 +46619,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.relaisSenden",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:700",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:700",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:707",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:707",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46630,7 +46630,7 @@
        "art": "glocke",
        "typ": "meldung du relais (porte sende)",
        "an": [],
-       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:700"
+       "beleg": "src/modules/assistent/components/AssistentFrage.jsx:707"
       },
       {
        "art": "verlauf",
@@ -46679,8 +46679,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.gesteAusfuehren",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:721",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:721",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:728",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:728",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46739,8 +46739,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragAnnehmen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:736",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:736",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:743",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:743",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46774,8 +46774,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.auftragVerwerfen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:750",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:750",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:757",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:757",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46825,8 +46825,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragAnlegen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:608",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:608",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:612",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:612",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46859,8 +46859,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragStand",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:618",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:618",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:622",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:622",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "klick"
@@ -46893,8 +46893,8 @@
       "qm"
      ],
      "gesteId": "assistent.dauerauftragGetan",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:558",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:558",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:561",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:561",
      "rechtZeile": "src/lib/roles.js:197",
      "ausloeser": {
       "art": "folge",
@@ -46993,8 +46993,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.rueckmeldungGeben",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:755",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:755",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:762",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:762",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -47028,8 +47028,8 @@
       "mitarbeiter"
      ],
      "gesteId": "assistent.lernenZuruecksetzen",
-     "geste": "src/modules/assistent/components/AssistentFrage.jsx:767",
-     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:767",
+     "geste": "src/modules/assistent/components/AssistentFrage.jsx:774",
+     "schirm": "src/modules/assistent/components/AssistentFrage.jsx:774",
      "rechtZeile": "supabase/migrations/20261112420500_josan_rueckmeldung.sql:81",
      "ausloeser": {
       "art": "klick"
@@ -51315,9 +51315,9 @@
       "master"
      ],
      "gesteId": "leitstand.vorwocheSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:314",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:319",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:397",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51337,9 +51337,9 @@
       "master"
      ],
      "gesteId": "leitstand.prognoseSichern",
-     "geste": "src/modules/zwillingRegler/leitstand/laden.js:342",
+     "geste": "src/modules/zwillingRegler/leitstand/laden.js:347",
      "schirm": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:397",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
      "ausloeser": {
       "art": "ereignis"
      },
@@ -51497,7 +51497,7 @@
      ],
      "profil": "chefin",
      "gesteId": "verhalten.unfallAnzeigen",
-     "geste": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
+     "geste": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398",
      "schirm": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:101",
      "rechtZeile": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:104",
      "ausloeser": {
@@ -51723,8 +51723,8 @@
      ],
      "profil": "chefin",
      "gesteId": "leitstand.gesamtSollSetzen",
-     "geste": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:85",
-     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:154",
+     "geste": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:86",
+     "schirm": "src/modules/zwillingRegler/q5t7/TempoKarte.jsx:155",
      "rechtZeile": "supabase/migrations/20261213140000_zwilling_leitstand_voll.sql:138",
      "ausloeser": {
       "art": "ereignis"
@@ -52501,8 +52501,8 @@
       }
      ],
      "profil": "teamleiter",
-     "gesteId": "scan.src/lib/erfahrung/repository.js:182",
-     "geste": "src/lib/erfahrung/repository.js:182",
+     "gesteId": "scan.src/lib/erfahrung/repository.js:186",
+     "geste": "src/lib/erfahrung/repository.js:186",
      "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:501",
      "bereich": "erfahrung",
      "recht": "chemin du fichier",
@@ -52522,8 +52522,8 @@
       }
      ],
      "profil": "teamleiter",
-     "gesteId": "scan.src/lib/erfahrung/repository.js:212",
-     "geste": "src/lib/erfahrung/repository.js:212",
+     "gesteId": "scan.src/lib/erfahrung/repository.js:217",
+     "geste": "src/lib/erfahrung/repository.js:217",
      "schirm": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx:507",
      "bereich": "erfahrung",
      "recht": "chemin du fichier",

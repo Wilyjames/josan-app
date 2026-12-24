@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js"; import { urlaubSaisieFestAn, urlaubAnspruchStandardFest, URLAUB_NICHT_ERFASST } from "../../verwaltung/urlaubSaisieFest.js";   // « nicht erfasst » (12.11)
 import { krankAbSiebterWoche, mitKrankKetteSd, urlaubKuerzungUnbezahlt, urlaubKuerzungAusgeblendet } from "../abwesenheitHinweise.js"; import { urlaubKuerzungEntscheidungAn, darfKuerzungEntscheiden } from "../urlaubKuerzung.js"; import UrlaubKuerzungEntscheidung from "./UrlaubKuerzungEntscheidung.jsx";   // B5 (13.11) : lohn:urlaub_kuerzung_entscheidung
-import { urlaubUnbezahlt } from "../../abwesenheit/regeln.js";
+import { urlaubUnbezahlt, ausfallMotiv } from "../../abwesenheit/regeln.js";
 import { antragGehoertZu } from "../../verwaltung/antragZuordnung.js"; import { urlaubAnspruchAnzeige } from "../../verwaltung/logic.js";   // 12.11 · B5 lit le droit comme la Verwaltung (compte, puis fiche)
 
 const datum = (iso) => String(iso || "").slice(0, 10).split("-").reverse().join(".");
@@ -26,7 +26,7 @@ export default function AbwesenheitHinweise({ antraege = null, sd = null, monat,
     const jahr = Number(String(monat || "").slice(0, 4));
     const out = [];
     for (const ma of (sd && sd.mitarbeiter) || []) {
-      if (!(antraege || []).some((a) => urlaubUnbezahlt(a) && antragGehoertZu(a, ma))) continue;
+      if (!(antraege || []).some((a) => urlaubUnbezahlt(a) && !ausfallMotiv(a) && antragGehoertZu(a, ma))) continue;
       const roh = ma.urlaubTage;
       const anspruch = urlaubSaisieFestAn() ? urlaubAnspruchAnzeige((urlaubKonto || {})[ma.id] || null, urlaubAnspruchStandardFest(ma)).wert : (roh == null || String(roh).trim() === "" ? urlaubsAnspruchStandard(ma) : +roh);   // EIN : le droit de la Verwaltung — compte saisi, puis « Urlaub/J. » de la fiche, jamais le contrat (rien = null → « nicht erfasst ») ; AUS : prod (fiche, puis contrat)
       const k = urlaubKuerzungUnbezahlt({ antraege, name: ma.name, maId: ma.id, jahr, anspruch });

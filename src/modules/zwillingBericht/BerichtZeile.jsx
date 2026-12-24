@@ -1,16 +1,17 @@
 // ============================================================
-//  24.12.2026 · T5 (ORDRE DU CHEF, 15:47 ; SMART-ZWILLING-TIEF-1224) — « Der Zwilling hat heute 4 Schritte allein erledigt. »
+//  24.12.2026 · T5 (ORDRE DU CHEF, 15:47 ; SMART-ZWILLING-TIEF-1224) — « Wily hat heute 4 Schritte allein erledigt. »
 //  Une ligne calme de la Lage, sous les Ersatzpläne : UN compte rendu pour tous les moteurs (Netz et ordres des domaines).
 //   · lue après l'affichage (imLeerlauf), par les portes que la ville emploie déjà ; son code n'est chargé qu'alors ;
 //   · « Ansehen » : ce qui est annoncé (Einspruch encore possible), ce qui n'a pas réussi, ce qui est fait, ce qui est repris ;
 //   · « Rückgängig » existe dans la Zwilling-Steuerung (« Heute passiert ») : un bouton y mène, rien n'est doublé ici.
 //  Rien n'est écrit, aucun niveau n'est touché. Clé éteinte ou rien de lisible pour ce profil : ce composant ne rend rien.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
+import { rechteAbonnieren, rechteStand } from "../../lib/rechteSpeicher.js";
 import { rechtOderListe1219 } from "../../lib/rollenRecht1219.js";
 import { PLANSPIEL_LEITUNG } from "../planspiel1215/host/schalter.js";
 import { autopilotBerichtAn } from "./schalter.js";
@@ -52,7 +53,7 @@ export function BerichtBild({ sicht, auf = false, onAuf = null, onSteuerung = nu
             <h4>{tt(g.titel)}</h4>
             <ul>{g.zeilen.map((z) => (
               <li key={z.id}>
-                <span className="zab-was">{tt(z.name)}</span><span className="zab-um">{g.k === "angekuendigt" ? (z.bis ? `${tt("Einspruch bis")} ${z.bis}` : "") : z.um}</span>
+                <span className="zab-was">{tt(z.name)}{z.mal > 1 ? ` (${z.mal}-mal)` : ""}</span><span className="zab-um">{g.k === "angekuendigt" ? (z.bis ? `${tt("Einspruch bis")} ${z.bis}` : "") : z.um}</span>
                 <span className="zab-mehr">{[z.was, z.ergebnis].filter(Boolean).map((x) => tt(x)).join(". ")}</span>
               </li>))}</ul>
           </div>))}
@@ -72,10 +73,15 @@ export function BerichtBild({ sicht, auf = false, onAuf = null, onSteuerung = nu
  */
 export default function BerichtZeile({ jetzt = null, lesen = null, geh = null, offen = false, steuerung = null }) {
   const an = autopilotBerichtAn();
-  const profil = useMemo(() => (verlaufAkteur() || {}).drole || "", []);
+  // Le compte et ses droits peuvent arriver APRÈS cette ligne (premier écran après la connexion) : lus une seule fois au montage, la Geschäftsführung
+  // passait pour un profil sans droit (« Nicht gelesen: Verlauf des Netzes », pas de bouton). Compte inconnu : on regarde encore, rien n'est demandé au serveur.
+  const rechte = useSyncExternalStore(rechteAbonnieren, rechteStand, rechteStand), [, nochmal] = useState(0);
+  const profil = (verlaufAkteur() || {}).drole || "";
+  useEffect(() => { if (!an || profil || lesen) return undefined; const u = setInterval(() => nochmal((n) => n + 1), 500); return () => clearInterval(u); }, [an, profil, lesen]);
+  const leitung = useMemo(() => { try { return !!rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG); } catch { return false; } }, [profil, rechte]);   // eslint-disable-line react-hooks/exhaustive-deps
   const [b, setB] = useState(null), [auf, setAuf] = useState(offen);
   useEffect(() => {
-    if (!an) return undefined;
+    if (!an || (!profil && !lesen)) return undefined;
     let lebt = true;
     const los = async () => {
       try {
@@ -85,10 +91,10 @@ export default function BerichtZeile({ jetzt = null, lesen = null, geh = null, o
     };
     const halt = imLeerlauf(los, 4000);
     return () => { lebt = false; if (typeof halt === "function") halt(); };
-  }, [an, profil, lesen, jetzt]);
+  }, [an, profil, leitung, lesen, jetzt]);
   const sicht = useMemo(() => (b ? berichtSicht(b) : null), [b]);
   // le bouton n'existe que pour la Leitung, qui a cet écran (la même règle que la lecture du Netz, lesen.js) : sinon il ne mènerait nulle part
-  const hin = useMemo(() => { if (!an || !geh) return false; if (steuerung != null) return !!steuerung; try { return !!rechtOderListe1219("sonder.vollzugriff", profil, PLANSPIEL_LEITUNG); } catch { return false; } }, [an, geh, steuerung, profil]);
+  const hin = !!(an && geh && (steuerung != null ? steuerung : leitung));
   if (!an) return null;
   return <BerichtBild sicht={sicht} auf={auf} onAuf={() => setAuf(!auf)} onSteuerung={hin ? () => geh("zwilling_regler") : null} />;
 }

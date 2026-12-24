@@ -21,7 +21,7 @@ import { aktuellerLeser } from "../v2/anschluss/sicht.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "../einsatzsteuerung/besterPlan/sicht.js";
 import { ereignisseAus, gesteSchluessel } from "./ereignis.js";
 import { folgenSicht } from "./sicht.js";
-import { nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
+import { mitAusfall, nachGeste, gesteStelle, alleAbgelehnt, ersetzteEinsaetze, antragGenehmigt, ohneAbwesenheitSchritt, aufgabeAus, anEinsatzleitung, fristNoetig } from "./kette.js";
 
 const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;padding:10px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0;text-align:left}
 .zfg[data-art=ruhig],.zfg[data-art=rechnet]{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--tx-body)}
@@ -32,12 +32,15 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .zfg-satz{flex:1 1 18rem;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;overflow-wrap:anywhere}
 .zfg-fall{flex:1 1 100%;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
+.zfg[data-geste=zwei_orte] .zfg-fall{text-transform:none;letter-spacing:0;font-size:var(--fs-sm);color:var(--tinte)}
 .zfg-zahl{flex:none;font-size:var(--fs-xl);font-weight:750;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--tinte)}
 .zfg-was{flex:1 1 14rem;min-width:0;font-size:var(--fs-md);line-height:1.4;color:var(--tx-body)}
 .zfg-was b{font-weight:650;color:var(--tinte)}
 .zfg-tun{display:flex;flex-wrap:wrap;gap:8px}
 .zfg-tun button{min-height:36px;margin:0;justify-content:center;white-space:nowrap}
 .zfg-hinweis{flex:1 1 100%;margin:0;font-size:var(--fs-md);font-weight:600;color:var(--st-gefahr,inherit)}
+.zfg[data-art=ruhig]:has(.zfg-tun){flex-wrap:wrap}.zfg[data-art=ruhig]:has(.zfg-tun)>span{flex:1 1 16rem;min-width:0}
+.zfg-zwei{flex:1 1 100%;margin:4px 0 0;padding-left:1.4em;font-size:var(--fs-md);line-height:1.45;color:var(--tinte)}
 .zfg-frist{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-md);color:var(--text-2,inherit);white-space:nowrap}
 .zfg-auf{margin-top:10px;border-top:1px solid var(--linie-weich);min-width:0}
 .zfg-auf h4{margin:0;padding:12px 0 4px;font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
@@ -80,7 +83,7 @@ export function rechteJetzt(profil = profilJetzt()) {
 }
 
 /** Ce qui se voit, sans état. `sicht` : sicht.js#folgenSicht ; `plan` : les pas de la solution (besterPlan/sicht.js) ou null ; `mehr` : l'aperçu d'hier. */
-export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null }) {
+export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = false, onAuf, onNehmen = null, onStadt = null, mehr = null, nehmenText = "Übernehmen", hinweis = "", onZurueck = null, onWeiter = null, weiter = "", frist = null, zwei = null }) {
   if (!sicht) return null;
   if (sicht.art === "rechnet") return (<>
     <style>{CSS}</style>
@@ -91,6 +94,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     <style>{CSS}</style>
     <div className="zfg no-print" data-anker="zwilling.folgen" data-art="ruhig" data-geste={geste} data-ton={sicht.ton || undefined} role="status">
       <LinienIcon name={sicht.ton === "nein" ? "alert" : "check"} size={18} /><span>{tt(sicht.satz)}</span>
+      {onNehmen ? <div className="zfg-tun"><button type="button" className="btn-prim" data-lang="" data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button>{hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}</div> : null}
     </div>
     {mehr ? <div className="zfg-mehr">{mehr}</div> : null}
   </>);
@@ -99,7 +103,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
     {onNehmen && sicht.loesung.da ? <button type="button" className="btn-prim" data-lang={nehmenText.length > 14 ? "" : undefined} data-geste="folgen-uebernehmen" onClick={onNehmen}>{tt(nehmenText)}</button> : null}
     {hinweis ? <p className="zfg-hinweis" role="alert">{tt(hinweis)}</p> : null}
     {!onNehmen && onWeiter && weiter === "frist" && frist ? <label className="zfg-frist" data-anker="zwilling.folgen.frist">{tt("Bis wann?")} <DatumFeld className="inp w-datum" value={frist.wert} onChange={(e) => frist.onWert(e.target.value)} /></label> : null}
-    {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
+    {!onNehmen && onWeiter && sicht.loesung.da ? <button type="button" className="btn-prim" data-geste="folgen-weitergeben" disabled={weiter !== "" && weiter !== "frist"} title={weiter === "gegeben" ? tt("Liegt schon bei der Einsatzleitung.") : weiter !== "" && weiter !== "frist" ? tt("Wird gerade weitergegeben.") : undefined} onClick={onWeiter}>{tt(weiter === "gegeben" ? "Bei der Einsatzleitung" : weiter === "frist" ? "An Einsatzleitung geben" : "An die Einsatzleitung geben")}</button> : null}
     <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="folgen-ansehen" onClick={onAuf}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
     {onStadt ? <button type="button" className="btn-ghost" data-geste="folgen-stadt" onClick={onStadt}>{tt("Im Zwilling öffnen")}</button> : null}
     {onZurueck ? <button type="button" className="btn-ghost" data-geste="folgen-zurueck" onClick={onZurueck}>{tt("Rückgängig")}</button> : null}
@@ -108,6 +112,7 @@ export function FolgenZeile({ sicht, plan = null, geste = "", fall = "", auf = f
   const satz = <div className="zfg-satz" role="status">
     {fall ? <span className="zfg-fall">{tt(fall)}</span> : null}<span className="zfg-zahl">{sicht.zahl}</span>
     <span className="zfg-was">{tt(sicht.was)}. {sicht.loesung.da ? <b>{tt(sicht.loesung.satz)}</b> : tt(sicht.loesung.satz)}</span>
+    {zwei ? <ol className="zfg-zwei" data-anker="zwilling.folgen.zwei">{zwei.map((x) => <li key={x}>{tt(x)}</li>)}</ol> : null}
   </div>;
   const detail = auf ? <div className="zfg-auf" data-anker="zwilling.folgen.auf">
     {zeilen.length > 0 && <><h4>{tt("Die Lösung, Schritt für Schritt")}</h4><ul>{zeilen.map((z) => (
@@ -172,7 +177,7 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
   const planRoh = useMemo(() => (e && sicht && sicht.art === "folgen" && sicht.loesung.da ? besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon || ((o) => o.titel) }) : null), [e, sicht]);
   const zeileWeg = geste === "person_weg" && !!daten && daten.platz === false, ohnePlatz = zeileWeg && !(daten.plaetze && daten.tage.every((d) => daten.plaetze[d]));   // la ligne est supprimée : la feuille la rend avec sa fonction ; fonction inconnue : à la main
   // retirée du Kasten, pas absente : « Zuerst die Abwesenheit eintragen » ne se dit pas
-  const ohneAbwesenheit = geste === "person_weg" || geste === "bestaetigung";   // un refus n'est pas une absence non plus
+  const ohneAbwesenheit = geste === "person_weg" || geste === "bestaetigung" || geste === "praesenz_fehlt";   // un refus n'est pas une absence non plus
   const plan = useMemo(() => (planRoh && ohneAbwesenheit ? { ...planRoh, klaeren: (planRoh.klaeren || []).filter((x) => !/^Zuerst die Abwesenheit/.test(String((x && x.text) || ""))).concat(ohnePlatz ? [{ text: "Die Personenzeile ist gelöscht. Für den Ersatz im Kasten zuerst „+ Mitarbeiter“ wählen." }] : []) } : planRoh), [planRoh, ohneAbwesenheit, ohnePlatz]);
   // « Übernehmen » seulement quand l'app sait inscrire la solution elle-même (un remplaçant, un véhicule) ; « Bett suchen » reste un pas à faire, dit sous « Ansehen »
   const kann = useMemo(() => { try { return !ohnePlatz && !(geste === "schicht_absagen" && !(daten && daten.vorher)) /* pas encore annulée : l'équipe est encore prise */ && !!(plan && plan.art === "besser" && gesteAus(e.r, plan, { ruf: "probe" })); } catch { return false; } }, [e, plan, ohnePlatz, geste, daten]);
@@ -185,7 +190,8 @@ export default function FolgenVorGeste({ geste, daten, mehr = null, still = fals
     const stelle = mitKette ? gesteStelle(ev && ev.currentTarget, geste) : null, knopf = stelle ? stelle.knopf : null;
     if (stelle && stelle.gesperrt) { setAuf(false); setHinweis(stelle.gesperrt); return; }
     setHinweis("");
-    const g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    let g = plan && plan.art === "besser" ? gesteAus(e.r, plan, { ruf: `folgen-${Date.now()}` }) : null;
+    g = mitAusfall(g, e.r, namenAus(e.stand), (e.stand && e.stand.weeks) || []);
     if (g && zeileWeg) g.schichten = (g.schichten || []).map((x) => { const d = daten.tage.find((t) => x.id === `${daten.woche}|${daten.block}|${t}`); return d === undefined ? x : { ...x, platzWeg: [daten.plaetze[d]] }; });
     if (!g) { setAuf(true); toast(tt("Diese Lösung kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
     try {

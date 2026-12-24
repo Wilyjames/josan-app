@@ -6,11 +6,12 @@ import { v2WerkzeugeSetzen, _werkzeugeLeeren } from "../../v2/anschluss/werkzeug
 import { fahrzeugNutzungssperre } from "../../fuhrpark/logic.js";
 import { ausPlanAenderung, kopierteZellen, ereignisseAus } from "../ereignis.js";
 import { aenderungen } from "../../../lib/planung/planWirkung.js";
-import { folgenRechnen, kopieRechnen, tauschRechnen, _workerFabrik } from "../rechnen.js";
+import { folgenRechnen, frischVergessen, kopieRechnen, standHeute, tauschRechnen, _workerFabrik } from "../rechnen.js";
 import { folgenSicht, kopieSicht, tauschSicht, tauschNein } from "../sicht.js";
 
-import { tauschGeste } from "../FolgenKopie.jsx";
-import { besterPlanSicht, namenAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
+import { mitAusfall } from "../kette.js";
+import { tauschBeide, tauschGeste } from "../FolgenKopie.jsx";
+import { besterPlanSicht, fahrzeugeAus, namenAus } from "../../einsatzsteuerung/besterPlan/sicht.js";
 let zurueck; const J = Date.parse("2026-12-21T08:00:00Z");
 beforeAll(() => { _readFromFuerBank(KARTE); v2WerkzeugeSetzen({ fahrzeugNutzungssperre, ...materialWerkzeuge }); zurueck = _workerFabrik(null); });
 afterAll(() => { _readFromFuerBank({}); _werkzeugeLeeren(); zurueck(); });
@@ -117,6 +118,31 @@ describe("T2 · lot 16 · Schichttausch : jugé avant d'être genehmigt", () => 
     expect(g.faelltAus).toEqual([{ name: "Person p3", id: "p3", von: MI, bis: MI }]); expect(g.schichten.map((x) => x.id)).toEqual([`${st.weeks[0].tag}|1|2`]);
     expect(tauschGeste(e, plan, { ...A, schichtRef: { ...A.schichtRef, tag: 3 } }, "r")).toBe(null); expect(tauschGeste({ ...e, datum: "" }, plan, A, "r")).toBe(null);
   });
+  it("lot 20 : le collègue perd une autre Schicht : les deux changements en clair, et la feuille ne remplit que la Schicht du collègue", async () => {
+    // Person p1 rend mardi soir ; Person p3 peut, mais perd alors son mercredi matin (repos)
+    const st = voll(), w = st.weeks[0], A = { id: "t2", typ: "tausch", name: "Person p1", mitarbeiterId: "p1", zielMitarbeiterId: "p3", schichtRef: { weekTag: w.tag, block: 0, tag: 1, pi: pi(w, 0, 1, "Person p1"), datum: "2026-12-22", baustelle: "Nord" } }, e = await lauf(st, A);
+    const plan = besterPlanSicht(e.r, { name: namenAus(e.stand), fahrzeug: fahrzeugeAus(e.stand), titelVon: e.titelVon }), z = tauschBeide(e, plan, A, "r");
+    expect(tauschGeste(e, plan, A, "r")).toBe(null);
+    expect(z.saetze).toEqual(["Person p3 übernimmt Di 22.12., Nord, von Person p1.", "Person p1 übernimmt Mi 23.12., Süd, von Person p3."]);
+    expect(z.g.schichten.map((x) => x.id)).toEqual([`${w.tag}|1|2`]); expect(z.g.faelltAus).toEqual([{ name: "Person p3", id: "p3", von: MI, bis: MI }]);
+    // une Schicht que le collègue ne tient pas, ou l'échange lui-même : pas de chaîne
+    expect(tauschBeide({ ...e, ziel: { name: "Person p6", id: "p6" } }, plan, A, "r")).toBe(null);
+    expect(tauschBeide(e, plan, { ...A, schichtRef: { ...A.schichtRef, block: 1, tag: 2 } }, "r")).toBe(null);
+  });
+  it("lot 20 : l'app verrouille l'échange (fonction, papier) : jamais « bleibt besetzt », mais qui peut prendre la place, et ce n'est pas le collègue", async () => {
+    const st = voll(), A = antrag(st, "p5"), e = await tauschRechnen(A, { standVon: () => st, jetzt: J, sperre: async () => "gesperrt" });
+    expect(e.gesperrt).toBe(true); expect(e.sicht.satz).toMatch(/^[\d,]+ Std\. offen, wenn die Schicht abgegeben wird: für Person p5 ist der Tausch gesperrt\. (Beste Lösung|Grund): /);
+    for (const o of e.r.optionen) for (const q of o.schritte) expect(["p3", "p5"]).not.toContain(q.personId);
+    expect(tauschBeide(e, { art: "besser" }, A, "r")).toBe(null);
+  });
+  it("lot 20 : la place porte déjà quelqu'un d'autre : l'Ersatz est nommé ; le collègue lui-même : l'échange est fait", async () => {
+    const st = voll(), c = zelle(st.weeks[0], 1, 2, "Person p3"), A = antrag(st, "p6"); c.gemeldet = "Person p5"; c.maId = "p5";
+    expect((await lauf(st, A)).sicht).toMatchObject({ art: "ruhig", ersatz: "Person p5", satz: "Ersatz ist gefunden: Person p5 steht schon für Person p3 im Plan. Dieser Tausch ist nicht mehr nötig." });
+    // la feuille de l'app garde la personne d'origine et inscrit l'Ersatz dans « abgerechnet » : la même réponse
+    c.gemeldet = "Person p3"; c.maId = "p3"; c.abgerechnet = "Person p5"; expect((await lauf(st, A)).sicht.ersatz).toBe("Person p5"); c.abgerechnet = "";
+    c.gemeldet = "Person p6"; c.maId = "p6"; const s = (await lauf(st, A)).sicht; expect(s.ersatz).toBe(undefined); expect(s.satz).toBe("Person p6 steht schon für Person p3 im Plan.");
+    c.gemeldet = ""; c.maId = ""; expect((await lauf(st, A)).sicht.satz).toMatch(/lässt sich nicht in den Plan eintragen\.$/);
+  });
   it("semaine pas lue, collègue inconnu : null, l'écran d'hier", async () => {
     const st = voll(); expect(await lauf({ ...st, weeks: [] }, antrag(st, "p5"))).toBe(null); expect(await lauf(st, antrag(st, "niemand"))).toBe(null);
     expect(tauschSicht({ gelesen: true, woche: [] }, { gelesen: true, woche: [] }, "x|0|0")).toBe(null);
@@ -126,5 +152,33 @@ describe("T2 · lot 16 · Schichttausch : jugé avant d'être genehmigt", () => 
     expect(tauschSicht(x(450), x(0), "a", { wer: "Person p5" }).satz).toBe("Mit Person p5 ist die Schicht besser besetzt: 7,5 Std. weniger offen.");
     expect(tauschNein({ grund: "abgerechnet", wer: "Person p4" }).satz).toBe("Die Schicht ist schon auf Person p4 abgerechnet. Dieser Tausch lässt sich nicht in den Plan eintragen.");
     expect(tauschNein(null).satz).toMatch(/^Die Schicht steht nicht mehr an ihrer Stelle im Plan\. /);
+  });
+});
+
+describe("T2 · lot 19 · wer seinen Platz verlässt, ohne gemeldete Abwesenheit", () => {
+  it("Präsenz „abwesend“ : la même réponse que l'absence de ce jour ; le motif n'entre pas", async () => {
+    const st = voll(), q = ereignisseAus("praesenz_fehlt", { datum: MI, name: "Person p3", grund: "geheim" });
+    expect(q.fall).toBe("Person p3 fehlt"); expect(JSON.stringify(q)).not.toMatch(/geheim/); expect(ereignisseAus("praesenz_fehlt", { name: "Person p3" })).toBe(null);
+    const e = await folgenRechnen(q.ereignisse, { standVon: () => st, jetzt: J }), s = await folgenRechnen([{ art: "ausfall", personId: "p3", von: MI, bis: MI }], { standVon: () => st, jetzt: J });
+    expect(folgenSicht(e.r).satz).toBe(folgenSicht(s.r).satz);
+  });
+  it("la feuille apprend qui laisse la place, le bon jour, et rien quand le nom ou la semaine manquent", async () => {
+    const st = voll(), e = await folgenRechnen([{ art: "ausfall", personId: "p3", von: MI, bis: MI }], { standVon: () => st, jetzt: J }), id = `${st.weeks[0].tag}|1|2`, g = { schichten: [{ id }] };
+    expect(mitAusfall(g, e.r, namenAus(st), st.weeks).faelltAus).toEqual([{ name: "Person p3", id: "p3", von: MI, bis: MI }]);
+    expect(mitAusfall(g, e.r, () => "", st.weeks)).toBe(g); expect(mitAusfall(g, e.r, namenAus(st), [])).toBe(g); expect(mitAusfall(g, null, namenAus(st), st.weeks)).toBe(g);
+  });
+});
+
+describe("T2 · lot 20 · l'état d'aujourd'hui", () => {
+  const w = (tag, x) => ({ tag, monday: `2026-12-${tag}`, x }), alt = { weeks: [w("14", "alt"), w("21", "alt")], sd: 1, antraege: ["alt"], fuhrpark: 7 }, AS = { appStand: () => alt };
+  it("hors du Wochenplan : les semaines relues remplacent celles de la dernière visite, une seule lecture pour toutes les lignes", async () => {
+    frischVergessen(); let n = 0, t = 0; const laden = async () => { n += 1; return { weeks: [w("21", "neu"), w("28", "neu")], antraege: ["neu"], sd: null }; }, o = { imPlan: () => false, uhr: () => t };
+    const [a, b] = await Promise.all([standHeute(AS, laden, o), standHeute(AS, laden, o)]);
+    expect(a).toEqual({ weeks: [w("14", "alt"), w("21", "neu"), w("28", "neu")], sd: 1, antraege: ["neu"], fuhrpark: 7 }); expect(b).toEqual(a); expect(n).toBe(1);
+    t = 21000; await standHeute(AS, laden, o); expect(n).toBe(2); frischVergessen(); await standHeute(AS, laden, o); expect(n).toBe(3);
+  });
+  it("sur le Wochenplan : son état vivant, sans lecture ; lecture tombée : l'état d'avant", async () => {
+    frischVergessen(); expect(await standHeute(AS, () => { throw new Error("nein"); }, { imPlan: () => true })).toBe(alt);
+    expect(await standHeute(AS, async () => { throw new Error("aus"); }, { imPlan: () => false })).toBe(alt); frischVergessen();
   });
 });

@@ -28,7 +28,7 @@ export function nachGeste({ istDa, dann, bleibt = () => true, bis = 90000, takt 
 export function _ketteHalt() { LAUF += 1; }
 
 /** Où se trouve le bouton du geste, par geste : la rangée de l'écran et son bouton. */
-const REIHE = { urlaub: [".antrag-btns", "button.ok"], krank: [".antrag-btns", "button.ok"], bestaetigung: [".ub-erf", "button.bst-nein.solid"] };
+const REIHE = { tausch: [".kf-item", '[data-geste="antrag-genehmigen"]'], urlaub: [".antrag-btns", "button.ok"], krank: [".antrag-btns", "button.ok"], bestaetigung: [".ub-erf", "button.bst-nein.solid"] };
 /** @returns { knopf } prêt | { gesperrt: phrase } la rangée est là, son bouton est éteint (ou parti) : la chaîne ne part pas | null pas de rangée ici */
 export function gesteStelle(el, geste) {
   const [r, b] = REIHE[geste] || []; if (!r) return null;
@@ -52,6 +52,23 @@ export function alleAbgelehnt(status, einsaetze) {
 export function antragGenehmigt(stand, id) {
   const l = stand && Array.isArray(stand.antraege) ? stand.antraege : [];
   return id != null && l.some((a) => a && String(a.id) === String(id) && String(a.status) === "genehmigt");
+}
+/** Le jour d'une Schicht (« semaine|bloc|jour »), « JJJJ-MM-TT » à Berlin ; "" si la semaine manque. PUR. */
+export function tagDerSchicht(id, weeks = []) {
+  const [, tag, d] = /^(.+)\|\d+\|([0-6])$/.exec(String(id || "")) || [], w = tag && weeks.find((x) => x && String(x.tag) === tag), t = w ? new Date(w.monday).getTime() + Number(d) * 864e5 : NaN;
+  return Number.isFinite(t) ? new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(t)) : "";
+}
+/** Quelqu'un laisse sa place sans absence enregistrée (il a refusé, il n'est pas venu, la nouvelle heure ne lui va pas) : la feuille doit savoir QUI, sinon elle ne trouve pas la place
+ *  (vu au banc le 24.12.2026). Le moteur le dit, Schicht par Schicht (`schichten[].verloren`). Nom ou semaine inconnus : rien n'est ajouté. PUR. */
+export function mitAusfall(g, r, nameVon, weeks = []) {
+  if (!g || !Array.isArray(g.schichten)) return g;
+  const aus = [];
+  for (const s of g.schichten) {
+    const iso = tagDerSchicht(s && s.id, weeks); if (!iso) continue;
+    const x = (Array.isArray(r && r.schichten) ? r.schichten : []).find((y) => y && y.schichtId === s.id);
+    for (const id of (x && x.verloren) || []) { const name = nameVon(id); if (name && !aus.some((a) => a.name === name && a.von === iso)) aus.push({ name, id: String(id).startsWith("name:") ? "" : String(id), von: iso, bis: iso }); }
+  }
+  return aus.length ? { ...g, faelltAus: [...(g.faelltAus || []), ...aus] } : g;
 }
 /** Le message de la feuille, une fois le geste fait : « Zuerst die Abwesenheit eintragen » n'est plus à faire, la chaîne vient de l'inscrire. */
 export function ohneAbwesenheitSchritt(g) {

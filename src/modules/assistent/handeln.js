@@ -40,7 +40,7 @@
 //     quand l'hôte offre cette porte. Rien ne part sans le oui.
 // ============================================================
 import { readFromKarte, schalterAn } from "../../data/backendFlag.js";
-import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND } from "../../lib/assistent/auftraege.js"; import { gefallenerSchritt, laufOffen } from "../../lib/assistent/auftragLauf.js";
+import { STUFE, auftragNeu, auftragMerken, auftragSetzen, STAND, ENTWURF_PRAEFIX } from "../../lib/assistent/auftraege.js"; import { gefallenerSchritt, laufOffen } from "../../lib/assistent/auftragLauf.js";
 import { anzeigeTag } from "../../lib/dates.js"; import { arbzgRegelungAn } from "./arbzgRegelung.js";   // HOTFIX 13.11 : la Arbeitszeitregelung
 
 export const HANDELN_SCHALTER = "josan.handeln";
@@ -50,7 +50,7 @@ export const ANTRAG_TUER = "antragVorbereiten";
 export const ZWILLING_TUER = "zwillingVorschau";
 export const KETTE_TUER = "ketteStarten";
 /** Le préfixe des brouillons au livre des ordres (`entwurfMerken`). */
-export const ENTWURF_PRAEFIX = "Entwurf: ";
+export { ENTWURF_PRAEFIX };
 /** Les phrases du Zwilling dans le brouillon (règle S74 : le nombre voyage à côté). */
 export const ZWILLING_TEXT = Object.freeze({
   ALT: "Zwilling: nicht simuliert (die Simulation gibt es noch nicht).",
@@ -114,7 +114,7 @@ export async function handelnBefehl(befehl, { tueren = null, karte = null } = {}
     } else if (arbzgRegelungAn(t.arbzgSchalter || null)) {   // HOTFIX 13.11 : Arbeitszeitregelung AUS → aucune ligne ArbZG
       pruefungen.push({ art: "arbzg", stand: PRUEFUNG.OFFEN, text: "Arbeitszeitgesetz: hier nicht geprüft (die ArbZG-Tür ist aus)." });
     }
-    if (typeof t.planVorab === "function") { const v = await Promise.resolve().then(() => t.planVorab(a)).catch(() => null); if (v && v.ok === false && v.refus && txt(v.refus.text)) pruefungen.push({ art: "plan", stand: PRUEFUNG.VERWEIGERT, text: txt(v.refus.text) }); } if (!txt(a.person)) { /* sans nom, rien à simuler : la carte dit seulement qu'il manque un nom */ } else if (typeof t[ZWILLING_TUER] === "function") {   // SMART-FIN-1121 lot 3 : le refus du plan avant le oui (porte offerte sous josan:plan_vorab_1121) — sur UNE ligne, les registres de liens comptent les lignes
+    if (typeof t.planVorab === "function") { const v = await Promise.resolve().then(() => t.planVorab(a)).catch(() => null); if (v && v.ok === false && v.refus && txt(v.refus.text)) pruefungen.push({ art: "plan", stand: PRUEFUNG.VERWEIGERT, text: /[.!?]$/u.test(txt(v.refus.text)) ? txt(v.refus.text) : `Nicht möglich, wegen: ${txt(v.refus.text)}` }); if (v && v.ok && v.neueZeile) { zeilen = [...zeilen.filter(([k]) => k !== "Funktion"), ["Funktion", txt(v.funktion)], ["Platz", "eine neue Zeile in der Schicht"]]; } } if (!txt(a.person) || pruefungen.some((x) => x.art === "plan")) { /* der Plan lehnt schon ab : dann gibt es nichts zu simulieren (S5 24.12) ;  sans nom, rien à simuler : la carte dit seulement qu'il manque un nom */ } else if (typeof t[ZWILLING_TUER] === "function") {   // SMART-FIN-1121 lot 3 : le refus du plan avant le oui (porte offerte sous josan:plan_vorab_1121) — sur UNE ligne, les registres de liens comptent les lignes
       const z = await Promise.resolve().then(() => t[ZWILLING_TUER](a)).catch(() => null);
       pruefungen.push(zwillingPruefung(z));
     } else {

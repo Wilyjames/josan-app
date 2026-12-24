@@ -6,7 +6,7 @@ import { wirtschaftBild } from "../../../../../modules/planspiel1215/host/wirtsc
 import { jahre } from "./welt-wirtschaft.js";
 const chefin = { drole: "chefin", person: { name: "Muster Chefin" } };
 const frag = (t, w = welt(), k = chefin) => fragenStellen(t, k, w);
-const text = (e) => [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n");
+const text = (e) => (e.refus ? e.refus.text : [e.antwort.kopf, ...e.antwort.zeilen.map((z) => z.text), e.antwort.grenze || ""].join("\n"));
 /** Die Welt mit einer anderen Quelle. */
 const mit = (name, wert) => { const w = welt(), alt = w.fragen; return { ...w, fragen: new Proxy({}, { get: (_, k) => (String(k).split("|")[0] === name ? { wert, stand: "2026-12-16T09:59:50Z" } : alt[k]) }) }; };
 
@@ -14,7 +14,7 @@ describe("S1-FRAGEN · Wirtschaft", () => {
   it("wi-f1: Marge einer Baustelle, einer A-Nummer, der ganzen Firma", () => {
     const e = frag("Wie ist die Marge von Gleis Beispiel?"); expect(e.antwort.kopf).toBe("Gleis Beispiel macht 1.000,00 € Minus, -12,5 % vom Erlös."); expect(text(e)).toContain("Kosten: 9.000,00 €");
     expect(text(frag("Wie ist die Marge von A-9001?"))).toContain("Bahnhof Muster macht 4.000,00 € Plus, 40 % vom Erlös.");
-    expect(frag("Wie ist die Marge eines Auftrags?").antwort.kopf).toBe("1 Baustelle macht Minus, bei 2 von 3 ist die Marge bekannt.");
+    expect(frag("Wie ist die Marge eines Auftrags?").antwort.kopf).toBe("1 Baustelle macht Minus: Gleis Beispiel mit 1.000,00 €. Bei 2 von 3 ist die Marge bekannt.");
   });
   it("wi-f1: ohne hinterlegte Summe der Arbeit keine Marge, und das wird gesagt", () => {
     const J = jahre(); J[0].zeilen[1].arbeitFehlt = true;
@@ -23,7 +23,7 @@ describe("S1-FRAGEN · Wirtschaft", () => {
     expect(e.antwort.kopf).toBe("Gleis Beispiel: Die Marge lässt sich noch nicht sagen, es fehlen Angaben."); expect(e.antwort.grenze).toContain("Arbeitskosten 2026 nicht hinterlegt"); expect(text(e)).not.toMatch(/Minus|Plus/);
   });
   it("wi-f1: ein Profil ohne Beträge bekommt keine", () => {
-    const e = frag("Wie ist die Marge von Gleis Beispiel?", mit("wirtschaftBild", { verborgen: true, hinweis: "" })); expect(e.antwort.gemessen).toBe(false); expect(text(e)).not.toContain("€");
+    const e = frag("Wie ist die Marge von Gleis Beispiel?", mit("wirtschaftBild", { verborgen: true, hinweis: "" })); expect(e.refus.code).toBe("kein_recht"); expect(e.refus.nur).toEqual(["master"]); expect(text(e)).not.toContain("€");
   });
   it("wi-f2: woher das Minus kommt ; Arbeit nur in der Summe ; verglichen mit demselben Kunden, wie der Schirm", () => {
     const e = frag("Warum verdienen wir auf Gleis Beispiel so wenig?"); expect(e.antwort.kopf).toContain("Am meisten zieht Kraftstoff nach unten: 2.000,00 €"); expect(text(e)).not.toMatch(/Lohn:/); expect(e.antwort.grenze).toContain("nur in der Summe");

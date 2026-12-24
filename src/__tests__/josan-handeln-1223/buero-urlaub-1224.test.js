@@ -147,3 +147,30 @@ it("ein Name ist kein Tag und kein Monat : Morgental, Anna Freitag, Mai", async 
   expect(zeitImSatz("Trag Anna Freitag von heute bis Sonntag krank ein", w, JETZT)).toEqual({ von: "2026-12-24", bis: "2026-12-27" }); expect(zeitImSatz("Trag Anna Freitag ab Freitag krank ein", w, JETZT)).toMatchObject({ von: "2026-12-25" });
   expect(zeitImSatz("Trag Kim Mai Urlaub ein", w, JETZT)).toBeNull(); expect(ohneNamen("Trag Anna Freitag ab Freitag krank ein", [leute[1]])).toBe("Trag ab Freitag krank ein");
 });
+
+// Regel des Nutzers, 24.12. : Wily führt eine Genehmigung nur aus, wenn die Person, die entscheiden darf, sie entschieden hat.
+it("Genehmigung : erst das « Ja » der Person mit dem Recht ; die Karte sagt es, vorher ist nichts genehmigt", async () => {
+  for (const satz of ["Genehmige den Urlaub von Max Muster vom 04.01. bis 08.01.", "Bereite die Genehmigung eines Urlaubs von Max Muster vor"]) {
+    await sSet("state:antraege", ANTRAEGE()); gebucht.length = 0; const b = await sag(satz);
+    expect(texte(b)).toContain("Du entscheidest: Mit „Ja“ genehmigst du den Urlaub."); expect(antrag("u1").status).toBe("eingereicht"); expect(gebucht).toEqual([]);
+    expect((await ja(b)).ok).not.toBe(false); expect(antrag("u1").status).toBe("genehmigt");
+  }
+  const vorher = MEM["state:antraege"].length, n = await sag("Trag für Stefan Muster Urlaub ein, vom 15.02. bis 16.02.");
+  expect(texte(n)).toContain("Mit „Ja“ ist der Urlaub eingetragen und genehmigt."); expect(texte(n)).toContain("eintragen und genehmigen"); expect(MEM["state:antraege"].length).toBe(vorher);
+});
+it("Genehmigung : ohne das Recht wird nichts genehmigt, nur weitergegeben, und kein Antrag genannt", async () => {
+  for (const drole of ["lnb", "kraftstoff", "material"]) for (const satz of ["Genehmige den Urlaub von Max Muster", "Bereite die Genehmigung eines Urlaubs vor", "Trag für Max Muster Urlaub ein, vom 15.02. bis 16.02."]) {
+    const b = await sag(satz, P(drole, "Ohne Recht")), t = texte(b); expect(t).not.toContain("Du entscheidest"); expect(t).not.toContain("abwesenheitEntscheiden"); expect(t).not.toContain("abwesenheitEintragen");
+    if (/^Bereite/.test(satz)) expect(t).not.toMatch(/Max Muster|Offen|04\.01/);
+    expect(MEM["state:antraege"].filter((a) => a.typ === "urlaub" && a.status === "genehmigt").map((a) => a.id)).toEqual(["u4"]);
+  }
+});
+
+it("Z0, Prüfung 24.12. : wer nur einspringt, wird nicht krank gemeldet", async () => {
+  const E = P("einsatzleiter", "Emil Leitung");
+  for (const s of ["Max Muster raus morgen, er ist krank, nimm Erika Beispiel dafür", "Max Muster ist morgen krank, Erika Beispiel springt ein", "Max Muster ist morgen krank, dafür Erika Beispiel", "Melde Max Muster morgen krank und setz Erika Beispiel ein"]) {
+    const b = await sag(s, E); if (!b || !b.buero || !b.auftrag) continue; expect(b.auftrag.schritte[0].args.faelle.map((f) => f.name), s).toEqual(["Max Muster"]); expect(texte(b), s).toContain("Erika Beispiel ist damit noch nicht als Ersatz geplant.");
+  }
+  const erste = await sag("Max Muster raus morgen, er ist krank, nimm Erika Beispiel dafür", E); expect(erste.auftrag.schritte[0].args).toMatchObject({ typ: "krank", ab: "2026-12-25" });
+  const zwei = await sag("Melde Max Muster und Erika Beispiel morgen krank", E); expect(zwei.auftrag.schritte[0].args.faelle.map((f) => f.name).sort()).toEqual(["Erika Beispiel", "Max Muster"]);
+});

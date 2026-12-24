@@ -203,7 +203,7 @@ function schonGelesenVon(liste, wer, rolle) {
     && (clean(e.rolle) || null) === (rolle || null));
 }
 
-const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-21 · K23.7 — la porte qui se souvient ; son corps est en FIN DE FICHIER, et cet ajout tient sur la ligne existante : aucun numéro de ce fichier ne bouge */
+const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   mitRueckweg: (a) => rueckweg.mitRueckweg(a), zurueckstellen: (a) => rueckweg.zurueckstellen(a),   /* JUMEAU-2 24.12 : rueckweg1224.js */   /* GF-21 · K23.7 — la porte qui se souvient ; son corps est en FIN DE FICHIER, et cet ajout tient sur la ligne existante : aucun numéro de ce fichier ne bouge */
   // ------------------------------------------------------------
   //  05.09.2026 (09 h 05) · ORDRE DE PROPRIETAIRE — « les Berichte reçus ne
   //  peuvent être lus QUE PAR CEUX QUI ONT LE DROIT DE LIRE LES BERICHTE ».
@@ -1991,7 +1991,7 @@ const kv = {   async faktenGesehen(a) { return faktenGesehenLauf(a); },   /* GF-
 // ============================================================
 //  Façade (miroir tables best-effort plus tard, comme les autres modules)
 // ============================================================
-const _koordinationRepositoryRoh = {   async faktenGesehen(a) { return kv.faktenGesehen(a); },   /* GF-21 · K23.7 : ce que le digest a VU, et la tâche qui naît de la répétition */
+const _koordinationRepositoryRoh = {   async faktenGesehen(a) { return kv.faktenGesehen(a); },   async mitRueckweg(a) { return kv.mitRueckweg(a); }, async mitRueckwegZiel(a) { return kv.mitRueckweg(a); }, async zurueckstellen(a) { return kv.zurueckstellen(a); }, async zielZurueckstellen(a) { return kv.zurueckstellen(a); },   /* JUMEAU-2 24.12 */   /* GF-21 · K23.7 : ce que le digest a VU, et la tâche qui naît de la répétition */
   // 05.09.2026 — la lecture porte désormais QUI lit (voir `kv.uebersicht`) :
   // sans argument elle rend tout, comme hier ; avec un `drole`, elle applique
   // le droit `berichte_lesen` aux rapports remontés.
@@ -2058,7 +2058,7 @@ export const koordinationRepository = seriellesRepository(KOORD_KEY, _koordinati
     // garder la porte — un Teamleiter à qui la GF ouvre les rapports doit
     // pouvoir les marquer lus sans qu'on lui demande d'écrire ailleurs. La
     // même serrure vaut pour le complément déposé après coup.
-    je: { zielSpeichern: "ziele", zielLoeschen: "ziele",
+    je: { zielSpeichern: "ziele", zielLoeschen: "ziele", mitRueckwegZiel: "ziele", zielZurueckstellen: "ziele",
       berichtAlsGelesen: "berichte_lesen", berichtAnlageNachreichen: "berichte_lesen" },
     // `berichtGelesen` reste sans garde propre : elle DÉLÈGUE à
     // `berichtAlsGelesen`, qui juge le droit deux fois — à la porte et dans
@@ -2255,3 +2255,6 @@ async function sammelGesehen({ fakten, tag, ungelesen }) {
   queryClient.invalidateQueries({ queryKey: ["koordination"] });
   return { neueAufgaben, geschlossen: zu ? zu.id : null };
 }
+// JUMEAU-2 (24.12.2026) — Rückgängig : la porte de retour de tout ce magasin, corps dans rueckweg1224.js.
+import { rueckTueren } from "./rueckweg1224.js";
+const rueckweg = rueckTueren({ kv, jetzt, spure, ziehZurueck, lesen: async () => norm(await sGet(KOORD_KEY, null)), schreiben: (S) => sSet(KOORD_KEY, S), danach: () => { queryClient.invalidateQueries({ queryKey: ["koordination"] }); } });

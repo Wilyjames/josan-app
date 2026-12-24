@@ -337,6 +337,7 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
     const erlaubt = new Set([
       "modules/ln/components/LnwTab.jsx",
       "lib/assistent/wissen/fragen/leser/smart.js",   // 24.12 (Z0, « Was lief beim letzten Mal schief? ») : Wily lit et cite les leçons, comme verbunden.js ; aucune porte, aucune écriture
+      "lib/assistent/wissen/fragen/leser/neben1224.js",   // 24.12 (S1, train 38) : Wily compte et cite les leçons (`lehreStand`) ; lecture seule
       "modules/unterkunft/components/UnterkunftEntscheidung.jsx",
       "modules/material/components/MaterialVorschlaege.jsx",
       // 02.10.2026 · Wortlaut 345 : le semis de démonstration écrit des leçons
@@ -402,6 +403,8 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // d'une leçon ; `lesen.js` lit par `lehrenRepository.liste()` et corrige par les DEUX portes du domaine `erfahrung` qui existent (clore, rouvrir, avec motif).
       // Aucune porte de plan, de paie ou de droits ; conditions vérifiées juste dessous.
       "lib/gedaechtnisEins1224/eins.js", "lib/gedaechtnisEins1224/lesen.js",
+      // 24.12.2026 · MAQUETTE (clé josan:wily_plattform_1224, éteinte) : « Heute » de la plateforme prend les MÊMES trois noms que HeuteListe.jsx, sans le dépôt ; vérifié plus bas.
+      "modules/wilyPlattform1224/daten/tag.js",
     ]);
     const einsQ = (n) => readFileSync(join(SRC, "lib", "gedaechtnisEins1224", n), "utf8");
     expect([...einsQ("eins.js").matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)), "la liste unique ne prend que la forme pure d'une leçon")
@@ -415,6 +418,10 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
     expect([...heute.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)), "« Heute » n'a que les fonctions pures de la Lage et le nom de son cache")
       .toEqual(["lektionenFuerLage", "baustellenDerWoche", "LEHREN_QK"]);
     expect(heute).not.toMatch(/lehrenRepository/);
+    const wilyTag = readFileSync(join(SRC, "modules", "wilyPlattform1224", "daten", "tag.js"), "utf8");
+    expect([...wilyTag.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)].flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean)).sort(), "« Heute » de Wily : les mêmes fonctions pures, rien de plus")
+      .toEqual(["LEHREN_QK", "baustellenDerWoche", "lektionenFuerLage"]);
+    expect(wilyTag).not.toMatch(/lehrenRepository|darfEingeplantWerden|writeWeek/);
     const lehreAntwort = readFileSync(join(SRC, "modules", "planenSmart", "planung", "LehreAntwort.jsx"), "utf8");
     expect(lehreAntwort).not.toMatch(/onUebernehmen|setP\(|darfEingeplantWerden|lehrenRepository/);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);

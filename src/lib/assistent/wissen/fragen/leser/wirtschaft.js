@@ -3,12 +3,14 @@
 import { defizitAnalyse, kostenZuordnungListe, kostenInventar, kostenPositionLabel, kostenQuelleLabel, periodenFenster, satzBasisImFenster } from "../../../../../modules/statistik/logic.js";
 import { unterkunftBelegungenAufloesen } from "../../../../../modules/statistik/sammler.js";
 import { KAT_LABEL } from "../../../../../modules/statistik/kostenKategorien.js";
+import { BUERO_PROFILE } from "../../szenario.js";
+import { rechtOderListe1219 } from "../../../../rollenRecht1219.js";
 import { reiheMessen } from "../../../anomalien.js";
 import { bilanzZeitraeume, bilanzDerWoche } from "../../../../smart/bilanzWoche.js";
 import { entscheidungen, ZWILLING_GESCHUETZT } from "../../../../entscheidungen.js";
 import { GESCHUETZT } from "../../../../../modules/zwillingZustand/zustand.js";
-import { allEinsaetze } from "../../../../woche.js";
-import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen, sehenKann } from "../werkzeug.js";
+import { allEinsaetze } from "../../../../woche.js"; import { flachWorte } from "../../../themaWahl1224.js";
+import { satz, zahlWort, zeitraum, schichtenIn, wochenIn, inZeit, istOrt, monatWort, datum, txt, liste, einmal, zahl, euro, stunden, spanne, rueckfrage, nichtGelesen, sehenKann } from "../werkzeug.js";
 
 const RENTAB = { view: "rentab" }, KOSTEN = { view: "statkosten" }, ZUORD = { view: "statzuord" }, MONAT = { view: "monat" }, LAGE = { view: "lage" };
 const klein = (s) => txt(s).toLowerCase();
@@ -35,7 +37,10 @@ const margeWort = (k) => (k.status && k.status.marge != null ? `, ${prozent(k.st
 const basisWort = (k) => (k.erloes && k.erloes.basis === "fakturiert" ? "Rechnungen gestellt" : "Geld eingegangen");
 /** Warum es keine Marge gibt, in den Worten des Bildschirms. */
 const luecken = (k) => liste(((k.urteil || {}).vollstaendigkeit || {}).luecken).map((l) => txt(l.text)).filter(Boolean);
-export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; return b.verborgen ? { gemessen: false, recht: true, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB } : null; }
+/** Wer Umsatz und Marge sieht : dieselbe Tür wie der Schirm (planspiel1215/host/wirtschaftGeld1222.js). `nur` macht daraus eine Absage, die weiterfragen kann. */
+const GELD_SICHT = ["chefin", "master"];
+export function verborgen(x, was = "Marge") { const b = x.q.wirtschaftBild; if (!b.verborgen) return null; const nur = BUERO_PROFILE.filter((p) => p !== x.drole && rechtOderListe1219("sonder.gewinn_sehen", p, GELD_SICHT));
+  return { gemessen: false, recht: true, nur, kopf: `${was}: für dein Profil verborgen.`, zeilen: [], grenze: b.hinweis || "Beträge sind für dein Profil verborgen.", ziel: RENTAB }; }
 function margeKopf(k) {
   if (k.erloesFehlt) return `${k.titel}: Es gibt Kosten, aber noch keinen Erlös. Eine Marge gibt es deshalb nicht.`;
   if (k.ergebnis == null) return `${k.titel}: Die Marge lässt sich noch nicht sagen, es fehlen Angaben.`;
@@ -56,7 +61,7 @@ function margeListe(x, alle) {
     const proz = /marge/i.test(x.f.roh) && da.every((k) => k.status && k.status.marge != null), wert = (k) => (proz ? k.status.marge : k.ergebnis), l = [...da].sort((a, b) => (x.f.wenig ? wert(a) - wert(b) : wert(b) - wert(a)));
     return satz(`${proz ? (x.f.wenig ? "Die niedrigste Marge" : "Die höchste Marge") : x.f.wenig ? "Am wenigsten" : "Am meisten"}: ${margeKopf(l[0])}`, l.slice(1).map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben, sie zählen nicht mit.` : ""}`.trim() });
   }
-  return satz(`${minus ? `${zahlWort(minus, "Baustelle macht", "Baustellen machen")} Minus` : "Keine Baustelle macht Minus"}, bei ${da.length} von ${alle.length} ist die Marge bekannt.`,
+  return satz(`${minus ? `${zahlWort(minus, "Baustelle macht", "Baustellen machen")} Minus${minus > 1 ? ", am meisten" : ":"} ${da[0].titel} mit ${euro(-da[0].ergebnis)}` : "Keine Baustelle macht Minus"}. Bei ${da.length} von ${alle.length} ist die Marge bekannt.`,
     da.map((k) => ({ text: margeKopf(k), ziel: RENTAB })), { ziel: RENTAB, grenze: `${jahreWort(x)}${offen ? ` Bei ${offen} fehlen Angaben.` : ""} Nenne eine Baustelle oder A-Nummer für die Einzelheiten.`.trim() });
 }
 
@@ -163,6 +168,8 @@ export const WIRTSCHAFT = {
       const z = zeitraum(x.f, "monat");
       if (!wochenIn(x, z).length) return satz(`${z.wort}: Dafür gibt es noch keinen Wochenplan.`, [], { ziel: MONAT });
       const l = schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && (!x.f.auftrag || klein(e.anr) === klein(x.f.auftrag)) && (!x.f.kunde || klein(e.kunde) === klein(x.f.kunde)));
+      const satzWort = ` ${flachWorte(x.f.roh || x.f.text)} `, ZK = einmal(schichtenIn(x, z).map((e) => txt(e.kunde)).filter((k) => k && satzWort.includes(` ${flachWorte(k)} `)));
+      if (ZK.length > 1) { const S = ZK.map((k) => ({ k, h: schichtenIn(x, z).filter((e) => e.wirk && e.wirk.zaehlt && istOrt(x, e.baustelle) && txt(e.kunde) === k).reduce((s, e) => s + (Number(e.net) || 0), 0) })).sort((a, b) => b.h - a.h); return satz(`${z.wort}: ${S.map((e) => `${e.k} ${stunden(e.h)}`).join(", ")}.`, [], { ziel: MONAT, grenze: `Das sind die Stunden aus dem Wochenplan, Pausen abgezogen${z.bis > x.heute ? ", geplante Schichten zählen mit" : ""}.` }); }   // S1 24.12 : zwei Kunden nebeneinander
       const wer = x.f.kunde || x.f.auftrag || x.f.baustelle, min = (xs) => xs.reduce((s, e) => s + (Number(e.net) || 0), 0), je = (xs, von) => { const m = new Map(); for (const e of xs) { const k = von(e); m.set(k, [...(m.get(k) || []), e]); } return [...m].sort((a, b) => min(b[1]) - min(a[1])); };
       const war = l.filter((e) => e.iso <= x.heute), dann = l.filter((e) => e.iso > x.heute);
       if (!l.length) return satz(`${z.wort}: ${wer ? `Für ${wer} ist` : "Es ist"} keine Schicht im Plan.`, [], { ziel: MONAT });

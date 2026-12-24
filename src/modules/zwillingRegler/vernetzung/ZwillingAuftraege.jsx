@@ -9,7 +9,7 @@
 import { useEffect, useState } from "react"; import { linkAdresse } from "../../../lib/navigation/adresse.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js";
 import { tt } from "../../../i18n.js";
 import { ZpKarte, ZpKopf, ZpListe, ZpZeile, ZpAktion, ZpLeer, ZpFehler, ZpMeldung } from "../premium/Teile.jsx";
-import { gesteVon, gesteGrenzeText } from "../../../lib/vernetzung/gesten.js";
+import { gesteVon, gesteGrenzeText, rueckMoeglich } from "../../../lib/vernetzung/gesten.js";
 import { AUFTRAG_PORTEN, faelligeAusfuehren, jaSagen, neinSagen, rueckgaengigMachen, vorschlagAnnehmen, fehlerKlaeren, HALT_TEXT } from "../../../lib/vernetzung/ausfuehren.js"; import { zusatzGeste, vorschlagJaAn } from "../../../lib/vernetzung/pflege1223.js";   // C2-BLOCKADEN 23.12. (AUS : null)
 import { ausfuehrerAn } from "../../../lib/vernetzung/leser.js";
 import { AUFTRAG_STATUS_TEXT, uhrzeitBerlin } from "./auftragText.js";
@@ -52,7 +52,7 @@ export default function ZwillingAuftraege({ porten = AUFTRAG_PORTEN, nur = "" })
                     {mehr === "fehler" && a.darf_entscheiden !== false ? <ZpAktion disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "noch_einmal", {}, porten), "Ausgeführt.")}>{tt("Noch einmal")}</ZpAktion> : null}
                     {mehr === "fehler" && a.darf_entscheiden !== false ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => fehlerKlaeren(a, "verwerfen", {}, porten), "Verworfen.")}>{tt("Verwerfen")}</ZpAktion> : null}
                     {(["vorschlag", "wartet_ja", "einspruch_frist"].includes(a.status) || (a.status === "faellig" && halt.includes(a.id))) && a.darf_entscheiden !== false ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => neinSagen(a, "", porten), a.status === "einspruch_frist" ? "Einspruch eingelegt." : "Verworfen.")}>{tt(a.status === "einspruch_frist" ? "Einspruch" : a.status === "vorschlag" ? "Verwerfen" : "Nein")}</ZpAktion> : null}
-                    {a.status === "ausgefuehrt" && g && g.rueckgaengig && !(a.ergebnis && a.ergebnis.geklaert) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
+                    {a.status === "ausgefuehrt" && rueckMoeglich(g, a) && !(a.ergebnis && a.ergebnis.geklaert) ? <ZpAktion art="sek" disabled={laeuft} onClick={() => tun(() => rueckgaengigMachen(a, {}, porten), "Rückgängig gemacht.")}>{tt("Rückgängig")}</ZpAktion> : null}
                   </>
                 )} />
             );

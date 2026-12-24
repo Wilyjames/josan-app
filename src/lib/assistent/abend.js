@@ -20,7 +20,7 @@
 //  compte rendu de ce soir. Sans heure lisible sur une ligne, elle n'entre
 //  dans aucun des trois temps, et le compte rendu le dit.
 // ============================================================
-import { STAND, istSolde } from "./auftraege.js"; import { zahlenUngewiss } from "../planUngelesen.js";
+import { STAND, istSolde, schonAlsAuftrag } from "./auftraege.js"; import { zahlenUngewiss } from "../planUngelesen.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -55,8 +55,8 @@ export function abendBericht(auftraege, tag = null, { jetzt = null } = {}) {
   const gelesen = Array.isArray(auftraege);
   const liste = gelesen ? auftraege.filter((a) => a && typeof a === "object") : [];
 
-  // ① CE QUI A ÉTÉ FAIT AUJOURD'HUI : soldé, et soldé CE JOUR-CI.
-  const getan = liste.filter((a) => istSolde(a.stand) && tagVon(a.geaendert || a.zeit) === heute);
+  // ① CE QUI A ÉTÉ FAIT AUJOURD'HUI : soldé, et soldé CE JOUR-CI. 24.12. : un « Ja » compte une fois (l'ordre, pas aussi son brouillon), un ordre retiré n'est plus fait.
+  const doppelt = schonAlsAuftrag(liste), getan = liste.filter((a) => istSolde(a.stand) && a.zurueck !== true && !doppelt(a) && tagVon(a.geaendert || a.zeit) === heute);
   // ② CE QUI RESTE : ouvert, quelle que soit sa date.
   const bleibt = liste.filter((a) => txt(a.stand) === STAND.OFFEN);
   // ③ CE QUI ATTEND DEMAIN : les faits de la journée dont l'échéance tombe

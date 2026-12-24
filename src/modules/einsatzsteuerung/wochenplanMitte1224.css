@@ -2,41 +2,41 @@
    sont des lignes pleine largeur d'une même carte : le nom à gauche, la valeur, l'action à droite ; un trait entre deux. Plus de demi-boîtes vides,
    plus de pastilles, plus de notes jaunes dans l'assistant. L'ordre ne change pas. */
 @media screen and (min-width: 641px) {
-  .dispo-plan.dispo-plan > .geld-banner.reihe:not(.gb-fokus, [style*="dashed"]) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; margin: 0 0 8px; padding: 8px 16px 8px 13.5rem; border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; font-size: .875rem; line-height: 1.3125rem; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe:not(.gb-fokus, [style*="dashed"]) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; margin: 0 0 8px; padding: 8px 16px 8px 13.5rem; border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; font-size: var(--fs-md); line-height: 1.3125rem; }
   .dispo-plan.dispo-plan > .geld-banner.reihe:not(.gb-fokus, [style*="dashed"]):has(+ .geld-banner.reihe) { margin-bottom: 0; border-bottom: 0; border-end-start-radius: 0; border-end-end-radius: 0; }
   .dispo-plan.dispo-plan > .geld-banner.reihe + .geld-banner.reihe:not(.gb-fokus, [style*="dashed"]) { border-start-start-radius: 0; border-start-end-radius: 0; }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > b:first-child { flex: 0 0 11.5rem; width: auto; margin: 0 0 0 -12.5rem; font-size: .875rem; line-height: 1.3125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .fns { font-size: .875rem; line-height: 1.3125rem; font-weight: 450; }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .wchip { padding: 0; border: 0; background: none !important; box-shadow: none; font-size: .78125rem; line-height: 1.125rem; font-weight: 450; color: var(--tx-muted); }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > b:first-child { flex: 0 0 11.5rem; width: auto; margin: 0 0 0 -12.5rem; font-size: var(--fs-md); line-height: 1.3125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .fns { font-size: var(--fs-md); line-height: 1.3125rem; font-weight: 450; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .wchip { padding: 0; border: 0; background: none !important; box-shadow: none; font-size: var(--fs-sm); line-height: 1.125rem; font-weight: 450; color: var(--tx-muted); }
   .dispo-plan.dispo-plan > .geld-banner.reihe > .wchip.amber { font-weight: 600; color: var(--st-warn); }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .hk-wrap .hk-knopf { min-height: 36px; font-size: .78125rem; line-height: 1.125rem; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .hk-wrap .hk-knopf { min-height: 36px; font-size: var(--fs-sm); line-height: 1.125rem; }
   /* les écarts de la Planungsqualität : des mots colorés, pas des cadres */
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .linkbtn { min-height: 36px; margin: 0; padding: 0 !important; border: 0 !important; background: none; box-shadow: none; font-size: .875rem; line-height: 1.3125rem; font-weight: 600; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .linkbtn { min-height: 36px; margin: 0; padding: 0 !important; border: 0 !important; background: none; box-shadow: none; font-size: var(--fs-md); line-height: 1.3125rem; font-weight: 600; }
   .dispo-plan.dispo-plan > .geld-banner.reihe > .linkbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
   /* l'action de la ligne : à droite, un bouton de contour */
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .linkbtn:is(:last-child:not([style]), [data-anker="barem.feinjustierung"]) { margin-inline-start: auto; min-height: 36px; padding: 0 14px !important; border: 1px solid var(--linie) !important; border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: .875rem; font-weight: 600; }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > [data-anker="barem.satz"] { font-size: .78125rem; line-height: 1.125rem; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .linkbtn:is(:last-child:not([style]), [data-anker="barem.feinjustierung"]) { margin-inline-start: auto; min-height: 36px; padding: 0 14px !important; border: 1px solid var(--linie) !important; border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: var(--fs-md); font-weight: 600; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > [data-anker="barem.satz"] { font-size: var(--fs-sm); line-height: 1.125rem; }
   .dispo-plan.dispo-plan > .geld-banner.reihe > .jw { flex: 0 1 18rem; width: auto; padding: 0; border: 0; background: none; box-shadow: none; }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .plan-uk-hinweis > summary { padding: 0; border: 0; background: none !important; font-size: .78125rem; line-height: 1.125rem; font-weight: 600; color: var(--st-warn); }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .plan-uk-hinweis > summary { padding: 0; border: 0; background: none !important; font-size: var(--fs-sm); line-height: 1.125rem; font-weight: 600; color: var(--st-warn); }
   /* ce qui manque : le texte à gauche, l'action à droite, au même bord que la valeur */
   .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken { display: grid; grid-template-columns: minmax(0, 1fr) auto; flex: 1 1 100%; gap: 2px 24px; width: auto; margin: 4px 0; padding: 10px 0 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
   .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken > * { grid-column: 1; margin: 0; }
   .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken > :is(.pa2-btn, .psg-bitte) { grid-column: 2; grid-row: 1 / span 3; align-self: start; }
   .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken .ps-luecke { padding: 0; border: 0; background: none; }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken :is(p, b, .ps-satz) { margin: 0; font-size: .875rem; line-height: 1.3125rem; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken :is(p, b, .ps-satz) { margin: 0; font-size: var(--fs-md); line-height: 1.3125rem; }
   .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken p:not(.ps-klar) { font-weight: 450; }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken .ps-wer { font-size: .78125rem; line-height: 1.125rem; font-weight: 450; color: var(--tx-muted); }
-  .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken .pa2-btn { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: .875rem; }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken .ps-wer { font-size: var(--fs-sm); line-height: 1.125rem; font-weight: 450; color: var(--tx-muted); }
+  .dispo-plan.dispo-plan > .geld-banner.reihe > .ps-luecken .pa2-btn { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: var(--fs-md); }
   /* « Tausch-Anträge » : la même ligne, le même nom à gauche */
   .dispo-plan.dispo-plan > .v2e > .v2e-karte { display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px 16px; padding: 14px 16px; border: 1px solid var(--linie-weich); border-radius: 12px; box-shadow: none; }
-  .dispo-plan.dispo-plan > .v2e > .v2e-karte > .v2e-ueber { flex: 0 0 11.5rem; font-size: .875rem; line-height: 1.3125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
-  .dispo-plan.dispo-plan > .v2e > .v2e-karte > .v2e-satz { font-size: .875rem; line-height: 1.3125rem; font-weight: 450; letter-spacing: 0; color: var(--tx-muted); }
+  .dispo-plan.dispo-plan > .v2e > .v2e-karte > .v2e-ueber { flex: 0 0 11.5rem; font-size: var(--fs-md); line-height: 1.3125rem; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tinte); }
+  .dispo-plan.dispo-plan > .v2e > .v2e-karte > .v2e-satz { font-size: var(--fs-md); line-height: 1.3125rem; font-weight: 450; letter-spacing: 0; color: var(--tx-muted); }
   /* l'assistant : des lignes, pas de blocs jaunes */
   .dispo-plan .pa2 .ps-hinweise > .ps-hinweis { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; }
   .dispo-plan .pa2 .ps-hinweise > b { padding-bottom: 8px; }
-  .dispo-plan .pa2 .ps-hinweis > summary { display: block; position: relative; min-height: 0; padding: 10px 28px 10px 0; list-style: none; font-size: .875rem; line-height: 1.3125rem; color: var(--tx-body); }
+  .dispo-plan .pa2 .ps-hinweis > summary { display: block; position: relative; min-height: 0; padding: 10px 28px 10px 0; list-style: none; font-size: var(--fs-md); line-height: 1.3125rem; color: var(--tx-body); }
   .dispo-plan .pa2 .ps-hinweis > summary b { color: var(--tinte); }
-  .dispo-plan .pa2 .pa2-vorbei > summary { display: flex; align-items: center; gap: 8px; position: relative; min-height: 44px; list-style: none; font-size: .875rem; font-weight: 600; color: var(--tx-muted); }
+  .dispo-plan .pa2 .pa2-vorbei > summary { display: flex; align-items: center; gap: 8px; position: relative; min-height: 44px; list-style: none; font-size: var(--fs-md); font-weight: 600; color: var(--tx-muted); }
   .dispo-plan .pa2 :is(.ps-hinweis, .pa2-vorbei) > summary::-webkit-details-marker { display: none; }
   .dispo-plan .pa2 :is(.ps-hinweis, .pa2-vorbei) > summary::before { content: none; }
   .dispo-plan .pa2 :is(.ps-hinweis, .pa2-vorbei) > summary::after { content: ""; position: absolute; inset-inline-end: 6px; top: 16px; width: 7px; height: 7px; border: solid var(--tx-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
@@ -44,12 +44,12 @@
   .dispo-plan .pa2 .pa2-tag-pfeil { width: 7px; height: 7px; margin: 0 6px 4px 0; border: solid var(--tx-muted); border-width: 0 1.5px 1.5px 0; font-size: 0; transform: rotate(45deg); }
   .dispo-plan .pa2 [aria-expanded="true"] > .pa2-tag-pfeil { transform: rotate(225deg); }
   .dispo-plan .pa2 .pa2-vorbei + .pa2-frei { border-top: 0; }
-  .dispo-plan .pa2 .pa2-leer { padding: 0; border: 0; background: none; font-size: .78125rem; line-height: 1.125rem; color: var(--tx-muted); }
-  .dispo-plan .pa2 .pa2-frei .pa2-was { font-size: .875rem; line-height: 1.3125rem; }
+  .dispo-plan .pa2 .pa2-leer { padding: 0; border: 0; background: none; font-size: var(--fs-sm); line-height: 1.125rem; color: var(--tx-muted); }
+  .dispo-plan .pa2 .pa2-frei .pa2-was { font-size: var(--fs-md); line-height: 1.3125rem; }
 }
 @media screen and (min-width: 1024px) {
   /* « Entfernung korrigieren » termine la ligne des distances au lieu de flotter à côté de la carte */
   .dispo-plan.dispo-plan.dispo-plan > #geo-lauf:has(+ .dist-korr > [data-anker="distanz.korrektur-auf"]) { border-inline-end: 0; border-end-end-radius: 0; padding-inline-end: 8px; margin-inline-end: -8px; }
   .dispo-plan.dispo-plan > #geo-lauf + .dist-korr:has(> [data-anker="distanz.korrektur-auf"]) { display: flex; align-items: center; margin: 0 0 8px; padding: 0 16px 0 0; border: 1px solid var(--linie-weich); border-inline-start: 0; border-radius: 0 0 12px 0; background: var(--flaeche); }
-  .dispo-plan.dispo-plan > #geo-lauf + .dist-korr > [data-anker="distanz.korrektur-auf"] { min-height: 36px; padding: 0 14px !important; border: 1px solid var(--linie) !important; border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: .875rem; font-weight: 600; }
+  .dispo-plan.dispo-plan > #geo-lauf + .dist-korr > [data-anker="distanz.korrektur-auf"] { min-height: 36px; padding: 0 14px !important; border: 1px solid var(--linie) !important; border-radius: 8px; background: var(--flaeche); color: var(--tinte); font-size: var(--fs-md); font-weight: 600; }
 }

@@ -15,7 +15,7 @@
 import { useLayoutEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { bestaetigungSuchQuellen, ubSchluessel } from "../sucheQuellen.js"; import { boardStilEinsetzen } from "../boardStil.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   /* SUCHE-MODULE L5 ; M40-BV1 04.12 : porte visuelle du board (feuille du board seul, sur cette ligne : les bancs citent les lignes) */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { ErsatzZwilling } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { AushangVorSchicht } from "../../zwillingRegler/verhalten/AushangVorSchicht.jsx"; import { ubNachStunden } from "../../zwillingRegler/verhalten/listenNachStunden.js";
 import { tt, activeLocale } from "../../../i18n.js"; import Hinweis from "../../../components/Hinweis.jsx";   // MOBIL-B (30.11.2026) · P2-5 : le `title` au tap et au focus
-import { frage } from "../../../lib/frage.js";
+import { frage } from "../../../lib/frage.js"; import PlanGeoeffnetZeile from "./PlanGeoeffnetZeile.jsx";
 import { isoTageLesbar } from "../../../lib/dates.js"; import { waLink, uid, gleicherName, namensSchluessel } from "../../../lib/format.js";
 import { maVon, gehoertPerson, gruppenSchluessel, werZeile } from "../rueckMaId.js";   // n°149 : la fiche de la ligne par son maId (A22, AUS)
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
@@ -44,7 +44,7 @@ import { rueckRepository, CONF_KEY, CONF2_KEY, RUECK_KEY, FAELLE_KEY } from "../
 // il commande, et la commande porte les sept étapes.
 import { rueckmeldungErfassen, rueckmeldungValidieren, rueckmeldungZuruecknehmen, projektionAus } from "../befehle.js";
 import { useQuery } from "@tanstack/react-query"; import { queryClient } from "../../../data/queryClient.js"; import { planungsfaelleAlleAn, faelleAndererWochen } from "../planungsfaelleAlle.js"; import { FaelleNachUrsache } from "../fallGruppe1223.jsx"; import { fallZahl } from "../fallGruppen1223.js";   // F3 C03 (30.11) : les Fälle des autres semaines
-import { useUnbestaetigt } from "../hooks.js"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js"; import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";   /* Z1 fix 5 (13.12) : risque d'abord, clé zwilling:modul_verhalten_1213 (AUS : rien lu, ordre d'hier) */
+import { useUnbestaetigt } from "../hooks.js"; import { zweiOrteKommend, ZWEI_ORTE_TEXT } from "../../../lib/planung/zweiOrte1224.js"; import { FolgenZweiOrte } from "../../zwillingFolgen/FolgenTor.jsx"; import ImpaktVorschau from "../../zwillingRegler/etape5/ImpaktVorschau.jsx";   /* Z1 5b (13.12) : aperçu d'impact, clé zwilling:modul_band_1213 */ import { schichtFreigegeben } from "../../einsatzsteuerung/planSenden.js"; import BestaetigungRisikoPanel, { RisikoChip } from "../../zwillingRegler/verhalten/BestaetigungRisiko.jsx"; import { useBestaetigungRisiko } from "../../zwillingRegler/verhalten/useBestaetigungRisiko.js"; import { risikoReihe } from "../../zwillingRegler/verhalten/bestaetigungRisiko.js";   /* Z1 fix 5 (13.12) : risque d'abord, clé zwilling:modul_verhalten_1213 (AUS : rien lu, ordre d'hier) */
 import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import { useAbwesenheitsPruefer } from "../../abwesenheit/useAbwesenheitsPruefer.js"; import AblehnungKorrigieren from "./AblehnungKorrigieren.jsx";   // HOTFIX 10.11.2026 (Proprietaire) : « rattraper une Schicht qui a été abgelehnt, avec Grund » (même ligne : numéros cités par LAUF-4)
 
 const TAGE = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -629,7 +629,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               {z.gesendetAm
                 ? <><span className="ub-nw"><LinienIcon name="send" size={14} className="ub-ic" /> {tt("Plan gesendet")} {vorZeit(z.gesendetAm)} ·</span> <span className="ub-nw"><LinienIcon name="clock" size={14} className="ub-ic" /> {tt("Frist")}{" "}
                     {z.deadline ? new Date(z.deadline).toLocaleString(activeLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—"}</span>
-                    {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}</>
+                    {z.ueberfaellig && <b className="ub-late"> · {tt("überfällig")}</b>}<PlanGeoeffnetZeile tag={week && week.tag} wochen={data && data.weeks} maId={z.maId} gesendetAm={z.gesendetAm} geantwortet={!!hatGeantwortet(z)} /></>
                 : <i><LinienIcon name="send" size={14} className="ub-ic" /> {tt(hatGeantwortet(z) ? "Plan-Versand nicht vermerkt — Antworten liegen schon vor" : "Plan noch nicht gesendet")}</i>}
               <Hinweis className={"ub-stufe s" + z.stufe} title={tt("Eskalationsstufe der Erinnerungen")}>
                 {tt("Stufe")} {z.stufe}{z.erinnerungen.length > 0 && ` · ${z.erinnerungen.length}× ${tt("erinnert")}`}
@@ -707,7 +707,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
             // Un REFUS, lui, exige toujours le motif — passé ou à venir.
             // L'Einsatzleitung transcrit ce qu'elle vient d'entendre, et
             // c'est elle qui devra chercher le remplaçant.
-            const sperrtAblehnen = busy || fehltGrund;
+            const sperrtAblehnen = busy || fehltGrund; const zugleich = zweiOrteKommend({ week, nur: { name: z.name, maId: z.maId } });   // wochenplan:zwei_orte_1224 (AUS : leer) : zwei Schichten zur selben Zeit werden nie zusammen bestätigt
             return (<div className="ub-erf">
               <div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")}</div>
               <div className="ub-erf-row">
@@ -733,18 +733,18 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               </div>
               {wocheRueck && fehltGrund &&
                 <div className="ub-erf-h">⚠ {tt("Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben.")}</div>}
-              <div className="ub-erf-row">
+              {zugleich.length > 0 && <div data-anker="bestaetigung.zwei-orte"><div className="ub-erf-h">⚠ {tt(ZWEI_ORTE_TEXT)}: {tt("Bitte nur die Schicht bestätigen, zu der die Person kommt.")}</div> <FolgenZweiOrte week={week} nur={{ name: z.name, maId: z.maId }} /></div>}<div className="ub-erf-row">
                 {/* S38 — SOURCE UNIQUE : la phrase est celle du bandeau ⚠ que
                     l'écran affiche déjà au-dessus de la rangée. */}
-                <button className="bst-ok" disabled={busy || (wocheRueck && fehltGrund)}
+                {zugleich.length === 0 && <button className="bst-ok" disabled={busy || (wocheRueck && fehltGrund)}
                   title={(wocheRueck && fehltGrund) ? tt("Die Schicht ist vorbei — der Mitarbeiter kann nicht mehr selbst antworten. Bitte Grund angeben.") : ""}
                   onClick={() => erfasse(z.name, "woche", "bestaetigt", null, z.maId)}>
-                  ✓ {tt("Ganze Woche bestätigt")}</button>
+                  ✓ {tt("Ganze Woche bestätigt")}</button>}
                 <button className="bst-nein solid" disabled={sperrtAblehnen}
                   title={fehltGrund ? tt("Grund angeben") : ""}
                   onClick={() => erfasse(z.name, "woche", "abgelehnt", null, z.maId)}>
                   ✕ {tt("Ganze Woche abgelehnt")}</button>
-              </div><ImpaktVorschau geste="bestaetigung" einsaetze={alleVon(z.name, z.maId).filter((e) => ((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st === "offen")} />{/* Z1 5b (13.12) : aperçu d'impact de la Rückmeldung — clé zwilling:modul_band_1213 (AUS : rien) */}
+              </div><ImpaktVorschau geste="bestaetigung" einsaetze={alleVon(z.name, z.maId).filter((e) => !zugleich.length && ((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st === "offen")} />{/* Z1 5b (13.12) : aperçu d'impact de la Rückmeldung — clé zwilling:modul_band_1213 (AUS : rien) */}
               {alleVon(z.name, z.maId).map((e) => {
                 const nach = vergangen(e);
                 const sperre = busy || (nach && fehltGrund);

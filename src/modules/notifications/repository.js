@@ -1898,7 +1898,7 @@ async function senden(offen, fn) {
 //  il part comme avant. Lecture refusée ou porte absente : on envoie comme
 //  avant — le serveur reste le garant.
 // ============================================================
-let unveraendertTuerFehlt = false;
+let unveraendertTuerFehlt = false; let ablaufTuerFehlt = false;
 const quelleVon = (n) => String((n && n.id) || "").trim().slice(0, 160);
 async function serverHatSchon(offen, ablage = null) {   // tour 3 notfall-sakra : `ablage.bericht` = la réponse à blanc
   if (unveraendertTuerFehlt) return 0;
@@ -1952,11 +1952,52 @@ function ohneKvMeldung(n) {
 const etwasGeschrieben = (srv, kvErgebnis) =>
   !!(srv && (srv.empfaenger > 0 || (typeof srv.unveraendert === "number" && srv.geschrieben > 0))) || (kvErgebnis || []).some((x) => x && FRISCH.has(x));
 
+// ============================================================
+//  24.12.2026 · K7 — « BESTÄTIGEN », « ABLEHNEN » UND « ERINNERN » GELTEN FÜR ALLE KOPIEN DERSELBEN MELDUNG (Schlüssel
+//  `glocke:kopien_zusammen_1224`, AUS geliefert : wie gestern). Audit 11.11., N1. Nur wer die Kopien gefaltet sieht (Administrator,
+//  Wortlaut 477) : dieselbe Regel wie `markGelesen`. Nur Kopien aus der EIGENEN Liste, mit gleichem Inhalt, Vorrang und Ziel.
+//  Jede Kopie geht durch dieselbe Tür wie die gezeigte (nur einmal gesetzt, Vergleich, eigene Zeile im Verlauf).
+//  Bleibt eine Kopie offen, sagt es ein Fehler : nie ein stilles « erledigt ».
+// ============================================================
+const KOPIEN_SCHALTER = "glocke:kopien_zusammen_1224";
+const kopienAn = () => { try { return schalterKarteAn(KOPIEN_SCHALTER) === true; } catch { return false; } };
+const nachgespieltAm = new Map();   // id → wann die Person getippt hat, solange eine wartende Geste nachgespielt wird
+/** null = AUS, oder diese Person sieht keine gefalteten Kopien. Die Liste wird gefragt, bevor die Geste schreibt. */
+function kopienDazu(who, id) {
+  if (!kopienAn() || !(who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO)) return null;
+  const art = notificationsBackend(), backend = backends[art], zeit = gesteZeit(), am = nachgespieltAm.get(String(id));
+  const liste = Promise.resolve(backend.list(who)).then((l) => ({ l }), (fehler) => ({ fehler }));
+  return { async mit(lauf, geste, wert) {
+    const antwort = await lauf;   // scheitert die gezeigte Meldung, bleibt alles wie bisher : keine Kopie wird berührt
+    if (geste === "erinnern" && art === "kv") return antwort;   // im Magazin gehört die Frist allen Lesern der Kopie : nicht verschieben
+    const { l, fehler } = await liste;
+    if (fehler) throw kopienFehler([fehler]);
+    const mich = l.find((n) => n && String(n.id) === String(id)), fehlend = [];
+    const ids = new Set(faecherGeschwister(l, id));
+    for (const n of mich ? l : []) {
+      if (!n || String(n.id) === String(id) || !ids.has(String(n.id)) || !gleicherAuftrag(n, mich)) continue;
+      if (n.bestaetigt_am && !(geste === "erinnern" && mich.bestaetigt_am)) continue;   // schon entschieden : bleibt, wie es ist
+      if (am && new Date(n.created_at || 0).getTime() > am + GESTE_UHR_MS) continue;    // danach gesendet : hat die Person nicht gesehen
+      let einzeln; const vorher = gestenZeit; gestenZeit = zeit;
+      try { einzeln = backend[geste](who, n.id, wert); } finally { gestenZeit = vorher; }   // dieselbe Uhrzeit für alle Kopien
+      try { await einzeln; } catch (e) { if (!/Bereits bestätigt/.test(String(e && e.message))) fehlend.push(e); }   // inzwischen anderswo entschieden : nichts mehr offen
+    }
+    if (fehlend.length) throw kopienFehler(fehlend);
+    return antwort;
+  } };
+}
+const gleicherAuftrag = (a, b) => (a.prioritaet || "") === (b.prioritaet || "") && JSON.stringify(a.ziel || null) === JSON.stringify(b.ziel || null);
+function kopienFehler(gruende) {
+  for (const e of gruende) console.warn("[notifications] Kopie nicht gespeichert", e);
+  const f = new Error("Nicht für alle Kopien dieser Meldung gespeichert. Bitte noch einmal versuchen.");
+  f.kopien = gruende; return f;
+}
+
 const _notificationsRepositoryRoh = {
   async list(who) {
     const l = (await gestenAnwenden(await backends[notificationsBackend()].list(who), who)).map(eskalationZeile);   // 23.12.2026 : was ohne Karte getippt wurde, steht schon da ; 24.12. (JUMEAU-2) : das Ressort beim Namen
     // 477 : chez l'Administrator seul, un fait éventaillé se lit une fois.
-    return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l) : l;
+    return who && who.art === "dispo" && who.drole === SIEHT_ALLE_DISPO ? faecherZusammenfassen(l, glockeSicht(who)) : l;
   },
   // BUGS-947 S181-7 — MARQUER LA COPIE VISIBLE, C'EST MARQUER LE FAIT.
   // Seul le lecteur qui REPLIE (l'Administrator, `SIEHT_ALLE_DISPO`) est
@@ -1978,9 +2019,9 @@ const _notificationsRepositoryRoh = {
   /** @rueckweg letzteLesemarkierungZuruecknehmen — « alles gelesen » se
    *  défait depuis le 04.09 (R7) : le lot est relu au journal et rendu. */
   async markAlleGelesen(who) { { const o = ohneKarte("markAlleGelesen", who, []); if (o) return o; } return backends[notificationsBackend()].markAlleGelesen(who); },
-  async bestaetigen(who, id) { { const o = ohneKarte("bestaetigen", who, [id]); if (o) return o; } return backends[notificationsBackend()].bestaetigen(who, id); },
-  async ablehnen(who, id, grund) { { const o = ohneKarte("ablehnen", who, [id, grund]); if (o) return o; } return backends[notificationsBackend()].ablehnen(who, id, grund); },
-  async erinnern(who, id, stunden) { { const o = ohneKarte("erinnern", who, [id, stunden]); if (o) return o; } { const w = konfigBereit(); if (w) await w; } return backends[notificationsBackend()].erinnern(who, id, stunden); },
+  async bestaetigen(who, id) { { const o = ohneKarte("bestaetigen", who, [id]); if (o) return o; } const k = kopienDazu(who, id); const lauf = backends[notificationsBackend()].bestaetigen(who, id); return k ? k.mit(lauf, "bestaetigen") : lauf; },
+  async ablehnen(who, id, grund) { { const o = ohneKarte("ablehnen", who, [id, grund]); if (o) return o; } const k = kopienDazu(who, id); const lauf = backends[notificationsBackend()].ablehnen(who, id, grund); return k ? k.mit(lauf, "ablehnen", grund) : lauf; },
+  async erinnern(who, id, stunden) { { const o = ohneKarte("erinnern", who, [id, stunden]); if (o) return o; } { const w = konfigBereit(); if (w) await w; } const k = kopienDazu(who, id); const lauf = backends[notificationsBackend()].erinnern(who, id, stunden); return k ? k.mit(lauf, "erinnern", stunden) : lauf; },
   /** 04.09.2026 — R6. Les trois portes de correction du sidecar de statut.
    *  Elles travaillent TOUJOURS sur le KV — qui reste écrit même en mode
    *  tables (Doppelschreiben 24.07), exactement comme `zurueckziehen` juste
@@ -2046,6 +2087,13 @@ const _notificationsRepositoryRoh = {
     { const w = konfigBereit(); if (w) await w; } const be = notificationsBackend();   // PERF-0311 : read_from d'abord (sinon « kv » au démarrage → copie state:notifv2 réécrite)
     if (be === "tables" && kvAus("notifications")) return tables.tabelleMeldungen(typen);
     return backends[be === "tables" ? "kv" : be].meldungenVomTyp(typen);
+  },
+  /** 24.12.2026 (20261224013700) : was von diesen Papieren und Personen schon gesagt ist, auch Zurückgezogenes und Gelistetes ; `null` = die Tür fehlt. */
+  async ablaufGesagt(dok, ma) {
+    { const w = konfigBereit(); if (w) await w; } if (ablaufTuerFehlt || notificationsBackend() !== "tables") return null;
+    const { data, error } = await (await sb()).rpc("dok_ablauf_gesagt_lesen_1224", { p_dok: dok, p_ma: ma });
+    if (error) { if (error.code === "PGRST202" || error.code === "42883") ablaufTuerFehlt = true; return null; }
+    return data;
   },
   async zurueckziehenAlle(ids) {
     vergiss(ids); if (karteNichtGelesen()) warteschlangeVergessen(ids); { const o = ohneKarte("zurueckziehenAlle", null, [ids]); if (o) return o; }
@@ -2216,7 +2264,7 @@ const _notificationsRepositoryRoh = {
     if (neu) queryClient.invalidateQueries({ queryKey: ["notifications"] });
     return r;
   },
-}; const ohneHuelle = { sende: _notificationsRepositoryRoh.sende, sendeAlle: _notificationsRepositoryRoh.sendeAlle }; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn); import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
+}; const ohneHuelle = { sende: _notificationsRepositoryRoh.sende, sendeAlle: _notificationsRepositoryRoh.sendeAlle }; import { signalEinmalAnbringen } from "../../lib/zwilling/signalEinmal.js"; signalEinmalAnbringen(_notificationsRepositoryRoh, schalterKarteAn, gesteHalten, glockeSicht); import { glockeNoetigAn, istNoetig, kontoStrengAn, noetigRolle, vorNoetigAb } from "./glockeNoetig.js"; import { katalogGlockeAnbringen } from "../zwillingRegler/ueberall.js"; katalogGlockeAnbringen(_notificationsRepositoryRoh, { backend: notificationsBackend }); import { glockeKanalAnbringen } from "../signale1216/anbindung.js"; glockeKanalAnbringen(_notificationsRepositoryRoh);   /* SIGNALE 16.12 : canal par type (sofort/digest/still) sous concept:signale_v2_1216 (AUS : rien n'est touché) */   /* Z1 (13.12) : la Glocke suit le catalogue sous zwilling:katalog_ueberall_1213 (AUS : rien n'est touché) */   // lot T3 (M10-A6, 04.12) : un fait = une sonnerie par personne, sous netz:signal_einmal_1204 (AUS = la Glocke d'hier) — même ligne, aucune ligne décalée
 // 17.09.2026 — domaine `meldungen` : la cloche appartient a tout le monde,
 // et c'est ecrit une fois pour toutes plutot que suppose par chaque module.
 // Les trois lectures restent libres — on ne refuse a personne de LIRE ses
@@ -2399,7 +2447,16 @@ export function faecherGeschwister(liste, id) {
   return ids.length ? [...new Set(ids)] : [ziel];
 }
 
-export function faecherZusammenfassen(liste) {
+// 24.12.2026 (K7) — BEIM ZUSAMMENLEGEN BLEIBT DIE KOPIE STEHEN, DIE DIE PERSON SIEHT. `glocke:noetig_1208` blendet beim Administrator, bei der
+// Geschäftsführung und der Teamleitung aus, was an andere Bereiche geht ; zusammengelegt wird VORHER. Lag eine ausgeblendete Kopie vorn
+// (gleiche Minute, zufällige Kennung), war die ganze Meldung weg, auch eine kritische. Schlüssel `fix:glocke_eigene_kopie_1224`, AUS geliefert.
+export const EIGENE_KOPIE_SCHALTER = "fix:glocke_eigene_kopie_1224";
+/** null = AUS oder nichts ausgeblendet ; sonst : sieht diese Person die Meldung ? */
+export function glockeSicht(who) {
+  try { if (schalterKarteAn(EIGENE_KOPIE_SCHALTER) !== true || !noetigRolle(who) || !glockeNoetigAn()) return null; } catch { return null; }
+  const kontoStreng = kontoStrengAn(); return (n) => !!n && istNoetig(n, who, { kontoStreng }) && !vorNoetigAb(n);
+}
+export function faecherZusammenfassen(liste, sicht = null) {
   const L = Array.isArray(liste) ? liste : [];
   const basis = faecherBasis;
   const gruppen = new Map();
@@ -2411,6 +2468,7 @@ export function faecherZusammenfassen(liste) {
     const vorhanden = gruppen.get(k);
     if (vorhanden === undefined) { gruppen.set(k, aus.length); aus.push(n); continue; }
     const alt = aus[vorhanden];
+    if (sicht && sicht(alt) !== sicht(n)) { if (!sicht(alt)) aus[vorhanden] = n; continue; }
     // la copie encore à traiter passe devant la copie déjà traitée
     const zaehlt = (x) => !x.gelesen_am || (x.prioritaet === "kritisch" && !x.bestaetigt_am);
     if (!zaehlt(alt) && zaehlt(n)) aus[vorhanden] = n;
@@ -2691,6 +2749,15 @@ async function nachDerKarteSenden(supabase, liste) {
 // ============================================================
 let gestenZeit = null;
 function gesteZeit() { return gestenZeit || new Date().toISOString(); }
+/** 24.12.2026 (K7) : wird eine wartende Geste nachgespielt, hält das die Zeit des Tippens fest, auch wenn vor dem Schreiben noch
+ *  gelesen wird (netz:signal_einmal_1204). `lauf` : eine Geste mit dieser Zeit ; `sah` : stand die Meldung beim Tippen schon da. Sonst null. */
+function gesteHalten() {
+  const z = gestenZeit; if (!z) return null;
+  return {
+    lauf(f) { const vorher = gestenZeit; gestenZeit = z; try { return f(); } finally { gestenZeit = vorher; } },
+    sah: (n) => !(new Date((n && n.created_at) || 0).getTime() > new Date(z).getTime() + GESTE_UHR_MS),
+  };
+}
 const GESTE_OHNE_NETZ = "Keine Verbindung zum Server: Die Eingabe an der Meldung wurde nicht gespeichert.";
 /** null = die Karte ist da, weiter wie immer ; sonst die Antwort der Geste. */
 function ohneKarte(geste, who, args) {
@@ -2769,12 +2836,13 @@ async function gesteSenden(e) {
     return;
   }
   if (e.geste === "erinnern") args = [args[0], Math.max(0, (args[1] || 3) - (Date.now() - e.am) / 3600000)];   // die Frist, die die Person gesehen hat
-  let lauf; gestenZeit = new Date(e.am).toISOString();
+  let lauf; gestenZeit = new Date(e.am).toISOString(); nachgespieltAm.set(String(args[0]), e.am);
   try { lauf = _notificationsRepositoryRoh[e.geste](...(e.who ? [e.who, ...args] : args)); } finally { gestenZeit = null; }   // die Zeit wird im ersten, synchronen Schritt gelesen : keine andere Geste sieht sie
   try { await lauf; } catch (err) {
+    if (err && err.kopien && err.kopien.every((x) => ENDGUELTIG.test(String((x && x.message) || x)))) return;   // die Kopien lehnt der Server endgültig ab : sie bleiben offen in der Liste, die Schlange geht weiter
     if (tab && e.geste === "ablehnen" && /Bereits bestätigt/.test(err.message)) { const da = await tables._lesen(args[0]); if (da && da.abgelehnt_am) return; }   // schon angekommen (Antwort verloren)
     throw err;
-  }
+  } finally { nachgespieltAm.delete(String(args[0])); }
 }
 async function gestenNachspielen(uid) {
   if (!gestenLesen(uid).length) return 0;

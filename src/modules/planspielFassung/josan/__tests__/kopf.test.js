@@ -93,6 +93,7 @@ describe('la poste entre la ville et Wily', () => {
   })
   it('un but : seulement ce que la ville sait ouvrir, et pas longtemps', () => {
     expect(zielRein({ fall: 'a', haus: 'b' })).toEqual({ fall: 'a' }); expect(zielRein({ ausfall: { wie: 'person', name: 'Mia' } })).toEqual({ ausfall: { wie: 'person', name: 'Mia' } }); expect(zielRein({ haus: 'g2', raum: 'Hier hakt es' })).toEqual({ haus: 'g2', raum: 'Hier hakt es' }); for (const z of [null, {}, { ausfall: { wie: 'x', name: 'M' } }, { haus: 'javascript:1' }]) expect(zielRein(z)).toBe(null)
+    expect(zielRein({ modus: 'simulation' })).toEqual({ modus: 'simulation' }); expect(zielRein({ modus: 'verlauf' })).toBe(null); expect(zielRein({ fall: 'a', modus: 'simulation' })).toEqual({ fall: 'a' })   // « Simulation » de « Start »
     zielLegen({ fall: 'a' }, 0); expect(zielSehen(5)).toEqual({ fall: 'a' }); expect(zielSehen(ZIEL_FRIST_MS + 1)).toBe(null)
   })
   const welt = () => { const H = new Set(), f = { location: { origin: 'https://app.beispiel' }, addEventListener: (_t, h) => H.add(h), removeEventListener: (_t, h) => H.delete(h) }, seite = { post: [], postMessage(d) { this.post.push(d) } }; return { f, seite, sende: (data, o = {}) => [...H].forEach((h) => h({ data, origin: f.location.origin, source: seite, ...o })) } }

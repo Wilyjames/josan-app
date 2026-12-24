@@ -102,6 +102,20 @@ export function tageDesGestes(ereignisse) {
   for (const e of ereignisse || []) for (const o of [e, e && e.schicht]) if (o && typeof o === "object") for (const k of ["von", "bis", "datum"]) if (ISO.test(txt(o[k]))) out.add(txt(o[k]));
   return [...out].sort();
 }
+/** T2 lot 20 (vu au banc le 24.12) — L'ÉTAT D'AUJOURD'HUI, PAS CELUI DE LA DERNIÈRE VISITE. `appStand()` est vivant sur le Wochenplan ; ailleurs il garde les semaines du dernier passage, et une ligne
+ *  jugeait un plan déjà changé. Hors du Wochenplan : relu par le chemin de l'app (v2WocheLaden, lecture pure), une fois pour toutes les lignes de l'écran. Illisible : l'état d'avant. */
+const FRISCH_MS = 20000; let FRISCH = { am: -Infinity, p: null };
+export const frischVergessen = () => { FRISCH = { am: -Infinity, p: null }; };
+const imWochenplan = () => { try { return /^\/plan(\/|$)/.test(globalThis.location.pathname); } catch { return false; } };
+export async function standHeute(AS, laden, { imPlan = imWochenplan, uhr = Date.now } = {}) {
+  const da = () => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); };
+  if (!da()) { await wocheHolen(da); FRISCH = { am: uhr(), p: Promise.resolve(null) }; return AS.appStand(); }   // elle vient d'être lue
+  if (imPlan()) return AS.appStand();
+  if (!FRISCH.p || uhr() - FRISCH.am > FRISCH_MS) FRISCH = { am: uhr(), p: Promise.resolve().then(laden).catch(() => null) };
+  const n = await FRISCH.p, s = AS.appStand(); if (!n || !Array.isArray(n.weeks) || !n.weeks.length || !s) return s;
+  const neu = new Map(n.weeks.map((w) => [txt(w.tag), w])), alt = (s.weeks || []).map((w) => { const t = txt(w && w.tag), x = neu.get(t); neu.delete(t); return x || w; });
+  return { ...s, ...Object.fromEntries(["sd", "verf", "antraege", "qualis"].filter((k) => n[k]).map((k) => [k, n[k]])), weeks: neu.size ? [...alt, ...neu.values()].sort((a, b) => String(a.monday).localeCompare(String(b.monday))) : alt };
+}
 /** Le geste touche des jours hors des semaines que l'app a chargées (elle garde la semaine passée, la courante et la suivante) : les semaines du plan
  *  qui couvrent ces jours sont LUES (v2Zufuhr.js `v2HorizontLaden`, lecture pure, le chemin de la Lage) et ajoutées à une copie, pour ce calcul seulement.
  *  Sans cela le moteur ne verrait aucune Schicht ces jours-là et la ligne dirait « rien ne s'ouvre » à tort. Une semaine que le serveur n'a pas rendue,
@@ -124,9 +138,9 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
   const [AS, EI, SK, TL, KG, ZF, MO] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../planspiel1215/host/plan1222/simkern/eingang.js"),
     import("../planspiel1215/host/plan1222/simkern/index.js"), import("../planspielFassung/direkt/faelle/tuevLuecke.js"),
     import("../planspiel1215/lesen/ablaeufeKatalog1217.gen.json"), import("../../lib/v2Zufuhr.js"), import("../planspielFassung/direkt/teile/motoren.js")]);
-  if (!standVon) await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }, wocheLaden);
+  if (!standVon && wocheLaden) await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }, wocheLaden);
   if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
-  const roh = standVon ? standVon() : AS.appStand();
+  const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   if (!roh || !Array.isArray(roh.weeks)) return null;
   const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, ereignisse, { laden: fernLaden, heute: new Date(jetzt) });
   if (!weit) return null;
@@ -139,8 +153,8 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
 /** « Material ausgeben » : l'état que l'app a lu (stock, mouvements, semaines — celle du jour visé comprise) et ses outils, passés au juge (material.js). Pas lu : null. */
 export async function materialRechnen(ausgabe, { standVon = null, werkzeugeVon = null, fernLaden = null, jetzt = Date.now() } = {}) {
   const [AS, ZF, WT, MA] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js"), import("../v2/anschluss/werkzeugTor.js"), import("./material.js")]);
-  if (!standVon) { await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }); try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
-  const roh = standVon ? standVon() : AS.appStand();
+  if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   if (!roh || !Array.isArray(roh.weeks)) return null;
   const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, [{ datum: ausgabe && ausgabe.datum }], { laden: fernLaden, heute: new Date(jetzt) });
   if (!weit) return null;
@@ -162,8 +176,8 @@ async function nachherRechnen(roh, { woche, alt, neu, ohne = [] }, offeneIds, je
 /** L'état que l'app a lu, avec ses véhicules, lits et trajets. Pas lu : null. */
 async function standLesen(standVon) {
   const [AS, ZF] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js")]);
-  if (!standVon) { await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }); try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
-  const roh = standVon ? standVon() : AS.appStand();
+  if (!standVon) { try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  const roh = standVon ? standVon() : await standHeute(AS, ZF.v2WocheLaden);
   return roh && Array.isArray(roh.weeks) ? roh : null;
 }
 /** « Jour copié » : ce que la copie laisse ouvert, et ce qui le comblerait (sicht.js#kopieSicht).
@@ -179,18 +193,42 @@ export async function kopieRechnen(k, { standVon = null, jetzt = Date.now(), gel
 /** « Schichttausch genehmigen » : l'échange est posé sur une COPIE de la semaine par la règle de l'app (antraege/logic.js#tauschImPlan, celle de « im Plan eintragen »),
  *  puis le moteur juge avant et après. L'app refuserait l'échange : son motif, dans ses mots. Rien n'est écrit.
  *  @returns {{ sicht, r, stand, titelVon }} | null */
-export async function tauschRechnen(antrag, { standVon = null, fernLaden = null, jetzt = Date.now(), geld = false } = {}) {
-  const [SI, LG] = await Promise.all([import("./sicht.js"), import("../antraege/logic.js")]), a = antrag || {}, ref = a.schichtRef || {}, roh0 = await standLesen(standVon);
+export async function tauschRechnen(antrag, { standVon = null, sperre = null, fernLaden = null, jetzt = Date.now(), geld = false } = {}) {
+  const [SI, LG, { gleicherName }, { effektiveZelle }] = await Promise.all([import("./sicht.js"), import("../antraege/logic.js"), import("../../lib/format.js"), import("../../lib/schichtKern.js")]), a = antrag || {}, ref = a.schichtRef || {}, roh0 = await standLesen(standVon);
   if (!roh0) return null;
   const roh = standVon && !fernLaden ? roh0 : await mitFernenWochen(roh0, [{ datum: ref.datum }], { laden: fernLaden, heute: new Date(jetzt) });
   const alt = roh && roh.weeks.find((w) => w && txt(w.tag) === txt(ref.weekTag)), ma = ((roh && roh.sd && roh.sd.mitarbeiter) || []).find((m) => m && txt(m.id) === txt(a.zielMitarbeiterId));
   if (!alt || !ma || !txt(ma.name)) return null;
+  const z0 = (((((alt.blocks || [])[ref.block] || {}).pers || [])[ref.pi] || {}).perDay || [])[ref.tag];
+  if (z0 && gleicherName(effektiveZelle(z0).name, ma.name)) return { sicht: SI.tauschNein({ grund: "anderer", wer: ma.name }, {}, { von: a.name, ziel: ma.name }), r: null, stand: roh, titelVon: null };
   const neu = structuredClone(alt), v = LG.tauschImPlan(neu, ref, ma.name, { maId: ma.id, vonName: a.name, vonMaId: a.mitarbeiterId });
-  if (!v || !v.ok) return { sicht: SI.tauschNein(v, LG.TAUSCH_REFUS_TEXT), r: null, stand: roh, titelVon: null };
-  const ohne = mitPersonId(mitSchichtId([{ art: "ausfall", personId: txt(a.mitarbeiterId) || `name:${txt(a.name)}`, zelle: { woche: txt(alt.tag), tag: Number(ref.tag) } }], roh), roh).filter((x) => x.von);
+  if (!v || !v.ok) return { sicht: SI.tauschNein(v, LG.TAUSCH_REFUS_TEXT, { von: a.name, ziel: ma.name }), r: null, stand: roh, titelVon: null };
+  // l'app verrouille cet échange (fonction ou papier, « Tausch gesperrt ») : le collègue ne vient pas. La ligne ne dit donc pas « bleibt besetzt », elle cherche qui peut prendre la place.
+  const zu = sperre || !standVon ? await (sperre || (await import("../antraege/tauschPruefungLesen1213.js")).tauschZusageSperre)(a).catch(() => null) : null;
+  if (zu) { const c = neu.blocks[ref.block].pers[ref.pi].perDay[ref.tag]; c.gemeldet = ""; c.maId = ""; }
+  const ohne = mitPersonId(mitSchichtId([{ art: "ausfall", personId: txt(a.mitarbeiterId) || `name:${txt(a.name)}`, zelle: { woche: txt(alt.tag), tag: Number(ref.tag) } }, ...(zu ? [{ art: "ausfall", personId: txt(ma.id), zelle: { woche: txt(alt.tag), tag: Number(ref.tag) } }] : [])], roh), roh).filter((x) => x.von);
   const e = await nachherRechnen(roh, { woche: txt(alt.tag), alt, neu, ohne }, (vor, nach) => SI.nachherOffen(vor, nach).map((x) => x.schichtId), jetzt);
-  const sicht = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
-  return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, datum: ohne.length ? ohne[0].von : "" } : null;
+  const sicht = SI.tauschSicht(e.vor, e.nach, `${txt(alt.tag)}|${ref.block}|${ref.tag}`, { wer: ma.name, gesperrt: !!zu, r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+  return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, datum: ohne.length ? ohne[0].von : "", ziel: { name: ma.name, id: txt(ma.id) }, ...(zu ? { gesperrt: true } : {}) } : null;
+}
+/** « Zur selben Zeit auf zwei Baustellen » (lib/planung/zweiOrte1224.js) : deux essais, chacun sur une COPIE : la personne reste sur l'une, sa place sur l'autre se libère ces jours-là, et le moteur cherche
+ *  qui peut la prendre (jamais elle-même). Gardé : l'essai qui laisse le moins d'heures ouvertes ; à égalité, la première Schicht de la journée reste. Rien n'est écrit.
+ *  @param g une groupe de zweiOrteGruppen()  @returns {{ sicht, r, stand, titelVon, bleibt, frei, tage }} | null */
+export async function zweiOrteRechnen(g, { standVon = null, jetzt = Date.now(), geld = false } = {}) {
+  const [SI, SK, { tagDerSchicht }] = await Promise.all([import("./sicht.js"), import("../../lib/schichtKern.js"), import("./kette.js")]), roh = await standLesen(standVon); if (!roh || !g || !g.liste.length) return null;
+  const versuch = async (frei, bleibt) => {
+    const alt = roh.weeks.find((w) => w && txt(w.tag) === g[frei].weekTag); if (!alt) return null;
+    const neu = structuredClone(alt), ids = [];
+    for (const k of g.liste) {
+      const s = k[frei], c = ((((neu.blocks || [])[s.block] || {}).pers || [])[s.pi] || { perDay: [] }).perDay[s.tag]; if (!c || SK.effektiveZelle(c).name !== k.name) return null;   // la semaine a changé entre-temps
+      Object.assign(c, { gemeldet: "", maId: "", abgerechnet: "", abMaId: "" }); ids.push(s.id);
+    }
+    // pas d'absence à dire : elle est occupée sur l'autre à la même heure, le moteur ne la propose donc pas ; une absence rouvrirait aussi la place qu'elle garde
+    const e = await nachherRechnen(roh, { woche: g[frei].weekTag, alt, neu }, () => ids, jetzt), sicht = SI.zweiOrteSicht(e.nach, ids, { r: e.r, titelVon: e.titelVon, geld, bettJeNacht: geld && e.r ? await bettJeNacht() : null });
+    return sicht ? { sicht, r: e.r, stand: e.stand, titelVon: e.titelVon, bleibt: g[bleibt], frei: g[frei], tage: ids.map((id) => tagDerSchicht(id, roh.weeks)) } : null;
+  };
+  const a = await versuch("b", "a"), b = a && a.sicht.rest === 0 ? null : await versuch("a", "b");
+  return !a ? b : !b || a.sicht.rest <= b.sicht.rest ? a : b;
 }
 /** Le prix d'une nuit de la maison (standardwerte), ou null : pas lu, pas réglé, clé éteinte. Jamais 0. */
 export async function bettJeNacht() {
@@ -198,6 +236,6 @@ export async function bettJeNacht() {
 }
 /** Dépose le choix pour la feuille « Übernehmen » de l'app et l'ouvre (le chemin des « Entscheidungen » : elle relit, demande Ja, garde « Rückgängig »). */
 export async function folgenUebergeben(geste) {
-  const A = await import("../zwillingNeu/entscheidung/anschluss.js");
+  const A = await import("../zwillingNeu/entscheidung/anschluss.js"); frischVergessen();   // après ce geste, la semaine d'avant ne vaut plus
   return A.uebergeben(geste);
 }

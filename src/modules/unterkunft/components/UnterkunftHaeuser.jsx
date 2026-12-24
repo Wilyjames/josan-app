@@ -18,7 +18,7 @@ import { unterkunftMitVertragAnlegen, vertragZurFiche, lebenderVertrag, hausAend
 import { unterkunftZuordnen } from "../../../lib/befehle.metier.js";
 // 03.09.2026, agents (R13 · batterie V10, axe A1) — LA MATRICE D'ECRITURE,
 // lue par l'ECRAN et non plus seulement par UNE commande sur six.
-import { darfSchreiben } from "../../../lib/roles.js";
+import { darfSchreiben } from "../../../lib/roles.js"; import Papierkorb1224 from "./Papierkorb1224.jsx"; import { KORB_SATZ, papierkorbAn } from "../papierkorb1224.js";
 // ============================================================
 //  13.08 · DÉFAUT n°124 — LES FENÊTRES SYSTÈME ÉTAIENT REVENUES.
 //
@@ -738,7 +738,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     details: `${u.plaetze || 0} ${tt("Plätze")} · `
                       + tt("Zuordnungen dieser Unterkunft gehen mit.") + "\n"
                       + tt("Verträge & Zahlungen bleiben lesbar — sie sind Buchhaltung.") + "\n\n"
-                      + tt("Dieser Schritt ist unwiderruflich: die Unterkunft kommt nicht in den Papierkorb.") + "\n"
+                      + (papierkorbAn() ? tt(KORB_SATZ) : tt("Dieser Schritt ist unwiderruflich: die Unterkunft kommt nicht in den Papierkorb.")) + "\n"
                       + tt("Die Löschung wird im Verlauf protokolliert."),
                     wort: tt("LÖSCHEN"), okLabel: tt("OK, löschen"),
                     eingabe: { label: tt("Grund (Pflicht)"), pflicht: true,
@@ -857,7 +857,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.neu.anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>
-        </div>}
+        </div>}<Papierkorb1224 akteur={akteur} rolle={drole} darf={darfIchSchreiben} toast={toast} />
       </div>
     </section>
   );
