@@ -136,10 +136,11 @@ const KI_ZEIT_MS = 10000;
 const FUNKTION_VERSION = "assistent-ki 2026-12-24.4";
 // Le modèle par défaut du catalogue Workers AI ; KI_MODELL le remplace sans
 // toucher au code (la liste vivante : GET /accounts/<id>/ai/models/search).
-const STANDARD_MODELL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+// S5 24.12.2026 : trois modèles mesurés sur 100 phrases ratées. Gemma 4 26B : 1,3 s, presque jamais à côté, trois fois moins cher que Llama 3.3 70B.
+const STANDARD_MODELL = "@cf/google/gemma-4-26b-a4b-it";
 // Le banc des modèles : sur la base de TEST seulement, l'appel peut nommer un des trois (scripts/ki-1224/messen.mjs). Ailleurs, le champ est ignoré.
 const TEST_BASIS = "sbiwnyrmfroabvnbjslj";
-const MODELLE_TEST = [STANDARD_MODELL, "@cf/google/gemma-4-26b-a4b-it", "@cf/zai-org/glm-4.7-flash"];
+const MODELLE_TEST = [STANDARD_MODELL, "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/zai-org/glm-4.7-flash"];
 export function modellWahl(gewuenscht: unknown, url: string, gesetzt = ""): string {
   const m = String(gewuenscht ?? "");
   return url.includes(TEST_BASIS) && MODELLE_TEST.includes(m) ? m : gesetzt || STANDARD_MODELL;

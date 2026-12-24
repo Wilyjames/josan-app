@@ -25,6 +25,19 @@ export const gefuellt = (satz) => FUELLEN.reduce((s, [re, zu]) => s.replace(re, 
 
 /** Les ordres comme on les dit : numéro du catalogue (il porte le droit de les voir), puis la phrase. Chacune donne sa carte. */
 const ORDRES = `
+plan-a1 Wer arbeitet morgen in ⟦B1⟧?
+plan-a1 Wer fehlt morgen?
+plan-a1 Wer kann morgen einspringen?
+plan-a1 Welche Schichten sind noch offen?
+plan-a1 Wer hat nicht bestätigt?
+plan-a1 Wer hat diese Woche zu viele Stunden?
+plan-a1 Gibt es offene Urlaubsanträge?
+plan-a1 Wer ist Sakra in ⟦B1⟧ morgen?
+plan-a1 Wer darf als Sakra arbeiten?
+plan-a1 Wer kommt heute zu spät?
+plan-a1 Hat ⟦P1⟧ nächste Woche Urlaub?
+plan-a1 Wie viele Stunden hat ⟦P1⟧ diese Woche?
+plan-a1 Welche Baustellen laufen gerade?
 plan-a1 Plane ⟦P1⟧ morgen in ⟦B1⟧ als SA.
 plan-a1 Nimm ⟦P1⟧ morgen aus dem Plan.
 plan-a1 Verschiebe ⟦P1⟧ morgen nach ⟦B1⟧.
@@ -98,6 +111,9 @@ koo-a2 Verschieb eine Aufgabe auf einen anderen Tag.
 kom-a1 Schick ⟦P1⟧ eine Nachricht: Bitte ruf mich an.
 kom-a1 Schreib ⟦P1⟧, dass er morgen um 6 Uhr da sein soll.
 kom-a1 Schick dem Team in ⟦B1⟧ eine Nachricht: Treffpunkt ist um 6 Uhr.
+kom-a1 Schick allen eine Nachricht: Frohe Weihnachten.
+kom-a1 Sag allen in ⟦B1⟧ am Montag Bescheid: Treffpunkt ist um 5 Uhr
+kom-a1 Ruf ⟦P1⟧ an
 kom-a4 Erinnere ⟦P1⟧ an seine Bestätigung.
 dok-a2 Erstell die Dokumentation einer Abteilung für einen Monat.
 sys-a1 Lade ⟦P1⟧ zur App ein.
@@ -117,7 +133,7 @@ Ich hatte einen Unfall|Melde eine Abweichung|Schreib der Disposition: Ich komme 
 `.trim().split(/[|\n]/).map((s) => s.trim()).filter(Boolean);
 
 /** Des phrases du bureau que le catalogue dit autrement. */
-const BUERO = ["Was ist heute wichtig?", "Was muss ich heute entscheiden?", "Was ist diese Woche schiefgelaufen?", "Was gibt es Neues?", "Welche Baustelle macht mir Sorgen?", "Was passiert, wenn ⟦P1⟧ morgen ausfällt?", "Wo ist ⟦P1⟧ heute?", "Wie viele Leute sind morgen im Einsatz?", "Ist die nächste Woche voll besetzt?", "Was ist bei ⟦B1⟧ offen?", "Öffne den Wochenplan"];
+const BUERO = ["Hallo", "Danke", "Ist mein Team vollständig?", "Wer ist morgen in meinem Team?", "Zeig mir den Plan für nächste Woche", "Was liegt im Papierkorb?", "Was hast du heute gemacht?", "Was kannst du?", "Was ist heute wichtig?", "Was muss ich heute entscheiden?", "Was ist diese Woche schiefgelaufen?", "Was gibt es Neues?", "Welche Baustelle macht mir Sorgen?", "Was passiert, wenn ⟦P1⟧ morgen ausfällt?", "Wo ist ⟦P1⟧ heute?", "Wie viele Leute sind morgen im Einsatz?", "Ist die nächste Woche voll besetzt?", "Was ist bei ⟦B1⟧ offen?", "Öffne den Wochenplan"];
 
 const speicher = new Map();
 /** Toutes les phrases d'un profil, sans doublon. */
@@ -168,6 +184,12 @@ export function fremdeWorte(text, kontext = null) {
   const drole = (kontext && kontext.drole) || null; let kennt = speicherWorte.get(drole);
   if (!kennt) { kennt = new Set(); for (const x of vorratFuer(kontext).liste) for (const w of teile(x.satz)) if (w.length >= 4) kennt.add(w.slice(0, 5)); speicherWorte.set(drole, kennt); }
   return [...new Set(teile(String(text).replace(/⟦[A-Z]\d+⟧/g, " ")))].filter((w) => w.length >= 4 && !/\d/.test(w) && !KLEIN.has(w) && !kennt.has(w.slice(0, 5)) && !ideen([w]).size);
+}
+const TAGE = /\b(?:am )?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|morgen|übermorgen|heute|gestern)\b/gu, SCHLUESSEL = (s) => String(s).toLowerCase().replace(/⟦([a-z])\d+⟧/g, "⟦$1⟧").replace(TAGE, "§tag").replace(/\b(?:januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember)\b/gu, "§monat").replace(/\d+/g, "#").replace(/\bbitte\b/g, " ").replace(/[?!.,;:„“"]+/g, " ").replace(/\s+/g, " ").trim();
+const speicherBekannt = new Map();
+/** La phrase est mot pour mot une phrase du catalogue (autre jour, autre nom, autre nombre) : pas besoin de l'IA. `text` porte déjà ses jetons. */
+export function istBekannt(text, kontext = null) {
+  const drole = (kontext && kontext.drole) || null; let da = speicherBekannt.get(drole); if (!da) { da = new Set(vorratFuer(kontext).liste.map((x) => SCHLUESSEL(x.satz))); speicherBekannt.set(drole, da); } return da.has(SCHLUESSEL(text));
 }
 /** Rien de proche du tout (« Erzähl mir einen Witz ») : trois questions de tous les jours, à la place de la liste des « neun Fragen ». */
 export const AUSWEG = Object.freeze(["Was ist heute wichtig?", "Was gibt es Neues?", "Was kannst du?"]);

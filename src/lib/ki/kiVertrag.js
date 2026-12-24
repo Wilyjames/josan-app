@@ -51,7 +51,7 @@ export function uebersetzungLesen(antwort, quelle = "") {
   return text && text.length <= 2 * KI_MAX_TEXT && !/\[…\]/.test(text) && jetonsVon(text).sort().join() === jetonsVon(quelle).sort().join() && zahlen(text) === zahlen(quelle) ? text : null;
 }
 
-const ARTEN = new Set(["umschreibung", "auswahl", "unklar"]);
+const ARTEN = new Set(["umschreibung", "auswahl", "fehlt", "unklar"]);
 
 /** La demande, prête à partir. */
 export function kiAnfrage({ frage, sprache = "de", heute = null, beispiele = null, woerter = null } = {}) {
@@ -79,6 +79,7 @@ export function kiAntwortLesen(antwort, frageMitJetons = "") {
     const saetze = [...new Set((Array.isArray(antwort.saetze) ? antwort.saetze : []).map(gilt).filter(Boolean))].slice(0, 3);
     return saetze.length > 1 ? { art: "auswahl", saetze } : saetze.length ? { art: "umschreibung", satz: saetze[0] } : null;
   }
-  const satz = gilt(antwort.satz);
-  return satz ? { art: "umschreibung", satz } : null;
+  if (antwort.art === "fehlt") { const sinn = gilt(antwort.sinn); return sinn ? { art: "fehlt", sinn } : null; }   // compris, mais Wily ne sait pas encore le faire
+  const satz = gilt(antwort.satz), sicher = Number(antwort.sicher);
+  return satz ? { art: "umschreibung", satz, ...(antwort.sicher != null && Number.isFinite(sicher) ? { sicher } : {}) } : null;
 }

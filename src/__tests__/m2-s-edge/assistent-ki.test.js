@@ -127,10 +127,10 @@ describe("ce qui reste vrai · porte, clés, réponse", () => {
     expect(await sys("https://sbiwnyrmfroabvnbjslj.supabase.co")).toBe(A); expect(await sys("https://eine-andere-base.supabase.co")).toMatch(/Ohr von Wily/);
   });
   it("le banc des modèles : seulement sur la base de test, seulement un modèle de la liste", async () => {
-    const gemma = "@cf/google/gemma-4-26b-a4b-it", modell = async (url, m) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", modell: m }); return w.rufe[0].body.model; };
-    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", gemma)).toBe(gemma);
-    expect(await modell("https://eine-andere-base.supabase.co", gemma)).toMatch(/llama/);
-    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", "@cf/x/teuer")).toMatch(/llama/);
+    const llama = "@cf/meta/llama-3.3-70b-instruct-fp8-fast", modell = async (url, m) => { const w = welt(); w.env = { ...w.env, SUPABASE_URL: url }; await ruf(w, { frage: "x", modell: m }); return w.rufe[0].body.model; };
+    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", llama)).toBe(llama);
+    expect(await modell("https://eine-andere-base.supabase.co", llama)).toMatch(/gemma/);
+    expect(await modell("https://sbiwnyrmfroabvnbjslj.supabase.co", "@cf/x/teuer")).toMatch(/gemma/);
   });
   it("un jeton que la question ne portait pas : « unklar »", async () => {
     const w = welt({ antwort: '{"art":"umschreibung","satz":"Wer arbeitet bei ⟦P9⟧?"}' });

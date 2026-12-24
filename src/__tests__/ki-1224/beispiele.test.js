@@ -8,7 +8,7 @@ const K = { "josan:wissen_voll_1213": "an", "josan:zwilling_eins_1223": "an" }, 
 beforeAll(async () => { schalterLeserSetzen(() => K); _readFromFuerBank(K); await fragenTuerLaden(); }); afterAll(() => { schalterLeserSetzen(null); _readFromFuerBank({}); });
 const mitNamen = (s) => s.replace(/⟦P1⟧/g, "Max Muster").replace(/⟦P2⟧/g, "Beispiel Ben").replace(/⟦B1⟧/g, "Bahnhof Muster").replace(/⟦K1⟧/g, "Muster AG");
 /** Lues par les phrases courtes de l'app montée (unterwegs.js), pas par le Faktenraum seul. */
-const UNTERWEGS = new Set(["Was ist heute wichtig?", "Was ist diese Woche schiefgelaufen?"]);
+const UNTERWEGS = new Set(["Was ist heute wichtig?", "Was ist diese Woche schiefgelaufen?", "Ist mein Team vollständig?", "Was liegt im Papierkorb?"]);
 describe("les phrases du catalogue", () => {
   it("chaque question donnée à l'IA est une question que Wily lit", () => {
     const W = welt(), schlecht = vorratFuer(ktx("master")).liste.filter((x) => !x.ordre && /\?$/.test(x.satz) && !UNTERWEGS.has(x.satz)).filter((x) => kiOffen(frageStellen(mitNamen(x.satz), ktx("master"), W))).map((x) => x.satz);

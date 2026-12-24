@@ -62,9 +62,10 @@ export async function kiUmschreiben(frage, { woerter = null, sprache = "de", heu
   if (status === 503 || status === 404) { aus = true; return null; }
   if (!r || r.error || !r.data) return null;
   const a = kiAntwortLesen(r.data, text);
-  if (a && a.art === "auswahl") return { auswahl: a.saetze.map((x) => zuruecksetzen(x, karte)), gesendet: text };
-  if (!a || a.art !== "umschreibung") return null;
-  return { satz: zuruecksetzen(a.satz, karte), gesendet: text };
+  if (!a) return null; const { pruefen } = await import("../../lib/ki/pruefen1224.js"), p = pruefen(text, a, { jetzt: heute ? `${String(heute).slice(0, 10)}T12:00:00` : null }), zurueck = (x) => zuruecksetzen(x, karte);
+  if (p.art === "wahl") return { auswahl: p.saetze.map(zurueck), gesendet: text }; if (p.art === "fehlt") return { fehlt: zurueck(p.sinn), gesendet: text };
+  if (p.art !== "nimm") return a.art === "unklar" || a.art === "umschreibung" ? (kontext ? { unklar: true, gesendet: text } : null) : null;
+  return { satz: zurueck(p.satz), gesendet: text };
 }
 
 /**
