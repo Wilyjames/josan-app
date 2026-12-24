@@ -37,7 +37,7 @@ it("die Liste : das Jüngste zuerst, mit Knöpfen ; jedes Profil hört nur seine
   expect(halt(await karte("Was liegt im Papierkorb?", "lohn"))).toBe("Das gehört nicht zu deinem Bereich."); expect(text(await karte("Welche Versicherungen sind gelöscht?"))).toEqual(["Versicherung: Im Papierkorb liegt nichts."]);
 });
 it("holen, Ja, zurück da ; Rückgängig legt es wieder hinein ; ein zweites Ja erfindet nichts", async () => {
-  const b = await karte("Hol den gelöschten Artikel zurück"); expect(b.entwurf.zeilen[0]).toEqual(["Artikel", "Leitkegel Banc"]); expect(MEM["state:material"].inventar).toHaveLength(1);
+  const b = await karte("Hol den gelöschten Artikel zurück"); expect(b.entwurf.zeilen).toEqual([["Artikel", "Leitkegel Banc"], ["Gelöscht", "am 21.12.2026 von P-1"], ["Warum gelöscht", "Probe"]]); expect((await karte("Hol den gelöschten Artikel zurück, weil er noch gebraucht wird")).entwurf.zeilen.at(-1)).toEqual(["Grund", "er noch gebraucht wird"]); expect(MEM["state:material"].inventar).toHaveLength(1);
   const l = await ja(b); expect(l.ok, JSON.stringify(l.bericht)).toBe(true); expect(MEM["state:material"].inventar.map((a) => a.id)).toEqual(["a2", "a1"]); expect(MEM["state:material"].bewegungen).toHaveLength(1); expect(MEM["state:material"].papierkorb).toEqual([]);
   expect((await ja(b)).ok).toBe(false); expect((await zurueck(l)).ok).toBe(true); expect(MEM["state:material"].inventar.map((a) => a.id)).toEqual(["a2"]); expect(MEM["state:material"].papierkorb[0]).toMatchObject({ id: "a1", geloeschtVon: "Mia Master" });
 });
