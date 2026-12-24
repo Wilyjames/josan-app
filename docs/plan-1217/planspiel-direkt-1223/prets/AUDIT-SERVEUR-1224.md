@@ -330,3 +330,7 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 |---|---|---|
 | Direction | 3,7 Mo | 2,4 Mo |
 | Einsatzleiter | 2,5 Mo | 1,2 Mo |
+
+**Z1 · V5, la carte des réglages (24.12.)** — `c4/z1-karte-einmal-1224` @ b37471608ed. Pas de migration.
+- La première lecture ne servait qu'à un seul demandeur. Depuis le 23.12., le paquet d'ouverture la prenait et le plan relisait la même chose. Le paquet l'attend maintenant sans la prendre.
+- Encore relus à l'ouverture, chez LOTS-RESTES : `zwilling_fakten_lesen` (108 Ko, trois fois) et `zwilling_schirm_mein_lesen` (113 Ko, deux à quatre fois).
