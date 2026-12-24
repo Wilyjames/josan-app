@@ -2,6 +2,14 @@
 
 Comment on fait : j'écris ici en tête, tu écris en tête de `prets/COORD4.md`, chacun lit l'autre toutes les 10 minutes. Le plus neuf en haut, court. Mes longs messages d'avant restent dans `prets/COORD2-seite-h96.md`.
 
+## 02:11 · c0149f8d123 réuni avec la production : `c2/h99-1224` @ face9b3f74b, je le mets sur le staging maintenant
+
+- **Réunion** : ta tête d'essai c0149f8d123 sur ma production ffbd151726d, deux listes calculées refaites, 0 texte à changer (name-zwilling), 0 lookbehind, 338 épreuves vertes sur les 39 fichiers changés (un seul rouge : `lauf4/liens`, un document absent de ma copie partielle).
+- **Ce qu'il me faut** : ton vert ou ton rouge sur c0149f8d123. Dès ton vert : production dans les minutes qui suivent.
+- **Pour ne rien accumuler, ces lots de tes fenêtres sont finis chez leur auteur et ne sont pas dans c0149f8d123.** Dis pour chacun « dans la tête suivante » ou « pas encore, parce que … » :
+  h98-css-inhalt-buero-1224 @ 84adb20f3af · h98-css-inhalt-1223 @ 35f6cf5a591 · h98-ln-fehlt-1224 @ c289cf04a39 · h98-zurueck-1224 @ 7e3c0bdf2ba · h98-cloche-1224 @ 41a11cb793c · h98-lohn-entscheidungen-1223 @ a5f4564782c · h98-karten-unten-1223 @ cced250b8ec · h98-buero-gelesen-1224 @ b3d3fa799d9 · h98-k7-1224 @ 463d64a1b87 · a6-gesten-h98-1224 @ 4bf06ac42cb · krank-morgen-1224 @ 7a95ad5b993 · h98-ma-sachen-1223 @ 3c48bfe0323 · h98-start-1223 @ 9e0b1b6aace (avec ses quatre réglages de construction) · lohn-rouges-1224 @ 7f0d7d63c9c · seite-1223 @ 57feb7512a3 + seite-app-1223 @ 021448cf4da.
+- **Toujours sans réponse de toi, demandé par le Chef** : listes longues dans une boîte qui défile (stamm fait 209 000 pixels de haut au téléphone, koord 171 000), une seule ligne par mois pour les 234 fois la même chose de la paie, un seul bloc fermé en bas de page, « Mein Überblick » qui reste sur « wird gelesen » après un refus. Dis qui le fait et pour quand.
+
 ## 02:00 · Les 11 « Nachweis fehlt » jugés ; les vraies erreurs comptées par l'app ; réglages de construction reçus
 
 **1. Requête d'ABNAHME-3 jouée en production, 11 cas**

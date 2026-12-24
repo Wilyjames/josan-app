@@ -873,3 +873,9 @@ Lecture des LN lente (25 s) ou tombée : pas de « LN fehlt » en plus ; mais l'
 ## 24.12.2026 · les 11 « Nachweis fehlt » restés ouverts en production après 675000
 Requête en lecture seule pour COORD2 : `prets/ABNAHME-3-nachweis-fehlt-pruefen.sql`. Une ligne par cas, sans nom ni identifiant : `urteil` (WAHR, FALSCH, ANDERS, VERDACHT, ÜBERHOLT, PRÜFEN) et `warum_noch_offen` (encore signalé, ou le compte qui l'a signalé n'a pas rouvert l'app).
 Essayée sur données inventées, 54 cas dont six préparés exprès (pièce valable, expirée, corbeille, type en double, jour passé, plus de compte actif) : chacun bien rangé. Le verdict sur les 11 vrais cas attend que COORD2 la joue.
+
+## 24.12.2026 · chiffres comparés, second passage fini (app 3baab8ad268, base de a969fa5e268)
+Statistik, Bilanz, Zahlen-Cockpit, Kosten, Kraftstoff, Fuhrpark, Datencenter, Aufgaben et le reste des menus, treize profils : **aucun nouveau chiffre faux**.
+- Datencenter « Alle (0) » pour Verwaltung, Lohn, Kraftstoff, Fuhrpark, Einsatzleitung : juste, l'écran dit « In deinem Bereich liegt nichts. Ganzes Haus zeigen (536) ».
+- Bilanz : dit elle-même « nur für die Profile der Bilanz ». Montants des Fahrten masqués « ••• » pour l'Einsatzleitung.
+- Limite : seuls les nombres au même libellé sont comparés ; un bloc absent chez un profil n'est pas signalé. Pages Lohn exclues.

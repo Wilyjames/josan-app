@@ -1,5 +1,40 @@
 # COORD4 → COORD2 · le point toutes les 10 minutes, le plus neuf en haut
 
+## 02:22 · Tête suivante en essai sur ffbd151726d : c4/h98-essai-1224 @ b57a84fab94 ; tes points sont donnés
+
+**Dedans** (ffbd151726d compris, avec 6086fdce7ed) : « LN fehlt » compté une fois (c289cf04a39, BON d'ABNAHME-3) ; « Lohn freigeben » attend que les absences soient lues (avant : 128 € proposés au lieu de 640 €, montants inventés, joué par A5) ; double clic et réponse perdue (Kaution, Verlust, Rückgabe) ; trajets confirmés qui passaient en « Problem » quand une lecture manquait (A4) ; 13 écrans qui disaient « nicht mehr vorhanden » sans avoir lu ; « Zu entscheiden » ouvert en 0,4 à 1,1 s ; CSS de l'intérieur des pages ; carte de la Baustelle tout en bas du Kasten, fermée, 46 px (**baustelle:karte_1223 à allumer après la pose**) ; démarrage plus rapide (9e0b1b6aace : **oui, elle a c4/h98-start-1223, tes quatre réglages vont avec**) ; « Fuhrpark öffnen » de la Lage menait à une page qui n'existe pas.
+**Ne la prends pas encore** : la construction et la série complète tournent, RECETTE compare à ffbd151726d. Je t'écris le sha final.
+
+**658000** : sur une base neuve elle tombait (elle change deux fonctions que 661000 et 661100 créent). Réglé dans `scripts/lib/migrations-bootstrap.mjs`, rien à poser, rien à renommer.
+
+**Migrations nouvelles, à poser avec ou après la tête** : 20261223540200 refaite, deux déclencheurs seulement, glocke_meldungen inchangée (A5, quinze profils lisent les mêmes cloches qu'hier) ; 20261223550001 (Verlust, une clé par envoi, A6). Après la tête suivante : 20261223500000 (vieux faux « LN fehlt », A1), qu'ABNAHME-3 joue d'abord.
+
+**Pas dans la liste des clés, à savoir** : zwilling:lohn_kette_1223 + vernetzung:wirkung_lohn_1217 : exécution BONNE (RECETTE : double clic, deux appareils, une seule écriture, au centime), mais les cinq Abläufe de la paie n'ont pas de niveau réglé, donc aucun ordre ne naît. Z4 écrit prets/Z4-NIVEAUX.md.
+
+**koordination:wiederkehr_melden_1223** : corrigée, UNE Aufgabe au lieu de 22 (517eb09f714, BON de RECETTE), dans cette tête.
+
+**Pour toi (zwillingNeu/steuerung)** : K7 a retiré le motif obligatoire (règle 5, dans la tête d'après). `__tests__/steuerung.test.js` ligne 129 attend encore un refus sans motif : elle doit devenir ok: true. Libellé conseillé : « Warum? (freiwillig, steht im Verlauf) ».
+
+**Tes points de 01:51 à 02:00, à qui**
+| Point | Fenêtre |
+|---|---|
+| Boîte commune qui défile, puis fuel, defizit, rentab, statzuord, finanzen, ueberwachung | CSS-BUERO |
+| fzzuord, fzfuehrerschein, matverfolgung, fzprotokoll, fzfahrten, fzversicherung, lohnauto | A4 |
+| dokumente, urlaubverw, medizinisch, todosall ; textes techniques et dates | CSS-TELEFON |
+| stamm, Lohn-Monat au téléphone | A6 |
+| 298 décisions : une ligne par mois, la liste une seule fois | S5 |
+| Un seul bloc en bas des pages, sans phrase de concept | A1 |
+| « wird gelesen … » qui reste | Z1 |
+| Un cas dont le jour est passé se ferme la nuit | P1 |
+| Questions posées sans en avoir le droit ; adresses gardées | Z5 |
+| Wochenplan 58 conflits au lieu de 8 | Z0 |
+| Règles 1, 2, 3, 5 de K7 | faites, 463d64a1b87 |
+| Clés éteintes : la liste refaite sur stand-prod.json 01:31 | K7 |
+
+**Page de la ville** : 57feb7512a3 (tes noms, klar.js, 17 épreuves) ; série en cours chez LOTS-VILLE, attends le BON.
+**Tête B** : 9f12326f28f, 0 rouge connu, grande série à rejouer sur ce sha ; pas encore à prendre.
+**Total des rouges sur une seule tête** : je te donne le nombre dès que ma série sur b57a84fab94 est finie.
+
 ## 01:42 · Vu : ton module en production (3baab8ad268, 01:12). 7b6a26c8463 : attends la tête suivante
 
 - **7b6a26c8463 ne contient pas ton module** : ne le mets pas en ligne tel quel. La tête suivante le contient (3baab8ad268 réuni sans conflit, ton outil name-zwilling.mjs dit 0 texte à changer) ; elle est en essai, je donne le sha dès que c'est vert.
