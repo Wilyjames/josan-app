@@ -16,7 +16,7 @@
 //  pour le matériel ; l'Einsatzleitung pour les Schichten touchées.
 // ============================================================
 import { ketteDefinition, kettenVorschau } from "./kette.js";
-import { geheim } from "../../modules/zwillingNeu/kern/nachweisName.js";
+import { DOKUMENT, geheim, typMarke } from "../../modules/zwillingNeu/kern/nachweisName.js";
 import { kurzHash } from "../../modules/zwillingZustand/kurzHash.js";
 
 /** L'interrupteur : read_from["smart.vorschau_kette"] = "an" (docs/schalter/smart-vorschau-kette.md). */
@@ -112,11 +112,13 @@ export const PFLICHTNACHWEIS = "Pflichtnachweis";
 const NACHWEIS_QUELLE = "nachweisLaeuftAb", OPAK = "pflicht-";
 const opak = (rest) => OPAK + kurzHash(String(rest).trim().toLowerCase());
 /** Le contexte tel qu'il peut être écrit et montré ; tout autre contexte revient tel quel (même objet). La catégorie du type décide (`medizinisch`, `typFrei`) ;
- *  type inconnu : le mot, et un nom inconnu compte comme médical. */
+ *  type inconnu (`typUnbekannt`, ou un nom qu'on ne reconnaît pas) : « Dokument » et sa date ; un mot médical y reste « Pflichtnachweis ». */
 export function kontextOhneMedizin(k, medizinisch = false) {
-  if (!k || typeof k !== "object" || k.quelle !== NACHWEIS_QUELLE || k.name === PFLICHTNACHWEIS || k.typFrei === true || !(medizinisch || geheim(String(k.name || "")))) return k;
+  if (!k || typeof k !== "object" || k.quelle !== NACHWEIS_QUELLE || k.name === PFLICHTNACHWEIS || k.typFrei === true) return k;
+  const n = String(k.name || ""), med = medizinisch || geheim(n, false); if (!med && !k.typUnbekannt && !geheim(n)) return k;
   const id = String(k.objektId || ""), rest = id.slice(NACHWEIS_QUELLE.length + 1);
-  return { ...k, name: PFLICHTNACHWEIS, frist: null, objektId: !id.startsWith(NACHWEIS_QUELLE + ":") || rest.startsWith(OPAK) ? id : `${NACHWEIS_QUELLE}:${opak(rest)}` };
+  const { typUnbekannt: _weg, ...rein } = k;
+  return { ...rein, ...(med ? { name: PFLICHTNACHWEIS, frist: null } : { name: DOKUMENT }), objektId: !id.startsWith(NACHWEIS_QUELLE + ":") || rest.startsWith(OPAK) ? id : `${NACHWEIS_QUELLE}:${opak(rest)}` };
 }
 /** `alt` (l'id d'un dossier ouvert avant) et `neu` nomment-ils le même dossier ? L'ancien se retrouve, il ne s'en ouvre pas un second. */
 export function gleichesDossier(alt, neu) {
@@ -186,7 +188,7 @@ export function erneuerungVorschlaege(welt, opt = {}) {
       if (!imHorizont) continue;
       const name = txt(x.title) || txt(x.name) || txt(x.titel) || objektId;
       const kontextBasis = kontextOhneMedizin({ objektId: `${q.quelle}:${objektId}`, quelle: q.quelle, name,
-        person: txt(x.person), baustelle: txt(x.baustelle), frist: frist || null, ...(x.typFrei && !x.medizinisch ? { typFrei: true } : null) }, x.medizinisch === true);
+        person: txt(x.person), baustelle: txt(x.baustelle), frist: frist || null, ...(x.medizinisch ? null : typMarke(x)) }, x.medizinisch === true);
       const vorschlaege = [{ kette: q.kette, verantwortlich: q.verantwortlich,
         kontext: kontextBasis, vorschau: kettenVorschau(ERNEUERUNG_KETTEN[q.kette]) }];
       // Le remplacement n'a de sens que si des Schichten sont touchées.
@@ -196,7 +198,7 @@ export function erneuerungVorschlaege(welt, opt = {}) {
           vorschau: kettenVorschau(ERSATZ_SCHICHTEN_KETTE) });
       }
       out.push({ id: `${q.quelle}:${objektId}`, quelle: q.quelle, name, frist: frist || null,
-        betroffen, vorschlaege, gestartet: false, person: txt(x.person), ...(x.medizinisch ? { medizinisch: true } : x.typFrei ? { typFrei: true } : null) });
+        betroffen, vorschlaege, gestartet: false, person: txt(x.person), ...typMarke(x) });
     }
   }
   out.sort((a, b) => (a.frist || "9999") < (b.frist || "9999") ? -1 : (a.frist || "9999") > (b.frist || "9999") ? 1 : a.id.localeCompare(b.id));

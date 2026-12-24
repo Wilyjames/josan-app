@@ -468,7 +468,7 @@ function dossierBauen({ person, stueck, horizont, zweifel, liegtVor = false }) {
     stueck: {
       quelle: stueck.quelle,
       dokumentId: stueck.dokumentId,
-      name: stueck.name, ...(stueck.medizinisch ? { medizinisch: true } : stueck.typFrei ? { typFrei: true } : null),
+      name: stueck.name, ...typMarke(stueck),
       gueltigBis: stueck.gueltigBis,
       befristet: !!stueck.gueltigBis,
       stand: stueck.stand,
@@ -745,7 +745,7 @@ export function vorschauQuelle(vorschau) {
     // inconnue ne s'annonce pas comme une échéance constatée (`textJeStand`).
     stand: d.stueck.stand,
     // Le motif de l'inconnu, en clair, quand il y en a un.
-    grund: d.stueck.grund || "", ...(d.stueck.medizinisch ? { medizinisch: true } : d.stueck.typFrei ? { typFrei: true } : null),
+    grund: d.stueck.grund || "", ...typMarke(d.stueck),
     // LES VACATIONS, NOMMÉES : qui, quand, quel chantier, quelle fonction.
     betroffen: d.schichten.map((s) => ({
       id: s.einsatzId,
@@ -823,4 +823,4 @@ export const UNBEKANNT_GRUND_TEXT = Object.freeze({
 /** Le slug d'une personne, pour une ancre d'écran. Exporté parce que l'écran
  *  et le banc doivent viser la même chaîne. */
 export const personAnker = (name) => slug(name);
-import { medizinFeld } from "../modules/zwillingNeu/kern/nachweisName.js"; import { q1FristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)
+import { medizinFeld, typMarke } from "../modules/zwillingNeu/kern/nachweisName.js"; import { q1FristWirkt } from "../modules/zwillingRegler/leitstand/fristenWirken.js";   // Z1 HF2 Q1 ② (zwilling:q1_konzept_1213) — import en bas (aucune ligne décalée)
