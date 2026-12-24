@@ -237,3 +237,12 @@ Aucune clé, aucune migration, rien posé.
 - **Aussi** : un autre compte se connecte, ou trois jours passent : texte et photos effacés. Une session qui tombe seule : la même personne retrouve tout.
 - **Tests** : 4 essais nouveaux ; 4053 essais liés verts.
 - **Pas prouvé** : un vrai téléphone.
+
+## L'après-midi du Mitarbeiter, réseau coupé et grande écriture · c4/h98-ma-abend-1224
+- **Où** : `c4/h98-ma-abend-1224` @ b0b04f330eb, posé sur c4/h98-naechste-1224 (802bae9121a), contient c4/h98-ma-morgen-1224. Sans clé nouvelle, sans migration, App.jsx non touché.
+- **Avant** : sans réseau, Fahrgemeinschaft, Problem et Notfall-Tankung disaient « envoyé », l'Ist-Zeit disait « wird geprüft ». **Après** : l'écran dit que ça attend.
+- **Preuve en base** : Feierabend, Ist-Zeit, Leistungsnachweis et Tank saisis sans réseau arrivent tous au retour du réseau.
+- **Grande écriture** : Stunden et Tank tiennent dans l'écran à 320 et 360. À 100 %, aucune règle ne change.
+- **Tests** : 917 fichiers, 7484 essais, 4 fichiers rouges. Deux venaient de moi, corrigés. `css-start-schirme-1222` est déjà rouge sur la base. `tagebuch-1222` est vert quand on le rejoue. Le dernier commit (grande écriture) est venu après : seuls ses 311 essais proches ont été joués, verts.
+- **Pas prouvé** : un vrai téléphone, Safari, et la Fahrgemeinschaft sans réseau depuis Heute et depuis Profil (même code, lu et testé, pas joué).
+- **Captures** : `docs/plan-1217/compte4/captures/ma-telefon-abend-1224/`.
