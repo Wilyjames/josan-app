@@ -43,6 +43,7 @@ anfahrt.js
 stunden.js
 kommt.js
 gelernt.js
+gelernt-eins.js
 autopilot-wache.js
 autopilot.js
 betrieb.js

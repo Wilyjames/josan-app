@@ -1,0 +1,4 @@
+/* „Das habe ich gelernt“ im Haus des Gedächtnisses (gelernt-eins.js): eine ruhige Zeile, der Knopf klein daneben, die Meldung darunter */
+.geins{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:10px;color:var(--txt2)}
+.geins small{flex-basis:100%;color:var(--txt2)}
+.geins small:empty{display:none}
