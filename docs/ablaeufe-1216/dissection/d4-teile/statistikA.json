@@ -614,8 +614,8 @@
    "id": "statistik.eigeneKostenSpeichern",
    "titre_de": "Eigene Kosten erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1539",
-    "src/modules/statistik/components/StatistikBereich.jsx:1731",
+    "src/modules/statistik/components/StatistikBereich.jsx:1540",
+    "src/modules/statistik/components/StatistikBereich.jsx:1732",
     "src/modules/statistik/repository.js:584",
     "src/modules/statistik/repository.js:926"
    ],
@@ -629,7 +629,7 @@
      "cible": "kosten_positionen (tUpsert sous dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1499)",
    "bouton": "Speichern / ✏ Korrektur speichern",
    "declencheur": "clic",
    "suivants": [
@@ -637,7 +637,7 @@
     "statistik.eigeneKostenLoeschen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "peutAussi": [
     "chefin",
     "master"
@@ -649,8 +649,8 @@
    "id": "statistik.eigeneKostenLoeschen",
    "titre_de": "Eigene Kostenposition löschen (Papierkorb)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1575",
-    "src/modules/statistik/components/StatistikBereich.jsx:1792",
+    "src/modules/statistik/components/StatistikBereich.jsx:1576",
+    "src/modules/statistik/components/StatistikBereich.jsx:1793",
     "src/modules/statistik/repository.js:683"
    ],
    "ecrit": [
@@ -659,14 +659,14 @@
      "cible": "state:statistik (eigeneKosten → papierkorb)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1792)",
+   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1793)",
    "bouton": "Löschen",
    "declencheur": "clic",
    "suivants": [
     "statistik.eigeneKostenWiederherstellen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "peutAussi": [
     "chefin",
     "master"
@@ -678,8 +678,8 @@
    "id": "statistik.eigeneKostenWiederherstellen",
    "titre_de": "Gelöschte Kostenposition wiederherstellen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1588",
-    "src/modules/statistik/components/StatistikBereich.jsx:1829",
+    "src/modules/statistik/components/StatistikBereich.jsx:1589",
+    "src/modules/statistik/components/StatistikBereich.jsx:1830",
     "src/modules/statistik/repository.js:738"
    ],
    "ecrit": [
@@ -688,12 +688,12 @@
      "cible": "state:statistik (papierkorb → eigeneKosten)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1807)",
+   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1808)",
    "bouton": "↩ Wiederherstellen",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1828",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1829",
    "peutAussi": [
     "chefin",
     "master"
@@ -714,7 +714,7 @@
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:90",
     "src/modules/statistik/components/KostenInventar.jsx:166",
-    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/hooks.js:275",
     "src/modules/statistik/repository.js:192"
    ],
    "ecrit": [
@@ -751,7 +751,7 @@
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:132",
     "src/modules/statistik/components/KostenInventar.jsx:182",
-    "src/modules/statistik/hooks.js:273",
+    "src/modules/statistik/hooks.js:276",
     "src/modules/statistik/repository.js:238"
    ],
    "ecrit": [
@@ -789,12 +789,12 @@
      "cible": "state:statistik.einstellungen.datev"
     }
    ],
-   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1273)",
+   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1274)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1273 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
+   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1274 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
    "peutAussi": [
     "chefin",
     "master"
@@ -1515,7 +1515,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1521"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522"
    },
    "erkennung": {
     "heute": null,
@@ -1548,7 +1548,7 @@
    "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1530",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1531",
      "plafond": "correction = motif obligatoire",
      "quoi": "frage() avant eigeneKostenSpeichern sur une position existante"
     }
@@ -1569,7 +1569,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1721)",
+      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1722)",
       "schwelle": "seulement reconduire une position récurrente identique (même catégorie, montant, Verteilung) ; toute nouvelle position reste humaine",
       "sichtbar": "Verlauf eigene_kosten_erfasst",
       "zurueck": "eigeneKostenLoeschen src/modules/statistik/repository.js:683"
@@ -1748,7 +1748,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -1775,7 +1775,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     }
@@ -2382,14 +2382,14 @@
   {
    "id": "statistik.defizitSelMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1238"
+    "src/modules/statistik/components/StatistikBereich.jsx:1239"
    ],
    "raison": "sessionStorage DEFIZIT_SEL : la Baustelle choisie voyage vers l'écran Wirtschaft (navigation)"
   },
   {
    "id": "statistik.periodeMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:2069"
+    "src/modules/statistik/components/StatistikBereich.jsx:2070"
    ],
    "raison": "periodeSchreiben en sessionStorage : préférence d'affichage de la période"
   },
@@ -2487,11 +2487,11 @@
    "raison": "setZ → setFin écrit state:finanzen (spiegelSchreiben App.jsx:1970), écriture par prop invisible au grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1575",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1576",
    "raison": "st.eigeneKostenLoeschen (écriture state:statistik) non vue par le grep"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1588",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1589",
    "raison": "st.eigeneKostenWiederherstellen (écriture state:statistik) non vue par le grep"
   },
   {

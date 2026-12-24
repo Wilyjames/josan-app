@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1448"
+    "beleg": "src/modules/dokumentation/repository.js:1449"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1284"
+    "beleg": "src/modules/dokumentation/repository.js:1285"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:986"
+    "beleg": "src/modules/dokumentation/repository.js:987"
    },
    "weiter": [],
    "suite_hors": [],
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:924"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:926"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:682"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:683"
    },
    "schritte": [
     {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:703"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:704"
    },
    "schritte": [
     {
@@ -15978,7 +15978,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1234"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1235"
    },
    "schritte": [
     {
@@ -16017,7 +16017,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1521"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1522"
    },
    "schritte": [
     {
@@ -20134,7 +20134,7 @@
     {
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
-     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
      "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262"
     }
    ],
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:401"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:319"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:346"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:347"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -28609,7 +28609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/material/mieteGesten.js:77",
-    "beleg": "src/modules/material/repository.js:3370",
+    "beleg": "src/modules/material/repository.js:3371",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28617,30 +28617,30 @@
      "geste": "material.mieteSpeichern",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3370"
+     "beleg": "src/modules/material/repository.js:3371"
     },
     {
      "geste": "material.mieteRueckgabeBestaetigen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3432"
+     "beleg": "src/modules/material/repository.js:3433"
     },
     {
      "geste": "material.mieteArchivieren",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3499"
+     "beleg": "src/modules/material/repository.js:3500"
     },
     {
      "geste": "material.mieteWiederherstellen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3519"
+     "beleg": "src/modules/material/repository.js:3520"
     }
    ],
    "endSignal": {
     "was": "verlauf material_miete_wiederhergestellt",
-    "beleg": "src/modules/material/repository.js:3531",
+    "beleg": "src/modules/material/repository.js:3532",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],

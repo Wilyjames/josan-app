@@ -586,7 +586,7 @@
    },
    "signal": {
     "name": "monatsLernen().vorschlag",
-    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180"
+    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181"
    },
    "schritte": [
     {
@@ -717,7 +717,7 @@
    "id": "ROW.monatsLernen",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe (Katalog) für Gesamt-Soll",
-   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180",
+   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181",
    "anschluss_de": "Stufe der Monatsschleife lesen; ab Stufe 4 Vorschlag innerhalb Spanne selbst setzen."
   },
   {

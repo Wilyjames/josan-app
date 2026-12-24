@@ -1406,6 +1406,26 @@
      "Relu 24.12 : rpc ma_plan_geoeffnet_melden à l'ouverture de Heute / Woche (au plus une par heure, clé éteinte) et phrase d'information."
     ]
    ]
+  },
+  "src/modules/einsatzsteuerung/karteGruende1223.js": {
+   "lignes": 63,
+   "tranches": [
+    [
+     52,
+     63,
+     "Relu 24.12 : lueckeWort, lueckenJeWort et lueckenSatz disent quoi manque et sur combien de Schichten ; pur."
+    ]
+   ]
+  },
+  "src/modules/einsatzsteuerung/unterkunftStand1222.js": {
+   "lignes": 72,
+   "tranches": [
+    [
+     61,
+     72,
+     "Relu 24.12 : chaque nuit à vérifier porte son motif (lit double, autre chantier, adresse) et le compte par motif ; pur, rien n'est écrit."
+    ]
+   ]
   }
  }
 }

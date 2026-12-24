@@ -511,7 +511,7 @@
    ]
   },
   "src/modules/statistik/lohnkosten.js": {
-   "lignes": 584,
+   "lignes": 594,
    "tranches": [
     [
      1,
@@ -552,6 +552,11 @@
      544,
      584,
      "G15 Teil-Ablage ehrlich: Schalter statistik:teil_ablage_ehrlich_1122, lohnkostenFehlenAusSumme nimmt Zeilen ohne Lohnkosten aus Gewinn/Marge-Summen (idempotent) – reine Anzeige-Korrektur."
+    ],
+    [
+     585,
+     594,
+     "Relu 24.12 : sous statistik:kosten_voll_1224 le dépôt d'ouverture garde une somme calculée par le serveur depuis moins de 26 h (vomServer) au lieu de l'écraser."
     ]
    ]
   },

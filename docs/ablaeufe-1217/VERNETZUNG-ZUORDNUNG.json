@@ -21120,7 +21120,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomiestufe (Katalog) für Gesamt-Soll",
    "brancher": "Stufe der Monatsschleife lesen; ab Stufe 4 Vorschlag innerhalb Spanne selbst setzen.",
-   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180",
+   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingRegler"
@@ -29296,7 +29296,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.9",
    "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
-   "beleg": "src/modules/dokumentation/repository.js:980",
+   "beleg": "src/modules/dokumentation/repository.js:981",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,

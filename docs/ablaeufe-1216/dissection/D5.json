@@ -722,7 +722,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:55",
-    "src/modules/zwillingRegler/leitstand/laden.js:327"
+    "src/modules/zwillingRegler/leitstand/laden.js:328"
    ]
   },
   {
@@ -756,7 +756,7 @@
    "aktiv": true,
    "wo": [
     "src/modules/zwillingRegler/leitstand/laden.js:65",
-    "src/modules/zwillingRegler/leitstand/laden.js:356"
+    "src/modules/zwillingRegler/leitstand/laden.js:357"
    ]
   },
   {
@@ -4385,7 +4385,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:401",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -4403,7 +4403,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:401",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -7674,7 +7674,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:401",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
    "peutAussi": [
     "master"
    ],
@@ -7684,7 +7684,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:318"
+    "src/modules/zwillingRegler/leitstand/laden.js:319"
    ]
   },
   {
@@ -7694,7 +7694,7 @@
    "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
    "ausloeser": "lecture",
    "profil": "chefin",
-   "recht": "src/modules/zwillingRegler/leitstand/laden.js:401",
+   "recht": "src/modules/zwillingRegler/leitstand/laden.js:402",
    "peutAussi": [
     "master"
    ],
@@ -7704,7 +7704,7 @@
    "notiz": "D5bis, D5.leitstand.wocheSichernUndLernen",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingRegler/leitstand/laden.js:346"
+    "src/modules/zwillingRegler/leitstand/laden.js:347"
    ]
   },
   {
@@ -12973,13 +12973,13 @@
      "geste": "ketten.vorbereiten",
      "profil": "teamleiter",
      "profil_text": "Einsatzleitung, Teamleiter, Geschaeftsfuehrung (k.oeffnen, sonst nur lesen)",
-     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "ecran": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
      "nr": 3,
      "titel_de": "Erneuerungskette als Dossier vorbereiten",
      "beleg": "src/modules/ketten/components/ErsatzKetteHost.jsx:262",
      "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83",
      "stufen": {
       "1": "Frist und betroffene Schichten werden in der Lage gezeigt.",
       "2": "Die passende Kette wird mit ihren Schritten vorgeschlagen.",
@@ -12988,8 +12988,8 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
-      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
+      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:71",
+      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:71",
       "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:280",
       "4": null,
       "5": null
@@ -12997,7 +12997,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80"
+      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:83"
      },
      "schutz": "S5.ketten.eigenesJa"
     }
@@ -15139,10 +15139,10 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:401"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
    },
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:401-322",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-322",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -15160,12 +15160,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 1,
      "titel_de": "Abgeschlossene Vorwoche einmal in die Wochenhistorie schreiben",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:319",
      "schreibt": "RPC zwilling_kette_woche_schreiben (Tabelle zwilling_kette_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:401",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
      "stufen": {
       "1": "Schreibt die Vorwoche still beim Öffnen; keine Meldung",
       "2": "Regler ohne Wirkung: kein Vorschlag, es wird sofort geschrieben",
@@ -15174,16 +15174,16 @@
       "5": "Regler ohne Wirkung: kein Lernen in diesem Schritt"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:327",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:328",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:327",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:328",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:401"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
      },
      "schutz": null
     },
@@ -15193,12 +15193,12 @@
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
      "nr": 2,
      "titel_de": "Prognose der Glieder 1–3 der nächsten Woche festhalten",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:346",
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:347",
      "schreibt": "RPC zwilling_prognose_schreiben (zwilling_prognose_woche)",
      "auch": [
       "master"
      ],
-     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:401",
+     "rechtZeile": "src/modules/zwillingRegler/leitstand/laden.js:402",
      "stufen": {
       "1": "Schreibt still beim Öffnen",
       "2": "Regler ohne Wirkung: kein Vorschlag",
@@ -15207,16 +15207,16 @@
       "5": "Regler ohne Wirkung: Prognose wird nie mit dem gelernten Faktor korrigiert (prognoseKorrigiert ungenutzt)"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/leitstand/laden.js:356",
+      "1": "src/modules/zwillingRegler/leitstand/laden.js:357",
       "2": null,
       "3": null,
-      "4": "src/modules/zwillingRegler/leitstand/laden.js:356",
+      "4": "src/modules/zwillingRegler/leitstand/laden.js:357",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:401"
+      "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
      },
      "schutz": null
     },
@@ -20627,7 +20627,7 @@
    "weiter_beleg": [
     {
      "schreibt": "supabase/migrations/20261213650300_zwilling_kette_woche_mahnen.sql:54",
-     "liest": "src/modules/zwillingRegler/leitstand/laden.js:401",
+     "liest": "src/modules/zwillingRegler/leitstand/laden.js:402",
      "signal": "Glocke zwilling_kette_woche_fehlt mit ziel view lage → Öffnen des Leitstands durch chefin/master → vorwocheSichern; dessen zwilling_kette_woche_schreiben (laden.js:50) zieht die Mahnung zurück (20261213650300_zwilling_kette_woche_mahnen.sql:46)"
     }
    ],
@@ -21726,7 +21726,7 @@
    },
    "signal": {
     "name": "monatsLernen().vorschlag",
-    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180"
+    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181"
    },
    "endSignal": {
     "name": "Meldung „Gesamt-Soll gespeichert“",
@@ -23344,9 +23344,9 @@
    "ablauf": "D5.leitstand.wocheSichernUndLernen",
    "art": "frist_cron",
    "text_de": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:401",
+   "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402",
    "erkennung": {
-    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:401-322",
+    "heute": "useLeitstandDaten → vorwocheSichern/prognoseSichern beim Öffnen durch Profil chefin/master src/modules/zwillingRegler/leitstand/laden.js:402-322",
     "fehlt_de": "Wochen-Cron (system) für zwilling_kette_woche_schreiben und zwilling_prognose_schreiben; ohne Öffnen des Leitstands keine Historie, keine Prognose, kein Lernen"
    },
    "signal": {
@@ -24317,7 +24317,7 @@
    },
    "signal": {
     "name": "monatsLernen().vorschlag",
-    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180"
+    "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181"
    }
   },
   {
@@ -25026,7 +25026,7 @@
    "id": "ROW.monatsLernen",
    "art": "nie_gelesen",
    "regler": "Autonomiestufe (Katalog) für Gesamt-Soll",
-   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:180",
+   "beleg": "src/modules/zwillingRegler/q5t7/tempo.js:181",
    "anschluss_de": "Stufe der Monatsschleife lesen; ab Stufe 4 Vorschlag innerhalb Spanne selbst setzen.",
    "lot": 7
   },

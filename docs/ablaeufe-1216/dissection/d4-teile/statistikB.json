@@ -366,7 +366,7 @@
    "appels": [
     "src/modules/statistik/components/StatistikBereich.jsx:455",
     "src/lib/befehle.metier.js:311",
-    "src/modules/statistik/hooks.js:262",
+    "src/modules/statistik/hooks.js:265",
     "src/modules/statistik/repository.js:264",
     "src/modules/statistik/repository.js:288",
     "src/modules/statistik/repository.js:293",
@@ -680,9 +680,9 @@
    "id": "statistik.eigeneKostenSpeichern",
    "titre_de": "Eigene Kosten erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1539",
-    "src/modules/statistik/components/StatistikBereich.jsx:1731",
-    "src/modules/statistik/hooks.js:263",
+    "src/modules/statistik/components/StatistikBereich.jsx:1540",
+    "src/modules/statistik/components/StatistikBereich.jsx:1732",
+    "src/modules/statistik/hooks.js:266",
     "src/modules/statistik/repository.js:584",
     "src/modules/statistik/repository.js:671",
     "src/modules/statistik/repository.js:675",
@@ -706,9 +706,9 @@
      "cible": "kosten_positionen upsert (source_key, dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › Kostenmodell (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "ecran": "StatistikBereich › Kostenmodell (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1499)",
    "bouton": "Speichern / ✏ Korrektur speichern",
-   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; bouton sous darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; bouton sous darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "doutes": "Sous dualSchreiben, l'insert dans kosten_positionen déclenche côté serveur trg_40_vorschlag (supabase/migrations/20260718700000_p7_statistik_rentabilitaet.sql:136) qui crée seul la ligne Vorschlag de kosten_zuordnungen. Le miroir n'envoie ni baustelle, ni von/bis, ni rhythmus, ni aufteilung : la ligne serveur ne vaut pas la position KV."
   },
   {
@@ -732,9 +732,9 @@
    "id": "statistik.eigeneKostenLoeschen",
    "titre_de": "Eigene Kosten löschen (in den Papierkorb)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1575",
-    "src/modules/statistik/hooks.js:269",
-    "src/modules/statistik/hooks.js:270",
+    "src/modules/statistik/components/StatistikBereich.jsx:1576",
+    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/hooks.js:273",
     "src/modules/statistik/repository.js:683",
     "src/modules/statistik/repository.js:707",
     "src/modules/statistik/repository.js:722",
@@ -750,9 +750,9 @@
      "cible": "logEreignis statistik/eigene_kosten_geloescht"
     }
    ],
-   "ecran": "StatistikBereich › Kostenmodell (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "ecran": "StatistikBereich › Kostenmodell (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1499)",
    "bouton": "Löschen",
-   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "doutes": "Aucun miroir serveur : sous dualSchreiben la ligne kosten_positionen upsertée à la saisie reste en place après la suppression (asymétrie avec eigeneKostenSpeichern)."
   },
   {
@@ -782,8 +782,8 @@
    "id": "statistik.eigeneKostenWiederherstellen",
    "titre_de": "Eigene Kosten aus dem Papierkorb wiederherstellen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1588",
-    "src/modules/statistik/hooks.js:271",
+    "src/modules/statistik/components/StatistikBereich.jsx:1589",
+    "src/modules/statistik/hooks.js:274",
     "src/modules/statistik/repository.js:738",
     "src/modules/statistik/repository.js:754",
     "src/modules/statistik/repository.js:759",
@@ -799,9 +799,9 @@
      "cible": "logEreignis statistik/eigene_kosten_wiederhergestellt"
     }
    ],
-   "ecran": "StatistikBereich › Kostenmodell › Papierkorb (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "ecran": "StatistikBereich › Kostenmodell › Papierkorb (KostenTab src/modules/statistik/components/StatistikBereich.jsx:1499)",
    "bouton": "Wiederherstellen",
-   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; garde écran darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "doutes": "La suppression ne sonne pas, la restauration sonne : asymétrie de signaux."
   },
   {
@@ -834,7 +834,7 @@
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:90",
     "src/modules/statistik/components/KostenInventar.jsx:289",
-    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/hooks.js:275",
     "src/modules/statistik/repository.js:192",
     "src/modules/statistik/repository.js:211",
     "src/modules/statistik/repository.js:223",
@@ -877,7 +877,7 @@
    "titre_de": "Kostenmodell: Kategorie auf Standard zurücksetzen",
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:132",
-    "src/modules/statistik/hooks.js:273",
+    "src/modules/statistik/hooks.js:276",
     "src/modules/statistik/repository.js:238",
     "src/modules/statistik/repository.js:249",
     "src/modules/statistik/repository.js:254",
@@ -918,7 +918,7 @@
    "titre_de": "DATEV-Einstellungen (Buchungsstapel) speichern",
    "appels": [
     "src/modules/statistik/components/DatevEinstellungen.jsx:40",
-    "src/modules/statistik/components/StatistikBereich.jsx:1273",
+    "src/modules/statistik/components/StatistikBereich.jsx:1274",
     "src/modules/statistik/repository.js:978",
     "src/modules/statistik/repository.js:996",
     "src/modules/statistik/repository.js:1008",
@@ -934,9 +934,9 @@
      "cible": "logEreignis statistik/datev_einstellungen_gesetzt"
     }
    ],
-   "ecran": "StatistikBereich › Rentabilität › DATEV-Einstellungen (DatevEinstellungen monté src/modules/statistik/components/StatistikBereich.jsx:1273)",
+   "ecran": "StatistikBereich › Rentabilität › DATEV-Einstellungen (DatevEinstellungen monté src/modules/statistik/components/StatistikBereich.jsx:1274)",
    "bouton": "Speichern (DATEV-Einstellungen)",
-   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; champs désactivés sans darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:1273",
+   "droit": "src/lib/roles.js:1374 (kosten — standard master, chefin, statistiker) ; porte src/modules/statistik/repository.js:72 (rollenWache → darfSchreiben('kosten', surcharge réglée lue l.108)) + torWache('kosten') src/modules/statistik/repository.js:987 ; champs désactivés sans darfSchreiben('kosten') src/modules/statistik/components/StatistikBereich.jsx:1274",
    "doutes": "Le Buchungsstapel (lib/export/datevBuchungsstapel.js) lit ces réglages et refuse de sortir sans eux ; aucun signal ne prévient le profil qui exporte quand ils changent."
   }
  ],
@@ -1215,17 +1215,17 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Statistiker identifie un coût que nul module ne fait remonter (Fremdleistung, frais) — écran Kostenmodell",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1731"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1732"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/wirtschaft.js:124 (doppelVerdacht gleiche_handerfassung signale une saisie en double, à la lecture)",
+    "heute": "src/modules/statistik/wirtschaft.js:139 (doppelVerdacht gleiche_handerfassung signale une saisie en double, à la lecture)",
     "brancher": "rapprocher les pièces du Postfach/Rechnungseingang sans Kostenposition et proposer la saisie ; récurrence déjà automatique (expandRecurring logic.js:1934)"
    },
    "schritte": [
     {
      "geste": "statistik.eigeneKostenSpeichern",
      "profil": "statistiker",
-     "ecran": "KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498",
+     "ecran": "KostenTab src/modules/statistik/components/StatistikBereich.jsx:1499",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -1244,7 +1244,7 @@
      "ausfuehrung": {
       "1": "Regler ohne Wirkung — aucun signal d'échéance",
       "2": "Regler ohne Wirkung — aucune proposition",
-      "3": "src/modules/statistik/components/StatistikBereich.jsx:1521 (speichern : clic humain)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:1522 (speichern : clic humain)",
       "4": "src/modules/statistik/logic.js:1944 (expandRecurring déplie seul les occurrences, indépendant du réglage)",
       "5": "Regler ohne Wirkung — non lu"
      }
@@ -1252,7 +1252,7 @@
     {
      "geste": "statistik.eigeneKostenLoeschen",
      "profil": "statistiker",
-     "ecran": "KostenTab src/modules/statistik/components/StatistikBereich.jsx:1498",
+     "ecran": "KostenTab src/modules/statistik/components/StatistikBereich.jsx:1499",
      "auto": "automatisierbar",
      "teile": [
       [
@@ -1261,7 +1261,7 @@
      ],
      "regel": {
       "akteur": "autopilot",
-      "daten": "doppelVerdacht typ gleiche_handerfassung (src/modules/statistik/wirtschaft.js:124)",
+      "daten": "doppelVerdacht typ gleiche_handerfassung (src/modules/statistik/wirtschaft.js:139)",
       "schwelle": "deux saisies à la main même catégorie, même montant, même jour, même libellé",
       "sichtbar": "Verlauf eigene_kosten_geloescht src/modules/statistik/repository.js:722 (position en papierkorb)",
       "zurueck": "eigeneKostenWiederherstellen src/modules/statistik/repository.js:738"
@@ -1274,9 +1274,9 @@
       "5": "apprendre les vrais doubles paiements (doublons refusés)"
      },
      "ausfuehrung": {
-      "1": "src/modules/statistik/wirtschaft.js:139 (doppelVerdacht rend le soupçon à l'écran Wirtschaft, indépendant du réglage)",
+      "1": "src/modules/statistik/wirtschaft.js:154 (doppelVerdacht rend le soupçon à l'écran Wirtschaft, indépendant du réglage)",
       "2": "Regler ohne Wirkung — aucune proposition de suppression",
-      "3": "src/modules/statistik/components/StatistikBereich.jsx:1562 (loeschen : clic humain avec motif)",
+      "3": "src/modules/statistik/components/StatistikBereich.jsx:1563 (loeschen : clic humain avec motif)",
       "4": "Regler ohne Wirkung — autopilotDarf('geld') n'est appelé nulle part dans src/modules/statistik ; le niveau geld (src/lib/autopilot/autopilot.js:57) n'agit pas ici",
       "5": "Regler ohne Wirkung — non lu"
      }
@@ -1478,7 +1478,7 @@
    "id": "statistik.periodeMerken",
    "appels": [
     "src/modules/statistik/logic.js:89",
-    "src/modules/statistik/components/StatistikBereich.jsx:2069"
+    "src/modules/statistik/components/StatistikBereich.jsx:2070"
    ],
    "raison": "préférence d'affichage : la période choisie (statistik:periode) est écrite dans le sessionStorage de l'onglet pour survivre à un F5 ; aucune donnée métier."
   },
@@ -1531,7 +1531,7 @@
    "text": "rechnungZeitraumZuruecksetzen appelé sans clientRequestId : le dédoublonnage par Verlauf de la porte (repository.js:546) est mort pour cet appelant."
   },
   {
-   "ort": "src/modules/statistik/hooks.js:262",
+   "ort": "src/modules/statistik/hooks.js:265",
    "text": "Pont useStatistik.zuordnungSetzen sans appelant ; la voie réelle (befehle.metier.js:311 → kv.zuordnungSetzen) n'invalide pas ['statistik'] dans la porte."
   }
  ],

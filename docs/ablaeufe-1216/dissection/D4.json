@@ -3168,7 +3168,7 @@
     "src/modules/statistik/repository.js:264",
     "src/modules/statistik/repository.js:871",
     "src/lib/befehle.metier.js:311",
-    "src/modules/statistik/hooks.js:262",
+    "src/modules/statistik/hooks.js:265",
     "src/modules/statistik/repository.js:288",
     "src/modules/statistik/repository.js:293",
     "src/modules/statistik/repository.js:873",
@@ -3538,11 +3538,11 @@
    "id": "statistik.eigeneKostenSpeichern",
    "titre_de": "Eigene Kosten erfassen oder korrigieren",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1539",
-    "src/modules/statistik/components/StatistikBereich.jsx:1731",
+    "src/modules/statistik/components/StatistikBereich.jsx:1540",
+    "src/modules/statistik/components/StatistikBereich.jsx:1732",
     "src/modules/statistik/repository.js:584",
     "src/modules/statistik/repository.js:926",
-    "src/modules/statistik/hooks.js:263",
+    "src/modules/statistik/hooks.js:266",
     "src/modules/statistik/repository.js:671",
     "src/modules/statistik/repository.js:675",
     "src/modules/statistik/repository.js:927",
@@ -3568,7 +3568,7 @@
      "cible": "kosten_positionen upsert (source_key, dualSchreiben)"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1498)",
+   "ecran": "StatistikBereich › statkosten › KostenTab (src/modules/statistik/components/StatistikBereich.jsx:1499)",
    "bouton": "Speichern / ✏ Korrektur speichern",
    "declencheur": "clic",
    "suivants": [
@@ -3576,7 +3576,7 @@
     "statistik.eigeneKostenLoeschen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "peutAussi": [
     "chefin",
     "master"
@@ -3596,11 +3596,11 @@
    "id": "statistik.eigeneKostenLoeschen",
    "titre_de": "Eigene Kostenposition löschen (Papierkorb)",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1575",
-    "src/modules/statistik/components/StatistikBereich.jsx:1792",
+    "src/modules/statistik/components/StatistikBereich.jsx:1576",
+    "src/modules/statistik/components/StatistikBereich.jsx:1793",
     "src/modules/statistik/repository.js:683",
-    "src/modules/statistik/hooks.js:269",
-    "src/modules/statistik/hooks.js:270",
+    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/hooks.js:273",
     "src/modules/statistik/repository.js:707",
     "src/modules/statistik/repository.js:722",
     "src/modules/statistik/repository.js:974"
@@ -3619,14 +3619,14 @@
      "cible": "logEreignis statistik/eigene_kosten_geloescht"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1792)",
+   "ecran": "StatistikBereich › statkosten › Eigene Kosten (src/modules/statistik/components/StatistikBereich.jsx:1793)",
    "bouton": "Löschen",
    "declencheur": "clic",
    "suivants": [
     "statistik.eigeneKostenWiederherstellen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1505",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1506",
    "peutAussi": [
     "chefin",
     "master"
@@ -3646,10 +3646,10 @@
    "id": "statistik.eigeneKostenWiederherstellen",
    "titre_de": "Gelöschte Kostenposition wiederherstellen",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1588",
-    "src/modules/statistik/components/StatistikBereich.jsx:1829",
+    "src/modules/statistik/components/StatistikBereich.jsx:1589",
+    "src/modules/statistik/components/StatistikBereich.jsx:1830",
     "src/modules/statistik/repository.js:738",
-    "src/modules/statistik/hooks.js:271",
+    "src/modules/statistik/hooks.js:274",
     "src/modules/statistik/repository.js:754",
     "src/modules/statistik/repository.js:759",
     "src/modules/statistik/repository.js:975"
@@ -3668,14 +3668,14 @@
      "cible": "logEreignis statistik/eigene_kosten_wiederhergestellt"
     }
    ],
-   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1807)",
+   "ecran": "StatistikBereich › statkosten › Papierkorb (src/modules/statistik/components/StatistikBereich.jsx:1808)",
    "bouton": "↩ Wiederherstellen",
    "declencheur": "clic",
    "suivants": [
     "statistik.kostenZuordnen"
    ],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1828",
+   "droit": "src/lib/roles.js:1374 (kosten) ; garde darf src/modules/statistik/components/StatistikBereich.jsx:1829",
    "peutAussi": [
     "chefin",
     "master"
@@ -3709,7 +3709,7 @@
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:90",
     "src/modules/statistik/components/KostenInventar.jsx:166",
-    "src/modules/statistik/hooks.js:272",
+    "src/modules/statistik/hooks.js:275",
     "src/modules/statistik/repository.js:192",
     "src/modules/statistik/components/KostenInventar.jsx:289",
     "src/modules/statistik/repository.js:211",
@@ -3768,7 +3768,7 @@
    "appels": [
     "src/modules/statistik/components/KostenInventar.jsx:132",
     "src/modules/statistik/components/KostenInventar.jsx:182",
-    "src/modules/statistik/hooks.js:273",
+    "src/modules/statistik/hooks.js:276",
     "src/modules/statistik/repository.js:238",
     "src/modules/statistik/repository.js:249",
     "src/modules/statistik/repository.js:254",
@@ -3819,7 +3819,7 @@
     "src/modules/statistik/components/DatevEinstellungen.jsx:40",
     "src/modules/statistik/components/DatevEinstellungen.jsx:72",
     "src/modules/statistik/repository.js:996",
-    "src/modules/statistik/components/StatistikBereich.jsx:1273",
+    "src/modules/statistik/components/StatistikBereich.jsx:1274",
     "src/modules/statistik/repository.js:978",
     "src/modules/statistik/repository.js:1008",
     "src/modules/statistik/repository.js:1009"
@@ -3834,12 +3834,12 @@
      "cible": "logEreignis statistik/datev_einstellungen_gesetzt"
     }
    ],
-   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1273)",
+   "ecran": "StatistikBereich › rentab › DatevEinstellungen (src/modules/statistik/components/StatistikBereich.jsx:1274)",
    "bouton": "Speichern",
    "declencheur": "clic",
    "suivants": [],
    "profil": "statistiker",
-   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1273 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
+   "droit": "src/lib/roles.js:1374 (kosten) ; darf passé src/modules/statistik/components/StatistikBereich.jsx:1274 ; rollenWacheGeregelt src/modules/statistik/repository.js:997",
    "peutAussi": [
     "chefin",
     "master"
@@ -12022,7 +12022,7 @@
      "cible": "smart_ki_setzen → app_config.read_from[smart.kein_modell]"
     }
    ],
-   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:793)",
+   "ecran": "AssistentFrage › grand écran (src/modules/assistent/components/AssistentFrage.jsx:795)",
    "bouton": "Assistent KI: an / aus",
    "declencheur": "clic",
    "suivants": [],
@@ -12091,7 +12091,7 @@
      "cible": "smart_relais_stellen → table smart_relais (insert)"
     }
    ],
-   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:703) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330)",
+   "ecran": "AssistentFrage › Relais (src/modules/assistent/components/AssistentFrage.jsx:704) ; PlanungsPanel (src/modules/einsatzsteuerung/components/PlanungsPanel.jsx:330)",
    "bouton": null,
    "declencheur": "événement:relais envoyé (notification partie)",
    "suivants": [
@@ -12668,7 +12668,7 @@
    "id": "assistent.befehlAblehnen",
    "titre_de": "Auftrag ablehnen (Nein)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:570",
+    "src/modules/assistent/components/AssistentFrage.jsx:571",
     "src/modules/assistent/handeln.js:203"
    ],
    "ecrit": [
@@ -12717,8 +12717,8 @@
    "id": "assistent.auftragAusfuehren",
    "titre_de": "Auftrag nach Ja ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:563",
-    "src/modules/assistent/components/AssistentFrage.jsx:565",
+    "src/modules/assistent/components/AssistentFrage.jsx:564",
+    "src/modules/assistent/components/AssistentFrage.jsx:566",
     "src/modules/assistent/handeln.js:281",
     "src/lib/assistent/auftragLauf.js:219"
    ],
@@ -12809,7 +12809,7 @@
    "id": "assistent.auftragZuruecknehmen",
    "titre_de": "Ausgeführten Auftrag rückgängig machen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:575",
+    "src/modules/assistent/components/AssistentFrage.jsx:576",
     "src/modules/assistent/vollHandelnTueren.js:85",
     "src/lib/assistent/auftragLauf.js:323"
    ],
@@ -12838,7 +12838,7 @@
    "appels": [
     "src/modules/assistent/vollHandelnTueren.js:77",
     "src/modules/assistent/vollHandelnTueren.js:94",
-    "src/modules/assistent/components/AssistentFrage.jsx:716"
+    "src/modules/assistent/components/AssistentFrage.jsx:717"
    ],
    "ecrit": [
     {
@@ -12873,7 +12873,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:699",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:700",
      "quoi": "meldung du relais (porte sende)",
      "devrait": false
     },
@@ -12889,8 +12889,8 @@
    "id": "assistent.relaisSenden",
    "titre_de": "Frage an den zuständigen Profil weitergeben (Relais)",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:699",
-    "src/modules/assistent/components/AssistentFrage.jsx:703",
+    "src/modules/assistent/components/AssistentFrage.jsx:700",
+    "src/modules/assistent/components/AssistentFrage.jsx:704",
     "src/modules/smart/relaisRepository.js:42"
    ],
    "ecrit": [
@@ -12946,7 +12946,7 @@
    "id": "assistent.gesteAusfuehren",
    "titre_de": "Vorgeschlagene Geste ausführen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:720",
+    "src/modules/assistent/components/AssistentFrage.jsx:721",
     "src/lib/assistent/geste.js:74",
     "src/lib/assistent/geste.js:84"
    ],
@@ -12985,8 +12985,8 @@
    "id": "assistent.auftragAnnehmen",
    "titre_de": "Auftrag aus der Liste annehmen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:735",
-    "src/modules/assistent/components/AssistentFrage.jsx:740"
+    "src/modules/assistent/components/AssistentFrage.jsx:736",
+    "src/modules/assistent/components/AssistentFrage.jsx:741"
    ],
    "ecrit": [
     {
@@ -13027,7 +13027,7 @@
    "id": "assistent.auftragVerwerfen",
    "titre_de": "Auftrag aus der Liste verwerfen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:749"
+    "src/modules/assistent/components/AssistentFrage.jsx:750"
    ],
    "ecrit": [
     {
@@ -13066,8 +13066,8 @@
    "id": "assistent.dauerauftragAnlegen",
    "titre_de": "Dauerauftrag anlegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:607",
-    "src/modules/assistent/components/AssistentFrage.jsx:609"
+    "src/modules/assistent/components/AssistentFrage.jsx:608",
+    "src/modules/assistent/components/AssistentFrage.jsx:610"
    ],
    "ecrit": [
     {
@@ -13103,7 +13103,7 @@
    "id": "assistent.dauerauftragStand",
    "titre_de": "Dauerauftrag pausieren, fortsetzen oder beenden",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:617"
+    "src/modules/assistent/components/AssistentFrage.jsx:618"
    ],
    "ecrit": [
     {
@@ -13139,9 +13139,9 @@
    "id": "assistent.dauerauftragGetan",
    "titre_de": "Dauerauftrag-Termin als erledigt buchen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:557",
+    "src/modules/assistent/components/AssistentFrage.jsx:558",
     "src/modules/assistent/components/AssistentFrage.jsx:521",
-    "src/modules/assistent/components/AssistentFrage.jsx:567"
+    "src/modules/assistent/components/AssistentFrage.jsx:568"
    ],
    "ecrit": [
     {
@@ -13266,8 +13266,8 @@
    "id": "assistent.rueckmeldungGeben",
    "titre_de": "Antwort als hilfreich / nicht hilfreich bewerten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:754",
-    "src/modules/assistent/components/AssistentFrage.jsx:763",
+    "src/modules/assistent/components/AssistentFrage.jsx:755",
+    "src/modules/assistent/components/AssistentFrage.jsx:764",
     "src/modules/assistent/lernenRepository.js:29",
     "src/modules/assistent/lernenRepository.js:68"
    ],
@@ -13310,7 +13310,7 @@
    "id": "assistent.lernenZuruecksetzen",
    "titre_de": "Gelernte Ablehnungen zurücksetzen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:766",
+    "src/modules/assistent/components/AssistentFrage.jsx:767",
     "src/modules/assistent/lernenRepository.js:77"
    ],
    "ecrit": [
@@ -20193,7 +20193,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1521"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1522"
    },
    "erkennung": {
     "heute": null,
@@ -20226,7 +20226,7 @@
    "kette": "hérite : une position avec Baustelle entre dans la Rentabilität ; une position sans Baustelle entre dans la file de Zuordnung (D4.statistik.kostenZuordnung), relue à l'ouverture",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1530",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1531",
      "plafond": "correction = motif obligatoire",
      "quoi": "frage() avant eigeneKostenSpeichern sur une position existante"
     },
@@ -20267,7 +20267,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1721)",
+      "daten": "factures récurrentes déjà saisies (state:statistik.eigeneKosten, rhythmus, src/modules/statistik/components/StatistikBereich.jsx:1722)",
       "schwelle": "seulement reconduire une position récurrente identique (même catégorie, montant, Verteilung) ; toute nouvelle position reste humaine",
       "sichtbar": "Verlauf eigene_kosten_erfasst",
       "zurueck": "eigeneKostenLoeschen src/modules/statistik/repository.js:683"
@@ -20498,7 +20498,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234"
+    "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235"
    },
    "erkennung": {
     "heute": "src/modules/statistik/components/DatevEinstellungen.jsx:27 (datevKopfFehlt, « unvollständig » au rendu seulement)",
@@ -20525,7 +20525,7 @@
    "kette": "rien ne le démarre : l'export DATEV (StatistikBereich.jsx:1215) reste un téléchargement manuel",
    "schutz": [
     {
-     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1234",
+     "ou": "src/modules/statistik/components/StatistikBereich.jsx:1235",
      "plafond": "export refusé si l'en-tête manque",
      "quoi": "buchungsstapelExtf rend ok=false"
     },
@@ -30402,10 +30402,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:703"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:704"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:703 (écrit avec l'envoi de la cloche)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:704 (écrit avec l'envoi de la cloche)",
     "brancher": "relayer seul une question que l'assistant ne peut pas lire pour ce profil (katalogFuer gesperrt)"
    },
    "signal_aus": [
@@ -30441,7 +30441,7 @@
      "profil": "einsatzleiter",
      "ecran": "AssistentFrage › Relais",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:703",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:704",
      "stufen": {
       "1": "écrire le relais avec la cloche (fait)",
       "2": "proposer le profil cible",
@@ -30450,7 +30450,7 @@
       "5": "apprendre qui répond à quoi"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:703 (automatique avec l'envoi)",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:704 (automatique avec l'envoi)",
       "2": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "3": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
       "4": "Regler ohne Wirkung — aucun lecteur de niveau (autopilotDarf/zwilling_autonomie_*) dans ce code",
@@ -30728,7 +30728,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:79",
       "2": "src/lib/assistent/wissen/vollHandeln.js:159",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:563",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:564",
       "4": "Regler ohne Wirkung — gelesen ohne Wirkung : à niveau ≥ 4 la carte attend quand même le Ja (wartetAufJa: true, src/lib/assistent/wissen/vollHandeln.js:152)",
       "5": "Regler ohne Wirkung — jaMessen écrit la mesure mais ne règle aucun niveau (vollHandelnTueren.js:16)"
      }
@@ -30755,7 +30755,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftragKarte.jsx:121",
       "2": "src/modules/assistent/components/AuftragKarte.jsx:123",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:575",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:576",
       "4": "Regler ohne Wirkung — aucun retour automatique ; seul l'écran est remis (planBestaetigt.js:144)",
       "5": "Regler ohne Wirkung — la mesure korrigiert n'abaisse aucun niveau"
      }
@@ -30932,7 +30932,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/zustaendig.js:95",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:327",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:699",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:700",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucune lecture des réponses pour régler le relais"
      }
@@ -30945,17 +30945,17 @@
    "ereignis": {
     "art": "signal",
     "quoi": "refus de droit dans une réponse de Wily",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:682"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:683"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:680 (relaisFuer au rendu de la réponse)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:681 (relaisFuer au rendu de la réponse)",
     "brancher": null
    },
    "signal_aus": [
     {
      "art": "glocke",
      "typ": "meldung relais (porte sende)",
-     "ou": "src/modules/assistent/components/AssistentFrage.jsx:699",
+     "ou": "src/modules/assistent/components/AssistentFrage.jsx:700",
      "soll": false
     },
     {
@@ -31011,7 +31011,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AssistentFrage.jsx:336",
       "2": "src/modules/assistent/components/AssistentFrage.jsx:339",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:720",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:721",
       "4": "Regler ohne Wirkung — aucun envoi sans clic",
       "5": "Regler ohne Wirkung — aucun apprentissage des gestes"
      }
@@ -31089,7 +31089,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/AuftraegeListe.jsx:65",
       "2": "src/modules/assistent/components/AuftraegeListe.jsx:98",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:735",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:736",
       "4": "Regler ohne Wirkung — aucun délai ne déclenche l'exécution",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31154,7 +31154,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:112",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:132",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:609",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:610",
       "4": "Regler ohne Wirkung — aucune création automatique",
       "5": "Regler ohne Wirkung — aucun apprentissage du rythme"
      }
@@ -31164,7 +31164,7 @@
      "profil": "einsatzleiter",
      "ecran": "Wily › Heute → fil",
      "auto": "automatisch",
-     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:557 (dauerGetan appelé après le oui l.532 ou le non l.535)",
+     "auto_beleg": "src/modules/assistent/components/AssistentFrage.jsx:558 (dauerGetan appelé après le oui l.532 ou le non l.535)",
      "stufen": {
       "1": "« fällig seit » dans Heute",
       "2": "« Jetzt vorbereiten »",
@@ -31175,7 +31175,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/HeuteReiter.jsx:102",
       "2": "src/modules/assistent/components/HeuteReiter.jsx:105",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:816",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:818",
       "4": "Regler ohne Wirkung — sur l'appareil rien ne prépare à l'heure (seul le serveur le fait, D4.assistent.dauerauftragServer)",
       "5": "Regler ohne Wirkung — aucun apprentissage"
      }
@@ -31341,7 +31341,7 @@
      "ausfuehrung": {
       "1": "src/modules/assistent/components/RueckmeldungLeiste.jsx:52",
       "2": "src/modules/assistent/components/RueckmeldungLeiste.jsx:31",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:754",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:755",
       "4": "Regler ohne Wirkung — aucun avis implicite",
       "5": "src/modules/assistent/lernenRepository.js:89"
      }
@@ -31366,9 +31366,9 @@
       "5": "Oublier les refus anciens"
      },
      "ausfuehrung": {
-      "1": "src/modules/assistent/components/AssistentFrage.jsx:982",
-      "2": "src/modules/assistent/components/AssistentFrage.jsx:987",
-      "3": "src/modules/assistent/components/AssistentFrage.jsx:766",
+      "1": "src/modules/assistent/components/AssistentFrage.jsx:984",
+      "2": "src/modules/assistent/components/AssistentFrage.jsx:989",
+      "3": "src/modules/assistent/components/AssistentFrage.jsx:767",
       "4": "Regler ohne Wirkung — aucune remise automatique",
       "5": "Regler ohne Wirkung — aucun oubli dans le temps"
      }
@@ -31379,10 +31379,10 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "réponse affichée sous une question",
-    "ou": "src/modules/assistent/components/AssistentFrage.jsx:924"
+    "ou": "src/modules/assistent/components/AssistentFrage.jsx:926"
    },
    "erkennung": {
-    "heute": "src/modules/assistent/components/AssistentFrage.jsx:924 (zeigtRueckmeldung)",
+    "heute": "src/modules/assistent/components/AssistentFrage.jsx:926 (zeigtRueckmeldung)",
     "brancher": null
    },
    "signal_aus": [
@@ -35311,7 +35311,7 @@
   {
    "id": "statistik.defizitSelMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:1238"
+    "src/modules/statistik/components/StatistikBereich.jsx:1239"
    ],
    "raison": "sessionStorage DEFIZIT_SEL : la Baustelle choisie voyage vers l'écran Wirtschaft (navigation)",
    "lot": "statistikA"
@@ -35319,7 +35319,7 @@
   {
    "id": "statistik.periodeMerken",
    "appels": [
-    "src/modules/statistik/components/StatistikBereich.jsx:2069",
+    "src/modules/statistik/components/StatistikBereich.jsx:2070",
     "src/modules/statistik/logic.js:89"
    ],
    "raison": "periodeSchreiben en sessionStorage : préférence d'affichage de la période",
@@ -35753,7 +35753,7 @@
   {
    "id": "assistent.verlaufMerken",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:545"
+    "src/modules/assistent/components/AssistentFrage.jsx:546"
    ],
    "raison": "Historique des questions sur l'appareil (gedaechtnis.js ; sur le compte sous josan.gedaechtnis) : mémoire d'affichage, pas un geste métier.",
    "lot": "assistent"
@@ -35761,7 +35761,7 @@
   {
    "id": "assistent.favoritUmschalten",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:769"
+    "src/modules/assistent/components/AssistentFrage.jsx:771"
    ],
    "raison": "Favori d'une question (étoile), préférence de l'appareil.",
    "lot": "assistent"
@@ -35769,7 +35769,7 @@
   {
    "id": "assistent.verlaufLeeren",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:848"
+    "src/modules/assistent/components/AssistentFrage.jsx:850"
    ],
    "raison": "Effacer l'historique de l'appareil : préférence locale.",
    "lot": "assistent"
@@ -35777,7 +35777,7 @@
   {
    "id": "assistent.diktatErlauben",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:672",
+    "src/modules/assistent/components/AssistentFrage.jsx:673",
     "src/modules/assistent/stimme.js:47"
    ],
    "raison": "Accord du micro stocké en localStorage (josan:assistent:stimme) : préférence de l'appareil.",
@@ -35786,7 +35786,7 @@
   {
    "id": "assistent.planSatzAblegen",
    "appels": [
-    "src/modules/assistent/components/AssistentFrage.jsx:915"
+    "src/modules/assistent/components/AssistentFrage.jsx:917"
    ],
    "raison": "Dépose la phrase « Plane … » en sessionStorage pour le Planungsassistent (boîte aux lettres, src/lib/planung/satzPost.js:27) ; rien n'est écrit au plan.",
    "lot": "assistent"
@@ -36842,7 +36842,7 @@
    "lot": "statistikB"
   },
   {
-   "ort": "src/modules/statistik/hooks.js:262",
+   "ort": "src/modules/statistik/hooks.js:265",
    "text": "Pont useStatistik.zuordnungSetzen sans appelant ; la voie réelle (befehle.metier.js:311 → kv.zuordnungSetzen) n'invalide pas ['statistik'] dans la porte.",
    "lot": "statistikB"
   },
@@ -37129,12 +37129,12 @@
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1575",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1576",
    "raison": "st.eigeneKostenLoeschen (écriture state:statistik) non vue par le grep",
    "lot": "statistikA"
   },
   {
-   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1588",
+   "ort": "src/modules/statistik/components/StatistikBereich.jsx:1589",
    "raison": "st.eigeneKostenWiederherstellen (écriture state:statistik) non vue par le grep",
    "lot": "statistikA"
   },

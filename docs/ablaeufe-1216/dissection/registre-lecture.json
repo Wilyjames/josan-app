@@ -567,7 +567,7 @@
    ]
   },
   "src/modules/dokumentation/repository.js": {
-   "lignes": 1654,
+   "lignes": 1655,
    "tranches": [
     [
      1,
@@ -598,6 +598,11 @@
      1389,
      1654,
      "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1655,
+     1655,
+     "Relu 24.12 : une ligne ajoute aux positions de coût les finances et les retenues de paie (lecture) ; le reste du fichier est décalé d'une ligne."
     ]
    ]
   },
