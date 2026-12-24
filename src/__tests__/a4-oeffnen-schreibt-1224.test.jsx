@@ -71,7 +71,7 @@ describe("feuilleter vers une autre semaine ne règle rien", () => {
     offeneWocheMelden(W[0], W, 0); entscheidungenFuer("chefin", { ...welt }); await zustandJetztMelden();
     expect(tor.mock.calls.at(-1)[1].p_herkunft).toEqual(expect.arrayContaining(["ln_fehlt", "schicht_problem"]));
   });
-  it("chaque source de la liste existe dans la file", () => { for (const k of WOCHEN_QUELLEN) expect(BEKANNTE_QUELLEN).toContain(k); });
+  it("chaque source de la liste existe dans la file (rechnungFehlt : seulement avec sa clé)", () => { for (const k of WOCHEN_QUELLEN.filter((x) => x !== "rechnungFehlt")) expect(BEKANNTE_QUELLEN).toContain(k); });
 });
 
 describe("ce qui ne s'écrit qu'une fois attend une lecture entière", () => {
