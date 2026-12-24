@@ -16,6 +16,8 @@
 //  pour le matériel ; l'Einsatzleitung pour les Schichten touchées.
 // ============================================================
 import { ketteDefinition, kettenVorschau } from "./kette.js";
+import { geheim } from "../../modules/zwillingNeu/kern/nachweisName.js";
+import { kurzHash } from "../../modules/zwillingZustand/kurzHash.js";
 
 /** L'interrupteur : read_from["smart.vorschau_kette"] = "an" (docs/schalter/smart-vorschau-kette.md). */
 export const VORSCHAU_KETTE_SCHALTER = "smart.vorschau_kette";
@@ -99,6 +101,30 @@ export const ERNEUERUNG_AUFGABE = Object.freeze({
   ersatz_nachweis_pruefen: "Nachweise des Ersatzes prüfen",
 });
 
+// ------------------------------------------------------------
+//  24.12.2026 (ABNAHME-3) — LE DOSSIER D'UNE PIÈCE MÉDICALE NE DIT PAS LAQUELLE. state:ketten est lu en entier par tous les profils
+//  de la Dispo ; le contexte portait « Bahnarzt-Untersuchung » + la personne, l'objektId finissait sur le type (« …:dt-g25 »).
+//  Ici : « Pflichtnachweis », sans échéance, et une empreinte de l'ancien identifiant. Qui a le droit garde le vrai nom dans la
+//  proposition (lue du dossier du personnel) : la même empreinte y ramène. Le serveur fait pareil (20261224000400).
+//  L'EMPREINTE N'EST PAS UN SECRET : qui connaît déjà la personne et tous les types peut l'essayer. Elle cesse de le DIRE.
+// ------------------------------------------------------------
+export const PFLICHTNACHWEIS = "Pflichtnachweis";
+const NACHWEIS_QUELLE = "nachweisLaeuftAb", OPAK = "pflicht-";
+const opak = (rest) => OPAK + kurzHash(String(rest).trim().toLowerCase());
+/** Le contexte tel qu'il peut être écrit et montré ; tout autre contexte revient tel quel (même objet). La catégorie du type décide (`medizinisch`, `typFrei`) ;
+ *  type inconnu : le mot, et un nom inconnu compte comme médical. */
+export function kontextOhneMedizin(k, medizinisch = false) {
+  if (!k || typeof k !== "object" || k.quelle !== NACHWEIS_QUELLE || k.name === PFLICHTNACHWEIS || k.typFrei === true || !(medizinisch || geheim(String(k.name || "")))) return k;
+  const id = String(k.objektId || ""), rest = id.slice(NACHWEIS_QUELLE.length + 1);
+  return { ...k, name: PFLICHTNACHWEIS, frist: null, objektId: !id.startsWith(NACHWEIS_QUELLE + ":") || rest.startsWith(OPAK) ? id : `${NACHWEIS_QUELLE}:${opak(rest)}` };
+}
+/** `alt` (l'id d'un dossier ouvert avant) et `neu` nomment-ils le même dossier ? L'ancien se retrouve, il ne s'en ouvre pas un second. */
+export function gleichesDossier(alt, neu) {
+  if (alt === neu) return true;
+  const m = /^([a-z_]+:nachweislaeuftab:)(.+)$/.exec(String(alt || ""));
+  return !!m && !m[2].startsWith(OPAK) && String(neu || "") === m[1] + opak(m[2]);
+}
+
 /** L'identifiant du dossier : la chaîne et l'objet de l'échéance (idempotent). */
 export const erneuerungKetteId = (k) => String((k && k.objektId) || "").trim().toLowerCase();
 export const erneuerungPflicht = (k) => (erneuerungKetteId(k) ? null : "ohne_objekt");
@@ -159,8 +185,8 @@ export function erneuerungVorschlaege(welt, opt = {}) {
       const imHorizont = frist ? (!bis || frist <= bis) : betroffen.length > 0;
       if (!imHorizont) continue;
       const name = txt(x.title) || txt(x.name) || txt(x.titel) || objektId;
-      const kontextBasis = { objektId: `${q.quelle}:${objektId}`, quelle: q.quelle, name,
-        person: txt(x.person), baustelle: txt(x.baustelle), frist: frist || null };
+      const kontextBasis = kontextOhneMedizin({ objektId: `${q.quelle}:${objektId}`, quelle: q.quelle, name,
+        person: txt(x.person), baustelle: txt(x.baustelle), frist: frist || null, ...(x.typFrei && !x.medizinisch ? { typFrei: true } : null) }, x.medizinisch === true);
       const vorschlaege = [{ kette: q.kette, verantwortlich: q.verantwortlich,
         kontext: kontextBasis, vorschau: kettenVorschau(ERNEUERUNG_KETTEN[q.kette]) }];
       // Le remplacement n'a de sens que si des Schichten sont touchées.
@@ -170,11 +196,30 @@ export function erneuerungVorschlaege(welt, opt = {}) {
           vorschau: kettenVorschau(ERSATZ_SCHICHTEN_KETTE) });
       }
       out.push({ id: `${q.quelle}:${objektId}`, quelle: q.quelle, name, frist: frist || null,
-        betroffen, vorschlaege, gestartet: false });
+        betroffen, vorschlaege, gestartet: false, person: txt(x.person), ...(x.medizinisch ? { medizinisch: true } : x.typFrei ? { typFrei: true } : null) });
     }
   }
   out.sort((a, b) => (a.frist || "9999") < (b.frist || "9999") ? -1 : (a.frist || "9999") > (b.frist || "9999") ? 1 : a.id.localeCompare(b.id));
   return out;
+}
+
+/**
+ *  24.12.2026 (COORD4 : 59 Fristen, 19 180 px au téléphone, la même pièce écrite dix fois SANS dire à qui) — UNE LIGNE PAR OBJET : la personne
+ *  pour ses pièces et son permis, le véhicule, le matériel. Chaque Frist reste là, avec ses propres chaînes ; rien n'est réuni ni perdu.
+ *  @returns `[{ id, name, frist, schichten, fristen:[proposition] }]`, l'échéance la plus proche d'abord, sans date à la fin.
+ */
+export function fristGruppen(vorschlaege) {
+  const g = new Map(), nah = (a, b) => (a.frist || "9999").localeCompare(b.frist || "9999");
+  for (const v of Array.isArray(vorschlaege) ? vorschlaege : []) {
+    const mensch = v.quelle === "nachweisLaeuftAb" || v.quelle === "fuehrerscheinLaeuftAb" ? txt(v.person) : "";
+    const k = mensch ? `person:${mensch.toLowerCase()}` : v.id;
+    if (!g.has(k)) g.set(k, { id: k, name: mensch || v.name, person: !!mensch, fristen: [] });
+    g.get(k).fristen.push(v);
+  }
+  return [...g.values()].map((x) => {
+    const fristen = [...x.fristen].sort(nah), schichten = new Set(fristen.flatMap((v) => v.betroffen.map((s, i) => (txt(s.tag) && `${tagIso(s.tag)}|${txt(s.sid) || txt(s.baustelle)}`) || txt(s.sid) || txt(s.id) || `${v.id}|${i}`)));
+    return { ...x, fristen, frist: fristen[0].frist, schichten: schichten.size };
+  }).sort((a, b) => nah(a, b) || b.schichten - a.schichten || a.name.localeCompare(b.name, "de"));
 }
 
 /** Les propositions qu'UN profil lit.

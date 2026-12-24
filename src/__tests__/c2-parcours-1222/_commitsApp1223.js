@@ -3,6 +3,10 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "8601d7a4ec7bc5b9c81acccbb7befe0b38b72bc1",   // A5 : « Fertig » seulement quand le serveur l'a
+  "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 (MaHeute.jsx) : la Schicht de nuit en cours garde l'en-tête et son Feierabend
+  "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ma:start_ohne_akte_1224 (éteinte) : un Mitarbeiter sans Akte lit ce qu'il a à faire
+  "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), « Bei dir » et « Mehr zur Lage »
   "baafecc390132f283967b68b307e2cc7ef535497",   // COORD4 (24.12) : Wochenplan, le filtre se pose sur la réponse de la porte (nurSicher)
   "37f4f65f55be6194d85ec31369a631f5a64fe8dd",   // COORD4 (24.12) : « pas de réponse » sur les Pflichtnachweise n'est plus un conflit (nurSicher, medizinStand)
   "7016a476a5f5a01397784a33d99778ce867fcf4b",   // A6 (24.12) : Lohn-Monat au téléphone, une carte par personne ; seulement des classes et des noms de colonnes, aucun montant
@@ -30,11 +34,15 @@ export const COMMITS_APP_1223 = Object.freeze([
   "0088a27aaafbd26d71124a43422986cae9ec566b",   // A4 : Material, les positions en fiches (ressourcen:platz_1223, AUS)
   "f70e26ae636a3bd65f23316cbdf8cbc680bcfe78",   // A4 : Material, les Baustellen de la semaine en lignes (ressourcen:platz_1223, AUS), permis par COORD4
   "305a18bc77a4e0945c2baa2e325104108949d6d9",   // Lage : la situation en une phrase (S5) ; dans App.jsx, un seul mot de plus : `plan` donné à la Lage si le profil a le Wochenplan
+  "60856a9234f8d375244a1fc286a52374c7cdfa33",   // Z5 : Monatsabschluss pas lu (fix:monat_ungelesen_1224)
+  "e1d03fdfe0e2340a1b07e1cf21bc81609f1f9288",   // MA-3 24.12 : ligne 3039, l'ordre des deux
+  "5292b0e080e83c32003ef23fdb3a2f80e2a31099",   // MA-3 24.12 : la copie du plan sur l'écran de démarrage (lignes 377 et 3039)
   "7fac14380cccaf5ba309a8b0b8ee33d4587e16c1",   // MA-3 sur h98 : la tuile du Cockpit suit sa propre source ; gardes nommés
   "785efcfa2c1fc75f9aef2011f3afd5fcb2a9647d",   // MA-3 : les fenêtres de Material, Tanken, Fuhrpark, Fahrgemeinschaft, Datencenter et Disposition ne disent plus 
   "dfe3867a03b45cdcaf53fa6672a44f870f719742",   // MA-3 : Fahrgemeinschaft, Material et Datencenter ne disent plus 0 quand la source n'est pas lue
   "ea025d0a06fd2e5bf2116aebde096d8170f66584",   // MA-3 lot 8, gardes : les tests suivent, deux fichiers épinglés rendus
   "52c0a9885789c709177d97173b0b2fca3c3afe95",   // MA-3 lot 8, suite : GF-Cockpit, Tagesberichte, Verwaltung, Unterkunft ; Team montre les chats
+  "ad841ea704736ac8408350f905a9cf8786996e1a",   // MA-1, 24.12. : ein nicht gelesener Plan heißt nicht mehr « Heute frei » (App.jsx unberührt)
   "92b10aa45e1117efabed205a778553d4c95a16ea",   // Baustelle : une carte en tête du Kasten, où elle en est, ce qui manque et qui le fait (baustelle:karte_1223, é
   "fcca8cab6a7c56a75d36bd8b626323fedb6a8e79",   // Carte de la Baustelle : sous l'en-tête du Kasten, le nom et la fermeture restent en haut
   "26822aa4798a364b25aea73ee3fc2e01c33c03fb",   // Carte de la Baustelle : une facture du Rechnungsausgang pas encore posée ici se dit ; lecteur du registre d'en
@@ -128,7 +136,6 @@ export const COMMITS_APP_1223 = Object.freeze([
   "3d8cdf8866024fe09e89d820da9556e97bf8c17b",   // Porte des automates : la garde vient après celles d'hier ; bancs voisins complétés, aucun affaibli
   "83d8378b48477606a1167bb2bca975e4b12e49b7",   // app_config pas lue : aucun automate n'écrit, et il repart seul dès que la carte arrive (C4-ABNAHME-3)
   // COORD2, réunion h98c (23.12. au soir)
-  "80909030e0e1a04f28aaf6fef54e11a7aca047a7",   // Lage : l'ordre du Chef (19:40), la Lage connue en haut, « Bei dir » en une ligne
   "127e0e8d7196328c91378a72383e6f450e3c0d12",   // Ersatzkette : le remplaçant reçoit son plan, puis il peut confirmer
   "834737721563579851ad9c17c41fe7160ed052e1",   // Wochenplan : une saisie faite pendant une panne du serveur (5xx) reste gardée, se dit et repart
   "6ec12354964050819c1b39e4286e245dbf2f6610",   // Z5 : Anträge : was heute und morgen Ersatz braucht, steht oben und öffnet die Ersatzkette
@@ -170,19 +177,44 @@ export const COMMITS_APP_1223 = Object.freeze([
   "b47861db81bf94a3c75622dd49043c4fb207323d",   // « 12/15 Leute bestätigt » : une Absage n'est plus une confirmation
   "faf9da5eec4b490da9b5c135fff7b384c4adbe31",   // A4 : le personnel non lu ne fait plus dire « nicht mehr vorhanden » ni « Lohn ≈ 0,00 € » (A4_UNGELESEN_APP)
   "9a7b94fea97111f03e13ba87b6dd04b7bdeb3bc1",   // A4 : la même question par namenUngelesen()
-  "5f627300ac61358daa5b42df13bb4ce4171b3935",   // S5 (24.12) : der Lohn-Monat öffnet auf dem Monat der Zeile (lohnMonatWunsch), ein Import und ein Wert
+  "7470902aebdccde0dc30afe44a1a3841d72226ed",   // A4 : la même ligne, posée une ligne plus haut (A4_UNGELESEN_APP)
+  "403ae731b13be4aa6981c2bee59a57900fd4062f",   // A4 : la coque dit quelle semaine est ouverte (A4_UNGELESEN_APP)
   "02a71f1b84dce30f77591347fa06874a9a714dff",   // A4 : pas de photo de la semaine quand une lecture est tombée (A4_UNGELESEN_APP)
   "f96cd45d3a7652663dec08e3dc71948a00d2d40f",   // A4 : la garde « lecture tombée » de la photo, dans son attente de 10 s (A4_UNGELESEN_APP)
   "8e94634a667884644504c8d02959de50b265067b",   // A4 : la photo de la semaine attend 10 s sans changement (A4_UNGELESEN_APP)
+  "fa461b811df22290921656f050fd07a405f70c4c",   // A4 : la photo de la semaine attend une file entière et immobile (A4_UNGELESEN_APP)
+  // A1, bloc unique du bas (24.12., seite:ein_block_1224, AUS)
+  "625b3d60d53c0f145958fed6f2e2500422e1360c",   // un seul bloc au bas de chaque page
+  "8d76760de7079bb057aa5c740f4aac1a7c982eb0",   // ses lignes d'App.jsx, chacune unique pour la liste fermée,
+  "604eee9a89706f45cb9a64b5b54fb52d512d107b", // A6 : Stundenlöhne au téléphone, une carte par personne
+  "92c7d10ab5ed05f37c7e28cf09ea8041ad717b92",   // S5 (24.12) : les heures de la ligne du mois passées à Koordination et gfcockpit
+  "7016a476a5f5a01397784a33d99778ce867fcf4b",   // A6 (24.12) : Lohn-Monat au téléphone, une carte par personne ; seulement des classes et des noms de colonnes, aucun montant
+  "baafecc390132f283967b68b307e2cc7ef535497",   // Z0 (24.12) : Wochenplan, le filtre se pose sur la réponse de la porte
+  "37f4f65f55be6194d85ec31369a631f5a64fe8dd",   // Z0 (24.12) : « pas de réponse » sur les Pflichtnachweise n'est plus un conflit ; Plansperre je Funktion
+  "2a87aac4644e70ab8dc296eb08bcb82baf937f4b",   // MA (24.12) : ne touche que MaHeute.jsx (plan pas lu), ses lignes sont nommées dans _ma1-1223-zeilen.js ; App.jsx y porte une écriture du milieu
+  "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ABNAHME-2 (24.12) : Mitarbeiter sans Akte, ma:start_ohne_akte_1224 (éteinte)
+  "636ce56336f27574e66a04f78debe5cc1bfa969e",   // M2 (24.12) : une pièce médicale pas lisible n'est pas une pièce qui manque ; première écriture de medizinStand(), la finale est dans la liste fermée des onglets
+  "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 : la Schicht de nuit en cours garde l'en-tête, « Krank gemeldet » vient dessous (MaHeute.jsx seulement)
+  "8601d7a4ec7bc5b9c81acccbb7befe0b38b72bc1",   // A5 : « Fertig » seulement quand le serveur l'a
+  "e95daf7919261e2fd2f8e2a708385ddd2ffef537",   // CSS-BUERO : huit écrans plus courts au téléphone
+  "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
+  "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
+// Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
+  "88a938327601268e1fafb9e41a0156b4e2e93495",   // A4 24.12 : la correction de la production dans la tête ; un import en double retiré (nichtAllesGeladen était déjà là)
+  "c599bba9a8943055de979e85e8b15154abe53cce",   // Suite : 03dd8c42dbb (A4) ; les imports des deux côtés, sans doublon
+  "6631d3e9db0c6415fc0c1aa6629616e5fd1838a2",   // Suite : 0ac70b9420f (A4), déjà dedans ; notre ligne d'import gardée
   "0a2bcbf77adfb43c2294a09fa7ca107133d79485",   // COORD4, suite (90ed6f06a2f) ; App.jsx relu : ouvrir une page n'écrit plus rien pendant une panne
   "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Réunion c4/h98-suite-1224 (abad7f0c93c) ; App.jsx relu : l'union des deux côtés (Kpi avec zu et q, les imports des deux), rien d'autre
   "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 : Réunion : tête fraîche de c4/h98-konto-1223 (bf239b6ab6f)
   "ccf7fc098e256225b6f96cfe13f89114a673d74f",   // Réunion K11 (f242da73f32), App.jsx relu : lageDaten une fois par dessin, absage et lageGeh de la tête gardés ; rien d'autre
   "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Réunion c4/h98-essai-1224 (b57a84fab94) ; App.jsx relu : l'union des deux côtés (Kosten : nos Ausfälle et « nicht gelesen » d'A4 ; la carte de la Baustelle en bas du Kasten)
   "4034e5230009ec57b7edee1119542988267c0df0",   // MA-3 lot 8 : dans la fusion, chaque nombre du Dashboard lié à ses propres lectures (QUELLE, q) ; App.jsx seul
+  "db2ce567bfe65ac48f4ba4ede6c99a2440a9277b",   // h100 : c4/oeffnen-schreibt-prod-1224 @ 03dd8c42dbb, App.jsx ligne 35 (un import de plus)
+  "6631d3e9db0c6415fc0c1aa6629616e5fd1838a2",   // Suite : 0ac70b9420f d'A4, App.jsx ligne 35
   "60ea5136dd5e9eee9c854d3e7cbd5320a50e929c",   // Réunion : c4/h98-suite-1224 @ ff9c5fb8196 dans les lots MA-3 ; App.jsx ligne 35, les deux imports
   "b1f31215172e2493703bf2484c53573028781d4c",   // Réunion : app-ma @ 84a467b1b72 (MA-TELEFON lot 4)
   "5a307a898c13de469f5b1e2598ed6958de76373c",   // Réunion : a1-wochenplan @ fd2d9af97e0 (lot 5)
@@ -238,9 +270,10 @@ export const FUSIONEN_APP_1223 = Object.freeze([
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
-  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Réunion c4/h98-suite-1224 (abad7f0c93c) ; MaHeute.jsx relu : les gestes des deux côtés (antwortFehlt, mappeH, platz), rien d'autre
-  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 : Réunion : tête fraîche de c4/h98-konto-1223 (bf239b6ab6f)
-  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Réunion c4/h98-essai-1224 (b57a84fab94) ; MaHeute.jsx : notre ligne entière (platz, unten), rien d'autre
-  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Réunion : c4/h98-konto-1223, la version de production, nos gestes par-dessus
-  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Réunion : « Kann nicht » dans le Wochenplan, le Fahrer absent, les Fahrten saisies à la main (Z5, clés éteintes)
+  "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Z2 24.12, relu ligne par ligne : les imports et les conditions des deux côtés (stand, morgenKarte, krankT.darunter), rien d'autre
+  "ba551a4c68c05d43791a4c8f32b6bab6e6a6919b",   // Z2 24.12, relu ligne par ligne : les imports des deux côtés ; MaHeute sans ligne neuve
+  "87910406c7c7305faeecf8aa172b92c97fbb091f",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés ; MaHeute sans ligne neuve
+  "16094196769f63f75cd0d9b886f116628b30c9aa",   // Z2 24.12, relu ligne par ligne : les paramètres de Kpi et la condition de MaHeute, des deux côtés
+  "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // Z2 24.12, relu ligne par ligne : aucune ligne neuve
+  "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // Z2 24.12, relu ligne par ligne : les gestes des deux côtés
 ]);

@@ -21,6 +21,7 @@ export const HAS_EBEN = Object.freeze([
   { alt: ":has(>.tb-zwei-josan:not(:empty))", neu: ":where(:has(>.tb-zwei-josan)):not(:has(>.tb-zwei-josan:empty))", gilt: "une seule case Josan (MeinTagesbericht.jsx)" },
   { alt: ":has(>.tb-zwei-seit:not(:empty))", neu: ":where(:has(>.tb-zwei-seit)):not(:has(>.tb-zwei-seit:empty))", gilt: "une seule case « seit » (MeinTagesbericht.jsx)" },
   { alt: ".mx-kv:has(>b:not(.mx-plak))", neu: ".mx-kv:has(>b:first-of-type)", gilt: "la première valeur d'une grille n'est jamais une plaque (ProfilMaquette.jsx, ses deux grilles)" },
+  { alt: ".mx-sh-f:has(>#wferr:not([hidden]))", neu: ".mx-sh-f:where(:has(>#wferr)):not(:has(>#wferr[hidden]))", gilt: "un seul message d'erreur par pied de feuille (MaC2Einreichen.jsx)" },
 ]);
 /** Sans les blancs et guillemets que les outils ajoutent ou retirent : `:has(> :not(x))` = `:has(>:not(x))`, `[a="b"]` = `[a=b]`. */
 export const glatt = (s) => s.replace(/\s*([>+~,(])\s*/g, "$1").replace(/\s+\)/g, ")").replace(/=(["'])([-\w]+)\1/g, "=$2").replace(/\s+/g, " ");

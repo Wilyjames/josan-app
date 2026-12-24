@@ -25,7 +25,7 @@ import { notificationsRepository } from "../notifications/repository.js";
 import { einsaetzeImZeitraum } from "../../lib/woche.js";
 import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 (ZF-m5)
 import { feiertageFuerJahr, maByName } from "../../lib/lohn.js";
-import { clean } from "../../lib/format.js"; import { berlinDatum } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js"; import { wartetInSchlange } from "../../lib/ehrlicheRueckmeldung.js"; import { berlinDatum } from "../../lib/dates.js";
 import { tt, ttFor } from "../../i18n.js"; import { ansichtenVon } from "../../lib/roles.js"; import { urlaubKontoZiel } from "./urlaubGenehmigung.js"; import { vorausZusatz } from "../verwaltung/urlaubVoraus1223.js";
 import { KRANK_IM_URLAUB_EMPFAENGER, urlaubstageImKrank, antragStatusMeldung,
   krankMitAU } from "./logic.js";
@@ -96,7 +96,7 @@ export async function urlaubGenehmigtWirkung(a, { data = null, akteur = null, sa
     sage("Urlaubstage konnten NICHT vom Konto abgezogen werden", "err");
     return { ok: false, fehler: e };
   }
-  if (r.tage > 0) sage(r.kontoNeu ? `🏖 ${r.tage} ${tt("Urlaubstag(e) gezählt — Urlaubskonto neu angelegt, Anspruch fehlt")}` : `🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}${vorausZusatz(r.konto, a.id)}`, r.kontoNeu ? "warn" : undefined);   // BA06-B5 (M1.ba-03b) : sans compte, le compte est CRÉÉ (verwaltung rend kontoNeu) — l'écran dit la vérité
+  if (r.tage > 0) sage(r.kontoNeu ? `🏖 ${r.tage} ${tt("Urlaubstag(e) gezählt — Urlaubskonto neu angelegt, Anspruch fehlt")}` : `🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}${vorausZusatz(r.konto, a.id)}`, r.kontoNeu && !wartetInSchlange("state:verwaltung") ? "warn" : undefined);   // BA06-B5 (M1.ba-03b) : sans compte, le compte est CRÉÉ (verwaltung rend kontoNeu) — l'écran dit la vérité
   // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
   // recomptent pas, et l'écran le DIT au lieu de se taire.
   else if (r.schonGedeckt) sage(`🏖 ${tt("Tage schon durch anderen Urlaub gezählt — 0 abgezogen")}`, "warn");

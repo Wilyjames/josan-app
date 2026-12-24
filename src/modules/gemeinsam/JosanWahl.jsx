@@ -150,6 +150,9 @@ export default function JosanWahl({
 
   // Le clic à côté referme. Posé seulement quand la feuille est ouverte :
   // un écouteur qui vit tout le temps est un écouteur qu'on oublie.
+  // MA-TELEFON (24.12) : le brouillon du téléphone (lib/entwurfTelefon.js) remet un choix par cette poignée. Une propriété, pas un attribut : le balisage ne change pas.
+  useEffect(() => { if (knopf.current) knopf.current.josanWahl = disabled || lesen ? null : { wert, setzen: (w) => { const o = options.find((x) => x.wert === w && !x.gesperrt); if (o && onChange) onChange({ target: { value: o.wert } }); return !!o; } }; });
+
   useEffect(() => {
     if (!offen) return undefined;
     const ailleurs = (ev) => {

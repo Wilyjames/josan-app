@@ -12,7 +12,7 @@
 //  magasins ne dit une chose que l'autre ne dit pas.
 // ============================================================
 import { planungRepository } from "../../data/repositories/planung.js";
-import { rechnungRepository, lnRechnungRueckwegAn, dokLesenR9 } from "./rechnungRepository.js";
+import { rechnungRepository, zuordnungGlockenZurueck, lnRechnungRueckwegAn, dokLesenR9 } from "./rechnungRepository.js";
 import { dbPflichtenAn, reOhneLnGrund, kastenHatAngenommenesDokument } from "./rechnungLnPflicht.js";
 import { DAYS_S, dayDate, isoDay } from "../../lib/dates.js";
 import { rechnungZeitraum } from "./rechnung.js";
@@ -141,7 +141,7 @@ export async function rechnungZuordnenMitPlan({ e, nr, betrag = null, akteur, ma
       if (!vorher) await rechnungRepository.aufheben({ key: e.key, akteur, baustelle: e.title, grund: "Plan nicht gespeichert: " + grund, tage: e.tage });
       else if (vorher.abgelehnt) await rechnungRepository.ablehnen({ key: e.key, nr: vorher.nr, betrag: vorher.betrag, akteur: vorher.abgelehnt_von || akteur, baustelle: e.title, tage: e.tage, grund: vorher.abgelehnt_grund || "Plan nicht gespeichert" }); /* MOD-LN 1111 · 13 : l'état d'avant était un REFUS — il revient refusé, pas « bestätigt » */ else if (clean(vorher.nr) !== clean(nr) || String(vorher.betrag) !== String(betrag))
         await rechnungRepository[lnRechnungRueckwegAn() ? "zuruecksetzen" : "bestaetigen"]({ key: e.key, vorher, nr: vorher.nr, betrag: vorher.betrag, akteur, baustelle: e.title, manuell: !!vorher.manuell, grund: "Plan nicht gespeichert: " + grund, tage: e.tage });   // P3 P40 (F-PLAN-08) : sous ln:rechnung_rueckweg, `zuruecksetzen` rend l'état d'avant TEL QUEL (Zeitraum, auteur) ; AUS = ré-bestaetigen d'hier (`vorher` et `grund` ignorés par bestaetigen)
-    } catch (zurueck) { console.warn("[ln] Zuordnung zurücksetzen", zurueck); }
+    } catch (zurueck) { console.warn("[ln] Zuordnung zurücksetzen", zurueck); } if (!vorher || String(vorher.nr || "") !== String(nr || "")) await zuordnungGlockenZurueck(e.key, nr);   // 24.12 · A5 : la Zuordnung est reprise, sa cloche aussi (elle partait quand même à la direction)
     throw new Error(`${tt("Rechnung nicht zugeordnet — der Plan wurde nicht gespeichert:")} ${grund}`, { cause: err });   // REV-LN 1111 · D9 : la cause voyage (eslint preserve-caught-error)
   }
 }

@@ -82,7 +82,7 @@ const SOUS_TITRE_BILANZ =
 describe("X16-LANG · le nombre sort de la clef, et la phrase se traduit nue", () => {
   it("④ `Sec` passe son titre ET son sous-titre par `ttSatz` — sinon le gabarit n'est jamais cherché", () => {
     const sec = APP.slice(APP.indexOf("function Sec({"), APP.indexOf("function StammTextFeld("));
-    expect(sec, "le titre d'une section peut porter un nombre (« MITARBEITER (5) … »)").toContain("ttSatz(t)");
+    expect(sec, "le titre d'une section peut porter un nombre (« MITARBEITER (5) … »)").toMatch(/ttSatz\((?:titelOhneNull\()?t\)/);   // A3 (23.12) : titelOhneNull ôte seulement un nombre pas lu
     expect(sec, "le sous-titre de la bilanz en porte un aussi (« … Tabelle (09) … »)").toContain("ttSatz(sub)");
   });
 

@@ -30,7 +30,7 @@ import {
   NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS,
 } from "../lib/kompass.js";
 import { premiumUeberallAn } from "../modules/zwillingRegler/premium/schalter.js"; import KompassPremium from "../modules/zwillingRegler/premium/KompassPremium.jsx";   // Z1 D1 (13.12) : zwilling:premium_ueberall_1213 (AUS : rien d'ici)
-import { zeilenVon } from "../lib/entscheidungZeilen.js"; import FaelleBox, { Rolle } from "./FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "./zeilenWorte.js";
+import { faelleZahl, zeilenVon } from "../lib/entscheidungZeilen.js"; import FaelleBox from "./FaelleBox.jsx"; import { zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "./zeilenWorte.js";
 
 /** Une ligne qui NOMME un manque. Elle ne remplace pas une valeur : elle dit
  *  qu'il n'y en a pas, ce qui n'est pas la même chose qu'un vide. */
@@ -175,7 +175,7 @@ export default function Kompass({
       <h3 className="kp-h">
         <span>{tt(titel)}</span>
         {aufgaben.length
-          ? <span className="sm-chip" data-anker="kompass-anzahl">{zeilen.length}</span>
+          ? <span className="sm-chip" data-anker="kompass-anzahl">{zeilenFaelle(zeilen.length, faelleZahl(aufgaben))}</span>
           : null}
       </h3>
 
@@ -197,12 +197,12 @@ export default function Kompass({
         : null}
 
       {aufgaben.length
-        ? <Rolle anzahl={zeilen.length} label={tt("Offene Entscheidungen")}><ul className="kp-liste" data-anker="kompass-liste">
+        ? <ul className="kp-liste" data-anker="kompass-liste">
           {zeilen.map((a) => (a.gruppe
             ? <Gruppe key={a.id} z={a} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />
             : <Aufgabe key={a.id} a={a} onGehZu={onGehZu}
               onVertagen={onVertagen} onAblehnen={onAblehnen} />))}
-        </ul></Rolle>
+        </ul>
         : <p className="sm-leer" data-anker="kompass-leer">
           {tt("Die Warteschlange wurde gelesen: für diese Rolle steht nichts offen.")}</p>}
 

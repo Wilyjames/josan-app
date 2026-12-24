@@ -4,7 +4,7 @@
 //  le Provider est monté dans main.jsx, rien d'autre ne change.
 // ============================================================
 import { QueryClient } from "@tanstack/react-query"; import { geteiltVergessen, geteiltAnGlocke } from "./leseGeteilt.js";   // LOT M (11.11) : les lectures partagées suivent le compte et la cloche
-import { kanalAnschliessen } from "../lib/lesefehlerKanal.js";   // T44 I2 : une requête tombée est nommée dans « Quelle fehlt » (fehler:lesefehler_kanal, AUS : rien)
+import { leseBremseVergessen } from "./leseBremse.js"; import { kanalAnschliessen } from "../lib/lesefehlerKanal.js";   // T44 I2 : une requête tombée est nommée dans « Quelle fehlt » (fehler:lesefehler_kanal, AUS : rien)
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -46,7 +46,7 @@ let identitaetDesCaches;   // undefined = encore aucune identité vue
 export function cacheIdentitaet(neu, client = queryClient) {
   const wer = neu || null;
   const vorher = identitaetDesCaches;
-  identitaetDesCaches = wer; if (vorher !== wer) geteiltVergessen();   // LOT M : une lecture gardée appartient à SON compte
+  identitaetDesCaches = wer; if (vorher !== wer) { geteiltVergessen(); leseBremseVergessen(); }   // LOT M : une lecture gardée appartient à SON compte
   if (vorher === wer) return false;
   // Première identité vue ET cache vide : rien à protéger.
   if (vorher === undefined && client.getQueryCache().getAll().length === 0) return false;

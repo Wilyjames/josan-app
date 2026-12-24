@@ -22,7 +22,7 @@
     [
      1,
      194,
-     "Le code générique funktion_folge pour le moteur src/lib/ketten : folgeDefinition (sous tagesbericht:modul ET tagesbericht:ablauf), folgeAufgabenKette, folgeVorgaengerLesen (lit todoRepository.uebersicht l. 73 — lecture), empfaengerLesen/profilEmpfangLesen/dossierModellLesen (RPC lues via ablaufRepository), folgeAusfuehren = l'EXÉCUTANT d'une étape appelé par src/lib/ketten/repository.js:920 : relit les todos (l. 138), ne réécrit jamais une tâche posée, sinon todoRepository.todoSpeichern (l. 155) chez le porteur du jour ou le profil ; teileAusfuehren pose une tâche par partie (l. 181) après avoir lu tous les destinataires. Aucune cloche propre : celle de koordination ne part que pour besitzerRolle."
+     "Le code générique funktion_folge pour le moteur src/lib/ketten : folgeDefinition (sous tagesbericht:modul ET tagesbericht:ablauf), folgeAufgabenKette, folgeVorgaengerLesen (lit todoRepository.uebersicht l. 73 — lecture), empfaengerLesen/profilEmpfangLesen/dossierModellLesen (RPC lues via ablaufRepository), folgeAusfuehren = l'EXÉCUTANT d'une étape appelé par src/lib/ketten/repository.js:921 : relit les todos (l. 138), ne réécrit jamais une tâche posée, sinon todoRepository.todoSpeichern (l. 155) chez le porteur du jour ou le profil ; teileAusfuehren pose une tâche par partie (l. 181) après avoir lu tous les destinataires. Aucune cloche propre : celle de koordination ne part que pour besitzerRolle."
     ]
    ]
   },
@@ -782,7 +782,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:332 (propositions du Netz)",
+      "src/modules/tagesbericht/netzVorschlaege.js:318 (propositions du Netz)",
       "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:171 (modèles existants)"
      ],
      "schwelle": "une même suite de tâches de fonctions observée ≥ 3 fois sans modèle → brouillon de modèle proposé ; jamais d'étape vers une fonction de paie (P5)",
@@ -813,7 +813,7 @@
     "src/modules/tagesbericht/ablaufRepository.js:143",
     "src/modules/tagesbericht/ablaufRepository.js:145",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:157",
-    "src/modules/tagesbericht/netzVorschlaege.js:332"
+    "src/modules/tagesbericht/netzVorschlaege.js:318"
    ],
    "ecrit": [
     {
@@ -877,7 +877,7 @@
    "stufen": {
     "1": {
      "tut": "la proposition de départ apparaît (NetzVorschlaege), la Leitung clique",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "2": {
      "tut": "proposition avec délai d'Einspruch (einspruch_stunden)",
@@ -885,7 +885,7 @@
     },
     "3": {
      "tut": "le moteur démarre après le Ja (« Annehmen »)",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "4": {
      "tut": "le moteur démarre seul (starten:vorschlag)",
@@ -908,7 +908,7 @@
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/lib/ketten/repository.js:920"
+    "src/lib/ketten/repository.js:921"
    ],
    "ecrit": [
     {
@@ -916,7 +916,7 @@
      "cible": "state:koordination.todos (kette:<dossier>:folge_<n>[:teil_<k>])"
     }
    ],
-   "ecran": "aucun (moteur src/lib/ketten/repository.js:920, appelé par starten / leitungWeitergeben / nachziehen)",
+   "ecran": "aucun (moteur src/lib/ketten/repository.js:921, appelé par starten / leitungWeitergeben / nachziehen)",
    "bouton": "aucun",
    "declencheur": "geste:tagesbericht.ablaufStarten | geste:tagesbericht.ablaufDossierLeitung",
    "suivants": [
@@ -941,13 +941,13 @@
    "ereignis": {
     "art": "signal",
     "was": "oui d'une étape funktion_folge dans state:ketten (schrittAusfuehren)",
-    "erkannt": "src/lib/ketten/repository.js:920",
+    "erkannt": "src/lib/ketten/repository.js:921",
     "brancher": ""
    },
    "signal_aus": "tâche dans state:koordination ; cloche au profil (src/modules/koordination/repository.js:420) ; rien pour une tâche à porteur",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/lib/ketten/repository.js:920 (AUSFUEHRER funktion_folge → folgeAusfuehren)"
+    "beleg": "src/lib/ketten/repository.js:921 (AUSFUEHRER funktion_folge → folgeAusfuehren)"
    },
    "stufen": {
     "1": {
@@ -1632,7 +1632,7 @@
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzLeitung.jsx:56",
-    "src/modules/tagesbericht/netzVorschlaege.js:524",
+    "src/modules/tagesbericht/netzVorschlaege.js:510",
     "supabase/migrations/20261202000310_netz_perf_lesen.sql:567"
    ],
    "ecrit": [
@@ -1715,7 +1715,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:458",
+    "src/modules/tagesbericht/netzVorschlaege.js:444",
     "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:23",
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
    ],
@@ -1791,7 +1791,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:463",
+    "src/modules/tagesbericht/netzVorschlaege.js:449",
     "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:122"
    ],
    "ecrit": [
@@ -2027,7 +2027,7 @@
    },
    "endSignal": {
     "was": "tâche de la première étape posée chez le porteur de la fonction (state:koordination)",
-    "beleg": "src/lib/ketten/repository.js:920"
+    "beleg": "src/lib/ketten/repository.js:921"
    },
    "weiter": [
     "D2.tagesbericht.ablaufSchritt"

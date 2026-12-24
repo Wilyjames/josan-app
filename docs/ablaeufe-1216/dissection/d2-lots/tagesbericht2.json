@@ -2463,7 +2463,7 @@
    "appels": [],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83",
-    "src/modules/tagesbericht/netzVorschlaege.js:492"
+    "src/modules/tagesbericht/netzVorschlaege.js:478"
    ],
    "ecrit": [
     {
@@ -2531,8 +2531,8 @@
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:140",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:151",
-    "src/modules/tagesbericht/netzVorschlaege.js:447",
-    "src/modules/tagesbericht/netzVorschlaege.js:453"
+    "src/modules/tagesbericht/netzVorschlaege.js:433",
+    "src/modules/tagesbericht/netzVorschlaege.js:439"
    ],
    "ecrit": [
     {
@@ -2612,7 +2612,7 @@
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:164",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:194",
-    "src/modules/tagesbericht/netzVorschlaege.js:458"
+    "src/modules/tagesbericht/netzVorschlaege.js:444"
    ],
    "ecrit": [
     {
@@ -2678,7 +2678,7 @@
    "appels": [],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzVerbindungen.jsx:68",
-    "src/modules/tagesbericht/netzVorschlaege.js:412"
+    "src/modules/tagesbericht/netzVorschlaege.js:398"
    ],
    "ecrit": [
     {
@@ -2743,9 +2743,9 @@
    "fichier_ligne": "src/modules/tagesbericht/components/NetzVorschlaege.jsx:122",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:321",
-    "src/modules/tagesbericht/netzVorschlaege.js:332",
-    "src/modules/tagesbericht/netzVorschlaege.js:337"
+    "src/modules/tagesbericht/netzVorschlaege.js:307",
+    "src/modules/tagesbericht/netzVorschlaege.js:318",
+    "src/modules/tagesbericht/netzVorschlaege.js:323"
    ],
    "ecrit": [
     {
@@ -2798,7 +2798,7 @@
     },
     "3": {
      "tut": "Ja de la Leitung lance le départ",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "4": {
      "tut": "moteur exécute seul (élément frei)",
@@ -2818,8 +2818,8 @@
    "fichier_ligne": "src/modules/tagesbericht/components/NetzVorschlaege.jsx:125",
    "appels": [],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:351",
-    "src/modules/tagesbericht/netzVorschlaege.js:354"
+    "src/modules/tagesbericht/netzVorschlaege.js:337",
+    "src/modules/tagesbericht/netzVorschlaege.js:340"
    ],
    "ecrit": [
     {
@@ -2869,7 +2869,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung verwirft à la main",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:354"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:340"
     },
     "ref": "keiner",
     "regler": "aucun"

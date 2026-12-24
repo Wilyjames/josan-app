@@ -20,7 +20,7 @@
 //  seedeDemoKraftstoff() : 3 Anfragen (eingereicht / angenommen /
 //  abgelehnt), 1 transaction au Beleg manquant, saldo −12,40 €.
 // ============================================================
-import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben, sDateiMeta } from "../../lib/storage.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben, ksBadgeAn } from "./logic.js"; import { doppelServerBefund } from "./doppelServer.js"; import { alsTeilGelesen } from "./schreibZeile.js";   // N1 (13.12)   /* Z1 N3 (13.12) : + ksBadgeAn (fix:ks_glocken_badge_1213) */
+import { sGet, sSet, DEMO, MEM, dualSchreiben, seriellesRepository, aufSchreiben, kuerzlichGeschrieben, sDateiMeta } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { einreichDoppel, doppelSperrText } from "./doppelbeleg.js"; import { getFile } from "../../lib/files.js"; import { sha256VonDatenUrl } from "../../lib/dokument/empreinte.js"; import { darfDoppelbelegFreigeben, ksBadgeAn } from "./logic.js"; import { doppelServerBefund } from "./doppelServer.js"; import { alsTeilGelesen } from "./schreibZeile.js";   // N1 (13.12)   /* Z1 N3 (13.12) : + ksBadgeAn (fix:ks_glocken_badge_1213) */
 import { torWache } from "../../lib/torwache.js"; import { tagAbsageAn, tagAbsageFehler, abgesagtSchreiben, fahrtenAbgesagtDer, absageText } from "./tagAbsage.js";   // T45.2 : le refus d'un jour, avec son motif (AUS kraftstoff:tag_absage_grund_1119)
 import { logEreignis } from "../../lib/verlauf.js"; import { schichtNeuFehler, schichtBelegtDurch, korrekturAn, korrigierbar, korrekturAnwenden, KORREKTUR_AUS_TEXT, KORREKTUR_ZU_SPAET_TEXT, SCHICHT_BELEGT_TEXT } from "./anfrageKorrektur.js"; // HOTFIX TANK 13.11 (B)(C), interrupteur kraftstoff:anfrage_korrektur, AUS = aujourd'hui
 import { backendFuer, readFromKarte } from "../../data/backendFlag.js"; import { wochenArchivAn, archivierenFehler, archivEintraege, archivAusMagazin } from "./wochenArchiv.js"; import { chatZuruecknehmenAn, darfChatZuruecknehmen, chatZuruecknehmenKnopfAn, chatGlockeNachZuruecknehmen, chatZuruecknehmenGehalten } from "./chatZuruecknehmen.js"; // M2.reste-non-fait 12.11 : Wortlaut 523 ① (dossier KW par MA), collé — aucune ligne ne bouge
@@ -351,7 +351,7 @@ async function monatsTor(monat, ausweg) {
   let zu;
   try { zu = await abschlussRepository.istGeschlossen(monat); }
   catch { return; } // magasin illisible : on ne fabrique pas un refus
-  if (zu) throw new Error(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`
+  if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`
     + (ausweg ? ` oder ${ausweg}` : ""));
 }
 

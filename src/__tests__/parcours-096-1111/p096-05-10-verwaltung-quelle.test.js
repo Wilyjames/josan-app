@@ -28,7 +28,7 @@ describe("Parcours 096 · Verwaltung — sondes ⑤ ⑥ ⑧ ⑨ ⑩ ⑪", () => 
     const ab = zeile(B, /📅 \{q\.ablauf/);
     expect(ab).toMatch(/berlinDatum\(q\.ablauf\)/);
   });
-  it("P096-08 : la liste du radar « vor einer geplanten Schicht » se lit en entier (kf-liste ganz)", () => {
+  it("P096-08 : la liste du radar « vor einer geplanten Schicht » garde ses cartes entières (kf-liste ganz) ; c'est la section qui défile quand elle est longue (Chef, 24.12.2026)", () => {
     const i = V.indexOf("vorschau.dossiers.map");
     expect(i).toBeGreaterThan(0);
     expect(V.slice(V.lastIndexOf("<div", i), i)).toMatch(/className="kf-liste ganz"/);

@@ -214,6 +214,7 @@ src/modules/einsatzsteuerung/components/BaremEditor.jsx
 src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx
 src/modules/einsatzsteuerung/components/BaustelleKarte.jsx
 src/modules/einsatzsteuerung/components/DispoFalten.jsx
+src/modules/einsatzsteuerung/components/DispoInsBlock.jsx
 src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx
 src/modules/einsatzsteuerung/components/ErsatzListe.jsx
 src/modules/einsatzsteuerung/components/GeoLauf.jsx
@@ -312,6 +313,7 @@ src/modules/koordination/glockeVerdikt.js
 src/modules/koordination/hooks.js
 src/modules/koordination/index.js
 src/modules/koordination/kachelKennzahlen.js
+src/modules/koordination/kennzahlWorte.js
 src/modules/koordination/kostenAbteilung.js
 src/modules/koordination/logic.js
 src/modules/koordination/quelleLabel.js
@@ -376,12 +378,15 @@ src/modules/ma-profil/PanneSofort.jsx
 src/modules/ma-profil/ProfilMaquette.jsx
 src/modules/ma-profil/ProfilOhneAkte.jsx
 src/modules/ma-profil/ProfilTeamNachweise.jsx
+src/modules/ma-profil/StartOhneAkte.jsx
 src/modules/ma-profil/anforderungKarte.js
+src/modules/ma-profil/langeListe.jsx
 src/modules/ma-profil/meineDokumente.js
 src/modules/ma-profil/meineMeldungenSchalter.js
 src/modules/ma-profil/nachweisEingangGlocke.js
 src/modules/ma-profil/nachweisFolgen.js
 src/modules/ma-profil/nachweisStand.js
+src/modules/ma-profil/passwortNeu.js
 src/modules/ma-profil/profilStil.js
 src/modules/ma-profil/profilTexte1223.js
 src/modules/ma-profil/profilWarten.js

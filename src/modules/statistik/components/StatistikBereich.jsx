@@ -63,7 +63,7 @@ import { ausgangNummern } from "../../ln/rechnung.js";
 // Le panneau où l'on règle comment chaque coût agit (Wortlaut 25.07, 26-27).
 import KostenInventar from "./KostenInventar.jsx";
 import WirtschaftCockpit from "./WirtschaftCockpit.jsx";
-import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { mitLuecken, ohneText, fehltSpalte, NICHT_GELESEN } from "../quellenGelesen1224.js"; import { useLuecken } from "../useLuecken1224.js"; import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
+import Ohne, { SpalteOderLuecke } from "./Ohne.jsx"; import { mitLueckenDrin, ohneText } from "../quellenGelesen1224.js"; import { breiteFuerDatei, spalteFuerDatei } from "../dateiSpalte1224.js"; import { useLuecken } from "../useLuecken1224.js"; import KundenAuswertung from "./KundenAuswertung.jsx";   // K20.7 : Rentabilität je Kunde (Summe, Filter, Sortierung)
 // 30.09.2026 · §E1 — l'écran Wirtschaft (update 9 du concept, Wortlaut 219).
 import Wirtschaft from "./Wirtschaft.jsx"; import ErloesSchirm from "../../ln/components/ErloesSchirm.jsx"; import { ERLOES_SCHICHT_QK, schichtRechnungKarte } from "../../ln/erloesSchicht.js"; import { erloesSchichtRepository } from "../../ln/erloesSchichtRepository.js";   // G1 · QCM A1 (K1-ERLOES)
 // Export premium (gabarit unique navy/or — PLAN-V2 §11)
@@ -377,7 +377,7 @@ export function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfra
     return () => { vivant = false; };
   }, [ablegen, ankerKey, roh.lohnDatenFehlen, roh.res, fertig.lohnSeaue, automatik]);
 
-  const luecken = useLuecken({ fuelwk, ungelesen: st.ungelesen, lohn: !!fertig.lohnDatenFehlen && !fertig.ausAgregat }); return useMemo(() => ({ ...fertig, res: mitLuecken(lohnkostenFehlenAusSumme(margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) })), luecken), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy, luecken]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
+  const luecken = useLuecken({ fuelwk, ungelesen: st.ungelesen, lohn: !!fertig.lohnDatenFehlen && !fertig.ausAgregat }); return useMemo(() => mitLueckenDrin({ ...fertig, res: lohnkostenFehlenAusSumme(margeRechnungAnwenden(fertig.res, fertig.geld, { an: margeRechnungAn(), imZeitraum: (t) => inPeriode(t, periode, anker), sortiere: (z) => margeSortierung(z, sortBy) })), ...ablageDerPeriode({ ablageFehler, ablageStand }, ablageFuer, ankerKey) }, luecken), [fertig, ablageFehler, ablageStand, ablageFuer, ankerKey, periode, anker, sortBy, luecken]);   // M2 hotfix marge : marge sur factures + reste à encaisser (AUS : le même `res`)
 }
  /** mod-statistik 16 — le dépôt n'a rien tenté de neuf (même contenu, déjà essayé sur cette page). */ /** mod-statistik 16b — le résultat d'un dépôt ne se montre que sous SA période : l'erreur du dépôt d'octobre restait affichée sous novembre (les sorties anticipées de l'effet ne remettaient rien à zéro). */ export const ablageDerPeriode = (stand, fuer, ankerKey) => (fuer != null && fuer === ankerKey ? { ablageFehler: stand.ablageFehler || null, ablageStand: stand.ablageStand || null } : { ablageFehler: null, ablageStand: null }); export const ablageNurWiederholung = (r) => !!r && !r.geschrieben && !r.fehler && r.grund === "auf dieser Seite schon versucht";
 // Baustellen-Namen candidates pour la Zuordnung manuelle (depuis le plan).
@@ -983,7 +983,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   // R3.4 S4 : « Sonstige 17,50 € » sans origine — un clic sur la cellule
   // déplie les positions qui la remplissent (`zeile.herkunft`, moteur).
   const [herkunftAuf, setHerkunftAuf] = useState(null);
-  const herkunftKnopf = (r, sp) => {
+  const herkunftKnopf = (r, sp) => <SpalteOderLuecke von={r} spalte={sp}>{knopfZu(r, sp)}</SpalteOderLuecke>, knopfZu = (r, sp) => {
     const wert = eur(r[sp] || 0);
     if (!(r.herkunft || []).some((h) => h.spalte === sp)) return wert;
     const auf = herkunftAuf === r.baustelle + "|" + sp;
@@ -1013,7 +1013,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
   // (logic.js : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal).
   // Un lecteur qui additionnait les colonnes ne retombait pas sur les Kosten.
   // La colonne porte désormais le nom du poste, celui de l'aide juste au-dessus.
-  const luecken = ohneText(res.summe, tt), ol = luecken ? ` (${luecken})` : lohnUnbekannt ? " " + tt(OHNE_LOHN_WORT) : ""; const exS = (r, k, v) => (fehltSpalte(r, k) && !r[k] ? tt(NICHT_GELESEN) : v);   // mod-statistik 15 (11.11.2026) : PDF et Excel sortaient « Lohn 0,00 », Gewinn et Marge comme des faits pour le profil sans Lohn
+  const luecken = ohneText(res.summe, tt), ol = luecken ? ` (${luecken})` : lohnUnbekannt ? " " + tt(OHNE_LOHN_WORT) : ""; const exS = (r, k, v) => spalteFuerDatei(r, k, v, tt);   // mod-statistik 15 (11.11.2026) : PDF et Excel sortaient « Lohn 0,00 », Gewinn et Marge comme des faits pour le profil sans Lohn
   const kopf = [tt("Baustelle"), tt("Kunde"), tt("Erlös"), lohnUnbekannt === true ? tt(LOHN_NICHT_SICHTBAR) : tt("Lohn"), tt("Kraftstoff"), tt("Material"), tt("Unterkunft"), tt("Sonstige"), tt("Pauschal-Umlage"), tt("Kosten") + ol, tt("Gewinn mit Plan") + ol, tt("Marge %") + ol];
   const summeRow = sicht.res.summe; const exU = (v) => (v == null && sicht.lohnUnbekannt ? tt("unbekannt") : exEuro(v));   // GF-10 : « unbekannt » seulement sous EIN
   // R3.3 : les seaux « ohne Baustelle » sont dans la Summe — PDF et Excel les portent en lignes, comme le CSV.
@@ -1161,7 +1161,7 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
           // BEFUND LNS-008 : le format et les largeurs comptaient dix colonnes
           // pour onze, comme le pied. Les trois se lisent ensemble.
           kopf, format: ["text", "text", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "euro", "num2"],
-          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10],
+          breiten: [26, 20, 14, 14, 14, 14, 14, 14, 14, 14, 14, 10].map(breiteFuerDatei(summeRow)),
           zeilen: res.zeilen.map((r) => [r.baustelle, r.kunde || "", r.erloes, r.lohn, exS(r, "kraftstoff", r.kraftstoff),
             exS(r, "material", r.material), exS(r, "unterkunft", r.unterkunft || 0), exS(r, "sonstige", r.sonstige), r.pauschalUmlage, r.kosten, r.gewinn, r.marge ?? null]),
           summe: [tt("Summe"), "", summeRow.erloes, summeRow.lohn, exS(summeRow, "kraftstoff", summeRow.kraftstoff),
@@ -1378,10 +1378,10 @@ export function RentabilitaetTab({ ctx, goto }) { const sortlMarke = useWurzelMa
                       <td className="muted" data-lbl={tt("Kunde")}>{r.kunde || "—"}</td>
                       <td className="r tnum" data-lbl={tt("Erlös")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="erloes">{eur(r.erloes)}</td>
                       <td className="r tnum" data-lbl={tt("Lohn")} title={lohnUnbekannt ? tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung — der Wert ist unbekannt, nicht null.") : undefined}>{lohnUnbekannt ? tt(LOHN_NICHT_SICHTBAR) : eur(r.lohn)}{!lohnUnbekannt && r.kleineGruppe ? <span className="muted" data-testid="renta-kleine-gruppe" title={tt(KLEINE_GRUPPE_HINWEIS)}> ⚠</span> : null}{!lohnUnbekannt && r.lohnVma > 0 ? <span className="muted" data-testid="renta-lohn-vma" title={tt("Der Lohn der Baustelle enthält die ausgezahlte Verpflegungspauschale (VMA, steuerfrei) — die Lohnabrechnung führt sie als eigene Zeile neben dem Brutto.")}> {tt("inkl. VMA")} {eur(r.lohnVma)}</span> : null}</td>
-                      <td className="r tnum" data-lbl={tt("Kraftstoff")}><SpalteOderLuecke von={r} spalte="kraftstoff">{herkunftKnopf(r, "kraftstoff")}</SpalteOderLuecke></td>
+                      <td className="r tnum" data-lbl={tt("Kraftstoff")}>{herkunftKnopf(r, "kraftstoff")}</td>
                       <td className="r tnum" data-lbl={tt("Material")}><SpalteOderLuecke von={r} spalte="material">{eur(r.material)}</SpalteOderLuecke></td>
-                      <td className="r tnum" data-lbl={tt("Unterkunft")}><SpalteOderLuecke von={r} spalte="unterkunft">{herkunftKnopf(r, "unterkunft")}</SpalteOderLuecke></td>
-                      <td className="r tnum" data-lbl={tt("Sonstige")}><SpalteOderLuecke von={r} spalte="sonstige">{herkunftKnopf(r, "sonstige")}</SpalteOderLuecke></td>
+                      <td className="r tnum" data-lbl={tt("Unterkunft")}>{herkunftKnopf(r, "unterkunft")}</td>
+                      <td className="r tnum" data-lbl={tt("Sonstige")}>{herkunftKnopf(r, "sonstige")}</td>
                       <td className="r tnum muted" data-lbl={tt("Pauschal-Umlage")}>{eur(r.pauschalUmlage)}</td>
                       <td className="r tnum" data-lbl={tt("Kosten")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="kosten">{eur(r.kosten)}{lohnUnbekannt ? " *" : ""}<Ohne von={r} /></td>
                       <td data-lbl={tt("Gewinn mit Plan")} className={"r tnum " + (r.lohnkostenFehlen ? "muted" : r.gewinn < 0 ? "st-rot" : r.ohne ? "" : "st-gruen")} data-anker="chefin-rentab-defizit" data-id={r.baustelle} data-wert="gewinn">

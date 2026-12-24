@@ -107,12 +107,12 @@
    ]
   },
   "src/modules/ma-profil/ProfilOhneAkte.jsx": {
-   "lignes": 44,
+   "lignes": 31,
    "tranches": [
     [
      1,
-     44,
-     "Neu, gelesen 23.12 : ma:profil_ohne_akte_1223 (AUS) : compte sans fiche : phrase « keine Mitarbeiter-Akte gefunden » et changement de son propre mot de passe (10 caractères, deux fois le même, un seul envoi à la fois, erreur dite) ; nurLesen : le formulaire n'est pas montré. Une écriture : supabase.auth.updateUser (l.12), citée dans ma-profil.passwortAendern."
+     31,
+     "Neu, gelesen 23.12 : ma:profil_ohne_akte_1223 (AUS) : compte sans fiche : phrase « keine Mitarbeiter-Akte gefunden » et changement de son propre mot de passe (10 caractères, deux fois le même, un seul envoi à la fois, erreur dite) ; nurLesen : le formulaire n'est pas montré. Une écriture : supabase.auth.updateUser (l.12), citée dans ma-profil.passwortAendern. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -292,7 +292,7 @@
     [
      1,
      18,
-     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
+     "Neuf, lu en entier le 23.12 : la situation en une phrase puis cinq causes au plus, chacune avec sa suite, qui est dessus et d'où cela vient ; les gestes sont ceux de l'hôte (onAlle, onListe, onPraesenz), aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit a3025b0bd4e): la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -347,12 +347,12 @@
    ]
   },
   "src/modules/ma-design/nichtGeladenStand.js": {
-   "lignes": 26,
+   "lignes": 29,
    "tranches": [
     [
      1,
-     26,
-     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici."
+     29,
+     "Neuf, lu en entier le 23.12 : quand « nicht geladen » vaut et avec quels mots ; les Lohnabrechnungen : null du serveur veut dire « je ne sais pas » ; lecture pure. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -482,7 +482,7 @@
     [
      1,
      9,
-     "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : retire de « Dein Stand » les Schichten d'un jour d'absence (isAbsent, la table du Plan) ; sans la table, rien ne change ; pur. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -562,7 +562,7 @@
     [
      1,
      19,
-     "Neuf, lu en entier le 24.12 : la carte « Plan nicht geladen » avec le dernier plan connu et son heure, et la phrase des réponses pas lues ; affichage et relecture, aucune écriture."
+     "Neuf, lu en entier le 24.12 : la carte « Plan nicht geladen » avec le dernier plan connu et son heure, et la phrase des réponses pas lues ; affichage et relecture, aucune écriture. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -587,22 +587,22 @@
    ]
   },
   "src/modules/ma-design/krankHeute1223.jsx": {
-   "lignes": 41,
+   "lignes": 52,
    "tranches": [
     [
      1,
-     41,
-     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation."
+     52,
+     "Neuf, lu en entier le 24.12 : clé ma:krank_heute_1223 (AUS : la liste et l'en-tête d'hier) : sa propre Krankmeldung dite sur Heute, à soi seul, bestaetigt ou en attente ; lecture seule, le plan attend toujours la confirmation. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/ma-design/letzterPlan.js": {
-   "lignes": 47,
+   "lignes": 48,
    "tranches": [
     [
      1,
-     47,
-     "Neuf, lu en entier le 24.12 : le dernier plan lu, gardé sur l'appareil (localStorage josan:ma:letzter_plan), lié au compte, sept jours, jour, heure et lieu de ses propres Schichten ; jamais en vue empruntée ; aucune écriture au serveur."
+     48,
+     "Neuf, lu en entier le 24.12 : le dernier plan lu, gardé sur l'appareil (localStorage josan:ma:letzter_plan), lié au compte, sept jours, jour, heure et lieu de ses propres Schichten ; jamais en vue empruntée ; aucune écriture au serveur. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

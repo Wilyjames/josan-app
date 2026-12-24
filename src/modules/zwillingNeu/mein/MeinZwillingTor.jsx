@@ -53,7 +53,8 @@ const PORTEN = {
   schirm: () => schirmLesen("mein"), spiegeln: () => spiegelnDanach(),
   zustaendig: () => import("./zustaendig.gen.json").then((m) => m.default),
   aufgaben: async () => (await (await import("../../koordination/repository.js")).koordinationRepository.uebersicht()).todos,
-  dokumente: async () => (await import("../../../lib/dokument/ablage.js")).dokumentAblage.liste(),
+  // 24.12 : nur Nummer und Zeitraum, dafür genügen die Köpfe, und die hat das Menü schon ; die ganze Ablage waren 2,6 MB
+  dokumente: async () => { const [{ koepfeAktiv }, { koepfeFuerPlanFolger }] = await Promise.all([import("../../../lib/dokument/listenLeser.js"), import("../../../lib/dokument/koepfe.js")]); return koepfeAktiv() ? koepfeFuerPlanFolger() : (await import("../../../lib/dokument/ablage.js")).dokumentAblage.liste(); },
   auftraege: AUFTRAG_PORTEN, gestenLaden: wirkungLaden, oeffnen: (pfad, unteransicht = null) => gesteOeffnen({ pfad, unteransicht }, window), jetzt: () => Date.now(),
 };
 // « Abbrechen » dans la question d'avant le Ja ; un Bereich arrêté (le Ja est gardé) ; un ordre qui attend une autre personne, ou pris par un autre poste

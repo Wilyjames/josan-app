@@ -4,7 +4,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { ansichtenVon } from "../../../lib/roles.js";
-import GanzUnten from "../../gemeinsam/GanzUnten.jsx";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée ; les tuiles et la liste d'aujourd'hui restent
+import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import { faelleZahl } from "../../../lib/entscheidungZeilen.js";   // Chef, 23.12, 23:05 : tout en bas de la page, fermée ; les tuiles et la liste d'aujourd'hui restent
 import "./wirtschaftLageStil.js";
 
 const ZUERST = 5;
@@ -60,5 +60,5 @@ function Lage({ lage, drole, goto, oeffnen = null, titel = "Was jetzt zählt" })
         })}
         {(rest > 0 || alle) && lage.faelle.length > ZUERST && <button type="button" className="btn-ghost sm" onClick={() => setAlle(!alle)}>{alle ? tt("Nur die ersten fünf") : `${rest} ${tt(rest === 1 ? "weiterer Fall" : "weitere Fälle")}`}</button>}
   </>);
-  return <GanzUnten anker="statistik.wirtschaft-lage" titel={titel} satz={lage.satz}><div className="wl">{inhalt}</div></GanzUnten>;
+  return <GanzUnten anker="statistik.wirtschaft-lage" titel={titel} satz={lage.satz} zahl={lage.faelle.length} faelle={faelleZahl(lage.faelle)} zuerst={lage.faelle[0] && lage.faelle[0].was}><div className="wl">{inhalt}</div></GanzUnten>;
 }

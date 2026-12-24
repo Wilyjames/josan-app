@@ -39,6 +39,9 @@ const PORTEN = {
     return bloeckeAus(K.werte, { gelesen: K.jetzt, nichtGelesen: N.nichtGelesenListe(r.bericht, meine, new Map()), ich, filter: O.fuerProfil })
   },
 }
+/** Une lecture où il manque des sources ne vaut que quelques secondes : le serveur est peut-être revenu. */
+export const HALB_MS = 5000
+const halb = (b) => !b || !b.D1 || (b.nichtGelesen || []).length > 0
 /** @returns { holen(profil, zeig) } ; `zeig(bloecke)` : d'abord la dernière lecture (quelle: 'letzte'), puis la promesse rend la neuve. */
 export function lesungNeu(porten = PORTEN) {
   let letzte = null, laeuft = null
@@ -46,11 +49,13 @@ export function lesungNeu(porten = PORTEN) {
   return {
     async holen(profil, zeig = () => {}) {
       const w = wer(profil); if (letzte && letzte.wer !== w) letzte = null
-      if (letzte && porten.jetzt() - letzte.b.gelesen < FRISCH_MS) return letzte.b
+      if (letzte && porten.jetzt() - letzte.b.gelesen < (halb(letzte.b) ? HALB_MS : FRISCH_MS)) return letzte.b
       let da = false; const alt = (b) => { if (!da && b && b.D1 && wer(profil) === w) zeig({ ...b, quelle: 'letzte' }) }
       if (letzte) alt(letzte.b); else if (w && porten.gelegt) porten.gelegt(profil).then(alt, () => {})   // sans lecture de cette session : celle que la ville a rangée
-      if (!laeuft || laeuft.wer !== w || porten.jetzt() - laeuft.seit > HAENGT_MS) { const p = porten.lesen(profil), l = { wer: w, p, seit: porten.jetzt() }; laeuft = l; p.then(() => { if (laeuft === l) laeuft = null }, () => { if (laeuft === l) laeuft = null }) }
-      const b = await laeuft.p; da = true; if (wer(profil) !== w) throw new Error('Das Konto hat gewechselt.')   // la ville de l'un ne répond pas à l'autre
+      const neu = () => { const p = porten.lesen(profil), l = { wer: w, p, seit: porten.jetzt() }; laeuft = l; p.then(() => { if (laeuft === l) laeuft = null }, () => { if (laeuft === l) laeuft = null }); return p }
+      const mit = laeuft && laeuft.wer === w && porten.jetzt() - laeuft.seit <= HAENGT_MS; let b = await (mit ? laeuft.p.catch(() => null) : neu())
+      if (mit && (!b || halb(b))) b = await neu()   // partie avant cette question, et ratée en partie : « Noch einmal » relit vraiment
+      da = true; if (wer(profil) !== w) throw new Error('Das Konto hat gewechselt.')   // la ville de l'un ne répond pas à l'autre
       if (w && b.D1) letzte = { wer: w, b }
       return b
     },

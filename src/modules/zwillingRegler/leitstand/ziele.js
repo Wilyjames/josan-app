@@ -17,7 +17,7 @@
 //   · LE POIDS du profil dans la boucle générale (profilSollAusGesamt de kette.js).
 //  Pur. Aucune donnée de paie, aucune donnée de santé.
 // ============================================================
-import { profilzielErlaubt } from "../eineSeite/sollZieleRein.js";
+import { profilzielErlaubt } from "../eineSeite/sollZieleRein.js"; import { fristDesKunden } from "../../../lib/fristKunde1222.js";
 import { PROFIL_REGELKREISE, STUNDEN_JE_FALL, zielMitZeitbefund } from "../etape4/profilRegelkreis.js";   /* MANQUE n°282 (14.12) : + zielMitZeitbefund, concept:zeitbefund_ln_1214 (AUS : les règles d'hier) */
 import { faktTrifft } from "../stundenKette.js"; import { wahrheitAn } from "../kettePremium/wahrheit.js";   // ligne 44 (HF1)
 import { nurSehenRang } from "../../../lib/nurSehen.js"; import { messungAn } from "../messung/schalter.js";   // MESURE · ligne 49
@@ -114,7 +114,7 @@ const plus = (iso, n) => { const d = new Date(`${iso}T12:00:00Z`); d.setUTCDate(
 export function fristFuer(fristen, profil, ziel, projekt = null) {   // projekt : Q1 #67 (zwilling:q1_konzept_1213) — l'appelant ne le passe que clé AN
   const l = (Array.isArray(fristen) ? fristen : []).filter((f) => f && f.art === "objektiv" && f.element === ziel && f.aktiv !== false);
   const pk = (Array.isArray(projekt) ? projekt : [projekt]).map((x) => (x == null ? "" : String(x).trim())).filter(Boolean);
-  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref))) || l.find((f) => f.portee === "firma");
+  const p = l.find((f) => f.portee === "profil" && f.portee_ref === profil) || (pk.length && l.find((f) => f.portee === "projekt" && pk.includes(f.portee_ref))) || (pk.length && fristDesKunden(l, pk)) || l.find((f) => f.portee === "firma");
   return p ? { wert: Number(p.wert), einheit: p.einheit, herkunft: p.herkunft || "leitung" } : null;
 }
 

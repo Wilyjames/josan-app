@@ -26,6 +26,7 @@ src/modules/dokumentation/buch.js
 src/modules/dokumentation/buecher/_gemeinsam.js
 src/modules/dokumentation/buecher/einsatzleitung.js
 src/modules/dokumentation/buecher/fahrgemeinschaft.js
+src/modules/dokumentation/buecher/feldWorte.js
 src/modules/dokumentation/buecher/fuhrpark.js
 src/modules/dokumentation/buecher/koordination.js
 src/modules/dokumentation/buecher/kraftstoff.js
@@ -652,6 +653,7 @@ src/modules/tagesbericht/diktatOnline.js
 src/modules/tagesbericht/dossierProfil.js
 src/modules/tagesbericht/entlastung.js
 src/modules/tagesbericht/entwurfAblage.js
+src/modules/tagesbericht/ereignisText1224.js
 src/modules/tagesbericht/erinnerung.js
 src/modules/tagesbericht/eskalationKette.js
 src/modules/tagesbericht/eskalationVerantwortung.js

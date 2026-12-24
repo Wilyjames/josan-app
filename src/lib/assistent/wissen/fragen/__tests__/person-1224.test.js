@@ -86,6 +86,7 @@ describe("Wie am Telefon geschrieben (C4-ABNAHME-2, zweite Runde)", () => {
     for (const z of [...e.antwort.zeilen]) expect(kopf("lohn", z.ersetzen, w)).toContain(z.text);
     expect(kopf("lohn", "Was verdient Ben?")).toContain("Beispiel Ben");   // un seul Ben : c'est lui
   });
+  it("ein Tippfehler im Namen : der mögliche Name, nicht alle", () => { for (const t of ["hat mustrfrau einen vorschuss", "Hat Mustrfrau einen Vorschuss?", "was verdient mustrfrau"]) { const k = kopf("lohn", t); expect(k, t).toMatch(/finde ich nicht|Anna Musterfrau|Beispiel Ben/); expect(k, t).not.toContain("zusammen 777"); } expect(text(frag(null, "Ist der Lohn von Jan freigegeben?"))).toContain("Zu Jan kann ich dir nichts sagen."); });
   it("Abzüge mit dem Monat : dieselbe Antwort", () => { expect(kopf("lohn", "Welche Abzüge hat Max Muster im November?")).toBe("Max Muster, November 2026: 150,00 € Abzug."); });
 });
 describe("Vergleichswörter : nie das Gegenteil", () => {

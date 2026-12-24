@@ -2597,7 +2597,7 @@
    "fichier_ligne": "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
    "appels": [
     "src/modules/ln/components/ZahlungseingangFeld.jsx:21",
-    "src/modules/ln/rechnungRepository.js:420"
+    "src/modules/ln/rechnungRepository.js:421"
    ],
    "autres_lieux": [
     "src/modules/ln/components/ZahlungseingangFeld.jsx:21 (appelant, lot ln1)"
@@ -2613,7 +2613,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
+   "droit": "src/modules/ln/rechnungRepository.js:430 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran darfSchreiben passé par LnManagementView.jsx:810",
    "peutAussi": [
     "master",
     "chefin"
@@ -5367,8 +5367,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:1172",
    "appels": [
     "src/modules/ln/hooks.js:1172",
-    "src/modules/ln/rechnungRepository.js:335",
-    "src/modules/ln/rechnungRepository.js:336"
+    "src/modules/ln/rechnungRepository.js:336",
+    "src/modules/ln/rechnungRepository.js:337"
    ],
    "ecrit": [
     {
@@ -5442,8 +5442,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:1182",
    "appels": [
     "src/modules/ln/hooks.js:1182",
-    "src/modules/ln/rechnungRepository.js:362",
-    "src/modules/ln/rechnungRepository.js:363"
+    "src/modules/ln/rechnungRepository.js:363",
+    "src/modules/ln/rechnungRepository.js:364"
    ],
    "ecrit": [
     {
@@ -5536,8 +5536,8 @@
    "fichier_ligne": "src/modules/ln/hooks.js:1231",
    "appels": [
     "src/modules/ln/hooks.js:1231",
-    "src/modules/ln/rechnungRepository.js:387",
-    "src/modules/ln/rechnungRepository.js:388"
+    "src/modules/ln/rechnungRepository.js:388",
+    "src/modules/ln/rechnungRepository.js:389"
    ],
    "ecrit": [
     {
@@ -5620,8 +5620,8 @@
    "appels": [
     "src/modules/ln/hooks.js:1253",
     "src/modules/ln/hooks.js:1294",
-    "src/modules/ln/rechnungRepository.js:286",
-    "src/modules/ln/rechnungRepository.js:287"
+    "src/modules/ln/rechnungRepository.js:287",
+    "src/modules/ln/rechnungRepository.js:288"
    ],
    "ecrit": [
     {
@@ -6113,7 +6113,7 @@
      "cible": "ln_nummer_zuordnen (journal numéro → LN)"
     }
    ],
-   "ecran": "LnwTab src/modules/ln/components/LnwTab.jsx:341 (à la main) ; planFolger src/lib/dokument/planFolger.js:306 (automatique)",
+   "ecran": "LnwTab src/modules/ln/components/LnwTab.jsx:341 (à la main) ; planFolger src/lib/dokument/planFolger.js:310 (automatique)",
    "bouton": "« LN aus dem Plan erzeugen » (ou aucun : naissance par le plan)",
    "declencheur": "geste:ln.lnwAkteAnlegen | événement:naissance d'un LN Büro par planFolger",
    "suivants": [],
@@ -6136,18 +6136,18 @@
    "ereignis": {
     "art": "signal",
     "was": "naissance d'un LN Büro (planFolger ou LnwTab)",
-    "erkannt": "src/lib/dokument/planFolger.js:306",
+    "erkannt": "src/lib/dokument/planFolger.js:310",
     "brancher": "—"
    },
    "signal_aus": "champ lnNummer du document (objet du mail « [LN F-…] »)",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/lib/dokument/planFolger.js:306 (lnNummerHolen / lnNummerZuordnen passés à fuehreNach pour un LN Büro)"
+    "beleg": "src/lib/dokument/planFolger.js:310 (lnNummerHolen / lnNummerZuordnen passés à fuehreNach pour un LN Büro)"
    },
    "stufen": {
     "1": {
      "tut": "numéro tiré seul à la naissance",
-     "pfad": "src/lib/dokument/planFolger.js:306"
+     "pfad": "src/lib/dokument/planFolger.js:310"
     },
     "ref": "ln",
     "regler": "aucun niveau lu ; clé ln:projekt_buero_1203"
@@ -6161,9 +6161,9 @@
    "appels": [
     "src/modules/ln/rechnungInsPlan.js:134",
     "src/modules/ln/rechnungInsPlan.js:120",
-    "src/modules/ln/rechnungRepository.js:227",
     "src/modules/ln/rechnungRepository.js:228",
-    "src/modules/ln/rechnungRepository.js:70"
+    "src/modules/ln/rechnungRepository.js:229",
+    "src/modules/ln/rechnungRepository.js:71"
    ],
    "autres_lieux": [
     "src/modules/ln/hooks.js:1120 (rechnungBestaetigen)",
@@ -6192,7 +6192,7 @@
     "ln.rechnungAufheben"
    ],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
+   "droit": "src/modules/ln/rechnungRepository.js:430 torWache('ln') → src/lib/roles.js:1159 (ln : master, chefin, lnb) ; écran RechnungAbgleich.jsx:48 darfSchreiben",
    "peutAussi": [
     "master",
     "chefin"
@@ -6200,13 +6200,13 @@
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/ln/rechnungRepository.js:70",
+     "ou": "src/modules/ln/rechnungRepository.js:71",
      "quoi": "« Rechnung einer Baustelle zugeordnet » an dispo:chefin und dispo:projektmanager (info, feste id)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:228",
+     "ou": "src/modules/ln/rechnungRepository.js:229",
      "quoi": "rechnung_zugeordnet / rechnung_manuell_zugeordnet (+ vermerk nach Abschluss)",
      "devrait": false
     },
@@ -6224,7 +6224,7 @@
     "erkannt": "src/modules/ln/rechnung.js:316 (classe vorschlag, calculée à l'affichage seulement)",
     "brancher": "un Wächter à l'import du registre (ou cron quotidien) qui calcule rechnungAbgleich sur toutes les semaines (vorschlaegeAndereWochen rechnung.js:382) et pousse les Vorschläge à confirmer"
    },
-   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:70) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
+   "signal_aus": "cloche rechnung_zugeordnet à chefin + projektmanager (src/modules/ln/rechnungRepository.js:71) + Verlauf (rechnungRepository.js:224) + plan rechnr/RE (rechnungInsPlan.js:34)",
    "auto": {
     "klasse": "automatisierbar",
     "regel": {
@@ -6243,7 +6243,7 @@
    "stufen": {
     "1": {
      "tut": "Le Vorschlag s'affiche dans RechnungAbgleich ; après le geste humain, la cloche part à chefin/projektmanager",
-     "pfad": "src/modules/ln/rechnungRepository.js:70"
+     "pfad": "src/modules/ln/rechnungRepository.js:71"
     },
     "2": {
      "tut": "Proposer le Vorschlag 1:1 dans Mein Zwilling",
@@ -6273,8 +6273,8 @@
    "appels": [
     "src/modules/ln/rechnungInsPlan.js:141",
     "src/modules/ln/rechnungInsPlan.js:142",
-    "src/modules/ln/rechnungRepository.js:415",
-    "src/modules/ln/rechnungRepository.js:416"
+    "src/modules/ln/rechnungRepository.js:416",
+    "src/modules/ln/rechnungRepository.js:417"
    ],
    "autres_lieux": [],
    "ecrit": [
@@ -6287,7 +6287,7 @@
    "declencheur": "geste:ln.rechnungBestaetigenMitPlan (écriture du plan refusée)",
    "suivants": [],
    "profil": "lnb",
-   "droit": "src/modules/ln/rechnungRepository.js:429 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
+   "droit": "src/modules/ln/rechnungRepository.js:430 torWache('ln') (aufheben sous 'dateien' l.426) → src/lib/roles.js:1159",
    "peutAussi": [
     "master",
     "chefin"
@@ -6295,7 +6295,7 @@
    "signaux": [
     {
      "type": "verlauf",
-     "ou": "src/modules/ln/rechnungRepository.js:416",
+     "ou": "src/modules/ln/rechnungRepository.js:417",
      "quoi": "rechnung_zuordnung_zurueckgesetzt (ou aufgehoben / vorschlag_abgelehnt) avec motif « Plan nicht gespeichert: … »",
      "devrait": false
     },
@@ -6319,7 +6319,7 @@
     "erkannt": "src/modules/ln/rechnungInsPlan.js:123-38 (contrôle du retour) et :51 (catch)",
     "brancher": ""
    },
-   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:416) + erreur affichée",
+   "signal_aus": "Verlauf rechnung_zuordnung_zurueckgesetzt (src/modules/ln/rechnungRepository.js:417) + erreur affichée",
    "auto": {
     "klasse": "automatisch",
     "beleg": "src/modules/ln/rechnungInsPlan.js:138-56 (catch du plan refusé → retour à l'état d'avant sans geste humain)"
@@ -13884,7 +13884,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:332 (propositions du Netz)",
+      "src/modules/tagesbericht/netzVorschlaege.js:318 (propositions du Netz)",
       "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:171 (modèles existants)"
      ],
      "schwelle": "une même suite de tâches de fonctions observée ≥ 3 fois sans modèle → brouillon de modèle proposé ; jamais d'étape vers une fonction de paie (P5)",
@@ -13916,7 +13916,7 @@
     "src/modules/tagesbericht/ablaufRepository.js:143",
     "src/modules/tagesbericht/ablaufRepository.js:145",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:157",
-    "src/modules/tagesbericht/netzVorschlaege.js:332"
+    "src/modules/tagesbericht/netzVorschlaege.js:318"
    ],
    "ecrit": [
     {
@@ -13980,7 +13980,7 @@
    "stufen": {
     "1": {
      "tut": "la proposition de départ apparaît (NetzVorschlaege), la Leitung clique",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "2": {
      "tut": "proposition avec délai d'Einspruch (einspruch_stunden)",
@@ -13988,7 +13988,7 @@
     },
     "3": {
      "tut": "le moteur démarre après le Ja (« Annehmen »)",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "4": {
      "tut": "le moteur démarre seul (starten:vorschlag)",
@@ -14012,7 +14012,7 @@
     "src/modules/tagesbericht/ablaufKette.js:181"
    ],
    "autres_lieux": [
-    "src/lib/ketten/repository.js:920"
+    "src/lib/ketten/repository.js:921"
    ],
    "ecrit": [
     {
@@ -14020,7 +14020,7 @@
      "cible": "state:koordination.todos (kette:<dossier>:folge_<n>[:teil_<k>])"
     }
    ],
-   "ecran": "aucun (moteur src/lib/ketten/repository.js:920, appelé par starten / leitungWeitergeben / nachziehen)",
+   "ecran": "aucun (moteur src/lib/ketten/repository.js:921, appelé par starten / leitungWeitergeben / nachziehen)",
    "bouton": "aucun",
    "declencheur": "geste:tagesbericht.ablaufStarten | geste:tagesbericht.ablaufDossierLeitung",
    "suivants": [
@@ -14045,13 +14045,13 @@
    "ereignis": {
     "art": "signal",
     "was": "oui d'une étape funktion_folge dans state:ketten (schrittAusfuehren)",
-    "erkannt": "src/lib/ketten/repository.js:920",
+    "erkannt": "src/lib/ketten/repository.js:921",
     "brancher": ""
    },
    "signal_aus": "tâche dans state:koordination ; cloche au profil (src/modules/koordination/repository.js:420) ; rien pour une tâche à porteur",
    "auto": {
     "klasse": "automatisch",
-    "beleg": "src/lib/ketten/repository.js:920 (AUSFUEHRER funktion_folge → folgeAusfuehren)"
+    "beleg": "src/lib/ketten/repository.js:921 (AUSFUEHRER funktion_folge → folgeAusfuehren)"
    },
    "stufen": {
     "1": {
@@ -14742,11 +14742,11 @@
    "fichier_ligne": "src/modules/tagesbericht/components/NetzCockpit.jsx:216",
    "appels": [
     "src/modules/tagesbericht/components/NetzCockpit.jsx:217",
-    "src/modules/tagesbericht/netzVorschlaege.js:524"
+    "src/modules/tagesbericht/netzVorschlaege.js:510"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzLeitung.jsx:56",
-    "src/modules/tagesbericht/netzVorschlaege.js:524",
+    "src/modules/tagesbericht/netzVorschlaege.js:510",
     "supabase/migrations/20261202000310_netz_perf_lesen.sql:567",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:216",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:217"
@@ -14782,7 +14782,7 @@
      "devrait": true
     }
    ],
-   "doutes": "Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. · [tagesbericht3] Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:216) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:524).",
+   "doutes": "Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. · [tagesbericht3] Ja gelé en Testmodus (NetzLeitung.jsx:105) ; « kein_empfaenger » / « hinfaellig » rendus comme texte, sans suite. Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:216) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:510).",
    "ereignis": {
     "art": "signal",
     "was": "action du moteur en état « vorgeschlagen » (netz_motor_aktionen non simulée) au niveau < 3",
@@ -14838,7 +14838,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:458",
+    "src/modules/tagesbericht/netzVorschlaege.js:444",
     "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:23",
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
    ],
@@ -14913,10 +14913,10 @@
    "fichier_ligne": "src/modules/tagesbericht/components/NetzCockpit.jsx:282",
    "appels": [
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285",
-    "src/modules/tagesbericht/netzVorschlaege.js:463"
+    "src/modules/tagesbericht/netzVorschlaege.js:449"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:463",
+    "src/modules/tagesbericht/netzVorschlaege.js:449",
     "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:122",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:282",
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
@@ -14952,7 +14952,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). · [tagesbericht3] Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:282) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:463).",
+   "doutes": "Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). · [tagesbericht3] Refusé (55000) si motor, stufen, testmodus ou schutz_erweitert éteints (20261202000800_netz_echt_fortsetzen.sql:170-182). Id repris du lot tagesbericht1 (bouton src/modules/tagesbericht/components/NetzCockpit.jsx:282) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:449).",
    "ereignis": {
     "art": "eingabe",
     "was": "clic ▶ de la Leitung ; état détectable : version courante = pause, aucun problème depuis X jours",
@@ -16219,11 +16219,11 @@
    "titre_de": "Netz-Element einstufen (Schutzkategorie oder frei)",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:492"
+    "src/modules/tagesbericht/netzVorschlaege.js:478"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:83",
-    "src/modules/tagesbericht/netzVorschlaege.js:492",
+    "src/modules/tagesbericht/netzVorschlaege.js:478",
     "src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79"
    ],
    "ecrit": [
@@ -16255,7 +16255,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. · [tagesbericht3] Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:492).",
+   "doutes": "Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. · [tagesbericht3] Un nouvel élément (Ablauf/étape) reste à Stufe 1 « neu » sans que la Leitung soit prévenue qu'il attend une Einstufung. Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSchutzEinstufung.jsx:79) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:478).",
    "ereignis": {
     "art": "db",
     "was": "élément Netz sans ligne d'Einstufung ou ligne périmée (modèle changé)",
@@ -16296,14 +16296,14 @@
    "titre_de": "Steuerung des Netzes simulieren und übernehmen (Stufen 0–3)",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzSteuerung.jsx:147",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:447",
-    "src/modules/tagesbericht/netzVorschlaege.js:453"
+    "src/modules/tagesbericht/netzVorschlaege.js:433",
+    "src/modules/tagesbericht/netzVorschlaege.js:439"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:140",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:151",
-    "src/modules/tagesbericht/netzVorschlaege.js:447",
-    "src/modules/tagesbericht/netzVorschlaege.js:453",
+    "src/modules/tagesbericht/netzVorschlaege.js:433",
+    "src/modules/tagesbericht/netzVorschlaege.js:439",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:147"
    ],
    "ecrit": [
@@ -16353,7 +16353,7 @@
      "devrait": true
     }
    ],
-   "doutes": "Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». · [tagesbericht3] Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:147) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:447).",
+   "doutes": "Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». · [tagesbericht3] Les profils dont les étapes deviennent automatiques ne l'apprennent pas ; seule la Leitung voit « Wechseln auf Stufe 2/3 ». Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:147) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:433).",
    "ereignis": {
     "art": "eingabe",
     "was": "brouillon de Stufen + Grund, simulation annoncée puis Übernehmen ; ou message rouge du Cockpit (hinweis) qui rouvre la Steuerung",
@@ -16394,12 +16394,12 @@
    "titre_de": "Steuerung auf frühere Version zurücksetzen",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzSteuerung.jsx:159",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:458"
+    "src/modules/tagesbericht/netzVorschlaege.js:444"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:164",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:194",
-    "src/modules/tagesbericht/netzVorschlaege.js:458",
+    "src/modules/tagesbericht/netzVorschlaege.js:444",
     "src/modules/tagesbericht/components/NetzSteuerung.jsx:159"
    ],
    "ecrit": [
@@ -16431,7 +16431,7 @@
      "devrait": false
     }
    ],
-   "doutes": "[tagesbericht3] Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:159) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:458). La même porte (netz_steuerung_zurueck) sert à tagesbericht.netzPausieren (lot tagesbericht1, NetzCockpit.jsx:267 : retour à la dernière version testmodus, pauseZiel netzCockpit.js:318).",
+   "doutes": "[tagesbericht3] Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzSteuerung.jsx:159) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:444). La même porte (netz_steuerung_zurueck) sert à tagesbericht.netzPausieren (lot tagesbericht1, NetzCockpit.jsx:267 : retour à la dernière version testmodus, pauseZiel netzCockpit.js:318).",
    "ereignis": {
     "art": "eingabe",
     "was": "clic Zurücksetzen sur une version",
@@ -16471,11 +16471,11 @@
    "titre_de": "Verbindung des Netzes erlauben, ausschalten oder zurücknehmen",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzVerbindungen.jsx:62",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:412"
+    "src/modules/tagesbericht/netzVorschlaege.js:398"
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzVerbindungen.jsx:68",
-    "src/modules/tagesbericht/netzVorschlaege.js:412",
+    "src/modules/tagesbericht/netzVorschlaege.js:398",
     "src/modules/tagesbericht/components/NetzVerbindungen.jsx:62"
    ],
    "ecrit": [
@@ -16507,7 +16507,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Une nouvelle Verbindung (« neu », :113) n'avertit pas la Leitung qu'elle attend une décision. · [tagesbericht3] Une nouvelle Verbindung (« neu », :113) n'avertit pas la Leitung qu'elle attend une décision. Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzVerbindungen.jsx:62) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:412).",
+   "doutes": "Une nouvelle Verbindung (« neu », :113) n'avertit pas la Leitung qu'elle attend une décision. · [tagesbericht3] Une nouvelle Verbindung (« neu », :113) n'avertit pas la Leitung qu'elle attend une décision. Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzVerbindungen.jsx:62) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:398).",
    "ereignis": {
     "art": "db",
     "was": "Verbindung du catalogue sans décision (stand offen, neu)",
@@ -16547,12 +16547,12 @@
    "titre_de": "Vorschlag des Netzes annehmen (Ablauf starten)",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzVorschlaege.jsx:122",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:63"
+    "src/modules/tagesbericht/netzVorschlaege.js:64"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:321",
-    "src/modules/tagesbericht/netzVorschlaege.js:332",
-    "src/modules/tagesbericht/netzVorschlaege.js:337",
+    "src/modules/tagesbericht/netzVorschlaege.js:307",
+    "src/modules/tagesbericht/netzVorschlaege.js:318",
+    "src/modules/tagesbericht/netzVorschlaege.js:323",
     "src/modules/tagesbericht/components/NetzVorschlaege.jsx:122"
    ],
    "ecrit": [
@@ -16590,7 +16590,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Le départ et la décision sont deux appels : un départ réussi sans décision écrite est marqué « nachtragen » en mémoire de page seulement (netzVorschlaege.js:283). · [tagesbericht3] Le départ et la décision sont deux appels : un départ réussi sans décision écrite est marqué « nachtragen » en mémoire de page seulement (netzVorschlaege.js:283). Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzVorschlaege.jsx:122) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:63).",
+   "doutes": "Le départ et la décision sont deux appels : un départ réussi sans décision écrite est marqué « nachtragen » en mémoire de page seulement (netzVorschlaege.js:283). · [tagesbericht3] Le départ et la décision sont deux appels : un départ réussi sans décision écrite est marqué « nachtragen » en mémoire de page seulement (netzVorschlaege.js:283). Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzVorschlaege.jsx:122) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:64).",
    "ereignis": {
     "art": "db",
     "was": "tagesbericht_netz_vorschlaege insert (tun starten/melden/beenden) par tagesbericht_netz_ticken",
@@ -16612,7 +16612,7 @@
     },
     "3": {
      "tut": "Ja de la Leitung lance le départ",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "4": {
      "tut": "moteur exécute seul (élément frei)",
@@ -16632,11 +16632,11 @@
    "titre_de": "Vorschlag des Netzes verwerfen",
    "fichier_ligne": "src/modules/tagesbericht/components/NetzVorschlaege.jsx:125",
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:63"
+    "src/modules/tagesbericht/netzVorschlaege.js:64"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:351",
-    "src/modules/tagesbericht/netzVorschlaege.js:354",
+    "src/modules/tagesbericht/netzVorschlaege.js:337",
+    "src/modules/tagesbericht/netzVorschlaege.js:340",
     "src/modules/tagesbericht/components/NetzVorschlaege.jsx:125"
    ],
    "ecrit": [
@@ -16668,7 +16668,7 @@
      "devrait": false
     }
    ],
-   "doutes": "Aucune péremption automatique : les propositions de plus de 14 jours restent ouvertes, repliées (en-tête :10). · [tagesbericht3] Aucune péremption automatique : les propositions de plus de 14 jours restent ouvertes, repliées (en-tête :10). Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzVorschlaege.jsx:125) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:63).",
+   "doutes": "Aucune péremption automatique : les propositions de plus de 14 jours restent ouvertes, repliées (en-tête :10). · [tagesbericht3] Aucune péremption automatique : les propositions de plus de 14 jours restent ouvertes, repliées (en-tête :10). Id repris du lot tagesbericht2 (bouton src/modules/tagesbericht/components/NetzVorschlaege.jsx:125) ; l'écriture est ici (src/modules/tagesbericht/netzVorschlaege.js:64).",
    "ereignis": {
     "art": "frist",
     "was": "proposition ouverte depuis ≥ 14 jours (nachAlter)",
@@ -16693,7 +16693,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung verwirft à la main",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:354"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:340"
     },
     "ref": "keiner",
     "regler": "aucun"
@@ -19404,8 +19404,8 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:501 (netz_automatik_heute)",
-      "src/modules/tagesbericht/netzVorschlaege.js:520 (netz_leitung_lesen : eingespruch, kein_empfaenger)"
+      "src/modules/tagesbericht/netzVorschlaege.js:487 (netz_automatik_heute)",
+      "src/modules/tagesbericht/netzVorschlaege.js:506 (netz_leitung_lesen : eingespruch, kein_empfaenger)"
      ],
      "schwelle": "≥ 3 Einsprüche ou ≥ 5 actions sans destinataire en 24 h → pause « fragt vorher » posée seule",
      "sichtbar": "carte « Pausiert seit … » au Cockpit + cloche à la GF",
@@ -19484,7 +19484,7 @@
     "regel": {
      "akteur": "Regler",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:501 (netz_automatik_heute)"
+      "src/modules/tagesbericht/netzVorschlaege.js:487 (netz_automatik_heute)"
      ],
      "schwelle": "pause posée par la règle et 24 h sans nouvel Einspruch → reprise proposée ; pause manuelle : jamais reprise seule",
      "sichtbar": "carte Cockpit « Fortgesetzt »",
@@ -20887,7 +20887,7 @@
    },
    "endSignal": {
     "was": "bezahltAm posé",
-    "beleg": "src/modules/ln/rechnungRepository.js:420",
+    "beleg": "src/modules/ln/rechnungRepository.js:421",
     "soll": "cloche à la chefin à l'encaissement"
    },
    "lot": "ln1"
@@ -21457,7 +21457,7 @@
    },
    "endSignal": {
     "was": "Glocke « Rechnung einer Baustelle zugeordnet » an chefin und projektmanager, RE im Plan gesetzt",
-    "beleg": "src/modules/ln/rechnungRepository.js:70",
+    "beleg": "src/modules/ln/rechnungRepository.js:71",
     "soll": ""
    },
    "stufe_kette": {
@@ -23150,7 +23150,7 @@
    "ereignis": {
     "art": "db",
     "was": "grappe de Baustelle sans Akte",
-    "erkannt": "src/lib/dokument/planFolger.js:581 (sous dokument:akte_mit_checkliste)",
+    "erkannt": "src/lib/dokument/planFolger.js:585 (sous dokument:akte_mit_checkliste)",
     "brancher": ""
    },
    "schritte": [
@@ -23709,7 +23709,7 @@
    },
    "endSignal": {
     "was": "tâche de la première étape posée chez le porteur de la fonction (state:koordination)",
-    "beleg": "src/lib/ketten/repository.js:920"
+    "beleg": "src/lib/ketten/repository.js:921"
    },
    "weiter": [
     "D2.tagesbericht.ablaufSchritt"
@@ -25698,7 +25698,7 @@
   {
    "id": "tagesbericht.tech.entwurfAblage",
    "appels": [],
-   "raison": "Brouillons de saisie du Tagesbericht en localStorage (entwurfSchreiben src/modules/tagesbericht/entwurfAblage.js:70, purges :81 :114, garde de session :129) : commodité d'appareil, jamais une vérité ; le geste métier est tagSchreiben (repository).",
+   "raison": "Brouillons de saisie du Tagesbericht en localStorage (entwurfSchreiben src/modules/tagesbericht/entwurfAblage.js:72, purges :81 :114, garde de session :129) : commodité d'appareil, jamais une vérité ; le geste métier est tagSchreiben (repository).",
    "lot": "tagesbericht3"
   },
   {
@@ -25730,7 +25730,7 @@
   {
    "id": "tagesbericht.tech.netzNachtragen",
    "appels": [],
-   "raison": "Mémoire « Gestartet – Entscheidung wird nachtragen » en localStorage josan.netz.nachtragen, 14 jours (src/modules/tagesbericht/netzVorschlaege.js:290-309, écrite :341) : garde d'idempotence d'appareil, sans valeur métier.",
+   "raison": "Mémoire « Gestartet – Entscheidung wird nachtragen » en localStorage josan.netz.nachtragen, 14 jours (src/modules/tagesbericht/netzVorschlaege.js:276-309, écrite :341) : garde d'idempotence d'appareil, sans valeur métier.",
    "lot": "tagesbericht3"
   }
  ],
@@ -25963,16 +25963,16 @@
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:118"
+    "src/modules/ln/rechnungRepository.js:119"
    ],
    "raison": "abschlussRepository.istGeschlossen : lecture du verrou du mois (vermerk « nach Abschluss »), aucune écriture.",
    "lot": "ln3"
   },
   {
    "appels": [
-    "src/modules/ln/rechnungRepository.js:217",
-    "src/modules/ln/rechnungRepository.js:271",
-    "src/modules/ln/rechnungRepository.js:275"
+    "src/modules/ln/rechnungRepository.js:218",
+    "src/modules/ln/rechnungRepository.js:272",
+    "src/modules/ln/rechnungRepository.js:276"
    ],
    "raison": "lnRepository.list() injecté comme lecteur de state:ln pour la garde R9.",
    "lot": "ln3"
@@ -26619,84 +26619,84 @@
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:60"
+    "src/modules/tagesbericht/netzVorschlaege.js:61"
    ],
    "raison": "tagesbericht_netz_vorschlaege_lesen : lecture des propositions ouvertes",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:67"
+    "src/modules/tagesbericht/netzVorschlaege.js:68"
    ],
    "raison": "netz_echt_status : lecture de l'état réel/automatique",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:68"
+    "src/modules/tagesbericht/netzVorschlaege.js:69"
    ],
    "raison": "tagesbericht_netz_stand et netz_leitstand (même ligne) : lectures du stand et du Leitstand",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:404"
+    "src/modules/tagesbericht/netzVorschlaege.js:390"
    ],
    "raison": "tagesbericht_draehte_lesen : lecture des décisions sur les Verbindungen",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:438"
+    "src/modules/tagesbericht/netzVorschlaege.js:424"
    ],
    "raison": "netz_zwilling_verlauf : lecture du verlauf pour le jumeau",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:439"
+    "src/modules/tagesbericht/netzVorschlaege.js:425"
    ],
    "raison": "netz_schritt_ende_lesen : lecture des conditions de fin",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:444"
+    "src/modules/tagesbericht/netzVorschlaege.js:430"
    ],
    "raison": "netz_steuerung_versionen : lecture de l'historique",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:480"
+    "src/modules/tagesbericht/netzVorschlaege.js:466"
    ],
    "raison": "netz_schutz_liste : lecture des éléments à Stufe ≥ 2 sans garde-fou",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:489"
+    "src/modules/tagesbericht/netzVorschlaege.js:475"
    ],
    "raison": "netz_schutz_einstufung : lecture des éléments non classés",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:501"
+    "src/modules/tagesbericht/netzVorschlaege.js:487"
    ],
    "raison": "netz_automatik_heute : lecture de ce que le Netz a fait seul",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:508"
+    "src/modules/tagesbericht/netzVorschlaege.js:494"
    ],
    "raison": "netz_messung : lecture des mesures",
    "lot": "tagesbericht3"
   },
   {
    "appels": [
-    "src/modules/tagesbericht/netzVorschlaege.js:520"
+    "src/modules/tagesbericht/netzVorschlaege.js:506"
    ],
    "raison": "netz_leitung_lesen : lecture des propositions du moteur",
    "lot": "tagesbericht3"
@@ -27810,12 +27810,12 @@
   },
   {
    "was": "Refus, retrait et retour arrière d'une Rechnungs-Zuordnung exigent un motif",
-   "beleg": "src/modules/ln/rechnungRepository.js:310, 372, 405",
+   "beleg": "src/modules/ln/rechnungRepository.js:311, 372, 405",
    "lot": "ln3"
   },
   {
    "was": "Mois de paie clos : la Zuordnung passe mais se note au Verlauf (« erlauben, aber verfolgen »)",
-   "beleg": "src/modules/ln/rechnungRepository.js:114-121",
+   "beleg": "src/modules/ln/rechnungRepository.js:115-121",
    "lot": "ln3"
   },
   {
@@ -28360,7 +28360,7 @@
   },
   {
    "lot": "ln2",
-   "text": "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:306) : automatique, indépendant du curseur « leistung »."
+   "text": "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:310) : automatique, indépendant du curseur « leistung »."
   },
   {
    "lot": "ln2",

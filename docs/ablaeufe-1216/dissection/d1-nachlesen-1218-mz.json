@@ -553,12 +553,12 @@
     [
      1,
      75,
-     "La suite unique d'une absence : imports (lib/woche.js einsaetzeImZeitraum et lib/lohn.js feiertageFuerJahr/maByName — appels seulement, paie : B), glockeGesendet (une cloche tombée se dit, N4), maVonAntrag (maId puis nom), feiertageZeitraum (réglages, sinon liste lue par RPC sous la clé 1128, 5 ans max). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "La suite unique d'une absence : imports (lib/woche.js einsaetzeImZeitraum et lib/lohn.js feiertageFuerJahr/maByName — appels seulement, paie : B), glockeGesendet (une cloche tombée se dit, N4), maVonAntrag (maId puis nom), feiertageZeitraum (réglages, sinon liste lue par RPC sous la clé 1128, 5 ans max). · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      76,
      182,
-     "urlaubGenehmigtWirkung : urlaubVerbuchen (Urlaubskonto), puis einsatzFreigabeAnfordern + cloche urlaub_freigabe (einsatzleiter) si des Schichten sont touchées ; krankImUrlaubWirkung (cloches verwaltung+lohn, retour au compte seulement avec AU) ; krankGeplantWirkung (cloche kritisch à l'Einsatzleitung) ; krankZurueckWirkung sous zfMineurs. Écritures : Urlaubskonto, Freigabe, notifications. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "urlaubGenehmigtWirkung : urlaubVerbuchen (Urlaubskonto), puis einsatzFreigabeAnfordern + cloche urlaub_freigabe (einsatzleiter) si des Schichten sont touchées ; krankImUrlaubWirkung (cloches verwaltung+lohn, retour au compte seulement avec AU) ; krankGeplantWirkung (cloche kritisch à l'Einsatzleitung) ; krankZurueckWirkung sous zfMineurs. Écritures : Urlaubskonto, Freigabe, notifications. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      183,
@@ -568,7 +568,7 @@
     [
      275,
      350,
-     "abwesenheitUebergang (an/ab de genehmigt) ; abwesenheitWirkung : selon le passage, Urlaub verbucht/storniert, Krank im Urlaub + Schichten, Krank zurück ; suite Nachmeldung/Reklamation (zeitMeldung/folge.js) ; message au MA (nachrichtSicher) + cloche ma:<id> antrag_entschieden ; feiertageFuerKonto (années du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): le conducteur malade ou en congé : ses passagers l'apprennent par fahrerAbwesendFolge, avec le `sage` du même geste ; clé éteinte : null, comme avant."
+     "abwesenheitUebergang (an/ab de genehmigt) ; abwesenheitWirkung : selon le passage, Urlaub verbucht/storniert, Krank im Urlaub + Schichten, Krank zurück ; suite Nachmeldung/Reklamation (zeitMeldung/folge.js) ; message au MA (nachrichtSicher) + cloche ma:<id> antrag_entschieden ; feiertageFuerKonto (années du compte). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): le conducteur malade ou en congé : ses passagers l'apprennent par fahrerAbwesendFolge, avec le `sage` du même geste ; clé éteinte : null, comme avant. · Lignes réancrées le 23.12 (diff depuis 05920ee298f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -833,7 +833,7 @@
     [
      1,
      140,
-     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Board Durchführung : imports (woche.js effektiveZelle, lib/lohn.js maByName, lohn/klaerung.js — fichiers de paie NON ouverts, paie : B), état local, requêtes Klärungen LN et Lohn, droit rechteDienst(durchfuehrung), mois clos, contradictions et différences calculées depuis la logique pure, feux par Schicht. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
@@ -843,7 +843,7 @@
     [
      331,
      560,
-     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : bandeau mois clos (correction motivée), ABSCHLUSS (quote, motifs), WAS ANDERS WAR, Widersprüche, réponses aux Klärungen du LN-Management (klaerungRepository.antworten) et du Lohnbüro (lohnKlaerungRepository.antworten — module de paie appelé, non ouvert, paie : B), filtre offen/alle, bouton « Alle offenen ». · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      561,
@@ -1018,7 +1018,7 @@
     [
      1,
      44,
-     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "En-tête et imports : tout vient des sources d'avant (maHeute/logic, aufgabenQuellen, Sakra-Mappe, Aushänge, checkinAusfuehren) ; Ic pose IC[n] en dangerouslySetInnerHTML (table interne, pas d'entrée utilisateur). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
      45,
@@ -1033,12 +1033,12 @@
     [
      259,
      433,
-     "kontaktZeile, massnahmeZeile, materialZeile (compte « davon bei dir » sur les postes attendus), PanelInhalt, Sheet, AllesZurSchichtKarte, WocheKarte (code Baustelle à 3 chiffres), NeuInTeamKarte ; lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "kontaktZeile, massnahmeZeile, materialZeile (compte « davon bei dir » sur les postes attendus), PanelInhalt, Sheet, AllesZurSchichtKarte, WocheKarte (code Baustelle à 3 chiffres), NeuInTeamKarte ; lecture seule. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      434,
      542,
-     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): la carte « Morgen » se place sous la Schicht ; sans elle, la page d'hier. Affichage seul. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Page MaHeute : `vorgabe` réservé au seed DEV ; absences accordées masquent la Schicht ; filtre des lignes déjà en carte ; Fahrgemeinschaft lue (useQuery) ; Dein Stand derrière maEinfachAn, v2TerrainHeld, MeinZwillingPlatz et GespraechTermin en imports statiques AUS=null ; « Ab morgen » le dimanche via getDay() de l'hôte. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 6ad2badd01c) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Nachgelesen 23.12 (Diff seit 425c6f4b61d): la carte « Morgen » se place sous la Schicht ; sans elle, la page d'hier. Affichage seul. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

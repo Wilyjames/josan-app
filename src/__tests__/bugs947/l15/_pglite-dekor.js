@@ -47,7 +47,7 @@ export async function spielenOhne(db, f) {
   try { await spielen(db, f); await db.exec("commit"); }
   catch (e) {
     await db.exec("rollback");
-    const c = e.cause && e.cause.code, selbst = f >= STRENG_AB && (c === "P0001" || c === "55000");   // la migration s'est refusée elle-même (raise)
+    const c = e.cause && e.cause.code, selbst = f >= STRENG_AB && (c === "P0001" || c === "55000" || c === "P0002");   // la migration s'est refusée elle-même (raise) ; P0002 (24.12) : « into strict » n'a pas trouvé la fonction d'une migration absente de ce monde (658000 sans 661000)
     if (!selbst && !/does not exist/.test(String(e.message || e))) throw e;
     (db.ausgelassen = db.ausgelassen || []).push(String(e.message || e));
   }

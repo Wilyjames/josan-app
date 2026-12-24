@@ -67,7 +67,7 @@
     [
      1,
      49,
-     "Bande des chiffres de la tuile dans le formulaire Bericht (clé koordination:bericht_kennzahlen) : lit Leitstand, Verwaltung, Fuhrpark, Material, Unbestätigt, calcule kachelKennzahlen(drole) et remonte par onGemessen ; aucune écriture, lecture seule affichée."
+     "Bande des chiffres de la tuile dans le formulaire Bericht (clé koordination:bericht_kennzahlen) : lit Leitstand, Verwaltung, Fuhrpark, Material, Unbestätigt, calcule kachelKennzahlen(drole) et remonte par onGemessen ; aucune écriture, lecture seule affichée. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -287,7 +287,7 @@
     [
      1,
      119,
-     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Table AKTION_LABEL code → libellé allemand (K-1676), tenue par le balayage du dépôt ; codes Antrag, Assistent, aufgabe_organisation_*, backup, Excel-Import, Funktion/Kombination. Pure, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
      120,
@@ -302,7 +302,7 @@
     [
      520,
      819,
-     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Suite : Entscheidung (vertagt, abgelehnt, geschlossen…), eintrag_richtiggestellt, Fahrzeug, Kette, Kosten, LN, Lohn (libellés seulement), Notification, Plan, Rechnung, Schicht, Tankbeleg, Urlaub. Pure. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 84fe6c37d29) ; le contenu du changement n'est pas relu ici."
     ],
     [
      820,

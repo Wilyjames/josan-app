@@ -327,22 +327,22 @@
    ]
   },
   "src/modules/verwaltung/components/PlansperreJeFunktion.jsx": {
-   "lignes": 154,
+   "lignes": 159,
    "tranches": [
     [
      1,
-     64,
-     "Écran « Plansperre — je Funktion » (VerwaltungBereich.jsx:510) : clé plansperre.je_funktion (AUS = lecture seule), garde useSchreibWache('verwaltung','dokumentTypSpeichern') l.45 ; compteurs sperrt/hinweis par fonction ; lage (gesperrt/hinweis) recalculée à la réponse du serveur médical. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     66,
+     "Écran « Plansperre — je Funktion » (VerwaltungBereich.jsx:510) : clé plansperre.je_funktion (AUS = lecture seule), garde useSchreibWache('verwaltung','dokumentTypSpeichern') l.45 ; compteurs sperrt/hinweis par fonction ; lage (gesperrt/hinweis) recalculée à la réponse du serveur médical. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     65,
-     92,
+     67,
+     94,
      "setzen() : typMitStufe, question « Sperre verschärfen? » si des personnes deviennent bloquées, puis vw.dokumentTypSpeichern({...neu, plansperreZelle}) l.84 (registre state:verwaltung.dokumentTypen) ; « ✓ » seulement si l'écriture est partie (retenue/hors ligne dites)."
     ],
     [
-     93,
-     154,
-     "Rendu : avertissements clé AUS / garde, règle de la maison (auch_fehlend), onglets des fonctions, « kein Dokument sperrt diese Funktion », table Dokumenttyp → stufe (JosanWahl si écriture permise). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     95,
+     159,
+     "Rendu : avertissements clé AUS / garde, règle de la maison (auch_fehlend), onglets des fonctions, « kein Dokument sperrt diese Funktion », table Dokumenttyp → stufe (JosanWahl si écriture permise). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -542,7 +542,7 @@
     [
      1,
      159,
-     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "Imports ; zahl() lit « 1.234,50 » (point des milliers retiré seulement s'il y a une virgule) ; neuerRuf (clé d'envoi) ; kommendeAnzahl compte les formations, pas les paires ; stempelNehmen/zurueckgehalten/ehrlichMelden disent une écriture retenue (⛔) ou restée en file (⚠) ; StatusChip. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      160,
@@ -552,17 +552,17 @@
     [
      360,
      543,
-     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
+     "Radar « Läuft demnächst ab » (Anfordern l.388), section Vorschau (dossiers, Schichten touchées, actions onVorschauAktion de l'hôte l.489), matrice, registre + PlansperreJeFunktion l.510, Unterlagenkasten MaDokumente l.536. Pas d'écriture propre hors boutons. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      544,
      645,
-     "MaDokUebersicht : matrice MA × type (exemplaire encore valable le plus tardif, statut recalculé chaque jour), ligne « angefragt gesperrt » ; seul geste : setMaId. Lecture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "MaDokUebersicht : matrice MA × type (exemplaire encore valable le plus tardif, statut recalculé chaque jour), ligne « angefragt gesperrt » ; seul geste : setMaId. Lecture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      646,
      759,
-     "DokumentTypen : garde dokumentTypSpeichern l.674 ; speichern l.680 (verrou ref) ; pflichtUmschalten l.710 ; loeschen l.740 refuse avant le motif si le type est porté, sinon frage Grund ; bouton ＋ Typ l.750 ; texte du régime en vigueur (auch_fehlend / nur_abgelaufen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "DokumentTypen : garde dokumentTypSpeichern l.674 ; speichern l.680 (verrou ref) ; pflichtUmschalten l.710 ; loeschen l.740 refuse avant le motif si le type est porté, sinon frage Grund ; bouton ＋ Typ l.750 ; texte du régime en vigueur (auch_fehlend / nur_abgelaufen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      760,
@@ -607,7 +607,7 @@
     [
      1560,
      1690,
-     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "Rendu Schulungen : ＋ Schulung l.1568, totaux allgemein/Baustelle, formulaire (Thema, MA ou alle, von/bis, Ort, Stunden/Tag, Kosten, Baustelle, Bezahlt, Notiz), Speichern l.1635 ; tableau avec phase « läuft — MA nicht planbar », « offen — bezahlt? » l.1683 (schulungSpeichern), ✎/🗑 l.1685. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1691,
@@ -1043,8 +1043,8 @@
    "id": "verwaltung.plansperreZelleSetzen",
    "titre_de": "Plansperre je Funktion und Dokumenttyp einstellen",
    "appels": [
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:141"
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:143"
    ],
    "ecrit": [
     {
@@ -1057,7 +1057,7 @@
    "declencheur": "clic",
    "suivants": [],
    "profil": "verwaltung",
-   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:45 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
+   "droit": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:47 (useSchreibWache('verwaltung','dokumentTypSpeichern') → torWache) ; src/lib/roles.js:1746",
    "peutAussi": [
     "chefin",
     "master"
@@ -1065,7 +1065,7 @@
    "signaux": [
     {
      "type": "glocke",
-     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+     "ou": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
      "quoi": "keine Glocke an die Einsatzleitung, obwohl Personen für eine Funktion gesperrt werden",
      "devrait": true
     }
@@ -2799,11 +2799,11 @@
     {
      "geste": "verwaltung.plansperreZelleSetzen",
      "profil": "verwaltung",
-     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:95)",
+     "ecran": "Plansperre je Funktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:97)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
-      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:70)",
+      "daten": "lageFuerFunktion avant/après (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:72)",
       "schwelle": "neuGesperrt.length > 0 → question obligatoire",
       "sichtbar": "« Sperre verschärfen? » + toast",
       "zurueck": "remettre la case (même écran)"
@@ -2816,7 +2816,7 @@
       "5": "—"
      },
      "ausfuehrung": {
-      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:126",
+      "1": "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:128",
       "2": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 2) avant ce geste et brancher le chemin du niveau 2",
       "3": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 3) avant ce geste et brancher le chemin du niveau 3",
       "4": "Regler ohne Wirkung — nicht gelesen : lire autopilotDarf('verw', 4) avant ce geste et brancher le chemin du niveau 4",

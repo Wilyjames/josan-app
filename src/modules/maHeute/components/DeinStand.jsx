@@ -106,9 +106,11 @@ export function DeinStandKarte({ jetzt = null, schicht = null, erledigt = false,
 //  Monté seulement clé allumée (MaHeute) : clé éteinte, aucune requête de plus.
 // ============================================================
 
+import { useLeseFehler } from "../../../lib/leseFehlerHook.js"; import { kopieStandText } from "../../../lib/kopieStand.js";
+const DOK_QUELLEN = ["state:verwaltung", "state:dokumente", "state:anschlaege", "state:anschlag_lesungen"];   // 24.12 : « Alles erledigt » d'une vieille copie dit de quand
 /** Les entrées de maKette, depuis ce que Heute a sous la main. Pur sauf les deux hooks de lecture. */
 export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaenge, fgListe }) {
-  const fp = useFuhrpark();
+  const fp = useFuhrpark(); useLeseFehler(DOK_QUELLEN);
   const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const meId = (q && q.me && q.me.id) || "";
   const daten = q ? q.data : null, ungewiss = useFreiUngewiss(daten && daten.weeks, zeit);   // MA-3 (23.12) : plan pas lu → « noch nicht bekannt », jamais « Keine Schicht geplant »
@@ -157,7 +159,7 @@ export function useMaKetteDaten({ q, name, zeit, lage, zurUnterschrift, aushaeng
     ablauf.push({ name: "Führerschein", bis: fsRoh.gueltigBis, schichtTage: [] });
   const unterschreiben = zurUnterschrift && zurUnterschrift.gemessen ? (zurUnterschrift.liste || []).filter((x) => x && x.art === ZU_ART.UNTERSCHREIBEN).length : undefined;
   const aush = Array.isArray(aushaenge) ? aushaenge.length : undefined;
-  return { schicht, fahrt, wagen, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush, ...(ablauf === undefined || nw.dokumenteGelesen === false || unterschreiben === undefined || aush === undefined ? { nichtZuSehen: true } : {}) }, heute, jetzt: zeit };   // 24.12 : « Alles erledigt » seulement après une vraie lecture
+  return { schicht, fahrt, wagen, fahrzeug, fuehrerschein, unterkunft, material, dokumente: { ablauf, unterschreiben, aushaenge: aush, standVon: kopieStandText(DOK_QUELLEN, zeit), ...(ablauf === undefined || nw.dokumenteGelesen === false || unterschreiben === undefined || aush === undefined ? { nichtZuSehen: true } : {}) }, heute, jetzt: zeit };   // 24.12 : « Alles erledigt » seulement après une vraie lecture
 }
 
 const ZP_STAND = { ok: "ok", info: "info", offen: "offen", warn: "warn", gefahr: "gefahr", ungemessen: "ungemessen" };

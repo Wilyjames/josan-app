@@ -459,7 +459,7 @@
   /* ---- 9c · TEXTES LONGS, TOUS LES ÉCRANS (ordre du Chef, 23.12. : « corriger tous les défauts de CSS ») ----
      Une pastille n'est pas un bouton : elle garde la hauteur de son texte, et un rayon qui va aussi à deux lignes.
      Rien ici n'atteint l'entête, les onglets, le menu ni la barre du bas (ordre du Chef, 23.12., 23:05) : tout vit dans la page ou dans une fenêtre.
-     Une exception, comme en production (b0fc4a154d08) : la marge intérieure du bouton de langue, au pied du menu (.side). */
+     Une exception, comme en production (b0fc4a154d08) : la marge intérieure des listes de choix du menu (langue, .side) et de l’en-tête (semaine, .mainbar). */
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kf-chip:not(button, a, [role="button"], label) { min-height: 1.625rem; padding: var(--tp-s1) var(--tp-s3); border-radius: var(--tp-r); }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) :is(.kf-chip, .abw-chip) { border-radius: var(--tp-r); }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .kf-chip.kf-chip { align-items: center; }
@@ -474,7 +474,7 @@
   /* listes de choix : un seul cadre, et de l'air autour d'un texte de deux lignes */
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .jw.inp.inp { min-height: 0; padding: 0; border: 0; background: none; box-shadow: none; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .jw.inp.inp > .jw-knopf { margin-bottom: 0; }
-  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal, .side) .jw > .jw-knopf.jw-knopf { padding-block: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal, .side, .mainbar) .jw > .jw-knopf.jw-knopf { padding-block: var(--tp-s2); }
   /* une note et son bouton : l'un sous l'autre, jamais le texte dans un tiers de la largeur */
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .hint:has(> .btn-ghost) { flex-wrap: wrap; }
   /* chiffres en bande : un filet, pas une barre */
@@ -487,7 +487,7 @@
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td) { min-width: 8rem; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td):last-child { min-width: 40rem; }
   /* rangées : la flèche reste à droite du titre, l'état garde sa largeur */
-  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .koo-betraege .kf-lt-b > b { font-size: var(--fs-lg); white-space: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .koo-betraege .kf-lt-b > b { font-size: var(--tp-fs-untertitel); white-space: nowrap; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .pjp-kopf { flex-wrap: nowrap; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .pjp-kopf > .pjp-titelblock { flex: 1 1 0; min-width: 0; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .pjp-zahl > .pjp-zahl-w { white-space: normal; }
@@ -496,7 +496,8 @@
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .conf-badge { flex: 0 0 auto; white-space: nowrap; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .wm .wm-k1 > .wm-marke { order: 9; margin-inline-start: 0; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .fz-akte-karte { padding: var(--tp-s2) var(--tp-s3); }
-  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="geraet.berechtigungen"] > :where(div):first-child { margin-bottom: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="geraet.berechtigungen"] > .lnp-label { margin-bottom: var(--tp-s2); }
+  html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) .inp:placeholder-shown { text-overflow: ellipsis; }
   html[data-tel-premium] body:not(:has(.maapp)) :where(.content, .modal) [data-anker="speicher"] .sec-b > .chk { margin-block: 0 var(--tp-s2); }
 
   /* ---- 10 · FOCUS VISIBLE sur les écrans de T3 ------------------------------------------- */

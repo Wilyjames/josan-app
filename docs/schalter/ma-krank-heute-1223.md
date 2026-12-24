@@ -17,6 +17,8 @@
 
 **24.12.2026** (essai MA-RECETTE) : ce jour-là, « Für dich » ne demande plus « Fahrgemeinschaft: Ich komme? » ni l'Einweisung, et « Weitere Schichten in deiner Mappe » ne montre plus la Schicht de l'absence. Pareil pour une absence déjà accordée, avec ou sans la clé.
 
+**La nuit** : la Schicht commencée la veille court encore ; elle garde l'en-tête et son « Feierabend », « Krank gemeldet » vient dessous.
+
 **Rückweg** : « aus » ou absente → l'en-tête d'hier.
 
 **Empfehlung: an**

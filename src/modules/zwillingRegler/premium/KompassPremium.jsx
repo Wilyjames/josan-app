@@ -11,7 +11,7 @@ import { anzeigeTag } from "../../../lib/dates.js";
 import { nichtAllesGeladen, LUECKE_TEXT } from "../../../lib/planUngelesen.js";
 import { NICHT_GEMESSEN, OHNE_VERANTWORTLICHEN, OHNE_FRIST, OHNE_ABSCHLUSS } from "../../../lib/kompass.js";
 import { Zp, ZpKarte, ZpKopf, ZpZahlen, ZpZahl, ZpListe, ZpZeile, ZpStatus, ZpAktion, ZpLeer, ZpRuhig } from "./Teile.jsx";
-import { zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox, { Rolle } from "../../../components/FaelleBox.jsx"; import { zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
+import { faelleZahl, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle, zeilenKnopf, zeilenStunden, zeilenTitel, zeileVorOeffnen } from "../../../components/zeilenWorte.js";
 
 const SCHWERE = { rot: "gefahr", orange: "warn", info: "info" };
 
@@ -74,7 +74,7 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
     <Zp anker="kompass">
       <ZpKarte held ton={rot ? "gefahr" : gelesen && !aufgaben.length && !luecke ? "ok" : undefined} labelledby="zp-kp-t">
         <ZpKopf marke={tt("Zwilling · Entscheidungen")} titel={tt(titel)} id="zp-kp-t" klein
-          zahl={gelesen && !luecke ? { wert: String(zeilen.length), label: tt(zeilen.length === 1 ? "offene Entscheidung" : "offene Entscheidungen"), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
+          zahl={gelesen && !luecke ? { wert: String(zeilen.length), label: aufgaben.length ? zeilenFaelle(zeilen.length, faelleZahl(aufgaben)).replace(/^\d+ /, "") : tt("offene Entscheidungen"), ton: rot ? "gefahr" : aufgaben.length ? "warn" : "ok", anker: "kompass-anzahl" } : { wert: null }} />
         {!gelesen ? <ZpLeer ungemessen titel={tt("Entscheidungs-Warteschlange")} text={tt(NICHT_GEMESSEN)} anker="kompass-ungelesen" /> : (
           <>
             {ohneWen > 0 || ohneFrist > 0 ? (
@@ -84,9 +84,9 @@ export default function KompassPremium({ kompass = null, titel = "Kompass", onGe
               </ZpZahlen>
             ) : null}
             {aufgaben.length ? (
-              <Rolle anzahl={zeilen.length} label={tt("Offene Entscheidungen")}><ZpListe label={tt("Offene Entscheidungen")}>
+              <ZpListe label={tt("Offene Entscheidungen")}>
                 {zeilen.map((a, i) => { const Z = a.gruppe ? Gruppe : Aufgabe; return <Z key={a.id} {...(a.gruppe ? { z: a } : { a })} erst={i === 0} onGehZu={onGehZu} onVertagen={onVertagen} onAblehnen={onAblehnen} />; })}
-              </ZpListe></Rolle>
+              </ZpListe>
             ) : luecke ? <ZpLeer ungemessen titel={tt("Entscheidungs-Warteschlange")} text={tt(LUECKE_TEXT)} anker="kompass-ungelesen" /> : <ZpLeer titel={tt("Für diese Rolle steht nichts offen.")} text={tt("Die Warteschlange wurde gelesen.")} anker="kompass-leer" />}
             <ZpRuhig anzahl={vertagt.length} wort={vertagt.length === 1 ? "vertagte Entscheidung" : "vertagte Entscheidungen"} anker="kompass-vertagt-box">
               <ZpListe>{vertagt.map((a) => <Aufgabe key={a.id} a={a} onGehZu={onGehZu} onAblehnen={onAblehnen} />)}</ZpListe>

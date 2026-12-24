@@ -81,7 +81,7 @@ function ln({ an, antwort = true, nachricht = true }) {
     setLnState: (v) => { spur.push(["schreiben", typeof v === "function" ? v({ fremd: 1 }) : v]); return Promise.resolve(antwort); },
     LN_ESKALATION_SCHWELLE: 2, notificationsRepository: { sende: () => { spur.push(["teamleiter"]); return Promise.resolve(); } },
     lnAblehnungEskalieren: () => { spur.push(["koordination"]); return Promise.resolve(); }, lnAkteur: () => "LN", dateLabel: (d) => String(d),
-    frage: async () => ({ ok: true, text: "unleserlich" }), tt: (s) => s, toast: (t) => gesagt.push(t), erstNachAntwort, erstNachAntwort: () => {},
+    frage: async () => ({ ok: true, text: "unleserlich" }), tt: (s) => s, toast: (t) => gesagt.push(t), erstNachAntwort,
     updateWeek: () => spur.push(["plan"]), weekTag: "KW49", lnNotify: () => { spur.push(["notify"]); return Promise.resolve(nachricht); }, lnLog: () => {},
   };
   const f = new Function(...Object.keys(deps), `${SETREC}\n${ZAEHLEN}\n${ABLEHNEN}\nreturn ablehnen;`)(...Object.values(deps));

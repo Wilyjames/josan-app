@@ -576,7 +576,7 @@
     [
      57,
      132,
-     "FristenTab: bekannte Fristen mit eingestelltem/Standardwert; Formular schreibt über P.fristSetzen (RPC zwilling_frist_setzen) art/element/portee/ref/wert/einheit, Entfernen setzt wert null; nur bei darf_regeln; Q1: Ziel ohne Hebel gesperrt; FristRejeu (q2) und FristDurchspielen zeigen Wirkung vorab. Frist-Regler mit realer Schreibung (Wirkung hängt an fristen_wirken_1213/Lesern außerhalb des Lots). GliederTab/VergleichTab delegieren. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "FristenTab: bekannte Fristen mit eingestelltem/Standardwert; Formular schreibt über P.fristSetzen (RPC zwilling_frist_setzen) art/element/portee/ref/wert/einheit, Entfernen setzt wert null; nur bei darf_regeln; Q1: Ziel ohne Hebel gesperrt; FristRejeu (q2) und FristDurchspielen zeigen Wirkung vorab. Frist-Regler mit realer Schreibung (Wirkung hängt an fristen_wirken_1213/Lesern außerhalb des Lots). GliederTab/VergleichTab delegieren. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -621,7 +621,7 @@
     [
      1,
      78,
-     "Fristen wirken (zwilling:fristen_wirken_1213): Cache der RPC zwilling_fristen_wirksam 10 min, nach 403 nie wieder gelesen (VERWEIGERT), in der Mitarbeiter-Welt (localStorage josan:anmelde-welt) nie gelesen; fristGefunden Profil vor Projekt vor Firma; fristWirkt gibt eingestellten Wert nur wenn Einheit exakt passt, sonst still den Code-Wert 'hier' (Regler ohne Wirkung bei falscher Einheit aus dem FristenTab). · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein."
+     "Fristen wirken (zwilling:fristen_wirken_1213): Cache der RPC zwilling_fristen_wirksam 10 min, nach 403 nie wieder gelesen (VERWEIGERT), in der Mitarbeiter-Welt (localStorage josan:anmelde-welt) nie gelesen; fristGefunden Profil vor Projekt vor Firma; fristWirkt gibt eingestellten Wert nur wenn Einheit exakt passt, sonst still den Code-Wert 'hier' (Regler ohne Wirkung bei falscher Einheit aus dem FristenTab). · Nachgelesen 18.12 (Diff seit b94fbf8651): VERNETZUNG V6.netz.3 (vernetzung:frist_einheit_1217) — fristWirkt rechnet exakt um (Tage ↔ Std.), Werktage nie; fristEinheitenFuer/fristEinheitZumSpeichern: Einheit des Katalogs. Rein. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
      79,

@@ -45,10 +45,10 @@ describe("ordres déjà connus (23.12.2026)", () => {
     faelle = [1, 2, 3].map(fakt);
     for (const bekannt of [async () => ({ fehler: true, code: "PGRST202" }), async () => null, async () => "x"]) { const S = server([], { bekannt }); await vernetzungLauf(S); expect(S.anlegen).toHaveBeenCalledTimes(3); }
   });
-  it("④ plus de 1000 clés : par paquets de 1000 ; un seul fait : pas de lecture", async () => {
+  it("④ plus de 1000 clés : par paquets de 1000 ; un seul fait : vérifié aussi", async () => {
     faelle = Array.from({ length: 2100 }, (_, i) => fakt(i)); const S = server(faelle.map((f) => ({ id: f.schluessel, schluessel: f.schluessel, status: "vorschlag", stufe: 2 }))); await vernetzungLauf(S);
     expect(S.bekannt.mock.calls.map((c) => c[0].p_schluessel.length)).toEqual([1000, 1000, 100]); expect(S.anlegen).not.toHaveBeenCalled();
-    faelle = [fakt(1)]; const E = server(); await vernetzungLauf(E); expect(E.bekannt).not.toHaveBeenCalled(); expect(E.anlegen).toHaveBeenCalledTimes(1);
+    faelle = [fakt(1)]; const E = server(); await vernetzungLauf(E); expect(E.bekannt).toHaveBeenCalledTimes(1); expect(E.anlegen).toHaveBeenCalledTimes(1);   // 24.12 : un seul fait se vérifie aussi, sinon son ordre était redemandé à chaque passage
   });
   it("⑤ un Ja en attente dont le brouillon a changé tombe encore, sans appel anlegen", async () => {
     schalterLeserSetzen(() => ({ [JA_VERALTET_SCHALTER]: "an" })); faelle = [1, 2].map(fakt);

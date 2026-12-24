@@ -249,7 +249,7 @@
       "declencheur": "evenement:plan geschrieben (planGeschriebenAbonnieren l.1368) ou chargement",
       "suivants": [],
       "profil": "einsatzleiter",
-      "droit": "src/lib/dokument/planFolger.js:423 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
+      "droit": "src/lib/dokument/planFolger.js:427 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
       "peutAussi": ["master", "chefin", "teamleiter", "lnb", "kraftstoff", "fuhrpark", "verwaltung", "lohn"],
       "signaux": [],
       "doutes": "Écriture automatique sans clic, toast « Aus dem Wochenplan abgeleitet » seulement. Tourne pour tout profil Dispo ayant dateien, pas seulement l'auteur du plan."
@@ -415,7 +415,7 @@
       "ecrit": [
         {"art": "repository", "cible": "planSchreibenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:101",
+      "ecran": "AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
       "bouton": "Ja, ausführen",
       "declencheur": "clic",
       "suivants": ["app.assistentPlanZuruecknehmen", "bestdurch.schichtBestaetigen"],
@@ -424,7 +424,7 @@
       "peutAussi": ["master", "chefin"],
       "signaux": [
         {"type": "cloche", "ou": "src/legacy/App.jsx:5990", "quoi": "schichtZuweisungNotif au Mitarbeiter planifié (src/lib/assistent/planTuer.js:314)", "devrait": false},
-        {"type": "verlauf", "ou": "src/lib/assistent/auftragLauf.js:256", "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat", "devrait": false}
+        {"type": "verlauf", "ou": "src/lib/assistent/auftragLauf.js:263", "quoi": "schicht_zugewiesen, gezeichnet Josan + die Person, die zugestimmt hat", "devrait": false}
       ],
       "doutes": "Mois clos : abschlussRepository.istGeschlossen refuse. L'id du geste de confirmation côté MA (bestdurch.schichtBestaetigen) est deviné."
     },
@@ -435,7 +435,7 @@
       "ecrit": [
         {"art": "repository", "cible": "planZuruecknehmenTuer → updateWeek → planungRepository.writeWeekZusammengefuehrt"}
       ],
-      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:123",
+      "ecran": "AssistentFrage src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:126",
       "bouton": "Ja, rückgängig machen",
       "declencheur": "clic",
       "suivants": [],

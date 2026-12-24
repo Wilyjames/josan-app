@@ -1,11 +1,11 @@
 // MA-TELEFON · 23.12.2026 — le banc qui reste ouvert : POST / avec le corps d'une fonction async (bank, s, p, netz, h) ; répond en JSON.
-// Usage : node scripts/ma-telefon-1223/offen.mjs --karte <CLES.tsv> --port 4711 [--dist <build>] [--an a,b]
+// Usage : node scripts/ma-telefon-1223/offen.mjs --karte <CLES.tsv> --port 4711 [--dist <build>] [--an a,b] [--welt gross]
 // netz(s, "weg") : téléphone sans réseau (navigator.onLine faux, tout tombe) · "stumm" : réseau annoncé mais rien ne passe (tunnel) · "da".
 import http from "node:http"; import path from "node:path";
 const PWD0 = process.env.PWD; const arg = (n, d) => { const i = process.argv.indexOf("--" + n); return i < 0 ? d : process.argv[i + 1]; };
 const karte = path.resolve(PWD0, arg("karte")), dist = arg("dist") && path.resolve(PWD0, arg("dist"));
 const { bankStarten } = await import("../planspiel-abnahme-1222/bank.mjs");
-const bank = await bankStarten({ karte, dist, an: String(arg("an", "")).split(",").filter(Boolean) });
+const bank = await bankStarten({ karte, dist, an: String(arg("an", "")).split(",").filter(Boolean), ...(arg("welt") === "gross" ? { welt: (await import("./welt-ma-gross.mjs")).weltMaGross() } : {}) });
 const FAKE = "https://bank.supabase.co";
 export async function neu(o = {}) { const s = await bank.sitzung({ drole: "mitarbeiter", breite: 360, hoehe: 780, planspiel: false, ruhig: 400, ...o }); s.netz = "da"; s.haengt = [];
   await s.ctx.route(FAKE + "/**", async (r) => { if (s.netz === "weg") return r.abort("internetdisconnected"); if (s.netz === "stumm") { s.haengt.push(r); return; } return r.fallback(); });

@@ -34,7 +34,8 @@ const inNamen = (w, personen) => (personen || []).some((p) => teile(p).includes(
 function istNamensWort(w, { gross, verb, personen }) {
   if (w.length < 2 || /\d/.test(w)) return false;
   if (gross && inNamen(w, personen) && (verb || !monatVon(w))) return true;
-  if (VORNAMEN.has(w)) return verb || !monatVon(w) || inNamen(w, personen);
+  if (VORNAMEN.has(w)) return verb || w === "jan" || !monatVon(w) || inNamen(w, personen);   // « der Lohn von Jan » ; « von Jan bis März » s'arrête plus bas
+  if (w.length >= 5 && !KEIN_NAME.has(w) && !KLEIN.has(w) && !monatVon(w) && (personen || []).some((p) => teile(p).some((t) => t.length >= 5 && fastGleich(w, t)))) return true;   // « fernbch » : une faute de frappe dans un nom d'ici
   if (w.length < 3 || monatVon(w) || fachWort(w)) return false;
   return gross || inNamen(w, personen) || !(KLEIN.has(w) || PARTIZIP.test(w));
 }
@@ -50,7 +51,7 @@ export function namenImSatz(text, personen = []) {
     for (; j < W.length && gut.length < 4; j++) {
       const { roh, w } = W[j], zwischen = gut.length ? t.slice(W[j - 1].i + W[j - 1].roh.length, W[j].i) : ""; if (/[^\s]/.test(zwischen)) break;
       if (!teile(w).every((k) => istNamensWort(k, { gross: /^\p{Lu}/u.test(roh), verb, personen }))) break;
-      if (!verb && monatVon(w) && W[j + 1] && /^(bis|und)$/.test(W[j + 1].w)) break;
+      if (!verb && monatVon(w) && W[j + 1] && /^(bis|und|\d+)$/.test(W[j + 1].w)) break;
       if (gut.length && /^\p{Lu}/u.test(gut[0].roh) && !/^\p{Lu}/u.test(roh) && !inNamen(w, personen)) break;   // « Krause freigegeben »
       gut.push(W[j]);
     }
@@ -71,6 +72,15 @@ export function mitName(text, worte, name) {
   const soll = new Set(worte); let drin = false;
   return String(text).replace(/[\p{L}\p{N}'’]+/gu, (m) => { const w = flach(m); if (!soll.has(w) && !soll.has(w.replace(/s$/, ""))) return m; if (drin) return "\uE000"; drin = true; return name; }).replace(/[\s-]*\uE000/g, "");
 }
+/** « Wer kann <Name> ersetzen? », « wenn <Name> ausfällt », « für <Name> einspringen », « Ersatz für <Name> » : le nom dit, tel qu'écrit, sans jour ni « Herr » ; null si la place est à autre chose. */
+const ERSATZ_FUER = /\bwenn\s+(.+?)\s+(?:ausfällt|ausfaellt|ausfallt|fehlt|krank(?:\s+(?:ist|wird))?|nicht\s+kommt|absagt)\b|\bkann\s+(.+?)\s+(?:ersetzen|vertreten)\b|\bf(?:ü|u|ue)r\s+(.+?)\s+(?:einspringen|einspringt|springen|springt|aushelfen)\b|\bspringt\b.*?\bf(?:ü|u|ue)r\s+(.+?)\s+ein\b|\b(?:ersetzt|vertritt)\s+(.+?)[?!.\s]*$|\bersatz\s+f(?:ü|u|ue)r\s+(.+?)[?!.\s]*$/iu;
+const TAG_WORT = /\s*\b(?:heute|morgen|übermorgen|uebermorgen|plötzlich|jetzt|auch|noch|(?:am|ab)\s+(?:\d{1,2}\.\s?\d{1,2}\.?(?:\d{2,4})?|\p{L}+tag|sonnabend)|(?:diese|nächste|naechste)\s+woche)(?=\s|$)/giu;
+export function ersatzName(text, { roh: auchFachwort = false } = {}) {
+  const m = ERSATZ_FUER.exec(String(text || "")), roh = m && m.slice(1).find(Boolean); if (!roh) return null;
+  const n = roh.replace(TAG_WORT, " ").trim().replace(/^(?:der|die|den)\s+/i, "").replace(/^(?:kollegen?|kollegin|mitarbeiter(?:in)?)\s+(?=\S)/i, "").replace(TITEL, "").trim();
+  return n && (auchFachwort || namensForm(n)) ? n : null;
+}
+
 /** Quelqu'un parle de lui-même (« habe ich », « mit mir ») : un nom à côté ne change pas de qui on parle. « mein Kollege » n'est pas lui. */
 const VON_MIR = /\b(ich|mich|uns|wir)\b|\bmir\b|\bmein(e|en|em|er|es)?\b(?!\s+(kolleg|kumpel|freund|chef|bruder|schwester|frau|mann|partner))/i;
 const KOLLEGE = /\bmein(e|en|em|er)?\s+(kolleg|kumpel|freund|bruder|schwester|partner)/i;
@@ -78,8 +88,8 @@ export const nichtGefunden = (name) => `„${name}“${/\s/.test(name) ? ": Dies
 export const LISTE_FEHLT = (name) => `„${name}“ kann ich gerade nicht suchen, die Liste der Mitarbeiter ist nicht gelesen.`;
 
 const gleich = (k, y) => y === k || (k.length >= 4 && (y === k.replace(/s$/, "") || fastGleich(k, y))) || (k.length >= 5 && y.startsWith(k));
-/** Une personne : son prénom dit en premier, ou deux mots de son nom. « Karl Muster » n'est pas « Max Muster ». */
-const kenntPerson = (l, name) => { const w = teile(name); return (l || []).some((x) => { const t = teile(x), da = w.filter((k) => t.some((y) => gleich(k, y))); return da.length >= 2 || da.includes(w[0]); }); };
+/** Une personne : son prénom dit en premier, ou deux mots de son nom. « Karl Muster » et « Muster Karl » ne sont pas « Max Muster ». */
+const kenntPerson = (l, name) => { const w = teile(name); return (l || []).some((x) => { const t = teile(x), da = w.filter((k) => t.some((y) => gleich(k, y))); return da.length >= 2 || (da.includes(w[0]) && (w.length === 1 || gleich(w[0], t[0]))); }); };
 /** Un lieu, un client, une voiture : tous ses mots. « Beispiel Ben » n'est pas la « Pension Beispiel ». */
 const kenntOrt = (woerter, name) => { const w = teile(name); return ["baustellen", "kunden", "fahrzeuge", "artikel", "haeuser"].some((k) => (woerter[k] || []).some((x) => { const t = teile(x); return w.every((q) => t.some((y) => gleich(q, y))); })); };
 /** Un Mitarbeiter demande pour quelqu'un d'autre : la phrase à dire, sinon null. `gefunden` : la personne reconnue par erkennen(). */
@@ -91,9 +101,10 @@ export function fremdeFrage(text, selbst, gefunden, woerter = {}) {
   return `${name && !eigen(name) ? `Zu ${name}` : "Zu anderen Personen"} kann ich dir nichts sagen. Ich antworte dir nur zu dir selbst.`;
 }
 /** Un nom du bureau inconnu de la maison ; `f` : ce qu'erkennen() a compris (un lieu, un client ou une voiture reconnus ne sont pas une personne). */
-export function unbekannteFrage(text, woerter, person = null) {
+export function unbekannteFrage(text, woerter, person = null, erkannt = !!person) {
   if (String(text).startsWith("⇢")) { const b = (/〔([^〕]*)〕/.exec(text) || [])[1]; return b && person && !kenntPerson([person], b.replace(TITEL, "")) ? b : null; }   // « Karl Muster » n'est pas « Max Muster »
   if (istAuftrag(text)) return null;
-  const name = nameImSatz(text, woerter.personen); if (!name) return null;
-  return kenntPerson(woerter.personen, name) || kenntOrt(woerter, name) ? null : name;
+  const name = nameImSatz(text, woerter.personen) || ersatzName(text); if (!name) return null;
+  if (kenntOrt(woerter, name)) return null;
+  return kenntPerson(woerter.personen, name) && (erkannt || teile(name).some((w) => inNamen(w, woerter.personen))) ? null : name;   // « fernbch » ressemble à quelqu'un, mais personne n'a été reconnu : le nom possible se propose
 }

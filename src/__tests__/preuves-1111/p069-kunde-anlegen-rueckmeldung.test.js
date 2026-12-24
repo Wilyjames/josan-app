@@ -12,6 +12,7 @@ import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import process from "node:process";
 import path from "node:path";
+import { einSkript } from "../mod-gemeinsam-1111/_chromium.js";
 
 const WURZEL = process.cwd();
 const PFAD = [process.env.CHROME_PATH, "/opt/pw-browsers/chromium"].find((p) => p && existsSync(p));

@@ -3619,8 +3619,8 @@
     },
     {
       "fundstellen": [
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:222",
-        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:232"
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:229",
+        "src/modules/unterkunft/components/UnterkunftBedarf.jsx:239"
       ],
       "raison": "Set local de sélection (gewaehlt) : cocher/décocher une personne, puis vider ce qui a été attribué. État d'écran, aucune écriture."
     },

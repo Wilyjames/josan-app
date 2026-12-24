@@ -32,6 +32,10 @@ describe("plan pas lu", () => {
       _planUngelesenVergessen(); planLeerMelden(false); planLeerMelden(true); await vi.advanceTimersByTimeAsync(400000); expect(relire).toHaveBeenCalledTimes(1);
     } finally { vi.useRealTimers(); leseFehlerRelesenSetzen(null); }
   });
+  it("MA-RECETTE P1 : relire oublie « gibt es nicht » pour le plan, sinon la réponse vide tenait deux minutes", () => {
+    const quelle = (p) => readFileSync(new URL("../../lib/" + p, import.meta.url), "utf8");
+    expect(quelle("planUngelesen.js")).toMatch(/export function planNeuLesen\(\) \{\s+vorNeuLesen\(\);/); expect(quelle("../data/repositories/planung.js")).toContain('planVorNeuLesenSetzen(() => abwesendVergessen("plan:"))'); expect(quelle("storage.js")).toContain("if(k.startsWith(praefix))abwesend.delete(k)");
+  });
   it("« Deine Lage » : pas lu, jamais « nichts offen »", () => {
     const l = () => lageMitarbeiter({ data: { weeks: [] }, person: { name: "Anna Muster" }, jetzt: heute }).horizonte.map((h) => h.stand);
     expect(l()).not.toContain(LAGE_STAND.NICHT_GELESEN); planLeerMelden(true); expect(new Set(l())).toEqual(new Set([LAGE_STAND.NICHT_GELESEN]));
@@ -59,6 +63,6 @@ describe("plan pas lu", () => {
     const t = (j, k = "a") => letzterPlanText(k, new Date(j), speicher);
     expect(t("2026-12-23T12:00:00Z")).toBe("Zuletzt gelesen heute 06:12: Mi., 23.12. · 07:00 – 15:00 · Baustelle Nord; Do., 24.12. · 07:00 – 15:00 · Baustelle Nord. Das kann sich geändert haben.");
     expect(t("2026-12-23T05:20:00Z")).toContain("22:00 – 06:00"); expect(t("2026-12-24T08:00:00Z")).toMatch(/^Zuletzt gelesen Mi., 23\.12\. 06:12: Do\./);
-    expect(t("2026-12-23T12:00:00Z", "b")).toBe(""); expect(t("2026-12-26T08:00:00Z")).toBe(""); expect(t("2026-12-31T08:00:00Z")).toBe("");
+    expect(t("2026-12-23T12:00:00Z", "b")).toBe(""); expect(t("2026-12-26T08:00:00Z")).toBe("Zuletzt gelesen Mi., 23.12. 06:12: keine weitere Schicht. Das kann sich geändert haben."); expect(t("2026-12-31T08:00:00Z")).toBe("");
   });
 });

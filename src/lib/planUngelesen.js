@@ -12,7 +12,7 @@
 //  Eigener Stand, nicht lib/leseFehler.js : dort löscht die gelungene Lesung der
 //  KV-Kopie den Ausfall, auch wenn die Woche selbst weiter nicht kommt.
 // ============================================================
-import { zustandNeuLesen, leseFehlerFuer, leseFehlerListe, aufLeseFehler } from "./leseFehler.js";
+import { zustandNeuLesen, leseFehlerOhneKopie, leseFehlerFuer, leseFehlerListe, abgelehnte, aufLeseFehler } from "./leseFehler.js";
 import { montagVonWeekTag, berlinTag, berlinTagPlus, isoWeek } from "./dates.js";
 
 // Die Schlüssel entstehen aus Wörtern : als Text im Quellcode hielte scripts/echtzeit-karte.mjs dieses Modul für einen Leser,
@@ -70,8 +70,11 @@ const BESTAETIGUNG = Z("conf", "conf2");
 /** MA-1 24.12 : der Server hat keine einzige Woche gegeben (ein abgelehntes Recht kommt so an : leer, ohne Fehler). Gemeldet von planung.js nach
  *  jeder Lesung ; der Schirm hält keine Woche und die Lesung kam leer : nicht gelesen, nie « frei ». */
 export function planLeerMelden(leer) { if (!leer) jeGelesen = true; if (leerGekommen === !!leer) return; leerGekommen = !!leer; planen(); sagen(); }   // hat diese Seite schon eine Woche gelesen, liest keine Uhr alles neu
-export const planGanzUngelesen = (weeks) => !(weeks || []).length && (leerGekommen || !!leseFehlerFuer(["plan:index"]));
+export const planGanzUngelesen = (weeks) => !(weeks || []).length && (leerGekommen || !!leseFehlerFuer(INDEX));
 export const freiUngewiss = (weeks, datum = new Date()) => planTagUngelesen(weeks, datum) || planGanzUngelesen(weeks) || !!leseFehlerFuer(BESTAETIGUNG);
+/** MA-1 24.12 (gesehen von MA-3) : woraus die Stunden gerechnet werden. Fehlt eines davon ohne Kopie auf dem Gerät, ist « 0:00 h » erfunden. */
+const STUNDEN = [...BESTAETIGUNG, ...Z("ist", "anwesen", "durchfuehrung", "zeitbefunde")];
+export const stundenUngelesen = () => !!leseFehlerOhneKopie(STUNDEN);
 /** Fehlt irgendeine Woche zwischen den beiden Tagen (Summen, Monate) ? */
 export function planZeitraumUngelesen(weeks, von, bis) {
   if (leseFehlerFuer(INDEX) && !(weeks || []).length) return true;
@@ -126,11 +129,11 @@ export const QUELLE = Object.freeze({
 });
 /** Diese Lesungen machen keine Zahl eines Fachschirms : Chat, Brett, Glocke, Verlauf, Bedienung. */
 const NEBEN = /^(chat:|josan|app:(ui|modulnav)|state:(brett|brettack|msgs|dispomsgs|showroom|wa|hinweise|notif|eventlog))/;
-const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUngelesen().length > 0 || leseFehlerListe().some((f) => !NEBEN.test(f.key)));
+const zahlUngewiss = (quelle) => (quelle ? nichtAllesGeladen(quelle) : wochenUngelesen().length > 0 || [...leseFehlerListe(), ...abgelehnte()].some((f) => !NEBEN.test(f.key)));
 /** Lage, Kompass, Abend : ihre Zahl kommt aus vielen Quellen ; eine gefallene reicht (Chat, Brett, Glocke zählen nicht). */
 export const zahlenUngewiss = () => zahlUngewiss(null);
 /** Büro : irgendeine Lesung ist gefallen. Dann ist « nichts offen » keine Aussage, sondern eine Lücke. `quelle` : nur diese Schlüssel. */
-export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan" + ":*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || wochenUngelesen().length > 0);
+export const nichtAllesGeladen = (quelle = null) => (quelle ? !!leseFehlerFuer(quelle) || (quelle.includes("plan" + ":*") && wochenUngelesen().length > 0) : leseFehlerListe().length > 0 || abgelehnte().length > 0 || wochenUngelesen().length > 0);
 export const LUECKE_TEXT = "Gerade ist nicht alles geladen. Hier kann etwas fehlen.";
 /** Der Satz, wenn alles gelesen ist, sonst die Lücke. */
 export const oderLuecke = (satz, quelle = null) => (nichtAllesGeladen(quelle) ? LUECKE_TEXT : satz);
@@ -157,11 +160,15 @@ export const keineWocheText = () => (planWochenFehlen([]) ? "Der Wochenplan ist 
  *  gehört er zu ihr zurück (lib/ladeplan.js#wocheNeuVerankern). */
 export const heuteFehlteImPlan = () => heuteFehlte;
 
+/** planung.js hängt hier storage.js#abwesendVergessen ein : dieses Modul läuft auch im Rechner nebenan (Worker), dort ohne storage.js. */
+let vorNeuLesen = () => {};
+export function planVorNeuLesenSetzen(fn) { vorNeuLesen = typeof fn === "function" ? fn : () => {}; }
 /** « Erneut laden ». */
 export function planNeuLesen() {
+  vorNeuLesen();   // MA-RECETTE 24.12 : nach einem Tipp, während der Server leer antwortete, kam der Plan nie zurück
   const keys = wochenUngelesen().sort((a, b) => weit(a) - weit(b)).map((t) => WOCHE + t);   // diese Woche zuerst
   if (leseFehlerFuer(INDEX)) keys.push(...INDEX);
-  for (const k of BESTAETIGUNG) if (leseFehlerFuer([k])) keys.push(k);
+  for (const k of STUNDEN) if (leseFehlerFuer([k])) keys.push(k);
   return keys.length ? zustandNeuLesen(keys).then((ok) => { zuHeute(); return ok; }) : zustandNeuLesen([]);   // 24.12 (MA-1) : keine Woche beim Namen bekannt (abgelehnt kommt leer an) → der ganze Plan
 }
 /** Die App (App.jsx) stellt hier ihren Schritt « auf die Woche von heute » ein. Die nachgelesenen Wochen kommen eine nach
@@ -175,7 +182,7 @@ function zuHeute() {
 }
 
 export const planUngelesenAbonnieren = (f) => { HOERER.add(f); const ab = aufLeseFehler(f); return () => { HOERER.delete(f); ab(); }; };
-export const planUngelesenLesen = () => stand + (leseFehlerFuer(INDEX) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0);
+export const planUngelesenLesen = () => stand + (leseFehlerFuer(INDEX) ? 0.5 : 0) + (leseFehlerFuer(BESTAETIGUNG) ? 0.25 : 0) + (stundenUngelesen() ? 0.125 : 0);
 // Der Hook steht in planUngelesenHook.js : dieses Modul bleibt ohne React (t40 : der Graph der Lohnregel liest planung.js).
 
 /** Für die Bänke. */

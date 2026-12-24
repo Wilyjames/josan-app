@@ -36,6 +36,10 @@ describe("MOBIL-A · ① le repli des feuilles est posé au démarrage", () => {
     const imports = [...lies("src/main.jsx").matchAll(/^\s*import\s+[^;]*?["']([^"']+)["']|import\s+["']([^"']+)["']/gm)].map((m) => m[1] || m[2]);
     expect(imports[0]).toBe("./lib/kompat.js");
     expect(imports[1]).toBe("./lib/altSafariStil.js");
+    // 23.12 : appRuht.js vient juste après, il doit être là avant react-dom. Il ne prend que « scheduler » et ne pose aucune feuille.
+    expect(imports[2]).toBe("./lib/appRuht.js");
+    expect([...lies("src/lib/appRuht.js").matchAll(/^\s*import\s+[^;]*?["']([^"']+)["']/gm)].map((m) => m[1])).toEqual(["scheduler"]);
+    expect(lies("src/lib/appRuht.js")).not.toMatch(/createElement|insertRule|styleSheets/);
   });
   it("un navigateur récent ne déclenche rien ; un iOS 15 déclenche la réécriture", async () => {
     if (!fs.existsSync(MODUL)) throw new Error("altSafariStil.js absent");

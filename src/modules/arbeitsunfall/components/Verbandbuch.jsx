@@ -9,18 +9,18 @@ import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffec
 import { tt } from "../../../i18n.js";
 import { arbeitsunfallRepository } from "../repository.js";
 import { VERBANDBUCH_KOPF, verbandbuchZeilen, BEARBEITUNG_SCHALTER, unfallStand } from "../logic.js"; import { schalterAn } from "../../../data/backendFlag.js"; import { nkNachBearbeitung } from "../nkAuto.js";   // audit L6 (30.11) · C26 : la suite du registre, AUS = l'écran d'aujourd'hui
-import { verbandbuchPdf } from "../verbandbuchPdf.js"; import { unfallLage, unfallLageAn } from "../unfallLage.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { berlinTag } from "../../../lib/dates.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
+import { verbandbuchPdf } from "../verbandbuchPdf.js"; import { unfallLage, unfallLageAn } from "../unfallLage.js"; import { InfoListe } from "../../gemeinsam/info/InfoZeile.jsx"; import { erster } from "../../gemeinsam/info/info.js"; import { berlinTag } from "../../../lib/dates.js"; import GanzUnten from "../../gemeinsam/GanzUnten.jsx"; import { faelleZahl } from "../../../lib/entscheidungZeilen.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
 
 export default function Verbandbuch({ toast = null }) {
   const [liste, setListe] = useState(null);
   const [fehler, setFehler] = useState(null);
-  const [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; if (bg === "erstattet" && !bgAm[r.id]) { toast && toast(tt("Bitte das Datum der Unfallanzeige wählen"), "warn"); return; }   /* A3-PERSONAL 23.12 : ohne Datum schrieb der Server « heute » */ imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
+  const [takt, setTakt] = useState(0), [verboten, setVerboten] = useState(false); const bearbeitungAn = (() => { try { return schalterAn(BEARBEITUNG_SCHALTER); } catch { return false; } })(); const [busy, setBusy] = useState(null), [bgAm, setBgAm] = useState({}); const imFlug = useRef(false); const geste = async (r, bg) => { if (imFlug.current || busy || !r || !r.id) return; if (bg === "erstattet" && !bgAm[r.id]) { toast && toast(tt("Bitte das Datum der Unfallanzeige wählen"), "warn"); return; }   /* A3-PERSONAL 23.12 : ohne Datum schrieb der Server « heute » */ imFlug.current = true; setBusy(r.id); try { const neu = await arbeitsunfallRepository.bearbeiten(r.id, bg, bg === "erstattet" ? (bgAm[r.id] || null) : null); setListe((l) => (l || []).map((x) => (x && x.id === r.id ? { ...x, ...(neu || {}) } : x))); toast && toast(tt("Gespeichert")); void nkNachBearbeitung({ ...r, ...(neu || {}) }); } catch (e) { toast && toast(klartextBreit(tt((e && e.message) || "Nicht gespeichert")), "err"); } finally { imFlug.current = false; setBusy(null); } };   // C26 (audit L6) : AUS (défaut, carte illisible) → aucune colonne, aucun geste ; ligne collée : ce fichier est cité par numéro de ligne
   useEffect(() => {
     let lebt = true;
-    arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) setListe(l); },
+    arbeitsunfallRepository.verbandbuch().then((l) => { if (lebt) { setListe(l); setFehler(null); } },
       (e) => { if (!lebt) return; if (e && e.code === "42501") setVerboten(true); else setFehler(klartextBreit((e && e.message) || "Verbandbuch nicht lesbar")); });
     return () => { lebt = false; };
-  }, []);
+  }, [takt]);
   if (verboten) return null;
   const zeilen = verbandbuchZeilen(liste || []); const lage = bearbeitungAn && !fehler && unfallLageAn() ? unfallLage(liste, berlinTag(new Date())) : null; const hin = ({ id }) => { const e = [...document.querySelectorAll("[data-unfall]")].find((x) => x.getAttribute("data-unfall") === id); if (e) e.scrollIntoView({ block: "center", behavior: "smooth" }); };
   return (
@@ -34,14 +34,14 @@ export default function Verbandbuch({ toast = null }) {
         </span>
       </div>
       <div className="sec-b">
-        <div className="hint">{tt("Vertraulich — Gesundheitsdaten. Nur Verwaltung, Lohn, Geschäftsführung und Administration sehen diese Liste.")}</div>{lage && <GanzUnten anker="verbandbuch.lage-zuerst" titel="Arbeitsunfälle: was jetzt zählt" satz={lage.satz}><p data-testid="unfall-lage-satz"><b>{tt(lage.satz)}</b></p>{lage.punkte.length > 0 && <InfoListe punkte={lage.punkte} oeffnen={hin} />}</GanzUnten>}
+        <div className="hint">{tt("Vertraulich — Gesundheitsdaten. Nur Verwaltung, Lohn, Geschäftsführung und Administration sehen diese Liste.")}</div>{lage && <GanzUnten anker="verbandbuch.lage-zuerst" titel="Arbeitsunfälle: was jetzt zählt" satz={lage.satz} zahl={lage.punkte.length} faelle={faelleZahl(lage.punkte)} zuerst={erster(lage.punkte)}><p data-testid="unfall-lage-satz"><b>{tt(lage.satz)}</b></p>{lage.punkte.length > 0 && <InfoListe punkte={lage.punkte} oeffnen={hin} />}</GanzUnten>}
         {fehler ? <div className="hint rot" role="alert">{tt(fehler)}</div>   // M9 (29.11) : `hint rot`, l'erreur de la maison (hier : `hint err`, sans règle nulle part : l'erreur s'affichait en note neutre)
           : liste === null ? <div className="hint">{tt("Wird geladen …")}</div>
             : !zeilen.length ? <div className="hint">{tt("Noch keine Arbeitsunfälle gemeldet.")}</div>
               : <div className="tbl-wrap"><table className="tbl">
                   <thead><tr>{VERBANDBUCH_KOPF.map((k) => <th key={k}>{tt(k)}</th>)}{bearbeitungAn && <th>{tt("Stand")}</th>}</tr></thead>
                   <tbody>{zeilen.map((z, i) => <tr key={(liste[i] && liste[i].id) || i} data-anker="verbandbuch.zeile" data-unfall={liste[i] && liste[i].id}>{z.map((c, j) => <td key={j}>{c}</td>)}{bearbeitungAn && <StandZelle r={liste[i]} busy={busy} bgAm={bgAm} setBgAm={setBgAm} geste={geste} />}</tr>)}</tbody>
-                </table></div>}
+                </table></div>}{fehler && <button type="button" className="btn-ghost sm no-print" data-anker="verbandbuch.erneut" onClick={() => setTakt((n) => n + 1)}>{tt("Erneut laden")}</button>}
       </div>
     </section>
   );

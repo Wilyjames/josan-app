@@ -146,6 +146,14 @@ export function abrechnungGlocke({ abrechnungId, maId, tag, rolle = "" } = {}) {
     ziel: { tab: "stunden" } };
 }
 
+/** La même cloche pour un groupe de Schichten d'un mois (lohn/stunden1224) : une par personne et par geste. */
+export function abrechnungGruppeGlocke({ gruppe, maId, monat, rolle = "" } = {}) {
+  const an = maZiel(maId);
+  if (!an || !clean(gruppe)) return null;
+  return { an, typ: "ma_zeit_abgerechnet", prioritaet: "info", id: `ma-zeit-abgerechnet:${clean(gruppe)}:${clean(maId)}:${clean(monat)}`,
+    titel: "Zeit abgerechnet", text: `Deine Zeit im ${clean(monat)} wurde ${korrekturStelle(rolle)} abgerechnet.`, ziel: { tab: "stunden" } };
+}
+
 /** Retire sans attendre (retrait logique). Ne lève jamais. Clé éteinte ou id nul : rien n'est appelé. */
 export function maLohnGlockeZurueckziehen(repo, id) {
   if (!repo || !id || !maLohnGlockeAn() || typeof repo.zurueckziehen !== "function") return;

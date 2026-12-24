@@ -550,6 +550,26 @@
      "Neuf, lu en entier le 24.12 : le nom d'un Anlass refait à la lecture depuis les projets que le compte peut lire (empreinte), sinon la sorte ; projekteRepository.liste l.40, seulement si un dossier en a besoin ; aucune écriture."
     ]
    ]
+  },
+  "src/modules/tagesbericht/ereignisText1224.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 24.12 : une table de mots et une fonction pure : « plan:fahrzeug_bedarf » se lit « Fahrzeug benötigt », un jour ISO se lit TT.MM.JJJJ, à l'affichage seulement ; aucune lecture, aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/dokumentation/buecher/feldWorte.js": {
+   "lignes": 41,
+   "tranches": [
+    [
+     1,
+     41,
+     "Neuf, lu en entier le 24.12 : une table de mots et deux fonctions pures (feldWort, verlaufWertText) : les livres exportés nomment les champs en allemand au lieu du code ou du JSON ; affichage seul, aucune lecture au serveur, aucune écriture."
+    ]
+   ]
   }
  },
  "gestes": [

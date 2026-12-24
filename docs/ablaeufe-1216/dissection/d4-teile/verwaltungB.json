@@ -587,7 +587,7 @@
    ]
   },
   "src/modules/verwaltung/urlaubSaisieFest.js": {
-   "lignes": 88,
+   "lignes": 92,
    "tranches": [
     [
      1,
@@ -596,8 +596,8 @@
     ],
     [
      58,
-     88,
-     "« nicht erfasst » : urlaubAnspruchStandardFest — AUS : urlaubsAnspruchStandard ; EIN : seule la saisie Urlaub/J., ou la règle lohn:urlaub_regel si allumée. Lecture pure."
+     92,
+     "« nicht erfasst » : urlaubAnspruchStandardFest — AUS : urlaubsAnspruchStandard ; EIN : seule la saisie Urlaub/J., ou la règle lohn:urlaub_regel si allumée. Lecture pure. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1191,7 +1191,7 @@
    "titre_de": "Dokumenttyp anlegen oder ändern (inkl. Plansperre je Funktion)",
    "appels": [
     "src/modules/verwaltung/components/VerwaltungBereich.jsx:680",
-    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84",
+    "src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86",
     "src/modules/verwaltung/repository.js:563",
     "src/modules/verwaltung/repository.js:622",
     "src/modules/verwaltung/repository.js:3439",
@@ -1208,7 +1208,7 @@
      "cible": "dokument_typen (miroir dual si dualSchreiben et pas d5EinSchreiber)"
     }
    ],
-   "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+   "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86)",
    "bouton": "Speichern / case de la grille Plansperre",
    "declencheur": "clic",
    "suivants": [
@@ -3246,7 +3246,7 @@
     {
      "geste": "verwaltung.dokumentTypSpeichern",
      "profil": "verwaltung",
-     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:84)",
+     "ecran": "VerwaltungBereich › Dokumente › Dokumenttypen (src/modules/verwaltung/components/VerwaltungBereich.jsx:680) ; PlansperreJeFunktion (src/modules/verwaltung/components/PlansperreJeFunktion.jsx:86)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",

@@ -21,7 +21,7 @@
       "titre_de": "Check-in aus Team: Ich bin da",
       "appels": ["src/modules/maTeamB1/useTeamMaChats.js:220", "src/modules/maHeute/checkin.js:25", "src/modules/maHeute/checkin.js:29"],
       "ecrit": [{"art": "repository", "cible": "sonstigeAntraegeRepository.checkinBuchen (state:sonstige_antraege)"}, {"art": "rpc", "cible": "ma_status_melden"}],
-      "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:139",
+      "ecran": "Team · Held « Heute » (TeamChats) — src/modules/maTeamB1/TeamChats.jsx:140",
       "bouton": "Ich bin da",
       "declencheur": "clic",
       "suivants": ["maDesign2.praesenzMelden"],
@@ -574,7 +574,7 @@
     {
       "id": "maTeamB1.privatChatOeffnen",
       "titre_de": "Privat schreiben (Direkt-Chat öffnen)",
-      "appels": ["src/modules/maTeamB1/TeamMaB1.jsx:135"],
+      "appels": ["src/modules/maTeamB1/TeamMaB1.jsx:136"],
       "ecrit": [{"art": "rpc", "cible": "direkt_konversation_oeffnen (konversationen)"}],
       "ecran": "Team · Fil Baustelle (TeamFil) — src/modules/maTeamB1/TeamFil.jsx:152",
       "bouton": "Privat schreiben",
@@ -901,7 +901,7 @@
     {"id": "maHeute.teamGruppenCacheInvalidieren", "appels": ["src/modules/maHeute/aufgabenQuellen.js:89"], "raison": "invalidation de cache react-query"},
     {"id": "maTeamB1.filAlsGelesen", "appels": ["src/modules/maTeamB1/TeamFil.jsx:101"], "raison": "quittance de lecture automatique à l'ouverture du fil (chatRepository.alsGelesen) — état lu/non-lu"},
     {"id": "maTeamB1.dispoQuittung", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:42"], "raison": "quittance de lecture automatique (rm:true dans state:msgs) à l'ouverture du fil Dispo"},
-    {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:48", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:185"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
+    {"id": "maTeamB1.glockeGelesen", "appels": ["src/modules/maTeamB1/DispoFaden.jsx:48", "src/modules/maTeamB1/dispoFaden.js:105", "src/modules/maTeamB1/maChatGlocke.js:37", "src/modules/maTeamB1/TeamMaB1.jsx:186"], "raison": "solde des cloches lues (notificationsRepository.markGelesen) — état lu/non-lu"},
     {"id": "maTeamB2.sakraKanalGelesen", "appels": ["src/modules/maTeamB2/MaTeamUnterSchirm.jsx:112"], "raison": "quittance de lecture automatique du canal Sakra"},
     {"id": "maTeamB1.pushEinschalten", "appels": ["src/modules/maTeamB1/teamPush.js:150", "src/modules/maDesign2/plan/Plan.jsx:302"], "raison": "abonnement push de l'appareil (préférence ; subscribeToPush / askNotif MaPlan.jsx:342) + notification de test"},
     {"id": "maDesign2.paletteVersen", "appels": ["src/modules/maDesign2/paletteVersen.js:88"], "raison": "démo DEV (monde palette) versé dans le magasin"},
@@ -912,7 +912,7 @@
     {"appels": ["src/modules/maB3/TankBlattBeleg.jsx:160", "src/modules/maDesign2/stunden/kontoErklaerung.js:85", "src/modules/maHeute/checkin.js:19", "src/modules/maHeute/components/SchichtFahrgemeinschaft.jsx:28", "src/modules/maHeute/teamRest.js:39", "src/modules/maTeamB1/TeamFuerDich.jsx:46", "src/modules/maTeamB1/useTeamFuerDich.js:69"], "raison": "Set.delete / delete d'objet local (verrou, sélection, état d'écran)"},
     {"appels": ["src/modules/maDesign2/stunden/stundenNachFiche.js:30"], "raison": "Map.delete d'un forçage de banc"},
     {"appels": ["src/modules/maHeute/autopilotTerrain.js:49", "src/modules/maHeute/autopilotTerrain.js:75"], "raison": "RPC de lecture (autopilot_terrain_1214_heute, _meldung_gf_lesen)"},
-    {"appels": ["src/modules/maHeute/components/NeuInTeamQuellen.jsx:25", "src/modules/maTeamB1/useTeamMaChats.js:35", "src/modules/maTeamB1/teamLeser.js:36", "src/modules/maTeamB1/TeamMaB1.jsx:120"], "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)"},
+    {"appels": ["src/modules/maHeute/components/NeuInTeamQuellen.jsx:25", "src/modules/maTeamB1/useTeamMaChats.js:35", "src/modules/maTeamB1/teamLeser.js:36", "src/modules/maTeamB1/TeamMaB1.jsx:121"], "raison": "lecture (chatRepository.nachrichten, anforderungenRepository.fuerDich, chatRepository.schichtKonvId = select konversationen)"},
     {"appels": ["src/modules/maTeamB1/TeamFil.jsx:5", "src/modules/maTeamB1/teamLeser.js:4"], "raison": "commentaire"}
   ],
   "ecrans": [

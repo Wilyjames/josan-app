@@ -59,7 +59,7 @@ async function mitCors(req: Request, behandeln: (req: Request) => Promise<Respon
 }
 // ---- /s2:cors
 // T23 (12.11.2026) : chaque fonction porte sa version, comme les autres (admin-accounts, konfig, notify…).
-const FUNKTION_VERSION = "kartenlink 2026-11-12.1";
+const FUNKTION_VERSION = "kartenlink 2026-12-24.1";
 const json = (obj: unknown, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "Content-Type": "application/json" } });
 

@@ -304,7 +304,7 @@
    7
   ],
   "fichiers": 268,
-  "lignes": 54077
+  "lignes": 54111
  },
  "gestes": [
   {
@@ -1294,7 +1294,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45"
+    "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48"
    ]
   },
   {
@@ -1322,7 +1322,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/LohnBereich.jsx:1307",
+   "recht": "src/modules/lohn/components/LohnBereich.jsx:1328",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1330,7 +1330,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/LohnBereich.jsx:1305"
+    "src/modules/lohn/components/LohnBereich.jsx:1326"
    ]
   },
   {
@@ -1348,7 +1348,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/LohnBereich.jsx:906"
+    "src/modules/lohn/components/LohnBereich.jsx:925"
    ]
   },
   {
@@ -1574,7 +1574,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/LohnBereich.jsx:1968",
+   "recht": "src/modules/lohn/components/LohnBereich.jsx:1989",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1582,7 +1582,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/LohnBereich.jsx:2027"
+    "src/modules/lohn/components/LohnBereich.jsx:2048"
    ]
   },
   {
@@ -1592,7 +1592,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/LohnBereich.jsx:2572",
+   "recht": "src/modules/lohn/components/LohnBereich.jsx:2593",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1600,7 +1600,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/LohnBereich.jsx:2212"
+    "src/modules/lohn/components/LohnBereich.jsx:2233"
    ]
   },
   {
@@ -1628,7 +1628,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1636,7 +1636,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/VertragsWochenstunden.jsx:42"
+    "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
    ]
   },
   {
@@ -1754,7 +1754,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/LohnBereich.jsx:2579",
+   "recht": "src/modules/lohn/components/LohnBereich.jsx:2600",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1762,7 +1762,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/LohnBereich.jsx:1987"
+    "src/modules/lohn/components/LohnBereich.jsx:2008"
    ]
   },
   {
@@ -2620,7 +2620,7 @@
    "notiz": "D5bis, DL.lohn.freigabe",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/repository.js:584"
+    "src/modules/lohn/repository.js:585"
    ]
   },
   {
@@ -2630,7 +2630,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/repository.js:584",
+   "recht": "src/modules/lohn/repository.js:585",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -2638,7 +2638,7 @@
    "notiz": "D5bis, DL.lohn.freigabe",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/repository.js:645"
+    "src/modules/lohn/repository.js:648"
    ]
   },
   {
@@ -3190,10 +3190,10 @@
    "id": "lohn.sammelPruefen",
    "titel": "Vorschau: wer frei, wer draußen (mit Grund), wer schon freigegeben",
    "schreibt": "nichts",
-   "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45",
+   "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/sammelfreigabe.js:340",
+   "recht": "src/modules/lohn/sammelfreigabe.js:342",
    "peutAussi": [
     "chefin",
     "master"
@@ -3204,7 +3204,7 @@
    "notiz": "D5bis, DL.lohn.sammelFreigabe",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/sammelfreigabe.js:151"
+    "src/modules/lohn/sammelfreigabe.js:152"
    ]
   },
   {
@@ -6128,7 +6128,7 @@
    },
    "endSignal": {
     "name": "Glocke lohn_freigabe an ma:<id>",
-    "beleg": "src/modules/lohn/repository.js:645"
+    "beleg": "src/modules/lohn/repository.js:648"
    },
    "schritte": [
     {
@@ -6137,7 +6137,7 @@
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
      "nr": 1,
      "titel_de": "Rolle, Monat zu, Dokument-, Klärungs- und ohne-Satz-Sperre prüfen",
-     "beleg": "src/modules/lohn/repository.js:584",
+     "beleg": "src/modules/lohn/repository.js:585",
      "schreibt": "nichts (Lesungen: Verwaltungsübersicht, Klärungsfälle, Abschluss)",
      "auch": [
       "chefin",
@@ -6146,7 +6146,7 @@
      "rechtZeile": "src/modules/lohn/rechte.js:27",
      "stufen": {
       "1": "Indirekt: der Prüfassistent-Sinn meldet blockierende Ursachen (ohne_stundensatz, Klärung nicht) des Monats; die Freigabe-Sperren selbst werden nicht gemeldet.",
-      "2": "Regler ohne Wirkung: die Sammel-Vorschau sammelPruefen (src/modules/lohn/sammelfreigabe.js:151) könnte als Vorschlag ‚diese N sind frei‘ dienen, wird aber nur vom Schirm gerufen.",
+      "2": "Regler ohne Wirkung: die Sammel-Vorschau sammelPruefen (src/modules/lohn/sammelfreigabe.js:152) könnte als Vorschlag ‚diese N sind frei‘ dienen, wird aber nur vom Schirm gerufen.",
       "3": "Regler ohne Wirkung: kein Zwilling-Aufruf nach Ja.",
       "4": "Regler ohne Wirkung: Schutz paie Deckel 1.",
       "5": "Regler ohne Wirkung: kein Lernen."
@@ -6171,7 +6171,7 @@
      "ecran": "src/modules/lohn/components/LohnBereich.jsx:798",
      "nr": 2,
      "titel_de": "Freigabe-Satz in state:lohnfreigabe schreiben (mit Brutto), Monat-zu vor und nach dem Schreiben",
-     "beleg": "src/modules/lohn/repository.js:627",
+     "beleg": "src/modules/lohn/repository.js:628",
      "schreibt": "KV state:lohnfreigabe",
      "auch": [
       "chefin",
@@ -6179,9 +6179,9 @@
      ],
      "rechtZeile": "supabase/migrations/20260912130000_demo_praefix_umgeht_lohn_und_personal_nicht_mehr.sql:104",
      "stufen": {
-      "1": "Regler ohne Wirkung: kein Hinweis ‚freigabebereit‘ je Mitarbeiter; anzuschließen an ohneSatzSperre/klaerungSperre/dokumentSperre (src/modules/lohn/repository.js:524-579), wenn alle null liefern.",
-      "2": "Regler ohne Wirkung: kein Vorschlag; anzuschließen an lohnSammelRepository.sammelPruefen (src/modules/lohn/sammelfreigabe.js:151), Liste ‚frei‘ als Vorschlag.",
-      "3": "Regler ohne Wirkung: keine Ausführung nach Ja; die Tür sammelFreigeben mit bestätigter Liste ‚nur‘ (src/modules/lohn/sammelfreigabe.js:167) wäre der Ausführungsweg.",
+      "1": "Regler ohne Wirkung: kein Hinweis ‚freigabebereit‘ je Mitarbeiter; anzuschließen an ohneSatzSperre/klaerungSperre/dokumentSperre (src/modules/lohn/repository.js:525-579), wenn alle null liefern.",
+      "2": "Regler ohne Wirkung: kein Vorschlag; anzuschließen an lohnSammelRepository.sammelPruefen (src/modules/lohn/sammelfreigabe.js:152), Liste ‚frei‘ als Vorschlag.",
+      "3": "Regler ohne Wirkung: keine Ausführung nach Ja; die Tür sammelFreigeben mit bestätigter Liste ‚nur‘ (src/modules/lohn/sammelfreigabe.js:168) wäre der Ausführungsweg.",
       "4": "Regler ohne Wirkung: selbst in Grenzen nicht erlaubt: Schutz paie (katalog.js:153-154) deckelt Monatsabschluss/Personal-Lohn auf 1; Freigabe bleibt Menschenklick.",
       "5": "Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten."
      },
@@ -6205,10 +6205,10 @@
      "ecran": null,
      "nr": 3,
      "titel_de": "Verlauf lohn_freigegeben und Glocke ‚Lohn freigegeben‘ an den Mitarbeiter",
-     "beleg": "src/modules/lohn/repository.js:645",
+     "beleg": "src/modules/lohn/repository.js:648",
      "schreibt": "Verlauf (domaene lohn) + Benachrichtigung ma:<id>",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/repository.js:584",
+     "rechtZeile": "src/modules/lohn/repository.js:585",
      "stufen": {
       "1": "Regler ohne Wirkung: die Glocke informiert den Mitarbeiter, nicht den Zwilling; kein Fakt in der Warteschlange.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -6226,7 +6226,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/repository.js:645"
+      "beleg": "src/modules/lohn/repository.js:648"
      },
      "schutz": null
     },
@@ -6302,12 +6302,12 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/lohn/repository.js:627",
-     "liest": "src/modules/lohn/components/LohnBereich.jsx:826",
+     "schreibt": "src/modules/lohn/repository.js:628",
+     "liest": "src/modules/lohn/components/LohnBereich.jsx:843",
      "signal": "state:lohnfreigabe → istFreiFuerExport"
     },
     {
-     "schreibt": "src/modules/lohn/repository.js:627",
+     "schreibt": "src/modules/lohn/repository.js:628",
      "liest": "src/modules/lohn/components/NachweisSammelPdf.jsx:19",
      "signal": "Sammel-PDF des seuls Löhne freigegeben"
     }
@@ -6318,7 +6318,7 @@
    "weiter_soll": [
     {
      "nach": "DL.lohn.freigabeZuruecknehmen",
-     "anschluss_de": "Bei freigabeVeraltet (src/modules/lohn/repository.js:180, Brutto geändert) Rücknahme bzw. Neu-Freigabe vorschlagen."
+     "anschluss_de": "Bei freigabeVeraltet (src/modules/lohn/repository.js:181, Brutto geändert) Rücknahme bzw. Neu-Freigabe vorschlagen."
     },
     {
      "nach": "Monatsabschluss (abschluss.monatSchliessen)",
@@ -6361,7 +6361,7 @@
    },
    "erkennung": {
     "heute": null,
-    "fehlt_de": "Keine Erkennung einer veralteten Freigabe als Ereignis (freigabeVeraltet src/modules/lohn/repository.js:180 wird nur beim Lesen ausgewertet)."
+    "fehlt_de": "Keine Erkennung einer veralteten Freigabe als Ereignis (freigabeVeraltet src/modules/lohn/repository.js:181 wird nur beim Lesen ausgewertet)."
    },
    "signal": {
     "name": "keins",
@@ -6412,18 +6412,18 @@
      "ecran": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
      "nr": 2,
      "titel_de": "Sammel-Rücknahme je Mann sequentiell (Schalter lohn:sammelruecknahme, AUS)",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:291",
+     "beleg": "src/modules/lohn/sammelfreigabe.js:293",
      "schreibt": "wie Schritt 1, je Mann",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:263",
+     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:265",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
       "3": "Regler ohne Wirkung: keine Ausführung nach Ja.",
-      "4": "Regler ohne Wirkung: Schalter AUS = Tür existiert nicht (src/modules/lohn/sammelfreigabe.js:261).",
+      "4": "Regler ohne Wirkung: Schalter AUS = Tür existiert nicht (src/modules/lohn/sammelfreigabe.js:263).",
       "5": "Regler ohne Wirkung: kein Lernen; anzuschließen wäre eine Auswertung der Rücknahmen/Korrekturen im Verlauf (domaene lohn), um Vorschläge zu gewichten."
      },
      "ausfuehrung": {
@@ -6436,7 +6436,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sammelfreigabe.js:261"
+      "beleg": "src/modules/lohn/sammelfreigabe.js:263"
      },
      "schutz": "S-monat-zu"
     }
@@ -7001,7 +7001,7 @@
    "weiter_beleg": [
     {
      "schreibt": "src/modules/lohn/klaerung.js:512",
-     "liest": "src/modules/lohn/repository.js:602",
+     "liest": "src/modules/lohn/repository.js:603",
      "signal": "Klärung offen → klaerungSperre bloque la Freigabe ; geklärt → la Freigabe passe"
     }
    ],
@@ -7324,7 +7324,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2824"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2845"
    },
    "erkennung": {
     "heute": null,
@@ -7336,19 +7336,19 @@
    },
    "endSignal": {
     "name": "Toast „Konditionen gespeichert“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2051"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:2072"
    },
    "schritte": [
     {
      "geste": "lohn.konfigSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2357",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2378",
      "nr": 1,
      "titel_de": "Lohn-Konfig (nur bestätigt, Rundung, Ziel-Wochenstunden)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2027",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2048",
      "schreibt": "Lohn-Konfig über lohnRepository.konfigSetzen + Verlauf lohn_regel_geaendert",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1968",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1989",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -7359,7 +7359,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:2027",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:2048",
       "4": null,
       "5": null
      },
@@ -7373,13 +7373,13 @@
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2454",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2475",
      "nr": 2,
      "titel_de": "Absenz-Matrix, Zuschlagsregeln, Pausen, Nachweis-Sätze, UP-Stichtag, Urlaubsentgelt in Stammdaten",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1974",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1995",
      "schreibt": "Stammdaten (zuschlaege.regeln, absenzRegeln, pausenregel, nachweisSaetze, upRegelAb, urlaubsentgelt) + Journal",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2261",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2282",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -7390,7 +7390,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:1974",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:1995",
       "4": null,
       "5": null
      },
@@ -7404,24 +7404,24 @@
     {
      "geste": "lohn.vmaRegelSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2572",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:2593",
      "nr": 3,
      "titel_de": "VMA-Regel (Auszahlung/Hinweis, gültig ab)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2212",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:2233",
      "schreibt": "state:lohnsaetze über lohnRepository.vmaRegelSetzen",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2572",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:2593",
      "stufen": {
       "1": "Regler ohne Wirkung: keine Meldung.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
-      "3": "Heute: frage mit Folgesatz (src/modules/lohn/components/LohnBereich.jsx:2199), Ausführung nach Ja.",
+      "3": "Heute: frage mit Folgesatz (src/modules/lohn/components/LohnBereich.jsx:2220), Ausführung nach Ja.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:2212",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:2233",
       "4": null,
       "5": null
      },
@@ -7466,13 +7466,13 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:67",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
      "nr": 5,
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:39",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -7483,7 +7483,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:42",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
       "4": null,
       "5": null
      },
@@ -7723,7 +7723,7 @@
    "weiter_soll": [
     {
      "nach": "DL.lohn.freigabe",
-     "anschluss_de": "Eine Kondition, die eine freigegebene Zeile ändert, macht die Freigabe veraltet (src/modules/lohn/repository.js:180) – Hinweis an lohn anschließen."
+     "anschluss_de": "Eine Kondition, die eine freigegebene Zeile ändert, macht die Freigabe veraltet (src/modules/lohn/repository.js:181) – Hinweis an lohn anschließen."
     }
    ],
    "von": [],
@@ -8073,7 +8073,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Klick auf einen Exportknopf (nur freigegebene Zeilen; leerer Zukunftsmonat gesperrt).",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1114"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:1135"
    },
    "erkennung": {
     "heute": null,
@@ -8081,20 +8081,20 @@
    },
    "signal": {
     "name": "Sentinelle lohn_cent (meldeLohnDivergenz) beim DATEV",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:901"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:920"
    },
    "endSignal": {
     "name": "Toast „DATEV-Export erstellt“",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:910"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:929"
    },
    "schritte": [
     {
      "geste": "lohn.datevExport",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1114",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1135",
      "nr": 1,
      "titel_de": "DATEV-Datei (Prüfliste PNr, Zeilen ohne PNr, ohne Freigabe nachfragen)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:906",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:925",
      "schreibt": "Datei (Download) + Verlauf lohn/export_datev + Datencenter-Ablage",
      "auch": [
       "chefin",
@@ -8104,14 +8104,14 @@
      "stufen": {
       "1": "Regler ohne Wirkung: Hinweis „Export fällig“ an Lohn.",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
-      "3": "Heute: Klick, Rückfragen (datevOhnePnr.js:55, src/modules/lohn/components/LohnBereich.jsx:877), Ausführung nach Ja.",
+      "3": "Heute: Klick, Rückfragen (datevOhnePnr.js:55, src/modules/lohn/components/LohnBereich.jsx:895), Ausführung nach Ja.",
       "4": "Regler ohne Wirkung: Selbst in Grenzen ist für die Paie gesperrt (Modul lohn → Deckel 1, supabase/migrations/20261214120200_autopilot_autonomie.sql:111; Domäne lohn fehlt in src/lib/autopilot/autopilot.js:12); anschließen nur über einen eigenen Lohn-Regler mit Betragsgrenze und Standard 1.",
       "5": "Regler ohne Wirkung: kein Lernen auf Lohn-Gesten; anschließen erst nach Stufe 4 mit Rücknahmepfad und Prüfprotokoll."
      },
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:907",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:926",
       "4": null,
       "5": null
      },
@@ -8692,16 +8692,16 @@
     {
      "geste": "abschluss.monatSchliessen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1305",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1326",
      "nr": 2,
      "titel_de": "Monat schließen (MonatsAbschluss, Schnappschuss mit resA)",
-     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305",
+     "beleg": "src/modules/lohn/components/LohnBereich.jsx:1326",
      "schreibt": "Abschluss-Satz (Tür im Modul abschluss, außerhalb dieses Lots)",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1307",
+     "rechtZeile": "src/modules/lohn/components/LohnBereich.jsx:1328",
      "stufen": {
       "1": "Regler ohne Wirkung: Prüfpunkte und Blocker an Lohn (Prüfassistent).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -8712,7 +8712,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/LohnBereich.jsx:1305",
+      "3": "src/modules/lohn/components/LohnBereich.jsx:1326",
       "4": null,
       "5": null
      },
@@ -9451,7 +9451,7 @@
    "weiter_soll": [
     {
      "nach": "DL.lohn.monatAbschluss",
-     "anschluss_de": "Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2777) braucht das Register."
+     "anschluss_de": "Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2798) braucht das Register."
     },
     {
      "nach": "frist_cron Monatsanfang",
@@ -9475,7 +9475,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Mindestens zwei prüfbare, noch nicht freigegebene Zeilen im offenen Monat.",
-    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:29"
+    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:30"
    },
    "erkennung": {
     "heute": "Kandidatenfilter SammelFreigabeKnopf.jsx:30-34 (nur Bildschirm)",
@@ -9487,16 +9487,16 @@
    },
    "endSignal": {
     "name": "Toast „n Löhne freigegeben“",
-    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48"
+    "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:54"
    },
    "schritte": [
     {
      "geste": "lohn.sammelFreigeben",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1202",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1223",
      "nr": 1,
      "titel_de": "Sammelprüfung, eine Rückfrage, Freigabe aller freien Zeilen",
-     "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45",
+     "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
      "schreibt": "state:lohnfreigabe (je Mann über sammelFreigeben)",
      "auch": [
       "chefin",
@@ -9513,7 +9513,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45",
+      "3": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
       "4": null,
       "5": null
      },
@@ -9527,7 +9527,7 @@
     {
      "geste": "lohn.sammelZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1203",
+     "ecran": "src/modules/lohn/components/LohnBereich.jsx:1224",
      "nr": 2,
      "titel_de": "Freigaben gesammelt zurücknehmen (zwei Rückfragen, Pflichtgrund)",
      "beleg": "src/modules/lohn/components/SammelRuecknahmeKnopf.jsx:65",
@@ -9561,16 +9561,16 @@
     {
      "geste": "lohn.sammelPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:45",
+     "ecran": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:48",
      "nr": 3,
      "titel_de": "Vorschau: wer frei, wer draußen (mit Grund), wer schon freigegeben",
-     "beleg": "src/modules/lohn/sammelfreigabe.js:151",
+     "beleg": "src/modules/lohn/sammelfreigabe.js:152",
      "schreibt": "nichts",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:340",
+     "rechtZeile": "src/modules/lohn/sammelfreigabe.js:342",
      "stufen": {
       "1": "Regler ohne Wirkung: Ergebnis nicht als Fakt gemeldet.",
       "2": "Regler ohne Wirkung: die Vorschau IST ein Vorschlag, aber für den Menschen am Schirm, nicht vom Zwilling ausgelöst.",
@@ -9588,7 +9588,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sammelfreigabe.js:151"
+      "beleg": "src/modules/lohn/sammelfreigabe.js:152"
      },
      "schutz": "S-freigabe-sperren"
     }
@@ -9598,8 +9598,8 @@
    ],
    "weiter_beleg": [
     {
-     "schreibt": "src/modules/lohn/sammelfreigabe.js:195",
-     "liest": "src/modules/lohn/components/LohnBereich.jsx:826",
+     "schreibt": "src/modules/lohn/sammelfreigabe.js:200",
+     "liest": "src/modules/lohn/components/LohnBereich.jsx:843",
      "signal": "state:lohnfreigabe → istFreiFuerExport"
     }
    ],
@@ -12455,7 +12455,7 @@
    "beleg": "src/modules/lohn/components/LohnBereich.jsx:810",
    "erkennung": {
     "heute": null,
-    "fehlt_de": "Keine Erkennung einer veralteten Freigabe als Ereignis (freigabeVeraltet src/modules/lohn/repository.js:180 wird nur beim Lesen ausgewertet)."
+    "fehlt_de": "Keine Erkennung einer veralteten Freigabe als Ereignis (freigabeVeraltet src/modules/lohn/repository.js:181 wird nur beim Lesen ausgewertet)."
    },
    "signal": {
     "name": "keins",
@@ -12550,7 +12550,7 @@
    "ablauf": "DL.lohn.konditionenPflegen",
    "art": "app_eingabe",
    "text_de": "Lohnmanager ändert eine Kondition im Reiter Konditionen/Stundenlöhne/Nachweis.",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2824",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2845",
    "erkennung": {
     "heute": null,
     "fehlt_de": null
@@ -12606,14 +12606,14 @@
    "ablauf": "DL.lohn.lohnExport",
    "art": "app_eingabe",
    "text_de": "Klick auf einen Exportknopf (nur freigegebene Zeilen; leerer Zukunftsmonat gesperrt).",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1114",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1135",
    "erkennung": {
     "heute": null,
     "fehlt_de": "Kein Ereignis „Monat bereit zum Export“; anschließen nach lohn_monat_geschlossen."
    },
    "signal": {
     "name": "Sentinelle lohn_cent (meldeLohnDivergenz) beim DATEV",
-    "beleg": "src/modules/lohn/components/LohnBereich.jsx:901"
+    "beleg": "src/modules/lohn/components/LohnBereich.jsx:920"
    }
   },
   {
@@ -12746,7 +12746,7 @@
    "ablauf": "DL.lohn.sammelFreigabe",
    "art": "app_eingabe",
    "text_de": "Mindestens zwei prüfbare, noch nicht freigegebene Zeilen im offenen Monat.",
-   "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:29",
+   "beleg": "src/modules/lohn/components/SammelFreigabeKnopf.jsx:30",
    "erkennung": {
     "heute": "Kandidatenfilter SammelFreigabeKnopf.jsx:30-34 (nur Bildschirm)",
     "fehlt_de": "Kein Monatsende-Signal „Freigaben offen“; anschließen an monat_nicht_abschliessbar (hooks.js:54)."
@@ -13174,7 +13174,7 @@
   {
    "ablauf": "DL.lohn.rechnungsausgangImport",
    "titel_de": "Rechnungsausgang monatlich importieren (Lohn/Büro)",
-   "anschluss_de": "DL.lohn.monatAbschluss: Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2777) braucht das Register. ; frist_cron Monatsanfang: Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
+   "anschluss_de": "DL.lohn.monatAbschluss: Lohnkosten-Rentabilität (abschlussRechnerFuer, src/modules/lohn/components/LohnBereich.jsx:2798) braucht das Register. ; frist_cron Monatsanfang: Erinnerung an lohn, wenn der Rechnungsausgang des Vormonats fehlt."
   },
   {
    "ablauf": "DL.lohn.sonderfaelleUmhaengen",
@@ -13400,7 +13400,7 @@
    "id": "RW-lohn-alle-tueren",
    "art": "nie_gelesen",
    "regler": "Regler / autopilot_stufen_lesen / zwilling_autonomie_setzen / netzSteuerung",
-   "beleg": "src/modules/lohn/repository.js:582",
+   "beleg": "src/modules/lohn/repository.js:583",
    "anschluss_de": "Keine einzige Lohntür des Loses liest eine Autonomiestufe (grep über alle 40 Dateien: kein stufe/autopilot/autonomie). Anschluss: vor freigeben/sammelFreigeben die Stufe des Ablaufs DL.lohn.freigabe lesen; Standard = 1 (heute).",
    "lot": 5
   },
@@ -13424,7 +13424,7 @@
    "id": "RW-sammelruecknahme",
    "art": "nie_gelesen",
    "regler": "Schalter lohn:sammelruecknahme (Bank-Override schalter)",
-   "beleg": "src/modules/lohn/sammelfreigabe.js:261",
+   "beleg": "src/modules/lohn/sammelfreigabe.js:263",
    "anschluss_de": "Kein Autonomieregler, sondern Feature-Schalter; als Ablauf-Regler könnte er ‚Sammel-Rücknahme erlaubt‘ (Stufe 3) ausdrücken.",
    "lot": 5
   },
@@ -13708,7 +13708,7 @@
    "art": "garde_paie",
    "deckel": 3,
    "beleg": "src/modules/lohn/components/LohnBereich.jsx:512",
-   "text_de": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:871) verhindern Export/Abschluss mit falschem Plafond.",
+   "text_de": "abzugSperre (Abzüge nicht gelesen) und azkSperre (src/modules/lohn/components/LohnBereich.jsx:889) verhindern Export/Abschluss mit falschem Plafond.",
    "als_regler_de": "Harte Garde, kein Regler.",
    "lot": 3
   },
@@ -13825,7 +13825,7 @@
    "art": "lohn_0",
    "deckel": 0,
    "beleg": "src/modules/lohn/repository.js:477",
-   "text_de": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:77), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen.",
+   "text_de": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:589), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:77), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen.",
    "als_regler_de": "Kein Autonomieregler: bleibt Deckel 0 für Zwilling und Mensch; einziger Ausweg ‚Monat wieder öffnen‘ (Menschengeste).",
    "lot": 5
   },
@@ -13834,7 +13834,7 @@
    "art": "lohn_0",
    "deckel": 0,
    "beleg": "src/modules/lohn/repository.js:596",
-   "text_de": "Dokument- (src/modules/lohn/repository.js:596), Klärungs- (src/modules/lohn/repository.js:602) und ohne-Satz-Sperre (src/modules/lohn/repository.js:608) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sammelfreigabe.js:132-137).",
+   "text_de": "Dokument- (src/modules/lohn/repository.js:596), Klärungs- (src/modules/lohn/repository.js:603) und ohne-Satz-Sperre (src/modules/lohn/repository.js:609) verbieten die Freigabe eines Mitarbeiters; Sammelfreigabe gleich (src/modules/lohn/sammelfreigabe.js:133-137).",
    "als_regler_de": "Bleibt harte Bedingung; als Regler nur die Frage, ob der Zwilling bei Wegfall aller Sperren informieren (1) oder vorschlagen (2) darf.",
    "lot": 5
   },
@@ -14282,7 +14282,7 @@
    "quelle": "D4",
    "eintrag": "abschluss.monatSchliessen (Verlauf/Glocke lohn_monat_geschlossen)",
    "ablauf": "DL.lohn.monatAbschluss",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1326",
    "lot": 3
   },
   {
@@ -14303,21 +14303,21 @@
    "quelle": "D4",
    "eintrag": "statistik monatsWache: geschlossener Lohnmonat sperrt Kosten",
    "ablauf": "DL.lohn.monatAbschluss",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1306",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1327",
    "lot": 3
   },
   {
    "quelle": "D4",
    "eintrag": "DATEV Lohn: Navigation zu Lohn › Monat (statistikA)",
    "ablauf": "DL.lohn.lohnExport",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:871",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:889",
    "lot": 3
   },
   {
    "quelle": "D4",
    "eintrag": "arbeitsunfall.verbandbuchBearbeiten auf Lohn › Büro (LohnBereich.jsx:2826)",
    "ablauf": "keiner (nur Montage; Ablauf bleibt arbeitsunfall bei D4)",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2813",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:2834",
    "lot": 3
   },
   {
@@ -14331,7 +14331,7 @@
    "quelle": "D5bis",
    "eintrag": "SystemLupe lohn_cent (Sentinelle)",
    "ablauf": "DL.lohn.lohnExport",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:901",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:920",
    "lot": 3
   },
   {
@@ -14352,7 +14352,7 @@
    "quelle": "D5bis",
    "eintrag": "aktoren.js:40 ZIEL_HEBEL lohn: Monat schliessen, Vorschuss vom Lohn abziehen",
    "ablauf": "DL.lohn.monatAbschluss",
-   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1305",
+   "beleg": "src/modules/lohn/components/LohnBereich.jsx:1326",
    "lot": 3
   },
   {
@@ -14457,7 +14457,7 @@
    "quelle": "D4",
    "eintrag": "abschluss.monatSchliessen/monatOeffnen (lohn_monat_geschlossen): Monat zu sperrt alle Lohntüren",
    "ablauf": "DL.lohn.freigabe",
-   "beleg": "src/modules/lohn/repository.js:479",
+   "beleg": "src/modules/lohn/repository.js:480",
    "lot": 5
   },
   {
@@ -14721,7 +14721,7 @@
     "src/modules/lohn/buero.js:710",
     "src/modules/lohn/components/LohnBereich.jsx:552",
     "src/modules/lohn/logic.js:298",
-    "src/modules/lohn/repository.js:582",
+    "src/modules/lohn/repository.js:583",
     "supabase/migrations/20261111429942_monatsabschluss_oeffnen_garde.sql:144",
     "supabase/migrations/20261207070500_netz_profil_teile.sql:97"
    ],
@@ -14891,7 +14891,7 @@
   },
   {
    "lot": 3,
-   "text": "Schreibgesten ohne Schirm-Recht, solange FIX_GROS1 (stamm:fix_gros1_1208) AUS: Absenz-Matrix, Lohn-Konfig, Pausen (KondGarde src/modules/lohn/components/LohnBereich.jsx:1923 reicht nur unter AN durch) und Verlauf-Export (src/modules/lohn/components/LohnBereich.jsx:1791). Ob der Server (Stammdaten-Tür) das Recht lohn prüft, liegt außerhalb dieses Lots."
+   "text": "Schreibgesten ohne Schirm-Recht, solange FIX_GROS1 (stamm:fix_gros1_1208) AUS: Absenz-Matrix, Lohn-Konfig, Pausen (KondGarde src/modules/lohn/components/LohnBereich.jsx:1944 reicht nur unter AN durch) und Verlauf-Export (src/modules/lohn/components/LohnBereich.jsx:1812). Ob der Server (Stammdaten-Tür) das Recht lohn prüft, liegt außerhalb dieses Lots."
   },
   {
    "lot": 3,
@@ -14907,7 +14907,7 @@
   },
   {
    "lot": 3,
-   "text": "Zuschlagsregel „gültig ab“ in KonditionenTab (src/modules/lohn/components/LohnBereich.jsx:2512) prüft keinen geschlossenen Monat am Schirm, anders als ZuschlagSaetze (zsSperre). Ob die Stammdaten-Tür es tut, wurde nicht gelesen."
+   "text": "Zuschlagsregel „gültig ab“ in KonditionenTab (src/modules/lohn/components/LohnBereich.jsx:2533) prüft keinen geschlossenen Monat am Schirm, anders als ZuschlagSaetze (zsSperre). Ob die Stammdaten-Tür es tut, wurde nicht gelesen."
   },
   {
    "lot": 3,
@@ -14943,7 +14943,7 @@
   },
   {
    "lot": 5,
-   "text": "sammelFreigeben (src/modules/lohn/sammelfreigabe.js:195) prüft den Monat nur VOR dem Schreiben; die Einzeltür (src/modules/lohn/repository.js:627) prüft auch danach und setzt zurück (freigabeNachAbschlussZurueck). Rennen Sammel-Freigabe ↔ Monatsschließung bleibt offen."
+   "text": "sammelFreigeben (src/modules/lohn/sammelfreigabe.js:200) prüft den Monat nur VOR dem Schreiben; die Einzeltür (src/modules/lohn/repository.js:628) prüft auch danach und setzt zurück (freigabeNachAbschlussZurueck). Rennen Sammel-Freigabe ↔ Monatsschließung bleibt offen."
   },
   {
    "lot": 5,

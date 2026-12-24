@@ -8,7 +8,7 @@ vi.mock("../../../modules/kraftstoff/repository.js", () => ({ kraftstoffReposito
 import { gesteVon, gesteDeckel, _bancGestenLeeren } from "../gesten.js";
 import { ausloeserAlle, vernetzungLauf, wirkungKarteSetzen, _bancLaufLeeren } from "../lauf.js";
 import { vernetzungLeserKarteSetzen } from "../leser.js";
-import { jaSagen } from "../ausfuehren.js";
+import { auftragAusfuehren, jaSagen } from "../ausfuehren.js";
 import { registrieren } from "../wirkung/paie.js";
 import { LOHN_FAELLE, LOHN_TEXT, _bancLohnMonat, lohnMonatVergessen } from "../wirkung/paieMonat1223.js";
 import { lohnAuftraegeLesen } from "../../../modules/zwillingNeu/ablaeufe/lohnAuftraege.js";
@@ -102,4 +102,25 @@ describe("das Ja", () => {
   });
   it("kommt eine Person dazu, gilt das alte Ja nicht", async () => { const a = auftrag("freigabe"); await gesteVon(a.geste).worauf(a.entwurf); K.schritte[0].bereite.push({ mitarbeiterId: "m3", name: "Jo Probe", auszahlung: 1, brutto: 1 }); expect(await ja(a)).toMatchObject({ lief: false, text: LOHN_TEXT.weg }); expect(R.rufe).toEqual([]); });
   it("Abschluss und DATEV bleiben ein Vorschlag", () => { for (const w of ["abschluss", "datev"]) { const g = gesteVon(LOHN_FAELLE[w]); expect([g.ausfuehren, gesteDeckel(g)]).toEqual([null, 2]); } });
+});
+
+describe("nach dem Ja ging die Seite zu : eine andere Sitzung führt aus", () => {
+  const liegt = (was) => ({ ...auftrag(was), status: "faellig", entschieden_name: "Mia Ja" });   // so gibt der Server den Auftrag zurück (20261223462000)
+  const LEITUNG = { name: "Lea Leitung", drole: "chefin", droles: ["chefin"], email: "c@test" };
+  it("geschrieben wird mit dem Profil dieser Sitzung, die Spur nennt die Person des Ja", async () => {
+    R.ich = LEITUNG; expect(await auftragAusfuehren(liegt("freigabe"), {}, porten)).toMatchObject({ lief: true });
+    expect(R.rufe.find((x) => x[0] === "sammel")[1]).toMatchObject({ akteur: "Mia Ja", drole: "chefin", nur: ["m1", "m2"] });
+  });
+  it("war es dieselbe Person, steht ihr Name da", async () => {
+    expect(await auftragAusfuehren({ ...liegt("freigabe"), entschieden_ich: true, entschieden_name: "Lohn Test" }, {}, porten)).toMatchObject({ lief: true });
+    expect(R.rufe.find((x) => x[0] === "sammel")[1]).toMatchObject({ akteur: "Lohn Test", drole: "lohn" });
+  });
+  it("ohne Lohn-Recht, oder bevor die Sitzung ein Profil hat, geschieht nichts und das Ja wartet", async () => {
+    for (const x of [{ ...LEITUNG, drole: "qm" }, { ...LEITUNG, drole: "verwaltung" }, null]) { R.ich = x; expect(await auftragAusfuehren(liegt("freigabe"), {}, porten)).toMatchObject({ lief: false, grund: "kein_recht" }); }
+    expect(R.rufe).toEqual([]);
+  });
+  it("ist inzwischen eine Person dazugekommen, wird nichts freigegeben", async () => {
+    const a = liegt("freigabe"); K.schritte[0].bereite.push({ mitarbeiterId: "m3", name: "Jo Probe", auszahlung: 1, brutto: 1 }); lohnMonatVergessen();
+    expect(await auftragAusfuehren(a, {}, porten)).toMatchObject({ lief: false, grund: "fehler" }); expect(R.rufe).toEqual([["erledigt", false]]);
+  });
 });
