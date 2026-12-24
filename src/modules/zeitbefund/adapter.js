@@ -211,12 +211,13 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
     person: { name: e.name, maId: null },
     ort: { weekTag, bi: e.block, d: e.tag, pi: e.pi },
   });
+  if (!sid && e.zelleSid) { zb.zelleSid = e.zelleSid; zb.wocheSids = e.wocheSids; }   // lib/zelleSid1224.js, clé AUS : jamais posé
 
   // ① LE PLAN — copie de lecture, jamais réécrite (règle ① de logic.js).
   zb.plan = { von: clean(e.von) || null, bis: clean(e.bis) || null,
     netto: Number(e.net) || 0, funktion: clean(e.funktion) || null,
     baustelle: clean(e.baustelle) || null, kunde: clean(e.kunde) || null,
-    status: clean(e.status) || null };
+    status: clean(e.status) || null, ...(clean(e.uhrzeit) ? { uhrzeit: clean(e.uhrzeit) } : {}) };   // `uhrzeit` : la cellule du poste (« … P0 », « ohne Pause ») — la pause du Vorschlag
 
   // ② LA PROMESSE — `state:conf2`. Elle n'est NI une présence NI un constat :
   //    un homme peut avoir promis et n'être pas venu (durchfuehrung/logic.js,
@@ -279,7 +280,9 @@ export function zeitbefundFuerEinsatz(e, { weekTag = "", sid = "", tagIso = "",
   //    n'est PAS une présence : elle explique pourquoi l'homme n'est pas là.
   zb.abwesenheit = antragFuerTag(listeAntraege, e.name, tag);
 
-  return mitZusatz(zb, Z);
+  mitZusatz(zb, Z);
+  if (zb.abrechnung && homonymAn() && zb.abrechnung.maId && clean(e.maId) && zb.abrechnung.maId !== clean(e.maId)) zb.abrechnung = null;   // le décompte d'un homonyme du même Kasten
+  return zb;
 }
 
 // ------------------------------------------------------------
@@ -462,7 +465,14 @@ export function antragFuerTag(antraege, name, tag) {
 /** L'entrée du sidecar d'UN Zeitbefund (identité exacte, sinon le repli sans sid AB-ZB1) — la recherche de `mitZusatz`,
  *  exportée pour la paie (istGilt.js, clé lohn:gilt_case_nach_plan_1119 : la case par le PLAN, pas par l'ort stocké). */
 export function zusatzFuerZeitbefund(zb, Z) {
-  return zb && zb.id && Z && typeof Z === "object" ? (Z[zb.id] || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null)) : null;
+  if (!(zb && zb.id && Z && typeof Z === "object")) return null;
+  if (zb.zelleSid) {   // zeitbefund:abrechnung_folgt_schicht_1224 : le décompte suit SA Schicht, pas la place du Kasten
+    const z = Z[zeitbefundId({ sid: zb.zelleSid, person: zb.person })];
+    if (z && String(z.tag || "") === zb.tag) return z;
+  }
+  const genau = Z[zb.id];
+  if (genau && !genau.ort && zb.ort && trotzAbwesenheitAn() && ohneSidAn()) return zusatzOhneSid(zb, Z) || genau;   // l'entrée d'une absence du jour ne cache plus le décompte de l'Einsatz
+  return genau || (ohneSidAn() ? zusatzOhneSid(zb, Z) : null);
 }
 function mitZusatz(zb, Z) {
   const z = zusatzFuerZeitbefund(zb, Z);   // AB-ZB1 (AUS) : l'Einsatz de la paie n'a pas de sid
@@ -608,15 +618,24 @@ export function istGehoertZu(roh, e) {
 // ============================================================
 export const ABRECHNUNG_OHNE_SID_SCHALTER = "zeitbefund:abrechnung_ohne_sid";
 const ohneSidAn = () => { try { return zbSchalterAn(ABRECHNUNG_OHNE_SID_SCHALTER) === true; } catch { return false; } };
+/** Clé AUS (fiche docs/schalter/zeitbefund-abrechnung-trotz-abwesenheit-1224.md) : une absence du même jour, même reprise, laisse une
+ *  entrée `t:<jour>|p:<nom>` sans `ort` ; la paie la trouvait en premier et perdait le décompte. */
+export const TROTZ_ABWESENHEIT_SCHALTER = "zeitbefund:abrechnung_trotz_abwesenheit_1224";
+const trotzAbwesenheitAn = () => { try { return zbSchalterAn(TROTZ_ABWESENHEIT_SCHALTER) === true; } catch { return false; } };
 export function zusatzOhneSid(zb, Z) {
   if (!zb || !zb.id || !/^t:/.test(zb.id) || !Z || typeof Z !== "object") return null;
   const p = namensSchluessel((zb.person && zb.person.name) || ""); const o = zb.ort || {};
   if (!p || !zb.tag) return null;
-  const treffer = Object.values(Z).filter((z) => z && typeof z === "object" && String(z.tag || "") === zb.tag
+  const fremd = (z) => !!(zb.wocheSids && z.sid && z.sid !== zb.zelleSid && zb.wocheSids.has(z.sid));   // l'entrée d'une AUTRE Schicht encore au plan
+  const treffer = Object.values(Z).filter((z) => z && typeof z === "object" && String(z.tag || "") === zb.tag && !fremd(z)
     && namensSchluessel((z.person && z.person.name) || "") === p && z.ort
     && String(z.ort.weekTag || "") === String(o.weekTag || "") && Number(z.ort.bi) === Number(o.bi) && Number(z.ort.d) === Number(o.d));
   return treffer.length === 1 ? treffer[0] : null;
 }
+/** Clé AUS (fiche docs/schalter/zeitbefund-abrechnung-homonym-1224.md) : un décompte nomme la fiche (`maId`) de sa case ; un homonyme
+ *  du même Kasten ne le reçoit plus. */
+export const HOMONYM_SCHALTER = "zeitbefund:abrechnung_homonym_1224";
+export const homonymAn = () => { try { return zbSchalterAn(HOMONYM_SCHALTER) === true; } catch { return false; } };
 /** ANWESEN-1 (21.11.2026, OUI M3) — même forme que `istGehoertZu`, pour `state:anwesen` : interrupteur AUS
  *  `zeitbefund:anwesen_folgt_person_1121` (fiche docs/schalter/zeitbefund-anwesen-folgt-person-1121.md). AN : une entrée qui
  *  nomme une personne (maId, sinon nom — melden et qualifizieren écrivent le nom) n'est rendue qu'à elle ; une entrée sans

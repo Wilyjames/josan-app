@@ -6,7 +6,7 @@
 import { sGet, sSet, sSeriell, DEMO, istGlobalDemo, frischGelesen } from "./storage.js"; import { leseFehlerFuer } from "./leseFehler.js"; import { mitLoeschGeste, loeschGesteSchreiben, LOESCH_IDS } from "./dokument/loeschGeste.js"; import { listenFormen, fehlendeEintraege } from "./schrumpfRefus.js";   // EXT-19 (3.5.2) · 3.5.4 : les clés de la Listen-Wache
 import { FILEINDEX_KEY } from "./fileindex.js"; import { positionsUmbau } from "./umzug/d6Ziele.js"; import { weekLabel } from "./dates.js";
 import { logEreignis, verlaufAkteur } from "./verlauf.js";
-import { clean, slug } from "./format.js";
+import { clean, slug } from "./format.js"; import { ortNachSid } from "./zelleSid1224.js";
 import { queryClient } from "../data/queryClient.js";
 import { blockHatEinsatz, aktiveBaustellenNamen } from "./woche.js";
 import { DUPLIKATION_SCHICHT_SPEICHER, ZEILE_EINSATZ_SPEICHER } from "./schichtSpeicher.js";
@@ -424,7 +424,7 @@ function tiefSpeicherUmbau(key, alt, plan, sids, removed) {
     if (typeof alt !== "object" || Array.isArray(alt)) return alt;
     let geaendert = false; const out = {};
     for (const [k, x] of Object.entries(alt)) {
-      const r = tiefUmbau(x, plan, sids);
+      const r = tiefUmbau(ortNachSid(x, plan && plan.quellWochen), plan, sids);   // clé AUS zeitbefund:abrechnung_folgt_schicht_1224
       if (r.weg) { removed.push(x); geaendert = true; continue; }
       if (r.wert !== x) geaendert = true;
       out[k] = r.wert;
