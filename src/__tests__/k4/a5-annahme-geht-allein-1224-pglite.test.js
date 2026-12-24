@@ -115,7 +115,7 @@ beforeAll(async () => {
   gabarit = r.gabarit;
   dok = (id) => ({ ...O.neuesDokument({ id, ...r.entwurf, jetzt: "2026-10-05T06:00:00.000Z" }), zustand: "gesendet" });
   await admin("insert into public.app_state (key, value, version) values ($1, $2, 7)",
-    [KEY, JSON.stringify([...["fiche", "schluessel"].flatMap((m) => [1, 2, "2b", 3, 4, 6].map((n) => dok(`lnw-${m}-${n}`))), BALLAST])]);
+    [KEY, JSON.stringify([...["fiche", "schluessel"].flatMap((m) => [1, 2, "2b", 3, 4, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map((n) => dok(`lnw-${m}-${n}`))), BALLAST])]);
   await admin("insert into public.app_config (key, value) values ('kv_spiegel', '{\"dokumente\":\"an\"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value");
   await admin("select public.kv_spiegel_angleichen('dokumente', true)");
   for (const m of ["warn", "log", "info", "error"]) vi.spyOn(console, m).mockImplementation(() => {});
@@ -194,5 +194,123 @@ describe("la décision attend, d'autres documents s'écrivent au retour du serve
     expect(st.gerufen).toBe(1);
     expect(await unterschrieben(id(4))).toEqual(["sakra"]);
     expect((await serverListe()).filter((d) => d.id !== id(4)), "keine andere Fiche wurde angefasst").toEqual(vorher);
+  }, 120000);
+});
+
+/** Der Server ist weg : jeder Aufruf dieser Türen fällt aus. `ankommen` : er schreibt, nur die Antwort geht verloren. */
+function panne(SB, { ankommen = false } = {}) {
+  const echt = SB.supabase.rpc;
+  SB.supabase.rpc = function (name, args) {
+    if (name !== "dokument_setzen" && name !== "dokumente_entfernen") return echt.call(SB.supabase, name, args);
+    const p = (async () => { if (ankommen) await echt.call(SB.supabase, name, args); return { data: null, error: { message: "TypeError: Failed to fetch" }, status: 0 }; })();
+    return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) };
+  };
+  return () => { SB.supabase.rpc = echt; };
+}
+const BUERO_U = "00000000-0000-4000-8000-00004e5c0002";
+const alsBuero = async () => {
+  await admin("insert into auth.users (id, email) values ($1, 'buero@nach.test') on conflict do nothing", [BUERO_U]);
+  await admin("insert into public.profiles (id, email, role, drole) values ($1, 'buero@nach.test', 'disposition', 'chefin') on conflict (id) do nothing", [BUERO_U]);
+  const D = await geraet(); G.sub = BUERO_U; await ruhe(); return D;
+};
+const zeichnen = (D, x) => D.A.dokumentAblage.unterschreiben(x, gabarit, { zone: "sakra", bild: STRICH, person: BERTA, einsaetze: EINS() });
+const anzahl = async (x) => (await serverListe()).filter((d) => d.id === x).length;
+/** Sendet und zählt, was dabei wirklich zum Server geht. */
+async function senden(D, wie = () => D.S.ausstandSenden()) { const st = dazwischen(D.SB, 0); try { await wie(); } finally { st.weg(); } return st.gerufen; }
+
+for (const modus of ["schluessel", "fiche"]) describe(`nichts verloren, nichts zweimal (${modus})`, () => {
+  const x = (n) => `lnw-${modus}-${n}`;
+  beforeAll(() => modusSetzen(modus));
+
+  it("⑤ ein neues Dokument, in der Panne angelegt und danach noch einmal geändert : einmal am Server, mit dem letzten Stand", async () => {
+    leeren(); const D = await alsBuero(); await D.S.sGet(KEY, []); const neu = "neu-" + modus;
+    const auf = panne(D.SB);
+    try {
+      await D.A.dokumentAblage.speichern({ id: neu, zustand: "Entwurf", kunde: "Kunde Eins" }, { von: BERTA });
+      await D.A.dokumentAblage.speichern({ id: neu, zustand: "Entwurf", kunde: "Kunde Zwei" }, { von: BERTA });
+    } finally { auf(); }
+    expect(await anzahl(neu)).toBe(0); await fremdeFiche("e" + modus);
+    expect(await senden(D)).toBe(1);
+    expect([await anzahl(neu), (await serverDok(neu)).kunde, dokuQueue(D.S).length]).toEqual([1, "Kunde Zwei", 0]);
+    expect(await senden(D), "der nächste Umlauf schickt nichts mehr").toBe(0);
+  }, 120000);
+
+  it("⑥ in der Panne löschen : der Fehler wird gesagt, die wartende Entscheidung kommt an ; ein doch gelöschtes Dokument kommt nicht zurück", async () => {
+    leeren(); await fremdeFiche("w1" + modus); await fremdeFiche("w2" + modus); const D = await alsBuero(); await D.S.sGet(KEY, []);
+    let auf = panne(D.SB);
+    try { await zeichnen(D, x(11)); await expect(D.S.sEntfernen(KEY, ["fremd-w1" + modus])).rejects.toThrow(); } finally { auf(); }
+    auf = panne(D.SB, { ankommen: true });   // der Server löscht, die Antwort geht verloren
+    try { await D.S.sEntfernen(KEY, ["fremd-w2" + modus]).catch(() => {}); } finally { auf(); }
+    expect(await anzahl("fremd-w2" + modus)).toBe(0);
+    expect(await senden(D)).toBe(1);
+    expect(await unterschrieben(x(11))).toEqual(["sakra"]);
+    expect([await anzahl("fremd-w1" + modus), await anzahl("fremd-w2" + modus), dokuQueue(D.S).length], "nicht gelöscht bleibt, gelöscht bleibt weg").toEqual([1, 0, 0]);
+    await D.S.sEntfernen(KEY, ["fremd-w1" + modus]); await senden(D);
+    expect(await anzahl("fremd-w1" + modus)).toBe(0);
+  }, 120000);
+
+  it("⑦ zwei Pannen hintereinander, dazwischen kommt nur ein Teil durch : beide Entscheidungen einmal", async () => {
+    leeren(); const D = await geraet(); await D.S.sGet(KEY, []);
+    let auf = panne(D.SB); try { await zeichnen(D, x(12)); await zeichnen(D, x(13)); await D.S.ausstandSenden(); } finally { auf(); }
+    expect(dokuQueue(D.S).map((e) => e.grund)).toEqual(["netz"]);
+    // der Server kommt für EIN Dokument zurück und fällt wieder aus
+    const echt = D.SB.supabase.rpc; let n = 0;
+    D.SB.supabase.rpc = function (name, args) {
+      if (name === "dokument_setzen" && (n += 1) > 1) { const p = Promise.resolve({ data: null, error: { message: "TypeError: Failed to fetch" }, status: 0 }); return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) }; }
+      return echt.call(D.SB.supabase, name, args);
+    };
+    try { await D.S.ausstandSenden(); } finally { D.SB.supabase.rpc = echt; }
+    auf = panne(D.SB); try { await zeichnen(D, x(14)); } finally { auf(); }
+    await fremdeFiche("z" + modus);
+    expect(await senden(D), "das schon Angekommene geht nicht noch einmal").toBe(2);
+    expect([await unterschrieben(x(12)), await unterschrieben(x(13)), await unterschrieben(x(14)), dokuQueue(D.S).length]).toEqual([["sakra"], ["sakra"], ["sakra"], 0]);
+  }, 120000);
+
+  it("⑧ die App wird geschlossen und wieder geöffnet, bevor der Server zurück ist : beim Start geht alles einmal hinaus", async () => {
+    leeren(); let D = await geraet(); await D.S.sGet(KEY, []);
+    const auf = panne(D.SB); try { await zeichnen(D, x(15)); await zeichnen(D, x(16)); } finally { auf(); }
+    D = await geraet(); await fremdeFiche("s" + modus);
+    expect(dokuQueue(D.S).length, "nach dem Neustart noch da").toBe(1);
+    expect(await senden(D, () => D.S.ausstandBeimStart())).toBe(2);
+    expect([await unterschrieben(x(15)), await unterschrieben(x(16)), dokuQueue(D.S).length]).toEqual([["sakra"], ["sakra"], 0]);
+  }, 120000);
+
+  it("⑧b der Server hatte schon geschrieben, nur die Antwort ging verloren, dann Neustart : nichts zweimal", async () => {
+    leeren(); let D = await geraet(); await D.S.sGet(KEY, []);
+    const auf = panne(D.SB, { ankommen: true }); try { await zeichnen(D, x(17)); } finally { auf(); }
+    const stand = JSON.stringify(await serverDok(x(17))); expect(await unterschrieben(x(17))).toEqual(["sakra"]);
+    D = await geraet();
+    expect(await senden(D, () => D.S.ausstandBeimStart())).toBe(0);
+    expect([JSON.stringify(await serverDok(x(17))), dokuQueue(D.S).length]).toEqual([stand, 0]);
+  }, 120000);
+
+  it("⑨ dieselbe Panne : eine Entscheidung, ein anderer ändert etwas, dann eine zweite Entscheidung : beide kommen an", async () => {
+    leeren(); const D = await geraet(); await D.S.sGet(KEY, []);
+    const auf = panne(D.SB); try { await zeichnen(D, x(18)); await fremdeFiche("n" + modus); await zeichnen(D, x(19)); } finally { auf(); }
+    const schirm = await D.S.sGet(KEY, []);
+    expect([18, 19].map((n) => (schirm.find((d) => d.id === x(n)).unterschriften || []).length), "der Schirm zeigt beide").toEqual([1, 1]);
+    expect(schirm.some((d) => d.id === "fremd-n" + modus), "und das Neue der anderen").toBe(true);
+    expect(await senden(D)).toBe(2);
+    expect([await unterschrieben(x(18)), await unterschrieben(x(19)), dokuQueue(D.S).length]).toEqual([["sakra"], ["sakra"], 0]);
+  }, 120000);
+
+  it("⑩ der Server ist zurück, die Schlange noch nicht gelaufen, die Person entscheidet schon weiter : nichts geht verloren", async () => {
+    leeren(); const D = await geraet(); await D.S.sGet(KEY, []);
+    const auf = panne(D.SB); try { await zeichnen(D, x(20)); } finally { auf(); }
+    const st = dazwischen(D.SB, modus === "fiche" ? 1 : 0, () => fremdeFiche("v" + modus));   // auch wenn genau dann ein anderer schreibt
+    try { await zeichnen(D, x(21)); } finally { st.weg(); }
+    await senden(D);
+    expect([await unterschrieben(x(20)), await unterschrieben(x(21)), dokuQueue(D.S).length]).toEqual([["sakra"], ["sakra"], 0]);
+    expect(await senden(D)).toBe(0);
+  }, 120000);
+
+  it("⑪ jemand ändert GENAU das erste Dokument, dann entscheidet die Person das zweite : das zweite kommt an, das erste bleibt sichtbar liegen", async () => {
+    leeren(); const D = await geraet(); await D.S.sGet(KEY, []);
+    const auf = panne(D.SB); try { await zeichnen(D, x(22)); await fremd((v) => v.map((d) => (d.id === x(22) ? { ...d, bemerkung: "fremd geändert" } : d))); await zeichnen(D, x(23)); } finally { auf(); }
+    await senden(D);
+    expect([(await serverDok(x(22))).bemerkung, await unterschrieben(x(22)), await unterschrieben(x(23))]).toEqual(["fremd geändert", [], ["sakra"]]);
+    const q = JSON.parse(ls.get("ausstand:schreiben")), k = Object.keys(q).find((y) => y.endsWith(KEY));
+    expect(k && JSON.parse(q[k].json).find((d) => d.id === x(22)).unterschriften.length, "die Entscheidung ist noch da").toBe(1);
+    expect(D.S.teilAbgelehnteSchreibungen().map((e) => e.key)).toEqual([KEY]);
   }, 120000);
 });
