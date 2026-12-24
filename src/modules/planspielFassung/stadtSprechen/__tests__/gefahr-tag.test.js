@@ -15,6 +15,7 @@ import { zielRein, FALL_FRIST_MS } from '../../josan/post.js'
 import { folgeLesen } from '../../../../lib/assistent/wissen/fragen/faden1224.js'
 import { stadtAntwort } from '../../josanStadt/antworten.js'
 import { unterwegs, kurzGesagt } from '../../../assistent/unterwegs.js'
+import { FAHRZEUG_GEBEN, fahrzeugGeben } from '../../../assistent/handelnRessourcen.js'
 import { stadt } from '../../josan/__tests__/_stadt.js'
 import { werkNeu } from '../../josan/__tests__/_werk.js'
 
@@ -208,6 +209,19 @@ describe('« Mach das » n’est plus pris pour « ouvre-le » par la conversati
     const G = { geste: { id: 'x', art: 'navigation' }, kopf: 'k', satz: 's' }
     for (const t of ['Mach das', 'mach das bitte', 'Mach es', 'Ja, mach das.']) expect([t, folgeLesen(t, G, {})]).toEqual([t, null])
     for (const t of ['Mach das auf', 'Zeig mir das', 'Öffne das', 'mach es bitte auf']) expect([t, folgeLesen(t, G, {})]).toEqual([t, { geste: G.geste }])
+  })
+})
+
+describe('le meilleur Weg n’est qu’un véhicule : l’ordre du Fuhrpark, avec la personne qui conduit', () => {
+  const B = stadt(), W = werkNeu(); afterAll(() => W.halt())
+  it('le vrai moteur sur le cas TÜV : la phrase nomme la personne et le Kennzeichen, et le geste « Fahrzeug zuweisen » la lit', async () => {
+    const r = await W.frage(B, { art: 'fall', id: 'tuev-qq-am-4097' }), o = r.opt[0], z = o.wahl[0].fz, wer = B.D1.ma[z.fahrer].n, fz = B.D1.o[z.f].n, t = tunVon({ tag: '2026-12-23', bn: 'Musterbau' }, { id: 'tuev-qq-am-4097' }, { o }, B.D1)
+    expect(t).toEqual({ text: `Ja, ${fz} zuweisen`, frage: `Weise ${wer} das Fahrzeug ${fz} am 23.12.2026 zu`, satz: `Soll ich ${wer} am 23.12.2026 in Musterbau das Fahrzeug ${fz} zuweisen?`, dort: `Soll ich ${wer} dort das Fahrzeug ${fz} zuweisen?` })
+    expect(FAHRZEUG_GEBEN.test(t.frage)).toBe(true); expect(fahrzeugGeben(t.frage, null, { drole: 'chefin' })).toBe(true)
+  }, 120000)
+  it('le véhicule reste, deux Schichten, ou un nom en double : rien n’est proposé', () => {
+    const D1 = { ma: [{ n: 'Marco Muster' }, { n: 'Eva Probe' }, { n: 'Eva Probe' }], o: [{ n: 'XX-UE 101' }] }, s = { tag: MORGEN, bn: 'M' }, f = { id: 'tuev-x' }, w = (fahrer, art = 'neu') => ({ bes: [], fz: { f: 0, fahrer, art } }), t = (wahl) => tunVon(s, f, { o: { wahl } }, D1)
+    expect(t([w(0)]).frage).toBe('Weise Marco Muster das Fahrzeug XX-UE 101 am 24.12.2026 zu'); expect(t([w(0, 'bleibt')])).toBe(null); expect(t([w(0), w(0)])).toBe(null); expect(t([w(1)])).toBe(null); expect(t([w(9)])).toBe(null)
   })
 })
 
