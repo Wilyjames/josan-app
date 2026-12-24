@@ -66,6 +66,7 @@ beforeAll(async () => {
   W = await weltAufbauen();
   // clé allumée en production : elle réécrit elle-même une ligne de netz_cockpit_teil
   await W.exec("insert into public.app_config (key, value) values ('read_from', '{\"concept:jumeau_ablaeufe_1216\":\"an\"}'::jsonb) on conflict (key) do update set value = app_config.value || excluded.value; select public.jumeau_nr_filter_setzen(true)");
+  await her("20261224001900_dossier_phase_erste_note_1224");   // posée le 24.12. à 08:30, après la lecture des empreintes
   await her("20261224001700_ja_recht_zuerst_1224");   // écrite après la lecture des empreintes : le banc compare à la production du 24.12. au matin
 }, 900000);
 afterAll(async () => { await W?.close?.(); });
