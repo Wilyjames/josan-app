@@ -62,7 +62,7 @@ export function sprechenLesen(text, heute) {
 export const lesenMit = (frageLesen, an, heute) => (text) => {
   const alt = frageLesen(text); let neu = null
   try { neu = an() ? sprechenLesen(text, heute()) : null } catch { neu = null }
-  return neu && (neu.weiter ? !alt : neu.tag || neu.zeig || !alt) ? { ...neu, roh: String(text) } : alt   // « weiter » ne prend jamais une phrase que Josan lisait déjà
+  return neu && (neu.weiter ? !alt || alt.art === 'liegt' : neu.tag || neu.zeig || !alt) ? { ...neu, roh: String(text) } : alt   // « weiter » ne prend jamais une phrase que Wily lisait déjà, sauf « Mach weiter » juste après une réponse « gefährlich » : c'est la Schicht suivante (sinon : ce qui attend, S1)
 }
 
 /** « Zeig mir … » dit dans l'assistant : la réponse est là, la ville s'ouvre d'elle-même sur le cas (et sa chaîne) ou sur la maison. Sans « zeig mir » : rien, le bouton de la réponse reste. */
