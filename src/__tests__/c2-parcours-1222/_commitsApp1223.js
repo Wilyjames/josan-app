@@ -255,12 +255,15 @@ export const COMMITS_APP_1223 = Object.freeze([
   "beb5abd63c02cb990f46e0b9c54a17b80fef6432",   // K7 24.12 (zug25) : Josan : les ordres du Mitarbeiter se font après le « Ja » (Schicht, Ist-Zeiten, Urlaub, kr
   "52ba0bb6afbbb6abd751774dfd6c90986bbc4728",   // K7 24.12 (zug25) : S3 : garde du paquet appelée par la dernière étape du build, formules neutralisées dans cs
   "208f7017447d3cbe9833a4f1ae939a4ddfb6031f",   // K7 24.12 (zug25) : S3 : un fichier .pdf ne s'ouvre qu'en PDF ; l'export mensuel neutralise les formules
+  "aeab859d114bcf1511202db2e76d81d98bbd3847",   // 24.12 K7 : Wochenplan à deux (fix:wochenplan_beides_gespeichert_1224)
   "0c302055a1ad6dccec347563cb8abc65a7cf64ba",   // Gardes : les lignes neuves nommées une par une, le rappel du Nachweis en dernier
   "3c470aeafbc912932946cadca498e290ddc840dc",   // Lage, Plan, Bereitschaft : chaque chiffre dit ce qu'il compte et ce qui manque (points 10,
   "1cbf138d3e90651eda65d057c8d557158c98c6b1",   // Wochenplan : une ligne de cinq jours supprimée, un seul message ; véhicule : le changement
   "111a05c8d0b34265059c808673acf68b3007c73c",   // Wily : le Ja qui attendait connait aussi la porte de la presence
   "0a96b9aa34c070dc276dc56ae717040c8fe7858d",   // Wily : un « Ja » donne sans reseau attend et part seul
   "01cfdea65bd62eb974380945b39149f3bc5d3d5f",   // Material : ein gelöschter Artikel und ein zurückgesetztes Journal liegen im Papierkorb und
+  "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : une Absage passée n'est plus une alarme, même écrite « 18.11.26 » ; « Baustellen
+  "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily, die 60 häufigen Sätze : zwei neue Aufträge im Plan (herausnehmen, versetzen) und zwa
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
@@ -350,4 +353,6 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "db1dcd4e9b66bff15e89b13992bab02116f26b7c",   // réunion « Kann nicht » (23.12, 23:15)
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // réunion de h98-konto, version de production (23.12, 23:06)
   "8f798c3edf1879d17291668b8bd945df00c90b55",   // Wily : « Welche Kosten fehlen? » öffnet den Artikel (24.12, zug33)
+  "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily liest für das Einplanen mehr (24.12, zug39)
+  "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : Abwesende zählen nicht (24.12, zug39)
 ]);

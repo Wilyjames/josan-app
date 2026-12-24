@@ -9,11 +9,12 @@
 import { schalterAn } from "../../../../../lib/schalterKarte.js";
 
 const SCHALTER = "zwilling:ersatz_stufe_1224";
-let LEIHE = null;
+let LEIHE = null, gestartet = false;
 const anJa = (an) => { try { return an(SCHALTER) === true; } catch { return false; } };
 /** Appelé par la coque à chaque dessin ; `null` quand elle s'en va (Abmelden). */
 export function handFensterLeihen(f, an = schalterAn) {
   LEIHE = anJa(an) && f && typeof f === "object" ? f : null;
+  if (LEIHE && !gestartet && typeof window !== "undefined") { gestartet = true; import("../../../../zwillingNacht/glockeWeg.js").then((m) => m.raeumenStarten(() => { if (!LEIHE) gestartet = false; return LEIHE && LEIHE.weeks; })).catch(() => { gestartet = false; }); }   // lot 6d : la cloche « Ersatz jetzt entscheiden » se retire seule
 }
 const leute = (sd) => !!(sd && Array.isArray(sd.mitarbeiter) && sd.mitarbeiter.length);
 /** La fenêtre pour la semaine `weekTag`, ou null : pas de coque, pas tout lu, semaine pas chargée. */

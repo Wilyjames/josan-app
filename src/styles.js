@@ -1835,7 +1835,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
  .rowbtns,.fin-form,.mat-msg,.addr-row,.hinweis-row{flex-wrap:wrap}
  select.inp,.tsel,.inp{max-width:100%}
  /* ---- Tiroir mobile élégant : sections toujours dépliées (fini les taps), gros boutons ---- */
- .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0;background:linear-gradient(184deg,#1A2740 0%,#152136 55%,#111B2E 100%)}
+ .side.no-print{position:fixed!important;top:0;left:0;right:auto;bottom:0;width:86vw;max-width:344px;height:100dvh;flex-direction:column!important;align-items:stretch;transform:translateX(-106%);transition:transform .32s cubic-bezier(.32,.72,0,1);z-index:9000;overflow:hidden;padding:0;box-shadow:none;border-top:none;gap:0}
  .side.open{transform:translateX(0)!important}
  /* 30.09.2026 : l ombre ne vit qu avec le tiroir OUVERT. Ferme, il sort de
     106 %, mais son ombre (26 px de decalage, 64 px de flou) debordait sur
@@ -1900,7 +1900,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
     ligne 2 = Profil wechseln | Abmelden côte à côte (Abmelden pleine largeur
     quand le compte n'a qu'un profil). */
  .side-foot{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(194,154,75,.14);margin:0;flex:0 0 auto}
- .side-foot .role-chip,.side-foot .mode-pill{display:none!important}
+ .side-foot .role-chip,.side-foot .mode-pill{display:none}
  .side-foot .ui-tgl{display:flex!important;gap:6px;grid-column:1/-1;margin:0}
  /* 29.09.2026 — LA LOI DU POUCE, ECART 1 DU SWEEP DU 29.09. Ces deux
     boutons de taille de police fournissaient 1 452 des 3 056 cibles
@@ -1955,7 +1955,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .seg2{background:rgba(255,255,255,.05)}
 [data-theme=dark] .seg2 button{color:#AEB9C6}
 [data-theme=dark] .seg2 button.on{background:linear-gradient(135deg,#D4BC85,#B99A56);color:#1a1206;box-shadow:0 2px 8px rgba(194,154,75,.35)}
-[data-theme=dark] .side.no-print{background:linear-gradient(180deg,#141b26,#10141b)}
 [data-theme=dark] .side-ov{background:rgba(4,8,14,.62)}
 .pause-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .pause-in{width:82px!important;flex:0 0 auto;text-align:center}
@@ -4204,7 +4203,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
       offerts par le pied du tiroir ☰ (thème, langue, mot de passe)
       disparaissent, le titre garde la place (ellipsis). -- */
 @media(max-width:640px){
-  .m-dup{display:none!important}
+  .m-dup{display:none}
   .mainbar{padding:10px 13px;row-gap:6px}
   .mainbar-tools{gap:6px}
   /* ligne 1 : ☰ + titre + outils ; ligne 2 : sélecteur de semaine plein large */

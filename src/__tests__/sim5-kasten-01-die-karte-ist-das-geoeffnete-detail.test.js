@@ -65,7 +65,7 @@ describe("KASTEN-01 · la carte est le détail ouvert, pas la semaine", () => {
   });
 
   it("③ l'appel est sous la garde de l'ouverture, et `openBi` naît à `null`", () => {
-    expect(APP).toContain("{openBi!=null&&week.blocks[openBi]&&<div className=\"k2-detail\" id=\"k2-detail\">{renderKasten(week.blocks[openBi],openBi)}</div>}");
+    expect(APP).toContain("{openBi!=null&&week.blocks[openBi]&&<div className=\"k2-detail\" id=\"k2-detail\">{konflikteImKasten(true)&&karte(true)}{renderKasten(week.blocks[openBi],openBi)}</div>}");   // 24.12 K7 : au téléphone, la carte des choix s'ouvre dans la feuille du Kasten
     expect(APP).toContain("const[openBi,setOpenBi]=useState(null);");
   });
 

@@ -1,0 +1,207 @@
+/* DIE PLATTFORM « SMART + WILY » · « UNTERHALTUNG » (24.12.2026, le Chef : « trop de photo et d'image … je veux quelque chose de raffinée »).
+   Aucune image, aucune boîte dans une boîte : une colonne, des filets, l'écriture de l'app partout. La question à droite dans une forme douce ; la
+   phrase de Wily au bord gauche, sans bulle ; les lignes sous des filets ; la source et les liens en petit, sur une ligne. L'or seulement pour
+   « Ja » et pour l'envoi. Référence : analyse/fein-gespraech-*.png.
+   Rien n'est rendu ici : c'est l'habit de la conversation d'`AssistentFrage` (fichier de la fenêtre S5), sur cet onglet seulement.
+   `:not(#_)` : la priorité d'un identifiant (voir feld.css) ; un seul !important : les colonnes de la demande de « Ja », écrites en ligne par AuftragKarte.jsx.
+   Pas de :has(). */
+.wpl[data-wpl="gespraech"]{--wpl-g-gold:#d3be86;--wpl-g-form:color-mix(in srgb,var(--tinte) 6.5%,transparent)}
+[data-theme="dark"] .wpl[data-wpl="gespraech"]{--wpl-g-gold:#7f6d42;--wpl-g-form:color-mix(in srgb,var(--tinte) 8%,transparent)}
+
+/* ---------- la colonne : 792 px, au milieu ---------- */
+.wpl[data-wpl="gespraech"]:not(#_) .ja>:is(.ja-faden,.ja-beispiele){width:min(49.5rem,100%);margin-inline:auto}
+.wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-faden{flex:1 0 auto;display:flex;flex-direction:column;gap:0;max-height:none;border:0;background:none;box-shadow:none;overflow:visible}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden>.ja-wechsel{display:flex;flex-direction:column;align-items:stretch;gap:0;min-width:0;margin:0 0 2.5rem;padding:0;border:0;background:none;box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-start{display:block;margin:0 0 1.75rem;padding:0;border:0;background:none;box-shadow:none;text-align:start}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-start-t{max-width:28em;margin:0;color:var(--tinte);font-size:calc(var(--fs-5xl)*.7333);font-weight:600;line-height:1.32;letter-spacing:-.027em;text-wrap:pretty}
+
+/* ---------- la question : à droite, une forme douce ; l'étoile à côté ---------- */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-frage{align-self:stretch;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-start;gap:.25rem;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-frage>.ja-frage-t{flex:0 1 auto;min-width:0;max-width:min(32.5rem,84%);margin:0;padding:.6875rem 1.1875rem;border:0;border-radius:1.3125rem;background:var(--wpl-g-form);box-shadow:none;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:400;line-height:1.45;letter-spacing:-.012em;text-align:start;overflow-wrap:anywhere}
+
+/* ---------- le mot du matin : un sur-titre, puis la phrase ---------- */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-briefing{margin:0;padding:0;border:0;background:none;color:var(--akzent-tx);font-size:calc(var(--fs-md)*1.0385);font-weight:600;line-height:1.4;letter-spacing:-.005em;text-transform:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-briefing::before{content:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-briefing+.ja-antwort{margin-top:.5625rem}
+
+/* ---------- la réponse : la phrase, les lignes, les gestes, ce qui est à savoir, le pied ---------- */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort{container-type:normal;display:flex;flex-flow:row wrap;align-items:center;gap:0;min-width:0;margin:1.875rem 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort::before,.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort::after{content:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort :is(.ja-antwort-kopf,.jab-raster,.jab-haupt,.jab-seite,.ja-woher,.hk-wrap){display:contents}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort :is(.ja-kopf,.ja-bloecke,.ja-gesten,.ja-rueck,.ja-relais,.ja-hinweise,.ja-verstanden,.hk-blatt){flex:0 0 100%;box-sizing:border-box;min-width:0;max-width:100%}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort-kopf>.ja-marke{display:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort-kopf>.ja-wer{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-kopf{order:-9;margin:0;padding:0;border:0;background:none;color:var(--tinte);font-size:calc(var(--fs-5xl)*.9333);font-weight:600;line-height:1.24;letter-spacing:-.034em;text-wrap:balance;overflow-wrap:break-word}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-bloecke{order:-8;container-type:normal;display:block;margin:0;padding:0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-gesten{order:-7;margin:1.25rem 0 0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-rueck{order:-6;margin:1.25rem 0 0;padding:0;border:0;background:none;box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-relais{order:-5;margin:1.25rem 0 0;padding:0;border:0;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--fs-lg);line-height:1.5}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-hinweise{order:-4;margin:1.5rem 0 0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-verstanden{order:-3;margin:1.125rem 0 0}
+
+/* les chiffres de tête, quand la phrase en porte : grands, sans boîte, leur mot dessous */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-kopf>.jz-titel{display:block;margin:0 0 1rem;font:inherit;letter-spacing:inherit;color:inherit}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-kopf>.jz-reihe{display:flex;flex-wrap:wrap;gap:1.125rem 0;margin:0;padding:0;border:0;background:none}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe>.jz{flex:0 1 auto;display:flex;flex-direction:column;align-items:flex-start;gap:.375rem;min-width:0;max-width:15rem;margin:0;padding:0 1.75rem 0 0;border:0;border-radius:0;background:none;box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe>.jz+.jz{padding-inline-start:1.75rem;border-inline-start:1px solid var(--linie)}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe>.jz::before,.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe>.jz::after{content:none}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe .ka{display:none}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe .kv{margin:0;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-5xl)*1.3333);font-weight:600;font-variant-numeric:normal;line-height:1;letter-spacing:-.05em}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe .jz[data-ton="gefahr"] .kv{color:var(--st-gefahr)}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe .ja-karte-z{color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:450;line-height:1.4;letter-spacing:-.005em;text-wrap:balance}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-kopf>.jz-rest{display:block;margin:1rem 0 0;padding:0;border:0;color:var(--tx-body);font-size:calc(var(--fs-lg)*1.0667);font-weight:400;line-height:1.5;letter-spacing:-.008em}
+
+/* un bloc : son titre et son nombre, puis des lignes sous des filets */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block{display:block;min-width:0;margin:1.875rem 0 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;columns:auto}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block:first-child{margin-top:1.5rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block-t{display:flex;align-items:baseline;gap:.5rem;margin:0 0 .75rem;padding:0;border:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:620;line-height:1.35;letter-spacing:-.024em;text-transform:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block-t>.ja-zahl{min-width:0;height:auto;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--tx-muted);font-size:var(--wpl-fs-text);font-weight:450;letter-spacing:0;font-variant-numeric:normal}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-karten{display:block;margin:0;padding:0;border:0;border-top:1px solid var(--linie);background:none;list-style:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karten>.ja-karte{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;align-items:center;gap:.1875rem 1.25rem;min-height:4.125rem;margin:0;padding:.625rem 0;border:0;border-bottom:1px solid var(--linie);border-radius:0;background:none;box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-kopf{display:contents}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-name{grid-column:1;min-width:0;color:var(--tinte);font-size:calc(var(--fs-lg)*1.0667);font-weight:600;line-height:1.35;letter-spacing:-.018em;overflow-wrap:break-word}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-pille{grid-column:2;grid-row:1/span 2;align-self:center;max-width:16rem;margin:0;padding:0;border:0;border-radius:0;background:none;color:var(--tx-body);font-size:calc(var(--fs-lg)*.9667);font-weight:550;line-height:1.35;letter-spacing:-.012em;text-align:end;text-transform:none;white-space:normal}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karte>.ja-karte-z{grid-column:1;min-width:0;margin:0;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.4;overflow-wrap:break-word}
+/* des noms sans détail : une phrase, pas des pastilles */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-namen{display:block;margin:0;padding:.875rem 0;border:0;border-block:1px solid var(--linie);background:none;list-style:none;color:var(--tinte);font-size:var(--fs-lg);line-height:1.65}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-karten+.ja-namen{border-top:0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-namen>.ja-nam{display:inline;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-namen>.ja-nam:not(:last-child)::after{content:" ·  ";color:var(--tx-muted)}
+/* une phrase est une ligne ; avec un geste, il est au bout */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-satz{max-width:none;margin:0;padding:.8125rem 0;border:0;border-bottom:1px solid var(--linie);background:none;color:var(--tx-body);font-size:var(--fs-lg);font-weight:400;line-height:1.5;letter-spacing:-.006em;overflow-wrap:break-word}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-block-t+.ja-satz{border-top:1px solid var(--linie)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-satz .ja-satz-w{color:var(--tinte);font-weight:600;letter-spacing:-.014em}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-satz-tun{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:1.25rem;min-height:4.125rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-mehr{display:inline-flex;align-items:center;min-height:2.125rem;margin:.75rem 1.25rem 0 0;padding:0;border:0;background:none;box-shadow:none;color:var(--akzent-tx);font-size:var(--wpl-fs-text);font-weight:570;letter-spacing:-.01em;text-decoration:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-mehr:hover{text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block>.ja-quelle{display:block;margin:.625rem 0 0;padding:0;border:0;color:var(--tx-muted);font-size:var(--fs-md);font-weight:400;line-height:1.45}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block>.ja-mehr+.ja-quelle{margin-top:.25rem}
+
+/* les gestes : discrets, bord fin */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-gesten{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:0;border:0;background:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-gesten>.ja-btn,.ja-relais>.ja-btn,.ja-satz-tun>.ja-tun,.ja-rueck .ja-chip,.ja-rueck .ja-btn,.ja-dimensionen button){display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:0;min-height:2.25rem;margin:0;padding:.375rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;background:none;box-shadow:none;color:var(--tinte);font-family:inherit;font-size:calc(var(--fs-md)*1.0385);font-weight:550;line-height:1.35;letter-spacing:-.008em;text-align:start;transition:background-color .18s,border-color .18s}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-gesten>.ja-btn,.ja-relais>.ja-btn,.ja-satz-tun>.ja-tun,.ja-rueck .ja-chip,.ja-rueck .ja-btn,.ja-dimensionen button):hover:not(:disabled){border-color:var(--wpl-g-gold);background:var(--flaeche)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden .ja-gesten>.ja-btn:disabled{color:var(--tx-muted);opacity:1}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-rueck :is(.ja-rueck-t,.ja-quelle){margin:0 0 .75rem;padding:0;color:var(--tx-body);font-size:var(--fs-lg);font-weight:400;line-height:1.5}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-rueck .ja-quelle{color:var(--tx-muted);font-size:var(--fs-md)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-rueck>.ja-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0;padding:0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-relais :is(.ja-relais-t,.ja-quelle){margin:0 0 .625rem}
+
+/* ce qui est à savoir : un mot, des phrases, sans boîte */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-hinweise{padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-hinweise>.ja-hinweise-t{margin:0 0 .3125rem;padding:0;color:var(--tinte);font-size:var(--wpl-fs-text);font-weight:600;line-height:1.4;letter-spacing:-.012em;text-transform:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-hinweise>.ja-hinweis{max-width:44rem;margin:0;padding:.125rem 0;border:0;background:none;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:400;line-height:1.5}
+
+/* « Verstanden » : une ligne qui se corrige, sans pastille */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-verstanden{display:flex;flex-wrap:wrap;align-items:center;gap:0 .75rem;padding:0;border:0;background:none;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.45}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-verstanden>.ja-quelle{margin:0;color:inherit;font-size:inherit;font-weight:400}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-verstanden>.ja-chips{display:flex;flex-wrap:wrap;gap:0 1.25rem;margin:0;padding:0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-verstanden .ja-vst{flex:0 1 auto}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-vst>.ja-chip{display:inline-block;min-height:0;margin:0;padding:.25rem 0;border:0;border-radius:.25rem;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--fs-md);font-weight:500;line-height:1.45;letter-spacing:0;text-align:start;text-decoration:underline 1px var(--linie-stark,var(--linie));text-underline-offset:.3em;transition:color .17s}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-vst>.ja-chip:hover{background:none;color:var(--tinte);text-decoration-color:var(--akzent)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-vst .ja-vst-wort{margin:0;color:var(--tx-muted);font-size:inherit;font-weight:400;letter-spacing:0;text-transform:none}
+
+/* le pied : la source et l'heure à gauche, les liens à droite, sur une ligne */
+.wpl[data-wpl="gespraech"]:not(#_) .jab-haupt>p.ja-quelle{order:1;flex:0 1 auto;margin:.75rem 0 0;padding:0;border:0;color:var(--tx-muted);font-size:var(--fs-md);font-weight:400;line-height:1.45}
+.wpl[data-wpl="gespraech"]:not(#_) .jab-haupt>p.ja-quelle::after{content:" · ";white-space:pre}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort-kopf>.ja-zeit{order:2;flex:1 1 auto;margin:.75rem 0 0;color:var(--tx-muted);font-size:var(--fs-md);font-weight:400;line-height:1.45;font-variant-numeric:normal}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort-kopf>.ja-zeit::after{content:" Uhr"}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .hk-knopf{order:3}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-woher>.ja-chip{order:4}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort-kopf>.ja-ic{order:5;margin-inline-end:-.5rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .hk-blatt{order:6;margin:.75rem 0 0;padding:1rem 1.25rem;border:1px solid var(--linie);border-radius:1rem;background:var(--flaeche);box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort :is(.hk-knopf,.ja-woher>.ja-chip){flex:none;display:inline-flex;align-items:center;width:auto;min-width:0;min-height:2.125rem;margin:.75rem 0 0;padding:0 .5625rem;border:0;border-radius:.5rem;background:none;box-shadow:none;color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);font-weight:550;letter-spacing:0;text-decoration:none;transition:background-color .17s,color .17s}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort :is(.hk-knopf,.ja-woher>.ja-chip):hover{background:var(--wpl-tusche);color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-frage,.ja-antwort-kopf)>.ja-ic{flex:none;display:grid;place-items:center;width:2.125rem;height:2.125rem;min-width:0;min-height:0;margin-block:0;padding:0;border:0;border-radius:.5625rem;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--fs-lg);line-height:1;transition:background-color .17s,color .17s,opacity .17s}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden .ja-antwort-kopf>.ja-ic{margin-top:.75rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-frage,.ja-antwort-kopf)>.ja-ic:hover{background:var(--wpl-tusche);color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-frage,.ja-antwort-kopf)>.ja-ic-an{color:var(--akzent-tx)}
+@media (hover:hover) and (pointer:fine){
+.wpl[data-wpl="gespraech"]:not(#_) .ja-frage>.ja-ic:not(.ja-ic-an){opacity:.45}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-frage:hover>.ja-ic,.wpl[data-wpl="gespraech"]:not(#_) .ja-frage>.ja-ic:focus-visible{opacity:1}}
+
+/* « War das hilfreich? » : une question à voix basse */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>.jar{display:flex;flex-wrap:wrap;align-items:center;gap:0 .125rem;margin:.125rem 0 0;padding:0;border:0;background:none;box-shadow:none;color:var(--tx-muted);font-size:var(--fs-md);line-height:1.45}
+.wpl[data-wpl="gespraech"]:not(#_) .jar>.jar-f{margin:0 .3125rem 0 0;color:inherit;font-size:inherit;font-weight:400}
+.wpl[data-wpl="gespraech"]:not(#_) .jar>.jar-btn{min-width:0;min-height:1.875rem;margin:0;padding:0 .5625rem;border:0;border-radius:.5rem;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--fs-md);font-weight:550;transition:background-color .17s}
+.wpl[data-wpl="gespraech"]:not(#_) .jar>.jar-btn:hover:not(:disabled){background:var(--wpl-tusche);color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .jar>.jar-btn-an{background:var(--akzent-weich);color:var(--akzent-tx)}
+.wpl[data-wpl="gespraech"]:not(#_) .jar :is(.jar-dank,.jar-kz,.jar-kz em){color:inherit;font-size:inherit;font-style:normal;font-weight:400}
+.wpl[data-wpl="gespraech"]:not(#_) .jar>.jar-kz{display:inline-flex;flex-wrap:wrap;gap:0 .3125rem;margin-inline-start:auto;padding:0;border:0;transition:opacity .17s}
+.wpl[data-wpl="gespraech"]:not(#_) .jar:not(:hover,:focus-within)>.jar-kz{opacity:0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-ergebnis{margin:.75rem 0 0;padding:0;border:0;background:none;color:var(--tx-body);font-size:var(--fs-lg);line-height:1.5}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-relais-zurueck{margin:0 0 2rem;padding:0;border:0;border-top:1px solid var(--linie);background:none;box-shadow:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-relais-zurueck>.ja-relais-zeile{margin:0;padding:.8125rem 0;border:0;border-bottom:1px solid var(--linie);color:var(--tinte);font-size:var(--fs-lg);line-height:1.5}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>.ja-dimensionen{margin-top:1.25rem}
+
+/* ---------- la demande de « Ja » : une surface claire, un filet d'or, un bouton d'or ---------- */
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>section.jab{container-type:normal;box-sizing:border-box;display:flex;flex-direction:column;gap:0;min-width:0;margin:1.625rem 0 .5rem;padding:1.75rem 2rem;border:1px solid var(--wpl-g-gold);border-radius:1.25rem;background:var(--flaeche);box-shadow:none;color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab::before,.wpl[data-wpl="gespraech"]:not(#_) section.jab::after{content:none}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab>[data-anker="assistent.befehl.entwurf"]{display:contents}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab>.jab-t{order:-2;margin:0;padding:0;border:0;color:var(--tinte);font-size:calc(var(--fs-5xl)*.7333);font-weight:600;line-height:1.28;letter-spacing:-.029em;text-wrap:balance;overflow-wrap:break-word}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-sub{margin:1.25rem 0 .25rem;padding:0;border:0;color:var(--tx-muted);font-size:calc(var(--fs-md)*1.0385);font-weight:600;line-height:1.4;letter-spacing:-.005em;text-transform:none}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab>[data-anker="assistent.befehl.entwurf"]>.jab-sub{order:-3;margin:0 0 .5625rem;color:var(--akzent-tx)}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl{order:-1;display:block;margin:1.25rem 0 0;padding:0;border:0;border-radius:0;background:none}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr)!important;align-items:baseline;gap:1rem;margin:0;padding:.75rem 0;border:0;border-top:1px solid var(--linie)}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl :is(dt,dd){min-width:0;margin:0;padding:0;font-size:var(--fs-lg);line-height:1.45;overflow-wrap:break-word}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl dt{color:var(--tx-body);font-weight:400}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl dd{color:var(--tinte);font-weight:500;letter-spacing:-.012em}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab [data-anker="assistent.befehl.pruefungen"]{display:block;margin:0;padding:.75rem 0 0;border:0;border-top:1px solid var(--linie);list-style:none;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.5}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab [data-pruefung]{position:relative;margin:0;padding:.125rem 0 .125rem 1.125rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab [data-pruefung]::before{left:.0625rem;top:.6875rem;width:.375rem;height:.375rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab :is(.jab-vorschau,.jab-bericht,.jab-fehlt){display:block;max-height:none;margin:0;padding:0;border:0;background:none;list-style:none;color:var(--tinte);font-size:var(--fs-lg);line-height:1.5;overflow:visible;-webkit-mask-image:none;mask-image:none}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab :is(.jab-vorschau,.jab-bericht,.jab-fehlt)>li{margin:0;padding:.5625rem 0;border:0;border-top:1px solid var(--linie)}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab :is(.jab-vorschau,.jab-bericht,.jab-fehlt)>li:first-child{border-top:0}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-bericht>.jab-schritt{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.125rem 1.25rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-schritt>.jab-stand{font-size:var(--wpl-fs-text);font-weight:600;letter-spacing:-.012em}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-schritt>.jab-grund{grid-column:1/-1;color:var(--tx-body);font-size:var(--wpl-fs-text);line-height:1.45}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab :is(.ja-hinweis,.ja-stumm){margin:.875rem 0 0;padding:0;border:0;background:none;color:var(--tx-body);font-size:var(--fs-lg);font-style:normal;line-height:1.5}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-zurueck{display:block;margin:1.25rem 0 0;padding:0;border:0;border-top:1px solid var(--linie);border-radius:0;background:none}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab .jab-zurueck>.jab-sub{margin-top:1rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab>.ja-gesten{gap:.375rem;margin:1.25rem 0 0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .ja-btn{min-height:2.75rem;padding:.5rem .875rem;border:0;border-radius:.75rem;background:none;box-shadow:none;color:var(--tx-body);font-size:calc(var(--fs-lg)*.9667);font-weight:550;letter-spacing:-.012em;transition:background-color .17s,filter .17s}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .ja-btn:hover:not(:disabled){background:var(--wpl-tusche);color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .ja-btn.ja-btn-stark{margin-inline-end:.375rem;padding-inline:1.5rem;background:var(--akzent);color:var(--akzent-tinte);font-size:var(--fs-lg);font-weight:620}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn:first-child:not(.ja-btn-stark){margin-inline-start:-.875rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .ja-btn.ja-btn-stark:hover:not(:disabled){background:var(--akzent);color:var(--akzent-tinte);filter:brightness(1.05)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .jab-zurueck>.ja-btn:not(.ja-btn-stark){min-height:2.25rem;margin:.75rem 0 0;padding:.375rem 1rem;border:1px solid var(--linie-stark,var(--linie));border-radius:.625rem;background:none;color:var(--tinte);font-size:calc(var(--fs-md)*1.0385);font-weight:550}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .jab-zurueck>.ja-btn:not(.ja-btn-stark):hover:not(:disabled){border-color:var(--wpl-g-gold);background:none;color:var(--tinte)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .jab-zurueck>.ja-btn.ja-btn-stark{margin:1rem 0 0}
+
+/* ---------- au-dessus du champ (eingabe.css) : des suggestions, en simples liens ---------- */
+.wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-beispiele{display:flex;flex-flow:row wrap;gap:.25rem 1.375rem;max-height:4rem;margin-block:0 1.125rem;border:0;background:none;overflow:hidden;-webkit-mask-image:none;mask-image:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-beispiele>.ja-chip{flex:none;display:inline-flex;align-items:center;justify-content:flex-start;width:auto;max-width:100%;min-height:1.875rem;margin:0;padding:0;border:0;border-radius:.25rem;background:none;box-shadow:none;color:var(--tx-body);font-size:var(--wpl-fs-text);font-weight:520;line-height:1.4;letter-spacing:-.008em;text-align:start;transition:color .17s}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-beispiele>.ja-chip:hover{background:none;color:var(--tinte);text-decoration:underline;text-underline-offset:.25em;text-decoration-color:var(--wpl-g-gold)}
+
+
+/* ---------- téléphone : 18 px de marge, 44 px pour le doigt, le champ au-dessus de la barre de l'app ---------- */
+@media (max-width:40rem){
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden>.ja-wechsel{margin-bottom:1.875rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort{margin-top:1.5rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort .ja-kopf{font-size:calc(var(--fs-5xl)*.8)}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe>.jz{padding-inline-end:1.125rem}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe>.jz+.jz{padding-inline-start:1.125rem}
+.wpl[data-wpl="gespraech"]:not(#_) .jz-reihe>.jz{flex:1 1 0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karten>.ja-karte{column-gap:.875rem;min-height:4.75rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-karte .ja-pille{max-width:9rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-block .ja-satz-tun{gap:.875rem;min-height:4.75rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort-kopf>.ja-zeit{flex:1 1 auto}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-wechsel>section.jab{margin:1.375rem -.25rem .375rem;padding:1.375rem 1.25rem 1.125rem}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab>.jab-t{font-size:calc(var(--fs-5xl)*.6667)}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl>div{display:block;padding:.6875rem 0}
+.wpl[data-wpl="gespraech"]:not(#_) section.jab dl dt{font-size:calc(var(--fs-md)*1.0385)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn{flex:1 1 0}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab>.ja-gesten>.ja-btn.ja-btn-stark{flex:1 1 100%;min-height:3rem;margin:0 0 .25rem}
+.wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-beispiele{flex-wrap:nowrap;width:auto;max-height:none;margin:0 -1.125rem .625rem;padding:0 1.125rem;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja>.ja-beispiele::-webkit-scrollbar{display:none}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-beispiele>.ja-chip{max-width:none;white-space:nowrap}
+}
+@media (pointer:coarse),(max-width:40rem){
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-gesten>.ja-btn,.ja-relais>.ja-btn,.ja-satz-tun>.ja-tun,.ja-rueck .ja-chip,.ja-rueck .ja-btn,.ja-dimensionen button,.ja-mehr){min-height:var(--tap,2.75rem)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-antwort :is(.hk-knopf,.ja-woher>.ja-chip),.wpl[data-wpl="gespraech"]:not(#_) .jar>.jar-btn,.wpl[data-wpl="gespraech"]:not(#_) .ja-beispiele>.ja-chip{min-height:var(--tap,2.75rem)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden section.jab .jab-zurueck>.ja-btn:not(.ja-btn-stark){min-height:var(--tap,2.75rem)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-vst>.ja-chip{padding-block:.8125rem}
+.wpl[data-wpl="gespraech"]:not(#_) .jar>.jar-btn{min-width:var(--tap,2.75rem)}
+.wpl[data-wpl="gespraech"]:not(#_) .ja-faden :is(.ja-frage,.ja-antwort-kopf)>.ja-ic{width:var(--tap,2.75rem);height:var(--tap,2.75rem)}
+}
+@media (prefers-reduced-motion:reduce){.wpl[data-wpl="gespraech"]:not(#_) .ja-faden button{transition:none}}

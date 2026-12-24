@@ -162,6 +162,12 @@ describe("Wily voll — groupe ressourcen", () => {
     expect(t).toContain("Max Muster — 100 SI");
     expect(t).not.toMatch(/4900000|Musterweg|Musterstraße/);
   });
+  it("Z0 : un permis encore valable aujourd'hui n'est jamais dit « abgelaufen »", () => {
+    const w = welt(); w.file.fuehrerscheinLaeuftAb = [{ person: "Max Muster", stand: "abgelaufen", frist: "2026-11-01" }, { person: "Erika Beispiel", stand: "abgelaufen", frist: "2027-01-05" }];
+    const t = alleTexte(wissenStellen("Wer hat keinen gültigen Führerschein?", { drole: "chefin" }, w).antwort);
+    expect(t).toContain("Max Muster: Führerschein abgelaufen seit 01.11.2026"); expect(t).toContain("Erika Beispiel: Führerschein läuft am 05.01.2027 ab — fährt danach an geplanten Schichttagen");
+    expect(t).toContain("1 eingeplanter Fahrer hat keinen gültigen Führerschein. 1 eingeplanter Fahrer hat an einer späteren Schicht keinen gültigen Führerschein mehr."); expect(t).not.toContain("seit 05.01.2027");
+  });
   it("Kraftstoff : aucun montant dans la réponse", () => {
     const t = alleTexte(wissenStellen("Welche Tankanfragen sind unplausibel?", { drole: "chefin" }, welt()).antwort);
     expect(t).not.toMatch(/\d+,\d\d|€|150/);

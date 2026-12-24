@@ -65,6 +65,7 @@ const HAUS = {
     bestaetigung_zurueckgenommen | Zusage zurückgenommen | absage | unbest
     checkin_korrigiert | Check-in korrigiert | auskunft | durchfuehrung
     ersatz_information | Ersatz eingeplant | auskunft
+    ersatz_eilt | Ersatz jetzt entscheiden | sofort | lage
     baustelle_geloescht | Baustelle gelöscht | auskunft
     baustellen_hinweis | Baustellen-Hinweis | daten
     plan_import | Wochenplan eingelesen | auskunft
@@ -73,8 +74,8 @@ const HAUS = {
     verfuegbarkeit_beantwortet | Antwort: Zeit für eine Schicht | person
     anschlag | Aushang zur Baustelle | auskunft`,
   "verwaltung dokumente": `
-    dokument_ablauf_liste | Nachweise laufen ab | ablauf
-    eskalation_dokument_ablauf_liste | Nachweise nicht erneuert | ablauf
+    dokument_ablauf_liste | Nachweise laufen ab | person
+    eskalation_dokument_ablauf_liste | Nachweise nicht erneuert | person
     dokument_angefordert | Dokument angefordert | person
     unterlage_angefordert | Unterlage angefordert | person
     dokument_unterschrieben | Dokument unterschrieben | auskunft

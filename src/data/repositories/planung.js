@@ -973,7 +973,9 @@ const _planungRepositoryRoh = {
       // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
       // deux personnes : une semaine enregistrée sans que le serveur ait bougé
       // ne raconte rien (le journal se remplirait toutes les 400 ms de frappe).
+      let fremdGeaendert = false;   // 24.12 K7 : l'écran le dit (beidesGespeichertSatz)
       if (!gleichwertig(ohneStand(server), ohneStand(basis))) {
+        fremdGeaendert = !ausServer;
         try {
           await logEreignis({
             domaene: "plan", aktion: "plan_zusammengefuehrt", ref: tag,
@@ -983,7 +985,7 @@ const _planungRepositoryRoh = {
       }
       return {
         gespeichert: true, zusammengefuehrt: true, woche: geschrieben || f.ergebnis,
-        uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: [...f.hinweise, ...kvHinweise(tag)],
+        uebernommen: f.uebernommen, konflikte: f.konflikte, fremdGeaendert, hinweise: [...f.hinweise, ...kvHinweise(tag)],
       };
     }));
   },

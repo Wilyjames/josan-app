@@ -25,7 +25,7 @@ import { verlustNachtraeglichAn, verlustBaustellen, verlustLage, verlustEmpfaeng
   verlustText, VERLUST_TEXTE, verlustMaAn, offeneVerlustMaMeldungen, VERLUST_MA_TEXTE } from "../verlustNachtraeglich.js";
 import { verlustVerschuldetAn, verlustVerschuldetMelden } from "../verlustVerschuldet.js"; import { notificationsRepository } from "../../notifications/repository.js";   // M3 L2 vague 2 (C14) : la perte « verschuldet » → Verwaltung, sous material:verlust_verschuldet_1130 (AUS : ni case ni cloche)
 
-import VerlustLohnabzug from "./VerlustLohnabzug.jsx"; import { verlustLohnabzugAn, darfVorschlagen, vorschlagMitStorno } from "../verlustLohnabzug1224.js";   // A4 24.12 : Material schlägt den Abzug vor, der Lohn entscheidet (AUS : rien)
+import "./verlustBlatt1224.css"; import VerlustLohnabzug from "./VerlustLohnabzug.jsx"; import { verlustLohnabzugAn, darfVorschlagen, vorschlagMitStorno } from "../verlustLohnabzug1224.js";   // A4 24.12 : Material schlägt den Abzug vor, der Lohn entscheidet (AUS : rien)
 
 const neueId = () => (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "vl-" + Date.now().toString(36);
 

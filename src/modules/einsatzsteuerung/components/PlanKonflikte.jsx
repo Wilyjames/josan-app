@@ -29,9 +29,9 @@
 //  plan-konflikt-<n>-server, plan-konflikt-<n>-nimm-meins,
 //  plan-konflikt-<n>-nimm-server, plan-konflikte-schliessen.
 // ============================================================
-import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useState } from "react"; import "../planungLesbar.css"; // M3.css-planung 11.11 : lisibilité Wochenplan / Wochen-Übersicht / Wochenbilanz (feuille chargée avec l'app)
+import { klartextBreit } from "../../../lib/klartextBreit.js"; import { useEffect, useRef, useState } from "react"; import "../planungLesbar.css"; // M3.css-planung 11.11 : lisibilité Wochenplan / Wochen-Übersicht / Wochenbilanz (feuille chargée avec l'app)
 import { tt } from "../../../i18n.js";
-import { konfliktOrt } from "../../../lib/planMerge.js"; import { konfliktFeldName } from "../../../lib/wochenplanGleichzeitig.js";   // R7-FIX 18.12
+import { konfliktOrt } from "../../../lib/planMerge.js"; import { konfliktFeldName, konflikteGruppieren } from "../../../lib/wochenplanGleichzeitig.js";   // R7-FIX 18.12
 
 const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
 
@@ -115,21 +115,24 @@ const uhr = (iso) => {
 // S125-3 : `praesenz` n'est plus lu ici — une présence ne signe pas une
 // valeur. L'appelant peut continuer à la passer, elle se lit dans
 // `PlanPraesenz` (« wer plant gerade »), qui ne prétend rien de plus.
-export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen }) {
+export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen, zeigen = false }) {   // `zeigen` : dans la feuille du Kasten (téléphone), la carte vient sous les yeux
   const [laeuft, setLaeuft] = useState("");
   const [fehler, setFehler] = useState("");
-  const liste = Array.isArray(konflikte) ? konflikte : [];
+  const liste = konflikteGruppieren(konflikte, konfliktOrt);   // 24.12 K7 : un nom de Baustelle = une question, pas une par jour
+  const wurzel = useRef(null);
+  useEffect(() => { if (zeigen && wurzel.current) wurzel.current.scrollIntoView({ block: "start" }); }, [zeigen]);
 
-  const waehlen = async (pfad, wahl, grund) => {
+  const waehlen = async (pfade, wahl, grund) => {
+    const pfad = pfade[0];
     if (!onWahl || laeuft) return;
     setLaeuft(pfad + "|" + wahl); setFehler("");
-    try { await onWahl(pfad, wahl, grund); }
+    try { for (const p of pfade) await onWahl(p, wahl, grund); }
     catch (e) { setFehler(klartextBreit((e && e.message) || tt("Die Antwort konnte nicht gespeichert werden."))); }
     finally { setLaeuft(""); }
   };
 
   return (
-    <section className="card pk-wrap" data-anker="plan-konflikte"
+    <section ref={wurzel} className="card pk-wrap" data-anker="plan-konflikte"
       aria-label={tt("Gleichzeitige Änderungen im Plan")}>
       <header className="card-kopf pk-kopf" data-anker="plan-konflikte-kopf">
         <span className={"wchip " + (liste.length ? "amber" : "green")} data-anker="plan-konflikte-pastille">
@@ -169,7 +172,7 @@ export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen }
                   <strong className="pk-feld">{feld}</strong>
                   <span className="pk-wo">
                     {name || tt("Kasten ohne Namen")}
-                    {ort.d != null ? " · " + tt(TAGE[ort.d] || "") : ""}
+                    {k.tage && k.tage.length > 1 ? " · " + k.tage.map((d) => tt(TAGE[d] || "").slice(0, 2)).join(", ") : ort.d != null ? " · " + tt(TAGE[ort.d] || "") : ""}
                     {ort.zeile != null ? " · " + tt("Zeile") + " " + (ort.zeile + 1) : ""}
                     {ort.position != null ? " · " + tt("Position") + " " + (ort.position + 1) : ""}
                   </span>
@@ -182,7 +185,7 @@ export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen }
                       data-anker={`plan-konflikt-${i}-nimm-meins`}
                       disabled={gesperrt || !!laeuft}
                       title={gesperrt ? grundText : ""}
-                      onClick={() => waehlen(k.pfad, "meins", "meine Eingabe behalten")}>
+                      onClick={() => waehlen(k.pfade, "meins", "meine Eingabe behalten")}>
                       {tt("Meine behalten")}
                     </button>
                   </div>
@@ -193,7 +196,7 @@ export default function PlanKonflikte({ konflikte, woche, onWahl, onSchliessen }
                       data-anker={`plan-konflikt-${i}-nimm-server`}
                       disabled={gesperrt || !!laeuft}
                       title={gesperrt ? grundText : ""}
-                      onClick={() => waehlen(k.pfad, "server", "die andere Eingabe behalten")}>
+                      onClick={() => waehlen(k.pfade, "server", "die andere Eingabe behalten")}>
                       {tt("Die andere behalten")}
                     </button>
                   </div>
