@@ -9,7 +9,10 @@
 //  clé éteinte, pas de profil, pas lu : null → la page ne montre pas la ligne.
 //  Le branchement dans host/Host.jsx (une ligne à côté de josanAnschliessen) et dans la lecture de l'hôte revient à COORD.
 // ============================================================
-import { einGedaechtnisAn } from "../../lib/gedaechtnisEins1224/eins.js";
+import { schalterAn } from "../../lib/schalterKarte.js";
+
+/** La clé, lue ici sans charger la liste (ce fichier est importé par l'hôte de la ville). */
+const einGedaechtnisAn = () => schalterAn("zwilling:ein_gedaechtnis_1224") === true;
 
 export const GELERNT_OEFFNEN = "gelernt-oeffnen";
 export const GELERNT_ANTWORT = "gelernt-antwort";

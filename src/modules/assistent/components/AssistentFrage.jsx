@@ -372,7 +372,7 @@ export default function AssistentFrage({
   // SMART-JA09 — le plan que l'hôte du Mitarbeiter tient déjà (`data.weeks`), lu seulement sous `josan.ma_heute`.
   maWochen = null,
   // G6 (12.11) — banc seulement : la liste brute des leçons ; absente, la requête de la Lage.
-  lehren = undefined, ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null,   // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort
+  lehren = undefined, ohneKopf = false, ohneReiter = false, ohneBriefing = false, startFrage = null, onAntwort = null, reiter: reiterWirt = null, onReiter = null, ohneKi: ohneKiKnopf = false,   // S5 24.12 (Bildschirm « Wily », MAQUETTE) : der Rahmen gehört dem Wirt ; `startFrage` { text, t } geht von selbst weg, `onAntwort` sagt ihm jede Antwort
 }) {
   useInsertionEffect(() => { zieleStilEinsetzen(); }, []); useInsertionEffect(() => { frageLesbarEinsetzen(); });   // 12.11 : posée une fois, avant la mise en page (smart.ziele_44)
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
@@ -413,7 +413,7 @@ export default function AssistentFrage({
   const stimmeHolen = () => { setStimmeLaden((x) => (x ? { ...x, anteil: 0 } : x)); wilyStimmeLaden({ onFortschritt: (a) => setStimmeLaden((x) => (x ? { ...x, anteil: Number(a) || 0 } : x)) }).then((ok) => setStimmeLaden(ok ? null : (x) => (x ? { mb: x.mb, anteil: null, fehler: true } : x))); };
   // Clause 536 : le code brut du navigateur, à côté de la phrase.
   const [stimmCode, setStimmCode] = useState(null);
-  const [reiter, setReiter] = useState("gespraech");
+  const [reiterEigen, setReiterEigen] = useState("gespraech"), reiter = reiterWirt == null ? reiterEigen : reiterWirt, setReiter = (id) => { setReiterEigen(id); if (typeof onReiter === "function") onReiter(id); };   // ein Reiter des Wirts, den es hier nicht gibt (« start ») : nur das Feld
   const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
   const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
   // LOT F et M — LUS UNE FOIS, AU MONTAGE, ET PARESSEUSEMENT. Un `setState`
@@ -534,6 +534,7 @@ export default function AssistentFrage({
   const unterwegsTun = (u, q, dauerId, gesprochen, tiefe) => {
     const y = u.ja || u.nein || u.relais; if (y) sprichDann.current = gesprochen ? { id: y.id } : null;
     if (u.ja) { setText(""); mitwachsen(ende.current, 8000); if (u.alle) (async () => { for (const z of u.alle) await befehlJa(z); })(); else befehlJa(u.ja); return true; } if (u.nein) { setText(""); mitwachsen(ende.current); (u.alle && u.alle.length ? u.alle : [u.nein]).forEach(befehlNein); return true; }
+    if (u.geste) { setText(""); ausfuehren(u.von, u.geste); return true; }   // « Mach das » après une réponse qui propose UN ordre : comme un toucher sur son bouton (unterwegs.js#antwortDarauf)
     if (u.relais) { const v = relaisFuer(u.relais); if (!v || !(v.an || []).length || u.relais.relaisGesendet) return false; setText(""); relaisSenden(u.relais, v); return true; }
     if (u.satz) { if (u.statt) befehlNein(u.statt); stellen(u.satz, { dauerId, gesprochen, tiefe: tiefe + 1, ...(u.sofort ? { sofort: true } : {}), ...(u.zeigt ? { zeigt: u.zeigt } : {}), ...(u.statt ? { statt: u.statt.id, paket: u.statt.paket || null } : {}) }); return true; }
     zaehler.current += 1; const zeit = (jetzt || new Date()).toISOString(), id = `a${zaehler.current}`, x = { id, text: q, e: { erkannt: true, frage: null, verstanden: [] }, f: u.f || WARTET, zeit };
@@ -791,7 +792,7 @@ export default function AssistentFrage({
       ) : (
         <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Wily")}</label>
       )}
-      {maModus ? <MaVers jetzt={jetzt} /> : null}{gross ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
+      {maModus ? <MaVers jetzt={jetzt} /> : null}{gross && !ohneKiKnopf ? <KiSchalter drole={kontext && kontext.drole} /> : null}{/* train 37 : même ligne (liens ⑦, lignes citées par numéro) */}
 
       {gross && !ohneReiter ? (
         <nav className="ja-reiter" data-anker="assistent.reiter">{reiterUmbruch()}
