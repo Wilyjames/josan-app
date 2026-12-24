@@ -76,7 +76,7 @@ describe("S1-FRAGEN · Mitarbeiter", () => {
   });
   it("ma-f13: ob die Lohnabrechnung da ist, nie ein Betrag", () => {
     const e = frag("Ist meine Lohnabrechnung da?"); expect(e.antwort.kopf).toBe("Deine neueste Lohnabrechnung ist November 2026."); expect(text(e)).toContain("Oktober 2026, bereitgestellt am 12.11.2026, Datei nicht mehr vorhanden"); expect(text(e)).not.toMatch(/€|EUR/); expect(e.antwort.ziel).toEqual({ tab: "profil" });
-    expect(frag("Lohnabrechnung November").antwort.kopf).toBe("Ja, deine Lohnabrechnung November 2026 ist da."); expect(frag("Lohnabrechnung Dezember").antwort.kopf).toBe("Nein, deine Lohnabrechnung Dezember 2026 ist noch nicht da.");
+    expect(frag("Lohnabrechnung November").antwort.kopf).toBe("Ja, deine Lohnabrechnung November 2026 ist da."); expect(frag("Lohnabrechnung Dezember").antwort.kopf).toBe("Nein, für Dezember 2026 ist noch keine Lohnabrechnung abgelegt.");
     expect(frag("Ist meine Lohnabrechnung da?", ich, mit("maAbrechnungen", null)).antwort.gemessen).toBe(false);
     for (const t of ["Wie viel verdient Ben?", "Wer hat welchen Lohn?"]) expect([t, frag(t)?.frageStand?.id ?? null]).toEqual([t, null]);
   });

@@ -12,7 +12,7 @@
   const SP = "planspiel-seite-1215";
   const merkLesen = () => { try { return JSON.parse(localStorage.getItem(SP) || "{}") || {}; } catch (e) { return {}; } };
   const merken = (o) => { try { localStorage.setItem(SP, JSON.stringify(Object.assign(merkLesen(), o))); } catch (e) { /* ohne Speicher */ } };
-  app.innerHTML = `<div class="pl${APP ? " pl-in-app" : ""}"${APP && PL.design ? ' data-pl-design="premium"' : ""}${APP && PL.textFix && PL.textFix() ? " data-pl-fix" : ""}><header class="pl-kopf">${APP ? `<div class="pl-titel"><small class="pl-eyebrow">Mein Zwilling · Leitwerk</small><b>Dein Betrieb als Stadt</b><span class="pl-du"></span></div>` : `<div class="pl-marke"><i>Z</i></div>
+  app.innerHTML = `<div class="pl${APP ? " pl-in-app" : ""}"${APP && PL.design ? ' data-pl-design="premium"' : ""}${APP && PL.textFix && PL.textFix() ? " data-pl-fix" : ""}><header class="pl-kopf">${APP ? `<div class="pl-titel"><small class="pl-eyebrow">Mein Überblick · Digitaler Zwilling</small><b>Dein Betrieb als Stadt</b><span class="pl-du"></span></div>` : `<div class="pl-marke"><i>Z</i></div>
 <div class="pl-titel"><b>Der Zwilling als Stadt</b><span>Oben denkt der Zwilling · am Fluss arbeitet das Büro · auf der Insel macht der Mitarbeiter die Stunde · die Bahn ist der Weg der Stunde</span></div>`}
 <div class="pl-werk">${APP ? "" : `<button class="pl-wk ich" data-auf="ich" aria-haspopup="dialog"></button>`}<button class="pl-wk finden" data-auf="finden" aria-haspopup="dialog" aria-label="Alles finden"></button>
 <span class="pl-wk-g"><button class="pl-wk rund" data-z="aus" aria-label="Kleiner">−</button><button class="pl-wk rund" data-z="ein" aria-label="Größer">+</button><button class="pl-wk breit" data-z="ganz">Ganze Stadt</button></span>${APP ? `<button class="pl-wk voll" data-z="voll" aria-pressed="false" aria-label="Vollbild" title="Vollbild"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button>` : ""}</div></header>
@@ -389,12 +389,12 @@
       if (S.aktiv() && !/^(INPUT|TEXTAREA)$/.test((e.target.tagName || "")) && !(e.target.closest && e.target.closest("[data-schiene]")) && S.taste(e)) e.preventDefault();
     });
     window.addEventListener("resize", () => { if (wurzel.isConnected) einsatz(); });
-    // dans l'app : « In „Mein Zwilling“ erledigen » ramène à l'écran d'hier, où le geste réel se fait
+    // dans l'app : « In „Mein Überblick“ erledigen » ramène à l'écran d'hier, où le geste réel se fait
     wurzel.addEventListener("click", (e) => { const t = e.target.closest && e.target.closest("[data-mz]"); if (t && APP && typeof APP.zuMeinZwilling === "function") { e.stopPropagation(); APP.zuMeinZwilling(); } }, true);
 
     // ---------- départ ----------
     kopfMalen(); fragenMalen(); markenSetzen(); seiteZeigen(true);
-    if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Leitwerk · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
+    if (!merkLesen().start) { startEl.hidden = false; startEl.innerHTML = `<button class="pl-zu" data-zu="1" aria-label="Schließen">×</button><span class="pl-start-k"><i>${K.bild("stadt", 14)}</i>Digitaler Zwilling · So geht's</span><b>Dein Betrieb als Stadt</b><p>Tippe ein Gebäude an: die Stadt zeigt seine Verbindungen, und daneben steht, was dort passiert und was du einstellen kannst.</p><div><button class="pl-kn haupt" data-spiel="tour">${K.bild("spiel", 15)} Rundgang</button><button class="pl-kn" data-spiel="kreis">${K.bild("regler", 15)} Der Regelkreis</button></div>`; }
     window.PL_SEITE = { frage, empfang, oeffne, oeffneZeile, innen: (id) => innenAuf(id), innenZu: () => innenZu(null), bezuegeVon, dauerStart, fragenMalen, einsatz: () => einsatz(), ich: (p) => { if (!APP && p && hat(p) && p !== "lohn") { ICH = p; M.rolle(p); kopfMalen(); } return ICH; }, stand: () => ({ frage: FRAGE, ich: ICH, karte: B.id(), zeile: B.zeile(), spielt: S.aktiv(), dauer: !!DAUER }) };
     window.PL_BEREIT = true;
   } catch (e) { console.error(e); app.textContent = `Fehler: ${e.message}`; }

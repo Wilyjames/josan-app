@@ -32,7 +32,7 @@ export function zwillingZimmer(m, { leitung = true } = {}) {
   if (l.letzter) o("regler", "durchgang", { art: "ablauf", name: "Durchgang des Motors", zustand: l.letzter.ueberfaellig ? "blockiert" : "ok", grund: l.satz, kurz: `vor ${l.letzter.vor}`, verantwortlich: l.letzter.ueberfaellig ? MOTOR_WER : null });
   for (const x of l.gebremst || []) o("regler", x.id, { art: "ablauf", name: x.titel, zustand: x.art === "fehler" ? "blockiert" : "offen", grund: x.warum, kurz: x.wort, verantwortlich: MOTOR_WER });
   raum("vorschlaege", l.schlaegtVor, "kein Vorschlag offen");
-  for (const x of l.schlaegtVor || []) o("vorschlaege", x.id, { art: "ablauf", name: x.titel, grund: `Braucht ${x.braucht}, seit ${x.zeitText}.`, kurz: `braucht ${x.braucht}`, gesten: [{ id: "mein_zwilling", name: "In „Mein Zwilling“ entscheiden", ziel: linkAdresse("/mein_zwilling") }] });
+  for (const x of l.schlaegtVor || []) o("vorschlaege", x.id, { art: "ablauf", name: x.titel, grund: `Braucht ${x.braucht}, seit ${x.zeitText}.`, kurz: `braucht ${x.braucht}`, gesten: [{ id: "mein_zwilling", name: "In „Mein Überblick“ entscheiden", ziel: linkAdresse("/mein_zwilling") }] });
   raum("probe", a.proben, "keine Probe in 28 Tagen");
   for (const x of a.proben || []) o("probe", x.id, { art: "ablauf", name: x.titel, zustand: "ok", grund: `${mehrzahl(x.n, "Mal", "Mal")} nur durchgerechnet, zuletzt ${x.zeitText}. Nichts wurde ausgeführt.`, kurz: `${x.n} Mal geprobt` });
   raum("stimme", a.gesendet, "in 28 Tagen nichts verschickt");

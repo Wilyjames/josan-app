@@ -135,7 +135,7 @@ export const AKTION_LABEL = {
   antrag_telefonisch: "Antrag telefonisch aufgenommen", antrag_aus_durchfuehrung: "Krankmeldung aus der Durchführung (zu klären)",
   artikel_angelegt: "Artikel angelegt",
   // PLANSPIEL 1222 (plan1222/hand) : ce que la personne fait depuis la ville, et ce qu'elle reprend
-  planspiel_geste: "Im Leitwerk ausgeführt", planspiel_geste_zurueck: "Im Leitwerk zurückgenommen", szenario_uebernommen: "Szenario aus dem Leitwerk übernommen", szenario_zurueckgenommen: "Szenario aus dem Leitwerk zurückgenommen",
+  planspiel_geste: "Im Digitalen Zwilling ausgeführt", planspiel_geste_zurueck: "Im Digitalen Zwilling zurückgenommen", szenario_uebernommen: "Szenario aus dem Digitalen Zwilling übernommen", szenario_zurueckgenommen: "Szenario aus dem Digitalen Zwilling zurückgenommen",
   artikel_geaendert: "Artikel geändert",
   artikel_geloescht: "Artikel gelöscht", artikel_qr_neu: "QR-Code des Artikels geändert",   // r363.6 (K1-BAU-3636-A) : émis par materialRepository (« QR-Code selbst ändern » / neu ziehen), Material-QR je Artikel
   au_nachgereicht: "Krankmeldung nachgereicht",
@@ -861,7 +861,7 @@ export const AKTION_LABEL = {
   // La copie d'une consigne sur d'autres jours est un acte À PART : elle
   // touche d'autres cellules que celle qu'on avait sous les yeux.
   schicht_zusatz_kopiert: "Hinweis auf weitere Tage kopiert",
-  schreibrechte_geaendert: "Schreibrechte geändert", planspiel_freigabe_geaendert: "Leitwerk: Freigabe geändert", zwilling_autonomie: "Zwilling: Selbstständigkeit geändert",
+  schreibrechte_geaendert: "Schreibrechte geändert", planspiel_freigabe_geaendert: "Digitaler Zwilling: Freigabe geändert", zwilling_autonomie: "Zwilling: Selbstständigkeit geändert",
   schuldfrage_entschieden: "Schuldfrage entschieden",
   schulung_angelegt: "Schulung angelegt",
   // 05.09.2026 · S23 — le paiement d'une formation est une DÉCISION D'ARGENT,

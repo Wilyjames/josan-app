@@ -161,7 +161,7 @@ function autonomie(r, wert, { quellen }) {
 function netzWirkung(r, wert, { quellen }) {
   const v = quellen.netzVerlauf, feld = r.id.split(".")[1];
   if (!v) return nichts("Die letzten vier Wochen sind gerade nicht lesbar.");
-  const p = netz.probe({ entwurf: globalSetzen(leererEntwurf(), werteVon(v.einstellungen && v.einstellungen.werte), feld, wert), grund: "Nachrechnung im Leitwerk" }, { verlauf: v });
+  const p = netz.probe({ entwurf: globalSetzen(leererEntwurf(), werteVon(v.einstellungen && v.einstellungen.werte), feld, wert), grund: "Nachrechnung im Digitalen Zwilling" }, { verlauf: v });
   if (!p.ok) return nichts("Dieser Wert ändert nichts.");
   const a = p.kurz.alt, n = p.kurz.neu, d = n.ausgefuehrt - a.ausgefuehrt, m = [a.mittel_stunden, n.mittel_stunden].map(zahl);
   return gut({ satz: d === 0 ? "In den letzten vier Wochen hätte der Zwilling gleich viel erledigt." : `In den letzten vier Wochen hätte er ${Math.abs(d)} ${Math.abs(d) === 1 ? "Aufgabe" : "Aufgaben"} ${d > 0 ? "mehr" : "weniger"} erledigt.`,

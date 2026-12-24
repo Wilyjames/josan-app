@@ -1515,16 +1515,16 @@
    ]
   },
   "src/modules/planspiel1215/host/PlanspielTor.jsx": {
-   "lignes": 191,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     197,
-     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     208,
+     "Tor Planspiel in Mein Zwilling (Schalter concept:planspiel_1215): laedt planspiel.gen.js und spaet.js per import() erst bei Oeffnen des Reiters, appDatenLaden fuellt die Stadt aus bestehenden Lesungen, PlanspielBuehne haengt Container ein, setzt app.blick (ausnahmen/einstellen) und ruft neuMalen nach jeder Lesung. Schreibt nichts. · Nachgelesen 18.12 (Diff seit f1677c774b): PUPITRE 1217 — altLaden (altWeg1217.gen.json, nur planspiel:pupitre_1217 AN) filtert alte Modelle v1; Steuerpult (pupitre/Pupitre.jsx) nur bei Schlüssel AN per import(); HOTFIX 16.12 Nacht-CSS und .seg2-Reiter; V2StadtTor. Kein Schreiben hier. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     198,
-     191,
+     209,
+     202,
      "Reiter-Stile, FINITION_CSS, PlanspielReiter nur fuer PLANSPIEL_PROFILE (Profil aus verlaufAkteur().drole), sonst altes Mein-Zwilling-Bild; mitPlanspiel umhuellt Inner nur wenn planspielAn() und nicht eingebettet. Reine Anzeige-Weiche, keine Stufe."
     ]
    ]
@@ -1665,7 +1665,7 @@
     [
      1,
      91,
-     "PlanspielAusnahmen: vuesLesen auf Leitstand-Daten, ausnahmenFiltern (rot zuerst), Liste mit Oeffnen-Knopf onGehZu, ohne-Geste-Zaehlung, nicht gemessen; PlanspielEinstellen: vuesLesen auf zwilling_regler_lesen-Daten (aktive Fristen), stellschraubenFiltern mit serverDarf, Knopf Einstellen oeffnet nur den bestehenden Reiter (zuTab) — schreibt selbst nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "PlanspielAusnahmen: vuesLesen auf Leitstand-Daten, ausnahmenFiltern (rot zuerst), Liste mit Oeffnen-Knopf onGehZu, ohne-Geste-Zaehlung, nicht gemessen; PlanspielEinstellen: vuesLesen auf zwilling_regler_lesen-Daten (aktive Fristen), stellschraubenFiltern mit serverDarf, Knopf Einstellen oeffnet nur den bestehenden Reiter (zuTab) — schreibt selbst nichts. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1810,7 +1810,7 @@
     [
      267,
      354,
-     "lesenLaeuft: nicht gemessen fuer fehlende Quellen, laufende Dossiers sortiert, Zaehler Vorgaenge/abgeschlossen/abgebrochen, Stufe = gewaehlter cran oder autopilotStufe('netz') (Zeile 294-297), Stufenliste mit Wirkungstext, Zusehen pro Schritt werMacht, Mein Platz, Index. Erzaehlt die Stufenwirkung nur; Ausfuehrung liegt im Autopilot/Server, nicht hier."
+     "lesenLaeuft: nicht gemessen fuer fehlende Quellen, laufende Dossiers sortiert, Zaehler Vorgaenge/abgeschlossen/abgebrochen, Stufe = gewaehlter cran oder autopilotStufe('netz') (Zeile 294-297), Stufenliste mit Wirkungstext, Zusehen pro Schritt werMacht, Mein Platz, Index. Erzaehlt die Stufenwirkung nur; Ausfuehrung liegt im Autopilot/Server, nicht hier. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1860,7 +1860,7 @@
     [
      331,
      441,
-     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Signalplan v2-1216 (planEintrag: Kanal sofort/digest/still, Träger aus profilVerteilung) und Haupteinstieg lesenSignale: wertet Schalterkarte aus, baut Signale (Plan oder REGEL_ANKER) und Ereignisse, sammelt nichtGemessen und Zählstand. Kein Schreiben, keine Stufe/Autonomie-Regler gelesen. · Nachgelesen 19.12 (Diff seit dc158d345f): F55 : EREIGNIS_ALT + chat_problem (einsatzleiter, projektmanager), nur bei zwilling:chat_ereignis_1219 (chatEreignisEin) ; AUS : « aus ». Rein. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2820,7 +2820,7 @@
     [
      1,
      101,
-     "MODUL_KARTE: je App-Ansicht Bereich, Modul, Satz (was der Zwilling tun WIRD), Simulator (SIM_PLAN/SIM_NETZ), Faden; Lohn-Ansichten lohn/lohnauto/lohnmonat/loehne tragen schutz 'lohn' und leeren Faden (Band zeigt nur Fortschritt); Zwilling-Ansichten ohneBand. modulFuer. Reine Konfiguration ohne Schreiben und ohne Stufen."
+     "MODUL_KARTE: je App-Ansicht Bereich, Modul, Satz (was der Zwilling tun WIRD), Simulator (SIM_PLAN/SIM_NETZ), Faden; Lohn-Ansichten lohn/lohnauto/lohnmonat/loehne tragen schutz 'lohn' und leeren Faden (Band zeigt nur Fortschritt); Zwilling-Ansichten ohneBand. modulFuer. Reine Konfiguration ohne Schreiben und ohne Stufen. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2975,7 +2975,7 @@
     [
      134,
      210,
-     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "ReglerKarte öffnet Portal; ReglerPanel lädt über P.lesen (RPC via reglerPorten), Übungswelt entzieht Rechte (uebungsPorten/ohneRechte); Tabs abhängig von leitstandAn, fristenWirkenAn, q6An, schwellenAn, vuesAn, selbstAn (zwilling:autopilot_1214: SelbstWahl), eineSeiteAn, erweitertAn. Verteilt nur auf Unter-Komponenten. · Nachgelesen 18.12 (Diff seit 68ca6ae63c): V2-Schirme (V2Krise, V2Selbst, V2Vergleich, je Schlüssel); nach autonomieSetzen (bestehend) autopilotNachReglung (Neulesen); SchutzRegler/KettenRegler (VERNETZUNG V3/V4) nur bei Schlüssel AN; Marke zeileWirksamText. Kein neuer Schreibweg hier. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      211,
@@ -6120,12 +6120,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/FahrgemeinschaftZwilling.jsx": {
-   "lignes": 18,
+   "lignes": 19,
    "tranches": [
     [
      1,
-     18,
-     "FahrgemeinschaftZwillingPanel: unter modul_verhalten fahrgemeinschaftBefund aus Wochen, Fahrgemeinschaften, Vorschlägen; Aktion öffnet nur Reiter Vorschläge (setSeg) — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     19,
+     "FahrgemeinschaftZwillingPanel: unter modul_verhalten fahrgemeinschaftBefund aus Wochen, Fahrgemeinschaften, Vorschlägen; Aktion öffnet nur Reiter Vorschläge (setSeg) — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 350c4e75801) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6155,12 +6155,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx": {
-   "lignes": 44,
+   "lignes": 45,
    "tranches": [
     [
      1,
-     44,
-     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     45,
+     "FuhrparkZwillingPanel (Schalter modul_verhalten, Views fzliste…fzversicherung): Geste uebernehmen = Rückfrage 'Fahrzeugvorschlag übernehmen?', Kollisionsprüfung zuordnungPeriodeFehler, periodeGrundKlaeren, dann fp.zuordnenPeriode (schreibt Fahrzeugzuordnung mit akteur, Profil mit Fuhrpark-Schreibrecht, nurLesen sperrt) — Stufe 3 fest ohne Regler; fuhrparkLage/fuhrparkBefund, flotteTuev1215; Geld-Views an FuhrparkGeldPanel. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 350c4e75801) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6250,7 +6250,7 @@
     [
      1,
      29,
-     "MaterialZwillingPanel: Lagerinventar (lagerInventar, materialVerlauf) und offene Rückgaben aus Funktionen des Material-Schirms, Schichten des Plans → materialBefund; zuSeg nur Navigation — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     "MaterialZwillingPanel: Lagerinventar (lagerInventar, materialVerlauf) und offene Rückgaben aus Funktionen des Material-Schirms, Schichten des Plans → materialBefund; zuSeg nur Navigation — Anzeige, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 350c4e75801) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

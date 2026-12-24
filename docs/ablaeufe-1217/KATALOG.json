@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1449"
+    "beleg": "src/modules/dokumentation/repository.js:1445"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1285"
+    "beleg": "src/modules/dokumentation/repository.js:1281"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:987"
+    "beleg": "src/modules/dokumentation/repository.js:983"
    },
    "weiter": [],
    "suite_hors": [],

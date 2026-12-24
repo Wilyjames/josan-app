@@ -353,7 +353,7 @@ function planEintrag(z, q, profil) {
   const [aid, nr] = String(z.ablauf || "").split("#");
   const a = z.ablauf && z.ablauf !== "*" ? ablaufVon(pv, aid) : null;
   const wer = [...an.map((x) => labelVon(q.quellen, x)), ...sonder.filter((x) => x !== "traeger" || !traeger.length).map((x) => SONDER_WORT[x])];
-  const wo = z.ablauf === "*" ? " Gilt für jeden Schritt eines Ablaufs." : a ? ` Gehört zu „${a.name}“, Schritt ${nr}.` : " Gehört zu keinem Ablauf (außerhalb des Leitwerks).";
+  const wo = z.ablauf === "*" ? " Gilt für jeden Schritt eines Ablaufs." : a ? ` Gehört zu „${a.name}“, Schritt ${nr}.` : " Gehört zu keinem Ablauf (außerhalb des Digitalen Zwillings).";
   return {
     art: "signal",
     id: z.typ,

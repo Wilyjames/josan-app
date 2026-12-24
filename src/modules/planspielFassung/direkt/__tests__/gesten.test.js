@@ -42,7 +42,7 @@ describe('planspielFassung · direkt · gesten', () => {
   })
   it('an den Tagesbericht erinnert man im Stand der Tagesberichte, nicht in „Berichte“, auch wenn das Modell dorthin zeigt', () => {
     const Z = form({ id: 'x', art: 'person', gesten: [g('An den Tagesbericht erinnern', zu('berichte')), g('Tagesberichte ansehen', zu('berichte')), g('Personalakte ansehen', zu('bestaetigungen'))] })
-    expect([0, 1, 2].map((j) => ziel(Z, 0, j).slice(0, 2))).toEqual([['/tagesbericht_stand', 'Tagesbericht · Stand'], ['/tagesberichte_team', 'Tagesberichte Team'], ['/bestaetigungen', 'Bestätigungen']])
+    expect([0, 1, 2].map((j) => ziel(Z, 0, j).slice(0, 2))).toEqual([['/tagesbericht_stand', 'Tagesbericht · Stand'], ['/tagesberichte_team', 'Leitwerk'], ['/bestaetigungen', 'Bestätigungen']])
   })
   it('ein Handgriff ohne Adresse, mit einer kaputten oder einer fremden bekommt trotzdem seinen Bildschirm', () => {
     const Z = form({ id: 'bedarf:1', art: 'person', h: 'unterkunft', gesten: [g('Adresse ergänzen'), g('Ganz neuer Handgriff', null), g('Fahrzeug ansehen', '/?ort=%E0%A4%A')] })

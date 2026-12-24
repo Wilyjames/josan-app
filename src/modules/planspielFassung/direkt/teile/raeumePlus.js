@@ -8,27 +8,19 @@ import { schalterAn } from '../../../../lib/schalterKarte.js'
 import { wirtschaftAn } from '../../../planspiel1215/host/wirtschaft1222.js'
 import { villePrognoseAn } from '../../../planspiel1215/host/plan1222/ville-prognose/schalter.js'
 import { villePassationAn } from '../../../planspiel1215/host/plan1222/ville-passation/schalter.js'
-import { schritteRaum, eilRaum, ausgesetztRaum, geldRaum, wirkungRaum, eingetroffenRaum, versprochenRaum, zusammen } from '../form/raeumePlus.js'
+import { schritteRaum, eilRaum, geldRaum, wirkungRaum, eingetroffenRaum, versprochenRaum, zusammen } from '../form/raeumePlus.js'
 const WOCHEN = 8, LEITUNG = new Set(['chefin', 'master'])   // nur für den Satz im leeren Raum ; was gelesen wird, entscheidet der Server
 const leseOder = async (f) => { try { return (await f()) ?? null } catch (e) { console.warn('[planspiel-fassung] raeumePlus', String((e && e.message) || e).slice(0, 120)); return null } }
 
 export const teil = {
-  name: 'raeumePlus', behaelt: true, braucht: ['Q'], gern: ['WIRT', 'STAMM', 'STUNDE', 'AUTO'], liefert: ['PLUS'],
+  name: 'raeumePlus', behaelt: true, braucht: ['Q'], gern: ['WIRT', 'STAMM', 'STUNDE'], liefert: ['PLUS'],
   tabellen: [...magasin(['state:unterkunft', 'state:unterkunft_vertraege', 'state:unterkunft_zahlungen', 'state:unterkunft_zuordnungen', 'state:material', 'state:statistik_befunde', 'state:statistik_entscheidungen', 'state:conf2', 'state:wa', 'state:antraege']),
-    'app_config', 'unterkunft_kv_eintraege', 'statistik_kv_eintraege', 'rest_kv_eintraege', 'bestaetigung_kv_eintraege', 'antraege_kv_eintraege', 'event_log', 'zwilling_autonomie', 'zwilling_regler_verlauf'],
+    'app_config', 'unterkunft_kv_eintraege', 'statistik_kv_eintraege', 'rest_kv_eintraege', 'bestaetigung_kv_eintraege', 'antraege_kv_eintraege', 'event_log'],
   async rechne(K, { an = schalterAn } = {}) {
     const da = (n) => (K.werte.has(n) ? K.werte.get(n) : null), baustellen = (da('STAMM') || {}).baustellen || [], PLUS = {}
     await Promise.all([geld(K, da, baustellen, an, PLUS), rueck(K, da, baustellen, an, PLUS)])
-    const aus = await ausgesetzt(K, da); if (aus.stufen.length) PLUS.zwilling = zusammen(...(PLUS.zwilling ? [PLUS.zwilling] : []), aus)
     return { PLUS }
   },
-}
-
-/** Was nach zwei Fehlern angehalten ist: dieselbe Lesung wie der Teil `autopilot` (nur die Leitung hat sie), dieselbe Regel wie die bisherige Ansicht. */
-async function ausgesetzt(K, da) {
-  const A = da('AUTO'), autonomie = K.Q && K.Q.autonomie; if (!A || !autonomie) return ausgesetztRaum([])
-  const { aufstiegModell, seitAenderung } = await import('../../../planspiel1215/host/plan1222/ville-autopilot/aufstieg.js')
-  return ausgesetztRaum(aufstiegModell(autonomie, { seit: seitAenderung({ regler: K.Q.regler, seit: A.seit }, { jetzt: K.jetzt }) }).ausgesetzt)
 }
 
 async function geld(K, da, baustellen, an, PLUS) {

@@ -1,10 +1,10 @@
-// C 1219d (incident RECETTE, COORD2 11:35Z) — vitest n'imprime aucun cadre d'erreur (ligne ni code) d'un fichier de paie.
+// C 1219d (incident RECETTE, COORD2 11:35Z) — hier : vitest n'imprimait aucun cadre d'erreur d'un fichier de paie ; voir plus bas.
 // Contre-épreuve dans un vitest FILS, sur un arbre factice hors dépôt (mkdtemp) : « lohnordner/zeile.js » lève ; son texte porte
-// un témoin. Filtre posé → le témoin n'apparaît pas ; sans filtre → il apparaît (le banc prouve donc quelque chose).
+// un témoin.
 // Aucun fichier de paie du dépôt n'est ouvert.
 import { describe, it, expect } from "vitest";
 import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import { spawnSync } from "node:child_process";
-import { paieStackFilter, istPaieStreng } from "../../scripts/paie-garde.mjs";
+import { paieStackFilter } from "../../scripts/paie-garde.mjs";
 const WURZEL = process.cwd();
 const ZEUGE = "ZEUGE_C1219D_ZEILE";
 
@@ -22,21 +22,16 @@ function lauf(mitFilter) {
   return `${r.stdout}\n${r.stderr}`;
 }
 
+// 21.12.2026, ordre du Chef (« Retirez-moi cette garde ») : le filtre ne cache plus rien. Ce banc prouve maintenant le contraire d'hier :
+// une erreur dans un fichier de paie montre son fichier, sa ligne et son code, comme toute autre erreur.
 describe("cadres d'erreur de paie", () => {
-  it("① le filtre retire un cadre de paie et garde les autres", () => {
-    expect(paieStackFilter(null, { file: "/x/src/lib/woche.js" })).toBe(false);
-    expect(paieStackFilter(null, { file: "file:///x/src/modules/lohn/a.js" })).toBe(false);
-    expect(paieStackFilter(null, { file: "/x/src/lib/zeit.js" })).toBe(true);
-    expect(istPaieStreng("/tmp/a/lohnordner/zeile.js")).toBe(true);
+  it("① le filtre garde tous les cadres, ceux de la paie aussi", () => {
+    for (const file of ["/x/src/lib/woche.js", "file:///x/src/modules/lohn/a.js", "/x/src/lib/zeit.js"]) expect(paieStackFilter(null, { file })).toBe(true);
   });
-  it("② vite.config.js pose le filtre", () => {
-    expect(fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8")).toMatch(/onStackTrace: paieStackFilter,/);
+  it("② vite.config.js ne pose aucun filtre", () => {
+    expect(fs.readFileSync(path.join(WURZEL, "vite.config.js"), "utf8").split("\n").filter((l) => !l.trim().startsWith("//")).join("\n")).not.toMatch(/onStackTrace/);
   });
-  it("③ contre-épreuve : sans filtre le témoin du fichier de paie factice est imprimé, avec le filtre il ne l'est pas", () => {
-    const ohne = lauf(false); const mit = lauf(true);
-    expect(ohne).toMatch(/1 failed/); expect(mit).toMatch(/1 failed/);
-    expect(ohne).toMatch(/const ZEUGE_C1219D_ZEILE = 1/);
-    expect(mit).not.toMatch(/const ZEUGE_C1219D_ZEILE = 1/);
-    expect(ohne).toMatch(/zeile\.js:\d+:\d+/); expect(mit).not.toMatch(/zeile\.js:\d+:\d+/);   // aucun cadre (fichier:ligne:col) de paie
+  it("③ dans un vrai lancement, avec ou sans l'ancien filtre, l'erreur du fichier de paie factice est imprimée", () => {
+    for (const aus of [lauf(false), lauf(true)]) { expect(aus).toMatch(/1 failed/); expect(aus).toMatch(/const ZEUGE_C1219D_ZEILE = 1/); expect(aus).toMatch(/zeile\.js:\d+:\d+/); }
   }, 120000);
 });

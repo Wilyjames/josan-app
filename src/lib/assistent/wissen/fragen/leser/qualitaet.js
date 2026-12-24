@@ -1,4 +1,4 @@
-// JOSAN · Fragen des Katalogs : QUALITÄT (qm-f1 … qm-f8). Abweichungen: abweichungenAntwort (faktenraum.js) mit seiner Sicht je Profil. Nachweise: die Audit-Mappe (wochenBefunde, ketteFuer).
+// JOSAN · Fragen des Katalogs : QUALITÄT (qm-f1 … qm-f7). Abweichungen: abweichungenAntwort (faktenraum.js) mit seiner Sicht je Profil. Nachweise: die Audit-Mappe (wochenBefunde, ketteFuer).
 // DB-Erklärung: die Matrix von lib/audit/db-anforderungen.js. Ihr Stand ist erklärt, nicht geprüft: die Antwort sagt es.
 import { abweichungenAntwort } from "../../../faktenraum.js";
 import { nkSichtbarFuer, NK_STATUS_WORT, NK_SCHWERE_WORT } from "../../../../audit/nichtkonformitaeten.js";
@@ -27,7 +27,7 @@ const HAUS = { "qm-f1": ["nk_bewertung_offen", "Abweichung ist", "Abweichungen s
 function imHaus(x, id) {
   if (!HAUS[id] || !x.welt.file) return null; const [regel, ein, viele, was] = HAUS[id];
   // Das Gerät kennt nur, was dieses Profil sehen darf (nkLage.js) ; die Lage zeigt dazu, was ein anderer Platz an den Server gemeldet hat. Darum beide Wege, das Größere (jeder Fall einmal).
-  let hier = 0, lage;
+  let hier = 0, lage = 0;
   try { const r = regelkreisLesen(x.drole, [regel], x.welt.file)[regel]; if (r && r.gemessen) hier = r.faelle || 0; } catch { hier = 0; }
   try { lage = entscheidungenFuer(x.drole, x.welt.file).filter((f) => f.regel === regel && !f.nichtGemessen).reduce((n, f) => n + (f.anzahl > 0 ? Math.trunc(f.anzahl) : 1), 0); } catch { lage = 0; }
   const n = Math.max(hier, lage); return n > 0 ? `${zahlWort(n, ein, viele)} ${was}` : null;
@@ -71,15 +71,6 @@ export const QUALITAET = {
       const wann = z ? `${z.wort}: ` : "";
       if (!l.length) return satz(`${wann}Es ist keine Abweichung offen${wo(x)}.`, [], { ziel: ABW });
       return satz(`${wann}${zahlWort(l.length, "Abweichung ist", "Abweichungen sind")} offen${wo(x)}${hoch ? `, ${hoch} davon mit hoher Schwere` : ""}.`, l.map((k) => karte(k, !x.f.baustelle, stehtWarum(x, a, k))), { ziel: ABW });
-    },
-  },
-  "qm-f8": {   // l'origine « Reklamation eines Auftraggebers » du registre
-    titel: "Offene Reklamationen", quelle: "Register der Abweichungen (Reklamation eines Auftraggebers)",
-    leser(x) {
-      const a = register(x); if (!a) return ungelesen("Offene Reklamationen");
-      const R = new Set(liste(x.welt.abweichungen).filter((n) => txt(n.herkunft && typeof n.herkunft === "object" ? n.herkunft.art : n.herkunft) === "reklamation").map((n) => txt(n.id)));
-      const z = x.f.zeit.genannt ? zeitraum(x.f) : null, l = a.offen.filter((k) => R.has(txt(k.id))).filter(passt(x)).filter((k) => !z || inZeit(k.erfasstAm, z)).sort(nachSchwere), wann = z ? `${z.wort}: ` : "", grenze = "Gezählt ist, was im Register als Reklamation eines Auftraggebers eingetragen ist.";
-      return satz(l.length ? `${wann}${zahlWort(l.length, "Reklamation ist", "Reklamationen sind")} offen${wo(x)}.` : `${wann}Es ist keine Reklamation offen${wo(x)}.`, l.map((k) => karte(k, !x.f.baustelle, stehtWarum(x, a, k))), { ziel: ABW, grenze });
     },
   },
   "qm-f2": {
@@ -159,4 +150,4 @@ export const QUALITAET = {
     },
   },
 };
-for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4", "qm-f8"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }
+for (const id of ["qm-f1", "qm-f2", "qm-f3", "qm-f4"]) { const L = QUALITAET[id], lesen = L.leser; L.leser = (x) => eigene(x, lesen.call(L, x), id); }

@@ -167,17 +167,17 @@
    ]
   },
   "src/modules/gemeinsam/ZentraleBand.jsx": {
-   "lignes": 103,
+   "lignes": 104,
    "tranches": [
     [
      1,
      64,
-     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Bande de Zentrale : imports (zentralen.js, enteteModell, ueberlauf, hfTexteMelden), sigles KURZ, zumAbschnitt (défilement dans Mein Konto), ramenen/zeigeAktiv : mesure après peinture (rAF+setTimeout) et à resize ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      65,
-     103,
-     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     104,
+     "Composant : hfTexteMelden(view) à chaque rendu (réécriture DOM sous clé hotfix:texte_1214), bande modèle sous ui:entete_modell_1123/entete_alle_1123, glieder cliquables → go(view) (navigation, droits de go), onglets Team ; aucune écriture persistante. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -477,22 +477,22 @@
    ]
   },
   "src/modules/gemeinsam/zentralen.js": {
-   "lignes": 358,
+   "lignes": 366,
    "tranches": [
     [
      1,
      190,
-     "Table ZENTRALEN : chaque Ressort, son profil propriétaire (eigner) et ses écrans (glieder) — kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, planung, protokoll, material, lohn (seulement les vues, rien lu de la paie), statistik, koordination, kommunikation, qualitaet, projekt, assistenz, leistungsnachweise, system, team, personal ; aucune écriture."
+     "Table ZENTRALEN : chaque Ressort, son profil propriétaire (eigner) et ses écrans (glieder) — kraftstoff, fuhrpark, unterkunft, fahrgemeinschaft, planung, protokoll, material, lohn (seulement les vues, rien lu de la paie), statistik, koordination, kommunikation, qualitaet, projekt, assistenz, leistungsnachweise, system, team, personal ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      191,
-     290,
-     "Mémo par contenu du NAV (WeakMap + Map bornée 2000), renommage sous nav:ordnung_premium_1214, zentraleVon (Haupt/Ersatz selon la vue du profil), navPremium, menueWorte/menueIkonen, zentraleSicht (onglets Team), EIGENER_KOPF, zentraleBand ; droits = NAV filtré, aucune écriture."
+     294,
+     "Mémo par contenu du NAV (WeakMap + Map bornée 2000), renommage sous nav:ordnung_premium_1214, zentraleVon (Haupt/Ersatz selon la vue du profil), navPremium, menueWorte/menueIkonen, zentraleSicht (onglets Team), EIGENER_KOPF, zentraleBand ; droits = NAV filtré, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     291,
-     358,
-     "zentraleZiel (clic vers le premier écran qui porte un compte), gruppeSichtbareAnsichten, menueZentrale, KONTO_ABSCHNITTE et kontoBand (sections de Mein Konto) ; aucune écriture."
+     295,
+     366,
+     "zentraleZiel (clic vers le premier écran qui porte un compte), gruppeSichtbareAnsichten, menueZentrale, KONTO_ABSCHNITTE et kontoBand (sections de Mein Konto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

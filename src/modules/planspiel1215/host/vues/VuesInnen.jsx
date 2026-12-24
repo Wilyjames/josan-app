@@ -45,7 +45,7 @@ export function PlanspielAusnahmen({ daten = null, drole = null, heute = "", onG
   const a = useMemo(() => ausnahmenFiltern(lesen), [lesen]);
   return (
     <details style={RAHMEN} data-anker="planspiel-1215.vues.ausnahmen" onToggle={(e) => setOffen(e.currentTarget.open)}>
-      <summary style={KOPF}>{tt("Leitwerk · Ausnahmen")}</summary>
+      <summary style={KOPF}>{tt("Digitaler Zwilling · Ausnahmen")}</summary>
       <p style={SATZ}>{tt("Die Stadt zeigt nur, was von der Norm abweicht: Abweichungen, Verspätungen, offene Signale. Das Rote zuerst.")}</p>
       <Stadt offen={offen} profil={drole} blick="ausnahmen" />
       {a.zeigen.length ? (
@@ -71,7 +71,7 @@ export function PlanspielEinstellen({ daten = null, profil = null, zuTab = null,
   const s = useMemo(() => stellschraubenFiltern(lesen, { profil, serverDarf: !!(daten && daten.darf_regeln === true) }), [lesen, profil, daten]);
   return (
     <section style={RAHMEN} data-anker="planspiel-1215.vues.einstellen">
-      <h3 style={{ ...KOPF, margin: 0, cursor: "default" }}>{tt("Leitwerk · Einstellen")}</h3>
+      <h3 style={{ ...KOPF, margin: 0, cursor: "default" }}>{tt("Digitaler Zwilling · Einstellen")}</h3>
       <p style={SATZ}>{tt("Jede Stellschraube auf ihrem Platz in der Stadt. Einstellen geht über den Knopf, den es schon gibt — mit denselben Rechten und demselben Verlauf.")}</p>
       <Stadt offen profil={profil} blick="einstellen" />
       {s.schrauben.length ? (

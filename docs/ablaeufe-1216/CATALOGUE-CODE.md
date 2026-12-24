@@ -17,10 +17,10 @@
 
 | | nombre |
 |---|---|
-| fichiers lus | 6307 |
-| fonctions qui écrivent | 752 |
+| fichiers lus | 6311 |
+| fonctions qui écrivent | 753 |
 | gestes (atteints par un écran) = Schritte | 454 |
-| tâches du système (aucun écran) | 298 |
+| tâches du système (aucun écran) | 299 |
 | gestes couverts par un Ablauf | 454 / 454 = 100 % |
 | Abläufe | 135 |
 | Schritte en titre seul (paie) | 1 |
@@ -184,7 +184,7 @@
 
 | Ablauf | Schritt | geste (fichier:ligne) | écran | profil | peut aussi | droit |
 |---|---|---|---|---|---|---|
-|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:969` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
+|  dokumentation Repository Roh | 1. Regeln Speichern | `src/modules/dokumentation/repository.js:965` | `src/modules/dokumentation/components/DokumentationBereich.jsx:242` | jedes | — | dokumentation (module, `src/lib/roles.js:1504`) |
 
 ## Module durchfuehrung
 

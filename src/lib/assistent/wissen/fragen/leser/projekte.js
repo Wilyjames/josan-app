@@ -1,4 +1,4 @@
-// JOSAN · Fragen des Katalogs : PROJEKTE (pro-f1 … pro-f9). pro-f1 und pro-f2 rechnen mit der Machbarkeit (lib/zwilling/machbarkeit.js), pro-f3 mit der Stundenrechnung des Projekts
+// JOSAN · Fragen des Katalogs : PROJEKTE (pro-f1 … pro-f6). pro-f1 und pro-f2 rechnen mit der Machbarkeit (lib/zwilling/machbarkeit.js), pro-f3 mit der Stundenrechnung des Projekts
 // (projektIstGemerkt, stundenStand), pro-f4 mit nachtragUebersicht, pro-f5 mit den Ketten (ketteKompass.js). Josan prüft und sagt, was fehlt: annehmen tut ein Mensch.
 import { machbarkeit, auftragNaechte, ZEILEN_STAND } from "../../../../zwilling/machbarkeit.js";
 import { gehoertZuProjekt, projektIstGemerkt } from "../../../../../modules/projekte/logic.js";
@@ -11,8 +11,7 @@ import { funktionsCode, funktionsLabel } from "../../../../funktionen.js";
 import { DROLE_LABEL } from "../../../../roles.js";
 import { weekEinsaetze } from "../../../../woche.js";
 import { teile } from "../erkennen.js";
-import { isoDay, dayDate } from "../../../../dates.js";
-import { satz, zahlWort, zeitraum, schichtenIn, plusTage, istOrt, datum, tagVon, txt, liste, einmal, zahl, rueckfrage, spanne } from "../werkzeug.js";
+import { satz, zahlWort, schichtenIn, plusTage, istOrt, datum, tagVon, txt, liste, einmal, zahl, rueckfrage, spanne } from "../werkzeug.js";
 
 const PROJEKTE_ZIEL = { view: "projekte" };
 const klein = (s) => txt(s).toLowerCase();
@@ -179,47 +178,6 @@ export const PROJEKTE = {
       const l = P.filter((p) => am(p) && am(p) >= x.heute).sort((a, b) => am(a).localeCompare(am(b))), ohne = P.filter((p) => !am(p)).length;
       return satz(l.length ? `Als Nächstes ${start ? "beginnt" : "endet"} ${projektName(l[0])} am ${datum(am(l[0]))}${rest(am(l[0]))}.` : `Kein Projekt ${start ? "beginnt" : "endet"} ab heute.`, l.map((p) => ({ text: wortVon(p), ziel: PROJEKTE_ZIEL })),
         { ziel: PROJEKTE_ZIEL, ...(ohne ? { grenze: `Bei ${zahlWort(ohne, "Projekt", "Projekten")} ist kein ${start ? "Beginn" : "Ende"} eingetragen.` } : {}) });
-    },
-  },
-  "pro-f7": {   // un Auftrag = une A-Nummer du plan ; sans A-Nummer, la Baustelle compte pour un
-    titel: "Aufträge je Kunde", quelle: "Wochenplan (A-Nummern der Schichten)", braucht: ["plan"],
-    leser(x) {
-      const tage = x.weeks.filter((w) => w && w.monday).map((w) => isoDay(dayDate(w.monday, 0))).sort(), MONAT = { view: "monat" };
-      if (!tage.length) return satz("Es gibt noch keinen Wochenplan.", [], { ziel: MONAT });
-      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: tage[0], bis: plusTage(tage[tage.length - 1], 6), wort: `Im Wochenplan vom ${datum(tage[0])} bis ${datum(plusTage(tage[tage.length - 1], 6))}` };
-      const je = new Map(); let ohne = 0;
-      for (const e of schichtenIn(x, z)) {
-        const k = txt(e.kunde); if (!k) { ohne += 1; continue; }
-        if (!je.has(klein(k))) je.set(klein(k), { name: k, a: new Set(), n: 0 }); const g = je.get(klein(k)); g.n += 1; g.a.add(klein(e.anr) || `ort:${klein(e.baustelle)}`);
-      }
-      // Der Kunde beim Namen : aus der Frage, sonst der ganze Name im Satz (der längste zuerst).
-      const s = ` ${teile(x.f.text).join(" ")} `, name = txt(x.f.kunde) || ([...je.values()].map((g) => g.name).filter((n) => s.includes(` ${teile(n).join(" ")} `)).sort((a, b) => b.length - a.length)[0] || "");
-      const l = [...je.values()].filter((g) => !name || klein(g.name) === klein(name)).sort((a, b) => b.a.size - a.a.size || b.n - a.n || a.name.localeCompare(b.name)), auf = (g) => zahlWort(g.a.size, "Auftrag", "Aufträge");
-      const grenze = `Gezählt sind die A-Nummern mit Schichten im Wochenplan.${ohne ? ` ${zahlWort(ohne, "Schicht hat", "Schichten haben")} keinen Kunden und zählen nicht mit.` : ""}`;
-      if (!l.length) return satz(`${z.wort}: ${name ? `Für ${name} ist keine Schicht` : "Es ist keine Schicht mit Kunde"} geplant.`, [], { ziel: MONAT, grenze });
-      if (name) return satz(`${z.wort}: ${l[0].name} hat ${auf(l[0])}.`, [{ text: `${zahlWort(l[0].n, "Schicht", "Schichten")}`, ziel: MONAT }], { ziel: MONAT, grenze });
-      const vorn = l.filter((g) => g.a.size === l[0].a.size);
-      return satz(vorn.length === 1 ? `${z.wort}: ${l[0].name} hat die meisten Aufträge, ${l[0].a.size} von ${new Set(l.flatMap((g) => [...g.a].map((a) => `${g.name}|${a}`))).size}.` : `${z.wort}: ${`${vorn.slice(0, -1).map((g) => g.name).join(", ")} und ${vorn[vorn.length - 1].name}`} haben gleich viele Aufträge, je ${l[0].a.size}.`,
-        l.map((g) => ({ text: `${g.name}: ${auf(g)}, ${zahlWort(g.n, "Schicht", "Schichten")}`, ziel: MONAT })), { ziel: MONAT, grenze });
-    },
-  },
-  "pro-f8": {   // l'app ne tient pas d'offres : ce qui attend le client, ce sont les Nachträge eingereicht ; dit tel quel
-    titel: "Offene Angebote", quelle: "Projekte (eingereichte Nachträge)", ansicht: "projekte", braucht: ["projekteListe"],
-    leser(x) {
-      const KEIN = "Angebote für neue Aufträge führt die App nicht.";
-      if (!x.q.projekteListe.nachtraege) return { gemessen: false, kopf: "Eingereichte Nachträge: nicht gelesen.", zeilen: [], ziel: PROJEKTE_ZIEL, grenze: `Das ist keine Null. ${KEIN}` };
-      const je = new Map(lebend(x.q.projekteListe.projekte).map((p) => [p.id, p])), l = x.q.projekteListe.nachtraege.filter((n) => n.status === "eingereicht" && !n.geloescht && (!wasGefragt(x) || (je.get(n.projektId) && projektPasst(x, je.get(n.projektId)))));
-      const name = (n) => `${txt(n.betreff) || txt(n.nr) || "Nachtrag"}${je.get(n.projektId) ? ` (${projektName(je.get(n.projektId))})` : ""}`;
-      return satz(`${KEIN} ${l.length ? `${zahlWort(l.length, "Nachtrag wartet", "Nachträge warten")} auf die Antwort des Kunden.` : "Auch kein Nachtrag wartet auf den Kunden."}`, l.map((n) => ({ text: name(n), ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL });
-    },
-  },
-  "pro-f9": {   // une demande = une Machbarkeit enregistrée au projet et pas encore tranchée
-    titel: "Neue Projektanfragen", quelle: "Projekte (gespeicherte Machbarkeitsprüfungen)", ansicht: "projekte", braucht: ["projekteListe"],
-    leser(x) {
-      const l = lebend(x.q.projekteListe.projekte).filter((p) => !wasGefragt(x) || projektPasst(x, p)).map((p) => ({ p, v: liste(p.varianten).filter((v) => v.status === "erfasst").sort((a, b) => txt(b.erfasstAm).localeCompare(txt(a.erfasstAm))), ja: liste(p.varianten).some((v) => v.status === "angenommen") })).filter((k) => k.v.length && !k.ja)
-        .sort((a, b) => txt(b.v[0].erfasstAm).localeCompare(txt(a.v[0].erfasstAm)));
-      return satz(l.length ? `${zahlWort(l.length, "Projektanfrage wartet", "Projektanfragen warten")} auf eine Entscheidung.` : "Keine Projektanfrage wartet auf eine Entscheidung.",
-        l.map(({ p, v }) => ({ text: `${projektName(p)}${txt(p.kunde) ? `, ${txt(p.kunde)}` : ""}${v[0].erfasstAm ? `: geprüft am ${datum(tagVon(v[0].erfasstAm))}` : ""}`, ziel: PROJEKTE_ZIEL })), { ziel: PROJEKTE_ZIEL, grenze: "Gezählt sind Anfragen, die im Projekt mit « Machbarkeit prüfen » gespeichert sind. Post und E-Mails liest Josan dafür nicht." });
     },
   },
 };

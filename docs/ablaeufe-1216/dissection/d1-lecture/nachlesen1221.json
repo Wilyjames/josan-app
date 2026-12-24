@@ -537,12 +537,12 @@
    ]
   },
   "src/modules/koordination/wiederkehrMelden1223.js": {
-   "lignes": 80,
+   "lignes": 96,
    "tranches": [
     [
      1,
-     80,
-     "Neu, gelesen 23.12 : koordination:wiederkehr_melden_1223 (AUS : aucun appel) : après la première geste, et la file lue, dit à la porte faktenGesehen les sortes de problèmes du jour, une fois par jour et par chargement ; un fait médical n'y entre pas ; un échec se réessaie. L'écriture est celle de la porte."
+     96,
+     "Neuf, lu en entier le 24.12 : clé koordination:wiederkehr_melden_1223 (AUS : aucun appel) : après la première geste, dit à la porte faktenGesehen tout ce que le digest montre et ce qu'il n'a pas lu, une fois par état et par jour ; un échec se réessaie."
     ]
    ]
   },
@@ -623,6 +623,16 @@
      1,
      8,
      "Neuf, lu en entier le 24.12 : dit si state:anwesen n'est pas lu après le début de la Schicht ; praesenzNeuLesen relit ; aucune écriture."
+    ]
+   ]
+  },
+  "src/modules/koordination/wiederkehrSammel.js": {
+   "lignes": 59,
+   "tranches": [
+    [
+     1,
+     59,
+     "Neuf, lu en entier le 24.12 : calcul pur : une seule Aufgabe pour tout ce qui revient, au plus une neuve par jour ; elle change et se ferme d'après ce qui est vu ; ce qui n'est pas lu n'est jamais tenu pour réglé ; aucune écriture ici."
     ]
    ]
   }

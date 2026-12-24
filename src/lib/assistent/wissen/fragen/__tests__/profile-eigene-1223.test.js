@@ -45,7 +45,7 @@ describe("Lohn", () => {
     const e = frag("lohn", "Wie viele Stunden hat Max Muster diese Woche?"); expect(e.antwort.kopf).toBe("KW 51 (14.12.2026 bis 20.12.2026): Max Muster ist für 37,5 h geplant, in 5 Schichten.");
     expect(e.antwort.grenze).toContain("Geplant, ohne Pause"); expect(frag("lohn", "Wie viele Stunden ist eine Person geplant?").antwort.rueckfrage).toBe(true);
   });
-  it("was jemand verdient: nur mit dem Recht des Lohn-Monats (Ordre du Chef, 23.12., 22:43)", () => { expect(frag("lohn", "Was verdient Max Muster?").frageStand.id).toBe("lohn-f14"); for (const p of ["verwaltung", "fuhrpark", "einsatzleiter"]) { const e = frag(p, "Wie hoch ist der Lohn von Max Muster?"); expect(e.refus.code, p).toBe("kein_recht"); expect(JSON.stringify(e)).not.toContain("1.750"); } });
+  it("was jemand verdient, sagt Josan nie", () => { const e = frag("lohn", "Was verdient Max Muster?"); expect(e.antwort.kopf).toBe("Was eine Person verdient, sage ich nicht."); expect(text(e)).not.toMatch(/€|\d/); expect(frag("fuhrpark", "Wie hoch ist der Lohn von Max Muster?").refus.code).toBe("kein_recht"); });
 });
 
 describe("Fuhrpark", () => {

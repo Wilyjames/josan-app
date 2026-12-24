@@ -1,13 +1,8 @@
 // JOSAN · sources des questions LOHN (S1-FRAGEN) : ce que la clôture lit pour compter ses points ouverts. Lecture seule.
-// `lohnPruefung` et `lohnExporte` : AUCUNE paie. `lohnGeld` (ordre du Chef, 23.12.2026, 22:43) : les montants du Lohn-Monat, seulement pour un profil qui a cet écran. Jamais un taux.
-// Lecture de la clôture : Un cas de Klärung n'apporte que son numéro, sa personne et son mois, jamais son texte.
+// AUCUNE paie : ni Lohn, ni taux, ni photo de clôture. Un cas de Klärung n'apporte que son numéro, sa personne et son mois, jamais son texte.
 import { leseFehlerFuer } from "../../../../lib/leseFehler.js";
 import { frischGelesen } from "../../../../lib/storage.js";
 import { kv } from "./grund.js";
-
-import { ansichtenVon } from "../../../../lib/roles.js";
-import { darfLohnGeld } from "../../../../lib/assistent/wissen/fragen/leser/lohnGeld.js";
-import { lohnGeldMonate } from "../../../../lib/assistent/wissen/fragen/index.js";
 
 const O = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : null);
 
@@ -24,23 +19,5 @@ export const QUELLEN = {
       abschluss: Object.fromEntries(Object.entries(monate).map(([m, a]) => [m, { status: (a && a.status) || "", geschlossenAm: (a && a.geschlossenAm) || "", erzwungen: !!(a && a.erzwungen) }])),
       konstatPflicht: schalterAn(KONSTAT_PFLICHT_SCHALTER) === true, lnNachBox: lnVorbereitetNurAufWunsch() === true,
     };
-  },
-  /** Le dépôt des fichiers de paie : quel fichier, quel mois, quand. Ni contenu, ni montant, ni empreinte. */
-  async lohnExporte() {
-    const { lohnExportRepository, LOHNEXPORT_KEY, exportKanalVon } = await import("../../../dateien/lohnexport.js");
-    const l = await lohnExportRepository.liste();
-    if (!Array.isArray(l) || leseFehlerFuer(LOHNEXPORT_KEY) || !frischGelesen(LOHNEXPORT_KEY)) return null;
-    return l.filter((e) => e.status !== "archiviert").map((e) => ({ typ: e.typ || "", monat: e.monat || "", mitarbeiter: e.mitarbeiter || "", personen: e.personen ?? null, ohneFreigabe: e.ohneFreigabe ?? null, kanal: exportKanalVon(e), ts: e.ts || "" }));
-  },
-  /** Deux mois du Lohn-Monat, calculés par le livre Lohn (la recette de l'écran, retenues comprises). Une lecture tombée : null, jamais un montant à moitié. */
-  async lohnGeld(ctx, f) {
-    const drole = ctx && ctx.drole; if (!ansichtenVon(drole).includes("lohnmonat") || !darfLohnGeld(drole)) return null;
-    const [{ lohnBuchLesen }, { istFreigegeben, LOHN_FREIGABE_KEY }, { lohnZeileFreigabeId }, { LOHN_MONAT_LAGER }, { LOHN_QUELLEN }, { planZeitraumUngelesen, planWochenFehlen }] = await Promise.all([import("../../../dokumentation/repository.js"), import("../../../lohn/repository.js"), import("../../../lohn/lohnGruppeMaId.js"), import("../../../lohn/lohnMonatRezept.js"), import("../../../lohn/abzugSperre.js"), import("../../../../lib/planUngelesen.js")]);
-    const { mk, vor } = lohnGeldMonate(f), B = await lohnBuchLesen(vor, mk);
-    if (!B || !B.monate || !B.monate[mk] || leseFehlerFuer([...LOHN_QUELLEN, "state:lohnkonfig", "state:verwaltung", LOHN_FREIGABE_KEY, ...Object.values(LOHN_MONAT_LAGER)]) || planZeitraumUngelesen([], `${vor}-01`, `${mk}-28`)) return null;
-    const FELDER = ["count", "netMin", "grund", "zuschlagSum", "katBetrag", "mindest", "azkAuszahlung", "ausgleich", "vma", "brutto", "abzuege", "auszahlung", "rundung", "ohneSatz"];
-    const monat = (m) => { const r = B.monate[m]; if (!r) return null; const zahlen = (A) => Object.fromEntries(FELDER.map((k) => [k, +(A && A[k]) || 0]));
-      return { zeilen: (r.rows || []).map((A) => ({ name: A.name || "", maId: String(A.maId || ""), ...zahlen(A), frei: istFreigegeben(B.freigaben, m, lohnZeileFreigabeId(B.sd, A.name, A), A) })), summe: zahlen(r.summe), nichtGelesen: r.abzuegeNichtGelesen || [] }; };
-    return { mk, vor, jetzt: monat(mk), davor: monat(vor), frueherFehlt: planWochenFehlen([]) };
   },
 };

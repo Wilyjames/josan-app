@@ -1,5 +1,4 @@
 // Teile `wirtschaft`, `autopilot`, `motorstand` (m6.js) et `motorwerte` (m8.js) : la forme, ce qui n'est pas lu, et l'interdit d'écrire.
-import { schalterLeserSetzen } from '../../../../lib/schalterKarte.js'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { teilFehler } from '../lauf.js'
 import { kontextNeu } from '../kontext.js'
@@ -21,11 +20,8 @@ describe('planspielFassung · direkt · Motorteile', () => {
     expect((await wirtschaft.rechne(mit({}, 'einsatzleiter'))).WIRT.o.kosten).toBe(false)
     wirt.fn = async () => { throw new Error('weg') }; const r = await wirtschaft.rechne(mit({})); expect(r.WIRT).toBeNull(); expect(r.WM.wirtschaftBild).toBeTypeOf('function')
   })
-  it('autopilot: ein Lesefehler ist null, kein leeres Ergebnis ; ist das Aussetzen aus, wird danach nicht gefragt', async () => {
-    try {
-      schalterLeserSetzen(() => ({ 'zwilling:aussetzen_1222': 'an' })); expect((await autopilot.rechne(mit({ Q: {} }))).AUTO).toEqual({ faelle: null, regler: null, seite: null, seit: null })
-      schalterLeserSetzen(() => ({})); expect((await autopilot.rechne(mit({ Q: {} }))).AUTO).toEqual({ faelle: null, regler: null, seite: null, seit: { fehlt: true } })
-    } finally { schalterLeserSetzen(null) }
+  it('autopilot: ein Lesefehler ist null, kein leeres Ergebnis', async () => {
+    expect((await autopilot.rechne(mit({ Q: {} }))).AUTO).toEqual({ faelle: null, regler: null, seite: null, seit: null })
   })
   it('motorstand: liest nie über die Funktion, die Meldungen als gehört ablegt; nicht geladen heißt nicht gelesen', async () => {
     const r = await motorstand.rechne(mit({ Q: {} })); expect(rufe).not.toContain('zwilling_fakten_lesen'); expect(r.MOTL.stand).toBeNull(); expect(r.MOTM.stoerungen.gelesen).toBe(false); expect(r.MOTM.jetzt).toBe(jetzt)

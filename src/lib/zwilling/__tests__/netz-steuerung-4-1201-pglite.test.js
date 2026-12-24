@@ -190,7 +190,7 @@ describe("NETZ · netz-steuerung-4 — Steuerung (003400)", () => {
       from pg_class c where c.oid = 'public.netz_steuerung_freigaben'::regclass`);
     expect(t).toEqual({ rls: true, pol: 0, ins: false, anon: false });
     expect(await eins("select count(*)::int n, count(*) filter (where verbraucht_am is null)::int offen from public.netz_steuerung_freigaben")).toEqual({ n: 2, offen: 0 });   // (2) : une ligne, une valeur
-    expect((await eins("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname like 'netz\\_motor\\_%'")).n).toBe(28);
+    expect((await eins("select count(*)::int n from pg_proc p join pg_namespace s on s.oid = p.pronamespace where s.nspname = 'public' and p.proname like 'netz\\_motor\\_%' and p.proname <> 'netz_motor_empfaenger_basis'")).n).toBe(28);   // 24.12 (A5) : la 29e, netz_motor_empfaenger_basis, est le corps d'hier renommé par 20261223141000
     expect(await eins("select stufe from public.netz_motor_stufen where element = 'arbeitsunfall#2'")).toBeUndefined();
   });
 

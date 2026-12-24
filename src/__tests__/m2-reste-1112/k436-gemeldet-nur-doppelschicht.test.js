@@ -94,6 +94,7 @@ const ERLAUBT = {
   //  Entrée du 15.11 (ee0ba7a072, GF-21 K23.7) : faktenVerlauf.js:49 lit `alt.gemeldet`,
   //  la LISTE DATÉE des signalements d'un fait (tableau de dates, l.41) — rien de la cellule du plan.
   "src/modules/koordination/faktenVerlauf.js": [1, AUTRE_SENS + " (GF-21 ee0ba7a072 : dates des signalements d'un fait)"],
+  "src/modules/koordination/wiederkehrSammel.js": [1, AUTRE_SENS + " (K7 24.12 : les mêmes dates de faktenVerlauf.js, pour une seule Aufgabe)"],
   "src/modules/ln/components/LnwVorbereitung.jsx": [2, AUTRE_SENS],
   "src/modules/maDesign2/stunden/Stunden.jsx": [1, AUTRE_SENS],
   "src/modules/material/nichterhalten.js": [1, AUTRE_SENS],
