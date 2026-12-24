@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 91 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 94 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["gelerntFragt, gelerntAntwort, GELERNT_WARTET } from \"../../gedaechtnisEins1224/wily.js\"; import { GelerntHost } from \"../../gedaechtnisEins1224/GelerntHost.jsx\";   // ZWILLING-SMART-4 24.12 : « Das habe ich gelernt » sous les réponses (clé zwilling:ein_gedaechtnis_1224)\nimport { bueroBefehl, bueroLesen, mitBueroTueren, planFrage } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
@@ -19,7 +19,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ""]),
   Object.freeze(["teileOrdre, teileOrdnen } from \"../korrektur1224.js\"; import { mitTelefon } from \"../telefonLink.jsx\"; import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from \"../../../lib/assistent/lesart.js\"; import AntwortPremium from \"../antwortPremium/AntwortPremium.jsx\"; import { mitwachsen, unterwegs, orteAnTagen, kurzGesagt, fragtZurueck, ergebnisGesagt, fertigGelesen } from \"../unterwegs.js\"; import { weltMitPlan, zwillingFragt, warumSache, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from \"../../planspielFassung/josan/kopf.js\"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */",
     "gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from \"../../../lib/assistent/lesart.js\"; import AntwortPremium from \"../antwortPremium/AntwortPremium.jsx\";"]),
-  Object.freeze(["Erlaubt, dikatErlauben,\n  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, vorlesenVorbereiten, wilyStimmeLaden, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from \"../stimme.js\";\nimport { diktierenWahl, dikatVerfuegbarWahl, aufGeraet } from \"../stimmeGeraet",
+  Object.freeze(["Erlaubt, dikatErlauben,\n  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, vorlesenVorbereiten, wilyStimmeLaden, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from \"../stimme.js\";\nimport { diktierenWahl, dikatVerfuegbarWahl, aufGeraet, zweitLaden } from \"../stimmeGeraet",
     "Verfuegbar, dikatErlaubt, dikatErlauben, diktieren,\n  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND, diktatGrund, diktatCode, plattformVon } from \"../stimme"]),
   Object.freeze(["  stimme_frau: \"Auf diesem Gerät gibt es keine Männerstimme. Wily liest mit der Stimme des Geräts.\",   // 24.12. : nie eine Frauenstimme im Stillen (josan:wily_stimme_1224)\n",
     ""]),
@@ -57,7 +57,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "0 = weltJetzt(); const e = frageStellen(q, kontext, w0);   //"]),
   Object.freeze([", [laedt, setLaedt] = useState(null), [ladeMb, setLadeMb] = useState(0);   // `laedt` : 0..1, solange die Sprache beim ersten Mal geladen wird (nie im Feld : dort wäre es eine Frage)",
     ";"]),
-  Object.freeze(["  const [stimmeLaden, setStimmeLaden] = useState(null);   // 24.12. : { mb, anteil } — die Stimme von Wily wird ANGEBOTEN (nicht im WLAN), nie still geladen\n  const stimmeHolen = () => { setStimmeLaden((x) => (x ? { ...x, anteil: 0 } : x)); wilyStimmeLaden({ onFortschritt: (a) => setStimmeLaden((x) => (x ? { ...x, anteil: Number(a) || 0 } : x)) }).then((ok) => setStimmeLaden(ok ? null : (x) => (x ? { mb: x.mb, anteil: null, fehler: true } : x))); };\n",
+  Object.freeze(["  const [stimmeLaden, setStimmeLaden] = useState(null);   // 24.12. : { mb, anteil } — die Stimme von Wily wird ANGEBOTEN (nicht im WLAN), nie still geladen\n  const [genauer, setGenauer] = useState(false);   // 24.12. : der zweite Hörer hört einen langen Satz nach (josan:stimme_zweit_1224)\n  const [zweitFehlt, setZweitFehlt] = useState(null);   // { mb, anteil } — das genaue Hören wird ANGEBOTEN, nie still geladen\n  const zweitHolen = () => { setZweitFehlt((x) => (x ? { ...x, anteil: 0, fehler: false } : x)); zweitLaden({ onFortschritt: (a) => setZweitFehlt((x) => (x ? { ...x, anteil: Number(a) || 0 } : x)) }).then((ok) => setZweitFehlt(ok ? null : (x) => (x ? { mb: x.mb, anteil: null, fehler: true } : x))); };\n  const stimmeHolen = () => { setStimmeLaden((x) => (x ? { ...x, anteil: 0 } : x)); wilyStimmeLaden({ onFortschritt: (a) => setStimmeLaden((x) => (x ? { ...x, anteil: Number(a) || 0 } : x)) }).then((ok) => setStimmeLaden(ok ? null : (x) => (x ? { mb: x.mb, anteil: null, fehler: true } : x))); };\n",
     ""]),
   Object.freeze(["Eigen, setReiterEigen] = useState(\"gespraech\"), reiter = reiterWirt == null ? reiterEigen : reiterWirt, setReiter = (id) => { setReiterEigen(id); if (typeof onReiter === \"function\") onReiter(id); };   // ein Reiter des Wirts, den es hier nicht gibt (« start ») : nur das Feld",
     ", setReiter] = useState(\"gespraech\");"]),
@@ -115,10 +115,12 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ""]),
   Object.freeze(["Wahl({   // 24.12. : unter josan:stimme_geraet_1224 der Motor auf dem Gerät ; AUS = diktieren, wie vorher",
     "({"]),
-  Object.freeze(["Zustand: (z, mehr) => { setLaedt(z === \"laedt\" ? (mehr && mehr.anteil) || 0 : z === \"denkt\" ? 0 : null); if (mehr && mehr.mb) setLadeMb(mehr.mb); },\n      onText: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2, { gesprochen: kontoHandelnAn() }",
-    "Text: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2"]),
-  Object.freeze(["   setHoert(false); setLaedt(null); ",
-    "   setHoert(false); "]),
+  Object.freeze(["Zustand: (z, mehr) => { setLaedt(z === \"laedt\" ? (mehr && mehr.anteil) || 0 : z === \"denkt\" ? 0 : null); if (z === \"laedt\" && mehr && mehr.mb) setLadeMb(mehr.mb);\n        if (z === \"genauer\") { setHoert(false); setGenauer(true); if (mehr && mehr.text) setText(mehr.text); } else if (z === \"zweit_fehlt\") setZweitFehlt((x) => x || { mb: (mehr && mehr.mb) || 280, anteil: null }); },\n      onText: (t2, endgueltig) => { setText(t2); if (endgueltig) { setGenauer(false); stellen(t2, { gesprochen: kontoHandelnAn() }); }",
+    "Text: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2);"]),
+  Object.freeze(["setLaedt(null); setGenauer(false); ",
+    ""]),
+  Object.freeze(["  //  Wer nicht auf den zweiten Hörer warten will, fragt sofort mit dem Text im Feld : das Nachhören wird verworfen (nie zwei Fragen).\n  const jetztFragen = () => { if (genauer) { const d = diktat.current; if (d && d.verwerfen) d.verwerfen(); setGenauer(false); } stellen(); };\n",
+    ""]),
   Object.freeze(["relaisMitAnsicht(ansicht, ",
     ""]),
   Object.freeze(["h: zustaendigkeit }))",
@@ -181,6 +183,10 @@ export const ASSISTENT_FRAGE = Object.freeze([
     ""]),
   Object.freeze(["{\"ja-eingabe\" + klasse(\"eingabe\")}><JosanHoert an={hoert} laedt={laedt} mb={ladeMb} text={text} frage={viel || !letzte ? null : letzte.id} />\n        <input id=\"assistent-eingabe\" className=\"inp ja-inp\" data-anker=\"assistent.eingabe\" onFocus={() => zwillingWaermen(kontext)}\n          value={text} placeholder={laedt != null ? ladeWort(laedt) : hoert ? tt(\"Ich höre zu …\") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}\n          aria-label={tt(\"Frage an Wily",
     "\"ja-eingabe\">\n        <input id=\"assistent-eingabe\" className=\"inp ja-inp\" data-anker=\"assistent.eingabe\"\n          value={text} placeholder={hoert ? tt(\"Ich höre zu …\") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}\n          aria-label={tt(\"Frage an Josan"]),
-  Object.freeze(["      {stimmeLaden ? (\n        <p className=\"ja-hinweis\" data-anker=\"assistent.stimme-laden\" role=\"status\">\n          {stimmeLaden.anteil == null\n            ? <><button type=\"button\" className=\"ja-btn\" data-anker=\"assistent.stimme-laden-knopf\" onClick={stimmeHolen}>{tt(\"Wilys Stimme laden\")}, {stimmeLaden.mb} MB, {tt(\"einmal\")}</button>{stimmeLaden.fehler ? <span> {tt(\"Das Laden hat nicht geklappt.\")}</span> : null}</>\n            : <span>{tt(\"Wilys Stimme wird geladen\")} … {Math.round(stimmeLaden.anteil * 100)} %</span>}\n        </p>\n      ) : null}\n",
+  Object.freeze(["jetztFragen(); }} />\n        {genauer ? <small data-anker=\"assistent.genauer\" role=\"status\" style={{ alignSelf: \"center\", whiteSpace: \"nowrap\" }}>{tt(\"Wily hört genauer hin …\")}</small> : null}",
+    "stellen(); }} />"]),
+  Object.freeze([" onClick={jetztFragen",
+    " onClick={() => stellen()"]),
+  Object.freeze(["      {zweitFehlt ? (\n        <p className=\"ja-hinweis\" data-anker=\"assistent.zweit-laden\" role=\"status\">\n          {zweitFehlt.anteil == null\n            ? <><button type=\"button\" className=\"ja-btn\" data-anker=\"assistent.zweit-laden-knopf\" onClick={zweitHolen}>{tt(\"Genaues Hören für lange Sätze laden\")}, {zweitFehlt.mb} MB, {tt(\"einmal\")}</button>{zweitFehlt.fehler ? <span> {tt(\"Das Laden hat nicht geklappt.\")}</span> : null}</>\n            : <span>{tt(\"Das genaue Hören wird geladen\")} … {Math.round(zweitFehlt.anteil * 100)} %</span>}\n        </p>\n      ) : null}\n      {stimmeLaden ? (\n        <p className=\"ja-hinweis\" data-anker=\"assistent.stimme-laden\" role=\"status\">\n          {stimmeLaden.anteil == null\n            ? <><button type=\"button\" className=\"ja-btn\" data-anker=\"assistent.stimme-laden-knopf\" onClick={stimmeHolen}>{tt(\"Wilys Stimme laden\")}, {stimmeLaden.mb} MB, {tt(\"einmal\")}</button>{stimmeLaden.fehler ? <span> {tt(\"Das Laden hat nicht geklappt.\")}</span> : null}</>\n            : <span>{tt(\"Wilys Stimme wird geladen\")} … {Math.round(stimmeLaden.anteil * 100)} %</span>}\n        </p>\n      ) : null}\n",
     ""]),
 ]);

@@ -35,4 +35,10 @@ export const QUELLEN = {
     const { kiIstAn, kiSchalterSichtbar } = await import("../../../smart/kiSchalter.js");
     return { an: kiIstAn(), darf: kiSchalterSichtbar(ctx && ctx.drole) };
   },
+  /** Die gezogenen Audit-Proben je Baustelle, mit dem Schalter und dem Recht ihres Bildschirms. Nicht eingeschaltet : { aus } ; kein Recht : { recht }. */
+  async smartProben(ctx) {
+    const { radarAn, radarRecht, radarLageLesen } = await import("../../../smart/radarRepository.js");
+    if (!radarRecht(ctx && ctx.drole)) return { recht: true }; if (!radarAn()) return { aus: true };
+    const l = await radarLageLesen(); return Array.isArray(l) ? { liste: l } : null;
+  },
 };
