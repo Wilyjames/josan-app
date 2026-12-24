@@ -129,4 +129,4 @@
 .zn-zu[open]{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.zn-rolle .zn-zeile,.zn-zu{transition:none}}
-@media(max-width:47.99rem){.zn-zu+.zn-zu,.zn-zu{padding-block:0}}   /* au téléphone 56, plus 60 : la hauteur tenue par le résumé suffit */
+@media(max-width:47.99rem){.zn-zu+.zn-zu,.zn-zu{padding-block:0}.zn-zu>summary{padding-block:.125rem}}   /* au téléphone 56 au plus, pas 60 */
