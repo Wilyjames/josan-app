@@ -14,6 +14,8 @@
 .gu-innen{padding:.25rem .875rem .875rem;min-width:0}
 /* téléphone : la phrase se lit en entier, sous le titre ; la flèche reste à droite du titre */
 @media(max-width:40rem){.gu-kopf{flex-wrap:wrap;gap:0 .625rem}.gu-kopf>b{flex:1 1 calc(100% - 2rem);min-width:0}.gu-kopf>span{order:2;flex:1 1 100%;white-space:normal;overflow-wrap:break-word;font-size:var(--fs-sm)}.gu[open]>.gu-kopf>span{display:none}}
+/* 24.12 · C4, tablette : la phrase passe à la ligne au lieu d'être coupée par « … » */
+@media(min-width:40.01rem) and (max-width:64rem){.gu-kopf>span{white-space:normal;line-height:1.4}}
 /* EinBlock.jsx (seite:ein_block_1224) : tout le bas de page sous une ligne. */
 .eb-innen{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;padding-top:.5rem}
 .eb-innen>:empty{display:none}

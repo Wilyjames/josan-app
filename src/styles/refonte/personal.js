@@ -196,4 +196,6 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 .rf-personal-dok>.kf-lt>.sec:not(:last-child),.rf-personal-dok .vw-grid2>.sec{margin-bottom:0}
 .shell .content .rf-personal-dok :is(.table-scroll,.kf-liste){max-height:50vh}   /* quatre longues listes sur une page : la boîte commune, un peu plus basse, et la page tient en huit écrans */
 .kf-liste>.kf-item .aktionen-unten{position:static;z-index:auto;background:none}}
+/* 24.12 · C4, tablette : « Öffnen » et la corbeille tombaient tantôt à gauche, tantôt à droite selon la longueur du nom ; ils ont leur ligne, au même endroit pour chaque pièce. */
+@media(min-width:641px) and (max-width:1100px){.rf-personal-med .kf-item-h>.grow{flex:1 0 100%;height:0}}
 `;
