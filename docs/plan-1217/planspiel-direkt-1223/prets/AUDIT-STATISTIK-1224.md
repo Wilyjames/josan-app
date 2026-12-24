@@ -20,7 +20,7 @@ Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4
 | Fahrzeug : Leasing, Steuer, Reparatur | **arrive** (prouvé) | **rien de saisi** (0 facture) |
 | Fahrzeug : Versicherung | **arrive**, une fois (prouvé) | 33 contrats saisis, aucun compté deux fois |
 | Fahrzeug : Panne, Unfall, TÜV | **arrive** (prouvé) | pas compté par ma lecture |
-| Bußgeld | **arrive**, tapé comme coût libre (prouvé) ; il n'a pas de case à lui | **rien de saisi** comme coût tapé |
+| Bußgeld | **arrive** (prouvé par sa vraie porte : Fuhrpark › Ereignisse › Bußgeld, avec l'heure et le montant). Dans la version en ligne il s'appelle « Kfz-Reparatur » dans la Statistik ; dans la branche réunie il s'appelle « Bußgeld » (Z2) | pas compté par ma lecture |
 | Schulung | **arrive** (prouvé) | **rien de saisi** |
 | PSA, Kleidung | **arrive** (prouvé) | **rien de saisi** |
 | Verwaltung (Büromiete, etc.) | **arrive** (prouvé) | pas de position sans date ; nombre non relevé |
@@ -29,6 +29,8 @@ Essais : `src/__tests__/ein-monat-eine-summe-1224/` (7 cas passés), branche `c4
 | Kaution gardée par le bailleur | **n'arrive pas** (Z2, en cours) | pas compté |
 
 **En une phrase.** Tout coût saisi par sa porte arrive, une seule fois, et tous les écrans disent la même somme. Ce qui manque aujourd'hui en production n'est pas un défaut de calcul : ce sont des saisies absentes (prix des articles, Unterkunft, factures de véhicule, Schulung, PSA) et quatre trous connus (part patronale, Tankbeleg sans Baustelle, anciennes Ausgaben, Kaution), dont trois sont réparés dans la branche de Z2, pas encore en ligne.
+
+**Mise à jour 19:56, branche réunie (Z2 + A4 + FONCTIONS-1 sur le train 32, `c4/fonctions-1-statistik-reunie-1224` @ 66d207bddaa, pas en ligne).** L'épreuve y est rejouée et verte. La part patronale y est comptée dans le Lohn (21,15 %, taux légal 2026) : le Lohn du mois inventé passe de 273,75 € à 331,65 €, la somme de 2 627,75 € à 2 685,65 €, la même aux six endroits. La ligne « In diesen Kosten fehlt » y nomme chaque coût absent une fois et mène en un clic à son écran : Material (articles sans prix), Fuhrpark, Versicherung, Unterkunft, Schulungen, PSA.
 
 **Ce que cette preuve ne dit pas.** C'est un essai sur des données inventées, pas une lecture des vrais montants. Les cas « doubles » et « mauvais mois » de la contre-épreuve (A3, A4, B2, C2 à C6, C8, D6) sont encore ouverts chez Z2.
 
