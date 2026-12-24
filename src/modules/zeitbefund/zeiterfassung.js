@@ -724,12 +724,15 @@ export function fuerNachweis(zeitbefunde, { monat = "" } = {}) {
 //  fiche ne porte est refusé et nommé — quand les Stammdaten sont là.
 // ------------------------------------------------------------
 export const ABWESENHEIT_PERSON_UNBEKANNT = "Kein Mitarbeiter mit diesem Namen in den Stammdaten";
+export const ABWESENHEIT_PERSON_MEHRERE = "Mehrere Mitarbeiter mit diesem Namen — gib statt des Namens die Personalnummer ein";
 export function abwesenheitPerson(sd, eingabe) {
   const name = clean(eingabe);
   if (!name) return { name: "", maId: null, fehler: "" };
   const liste = (sd && Array.isArray(sd.mitarbeiter)) ? sd.mitarbeiter : [];
   if (!liste.length) return { name, maId: null, fehler: "" };
-  const m = liste.find((x) => x && gleicherName(x.name, name));
+  const treffer = liste.filter((x) => x && gleicherName(x.name, name));
+  if (new Set(treffer.map((x) => x.id)).size > 1) return { name, maId: null, fehler: ABWESENHEIT_PERSON_MEHRERE };   // jamais la première fiche d'office
+  const m = treffer[0] || liste.find((x) => x && (clean(x.personalnr) === name || clean(x.datevPersonalnr) === name));
   if (!m) return { name, maId: null, fehler: ABWESENHEIT_PERSON_UNBEKANNT };
   return { name: clean(m.name), maId: m.id || null, fehler: "" };
 }

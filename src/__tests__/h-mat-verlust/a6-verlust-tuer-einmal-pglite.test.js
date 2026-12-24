@@ -60,7 +60,7 @@ async function melden(sub, e, audit = null) {
 beforeAll(async () => {
   G.db = new PGlite({ extensions: { pgcrypto } });
   await G.db.exec(DECOR);
-  for (const f of migrationsListe().filter((f) => f.split("/").pop() < "20261223550002")) await spielen(G.db, f);   // rien d’après n’est nécessaire ici
+  for (const f of migrationsListe().filter((f) => f.split("/").pop() < "20261224003500")) await spielen(G.db, f);   // rien d’après n’est nécessaire ici
   await G.db.exec(fs.readFileSync(SEED, "utf8"));
   await supabaseTischrechte(G.db);
   await admin("insert into auth.users (id, email) values ($1, 'mona@h-verlust.test'), ($2, 'fred@h-verlust.test')", [MONA_U, FRED_U]);

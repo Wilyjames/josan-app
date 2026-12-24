@@ -251,7 +251,7 @@ describe("S206-5 / S207-1 — deux plumes sur la même case `state:ist`", () => 
   it("S207-1 — la garde « schon erfasst » se pose dans la file du magasin", () => {
     const SRC = readFileSync(
       new URL("../../../modules/zeitbefund/repository.js", import.meta.url), "utf8");
-    const k = korpus(SRC, "async function spiegelEintragWennFrei(key, schluessel, wert) {");
+    const k = korpus(SRC, "async function spiegelEintragWennFrei(key, schluessel, wert, eigene = async (da) => da) {");
     expect(k, "spiegelEintragWennFrei introuvable").not.toBe("");
     expect(k).toMatch(/return sSeriell\(key, async \(\) => \{/);
     expect(k).toMatch(/const frisch = \(await sGet\(key, \{\}\)\) \|\| \{\};/);

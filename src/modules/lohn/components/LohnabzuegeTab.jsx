@@ -284,7 +284,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   // de la coupe dans `abzuege`, et son motif. L'index compte : une demande peut
   // porter plusieurs coupes partielles, et on n'annule que celle qu'on montre.
   const [stoFuer, setStoFuer] = useState(null);
-  const [stoIndex, setStoIndex] = useState(0);
+  const [stoIndex, setStoIndex] = useState(0); const [stoAbzug, setStoAbzug] = useState(null);   // A6 24.12 : la coupe vue à l'ouverture
   const [stoGrund, setStoGrund] = useState("");
   // 11.08 — CE QUE LE MOIS PEUT ENCORE PORTER.
   //
@@ -443,7 +443,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
   const stornieren = async (a, i) => {
     setBusyId(a.id);
     try {
-      await sonstigeAntraegeRepository.abzugStornieren({ id: a.id, abzugIndex: i,
+      await sonstigeAntraegeRepository.abzugStornieren({ id: a.id, abzugIndex: i, abzug: stoAbzug,
         grund: stoGrund, akteur: bearbeiter, rolle: drole || null, schreibRechte });
       setStoFuer(null); setStoGrund("");
       queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] });
@@ -594,7 +594,7 @@ export default function LohnabzuegeTab({ monat = null, bearbeiter, toast, suche,
                           {stoFuer !== a.id || stoIndex !== i
                             ? <button className="btn-ghost sm" disabled={busyId === a.id}
                                 title={tt("Der Abzug wird zurückgenommen — die Schuld steht wieder offen.")}
-                                onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoGrund(""); }} data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i}>
+                                onClick={() => { setStoFuer(a.id); setStoIndex(i); setStoAbzug(z); setStoGrund(""); }} data-anker={"lohn-abzuege.storno-oeffnen." + a.id + "." + i}>
                                 ↩ {euro(z.betrag)}{z.monat ? " · " + anzeigeDatum(z.monat) : ""}</button>
                             : <span style={{ display: "flex", gap: 4, flexWrap: "wrap", alignItems: "center" }}>
                                 {/* 04.09 — RÈGLE (3) : label + trois lignes. */}

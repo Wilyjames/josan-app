@@ -111,3 +111,14 @@ describe("Lohn: was gelesen wurde → der Monat", () => {
     let n = 0; const kette = async () => { n += 1; throw new Error("weg"); }; expect(await lohnLesen({ profil: "qm", porten: { kette } })).toBe(undefined); expect(n).toBe(0); expect(await lohnLesen({ profil: "lohn", porten: { kette } })).toBe(null); expect(n).toBe(1);
   });
 });
+
+describe("deux personnes au même nom", () => {
+  const N = "Ali Beispiel", A = { name: N, maId: "h-a", brutto: 3000, abzuege: 0 }, B = { name: N, maId: "h-b", brutto: 200, abzuege: 0 }, v = { id: "v1", typ: "vorschuss", status: "genehmigt", name: N, mitarbeiterId: "h-b", betrag: 500, abzuege: [] };
+  const faelle = (rows, zeilen, vor = v) => { const D = { darf: true, jePerson: true, monat: "2030-01", sd: { mitarbeiter: [] }, res: { rows }, zeilen, vorschuesseOffen: [vor], abschluss: {}, konditionen: [] }; return lohnMonatAus(D, lohnKette(D, { monat: "2030-01", heute: "2030-02-05", profil: "lohn" }), "2030-02-05").faelle.filter((f) => f.art === "vorschuss"); };
+  it("le Lohn disponible est celui de la personne, pas de son homonyme", () => {
+    const [f] = faelle([A, B], [{ name: N, maId: "h-b", vorschussOffen: 500 }]);
+    expect(f.vorschlag).toMatch(/^Jetzt 200,00\s€ abziehen, den Rest später\.$/); expect(f.wirkung).toMatch(/^300,00\s€ bleiben offen/);
+  });
+  it("sans Lohn ce mois : c'est dit, même si l'homonyme en a un", () => { expect(faelle([A], [])[0].geschehen).toMatch(/hat die Person keinen Lohn/); });
+  it("un Vorschuss sans numéro se lit encore par le nom", () => { expect(faelle([A], [], { ...v, mitarbeiterId: null })).toEqual([]); });
+});

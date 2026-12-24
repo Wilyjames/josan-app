@@ -17,7 +17,7 @@
 import { nachweisMonat, nachweisAufteilung, ohneEigenenSollFuer, azkVormonatAuto, azkJournalFuer, istBueroKategorie, kategorienAusDaten, azkVormonatAufbauFuer } from "./nachweis.js"; import { zeilenLauf, jeLauf, neuerZeilenLauf } from "./zeilenLauf1223.js"; import { imLauf } from "./lohnGeteilt1223.js"; import { durchziehen } from "../../lib/inSchritten1223.js";   // 23.12 : les lignes d'un mois, une fois par calcul
 import { azkEinstellungenFuer } from "./azkEinstellungenRegel.js";
 import { azkAuszahlungGilt, azkAuszahlungEinstellungen, azkBrauchtGuthaben, azkGuthabenAusJournal } from "./azkAuszahlungRegel.js";
-import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
+import { namensSchluessel } from "../../lib/format.js"; import { ausgeschiedenerStamm } from "../../lib/stammdaten.js"; import { lohnFicheSchluessel, lohnGruppeResolver, trenntVonAusgetretenen } from "./lohnGruppeMaId.js"; import { nachweisFicheSicht } from "./nachweisFiche.js";   /* lohn:gruppe_maid_1122 (T3) */
 import { ausgetretenesPersonal, monatsPersonal, bisAustritt } from "./ausgetretenePersonal.js"; import { baustellenPersonal } from "../../lib/einsatzbereich.js";
 import { lnAbgleichGilt } from "../../lib/lnAbgleich.js"; import { azkImKontoGilt } from "../../lib/lnOptimierung.js";   // 09.11.2026 · LN-OPTIMIERUNG ①
 import { azkMonatsentscheidAm, ohneEntscheideDesMonats, monatVerschieben, aufbauAuszahlungStunden } from "./azkMonatsentscheidRegel.js";
@@ -105,7 +105,7 @@ export const azkAuszahlungJeMa = (q) => zeilenLauf(() => durchziehen(azkAuszahlu
     yield; if (!ma || !ma.name) continue;
     const key = G ? lohnFicheSchluessel(sd, ma) : namensSchluessel(ma.name);   // lohn:gruppe_maid_1122 (T3) — AUS : G null, le nom ; AN, « #id » pour un homonyme
     const gk = G && key[0] === "#" ? G.name(key) : null, sdM = gk ? gk.sd : sd;   // AN, homonyme : la vue de CETTE fiche (son taux, son contrat) et ses seuls Einsätze
-    const einsaetze = gk ? (jeName.get(namensSchluessel(ma.name)) || []).filter((e) => G.einsatz(e).key === gk.key) : (jeName.get(key) || []);   // dieselbe Auswahl wie `gleicherName(e.name, ma.name)` in nachweisMonat / azkStartMonat / azkJournalFuer — in derselben Reihenfolge
+    const einsaetze = gk ? (jeName.get(namensSchluessel(ma.name)) || []).filter((e) => G.einsatz(e).key === gk.key) : (jeName.get(key) || []).filter((G && trenntVonAusgetretenen(sd, ma)) || (() => true));   // dieselbe Auswahl wie `gleicherName(e.name, ma.name)` in nachweisMonat / azkStartMonat / azkJournalFuer — in derselben Reihenfolge
     const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
     const teile = [];
     if (!auf.nurBuero) teile.push({ bereich: "baustelle", einsaetze, kategorien: auf.baustelleKategorien, soll: null });
@@ -220,7 +220,7 @@ export const azkEntscheidUebersicht = (q) => zeilenLauf(() => durchziehen(azkEnt
   const katsVon = (m, key) => { const k = kategorienJeMaFuer(m); return (k instanceof Map ? k.get(key) : null) || []; };
   for (const ma of personal || baustellenPersonal((sd && sd.mitarbeiter) || [])) {
     yield; if (!ma || !ma.name) continue;
-    const key = G ? lohnFicheSchluessel(sd, ma) : namensSchluessel(ma.name), gk = G && key[0] === "#" ? G.name(key) : null, sdM = gk ? gk.sd : sd, einsaetze = gk ? (jeName.get(namensSchluessel(ma.name)) || []).filter((e) => G.einsatz(e).key === gk.key) : (jeName.get(key) || []);   // T3 : AN, homonyme → la vue et les Einsätze de CETTE fiche
+    const key = G ? lohnFicheSchluessel(sd, ma) : namensSchluessel(ma.name), gk = G && key[0] === "#" ? G.name(key) : null, sdM = gk ? gk.sd : sd, einsaetze = gk ? (jeName.get(namensSchluessel(ma.name)) || []).filter((e) => G.einsatz(e).key === gk.key) : (jeName.get(key) || []).filter((G && trenntVonAusgetretenen(sd, ma)) || (() => true));   // T3 : AN, homonyme → la vue et les Einsätze de CETTE fiche
     const auf = nachweisAufteilung({ monat, name: ma.name, kategorien: katsVon(monat, key), einsaetze });
     if (auf.nurBuero) continue;
     const einAlle = azkEinstellungenFuer(azkEinstellungen, { maId: ma.id, bereich: "baustelle" });

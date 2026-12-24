@@ -1,6 +1,7 @@
 // 24.12.2026 · A5 — DER LETZTE VOLLSTÄNDIG GELESENE STAND DES LOHN-MONATS.
 // Fällt eine Lesung, rechnet der Schirm mit der Kopie auf dem Gerät weiter. Dann muss dastehen, von wann sie ist.
 // Der Schlüssel gehört zur Familie `spiegelstand:` : beim Abmelden geht er mit der Kopie (storage.js#spiegelVergessen).
+import { berlinTeile } from "../../lib/dates.js";
 const SCHLUESSEL = "spiegelstand:lohn:gelesen";
 
 /** Alles gelesen : die älteste der Lesungen zählt (eine jüngere macht die anderen nicht frischer). */
@@ -16,6 +17,6 @@ export function lohnStandLesen() {
 const zwei = (n) => String(n).padStart(2, "0");
 export function lohnStandText(am) {
   if (!am) return "Auf diesem Gerät wurde der Lohn-Monat noch nie vollständig gelesen. Die Beträge unten können falsch sein.";
-  const d = new Date(am);
-  return `Die Beträge unten sind der letzte bekannte Stand, zuletzt vollständig gelesen am ${zwei(d.getDate())}.${zwei(d.getMonth() + 1)}.${d.getFullYear()} um ${zwei(d.getHours())}:${zwei(d.getMinutes())} Uhr.`;
+  const d = berlinTeile(new Date(am));   // die Uhr der Firma, nicht die des Geräts
+  return `Die Beträge unten sind der letzte bekannte Stand, zuletzt vollständig gelesen am ${zwei(d.tag)}.${zwei(d.monat)}.${d.jahr} um ${zwei(d.stunde)}:${zwei(d.minute)} Uhr.`;
 }
