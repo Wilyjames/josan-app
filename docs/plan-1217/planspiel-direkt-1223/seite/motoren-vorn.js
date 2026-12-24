@@ -20,8 +20,8 @@ const MOTV = (() => {
   /* Kosten des Plans. Ohne Entfernung gibt es keine Zahl: nie „0 €“ und nie „0 km“ (Abnahme, 23.12.2026). Ist ein Teil bekannt, steht „mindestens“ dabei. */
   function kostS(k) {
     const ohne = k.ohneKm ? `Entfernung fehlt für ${zahl(k.ohneKm, 'Fahrt', 'Fahrten')}` : 'Preise fehlen', leer = { s: 'fehlt', w: 'unbekannt', z: '', t: ohne, e: '' };
-    if (KOSTEN.darf()) return !k.unvoll ? da('ruhig', DE(Math.round(k.eur)), 'Mehrkosten für den Plan', '€') : Math.round(k.eur) ? da('fehlt', DE(Math.round(k.eur)), 'mindestens, ' + ohne, '€') : leer;
-    if (!k.fahrten) return da('ruhig', '0', 'für den Plan nötig', 'Fahrten'); return Math.round(k.km) ? da(k.ohneKm ? 'fehlt' : 'ruhig', DE(Math.round(k.km)), k.ohneKm ? 'mindestens, ' + ohne : `in ${zahl(k.fahrten, 'Fahrt', 'Fahrten')} für den Plan`, 'km') : leer;
+    if (KOSTEN.darf()) return !k.unvoll ? da('ruhig', DE(Math.round(k.eur)), 'Mehrkosten für den Plan', '€') : Math.round(k.eur) ? da('fehlt', DE(Math.round(k.eur)), ohne, '€ mind.') : leer;
+    if (!k.fahrten) return da('ruhig', '0', 'für den Plan nötig', 'Fahrten'); return Math.round(k.km) ? da(k.ohneKm ? 'fehlt' : 'ruhig', DE(Math.round(k.km)), k.ohneKm ? ohne : `in ${zahl(k.fahrten, 'Fahrt', 'Fahrten')} für den Plan`, k.ohneKm ? 'km mind.' : 'km') : leer;
   }
   /* ---- die neun Ergebnisse. z = die Zahl, e = ihre Einheit, t = was sie heißt (höchstens zwei Zeilen) ---- */
   const ERG = [
