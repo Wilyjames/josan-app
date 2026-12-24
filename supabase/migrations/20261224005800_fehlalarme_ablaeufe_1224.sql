@@ -19,7 +19,7 @@ begin
     ('zwilling_vorwarnung_melden', '9eaa62d69b0fcf35ff77ba1c3c7bfd25', 'f5aaf31623eacb796b1984ba4253bf0d'),
     ('zwilling_tag_vorbei_schliessen', '8f02234be2834bc01d14a1eaa0e460bf', '50420241ee6e21def33bed2547eb9fea'),
     ('zwilling_mz_auftraege_spiegeln', '2ff667dfcae4b152b30e7e481f35ce10', 'da927fa767b8e3e863ce000a5bbd3c17'),
-    ('zwilling_stau_rechnen', '34299b6dd879a8bff57dec47b3544c4c', '0d66f2cb340dd65d9bc9c8ae4a3b7c35'),
+    ('zwilling_stau_rechnen', '34299b6dd879a8bff57dec47b3544c4c', 'afab30a74e208fc506a14652c610059a'),
     ('verw_sicherheitsrisiko_melden', 'd53c2b072d7bc46633b8bbe62ecb55dd', 'f2850be157adf9034a17f0488fb9b4f7')) x(name, alt, neu) loop
     select md5(replace(p.prosrc, E'\r', '')) into v from pg_catalog.pg_proc p where p.proname = r.name and p.pronamespace = 'public'::regnamespace;
     if v is null or v not in (r.alt, r.neu) then raise exception '% : anderer Körper als erwartet (%), nichts geändert', r.name, coalesce(v, 'fehlt'); end if;
@@ -270,10 +270,6 @@ begin
   ), fakt as (
     select z.id, z.quelle, z.erste_am, z.letzte_am, z.inhaber, z.daten, z.katalog_id
       from public.zwilling_fakten z where z.offen and not z.geschuetzt and coalesce(z.regel, '') !~* 'lohn|vorschuss|gehalt'
-  ), allein as (   -- 24.12. : un fait que personne ne lit compte là, et là seulement (hier : aussi dans « ereignis_offen »)
-    select f.id from fakt f, ohne o
-     where cardinality(f.inhaber) > 0 and f.inhaber <@ o.p and (f.quelle in ('netz', 'ereignis') or f.letzte_am > p_jetzt - interval '24 hours')
-       and not exists (select 1 from public.zwilling_katalog k where k.id = f.katalog_id and not (public.zwilling_zeile_profile(k.profile) <@ o.p))
   ), schritt as (
     select v.id, v.eroeffnet_am, v.frist, v.traeger,
            exists (select 1 from public.profiles p where p.id = v.traeger and coalesce(p.aktiv, true) and public.zwilling_konto_benutzt(p.id)) hat
@@ -307,7 +303,9 @@ begin
     union all
     select 'ereignis_offen', 'chefin', count(*)::int, min(f.erste_am) from fakt f
       where f.quelle = 'ereignis' and coalesce(f.daten ->> 'spiegel', '') <> '1' and f.letzte_am < p_jetzt - interval '14 days'
-        and not exists (select 1 from allein x where x.id = f.id)
+        -- 24.12. : un fait que personne ne lit compte dans « fakt_ohne_person », et là seulement
+        and not exists (select 1 from ohne o where cardinality(f.inhaber) > 0 and f.inhaber <@ o.p
+                           and not exists (select 1 from public.zwilling_katalog k where k.id = f.katalog_id and not (public.zwilling_zeile_profile(k.profile) <@ o.p)))
     union all
     select 'glocke_konto_zu', 'master', count(*)::int, min(g.erstellt) from public.zwilling_stau_glocken_inaktiv() g
     union all

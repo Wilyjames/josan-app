@@ -6,7 +6,7 @@ import { basisAufbauen, KONTEN } from "../droits-fuites/_basis.js";
 const N = "20261224005800_fehlalarme_ablaeufe_1224", lies = (p) => fs.readFileSync(p, "utf8");
 const M = lies(`supabase/migrations/${N}.sql`), I = lies(`supabase/rollback/${N}_inverse.sql`);
 const sub = (k) => KONTEN[k].sub, J = JSON.stringify;
-const MI = "2026-12-16T09:00:00Z", uuid = (i) => `00000000-0000-4000-9000-${String(i).padStart(12, "0")}`;   // Mittwoch, 10 Uhr
+const MI = "2026-12-16T09:00:00Z";   // Mittwoch, 10 Uhr
 let db;
 const q = async (s, p) => (await db.query(s, p)).rows, r1 = async (s, p) => (await q(s, p))[0].r;
 const schalter = (o) => q("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [J(o)]);
