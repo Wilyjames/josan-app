@@ -13,6 +13,7 @@ import { lohnSegmentMerken } from '../../../lohn/lohnSegmentMerken.js'
 import { lohnMonatWuenschen } from '../../../lohn/monatWunsch1223.js'
 import { zeigen } from '../../../zwillingNeu/kern/zeigen.js'
 import { qmInfoAn } from '../../../audit/qmInfo.js'
+import { RUHE_AN_MARKE, ruheAn } from '../ruheSchalter.js'
 
 export const GESTE = 'geste-oeffnen'
 export const ANTWORT = 'geste-antwort'
@@ -46,5 +47,6 @@ export function gestenAnschliessen({ rahmen, fenster = window, oeffnen = gesteOe
   }
   fenster.addEventListener('message', hoeren)
   try { if (qmInfoAn()) fenster.sessionStorage.setItem(QM_AN_MARKE, '1'); else fenster.sessionStorage.removeItem(QM_AN_MARKE) } catch { /* sans mémoire : la ville garde ses boutons cachés */ }
-  return () => { fenster.removeEventListener('message', hoeren); try { fenster.sessionStorage.removeItem(QM_AN_MARKE) } catch { /* rien à ôter */ } }
+  try { if (ruheAn()) fenster.sessionStorage.setItem(RUHE_AN_MARKE, '1'); else fenster.sessionStorage.removeItem(RUHE_AN_MARKE) } catch { /* sans mémoire : la ville reste celle d'aujourd'hui */ }
+  return () => { fenster.removeEventListener('message', hoeren); try { fenster.sessionStorage.removeItem(QM_AN_MARKE); fenster.sessionStorage.removeItem(RUHE_AN_MARKE) } catch { /* rien à ôter */ } }
 }
