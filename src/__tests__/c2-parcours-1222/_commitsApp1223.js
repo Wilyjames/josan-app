@@ -116,6 +116,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "f96cd45d3a7652663dec08e3dc71948a00d2d40f",   // A4 : la garde « lecture tombée » de la photo, dans son attente de 10 s (A4_UNGELESEN_APP)
   "8e94634a667884644504c8d02959de50b265067b",   // A4 : la photo de la semaine attend 10 s sans changement (A4_UNGELESEN_APP)
   "fa461b811df22290921656f050fd07a405f70c4c",   // A4 : la photo de la semaine attend une file entière et immobile (A4_UNGELESEN_APP)
+  "a520d0be899158cd3d379d21318e38a1d31b6b3e",   // Krank heute : plus de « Ich komme? » pour ce jour, plus la Schicht dans « Weitere Schichten »
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 export const FUSIONEN_APP_1223 = Object.freeze([
