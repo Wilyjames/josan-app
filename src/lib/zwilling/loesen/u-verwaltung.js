@@ -1,7 +1,7 @@
 // ============================================================
-//  DER ZWILLING LÖST · VERWALTUNG (A6, 24.12.2026 ; Chef 23:08) — `nachweis`, `ja`, `antwort`, `abwesend`. PUR : die Knöpfe ; die Türen stehen in u-verwaltung-tueren.js. Vertrag : vertrag.js.
+//  DER ZWILLING LÖST · VERWALTUNG (A6, 24.12.2026 ; Chef 23:08) — `nachweis`, `termin` (nur Papiere), `ja`, `antwort`, `abwesend`. PUR : die Knöpfe ; die Türen stehen in u-verwaltung-tueren.js. Vertrag : vertrag.js.
 //  Regel des Chefs für Anträge : genehmigt wird nur, wenn die Person, die entscheiden darf, es entschieden hat. Ihr Druck IST diese Entscheidung ; die Tür prüft das Recht je Art noch einmal.
-//  Dinge : « dokument:<id> », « mitarbeiter:<id> », « schicht:… », « kompass:pflicht_vor_einsatz|nachweis_laeuft_ab|ma_nicht_planbar:… », « abwesenheit:<id> », « antrag:<id> ».
+//  Dinge : « dokument:<id> », « mitarbeiter:<id> », « schicht:… », « kompass:pflicht_vor_einsatz|nachweis_laeuft_ab|ma_nicht_planbar:… », « vorwarnung:<id> » (Frist vor einem fehlenden Nachweis), « abwesenheit:<id> », « antrag:<id> ».
 //  Eine Meldung ohne genannte Person (« Abwesenheit zu bearbeiten ») entscheidet nichts blind : der Antrag wird an Ort und Stelle gewählt.
 // ============================================================
 import { personenZahl, viele } from "./vertrag.js";
@@ -26,12 +26,14 @@ export function verwDing(id) {
   if ((m = /^antrag:([^:]+)$/u.exec(t))) return { art: "antrag", antrag: m[1] };
   return null;
 }
+/** Ein Vorbote (« morgen: Nachweis fehlt … ») trägt nur eine Nummer ; die Tür liest, welche Meldung dahinter steht. */
+const VORBOTE = (d) => /^vorwarnung:/u.test(txt(d.id)) && /nachweis|schein|dokument|papier/iu.test(txt(d.name));
 const ist = (...a) => (d) => { const x = verwDing(d); return !!x && a.includes(x.art); };
-const NACHWEIS = ist("dokument", "person", "schicht", "stueck", "alle"), EINZELN = ist("dokument", "stueck"), ANTRAG = ist("abwesenheit", "antrag");
+const NACHWEIS = (d) => VORBOTE(d) || ist("dokument", "person", "schicht", "stueck", "alle")(d), EINZELN = (d) => VORBOTE(d) || ist("dokument", "stueck")(d), ANTRAG = ist("abwesenheit", "antrag");
 /** Eine Meldung über Anträge, ohne den Antrag selbst. */
 const MELDUNG = (d) => !ANTRAG(d) && !NACHWEIS(d) && (/abwesenheit_offen|tausch_offen|antrag_offen/u.test(d.id) || (/abwesenheit|urlaub|krankmeldung|schichttausch|tauschantrag/iu.test(txt(d.name)) && !/tank|kraftstoff/iu.test(txt(d.name))));
 const leute = (n, dinge) => personenZahl(dinge) || n, erst = (dinge) => txt(((dinge[0] || {}).namen || [])[0]);
-const VW = { ursache: "nachweis", recht: ["verwaltung"] }, AN = { recht: ["abwesenheit", "antraege"] };
+const AN = { recht: ["abwesenheit", "antraege"] };
 
 const antraege = (u) => [
   { ...AN, ursache: u, id: `${u}-genehmigen`, haupt: true, einzeln: true, passt: ANTRAG, porte: VERW_TUER.GENEHMIGEN, knopf: (n) => (n === 1 ? "Genehmigen" : `Alle ${n} genehmigen`),
@@ -43,13 +45,18 @@ const antraege = (u) => [
   { ursache: u, recht: null, id: `${u}-ersatz`, haupt: false, einzeln: true, passt: ist("abwesenheit"), porte: VERW_TUER.ERSATZ, knopf: (n) => (n === 1 ? "Ersatz suchen lassen" : `Für ${n} Abwesenheiten Ersatz suchen lassen`), wirkung: () => "Die Einsatzleitung bekommt eine Aufgabe mit den Schichten dieser Tage. Der Grund der Abwesenheit steht nicht darin." },
 ];
 
-export const LOESUNGEN = Object.freeze([
-  { ...VW, id: "nachweis-anfordern", haupt: true, einzeln: true, passt: NACHWEIS, porte: VERW_TUER.ANFORDERN,
+/** Fehlende und ablaufende Papiere ; bei « Frist kommt erst » dieselben Knöpfe, bevor die Frist da ist. */
+const nachweise = (u) => { const VW = { ursache: u, recht: ["verwaltung"] }; return [
+  { ...VW, id: `${u}-anfordern`, haupt: true, einzeln: true, passt: u === "nachweis" ? NACHWEIS : EINZELN, porte: VERW_TUER.ANFORDERN,
     knopf: (n, dinge) => { const p = leute(n, dinge); return p === 1 ? (n === 1 && !erst(dinge) ? "Nachweis anfordern" : `${erst(dinge) || "1 Person"} den Nachweis anfordern`) : `${p} Personen den neuen Nachweis anfordern`; },
     wirkung: (n, dinge) => (leute(n, dinge) === 1 ? "Die Person bekommt eine Nachricht aufs Telefon und lädt den neuen Nachweis in ihrer Personalakte hoch." : "Jede Person bekommt eine einzige Nachricht aufs Telefon, in der alle ihre fehlenden Nachweise stehen.") },
-  { ...VW, id: "nachweis-datum", haupt: false, einzeln: true, nurEinzeln: true, passt: EINZELN, porte: VERW_TUER.DATUM, eingabe: { art: "tag", wort: "Neu gültig bis" }, knopf: () => "Neues Datum eintragen", wirkung: () => "Der neue Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft." },
-  { ...VW, id: "nachweis-stueck-datum", haupt: false, einzeln: true, nurEinzeln: true, passt: ist("person"), porte: VERW_TUER.DATUM, eingabe: [{ id: "stueck", art: "wahl", wort: "Nachweis", quelle: VERW_TUER.STUECKE }, { id: "tag", art: "tag", wort: "Neu gültig bis" }], knopf: () => "Neues Datum eintragen", wirkung: () => "Der gewählte Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft.",
+  { ...VW, id: `${u}-datum`, haupt: false, einzeln: true, nurEinzeln: true, passt: EINZELN, porte: VERW_TUER.DATUM, eingabe: { art: "tag", wort: "Neu gültig bis" }, knopf: () => "Neues Datum eintragen", wirkung: () => "Der neue Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft." },
+  { ...VW, id: `${u}-stueck-datum`, haupt: false, einzeln: true, nurEinzeln: true, passt: ist("person"), porte: VERW_TUER.DATUM, eingabe: [{ id: "stueck", art: "wahl", wort: "Nachweis", quelle: VERW_TUER.STUECKE }, { id: "tag", art: "tag", wort: "Neu gültig bis" }], knopf: () => "Neues Datum eintragen", wirkung: () => "Der gewählte Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft.",
     args: (dinge, { eingabe = {} } = {}) => ({ dinge: dinge.map((d) => d.id), stueck: txt(eingabe && eingabe.stueck), eingabe: txt(eingabe && eingabe.tag) }) },
-  { ...VW, id: "nachweis-geprueft", haupt: false, einzeln: true, passt: ist("dokument"), porte: VERW_TUER.GEPRUEFT, knopf: (n) => (n === 1 ? "Ist geprüft" : `${viele(n, "Nachweis", "Nachweise")} sind geprüft`), wirkung: () => "Der Nachweis zählt ab jetzt als geprüft. Ein abgelaufenes Datum bleibt abgelaufen." },
+  { ...VW, id: `${u}-geprueft`, haupt: false, einzeln: true, passt: ist("dokument"), porte: VERW_TUER.GEPRUEFT, knopf: (n) => (n === 1 ? "Ist geprüft" : `${viele(n, "Nachweis", "Nachweise")} sind geprüft`), wirkung: () => "Der Nachweis zählt ab jetzt als geprüft. Ein abgelaufenes Datum bleibt abgelaufen." },
+].filter((l) => u === "nachweis" || l.id !== "termin-stueck-datum"); };
+
+export const LOESUNGEN = Object.freeze([
+  ...nachweise("nachweis"), ...nachweise("termin"),
   ...antraege("ja"), ...antraege("antwort"), ...antraege("abwesend"),
 ].map(Object.freeze));

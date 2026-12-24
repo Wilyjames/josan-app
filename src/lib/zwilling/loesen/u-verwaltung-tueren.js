@@ -20,6 +20,8 @@ export const VERW_HAUS = Object.freeze({
   async sperren(A, jetzt) { const { gesperrte } = await import("../../assistent/wissen/planbar1224.js"); return gesperrte({ ...A.v, maDokumente: L(A.v.maDokumente), dokumentTypen: L(A.v.dokumentTypen) }, A.leute, jetzt, A.einstellungen).liste; },
   async abgelaufen(A, jetzt) { const { laeuftAbListe } = await import("../../../modules/verwaltung/logic.js"); return laeuftAbListe(L(A.v.maDokumente).filter((d) => !d.deletedAt), L(A.v.dokumentTypen).filter((t) => !t.deletedAt), A.leute, jetzt).filter((d) => d.tage < 0); },
   async medizin(typ, drole) { const [{ istMedizinisch }, { liestGesundheit }] = await Promise.all([import("../../../modules/verwaltung/logic.js"), import("../../../modules/verwaltung/medizinSicht.js")]), med = istMedizinisch(typ && typ.kategorie); return { med, darf: !med || liestGesundheit(drole) }; },
+  /** Die Meldung hinter einem Vorboten : Nummer → Kennung der Quelle. */
+  async quellen(ids) { const { supabase } = await import("../../../supabase.js"), { data, error } = await supabase.from("zwilling_fakten").select("id,daten").in("id", ids); if (error) throw error; return new Map(L(data).map((f) => [f.id, txt(f.daten && f.daten.quelle_fakt)])); },
   async verwaltung() { return (await import("../../../modules/verwaltung/repository.js")).verwaltungRepository; },
   async glocken() { return (await import("../../../modules/notifications/repository.js")).notificationsRepository; },
   async schicht({ montag, bi, d }, jetzt) {
@@ -42,8 +44,10 @@ export function personVon(k, leute) { const t = txt(k), s = kurz(t.replace(/^per
 async function stueckeVon(dinge, wer, H) {
   const A = await H.akte(); if (!A) return null; const [zu, weg] = await Promise.all([H.sperren(A, wer.jetzt), H.abgelaufen(A, wer.jetzt)]), aus = new Map(), typen = new Map(L(A.v.dokumentTypen).filter((t) => !t.deletedAt).map((t) => [t.id, t]));
   const fehlt = (ma) => { const je = new Map(); for (const g of L((zu.find((p) => p.id === ma.id || p.name === ma.name) || {}).gruende)) if (g.typId) je.set(g.typId, g.dokumentId || null); for (const d of weg) if (txt(d.mitarbeiterId) === txt(ma.id) && !je.has(d.typId)) je.set(d.typId, d.id || null); return [...je].filter(([t]) => typen.has(t)).map(([typId, dok]) => ({ ma, typId, dok })); };
+  const vor = dinge.filter((id) => /^vorwarnung:/u.test(id)), Q = vor.length ? await H.quellen(vor).catch(() => null) : new Map();
   for (const id of dinge) {
-    const x = verwDing(id); if (!x) { aus.set(id, { grund: "Dieser Eintrag nennt keinen Nachweis." }); continue; }
+    if (vor.includes(id) && !Q) { aus.set(id, { grund: UNGELESEN }); continue; } if (vor.includes(id) && !Q.get(id)) { aus.set(id, { grund: "Diese Meldung ist nicht mehr offen." }); continue; }
+    const x = verwDing(vor.includes(id) ? Q.get(id) : id); if (!x) { aus.set(id, { grund: "Dieser Eintrag nennt keinen Nachweis." }); continue; }
     if (x.art === "dokument") { const d = L(A.v.maDokumente).find((y) => txt(y.id) === x.dok && !y.deletedAt), ma = d && A.leute.find((m) => txt(m.id) === txt(d.mitarbeiterId)); aus.set(id, d && ma && typen.has(d.typId) ? { l: [{ ma, typId: d.typId, dok: d.id }], d } : { grund: "Dieses Dokument steht nicht mehr in der Personalakte." }); continue; }
     if (x.art === "stueck") { const ma = personVon(x.person, A.leute); aus.set(id, ma && typen.has(x.typ) ? { l: [{ ma, typId: x.typ, dok: null }] } : { grund: ma ? "Diesen Nachweis gibt es nicht mehr." : "Diese Person steht nicht mehr in den Stammdaten." }); continue; }
     let leute = []; if (x.art === "person") { const ma = personVon(x.person, A.leute); if (!ma) { aus.set(id, { grund: "Diese Person steht nicht mehr in den Stammdaten." }); continue; } leute = [ma]; }

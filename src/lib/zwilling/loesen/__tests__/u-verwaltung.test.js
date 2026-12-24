@@ -6,7 +6,7 @@ vi.mock("../../../../data/backendFlag.js", async (o) => ({ ...(await o()), readF
 vi.mock("../../../../supabase.js", () => ({ supabase: { rpc: async () => ({ data: null, error: null }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 schalterLeserSetzen(() => KARTE);
 const { MEM, setDemo, sSet } = await import("../../../storage.js"), { packWeek } = await import("../../../woche.js"), { setVerlaufAkteur } = await import("../../../verlauf.js");
-const { ausfuehren, zuruecknehmen, wahlLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, verwDing } = await import("../u-verwaltung.js"), { TUEREN, personVon } = await import("../u-verwaltung-tueren.js");
+const { ausfuehren, zuruecknehmen, wahlLesen } = await import("../ausfuehren.js"), { knoepfeFuer } = await import("../register.js"), { loesungFehler } = await import("../vertrag.js"), { LOESUNGEN, verwDing } = await import("../u-verwaltung.js"), { TUEREN, VERW_HAUS, verwLoesenTueren, personVon } = await import("../u-verwaltung-tueren.js");
 const { notificationsRepository } = await import("../../../../modules/notifications/repository.js");
 
 const NAMEN = ["Falk Demowski", "Bruno Probst-Probe", "Alba Testmann", "Piet Entwurf", "Joris Fernbach"], MA = NAMEN.map((name, i) => ({ id: `pa-ma-0${i + 1}`, name, vertrag: "vollzeit_168" })), id = (n) => MA.find((m) => m.name.startsWith(n)).id;
@@ -30,7 +30,7 @@ beforeEach(async () => {
 describe("die Knöpfe", () => {
   it("jede Lösung ist ganz, jede Tür gibt es, und jede der vier Ursachen hat je Sorte genau einen Hauptknopf", () => {
     for (const l of LOESUNGEN) { expect(loesungFehler(l)).toEqual([]); expect(typeof TUEREN[l.porte], l.id).toBe("function"); expect(l.wirkung(3, [])).toMatch(/\.$/); expect(`${l.knopf(1, [])}${l.knopf(4, [])}`).not.toMatch(/undefined|NaN/); }
-    for (const [u, d] of [["nachweis", "dokument:d1"], ["nachweis", "schicht:2026-12-28:0-1"], ["nachweis", "kompass:ma_nicht_planbar:gesamt"], ["ja", "abwesenheit:u1"], ["antwort", "antrag:t1"], ["abwesend", "kompass:abwesenheit_offen:gesamt"]]) for (const p of [V, C]) { const k = knoepfeFuer(u, [d], p).knoepfe; expect(k.filter((x) => x.haupt), d).toHaveLength(1); expect(k.length, d).toBeGreaterThan(1); }
+    for (const [u, d] of [["nachweis", "dokument:d1"], ["nachweis", "schicht:2026-12-28:0-1"], ["nachweis", "kompass:ma_nicht_planbar:gesamt"], ["termin", "dokument:d3"], ["termin", { id: "vorwarnung:a1", name: "Nachweis fehlt vor einer geplanten Schicht" }], ["ja", "abwesenheit:u1"], ["antwort", "antrag:t1"], ["abwesend", "kompass:abwesenheit_offen:gesamt"]]) for (const p of [V, C]) { const k = knoepfeFuer(u, [d], p).knoepfe; expect(k.filter((x) => x.haupt), JSON.stringify(d)).toHaveLength(1); expect(k.length, d).toBeGreaterThan(1); }
   });
   it("die Worte sagen, was geschieht ; ohne Recht bleibt die Aufgabe an die Verwaltung", () => {
     const D = [{ id: "dokument:d1", leute: ["pa-ma-01"], namen: ["Falk Demowski"] }, { id: "dokument:d3", leute: ["pa-ma-02"], namen: ["Bruno Probst-Probe"] }]; expect(knoepfeFuer("nachweis", D, V).knoepfe[0].knopf).toBe("2 Personen den neuen Nachweis anfordern"); expect(knoepfeFuer("nachweis", [D[0]], V).knoepfe[0].knopf).toBe("Falk Demowski den Nachweis anfordern");
@@ -51,6 +51,11 @@ describe("Nachweise", () => {
   it("die Schicht und die Person : was DORT fehlt ; ein Gesundheits-Nachweis steht nie beim Namen in der Nachricht", async () => {
     const r = await druck("nachweis", "nachweis-anfordern", ["schicht:2026-12-28:0-0"]); expect(r.namen).toEqual(["Falk Demowski"]); expect(glocken).toHaveLength(1); expect(glocken[0].text).toContain("SiPo-Schein"); expect(JSON.stringify([glocken, r])).not.toContain("G25");
     expect((await druck("nachweis", "nachweis-anfordern", ["mitarbeiter:pa-ma-03"])).text).toBe("Hier fehlt kein Nachweis mehr."); expect((await druck("nachweis", "nachweis-anfordern", ["dokument:weg"])).text).toContain("nicht mehr in der Personalakte");
+  });
+  it("Frist kommt erst : der Vorbote führt zur Meldung dahinter ; ein Vorbote ohne Papier bekommt diesen Knopf nicht", async () => {
+    const Z = { id: "vorwarnung:a1", name: "Nachweis fehlt vor einer geplanten Schicht — Erinnerung" }, T = verwLoesenTueren({ ...VERW_HAUS, quellen: async () => new Map([["vorwarnung:a1", "kompass:nachweis_laeuft_ab:dokument:person-pa-ma-03:dt-eh"]]) });
+    const r = await T.vwNachweisAnfordern({ dinge: ["vorwarnung:a1", "vorwarnung:weg"] }, V); expect(r).toMatchObject({ getan: ["vorwarnung:a1"], nicht: [["vorwarnung:weg", "Diese Meldung ist nicht mehr offen."]], namen: ["Alba Testmann"] }); expect(glocken[0].text).toContain("Erste Hilfe");
+    expect(knoepfeFuer("termin", [Z], V).knoepfe[0].knopf).toBe("Nachweis anfordern"); expect(knoepfeFuer("termin", [{ id: "vorwarnung:b", name: "1 Posten ohne Person" }], V).knoepfe.map((k) => k.id)).toEqual(["aufgabe-termin"]);
   });
   it("neues Datum an Ort und Stelle, dann zurück ; ein vergangener Tag geht nicht", async () => {
     expect((await druck("nachweis", "nachweis-datum", ["dokument:d1"], V, "2026-01-01")).text).toBe("Dieses Datum ist schon vorbei."); expect((await druck("nachweis", "nachweis-datum", ["dokument:d1"], V, "")).text).toBe("Es fehlt: Neu gültig bis.");
