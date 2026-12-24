@@ -828,3 +828,19 @@ Faits publiés par l'app d'avant (bf239b6ab6f), Teamleiter seul : 15 sur le type
 - Non fait chez moi : le chemin de retour, et deux poses de suite (P1 les a dans son banc).
 - 674000 : annulée par COORD4, essai arrêté, **aucun verdict** sur 8d12b2aede8.
 - « ohne Satz » du Teamleiter sur Lohn (automatisch) : fausse piste. Dix lignes aussi chez la Geschäftsführung et au Lohn.
+
+## 24.12.2026 · faux « fehlt / 0 » page par page, production a969fa5e268 (douze profils, données inventées)
+**Défaut 1 : Projektmanager, Rentabilität (/rentab).** Carburant compté 0,00 € au lieu de « nicht gelesen ».
+- Mêmes chantiers, même moment : Musterstadt 0,00 € chez lui, 10,48 € chez la Geschäftsführung ; Übungstal Tunnel « Kosten 0 € » contre 16 € ; 13 alarmes contre 15.
+- Cause : le serveur ne lui donne pas `state:fuelwk` ; la page compte le vide comme zéro. Kosten, Gewinn, Marge, Prognose suivent.
+- Sa visite n'enregistre rien de faux (seules ses notifications changent). Statistiker reçoit la clé : pas touché.
+- Correction attendue, sans changer un droit : « nicht gelesen » au carburant, et la réserve sous Kosten et Gewinn.
+
+**Défaut 2 : « LN fehlt » écrit dans la file commune pour des LN déjà reçus.**
+- Quand quelqu'un ouvre Leistungsnachweise › Postfach, neuf cas « LN fehlt · Baustelle · n Schichten » (texte « Bestätigte Schichten ohne LN ») entrent dans la file : la LN-Beauftragte passe de 4 à 24 « LN fehlt » sur sa Lage.
+- KW 52, sur l'écran Deckung de la même page : 4 vraiment sans LN, 3 « Prüfung erwartet, gedeckt durch 1 ». Modellingen Hbf : 2 sur 2 sont reçus, et pourtant « LN fehlt ». Les 4 vrais sont comptés deux fois (déjà dans la file).
+- KW 51 (13 Schichten) : l'écran Deckung de cette semaine n'a pas été ouvert ; deux LN de Modellingen vus « Rücklauf liegt zur Prüfung vor ».
+- Cause : `postfachRadarKonstate` (src/modules/zwillingZustand/assistenten.js) garde tout ce qui n'est pas « gedeckt » ou « ausnahme » ; il faut seulement `ln_fehlt`. Déjà dans l'ancienne production.
+
+**Rien de faux trouvé** pour Lohn, QM, Verwaltung, Einsatzleitung, Material, Unterkunft, Kraftstoff, Fuhrpark, Fahrgemeinschaft, Statistiker, Teamleiter. Limite : l'outil compare les phrases « fehlt / 0 / keine » à celles de la Geschäftsführung ; un chiffre faux sans ces mots lui échappe.
+Lecture des LN lente (25 s) ou tombée : pas de « LN fehlt » en plus ; mais l'appareil avait déjà lu une fois, le tout premier démarrage n'est pas essayé.
