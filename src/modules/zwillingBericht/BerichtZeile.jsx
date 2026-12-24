@@ -11,6 +11,7 @@ import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../lib/imLeerlauf.js";
 import { verlaufAkteur } from "../../lib/akteurKarte.js";
+import { ansichtenVon } from "../../lib/roles.js";
 import { autopilotBerichtAn } from "./schalter.js";
 import { berichtSicht } from "./bericht.js";
 
@@ -65,9 +66,10 @@ export function BerichtBild({ sicht, auf = false, onAuf = null, onSteuerung = nu
 
 /**
  * @param geh     (view) ouvre un écran de l'app (la Lage le donne) ; absent : pas de bouton
+ * @param steuerung  porte de banc : ce profil a l'écran Zwilling-Steuerung (défaut : son menu, lib/roles.js)
  * @param lesen   porte de banc : ({ profil, jetzt }) => Promise<berichtVon(…)> (défaut : lesen.js, chargé à la demande)
  */
-export default function BerichtZeile({ jetzt = null, lesen = null, geh = null, offen = false }) {
+export default function BerichtZeile({ jetzt = null, lesen = null, geh = null, offen = false, steuerung = null }) {
   const an = autopilotBerichtAn();
   const profil = useMemo(() => (verlaufAkteur() || {}).drole || "", []);
   const [b, setB] = useState(null), [auf, setAuf] = useState(offen);
@@ -84,6 +86,8 @@ export default function BerichtZeile({ jetzt = null, lesen = null, geh = null, o
     return () => { lebt = false; if (typeof halt === "function") halt(); };
   }, [an, profil, lesen, jetzt]);
   const sicht = useMemo(() => (b ? berichtSicht(b) : null), [b]);
+  // le bouton n'existe que pour qui a cet écran dans son menu : sinon il ne mènerait nulle part
+  const hin = useMemo(() => { if (!an || !geh) return false; if (steuerung != null) return !!steuerung; try { return Array.from(ansichtenVon(profil) || []).includes("zwilling_regler"); } catch { return false; } }, [an, geh, steuerung, profil]);
   if (!an) return null;
-  return <BerichtBild sicht={sicht} auf={auf} onAuf={() => setAuf(!auf)} onSteuerung={geh ? () => geh("zwilling_regler") : null} />;
+  return <BerichtBild sicht={sicht} auf={auf} onAuf={() => setAuf(!auf)} onSteuerung={hin ? () => geh("zwilling_regler") : null} />;
 }
