@@ -229,7 +229,7 @@ const GED = (() => {
     wo.forEach(z => { z.zaehlt = erste >= 0 && z.k >= erste && !z.lauf; if (z.zaehlt) for (const k of ['mit', 'ohne', 'neu', 'p1', 'p2']) { sum[k].n += z[k].n; sum[k].s += z[k].s; sum[k].p += z[k].p; } });
     const q = o => o.n ? Math.round(o.s / o.n * 1000) / 10 : null, alle = { n: sum.mit.n + sum.ohne.n + sum.neu.n, s: sum.mit.s + sum.ohne.s + sum.neu.s }, frei = { n: sum.ohne.n + sum.neu.n, s: sum.ohne.s + sum.neu.s }, gez = wo.filter(z => z.zaehlt);
     return (DAUER = { wochen: wo, sum, alle, frei, faelle: alle.n, quoteOhne: q(alle), quoteMit: q(frei), quoteAbzug: q(sum.mit), quote1: q(sum.p1), quote2: q(sum.p2), erkannt: alle.s ? Math.round(sum.mit.s / alle.s * 1000) / 10 : null, anteilAbzug: alle.n ? Math.round(sum.mit.n / alle.n * 1000) / 10 : null,
-      von: gez.length ? gez[0].w : null, bis: gez.length ? gez[gez.length - 1].w : null, n: gez.length, voll: gez.filter(z => z.k >= 8).length, jetzt, genug: sum.mit.n >= 100 && gez.length >= 13, noetig: 13, spaet: A.spaetN == null ? null : A.spaetN, datiert: !!A.spaet });
+      von: gez.length ? gez[0].w : null, bis: gez.length ? gez[gez.length - 1].w : null, n: gez.length, voll: gez.filter(z => z.k >= 8).length, jetzt, spaet: A.spaetN == null ? null : A.spaetN, datiert: !!A.spaet });
   }
   /* ----- die Tafel „Gelernt“ ----- */
   const NAV = ['Überblick', 'Entscheidungen', 'Antworten', 'Vorhersage', 'Auf Dauer'], band = art => { try { return anBand(art); } catch (x) { return ''; } };
@@ -265,7 +265,7 @@ const GED = (() => {
       z(`Nach einer Absage blieb der Platz ${de(G.bliebOffen)} Mal leer.`, C.gelb, `${de(G.dannBesetzt)} Mal fand sich ein Ersatz.`)].join('');
     const aendert = !DA || !G.n ? '' : [
       ge.length ? z(`${ge.length === 1 ? 'Ein Vorschlag ist' : ge.length + ' Vorschläge sind'} dadurch jetzt anders.`, C.gelb, ge.map(q => fallVon(q.fall).n).slice(0, 3).join(', ')) : z(rech ? 'Die Vorschläge werden gerade neu gerechnet …' : 'Im Moment ändert sich dadurch kein Vorschlag.', C.soft, rech ? '' : 'In den besten Vorschlägen von heute steckt niemand, der einen Abzug hat.'),
-      D && D.quoteAbzug != null && D.quoteOhne != null ? z(D.quoteAbzug > D.quoteOhne ? `Die Regel stimmt bisher: Wer einen Abzug hatte, sagte danach in ${pz(D.quoteAbzug)} der Fälle ab.` : 'Die Regel ist noch nicht belegt: Wer einen Abzug hatte, sagte danach nicht öfter ab.', D.quoteAbzug > D.quoteOhne ? C.mint : C.gelb, `Bei allen waren es ${pz(D.quoteOhne)}.${D.genug ? '' : ' Für ein festes Urteil sind es noch zu wenige Wochen.'}`) : ''].join('');
+      D && D.quoteAbzug != null && D.quoteOhne != null ? z(D.quoteAbzug > D.quoteOhne ? `Die Regel stimmt bisher: Wer einen Abzug hatte, sagte danach in ${pz(D.quoteAbzug)} der Fälle ab.` : 'Die Regel ist noch nicht belegt: Wer einen Abzug hatte, sagte danach nicht öfter ab.', D.quoteAbzug > D.quoteOhne ? C.mint : C.gelb, `Bei allen waren es ${pz(D.quoteOhne)}. Gestützt auf ${zahl(D.n, 'Woche', 'Wochen')}.`) : ''].join('');
     return teil(chip('Gedächtnis', C.blau) + `<h2>Was die App gelernt hat</h2><p>${kurzSatz()}</p>` + tabs + gvNav(0)) + (weiss ? teil(`<h3>Das weiß sie</h3><div class="vlern">${weiss}</div>`, 'eng') : '') + (aendert ? teil(`<h3>Das ändert es</h3><div class="vlern">${aendert}</div>`, 'eng') : '')
       + `<div class="teil eng fuell vmehrT"><button class="mini vmehr" data-do="gmehr" aria-expanded="false">Alle Zahlen zeigen${ico('next')}</button></div>${unten()}`;
   }
@@ -359,7 +359,7 @@ const GED = (() => {
     const D = aufDauer(); if (!D) return teil('<h3>Hilft das Gedächtnis auf Dauer?</h3><p class="ngl">nicht gelesen: Die Antworten je Woche fehlen hier noch.</p>', 'eng fuell');
     const pz = v => v == null ? 'nicht gelesen' : komma(v) + ' %', kwN = t => { const d = new Date(t + 'T12:00:00Z'), w = new Date(d); w.setUTCDate(d.getUTCDate() + 3 - ((d.getUTCDay() + 6) % 7)); const j = new Date(Date.UTC(w.getUTCFullYear(), 0, 4)); return 1 + Math.round(((w - j) / 864e5 - 3 + ((j.getUTCDay() + 6) % 7)) / 7); }, tg = t => t.slice(8, 10) + '.' + t.slice(5, 7) + '.' + t.slice(0, 4), A = Z.auto ? Z.auto.auftraege : null;
     const besser = D.quoteMit != null && D.quoteOhne != null && D.quoteMit < D.quoteOhne, warnt = D.quoteAbzug != null && D.quoteOhne != null && D.quoteAbzug > D.quoteOhne;
-    const urteil = !D.faelle ? 'Noch keine Woche lässt sich nachspielen.' : (D.genug ? '' : `Für ein Urteil auf Dauer ist das noch zu wenig: ${D.n} Wochen und ${de(D.sum.mit.n)} Antworten von Personen mit Abzug. Nötig sind mindestens ${D.noetig} Wochen und 100 Antworten. Bis jetzt: `)
+    const urteil = !D.faelle ? 'Noch keine Woche lässt sich nachspielen.' : `Gestützt auf ${zahl(D.n, 'Woche', 'Wochen')} und ${de(D.sum.mit.n)} ${D.sum.mit.n === 1 ? 'Antwort' : 'Antworten'} von Personen mit Abzug: `
       + (warnt ? `Personen mit Abzug haben öfter abgesagt: <b class="hell">${pz(D.quoteAbzug)}</b> gegen ${pz(D.quoteOhne)} bei allen. ` : `Personen mit Abzug haben nicht öfter abgesagt: ${pz(D.quoteAbzug)} gegen ${pz(D.quoteOhne)} bei allen. `)
       + (besser ? `Bei Personen ohne Abzug waren es <b class="hell">${pz(D.quoteMit)}</b> statt ${pz(D.quoteOhne)} bei allen.` : `Bei Personen ohne Abzug waren es nicht weniger: ${pz(D.quoteMit)} gegen ${pz(D.quoteOhne)} bei allen.`);
     const zelle = o => o.n ? `${o.s} von ${o.n}` : '<span class="ngl">–</span>';

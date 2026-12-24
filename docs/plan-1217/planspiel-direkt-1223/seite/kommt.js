@@ -144,9 +144,7 @@ function rueck(montag, damals) {
 const ZEITD = (typeof ZUSATZ !== 'undefined' && ZUSATZ && ZUSATZ.zeit) || null;
 /* Jede Messreihe darf fehlen (null). Der Grund steht in ZUSATZ.zeit.nichtGelesen: „nicht gelesen“ oder „für dein Profil nicht sichtbar“. Nie eine 0 dafür. */
 const zfehltT = k => (ZEITD && ZEITD.nichtGelesen && ZEITD.nichtGelesen[k]) || 'nicht gelesen';
-const FRIST = [{ key: '7t', n: 1, t: '1 Woche' }, { key: '30t', n: 4, t: '4 Wochen' }, { key: '90t', n: 13, t: '13 Wochen' }], REGEL_MIN = 3, IST_AB = .8, TANK_AB = 10;
-/* erst ab so vielen verglichenen Wochen sagt die Seite eine Genauigkeit (dieselbe Zahl wie die Karte der App: MIN_VERGLEICHE) */
-const GENAU_AB = 5;
+const FRIST = [{ key: '7t', n: 1, t: '1 Woche' }, { key: '30t', n: 4, t: '4 Wochen' }, { key: '90t', n: 13, t: '13 Wochen' }], REGEL_MIN = 1, IST_AB = .8, TANK_AB = 10;
 /** Das Fenster mit seinen Tagen: vom Montag bis zum Sonntag der letzten Woche ; fällig am Montag danach. Ohne Angabe: die Woche der Lesung. */
 const zfen = (j, T = KOM ? KOM.montagHeute : '') => (T ? { von: T, bis: plusT(T, 7 * FRIST[j].n - 1), faellig: plusT(T, 7 * FRIST[j].n) } : { von: '', bis: '', faellig: '' });
 const zvb = (a, b) => deT(a) + ' bis ' + deT(b), zvbK = (a, b) => deK(a) + ' bis ' + deK(b), znoetig = j => REGEL_MIN + FRIST[j].n;
@@ -238,14 +236,13 @@ function zfrist(j) {
   const vorbei = fest.filter(e => e.stand !== 'offen'), wochen = new Set(fv.map(e => e.von)).size, uN = su(zeilen, q => q.probe.n), uS = su(zeilen, q => q.n);
   return { j, frist: F, fen: zfen(j), rueck: zeilen, abL,
     /* von der App vorher geschrieben */
-    ab: { n: fest.length, abgelaufen: vorbei.length, vergleichbar: fv.length, luecke: vorbei.length - fv.length, ohne: abL.length - fest.length, wochen, erster: zerster(j, fest), genau: wochen >= GENAU_AB ? zstat(fv) : null },
+    ab: { n: fest.length, abgelaufen: vorbei.length, vergleichbar: fv.length, luecke: vorbei.length - fv.length, ohne: abL.length - fest.length, wochen, erster: zerster(j, fest), genau: wochen ? zstat(fv) : null },
     /* heute nachgerechnet: n = mit Ergebnis ; gesichert = die Wochen davor standen am Vorhersagetag schon so in der App ; spaet = sie kamen später oder wurden geändert (oder es ist nicht belegbar) */
     uebung: { n: uN, gesichert: uS, spaet: uN - uS }, vergleiche: fv.length };
 }
-/** Die Genauigkeit in einem Satz: k = nicht (kein vergleichbarer Fall) · wenig (unter 5 Wochen) · gemessen. Nur „gemessen“ nennt eine Zahl. */
+/** Die Genauigkeit in einem Satz: k = nicht (kein vergleichbarer Fall) · gemessen. Ab der ersten verglichenen Woche steht die Zahl da, mit der Zahl der Fälle und Wochen. */
 function zgenau(Z) {
-  const A = Z.ab, F = Z.frist, E = A.erster; if (A.genau) return { k: 'gemessen', wort: `im Mittel ${std(A.genau.mittel)} daneben`, satz: `Das sind ${zpct(A.genau.pct)} der Ansage, gemessen an ${zahl(A.vergleichbar, 'Fall', 'Fällen')} aus ${zahl(A.wochen, 'Woche', 'Wochen')}. Größte Abweichung: ${std(A.genau.max)}.` };
-  if (A.vergleichbar) return { k: 'wenig', wort: 'noch keine Aussage', satz: `Verglichen ${A.wochen === 1 ? 'ist erst 1' : `sind erst ${A.wochen}`} von ${GENAU_AB} nötigen Wochen. Die Abweichungen stehen bei den abgegebenen Vorhersagen.` };
+  const A = Z.ab, F = Z.frist, E = A.erster; if (A.genau) return { k: 'gemessen', wort: `im Mittel ${std(A.genau.mittel)} daneben`, satz: `${A.genau.pct == null ? 'Gemessen' : `Das sind ${zpct(A.genau.pct)} der Ansage, gemessen`} an ${zahl(A.vergleichbar, 'Fall', 'Fällen')} aus ${zahl(A.wochen, 'Woche', 'Wochen')}. Größte Abweichung: ${std(A.genau.max)}.` };
   const wann = E.tag ? (E.da ? `Erster Vergleich ab ${deT(E.tag)}.` : `Die erste Vorhersage der App für ${F.t} beginnt frühestens am ${deT(E.von)}: Vergleich ab ${deT(E.tag)}.`) : zdatStand() === 'ng' ? 'Das Register der App ist nicht gelesen.' : `Die App schreibt für ${F.t} noch keine Vorhersage: Darum gibt es noch keinen Tag für den ersten Vergleich.`;
   return { k: 'nicht', wort: 'nicht gemessen', satz: `${A.luecke ? `${zahl(A.luecke, 'Frist ist', 'Fristen sind')} abgelaufen, aber das Ergebnis ist noch nicht vollständig gemessen. ` : ''}Nötig sind ${znoetig(Z.j)} gemessene Wochen: ${REGEL_MIN} vor der Vorhersage und ${F.n} danach. ${wann}` };
 }
@@ -371,7 +368,7 @@ function fensterReg(j) {
   const n = k => l.filter(e => e.art === k).length, A = Z.ab, U = l.filter(e => e.art === 'rueck' || e.art === 'probe');
   return fenster('Alle Vorhersagen für ' + F.t, `<p><b>Genauigkeit: ${G.wort}.</b> ${G.satz}</p><p>${zart('fest')} hat die App vorher geschrieben. Sie wird nie geändert und bleibt stehen, auch wenn ihre Zeit vorbei ist. ${zart('probe')} ist heute nachgerechnet, nur mit den Wochen vor dem Vorhersagetag. Damals hat diese Zahl niemand gesehen: Sie zählt nicht. ${zart('rueck')} heißt: Die Wochen davor standen an dem Tag schon so in der App. Auch sie zählt nicht. ${zart('heute')} sagt die Regel jetzt an: Das Planspiel speichert nichts.</p>`
     + `<p class="kleinp" id="zregZahl">${F.t}: ${zdatStand() === 'ng' && !A.n ? 'abgegebene Vorhersagen nicht gelesen' : `${zahl(A.n, 'abgegebene Vorhersage', 'abgegebene Vorhersagen')}, ${zahl(A.abgelaufen, 'abgelaufene Frist', 'abgelaufene Fristen')}, ${zahl(A.vergleichbar, 'vergleichbarer Fall', 'vergleichbare Fälle')}${zdatStand() === 'ng' ? ' (ohne das Register der App: nicht gelesen)' : ''}`} · ${zahl(Z.uebung.n, 'Übung', 'Übungen')} im Rückblick, davon ${Z.uebung.gesichert} mit gesicherter Grundlage${U.length > Z.uebung.n ? ` · ${zahl(U.length - Z.uebung.n, 'weitere Übung', 'weitere Übungen')} ohne Ergebnis` : ''} · ${n('heute')} heute angesagt (${zvb(fen.von, fen.bis)}).</p>`
-    + `<p class="kleinp">Regel: ${(R.find(r => r.regel) || {}).regel || 'nicht gelesen'}, mindestens ${REGEL_MIN} Wochen. Annahme der Regel: Die nächsten Wochen laufen wie die Mitte der letzten Wochen. Feiertage, neue Aufträge und Ausfälle rechnet sie nicht ein. Gerechnet wird in ganzen Wochen ab Montag. Gesichert heißt: Keine Zeile der Wochen davor wurde am Vorhersagetag oder später angelegt oder geändert. Einen älteren Stand bewahrt die App nicht auf, gelöschte Zeilen sind nicht zu sehen.</p>${SCHIEB}`
+    + `<p class="kleinp">Regel: ${(R.find(r => r.regel) || {}).regel || 'nicht gelesen'}, ab der ersten gemessenen Woche. Annahme der Regel: Die nächsten Wochen laufen wie die Mitte der letzten Wochen. Feiertage, neue Aufträge und Ausfälle rechnet sie nicht ein. Gerechnet wird in ganzen Wochen ab Montag. Gesichert heißt: Keine Zeile der Wochen davor wurde am Vorhersagetag oder später angelegt oder geändert. Einen älteren Stand bewahrt die App nicht auf, gelöschte Zeilen sind nicht zu sehen.</p>${SCHIEB}`
     + `<div class="breit"><table class="tab ztab zregtab" data-j="${j}"><thead><tr><th>Vorhersagetag</th><th>Art und Reihe</th><th>Für</th><th>Angesagt</th><th>Eingetroffen</th><th>Abweichung</th><th>Grundlage</th></tr></thead><tbody>${l.map(zeile).join('')}</tbody></table></div>`
     + `<p class="kleinp">${gf ? '' : 'Beträge sehen nur Geschäftsführung und Administrator: Hier steht die Abweichung in Prozent der Ansage. '}Prozent heißt: gemessen an der Ansage.</p><div class="paar" style="margin-top:12px">${kn('zu', 'Schließen', 'check')}</div>`);
 }
@@ -396,4 +393,4 @@ if (typeof MSATZ !== 'undefined') {
   if (!MSATZ.kosten) MSATZ.kosten = () => { let K = null; try { K = kostenVergleich(); } catch (x) { K = null; }
     return RE.m.kosten.satz + (K && K.A.n ? ` Schätzung gegen Ist: ${K.A.n} Fahrten verglichen, im Mittel ${komma(K.A.pct)} % daneben. Nächte: 0 Vergleiche.` : ' Schätzung gegen Ist: 0 Vergleiche.'); };
 }
-const KOMMT = { zustand, zahlenZustand, rueck, jeHeute, annahmen, ketteDamals, UHR_BEI, wochen: KWOCHEN, stundeZeile, kfall, zreihen, zreihe, zfehltT, zfest, zfrist, zgenau, zerster, zdatStand, zfen, zregister, zgrund, kostenVergleich, fensterReg, kern: () => !!KOM && kernDa(), hbis: HBIS, FRIST, GENAU_AB, REGEL_MIN, IST_AB, TANK_AB, zeit: ZEITD }; window.KOMMT = KOMMT;
+const KOMMT = { zustand, zahlenZustand, rueck, jeHeute, annahmen, ketteDamals, UHR_BEI, wochen: KWOCHEN, stundeZeile, kfall, zreihen, zreihe, zfehltT, zfest, zfrist, zgenau, zerster, zdatStand, zfen, zregister, zgrund, kostenVergleich, fensterReg, kern: () => !!KOM && kernDa(), hbis: HBIS, FRIST, REGEL_MIN, IST_AB, TANK_AB, zeit: ZEITD }; window.KOMMT = KOMMT;
