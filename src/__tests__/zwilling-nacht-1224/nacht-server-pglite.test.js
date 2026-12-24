@@ -1,5 +1,5 @@
 // ============================================================
-//  ZWILLING-SMART-3 (24.12.2026) · T3, LA NUIT AU SERVEUR : la migration 20261224016100 et la fonction « zwilling-nacht » (le PAQUET déployé), sur le monde de banc.
+//  ZWILLING-SMART-3 (24.12.2026) · T3, LA NUIT AU SERVEUR : la migration 20261224015900 et la fonction « zwilling-nacht » (le PAQUET déployé), sur le monde de banc.
 //  Le même résultat que le calcul de l'app en un trait ; aucune écriture dans le plan ; une tranche à la fois ; les noms effacés à la fin.
 // ============================================================
 import { anwendenOhneLesen as __anwenden } from "../../../scripts/paie-garde.mjs";
@@ -20,7 +20,7 @@ import { artikelStand, materialVerlauf } from "../../modules/material/logic.js";
 import { suchLinks, suchFiche } from "../../modules/unterkunft/entscheidung.js";
 
 const lies = (f) => __anwenden(() => fs.readFileSync(path.join(process.cwd(), "supabase", f), "utf8"));
-const NAME = "20261224016100_zwilling_nacht_server_1224", MIG = lies(`migrations/${NAME}.sql`), INV = lies(`rollback/${NAME}_inverse.sql`), AN = "zwilling:nacht_server_1224";
+const NAME = "20261224015900_zwilling_nacht_server_1224", MIG = lies(`migrations/${NAME}.sql`), INV = lies(`rollback/${NAME}_inverse.sql`), AN = "zwilling:nacht_server_1224";
 let db, heute, morgen;
 const q = async (s, p) => (await db.query(s, p)).rows, eins = async (s, p) => Object.values((await q(s, p))[0])[0];
 const karte = (o) => q("update public.app_config set value = value || $1::jsonb where key = 'read_from'", [JSON.stringify(o)]);

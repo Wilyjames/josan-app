@@ -1,7 +1,7 @@
 // Edge Function "zwilling-nacht" — T3, la nuit au serveur (24.12.2026, ZWILLING-SMART-3).
 // Un appel = une tranche du calcul « der Zwilling probt morgen » (kern.js). N'écrit jamais dans le plan, n'envoie rien.
 // PORTE : la clé service (Authorization: Bearer <SUPABASE_SERVICE_ROLE_KEY>, appel à la main), ou l'horloge (x-uhr-zeit / x-uhr-sig, HMAC jugé par la base :
-// zwilling_nacht_tor, migration 20261224016100) ; sinon 401. Déploiement avec --no-verify-jwt. {"messen":true} (clé service, ou signature de la base) : mesure à blanc, des nombres seulement.
+// zwilling_nacht_tor, migration 20261224015900) ; sinon 401. Déploiement avec --no-verify-jwt. {"messen":true} (clé service, ou signature de la base) : mesure à blanc, des nombres seulement.
 // DÉPLOIEMENT : le coordinateur, projet de test d'abord (docs/schalter/zwilling-nacht-server-1224.md). Jamais par le lot.
 // Env (injectés par la plateforme, aucun secret dans le dépôt) : SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
 

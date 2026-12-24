@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261224016100_zwilling_nacht_server_1224 · ZWILLING-SMART-3 (24.12.2026, donné par COORD à 22:15 ; mesure : prets/SRV2-NACHT-SERVEUR.md)
+-- 20261224015900_zwilling_nacht_server_1224 · ZWILLING-SMART-3 (24.12.2026, donné par COORD à 22:15 ; mesure : prets/SRV2-NACHT-SERVEUR.md)
 -- LA NUIT AU SERVEUR : la fonction de bord « zwilling-nacht » rejoue demain, tranche par tranche ; ici, sa table de travail, ses portes et son horloge.
 -- ELLE N'ÉCRIT JAMAIS DANS LE PLAN, n'envoie aucun message. Le résultat (sans nom, sans geste) va dans zwilling_nacht_probe (20261224008800), que l'app lit déjà.
 -- CLÉ : zwilling:nacht_server_1224 (éteinte). AUS : le tic rend « aus » sans rien lire d'autre, sans rien écrire : poser la tâche n'allume rien.
@@ -8,7 +8,7 @@
 --  ② zwilling_nacht_uhr (une ligne) : adresse, dernier appel. zwilling_nacht_verbraucht : une signature ne vaut qu'une fois.
 --  ③ zwilling_nacht_nehmen / _speichern / _scheitern : une tranche à la fois ; une tranche tombée est rejouée une fois, puis le jour est « fehler ».
 --  ④ zwilling_nacht_ticken : chaque minute, de 02:10 à 03:40 à Berlin, seulement s'il reste une tranche. ⑤ zwilling_nacht_tor : la porte HMAC.
--- INVERSE : supabase/rollback/20261224016100_zwilling_nacht_server_1224_inverse.sql · BANC : src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js
+-- INVERSE : supabase/rollback/20261224015900_zwilling_nacht_server_1224_inverse.sql · BANC : src/__tests__/zwilling-nacht-1224/nacht-server-pglite.test.js
 -- =============================================================================
 create table if not exists public.zwilling_nacht_lauf (
   tag          date primary key,
@@ -44,9 +44,9 @@ do $$
 begin
   if to_regclass('public.tabellen_klassen') is null then return; end if;
   insert into public.tabellen_klassen (tabelle, klasse, begruendung, quelle_key, ordnung) values
-    ('zwilling_nacht_lauf', 'system', '24.12 (20261224016100) : Arbeitsstand der Nachtprobe, am nächsten Tag weg.', null, 0),
-    ('zwilling_nacht_uhr', 'system', '24.12 (20261224016100) : Adresse und letzter Aufruf der Nachtprobe (eine Zeile).', null, 0),
-    ('zwilling_nacht_verbraucht', 'system', '24.12 (20261224016100) : verbrauchte Signaturen der Nacht-Uhr, 10 Minuten.', null, 0)
+    ('zwilling_nacht_lauf', 'system', '24.12 (20261224015900) : Arbeitsstand der Nachtprobe, am nächsten Tag weg.', null, 0),
+    ('zwilling_nacht_uhr', 'system', '24.12 (20261224015900) : Adresse und letzter Aufruf der Nachtprobe (eine Zeile).', null, 0),
+    ('zwilling_nacht_verbraucht', 'system', '24.12 (20261224015900) : verbrauchte Signaturen der Nacht-Uhr, 10 Minuten.', null, 0)
   on conflict (tabelle) do nothing;
 end $$;
 
