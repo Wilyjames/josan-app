@@ -21,11 +21,15 @@ Lot 6 : prévu → réel, sans table. Le « Ja » de « Ein Ziel, drei Pläne »
 
 Montage (décision COORD 24.12) : une seule page, trois portes, rien en haut. `GelerntTuer.jsx` est une ligne calme (« 12 Sachen gelernt. · Ansehen ») qui ouvre la page sur place ; `GelerntHost.jsx` est la prise légère (clé éteinte : rien n'est chargé). Posée dans la Lage de Smart (`smart/components/Lage.jsx`, après « Deine Aufträge an Wily ») et chez Wily sous les réponses (`assistent/components/AssistentFrage.jsx`, avant la saisie) : une ligne et un import dans chacun.
 
+Meilleure proposition suivante (décision COORD 24.12 : les hypothèses, jamais un classement de personnes) : `zielPlan1224/gebraucht.js` lit, dans les semaines déjà chargées, ce que le chantier a vraiment demandé la dernière fois (personnes abgerechnet par Schicht, jours, heures). Clé allumée, « Ein Ziel, drei Pläne » part de là quand la personne n'a rien dit, et le dit : « Gelernt: 12 statt 10 Leute je Schicht, wie zuletzt gebraucht (KW 51). » Ce que la personne dit elle-même n'est jamais écrasé (« Du hast 10 gesagt, das gilt. »). Pas encore : trajet et matériel.
+
 ## Ce qui ne change pas
 
 Rien n'est gardé à côté : aucune table, aucune clé de stockage. Aucune ligne ne nomme une personne. Les droits de chaque source restent ceux de sa porte. La maison de la mémoire dans la ville n'a pas encore la porte (prise demandée à JUMEAU-1).
 
 ## Essais
+
+`src/modules/zielPlan1224/__tests__/gebraucht-1224.test.js` : dernière semaine passée, avant/après en clair, clé éteinte = hypothèses d'hier à l'identique.
 
 `src/modules/zielPlan1224/__tests__/plan-ist-1224.test.js` : avant, pendant, après la semaine ; repris ; semaine pas lue ; aucune personne dans la phrase.
 
