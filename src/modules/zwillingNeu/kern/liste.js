@@ -256,11 +256,11 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   if (rechnet) laedt.push(...(D ? [] : ["Laufende Abläufe", "Aufgaben"]), ...(F && Array.isArray(F.faelle) ? [] : ["Berechnete Fälle der Woche"]));
   if (!F || !Array.isArray(F.faelle)) nicht.push("Berechnete Fälle der Woche"); else for (const x of L(F.nichtGelesen)) {
     const sorte = s(x && x.sorte ? x.sorte : x), bei = SORTE_BEI[sorte];
-    const offen = () => { if (SORTE[sorte]) thema(SORTE[sorte][0], sorte); else nicht.push(sorte); };
-    if (!bei || istLeitung(p) || bei.includes(p)) { offen(); continue; }
+    const fehlt = (x1) => { if (SORTE[x1]) thema(SORTE[x1][0], x1); else nicht.push(x1); };
+    if (!bei || istLeitung(p) || bei.includes(p)) { fehlt(sorte); continue; }
     // seulement parce que ce profil en remplace un autre : une maison que ses droits lui ferment n'est pas « nicht gelesen », elle ne se lira jamais ; ce qu'il en reçoit vient de la file du serveur
     const fuer = bei.filter((q) => vertretung && vertretung[q] === p); if (!fuer.length) continue;
-    if (/nicht sichtbar$/.test(s(x && x.grund))) fuer.forEach((q) => zu.add(q)); else offen();
+    if (/nicht sichtbar$/.test(s(x && x.grund))) fuer.forEach((q) => zu.add(q)); else fehlt(sorte);
   }
 
   // « Später » : la règle du Kompass (aufschubFuer), sur le fait tel que la file le donne ; la Lage compte de la même façon
