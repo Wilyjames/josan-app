@@ -32,6 +32,8 @@ La semaine du but se charge toute seule (`wocheLaden.js`) : si elle n'est pas en
 
 Anfahrt (`anfahrt.js`) : chaque plan porte la route de ses personnes jusqu'au chantier (« 351 km in der Woche · weiteste 90 km · 2 ohne Strecke »), avec la lecture de distance du Wochenplan (`planenSmart/planung/saetze.js#entfernung` sur `state:distanzmatrix`), remise par l'hôte : aucun second calcul. L'adresse du chantier vient du but (« Ziel ändern ») ou d'un Kasten qui porte déjà ce chantier. Route pas calculée, adresse absente, matrice pas lue : dit, jamais zéro.
 
+Matériel dans le même « Ja » (décision COORD 24.12, b) : si le chantier a déjà tourné, ce qu'il a porté alors (par article, la quantité la plus fréquente par jour, jamais un destinataire) est écrit dans le Kasten lui-même (`mat`), par la même écriture ; le même « Rückgängig » enlève tout. L'empreinte du Kasten porte le matériel : modifié entre-temps, le retour refuse au lieu d'effacer en silence. Chantier neuf : rien n'est inventé.
+
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
