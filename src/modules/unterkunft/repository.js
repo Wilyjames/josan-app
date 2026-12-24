@@ -340,7 +340,17 @@ const _roh = {
   },
 
   /** Loger un Mitarbeiter sur une période — et, depuis le 04.09, SUR UN LIT. */
-  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "" } = (ukLeereEingabeAn() ? {} : undefined), akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
+  /** T4 24.12 (stilleBetten.js) — « Plan senden » est parti : ces séjours muets sont annoncés, une seule écriture, puis la cloche d'entrée de chacun. Rejoué : rien. */
+  async stilleMelden(liste, akteur) {
+    const alt = await _roh.liste(), wer = new Set((liste || []).map((x) => `${x.unterkunftId}|${x.belegungId}`)), neu = [];
+    const nach = alt.map((u) => { const da = (u.belegungen || []).some((b) => b && b.still && wer.has(`${u.id}|${b.id}`)); return !da ? u : { ...u, belegungen: u.belegungen.map((b) => { if (!b || !b.still || !wer.has(`${u.id}|${b.id}`)) return b; const rest = { ...b }; delete rest.still; neu.push({ u, b: rest }); return rest; }) }; });
+    if (!neu.length) return 0;
+    await sSet(UNTERKUNFT_KEY, { unterkuenfte: nach });
+    for (const { u, b } of neu) { await logEreignis({ domaene: "unterkunft", aktion: "mitgeteilt", akteur, ref: u.id, details: { wer: b.name || b.maId, von: b.von, bis: b.bis || "offen" } }); await meldeBelegungMa(u, b, "Unterkunft zugewiesen"); }
+    invalidiere();
+    return neu.length;
+  },
+  async belegen(id, { maId, name, von, bis = "", bett = "", clientRequestId = null, grund = "", still = false } = (ukLeereEingabeAn() ? {} : undefined), akteur) {   // RETEST 3.5 B1 : `grund` = la confirmation « trotzdem zuordnen », portée au Verlauf
     if (!von) throw new Error("Beginn (von) ist Pflicht.");
     // ============================================================
     //  BUGS-947 · S199-6 — UNE FIN AVANT SON DÉBUT N'EST PAS UN SÉJOUR.
@@ -400,7 +410,7 @@ const _roh = {
     // au banc S53 ⑥b (« c'est le LIT qui parle alors ») ; ce qui manquait était LE MOT : il remonte avec le séjour.
     const selbstHier = (u.belegungen || []).filter((x) => x && selbeKopf(x, { maId, name }) && zeitraumUeberlappt(x.von, x.bis, von, bis));
     await monateSperrePruefenMit({ stand: () => abschlussRepository.list(), einzeln: monatSperrePruefen }, anlegenMonate({ von, bis }), "Belegung anlegen", ZEITRAUM_RAT); const b = { id: rid(), clientRequestId: ruf, maId: maId || null, name: name || "", // TRAIN 5 · DÉCISION DÉLÉGUÉE : un mois clos l'est pour TOUTES les portes — une période qui le touche est refusée, nommée, avec quoi faire ; APRÈS le rejeu (un non-geste ne se demande pas)   // S-CHANTIER uk-06 (12.11, M1.ba-13) : le verrou de TOUTE la période se lit UNE fois (monateSperrePruefen, fin de fichier) — même ordre, même refus
-      von, bis, bett: clean(bett) || "" };
+      von, bis, bett: clean(bett) || "", ...(still === true ? { still: true } : {}) };   // T4 24.12 : réservé sans le dire (stilleBetten.js) ; la cloche part avec « Plan senden »
     // ============================================================
     //  04.09.2026, ronde ABC — DÉCISION C1 DE PROPRIETAIRE, ET LA RÈGLE 15.
     //  L'occupation se compte désormais PAR LIT ET PAR NUIT. Un lit déjà pris
@@ -464,7 +474,8 @@ const _roh = {
     // ============================================================
     const wo = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
     const zeitraum = `${datumDe(von)} → ${bis ? datumDe(bis) : "offen"}`;   // NUIT-1121 : le Mitarbeiter lit « 07.12.2026 », pas l'ISO
-    if (maId) {
+    if (b.still) { /* la personne l'apprend avec son plan : aucune cloche ici */ }
+    else if (maId) {
       await melde({ id: `uk-belegt:${maId}:${b.id}`, an: "ma:" + maId,
         typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
         titel: "Unterkunft zugewiesen",
@@ -776,7 +787,7 @@ const _roh = {
     // sa cloche continuait d'annoncer un lit qu'il n'a plus. MEME id : l'avis
     // n'est pas double, il est REMPLACE par son issue — sinon l'homme lit a la
     // fois qu'il loge ici et qu'il en est parti.
-    if (b.maId) {
+    if (b.maId && !b.still) {
       const woEnde = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
       await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
         typ: "unterkunft_beendet", prioritaet: "info",
@@ -823,7 +834,7 @@ const _roh = {
     // repartit autrement : il doit le lire, pas le deviner sur sa fiche de
     // paie. Meme id que l'avis d'entree et que l'avis de fin : une seule
     // cloche par sejour, qui porte toujours l'etat du jour.
-    if (b.maId) {
+    if (b.maId && !b.still) {
       const woAuf = [u.name, clean(u.adresse)].filter(Boolean).join(" · ");
       await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId,
         typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
@@ -1030,6 +1041,7 @@ async function melde(n, ausser = null) {
 } function ukZieheZurueck(ids) { if (!glockeErledigtRaeumtAn()) return; for (const id of ids) { try { imHintergrund(() => nachUnterwegs(id, () => notificationsRepository.zurueckziehen(id)), "[unterkunft] zurückziehen"); } catch (e) { console.warn("[unterkunft] zurückziehen", e); } } }   /* n°1061-a · même file que l'émission, après elle (nachUnterwegs) ; AUS : rien */ /* NUIT 21.11 (n°158, n°212) — LA FILE DES CLOCHES DU MODULE vit dans glockenReihe.js : UNE file pour repository.js, aufenthaltEntfernen.js, elPrime.js et kautionSchluessel.js (deux files perdraient l'ordre entre elles). */ import { imHintergrund, unterwegsMerken, nachUnterwegs } from "./glockenReihe.js"; export { UK_GLOCKE_FRIST_MS, _ukGlockenRuhe } from "./glockenReihe.js";
 /** AUDIT-KOSTEN K10/K10b — la cloche de l'homme (même id que `belegen` : remplacée, jamais doublée). */
 async function meldeBelegungMa(u, b, titel) {
+  if (b.still) return;   // T4 24.12 : pas encore annoncé (stilleBetten.js)
   await melde({ id: `uk-belegt:${b.maId}:${b.id}`, an: "ma:" + b.maId, typ: "unterkunft_zugewiesen", prioritaet: "wichtig",
     titel, text: `${[u.name, clean(u.adresse)].filter(Boolean).join(" · ")} — ${datumDe(b.von)} → ${b.bis ? datumDe(b.bis) : "offen"}.`, ziel: { view: "unterkunft" } });
 }

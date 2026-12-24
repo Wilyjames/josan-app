@@ -163,7 +163,7 @@
 /* .sec-h h3 */
 .maapp.maapp .sm-zu-t,.maapp.maapp .sm-abs-h{font-size:16px;font-weight:700;letter-spacing:-.005em;text-transform:none;color:var(--ink)}
 .maapp.maapp .sm-s-titel{font-size:16px;font-weight:700;color:var(--ink);text-transform:none;letter-spacing:-.005em}
-.maapp.maapp .sm-chip{background:var(--gold-p);color:var(--gold-d);font-weight:600}
+.maapp.maapp .sm-chip{background:var(--gold-p);color:var(--ink);font-weight:600}
 /* .zu-i */
 .maapp.maapp .sm-zu .sm-liste>li{background:var(--paper);border:0;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line-s);padding:12px;margin:0 0 8px}
 .maapp.maapp .sm-zu-hinweis{color:var(--amber);font-size:12px}

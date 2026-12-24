@@ -40,6 +40,18 @@ const BASIS = "2cfbe7e8a3";
 const alteWorte = (s) => s.replaceAll("Posten noch nicht sicher besetzt", "Posten ohne sichere Person").replaceAll("ab heute, noch nicht sicher besetzt", "ab heute, ohne sichere Person");
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex").slice(0, 16);
 const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&quot;/g, "\"").replace(/&#x27;/g, "'").replace(/\s+/g, " ");
+// 21c111cebc1 / b0e178ee8ae (24.12.) : la Machbarkeit compte aussi les Schichten sans personne ET sans fonction (`ohneFunktion`, 6 par Kasten dans ce monde, donnée seule :
+// le HTML du Vorausblick est le même octet). Le champ est retiré avant l'empreinte, et sa valeur vérifiée ; tout autre octet reste comparé.
+const ohneOhneFunktion = (o2, kaesten) => ({ ...o2, machbarkeit: { ...o2.machbarkeit, wochen: o2.machbarkeit.wochen.map(({ ohneFunktion, ...w }) => { expect(ohneFunktion).toBe(6 * kaesten); return w; }) } });
+// JUMEAU-3 (24.12., décision COORD 18:21) : « nie erreicht » se dit dès 2 semaines, avec leur nombre ; les maillons 3 et 4 de ce monde (4 semaines) le disent
+// donc maintenant. LISTE FERMÉE, chaque ajout trouvé au nombre exact ; retiré, l'empreinte d'hier.
+const NIE = { aria3: 'aria-label="3. Bestätigt: 211,5 Std. · nie erreicht"', aria4: 'aria-label="4. Durchgeführt: 0 Std. · nie erreicht"' };
+const NIE_ZEILE = /<span class="zpl-marke" data-ton="warn">In den letzten 4 Wochen nie erreicht<\/span><small data-zwilling="zwilling\.leitstand\.hauptursache">Hauptursache[^<]*<\/small>/g;
+const ohneNie = (s, offen, frise = true) => {
+  if (frise) for (const a of Object.values(NIE)) expect(s.split(a).length - 1, a).toBe(1);
+  expect((s.match(NIE_ZEILE) || []).length, `nie erreicht, ${offen}`).toBe(offen ? 1 : 0);
+  return Object.values(NIE).reduce((t, a) => t.replace(a, a.replace(" · nie erreicht", "")), s).replace(NIE_ZEILE, "");
+};
 const mit = (karte, k, v) => (v === undefined ? { ...karte } : { ...karte, [k]: v });
 
 async function lade(karte) {
@@ -202,7 +214,7 @@ describe("② R39 · AUS : le Vorausblick d'aujourd'hui, à l'octet", () => {
     for (const paar of ["an", "aus"]) for (const abd of ["an", "aus"]) for (const name of ["einKasten", "dreiKaesten"]) for (const verf of ["ja", ""]) {
       for (const v of AUS_WERTE) {
         const { d, html } = await voraus(mit({ ...W.PROD, [PAAR]: paar, [ABD]: abd }, NENNER, v), W.R39_DARSTELLUNG[name](), verf);
-        expect([sha(alteWorte(html)), sha(alteWorte(JSON.stringify(d.o2))), sha(alteWorte(JSON.stringify(d.abdeckung)))], `${paar}|${abd}|${name}|${verf} · ${v}`).toEqual(BASIS_VB[`${paar}|${abd}|${name}|${verf}`]);
+        expect([sha(alteWorte(html)), sha(alteWorte(JSON.stringify(ohneOhneFunktion(d.o2, name === "einKasten" ? 1 : 3)))), sha(alteWorte(JSON.stringify(d.abdeckung)))], `${paar}|${abd}|${name}|${verf} · ${v}`).toEqual(BASIS_VB[`${paar}|${abd}|${name}|${verf}`]);
         expect(d.o2.machbarkeit.wochen.some((w) => "nenner" in w)).toBe(false);
       }
     }
@@ -273,7 +285,7 @@ describe("③ R51 · clé AN : « 69 Std. zu prüfen », jamais une perte défin
 describe("④ R51 · AUS : la Lage d'aujourd'hui, à l'octet", () => {
   it("clé absente, « aus », « AN », vide : HTML identique à la base, fermé et maillons 3 / 4 ouverts, frise AN et AUS, lesbar AN", async () => {
     for (const [nom, extra] of Object.entries(LAGE_VARIANTEN)) for (const offen of [null, 3, 4]) for (const v of AUS_WERTE) {
-      const html = ohneFadenCss(ohneBilanzRem(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen)))).replaceAll("Std. aus beendeten Schichten · gemessen bis", "Std. beauftragt · gemessen bis"), k = `${nom}|${offen}`;   /* Z2 (24.12.) : la base compte des Schichten finies, pas un Auftrag ; le mot d’hier est remis avant l’empreinte */
+      const html = ohneNie(ohneFadenCss(ohneBilanzRem(ohneKetteCss(await lage(mit({ ...W.PROD, ...extra }, PRUEFEN, v), offen)))), offen, nom !== "kopfAus").replaceAll("Std. aus beendeten Schichten · gemessen bis", "Std. beauftragt · gemessen bis"), k = `${nom}|${offen}`;   /* Z2 (24.12.) : la base compte des Schichten finies, pas un Auftrag ; le mot d’hier est remis avant l’empreinte */
       if (k in BASIS_LAGE_K8912) {
         expect(html).toContain('data-lesbar="rahmen"');
         expect(sha(html), `${k} · ${v} (base + K8/9/12 + E8)`).toBe(BASIS_LAGE_K8C[k]);

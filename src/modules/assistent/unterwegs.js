@@ -10,7 +10,7 @@
 // ============================================================
 import { istLohnOrdre } from "./voll1224/geldLohnA5.js"; import { istHausOrdre } from "./voll1224/haus-a5.js";
 import { endeInsBild } from "./insBild.js"; import { schickDas, dauerKurz, kurzSatz } from "./voll1224/schickDas.js"; import { dossierKurz } from "./voll1224/lageGesten.js";
-import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme } from "../../lib/assistent/maStimme1224.js";
+import { kontoHandelnAn } from "./handelnKonto.js"; import { maStimme, jaNein } from "../../lib/assistent/maStimme1224.js";
 import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js"; import { ohneNamen } from "./voll1224/personalHilfe.js";
 import { korrigiert } from "./korrektur1224.js"; import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
@@ -225,7 +225,7 @@ export function unterwegs(roh, o = {}, folge = false) {
   if (z.kontext.drole && !folge) { const sd = schickDas(q, z.faden, z.kontext, kurzGesagt) || dauerKurz(q) || kurzSatz(q) || planTag(q, z) || dossierKurz(q, z.kontext); if (sd) return sd.oeffne || sd.f ? sd : sd.satz ? { satz: sd.satz, zeigt: q } : { f: F(sd.frage) }; }   // Z0 24.12 : « Schick das an <Abteilung> »
   const ordre = z.kontext.drole ? ressourcenOrdre(q, z.welt, z.kontext) : null, offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
   const frei = !folge && !(offen && offen.f && offen.f.weiter), neuO = frei ? siebenOrdre(q, z) : null, kurzO = neuO && ((z.ordre && z.ordre(q) && verliert(q, neuO)) || (ordre && !schreibt && !nenntMehr(neuO, q))) ? null : neuO;   /* S2 24.12 : voir `verliert` ; A4 : la raison dite se perdait */ if (kurzO) return { satz: kurzO, zeigt: q }; if ((frei && siebenFragt(q, z)) || (folge && z.kontext.drole && /^(?:Informiere die Besatzung|Schreib eine Lektion|Erfasse eine Abweichung zu )/u.test(q))) return null;   // MA-2 : les ordres courts et les questions des sept profils
-  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (!o.kontext.drole) { const m = a || folge ? null : maStimme(q, { kennt: (s) => !!((z.ordre && z.ordre(s)) || (z.kennt ? z.kennt(s) : true) || unterwegsMa(s, z)) }); return a || (m ? { satz: m, zeigt: q } : z.ordre && z.ordre(q) ? null : unterwegsMa(q, z)); }   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
+  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf((!z.kontext.drole && jaNein(q)) || q, z.faden, z); if (!o.kontext.drole) { const m = a || folge ? null : maStimme(q, { kennt: (s) => !!((z.ordre && z.ordre(s)) || (z.kennt ? z.kennt(s) : true) || unterwegsMa(s, z)) }); return a || (m ? { satz: m, zeigt: q } : z.ordre && z.ordre(q) ? null : unterwegsMa(q, z)); }   // MA-1 24.12 : die App des Mitarbeiters ; ce que Josan sait vraiment faire (voll1224/ma.js) passe devant
   if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return lesen(q, z);
 }

@@ -55,7 +55,7 @@ window.__zeigen = (relais, fix) => {
 `;
 const SCHRIFT = "html,body{margin:0;font-family:system-ui,sans-serif;background:#fff}#wurzel{padding:1rem;max-width:80rem;margin:0 auto}";
 let c, skript;
-beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE); }, 180000);
+beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/modules/zielPlan1224/ZielPlanHost.jsx#ZielPlanHost"] }); }, 180000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 
 async function zeigen(relais, fix, breite = 1280) {

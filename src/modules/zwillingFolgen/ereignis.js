@@ -3,6 +3,8 @@
 //  Un geste que le moteur ne sait pas jouer rend null : la ligne se tait, l'écran reste celui d'hier.
 //  Aucune donnée de santé ne sort d'ici : le moteur reçoit « nicht einsetzbar » et des dates, jamais une raison.
 // ============================================================
+import { effektiveZelle } from "../../lib/schichtKern.js";
+import { markenVon } from "../../lib/tagMarken.js";
 const txt = (x) => (x == null ? "" : String(x)).trim();
 const iso = (x) => { const m = /^(\d{4}-\d{2}-\d{2})/.exec(txt(x)); return m ? m[1] : ""; };
 /** Le jour d'un Einsatz de l'app ({ monday, tag }) en « AAAA-MM-JJ » de Berlin, ou "". */
@@ -61,6 +63,12 @@ export const GESTEN = Object.freeze({
     if (!c || !a || !n || (a.von === n.von && a.bis === n.bis)) return null;
     return { ereignisse: [{ art: "plan_aenderung", schicht: c, von: n.von, bis: n.bis, vorher: { uhrzeit: `${a.von}-${a.bis}` } }], wer: txt(baustelle), fall: `Neue Zeit ${n.von}–${n.bis} statt ${a.von}–${a.bis}`, ziel: null };
   },
+  /** Wochenplan · une personne a été retirée d'un Kasten (`tage` : 0 = lundi). Le moteur rejoue le retrait sur l'équipe d'avant (`pers`, les lignes du Kasten avant le geste). */
+  person_weg({ woche, block, name, maId = "", tage, pers } = {}) {
+    const id = personId({ maId, name }), t = Array.isArray(tage) ? tage.filter((d) => zelle({ woche, block, tag: d })) : [];
+    if (!id || !t.length || !Array.isArray(pers)) return null;
+    return { ereignisse: t.map((tag) => ({ art: "ausfall", personId: id, zelle: { woche: txt(woche), tag }, zeilen: { woche: txt(woche), block, pers } })), wer: txt(name), fall: `Ohne ${txt(name)}`, ziel: null };
+  },
 });
 export const GESTEN_NAMEN = Object.freeze(Object.keys(GESTEN));
 
@@ -79,6 +87,7 @@ export const gesteSchluessel = (q) => (q ? JSON.stringify(q.ereignisse) : "");
  */
 export function ausPlanAenderung(stand) {
   const l = stand && !stand.rueckgaengig && Array.isArray(stand.aenderungen) ? stand.aenderungen : [], woche = txt(stand && stand.tag);
+  const weg = woche && l.length ? personWeg(stand, woche) : null; if (weg) return weg;
   const in1 = l.filter((a) => a && Array.isArray(a.pfad) && a.pfad.length === 5 && a.pfad[0] === "blocks" && a.pfad[2] === "days");
   if (!woche || !in1.length) return null;
   const block = Number(in1[0].pfad[1]), tag = Number(in1[0].pfad[3]);
@@ -87,4 +96,36 @@ export function ausPlanAenderung(stand) {
   if (status && txt(status.neu) === "Storniert" && txt(status.alt) !== "Storniert") return { geste: "schicht_absagen", daten: { woche, block, tag, vorher: { status: txt(status.alt) } } };
   if (zeit && zeitspanne(zeit.alt) && zeitspanne(zeit.neu)) return { geste: "schicht_zeit", daten: { woche, block, tag, alt: txt(zeit.alt), neu: txt(zeit.neu) } };
   return null;
+}
+
+// ---- les personnes d'une semaine, case par case (la règle de l'app : lib/schichtKern.js#effektiveZelle, « abgerechnet » avant « gemeldet »)
+const besetzung = (w) => {
+  const out = new Map();
+  (Array.isArray(w && w.blocks) ? w.blocks : []).forEach((b, bi) => ((b && b.pers) || []).forEach((z) => ((z && z.perDay) || []).forEach((c, d) => {
+    const e = effektiveZelle(c); if (e.name) out.set(`${bi}|${d}|${e.name.toLowerCase()}`, { block: bi, tag: d, name: e.name, maId: e.maId });
+  })));
+  return out;
+};
+/** UNE personne sort d'UN Kasten et personne n'y entre : { geste: "person_weg" }. Remplacée, déplacée, ou encore ailleurs le même jour : null (le moteur jouerait une absence qui n'en est pas une). */
+function personWeg(stand, woche) {
+  const alt = besetzung(stand.altWoche), neu = besetzung(stand.neuWoche), raus = [...alt].filter(([k]) => !neu.has(k)).map(([, v]) => v);
+  if (!raus.length || [...neu.keys()].some((k) => !alt.has(k))) return null;
+  const { block, name, maId } = raus[0], n = name.toLowerCase();
+  if (raus.some((x) => x.block !== block || x.name.toLowerCase() !== n)) return null;
+  const tage = raus.map((x) => x.tag).sort((a, b) => a - b);
+  if ([...neu.values()].some((x) => x.name.toLowerCase() === n && tage.includes(x.tag))) return null;
+  // la place est-elle encore là (une ligne sans nom, avec sa fonction) ? Une ligne supprimée en entier n'a plus de place : « Übernehmen » ne saurait pas où inscrire
+  const frei = ((stand.neuWoche.blocks[block] || {}).pers || []).map((z) => (z && z.perDay) || []);
+  const platz = tage.every((d) => frei.some((p) => p[d] && !effektiveZelle(p[d]).name && txt(p[d].funktion)));
+  return { geste: "person_weg", daten: { woche, block, name, maId, tage, platz, pers: stand.altWoche.blocks[block].pers } };
+}
+/** Un jour vient d'être dupliqué : les cases qui portent maintenant la marque « kopiertVon » (lib/tagDuplizieren.js) et ne la portaient pas, ou qui viennent d'être recopiées. [] sinon. */
+export function kopierteZellen(stand) {
+  if (!stand || stand.rueckgaengig || !stand.altWoche || !stand.neuWoche || !Array.isArray(stand.neuWoche.blocks)) return [];
+  const marke = (w, b, d) => markenVon((((w.blocks || [])[b] || {}).days || [])[d]).kopiertVon, out = [];
+  stand.neuWoche.blocks.forEach((b, bi) => ((b && b.days) || []).forEach((D, d) => {
+    const altD = (((stand.altWoche.blocks || [])[bi] || {}).days || [])[d];
+    if (D !== altD && marke(stand.neuWoche, bi, d) != null && (marke(stand.altWoche, bi, d) !== marke(stand.neuWoche, bi, d) || txt((D || {}).uhrzeit) !== txt((altD || {}).uhrzeit))) out.push({ block: bi, tag: d });
+  }));
+  return out;
 }

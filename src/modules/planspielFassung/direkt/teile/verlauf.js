@@ -45,6 +45,13 @@ export function rangFolge(eintraege) {
   return { sicher: (i, w, b) => i >= alle && i >= (je.get(w) ?? -1) && !(enden.get(w) || []).some(([j, n]) => j > i && b != null && b >= n), damals: (i, w, b) => { const f = (namen.get(`${w}|${b}`) || []).find((x) => x[0] > i); return f ? f[1] : undefined } }
 }
 
+/** « Teilbeleg geprüft » neben « Tankbeleg geprüft » : dieselbe Handlung, das letzte Teil hat die Fahrt mitgeschlossen. Eine Zeile genügt (COORD2, 24.12.) ;
+ *  ist der Rest der Fahrt noch offen, steht das Teil allein und bleibt. → die Zeilen, die entfallen. */
+export function teilMitSchluss(eintraege) {
+  const schluss = new Map(); for (const z of eintraege) if (z.aktion === 'tankbeleg_geprueft' && z.ref) schluss.set(z.ref, [...(schluss.get(z.ref) || []), +new Date(z.ts)])
+  return new Set(eintraege.filter((z) => z.aktion === 'tankbeleg_teil_geprueft' && (schluss.get(z.ref) || []).some((t) => Math.abs(t - new Date(z.ts)) <= 60000)))
+}
+
 /** Rein: die Einträge (aufsteigend) → { ereignisse, tage, zaehl … }. `welt`: wochen (Leitstand), mitarbeiter, montag; `mod`: aktionWort, berlinZeit, kwVon. */
 export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, heute, zusage, sachen, ketteWort, schrittWort, darfBewertung = false, darfLohn = false, planGelesen = true }, { aktionWort, berlinZeit, kwVon }) {
   const WO = new Map(wochen.map((w) => [w.tag, w])), MA = new Map(mitarbeiter.map((m) => [String(m.id), m.name || m.n])), nach = new Map([...MA].map(([i, n]) => [klein(n), i])), idVon = (n) => nach.get(klein(n)) || null
@@ -53,10 +60,10 @@ export function verlaufForm(eintraege, { wochen = [], mitarbeiter = [], montag, 
   const zeilen = [], tage = {}, zaehl = { art: {}, nach: {}, profil: {} }, plus1 = (o, k) => { o[k] = (o[k] || 0) + 1 }, neuW = new Map(), jahr = (heute || montag || '').slice(0, 4), je = new Map()   // je : le NOM de la chose, dit par une autre ligne du même numéro ; jamais une Baustelle, un jour ou une personne (ABNAHME-2, 23.12. : une Baustelle fausse et un nom à côté de la paie)
   const tw = (iso) => tagWort(iso, jahr)
   let ORT = null; const ortVon = (sid) => { if (!ORT) { ORT = new Map(); for (const w of wochen) (w.blocks || []).forEach((k, b) => { for (let i = 0; i < 7; i++) { const s = ((k.days || [])[i] || {}).sid; ORT.set(s || abgeleiteteSid(w.tag, b, i), [w.tag, b, i]) } }) } return ORT.get(sid) || null }   // le numéro d'une Schicht → sa case, seulement quand une ligne le demande
-  const rang = rangFolge(eintraege); let nrZeile = -1
+  const rang = rangFolge(eintraege), doppelt = teilMitSchluss(eintraege); let nrZeile = -1
   for (const z of eintraege) {
     nrZeile++
-    if (!z.aktion || nurTechnik(z.aktion, z.details)) continue
+    if (!z.aktion || doppelt.has(z) || nurTechnik(z.aktion, z.details)) continue
     const ref = z.ref, r = ref && typeof ref === 'object' ? ref : {}, d = z.details && typeof z.details === 'object' ? z.details : {}, t = new Date(z.ts).toISOString(), dom = z.domaene || '', akt = z.aktion
     const lohn = istLohn(dom, akt), glocke = dom === 'notifications', e = { t, art: z.domaene + '.' + akt, nach: lohn && !NACH[dom] ? 'lohn' : NACH[dom] || 'zwilling', von: VON[z.rolle] || 'zwilling', profil: DROLE[z.rolle] || z.rolle }
     if (GLEIS[dom]) e.gleis = GLEIS[dom]
