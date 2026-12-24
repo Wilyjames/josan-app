@@ -4732,7 +4732,7 @@ function Dispo(props){const [stammStart,setStammStart]=useState({suche:"",n:0});
     // Le refus et son motif vivent dans `go` — un seul juge. Ici on se
     // contente de ne pas poser de deep-link vers un écran qui ne s'est pas
     // ouvert : un Kasten agrandi sur une vue restée fermée est un fantôme.
-    if(z.view&&!go(z.view))return false;if(z.matSeg)import("../modules/material/matZiel.js").then((m)=>m.matZielMerken(z),()=>{});if(z.view==="projekte"&&z.projektId)import("../modules/projekte/projektZiel1223.js").then((m)=>m.projektZielMerken(z.projektId),()=>{});   /* M12 lot 3 · D9 : la cible Mietmaterial vers le module Material (clé fuhrpark:glocke_lot3_1205 ; AUS : rien) */
+    if(z.view&&!go(z.view))return false;if(z.view==="abwesenheiten"){abwesenheitWuenschen(z);if(z.monat)setAbwVolet("uebersicht");}if(z.matSeg)import("../modules/material/matZiel.js").then((m)=>m.matZielMerken(z),()=>{});if(z.view==="projekte"&&z.projektId)import("../modules/projekte/projektZiel1223.js").then((m)=>m.projektZielMerken(z.projektId),()=>{});   /* M12 lot 3 · D9 : la cible Mietmaterial vers le module Material (clé fuhrpark:glocke_lot3_1205 ; AUS : rien) */
     // résout la semaine par weekTag (clé stable) sinon wi
     // 06.09.2026 · S61 — TROISIÈME CLÉ : `chatNachrichtNotifs` ne porte pas de
     // `weekTag` (sa forme est vérifiée au banc : `{view:"msgs",konvId}`), et la
@@ -5867,7 +5867,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
-        {view==="lohn"&&<><LohnBetragHinweis drole={drole}/><LohnView {...props}/></>}
+        {view==="lohn"&&<><LohnBetragHinweis drole={drole} schirm="abrechnungen"/><LohnView {...props}/></>}
         {/* 12.10.2026 · M6 — LE FIL DE KLÄRUNG S'OUVRE PAR LA MÊME PORTE.
             Le Lohn-Monat voit les Klärungen d'une case depuis ce jour ; il
             doit pouvoir aller au fil, comme le volet « Zeiterfassung » de
@@ -5888,7 +5888,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             Lohn-Manager jusqu'à l'agrégateur du module. Sans lui, cette entrée
             payait la PROPOSITION du système pendant que la Zeiterfassung
             montrait le DÉCOMPTE — deux vérités pour un mois de paie. */}
-        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole}/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} wer={(props.dispoProfiles&&props.account&&(props.dispoProfiles[emLow(props.account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Lohnbuchhaltung")} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg} kontoId={(props.account&&props.account.id)||null}
+        {view==="lohnauto"&&<><LohnBetragHinweis drole={drole} schirm="lohnauto"/><UrlaubArbeitHinweis antraege={props.antraege} data={data}/><LohnBereich data={data} ist={props.ist} drole={drole} wer={(props.dispoProfiles&&props.account&&(props.dispoProfiles[emLow(props.account.email)]||{}).name)||tt(DROLE_LABEL[drole]||"Lohnbuchhaltung")} lnState={props.lnState} rechnreg={props.rechnreg} setRechnreg={props.setRechnreg} kontoId={(props.account&&props.account.id)||null}
           befund={props.befund} tabZiel={tabFuer(tabZiel,"lohnauto")}
           setStammdaten={props.setStammdaten} mutiereStammdaten={props.mutiereStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/></>}
         {view==="finanzen"&&<FinanzenView {...props} updateWeek={((kastenKarte()||{}).lo_setzen_nur_schreiber!=="ein"||darfSchreiben("plan",drole,schreibRechteAktuell())||darfSchreiben("ln",drole,schreibRechteAktuell()))?props.updateWeek:null} goto={go}/>}
@@ -13292,7 +13292,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // DEUX absences pour les mêmes jours. Le refus nomme la période en conflit
     // — la règle vit dans modules/abwesenheit/logic.js, pas ici.
     const konflikt=abwesenheitUeberschneidung(antraege,
-      {typ:teTyp,name:teN3,von:teVon,bis:teBis||teVon});
+      {typ:teTyp,name:teN3,maId:(ft3()&&(maVonId(data&&data.stammdaten,teName)||{}).id)||(maByName(data&&data.stammdaten,teN3)||{}).id||null,von:teVon,bis:teBis||teVon});
     if(konflikt){
       toast(ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt)),"err");
       return;
@@ -13391,7 +13391,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // antraege) : cet écran ne fait que l'appliquer.
     if(a&&status==="genehmigt"&&a.status!=="genehmigt"){
       const k=abwesenheitUeberschneidung(antraege,
-        {typ:a.typ,name:a.name,von:a.von,bis:a.bis||a.von},{ignoriereId:a.id});
+        {typ:a.typ,name:a.name,maId:a.maId,von:a.von,bis:a.bis||a.von},{ignoriereId:a.id});
       const v=ueberschneidungVerdikt(status,k);
       if(v){
         const frage=ueberschneidungZeitraum(k)+" — "+tt(ueberschneidungWort(k))
@@ -15956,7 +15956,7 @@ function MaterialView({data,week,updateWeek,wocheFertig=null,msgs,setMsgs,toast,
 
 // ---------- LOHN-MONAT (Kalendermonat · Zuschläge · MA-Verlauf · Monats-Abschluss) ----------
 function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-ZUSCHLAG 30.10.2026 : drole für den Knopf « In ÜZ nach 8 h umwandeln » (Recht lohn.zuschlaege_bearbeiten)
-  const Z=sd.zuschlaege||ZUSCHLAG_DEF;
+  const Z=sd.zuschlaege||ZUSCHLAG_DEF;const regelSchutz=useZuschlagMonatSchutz({sd,setStammdaten,toast});
   // n°226 : ces Regeln et cette liste de Feiertage SONT la paie (NZ/SZ/FZ et
   // la Feiertagsvergütung n°104/n°223) — même trace que LohnSaetze (n°134) :
   // `ref` porte le sujet, a===b n'écrit rien, le journal ne bloque jamais.
@@ -15970,7 +15970,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
   const journal=(aktion,ref,vorher,nachher)=>{
     const a=vorher==null||vorher===""?"—":String(vorher);
     const b=nachher==null||nachher===""?"—":String(nachher);
-    if(a===b)return;
+    if(a===b)return;if(regelSpurWartet(aktion,()=>journal(aktion,ref,vorher,nachher)))return;
     try{const p3=logEreignis({domaene:"lohn",aktion,ref,vorher:a,nachher:b});if(ft3()&&p3&&typeof p3.catch==="function")p3.catch(e=>console.warn("[lohn] Verlauf",e));}catch{/* le journal ne bloque jamais une saisie */}};
   const spur=(k,aktion,ref)=>({
     onFocus:e=>{vorherRef.current[k]=e.target.value;},
@@ -15981,7 +15981,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
   // Lohnart. Ensuite, plus rien ne les deplace — ni une desactivation, ni une
   // suppression, ni un changement d ordre.
   const deaktRef=React.useRef(false);React.useEffect(()=>{if(!deaktRef.current)return;deaktRef.current=false;if(toast)toast(`${tt("Regel deaktiviert")} — ${tt(UEZ_EDITOR_SPERRE_TEXT)}`,"warn");});const upd=(i,f,v)=>{const alt=mitFestenLohnarten(Z.regeln),regeln=alt.map((r,x)=>x===i?uezEditorEntschaerfen(r,{...r,[f]:v},()=>{deaktRef.current=true;}):r);   // 18.11.2026 (Inhaber) : unter lohn:uez_editor_sperre_1118 wird keine ÜZ-Regel « Wochentag Mo–So » aktiv — sie wird inaktiv gespeichert (kein Refus pro Taste, Wortlaut 249)
-    setStammdaten({...sd,zuschlaege:{...Z,regeln}});};
+    regelSchutz.schreiben({...sd,zuschlaege:{...Z,regeln}});};
   const kollisionen=lohnartKollisionen(Z.regeln);
   // Decision 30 (05.09) : le jeton se pose sur les REGLES en litige, pas sur
   // toutes celles qui portent le numero. Deux versions datees d une meme regle
@@ -16006,7 +16006,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
     const r=Z.regeln[i]||{};
     journal("zuschlag_regel_geloescht",{regel:r.name||"—"},`${r.proz??"?"}% ${r.typ||"?"} · Lohnart ${lohnartFuerRegel(r,i)}`,"—");
     // Geler AVANT de retirer : les survivantes gardent leur numero.
-    setStammdaten(mitLnMarkeNachLoeschen({...sd,zuschlaege:{...Z,regeln:mitFestenLohnarten(Z.regeln).filter((_,x)=>x!==i)}},r));}};   // A2 (17.11.2026) : unter lohn:ln_versionen_marke_1117 schreibt das Löschen einer eingespielten Version die Marke mit
+    regelSchutz.schreiben(mitLnMarkeNachLoeschen({...sd,zuschlaege:{...Z,regeln:mitFestenLohnarten(Z.regeln).filter((_,x)=>x!==i)}},r));}};   // A2 (17.11.2026) : unter lohn:ln_versionen_marke_1117 schreibt das Löschen einer eingespielten Version die Marke mit
   const[fTxt,setFTxt]=useState("");
   const addF=()=>{const d=clean(fTxt);if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){if(ft3()&&toast)toast(tt("Kein gültiges Datum (JJJJ-MM-TT) — Feiertag nicht gespeichert"),"warn");return;}
     if(!(Z.feiertage||[]).includes(d)){
@@ -16023,7 +16023,7 @@ function ZuschlagConfig({sd,setStammdaten,drole=null,toast=null}){   // K1-LOHN-
         {/* 03.09 (16 h) : les cinq `spur(…)` de cette ligne portaient encore
             « zuschlag-regel geaendert » — la clé souligné existait déjà côté
             `journal(…)`. Un acte, une clé ; le balayage lit `spur`/`pauseSpur`. */}
-        <tbody>{Z.regeln.map((r,i)=>(<tr key={r.id||i}>
+        <tbody key={regelSchutz.runde}>{Z.regeln.map((r,i)=>(<tr key={r.id||i}>
           {/* Meme defaut, meme remede (08.10.2026) : la case etait nue dans son
               TD, donc 24 px. L etiquette reprend le mot de l en-tete. */}
           <td data-lbl={tt("Aktiv")}><label aria-label={tt("Aktiv")} title={uezAktivGesperrt(r)?tt(UEZ_EDITOR_SPERRE_TEXT):undefined}><input type="checkbox" checked={!!r.aktiv} disabled={uezAktivGesperrt(r)} onChange={e=>{
@@ -16135,7 +16135,7 @@ function printEinsatzplan(week,sagen,wochen=null){
 // contredirait l'écran qui l'a ouvert. `null` = l'appelant n'en a pas passé,
 // et `karteOder` retombe alors sur le seul magasin `ist`, ce qui EST le
 // comportement d'hier, nommé et non deviné.
-import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; import { lohnMonatWunsch, lohnZeitWunsch } from "../modules/lohn/monatWunsch1223.js"; import { abrechnungMonat } from "../modules/lohn/abrechnungMonat.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
+import { ft3Lesen, maEindeutig, maVonId, einsatzGehoert, gewaehlteFiche, lohnAbZusammen, ft3Heute, ft3Monat, ft3InTagen } from "../lib/fixTranche3_1208.js"; import { lohnMonatWunsch, lohnZeitWunsch, abwesenheitWuenschen } from "../modules/lohn/monatWunsch1223.js"; import { abrechnungMonat } from "../modules/lohn/abrechnungMonat.js"; import { useZuschlagMonatSchutz, regelSpurWartet } from "../modules/lohn/zuschlagMonatSchutz.js"; function ft3(){return ft3Lesen(schalterAn);}   /* M3 08.12 · read_from["app:fix_tranche3_1208"] (AUS = hier) : fiche docs/schalter/app-fix-tranche3-1208.md */ import { zaehltMit as zaehltMitBulletin } from "../modules/lohn/logic.js"; import { ohneDoppelzeilen as ohneDoppelzeilenBulletin } from "../modules/lohn/doppelzeile.js"; import { lohnMonatKonfig as lohnMonatKonfigBulletin } from "../modules/lohn/lohnMonatQuelle.js";   /* AUDIT3 A3-app-T6-01 (13.11) : la borne du jour du Lohn-Monat (zaehltMit/bisTag), import au niveau module sur la ligne de la fonction (remplacement, pas d'insertion) */ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null,maId3=null){
   const dire=(m)=>{ if(sagen)sagen(m,"warn"); else console.warn("[pdf]",m); };
   const bef=karteOder(befund,{ist});
   // n°320 — LE BULLETIN DE PAIE. Une espace surnuméraire et le PDF sortait
@@ -19679,7 +19679,7 @@ function MA({data:weltRoh,name,maId,wi,setWi,updateWeek,antraege,setAntraege,hin
     // reste OUVERT (n°124 : le refus se lit là où le geste a eu lieu), avec
     // la période en conflit nommée.
     const konflikt=abwesenheitUeberschneidung(antraege,
-      {typ,name,von:payload.von,bis:payload.bis||payload.von});
+      {typ,name,maId:me&&me.id,von:payload.von,bis:payload.bis||payload.von});
     if(konflikt){const t=ueberschneidungZeitraum(konflikt)+" — "+tt(ueberschneidungWort(konflikt));toast(t,"err");return{ok:false,fehler:t};}
     let geschrieben=false;try{
       let auOhneNetz=false,dokOhneNetz=false;if(payload.fileAtt){const fid0=uid(),ein=maAuditFix1208An();let fid=fid0;if(ANHANG_OHNE_NETZ_TYPEN.includes(typ)){const an=await anhangOderOhneNetz(fid0,payload.fileAtt,...(ein?[{einmal:true,nurIn:"state:antraege"}]:[]));if(an.gespeichert)fid=an.id||fid0;else if(typ==="krank")auOhneNetz=true;else dokOhneNetz=true;}else fid=ein?await saveFile(fid0,payload.fileAtt,{einmal:true,nurIn:"state:antraege"}):(await saveFile(fid0,payload.fileAtt),fid0);   // K1-OFFLINE 02-H3 : sans réseau, la Krankmeldung part sans la photo, et le dit (lib/files.js, fin)   /* ma-audit-fix-1208 G2 : Sonstige et Vorschuss partent aussi sans le document hors réseau (et le disent) ; CONFORT 3 (clé) : le même contenu n'entre qu'une fois (saveFile einmal) */
@@ -21326,9 +21326,9 @@ function MaStunden({data,name,befund,onZuSchicht}){ // 22.10, ordre de Proprieta
         // ============================================================
         const kontoRoh=(vwMa.urlaubKonto||{})[ma&&ma.id]||{};
         const now=new Date();
-        const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr):urlaubsAnspruchStandard(ma||{},kontoRoh.jahr);   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
-        const belegtU=belegteTageAusFakten({ma,antraege:antraegeU,buero:bueroU,schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,kontoRoh),einsaetze:allEinsaetze(data),befund});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
-        const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
+        const stdKonto=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr):urlaubsAnspruchStandard(ma||{},kontoRoh.jahr);   /* congés (décision du propriétaire, verwaltung:urlaub_saisie_fest) : sous EIN, aucun 24/12 tiré du contrat — ni compte ni « Urlaub/J. » = « nicht erfasst », rien n’est compté */
+        const belegtU=belegteTageAusFakten({ma,konto:kontoRoh,antraege:antraegeU,buero:bueroU,schulungen:(vwMa.schulungen||[]),feiertage:feiertageFuerKonto(data&&data.stammdaten,kontoRoh),einsaetze:allEinsaetze(data),befund});   // 27.10.2026 (R3.2) : un férié n'est pas un jour de congé pris · audit 10.11 Urlaub B1 : un jour travaillé non plus · VW-18 : calculé AVANT l'affichage (feiertageFuerKonto ne lit que gebuchteAntraege, que l'affichage ne change pas)
+        const {konto,yr,std}=urlaubMaKonto(kontoRoh,now,{standard:stdKonto,belegt:belegtU,ma});   // T41 VW-18 (PLAN-4 n°15) : sous urlaub:jahreswechsel_18h le compte montré est celui que le passage écrira et le titre porte SON année (plus « Urlaubsanspruch 2026 » en 2027) ; AUS = la lecture d'avant, mot pour mot
         const anz=urlaubAnspruchAnzeige(konto,std);
         // VW-18 : `yr` vient de urlaubMaKonto (l.21331) — AUS : « uebernommen ? année courante : année écrite », comme avant.
         const total=anz.wert==null?0:anz.wert;
@@ -21547,7 +21547,7 @@ function MaAntraege({onTeam,antraege,name,setModal,me,data,toast,setLnState,zuru
             langue ; il le relit dans SA langue. Le texte qu'il a écrit, lui,
             ne passe par aucun dictionnaire. */}
         <div className="grow"><b>{tt(M.label)}</b><span className="antr-detail">{(()=>{const d=antragDetailTeile(a);
-          return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{zeitraumZusatz(a)}{a.fileId?tt(" · 📎 AU"):""}</span></div><MaAntragAktionen antrag={a} nurLesen={nurLesen} zumChat={zumChat}/><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen} maId={me&&me.id}/><MaAuNachreichen antrag={a} name={name} setAntraege={setAntraege} toast={toast} nurLesen={nurLesen}/>
+          return <>{d.art?tt(d.art):""}{detailZumZeigen(d.text)}</>;})()}{a.betrag?` · ${euro(a.betrag)}`:""}{zeitraumZusatz(a)}{a.fileId?(a.typ==="krank"?tt(" · 📎 AU"):` · 📎 ${tt("Dokument")}`):""}</span></div><MaAntragAktionen antrag={a} nurLesen={nurLesen} zumChat={zumChat}/><AbwesenheitWaechter.Zurueckziehen antrag={a} name={name} toast={toast} nurLesen={nurLesen} maId={me&&me.id}/><MaAuNachreichen antrag={a} name={name} setAntraege={setAntraege} toast={toast} nurLesen={nurLesen}/>
         {/* 05.09.2026 · décision 15 — le seul état dont le nom-machine n'est
             pas un mot allemand. Les cinq autres (« eingereicht », « genehmigt »
             …) sont des clefs i18n depuis toujours ; « rueckfrage » ne l'est

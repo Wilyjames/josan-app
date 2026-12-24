@@ -197,66 +197,71 @@
    ]
   },
   "src/modules/statistik/logic.js": {
-   "lignes": 2119,
+   "lignes": 2120,
    "tranches": [
     [
      1,
      300,
-     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
+     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     600,
-     "kostenInventar (même dépliage et même valeur que le moteur), zielBaustelleVon (A-Nr. prime), giltInZeitraum, kostenVorschlag (le Vorschlag AUTOMATIQUE de Zuordnung calculé à la lecture), automatischZugeordnet, effektiveZuordnung, kostenZuordnungListe et offeneVorschlaege (badge) ; kraftstoffModusInfo, groessteResteCt ; aucune écriture."
+     301,
+     "Fonctions pures : arrondi ct/eur2, périodes (PERIODEN, periodeLesen ; periodeSchreiben l.89 écrit le choix dans sessionStorage — préférence d'onglet), clés et fenêtres de période (règle de Berlin sous statistik.perioden_berlin_tag / _1122), statuts de Zuordnung, KOSTEN_WIRKUNG, KOSTENMODELL_STANDARD, kostenmodell() et wirkungFuer() (position > modèle > standard). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 4f934d7ace7) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     302,
      601,
-     650,
      "kostenInventar (même dépliage et même valeur que le moteur), zielBaustelleVon (A-Nr. prime), giltInZeitraum, kostenVorschlag (le Vorschlag AUTOMATIQUE de Zuordnung calculé à la lecture), automatischZugeordnet, effektiveZuordnung, kostenZuordnungListe et offeneVorschlaege (badge) ; kraftstoffModusInfo, groessteResteCt ; aucune écriture."
     ],
     [
+     602,
      651,
-     950,
+     "kostenInventar (même dépliage et même valeur que le moteur), zielBaustelleVon (A-Nr. prime), giltInZeitraum, kostenVorschlag (le Vorschlag AUTOMATIQUE de Zuordnung calculé à la lecture), automatischZugeordnet, effektiveZuordnung, kostenZuordnungListe et offeneVorschlaege (badge) ; kraftstoffModusInfo, groessteResteCt ; aucune écriture."
+    ],
+    [
+     652,
+     951,
      "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     951,
-     1000,
+     952,
+     1001,
      "echteKraftstoffMonate, baustellenBasis (Lohn par lignes mois×Lohnart arrondies une fois, estimation carburant tue là où le réel existe, Erlös au plus grand reste), satzEinmalJePeriode, anteilsFenster/positionenDerPeriode (postes mensuels au jour), satzBasisImFenster, positionBetragCt ; pur calcul."
     ],
     [
-     1001,
-     1300,
-     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     1301,
+     1002,
      1301,
      "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1302,
-     1375,
+     1302,
+     "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1303,
+     1376,
      "kostenSpalte/defizitPosten/bucheKostenPosition (colonne + poste + jour + Herkunft), verteileKostenPositionen (directes, aufteilen, pauschal par clé, Leistungszeitraum, nicht_umlegen, offen), kostenPositionLabel, anteilSchluessel (prorata, jamais parts égales) ; pur calcul. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1376,
-     1675,
+     1377,
+     1676,
      "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1676,
-     1755,
+     1677,
+     1756,
      "rentabilitaetJeBaustelle : pools pauschal par clé, résidu à la plus grosse part, gleichverteilung sur les lignes actives, defizit seulement si Erlös > 0, erloesFehlt, summe/pauschal/basis ; sortiereRentabilitaet, rentabilitaetJeKunde, median, POSTEN ; aucune écriture."
     ],
     [
-     1756,
-     2055,
+     1757,
+     2056,
      "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b9dbc30d6a8) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     2056,
-     2119,
+     2057,
+     2120,
      "csvFeld (anti-formule), seauExportZeilen, rentabilitaetExportSicht (statistik.lohn_unbekannt_export), rentabilitaetCsv (+ colonne VMA sous clé de paie), defizitAnalyse (postes vs médiane, leviers chiffrés), EIGEN_KATEGORIEN, expandRecurring (jour plafonné), aufteilungFehler, eigeneKostenFehler, kostenQuelleLabel, datevLohnZiel (renvoi vers lohnauto) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ]
    ]

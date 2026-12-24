@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1866,
+ "anzahl": 1867,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1611,6 +1611,7 @@
   "src/modules/kraftstoff/__tests__/kraftstoff-glocken-erneut-pglite.test.js",
   "src/modules/kraftstoff/__tests__/kraftstoff-pruefung-maske-pglite.test.js",
   "src/modules/kraftstoff/__tests__/mehrere-belege-pglite.test.js",
+  "src/modules/kraftstoff/__tests__/paie-1224-server-pglite.test.js",
   "src/modules/ln/__tests__/hotfix-1113-register-v5-browser.test.js",
   "src/modules/ln/__tests__/hotfix-1113-register-v5-rendu-browser.test.js",
   "src/modules/ln/__tests__/of1-ln-buchstabe-garde-pglite.test.js",

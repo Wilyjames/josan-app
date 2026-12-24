@@ -47,7 +47,7 @@ describe("LOHNKERN · les deux portes des Abzüge du Verlauf", () => {
   });
 
   it("SAIN · la porte du Vorschuss passe par l'autorité des noms", () => {
-    expect(VORSCHUSS_FILTER).toContain('lohnVerlaufTrifft(verlaufSicht, a, "name")'); expect(TRIFFT).toContain("if (!sicht || !sicht.fiche) return gleicherName(rec && rec[feld], name);");   // M3.w11b : même autorité, par la fiche
+    expect(VORSCHUSS_FILTER).toContain('lohnVerlaufTrifft(verlaufSicht, a, "name")'); expect(TRIFFT).toContain("if (!sicht || !sicht.fiche) return gleicherName(rec && rec[feld], name) && !(sicht && sicht.trennt && !sicht.trennt({ maId }));");   // M3.w11b : même autorité, par la fiche · MA-2 24.12 : sauf la retenue d'une personne partie du même nom
   });
 
   it("SAIN · l'autorité tient la promesse du n°345 sur ces trois graphies", () => {

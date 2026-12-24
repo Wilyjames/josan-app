@@ -67,6 +67,13 @@ const _roh = {
     logEreignis({ domaene: "lohn", aktion: "urlaubkuerzung_zurueckgenommen", ref: { mitarbeiter: alt.name },
       details: { maId: alt.maId, jahr: alt.jahr, monat: a.monat, grund: clean(a.grund) },
       vorher: JSON.stringify({ entscheidung: alt.entscheidung, tage: alt.tage }), nachher: JSON.stringify({ status: "zurueckgenommen" }) }).catch(() => {});
+    // 24.12 : la personne a appris la décision, elle apprend aussi sa reprise. Une clé par reprise.
+    if (clean(a.maId)) try {
+      await notificationsRepository.sende({ an: "ma:" + clean(a.maId), typ: "urlaub_kuerzung", prioritaet: "info",
+        id: `urlaubkuerzung-zurueck:${kuerzungSchluessel(clean(a.maId), alt.jahr)}:${alt.zurueck.am}`, titel: tt("Urlaubsanspruch"),
+        text: alt.entscheidung === "anwenden" ? `${alt.jahr}: ${tt("Kürzung zurückgenommen")} (${alt.tage} ${tt("Tag(e)")})` : `${alt.jahr}: ${tt("Die Entscheidung „keine Kürzung“ wurde zurückgenommen")}`,
+        ziel: { tab: "stunden" } });
+    } catch { /* la cloche ne défait pas une écriture déjà vraie */ }
     neuLaden();
     return alt;
   },

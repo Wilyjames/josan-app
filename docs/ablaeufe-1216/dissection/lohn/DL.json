@@ -305,7 +305,9 @@
   "src/modules/lohn/zeilenLauf1223.js",
   "src/modules/lohn/auszahlung1224.js",
   "src/modules/lohn/tagBezahlt1224.js",
-  "src/modules/lohn/krankTagBoden1224.js"
+  "src/modules/lohn/krankTagBoden1224.js",
+  "src/modules/lohn/components/ZuVielAbgezogenTeil.jsx",
+  "src/modules/lohn/klaerungPerson.js"
  ],
  "stufen": [
   {
@@ -340,8 +342,8 @@
    7,
    8
   ],
-  "fichiers": 304,
-  "lignes": 55784
+  "fichiers": 306,
+  "lignes": 55955
  },
  "gestes": [
   {
@@ -1241,7 +1243,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
+    "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
    ]
   },
   {
@@ -1259,7 +1261,7 @@
    "notiz": "D5bis, Lot 2",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/KonditionenGueltigAb.jsx:136"
+    "src/modules/lohn/components/KonditionenGueltigAb.jsx:134"
    ]
   },
   {
@@ -1665,7 +1667,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:40",
+   "recht": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1673,7 +1675,7 @@
    "notiz": "D5bis, Lot 3",
    "aktiv": true,
    "wo": [
-    "src/modules/lohn/components/VertragsWochenstunden.jsx:43"
+    "src/modules/lohn/components/VertragsWochenstunden.jsx:44"
    ]
   },
   {
@@ -2997,7 +2999,7 @@
    "id": "lohn.mindestGrundPruefen",
    "titel": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
    "schreibt": "nichts (Wächter vor zeitbefund-Schreibung)",
-   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1666",
+   "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1665",
    "ausloeser": "lecture",
    "profil": "lohn",
    "recht": "src/lib/roles.js:1137",
@@ -4935,7 +4937,7 @@
     {
      "geste": "lohn.bueroKonditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:139",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:140",
      "nr": 2,
      "titel_de": "Stundenlohn als datierte Kondition plus Soll ab erstem offenen Monat",
      "beleg": "src/modules/lohn/bueroPersonal.js:221",
@@ -4952,7 +4954,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:139",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:140",
       "4": null,
       "5": null
      },
@@ -5276,7 +5278,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122"
+    "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123"
    },
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
@@ -5294,7 +5296,7 @@
     {
      "geste": "lohn.bueroPersonAnlegen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:191",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:192",
      "nr": 1,
      "titel_de": "Fiche anlegen, danach Konditionen",
      "beleg": "src/modules/lohn/bueroPersonal.js:252",
@@ -5315,7 +5317,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:129",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:130",
       "4": null,
       "5": null
      },
@@ -5329,7 +5331,7 @@
     {
      "geste": "lohn.bueroFicheAendern",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:287",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:288",
      "nr": 2,
      "titel_de": "Fiche-Felder aendern (inkl. Austritt, Urlaubsanspruch, nicht abrechnen)",
      "beleg": "src/modules/lohn/bueroPersonal.js:297",
@@ -5346,7 +5348,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:153",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:154",
       "4": null,
       "5": null
      },
@@ -5360,7 +5362,7 @@
     {
      "geste": "lohn.bueroPersonLoeschen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:298",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:299",
      "nr": 3,
      "titel_de": "Weich loeschen (Marke geloescht, Pflichtgrund)",
      "beleg": "src/modules/lohn/bueroPersonal.js:379",
@@ -5377,7 +5379,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:167",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:168",
       "4": null,
       "5": null
      },
@@ -5391,7 +5393,7 @@
     {
      "geste": "lohn.bueroPersonWiederherstellen",
      "profil": "chefin",
-     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:239",
+     "ecran": "src/modules/lohn/components/BueroPersonal.jsx:240",
      "nr": 4,
      "titel_de": "Geloeschte Fiche wiederherstellen (nur master/chefin)",
      "beleg": "src/modules/lohn/bueroPersonal.js:411",
@@ -5410,7 +5412,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/BueroPersonal.jsx:178",
+      "3": "src/modules/lohn/components/BueroPersonal.jsx:179",
       "4": null,
       "5": null
      },
@@ -7503,13 +7505,13 @@
     {
      "geste": "lohn.wochenstundenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:68",
+     "ecran": "src/modules/lohn/components/VertragsWochenstunden.jsx:69",
      "nr": 5,
      "titel_de": "Vertragliche Wochenstunden ab Datum",
-     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
+     "beleg": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
      "schreibt": "Stammdaten (Wochenstunden-Versionen) + Journal vertragsvolumen_geaendert",
      "auch": [],
-     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:40",
+     "rechtZeile": "src/modules/lohn/components/VertragsWochenstunden.jsx:41",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehlende Vertragsstunden nur als Chip (VertragsWochenstunden.jsx:90).",
       "2": "Regler ohne Wirkung: der Zwilling legt heute keinen Vorschlag vor; anschließen: Vorschlag aus dem Ereignis in die Warteschlange (Zwillings-Sinn) mit vorausgefüllten Werten.",
@@ -7520,7 +7522,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:43",
+      "3": "src/modules/lohn/components/VertragsWochenstunden.jsx:44",
       "4": null,
       "5": null
      },
@@ -7628,7 +7630,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126"
+    "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124"
    },
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
@@ -7680,7 +7682,7 @@
     {
      "geste": "lohn.konditionenSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
      "nr": 2,
      "titel_de": "Kondition in state:lohnkonditionen, Motor sofort, Verlauf lohn_kondition_gesetzt, Glocken chefin+lohn",
      "beleg": "src/modules/lohn/repository.js:906",
@@ -7714,10 +7716,10 @@
     {
      "geste": "lohn.konditionenZuruecknehmen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
+     "ecran": "src/modules/lohn/components/KonditionenGueltigAb.jsx:352",
      "nr": 3,
      "titel_de": "Version zuruecknehmen (Pflichtgrund)",
-     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:136",
+     "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:134",
      "schreibt": "Lohn-Konditionen (zurueckgenommen)",
      "auch": [],
      "rechtZeile": "src/modules/lohn/components/KonditionenGueltigAb.jsx:88",
@@ -7731,7 +7733,7 @@
      "ausfuehrung": {
       "1": null,
       "2": null,
-      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:358",
+      "3": "src/modules/lohn/components/KonditionenGueltigAb.jsx:355",
       "4": null,
       "5": null
      },
@@ -8631,7 +8633,7 @@
     {
      "geste": "lohn.mindestGrundPruefen",
      "profil": "lohn",
-     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1666",
+     "ecran": "src/modules/zeitbefund/components/Zeiterfassung.jsx:1665",
      "nr": 1,
      "titel_de": "Grundpflicht prüfen, sonst Refus 'Unter dem 8-h-Minimum — Grund angeben'",
      "beleg": "src/modules/lohn/mindestGrund.js:55",
@@ -10326,7 +10328,7 @@
      },
      "ausfuehrung": {
       "1": null,
-      "2": "src/modules/lohn/abzugVerfuegbar.js:63",
+      "2": "src/modules/lohn/abzugVerfuegbar.js:64",
       "3": null,
       "4": null,
       "5": null
@@ -12377,7 +12379,7 @@
    "ablauf": "DL.lohn.bueroPersonalPflegen",
    "art": "app_eingabe",
    "text_de": "Bearbeitung einer Zeile der Buero-Personal-Liste (Dispo-Profil oder Fiche ohne Konto).",
-   "beleg": "src/modules/lohn/components/BueroPersonal.jsx:122",
+   "beleg": "src/modules/lohn/components/BueroPersonal.jsx:123",
    "erkennung": {
     "heute": "src/modules/lohn/bueroPersonal.js:105",
     "fehlt_de": "Ein neues Dispo-Profil (state:dispoprofiles) erzeugt kein Signal 'Fiche/Kondition fehlt'; ein gesetzter Austritt loest keine Schlussabrechnung aus."
@@ -12601,7 +12603,7 @@
    "ablauf": "DL.lohn.konditionSetzen",
    "art": "app_eingabe",
    "text_de": "Eintrag unter ‚Konditionen mit Gültig-ab‘ oder Verlassen eines Feldes der alten Stundenlohn-Tabelle, wenn ein geschlossener Monat getroffen wäre.",
-   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:126",
+   "beleg": "src/modules/lohn/components/KonditionenGueltigAb.jsx:124",
    "erkennung": {
     "heute": "src/modules/lohn/stundenlohnTabelle.js:96 (stundenlohnWeg entscheidet Grundbestand vs. Kondition)",
     "fehlt_de": null

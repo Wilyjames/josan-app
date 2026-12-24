@@ -506,14 +506,14 @@
   },
   {
    "id": "zwillingRegler.profilzielSollSetzen",
-   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:95",
+   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:108",
    "schreibt": "RPC zwilling_profilziel_soll_setzen",
    "profil": "chefin",
    "rechtZeile": "supabase/migrations/20261213736100_zwilling_profilziel_soll.sql:1"
   },
   {
    "id": "zwillingRegler.bedingungSollSetzen",
-   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:97",
+   "beleg": "src/modules/zwillingRegler/eineSeite/sollZiele.js:110",
    "schreibt": "zwilling_leitstand_soll_setzen (ziel bedingung:<key>)",
    "profil": "chefin",
    "rechtZeile": "src/modules/zwillingRegler/eineSeite/SollZiele.jsx:86"
