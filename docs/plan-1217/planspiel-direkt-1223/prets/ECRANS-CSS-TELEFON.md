@@ -1,6 +1,6 @@
 # Écrans remis : téléphone, 390 (CSS-TELEFON, 24.12.2026)
 
-**À prendre :** `c4/zurueck-telefon-h108-1224` @ `51ef9462d2a`, sur b57acb64781. Une seule branche, aucune clé, aucune migration.
+**À prendre :** `c4/zurueck-telefon-h108-1224` @ `488ada20abf`, sur 26e20f8439e (h139). Une seule branche, aucune clé, aucune migration.
 Elle réunit mes petites branches (00fa4b61903, 5a2db27fc63, 8670d4f4902, 4a82d2f543a), qui étaient sur e693a0bb127. Ne pas les poser en plus. À ignorer aussi : c4/zurueck-postfach-filter-1224 (7a2b3c005ba, doublon), c4/zurueck-telefon-alle-1224 (be50ae2c882, essai sur l'ancienne production) et c4/zurueck-postfach-sektionen-1224 (784d35c8410, déjà fait par S2 dans ee341c9ac83).
 
 Comparé dans l'app montée, même monde inventé : a638160e5ba avec les clés du 22.12. et e693a0bb127 avec les clés du 24.12. au matin. Relevé de tous les titres, boutons, champs et colonnes visibles, puis de nouveau avec les réparations sur b57acb64781.
@@ -47,8 +47,6 @@ Comparé dans l'app montée, même monde inventé : a638160e5ba avec les clés d
 Unterkünfte, Woche et Bedarf : une seule maison fait environ 2 000 px de haut. Dès cinq maisons, la boîte en montre moins d'une et ses boutons (Ändern, Zahlung erfassen, auszieht heute) demandent de défiler dedans. Je suis l'ordre des longues listes ; dire si ces trois-là doivent rester ouvertes.
 
 ## Contrôles
-Série ciblée (451 fichiers), avec 01beac38482 réuni pour l'essai : 5 530 épreuves vertes, 5 rouges. Quatre sont déjà rouges sur b57acb64781 (flex-zeilen.sweep, design.schrift-einheitlich, band-handeln-1213, dossier-warum-1219). La cinquième vient de 01beac38482 : un backtick dans un commentaire de listenBox1224.js (banc B-04 v3).
-**Poser 01beac38482 avant ce lot** : sans lui, l'ombre animée de h105 fige un banc Chromium et la série ne finit pas.
-Réunion : sans conflit avec ee341c9ac83, bbe13972203, e23292700f3, e769ea9a080. Avec 3f80f62895e, 7cc33262f9d et 01beac38482, seul `scripts/lib/css-kritisch-1221.gen.json` se heurte : garder une version, puis `node scripts/c2-vitesse/css-kritisch.mjs --erneuern`.
+Série ciblée sur la réunion : 229 fichiers, 2 606 épreuves vertes, 1 rouge déjà là sur la production (band-handeln-1213). Avant la réunion, une série plus large de 451 fichiers : 5 530 vertes, 5 rouges, aucune de ce lot.
 Images regardées : LN, Lohn-Monat, Postfach, Dokumente, QM, Unterkunft. Avant et après : `inventaire/bilder-css-telefon/`.
 **Pas fait** : un vrai téléphone ; la série complète (elle tourne chez COORD4).
