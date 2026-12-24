@@ -15,7 +15,7 @@ import { tonVon } from "../../zwillingNeu/kern/ton.js"; import { bestandVon, sta
 import { punktVon } from "../../zwillingNeu/kern/info.js"; import { gruppenSatz, reihenWort } from "../../zwillingNeu/kern/gruppe.js"; import { sachen } from "../../zwillingNeu/kern/liste.js"; import { InfoAntworten } from "../../gemeinsam/info/InfoZeile.jsx"; import { dispoHeute } from "../../../lib/smart/startTag.js";
 import { dimensionenVon, horizonteVon, lageSatz, lageStart, orteText, stellenVon } from "../lageListe.js";
 import { leerSatz, zahlOderStrich } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js";
-import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css";
+import AdminMorgen from "../admin/AdminMorgen.jsx"; import ErsatzplaeneZeile from "../../zwillingNacht/ErsatzplaeneZeile.jsx"; import ErsatzEilt from "../../zwillingNacht/ErsatzEilt.jsx"; import BerichtZeile from "../../zwillingBericht/BerichtZeile.jsx"; import KostenFehlenLage from "../../statistik/components/KostenFehlenLage.jsx"; import "../lage-neu.css";
 
 const THEMEN = 4, REIHEN = 5, GLEICH = 2;
 const HORIZONTE = [[HORIZONT.HEUTE, "Heute"], [HORIZONT.WOCHE, "Diese Woche"], [HORIZONT.MONAT, "Dieser Monat"]];
@@ -177,6 +177,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
     <Zn data-anker="lage.neu" className="zn lgn">
       <LageGruss jetzt={zeit} name={name} />
       {alt ? alt("oben") : null}
+      <ErsatzEilt />
       <Block anker="lage.liegt" knopf="lage.beidir" titel={einfach ? <span data-anker="lage.satz">{einfach}</span> : <><b>{tt("Bei dir")}:</b> {stand}</>} rot={dringend > 0} laedt={nochNicht || !!(l.laedt && l.laedt.length)} auf={auf} setAuf={setAuf}>
         {l && l.hinweis ? <p className="zn-hinweis">{tt(l.hinweis)}</p> : null}
         {nochNicht ? <p className="zn-hinweis" role="status">{tt("Wird gelesen …")}</p>

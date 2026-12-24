@@ -17,7 +17,7 @@ describe("Unterkunft und Fahrgemeinschaft, wie man fragt", () => {
     ["Gibt es Doppelbelegungen?", "unt-f2", "Kein Bett ist doppelt belegt"], ["Zeig mir die Belegung", "unt-f12", "wohnt in 1 Unterkunft"], ["Wer wohnt nächste Woche wo?", "unt-f12", ""],
   ]);
   jede("fahrgemeinschaft", [
-    ["Wann fährt das Auto von Max Muster morgen los?", "fg-f1", ""], ["Wie viele Leute sitzen im Auto von Max Muster?", "fg-f1", ""], ["Wo wird Max Muster morgen abgeholt?", "fg-f1", ""], ["Ist für morgen alles eingeteilt?", "fg-f2", "keinen Platz im Auto"],
+    ["Wann fährt das Auto von Max Muster morgen los?", "fg-f1", ""], ["Wie viele Leute sitzen im Auto von Max Muster?", "nb-f5", "2 Personen sitzen"], ["Wo wird Max Muster morgen abgeholt?", "fg-f1", ""], ["Ist für morgen alles eingeteilt?", "fg-f2", "keinen Platz im Auto"],
   ]);
   it("ein Brief an eine Person steht in der Du-Form ; an ein Team bleibt der Satz", () => {
     expect(ausNebensatz("dass er am Freitag ausziehen muss", { anPerson: true })).toBe("du musst am Freitag ausziehen"); expect(ausNebensatz("dass sie morgen ihre Schuhe mitbringt", { anPerson: true })).toBe("du bringst morgen deine Schuhe mit");

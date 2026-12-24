@@ -40,6 +40,13 @@ describe("T5 · un seul compte, celui de la ville", () => {
     expect(x.allein).toEqual([]); expect(x.angekuendigt.length).toBe(1); expect(x.angekuendigt[0].bis).toMatch(/^\d\d:\d\d Uhr$/);
     expect(berichtSatz(x)).toBe("Der Zwilling hat heute noch nichts allein erledigt. 1 ist angekündigt, Einspruch ist noch möglich.");
   });
+  it("la fin de l'Einspruch un autre jour porte sa date ; les lignes égales n'en font qu'une, la phrase compte chaque pas", () => {
+    const w = (id, bis) => ({ id, ablauf: "D1.abwesenheit.auMahnung", stufe: 4, status: "einspruch_frist", einspruch_bis: bis, erstellt_am: vor(5) });
+    const x = berichtVon({ auftraege: [w("a", in_(2880)), w("b", in_(2880)), w("c", in_(1))] }, { jetzt: JETZT }), g = berichtSicht(x).gruppen[0];
+    expect(x.angekuendigt.length).toBe(3); expect(berichtSatz(x)).toContain("3 sind angekündigt");
+    expect(g.zeilen.map((z) => z.mal).sort()).toEqual([1, 2]); expect(g.zeilen.find((z) => z.mal === 2).bis).toMatch(/^\d\d\.\d\d\., \d\d:\d\d Uhr$/);
+    expect(renderToStaticMarkup(<BerichtBild sicht={berichtSicht(x)} auf />)).toContain("(2-mal)");
+  });
   it("Lohn n'est jamais nommé, ni un contenu libre d'un ordre (noms, montants)", () => {
     const s = JSON.stringify(b()); expect(s).not.toMatch(/GEHEIM|lohn_pruefung|azkKorrektur/);
     expect(berichtSicht(b()).fuss).toContain("Schritte der Lohnabrechnung sind hier nicht aufgeführt.");

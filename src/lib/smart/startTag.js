@@ -125,7 +125,8 @@ export function dispoBestaetigung(ub, week) {
   const plan = weekEinsaetze(week).filter((e) => e && geplanteSchicht(e) && !istKeinName(e.name)), gesamt = plan.length;
   const offen = wartend + abgelehnt;
   // JUMEAU-1 24.12. : « offen » = à relancer (une absence n'y est pas) ; « bestätigt » = la même règle que la Kette et le Wochenplan. Une place ni confirmée ni à relancer n'est pas « bestätigt ».
-  const ohneJa = plan.filter((e) => !schichtBestaetigt(e, true)).length;
+  const weg = typeof ub.abwesend === "function" ? ub.abwesend : null;   // 24.12., 21:40 : l'absence se lit dans les Anträge ; la semaine ouverte ne porte pas la marque de la Kette
+  const ohneJa = plan.filter((e) => !schichtBestaetigt(weg && weg(e) ? { ...e, abwesendGedeckt: true } : e, true)).length;
   const mo = dayDate(week.monday, 0);
   const kw = mo ? isoWeek(mo) : NaN;
   return {
