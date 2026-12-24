@@ -974,3 +974,20 @@ Vingt chaînes d'essai avec un papier et trois d'une autre sorte, posées à la 
 - **Retour essayé** : chaînes, Aufgaben et cloches exactement comme avant, une chaîne ajoutée entre-temps reste. Marche aussi après l'inverse. Copie fermée aux comptes de l'app. Effacée après 30 jours : 31 jours part, 29 reste.
 - Dans l'app, avec cette version : une ancienne app écrit toujours sans le nom, la nouvelle retrouve la chaîne rangée.
 - Banc : `scripts/planspiel-direkt-wege-1223/ketten-aufraeumen-nur-medizin.mjs`.
+
+## 24.12.2026 · mots des Berichte et fichiers de la Rentabilität : corrigé par moi, `c4/h98-worte-bericht-1224` @ 90a52b59994
+Part de c4/h98-naechste-1224 @ 802bae9121a. Pas de migration, pas de clé, aucun droit touché. Autre regard utile : c'est moi qui ai écrit et essayé.
+- **Bericht** : « Kosten: … · Personen nicht planbar: 3 · Dokumente laufen ab oder sind abgelaufen: 5 ». Vu à 360 et 1440, profil Verwaltung. Mêmes mots pour les huit Abteilungen, dans le Cockpit de la Geschäftsführung et dans le lecteur des Berichte (ces deux écrans : test seulement, pas vus montés). Ce qui est enregistré ne change pas.
+- **Livres exportés (PDF)** : « Korrekturen » et « Umplanungen » imprimaient « mitarbeiterId: … · weekTag: … » et du JSON. Maintenant chaque champ a son mot. Test seulement, livre pas ouvert dans l'app. Les numéros internes restent, sous « Kennung … ».
+- **Rentabilität** : « 0,48 € (nicht alles gelesen) » dans la case et dans la Summe, en PDF, Excel et CSV. Vu dans les trois fichiers sortis de l'app. La colonne Excel s'élargit seulement dans ce cas. Tout lu : CSV et feuille Excel identiques à l'octet, PDF même texte sauf l'heure.
+- Tests : 8 080 verts avant l'élargissement de la colonne, puis 1 208 verts sur la Statistik.
+- Laissé tel quel : l'écran Diagnose (technique) et les sources des écrans V2 (« quellen ») montrent encore des noms de code.
+
+## 24.12.2026 · Z4 c3d2a8e18e6, droits des cas d'heures : BON
+60 Schichten inventées avec d'autres heures que le plan, neuf profils, à 1440, clés `zwilling:nach_planspiel_1223` et `zwilling:lohn_kette_1223` allumées.
+- **Voient les cas** : Geschäftsführung, Administrator, Lohn. **Rien** : Teamleiter, Einsatzleitung, QM, Verwaltung, Projektmanager, Mitarbeiter.
+- **Aucun montant** dans la liste, chez personne : des noms, des jours, des heures.
+- Lohn sans « Beträge je Person » (droit retiré dans mon banc) : il voit les heures, aucun montant à l'écran. Dans le code, la lecture ne laisse sortir que des champs nommés, et la raison d'une Freigabe reprise n'en fait pas partie.
+- **À corriger dans la fiche de la clé** : elle dit que le Teamleiter n'a pas l'écran Lohn. En production `lohn:teamleiter_lesen` est « an », donc il l'a. Il n'a pas trouvé d'entrée vers la feuille dans mon essai, mais la règle `darfLohnKette` lui dit oui. Il recevrait des noms et des états, sans montant, par un écran qui l'appellerait.
+- **Non fait** : régler un groupe, le Nachtrag d'un mois clos, le bloc « Abgerechnete Stunden zum Ansehen » (aucun décompte dans mon monde), 360, une vraie Freigabe reprise.
+- Banc : `scripts/planspiel-direkt-wege-1223/lohn-stunden-rechte.mjs`.
