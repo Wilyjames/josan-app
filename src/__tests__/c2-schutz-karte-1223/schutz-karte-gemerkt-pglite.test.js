@@ -4,6 +4,7 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest'
 import fs from 'node:fs'
 import { weltAufbauen, als } from '../m2-s-droits/_welt.js'
 const NR = '20261223652000', DAT = `${NR}_schutz_karte_gemerkt_1223`, M = fs.readFileSync(`supabase/migrations/${DAT}.sql`, 'utf8'), I = fs.readFileSync(`supabase/rollback/${DAT}_inverse.sql`, 'utf8')
+const P149 = fs.readFileSync('supabase/migrations/20261223149100_planspiel_alles_lesen_1_1223.sql', 'utf8')
 let W, s = 5; const z = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648, n = (k) => Math.floor(z() * k), aus = (l) => l[n(l.length)]
 const q = async (sql, p) => (await W.query(sql, p)).rows, J = JSON.stringify
 const md = async () => J(await q("select proname, md5(prosrc) m, proacl::text a, prosecdef, provolatile, proconfig::text c from pg_proc where proname = 'netz_eskalation_lesen'"))
@@ -37,7 +38,9 @@ beforeAll(async () => {
 afterAll(async () => { if (W) await W.close() })
 describe('20261223652000 : gemerkt, aber dieselbe Antwort', () => {
   it('die Migration sitzt, ist wiederholbar ; die Inverse gibt den Körper zurück', async () => {
-    const neu = await md(); await W.exec(M); expect(await md()).toBe(neu); await W.exec(I); const alt = await md(); expect(alt).not.toBe(neu); expect((await q("select to_regclass('public.netz_schutz_karte_gemerkt_1223') t, to_regprocedure('public.netz_schutz_karte_1223(text)') f"))[0]).toEqual({ t: null, f: null }); await W.exec(I); expect(await md()).toBe(alt); await W.exec(M); expect(await md()).toBe(neu)
+    const neu = await md(); await W.exec(M); expect(await md()).toBe(neu); await W.exec(I); const alt = await md(); expect(alt).not.toBe(neu); expect((await q("select to_regclass('public.netz_schutz_karte_gemerkt_1223') t, to_regprocedure('public.netz_schutz_karte_1223(text)') f"))[0]).toEqual({ t: null, f: null }); await W.exec(I); expect(await md()).toBe(alt); await W.exec(M)
+    // die Umkehr legt den Körper VOR 149100 (« Planspiel alles lesen ») zurück : danach gehört 149100 noch einmal gespielt, sonst fehlt dessen Leseweg
+    expect(await md()).not.toBe(neu); await W.exec(P149); expect(await md()).toBe(neu)
   })
   it('nach jeder Änderung dieselbe Antwort ; ohne Änderung wird nicht geurteilt', async () => {
     let gemerkt = 0; const arten = new Set(), stand = async () => J(await q('select stand, am from public.netz_schutz_karte_gemerkt_1223'))
