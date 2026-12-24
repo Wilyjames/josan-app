@@ -3,7 +3,7 @@ import { describe, it, expect, vi } from "vitest";
 import { lohnZeilenAus } from "../../../lohn/pruefassistent.js";
 import { abschlussPruefung } from "../../../abschluss/logic.js";
 import { monate, SD, abschlussWelt } from "./_lohn.js";
-import { pruefAntwort, nachPerson, abschlussOffen } from "../pruefung.js";
+import { pruefAntwort, nachPerson, abschlussOffen, beispieleFuer, PRUEF_BEISPIELE } from "../pruefung.js";
 import { grundVon, istUnterPlan, belegeFehlenBis, belegeImMonat } from "../quellen1224.js";
 import { nachweiseVorbereiten, nachweiseErzeugen, NICHT_LESBAR } from "../../../lohn/nachweiseVorbereiten1224.js";
 
@@ -22,6 +22,7 @@ describe("le motif d'une Ist-Zeit sous le plan", () => {
     expect(grundVon({ ...LEER, durchfuehrung: { grundId: "verspaetet_weg", notiz: "Zug" } }).wo).toBe("Durchführung");
     expect(grundVon({ ...LEER, praesenz: { grund: "Stau" } }).text).toBe("Stau");
     expect(grundVon({ ...LEER, abwesenheit: { art: "krank" } }).text).toBe("Krank gemeldet");
+    expect(grundVon({ ...LEER, fahrt: { status: "vorort", grund: "Gleis frei" } }).text).toBe("Gleis frei");
     expect(grundVon(LEER)).toBeNull(); expect(grundVon(null)).toBeNull();
   });
   it("« ohne Grund » ne montre que celles sans motif ; la question simple montre le motif ; pas lu se dit", () => {
@@ -54,6 +55,14 @@ describe("les Tankbelege manquants", () => {
   it("deux personnes du même nom reçoivent chacune leurs Schichten", () => { expect(nachPerson([{ maId: "x", name: "Ion Muster", datum: "1" }, { maId: "y", name: "Ion Muster", datum: "2" }]).map((p) => [p.maId, p.schichten.length])).toEqual([["x", 1], ["y", 1]]); });
 });
 
+describe("rien d'inventé", () => {
+  it("une personne inconnue n'a pas la réponse du mois entier", () => { expect(F("Was blockiert Zacharias?").titel).toBe("„Zacharias“ finde ich nicht in den Stammdaten. Schreib bitte den ganzen Namen."); expect(F("Was blockiert den Abschluss?").titel).toMatch(/blockiert/); expect(F("Was blockiert noch?").titel).toMatch(/blockiert/); });
+  it("les exemples portent un nom et une Baustelle du mois, et chacun est compris", () => {
+    const res = { rows: [{ name: "Bea Probe", maId: "b", rows: [{ baustelle: "Kassel Hbf", L: { netMin: 60 } }] }] }, sd = { mitarbeiter: [{ id: "b", name: "Bea Probe" }] }, l = beispieleFuer({ res, sd });
+    expect(l).toContain("Was blockiert Bea?"); expect(l).toContain("Wie viele Überstunden hat das Team Kassel Hbf?"); expect(l.join()).not.toMatch(/Adel|Hanau/); expect(l).toHaveLength(PRUEF_BEISPIELE.length); for (const b of l) expect(pruefAntwort(b, { ...basis, res, sd }), b).toBeTruthy();
+    expect(beispieleFuer({})).toHaveLength(PRUEF_BEISPIELE.length - 2);
+  });
+});
 describe("les Nachweise", () => {
   it("la question ouvre la préparation ; Leistungsnachweise reste une autre chose", () => {
     expect(F("Bereite die Nachweise vor").dokument).toEqual({ art: "nachweise", maIds: [] }); expect(F("Erstelle den Nachweis von Adel").dokument.maIds).toEqual(["ma1"]); expect(F("Mach die Stundenzettel als PDF").dokument).toBeTruthy();

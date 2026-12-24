@@ -20,7 +20,7 @@ export function grundVon(zb) {
   const k = (zb.korrekturen || []).filter((x) => x && artVon(x) === "notiz" && !istZurueckgenommen(x) && (clean(x.text) || clean(x.kategorie))).at(-1);
   if (k) return { text: satz(korrekturKategorieLabel(k.kategorie), k.text), wo: "Korrektur" };
   const d = zb.durchfuehrung || {}; if (clean(d.grundId) || clean(d.notiz)) return { text: satz(grundLabel(d.grundId), d.notiz) || clean(d.grundId), wo: "Durchführung" };
-  if (clean(zb.praesenz && zb.praesenz.grund)) return { text: ABWESEND[clean(zb.praesenz.grund)] || clean(zb.praesenz.grund), wo: "Anwesenheit" };
+  const da = clean(zb.praesenz && zb.praesenz.grund) || clean(zb.fahrt && zb.fahrt.grund); if (da) return { text: ABWESEND[da] || da, wo: "Anwesenheit" };   // « vor Ort » est rangé sous la Fahrt, avec son motif
   if (clean(zb.abwesenheit && zb.abwesenheit.art)) return { text: ABWESEND[clean(zb.abwesenheit.art)] || clean(zb.abwesenheit.art), wo: "Antrag" };
   return null;
 }

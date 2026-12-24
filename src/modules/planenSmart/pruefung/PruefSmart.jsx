@@ -6,7 +6,7 @@ import { clean } from "../../../lib/format.js";
 import BitteKarte from "../gemeinsam/BitteKarte.jsx";
 import NachweisKarte from "./NachweisKarte.jsx";
 import RelaisKnopf from "../gemeinsam/RelaisKnopf.jsx";
-import { pruefAntwort, PRUEF_BEISPIELE, gesteFuer, relaisInhalt, vorschau, nachPerson } from "./pruefung.js";
+import { pruefAntwort, beispieleFuer, gesteFuer, relaisInhalt, vorschau, nachPerson } from "./pruefung.js";
 import "./pruefung.css";
 
 export function PruefVorschau({ monat, heute, punkte, pruefung, offen, abschluss }) {
@@ -25,7 +25,7 @@ export function PruefVorschau({ monat, heute, punkte, pruefung, offen, abschluss
 export function PruefFrage({ welt, onZiel = null, darf = false, stellen = undefined, nachweise = null }) {
   const [text, setText] = useState(""), [frage, setFrage] = useState("");
   const a = useMemo(() => (frage ? pruefAntwort(frage, welt) : null), [frage, welt]);
-  const los = (t) => { const f = clean(t); if (!f) return; setText(f); setFrage(f); };
+  const beispiele = useMemo(() => beispieleFuer(welt), [welt]), los = (t) => { const f = clean(t); if (!f) return; setText(f); setFrage(f); };
   return (
     <div className="psp-frage" data-anker="lohn-pruef-frage">
       <div className="psp-feld">
@@ -45,7 +45,7 @@ export function PruefFrage({ welt, onZiel = null, darf = false, stellen = undefi
             {a.dokument ? !darf ? <p className="psp-satz psp-leise">{tt("Nachweise vorbereiten kann nur, wer den Lohn bearbeiten darf.")}</p> : nachweise ? <NachweisKarte key={`${frage}|${welt.monat}`} port={nachweise} maIds={a.dokument.maIds} onZiel={onZiel} /> : <p className="psp-satz psp-leise">{tt("Der Lohn dieses Monats ist hier nicht vollständig gelesen. Darum gibt es noch kein Dokument.")}</p> : null}
           </>)}
         </div>) : null}
-      <details className="psp-mehr"><summary>{tt("Was kann ich fragen?")}</summary><div className="psp-akt">{PRUEF_BEISPIELE.map((b) => <button key={b} type="button" className="pa2-chip" onClick={() => los(b)}>{b}</button>)}</div></details>
+      <details className="psp-mehr"><summary>{tt("Was kann ich fragen?")}</summary><div className="psp-akt">{beispiele.map((b) => <button key={b} type="button" className="pa2-chip" onClick={() => los(b)}>{b}</button>)}</div></details>
     </div>
   );
 }

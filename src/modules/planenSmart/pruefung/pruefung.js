@@ -112,6 +112,14 @@ const NICHT_NACHGELESEN = new Set(["vorschuss_offen", "kraftstoff_abzug_offen", 
 const summe = (res) => ({ brutto: R2((res.rows || []).reduce((s, r) => s + (+r.brutto || 0), 0)), stunden: R2((res.rows || []).reduce((s, r) => s + (+r.netMin || 0), 0) / 60), personen: (res.rows || []).length });
 
 export const PRUEF_BEISPIELE = Object.freeze(["Was blockiert den Abschluss?", "Was blockiert Adel?", "Welche Ist-Zeiten fehlen?", "Fordere die fehlenden Ist-Zeiten an", "Erinnere an die Bestätigung", "Wer hat Ist unter Plan ohne Grund?", "Welche Belege fehlen?", "Wie viele Überstunden hat das Team Hanau?", "Simuliere den Abschluss ohne die offenen Punkte", "Was war im Vormonat anders?", "Was wiederholt sich?", "Bereite die Nachweise vor", "Bereite den Abschluss vor"]);
+/** Les mêmes exemples avec un vrai nom et une vraie Baustelle du mois : ni « Adel » ni « Hanau » chez qui ne les connaît pas. Rien à nommer : l'exemple tombe. */
+export function beispieleFuer({ punkte = [], res = null, sd = null } = {}) {
+  const namen = [...punkte.map((p) => p.name), ...((res && res.rows) || []).map((r) => clean(r.name))].filter(Boolean), person = namen.find((x) => { const P = personenIm(x, sd); return P.personen.length === 1; }), vor = person && personenIm(person.split(/\s+/)[0], sd).personen.length === 1 ? person.split(/\s+/)[0] : person;
+  const je = new Map(); for (const r of (res && res.rows) || []) for (const e of r.rows || []) { const b = clean(e.baustelle); if (b) je.set(b, (je.get(b) || 0) + 1); }
+  const ort = [...je].sort((a, b) => b[1] - a[1])[0];
+  return PRUEF_BEISPIELE.flatMap((b) => (b.includes("Adel") ? (vor ? [b.replace("Adel", vor)] : []) : b.includes("Hanau") ? (ort ? [b.replace("Team Hanau", `Team ${ort[0]}`)] : []) : [b]));
+}
+const FUELLWORT = new Set("den der das die dem uns mich noch hier diesen dieser dieses im in am alles was wer heute jetzt monat abschluss lohn".split(" "));
 const antwort = (titel, zeilen = [], extra = {}) => ({ titel, zeilen, hinweis: null, bitte: null, ziel: null, ...extra });
 const datumDe = (iso) => { const [y, m, d] = String(iso || "").slice(0, 10).split("-"); return d ? `${d}.${m}.${y}` : ""; };
 const isoTag = (d) => (d instanceof Date ? isoDay(d) : d);
@@ -146,7 +154,7 @@ export function pruefAntwort(frage, welt) {
   if (/\bsimulier|\bohne die offenen\b/.test(n)) {
     const o = ohneOffene({ res, zeilen, punkte }); if (!o) return antwort("Der Lohn dieses Monats ist hier nicht gelesen.");
     const s = summe(res);
-    return antwort("Der Monat ohne die offenen Punkte", [{ text: `Brutto gesamt: ${euro(s.brutto)} → ${euro(o.brutto)}` }, { text: `Stunden: ${zahl(s.stunden)} h → ${zahl(o.stunden)} h` }, { text: `Herausgenommen: ${o.schichten} Schichten${o.personen.length ? ` (${o.personen.join(", ")})` : ""}` }, ...(o.ohneSatz ? [{ text: `${o.ohneSatz} Personen ohne Stundensatz bleiben mit 0 € drin: ihr Betrag ist noch nicht berechenbar.` }] : [])], { hinweis: `Nur durchgerechnet. Am Lohn ändert sich nichts. Zuschläge auf den ganzen Monat sind nicht neu verteilt.${offen && offen.bestaetigung && offen.bestaetigung.length ? ` ${anz(offen.bestaetigung.length, "nicht bestätigte Schicht ist", "nicht bestätigte Schichten sind")} in beiden Zahlen nicht enthalten.` : ""}` });
+    return antwort("Der Monat ohne die offenen Punkte", [{ text: `Brutto gesamt: ${euro(s.brutto)} → ${euro(o.brutto)}` }, { text: `Stunden: ${zahl(s.stunden)} h → ${zahl(o.stunden)} h` }, { text: `Herausgenommen: ${anz(o.schichten, "Schicht", "Schichten")}${o.personen.length ? ` (${o.personen.join(", ")})` : ""}` }, ...(o.ohneSatz ? [{ text: `${o.ohneSatz} Personen ohne Stundensatz bleiben mit 0 € drin: ihr Betrag ist noch nicht berechenbar.` }] : [])], { hinweis: `Nur durchgerechnet. Am Lohn ändert sich nichts. Zuschläge auf den ganzen Monat sind nicht neu verteilt.${offen && offen.bestaetigung && offen.bestaetigung.length ? ` ${anz(offen.bestaetigung.length, "nicht bestätigte Schicht ist", "nicht bestätigte Schichten sind")} in beiden Zahlen nicht enthalten.` : ""}` });
   }
   if (/\b(?:stunden)?(?:nachweise?n?|zettel)\b/.test(n) && /\bbereite|\bvorbereit|\bmach|\berstell|\berzeug|\bdruck|\bpdf\b/.test(n)) {   // Z2 : le document lui-même ; il ne sort qu'après un Ja
     if (mehr) return mehr;
@@ -206,6 +214,7 @@ export function pruefAntwort(frage, welt) {
     return antwort(l.length ? `${wer.name}: ${anz(l.length, "Punkt", "Punkte")}` : alles ? `Bei ${wer.name} ist nichts offen.` : `Bei ${wer.name} finde ich im Lohn nichts offen.`, l, alles ? {} : { hinweis: "Bestätigungen und Ist-Zeiten sind hier nicht vollständig gelesen." });
   }
   if (/\b(?:fulle|plane|besetze)\b/.test(n)) return antwort("Das geht im Wochenplan, im Planungsassistenten.", [], { ziel: { view: "plan" }, knopf: "Zum Wochenplan" });
+  const fremd = /\bblockier\w*\s+([a-z-]{3,})/.exec(n); if (fremd && !FUELLWORT.has(fremd[1])) return antwort(`„${clean((new RegExp("blockier\\S*\\s+([^\\s?.!,]+)", "i").exec(frage) || [])[1]) || fremd[1]}“ finde ich nicht in den Stammdaten. Schreib bitte den ganzen Namen.`);   // jamais la réponse du mois entier pour une personne inconnue
   const A = abschlussOffen({ kopf, pruefung }), zu = kopf && kopf.geschlossen, liste = A.punkte.map(({ text, ziel }) => ({ text, ziel })), ungelesen = A.gelesen ? "" : "Die übrigen Punkte des Monatsabschlusses sind hier nicht gelesen.";
   if (/\babschluss vor|\bbereite\b|\bschliess|\bschließ/.test(n)) return antwort(zu ? "Der Monat ist schon geschlossen." : "So wird der Monat abschließbar", zu ? [] : liste.length ? liste : [{ text: A.gelesen ? "Alle blockierenden Punkte sind geklärt." : "Im Lohn ist kein blockierender Punkt offen." }], { hinweis: [ungelesen, "Den Monat schließt immer ein Mensch in der Lohnbuchhaltung, mit eigenem Klick."].filter(Boolean).join(" ") });
   if (/\bblockier|\bpruf|\boffen|\babschluss|\bfertig\b/.test(n)) return antwort(zu ? "Der Monat ist schon geschlossen." : liste.length ? `Der Monat ist noch nicht abschließbar: ${anz(liste.length, "Ursache", "Ursachen")}` : A.gelesen ? "Nichts blockiert den Abschluss." : "Im Lohn blockiert nichts den Abschluss.", liste, ungelesen ? { hinweis: ungelesen } : {});
