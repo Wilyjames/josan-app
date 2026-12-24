@@ -1,0 +1,38 @@
+// S2, 24.12.2026 (examen de Z0) — DAS BÜRO SPRICHT KURZ. « Gib den Urlaub von Alba frei », « cleo kriegt ab januar 19,50 », « neue handynr alba 0170 … », « ich brauch Montag um 7 ne Erinnerung … » : la phrase devient celle que le geste
+// de la maison sait lire ; sa carte, son droit et son « Ja » restent les siens. Et ce que l'app ne fait pas (Rechnung, Mahnung, Zahlungsziel) se dit en une ligne, avec l'Aufgabe toute prête pour qui le fait.
+import { txt, klein, datumZahlen, tagLesen, maVon, darf } from "../handelnBueroHilfe.js"; import { genannte } from "./kartenWache.js"; import { kontoSatz } from "./konto.js"; import { tageIm } from "./planFrei.js"; import { anzeigeTag, berlinTag, berlinTagPlus } from "../../../lib/dates.js";
+
+const MONAT = "januar|februar|märz|april|mai|juni|juli|august|september|oktober|november|dezember", SELBST = { lohn: "der Lohnbuchhaltung", verwaltung: "der Verwaltung", einsatzleiter: "der Einsatzleitung", fuhrpark: "dem Fuhrpark", kraftstoff: "der Kraftstoffabteilung", material: "der Materialwirtschaft", lnb: "dem LN-Management", projektmanager: "dem Projektmanagement", unterkunft: "der Unterkunftsabteilung", fahrgemeinschaft: "der Fahrgemeinschaft", qm: "dem Qualitätsmanagement", statistiker: "der Statistik", teamleiter: "der Teamleitung", chefin: "der Geschäftsführung", master: "dem Administrator" };
+const einer = (s, welt) => { const p = genannte(s, maVon(welt)); return p.length === 1 && p[0].length === 1 ? p[0][0] : null; }, gross = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+/** La phrase du geste, ou `null`. */
+export function bueroSatz(roh, { welt = null, kontext = null, jetzt = new Date() } = {}) {
+  const q = txt(roh).replace(/[.!]+$/u, ""), drole = kontext && kontext.drole; if (!q || !drole || /\?\s*$/u.test(roh) || q.length > 240) return null; let m;
+  if (/^(?:bitte\s+)?gib\b.*\burlaub\S*\b.*\bfrei$/iu.test(q)) { const n = einer(q, welt); return n ? `Genehmige den Urlaub von ${n}` : null; }
+  if ((m = new RegExp(`\\b(?:kriegt|bekommt|verdient|kricht)\\b.*?\\b(\\d{2}(?:[.,]\\d{1,2})?)\\s*(?:€|euro|eur)?(?:\\s*(?:die|pro|je|in\\s+der)\\s+stunde)?(?:\\s+ab\\s+(\\S+))?$`, "iu").exec(q)) && !/\b(?:vorschuss|prämie|bonus|geld|urlaub|tage?|stunden|liter|uhr|schicht\S*)\b/iu.test(q)) { const n = einer(q, welt), ab = (new RegExp(`\\bab\\s+(${MONAT}|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4})?)`, "iu").exec(q) || [])[1]; return n ? `Setz den Stundensatz von ${n} auf ${m[1].replace(".", ",")} €${ab ? ` ab ${gross(ab)}` : ""}` : null; }
+  if ((m = /\b(?:neue\s+)?(?:handy|telefon|mobil)(?:nr|nummer|num)?\.?\b[^\d+]*(\+?[\d][\d\s/()-]{5,}\d)$/iu.exec(q)) && !/^(?:bitte\s+)?(?:änder|setz|trag)/iu.test(q)) { const n = einer(q, welt); return n ? `Ändere die Telefonnummer von ${n} auf ${m[1].trim()}` : null; }
+  if ((m = /^(?:bitte\s+)?(?:leg|erstell|mach|schreib|notier|trag)\S*\s+(?:mir|für\s+mich)\s+(?:bitte\s+)?(?:eine?|ne|die)\s+(?:neue\s+)?(?:aufgabe|to-?do)(?:\s+(?:an|auf|ein))?\s*[:,]\s*(.+)$/iu.exec(q)) && SELBST[drole]) { const d = datumZahlen(m[1]), b = /\bbis\s+(?:zum\s+)?(\d{1,2}\.\d{1,2}\.(?:\d{4})?|heute|morgen|übermorgen|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)\b\.?/iu.exec(d), bis = b ? tagLesen(b[1], jetzt) : null; const was = txt(b ? `${d.slice(0, b.index)} ${d.slice(b.index + b[0].length)}` : d); return `Weise ${SELBST[drole]} eine Aufgabe zu: ${gross(was)}${bis ? `, bis ${anzeigeTag(bis)}` : ""}`; }
+  if ((m = /^(?:ich\s+)?(?:brauch|brauche|will|möchte|hätte\s+gern)\s+(?:mal\s+)?(.*?)\b(?:ne|eine|nen)\s+erinnerung\b\s*[:,]?\s*(?:für\s+|an\s+)?(.+)$/iu.exec(q))) { const t = tageIm(m[1], jetzt)[0], u = /\bum\s+(\d{1,2}(?::\d{2})?)/iu.exec(m[1]); return `Erinnere mich ${t && t !== berlinTag(jetzt) ? `am ${anzeigeTag(t)}` : "heute"} um ${u ? u[1] : "8"} Uhr: ${gross(m[2])}`; }
+  if ((m = /^(?:neue\s+)?baustelle\s+anlegen\s*[,:]?\s*(?:heißt|namens|name)?\s*([^,]+?)(?:\s*,\s*|\s+)für\s+(.+)$/iu.exec(q))) return `Erstell ein neues Projekt: ${m[1].split(/\s+/u).map(gross).join(" ")}, Kunde ${kundeWie(m[2], welt)}`;
+  if ((m = /^(?:bitte\s+)?(?:erstell|leg|mach)\S*\s+(?:ein\s+)?neues\s+projekt\s*[«„"»“]\s*([^«»„“”"]+?)\s*[»“”"«]\s*(?:für\s+(?:den\s+kunden\s+)?([^,]+))?(.*)$/iu.exec(q))) { const s = /\b(?:start|beginn)\S*\s+(?:am\s+)?(\d{1,2}\.\d{1,2}\.(?:\d{4})?)/iu.exec(datumZahlen(m[3])); return `Erstell ein neues Projekt: ${txt(m[1])}${m[2] ? `, Kunde ${txt(m[2])}` : ""}${s ? `, Beginn ${s[1]}` : ""}`; }
+  return kontoSatz(q, welt);
+}
+const kundeWie = (s, welt) => { const l = (((welt || {}).data || {}).stammdaten || {}).kunden || []; return txt(l.map((k) => (k && k.name) || k).find((k) => klein(k) === klein(s))) || gross(txt(s)); };
+
+/** « Schreib X die zwei Stunden gut » : gutschreiben, nie eine Nachricht (Z0, 24.12.). Wer den Lohn schreibt, bekommt den Ort ; die anderen geben es weiter. */
+const GUT = /^(?:bitte\s+|wily,?\s+)*(?:schreib\S*\b.*\bgut|(?:.*\s)?gut(?:zu)?schreib\S*)(?:\s+(?:bitte|noch))?[.!]*$/iu;
+export function gutSchreiben(roh, { kontext = null, jetzt = new Date() } = {}) {
+  const q = txt(roh), drole = kontext && kontext.drole; if (!drole || !GUT.test(q) || /\b(?:nachricht|geht'?s?|alles\s+gut)\b/iu.test(q)) return null; const was = gross(q.replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ")), bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2));
+  if (darf(["lohn"], kontext)) return { kopf: "Das ist noch nicht gutgeschrieben.", mehr: ["Stunden schreibst du bei der Person unter „Lohn“ im Arbeitszeitkonto gut."], gesten: [{ id: "lohn", art: "navigation", ziel: { view: "lohn" }, text: "Lohn öffnen" }] };
+  return { kopf: "Das ist noch nicht gutgeschrieben.", mehr: ["Stunden und Geld schreibt die Lohnbuchhaltung gut."], frage: "Soll ich es weitergeben?", chips: [{ text: "Ja, an die Lohnbuchhaltung", frage: drole === "qm" ? `Frag die Lohnbuchhaltung: Könnt ihr das bitte übernehmen? ${was}` : `Weise der Lohnbuchhaltung eine Aufgabe zu: ${was}, bis ${bis}` }] };
+}
+/** « Schick mir die Tankbelege von Arvid als PDF » : es geht an mich, nicht an Arvid. */
+export const mirZeigen = (roh) => { const m = /^(?:bitte\s+)?(?:schick|send|mail)\S*\s+(?:mir|uns)\s+(?:bitte\s+|mal\s+)?((?:die|den|das|alle|eine?)\b.+)$/iu.exec(txt(roh)); return m ? `Zeig mir ${txt(m[1].replace(/,?\s+(?:als|in|im)\s+(?:pdf|excel|csv|word)(?:-?datei|-?format)?\b/iu, ""))}` : null; };
+
+const RECHNUNG = /\b(?:(?:kunden|schluss|teil|abschlags)?rechnung(?:en)?|gutschrift|mahnung(?:en)?|mahnsperre|zahlungsziel|bestellnummer)\b/iu, SCHREIBT = /\b(?:schreib|erstell|mach|storn|bereite|fass|zieh|setz|änder|kann\s+raus|raus|drauf|fertig|keine?|runter|hoch|auf\s+\d+\s+tage|gutschrift)/iu, NICHT = /\?\s*$|^(?:wer|wie|was|welche|wann|wo|zeig|gibt|ist|sind|hat|haben|sag|frag|weis|erinner|öffne)\b|\blohn|\bgehalt|\btank|\bbeleg|\bbezahlt\b|\büberwiesen\b|\bnachtrag\b|\bwerkstatt|\bfotos?\b|\bnummer\s+eintragen\b/iu;
+/** Was die App nicht macht : `{ kopf, mehr, frage, chips }` ou `null`. */
+export function nichtHier(roh, { kontext = null, jetzt = new Date() } = {}) {
+  const q = txt(roh), drole = kontext && kontext.drole; if (!drole || NICHT.test(q)) return null;
+  if (RECHNUNG.test(q) && SCHREIBT.test(q)) { const bis = anzeigeTag(berlinTagPlus(berlinTag(jetzt), 2)), was = gross(q.replace(/[\s.!]+$/u, "").replace(/:\s/gu, ", ")), an = drole === "lnb" ? "lnb" : drole === "statistiker" ? "statistiker" : "lnb";
+    return { kopf: "Das mache ich nicht: Rechnungen und Mahnungen schreibt ihr in Lexoffice, dorthin schicke ich nichts.", frage: an === drole ? "Soll ich es dir als Aufgabe hinlegen?" : "Soll ich es dem LN-Management als Aufgabe geben?", chips: [{ text: "Ja, als Aufgabe", frage: `Weise ${SELBST[an]} eine Aufgabe zu: ${was}, bis ${bis}` }] }; }
+  return null;
+}

@@ -31,7 +31,7 @@
 //   · `x || {}` sur un fait : « pas lu », « lu et vide » et « lu » sont trois
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
-import { auftragEhrlich } from "./auftragOffen1224.js";
+import { auftragEhrlich } from "./auftragOffen1224.js"; import { refusEhrlich } from "./refusRecht1224.js";
 import { clean, slug } from "../format.js"; import { nichtAllesGeladen } from "../planUngelesen.js";
 import {
   normalisieren, relativesDatum, RELATIV, datumAus, uhrzeitAus, kwAus, jahrAus, monatVon,
@@ -1263,7 +1263,7 @@ export function grammatikErkennen(text, welt = null) {
 /** « Wie viele … », « die schlimmste », « geschlossen » : la liste des écarts ouverts n'y répond pas (leser/frei.js). */
 const ABW_FREI = /\b(wie ?viele?|anzahl|meisten|wenigsten|schlimmste\w*|schwerste\w*|geschlossen\w*|abgeschlossen\w*|behoben|ursachen?|wartet|wie lange|dauert)\b/i;
 /** Z0 24.12 : ein Auftrag, den keine Karte genommen hat, bekommt nie eine Auskunft, als wäre er getan (auftragOffen1224.js). */
-export function frageStellen(text, kontext = null, welt = null) { const e = frageLesen(text, kontext, welt); return einsAn() ? auftragEhrlich(text, e, kontext) : e; }
+export function frageStellen(text, kontext = null, welt = null) { const e = frageLesen(text, kontext, welt); return einsAn() ? auftragEhrlich(text, refusEhrlich(text, e, kontext, () => (fragenTuer() && !(welt && welt.ohneFragen) ? fragenTuer().fragenVorschlaege(text, kontext) : null)), kontext) : e; }
 function frageLesen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
