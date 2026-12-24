@@ -35,6 +35,14 @@ export function probeSicht(probe, { name = () => "", fahrzeug = () => "", haus =
   return { satz: probe.satz, tag: probe.tag, zeilen, fuss: mehr.join(" ") };
 }
 
+/** Lot 2c · ce qui est déjà tombé, à l'écran : { satz, zeilen: [{ key, plan, wer, wann, offen, weg, zustand, wort }] } | null. */
+export function schonSicht(schon, { name = () => "" } = {}) {
+  if (!schon || !schon.gelesen || !L(schon.plaene).length) return null;
+  return { zeilen: schon.plaene.map((p) => ({ key: p.key, plan: { art: p.art, id: p.id, tag: p.tag, bis: p.bis || p.tag }, wer: name(p.id) || "Eine Person",
+    wann: p.bis && p.bis !== p.tag ? `${tagKurzWort(p.tag)} bis ${tagKurzWort(p.bis)}` : tagKurzWort(p.tag), offen: `${stundenText(p.minutenVerlust)} offen`, zustand: p.zustand, wort: ZUSTAND_WORT[p.zustand],
+    weg: p.option ? `${p.option.titel}${p.zustand === "teil" ? `, ${stundenText(p.minutenRest)} bleiben offen` : ""}` : txt(p.ohneOption && p.ohneOption.text) || "Niemand kann einspringen." })) };
+}
+
 const WT = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];
 /** « Mo., 28.12. » d'un jour « AAAA-MM-JJ ». */
 export function tagKurzWort(tag) { const [j, m, t] = String(tag).split("-").map(Number); return `${WT[new Date(Date.UTC(j, m - 1, t)).getUTCDay()]}, ${String(t).padStart(2, "0")}.${String(m).padStart(2, "0")}.`; }

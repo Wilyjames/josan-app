@@ -25,6 +25,20 @@ export function panneAusAbwesenheit(a, stand, heute) {
   return { art: "person", id: String(gleich[0].id), tag: txt(a.von) < heute ? heute : txt(a.von), bis };
 }
 
+/**
+ * L'état SANS l'absence de cette personne dans la fenêtre de la panne. Quand l'absence est déjà dans l'état, le moteur compte ses heures
+ * comme déjà ouvertes : la panne « n'ouvre plus rien » et aucun plan ne sort. Le plan se calcule donc sur l'état d'avant l'absence, exactement
+ * celui que la nuit a joué. Rien d'autre n'est retiré ; une panne qui n'est pas une personne rend l'état tel quel.
+ */
+export function standOhne(stand, panne) {
+  if (!stand || !panne || panne.art !== "person") return stand;
+  const p = L(stand.sd && stand.sd.mitarbeiter).find((x) => x && String(x.id) === panne.id), name = p ? txt(p.name) : "", bis = panne.bis || panne.tag;
+  const seine = (a) => txt(a.maId) === panne.id || txt(a.mitarbeiterId) === panne.id || (!txt(a.maId) && !txt(a.mitarbeiterId) && !!name && txt(a.name) === name);
+  const trifft = (a) => { const v = txt(a.von), b = ISO.test(txt(a.bis)) ? txt(a.bis) : v; return ISO.test(v) && v <= bis && b >= panne.tag; };
+  const alle = L(stand.antraege), antraege = alle.filter((a) => !(a && seine(a) && trifft(a)));
+  return antraege.length === alle.length ? stand : { ...stand, antraege };
+}
+
 /** Un véhicule vient de tomber (panne signalée, atelier, stillgelegt) → la panne à jouer, à partir d'aujourd'hui, sans fin connue. */
 export function panneAusFahrzeug(fahrzeugId, stand, heute) {
   const id = txt(fahrzeugId);
@@ -64,7 +78,8 @@ export function ohneEintragen(pr) {
 export function sofortSicht(pr0, { gemerkt = null, name = () => "", fahrzeug = () => "", haus = () => "", wochenTag = "", abwesenheitDa = false } = {}) {
   const pr = abwesenheitDa ? ohneEintragen(pr0) : pr0;
   if (!pr || !pr.gelesen || !pr.plan || pr.plan.zustand === "ruhig") return null;
-  const p = pr.plan, vergleich = !gemerkt ? "neu" : gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
+  const p = pr.plan, vergleich = !gemerkt || gemerkt.zustand === "ruhig" ? "neu" :   // « ruhig » gardé : aucun plan de la nuit à comparer
+    gemerkt.zustand === p.zustand && gemerkt.plan === kurz(p.abdruck) ? "gleich" : "anders";
   const karte = p.option && pr.ergebnis ? besterPlanSicht(pr.ergebnis, { name, fahrzeug, wochenTag }) : null, besser = karte && karte.art === "besser" ? karte : null;
   const wer = p.art === "person" ? name(p.id) : p.art === "fahrzeug" ? (fahrzeug(p.id) ? `Fahrzeug ${fahrzeug(p.id)}` : "") : haus(p.id) ? `Unterkunft ${haus(p.id)}` : "";
   return { zustand: p.zustand, vergleich, titel: p.zustand === "ohne" ? `Ausfall${wer ? ` ${wer}` : ""}: noch keine Lösung` : `Ersatzplan${wer ? ` für ${wer}` : ""}`,
