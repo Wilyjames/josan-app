@@ -50,7 +50,7 @@ const THEMA_VON = Object.freeze({
   schicht_vor_geltung: "gueltigkeit", schicht_nach_geltung: "gueltigkeit", schicht_beginn_vor_inkrafttreten: "gueltigkeit",
   schicht_ende_nach_ausserkrafttreten: "gueltigkeit", randtag_ohne_schichtzeit: "gueltigkeit", geltung_unbekannt: "gueltigkeit",
   plan_abgelaufen: "gueltigkeit", plan_laeuft_ab: "gueltigkeit", schicht_entfaellt: "gueltigkeit",
-  schichtzeit_fehlt: "arbeitszeit", schicht_ausserhalb_arbeitszeit: "arbeitszeit", schicht_ueberragt_arbeitszeit: "arbeitszeit",
+  schichtzeit_fehlt: "arbeitszeit", schicht_ausserhalb_arbeitszeit: "arbeitszeit", schicht_an_feiertag: "arbeitszeit", schicht_ueberragt_arbeitszeit: "arbeitszeit",
   schicht_ausserhalb_tageszeit_des_plans: "arbeitszeit", arbeitszeit_nicht_lesbar: "arbeitszeit",
   dossier_nicht_geprueft_schicht_steht_an: "zustand", dossier_nicht_geprueft: "zustand", schicht_lief_ohne_gepruefte_projektierung: "zustand",
   kurzfassung_erst_nach_pruefung: "zustand",
