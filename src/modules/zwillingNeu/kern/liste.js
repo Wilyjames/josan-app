@@ -246,7 +246,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   if (!alle) { const fremd = file && file.grund && file.grund !== "nicht gelesen", wort = fremd ? `Offene Fälle: ${file.grund}` : "Offene Fälle"; nicht.push(wort); if (T.START === true && !fremd) laedt.push(wort); }
   else if (file.ungeprueft) nicht.push(`${file.ungeprueft === 1 ? "1 weiterer Fall" : `${file.ungeprueft} weitere Fälle`}: Stand nicht gelesen`);
   // la file du serveur ne contient que ce qu'un poste a comparé au plan ; tant que celui-ci ne l'a pas fait, elle peut être courte sans être complète
-  if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (T.START === true || file.abgleicht) laedt.push(ABGLEICH); }
+  if (alle && file.abgeglichen === false) { nicht.push(ABGLEICH); if (!file.abgleichTot && (T.START === true || file.abgleicht)) laedt.push(ABGLEICH); }
   const themen = new Map(), thema = (regel, wort) => { nicht.push(wort); if (!themen.has(regel)) themen.set(regel, wort); };   // un sujet pas lu a sa ligne dans « Nach Thema »
   for (const r of L(file && file.ungelesen)) thema(r, wortVon(r).thema || r);   // ni ce profil ne la mesure, ni un autre ne l'a fait savoir (teilweise.js)
   // une règle que personne n'a mesurée n'est pas un zéro : elle est nommée
@@ -324,7 +324,7 @@ export function wasLiegtBei({ profil, personId = null, teile = {}, jetzt }) {
   const themenOffen = [...themen].filter(([regel]) => !gruppen.some((g) => g.regel === regel)).map(([regel, w]) => ({ regel, thema: w }));
   const lohn = lohnF.length, karten = pflichtenZusammen(fremdesZusammen(eintraege));
   return {
-    eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, vertagt: vertagt.sort(nachRang),
+    eintraege, karten, vorn: vorneVon(karten), gruppen, andere, stand: standVon(T.BERECHNET, heute), hinweis: hinweisVon(p, D, F), abgleichTot: !!(file && file.abgleichTot), verdeckt: zu.size ? `Du vertrittst heute ${[...zu].map(nameVon).join(" und ")}. Einiges davon ist für dein Profil nicht sichtbar.` : null, danach, vertagt: vertagt.sort(nachRang),
     zahlen: { offen: alle ? offen.length : null, rot: alle ? offen.filter((f) => f.schwere === "rot").length : null, lohn: alle ? lohn : null, faelle: F && Array.isArray(F.faelle) ? faelle.length : null, vorgaenge: D && !L(D.nichtGelesen).length ? vorgaenge.length : null },
     nichtGelesen: [...new Set(nicht.filter(Boolean))], themenOffen, laedt,
   };
