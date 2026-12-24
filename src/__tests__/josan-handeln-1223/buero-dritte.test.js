@@ -1,6 +1,6 @@
 // S2-HANDELN (23.12.2026) — les neuf derniers gestes : Fahrt bestätigen, Wochenziel, Maßnahme, Schulung, Pflichtunterweisung, Ausgabe, Bedarf,
 // Wochenbericht, Einladung. Vraies portes, monde inventé ; aucune Einladung ne part : le client du serveur est un faux.
-import { it, expect, vi, beforeEach } from "vitest";
+import { it, expect, vi, beforeEach } from "vitest"; import { berlinTag, berlinTagPlus } from "../../lib/dates.js";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
 const KARTE = {};
 vi.mock("../../data/backendFlag.js", async (o) => ({ ...(await o()), readFromKarte: () => KARTE, schalterAn: (k) => KARTE[k] === "an" }));
@@ -20,7 +20,7 @@ const { notificationsRepository } = await import("../../modules/notifications/re
 const { _adminClientSetzen } = await import("../../lib/adminTuer.js");
 const { SMART_KATALOG } = await import("../../lib/smart/katalog.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10); const de = (iso) => iso.split("-").reverse().join(".");
+const JETZT = new Date(); const T = (n) => berlinTagPlus(berlinTag(JETZT), n); const de = (iso) => iso.split("-").reverse().join(".");
 const MA = [{ id: "m1", name: "Max Muster", email: "max@beispiel.test" }, { id: "m2", name: "Erika Beispiel" }, { id: "m3", name: "Stefan Muster" }, { id: "m4", name: "Stefan Probe" }];
 // Le plan suit la date du jour : les vraies portes refusent un jour passé.
 const mo = (() => { let d = T(14); while (new Date(`${d}T12:00:00Z`).getUTCDay() !== 1) d = new Date(Date.parse(`${d}T12:00:00Z`) + 864e5).toISOString().slice(0, 10); return d; })();

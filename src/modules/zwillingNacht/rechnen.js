@@ -4,7 +4,10 @@
 //  a déjà lu, complété par sa porte « Zusatz » (véhicules, lits, trajets). Puis probe.js, dans un Worker ; sans Worker, dans la page,
 //  une panne après l'autre, en rendant la main entre deux. Rien n'est écrit sur le serveur, rien n'y est lu de plus.
 // ============================================================
+import { andereAn, WEGE_ZAHL } from "./schalter.js";
+
 export const WORKER_MAX_MS = 90000;
+const mehrWege = () => (andereAn() ? { anzahl: WEGE_ZAHL } : {});
 let fabrik = () => new Worker(new URL("./probe.worker.js", import.meta.url), { type: "module" });
 /** Pour les essais : la fabrique du Worker ; null = pas de Worker. */
 export function _workerFabrik(f) { const alt = fabrik; fabrik = f; return () => { fabrik = alt; }; }
@@ -67,10 +70,10 @@ export async function probeHolen({ jetzt = Date.now(), tag = null } = {}) {
 /** Le plan pour `plan` (une panne), joué sur une entrée DÉJÀ lue (`e` de eingangHolen) : pour ce qui doit être calculé sur l'état d'avant une écriture. */
 export async function planPruefenIn(e, plan) {
   if (!e || !plan) return null;
-  const h = await imHintergrund({ EIN: e.EIN, plan });
+  const h = await imHintergrund({ EIN: e.EIN, plan, ...mehrWege() });
   if (h) return { ...h.wert, stand: e.stand };
   await new Promise((ok) => setTimeout(ok, 0));
-  return { ...(await import("./probe.js")).planPruefenMitErgebnis(e.EIN, plan), stand: e.stand };
+  return { ...(await import("./probe.js")).planPruefenMitErgebnis(e.EIN, plan, mehrWege()), stand: e.stand };
 }
 
 /** Lot 3 · les six jours après demain, en UN passage → { woche, stand, ms, wo } | null. */
@@ -87,8 +90,8 @@ export async function wocheHolen({ jetzt = Date.now() } = {}) {
 export async function planNeuPruefen(plan, { jetzt = Date.now() } = {}) {
   const e = await eingangHolen({ jetzt });
   if (!e) return null;
-  const h = await imHintergrund({ EIN: e.EIN, plan });
+  const h = await imHintergrund({ EIN: e.EIN, plan, ...mehrWege() });
   if (h) return { ...h.wert, stand: e.stand };
   await new Promise((ok) => setTimeout(ok, 0));
-  return { ...(await import("./probe.js")).planPruefenMitErgebnis(e.EIN, plan), stand: e.stand };
+  return { ...(await import("./probe.js")).planPruefenMitErgebnis(e.EIN, plan, mehrWege()), stand: e.stand };
 }
