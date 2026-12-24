@@ -1,0 +1,8 @@
+
+await amt(); await s.geh("/ln"); await warte(1200); await zone("Woche"); await warte(); await seg("lnw");
+const K = `[data-dokument="${D0}"]`; await da(K + ' [data-anker="ln-plan-zeit-nehmen"]');
+await klick("Uhrzeit übernehmen", K + ' [data-anker="ln-plan-zeit-nehmen"]'); await warte(800);
+await klick("Dokument öffnen", K + ' [data-anker="ln-projekt-oeffnen"]'); await da('[data-anker="dokument.unterschriften"]');
+for (let n = 0; n < 20 && !(await wort(/^In der App unterschreiben$/).count()); n++) await p.waitForTimeout(300);
+await klick("Büro unterschreibt", wort(/^In der App unterschreiben$/)); await strich(); await klick("speichern", wort(/^Unterschrift speichern$/)); await warte(1000);
+await klick("senden", wort(/^Zur Unterschrift senden$/)); await klick("freigeben", wort(/^Jetzt freigeben$/)); await warte(1200); log("nach Freigabe", await dok()); await s.zu();

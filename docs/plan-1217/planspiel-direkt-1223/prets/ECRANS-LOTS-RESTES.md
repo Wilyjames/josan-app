@@ -32,3 +32,13 @@ Corrigé le 24.12., 09:40 : trois des quatre LN (Arbeitszeit manquante) étaient
 Lots suivants : 66ae8682fd8 (l'heure de « Bearbeiten » ferme le manque), 90d9dd37c00 (liens « → Wochenplan », étiquettes). Heures payées : 811 tables et clés comparées avant et après la saisie, ni plan, ni Ist, ni Lohn ne changent.
 
 24.12., heure du Wochenplan (369099f699f) : joué dans l'app, données inventées, Chefin, 1440 et 390, clés de production : heure prise, rendue, reprise, une ligne prise, signature du bureau, libération ; après la libération, plus aucun geste du plan. Essais : 5155 verts sur 486 fichiers, 2 gardes de texte rouges, mises à jour et revertes. Images : bilder-LOTS-RESTES/plan-neu-*.jpg.
+
+## Du LN préparé à « Akzeptiert » (24.12., 12:00, app montée, données inventées, 1440 et 390)
+| Pas | Résultat |
+|---|---|
+| Bureau : heure, signature, « Zur Unterschrift senden » | marche |
+| Sakra, Heute › Zur Unterschrift › « Bauüberwacher unterschreiben lassen » | marche, au doigt (390) : le nom est déjà là, « Fertig », état « unterschrieben » |
+| Bureau, « Vorbereitete LN der Projekte » | le LN signé tombait dans la partie repliée : visible maintenant (1771faa644f) |
+| « Annehmen » | caché derrière « … » (déjà le 22.12.) : visible maintenant ; avant d'accepter, l'app nomme ce qui manque (Blockschrift sur papier), « Trotzdem annehmen » |
+| « Archivieren » | gris tant que la semaine n'est pas close, avec le motif : inchangé |
+Rouges aussi sur la production seule : aud-d11-kraftstoff-leitstand, audit-knopf-ohne-grund, band-handeln-1213.

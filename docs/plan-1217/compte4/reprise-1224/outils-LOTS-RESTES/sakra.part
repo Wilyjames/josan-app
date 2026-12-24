@@ -1,0 +1,11 @@
+
+await auf({ person: "linus-tannreich", breite: 390 }); await s.geh("/ma/heute"); await warte(1200);
+const Z = `[data-anker="sakra-mappe-zu-dokument"][data-dokument="${D0}"]`; log("zur Unterschrift da", await da(Z, 8000)); log("ZEILE", (await p.locator(Z).innerText().catch(() => "—")).replace(/\n+/g, " ¦ "));
+if (await sicht(Z).count()) await sicht(Z).first().scrollIntoViewIfNeeded(); await bild("ma-heute");
+await klick("Öffnen und unterschreiben", Z + ' [data-anker="sakra-mappe-zu-oeffnen"]'); await warte(1500); await bild("ma-dok"); log("Knöpfe", JSON.stringify(await knoepfe("nterschr|ffnen|esen|Kunde|Bau")));
+if (!(await klick("Bauüberwacher", wort(/Bauüberwacher unterschreiben lassen/)))) await klick("Kunde auf Gerät", wort(/Kunde unterschreibt auf diesem Gerät/));
+await warte(1200); await bild("kunde"); log("Kundenmodus", await sicht('[data-anker="kundenmodus"]').count(), "Felder", JSON.stringify(await p.evaluate(() => [...document.querySelectorAll("input,textarea")].filter((x) => x.getBoundingClientRect().width > 0).map((x) => [x.getAttribute("aria-label") || x.placeholder, x.value]))).slice(0, 500), JSON.stringify(await knoepfe("nterschr|Fertig|bestät|zurück|esen|Name")));
+{ const f = p.getByLabel("Name des Unterzeichners beim Kunden").filter({ visible: true }).first(); if (await f.count()) { await f.fill("TESTPERSON BAUUEBERWACHUNG"); await warte(300); } }
+if (await sicht('[data-anker="kundenmodus"]').count()) await klick("Unterschreiben", wort(/^Unterschreiben$/));
+await strich(); await bild("strich"); log("Knöpfe", JSON.stringify(await knoepfe("nterschr|Fertig|bestät|peich")));
+(await klick("Fertig", wort(/^(Fertig|Unterschrift bestätigen.*|Unterschrift speichern)$/))); await warte(2500); await bild("nach-kunde"); log("nach Kunde", await dok()); log("TEXT", (await p.evaluate(() => document.body.innerText.replace(/\n+/g, " ¦ "))).slice(0, 900));
