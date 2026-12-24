@@ -68,6 +68,16 @@ html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs~.uebs{
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+5){display:none}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) small{display:none}
 html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) small:not(.uebwa){display:none}
+/* Was zuerst, der Ort danach. Der dringendste Fall : der Ort auf einer eigenen Zeile ; die zwei weiteren : alles auf einer Zeile ; offen (« Alle n Fälle ») : der Ort ganz. */
+html.ruhe #tafelR .uebf .ruhe-was{display:block}
+html.ruhe #tafelR .uebf .ruhe-wo{display:block;font-size:12.5px;line-height:18px;font-weight:400;color:var(--txt2)}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) .ruhe-wo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) .uebf strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:76px}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) :is(.uebpl){display:none}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) :is(.ruhe-was,.ruhe-wo){display:inline}
+/* Ein leerer Wert ruht ; bleibt keiner, ruht der Kasten */
+html.ruhe #werte>.ruhe-stumm{display:none}
+html.ruhe #werte:not(:has(>:not(.ruhe-stumm))){display:none}
 html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:var(--a2);padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font:inherit;font-size:13px;cursor:pointer}
 html.ruhe #tafelR .ruhe-alle:hover{background:var(--hauch);color:var(--txt)}
 /* Kopf : Tour und Legende ruhen im Menü « Mehr » ; Mitteilungen ebenso (sie stehen auch über der Karte, wenn es Neues gibt) */
