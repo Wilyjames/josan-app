@@ -74,6 +74,7 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Anfragen, Rentabilität, Kraftstoff, Anträge | c4/ma-profile-telefon-1224 @ d07e34bfc02 | non | date coupée, phrase qui dépasse, « Tag » illisible en sombre, point sans icône | refait |
 | Anträge, une seule voix | SMART-2, dossier 13 | **oui**, 390 clair et sombre | | peut partir |
 | Zwilling dans Fuhrpark, ferne Woche, Urlaub, Material (SMART-2, dossiers 10, 11, 12, 14) | SMART-2 | **oui**, 390 clair et sombre ; 11 et 12 aussi à 360 | un mot : « Geben » → « An Einsatzleitung geben » | peut partir |
+| « Wer fehlt im Büro? » (`zwilling:buero_frage_1224`) | JUMEAU-3, 81055a5ffb9 | **pas encore** | une pastille par compte et par ligne : trop long avec vingt comptes | corrections données à JUMEAU-3 ; sombre et 360 à voir |
 <!-- /Telefon -->
 
 <!-- Büro -->
