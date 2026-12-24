@@ -39,6 +39,6 @@ Branche `c4/a6-gesten-h98-1224` @ 4bf06ac42cbf21964e2dbc5b269467fd3eb35f5d, base
 | Kostenposition de la Verwaltung | une | une |
 | Ausgabe déposée avec photo | une ; sans photo, le bouton est fermé | rien n'est écrit tant que la photo n'est pas partie, puis une |
 
-Lus dans le code seulement, clef unique du début à la fin : Schaden du Mitarbeiter, Lohnabzug d'un Strafzettel, PSA-Ausgabe, Arbeitsunfall, Tankbeleg et Leistungsnachweis du Postfach, documents du véhicule. La photo du Postfach n'a pas de clef d'envoi : au pire un fichier en trop, jamais une ligne double.
+Lus dans le code seulement. Lohnabzug d'un Strafzettel : une seule proposition possible par Ereignis, la seconde est refusée. Clef unique du début à la fin : Schaden du Mitarbeiter, PSA-Ausgabe, Arbeitsunfall, Tankbeleg et Leistungsnachweis du Postfach, documents du véhicule. La photo du Postfach n'a pas de clef d'envoi : au pire un fichier en trop, jamais une ligne double.
 Essais : 6 neufs verts ; Material 2 099 verts ; 148 fichiers voisins verts, dont `ma-04`, d'abord rouge sur l'ordre d'un champ, corrigé dans mon code et rejoué. Grande série complète : pas jouée.
 Reste possible : si le premier envoi tourne encore au serveur quand le second part, le Verlust peut encore doubler. Il faudrait que la porte SQL `material_verlust_nachtraeglich` connaisse la clef.
