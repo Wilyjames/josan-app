@@ -9,7 +9,7 @@
 .abn .abn-std-kopf>.zn-knopf[data-art=text]{flex:none;align-self:center}
 .abn .abn-std .abn-std-faelle{padding:0 0 .5rem 2.125rem}
 .abn-std-tun{display:flex;flex-direction:column;gap:.625rem;padding-top:.75rem;border-top:1px solid var(--zn-linie)}
-.abn-std-tun>label{display:flex;flex-direction:column;gap:.25rem}
+.abn-std-tun>label{text-align:start;align-items:stretch;display:flex;flex-direction:column;gap:.25rem}
 .abn-std-kat{display:flex;flex-direction:column;gap:.375rem}
 .abn .abn-std .abn-std-tun .abn-satz b{color:var(--zn-tinte)}
 .abn .abn-std .abn-std-monate[role=group]{flex-wrap:wrap}
@@ -18,3 +18,8 @@
 .abn-std-gesehen>li{display:flex;flex-direction:column;gap:.375rem;padding-block:.625rem}
 .abn-std-faelle>li>span{display:block;padding-block:.25rem;font-size:var(--fs-md);overflow-wrap:anywhere}
 .abn .abn-std .abn-std-gesehen .abn-satz b{color:var(--zn-tinte)}
+.abn-lohn-aus{align-self:stretch;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.abn-std .abn-std-tun>label:has(input){flex:none;align-items:stretch;gap:.25rem;min-height:0;padding:0;cursor:auto}
+.abn-std-tun .datum-feld.abn-feld{padding:0}
+/* téléphone : « tel-premium » recolore tous les champs, la date native se lisait alors par-dessus celle de la maison */
+.abn-std .abn-std-tun .datum-feld.abn-feld input[type=date]:not(:focus){color:transparent}

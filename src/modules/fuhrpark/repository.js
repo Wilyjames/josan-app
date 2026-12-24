@@ -20,7 +20,7 @@
 //  exerce EXACTEMENT le code de prod, seedé par seedeDemoFuhrpark()
 //  (4 véhicules : 2 Autos, 2 Busse, 1 TÜV proche, 1 Werkstatt).
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
+import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository, istTeamModus } from "../../lib/storage.js"; import { zuFehler } from "../../lib/monatUngelesen1224.js"; import { fuehrerscheineSicht, fuehrerscheinEinsetzen } from "../../lib/befaehigungen.js";   import { d5EinSchreiber } from "../../lib/umzug/d5Zeilen.js";   // K1-UMZUG-D5 : fahrzeuge a UNE main (miroir/porte) dès que schreib_zeile.fuhrpark est allumé — même ligne
 import { mitSeuils } from "./reglerSeuils.js";   // M40-T6AB (04.12) lot T6a-bis
 import { torWache } from "../../lib/torwache.js"; import { h3RegisterGeprueft } from "../verwaltung/sichereLesung.js";   // H3 · tour 4 : fuehrerscheinInsZiel, branche locale
 import { herkunftFelder } from "../../lib/herkunft.js"; import { hatRecht } from "../../lib/rechte.js";
@@ -150,7 +150,7 @@ async function monatsWache(datum, was) {
   let zu;
   try { zu = !!(await abschlussRepository.istGeschlossen(monat)); }
   catch { return; }
-  if (zu) throw new Error((() => { try { return fpSchalterAn("fuhrpark:d3_16_1123") === true; } catch { return false; } })() ? `Monat ${monat} ist geschlossen — ${String(was).replace(/loeschen/g, "löschen")} nicht mehr möglich. Erst den Monatsabschluss öffnen.` : `Monat ${monat} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);   // n°606 D3-16 · fuhrpark:d3_16_1123 (AUS = ce texte) : AN, les trémas
+  if (zu) throw zuFehler((() => { try { return fpSchalterAn("fuhrpark:d3_16_1123") === true; } catch { return false; } })() ? `Monat ${monat} ist geschlossen — ${String(was).replace(/loeschen/g, "löschen")} nicht mehr möglich. Erst den Monatsabschluss öffnen.` : `Monat ${monat} ist geschlossen — ${was} nicht mehr moeglich. Erst den Monatsabschluss oeffnen.`);   // n°606 D3-16 · fuhrpark:d3_16_1123 (AUS = ce texte) : AN, les trémas
 }
 
 
@@ -1439,7 +1439,7 @@ const kv = {
     const monat = (berlinTag(p.ts) || String(p.ts || "")).slice(0, 7); // R33 : le mois de BERLIN — `ts` est un horodatage UTC, signé le 1er entre 00 et 02 h il tombait sur le mois d'avant
     if (/^\d{4}-\d{2}$/.test(monat)) {
       let zu; try { zu = await abschlussRepository.istGeschlossen(monat); } catch { zu = false; }
-      if (zu) throw new Error(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
+      if (zu) throw zuFehler(`Monat ${monat} ist geschlossen — Protokoll-Widerruf nicht mehr möglich. Erst den Monatsabschluss öffnen.`);
     }
     // 04.09 (13 h), superviseur ABC — « plus recent » se lit dans l ORDRE DE CREATION (protokollAnlegen ajoute
     // en queue, :762), jamais a l horloge : deux PV du meme vehicule nes dans la meme milliseconde etaient chacun

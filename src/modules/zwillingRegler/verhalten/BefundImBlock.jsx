@@ -28,5 +28,5 @@ export default function BefundImBlock({ b, anker, ueber, Ansicht, heute }) {
   if (aktiv && r.ruhig && /^Verhindert: nur /.test(r.ruhigText || r.titel || "")) return null;   // pas de droit de lire : la phrase n'apprend rien à la personne
   const satz = r.ruhig ? r.ruhigText || r.titel : r.titel;
   const meta = satz ? { art: r.ruhig && !r.ruhigOffen ? "gut" : warten ? "befund" : "stand", titel: ueber, satz, zahl: warten, deckt: warten ? decktVon(anker, r.zeilen || []) : undefined } : null;
-  return <ImBlock id={anker} meta={meta} ueberall={IM_SCHIRM.has(anker)} sonst={heute}><ImTeil b={{ ueber, ...r, kurz1215: null, frei: true }} anker={anker} wartet={!!meta && meta.art === "befund"} Ansicht={Ansicht} /></ImBlock>;
+  return <ImBlock id={anker} meta={meta} ueberall={IM_SCHIRM.has(anker) || !!b.unten /* sa version riche va de toute façon en bas */} sonst={heute}><ImTeil b={{ ueber, ...r, kurz1215: null, frei: true }} anker={anker} wartet={!!meta && meta.art === "befund"} Ansicht={Ansicht} /></ImBlock>;
 }

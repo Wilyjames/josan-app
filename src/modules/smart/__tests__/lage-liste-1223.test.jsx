@@ -93,8 +93,8 @@ describe("la Lage", () => {
     expect(malen({ ...leer, nichtGelesen: [] })).toContain("Bei dir liegt gerade nichts.");
     expect(malen({ ...leer, nichtGelesen: ["Aufgaben"] })).toContain("Soweit gelesen, liegt nichts bei dir.");
   });
-  it("l'ancienne Lage ne se calcule pas tant qu'on ne l'ouvre pas", () => {
-    const n = []; expect(malen(liste, { alt: (teil) => { n.push(teil); return null; } })).toContain("Alle Zahlen und Ansichten"); expect(n).toEqual(["oben"]);
+  it("au premier dessin, seul le haut de la Lage se calcule ; ses autres vues se posent juste après, sans bouton (ordre du Chef, 24.12.)", () => {
+    const n = []; const h = malen(liste, { alt: (teil) => { n.push(teil); return null; } }); expect(h).toContain('data-anker="lage.alles"'); expect(h).not.toContain("Alle Zahlen und Ansichten"); expect(n).toEqual(["oben"]);
   });
   it("l'ordre du Chef (19:40) : le salut en une ligne, la Lage qu'il connaît, « Bei dir », la liste fermée, « Mehr zur Lage » fermé ; aucune explication sur la page", () => {
     const html = zu(liste, { alt: (teil) => <p>ALT-{teil}</p> }), rot = zahlenVon(liste, (e) => e.schwere === "rot" || e.dringend).rot;

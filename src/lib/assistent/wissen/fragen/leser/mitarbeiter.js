@@ -20,6 +20,8 @@ import { urlaubMaKonto } from "../../../../../modules/verwaltung/urlaubMaAnzeige
 import { handbuchSuche } from "../../../handbuch.js";
 import { kapitelFuer } from "../../../../tutorial/kapitel/index.js";
 import { HEUTE_UND_MORGEN } from "../erkennen.js";
+import { funktionIm } from "./einsatz.js";
+import { istNachtEinsatz } from "./planung.js";
 import { satz, zahlWort, datum, tagWort, monatWort, txt, liste, einmal, plusTage, stunden, zahl, uhr, zeitraum, wochenIn, schichtenIn, rueckfrage, nichtGelesen } from "../werkzeug.js";
 
 const HEUTE = { tab: "heute" }, PLAN = { tab: "plan" }, STUNDEN = { tab: "stunden" }, PROFIL = { tab: "profil" }, TANK = { tab: "tank" }, ANTRAEGE = { tab: "chat" };
@@ -94,6 +96,9 @@ const WEGE = [
   ["ma-heute", "vor ort|route|heute|einchecken|chat"],
 ];
 
+/** « Nachtschicht », in den sechs Sprachen ; was eine Nacht ist, sagt die Regel des Büros (istNachtEinsatz). */
+const NACHTWORT = /\b(nachtschicht\w*|nachts|nachte|nachtdienst|in der nacht|nuits?|night\w*|gece\w*|noc[ey]?|nocn\w*|nopti|noapte\w*)\b/;
+const FUNKTIONSFRAGE = /\b(bin|mache|arbeite) ich\b.*\b(sakra|sipo|sicherungsposten|sicherungsaufsicht|sas|bup|helfer)\b/;
 /** « meine nächste Schicht », « wann arbeite ich » sans jour dit : ce qui vient à partir de maintenant, aujourd'hui compris. */
 const NAECHSTE = /\b(naechste|nachste|kommende|prochaine?|next|siradaki|gelecek|sonraki|nastepn[a-z]*|najblizsz[a-z]*|urmatoare[a]?|viitoare[a]?|wann|quand|when|ne zaman|kiedy|cand)\b/;
 function naechsteSchicht(x, titel) {
@@ -106,6 +111,15 @@ function naechsteSchicht(x, titel) {
 
 /** Ce que SA carte du plan montre, ni plus ni moins : l'équipe pour tous, l'adresse et le contact seulement où l'écran les montre (schichtModell). */
 const karte = (x, e) => { try { return schichtModell(e, { week: e.week, eins: weekEinsaetze(e.week), name: name(x), sd: x.sd, wochen: x.weeks }); } catch { return null; } };
+
+/** Les numéros que SES écrans montrent déjà : le Sakra et le contact de sa prochaine Schicht (sa carte), la Geschäftsführung (Notfall). Aucune autre personne. */
+export function meineNummern(x) {
+  const zu = ohneAkte(x, "Meine Nummern", PLAN); if (zu) return zu;
+  const { e } = dieSchicht(x), m = e && karte(x, e), q = x.q.maNummern, chef = txt(q.chef), sakra = m && m.sakra && !m.sakra.du ? txt(q.sakraTel(m.sakra.name)) : "", ziel = e ? zielTag(e) : PLAN, ap = m && [txt(m.ap), ...liste(m.kontakte).map((k) => kontaktText(k))].filter((t) => /\d{5}/.test(t.replace(/[\s/()-]/g, "")))[0];
+  const l = [...(sakra ? [{ text: `Sakra ${txt(m.sakra.name)}, ${wann(x, e.iso)}: ${sakra}`, ziel }] : []), ...(ap ? [{ text: `Ansprechpartner, ${txt(e.baustelle)}: ${ap}`, ziel }] : []), ...(chef ? [{ text: `Geschäftsführung: ${chef}`, ziel: PLAN }] : [])];
+  const leitung = /einsatzleit|disposition|\bdispo\b/i.test(txt(x.f.roh)) ? "Eine eigene Nummer der Einsatzleitung steht nicht in deiner App." : "";
+  return satz(l.length ? `${leitung ? `${leitung} ` : ""}${l.length === 1 ? "Diese Nummer hast du" : `Diese ${l.length} Nummern hast du`}:` : `${leitung || "In deiner App steht gerade keine Nummer."}`, l, { ziel, grenze: "Du kannst auch im Chat schreiben. Im Notfall zuerst 112." });
+}
 
 export const MITARBEITER = {
   "ma-f17": {
@@ -125,7 +139,7 @@ export const MITARBEITER = {
       const zu = ohneAkte(x, this.titel, PROFIL); if (zu) return zu;
       const f = x.q.maFahrzeug.fahrzeug, { e } = dieSchicht(x), m = e && karte(x, e), F = m && m.fahrzeug, mit = F ? einmal(liste(F.mit).map((p) => p.name)) : [];
       const fahrt = F ? [{ text: `${wann(x, e.iso)}: ${F.du ? "Du fährst" : mit.length ? `Du fährst mit ${mit.join(", ")}` : "kein Auto im Plan"}`, ziel: zielTag(e) }] : [];
-      return satz(f ? `Du hast das Auto ${txt(f.kennzeichen) || "ohne Kennzeichen"}.` : "Dir ist gerade kein Auto zugeordnet.", [...(f && datum(f.tuevBis) ? [{ text: `TÜV bis ${datum(f.tuevBis)}`, ziel: PROFIL }] : []), ...fahrt], { ziel: PROFIL });
+      return satz(f ? `Du hast das Auto ${txt(f.kennzeichen) || "ohne Kennzeichen"}.` : "Dir ist gerade kein Auto zugeordnet.", [...(f && Number.isFinite(f.km) ? [{ text: `Kilometerstand: ${zahl(f.km)} km, aus deinem letzten Übergabe-Protokoll`, ziel: PROFIL }] : /kilometer|\bkm\b/i.test(txt(x.f.roh)) && f ? [{ text: "Kilometerstand: steht nicht in deinem letzten Übergabe-Protokoll", ziel: PROFIL }] : []), ...(f && datum(f.tuevBis) ? [{ text: `TÜV bis ${datum(f.tuevBis)}`, ziel: PROFIL }] : []), ...fahrt], { ziel: PROFIL });
     },
   },
   "ma-f19": {   // le premier jour sans Schicht à lui, dans les semaines chargées ; une nuit qui finit le matin occupe aussi ce matin
@@ -158,14 +172,18 @@ export const MITARBEITER = {
     leser(x) {
       const zu = ohneAkte(x, this.titel, PLAN); if (zu) return zu;
       if (!x.f.zeit.genannt && NAECHSTE.test(glatt(x.f.text))) return naechsteSchicht(x, this.titel);
-      const z = beide(x) || zeitraum(x.f, "tag"), l = ort(x, amTag(x, z)), n = nochNicht(x).find((e) => e.iso > z.bis), wort = z.art === "tag" ? wann(x, z.von) : `${z.wort}:`;
+      const frage = glatt(x.f.roh || x.f.text), nurNacht = NACHTWORT.test(frage), noch = /\bnoch\b/.test(frage) && !/\bnoch (nicht|kein)/.test(frage), offen = noch ? nochNicht(x) : null;
+      const z = beide(x) || zeitraum(x.f, nurNacht ? "woche" : "tag"), l = ort(x, offen && z.art !== "tag" ? offen.filter((e) => e.iso >= z.von && e.iso <= z.bis) : amTag(x, z)).filter((e) => !nurNacht || istNachtEinsatz(e)), n = nochNicht(x).find((e) => e.iso > z.bis && (!nurNacht || istNachtEinsatz(e))), wort = z.art === "tag" ? wann(x, z.von) : `${z.wort}:`;
       if (!wochenIn(x, z).length) return nichtGelesen(this.titel, FEHLT_WOCHE, PLAN);
+      if (nurNacht) return satz(l.length ? `${z.art === "tag" ? tagWort(z.von) : z.wort}: Du hast ${zahlWort(l.length, "Nachtschicht", "Nachtschichten")}${offen && z.art !== "tag" ? " vor dir" : ""}.` : `${z.art === "tag" ? tagWort(z.von) : z.wort}: Du hast keine Nachtschicht${offen && z.art !== "tag" ? " mehr" : ""} im Plan.`, [...l.map((e) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) })), ...(!l.length && n ? [{ text: `Die nächste Nachtschicht: ${tagWort(n.iso)}, ${schicht(n)}`, ziel: zielTag(n) }] : [])], { ziel: PLAN, max: 31, grenze: "Nachtschicht heißt hier: mehr als zwei Stunden zwischen 23 und 6 Uhr." });
+      const alsWort = (FUNKTIONSFRAGE.exec(frage) || [])[2], gemeint = alsWort && funktionIm(alsWort);
+      if (gemeint && z.art === "tag" && l.length) { const ja = l.filter((e) => [e.funktion, e.zweitfunktion].some((f) => txt(f) && funktionsCode(f) === gemeint)); return satz(ja.length ? `Ja, ${wort.toLowerCase().replace(/^am /, "am ")} bist du ${alsWas(gemeint)}: ${txt(ja[0].baustelle)}, ${uhr(ja[0]) || "ohne Uhrzeit"}.` : `Nein, ${wort.toLowerCase()} bist du ${einmal(l.map((e) => (txt(e.funktion) ? alsWas(e.funktion) : "ohne Funktion eingeplant"))).join(" und ")}.`, l.map((e) => ({ text: schicht(e), ziel: zielTag(e) })), { ziel: zielTag(l[0]) }); }
       const nacht = z.von === x.heute && z.art === "tag" ? amTag(x, { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1) }).find((e) => e.von && e.bis && e.bis <= e.von && ende(e) > wand(x.jetzt)) : null;
       const danach = n ? [{ text: `Danach: ${tagWort(n.iso)}, ${schicht(n)}`, ziel: zielTag(n) }] : [];
       if (nacht) return satz(`Deine Nachtschicht läuft noch bis ${nacht.bis} Uhr: ${txt(nacht.baustelle)}.`, [...l.map((e) => ({ text: `Heute: ${schicht(e)}`, ziel: zielTag(e) })), ...danach], { ziel: PLAN });
       if (!l.length) return satz(`${wort} hast du keine Schicht im Plan${n ? `. Die nächste ist am ${tagWort(n.iso)}` : ""}.`.replace(": hast", ": Du hast").replace("Du hast du", "Du hast"), n ? [{ text: schicht(n), ziel: zielTag(n) }] : [], { ziel: PLAN });
       if (z.art === "tag" && l.length === 1) return satz(`${wort} ${z.von < x.heute ? "standest du im Plan:" : "arbeitest du"} ${schicht(l[0])}.`, [...(treffpunktTeile(l[0].tp).text ? [{ text: `Treffpunkt: ${treffpunktTeile(l[0].tp).text}`, ziel: zielTag(l[0]) }] : []), ...danach], { ziel: zielTag(l[0]) });
-      return satz(z.art === "tag" ? `${wort} hast du ${l.length} Schichten.` : `${wort} Du hast ${zahlWort(l.length, "Schicht", "Schichten")}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) })), { ziel: PLAN });
+      return satz(z.art === "tag" ? `${wort} hast du ${l.length} Schichten.` : `${wort} Du hast ${offen ? "noch " : ""}${zahlWort(l.length, "Schicht", "Schichten")}.`, l.map((e) => ({ text: `${tagWort(e.iso)}: ${schicht(e)}`, ziel: zielTag(e) })), { ziel: PLAN });
     },
   },
   "ma-f2": {
@@ -231,8 +249,9 @@ export const MITARBEITER = {
     titel: "Meine Lohnabrechnungen", quelle: "Meine Lohnabrechnungen (Profil)", braucht: ["maAbrechnungen"],
     leser(x) {
       const l = [...liste(x.q.maAbrechnungen)].sort((a, b) => txt(b.monat).localeCompare(txt(a.monat))), wort = (m) => (/^\d{4}-\d{2}/.test(txt(m)) ? monatWort(txt(m).slice(0, 7)) : txt(m) || "ohne Monat");
-      const zeile = (a) => ({ text: `${wort(a.monat)}${datum(a.ts) ? `, bereitgestellt am ${datum(a.ts)}` : ""}${a.datei ? "" : ", Datei nicht mehr vorhanden"}`, ziel: PROFIL }), opt = { ziel: PROFIL, grenze: "Den Betrag kann ich nicht lesen. Er steht in der Datei." };
-      if (!l.length) return satz("Deine Lohnabrechnung ist noch nicht da.", [], { ziel: PROFIL, grenze: "Sobald sie da ist, steht sie in deinem Profil. Fragen dazu beantwortet die Lohnbuchhaltung." });
+      const geld = /\b(geld|verdien\w*|zahltag|gehalt)\b|\blohn\b/.test(glatt(x.f.roh || x.f.text)) ? " Wann das Geld kommt und wie viel es ist, steht nicht in deiner App. Das sagt dir die Lohnbuchhaltung." : "";
+      const zeile = (a) => ({ text: `${wort(a.monat)}${datum(a.ts) ? `, bereitgestellt am ${datum(a.ts)}` : ""}${a.datei ? "" : ", Datei nicht mehr vorhanden"}`, ziel: PROFIL }), opt = { ziel: PROFIL, grenze: geld ? `Der Betrag steht in der Datei.${geld}` : "Den Betrag kann ich nicht lesen. Er steht in der Datei." };
+      if (!l.length) return satz("Deine Lohnabrechnung ist noch nicht da.", [], { ziel: PROFIL, grenze: `Sobald sie da ist, steht sie in deinem Profil. Fragen dazu beantwortet die Lohnbuchhaltung.${geld}` });
       const m = x.f.zeit.genannt === "monat" ? x.f.zeit.monat : null; if (!m) return satz(`Deine neueste Lohnabrechnung ist ${wort(l[0].monat)}.`, l.map(zeile), opt);
       const da = l.filter((a) => txt(a.monat).slice(0, 7) === m);
       return satz(da.length ? `Ja, deine Lohnabrechnung ${wort(m)} ist da.` : `Nein, deine Lohnabrechnung ${wort(m)} ist noch nicht da.`, (da.length ? da : l).map(zeile), opt);
@@ -280,6 +299,7 @@ export const MITARBEITER = {
       if (r.wartet) zeilen.push({ text: `${stunden(r.wartet)} zählen erst nach der Prüfung`, ziel: STUNDEN });
       if (r.geplant) zeilen.push({ text: `${stunden(r.geplant)} sind noch geplant`, ziel: STUNDEN });
       if (r.ohneIst) zeilen.push({ text: `Bei ${zahlWort(r.ohneIst, "Schicht", "Schichten")} fehlt deine echte Zeit, dort zählt die geplante`, ziel: STUNDEN });
+      if (/uberstunden|plusstunden|minusstunden|stundenkonto|zeitkonto|heures supp|overtime|fazla mesai|nadgodzin|ore suplimentare/.test(glatt(x.f.roh || x.f.text))) return satz(`Deine Überstunden rechne ich nicht selbst aus: Der Stand steht auf deinem Blatt « Stunden » bei « Stundenkonto ». ${z.wort}: Du hast ${stunden(r.netto)} geleistet.`, zeilen, { ziel: STUNDEN });
       return satz(`${z.wort}: Du hast ${stunden(r.netto)}.`, zeilen, { ziel: STUNDEN, grenze: "Netto-Stunden wie auf deinem Blatt « Stunden ». Einen Betrag nenne ich nicht." });
     },
   },
@@ -354,6 +374,7 @@ export const MITARBEITER = {
     leser(x) {
       const K = kapitelFuer("mitarbeiter"), t = glatt(x.f.text), w = worte(x.f.text);
       if (!w.length) return rueckfrage("Was möchtest du machen? Das kann ich dir zeigen:", K.map((k) => k.titel));
+      if (/tausch|abgeben|wechsel/.test(t) && /schicht|dienst/.test(t)) return satz("Tauschen geht nur mit einem Antrag: im Bereich Team auf « Anträge & Belege », dann « Schicht tauschen ».", ["1. Wähl die Schicht und den Kollegen, mit dem du tauschen willst.", "2. Der Kollege muss zustimmen.", "3. Danach entscheidet das Büro. Bis dahin bleibt es deine Schicht."].map((text) => ({ text, ziel: ANTRAEGE })), { ziel: ANTRAEGE, grenze: "Josan schickt nichts für dich ab." });
       const weg = WEGE.find(([, m]) => new RegExp(m).test(t)), punkte = (k) => w.reduce((n, y) => n + (y.length > 3 && glatt(`${k.titel} ${k.modul} ${k.wozu}`).includes(y) ? 2 : 0) + (y.length > 4 && glatt(k.schritte.map((s) => s.satz).join(" ")).includes(y) ? 1 : 0), 0);
       const k = (weg && K.find((y) => y.id === weg[0])) || K.map((y) => ({ y, n: punkte(y) })).filter((y) => y.n > 1).sort((a, b) => b.n - a.n).map((y) => y.y)[0] || null, mehr = imHandbuch(w.join(" ")).slice(0, 2);
       if (k) { const ziel = { tab: k.sicht }; return satz(`So geht es: ${k.schritte[0] ? k.wozu : k.titel}`, [...k.schritte.map((s, i) => ({ text: `${i + 1}. ${s.satz}`, ziel })), ...liste(k.merke).map((m) => ({ text: `Merke: ${m}`, ziel }))], { ziel, grenze: `Aus dem Tutorial « ${k.titel} ».` }); }

@@ -21,6 +21,10 @@ export function tagIso(monday, tag) {
 export class HandNein extends Error { constructor(text) { super(text || "Die App hat das abgelehnt."); this.name = "HandNein"; } }
 /** Abgeschickt, aber ohne Antwort : ni « erledigt » ni « nichts geändert ». */
 export class HandUnklar extends HandNein { constructor(text) { super(text || "Der Server hat das Speichern nicht bestätigt. Bitte den Plan neu laden und prüfen."); this.stand = "nicht_bestaetigt"; } }
+/** La chaîne rend { art: "fehlgeschlagen", fehler } sans lever. Quand sa PORTE est tombée (et non : l'app a refusé), le « non » n'est pas sûr :
+ *  l'erreur garde alors sa forme brute, et hand/index.js demande au serveur ce qu'il en est (24.12, réponse perdue : le plan était écrit, l'écran disait « Nichts wurde geändert »). */
+const TOR_FIEL = new Set(["tor_fehler", "plan_nicht_gespeichert", "meldung_nicht_zurueck", "aufgabe_nicht_zurueck"]);
+export const gescheitert = (f, sonst = "") => { const text = txt(f && f.text) || sonst; return f && TOR_FIEL.has(f.code) ? new Error(text || "Das Speichern ging nicht.") : new HandNein(text); };
 export const neinWenn = (r) => { if (r && r.refus) throw new HandNein(r.refus.text); return r; };
 export const RUECK_GRUND = "Im Digitalen Zwilling zurückgenommen";
 

@@ -27,6 +27,12 @@ describe('les trois grandes questions', () => {
   it('« für <Person> einspringen » : ses Schichten à lui, le même calcul que « wenn … ausfällt »', async () => {
     const p = await mitSchicht(), a = await frag(`Wer kann für ${p.n} einspringen?`), b = await frag(`Was passiert, wenn ${p.n} ausfällt?`); expect(text(a)).toBe(text(b)); expect(a.gesten).toEqual(b.gesten)
   }, 60000)
+  it('ersetzen, einspringen, ausfallen avec un nom que personne ne porte : dit, jamais une autre Schicht', async () => {
+    for (const t of ['Wer kann Xaver Unbekannt ersetzen?', 'Wer kann für Xaver Unbekannt einspringen?', 'Wer kann morgen Xaver Unbekannt vertreten?']) { const f = await frag(t); expect(f.saetze[0].text, t).toBe('„Xaver Unbekannt“: Diese Person finde ich nicht. Schreib den Namen bitte so, wie er in der App steht.'); expect(text(f)).not.toMatch(/Weg A/); expect(f.gesten).toEqual([]) }
+    const w = await antwortAus({ art: 'wenn', wer: 'xaver unbekannt', roh: 'Was passiert, wenn Xaver Unbekannt ausfällt?' }, B, rechne, { heute: HEUTE }); expect(w.saetze[0].text).toContain('Diese Person finde ich nicht.')
+    expect(await antwortAus({ art: 'wenn', wer: 'baustelle zz', roh: 'Was passiert, wenn Baustelle ZZ ausfällt?' }, B, rechne, { heute: HEUTE })).toBe(null)
+    const p = await mitSchicht(); expect(text(await frag(`Wer kann ${p.n} ersetzen?`))).toBe(text(await frag(`Was passiert, wenn ${p.n} ausfällt?`)))
+  }, 60000)
   it('wenn : plusieurs portent ce nom → on demande ; personne → hier', async () => {
     const b = stadt(); b.D1.ma[0].n = 'Kim Doppel'; b.D1.ma[1].n = 'Kim Zweifel'; const f = await frag('Was passiert, wenn Kim ausfällt?', { b }); expect(f.art).toBe('praezisierung'); expect(f.vorschlaege.map((v) => v.frage)).toEqual(['Was passiert, wenn Kim Doppel ausfällt?', 'Was passiert, wenn Kim Zweifel ausfällt?'])
     expect(await frag('Was passiert, wenn Niemandsname ausfällt?')).toBe(null)

@@ -478,9 +478,9 @@ function laufendZuFehler(monat) {
 async function sperrStandVon(monat, { streng = false } = {}) {
   const { wert, sicher } = await sperrLesen(ABSCHLUSS_KEY, {}, { streng });
   const a = (wert || {})[monat] || null;
-  if (a && a.status === "geschlossen") return "zu";
-  if (sicher) return "offen";
-  sperreUnbekanntMelden(ABSCHLUSS_KEY, monat);
+  if (a && a.status === "geschlossen") { monatStandMerken(monat, "zu"); return "zu"; }
+  if (sicher) { monatStandMerken(monat, "offen"); return "offen"; }
+  sperreUnbekanntMelden(ABSCHLUSS_KEY, monat); monatStandMerken(monat, "unbekannt");   // 24.12 (fix:monat_ungelesen_1224) : retenu pour que le refus dise « nicht gelesen »
   return "unbekannt";
 }
 /** Le stand du verrou, pour qui veut DIRE le doute (écran) au lieu de le taire. */
@@ -489,4 +489,7 @@ abschlussRepository.sperrStand = sperrStandVon;
  *  pose aussi les mois clos du congé (verwaltung/urlaubMonatZu.js). La lecture rendue ne change pas. */
 const _abschlussListeLesen = abschlussRepository.list;
 abschlussRepository.list = async (...a) => { const r = await _abschlussListeLesen(...a); try { urlaubMonateZuMerken(r, sperrSicher(ABSCHLUSS_KEY)); } catch { /* registre seul */ } return r; };   // une lecture tombée (repli {}) ne pose rien
-import { urlaubMonateZuMerken } from "../verwaltung/urlaubMonatZu.js"; import { sperrSicher } from "../../lib/sperrLesung.js";
+import { urlaubMonateZuMerken } from "../verwaltung/urlaubMonatZu.js"; import { sperrSicher } from "../../lib/sperrLesung.js"; import { monatGelesen, monatLadenSetzen, monatStandMerken } from "../../lib/monatUngelesen1224.js"; import { aufLeseFehler, leseFehlerErneut, leseFehlerFuer } from "../../lib/leseFehler.js";
+/** « Erneut laden » (lib/monatUngelesen1224.js) : la clé relue, puis l'autorité redemandée. Et quand la panne de cette clé est levée d'elle-même, les écrans redemandent. */
+monatLadenSetzen(async (monat) => { await leseFehlerErneut([ABSCHLUSS_KEY]); const stand = await sperrStandVon(monat); if (stand !== "unbekannt") { monatGelesen(); try { queryClient.invalidateQueries({ queryKey: ["abschluss"] }); } catch { /* hors React */ } } return stand; });
+aufLeseFehler(() => { try { if (!leseFehlerFuer(ABSCHLUSS_KEY) && sperrSicher(ABSCHLUSS_KEY)) monatGelesen(); } catch { /* doublure de banc */ } });

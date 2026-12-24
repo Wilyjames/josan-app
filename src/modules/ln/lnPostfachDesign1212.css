@@ -413,7 +413,7 @@
 .ln-p1212 .p12-archiv > summary::-webkit-details-marker { display: none; }
 .ln-p1212 .p12-archiv > summary::before { content: "›"; display: inline-block; width: 10px; font-size: var(--fs-md); transition: transform .15s var(--p12-ease); }
 .ln-p1212 .p12-archiv[open] > summary::before { transform: rotate(90deg); }
-.ln-p1212 .p12-archiv > summary > b { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--p12-sunk); line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.ln-p1212 .p12-archiv > summary > b { flex: none; white-space: nowrap; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--p12-sunk); line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
 .ln-p1212 .p12-archiv > summary:hover { color: var(--p12-ink); }
 .ln-p1212 .p12-archiv .p12-prow { opacity: .78; }
 .ln-p1212 .p12-prow + .p12-prow { border-top: 1px solid var(--p12-line); }
@@ -529,4 +529,10 @@
   .lnp.ln-p1212 { --p12-volet-h: 60vh; }
   .lnp.ln-p1212:has(> .lnp-vorschau) { padding-bottom: var(--p12-volet-h); }
   .lnp.ln-p1212 > .lnp-vorschau { top: auto; left: 0.5rem; right: 0.5rem; bottom: calc(var(--mobbar-raum, 0rem) + env(safe-area-inset-bottom, 0rem)); width: auto; max-height: var(--p12-volet-h); z-index: 39; border-radius: 1.125rem; }
+}
+
+/* 24.12.2026 (COORD4, d'après MA-RECETTE) — au bureau, les listes du LN-Postfach sont entières ; au téléphone, elles défilent dans leur boîte (styles/listenBox1224.js) */
+@media screen and (min-width: 621px) {
+  .shell .content .lnp.ln-p1212 .lnp-liste.lnp-liste { max-height: none; overflow-y: visible; }
+  .shell .content .lnp.ln-p1212 .lnp-liste.lnp-liste.lnp-liste::after { content: none; }
 }

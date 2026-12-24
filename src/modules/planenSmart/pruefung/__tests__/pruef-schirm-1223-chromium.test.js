@@ -23,7 +23,7 @@ window.__zeigen = (an, darf, mehr) => {
 };
 `;
 let c, skript;
-beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/lib/v2Zufuhr.js"] }); }, 120000);
+beforeAll(async () => { c = await chromiumOeffnen(); if (c.browser) skript = await buendeln(BUEHNE, { horsScene: ["src/lib/v2Zufuhr.js", "src/modules/zwillingNeu/kern/anschluss.js", "src/modules/planspielFassung/vorbereiten/stadt.js"] }); }, 120000);
 afterAll(async () => { if (c && c.browser) await c.browser.close(); });
 async function schirm({ an = true, darf = true, breite = 360, dunkel = false, mehr = false } = {}) {
   const kx = await c.browser.newContext({ viewport: { width: breite, height: breite < 600 ? 780 : 900 }, hasTouch: breite < 600, isMobile: breite < 600, deviceScaleFactor: process.env.PS_BILD ? 2 : 1 });

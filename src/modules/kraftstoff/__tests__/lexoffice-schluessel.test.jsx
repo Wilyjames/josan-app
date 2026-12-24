@@ -69,7 +69,7 @@ describe("Lexoffice-Schlüssel · ① AUS = l'écran d'hier", () => {
 describe("Lexoffice-Schlüssel · ② la ligne d'état", () => {
   it("textes allemands, Berlin quel que soit TZ", () => {
     expect(S.schluesselStatusText(null)).toBe(null);
-    expect(S.schluesselStatusText({ gesetzt: false, endet_auf: null, geaendert_am: "2026-12-02T10:00:00Z" })).toBe("Kein Schlüssel – Testbetrieb (trocken)");
+    expect(S.schluesselStatusText({ gesetzt: false, endet_auf: null, geaendert_am: "2026-12-02T10:00:00Z" })).toBe("Hier ist kein Schlüssel eingetragen. Ein Schlüssel, der auf dem Server liegt, gilt weiter: Er wird zuerst benutzt.");
     expect(S.schluesselStatusText({ gesetzt: true, endet_auf: "1234", geaendert_am: "2026-12-02T13:05:00Z" }))
       .toBe("Schlüssel gesetzt (…1234), geändert am 02.12.2026, 14:05");
     expect(S.schluesselStatusText({ gesetzt: true, endet_auf: "abcd", geaendert_am: "2026-07-31T22:30:00+00:00" }))
@@ -78,7 +78,7 @@ describe("Lexoffice-Schlüssel · ② la ligne d'état", () => {
   });
   it("le bloc rendu : état, champ mot de passe sans valeur, Speichern, Schlüssel entfernen seulement si gesetzt", () => {
     const leer = renderToStaticMarkup(<LexofficeSchluessel startStatus={{ gesetzt: false, endet_auf: null, geaendert_am: null }} />);
-    expect(leer).toContain("Kein Schlüssel – Testbetrieb (trocken)");
+    expect(leer).toContain("Hier ist kein Schlüssel eingetragen. Ein Schlüssel, der auf dem Server liegt, gilt weiter: Er wird zuerst benutzt.");
     expect(leer).toContain("Speichern");
     expect(leer).not.toContain("Schlüssel entfernen");
     expect(leer).toMatch(/<input [^>]*type="password"/);
