@@ -201,6 +201,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "e95daf7919261e2fd2f8e2a708385ddd2ffef537",   // CSS-BUERO : huit écrans plus courts au téléphone
   "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
   "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
+  "8e31b83379823713a51e69b53f4436aa03c94c10",   // COORD4 (24.12) : la bande du haut reste comme elle est, ligne de S5 retirée
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
