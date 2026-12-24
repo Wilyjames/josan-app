@@ -1,3 +1,8 @@
 /* „Jetzt lösen“ am Gebäude (LOTS-VILLE, 25.12.2026). Karte einer Sache, offener Fall und das Aussehen der Knöpfe: stil-zz9-zz-loesen.css. */
 .loes[hidden],.loes-haus:has(>.loes[hidden]){display:none}
-.loes-haus{margin:var(--a3,12px) 0 0}.loes-haus h3{margin:0}.loes-haus h3 small{font-weight:500;color:var(--txt2)}
+#seite .loes-haus{margin:var(--a5,20px) 0 0}#seite .loes-haus h3{margin:0 0 var(--a2,8px)}.loes-haus h3 small{font-weight:500;color:var(--txt2)}
+#seite .loes-haus .loes{margin:0}
+#seite .loes-haus .loes:not(.fertig) .loes-ja{flex:1 1 100%}
+#seite .loes-haus .loes:not(.fertig) .loes-weg{flex:1 1 auto}
+/* Ein voller Knopf je Tafel: Was hier löst, ist voll. Der feste Knopf unten wird ruhig, bleibt aber deckend: Am Telefon läuft der Text unter ihm durch */
+#seite #tafelR:has(.loes:not([hidden]) .loes-ja) .tun>.haupt{background:var(--p2,#122231);color:var(--txt);border:0;box-shadow:inset 0 0 0 1px #ffffff24}
