@@ -15,6 +15,13 @@ export const QUELLEN = {
     const FELDER = ["id", "email", "role", "drole", "droles", "aktiv", "name", "mitarbeiter_id", "last_sign_in_at"];
     return data.profiles.map((p) => Object.fromEntries(FELDER.filter((k) => p && Object.prototype.hasOwnProperty.call(p, k)).map((k) => [k, p[k]])));
   },
+  /** Z0 24.12 : was die Zwilling-Steuerung zeigt, mit denselben Wörtern ; ein Refus des Servers = « nicht gelesen ». Nur gelesen. */
+  async zwillingStufen() {
+    const [{ steuerungLesen }, M] = await Promise.all([import("../../../zwillingNeu/steuerung/lesen.js"), import("../../../zwillingNeu/steuerung/modell.js")]), { satzVon } = await import("../../../zwillingNeu/steuerung/namen.js");
+    const d = await steuerungLesen(); if (!d || d.fehler || !d.pult) return null;
+    const v = M.verlaufSicht(d.verlauf, d.pult);
+    return { darf: d.darf === true, bereiche: M.bereiche(d).map((b) => ({ id: b.id, name: b.name, satz: b.satz, stufe: b.zustand === "gestoppt" ? "Angehalten" : Number.isInteger(b.stufe) ? satzVon(Math.min(b.stufe, 4)) : "" })), verlauf: v && v.map((e) => ({ name: e.name, von: e.von, nach: e.nach, am: e.am, wer: e.wer, warum: e.warum || "", fuer: e.fuer, stopp: String(e.ziel || "").startsWith("stopp:"), zurueck: !!e.zurueck })) };
+  },
   async sysDivergenz() {
     const { DEMO } = await import("../../../../lib/storage.js"); if (DEMO) return null;
     const { supabase } = await import("../../../../supabase.js"); // la même lecture que DiagnoseView : seulement les marques ouvertes

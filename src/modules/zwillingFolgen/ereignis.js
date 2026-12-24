@@ -42,6 +42,11 @@ export const GESTEN = Object.freeze({
     if (!id || !tage.size) return null;
     return { ereignisse: [...tage.keys()].sort().map((k) => ({ art: "ausfall", personId: id, ...tage.get(k) })), wer: wer[0], fall: "Wenn abgelehnt", ziel: { ausfall: { wie: "person", name: wer[0] } } };
   },
+  /** Präsenz feststellen · la personne est notée « abwesend » : elle manque à sa Schicht de ce jour (`datum`). Le motif écrit par le bureau ne passe pas. */
+  praesenz_fehlt({ datum, name = "", maId = "" } = {}) {
+    const q = abwesend("ausfall", { name, maId, von: datum, bis: datum });
+    return q ? { ...q, fall: `${txt(name)} fehlt` } : null;
+  },
   /** Fuhrpark · ein Fahrzeug geht in die Werkstatt oder wird stillgelegt : il manque à partir d'aujourd'hui (ou de `von`), comme une panne. */
   fahrzeug_aus({ fahrzeugId, kennzeichen = "", von = "", bis = "" } = {}) {
     const id = txt(fahrzeugId); if (!id) return null;
@@ -117,7 +122,9 @@ function personWeg(stand, woche) {
   // la place est-elle encore là (une ligne sans nom, avec sa fonction) ? Une ligne supprimée en entier n'a plus de place : « Übernehmen » ne saurait pas où inscrire
   const frei = ((stand.neuWoche.blocks[block] || {}).pers || []).map((z) => (z && z.perDay) || []);
   const platz = tage.every((d) => frei.some((p) => p[d] && !effektiveZelle(p[d]).name && txt(p[d].funktion)));
-  return { geste: "person_weg", daten: { woche, block, name, maId, tage, platz, pers: stand.altWoche.blocks[block].pers } };
+  // la fonction que cette personne tenait, jour par jour : la feuille « Übernehmen » rend la place avec elle
+  const alteZeilen = stand.altWoche.blocks[block].pers || [], plaetze = Object.fromEntries(tage.map((d) => { const z = alteZeilen.find((x) => x && x.perDay && x.perDay[d] && effektiveZelle(x.perDay[d]).name.toLowerCase() === n); return [d, z ? txt(z.perDay[d].funktion) : ""]; }));
+  return { geste: "person_weg", daten: { woche, block, name, maId, tage, platz, plaetze, pers: stand.altWoche.blocks[block].pers } };
 }
 /** Un jour vient d'être dupliqué : les cases qui portent maintenant la marque « kopiertVon » (lib/tagDuplizieren.js) et ne la portaient pas, ou qui viennent d'être recopiées. [] sinon. */
 export function kopierteZellen(stand) {

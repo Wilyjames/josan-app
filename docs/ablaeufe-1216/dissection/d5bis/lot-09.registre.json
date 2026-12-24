@@ -121,12 +121,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/personalZwilling.js": {
-   "lignes": 389,
+   "lignes": 402,
    "tranches": [
     [
      1,
      55,
-     "Kopf Personal (Bestätigungen, Urlaub, Stammdaten, Dokumente, Schulungen, PSA, Vorsorge), reine Logik ohne Schreibung; Hilfen PLAN_HORIZONT 42 Tage, kuenftige filtert künftige Schichten, schichtStunden rechnet von/bis inkl. Nacht. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Kopf Personal (Bestätigungen, Urlaub, Stammdaten, Dokumente, Schulungen, PSA, Vorsorge), reine Logik ohne Schreibung; Hilfen PLAN_HORIZONT 42 Tage, kuenftige filtert künftige Schichten, schichtStunden rechnet von/bis inkl. Nacht. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
      56,
@@ -135,17 +135,17 @@
     ],
     [
      151,
-     244,
-     "psaBefund: PSA-Quittungen gegen Plan plus psaUnterMindest mit offener Bestellung (nur Anzeige, keine Bestellung ausgelöst); unterweisungBefund: erfasste Unterweisungen je Thema gegen Schichtdatum, ohne Eintrag orange; Pflichtkatalog fehlt, wird als nicht gemessen gesagt. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     251,
+     "psaBefund: PSA-Quittungen gegen Plan plus psaUnterMindest mit offener Bestellung (nur Anzeige, keine Bestellung ausgelöst); unterweisungBefund: erfasste Unterweisungen je Thema gegen Schichtdatum, ohne Eintrag orange; Pflichtkatalog fehlt, wird als nicht gemessen gesagt. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     245,
-     342,
+     252,
+     349,
      "bestaetigungBefund liest risikoBild (hoch rot, mittel orange, haeltNicht bis Montag), Aktion Akte öffnen; urlaubBefund: je offenem Urlaubsantrag (antragWartetAufEntscheidung) betroffene Schichten, Stunden, freie Vertretungen gleicher Funktion ohne genehmigten Urlaub, Empfehlung als Text. Keine Entscheidung, keine Schreibung."
     ],
     [
-     343,
-     389,
+     350,
+     402,
      "stammBefund: Nachweise gegen Plan, onboardingListe für Eintritte (rot wenn Schicht und offene Schritte), austrittSchichten für Ausgetretene innerhalb 42 Tagen (Schichten neu zu besetzen, rot). Nur Befund, kein Entfernen der Schichten, kein Autonomie-Niveau. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -606,22 +606,22 @@
    ]
   },
   "src/modules/zwillingZustand/zustand.js": {
-   "lignes": 274,
+   "lignes": 289,
    "tranches": [
     [
      1,
-     62,
-     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     63,
+     "Ein Zustand (zwilling:ein_zustand_1213): GESCHUETZT-Regeln (lohn_ist_abweichung, monat_nicht_abschliessbar, lohn_abrechnung_ungesehen, abwesenheit_offen, lohn_pruefung, krankmeldung) nur an Inhaber und ohne katalog_id — Schutz, Lohn — D-LOHN; FELDER-Whitelist; zustandSetzen/Abonnieren; faktAlsEintrag formt Server-Fakt (quelle netz/ereignis/kompass) zur Eintragsform, Netz-Fakt zeigt Ablaufname und Schritt nr/anzahl. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 5d9429788f4) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     63,
-     124,
+     64,
+     125,
      "zustandMischen fügt Server-Fakten der eigenen Profile zur lokalen Liste; zustandNurServer (Q2 zwilling:q2_konzept_1213) nur Server-Liste; messungAus baut aus gemessenen Regeln die Fakten mit katalog_id aus REGEL_ANKER, objekt_art/ref (objektFuerFakt unter conceptResteAn), inhaber je Regel. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     125,
-     274,
-     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     126,
+     289,
+     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 5d9429788f4) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -811,22 +811,22 @@
    ]
   },
   "supabase/functions/ks-schaetz-waechter/index.ts": {
-   "lignes": 62,
+   "lignes": 146,
    "tranches": [
     [
      1,
-     62,
-     "Edge-Funktion ks-schaetz-waechter (Glocke 'Kraftstoff über der Wochenschätzung' serverseitig): nur Aufruf mit Service-Key (sonst 401), keine Uhr/kein Cron (Etappe 6 nicht begonnen); db-Zugriffe app_state, kv_tabellen_lesen, fahrzeuge; waechterLauf mit schaetzLauf und Schreibung über RPC ks_schaetz_glocken_fuehren; Profil system."
+     146,
+     "Edge-Funktion ks-schaetz-waechter (Glocke 'Kraftstoff über der Wochenschätzung' serverseitig): nur Aufruf mit Service-Key (sonst 401), keine Uhr/kein Cron (Etappe 6 nicht begonnen); db-Zugriffe app_state, kv_tabellen_lesen, fahrzeuge; waechterLauf mit schaetzLauf und Schreibung über RPC ks_schaetz_glocken_fuehren; Profil system. · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "supabase/functions/ks-schaetz-waechter/kern.js": {
-   "lignes": 50,
+   "lignes": 94,
    "tranches": [
     [
      1,
-     50,
-     "Kern des Wächters: Schalter read_from['kraftstoff:alarm_server'] zuerst gelesen, AUS = nichts gelesen/geschrieben ({aus:true}); unter AN Quellen bauen, Schalter-Leser auf die gelesene Karte setzen, lauf (schaetzLauf) und bei bereit fuehren (RPC) einmal; fehlt eine Quelle, keine Schreibung; berlinTag. Kein Autonomie-Niveau, nur An/Aus-Schalter."
+     94,
+     "Kern des Wächters: Schalter read_from['kraftstoff:alarm_server'] zuerst gelesen, AUS = nichts gelesen/geschrieben ({aus:true}); unter AN Quellen bauen, Schalter-Leser auf die gelesene Karte setzen, lauf (schaetzLauf) und bei bereit fuehren (RPC) einmal; fehlt eine Quelle, keine Schreibung; berlinTag. Kein Autonomie-Niveau, nur An/Aus-Schalter. · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

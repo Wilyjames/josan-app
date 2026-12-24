@@ -866,41 +866,41 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/alarmZwilling.js": {
-   "lignes": 427,
+   "lignes": 428,
    "tranches": [
     [
      1,
-     53,
-     "Kopf Gruppe Alarm (pure Logik, Schalter modul_verhalten): Dokumentation, Datencenter, Abwesenheit→Ersatz, Arbeitsunfall→GF; Imports maPlanbar, impakt, ln, fahrgemeinschaft, unterkunft; Datums-/Textshilfen, tagVon/zeitVon in Berliner Zeit."
+     54,
+     "Kopf Gruppe Alarm (pure Logik, Schalter modul_verhalten): Dokumentation, Datencenter, Abwesenheit→Ersatz, Arbeitsunfall→GF; Imports maPlanbar, impakt, ln, fahrgemeinschaft, unterkunft; Datums-/Textshilfen, tagVon/zeitVon in Berliner Zeit. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     54,
-     126,
+     55,
+     127,
      "dokumentationBefund: archivierte Dokumentation nach Fokus an Mitarbeiter/Fahrzeug, unbekannter Fokus orange, ohne Fokus ganze Abteilung, Leitfäden nicht gemessen; Aktion öffnet neuestes Stück — Anzeige/Navigation."
     ],
     [
-     127,
-     188,
-     "DC_NIE = ['au','lohn'] (Gesundheit und Lohn nie im Datencenter-Panel, Schutz); montagAusTag; dokObjekt liest Objekt aus Quelle (LN→Schicht, Rechnung/Foto→Baustelle, MA-Dokument→Mitarbeiter, Fahrzeug); passendeAnfrage: Glocke dokument-angefordert/unterlage-angefordert gleicher MA und Typ, nach der Anfrage eingegangen, medizinische Typen ausgeschlossen."
+     128,
+     189,
+     "DC_NIE = ['au','lohn'] (Gesundheit und Lohn nie im Datencenter-Panel, Schutz); montagAusTag; dokObjekt liest Objekt aus Quelle (LN→Schicht, Rechnung/Foto→Baustelle, MA-Dokument→Mitarbeiter, Fahrzeug); passendeAnfrage: Glocke dokument-angefordert/unterlage-angefordert gleicher MA und Typ, nach der Anfrage eingegangen, medizinische Typen ausgeschlossen. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     189,
-     237,
+     190,
+     238,
      "datencenterBefund: neue Dokumente an ihrem Objekt, passende Anfrage zuerst; Aktion 'Anfrage erledigen' ruft schliessen(dok, anfrage) (Stand bearbeitet + Glocke zurückziehen, Host AlarmZwilling.jsx) — 'geschlossen wird nur auf Knopfdruck', Stufe 3 fest, kein Regler."
     ],
     [
-     238,
-     307,
+     239,
+     308,
      "ERSATZ_HORIZONT 14; ersatzWirkung: Wirkung frei gewordener Schichten — Stunden (schichtStunden), LN schon begonnen (lnRecMitInhalt), Fahrgemeinschaft neu ordnen (maFgStatusAm), Bettnächte frei; nicht gelesene Quelle = nicht gemessen."
     ],
     [
-     308,
-     383,
+     309,
+     384,
      "ersatzBefund: Schichten der nächsten 14 Tage, deren Person abwesend ist (Prädikat abwesend), Ersatzkandidaten mit gleicher Funktion, frei, nicht abwesend, maPlanbar; Zeilen mit Wirkung, Kennzahlen; 'Besetzt wird wie gewohnt im Plan' — nur Vorschlag (Stufe 2), keine Aktion, kein Schreiben."
     ],
     [
-     384,
-     427,
+     385,
+     428,
      "UNFALL_AKTION arbeitsunfall_gemeldet, Fenster 14 Tage; unfallBaustelle liest nur Baustelle; unfallBefund: Unfälle aus Verlauf je Tag/Baustelle für GF (keine Verletzungsdaten) — Information, Stufe 1, kein Schreiben."
     ]
    ]

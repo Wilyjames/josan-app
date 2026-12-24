@@ -5,7 +5,7 @@
 //  · une source sans AUCUNE ligne : « nichts erfasst » ; des lignes ailleurs, aucune dans le mois, trimestre ou année montré : « in diesem Zeitraum nichts erfasst » ;
 //  · une source non lue n'est pas une source vide : « nicht gelesen », et rien d'autre.
 // ============================================================
-import { inPeriode, expandRecurring, kostenHorizont } from "./logic.js";
+import { inPeriode, expandRecurring, kostenHorizont, echteKraftstoffMonate } from "./logic.js"; import { istBezahlt } from "./kraftstoffBezahlt1224.js";
 import { arbeitgeberSatz } from "./arbeitgeberAnteil1224.js";
 import { berlinTag, isoDay } from "../../lib/dates.js"; import { clean } from "../../lib/format.js";
 
@@ -22,19 +22,19 @@ export const materialErfassung = (material, positionenOhnePreis) => ({ bewegunge
   ohnePreis: (positionenOhnePreis || []).filter((p) => !(+p.betrag > 0)).map((p) => p.datum || null) });
 
 /**
- * → [{ key, wort, grund, zahl?, view, tab? }]
+ * → [{ key, wort, grund, zahl?, view, tab?, wochen?, personen? }]   `personen` : [{ id, name }], donné seulement à qui a « Stundenlöhne » au menu
  * `st` : useStatistik ; `geld` : buildGeld ; `weeks` : le plan ; `sd` : Stammdaten ; `agregatTs` : date de la somme de Lohn lue à la place des taux (null : calculée ici) ;
  * `lohnFehlt` : ni taux ni somme ; `ohneSatz` : personnes sans Lohnsatz ; `mieteOhnePreis` : location sans droit au prix ; `quellenUngelesen` : absences ou Büro non lus.
  */
-export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = null, sd = null, periode, anker, agregatTs = null, lohnFehlt = false, ohneSatz = 0, mieteOhnePreis = false, quellenUngelesen = [], schaetzungFehlt = false, heute = berlinTag(new Date()) } = {}) {
+export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = null, sd = null, periode, anker, agregatTs = null, lohnFehlt = false, ohneSatz = 0, personen = null, mieteOhnePreis = false, quellenUngelesen = [], schaetzungFehlt = false, heute = berlinTag(new Date()) } = {}) {
   const aus = [], dazu = (key, wort, grund, view, mehr = {}) => aus.push({ key, wort, grund, view, ...mehr });
   const ankerIso = anker instanceof Date ? berlinTag(anker) : anker, gross = ["monat", "quartal", "jahr"].includes(periode), drin = (d) => !!d && inPeriode(d, periode, ankerIso);
-  const alle = expandRecurring(st.alleKosten || [], { bis: kostenHorizont(periode, ankerIso) }), ungelesen = st.ungelesen || {};
+  const alle = expandRecurring(st.alleKosten || [], { bis: kostenHorizont(periode, ankerIso), jeMonat: true }), ungelesen = st.ungelesen || {};
   // Lohn
   if (lohnFehlt) dazu("lohn", "Lohn", "für diesen Zeitraum keine Summe da", "lohnauto", { tab: "monat" });
   else {
     const tag = agregatTs && berlinTag(new Date(agregatTs)); if (tag && tag < heute) dazu("lohnstand", "Lohn", "Stand {datum}", "lohnauto", { tab: "monat", zahl: datumDe(tag), platz: "{datum}" });
-    if (+ohneSatz > 0) dazu("lohnsatz", "Lohnsätze", +ohneSatz === 1 ? "{n} Person ohne Satz" : "{n} Personen ohne Satz", "loehne", { zahl: +ohneSatz });
+    if (+ohneSatz > 0) dazu("lohnsatz", "Lohnsätze", +ohneSatz === 1 ? "{n} Person ohne Satz" : "{n} Personen ohne Satz", "loehne", { zahl: +ohneSatz, ...(personen && personen.length ? { personen } : {}) });
   }
   for (const k of quellenUngelesen || []) dazu(`ungelesen:${k}`, k, "nicht gelesen", "lohnauto", { tab: "monat" });
   if (sd && !arbeitgeberSatz(sd, ankerIso)) dazu("arbeitgeber", "Arbeitgeberanteile", "nicht enthalten", "lohnauto", { tab: "konditionen" });
@@ -50,9 +50,9 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
   // Kraftstoff : payé, ou estimé semaine par semaine ; une semaine à venir ne manque pas encore
   if (ungelesen.kraftstoff || schaetzungFehlt) dazu("kraftstoff", "Kraftstoff", "nicht gelesen", "fuel");
   else if (geld && Array.isArray(geld.all)) {
-    const echt = st.echterKraftstoff || new Set(), wochen = new Set();
-    for (const e of geld.valid || geld.all) { const w = (weeks || [])[e && e.wi]; if (w && e.auto && e.wirk && e.wirk.fuel && !(fuelwk || {})[w.tag] && !echt.has(clean(e.baustelle)) && e.date && isoDay(e.date) <= heute && drin(isoDay(e.date))) wochen.add(w.tag); }
-    if (wochen.size) dazu("kraftstoff", "Kraftstoff", wochen.size === 1 ? "{n} Woche nicht berechnet" : "{n} Wochen nicht berechnet", "fuel", { zahl: wochen.size });
+    const echt = st.echterKraftstoff || new Set(), karte = echteKraftstoffMonate(st.alleKosten || [], echt), wochen = new Set();
+    for (const e of geld.valid || geld.all) { const w = (weeks || [])[e && e.wi]; if (w && e.auto && e.wirk && e.wirk.fuel && !(fuelwk || {})[w.tag] && !istBezahlt(karte, echt, clean(e.baustelle), isoDay(e.date)) && e.date && isoDay(e.date) <= heute && drin(isoDay(e.date))) wochen.add(w.tag); }
+    if (wochen.size) dazu("kraftstoff", "Kraftstoff", wochen.size === 1 ? "{n} Woche nicht berechnet" : "{n} Wochen nicht berechnet", "fuel", { zahl: wochen.size, wochen: [...wochen] });
   }
   for (const [key, wort, passt, spalte, view] of QUELLEN) {
     if (ungelesen[spalte]) { if (!aus.some((x) => x.wort === wort)) dazu(key, wort, "nicht gelesen", view); continue; }
@@ -64,6 +64,11 @@ export function fehltInKosten({ st = {}, geld = null, fuelwk = null, weeks = nul
 }
 /** Combien de coûts n'ont pas de date (règle du Chef du 11.11. : ils comptent dans chaque période). Les coûts qui reviennent chaque mois en ont une. */
 export const kostenOhneDatum = (st) => ((st && st.alleKosten) || []).filter((p) => p && !p.datum && +p.betrag !== 0).length;
+/** [["2026-10", 2]] : geschlossene Monate des Zeitraums, deren Kosten sich danach geändert haben (nachAbschluss1224.js). */
+export function geaendertNachAbschluss(st, periode, anker) {
+  const iso = anker instanceof Date ? berlinTag(anker) : String(anker || ""), gross = ["monat", "quartal", "jahr"].includes(periode);
+  return Object.entries((st && st.erfassung && st.erfassung.nachAbschluss) || {}).filter(([m, n]) => n > 0 && (gross ? inPeriode(`${m}-15`, periode, iso) : m === iso.slice(0, 7))).sort();
+}
 /** « 13 Ausgaben ohne Preis », dans la langue de l'écran. */
 export const grundText = (x, t = (s) => s) => t(x.grund).replace(x.platz || "{n}", x.zahl ?? "");
 /** La phrase entière, pour CSV, PDF, Excel et Wily. */

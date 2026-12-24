@@ -32,9 +32,9 @@
 //  bloc nommé ANKER-E1-WIRTSCHAFT de src/styles.js, en jetons de P0, sans
 //  une seule couleur en dur.
 // ============================================================
-import { leerSatz } from "../../../lib/planUngelesen.js"; import { useMemo, useState } from "react";
+import { leerSatz } from "../../../lib/planUngelesen.js"; import { Fragment, useMemo, useState } from "react"; import ZahlTeile, { Zahl, ZahlTuer, ZahlTeileZeile } from "./ZahlAuf.jsx"; import { useZahlAuf } from "../zahlAuf1224.js"; import { zahlOeffnetAn, rechnungZiel, verlaufTeile, vergleichTeile } from "../zahlTeile1224.js"; import { feldZiel } from "../../../lib/navigation/feldZiel1224.js"; import { weekIndexForDate } from "../../../lib/woche.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
-import { useQuery } from "@tanstack/react-query"; import { anzeigeTag } from "../../../lib/dates.js"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+import { useQuery } from "@tanstack/react-query"; import { anzeigeTag } from "../../../lib/dates.js"; import { periodenFenster } from "../logic.js"; import { BEFUND_STATUS_WORT, SZENARIO_WORT, BELEG_ART_WORT, wortAus } from "../kostenKategorien.js"; import { DROLE_LABEL, darfSchreiben, ansichtenVon, siehtLohnJePerson } from "../../../lib/roles.js";
 import { tt } from "../../../i18n.js"; import { eingangsZeile } from "../../../lib/geld.js";   // M2 hotfix marge : les trois niveaux partent de l'encaissé de la ligne
 import { euro, clean, prozent, zahlAusDe } from "../../../lib/format.js";
 // BUGS-947 · S189-3 : le mois d'un instant À BERLIN. `lib/dates.js` le rend
@@ -81,7 +81,7 @@ function Betrag({ posten, anker }) {
 /** Une somme, sa formule et sa réserve. Le triangle ouvre la DESCENTE :
  *  les actes source, par identifiant. Un acte sans identifiant se montre
  *  comme un trou nommé, jamais comme un lien mort. */
-export function StufenKarte({ summe, anker, ton }) {   // c-stat 06 : exporté pour son banc (P038-5)
+export function StufenKarte({ summe, anker, ton, oeffne = null }) {   // c-stat 06 : exporté pour son banc (P038-5)
   const [offen, setOffen] = useState(false);
   const teile = herkunft(summe);
   return (
@@ -89,8 +89,8 @@ export function StufenKarte({ summe, anker, ton }) {   // c-stat 06 : exporté p
       <div className="wis-stufe-kopf">
         <span className="wis-stufe-titel">{tt(summe.titel || "")}</span>
         <span className="wis-stufe-zahl">
-          {summe.fest ? euro(summe.wert)
-            : (summe.wert ? euro(summe.wert) : tt("nicht gemessen"))}
+          <ZahlTuer an={zahlOeffnetAn() && !!teile.length} tat={() => setOffen((o) => !o)}>{summe.fest ? euro(summe.wert)
+            : (summe.wert ? euro(summe.wert) : tt("nicht gemessen"))}</ZahlTuer>
         </span>
       </div>
       {!summe.fest && summe.schaetzung > 0 &&
@@ -118,7 +118,7 @@ export function StufenKarte({ summe, anker, ton }) {   // c-stat 06 : exporté p
               <span className="wis-beleg-art">{tt(wortAus(BELEG_ART_WORT, t.art) || "Beleg")}</span>
               <span className="wis-beleg-id">{t.id || tt("ohne Kennung")}</span>
               <span className="wis-beleg-label">{tt(t.label || "")}</span>
-              <Betrag posten={t} anker={anker + ".beleg-betrag"} />
+              <ZahlTuer an={zahlOeffnetAn() && t.art === "rechnung" && !!t.id} tat={oeffne ? () => oeffne(t.id) : null}><Betrag posten={t} anker={anker + ".beleg-betrag"} /></ZahlTuer>
             </li>
           ))}
         </ul>}
@@ -205,7 +205,7 @@ function WirtschaftInhalt({ ctx }) {
   const infoAn = controllingInfoAn(), lage = useMemo(() => (!infoAn || !zeile ? null : baustelleLage({ zeile, forderung: stufen.forderung && stufen.forderung.wert, lohnUnbekannt: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat), zeitraum: periodenTitel(periodenKey(ctx.anker, ctx.periode), ctx.periode), heute: heuteIso(),
     doppel: doppelt, kosten: kostenPositionen, echterKraftstoff: ctx.st && ctx.st.echterKraftstoff, forderungen, einsaetze: lohnPforteMarkiert(geld.all, geld), periode: ctx.periode, anker: ctx.anker, lohnBy: geld.lohnBy })),
   [infoAn, zeile, stufen, rentab.lohnDatenFehlen, rentab.ausAgregat, doppelt, kostenPositionen, forderungen, geld, ctx.st, ctx.periode, ctx.anker]);
-  const hin = (ziel) => { const el = typeof document === "undefined" ? null : document.querySelector(`[data-anker="${ziel}"]`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); };
+  const wa = useZahlAuf(), wt = { za: wa, k: selEff, drole: ctx.drole, goto: ctx.goto, q: { res: rentab.res, geld, weeks: ctx.data && ctx.data.weeks, alleKosten: ctx.st && ctx.st.alleKosten, periode: ctx.periode, anker: ctx.anker, lohnUnbekannt: !!(rentab.lohnDatenFehlen && !rentab.ausAgregat), jePerson: siehtLohnJePerson(ctx.drole), agregatTs: rentab.ausAgregat ? rentab.agregatTs || ctx.anker : null }, fest: true }; const wz = (s, x) => <Zahl za={wa} k={selEff} z="oben" s={s}>{x}</Zahl>, vz = (s, x) => <Zahl za={wa} k={selEff} z="vgl" s={s}>{x}</Zahl>, rechnungAuf = (nr) => { const ziel = rechnungZiel(nr, (v) => typeof ctx.goto === "function" && (ansichtenVon(ctx.drole) || []).includes(v)); if (ziel) { ctx.goto(ziel.view, ziel.opt); feldZiel({ feld: ziel.feld }); } };  const hin = (ziel) => { const el = typeof document === "undefined" ? null : document.querySelector(`[data-anker="${ziel}"]`); if (el) el.scrollIntoView({ block: "start", behavior: "smooth" }); };   // W4 → hatRecht('sonder.verdienst_je_person')
 
   const beitraege = useMemo(() => {
     if (!zeile) return { rang: [], gedeckt: 0, ungedeckt: null, doppeltVermieden: 0 };
@@ -431,21 +431,21 @@ function WirtschaftInhalt({ ctx }) {
           {tt("„Fakturiert“ ist, was die Rechnung sagt. „Eingegangen“ ist, was auf dem Konto steht. Beides ist selten dasselbe.")}
         </p>
         <div className="wis-stufen">
-          <StufenKarte summe={stufen.fakturiert} ton="eins" anker="wirtschaft.erloes.fakturiert" />
+          <StufenKarte summe={stufen.fakturiert} ton="eins" anker="wirtschaft.erloes.fakturiert" oeffne={rechnungAuf} />
           <StufenKarte summe={stufen.eingegangen} ton="zwei" anker="wirtschaft.erloes.eingegangen" />
           <StufenKarte summe={stufen.erbrachtOffen} ton="drei" anker="wirtschaft.erloes.erbracht" />
-          <StufenKarte summe={stufen.forderung} ton="eins" anker="wirtschaft.erloes.forderung" />
+          <StufenKarte summe={stufen.forderung} ton="eins" anker="wirtschaft.erloes.forderung" oeffne={rechnungAuf} />
           {/* 04.11.2026 · AUD-D17-001 : la facture que le Rechnungsabgleich ne rapproche pas se NOMME. */}
           {stufen.nichtZugeordnet && stufen.nichtZugeordnet.teile.length > 0 &&
-            <StufenKarte summe={stufen.nichtZugeordnet} ton="drei" anker="wirtschaft.erloes.nicht-zugeordnet" />}
+            <StufenKarte summe={stufen.nichtZugeordnet} ton="drei" anker="wirtschaft.erloes.nicht-zugeordnet" oeffne={rechnungAuf} />}
         </div>
         <div className="wis-gegen" data-anker="wirtschaft.kosten">
-          <span>{tt("Kosten")}</span><b data-anker="wirtschaft.kosten.wert">{gegen.kosten}{ohneText(zeile, tt) ? <small className="muted" data-anker="wirtschaft.kosten.ohne" style={{ fontWeight: 400, marginLeft: "var(--sp-2)", whiteSpace: "nowrap" }}>{ohneText(zeile, tt)}</small> : null}</b>
+          <span>{tt("Kosten")}</span><b data-anker="wirtschaft.kosten.wert">{wz("kosten", gegen.kosten)}{ohneText(zeile, tt) ? <small className="muted" data-anker="wirtschaft.kosten.ohne" style={{ fontWeight: 400, marginLeft: "var(--sp-2)", whiteSpace: "nowrap" }}>{ohneText(zeile, tt)}</small> : null}</b>
           <span>{tt("Ergebnis mit Plan")}</span>
-          <b data-anker="wirtschaft.ergebnis.wert" data-ton={gegen.ton} className={gegen.ton === "rot" ? "wis-rot-t" : gegen.ton === "gruen" ? "wis-gruen-t" : undefined}>{tt(gegen.ergebnis)}</b>
+          <b data-anker="wirtschaft.ergebnis.wert" data-ton={gegen.ton} className={gegen.ton === "rot" ? "wis-rot-t" : gegen.ton === "gruen" ? "wis-gruen-t" : undefined}>{wz("gewinn", tt(gegen.ergebnis))}</b>
           <span>{tt("Marge")}</span>
-          <b data-anker="wirtschaft.marge.wert">{tt(gegen.marge)}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{euro(zeile.zuKassieren)}</b></>}
-        </div>
+          <b data-anker="wirtschaft.marge.wert">{zeile.marge == null ? tt(gegen.marge) : wz("marge", tt(gegen.marge))}</b>{zeile.zuKassieren != null && <><span>{tt("Noch zu kassieren")}</span><b data-anker="wirtschaft.zu-kassieren">{zeile.zuKassieren ? wz("zuKassieren", euro(zeile.zuKassieren)) : euro(zeile.zuKassieren)}</b></>}
+        </div><ZahlTeile {...wt} z="oben" />
         {gegen.hinweis && <p className="wis-hinweis" role="note" data-anker="wirtschaft.ohne-lohn" style={{ marginTop: "var(--sp-3)" }}>⚠ {tt(gegen.hinweis)}</p>}
         {lohnAblageHinweis(rentab, berlinZeit) && <p className="wis-hinweis" role="note" data-anker="wirtschaft.lohn-ablage" style={{ marginTop: "var(--sp-3)" }}>ℹ {lohnAblageHinweis(rentab, berlinZeit)}</p>}
       </div></section>
@@ -504,15 +504,15 @@ function WirtschaftInhalt({ ctx }) {
             {tt(vergleich.grund)} — {tt("ohne belastbare Basis wird hier nichts verglichen.")}
           </div>
           : <div className="wis-vergleich" data-anker="wirtschaft.vergleich.ergebnis">
-            <div><span>{tt("Diese Baustelle")}</span><b>{euro(vergleich.eigen)}</b></div>
-            <div><span>{tt("Median von")} {vergleich.basis}</span><b>{euro(vergleich.median)}</b></div>
+            <div><span>{tt("Diese Baustelle")}</span><b>{vz("eigen", euro(vergleich.eigen))}</b></div>
+            <div><span>{tt("Median von")} {vergleich.basis}</span><b>{vz("median", euro(vergleich.median))}</b></div>
             <div><span>{tt("Abweichung")}</span>
               <b className={vergleich.abweichung > 0 ? "wis-rot-t" : "wis-gruen-t"}>
-                {euro(vergleich.abweichung)}
+                {vz("abweichung", euro(vergleich.abweichung))}
                 {vergleich.abweichungProzent != null && ` (${prozent(vergleich.abweichungProzent)})`}
               </b></div>
             <p className="wis-formel">{tt("Formel")}: {tt(vergleich.formel)}</p>
-          </div>}
+          </div>}<ZahlTeile {...wt} z="vgl" fest wahl={setSel} rechne={(a) => vergleichTeile(vergleich, a.s, zeile, nennerWert(zeile, vergleich.nenner))} />
         </details>
       </div></section>
 
@@ -540,13 +540,13 @@ function WirtschaftInhalt({ ctx }) {
                 <th className="num">{tt("Ergebnis")}</th>
               </tr></thead>
               <tbody>
-                {serie.punkte.map((p) => (
-                  <tr key={p.key} data-anker="wirtschaft.reihen.punkt" data-punkt={p.key}>
+                {serie.punkte.map((p) => (<Fragment key={p.key}>
+                  <tr data-anker="wirtschaft.reihen.punkt" data-punkt={p.key}>
                     <td>{/^\d{4}-\d{2}$/.test(p.key) ? `${p.key.slice(5)}.${p.key.slice(0, 4)}` : p.key}</td>
-                    <td className="num">{p.fakturiert.fest ? euro(p.fakturiert.wert) : tt("nicht gemessen")}</td>
-                    <td className="num">{p.kosten.fest && p.kostenGemessen !== false ? euro(p.kosten.wert) : tt("nicht gemessen")}</td>
-                    <td className="num">{p.ergebnis == null ? tt("nicht berechenbar") : euro(p.ergebnis)}</td>
-                  </tr>
+                    <td className="num">{p.fakturiert.fest ? <Zahl za={wa} k={p.key} s="fakturiert" leer={!p.fakturiert.wert}>{euro(p.fakturiert.wert)}</Zahl> : tt("nicht gemessen")}</td>
+                    <td className="num">{p.kosten.fest && p.kostenGemessen !== false ? <Zahl za={wa} k={p.key} s="kosten" leer={!p.kosten.wert}>{euro(p.kosten.wert)}</Zahl> : tt("nicht gemessen")}</td>
+                    <td className="num">{p.ergebnis == null ? tt("nicht berechenbar") : <Zahl za={wa} k={p.key} s="ergebnis">{euro(p.ergebnis)}</Zahl>}</td>
+                  </tr><ZahlTeileZeile {...wt} k={p.key} spalten={4} rechne={(a, darf) => verlaufTeile(p, a.s, { weeks: ctx.data && ctx.data.weeks, darf, wochenIndex: (tag) => weekIndexForDate(ctx.data || { weeks: [] }, new Date(tag + "T12:00:00")) })} /></Fragment>
                 ))}
                 {serie.ohneDatum > 0 && serie.ohneDatumSumme &&
                   <tr data-anker="wirtschaft.reihen.ohne-tagesbezug">

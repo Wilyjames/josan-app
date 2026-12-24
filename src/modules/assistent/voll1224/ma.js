@@ -68,7 +68,7 @@ async function istLesen(roh) { const o = { ...roh, satz: uhrWorte(roh.satz) };
 
 // ---- 3. congé et maladie ---------------------------------------------------------------------
 const zeitraum = (v) => (v.von === v.bis ? anzeigeTag(v.von) : `${anzeigeTag(v.von)} bis ${anzeigeTag(v.bis)}`);
-const BIS = new RegExp(`\\bbis\\s+(?:zum\\s+|einschließlich\\s+)?(${TAGWORT})`, "iu");
+const BIS = new RegExp(`\\bbis\\s+(?:zum\\s+|einschließlich\\s+|einschl\\S*\\s+|inkl\\S*\\s+|und\\s+mit\\s+)?(${TAGWORT})`, "iu");
 const antragLesen = (typ) => async (o) => {
   const M = o.welt && o.welt.ma; if (!M || !Array.isArray(M.antraege)) return { halt: "Deine Anträge sind gerade nicht gelesen. Es wird nichts gesendet." }; const { kopf, text } = teilen(o.satz); const heute = berlinTag(o.jetzt);
   let v = wannLesen(kopf, o.jetzt) || wannLesen(text, o.jetzt); const bis = BIS.exec(kopf) || BIS.exec(text); if (typ === "krank" && !v) v = { von: heute, bis: heute }; if (typ === "krank" && v.bis < heute && /\bseit\b/iu.test(kopf)) v = { von: v.von, bis: heute }; if (typ === "krank" && bis && v.von === v.bis) { const b = tagLesen(bis[1], o.jetzt); const erster = EIN_TAG.exec(kopf.replace(bis[0], " ")); if (b) v = { von: erster ? v.von : heute, bis: b }; }

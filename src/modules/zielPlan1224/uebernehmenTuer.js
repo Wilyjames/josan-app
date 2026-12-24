@@ -31,6 +31,18 @@ const hausMonatZu = async (monate) => {
   const m = await ersterGesperrterMonat(monate, (k) => abschlussRepository.istGeschlossen(k));
   return m ? `${monthLabel(m)}: Monat abgeschlossen, keine Änderung mehr möglich.` : null;
 };
+/** Un plan déjà envoyé qui repart : la règle du Wochenplan (planPorten.js `nichtMehrDabei`) — la demande de confirmation tombe chez tous, l'avis « nicht mehr eingeplant » va à qui avait zugesagt. */
+const hausPersonen = async () => {
+  const [{ bestaetigungRepository }, { wochenStatus }, { schichtenGlockenErledigen }, { nichtMehrDabei }] = await Promise.all([import("../bestaetigung/repository.js"), import("../bestaetigung/logic.js"), import("../notifications/repository.js"), import("../planspiel1215/host/plan1222/hand/planPorten.js")]);
+  return { zugesagt: async (w) => { const d = (await bestaetigungRepository.list(w.tag)) || {}, st = wochenStatus(w, d.conf || {}, d.conf2 || {}); return (z) => { const x = st.get(`${w.tag}_${z.block}_${z.tag}_${z.pi}`); return !!x && (x.st === "bestaetigt" || x.st === "geaendert"); }; },
+    sagen: async (zellen) => { await schichtenGlockenErledigen(zellen.map((z) => ({ maId: z.maId, ziel: { weekTag: z.weekTag, block: z.block, tag: z.tag } }))); for (const z of zellen.filter((x) => x.zugesagt)) await nichtMehrDabei(z); } };
+};
+const gesendetDa = (b) => liste(b && b.days).some((d) => d && d.gesendet && typeof d.gesendet === "object" && Object.keys(d.gesendet).length > 0);
+/** Qui tenait une place du Kasten, et qui l'avait confirmée : lu AVANT le retrait (après, la place n'a plus de nom). */
+async function zellenLesen(w, neu, baustelle, haus) {
+  const b = w.blocks[neu], sagte = await (await haus()).zugesagt(w);
+  return liste(b && b.pers).flatMap((p, pi) => liste(p && p.perDay).map((z, tag) => ({ maId: txt(z && z.maId), weekTag: w.tag, block: neu, tag, pi, baustelle })).filter((z) => z.maId)).map((z) => ({ ...z, zugesagt: sagte(z) }));
+}
 /** L'écran relit la semaine après la fenêtre anti-écho, comme après « Plan senden » (haus-plan.js `nachlesen`). */
 const hausNachlesen = (tag) => { setTimeout(async () => { try { await (await import("../../lib/leseFehler.js")).zustandNeuLesen([`plan:week:${tag}`]); } catch { /* l'écran relira au prochain signal */ } }, 1800); };
 
@@ -45,7 +57,7 @@ export function geplantAus(tage, zeilen) {
   for (const d of liste(tage)) { const ids = liste(zeilen).map((z) => z && z.perDay && z.perDay[d] && txt(z.perDay[d].maId)).filter(Boolean); if (ids.length) g[d] = ids; }
   return g;
 }
-export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten, fahrtHaus = hausFahrten } = {}) {
+export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu = hausMonatZu, nachlesen = hausNachlesen, bettHaus = hausBetten, fahrtHaus = hausFahrten, personenHaus = hausPersonen } = {}) {
   const monate = (w, tage) => { const mo = montagVon(w); return mo ? [...new Set(tage.map((d) => { const t = new Date(`${mo}T12:00:00Z`); t.setUTCDate(t.getUTCDate() + d); return t.toISOString().slice(0, 7); }))] : []; };
   async function schreiben(weekTag, bauen) {
     const r0 = await repo(); let grund = null;
@@ -115,18 +127,24 @@ export function zielPlanTueren({ repo = hausRepo, verlauf = hausVerlauf, monatZu
     [ZP_TUER.ZURUECK]: async ({ weekTag, baustelle, ergebnis, von: wer } = {}) => {
       const e = ergebnis || {};
       if (!Number.isInteger(e.neu)) return nein("nichts", "Hier ist nichts zurückzunehmen.");
+      //  d'abord voir si le Kasten peut repartir : sinon trajets et lits restent avec lui ; puis du dernier pas au premier
+      const w = await (await repo()).readWeek(weekTag, { basis: false });
+      if (!w || !Array.isArray(w.blocks)) return nein("nicht_gelesen", NICHT);
+      const x = kastenUrteil(w, e.neu, e.inhalt); if (x) return x;
+      const gesendet = gesendetDa(w.blocks[e.neu]); let zellen = null;
+      if (gesendet) { try { zellen = await zellenLesen(w, e.neu, baustelle, personenHaus); } catch (f) { console.warn("[ziel] Zusagen", f); return nein("nicht_gelesen", "Der Plan war schon gesendet, und die Zusagen sind gerade nicht lesbar. Es wird nichts zurückgenommen."); } }
       if (liste(e.betten).length || e.fahrten) {
-        //  d'abord voir si le Kasten peut repartir : sinon trajets et lits restent avec lui ; puis du dernier pas au premier
-        const w = await (await repo()).readWeek(weekTag, { basis: false });
-        if (!w || !Array.isArray(w.blocks)) return nein("nicht_gelesen", NICHT);
-        const x = kastenUrteil(w, e.neu, e.inhalt); if (x) return x;
         const f = e.fahrten ? await fahrtenZurueck(e.fahrten, { ...(await fahrtHaus()), von: wer }) : { ok: true };
         if (!f.ok && f.code !== "teilweise") return nein("schritt_fahrten", `Fahrten: ${txt(f.text).replace(/\.?$/, ".")} Baustelle und Betten bleiben.`);   // « teilweise » : quelqu'un a déjà de nouveaux Vorschläge, les nôtres sont partis
         const z = !liste(e.betten).length ? { ok: true } : await bettenZurueck(e.betten, { ...(await bettHaus()), von: wer });
-        if (!z.ok) return nein("schritt_unterkunft", `Unterkunft: ${txt(z.text).replace(/\.?$/, ".")} Die Baustelle bleibt im Plan.`);
+        if (!z.ok) return nein("schritt_unterkunft", `Unterkunft: ${txt(z.text).replace(/\.?$/, ".")} Die Baustelle bleibt im Plan.${e.fahrten ? " Die Vorschläge für Fahrten sind schon zurückgenommen." : ""}`);
       }
       const r = await kastenWeg({ weekTag, baustelle, neu: e.neu, inhalt: e.inhalt, wer });
-      return r.ok ? { ok: true } : r;
+      if (!r.ok || !zellen) return r.ok ? { ok: true } : r;
+      const ja = new Set(zellen.filter((z) => z.zugesagt).map((z) => z.maId)), ohne = new Set(zellen.filter((z) => !ja.has(z.maId)).map((z) => z.maId));
+      try { await (await personenHaus()).sagen(zellen); } catch (f) { console.warn("[ziel] Personen", f); return { ok: true, hinweis: "Der Plan war schon gesendet. Ob alle Personen Bescheid wissen, ist nicht bestätigt: Sag es ihnen bitte selbst." }; }
+      const leute = (n) => `${n} ${n === 1 ? "Person" : "Personen"}`;
+      return { ok: true, hinweis: ["Der Plan war schon gesendet.", ja.size ? `${leute(ja.size)} mit Zusage ${ja.size === 1 ? "hat" : "haben"} die Nachricht bekommen, dass der Einsatz entfällt.` : "", ohne.size ? `${leute(ohne.size)} ohne Zusage ${ohne.size === 1 ? "bekommt" : "bekommen"} keine eigene Nachricht: Die Schicht steht nicht mehr in ihrem Plan.` : ""].filter(Boolean).join(" ") };
     },
   };
 }

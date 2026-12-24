@@ -122,11 +122,11 @@ describe("C2-GARDE-HOTES · ① build factice : 0 hôte Supabase réel", () => {
   beforeAll(() => { basis = bauen(); }, 180_000);
   afterAll(() => { if (basis) fs.rmSync(basis.tmp, { recursive: true, force: true }); });
 
-  it("le build factice réussit et sort ses assets (≤ 400)", () => {
+  it("le build factice réussit et sort ses assets (au plus MAX_ASSETS du Service Worker)", () => {
     expect(basis.status).toBe(0);
     const n = fs.readdirSync(path.join(basis.out, "assets")).length;
     expect(n).toBeGreaterThan(0);
-    expect(n).toBeLessThanOrEqual(400);
+    expect(n).toBeLessThanOrEqual(Number(/const MAX_ASSETS = (\d+);/.exec(fs.readFileSync(path.join(WURZEL, "public/sw.js"), "utf8"))[1]));   // 24.12 : la vraie borne (460 depuis le 23.12.), plus son ancienne valeur recopiée
   });
   it("0 hôte *.supabase.co / *.supabase.in hors faux et bank (empreintes seulement)", () => {
     expect(hostEmpreintes(basis.out)).toEqual([]);

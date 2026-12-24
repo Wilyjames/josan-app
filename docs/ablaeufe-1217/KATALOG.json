@@ -656,7 +656,7 @@
    "titel_de": "Einplanung über Wily",
    "ereignis": {
     "art": "eingabe",
-    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:104",
+    "was": "clic · « Ja, ausführen » — AssistentFrage (vue assistent) src/legacy/App.jsx:5969 ; carte src/modules/assistent/components/AuftragKarte.jsx:106",
     "beleg": "src/legacy/App.jsx:5989",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -2291,7 +2291,7 @@
    ],
    "endSignal": {
     "was": "cloche an dispo:unterkunft, verwaltung, einsatzleiter (unterkunft_problem)",
-    "beleg": "src/modules/unterkunft/repository.js:2589",
+    "beleg": "src/modules/unterkunft/repository.js:2601",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2672,7 +2672,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -2766,7 +2766,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3082,7 +3082,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -3356,7 +3356,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -3497,7 +3497,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -5510,7 +5510,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -5602,7 +5602,7 @@
    ],
    "endSignal": {
     "was": "nachricht Mitteilung in der App « dein Plan » (from: dispo) an jede eingeplante Person, in der Sprache ihrer Akte",
-    "beleg": "src/modules/einsatzsteuerung/planSenden.js:904",
+    "beleg": "src/modules/einsatzsteuerung/planSenden.js:907",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -7706,7 +7706,7 @@
    ],
    "endSignal": {
     "was": "cloche info typ dokumentation au destinataire interne",
-    "beleg": "src/modules/dokumentation/repository.js:1448"
+    "beleg": "src/modules/dokumentation/repository.js:1449"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7741,7 +7741,7 @@
    ],
    "endSignal": {
     "was": "Verlauf dokumentation_monat_archiviert (archiviert, neu, unveraendert, fehler)",
-    "beleg": "src/modules/dokumentation/repository.js:1284"
+    "beleg": "src/modules/dokumentation/repository.js:1285"
    },
    "weiter": [],
    "suite_hors": [],
@@ -7774,7 +7774,7 @@
    ],
    "endSignal": {
     "was": "KV doku_regeln.schwellen écrit + spure",
-    "beleg": "src/modules/dokumentation/repository.js:986"
+    "beleg": "src/modules/dokumentation/repository.js:987"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9557,7 +9557,7 @@
    ],
    "endSignal": {
     "was": "Abteilung écrite (aucun signal)",
-    "beleg": "src/modules/tagesbericht/repository.js:338"
+    "beleg": "src/modules/tagesbericht/repository.js:305"
    },
    "weiter": [
     "D2.tagesbericht.auftragGeben"
@@ -9676,7 +9676,7 @@
    ],
    "endSignal": {
     "was": "texte noirci, relu",
-    "beleg": "src/modules/tagesbericht/repository.js:332"
+    "beleg": "src/modules/tagesbericht/repository.js:299"
    },
    "weiter": [],
    "suite_hors": [],
@@ -9800,7 +9800,7 @@
    ],
    "endSignal": {
     "was": "message Team + cloche au Mitarbeiter",
-    "beleg": "src/modules/tagesbericht/repository.js:619"
+    "beleg": "src/modules/tagesbericht/repository.js:586"
    },
    "weiter": [
     "D2.tagesbericht.tagesberichtSchreiben"
@@ -9926,7 +9926,7 @@
    ],
    "endSignal": {
     "was": "Bestätigung écrite (cache local relu)",
-    "beleg": "src/modules/tagesbericht/repository.js:300"
+    "beleg": "src/modules/tagesbericht/repository.js:267"
    },
    "weiter": [],
    "suite_hors": [],
@@ -11536,7 +11536,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "phrase tapée ou dictée dans le champ Wily, lue comme ordre (auftragAusSatz)",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:492"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:495"
    },
    "schritte": [
     {
@@ -11703,7 +11703,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "réponse affichée sous une question",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:924"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:933"
    },
    "schritte": [
     {
@@ -11742,7 +11742,7 @@
    "ereignis": {
     "art": "signal",
     "was": "refus de droit dans une réponse de Wily",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:682"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:690"
    },
    "schritte": [
     {
@@ -13585,7 +13585,7 @@
     {
      "geste": "datencenter.registerNachfuehren",
      "profil": "kraftstoff",
-     "ecran": "aucun écran (src/main.jsx:190)",
+     "ecran": "aucun écran (src/main.jsx:193)",
      "beleg": null
     },
     {
@@ -13605,7 +13605,7 @@
    "suite_hors": [],
    "trous": [
     "Seul le domaine tankbelege est allumé (domaenen.js:40-41) : Personalakte, Fuhrpark, Anträge, Aushang, Berichte n'entrent au registre que par le semis manuel — brancher un domaine à la fois après décision ② de la propriétaire.",
-    "weeksLesen: () => [] et von: null (src/main.jsx:190) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
+    "weeksLesen: () => [] et von: null (src/main.jsx:193) : propositions sans plan et Verlauf sans acteur — passer le plan courant et l'acteur de session.",
     "Écritures d'un autre navigateur non suivies (registerNachfuehrung.js:18-21) — brancher un déclencheur serveur."
    ],
    "niveau": {
@@ -15301,7 +15301,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "question relayée depuis l'assistant ou le PlanungsPanel",
-    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:703"
+    "beleg": "src/modules/assistent/components/AssistentFrage.jsx:711"
    },
    "schritte": [
     {
@@ -15978,7 +15978,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "le Buchungsstapel est refusé faute de Berater/Mandant/comptes, ou une catégorie n'a pas de compte",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1234"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1235"
    },
    "schritte": [
     {
@@ -16017,7 +16017,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "un coût hors des Abteilungen est saisi par le statistiker (écran statkosten)",
-    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1521"
+    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:1522"
    },
    "schritte": [
     {
@@ -16245,7 +16245,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "suite_hors": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1375) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "trous": [
@@ -19085,7 +19085,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Neues Dokument (Stand neu) eines Mitarbeiters gleichen Typs nach einer Glocke dokument-angefordert/unterlage-angefordert",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:164"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:165"
    },
    "schritte": [
     {
@@ -19349,31 +19349,31 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Geste 'Lehre festhalten' in der Karte Erfahrung (LN-Vorbereitung, Unterkunft, Material).",
-    "beleg": "src/lib/erfahrung/repository.js:133"
+    "beleg": "src/lib/erfahrung/repository.js:137"
    },
    "schritte": [
     {
      "geste": "erfahrung.lehreSchreiben",
      "profil": "teamleiter",
      "ecran": null,
-     "beleg": "src/lib/erfahrung/repository.js:133"
+     "beleg": "src/lib/erfahrung/repository.js:137"
     },
     {
      "geste": "erfahrung.lehreSchliessen",
      "profil": "teamleiter",
      "ecran": null,
-     "beleg": "src/lib/erfahrung/repository.js:182"
+     "beleg": "src/lib/erfahrung/repository.js:186"
     },
     {
      "geste": "erfahrung.lehreWiederoeffnen",
      "profil": "teamleiter",
      "ecran": null,
-     "beleg": "src/lib/erfahrung/repository.js:212"
+     "beleg": "src/lib/erfahrung/repository.js:217"
     }
    ],
    "endSignal": {
     "was": "lehre_geschlossen / lehre_wiedergeoeffnet (Glocke)",
-    "beleg": "src/lib/erfahrung/repository.js:94"
+    "beleg": "src/lib/erfahrung/repository.js:96"
    },
    "weiter": [],
    "suite_hors": [
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:401"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:402"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:318"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:319"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:346"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:347"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
@@ -22311,7 +22311,7 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Genehmigte Abwesenheit trifft eine geplante Schicht der nächsten 14 Tage",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:336"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:337"
    },
    "schritte": [
     {
@@ -22346,19 +22346,19 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Verlaufseintrag arbeitsunfall_gemeldet",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:387"
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:388"
    },
    "schritte": [
     {
      "geste": "verhalten.unfallAnzeigen",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/verhalten/AlarmZwilling.jsx:101",
-     "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397"
+     "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (aucun signal de fin)",
-    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:397",
+    "beleg": "src/modules/zwillingRegler/verhalten/alarmZwilling.js:398",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -22460,18 +22460,18 @@
      "geste": "verwaltung.anforderungSchliessen",
      "profil": "verwaltung",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:40"
+     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:41"
     },
     {
      "geste": "verwaltung.anforderungVerlauf",
      "profil": "verwaltung",
      "ecran": null,
-     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:42"
+     "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:43"
     }
    ],
    "endSignal": {
     "was": "Verlauf anforderung_erfuellt",
-    "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:42"
+    "beleg": "src/modules/zwillingRegler/q2/anforderungErfuellt.js:43"
    },
    "weiter": [],
    "suite_hors": [],
@@ -23874,19 +23874,19 @@
    "ereignis": {
     "art": "datenaenderung",
     "was": "Ein Monat in state:monatsabschluss wird wieder geöffnet (wiedergeoeffnetAm / Verlauf 'geoeffnet') oder steht in der Liste 'alte Regel ausgezahlt'.",
-    "beleg": "src/modules/lohn/lohnAusgleich.js:51"
+    "beleg": "src/modules/lohn/lohnAusgleich.js:55"
    },
    "schritte": [
     {
      "geste": "lohn.ausgleichRechnen",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/lohnAusgleich.js:133"
+     "beleg": "src/modules/lohn/lohnAusgleich.js:137"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier pas : nichts (Rückgabewert, fließt in berechneLohnMonat src/modules/lohn/logic.js:471) (aucun signal de fin)",
-    "beleg": "src/modules/lohn/lohnAusgleich.js:133",
+    "beleg": "src/modules/lohn/lohnAusgleich.js:137",
     "abgeleitet": "écriture du dernier pas"
    },
    "weiter": [],
@@ -23917,7 +23917,7 @@
     {
      "geste": "lohn.azkEinstellungSetzen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:149",
+     "ecran": "src/modules/lohn/components/AzkEinstellungen.jsx:152",
      "beleg": "src/modules/lohn/components/AzkEinstellungen.jsx:60"
     },
     {
@@ -24027,7 +24027,7 @@
      "geste": "lohn.azkVorschlagAnwenden",
      "profil": "system",
      "ecran": "src/modules/lohn/components/AzkMonatsentscheid.jsx:76",
-     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:142"
+     "beleg": "src/modules/lohn/azkMonatsentscheidRegel.js:151"
     },
     {
      "geste": "lohn.azkEntscheiden",
@@ -25459,7 +25459,7 @@
     {
      "art": "frist",
      "was": "fin du mois calendaire (abschliessbarAb = 1er du mois suivant) + points de abschlussPruefung à zéro",
-     "beleg": "src/modules/abschluss/logic.js:623",
+     "beleg": "src/modules/abschluss/logic.js:627",
      "von": "D4.abschluss.monatSchliessen"
     }
    ],
@@ -27903,7 +27903,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Mit Lexoffice abgleichen » — src/modules/kraftstoff/components/LexofficeAbgleich.jsx:58",
-    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:520",
+    "beleg": "src/modules/kraftstoff/lexofficeStatus.js:525",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -27911,7 +27911,7 @@
      "geste": "kraftstoff.lexofficeAbgleichen",
      "profil": "kraftstoff",
      "ecran": "LexofficeAbgleich",
-     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:520"
+     "beleg": "src/modules/kraftstoff/lexofficeStatus.js:525"
     },
     {
      "geste": "kraftstoff.lexofficeFreigeben",
@@ -28495,7 +28495,7 @@
    "titel_de": "Material zurückgeben und Verlust melden (MA)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:596",
+    "was": "klick · « Zur Prüfung senden » — src/modules/material/components/MaterialMaBereich.jsx:597",
     "beleg": "src/modules/material/repository.js:2941",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28535,7 +28535,7 @@
    "titel_de": "QR scannen und mitnehmen (MA)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:584",
+    "was": "klick · « Mitnehmen » — src/modules/material/components/MaterialMaBereich.jsx:585",
     "beleg": "src/modules/material/repository.js:2903",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28571,7 +28571,7 @@
    "titel_de": "Übergabe beantworten (MA)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:348",
+    "was": "klick · « Alles annehmen » — src/modules/material/components/MaterialMaBereich.jsx:349",
     "beleg": "src/modules/material/repository.js:2925",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -28609,7 +28609,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/material/mieteGesten.js:77",
-    "beleg": "src/modules/material/repository.js:3370",
+    "beleg": "src/modules/material/repository.js:3371",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -28617,30 +28617,30 @@
      "geste": "material.mieteSpeichern",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3370"
+     "beleg": "src/modules/material/repository.js:3371"
     },
     {
      "geste": "material.mieteRueckgabeBestaetigen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3432"
+     "beleg": "src/modules/material/repository.js:3433"
     },
     {
      "geste": "material.mieteArchivieren",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3499"
+     "beleg": "src/modules/material/repository.js:3500"
     },
     {
      "geste": "material.mieteWiederherstellen",
      "profil": "material",
      "ecran": "MaterialMiete",
-     "beleg": "src/modules/material/repository.js:3519"
+     "beleg": "src/modules/material/repository.js:3520"
     }
    ],
    "endSignal": {
     "was": "verlauf material_miete_wiederhergestellt",
-    "beleg": "src/modules/material/repository.js:3531",
+    "beleg": "src/modules/material/repository.js:3532",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -28913,7 +28913,7 @@
    "titel_de": "Verlust und Schaden buchen (Lager)",
    "ereignis": {
     "art": "eingabe",
-    "was": "klick · « Ablehnen » — src/modules/material/components/VerlustMelden.jsx:146",
+    "was": "klick · « Ablehnen » — src/modules/material/components/VerlustMelden.jsx:149",
     "beleg": "src/modules/material/repository.js:2963",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
@@ -30305,7 +30305,7 @@
    "ereignis": {
     "art": "signal",
     "was": "geste:verwaltung.mitarbeiterEntfernt — src/modules/stammdaten/StammdatenSchirm.jsx:528",
-    "beleg": "src/modules/unterkunft/repository.js:910",
+    "beleg": "src/modules/unterkunft/repository.js:921",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30313,12 +30313,12 @@
      "geste": "unterkunft.mitarbeiterEntfernt",
      "profil": "verwaltung",
      "ecran": "StammdatenSchirm",
-     "beleg": "src/modules/unterkunft/repository.js:910"
+     "beleg": "src/modules/unterkunft/repository.js:921"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:941",
+    "beleg": "src/modules/unterkunft/repository.js:952",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -30353,25 +30353,25 @@
      "geste": "unterkunft.belegen",
      "profil": "unterkunft",
      "ecran": "UnterkunftHaeuser",
-     "beleg": "src/modules/unterkunft/repository.js:343"
+     "beleg": "src/modules/unterkunft/repository.js:353"
     },
     {
      "geste": "unterkunft.belegungAendern",
      "profil": "unterkunft",
      "ecran": "UnterkunftHaeuser",
-     "beleg": "src/modules/unterkunft/repository.js:510"
+     "beleg": "src/modules/unterkunft/repository.js:521"
     },
     {
      "geste": "unterkunft.nachfassBestaetigen",
      "profil": "unterkunft",
      "ecran": "UnterkunftUebersicht",
-     "beleg": "src/modules/unterkunft/repository.js:863"
+     "beleg": "src/modules/unterkunft/repository.js:874"
     },
     {
      "geste": "unterkunft.freigeben",
      "profil": "unterkunft",
      "ecran": "UnterkunftHaeuser",
-     "beleg": "src/modules/unterkunft/repository.js:740"
+     "beleg": "src/modules/unterkunft/repository.js:751"
     },
     {
      "geste": "befehle.unterkunftZuordnen",
@@ -30382,7 +30382,7 @@
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:772",
+    "beleg": "src/modules/unterkunft/repository.js:783",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -30425,7 +30425,7 @@
    "ereignis": {
     "art": "system",
     "was": "start — src/legacy/App.jsx:1477",
-    "beleg": "src/modules/unterkunft/repository.js:972",
+    "beleg": "src/modules/unterkunft/repository.js:983",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30433,12 +30433,12 @@
      "geste": "unterkunft.demoSeeden",
      "profil": "system",
      "ecran": "App",
-     "beleg": "src/modules/unterkunft/repository.js:972"
+     "beleg": "src/modules/unterkunft/repository.js:983"
     }
    ],
    "endSignal": {
     "was": "écriture du dernier geste : kv:state:unterkunft (deux maisons de démonstration) (aucun signal hors écran)",
-    "beleg": "src/modules/unterkunft/repository.js:975",
+    "beleg": "src/modules/unterkunft/repository.js:986",
     "abgeleitet": "écriture du dernier geste"
    },
    "weiter": [],
@@ -30459,7 +30459,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Speichern » — src/modules/unterkunft/components/UnterkunftVertraege.jsx:256",
-    "beleg": "src/modules/unterkunft/repository.js:1993",
+    "beleg": "src/modules/unterkunft/repository.js:2005",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30467,18 +30467,18 @@
      "geste": "unterkunft.unterkunftRegeln.setzen",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege",
-     "beleg": "src/modules/unterkunft/repository.js:1993"
+     "beleg": "src/modules/unterkunft/repository.js:2005"
     },
     {
      "geste": "unterkunft.parameterSetzen",
      "profil": "unterkunft",
      "ecran": "UnterkunftParameterEditor / UnterkunftEntscheidung",
-     "beleg": "src/modules/unterkunft/repository.js:2404"
+     "beleg": "src/modules/unterkunft/repository.js:2416"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:2475",
+    "beleg": "src/modules/unterkunft/repository.js:2487",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -30499,7 +30499,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Kandidat eintragen » — src/modules/unterkunft/components/UnterkunftEntscheidung.jsx:1246",
-    "beleg": "src/modules/unterkunft/repository.js:2099",
+    "beleg": "src/modules/unterkunft/repository.js:2111",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30507,36 +30507,36 @@
      "geste": "unterkunft.kandidatHinzufuegen",
      "profil": "unterkunft",
      "ecran": "UnterkunftEntscheidung",
-     "beleg": "src/modules/unterkunft/repository.js:2099"
+     "beleg": "src/modules/unterkunft/repository.js:2111"
     },
     {
      "geste": "unterkunft.entscheidungFesthalten",
      "profil": "unterkunft",
      "ecran": "UnterkunftEntscheidung",
-     "beleg": "src/modules/unterkunft/repository.js:2221"
+     "beleg": "src/modules/unterkunft/repository.js:2233"
     },
     {
      "geste": "unterkunft.schrittSetzen",
      "profil": "unterkunft",
      "ecran": "UnterkunftEntscheidung",
-     "beleg": "src/modules/unterkunft/repository.js:2197"
+     "beleg": "src/modules/unterkunft/repository.js:2209"
     },
     {
      "geste": "unterkunft.unterkunftZuordnung.anlegen",
      "profil": "unterkunft",
      "ecran": "UnterkunftEntscheidung",
-     "beleg": "src/modules/unterkunft/repository.js:1289"
+     "beleg": "src/modules/unterkunft/repository.js:1301"
     },
     {
      "geste": "unterkunft.rueckblickSetzen",
      "profil": "unterkunft",
      "ecran": "UnterkunftEntscheidung",
-     "beleg": "src/modules/unterkunft/repository.js:2170"
+     "beleg": "src/modules/unterkunft/repository.js:2182"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:2185",
+    "beleg": "src/modules/unterkunft/repository.js:2197",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -30670,7 +30670,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « ▶ Übernehmen » — src/modules/unterkunft/components/UkProbleme.jsx:41",
-    "beleg": "src/modules/unterkunft/repository.js:2654",
+    "beleg": "src/modules/unterkunft/repository.js:2666",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30678,18 +30678,18 @@
      "geste": "unterkunft.problemUebernehmen",
      "profil": "unterkunft",
      "ecran": "UkProbleme",
-     "beleg": "src/modules/unterkunft/repository.js:2654"
+     "beleg": "src/modules/unterkunft/repository.js:2666"
     },
     {
      "geste": "unterkunft.problemErledigen",
      "profil": "unterkunft",
      "ecran": "UkProbleme",
-     "beleg": "src/modules/unterkunft/repository.js:2673"
+     "beleg": "src/modules/unterkunft/repository.js:2685"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:2683",
+    "beleg": "src/modules/unterkunft/repository.js:2695",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [],
@@ -30712,7 +30712,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Melden » — src/modules/ma-profil/ProfilMaquette.jsx:415",
-    "beleg": "src/modules/unterkunft/repository.js:2573",
+    "beleg": "src/modules/unterkunft/repository.js:2585",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30720,12 +30720,12 @@
      "geste": "unterkunft.problemMelden",
      "profil": "mitarbeiter",
      "ecran": "ProfilMaquette / MaUnterkunftPanel",
-     "beleg": "src/modules/unterkunft/repository.js:2573"
+     "beleg": "src/modules/unterkunft/repository.js:2585"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:2584",
+    "beleg": "src/modules/unterkunft/repository.js:2596",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -30762,54 +30762,54 @@
      "geste": "unterkunft.unterkunftVertrag.anlegen",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege",
-     "beleg": "src/modules/unterkunft/repository.js:1512"
+     "beleg": "src/modules/unterkunft/repository.js:1524"
     },
     {
      "geste": "unterkunft.planErzeugen",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege",
-     "beleg": "src/modules/unterkunft/repository.js:1778"
+     "beleg": "src/modules/unterkunft/repository.js:1790"
     },
     {
      "geste": "unterkunft.erfassen",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege / UnterkunftHaeuser",
-     "beleg": "src/modules/unterkunft/repository.js:1809"
+     "beleg": "src/modules/unterkunft/repository.js:1821"
     },
     {
      "geste": "unterkunft.klaerung",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege",
-     "beleg": "src/modules/unterkunft/repository.js:1876"
+     "beleg": "src/modules/unterkunft/repository.js:1888"
     },
     {
      "geste": "unterkunft.korrigieren",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege",
-     "beleg": "src/modules/unterkunft/repository.js:1906"
+     "beleg": "src/modules/unterkunft/repository.js:1918"
     },
     {
      "geste": "unterkunft.unterkunftZahlung.loeschen",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege",
-     "beleg": "src/modules/unterkunft/repository.js:1959"
+     "beleg": "src/modules/unterkunft/repository.js:1971"
     },
     {
      "geste": "unterkunft.unterkunftVertrag.aendern",
      "profil": "unterkunft",
      "ecran": "(aucun écran)",
-     "beleg": "src/modules/unterkunft/repository.js:1553"
+     "beleg": "src/modules/unterkunft/repository.js:1565"
     },
     {
      "geste": "unterkunft.unterkunftVertrag.beenden",
      "profil": "unterkunft",
      "ecran": "UnterkunftVertraege",
-     "beleg": "src/modules/unterkunft/repository.js:1621"
+     "beleg": "src/modules/unterkunft/repository.js:1633"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:1667",
+    "beleg": "src/modules/unterkunft/repository.js:1679",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -30911,7 +30911,7 @@
    ],
    "endSignal": {
     "was": "glocke unterkunft_entscheidung (via entscheidungFesthalten)",
-    "beleg": "src/modules/unterkunft/repository.js:1026",
+    "beleg": "src/modules/unterkunft/repository.js:1037",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -30932,7 +30932,7 @@
    "ereignis": {
     "art": "eingabe",
     "was": "klick · « Anlegen » — src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:74",
-    "beleg": "src/modules/unterkunft/repository.js:1289",
+    "beleg": "src/modules/unterkunft/repository.js:1301",
     "abgeleitet": "premier geste (déclencheur, écran)"
    },
    "schritte": [
@@ -30940,30 +30940,30 @@
      "geste": "unterkunft.unterkunftZuordnung.anlegen",
      "profil": "unterkunft",
      "ecran": "UnterkunftZuordnungen",
-     "beleg": "src/modules/unterkunft/repository.js:1289"
+     "beleg": "src/modules/unterkunft/repository.js:1301"
     },
     {
      "geste": "unterkunft.unterkunftZuordnung.aendern",
      "profil": "unterkunft",
      "ecran": "UnterkunftZuordnungen",
-     "beleg": "src/modules/unterkunft/repository.js:1343"
+     "beleg": "src/modules/unterkunft/repository.js:1355"
     },
     {
      "geste": "unterkunft.unterkunftZuordnung.beenden",
      "profil": "unterkunft",
      "ecran": "UnterkunftZuordnungen",
-     "beleg": "src/modules/unterkunft/repository.js:1372"
+     "beleg": "src/modules/unterkunft/repository.js:1384"
     },
     {
      "geste": "unterkunft.unterkunftZuordnung.wiederOeffnen",
      "profil": "unterkunft",
      "ecran": "UnterkunftZuordnungen",
-     "beleg": "src/modules/unterkunft/repository.js:1460"
+     "beleg": "src/modules/unterkunft/repository.js:1472"
     }
    ],
    "endSignal": {
     "was": "verlauf logEreignis",
-    "beleg": "src/modules/unterkunft/repository.js:1480",
+    "beleg": "src/modules/unterkunft/repository.js:1492",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [

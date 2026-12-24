@@ -8,10 +8,10 @@
 //  date, le nombre de pièces en lecture — jamais un identifiant. En « fehler » sans voucher : « Angaben korrigieren ».
 //  Ces valeurs ne nourrissent QUE le payload Lexoffice. Le serveur juge droit et valeurs (42501 / 22023 / 55000).
 // ============================================================
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { lexofficeAnzeige, lexofficeKarte, lexofficeZeilenLaden, darfFreigeben, freigabeText, lexofficeFreigeben,
-  lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
+  lexofficeBearbeiten, lexofficeErneutFreigeben, erneutFreigebbar, wiederBereitMoeglich, lexofficeWiederBereit, vorgaben, aenderungFuer, bearbeitbar, bezeichnungFehler, betragFehler,
   betragLesen, lexofficeFrischAn, lexofficeAbonnieren, lexofficeVeraltet, lexofficeSignatur, lexofficeGesehen, lexofficeUnterwegs,
   LEXOFFICE_FRISCH_MS } from "../lexofficeStatus.js";   // M10-L 06.12 (B2 T2) : clé kraftstoff:lexoffice_status_frisch_1206
 import { lexofficeVersandAn, lexofficeVersandAnzeige, lexofficeVersandOffen, lexofficeVersandAuffrischen, lexofficeVersandBeobachten,
@@ -112,7 +112,16 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     }
     if (frage !== z.i) oeffnenRoh(z.i);         // sinon le formulaire, ou celui qui était ouvert, tel quel
   };
-  const tun = async (z, vs = null) => {
+  // 24.12 : un seul envoi à la fois. Le verrou tombe au premier clic, avant tout « await » : trois clics rapides demandaient trois fois au serveur
+  // (il n'en gardait qu'un) et le dernier disait « Schon an Lexoffice freigegeben » à la personne qui venait elle-même de libérer.
+  const laeuft = useRef(false);
+  const allein = async (fn) => {
+    if (laeuft.current) return;
+    laeuft.current = true; setBusy(true);
+    try { await fn(); } finally { laeuft.current = false; setBusy(false); }
+  };
+  const tun = (z, vs = null) => allein(() => tunRoh(z, vs));
+  const tunRoh = async (z, vs) => {
     const w = vs ? vs.felder : felder || vorgaben(z, name);
     const mitFeldern = bearbeitbar(z);   // N4 : un voucher existe (ou cause passagère) → ni Bezeichnung ni Betrag
     const fehler = mitFeldern ? (bezeichnungFehler(w.bezeichnung) || betragFehler(w.betrag)) : null;
@@ -125,7 +134,10 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     setBusy(true); if (vs) setAblehnung(null);   // 24.12 : le refus écrit dans la feuille tient jusqu'à cet essai-ci
     const doch = schonDa && !streng && schonDaOffen(z);   // M3 08.12 schon-da : « Doch senden » (AUS : false ; streng : jamais)
     try {
-      const aend = vs ? vs.aend : mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null };
+      const aend = { ...(vs ? vs.aend : mitFeldern ? aenderungFuer(z, name, w) : { bezeichnung: null, betrag: null }) };
+      // 24.12 : « gesendet wird genau, was hier steht » — le nom proposé part aussi quand personne ne l'a touché. Hier le serveur le
+      // recherchait seul au moment de l'envoi ; sans réponse il abandonnait (« daten:name_fehlt »), avec une autre fiche il en prenait un autre.
+      if (mitFeldern && aend.bezeichnung == null && !z.bezeichnung && (z.status === "wartet_freigabe" || erneutFreigebbar(z))) aend.bezeichnung = String(w.bezeichnung).trim();
       // M3 08.12 streng (AUS : rien) : AVANT la Freigabe, Lexoffice est interrogé ; trouvé ou injoignable → REFUS, rien ne part
       if (streng && !doch && strengPruefungNoetig(z)) {
         setAblehnung(null);
@@ -156,8 +168,7 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
     } finally { setBusy(false); }
   };
   // M3 08.12 schon-da : « Als erledigt markieren » — rien ne part, la ligne passe au vert
-  const erledigen = async (z) => {
-    setBusy(true);
+  const erledigen = (z) => allein(async () => {
     try {
       await lexofficeErledigt(belegId, z.teil_id || null);
       setKarte(lexofficeKarte());
@@ -166,8 +177,19 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       if (toast) toast("✓ " + tt("Als erledigt markiert — bereits in Lexoffice"));
     } catch (e) {
       if (toast) toast(tt("Nicht möglich") + " — " + String((e && e.message) || ""));
-    } finally { setBusy(false); }
-  };
+    }
+  });
+  // 24.12 (20261224013600) : abandonné pendant le contrôle → de nouveau « Wartet auf Freigabe » ; rien ne part, la Freigabe reste un second clic
+  const bereitMachen = (z) => allein(async () => {
+    try {
+      await lexofficeWiederBereit(belegId, z.teil_id || null);
+      setKarte(lexofficeKarte());
+      if (frisch) lexofficeVeraltet().catch(() => {});
+      if (toast) toast("✓ " + tt("Wieder bereit — nichts wurde gesendet"));
+    } catch (e) {
+      if (toast) toast(tt("Nicht möglich") + " — " + tt(String((e && e.message) || "")));
+    }
+  });
   const teile = zeilen.map((z, i) => {
     if (nurTeil !== undefined && (z.teil_id || null) !== nurTeil) return null;   // M3 12.12 kraftstoff:lexoffice_tab_1212 : une seule unité (hier : jamais passé)
     const a = schonDa ? lexofficeSchonDaAnzeige(z, versand ? lexofficeVersandAnzeige : lexofficeAnzeige) : versand ? lexofficeVersandAnzeige(z) : lexofficeAnzeige(z);
@@ -201,6 +223,8 @@ export default function LexofficeStatus({ belegId, name = "", drole = null, schr
       {abgelehnt && <>{" "}<span className="kf-chip rot" role="alert" data-anker="kraftstoff.lexoffice-streng-abgelehnt" style={GRUND}>{vor + tt(abgelehnt)}</span></>}
       {erledigbar && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-erledigt" disabled={busy}
         aria-label={vor ? vor + tt("Als erledigt markieren") : undefined} onClick={() => erledigen(z)}>✓ {tt("Als erledigt markieren")}</button></>}
+      {darfRolle && wiederBereitMoeglich(z) && frage !== i && <>{" "}<button className="btn-ghost sm no-print" data-anker="kraftstoff.lexoffice-wieder-bereit" disabled={busy}
+        aria-label={vor ? vor + tt("Wieder bereit machen") : undefined} onClick={() => bereitMachen(z)}>{tt("Wieder bereit machen")}</button></>}
     </>);
     return (<Fragment key={i}>
       {mehrere ? <>{" "}<span data-teil={i + 1} style={GRUPPE}>{kern}</span></> : kern}

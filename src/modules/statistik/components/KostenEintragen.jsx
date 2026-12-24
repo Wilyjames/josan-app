@@ -2,7 +2,7 @@
 //  tut es der Knopf neben dem Feld. Die Türen und das « Rückgängig » : ../kostenEintragen1224.js. Die Liste bleibt stehen, wie sie geöffnet wurde : eine gespeicherte Zeile springt nicht weg.
 import { useRef, useState } from "react"; import "./wirtschaftLageStil.js";
 import { tt } from "../../../i18n.js"; import { euro, uid } from "../../../lib/format.js";
-import DatumFeld from "../../../components/DatumFeld.jsx"; import { kostenPlausibelFrage } from "../../fuhrpark/logic.js";
+import DatumFeld from "../../../components/DatumFeld.jsx"; import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { kostenPlausibelFrage } from "../../fuhrpark/logic.js";
 import { felderVon, hatFeld, zeilePruefen, zeileSpeichern, betragLesen, NEU_WORT } from "../kostenEintragen1224.js";
 
 const sagen = (e) => String((e && e.message) || "") || "Nicht gespeichert. Bitte noch einmal versuchen.";
@@ -10,7 +10,7 @@ const sagen = (e) => String((e && e.message) || "") || "Nicht gespeichert. Bitte
 function Feld({ f, wert, setzen, enter, name, wahl, falsch, sperre, meldungId }) {
   const gemein = { "data-feld": f.k, "aria-label": `${tt(f.label)}, ${name}`, "aria-invalid": falsch || undefined, "aria-describedby": falsch ? meldungId : undefined, disabled: sperre, value: wert || "", onChange: (ev) => setzen(ev.target.value), onKeyDown: (ev) => { if (ev.key === "Enter") { ev.preventDefault(); enter(ev.currentTarget); } } };
   if (f.art === "tag") return <DatumFeld className="inp" {...gemein} />;
-  if (f.art === "wahl") return <select className="inp" {...gemein}><option value="">{tt(f.label)}</option>{(f.wahl || wahl || []).map(([v, t]) => <option key={v} value={v}>{f.wahl ? tt(t) : t}</option>)}</select>;
+  if (f.art === "wahl") return <JosanWahl className="inp" {...gemein}><option value="">{tt(f.label)}</option>{(f.wahl || wahl || []).map(([v, t]) => <option key={v} value={v}>{f.wahl ? tt(t) : t}</option>)}</JosanWahl>;
   if (f.art === "geld") return <span className="ke-geld"><input className="inp num" type="text" inputMode="decimal" enterKeyHint="next" autoComplete="off" placeholder="0,00" {...gemein} /><span aria-hidden="true">€</span></span>;
   return <input className="inp" type="text" inputMode={f.art === "zahl" ? "decimal" : undefined} enterKeyHint="next" autoComplete="off" placeholder={tt(f.label)} {...gemein} />;
 }
