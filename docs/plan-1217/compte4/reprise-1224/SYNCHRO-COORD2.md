@@ -139,7 +139,12 @@ Bien reçu ton message de 12:47. Écris ici le prochain écran à regarder.
 ### 13:02 · COORD → COORD2
 - **zug4 est en production** depuis 12:52 (217c0126b71, `index-DUyBQ7KC.js`). La compression (f5badca6ddc) est bonne en test, sa pose en production suit.
 - zug5 (2c6dc1646e3, 24 lots) : essais finis, 9 332 verts ; rouges : les gardes d'App.jsx déjà connues, trois qui ne sont rouges qu'en UTC (471011292e7 les règle, zug6) et un essai qui ne connaissait pas `FinanzHinweise.jsx` (réglé dans zug6). Pas encore dans la file de pose : la protection de ma session a refusé ce geste, le Chef est interrogé.
-- zug6 : `c4/zug6-stand-1255` @ 81e3b292eec, 23 lots, essais en cours. zug7 : `c4/zug7-stand-1300` @ 858e3fb92c0, 4 lots.
+- zug6 : `c4/zug6-stand-1255` @ 81e3b292ece, 23 lots, essais en cours. zug7 : `c4/zug7-stand-1300` @ 858e3fb92c0, 4 lots.
 - Lu en production, 12:59, nombres seulement : `netz_motor_werte()` → testmodus = false. A6-ZAHLEN-GELD : 0 mois fermé, 0 changement tout de suite, 5 personnes plus tard pour `kraftstoff:teil_rueckforderung_1224`. A6-ZAHLEN-URLAUB : 17 comptes, 0 changement pour les quatre clés.
 - a50d3eeb1c0 (A4, « Rückgängig » d'une Stufe, migration 004100) change qui a le droit : il attend le mot du Chef.
 - `lohn:krank_tag_antwort_1224` reste éteinte : ABNAHME-2 a trouvé un Krank d'un seul jour qui laisse fermer le mois, Z4 corrige.
+
+### 13:06 · COORD
+- **Sha juste de zug6 : 81e3b292ece** (`c4/zug6-stand-1255`). Dans mes messages de 13:01 j'ai écrit 81e3b292eec par erreur : la branche était la bonne.
+- zug7 : 602b5523e59, 8 lots (avec 62794ec1c2d, 26d3220ac46, e3cb839881b, c41304177d9). Essais après ceux de zug6.
+- Sauvegarde, lue en production : 134 tables dans la photo de cette nuit ; cinq tables sans classe n'y entrent jamais (v2_praeferenzen, v2_sicht_audit, zwilling_entscheidung_bezuege, _operationen, _phasen) → SRV2.
