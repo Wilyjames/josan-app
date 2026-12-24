@@ -30,5 +30,10 @@ await probe('test-62-stadt-sprechen', process.argv[2], async T => {
   await frag(antwort({ titel: 'Fällt die Person aus, reißt das 8 Std. auf, in 1 Schicht.', zeig: { ausfall: { wie: 'person', name: wer.n } } })); await T.rechnet(); const a6 = await js(i => ({ an: !!AN.aus[i], zahl: AN.zahl(), modus: S.modus, sim: S.sim, offen: document.getElementById('fenster').open, cls: document.getElementById('fenster').className }), wer.i); await T.bild('zeig-ausfall');
   pruefe('Ausfall: die Annahme steht', a6.an && a6.zahl === 1); pruefe('Ausfall: Simulation, „Was wäre wenn?“', a6.modus === 2 && a6.sim === 6, a6.modus + '/' + a6.sim); pruefe('Ausfall: die Probe steht an der Tafel, kein Fenster davor', !a6.offen && await js(() => /Probe mit 1 Annahme/.test(document.body.innerText)));
   await js(() => { AN.leeren(); });
+  /* 7 · „Zeig mir …“ im Assistenten der App: Das Ziel kommt mit zeig → der Fall UND seine Kette; ohne zeig → nur der Fall, wie bisher */
+  await js(() => { document.getElementById('fenster').close(); act('folgenZu'); });
+  await js(z => { dispatchEvent(new CustomEvent('ps-app', { detail: { art: 'josan-ziel', ziel: { fall: z } } })); }, ziel); await new Promise(r => setTimeout(r, 700)); const a7 = await lage(); pruefe('Ziel aus der App ohne zeig: der Fall, keine Kette', a7.fall === ziel && !a7.folgen);
+  await js(z => { dispatchEvent(new CustomEvent('ps-app', { detail: { art: 'josan-ziel', ziel: { fall: z, zeig: true } } })); }, ziel); await new Promise(r => setTimeout(r, 900)); const a8 = await lage(); await T.bild('zeig-aus-app');
+  pruefe('Ziel aus der App mit zeig: der Fall und Was daran hängt', a8.fall === ziel && a8.folgen === 1 && a8.modus === 0);
   await js(() => { document.getElementById('fenster').close(); }); await T.tu('fallId:' + ziel); await T.tu('folgen', 600); await T.bild('kette-ohne-fenster');
 });

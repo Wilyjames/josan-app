@@ -28,6 +28,8 @@ const SPRICH = (() => {
     const st = typeof JOSANHIER !== 'undefined' ? JOSANHIER.stand : null, a = st && st.stand === 'da' ? st.a : null; if (!a || !a.zeig || d.nr === NR) return;
     NR = d.nr; LETZT = a; const tun = () => { if (zeig(a.zeig) && $('fenster').open) $('fenster').classList.add('josanrand'); }; if (window.FERTIG) tun(); else setTimeout(tun, 400);
   });
+  /* „Zeig mir …“ im Assistenten der App gesagt: Die App öffnet die Stadt mit dem Ziel { fall, zeig: true }. josan.js (steht davor) wählt den Fall; hier leuchtet dazu die Kette dessen, was daran hängt. Ohne `zeig`: wie bisher. */
+  addEventListener('ps-app', e => { const d = e.detail, z = d && d.art === 'josan-ziel' && d.ziel; if (!z || z.zeig !== true || typeof z.fall !== 'string') return; setTimeout(() => fall(z.fall), window.FERTIG ? 0 : 450); });
   return { zeig, get letzt() { return LETZT; } };
 })();
 window.SPRICH = SPRICH;   /* für die Prüfung von außen */
