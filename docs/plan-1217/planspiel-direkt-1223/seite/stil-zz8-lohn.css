@@ -5,3 +5,4 @@
 .lohnl{margin:0;padding:0;list-style:none}.lohnl li{display:flex;align-items:center;justify-content:space-between;gap:var(--a3);min-height:44px;padding:6px 0;border-top:1px solid var(--haar)}.lohnl li small{display:block;color:var(--txt3)}.lohnl li b{flex:none;font-variant-numeric:tabular-nums}
 .lohnl .mini{padding-left:0}
 @media(max-width:740px){.lohnl .mini{min-height:44px;margin:-10px 0}}
+.qmws .zeile{scroll-margin:8px 0 100px}
