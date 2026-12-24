@@ -62,3 +62,6 @@ html.ruhe #fenster .rgr{margin:var(--a4) 0 0;font-size:13px;line-height:18px;fon
 html.ruhe #welt>#umland{display:block}html.ruhe #welt:before{content:none}
 html.ruhe #rahmen #szene:before{background:linear-gradient(#07131ecc 0,#07131e00 14%,#07131e00 88%,#07131ecc 100%)}
 }
+/* 24.12. (gesehen von CSS-BUERO bei 768) : während des Lesens stand « 61 fehlen noch » ohne Abstand an der Uhrzeit */
+@media(max-width:950px){html.ruhe #rahmen #zband.direkt .zb2z .dz2>span+span{margin-inline-start:7px}}
+@media(max-width:740px){html.ruhe #rahmen #zband.direkt .zb2z .dz2.dzk>span+span{margin-inline-start:0}}
