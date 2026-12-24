@@ -1,0 +1,36 @@
+400 {"message":"Failed to run sql query: ERROR:  P0001: SICHT (erreur voulue, tout est annulé)
+version bb8a834bbbae4d43af9a00ab3ae300d7
+== geschaeftsfuehrung
+tout	235.9/147.4/148.6/152.0/
+tables	82.9/81.3/
+clés	66.6/66.1/
+  table	11.1	notification_quittungen	zu
+  table	342.5	kraftstoff_kv_eintraege	offen	(l'app ne la demande pas)
+  table	1225.8	chat_kv_nachrichten	offen	(l'app ne la demande pas)
+  table	38.4	antraege_kv_eintraege	offen	(l'app ne la demande pas)
+  table	698.6	app_state	teil	(l'app ne la demande pas)
+  table	606.9	app_state_signal	offen	(l'app ne la demande pas)
+  table	0.8	baustellen_kv_hinweise	leer	(l'app ne la demande pas)
+  table	7.6	ln_kv_nachweise	offen	(l'app ne la demande pas)
+== einsatzleiter
+tout	579.5/521.7/524.1/528.0/
+tables	89.0/89.2/
+clés	436.5/440.4/
+  table	19.3	notification_quittungen	teil
+  table	421.0	kraftstoff_kv_eintraege	teil	(l'app ne la demande pas)
+  table	1229.9	chat_kv_nachrichten	teil	(l'app ne la demande pas)
+  table	33.2	antraege_kv_eintraege	zu	(l'app ne la demande pas)
+  table	743.6	app_state	teil	(l'app ne la demande pas)
+  table	701.2	app_state_signal	teil	(l'app ne la demande pas)
+  table	0.5	baustellen_kv_hinweise	leer	(l'app ne la demande pas)
+  table	5.8	ln_kv_nachweise	offen	(l'app ne la demande pas)
+  clé	24.9	app:stammdaten	teil
+  clé	47.0	state:antraege	teil
+  clé	8.5	state:dispoprofiles	teil
+  clé	167.4	state:fuelreq	teil
+  clé	36.3	state:personalakte	teil
+  clé	15.1	state:verwaltung	teil
+  clé	77.8	state:zeitbefunde	teil
+
+CONTEXT:  PL/pgSQL function inline_code_block line 26 at RAISE
+"}

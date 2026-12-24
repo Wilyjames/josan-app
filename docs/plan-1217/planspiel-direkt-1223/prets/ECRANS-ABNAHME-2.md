@@ -25,7 +25,7 @@ Profils : Geschäftsführung et Verwaltung à 1440 et 390 ; Administrator à 144
 ## Vu et non vu
 - Vu, clé allumée, c56894a326d, sans `css:info_unten_1223`, `seite:ein_block_1224` ni `planung:kasten_fluss_1121` : Stammdaten à 1440 et 390. Images : Verwaltung aux deux largeurs. Relevés : Geschäftsführung, Administrator, Einsatzleitung.
 - « Ausgefüllte Liste einlesen » n'existait pas le 22.12. : elle n'a pas de place d'avant, elle reste en bas, fermée.
-- `neu-unten-1221.test.jsx` (« App.jsx non touché ») est rouge sur la production 5377c162bdf sans mon lot : pas causé ici.
+- `neu-unten-1221.test.jsx` : vert, corrigé dans 89c0741092a (mêmes lignes que 534ebbaf9db).
 - Non fait : tablette ; écriture dans ces écrans ; clic sur Löschen, Deaktivieren, Passwort zurücksetzen.
-- `ein-block-1224.test.jsx` (Chromium) ne démarre pas sur ce banc.
+- `ein-block-1224.test.jsx` : vert avec /opt/pw-browsers/chromium.
 - Un relevé avait laissé croire que « Baustellen-Postfach » ne s'ouvrait plus depuis le Datencenter : faux, la page s'ouvre en 0,3 s, le script lisait trop tôt.
