@@ -40,7 +40,7 @@ describe("L7 · KoordinationWaechter et l'escalade serveur", () => {
     expect(QUELLE).toContain('import { eskalationServerFuehrt, eskalationServerFuehrtEcht } from "../eskalationServer.js";');
     const effekt = QUELLE.slice(QUELLE.indexOf("if (!ko.gelesen) return;\n    const serverSchalter = eskalationServerFuehrt();"));
     expect(effekt.length).toBeGreaterThan(0);
-    const garde = effekt.indexOf("if (serverSchalter && await eskalationServerFuehrtEcht()) { zuletzt.current = null; return; }");
+    const garde = effekt.indexOf("if (serverSchalter && await eskalationServerFuehrtEcht()) return;");
     expect(garde).toBeGreaterThan(-1);
     expect(garde).toBeLessThan(effekt.indexOf("notificationsRepository.sendeAlle(notifs)"));
     expect(garde).toBeLessThan(effekt.indexOf("notificationsRepository.raeumeAuf({ praefix: AUFGABE_ESKALATION_PRAEFIX"));
