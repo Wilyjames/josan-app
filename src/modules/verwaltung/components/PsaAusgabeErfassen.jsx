@@ -27,13 +27,13 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
   const rufRef = useRef(null);
   const erfasstRef = useRef(null);   // M3 relecture (30.11) : la saisie d'une remise DÉJÀ enregistrée dont la sortie de stock a échoué — le nouvel essai la rejoue telle quelle (même article, même Menge), jamais le formulaire modifié entre-temps (hier : le formulaire courant)
   const stornoAktiv = storno === null ? psaStornoAn() : storno === true; const bestandWacheAuto = useSchreibWache("verwaltung", "psaArtikelSpeichern"); const bestandWacheFehler = bestandWache === undefined ? bestandWacheAuto : bestandWache;   // M9 (30.11) : la MÊME garde que l'édition du Bestand (PsaKleidungTab)
-  const [laeuft, setLaeuft] = useState(null); const [hinweis, setHinweis] = useState(""); const buchenRuf = buchen || ((a) => verwaltungRepository.psaArtikelAusgabeBuchen(a));   // M9 (30.11) : la remise en cours de storno ; l'avertissement de stock
+  const [takt, setTakt] = useState(0), [leseWeg, setLeseWeg] = useState(""); const [laeuft, setLaeuft] = useState(null); const [hinweis, setHinweis] = useState(""); const buchenRuf = buchen || ((a) => verwaltungRepository.psaArtikelAusgabeBuchen(a));   // M9 (30.11) : la remise en cours de storno ; l'avertissement de stock
   useEffect(() => {
     if (!offen || start) return undefined;
     let weg = false;
-    lesen().then((z) => { if (!weg) setZeilen(z); }, (e) => { if (!weg) setFehler(ausgabeLeseText(e)); });
+    lesen().then((z) => { if (!weg) { setZeilen(z); setLeseWeg(""); } }, (e) => { if (!weg) setLeseWeg(ausgabeLeseText(e)); });   // MA-1 24.12 : der Lesefehler für sich, mit « Erneut laden »
     return () => { weg = true; };
-  }, [offen, start, lesen]);
+  }, [offen, start, lesen, takt]);
   const namen = useMemo(() => new Map((mitarbeiter || []).filter((m) => m && m.id).map((m) => [maKennung(m.id), clean(m.name) || m.id])), [mitarbeiter]);
   if (!offen) return null;
   const artikelListe = (artikel || []).filter((a) => a && a.id && !a.deletedAt);
@@ -91,7 +91,7 @@ export default function PsaAusgabeErfassen({ mitarbeiter = [], artikel = [], toa
       </div>
       <div className="sec-b">
         {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
-        {fehler && <div className="hint orange" role="status" data-stand="fehler">{fehler}</div>}
+        {leseWeg && <div className="hint orange" role="status" data-stand="lesefehler">{tt(leseWeg)}{" "}<button type="button" className="btn-ghost sm" onClick={() => setTakt((n) => n + 1)}>{tt("Erneut laden")}</button></div>}{fehler && <div className="hint orange" role="status" data-stand="fehler">{fehler}</div>}
         {hinweis && <div className="hint orange" role="status" data-stand="bestand">⚠ {hinweis}</div>}{/* M9 (30.11) : le stock n'a pas suffi — la remise est enregistrée quand même */}
         {schreibt && form && (   /* M9 (30.11) : formulaire seulement avec psa.write (hier : form seul) */
           <div className="kf-item blau" style={{ margin: "10px 0" }}>

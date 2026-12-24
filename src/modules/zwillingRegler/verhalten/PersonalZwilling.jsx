@@ -10,7 +10,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { heuteIso, dayDate, isoDay, revDate } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
-import { sGet } from "../../../lib/storage.js";
+import { sGet } from "../../../lib/storage.js"; import { useLeseFehler } from "../../../lib/leseFehlerHook.js";
 import { namensSchluessel } from "../../../lib/format.js";
 import { useUnbestaetigt } from "../../bestaetigung/hooks.js";
 import { modulVerhaltenAn } from "./schalter.js";
@@ -71,9 +71,9 @@ function Unterweisungen({ vw, mitarbeiter, weeks, heute }) {
 
 function Urlaub({ vw, mitarbeiter, weeks, heute, antraege }) {
   const q = useQuery({ queryKey: ["antraege", "zwilling-verhalten"], queryFn: () => sGet("state:antraege", []), enabled: antraege === undefined, staleTime: 60000 });
-  const liste = antraege !== undefined ? antraege : q.data;
+  const liste = antraege !== undefined ? antraege : q.data, ungelesen = !!useLeseFehler("state:antraege");   // MA-1 24.12 : nicht gelesen ≠ « kein Antrag wartet »
   const daten = useMemo(() => (Array.isArray(liste) ? { antraege: liste, mitarbeiter, maFunktionen: vw.maFunktionen || {}, schichten: planEinsaetze(weeks), heute } : null), [liste, mitarbeiter, vw.maFunktionen, weeks, heute]);
-  return <ZwillingBefund an rechne={urlaubBefund} daten={daten} ueber={ANSICHT.urlaubverw.ueber} anker={ANSICHT.urlaubverw.anker} bereit={!!daten} />;
+  return <ZwillingBefund an rechne={urlaubBefund} daten={daten} ueber={ANSICHT.urlaubverw.ueber} anker={ANSICHT.urlaubverw.anker} bereit={!!daten && !(ungelesen && !liste.length)} />;
 }
 
 function Bestaetigungen({ mitarbeiter, weeks, heute, akte, conf2 }) {
@@ -105,12 +105,13 @@ export default function PersonalZwilling({ view, vw, mitarbeiter = [], weeks = [
 }
 
 function StammInnen({ sd, weeks, vw, qualis, einstellungen, heute }) {
+  const sdWeg = !!useLeseFehler("app:stammdaten") && !(sd.mitarbeiter || []).length, vwWeg = !!useLeseFehler("state:verwaltung") && !!vw.ohneWert;   // MA-1 24.12 : ohne gelesene Stammdaten und Nachweise kein « keine Aufnahme offen »
   const daten = useMemo(() => ({
     sd, weeks, schichten: planEinsaetze(weeks), heute, qualis: Array.isArray(qualis) ? qualis : null,
     maDokumente: vw.maDokumente || [], dokumentTypen: vw.dokumentTypen || [], maFunktionen: vw.maFunktionen || {},
     einstellungen: einstellungen || sd || null,   // la maison passe les Stammdaten comme « einstellungen » (dokumentRegel(sd))
   }), [sd, weeks, heute, qualis, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, einstellungen]);
-  return <ZwillingBefund an rechne={stammBefund} daten={daten} ueber="Zwilling · Stammdaten" anker="zwilling.stamm" bereit={!vw.laedt && !vw.lesefehler} />;
+  return <ZwillingBefund an rechne={stammBefund} daten={daten} ueber="Zwilling · Stammdaten" anker="zwilling.stamm" bereit={!vw.laedt && !vw.lesefehler && !sdWeg && !vwWeg} />;
 }
 
 /** Le panneau des Stammdaten. `vw` : le useVerwaltung() de l'écran (aucune lecture de plus). */
