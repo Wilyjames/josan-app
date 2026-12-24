@@ -200,7 +200,7 @@ import DateiVorschau from "../components/DateiVorschau.jsx"; import LnDateiVorsc
 import StabilesFeld from "../components/StabilesFeld.jsx";import { wocheAendern } from "../lib/wocheEntwurf.js";import { weekEinsaetzeGemerkt as weekEinsaetze } from "../lib/weekEinsaetzeCache.js";import { istOkInWoche } from "../lib/start1223/istWoche.js";import { useSpaeter } from "../lib/start1223/spaeter.js";import { leerlaufNach } from "../lib/leerlauf.js";import { GemerkterTeil } from "../hooks/GemerkterTeil.js";import { useMinutenTakt } from "../hooks/useMinutenTakt.js";import { useC2Quellen } from "../hooks/useC2Quellen.js";   /* PERF 03.11 : une frappe ne copie que le chemin touché */
 import DatumFeld from "../components/DatumFeld.jsx"; import RueckTaste from "../modules/maB3/RueckTaste.jsx"; import { eintrittFehler, eintrittMax, eintrittInFrappe } from "../modules/stammdaten/eintritt.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */   // 05.11.2026 · lot E2 : le champ Eintritt de la fiche
 // 15.11 · ordre du propriétaire : le Wochenplan ne lit plus l'historique (marques « corrigé » retirées du plan) — ligne neutre
-const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
+const AusfallVorOrt=faul(()=>import("../modules/einsatzsteuerung/components/AusfallVorOrt.jsx"),{still:true}); const DurchfuehrungBoard=faul(()=>import("../modules/durchfuehrung/components/DurchfuehrungBoard.jsx"));   // LENTEUR 06.11 : écran à la demande, hors chemin critique
 // ============================================================
 //  29.09.2026 · Z4 DE LA PHASE C BIS — L'ÉCRAN DE LA SAISIE DES HEURES.
 //
@@ -340,7 +340,7 @@ import { PSA_BASE, PSA, SAFE_BASE, SAFE, psaFuer, safeFuer } from "../lib/psa.js
 // ============================================================
 /* eslint-disable no-unused-vars -- T36 : aussi importé par modules/stammdaten/StammdatenSchirm.jsx */ import { kombiLabel, kombiOptionen, kombiLohnHinweis, kombinationenVon, kombinationGrund,
   kombinationAngelegtEreignis, kombinationEntferntEreignis, kombinationKollisionEreignis,
-  KOMBINATIONEN_STANDARD, standardFunktion } from "../lib/funktionen.js"; /* eslint-enable no-unused-vars */
+  KOMBINATIONEN_STANDARD, standardFunktion, AUSFALL_MOTIVE } from "../lib/funktionen.js"; /* eslint-enable no-unused-vars */ import { ausfallMotiveAn } from "../modules/lohn/ausfallMotiv1224.js";
 // Update 2 — les deux écrans qui n'existaient pas : le panneau plein d'une
 // cellule, et l'aperçu qui précède toute écriture d'un classeur de Dispo. Ils
 // n'écrivent rien : ils rendent ce qu'ils ont fabriqué à cet appelant-ci, et
@@ -9296,7 +9296,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
       vorher:vorher||"—",nachher:clean(zelleNeu&&zelleNeu.lnwBuchstabe)||"—",
       details:{woche:week.tag,block:bi,tag:d,person:pi,
         baustelle:(b.titles&&(b.titles[d]||b.titles.find(Boolean)))||"—"}}).catch(()=>{});};
-  /* 23.12.2026 : A-Nr. / Projekt-Nr. saisie, les champs vides viennent du projet (planFelder1223.js) */ const setNummer=async(bi,d,f,v)=>{await setDay(bi,d,f,v);if(nurLesen||!clean(v))return;const tg=week.blocks[bi]&&week.blocks[bi].days[d];await planAusProjekt({tag:tg,feld:f,wert:v,tt,melden:(t)=>toast(t),schreiben:(neu)=>{mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(!D||clean(D[f])!==clean(v))return;for(const k of Object.keys(neu))if(!clean(D[k]))D[k]=neu[k];});Object.keys(neu).forEach(k=>uebMerken(bi,d,"info:"+k));}});}; const setDay=async(bi,d,f,v)=>{
+  /* 23.12.2026 : A-Nr. / Projekt-Nr. saisie, les champs vides viennent du projet (planFelder1223.js) */ /* 24.12 : « War vor Ort » d'un Ausfall payé (lohn:ausfall_vor_ort_1224), jamais dans un mois clos */ const ausfallOrtSetzen=async(bi,d,je)=>{if(monatSperrt(d)||nurLesen)return;const vorher=week.blocks[bi]&&week.blocks[bi].days[d];const {ortSchreiben,ortVerlauf}=await import("../modules/einsatzsteuerung/ausfallOrtSchreiben.js");mut(w=>{const X=w.blocks[bi]&&w.blocks[bi].days[d];if(X)ortSchreiben(X,je);});logEreignis(ortVerlauf({week,bi,d,vorher,je})).catch(err=>console.warn("[plan] Verlauf",err));}; const setNummer=async(bi,d,f,v)=>{await setDay(bi,d,f,v);if(nurLesen||!clean(v))return;const tg=week.blocks[bi]&&week.blocks[bi].days[d];await planAusProjekt({tag:tg,feld:f,wert:v,tt,melden:(t)=>toast(t),schreiben:(neu)=>{mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(!D||clean(D[f])!==clean(v))return;for(const k of Object.keys(neu))if(!clean(D[k]))D[k]=neu[k];});Object.keys(neu).forEach(k=>uebMerken(bi,d,"info:"+k));}});}; const setDay=async(bi,d,f,v)=>{
     // S20 — LE MOIS CLOS REFUSE LE STATUT ET L'HEURE. `status` décide de
     // l'argent (Storniert = 0, Ausfall bezahlt/unbezahlt), `uhrzeit` décide
     // des heures : les deux champs de cette porte sont de la paie. Le refus
@@ -11067,7 +11067,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
                 paraître actionnable. */}
             <JosanWahl className="k2-in st-sel" disabled={nurLesen} value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
               {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</JosanWahl>{!nurLesen&&D.status!=="Storniert"&&<FolgenTor geste="schicht_absagen" frage="Was löst eine Absage aus?" sonst="Diese Schicht liest der Zwilling gerade nicht." daten={{datum:isoDay(dd),block:bi,tag:d,baustelle:clean(b.titles&&b.titles[d])||""}}/>}
-            {statusWirkung(D.status).pending&&<span className="wchip red">{tt("Entscheidung offen: bezahlt / unbezahlt?")}</span>}
+            {statusWirkung(D.status).pending&&<span className="wchip red">{tt("Entscheidung offen: bezahlt / unbezahlt?")}</span>}{D.status==="Ausfallschicht bezahlt"&&<AusfallVorOrt b={b} d={d} datum={dd} nurLesen={nurLesen} onAntwort={(je)=>ausfallOrtSetzen(bi,d,je)}/>}
             <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} disabled={nurLesen&&auditFix1208An()} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>{tt("Kritisch")}</label>
             <span className="k2-flags">
               <label className="k2-chk"><input type="checkbox" checked={isX(D.ln)} disabled={nurLesen&&auditFix1208An()} onChange={e=>setDay(bi,d,"ln",e.target.checked?"X":"")}/>LN</label>
@@ -13274,7 +13274,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
   // sinon elle attend en « Offen » comme un Antrag normal.
   const[teOffen,setTeOffen]=useState(false);
   const[teName,setTeName]=useState("");
-  const[teTyp,setTeTyp]=useState("krank");
+  const[teTyp,setTeTyp]=useState("krank"),[teMotiv,setTeMotiv]=useState(""),[teStd,setTeStd]=useState("8"),motivAn=ausfallMotiveAn();   /* 24.12 lohn:ausfall_motive_1224 : Kurzarbeit, Schlechtwetter */
   const[teVon,setTeVon]=useState("");
   const[teBis,setTeBis]=useState("");
   const[teNotiz,setTeNotiz]=useState("");
@@ -13285,7 +13285,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // la garde ci-dessous la laisserait passer, et le compteur ne la verrait
     // jamais. La règle vit dans modules/abwesenheit/logic.js, pas ici.
     const teDatum=abwesenheitDatumFehler({typ:teTyp,von:teVon,bis:teBis||teVon});
-    if(teDatum){toast(datumFehlerWort(teDatum),"err");return;}if(teTyp==="urlaub"&&urlaubImVergangenen(teVon,ft3Heute(ft3()))&&!await frage({titel:tt("Urlaub in der Vergangenheit?"),text:tt(URLAUB_VERGANGEN_TEXT),okLabel:tt("Trotzdem erfassen"),abbrechenLabel:tt("Zurück")}))return;   /* P095-Q2 : la même question qu au formulaire du Mitarbeiter */
+    if(teDatum){toast(datumFehlerWort(teDatum),"err");return;}if(teMotiv&&!(+teStd>0&&+teStd<=24)){toast(tt("Stunden je Tag: 0,5 bis 24"),"err");return;}if(teTyp==="urlaub"&&!teMotiv&&urlaubImVergangenen(teVon,ft3Heute(ft3()))&&!await frage({titel:tt("Urlaub in der Vergangenheit?"),text:tt(URLAUB_VERGANGEN_TEXT),okLabel:tt("Trotzdem erfassen"),abbrechenLabel:tt("Zurück")}))return;   /* P095-Q2 : la même question qu au formulaire du Mitarbeiter */
     // 05.09.2026 · S36 — UN JOUR NE COMPTE JAMAIS DEUX FOIS. La saisie bureau
     // écrivait sans regarder ce qui est déjà posé : le même congé, déjà
     // approuvé, se saisissait une seconde fois à la main et l'écran montrait
@@ -13302,7 +13302,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     const basis=tt("telefonisch gemeldet")+" — "+tt("erfasst von")+" "+(DROLE_LABEL[drole]||drole);
     const neu={id:uid(),typ:teTyp,name:teN3,status:sofort?"genehmigt":"eingereicht",
       erstellt:jetzt,von:teVon,bis:teBis||teVon,maId:(ft3()&&(maVonId(data&&data.stammdaten,teName)||{}).id)||(maByName(data&&data.stammdaten,teN3)||{}).id||null,
-      detail:teNotiz?basis+" · "+teNotiz:basis,quelle:"buero",
+      detail:teNotiz?basis+" · "+teNotiz:basis,quelle:"buero",...(teMotiv?{art:teMotiv,stundenProTag:+teStd}:{}),
       ...(sofort?{entschieden:jetzt}:{})};
     // 05.09.2026 · S36, 3e ouverture — LA GARDE DÉFINITIVE EST DANS LA PORTE.
     // Le `if` ci-dessus prévient TÔT, sur la liste du rendu ; entre ce rendu et
@@ -13321,7 +13321,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     logEreignis({domaene:"antraege",aktion:"antrag_telefonisch",nachher:neu.status,
       ref:{antragId:neu.id,typ:neu.typ,name:neu.name,von:neu.von,bis:neu.bis},
       grund:basis}).catch(e=>console.warn("[antraege] Verlauf",e));
-    if(ft3()){try{await abwesenheitWirkung({vorher:null,nachher:neu,antraege:tor.antraege,...wirkungKontext(),herkunft:"telefon",label:(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag"});}catch(e){console.warn("[antraege] Wirkung",e);toast(tt("Erfasst — Folgeschritte nicht vollständig")+": "+tt(schreibFehlerText(e)),"warn");}}else await abwesenheitWirkung({vorher:null,nachher:neu,antraege:tor.antraege,...wirkungKontext(),herkunft:"telefon",label:(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag"});   /* n°22 (app:fix_tranche3_1208) : AN, l absence écrite, le formulaire se ferme même si la suite tombe */
+    if(ft3()){try{await abwesenheitWirkung({vorher:null,nachher:neu,antraege:tor.antraege,...wirkungKontext(),herkunft:"telefon",label:teMotiv||(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag"});}catch(e){console.warn("[antraege] Wirkung",e);toast(tt("Erfasst — Folgeschritte nicht vollständig")+": "+tt(schreibFehlerText(e)),"warn");}}else await abwesenheitWirkung({vorher:null,nachher:neu,antraege:tor.antraege,...wirkungKontext(),herkunft:"telefon",label:teMotiv||(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag"});   /* n°22 (app:fix_tranche3_1208) : AN, l absence écrite, le formulaire se ferme même si la suite tombe */
     // n°111 : la saisie téléphonique vaut TOUT DE SUITE quand le rôle a le
     // droit de décider — c'est donc une seconde porte vers le même fait, et
     // une règle ne vaut que le nombre de portes qu'elle garde.
@@ -13333,7 +13333,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
     // la suite ne joue alors que ce message, aucune écriture de compte.
     // (L'ancien message à uid() se doublait à chaque rejeu de la saisie.)
     // Voir docs/R32-ABWESENHEIT.md, ligne « Telefon-Antrag Dispo ».
-    setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
+    setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);setTeMotiv("");setTeTyp("krank");setTeStd("8");
     toast(sofort?tt("Erfasst — gilt sofort und fließt in die Planung ein"):tt("Erfasst — wartet auf Entscheidung")+(w=>w?" ("+w+")":"")(antragEntscheiderWort(teTyp)));
   };
   // Tausch & Vorschuss sont désormais traités dans la section dédiée (module P5,
@@ -13511,14 +13511,14 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data,ist,setIst
             {(((data||{}).stammdaten||{}).mitarbeiter||[]).map(m=><option key={m.id} value={ft3()?m.id:m.name}>{m.name}</option>)}
           </JosanWahl></label>
         <label>{tt("Art")}
-          <JosanWahl className="inp" value={teTyp} onChange={e=>setTeTyp(e.target.value)}>
+          <JosanWahl className="inp" value={teMotiv||teTyp} onChange={e=>{const v=e.target.value,m=v==="krank"||v==="urlaub"?"":v;setTeMotiv(m);setTeTyp(m?"urlaub":v);}}>
             <option value="krank">🤒 {tt("Krankmeldung (AU)")}</option>
-            <option value="urlaub">🏖 {tt("Urlaub / Abwesenheit")}</option>
+            <option value="urlaub">🏖 {tt("Urlaub / Abwesenheit")}</option>{motivAn&&AUSFALL_MOTIVE.map(m=><option key={m.id} value={m.name}>{tt(m.name)+" ("+tt("zahlt die Firma nicht")+")"}</option>)}
           </JosanWahl></label>
         <label>{tt("von")}
           <DatumFeld className="inp" value={teVon} onChange={e=>setTeVon(e.target.value)}/></label>
         <label>{tt("bis")}
-          <DatumFeld className="inp" value={teBis} min={teVon} onChange={e=>setTeBis(e.target.value)}/></label>
+          <DatumFeld className="inp" value={teBis} min={teVon} onChange={e=>setTeBis(e.target.value)}/></label>{teMotiv&&<label>{tt("Stunden je Tag")}<ZahlFeld className="inp" punktIstDezimal value={teStd} aria-label={tt("Stunden je Tag")} onChange={e=>setTeStd(e.target.value)}/></label>}
         <label className="tel-notiz">{tt("Notiz")}
           <input className="inp" placeholder={tt("z. B. AU folgt per Foto")}
             value={teNotiz} onChange={e=>setTeNotiz(e.target.value)}/></label>
