@@ -112,6 +112,9 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 - c07ba6afb652ecb59005951c6748831b4aec30d3 | c4/ecran-wochenvorrat-1224 (sur e6c08ed7f9b, h137) | Tagesberichte, stock de la semaine : les cinq cas les plus pressants se voient tout de suite, « Alle anzeigen » ouvre le reste | — | —
 - 2b6d7cfb330463a8ff8f60a9033428fb211fed74 | c4/lauf4-lignes-1224 (sur e6c08ed7f9b, h137) | Rien de visible : les essais de jour du LAUF-4 citent de nouveau les bonnes lignes (kontrollen 10 sur 10) | — | —
 - 6bbe5a175eb809a794b870482d002b133734f5bf (contient c246dc4469d ; sur ea76396e8d4, h152 ; sans J5, qui est dans a8a670e55b1) | c4/ma3-beleg-ehrlich-1224 | Mitarbeiter, sans réseau : un Tankbeleg pas encore parti dit « Beleg wartet auf Netz » au lieu de « wird geprüft », et sous Urlaub, Krank, Gespräch, Vorschuss ou Tausch on lit « Noch auf deinem Telefon » au lieu de « liegt beim Büro » | — | —
+- 3a486c34575e723bbe81d20684c356c83a21ab99 (remplace 740abb6dc00) | c4/ma-heute-reihe-1224 | Heute du Mitarbeiter dans l'ordre du 22.12., revérifié avec le bon « avant » sur neuf comptes ; chez le conducteur, « Führerschein verlängern » et « Im Team melden » de nouveau en haut | — | —
+- 1bcbe6552f1 | c4/ma-krank-wartet-1224 | Heute, sans réseau : « Krank gemeldet · wartet auf Netz, die Einsatzleitung weiß es noch nicht », plus « Gesendet um » ; « Was sich für dich geändert hat » écrit 27.12.2026 au lieu de 2026-12-27 | — | —
+- 28b9c00d672 (contient 3a486c34575 ; remplace af9da22b783) | c4/ma-fahrt-wartet-1224 | sans réseau, « Kann nicht mitfahren » dit « wartet auf Netz » jusqu'à l'arrivée au serveur, plus « Die Einsatzleitung organisiert neu » | — | —
 
 ## Posés (production, heure de Berlin)
 | Heure | Version | Lot |
