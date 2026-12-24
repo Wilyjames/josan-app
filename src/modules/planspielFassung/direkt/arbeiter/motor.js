@@ -2,6 +2,7 @@
 //  PLANSPIEL-FASSUNG, DIRECT : LE MOTEUR HORS DU FIL DE L'ÉCRAN (C2-PLAN-BILD, 23.12.2026) — ⑤ antrieb.js, ses Teile, et ce qu'ils attendent de l'app.
 // ============================================================
 import { supabase } from '../../../../supabase.js'
+import { gelesenNehmen } from '../../../../lib/nurNeues1224.js'
 import { _readFromFuerBank as karteSetzen, schalterAn } from '../../../../data/backendFlag.js'
 import { frischEreignis } from '../../../../lib/frische.js'
 import { leseFehlerListe, aufLeseFehler } from '../../../../lib/leseFehler.js'
@@ -31,11 +32,12 @@ const leihe = (l) => leihen(l, { client: queryClient, speicher: localStorage })
 const VORAB_ROLLEN = ['chefin', 'master']
 /** Die Rechte-Tabelle und ihr Katalog : geliehen vom Server der Seite, dann fragt sie hier niemand noch einmal. */
 export const ohneRechte = (rufe) => rufe.filter(([, pfad]) => !/^\/rest\/v1\/(role_permissions|rechte_katalog)\?/.test(pfad))
-export async function motorStarten({ profil, karte, akteur, geliehen, rechte: schonGelesen, fragen, senden }) {
+export async function motorStarten({ profil, karte, akteur, geliehen, rechte: schonGelesen, gelesen = null, fragen, senden }) {
   // le profil de la session, comme la racine de l'app (useRechteStand) : sans lui, un Nachweis que le serveur ne montre pas à ce profil passerait pour « en ordre »
   fensterNurLesend(istLesen); karteSetzen(karte); setVerlaufAkteur(leseAkteur(akteur, profil)); medizinProfilSetzen(profil, { serverFragen: () => lesesicht(profil) !== profil }); leihe(geliehen)
   // ce que le moteur demande toujours part maintenant, d'un coup ; les Teile le trouvent en route ou déjà là (vorrat.js)
   VORRAT.an = () => !schalterAn(AUS_SCHALTER); const V = VORRAT.dieser, basis = String(supabase.rest.url).replace(/\/rest\/v1\/?$/, '')
+  if (gelesenNehmen(gelesen) && V) V.leihen(gelesen)   // Z1 24.12 : was die Seite kennt, wird nur noch auf Änderung gefragt
   // K7 : hat die Seite die ganze Rechte-Tabelle eben vom Server, gilt sie hier : auch lib/rechte.js (starteRechte) liest sie dann bei der Anmeldung nicht noch einmal
   const ganz = !!(schonGelesen && schonGelesen.vomServer) && rechteLeihen(schonGelesen)
   // nur für die Rollen, bei denen die Liste aufgenommen wurde: eine andere fragt, was sie braucht, der Reihe nach wie bisher
