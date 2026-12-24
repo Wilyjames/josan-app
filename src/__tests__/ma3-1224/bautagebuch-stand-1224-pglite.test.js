@@ -1,4 +1,5 @@
 // MA-3 · 24.12.2026 (20261224011400) — deux Bautagebuch du même jour dans la même fraction de seconde : le serveur n'écrit que sur le stand lu. Données inventées.
+import { readFileSync } from "node:fs";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { weltAufbauen, als, code } from "../team-t2k/_welt.js";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
@@ -36,7 +37,7 @@ describe("20261224011400 · le stand lu décide", () => {
     expect((await q("select has_function_privilege('anon', 'public.bautagebuch_schreiben_stand(uuid,text,int,int,jsonb,timestamptz)', 'execute') r"))[0].r).toBe(false);
   });
   it("rejouée : rien ne change ; l'inverse la retire, l'ancienne porte marche", async () => {
-    await spielen(db, MIG); await q("drop function if exists public.bautagebuch_schreiben_stand(uuid, text, int, int, jsonb, timestamptz)");
+    await spielen(db, MIG); await q(readFileSync("supabase/rollback/20261224011400_bautagebuch_stand_1224_inverse.sql", "utf8"));
     const r = await als(db, "anna", () => q("select public.bautagebuch_schreiben($1, $2, 0, 2, $3::jsonb) r", [ID(1), WOCHE, JSON.stringify({ leistung: "alt" })])); expect(r[0].r.leistung).toBe("alt"); await spielen(db, MIG);
   });
 });
