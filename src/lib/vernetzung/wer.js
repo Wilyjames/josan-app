@@ -12,3 +12,5 @@ export const ZWILLING = "Zwilling";
 export const UEBER = "über Mein digitaler Zwilling";
 export const wer = (ctx) => { const i = ctx && ctx.mensch === true ? ich() : null; return i ? i.name : (ctx && ctx.mensch !== true && ctx.person) || ZWILLING; };
 export const grundVon = (ctx) => (wer(ctx) === ZWILLING ? "Vorschlag des Zwillings" : UEBER);
+/** Quelques portes jugent un PROFIL, pas un nom (« wer das gegeben hat, oder höher ») : avec un nom elles refusaient toujours. Le profil de la session. */
+export const rolleVon = (ctx) => { const i = ich(); return i ? i.drole : wer(ctx); };

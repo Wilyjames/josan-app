@@ -1,5 +1,6 @@
 /* S5-LAGE · la feuille unique de la Lage neuve. Couleurs et cartes : zwillingNeu/kern/stil.css (jetons --zn-*). Pas de px sauf 1px. */
 .lgn{gap:1rem}
+.lgn>[data-anker="lage.unter-gruss"]:empty{display:none}.lgn>[data-anker="lage.unter-gruss"]>*{margin:0}
 /* LE SALUT (Chef, 23.12., 23:45 : « imposante … très accueillante ») : les mots en très grand ; derrière, la voie et le ciel de l'heure. Rien ne se coupe : un nom long passe à la ligne. */
 .lgn-gruss{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:clamp(.5rem,.3rem + .7cqi,1rem);min-width:0;min-height:clamp(12rem,8rem + 9cqi,17.5rem);padding:clamp(.5rem,.25rem + 1cqi,1.25rem) 0 clamp(1rem,.5rem + 1.6cqi,2rem);overflow:hidden}
 .lgn-gruss h2{max-width:100%;margin:0;font-size:clamp(2.75rem,1.1rem + 5.6cqi,5.75rem);line-height:1;font-weight:800;letter-spacing:-.045em;color:var(--zn-tinte);overflow-wrap:anywhere;animation:lgn-gruss .7s cubic-bezier(.2,.8,.2,1) both}

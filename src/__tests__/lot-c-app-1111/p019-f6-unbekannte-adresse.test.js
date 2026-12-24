@@ -5,7 +5,7 @@ import { describe, it, expect } from "vitest";
 import { block, ausfuehren } from "./_app.js";
 import { ansichtVerweigertText } from "../../lib/navigation/adresse.js";
 
-const code = block("const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){", "return false;};menueGo.current=go;").replace("menueGo.current=go;", "");
+const code = block("const go=(v,ziel)=>{if(ziel&&ziel.genau&&rechtNochDa()&&allow.includes(v)){", "return false;};menueGo.current=go;").replace("menueGo.current=go;", "");
 function go(v) {
   const toasts = []; const spur = [];
   const fn = ausfuehren(`${code}\nreturn go;`, { rechtNochDa: () => true, allow: ["plan"], setView: () => {}, setTabZiel: () => {}, tabZielFuer: () => null, zumAnker: () => {},

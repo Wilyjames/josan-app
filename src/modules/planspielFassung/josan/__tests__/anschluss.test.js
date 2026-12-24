@@ -1,8 +1,10 @@
 // PLANSPIEL-FASSUNG · « FRAGE AN JOSAN » : le côté de l'app. Données INVENTÉES.
 import { describe, it, expect, vi } from "vitest";
-vi.mock("../../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => /^josan:wissen_(voll|kette)_1213$/.test(k) }));
+vi.mock("../../../../lib/schalterKarte.js", async (o) => ({ ...(await o()), schalterAn: (k) => /^josan:(?:wissen_(voll|kette)_1213|loesung_knopf_1224)$/.test(k) }));
 import { frageStellen } from "../../../../lib/assistent/faktenraum.js";
 import { startFrageNehmen } from "../../../assistent/startFrage.js";
+import { auftragNehmen } from "../../../assistent/auftragPost.js";
+import { vorschlagMerken } from "../post.js";
 import { josanAnschliessen, frageAus, assistentOeffnen, FRAGE_MAX } from "../anschluss.js";
 
 // Les phrases que la page propose (seite/josan.js#JOSAN.alle, plus celle d'une Schicht) ; la page a été comparée à cette liste.
@@ -43,6 +45,13 @@ describe("Wily aus der Seite", () => {
     expect(oeffnen).not.toHaveBeenCalled(); expect(seite.post.map((p) => p[0].grund)).toEqual(["frage_ungueltig", "frage_ungueltig", "frage_ungueltig"]);
     sende({ art: "josan-frage", nr: 2, text: "Was droht?" }); expect(seite.post.at(-1)[0]).toEqual({ art: "josan-antwort", nr: 2, ok: false, grund: "nicht_geoeffnet" });
     expect(assistentOeffnen("Was droht?", {})).toBe(false); expect(startFrageNehmen()).toBe(""); expect(frageAus(null)).toBe("");
+  });
+  it("« Mach das » après une réponse qui propose un ordre : la carte de cet ordre, une seule fois ; toute autre phrase remplit le champ", () => {
+    const { f, seite, sende } = welt(), ordre = "Such einen Ersatz für Alba Testmann am 25.12.2026 in Testdorf", a = { fragen: [{ text: "Ja, Ersatz suchen", frage: ordre }] }; josanAnschliessen({ rahmen: () => seite, fenster: f });
+    for (const text of ["Mach das", "Ja, mach das.", "ok", ordre]) { vorschlagMerken(a); sende({ art: "josan-frage", nr: 1, text }); expect([text, (auftragNehmen() || {}).satz]).toEqual([text, ordre]); expect(startFrageNehmen(Date.now(), (g) => g())).toBe(""); expect(f.location.pathname).toBe("/assistent"); }
+    sende({ art: "josan-frage", nr: 2, text: "Mach das" }); expect(auftragNehmen()).toBe(null); expect(startFrageNehmen(Date.now(), (g) => g())).toBe("Mach das");
+    vorschlagMerken(a); sende({ art: "josan-frage", nr: 3, text: "Was droht?" }); expect(auftragNehmen()).toBe(null); expect(startFrageNehmen(Date.now(), (g) => g())).toBe("Was droht?");
+    vorschlagMerken({ fragen: [{ text: "Wer kann einspringen?", frage: "x" }] }); sende({ art: "josan-frage", nr: 4, text: "Ja" }); expect(auftragNehmen()).toBe(null); startFrageNehmen(Date.now(), (g) => g());
   });
   it("arrêt : plus aucune écoute", () => { const { f, seite, H } = welt(); const aus = josanAnschliessen({ rahmen: () => seite, fenster: f }); expect(H.size).toBe(1); aus(); expect(H.size).toBe(0); });
 });

@@ -78,7 +78,7 @@ async function paquet(quelle) {
     const code = await einSkript((zusatz) => rolldown({
       input: eingang, shimMissingExports: true, logLevel: "silent",
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [{ name: "zeuge", load(id) { geladen.add(modulName(id)); return null; } }, paieBenannt(bouchons), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [{ name: "zeuge", load(id) { geladen.add(modulName(id)); return null; } }, paieBenannt(bouchons), { name: "css-leer", load(id) { return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
     }));
     return { code, bouchons: [...bouchons].sort(), geladen: [...geladen] };

@@ -96,7 +96,7 @@ function lageLesen(lage, f) {
 /** La porte des tuiles du Leitstand. AUS : la porte de l'hôte elle-même (même fonction). */
 export function kachelGehZu(onGehZu, lage = {}, fenster = fensterStd()) {
   if (!warumAn() || typeof onGehZu !== "function") return onGehZu;
-  return (o) => { if (!kachelWeg(o, lage, fenster)) onGehZu(o); };
+  return (o) => { if ((onGehZu.nenntFall && onGehZu.nenntFall(o)) || !kachelWeg(o, lage, fenster)) onGehZu(o); };   // FONCTIONS-1 24.12 : « Jetzt lösen » nennt einen Fall : seine Woche, sein Kasten (smart/fallOeffnen1224.js)
 }
 
 /** Au remontage du Leitstand par le retour : la période choisie au départ, sinon null (la période d'hier). */

@@ -57,7 +57,7 @@ export async function buendelnBouchon(quelle) {
     const skript = await einSkript((zusatz) => rolldown({
       input: eingang, shimMissingExports: true, logLevel: "silent",
       transform: { jsx: "react-jsx", define: { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' } },
-      plugins: [paieBouchon(bouchons, namen), { name: "css-leer", load(id) { return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+      plugins: [paieBouchon(bouchons, namen), { name: "css-leer", load(id) { return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
         resolveId: (src) => (/\?(url|raw|worker|inline)(&|$)/.test(src) ? "\0leer:" + src : null) }, ...zusatz],
     }));
     return { skript, bouchons: [...bouchons].sort() };

@@ -61,14 +61,14 @@ import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocke
 import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
   UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
 import { REGELN_STANDARD } from "../logic.js"; import { useNurGelesen } from "../ungelesen.js";   // S2 24.12 : nicht gelesen ist nicht leer
-import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js"; import { schalterAn } from "../../../lib/schalterKarte.js";
 import { heuteIso } from "../../../lib/dates.js"; import { useQuellenGelesen } from "../../../lib/quellenGelesen1223.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import { torWache } from "../../../lib/torwache.js"; import { sinnAbgleichen, unterkunftKonstate, leerstandKonstate } from "../../zwillingZustand/assistenten.js";   // Z1 fix 4 (zeilenneutral)
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
  *  touche qu'à ses propres avis (§11.1 de la maison). */
-export const UK_PRUEFUNG_PRAEFIX = "uk-pruefung:";
+export const UK_PRUEFUNG_PRAEFIX = "uk-pruefung:"; const BEDARF_RUHE_MS = 4000;   // länger als das Nachlesen der Woche (zielPlan1224/uebernehmenTuer.js, 1,8 s)
 
 function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter: mitarbeiterRoh = null,   // eslint-disable-line react-refresh/only-export-components -- exporté en bas, par nachAnzeige
   baustellenAdr = null, kraftstoffWerte = null }) { const gelesen = useQuellenGelesen({ weeks: weeksRoh || [], mitarbeiter: mitarbeiterRoh }), weeks = gelesen.plan ? weeksRoh : null, mitarbeiter = gelesen.stamm ? mitarbeiterRoh : null;   // A4 23.12 : non lu = `null`, jamais une liste vide (le tour le sait déjà : « nicht gelesen »)
@@ -235,7 +235,7 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
     const zuordnungen = qZ.isSuccess && Array.isArray(qZ.data) ? qZ.data : null;
     const vertraege = qVt.isSuccess && Array.isArray(qVt.data) ? qVt.data : null;
     const regeln = qRg.isSuccess ? (qRg.data || REGELN_STANDARD) : null;   // MOD-1111 : pas de tour avant la lecture des règles — sinon le standard RETIRE des cloches que les vraies règles renvoient une seconde après
-    const heute = heuteIso();
+    let still = true; const heute = heuteIso();
     (async () => {
       const uhr = await waechterUhrLesen();
       if (regeln && unterkuenfte && zuordnungen && vertraege
@@ -250,6 +250,9 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
       }
       if (regeln && unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)
         && !serverFuehrt(uhr, WAECHTER_FAMILIEN.UK_BEDARF)) {
+        //  24.12.2026 (zwilling:ziel_drei_plaene_1224) : « Rückgängig » d'un plan rend les lits, puis le Kasten ; la page apprend les lits tout de suite, la semaine deux secondes après.
+        //  Sans ce repos, le bureau recevait « 3 ohne Unterkunft » pour un chantier déjà parti. Une source qui bouge pendant le repos : c'est le tour suivant qui parle.
+        if (schalterAn("zwilling:ziel_drei_plaene_1224")) { await new Promise((f) => setTimeout(f, BEDARF_RUHE_MS)); if (!still) return; }
         const b = planKreisAn() ? bedarfGlockenKreis({ weeks, mitarbeiter, buch: baustellenAdr || {}, zuordnungen, unterkuenfte, regeln, heute, tt })   // 08.12 · D2 + D3 sous la clé (planKreis.js)
           : bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
           baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
@@ -261,6 +264,7 @@ function UnterkunftWaechter({ aktiv = true, weeks: weeksRoh = null, mitarbeiter:
         });
       }
     })().catch((e) => console.warn("[unterkunft] Bedarf und Leerstand", e));
+    return () => { still = false; };
   }, [aktiv, weeks, mitarbeiter, baustellenAdr, qU.isSuccess, qU.data, qZ.isSuccess, qZ.data,
     qVt.isSuccess, qVt.data, qRg.isSuccess, qRg.data]);
 

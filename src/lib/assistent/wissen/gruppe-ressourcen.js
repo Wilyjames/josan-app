@@ -243,8 +243,10 @@ function leseFuehrerschein(p, welt) {
   const src = fuhrpark(welt);
   const ma = mitarbeiterVon(welt);
   const fsOk = src && src.fuehrerscheine && typeof src.fuehrerscheine === "object" && ma;
+  const heuteFs = heuteVon(welt), kommt = (x) => x.stand !== "fehlt" && !!x.frist && String(x.frist).slice(0, 10) >= heuteFs;   // Z0 24.12 : la liste compte aussi le permis qui finit avant une Schicht à venir ; « abgelaufen seit 05.01.2027 » était faux
   const fahrerZeilen = (geplant || []).map((x) => ({
-    text: `${txt(x.person || x.name)}: ${x.stand === "fehlt" ? "kein Führerschein erfasst" : `Führerschein abgelaufen${x.frist ? ` seit ${tag(x.frist)}` : ""}`} — fährt an geplanten Schichttagen`, ziel }));
+    text: `${txt(x.person || x.name)}: ${x.stand === "fehlt" ? "kein Führerschein erfasst" : kommt(x) ? `Führerschein läuft am ${tag(x.frist)} ab` : `Führerschein abgelaufen${x.frist ? ` seit ${tag(x.frist)}` : ""}`} — fährt ${kommt(x) ? "danach " : ""}an geplanten Schichttagen`, ziel }));
+  const bald = (geplant || []).filter(kommt).length, ohne = (geplant || []).length - bald, baldSatz = bald ? `${zahlWort(bald, "eingeplanter Fahrer hat", "eingeplante Fahrer haben")} an einer späteren Schicht keinen gültigen Führerschein mehr.` : "";
   if (p.ueberblick) {
     if (!geplant) return nichtGemessen(T, ziel);
     return ueberblickAntwort(`Fuhrpark: ${zahlWort(geplant.length, "eingeplanter Fahrer", "eingeplante Fahrer")} ohne gültigen Führerschein`, fahrerZeilen, ziel);
@@ -256,7 +258,7 @@ function leseFuehrerschein(p, welt) {
     return antwort(`${txt(person.name)}: ${st.label}.`, [], { ziel });
   }
   const zeilen = [...fahrerZeilen];
-  let kopf = geplant ? `${zahlWort(geplant.length, "eingeplanter Fahrer hat", "eingeplante Fahrer haben")} keinen gültigen Führerschein.` : "";
+  let kopf = geplant ? [ohne || !bald ? `${zahlWort(ohne, "eingeplanter Fahrer hat", "eingeplante Fahrer haben")} keinen gültigen Führerschein.` : "", baldSatz].filter(Boolean).join(" ") : "";
   if (fsOk) {
     const b = fuehrerscheinBestand(src.fuehrerscheine, ma, jetztVon(welt));
     kopf = `${kopf ? `${kopf} ` : ""}Erfasst: ${b.erfasst} von ${b.gesamt}; ${b.abgelaufen} abgelaufen, ${b.laeuftAb} laufen in 60 Tagen ab, ${b.fehlt} fehlen.`;

@@ -10,7 +10,7 @@
 // ============================================================
 import { stufeFuer } from "./stufe.js"; import { sicherNichtBuero } from "./bueroTor1222.js";   /* fix:auftrag_nur_buero_1222 (AUS : rien) */
 import { ausfuehrerAn, vernetzungQuellen, ereignisAn } from "./leser.js";
-import { gesteVon, gesteDeckel } from "./gesten.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
+import { gesteVon, gesteDeckel, rueckMoeglich } from "./gesten.js"; import { INZWISCHEN } from "../rueckweg.js"; import { ich } from "./ich.js"; import { alsZwilling } from "./pontHoerer.js"; import { hebungHalt } from "./plafonds1223.js"; import { gruppeAusfuehren, sammelGruppen } from "./sammeln.js";   // LOT 56
 import { stufe5An, stufe5Pruefen, stufe5Messen, STUFE5_TEXT } from "./stufe5.js";   // concept:v2_stufe5_messung_1220 (AUS : rien)
 import { jaVeraltetAn, entwurfGleich, JA_VERALTET_TEXT, OHNE_MIGRATION } from "./jaVeraltet1220.js";   // fix:v2_ja_veraltet_1220 (AUS : rien)
 import { schalterAn } from "../schalterKarte.js"; import { ABLAUF_DOMAENE } from "./domaenen.gen.js";   // fix:vernetzung_einmal_1223 · Stopp (Z2, 23.12)
@@ -268,16 +268,18 @@ export async function neinSagen(auftrag, grund = "", porten = AUFTRAG_PORTEN) {
   const r = await porten.nein({ p_id: auftrag && auftrag.id, p_grund: grund || null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", code: r ? r.code : "" };
 }
+/** Le refus dit pourquoi quand la porte a une phrase fixe à montrer (`sagbar`). */
+const sagt = (x) => (x && x.message && (x.sagbar === true || x.message === INZWISCHEN) ? { text: String(x.message) } : {});
 /** Rückgängig d'un ordre exécuté : le geste défait son écriture, puis le serveur note « rueckgaengig ». */
 export async function rueckgaengigMachen(auftrag, ctx = {}, porten = AUFTRAG_PORTEN) {
   if (!ausfuehrerAn()) return { lief: false, grund: "aus" };
   if (!auftrag || auftrag.status !== "ausgefuehrt") return { lief: false, grund: "nicht_ausgefuehrt" };
   ctx = { ...ctx, mensch: true };   // défaire est toujours le geste d'une personne
   const g = gesteVon(auftrag.geste);
-  if (!g || !g.rueckgaengig) return { lief: false, grund: "ohne_rueckweg" };
+  if (!rueckMoeglich(g, auftrag)) return { lief: false, grund: "ohne_rueckweg" };
   if (g.darf && !g.darf()) return { lief: false, grund: "kein_recht" };   // P3
   if (vernetzungRueckReserviertAn() && typeof porten.rueckReservieren === "function" && typeof porten.rueckAbschliessen === "function") return rueckgaengigReserviert(auftrag, ctx, porten, g);   // RACCORD C1 §2
-  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler" }; }
+  const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); } catch (x) { return urteil(x, ab).art !== "nein" ? { lief: false, grund: "unklar", text: STUMM_TEXT.rueck } : { lief: false, grund: "fehler", ...sagt(x) }; }
   if (await wartetHier(vorher, porten)) return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet };
   const r = await porten.rueckgaengig({ p_id: auftrag.id, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
@@ -290,7 +292,7 @@ async function rueckgaengigReserviert(auftrag, ctx, porten, g) {
   const res = await porten.rueckReservieren({ p_id: auftrag.id });
   if (!res || res.fehler) return { lief: false, grund: res && res.code === "42501" ? "kein_recht" : "vergeben", code: res ? res.code : "", ...(stumm(res) ? { text: "Der Server hat nicht geantwortet. Nichts wurde zurückgenommen." } : {}) };
   const vorher = await ausstandVon(porten), ab = spurJetzt(); try { await alsZwilling(() => g.rueckgaengig(auftrag.entwurf || {}, ctx, auftrag.ergebnis || {})); }
-  catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler" }; }
+  catch (x) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); if (urteil(x, ab).art !== "nein") return { lief: false, grund: "unklar", text: STUMM_TEXT.rueck }; return { lief: false, grund: "fehler", ...sagt(x) }; }
   if (await wartetHier(vorher, porten)) { await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: false, p_grund: null }); return { lief: false, grund: "wartet", text: STUMM_TEXT.rueckWartet }; }
   const r = await porten.rueckAbschliessen({ p_id: auftrag.id, p_ok: true, p_grund: null });
   return r && !r.fehler ? { lief: true, status: r.status } : { lief: false, grund: "server", ...(stumm(r) ? { text: STUMM_TEXT.rueck } : {}) };
@@ -307,7 +309,7 @@ async function faelligeEinmal(ctx, porten) {
   if (!ausfuehrerAn()) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
   const l = await porten.lesen({ p_status: ["faellig"] });
   if (!Array.isArray(l)) return { gelesen: 0, ausgefuehrt: 0, fehler: 0 };
-  let ok = 0; let ko = 0; const angehalten = [];
-  for (const gr of sammelGruppen(l, gesteVon)) { const R = await gruppeAusfuehren(gr, gesteVon(gr[0] && gr[0].geste), ctx, (a, sammelnMit) => auftragAusfuehren(a, sammelnMit ? { ...ctx, sammelnMit } : ctx, porten)); R.forEach((r, i) => { if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(gr[i].id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; }); }
-  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}) };   // angehalten : clé Stopp AN seulement
+  let ok = 0; let ko = 0; let weg = 0; const angehalten = [];
+  for (const gr of sammelGruppen(l, gesteVon)) { const R = await gruppeAusfuehren(gr, gesteVon(gr[0] && gr[0].geste), ctx, (a, sammelnMit) => auftragAusfuehren(a, sammelnMit ? { ...ctx, sammelnMit } : ctx, porten)); R.forEach((r, i) => { if (r.lief) ok += 1; else if (r.grund === "stopp" && r.text) angehalten.push(gr[i].id); else if (!NICHT_DRAN.includes(r.grund)) ko += 1; if (r.grund === "fakt_weg") weg += 1; }); }
+  return { gelesen: l.length, ausgefuehrt: ok, fehler: ko, ...(angehalten.length ? { angehalten } : {}), ...(weg ? { fakt_weg: weg } : {}) };   // angehalten : clé Stopp AN seulement · fakt_weg : retenus, leur fait manque (laufTakt1221.js)
 } import { appTorSetzen } from "../../modules/v2/kern/appTor.js"; appTorSetzen({ vernetzungGesten: Object.freeze({ stufeHandeln, jaSagen: (a, ctx = {}) => jaSagen(a, ctx, AUFTRAG_PORTEN), neinSagen: (a, grund = "") => neinSagen(a, grund, AUFTRAG_PORTEN), rueckgaengigMachen: (a, ctx = {}) => rueckgaengigMachen(a, ctx, AUFTRAG_PORTEN), auftraegeLesen: (f = {}) => AUFTRAG_PORTEN.lesen(f) }) });   // A61 (DOSSIER) : les gestes de l'exécuteur unique déposés pour la V2 (kern/appTor.js) — A2 et Lot E n'importent plus ce fichier

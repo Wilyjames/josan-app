@@ -18,7 +18,7 @@ import { periodenKey } from "./logic.js";
 
 /** Tout ce que la paie lit. Le serveur les donne ; il surveille leur date (migration 20261224009200). */
 export const LOHN_SERVER_QUELLEN = Object.freeze(["app:stammdaten", "state:lohnsaetze", "state:lohnkonfig", "state:lohnsonderfall", "state:ist", "state:anwesen", "state:durchfuehrung", "state:antraege",
-  "state:conf", "state:conf2", "state:zeitbefunde", "state:verwaltung", "state:buero", "state:buerokonfig", "state:nachweis", "state:azkkorrektur", "state:azkeinstellungen"]);
+  "state:conf", "state:conf2", "state:zeitbefunde", "state:verwaltung", "state:buero", "state:buerokonfig", "state:nachweis", "state:azkkorrektur", "state:azkeinstellungen", "state:monatsabschluss"]);
 const p2 = (n) => String(n).padStart(2, "0");
 const iso = (d) => `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())}`;
 const plus = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + n); return iso(d); };

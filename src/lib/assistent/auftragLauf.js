@@ -42,7 +42,7 @@ export const LAUF_REFUS = Object.freeze({
   ohne_auftrag: { code: "ohne_auftrag", text: "Ohne vorbereiteten Auftrag wird nichts ausgeführt." },
   ohne_schritte: { code: "ohne_schritte", text: "Ein Auftrag ohne Schritte führt nichts aus." },
   ohne_akteur: { code: "ohne_akteur", text: "Wer handelt, braucht einen Namen: ein Profil allein ist keine Person." },
-  ohne_tuer: { code: "ohne_tuer", text: "Diese Tür gibt der Schirm nicht her; der Schritt wird nicht ausgeführt." },
+  ohne_tuer: { code: "ohne_tuer", text: "Das kann Wily hier noch nicht. Es ist nichts passiert. Sag es bitte mit anderen Worten." },
   nicht_versucht: { code: "nicht_versucht", text: "Nicht versucht: ein früherer Schritt ist nicht durchgegangen." },
   nichts_zu_widerrufen: { code: "nichts_zu_widerrufen", text: "An diesem Schritt gibt es nichts zu widerrufen." },
   schon_gesendet: { code: "schon_gesendet", text: "Die Nachricht ist unterwegs: sie wird nicht gelöscht, eine zweite wird vorgeschlagen." },
@@ -58,6 +58,9 @@ export const LAUF_REFUS = Object.freeze({
 //  identifiant, l'étape se refuse en le disant.
 const ADRESSE = /^(ma:\S+|konto:\S+|dispo(:[a-z0-9_-]+)?)$/;
 export const istGlockenAdresse = (an) => ADRESSE.test(txt(an));
+
+/** Les personnes qu'un ordre a touchées, par leur id seulement : « Zeig mir den Verlauf von … » les retrouve. */
+const betroffen = (getan) => [...new Set((getan || []).flatMap((s) => { const a = (s && s.args) || {}; return [a.maId, a.mitarbeiterId, ...(Array.isArray(a.faelle) ? a.faelle.map((f) => f && f.maId) : []), /^ma:/u.test(txt(a.an)) ? txt(a.an).slice(3) : ""]; }).map(txt).filter(Boolean))].slice(0, 12);
 
 // ============================================================
 //  08.10.2026 · Wortlaut 456 ⑤ — UNE PORTE QUI REFUSE SANS LEVER EST UN REFUS.
@@ -267,7 +270,7 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
         akteur: name,
         rolle: opt.akteur && typeof opt.akteur === "object" ? txt(opt.akteur.rolle) || null : null,
         ref: { auftrag: eintrag.id, aufgabe: opt.aufgabe || null, frage: opt.frage || null },
-        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ...(opt.wahl === true ? { stufe: a.stufe || null, ausgang: ausgangVon(bericht) } : {}) },
+        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })), ...(opt.wahl === true ? { stufe: a.stufe || null, ausgang: ausgangVon(bericht), ...(betroffen(getan).length ? { maId: betroffen(getan) } : {}) } : {}) },
       });
       spur = true;
     } catch { spur = false; }

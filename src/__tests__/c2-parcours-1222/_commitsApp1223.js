@@ -262,6 +262,8 @@ export const COMMITS_APP_1223 = Object.freeze([
   "111a05c8d0b34265059c808673acf68b3007c73c",   // Wily : le Ja qui attendait connait aussi la porte de la presence
   "0a96b9aa34c070dc276dc56ae717040c8fe7858d",   // Wily : un « Ja » donne sans reseau attend et part seul
   "01cfdea65bd62eb974380945b39149f3bc5d3d5f",   // Material : ein gelöschter Artikel und ein zurückgesetztes Journal liegen im Papierkorb und
+  "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : une Absage passée n'est plus une alarme, même écrite « 18.11.26 » ; « Baustellen
+  "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily, die 60 häufigen Sätze : zwei neue Aufträge im Plan (herausnehmen, versetzen) und zwa
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
@@ -340,7 +342,6 @@ export const FUSIONEN_APP_1223 = Object.freeze([
   "c66491ddaa78daf3e8f4df289cde9ab02ec99844",   // Z2 : h98-konto du soir (66496e7ffc3)
   "dea0c87e5c41d8a765ff9c342388c9956784a389",   // Z2 : h98-konto de la nuit (9b38214723a)
   "7ad661038a2ccd3cff8215a9a1de16dd8dc60625",   // K7 24.12 (zug25) : lignes combinées 1, morceaux absents des deux parents 0
-  "9251be781fa21a14421b4a3660fd8703c3be2074",   // Zug 34 (cff88317f63) in A1s vier Lots gemischt
 ]);
 /** Les fusions où MaHeute.jsx aussi était en conflit, résolues à la main ; le banc y vérifie qu'aucune ligne ne porte le lot MaOptionen. */
 export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
@@ -353,4 +354,6 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "8f798c3edf1879d17291668b8bd945df00c90b55",   // Wily : « Welche Kosten fehlen? » öffnet den Artikel (24.12, zug33)
   "ad8840522bda4d5621fe41581337f07133a7dd57",   // Wily liest für das Einplanen mehr (24.12, zug39)
   "06c6707767b5621850b5d2c786f64358dccf684c",   // Cockpit : Abwesende zählen nicht (24.12, zug39)
+  "320f8a6a065f99a01e575003cc3d4a3e003684c7",   // ZWILLING-SMART-2 (24.12, lot 21) : zwei Orte zur selben Zeit, rot in der Tagesübersicht (clé wochenplan:zwei_orte_1224, éteinte)
+  "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // ZWILLING-SMART-2 (24.12, lot 21b) : le même import, posé à un endroit où les couches d'avant se relisent
 ]);

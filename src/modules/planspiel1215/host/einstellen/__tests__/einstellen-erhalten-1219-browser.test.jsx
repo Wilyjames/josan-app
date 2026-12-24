@@ -62,7 +62,7 @@ async function buendeln(quelle) {
   writeFileSync(eingang, quelle.replace(/from "src\//g, `from "${process.cwd().split("\\").join("/")}/src/`));
   const leer = { name: "leer", load(id) { if (/[\\/]src[\\/]supabase\.js$/.test(id)) return { code: SUPABASE_LEER, moduleType: "js" };
     if (/\.json$/.test(id) && !id.startsWith("\0")) return { code: `export default ${readFileSync(id, "utf8")};`, moduleType: "js" };
-    return /\.css$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
+    return /\.(?:css|webp|svg)$/.test(id) || id.startsWith("\0leer:") ? { code: "export default ''", moduleType: "js" } : null; },
     resolveId: (src, von) => (/\?(url|raw|worker|inline)(&|$)/.test(src) || (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/"))) ? "\0leer:" + src : null) };
   const define = { "process.env.NODE_ENV": '"production"', "import.meta.env.DEV": "false", "import.meta.env.PROD": "true", "import.meta.env.MODE": '"production"' };
   try { return await einSkript((extra) => rolldown({ input: eingang, transform: { jsx: "react-jsx", define }, plugins: [leer, ...extra], logLevel: "silent" })); }

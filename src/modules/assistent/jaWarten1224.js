@@ -4,7 +4,7 @@
 //  « Deine Eingaben werden gespeichert und später gesendet », et rien ne partait au retour : la personne devait revenir et redire oui.
 //  Ici : l'ordre préparé est gardé (lib/warteliste.js, sous le compte), avec son jeton (`ruf`) : le serveur ne le donne qu'une fois, même après une
 //  réponse perdue ou l'app fermée. Au retour du réseau il passe par les MÊMES portes, qui relisent et jugent. Un refus se dit, avec son motif.
-//  Seulement les gestes de la personne dans son app (voll1224/maTueren.js) ; le Tankbeleg non : il demande de choisir une photo.
+//  Seulement les gestes de la personne dans son app (voll1224/maTueren.js). Un ordre avec photo (FOTO) la fait choisir au « Ja » ; elle attend avec les fichiers.
 //  Clé ma:zwei_geraete_1224 (docs/schalter/ma-zwei-geraete-1224.md), AUS : rien n'est gardé, le refus d'hier.
 // ============================================================
 import { warteliste } from "../../lib/warteliste.js";
@@ -17,12 +17,15 @@ import { laufMelden, laufNehmen, laufRuf, NEHMEN_REFUS } from "./handelnKonto.js
 export const JA_WARTET = "josan:wily:ja:warten:";
 /** Une réponse est là : { id, titel, lauf }. La carte du fil et l'écran l'écoutent. */
 export const JA_DA = "josan:wily-ja";
-const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "maPraesenz", "maTeamDa", "maBautagebuch", "logEreignis"]);
+const TUEREN = new Set(["maSchichtBestaetigen", "maIstZeit", "maAntragSenden", "maMaterialFehlt", "maAbweichung", "maVorschuss", "maTausch", "maNachricht", "maAnliegen", "maPraesenz", "maTeamDa", "maBautagebuch", "maSchichtAblehnen", "maSchichtNochUnsicher", "maAbsage", "maDochKommen", "maTauschAntwort", "maMitfahrtJa", "maMitfahrtNein", "maMitfahrtProblem", "maTankAnfrage", "maTankAnfrageZurueckziehen", "maBelegVerloren", "maUebergabeAntwort", "maMaterialVerlust", "maZeitMeldung", "maAntragWeg", "maVerfuegbar", "maPanne", "maAutoAnfrage", "maUnterkunftProblem", "maUnfall", "maMeineDaten", "maKollegeFehlt", "maKollegeSchreiben", "maTeamSchreiben", "maNichtStoeren", "maProblem", "maAllesGelesen", "logEreignis"]);
 /** Vor Ort, Feierabend, Team : l'heure du « Ja », pas celle de l'envoi (voll1224/ma3Tueren.js). */
-const MIT_UHR = new Set(["maPraesenz", "maTeamDa"]);
+const MIT_UHR = new Set(["maPraesenz", "maTeamDa", "maKollegeFehlt", "maPanne", "maUnfall"]);
+
+/** La photo se choisit au « Ja » ; elle attend dans la file des fichiers et part avec l'ordre. */
+const FOTO = new Set(["maScheinSenden", "maTankbeleg", "maNotfallTankung", "maMaterialZurueck"]);
 
 /** Peut-il attendre ? Tous ses pas sont des gestes de la personne. */
-export const kannWarten = (auftrag) => !!auftrag && Array.isArray(auftrag.schritte) && auftrag.schritte.length > 0 && auftrag.schritte.every((s) => !!s && TUEREN.has(s.porte));
+export const kannWarten = (auftrag) => !!auftrag && Array.isArray(auftrag.schritte) && auftrag.schritte.length > 0 && auftrag.schritte.every((s) => !!s && (TUEREN.has(s.porte) || FOTO.has(s.porte)));
 /** Le compte rendu tant que l'ordre attend : les mots que l'app a déjà. */
 export const wartetLauf = (auftrag) => ({ ok: false, refus: null, auftragId: null, bericht: [{ porte: auftrag.schritte[0].porte, text: auftrag.schritte[0].text, stand: SCHRITT_STAND.WARTET, refus: WARTET_AUF_NETZ }], rueckgaengig: [] });
 export const grundVon = (lauf) => { const g = gefallenerSchritt(lauf && lauf.bericht); return lauf && lauf.ok ? null : (g && g.refus && g.refus.text) || (lauf && lauf.refus && lauf.refus.text) || null; };
@@ -48,6 +51,10 @@ export const jaWarten = warteliste({ vor: JA_WARTET, verzug: 3000, karte: true, 
 /** Après un « Ja » que le serveur n'a pas entendu : gardé → le compte rendu « wartet auf Netz » ; sinon null (le refus d'hier). */
 export async function jaBehalten({ id, auftrag, frage = null }) {
   if (!zweiGeraeteAn() || !host || !id || !kannWarten(auftrag)) return null;
-  const am = new Date().toISOString(), schritte = auftrag.schritte.map((s) => (MIT_UHR.has(s.porte) ? { ...s, args: { ...s.args, am } } : s));
+  const am = new Date().toISOString(), schritte = auftrag.schritte.map((s) => (MIT_UHR.has(s.porte) ? { ...s, args: { ...s.args, am: (s.args && s.args.am) || am } } : { ...s }));
+  for (const s of schritte) if (FOTO.has(s.porte)) {
+    const vorab = host.tueren.maFotoVorab; if (typeof vorab !== "function") return null; const f = await vorab({ porte: s.porte, ruf: (s.args && s.args.ruf) || laufRuf(id) }).catch(() => null);
+    if (!f || !f.ok) return { ok: false, refus: (f && f.refus) || WARTET_AUF_NETZ, auftragId: null, bericht: [], rueckgaengig: [] }; s.args = { ...s.args, fotos: { ids: f.ids, namen: f.namen } };
+  }
   try { const r = await jaWarten.sendenOderWarten({ id, ruf: laufRuf(id), auftrag: { id: auftrag.id || null, titel: auftrag.titel, stufe: auftrag.stufe || null, schritte }, frage }); return r && r.wartet ? wartetLauf(auftrag) : r && r.lauf ? r.lauf : null; } catch { return null; }
 }

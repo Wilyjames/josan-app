@@ -5,7 +5,7 @@
 //  20261218510000), supabase chargé à la demande (même règle que selbst/SelbstFaelle.jsx). Aucune écriture, aucune
 //  absence lue : qui manque est le CHOIX de l'écran. Banc : `porten` injectée.
 // ============================================================
-import { useEffect, useMemo, useState } from "react"; import { BueroVorschlag1224 } from "./bueroVorschlag1224.jsx";   // JUMEAU-3 24.12 : zwilling:buero_vertretung_ja_1224
+import { useEffect, useMemo, useState } from "react"; import { BueroVorschlag1224 } from "./bueroVorschlag1224.jsx"; import { useBueroZeit, bueroZeitBis } from "./bueroKapazitaet1224.js";   // JUMEAU-3 24.12 : zwilling:buero_vertretung_ja_1224
 import { tt } from "../../../../i18n.js";
 import { tagText } from "./modell.js";
 import { DROLE_LABEL } from "../../../../lib/roles.js";
@@ -52,7 +52,7 @@ export function BueroMit1224({ mit = null }) {
 export function BueroEcht({ porten = null, Ansicht = null }) {
   const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
   const [antwort, setAntwort] = useState(null);
-  const [weg, setWeg] = useState([]);
+  const [weg, setWeg] = useState([]), zeit = useBueroZeit();   // zwilling:buero_kapazitaet_1224
   const [runde, setRunde] = useState(0);
   const [um, setUm] = useState(null);
   const audit = v2AuditZwillingAn();
@@ -67,7 +67,7 @@ export function BueroEcht({ porten = null, Ansicht = null }) {
     {!audit && kont ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-buero-nochmal" onClick={nochmal}>{tt("Erneut lesen")}</button></div> : null}</div>;
   const konten = bueroKonten(antwort);
   const b = bueroBild(antwort, weg);
-  if (typeof Ansicht === "function") return <Ansicht konten={konten} bild={b} weg={weg} setWeg={setWeg} um={um} erneut={audit || kont ? nochmal : null} profilName={profilName} fristText={fristText} vorschlag={<BueroVorschlag1224 antwort={antwort} bild={{ ...b, weg: bueroWeg(antwort, weg).weg }} profilName={profilName} fristText={fristText} lesen={P.lesen} neu={() => setRunde((x) => x + 1)} />}
+  if (typeof Ansicht === "function") return <Ansicht konten={konten} bild={b} weg={weg} setWeg={setWeg} um={um} erneut={audit || kont ? nochmal : null} profilName={profilName} fristText={fristText} vorschlag={<BueroVorschlag1224 antwort={antwort} bild={{ ...b, weg: bueroWeg(antwort, weg).weg }} profilName={profilName} fristText={fristText} lesen={P.lesen} neu={() => setRunde((x) => x + 1)} zeit={zeit} />} zeitBis={zeit ? (z) => bueroZeitBis(antwort, z.anProfil, z.frist, zeit, bueroWeg(antwort, weg).weg) : null}
     fuss={kont ? <><BueroUnterschied u={paar.alt ? bueroUnterschied(paar.alt, paar.neu, weg) : null} /><Fachleute id="buero" schluessel={zwillingSchluessel()} gelesen={um} objekte={bueroObjekte(antwort)} /></> : null} />;   // zwilling:buero_frage_1224
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.buero">
