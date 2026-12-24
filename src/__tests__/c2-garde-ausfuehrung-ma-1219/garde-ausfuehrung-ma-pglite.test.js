@@ -77,7 +77,9 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
     expect(f.length).toBeGreaterThan(5);
     // une seule exception : « Nein » lit le statut AVANT la garde, mais le garde est dans vernetzung_auftrag_schritt (appelé
     // ensuite, non exécutable par authenticated) : l'exception 42501 annule tout, rien n'est rendu (④ le prouve)
-    expect(ohne).toEqual(["zwilling_auftrag_nein(uuid,text)"]);
+    // « Ja » : depuis 20261220700600 (texte de la production) la même forme : il lit d'abord si le Ja est tombé (ja_ungueltig_am), puis la garde
+    // de vernetzung_auftrag_schritt refuse (⑤). RESTE CONNU : pour un ordre dont le Ja est tombé, un compte sans droit reçoit PT409 au lieu de 42501.
+    expect(ohne).toEqual(["zwilling_auftrag_ja(uuid)", "zwilling_auftrag_nein(uuid,text)"]);
     const h = (await q("select prosrc s from pg_proc where proname = 'vernetzung_auftrag_schritt'"))[0].s;
     expect(h).toMatch(/zwilling_regler_garde\(\)[\s\S]*from public\.zwilling_auftraege/);
     expect((await q("select has_function_privilege('authenticated', 'public.vernetzung_auftrag_schritt(uuid,text[],text,text,jsonb)', 'execute') r"))[0].r).toBe(false);
@@ -88,6 +90,11 @@ describe("I172 · garde serveur Ausführung · Mitarbeiter", () => {
       expect(await als(wer, "select public.zwilling_auftrag_nein($1, 'x') r", [vorher[0].id])).toBe("42501");
       expect(await als(wer, "select public.zwilling_auftrag_nein($1, 'x') r", ["00000000-0000-4000-8000-0000000000ff"])).toBe("42501");
     }
+    expect(await q("select id, status from public.zwilling_auftraege order by id")).toEqual(vorher);
+  });
+  it("⑤ « Ja » par un MA : 42501 pour un ordre existant comme inconnu, rien changé", async () => {
+    const vorher = await q("select id, status from public.zwilling_auftraege order by id");
+    for (const wer of ["ma", "ma2"]) for (const id of [vorher[0].id, "00000000-0000-4000-8000-0000000000ff"]) expect(await als(wer, "select public.zwilling_auftrag_ja($1) r", [id])).toBe("42501");
     expect(await q("select id, status from public.zwilling_auftraege order by id")).toEqual(vorher);
   });
 });
