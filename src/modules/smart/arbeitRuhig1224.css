@@ -20,14 +20,44 @@
   .shell .content .rf-kraft .sec .kf-zahlen > .kf-zahl:first-child { padding-inline-start: 0; border-inline-start: 0; }
   .shell .content .rf-kraft .sec .kf-zahlen > .kf-zahl > b { font-size: 22px; line-height: 28px; font-weight: 650; }
   .shell .content .rf-kraft .sec .kf-zahlen > .kf-zahl > span { font-size: 12.5px; line-height: 18px; font-weight: 450; color: var(--tx-muted); }
-  .shell .content .rf-kraft .kf-liste.kf-liste > .kf-item.kf-item { position: relative; padding: 16px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
-  .shell .content .rf-kraft .kf-liste.kf-liste > .kf-item.kf-item:first-child { border-top: 0; }
-  .shell .content .rf-kraft .kf-item .kf-lt-betraege { padding: 8px 0 0; border: 0; background: none; }
-  .shell .content .rf-kraft .kf-item .kf-lt-betraege .kf-k { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
-  .shell .content .rf-kraft .kf-item .kf-lt-betraege b { font-size: 14px; line-height: 21px; font-weight: 600; }
-  .shell .content .rf-kraft .kf-item .kf-lt-akt > button { min-height: 36px; padding: 0 14px; border-radius: 8px; box-shadow: none; font-size: 14px; line-height: 21px; font-weight: 600; }
+  /* Une demande : le trajet et le montant à gauche, les gestes à droite. kf-design-1211.css pèse un id, d'où les !important. */
+  .shell .content .rf-kraft .kf-liste > .kf-item { position: relative; padding: 16px 0 !important; border: 0 !important; border-top: 1px solid var(--linie-weich) !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
+  .shell .content .rf-kraft .kf-liste > .kf-item:first-child { border-top: 0 !important; padding-top: 4px !important; }
+  .shell .content .rf-kraft .kf-liste > .kf-item:hover { border-color: var(--linie-weich) !important; }
+  .shell .content .rf-kraft .kf-liste > .kf-item[data-anker="kraftstoff.anfrage"] { display: grid !important; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px !important; }
+  .shell .content .rf-kraft .kf-liste > .kf-item[data-anker="kraftstoff.anfrage"] > :is(.kf-item-h, .kf-item-g, .kf-route, .kf-item-z, .kf-lt-betraege, .kf-lt-akt, .kf-lt-form, .hint) { grid-column: 1 / -1; }
+  .shell .content .rf-kraft .kf-liste > .kf-item[data-anker="kraftstoff.anfrage"] > .kf-lt-betraege { grid-column: 1; align-self: center; }
+  .shell .content .rf-kraft .kf-liste > .kf-item[data-anker="kraftstoff.anfrage"] > .kf-lt-betraege + .kf-lt-akt { grid-column: 2; align-self: center; margin: 0; }
+  .shell .content .rf-kraft .kf-item .kf-item-t { font-size: 15px !important; line-height: 20px !important; font-weight: 600 !important; }
+  .shell .content .rf-kraft .kf-item .kf-chip { padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; font-size: 12.5px !important; line-height: 18px !important; font-weight: 500 !important; }
+  .shell .content .rf-kraft .kf-item .kf-item-d { font-size: 12.5px !important; line-height: 18px !important; }
+  .shell .content .rf-kraft .kf-item :is(.kf-item-g, .kf-item-z, .kf-pt) { font-size: 14px !important; line-height: 21px !important; }
+  .shell .content .rf-kraft .kf-item .kf-lt-betraege { padding: 8px 0 0 !important; border: 0 !important; background: none !important; }
+  .shell .content .rf-kraft .kf-item .kf-lt-b .kf-k { font-size: 12.5px !important; line-height: 18px !important; font-weight: 450 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  .shell .content .rf-kraft .kf-item .kf-lt-b b { font-size: 15px !important; line-height: 20px !important; font-weight: 600 !important; }
+  .shell .content .rf-kraft .kf-item .kf-lt-b .inp.kf-betrag { min-height: 36px !important; border-radius: 8px !important; }
+  .shell .content .rf-kraft .kf-item .kf-lt-akt > button { min-height: 36px !important; padding: 0 14px !important; border-radius: 8px !important; font-size: 14px !important; line-height: 21px !important; font-weight: 600 !important; box-shadow: none !important; }
+
+  .shell .content .rf-kraft .lnp-gruppe .lnp-kopf { flex-direction: row !important; align-items: baseline; justify-content: space-between; }
+  .shell .content .rf-kraft .lnp-gruppe .lnp-kopf > .lnp-titel { width: auto !important; flex: 1 1 auto; min-width: 0; }
+  .shell .content .rf-kraft .lnp-gruppe .lnp-meta { gap: 2px 12px !important; font-size: 12.5px !important; line-height: 18px !important; }
+  .shell .content .rf-kraft .lnp-gruppe .lnp-meta > * { font-size: 12.5px !important; line-height: 18px !important; }
+  .shell .content .rf-kraft .aufg-filter .chip-pick { min-height: 32px !important; border-radius: 8px !important; font-size: 12.5px !important; line-height: 18px !important; }
+  .shell .content .rf-kraft .aufg-filter .lnp-hinweis { font-size: 12.5px !important; line-height: 18px !important; }
 
   /* Durchführung */
+  .shell .content .rf-komm-df .sec-b > .kpis { gap: 12px 0; padding: 4px 0 12px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+  .shell .content .rf-komm-df .sec-b > .kpis > .kpi.kpi { min-height: 0; padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .rf-komm-df .sec-b > .kpis > .kpi.kpi:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .rf-komm-df .sec-b > .kpis .kv { font-size: 22px; line-height: 28px; font-weight: 650; }
+  .shell .content .rf-komm-df .sec-b > .kpis .kl { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; }
+  .shell .content .rf-komm-df .sec-b > .kpis .kpi-sub { font-size: 12.5px; line-height: 18px; }
+  .shell .content .rf-komm-df .sec-h .wchip, .shell .content .rf-komm-df .sec-h .kf-chip { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 500; }
+  .shell .content .rf-komm-df .sec-b > .kf-lt-akt > button { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; line-height: 21px; }
+  /* le même geste sur chaque ligne : au contour, une colonne de boutons pleins crierait */
+  .shell .content .rf-komm-df .sec-b > .kf-item .kf-lt-akt button.bst-ok { border: 1px solid var(--linie) !important; background: none !important; color: var(--tinte) !important; }
+  .shell .content .rf-komm-df .sec-b > .kf-item .kf-lt-akt button.bst-ok:hover { background: color-mix(in srgb, var(--tinte) 5%, transparent) !important; }
+  .shell .content .rf-komm-df .sec-b > .kf-item .wchip { padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 500; }
   .shell .content .rf-komm-df .sec-b > .kf-item.kf-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: center; margin: 0; padding: 14px 0; border: 0; border-top: 1px solid var(--linie-weich); border-radius: 0; background: none; box-shadow: none; }
   .shell .content .rf-komm-df .sec-b > .kf-item.kf-item:first-child { border-top: 0; }
   .shell .content .rf-komm-df .sec-b > .kf-item.kf-item > * { grid-column: 1; }
@@ -49,10 +79,17 @@
   .shell .content .rf-komm-df .pkx-name > .tagfn { padding: 0; border: 0; background: none; font-size: 12.5px; line-height: 21px; font-style: normal; font-weight: 450; color: var(--tx-muted); }
   .shell .content .rf-komm-df .pkx-row .fns { font-size: 12.5px; line-height: 18px; }
   .shell .content .rf-komm-df .pkx-row .wchip { min-height: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 18px; font-weight: 500; }
-  .shell .content .rf-komm-df .pkx-row .anw { min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 12.5px; line-height: 18px; font-weight: 600; }
+  .shell .content .rf-komm-df .pkx-row .pk-geste .anw-btns { flex-wrap: nowrap; }
+  .shell .content .rf-komm-df .pkx-row .anw { min-height: 36px; padding: 0 8px; white-space: nowrap; border-radius: 8px; font-size: 12.5px; line-height: 18px; font-weight: 600; }
   .shell .content .rf-komm-df .pkx-actions .btn-ghost.sm { min-height: 36px; padding: 0 14px; border-radius: 8px; font-size: 14px; font-weight: 600; }
 
   /* Alle Aufgaben */
+  .shell .content .ko-aufgaben .kpis.taa-kpis { gap: 12px 0; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shell .content .ko-aufgaben .kpis.taa-kpis > .kpi.taa-kpi { padding: 0 16px; border: 0; border-inline-start: 1px solid var(--linie-weich); border-radius: 0; background: none !important; box-shadow: none; }
+  .shell .content .ko-aufgaben .kpis.taa-kpis > .kpi.taa-kpi:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .shell .content .ko-aufgaben .taa-kpis .kl { text-transform: none !important; font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; }
+  .shell .content .ko-aufgaben .taa-kpis .kv { font-size: 22px; line-height: 28px; font-weight: 650; }
+  .shell .content .ko-aufgaben .taa-kpis .kpi-sub { font-size: 12.5px; line-height: 18px; }
   .shell .content .ko-aufgaben .taa-filter { padding: 16px 0 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .shell .content .ko-aufgaben .taa-filter .lbl { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--tx-muted); }
   .shell .content .ko-aufgaben .taa-gruppe.kf-item { padding: 16px 18px; border: 1px solid var(--linie-weich); border-radius: 12px; background: var(--flaeche); box-shadow: none; }
@@ -76,4 +113,8 @@
   .shell .content .pj .kpis .kpi:first-child { padding-inline-start: 0; border-inline-start: 0; }
   .shell .content .pj .kpis .kpi .kv { font-size: 22px; line-height: 28px; font-weight: 650; }
   .shell .content .pj .kpis .kpi .kl { font-size: 12.5px; line-height: 18px; font-weight: 450; letter-spacing: 0; }
+}
+/* Durchführung à 768 : deux chiffres par rangée, la seconde rangée part du même bord */
+@media screen and (min-width: 641px) and (max-width: 900px) {
+  .shell .content .rf-komm-df .sec-b > .kpis > .kpi.kpi:nth-child(odd) { padding-inline-start: 0; border-inline-start: 0; }
 }
