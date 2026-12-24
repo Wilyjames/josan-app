@@ -2,7 +2,7 @@
 //  24.12.2026 · Lohn-Lektüre (Los 4) — IST DER LOHN DIESER PERSON FREIGEGEBEN ? Drei Antworten statt zwei.
 //   · « frei » : freigegeben · « offen » : nicht freigegeben · « ungelesen » : Netz, Sitzung oder keine Auskunft.
 //  Darf das Konto state:lohnfreigabe nicht lesen (20261113433000 : lohn.select), antwortet der Server 200 und leer, wie bei
-//  « gibt es nicht ». Dann fragt die App ihn beim Speichern nur ja oder nein (lohn_freigegeben_frage, 20261224009900) :
+//  « gibt es nicht ». Dann fragt die App ihn beim Speichern nur ja oder nein (lohn_freigegeben_frage, 20261224003700) :
 //  kein Betrag, kein Datum, kein Name. Ist die Funktion noch nicht gesetzt, gilt das Verhalten von bisher (« offen »).
 //  Kein Recht ändert sich.
 // ============================================================

@@ -1,10 +1,10 @@
-// 24.12.2026 · lohn_freigegeben_frage (20261224009900, noch nicht gesetzt) : ja / nein für den, der heute schon Lohnabzüge
+// 24.12.2026 · lohn_freigegeben_frage (20261224003700, noch nicht gesetzt) : ja / nein für den, der heute schon Lohnabzüge
 // schreiben darf ; null für alle anderen ; state:lohnfreigabe bleibt verschlossen. Alle Migrationen, PGlite, Daten erfunden.
 import { it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
 import { baseAufbauen, setzen, U } from "../../../__tests__/w4/_ma-schreiben.js";
 
-const DATEI = "20261224009900_lohn_freigegeben_frage_1224";
+const DATEI = "20261224003700_lohn_freigegeben_frage_1224";
 let db; const ID = {};
 const als = async (wer, sql, p = []) => {
   const uid = ID[wer] || U[wer], rolle = (await db.query("select role::text r from public.profiles where id = $1", [uid])).rows[0];

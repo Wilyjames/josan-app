@@ -1,12 +1,12 @@
 -- =============================================================================
--- 20261224009900 · Lecture paie, lot 4 (24.12.2026) — « CE LOHN EST-IL DÉJÀ LIBÉRÉ ? » OUI OU NON. PAS POSÉE (numéro provisoire).
+-- 20261224003700 · Lecture paie, lot 4 (24.12.2026) — « CE LOHN EST-IL DÉJÀ LIBÉRÉ ? » OUI OU NON. PAS POSÉE (numéro provisoire).
 -- Le Kraftstoff-Manager peut retenir une avance sur la paie (« Mit Lohn aufgerechnet »), mais ne lit pas state:lohnfreigabe : le serveur
 -- lui rend vide, et la retenue tombait dans une paie déjà libérée.
 -- Cherché avant : aucune fonction ne répond pour un mois ET une personne (lohnmonat_geschlossen : le mois seul ; il reste jugé comme hier).
 -- RÉPONSE : true = libéré, false = pas libéré, null = on ne le dit pas : à qui ne peut pas faire ce geste aujourd'hui (schreiben.kraftstoff ou
 -- schreiben.lohn_abzuege, les deux parts de state:fuelreq qui portent les retenues ; jamais un Mitarbeiter), ou si le magasin est illisible.
 -- Ni montant, ni date, ni auteur. Aucun droit, aucune ligne de matrice, aucune donnée ne change ; state:lohnfreigabe reste fermé.
--- Sans cette fonction, l'app fait comme hier. Rejouable. Inverse : supabase/rollback/20261224009900_lohn_freigegeben_frage_1224_inverse.sql
+-- Sans cette fonction, l'app fait comme hier. Rejouable. Inverse : supabase/rollback/20261224003700_lohn_freigegeben_frage_1224_inverse.sql
 -- Banc : src/modules/kraftstoff/__tests__/lohn-freigegeben-frage-1224-pglite.test.js
 -- =============================================================================
 create or replace function public.lohn_freigegeben_frage(p_monat text, p_ma_id text)
@@ -35,4 +35,4 @@ $$;
 revoke all on function public.lohn_freigegeben_frage(text, text) from public, anon;
 grant execute on function public.lohn_freigegeben_frage(text, text) to authenticated, service_role;
 comment on function public.lohn_freigegeben_frage(text, text) is
-  '20261224009900 : ce Lohn (mois, personne) est-il libéré ? true/false ; null à qui n''a ni schreiben.kraftstoff ni schreiben.lohn_abzuege. Ni montant, ni date, ni auteur.';
+  '20261224003700 : ce Lohn (mois, personne) est-il libéré ? true/false ; null à qui n''a ni schreiben.kraftstoff ni schreiben.lohn_abzuege. Ni montant, ni date, ni auteur.';
