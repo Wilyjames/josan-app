@@ -6,6 +6,7 @@ import { rechnungFehltQuelle } from "../c2Quellen.js";
 import { rechnungFehltFuerTodo } from "../../modules/ln/rechnungFehltStand.js";
 import { autoTodos } from "../../modules/todo/logic.js";
 import { entscheidungen } from "../entscheidungen.js";
+import { kompassFuerProfil } from "../kompass.js";
 import { wasLiegtBei, zielVon } from "../../modules/zwillingNeu/kern/liste.js";
 import { rechnung } from "../../modules/planspielFassung/direkt/faelle/nachlauf.js";
 import { wortZu } from "../../modules/zwillingNeu/kern/worte.js";
@@ -31,6 +32,11 @@ describe("Rechnungsregister ist leer", () => {
     F._readFromFuerBank({ "entscheidungen:rechnung_fehlt": "an", "business:rechnung_fehlt_alle_wochen_1213": "an" });
     const e = entscheidungen({ rechnungFehlt: quelle(LEER) }).filter((x) => x.regel === "rechnung_fehlt");
     expect(e).toHaveLength(1); expect(e[0]).toMatchObject({ id: "rechnung_fehlt:register-leer", text: "Rechnungsregister ist leer", anzahl: 1 }); expect(e[0].ursache).toMatch(/ 4 Kästen /);
+  });
+  it("la Lage ouvre l'écran où l'import se fait ; sans ce menu, le Plan comme avant", () => {
+    F._readFromFuerBank({ "entscheidungen:rechnung_fehlt": "an", "business:rechnung_fehlt_alle_wochen_1213": "an" });
+    const auf = (p, l) => kompassFuerProfil(p, { rechnungFehlt: l }).aufgaben.filter((a) => a.regel === "rechnung_fehlt").map((a) => a.aktion.view);
+    expect(auf("lnb", quelle(LEER))).toEqual(["ln"]); expect(auf("einsatzleiter", quelle(LEER))).toEqual(["plan"]); expect(new Set(auf("lnb", quelle(null)))).toEqual(new Set(["plan"]));
   });
   it("les mots et le bouton : l'import pour qui en a le droit, l'onglet Rechnungen pour les autres", () => {
     const f = { id: "rechnung_fehlt:register-leer", regel: "rechnung_fehlt", ziel: "plan" };
