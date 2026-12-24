@@ -9,7 +9,7 @@ import { tt } from "../../../i18n.js";   import "./belegKommentar.css"; import "
 import { euro } from "../../../lib/format.js"; import { DROLE_LABEL } from "../../../lib/roles.js"; import { datumDe } from "../logic.js"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx";   // M40-BV1 04.12 : LinienIcon = l icône de la marque (porte visuelle B2) ; HF 30.11 : le rôle de l'acteur en libellé (journal stellvertretend)
 import { EINGANG, EINGANG_LABEL, BEGRUENDUNG_MIN, markeText, plausibilitaet, formularFehler, kontrolleFiltern,
   belegStellvertretendAn, belegStellvertretend, protokollLesen, instantTag } from "../belegStellvertretend.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { StellvertretendKopf, KOPF_CSS } from "../stellvertretendKopf1214.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { BLATT_FUSS } from "./blattFuss.js"; import DatumFeld from "../../../components/DatumFeld.jsx"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { StellvertretendKopf, KOPF_CSS } from "../stellvertretendKopf1214.jsx"; import { hfTexteAn } from "../../../lib/hotfixTexte1214.js";   // Wortlaut 459 : jamais de <select> natif (M13, 03.12 : cinq listes du dialogue et du protocole étaient natives)
 
 /** La marque visible partout où le Beleg apparaît (Leitstand, et le Mitarbeiter sur SA transaction). */
 export function StellvertretendMarke({ beleg }) {
@@ -81,7 +81,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
           <JosanWahl className="inp" value={f.transaktionId} onChange={set("transaktionId")} data-feld="transaktionId" disabled={ersetzen}>
             <option value="">—</option>
             {karten.filter((k) => k.transaktion && (!f.maId || (k.maId || k.transaktion.maId) === f.maId)).map((k) => (
-              <option key={k.transaktion.id} value={k.transaktion.id}>{(k.nummer ? k.nummer + " · " : "") + (instantTag(k.transaktion.gesendetAm || k.transaktion.createdAt) || "") + " · " + euro(k.transaktion.betrag)}</option>))}   {/* M3 c3ox (29.11) : le JOUR DE BERLIN, celui que comparent la porte 901700 et plausibilitaet (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}
+              <option key={k.transaktion.id} value={k.transaktion.id}>{(k.nummer ? k.nummer + " · " : "") + (datumDe(instantTag(k.transaktion.gesendetAm || k.transaktion.createdAt)) || "") + " · " + euro(k.transaktion.betrag)}</option>))}   {/* M3 c3ox (29.11) : le JOUR DE BERLIN, celui que comparent la porte 901700 et plausibilitaet (hier : le jour UTC, la veille entre 00:00 et 01:00/02:00) */}
           </JosanWahl></label>
         <FeldFehler x={fehlerVon("transaktionId")} />
         <fieldset className="lbl" data-feld="eingang"><legend>{tt("Eingang über")} *</legend>
@@ -114,7 +114,7 @@ export function BelegStellvertretendDialog({ a, optionen = [], ersetzen = false,
           <label><input type="checkbox" checked={f.ersetzenBestaetigt} onChange={set("ersetzenBestaetigt")} data-feld="ersetzenBestaetigt" /> {tt("ersetzen — die alte Datei bleibt archiviert erhalten")}</label>
           <FeldFehler x={fehlerVon("ersetzenBestaetigt")} />
         </>}
-        <div className="btn-row" style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 12 }}>
+        <div className="btn-row" style={BLATT_FUSS}>
           <button type="button" className="btn-ghost" onClick={onClose} disabled={busy}>{tt("Abbrechen")}</button>
           <button type="button" className="btn-prim" onClick={bestaetigen} disabled={busy || !!betragFehler} title={betragFehler ? tt("Betrag prüfen — siehe Hinweis am Feld") : ""} data-knopf="bestaetigen">
             {busy ? tt("Wird gespeichert …") : tt(ersetzen ? "Ersetzen und protokollieren" : "Hochladen und protokollieren")}</button>
