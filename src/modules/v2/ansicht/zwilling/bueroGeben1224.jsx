@@ -55,9 +55,10 @@ ${A} :is(.bn-geben .v2e-knopf,.bn-klein){min-height:2.25rem;border-radius:.5rem;
 ${A} .bn-geben .v2e-knopf[data-haupt]{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
 ${A} .bn-wege .jw{width:auto;min-width:14rem}
 ${A} .bn-geben .bn-v{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+${A} .bn-geben .bn-v .v2e-knopf{flex:none;white-space:nowrap;hyphens:manual}
 ${A} .bn-klein{margin-top:.375rem}
 ${A} [data-anker="v2.buero.unterschied"]{border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none;box-shadow:none;padding:.75rem 0 0}
 ${A} [data-buero-text]{hyphens:manual;-webkit-hyphens:manual}
-@container v2e (max-width:33.99rem){${A} .bn-wege{flex-direction:column;align-items:stretch}${A} :is(.bn-geben .v2e-knopf,.bn-klein){height:auto;min-height:2.75rem;padding-block:.5rem}
+@container v2e (max-width:33.99rem){${A} .bn-wege{flex-direction:column;align-items:stretch}${A} .bn-geben .bn-v{flex-direction:column;align-items:stretch;gap:.625rem}${A} :is(.bn-geben .v2e-knopf,.bn-klein){height:auto;min-height:2.75rem;padding-block:.5rem}
 ${A} .bn-konten{display:grid}${A} .bn-konten button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:auto;min-height:2.75rem;padding-block:.5rem;text-align:left}}
 `;
