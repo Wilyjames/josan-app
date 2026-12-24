@@ -67,6 +67,7 @@ export function schnellNeu({ zeige, porten = {} }) {
     for (const f of reihe) { if (!gilt()) return; const ids = gruppen.get(f.id), r = await frag({ ...erst, ids }); erst = {}; if (!gilt()) return; antworten.set(schluessel(ids), r); bild(); await p.atmen(); }
   };
   const still = (q) => q.catch((e) => { console.warn("[entscheidungen] schnell:", String((e && e.message) || e).slice(0, 200)); });
+  M = Promise.resolve().then(p.laden); M.catch(() => { M = null; });   // les modules partent avec la lecture de la semaine, pas après elle ; tombés : redemandés
   const fertig = still(Promise.resolve().then(p.appStand).then((s) => (lauf ? null : eine(s, p.uhr(), false))));
   return { stop, fertig, frisch: ({ AS, jetzt, woche = null }) => still(Promise.resolve().then(() => eine(AS.appStand(), jetzt, true, woche))).finally(zu) };
 }

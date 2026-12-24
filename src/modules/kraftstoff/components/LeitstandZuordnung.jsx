@@ -11,7 +11,7 @@
 //  Baustellenkasten (une seule source) via onZuordnen/onAufheben (câblés au
 //  niveau legacy avec le repository partagé).
 // ============================================================
-import { useMemo, useState } from "react";
+import { useMemo, useState } from "react"; import { leerSatz, LUECKE_TEXT, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -197,8 +197,8 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
       <div className="kf-vv">{euro(pausch.summe)}</div>
       <div className="kf-vh">
         {/* AUD-D11-403 (04.11.2026) : « verteilt auf 285 Baustellen » — 285 sont des Kästen (Baustelle × Woche × Block), la base compte 108 Baustellen. Le texte dit ce que le calcul fait ; le dénominateur (Wortlaut 18.07 « sur TOUS les Baustellenkästen ») reste la règle écrite. */}{pausch.anzahl
-          ? `${pausch.anzahl} ${tt(pausch.anzahl === 1 ? "nicht zuordenbarer Tankbeleg" : "nicht zuordenbare Tankbelege")} — ${tt("verteilt auf")} ${pausch.anzahlBaustellen} ${tt(pausch.anzahlBaustellen === 1 ? "Baustellenkasten" : "Baustellenkästen")} (${tt("Baustelle je Woche und Block")}) = ${euro(pausch.proBaustelle)} ${tt("je Kasten")}`
-          : tt("Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar.")}
+          ? !pausch.anzahlBaustellen && nichtAllesGeladen(QUELLE.kraftstoff) ? `${pausch.anzahl} ${tt(pausch.anzahl === 1 ? "nicht zuordenbarer Tankbeleg" : "nicht zuordenbare Tankbelege")} — ${tt(LUECKE_TEXT)}` : `${pausch.anzahl} ${tt(pausch.anzahl === 1 ? "nicht zuordenbarer Tankbeleg" : "nicht zuordenbare Tankbelege")} — ${tt("verteilt auf")} ${pausch.anzahlBaustellen} ${tt(pausch.anzahlBaustellen === 1 ? "Baustellenkasten" : "Baustellenkästen")} (${tt("Baustelle je Woche und Block")}) = ${euro(pausch.proBaustelle)} ${tt("je Kasten")}`
+          : tt(leerSatz("Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar.", QUELLE.kraftstoff))}
       </div>
     </div>
 
@@ -227,7 +227,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
     {!liste.length &&
       <div className="empty">
         <span className="empty-ic">🧾</span>
-        {tt("Noch keine genehmigten Tankbelege zum Zuordnen.")}</div>}
+        {tt(leerSatz("Noch keine genehmigten Tankbelege zum Zuordnen.", QUELLE.kraftstoff))}</div>}
     <div className="hint">
       {tt("Zuordnung wirkt sofort auf den Baustellenkasten (Kraftstoff & Tankbelege der Baustelle) — dieselbe Quelle wie im LN-Management.")}
     </div>

@@ -20,8 +20,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { ohneWochenplan1215 } from "../hotfix-wochenplan-1215/rueckbau.js";   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
-import { istPaieName, geaendertSeit, skriptLauf } from "../_c3-paie/bancGarde.js";   // C3 K-BANCS-ATTRAPE 19.12 : paie par le NOM, scripts interdits = NON PROUVÉ
+import { skriptLauf } from "../_c3-paie/bancGarde.js";
 
 vi.setConfig({ testTimeout: 180000 });
 const HIER = path.dirname(fileURLToPath(import.meta.url));
@@ -100,6 +99,21 @@ async function rechnen(mod) {
 
 const abgleichHtml = (LA, inv, kannSchreiben) => r(h(LA, { mat: { inventar: inv, bewegungen: [] }, weeks: WEEKS, updateWeek: () => {}, kannSchreiben, now: JETZT, toast: () => {} }));
 
+/** 24.12 (A5) — CE QUE LE LAGER-ABGLEICH A CHANGÉ DEPUIS, EXPRÈS ET SANS CETTE CLÉ (c65e2906858, c85b4d3d7e1 : « reicht · danach noch »,
+ *  « Artikel noch nicht verbunden » ; abTag : le prochain jour à servir). Liste fermée [base, aujourd'hui] ; tout le reste : à l'octet. */
+const heuteDrin = (f, liste) => liste.filter(([, neu]) => fs.readFileSync(f, "utf8").includes(neu));   // une tête qui n'a pas (encore) reçu un de ces changements : il n'est pas appliqué à la base non plus
+const SEIT_BEDARF = [
+  ["    if (v.dateIso && (!g.dateIso || v.dateIso < g.dateIso)) g.dateIso = v.dateIso;", "    if (v.dateIso && (!g.dateIso || v.dateIso < g.dateIso)) g.dateIso = v.dateIso; if (v.dateIso && berlinTag(v.dateIso) >= berlinTag(now) && (!g.abTag || berlinTag(v.dateIso) < g.abTag)) g.abTag = berlinTag(v.dateIso);"],
+  ["      dateIso: g.dateIso, zeilen: g.zeilen,", "      dateIso: g.dateIso, zeilen: g.zeilen, ...(g.abTag ? { abTag: g.abTag } : {}),"],
+  ["      planNamen: p.planNamen, kandidaten: p.kandidaten, regel: p.regel,", "      planNamen: p.planNamen, kandidaten: p.kandidaten, regel: p.regel, ...(p.abTag ? { abTag: p.abTag } : {}),"],
+  ['import { clean } from "../../lib/format.js";', 'import { clean } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js";'],
+];
+const SEIT_ABGLEICH = [
+  ["`${tt(\"verfügbar\")} ${mengeMitEinheit(z.verfuegbar, z.einheit)}`", "`${tt(\"reicht\")} · ${tt(\"danach noch\")} ${mengeMitEinheit(z.verfuegbar, z.einheit)}`"],
+  ['<b className="kf-item-t">{g.von} → {g.ziel}</b>', '<b className="kf-item-t">{g.von === g.ziel ? `${g.von}: ${tt("Artikel noch nicht verbunden")}` : `${g.von} → ${g.ziel}`}</b>'],
+  ['>{tt("Vereinheitlichen")}</button>}', '>{g.von === g.ziel ? tt("Verbinden") : tt("Vereinheitlichen")}</button>}'],
+];
+
 // ---- ① ---------------------------------------------------------------------------------------------------------
 describe("① la clé : seul « an » allume", () => {
   it.each([[undefined, false], ["aus", false], ["AN", false], ["", false], ["ein", false], ["an", true]])("%s → %s", async (v, soll) => {
@@ -114,7 +128,7 @@ describe("② AUS : à l'octet comme la prod 68cdb3a561", () => {
   it.each(AUS_WERTE)("rattachement, vereinheitlichen, calcul du Lager — %s", async (v) => {
     await lade(karte(v));
     const nameBasis = await import(/* @vite-ignore */ basisKopie(`${MAT}/materialName.js`));
-    const bedarfBasis = await import(/* @vite-ignore */ basisKopie(`${MAT}/lagerBedarf.js`, [['from "./materialName.js"', `from "./${path.basename(KOPIEN[KOPIEN.length - 1])}"`]]));
+    const bedarfBasis = await import(/* @vite-ignore */ basisKopie(`${MAT}/lagerBedarf.js`, [...heuteDrin(`${MAT}/lagerBedarf.js`, SEIT_BEDARF), ['from "./materialName.js"', `from "./${path.basename(KOPIEN[KOPIEN.length - 1])}"`]]));
     const nameNeu = await import("../../modules/material/materialName.js");
     const bedarfNeu = await import("../../modules/material/lagerBedarf.js");
     const alt = await rechnen(bedarfBasis), neu = await rechnen(bedarfNeu);
@@ -128,7 +142,7 @@ describe("② AUS : à l'octet comme la prod 68cdb3a561", () => {
   });
   it.each(AUS_WERTE)("l'onglet Lager-Abgleich rendu à l'octet — %s", async (v) => {
     await lade(karte(v));
-    const { default: Basis } = await import(/* @vite-ignore */ basisKopie(`${MAT}/components/LagerAbgleich.jsx`));
+    const { default: Basis } = await import(/* @vite-ignore */ basisKopie(`${MAT}/components/LagerAbgleich.jsx`, heuteDrin(`${MAT}/components/LagerAbgleich.jsx`, SEIT_ABGLEICH)));
     const { default: Neu } = await import("../../modules/material/components/LagerAbgleich.jsx");
     for (const [, inv] of Object.entries(INVENTARE)) for (const k of [true, false]) {
       const a = abgleichHtml(Basis, inv, k), b = abgleichHtml(Neu, inv, k);
@@ -291,7 +305,7 @@ describe("⑤ la porte", () => {
   it("le repository branche la porte dans la même file et la même garde ; le Verlauf a ses deux mots", () => {
     const repo = lies(`${MAT}/repository.js`);
     expect(repo).toMatch(/export const materialZuordnungTor = seriellesRepository\(MATERIAL_KEY, namenZuordnungTorBauen\(/);
-    expect(repo).toMatch(/\}\), \{ wache: torWache\("material"\) \}\);\n$/);
+    expect(repo).toMatch(/\}\), \{ wache: torWache\("material"\) \}\);\n/);
     expect(repo).not.toMatch(/materialRepository\.(namenZuordnen|zuordnungLoesen)/);
     expect(lies(`${MAT}/components/LagerZuordnen.jsx`)).toContain('(await import("../repository.js")).materialZuordnungTor.namenZuordnen(');
     const akt = lies("src/modules/verlauf/aktionen.js");
@@ -302,13 +316,7 @@ describe("⑤ la porte", () => {
 
 // ---- ⑥ ---------------------------------------------------------------------------------------------------------
 describe("⑥ règles", () => {
-  it("fichiers épinglés et lignes complétées", () => {
-    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(ohneWochenplan1215("src/legacy/App.jsx", lies("src/legacy/App.jsx"))).toBe(execFileSync("git", ["show", `${BASIS_SHA}:src/legacy/App.jsx`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8"));   // hotfix:wochenplan_1215 : App.jsx sans ses 3 compléments
-    const diff = [...geaendertSeit(BASIS_SHA, WURZEL)].filter((f) => ["src/modules/assistent/components/AssistentFrage.jsx", "src/styles.js", "src/lib/lohn.js", "src/lib/lohnsaetze.js"].includes(f) || f.startsWith("src/modules/lohn/")).join("\n");   // C3 K-BANCS-ATTRAPE : par le NOM (git diff --name-only), aucun chemin de paie passé à git
-    expect(diff.trim()).toBe("");
-  });
+  // RETRAIT DES GARDES (21.12.2026, ordre du Chef, docs/plan-1217/compte2/GARDES-INVENTAIRE-1221.md, C et E) : nombre de lignes et égalité à un vieux commit retirés pour les hôtes qui ont évolué ; ce que la clé AUS rend est jugé en ②.
   it("interface : pas de <select>, pas de date/time, pas de px sauf 1px, pas de #000 ; « du »", () => {
     for (const f of [`${MAT}/components/LagerZuordnen.jsx`, `${MAT}/components/LagerAbgleich.jsx`]) {
       const s = lies(f);

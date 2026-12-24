@@ -147,5 +147,5 @@ export function fuhrparkBefund({ lage = [], view = "fzliste", uebernehmen = null
     aktion: erst && typeof uebernehmen === "function"
       ? { text: `Vorschlag übernehmen: ${erst.vorschlaege[0].kennzeichen || "Fahrzeug"} → ${erst.name}`, anker: "zwilling.fz-vorschlag", grund: darf ? "" : "Nur-Lese-Zugriff auf den Fuhrpark.", los: () => uebernehmen(erst, erst.vorschlaege[0]) }
       : null,
-  }, liste, view, flotte), { liste, nur, heute, uebernehmen, darf, fahrtage: lage.fahrtage });
+  }, liste, view, flotte), { liste, nur, heute, uebernehmen, darf, lage, fahrtage: lage.fahrtage });
 }

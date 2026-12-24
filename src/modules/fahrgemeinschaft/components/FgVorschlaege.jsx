@@ -6,12 +6,12 @@
 //  À l'ouverture, les FG confirmées du jour sont confrontées au plan
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
-import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useEffect, useMemo, useRef, useState } from "react"; import { leerSatz, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
 import { euro, gleicherName } from "../../../lib/format.js";
-import { geocode, hav, geoCacheVorladen } from "../../../lib/geo.js";
+import { hav, geoCacheVorladen } from "../../../lib/geo.js"; import { adressenOrten, KARTE_STUMM } from "../adressenOrten1224.js";
 import { fgVorschlagRepository, fahrgemeinschaftenRepository, fgProblemRepository } from "../repository.js";
 import { fgAnalyse, baustellenMitBedarf, fgNichtDabei, fgPlanGeaendert, fgDurchfuehrungFehler, berlinUhr, ersparnisAnzeige } from "../logic.js"; import { berlinTag } from "../../../lib/dates.js";   // 04.11.2026 · AUD-D13-001
 import { notificationsRepository } from "../../notifications/repository.js"; import RessourcenAutopilot from "../../autopilotRessourcen/RessourcenAutopilot.jsx"; import { fgAnalyseHand, fgLage, fgAdressenGeladen } from "../../autopilotRessourcen/haende.js";   /* AUTO-RES 14.12 : l'analyse du lendemain lancée seule, autopilot:res_1214 + zwilling:autopilot_1214, niveau ≥ 4 (AUS : rien de monté) */
@@ -22,7 +22,7 @@ import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
 import { frage } from "../../../lib/frage.js";
-import { baustellenAdresse } from "../../../lib/baustellen-adresse.js"; import { ohneAbwesende } from "../fahrerAbwesend1223.js";
+import { baustellenAdresse } from "../../../lib/baustellen-adresse.js"; import { ohneAbwesende } from "../fahrerAbwesend1223.js"; import { useQuellenGelesen } from "../../../lib/quellenGelesen1223.js";
 // 04.09.2026, constructeur R6 — les retours d'une décision sont des
 // ÉCRITURES : la matrice du domaine décide qui les tient, une seule fois.
 import { darfSchreiben } from "../../../lib/roles.js"; import { FG_NUR_LESEN, FG_PLAN_NICHT_GELADEN, tagImPlanGeladen } from "../fgSchreibweg.js";   // 30.10.2026 · audit 07-B-03, B-11
@@ -46,7 +46,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   const [bestForm, setBestForm] = useState(null); // { vorschlagId, treffpunkt, abfahrtZeit }
   const [laeuft, setLaeuft] = useState(false); const durchVerrou = useRef(new Set()); // 27.10.2026 · audit FG n°14 : un clic à la fois par FG
   // Adresse → {lat,lon}|null : rempli en tâche de fond, jamais bloquant.
-  const [koords, setKoords] = useState({});
+  const [koords, setKoords] = useState({}); const [karteStumm, setKarteStumm] = useState(false);
 
   const bedarf = useMemo(() => baustellenMitBedarf({ weeks, datumIso: datum }), [weeks, datum]); const planGeladen = useMemo(() => tagImPlanGeladen(weeks, datum), [weeks, datum]);   // 07-B-11
   const gewaehlt = zielBs || (bedarf[0] && bedarf[0].baustelle) || "";
@@ -56,9 +56,9 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
   // [P0 revue 07.08] Les listes encore VIDES (chargement) fabriquaient de
   // faux « Fahrzeug existiert nicht mehr » : on ne contrôle qu'avec un plan
   // ET un Fuhrpark chargés. La signature du plan relance quand il change.
-  const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]); const automatik = useAutomatikDarf();   // 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
+  const planSignatur = useMemo(() => JSON.stringify(tagEintraege), [tagEintraege]); const automatik = useAutomatikDarf(); const { plan: planGelesen } = useQuellenGelesen({ weeks, tag: datum });   // A4 23.12 : jour non lu = aucun trajet jugé · 23.12 · C4-ABNAHME-3 : réglages pas lus = rien ne s'écrit seul (lib/automatikTor.js)
   useEffect(() => {
-    if (!automatik || !datum || !weeks.length || !fahrzeuge.length) return;
+    if (!automatik || !datum || !planGelesen || !weeks.length || !fahrzeuge.length) return;
     // R3.4 (28.10.2026) — benannte Ausnahme `fg_aktualitaet` (Koordinator) : nur mit Schreibrecht ;
     // die Porte schreibt nur bei erkannter Änderung (`geaendert`) und ist idempotent.
     if (!darfSchreiben("fahrgemeinschaft", drole, schreibRechte)) return;
@@ -67,7 +67,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       fuehrerscheine }, "System"))   // Z5 23.12 : un absent n'est plus « eingeplant » (AUS : la liste d'hier)
       .catch((e) => console.warn("[fahrgemeinschaft] Aktualität", e));
     // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé par jour et par changement de plan/Fuhrpark
-  }, [datum, planSignatur, fahrzeuge.length, automatik]);
+  }, [datum, planSignatur, fahrzeuge.length, planGelesen, automatik]);
 
   // Géocodage de fond des adresses en jeu — le cache KV (lib/geo) absorbe.
   const eintraegeBs = useMemo(() => tagEintraege.filter((e) =>
@@ -94,12 +94,12 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
       // 04.11.2026 · AUD-D12-007 : le cache de TOUTES les adresses en un aller-retour.
       await geoCacheVorladen([...adressen].filter((a) => a && koords[a] === undefined)).catch(() => 0);
       if (!aktiv) return;
-      for (const a of adressen) {
-        if (!a || koords[a] !== undefined) continue;
-        const g = await geocode(a).catch(() => null);
-        if (!aktiv) return;
-        setKoords((k) => ({ ...k, [a]: g }));
-      }
+      // 24.12.2026 — un refus de la carte (429, « CORS », délai) n'accuse aucune adresse : adressenOrten1224.js
+      const stumm = await adressenOrten(adressen, {
+        bekannt: (a) => koords[a] !== undefined, lebt: () => aktiv,
+        fund: (a, g) => setKoords((k) => ({ ...k, [a]: g })),
+      });
+      if (aktiv && stumm !== null) setKarteStumm(stumm > 0);
     })();
     return () => { aktiv = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- relancé quand la sélection change ; koords s'accumule
@@ -234,7 +234,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     <><RessourcenAutopilot bereit={!!gewaehlt && planGeladen && !laeuft && darfSchreiben("fahrgemeinschaft", drole, schreibRechte) && fgAdressenGeladen({ eintraege: eintraegeBs, mitarbeiter, koords, gleich: gleicherName })} lage={fgLage({ datum, baustelle: gewaehlt, eintraege: eintraegeBs, vorschlaege })} haende={{ fg_analyse: fgAnalyseHand({ analysieren, baustelle: gewaehlt, datum }) }} />
       <section className="sec" data-anker="fg.vorschlaege">
         <div className="sec-h"><span className="sec-n">{secIkone("🎯")}</span>
-          <span className="sec-t">{tt("VORSCHLÄGE")} ({vorschlagFehler && !tagesVorschlaege.length ? tt("nicht gelesen") : tagesVorschlaege.length})</span>
+          <span className="sec-t">{tt("VORSCHLÄGE")} ({vorschlagFehler && !tagesVorschlaege.length ? tt("nicht gelesen") : zahlOderStrich(tagesVorschlaege.length, QUELLE.fahrgemeinschaft)})</span>
           <span className="grow" />
           {/* 04.09.2026, ronde RESPONSIVE (loi 5) : sous 760 px l'en-tete de
               section replie et ce champ prend sa propre ligne — sans
@@ -253,7 +253,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
             {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>}
         </div>
         <div className="sec-b">
-          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}<div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
+          {!planGeladen && <div className="hint" data-testid="fg.plan-nicht-geladen">⚠ {tt(FG_PLAN_NICHT_GELADEN)}</div>}{karteStumm && <div className="hint" role="status" data-testid="fg.karte-stumm">⚠ {tt(KARTE_STUMM)}</div>}<div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
 
           {/* BUGS-947 S132-1 : FgSzenarien garde son resultat dans un
               useState et etait monte SANS clef. Les scenarios du chantier A
@@ -379,7 +379,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
           {!tagesVorschlaege.length &&
             <LeerOderFehlerSchalter quelle={FAHRG_VORSCHLAG_KEY}><div className="empty fg-empty">
               <span className="empty-ic" aria-hidden="true">🎯</span>
-              {tt("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.")}</div></LeerOderFehlerSchalter>}
+              {tt(leerSatz("Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.", QUELLE.fahrgemeinschaft))}</div></LeerOderFehlerSchalter>}
 
           {/* §5 : personne n'est escamoté — la dernière analyse dit pourquoi. */}
           {analyseGiltFuer(letzteAnalyse, datum, gewaehlt) && (letzteAnalyse.adressePruefen.length > 0 || letzteAnalyse.alleine.length > 0
@@ -427,7 +427,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               // n'est pas un motif de `fgAktualitaet`).
               const nichtDabei = ["Bestätigt", "Problem"].includes(f.status)
                 ? fgNichtDabei(f, { eintraege: tagEintraege, fahrgemeinschaften }) : [];
-              const anBord = 1 + (f.mitfahrer || []).length; const planNeu = weeks.length ? fgPlanGeaendert(f, { eintraege: tagEintraege }) : []; // EXT-02 (PR #11) : lecture seule, plan chargé seulement
+              const anBord = 1 + (f.mitfahrer || []).length; const planNeu = weeks.length && planGelesen ? fgPlanGeaendert(f, { eintraege: tagEintraege }) : []; // EXT-02 (PR #11) : lecture seule, plan chargé seulement
               return (
               <div key={f.id} className="uk-karte">
                 <div className="uk-kopf">

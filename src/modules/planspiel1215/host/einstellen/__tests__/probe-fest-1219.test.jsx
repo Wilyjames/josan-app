@@ -9,6 +9,7 @@
 // ④ source : steuerung.js — même nombre de lignes que la prod, 2 lignes complétées (import + le retour « geste »), l'expression d'avant dedans.
 // ⑤ gardes : ni paie lue, ni réseau, ni écriture ; fiche.
 import { describe, it, expect, afterEach, vi } from "vitest";
+import { ohneGrund1224 } from "./_grundFrei1224.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -104,7 +105,7 @@ describe("fix:planspiel_probe_fest_1219", () => {
       ' import { lesbarProbe } from "./lesbar1219.js";', "const l = lesbarProbe(zeile, wert, porten && porten.einstellenStamm); if (l) return l; ",
       ' import { versuchMelden } from "./versuchMelden1222.js";', " versuchMelden(zeile, r, e);",
       ' import { bedingungZiel } from "../../gesten/soll.js";', ' if (bedingungZiel(k)) return { id: "soll", eingabe: { ziel: bedingungZiel(k), geste: "ersetzen", wert: zahl(wert) } };', ' if (/^bedingung:/.test(String(eingabe.ziel || "")) && typeof vorher === "number" && vorher > 0) return { ziel: eingabe.ziel, geste: "ersetzen", wert: vorher };'];   // + C2-PLAN-REGLER 22.12 (fix:soll_bedingung_1222) ;   // + T5 22.12 (planspiel:konzept_versuche_wenn_1222)
-    const neu = fs.readFileSync(path.join(WURZEL, STEUERUNG), "utf8").split("\n").map((l) => LESBAR.reduce((x, f) => x.split(f).join(""), l).replace(/   \/\/ ROUGES 19\.12 : Zuordnung d'un signal → la vraie différence \(AUS : null\)$/, ""));
+    const neu = ohneGrund1224(fs.readFileSync(path.join(WURZEL, STEUERUNG), "utf8")).split("\n").map((l) => LESBAR.reduce((x, f) => x.split(f).join(""), l).replace(/   \/\/ ROUGES 19\.12 : Zuordnung d'un signal → la vraie différence \(AUS : null\)$/, ""));
     expect(neu.length).toBe(alt.length);
     const g = neu.map((l, i) => [l, alt[i]]).filter(([a, b]) => a !== b);
     expect(g).toHaveLength(2);

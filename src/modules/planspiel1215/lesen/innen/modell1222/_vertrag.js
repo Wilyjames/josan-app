@@ -8,6 +8,7 @@
 //   · weg    son propre chemin : [{ name, text, zustand: "ja"|"offen"|"nein"|"ng"|"entfaellt", wer }] ;
 //   · punkte plusieurs motifs : [{ titel, ursache, zustaendig, frist, stunden, schwere }] ; unter (sous-titre) ; innen { ziel, titel }.
 //   · hand   l'objet tel que l'app le connaît { typ, id, status? … } : ses gestes « Übernehmen » se font dans la fiche (plan1222/hand/ausInnen.js).
+//   · antwortFehlt   une personne : les ids de ses Schichten à venir sans réponse (refuser est une réponse) ; absent = réponses non lues (_w1.js).
 //  stufe null = l'objet n'a pas de place à lui (une personne est dessinée dans sa Schicht) ; il s'ouvre par les liens.
 //  worte (facultatif, sur le modèle) : les mots des quatre états quand « noch offen » serait faux, par exemple pour du passé ; tous les quatre.
 //  Une pièce : moebel = l'un de MOEBEL ; text = ce qui s'y fait ; tafel = [{ kurz, anzahl }] (seulement des nombres lus).

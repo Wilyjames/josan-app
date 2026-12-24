@@ -4,7 +4,7 @@
 //  maîtresse zwilling:autopilot_1214. AUS : la carte n'est jamais montée, rien n'est lu (autopilotMeisterAn).
 //  Concept §14 (niveaux 1–5), §15 (« une page, trois réglages au plus ») : un choix, un aperçu, un « Ja ».
 // ============================================================
-import { autopilotMeisterAn, autopilotNachReglung } from "../../../lib/autopilot/autopilot.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { leserAn } from "../../../lib/vernetzung/leser.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, vorschauOhneDoppel, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; import { automatikAlleAn, heuteAlleLesen } from "../../../lib/hotfixAutomatikAlle1216.js"; import { selbstRueckVersionAn } from "../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
+import { autopilotMeisterAn, autopilotNachReglung } from "../../../lib/autopilot/autopilot.js"; import { vorabRuf, REGEL } from "../../../lib/refusVorab1218.js"; import { schalterAn } from "../../../lib/schalterKarte.js"; import { leserAn } from "../../../lib/vernetzung/leser.js"; import { lesbarAn, AUTONOMIE_WORT } from "../../../lib/hotfixLesbar1215.js"; import { katalogSatz } from "../../../lib/lesbarZahlen1215.js"; import { chiffresReglerAn, vorschauOhneDoppel, katalogSatzKlar } from "../../../lib/hotfixChiffresRegler1215.js"; import { automatikAlleAn, heuteAlleLesen } from "../../../lib/hotfixAutomatikAlle1216.js"; import { selbstRueckVersionAn } from "../../../lib/zweiTabs1218/schalter.js";   // RACCORD C1 §1 (fix:selbst_rueckgaengig_1218)
 
 export const selbstAn = () => autopilotMeisterAn();
 
@@ -69,10 +69,12 @@ async function echtesRpc(name, args) {
   return data;
 }
 
+/** Ces deux lectures, le serveur ne les donne qu'à la Leitung : les autres ne demandent pas (refusVorab1218.js), même refus. */
+const NUR_LEITUNG = new Set(["netz_automatik_heute", "zwilling_automatik_alle_heute"]);
 /** Les portes (bancs : `rpc` remplacé). Refus : { fehler: true, code }. */
 export function selbstPorten(rpc = echtesRpc) {
   const tor = async (n, a) => {
-    try { const d = await rpc(n, a); return d == null ? { fehler: true, code: "" } : d; }
+    try { const d = await (NUR_LEITUNG.has(n) ? vorabRuf(n, REGEL.AUTOMATIK_HEUTE, () => rpc(n, a)) : rpc(n, a)); return d == null ? { fehler: true, code: "" } : d; }
     catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
   };
   return {

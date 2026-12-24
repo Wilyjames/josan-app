@@ -19,7 +19,7 @@
 // ============================================================
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"; import AutopilotKarte from "./AutopilotKarte.jsx";
 import { Zp, ZpAktion } from "../../zwillingRegler/premium/Teile.jsx";   // HF4 : le repli expert (kit commun)
-import { tt } from "../../../i18n.js";
+import { keinFalschesGruenAn } from "../../../lib/keinFalschesGruen1219.js"; import { tt } from "../../../i18n.js";
 import { istFehler } from "../repository.js";
 import Bestaetigen from "../../../components/Bestaetigen.jsx";
 import { berlinTag } from "../../../lib/dates.js";
@@ -125,7 +125,7 @@ const stufeChip = (k) => { const s = STUFEN.find((x) => x.key === k) || STUFEN[1
 /** @param {{ modelle?, funktionen?, laufend?, laufendFehler?, ich?, gesten?, onNeuLaden?, onExperten?, onHinweisWeg?, expertenOffen?,
  *   an?: { netz?, leitung?, steuerung?, echt?, einstufung? }, netzRepo?, leitungRepo?, steuerungRepo?, einstufungRepo?, start?, jetzt? }} props
  *  `an` : les clés des blocs d'aujourd'hui (l'onglet les lit ; bancs). `start` : les lectures d'ouverture (bancs : aucune lecture). */
-export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, zuordnungen = null, ich = {}, gesten = null,
+export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [], laufendFehler = false, laufendLaedt = false, zuordnungen = null, ich = {}, gesten = null,
   onNeuLaden = null, onExperten = null, onHinweisWeg = null, expertenOffen = false, an = {}, netzRepo = netzRepository, leitungRepo = leitungRepository,
   steuerungRepo = steuerungRepository, einstufungRepo = einstufungRepository, automatikRepo = automatikRepository, messungRepo = messungRepository, start = null, jetzt = null, onZahlen = null, expertenFalte = false } = {}) {   // HF4 : expertenFalte (clé zwilling:digzw_premium_1213 ; absent : rien)   // HF4 (13.12) : onZahlen — la Lage premium du Digitaler Zwilling (absent : rien)
   const S = stil();   // M9 (05.12) défaut 4 : graisses sous la clé du lot visuel
@@ -188,8 +188,8 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
   const schlange = useSchlangeStand(daten); const sichtRoh = useMemo(() => cockpitSicht({ laufend, modelle, funktionen, heute, ...(kontext ? { kontext } : {}),
     vorschlaege: daten && daten.vorschlaege, leitung: daten && daten.leitung, echt: daten && daten.echt, versionen: daten && daten.versionen, automatik: daten && daten.automatik,
     fehler: laufendFehler ? [...fehler, "laufend"] : fehler }), [laufend, modelle, funktionen, heute, daten, fehler, laufendFehler, kontext]); const sicht = schlange ? cockpitAusSchlange(sichtRoh, schlange) : sichtRoh;   // Z1 Q2 ligne 144 : « Jetzt » des Abläufe lu dans la file unique (AUS : la vue d'hier)
-  const zahlenSig = sicht && sicht.zahlen ? `${sicht.zahlen.erledigt}|${sicht.zahlen.warten}|${sicht.zahlen.probleme}` : "";
-  useEffect(() => { if (typeof onZahlen === "function" && sicht && sicht.zahlen) onZahlen({ ...sicht.zahlen }); }, [onZahlen, zahlenSig]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (zahlenSig)
+  const unklar = !keinFalschesGruenAn() ? null : daten === null || laufendLaedt ? "laedt" : sicht && sicht.gelesen && (!sicht.gelesen.warten || !sicht.gelesen.laufen) ? "nicht" : null; const zahlenSig = sicht && sicht.zahlen ? `${unklar || ""}|${sicht.zahlen.erledigt}|${sicht.zahlen.warten}|${sicht.zahlen.probleme}` : "";
+  useEffect(() => { if (typeof onZahlen === "function" && sicht && sicht.zahlen) onZahlen({ ...sicht.zahlen, ...(unklar ? { unklar } : {}) }); }, [onZahlen, zahlenSig]);   // eslint-disable-line react-hooks/exhaustive-deps -- HF4 : le contenu (zahlenSig)
 
   // r2 (B2, M3) : un geste à la fois — verrou synchrone (deux clics avant le rendu suivant ne font qu'UN appel) ; « läuft »
   // levé seulement APRÈS les relectures ; la carte disparaît dès que le serveur a répondu oui (r1 : setLaeuft(false) dans le
@@ -417,7 +417,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       )}
 
       {/* Läuft gerade */}
-      {!sicht.laufen.length && !sicht.netzLaeuft ? leereZeile("🔄", T.laufen_titel, sicht.gelesen && sicht.gelesen.laufen === false ? "–" : 0, sicht.gelesen && sicht.gelesen.laufen === false ? T.laufen_nicht_gelesen : T.laufen_leer, "laufen") : (
+      {!sicht.laufen.length && !sicht.netzLaeuft ? unklar === "laedt" ? leereZeile("🔄", T.laufen_titel, "–", "Wird geladen …", "laufen") : leereZeile("🔄", T.laufen_titel, sicht.gelesen && sicht.gelesen.laufen === false ? "–" : 0, sicht.gelesen && sicht.gelesen.laufen === false ? T.laufen_nicht_gelesen : T.laufen_leer, "laufen") : (
         <div style={S.bereich} data-cockpit="laufen">
           <h3 style={S.h}>{netzIc("🔄 ", li)}{tt(T.laufen_titel)} ({sicht.laufen.length + (sicht.netzLaeuft || 0)})</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.laufen_was)}</p>
@@ -443,7 +443,7 @@ export default function NetzCockpit({ modelle = [], funktionen = [], laufend = [
       )}
 
       {/* Probleme */}
-      {!sicht.probleme.length ? leereZeile("🚧", T.probleme_titel, 0, T.probleme_leer, "probleme") : (
+      {!sicht.probleme.length ? unklar ? leereZeile("🚧", T.probleme_titel, "–", unklar === "laedt" ? "Wird geladen …" : "Nicht alles gelesen — ob etwas hängt, ist gerade unbekannt.", "probleme") : leereZeile("🚧", T.probleme_titel, 0, T.probleme_leer, "probleme") : (
         <div style={S.bereich} data-cockpit="probleme">
           <h3 style={S.h}>{netzIc("🚧 ", li)}{tt(T.probleme_titel)} ({sicht.probleme.length})</h3>
           <p className="tb-hinweis" style={{ color: "var(--tx-muted)" }} data-cockpit-was="">{tt(T.probleme_was)}</p>

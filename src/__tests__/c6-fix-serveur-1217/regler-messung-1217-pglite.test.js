@@ -22,6 +22,8 @@ const LESEN = {
   autonomie_einheitlich: "select public.zwilling_autonomie_einheitlich() r",
 };
 const N = 5;
+/** Depuis le 23.12. des migrations écrivent leurs propres lignes dans le Verlauf : l’heure est celle de la construction du monde, elle seule diffère. */
+const ohneZeit = (t) => t.replace(/"am":"[^"]+"/g, "\"am\":0");
 const ERG = {};
 const WELTEN = [];
 afterAll(async () => {
@@ -58,11 +60,11 @@ async function messen(name, opts) {
 describe("C6 · Regler et autonomie, carte de prod", () => {
   it("POSE (avec 120800) contre SANS_120800 : mêmes lectures, POSE plus rapide", async () => {
     const pose = await messen("pose", {});
-    const alt = await messen("sans_120800", { ohne: ["20261214120800_regler_schnell.sql", "20261217200000_fix_profile_sicht.sql"] });   // C6 fix 17.12 : 200000 refait regler_lesen sur zwilling_autonomie_stufen (120800) → 42883 sans elle ; sa clé fix:profile_sicht_1216 est AUS sur la carte de prod (même sortie que 120800), donc le monde SANS l'écarte aussi : c'est l'arbre du 16.12
+    const alt = await messen("sans_120800", { ohne: ["20261214120800_regler_schnell.sql", "20261217200000_fix_profile_sicht.sql", "20261222122000_perf_zwilling_regler_lesen_1222.sql", "20261222125000_perf_zwilling_autonomie_lesen_1222.sql"] });   // C6 fix 17.12 : 200000 refait regler_lesen sur zwilling_autonomie_stufen (120800) → 42883 sans elle ; sa clé fix:profile_sicht_1216 est AUS sur la carte de prod (même sortie que 120800), donc le monde SANS l'écarte aussi : c'est l'arbre du 16.12
     expect(pose.katalog).toBeGreaterThan(1000);
     for (const k of Object.keys(LESEN)) {
       expect(pose.inhalt[k], k).not.toMatch(/^"fehler/);
-      expect(pose.inhalt[k], k).toBe(alt.inhalt[k]);
+      expect(ohneZeit(pose.inhalt[k]), k).toBe(ohneZeit(alt.inhalt[k]));
     }
     expect(pose.ms.regler_lesen).toBeLessThan(alt.ms.regler_lesen);
     expect(pose.ms.autonomie_lesen).toBeLessThan(alt.ms.autonomie_lesen);

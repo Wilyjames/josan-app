@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { notificationsRepository } from "../notifications/repository.js";
 import { waechterTor, sollSignatur } from "../notifications/waechterTor.js";
-import { hatRecht } from "../../lib/rechte.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js"; import { rechteStand } from "../../lib/rechteSpeicher.js";
+import { hatRecht } from "../../lib/rechte.js"; import { useQuellenGelesen } from "../../lib/quellenGelesen1223.js"; import { verlaufAkteur } from "../../lib/akteurKarte.js"; import { rechteStand } from "../../lib/rechteSpeicher.js";
 import { ohneUebergabePlan, OHNE_UEBERGABE_PRAEFIX, OHNE_UEBERGABE_TYP } from "./akteLot2.js";
 import { buendeln } from "./glockeBuendel.js";
 
@@ -26,7 +26,7 @@ export async function ohneUebergabeSenden(plan, repo = notificationsRepository) 
 
 export function useOhneUebergabeGlocke({ fp, data = null, tag } = {}) {
   const [tor] = useState(() => waechterTor());
-  const fahrzeuge = fp && fp.fahrzeuge, protokolle = fp && fp.protokolle, zuordnungen = fp && fp.zuordnungen, geladen = !!(fp && fp.geladen), lesefehler = !!(fp && fp.lesefehler);   // audit C2 (30.11) : une lecture TOMBÉE n'est pas une flotte vide
+  const fahrzeuge = fp && fp.fahrzeuge, protokolle = fp && fp.protokolle, zuordnungen = fp && fp.zuordnungen, geladen = useQuellenGelesen({ weeks: data && data.weeks }).plan && !!(fp && fp.geladen), lesefehler = !!(fp && fp.lesefehler);   // audit C2 (30.11) : une lecture TOMBÉE n'est pas une flotte vide
   const drole = (verlaufAkteur() || {}).drole || "", rechte = rechteStand();   // G14 (23.12.2026) : le profil ouvert ; sans lui le droit était refusé à tous, la cloche ne partait jamais
   const plan = useMemo(() => ohneUebergabePlan({ fp: { geladen, lesefehler, fahrzeuge, protokolle, zuordnungen }, data, tag, darf: (r) => hatRecht(r, drole) }),
     [geladen, lesefehler, fahrzeuge, protokolle, zuordnungen, data, tag, drole, rechte]);   // eslint-disable-line react-hooks/exhaustive-deps -- `rechte` : la table des droits arrive après la page

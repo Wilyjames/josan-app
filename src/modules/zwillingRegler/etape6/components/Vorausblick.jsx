@@ -5,7 +5,7 @@
 //  déjà (semaines, Stammdaten, Verfügbarkeit, Anträge, titres, Verwaltung) — aucune lecture neuve. Le calcul se fait APRÈS
 //  le premier dessin (la Lage reste rapide). Une source non lue est dite « nicht gemessen », jamais lue comme zéro.
 // ============================================================
-import { useEffect, useRef, useState } from "react";
+import { leerSatz } from "../../../../lib/planUngelesen.js"; import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { kontrolleAn } from "../kontrolle.js"; import { medizinVorab } from "../../../verwaltung/medizinUrteil.js"; import { nichtLesbar, gross } from "../../../../lib/nichtLesbar1223.js"; import { quellenEhrlich, lvEhrlich } from "../quellenEhrlich1223.js"; import { usePlanUngelesen } from "../../../../lib/planUngelesenHook.js"; import { dossierGelesen } from "../../../verwaltung/dossierGelesen.js"; import { vorausblickSicht } from "../../../../lib/fixProfileSicht1216.js";   // FIX-PROFILS 16.12 G2 (fix:profile_sicht_1216 ; AUS : le même objet)
 import { premiumUeberallAn } from "../../premium/schalter.js"; import VorausblickPremium from "../../premium/VorausblickPremium.jsx";   // Z1 D1 (13.12)
@@ -165,7 +165,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
                     </li>
                   ))}
                 </ul>
-                {!ab.wochen.length ? <p className="z6v-hinweis">{tt("Kein Bedarf in den nächsten 4 Wochen geplant.")}</p> : null}
+                {!ab.wochen.length ? <p className="z6v-hinweis">{tt(leerSatz("Kein Bedarf in den nächsten 4 Wochen geplant."))}</p> : null}
                 {fehlend.length ? <p className="z6v-hinweis" data-ton="warn">{tt("Teilweise gemessen — nicht gelesen:")} {fehlend.map((f) => tt(QUELLE_TEXT[f] || f)).join(", ")}</p> : null}
                 {!fehlend.length && ab.wochen.length && !defizitKw ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Alle Wochen sind gedeckt.")}</p> : null}
               </>
@@ -174,7 +174,7 @@ export default function Vorausblick({ quellen = null, start = null, fabriken = f
           <div className="z6v-teil" data-teil="ablauf">
             <h4>{tt("Nachweise, die vor einem Einsatz ablaufen")}</h4>
             {ap.stand === NICHT_GEMESSEN ? <p className="z6v-hinweis">{tt("Nicht gemessen — Dokumente oder Plan nicht geladen.")}</p>
-              : !ap.treffer.length ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt("Kein Nachweis läuft vor einem geplanten Einsatz ab.")}</p> : (
+              : !ap.treffer.length ? <p className="z6v-ruhe"><i aria-hidden="true">✓</i>{tt(leerSatz("Kein Nachweis läuft vor einem geplanten Einsatz ab."))}</p> : (
                 <ul className="z6v-liste">
                   {ap.treffer.slice(0, ZEIGEN).map((x) => (
                     <li key={x.id} className="z6v-li" data-ablauf={x.id}>

@@ -44,13 +44,16 @@ vi.setConfig({ testTimeout: 120000 });
 const BASIS_SHA = "499e94f188";   // le fichier de référence de l'écran Regler (hotfix du Steuerpult) ; sa lecture est faite à l'exécution
 const REL = "src/modules/zwillingRegler/vernetzung/KettenRegler.jsx";
 const KOPIEN_ORDNER = basisOrdner();
+// K7 24.12.2026 : le motif est devenu facultatif partout. La référence reçoit exactement ces trois changements ; tout le reste se compare à l'octet.
+const GRUND_1224 = [['const grundOk = grund.trim().length >= 3 && grund.trim().length <= 300;', 'const grundOk = grund.trim().length <= 300;'], ['"Grund (Pflicht)"', '"Grund (freiwillig)"'], ['Erst einen Grund schreiben (3 bis 300 Zeichen)', 'Der Grund ist zu lang (höchstens 300 Zeichen)']];
+const mitGrundFrei = (q) => GRUND_1224.reduce((x, [alt, neu]) => { expect(x.includes(alt), alt).toBe(true); return x.split(alt).join(neu); }, q);
 let BASIS_QUELLE = null, BASIS_PFAD = null;   // la source d'avant (git show) et le chemin de sa copie (hors de src/)
 let Basis;
 beforeAll(async () => {
   const quelle = execFileSync("git", ["show", `${BASIS_SHA}:${REL}`], { encoding: "utf8", maxBuffer: 1 << 24 });
   expect(quelle.length).toBeGreaterThan(1000);
   BASIS_QUELLE = quelle;
-  BASIS_PFAD = KOPIEN_ORDNER.datei("src/modules/zwillingRegler/vernetzung/KettenRegler.basis1220.tmp.jsx", quelle);
+  BASIS_PFAD = KOPIEN_ORDNER.datei("src/modules/zwillingRegler/vernetzung/KettenRegler.basis1220.tmp.jsx", mitGrundFrei(quelle));
   Basis = (await import(/* @vite-ignore */ BASIS_PFAD)).default;
 });
 afterAll(() => KOPIEN_ORDNER.weg());
@@ -205,7 +208,7 @@ describe("④ l'appel est refusé avant le serveur", () => {
     const knoepfe = alleKnoepfe(baum).filter((b) => b.props.className === "zrg-chip" && /^[0-5]$/.test(String(b.props.children)));
     expect(knoepfe.length).toBe(6);
     await knoepfe[3].props.onClick();   // Kette sans Projekte : l'appel part
-    expect(P.kette).toHaveBeenCalledTimes(1); expect(P.kette).toHaveBeenCalledWith({ p_kette: "kette:a", p_stufe: 3, p_grund: "" });
+    expect(P.kette).toHaveBeenCalledTimes(1); expect(P.kette).toHaveBeenCalledWith({ p_kette: "kette:a", p_stufe: 3, p_grund: "Ohne Grund" });
     P.kette.mockClear();
     ketten["kette:a"].push(G(PROJEKTE_ABLAUF));   // la Kette gagne un Ablauf de Projekte après le rendu
     await knoepfe[4].props.onClick();

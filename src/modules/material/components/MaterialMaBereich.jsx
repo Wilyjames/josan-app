@@ -5,7 +5,7 @@
 //  EXACTEMENT — il rescanne pour rendre. Verlauf personnel de tous ses scans.
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
-import { heldSatz } from "../heldSatz.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { heldSatz } from "../heldSatz.js"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
 import { kartenPuces } from "../maKartenPuces.js";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
@@ -445,7 +445,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
                   </div>))}
               </div>
             : !mein.length
-            ? <div className="ma-mat-empty"><span>✓</span><div><b>{tt("Alles zurückgegeben")}</b><small>{tt("Du hast aktuell kein Lager-Material bei dir.")}</small></div></div>
+            ? <div className="ma-mat-empty"><span>✓</span><div><b>{tt("Alles zurückgegeben")}</b><small>{tt(leerSatz("Du hast aktuell kein Lager-Material bei dir.", QUELLE.material))}</small></div></div>
             : <div className="ma-mat-grid">
                 {mein.map((m) => {
                   const a = inventar.find((x) => x.id === m.artikelId);
@@ -532,7 +532,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
   const [busy, setBusy] = useState(false); const fondGeste = useRef(false);
   // AUDIT 08.12 (G8) : un geste à la fois (serrure synchrone, l'état `busy` arrive après le rendu) et un
   // `clientRequestId` gardé d'un essai à l'autre : un essai rejoué après une réponse perdue ne pose pas une 2e sortie.
-  const buchLauf = useRef(false); const buchRuf = useRef(null); const rueckFotoId = useRef(null);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.561
+  const buchLauf = useRef(false); const buchRuf = useRef(null); const rueckFotoId = useRef(null), rueckRuf = useRef(null);   // ABW-FUHRPARK-02, meme famille : les DEUX bouts du geste, l.561
   const stand = useMemo(() => artikelStand(artikel, bewegungen), [artikel, bewegungen]);
   const meineDavon = mein.filter((m) => m.artikelId === artikel.id);
   // DÉCISION 08.08 — le second scan de la MÊME unité est refusé, et il l'est
@@ -592,11 +592,12 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
         const pf = await prepFile(foto, 1600);
         const fotoId = rueckFotoId.current || (rueckFotoId.current = (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "matfoto-" + Date.now());   // G8 : le même fichier d'un essai à l'autre
         await saveFile(fotoId, pf);
+        const sig = JSON.stringify([artikel.id, baustelle, menge, zustand, notiz, einheitNr]); if (!rueckRuf.current || rueckRuf.current.sig !== sig) rueckRuf.current = { sig, id: (typeof crypto !== "undefined" && crypto.randomUUID) ? crypto.randomUUID() : "rg-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10) };   // A6 24.12 : une clef par Rückgabe, gardée jusqu'à la réussite
         const rg = await mat.rueckgabeEinreichen({ artikelId: artikel.id, baustelle, menge, maId, maName,
-          fotoId, fotoName: pf.name, notiz, zustand, einheitNr });
+          fotoId, fotoName: pf.name, notiz, zustand, einheitNr, clientRequestId: rueckRuf.current.id });
         if (rg && rg.nichtGesendet) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT), "warn"); else if (rg && rg.wartetAufNetz) toast && toast("⚠ " + tt(NICHT_GESENDET_WORT) + " — " + tt("die Rückgabe wird gesendet, sobald das Gerät wieder online ist"), "warn"); else toast && toast("✓ " + tt("Rückgabe zur Prüfung eingereicht") + " · " + menge + einheitZusatz(artikel));   // K1-MATERIAL-FIX-2 : jamais « eingereicht » pour une saisie restée sur l'appareil
       }
-      buchRuf.current = null; rueckFotoId.current = null;
+      buchRuf.current = null; rueckFotoId.current = null; rueckRuf.current = null;
       onClose();
     } catch (e) { toast && toast(tt(e.message), "err"); }
     buchLauf.current = false;

@@ -10,7 +10,7 @@
 //   ④ forme : même nombre de lignes qu'à b1eebe51f3, chaque ligne changée porte la clé.
 //  Données inventées. Aucun fichier de paie ouvert (exécution transitive seulement, 3 modules de paie remplacés par nom).
 // ============================================================
-import { SRV1_TEAM_ZEILEN } from "./_ma1-1223-zeilen.js"; import { MA3_FADEN_ZEILEN } from "./_ma3-1223-zeilen.js";
+import { ohneUngelesenAntraege } from "../../../__tests__/_ohneUngelesen1223.js"; import { SRV1_TEAM_ZEILEN } from "./_ma1-1223-zeilen.js"; import { MA3_FADEN_ZEILEN } from "./_ma3-1223-zeilen.js";
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -114,6 +114,8 @@ const MA_TELEFON_SENDEN = [
 ];
 // Changées APRÈS ce lot, sans lien avec lui (A5 et SRV1, 23.12.2026 : objet d'un fil neuf, cloches) : liste fermée, par le début exact de la ligne.
 const SPAETER = [
+  "ANTRAG_TYP, typInfo, statusInfo, zustaendigFuer, antraegeFuer, kannBea",   // MA-3 23.12 : « 9 Std. 9 Min. »
+  "<span className={\"kf-chip \" + pi.farbe}>{tt(pi.label)}{c.minuten > 0 ?",   // MA-3 23.12 : « 9 Std. 9 Min. »
   // 23.12 (h97b, ui:tastatur_1223) : quatre boutons de MaChatSchichten.jsx ont un nom pour le lecteur d'écran, rien d'autre
   '<button aria-label={tt("Bearbeiten")} className="linkbtn" data-anker={"ma-chat.nachricht-bearbeiten."', '<button aria-label={tt("Löschen")} className="linkbtn" data-anker={"ma-chat.nachricht-zurueckziehen."',
   '<button aria-label={tt("Anträge & Belege")} className="linkbtn no-print" data-anker="ma-chat.antraege"', '<button aria-label={vollbild ? tt("Vollbild verlassen") : tt("Vollbild")} className="linkbtn no-print" data-anker="ma-chat.vollbild"',
@@ -161,7 +163,7 @@ describe("④ AUS à l'octet · forme des fichiers touchés (lot 2)", () => {
     try { execFileSync("git", ["cat-file", "-e", BASIS], { cwd: WURZEL, stdio: "ignore" }); } catch { return; }
     for (const d of DATEIEN) {
       const alt = execFileSync("git", ["show", `${BASIS}:${d}`], { cwd: WURZEL, encoding: "utf8", maxBuffer: 64 << 20 }).split("\n");
-      const neu = vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8")).split("\n");
+      const neu = ohneUngelesenAntraege(vorGewollt(d, fs.readFileSync(path.join(WURZEL, d), "utf8"))).split("\n");
       expect(neu.length, d).toBe(alt.length + (MEHR[d] || 0));
       const anders = neu.filter((z) => !alt.includes(z) && !MA_TELEFON.test(z));   // 23.12 : une ligne déplacée n'est pas une ligne changée
       expect(anders.length, d).toBeGreaterThan(0);

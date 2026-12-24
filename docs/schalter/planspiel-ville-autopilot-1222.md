@@ -15,9 +15,8 @@
 - (dessin, seulement avec `planspiel:ville_autopilot_bild_1222`) dans « Alle Autopiloten » (les Hände, le Regler, la Selbstständigkeit, les Hebel) : la rue, une maison par autopilote, une fenêtre allumée par action exécutée ; un clic entre, « Alle Autopiloten » ressort ;
 - les niveaux 1 à 5 (en escalier seulement avec `planspiel:ville_autopilot_bild_1222`, sinon en boutons plats) : chaque action sur sa marche, avec ses exécutions, corrections et erreurs mesurées (sans mesure : « noch kein Verlauf ») ; lecture seule, Lohn seulement compté ;
 - la montée d'UN niveau, proposée seulement quand l'historique mesuré du serveur le permet ; un niveau de moins quand les corrections ou erreurs dépassent les mêmes seuils ; « Übernehmen » par le geste existant (`zwilling_autonomie_setzen`), puis « Rückgängig » ;
-- « Darf er weitermachen? » (AU-6.9) : moteur arrêté depuis plus de 60 min., même pas échoué deux fois de suite, Bereich arrêté, dit et expliqué, avec « Selbst weitermachen » et « Bereich anhalten » (geste existant `zwilling_selbststaendigkeit_setzen`, niveau 1 : il propose, il ne fait plus) ; nombres de plus de 60 min. : les gestes attendent « Neu lesen » ;
-- après un changement de niveau, seul ce qui a été mesuré DEPUIS compte : aucune seconde proposition sans mesure nouvelle ; « Rückgängig » rend « wie der Bereich » si l'action le suivait ;
-- une action suspendue par le serveur (`zwilling:aussetzen_1222`) est dite, expliquée et reprise à la main par la Geschäftsführung ;
+- « Darf er weitermachen? » (AU-6.9) : moteur arrêté depuis plus de 60 min., même pas échoué deux fois de suite, Bereich arrêté, dit et expliqué, avec « Selbst weitermachen » et « Bereich anhalten » (geste existant `zwilling_selbststaendigkeit_setzen`, niveau 1 : il propose, il ne fait plus) ; nombres de plus de 60 min. : dit, avec l'heure de lecture ; tous les gestes restent possibles (K7, 24.12.2026) ;
+- un changement récent ne bloque aucune proposition : les 28 jours mesurés par le serveur décident (K7, 24.12.2026) ; « Rückgängig » rend « wie der Bereich » si l'action le suivait ;
 - une proposition refusée n'est pas une correction : elle est comptée à part ;
 - ce qui attend un Ja vient de la même liste que la pièce « Vorschläge » du Zwilling (`motor/lauf.js`, `offeneNetz`), sans la paie ;
 - une Einspruchsfrist passée (à la fin exacte aussi, comme au serveur) n'est plus comptée « Einspruch möglich » : « Frist vorbei, noch nicht ausgeführt », partout ; une Frist qui finit pendant qu'on regarde est recomptée à cet instant ;
@@ -31,6 +30,6 @@
 
 **Lectures existantes** : `netz_leitung_lesen`, `netz_zwilling_verlauf`, `zwilling_autonomie_lesen`, `zwilling_auftraege_lesen` (200 derniers), `v2_selbst_faelle`, `zwilling_regler_lesen`, `zwilling_selbststaendigkeit_lesen`.
 
-**Avec la migration 20261222180700** (écrite, pas posée) : `zwilling_autonomie_seit_lesen` et `zwilling_autonomie_folgt_bereich`. Sans elle : rien ne peut être suspendu, une action changée depuis moins de 28 jours ne reçoit pas de nouvelle proposition, et « Rückgängig » vers « wie der Bereich » dit que le serveur ne le sait pas encore.
+**Avec la migration 20261222180700** (posée) : `zwilling_autonomie_folgt_bereich` (`zwilling_autonomie_seit_lesen` n'est plus appelée par la ville). Sans elle : « Rückgängig » vers « wie der Bereich » dit que le serveur ne le sait pas encore.
 
 **Bancs** : `src/modules/planspiel1215/host/plan1222/ville-autopilot/__tests__/`, `TZ=UTC` et `TZ=Europe/Berlin`.

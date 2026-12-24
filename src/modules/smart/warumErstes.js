@@ -10,6 +10,7 @@
 //     de lecture, ou la plus ancienne tâche de la file que l'écran compte) est marqué « erstes Ereignis ».
 //  Rien de daté : on le dit, on n'invente pas. Aucun fait protégé (santé, paie) n'est lu.
 // ============================================================
+import { leerSatz } from "../../lib/planUngelesen.js";
 import { schalterAn } from "../../data/backendFlag.js";
 import { warumLebendig, alterText } from "../zwillingRegler/conceptReste/warum.js";
 import { GESCHUETZT } from "../zwillingZustand/zustand.js";
@@ -41,7 +42,7 @@ export function satzWarum(s, { fakten = [], schichten = [], jetzt = new Date(), 
   if (!e) return [];
   const k = warumLebendig(e, { fakten: (Array.isArray(fakten) ? fakten : []).filter(offen), schichten: Array.isArray(schichten) ? schichten : [], jetzt, heute });
   if (k.some((x) => x.erstes)) return k;
-  return [...k, { art: "unbekannt", text: "Kein datiertes Ereignis bekannt — nichts wird erfunden." }];
+  return [...k, { art: "unbekannt", text: leerSatz("Kein datiertes Ereignis bekannt — nichts wird erfunden.") }];
 }
 
 /** Les trois dimensions de la Lage qui comptent la file (les mêmes que `vonLageDimension`). */

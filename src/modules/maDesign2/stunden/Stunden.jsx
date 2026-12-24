@@ -17,7 +17,7 @@ import { Blatt, BlattKopf } from "../Blatt.jsx";
 import { tt } from "../../../i18n.js";
 import { allEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { mq2StilEinsetzen } from "../stil.js";
-import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
+import { PlanFehlt } from "../../ma-design/PlanFehlt.jsx"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import { planGanzUngelesen, planZeitraumUngelesen } from "../../../lib/planUngelesen.js"; import "./stunden-zeile.css";   // HOTFIX 16.11 : statut sous le nom de la Baustelle au téléphone
 import { fmtH } from "../../../lib/format.js";   // n°38 : gleicherName passe par stundenNachFiche.js
 import { dayDate, monthKey, monthLabel, isoDay, isoWeek, dateLabel } from "../../../lib/dates.js";
 import { monatsBereich, wochenRaster, wocheFuer, wocheLaeuft } from "./monate.js"; import { fehltTage, istFehltSatz, istPruefSatz } from "../../ma/infoSatz.js"; import { ablehnGrund, gemeldetSeit, gemeldeteZeit, hatBegonnen, istAbgelehnt, istStand, meldungNetto } from "./gemeldet.js";
@@ -242,7 +242,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const sk = stundenkontoSoll(sd, ma, teil.konto, ziel);
   const gs = stundenkontoGutschrift(sd, ma, teil.konto, abwesenheitsTage({ ma, antraege: antraegeU, feiertage: feiertageZeitraum(sd, isoDay(zr.von), isoDay(zr.kontoBis)) }), zr.kontoBis, ziel);
   const saldo = kontoNet + gs.minuten - sk.sollMin;
-  const nichtGelesen = !!(uFehlt.antraege || uFehlt.buero); const NG = tt("Nicht gelesen"); const saldoTx = nichtGelesen ? NG : `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;   // Z1 audit-fix 13.12 : Anträge/Büro non lus → ni Rest, ni Genommen, ni Gutschrift, ni Saldo inventés
+  usePlanUngelesen(); const wochenDa = (data && data.weeks) || [], planFehlt = planGanzUngelesen(wochenDa) || planZeitraumUngelesen(wochenDa, zr.von, zr.bis), monFehlt = planGanzUngelesen(wochenDa) || planZeitraumUngelesen(wochenDa, new Date(+mon.slice(0, 4), +mon.slice(5, 7) - 1, 1), new Date(+mon.slice(0, 4), +mon.slice(5, 7), 0));   /* MA-1 24.12 : semaine pas lue → pas de somme, pas « alles erfasst » */ const nichtGelesen = !!(uFehlt.antraege || uFehlt.buero || planFehlt); const NG = tt("Nicht gelesen"); const saldoTx = nichtGelesen ? NG : `${saldo >= 0 ? "+" : "−"}${fmtH(Math.abs(saldo))} h`;   // Z1 audit-fix 13.12 : Anträge/Büro non lus → ni Rest, ni Genommen, ni Gutschrift, ni Saldo inventés
   const vertrag = sk.fehlt ? `${ziel} h/Woche` : `${String(sk.von).replace(".", ",")}${sk.bis !== sk.von ? "–" + String(sk.bis).replace(".", ",") : ""} h/Woche`;
   const sollWoche = (sk.fehlt ? ziel : (+sk.von || ziel)) * 60;
   // M9 (02.12) Stundenkonto erklärt (hier : seulement les chiffres déjà calculés ci-dessus — sk, kontoNet, gs, saldo ; aucun calcul de paie)
@@ -254,7 +254,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const gruppen = vertragGruppen(kontoWo);
   const sollTx = gruppen.length > 1 ? gruppen.map((g) => `${g.n}${NB}×${NB}${stdTx(g.stunden)}${NB}h`).join(" + ")
     : `${sk.wochen} ${tt(sk.wochen === 1 ? "Woche" : "Wochen")} ${tt("mit Einsatz")}${NB}×${NB}${gruppen.length ? stdTx(gruppen[0].stunden) : vertrag.replace(/ h\/Woche$/, "")}${NB}h`;
-  const erklaerung = erklAn ? [
+  const erklaerung = erklAn && !planFehlt ? [
     `${tt("Berechnet")}: ${sollTx} = Soll ${fmtH(sk.sollMin)}${NB}h · ${tt("geleistet")} ${fmtH(kontoNet)}${NB}h · ${tt("Gutschrift")} ${fmtH(gs.minuten)}${NB}h → ${tt("Stundenkonto")} ${saldoTx.replace(" h", NB + "h")}.`,
     luecken.wartet > 0 || luecken.ohneIst ? [luecken.wartet > 0 ? `${tt("Noch nicht gezählt")}: ${fmtH(luecken.wartet)}${NB}h (${tt("wartet auf Prüfung")})` : "",
       luecken.ohneIst ? `${luecken.ohneIst} ${tt(luecken.ohneIst === 1 ? "Tag ohne Ist-Zeit" : "Tage ohne Ist-Zeit")}` : ""].filter(Boolean).join(" · ") + "." : "",
@@ -263,7 +263,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   const offen = tagId ? rows.find((r) => r.id === tagId) : null;
   // MA-2 (23.12.2026) : Woche und Monat zeigen das Netto OHNE 8-h-Minimum, Kopf und Tag MIT (128:00 oben, 120:00 im Monat). Die Zeile nennt jetzt, was dazukommt ; keine Zahl ändert sich.
   const dazuBoden = (passt) => { const b = rows.reduce((s, r) => s + (passt(r) ? boden.get(r.id) || 0 : 0), 0); return b > 0 ? ` · ${tt("dazu 8-h-Minimum")} +${fmtH(b)}` : ""; };
-  const leer = (t) => <div className="mx-none mx-q-leer">{tt(t)}</div>;
+  const leer = (t) => <div className="mx-none mx-q-leer">{planFehlt ? NG : tt(t)}</div>;
   const liste = seg === "tag"
     ? (<>
       {planned.length > 0 && <><div className="mx-grp-l">{tt("Geplant")}</div>{planned.slice(0, 5).map((r) => <StdRow key={r.id} r={r} onOpen={setTagId} />)}</>}
@@ -280,23 +280,23 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
 
   // Blöcke der Seite ; am Bureau in zwei Spalten wie dk-stunden.png (links Held + Verlauf,
   // rechts Kacheln + Balken + Urlaub), am Telefon in der Reihenfolge der Konvertierung.
-  const held = (
+  const planKarte = planFehlt || monFehlt ? <PlanFehlt meId={(ma && ma.id) || ""} /> : null; const held = (<>
         <section className="mx-hero mx-sh2">
           <div className="mx-mnav">
             <button onClick={() => mi > 0 && setMon(monate[mi - 1])} disabled={mi <= 0} title={mi <= 0 ? tt("Kein früherer Monat") : tt("Vormonat")} aria-label={tt("Vormonat")} className="mx-q-ziel">{CHEV}</button>
-            <span>{monthLabel(mon)}{zu[mon] ? " · " + tt("abgeschlossen") : ""}</span>
+            <span>{monthLabel(mon)}{zu[mon] && !monFehlt ? " · " + tt("abgeschlossen") : ""}</span>
             <button onClick={() => mi < monate.length - 1 && setMon(monate[mi + 1])} disabled={mi >= monate.length - 1} title={mi >= monate.length - 1 ? tt("Kein späterer Monat") : tt("Nächster Monat")} aria-label={tt("Nächster Monat")} className="mx-q-ziel">{CHEV}</button>
           </div>
           <div className="mx-k" data-anker="ma-stunden-kopf">{tt("Netto-Arbeitsstunden")}</div>
-          <h2>{fmtH(mNet)}{" "}<small>h</small></h2>
-          <div className="mx-meta"><span>{done.length} {tt("Einsätze")}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {fmtH(qNet)} h</span></div>
-        </section>
+          <h2>{monFehlt ? "–" : fmtH(mNet)}{" "}<small>h</small></h2>
+          <div className="mx-meta"><span>{monFehlt ? NG : <>{done.length} {tt("Einsätze")}</>}</span>{mBoden > 0 && <span data-testid="ma-stunden-boden">{tt("davon 8-h-Minimum")} +{fmtH(mBoden)} h</span>}{mWartet > 0 && <span data-testid="ma-stunden-konstat">{tt("zählt erst nach Prüfung")} +{fmtH(mWartet)} h</span>}{mPlan > 0 && <span data-testid="ma-stunden-geplant">{tt("geplant")} +{fmtH(mPlan)} h</span>}<span data-testid="ma-stunden-gesamt">{tt("Gesamt")} {zr.label}: {planFehlt ? NG : `${fmtH(qNet)} h`}</span></div>
+        </section>{planKarte}</>
   );
   const kpis = (
         <div className="mx-kpis">
-          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small className="mx-q-titel">{trenne(tt("Stundenkonto"))}</small><b className={"mx-q-saldo" + (saldo < 0 ? " mx-q-neg" : "")}>{saldoTx}</b><span>{tt("Vertrag")} {vertrag}{!nichtGelesen && gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
-          <div className="mx-kpi"><small className="mx-q-titel">{trenne(tt("Resturlaub"))}</small><b>{nichtGelesen ? NG : restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{nichtGelesen ? `${tt("davon verplant")}: —` : restA.unbekannt ? tt("Anspruch nicht eingetragen") : verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
-          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{miss.length}</b>{nurLesen && miss.length ? null : <span>{miss.length ? `${fehltTage(miss.map((r) => isoDay(r.e.date)))} · ${tt("Jetzt nachtragen")} ›` : tt("alles erfasst")}</span>}</button>
+          <div className={"mx-kpi" + (saldo >= 0 ? " g" : "")}><small className="mx-q-titel">{trenne(tt("Stundenkonto"))}</small><b className={"mx-q-saldo" + (saldo < 0 && !planFehlt ? " mx-q-neg" : "")}>{planFehlt ? "–" : saldoTx}</b><span>{planFehlt ? NG + " · " : ""}{tt("Vertrag")} {vertrag}{!nichtGelesen && gs.minuten > 0 ? ` · ${tt("inkl. Gutschrift")} ${fmtH(gs.minuten)} h` : ""}</span></div>
+          <div className="mx-kpi"><small className="mx-q-titel">{trenne(tt("Resturlaub"))}</small><b>{planFehlt ? "–" : nichtGelesen ? NG : restA.unbekannt ? "—" : `${rest} ${tt("Tage")}`}</b><span>{planFehlt ? NG : nichtGelesen ? `${tt("davon verplant")}: —` : restA.unbekannt ? tt("Anspruch nicht eingetragen") : verplant.tage ? `${tt("davon")} ${verplant.tage} ${tt("verplant")} (${verplant.text})` : `${tt("davon verplant")}: —`}</span></div>
+          <button className={"mx-kpi" + (miss.length ? " r" : "")} onClick={() => { if (miss.length) setTagId(miss[0].id); }}><small className="mx-q-titel">{trenne(tt("Ist-Zeit fehlt"))}</small><b>{planFehlt && !miss.length ? "–" : miss.length}</b>{planFehlt && !miss.length ? <span>{NG}</span> : <>{nurLesen && miss.length ? null : <span>{miss.length ? `${fehltTage(miss.map((r) => isoDay(r.e.date)))} · ${tt("Jetzt nachtragen")} ›` : tt("alles erfasst")}</span>}</>}</button>
         </div>
   );
   const balken = (
@@ -318,7 +318,7 @@ export function Stunden({ data, name, befund, onZuSchicht = null, onUrlaub = nul
   // graphique à zéros et un « Verlauf » presque vide (page de 1578 px pour « 0:00 h »). À la place : une seule carte
   // vide, compacte. Dès qu'une heure existe (n'importe quel mois), la page d'avant revient telle quelle.
   const ganzLeer = !teil.geleistet.length && !teil.geplant.length;
-  const leerKarte = (
+  const leerKarte = planKarte ? null : (
         <section className="mx-card mx-q-std-leer" data-anker="ma-stunden-leer">
           <span className="mx-q-std-leer-i" aria-hidden="true">{UHR}</span>
           <span className="mx-q-std-leer-t"><b>{tt("Noch keine Stunden")}</b>

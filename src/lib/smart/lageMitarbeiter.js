@@ -33,7 +33,7 @@
 //  (`DIMENSION`) ; ce fichier n'importe pas la table : l'écran la reçoit de
 //  son hôte, et les mots, signes et phrases viennent d'une seule source.
 // ============================================================
-import { nextShifts, bestaetigungsTorLesen } from "../woche.js"; import { naechsteSchichtenVon } from "../homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé ma:homonym_rest_maid_1121, AUS)
+import { planGanzUngelesen, planTagUngelesen } from "../planUngelesen.js"; import { nextShifts, bestaetigungsTorLesen } from "../woche.js"; import { naechsteSchichtenVon } from "../homonymRestMaId.js";   // M8 nuit 21.11 · n°139 (clé ma:homonym_rest_maid_1121, AUS)
 import { wochenStatus } from "../../modules/bestaetigung/logic.js"; import { lesbarAn } from "../lesbarErledigt1215.js";
 import { mappeKopf } from "../kompass.js";
 import { isoDay, dayDate } from "../dates.js";
@@ -144,12 +144,12 @@ export function lageMitarbeiter({
   // LES PIÈCES : celles de la personne, ou « pas lues ».
   const meine = dossiers !== undefined
     ? (Array.isArray(dossiers) ? dossiers : null)
-    : meineDossiers(vorschau, { name, maId });
+    : meineDossiers(vorschau, { name, maId }), offeneQuellen = (vorschau && vorschau.stand && vorschau.stand.fehlendeQuellen) || [], dokumenteGelesen = !offeneQuellen.includes("maDokumente");   // 24.12 : une pièce de `qualis` seule ne dit pas encore si une Sperre la suit
 
   // L'ASSISTENT : les Aufträge ouverts de l'appareil, ou « pas lus ».
   const auftragLage = auftraegeLage(auftraege, { jetzt: now.toISOString() });
 
-  const planGelesen = !!(data && Array.isArray(data.weeks)) && !!name;
+  const planGelesen = !!(data && Array.isArray(data.weeks)) && !!name && !planGanzUngelesen(data.weeks) && !planTagUngelesen(data.weeks, now);   // MA-1 24.12 : plan pas lu → « nicht gelesen », jamais « nichts offen »
   const schichten = planGelesen ? naechsteSchichtenVon(data, name, maId, now) : [];   // n°139 : AUS = nextShifts(data, name, now) tel quel
 
   const abgelehnt = abgelehnteSchichten(data, schichten), wartet = (e) => e.unbestaetigt && !abgelehnt.has(e);   // MA-1
@@ -162,10 +162,10 @@ export function lageMitarbeiter({
     //  personne avait des pièces périmées sous les yeux ailleurs dans l'app.
     //  Les pièces ne dépendent pas du plan ; on les compte comme partout.
     if (!planGelesen) return { id: h.id, wort: h.wort, von: heute, bis, stand: LAGE_STAND.NICHT_GELESEN,
-      schichten: 0, unbestaetigt: 0, geaendert: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: nachweiseBis(meine, bis) };
+      schichten: 0, unbestaetigt: 0, geaendert: 0, offen: 0, kompass: { gelesen: false, punkte: [] }, nachweise: { ...nachweiseBis(meine, bis), dokumenteGelesen } };
     const drin = schichten.filter((e) => { const t = schichtTag(e); return t >= heute && t <= bis; });
     const kompass = kompassFuer(welt, drin, name);
-    const nachweise = nachweiseBis(meine, bis);
+    const nachweise = { ...nachweiseBis(meine, bis), dokumenteGelesen };
     const etwas = drin.length || kompass.punkte.length || nachweise.liste.length;
     // R34 · B4 (test d'écran 03.11) — « 1 Schicht · 0 offen » pour une
     // Schicht que personne n'avait confirmée : le compteur « offen » ne lisait

@@ -25,7 +25,6 @@ export const AKTION_TEXT = Object.freeze({ starten: "Starten", schliessen: "Schl
 export const PALIER_TEXT = Object.freeze({ erinnerung: "Erinnerung (Träger)", vertretung: "Vertretung", leitung: "Leitung", gf: "Geschäftsführung" });
 export const SCHUTZ_TEXT = Object.freeze({ paie: "Lohn", person: "Person", signatur: "Unterschrift", kunde: "Kunde", geld: "Geld",
   irreversibel: "nicht umkehrbar", extra: "zusätzlicher Schutz", plan: "Wochenplan", neu: "neu — noch nicht eingestuft" });   // M9 (02.12) netz-schutz-erweitert : + neu (serveur, clé netz:schutz_erweitert_1202 AN : élément non classé) (hier : sans)
-export const GRUND_MIN = 3;
 export const GRUND_MAX = 300;
 
 export const STEUERUNG_TEXT = Object.freeze({
@@ -37,7 +36,7 @@ export const STEUERUNG_TEXT = Object.freeze({
   schutz: "Schutz: dieses Element bleibt höchstens auf Stufe 1.",
   nicht_gespeichert: "Nicht gespeichert — bitte erneut versuchen.",
   gelesen_nicht: "Die Steuerung konnte nicht geladen werden.",
-  grund_fehlt: "Bitte einen Grund angeben (3–300 Zeichen).",
+  grund_fehlt: "Der Grund ist zu lang (höchstens 300 Zeichen).",
   uebernommen: "Übernommen — neue Version",
   zurueck: "Zurückgesetzt — neue Version",
   zurueck_simulieren: "Diese Version hebt Stufen oder Einstellungen an: zuerst „Zurücksetzen simulieren“.",   // M9 (01.12) netz-steuerung-4 (3)

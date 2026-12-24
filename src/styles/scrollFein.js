@@ -33,7 +33,7 @@ export const SCROLL_FEIN_CSS = `
 .ja .ja-karten{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--sp-2);align-items:stretch}
 .ja .ja-karte{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border-radius:var(--r-s);min-width:0}
 .ja .ja-karte-kopf{display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:space-between;gap:var(--sp-3);min-width:0}
-.ja .ja-karte-kopf>.ja-name{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;overflow-wrap:break-word}
+.ja .ja-karte-kopf>.ja-name{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:break-word}
 .ja .ja-karte-kopf>.ja-pille{flex:0 0 auto;max-width:45%;text-align:right;line-height:var(--lh-text);white-space:normal}
 .ja .ja-karte-z{margin-top:auto;font-variant-numeric:tabular-nums}
 .ja .ja-block{gap:var(--sp-2)}
