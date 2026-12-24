@@ -60,6 +60,17 @@ describe("zwei Hörer, ein Satz", () => {
     expect(zusammen(satz("die hoch ist das"), satz("die hoch ist das"), l).worte[0]).toBe("wie");
     expect(zusammen(satz("viel kraftstoff wurde heute getankt"), satz("viel kraftstoff wurde heute getankt"), l).worte.slice(0, 2)).toEqual(["wie", "viel"]);
   });
+  it("ein sicher gehörtes Wort bleibt, auch wenn sein Nachbar unsicher war", () => {
+    const e = satz("wieviele überstunden habe ich"); e[0].conf = 0.6; e[1].start = e[0].start + 0.5;
+    expect(zusammen(e, satz("wie viele stunden habe ich"), l).worte.join(" ")).toContain("überstunden");
+  });
+  it("was in keinem Satz des Hauses so nebeneinander steht, ist geraten und zählt nicht", () => {
+    const e = satz("ist bei irgendwem die erlaubnis abgelaufen"); e[2].conf = 0.7; const z = satz("ist bei abend die erlaubnis abgelaufen");
+    expect(zusammen(e, z, l).worte.join(" ")).toBe("ist bei irgendwem die erlaubnis abgelaufen");
+  });
+  it("der Anfang der Frage : wie viel, wie ändere ich, wo muss ich", () => {
+    for (const [a, b] of [["die vier urlaub habe ich noch", "wie viel urlaub habe ich noch"], ["die ändere ich meine adresse", "wie ändere ich meine adresse"], ["du muss ich morgen hin", "wo muss ich morgen hin"], ["das kannst du", "was kannst du"], ["die vier monteure sind krank", "die vier monteure sind krank"]]) expect(zusammen(satz(a), satz(a), l).worte.join(" ")).toBe(b);
+  });
   it("nichts gehört : nichts erfunden", () => { expect(zusammen([], satz("wer ist krank"), l).worte).toEqual([]); expect(zusammen(satz("ja"), [], l).worte).toEqual(["ja"]); });
   it("das Komma der Nachricht", () => {
     expect(mitKomma("Schreibe Joris Fernbach dass er morgen kommt")).toBe("Schreibe Joris Fernbach, dass er morgen kommt");
