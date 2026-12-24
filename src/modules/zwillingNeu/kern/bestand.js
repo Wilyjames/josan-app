@@ -6,12 +6,14 @@ import { ABGLEICH } from "./liste.js";
 /** Au-delà, la comparaison au plan n'est plus « en route » : le nombre s'écrit, et « Mehr zu dieser Seite » dit ce qui n'est pas lu. */
 export const FRIST_MS = 30000;
 /** S5, 24.12 : `offen` = les lignes du Kompass, le même nombre sur tous les écrans ; `weitere` = les cartes dont le Kompass ne connaît aucun cas (Aufgaben, Abläufe, cas calculés).
+ *  `faelle` = les cas derrière ces lignes, comme la pastille du menu : l'écran dit les deux (« 5 Zeilen · 298 Fälle »).
+ *  La paie n'a pas de numéro ici : elle compte dans `offen`, jamais dans `rot` ; sa propre carte dit si elle presse.
  *  Sans file du Kompass (le Mitarbeiter, un banc) : comme avant, chaque chose compte. */
 export function zahlenVon(liste, rotVon = (e) => e.dringend) {
   if (!Array.isArray(liste.zeilen)) return { offen: liste.eintraege.length, rot: liste.eintraege.filter(rotVon).length };
   const nr = (e) => [e.id, ...(e.ids || [])].map((i) => String(i).toLowerCase()), bekannt = new Set(liste.zeilen.flat()), rot = new Set(liste.eintraege.filter(rotVon).flatMap(nr));
   const weitere = (liste.karten || liste.eintraege).filter((e) => !nr(e).some((i) => bekannt.has(i)));
-  return { offen: liste.zeilen.length, weitere: weitere.length, rot: liste.zeilen.filter((z) => z.some((i) => rot.has(i))).length + weitere.filter(rotVon).length };
+  return { offen: liste.zeilen.length, ...(Number.isFinite(liste.faelleOffen) ? { faelle: liste.faelleOffen } : {}), weitere: weitere.length, rot: liste.zeilen.filter((z) => z.some((i) => rot.has(i))).length + weitere.filter(rotVon).length };
 }
 const SAMMEL = /^(.*\D): \d+$/;
 

@@ -227,7 +227,7 @@ describe("concept 10.5 · ④ gardes", () => {
       // css:v2_reiter_ohne_emoji_1222 (P6b, choix (a) COORD2 22.12) : SEULE exemption nommée — un commit dont l'écart sur App.jsx n'est que
       // les compléments de la liste fermée (c2-reiter-emoji-1222/_komplemente.js ; sinon l'aide lève) et qui laisse MaHeute.jsx intact.
       const nurReiter = (x) => { try { const A = "src/legacy/App.jsx"; return maOhne(c) === maOhne(x[0])
-        && ohneBekannt(c) === ohneBekannt(x[0]); } catch { return false; } };
+        && (objekt.get(`${c}:${A}`) === objekt.get(`${x[0]}:${A}`) /* MA-1 24.12 : App.jsx identique à l'octet, rien à attribuer (2a87aac4644) */ || ohneBekannt(c) === ohneBekannt(x[0])); } catch { return false; } };
       if (eltern.length === 1 && PLANEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S6-PLANEN 23.12 : commits nommés un par un, MaHeute.jsx intact ; l'état final d'App.jsx est prouvé à l'octet par la liste fermée
       if (eltern.length === 1 && TEXTE_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S2 · Texte 23.12 : même règle
       if (eltern.length === 1 && VERBUNDEN_COMMITS_APP.includes(c) && maOhne(c) === maOhne(eltern[0])) continue;   // S4-VERBUNDEN 23.12 : même règle

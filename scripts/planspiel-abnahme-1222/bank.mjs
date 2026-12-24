@@ -128,6 +128,7 @@ export async function bankStarten({ karte, an = [], ohne = [], dist, bauen = !di
       s.rufe.push([r.method(), pfad, Math.round(performance.now() - t)]);
       if (!["GET", "HEAD"].includes(r.method()) && !/\/rpc\/([a-z0-9_]*_lesen|zwilling_verteilung_stempel)$|\/auth\//.test(pfad)) s.schreiben.push({ wann: Date.now(), methode: r.method(), pfad, body: String(r.postData() || "").slice(0, 400) });
       offen--; letzte = performance.now(); if (a.status >= 400) s.http4.push(`${a.status} ${r.method()} ${pfad} ${String(a.body || "").slice(0, 160)}`);
+      if (s.verloren && a.status < 400 && s.verloren(pfad, r.method(), decodeURIComponent(url) + (r.postData() || ""))) return route.abort("connectionreset");   // la base a écrit, la réponse se perd en route (s.verloren : même forme que stoerung)
       return route.fulfill({ status: a.status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", ...(a.headers || {}) }, body: a.body }); });
     page.on("console", (c) => { if (c.type() === "error") s.konsole.push(c.text().replace(/\s+/g, " ").slice(0, 200)); });
     page.on("pageerror", (e) => s.konsole.push("pageerror: " + String((e && e.message) || e).slice(0, 200)));

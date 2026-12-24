@@ -76,7 +76,7 @@ export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeM
         <div className="hint" data-testid="azk-entscheid-regel">{tt(azkVorschlagText(sd, monat))}</div>
         {monatZu && <div className="hint" data-testid="azk-entscheid-eingefroren">🔒 {tt("Monat geschlossen — der Entscheid ist mit dem Abschluss eingefroren. Monat wieder öffnen, um ihn zu ändern.")}</div>}
         {!darf && !monatZu && <div className="hint" data-testid="azk-entscheid-nur-lesen">{tt("Nur lesen — den AZK-Entscheid ändert nur, wer im Lohn schreiben darf.")}</div>}
-        <div className="table-scroll"><table className="tbl" data-testid="azk-entscheid-tabelle"><thead><tr>
+        <div className="table-scroll ts-karten"><table className="tbl tbl-karten" data-testid="azk-entscheid-tabelle"><thead><tr>
           <th>{tt("Mitarbeiter")}</th><th className="r">{tt("Soll / Ist")}</th>
           <th>{tt("Aufbau")} {monthLabel(vormonat)} → {tt("jetzt")}</th>
           <th>{tt("Abbau aus AZK-Konto")}</th>
@@ -91,24 +91,24 @@ export default function AzkMonatsentscheid({ monat, sd, einsaetze, kategorienJeM
             return (
               <tr key={z.maId} data-testid={`azk-entscheid-${z.maId}`}>
                 <td><b>{z.name}</b><br /><span className="fns">{tt("Grundlohn")} {euro(g)}/h</span></td>
-                <td className="r tnum">{h(z.soll)}<br /><span className={"fns" + (z.ist < z.soll ? " rot" : "")}>{h(z.ist)}</span></td>
-                <td>{z.vormonatVerfuegbar > 0 || z.entscheidVormonat
+                <td className="r tnum" data-lbl={tt("Soll / Ist")}>{h(z.soll)}<br /><span className={"fns" + (z.ist < z.soll ? " rot" : "")}>{h(z.ist)}</span></td>
+                <td data-lbl={`${tt("Aufbau")} ${monthLabel(vormonat)} → ${tt("jetzt")}`}>{z.vormonatVerfuegbar > 0 || z.entscheidVormonat
                   ? <><Wahl id="v" testid={`azk-entscheid-${z.maId}-vormonat`} ent={z.entscheidVormonat} vorschlag={z.vormonatVorschlagH > 0 || z.vormonatVerfuegbar === 0 ? "auszahlen" : "vortragen"}
                       optionen={AUF_JETZT} max={z.vormonatVerfuegbar} darf={schreiben} onWahl={(w) => speichern(z, monat, "vormonatAufbau", w)} />
                     <span className="fns">{tt("verfügbar")} {h(z.vormonatVerfuegbar)} · {tt("Wirkung")}: <b className="tnum">{h(z.ausgezahlt)} · {plus(z.vormonatEuro)}</b></span></>
                   : <span className="fns">—</span>}</td>
-                <td>{z.defizit > 0 || z.saldoVor > 0 || z.entscheidAbbau
+                <td data-lbl={tt("Abbau aus AZK-Konto")}>{z.defizit > 0 || z.saldoVor > 0 || z.entscheidAbbau
                   ? <><Wahl id="a" testid={`azk-entscheid-${z.maId}-abbau`} ent={z.entscheidAbbau} vorschlag={abbauVorschlag}
                       optionen={abbauOpt} max={Math.max(0, z.saldoVor)} darf={schreiben} onWahl={(w) => speichern(z, monat, "abbau", w)} />
                     <span className="fns">{z.defizit > 0 ? `${tt("unter Soll")} ${h(z.defizit)} · ${tt("Vorschlag")} ${h(z.abbauVorschlag)}` : z.nichtGefuehrt ? tt("Monat ohne Erfassung — kein Abbau vorgeschlagen") : tt("Ist ≥ Soll — kein Abbau vorgeschlagen, Saldo wird vorgetragen")} · {tt("Wirkung")}: <b className="tnum">{h(z.abbau)} · {plus(z.abbauEuro)}</b></span></>
                   : <span className="fns">—</span>}</td>
-                <td>{z.einbehalten > 0 || z.entscheidFolge
+                <td data-lbl={`${tt("Aufbau")} ${monthLabel(monat)} → ${monthLabel(folgemonat)}`}>{z.einbehalten > 0 || z.entscheidFolge
                   ? <><Wahl id="f" testid={`azk-entscheid-${z.maId}-aufbau`} ent={z.entscheidFolge} vorschlag={z.folgeVorschlag > 0 ? "auszahlen" : "vortragen"}
                       optionen={AUF} max={z.einbehalten} darf={schreiben} onWahl={(w) => speichern(z, folgemonat, "vormonatAufbau", w)} />
                     <span className="fns">{tt("Aufbau")} {h(z.aufbau)} · {tt("einbehalten")} {plus(-z.aufbauEuro)} · {monthLabel(folgemonat)}: <b className="tnum">{h(z.folgeStunden)} · {plus(geldLinie(z.folgeStunden * g))}</b></span></>
                   : <span className="fns">—</span>}</td>
-                <td className="r tnum">{h(z.saldoVor)} → <b>{h(z.neu)}</b>{anders && <><br /><span className="fns">{tt("Vorschlag")} {h(z.neuVorschlag)}</span></>}</td>
-                <td className="r tnum"><b>{plus(z.betrag)}</b>{anders && <><br /><span className="fns">{tt("Vorschlag")} {plus(z.betragVorschlag)}</span></>}</td>
+                <td className="r tnum" data-lbl={tt("Saldo vorher → nachher")}>{h(z.saldoVor)} → <b>{h(z.neu)}</b>{anders && <><br /><span className="fns">{tt("Vorschlag")} {h(z.neuVorschlag)}</span></>}</td>
+                <td className="r tnum" data-lbl={tt("AZK-Geld")}><b>{plus(z.betrag)}</b>{anders && <><br /><span className="fns">{tt("Vorschlag")} {plus(z.betragVorschlag)}</span></>}</td>
               </tr>);
           })}
         </tbody></table></div>

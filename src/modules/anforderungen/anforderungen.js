@@ -46,8 +46,8 @@ export function neueAnforderungId(jetzt = Date.now(), zufall = Math.random) {
 import { geteiltLesen } from "../../data/leseGeteilt.js"; import { kommWelt } from "../../lib/demo/kommWelt.js";   // 08.11 KOMM-DESIGN-3 : monde « komm » (DEV seulement)
 async function rpc(name, args) {
   const { supabase } = await import("../../supabase.js");
-  const { data, error } = await supabase.rpc(name, args);
-  if (error) throw new Error(error.message || "Nicht gespeichert");
+  const { data, error, status } = await supabase.rpc(name, args);
+  if (error) throw Object.assign(new Error(error.message || "Nicht gespeichert"), { code: error.code || undefined, status });   // 24.12 : une panne (503) ne se lit plus comme un refus
   return data;
 }
 

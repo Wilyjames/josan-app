@@ -166,7 +166,7 @@ export const BEKANNTE_QUELLEN = Object.freeze(
  *  champs de service de la file, ils ne sont pas des sources. */
 export function unbekannteQuellen(welt) {
   const w = welt && typeof welt === "object" ? welt : {};
-  const dienst = new Set(["jetzt", "akten", "wirdGelesen"]);
+  const dienst = new Set(["jetzt", "akten", "wirdGelesen", "lohnStunden"]);
   return Object.keys(w).filter((k) => !dienst.has(k) && !BEKANNTE_QUELLEN.includes(k)).sort();
 }
 
