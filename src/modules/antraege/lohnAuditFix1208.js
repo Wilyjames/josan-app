@@ -8,7 +8,7 @@
 // ============================================================
 import { auditFix1208An } from "../lohn/auditFix1208.js";
 import { lohnabzugZielMonat } from "../kraftstoff/repository.js";   // import statique : kraftstoff n'importe pas antraege (pas de cycle)
-import { sGetStand } from "../../lib/storage.js";
+import { sGetStand } from "../../lib/storage.js"; import { namensSchluessel } from "../../lib/format.js";
 import { sperreFailClosedAn, sperreUnbekanntFehler } from "../../lib/sperrLesung.js";
 
 const LOHN_FREIGABE_KEY_V = "state:lohnfreigabe";   // = lohn/repository.js#LOHN_FREIGABE_KEY (même clé que kraftstoff)
@@ -48,4 +48,15 @@ export async function vorschussSperrstandPruefen(lohnMonat, abschlussRepository)
 export function loeschSperre(abzuege) {
   if (auditFix1208An() && Array.isArray(abzuege) && abzuege.length)
     throw new Error("Vom Lohn bereits abgezogen — zuerst den Abzug im Lohn zurücknehmen, dann löschen");
+}
+
+/** A6 (24.12.2026) — une coupe ne se retire pas d'une paie « freigegeben » : le Lohn a été libéré AVEC elle, l'Auszahlung
+ *  monterait sans que la Freigabe tombe. Sans fiche, la Freigabe est rangée sous le nom (lohn/logic.js#lohnFreigabeId).
+ *  Freigaben illisibles : c'est dit, jamais pris pour « nicht freigegeben ». */
+export async function stornoFreigabePruefen(antrag, monat) {
+  const { wert, gefallen } = await sGetStand(LOHN_FREIGABE_KEY_V, {});
+  if (gefallen) throw new Error(`Lohnfreigaben nicht lesbar (${monat}) — bitte neu laden`);
+  const wer = [String(antrag.mitarbeiterId || "").trim(), namensSchluessel(antrag.name)].filter(Boolean);
+  if (wer.some((w) => ((wert || {})[`${monat}|${w}`] || {}).status === "freigegeben"))
+    throw new Error(`Lohn ${monat} ist bereits freigegeben — erst die Freigabe zurücknehmen, dann den Abzug`);
 }

@@ -33,7 +33,7 @@ import { darfSchreiben, DROLE_LABEL, istProfil } from "../../lib/roles.js";
 // il se lit AVEC la surcharge de la maison (voir `vorschussAbziehen`).
 import { darfLohn, lohnSchreibRollen, rechtEntzogenText } from "../lohn/rechte.js";
 import { abschlussRepository } from "../abschluss/repository.js";
-import { stornoGleicherMonat, neueFaelligkeitNoetig } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
+import { stornoGleicherMonat, neueFaelligkeitNoetig } from "./schalter.js"; import { vorschussZielMonat, vorschussSperrstandPruefen, loeschSperre, stornoFreigabePruefen } from "./lohnAuditFix1208.js";   // E1 (M1.ba-09) · M3 08.12 audit Lohn (n°16, 22, 27)
 // §7 — les quatre interdits du Vorschuss, et le chemin autorisé des statuts.
 import { vorschussAbzugFehler, antragUebergangFehler, vorschussRest,
   tauschKollegeFehler, tauschUmsetzbarFehler, abzugKappung,
@@ -1188,7 +1188,7 @@ const kv = {
       let zu;
       try { zu = await abschlussRepository.istGeschlossen(monat); }
       catch { zu = false; } // magasin illisible : le doute ne fabrique pas un refus
-      if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`);
+      if (zu) throw zuFehler(`Monat ${monat} ist abgeschlossen — zuerst den Monat wieder öffnen`); await stornoFreigabePruefen(a, monat);   // A6 24.12 : lohnAuditFix1208.js
     }
     const jetztIso = jetzt();
     const rest = liste.filter((_, i) => i !== abzugIndex);
