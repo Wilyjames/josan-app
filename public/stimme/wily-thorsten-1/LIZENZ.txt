@@ -1,0 +1,7 @@
+Die Stimme von Wily
+
+Stimme: Piper „Thorsten“ (medium), Deutsch. Sprecher und Daten: Thorsten Müller, https://github.com/thorstenMueller/Thorsten-Voice, Lizenz der Daten: CC0 (gemeinfrei).
+Modell: https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium (Piper, MIT).
+Hier in Teile von 4 MiB geschnitten (teil-NN-….bin), unverändert; laute-….json nennt die Laute der Stimme.
+sprech-worker.js rechnet den Ton auf dem Gerät mit ONNX Runtime Web (MIT, siehe ../ort-1.31.1/LIZENZ.txt).
+Die Laute kommen von espeak-ng, einem eigenen Programm unter GPL-3.0-or-later (siehe ../espeak-ng-1.0.2/QUELLE.txt).

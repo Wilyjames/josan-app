@@ -1,0 +1,12 @@
+Sprache auf dem Gerät — was die App unter /stimme/ selbst ausliefert
+
+Spracherkennung
+  Vosk (vosk-browser 0.0.8) und das Modell vosk-model-small-de-0.15: Apache-2.0, Alpha Cephei.  → vosk-de-015-1/LIZENZ.txt
+
+Die Stimme von Wily
+  Piper „Thorsten“ (medium): Daten CC0, Thorsten Müller; Modell von Piper (MIT).                → wily-thorsten-1/LIZENZ.txt
+  ONNX Runtime Web 1.31.1: MIT, Microsoft.                                                      → ort-1.31.1/LIZENZ.txt
+  espeak-ng (Text zu Lauten): GNU GPL, Version 3 oder später. Ein eigenes Programm in einem
+  eigenen Worker, unverändert; Lizenztext und Adressen des Quelltexts liegen daneben.            → espeak-ng-1.0.2/LIZENZ-GPL-3.0.txt, espeak-ng-1.0.2/QUELLE.txt
+
+Kein Ton und kein Text verlässt dabei das Gerät.

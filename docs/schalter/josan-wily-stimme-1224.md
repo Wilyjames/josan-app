@@ -11,7 +11,11 @@
 
 Le navigateur ne dit pas si une voix est un homme : c'est lu dans son nom (Markus, Yannick, Viktor, Martin, Stefan, Conrad, Killian, Florian … ; Anna, Petra, Helena, Hedda, Katja, « Google Deutsch » …). Android nomme souvent ses voix « Deutsch » : elles comptent comme inconnues, et rien n'est annoncé.
 
-Pas encore : une voix d'homme à nous là où l'appareil n'en a pas (Piper « Thorsten », données CC0 ; à décider : son programme de sons est sous GPL-3). AUS : la lecture d'aujourd'hui, à l'octet.
+**La voix à nous (24.12., soir)** : en allemand, Wily lit avec SA voix d'homme, la même sur tous les appareils (Piper « Thorsten », données CC0, 60 Mo en 16 morceaux de 4 Mo contrôlés). Elle est calculée sur l'appareil : aucun texte ne sort de la maison. Au premier « Vorlesen », l'appareil lit encore avec sa propre voix et le fichier se charge une fois (gardé dans son cache `josan-stimme-wily`) ; ensuite c'est Wily. Dès qu'une question part, la voix se prépare ; une longue phrase est coupée aux virgules, et le tout premier morceau est court : le premier mot vient vite (banc : 1,3 à 1,8 s). Si la voix à nous échoue, la voix de l'appareil reprend la même phrase. Le programme qui change le texte en sons (espeak-ng, GPL-3) reste un programme à part, non modifié, dans son propre Worker, avec sa licence et le lien vers sa source servis à côté (`/stimme/LIZENZEN.txt`). Les autres langues gardent la voix de l'appareil.
+
+Fichiers : `src/modules/assistent/stimmeWily.js`, `src/lib/stimme/laute.js`, `src/lib/stimme/wily-liste.js` (écrit par `scripts/stimme/wily-packen.mjs`), `public/stimme/wily-thorsten-1/`, `public/stimme/espeak-ng-1.0.2/`, `public/stimme/ort-1.31.1/`.
+
+Pas prouvé : un vrai téléphone (temps de calcul, mémoire), un iPhone installé. AUS : la lecture d'aujourd'hui, à l'octet.
 
 **Rückweg** : `update public.app_config set value = value - 'josan:wily_stimme_1224' where key = 'read_from';`
 

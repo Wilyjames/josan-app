@@ -29,7 +29,7 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
     if (welt.navigator?.deviceMemory && welt.navigator.deviceMemory < 3) return "speicher";   // le moteur demande jusqu'à 440 Mo
     return null;
   }
-  const lager = () => welt.caches.open(LAGER);
+  const lager = () => welt.caches.open(L.lager || LAGER);   // FONCTIONS-2 24.12. : jede Liste hat ihr eigenes Lager (die Stimme von Wily : wily-liste.js), sonst räumt laden() die andere weg
 
   /** Cet appareil peut-il, et qu'a-t-il déjà ? Ne charge rien. */
   async function stand() {
@@ -143,9 +143,12 @@ export function geraetBauen(welt = globalThis, L = LISTE) {
   }
 
   /** Enlève le modèle de l'appareil. */
-  async function loeschen() { beenden(); return welt.caches ? welt.caches.delete(LAGER) : false; }
+  async function loeschen() { beenden(); return welt.caches ? welt.caches.delete(L.lager || LAGER) : false; }
 
-  return { stand, laden, bereit, hoerer, loeschen, beenden };
+  /** Ein behaltenes Stück als Blob, oder null (FONCTIONS-2 24.12. : die Stimme von Wily liest ihre Teile so). */
+  async function stueck(datei) { try { const r = await (await lager()).match(adresse(datei)); return r ? await r.blob() : null; } catch { return null; } }
+
+  return { stand, laden, bereit, hoerer, loeschen, beenden, stueck };
 }
 
 const G = geraetBauen();
