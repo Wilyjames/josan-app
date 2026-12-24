@@ -47,3 +47,4 @@ describe("Die Fahrten geprüft (fg-f10)", () => {
   });
   it("ohne Tag die nächste Fahrt der Person", () => { expect(g("⇢fg-f1 wo steigt Anna Musterfrau ein")).toMatch(/Anna Musterfrau fährt um 05:15 Uhr mit Max Muster[\s\S]*Treffpunkt: Tor Nord/); });
 });
+it("Belegungsliste für einen Monat : jeder Aufenthalt, der ihn berührt, mit Anfang und Ende", () => { const t = text(frag("⇢unt-f3 Wer wohnt in welcher Unterkunft im Dezember")); expect(t).toMatch(/^Dezember 2026.*Person/); expect(t).toMatch(/Haus Muster: Max Muster, \d\d\.\d\d\.\d{4} bis 18\.12\.2026/); });
