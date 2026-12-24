@@ -10,6 +10,7 @@ Profils : QM, Chefin, Verwaltung, Mitarbeiter. Essayé = vu dans l'app ; le rest
 | QM-Übersicht, « Regeln, die noch keinem Raum zugeordnet sind » | liste ouverte | repliée sous « Mehr dazu » | même fichier, sans clé | même branche |
 | Leitwerk (Tagesberichte Team), Übersicht | Dienste 24 Std., Ausfallpunkte, Optionen, « Seit deinem letzten Besuch » | vides, « Wochenplan nicht geladen », jusqu'à l'ouverture du Wochenplan | la Lage qui s'ouvre au départ ne charge plus la semaine | c4/ecran-leitwerk-woche-1224 @ 8ae74912f39 |
 | Mein Tagesbericht, KW | « Noch offen », Ziele, Zielgespräch à portée | au téléphone environ 8 000 px plus bas, sous 59 à 62 lignes | la file du serveur remplit le Wochenvorrat | c4/ecran-wochenvorrat-1224 : 5 plus graves, « Alle anzeigen (59) » |
+| Wochenplan, Planungsassistent (hors de mes modules) | onglets rognés, 12 px sur 44 | onglets « Zu tun, Vorschlag, Vergleich, Einstellungen » invisibles, 1 px | hauteur limitée du panneau (refonte/dispo.js) | c4/ecran-planungsassistent-1224 @ f3540e01d61 |
 
 Clé : aucune nouvelle. Migration : aucune.
 
@@ -33,4 +34,4 @@ Clé : aucune nouvelle. Migration : aucune.
 - Verbandbuch avec deux accidents inventés : Verwaltung 1440, Chefin 390.
 
 ## Non fait
-- Dialogue « Dossier schließen » (le bouton n'a répondu dans aucune des deux versions : clic pas possible dans mon essai) ; Audit, étapes 5 et 6 ; feuille « Arbeitsunfall melden » ouverte sur le téléphone ; autres profils que QM, Chefin, Verwaltung, Mitarbeiter.
+- Dialogue « Dossier schließen » (le QM n'a pas ce droit, le bouton est grisé dans les deux versions) ; Audit, étapes 5 et 6 ; feuille « Arbeitsunfall melden » ouverte sur le téléphone ; autres profils que QM, Chefin, Verwaltung, Mitarbeiter.

@@ -44,6 +44,6 @@ Comparé au 22.12. à 1440, chefin : Rentabilität, Kosten & Erlöse, Wirtschaft
 `c4/z2-leerstand-1224` @ 9f7b1d06919. Vu à 1440 et 390 : les 12 lignes ont « Vorschlag annehmen », « Manuell zuordnen » et « Ablehnen ». Accepté ou refusé, le montant reste une seule fois en Gemeinkosten (banc z2-leerstand-annehmen-1224).
 
 ## Zwilling-Steuerung
-- Geschäftsführung : la page du 22.12. est remplacée par la nouvelle (ordre du Chef, 24.12., 00:31). L'ancienne est entière, un clic plus loin, sous « Alle weiteren Einstellungen: Ziele, Fristen, Vertretung » : 296 textes avant, 312 aujourd'hui, tous ses onglets sont là.
+- Geschäftsführung : la page du 22.12. est remplacée par la nouvelle (ordre du Chef, 24.12., 00:31). Avec le lot de Z1 (ea08a7d49f0), les onze onglets d'avant sont de nouveau sur la page, sans clic, sous la nouvelle partie ; vu à 1440 et 390, il ne manque que des mots changés.
 - Teamleiter : le 22.12. il n'avait pas cette page, il arrivait sur la Lage. Aujourd'hui il la lit, sans rien régler.
-- Rien à remettre.
+- « Gleiches Ziel, vier Blickwinkel » restait sur « Wochenplan nicht gelesen » quand on ouvrait cette page la première : corrigé, tête 219cc10cf6a.

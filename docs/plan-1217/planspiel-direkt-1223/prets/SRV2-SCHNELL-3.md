@@ -458,10 +458,23 @@ Mesuré sur MA base inventée, pas en production : médianes en ms, avant et apr
 | 1500 | 337 → 36 | 30 → 29 : aucun gain |
 | 1600 | 31 → 16 | 38 → 16 |
 
-## 27. Les 3,4 s de `planspiel_lese_sicht_1223` (relevé de COORD2 : 120 tables, 90 clés)
-**Cause pas encore trouvée.** Avec la liste que l'app envoie (111 tables, 91 clés), la base inventée répond en 75 ms à chaud et 211 ms au premier appel.
-Suspect, pas prouvé : des tables que l'app ne demande jamais, dont la règle est posée ligne par ligne : `kraftstoff_kv_eintraege` 250 à 410 ms, `chat_kv_nachrichten` 50 à 90, `app_state` 30 à 55, `app_state_signal` 45.
-Demandé à COORD2 : sa liste exacte, et la sonde en lecture seule `SRV2-SCHNELL-sonde-sicht.sql`.
+## 27. Les 3,4 s de `planspiel_lese_sicht_1223` : l'app n'est pas concernée
+**Prouvé en production** (sonde de COORD2, `SRV2-SCHNELL-sonde-sicht-prod.txt`). La mesure avait pris 120 tables par ordre alphabétique, dont quatre que l'app ne demande jamais et dont le droit est vérifié ligne par ligne : chat 1 226 ms, `app_state` 699, `app_state_signal` 607, Kraftstoff 343.
+Avec la vraie liste de l'app : direction **148 ms** (236 au premier appel), Einsatzleiter **525 ms** (580). Pas de migration : elle n'aurait rien fait gagner à personne.
+**Ce qui reste :** les clés de l'Einsatzleiter, 440 ms, dont `state:fuelreq` 167, `state:zeitbefunde` 78, `state:antraege` 47. C'est le filtre de sa part. Pour `state:fuelreq`, il retire 58 champs de montants, dont 56 déjà réunis en un seul passage. Aucun gain simple vu à la lecture du code ; rien essayé.
 
 ## 28. « Rückgängig » effaçait un objectif standard — `c4/lot-regler-zurueck-1224` @ 6a2d26dbae1
 Les objectifs posés par la migration 20261223150300 étaient lus comme « pas de valeur ». « Rückgängig » les effaçait donc, et le 95 % général ne pouvait pas être repris. Sept fichiers d'essais, 91 verts, dont un essai neuf : 95 → 90 → Rückgängig → 95.
+
+## 29. `app_state`, 181 Mo : le constat (rien à effacer)
+Déjà relevé le 23.12. (section 3 ici, section 4 de `SRV2-SCHNELL-2.md`) ; la table faisait alors 202 Mo.
+- **Ce qui grossit :** les fichiers, 148 Mo, environ 60 Mo de plus par mois. Chacun est écrit deux fois : dans la base et dans le stockage. COORD2 a compté : tous sont dans le stockage, même taille, 0 écart. Le reste, 455 clés, pèse 54 Mo.
+- **Qui le lit au démarrage :** des clés une par une, pas la table entière. La lecture directe d'une clé prend 12,8 ms en moyenne (895 712 appels depuis le 22.10.). La plus lourde du relevé est `state:dokumente` : 2,7 Mo, 68 ms.
+- **La lecture à 2,3 s** (1 482 appels depuis le 22.10., trois familles de clés entières) ressemble à un script de contrôle (`scripts/daten/cmp-paie-nov.mjs` a cette forme). Je n'ai pas trouvé cette forme dans le code de l'app. L'appelant réel n'est pas prouvé.
+- **En souffre-t-on ?** Rien ne montre que la taille ralentisse une lecture des gens. Elle pèse sur la sauvegarde et sur les tâches qui lisent tous les fichiers.
+- **Proposition, inchangée :** pas b) lire les fichiers dans le stockage (clé `dateien_file`, test d'abord), puis pas c) ne garder qu'un renvoi dans la base. Les deux attendent l'accord du Chef.
+
+## 30. Deux rouges du serveur expliqués
+- « eine Hand » (durée) : `perf:zwilling_stufe5_1222`, allumée en production, manquait au banc. Avec elle : 37 → 9 ms au banc ; sur la grande base inventée, 120 → 7 ms, même réponse.
+- W4 (ordre 3.1 / 3.2) : la politique Pilot-Passage était posée avant la 3.2 dans le banc, après elle en production.
+- `c2-cles-2bis-1219` n'était pas rouge : son rapport manquait dans mon arbre d'essai.
