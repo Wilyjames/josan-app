@@ -168,11 +168,14 @@ describe("maVorratListe / plugin — scripts/lib/ma-vorrat.mjs", () => {
       "src/modules/chat/components/AlleMitarbeiterKanal.jsx", "src/modules/ma-profil/ProfilMaquette.jsx", "src/modules/smart/components/LageMitarbeiter.jsx",
       // MA-TELEFON (23.12.2026) : le protocole de véhicule et les preuves de groupe, rendus par le MA et absents du vorrat
       "src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx", "src/modules/chat/components/TeamGruppen.jsx", "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-      "src/modules/assistent/components/JaWarten1224.jsx"]);   // 24.12.2026 (Z1) : rendu par le MA, absent du vorrat
+      "src/modules/assistent/components/JaWarten1224.jsx",   // 24.12.2026 (Z1) : rendu par le MA, absent du vorrat
+      // 24.12.2026 (team:wily_faden_1224) : « Frag Wily », le chat de Team ; c'est Team qui le charge (wilyTeam1224/imTeam.js), pas App.jsx
+      "src/modules/wilyTeam1224/WilyFaden.jsx"]);
     // chaque écran de la liste existe, et App.jsx le charge bien par `faul(() => import(…))` (un écran statique n'aurait pas de chunk à lui)
-    const app = fs.readFileSync("src/legacy/App.jsx", "utf8");
+    const app = fs.readFileSync("src/legacy/App.jsx", "utf8"), imTeam = fs.readFileSync("src/modules/wilyTeam1224/imTeam.js", "utf8");
     for (const q of MA_FAUL) {
       expect(fs.existsSync(q), q).toBe(true);
+      if (q === "src/modules/wilyTeam1224/WilyFaden.jsx") { expect(imTeam).toContain('faul(() => import("./WilyFaden.jsx"))'); continue; }
       expect(app.includes(`faul(()=>import("../${q.slice(4)}"))`) || app.includes(`faul(() => import("../${q.slice(4)}"))`) || app.includes(`faul(()=>import("../${q.slice(4)}").then(`), q).toBe(true);
     }
     const p = maVorrat(["src/nirgends.jsx"]);
