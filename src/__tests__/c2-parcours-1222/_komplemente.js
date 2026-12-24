@@ -525,6 +525,9 @@ export const RECHTE_APP = Object.freeze([
 export const A6_APP = Object.freeze([
   // 24.12 URLAUB : les jours rendus se comptent dans l'unité du compte (clé urlaub:rueckgabe_einheit_1224, AUS : rien ne change)
   Object.freeze(["belegteTageAusFakten({ma,konto:kontoRoh,antraege:antraegeU", "belegteTageAusFakten({ma,antraege:antraegeU"]),
+  // 24.12 URLAUB : en janvier, le téléphone lit le droit de l'année montrée, comme la Verwaltung (affichage)
+  Object.freeze(["const stdKonto=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)", "const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)"]),
+  Object.freeze(["const {konto,yr,std}=urlaubMaKonto(kontoRoh,now,{standard:stdKonto,belegt:belegtU,ma});", "const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});"]),
   // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
   Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
   Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),
