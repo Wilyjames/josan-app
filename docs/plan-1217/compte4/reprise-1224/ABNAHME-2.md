@@ -87,7 +87,7 @@ Remplace les « PAS BON » des sections 3, 6 et 8 et le point du Teamleiter de l
 
 | Clé | Verdict | Preuve |
 |---|---|---|
-| `lohn:krank_tag_antwort_1224` | BON, zug18 | Répondu puis Wochenplan ouvert : rien n'est défait. Wochenplan ouvert d'abord : la réponse de l'Einsatzleitung confirme et paie (2.648,00 €) ; sans ce droit, Krank reste payé et l'écran le dit ; Schicht refusée, reste refusée |
+| `lohn:krank_tag_antwort_1224` | BON, zug18 | Répondu puis Wochenplan ouvert : rien n'est défait. Wochenplan ouvert d'abord : la réponse de l'Einsatzleitung confirme et paie (2.648,00 €) ; sans ce droit, Krank reste payé et l'écran le dit ; Schicht refusée, reste refusée. « Ist krank gegangen » dans cet ordre : 2 h + 6 h Krank, 2.648,00 € ; sans Ist-Zeit, mois bloqué |
 | `zeitbefund:abrechnung_homonym_1224` | BON, zug14 | la bonne 162:00 h, l'autre 165:00 h |
 | `urlaub:einheit_jahreswechsel_1224` | BON, zug14 | 5 → 3 jours |
 | `urlaub:rueckgabe_einheit_1224` | BON, zug14 | reste 16 → 18 |
@@ -103,12 +103,12 @@ Remplace les « PAS BON » des sections 3, 6 et 8 et le point du Teamleiter de l
 
 **« Trotzdem schließen » avec des questions Krank ouvertes (zug14).** L'app paie la Schicht, pas le Krank, et note les points ouverts. Défaut non bloquant, donné à Z4 : dans le mois fermé, les boutons de réponse disparaissent et rien ne dit de rouvrir le mois ; l'écart reste payé (24 € pour une personne sur cinq). Mois rouvert, tout revient et se corrige : 35.347,88 / 35.491,88 €. Pas rejoué sur zug18.
 
-**Lot 3 (zug14) : BON.** Statistik = Lohn-Monat (35.587,88 €, puis 36.013,13 € après un décompte à 6 h). Zuschlag daté dans un mois fermé : refusé, rien d'écrit. Verlauf, CSV et PDF : pas de fichier si Anträge, Kraftstoff-Anfragen ou Sonstige Anträge ne sont pas lus. Lohnabrechnungen propose le mois passé. Vorschuss repris chez deux personnes du même nom : montant et cloche à la bonne.
+**Lot 3 (zug14) : BON.** Statistik = Lohn-Monat (35.587,88 €, puis 36.013,13 € après un décompte à 6 h). Zuschlag daté dans un mois fermé : refusé, rien d'écrit. Verlauf, CSV et PDF : pas de fichier si Anträge, Kraftstoff-Anfragen ou Sonstige Anträge ne sont pas lus. CSV : pareil sans les Bestätigungen (zug18). Lohnabrechnungen propose le mois passé. Vorschuss repris chez deux personnes du même nom : montant et cloche à la bonne.
 
 ## 11. Reste
 - Bandeau du Teamleiter : juste quand les taux sont dans leur propre case, faux s'ils sont encore dans le bloc Stammdaten. À vérifier en production.
 - A6 : le Mitarbeiter-Verlauf du Teamleiter affiche 0,00 € au lieu de « nicht gelesen ».
-- Pas joué : « Ist krank gegangen » avec Wochenplan ouvert d'abord ; refus d'export quand les Bestätigungen ne sont pas lues ; Doppelzeile dans la Statistik (essai automatique vert seulement).
+- Pas joué à l'écran : Doppelzeile dans la Statistik (essai automatique vert seulement).
 - Tour des écrans : 353 ouvertures sur zug11, cinq profils, 1440 et 360 px (Verwaltung à 360 seulement), rien de cassé, rien ne déborde. Chaque écran est ouvert, pas ses gestes. Pas refait sur zug14 ni zug18.
 - Homonymes dans la Zeiterfassung : lignes identiques, on ne voit pas laquelle on décompte (aucun montant faux).
 

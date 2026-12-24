@@ -23,3 +23,5 @@ select w.sig, case when p.oid is null then 'fehlt' when md5(replace(p.prosrc, E'
   ) w(sig, vorher, nachher) left join pg_proc p on p.oid = to_regprocedure(w.sig) order by 2, 1;
 -- 005400 : après, « work_mem=32MB » deux fois
 select oid::regprocedure sig, proconfig from pg_proc where oid in (to_regprocedure('public.kv_zeilen_lesen(text[])'), to_regprocedure('public.kv_tabellen_lesen(text[])'));
+-- 006000 : avant « vorher », après « nachher »
+select case md5(replace(prosrc, E'\r', '')) when '7dfcd8ee76c25a6a4d0c7b730f3dfe98' then 'vorher' when '3f7f59b06f971525cbc4324a127a9386' then 'nachher' else 'anders ' || md5(prosrc) end stand from pg_proc where oid = to_regprocedure('public.verlauf_seite_brut(text,timestamp with time zone,timestamp with time zone,text,timestamp with time zone,bigint,integer)');

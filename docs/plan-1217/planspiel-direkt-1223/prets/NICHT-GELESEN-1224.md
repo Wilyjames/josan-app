@@ -1,0 +1,46 @@
+# « nicht gelesen » disparaît, et Josan fait tous les Aufträge (ordre du Chef, 24.12., 15:40, URGENT)
+
+## Le constat
+« nicht gelesen » / « nicht gemessen » / « konnte gerade nicht gelesen werden » est écrit environ 4 900 fois dans le code, pour quatre choses différentes. Exemple faux : « Jubiläen: nicht gelesen. Bei niemandem ist der Eintritt eingetragen. » : la liste EST lue, il manque une saisie.
+
+## La règle, pour Josan, la Lage, les écrans, la ville
+| Le vrai cas | Ce que l'app fait et dit |
+|---|---|
+| La source n'est pas encore chargée | Josan (ou l'écran) la charge LUI-MÊME, attend, puis répond. Pas de phrase d'excuse. |
+| La source est lue, le champ est vide | « nicht eingetragen », combien, chez qui, et le bouton qui ouvre la saisie pour qui a déjà ce droit |
+| Le profil n'a pas le droit | dit que cela ne lui appartient pas et quel profil le sait ; bouton « … fragen » (relais) |
+| Le serveur ne répond vraiment pas | une nouvelle lecture toute seule ; « nicht gelesen » seulement si elle échoue aussi, avec « Nochmal lesen » |
+Jamais un faux 0. Jamais une donnée montrée à qui n'en a pas le droit. Entête, menu, navigation, droits : pas touchés.
+
+## La mesure (avant et après, un nombre par ligne)
+Banc avec un monde inventé COMPLET (toutes les sources remplies) : là, « nicht gelesen » doit sortir 0 fois. Puis chaque source vidée, puis chaque source en panne une fois.
+
+## Qui fait quoi
+| Part | Fenêtre |
+|---|---|
+| N1 · Toutes les réponses de Josan, 16 profils : le chargement à la demande (une seule pièce commune, `src/lib/assistent`), les quatre phrases | S1 |
+| N2 · Tous les Aufträge du catalogue et les gestes, chacun jusqu'au bout pour chaque profil qui a le droit : fait après « Ja », vérifié dans la donnée, Rückgängig ; ceux qui n'aboutissent pas ou répondent « nicht gelesen » sont réparés | S2 |
+| N3 · Aufträge et réponses Fuhrpark, Kraftstoff, Material, Unterkunft, Fahrgemeinschaft | A4 (après la sauvegarde), MA-2 |
+| N4 · Aufträge et réponses Lohn | A5 |
+| N5 · Aufträge et réponses Verwaltung, Urlaub, Personal | A6 |
+| N6 · Écrans du bureau : 14 profils × 68 écrans | Z3 |
+| N7 · App du Mitarbeiter, téléphone | MA-3 |
+| N8 · La ville et ses maisons (avec « Einweisungen: nicht gelesen », J1-39) | JUMEAU-1 |
+| N9 · « Mein digitaler Zwilling », Lage, écran de démarrage | JUMEAU-2 |
+| N10 · Smart : chaque ligne du V5 (`docs/KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07-V2.md`) FAIT avec preuve à l'écran, ou programmée | Z0 (après la fermeture des faits), S1 |
+| P · Le meilleur plan proposé avant « Plan senden » (ci-dessous) | FONCTIONS-1 |
+
+## P · Le meilleur plan avant « Plan senden »
+Dans le Planungsassistent, juste au-dessus de la ligne « Plan senden » (`einsatzsteuerung/components/PlanSendenKnopf.jsx`), montré tout seul quand la semaine a des heures ouvertes :
+« Besserer Plan möglich: 22,5 Std. mehr besetzt. 1 Person springt ein, 1 Fahrzeug wechselt. » · **Ansehen** · **Übernehmen** · **So senden**
+- Le MÊME calcul que « Der beste Plan » du Zwilling (KOMB, Motor 4), le même nombre aux deux endroits ; aucun deuxième moteur.
+- « Ansehen » : les pas, ligne par ligne (qui, où, quand, quel véhicule), ce qui manque encore (accord, lit, trajet), et un pas se décoche.
+- « Übernehmen » : par le chemin existant (demande d'accord, Wochenplan), avec confirmation et Rückgängig ; puis « Plan senden » comme d'habitude.
+- « So senden » : envoie tel quel. La proposition ne bloque jamais l'envoi.
+- Rien de mieux : une ligne « Dein Plan ist der beste, der heute geht. » Tout est couvert : rien, ou une ligne calme.
+- Elle ne ralentit pas l'ouverture du Wochenplan (calcul à côté, après l'affichage). Visible seulement pour qui a déjà le droit d'envoyer. Bureau et téléphone.
+- Josan le dit aussi : « Was ist der beste Plan für diese Woche? » donne le même résultat et le même « Übernehmen » après « Ja ».
+- Clé `planung:bester_plan_vor_senden_1224`, livrée éteinte, je l'allume à la pose.
+
+## Écrans premium seulement (ordre du Chef, 24.12., 15:45)
+Chaque phrase ou bouton neuf de ce fichier (surtout la part P) : images à 1440 et 390, clair et sombre, données avec la ligne du lot. CSS-BUERO (bureau) et MA-TELEFON (téléphone) les jugent avant que la clé s'allume.

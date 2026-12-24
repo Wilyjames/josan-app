@@ -119,6 +119,647 @@ Mitarbeiter, en plus du catalogue : Vorschuss (sans retour), Schicht tauschen (j
 Conversation : « nein, am Freitag » (jour, période, heure, KW, montant, personne, Baustelle, motif, texte) corrige l’ordre qui attend ; plusieurs ordres dans une phrase, une carte chacun, un seul « ja » écrit les fait tous. En allemand seulement pour l’instant.
 <!-- S2-ENDE -->
 
+<!-- S1-ANFANG -->
+## Part de S1 : les questions
+Mesure : 507 questions libres écrites à la main, 16 profils, jouées au banc de calcul, monde inventé (« aujourd'hui » = 16.12.2026). « Avant » = mon lot 2 (52cde28ba05). « Maintenant » = 3e2e104eb80, zug22 réuni. « Répond » veut dire : une réponse sur le sujet ; je n'ai pas relu chacune mot à mot. Aucune n'a été posée sur la vraie base.
+
+| État | Avant | Maintenant |
+|---|---|---|
+| répond | 312 | 413 |
+| dit ce que l'app ne tient pas | 7 | 29 |
+| droit : dit qui peut voir | 20 | 20 |
+| source non chargée au banc | 7 | 8 |
+| **pas compris** | 161 | 37 |
+
+| Quoi | État | Ce qui manque |
+|---|---|---|
+| Questions libres hors catalogue (sujet, filtre, période, mesure, ordre) | fait, 3e2e104eb80, dans « À poser » | les phrases « pas compris » ci-dessous : Lohn (A5), Fuhrpark, Kraftstoff et Material (A4), Verwaltung (A6), téléphone (MA-1) |
+| Vitesse | vu au banc : 0,15 à 1,5 s ; « Welche Projekte laufen gerade? » attendait la ville près de 5 s, 0,8 s maintenant | mesure sur la vraie base |
+| Droits | la réponse suit le menu du profil ; qui ne voit que ses propres Abweichungen l'entend dire | |
+| Donnée non lue | dite « nicht gelesen », jamais zéro | |
+| Phrases en langue libre par l'IA | la traduction de phrase existe déjà ; elle ne reçoit pas de données | essai sur la vraie IA pas fait |
+
+<details><summary>Geschäftsführung : 40 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wie läuft es heute auf den Baustellen? | répond | répond |
+| Was muss ich heute entscheiden? | source non chargée au banc | source non chargée au banc |
+| Welche Baustelle macht mir Sorgen? | **pas compris** | répond |
+| Wo haben wir diese Woche Lücken? | répond | répond |
+| Wer hat sich heute krank gemeldet? | répond | répond |
+| Wie viele Leute sind heute draußen? | répond | répond |
+| Welche Baustellen laufen nächste Woche? | répond | répond |
+| Welcher Auftrag endet diesen Monat? | **pas compris** | répond |
+| Für welchen Kunden arbeiten wir morgen? | **pas compris** | répond |
+| Wie viele Schichten haben wir im Dezember für Muster AG? | répond | répond |
+| Welche Mitarbeiter haben diese Woche keine Schicht? | **pas compris** | répond |
+| Wer hat im Januar noch keinen Einsatz? | répond | répond |
+| Wer arbeitet an Heiligabend? | répond | répond |
+| Wer arbeitet an Silvester? | répond | répond |
+| Wer hat zwischen den Jahren Urlaub? | **pas compris** | répond |
+| Wie viele Überstunden haben wir diesen Monat? | répond | répond |
+| Welche Abweichungen sind neu? | répond | répond |
+| Was hat sich seit gestern geändert? | répond | répond |
+| Was hat Max Muster diese Woche gemacht? | **pas compris** | répond |
+| Wo ist Beispiel Ben gerade? | répond | répond |
+| Welche Leistungsnachweise fehlen vom letzten Monat? | répond | répond |
+| Welche Fahrzeuge haben bald TÜV? | répond | répond |
+| Wer hat keinen Führerschein? | répond | répond |
+| Welche Unterkünfte haben noch freie Betten? | répond | répond |
+| Wie viel haben wir diesen Monat getankt? | répond | répond |
+| Welche Bestellungen sind offen? | répond | répond |
+| Wie viele Mitarbeiter sind Sakra? | **pas compris** | répond |
+| Welche Verträge laufen aus? | **pas compris** | dit ce que l'app ne tient pas |
+| Wann ist die nächste Schulung? | répond | répond |
+| Welche Aufgaben sind überfällig? | répond | répond |
+| Gibt es Beschwerden vom Kunden? | répond | répond |
+| Welche Projekte starten im Januar? | répond | répond |
+| Vergleiche diese Woche mit letzter Woche | répond | répond |
+| Wer war letzten Monat am häufigsten krank? | répond | répond |
+| Was kostet uns die Unterkunft im Dezember? | répond | répond |
+| Welche Baustelle hat die meisten Nachtschichten? | **pas compris** | répond |
+| Welche Anträge warten auf mich? | **pas compris** | répond |
+| Wie viele Leute fehlen uns am Freitag? | répond | répond |
+| Wer springt ein, wenn Max Muster ausfällt? | **pas compris** | répond |
+| Welche Kunden haben wir? | répond | répond |
+
+</details>
+
+<details><summary>Teamleiter : 35 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wann fangen wir morgen an? | **pas compris** | répond |
+| Wo müssen wir morgen hin? | **pas compris** | répond |
+| Wer ist noch nicht eingecheckt? | **pas compris** | droit : dit qui peut voir |
+| Wer ist der Chef auf der Baustelle? | **pas compris** | répond |
+| Hat jemand keine gültige G25? | **pas compris** | droit : dit qui peut voir |
+| Wer kann heute Nacht einspringen? | répond | répond |
+| Wer ist heute in meinem Team? | répond | répond |
+| Wer kommt morgen nicht? | répond | répond |
+| Wer hat noch nicht bestätigt? | répond | répond |
+| Ist Max Muster schon da? | répond | répond |
+| Wer ist heute Sakra in Bahnhof Muster? | répond | répond |
+| Wie viele Leute habe ich morgen? | **pas compris** | répond |
+| Was fehlt für morgen? | répond | répond |
+| Welches Material brauchen wir morgen? | répond | répond |
+| Wer bringt das Material? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer fährt morgen mit wem? | répond | répond |
+| Wo ist der Treffpunkt morgen in Bahnhof Muster? | **pas compris** | répond |
+| Wann ist Schichtende heute? | **pas compris** | répond |
+| Wer arbeitet nächste Woche nachts? | répond | répond |
+| Wer hat diese Woche zu wenig Ruhe? | répond | répond |
+| Welche LN fehlen von meinem Team? | répond | répond |
+| Wer hat den LN noch nicht abgegeben? | répond | répond |
+| Welche Schicht ist am Freitag noch offen? | **pas compris** | répond |
+| Welche Schichten sind am Donnerstag offen? | **pas compris** | répond |
+| wer ist Sakra am 17.12.2026 bei Gleis Beispiel? | répond | répond |
+| Wer ist am Freitag Sakra? | répond | répond |
+| Hat Beispiel Ben am Montag Zeit? | **pas compris** | répond |
+| Wie lange arbeitet Max Muster heute? | répond | répond |
+| Wann hatte Max Muster zuletzt frei? | **pas compris** | répond |
+| Welche Telefonnummer hat der Kunde von Bahnhof Muster? | répond | répond |
+| Wer schläft in welchem Hotel? | répond | répond |
+| Wer hat die Schlüssel vom Auto? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Unterweisung fehlt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer darf Auto fahren? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Was wurde am Plan geändert? | répond | répond |
+
+</details>
+
+<details><summary>Einsatzleitung : 35 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wer ist morgen frei? | répond | répond |
+| Wer kann am Samstag arbeiten? | répond | répond |
+| Welche Posten sind nächste Woche offen? | répond | répond |
+| Welche Schichten sind am Donnerstag offen? | **pas compris** | répond |
+| Wer hat zwei Schichten am selben Tag? | répond | répond |
+| Wer ist doppelt eingeplant? | répond | répond |
+| Wer hat abgesagt? | répond | répond |
+| Wer hat den Plan noch nicht bekommen? | répond | répond |
+| Ist der Plan für nächste Woche fertig? | **pas compris** | répond |
+| Wie viele Sipos brauche ich am Freitag? | **pas compris** | répond |
+| Welche Baustelle hat keinen Sakra? | répond | répond |
+| Wo fehlt noch ein Auto? | répond | répond |
+| Wer fährt morgen nach Gleis Beispiel? | répond | répond |
+| Wer ist am längsten nicht eingeplant? | répond | répond |
+| Wer hat diese Woche die wenigsten Stunden? | répond | répond |
+| Wer wohnt in der Nähe von Bahnhof Muster? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Baustellen haben keinen Treffpunkt? | **pas compris** | répond |
+| Welche Schichten haben keine Uhrzeit? | répond | répond |
+| Wo fehlt der Ansprechpartner? | **pas compris** | répond |
+| Welche Funktion fehlt am Freitag? | **pas compris** | répond |
+| Wer kann Max Muster morgen ersetzen? | **pas compris** | répond |
+| Wie lange geht die Schicht in Gleis Beispiel? | répond | répond |
+| Wann war Beispiel Ben zuletzt auf Bahnhof Muster? | **pas compris** | répond |
+| Welche Schichten wurden diese Woche storniert? | **pas compris** | répond |
+| Wer hat am Wochenende gearbeitet? | répond | répond |
+| Wie viele Nachtschichten hat Beispiel Ben? | répond | répond |
+| Ist Anna Musterfrau am Montag verfügbar? | répond | répond |
+| Wer hat Urlaub im Januar? | répond | répond |
+| Wer ist nächste Woche krank? | répond | répond |
+| Was ist für Bahnhof Muster geplant? | droit : dit qui peut voir | répond |
+| Wer war gestern auf Gleis Beispiel? | répond | répond |
+| Welche Baustelle beginnt am Montag? | répond | répond |
+| Wie viele Leute brauchen wir für Gleis Beispiel? | **pas compris** | répond |
+| Wer kann als Büp arbeiten? | répond | répond |
+| Welcher Mitarbeiter hat noch nie in Gleis Beispiel gearbeitet? | répond | répond |
+
+</details>
+
+<details><summary>Statistiker : 31 questions, 1 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wie viele Schichten hatten wir im November? | répond | répond |
+| Wie viele Stunden haben wir diesen Monat gearbeitet? | répond | répond |
+| Wie viele Mitarbeiter waren im Dezember im Einsatz? | répond | répond |
+| Welche Baustelle hat die meisten Stunden? | **pas compris** | répond |
+| Welcher Kunde hat die meisten Schichten? | **pas compris** | répond |
+| Wie viele Nachtschichten hatten wir diesen Monat? | répond | répond |
+| Wie hoch ist der Krankenstand? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wie viele Tage Urlaub wurden genommen? | **pas compris** | **pas compris** |
+| Wie viel Prozent der Schichten sind bestätigt? | **pas compris** | répond |
+| Wie entwickelt sich der Umsatz? | répond | répond |
+| Was kostet eine Schicht? | **pas compris** | dit ce que l'app ne tient pas |
+| Welcher Monat war der stärkste? | **pas compris** | répond |
+| Wie viele Leistungsnachweise hatten wir im November? | **pas compris** | droit : dit qui peut voir |
+| Wie viele Kilometer sind wir gefahren? | droit : dit qui peut voir | dit ce que l'app ne tient pas |
+| Wie viele Liter haben wir getankt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Vergleiche November mit Dezember | répond | répond |
+| Wie viele Baustellen hatten wir dieses Jahr? | **pas compris** | répond |
+| Wie viele Ausfälle gab es? | répond | répond |
+| Wie viele Schichten pro Mitarbeiter? | **pas compris** | répond |
+| Durchschnittliche Stunden pro Mitarbeiter | **pas compris** | répond |
+| Welche Funktion wird am meisten gebraucht? | **pas compris** | répond |
+| Wie viele Abweichungen gab es im Dezember? | répond | répond |
+| Welche Baustelle ist die teuerste? | **pas compris** | répond |
+| Wie hoch sind die Reisekosten? | répond | répond |
+| Wie viele neue Mitarbeiter hatten wir dieses Jahr? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wie viele Stunden am Wochenende? | répond | répond |
+| Wie viele Schichten wurden abgesagt? | répond | répond |
+| Wie viele Leute arbeiten für Muster AG? | **pas compris** | répond |
+| Welcher Wochentag ist am stärksten? | **pas compris** | répond |
+| Wie viele offene Posten haben wir im Dezember? | répond | répond |
+| Wie ist die Auslastung? | **pas compris** | répond |
+
+</details>
+
+<details><summary>Verwaltung : 32 questions, 10 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Dokumente fehlen bei Max Muster? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wessen Nachweis läuft im Januar ab? | répond | répond |
+| Wer hat Geburtstag diesen Monat? | source non chargée au banc | source non chargée au banc |
+| Wer hat bald Jubiläum? | **pas compris** | source non chargée au banc |
+| Wessen Vertrag endet bald? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Wessen Probezeit endet? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Wer braucht eine neue Unterweisung? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Urlaubsanträge sind offen? | répond | répond |
+| Wie viel Urlaub hat Anna Musterfrau noch? | répond | répond |
+| Wer hat noch viel Resturlaub? | répond | répond |
+| Wie ist die Adresse von Max Muster? | répond | répond |
+| Welche Telefonnummer hat Beispiel Ben? | répond | répond |
+| Wer ist neu im Dezember? | source non chargée au banc | source non chargée au banc |
+| Wer hat gekündigt? | répond | répond |
+| Welche Krankmeldungen fehlen? | répond | répond |
+| Wer ist länger als sechs Wochen krank? | répond | répond |
+| Welche PSA wurde bestellt? | **pas compris** | **pas compris** |
+| Wer hat keine Warnweste bekommen? | **pas compris** | **pas compris** |
+| Wie viele Mitarbeiter arbeiten in Teilzeit? | source non chargée au banc | source non chargée au banc |
+| Welche Schulungen sind im Januar? | **pas compris** | **pas compris** |
+| Wer hat einen Sipo-Schein? | répond | répond |
+| Welche Dokumente muss ich prüfen? | répond | répond |
+| Welche Dokumente wurden abgelehnt? | **pas compris** | **pas compris** |
+| Wer hat kein Foto? | **pas compris** | **pas compris** |
+| Wer hat keinen Ausweis abgegeben? | **pas compris** | **pas compris** |
+| Welche Personalakte ist unvollständig? | **pas compris** | **pas compris** |
+| Wann hat Max Muster angefangen? | répond | répond |
+| Welche Nationalität hat Max Muster? | **pas compris** | **pas compris** |
+| Wer spricht Polnisch? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Hat Beispiel Ben einen Vertrag? | **pas compris** | **pas compris** |
+| Welche Post ist neu? | **pas compris** | **pas compris** |
+| Wer darf morgen nicht arbeiten? | répond | répond |
+
+</details>
+
+<details><summary>Unterkunft : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wer wohnt in Haus Muster? | répond | répond |
+| Wer zieht aus am 21.12.2026 bei Bahnhof Muster? | droit : dit qui peut voir | répond |
+| Wo schläft Max Muster? | répond | répond |
+| Wer hat noch kein Bett? | répond | répond |
+| Wie viele Betten sind frei? | répond | répond |
+| Welche Unterkunft ist voll? | répond | répond |
+| Wer zieht nächste Woche ein? | répond | répond |
+| Wer zieht am Freitag aus? | répond | répond |
+| Was kostet Haus Muster? | répond | répond |
+| Wann endet der Mietvertrag von Haus Muster? | répond | répond |
+| Welche Miete ist offen? | répond | répond |
+| Wer braucht nächste Woche ein Bett? | répond | répond |
+| Wo gibt es noch Platz in der Nähe von Bahnhof Muster? | **pas compris** | répond |
+| Welche Unterkunft hat eine Küche? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer ist der Ansprechpartner von Haus Muster? | répond | répond |
+| Wie ist die Adresse von Haus Muster? | répond | répond |
+| Was kosten alle Unterkünfte im Dezember? | répond | répond |
+| Welche Unterkunft ist die günstigste? | répond | répond |
+| Wie lange bleibt Beispiel Ben noch? | répond | répond |
+| Wer teilt sich ein Zimmer mit Max Muster? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Häuser stehen leer? | répond | répond |
+| Wie viele Leute schlafen heute in Haus Muster? | répond | répond |
+| Welche Schäden gibt es? | **pas compris** | répond |
+| Wann ist die nächste Übergabe? | **pas compris** | répond |
+| Welche Kaution ist noch offen? | **pas compris** | répond |
+| Wer hat den Schlüssel? | répond | répond |
+| Sind alle für morgen untergebracht? | **pas compris** | répond |
+| Welche Unterkunft endet im Januar? | répond | répond |
+| Welche Buchung muss ich verlängern? | **pas compris** | répond |
+| Wie viele Nächte war Max Muster im Hotel? | répond | répond |
+
+</details>
+
+<details><summary>Fahrgemeinschaft : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wer fährt morgen? | répond | répond |
+| Wer hat noch kein Auto? | répond | répond |
+| Wer hat noch keinen Platz? | répond | répond |
+| Wo ist noch ein Platz frei? | répond | répond |
+| Wann fahren wir morgen los? | répond | répond |
+| Welche Fahrten sind morgen? | répond | répond |
+| Wer fährt mit Max Muster? | répond | répond |
+| Wer holt Beispiel Ben ab? | répond | répond |
+| Welches Auto fährt nach Bahnhof Muster? | **pas compris** | répond |
+| Wie viele Leute sitzen im Auto von Max Muster? | répond | répond |
+| Welche Fahrt ist noch nicht bestätigt? | répond | répond |
+| Wer hat die Fahrt abgesagt? | répond | répond |
+| Wer ist heute zu spät losgefahren? | répond | répond |
+| Welche Autos sind morgen frei? | répond | répond |
+| Welche Fahrer haben keinen Führerschein? | **pas compris** | droit : dit qui peut voir |
+| Wie weit ist es nach Bahnhof Muster? | **pas compris** | dit ce que l'app ne tient pas |
+| Wo ist der Treffpunkt für Gleis Beispiel? | répond | répond |
+| Wer fährt am Sonntag? | répond | répond |
+| Welche Fahrt fehlt noch für nächste Woche? | répond | répond |
+| Wer kann fahren? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Autos haben Probleme? | **pas compris** | répond |
+| Wer fährt am meisten? | répond | répond |
+| Wie viele Fahrten hatten wir diese Woche? | répond | répond |
+| Welche Fahrgemeinschaft ist voll? | **pas compris** | répond |
+| Gibt es Probleme bei den Fahrten? | répond | répond |
+| Wer fährt privat? | **pas compris** | répond |
+| Was kosten die Fahrten? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer muss heute noch antworten? | répond | répond |
+| Ist die Fahrt nach Gleis Beispiel bestätigt? | **pas compris** | répond |
+| Wer hat am Montag keinen Fahrer? | répond | répond |
+
+</details>
+
+<details><summary>LN-Management : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche LN fehlen? | répond | répond |
+| Welche LN fehlen von gestern? | répond | répond |
+| Welche LN wurden abgelehnt? | répond | répond |
+| Warum wurde der LN von Bahnhof Muster abgelehnt? | répond | répond |
+| Wer muss den LN von Bahnhof Muster schicken? | **pas compris** | répond |
+| Welche LN sind noch nicht unterschrieben? | répond | répond |
+| Was kann ich dem Kunden schicken? | **pas compris** | répond |
+| Welche LN sind verschickt? | répond | répond |
+| Wie viele LN haben wir im Dezember? | répond | répond |
+| Wer schickt immer zu spät? | répond | répond |
+| Welche LN sind für Muster AG offen? | répond | répond |
+| Ist der LN von Gleis Beispiel da? | répond | répond |
+| Was ist heute reingekommen? | répond | répond |
+| Welche Scans sind nicht zugeordnet? | répond | répond |
+| Welche Baustelle hat die meisten offenen LN? | répond | répond |
+| Was fehlt im LN von Bahnhof Muster? | répond | répond |
+| Welche LN sind älter als zwei Wochen? | **pas compris** | répond |
+| Wie viele LN muss ich noch prüfen? | répond | répond |
+| Welche LN kann ich abrechnen? | **pas compris** | répond |
+| Welche LN haben keine A-Nummer? | répond | répond |
+| Wer hat Bahnhof Muster geprüft? | **pas compris** | dit ce que l'app ne tient pas |
+| Was habe ich heute geprüft? | répond | répond |
+| Wie lange dauert es bis der Kunde unterschreibt? | répond | dit ce que l'app ne tient pas |
+| Welcher Kunde unterschreibt nicht? | répond | répond |
+| Welche LN aus KW 50 sind fertig? | répond | répond |
+| Ist KW 50 komplett? | **pas compris** | répond |
+| Welche Stunden stehen im LN von Bahnhof Muster? | répond | répond |
+| Welche LN stimmen nicht mit dem Plan überein? | répond | répond |
+| Welcher Kunde lehnt am meisten ab? | répond | répond |
+| Wen muss ich heute anrufen? | répond | répond |
+
+</details>
+
+<details><summary>Qualitätsmanagement : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Abweichungen sind offen? | répond | répond |
+| Welche Maßnahmen sind überfällig? | répond | répond |
+| Wer ist für die Maßnahme verantwortlich? | répond | répond |
+| Was ist im Dezember passiert? | **pas compris** | répond |
+| Welche Unfälle hatten wir dieses Jahr? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wann ist das nächste Audit? | répond | répond |
+| Sind wir bereit für das Audit? | répond | répond |
+| Welche Nachweise fehlen für das Audit? | **pas compris** | répond |
+| Welche Unterweisungen sind abgelaufen? | **pas compris** | répond |
+| Wo passieren die meisten Fehler? | **pas compris** | répond |
+| Welche Abweichung ist die schlimmste? | répond | répond |
+| Welche Reklamationen gibt es? | répond | répond |
+| Welche Baustelle wurde lange nicht kontrolliert? | répond | répond |
+| Welche Kontrollen gab es diese Woche? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Prozesse sind veraltet? | **pas compris** | dit ce que l'app ne tient pas |
+| Wie viele Abweichungen haben wir geschlossen? | répond | répond |
+| Wie lange brauchen wir für eine Abweichung? | répond | répond |
+| Wer hat die meisten Abweichungen? | répond | répond |
+| Welche Ursachen kommen oft vor? | **pas compris** | répond |
+| Ist Bahnhof Muster auditfähig? | **pas compris** | répond |
+| Welche Dokumente laufen bald ab? | répond | répond |
+| Welche Anforderungen der DB fehlen? | **pas compris** | répond |
+| Welche Lehren haben wir gezogen? | **pas compris** | répond |
+| Welche Abweichungen gibt es auf Gleis Beispiel? | répond | répond |
+| Wer hat zu viel gearbeitet? | répond | répond |
+| Wurde die Ruhezeit eingehalten? | **pas compris** | répond |
+| Welche Einweisungen fehlen? | répond | répond |
+| Wer hat keine gültige Tauglichkeit? | **pas compris** | répond |
+| Welche Maßnahme wartet auf Prüfung? | répond | répond |
+| Wie steht die DB-Erklärung? | répond | répond |
+
+</details>
+
+<details><summary>Projektmanager : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wie steht Muster-Projekt? | **pas compris** | répond |
+| Welche Projekte laufen gerade? | **pas compris** | répond |
+| Welches Projekt ist zu spät? | répond | répond |
+| Wann endet Muster-Projekt? | répond | répond |
+| Wie viele Stunden sind für Muster-Projekt noch übrig? | répond | répond |
+| Welche Baustellen gehören zu Muster-Projekt? | **pas compris** | répond |
+| Wer arbeitet an Muster-Projekt? | répond | répond |
+| Was fehlt für Muster-Projekt? | répond | répond |
+| Welche Nachträge sind offen? | répond | répond |
+| Welche Projekte beginnen im Januar? | répond | répond |
+| Wer ist der Kunde von Muster-Projekt? | répond | répond |
+| Welche Projekte haben keinen Plan? | droit : dit qui peut voir | répond |
+| Welches Projekt hat die meisten Stunden? | **pas compris** | répond |
+| Haben wir genug Leute für Muster-Projekt? | répond | répond |
+| Welche Betra gilt für Bahnhof Muster? | **pas compris** | répond |
+| Welche Sperrpausen haben wir? | source non chargée au banc | source non chargée au banc |
+| Welche Angebote sind offen? | répond | répond |
+| Wie ist der Baufortschritt? | **pas compris** | dit ce que l'app ne tient pas |
+| Welches Risiko hat Muster-Projekt? | **pas compris** | répond |
+| Was wurde diese Woche geschafft? | **pas compris** | répond |
+| Welche Unterlagen fehlen für Muster-Projekt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer leitet Muster-Projekt? | **pas compris** | répond |
+| Welche Meilensteine kommen? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Projekte sind fertig? | **pas compris** | répond |
+| Wie viele Schichten hat Muster-Projekt noch? | **pas compris** | répond |
+| Was kostet Muster-Projekt? | **pas compris** | répond |
+| Welche Aufträge haben wir von Muster AG? | **pas compris** | répond |
+| Kann ich A-9001 annehmen? | répond | répond |
+| Welche Projekte sind über dem Budget? | répond | répond |
+| Was steht nächste Woche bei Muster-Projekt an? | **pas compris** | répond |
+
+</details>
+
+<details><summary>Lohn : 30 questions, 6 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Löhne sind noch offen? | **pas compris** | **pas compris** |
+| Wessen Ist-Zeiten fehlen? | répond | répond |
+| Wer hat diesen Monat die meisten Stunden? | répond | répond |
+| Wie viele Stunden hat Max Muster im Dezember? | répond | répond |
+| Welche Abrechnung fehlt? | **pas compris** | **pas compris** |
+| Ist der November fertig? | **pas compris** | **pas compris** |
+| Wer hat Vorschuss bekommen? | répond | répond |
+| Wie viel verdient Max Muster? | répond | répond |
+| Wer hat Überstunden? | répond | répond |
+| Welche Zuschläge hat Beispiel Ben? | répond | répond |
+| Wer war krank im Dezember? | répond | répond |
+| Wer hatte unbezahlten Urlaub? | **pas compris** | **pas compris** |
+| Welche Reklamationen gibt es beim Lohn? | répond | répond |
+| Wer ist neu und braucht einen Vertrag? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer ist ausgetreten? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Schichten sind nicht bestätigt? | répond | répond |
+| Wo weicht Ist von Plan ab? | répond | répond |
+| Wer hat an Weihnachten gearbeitet? | répond | répond |
+| Wer hat am Sonntag gearbeitet? | répond | répond |
+| Ist die DATEV-Datei fertig? | répond | répond |
+| Was muss ich heute machen? | répond | répond |
+| Wer hat noch keinen Stundensatz? | répond | répond |
+| Welche Tankbelege fehlen? | répond | répond |
+| Wie viele Urlaubstage hatte Beispiel Ben? | répond | répond |
+| Was ist die Summe der Löhne im November? | **pas compris** | **pas compris** |
+| Wer hat mehr als 200 Stunden? | répond | répond |
+| Wessen Lohn ist gestiegen? | répond | répond |
+| Welche Spesen gibt es? | **pas compris** | **pas compris** |
+| Wer bekommt Nachtzuschlag? | répond | répond |
+| Welche Klärungen sind offen? | répond | répond |
+
+</details>
+
+<details><summary>Fuhrpark : 30 questions, 6 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welches Auto ist frei? | répond | répond |
+| Wer hat MU-ST 1? | répond | répond |
+| Wann muss MU-ST 1 zum TÜV? | répond | répond |
+| Welche Autos sind in der Werkstatt? | répond | répond |
+| Welche Schäden sind offen? | répond | répond |
+| Wer hat welchen Wagen? | répond | répond |
+| Welche Fahrzeuge stehen herum? | répond | répond |
+| Welche Autos brauchen wir morgen? | répond | répond |
+| Welches Fahrzeug hat die meisten Kilometer? | répond | répond |
+| Welcher Führerschein läuft ab? | répond | répond |
+| Welche Autos sind gesperrt? | **pas compris** | répond |
+| Wann war die letzte Inspektion von MU-ST 1? | **pas compris** | **pas compris** |
+| Welche Fahrzeuge sind gemietet? | **pas compris** | **pas compris** |
+| Wann muss der Mietwagen zurück? | **pas compris** | **pas compris** |
+| Wer fährt morgen MU-ST 1? | répond | répond |
+| Wie viele Autos haben wir? | **pas compris** | **pas compris** |
+| Welche Übergaben fehlen? | répond | répond |
+| Wo steht MU-ST 1? | répond | répond |
+| Was kostet uns der Fuhrpark? | **pas compris** | répond |
+| Welche Tankkarten gibt es? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Wer fährt heute mit MU-ST 1? | répond | répond |
+| Welches Auto ist morgen frei? | répond | répond |
+| Welche Autos stehen am Wochenende? | **pas compris** | **pas compris** |
+| Wann muss MU-ST 1 zum TÜV? | répond | répond |
+| Welche Fahrzeuge sind in der Werkstatt? | répond | répond |
+| Welches Auto hat die meisten Kilometer? | répond | répond |
+| Wer hat einen abgelaufenen Führerschein? | répond | répond |
+| Welche Protokolle fehlen noch? | répond | répond |
+| Welches Auto wird kaum benutzt? | **pas compris** | **pas compris** |
+| Wie viele Schäden sind offen? | répond | répond |
+
+</details>
+
+<details><summary>Kraftstoff : 30 questions, 4 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Welche Belege fehlen? | répond | répond |
+| Welche Anfragen sind offen? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Wer hat heute getankt? | répond | répond |
+| Wie viel haben wir im Dezember getankt? | répond | répond |
+| Welches Auto verbraucht am meisten? | source non chargée au banc | source non chargée au banc |
+| Was ist auffällig? | répond | répond |
+| Welche Baustelle kostet am meisten Kraftstoff? | répond | répond |
+| Wann hat Max Muster zuletzt getankt? | répond | répond |
+| Wer wartet auf Geld? | **pas compris** | **pas compris** |
+| Wie viel kostet der Liter im Schnitt? | **pas compris** | **pas compris** |
+| Was habe ich heute genehmigt? | répond | répond |
+| Wer hat zu viel getankt? | répond | répond |
+| Welche Tankungen sind ohne Schicht? | répond | répond |
+| Wie viele Liter hat MU-ST 1 getankt? | répond | répond |
+| Was wurde abgelehnt? | **pas compris** | **pas compris** |
+| Wie viele Tankanfragen gab es diese Woche? | répond | répond |
+| Wer hat am meisten getankt? | répond | répond |
+| Welcher Beleg fehlt noch? | répond | répond |
+| Was hat Max Muster diesen Monat getankt? | répond | répond |
+| Welche Anfrage ist auffällig? | répond | répond |
+| Wie viel haben wir im November getankt? | répond | répond |
+| Wer bekommt noch Geld für Sprit? | répond | répond |
+| Welche Belege sind doppelt? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Was kostet der Kraftstoff für Bahnhof Muster? | répond | répond |
+| Welche Tankanfrage wartet am längsten? | répond | répond |
+| Wie viel haben wir letzte Woche ausgegeben? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welche Anfrage muss ich heute entscheiden? | répond | répond |
+| Wer fährt morgen nach Gleis Beispiel? | droit : dit qui peut voir | droit : dit qui peut voir |
+| Welcher Fahrer hat noch keinen Beleg geschickt? | répond | répond |
+| Wie hoch ist der Spritpreis? | **pas compris** | **pas compris** |
+
+</details>
+
+<details><summary>Material : 30 questions, 8 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Was muss heute raus? | répond | répond |
+| Was kommt heute zurück? | répond | répond |
+| Welches Material fehlt? | répond | répond |
+| Was ist unter Mindestbestand? | répond | répond |
+| Wer hat das Funkgerät? | **pas compris** | **pas compris** |
+| Wie viele Warnwesten haben wir? | **pas compris** | **pas compris** |
+| Was ist kaputt? | répond | répond |
+| Was ist überfällig? | répond | répond |
+| Welches Material ist auf Bahnhof Muster? | répond | répond |
+| Welche Geräte müssen geprüft werden? | répond | répond |
+| Was wurde diese Woche ausgegeben? | répond | répond |
+| Was wurde bestellt? | **pas compris** | **pas compris** |
+| Was ist verloren gegangen? | répond | répond |
+| Reicht das Material für nächste Woche? | répond | répond |
+| Wo liegt das Funkgerät? | répond | répond |
+| Was ist unter dem Mindestbestand? | répond | répond |
+| Was muss ich nachbestellen? | répond | répond |
+| Wer hat noch Material von uns? | répond | répond |
+| Welches Material ist überfällig? | répond | répond |
+| Was brauche ich morgen für Bahnhof Muster? | **pas compris** | répond |
+| Was hat Beispiel Ben ausgeliehen? | **pas compris** | répond |
+| Welches Gerät ist kaputt? | répond | répond |
+| Welche Prüfung läuft bald ab? | **pas compris** | **pas compris** |
+| Wie viele Funkgeräte sind im Lager? | **pas compris** | **pas compris** |
+| Welche Baustelle hat am meisten Material? | répond | répond |
+| Was kam diese Woche zurück? | **pas compris** | **pas compris** |
+| Was fehlt für nächste Woche? | **pas compris** | **pas compris** |
+| Wer hat etwas verloren? | répond | répond |
+| Welche Schicht braucht Material am Freitag? | **pas compris** | **pas compris** |
+| Was wurde heute ausgegeben? | répond | répond |
+
+</details>
+
+<details><summary>Administrator : 30 questions, 0 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Funktioniert alles? | répond | répond |
+| Welche Funktion ist gestört? | répond | répond |
+| Wer hat sich zuletzt angemeldet? | répond | répond |
+| Welche Konten gibt es? | répond | répond |
+| Welche Rechte hat die Verwaltung? | répond | répond |
+| Wann war die letzte Sicherung? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Was wurde heute geändert? | répond | répond |
+| Wer hat den Plan geändert? | répond | répond |
+| Welche Version läuft? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Welche Fehler gab es heute? | **pas compris** | répond |
+| Wie viele Nutzer haben wir? | répond | répond |
+| Welche Schalter sind aus? | dit ce que l'app ne tient pas | dit ce que l'app ne tient pas |
+| Ist der Server langsam? | **pas compris** | répond |
+| Welche Daten fehlen? | **pas compris** | répond |
+| Wer hat keinen Zugang? | répond | répond |
+| Welcher Mitarbeiter hat kein Konto? | **pas compris** | répond |
+| Was macht Josan automatisch? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche Benachrichtigungen sind rausgegangen? | **pas compris** | dit ce que l'app ne tient pas |
+| Welche E-Mails wurden verschickt? | **pas compris** | dit ce que l'app ne tient pas |
+| Wer ist gerade online? | répond | répond |
+| Wer hat sich heute angemeldet? | répond | répond |
+| Wer war noch nie angemeldet? | répond | répond |
+| Wie viele Konten haben wir? | répond | répond |
+| Was wurde heute geändert? | répond | répond |
+| Wer darf den Lohn sehen? | répond | répond |
+| Welche Rolle darf den Plan schreiben? | répond | répond |
+| Gibt es doppelte Mitarbeiter? | répond | répond |
+| Ist alles gespeichert? | **pas compris** | répond |
+| Läuft das System? | **pas compris** | répond |
+| Welche Schichten sind morgen offen? | **pas compris** | répond |
+
+</details>
+
+<details><summary>Mitarbeiter : 34 questions, 2 pas comprises</summary>
+
+| Question | Avant | Maintenant |
+|---|---|---|
+| Wann fange ich morgen an? | répond | répond |
+| Wo muss ich morgen hin? | répond | répond |
+| Mit wem arbeite ich morgen? | répond | répond |
+| Wer holt mich ab? | répond | répond |
+| Hab ich am Wochenende frei? | **pas compris** | **pas compris** |
+| Wann krieg ich mein Geld? | **pas compris** | **pas compris** |
+| Wer ist heute dabei? | répond | répond |
+| Wer ist der Teamleiter? | **pas compris** | répond |
+| Wie lange muss ich heute arbeiten? | répond | répond |
+| Was muss ich mitbringen? | répond | répond |
+| Wie viele Stunden habe ich diese Woche? | répond | répond |
+| Wie viel Urlaub habe ich noch? | répond | répond |
+| Ist mein Urlaub genehmigt? | répond | répond |
+| Wo schlafe ich? | répond | répond |
+| Wie ist die Adresse der Baustelle? | **pas compris** | répond |
+| Wer ist mein Sakra? | **pas compris** | répond |
+| Muss ich an Silvester arbeiten? | source non chargée au banc | source non chargée au banc |
+| Arbeite ich an Weihnachten? | répond | répond |
+| Kann ich früher gehen? | répond | répond |
+| Ich bin krank, was muss ich tun? | répond | répond |
+| Wann ist meine Untersuchung? | répond | répond |
+| Welche Schulung habe ich? | **pas compris** | répond |
+| Fehlt mir ein Dokument? | répond | répond |
+| Wo ist mein Vertrag? | **pas compris** | dit ce que l'app ne tient pas |
+| Wie viel habe ich im November verdient? | répond | répond |
+| Wie melde ich mich krank? | répond | répond |
+| Wann ist Pause? | **pas compris** | dit ce que l'app ne tient pas |
+| Was ist meine Funktion morgen? | **pas compris** | répond |
+| Habe ich nächste Woche Nachtschicht? | répond | répond |
+| Wie komme ich zur Baustelle? | **pas compris** | répond |
+| Wie ist das Wetter morgen? | **pas compris** | dit ce que l'app ne tient pas |
+| Hat sich mein Plan geändert? | **pas compris** | répond |
+| Wurde meine Schicht abgesagt? | répond | répond |
+| Welches Material habe ich noch? | répond | répond |
+
+</details>
+
+<!-- S1-ENDE -->
+
 <!-- Z0-ANFANG -->
 ## Part de Z0 : les seize profils, matin et soir, la mesure, « Heute » de Josan (V5 §4.3, §5, §12)
 Lot 5ed2354a1ad (`c4/z0-josan-profile-1224`, réuni avec zug17). « Vu » = dans l'app montée au banc, monde inventé, clés de la production ; la carte de chaque geste lue, jamais envoyée. Pas essayé : vraie base, vrai téléphone, vrai « Ja » du lot.

@@ -95,6 +95,30 @@ Lu en production, lecture seule. Les temps sont cumulés depuis le 22.10. : une 
 En plus, hors tableau : `app_state_eigen_lesen` pour les messages d'un Mitarbeiter, 69 → 27 ms (`004600`) ; `zwilling_fakten_lesen`, 98 568 appels, 77 → 55 ms avec 30 pas, 228 → 60 avec 160 (`004900`).
 Limite honnête : monde inventé, une seule personne à la fois ; la production se relit avec la lecture ci-dessus après la pose.
 
+**A4 · G1, la sauvegarde (24.12., 15:45)** — banc PostgreSQL 17, monde inventé de taille réelle : 635 tables, 346 000 lignes, 483 Mo, dont 309 000 lignes de journal sur six mois. Photo de nuit prise comme la vraie, base vidée, remise avec les outils livrés, puis empreinte de chaque table avant et après. Lot `20261224005900`, 45a956b67c4ef3424b9e4dffaac91b8cf80b87dd.
+| Essai | Avant | Après |
+|---|---|---|
+| **A. Données perdues, la base existe** : les tables | « Diese Rolle darf keine Tabellen wiederherstellen » : le mode d'emploi disait les tables d'abord, mais les droits sont perdus eux aussi | un seul fichier, `scripts/sicherung/notfall-innen.sql` : **6,6 s** |
+| A : comptes, droits, réglages | dans la photo, mais aucun outil pour les remettre | 84 tables remises, égales à la photo |
+| A : copies par ligne de l'ancien magasin (`kv_zeilen`) | vides après la remise | 1 337 lignes sur 1 337, égales à l'octet |
+| A : « geändert am / von » | changé par les déclencheurs pendant la remise | ramené à la photo |
+| **B. Base entière perdue** : la copie extérieure | **la nuit échoue** dès que le journal couvre plusieurs mois (« 309171 Zeilen gelesen, Plan 309290 ») | nuit 40 s, copie chiffrée 76 Mo, SQL écrit en 4 s, remise en **19 s** |
+| B : compteurs | 2 compteurs repartaient de 1 | tous égaux |
+| B : tables du schéma `archiv` | dans aucune copie | dans la copie |
+| **La photo rate ou grossit trop** : qui est averti | **personne** ; une table trop grosse (budget 256 Mo) était seulement notée dans la photo | une Glocke par jour, à 04:47 UTC, aux comptes qui portent `config.write` (Administrator, Geschäftsführung) |
+
+Comparé un par un, égal après remise : Stammdaten, LN, Projekte, Lohn, Dokumente et fichiers de l'ancien magasin (423 clés sur 423), profils, droits, réglages. En B, 699 tables et compteurs comparés, 6 différents : les comptes de connexion, les secrets de `vault` et les quatre tables de photos.
+
+Ce qui avertit, essayé un par un : photo absente, table trop grosse, ancien magasin en erreur, réglages en erreur, table remplie sans classe, copie extérieure arrêtée. Photo entière : aucun avis.
+
+**Ce qui ne revient toujours pas :**
+1. **La copie extérieure n'est pas branchée.** Les photos de nuit vivent dans la même base : si la base entière est perdue, il ne reste que la sauvegarde de Supabase, que je n'ai ni lue ni essayée. Le Worker est prêt, il manque le geste du Chef (`docs/sicherung/INSTALLATION-SIMPLE.md`, environ 15 min, abonnement Cloudflare payant).
+2. Les fichiers de Storage ne sont dans aucune copie. D'après le compte de COORD2, chacun existe aussi dans l'ancien magasin, donc rien ne manque aujourd'hui. `dateien:zeiger_1223` doit rester éteinte tant que Storage n'a pas sa copie.
+3. Les comptes de connexion : `scripts/sicherung/konten-zurueck.sql` les recrée avec le même id, sans mot de passe (« Passwort vergessen »). Essayé au banc seulement, **pas sur un vrai Supabase** : à jouer d'abord sur le staging.
+4. En A, le journal d'avant : exprès hors de la photo de nuit, il n'est que dans la copie extérieure.
+
+Droits : empreinte des droits, tables et politiques identique avant, après et après le retour. Limite honnête : monde inventé, rien n'a été lu ni rejoué en production.
+
 **SRV2 · ce que la production fait vraiment aujourd'hui (24.12., différence entre les lectures de 05:22 et 14:16)** — les moyennes du tableau mélangent 63 jours ; celles-ci sont du jour.
 | Fonction | Appels | Moyenne | Moyenne sur 63 jours |
 |---|---|---|---|
@@ -140,11 +164,24 @@ Détail : R/Z3-LECTURE-F1.txt, partie 3.
 **Z1 · V4, première part (24.12.)** — migration 20261224005400, même sha.
 - Au banc, les fichiers temporaires viennent du **résultat** d'une lecture plus grande que la mémoire de travail : 8,3 Mo écrits à chaque lecture de `state:dokumente`. Après : 0 fichier, 122 → 116 ms pour la direction, 137 → 110 pour Lohn. En production, à confirmer par la lecture n° 11 (`compte4/reprise-1224/Z1-LECTURE-11.sql`).
 
-**SRV2 · V6 (24.12.)** — `c4/kv-politik-1224`, migrations 20261224006000 et 006100. Arbre entier au banc PostgreSQL 17.
+**Z1 · V5, l'historique (24.12.)** — `c4/z1-serveur-verlauf-1224` @ 7f8e7e0d863. Migration 20261224006000 et une ligne dans l'app.
+- La direction reçoit une page par l'index de l'heure : 9 ms. Pour les autres profils, la base jugeait toutes leurs lignes de la période avant d'en garder 500. Maintenant la page se remplit de la plus récente à la plus ancienne et s'arrête quand elle est pleine. `verlauf_seite`, inchangée, juge seule chaque ligne.
+
+| Banc, 40 000 lignes, page de 500 | Avant | Après |
+|---|---|---|
+| 14 jours, Einsatzleiter | 167 ms | 29 ms |
+| 14 jours, Projektmanager | 151 ms | 36 ms |
+| 14 jours, somme de 14 profils | 1 516 ms | 414 ms |
+| Domaine « plan », somme de 14 profils | 1 326 ms | 383 ms |
+
+- **Ce que dit la lecture n° 11** (différence entre le 23.12. 10:06 et le 24.12. 15:06, temps dans la base) : `kv_tabellen_lesen` 142 ms, `app_state_eigen_viele_lesen` 153 ms, `kv_zeilen_lesen` 46 ms, `app_state` par lot 45 ms, `app_state_eigen_lesen` 24 ms. Les 322 ms d'une page d'historique mesurés à l'accès comprennent l'attente et le transport : dans la base, la même page prend 16 à 60 ms pour la direction. Suite : `kv_tabellen_lesen`.
+- Essayé et écarté : `plan_wochen_lesen` en une seule passe (40 → 53 ms au banc).
+
+**SRV2 · V6 (24.12.)** — `c4/kv-politik-1224`, migrations 20261224006300 et 006400. Arbre entier au banc PostgreSQL 17.
 - **Clés étrangères sans index : aucun index ajouté.** J'ai pris celles des tables de plus de 300 lignes : il ne reste que « créé par », « changé par », thème ou catalogue, sur des tables de 4 039 lignes au plus. Aucun écran ne lit par ces colonnes, et parcourir une si petite table coûte moins d'une milliseconde. Celles du planning ont déjà leur index partiel, que le contrôle ne compte pas. Un index de plus ralentirait chaque écriture pour rien.
 - **Plusieurs politiques pour la même action : je ne les réunis pas.** Essayé sur 111 tables du banc : 21,5 → 19,9 ms pour les lire toutes, donc 0,02 ms par table. Cela ne vaut pas le risque de toucher aux droits de 111 tables.
-- **Ce qui coûtait vraiment (006000)** : 25 tables miroirs posaient la question du droit à chaque ligne, toujours avec la même clé. Compter 1 290 messages : **455 → 4 ms**. Neuf petites tables corrigées de la même façon. Aucun écran ne lit ces miroirs en direct aujourd'hui : c'est un piège retiré, pas une lenteur que l'on voyait.
-- **`realtime.messages` (006100)** : six règles, pas trois. Chacune demandait le compte ou le droit du canal à chaque ligne ; maintenant une fois par lecture (20 appels → 1 pour 20 lignes).
+- **Ce qui coûtait vraiment (006300)** : 25 tables miroirs posaient la question du droit à chaque ligne, toujours avec la même clé. Compter 1 290 messages : **455 → 4 ms**. Neuf petites tables corrigées de la même façon. Aucun écran ne lit ces miroirs en direct aujourd'hui : c'est un piège retiré, pas une lenteur que l'on voyait.
+- **`realtime.messages` (006400)** : six règles, pas trois. Chacune demandait le compte ou le droit du canal à chaque ligne ; maintenant une fois par lecture (20 appels → 1 pour 20 lignes).
 - **Mêmes droits, prouvé par compte** : 16 profils, un compte inconnu, sans compte. 34 tables (lignes vues et lignes effaçables), 10 canaux (lignes lues et envois acceptés) : aucune différence. Si une règle en production n'est pas celle attendue, la migration s'arrête et ne change rien.
 - **Tables sans clé primaire** : trois dans l'arbre des migrations (`app_state_ma_zellen`, `audit_g6_nz_sicherung_20261104`, `edge_drossel`), petites ou de sauvegarde. Rien à gagner en vitesse. Les autres des quinze n'existent qu'en production : je ne les ai pas vues.
 - **418 index jamais utilisés** : 5 Mo, laissés.
