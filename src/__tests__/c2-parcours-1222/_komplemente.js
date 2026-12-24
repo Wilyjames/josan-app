@@ -1020,6 +1020,10 @@ export const STD_APP = Object.freeze([
 ]);
 // 24.12 (trains 24 et 25) : Personen ohne falsche Alarme (0f5c20c243f), geschlossener Monat (c1fc1d9d8c5), les lots Josan et Z3. Paires [aujourd'hui, avant], depuis 7eedd166187.
 const ZUG25_APP = Object.freeze([
+  // 24.12 (8f798c3edf1) : Wily öffnet den Artikel, dem ein Preis fehlt ; der Bestand springt dorthin
+  Object.freeze(["import { artikelZielOffen, artikelZielNehmen, artikelPreisZeigen } from \"../modules/material/artikelZiel1224.js\"; ",""]),
+  Object.freeze(["useEffect(()=>{if(artikelZielOffen())setSeg(\"bestand\");const a=kannMaterial&&artikelZielOffen()&&(mat.inventar||[]).find(x=>x&&x.id===artikelZielOffen());if(a){artikelZielNehmen();setInvForm({...a,mindest:a.mindest??\"\",preis:a.preis||\"\",_basis:a});artikelPreisZeigen();}},[mat.inventar,kannMaterial]); ",""]),
+  Object.freeze([" data-artikel-preis=\"\"",""]),
   // JUMEAU-2 (40951644295, 24.12) : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte ; ligne existante complétée
   Object.freeze(["if(v===\"plan\"&&ziel&&ziel.regel===\"rechnung_fehlt\"&&/^\\d{4}-\\d{2}-\\d{2}$/.test(ziel.tag||\"\")){const zi=weekIndexForDate(data,new Date(ziel.tag+\"T12:00:00\"));if(zi>=0)setWi(zi);}/* JUMEAU-2 24.12 : « Öffnen » de « Rechnung fehlt » ouvre la semaine de la carte, pas la semaine en cours */",""]),
   // 24.12 (train 27) : factures sans semaine (JUMEAU-2), fausses alertes (Z2)
