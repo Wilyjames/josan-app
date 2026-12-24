@@ -1,5 +1,5 @@
 // A1 (23.12.2026) — les Schichten qu'une personne absente tient encore, à partir d'aujourd'hui. Pur.
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { geplanteSchicht } from "../../lib/woche.js";
 import { schalterAn } from "../../lib/schalterKarte.js";
@@ -7,10 +7,18 @@ import { schalterAn } from "../../lib/schalterKarte.js";
 /** La ligne de la personne dans la Schicht (la Ersatzkette la demande) ; null si elle n'est pas sûre. */
 const zeile = (w, e, name) => { const l = ((w && w.blocks && w.blocks[e.block] && w.blocks[e.block].pers) || []).map((p, i) => (p && p.perDay && p.perDay[e.tag] && gleicherName(p.perDay[e.tag].gemeldet, name) ? i : -1)).filter((i) => i >= 0); return l.length === 1 ? l[0] : null; };
 
+/** 24.12.2026 — les Schichten planifiées, rangées une fois par nom : chaque demande relisait toute la liste (70 demandes, la page figée). */
+const NACH_NAME = new WeakMap();
+function jeName(einsaetze) {
+  let m = NACH_NAME.get(einsaetze); if (m) return m;
+  m = new Map(); for (const e of einsaetze) { if (!e || !geplanteSchicht(e)) continue; const k = namensSchluessel(e.name); (m.get(k) || m.set(k, []).get(k)).push(e); }
+  NACH_NAME.set(einsaetze, m); return m;
+}
+
 export function offeneErsatzSchichten({ antrag, einsaetze = [], wochen = [], heute = heuteIso() }) {
   const von = clean(antrag && antrag.von).slice(0, 10), bis = clean((antrag && (antrag.bis || antrag.von)) || "").slice(0, 10);
   if (!von || !bis || bis < heute) return [];
-  return einsaetze.filter((e) => e && geplanteSchicht(e) && gleicherName(e.name, antrag.name))
+  return (jeName(einsaetze).get(namensSchluessel(antrag.name)) || [])
     .map((e) => ({ datum: isoDay(dayDate(e.monday, e.tag)) || "", tag: e.tag, bi: e.block, pi: zeile(wochen[e.wi], e, antrag.name), weekTag: (wochen[e.wi] || {}).tag || null, baustelle: clean(e.baustelle), uhrzeit: clean(e.uhrzeit) }))
     .filter((s) => s.datum >= von && s.datum <= bis && s.datum >= heute && s.weekTag)
     .sort((a, b) => a.datum.localeCompare(b.datum) || a.uhrzeit.localeCompare(b.uhrzeit));

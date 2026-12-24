@@ -33,6 +33,10 @@ export const OBEN_NEU = [
   A("stammdaten.planung_nach_vertrag"),                          // Stammdaten : réglage ajouté par clé
 ];
 
+/** 24.12.2026 (Chef : « tu me les remets ») — ajouté par une clé, mais c'est le travail de la page : reste à sa place d'avant, en haut.
+ *  Anträge : « … Tauschantrag wartet auf die Entscheidung », avec ce qui empêche. */
+export const GESTE_OBEN = ["zwilling.antr"];
+
 const C = ".content";
 /** Niveau 2 — conteneurs d'écran (d'origine) où une clé glisse un bloc en tête : [conteneur, blocs ajoutés, en colonne ?].
  *  « en colonne » seulement pour un conteneur relevé en `block` (les autres sont déjà flex : seul `order` est posé). */
@@ -57,6 +61,7 @@ export function neuUntenCss() {
   z.push(`${C}{display:flex;flex-direction:column}`);
   z.push(`${C}>:is(${OBEN_NEU.join(",")}){order:1}`);
   z.push(`${C}>${JOSAN_ENDE}{order:2}`);
+  z.push(`${C}>${A(...GESTE_OBEN)}{order:0}`);
   for (const [box, neu, spalte] of INNEN) {
     if (spalte) z.push(`${C} ${box}{display:flex;flex-direction:column}`);
     z.push(`${C} ${box}>:is(${neu}){order:1}`);
