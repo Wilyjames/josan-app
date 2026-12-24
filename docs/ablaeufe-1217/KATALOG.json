@@ -16082,7 +16082,7 @@
      "geste": "befehle.entscheidungUmsetzen",
      "profil": "teamleiter",
      "ecran": "Wirtschafts-Cockpit",
-     "beleg": "src/lib/befehle.metier.js:331"
+     "beleg": "src/lib/befehle.metier.js:333"
     }
    ],
    "endSignal": {
@@ -16106,7 +16106,7 @@
     {
      "art": "eingabe",
      "was": "clic · « Ablehnen » — Wirtschafts-Cockpit › Entscheidungen (src/modules/statistik/components/WirtschaftCockpit.jsx:592)",
-     "beleg": "src/lib/befehle.metier.js:331",
+     "beleg": "src/lib/befehle.metier.js:333",
      "abgeleitet": "premier geste (déclencheur, écran)",
      "von": "D1.befehle.entscheidung"
     }
@@ -16189,7 +16189,7 @@
    },
    "weiter": [],
    "suite_hors": [
-    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:397) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
+    "kostenVorschlag relit le modèle (src/modules/statistik/logic.js:398) : les Vorschläge de D4.statistik.kostenZuordnung changent, la Rentabilité se répartit autrement"
    ],
    "trous": [
     "Aucune cloche alors que des milliers d'euros changent de chantiers → émettre une cloche vers chefin.",
@@ -16245,7 +16245,7 @@
     "D4.statistik.wirtschaftsAlarme"
    ],
    "suite_hors": [
-    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1372) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
+    "Rentabilität je Baustelle liest die Entscheidungen neu (rentabilitaetJeBaustelle src/modules/statistik/logic.js:1373) — Bildschirm Rentabilität/Wirtschaft (Paket statistikA)",
     "Cockpit GF et Kosten & Erlöse via useFirmenErgebnisse (src/modules/statistik/useFirmenErgebnisse.js:22)"
    ],
    "trous": [
@@ -19480,7 +19480,7 @@
     {
      "geste": "fuhrpark.zuordnenPeriode",
      "profil": "fuhrpark",
-     "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:147",
+     "ecran": "src/modules/zwillingRegler/verhalten/fuhrparkZwilling.js:148",
      "beleg": "src/modules/zwillingRegler/verhalten/FuhrparkZwilling.jsx:33"
     }
    ],
@@ -20863,7 +20863,7 @@
      "geste": "leitstand.vorwarnungMelden",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/ProfilZieleVoll.jsx:189",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:204"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:207"
     }
    ],
    "endSignal": {
@@ -20889,20 +20889,20 @@
    "ereignis": {
     "art": "frist",
     "was": "Eine Woche ist abgeschlossen (Montag) — heute nur erkannt, wenn chefin/master den Leitstand öffnet",
-    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:394"
+    "beleg": "src/modules/zwillingRegler/leitstand/laden.js:397"
    },
    "schritte": [
     {
      "geste": "leitstand.vorwocheSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:311"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:314"
     },
     {
      "geste": "leitstand.prognoseSichern",
      "profil": "chefin",
      "ecran": "src/modules/zwillingRegler/leitstand/Leitstand.jsx:339",
-     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:339"
+     "beleg": "src/modules/zwillingRegler/leitstand/laden.js:342"
     },
     {
      "geste": "leitstand.gesamtSollAusLernen",
