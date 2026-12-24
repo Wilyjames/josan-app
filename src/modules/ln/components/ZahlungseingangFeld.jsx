@@ -4,7 +4,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js"; import DatumFeld from "../../../components/DatumFeld.jsx";   // agenten-datumfeld ③ : plus d'input de date nu
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { rechnungRepository } from "../rechnungRepository.js";
-import { rechnungBezahltAn, bezahltTag } from "../rechnungBezahlt.js";
+import { rechnungBezahltAn, bezahltTag } from "../rechnungBezahlt.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx";
 
 const de = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
 
@@ -24,7 +24,7 @@ export default function ZahlungseingangFeld({ e, toast, darfSchreiben = true }) 
     } catch (err) { toast && toast(tt(String((err && err.message) || err)), "err"); }
     finally { setLaeuft(false); }
   };
-  if (bezahlt) return <span className="wchip green" data-anker="rechnung-bezahlt">{tt("bezahlt")} {de(bezahlt)}
+  if (bezahlt) return <span className="wchip green" data-anker="rechnung-bezahlt">{tt("bezahlt")} {de(bezahlt)} <WartetAufNetz schluessel="state:rechnungzuordnung" id={e.key} klasse="wchip amber" wort="noch nicht beim Server" />
     {darfSchreiben && <button type="button" className="linkbtn no-print" data-a="bezahltZurueck" aria-label={tt("Zurücksetzen")} disabled={laeuft} onClick={() => setzen("")}>↩</button>}</span>;
   if (!darfSchreiben) return <span className="wchip amber" data-anker="rechnung-offen">{tt("nicht bezahlt")}</span>;
   return <span className="no-print" data-anker="rechnung-zahlungseingang" style={{ display: "inline-flex", gap: 6, alignItems: "center" }}>

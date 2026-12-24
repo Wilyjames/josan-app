@@ -932,10 +932,10 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  La copie suit l'heure d'envoi : un échec ne défait pas l'envoi (la Mitteilung
   //  est partie) ; il se DIT, et l'homme reste « veraltet » jusqu'au prochain envoi.
   try { await kopieSchreiben(week.tag, add.map((a) => a.name), now, zurueck); entferntGlockenZurueckziehen({ week, entfernt, empfaenger: add }); }   // CONF2-3 : l'envoi réussi retire la cloche « NICHT mehr eingeplant » de la case où il est de nouveau (tâche de fond)
-  catch (e) { console.warn("[plan] kopie", e); toast(`${tt("Plan gesendet, aber die Sendekopie wurde nicht gespeichert")}: ${(e && e.message) || e}`, "err"); }
+  catch (e) { console.warn("[plan] kopie", e); toast(`${r.wartet ? tt("Der Plan ist noch nicht gesendet, und die Sendekopie wurde nicht gespeichert") : tt("Plan gesendet, aber die Sendekopie wurde nicht gespeichert")}: ${(e && e.message) || e}`, "err"); }
   //  Le toast dit l'envoi dès que les Mitteilungen sont ÉCRITES (W1-f, 30.10) :
   //  les cloches suivent, et leur attente réseau ne retient plus l'écran.
-  if (!waOk) toast(`${tt("Versand unvollständig")}: ${add.length} ${tt("Mitteilungen gesendet, aber die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt. Bitte erneut senden.")}`, "err");
+  if (!waOk) toast(`${tt("Versand unvollständig")}: ${add.length} ${r.wartet ? tt("Mitteilungen warten, und die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt. Bitte erneut senden.") : tt("Mitteilungen gesendet, aber die Sendezeit wurde nicht gespeichert — die Bestätigung bleibt gesperrt. Bitte erneut senden.")}`, "err");
   else toast((r.wartet ? `${tt("Plan für")} ${add.length} ${tt("Mitarbeiter")}: ${tt(WARTET_TEXT)}` : `Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`)
     + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
   //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
