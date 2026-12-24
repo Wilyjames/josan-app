@@ -610,7 +610,7 @@ const _roh = {
       const frisch = await sGet("state:antraege", []);
       const liste = Array.isArray(frisch) ? frisch : [];
       const schon = ruf && liste.find((x) => x && x.clientRequestId === ruf);
-      if (schon) return { schon }; const konflikt = abwesenheitUeberschneidung(liste, { typ: a, name, von: v, bis: b }); if (konflikt) return { konflikt };   // 27.10.2026 : un jour ne compte jamais deux fois (S36), ici aussi
+      if (schon) return { schon }; const konflikt = abwesenheitUeberschneidung(liste, { typ: a, name, maId, von: v, bis: b }); if (konflikt) return { konflikt };   // 27.10.2026 : un jour ne compte jamais deux fois (S36), ici aussi
       await sSet("state:antraege", [...liste, eintrag]);
       return { eintrag };
     });

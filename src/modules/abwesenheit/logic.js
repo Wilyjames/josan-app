@@ -32,7 +32,7 @@ import { antragInKraft, antragDecktTag } from "../zeitbefund/adapter.js"; import
 // avec LE `csvFeld` de la maison. Aucun second compteur, aucun second échappement.
 import { urlaubstageListe, istUrlaubAnrechenbar } from "../verwaltung/logic.js"; import { maFuerListe } from "../verwaltung/urlaubTage1224.js";
 import { csvFeld } from "../../lib/export/datev.js"; import { luAn, LU_SCHALTER } from "./luSchalter.js";   // P1 P40
-import { zfMineursAn } from "../zeitbefund/zfMineurs.js";   // T41 P1 P17 ZF-m1 (AUS = aujourd'hui)
+// (24.12) la garde des homonymes ne dépend plus de zeit:zf_mineurs, voir abwesenheitUeberschneidung
 
 const tag = (x) => String(x || "").slice(0, 10);
 /** QCM ABW.3 — les jours CALENDAIRES de von à bis inclus ; `null` si illisible. */
@@ -672,7 +672,7 @@ export const abwesenheitUnentschieden = (status) => ABW_OFFEN.includes(String(st
 /**
  * La premiere absence DU MEME HOMME et DU MEME TYPE dont la periode
  * chevauche celle qu'on veut ecrire.
- *   `neu` : { typ, name, von, bis } — la saisie envisagee ;
+ *   `neu` : { typ, name, maId?, von, bis } — la saisie envisagee ;
  *   `ignoriereId` : la demande qu'on est en train de modifier (jamais son
  *   propre conflit).
  * → { id, typ, status, inKraft, von, bis, konfliktVon, konfliktBis } | null
@@ -689,11 +689,11 @@ export function abwesenheitUeberschneidung(antraege, neu, { ignoriereId = null }
   for (const a of antraege || []) {
     if (!a || (ignoriereId != null && a.id === ignoriereId)) continue;
     if (String(a.typ || "").trim() !== typ) continue;
-    // T41 P1 P17 · ZF-m1 (sous read_from["zeit:zf_mineurs"]) : la personne se reconnaît par son maId quand
+    // T41 P1 P17 · ZF-m1, sans clé depuis le 24.12.2026 : la personne se reconnaît par son maId quand
     // les deux entrées le portent (deux homonymes ne se bloquent plus, une fiche renommée reste elle-même) ;
-    // sinon, comme aujourd'hui, par le nom aux espaces réduits. AUS : le nom seul, à l'octet.
+    // sinon par le nom aux espaces réduits.
     const neuId = String((neu && neu.maId) || "").trim(), aId = String(a.maId || "").trim();
-    if (zfMineursAn() && neuId && aId) { if (neuId !== aId) continue; }
+    if (neuId && aId) { if (neuId !== aId) continue; }
     else if (namensSchluessel(a.name || "") !== wer) continue;
     const aVon = tag(a.von);
     if (!aVon) continue;

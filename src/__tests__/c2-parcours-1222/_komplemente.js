@@ -525,6 +525,10 @@ export const RECHTE_APP = Object.freeze([
 export const A6_APP = Object.freeze([
   // 24.12 URLAUB : les jours rendus se comptent dans l'unité du compte (clé urlaub:rueckgabe_einheit_1224, AUS : rien ne change)
   Object.freeze(["belegteTageAusFakten({ma,konto:kontoRoh,antraege:antraegeU", "belegteTageAusFakten({ma,antraege:antraegeU"]),
+  // 24.12 URLAUB : deux homonymes ne se bloquent plus — la garde des jours déjà posés compare le maId quand les deux côtés l'ont
+  Object.freeze(["{typ:teTyp,name:teN3,maId:(ft3()&&(maVonId(data&&data.stammdaten,teName)||{}).id)||(maByName(data&&data.stammdaten,teN3)||{}).id||null,von:teVon,bis:teBis||teVon});", "{typ:teTyp,name:teN3,von:teVon,bis:teBis||teVon});"]),
+  Object.freeze(["{typ:a.typ,name:a.name,maId:a.maId,von:a.von,bis:a.bis||a.von},{ignoriereId:a.id});", "{typ:a.typ,name:a.name,von:a.von,bis:a.bis||a.von},{ignoriereId:a.id});"]),
+  Object.freeze(["{typ,name,maId:me&&me.id,von:payload.von,bis:payload.bis||payload.von});", "{typ,name,von:payload.von,bis:payload.bis||payload.von});"]),
   // 24.12 URLAUB : en janvier, le téléphone lit le droit de l'année montrée, comme la Verwaltung (affichage)
   Object.freeze(["const stdKonto=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)", "const std=urlaubSaisieFestAn()?urlaubAnspruchStandardFest(ma||{},kontoRoh.jahr)"]),
   Object.freeze(["const {konto,yr,std}=urlaubMaKonto(kontoRoh,now,{standard:stdKonto,belegt:belegtU,ma});", "const {konto,yr}=urlaubMaKonto(kontoRoh,now,{standard:std,belegt:belegtU});"]),
