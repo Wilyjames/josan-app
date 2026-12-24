@@ -65,6 +65,12 @@ const CACHE_MAX_BYTES = 16 * 1024 * 1024;  // contenus gardés en mémoire (cara
 const STAND_MAX = 60;                      // clés par requête d'empreintes (URL courte, comme VIELE_MAX)
 const NACHHOLEN_KEY = "josan:dateien:nachholen";
 const NACHHOLEN_MAX = 200;
+// 24.12.2026 · UN STOCKAGE QUI NE RÉPOND PAS (ni oui ni non). Sans borne, la lecture attendait les 30 s de sGet puis
+// échouait, sans jamais relire le KV ; l'écriture, faite au KV, passait pour perdue. Les bornes tiennent dans ces 30 s.
+export const FRIST_SIGNIEREN_MS = 5_000;   // la signature des URL
+export const FRIST_STILLE_MS = 6_000;      // pendant l'abruf : silence le plus long toléré (un gros fichier lent mais vivant passe)
+export const FRIST_ABLEGEN_MS = 10_000;    // l'attente du dépôt ; au-delà la clé est notée et redéposée plus tard
+export const RUHE_NACH_STUMM_MS = 60_000;  // après un silence, les lectures vont droit au KV pendant ce temps
 const SCHLUESSEL = /^(demo:)?(file|foto):[A-Za-z0-9_!.*'() &$@=;:+,?-]{1,900}$/;
 
 /** Cette clé a-t-elle sa copie dans le bucket ? */
@@ -100,6 +106,13 @@ export async function sha256Hex(text) {
   if (!c) return null;
   const d = await c.digest("SHA-256", new TextEncoder().encode(text));
   return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+const stummFehler = (was) => Object.assign(new Error("Speicher antwortet nicht: " + was), { stumm: true });
+/** `lauf`, ou un refus « stumm » après `ms` ; la montre est toujours éteinte. */
+export function mitFrist(lauf, ms, was) {
+  let uhr;
+  return Promise.race([Promise.resolve(lauf), new Promise((_, nein) => { uhr = setTimeout(() => nein(stummFehler(was)), ms); })]).finally(() => clearTimeout(uhr));
 }
 
 const GLEICHZEITIG = 6;
@@ -139,10 +152,12 @@ export function dateienAnbinden(speicher, {
   // EXT-28 : le mode se demande PAR CLÉ (`modus(key)` → celui de sa famille) ;
   // un `modus` qui ignore la clé garde un seul mode pour tous, comme avant.
   const m = (key) => { try { const w = modus(key); return DATEIEN_MODI.includes(w) ? w : "kv"; } catch { return "kv"; } };
-  const zaehler = { ausBucket: 0, ausKv: 0, cacheTreffer: 0, signiert: 0, signierRunden: 0, abgelegt: 0, ablageFehler: 0, nachgeholt: 0 };
+  const zaehler = { ausBucket: 0, ausKv: 0, cacheTreffer: 0, signiert: 0, signierRunden: 0, abgelegt: 0, ablageFehler: 0, nachgeholt: 0, stumm: 0 };
   const urlCache = new Map();          // key → { url, bis, sha } (sha : l'empreinte pour laquelle l'URL vaut ; S1, urlsFuer)
   const inhaltCache = new Map();       // sha256 → texte (ordre d'insertion = LRU)
   let cacheBytes = 0;
+  let stummBis = 0;                    // le stockage s'est tu : jusque-là, tout se lit au KV
+  const stummMerken = (e) => { if (e && e.stumm) { stummBis = jetzt() + RUHE_NACH_STUMM_MS; zaehler.stumm += 1; } };
   const nachholen = new Set(lokalLesen(ls));
 
   const merken = (sha, text) => {
@@ -156,11 +171,18 @@ export function dateienAnbinden(speicher, {
     const t = inhaltCache.get(sha); inhaltCache.delete(sha); inhaltCache.set(sha, t); return t;
   };
 
+  const ablageNr = new Map();          // key → numéro du dernier dépôt parti
   const ablegen = async (key, valueText) => {
+    const nr = (ablageNr.get(key) || 0) + 1; ablageNr.set(key, nr);
     try {
       const text = objektText(valueText);
-      const { error } = await bucket().upload(key, new Blob([text], { type: "application/json" }),
-        { upsert: true, contentType: "application/json" });
+      const lauf = Promise.resolve(bucket().upload(key, new Blob([text], { type: "application/json" }),
+        { upsert: true, contentType: "application/json" }));
+      const { error } = await mitFrist(lauf, FRIST_ABLEGEN_MS, "Ablage").catch((e) => {
+        // lent, pas perdu : s'il aboutit quand même et qu'aucun autre dépôt de cette clé n'est parti depuis, il n'est pas refait
+        if (e && e.stumm) lauf.then((x) => { if (x && !x.error && ablageNr.get(key) === nr) { zaehler.abgelegt += 1; urlCache.delete(key); if (nachholen.delete(key)) lokalSchreiben(ls, nachholen); } }, () => {});
+        throw e;
+      });
       if (error) throw error;
       zaehler.abgelegt += 1;
       urlCache.delete(key);                 // la prochaine lecture signe de nouveau : jeton neuf, l'origine (voir urlsFuer)
@@ -205,7 +227,7 @@ export function dateienAnbinden(speicher, {
     const fehlt = keys.filter((k) => { const u = urlCache.get(k); return !u || u.bis - URL_RESERVE_MS <= t || (st[k] && u.sha !== st[k].sha256); });
     if (fehlt.length) {
       zaehler.signierRunden += 1;
-      const { data, error } = await bucket().createSignedUrls(fehlt, URL_GUELTIG_S);
+      const { data, error } = await mitFrist(bucket().createSignedUrls(fehlt, URL_GUELTIG_S), FRIST_SIGNIEREN_MS, "Signatur");
       if (error) throw error;
       for (const z of Array.isArray(data) ? data : []) {
         if (z && z.path && z.signedUrl && !z.error) { urlCache.set(z.path, { url: z.signedUrl, bis: t + URL_GUELTIG_S * 1000, sha: st[z.path] ? st[z.path].sha256 : null }); zaehler.signiert += 1; }
@@ -229,18 +251,19 @@ export function dateienAnbinden(speicher, {
       if (c != null) { zaehler.cacheTreffer += 1; treffer[k] = { value: c, version: s.version, da: true }; continue; }
       zuHolen.push(k);
     }
-    if (zuHolen.length) {
+    if (zuHolen.length && jetzt() < stummBis) nachKv.push(...zuHolen);
+    else if (zuHolen.length) {
       let urls = {};
-      try { urls = await urlsFuer(zuHolen, st); } catch { urls = {}; }
+      try { urls = await urlsFuer(zuHolen, st); } catch (e) { stummMerken(e); urls = {}; }
       await inGruppen(zuHolen, async (k) => {
         const s = st[k];
         try {
-          if (!urls[k]) throw new Error("ohne URL");
+          if (!urls[k] || jetzt() < stummBis) throw new Error("ohne URL");
           const text = await holen(urls[k], opts);
           if (text == null || (await hash(text)) !== s.sha256) throw new Error("Empreinte");
           merken(s.sha256, text);
           treffer[k] = { value: text, version: s.version, da: true };
-        } catch { urlCache.delete(k); nachKv.push(k); }
+        } catch (e) { stummMerken(e); urlCache.delete(k); nachKv.push(k); }
       });
     }
     zaehler.ausBucket += Object.keys(treffer).length;
@@ -300,9 +323,27 @@ export function dateienAnbinden(speicher, {
   return speicher;
 }
 
-async function standardHolen(url, opts) {
-  const r = await fetch(url, { signal: opts && opts.signal, cache: "default" });
-  if (!r.ok) return null;
-  return await r.text();
+/** Le texte derrière une URL signée. Chaque morceau reçu relance la montre : seul le SILENCE coupe, pas la lenteur. */
+export async function standardHolen(url, opts) {
+  const ab = typeof AbortController === "function" ? new AbortController() : null;
+  const aussen = opts && opts.signal, weiter = () => { if (ab) ab.abort(aussen.reason); };
+  if (aussen && ab) { if (aussen.aborted) weiter(); else aussen.addEventListener("abort", weiter, { once: true }); }
+  const still = (p) => mitFrist(p, FRIST_STILLE_MS, "Abruf");
+  try {
+    const r = await still(fetch(url, { signal: ab ? ab.signal : aussen, cache: "default" }));
+    if (!r.ok) return null;
+    const leser = r.body && typeof r.body.getReader === "function" && typeof TextDecoder === "function" ? r.body.getReader() : null;
+    if (!leser) return await still(r.text());
+    const lesen = new TextDecoder("utf-8", { ignoreBOM: true });
+    let text = "";
+    for (;;) {
+      const { done, value } = await still(leser.read());
+      if (done) return text + lesen.decode();
+      text += lesen.decode(value, { stream: true });
+    }
+  } catch (e) {
+    if (ab) try { ab.abort(e); } catch { /* rien à couper */ }
+    throw e;
+  } finally { if (aussen && ab) aussen.removeEventListener("abort", weiter); }
 }
 function safeLs() { try { return window.localStorage; } catch { return null; } }
