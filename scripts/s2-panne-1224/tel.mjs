@@ -1,0 +1,8 @@
+process.env.BANK_TMP="/tmp/claude-0/s/329157805499/scratchpad/bank-neu";process.env.TZ="Europe/Berlin";
+const {bankStarten}=await import("/tmp/claude-0/s/329157805499/scratchpad/neu/scripts/planspiel-abnahme-1222/bank.mjs");const bank=await bankStarten({karte:"/tmp/claude-0/s/329157805499/scratchpad/v/neuk.tsv",dist:"/tmp/claude-0/s/329157805499/scratchpad/bank-neu/dist"});
+const s=await bank.sitzung({drole:"chefin",breite:390,planspiel:false,skala:2});const p=s.page;await s.geh("/stamm");await s.ruhig(8000,900);
+await p.screenshot({path:"/tmp/claude-0/s/329157805499/scratchpad/v/tel-1.png"});
+const b=p.locator(".sf-alle");console.log(await b.innerText(),await b.boundingBox());await b.scrollIntoViewIfNeeded();await p.screenshot({path:"/tmp/claude-0/s/329157805499/scratchpad/v/tel-2.png"});await b.click();await p.waitForTimeout(800);console.log(await b.innerText());
+console.log(JSON.stringify(await p.evaluate(()=>{const t=[...document.querySelectorAll(".sec")].filter(x=>/Wochenstunden|Stunden pro Woche|STUNDEN JE WOCHE/i.test(x.querySelector(".sec-t")?.innerText||""));return t.map(x=>[x.querySelector(".sec-t").innerText,x.offsetHeight,[...x.querySelectorAll("*")].filter(e=>e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY)).map(e=>[e.className,e.clientHeight,e.scrollHeight,e.querySelectorAll("tr").length])])})));
+await b.click();await p.waitForTimeout(500);console.log(await b.innerText(),await p.evaluate(()=>document.querySelectorAll('.sec[data-sf=zu]').length+"/"+document.querySelectorAll('.sec[data-sf]').length+" quer "+(document.documentElement.scrollWidth-innerWidth)));
+await bank.zu();process.exit(0)

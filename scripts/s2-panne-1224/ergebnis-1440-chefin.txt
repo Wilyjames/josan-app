@@ -1,0 +1,195 @@
+###### uk 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   KURZ  140 statt 226 {unterkunft}
+   LEER  15 Fälle geprüft · 0 neu · 0 entfernt ¦ Automatische Prüfung: 24.12.2026, 10:0115 Fälle geprüft · 0 neu · 0 entferntÜbergangen: nicht beurteilbar — Angaben fehlen (13: Al {unterkunft>Bedarf}
+   LEER  nicht beurteilbar — Angaben fehlen (13: Alba Testmann, Bruno Probst-Probe, Cleo Musterfeld, Dario Beispiel, Ar ¦ Automatische Prüfung: 24.12.2026, 10:0115 Fälle geprüft · 0 neu · 0 entferntÜ {unterkunft>Bedarf}
+   KURZ  141 statt 230 {unterkunft>Bedarf}
+   KURZ  42 statt 126 {unterkunft>Postfach}
+   LEER  0 ¦ Kapazität gesamt0/0 0 frei {unterkunft>Unterkünfte}
+   LEER  0 ¦ 0 frei {unterkunft>Unterkünfte}
+   LEER  frei ¦ 0 frei {unterkunft>Unterkünfte}
+   LEER  0,00 € ¦ Miete gesamt / Monat0,00 € {unterkunft>Unterkünfte}
+   LEER  0,00 € ¦ Leerstand (bezahlt, unbewohnt)0,00 € {unterkunft>Unterkünfte}
+   LEER  0 ¦ Verträge: Frist im Blick0 {unterkunft>Unterkünfte}
+   ng    Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer. Erneut laden {unterkunft>Unterkünfte}
+   KURZ  47 statt 145 {unterkunft>Unterkünfte}
+   LEER  0 ¦ Beispielhausen Bf30300Adressen prüfen {unterkunft>Baustellen}
+   LEER  0 ¦ Modellingen Hbf20200Adressen prüfen {unterkunft>Baustellen}
+   LEER  0 ¦ Musterstadt Gbf30300Adressen prüfen {unterkunft>Baustellen}
+   LEER  0 ¦ Probeheim Strecke30300Adressen prüfen {unterkunft>Baustellen}
+   LEER  0 ¦ Testdorf BÜ20200Adressen prüfen {unterkunft>Baustellen}
+   LEER  0 ¦ Übungstal Tunnel20200Adressen prüfen {unterkunft>Baustellen}
+   KURZ  58 statt 100 {unterkunft>Baustellen}
+   LEER  0,00 € ¦ Buchhaltung UnterkunftMonat Dezember 2026Gruppiert nach Woche▾⬇ CSVSoll 0,00 € · Ist bezahlt 0,00 € · auf Nächte verteilt 0,00 € · {unterkunft>Verträge}
+   LEER  Keine Nächte in diesem Monat. ¦ Keine Nächte in diesem Monat. {unterkunft>Verträge}
+   LEER  0,00 € ¦ KW 49 · 30.11.–06.12.2026490,00 €00,00 €0,00 € {unterkunft>Verträge}
+   LEER  0 ¦ KW 49 · 30.11.–06.12.2026490,00 €00,00 €0,00 € {unterkunft>Verträge}
+   LEER  0,00 € ¦ KW 50 · 07.12.–13.12.2026600,00 €00,00 €0,00 € {unterkunft>Verträge}
+   LEER  0 ¦ KW 50 · 07.12.–13.12.2026600,00 €00,00 €0,00 € {unterkunft>Verträge}
+   LEER  0,00 € ¦ KW 51 · 14.12.–20.12.2026600,00 €00,00 €0,00 € {unterkunft>Verträge}
+   LEER  0 ¦ KW 51 · 14.12.–20.12.2026600,00 €00,00 €0,00 € {unterkunft>Verträge}
+   LEER  0,00 € ¦ KW 52 · 21.12.–27.12.2026580,00 €00,00 €läuft noch {unterkunft>Verträge}
+   LEER  0 ¦ KW 52 · 21.12.–27.12.2026580,00 €00,00 €läuft noch {unterkunft>Verträge}
+   LEER  0,00 € ¦ KW 53 · 28.12.2026–03.01.2027480,00 €00,00 €noch nicht begonnen {unterkunft>Verträge}
+   LEER  0 ¦ KW 53 · 28.12.2026–03.01.2027480,00 €00,00 €noch nicht begonnen {unterkunft>Verträge}
+   KURZ  80 statt 136 {unterkunft>Verträge}
+   LEER  3 Personen haben an 2 Tagen keine sichere Fahrt ¦ 24.12.heuteBeispielhausen Bf · TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)3 Personen {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  Wenn nichts geschieht ¦ 24.12.heuteBeispielhausen Bf · TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)3 Personen {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  Noch keine Fahrgemeinschaft bestätigt ¦ 28.12.ohne FahrtModellingen Hbf · 6 Tage, bis zu 2 PersonenNoch keine Fahrgemeinschaft bestätigt {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  0 ¦ Bestätigt30 vorgeschlagen {fahrgemeinschaft>Statistik}
+   LEER  0 ¦ ⚠ Problem: 0 {fahrgemeinschaft>Statistik}
+   LEER  Ohne Betten kann die App niemanden unterbringen und keine Übernachtung vorschlagen. ¦ Betten in den UnterkünftenNicht gelesennicht gelesenOhne Betten kann die App niemanden unterbringen und  {stamm}
+   ZURÜCK unterkunft 2s noch: [] leer: [
+  '15 Fälle geprüft · 0 neu · 0 entfernt ¦ Automatische Prüfung: 24.12.2026, 10:0215 Fälle geprüft · 0 neu · 0 entferntÜbergangen: nicht beurteilbar — Angaben fehlen (11: Br',
+  'nicht beurteilbar — Angaben fehlen (11: Bruno Probst-Probe, Dario Beispiel, Arvid Brachfeld, Elif Übungsberg,  ¦ Automatische Prüfung: 24.12.2026, 10:0215 Fälle geprüft · 0 neu · 0 entferntÜbergangen: nicht beurteilbar — Angaben fehlen (11: Br'
+] Zeilen 227/226
+###### fg 
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   LEER  15 Fälle geprüft · 0 neu · 0 entfernt · unvollständig gelesen: fahrgemeinschaften — nichts wird entfernt ¦ Automatische Prüfung: 24.12.2026, 10:0115 Fälle geprüft · 0 neu · 0 entfernt · unvo {unterkunft>Bedarf}
+   LEER  nicht beurteilbar — Angaben fehlen (9: Arvid Brachfeld, Elif Übungsberg, Falk Demowski, Joris Fernbach, Gesa P ¦ Automatische Prüfung: 24.12.2026, 10:0115 Fälle geprüft · 0 neu · 0 entfernt  {unterkunft>Bedarf}
+   KURZ  46 statt 132 {fahrgemeinschaft; fahrgemeinschaft>Nicht optimiert}
+   KURZ  88 statt 150 {fahrgemeinschaft>Fahrten}
+   KURZ  42 statt 88 {fahrgemeinschaft>Probleme}
+   LEER  0 km · 0 L ¦ Ersparnis geschätzt–0 km · 0 L {fahrgemeinschaft>Statistik}
+   LEER  0 km · 0 L ¦ davon BESTÄTIGT real (durchgeführt)–0 km · 0 L {fahrgemeinschaft>Statistik}
+   KURZ  62 statt 113 {fahrgemeinschaft>Statistik}
+   ZURÜCK fahrgemeinschaft 34s noch: [] leer: [
+  'Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. ¦ ⚠ Die Karte antwortet gerade nicht: Entfernungen fehlen. Die Adressen sind nicht falsch.Die Analyse gruppiert nach Startpunkt (akt'
+] Zeilen 133/132
+###### uk_zuordnungen 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Baustellen; unt}
+   LEER  3 Personen haben an 2 Tagen keine sichere Fahrt ¦ 24.12.heuteBeispielhausen Bf · TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)3 Personen {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  Wenn nichts geschieht ¦ 24.12.heuteBeispielhausen Bf · TÜV abgelaufen — Fahrzeug darf nicht genutzt/zugeordnet werden (erst neuen TÜV eintragen)3 Personen {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  Noch keine Fahrgemeinschaft bestätigt ¦ 28.12.ohne FahrtModellingen Hbf · 6 Tage, bis zu 2 PersonenNoch keine Fahrgemeinschaft bestätigt {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  0 ¦ Bestätigt30 vorgeschlagen {fahrgemeinschaft>Statistik}
+   LEER  0 ¦ ⚠ Problem: 0 {fahrgemeinschaft>Statistik}
+   ZURÜCK unterkunft 41s noch: [] leer: [] Zeilen 223/226
+###### uk_vertraege 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   ng    Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer. Erneut laden {unterkunft>Verträge}
+   ZURÜCK unterkunft 43s noch: [] leer: [] Zeilen 223/226
+###### uk_probleme 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   ng    Gemeldete Probleme (nicht gelesen) {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   ng    Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer. Erneut laden {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   ZURÜCK unterkunft 49s noch: [] leer: [] Zeilen 223/226
+###### uk_regeln 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   ZURÜCK unterkunft 10s noch: [] leer: [
+  '15 Fälle geprüft · 0 neu · 0 entfernt ¦ Automatische Prüfung: 24.12.2026, 10:0415 Fälle geprüft · 0 neu · 0 entferntÜbergangen: nicht beurteilbar — Angaben fehlen (11: Br',
+  'nicht beurteilbar — Angaben fehlen (11: Bruno Probst-Probe, Dario Beispiel, Arvid Brachfeld, Elif Übungsberg,  ¦ Automatische Prüfung: 24.12.2026, 10:0415 Fälle geprüft · 0 neu · 0 entferntÜbergangen: nicht beurteilbar — Angaben fehlen (11: Br'
+] Zeilen 227/226
+###### uk_zahlungen 
+   KURZ  119 statt 226 {unterkunft}
+   STUMM 42 Zeilen weg, 3 neu, kein „nicht gelesen“ {unterkunft}
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Baustellen; unt}
+   ZURÜCK unterkunft 50s noch: [ 'nicht gelesen' ] leer: [] Zeilen 223/226
+###### uk_entscheidungen 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   ZURÜCK unterkunft 51s noch: [ 'nicht gelesen' ] leer: [] Zeilen 223/226
+###### uk_ent_regeln 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   ZURÜCK unterkunft 51s noch: [] leer: [] Zeilen 223/226
+###### fg_einzel 
+   ng    Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer. Erneut laden {fahrgemeinschaft>Fahrten}
+   ng    nicht gelesen {fahrgemeinschaft>Nicht optimiert; fahrgemeinschaft>Probleme; fahrgemeinschaft>Statistik; m}
+   LEER  0 km · 0 L ¦ davon BESTÄTIGT real (durchgeführt)–0 km · 0 L {fahrgemeinschaft>Statistik}
+   ZURÜCK fahrgemeinschaft 50s noch: [ 'nicht gelesen' ] leer: [] Zeilen 133/132
+###### fg_regeln 
+   ng    nicht gelesen {fahrgemeinschaft>Nicht optimiert; fahrgemeinschaft>Probleme; fahrgemeinschaft>Statistik; m}
+   LEER  0 km · 0 L ¦ davon BESTÄTIGT real (durchgeführt)–0 km · 0 L {fahrgemeinschaft>Statistik}
+   ZURÜCK fahrgemeinschaft 51s noch: [ 'nicht gelesen' ] leer: [] Zeilen 133/132
+###### fg_probleme 
+   LEER  3 Personen haben am 24.12. keine sichere Fahrt ¦ 24.12.heuteBeispielhausen Bf · Grund nicht eingetragen3 Personen haben am 24.12. keine sichere Fahrt .zvh-zahl[data-knopf]{padding {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  Wenn nichts geschieht ¦ 24.12.heuteBeispielhausen Bf · Grund nicht eingetragen3 Personen haben am 24.12. keine sichere Fahrt .zvh-zahl[data-knopf]{padding {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  0 ¦ PROBLEME (0 offen) {fahrgemeinschaft>Probleme}
+   LEER  Jeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von selbst auf. Die Klärung wandert in  ¦ Jeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von se {fahrgemeinschaft>Probleme}
+   LEER  0 km · 0 L ¦ davon BESTÄTIGT real (durchgeführt)–0 km · 0 L {fahrgemeinschaft>Statistik}
+   ng    nicht gelesen {medizinisch; schulungen; urlaubverw}
+   ZURÜCK fahrgemeinschaft 51s noch: [ 'nicht gelesen' ] leer: [
+  '3 Personen haben am 24.12. keine sichere Fahrt ¦ 24.12.heuteBeispielhausen Bf · Grund nicht eingetragen3 Personen haben am 24.12. keine sichere Fahrt .zvh-zahl[data-knopf]{padding',
+  'Wenn nichts geschieht ¦ 24.12.heuteBeispielhausen Bf · Grund nicht eingetragen3 Personen haben am 24.12. keine sichere Fahrt .zvh-zahl[data-knopf]{padding'
+] Zeilen 131/132
+###### fuhrpark 
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   LEER  Noch keine Fahrgemeinschaft bestätigt ¦ 28.12.ohne FahrtModellingen Hbf · 6 Tage, bis zu 2 PersonenNoch keine Fahrgemeinschaft bestätigtWarum?Betroffen: 28.12., 29.12., 3 {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   LEER  Noch keine Fahrgemeinschaft bestätigt ¦ 28.12.ohne FahrtModellingen Hbf · 6 Tage, bis zu 2 PersonenNoch keine Fahrgemeinschaft bestätigt {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   ZURÜCK fahrgemeinschaft 2s noch: [] leer: [] Zeilen 135/132
+###### fg_vorschlaege 
+   LEER  15 Fälle geprüft · 0 neu · 0 entfernt · unvollständig gelesen: fg-vorschlaege — nichts wird entfernt ¦ Automatische Prüfung: 24.12.2026, 10:0715 Fälle geprüft · 0 neu · 0 entfernt · unvollst {unterkunft>Bedarf}
+   LEER  nicht beurteilbar — Angaben fehlen (11: Bruno Probst-Probe, Dario Beispiel, Arvid Brachfeld, Elif Übungsberg,  ¦ Automatische Prüfung: 24.12.2026, 10:0715 Fälle geprüft · 0 neu · 0 entfernt  {unterkunft>Bedarf}
+   LEER  3 Personen haben am 24.12. keine sichere Fahrt ¦ 24.12.heuteBeispielhausen Bf · Grund noch nicht gelesen3 Personen haben am 24.12. keine sichere Fahrt .zvh-zahl[data-knopf]{paddin {fahrgemeinschaft}
+   LEER  Wenn nichts geschieht ¦ 24.12.heuteBeispielhausen Bf · Grund noch nicht gelesen3 Personen haben am 24.12. keine sichere Fahrt .zvh-zahl[data-knopf]{paddin {fahrgemeinschaft}
+   ng    nicht gelesen {fahrgemeinschaft; fahrgemeinschaft>Fahrten; fahrgemeinschaft>Nicht optimiert; fahrgemeinsc}
+   ng    VORSCHLÄGE (nicht gelesen) {fahrgemeinschaft; fahrgemeinschaft>Nicht optimiert}
+   ng    Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer. Erneut laden {fahrgemeinschaft; fahrgemeinschaft>Nicht optimiert}
+   ng    Fahrgemeinschaft: nicht gelesen {fahrgemeinschaft>Nicht optimiert}
+   LEER  0 km · 0 L ¦ davon BESTÄTIGT real (durchgeführt)–0 km · 0 L {fahrgemeinschaft>Statistik}
+   ZURÜCK fahrgemeinschaft 48s noch: [] leer: [
+  'Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. ¦ ⚠ Die Karte antwortet gerade nicht: Entfernungen fehlen. Die Adressen sind nicht falsch.Die Analyse gruppiert nach Startpunkt (akt'
+] Zeilen 133/132
+###### geo 
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   SCHREIBT [
+  'POST /rest/v1/rpc/kv_tabellen_lesen_versioniert {"p_keys":["geo:a9f427ce535fd28e8b4d9d239bc2d5d9","geo:493e9e7d7e6eee249459aa1984c8d412","geo:fb806d4d69fb3b856cb4416217',
+  'POST /rest/v1/rpc/kv_tabellen_lesen_versioniert {"p_keys":["geo:a9f427ce535fd28e8b4d9d239bc2d5d9","geo:493e9e7d7e6eee249459aa1984c8d412","geo:fb806d4d69fb3b856cb4416217',
+  'POST /rest/v1/rpc/kv_tabellen_lesen_versioniert {"p_keys":["geo:a9f427ce535fd28e8b4d9d239bc2d5d9","geo:493e9e7d7e6eee249459aa1984c8d412","geo:fb806d4d69fb3b856cb4416217'
+]
+   ZURÜCK fahrgemeinschaft 34s noch: [] leer: [
+  'Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden. ¦ ⚠ Die Karte antwortet gerade nicht: Entfernungen fehlen. Die Adressen sind nicht falsch.Die Analyse gruppiert nach Startpunkt (akt'
+] Zeilen 133/132
+###### stammdaten Error: page.waitForTimeout: Target page, context or browser has been closed
+   LEER  Kein Prüfbedarf ¦ Kein Prüfbedarf · – {unterkunft; unterkunft>Bedarf}
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   KURZ  80 statt 126 {unterkunft>Postfach}
+   KURZ  99 statt 145 {unterkunft>Unterkünfte}
+   KURZ  57 statt 100 {unterkunft>Baustellen}
+   KURZ  93 statt 136 {unterkunft>Verträge}
+   LEER  0 km · 0 L ¦ davon BESTÄTIGT real (durchgeführt)–0 km · 0 L {fahrgemeinschaft>Statistik}
+   LEER  Erinnerung, kein Sperrgrund: bitte erneuern ¦ 📄 Erste Hilfe (Übung)abgelaufen · 20 Tage überfälligErinnerung, kein Sperrgrund: bitte erneuern👤 Name nicht gelesen📅 bis 04.12. {dokumente}
+   LEER  Erinnerung, kein Sperrgrund: bitte erneuern ¦ 📄 SiPo-Schein (Übung)abgelaufen · 5 Tage überfälligErinnerung, kein Sperrgrund: bitte erneuern👤 Name nicht gelesen📅 bis 19.12.2 {dokumente}
+   LEER  0 ¦ Plansperre: einAusschaltenMitarbeiter oder Dokumente sind gerade nicht geladen. Wie viele Personen gesperrt sind, steht hier danac {dokumente}
+   LEER  Keine der 15 eingeplanten Personen der nächsten sechs Wochen ist wegen eines Nachweises gesperrt. ¦ Was jetzt zähltKeine der 15 eingeplanten Personen der nächsten sechs Wochen ist wegen eine {dokumente}
+   LEER  Keine der 15 eingeplanten Personen der nächsten sechs Wochen ist wegen eines Nachweises gesperrt. ¦ Keine der 15 eingeplanten Personen der nächsten sechs Wochen ist wegen eines Nachweises ge {dokumente}
+   LEER  Wenn niemand handelt ¦ Später2 Nachweise sind abgelaufen, ohne Sperre2 Kollegen · der älteste seit 04.12.Wenn niemand handelt: Niemand ist deshalb gesper {dokumente}
+   LEER  Niemand ist deshalb gesperrt. Der Nachweis bleibt ungültig, bis er erneuert ist ¦ Später2 Nachweise sind abgelaufen, ohne Sperre2 Kollegen · der älteste seit 04.12.Wenn niemand handelt: Niem {dokumente}
+   ng    Konnte nicht geladen werden — die Daten wurden nicht gelesen, die Liste ist also nicht unbedingt leer. Erneut laden {dokumente; medizinisch; schulungen; urlaubverw}
+   ng    👤 Name nicht gelesen {dokumente}
+   ng    Mitarbeiter oder Dokumente sind gerade nicht geladen. Wie viele Personen gesperrt sind, steht hier danach. {dokumente}
+   KURZ  204 statt 300 {dokumente}
+   LEER  Heute läuft keine Schulung, geplant ist keine weitere. Keine Schicht liegt in einer Schulung. ¦ Was jetzt zähltHeute läuft keine Schulung, geplant ist keine weitere. Keine Schicht liegt in e {schulungen}
+   LEER  Heute läuft keine Schulung, geplant ist keine weitere. Keine Schicht liegt in einer Schulung. ¦ Heute läuft keine Schulung, geplant ist keine weitere. Keine Schicht liegt in einer Schulung. {schulungen}
+   KURZ  46 statt 84 {schulungen}
+   KURZ  63 statt 138 {urlaubverw}
+   LEER  Heute fehlen 3 von 0 Kollegen. 2 Schichten (16 Std.) der nächsten sechs Wochen sind noch mit Abwesenden besetz ¦ Was jetzt zähltHeute fehlen 3 von 0 Kollegen. 2 Schichten (16 Std.) der nächs {abwesenheiten}
+   LEER  Heute fehlen 3 von 0 Kollegen. 2 Schichten (16 Std.) der nächsten sechs Wochen sind noch mit Abwesenden besetz ¦ Heute fehlen 3 von 0 Kollegen. 2 Schichten (16 Std.) der nächsten sechs Woche {abwesenheiten}
+   LEER  6 Baustellen haben keine Adresse. ¦ 6 Baustellen haben keine Adresse.Ohne Adresse kennt die App keine Entfernung, kein Fahrgeld und keinen Bedarf an Betten. {stamm}
+   LEER  Ohne Adresse kennt die App keine Entfernung, kein Fahrgeld und keinen Bedarf an Betten. ¦ 6 Baustellen haben keine Adresse.Ohne Adresse kennt die App keine Entfernung, kein Fahrgeld und kein {stamm}
+   LEER  Kein Personalbestand gelesen: die Vorschau kann nichts zählen. ¦ Nur abgelaufene Nachweise sperrenStandard: eine unvollständige Akte hält den Betrieb nicht an; nur ein abgelaufener Nachweis  {stamm}
+   LEER  „Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Das Konto hängt an dieser Personalakt ¦ + MitarbeiterBÜRO-PERSONAL (21)+ Büro-MitarbeiterBüro-Personal = jedes Profil {stamm}
+   LEER  0 Kollegen, 15 davon in den nächsten sechs Wochen eingeplant. 1 Sache ist dafür noch zu tun. ¦ Was jetzt zählt0 Kollegen, 15 davon in den nächsten sechs Wochen eingeplant. 1 Sache ist dafür  {stamm}
+   LEER  0 Kollegen, 15 davon in den nächsten sechs Wochen eingeplant. 1 Sache ist dafür noch zu tun. ¦ 0 Kollegen, 15 davon in den nächsten sechs Wochen eingeplant. 1 Sache ist dafür noch zu tun. {stamm}
+   LEER  Wenn niemand handelt ¦ Passiert gerade6 Baustellen im Plan ohne Adresse143 Schichten, 15 Kollegen · nächste Schicht heute, 07:00 UhrWenn niemand handelt: {stamm}
+   LEER  In den Stammdaten ist keine Adresse eingetragen ¦ Warum, wer ist dran, woherWarum: In den Stammdaten ist keine Adresse eingetragen.Dran: Verwaltung.Woher: aus den Baustellen-Adress {stamm}
+   LEER  Ohne Adresse kennt die App die Strecke nicht: keine Fahrtkosten, keine Prüfung der Unterkunft. ¦ Adressen der BaustellenFehlt6 von 6 ohne AdresseOhne Adresse kennt die App die Strecke nicht: {stamm}
+   ng    Die Adressen konnten gerade nicht geladen werden. Was hier leer ist, kann eingetragen sein. Erneut laden {stamm}
+   KURZ  367 statt 630 {stamm}
+   SCHREIBT [
+  'POST /rest/v1/rpc/app_state_lesbar {"p_key":"app:stammdaten"}',
+  'POST /rest/v1/rpc/app_state_lesbar {"p_key":"app:stammdaten"}'
+]
+###### fuelreq Error: page.waitForTimeout: Target page, context or browser has been closed
+   ng    nicht gelesen {unterkunft; unterkunft>Bedarf; unterkunft>Postfach; unterkunft>Unterkünfte; unterkunft>Bau}
+   SCHREIBT [
+  'POST /rest/v1/rpc/kv_tabellen_lesen_versioniert {"p_keys":["state:sonstige_antraege","state:warueck","state:erinner","state:dokumentregister","state:dokumentregister_ze',
+  'POST /rest/v1/rpc/kv_tabellen_lesen_versioniert {"p_keys":["state:antraege","state:fuelreq"],"p_versionen":[33,null]}'
+]
