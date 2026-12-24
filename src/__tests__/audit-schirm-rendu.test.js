@@ -545,6 +545,7 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
   "koordination/HauptZahl",   // MA-3 23.12. : ohne Inhalt nichts ; sie setzt nur eine Zahl aus einer gelesenen Quelle
   "lohn/ZuVielAbgezogenTeil", "verwaltung/UrlaubProrataPruefen", "verwaltung/UrlaubZuViel",   // A6 24.12. : clés lohn:abzug_erstattung_1224 et urlaub:prorata_fiche_1224 éteintes, ou personne à voir → null ; peints nourris : verwaltung/__tests__/urlaub-zu-viel-1224, lohn/__tests__/paie-1224-zu-viel-knopf et verwaltung/__tests__/urlaub-prorata-fiche-1224
   "lohn/LohnSperreBand",   // A5 24.12. : ohne gefallene Lesung kein Band ; gemalt in lohn/__tests__
+  "statistik/KostenFehlenLage", "statistik/KostenFehlenZeile", "material/VerlustLohnabzug", // 24.12. : Schalter aus, anderes Profil oder nichts offen → nichts ; ihre Ansichten sind in den eigenen Versuchen gemalt
   "statistik/FehltInKosten",   // 24.12. : nichts fehlt und kein Satz → kein Wort ; gemalt in statistik/__tests__/fehlt-in-kosten-1224
   "statistik/Ohne",   // 24.12. : alles gelesen → kein Vermerk ; gemalt in statistik/__tests__/quellen-gelesen-1224
   "statistik/InfoLage",   // A6 23.12. : ohne Lesart keine Karte, die bisherigen Kacheln bleiben

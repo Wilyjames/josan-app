@@ -42,9 +42,13 @@
 // ============================================================
 import { geldLinie } from "../../lib/lohn.js";
 import { namensSchluessel } from "../../lib/format.js"; import { berlinTag } from "../../lib/dates.js"; import { lohnZeileSchluessel } from "./lohnGruppeMaId.js";   /* lohn:gruppe_maid_1122 (T3) */
-import { bereitsAusgezahltAus } from "../abschluss/logic.js";
+import { bereitsAusgezahltAus } from "../abschluss/logic.js"; import { schalterAn } from "../../lib/schalterKarte.js";
 
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
+/** 24.12.2026 (Z4, Abnahme Jahreswechsel) — das VMA steht nicht im Brutto, der Folgemonat glich es darum nie aus : ein Nachtrag hebt eine Schicht von 7,5 auf 8 h,
+ *  der Tag bekommt 8 € VMA, und niemand zahlte sie. AN : der Unterschied zum VMA der Photo kommt im Folgemonat in dieselbe VMA-Zeile (1005, steuerfrei, nie im Brutto). */
+export const NACHTRAG_VMA_SCHALTER = "lohn:nachtrag_vma_1224";
+const vmaAn = () => { try { return schalterAn(NACHTRAG_VMA_SCHALTER) === true; } catch { return false; } };
 const zahl = (x) => (x == null || x === "" || !Number.isFinite(+x) ? null : +x);
 
 /** Wurde der Monat (Eintrag aus state:monatsabschluss) nach einem Abschluss wieder geöffnet ? */
@@ -135,7 +139,7 @@ export function lohnAusgleich({ monat, abschluss, res, sd = null } = {}) {   // 
   const nachtrag = nurNachtrag(abschluss); if (nachtrag && !res.rows.length) return null;   // D1b : ein Monat ohne eine Zeile ist nicht geladen, nicht « alles zurück »
   const stand = bereitsAusgezahltStand(abschluss);
   const jm = stand.jeMitarbeiter || [];
-  const jeMa = new Map();
+  const jeMa = new Map(), vmaMit = vmaAn() && (res.rundung || "none") === "none";   // gerundete Auszahlung : das VMA einer alten Photo ist daraus nicht lesbar
   const genutzt = new Set();
   const findePhoto = (A) => {
     let i = A.maId ? jm.findIndex((j, k) => !genutzt.has(k) && j.maId && String(j.maId) === String(A.maId)) : -1;
@@ -153,25 +157,27 @@ export function lohnAusgleich({ monat, abschluss, res, sd = null } = {}) {   // 
     const rDamals = j ? Math.max(0, zahl(j.azkEinbehalten) || 0) : 0, hDamals = j ? Math.max(0, zahl(j.azkEinbehaltenStunden) || 0) : 0;
     const azkEuro = j && !unbekannt ? geldLinie(Math.max(0, rJetzt - rDamals)) : 0;
     const azkStunden = azkEuro ? R2(Math.max(0, hJetzt - hDamals)) : 0;
-    return { name, maId: maId || null, monat, bereitsAusgezahlt: j && !unbekannt ? bereits : (j ? null : 0), neu, ausgleich,
+    const vmaDamals = j ? zahl(j.vma) : 0, vma = vmaMit && !unbekannt && vmaDamals != null ? geldLinie((A ? +A.vma || 0 : 0) - vmaDamals) : 0;   // ohne bekanntes VMA in der Photo : nichts erfunden
+    return { ...(vma ? { vma } : {}), name, maId: maId || null, monat, bereitsAusgezahlt: j && !unbekannt ? bereits : (j ? null : 0), neu, ausgleich,
       azkBereitsAusgezahltStunden: azkStunden, azkBereitsAusgezahltEuro: azkEuro, nachberechnung: geldLinie(ausgleich + azkEuro), offenWeiter, unbekannt };
   };
   const alle = [];   // jede Person, auch ohne Ausgleich (die Tafel : bereits ausgezahlt = Brutto alt für JEDE Zeile)
   for (const A of res.rows) {
     if (!A || !A.name) continue;
     const z = zeile(A.name, A.maId, A, findePhoto(A)); alle.push(z);
-    if (z.ausgleich || z.azkBereitsAusgezahltEuro || z.unbekannt) jeMa.set(lohnZeileSchluessel(sd, A), z);
+    if (z.ausgleich || z.azkBereitsAusgezahltEuro || z.unbekannt || z.vma) jeMa.set(lohnZeileSchluessel(sd, A), z);
   }
   jm.forEach((j, k) => {   // ausgezahlt, heute ohne Zeile (z. B. der Monat hat seine Schichten verloren) : alles zurück
     if (genutzt.has(k) || !j || !j.name) return;
     const z = zeile(j.name, j.maId, null, j); alle.push(z);
-    if (z.ausgleich || z.unbekannt) jeMa.set(lohnZeileSchluessel(sd, j), z);
+    if (z.ausgleich || z.unbekannt || z.vma) jeMa.set(lohnZeileSchluessel(sd, j), z);
   });
   if (nachtrag && !jeMa.size) return null;   // unverändert : nichts zu sagen
   const zs = [...jeMa.values()];
   const summe = { bereitsAusgezahlt: R2(zs.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)), neu: R2(zs.reduce((s, z) => s + z.neu, 0)),
     ausgleich: R2(zs.reduce((s, z) => s + z.ausgleich, 0)), azkBereitsAusgezahltEuro: R2(zs.reduce((s, z) => s + z.azkBereitsAusgezahltEuro, 0)),
     azkBereitsAusgezahltStunden: R2(zs.reduce((s, z) => s + z.azkBereitsAusgezahltStunden, 0)), personen: zs.length };
+  const vmaSumme = R2(zs.reduce((s, z) => s + (z.vma || 0), 0)); if (vmaSumme) summe.vma = vmaSumme;
   const gesamt = { bereitsAusgezahlt: R2(alle.reduce((s, z) => s + (+z.bereitsAusgezahlt || 0), 0)), neu: R2(alle.reduce((s, z) => s + z.neu, 0)),
     ausgleich: summe.ausgleich, personen: alle.length };
   const alteRegel = !!(abschluss.alteRegel || stand.alteRegel);
@@ -199,4 +205,4 @@ export const naechsterMonat = (m) => { const t = /^(\d{4})-(\d{2})$/.exec(String
 /** Die Zeile « Auszahlung » nach einem Nachtrag (24.12.2026, ABNAHME-2) : dasselbe Wort wie beim Brutto, solange es dieselbe Summe ist. Hat sich
  *  auch ein Abzug geändert, ist es eine andere : der Folgemonat gleicht nur das Brutto aus, dann bleibt « Bitte erklären ». */
 export const nachtragGleichtAus = (abschluss, abweichung) => nurNachtrag(abschluss) && !!abweichung && abweichung.differenz != null
-  && Math.abs((+abweichung.differenz || 0) - (+abweichung.auszahlungDifferenz || 0)) < 0.01;
+  && Math.abs((+abweichung.differenz || 0) + (vmaAn() ? +abweichung.vmaDifferenz || 0 : 0) - (+abweichung.auszahlungDifferenz || 0)) < 0.01;

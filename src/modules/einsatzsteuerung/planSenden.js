@@ -1019,7 +1019,7 @@ export async function kopieInWocheSchreiben(tag, namen, am, ohne = null) {
 async function bettenMitteilen({ week, maIds, bett, toast }) {
   if (bett === undefined && karteSchalterAn("zwilling:ziel_drei_plaene_1224") !== true) return;
   let ohne; const wer = akteurDerSitzung();
-  try { ohne = await (bett || (await import("../unterkunft/stilleBetten.js")).stilleMitteilen)({ week, maIds, akteur: (wer && wer.name) || (typeof wer === "string" ? wer : "") }); }
+  try { ohne = await (bett || (await import("../unterkunft/stilleBettenSenden.js")).stilleMitteilen)({ week, maIds, akteur: (wer && wer.name) || (typeof wer === "string" ? wer : "") }); }
   catch (e) { console.warn("[plan] Unterkunft", e); toast(tt("Plan gesendet. Ob eine Unterkunft mitzuteilen ist, konnte nicht gelesen werden."), "warn"); return; }
   if (ohne && ohne.length) toast(`${tt("Plan gesendet, aber die Unterkunft ist noch nicht mitgeteilt")}: ${ohne.join(", ")}`, "warn");
 }
