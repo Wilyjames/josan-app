@@ -67,7 +67,7 @@ describe('la phrase', () => {
 describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () => {
   it('morgen : deux Schichten, la prochaine d’abord, avec la chaîne dans les mots de la ville', async () => {
     const r = await frag('Zeig mir, was morgen gefährlich ist.'), t = text(r)
-    expect(r.saetze[0]).toEqual({ kopf: true, text: 'Morgen, Donnerstag, 24.12.2026: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Nordhalle, 06:00 Uhr, Fahrzeug oder Fahrer fehlt.' })
+    expect(r.saetze[0]).toEqual({ kopf: true, text: 'Morgen, Donnerstag, 24.12.2026: 31 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Nordhalle, 06:00 Uhr.' })
     const k = r.saetze.filter((s) => s.karte).map((s) => s.karte)
     expect(k[0]).toEqual({ name: 'Nordhalle · 06:00–14:00 Uhr', pastille: '16 Std.', zeile: 'Fahrzeug oder Fahrer fehlt.\nDas hängt daran: Fuhrpark: Kein Fahrzeug im Team ist nutzbar oder kein Fahrer darf es fahren · Fahrgemeinschaft: Prüft Fahrer und Mitfahrer.\nDran ist: Fuhrpark.\nKein freies Fahrzeug gefunden.' })
     expect(k[1]).toEqual({ name: 'Musterbau · 07:00–15:00 Uhr', pastille: '15 Std.', zeile: '1 × Sakra nicht besetzt.\nDas hängt daran: Einsatzleitung: Der Plan verlangt 2 × Sakra, belegt ist 1 · LN-Management: Der Leistungsnachweis zeigt nur eine Person · Kraftstoff: Die Tankanfrage der entfernten Person bleibt zu prüfen.\nEs fehlt: Material: 2 von 2 ohne Lagerartikel; Fahrt: niemand eingeteilt.\nDran ist: Einsatzleitung.\nFrist: 24.12.2026, 07:00 Uhr.\nBester Weg: 1 Person springt ein (7,5 Std.).' })
@@ -78,7 +78,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
   it('sans « zeig mir » : la même réponse, la ville ne bouge pas seule', async () => { expect((await frag('Was ist morgen gefährlich?')).zeig).toBe(null) })
   it('heute : ce qui est déjà fini ne compte plus ; la nuit qui commence aujourd’hui compte', async () => {
     const r = await frag('Was ist heute gefährlich?')
-    expect(r.saetze[0].text).toBe('Heute, Mittwoch, 23.12.2026: 37,5 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Musterbau, 07:00 Uhr, 1 × Sakra nicht besetzt.'); expect(text(r)).toMatch(/Beispielheim · 22:00–06:00 Uhr \[22,5 Std\.\]/)
+    expect(r.saetze[0].text).toBe('Heute, Mittwoch, 23.12.2026: 37,5 Std. Arbeit in Gefahr, 2 Schichten. Zuerst: Musterbau, 07:00 Uhr.'); expect(text(r)).toMatch(/Beispielheim · 22:00–06:00 Uhr \[22,5 Std\.\]/)
   })
   it('un jour sans danger : dit, jamais une liste vide ; un jour passé ou hors de la semaine : null', async () => {
     const r = await frag('Was ist am Samstag gefährlich?'); expect(r.saetze[0].text).toBe('Am Samstag, 26.12.2026 ist keine Schicht in Gefahr.'); expect(r.gesten[0].ziel).toEqual({ haus: 'wochenplan' })
@@ -87,7 +87,7 @@ describe('la réponse : le lieu, la chaîne, qui est dran, le meilleur Weg', () 
   it('pas lu : dit, jamais 0 ; cas non lus : « mindestens »', async () => {
     const a = await gefahrAntwort({ art: 'gefahr', tag: MORGEN, roh: 'Was ist morgen gefährlich?' }, { D1: null, D2: null, kern: null }, null, { heute: HEUTE })
     expect(a.saetze[0].text).toMatch(/nicht gelesen/); expect(a.vorschlaege).toEqual([{ text: 'Noch einmal lesen', frage: 'Was ist morgen gefährlich?' }])
-    const r = await frag('Was ist morgen gefährlich?', welt({ D2: null })); expect(r.saetze[0].text).toBe('Morgen, Donnerstag, 24.12.2026: 15 Std. Arbeit mindestens in Gefahr, 1 Schicht. Zuerst: Musterbau, 07:00 Uhr, 1 × Sakra nicht besetzt.'); expect(text(r)).toMatch(/Die Fälle sind gerade nicht gelesen\. Es kann mehr sein\./)
+    const r = await frag('Was ist morgen gefährlich?', welt({ D2: null })); expect(r.saetze[0].text).toBe('Morgen, Donnerstag, 24.12.2026: 15 Std. Arbeit mindestens in Gefahr, 1 Schicht. Zuerst: Musterbau, 07:00 Uhr.'); expect(text(r)).toMatch(/Die Fälle sind gerade nicht gelesen\. Es kann mehr sein\./)
   })
   it('un cas que ce profil ne voit pas : la Schicht se dit, ni la chaîne ni le cas', async () => {
     const r = await frag('Was ist morgen gefährlich?', welt({ k: 'uk' })), t = text(r)

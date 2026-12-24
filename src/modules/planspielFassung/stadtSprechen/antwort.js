@@ -80,7 +80,7 @@ export async function gefahrAntwort(q, b, rechne, { heute }) {
     ? `${wann}: ${zahl(l.length, 'Schicht ist', 'Schichten sind')} in Gefahr. Wie viele Stunden das sind, ist nicht gelesen.`
     : `${wann}: ${std(h)} Arbeit ${ohneFaelle ? 'mindestens ' : ''}in Gefahr, ${zahl(l.length, 'Schicht', 'Schichten')}.`
   return { sprache: 'de', art: 'antwort', saetze: [
-    satz(`${kopf} Zuerst: ${erste.bn}, ${uhr(erste.von)} Uhr, ${erste.grund}.`), ...s,
+    satz(`${kopf} Zuerst: ${erste.bn}, ${uhr(erste.von)} Uhr.`), ...s,
     ...(l.length > zeig.length ? [grenze(`${zahl(l.length - zeig.length, 'weitere Schicht steht', 'weitere Schichten stehen')} im Digitalen Zwilling.`)] : []),
     ...(ohneFaelle ? [grenze('Die Fälle sind gerade nicht gelesen. Es kann mehr sein.')] : []),
     grenze('Gezählt sind die Stunden des ganzen Teams: Fehlt einer, kann das Team nicht arbeiten.'), grenze(NUR_GERECHNET),

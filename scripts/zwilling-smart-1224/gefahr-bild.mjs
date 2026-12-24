@@ -12,7 +12,7 @@ for (const [breite, dunkel] of [[1440, false], [390, false], [1440, true], [390,
   await s.geh("/assistent"); await s.ruhig(15000, 900);
   const feld = s.page.locator('[data-anker="assistent.feld"] textarea, [data-anker="assistent.feld"] input:not([type="checkbox"]):not([type="search"])').first();
   await feld.fill(SATZ); await feld.press("Enter");
-  await s.page.waitForFunction(() => { const e = [...document.querySelectorAll(".ja-antwort")].pop(); return e && !/Ich schaue in den Zwilling/.test(e.innerText) && e.innerText.trim().length > 20; }, null, { timeout: 90000 }).catch(() => {});
+  await s.page.waitForFunction(() => { const e = [...document.querySelectorAll(".ja-antwort")].pop(); return e && !/Ich schaue in den Zwilling|noch nicht gelesen|Fälle sind gerade nicht gelesen/.test(e.innerText) && e.innerText.trim().length > 20; }, null, { timeout: 90000 }).catch(() => {});
   await s.ruhig(4000, 600);
   const t = await s.page.locator(".ja-antwort").last().innerText().catch(() => "(keine Antwort)");
   console.log(`>> ${breite}${dunkel ? " dunkel" : ""}${AUS ? " AUS" : ""}:`, t.replace(/\s+/g, " ").slice(0, 900));
