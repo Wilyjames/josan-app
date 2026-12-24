@@ -15,7 +15,7 @@ import { lauf, segmentText } from "./echt.js";
 import { ereignisseAusVerdikten, ereignisDef } from "../propagation/ereignisse.js";
 import { dossiersBilden } from "../propagation/dossier.js";
 import { signaleBilden } from "../propagation/benachrichtigung.js";
-import { ZUSTAND_WORT } from "./marken.js"; import { ortKurz, eskalationenBuendeln } from "./signaleWorte1224.js"; import { DROLE_LABEL } from "../../../lib/roles.js";   // R4
+import { ZUSTAND_WORT } from "./marken.js"; import { ortKurz, eskalationenBuendeln } from "./signaleWorte1224.js"; import { DROLE_LABEL } from "../../../lib/profilWort.js";   // R4
 import { auditTerrainAn, ereignisseAusFakten } from "../propagation/audit1218.js"; import { andereVerdikte } from "../propagation/audit1219.js";   // AUDIT 18.12 (A3) : clé AUS = rien ajouté
 import { berlinMinuten } from "../kern/zeit.js"; import { audit12An, ereignisseRejeu, signaleNachAudit12, abschlussStand, abschlussLnAn, lnDossier, lnAbschluss, dossierAkteAn, akteZeilen, abschlussNachweisAn, nachweisDossier, nachweisAbschluss } from "../propagation/audit12.js"; import { v2SignalDoppelAn, schichtFaktenAngleichen } from "./signalDoppel1220.js"; import { zeilenBuendeln } from "./signaleZusatz1220.js"; import { zyklusAn, markenAusSpuren } from "../propagation/zyklus.js"; import { readFromKarte } from "../../../lib/schalterKarte.js"; import { ersteSchichtAn, aufnahmeDossier, ersteSchichtBedingungen } from "../personal/ersteSchicht.js"; import { baustelleAbschlussAn, baustellenendeDossier, baustelleAbschluss } from "../gedaechtnis/baustelleAbschluss.js"; const karteLesen = () => { try { return readFromKarte(); } catch { return {}; } };   // BESOIN I120 (01) : clés concept:v2_audit_12_1219, concept:v2_signal_zyklus_1219 AUS = rien ne change
 

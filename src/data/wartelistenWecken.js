@@ -13,6 +13,7 @@ export const LISTEN = [
   ["josan:fuhrpark:schaden:warten:", () => import("../modules/fuhrpark/schadenWarten.js")],
   ["josan:chat:kanal:warten:", () => import("../modules/chat/kanalWarten.js")],
   ["josan:chat:reaktion:warten:", () => import("../modules/chat/reaktionWarten.js")],
+  ["josan:chat:eingang:warten:", () => import("../modules/chat/eingangWarten.js")],   // MA-3 24.12 : l'avis d'arrivée d'une demande faite sans réseau
   ["josan:profil:warten:", () => import("../modules/ma-profil/profilWarten.js")],
   ["josan:arbeitsunfall:warten:", () => import("../modules/arbeitsunfall/repository.js")],
   // MA-2 (23.12) : le Bautagebuch n'était renvoyé que si sa Schicht était rouverte dans le Plan. Sa liste vide s'écrit « [] » : rien à charger.

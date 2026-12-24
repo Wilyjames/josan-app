@@ -20,8 +20,19 @@
 const WIE_POSTGREST = { parsers: { 1082: (w) => w } };
 
 const ident = (s) => {
+  const j = /^([A-Za-z_][A-Za-z0-9_]*)->>([A-Za-z_][A-Za-z0-9_]*)$/.exec(s); if (j) return '"' + j[1] + '"->>\'' + j[2] + "'";   // « daten->>zurueck_grund », comme PostgREST
   if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(s)) throw new Error("Bezeichner: " + s);
   return '"' + s + '"';
+};
+/** Eine Spalte im Filter oder in der Reihenfolge, auch mit JSON-Pfad wie bei PostgREST : „daten->>grund“, „daten->a->>b“. */
+const spalte = (s) => {
+  const [kopf, ...weg] = s.split(/(->>|->)/);
+  let aus = ident(kopf);
+  for (let i = 0; i < weg.length; i += 2) {
+    if (!/^[A-Za-z0-9_]+$/.test(weg[i + 1])) throw new Error("JSON-Pfad: " + s);
+    aus += /^[0-9]+$/.test(weg[i + 1]) ? weg[i] + weg[i + 1] : `${weg[i]}'${weg[i + 1]}'`;
+  }
+  return weg.length ? `(${aus})` : aus;
 };
 const json = (v) => JSON.stringify(v, (_k, x) => (typeof x === "bigint" ? Number(x) : x));
 
@@ -60,7 +71,7 @@ function filterSql(params, werte, praefix = "") {
     if (v.startsWith("not.")) { nicht = true; v = v.slice(4); }
     const p = v.indexOf(".");
     const op = v.slice(0, p); const rest = v.slice(p + 1);
-    const col = praefix + ident(k);
+    const col = praefix && /->/.test(k) ? spalte(k).replace("(", "(" + praefix) : praefix + spalte(k);
     let s;
     if (op === "in") { werte.push(inListe(rest)); s = `${col}::text = any($${werte.length}::text[])`; }
     else if (op === "is") { s = `${col} is ${rest === "null" ? "null" : rest === "true" ? "true" : rest === "false" ? "false" : "null"}`; }
@@ -101,7 +112,7 @@ function orderSql(o) {
   if (!o) return "";
   return " order by " + o.split(",").map((t) => {
     const [c, ...mods] = t.split(".");
-    return ident(c) + (mods.includes("desc") ? " desc" : " asc") + (mods.includes("nullslast") ? " nulls last" : mods.includes("nullsfirst") ? " nulls first" : "");
+    return spalte(c) + (mods.includes("desc") ? " desc" : " asc") + (mods.includes("nullslast") ? " nulls last" : mods.includes("nullsfirst") ? " nulls first" : "");
   }).join(", ");
 }
 

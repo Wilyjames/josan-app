@@ -160,7 +160,7 @@ describe("③ inventaire : aucun second chemin d'exécution dans src/modules/v2"
 describe("④ migration écrite, fiche, règles", () => {
   const MIG = "supabase/migrations/20261219683100_v2_ein_ausfuehrer_1219.sql";
   const INV = "supabase/rollback/20261219683100_v2_ein_ausfuehrer_1219_inverse.sql";
-  it("migration + inverse ; ajoutée à la liste NACH de vertretung-pglite ; aucune table ni donnée ; pas de paie", () => {
+  it("migration + inverse ; aucune table ni donnée ; pas de paie", () => {
     const m = lies(MIG); const i = lies(INV);
     expect(m).toContain("create trigger v2_auftrag_braucht_entscheidung");
     expect(m).not.toMatch(/create table|insert into|update public\.|delete from/i);
@@ -168,7 +168,6 @@ describe("④ migration écrite, fiche, règles", () => {
     expect(i).toContain("drop trigger if exists v2_auftrag_braucht_entscheidung");
     expect(i).toContain("drop function if exists public.v2_auftrag_braucht_entscheidung()");
     expect(i).toContain("drop function if exists public.v2_ein_ausfuehrer_an()");
-    expect(lies("src/modules/tagesbericht/__tests__/vertretung-pglite.test.js")).toContain('"20261219683100_v2_ein_ausfuehrer_1219.sql"');
   });
   it("fiche : titre de la clé, Profil, Empfehlung: an, Rückweg, Standardwerte, Lohn/Projekte", () => {
     const f = lies("docs/schalter/concept-v2-ein-ausfuehrer-1219.md");

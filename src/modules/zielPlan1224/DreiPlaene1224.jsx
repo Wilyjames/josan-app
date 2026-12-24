@@ -1,0 +1,195 @@
+// ============================================================
+//  ZIEL → PLAN · zielPlan1224/DreiPlaene1224.jsx (ZWILLING-SMART-4, 24.12.2026) — T4 : la page calme « Ein Ziel, drei Pläne ».
+//  Clé zwilling:ziel_drei_plaene_1224 (AUS : rend null, rien n'est calculé). Direction : prets/ZWILLING-RUHE-1224.md —
+//  le but en une ligne, A, B, C côte à côte (l'un sous l'autre au téléphone), un chiffre fort par plan, le reste replié,
+//  un seul bouton plein. Le calcul (dreiPlaene.js) se fait après l'affichage, un plan par tour : rien ne fige l'écran.
+//  Les noms viennent de la liste des Mitarbeiter déjà chargée par l'app (`stand.sd`) ; le calcul lui-même n'en porte aucun.
+//  Les montants : la ligne « Kosten » n'existe que pour qui a le droit de les voir. Rien n'est écrit ici : « übernehmen »
+//  remet le plan choisi à `onUebernehmen` (la carte « Ja » de Wily, lot 3) ; sans cette porte, le bouton n'existe pas.
+//  Tailles en rem (1px pour les traits seulement), aucune liste déroulante.
+// ============================================================
+import { useEffect, useMemo, useState } from "react";
+import { tt } from "../../i18n.js";
+import { V2Stil } from "../v2/ansicht/Teile.jsx";
+import { dreiPlaeneAn, dreiPlaeneSchritte } from "./dreiPlaene.js";
+import { plusTage, isoWoche } from "../v2/kern/index.js";
+
+const TAG_KURZ = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+import { ZP_CSS, namenAus, nachweisText, andereAls } from "./dreiPlaeneSicht.js";
+import { auftragAus, ZP_TUER } from "./uebernehmen.js";
+
+const txt = (v) => (v == null ? "" : String(v)).trim();
+
+function Plan({ p, a, namen, gewaehlt, onWahl }) {
+  const anders = andereAls(p, a);
+  const eigene = p.tage.flatMap((t) => (t.besetzt ? t.personen.filter((x) => !x.extern) : [])), alleOffen = eigene.length > 0 && eigene.every((x) => x.nachweis !== "gueltig");   // alle offen : das sagt schon die Zeile « Nachweise », nicht noch einmal je Person
+  return (
+    <article className="zp-plan" data-plan={p.buchstabe} data-art={p.art} data-gewaehlt={gewaehlt ? "" : undefined} aria-label={`${tt("Plan")} ${p.buchstabe}: ${tt(p.titel)}`}>
+      <header><span className="zp-buchstabe" aria-hidden="true">{p.buchstabe}</span><span className="zp-titel"><b>{tt(p.titel)}</b><small>{tt(p.bevorzugt)}</small></span></header>
+      <p className="zp-zahl"><b data-plan-stunden="">{p.stunden}</b>{tt("besetzt")} · {p.schichten} {tt("von")} {p.schichtenGefragt} {tt("Schichten mit ganzem Team")}</p>
+      <dl className="zp-zeilen">
+        <div><dt>{tt("Personen")}</dt><dd>{p.personen} {tt("eigene")}{p.externPosten ? ` · ${p.externPosten} ${tt("Posten extern")}` : ""}{anders ? ` · ${anders} ${tt("andere als A")}` : ""}</dd></div>
+        <div><dt>{tt("Nachweise")}</dt><dd data-zustand={p.nachweisOffen ? "zu_bestaetigen" : "bereit"}>{nachweisText(p, tt)}</dd></div>
+        {p.mittel.every((m) => !m.gelesen) ? <div data-mittel="alle"><dt>{p.mittel.map((m) => tt(m.name)).join(", ")}</dt><dd>{tt("nicht gelesen")}</dd></div>
+          : p.mittel.map((m) => <div key={m.art} data-mittel={m.art}><dt>{tt(m.name)}</dt><dd data-zustand={m.zustand || undefined}>{tt(m.text.slice(m.name.length + 2))}</dd></div>)}
+        {p.betraegeVerborgen ? null : <div data-kosten=""><dt>{tt("Kosten")}</dt><dd>{tt(p.kosten || "nicht gemessen")}</dd></div>}
+      </dl>
+      <details data-plan-tage="">
+        <summary>{tt("Wer an welchem Tag")}</summary>
+        {p.tage.map((t) => (
+          <div key={t.tag} className="zp-tag" data-tag={t.tag}>
+            <span>{tt(t.name).slice(0, 2)} {t.datum.slice(0, 6)}</span>
+            <span className="zp-leute">{t.besetzt ? t.personen.map((x, i) => (
+              <span key={`${x.id || "x"}${i}`} data-extern={x.extern ? "" : undefined}>
+                <span>{x.extern ? tt("Externe Verstärkung") : namen.get(x.id) || tt("eine Person")} <small>{x.rolle}</small></span>
+                <small>{x.ruheDavor != null ? `${tt("Ruhe")} ${x.ruheText.split(": ")[1]}` : ""}{!x.extern && !alleOffen && x.nachweis !== "gueltig" ? <span data-offen="">{x.ruheDavor != null ? " · " : ""}{tt("Nachweis offen")}</span> : null}</small>
+              </span>
+            )) : <span data-offen="">{tt("kein ganzes Team")}</span>}</span>
+          </div>
+        ))}
+      </details>
+      <button type="button" className="v2e-knopf" data-klein="" aria-pressed={gewaehlt} data-plan-wahl={p.buchstabe} onClick={() => onWahl(p.buchstabe)}>{gewaehlt ? `${tt("Plan")} ${p.buchstabe} ${tt("gewählt")}` : `${tt("Plan")} ${p.buchstabe} ${tt("wählen")}`}</button>
+    </article>
+  );
+}
+
+/** Le but, modifiable : chantier, semaine, jours, équipe. Seulement des boutons et un champ de texte. */
+function ZielWahl({ r, setZiel, heute }) {
+  const k = r.ziel, montag = k.woche.montag, zahl = (f) => (k.team.find((p) => p.funktion === f) || { anzahl: 0 }).anzahl;
+  const posten = (f, d) => setZiel((z) => ({ ...z, anzahl: undefined, posten: k.funktionen.map((x) => ({ funktion: x, anzahl: Math.max(0, zahl(x) + (x === f ? d : 0)) })) }));
+  const da = new Set(k.tage.map((t) => t.index));
+  const tag = (d) => setZiel((z) => { const s = new Set(da); if (s.has(d)) s.delete(d); else s.add(d); return { ...z, tage: [...s].sort((a, b) => a - b) }; });
+  const woche = (n) => setZiel((z) => ({ ...z, kw: undefined, jahr: undefined, montag: plusTage(montag, 7 * n) }));
+  const [name, setName] = useState(k.baustelle);
+  return (
+    <div className="zp-ziel" data-ziel-wahl="">
+      <label>{tt("Baustelle")}<input type="text" value={name} data-ziel-baustelle="" onChange={(e) => setName(e.target.value)} onBlur={() => { if (txt(name) && txt(name) !== k.baustelle) setZiel((z) => ({ ...z, baustelle: txt(name) })); }} /></label>
+      <div className="zp-gruppe"><span>{tt("Woche")}</span><b>{k.woche.text}</b>
+        <span className="v2e-wahl"><button type="button" data-ziel-woche="-" disabled={montag <= isoWoche(heute).montag} onClick={() => woche(-1)}>{tt("eine Woche früher")}</button><button type="button" data-ziel-woche="+" onClick={() => woche(1)}>{tt("eine Woche später")}</button></span></div>
+      <div className="zp-gruppe"><span>{tt("Tage")}</span><span className="v2e-wahl" role="group" aria-label={tt("Tage")}>{TAG_KURZ.map((n, d) => <button key={n} type="button" aria-pressed={da.has(d)} data-ziel-tag={d} onClick={() => tag(d)}>{tt(n)}</button>)}</span></div>
+      {k.funktionen.map((f) => (
+        <div key={f} className="zp-gruppe" role="group" aria-label={`${tt("Funktion")} ${f}`} data-ziel-funktion={f}><span><b>{zahl(f)}</b> × {f}</span>
+          <span className="v2e-wahl"><button type="button" disabled={zahl(f) < 1} onClick={() => posten(f, -1)}>{tt("eine weniger")}</button><button type="button" onClick={() => posten(f, 1)}>{tt("eine mehr")}</button></span></div>
+      ))}
+      {k.annahmen.map((a) => <p key={a.feld} className="v2e-leise" data-annahme={a.feld}>{tt(a.text)}</p>)}
+    </div>
+  );
+}
+
+function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tueren, wer }) {
+  const [ziel, setZiel] = useState(() => ({ baustelle: "Neue Baustelle", ...(zielVon || {}) }));
+  //  le résultat et le choix ne valent que pour le but qui les a produits : un but changé les efface sans attendre
+  const marke = useMemo(() => ({}), [stand, heute, ziel, rolle]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const [erg, setErg] = useState({ marke: null, r: null });
+  const [gew, setGew] = useState({ marke: null, b: null });
+  const r = erg.marke === marke ? erg.r : null, wahl = gew.marke === marke ? gew.b : null;
+  const setWahl = (f) => setGew((g) => ({ marke, b: f(g.marke === marke ? g.b : null) }));
+  const namen = useMemo(() => namenAus(stand && stand.sd), [stand]);
+  //  le oui et le retour : `vor` = ce qui sera écrit, montré avant le oui ; `getan` = ce qui a été écrit (il survit à la relecture du plan)
+  const [vorS, setVor] = useState({ marke: null, a: null });
+  const [getan, setGetan] = useState(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [fehler, setFehler] = useState("");
+  const vor = vorS.marke === marke ? vorS.a : null, eingetragen = !!getan && getan.status === "eingetragen";
+  const ja = async () => {
+    if (!vor || !vor.ok || laeuft) return; setLaeuft(true); setFehler("");
+    let x; try { x = await tueren[ZP_TUER.NEHMEN]({ ...vor.args, von: wer }); } catch { x = { ok: false, refus: { text: "Der Plan wurde nicht gespeichert." } }; }
+    setLaeuft(false);
+    if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Der Plan wurde nicht gespeichert."); return; }
+    setGetan({ status: "eingetragen", args: vor.args, zeilen: vor.zeilen, ergebnis: x });
+  };
+  const zurueck = async () => {
+    if (!getan || laeuft) return; setLaeuft(true); setFehler("");
+    let x; try { x = await tueren[ZP_TUER.ZURUECK]({ weekTag: getan.args.weekTag, baustelle: getan.args.baustelle, ergebnis: getan.ergebnis, von: wer }); } catch { x = { ok: false, refus: { text: "Es wurde nichts zurückgenommen." } }; }
+    setLaeuft(false);
+    if (!x || x.ok === false) { setFehler((x && x.refus && x.refus.text) || "Es wurde nichts zurückgenommen."); return; }
+    setGetan({ ...getan, status: "zurueck" });
+  };
+  //  un plan par tour : le premier affichage n'attend pas la recherche, et un but changé arrête le calcul d'avant
+  useEffect(() => {
+    if (eingetragen) return undefined;   // le plan est pris : rien à recalculer tant qu'il n'est pas repris
+    let lebt = true, uhr = null;
+    const g = dreiPlaeneSchritte(stand, { heute, ziel, rolle });
+    const schritt = () => { if (!lebt) return; let x; try { x = g.next(); } catch { x = { done: true }; } if (x.done) return; setErg({ marke, r: x.value }); if (!x.value.fertig) uhr = setTimeout(schritt, 0); };
+    uhr = setTimeout(schritt, 0);
+    return () => { lebt = false; if (uhr) clearTimeout(uhr); };
+  }, [stand, heute, ziel, rolle, marke, eingetragen]);
+
+  const k = r && r.ziel, plaene = (r && r.plaene) || [], gewaehlt = plaene.find((p) => p.buchstabe === wahl) || null;
+  const titel = k ? `${k.baustelle} · KW ${k.woche.kw} · ${k.personenJeSchicht} ${tt(k.personenJeSchicht === 1 ? "Person je Schicht" : "Personen je Schicht")}` : txt(ziel.baustelle);
+  return (
+    <section className="v2e zp" data-anker="v2.ziel.drei_plaene" data-drei-plaene="" aria-label={tt("Ein Ziel, drei Pläne")}>
+      <V2Stil /><style>{ZP_CSS}</style>
+      <div className="v2e-karte" aria-busy={!r || !r.fertig}>
+        <p className="v2e-ueber">{tt("Ein Ziel · drei Pläne · echter Plan")}</p>
+        <div className="zp-kopf"><h3 data-ziel-titel="">{titel}</h3>{k ? <span className="v2e-leise">{k.woche.text.split(" (")[1].replace(")", "")} · {k.tage.map((t) => tt(TAG_KURZ[t.index])).join(", ")} · {k.schicht.text}</span> : null}</div>
+        {getan ? (
+          <div className="zp-getan" data-getan={getan.status} role="status">
+            <p className="v2e-satz">{getan.status === "eingetragen" ? `${tt("Eingetragen")}: ${getan.args.baustelle}, ${tt("Plan")} ${getan.args.plan}.` : `${tt("Zurückgenommen")}: ${getan.args.baustelle} ${tt("steht nicht mehr im Wochenplan.")}`}</p>
+            {getan.status === "eingetragen" ? <dl className="zp-zeilen">{getan.zeilen.map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+            {getan.status === "eingetragen" && getan.ergebnis.hinweis ? <p className="v2e-leise">{tt(getan.ergebnis.hinweis)}</p> : null}
+            {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
+            <div className="zp-fuss">
+              <p>{getan.status === "eingetragen" ? tt("Die Personen erfahren es erst mit „Plan senden“.") : tt("Der Wochenplan ist wieder wie vorher.")}</p>
+              {getan.status === "eingetragen" ? <button type="button" className="v2e-knopf" data-zurueck="" disabled={laeuft} onClick={zurueck}>{laeuft ? tt("Wird zurückgenommen …") : tt("Rückgängig")}</button>
+                : <button type="button" className="v2e-knopf" data-neu-rechnen="" onClick={() => { setGetan(null); setFehler(""); }}>{tt("Neu rechnen")}</button>}
+            </div>
+          </div>
+        ) : !r ? <p className="v2e-satz" data-rechnet="">{tt("Der Zwilling rechnet drei Pläne …")}</p>
+          : !r.gelesen ? (
+            <div className="zp-fuss" data-nicht-geladen=""><p>{r.woche ? `${tt("Der Wochenplan der")} ${r.woche.text} ${tt("ist noch nicht geladen.")}` : tt("Der Wochenplan ist noch nicht geladen.")}</p>
+              {onWocheLaden && r.fehlt ? <button type="button" className="v2e-knopf" data-haupt="" data-woche-laden="" onClick={() => onWocheLaden(r.fehlt[0])}>{tt("Woche laden")}</button> : null}</div>
+          ) : (
+            <>
+              {r.satz ? <p className="v2e-satz" data-ziel-satz="">{tt(r.satz)}</p> : null}
+              {plaene.length || !r.fertig ? (
+                <div className="zp-drei" data-plaene={plaene.length}>
+                  {plaene.map((p) => <Plan key={p.buchstabe} p={p} a={plaene[0]} namen={namen} gewaehlt={wahl === p.buchstabe} onWahl={(b) => setWahl((w) => (w === b ? null : b))} />)}
+                  {!r.fertig ? <div className="zp-wartet" data-wartet="" role="status">{`${tt("Plan")} ${["A", "B", "C"][plaene.length]} ${tt("wird gerechnet …")}`}</div> : null}
+                </div>
+              ) : null}
+              {gewaehlt && vor ? (
+                <div className="zp-vor" data-vor="" role="group" aria-label={tt("Vor dem Eintragen")}>
+                  <p><b>{vor.ok ? tt(vor.text) : tt(vor.halt)}</b></p>
+                  {vor.ok ? <dl className="zp-zeilen">{vor.zeilen.map(([a, b]) => <div key={a}><dt>{tt(a)}</dt><dd>{b}</dd></div>)}</dl> : null}
+                  {vor.ok ? vor.offen.map((o) => <p key={o} className="v2e-leise" data-offen-hinweis="">{tt(o)}</p>) : null}
+                  {fehler ? <p className="zp-fehler" role="alert" data-fehler="">{tt(fehler)}</p> : null}
+                  <div className="zp-fuss"><p>{vor.ok ? tt("Es wird erst mit deinem Ja eingetragen.") : ""}</p>
+                    <span className="zp-knoepfe"><button type="button" className="v2e-knopf" data-nein="" disabled={laeuft} onClick={() => { setVor({ marke, a: null }); setFehler(""); }}>{tt("Abbrechen")}</button>
+                      {vor.ok ? <button type="button" className="v2e-knopf" data-haupt="" data-ja="" disabled={laeuft} onClick={ja}>{laeuft ? tt("Wird eingetragen …") : tt("Ja, eintragen")}</button> : null}</span></div>
+                </div>
+              ) : gewaehlt ? (
+                <div className="zp-fuss" data-gewaehlt-fuss="">
+                  <p><b>{`${tt("Plan")} ${gewaehlt.buchstabe} · ${tt(gewaehlt.titel)}`}</b>: {tt(gewaehlt.satz)}</p>
+                  {tueren ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => { setFehler(""); setVor({ marke, a: auftragAus(gewaehlt, r, stand) }); }}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button>
+                    : onUebernehmen ? <button type="button" className="v2e-knopf" data-haupt="" data-plan-uebernehmen={gewaehlt.buchstabe} onClick={() => onUebernehmen(gewaehlt, r)}>{`${tt("Plan")} ${gewaehlt.buchstabe} ${tt("übernehmen")}`}</button> : null}
+                </div>
+              ) : null}
+              {k ? <details data-ziel-aendern=""><summary>{tt("Ziel ändern")}</summary><ZielWahl r={r} setZiel={setZiel} heute={heute} /></details> : null}
+              {r.nacht || (r.hinweise && r.hinweise.length) || r.grenzen ? (
+                <details data-ziel-mehr=""><summary>{tt("Wie gerechnet wurde")}</summary>
+                  {r.nacht ? <p className="v2e-leise">{tt(r.nacht.text)}</p> : null}
+                  {(r.hinweise || []).map((h) => <p key={h} className="v2e-leise">{tt(h)}</p>)}
+                  {(r.grenzen || []).map((g) => <p key={g} className="v2e-leise">{tt(g)}</p>)}
+                  {r.quellenFehlen && r.quellenFehlen.length ? <p className="v2e-leise" data-fehlt="">{tt("nicht gelesen")}: {r.quellenFehlen.map((q) => tt(q)).join(", ")}</p> : null}
+                </details>
+              ) : null}
+            </>
+          )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * La carte. Clé AUS : null (aucun crochet n'est appelé, rien n'est calculé).
+ * @param ziel           le but de départ { baustelle, anzahl, kw … } (Wily le remplit depuis la phrase)
+ * @param tueren         les deux portes de uebernehmen.js (`zielPlanTueren()`) : la carte demande elle-même le « Ja », écrit, puis offre « Rückgängig » ;
+ *                       l'hôte ne les donne qu'à qui a le droit d'écrire le plan. Absent : `onUebernehmen`.
+ * @param onUebernehmen  (plan, ergebnis) → la carte « Ja » de Wily ; les deux absents : pas de bouton
+ * @param onWocheLaden   (montag) → faire charger la semaine du but ; absent : pas de bouton
+ */
+export function DreiPlaene({ stand, heute, rolle = null, ziel = null, onUebernehmen = null, onWocheLaden = null, tueren = null, wer = "", an = dreiPlaeneAn }) {
+  if (!an()) return null;
+  return <Karte stand={stand} heute={heute} rolle={rolle} zielVon={ziel} onUebernehmen={onUebernehmen} onWocheLaden={onWocheLaden} tueren={tueren} wer={wer} />;
+}

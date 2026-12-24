@@ -99,7 +99,8 @@ describe("② WirtschaftCockpit.jsx — les euros et les marges du pilotage sont
     const i = html.indexOf('data-baustelle="Baustelle Probe"');
     expect(i, "la ligne de la Baustelle est rendue").toBeGreaterThan(-1);
     const euros = html.match(/-?[\d.]+,\d{2}\s?€/g) || [];
-    expect(euros).toEqual(["300,00 €", "1.200,00 €", "2.412,75 €", "-1.212,75 €", "300,00 €", "9.000,00 €", "7.350,50 €", "1.649,50 €"]);
+    expect(euros).toEqual(["300,00 €", "1.200,00 €", "2.412,75 €", "-1.212,75 €", "300,00 €", "9.000,00 €", "7.350,50 €", "1.649,50 €",
+      "9.763,25 €", "436,75 €"]);   // 24.12.2026, Gegenprobe E1 : die Anschluss-Zeile unter der Tabelle (Kosten und Ergebnis der Baustellen zusammen) ; die Zahlen der Zeilen davor sind unverändert
     expect((html.match(/-?\d+,\d+ ?%/g) || [])).toEqual(["-101,1 %", "-101,1 %", "18,3 %"]);
   });
 });

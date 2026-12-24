@@ -120,3 +120,18 @@ it("ABNAHME-2 : wer einen Vorschuss nicht entscheidet, hört, wer es tut : Lohnb
   for (const id of ["vorschuss-ja", "vorschuss-nein"]) { const g = LOHN5_GESTEN.find((x) => x.id === id); for (const d of ["projektmanager", "statistiker", "teamleiter", "einsatzleiter"]) expect(werMacht(g, d).sort(), `${id} ${d}`).toEqual(["chefin", "lohn"]); }
   for (const d of ["projektmanager", "statistiker", "teamleiter"]) { const b = bueroBefehl("Genehmige den Vorschuss von Max Muster", { welt: WELT, kontext: { ...L, drole: d }, jetzt: JETZT }); expect(b && b.buero && b.buero.fremd, d).toBe(true); }
 });
+
+it("« Gib alle Löhne im November frei » und « Schick allen ihre Lohnabrechnung » sind keine Nachricht an ein Team (kolonneSatz1224.js)", async () => {
+  const { anAlle } = await import("../../lib/assistent/kolonneSatz1224.js");
+  for (const s of ["Gib alle Löhne im November frei", "gib alle löhne im november frei", "Schick allen ihre Lohnabrechnung", "Sende alle Lohnabrechnungen", "Schick alle Rechnungen raus"]) expect(anAlle(s), s).toBe(false);
+  for (const s of ["Sag allen Bescheid", "Sag allen in Hanau, dass wir später kommen", "Informiere alle Kollegen", "Schreib dem Team"]) expect(anAlle(s), s).toBe(true);
+});
+it("ein Auftrag der Lohnbuchhaltung mit Grund wird nicht als fehlendes Werkzeug gelesen", async () => {
+  const { unterwegs } = await import("../../modules/assistent/unterwegs.js"); const { istLohnOrdre } = await import("../../modules/assistent/voll1224/geldLohnA5.js");
+  expect(istLohnOrdre("Zieh Max Muster im November 50 Euro ab: Werkzeug verloren")).toBe(true);
+  expect(unterwegs("Zieh Max Muster im November 50 Euro ab: Werkzeug verloren", { welt: { data: { stammdaten: { mitarbeiter: [{ id: "m1", name: "Max Muster" }] }, weeks: [] } }, kontext: { drole: "lohn", person: { name: "Lo Lohn" } }, faden: [] })).toBeNull();
+});
+it("nach einem ausgeführten Auftrag liest die nächste Frage neu, nicht die Lesung von vor einer Minute", async () => {
+  const { fragenVorrat } = await import("../../modules/assistent/wissen/fragenLaden.js"); let n = 0; const v = fragenVorrat({ quellen: { antraege: async () => ++n }, pause: 0 }); const l = [{ name: "antraege", schluessel: "antraege", marke: "m" }];
+  await v.holen(l, {}, null); expect(v.welt.antraege.wert).toBe(1); await v.holen(l, {}, null); expect(v.welt.antraege.wert).toBe(1); v.nachAuftrag(); expect(v.welt.antraege).toBeUndefined(); await v.holen(l, {}, null); expect(v.welt.antraege.wert).toBe(2);
+});

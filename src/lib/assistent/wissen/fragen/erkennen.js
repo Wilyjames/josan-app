@@ -89,7 +89,7 @@ for (const w of ["schick", "schicke", "sende", "sag", "sage", "schreib", "schrei
 const KEIN_BEFEHL = new Set(["fragen", "plan", "demande", "record", "close", "report"]);   // aussi des noms : « Plan gegen Ist », « Fragen ohne Antwort »
 export function istAuftrag(text) {
   if (/\?\s*$/.test(String(text || ""))) return false;
-  const erstes = teile(text).filter((w) => !["bitte", "please", "lutfen", "prosze", "josan"].includes(w))[0] || "";
+  const erstes = teile(text).filter((w) => !["bitte", "please", "lutfen", "prosze", "josan", "wily", "willy"].includes(w))[0] || "";
   return !KEIN_BEFEHL.has(erstes) && BEFEHL.has(erstes);
 }
 

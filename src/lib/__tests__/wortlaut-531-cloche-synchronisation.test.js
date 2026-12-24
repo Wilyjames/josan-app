@@ -161,7 +161,7 @@ describe("531 ② — la cloche reconnaît une arrivée", () => {
     expect(titelMitZahl("(3) Josan Cockpit", 4)).toBe("(4) Josan Cockpit");
     expect(titelMitZahl("(4) Josan Cockpit", 0)).toBe("Josan Cockpit");
     expect(titelMitZahl("Josan Cockpit", 150)).toBe("(99+) Josan Cockpit");
-    expect(titelMitZahl("(99+) [TEST] Josan", 2)).toBe("(2) [TEST] Josan");
+    expect(titelMitZahl("(99+) [TEST] Wily", 2)).toBe("(2) [TEST] Wily");
   });
 
   it("la cloche bouge, la carte s'ouvre sous elle, et la vue empruntée ne sonne pas pour un autre", () => {

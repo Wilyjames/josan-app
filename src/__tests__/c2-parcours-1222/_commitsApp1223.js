@@ -234,6 +234,7 @@ export const COMMITS_APP_1223 = Object.freeze([
   "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
   "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
   "6f4dc249b40daf9cc75bd29f8bb4215ff34ebc5e",   // MA-1, 24.12. : Heute, l'ordre du 22.12. ; « Als Nächstes » et « Morgen » après « Noch offen » (App.jsx unberührt)
+  "f49d7df5e6b289f060704be88cd281aed3be576c",   // ZWILLING-SMART-2 (24.12) : la Krankmeldung reçoit la ligne du Zwilling (clé zwilling:folgen_vor_geste_1224, éteinte) ; une condition, une valeur
   "0f5c20c243fd85621c0adce8751570fc9a3c09a1",   // K7 24.12 (zug25) : Keine falschen Alarme bei den Personen: ausgetreten, abwesend, storniert, vorbei
   "b404ffe3a1c34686238828ac890be7d8fab6f302",   // K7 24.12 (zug25) : Josan im Handy : Vorschuss, Schichttausch, Nachricht an die Disposition, « ich komme späte
   "beb5abd63c02cb990f46e0b9c54a17b80fef6432",   // K7 24.12 (zug25) : Josan : les ordres du Mitarbeiter se font après le « Ja » (Schicht, Ist-Zeiten, Urlaub, kr

@@ -33,8 +33,8 @@ describe("KOMM-12 · le profil d'un groupe", () => {
   });
 
   it("② le profil du serveur est lu, rogné et borné", () => {
-    const p = gruppeProfil({ name: "  Ganzes Team Josan  ", beschreibung: "  Alle Dispo-Konten  ", bild: PNG, darf_verwalten: true });
-    expect(p).toMatchObject({ name: "Ganzes Team Josan", beschreibung: "Alle Dispo-Konten", bild: PNG, darfVerwalten: true, vomServer: true });
+    const p = gruppeProfil({ name: "  Ganzes Team Wily  ", beschreibung: "  Alle Dispo-Konten  ", bild: PNG, darf_verwalten: true });
+    expect(p).toMatchObject({ name: "Ganzes Team Wily", beschreibung: "Alle Dispo-Konten", bild: PNG, darfVerwalten: true, vomServer: true });
     expect(gruppeProfil({ name: "N".repeat(200) }).name).toHaveLength(80);
     expect(gruppeProfil({ beschreibung: "B".repeat(900) }).beschreibung).toHaveLength(500);
     // une « photo » qui n'est pas une image : jetée, jamais posée en fond
@@ -45,8 +45,8 @@ describe("KOMM-12 · le profil d'un groupe", () => {
   });
 
   it("③ la ligne de la liste porte le nom et la photo du groupe", () => {
-    const z = teamZeile({ nachrichten: [], bereit: true, profil: gruppeProfil({ name: "Ganzes Team Josan", bild: PNG, darf_verwalten: true }) });
-    expect(z.titel).toBe("Ganzes Team Josan");
+    const z = teamZeile({ nachrichten: [], bereit: true, profil: gruppeProfil({ name: "Ganzes Team Wily", bild: PNG, darf_verwalten: true }) });
+    expect(z.titel).toBe("Ganzes Team Wily");
     expect(z.bild).toBe(PNG);
     // et l'avatar montre la photo au lieu du pictogramme
     const avec = renderToStaticMarkup(<Av z={z} cls="sm" />);

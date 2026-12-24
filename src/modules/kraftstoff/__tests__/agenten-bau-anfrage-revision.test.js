@@ -120,7 +120,7 @@ describe("PORTE — une Anfrage refusée se rouvre, avec motif et trace", () => 
   it("MOIS CLOS — la porte refuse et NOMME le mois", async () => {
     const a = await eingereicht();
     await kraftstoffRepository.ablehnen({ anfrageId: a.id, grund: "Privatfahrt", bearbeiter: "Murat Krug" });
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
 
     await expect(kraftstoffRepository.anfrageWiederOeffnen({
       anfrageId: a.id, grund: MOTIF, bearbeiter: "Murat Krug", rolle: "kraftstoff" }),
@@ -130,7 +130,7 @@ describe("PORTE — une Anfrage refusée se rouvre, avec motif et trace", () => 
 
     // …et il se lève par la porte de la maison : le mois rouvert, la révision passe.
     await abschlussRepository.oeffnen({ monat: MONAT, grund: "Korrektur Kraftstoff",
-      akteur: "Frau Josan", rolle: "master" });
+      akteur: "Frau Wily", rolle: "master" });
     const neu = await kraftstoffRepository.anfrageWiederOeffnen({
       anfrageId: a.id, grund: MOTIF, bearbeiter: "Murat Krug", rolle: "kraftstoff" });
     expect(neu.status).toBe("eingereicht");
@@ -207,7 +207,7 @@ describe("PORTE — le montant freigegeben se corrige, jamais en silence", () =>
       anfrageId: a.id, betragNeu: 33.5, grund: " ", bearbeiter: "Murat Krug", rolle: "kraftstoff" }))
       .rejects.toThrow(/Grund ist Pflicht/);
 
-    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Josan", rolle: "master" });
+    await abschlussRepository.schliessen({ monat: MONAT, akteur: "Frau Wily", rolle: "master" });
     await expect(kraftstoffRepository.freigabeKorrigieren({
       anfrageId: a.id, betragNeu: 33.5, grund: "Umweg", bearbeiter: "Murat Krug", rolle: "kraftstoff" }))
       .rejects.toThrow(new RegExp(MONAT));

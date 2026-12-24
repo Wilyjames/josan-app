@@ -129,7 +129,7 @@ ma-a5|Material als nicht erhalten melden
 ma-a6|eine Abweichung melden
 ma-a7|der Dispo sagen|, dass ich krank bin
 ma-a8|mir meine Schicht vorlesen`.split("\n").map((z) => { const [id, kopf, nach = ""] = z.split("|"); return { id, kopf, nach }; });
-const FORMEN = [["Kannst du", "?"], ["Könntest du", "?"], ["Würdest du bitte", "?"], ["Bitte", "."], ["Können Sie", "?"], ["Josan, kannst du mal", " bitte?"]];
+const FORMEN = [["Kannst du", "?"], ["Könntest du", "?"], ["Würdest du bitte", "?"], ["Bitte", "."], ["Können Sie", "?"], ["Wily, kannst du mal", " bitte?"]];
 const fall = (s) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const wie = (s) => fall(s).replace(/^(\p{L}+?)e? /u, "$1 ");   // « Such » et « Suche », « Leg » et « Lege »
 
@@ -191,7 +191,7 @@ describe("eine Frage bleibt eine Frage, ein Nein bleibt ein Nein", () => {
 });
 
 describe("die anderen Sprachen", () => {
-  it("fr, en, tr, pl, ro : der Befehl, den Josan schon kennt", () => {
+  it("fr, en, tr, pl, ro : der Befehl, den Wily schon kennt", () => {
     for (const [q, s] of [["Peux-tu planifier Max Muster demain ?", "Planifie Max Muster demain"], ["Tu pourrais me rappeler demain à 8h : contrat", "Rappelle-moi demain à 8h : contrat"], ["Peux-tu me dire quand le LN Hanau arrive ?", "Dis-moi quand le LN Hanau arrive"],
       ["Can you please schedule Max Muster tomorrow?", "Schedule Max Muster tomorrow"], ["Could you let me know when the LN Hanau is in?", "Let me know when the LN Hanau is in"], ["Max Muster'i yarın planlar mısın?", "Max Muster'i yarın planla"], ["Eksik saatleri isteyebilir misin?", "Eksik saatleri iste"],
       ["Czy możesz zaplanować Max Muster jutro?", "Zaplanuj Max Muster jutro"], ["Poți să planifici Max Muster mâine?", "Planifică Max Muster mâine"]]) expect(alsBefehl(q), q).toBe(s);

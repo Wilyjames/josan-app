@@ -81,9 +81,9 @@
         add(id, "g3", "haelt", "bestätigt die Schicht"); add(id, "g4", "haelt", "arbeitet"); add(id, "ort.kanal", "meldung", "meldet · fragt");
         maMit().forEach(([p, n]) => add(id, `prof.${p}`, "meldung", `${n}`));
         A.bedingungen().filter((b) => PL.bedOffen(b) > 0).forEach((b) => add(`bed.${b.key}`, id, "liefert", `${PL.bedOffen(b)} offen`));   // HOTFIX 19.12.
-        add("org.stimme", id, "karte", "Josan spricht mit ihm");
+        add("org.stimme", id, "karte", "Wily spricht mit ihm");
       } else if (id === "prof.sakra") { add(id, "g4", "haelt", "meldet das Team"); add(id, "g5", "haelt", "reicht den Nachweis ein"); add(id, "prof.lnb", "dossier", "Nachweis"); add("prof.mitarbeiter", id, "bezug", "sein Team");
-      } else if (id === "ort.kanal") { add("prof.mitarbeiter", id, "meldung", "meldet · fragt"); add("org.stimme", id, "karte", "Josan · Glocke"); maMit().forEach(([p, n]) => add(id, `prof.${p}`, "meldung", `${n}`));
+      } else if (id === "ort.kanal") { add("prof.mitarbeiter", id, "meldung", "meldet · fragt"); add("org.stimme", id, "karte", "Wily · Glocke"); maMit().forEach(([p, n]) => add(id, `prof.${p}`, "meldung", `${n}`));
       } else if (o.typ === "baustelle") { add("prof.mitarbeiter", id, "bezug", "arbeitet hier"); add("prof.sakra", id, "bezug", "meldet"); add(id, "g4", "haelt", "geleistete Stunden");
       } else if (o.typ === "bedingung") { const b = A.bedingungen().find((x) => x.key === o.key); if (b) { add(`prof.${b.profil}`, id, "liefert", "liefert"); add(id, "prof.mitarbeiter", "liefert", PL.bedOffen(b) == null ? "liefert" : PL.bedOffen(b) > 0 ? `${PL.bedOffen(b)} offen` : "in Ordnung"); add(id, "org.voraus", "misst", "28 Tage voraus"); }
       } else if (id === "bed.gleis") { A.bedingungen().forEach((b) => { const of = PL.bedOffen(b); add(`bed.${b.key}`, "org.voraus", "misst", of > 0 ? `${of} offen` : "", !(of > 0)); });   // HOTFIX 19.12.
@@ -96,7 +96,7 @@
       } else if (id === "org.vorschlag") { const hp = eng == null ? null : A.glied(eng).profil; add("zw.tuerme", id, "kreis", "Abstand zum Ziel"); if (hp && hat(hp)) add(id, `prof.${hp}`, "karte", "Karte"); add(id, "org.haende", "kreis", "dann handeln");
       } else if (id === "org.sim") { add("zw.tuerme", id, "kreis", "probiert vorher aus"); add(id, "org.vorschlag", "kreis", "erst dann vorschlagen");
       } else if (id === "org.haende") { const hp = eng == null ? null : A.glied(eng).profil; add("org.vorschlag", id, "kreis", "Vorschlag"); if (hp && hat(hp)) add(id, `prof.${hp}`, "handelt", `Stufe ${M.selbstGlobal()} von 5`); add(id, "netz", "handelt", "startet Abläufe");
-      } else if (id === "org.stimme") { add(id, "ort.kanal", "karte", "Glocke · Chat · Josan"); add("ort.kanal", "prof.mitarbeiter", "karte", "jeder seinen Teil"); add("org.haende", id, "kreis", "");
+      } else if (id === "org.stimme") { add(id, "ort.kanal", "karte", "Glocke · Chat · Wily"); add("ort.kanal", "prof.mitarbeiter", "karte", "jeder seinen Teil"); add("org.haende", id, "kreis", "");
       } else if (id === "org.gedaechtnis") { add("g7", id, "misst", "was am Ende ankommt"); add(id, "zw.tuerme", "kreis", "lernt"); add("org.haende", id, "kreis", "was getan wurde", true);
       } else if (id === "netz") { add("org.sinne", id, "misst", "ein Signal startet"); add(id, "org.haende", "handelt", "gibt weiter"); S.dossiers().slice(0, 6).forEach((d) => add(id, d.ort, "dossier", "", true));
       } else if (id === "kat") { add(id, "org.stimme", "karte", "wer bekommt was"); add(id, "ort.kanal", "meldung", "");

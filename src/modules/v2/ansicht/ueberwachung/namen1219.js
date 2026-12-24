@@ -72,7 +72,7 @@ export const JOB_NAMEN = Object.freeze({
   "zwilling-tag-vorbei": "Zwilling: Meldungen zu vergangenen Tagen schließen",               // zwilling_tag_vorbei_schliessen
   // 24.12 : planifiés en production, jusqu'ici sans nom
   "abwesenheit-abgleich-server": "Planung: Schichten nach genehmigter Abwesenheit absagen",          // abwesenheit_abgleich_ticken
-  "josan-wachen": "Josan: erinnern, wenn etwas eintritt",                                            // josan_wachen_pruefen
+  "josan-wachen": "Wily: erinnern, wenn etwas eintritt",                                            // josan_wachen_pruefen
   "netz-motor": "Abläufe: Ende eines Schritts erkennen, weitergeben und erinnern",                   // netz_motor_ticken
   "netz-signal-digest": "Abläufe: gesammelte und zurückgehaltene Hinweise zustellen",                // netz_signal_kanal_ticken
   "netz-vorschlaege": "Abläufe: neue Vorschläge aus Ereignissen bilden",                             // tagesbericht_netz_ticken
@@ -98,6 +98,7 @@ export const JOB_NAMEN = Object.freeze({
   "server-heilung-lauf": "System: ausgefallene Aufgaben nachholen",                                  // server_heilung_lauf
   "sicherung-waechter": "System: prüfen, ob die tägliche Sicherung da ist",                          // sicherung_waechter
   "dok-glocken-geregelt": "Dokumente: Meldungen zu geregelten Dokumenten zurücknehmen",              // dok_glocken_geregelt_1224
+  "glocken-rest-geregelt": "Glocken: Meldungen zu erledigten Sachen zurücknehmen",                   // glocken_rest_geregelt_1224
   "zwilling-vertretung": "Vertretung: Meldungen weitergeben und zurückgeben",                        // zwilling_vertretung_ticken
   "zwilling-vertretung-rechte-1223": "Vertretung: Rechte für den Tag geben",                         // zwilling_vertretung_rechte_erteilen
 });

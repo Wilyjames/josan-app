@@ -11,7 +11,7 @@
 //    · fzfahrten  — Fahrten je Fahrzeug (aus Einsatzplan + Anfragen)
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
-import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
+import FolgenTor from "../../zwillingFolgen/FolgenTor.jsx"; import { leerSatz, QUELLE } from "../../../lib/planUngelesen.js"; import { WARTET_TEXT, wortOderWartet } from "../../../lib/ehrlicheRueckmeldung.js"; import { rueckholungOffen } from "../austrittRueckholung1223.js"; import { klartextBreit } from "../../../lib/klartextBreit.js"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { createContext, createElement, useContext, useEffect, useInsertionEffect, useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import { adacStufe, fz4I, fz4Toast, fzI, fzS, fzT, lot3An, mitIkone, ohneEmoji } from "../fzIkon.jsx";   // M12 lot 3 · F4 (clé fuhrpark:glocke_lot3_1205 ; AUS : les emoji d'hier) ; lot 4 (clé fuhrpark:emoji_lot4_1205 ; AUS : hier)
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import LinienIcon from "../../gemeinsam/LinienIcon.jsx"; const ik = (name, size = 14) => <><LinienIcon name={name} size={size} className="zeile-ic" />{" "}</>;   /* audit M12 lot 2 · F4 : l'icône au trait devant l'étiquette, sans balise entre le bouton et son texte (gardes n°406, K4 : `{ik("plus")}{tt(…)}` comme V-C2-3) */
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
@@ -61,7 +61,7 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKaskadeText, befristetZugeordnet,
 } from "../logic.js"; import { tuevNeuEintragen } from "../tuevNeu.js"; import { FS_PFLEGE_REFUS } from "../logic.js"; import { hatRecht } from "../../../lib/rechte.js"; import { schalterAn } from "../../../data/backendFlag.js";   // A9 (T42)
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
-import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
+import { mitGelesenem, useEffizienzQuellen } from "../effizienzQuellen.js"; import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
@@ -184,9 +184,9 @@ export function FahrzeugEffizienz({ e }) {
         <span className="fns mono">{e.summe} {tt("Punkte")}</span>
         {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{ttSatz(pk.grund)}</span>)}
       </div>
-      {e.luecken.length > 0 &&
+      {(e.leer || []).length > 0 && <div className="fns" data-anker="fp.effizienz-leer">{tt("Diesen Monat nicht eingetragen")}: {e.leer.map((x) => tt(x)).join(", ")}</div>}{e.luecken.length > 0 &&
         <div className="fns" data-anker="fp.effizienz-luecken">
-          {tt("nicht gemessen")}: {e.luecken.map((x) => tt(x)).join(", ")}
+          {tt(e.laedt ? "wird gelesen" : "nicht gelesen")}: {e.luecken.map((x) => tt(x)).join(", ")}
         </div>}
     </div>
   );
@@ -424,7 +424,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
         {/* 05.09.2026, S73 — n°145 (voir VerbrauchEinstellungen) : le bouton
             qui enregistre LE VÉHICULE le dit, et ne se confond plus avec le
             « Speichern » des réglages de Verbrauch posé plus haut. */}
-        <button className="btn-prim fp-einst-btn" disabled={busy} onClick={tuSpeichern}>{tt("Fahrzeug speichern")}</button>
+        {f.id && f.vorher && f.status !== f.vorher.status && (f.status === "werkstatt" || f.status === "stillgelegt") ? <FolgenTor geste="fahrzeug_aus" daten={{ fahrzeugId: f.id, kennzeichen: f.kennzeichen }} toast={toast} /> : null}<button className="btn-prim fp-einst-btn" disabled={busy} onClick={tuSpeichern}>{tt("Fahrzeug speichern")}</button>
         {/* S46/KONF2 : `busy && !wartet` et non `busy`. Tant que la réponse peut
             encore venir vite, on ne laisse pas partir au milieu d'un envoi ;
             passé la Frist, l'homme n'est plus l'otage d'une promesse pendante. */}
@@ -434,7 +434,7 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
   );
 }
 
-function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
+function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur, preisEurL = null }) { const ltE = useLeitstand({ enabled: true }), effQ = useEffizienzQuellen({ anfragen: ltE.anfragen, anfragenLaedt: ltE.laedt || !!ltE.leseFehler });   // N6 24.12 : km, Liter, Plätze, Stillstand — gelesen statt « nicht gemessen »
   const [form, setForm] = useState(null); const lf = useFuhrparkFilter(fp.fahrzeuge, fahrzeugFelder, fp, mitarbeiter);
   const loeschen=async(f)=>{
     // Cascade : le véhicule emporte ses affectations, ses événements, ses coûts.
@@ -483,16 +483,16 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   // les chiffres de l ancien mois jusqu a ce qu une autre source bouge. Le mois
   // est calcule dehors (en heure de Berlin sous la clé : `monthKey` du module, gros-1 n°19) et compte dans les deps.
   const effizienzMonat = monthKey(new Date());
-  const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
+  const effizienzDaten = useMemo(() => mitGelesenem(effizienzDatenJeFahrzeug({
     fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
-    zuordnungen: fp.zuordnungen, monat: effizienzMonat, heute: heuteIso() }), // AUD-D10-304 : jours observés
-  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen, effizienzMonat]);
+    zuordnungen: fp.zuordnungen, monat: effizienzMonat, heute: heuteIso() }), { ...effQ, fahrzeuge: fp.fahrzeuge, preisEurL, monat: effizienzMonat, heute: heuteIso() }), // AUD-D10-304 : jours observés
+  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen, effizienzMonat, effQ, preisEurL]);
   // Lot G du 455 (OPTIMIERUNG §4.1) : le SCORE de chaque véhicule, lu ici et
   // nulle part ailleurs auparavant. Ce que le Fuhrpark ne mesure pas (km,
   // consommation réelle, places occupées) est dit « nicht gemessen », jamais 0.
   const effizienz = useMemo(() => Object.fromEntries((fp.fahrzeuge || []).map((f) =>
-    [f.id, effizienzAnzeige(f, effizienzDaten[f.id], null, { sitzeFn: sitzplaetze })])),
-  [fp.fahrzeuge, effizienzDaten]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), fahrzeuge: fp.fahrzeuge || null, fzZuordnungen: fp.zuordnungen || null, stammdaten: { mitarbeiter: mitarbeiter || [] }, fzEreignisse: fp.ereignisse || null, fzKosten: fp.kfzKosten || null }), [fp.fahrzeuge, fp.zuordnungen, fp.ereignisse, fp.kfzKosten, mitarbeiter]);   // PLAN SMART 12.11 · CH5 : ce que la liste a DÉJÀ lu, rien de plus (une clé absente = « nicht gelesen »)
+    [f.id, { ...effizienzAnzeige(f, effizienzDaten[f.id], null, { sitzeFn: sitzplaetze }), laedt: effQ.laedt }])),
+  [fp.fahrzeuge, effizienzDaten, effQ.laedt]); const verbundenWelt = useMemo(() => ({ jetzt: new Date().toISOString(), fahrzeuge: fp.fahrzeuge || null, fzZuordnungen: fp.zuordnungen || null, stammdaten: { mitarbeiter: mitarbeiter || [] }, fzEreignisse: fp.ereignisse || null, fzKosten: fp.kfzKosten || null }), [fp.fahrzeuge, fp.zuordnungen, fp.ereignisse, fp.kfzKosten, mitarbeiter]);   // PLAN SMART 12.11 · CH5 : ce que la liste a DÉJÀ lu, rien de plus (une clé absente = « nicht gelesen »)
   const unnoetig = useMemo(() => {
     // Le motif « … ohne gefahrene Kilometer » affirmerait une absence de
     // kilomètres que personne ici n'a relevée : il se tait tant que le parc
@@ -2330,7 +2330,7 @@ export default function FuhrparkBereich(p) { return p.view === "fzteam" ? <TeamF
     case "fzversicherung": return <VersicherungTab fp={fp} toast={toast} />;
     case "fzkosten":   return <KfzKostenTab fp={fp} toast={toast} />;
     case "fzliste":
-    default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} />;
+    default:           return <FahrzeuglisteTab fp={fp} mitarbeiter={ma} toast={toast} akteur={akteur} preisEurL={+((data && data.stammdaten && data.stammdaten.preis) || 0) || null} />;
     }
   })()}</>;
 

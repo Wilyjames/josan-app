@@ -17,7 +17,7 @@ describe("argent rendu", () => {
   it("à l'écran : + pour ce qui est rendu, − pour une retenue", () => {
     expect(abzugWort(-30).replace(/\s/g, " ")).toBe("+30,00 €"); expect(abzugWort(150).replace(/\s/g, " ")).toBe("−150,00 €");
   });
-  it("Josan : « zurück », jamais « Abzug » avec un moins", () => {
+  it("Wily : « zurück », jamais « Abzug » avec un moins", () => {
     expect(frag("Welche Abzüge hat Max Muster?", -30).kopf).toBe("Max Muster, November 2026: 30,00 € zurück, es war zu viel abgezogen.");
     expect(frag("Welche Abzüge hat Max Muster?", 150).kopf).toBe("Max Muster, November 2026: 150,00 € Abzug.");
     const zeilen = (a) => frag("Zeig mir den Lohn von Max Muster", a).zeilen.map((z) => z.text).filter((t) => /^Abzüge/.test(t));

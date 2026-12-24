@@ -37,7 +37,7 @@ const kurz = async () => (await db.query(`select public.${FN}('', $1::text[], 'b
 
 beforeAll(async () => {
   db = await baseAufbauen();
-  await setzen(db, "app:stammdaten", { firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }] });
+  await setzen(db, "app:stammdaten", { firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "bert-b", name: "Bert Brandt" }] });
   const mon = montag(); TAG = tagVon(mon);
   // Block 0, cinq jours : Bert (par maId) en SAKRA ; dans la MÊME Schicht, un collègue nommé, un collègue dont le
   // nom est une TABULATION (app_state_ma_woche_zellen le garde — son btrim n'ôte que les espaces — mais la clé de

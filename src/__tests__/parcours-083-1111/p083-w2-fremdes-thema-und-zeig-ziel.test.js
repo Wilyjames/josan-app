@@ -54,7 +54,7 @@ describe("W2-2 / W2-3 · une anomalie d'un sujet non mesuré n'est pas répondue
     });
   }
   it("le Kraftstoff garde sa phrase (P083-F2)", () => {
-    expect(frage("Was ist beim Kraftstoff auffällig?").refus.text).toMatch(/beim Kraftstoff misst Josan noch nicht/);
+    expect(frage("Was ist beim Kraftstoff auffällig?").refus.text).toMatch(/beim Kraftstoff misst Wily noch nicht/);
   });
 });
 

@@ -6,7 +6,7 @@
 import InnenAnsicht from "../lesen/innen/ansicht/InnenAnsicht.jsx";
 import { AssistentBlock, BLOCK_ID } from "./assistentStimmeBlock1221.jsx";
 
-export const SPRUNG = "Josan-Assistent ↓";
+export const SPRUNG = "Wily ↓";
 
 const HUELLEN = new WeakMap();
 /** La vue montée par la couche : la vue d'hier du lieu, puis le bloc ; dans la barre du haut, un bouton qui y mène. */

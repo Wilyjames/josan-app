@@ -9,7 +9,7 @@ import { r32Base, PROFILE, ok, abgewiesen } from "../w4/_r32.js";
 const MIGRATION = "20261107155000_lohn_buero_vertrag_verlauf_recht.sql";
 const OHNE = globalThis.process?.env?.LOHNBUERO_OHNE === "1";
 const SD = () => ({
-  firma: "Josan", schreibrechte: {},
+  firma: "Wily", schreibrechte: {},
   mitarbeiter: [
     { id: "anna-a", name: "Anna  Arndt", email: "anna@test", tel: "1", vertrag: "werkstudent_80" },
     { id: "bert-b", name: "Bert Brandt", email: "bert@test", tel: "2", vertrag: "werkstudent_80" },

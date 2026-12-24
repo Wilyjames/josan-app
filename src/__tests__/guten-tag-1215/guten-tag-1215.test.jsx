@@ -42,7 +42,9 @@ const KOPIEN = [];
 let gitOk = true;
 try { execFileSync("git", ["cat-file", "-e", BASIS_SHA + "^{commit}"], { cwd: WURZEL, stdio: "ignore" }); } catch { gitOk = false; }
 function basisKopie(rel) {
-  const alt = execFileSync("git", ["show", `${BASIS_SHA}:${rel}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+  const alt0 = execFileSync("git", ["show", `${BASIS_SHA}:${rel}`], { cwd: WURZEL, maxBuffer: 64 * 1024 * 1024 }).toString("utf8");
+  // WILY-1224 (ordre du Chef, 24.12.) : la ligne « Mehr » et le titre des Aufträge portent le nouveau nom de l'assistant
+  const alt = [["Vorschau, Dossiers, Josan", "Vorschau, Dossiers, Wily"], ["Deine Aufträge an Josan", "Deine Aufträge an Wily"]].reduce((t, [vor, nach]) => t.replaceAll(vor, nach), alt0);
   const ext = path.extname(rel);
   const ziel = path.join(WURZEL, path.dirname(rel), `.basis-gutentag-${process.pid}-${path.basename(rel, ext)}${ext}`);
   fs.writeFileSync(ziel, alt);

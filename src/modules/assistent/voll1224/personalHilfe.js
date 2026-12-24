@@ -22,12 +22,17 @@ function zahlen(s) {
   const a = s.replace(new RegExp(`(\\d{1,2})\\.\\s*(${EIN_MONAT})\\.?(?:\\s+(20\\d{2}))?`, "giu"), (_, t, m, j) => `${zwei(t)}.${zwei(nummer(m))}.${j || ""}`);
   return a.replace(/(^|[^\d.])(\d{1,2})\.?(\s*(?:bis(?:\s+zum)?|-|–)\s*\d{1,2}\.(\d{1,2})\.(\d{4})?)/giu, (_, v, t, r, m, j) => `${v}${zwei(t)}.${zwei(m)}.${j || ""}${r}`);
 }
-const WORT = "(?:vorgestern|gestern|heute|morgen|übermorgen|(?:(?:letzten?|vergangenen?|nächsten?|kommenden?|diesen?)\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\\p{L}])|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4}|\\d{2}(?!\\d))?)";
+const WORT = "(?:(?:vorgestern|gestern|heute|morgen|übermorgen)(?![\\p{L}])|(?:(?:letzten?|vergangenen?|nächsten?|kommenden?|diesen?)\\s+)?(?:montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\\p{L}])|\\d{1,2}\\.\\d{1,2}\\.(?:\\d{4}|\\d{2}(?!\\d))?)";
 function einTag(w, jetzt) {
   const s = klein(w), heute = berlinTag(jetzt), d = /^(\d{1,2})\.(\d{1,2})\.(\d{2,4})?$/.exec(s); if (d) return datum(+d[1], +d[2], d[3] ? +d[3] : null, heute);
   const plus = { vorgestern: -2, gestern: -1, heute: 0, morgen: 1, übermorgen: 2 }[s]; if (plus != null) return berlinTagPlus(heute, plus);
   if (/^(?:letzt|vergangen)/u.test(s)) { const n = tagLesen(s.split(" ")[1], jetzt); return n && berlinTagPlus(n, -7); }
   return tagLesen(s.replace(/^diesen?\s+/u, ""), jetzt);
+}
+/** La phrase sans les noms de ces personnes : « Anna Freitag », « Mai », « Morgental » ne sont ni un jour ni un mois. */
+export function ohneNamen(roh, leute = []) {
+  let s = ` ${txt(roh)} `; const weg = (w) => { const m = new RegExp(`(^|[^\\p{L}])${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=$|[^\\p{L}])`, "iu"); const n = s.replace(m, "$1"); const da = n !== s; s = n; return da; };
+  for (const p of leute) { const n = txt(p && p.name); if (n && !weg(n)) for (const w of n.split(/\s+/).reverse()) if (w.length > 1 && weg(w)) break; } return txt(s.replace(/\s+/g, " "));
 }
 /** La période dite : `{ von, bis }`, avec `monat` si c'est un mois entier. `null` : aucune. */
 export function zeitraumLesen(roh, jetzt) {
@@ -59,3 +64,5 @@ export function personenLesen(kopf, welt) {
   const { personen, mehrdeutig } = personenImSatz(kopf, maVon(welt)); if (mehrdeutig.length) return { halt: homonym(mehrdeutig) };
   const u = unbekannt(kopf.replace(new RegExp(`(?:von|bei|für)\\s+(?:${EIN_MONAT}|Weihnachten|Ostern)`, "giu"), ""), welt); return u ? { halt: unbekanntText(u) } : { personen };
 }
+/** La période d'un ordre, sans les noms des personnes de la maison qu'il nomme. */
+export const zeitImSatz = (roh, welt, jetzt) => zeitraumLesen(ohneNamen(roh, personenImSatz(txt(roh), maVon(welt)).personen), jetzt);

@@ -2,11 +2,11 @@
 //  Z1 · Q6 ligne 209 (13.12.2026) — LES EFFETS CROISÉS MESURÉS (concept M4.7, page Regler). Clé zwilling:q6_konzept_1213.
 //  Hier, « wirkt auf » d'une Stellschraube était une liste écrite à la main (GLIED_PARAMETER.wirkt). Ici, il est MESURÉ
 //  sur le Verlauf hebdomadaire des maillons (anteileAusHistorie) : un maillon en aval est touché quand sa série suit celle
-//  du maillon réglé (corrélation de Pearson ≥ 0,5 sur les mêmes semaines, au moins 4). Pas assez de semaines, ou une
+//  du maillon réglé (corrélation de Pearson ≥ 0,5 sur les mêmes semaines ; 24.12.2026, ordre du Chef : plus de minimum de 4, le lien se dit dès deux semaines, avec leur nombre ; sur une seule, une corrélation n'existe pas). Pas assez de semaines, ou une
 //  série plate : on ne mesure pas — la liste écrite reste, marquée « angenommen », jamais présentée comme une mesure.
 //  Pur. Aucun nom.
 // ============================================================
-export const MIN_WOCHEN = 4; import { wirkungDatumAn, wirkungDatiert } from "./wirkungDatum.js"; import { q6KorrelationAn, wirkungQ6v2 } from "./q6Korrelation.js";   // K-Q6 1219 (fix:v2_q6_korrelation_1219, AUS)
+export const MIN_WOCHEN = 2; import { wirkungDatumAn, wirkungDatiert } from "./wirkungDatum.js"; import { q6KorrelationAn, wirkungQ6v2 } from "./q6Korrelation.js";   // K-Q6 1219 (fix:v2_q6_korrelation_1219, AUS)
 export const SCHWELLE = 0.5;
 
 const R2 = (x) => Math.round(x * 100) / 100;

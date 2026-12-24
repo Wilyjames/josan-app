@@ -126,7 +126,7 @@ export default function LeitstandPremium({ s }) {
               <>
                 <p><b>{tt("Soll")}</b> {pz(selSoll.wert)} {tt("der beauftragten Stunden")} · {tt(SOLL_QUELLEN.find((q) => q.key === selSoll.quelle).label)}{q2An() ? <span data-zwilling="zwilling.leitstand.soll-datum"> · {sollDatumText(sollDatum(selSoll, { zeilen: daten && daten.historie ? daten.historie.zeilen : [], nr: sel.nr }), tt)}</span> : null}
                   {basis != null ? ` · ${fmt(sollJeGlied(basis, selSoll.wert))}` : ""}
-                  {selSoll.erreichbar != null ? ` · ${tt("erreichbar")}: ${pz(selSoll.erreichbar)}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</p>
+                  {selSoll.erreichbar != null ? ` · ${tt("erreichbar")}: ${pz(selSoll.erreichbar)}${selSoll.wochen >= 2 && selSoll.wochen < 4 ? ` (${tt("aus")} ${selSoll.wochen} ${tt("Wochen")})` : ""}` : ` · ${tt("erreichbar: noch zu wenig Verlauf")}`}</p>
                 {selSoll.nieErreicht ? <ZpStatus stand="warn">{tt("In den letzten Wochen nie erreicht — Soll prüfen oder die Ursache beheben.")}</ZpStatus> : null}{q2An() && selSoll.nieErreicht ? <ZpStatus stand="warn"><span data-zwilling="zwilling.leitstand.hauptursache">{hauptursacheText(hauptursache(selSoll, verl), { fmt, tt })}</span></ZpStatus> : null}
                 {selSoll.vorschlag != null ? <ZpStatus stand="info">{tt("Vier Wochen gehalten — Vorschlag: enger stellen auf")} {pz(selSoll.vorschlag)}.</ZpStatus> : null}
                 {darf ? (

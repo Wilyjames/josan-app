@@ -19,7 +19,7 @@ function Ergebnis({ d, mitY }) {
     return (
       <div className="v2e-ergebnis" data-ergebnis="daten-fehlen">
         <p className="v2e-reihe"><VerdiktChip v={{ zustand: "zu_bestaetigen" }} /><b>{tt("Daten fehlen: Abwesenheiten nicht gelesen.")}</b></p>
-        <p className="v2e-leise">{tt("Ohne diese Pflichtquelle zeigt Josan kein „bereit“. Erneut lesen, dann neu rechnen.")}</p>
+        <p className="v2e-leise">{tt("Ohne diese Pflichtquelle zeigt Wily kein „bereit“. Erneut lesen, dann neu rechnen.")}</p>
       </div>
     );
   }
@@ -62,7 +62,7 @@ export function V2Dossier({ zu = null, start = "normal" }) {
       <div className="v2e-raster" data-zwei="">
         <div className="v2e-karte"><h3>{tt("1 · Bedarf")}</h3>
           <div className="v2e-stapel">{d.bedarf.map((b) => <p key={b.id} data-bedarf={b.id}><b>{tt("Baustelle")} {b.id}</b> · {b.funktion} · {d.tag} · {tt(b.team)} · {tt("fest")}</p>)}</div>
-          <p className="v2e-leise">{tt("Geschützt: beide Einsätze sind fest. Josan verschiebt sie nicht.")}</p>
+          <p className="v2e-leise">{tt("Geschützt: beide Einsätze sind fest. Wily verschiebt sie nicht.")}</p>
         </div>
         <div className="v2e-karte"><h3>{tt("2 · Wer kommt in Frage?")}</h3>
           <div className="v2e-stapel">{d.kandidaten.map((k) => <p key={k.id}><span className="v2e-person" {...(k.fiktiv ? { "data-fiktiv": "" } : {})}><i>{k.id}</i>{tt(k.text)} ({tt("erfunden")})</span> {tt(k.was)}</p>)}</div>

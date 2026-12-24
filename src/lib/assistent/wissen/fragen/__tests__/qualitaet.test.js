@@ -32,7 +32,7 @@ describe("S1-FRAGEN · Qualität", () => {
     expect(frag("Welche Abweichungen sind offen?", { ...welt(), abweichungen: fremd, file: null }, k).antwort.kopf).toMatch(/^Für dich sichtbar: /);
     _readFromFuerBank({});
   });
-  it("qm-f1: das Gerät kennt den Fall nicht, ein anderer Platz hat ihn gemeldet : Josan zählt wie die Lage", () => {
+  it("qm-f1: das Gerät kennt den Fall nicht, ein anderer Platz hat ihn gemeldet : Wily zählt wie die Lage", () => {
     _readFromFuerBank({ "qm:nk_bewertung_offen": "an", "zwilling:ein_zustand_1213": "an" });
     const k = { drole: "lohn", person: { name: "Lohn Muster" } }, file = nkQuellen([], { jetzt: "2026-12-16T09:00:00.000Z" }), w = { ...welt(), abweichungen: [], file }, fakt = { id: "kompass:nk_bewertung_offen:nk-9", quelle: "kompass", regel: "nk_bewertung_offen", titel: "Geheimer Titel", schwere: "orange", daten: { ziel: "abweichungen", anzahl: 1 } };
     zustandSetzen({ fakten: [fakt], ich: ["lohn"] });

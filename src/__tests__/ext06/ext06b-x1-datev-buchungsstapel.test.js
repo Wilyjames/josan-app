@@ -56,7 +56,7 @@ beforeAll(async () => {
 
 describe("① le validateur voit les défauts du rapport sur le fichier d'AVANT", () => {
   it("en-tête vide, 10 colonnes, Konto vide, Belegfeld trop longs", () => {
-    const alt = datevBuchungenCsv(buchungsstapelSaetze(quellen), { bezeichnung: "Josan 2026" });
+    const alt = datevBuchungenCsv(buchungsstapelSaetze(quellen), { bezeichnung: "Wily 2026" });
     const f = pruefeExtf(alt.split("\n").join("\r\n").replace(/\r\r/g, "\r"));
     const hat = (re) => expect(f.some((x) => re.test(x)), String(re)).toBe(true);
     hat(/Kopf 11: Beraternummer/); hat(/Kopf 12: Mandantennummer/); hat(/Kopf 13: WJ-Beginn/);
@@ -73,7 +73,7 @@ describe("① le validateur voit les défauts du rapport sur le fichier d'AVANT"
 describe("② le fichier d'APRÈS passe le validateur EXTF 700", () => {
   it("aucun écart, 125 colonnes, une ligne par écriture non nulle", () => {
     const saetze = extfSaetze(quellen);
-    const p = buchungsstapelExtf(saetze, EINST, { von: VON, bis: BIS, bezeichnung: "Josan 2026", jetzt: JETZT });
+    const p = buchungsstapelExtf(saetze, EINST, { von: VON, bis: BIS, bezeichnung: "Wily 2026", jetzt: JETZT });
     expect(p.ok).toBe(true);
     expect(p.ohneKonto).toEqual([]);
     expect(pruefeExtf(p.text)).toEqual([]);
@@ -84,12 +84,12 @@ describe("② le fichier d'APRÈS passe le validateur EXTF 700", () => {
     expect(p.text.charCodeAt(0)).not.toBe(0xFEFF);
   });
   it("l'en-tête porte les réglages : Berater, Mandant, WJ-Beginn, Sachkontenlänge, Datum vom/bis, SKR", () => {
-    const p = buchungsstapelExtf(extfSaetze(quellen), EINST, { von: VON, bis: BIS, bezeichnung: "Josan 2026", jetzt: JETZT });
+    const p = buchungsstapelExtf(extfSaetze(quellen), EINST, { von: VON, bis: BIS, bezeichnung: "Wily 2026", jetzt: JETZT });
     const k = felder(p.text.split("\r\n")[0]);
     expect(k).toHaveLength(31);
     expect(k.slice(0, 6)).toEqual(["EXTF", "700", "21", "Buchungsstapel", "13", "20261028100000000"]);
     expect([k[10], k[11], k[12], k[13], k[14], k[15], k[16], k[21], k[26]])
-      .toEqual(["29098", "55003", "20260101", "4", "20260101", "20261231", "Josan 2026", "EUR", "03"]);
+      .toEqual(["29098", "55003", "20260101", "4", "20260101", "20261231", "Wily 2026", "EUR", "03"]);
   });
   it("Erlöse en H sur le compte de recette, coûts en S, Gutschrift/Differenz inversée", () => {
     const p = buchungsstapelExtf(extfSaetze(quellen), EINST, { von: VON, bis: BIS, jetzt: JETZT });

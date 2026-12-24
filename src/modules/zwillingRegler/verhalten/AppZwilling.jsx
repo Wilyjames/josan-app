@@ -177,7 +177,7 @@ function BilanzInnen({ weeks, welt, akten, jetzt }) {
     const nah = (Array.isArray(weeks) ? weeks : []).filter((w) => { const m = Date.parse(`${montagIso(w)}T12:00:00Z`); return Number.isFinite(m) && m >= von && m <= t.getTime() + 35 * TAG_MS; });
     let einsaetze = [];
     try { einsaetze = z ? wochenMessen(nah, {}).einsaetze : []; } catch { einsaetze = []; }
-    return { bilanz, einsaetze, recht: true };
+    return { bilanz, einsaetze, recht: true, fotos: Array.isArray(bw.wochen) ? bw.wochen.length : null, verlaufLaedt: !!z && !vq.isSuccess && !vq.isError };
   }, [bw.wochen, vq.isSuccess, vq.data, weeks, welt, akten, jetzt]);
   return <ZwillingBefund an rechne={verhindertBefund} daten={daten} bereit={bw.wochen !== null || !!bw.fehler} ueber="Zwilling · Verhindert diese Woche" anker="zwilling.bilanz-verhindert" />;
 }

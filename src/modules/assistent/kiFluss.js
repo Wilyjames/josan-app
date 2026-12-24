@@ -114,7 +114,7 @@ export async function kiNachdenken({ ki, q, w0, sprache, jetzt, gross, zaehler, 
   const id = `a${zaehler.current}`;
   const t = (x) => ttFor(sprache, x);
   const warten = { id, text: q, e: { erkannt: false }, denkt: true, zeit: (jetzt || new Date()).toISOString(),
-    f: { sprache, art: "antwort", gesten: [], saetze: [{ schluessel: "ki_denkt", werte: null, text: t("Josan denkt nach …"), quelle: "ki", quelleText: t("KI"), grenze: true }] } };
+    f: { sprache, art: "antwort", gesten: [], saetze: [{ schluessel: "ki_denkt", werte: null, text: t("Wily denkt nach …"), quelle: "ki", quelleText: t("KI"), grenze: true }] } };
   setErgebnis(null);
   setFaden((alt) => (gross ? [...alt, warten] : [warten]));
   setText(""); setReiter("gespraech");

@@ -110,7 +110,7 @@ beforeAll(async () => {
   await roh("insert into auth.users (id, email) values ($1, 'el@k0311.test'), ($2, 'ma@k0311.test')", [EL, MA]);
   await roh("insert into public.profiles (id, email, role, drole, name, mitarbeiter_id) values ($1, 'el@k0311.test', 'disposition', 'einsatzleiter', 'Erik', null), ($2, 'ma@k0311.test', 'mitarbeiter', null, 'Anna', 'anna-k0311')", [EL, MA]);
   await roh("insert into public.app_state (key, value, version) values ('app:stammdaten', $1, 1) on conflict (key) do update set value = excluded.value",
-    [JSON.stringify({ firma: "Josan", schreibrechte: {}, mitarbeiter: [{ id: "anna-k0311", name: "Anna", email: "ma@k0311.test", tel: "1" }] })]);
+    [JSON.stringify({ firma: "Wily", schreibrechte: {}, mitarbeiter: [{ id: "anna-k0311", name: "Anna", email: "ma@k0311.test", tel: "1" }] })]);
   await roh(`insert into public.app_config (key, value) values ('kv_spiegel', '{"dokumente":"an"}'::jsonb) on conflict (key) do update set value = excluded.value`);
   for (const [k, w] of [[DK, D0()], [CK, C0()], [NK, N0()]]) {
     await roh("insert into public.app_state (key, value, version) values ($1, $2, 1) on conflict (key) do update set value = excluded.value, version = 1", [k, JSON.stringify(w)]);

@@ -123,7 +123,7 @@ describe("② le poids du profil dans la boucle générale", () => {
 });
 
 describe("③ la voix sur un écran sans bande (raccordement 7)", () => {
-  it("le Josan-Knopf dit la file entière du profil, sa meilleure action et sa part", async () => {
+  it("le Wily-Knopf dit la file entière du profil, sa meilleure action et sa part", async () => {
     const a = fall("f1", "schicht_problem", { text: "Schicht ohne Besetzung", ursache: "Für die Schicht ist niemand eingetragen.", ziel: "plan", anker: "plan.x", stunden: 8 });
     const b = fall("f2", "einweisung_fehlt", { text: "Einweisung fehlt" });
     await lade(AN, { faelle: { alle: [a, b], je: { einsatzleiter: [b, a] } } });

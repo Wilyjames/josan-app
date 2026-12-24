@@ -19,3 +19,7 @@
 .pa-gedaechtnis{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .pa-erfahrung{font-weight:400;color:var(--tx-muted)}
 /* ---- fin PRUEFASSISTENT ---- */
+/* 24.12.2026 : la mise en page du panneau est dans pruefRuhig1224.css. */
+.pa-frage,.pa-punkte{display:block;min-width:0}
+.pa-fuss{color:var(--tx-muted)}
+.pa-gruppe{min-width:0}

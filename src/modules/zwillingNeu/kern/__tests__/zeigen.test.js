@@ -27,7 +27,7 @@ describe("la ligne de la carte sous les yeux", () => {
     expect(sucheVon({ art: "aufgabe", was: "Einweisung vorbereiten", wo: null })).toEqual(["Einweisung vorbereiten"]);
     expect(sucheVon({ was: "Bus 5 Panne: gemeldet" })).toEqual(["Bus 5"]); expect(sucheVon({ was: "XX-UE 107: TÜV läuft ab" })).toEqual(["XX-UE 107"]);
   });
-  it("le mot dans la bande de Josan au bas de la page ne compte pas : la vraie ligne, sinon rien", async () => {
+  it("le mot dans la bande de Wily au bas de la page ne compte pas : la vraie ligne, sinon rien", async () => {
     const r = await p.evaluate(() => { const id = (e) => e && (e.id || e.tagName), band = '<section data-anker="josan-band"><button><span id="band">Projekt Zwei · Los 2</span></button></section>', mote = ["Projekt Zwei · Los 2", "Projekt Zwei"];
       oeffne(`<div id="echt">Projekt Zwei</div>${band}`); const a = id(zeileMit(document.body, mote)); oeffne(band); return [a, id(zeileMit(document.body, mote))]; });
     expect(r).toEqual(["echt", null]);

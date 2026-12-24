@@ -76,10 +76,10 @@ function postenOffen(k, f, stunden = 72) {
   if (!Array.isArray(k.weeks)) return null;
   const bis = new Date(f.jetzt.getTime() + stunden * STD);
   const aus = [];
-  for (const w of k.weeks) for (const p of offenePosten(w)) {
+  for (const w of k.weeks) for (const p of offenePosten(w, { ohneFunktion: true })) {   // 24.12 : aussi les Schichten sans personne et sans fonction
     const b = beginnVon(p.datum, p.uhrzeit);
     if (b ? b < f.jetzt || b > bis : !(p.datum >= f.heute && p.datum <= isoDay(bis))) continue;
-    aus.push({ zeit: b ? b.getTime() : Date.parse(`${p.datum}T23:59:00`), s: satz(p.funktion, p.baustelle, tagKurz(p.datum), p.uhrzeit) });
+    aus.push({ zeit: b ? b.getTime() : Date.parse(`${p.datum}T23:59:00`), s: satz(p.ohneFunktion ? "Funktion fehlt" : p.funktion, p.baustelle, tagKurz(p.datum), p.uhrzeit) });
   }
   return mehrzahl(aus.sort((a, b) => a.zeit - b.zeit).map((x) => x.s), "rot");
 }

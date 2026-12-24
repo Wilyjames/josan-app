@@ -1656,7 +1656,7 @@
      "gleich": true
     },
     {
-     "was": "R47 · drei gemeinsame Wochen: Ergebnis",
+     "was": "R47 · eine gemeinsame Woche: Ergebnis",
      "erwartet": "zu wenig Wochen",
      "erhalten": "zu wenig Wochen",
      "gleich": true
@@ -1721,5 +1721,5 @@
    "gleich": true
   }
  },
- "datum": "21.12.2026"
+ "datum": "24.12.2026"
 }

@@ -144,6 +144,9 @@ function tuerPufferAktuell() {
   if (k !== pufferKonto) { tuerPuffer.clear(); pufferKonto = k; }
   return tuerPuffer;
 }
+/** Z1 24.12 : was dieser Tab durch diese Tür kennt ([Schlüssel, { value, version }]), für den Rechner im Hintergrund ; und dort hinein. Der Server prüft jede Version. */
+export const tuerGelesen = () => [...tuerPufferAktuell()];
+export function tuerNehmen(l) { const p = tuerPufferAktuell(); for (const [k, e] of l || []) if (!p.has(k)) p.set(k, e); }
 const fehltFunktion = (error, status) => !!error && (error.code === "PGRST202" || error.code === "42883" || status === 404);
 
 async function einmalLesen(supabase, keys, sig) {

@@ -30,7 +30,7 @@ const J = ZEIT_KOPIE_JETZT;
 const bei = (key) => schnittModell({ jetzt: J, bezug: J + SICHTEN.find((s) => s.key === key).d });
 
 describe("① 13.1 · le curseur coupe la liste", () => {
-  it("Rückblick 7 Tage : ce que Josan savait le 07.12 ; la correction reçue le 10.12 est à part, jamais fondue", () => {
+  it("Rückblick 7 Tage : ce que Wily savait le 07.12 ; la correction reçue le 10.12 est à part, jamais fondue", () => {
     const l = bei("rueck7").liste;
     expect(l.art).toBe("rueckblick");
     expect(l.zeilen.map((z) => [z.id, z.standText, z.ergebnis])).toEqual([["k-s-1", "veröffentlichter Plan", "durchgeführt"]]);
