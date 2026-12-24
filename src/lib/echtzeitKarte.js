@@ -253,7 +253,7 @@ export const ECHTZEIT_KARTE = {
   "state:lohnsonderfall": [["lohn"],["lohnkosten"],["statistik"]],
   "state:material": [["abschluss"],["chat-unread"],["datencenter"],["dokumente"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["material"],["n3"],["statistik"],["verwaltung"],["zwilling-ma"]],
   "state:mehrleistungen": [["projekte"]],
-  "state:monatsabschluss": [["abschluss"],["bestaetigung"],["durchfuehrung"],["einsatzsteuerung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohn-einstellungen"],["material"],["nachweis"],["notation"],["planungsfaelle"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],
+  "state:monatsabschluss": [["abschluss"],["bestaetigung"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["eventlog"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohn-einstellungen"],["lohnkosten"],["material"],["nachweis"],["notation"],["planungsfaelle"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zeitbefund"],["zwilling-ma"]],
   "state:msgs": [["bestaetigung"],["durchfuehrung"],["einsatzsteuerung"],["ketten"],["ln"],["n3"],["planungsfaelle"],["projekte"],["projektierung"],["q2"],["unbestaetigt"],["zb-ln-1214"]],
   "state:nachtraege": [["akten"],["ln-abruf-dokumente"],["projekte"],["qm-freigaben"]],
   "state:nachweis": [["abschluss"],["antraege"],["lohn"],["lohnkosten"],["nachweis"],["statistik"],["verwaltung"]],
