@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { adminAufruf } from "../../../lib/adminTuer.js";
+import { adminAufruf } from "../../../lib/adminTuer.js"; import { kontenVergessen } from "../../../lib/kontenCache.js";
 import { mailNichtRaus } from "../../stammdaten/mailNichtRaus1223.js";
 import { reglerMenueAn } from "../../tagesbericht/schalter.js";
 import { lnMailAn } from "../../projekte/lnVersand/lnVersandDaten.js";
@@ -76,7 +76,7 @@ function Gelesen({ Block, profil, plan, geh }) {
     setAntwort((x) => ({ ...x, [k.id]: a })); setLaeuft("");
     try { qc.setQueryData(["admin-morgen", "konten", profil], await kontenNeu(profil)); qc.invalidateQueries({ queryKey: ["eventlog", "admin-morgen"] }); } catch { /* la liste d’avant reste, la réponse de l'envoi est dite */ }
   };
-  const neu = () => { for (const q of [kq, sq, ...(mitLn ? [vq] : [])]) q.refetch(); };
+  const neu = () => { kontenVergessen(); qc.invalidateQueries({ queryKey: ["admin-morgen"] }); };   // relu au serveur, pas dans la mémoire de 60 s
   return (
     <Block anker="lage.admin" titel={<><b>{tt("Zugänge und Server")}:</b> {tt(kopf.text)}</>} rot={kopf.rot} laedt={kq.isFetching || sq.isFetching} auf={auf} setAuf={setAuf}>
       <AdminMorgenAnsicht offen={konten} server={server} versand={versand} antwort={antwort} laeuft={laeuft} senden={senden} geh={geh} neu={neu} />
