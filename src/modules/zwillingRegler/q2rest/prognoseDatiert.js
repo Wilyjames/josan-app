@@ -50,7 +50,8 @@ function zeile(z) {
   return {
     glied: z.glied, name: (GLIEDER.find((g) => g.nr === z.glied) || {}).label || `Bahnhof ${z.glied}`, stunden, von, bis, einfach, ist, abw, stand, gemessen: n, wochen: z.wochen, berichtigt: num(z.berichtigt) || 0, istAm: z.ist_am || null,
     inSpanne: abw == null || von == null ? null : ist >= von && ist <= bis, einfachAbw: ist == null || einfach == null ? null : R1(ist - einfach), vergleichAb, annahmen: annahmenSaetze(z.annahmen, z.wochen),
-    satz: stand === "keine_prognose" ? `Keine Vorhersage möglich: ${wochenWort((z.annahmen && z.annahmen.gelesen) || 0)} gemessen, mindestens ${(z.annahmen && z.annahmen.mindestens) || 3} nötig.`
+    basis: num(z.annahmen && z.annahmen.gelesen),
+    satz: stand === "keine_prognose" ? `Keine Vorhersage möglich: ${wochenWort((z.annahmen && z.annahmen.gelesen) || 0)} gemessen, mindestens ${(z.annahmen && z.annahmen.mindestens) || 1} nötig.`
       : stand === "offen" ? `Vergleich ab ${datum(vergleichAb)}`
         : stand === "nicht_gemessen" ? `Ergebnis unvollständig: ${n} von ${wochenWort(z.wochen)} gemessen`
           : abw === 0 ? "genau getroffen" : `${zahl(Math.abs(abw))} Std. ${abw < 0 ? "weniger" : "mehr"} als vorhergesagt`,
@@ -67,11 +68,11 @@ export function datiertAuswerten(r) {
     // L'écart se dit en part de la prévision : les heures de 7 Bahnhöfe ne se mélangent pas. Une prévision de 0 n'a pas de part.
     const teil = v.filter((z) => z.stunden > 0 && z.einfach > 0), genug = new Set(aufnahmen.filter((a) => a.zeilen.some((z) => z.stand === "verglichen")).map((a) => a.woche)).size;
     const daneben = teil.length ? Math.round(mittel(teil.map((z) => Math.abs(z.abw) / z.stunden)) * 100) : null, einfach = teil.length ? Math.round(mittel(teil.map((z) => Math.abs(z.einfachAbw) / z.einfach)) * 100) : null;
-    const guete = genug < MIN_VERGLEICHE ? null : { daneben, einfach, inSpanne: v.filter((z) => z.inSpanne).length, von: v.length };
+    const guete = genug < MIN_VERGLEICHE ? null : { daneben, einfach, inSpanne: v.filter((z) => z.inSpanne).length, von: v.filter((z) => z.inSpanne != null).length };
     const erste = l.filter((z) => z.stand === "offen").map((z) => z.vergleichAb).sort()[0] || null;
     return { ...h, gespeichert: aufnahmen.length, verglichen: genug, guete, ersterVergleich: erste, aufnahmen,
       satz: !aufnahmen.length ? "Noch keine Vorhersage festgehalten."
-        : guete ? `${genug} Vorhersagen verglichen: im Mittel ${daneben == null ? "nicht berechenbar" : `${daneben} % daneben`}${einfach == null ? "" : ` (einfach „wie die letzte Woche“: ${einfach} %)`}, ${guete.inSpanne} von ${guete.von} Werten in der Spanne.`
+        : guete ? `${genug} Vorhersagen verglichen: im Mittel ${daneben == null ? "nicht berechenbar" : `${daneben} % daneben`}${einfach == null ? "" : ` (einfach „wie die letzte Woche“: ${einfach} %)`}${guete.von ? `, ${guete.inSpanne} von ${guete.von} Werten in der Spanne` : ""}.`
           : genug ? `Erst ${genug} von ${MIN_VERGLEICHE} nötigen Vergleichen: noch keine Aussage, wie gut die Vorhersage ist.`
             : `Noch kein Ergebnis zum Vergleichen.${erste ? ` Erster Vergleich ab ${datum(erste)}.` : ""}` };
   });
