@@ -185,7 +185,7 @@ export function mitZwillingNeu(Alt, { an = zwillingNeuAn, akteur = verlaufAkteur
     if (!an()) return <Alt {...props} />;
     const profil = profilVon(akteur);
     if (!BUERO_PROFILE.includes(profil)) return <Alt {...props} />;
-    if (props && props.eingebettet) return <MeinZwillingKarteLive key={profil} profil={profil} porten={porten} />;
+    if (props && props.eingebettet) return <><MeinZwillingKarteLive key={profil} profil={profil} porten={porten} /><Alt {...props} /></>;   // Ordre du Chef, 24.12. : « Was bei dir liegt » (Signale, Vertretung) revient sous la carte
     return <MeinZwillingLive key={profil} profil={profil} Alt={Alt} props={props} porten={porten} />;
   };
 }
