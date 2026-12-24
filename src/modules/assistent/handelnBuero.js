@@ -203,6 +203,11 @@ const GESTEN = Object.freeze([
   ...GESTEN_MEHR, ...GESTEN_DRITTE, ...HAUS_GESTEN, ...PROJEKT_GESTEN, ...GELD_GESTEN,
 ]);
 
+/** « Kopiere Montag, den 28.12. … » : le Plan s'ouvre sur la semaine du premier jour dit, pas sur la semaine en cours. */
+function wocheDesTags(satz, welt, jetzt) {
+  const m = new RegExp(`(?:^|\\s)(${TAGWORT})(?=$|[\\s,.!?])`, "iu").exec(satz), iso = m ? tagLesen(m[1], jetzt) : null; if (!iso) return null;
+  return (((welt && welt.data && welt.data.weeks) || []).find((w) => w && Array.from({ length: 7 }, (_, d) => isoDay(dayDate(w.monday, d))).includes(iso))) || null;
+}
 /** Sans nom, ces gestes écrivent à toutes les personnes concernées : un nom pas reconnu y arrête l'ordre. */
 const EMPFAENGER = new Set(["ist", "beleg", "ln", "rueckgabe"]);
 /** Première passe, synchrone. `null` : une autre phrase, ou AUS. */
@@ -212,7 +217,7 @@ export function bueroBefehl(roh, { welt = null, kontext = null, jetzt = new Date
   const satz = datumZahlen(d ? d.satz : roh); if (ICH.test(satz)) return null; const was = planWas(satz); const menue = (() => { try { return ansichtenVon(kontext.drole) || []; } catch { return []; } })();
   if (was) {
     if (!menue.includes("plan") || !darf(["plan"], kontext)) return null;                 // le chemin d'hier dit le refus de la navigation
-    const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? null : wocheFinden(welt, { kw: Number(kw) }, jetzt);
+    const kw = kwIm(satz) ?? (/\bwoche\s+(\d{1,2})\b/iu.exec(satz) || [])[1]; const w = kw == null ? wocheDesTags(satz, welt, jetzt) : wocheFinden(welt, { kw: Number(kw) }, jetzt);
     const t = "Den Satz an den Planungsassistenten geben: dort steht die Vorschau, und dort sagst du Ja";
     return { titel: "Im Plan vorbereiten", fehlt: [], lesart: { roh: satz }, wartetAufJa: true, pruefungen: [], entwurf: { art: "plan-satz", zeilen: [["Was", was], ["Satz", satz], ...(w ? [["Woche", `KW ${kwVon(w)}`]] : [])] },
       auftrag: { id: "oeffnen", titel: "Im Plan vorbereiten", stufe: STUFE.ZEIGEN, schritte: [{ porte: BUERO_TUER.PLAN, args: { satz, weekTag: w ? w.tag : null }, text: t }], vorschau: [t, VERLAUF] } };
