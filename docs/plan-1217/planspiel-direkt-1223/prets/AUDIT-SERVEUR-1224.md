@@ -383,3 +383,8 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Preuve : 150 mondes tirés au sort (noms écrits autrement, cases cassées, congés, réponses), même texte au caractère, mêmes refus.
 - Les autres de la liste (`zwilling_autonomie_lesen`, `zwilling_stufe5_lesen`, `zwilling_regler_lesen`, `zwilling_selbststaendigkeit_lesen`, `zwilling_vertretung_bis_lesen`, `zwilling_katalog_lesen`, `dokumente_ma_koepfe_lesen`) ont 1 à 5 appels dans l'heure et répondent en 4 à 35 ms au banc dès le deuxième appel : pas de lot sans mesure en production.
 - Les deux paquets du Planspiel (300 appels, 137 s dans l'heure) sont la somme de leurs parts : `Z1-LECTURE-18.sql` dit laquelle coûte en production.
+
+**Z1 · la réserve hors ligne du téléphone (24.12.)** — `c4/z1-ma-reserve-1224` @ 67745d0dcd6. App seule.
+- Un écran du bureau (`KennzahlenSchirm`), rangé avec 13 petits morceaux dans un fichier commun, entraînait le grand paquet du bureau : 1,9 Mo de plus dans la réserve, et à la première signature d'un client, au premier appel d'urgence ou retrait d'une confirmation sur un téléphone.
+- Il a son fichier à lui. Réserve : 50 → 43 fichiers, **8,7 → 6,3 Mo**. L'essai sur un vrai build regarde maintenant aussi ce fichier commun.
+- `JaWarten1224` (une demande à Wily qui attend un « Ja ») manquait dans la réserve : sans réseau, l'écran tombait en erreur.

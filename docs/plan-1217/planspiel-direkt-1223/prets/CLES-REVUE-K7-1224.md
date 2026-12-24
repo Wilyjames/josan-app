@@ -37,11 +37,12 @@
 - `komm:weitergabe_…`, `komm:quittung_erinnern`, `komm:rueckgabe_erinnern`, `komm:vertretung_glocke`, `komm:glocke_erloeschen` : des règles de l'autopilote avec un niveau (migration 20261214190000), pas des interrupteurs.
 - `komm:antraege_ansicht` vaut « eigene » : c'est un réglage, il est actif.
 
-## 6. Un lot oublié trouvé en route : « zwei Personen, dieselbe Zeile »
-`feld_merge.koordination` et `feld_merge.plan_week` (docs/schalter/feld-merge.md, 11.11.) : si deux personnes changent la même ligne en même temps, à deux champs différents, les deux changements restent. Aujourd'hui la seconde personne est refusée.
-- **Ne pas allumer : cela ne ferait rien.** Le côté serveur est là (tables en production, 44 essais verts sur le train 34), mais le côté app (`src/lib/feldMerge.js`) a été retiré le 11.11. (d1098b19e07) et n'est pas revenu.
-- Raison du retrait : deux tables n'avaient pas leur classe dans `tabellen_klassen`. Ce n'était pas un défaut du lot.
-- Pour le finir : reprendre l'app de 7748421ce03, donner la classe aux deux tables, brancher l'avis à l'écran (jamais fait).
+## 6. Le lot retiré « zwei Personen, dieselbe Zeile » : fini autrement (corrigé le 24.12., 22:00)
+J'avais écrit ici que la seconde personne est refusée. **C'était faux** : vérifié à deux navigateurs, au Wochenplan les deux changements restent déjà.
+- `feld_merge.plan_week` : **à ne pas allumer.** Pour l'adresse et le nom, elle ferait gagner la dernière valeur sans poser la question. Aujourd'hui la personne choisit.
+- `feld_merge.koordination` : rien à allumer. Aucun formulaire ne réenregistre une tâche entière ; chaque geste relit la tâche (essai à deux sessions).
+- Ce qui manquait vraiment est dans c4/k7-feld-merge-1224, clé `fix:wochenplan_beides_gespeichert_1224` : la phrase courte, une question au lieu de cinq quand un nom de Baustelle a changé, et la carte des choix visible au téléphone (le Kasten ouvert la couvrait).
+- Pas de migration : le numéro 20261224011900 est libre.
 
 ## 7. Suite, 24.12., 21:20
 Selon COORD : les trois clés du point 1 sont allumées depuis le train 32 ; `lohn:nachtrag_vma_1224` et `lohn:verlauf_nachtrag_1224` s'allument avec le 34.

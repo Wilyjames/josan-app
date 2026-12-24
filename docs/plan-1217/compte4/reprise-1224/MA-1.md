@@ -115,3 +115,19 @@ Prochain pas : trois gardes rouges à accorder : `ln-struktur-a-extraktion.test.
 - 6d75e8cfc7c : c4/ma-fragen-rest-suite-1224 réunit S5, MA-3 et mon lot, conflits réglés. « Je ne viens pas » menait au Wochenplan ; maintenant Wily demande si la personne est malade.
 - d394a6db880 : même branche, réunie avec le train 33 (55d7ed87744), pour ouvrir le train 34. Essais de Wily : 4354 verts, puis un essai de plus, vert aussi (« ich komme » avec « nicht », « später » ou « aber » ne confirme jamais).
 - c1863df03c1 (20:43) : c4/ma-psa-beleg-1224, deux points signalés par MA-3 : la PSA de la Schicht et le Tankbeleg. La liste de PSA n'arrivait pas jusqu'à Wily dans l'app montée, alors que les essais étaient verts : source ajoutée (maPsaSoll).
+
+## 24.12. 21:37 — la journée avec Wily, avant et après
+
+Lot `b271cb16a16` (`c4/ma-tag-wily-1224`). Phrases écrites à l'aveugle, jouées dans l'app montée au banc, 360 de large, profil Sakra.
+
+| liste | avant | après |
+|---|---|---|
+| journée 1 (allemand cassé, turc, polonais), app montée | 51 fausses sur 108, 8 trop longues | 0 fausse, 0 trop longue |
+| journée 2 (les mêmes, plus français, anglais, roumain), app montée pour ces trois-là | environ 60 ratées sur 192 à la première lecture | 1 ratée sur les 96 jouées |
+| journée 3, première lecture jamais vue | 93 justes sur 120 | mots ajoutés ensuite, au test seulement |
+| 48 pièges (« pas encore arrivé », « collègue malade ») | | 0 pris pour l'inverse |
+
+- Chiffre honnête pour des phrases neuves : 78 % (93 sur 120), avant que les mots de la liste 3 soient ajoutés. En production, le reste passe encore par la reformulation IA, absente du banc.
+- Reste non lu : « did 6 to 14:30 today », « baustelle wo straße nummer bitte ».
+- Train 34 : le build mourait à 14 Go, cause `stilleBetten.js`. Garde : `src/__tests__/worker-allein-1224.test.js`.
+- Pas essayé : vrai téléphone, vraie voix, vraie base.
