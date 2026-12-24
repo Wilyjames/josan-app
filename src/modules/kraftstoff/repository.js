@@ -1610,7 +1610,7 @@ const kv = {
     // Après le droit et après l'idempotence (K035) : une porte qui juge le
     // magasin avant le droit a déjà ouvert.
     // AUDIT 08.12 (G17) : le mois jugé est celui de l ÉCRITURE (aujourd hui, Berlin), plus celui de la demande — une avance d un mois clos se constate encore.
-    await monatsTor(String(berlinTag(jetzt) || jetzt).slice(0, 7)); const teilRest = teilOffenerBetrag(S, tx.anfrageId); const rest = teilRest != null ? rund2(-teilRest) : rund2(-rueckforderungBetrag(a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
+    await monatsTor(String(berlinTag(jetzt) || jetzt).slice(0, 7)); const teilRest = teilOffenerBetrag(S, tx.anfrageId); const rest = rund2(-rueckforderungBetrag(teilRest != null ? { betragFreigegeben: teilRest } : a && a.betragFreigegeben != null ? a : { betragFreigegeben: tx.betrag }, teilRest != null ? null : S.belege.find((b) => b.transaktionId === transaktionId && !b.geloescht))); if (!(rest < 0)) throw new Error("Der Betrag steht bereits vollständig als Beleg-Differenz auf dem Kraftstoff-Konto");   // 27.10.2026 (défaut 1) : la différence déjà portée par le Beleg ne se compte pas deux fois — seul le RESTE devient fehlendes Geld
     const bewegung = { id: uid(), maId, betrag: rest, grund: "storno_vorschuss",
       refId: transaktionId, notiz: clean(grund), createdAt: jetzt };
     await sSet(FUELREQ_KEY, { ...S,
