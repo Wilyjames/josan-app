@@ -523,6 +523,10 @@ export const RECHTE_APP = Object.freeze([
   Object.freeze(["{view===\"planspiel_freigabe\"&&<PlanspielFreigabe tt={tt}/>}{view===\"stamm\"&&<FreigabeTuer drole={drole} onZiel={oeffneZiel} tt={tt}/>}", ""]),
 ]);
 export const A6_APP = Object.freeze([
+  // abwesenheit:nach_maid_1224 (24.12, AUS) : l'absence se lit au numéro de la personne
+  Object.freeze([" import { absenzenFuer, maIdAusName } from \"../modules/bestaetigung/abwesendNachMaId1224.js\";", ""]),
+  Object.freeze(["const maId=(name)=>maIdAusName(data.stammdaten,name),alleAbs=abs;\n    const istAbwesend=", "const maId=(name)=>maByName(data.stammdaten,name)?.id;\n    const istAbwesend="]),
+  Object.freeze(["if(!isoTag)return null;const abs=absenzenFuer({antraege,abs:alleAbs,sd:data.stammdaten,name,id,iso:isoTag});\n", "if(!isoTag)return null;\n"]),
   // Lot 15 (23.12) : les deux tables du Material sont des cartes au téléphone, chaque case porte son mot
   Object.freeze(["table-scroll tbl-karten\"><table cla", "table-scroll\"><table cla"]),
   Object.freeze(["        <td data-l={tt(\"Tag · Datum\")} style={{whit", "        <td style={{whit"]),

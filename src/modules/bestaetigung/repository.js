@@ -36,7 +36,7 @@ import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErled
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js"; import { mitInstant } from "./glockeInstant.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus, schichtEnde } from "./logic.js"; import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2)
 import { eigeneSchichtenVon } from "./logic.js";   // I157d (19.12) : ma:sicht_nur_ich_1219, AUS = rien
-import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
+import { wKeyFuerEintrag, wKeySuchen, maIdAusFaellige, nameFuerEintrag, eintragLesen, homonymKeinNamensrueckfallAn } from "./homonymSchluessel.js"; import { nachMaIdAn } from "./abwesendNachMaId1224.js";   // A22 : deux homonymes, deux cles de semaine (ma:homonym_kein_namensrueckfall, AUS) import { schalterAn } from "../../data/backendFlag.js";   // revue 11.11 (D2) : interrupteur WOCHE_ABLEHNUNG_KOMMEND
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend, nimmRueckZurueck } from "./rueck.js"; import { sperreAlleSchichtenAn } from "./sperreAlleSchichtenSchalter.js";   // T42 mois clos : rueck:sperre_alle_schichten (AUS)
 import { rueckwirkendFehler, ablehnungGrundFehler } from "./versionierung.js";
 import { erfassenNachConf2An } from "./erfassenNachConf2Schalter.js"; import { planTor, planTorWoche } from "./planTor.js"; import { gehalteneAntwortMelden, gehalteneGlockeErledigen, gehalteneWocheMelden } from "./gehalteneGlocke.js"; import { gehalteneAntwortSpuren } from "./gehaltenerVerlauf.js"; import { ohneNetzMerken, ohneNetzVorher, ohneNetzGehaltenMerken, conf2RejeuTorEinrichten } from "./conf2RejeuTor.js";   // LOHN 18.11 ticket M3 (b) : bestaetigung:erfassen_nach_conf2_1118 (AUS) · CONF2-1 (21.11) : planTor, la clé du moment relue au plan du magasin
@@ -1018,7 +1018,7 @@ const _rueckRepositoryRoh = {
       const dk = `${k.tag}|${k.name}|${k.schichtKey}`;
       if (offen.has(dk)) continue;
       offen.add(dk);
-      const wk = wKeySuchen(neuConf2, k.tag, k.name, null) || wKey(k.tag, k.name);   // A22
+      const nr = (nachMaIdAn() && k.maId) || null, wk = nr ? wKeyFuerEintrag(neuConf2, k.tag, k.name, nr) : wKeySuchen(neuConf2, k.tag, k.name, null) || wKey(k.tag, k.name);   // A22 ; abwesenheit:nach_maid_1224 : la semaine de CETTE personne, pas celle de son homonyme
       const alt = neuConf2[wk] || { schichten: {} };
       // ------------------------------------------------------------
       //  16.10.2026 · BUGS-947 S098-4 — LA BASCULE AUTOMATIQUE FAISAIT ROUGIR
@@ -1035,13 +1035,13 @@ const _rueckRepositoryRoh = {
       const seine = weekEinsaetze(week)
         .filter((e) => (e.wirk.zaehlt || e.unbestaetigt) && gleicherName(e.name, k.name))
         .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
-      const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, wk, k), seine, wk in conf2);   // HF 19.11
+      const basis = materialisiereLegacy({ ...alt.schichten }, v1(conf, wk, k, nr), seine, wk in conf2);   // HF 19.11
       //  P3 P48 (14.11.2026) : « abgelehnt » pour un jour STRICTEMENT à venir, sous
       //  `abwesenheit:kollision_zukunft_abgelehnt` ; « pendeln » partout ailleurs, et
       //  partout sous AUS. Le fall, la cloche et la trace disent le MÊME mot que l'entrée.
       const st48 = abwesenheitStatusFuer(k, jetzt);
       geschrieben.add(st48);
-      neuConf2[wk] = { ...alt, ts, schichten: { ...basis,
+      neuConf2[wk] = { ...alt, ...(nr ? nameFuerEintrag(wk, k.tag, k.name) : {}), ts, schichten: { ...basis,
         [k.schichtKey]: { st: st48, ts, quelle: "app", grund: abwesenheitGrundFuer(k, st48) } } };
       neueFaelle.push({
         id: uid(), tag: k.tag, name: k.name, schichtKey: k.schichtKey, day: k.day,
