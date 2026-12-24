@@ -31,7 +31,7 @@ export const ASSISTENT_FRAGE = Object.freeze([
     "J\")}</span>\n        <span className=\"ja-wer\">Josan"]),
   Object.freeze(["&& !f.nachfrage ",
     ""]),
-  Object.freeze(["{f.nachfrage ? null : <p className=\"ja-quelle\">{tt(\"Verfeinern\")}</p>}",
+  Object.freeze(["{f.nachfrage ? null : <p className=\"ja-quelle\">{tt(f.vorschlagTitel || \"Verfeinern\")}</p>}",
     "<p className=\"ja-quelle\">{tt(\"Verfeinern\")}</p>"]),
   Object.freeze(["{f.nachfrage ? \"ja-btn ja-btn-stark\" : \"ja-chip\"}",
     "\"ja-chip\""]),
