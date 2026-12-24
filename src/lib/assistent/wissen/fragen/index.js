@@ -18,7 +18,7 @@ import { erkennen, naechste, nameFinden, teile, flach, FIRMA } from "./erkennen.
 import { panne } from "../../selbstLesen1224.js"; import { LESER } from "./leser/index.js"; import { freiFinden } from "./leser/frei.js";
 import { txt, liste, zeitpunkt, sehenKann, zeitraum, plusTage, datum } from "./werkzeug.js";
 import { nachfrageFuer } from "./nachfrage1224.js"; import { geldSchluessel, geldUmleiten } from "./geldZeit1224.js"; import { wasJetzt } from "./folgen.js"; import { loesungFuer } from "./loesung1224.js"; export { folgeLesen, gemerkt } from "./faden1224.js";
-import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
+import { nurOffene } from "./leser/zahl1224.js"; import { fremdeFrage, unbekannteFrage, nichtGefunden, LISTE_FEHLT, namenImSatz, aehnliche, mitName, namensForm } from "./personFrage.js";
 import { zwillingDazu } from "../../gesprochenZwilling1224.js"; import { zwillingZeile, ZWILLING_QUELLE } from "./leser/zwilling.js";
 
 /** Une lecture vaut une minute ; après, la question la redemande. */
@@ -40,6 +40,7 @@ export function quellenSchluessel(name, f) {
   if (!z) return name;
   const seit = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : "gestern";
   if (name === "verlauf") return `${name}|${!z.genannt && f.verlaufSeit ? f.verlaufSeit : seit}`;
+  if (name === "zahlDetail") return f.zahlOffen ? `${name}|offen` : name;   // FONCTIONS-1 24.12 : die offene Zahl hat der Schirm schon gerechnet
   if (name === "lohnGeld") return `${name}|${lohnGeldMonate(f).mk}`;
   if (name === "statistikZeit") return `${name}|${geldSchluessel(f)}`;
   if (name === "checkin") return `${name}|${z.genannt === "tag" ? z.tag : z.heute}`;
@@ -151,6 +152,7 @@ export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
   if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf || L.ansichtFrei || L.auchFrei ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
+  if (nurOffene(f, kontext && kontext.drole)) f.zahlOffen = true;
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant
   const zwDazu = kontext && kontext.drole && !f.id.startsWith("zw-") && EIGENE_LISTE.has(f.id) ? zwillingDazu(f.roh || f.text) : null;   // die eigene Liste zuerst, dann eine Zeile vom Zwilling
   for (const [namen, muss] of [[liste(L.braucht), true], [[...liste(L.gern), ...(zwDazu ? [ZWILLING_QUELLE[zwDazu]] : [])], false]]) for (const n of namen) {
