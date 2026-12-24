@@ -2378,3 +2378,21 @@ function rejeuJeWoche(liste) {
   for (const k of liste.filter((x) => x.grund === KONFLIKT_OHNE_WAHL)) { const da = raus.find((x) => x.tag === k.tag); if (!da) raus.push({ ...k }); else { const t = konfliktNochNichtGesagt(k.text, da.text); if (t) da.text = `${da.text} ${t}`; } }
   return raus;
 }
+/** JUMEAU-2 (24.12.2026) — Rückgängig d'un choix entre deux saisies : le conflit redevient ouvert, avec ses deux valeurs. Avait-on posé la sienne,
+ *  la valeur enregistrée revient d'abord (seulement si la case porte encore la sienne). Même file, mêmes gardes : writeWeekZusammengefuehrt. */
+import { sagbar, RUECK_TEXT } from "../../lib/rueckBild1224.js";
+const wertAn1224 = (w, pfad) => String(pfad || "").split(".").reduce((o, t) => (o == null ? undefined : o[t]), w);
+const gleich1224 = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+async function planKonfliktWiederOffen(tag, k, wahl, grund) {
+  if (!k || !k.pfad) throw sagbar(RUECK_TEXT.ohne);
+  let woche = await planungRepository.readWeek(tag);
+  if (!gleich1224(wertAn1224(woche, k.pfad), wahl === "meins" ? k.meins : k.server)) throw sagbar(RUECK_TEXT.geaendert);
+  if (wahl === "meins") {
+    const ang = konfliktAnwenden(woche, k.pfad, k.server); if (!ang.gesetzt) throw sagbar("Diese Stelle gibt es im Plan nicht mehr.");
+    woche = (await planungRepository.writeWeekZusammengefuehrt(tag, ang.woche)).woche;
+  }
+  _konflikte.set(tag, (_konflikte.get(tag) || []).filter((x) => x.pfad !== k.pfad).concat([k])); konfliktHalten(tag, [k], woche);
+  await logEreignis({ domaene: "plan", aktion: "plan_konflikt_wieder_offen", ref: tag, grund: grund || "Rückgängig", details: { tag, pfad: k.pfad, wahl } });
+  return { offen: _konflikte.get(tag) };
+}
+planungRepository.planKonfliktWiederOffen = mitWache({ planKonfliktWiederOffen }, torWache("plan")).planKonfliktWiederOffen;

@@ -32,12 +32,14 @@ export function gesteRegistrieren(g) {
   const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
     entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h,
     deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null, ...(g.deckelFuer && txt(g.deckelFuerGrund) ? { deckelFuerGrund: txt(g.deckelFuerGrund) } : {}),
-    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(typeof g.worauf === "function" ? { worauf: g.worauf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}), ...(typeof g.sammelSchluessel === "function" && typeof g.sammelAusfuehren === "function" ? { sammelSchluessel: g.sammelSchluessel, sammelAusfuehren: g.sammelAusfuehren } : {}) /* sammeln.js : mehrere Aufträge, ein Geste */ });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
+    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.rueckGeht === "function" ? { rueckGeht: g.rueckGeht } : {}) /* JUMEAU-2 24.12 */, ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(typeof g.worauf === "function" ? { worauf: g.worauf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}), ...(typeof g.sammelSchluessel === "function" && typeof g.sammelAusfuehren === "function" ? { sammelSchluessel: g.sammelSchluessel, sammelAusfuehren: g.sammelAusfuehren } : {}) /* sammeln.js : mehrere Aufträge, ein Geste */ });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
   registre.set(f.id, f);
   return f;
 }
 /** Le geste enregistré, ou null. */
 export const gesteVon = (id) => registre.get(txt(id)) || null;
+/** JUMEAU-2 (24.12.) : CET ordre peut-il être repris ? `rueckGeht(ergebnis)` : le retour a besoin de ce que l'exécution a gardé ; un ordre d'avant n'a rien. */
+export const rueckMoeglich = (g, auftrag) => !!(g && g.rueckgaengig) && (!g.rueckGeht || g.rueckGeht((auftrag && auftrag.ergebnis) || {}) === true);
 /** Tous les gestes (pour le Regler). */
 export const gestenAlle = () => [...registre.values()];
 /** Le plafond d'un geste : 2 sans ausfuehren, 3 sans rueckgaengig, sinon 4 (5 : V12) ; puis son `deckel` fixe et, pour un

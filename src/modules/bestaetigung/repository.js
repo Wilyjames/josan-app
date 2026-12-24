@@ -1174,3 +1174,5 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
     queryClient.invalidateQueries({ queryKey: ["unbestaetigt"] });
   } catch { /* hors React */ }
 }
+/** JUMEAU-2 (24.12.2026) — les portes nues pour rueckweg1224.js : lui tient déjà la file et la garde du droit. */
+export const bestaetigungTueren1224 = Object.freeze({ woche: _bestaetigungRepositoryRoh, rueck: _rueckRepositoryRoh });
