@@ -123,6 +123,14 @@ export function fristenEcht(antwort, { heute, stunden = FRIST_BALD_STUNDEN, fehl
   };
 }
 
+/** Même objet et même état : une seule ligne, avec son nombre (24.12. : trente lignes « Rechnung fehlt » poussaient tout le reste hors de l'écran).
+ *  `jeTag` : par date aussi ; sinon la plus ancienne date. Le code interne en fin de titre, « (ln_fehlt) », ne se lit pas. */
+export function fristenZusammen(zeilen, { jeTag = false } = {}) {
+  const m = new Map();
+  for (const z of zeilen) { const titel = z.titel.replace(/\s*\([a-z0-9]+(?:_[a-z0-9]+)+\)$/, ""), k = jeTag ? `${titel}|${z.frist}` : titel, da = m.get(k); if (da) { da.zahl += 1; if (z.frist < da.frist) da.frist = z.frist; } else m.set(k, { ...z, titel, zahl: 1 }); }
+  return [...m.values()];
+}
+
 // ---------------------------------------------------------------- Karte und Abhängigkeiten (l. 781)
 /** La distance enregistrée d'une Unterkunft (champ `entfernungKm` du module Unterkunft), sinon null. Jamais estimée. */
 const kmVon = (u) => { const n = Number(String(u && u.entfernungKm != null ? u.entfernungKm : "").replace(",", ".")); return u && u.entfernungKm !== "" && u.entfernungKm != null && Number.isFinite(n) && n >= 0 ? n : null; };

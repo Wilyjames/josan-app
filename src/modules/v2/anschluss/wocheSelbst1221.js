@@ -17,10 +17,11 @@
 //  Clé AUS (ou concept:v2_echte_daten_1217 AUS) : rien n'est chargé, lu ni déposé (à l'octet).
 // ============================================================
 import { schalterAn } from "../../../lib/schalterKarte.js";
-import { appStand, appStandMelden, appStandTeilMelden } from "./appStand.js";
+import { appStand, appStandAbonnieren, appStandMelden, appStandTeilMelden } from "./appStand.js";
 import { v2EchteDatenAn } from "./schalter.js";
 import { appTorTeil, appTorSetzen } from "../kern/appTor.js";
 import { aktuellerLeser } from "./sicht.js";
+import { aufNachgelesen } from "../../../lib/leseWiederDa.js";
 
 export const V2_WOCHE_SELBST = "fix:v2_wochenplan_selbst_1221";
 export const v2WocheSelbstSchalterAn = () => { try { return schalterAn(V2_WOCHE_SELBST) === true; } catch { return false; } };
@@ -55,12 +56,14 @@ function zusagenMelden(m) {
 }
 
 let zuletzt = -Infinity;
-let laeuft = null;
+let laeuft = null, horcht = null;
 const darfPlan = () => { try { const L = aktuellerLeser(); return !!(L && L.darf && L.darf.plan); } catch { return false; } };
 /** Lance la lecture (au plus une fois par `abstand`, sauf `sofort`). → la promesse (true/false) ou false. Ne lève jamais. */
 export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetzt = () => Date.now(), sofort = false, abstand = NEU_LESEN_MS } = {}) {
   try {
-    if (!an() || !darf()) return false;
+    if (!an()) return false;
+    if (!horcht) horcht = aufNachgelesen((f) => { wocheSelbstNachholen(f); });   // avant les droits : au démarrage ils ne sont pas encore lus
+    if (!darf()) return false;
     if (laeuft) return laeuft;
     const t = jetzt();
     if (!sofort && t - zuletzt < abstand) return false;   // un écran (re)monté : au plus une lecture par minute ; le minuteur : toutes les 5 minutes
@@ -86,5 +89,24 @@ export function wocheSelbstAnstossen({ an = wocheSelbstAn, darf = darfPlan, jetz
     return laeuft;
   } catch { return false; }
 }
+/** Un écran qui montre le plan s'abonne ICI (24.12., Leitwerk vide) : l'abonnement fait aussi lire la semaine, puis ses
+ *  ressources (véhicules, lits, matériel : sans elles, « fehlt … » et les Ausfallpunkte manquent ; une fois en 5 minutes, zusatz.js). Avant, la lecture partait par hasard du
+ *  panneau « Josan denkt mit » ; josan:zwilling_eins_1223 l'a remplacé par une ligne, et « Dienste », « Ausfallpunkte », « Optionen » restaient « nicht geladen ».
+ *  Droits pas encore lus à l'ouverture : quelques essais de plus, puis toutes les 5 minutes. Clé AUS : l'abonnement seul. */
+export const VERSUCHE_MS = Object.freeze([2000, 6000, 15000]);
+const dazuLesen = () => { const laden = appTorTeil("v2Zufuhr"); return typeof laden !== "function" ? null : Promise.resolve().then(() => laden()).then((m) => (m && m.v2ZusatzLaden ? m.v2ZusatzLaden({ an: v2EchteDatenAn }) : null)).catch(() => null); };
+export function appStandLesend(f, { stoss = wocheSelbstAnstossen, dazu = dazuLesen, an = wocheSelbstAn } = {}) {
+  const ab = appStandAbonnieren(f); if (!an()) return ab;
+  const lies = () => { Promise.resolve(stoss({ abstand: 60000 })).then(() => { if (appStand()) dazu(); }, () => {}); }; lies();
+  const uhren = VERSUCHE_MS.map((ms) => setTimeout(() => { if (!appStand()) lies(); }, ms)), takt = setInterval(lies, NEU_LESEN_MS);
+  return () => { ab(); uhren.forEach(clearTimeout); clearInterval(takt); };
+}
+/** MA-3 (24.12., netz:lese_bremse_1224) : la source du plan répond de nouveau. Une lecture tombée comptait comme faite, et l'accueil disait
+ *  « nicht gelesen » jusqu'au prochain passage (5 minutes). Rien de déposé → on relit maintenant ; une lecture encore en route d'abord. */
+export async function wocheSelbstNachholen(fams, opt = {}) {
+  if (!fams || !fams.has("plan") || appStand()) return false;
+  const lief = laeuft; if (lief && (await lief)) return true;
+  return appStand() ? false : wocheSelbstAnstossen({ ...opt, sofort: true });
+}
 /** Bancs seulement. */
-export function _wocheSelbstLeeren() { zuletzt = -Infinity; laeuft = null; MEINE = null; }
+export function _wocheSelbstLeeren() { zuletzt = -Infinity; laeuft = null; MEINE = null; if (horcht) horcht(); horcht = null; }

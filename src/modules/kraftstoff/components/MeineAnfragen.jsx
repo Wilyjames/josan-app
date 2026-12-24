@@ -521,8 +521,8 @@ export default function MeineAnfragen({ me, toast, nurLesen = false }) {
                   CLASSE (st.farbe) ne distingue pas tous les statuts entre
                   eux ; `data-status` porte la clé de `statusInfo`, jamais le
                   mot traduit — aucun changement visuel. */}
-              <span className={"kf-chip " + st.farbe} data-status={st.key} style={st.farbe === "blau" ? blauDunkel() : undefined}>{tt(st.label)}</span>
-              {a.offlineWartend && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.wartet-auf-netz">⏳ {tt(WARTET_AUF_NETZ)}</span>}
+              <span className={"kf-chip " + st.farbe} data-status={st.key} style={st.farbe === "blau" ? blauDunkel() : undefined}>{tt(a.belegWartet ? "Tankbeleg" : st.label)}</span>
+              {(a.offlineWartend || a.belegWartet) && <span className="kf-chip orange" data-anker="kraftstoff.anfrage.wartet-auf-netz">⏳ {tt(WARTET_AUF_NETZ)}</span>}
               {fehlt && <span className="kf-chip rot">🧾 {tt("Tankbeleg fehlt")}</span>}
               <span className="kf-item-d">{tsLabel(a.createdAt)}</span>
             </div>
