@@ -3704,7 +3704,7 @@ function fichenMitnehmen(key,val,teil){
   if(DEMO||!SCHRUMPF_SCHLUESSEL.test(key)||!teil||!teil.dok||!teil.dok.id||!Array.isArray(val))return val;
   const e=ausstandLesen()[key];
   if(!eintragMeins(e)||e.grund==="verweigert"||!e.fb||!Array.isArray(e.fb.e))return val;
-  const ids=new Set(e.fb.e.map(String));ids.delete(String(teil.dok.id));
+  const ids=new Set(e.fb.e.map(String).filter((id)=>!e.vorab||hatFeld(e.fb.b,id)));ids.delete(String(teil.dok.id));   // `vorab` : une écriture encore en route n'attend pas, elle répond elle-même (double clic)
   if(!ids.size)return val;
   const meins=lies(e.json);
   return Array.isArray(meins)?fichenAuflegen(val,meins,ids):val;

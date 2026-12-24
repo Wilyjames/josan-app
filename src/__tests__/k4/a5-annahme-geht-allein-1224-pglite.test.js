@@ -115,7 +115,7 @@ beforeAll(async () => {
   gabarit = r.gabarit;
   dok = (id) => ({ ...O.neuesDokument({ id, ...r.entwurf, jetzt: "2026-10-05T06:00:00.000Z" }), zustand: "gesendet" });
   await admin("insert into public.app_state (key, value, version) values ($1, $2, 7)",
-    [KEY, JSON.stringify([...["fiche", "schluessel"].flatMap((m) => [1, 2, "2b", 3, 4, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map((n) => dok(`lnw-${m}-${n}`))), BALLAST])]);
+    [KEY, JSON.stringify([...["fiche", "schluessel"].flatMap((m) => [1, 2, "2b", 3, 4, 6, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26].map((n) => dok(`lnw-${m}-${n}`))), BALLAST])]);
   await admin("insert into public.app_config (key, value) values ('kv_spiegel', '{\"dokumente\":\"an\"}'::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value");
   await admin("select public.kv_spiegel_angleichen('dokumente', true)");
   for (const m of ["warn", "log", "info", "error"]) vi.spyOn(console, m).mockImplementation(() => {});
@@ -312,5 +312,17 @@ for (const modus of ["schluessel", "fiche"]) describe(`nichts verloren, nichts z
     const q = JSON.parse(ls.get("ausstand:schreiben")), k = Object.keys(q).find((y) => y.endsWith(KEY));
     expect(k && JSON.parse(q[k].json).find((d) => d.id === x(22)).unterschriften.length, "die Entscheidung ist noch da").toBe(1);
     expect(D.S.teilAbgelehnteSchreibungen().map((e) => e.key)).toEqual([KEY]);
+  }, 120000);
+
+  it("⑫ der Server antwortet erst nach einer Weile mit einem Fehler, die Person entscheidet inzwischen weiter : alle drei kommen an", async () => {
+    leeren(); const D = await geraet(); await D.S.sGet(KEY, []); const echt = D.SB.supabase.rpc;
+    D.SB.supabase.rpc = function (name, args) {
+      if (name !== "dokument_setzen") return echt.call(D.SB.supabase, name, args);
+      const p = new Promise((f) => setTimeout(() => f({ data: null, error: { message: "TypeError: Failed to fetch" }, status: 0 }), 400));
+      return { abortSignal() { return this; }, then: (a, b) => p.then(a, b) };
+    };
+    try { const g = []; for (const n of [24, 25, 26]) { g.push(zeichnen(D, x(n))); await new Promise((f) => setTimeout(f, 150)); } await Promise.all(g); } finally { D.SB.supabase.rpc = echt; }
+    await fremdeFiche("l" + modus); await senden(D);
+    expect([await unterschrieben(x(24)), await unterschrieben(x(25)), await unterschrieben(x(26)), dokuQueue(D.S).length]).toEqual([["sakra"], ["sakra"], ["sakra"], 0]);
   }, 120000);
 });
