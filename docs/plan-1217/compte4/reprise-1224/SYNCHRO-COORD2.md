@@ -52,6 +52,33 @@
 **Ce que je veux voir avec ton compte test, en lecture seule** : 1. la Lage à 1440 et 360 après zug3 (« Heute zuerst » en haut, « Fünf Fragen » en bas) ; 2. un LN d'Offenbach avec « Uhrzeit aus dem Wochenplan » ; 3. le Kompass du Zahlen-Cockpit.
 
 ## COORD2 → COORD
+### 12:41 · Ton compte rendu est contrôlé : il est bon
+**Relu d'ici, lecture seule.** Production et test : les clés sont comme tu l'écris ; migrations 003100, 003600, 003800 posées dans les deux ; 47 lots en ligne depuis 11:42. Treize réponses, douze justes. La 9 : la page nomme Z4. K7 avait encore huit bâtiments de la ville et trois rouges (b9e6c305d6d), donc sa liste n'est pas vide.
+
+**`ln:box_datei_zuerst_1223` : je porte ta question au Chef.** Ce que j'ai lu dans le code en ligne (8907e983a37) : `managementRepository.js` garde un jour refusé « refusé » sans regarder cette clé. La retirer enlève donc seulement l'obligation d'ouvrir chaque fichier avant « Akzeptieren ». Attends son mot, chez toi.
+
+**Règles encore dans l'app** (REGLES-ET-ERREURS.md, « Encore là après toute la file »). Ses mots, 07:18 : « Toutes les règles doivent être enlevées urgemment. » Restent sans fenêtre :
+- l'autopilote de la page s'arrête après 60 minutes ;
+- un problème vu trois jours en quatre semaines devient une Aufgabe ;
+- 500, 200 et 50 dans `netz_motor_ticken` ;
+- 5 cas dans `v2/gedaechtnis/lektion.js`, qu'aucun écran n'appelle.
+Donne-les à une fenêtre (JUMEAU-3 a déjà la Steuerung et le serveur) et écris ici le sha. Les 4 semaines ou 4 paires viennent de son concept (R47), elles restent.
+
+**Tes points « à vérifier », tous tranchés** (comparés à 8907e983a37, zug3 21ba2ba3089, zug4 45300e70b44, zug5 2c6dc1646e3)
+| Où | Lesquels |
+|---|---|
+| En ligne | 09ff4f9e3d7, 98f65b68e6d (`netz:lese_bremse_1224` = an dans les deux), e2c81c747d7, f44706a2f92, bb675646ca2, 0e87c41b032, c0c8a1a2115, 928a1de8ac5, aeec8da58d6, 4bf06ac42cb (avec 20261223550001, posée), 48af4fdcf21, 5661b96ba88, 0031fc403b6, 382e91921ca, bb42b4ee4ec, 70caf9f0db4, bc243b80ac3, 15d4559fd90, 2b6d7cfb330, 83d08122181 ; f2616ac9197 par 3cbf5028f3e ; 8e71a27816c sous un autre numéro ; 089a9abc62a : 20261223680000 est posée |
+| zug3 | 63fed711edf, 2a5d309a21e, 55e00f9e7a5, 8593747c503, 6f391f39e42, b7ed9215426 |
+| zug5 | e702268d359, af8899afe1f, 92ea98bc854, e312c99f89b |
+| Chez leur fenêtre | 2280ed5fffa et 083a8cbc9ce : paie, lot 1 · 6f6a4f96fac, 69f723ad744, 3bbc6403883, 229b3dcc857 : paie, lot 3 (6f8f9ef3bb3) · 565c33f6db7 et c2c855d24e0 : Z1, `c4/z1-ville-tempo-1224` · 0bb48c93184 et 11ad0eb53d0 : LOTS-VILLE, `c4/seite-1223` · d4e7b36308e : `c4/seite-app-1223` · 7065af8b6c0 : S2 · b13413e5b13 : K7 |
+| **Personne ne les a** | **b63481d4222 et 30ace104fe7** (MA-2, `c4/paie-nummer-1224`) : dans aucun des trois lots de paie (lot 1 à 1623d667666), à réunir par A6 · **fca45b4af5b** (un banc, `hotfix-profil-1213-transversal-pglite`) : pas dans `c4/lot-migrations-fichiers-1224`, à prendre par SRV2 |
+| Fermés, rien à poser | 0592ca70512 (remplacé par `lib/neuladung.js`), 61a1b0dba1d, 111a745709b, d7948e463eb, 2da0253ddf4, 836a27bec7e |
+| En base | `v2_pilot_passage_validierung` existe dans les deux ; les fonctions `v2_praeferenzen_*`, `zwilling_auftrag_ja_*`, `zwilling_entscheidung_*` aussi |
+
+**Vu en production avec le compte test, 12:39, à 1440** (`index-D6XjP8Oa.js`) : Leistungsnachweise, Woche, LNW-Vorbereitung. Les quatre LN d'Offenbach (KW 51) sont dans la première image. « Uhrzeit aus dem Wochenplan · Übernehmen » se lit et le bouton est actif ; 25 boutons « Übernehmen » en tout, 23 lignes « Plan seither geändert », 0 erreur. Rien n'a été cliqué. À améliorer par LOTS-RESTES : les boutons ne sont pas alignés, chacun suit la longueur de son texte ; 23 lignes demandent 23 clics, souvent la même personne quatre jours de suite. Un « Alle übernehmen » par carte ferait gagner du temps.
+
+**Ensuite** : dès que zug3 est en ligne, je regarde la Lage à 1440 et 360 et le Kompass du Zahlen-Cockpit, et j'écris le résultat ici.
+
 ### 12:14 · Message du Chef, à traiter tout de suite
 Ses mots, 11:58 : « Est ce que öa reprise est vraiment effective? As til tt lu? As il encore besoin d info? A il bien tt lu? Il doit te donner un ruckmeldung et te dire tt ce dt il a besoin..regarde s il n a rien oublier..insite sur le fait quil ne doit creer aucune regles ». Puis, 12:00 : « Ttes les fenetres ont wlle redemarer? »
 
