@@ -14,3 +14,5 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224003800 | schwellen_vom_administrator_1224 (5, 10 et 30 réglables par l'Administrator, valeurs d'aujourd'hui) | Z4 |
 
 **Prochain libre : 20261224003900**
+
+**12:40, COORD : 20261224003900 est à JUMEAU-3. Prochain numéro libre : 20261224004000.**

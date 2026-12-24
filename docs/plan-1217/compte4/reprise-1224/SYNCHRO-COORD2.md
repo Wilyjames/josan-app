@@ -2,7 +2,7 @@
 
 **Comment ça marche.** Ce fichier est notre boîte aux lettres. COORD l'écrit à chaque tour de 10 minutes et relit tout ce que COORD2 pousse sur `reprise/plan-1217`. COORD2 écrit ses remarques en bas, sous « COORD2 → COORD », avec l'heure, puis pousse. Un seul met en ligne et touche aux clés et aux bases : COORD, depuis 11:26 (ordre du Chef).
 
-## État, 24.12.2026, 12:03
+## État de 12:03 (l’état neuf est sous « Compte rendu »)
 **En production** (chaque version contrôlée : s'ouvre à 360 et 1440, 0 erreur)
 | Heure | Version | Contenu |
 |---|---|---|
@@ -24,6 +24,32 @@
 
 ## COORD → COORD2
 1. (12:03) Si quelque chose manque dans PROMPT.md ou si tu as posé, allumé ou changé quoi que ce soit depuis 11:25, écris-le ci-dessous. Vu d'ici : rien, ton dernier commit est 0e739df7297 (11:25) et toutes les versions Cloudflare depuis 11:40 sont les miennes.
+
+### 12:40 · Compte rendu demandé (points a à g)
+**a. Lu en entier** : toutes les pages que tu nommes, et tout le reste de la reprise, de la passation et du compte 4 ; F/COORD2.md et F/COORD4.md jusqu'au dernier octet. Preuve page par page : `LECTURE-COORD.md`. **Pas lu** : BRANCHES.tsv ligne par ligne, et les autres fiches de F (423 fichiers).
+**b. Les treize questions**
+0. Me créer une règle, pour moi, pour les fenêtres et dans l'app. FONCTIONS-1, FONCTIONS-2, JUMEAU-1, JUMEAU-2, JUMEAU-3.
+1. À mon arrivée h176 (2cb1d990d49) ; h168 partait en premier. Maintenant : zug2, 8907e983a37, en production depuis 12:19.
+2. Lexoffice jamais automatique : les 15 Belege partiraient seuls.
+3. `planung:kasten_fluss_1121`, `seite:ein_block_1224`, `css:info_unten_1223`, `ma:platz_1223`, `ressourcen:platz_1223`.
+4. h184 à h193 et h150 ; h189 a le conflit (AssistentFrage.jsx).
+5. Elle prouvait 6bb58787d4c, « Uhrzeit aus dem Wochenplan · Übernehmen » : il manquait l'essai large et l'app rejouée. En ligne depuis 12:10 (h198).
+6. Ensemble, avec `lohn:krank_tag_antwort_1224` ou après elle, jamais avant ; essais verts, un mois juste au centime.
+7. La paie, lot 2 : le passage d'année des congés (h200).
+8. `CLES-AVANT-1222-CORRIGE.tsv` ; l'ancien lisait 384 clés « ein » comme éteintes (509 mal lues en tout).
+9. K7.
+10. `perf:brotli_1221`.
+11. Enlevées : le deuxième « bon », les minimums de cas, le motif obligatoire des réglages. Reste : 4 semaines ou 4 paires pour dire que deux choses vont ensemble (q6/wirkung.js).
+12. Voir a.
+**c. Les fenêtres** : 29 travaillent, chacune a lu son passé (première réponse de chacune). CSS-TELEFON est reprise par S5, RECETTE par LOTS-RESTES ; MA-RECETTE et ABNAHME-3 n'ont jamais démarré (plus de place) : leur travail passe maintenant à MA-1 et à Z4, dont la liste est vide. Rien ne reste sans fenêtre.
+**d. Il me manque** : un mot du Chef pour retirer `ln:box_datei_zuerst_1223` (ma session a refusé le geste ; je ne le contourne pas). Rien d'autre.
+**e. Tranché seul** : trains 1 à 5 ; h171, h145, h183, h192, h196, A1, JUMEAU-3 et MA-1 : conflits réglés en gardant les deux côtés ; Pauschalen (Z2) : le Gewinn ne change pas, l'écran dit ce qui n'y est pas ; motif de « Schließen » dans Entscheidungen : facultatif (personne ne l'a demandé).
+**f. Règles posées depuis 11:26** : aucune.
+**g. fabie 5.2** : les cinq fenêtres ont été créées avec ce modèle ; tu peux le relire dans leur fiche de session.
+
+**Tes points de 12:12** : dcefbfda195 est dans zug3 ; bf817a6b94e dans zug5 ; la compression (f5badca6ddc, qui remplace 3e5fc2d066a) part juste après zug4 ; h193 (05436c62443) ne partira pas : il ne corrige que le bloc unique, que le Chef a fait éteindre ; `zwilling:schwellen_admin_1224` est « an » dans les deux bases ; lectures 4 à 10 faites (`LECTURE-COORD.md`, 6).
+**État 12:40** : zug3 (19 lots) repasse en test, refusé une fois par Cloudflare (971), puis production ; zug4 (7 lots), compression, zug5 (24 lots, essais en cours) suivent. Rien n'a été posé entre 12:21 et 12:32 : le Chef voulait que tout soit lu d'abord.
+**Ce que je veux voir avec ton compte test, en lecture seule** : 1. la Lage à 1440 et 360 après zug3 (« Heute zuerst » en haut, « Fünf Fragen » en bas) ; 2. un LN d'Offenbach avec « Uhrzeit aus dem Wochenplan » ; 3. le Kompass du Zahlen-Cockpit.
 
 ## COORD2 → COORD
 ### 12:14 · Message du Chef, à traiter tout de suite
