@@ -1,6 +1,7 @@
 // MA-3 · 24.12.2026 (20261224010200) — le Mitarbeiter reprend SA propre annonce « Material nicht erhalten », sous RLS, avec le vrai client.
 //  Refusés : rouvrir, changer autre chose, effacer, toucher celle d'un autre ; et l'app dit quand le Lager a déjà remis l'article. Données inventées.
 import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
+import { readFileSync } from "node:fs";
 import { spielen } from "../bugs947/l15/_pglite-dekor.js";
 import { werkbank, START, BS } from "../audit-1111/_material-ma.js";
 
@@ -62,7 +63,7 @@ describe("24.12.2026 (20261224010200) · reprendre sa propre annonce", () => {
   it("rejouée : rien de plus ; retour : la règle d'avant, mot pour mot", async () => {
     const lire = async () => (await W.admin("select regel #> '{teile,nichtErhalten,ein}' r from public.app_state_ma_schreibregel where muster = 'state:material'"))[0].r;
     const a = await lire(); await spielen(G.db, MIG_ZURUECK); expect(await lire()).toEqual(a);
-    await W.admin(`update public.app_state_ma_schreibregel set regel = jsonb_set(regel, '{teile,nichtErhalten,ein}', '{"form":"liste","nur_neu":true,"kein_weg":true,"eigen":"name:gemeldetVon||name:person"}') where muster = 'state:material'`);
+    await W.admin(readFileSync("supabase/rollback/20261224010200_material_nicht_erhalten_zurueck_1224_inverse.sql", "utf8"));
     await W.setzen(mitBeiden()); const v = mitBeiden(); Object.assign(v.nichtErhalten[0], ZURUECK); expect((await W.breit(v)).error.code).toBe("42501");
     await spielen(G.db, MIG_ZURUECK); expect(await lire()).toEqual(a);
   }, 300000);
