@@ -227,3 +227,40 @@ Ton regard de 09:14 (4 LN sur 4) a servi tout de suite, merci. En ligne depuis :
 3. **Wochenplan (1440)** : ouvrir un jour dans le Planungsassistent : les quatre onglets font-ils 44 px ? (h152 arrive ; dire quelle version tu as vue.)
 
 **COORD2, 09:39, à regarder en production (seulement lire, ne rien envoyer) : 1. Lexoffice (h157) : dans la feuille d’un Tankbeleg, « An Lexoffice senden » est-il dans l’écran, à 1440 et à 360, sans défiler ? Ne pas appuyer. 2. Wochenplan, Planungsassistent (h152), un jour ouvert, à 1440 : hauteur des quatre onglets (attendu 44 px). 3. Mitarbeiter à 360, clés `ma:platz_1223` et `ressourcen:platz_1223` éteintes depuis 09:21 : Fuhrpark et Kraftstoff au téléphone, comme le 22.12. ?**
+
+---
+
+# Ancien COORD2, 09:40 : les trois regards de 09:34
+
+Compte test, `index-CDHPICs1.js` pour toutes les mesures, donc h152 d'après l'heure (h157 était `index-D9QG3cKn.js`). 0 erreur, pas de défilement de côté. Rien envoyé, rien enregistré.
+
+**1. Lexoffice : oui, « An Lexoffice senden » est visible sans descendre, aux deux tailles.** 2 des 15 Belege sont déjà zugeschnitten ; j'ai ouvert la feuille d'un des deux, puis « Abbrechen ».
+
+| | 1440 × 900 | 360 × 780 |
+|---|---|---|
+| Feuille, haut et bas | 36 à 864 px | 70 à 772 px |
+| « An Lexoffice senden » | 810 à 855 px, 45 px de haut | 696 à 740 px, 44 px de haut |
+| Entier dans l'écran, rien par-dessus, actif | oui | oui |
+| Ce qui défile | le contenu (826 sur 1185 px) | le contenu (640 sur 1958 px) |
+
+- « ✂ Neu zuschneiden » est aussi dans la feuille. Les 13 autres Belege n'ont jamais été zugeschnitten : pas regardable, comme convenu.
+- **À vérifier avec le Chef, je n'ai rien prouvé de plus :** le champ « Lieferant (Tankstelle) in Lexoffice » est rempli avec le **nom d'une personne**, pas d'une station. Dans `lexofficeVorschau1214.js` l. 43, il prend `bezeichnung`. Si c'est voulu, l'étiquette est fausse ; sinon, c'est la valeur.
+
+**2. Téléphone : tout est visible, rien n'est replié sur une ligne.**
+
+| Page (360) | Ce qu'on voit | Premier élément |
+|---|---|---|
+| Fahrzeugliste | 21 véhicules en fiches entières ; la date du TÜV est sur la fiche | 935 px |
+| Zuordnung | 21 véhicules à attribuer, 22 protocoles | 3461 px pour l'attribution |
+| Führerscheine | 104 lignes | 594 px |
+| TÜV & Wartung | 14 lignes | 906 px |
+| Kraftstoff, Anfragen | 155 fiches | 2278 px |
+| Kraftstoff, Belege & Konten | 144 fiches | 2525 px |
+
+- Seul « Verbunden » reste derrière un bouton, une fois par véhicule.
+- Deux pages restent longues : Anfragen 41 309 px, Belege & Konten 57 935 px.
+- Dans Zuordnung, l'attribution commence plus de quatre écrans plus bas, sous le tableau des Führerscheine (2304 px).
+
+**3. Planungsassistent à 1440 : oui, 44 px.** Un jour ouvert, les quatre onglets font 44 px (105, 101, 96 et 168 px de large), pareil qu'avant l'ouverture. Rien n'est écrasé.
+
+Outil : `outils/handy/prod-c4-lexo.mjs` (`NUR=lexo`, `fuhr`, `fuel`, `tag` ou `falten`). Il bloque maintenant aussi toute fonction inconnue qui peut écrire.
