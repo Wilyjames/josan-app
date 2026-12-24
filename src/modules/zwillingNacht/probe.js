@@ -83,7 +83,7 @@ export function einePanne(EIN, { art, id }, tag, merk = null) {
   const option = o && zustand !== "ruhig" ? { id: o.id, titel: o.titel, satz: o.satz, stunden: o.stunden, schritte: o.schritte, aktionen: o.aktionen, handarbeit: o.handarbeit, warum: o.warum } : null;
   return { plan: { key, art, id, tag, ereignis, zustand, schichten: liste(r.schichten).filter((s) => s.danach !== s.vorher).length, minutenVerlust: verlust, minutenRest: rest,
     bestaetigungOffen: !!o && o.minutenSicher < o.minutenGerettet, option, ohneOption: zustand === "ohne" || zustand === "teil" ? r.ohneOption || null : null, abdruck: abdruckVon(option) },
-  key, art, id, grund: null, nichtGelesen: liste(r.nichtGelesen) };
+  key, art, id, grund: null, nichtGelesen: liste(r.nichtGelesen), ergebnis: r };
 }
 
 const mz = (n, eins, viele) => (n === 1 ? eins : viele);
@@ -138,14 +138,20 @@ export function planFuer(probe, { art, id }) {
  * AU MOMENT de la panne : le même calcul, avec l'entrée de cette minute. Rien n'est repris de la nuit sans être rejoué.
  * → { gelesen, grund, plan (celui de maintenant), gleich (le plan de la nuit tient tel quel), satz }
  */
-export function planPruefen(EIN, plan, { merk = null } = {}) {
-  if (!plan || !plan.art) return { gelesen: false, grund: "Kein Plan zum Prüfen.", plan: null, gleich: false, satz: "" };
+export function planPruefen(EIN, plan, opt = {}) {
+  const r = { ...planPruefenMitErgebnis(EIN, plan, opt) };
+  delete r.ergebnis;
+  return r;
+}
+/** … avec l'ERGEBNIS entier de `rechnen` (`ergebnis`) : ce que la feuille « Übernehmen » lit pour bâtir son geste. */
+export function planPruefenMitErgebnis(EIN, plan, { merk = null } = {}) {
+  if (!plan || !plan.art) return { gelesen: false, grund: "Kein Plan zum Prüfen.", plan: null, gleich: false, satz: "", ergebnis: null };
   const e = einePanne(EIN, { art: plan.art, id: plan.id }, plan.tag, merk);
-  if (!e.plan) return { gelesen: false, grund: e.grund, plan: null, gleich: false, satz: "" };
+  if (!e.plan) return { gelesen: false, grund: e.grund, plan: null, gleich: false, satz: "", ergebnis: null };
   const gleich = e.plan.zustand === plan.zustand && e.plan.abdruck === plan.abdruck, p = e.plan;
   const kern = p.zustand === "ruhig" ? "Dieser Ausfall öffnet keine Schicht." : p.zustand === "ohne" ? `${stundenText(p.minutenVerlust)} werden offen, und es gibt noch keine Lösung.`
     : p.zustand === "teil" ? `${stundenText(p.minutenVerlust)} werden offen. Der Ersatzplan rettet einen Teil, ${stundenText(p.minutenRest)} bleiben offen.`
       : p.zustand === "hand" ? `${stundenText(p.minutenVerlust)} werden offen. Der Weg steht fest, er ist von Hand zu gehen.`
         : `${stundenText(p.minutenVerlust)} werden offen. Der Ersatzplan deckt alles${p.bestaetigungOffen ? ", eine Bestätigung steht noch aus" : ""}.`;
-  return { gelesen: true, grund: null, plan: p, gleich, satz: `${gleich ? "Der Ersatzplan von heute Nacht ist gerade neu geprüft und hält." : "Seit heute Nacht hat sich etwas geändert, der Ersatzplan ist neu gerechnet."} ${kern}` };
+  return { gelesen: true, grund: null, plan: p, gleich, ergebnis: e.ergebnis, satz: `${gleich ? "Der Ersatzplan von heute Nacht ist gerade neu geprüft und hält." : "Seit heute Nacht hat sich etwas geändert, der Ersatzplan ist neu gerechnet."} ${kern}` };
 }
