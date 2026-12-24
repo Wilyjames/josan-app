@@ -20,7 +20,7 @@ import { serviceMinuten } from "../v2/ziel/suche.js";
 import { angespanntesteNacht } from "../v2/ziel/angespannt.js";
 import { betraegeFuer } from "../v2/ziel/rahmen.js";
 import { sucheFuer } from "../v2/ansicht/haus/hausSchalter.js";
-import { betraegeDarf } from "../v2/ansicht/inverse/reelSchalter.js";
+import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
@@ -29,6 +29,8 @@ import { plusTage, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stun
 
 export const DREI_PLAENE_SCHALTER = "zwilling:ziel_drei_plaene_1224";
 export const dreiPlaeneAn = (an = schalterAn) => { try { return an(DREI_PLAENE_SCHALTER) === true; } catch { return false; } };
+/** Le profil dont le droit des montants vaut pour l'acteur (reelSchalter.js `betragRolle`), pour les appelants qui ne chargent que ce fichier. */
+export const betragRolleFuer = (akteur) => betragRolle(akteur);
 export const NICHT_GELADEN = "nicht gelesen: der Wochenplan dieser Woche ist noch nicht geladen.";
 export const BUCHSTABEN = Object.freeze(["A", "B", "C"]);
 const WOCHENTAG = Object.freeze(["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]);
