@@ -32,7 +32,7 @@ async function aufgabeLesen(o) {
 }
 
 /** « Meine PSA ist vollständig » : le bouton de la Schicht du jour (knopfTun, MA-TELEFON). « bekommen » reste une signature. */
-const PSA = /^(?:(?:ich\s+habe\s+)?(?:meine|die|alle)?\s*(?:psa|schutzausrüstung|schutzkleidung)\b.*\b(?:vollständig|komplett|ok|okay|in\s+ordnung|geprüft|angelegt|angezogen|dabei|an|da)(?![\p{L}])|ich\s+habe\s+(?:helm|weste|warnweste)\b.*\b(?:an|dabei|auf))$/iu;
+const PSA = /^(?:(?:ich\s+habe\s+)?(?:meine|die|alle)?\s*(?:psa|schutzausrüstung|schutzkleidung)\b.*\b(?:vollständig|komplett|ok|okay|in\s+ordnung|geprüft|angelegt|angezogen|dabei|an)(?![\p{L}])|ich\s+habe\s+(?:helm|weste|warnweste)\b.*\b(?:an|dabei|auf))$/iu;
 async function psaLesen(o) {
   const M = o.welt && o.welt.ma, [{ meine }, { berlinTag, anzeigeTag }, { psaFuer }] = await Promise.all([import("./ma.js"), import("../../../lib/dates.js"), import("../../../lib/psa.js")]); const alle = M ? meine(M) : null; if (!alle) return { halt: `Dein Plan ${NICHT_GELESEN}` };
   const h = berlinTag(o.jetzt), heute = alle.filter((x) => x.tag === h); if (!heute.length) return { halt: "Heute hast du keine Schicht. Die PSA bestätigst du am Tag der Schicht." }; const da = await o.lesen.maPsaDa(); if (!da) return { halt: `Deine PSA ${NICHT_GELESEN}` };
