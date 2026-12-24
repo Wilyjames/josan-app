@@ -13,9 +13,10 @@
 // ============================================================
 import { describe, it, expect, vi, afterEach } from "vitest";
 
-vi.mock("../../data/backendFlag.js", () => ({ liesZeile: () => true }));
+const F = vi.hoisted(() => ({ karte: {} }));
+vi.mock("../../data/backendFlag.js", () => ({ liesZeile: () => true, schalterAn: () => false, readFromKarte: () => F.karte }));
 
-afterEach(() => { vi.useRealTimers(); });
+afterEach(() => { vi.useRealTimers(); F.karte = {}; });
 
 function speicherMit(antwort) {
   const z = { tuer: 0, blob: 0 };
@@ -60,5 +61,36 @@ describe("AUD-D20-G5-002 · lib/liesZeile.js — le refus de domaine se retient"
     await speicher.get("chat:konv:a", true, {});
     await speicher.get("chat:konv:b", true, {});
     expect(z.tuer).toBe(2);
+  });
+});
+
+describe("Z1 24.12.2026 · « verweigert » se retient par clef et par compte", () => {
+  const lire = (s, k) => s.get(k, true, {});
+  it("la même clef : une question, puis l'ancienne porte seule, mêmes valeurs ; une autre clef est demandée ; seule ou groupée", async () => {
+    const { zeilenLesenUmhuellen } = await import("../liesZeile.js");
+    const { z, speicher, rpc } = speicherMit("verweigert"); zeilenLesenUmhuellen(speicher, { rpc, konto: () => "a" });
+    for (let i = 0; i < 6; i++) expect(JSON.parse((await lire(speicher, "chat:konv:a")).value).messages[0].id).toBe("chat:konv:a");
+    expect(z).toEqual({ tuer: 1, blob: 6 });
+    await lire(speicher, "chat:konv:b"); expect(z.tuer).toBe(2);
+    expect(Object.keys(await speicher.getViele(["chat:konv:a", "chat:konv:b"], {})).sort()).toEqual(["chat:konv:a", "chat:konv:b"]); expect(z).toEqual({ tuer: 2, blob: 8 });
+  });
+  it("un autre compte, ou RUHE_MS passé : la porte est redemandée", async () => {
+    vi.useFakeTimers({ now: new Date("2026-12-24T08:00:00Z") });
+    const { zeilenLesenUmhuellen, LIES_ZEILE_RUHE_MS } = await import("../liesZeile.js");
+    const { z, speicher, rpc } = speicherMit("verweigert"); let wer = "a"; zeilenLesenUmhuellen(speicher, { rpc, konto: () => wer });
+    await lire(speicher, "chat:konv:a"); await lire(speicher, "chat:konv:a"); expect(z.tuer).toBe(1);
+    wer = "b"; await lire(speicher, "chat:konv:a"); expect(z.tuer).toBe(2);
+    vi.setSystemTime(Date.now() + LIES_ZEILE_RUHE_MS + 1); await lire(speicher, "chat:konv:a"); expect(z.tuer).toBe(3);
+  });
+  it("le compte change pendant la question : le refus de l'un n'est pas retenu pour l'autre", async () => {
+    const { zeilenLesenUmhuellen } = await import("../liesZeile.js");
+    const { z, speicher, rpc } = speicherMit("verweigert"); let wer = "a"; zeilenLesenUmhuellen(speicher, { rpc: async (...x) => { const r = await rpc(...x); wer = "b"; return r; }, konto: () => wer });
+    await lire(speicher, "chat:konv:a"); await lire(speicher, "chat:konv:a"); expect(z.tuer).toBe(2);
+  });
+  it("domaine « Blob aus » : rien n'est retenu", async () => {
+    F.karte = { "chat:blob": "aus" };
+    const { zeilenLesenUmhuellen } = await import("../liesZeile.js");
+    const { z, speicher, rpc } = speicherMit("verweigert"); zeilenLesenUmhuellen(speicher, { rpc });
+    await lire(speicher, "chat:konv:a"); await lire(speicher, "chat:konv:a"); expect(z.tuer).toBe(2);
   });
 });
