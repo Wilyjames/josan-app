@@ -64,9 +64,29 @@ Les deux clés du décompte restent BON : aucun des deux défauts ne vient d'ell
 - Stammdaten « Zu den Konditionen » : BON, Teamleiter à 1440 et 360 px (au téléphone, ouvrir « Regeln » d'abord), Geschäftsführung à 1440.
 - Teamleiter sur Lohn (automatisch) : PAS BON, le bandeau dit que les montants par personne ne sont pas montrés, or il les voit tous, Grundlohn compris. Vu sur le banc, pas contrôlé en production.
 
-## 8. En cours, pas prouvé
-- Retenue changée après clôture ; clôture entière sur zug5 avec les trois clés.
-- `abwesenheit:nach_maid_1224`, Kraftstoffabzug, « Trotzdem schließen » avec une question ouverte, lots du matin (h109, h110, h111, h120, la Lage) un par un.
+## 8. Clé par clé, zug11 @ 80dd03f9558 (lot 1 final b34fadc1159 dedans), clé Krank éteinte
+| Clé | Verdict | Preuve |
+|---|---|---|
+| `zeitbefund:abrechnung_trotz_abwesenheit_1224` | BON | 2.980,75 € (éteinte 3.098,13 €), joué sur zug5 et lot 1 |
+| `zeitbefund:abrechnung_folgt_schicht_1224` | BON | Kasten dupliqué puis copie supprimée : 2.915,88 € |
+| `zeitbefund:abrechnung_homonym_1224` | BON | la bonne Alba 2.728 €, l'autre 2.788 € |
+| `abwesenheit:nach_maid_1224` | BON | éteinte, l'autre personne tombe à 2.632 € ; allumée, 2.788 € |
+| `lohn:nachtrag_ausgleich_1224` | BON | décembre +17,50 € |
+| `lohn:schon_ausgezahlt_frage_1224` | BON | « Nein » sur zug11 ; « Ja » sur a07f4e972b5 seulement |
+| `lohn:krank_tag_antwort_1224` | PAS BON | section 6 |
+
+Clôture : 35.314,13 / 35.158,13 € (zug5 avec trois clés, zug11 avec six). Après un Nachtrag, Brutto et Auszahlung disent maintenant la même phrase.
+
+## 9. Retenues après clôture, Kraftstoff : BON (lot 1 a07f4e972b5)
+- Vorschuss de 120 € déduit après la clôture : tombe en décembre (2.216 → 2.096 €), aussi sur zug5 ; repris : 2.216 €. Novembre ne bouge pas.
+- Reprendre une retenue de novembre fermé : refusé avec une phrase claire, rien n'est écrit.
+- Kraftstoff : 40 € pour novembre fermé reportés en décembre ; avec 25 € de plus, 2.304 → 2.239 € ; un repris, 2.264 €.
+
+## 10. Reste
+- La clé Krank avec le sha corrigé de Z4 : `krank/11.js`, clôture avec une question ouverte, lien du point vers la bonne semaine, « Trotzdem schließen ».
+- Tour des écrans (`rollen/rundgang.js`) : 1440 px sans défaut pour Geschäftsführung, Lohn, Teamleiter ; Einsatzleiter et 360 px en cours.
+- Lot 2 de la paie quand A6 le donne.
+- Homonymes dans la Zeiterfassung : lignes identiques, on ne voit pas laquelle on décompte (aucun montant faux).
 
 **Piège du banc** : renommer le dossier d'un banc ouvert ne le ferme pas, il continue d'écrire au même endroit. Le fermer avec `ENDE`, puis prendre un nom neuf.
 
