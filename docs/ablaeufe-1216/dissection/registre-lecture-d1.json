@@ -3997,7 +3997,7 @@
    ]
   },
   "src/modules/einsatzsteuerung/logic.js": {
-   "lignes": 5464,
+   "lignes": 5472,
    "tranches": [
     [
      1,
@@ -4111,8 +4111,8 @@
     ],
     [
      5203,
-     5464,
-     "optimierungAnnehmen (refus kein_vorschlag/kein_einsatzleiter/kein_datum ; rend les actions pour U6.2 et la trace 'angenommen', n'applique rien), optimierungAblehnen (motif obligatoire, kein_motiv). Dette 5 : PERSONEN_FELDER, gruppiertNachPerson (clé produite comparée aux champs personnels, y compris clés composées), systematikOhnePersonenurteil (refus 'personenurteil_nicht_angefordert' sans ueberPersonen:true). Dette 1 : GEO_MAX_VERSUCHE 3, GEO_ERGEBNIS, geoTakt (un tour de file sans horloge ni réseau propre : gestoppt/gewartet/aufgegeben → case endgueltig 'Nach 3 Versuchen nicht ermittelbar', netz → essai compté, nicht_gefunden → endgueltig, geschrieben → matrixSchreiben) ; geoFortschritt (gesamt/fertig/offen/restSekunden). Pur : la matrice est rendue, sa persistance KV se fait chez l'appelant ; aucun signal. BUG : l.5444 une réponse sans lage est écrite 'berechnet' (rankfähig) avec quelle '' — un repli à vol d'oiseau (routeKm hav×1,3) non déclaré par holen redevient un nombre qui départage, contrairement à distanzLage (source inconnue = unbekannt)."
+     5472,
+     "optimierungAnnehmen (refus kein_vorschlag/kein_einsatzleiter/kein_datum ; rend les actions pour U6.2 et la trace 'angenommen', n'applique rien), optimierungAblehnen (motif obligatoire, kein_motiv). Dette 5 : PERSONEN_FELDER, gruppiertNachPerson (clé produite comparée aux champs personnels, y compris clés composées), systematikOhnePersonenurteil (refus 'personenurteil_nicht_angefordert' sans ueberPersonen:true). Dette 1 : GEO_MAX_VERSUCHE 3, GEO_ERGEBNIS, geoTakt (un tour de file sans horloge ni réseau propre : gestoppt/gewartet/aufgegeben → case endgueltig 'Nach 3 Versuchen nicht ermittelbar', netz → essai compté, nicht_gefunden → endgueltig, geschrieben → matrixSchreiben) ; geoFortschritt (gesamt/fertig/offen/restSekunden). Pur : la matrice est rendue, sa persistance KV se fait chez l'appelant ; aucun signal. BUG : l.5444 une réponse sans lage est écrite 'berechnet' (rankfähig) avec quelle '' — un repli à vol d'oiseau (routeKm hav×1,3) non déclaré par holen redevient un nombre qui départage, contrairement à distanzLage (source inconnue = unbekannt). 24.12 (Z5) : une septième Reihenfolge, « Zuerst die kürzesten Wege » : la proximité compte trois fois ; au poids 1 le classement et l'empreinte d'hier. Pur."
     ]
    ]
   },
