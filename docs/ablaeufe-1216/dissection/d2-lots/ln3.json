@@ -222,12 +222,12 @@
    ]
   },
   "src/modules/ln/rechnungKreis1213.js": {
-   "lignes": 120,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     120,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     130,
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1842,7 +1842,7 @@
      "akteur": "autopilot",
      "liest": [
       "src/modules/ln/components/RechnungAbgleich.jsx:503 (e.reg.offen)",
-      "src/modules/ln/components/ErloesMehrfach.jsx:73 (statut du registre)"
+      "src/modules/ln/components/ErloesMehrfach.jsx:74 (statut du registre)"
      ],
      "schwelle": "Rechnung confirmée et registre offen ≤ 0,005 € avec date d'encaissement connue",
      "sichtbar": "pastille « bezahlt <date> » + cloche groupée à chefin/lnb",
@@ -2005,7 +2005,7 @@
    "ereignis": {
     "art": "db",
     "was": "Rechnungsausgang importé (state:rechnreg, nouvelles lignes neuNr — registerV5.js:234) qui crée un Vorschlag 1:1 ou un Kasten à LN accepté sans RE (rechnungFehltAlleWochen)",
-    "erkannt": "src/modules/ln/rechnungKreis1213.js:96 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
+    "erkannt": "src/modules/ln/rechnungKreis1213.js:106 (Rechnung fehlt, toutes semaines) et src/modules/ln/rechnung.js:316 (Vorschlag) — calculés à l'affichage seulement",
     "brancher": "après l'import du registre (FinanzenView#upReg, App.jsx), calculer vorschlaegeAndereWochen + rechnungFehltAlleWochen et pousser une cloche à lnb"
    },
    "endSignal": {

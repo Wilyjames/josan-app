@@ -77,7 +77,13 @@ export const HOTE = Object.freeze({
       // MA-3 (23.12) : « Dossiers 0 » n'est pas dit d'une source non lue
       [' import { zahlOderStrich } from "../../../lib/planUngelesen.js";', ""],
       ["{zahlOderStrich(zahl)}", "{zahl}"],
-      ...["neu", "in_bearbeitung", "bearbeitet", "archiviert"].map((k) => [`: zahlOderStrich(dz.bilanz.${k})}`, `: dz.bilanz.${k}}`]),   // 33f4c9bcd87 (24.12)
+      ['<span className="sec-t">{tt("DATENCENTER")} ({zahlOderStrich(dz.meine.length)})', '<span className="sec-t">{tt("DATENCENTER")} ({dz.meine.length})'],
+      ['zahl={zahlOderStrich(dossiers.gruppen.length)}', 'zahl={dossiers.gruppen.length}'],
+      [' : zahlOderStrich(dz.bilanz.neu)}', ' : dz.bilanz.neu}'],
+      [' : zahlOderStrich(dz.bilanz.in_bearbeitung)}', ' : dz.bilanz.in_bearbeitung}'],
+      [' : zahlOderStrich(dz.bilanz.bearbeitet)}', ' : dz.bilanz.bearbeitet}'],
+      [' : zahlOderStrich(dz.bilanz.archiviert)}', ' : dz.bilanz.archiviert}'],
+      ['{tt("Alle")} ({zahlOderStrich(dz.meine.length)})', '{tt("Alle")} ({dz.meine.length})'],
     ].map((p) => Object.freeze(p))),
   }),
   KommTeam: Object.freeze({

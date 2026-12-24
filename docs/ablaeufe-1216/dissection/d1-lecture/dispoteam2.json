@@ -100,14 +100,7 @@
         [1, 21, "JOSAN_KNOPF et josanVomKopf : clique le bouton flottant Josan existant depuis l'en-tête du fil (même tiroir). Aucune écriture."]
       ]
     },
-    "src/modules/dispoteam/komm/kommAnsicht.js": {
-      "lignes": 355,
-      "tranches": [
-        [1, 180, "Vue pure de Team : palettes AVC/NAMEC/GRP, TY/ORDER/DUES/QUICK, kopfZahlen, KOPF_KEY avec kopfZuLesen et kopfZuSchreiben (l.55, localStorage komm.team.kopf, citée), kopfZuStart/kopfZuMerken (bureau : rien gardé), EMO, tagWort/uhr/zeileZeit (heure locale de l'appareil), farbIndex, verzeichnisSetzen (annuaire en mémoire module), initialen, textTeile (texte riche sans HTML), vorschau, FIX, anforderungBezug, dringendUngelesen, début de chatZeilen (ligne Alle)."],
-        [181, 354, "Suite de chatZeilen : lignes Schwarzes Brett, Sakra, Ganzes Team, DM, groupes Team (couleurs par rang), chantiers, fils MA, tri, Archiv Showroom, côtés Disposition/Mitarbeiter/Baustellen, filtres. mitMeinemArchiv, mitMeinenMerkern, sakraZeile, SEITEN, blasen (pastilles du jour), faelligAus (jour de Berlin), imports tardifs bsNachStunden et dates, mitgliederZeile (homonymes), alleUntertitel, commentaire WALLS. Aucune écriture."],
-        [355, 355, "Ligne longue lue par morceaux : WALLS, nachZeitSicher, ERINNERT_KEINE/erinnertSatz, erinnerungAb (Freitag passé = Freitag suivant), alleLesenBehalten (une panne ne vide pas Alle), zitatWegMarkieren, gruppeDringendOk (Verwalter seulement). Pur. Doute : erinnerungAb compare Date.parse(jour de Berlin + heure) interprété dans le fuseau de l'appareil."]
-      ]
-    },
+    "src/modules/dispoteam/komm/kommAnsicht.js": {"lignes": 355, "tranches": [[1, 180, "Vue pure de Team : palettes AVC/NAMEC/GRP, TY/ORDER/DUES/QUICK, kopfZahlen, KOPF_KEY avec kopfZuLesen et kopfZuSchreiben (l.55, localStorage komm.team.kopf, citée), kopfZuStart/kopfZuMerken (bureau : rien gardé), EMO, tagWort/uhr/zeileZeit (heure locale de l'appareil), farbIndex, verzeichnisSetzen (annuaire en mémoire module), initialen, textTeile (texte riche sans HTML), vorschau, FIX, anforderungBezug, dringendUngelesen, début de chatZeilen (ligne Alle)."], [181, 354, "Suite de chatZeilen : lignes Schwarzes Brett, Sakra, Ganzes Team, DM, groupes Team (couleurs par rang), chantiers, fils MA, tri, Archiv Showroom, côtés Disposition/Mitarbeiter/Baustellen, filtres. mitMeinemArchiv, mitMeinenMerkern, sakraZeile, SEITEN, blasen (pastilles du jour), faelligAus (jour de Berlin), imports tardifs bsNachStunden et dates, mitgliederZeile (homonymes), alleUntertitel, commentaire WALLS. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."], [355, 355, "Ligne longue lue par morceaux : WALLS, nachZeitSicher, ERINNERT_KEINE/erinnertSatz, erinnerungAb (Freitag passé = Freitag suivant), alleLesenBehalten (une panne ne vide pas Alle), zitatWegMarkieren, gruppeDringendOk (Verwalter seulement). Pur. Doute : erinnerungAb compare Date.parse(jour de Berlin + heure) interprété dans le fuseau de l'appareil."]]},
     "src/modules/dispoteam/komm/kommAudio.js": {
       "lignes": 31,
       "tranches": [

@@ -1,6 +1,6 @@
-// JOSAN · Fragen des Katalogs : FAHRGEMEINSCHAFT (fg-f1 … fg-f4). Les calculs sont ceux de l'écran Fahrgemeinschaft (logic.js, menue.js).
+// JOSAN · Fragen des Katalogs : FAHRGEMEINSCHAFT (fg-f1 … fg-f6). Les calculs sont ceux de l'écran Fahrgemeinschaft (logic.js, menue.js).
 // Jamais l'adresse privée d'une personne : le Treffpunkt eingetragen, sinon « nicht eingetragen ».
-import { fgAlsFahrten, fgStatistik, fgImZeitraum, planEintraegeAm, maFgStatusAm, maFahrtAm } from "../../../../../modules/fahrgemeinschaft/logic.js";
+import { fgAlsFahrten, freiePlaetze, fgStatistik, fgImZeitraum, planEintraegeAm, maFgStatusAm, maFahrtAm } from "../../../../../modules/fahrgemeinschaft/logic.js";
 import { fahrtNachPlanaenderungListe } from "../../../../../modules/fahrgemeinschaft/menue.js";
 import { weekEinsaetze, niemandVorOrt } from "../../../../woche.js";
 import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, tagWort, txt, liste, lebt, einmal, zahl, euro, plusTage } from "../werkzeug.js";
@@ -10,7 +10,10 @@ const FG = { view: "fahrgemeinschaft" };
 const tagDer = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1));
 const tageDer = (x) => { if (x.f.zeit.genannt !== "woche") return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
 const wort = (x) => (x.f.zeit.genannt === "woche" ? zeitraum(x.f).wort : tagWort(tagDer(x)));
-const fahrten = (x, tag) => [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag), ...fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag)];
+/** Derselbe Fahrer, derselbe Tag, dieselbe Baustelle, dieselbe Abfahrt : une seule Fahrt, même si elle est dans les deux registres (MA-2 : 6 pour 3). Une heure vide d'un côté : la même. */
+const wer = (f) => txt(f.fahrerId) || txt(f.fahrerName).toLowerCase(), ort = (f) => txt(f.baustelle || f.zielOrt).toLowerCase();
+const dieselbe = (a, b) => !!wer(a) && (wer(a) === wer(b) || (!!txt(a.fahrerName) && txt(a.fahrerName).toLowerCase() === txt(b.fahrerName).toLowerCase())) && ort(a) === ort(b) && (!txt(a.abfahrtZeit) || !txt(b.abfahrtZeit) || txt(a.abfahrtZeit) === txt(b.abfahrtZeit));
+const fahrten = (x, tag) => { const fg = fgAlsFahrten(x.q.fahrtListe.gemeinschaften, tag); return [...x.q.fahrtListe.hand.filter((f) => lebt(f) && f.datum === tag && !fg.some((g) => dieselbe(f, g))), ...fg]; };
 const autoVon = (x, f) => liste(f.mitfahrer).length ? `, dabei: ${liste(f.mitfahrer).map((m) => txt(m.name)).join(", ")}` : ", allein";
 
 export const FAHRT = {
@@ -20,6 +23,11 @@ export const FAHRT = {
       const l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => istOrt(x, f.baustelle) && (istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId)))).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)) || txt(a.abfahrtZeit).localeCompare(txt(b.abfahrtZeit)));
       if (!l.length) return satz(`${wort(x)}: Es ist keine Fahrt eingetragen${x.f.person ? ` für ${x.f.person}` : ""}.`, [], { ziel: FG });
       const mehr = x.f.zeit.genannt === "woche";
+      if (x.f.person && l.length === 1) {   // « Wann muss X morgen los? », « Wer holt X ab? » : la phrase d'abord
+        const f = l[0], selbst = istPerson(x, f.fahrerName, f.fahrerId), um = txt(f.abfahrtZeit) ? `um ${txt(f.abfahrtZeit)} Uhr` : "ohne eingetragene Uhrzeit";
+        return satz(`${tagWort(f.datum)}: ${x.f.person} fährt ${um}${selbst ? "" : ` mit ${txt(f.fahrerName) || "einem offenen Fahrer"}`} nach ${txt(f.baustelle) || txt(f.zielOrt)}.`,
+          [{ text: `Treffpunkt: ${txt(f.abfahrtOrt) || "nicht eingetragen"}`, ziel: FG }, ...(selbst ? [{ text: `Im Auto${autoVon(x, f)}`.replace("Auto, dabei", "Auto dabei").replace("Auto, allein", "Auto: niemand sonst"), ziel: FG }] : [])], { ziel: FG });
+      }
       return satz(`${wort(x)}: ${zahlWort(l.length, "Fahrt ist", "Fahrten sind")} eingetragen.`,
         l.map((f) => ({ text: `${mehr ? `${tagWort(f.datum)}: ` : ""}${txt(f.fahrerName) || "Fahrer offen"} fährt nach ${txt(f.baustelle) || txt(f.zielOrt)}, Abfahrt ${txt(f.abfahrtZeit) ? `${txt(f.abfahrtZeit)} Uhr` : "ohne Uhrzeit"}, ${txt(f.abfahrtOrt) ? `von ${txt(f.abfahrtOrt)}` : "Einstieg nicht eingetragen"}${autoVon(x, f)}`, ziel: FG })), { ziel: FG });
     },
@@ -40,7 +48,9 @@ export const FAHRT = {
         }
       }
       const grenze = "Wer selbst fährt und das nicht eingetragen hat, steht hier auch.";
-      if (!geplant) return satz(`${wort(x)}: Es ist niemand eingeplant.`, [], { ziel: FG });
+      const eigene = x.f.person && !aus.length ? tage.flatMap((t) => fahrten(x, t)).filter((f) => istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId))) : [];
+      if (eigene.length) return satz(`${wort(x)}: ${x.f.person} hat einen Platz.`, eigene.map((f) => ({ text: `${istPerson(x, f.fahrerName, f.fahrerId) ? "Fährt selbst" : `Mit ${txt(f.fahrerName) || "offenem Fahrer"}`} nach ${txt(f.baustelle) || txt(f.zielOrt)}, Abfahrt ${txt(f.abfahrtZeit) ? `${txt(f.abfahrtZeit)} Uhr` : "ohne Uhrzeit"}, Treffpunkt ${txt(f.abfahrtOrt) || "nicht eingetragen"}`, ziel: FG })), { ziel: FG });
+      if (!geplant) return satz(`${wort(x)}: ${x.f.person ? `${x.f.person} ist nicht eingeplant` : "Es ist niemand eingeplant"}.`, [], { ziel: FG });
       if (!aus.length) return satz(`${wort(x)}: Alle eingeplanten Personen haben einen Platz.`, [], { ziel: FG });
       return satz(`${wort(x)}: ${zahlWort(einmal(aus.map((a) => a.e.name)).length, "Person hat", "Personen haben")} noch keinen Platz im Auto.`,
         aus.map((a) => ({ text: `${tage.length > 1 ? `${tagWort(a.t)}, ` : ""}${a.e.name}: ${a.e.baustelle}${a.da ? ", dorthin fährt schon ein Auto" : ", dorthin ist keine Fahrt eingetragen"}`, ziel: FG })), { ziel: FG, grenze });
@@ -71,6 +81,27 @@ export const FAHRT = {
       return satz(`${z.wort}: Die Fahrgemeinschaften sparen ${km(s.geschaetzt.km)}, davon ${km(s.bestaetigtReal.km)} schon gefahren.`,
         [{ text: `Kraftstoff: ${zahl(s.geschaetzt.liter, 1)} Liter, ${euro(s.geschaetzt.betrag)}`, ziel: FG }, ...Object.entries(s.jeBaustelle).map(([b, v]) => ({ text: `${b}: ${km(v.kmErsparnis)}, ${zahlWort(v.bestaetigt, "Fahrt", "Fahrten")}`, ziel: FG }))],
         { ziel: FG, grenze: ohne ? `Bei ${zahlWort(ohne, "Fahrgemeinschaft", "Fahrgemeinschaften")} fehlen die Kilometer. Geschätzte Werte.` : "Geschätzte Werte aus Entfernung und Verbrauch." });
+    },
+  },
+  "fg-f5": {
+    titel: "Freie Plätze im Auto", quelle: "Fahrgemeinschaften (Plätze und Mitfahrer)", ansicht: "fahrgemeinschaft", braucht: ["fahrtListe"],
+    leser(x) {
+      const l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => istOrt(x, f.baustelle)).map((f) => ({ f, frei: f.plaetze == null || f.plaetze === "" ? null : freiePlaetze(f) })), mehr = x.f.zeit.genannt === "woche";
+      if (!l.length) return satz(`${wort(x)}: Es ist keine Fahrt eingetragen.`, [], { ziel: FG });
+      const da = l.filter((e) => e.frei > 0), offen = l.filter((e) => e.frei == null).length, n = da.reduce((s, e) => s + e.frei, 0);
+      if (offen === l.length) return { gemessen: false, kopf: `${wort(x)}: Freie Plätze nicht gelesen.`, zeilen: [], grenze: "Bei keiner Fahrt sind die Plätze eingetragen.", ziel: FG };
+      return satz(`${wort(x)}: ${n ? `${zahlWort(n, "Platz ist", "Plätze sind")} noch frei, in ${zahlWort(da.length, "Auto", "Autos")}` : "Alle Autos sind voll"}.`,
+        l.sort((a, b) => (b.frei ?? -1) - (a.frei ?? -1)).map(({ f, frei }) => ({ text: `${mehr ? `${tagWort(f.datum)}: ` : ""}${txt(f.fahrerName) || "Fahrer offen"} nach ${txt(f.baustelle) || txt(f.zielOrt)}: ${frei == null ? "Plätze nicht eingetragen" : frei ? zahlWort(frei, "Platz frei", "Plätze frei") : "voll"}`, ziel: FG })),
+        { ziel: FG, ...(offen ? { grenze: `Bei ${zahlWort(offen, "Fahrt", "Fahrten")} sind die Plätze nicht eingetragen.` } : {}) });
+    },
+  },
+  "fg-f6": {
+    titel: "Fahrten ohne Bestätigung", quelle: "Fahrgemeinschaften (Stand jeder Fahrt)", ansicht: "fahrgemeinschaft", braucht: ["fahrtListe"],
+    leser(x) {
+      const z = x.f.zeit.genannt ? zeitraum(x.f) : { von: x.heute, bis: "9999-12-31", wort: "Ab heute" };
+      const l = x.q.fahrtListe.gemeinschaften.filter((f) => f && ["Vorschlag", "Änderung erforderlich", "Problem"].includes(f.status) && inZeit(f.datum, z) && istOrt(x, f.baustelle)).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)));
+      return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Fahrt ist", "Fahrten sind")} noch nicht bestätigt.` : `${z.wort}: Keine eingetragene Fahrt wartet auf eine Bestätigung.`,
+        l.map((f) => ({ text: `${tagWort(f.datum)}: ${txt(f.fahrer && f.fahrer.name) || "Fahrer offen"} nach ${txt(f.baustelle)} (${f.status})`, ziel: FG })), { ziel: FG });
     },
   },
 };

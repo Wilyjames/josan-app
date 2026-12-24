@@ -40,7 +40,7 @@
 import { useInsertionEffect, useState } from "react"; import { zieleStilEinsetzen } from "../zieleStil.js";   // 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien)
 import { startKacheln, startDatum, startStand, startKw } from "../../../lib/smart/startseite.js"; import { lesbarAn, ungelesenVon, ungelesenText, NICHT_GELESEN } from "../../../lib/lesbarErledigt1215.js";
 import StartIcon from "./StartIcon.jsx";
-import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
+import { werEntscheidet } from "../../../lib/nurSehen.js"; import { tt } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-015 (04.11.2026)
 import Kompass from "../../../components/Kompass.jsx"; import { kompassZahl } from "../../../lib/entscheidungZeilen.js"; import { zahlenUngewiss, nichtAllesGeladen, QUELLE } from "../../../lib/planUngelesen.js";
 import { berufFuer, grussFuer, vorname } from "../../../lib/assistent/lesart.js";
 import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
@@ -202,14 +202,14 @@ function Stat({ zahl, wort, anker }) {
 }
 
 /** HEUTE IM EINSATZ — die Tatsache des Tages, aus dem Wochenplan. */
-function Heute({ h, onPlan, onGehZu }) {
+function Heute({ h, onPlan, onGehZu, onTag = onPlan }) {
   const MAX = 6;
   const liste = h.baustellen.slice(0, MAX);
   return (
     <section className="sx-karte sx-heute" data-anker="start.heute" aria-labelledby="sx-heute-t">
       <div className="sx-karte-kopf">
         <h3 className="sx-h" id="sx-heute-t"><StartIcon name="helm" />{tt("Heute im Einsatz")}</h3>
-        {onPlan ? <button type="button" className="sx-link" data-anker="start.heute.plan" onClick={onPlan}>
+        {onPlan ? <button type="button" className="sx-link" data-anker="start.heute.plan" onClick={onTag}>
           {tt("Tagesplan öffnen")}<StartIcon name="pfeil" groesse={16} /></button> : null}
       </div>
       {!h.plan ? (
@@ -398,7 +398,7 @@ export default function Lage({
   const geh = onGehZu ? (a) => onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...reiterZu(a.aktion.view, a.regel) }) : null;
   const zeilen = Array.isArray(erledigen) ? erledigenEhrlich(erledigen) : [];
   const kw = startKw(zeit);
-  const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null;
+  const planTuer = onGehZu ? () => onGehZu({ view: "plan", anker: null }) : null, tagTuer = planTuer && zwillingEinsAn() && lageSichtErlaubt(drole, "cockpit") ? () => onGehZu({ view: "cockpit", anker: null }) : planTuer;   // « Tagesplan » ouvre le jour (Tagesübersicht) ; fermé à ce profil : la semaine
   const nachts = zeit.getHours() < 5 || zeit.getHours() >= 18;
   // Z1 · étape 1 (clé zwilling:katalog_verteilung_1213) : une seule vérité — les portes du plan ET la file du Kompass ;
   //  « Alles im grünen Bereich » / « Alles erledigt » seulement quand la file est lue, vide, et qu'aucune source ne se tait.
@@ -410,7 +410,7 @@ export default function Lage({
   const zuTun = nOffen > 0;
   const entwuerfe = handelnAn() && l.auftraege && l.auftraege.gelesen ? wartendeEntwuerfe(l.auftraege.liste) : null;   // G2
   const ma = lageMorgenAbend(drole, l, { jetzt: jetzt ? String(jetzt) : zeit.toISOString() });   // SMART CH11 : null quand smart.morgen_abend est AUS
-  const mitLeitstand = drole === "chefin" || drole === "master", raster = (heute || zeilen.length) ? <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>{heute ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} /> : null}{zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}</div> : null;
+  const mitLeitstand = drole === "chefin" || drole === "master", raster = (heute || zeilen.length) ? <div className={"sx-raster" + (heute && zeilen.length ? "" : " sx-raster-eins")}>{heute ? <Heute h={heute} onPlan={planTuer} onGehZu={onGehZu} onTag={tagTuer} /> : null}{zeilen.length ? <Erledigen zeilen={zeilen} onGehZu={onGehZu} {...(wahr ? { ruhig } : {})} /> : null}</div> : null;
   // Chef, 23.12., 19:40 (josan:zwilling_eins_1223) — `teil` null : l'écran d'hier, entier ; « oben » : la Kette der Stunde et ses tuiles, ou les tuiles du jour ; « rest » : tout le reste, dans « Mehr zur Lage »
   if (teil === "oben") return <section className="lage start-seite sx" data-anker="lage.schirm">{mitLeitstand && leitstandAn() ? <Leitstand teil="oben" faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf drole={drole} onGehZu={onGehZu} /> : mitLeitstand && stundenKetteAn() ? <StundenKette faelle={k && k.gelesen ? k.aufgaben : null} heute={berlinTag(zeit)} darf onGehZu={onGehZu} /> : raster}</section>;
   const obenSchon = teil === "rest" && !(mitLeitstand && (leitstandAn() || stundenKetteAn()));
@@ -460,7 +460,7 @@ export default function Lage({
                   <span className={"sx-tun-ic sx-ton-" + ton}><i className="sx-dot" aria-hidden="true" /></span>
                   <span className="sx-tun-text">
                     <b className="sx-tun-verb">{tt(g.text)}</b>
-                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` · +${g.zahl - 1}` : ""}</span></span> : null}
+                    {namen ? <span className="sx-tun-sub"><span>{namen}{g.zahl > 1 ? ` · +${g.zahl - 1}` : ""}</span></span> : null}{e.nurSehen ? <span className="sx-tun-sub"><span>{werEntscheidet(e, tt).slice(3)}</span></span> : null}
                   </span>
                   <b className="sx-tun-n start-kachel-n">{g.zahl}</b>
                   <StartIcon name="rechts" className="sx-chevron" groesse={18} />

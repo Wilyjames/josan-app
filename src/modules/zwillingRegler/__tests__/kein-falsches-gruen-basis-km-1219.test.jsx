@@ -125,7 +125,7 @@ describe("③ KILOMETER du Wochenrückblick", () => {
 import { vorMa3Zeilen } from "../../../__tests__/_ma3-nicht-gelesen-1223.js";
 // A4 (23.12) : ressourcen:zuweisen_ab_heute_1223 — deux compléments nommés de FahrzeugBedarf.jsx, retirés mot pour mot avant la comparaison.
 import { ohneUngelesen } from "../../../__tests__/_ohneUngelesen1223.js";   // A4 23.12
-const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), ohneUngelesen(roh)).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {");
+const ohneAbHeute = (roh) => [' import { abHeute } from "../../../lib/abHeute1223.js";', " const b = abHeute(roh);   // ressourcen:zuweisen_ab_heute_1223 (AUS : l'objet reçu)"].reduce((t, k) => t.split(k).join(""), ohneUngelesen(roh)).replace("const zuordnen = async (roh, v) => {", "const zuordnen = async (b, v) => {").replace("fp.zuordnungen || [], protokolle: fp.protokolle || [], fuehrerscheine", "fp.zuordnungen || [], fuehrerscheine").replace("fp.zuordnungen, fp.protokolle, fp.fuehrerscheine]", "fp.zuordnungen, fp.fuehrerscheine]").replace(' import { platzAn } from "../../gemeinsam/platz1223.js"; import { Erklaerung } from "../../gemeinsam/Platz1223.jsx";', "").replace("setNurOffen] = useState(() => platzAn());", "setNurOffen] = useState(false);").replace("<Erklaerung>", "").replace("</Erklaerung>", "");   // ressourcen:platz_1223 ; les deux d'avant derniers : voiture pas encore rendue après un départ
 describe("④ clé AUS · chaque fichier touché, ligne à ligne contre la prod", () => {
   for (const d of [KARTE, KM]) it(d, () => {
     const alt = prod(d).split("\n");

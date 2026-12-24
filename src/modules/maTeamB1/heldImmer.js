@@ -21,7 +21,7 @@ export function heldOhneEinsatz(naechste, heute = new Date()) {
     ort: naechste ? `Nächster Einsatz: ${wann}${naechste.uhrzeit ? " · " + naechste.uhrzeit : ""} · ${naechste.baustelle || ""}`.replace(/ · $/, "") : "Kein Einsatz geplant" };
 }
 
-/** MA-1 (24.12) : le plan n'a pas été lu → jamais « Heute kein Einsatz » ; le dernier plan connu s'il y en a un. */
+/** MA-1 (23.12) : le plan n'a pas été lu → jamais « Heute kein Einsatz » ; le dernier plan connu s'il y en a un. */
 export const heldPlanFehlt = (letzter = "") => ({ titel: "Plan nicht geladen", ort: letzter || "Du kannst trotzdem eine Schicht haben. Frag die Disposition." });
 
 /** Le pied de la carte, toujours présent : { zahl, text, warn }. */

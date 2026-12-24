@@ -10,7 +10,7 @@
 //    · kosten       — Kfz-/PSA-/Verpflegungs-/Ausbildungs-/Leasing-Kosten
 //    · medizinisch  — medizinische Unterlagen (Art. 9 DSGVO, accès loggé)
 // ============================================================
-import { oderLuecke, zahlOderStrich, wochenGelesen, QUELLE } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
+import { oderLuecke, zahlOderStrich, QUELLE, wochenGelesen } from "../../../lib/planUngelesen.js"; import { usePlanUngelesen } from "../../../lib/planUngelesenHook.js"; import GeleseneZahl, { LeereListeStattZahl } from "../../gemeinsam/GeleseneZahl.jsx"; import { UrlaubVoraus } from "./UrlaubVoraus.jsx"; import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useRef, useState } from "react"; import { useAutomatikDarf } from "../../../lib/automatikTor.js"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import Verbandbuch from "../../arbeitsunfall/components/Verbandbuch.jsx"; import { ARBEITSUNFALL_SCHALTER } from "../../arbeitsunfall/logic.js"; import { schalterAn as t01SchalterAn } from "../../../data/backendFlag.js";   /* T01 (12.11) : le Verbandbuch, derrière read_from["ma:arbeitsunfall"] */
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { allEinsaetze } from "../../../lib/woche.js"; import { rechtOderStandard } from "../../../lib/rechteSpeicher.js";
 import ZentraleKopf from "../../gemeinsam/ZentraleKopf.jsx"; import { tt } from "../../../i18n.js"; import { montageMelden } from "../montageMeldung.js"; import { sipoAutomatisch, SIPO_AUTO_TEXT } from "../sipo425.js";   // H3 : un abandon du montage se dit
 import { frage } from "../../../lib/frage.js"; import BearbeitetGerade from "../../dispoteam/components/BearbeitetGerade.jsx";   // 11.11 · Lot E
@@ -900,7 +900,7 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
                   <button className="linkbtn del" title={tt("Dokumenttyp löschen")} aria-label={tt("Dokumenttyp löschen")} onClick={() => loeschen(t)} data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button>
                 </>}</td>
               </tr>))}
-            {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt("Noch kein Dokumenttyp — mit ＋ Typ anlegen.")}</td></tr>}
+            {!vw.dokumentTypen.length && <tr><td colSpan={5} className="fns">{tt(oderLuecke("Noch kein Dokumenttyp — mit ＋ Typ anlegen.", VERWALTUNG_KEY))}</td></tr>}
           </tbody></table>
         </div>
         {/* 04.09.2026, ronde ABC — LA CORBEILLE SE VOIT. Une pièce en corbeille
@@ -1578,7 +1578,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
         {/* S23 — l'imputation, à côté du total : une Gruppenschulung de maison
             ne charge aucun chantier, et cela se LIT au lieu de se supposer. */}
         {euroSicht && <div className="conf-pill" data-testid="schulung-kosten-verteilung"
-          style={{ display: "inline-block", marginBottom: 10, marginLeft: 8 }}>
+          style={{ display: "inline-block", marginBottom: 10 }}>
           {tt("davon allgemein")}: {euro(allgemein)} · {tt("davon Baustellen")}: {euro(jeBaustelle)}
         </div>}
         {/* 24.12.2026 : l'explication suit le contenu, en bas (ordre du Chef, 23.12.) */}
@@ -1979,7 +1979,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                     Nachweis du même homme comptait moins de jours. Deux écrans,
                     deux vérités sur un droit du salarié — le tableau et la
                     fiche lisent maintenant le même effectif. */}
-                <span>{tt("Genommen")}: <b>{wartet ? "…" : gen.effektiv}</b>
+                <span>{tt("Genommen")}: <b>{wartet ? "…" : gen.effektiv}</b><UrlaubVoraus konto={k} />
                   {!wartet && gen.verdraengt > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
                     title={gen.tage.map((t) => t.tag + " → " + t.statt).join(" · ")}>
                     {tt("gebucht")} {gen.gebucht} · −{gen.verdraengt} {tt("verdrängt")}</span>}</span>
@@ -2012,7 +2012,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                     }}>
                     ↻ {tt("erneut übernehmen")}</button>}
                 </div>}
-              {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt(oderLuecke("Noch kein Urlaubsantrag dieses Mitarbeiters."))}</div>}
+              {!meine.length && <div className="hint" style={{ marginTop: 6 }}>{tt(oderLuecke("Noch kein Urlaubsantrag dieses Mitarbeiters.", QUELLE.abwesend))}</div>}
               {meine.map((a) => (
                 <div key={a.id} className="kf-item" style={{ marginTop: 6 }}>
                   <div className="kf-item-h">
@@ -2104,7 +2104,7 @@ export function UrlaubTab({ vw, mitarbeiter, toast, akteur, rolle = "", darfRuec
                       {/* n°235 : le nombre RÉSERVÉ reste visible — c'est le
                           procès-verbal — mais celui qui compte est l'effectif,
                           et l'écart est NOMMÉ jour par jour. */}
-                      <td className="r" data-lbl={tt("Genommen")}>{gen.effektiv}
+                      <td className="r" data-lbl={tt("Genommen")}>{gen.effektiv}<UrlaubVoraus konto={k} />
                         {/* 03.09.2026, Q22 — le chiffre replié n'est pas encore
                             ÉCRIT : la ligne le dit, elle ne le cache pas. */}
                         {anzJahr.uebernommen > 0 && <span className="kf-chip" style={{ marginLeft: 6 }}
@@ -2278,7 +2278,7 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
           <div className="kf-lt-b frei">
             <span className="lbl">{tt("Gesamt")}</span>
             <b className="tnum">{zahlOderStrich(euro(summe), QUELLE.kosten)}</b>
-            <span className="fns">{zahlOderStrich(rows.length)} {tt("Einträge")}</span>
+            <span className="fns">{zahlOderStrich(rows.length, QUELLE.kosten)} {tt("Einträge")}</span>
           </div>
           {Object.entries(nachKat).map(([k, v]) => (
             <div key={k} className="kf-lt-b">
@@ -2414,9 +2414,9 @@ export function KostenTab({ vw, mitarbeiter, toast, baustellen = [], einstellung
                 total. Les trois cellules muettes restent muettes. */}
             <tfoot><tr className="kos-sum">
               <td className="b">{tt("Gesamt")}</td>
-              <td className="fns">{zahlOderStrich(rows.length)} {tt("Einträge")}</td>
+              <td className="fns">{zahlOderStrich(rows.length, QUELLE.kosten)} {tt("Einträge")}</td>
               <td /><td /><td />
-              <td className="r b tnum">{zahlOderStrich(euro(summe))}</td>
+              <td className="r b tnum">{zahlOderStrich(euro(summe), QUELLE.kosten)}</td>
               <td className="no-print" />
             </tr></tfoot>
           </table>
@@ -2568,7 +2568,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
         </div>
         <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-medizinisch-schreibwache-refus">🔒 {wacheFehler}</div>}
           <div className="hint">{tt("Art. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App.")}</div>
-          {medTypen.length === 0 && <div className="hint" style={{ marginTop: 8 }}>{tt("Kein medizinischer Dokumenttyp angelegt — im Menü „Dokumente & Scheine“ einen Typ der Kategorie „Medizinisch“ anlegen.")}</div>}
+          {medTypen.length === 0 && <div className="hint" style={{ marginTop: 8 }}>{tt(oderLuecke("Kein medizinischer Dokumenttyp angelegt — im Menü „Dokumente & Scheine“ einen Typ der Kategorie „Medizinisch“ anlegen.", VERWALTUNG_KEY))}</div>}
 
           {form && (
             <div className="kf-item blau" style={{ margin: "10px 0" }}>
@@ -2631,7 +2631,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                     <button className="btn-ghost sm no-print" data-anker="verwaltung-medizinisch-oeffnen" data-id={d.id} onClick={() => oeffnen(d)}>🔓 {tt("Öffnen (protokolliert)")}</button>
                     {/* n°74 : « meme dans medezinische unterlagen tout doit
                          pouvoir etre löschbar » — suppression confirmée, tracée. */}
-                    <button className="linkbtn del no-print" title={tt("Dokument löschen")}
+                    {!wacheFehler && <button className="linkbtn del no-print" title={tt("Dokument löschen")}
                       onClick={async () => {
                         // n°360 : la question DIT sur quoi elle porte. Le type
                         // et le nom ne suffisent pas — un homme peut porter
@@ -2648,7 +2648,7 @@ export function MedizinischTab({ vw, mitarbeiter, toast, akteur }) {
                         // part avec lui, et l'homme reçoit sa cloche.
                         const vorher = stempelNehmen(); try { await vw.dokumentLoeschen(d.id, { akteur, grund: String(antwortMed.text || "").trim() }); ehrlichMelden(vorher, toast, "🗑 " + tt("Dokument gelöscht")); }
                         catch (e) { toast && toast(tt(e.message), "err"); }
-                      }}>🗑</button>
+                      }}>🗑</button>}
                   </div>
                 </div>
               );

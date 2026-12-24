@@ -181,7 +181,7 @@
    ]
   },
   "src/lib/ketten/erneuerung.js": {
-   "lignes": 197,
+   "lignes": 216,
    "tranches": [
     [
      1,
@@ -190,8 +190,8 @@
     ],
     [
      110,
-     197,
-     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe."
+     216,
+     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -501,12 +501,12 @@
     [
      1,
      152,
-     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Machbarkeit pruefen (rein, schreibt nichts): ruft vorhandene Richter (abwesenheitAm, schulungAm, maPlanbar, qualifikationFuer, arbzgMap, Material-, Unterkunft-, Wirtschafts-Funktionen, preisVon). Importiert netMinutes/statusWirkung aus ../lohn.js (Lohn-Sperrdatei - Lohn — D-LOHN, nicht gelesen) und weekEinsaetze/geplanteSchicht/emptyBlock aus ../woche.js; Hotfix-Module hotfixAbdeckung1214, paar1215, hotfixRuheWochengrenze1215. ZEILEN_STAND gedeckt/zu_bestaetigen/luecke/nicht_beurteilbar; MACHBARKEIT_TEXT deutsch. Ausgeloest durch Knopf Machbarkeit pruefen (App-Eingabe), keine Stufe. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      153,
      335,
-     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt}). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen"
+     "AUSNAHME_TEXT, GRENZEN_TEXT, MAX_AUFTRAG_NAECHTE 366 mit genannter Kuerzung, QUELLEN. auftragNaechte (Liste oder von-bis, unlesbar getrennt), auftragFunktionen (Codes, Anzahl), planIndex (Einsaetze je Tag/Name aus weekEinsaetze), simulierterBlock (nur Kopie fuer arbzgMap), koppeln (maximale Zuordnung Kuhn, keine Personenwahl). Signatur machbarkeit({auftrag, weeks, sd, verf, antraege, dokumente, material, unterkuenfte, preise, jetzt}). · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      336,

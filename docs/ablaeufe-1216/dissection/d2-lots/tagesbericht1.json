@@ -27,21 +27,26 @@
    ]
   },
   "src/modules/tagesbericht/ablaufRepository.js": {
-   "lignes": 326,
+   "lignes": 327,
    "tranches": [
     [
      1,
      300,
-     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     303,
+     301,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     302,
+     304,
      "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     304,
-     326,
+     305,
+     327,
      "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche."
     ]
    ]
@@ -67,17 +72,17 @@
    ]
   },
   "src/modules/tagesbericht/components/AblaufVerwaltung.jsx": {
-   "lignes": 379,
+   "lignes": 380,
    "tranches": [
     [
      1,
-     190,
-     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand."
+     191,
+     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     190,
-     379,
-     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale."
+     192,
+     380,
+     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -257,7 +262,7 @@
     [
      1,
      47,
-     "En-tête « Lage » premium (zwilling:digzw_premium_1213) des onglets Team : UebersichtLage lit useVertretungsplan, useFristenWoche et projette par vertretungQuelle.js (planProjizieren, ungedecktJeFunktion — fichier non ouvert, interdit) ; StammLage. « nicht gemessen » au lieu de 0. Lecture seule."
+     "En-tête « Lage » premium (zwilling:digzw_premium_1213) des onglets Team : UebersichtLage lit useVertretungsplan, useFristenWoche et projette par vertretungQuelle.js (planProjizieren, ungedecktJeFunktion — fichier non ouvert, interdit) ; StammLage. « nicht gemessen » au lieu de 0. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -302,7 +307,7 @@
     [
      1,
      170,
-     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -317,7 +322,7 @@
     [
      1,
      265,
-     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -327,7 +332,7 @@
     [
      1,
      152,
-     "Présentation premium (zwilling:fokus_premium_1213) de « Was bei dir liegt » : groupes d'urgence Überfällig/Heute/Woche/Später/Ohne Frist (fokusStufen), une carte par étape avec le POURQUOI (profil, Vertretung, fonction), points Schritt n von m ; les gestes viennent de MeinZwillingFokus (`aktion`). Aucune écriture."
+     "Présentation premium (zwilling:fokus_premium_1213) de « Was bei dir liegt » : groupes d'urgence Überfällig/Heute/Woche/Später/Ohne Frist (fokusStufen), une carte par étape avec le POURQUOI (profil, Vertretung, fonction), points Schritt n von m ; les gestes viennent de MeinZwillingFokus (`aktion`). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -347,7 +352,7 @@
     [
      1,
      226,
-     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -632,7 +637,7 @@
     [
      1,
      258,
-     "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal."
+     "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -642,12 +647,12 @@
     [
      1,
      240,
-     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      241,
      479,
-     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      480,
@@ -736,8 +741,8 @@
     "src/modules/tagesbericht/ablaufRepository.js:85"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:155"
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:152",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:156"
    ],
    "ecrit": [
     {
@@ -745,7 +750,7 @@
      "cible": "tagesbericht_ablauf_schreiben → table tagesbericht_ablaeufe (version + 1)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:146",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:147",
    "bouton": "« Speichern » / « Archivieren » / « Wieder aktiv »",
    "declencheur": "clic",
    "suivants": [
@@ -759,7 +764,7 @@
    "signaux": [
     {
      "type": "toast",
-     "ou": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:121",
+     "ou": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:122",
      "quoi": "Meldung « Ablauf gespeichert. » à l'écran seulement",
      "devrait": false
     }
@@ -777,7 +782,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:332 (propositions du Netz)",
+      "src/modules/tagesbericht/netzVorschlaege.js:318 (propositions du Netz)",
       "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:171 (modèles existants)"
      ],
      "schwelle": "une même suite de tâches de fonctions observée ≥ 3 fois sans modèle → brouillon de modèle proposé ; jamais d'étape vers une fonction de paie (P5)",
@@ -789,7 +794,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung crée le modèle à la main ; aucun signal",
-     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:151"
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:152"
     },
     "ref": "keiner",
     "regler": "aucun — le modèle n'est réglé par aucun niveau (granularité : aucune)"
@@ -807,8 +812,8 @@
     "src/modules/tagesbericht/ablaufRepository.js:140",
     "src/modules/tagesbericht/ablaufRepository.js:143",
     "src/modules/tagesbericht/ablaufRepository.js:145",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:156",
-    "src/modules/tagesbericht/netzVorschlaege.js:332"
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:157",
+    "src/modules/tagesbericht/netzVorschlaege.js:318"
    ],
    "ecrit": [
     {
@@ -820,7 +825,7 @@
      "cible": "state:koordination.todos (tâche kette:<dossier>:folge_1)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:204",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:205",
    "bouton": "« Starten » (Anlass obligatoire)",
    "declencheur": "clic",
    "suivants": [
@@ -872,7 +877,7 @@
    "stufen": {
     "1": {
      "tut": "la proposition de départ apparaît (NetzVorschlaege), la Leitung clique",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "2": {
      "tut": "proposition avec délai d'Einspruch (einspruch_stunden)",
@@ -880,7 +885,7 @@
     },
     "3": {
      "tut": "le moteur démarre après le Ja (« Annehmen »)",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "4": {
      "tut": "le moteur démarre seul (starten:vorschlag)",
@@ -1094,9 +1099,9 @@
     "src/modules/tagesbericht/ablaufRepository.js:247",
     "src/modules/tagesbericht/ablaufRepository.js:249",
     "src/modules/tagesbericht/ablaufRepository.js:260",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:328",
-    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:336"
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:318",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:329",
+    "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:337"
    ],
    "ecrit": [
     {
@@ -1108,7 +1113,7 @@
      "cible": "state:koordination.todos (tâche de l'étape, via folgeAusfuehren)"
     }
    ],
-   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:315",
+   "ecran": "AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:316",
    "bouton": "« An ‹Funktion› weitergeben » / « Weitergaben eintragen » / « Ablauf abbrechen »",
    "declencheur": "clic",
    "suivants": [
@@ -1159,7 +1164,7 @@
    "stufen": {
     "1": {
      "tut": "la Leitung voit « Wartet auf Weitergabe » et clique",
-     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:317"
+     "pfad": "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:318"
     },
     "2": {
      "tut": "proposition dans le Cockpit",
@@ -1197,7 +1202,7 @@
      "cible": "netz_qe_saisie_1202 (Aufgaben, Fristen, Abläufe Q-E, une fois)"
     }
    ],
-   "ecran": "QeAnlegen dans AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:174",
+   "ecran": "QeAnlegen dans AblaufVerwaltung src/modules/tagesbericht/components/AblaufVerwaltung.jsx:175",
    "bouton": "« Q-E anlegen »",
    "declencheur": "clic",
    "suivants": [
@@ -1627,7 +1632,7 @@
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzLeitung.jsx:56",
-    "src/modules/tagesbericht/netzVorschlaege.js:524",
+    "src/modules/tagesbericht/netzVorschlaege.js:510",
     "supabase/migrations/20261202000310_netz_perf_lesen.sql:567"
    ],
    "ecrit": [
@@ -1710,7 +1715,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:458",
+    "src/modules/tagesbericht/netzVorschlaege.js:444",
     "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:23",
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
    ],
@@ -1786,7 +1791,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:463",
+    "src/modules/tagesbericht/netzVorschlaege.js:449",
     "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:122"
    ],
    "ecrit": [

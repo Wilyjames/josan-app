@@ -226,7 +226,10 @@ describe("18-H2 · Rest vorher → nachher bei der Genehmigung", () => {
     const v = urlaubGenehmigungVorschau({ antrag: a, konto: { jahr: 2026, genommen: 0 }, standard: 24, now: JETZT });
     expect(v.tage + v.folgejahr).toBe(10);
     expect(v.tage).toBe(4);
-    expect(vorschauZeile(v)).toMatch(/\+6 außerhalb 2026/);
+    expect(vorschauZeile(v)).toBe("Rest 24 → 20 (−4 Tage) · dazu 6 Urlaubstage vom Konto 2027");
+    const ganz = urlaubGenehmigungVorschau({ antrag: { ...antrag, von: "2027-01-18", bis: "2027-01-22" }, konto: { jahr: 2026, genommen: 0 }, standard: 28, now: JETZT });
+    expect(vorschauZeile(ganz)).toBe("5 Urlaubstage vom Konto 2027 · Konto 2026 bleibt gleich (Rest 28)");
+    expect(vorschauZeile({ ...ganz, folgejahr: 1, vorher: null })).toBe("1 Urlaubstag vom Konto 2027 · Konto 2026 bleibt gleich");
   });
 });
 

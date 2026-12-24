@@ -5,6 +5,8 @@
 //  Une lecture dure : la dernière de CETTE session part tout de suite, avec SON heure ; la neuve la remplace. Un autre compte n'en voit rien.
 // ============================================================
 export const FRISCH_MS = 60000
+/** Une lecture plus vieille que ça ne reviendra sans doute plus : « Noch einmal » en commence une neuve au lieu d'attendre la même. */
+export const HAENGT_MS = 15000
 /** Ce que Josan demande ; pour D2, seulement ce que ses réponses montrent (les neuf moteurs, les réglages, les 705 Abläufe restent à la ville). */
 export const WILL = Object.freeze(['D1', 'D2', 'Z_kern', 'Z_profil', 'Z_ged', 'ENTSCHIEDEN']), DAZU = Object.freeze({ D2: ['BAU', 'FAELLE', 'DRAN', 'STUNDEOUT', 'PROFILE'], Z_ged: ['CONF2', 'WA'] })
 
@@ -47,7 +49,7 @@ export function lesungNeu(porten = PORTEN) {
       if (letzte && porten.jetzt() - letzte.b.gelesen < FRISCH_MS) return letzte.b
       let da = false; const alt = (b) => { if (!da && b && b.D1 && wer(profil) === w) zeig({ ...b, quelle: 'letzte' }) }
       if (letzte) alt(letzte.b); else if (w && porten.gelegt) porten.gelegt(profil).then(alt, () => {})   // sans lecture de cette session : celle que la ville a rangée
-      if (!laeuft || laeuft.wer !== w) { const p = porten.lesen(profil), l = { wer: w, p }; laeuft = l; p.then(() => { if (laeuft === l) laeuft = null }, () => { if (laeuft === l) laeuft = null }) }
+      if (!laeuft || laeuft.wer !== w || porten.jetzt() - laeuft.seit > HAENGT_MS) { const p = porten.lesen(profil), l = { wer: w, p, seit: porten.jetzt() }; laeuft = l; p.then(() => { if (laeuft === l) laeuft = null }, () => { if (laeuft === l) laeuft = null }) }
       const b = await laeuft.p; da = true; if (wer(profil) !== w) throw new Error('Das Konto hat gewechselt.')   // la ville de l'un ne répond pas à l'autre
       if (w && b.D1) letzte = { wer: w, b }
       return b

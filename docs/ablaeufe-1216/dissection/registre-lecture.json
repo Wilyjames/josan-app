@@ -57,7 +57,7 @@
     [
      1,
      100,
-     "Bannière Brett côté Mitarbeiter (Heute App.jsx:19991, canal Team App.jsx:21430, TeamMaB1.jsx:217) : useAnschlaege avec le lecteur MA ; lesen → an.alsGelesen (signature), zurueckziehen → frage motif Pflicht puis an.lesungZuruecknehmen ; quittiert=false (vue empruntée) cache les boutons ; ouverture de pièce jointe getFile."
+     "Bannière Brett côté Mitarbeiter (Heute App.jsx:19991, canal Team App.jsx:21430, TeamMaB1.jsx:217) : useAnschlaege avec le lecteur MA ; lesen → an.alsGelesen (signature), zurueckziehen → frage motif Pflicht puis an.lesungZuruecknehmen ; quittiert=false (vue empruntée) cache les boutons ; ouverture de pièce jointe getFile. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      101,
@@ -212,7 +212,7 @@
     [
      106,
      188,
-     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Formulaire : Wetter, Temperatur, Leistung, Behinderungen (« gehen als Meldung an die Einsatzleitung »), Mängel, Fotos (6 max), Personal ; bouton « Bautagebuch speichern » ; message « Vom Server abgelehnt … Verstanden ». Les Mängel ne déclenchent aucun signal (seules les Behinderungen sonnent). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 84fe6c37d29) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -547,7 +547,7 @@
    ]
   },
   "src/modules/dokumentation/repository.js": {
-   "lignes": 1650,
+   "lignes": 1654,
    "tranches": [
     [
      1,
@@ -561,22 +561,22 @@
     ],
     [
      561,
-     844,
-     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     848,
+     "verlaufFuer (journal vif + archive, dédoublonné, ausArchiv), dateiNamenFuer, DOKU_REGELN_KEY, wochenLesen (planungRepository.listWeeks/readWeek l.604/616, lectures), chatsZaehlen (nombres seulement), LESER qualitaet/einsatzleitung (lit aussi bautagebuch eintraegeFuerDoku)/kraftstoff/material/fuhrpark ; stammdatenNorm et lohnMonateLesen (l.713-742 : appels vers la paie lohn/logic, lohnMonatRezept, fuhrparkAbzug, kraftstoff.lohnabzuege — non ouverts, lectures) ; LESER lohn/verwaltung/ln/unterkunft/fahrgemeinschaft/statistik (lohnkostenRepository.liste l.799 — paie-statistique, lecture)/projekte/koordination ; ohneEuro ; début BUECHER. Aucune écriture. · Relu 23.12 (diff depuis 4709fdffb8d) : LESER.statistik reçoit ohnePaie et lohnSumme : AN, ni taux, ni Konfig, ni Sonderfälle ne sont lus, seule la somme déposée par Baustelle entre, et une Baustelle avec Schichten sans somme est marquée lohnkostenFehlen ; sans l'option, la lecture d'hier. Aucune écriture nouvelle. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1c3af0d27cb64630276b608f29f78e2ed2395940) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     845,
-     1114,
+     849,
+     1118,
      "BUECHER (bauen, domaines, varianten kunde/ohneBetraege, zusammengesetzt) ; standVon (endgültig si chaque mois est geschlossen au Monatsabschluss) ; fachdatenBuch ; BILD_MAX ; bilderBlockFuer ; regelnLesen ; regelnSpeichern (droit sonder.doku_schwellen l.962, sSeriell l.972 + sSet l.978 state:dokumentation_regeln, Verlauf dokumentation_regeln_geaendert) ; zusammenstellen (dokuFehler, lecture sans écriture, livres composés Unternehmensbuch/Mitarbeiter-Chronik avec Abteilungen tombées nommées, fassung ohneBetraege, variante kunde avec photos libérées du Bautagebuch)."
     ],
     [
-     1115,
-     1384,
+     1119,
+     1388,
      "Fin de zusammenstellen (lecture tombée pendant la fabrication → refus nommé) ; fuerEmpfaenger (Teamleiter = fassung sans montants) ; archivieren (numéro serveur, PDF redessiné numéroté, garde avant dépôt, saveFile doku-<uid> l.1186, écriture du carnet dans sSeriell l.1223 + sSet l.1225, Verlauf dokumentation_archiviert) ; archivListe ; monatArchivieren (appelé par le Monatsabschluss abschluss/repository.js:290 : livre de chaque Abteilung archivé endgültig + fassung sans montants, Verlauf dokumentation_monat_archiviert) ; erstellen (archive principale + variante kunde, Verlauf dokumentation_erstellt) ; début senden (dokuFehler, empfaengerVon, dokuGeldSperre)."
     ],
     [
-     1385,
-     1650,
+     1389,
+     1654,
      "senden : idempotence par clientRequestId (meldungenVomTyp l.1384, lecture), archivage vorläufig, saveFile de la pièce, cloche « Dokumentation … » typ dokumentation info à dispo:chefin|teamleiter|master avec la pièce, ziel datencenter (notificationsRepository.sende l.1440), Verlauf dokumentation_gesendet ; archivMitBelegen (ZIP PDF + Belege + inventaire, Verlauf dokumentation_mit_belegen) ; postfachArchiv (ZIP du Postfach, Verlauf postfach_heruntergeladen) ; nacheinander (même clé en série) ; mitWache torWache('dokumentation') avec lectures nurLesen ; wochenMerk. Aucun envoi planifié : seul le Monatsabschluss déclenche des pièces seules. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -782,12 +782,12 @@
    ]
   },
   "src/modules/ln/components/ErloesMehrfach.jsx": {
-   "lignes": 120,
+   "lignes": 122,
    "tranches": [
     [
      1,
-     120,
-     "Unter rechnung.register_v5: Tabelle der Schichten mit mehreren Rechnungsnummern (entfernbare Marken, wenn darf → onEntfernen), Feld NummerFeld (Eingabe + datalist des Rechnungsausgangs, Akte rechnungFelder, vorschlaegeFuerSchicht nach A-Nr.) → onZuordnen([s.key], nr); zweite Tabelle « Rechnung für alle Schichten der Baustelle » (onZuordnen aller keys). Kein eigenes Schreiben: die Callbacks sind die von ErloesSchirm.setzen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     122,
+     "Unter rechnung.register_v5: Tabelle der Schichten mit mehreren Rechnungsnummern (entfernbare Marken, wenn darf → onEntfernen), Feld NummerFeld (Eingabe + datalist des Rechnungsausgangs, Akte rechnungFelder, vorschlaegeFuerSchicht nach A-Nr.) → onZuordnen([s.key], nr); zweite Tabelle « Rechnung für alle Schichten der Baustelle » (onZuordnen aller keys). Kein eigenes Schreiben: die Callbacks sind die von ErloesSchirm.setzen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -797,7 +797,7 @@
     [
      1,
      136,
-     "Écran Erlös je Schicht (LN-Management › Rechnungen, LnManagementView.jsx:811, et Statistik › Wirtschaft, StatistikBereich.jsx:2156) : lit erloesSchichtRepository.list (l.46, lecture) et state:finanzen ; darf = darfSchreiben('erloes_zuordnung', drole, schreibRechte) l.50 ; setzen → erloesSchichtRepository.zuordnen (l.66, keys d'une Schicht ou d'une Baustelle, mehrere sous register_v5) ou, numéro vide, frage() avec Begründung obligatoire puis erloesSchichtRepository.entfernen (l.73) ; toast seulement ; Geldeingang par Baustelle calculé (geldeingangJeBaustelle). Aucune cloche, aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Écran Erlös je Schicht (LN-Management › Rechnungen, LnManagementView.jsx:811, et Statistik › Wirtschaft, StatistikBereich.jsx:2156) : lit erloesSchichtRepository.list (l.46, lecture) et state:finanzen ; darf = darfSchreiben('erloes_zuordnung', drole, schreibRechte) l.50 ; setzen → erloesSchichtRepository.zuordnen (l.66, keys d'une Schicht ou d'une Baustelle, mehrere sous register_v5) ou, numéro vide, frage() avec Begründung obligatoire puis erloesSchichtRepository.entfernen (l.73) ; toast seulement ; Geldeingang par Baustelle calculé (geldeingangJeBaustelle). Aucune cloche, aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -927,6 +927,11 @@
     [
      1,
      31,
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : lnLage1223.js à l'écran ; le geste ouvre l'onglet puis amène la ligne du jour ; aucune écriture."
+    ],
+    [
+     1,
+     31,
      "Lu en entier le 23.12 : la situation des Leistungsnachweise en haut du module (ln:lage_zuerst_1223, AUS) ; « öffnen » choisit l'onglet puis cherche la ligne du jour 3 s et la déplie. Affichage seul, aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
     ]
    ]
@@ -937,7 +942,7 @@
     [
      1,
      300,
-     "Écran LN-Management (lnb ; ouvert par roles.js:356 « ln ») : imports, QuelleChip, ContactActions ; état des onglets (ln:ordre_reiter, ln:struktur_1203), lnFehltGesamt toutes semaines (n°110b), useLnManagement (hooks.js hors lot) qui porte TOUS les gestes ; mois clos des boxes (useGeschlosseneMonate), lnPapierAn + lecture state:ln ; droits : darfSchreiben('ln') l.207, zeigLn/zeigDateien (ln:ordre_profil), darfEntscheidungZurueck = lnEntscheider l.210 ; dateiLoeschenFragen (frage danger + motif) → mgmt.dateiLoeschen ; états Klärung ; lectures klaerungRepository.liste (l.265) et projekteRepository.liste (l.276) via useQuery ; offeneAnfrage(box) via lnAnfrageNochOffen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Écran LN-Management (lnb ; ouvert par roles.js:356 « ln ») : imports, QuelleChip, ContactActions ; état des onglets (ln:ordre_reiter, ln:struktur_1203), lnFehltGesamt toutes semaines (n°110b), useLnManagement (hooks.js hors lot) qui porte TOUS les gestes ; mois clos des boxes (useGeschlosseneMonate), lnPapierAn + lecture state:ln ; droits : darfSchreiben('ln') l.207, zeigLn/zeigDateien (ln:ordre_profil), darfEntscheidungZurueck = lnEntscheider l.210 ; dateiLoeschenFragen (frage danger + motif) → mgmt.dateiLoeschen ; états Klärung ; lectures klaerungRepository.liste (l.265) et projekteRepository.liste (l.276) via useQuery ; offeneAnfrage(box) via lnAnfrageNochOffen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -997,12 +1002,12 @@
     [
      1,
      300,
-     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "abschlussDeck sur la semaine ISO entière (S155-5/6) et kwSchliessbar ; aperçu de la pièce (getFile) ; mitPorte (un geste à la fois, refus de la porte affiché) ; zuordnenSenden → dokumentAblage.zuordnen (période complète exigée) ; papierAnlegen → QR de retour (ln:projekt_buero_1203) ou dokumentAblage.papierLnAnlegen ; kwSchliessen → lnPostfachRepository.kwSchliessen l.445 ; erwartungBestaetigen/Zuruecknehmen, ausnahmeSetzen/Zuruecknehmen, kwOeffnen (l.478-490), prioritaetSetzen l.494 ; archivieren via archivGeste, annahmeZuruecknehmen et archivierenMitGrund (frage + motif) ; anfrageVon prépare le texte ; bandKontextSetzen pour la bande du Zwilling (zwilling:band_handeln_1213) ; barre des comptes. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "abschlussDeck sur la semaine ISO entière (S155-5/6) et kwSchliessbar ; aperçu de la pièce (getFile) ; mitPorte (un geste à la fois, refus de la porte affiché) ; zuordnenSenden → dokumentAblage.zuordnen (période complète exigée) ; papierAnlegen → QR de retour (ln:projekt_buero_1203) ou dokumentAblage.papierLnAnlegen ; kwSchliessen → lnPostfachRepository.kwSchliessen l.445 ; erwartungBestaetigen/Zuruecknehmen, ausnahmeSetzen/Zuruecknehmen, kwOeffnen (l.478-490), prioritaetSetzen l.494 ; archivieren via archivGeste, annahmeZuruecknehmen et archivierenMitGrund (frage + motif) ; anfrageVon prépare le texte ; bandKontextSetzen pour la bande du Zwilling (zwilling:band_handeln_1213) ; barre des comptes. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
@@ -1072,12 +1077,12 @@
    ]
   },
   "src/modules/ln/components/LnStrukturSicht.jsx": {
-   "lignes": 223,
+   "lignes": 224,
    "tranches": [
     [
      1,
-     223,
-     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu 23.12 : LnLage au-dessus de la liste sous ln:lage_zuerst_1223 ; aucune écriture."
+     224,
+     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1192,17 +1197,17 @@
     [
      1,
      182,
-     "Rapprochement Rechnung ↔ Baustelle (onglet Rechnungen ; darfSchreiben = droit ln passé par la vue) : les gestes viennent tous de mgmt (hooks.js → rechnungRepository, hors lot) : rechnungBestaetigen, ManuellZuordnen, Aufheben, ZeitraumZuordnen, AnrZuordnen, VorschlagAblehnen/Wiederherstellen, ReNachsetzen ; trois modes (manuell 1:1, A-Nummer, Leistungszeitraum) avec préremplissage de la période depuis le registre (rechnungZeitraum) et revalidation des défauts à chaque semaine (S157-5) ; sendPick/sendZeitraum/sendManuell/sendAnr avec gardes et toasts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rapprochement Rechnung ↔ Baustelle (onglet Rechnungen ; darfSchreiben = droit ln passé par la vue) : les gestes viennent tous de mgmt (hooks.js → rechnungRepository, hors lot) : rechnungBestaetigen, ManuellZuordnen, Aufheben, ZeitraumZuordnen, AnrZuordnen, VorschlagAblehnen/Wiederherstellen, ReNachsetzen ; trois modes (manuell 1:1, A-Nummer, Leistungszeitraum) avec préremplissage de la période depuis le registre (rechnungZeitraum) et revalidation des défauts à chaque semaine (S157-5) ; sendPick/sendZeitraum/sendManuell/sendAnr avec gardes et toasts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      183,
      393,
-     "Rendu du panneau de Zuordnung en tête (Nr. toujours prise du Rechnungsausgang, avertissement « Liegt schon auf … Erlös wird geteilt »), sélecteur de mode, boutons grisés avec motif (S38), Baustellen couvertes ; KPI (zugeordnet, Vorschläge 1:1, manuell, abgelehnt, ohne Rechnung) ; début de la liste des Vorschläge automatiques (détection A-Nr./Kunde faite par rechnung.js : le Vorschlag est calculé, la confirmation reste un clic). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Rendu du panneau de Zuordnung en tête (Nr. toujours prise du Rechnungsausgang, avertissement « Liegt schon auf … Erlös wird geteilt »), sélecteur de mode, boutons grisés avec motif (S38), Baustellen couvertes ; KPI (zugeordnet, Vorschläge 1:1, manuell, abgelehnt, ohne Rechnung) ; début de la liste des Vorschläge automatiques (détection A-Nr./Kunde faite par rechnung.js : le Vorschlag est calculé, la confirmation reste un clic). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      394,
      538,
-     "Vorschläge 1:1 : « Bestätigen & RE setzen », autre facture, ablehnen ; Vorschläge d'autres semaines nommés avec lien (S66) ; abgelehnt (wiederherstellen) ; file manuelle (Storno, Sammel, Gutschrift, mehrdeutig) ; Zugeordnet dans ErledigtHuelle avec montant, encaissé/offen, doublon pro-rata, Erlös du Kasten, « RE setzen » si manquant, ZahlungseingangFeld, aufheben ; « Ohne Rechnung im Register » ; renderPick (candidats puis tout le registre). Aucune confirmation automatique des Vorschläge haute confiance. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Vorschläge 1:1 : « Bestätigen & RE setzen », autre facture, ablehnen ; Vorschläge d'autres semaines nommés avec lien (S66) ; abgelehnt (wiederherstellen) ; file manuelle (Storno, Sammel, Gutschrift, mehrdeutig) ; Zugeordnet dans ErledigtHuelle avec montant, encaissé/offen, doublon pro-rata, Erlös du Kasten, « RE setzen » si manquant, ZahlungseingangFeld, aufheben ; « Ohne Rechnung im Register » ; renderPick (candidats puis tout le registre). Aucune confirmation automatique des Vorschläge haute confiance. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1379,6 +1384,11 @@
   "src/modules/ln/erstNachAntwort.js": {
    "lignes": 14,
    "tranches": [
+    [
+     1,
+     14,
+     "Neuf, lu en entier le 24.12 : dit « gesendet » seulement quand l'écriture reçue en argument a répondu ; refusée ou tombée : rend false ; n'écrit rien elle-même."
+    ],
     [
      1,
      14,
@@ -1562,7 +1572,7 @@
     [
      1,
      61,
-     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur. · Relu en entier le 23.12 : le format de date de Berlin est construit une seule fois (BERLIN), même résultat."
+     "Échéance d'une Klärung sous ln:klaerung_frist_1130 : 2 jours ouvrés (lun–ven, fériés ignorés) depuis le jour berlinois de createdAt, klaerungUeberfaellig pour la puce. Même règle que le serveur (_l3_plus_werktage) dont le job pg_cron l3-klaerung-fristen (supabase/migrations/20261130121000_l3_klaerung_fristen_glocken.sql:207, '47 * * * *') pose les cloches ln_klaerung_ueberfaellig entre 7 h et 19 h. Pas de Wächter navigateur. · Relu en entier le 24.12 : le format de date de Berlin construit une seule fois (BERLIN), même résultat ; pur."
     ]
    ]
   },
@@ -1597,12 +1607,12 @@
    ]
   },
   "src/modules/ln/lnBereiche.js": {
-   "lignes": 76,
+   "lignes": 77,
    "tranches": [
     [
      1,
-     76,
-     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     77,
+     "Table pure des cinq Bereiche du LN-Management (Eingang & Prüfung, Zuordnung, Vorbereitung & Versand, Abrechnung & Belege, Qualität & Archiv) et de leurs 14 onglets, bereichZahlen (compteurs de travail ouvert), lnZielReiter (onglet visé par un lnZiel de la bande « Josan denkt mit »). Aucune écriture, aucun signal. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1672,6 +1682,11 @@
     [
      1,
      68,
+     "Neuf, lu en entier le 24.12 : clé ln:lage_zuerst_1223 : une ligne par cause (manque par Sakra, refus, à décider, eingang sans jour, RE) depuis la liste et la file déjà à l'écran ; pur, aucune lecture, aucune écriture."
+    ],
+    [
+     1,
+     68,
      "Lu en entier le 23.12 : pur : range la semaine déjà lue par cause (fehlt par Sakra, abgelehnt, à décider, Eingang sans jour, RE-Haken manquant) ; heures du plan, illisibles = null ; liste pas lue = null ; Postfach pas lu : dit."
     ]
    ]
@@ -1682,7 +1697,7 @@
     [
      1,
      85,
-     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie."
+     "Règle L-B1 « un LN ne tombe plus en silence dans un mois clos » : lnLohnWirkungText (« Lohnmonat MM/JJJJ geschlossen — keine Lohnwirkung »), lnLohnMonatZu et useGeschlosseneMonate lisent abschlussRepository.istGeschlossen (l.43, l.69 : lectures), ersterZuMonat, lnNachAbschlussText. Le LN passe toujours, le mois clos est seulement noté : ce lien vers la clôture de paie est le seul point Lohn, noté sans suivre la paie. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1702,7 +1717,7 @@
     [
      1,
      70,
-     "Pont du numéro à la naissance d'un LN Büro : lnNummerFuerGeburt (AUS, projet non Büro, lettre invalide ou année hors borne → null, rien d'inventé) tire via serverZuteilen et garde le tirage en mémoire (GEZOGEN), lnNummerNachGeburt inscrit le LN au journal après la naissance réussie (trous acceptés), lnNummerJahr. Appelé automatiquement par planFolger (src/lib/dokument/planFolger.js:306) et à la main par LnwTab.jsx:341."
+     "Pont du numéro à la naissance d'un LN Büro : lnNummerFuerGeburt (AUS, projet non Büro, lettre invalide ou année hors borne → null, rien d'inventé) tire via serverZuteilen et garde le tirage en mémoire (GEZOGEN), lnNummerNachGeburt inscrit le LN au journal après la naissance réussie (trous acceptés), lnNummerJahr. Appelé automatiquement par planFolger (src/lib/dokument/planFolger.js:310) et à la main par LnwTab.jsx:341."
     ]
    ]
   },
@@ -1789,6 +1804,11 @@
   "src/modules/ln/lnTage1223.js": {
    "lignes": 15,
    "tranches": [
+    [
+     1,
+     15,
+     "Neuf, lu en entier le 24.12 : les jours sans LN d'une semaine comptés en fehlt, kommt, pruefen ; pur."
+    ],
     [
      1,
      15,
@@ -2197,12 +2217,12 @@
    ]
   },
   "src/modules/ln/rechnungKreis1213.js": {
-   "lignes": 120,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     120,
-     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     130,
+     "Z1 · LOT N3 (13.12) circuit LN → Rechnung → Zahlung, pur : ① bezahltVon/rechnregMitZahlung = une seule définition de « payée » (statut bez… ou bezahltAm de la Zuordnung) ; ② rechnungUeberfaelligListe (clé business:rechnung_ueberfaellig_1213) : échéance passée ni payée ni stornée, sans limite de 60 jours ; ③ rechnungFehltAlleWochen (clé business:rechnung_fehlt_alle_wochen_1213) : chaque Kasten à LN accepté sans RE ni Nr. vivante dans une fenêtre de 90 jours. Ce sont des DÉTECTEURS d'événements (überfällig, Rechnung fehlt) ; aucune écriture, aucune cloche dans ce fichier. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2234,6 +2254,11 @@
   "src/modules/ln/rechnungWochen1223.js": {
    "lignes": 42,
    "tranches": [
+    [
+     1,
+     42,
+     "Neuf, lu en entier le 23.12 : « Rechnung fehlt » nommé par semaine ; les semaines d'avant la dernière réunies en une ligne par Baustelle, le compte reste celui des semaines (zaehlt) ; pur, aucune lecture, aucune écriture."
+    ],
     [
      1,
      42,
@@ -2457,7 +2482,7 @@
     [
      1,
      300,
-     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Écran Notation & Stellungnahme (Disposition/Leitung) : imports useSinnMelden/notationKonstate (zwillingZustand), q2An/NotationFakten et NotationZwilling (zwillingRegler) ; Formular de Stellungnahme (Baustelle, Betreff, Verursacher par liste, clientRequestId frappé à l ouverture, bouton Speichern → onSave) ; RegelnPanel du barème (deltas par source, activation, ponctualité, paliers) avec Speichern et ↺ Standard protégé par frage() mot ZURÜCKSETZEN + motif obligatoire ; RegelnVerlauf affiche la trace bewertungsregeln_*. Aucun niveau d autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -2467,12 +2492,12 @@
     [
      601,
      900,
-     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "NotationSkelett ; StellungnahmeBereich : garde darf = darfSchreiben(\"notation\", drole, schreibRechteAktuell()) l.624 ; listes offen/erledigt/offeneSchuldfragen/wartenAufEntscheid ; useSinnMelden(\"notation\", notationKonstate, …) l.658 envoie au jumeau les nombres de propositions/affaires ouvertes (Schalter zwilling:alle_sinne_1213) ; calcul live de la Bestätigungs-Quote (useBestaetigung, lecture) ; handlers save/erledigen/entscheiden/antworten/ereignisEntscheiden/punktZuruecknehmen/objektivBuchen (clientRequestId par homme+motif) ; rendu des affaires ouvertes et de celles closes par réponse mais Schuldfrage ouverte ; bascule q2An() ? NotationFakten : NotationZwilling l.881 puis section des propositions VorschlagZeile. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
      1044,
-     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "NOTEN-ÜBERSICHT : texte d aide sous Schalter notation:hilfe_objektiv, ligne par Mitarbeiter (note objektiv via objektivAnzeige, quote, gesamt, postes), NotenPosten, boutons objektivAktionen (LN verspätet / Tankbeleg fehlt / Dokument spät) → objektivBuchen → bewertungHinzufuegen ; sélecteur du premier point pour les Mitarbeiter sans note (ersterPunktBuchen l.1044) ; section ERLEDIGT en lecture seule (details). Aucun niveau d autonomie lu, aucune cloche émise par l écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2632,7 +2657,7 @@
     [
      1,
      169,
-     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : la phrase « keine Stunden » sous projekte:info_standard_1223 est retirée, avec son import. Aucune écriture changée."
+     "Bloc monté sous la clé client projekte:ln_abruf_vorschlag_1204 : lit state:dokumente par sGetStand (lecture tombée = erreur dite, miroir gardé « veraltet »), propose des Abrufe depuis les LN freigegeben (abrufVorschlaegeFuerProjekt) et signale les écarts (abrufAbweichungen, sans écrire). « Übernehmen » (l.157-169) passe l'updater idempotent abrufHinzufuegen à la porte onLos du parent (LvLosePanel → projekteRepository.aendern) puis invalide ln-abruf-dokumente. Événement = LN freigegeben dans state:dokumente ; aujourd'hui seule la vue le détecte, rien ne pousse l'Abruf seul ; aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2897,7 +2922,7 @@
     [
      1,
      72,
-     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern."
+     "Neuf, lu en entier le 23.12 : art et priorité du contrat d'un projet, clé planspiel:konzept_auftrag_daten_1222 chez l'hôte ; boutons seulement pour qui peut écrire et après une lecture réussie ; refus affiché ; une écriture : vertragsdatenSpeichern. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2952,7 +2977,7 @@
     [
      1,
      35,
-     "Lu en entier le 24.12 : affichage : le plan à venir d'un projet et la trace d'un Nachtrag (stornierung, dernière correction), sous deux clés éteintes ; un plan pas lu en entier se tait ; aucune écriture."
+     "Neuf, lu en entier le 24.12 : le plan à venir d'un projet et la trace d'un Nachtrag (spur1223.js) ; plan pas lu en entier : rien ; aucune écriture."
     ]
    ]
   },
@@ -3017,7 +3042,7 @@
     [
      1011,
      1202,
-     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : le ProjekteZwillingPanel reste toujours ; la situation s'ajoute sous la clé, sur l'onglet des projets. Affichage seul."
+     "Bouton « Als Nachtrag erfassen » (erfassen → l.346). Section NACHTRÄGE : nachtragUebersicht (dort/vieux erfasst), saisie libre (l.1050 nachtragErfassen, Los obligatoire sous tracker), MehrleistungenListe, TrackerRegister, cartes par Nachtrag : pas possibles (nachtragNaechste filtré par darfEntscheiden), Grund der Entscheidung, Menge genehmigt, boutons → statusSetzenEinmal (commande befehlNachtragEinreichen, hors extracteur), PDF, NachtragBearbeiten (l.1157-1197 : nachtragAendern l.1189 avec nurGeaendert, statuts erfasst/Prüfung), NachtragZahlung/Nachweis/TerrainKarte, motif de décision relu. Aucun niveau lu. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3027,7 +3052,7 @@
     [
      1,
      39,
-     "Neuf, lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture. · Relu en entier le 23.12 : une semaine du plan non lue remplace la carte par PlanNichtGelesen ; les propositions d'Abruf ouvrent d'abord leur onglet du LV. · Relu le 24.12 : situation tout en bas de la page, fermée ; le plan pas lu en entier y est dit. Affichage seul."
+     "Lu en entier le 23.12 : clé projekte:info_standard_1223 : lage1223.js à l'écran ; les documents ne se lisent que si un projet a un LV ; plan en chargement et lecture tombée sont dits, sans le plan ni phrase ni point (PlanNichtGelesen) ; le geste ouvre le projet et y mène, la main de l'utilisateur l'arrête ; aucune écriture."
     ]
    ]
   },
@@ -3717,7 +3742,7 @@
     [
      1,
      38,
-     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1773 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
+     "Règle PURE « heures sans position au LV » (business:stunden_ohne_lv_position_1213) : pour chaque projet actif, candidats nachtragKandidaten de type funktion_fremd avec heures > 0 → fait ohne-lv:<projekt>:<fonction> « N h geleistet — keine LV-Position (Nachtrag prüfen) ». Lu par useC2Quellen.js:131 et la règle n3 stunden_ohne_lv de src/lib/entscheidungen.js:1774 (Mein Zwilling / Entscheidungen) : détection branchée, signal sans écriture ici."
     ]
    ]
   },
@@ -3827,7 +3852,7 @@
     [
      1,
      150,
-     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Relu en entier le 23.12 : plan non lu → heures et consommation « – » avec « Wochenplan nicht gelesen », jamais 0 ; prix ou budget absent → Standardwert nommé."
+     "Composants d'affichage premium : PjpZahl, stundenAnzeige (« über Soll » rouge, « Prognose > Soll » ocre), PjpKarte (carte d'un projet : Auftragswert, Abgerufen, Nachträge offen, Stunden ; puces « Budget überschritten », « 80 % erreicht », « Nachträge offen » — signaux d'écran seulement, aucune cloche), PjpKacheln, useLvDaten (useQuery LV_QK, lecture), PjpListe, PjpDetailKacheln. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Relu le 23.12 : planFehlt (planWochenFehlen), les heures disent « nicht gelesen » quand une semaine du plan n'est pas lue ; lecture seule."
     ]
    ]
   },
@@ -3922,7 +3947,7 @@
     [
      1,
      38,
-     "Lu en entier le 24.12 : pur : planAbMorgen lit `vorschau` de projektIst (betrag sans prix = null) ; nachtragSpur lit le verlauf du Nachtrag ; clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223, éteintes."
+     "Neuf, lu en entier le 24.12 : clés projekte:plan_ab_morgen_1223 et projekte:nachtrag_spur_1223 : lit la vorschau de projektIst et le verlauf du Nachtrag ; pur, aucune écriture, aucun droit."
     ]
    ]
   },
@@ -4002,7 +4027,7 @@
     [
      1,
      102,
-     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu 23.12 : après l'enregistrement, pontEnde annonce la fin de « Projekt aufsetzen » (l'id du projet seulement ; clé éteinte : rien)."
+     "Neuf, lu en entier le 23.12 : art (4 valeurs) et priorité (1 à 99) du contrat, une ligne par projet dans projekt_auftrag ; vide = « nicht hinterlegt » ; valeur hors concept refusée ici et en base ; refus traduits, ne lève jamais ; une écriture (upsert, l.97). · Relu en entier le 24.12 : après l'écriture acceptée, pontEnde dit la fin de « Projekt aufsetzen » avec l'id du projet seulement (clé éteinte : rien)."
     ]
    ]
   },
@@ -4607,7 +4632,7 @@
     [
      1,
      103,
-     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Relu le 24.12 : la situation s'ajoute en bas, « Heute zu tun » reste comme sans la clé. Affichage seul."
+     "« Heute zu tun » (Baustein 5, clé projektierung:heute_zu_tun) : lit le verdict de l'Abgleich posé en mémoire (useAbgleichErgebnis, abgleichStand.js) et la tafel du Wochenplan, heuteZuTun range les tâches la plus proche d'abord (aujourd'hui/morgen), un bouton par ligne vers le Kasten (oeffneZiel), le dossier (onOeffnen) ou la lecture du PDF (onLesen) ; affiche « Besetzung wird noch geprüft » tant que le verdict manque. Lecture et navigation seules, aucune cloche ni écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -4967,7 +4992,7 @@
     [
      1,
      87,
-     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Tableau de bord sans dossier : tafel() sur weeks+index (KPIs ohne SiPla, ohne Dossier, Entwurf, Zur Prüfung, Geprüft, Plan läuft ab, neu gelesen), liste par Dringlichkeit avec boutons Dossier öffnen / Sicherungsplan lesen / Zur Schicht ; aucune écriture ; ces tâches (überfällig, läuft ab) ne sont signalées qu'à l'écran — l'événement est calculé mais n'émet rien ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6382,21 +6407,26 @@
    ]
   },
   "src/modules/tagesbericht/ablaufRepository.js": {
-   "lignes": 326,
+   "lignes": 327,
    "tranches": [
     [
      1,
      300,
-     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
-     303,
+     301,
+     "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     302,
+     304,
      "Porte RPC (jamais d'exception, DEMO → DEMO_TEXT) : lesen l.78 / empfaenger l.86 / profilEmpfang l.97 / dossierProfil l.101 (lectures), schreiben l.82 (tagesbericht_ablauf_schreiben, Leitung), weitergabeEintragen l.91 (porteur du jour), qeAnlegen l.104 (netz_qe_saisie_1202). Gestes : starten (vorbereiten → starten → schrittAusfuehren folge_1, l.137-142), weitergeben (lit tout AVANT d'écrire, pose d'abord l'étape suivante l.193/197 puis ferme la sienne l.201, puis weitergabeEintragen l.208 ; Z1 katalogDarfSchliessen l.162), leitungWeitergeben (freigeben + schrittAusfuehren), nachziehen (oui de qui a relayé), abbrechen (Grund), liste (leseFehlerFuer → fehler), début de meine. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     304,
-     326,
+     305,
+     327,
      "Fin de meine() : sous netz:profil_empfang_1206, ajoute imProfilErledigt des 7 derniers jours (berlinTagPlus(heute,-7)) relus par ketten.holen, sans nom ; export istFehler. Lecture seule dans cette tranche."
     ]
    ]
@@ -6428,6 +6458,16 @@
      1,
      142,
      "Porte des pièces jointes : démo en mémoire (URL d'objet, Art. 17 = effacement) ; lesen l.101 (RPC tagesbericht_anhaenge_lesen, soi ou leitung) ; hochladen en trois pas : anmelden l.119 (le serveur juge soi/jour/limites et rend le chemin), upload au bucket privé tagesbericht-anhang l.124 (upsert false), bestaetigen l.127 ; oeffnen = URL signée 120 s (createSignedUrl, lecture) ; archivieren l.140 = effacement (file vidée par la function tagesbericht-anhang-loeschen). Aucun signal ni cloche."
+    ]
+   ]
+  },
+  "src/modules/tagesbericht/anlassName.js": {
+   "lignes": 43,
+   "tranches": [
+    [
+     1,
+     43,
+     "Neuf, lu en entier le 24.12 : le nom d'un Anlass refait à la lecture depuis les projets que le compte peut lire (empreinte), sinon la sorte ; projekteRepository.liste l.40, seulement si un dossier en a besoin ; aucune écriture."
     ]
    ]
   },
@@ -6492,17 +6532,17 @@
    ]
   },
   "src/modules/tagesbericht/components/AblaufVerwaltung.jsx": {
-   "lignes": 379,
+   "lignes": 380,
    "tranches": [
     [
      1,
-     190,
-     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand."
+     191,
+     "Onglet « Abläufe » de Tagesberichte · Team (TagesberichteTeam.jsx:469/544) : lit repo.lesen + stammLesen + gesten.liste ; speichern (ablaufPruefen puis repo.schreiben l.151, kennung libre _2/_3), archivieren (repo.schreiben archiviert l.155), starten (gesten.starten l.156 avec Anlass) ; monte QeAnlegen (clé netz:qe_saisie_1202 + leitung), NetzVorschlaege (clé tagesbericht:netz, darfEntscheiden), NetzLeitstand. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     190,
-     379,
-     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale."
+     192,
+     380,
+     "Liste des modèles (bouton Starten désactivé sans Anlass, Bearbeiten, Archivieren), formulaire 1–8 étapes (JosanWahl Funktion, Profil Cockpit sous clé, parties parallèles 2–4, « Verknüpfung lösen »), Laufende Abläufe : état vivant, « An ‹Funktion› weitergeben » (leitungWeitergeben l.317) pour une étape « wartet », « Weitergaben eintragen » (nachziehen l.328), « Ablauf abbrechen » avec Grund (l.336) ; NetzCockpit en tête si netz:cockpit_1202, l'écran d'hier sous « Expertenansicht ». Aucun signal émis par l'écran : seulement la Meldung locale. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6612,7 +6652,7 @@
     [
      1,
      47,
-     "En-tête « Lage » premium (zwilling:digzw_premium_1213) des onglets Team : UebersichtLage lit useVertretungsplan, useFristenWoche et projette par vertretungQuelle.js (planProjizieren, ungedecktJeFunktion — fichier non ouvert, interdit) ; StammLage. « nicht gemessen » au lieu de 0. Lecture seule."
+     "En-tête « Lage » premium (zwilling:digzw_premium_1213) des onglets Team : UebersichtLage lit useVertretungsplan, useFristenWoche et projette par vertretungQuelle.js (planProjizieren, ungedecktJeFunktion — fichier non ouvert, interdit) ; StammLage. « nicht gemessen » au lieu de 0. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6657,7 +6697,7 @@
     [
      1,
      170,
-     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Partie « Eskalationskette » (zwilling:eskalation_1204, Leitung) : lit les chaînes (ketteRepository.lesen, zwillingEskalation.js) au montage, simule hors du fil (zwillingRechnen, alt/neu) les paliers en jours ouvrés après la Frist ; « Übernehmen » = repo.anwenden (netz_eskalation_anwenden, versionné, garde-fous au serveur) avec Grund 3–300 et seulement après simulation du MÊME réglage ; « Zurücksetzen » = repo.zurueck. Écritures dans zwillingEskalation.js (hors lot). Ce réglage AGIT : la chaîne est lue par le moteur (20261204200400_netz_schritt_ende.sql:632). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -6672,7 +6712,7 @@
     [
      1,
      265,
-     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Eskalation: Kette und verantwortliche Funktion » (zwilling:eskalation_verantwortung_1204) : à l'ouverture lit le verlauf 28 jours (verlaufRepo.verlauf l.59, lecture) et la liste blanche serveur ; simule hors du fil ; « Übernehmen » = verantwortungRepository.anwenden (netz_verantwortung_anwenden, versionné ; refusé si le moteur manque, motorFehlt) ; Zurücksetzen ; bascule vers EskalationKetteTeil. Écritures dans zwillingEskalationVerantwortung.js (hors lot) ; la fonction responsable est lue par netz_verantwortung_ziel (20261204201320_netz_verantwortung.sql:181). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6682,7 +6722,7 @@
     [
      1,
      152,
-     "Présentation premium (zwilling:fokus_premium_1213) de « Was bei dir liegt » : groupes d'urgence Überfällig/Heute/Woche/Später/Ohne Frist (fokusStufen), une carte par étape avec le POURQUOI (profil, Vertretung, fonction), points Schritt n von m ; les gestes viennent de MeinZwillingFokus (`aktion`). Aucune écriture."
+     "Présentation premium (zwilling:fokus_premium_1213) de « Was bei dir liegt » : groupes d'urgence Überfällig/Heute/Woche/Später/Ohne Frist (fokusStufen), une carte par étape avec le POURQUOI (profil, Vertretung, fonction), points Schritt n von m ; les gestes viennent de MeinZwillingFokus (`aktion`). Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6702,7 +6742,7 @@
     [
      1,
      226,
-     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Funktion einstellen » (zwilling:funktion_regler_1204, Leitung) : lit la Höchstlast (funktionLastRepository.lesen) à l'ouverture, « Durchspielen » en mémoire (lit le verlauf 28 j l.97, lecture), « Übernehmen » = repo.anwenden (netz_funktion_last_anwenden, Grund 3–300, versionné), Zurücksetzen. Le texte T.motor_nicht le dit : « Die Höchstlast bremst das Netz heute nicht » — netz_funktion_last_wert (20261204200900_netz_funktion_last.sql:115) n'a AUCUN lecteur : Regler ohne Wirkung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6987,7 +7027,7 @@
     [
      1,
      258,
-     "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal."
+     "Matrice personne × mois du cockpit (tage : Erfasst/Soll/Offen/Quote ; stunden : Gesamt/Ø/Einsatztage) + variante design3c (tableau unique, liste au téléphone, Offen ≥ 5 en warn, aucune couleur de performance par personne). Composant pur alimenté par teamKennzahlen : clic = onMonatOeffnen, aucune écriture ni signal. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6997,12 +7037,12 @@
     [
      1,
      240,
-     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "En-tête et état : Cockpit de la Leitung sous netz:cockpit_1202 ; « Was ist das hier? » mémorisé dans localStorage ; UNE lecture groupée (151-156 : vorschläge, leitung, echtStatus, versionen, einstufung, automatik ; 167 messung après coup) ; verrou synchrone nach() ; motor() = leitungRepo.entscheiden (217) ; ja() = annehmen pour une proposition, sinon motor ja ; « Alle vermerken » un par un, arrêt au premier refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      241,
      479,
-     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Gestes : nein() = verwerfen ou motor nein ; problem() → gesten.leitungWeitergeben (249), Details ou « nicht mehr verfolgen » confirmé ; pausieren = steuerungRepo.zurueck(version pauseZiel) (267), 55000 → simulation exigée, renvoi à la Steuerung ; fortsetzen = netz_echt_fortsetzen (285, clé netz:echt_fortsetzen_1202), 42501 hors Leitung. Rendu : bannière, trois nombres, Wartet auf dich (Ja/Nein, Nachtragen), Läuft gerade (barre n/m), Probleme (un bouton), Steuern (⏸ ▶ Alles prüfen Expertenansicht). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      480,
@@ -7067,7 +7107,7 @@
     [
      1,
      300,
-     "Carte « Einstellung testen » (Leitung, clé zwilling:rejeu_reglage_1203) : lecture à l'ouverture de netz_zwilling_verlauf(28) + netz_reglage_versionen (:82) ; brouillons reçus de L/QV-2 par zwillingEntwurf (:93) ; Simulieren en mémoire (Worker, aucun appel :148-222) ; Übernehmen = seul geste qui écrit (:239) : Frist/Träger → netz_reglage_anwenden (:247), Stufe/Eskalation → netz_steuerung_simulation_melden puis netz_steuerung_anwenden (:251/:254) ; Zurücksetzen → netz_reglage_zurueck (:275). Grund obligatoire GRUND_MIN..MAX, aucune cloche, seulement meldung à l'écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Einstellung testen » (Leitung, clé zwilling:rejeu_reglage_1203) : lecture à l'ouverture de netz_zwilling_verlauf(28) + netz_reglage_versionen (:82) ; brouillons reçus de L/QV-2 par zwillingEntwurf (:93) ; Simulieren en mémoire (Worker, aucun appel :148-222) ; Übernehmen = seul geste qui écrit (:239) : Frist/Träger → netz_reglage_anwenden (:247), Stufe/Eskalation → netz_steuerung_simulation_melden puis netz_steuerung_anwenden (:251/:254) ; Zurücksetzen → netz_reglage_zurueck (:275). Grund obligatoire GRUND_MIN..MAX, aucune cloche, seulement meldung à l'écran. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -7112,12 +7152,12 @@
     [
      1,
      300,
-     "« Steuerung des Netzes » (Leitung, clé zwilling:steuerung_1201) : lit verlauf(28) + netz_steuerung_versionen à l'ouverture (:59) ; brouillon de Stufen 0–3 global/signal/Ablauf-étape/fonction (garde-fou « max. Stufe 1 (Schutz) », « Lohn: Stufe 0 » :261) ; Simulieren (jumeau local ou par tranches, lot P) puis repo.simulationMelden (:140) ; Übernehmen → repo.anwenden avec l'id de simulation (:151) ; Zurücksetzen → repo.zurueck (:164), un retour qui remonte exige zurueckSimulieren (:178-199, simulationMelden :194). Grund obligatoire ; le message rouge du Cockpit tombe après succès (:157). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "« Steuerung des Netzes » (Leitung, clé zwilling:steuerung_1201) : lit verlauf(28) + netz_steuerung_versionen à l'ouverture (:59) ; brouillon de Stufen 0–3 global/signal/Ablauf-étape/fonction (garde-fou « max. Stufe 1 (Schutz) », « Lohn: Stufe 0 » :261) ; Simulieren (jumeau local ou par tranches, lot P) puis repo.simulationMelden (:140) ; Übernehmen → repo.anwenden avec l'id de simulation (:151) ; Zurücksetzen → repo.zurueck (:164), un retour qui remonte exige zurueckSimulieren (:178-199, simulationMelden :194). Grund obligatoire ; le message rouge du Cockpit tombe après succès (:157). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      470,
-     "Rendu : groupes repliés Global/Signale/Abläufe/Funktionen, montage de NetzSchutzEinstufung + NetzSchutzListe (clé netz:schutz_liste_1202, :325) et SchrittSteuerung (clé zwilling:schritt_steuerung_1204, :326), boutons Simulieren/Übernehmen (:333-336), versions avec Zurücksetzen / Zurücksetzen simulieren ; SimulationsBericht « Glocken je Tag × Rolle » (Testmodus / Echtbetrieb keiner/jeder) avec Drucken ; aucune cloche émise, tout reste à l'écran de la Leitung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : groupes repliés Global/Signale/Abläufe/Funktionen, montage de NetzSchutzEinstufung + NetzSchutzListe (clé netz:schutz_liste_1202, :325) et SchrittSteuerung (clé zwilling:schritt_steuerung_1204, :326), boutons Simulieren/Übernehmen (:333-336), versions avec Zurücksetzen / Zurücksetzen simulieren ; SimulationsBericht « Glocken je Tag × Rolle » (Testmodus / Echtbetrieb keiner/jeder) avec Drucken ; aucune cloche émise, tout reste à l'écran de la Leitung. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7177,7 +7217,7 @@
     [
      1,
      219,
-     "Lecteur de rapport d'une personne (leitung, monté par TagesberichteTeam) : choix par carte (nom tiré de namen/email, monogramme, couleur), puis MeinTagesbericht nurLesen ; sous tagesbericht:datenschutz, LeserMitSchwaerzen passe onSchwaerzen → useSchwaerzen (:52-54, repository.schwaerzen) : la leitung noircit le texte d'autrui (serveur juge, 42501) ; boutons « Weiter » (Bericht suivant du jour), « Aufgaben bearbeiten » (ouvre le Stamm), menu « Aa » téléphone. Seule écriture : Schwärzen via hook."
+     "Lecteur de rapport d'une personne (leitung, monté par TagesberichteTeam) : choix par carte (nom tiré de namen/email, monogramme, couleur), puis MeinTagesbericht nurLesen ; sous tagesbericht:datenschutz, LeserMitSchwaerzen passe onSchwaerzen → useSchwaerzen (:52-54, repository.schwaerzen) : la leitung noircit le texte d'autrui (serveur juge, 42501) ; boutons « Weiter » (Bericht suivant du jour), « Aufgaben bearbeiten » (ouvre le Stamm), menu « Aa » téléphone. Seule écriture : Schwärzen via hook. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7247,7 +7287,7 @@
     [
      1,
      297,
-     "Carte « Schritt steuern » (Leitung, clé zwilling:schritt_steuerung_1204) dans la Steuerung : lit netz_schritt_steuerung_lesen à l'ouverture (:88) ; arts ordnung/ende (catalogue de conditions de fin)/automatik (Stufen 0–3 par action starten/schliessen/weitergeben/erinnern)/einstufung (frei exige case confirmée) ; Simulieren = repo.pruefen serveur (:122) + Worker 4 semaines + steuerungRepo.simulationMelden (:140) ; Übernehmen → repo.anwenden (:156) ou repo.ende (:158) ou steuerungRepo.anwenden (:159) ; Zurücksetzen → repo.zurueck (:173) ; Grund obligatoire ; affiche « Glocken alt → neu », « Überfällig am Ende ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Schritt steuern » (Leitung, clé zwilling:schritt_steuerung_1204) dans la Steuerung : lit netz_schritt_steuerung_lesen à l'ouverture (:88) ; arts ordnung/ende (catalogue de conditions de fin)/automatik (Stufen 0–3 par action starten/schliessen/weitergeben/erinnern)/einstufung (frei exige case confirmée) ; Simulieren = repo.pruefen serveur (:122) + Worker 4 semaines + steuerungRepo.simulationMelden (:140) ; Übernehmen → repo.anwenden (:156) ou repo.ende (:158) ou steuerungRepo.anwenden (:159) ; Zurücksetzen → repo.zurueck (:173) ; Grund obligatoire ; affiche « Glocken alt → neu », « Überfällig am Ende ». · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7257,7 +7297,7 @@
     [
      1,
      237,
-     "Carte « Kanal und Ruhezeiten » (Leitung, clé netz:signal_kanal_1204) : lecture à l'ouverture verlauf(28) + netz_signal_kanal_lesen (:57, :63) ; par signal (ou « alle ») canal Glocke/Sammelmeldung/still, heures calmes von–bis, heure du digest, week-end calme ; plafonds affichés jamais réglés (max_glocken_pro_empfaenger_tag/lauf :143) ; Simulieren local (aucun appel) ; Übernehmen → repo.anwenden (:117, netz_signal_kanal_anwenden) ; Zurücksetzen → repo.zurueck (:128) avec Grund automatique ; signale « Sammelmeldung nicht bereit » (:163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Kanal und Ruhezeiten » (Leitung, clé netz:signal_kanal_1204) : lecture à l'ouverture verlauf(28) + netz_signal_kanal_lesen (:57, :63) ; par signal (ou « alle ») canal Glocke/Sammelmeldung/still, heures calmes von–bis, heure du digest, week-end calme ; plafonds affichés jamais réglés (max_glocken_pro_empfaenger_tag/lauf :143) ; Simulieren local (aucun appel) ; Übernehmen → repo.anwenden (:117, netz_signal_kanal_anwenden) ; Zurücksetzen → repo.zurueck (:128) avec Grund automatique ; signale « Sammelmeldung nicht bereit » (:163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7267,7 +7307,7 @@
     [
      1,
      218,
-     "Sous-partie « Schwellen in Tagen und Priorität » (Leitung, clé zwilling:signal_regler_1204) : aucune lecture avant ouverture, puis netz_signal_regler_lesen + _lage (:52) ; signaux de la liste blanche serveur (paliers en jours min–max, priorité), signaux « noch nicht einstellbar » listés ; texte wirkung (:122) : seuls les gardiens serveur TÜV/Führerschein lisent le réglage ; Simulieren local ; Übernehmen → repo.anwenden (:91) ; Zurücksetzen → repo.zurueck (:103). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Sous-partie « Schwellen in Tagen und Priorität » (Leitung, clé zwilling:signal_regler_1204) : aucune lecture avant ouverture, puis netz_signal_regler_lesen + _lage (:52) ; signaux de la liste blanche serveur (paliers en jours min–max, priorité), signaux « noch nicht einstellbar » listés ; texte wirkung (:122) : seuls les gardiens serveur TÜV/Führerschein lisent le réglage ; Simulieren local ; Übernehmen → repo.anwenden (:91) ; Zurücksetzen → repo.zurueck (:103). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7277,17 +7317,17 @@
     [
      1,
      191,
-     "Partie « Schwelle eines Signals » de la carte Einstellung testen (clé zwilling:signal_schwelle_1204) : lit les Schwellen au montage (:44) ; Wartezeit en heures (0–max) par Glocke/Ereignis des 4 semaines ; brouillon venu de Lernen (Grund « Vorschlag aus der Messung » :69) ; Simulieren local ; Übernehmen → repo.anwenden (:89, netz_signal_schwelle_anwenden) ; Zurücksetzen (:103) ; monte SignalReglerTeil sous sa clé (:173). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Partie « Schwelle eines Signals » de la carte Einstellung testen (clé zwilling:signal_schwelle_1204) : lit les Schwellen au montage (:44) ; Wartezeit en heures (0–max) par Glocke/Ereignis des 4 semaines ; brouillon venu de Lernen (Grund « Vorschlag aus der Messung » :69) ; Simulieren local ; Übernehmen → repo.anwenden (:89, netz_signal_schwelle_anwenden) ; Zurücksetzen (:103) ; monte SignalReglerTeil sous sa clé (:173). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/tagesbericht/components/Signale.jsx": {
-   "lignes": 175,
+   "lignes": 176,
    "tranches": [
     [
      1,
-     175,
-     "Écrans « Signale » de la GF (clé tagesbericht:signale) : SignaleReferenz = table signal → fonction → tâche pré-remplie par la proposition ; rien n'est écrit sans clic : « Übernehmen/Speichern » par ligne ou « Alle Vorschläge übernehmen » (tout ou rien) → useStamm().schreiben (op « signal » de tagesbericht_stamm_schreiben, :102) ; serveur refuse sans tagesbericht:vorrat ; aucun code de paie proposé. SignaleKachel = « Wochenvorrat je Funktion » : faits ouverts de entscheidungenFuer par fonction, « unbesetzt », « nicht gemessen », jamais par personne."
+     176,
+     "Écrans « Signale » de la GF (clé tagesbericht:signale) : SignaleReferenz = table signal → fonction → tâche pré-remplie par la proposition ; rien n'est écrit sans clic : « Übernehmen/Speichern » par ligne ou « Alle Vorschläge übernehmen » (tout ou rien) → useStamm().schreiben (op « signal » de tagesbericht_stamm_schreiben, :102) ; serveur refuse sans tagesbericht:vorrat ; aucun code de paie proposé. SignaleKachel = « Wochenvorrat je Funktion » : faits ouverts de entscheidungenFuer par fonction, « unbesetzt », « nicht gemessen », jamais par personne. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7297,12 +7337,12 @@
     [
      1,
      300,
-     "Référentiel de la GF : useStamm, onglets Funktionen/Aufgaben/Zuordnungen/Übergabe/Personen/Einstellungen ; chaque geste fabrique des ops (stammOps.js) jugées localement (opsPruefen) puis aperçu « Was sich ändert » ; speichern (:160) → lage.schreiben ou tagesberichtRepository.stammSchreiben (:165) en bloc ; sous tagesbericht:fristen, un renommage déplace la Frist (fristUmziehen :175) ; la GF n'est jamais proposée (schreibt false) ; fokus « Aufgaben von » depuis le lecteur ; Funktionen : ordre, renommer, archiver, anlegen."
+     "Référentiel de la GF : useStamm, onglets Funktionen/Aufgaben/Zuordnungen/Übergabe/Personen/Einstellungen ; chaque geste fabrique des ops (stammOps.js) jugées localement (opsPruefen) puis aperçu « Was sich ändert » ; speichern (:160) → lage.schreiben ou tagesberichtRepository.stammSchreiben (:165) en bloc ; sous tagesbericht:fristen, un renommage déplace la Frist (fristUmziehen :175) ; la GF n'est jamais proposée (schreibt false) ; fokus « Aufgaben von » depuis le lecteur ; Funktionen : ordre, renommer, archiver, anlegen. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      539,
-     "Aufgaben (renommer / entfällt ab date, FristStamm), Zuordnungen (haupt/vertretung, Rang et « geteilt » sous design+vertretung, beenden ab), « Funktion übergeben » (la personne d'avant devient Vertretung), Personen (Standardzeit, couleur), Einstellungen (Standardzeit du bureau) ; rendu de l'aperçu Speichern/Verwerfen, 40001 → « Neu laden ». Aucune cloche aux personnes dont la fonction ou la tâche change."
+     "Aufgaben (renommer / entfällt ab date, FristStamm), Zuordnungen (haupt/vertretung, Rang et « geteilt » sous design+vertretung, beenden ab), « Funktion übergeben » (la personne d'avant devient Vertretung), Personen (Standardzeit, couleur), Einstellungen (Standardzeit du bureau) ; rendu de l'aperçu Speichern/Verwerfen, 40001 → « Neu laden ». Aucune cloche aux personnes dont la fonction ou la tâche change. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7332,7 +7372,7 @@
     [
      1,
      220,
-     "Carte « Alles auf Stufe 3 außer Lohn und Geld » (Leitung, clé netz:stufe3_vorschlag_1204) : rien avant « Vorschlag laden » (netz_stufe3_vorschlag :64) ; Simulieren = verlauf(28) (:83) + contrôle de version/liste + jumeau rapide + steuerungRepo.simulationMelden (:98) ; Übernehmen → repo.uebernehmen avec l'id de simulation (:110) ; Zurücksetzen avec confirmation → repo.zuruecksetzen (:122) ; listes « Steigt auf Stufe 3 » / « Bleibt » avec raison ; abort au démontage. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Carte « Alles auf Stufe 3 außer Lohn und Geld » (Leitung, clé netz:stufe3_vorschlag_1204) : rien avant « Vorschlag laden » (netz_stufe3_vorschlag :64) ; Simulieren = verlauf(28) (:83) + contrôle de version/liste + jumeau rapide + steuerungRepo.simulationMelden (:98) ; Übernehmen → repo.uebernehmen avec l'id de simulation (:110) ; Zurücksetzen avec confirmation → repo.zuruecksetzen (:122) ; listes « Steigt auf Stufe 3 » / « Bleibt » avec raison ; abort au démontage. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7377,7 +7417,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : tagLage.js à l'écran ; aucune écriture. · Relu le 24.12 : la situation est tout en bas de la page, fermée (GanzUnten). Affichage seul."
+     "Lu en entier le 24.12 : la phrase du jour et ce qui reste à faire (tagLage.js), en carte fermée tout en bas de la page (GanzUnten) ; le geste mène au pas ; aucune écriture."
     ]
    ]
   },
@@ -7397,12 +7437,12 @@
     [
      1,
      300,
-     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Espace « Tagesberichte · Team » / « Digitaler Zwilling » de la Leitung (vue tagesberichte_team, ouverte par istAdmin = sonder.vollzugriff, src/legacy/App.jsx:4037) : onglets Cockpit/Kalender/Lesen/Stamm + Stand, Aufträge, Vorschläge(Lernen), Vertretung, Ziele, Abläufe sous leurs clés ; ordre design / Zwilling ; « Nur lesen » pour l'Admin (NUR_LESEN_REITER) ; AblaufVerwaltung chargé paresseusement ; périodes jahr/monat/kw ; namenAus depuis dispoKontenLesen. L'écran n'écrit rien lui-même. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      573,
-     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Composition : lecture useTeam(période) et du jour (carte Heute, « gesehen » d'écran seulement), kontenNamenLesen, stammKonten (la GF schreibt false), navigation lesen/aufgabenOeffnen (Stamm en focus), bande du Ressort ; panneau premium (Lage par onglet, digzw) ; monte OffenePunkte, TeamCockpit, UngedecktKachel, FristenWoche, SignaleKachel, TeamKalender, PersonLeser, StammEditor, SignaleReferenz, HinweisAngaben, ErfassungsStand, AuftraegeLeitung, LernVorschlaege, Vertretungsplan, UebergabeLeitung, ZieleTeam, ZielgespraecheTeam, AblaufVerwaltung ; CockpitKacheln replie les tuiles sans Befund. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7517,12 +7557,12 @@
    ]
   },
   "src/modules/tagesbericht/components/WochenVorrat.jsx": {
-   "lignes": 173,
+   "lignes": 174,
    "tranches": [
     [
      1,
-     173,
-     "Bloc Wochenvorrat (clé tagesbericht:vorrat) : faits de la file des décisions (entscheidungenFuer, profil principal drole) par fonction et tâche ; « In Geplant übernehmen » rend une ligne à onInGeplant (le TagEditor l'ajoute au Geplant puis enregistre normalement) ; « Als Aufgabe » :117 → uebernahmeAufgabe puis useKoordination().todoSpeichern (:125, module koordination, refId = id du fait, jamais deux tâches). Jamais de cloche. Aucune ligne extraite ici."
+     174,
+     "Bloc Wochenvorrat (clé tagesbericht:vorrat) : faits de la file des décisions (entscheidungenFuer, profil principal drole) par fonction et tâche ; « In Geplant übernehmen » rend une ligne à onInGeplant (le TagEditor l'ajoute au Geplant puis enregistre normalement) ; « Als Aufgabe » :117 → uebernahmeAufgabe puis useKoordination().todoSpeichern (:125, module koordination, refId = id du fait, jamais deux tâches). Jamais de cloche. Aucune ligne extraite ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7562,12 +7602,12 @@
     [
      1,
      300,
-     "Onglet Ziele de la Leitung (clé tagesbericht:ziele) : Gesten d'un Funktionsziel actif (MesspunktForm → messpunkt, Meilenstein coché :54, Ja/Nein :63, Abschließen avec Ergebnis/Warum :84, Archivieren :68) via useZieleSchreiben (hooks.js → repository.js:650 tagesbericht_ziele_schreiben, lot tagesbericht3) ; FunktionszielForm :97 (trimestre civil, messart, jusqu'à 12 jalons) ; EntwicklungszielForm :171 (vereinbart mit der Person, sans résultat) ; Hindernis-Tafel retirée (DSGVO2). Variante design. Aucune ligne extraite."
+     "Onglet Ziele de la Leitung (clé tagesbericht:ziele) : Gesten d'un Funktionsziel actif (MesspunktForm → messpunkt, Meilenstein coché :54, Ja/Nein :63, Abschließen avec Ergebnis/Warum :84, Archivieren :68) via useZieleSchreiben (hooks.js → repository.js:650 tagesbericht_ziele_schreiben, lot tagesbericht3) ; FunktionszielForm :97 (trimestre civil, messart, jusqu'à 12 jalons) ; EntwicklungszielForm :171 (vereinbart mit der Person, sans résultat) ; Hindernis-Tafel retirée (DSGVO2). Variante design. Aucune ligne extraite. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      355,
-     "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe."
+     "Rendu classique : cartes des Funktionsziele avec Gesten, liste des Entwicklungsziele (nom, titre, période, Stand tenu par la personne), puis les deux formulaires ; aucun tri ni comparaison entre personnes ; aucune écriture directe. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7667,7 +7707,7 @@
     [
      1,
      300,
-     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0."
+     "Fonctions PURES des Lagen du « Digitaler Zwilling » premium : Übersicht (abgegeben, ungelesen, quote, ungedeckt → bouton « Vertretung regeln »), Kalender, Berichte, Offene Berichte (bouton « erinnern » = zuAnker vers le bouton existant d'ErfassungsStand, aucun envoi ici), Aufträge, Vertretung, Ziele (« Funktionsziel anlegen » focus), Lernen (propositions par fonction), Stamm, Abläufe/Netz (warten, probleme). zuAnker ne fait que défiler/focaliser. Non lu = « nicht gemessen », jamais 0. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -7736,6 +7776,16 @@
     ]
    ]
   },
+  "src/modules/tagesbericht/ereignisText1224.js": {
+   "lignes": 22,
+   "tranches": [
+    [
+     1,
+     22,
+     "Neuf, lu en entier le 24.12 : une table de mots et une fonction pure : « plan:fahrzeug_bedarf » se lit « Fahrzeug benötigt », un jour ISO se lit TT.MM.JJJJ, à l'affichage seulement ; aucune lecture, aucune écriture."
+    ]
+   ]
+  },
   "src/modules/tagesbericht/erinnerung.js": {
    "lignes": 97,
    "tranches": [
@@ -7752,7 +7802,7 @@
     [
      1,
      241,
-     "Lot G2 (clé zwilling:eskalation_1204) : chaîne d'escalade 1–4 paliers Erinnerung → Vertretung → Leitung → GF « nach N Werktagen » (1–60 croissants, ketteFehler l.68). Garde-fou : étape non « frei » au juge netz_reglage_schutz → seulement erinnerung/leitung (KETTE_SCHUTZ_ERLAUBT l.27, refus l.116, 22023 au serveur). ketteAenderung (l.104) compare au réglage lu (netz_eskalation_lesen), kettePlanSchritte (l.154) rejoue 4 semaines avant/après, ketteErgebnis compte les « erinnern » par palier (l.178). Fichier pur : rien n'écrit ; le moteur (phase ⓕ 20261204100050) ne fait que sonner, jamais déplacer ni exécuter (l.6-7). Texte : seule la GF change (42501 l.226). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Lot G2 (clé zwilling:eskalation_1204) : chaîne d'escalade 1–4 paliers Erinnerung → Vertretung → Leitung → GF « nach N Werktagen » (1–60 croissants, ketteFehler l.68). Garde-fou : étape non « frei » au juge netz_reglage_schutz → seulement erinnerung/leitung (KETTE_SCHUTZ_ERLAUBT l.27, refus l.116, 22023 au serveur). ketteAenderung (l.104) compare au réglage lu (netz_eskalation_lesen), kettePlanSchritte (l.154) rejoue 4 semaines avant/après, ketteErgebnis compte les « erinnern » par palier (l.178). Fichier pur : rien n'écrit ; le moteur (phase ⓕ 20261204100050) ne fait que sonner, jamais déplacer ni exécuter (l.6-7). Texte : seule la GF change (42501 l.226). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7762,7 +7812,7 @@
     [
      1,
      181,
-     "Lot T17 (clé zwilling:eskalation_verantwortung_1204) : fonction responsable par Ablauf pour le palier « Leitung » (3) ; R=F → GF (l.4-6). Liste blanche du serveur seule (erlaubtVon l.57, netz_verantwortung_lesen jugé par netz_reglage_schutz) ; verantwortungAenderung (l.66) signale motorFehlt quand le moteur ne lit pas encore la fonction (l.79, texte « Motor liest … noch nicht » l.34) ; rejeu avant/après (verantwortungPlanSchritte l.92) et comptage des cloches palier 3 par rôle (leitungGlocken l.115). Pur, aucune écriture ; PT409/55000/22023 traduits (l.163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Lot T17 (clé zwilling:eskalation_verantwortung_1204) : fonction responsable par Ablauf pour le palier « Leitung » (3) ; R=F → GF (l.4-6). Liste blanche du serveur seule (erlaubtVon l.57, netz_verantwortung_lesen jugé par netz_reglage_schutz) ; verantwortungAenderung (l.66) signale motorFehlt quand le moteur ne lit pas encore la fonction (l.79, texte « Motor liest … noch nicht » l.34) ; rejeu avant/après (verantwortungPlanSchritte l.92) et comptage des cloches palier 3 par rôle (leitungGlocken l.115). Pur, aucune écriture ; PT409/55000/22023 traduits (l.163). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8097,21 +8147,21 @@
    ]
   },
   "src/modules/tagesbericht/netzSteuerung.js": {
-   "lignes": 369,
+   "lignes": 368,
    "tranches": [
     [
      1,
-     78,
-     "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). · Relu 18.12 (diff depuis 05e4c58f44) : VERNETZUNG V2 — stufenGrenze lit le plafond du lecteur unique (leserAn, netzGrenzeMax) ; stufenGrenzeVernetzt rend le texte. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     77,
+     "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). · Relu 18.12 (diff depuis 05e4c58f44) : VERNETZUNG V2 — stufenGrenze lit le plafond du lecteur unique (leserAn, netzGrenzeMax) ; stufenGrenzeVernetzt rend le texte. Lecture seule, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     79,
-     310,
+     78,
+     309,
      "Vue pure de la « Steuerung des Netzes » (serveur 20261201003100, clé zwilling:steuerung_1201, Leitung seule) : cycle brouillon + motif → Simulieren (jumeau 4 semaines, annoncé au serveur) → Übernehmen (55000 sans simulation) → versions/Zurücksetzen (l.6-9). ÉCHELLE DU NETZ 0–3 (STUFE_TEXT l.22 : 0 Aus, 1 Vorschlagen, 2 Automatisch mit Einspruch, 3 Automatisch) ; garde-fous stufenGrenze (l.64 : paie → 0, élément protégé → max 1, sinon 3), stufeOptionen (l.70). steuerungElemente (l.81 : signaux, Abläufe, étapes, fonctions avec jours sans porteur), funktionSetzen, entwurfAuswerten (l.119 → p_werte/p_stufen), ergebnisKurz/Zeilen (gestes, Einspruch, cloches par palier/fonction, plafonds par lauf et par destinataire), versionZeilen, GLOBAL_FELDER (l.222 : testmodus, stufe_max, einspruch_stunden 1–168, max_aktionen/max_glocken_pro_lauf, stufen_standard ≤ 1 global, paliers 1–60 Werktage). Les écritures sont tagesbericht.netzSteuerungUebernehmen/Zuruecksetzen (netzVorschlaege.js:446-457). (suite, lignes 79-310 inchangées depuis la lecture)"
     ],
     [
-     311,
-     369,
+     310,
+     368,
      "zurueckZiel (l.289 : une ligne née après la version visée est ramenée à 1, paie à 0 — l.298) ; rapport jours × rôles berichtTabelle (l.311), BERICHT_ECHT_TEXT et berichtAnsichten (l.348 : Testmodus, Echtbetrieb « keiner/jeder angenommen »). Pur, aucune écriture."
     ]
    ]
@@ -8127,17 +8177,17 @@
    ]
   },
   "src/modules/tagesbericht/netzVorschlaege.js": {
-   "lignes": 579,
+   "lignes": 565,
    "tranches": [
     [
      1,
-     290,
-     "Porte du Netz (clé tagesbericht:netz) : « rien ne démarre seul » côté client (l.5). netzRepository : lesen (l.60), entscheiden (l.63 tagesbericht_netz_vorschlag_entscheiden), echtStatus (l.67), stand + leitstand (l.68). Textes Echtbetrieb (l.52-56 : « frei » automatique, neu/geändert demande, Lohn seulement proposé). standText (l.90), tables EREIGNIS_TEXT (faits D2 par groupe : fuhrpark, rechnung, plan, material…), GLOCKE_TEXT (types de cloches lus comme événements l.172), kalenderZeitraum, vorschlagText (l.240 : starten/melden/beenden). Début du garde NACHTRAGEN en localStorage (l.289). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne."
+     276,
+     "Porte du Netz (clé tagesbericht:netz) : « rien ne démarre seul » côté client (l.5). netzRepository : lesen (l.60), entscheiden (l.63 tagesbericht_netz_vorschlag_entscheiden), echtStatus (l.67), stand + leitstand (l.68). Textes Echtbetrieb (l.52-56 : « frei » automatique, neu/geändert demande, Lohn seulement proposé). standText (l.90), tables EREIGNIS_TEXT (faits D2 par groupe : fuhrpark, rechnung, plan, material…), GLOCKE_TEXT (types de cloches lus comme événements l.172), kalenderZeitraum, vorschlagText (l.240 : starten/melden/beenden). Début du garde NACHTRAGEN en localStorage (l.289). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     291,
-     579,
-     "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne."
+     277,
+     565,
+     "annehmen (l.321) : départ existant gesten.starten (l.332) puis décision angenommen (l.337), idempotence localStorage 14 jours ; verwerfen (l.351) ; vieillissement sans verworfen automatique (NETZ_ALT_TAGE 14, nachAlter l.371). Repositories : verbindungen (lecture l.404, entscheiden l.412 bornée 0–1), steuerung (verlauf l.438-439, versionen l.443, simulationMelden l.446, anwenden l.452 exige la simulation, zurueck l.457, fortsetzen l.462 netz_echt_fortsetzen), schutzListe (l.479), einstufung (lesen l.488, einstufen l.491 « frei » exige bestaetigt), automatik (l.500), messung (l.507), leitung (lesen l.519, entscheiden l.523 sur UN jeton pt_…). Clés des liens S100–S112 lues par schalterAn (l.533-566), fristText ADAC/Miete (l.573). · Relu 18.12 (diff depuis c9b2e63b5e) : import ligne 26 (katalogTor, altWeg1217, vorabRpc) ; lesen() filtre les anciens Modelle (ohneAlteAblaeufe) ; netz_zwilling_verlauf passe par la garde vorabRpc (REGEL.LEITUNG) ; jumeauVerlauf sous clé. Lectures seulement : aucune écriture nouvelle, les appels d'écriture sont les mêmes, décalés d'une ligne. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8227,16 +8277,16 @@
    ]
   },
   "src/modules/tagesbericht/rejeuReglage.js": {
-   "lignes": 553,
+   "lignes": 552,
    "tranches": [
     [
      1,
-     280,
-     "Lot R pur : un brouillon (Frist, Träger, Stufe, Eskalation) → aenderungAus (l.155). Frist 0–30 (l.169) ; Träger refusé pour Lohn/Geld/Kunde ou toute classe ≠ frei (mots LOHN_WORT/GELD_WORT/KUNDE_WORT l.29-33, l.184 ; serveur rejuge 22023) ; Stufe 0–3 avec grenze : paie 0 tant que « alle » n'est pas décidé, schutz ≤1 (l.207) ; chaîne d'escalade d'une étape → niveau du geste erinnern 1 ou 2 (ketteAus l.133, paie → refus l.142). Seuil de signal : « nicht verfügbar » (l.158) car aucun moteur ne le lit. verlaufMit (l.231), einstellungMit (l.247). Rien n'est écrit. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     279,
+     "Lot R pur : un brouillon (Frist, Träger, Stufe, Eskalation) → aenderungAus (l.155). Frist 0–30 (l.169) ; Träger refusé pour Lohn/Geld/Kunde ou toute classe ≠ frei (mots LOHN_WORT/GELD_WORT/KUNDE_WORT l.29-33, l.184 ; serveur rejuge 22023) ; Stufe 0–3 avec grenze : paie 0 tant que « alle » n'est pas décidé, schutz ≤1 (l.207) ; chaîne d'escalade d'une étape → niveau du geste erinnern 1 ou 2 (ketteAus l.133, paie → refus l.142). Seuil de signal : « nicht verfügbar » (l.158) car aucun moteur ne le lit. verlaufMit (l.231), einstellungMit (l.247). Rien n'est écrit. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     281,
-     553,
+     280,
+     552,
      "Historique avant/après (retards, charge par fonction, plafonné à 5 000 étapes), gestenVergleich (l.302), verlaufAusschnitt (l.323 : un seul Ablauf rejoué, escalade globale > 1 500 lignes « zu groß »), rejeuPlanSchritte (l.365), rejeuErgebnis (l.402). Textes à l'écran ; reglageFehler (l.521 : 42501 « Nur die Geschäftsführung ändert Abläufe », PT409 conflit, 55000 sans simulation), reglageVersionZeilen (l.535 : « Zurücksetzen » seulement sur la dernière version d'un pas), grundVorschlag (l.548 : motif d'office depuis Lernen / Entlastung). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ]
    ]
@@ -8292,12 +8342,12 @@
     [
      1,
      300,
-     "Interrupteurs du module (clé tagesbericht:modul et clés propres : erinnerung, datenschutz, schnell, lernen, vertretung, vorrat, auftrag, vorschlag, josan, diktat, uebergabe, uebergabe_quittung, rueckgabe) : lecteurs purs schalterAn sous try/catch, AUS = écran d'hier ; menu Regler (zwilling:regler_1213) réservé chefin/master (l.103-105) ; aucune écriture, aucun niveau d'autonomie lu."
+     "Interrupteurs du module (clé tagesbericht:modul et clés propres : erinnerung, datenschutz, schnell, lernen, vertretung, vorrat, auftrag, vorschlag, josan, diktat, uebergabe, uebergabe_quittung, rueckgabe) : lecteurs purs schalterAn sous try/catch, AUS = écran d'hier ; menu Regler (zwilling:regler_1213) réservé chefin/master (l.103-105) ; aucune écriture, aucun niveau d'autonomie lu. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
      600,
-     "darfTagesberichtStand (Leitung ou sonder.tagesbericht_stand, standard master/chefin/qm l.305-311), istHauptprofil, tagesberichtMenue / tagesberichtNav (ajout des vues tagesbericht, tagesberichte_team, stand, mein_zwilling, zwilling_regler ; GF sans « Mein Tagesbericht » sous hotfix:anzeige_1214 l.334), instantané de repeinte par bits, clés dialog, ziele, ablauf, netz, zielgespraech, design, kompakt, fristen, zielgespraech_termin, vorrat_ruhe, signale, ungedeckt, anhang, status_allein. Rien n'écrit."
+     "darfTagesberichtStand (Leitung ou sonder.tagesbericht_stand, standard master/chefin/qm l.305-311), istHauptprofil, tagesberichtMenue / tagesberichtNav (ajout des vues tagesbericht, tagesberichte_team, stand, mein_zwilling, zwilling_regler ; GF sans « Mein Tagesbericht » sous hotfix:anzeige_1214 l.334), instantané de repeinte par bits, clés dialog, ziele, ablauf, netz, zielgespraech, design, kompakt, fristen, zielgespraech_termin, vorrat_ruhe, signale, ungedeckt, anhang, status_allein. Rien n'écrit. · Lignes réancrées le 23.12 (diff depuis 683ad3103c1) ; le contenu du changement n'est pas relu ici."
     ],
     [
      601,
@@ -8327,21 +8377,21 @@
    ]
   },
   "src/modules/tagesbericht/schrittSteuerung.js": {
-   "lignes": 315,
+   "lignes": 314,
    "tranches": [
     [
      1,
-     128,
-     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     127,
+     "Steuerung d'un pas (clé zwilling:schritt_steuerung_1204 sous tagesbericht:netz) : liste fermée ENDE_KATALOG (conditions de fin du catalogue), catégories de Schutz (paie rang 3, geld/kunde 2), textes, schrittFehler ; dépôt de 5 RPC : lesen (l.112, lecture), pruefen (l.114, simulation serveur sans écriture), anwenden (l.116, ordre/Einstufung versionnés), ende (l.121, condition de fin), zurueck (l.125). En démo : refus. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     129,
-     300,
+     128,
+     299,
      "schrittAenderung juge le brouillon comme le serveur : Einstufung ne baisse jamais un Schutz (paie/geld, l.154), « frei » exige confirmation (= Stufe 3 sans proposition, l.56/155) ; ordre limité aux pas 1–8 ; fin = condition du catalogue de CE pas ; Automatik : niveau 0–3 par action, plafond paie 0 / protégé 1 / sinon 3 (l.181). Rejeu en mémoire (schrittPlan, schrittErgebnis : gestes changés, cloches, retards, niveaux avant/après via stufeVon)."
     ],
     [
-     301,
-     315,
+     300,
+     314,
      "Textes de changement et historique des versions (Übernommen / Zurückgesetzt, « kannZurueck » si la version gilt) ; pur, aucune écriture."
     ]
    ]
@@ -8352,7 +8402,7 @@
     [
      1,
      140,
-     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Canal d'un type de signal (glocke / digest Sammelmeldung / still) et heures calmes de Berlin, miroir exact du serveur 20261204200800 (netz_signal_kanal_von / ruhe_ende) ; escalade erinnern palier ≥ 3 sonne toujours (l.136) ; digest non prêt → glocke (l.129). Plafonds 3 cloches/personne/jour et 10/passage inchangés. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      141,
@@ -8367,7 +8417,7 @@
     [
      1,
      223,
-     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Paliers en jours et priorité d'un signal de la liste blanche (TÜV, Führerschein, Tankbeleg, Material-Rückgabe) ; Beleg gesperrt (kraftstoff_geld, reste 3/7/14, l.40) ; texte l.48 : les gardiens serveur TÜV/Führerschein lisent le réglage, mais « Der Fuhrpark im Browser warnt weiter mit den Standardwerten » (réglage sans effet côté navigateur) ; rejeu pur sur les échéances du jour (offen, geklingelt, kommend, priorité). Aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8377,7 +8427,7 @@
     [
      1,
      120,
-     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Schwelle d'un type de signal glocke:/ereignis: en heures 0–168 : le moteur ne démarre un Ablauf automatiquement (niveau ≥ 2) qu'après N heures, sinon ferme la proposition (signal_weg) ; ne monte jamais un niveau, paie ≤ 1 (serveur 20261204100000, netz_motor_aktion_anlegen). Rejeu : propositions « starten », premier départ / fermeture par proposition, niveau via stufeVon. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      121,
@@ -8422,17 +8472,17 @@
    ]
   },
   "src/modules/tagesbericht/stufe3Vorschlag.js": {
-   "lignes": 203,
+   "lignes": 202,
    "tranches": [
     [
      1,
-     117,
-     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     116,
+     "« Alles auf Stufe 3 außer Lohn und Geld » (clé netz:stufe3_vorschlag_1204, Leitung seule, garde istAdmin l.34) : décision de la propriétaire 04.12, la paie reste 1 et l'argent ≤ 1 ; dépôt : lesen (l.103, lecture netz_stufe3_vorschlag), uebernehmen (l.107, refus local sans simulation l.106 ; le serveur recalcule la liste et l'écrit par la Steuerung, version), zuruecksetzen (l.112, descente exacte des lignes reprises), klassen (l.115, lecture netz_paie_schritt_klassen). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     118,
-     203,
-     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     117,
+     202,
+     "stufe3Fehler (42501, PT409, 55000 simulation / Entscheidung « Stufe 3 für alle Abläufe » manquante / clé AUS, 22023), vorschlagLesbar (toute ligne = 3), elementText (noms lisibles, jamais l'id brut), vorschlagEntwurf, gleicheListe, vorschlagSicht (lignes qui montent, lignes qui restent : lohn, geld, kunde, neu, aus, kennung ; grundUnter3 si testmodus ou stufe_max < 3 ; paie par Ablauf tant que netz:paie_schritt_1204 est AUS l.72). Pur. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -8837,7 +8887,7 @@
     [
      1,
      92,
-     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar."
+     "« Verteilung übernehmen » (clé client zwilling:verteilung_1204 + serveur netz:verteilung_1204) : garde verteilungHier (Leitung, Steuerung, et caché si katalogErsetzt) — git grep : verteilungHier n'est monté nulle part (la carte a été retirée, R214) ; textes (Lohn reste Lohn, « frei » confirmé = Stufe 3 automatique chez le nouveau porteur, sinon neu ≤ 1), motifs de refus du serveur, éléments à plat, anwendbar. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici."
     ],
     [
      93,

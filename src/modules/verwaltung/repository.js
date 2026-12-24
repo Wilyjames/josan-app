@@ -1171,7 +1171,7 @@ const kv = {
     try {
       const { fuhrparkRepository } = await import("../fuhrpark/repository.js");
       if (fuhrparkRepository && fuhrparkRepository.mitarbeiterEntfernt) {
-        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        const r = await fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName);
         fahrzeuge = (r && (r.fahrzeuge || r.zuordnungen || (Array.isArray(r) ? r.length : 0))) || 0;
       } await austrittZweig(kaskade, "fuhrpark", fahrzeuge);
     } catch (err) { console.warn("[verwaltung] Fuhrpark des entfernten Mitarbeiters", err); await austrittZweigFehlt(kaskade, "fuhrpark", err); }
@@ -2659,7 +2659,7 @@ const kv = {
       // Le texte dit la DATE, jamais un compte à rebours : un nombre qui
       // change chaque jour rajeunirait l'alerte (réparation du 03.09, R07/A12).
       const wer = `${d.maName || ""}${d.maFehlt ? " (" + tt("nicht mehr vorhanden") + ")" : ""}`;
-      if (!schonDa.has(id)) {                  // ce palier n'a pas encore parlé
+      if (!schonDa.has(id)) {                  // diese Stufe hat noch nicht gesprochen
         gesendet.push({ id, dokumentId: d.id, stufe });
         {
           lot.push({ an: "dispo:verwaltung", typ: "dokument_ablauf",

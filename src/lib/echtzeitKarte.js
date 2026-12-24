@@ -325,6 +325,7 @@ export const ECHTZEIT_OHNE_LESER = [
   "ln:freigabe_buero_lnprojekt_1204",
   "ln:gesten_ehrlich_1121",
   "ln:in_korrektur_glocke_1130",
+  "ln:kopf_alle_baustellen_1223",
   "ln:lage_zuerst_1223",
   "ln:mail_baustelle_1204",
   "ln:mail_einzeln_1223",

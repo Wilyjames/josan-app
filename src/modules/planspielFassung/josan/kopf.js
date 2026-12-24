@@ -4,9 +4,11 @@
 //  Seulement pour qui peut ouvrir la ville (oeffnen.js#stadtZeigen) : les autres gardent le Josan d'hier, exactement.
 // ============================================================
 import { zwillingEinsAn } from './schalter.js'
-import { frageLesen } from './frage.js'
+import { frageLesen, flach } from './frage.js'
+import { THEMEN, themaFrage, themaOhneLage, themaTag } from './thema.js'
+import { zwillingNeuAn } from '../../zwillingNeu/kern/schalter.js'
 import { stadtZeigen, stadtOeffnen } from './oeffnen.js'
-import { darfSchreiben, schreibRechteAktuell } from '../../../lib/roles.js'
+import { ansichtenVon, darfSchreiben, schreibRechteAktuell } from '../../../lib/roles.js'
 import { BUERO_PROFILE } from '../../../lib/assistent/wissen/szenario.js'
 import { fallNehmen, fallZeigen } from './post.js'
 
@@ -17,15 +19,24 @@ const darf = (kontext) => zwillingEinsAn() && !!kontext && !!kontext.drole && st
 const buero = (kontext) => zwillingEinsAn() && !!kontext && BUERO_PROFILE.includes(kontext.drole)
 /** Qui écrit au plan a le Planungsassistent, avec ou sans la ville : pour « wenn … ausfällt » et « Wer kann … übernehmen? », il lit la même liste. */
 const planer = (kontext) => { try { return buero(kontext) && darfSchreiben('plan', kontext.drole, schreibRechteAktuell()) } catch { return false } }
+const hatAnsicht = (drole, v) => { try { return (ansichtenVon(drole) || []).includes(v) } catch { return true } }
 const heuteBerlin = (ms) => new Date(ms).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' })
 export const WARTET = Object.freeze({ sprache: 'de', art: 'antwort', saetze: [{ text: 'Ich schaue in den Zwilling …', kopf: true }], gesten: [] })
+
+/** Au plus 5 s sans rien de vrai à montrer : Josan le dit, avec un doigt pour redemander. La réponse, si elle arrive encore, prend la place. */
+export const FRIST_MS = 5000
+export const NOCH_NICHT = Object.freeze({ sprache: 'de', art: 'praezisierung', saetze: [{ text: 'Die Antwort ist noch nicht gelesen. Kommt sie gleich noch, steht sie hier.', kopf: true }], gesten: [], vorschlaege: [{ art: 'nochmal', text: 'Noch einmal', einsetzen: '' }] })
 
 /** « Wer kann … übernehmen? » sans Schicht ouverte : Josan dit qui est libre, et un doigt mène à la semaine dans la ville. */
 const mitWeg = (f, q) => (q && q.nurOffen && f && f.art === 'antwort' ? { ...f, gesten: [...(f.gesten || []), { id: 'zwilling', art: 'zwilling', ziel: { haus: 'wochenplan' }, text: 'Im Digitalen Zwilling öffnen: Wochenplan' }] } : f)
 
+/** « Was muss ich heute noch entscheiden? » chez qui n'a pas la ville : ce qui est à LUI, pas ce qui attend la direction. */
+const ENTSCHEIDEN = /^was (muss|soll|darf) ich( heute| jetzt| noch| alles)* entscheiden[ ?!.]*$/
+
 /** null : la question d'hier, la réponse d'hier. Sinon { q, fall } ; q null : seulement le cas apporté par la page, dit après la réponse d'hier. */
 export function zwillingFragt(text, kontext) {
-  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
+  const wahl = buero(kontext) ? themaFrage(text) : null, thema = wahl && THEMEN[wahl].nurOhne && (!zwillingNeuAn() || hatAnsicht(kontext.drole, THEMEN[wahl].nurOhne)) ? null : wahl; if (thema && !(darf(kontext) && frageLesen(text)) && (zwillingNeuAn() || themaOhneLage(thema))) return { q: { art: 'thema', thema, tag: themaTag(text, heuteBerlin(Date.now())) }, fall: null }   // une sorte que la Lage de ce profil connaît ; une question à un nombre reste à la ville
+  if (!darf(kontext)) { const q = buero(kontext) ? frageLesen(text) : null; return q && (q.art === 'liegt' || q.art === 'brennt') || (buero(kontext) && ENTSCHEIDEN.test(flach(text))) ? { q: { art: 'liegt' }, fall: null } : q && (q.art === 'wenn' || q.nurOffen) && planer(kontext) ? { q, fall: null, ohneStadt: true } : null }   // LA liste est à chaque profil du bureau, aussi pour « Was brennt heute? » (sans elle, Josan y voyait un ordre) ; le reste, à qui ouvre la ville
   const q = frageLesen(text), fall = fallZeigen(); return q || fall ? { q, fall } : null
 }
 
@@ -38,8 +49,13 @@ async function weltMitPlan(plan, maxMs = 8000) {
  * @param v ce que zwillingFragt a rendu ; `alt` : () => la réponse d'hier (si la ville ne sait pas répondre)
  * @param zeig (f) => void : la réponse sur la dernière lecture, avec son heure, pendant que la neuve arrive
  */
-export async function zwillingAntwort(v, kontext, { alt, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
+export async function zwillingAntwort(v, kontext, o = {}) {
+  let da = false; const zeig = o.zeig || (() => {}), uhr = setTimeout(() => { if (!da) zeig(NOCH_NICHT) }, o.fristMs || FRIST_MS)
+  try { return await antwortHolen(v, kontext, { ...o, zeig: (f) => { da = true; clearTimeout(uhr); zeig(f) } }) } finally { da = true; clearTimeout(uhr) }
+}
+async function antwortHolen(v, kontext, { alt, plan = null, zeig = () => {}, lesung = null, werk = null, jetzt = Date.now, sofort = async (d) => (await import('./liegt.js')).liegtSofort(d) } = {}) {
   if (v.q && v.q.art === 'liegt') { try { return await (await import('./liegt.js')).liegtAntwort(kontext.drole, { zeig }) } catch { return alt() } }
+  if (v.q && v.q.art === 'thema') { if (!zwillingNeuAn()) return themaOhneLage(v.q.thema) || alt(); try { const M1 = await import('./liegt.js'); const f = await M1.liegtAntwort(kontext.drole, { zeig: (g) => { if (!g.leer) zeig(g) }, form: M1.themaVon(v.q.thema, v.q.tag, kontext.drole) }); return f.leer ? alt() : f } catch { return alt() } }
   // qui remplace qui : la liste du Planungsassistent, sur la semaine que l'app a déjà lue
   const liste = plan ? async (f) => { const E = await import('../../assistent/handelnErsatz.js'); return E.ersatzLesen({ welt: await weltMitPlan(plan), ...f, jetzt: new Date(jetzt()), ...(f.posten ? { stellen: E.stellenFuer(f.posten) } : f.ids ? { stellen: E.offeneStellen(f.ids) } : {}) }) } : null
   if (v.q && v.q.nurOffen && liste) { const f = await import('./antwort.js').then((A) => A.postenAntwort(v.q, liste, { heute: heuteBerlin(jetzt()) })).catch(() => null); if (f) return v.ohneStadt ? f : mitWeg(f, v.q) }

@@ -10,7 +10,8 @@ const V = readFileSync(new URL("../modules/verwaltung/components/VerwaltungBerei
 
 describe("Écrans m2 · le catalogue des types se pose au démarrage de la coque", () => {
   it("① la coque appelle standardTypenSicherstellen, pour les mêmes profils (pflegeErlaubt)", () => {
-    expect(A).toContain("const automatik=useAutomatikDarf();const vwSchale=useVerwaltung();");   // 23.12 : la Vorschau (useVorausNachholen) se tient entre les deux
+    // 23.12 (A1, de152eec4da) : useVorausNachholen lit le même dossier, entre les deux ; l'effet lui-même est inchangé
+    expect(A).toContain("const automatik=useAutomatikDarf();const vwSchale=useVerwaltung();");
     expect(A).toContain("useEffect(()=>{if(!automatik||!vwSchale.standardTypenSicherstellen||!pflegeErlaubt(drole))return;vwSchale.standardTypenSicherstellen().catch(()=>{});},[drole,automatik]);");
     expect(A).toContain('import { pflegeErlaubt } from "../modules/verwaltung/oeffnenPflege.js";');
   });

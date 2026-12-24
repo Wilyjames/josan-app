@@ -89,7 +89,6 @@ NACH_32.push("20261223207000");   // zwilling_schirm_fuer_dich : relation public
 NACH_32.push("20261223520100");   // verlauf_antrag_motiv_1223 : verlauf-antrag-motiv : verlauf_zu_refs : 1 lectures du motif, 2 attendues (objet posé ou redéfini dans NACH_32) — après, comme en Production
 NACH_32.push("20261223520200");   // verlauf_antrag_motiv_rest_1223 : verlauf-antrag-motiv-rest : poser 20261223520100 d'abord (objet posé ou redéfini dans NACH_32) — après, comme en Production
 NACH_32.push("20261223520300");   // verlauf_personendaten_ohne_wert_1223 : function public.verlauf_korrigierte_aktion(text, jsonb) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
-NACH_32.push("20261223520400");   // verlauf_lohnsaetze_1223 : function public.verlauf_korrigierte_aktion(text, jsonb) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
 NACH_32.push("20261223540200");   // eskalation_dokument_nennt_1223 : function public.app_state_verwaltung_frei_typen(jsonb) does not exist (objet posé ou redéfini dans NACH_32) — après, comme en Production
 NACH_32.push("20261223621000");   // lesbar_plan_behalten (23.12) : redéfinit app_state_lesbar, dont le corps d'avant (180000, 429930) est dans NACH_32 — après, sinon il est recouvert
 NACH_32.push("20261223659100");   // planspiel_alles_lesen_schluessel_1223 : Planspiel alles lesen : app_state_lesbar steht nicht wie erwartet ; nichts geändert (objet posé ou redéfini dans NACH_32) — après, comme en Production

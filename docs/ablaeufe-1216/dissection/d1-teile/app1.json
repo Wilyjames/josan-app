@@ -229,7 +229,7 @@
       "declencheur": "chargement",
       "suivants": ["verwaltung.dokumentErneuern"],
       "profil": "verwaltung",
-      "droit": "src/modules/verwaltung/ablaufBestand.js:112 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
+      "droit": "src/modules/verwaltung/ablaufBestand.js:110 (meldungen — ablaufBootErlaubt) ; src/lib/roles.js:1748 (meldungen, ALLE_PROFILE)",
       "peutAussi": ["master", "chefin", "teamleiter", "einsatzleiter", "statistiker", "kraftstoff", "fuhrpark", "lohn", "material", "lnb", "projektmanager", "unterkunft", "fahrgemeinschaft", "qm"],
       "signaux": [
         {"type": "cloche", "ou": "src/legacy/App.jsx:3718", "quoi": "dokument_ablauf « Dokument läuft ab / ABGELAUFEN » à dispo:verwaltung (+ au Mitarbeiter), en lot (src/modules/verwaltung/repository.js:2665)", "devrait": false},
@@ -249,7 +249,7 @@
       "declencheur": "evenement:plan geschrieben (planGeschriebenAbonnieren l.1368) ou chargement",
       "suivants": [],
       "profil": "einsatzleiter",
-      "droit": "src/lib/dokument/planFolger.js:423 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
+      "droit": "src/lib/dokument/planFolger.js:427 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
       "peutAussi": ["master", "chefin", "teamleiter", "lnb", "kraftstoff", "fuhrpark", "verwaltung", "lohn"],
       "signaux": [],
       "doutes": "Écriture automatique sans clic, toast « Aus dem Wochenplan abgeleitet » seulement. Tourne pour tout profil Dispo ayant dateien, pas seulement l'auteur du plan."
