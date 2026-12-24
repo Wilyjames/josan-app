@@ -21,7 +21,7 @@ export function mahnStufeZu(tage) {
 /** Les compteurs et la liste des Belege manquants, du plus ancien au plus récent. */
 export function tankUebersicht({ anfragen = [], saldo = 0, jetzt = new Date() } = {}) {
   const liste = Array.isArray(anfragen) ? anfragen : [];
-  const inPruefung = liste.filter((a) => a && a.status === "eingereicht").length;
+  const inPruefung = liste.filter((a) => a && a.status === "eingereicht" && !a.offlineWartend).length;
   const fehlt = liste
     .filter((a) => a && belegFehlt(a, jetzt))
     .map((a) => {
