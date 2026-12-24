@@ -13,7 +13,7 @@
   2. « Was gut läuft » ;
   3. « Stand » : ce qui informe sans rien demander ;
   4. combien de points attendent sur d'autres pages, avec « Lage öffnen » ;
-  5. « Mehr zu dieser Seite » (avec `css:info_unten_1223`, au bureau) : les cartes que cette clé avait seulement descendues, une ligne fermée chacune. Wochenplan : Planungsqualität, Kosten, Frage an Josan, Entfernungs-Matrix, Optimierbar, Plan / Ist et les autres ; Lohn-Monat : « Lohnkosten für die Statistik ». Restent à leur place : « Plan senden », une simulation en cours, un échange de Schicht en cours ;
+  5. « Mehr zu dieser Seite » (avec `css:info_unten_1223`, au bureau) : les cartes que cette clé avait seulement descendues, une ligne fermée chacune. Wochenplan : Kosten, Frage an Josan, Entfernungs-Matrix, Optimierbar, Plan / Ist et les autres ; Lohn-Monat : « Lohnkosten für die Statistik ». Restent à leur place : « Plan senden », une simulation en cours, un échange de Schicht en cours ; Planungsqualität, dès qu'elle avertit (Nachweis, TÜV, personne malade), est ouverte sous « Was wartet » et chaque cause compte ;
   6. « Was wäre wenn? », puis « Im Digitalen Zwilling zeigen ».
 - Rien à ajouter : « Keine weiteren Punkte » (la page a sa propre liste au-dessus ; jamais « rien n'attend »).
 - Les phrases de concept des modules ne se lisent plus. Comment un nombre est compté est sous « Woher kommt das? ». Ce qui n'a pas pu être lu reste écrit.

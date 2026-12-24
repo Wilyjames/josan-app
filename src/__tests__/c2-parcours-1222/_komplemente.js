@@ -222,6 +222,8 @@ export const ROLLEN16_APP = Object.freeze([
 // A1-WOCHENPLAN (23.12, c4/app-a1-wochenplan-1223) : corrections SANS clé du Wochenplan, prouvées par einsatzsteuerung/__tests__/a1-wochenplan-1223.test.jsx.
 // À part : un commit d'avant n'en porte qu'une partie. Une paire absente ne retire rien ; trouvée deux fois, elle lève ; un mot hors de la liste reste un écart.
 export const A1_APP = Object.freeze([
+  // 24.12 : les avertissements de la Planungsqualität comptent dans le bloc unique (seite:ein_block_1224)
+  Object.freeze([' punkte={zeilen}', ""]),
   // A1 24.12 (seite:ein_block_1224, AUS : la ligne de Josan d'hier) : tout le bas de page dans un bloc.
   Object.freeze([" import EinBlock from \"../modules/gemeinsam/EinBlock.jsx\"; import { einBlockFuer } from \"../modules/gemeinsam/einBlock.js\";", ""]),
   Object.freeze(["{einBlockFuer(view)?null:<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8", "<div className=\"jd-band-ende\" data-anker=\"josan-band-ende\">{/* r363.8"]),
