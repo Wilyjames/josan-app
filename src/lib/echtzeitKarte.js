@@ -284,7 +284,7 @@ export const ECHTZEIT_KARTE = {
   "state:wa_ohne": [["durchfuehrung"],["einsatzsteuerung"],["ketten"],["projekte"],["projektierung"]],
   "state:warueck": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["planungsfaelle"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],
   "state:woerterbuch": [["smart"]],
-  "state:zeitbefunde": [["abschluss"],["antraege"],["bestaetigung"],["lohn"],["nachweis"],["planungsfaelle"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
+  "state:zeitbefunde": [["abschluss"],["antraege"],["bestaetigung"],["kraftstoff"],["lohn"],["nachweis"],["planungsfaelle"],["unbestaetigt"],["verwaltung"],["zeitbefund"]],
 };
 
 /** Familles (préfixe) → queryKeys de leurs lecteurs. */

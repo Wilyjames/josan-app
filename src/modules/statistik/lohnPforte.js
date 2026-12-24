@@ -7,7 +7,7 @@
 //  (l'ancien calcul) — jamais une porte fermée par défaut de lecture, qui
 //  mettrait le Lohn à 0 € et pourrait être déposée (`state:lohnkosten`).
 // ============================================================
-import { useMemo } from "react"; import { useQuery } from "@tanstack/react-query"; import { sGet } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { verwaltungRepository } from "../verwaltung/repository.js"; import { abwesendBezahltVon, ohneAbwesendBezahlte } from "./abwesendBezahlt1224.js";
+import { useMemo } from "react"; import { useAbwesende } from "./useAbwesende1224.js"; import { abwesendBezahltVon, ohneAbwesendBezahlte } from "./abwesendBezahlt1224.js";
 import { zaehltMit } from "../lohn/logic.js";
 import { useLohnKonfig } from "../lohn/hooks.js"; import { merkPlaetze } from "../../lib/merkPlaetze1223.js"; const pforteGeteilt = merkPlaetze(2);   // 23.12 : la même porte (même objet) pour chaque écran → buildGeld se partage
 import { lohnMonatKonfig, useLohnStatusMap } from "../lohn/lohnMonatQuelle.js"; import { statusMapMitIst, statusMapMitAbrechnung } from "../lohn/istGilt.js";
@@ -28,9 +28,8 @@ export function useLohnPforte(data) {
   const kf = useLohnKonfig();
   const konfig = useMemo(() => lohnMonatKonfig(kf.konfig), [kf.konfig]);
   const { statusMap, confQ } = useLohnStatusMap(data, konfig);
-  const anQ = useQuery({ queryKey: ["antraege", "lohn"], queryFn: () => sGet("state:antraege", []) }), frQ = useQuery({ queryKey: ["verwaltung", "einsatzfreigaben"], queryFn: () => verwaltungRepository.einsatzFreigaben(), retry: false });   // dieselben Schlüssel wie Lohn-Monat und AbwesenheitenView
-  const antraege = Array.isArray(anQ.data) && !leseFehlerFuer("state:antraege") ? anQ.data : null, frei = frQ.data;
-  const bereit = !kf.laedt && !anQ.isLoading && !frQ.isLoading && (!konfig.nurBestaetigt || !!confQ.isSuccess);
+  const { laedt, antraege, frei } = useAbwesende();
+  const bereit = !kf.laedt && !laedt && (!konfig.nurBestaetigt || !!confQ.isSuccess);
   return useMemo(() => (bereit ? pforteGeteilt([JSON.stringify({ ...konfig, bisTag: null, bisJetzt: null }), statusMap, antraege, frei], () => lohnPforte(konfig, statusMap, antraege && { antraege, freigaben: jeAntrag(frei) })) : null), [bereit, konfig, statusMap, antraege, frei]);
 }
 
