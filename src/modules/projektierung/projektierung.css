@@ -858,3 +858,7 @@
   .pj [data-anker="projektierung-tafel-ohne-sipla-liste"] .tbl-karten tbody td.no-print:last-child { grid-column: 2; grid-row: 2 / span 2; }
   .pj .tbl-karten td.no-print .linkbtn { min-height: var(--tap, 2.75rem); display: inline-flex; align-items: center; }
 }
+/* 24.12.2026 (ordre du Chef) : toutes les Schichten ohne Sicherungsplan sont là, sans clic ; au bureau entières dans la page, au téléphone dans leur boîte */
+@media screen and (max-width: 620px) {
+  .pj [data-anker="projektierung-tafel-ohne-sipla-liste"]:has(tbody > tr:nth-child(5)) { max-height: 62vh; overflow-y: auto; overscroll-behavior: auto; scrollbar-width: thin; }
+}
