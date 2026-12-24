@@ -124,6 +124,7 @@ export const aufgabe = { art: ART.aufgabe, titel: "Aufgabe zuweisen", bereich: "
     const s = await (await p.koordination()).uebersicht({ drole: p.wer().drole, akteur: p.wer().name, schreibRechte: p.rechte() });
     return s && Array.isArray(s.todos) ? { gleiche: s.todos.filter((t) => t.status !== "erledigt" && t.besitzerRolle === w.besitzerRolle && gleich(t.titel, w.titel)).length } : null;
   },
+  schonDa: (w, l) => (l.gleiche ? "Diese Aufgabe ist schon offen." : ""),
   pruefen: (w, l) => (l.gleiche ? "Diese Aufgabe ist schon offen." : ""),
   satz: (w, l, p) => `${p.profilName(w.besitzerRolle)} bekommt die Aufgabe „${w.titel}“ bis ${datum(w.deadline)}.`,
   // la date manque encore : dire quand même qui reçoit quoi, sinon le pas ne dit que « Aufgabe zuweisen »

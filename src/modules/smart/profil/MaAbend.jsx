@@ -28,7 +28,7 @@ export function MaAbendAnsicht({ a, onPlan = null, offen = null }) {
   );
 }
 /** « Geändert seit deiner Bestätigung » : la Schicht, et ce qui a changé, avant → maintenant (la liste que Bestätigung garde). */
-export function MaGeaendertAnsicht({ l, onPlan = null }) {
+export function MaGeaendertAnsicht({ l, onPlan = null, onSchicht = null }) {
   useInsertionEffect(() => { profilTagStil(); }, []);
   if (!l || !l.length) return null;
   return (
@@ -36,7 +36,7 @@ export function MaGeaendertAnsicht({ l, onPlan = null }) {
       <div className="pt-kopf"><h3 id="pt-mg-t">{tt("Geändert seit deiner Bestätigung")}</h3></div>
       <ul>{l.slice(0, 5).map((s) => { const x = <span className="pt-w"><b>{[tagKurz(s.tag), s.uhrzeit || tt("ohne Uhrzeit"), s.baustelle].filter(Boolean).join(" · ")}</b>
         {(s.was || []).map((w) => <span key={w.feld} className="pt-leise">{tt(w.feld)}: <s>{anzeigeTag(w.alt)}</s> → <b>{anzeigeTag(w.neu)}</b></span>)}</span>;
-        return <li key={s.id}>{onPlan ? <button type="button" className="pt-z pt-gelb" onClick={onPlan}>{x}</button> : <div className="pt-z pt-gelb">{x}</div>}</li>; })}
+        const auf = onSchicht && s.ziel && s.ziel.weekTag != null ? () => onSchicht(s.ziel) : onPlan; return <li key={s.id}>{auf ? <button type="button" className="pt-z pt-gelb" onClick={auf}>{x}</button> : <div className="pt-z pt-gelb">{x}</div>}</li>; })}
         {l.length > 5 ? <li className="pt-leise">+{l.length - 5} {tt("weitere")}</li> : null}</ul>
     </section>
   );
@@ -46,8 +46,8 @@ export function MaAbendKarte({ lage, data, person, jetzt, onPlan, offen }) {
   if (!zwillingEinsAn()) return null;
   return <MaAbendAnsicht a={maAbend({ lage, data, person, jetzt: jetzt instanceof Date ? jetzt : new Date() })} onPlan={onPlan} offen={offen} />;
 }
-export default function MaAbend({ data, person, jetzt, onPlan }) {
+export default function MaAbend({ data, person, jetzt, onPlan, onSchicht = null }) {
   if (!zwillingEinsAn()) return null;
   const zeit = jetzt instanceof Date ? jetzt : new Date();
-  return <MaGeaendertAnsicht l={maGeaendert({ data, person, jetzt: zeit })} onPlan={onPlan} />;
+  return <MaGeaendertAnsicht l={maGeaendert({ data, person, jetzt: zeit })} onPlan={onPlan} onSchicht={onSchicht} />;
 }

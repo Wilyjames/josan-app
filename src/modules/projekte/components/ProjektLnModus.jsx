@@ -48,6 +48,7 @@ export function ProjektLnBuchstabe({ projekt, projekte, darf, setzen }) {
     // droit ; réseau) se dit sous le champ, au lieu d'un silence.
     try {
       const r = await setzen({ [LN_BUCHSTABE_FELD]: b || null });
+      if (r === false) return;   // refusé : le motif est déjà dit, l'essai reste dans le champ (P1, 24.12)
       if (r && r.refus) { setFehler(tt(String(r.refus.text || r.refus.code || "Nicht gespeichert."))); return; }
       getippt.current = false;
     } catch (e) {
@@ -62,6 +63,7 @@ export function ProjektLnBuchstabe({ projekt, projekte, darf, setzen }) {
           style={{ width: "3.5em", textAlign: "center" }}
           onChange={(e) => { getippt.current = true; setEntwurf(String(e.target.value || "").toUpperCase().slice(0, 1)); setFehler(""); }} />
       {darf && <><button type="button" className="btn-ghost sm" disabled={(entwurf || "") === gespeichert} title={(entwurf || "") === gespeichert ? tt("Keine Änderung zu speichern") : undefined} onClick={speichern}>{tt("Buchstabe speichern")}</button></>}</div>
+      {!gespeichert && <p className="pa2-hinweis" data-testid="ln-buchstabe-fehlt">{tt("Buchstabe fehlt noch: ohne ihn bekommt kein Leistungsnachweis dieses Projekts eine Nummer.")}</p>}
       {!gespeichert && vorschlag && <p className="pa2-hinweis">{tt("Vorschlag")}: {vorschlag} — {tt("noch nicht gespeichert.")}</p>}
       {fehler && <p className="pa2-hinweis" role="alert">{fehler}</p>}
     </div>

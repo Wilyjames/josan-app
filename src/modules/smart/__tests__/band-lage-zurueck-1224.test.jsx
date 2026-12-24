@@ -11,5 +11,5 @@ describe("Josan denkt mit, am Seitenende", () => {
   it("nur anderswo etwas : Titel, Satz, Zahl und Knopf ohne Klick", () => { const h = html({ saetze: [{ ...satz, anderswo: true }], anderswo: 26 }); for (const w of ["Josan denkt mit</b>", "Am dringendsten", "in deiner Lage wartet etwas", "26", "Lage öffnen</button>"]) expect(h).toContain(w); expect(h.match(/jd-marke/g)).toHaveLength(1); });
   it("etwas auf dieser Seite : die eine Zeile von gestern", () => { const h = html({ saetze: [satz] }); expect(h).not.toContain("Lage öffnen"); expect(h).not.toContain("josan-band-kopf"); });
   it("ohne Tür (Mitarbeiter) : kein Knopf", () => expect(html({ saetze: [{ ...satz, anderswo: true }], anderswo: 2 }, { onLage: null })).not.toContain("Lage öffnen"));
-  it("der eine Block unten nimmt die Bande nicht mehr weg", () => { const a = fs.readFileSync("src/legacy/App.jsx", "utf8"); expect(a).not.toContain("einBlockFuer(view)?null"); expect(a).toContain('</DispoFalte></div><EinBlock view={view}/>'); });
+  it("der eine Block unten nimmt die Bande nicht mehr weg", () => { const a = fs.readFileSync("src/legacy/App.jsx", "utf8"); expect(a).not.toContain("einBlockFuer(view)?null"); expect(a).toContain('</DispoFalte></div><EinBlock view={view} menue={zaehler(view).zahl}/>'); });
 });

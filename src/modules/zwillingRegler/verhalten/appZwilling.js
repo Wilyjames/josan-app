@@ -134,14 +134,22 @@ export function tauschSchicht(ref, weeks = []) {
   return { week, zelle, tagZusatz: tag ? tag.z || null : null, datum: txt(r.datum).slice(0, 10) || null, baustelle, uhrzeit: txt(r.uhrzeit) || txt(tag && tag.uhrzeit) };
 }
 
+/** 24.12.2026 — les Schichten d'une semaine, une fois par calcul : 70 Tausch ouverts dépliaient 70 fois chaque semaine lue, et la page Anträge se
+ *  figeait. Oublié dès que ce calcul rend la main : une clé, l'heure ou le plan changés ensuite se lisent toujours. */
+let LAUF = null;
+function einmalJeLauf(w) {
+  if (!w || typeof w !== "object") return [];
+  if (!LAUF) { LAUF = new Map(); queueMicrotask(() => { LAUF = null; }); }
+  let l = LAUF.get(w); if (!l) { try { l = weekEinsaetze(w); } catch { l = []; } LAUF.set(w, l); }
+  return l;
+}
+
 /** Combien de Schichten la personne a déjà tenues sur ce chantier, avant `datum` (plan lu). */
 export function fruehereSchichten(weeks = [], { maId = "", name = "", baustelle = "", datum = "" } = {}) {
   if (!baustelle || !datum) return 0;
   let n = 0;
   for (const w of Array.isArray(weeks) ? weeks : []) {
-    let liste = [];
-    try { liste = weekEinsaetze(w); } catch { liste = []; }
-    for (const e of liste) {
+    for (const e of einmalJeLauf(w)) {
       if (!e || txt(e.baustelle) !== baustelle) continue;
       const iso = txt(e.datumIso) || isoAus(w, e.tag);
       if (!iso || iso >= datum) continue;
