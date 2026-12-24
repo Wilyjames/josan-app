@@ -13,7 +13,7 @@ import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung
 // brut, demande NON déposée. Règle K1-OFFLINE : la demande part sans le document, et l'écran le dit.
 // Banc : src/modules/antraege/__tests__/ba04-tausch-ohne-netz-ehrlich.test.js
 const ANTRAG_DOKUMENT_OHNE_NETZ_TEXT = "Das Dokument konnte ohne Netz nicht hochgeladen werden — der Antrag geht ohne Dokument. Bitte das Dokument mit Netz nachreichen.";
-import { uid, gleicherName, euro } from "../../../lib/format.js";
+import { uid, euro } from "../../../lib/format.js"; import { istMeineZelle } from "../../../lib/sakraMaIdRein.js";
 import { frage } from "../../../lib/frage.js";
 import { DAYS, dayDate, dateLabel, isoDay, berlinZeit } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js";
@@ -36,7 +36,7 @@ function CheckinBlock({ me, week, sa, toast, nurLesen = false }) {
     return weekEinsaetze(week)
       // n°244 : une Schicht qui n'a pas lieu n'a pas de « vor Ort ».
       // n°321 : `me.name` vient des Stammdaten, `e.name` de la cellule du plan.
-      .filter((e) => gleicherName(e.name, me.name) && schichtFindetStatt(e))
+      .filter((e) => istMeineZelle(e, me.id, me.name) && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {
@@ -217,7 +217,7 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, weeks = null, n
     return weekEinsaetze(week)
       // n°244 : on n'échange pas un jour qui n'a lieu pour personne — même
       // règle et même autorité que le Check-in ci-dessus — n°321 compris.
-      .filter((e) => gleicherName(e.name, me.name) && schichtFindetStatt(e))
+      .filter((e) => istMeineZelle(e, me.id, me.name) && schichtFindetStatt(e))
       .map((e) => {
         const dd = dayDate(week.monday, e.tag);
         return {

@@ -227,10 +227,12 @@ describe("besoin SQL (banc statique : pas de PGlite, ordre n°46)", () => {
     expect(retires).toEqual(crees);
     expect(code(rueck).split("\n").filter((l) => l.trim()).every((l) => /^drop (table|function) if exists public\.v2_unterkunft_storno_rest/.test(l))).toBe(true);
   });
-  it("supabase/ : la seule migration de ce nom est celle posée depuis (R22), pas une de plus", () => {
+  it("supabase/ : le seul fichier du lot, au texte écrit depuis « create table »", () => {
     expect(fs.existsSync(new URL("../../../../../supabase/migrations/", import.meta.url))).toBe(true);
     const neu = fs.readdirSync(new URL("../../../../../supabase/migrations/", import.meta.url)).filter((n) => /unterkunft_storno/.test(n));
-    // 23.12.2026 : posée depuis par SRV2 (le 404 de « Meine Signale »), le même SQL avec la classe de sa table en plus ; ce seul fichier, par son nom
+    // en production depuis, rangé dans supabase/ le 24.12.2026 (20261223635000 ajoute seulement la classe de la table)
     expect(neu).toEqual(["20261223635000_unterkunft_storno_rest_1223.sql"]);
+    const abgelegt = fs.readFileSync(new URL("../../../../../supabase/migrations/20261223635000_unterkunft_storno_rest_1223.sql", import.meta.url), "utf8");
+    expect(abgelegt).toContain(hin.slice(hin.indexOf("create table if not exists")).trim());
   });
 });

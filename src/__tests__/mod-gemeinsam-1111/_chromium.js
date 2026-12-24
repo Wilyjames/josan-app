@@ -65,6 +65,14 @@ export const pontHorsScene = {
   resolveId: (src, von) => (src === "./pont.js" && /pontHoerer\.js$/.test(String(von || "").split("\\").join("/")) ? "\0pont-hors-scene" : null),
   load: (id) => (id === "\0pont-hors-scene" ? { code: 'export function pontInstallieren() { throw new Error("banc : pont hors scène (vernetzung:pont_1218)"); }', moduleType: "js" } : null),
 };
+/** MA-2 (24.12) — la ville préparée au repos (planspiel:vorbereiten_1224, AUS ; cf937642c0c) : la coque du Zwilling importe vorbereiten/anstoss.js,
+ *  dont les import() mènent au moteur du Planspiel et à supabase.js. En UN morceau, supabase.js s'exécutait au chargement, sans adresse :
+ *  « Cannot read properties of undefined », window.__zeigen jamais posé (planenSmart, quatre bancs). Même remède que pontHorsScene : la préparation
+ *  reste hors scène. Jamais silencieux : clé allumée, elle lève. anstoss.js a ses propres bancs (vorbereiten.test.js) ; l'app n'est pas touchée. */
+export const vorbereitenHorsScene = {
+  name: "vorbereiten-hors-scene",
+  load: (id) => (/planspielFassung\/vorbereiten\/anstoss\.js$/.test(id.split("\\").join("/")) ? { code: 'import { schalterAn } from "../../../data/backendFlag.js"; export function vorbereitenPlanen() { if (schalterAn("planspiel:vorbereiten_1224") === true) throw new Error("banc : ville préparée hors scène (planspiel:vorbereiten_1224)"); return () => {}; }', moduleType: "js" } : null),
+};
 /** POSE N (19.12, RACCORD) — un `.json` importé par l'app (src/lib/fix403.js → fix403-gardes.json, rouges-403, fusion 27) :
  *  en UN morceau, rolldown 1.1.5 range la liste d'init eager de l'importeur à la place du JSON, avant des modules paresseux
  *  encore non définis (« init_logic$18 is not a function », kraftstoff/logic.js ; window.__zeigen jamais posé). Le JSON est
@@ -105,11 +113,11 @@ export const appTorTeil = (name) => {
   },
 };
 export async function einSkript(bauen) {
-  const b = await bauen([pontHorsScene, jsonAlsModul, a61Wache]);
+  const b = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, a61Wache]);
   const probe = await b.generate({ format: "esm", codeSplitting: false });
   const extra = new Set(probe.output.filter((o) => o.type === "chunk" && !o.isEntry).flatMap((o) => o.moduleIds || []));
   if (!extra.size) return (await b.generate({ format: "iife", codeSplitting: false })).output[0].code;
-  const b2 = await bauen([pontHorsScene, jsonAlsModul, a61Wache, dynStatischFuer(extra)]);
+  const b2 = await bauen([pontHorsScene, vorbereitenHorsScene, jsonAlsModul, a61Wache, dynStatischFuer(extra)]);
   return (await b2.generate({ format: "iife", codeSplitting: false })).output[0].code;
 }
 

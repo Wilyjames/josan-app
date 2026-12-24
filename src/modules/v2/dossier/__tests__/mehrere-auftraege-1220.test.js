@@ -152,7 +152,9 @@ describe("⑤ la migration écrite (texte ; PGlite : banc -pglite, NON PROUVÉ s
     expect(operationSchluessel("ent-1", "o1", "auto")).toBe("v2dossier:ent-1:o1:auto");
     expect(code).toContain("'concept:v2_dossier_mehrere_auftraege_1220'");
     for (const s of ["drop table if exists public.zwilling_entscheidung_operationen;", "drop function if exists public.zwilling_entscheidung_operationen_melden(text, text, jsonb);"]) expect(INV).toContain(s);
-    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).some((f) => /mehrere_auftraege_1220|operationen_melden/.test(f))).toBe(false);
+    // en production depuis, rangé dans supabase/ le 24.12.2026 : le fichier rangé porte le texte écrit, sans un mot changé ; aucun autre fichier du lot
+    expect(fs.readdirSync(path.join(process.cwd(), "supabase/migrations")).filter((f) => /mehrere_auftraege_1220|operationen_melden/.test(f))).toEqual(["20261220700200_v2_dossier_mehrere_auftraege_1220.sql"]);
+    expect(fs.readFileSync(path.join(process.cwd(), "supabase/migrations/20261220700200_v2_dossier_mehrere_auftraege_1220.sql"), "utf8")).toContain(ALLER);
   });
 });
 

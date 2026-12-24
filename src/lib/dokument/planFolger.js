@@ -96,7 +96,7 @@ import { pushFehler } from "../../modules/diagnose/errorLog.js";
 import { nachfuehrenLetzte, dokumenteInvalidierungBuendeln } from "./ablage.js";
 import { normDokument } from "./objekt.js";
 import { lnZeitraumPerioden, lnZeitraumTeilt, SCHALTER_AUF_KOMMANDO } from "../lnZeitraum.js"; // HOTFIX LN-ZEITRAUM 11.11
-import { zeitraumWaehlen } from "./zeitraumKette.js"; import { nachfuehrenAufKommandoAn, veraltetMerken, veraltetVergessen, gruppenSchluessel } from "./nachfuehrenAufKommando.js";   // 17.11 · « tout sur commande »
+import { zeitraumWaehlen } from "./zeitraumKette.js"; import { vorlaeufigerVordruck } from "./vorlaeufigerVordruck1224.js"; import { nachfuehrenAufKommandoAn, veraltetMerken, veraltetVergessen, gruppenSchluessel } from "./nachfuehrenAufKommando.js";   // 17.11 · « tout sur commande »
 
 
 
@@ -277,7 +277,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
     if (schon) return schon;
     if (p && typeof p.letzte === "function") {
       const letzte = p.letzte(auftrag);
-      const stand = letzterStand({ planStaende, periode: planPeriode(auftrag.zeitraum), dokument: letzte });
+      const stand0 = letzterStand({ planStaende, periode: planPeriode(auftrag.zeitraum), dokument: letzte }), stand = vorlaeufigerVordruck(letzte, auftrag.vorlage) ? { ...stand0, veraltet: true } : stand0;   // 24.12 : le bon Vordruck est connu, le LN provisoire est à reprendre
       if (letzte) {
         // K4 · DOK-BOOT 30.10.2026 (#43 6515725237) : ein Lade-Durchgang (`anlass: "laden"`, keine Geste)
         // legt nie eine NEUE VERSION an — der Wächter deckt nur die Geburt (`planfolger_geburt`, leseAufrufe.js).

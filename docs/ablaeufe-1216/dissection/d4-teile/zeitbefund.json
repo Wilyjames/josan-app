@@ -72,12 +72,12 @@
    ]
   },
   "src/modules/zeitbefund/maTagesBoden.js": {
-   "lignes": 29,
+   "lignes": 30,
    "tranches": [
     [
      1,
-     29,
-     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture."
+     30,
+     "maTagesBoden(zeilen) : rend Map(ligne → minutes d'Aufstockung 8 h) en appelant mindestJeTag de ../lohn/logic.js (paie, non lu) ; exclut les jours encore ouverts ; un jour décompté par le Lohn-Manager (sp.abrechnung) est final. Calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis edc17855aaf1e5fa5ce1865952f5808c46f54a3e) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -262,7 +262,7 @@
     [
      1,
      84,
-     "Écran Stunden du MA : schichtEnde/istGeleistet séparent les Schichten finies des planifiées ; maStundenZeitraum fixe 12 semaines closes + la semaine courante ; maStundenTeilen et wocheImZeitraum. Calcul pur, aucune écriture."
+     "Écran Stunden du MA : schichtEnde/istGeleistet séparent les Schichten finies des planifiées ; maStundenZeitraum fixe 12 semaines closes + la semaine courante ; maStundenTeilen et wocheImZeitraum. Calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -352,7 +352,7 @@
     [
      1,
      107,
-     "Porte de lecture Z3 des consommateurs (paie, Nachweis, LNW, Klärung, clôture) : tagIsoVon unifie les trois formes de date, clé de cache par case+identité ; MAGAZINE nomme les cinq magasins lus. Pur, aucune écriture."
+     "Porte de lecture Z3 des consommateurs (paie, Nachweis, LNW, Klärung, clôture) : tagIsoVon unifie les trois formes de date, clé de cache par case+identité ; MAGAZINE nomme les cinq magasins lus. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      108,
@@ -377,37 +377,37 @@
    ]
   },
   "src/modules/zeitbefund/adapter.js": {
-   "lignes": 632,
+   "lignes": 653,
    "tranches": [
     [
      1,
      167,
-     "Adaptateur pur quatre magasins ↔ Zeitbefund : eKey (= e.id), anwesenLesen (objet ou chaîne), praesenzBrancheVon (liste blanche PRAESENZ_STATUS) / fahrtBrancheVon (unterwegs/vorort/feierabend à part), istBrancheVon (garde geprueft/meldung), tagVonEinsatz, sidVonZelle. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Adaptateur pur quatre magasins ↔ Zeitbefund : eKey (= e.id), anwesenLesen (objet ou chaîne), praesenzBrancheVon (liste blanche PRAESENZ_STATUS) / fahrtBrancheVon (unterwegs/vorort/feierabend à part), istBrancheVon (garde geprueft/meldung), tagVonEinsatz, sidVonZelle. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      168,
-     345,
-     "zeitbefundFuerEinsatz : plan (copie), versprechen (state:conf2 via wochenEintrag), présence (sous zeit:schicht_fahrt_nachtrag la branche fahrt est séparée ; anwesenGehoertZu), ist (istGehoertZu), Durchführung (dwKey/dsKey), absence approuvée, puis mitZusatz ; zeitbefundAus par semaine, une ligne par personne et Schicht (weitereFunktionen). Lecture pure."
+     348,
+     "zeitbefundFuerEinsatz : plan (copie), versprechen (state:conf2 via wochenEintrag), présence (sous zeit:schicht_fahrt_nachtrag la branche fahrt est séparée ; anwesenGehoertZu), ist (istGehoertZu), Durchführung (dwKey/dsKey), absence approuvée, puis mitZusatz ; zeitbefundAus par semaine, une ligne par personne et Schicht (weitereFunktionen). Lecture pure. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     346,
-     488,
-     "Absences sans Schicht (un Zeitbefund de jour abwesend par Antrag en vigueur), antragInKraft (abwesenheit/regeln.js), antragDecktTag, antraegeMaTeil (part MA : motif d'un collègue réduit à « abwesend »), antragFuerTag, zusatzFuerZeitbefund/mitZusatz (provenances, corrections, abrechnungVon dérivé). Pur."
+     349,
+     500,
+     "Absences sans Schicht (un Zeitbefund de jour abwesend par Antrag en vigueur), antragInKraft (abwesenheit/regeln.js), antragDecktTag, antraegeMaTeil (part MA : motif d'un collègue réduit à « abwesend »), antragFuerTag, zusatzFuerZeitbefund/mitZusatz (provenances, corrections, abrechnungVon dérivé). Pur. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     489,
-     632,
-     "zurueckInAlteSchluessel : calcule les écritures miroir (anwesen, ist, durchfuehrung) d'un Zeitbefund sans les exécuter (null = retirer la case) ; zeitbefundFinden ; interrupteurs zeitbefund:ist_folgt_person (L25), zeitbefund:abrechnung_ohne_sid (AB-ZB1), zeitbefund:anwesen_folgt_person_1121. Calcul pur ; l'écriture est faite par repository.js."
+     501,
+     653,
+     "zurueckInAlteSchluessel : calcule les écritures miroir (anwesen, ist, durchfuehrung) d'un Zeitbefund sans les exécuter (null = retirer la case) ; zeitbefundFinden ; interrupteurs zeitbefund:ist_folgt_person (L25), zeitbefund:abrechnung_ohne_sid (AB-ZB1), zeitbefund:anwesen_folgt_person_1121. Calcul pur ; l'écriture est faite par repository.js. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zeitbefund/abrechnung.js": {
-   "lignes": 807,
+   "lignes": 815,
    "tranches": [
     [
      1,
      153,
-     "Décompte du Lohn-Manager (update 16, clauses 222/223) : quatre motifs terrain dérivés du catalogue, ABRECHNUNG_ROLLEN lohn/chefin/master, BLICK_ROLLEN = GESEHEN_ROLLEN, BLICK_ZIELE dispo:chefin/teamleiter/master (cible des cloches) ; Nachtrag après clôture réservé à chefin (sonder.zeit_nachtrag). Pur."
+     "Décompte du Lohn-Manager (update 16, clauses 222/223) : quatre motifs terrain dérivés du catalogue, ABRECHNUNG_ROLLEN lohn/chefin/master, BLICK_ROLLEN = GESEHEN_ROLLEN, BLICK_ZIELE dispo:chefin/teamleiter/master (cible des cloches) ; Nachtrag après clôture réservé à chefin (sonder.zeit_nachtrag). Pur. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      154,
@@ -421,18 +421,18 @@
     ],
     [
      406,
-     603,
-     "vorschlagVon (Ist « ok » au jour vécu sinon plan sinon rien), abweichungVon (minutes/centimes arrondi symétrique), letzteAbrechnung (liste append-only, reprises marquées), abrechnungVon, doppelwert (ZF-03 vorschlagGeaendert), blickStand (trois regards non bloquants). Pur."
+     611,
+     "vorschlagVon (Ist « ok » au jour vécu sinon plan sinon rien), abweichungVon (minutes/centimes arrondi symétrique), letzteAbrechnung (liste append-only, reprises marquées), abrechnungVon, doppelwert (ZF-03 vorschlagGeaendert), blickStand (trois regards non bloquants). Pur. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     604,
-     807,
-     "wochenMitAbrechnung, ungeseheneAbrechnungen (écarts non vus par les trois regards, redevenus à voir après correction d'Ist), entscheidungsQuelleAbrechnung (source de la file lohn_abrechnung_ungesehen), istAbweichungFuerLohn (Ist ok hors tolérance non décomptée → file Lohn), istMitAbrechnung (point unique où le décompte commande la paie), minutenAmTag/minutenGrenzeText. Lecture/calcul pur, aucune écriture."
+     612,
+     815,
+     "wochenMitAbrechnung, ungeseheneAbrechnungen (écarts non vus par les trois regards, redevenus à voir après correction d'Ist), entscheidungsQuelleAbrechnung (source de la file lohn_abrechnung_ungesehen), istAbweichungFuerLohn (Ist ok hors tolérance non décomptée → file Lohn), istMitAbrechnung (point unique où le décompte commande la paie), minutenAmTag/minutenGrenzeText. Lecture/calcul pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "src/modules/zeitbefund/zeiterfassung.js": {
-   "lignes": 770,
+   "lignes": 773,
    "tranches": [
     [
      1,
@@ -461,8 +461,8 @@
     ],
     [
      644,
-     770,
-     "Sorties fuerLnwVorbereitung et fuerNachweis (carte ist via zurueckInAlteSchluessel, nomme ce qui n'est pas freigegeben) ; abwesenheitPerson (résolution sur la fiche) ; imLauf (refus dit, rend null) ; istRueckfrage (Ist > 14 h ou passant minuit à confirmer). Pur, aucune écriture."
+     773,
+     "Sorties fuerLnwVorbereitung et fuerNachweis (carte ist via zurueckInAlteSchluessel, nomme ce qui n'est pas freigegeben) ; abwesenheitPerson (résolution sur la fiche) ; imLauf (refus dit, rend null) ; istRueckfrage (Ist > 14 h ou passant minuit à confirmer). Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -472,32 +472,32 @@
     [
      1,
      144,
-     "En-tête : sept commandes, une garde torWache(zeitbefund) ; chaque commande écrit la case d'hier par miroir ET la provenance dans le sidecar state:zeitbefunde. Imports dont ../lohn/auditFix1208.js et ../lohn/mindestGrund.js (paie, non lus). ALTE_LESER nomme les lecteurs des anciennes clés ; spiegelNoetig ; invalidiere (react-query + abschlussWecken sous clé)."
+     "En-tête : sept commandes, une garde torWache(zeitbefund) ; chaque commande écrit la case d'hier par miroir ET la provenance dans le sidecar state:zeitbefunde. Imports dont ../lohn/auditFix1208.js et ../lohn/mindestGrund.js (paie, non lus). ALTE_LESER nomme les lecteurs des anciennes clés ; spiegelNoetig ; invalidiere (react-query + abschlussWecken sous clé). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      145,
      242,
-     "Garde du mois clos abschlussKontext/abschlussWachePruefen (korrekturPruefen §5.2 ; mois illisible = clos sauf mois courant hors ligne M1.ba-01) et par période monatsPruefTage/abschlussWacheZeitraum. zusatzSchreiben l.219 ÉCRIT state:zeitbefunde (sGet + sSet l.226, avec zbMaIdFuellen) ; leeresZusatz/zusatzBasis (clé lohn:zb_fremd_schreiben_1118)."
+     "Garde du mois clos abschlussKontext/abschlussWachePruefen (korrekturPruefen §5.2 ; mois illisible = clos sauf mois courant hors ligne M1.ba-01) et par période monatsPruefTage/abschlussWacheZeitraum. zusatzSchreiben l.219 ÉCRIT state:zeitbefunde (sGet + sSet l.226, avec zbMaIdFuellen) ; leeresZusatz/zusatzBasis (clé lohn:zb_fremd_schreiben_1118). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
     ],
     [
      243,
      332,
-     "Miroirs : spiegelEintrag (sSeriell + sSet l.250/254, retrait annoncé entfernen) puis zf06Wache (clé zf06_restrisiken) ; spiegelEintragWennFrei (l.295/299, pose seulement si aucune heure) ; spiegelEintragWennGleich (l.311/318, retire seulement si bornes inchangées). Mécanismes partagés d'écriture KV des commandes."
+     "Miroirs : spiegelEintrag (sSeriell + sSet l.250/254, retrait annoncé entfernen) puis zf06Wache (clé zf06_restrisiken) ; spiegelEintragWennFrei (l.295/299, pose seulement si aucune heure) ; spiegelEintragWennGleich (l.311/318, retire seulement si bornes inchangées). Mécanismes partagés d'écriture KV des commandes. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      333,
      416,
-     "melden (Sakra) : statut, sakraFehler, identité, mois clos ; relit state:anwesen, refuse de rouvrir une qualification de la Leitung (D3) ; ÉCRIT state:anwesen (miroir l.384) + sidecar l.388 ; Verlauf zeitbefund_gemeldet l.393 ; si abwesend cloche dispo:einsatzleiter zeitbefund_gemeldet « Anwesenheit gemeldet — bitte qualifizieren » l.405 ; sinon retrait de cloche qualifiziertGlockeAus (clé AUS)."
+     "melden (Sakra) : statut, sakraFehler, identité, mois clos ; relit state:anwesen, refuse de rouvrir une qualification de la Leitung (D3) ; ÉCRIT state:anwesen (miroir l.384) + sidecar l.388 ; Verlauf zeitbefund_gemeldet l.393 ; si abwesend cloche dispo:einsatzleiter zeitbefund_gemeldet « Anwesenheit gemeldet — bitte qualifizieren » l.405 ; sinon retrait de cloche qualifiziertGlockeAus (clé AUS). · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      417,
      470,
-     "qualifizieren (Einsatzleitung) : statut, pas de « anwesend » futur, motif Pflicht pour abwesend, canal, mois clos ; même verdict reposé = no-op ; REV-ZB-19 erwartet ; ÉCRIT state:anwesen (miroir l.453) + sidecar l.456 ; Verlauf zeitbefund_qualifiziert ; retrait de la cloche « bitte qualifizieren » sous clé. Aucune cloche émise vers le MA."
+     "qualifizieren (Einsatzleitung) : statut, pas de « anwesend » futur, motif Pflicht pour abwesend, canal, mois clos ; même verdict reposé = no-op ; REV-ZB-19 erwartet ; ÉCRIT state:anwesen (miroir l.453) + sidecar l.456 ; Verlauf zeitbefund_qualifiziert ; retrait de la cloche « bitte qualifizieren » sous clé. Aucune cloche émise vers le MA. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      471,
      560,
-     "istSetzen : identité, case, mois clos ; erwartet (REV) ; Mitarbeiter limité à sa case/Schicht Sakra (maZeitFehler) ; tampon geprueft si profil sonder.zeit_abrechnen ; plausibilité (0 h, futur, > 14 h) ; maId de la cellule ; no-op si identique ; ÉCRIT state:ist (miroir l.515) + sidecar l.517 ; Verlauf zeitbefund_ist_gesetzt ; cloche ist_abweichung dispo:einsatzleiter si st offen l.535 ; cloche ist_nach_abrechnung dispo:lohn si déjà décompté l.549 ; cloches MA sous clé ; istSchritteNachholen (rattrapage Bestätigung/Durchführung, clés lohn AUS) ; retrait cloche Abweichung sous clé."
+     "istSetzen : identité, case, mois clos ; erwartet (REV) ; Mitarbeiter limité à sa case/Schicht Sakra (maZeitFehler) ; tampon geprueft si profil sonder.zeit_abrechnen ; plausibilité (0 h, futur, > 14 h) ; maId de la cellule ; no-op si identique ; ÉCRIT state:ist (miroir l.515) + sidecar l.517 ; Verlauf zeitbefund_ist_gesetzt ; cloche ist_abweichung dispo:einsatzleiter si st offen l.535 ; cloche ist_nach_abrechnung dispo:lohn si déjà décompté l.549 ; cloches MA sous clé ; istSchritteNachholen (rattrapage Bestätigung/Durchführung, clés lohn AUS) ; retrait cloche Abweichung sous clé. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      561,
@@ -517,27 +517,27 @@
     [
      810,
      955,
-     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "abrechnungSetzen (Lohn-Manager) : sonder.zeit_abrechnen, abrechnungFehler, mindestGrundPruefen (paie), beleg référence, mois clos strict (ABRECHNUNG_NACH_ABSCHLUSS) ; clientRequestId ; REV-ZB-17 erwartetAbrechnung ; ÉCRIT entrée art abrechnung (version, écart minutes/centimes) dans sidecar l.918 ; Verlauf zeitbefund_abgerechnet ; cloches dispo:chefin/teamleiter/master zeitbefund_abgerechnet l.940 ; cloche MA « Zeit abgerechnet » sous clé ma_lohn_glocke_1130. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      956,
      1158,
-     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     "abrechnungZuruecknehmen : motif, sonder.zeit_abrechnen, mois clos strict ; marque zurueckgenommen l.981 ; Verlauf. abrechnungNachtragen : chefin seule (sonder.zeit_nachtrag), motif du terrain + motif post-clôture, mois DOIT être clos ; idempotence clientRequestId et contenu identique sous zeit:schicht_fahrt_nachtrag ; ÉCRIT entrée nachtrag l.1125 ; Verlauf zeitbefund_nachtrag ; cloches aux trois regards l.1147. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1159,
      1242,
-     "kastenNachPlan : confirmation explicite (nachPlanFehler), lignes sans heure/avec Ist/futures/mois clos sautées et nommées ; ÉCRIT state:ist par spiegelEintragWennFrei l.1207 (sans marque st sauf abgleich fourni) et sidecar provenance nach_plan avec bornes l.1215 ; Verlauf zeitbefund_nach_plan. Aucune cloche."
+     "kastenNachPlan : confirmation explicite (nachPlanFehler), lignes sans heure/avec Ist/futures/mois clos sautées et nommées ; ÉCRIT state:ist par spiegelEintragWennFrei l.1207 (sans marque st sauf abgleich fourni) et sidecar provenance nach_plan avec bornes l.1215 ; Verlauf zeitbefund_nach_plan. Aucune cloche. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1243,
      1383,
-     "Chemins de retour avec motif : qualifizierungZuruecknehmen (vide state:anwesen l.1270, retire quellen.praesenz l.1272), abwesenheitZuruecknehmen (seulement quelle buero ; mois clos sur la période ; retire l'Antrag de state:antraege l.1305/1308 ; provenance l.1314), kastenNachPlanZuruecknehmen (ne retire que nach_plan inchangé via spiegelEintragWennGleich ; sidecar l.1365). Verlauf pour chacun, aucune cloche."
+     "Chemins de retour avec motif : qualifizierungZuruecknehmen (vide state:anwesen l.1270, retire quellen.praesenz l.1272), abwesenheitZuruecknehmen (seulement quelle buero ; mois clos sur la période ; retire l'Antrag de state:antraege l.1305/1308 ; provenance l.1314), kastenNachPlanZuruecknehmen (ne retire que nach_plan inchangé via spiegelEintragWennGleich ; sidecar l.1365). Verlauf pour chacun, aucune cloche. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1384,
      1490,
-     "tageZwischen (≤ 366 jours), textes de refus, zeitbefundRepository = seriellesRepository(state:zeitbefunde, torWache(zeitbefund), list en lecture) ; abwesenheitMonatsWache exposée pour telErfassen (App.jsx) ; istUhrzeit (HH:MM) ; maSchreiber, wocheLesen (plan:week), istMaIdFuer (la cellule gagne)."
+     "tageZwischen (≤ 366 jours), textes de refus, zeitbefundRepository = seriellesRepository(state:zeitbefunde, torWache(zeitbefund), list en lecture) ; abwesenheitMonatsWache exposée pour telErfassen (App.jsx) ; istUhrzeit (HH:MM) ; maSchreiber, wocheLesen (plan:week), istMaIdFuer (la cellule gagne). · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
      1491,
@@ -547,77 +547,77 @@
    ]
   },
   "src/modules/zeitbefund/components/Zeiterfassung.jsx": {
-   "lignes": 1778,
+   "lignes": 1781,
    "tranches": [
     [
      1,
      135,
-     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports de l'écran (repository Z1, logique pure, abrechnung.js, lohn/mindestGrund.js paie non lu, PlanIstAbgleich du jumeau sous zwilling:modul_verhalten_1213, IstOhnePerson) ; libellés de canaux ; neuerRuf (clientRequestId par geste) ; monatZuIn ; festeGesten (gestes fixes pour lignes mémorisées). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      136,
      215,
-     "Props de l'hôte (week/wochen/monat, drole, sicht, quatre magasins, saetzeCent, onExport, onMonatAbschliessen, onKlaerung). Droits dérivés : darf = rechteDienst.darf(zeitbefund) l.163 (pas pour une session MA), darfAbrechnen (sonder.zeit_abrechnen), darfNachtrag, darfFreigeben (sonder.ist_freigabe), istSperreVon (règle MA maZeitFehler) ; pile de retours de session (12). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Props de l'hôte (week/wochen/monat, drole, sicht, quatre magasins, saetzeCent, onExport, onMonatAbschliessen, onKlaerung). Droits dérivés : darf = rechteDienst.darf(zeitbefund) l.163 (pas pour une session MA), darfAbrechnen (sonder.zeit_abrechnen), darfNachtrag, darfFreigeben (sonder.ist_freigabe), istSperreVon (règle MA maZeitFehler) ; pile de retours de session (12). · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
      216,
-     357,
-     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     358,
+     "Lectures react-query : sidecar (zeitbefundRepository.list), relecture des trois magasins, clôtures (abschlussRepository.list) ; composition zeitbefundAus par semaine ; lignes, filtres, groupes ; Verlauf lu à l'ouverture de l'historique ; spaeterGrund (motif obligatoire sur mois clos) ; mitLauf = imLauf. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     358,
-     408,
+     359,
+     409,
      "Gestes unitaires : praesenzSetzen → melden (vue sakra) l.360 ou qualifizieren l.364 (erwartet REV-ZB-19) ; istSetzen l.378 avec istRueckfrage, pause ZF-m3, abgleichBeimSpeichern l.380 ; istFreigeben l.393 (abgleich ok, erwartet) + hinweis istDurchfuehrung ; durchfuehrungSetzen l.402 (monatZuVorab sous clé, Krankmeldung manquée dite)."
     ],
     [
-     409,
-     532,
+     410,
+     533,
      "korrigieren l.433 (deux boîtes : catégorie jugée avant le texte, clientRequestId) ; nachtragen l.454 et abrechnen l.465 (vorschlag figé, satzFuer, erwartetAbrechnung REV-ZB-17, clientRequestId) ; abrechnungZurueck l.487 (motif) ; alsGesehen l.504 (commentaire facultatif) ; gestes posés dans festeGesten."
     ],
     [
-     533,
-     661,
+     534,
+     662,
      "Gestes de masse avec boîte qui nomme les sautés : kastenAnwesend (boucle qualifizieren l.578, pile même si la boucle casse), kastenNachPlan l.604 (bestaetigt true), kastenDurchfuehrung (boucle durchfuehrungSetzen l.626) ; abwesenheitEintragen l.648 (ligne « Name; Art; von; bis », personne résolue sur la fiche) puis abwesenheitWirkung l.656 (compte, avis, message MA, hors lot)."
     ],
     [
-     662,
-     755,
+     663,
+     756,
      "Annulation de session « Letzten Schritt zurücknehmen » avec motif obligatoire : kastenNachPlanZuruecknehmen l.689, qualifizierungZuruecknehmen l.694, abwesenheitZuruecknehmen l.698 + abwesenheitWirkung storno l.702 ; la Durchführung n'a pas de retour. Exports fuerNachweis/fuerLnwVorbereitung remis à onExport (hôte) ; Monat abschließen → onMonatAbschliessen (hôte, hors lot)."
     ],
     [
-     756,
-     887,
+     757,
+     888,
      "Bande des décomptes non vus (ungeseheneAbrechnungen) sans bloquer la clôture ; clavier ; en-tête : boutons An den Nachweis, An die LNW-Vorbereitung, Monat abschließen, IstOhnePerson, et ZeitbefundAbgleichPanel l.846 (proposition jumeau « gesammelt freigeben » sous zwilling:modul_verhalten_1213, branchée sur istFreigeben). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     888,
-     1074,
-     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
+     889,
      1075,
-     1212,
-     "ZeiterfassungZeile : état dérivé (frappe en cours gardée, « Inzwischen gespeichert »), sperrPraesenz (le Sakra melde sans droit général), sperrIst (règle MA), champs ZeitFeld von/bis, pause sous zeit:zf_mineurs, bouton Speichern l.1184, bouton Freigeben l.1207 fermé avec motif ; marques geprüft/korrigiert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "Filtres collants (marques, Baustelle, Person, Erfasst von), états vides motivés, grille par chantier/Kasten avec boutons Alle anwesend l.988, Planzeiten übernehmen l.993, Kasten durchgeführt l.998 (fermés : droit, mois clos §5.2, sans Schicht) ; lignes mémorisées ; boutons au pouce Abwesenheit über einen Zeitraum l.1061 et Letzten Schritt zurücknehmen l.1066. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     1076,
      1213,
-     1345,
-     "Colonnes Abweichung, Abrechnung (AbrechnungZelle), Präsenz (« abwesend » ouvre le champ motif sans écrire, onBlur pose l'absence), Durchführung (motif AUSFALL_GRUENDE, GRUND_NEUTRAL affiché seulement), Mehr : Verlauf, Korrektur l.1301, Klärung (onKlaerung de l'hôte, fermé sans vue ln), détail de provenance. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
+     "ZeiterfassungZeile : état dérivé (frappe en cours gardée, « Inzwischen gespeichert »), sperrPraesenz (le Sakra melde sans droit général), sperrIst (règle MA), champs ZeitFeld von/bis, pause sous zeit:zf_mineurs, bouton Speichern l.1184, bouton Freigeben l.1207 fermé avec motif ; marques geprüft/korrigiert. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
     ],
     [
+     1214,
      1346,
-     1492,
+     "Colonnes Abweichung, Abrechnung (AbrechnungZelle), Präsenz (« abwesend » ouvre le champ motif sans écrire, onBlur pose l'absence), Durchführung (motif AUSFALL_GRUENDE, GRUND_NEUTRAL affiché seulement), Mehr : Verlauf, Korrektur l.1301, Klärung (onKlaerung de l'hôte, fermé sans vue ln), détail de provenance. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     1347,
+     1493,
      "AbrechnungZelle : euro seulement pour siehtLohnJePerson ; refus avant clic (droit, sans Schicht, mois clos → Nachtrag) ; formFehler = abrechnungFehler + motif Nachtrag + mindestGrundFehler (paie) ; speichernGesperrt l.1469 verrou double tap puis speichern → onNachtrag/onAbrechnen, saisie vidée seulement sur true."
     ],
     [
-     1493,
-     1687,
+     1494,
+     1688,
      "Rendu de la double valeur : Vorschlag, Abrechnung, écart minutes/euros, motif/auteur/version/Beleg/Nachtrag (masqués en vue Sakra sous lohn:sakra_abrechnung_knapp_1118), trois regards + bouton Gesehen l.1586, formulaire (minutes, catégorie, texte, motif Nachtrag, MindestGrundFeld, Beleg du dépôt), boutons Abrechnen/Nachtrag eintragen l.1656, Stunden abrechnen l.1665, Nachtrag l.1669, Zurücknehmen l.1678. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1688,
-     1778,
-     "HistorieTafel : provenance par champ, corrections, fils de Klärung (lus, jamais copiés), journal Verlauf filtré sur la ligne ; chaque section dit « nicht gelesen » plutôt que « keine ». Lecture seule."
+     1689,
+     1781,
+     "HistorieTafel : provenance par champ, corrections, fils de Klärung (lus, jamais copiés), journal Verlauf filtré sur la ligne ; chaque section dit « nicht gelesen » plutôt que « keine ». Lecture seule. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   }
@@ -646,7 +646,7 @@
    "id": "zeitbefund.praesenzMelden",
    "titre_de": "Präsenz melden (Sakra)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:360",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:361",
     "src/modules/zeitbefund/repository.js:357",
     "src/modules/zeitbefund/repository.js:384",
     "src/modules/zeitbefund/repository.js:388"
@@ -691,7 +691,7 @@
    "id": "zeitbefund.istSakraMelden",
    "titre_de": "Ist-Zeit melden (Sakra / Mitarbeiter)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
     "src/modules/zeitbefund/repository.js:497",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -742,7 +742,7 @@
    "id": "zeitbefund.praesenzQualifizieren",
    "titre_de": "Präsenz qualifizieren (Einsatzleitung)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:364",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:365",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453",
     "src/modules/zeitbefund/repository.js:456"
@@ -786,8 +786,8 @@
    "id": "zeitbefund.kastenAlleAnwesend",
    "titre_de": "Kasten: Alle anwesend",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:560",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:578",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:561",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:579",
     "src/modules/zeitbefund/repository.js:425",
     "src/modules/zeitbefund/repository.js:453"
    ],
@@ -801,7 +801,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:988)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:989)",
    "bouton": "Alle anwesend",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -828,7 +828,7 @@
    "id": "zeitbefund.ruecknahmeQualifizierung",
    "titre_de": "Qualifizierung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:694",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:695",
     "src/modules/zeitbefund/repository.js:1253",
     "src/modules/zeitbefund/repository.js:1270",
     "src/modules/zeitbefund/repository.js:1272"
@@ -843,7 +843,7 @@
      "cible": "state:zeitbefunde (quellen.praesenz retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -903,9 +903,9 @@
    "id": "zeitbefund.istSetzen",
    "titre_de": "Ist-Zeit erfassen (Speichern)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:372",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:378",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:380",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:373",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:379",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:381",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515",
     "src/modules/zeitbefund/repository.js:517"
@@ -949,7 +949,7 @@
    "id": "zeitbefund.kastenNachPlan",
    "titre_de": "Kasten: Planzeiten übernehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:604",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:605",
     "src/modules/zeitbefund/repository.js:1175",
     "src/modules/zeitbefund/repository.js:1207",
     "src/modules/zeitbefund/repository.js:1215"
@@ -964,7 +964,7 @@
      "cible": "state:zeitbefunde (quellen.ist kanal nach_plan + bornes)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:993)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:994)",
    "bouton": "Planzeiten übernehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -991,7 +991,7 @@
    "id": "zeitbefund.ruecknahmeNachPlan",
    "titre_de": "Planzeiten-Übernahme zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:689",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:690",
     "src/modules/zeitbefund/repository.js:1332",
     "src/modules/zeitbefund/repository.js:1359",
     "src/modules/zeitbefund/repository.js:1365"
@@ -1006,7 +1006,7 @@
      "cible": "state:zeitbefunde (quellen.ist retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1034,7 +1034,7 @@
    "id": "zeitbefund.durchfuehrungSetzen",
    "titre_de": "Durchführung befunden (Zeile)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:402",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:403",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:663",
     "src/modules/zeitbefund/repository.js:676"
@@ -1075,8 +1075,8 @@
    "id": "zeitbefund.kastenDurchgefuehrt",
    "titre_de": "Kasten durchgeführt",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:617",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:626",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:618",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:627",
     "src/modules/zeitbefund/repository.js:649",
     "src/modules/zeitbefund/repository.js:676"
    ],
@@ -1090,7 +1090,7 @@
      "cible": "state:zeitbefunde"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999)",
    "bouton": "Kasten durchgeführt",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1119,8 +1119,8 @@
    "id": "zeitbefund.abwesenheitEintragen",
    "titre_de": "Abwesenheit über einen Zeitraum eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:648",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:656",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:649",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:657",
     "src/modules/zeitbefund/repository.js:575",
     "src/modules/zeitbefund/repository.js:609",
     "src/modules/zeitbefund/repository.js:614",
@@ -1136,7 +1136,7 @@
      "cible": "state:zeitbefunde (un Befund de jour par jour, provenance abwesenheit)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
    "bouton": "Abwesenheit über einen Zeitraum",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1163,8 +1163,8 @@
    "id": "zeitbefund.ruecknahmeAbwesenheit",
    "titre_de": "Abwesenheit zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:698",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:702",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:699",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:703",
     "src/modules/zeitbefund/repository.js:1292",
     "src/modules/zeitbefund/repository.js:1305",
     "src/modules/zeitbefund/repository.js:1308",
@@ -1180,7 +1180,7 @@
      "cible": "state:zeitbefunde (quellen.abwesenheit retirée)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
    "bouton": "Letzten Schritt zurücknehmen",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1215,8 +1215,8 @@
    "id": "zeitbefund.korrigieren",
    "titre_de": "Korrektur eintragen (Kategorie + Text)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:422",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:433",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:423",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:434",
     "src/modules/zeitbefund/repository.js:701",
     "src/modules/zeitbefund/repository.js:732"
    ],
@@ -1226,7 +1226,7 @@
      "cible": "state:zeitbefunde (korrekturen, append-only)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
    "bouton": "Korrektur",
    "declencheur": "clic",
    "profil": "einsatzleiter",
@@ -1260,8 +1260,8 @@
    "id": "zeitbefund.istFreigeben",
    "titre_de": "Ist-Zeit freigeben",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:391",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:393",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:392",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:394",
     "src/modules/zeitbefund/repository.js:484",
     "src/modules/zeitbefund/repository.js:515"
    ],
@@ -1275,7 +1275,7 @@
      "cible": "state:zeitbefunde (provenance ist)"
     }
    ],
-   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
+   "ecran": "Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208 ; geste de masse src/modules/zwillingRegler/verhalten/PlanIstAbgleich.jsx:133)",
    "bouton": "Freigeben",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1341,9 +1341,9 @@
    "id": "zeitbefund.abrechnungSetzen",
    "titre_de": "Stunden abrechnen (Lohn-Manager)",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:463",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:465",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1469",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:464",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:466",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:1470",
     "src/modules/zeitbefund/repository.js:834",
     "src/modules/zeitbefund/repository.js:918"
    ],
@@ -1353,7 +1353,7 @@
      "cible": "state:zeitbefunde (korrekturen : entrée art abrechnung, minutes, écart, version)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1665)",
+   "ecran": "Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1666)",
    "bouton": "Stunden abrechnen / Neu abrechnen → Abrechnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1383,7 +1383,7 @@
    "id": "zeitbefund.abrechnungZuruecknehmen",
    "titre_de": "Abrechnung zurücknehmen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:487",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:488",
     "src/modules/zeitbefund/repository.js:961",
     "src/modules/zeitbefund/repository.js:981"
    ],
@@ -1393,7 +1393,7 @@
      "cible": "state:zeitbefunde (entrée marquée zurueckgenommen)"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)",
    "bouton": "Zurücknehmen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1417,8 +1417,8 @@
    "id": "zeitbefund.korrekturGesehen",
    "titre_de": "Abweichende Abrechnung als gesehen markieren",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:496",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:504",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:505",
     "src/modules/zeitbefund/repository.js:765",
     "src/modules/zeitbefund/repository.js:781"
    ],
@@ -1428,7 +1428,7 @@
      "cible": "state:zeitbefunde (gesehen + gesehenVon[rolle])"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)",
+   "ecran": "Zeiterfassung › Abrechnung › drei Blicke (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)",
    "bouton": "Gesehen",
    "declencheur": "clic | événement: cloche zeitbefund_abgerechnet",
    "profil": "teamleiter",
@@ -1457,8 +1457,8 @@
    "id": "zeitbefund.abrechnungNachtragen",
    "titre_de": "Nachtrag nach Monatsabschluss eintragen",
    "appels": [
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:452",
-    "src/modules/zeitbefund/components/Zeiterfassung.jsx:454",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:453",
+    "src/modules/zeitbefund/components/Zeiterfassung.jsx:455",
     "src/modules/zeitbefund/repository.js:1029",
     "src/modules/zeitbefund/repository.js:1125"
    ],
@@ -1468,7 +1468,7 @@
      "cible": "state:zeitbefunde (entrée abrechnung avec nachtrag {grund, von, ts, monat})"
     }
    ],
-   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)",
+   "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)",
    "bouton": "Nachtrag → Nachtrag eintragen",
    "declencheur": "clic",
    "profil": "chefin",
@@ -1495,7 +1495,7 @@
      "cible": "ist_person_zuordnen (state:ist : maId + marque zugeordnet, event_log ist_person_zugeordnet)"
     }
    ],
-   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+   "ecran": "Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
    "bouton": "Zuordnen",
    "declencheur": "clic",
    "profil": "lohn",
@@ -1574,7 +1574,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:216)",
+      "daten": "heures de check-in/check-out et plan de la case (src/modules/zeitbefund/adapter.js:217)",
       "schwelle": "écart ≤ stammdaten.istToleranz (src/modules/zeitbefund/maIstHinweis.js:57) → proposer l'heure ; au-delà → case « offen » (src/modules/zeitbefund/abrechnung.js:384)",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt src/modules/zeitbefund/repository.js:523 ; marque « korrigiert » côté bureau",
       "zurueck": "réécriture par le bureau istSetzen src/modules/zeitbefund/repository.js:484 ; fehlt pour le Sakra lui-même une fois la case geprüft"
@@ -1666,7 +1666,7 @@
     {
      "geste": "zeitbefund.praesenzQualifizieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1234)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1235)",
      "teile": [
       [
        "zeitbefund.kastenAlleAnwesend"
@@ -1675,7 +1675,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:444), Durchführung",
+      "daten": "Meldung du Sakra (state:anwesen, src/modules/zeitbefund/repository.js:384), Anträge en vigueur (antragFuerTag src/modules/zeitbefund/adapter.js:447), Durchführung",
       "schwelle": "absence signalée couverte par un Antrag genehmigt → abwesend avec le type de l'Antrag comme motif ; Meldung anwesend du Sakra → confirmer ; sinon laisser à l'humain",
       "sichtbar": "Verlauf zeitbefund_qualifiziert src/modules/zeitbefund/repository.js:461 ; retrait de la cloche qualifiziertGlocke.js:45",
       "zurueck": "qualifizierungZuruecknehmen src/modules/zeitbefund/repository.js:1253"
@@ -1698,7 +1698,7 @@
     {
      "geste": "zeitbefund.ruecknahmeQualifizierung",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -1794,7 +1794,7 @@
     {
      "geste": "zeitbefund.istSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1184)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1185)",
      "teile": [
       [
        "zeitbefund.kastenNachPlan"
@@ -1803,7 +1803,7 @@
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:216), Meldung du Sakra (repository.js:503), check-in",
+      "daten": "plan de la case (src/modules/zeitbefund/adapter.js:217), Meldung du Sakra (repository.js:503), check-in",
       "schwelle": "Meldung ou check-in = plan, ou écart ≤ istToleranz → reprendre (canal nach_plan, src/modules/zeitbefund/repository.js:1226) ; au-delà → case offen + cloche ist_abweichung",
       "sichtbar": "Verlauf zeitbefund_ist_gesetzt/zeitbefund_nach_plan (src/modules/zeitbefund/repository.js:1232), cloche ist_abweichung repository.js:535",
       "zurueck": "kastenNachPlanZuruecknehmen src/modules/zeitbefund/repository.js:1332"
@@ -1826,7 +1826,7 @@
     {
      "geste": "zeitbefund.ruecknahmeNachPlan",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -1928,7 +1928,7 @@
     {
      "geste": "zeitbefund.durchfuehrungSetzen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1281)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1282)",
      "teile": [
       [
        "zeitbefund.kastenDurchgefuehrt"
@@ -2012,11 +2012,11 @@
     {
      "geste": "zeitbefund.abwesenheitEintragen",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1061)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1062)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:727), Anträge existants (src/modules/zeitbefund/repository.js:613)",
+      "daten": "Krankmeldung/appel du MA, fiche Stammdaten (abwesenheitPerson src/modules/zeitbefund/zeiterfassung.js:728), Anträge existants (src/modules/zeitbefund/repository.js:613)",
       "schwelle": "MA identifié, période lisible, aucun chevauchement → krank genehmigt ; Urlaub → eingereicht si le profil n'a pas urlaubkonto (repository.js:1510)",
       "sichtbar": "Verlauf zeitbefund_abwesenheit src/modules/zeitbefund/repository.js:632 et abwesenheitWirkung (Zeiterfassung.jsx:656)",
       "zurueck": "abwesenheitZuruecknehmen src/modules/zeitbefund/repository.js:1292"
@@ -2039,7 +2039,7 @@
     {
      "geste": "zeitbefund.ruecknahmeAbwesenheit",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "Regler",
@@ -2074,7 +2074,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "appel ou Krankmeldung d'un MA reçue au bureau",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:630"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:631"
    },
    "erkennung": {
     "heute": null,
@@ -2126,11 +2126,11 @@
     {
      "geste": "zeitbefund.korrigieren",
      "profil": "einsatzleiter",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
-      "daten": "réponse d'une Klärung sur la case (src/modules/zeitbefund/zeiterfassung.js:155), Ist saisie après décompte (src/modules/zeitbefund/abrechnung.js:569)",
+      "daten": "réponse d'une Klärung sur la case (src/modules/zeitbefund/zeiterfassung.js:155), Ist saisie après décompte (src/modules/zeitbefund/abrechnung.js:576)",
       "schwelle": "Ist corrigée après décompte → correction « nachgemeldet » avec le texte de la Klärung",
       "sichtbar": "Verlauf zeitbefund_korrigiert src/modules/zeitbefund/repository.js:737",
       "zurueck": "fehlt (append-only, aucune porte de retrait)"
@@ -2158,7 +2158,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "écart à expliquer sur une case",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:422"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:423"
    },
    "erkennung": {
     "heute": null,
@@ -2202,7 +2202,7 @@
     {
      "geste": "zeitbefund.istFreigeben",
      "profil": "lohn",
-     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207)",
+     "ecran": "Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2315,13 +2315,13 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungSetzen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1656)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1657)"
     },
     {
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungZuruecknehmen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1679)"
     }
    ],
    "weiter": [
@@ -2329,16 +2329,16 @@
     "D4.zeitbefund.nachtrag"
    ],
    "weiter_extern": [
-    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:776) fait commander le décompte",
+    "paie : istMitAbrechnung (src/modules/zeitbefund/abrechnung.js:784) fait commander le décompte",
     "MA : cloche « Zeit abgerechnet » sous clé (src/modules/zeitbefund/maLohnSicht.js:169)"
    ],
    "ereignis": {
     "art": "signal",
     "quoi": "file lohn_ist_abweichung (Ist ok hors tolérance non décomptée) ou cloche ist_nach_abrechnung",
-    "ou": "src/modules/zeitbefund/abrechnung.js:728"
+    "ou": "src/modules/zeitbefund/abrechnung.js:736"
    },
    "erkennung": {
-    "heute": "src/modules/zeitbefund/abrechnung.js:728",
+    "heute": "src/modules/zeitbefund/abrechnung.js:736",
     "brancher": "paie : à disséquer après décision de la Chefin"
    },
    "signal_aus": [
@@ -2403,12 +2403,12 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.korrekturGesehen",
      "profil": "teamleiter",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1587)"
     }
    ],
    "weiter": [],
    "weiter_extern": [
-    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:779), non bloquante"
+    "clôture : bande des décomptes non vus (src/modules/zeitbefund/components/Zeiterfassung.jsx:780), non bloquante"
    ],
    "ereignis": {
     "art": "signal",
@@ -2416,7 +2416,7 @@
     "ou": "src/modules/zeitbefund/repository.js:940"
    },
    "erkennung": {
-    "heute": "src/modules/zeitbefund/abrechnung.js:691",
+    "heute": "src/modules/zeitbefund/abrechnung.js:699",
     "brancher": "paie : à disséquer après décision de la Chefin"
    },
    "signal_aus": [
@@ -2427,7 +2427,7 @@
      "soll": false
     }
    ],
-   "endSignal": "gesehenVon complet (blickStand vollstaendig, src/modules/zeitbefund/abrechnung.js:597)",
+   "endSignal": "gesehenVon complet (blickStand vollstaendig, src/modules/zeitbefund/abrechnung.js:605)",
    "domaene": "lohn",
    "regler": {
     "wo": [
@@ -2456,7 +2456,7 @@
      "auto": "Lohn — à disséquer après décision de la Chefin",
      "geste": "zeitbefund.abrechnungNachtragen",
      "profil": "chefin",
-     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)"
+     "ecran": "Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1670)"
     }
    ],
    "weiter": [
@@ -2468,7 +2468,7 @@
    "ereignis": {
     "art": "eingabe",
     "quoi": "erreur découverte après la clôture du mois",
-    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:452"
+    "ou": "src/modules/zeitbefund/components/Zeiterfassung.jsx:453"
    },
    "erkennung": {
     "heute": null,
@@ -2514,7 +2514,7 @@
     {
      "geste": "zeitbefund.stundenZuordnen",
      "profil": "lohn",
-     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833)",
+     "ecran": "Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834)",
      "auto": "automatisierbar",
      "regel": {
       "akteur": "autopilot",
@@ -2715,7 +2715,7 @@
    "quoi": "Repli démo du renommage : torWache(zeitbefund) refuse un profil verwaltung (roles.js:1137), l'échec est avalé par .catch(console.warn) App.jsx:3050."
   },
   {
-   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:497",
+   "ort": "src/modules/zeitbefund/components/Zeiterfassung.jsx:498",
    "quoi": "« Gesehen » n'existe que pour un décompte ; une correction ordinaire (korrigieren) attend un gesehen qu'aucun bouton ne pose."
   }
  ],
@@ -3170,7 +3170,7 @@
   {
    "ou": "supabase/migrations/20261214120200_autopilot_autonomie.sql:113",
    "plafond": "ancres de paie 2",
-   "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:691, :728)"
+   "quoi": "lohn_ist_abweichung, lohn_abrechnung_ungesehen (sources src/modules/zeitbefund/abrechnung.js:699, :728)"
   },
   {
    "ou": "src/modules/zeitbefund/repository.js:153",

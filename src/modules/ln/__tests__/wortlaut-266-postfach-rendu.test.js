@@ -110,7 +110,7 @@ const NUR_NACH_GESTE = new Set([
   "ln-postfach.zu-bis", "ln-postfach.zu-modell", "ln-postfach.zu-grund",
   "ln-postfach.zu-speichern", "ln-postfach.zu-abbrechen",
   "ln-postfach.papier-form", "ln-postfach.papier-herkunft", "ln-postfach.papier-datei",
-  "ln-postfach.vorschau", "ln-postfach.vorschau-schliessen", "ln-postfach.vorschau-laden",
+  "ln-postfach.vorschau", "ln-postfach.vorschau-schliessen", "ln-postfach.vorschau-laden", "ln-postfach.vorschau-dokument",
   "ln-postfach.refus",
   // 01.10.2026 · L3b — derrière un clic : le formulaire de priorité (§8),
   // les propositions du formulaire de Zuordnung (§9), les points à vérifier

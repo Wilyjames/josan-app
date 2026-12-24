@@ -177,7 +177,7 @@ describe("B · le message de plan — heures oui, argent jamais", () => {
     expect(msg).toContain("Bernd Klein (200 HELFER · +4915199999)"); // Wortlaut 552 : 200 HELFER
     expect(msg).toContain("ATWS-Signalgeber");
     expect(msg).toContain("Du fährst");
-    expect(msg).toMatch(/h netto/);
+    expect(msg).toMatch(/Std\. netto/);
   });
   it("B2 · « on ne doit pas parler argent » : ni euro, ni Brutto, ni Lohn dans mon message", () => {
     const week = macheWoche();

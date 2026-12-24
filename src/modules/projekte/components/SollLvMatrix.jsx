@@ -12,7 +12,7 @@
 import TarifFeld from "../../../components/TarifFeld.jsx";
 import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { kommaText } from "../../../lib/tarifZahl.js";
-import { stunden } from "../../../lib/format.js";
+import { stunden, stundenStd } from "../../../lib/format.js";
 import { tt } from "../../../i18n.js";
 import { fokusMerken, feldGeaendert } from "../feldWert.js";
 import { kuerzelVon, fnLabel, poolIst } from "../sollLvGruppen1212.js";
@@ -113,7 +113,7 @@ function Band({ g, ist }) {
     return (
       <div className="pj-sl-band" data-art="pool" title={`${tt("Pool")} ${g.nr} ${g.titel}: ${h(g.menge)} · ${tt("geteilt")}: ${g.poolCodes.map(fnLabel).join(", ")} · Ist ${h(i)}`}>
         <span className="pj-sl-titel"><span className="pj-sl-nr">{g.nr}</span><span>{g.titel}</span><span className="pj-sl-quote" data-stufe={stufe}>{Math.round(q * 100)} %</span></span>
-        <span className="pj-sl-meta"><span><b>{tt("Pool")} {h(g.menge)}</b></span>{g.preis != null && <span>{EUR.format(g.preis)} €/h</span>}<span>Ist {h(i)}</span><span>{namen}</span></span>
+        <span className="pj-sl-meta"><span><b>{tt("Pool")} {h(g.menge)}</b></span>{g.preis != null && <span>{EUR.format(g.preis)} €/Std.</span>}<span>Ist {h(i)}</span><span>{namen}</span></span>
         <span className="pj-sl-meter" data-stufe={stufe} role="meter" aria-valuemin={0} aria-valuemax={g.menge} aria-valuenow={i} aria-label={`${tt("Pool")} ${g.gruppe}: Ist ${h(i)} von ${h(g.menge)}`}><i style={{ "--q": `${Math.min(100, q * 100).toFixed(1)}%` }} /></span>
       </div>);
   }
@@ -152,13 +152,13 @@ export default function SollLvMatrix({ lv, projekt, katalog = {}, planIst, ist, 
       <div key={c} className="pj-sl-spalte" data-fn={c} data-art={f.art} title={tag}>
         <span className="pj-sl-kopf"><b>{c}</b><small>{kuerzelVon(c)}</small></span>
         <span className="pj-sl-tag" data-art={f.art} data-pj-sl-tag={c}>{tag}</span>
-        <label className="pj-sl-zelle" data-zeile="soll"><span className="pj-sl-mlbl">{tt("Soll (h)")}</span><TarifFeld className={sollKl}
-          aria-label={`${c} · ${tt("Soll (h)")} · ${tag}`} defaultValue={sollIn[c] ?? ""} placeholder={sollPh} {...feld(c, "h", "sollStunden")} /></label>
-        <label className="pj-sl-zelle" data-zeile="preis"><span className="pj-sl-mlbl">{tt("Preis €/h")}</span><TarifFeld className={"inp cell w-betrag" + (!preisExpl && f.preisQuelle === "lv" ? " lv" : "")}
-          aria-label={`${c} · ${tt("Preis €/h")}`} defaultValue={preisIn[c] ?? ""} placeholder={preisPh} {...feld(c, "p", "preise")} /></label>
-        <label className="pj-sl-zelle" data-zeile="ist"><span className="pj-sl-mlbl">{tt("Ist (h)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
+        <label className="pj-sl-zelle" data-zeile="soll"><span className="pj-sl-mlbl">{tt("Soll (Std.)")}</span><TarifFeld className={sollKl}
+          aria-label={`${c} · ${tt("Soll (Std.)")} · ${tag}`} defaultValue={sollIn[c] ?? ""} placeholder={sollPh} {...feld(c, "h", "sollStunden")} /></label>
+        <label className="pj-sl-zelle" data-zeile="preis"><span className="pj-sl-mlbl">{tt("Preis €/Std.")}</span><TarifFeld className={"inp cell w-betrag" + (!preisExpl && f.preisQuelle === "lv" ? " lv" : "")}
+          aria-label={`${c} · ${tt("Preis €/Std.")}`} defaultValue={preisIn[c] ?? ""} placeholder={preisPh} {...feld(c, "p", "preise")} /></label>
+        <label className="pj-sl-zelle" data-zeile="ist"><span className="pj-sl-mlbl">{tt("Ist (Std.)")} <LinienIcon name="stift" size={12} /></span><TarifFeld
           className={"inp cell w-menge" + (ueber ? " ueber" : "") + (fremd ? " fremd" : "") + (gesetzt(korr) ? " korr" : "")}
-          aria-label={`${c} · ${tt("Ist (h)")}`} defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : ""}
+          aria-label={`${c} · ${tt("Ist (Std.)")}`} defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stundenStd(planIst.stunden[c]) : ""}
           title={gesetzt(korr) ? tt("von Hand korrigiert — leeren = zurück zum Plan") : fremd ? tt("Keine Position im LV — diese Stunden sind ein Nachtrag-Kandidat") : tt("Plan-Wert — tippen zum Korrigieren")} {...feld(c, "i", "istKorrektur")} /></label>
       </div>);
   };
@@ -172,7 +172,7 @@ export default function SollLvMatrix({ lv, projekt, katalog = {}, planIst, ist, 
       <div className="pj-sl-raster" role="group" aria-label={tt("Soll, Preis und Ist je Funktion, nach LV-Gruppen")}>
         {zeilen.map((zeile, zi) => { const n = zeile.reduce((x, g) => x + g.codes.length, 0); return (
           <div key={zi} className="pj-sl-zeile" data-zeile-nr={zi + 1}>
-            <div className="pj-sl-legende" aria-hidden="true"><span /><span /><span /><span>{tt("Soll (h)")}</span><span>{tt("Preis €/h")}</span><span>{tt("Ist (h)")}<LinienIcon name="stift" size={12} /></span></div>
+            <div className="pj-sl-legende" aria-hidden="true"><span /><span /><span /><span>{tt("Soll (Std.)")}</span><span>{tt("Preis €/Std.")}</span><span>{tt("Ist (Std.)")}<LinienIcon name="stift" size={12} /></span></div>
             {zeile.map((g) => (
               <div key={g.gruppe || "ohne"} className="pj-sl-gruppe" data-gruppe={g.gruppe || "ohne"} data-art={g.art} style={{ "--n": g.codes.length }}>
                 <Band g={g} ist={ist} />

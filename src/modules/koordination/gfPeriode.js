@@ -15,7 +15,7 @@
 //  GF-Cockpit, pour ne pas écrire dans statistik/logic.js (couloir C2a) ; le jour où la
 //  Statistik l'exporte, ce fichier la réexporte.
 // ============================================================
-import { schalterAn } from "../../data/backendFlag.js";
+import { schalterAn } from "../../data/backendFlag.js"; import { planGanzUngelesen, planZeitraumUngelesen } from "../../lib/planUngelesen.js"; import { berlinTag } from "../../lib/dates.js";
 
 export const GF_COCKPIT_PERIODE_SCHALTER = "gf:cockpit_periode";
 export const GF_COCKPIT_PERIODEN = Object.freeze(["monat", "quartal", "jahr"]);
@@ -37,3 +37,12 @@ export function periodeSchritt(anker, periode, richtung) {
   else { d.setDate(1); d.setFullYear(d.getFullYear() + r); }
   return d;
 }
+
+/** Der erste und der letzte Tag der gezeigten Periode (Monat, Quartal, sonst das Jahr), als Mittag, damit der Tag der Tag bleibt. */
+export function periodeGrenzen(periode, anker = null) {
+  const [j, m] = berlinTag(anker || new Date()).split("-").map(Number), am = (jj, mm, tt) => new Date(Date.UTC(jj, mm, tt, 11));
+  const erster = periode === "monat" ? m - 1 : periode === "quartal" ? Math.floor((m - 1) / 3) * 3 : 0, wieviel = periode === "monat" ? 1 : periode === "quartal" ? 3 : 12;
+  return { von: am(j, erster, 1), bis: am(j, erster + wieviel, 0) };
+}
+/** 24.12. (Z0) : fehlt eine Woche dieser Periode, WEIL sie nicht gelesen wurde, sind Erlöse, Kosten und Gewinn nicht gemessen (der Schirm sagte « 0,00 € »). */
+export function gfPlanFehlt(weeks, periode, anker = null) { const { von, bis } = periodeGrenzen(periode, anker); return planGanzUngelesen(weeks) || planZeitraumUngelesen(weeks, von, bis); }
