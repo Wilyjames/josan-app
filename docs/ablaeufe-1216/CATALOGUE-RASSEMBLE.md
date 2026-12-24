@@ -55,9 +55,9 @@ Dissections rassemblées : **D1, D2, D3, D4, D5, D6**. Pas encore livrées : auc
 
 ## Écarts scanner ↔ dissections (tranchés)
 
-Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de leur fonction est citée).
+Le scan voit 453 gestes. **370** sont repris par une dissection (une ligne de leur fonction est citée).
 
-### Du scan, classés techniques ou lectures par une dissection : 37 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
+### Du scan, classés techniques ou lectures par une dissection : 38 — TRANCHÉ : hors catalogue (la dissection a lu le code et dit pourquoi)
 
 | geste du scan | fonction | dissection | raison de la dissection |
 |---|---|---|---|
@@ -94,6 +94,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | `src/modules/projektierung/repository.js:432` | regelwerkSpeichern | D2 | Portes regelwerkSpeichern / regelwerkZuruecksetzen (Hausregeln, KV) ; geste chez l'appelant projektierung.hausregelnAendern (lot projektierung2, ProjektierungBereich.jsx:729/743/750 et :734). |
 | `src/modules/projektierung/repository.js:459` | regelwerkZuruecksetzen | D2 | Portes regelwerkSpeichern / regelwerkZuruecksetzen (Hausregeln, KV) ; geste chez l'appelant projektierung.hausregelnAendern (lot projektierung2, ProjektierungBereich.jsx:729/743/750 et :734). |
 | `src/modules/smart/woerterbuchRepository.js:82` | vorschlagen | D4 | vorschlagen : écriture définie mais sans appelant dans l'app (seulement le jeu de démo src/lib/demo/smart.demodata.js:185) ; aucun bouton ne propose un mot |
+| `src/modules/tagesbericht/dialogRepository.js:101` | punkteOffen | D2 | tagesbericht_gf_punkte_offen : liste des points ouverts, lue à l'ouverture de NurLesen.jsx:19 et de « Offene Punkte » (hooks.js usePunkteOffen) ; la RPC est volatile (dialog.sql:908) parce qu'elle ra… |
 | `src/modules/tagesbericht/repository.js:237` | stammSchreiben | D2 | Porte partagée tagesbericht_stamm_schreiben (useStamm.schreiben) : le geste est chez l'appelant, tagesbericht.stammSpeichern (StammEditor.jsx:165, lot tagesbericht2) ; aussi utilisée par vertretungRa… |
 | `src/modules/tagesbericht/repository.js:341` | auftragAnlegen | D2 | Porte partagée des Aufträge (tagesbericht_auftrag_anlegen / _uebernehmen) : les gestes sont chez les appelants du lot tagesbericht1 — tagesbericht.auftragSenden (auftragDienst.js:64-65), tagesbericht… |
 | `src/modules/tagesbericht/repository.js:360` | meinZwillingProfilLesen | D2 | zwilling_mein_zwilling_spiegeln (supabase/migrations/20261213731000_q2_mein_zwilling_profil.sql:267) : miroir des faits (zwilling_fakten) juste avant la lecture de Mein Zwilling — projection techniqu… |
@@ -118,7 +119,7 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 |---|---|
 | hors périmètre | 37 |
 
-### Des dissections, absents du scan : 1330 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
+### Des dissections, absents du scan : 1333 — TRANCHÉ : gardés (la dissection a lu le code ; le scan est mécanique)
 
 | geste | fichier:ligne | dissection | pourquoi le scan ne le voit pas | dans le catalogue |
 |---|---|---|---|---|
@@ -612,12 +613,15 @@ Le scan voit 454 gestes. **372** sont repris par une dissection (une ligne de le
 | tagesbericht.auftragQuittieren | `src/modules/tagesbericht/auftragDienst.js:38` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.meinZwillingAuftragUebernehmen | `src/modules/tagesbericht/components/MeinZwilling.jsx:123` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.netzPausieren | `src/modules/tagesbericht/components/NetzCockpit.jsx:267` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
-| tagesbericht.rueckmeldungKorrigieren | `src/modules/tagesbericht/dialogRepository.js:64` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| tagesbericht.gfPunktSetzen | `src/modules/tagesbericht/dialogRepository.js:79` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| tagesbericht.gfPunktZurueckziehen | `src/modules/tagesbericht/dialogRepository.js:85` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| tagesbericht.gfPunktErledigen | `src/modules/tagesbericht/dialogRepository.js:90` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| tagesbericht.weitergabeEntscheiden | `src/modules/tagesbericht/dialogRepository.js:106` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
-| tagesbericht.weitergabeZurueckziehen | `src/modules/tagesbericht/dialogRepository.js:111` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.rueckmeldungSchreiben | `src/modules/tagesbericht/dialogRepository.js:65` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.rueckmeldungAntworten | `src/modules/tagesbericht/dialogRepository.js:65` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.rueckmeldungKorrigieren | `src/modules/tagesbericht/dialogRepository.js:72` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.gfPunktSetzen | `src/modules/tagesbericht/dialogRepository.js:87` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.gfPunktZurueckziehen | `src/modules/tagesbericht/dialogRepository.js:93` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.gfPunktErledigen | `src/modules/tagesbericht/dialogRepository.js:98` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.weitergabeAnbieten | `src/modules/tagesbericht/dialogRepository.js:108` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.weitergabeEntscheiden | `src/modules/tagesbericht/dialogRepository.js:114` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
+| tagesbericht.weitergabeZurueckziehen | `src/modules/tagesbericht/dialogRepository.js:119` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |
 | tagesbericht.stammSpeichern | `src/modules/tagesbericht/components/StammEditor.jsx:165` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.netzSchrittErledigt | `src/modules/tagesbericht/zwillingSchrittEnde.js:71` | D2 | le scan ne trouve aucune écriture atteinte par un écran dans ce fichier (écriture indirecte, porte, ou fichier non scanné) | Schritt |
 | tagesbericht.leitungSchwaerzen | `src/modules/tagesbericht/repository.js:332` | D2 | le scan ne voit pas cette écriture (fonction intermédiaire, RPC, ou écran non atteint par les imports) | Schritt |

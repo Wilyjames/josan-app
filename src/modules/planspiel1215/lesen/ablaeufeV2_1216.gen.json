@@ -23901,7 +23901,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.gfPunktSetzen",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:79",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:87",
      "schirm": "src/modules/tagesbericht/components/DialogGesten.jsx:67",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:784",
      "ausloeser": {
@@ -23943,7 +23943,7 @@
       "lohn"
      ],
      "gesteId": "tagesbericht.gfPunktZurueckziehen",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:85",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:93",
      "schirm": "src/modules/tagesbericht/components/DialogGesten.jsx:44",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:860",
      "ausloeser": {
@@ -24006,7 +24006,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.rueckmeldungSchreiben",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:57",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:65",
      "schirm": "src/modules/tagesbericht/components/DialogTagRahmen.jsx:177",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:572",
      "ausloeser": {
@@ -24036,7 +24036,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.gfPunktErledigen",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:90",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:98",
      "schirm": "src/modules/tagesbericht/components/OffenePunkte.jsx:69",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:889",
      "ausloeser": {
@@ -24112,7 +24112,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.rueckmeldungAntworten",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:57",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:65",
      "schirm": "src/modules/tagesbericht/components/DialogTagRahmen.jsx:177",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:570",
      "ausloeser": {
@@ -24143,7 +24143,7 @@
       "master"
      ],
      "gesteId": "tagesbericht.rueckmeldungKorrigieren",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:64",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:72",
      "schirm": "src/modules/tagesbericht/components/DialogTagRahmen.jsx:178",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:673",
      "ausloeser": {
@@ -24178,7 +24178,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.weitergabeAnbieten",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:100",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:108",
      "schirm": "src/modules/tagesbericht/components/DialogGesten.jsx:123",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:976",
      "ausloeser": {
@@ -24205,7 +24205,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.weitergabeZurueckziehen",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:111",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:119",
      "schirm": "src/modules/tagesbericht/components/DialogGesten.jsx:100",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:1066",
      "ausloeser": {
@@ -24232,7 +24232,7 @@
      ],
      "profil": "mitarbeiter",
      "gesteId": "tagesbericht.weitergabeEntscheiden",
-     "geste": "src/modules/tagesbericht/dialogRepository.js:106",
+     "geste": "src/modules/tagesbericht/dialogRepository.js:114",
      "schirm": "src/modules/tagesbericht/components/DialogTagRahmen.jsx:109",
      "rechtZeile": "supabase/migrations/20261125220000_tagesbericht_dialog.sql:1024",
      "ausloeser": {

@@ -32670,6 +32670,7 @@
    "spuren": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
@@ -33593,6 +33594,7 @@
    "dateien": [
     "src/lib/altWeg1217.gen.json",
     "src/lib/assistent/gesprochenMehr.js",
+    "src/lib/assistent/gesprochenSieben1224.js",
     "src/lib/zwilling/drahtVorschlaege.js",
     "src/lib/zwilling/entsprechung1216.gen.json",
     "src/lib/zwilling/katalog.js",
