@@ -45,11 +45,22 @@ async function ablaufRpc(args) {
   } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
 }
 
+/** fix:stufe_loesen_1223 (20261223150800) : retire la Stufe propre ; `kette` remet celle de la Kette. */
+async function loesenRpc(args) {
+  try {
+    const { supabase } = await import("../../../supabase.js");
+    const { data, error } = await supabase.rpc("zwilling_stufe_loesen", args);
+    if (error) return { fehler: true, code: String(error.code || "") };
+    return data == null ? { fehler: true, code: "" } : data;
+  } catch (e) { return { fehler: true, code: String((e && e.code) || "") }; }
+}
+
 /** Les portes réelles. `rpc` / `selbst` : les bancs. */
-export function pultPorten({ rpc = ablaufRpc, kettenRpc = ketteRpc, stopp = stoppRpc, selbst = null, nachher = ablaufStufenLaden, einzelnGate = ketteEinzelnAn, ketten = KETTEN } = {}) {
+export function pultPorten({ rpc = ablaufRpc, kettenRpc = ketteRpc, loesen = loesenRpc, stopp = stoppRpc, selbst = null, nachher = ablaufStufenLaden, einzelnGate = ketteEinzelnAn, ketten = KETTEN } = {}) {
   const S = selbst || selbstPorten();
   return {
     ablauf: ({ ablauf, stufe, grund }) => rpc({ p_ablauf: ablauf, p_stufe: stufe, p_grund: grund }),
+    loesen: ({ ablauf, grund, kette = null }) => loesen({ p_ziel: `ablauf:${ablauf}`, p_grund: grund, p_kette: kette }),
     bereich: ({ bereich, stufe }) => S.setzen({ stufe, bereich }),
     // P3 : une chaîne entière (lignes « kette » de ses membres hors paie, jamais une ligne « eigen »)
     // fix:regler_ketten_einzeln_1220 : clé AN, une Kette avec un Ablauf de Projekte (ou inconnue) est refusée ici, sans appel au serveur

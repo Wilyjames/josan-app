@@ -2,7 +2,7 @@
 //  Z2-STEUERUNG — CE QUE L'ÉCRAN DIT, calculé depuis le Steuerpult du Planspiel (lesen/pupitre.js) : aucun deuxième calcul des niveaux.
 //  daten : { pult, stopp, woche, heute, verlauf, gelesenAm } (lesen.js). Une part à null = « nicht gelesen », jamais 0. PUR.
 // ============================================================
-import { BEREICH_VON, BEREICH_MAX, bereichPlan, einzelPlan, stufenWahl } from "../../planspiel1215/host/pupitre/regeln.js";
+import { BEREICH_VON, BEREICH_MAX, bereichPlan, einzelPlan, stufenWahl, loesenAn } from "../../planspiel1215/host/pupitre/regeln.js";
 import { probeBereich, probeAblauf, probeStopp } from "../../planspiel1215/host/pupitre/probe.js";
 import { STOPP_BEREICHE, AUFTRAEGE_HALTEN } from "../../planspiel1215/host/pupitre/stopp.js";
 import { BEREICH_NAME, REIHENFOLGE, TUT, satzVon } from "./namen.js";
@@ -151,8 +151,9 @@ export function verlaufSicht(verlauf, pult) {
     const name = art === "bereich" ? (id === "global" ? "Alle Bereiche" : BEREICH_NAME[dom] || BEREICH_NAME[id] || (id === "zentral" ? "Zentrale" : id)) : a ? nameVon(a) : null;
     if (!name) return null;   // une ligne du catalogue sans nom lisible : elle reste dans « Verlauf » des anciennes pages
     let zurueck = null, warum = "";
-    if (neu && art === "ablauf") { if (Number.isInteger(vor.stufe)) zurueck = { art: "ablauf", id, titel: name, von: nach.stufe, nach: vor.stufe }; else warum = "Nicht rücknehmbar: vorher galt die Stufe des Bereichs."; }
+    const jetzt = nach.stufe ?? (a ? a.stufe : null);   // rendue à son Bereich : elle vaut ce que vaut le Bereich
+    if (neu && art === "ablauf") { if (Number.isInteger(vor.stufe)) zurueck = { art: "ablauf", id, titel: name, von: jetzt, nach: vor.stufe }; else if (loesenAn() && Number.isInteger(nach.stufe)) zurueck = { art: "ablauf", id, titel: name, von: nach.stufe, nach: null, loesen: true }; else warum = "Nicht rücknehmbar: vorher galt die Stufe des Bereichs."; }
     if (neu && art === "bereich" && dom && Number.isInteger(nach.stufe)) zurueck = { art: "bereich", domaene: dom, bereich: id, von: nach.stufe, nach: Number.isInteger(vor.stufe) ? vor.stufe : null };
-    return { ...basis, fuer: [a ? a.domaene : id === "global" ? id : dom || id], name, von: art === "ablauf" && vor.stufe == null ? "wie der Bereich" : wort(vor.stufe), nach: wort(nach.stufe), zurueck, warum };
+    return { ...basis, fuer: [a ? a.domaene : id === "global" ? id : dom || id], name, von: art === "ablauf" && vor.stufe == null ? "wie der Bereich" : wort(vor.stufe), nach: art === "ablauf" && nach.stufe == null ? "wie der Bereich" : wort(nach.stufe), zurueck, warum };
   }).filter(Boolean);
 }

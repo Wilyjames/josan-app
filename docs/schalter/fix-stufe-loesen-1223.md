@@ -16,3 +16,9 @@ Hier, l'ancienne valeur était réécrite comme Stufe **propre** : l'écran mont
 Une valeur posée par la direction avant le geste est remise telle quelle, comme hier. Chaque retour est écrit dans le Verlauf.
 
 Preuve : `src/__tests__/c2-einstellen-1223/stufe-loesen-pglite.test.js`.
+
+## Ajout du 24.12.2026 (A4) : aussi sur la page « Zwilling-Steuerung »
+
+La page a son propre « Rückgängig » (dernier geste et « Zuletzt umgestellt »). Il réécrivait encore l'ancienne valeur comme Stufe propre, tout en disant
+« Es gilt wieder der Stand von vorher ». Clé AN, il passe par la même fonction du serveur ; sous « Zuletzt umgestellt », une Stufe qui venait du Bereich
+se reprend maintenant aussi. Le Steuerpult (`PultRegler`) suit la même règle. Aucune migration de plus. Preuve : `src/modules/zwillingNeu/steuerung/__tests__/stufe-rueck-1224.test.js`.

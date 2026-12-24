@@ -178,7 +178,7 @@ describe("⑤ les portes", () => {
     const src = fs.readFileSync(path.join(WURZEL, "src/modules/zwillingRegler/vernetzung/pultPorten.js"), "utf8");
     const mig = fs.readdirSync(path.join(WURZEL, "supabase/migrations")).map((f) => fs.readFileSync(path.join(WURZEL, "supabase/migrations", f), "utf8")).join("\n");
     const namen = [...src.matchAll(/\.rpc\("([a-z_]+)"/g)].map((m) => m[1]);
-    expect(namen.sort()).toEqual(["zwilling_ablauf_stufe_setzen", "zwilling_bereich_stopp_aufheben", "zwilling_bereich_stopp_lesen", "zwilling_bereich_stopp_setzen", "zwilling_kette_stufe_setzen"]);   // + LOT 5 : les trois gestes du Stopp (20261218450000)
+    expect(namen.sort()).toEqual(["zwilling_ablauf_stufe_setzen", "zwilling_bereich_stopp_aufheben", "zwilling_bereich_stopp_lesen", "zwilling_bereich_stopp_setzen", "zwilling_kette_stufe_setzen", "zwilling_stufe_loesen"]);   // + LOT 5 : les trois gestes du Stopp (20261218450000)
     for (const n of [...namen, "zwilling_selbststaendigkeit_setzen"]) expect(mig).toMatch(new RegExp(`function public\\.${n}\\(`));
     expect(src).not.toMatch(/\.from\(/);
     expect(src).not.toMatch(/from\s+["'][^"']*lohn/i);

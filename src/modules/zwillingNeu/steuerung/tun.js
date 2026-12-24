@@ -46,7 +46,7 @@ async function schreiben(plan, d, P, grund) {
 /** Le retour : du dernier geste (`zurueck` ci-dessus) ou d'une ligne du Verlauf (modell.verlaufSicht). */
 export async function zurueck(z, { porten: P, frisch }) {
   if (z.art === "stopp" || z.art === "start") return uebernehmen({ art: z.art, bereich: z.bereich }, { porten: P, frisch, grund: "Rückgängig" });
-  const plan = z.art === "plan" ? z.plan : z.art === "ablauf" ? { bereiche: [], ablaeufe: [{ id: z.id, titel: z.titel, von: z.von, nach: z.nach }] } : { bereiche: [{ domaene: z.domaene, bereich: z.bereich, von: z.von, nach: z.nach }], ablaeufe: [] };
+  const plan = z.art === "plan" ? z.plan : z.art === "ablauf" ? { bereiche: [], ablaeufe: [{ id: z.id, titel: z.titel, von: z.von, nach: z.nach, ...(z.loesen ? { loesen: true, kette: null } : {}) }] } : { bereiche: [{ domaene: z.domaene, bereich: z.bereich, von: z.von, nach: z.nach }], ablaeufe: [] };
   const d = await frisch(); if (!d || d.fehler) return nein("Der Stand ist gerade nicht lesbar. Nichts wurde gespeichert.");
   const r = await schreiben(plan, d, P, rueckGrund(z.grund || "Zwilling-Steuerung"));
   return r.ok ? { ok: true, text: "Zurückgenommen. Es gilt wieder der Stand von vorher." } : r;

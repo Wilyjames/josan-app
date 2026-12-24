@@ -11,6 +11,7 @@
 import { reglerDeckel, STUFE_HART } from "../../lesen/pupitre.js";
 import { nurAnsehen, planspielRechteAn } from "../../../../lib/planspielRecht1223.js";   // 24.12 : la clé du serveur (planspiel:rechte_1223), pas celle de la page entière
 import { grundFrei, grundSatz } from "../../../../lib/grundFrei.js";
+import { schalterAn } from "../../../../lib/schalterKarte.js";
 
 // domaine du Steuerpult → Bereich de la Selbstständigkeit (le même que gestenBruecke.js AUTOPILOT_BEREICH, sans geld)
 export const BEREICH_VON = Object.freeze({ netz: "ablaeufe", plan: "planung", terrain: "terrain", ln: "leistung", res: "ressourcen", verw: "konformitaet", komm: "kommunikation" });
@@ -38,13 +39,19 @@ export function stufenWahl(a) {
   return d == null ? [] : Array.from({ length: d + 1 }, (_, i) => i);
 }
 
+/** A4 (24.12.2026), même clé que la ville (regler/schreiben.js) : le retour d'une Stufe héritée la libère au lieu de la réécrire comme Stufe propre. */
+export const STUFE_LOESEN = "fix:stufe_loesen_1223";
+export const loesenAn = () => { try { return schalterAn(STUFE_LOESEN) === true; } catch { return false; } };
+/** D'où vient la Stufe avant le geste : `erbe` = null (son Bereich) ou la Stufe de sa Kette ; rien pour une Stufe propre, ou clé AUS. */
+const erbeVon = (a) => (!loesenAn() || (a.eigen && a.eigen.quelle === "eigen") ? {} : { erbe: a.eigen && a.eigen.quelle === "kette" ? a.eigen.stufe : null });
+
 /** Un seul réglage d'Ablauf → le plan, ou null s'il est refusé ici (paie, hors plafond, déjà posé). */
 export function einzelPlan(a, stufe) {
   if (!a || a.paie || !Number.isInteger(stufe)) return null;
   const d = reglerDeckel(a);
   if (d == null || stufe < 0 || stufe > d) return null;
   if (a.eigen && a.eigen.quelle === "eigen" && a.eigen.stufe === stufe) return null;
-  return { bereiche: [], ablaeufe: [{ id: a.id, titel: a.titel, domaene: a.domaene, von: a.stufe, nach: stufe }] };
+  return { bereiche: [], ablaeufe: [{ id: a.id, titel: a.titel, domaene: a.domaene, von: a.stufe, nach: stufe, ...erbeVon(a) }] };
 }
 
 /** Un réglage de Bereich → le plan, ou null (Bereich inconnu, Geld, paie, valeur d'avant non lue, hors 1–4, déjà posé). */
@@ -78,7 +85,7 @@ export function maximumPlanFuer(pult, domaene = null, ohneProjekte = false) {
       if (d == null) continue;
       if (a.eigen && a.eigen.quelle === "eigen" && a.eigen.stufe === d) continue;
       if (b && (a.quelle === "domaene" || a.quelle === "standard") && bereichNachher != null && bereichNachher >= d) continue;
-      ablaeufe.push({ id: a.id, titel: a.titel, domaene: g.id, von: a.stufe, nach: d });
+      ablaeufe.push({ id: a.id, titel: a.titel, domaene: g.id, von: a.stufe, nach: d, ...erbeVon(a) });
     }
   }
   return { bereiche, ablaeufe };
@@ -104,10 +111,10 @@ export async function planAnwenden(plan, grund, porten, schritt = null) {
     if (schritt) schritt(gemacht.length, total);
   }
   for (const a of plan.ablaeufe) {
-    const r = await porten.ablauf({ ablauf: a.id, stufe: a.nach, grund: g });
+    const r = a.loesen ? await porten.loesen({ ablauf: a.id, grund: g, kette: a.kette ?? null }) : await porten.ablauf({ ablauf: a.id, stufe: a.nach, grund: g });
     if (!r || r.fehler) return { gemacht, fehler: { code: String((r && r.code) || ""), art: "ablauf", id: a.id } };
     // avant : la ligne propre d'avant (serveur) ; sans ligne propre, la Stufe lue avant le réglage
-    gemacht.push({ art: "ablauf", id: a.id, titel: a.titel, vorher: Number.isInteger(r.vorher) ? r.vorher : a.von, nach: a.nach });
+    gemacht.push({ art: "ablauf", id: a.id, titel: a.titel, vorher: Number.isInteger(r.vorher) ? r.vorher : a.von, nach: a.nach, ...("erbe" in a && (r.vorher ?? null) === a.erbe ? { erbe: a.erbe } : {}) });   // héritée, et le serveur le confirme
     if (schritt) schritt(gemacht.length, total);
   }
   return { gemacht, fehler: null };
@@ -118,7 +125,7 @@ export function rueckPlan(gemacht = []) {
   const r = [...gemacht].reverse();
   return {
     bereiche: r.filter((x) => x.art === "bereich" && Number.isInteger(x.vorher)).map((x) => ({ domaene: x.domaene, bereich: x.bereich, von: x.nach, nach: x.vorher })),
-    ablaeufe: r.filter((x) => x.art === "ablauf" && Number.isInteger(x.vorher)).map((x) => ({ id: x.id, titel: x.titel, von: x.nach, nach: x.vorher })),
+    ablaeufe: r.filter((x) => x.art === "ablauf" && Number.isInteger(x.vorher)).map((x) => ({ id: x.id, titel: x.titel, von: x.nach, nach: x.vorher, ...("erbe" in x ? { loesen: true, kette: x.erbe } : {}) })),
   };
 }
 
