@@ -432,6 +432,8 @@ export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze(["{fail>0&&!run&&!namenUngelesen()&&<div", "{fail>0&&!run&&<div"]),
   Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
 ]);
+/** La ligne des Kosten porte A1 (stunden-ausfall) puis A4 : la paire d'A1 qui rend « h geplant · Lohn ≈ » se retire d'abord, sinon celle d'A4 ne se trouve pas (réunion f133cf8e3bd). */
+const A1_VOR_UNGELESEN = A1_APP.filter(([neu]) => neu.includes("wochenplan.stunden-ausfall"));
 // A2-TERRAIN (23.12, c4/app-a2-terrain-1223, demande de COORD4) : SANS clé, un onglet du LN-Management visé sans Leistungsnachweis précis
 //  (« Leistungsnachweise öffnen » du Zwilling) ; prouvé par src/__tests__/a2-terrain-1223-ln-reiter-ohne-ln.test.js.
 export const A2_APP = Object.freeze([
@@ -775,7 +777,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);
