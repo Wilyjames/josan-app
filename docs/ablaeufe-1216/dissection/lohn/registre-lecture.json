@@ -1493,12 +1493,12 @@
    ]
   },
   "src/modules/lohn/components/LohnBetragHinweis.jsx": {
-   "lignes": 25,
+   "lignes": 38,
    "tranches": [
     [
      1,
-     25,
-     "Banner: wer nicht hatRecht lohn.betraege_lesen UND lohn.select hat (Z.19), sieht den Hinweis Beträge nur für Lohn/GF/Admin. Lesende Rechte-Anzeige, kein Schreiben, kein Ablauf."
+     38,
+     "Banner: wer nicht hatRecht lohn.betraege_lesen UND lohn.select hat (Z.19), sieht den Hinweis Beträge nur für Lohn/GF/Admin. Lesende Rechte-Anzeige, kein Schreiben, kein Ablauf. 24.12 (Z5) : zeigtBetraege : la phrase dit ce que l'écran montre vraiment (nein, ja, ohne_buero), par les mêmes droits que lui ; rien sur les Lohnabrechnungen quand les montants sont visibles. Affichage seul."
     ]
    ]
   },
@@ -2918,7 +2918,7 @@
    ]
   },
   "src/modules/lohn/pruefassistent.js": {
-   "lignes": 679,
+   "lignes": 694,
    "tranches": [
     [
      1,
@@ -2957,8 +2957,8 @@
     ],
     [
      620,
-     679,
-     "pruefGedaechtnis (wiederkehrende Ursachen über 3 Monate), schichtTag (Berliner Tag), vorschussImLohnMonat hinter lohn:pruef_vorschuss_faellig (AUS = jeder genehmigte Vorschuss zählt, Z.665) mit vorschussAbzugFehler aus antraege – reine Lesung. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     694,
+     "pruefGedaechtnis (wiederkehrende Ursachen über 3 Monate), schichtTag (Berliner Tag), vorschussImLohnMonat hinter lohn:pruef_vorschuss_faellig (AUS = jeder genehmigte Vorschuss zählt, Z.665) mit vorschussAbzugFehler aus antraege – reine Lesung. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : abwesendZiel et gruppenZiel (mois, personne, jours en cause) ; les répétitions séparent deux personnes du même nom par leur numéro. Pur."
     ]
    ]
   },
@@ -3083,7 +3083,7 @@
    ]
   },
   "src/modules/lohn/sonderfall.js": {
-   "lignes": 146,
+   "lignes": 152,
    "tranches": [
     [
      1,
@@ -3097,8 +3097,8 @@
     ],
     [
      112,
-     146,
-     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.127-128), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn')."
+     152,
+     "aufheben: Pflichtgrund, Monat zu, löscht Schlüssel (Z.127-128), Verlauf lohn_sonderfall_aufgehoben, aber KEINE Glocke an den Mitarbeiter (Asymmetrie zu setzen); sonderfallRepository mit torWache('lohn'). 24.12 (Z5) : la levée d'un Sonderfall sonne aussi la personne (lohn_sonderfall) ; la cloche tombée ne défait pas l'écriture."
     ]
    ]
   },
@@ -3118,12 +3118,12 @@
    ]
   },
   "src/modules/lohn/stammdatenRueckleser.js": {
-   "lignes": 35,
+   "lignes": 39,
    "tranches": [
     [
      1,
-     35,
-     "L21-Rückprüfung: stammdatenRueckpruefen wartet die Schreibung ab, liest app:stammdaten über mindestStammdatenLesen neu und meldet ok/verloren/unpruefbar; geprueftSchreiben zeigt roten Toast und unterdrückt den Journal-Callback bei verlorener Schreibung – Schutz gegen stilles Server-Nichtschreiben."
+     39,
+     "L21-Rückprüfung: stammdatenRueckpruefen wartet die Schreibung ab, liest app:stammdaten über mindestStammdatenLesen neu und meldet ok/verloren/unpruefbar; geprueftSchreiben zeigt roten Toast und unterdrückt den Journal-Callback bei verlorener Schreibung – Schutz gegen stilles Server-Nichtschreiben. 24.12 (Z5) : ABGELEHNT : l'écran a refusé lui-même, donc ni relecture ni trace."
     ]
    ]
   },
@@ -3253,7 +3253,7 @@
    ]
   },
   "src/modules/lohn/urlaubKuerzungRepository.js": {
-   "lignes": 78,
+   "lignes": 85,
    "tranches": [
     [
      1,
@@ -3262,8 +3262,8 @@
     ],
     [
      33,
-     78,
-     "entscheiden schreibt state:urlaubkuerzung, Verlauf urlaubkuerzung_entschieden, Glocke ma:<id> urlaub_kuerzung (info); zuruecknehmen schreibt Status zurueckgenommen und Verlauf, aber KEINE Glocke an den Mitarbeiter; Repository seriell mit torWache('lohn'). App-Eingabe Profil lohn/master, Stufe 3 (Mensch entscheidet)."
+     85,
+     "entscheiden schreibt state:urlaubkuerzung, Verlauf urlaubkuerzung_entschieden, Glocke ma:<id> urlaub_kuerzung (info); zuruecknehmen schreibt Status zurueckgenommen und Verlauf, aber KEINE Glocke an den Mitarbeiter; Repository seriell mit torWache('lohn'). App-Eingabe Profil lohn/master, Stufe 3 (Mensch entscheidet). 24.12 (Z5) : la reprise d'une décision de Kürzung sonne aussi la personne, une fois par reprise."
     ]
    ]
   },
@@ -5373,7 +5373,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 209,
+   "lignes": 220,
    "tranches": [
     [
      1,
@@ -5387,8 +5387,8 @@
     ],
     [
      111,
-     209,
-     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici."
+     220,
+     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : neuPruefen et wiederOffen (lohn:wieder_offen_zeigen_1224) : une étape faite avant une réouverture reste faite, mais dit « neu prüfen » jusqu'à un export plus récent. Pur."
     ]
    ]
   },
@@ -5498,12 +5498,12 @@
    ]
   },
   "src/modules/lohn/monatWunsch1223.js": {
-   "lignes": 9,
+   "lignes": 16,
    "tranches": [
     [
      1,
-     9,
-     "Merkt 30 Sekunden den Monat, mit dem der Lohn-Schirm öffnen soll. Nur Speicher im Fenster."
+     16,
+     "Merkt 30 Sekunden den Monat, mit dem der Lohn-Schirm öffnen soll. Nur Speicher im Fenster. 24.12 (Z5) : les Schichten à régler une par une (lohnZeitIds) et le souhait d'ouvrir les Abwesenheiten sur un mois, une personne et des jours, trente secondes, en mémoire."
     ]
    ]
   },

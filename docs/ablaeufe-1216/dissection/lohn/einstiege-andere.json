@@ -92,7 +92,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeNachPlan",
-  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | decl"
+  "text": "id=zeitbefund.ruecknahmeNachPlan | titre_de=Planzeiten-Übernahme zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | decl"
  },
  {
   "quelle": "D4",
@@ -102,7 +102,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.kastenDurchgefuehrt",
-  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:998) | bouton=Kasten durchgeführt | declencheur=clic |"
+  "text": "id=zeitbefund.kastenDurchgefuehrt | titre_de=Kasten durchgeführt | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) › Kasten (src/modules/zeitbefund/components/Zeiterfassung.jsx:999) | bouton=Kasten durchgeführt | declencheur=clic |"
  },
  {
   "quelle": "D4",
@@ -112,12 +112,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.ruecknahmeAbwesenheit",
-  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1066) | bouton=Letzten Schritt zurücknehmen | declencheu"
+  "text": "id=zeitbefund.ruecknahmeAbwesenheit | titre_de=Abwesenheit zurücknehmen | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1067) | bouton=Letzten Schritt zurücknehmen | declencheu"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.korrigieren",
-  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1301) | bouton=Korrektur | declencheur=clic | profil"
+  "text": "id=zeitbefund.korrigieren | titre_de=Korrektur eintragen (Kategorie + Text) | ecran=Zeiterfassung (Durchführung › volet zeit src/legacy/App.jsx:5771 ; Lohn-Monat src/legacy/App.jsx:16924 ; Abwesenheiten src/legacy/App.jsx:5863 ; LN-Management src/modules/ln/components/LnManagementView.jsx:775) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1302) | bouton=Korrektur | declencheur=clic | profil"
  },
  {
   "quelle": "D4",
@@ -137,22 +137,22 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungSetzen",
-  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1665) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
+  "text": "doutes=Paie : mindestGrundPruefen (lohn/mindestGrund.js) non lu. | id=zeitbefund.abrechnungSetzen | titre_de=Stunden abrechnen (Lohn-Manager) | ecran=Zeiterfassung › Abrechnung (Lohn-Manager) (src/modules/zeitbefund/components/Zeiterfassung.jsx:1668) | bouton=Stunden abrechnen / Neu abrechnen → Abrechnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungZuruecknehmen",
-  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
+  "text": "id=zeitbefund.abrechnungZuruecknehmen | titre_de=Abrechnung zurücknehmen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1681) | bouton=Zurücknehmen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/abrechnung.js:220 (sonder.zeit_abrechnen) | lot=zeitbefund"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.abrechnungNachtragen",
-  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
+  "text": "id=zeitbefund.abrechnungNachtragen | titre_de=Nachtrag nach Monatsabschluss eintragen | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1672) | bouton=Nachtrag → Nachtrag eintragen | declencheur=clic | profil=chefin | droit=src/modules/zeitbefund/abrechnung.js:146 (nachtragRolleFehler, sonder.zeit_nachtrag, NACHTRAG_ROLLEN chefin abrechnung.js:136) | lot=zeitb"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "zeitbefund.stundenZuordnen",
-  "text": "doutes=Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement. | id=zeitbefund.stundenZuordnen | titre_de=Stunden ohne Person zuordnen | ecran=Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | bouton=Zuordnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person"
+  "text": "doutes=Clé zeit:ist_person_zuordnen (AN dans la carte de prod 05.12). Journal côté serveur seulement. | id=zeitbefund.stundenZuordnen | titre_de=Stunden ohne Person zuordnen | ecran=Zeiterfassung › « Stunden ohne Person » (src/modules/zeitbefund/components/Zeiterfassung.jsx:834) | bouton=Zuordnen | declencheur=clic | profil=lohn | droit=src/modules/zeitbefund/istOhnePerson.js:42 (sonder.ist_person"
  },
  {
   "quelle": "D4",
@@ -427,7 +427,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.istFreigabe",
-  "text": "geste=zeitbefund.istFreigeben | profil=lohn | ecran=Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1207) | auto=automatisierbar"
+  "text": "geste=zeitbefund.istFreigeben | profil=lohn | ecran=Zeiterfassung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1208) | auto=automatisierbar"
  },
  {
   "quelle": "D4",
@@ -442,12 +442,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1656)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungSetzen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1659)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.lohnAbrechnung",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1678)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungZuruecknehmen | profil=lohn | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1681)"
  },
  {
   "quelle": "D4",
@@ -467,7 +467,7 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.blick",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1586)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.korrekturGesehen | profil=teamleiter | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1589)"
  },
  {
   "quelle": "D4",
@@ -477,12 +477,12 @@
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.nachtrag",
-  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1669)"
+  "text": "auto=Lohn — à disséquer après décision de la Chefin | geste=zeitbefund.abrechnungNachtragen | profil=chefin | ecran=Zeiterfassung › Abrechnung (src/modules/zeitbefund/components/Zeiterfassung.jsx:1672)"
  },
  {
   "quelle": "D4",
   "ablauf_oder_id": "D4.zeitbefund.stundenOhnePerson",
-  "text": "geste=zeitbefund.stundenZuordnen | profil=lohn | ecran=Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:833) | auto=automatisierbar"
+  "text": "geste=zeitbefund.stundenZuordnen | profil=lohn | ecran=Zeiterfassung › Stunden ohne Person (src/modules/zeitbefund/components/Zeiterfassung.jsx:834) | auto=automatisierbar"
  },
  {
   "quelle": "D4",
