@@ -29,7 +29,7 @@ export const LANGE_TEXTE_1223_CSS = `
 /* Pastille que l'on touche, dans une carte de tableau : la surface de 44 px reste, la couleur garde sa hauteur de pastille */
 @media (max-width:640px){.shell:not(#tel-tablet):not(#pille) .content td[data-lbl]>.wchip.wchip[role=button]{position:relative;min-height:0;overflow:visible}.shell:not(#tel-tablet):not(#pille) .content td[data-lbl]>.wchip.wchip[role=button]::after{content:"";position:absolute;inset:-10px 0}}
 /* Anträge am Telefon : « Ablehnen » und « Genehmigen » nebeneinander, gleich breit ; die Box fasst einen ganzen Antrag mit der Zeile des Zwillings */
-@media (max-width:640px){.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:8px}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:not(.ok,.no){grid-column:1/-1;margin:0}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.no{order:-2}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.ok{order:-1}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:is(.ok,.no,.btn-ghost){width:100%;justify-content:center;text-align:center}.shell .content .rf-komm-antr .sec-b.sec-b:has(.zfg){max-height:min(82dvh,44rem)}}
+@media (max-width:640px){.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:8px}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:where(.btn-ghost,.fns,.ziv,.zfg,.zfg-mehr,.no-print,.zfg-tun,.btn):not(.ok,.no){grid-column:1/-1;margin:0}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.no{order:-2}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>.ok{order:-1}.shell .content .rf-komm-antr .antrag-btns.antrag-btns:has(>.ok)>:is(.ok,.no,.btn-ghost){width:100%;justify-content:center;text-align:center}.shell .content .rf-komm-antr .sec-b.sec-b:has(.zfg){max-height:min(82dvh,44rem)}}
 /* « Warum? » einer Zwilling-Zeile : immer unter dem Grund, am selben Rand */
 @media (max-width:640px){.shell .content .zvh-grund>.zvh-warum.zvh-warum-zeile{display:block;width:max-content;margin:.25rem 0 0}.shell .content .zvh-grund>.zvh-warum.zvh-warum-zeile[open]{width:auto}}
 /* « Warum? » unter den Zahlen : gleiche Fläche und gleicher Rand wie die Zahl daneben */
@@ -208,7 +208,148 @@ export const LANGE_TEXTE_1223_CSS = `
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.k2-in-uk.k2-in-uk{display:inline-flex;align-items:center;flex:1 1 0;min-width:0;width:auto;min-height:var(--tap,44px);padding-block:0}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td>.k2-uk-vorhanden+.uk-chip.ok{display:none}
  .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke{font-size:0;gap:0}
- .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke>:not(input){display:none}
+ .dispo-plan.dispo-plan.dispo-plan .k2-teamwrap>.k2-team:not(.k2-mat)>tbody>tr>td:has(>.k2-uk-vorhanden)>.k2-marke>:where(span,svg,i,b):not(input){display:none}
+}
+/* ⑬ MA-TELEFON 24.12, téléphone, décision d'un Antrag : « In Prüfung nehmen » sur sa ligne, « Genehmigen » et « Ablehnen » côte à côte */
+@media (max-width:40rem){
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt.kf-lt-akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt>:not(button){grid-column:1/-1}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt>button.btn-ghost{width:100%;margin:0;justify-content:center;text-align:center;min-height:var(--tap,44px)}
+ .shell .content [data-anker="chefin-vorschuss"].kf-lt-akt:has(>button:nth-of-type(3)):not(:has(>button:nth-of-type(4)))>button:first-of-type{grid-column:1/-1}
+ .shell .content .rf-komm-antr .antrag-tl-schritt+.antrag-tl-schritt::before{content:none}
+}
+/* ⑭ MA-TELEFON 24.12, téléphone, Lohn-Monat : le tableau reste un tableau (ordre du Chef) ; nom, heures et montant dans l'écran, le nom reste en place, le reste glisse */
+@media (max-width:40rem){
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]){display:block;width:max-content;min-width:100%}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr{display:flex;width:max-content;min-width:100%}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td){flex:none;box-sizing:border-box;width:5.5rem;max-width:none;min-width:0;padding:.625rem .25rem;white-space:normal;order:3;font-size:var(--fs-sm)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>th:is(th){letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(1){order:0;width:7.25rem;position:sticky;left:0;z-index:2;padding-inline:.5rem .25rem!important;overflow-wrap:anywhere}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>td:is(td,.b):nth-child(1){background:var(--flaeche)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(3){order:1;width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(6){order:2;width:5.75rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(2){width:4.5rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) tr>:is(th,td):is(th,td):nth-child(8){order:4;width:2.5rem}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip{display:inline-flex;margin:.25rem 0 0!important;padding-inline:.375rem;max-width:100%;border-radius:.625rem;white-space:normal}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.wchip:not(.amber,.red,.ok,.blue){background:var(--flaeche-hoch);border:1px solid var(--linie)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) .lm-det>td{font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead, .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead>tr{position:static;overflow:visible}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl])>thead>tr>th:is(th):first-child{position:sticky!important;left:0!important;z-index:3!important}
+ .shell .content .table-scroll>table.tbl.tbl:has(>tbody>.lm-row>[data-lbl]) td>.chk{min-height:0;height:1.5rem;padding:0;margin:0;justify-content:center}
+ .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>:is(.btn-ghost,.mp){flex:1 1 auto;margin:0;justify-content:center}
+ .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>.mp{flex:1 1 100%;justify-content:space-between}
+ .shell .content .plan-toolbar.plan-toolbar:has(>.mp):has(>.search)>.chk{padding-left:0}
+ .shell .content .sec-b>.drow:has(>.mono):has(>.w150):has(>.linkbtn){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.125rem .75rem;align-items:center}
+ .shell .content .sec-b>.drow:has(>.mono):has(>.w150):has(>.linkbtn)>:is(.mono,.w150,.fns){grid-column:1;width:auto;min-width:0;text-align:left}
+ .shell .content .sec-b>.drow:has(>.mono):has(>.w150):has(>.linkbtn)>.linkbtn{grid-column:2;grid-row:1/5;align-self:center}
+}
+/* ⑮ MA-TELEFON 24.12, téléphone, Bestätigungen : la personne et son compte sur une ligne, le risque dessous ; les gestes sur toute la largeur */
+@media (max-width:40rem){
+ .shell .content .sec-act:has(>[data-anker^="best-stand.filter"]){display:grid;flex:1 1 100%;width:100%;margin:0;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;padding:.25rem}
+ .shell .content .sec-act:has(>[data-anker^="best-stand.filter"])>button{width:100%;min-width:0;margin:0;padding-inline:.25rem;justify-content:center;text-align:center;font-size:var(--fs-sm)}
+ .shell .content .sec-act:has(>[data-anker^="best-stand.filter"])>button:first-child{grid-column:1/-1}
+ .shell .content .ub-row .ub-name.ub-name>.zvh-warum{order:9;flex:1 1 100%}
+ .shell .content .ub-row .ub-name.ub-name{row-gap:.25rem}
+ .shell .content .ub-row .ub-btns.ub-btns>*{flex:1 1 100%;min-height:0;justify-content:center}
+ .shell .content .ub-row .ub-btns.ub-btns>button{min-height:var(--tap,44px)}
+ .shell .content .ub-row .ub-btns.ub-btns>span{text-align:left}
+ .shell .content [data-anker="bestaetigung.ablehnung-korrigieren"] .btn-ghost.btn-ghost,.shell .content .ub-meta.ub-meta>.linkbtn:only-child{flex:1 1 100%;width:100%;margin:0;justify-content:center;text-align:center}
+}
+/* ⑯ MA-TELEFON 24.12, téléphone, Leistungsnachweise : les trois gestes de la carte ont la même forme */
+@media (max-width:40rem){
+ .shell .content .zp-band-gesten.zp-band-gesten>.zp-aktion.zp-aktion{flex:1 1 100%;width:100%;margin:0;border-radius:.75rem;justify-content:center}
+ .shell .content .ln-mgmt.rf-ln.rf-ln{gap:.75rem}
+ .shell .content .ln-mgmt.rf-ln.rf-ln>.ln-done{margin-block:0}
+}
+/* ⑰ MA-TELEFON 24.12, téléphone, Lage : la valeur sous son nom au lieu d'une colonne de quatre lignes ; la semaine entre ses deux flèches ; boutons sur une ligne ; le bas d'une liste s'efface en douceur */
+@media (max-width:40rem){
+ .shell .content .kvl.kvl :is(.kvl-kopf,.kvl-posten li){grid-template-columns:minmax(0,1fr);gap:.125rem}
+ .shell .content .kvl.kvl :is(.kvl-kopf>b,.kvl-posten b){justify-self:start;text-align:start}
+ .shell .content .zkr4 .zkr4-liste.zkr4-liste>li{grid-template-columns:minmax(0,1fr);gap:.125rem}
+ .shell .content .zkr4 .zkr4-liste.zkr4-liste>li>b{text-align:start;hyphens:none}
+ .shell .content .zqz.zqz{display:flex;flex-wrap:nowrap;width:100%;justify-content:space-between}
+ .shell .content .zqz.zqz>.zqz-woche{flex:1 1 0;min-width:0;padding:0}
+ .shell .content .zqz.zqz>.zqz-pfeil{flex:none;width:2.75rem;min-height:2.75rem}
+ .shell .content .v2t-gesten.v2t-gesten{display:flex;flex-wrap:wrap}
+ .shell .content .v2t-gesten.v2t-gesten>.v2e-knopf{flex:1 1 auto;width:auto;padding-inline:.75rem;white-space:nowrap}
+ .shell .content .v2t-karten .v2e-quellen.v2e-quellen{flex-direction:row;flex-wrap:wrap;align-items:center}
+ .shell .content .v2t-karten .v2e-quellen.v2e-quellen>.v2e-chip{display:inline-flex;width:auto}
+ .shell .content [data-anker="v2.nicht_zugeordnet"] .v2e-stapel>.v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0;margin:0}
+ .shell .content [data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr][data-lb-mehr]::after{height:2rem;margin-top:-2rem;border-radius:0 0 1rem 1rem;background:none;box-shadow:inset 0 -1.5rem 1rem -.75rem var(--flaeche)}
+ .shell .content .kvl.kvl .kvl-posten.kvl-posten{gap:.5rem;margin-top:.375rem}
+ .shell .content .kvl.kvl>.kvl-projekt{gap:1rem}
+ .shell .content [data-anker="v2.stammqualitaet"] details.v2e-karte:not([open]){display:block;padding-block:.375rem}
+}
+/* ⑱ MA-TELEFON 24.12, téléphone, Material : le tableau reste un tableau ; dans la Planung, jour, article et quantité tiennent dans l'écran ; dans le Lager, Verfügbar et Gesamt sont à côté du nom */
+@media (max-width:40rem){
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) :is(th,td){padding-inline:.25rem}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child{white-space:normal!important;vertical-align:top}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td{vertical-align:top}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child>.jw{width:4.25rem;min-width:0}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child .jw-knopf{padding-inline:.625rem .5rem}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:first-child>.fns{display:block;margin:.125rem 0 0!important}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp{width:10rem;min-width:0}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp{padding-inline:.625rem}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(2) .inp::-webkit-calendar-picker-indicator{display:none!important}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3) .inp{width:3.25rem;min-width:0}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(3) .inp{padding-inline:.375rem;text-align:center}
+ .shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(6)>.gf,.shell .content .table-scroll>table.tbl:has(>tbody>[data-anker="mat.position"]) td:nth-child(6) .inp{width:11rem;min-width:0}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl tr{display:flex;width:max-content}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td){box-sizing:border-box;flex:none;width:6rem;padding-inline:.375rem;white-space:normal;order:3}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(1){order:0;width:9.5rem;max-width:none;min-width:0}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(7){order:1;width:4.5rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(4){order:2;width:5rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):is(:nth-child(5),:nth-child(6)){width:4.75rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(3){width:11rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(2){width:8rem}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl :is(th,td):nth-child(11){width:7rem;order:4}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl td:first-child>.wchip{margin:.25rem 0 0!important}
+ .shell .content [data-anker="mat.inventar"] .table-scroll>table.tbl.tbl td:first-child>.vb-leiste{padding:0;margin:.375rem 0 0;justify-content:flex-start}
+}
+/* ⑲ MA-TELEFON 24.12, téléphone, Dokumente : le même tableau, des colonnes trois fois moins larges, le nom reste à gauche */
+@media (max-width:40rem){
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl th{white-space:normal;letter-spacing:0;text-transform:none;font-size:var(--fs-xs);line-height:1.3;vertical-align:bottom;hyphens:auto;overflow-wrap:anywhere}
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):not(:first-child){min-width:6.75rem;max-width:7.5rem;padding-inline:.375rem}
+ .shell .content [data-anker="verwaltung.uebersicht"] .table-scroll>table.tbl.tbl :is(th,td):first-child{min-width:11rem;max-width:11rem}
+}
+/* ⑳ MA-TELEFON 24.12, téléphone, Statistik Monat : les quatre colonnes tiennent dans l'écran, « Ist Std. » n'est plus coupé */
+@media (max-width:40rem){
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist{width:100%;min-width:0;table-layout:fixed}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td){padding-inline:.25rem;white-space:normal;min-width:0;max-width:none;width:auto}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist th{letter-spacing:0;text-transform:none;font-size:var(--fs-xs)}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):first-child{width:30.5%}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(2){width:17.5%;padding-left:0}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist :is(th,td):nth-child(3){width:17%}
+ .shell .content .table-scroll>table.tbl.monat-ist.monat-ist td small{font-size:var(--fs-xs);line-height:1.25;letter-spacing:-.01em}
+}
+/* ㉑ MA-TELEFON 24.12, téléphone, Statistik Zuordnung et Rentabilität : les boutons partagent la largeur */
+@media (max-width:40rem){
+ .shell .content .stk :is(.st-massen,.st-actions)>:is(button,.btn,.btn-ghost,.btn-prim,.inp,.jw){flex:1 1 auto;justify-content:center;margin:0}
+ .shell .content .stk .st-massen>.fns{flex:1 1 100%}
+ .shell .content :has(>[data-anker="statistiker-wirtschaftsregeln-aendern"])>.btn-ghost{flex:1 1 auto;justify-content:center;margin:0}
+ .shell .content .stk table.st-rent.st-rent tbody td[data-lbl]:last-child{justify-content:space-between;padding-top:.5rem}
+}
+/* ㉒ MA-TELEFON 24.12, téléphone, Unterkunft : les filtres remplissent leurs lignes */
+@media (max-width:40rem){
+ .shell .content .uke-filter.uke-filter>.chip-pick{flex:1 1 auto;justify-content:center;margin:0}
+ .shell .content .uke-neu.uke-neu>summary{display:flex;width:auto;justify-content:center}
+}
+/* ㉓ MA-TELEFON 24.12, téléphone, Fuhrpark : pas de ligne « Vorschlag » vide ; Postfach sur toute la largeur */
+@media (max-width:40rem){
+ .shell .content [data-anker="fzbedarf-zeile"]>td:empty{display:none!important}
+ .shell .content .fp-postfach-liste.fp-postfach-liste{width:100%!important;max-width:none;margin-inline:0!important;padding-right:0;box-sizing:border-box}
+ .shell .content .fp-postfach-liste .fp-postfach-kopf.fp-postfach-kopf{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+ .shell .content .fp-postfach-liste .fp-postfach-kopf .kf-chip{justify-self:start}
+}
+/* ㉔ MA-TELEFON 24.12, téléphone, Schulungen et Ereignisse : une phrase de deux lignes est un encadré, pas une pastille */
+@media (max-width:40rem){
+ .shell .content .sec-b>.conf-pill.conf-pill{display:block!important;margin:0 0 .625rem!important;border-radius:.75rem;text-align:start}
+}
+/* ㉕ MA-TELEFON 24.12, téléphone, Wily : plus de bande de texte coupé entre le champ et la barre du bas */
+@media (max-width:40rem){
+ .shell .content .ja.ja-gross>.ja-eingabe.ja-eingabe{clip-path:inset(0 -1.5rem -.5rem)!important}
 }
 /* ---- fin LANGE-TEXTE 23.12 ---- */
 `;

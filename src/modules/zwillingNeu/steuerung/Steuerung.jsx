@@ -116,7 +116,7 @@ function Bereich({ b, d, jetzt, reihe, eng, ...rest }) {
   const [auf, setAuf] = useState(false), [einzeln, setEinzeln] = useState(false), steht = b.zustand === "gestoppt", info = useMemo(() => (auf ? bereichAuskunft(d, b, jetzt) : []), [auf, d, b, jetzt]), seit = steht ? b.seit : b.zustand === "laeuft" ? seitVon(d, b.id) : null;
   const teile = [4, 3, 2, 1].filter((n) => b.selbst[n]).map((n) => `${b.selbst[n]} ${tt(TUT_KURZ[n])}`), kann = b.einstellbar ? STUFEN.filter((n) => n || b.stoppbar) : steht || !b.stoppbar ? [] : [0], tief = rest.darf || (rest.darfStopp && kann.length > 0);
   return (
-    <li className="zst-bereich" data-auf={auf ? "" : undefined}>
+    <li className="zst-bereich" data-anker={`zst.bereich.${b.id}`} data-auf={auf ? "" : undefined}>
       <button type="button" className="zst-zeile" aria-expanded={auf} data-bereich={b.id} data-steht={steht ? "" : undefined} onClick={() => setAuf(!auf)}>
         <LinienIcon name={BEREICH_BILD[b.id] || "punkt"} size={18} strich={1.5} />
         <span className="zst-text"><b>{tt(b.name)}</b><small>{kurzVon(b, eng)}</small></span>

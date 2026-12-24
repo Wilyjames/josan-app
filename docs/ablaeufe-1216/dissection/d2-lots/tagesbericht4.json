@@ -402,7 +402,7 @@
     [
      1,
      61,
-     "« Funktion einstellen » (lot T7, clé zwilling:funktion_regler_1204) : garde de montage (carte « Was wäre », droit Steuerung, Leitung) ; dépôt de la « Höchstlast pro Tag » d'une fonction : lesen (l.51), anwenden (l.54) et zurueck (l.59), appelés par FunktionReglerKarte.jsx:113 / :125. « LE JUMEAU N'ÉCRIT RIEN » ; la valeur n'est lue que par le jumeau (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13 : « ELLE NE FREINE PAS LE MOTEUR »)."
+     "« Funktion einstellen » (lot T7, clé zwilling:funktion_regler_1204) : garde de montage (carte « Was wäre », droit Steuerung, Leitung) ; dépôt de la « Höchstlast pro Tag » d'une fonction : lesen (l.51), anwenden (l.54) et zurueck (l.59), appelés par FunktionReglerKarte.jsx:113 / :125. « LE JUMEAU N'ÉCRIT RIEN » ; la valeur n'est lue que par le jumeau (supabase/migrations/20261204200900_netz_funktion_last.sql:12-13 : « ELLE NE FREINE PAS LE MOTEUR »). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -482,7 +482,7 @@
     [
      1,
      60,
-     "Dépôt de « Kanal und Ruhezeiten » (clé client ET serveur netz:signal_kanal_1204, Leitung) : lesen (l.50 : kanaele, versions, digest bereit, grenzen), anwenden (l.53, brouillon { signal, kanal, ruhe, ruhe_von, ruhe_bis }, motif, version, rejeu ; trois 55000 : clé, sans simulation, Sammelmeldung pas prête), zurueck (l.58). Écran SignalKanalKarte (lot tagesbericht2). Le moteur lit le canal à l'exécution (supabase/migrations/20261204200800_netz_signal_kanal.sql:691)."
+     "Dépôt de « Kanal und Ruhezeiten » (clé client ET serveur netz:signal_kanal_1204, Leitung) : lesen (l.50 : kanaele, versions, digest bereit, grenzen), anwenden (l.53, brouillon { signal, kanal, ruhe, ruhe_von, ruhe_bis }, motif, version, rejeu ; trois 55000 : clé, sans simulation, Sammelmeldung pas prête), zurueck (l.58). Écran SignalKanalKarte (lot tagesbericht2). Le moteur lit le canal à l'exécution (supabase/migrations/20261204200800_netz_signal_kanal.sql:691). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -537,7 +537,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : redessine « Mein Zwilling » dans la Lage quand le Worker a compté le nouvel état ; éteinte, l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici."
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : redessine « Mein Zwilling » dans la Lage quand le Worker a compté le nouvel état ; éteinte, l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis db57c2edf58) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

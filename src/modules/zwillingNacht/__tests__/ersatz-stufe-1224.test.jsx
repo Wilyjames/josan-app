@@ -17,8 +17,10 @@ import { auftragAusfuehren, rueckgaengigMachen } from "../../../lib/vernetzung/a
 import { registrieren as planRegistrieren } from "../../../lib/vernetzung/wirkung/plan.js";
 import { ERSATZ_GESTE, ERSATZ_GESTE_ID, ERSATZ_STUFE_SCHALTER } from "../../../lib/vernetzung/wirkung/planErsatz1224.js";
 import { ART, STAND } from "../../planspiel1215/host/plan1222/hand/_vertrag.js";
-import { ersatzTun, ersatzZurueck, aktionAus, NICHT_GESCHRIEBEN, NICHT_GESCHRIEBEN_TEXTE } from "../ersatzTun.js";
-import { ersatzAuftraege, ersatzAnkuendigen, ersatzAbsagen, ankuendigungSatz } from "../sofortStufe.js";
+import { ersatzTun, ersatzBereit, WECKER_MS, _bancWeckerLeeren, ersatzZurueck, aktionAus, NICHT_GESCHRIEBEN, NICHT_GESCHRIEBEN_TEXTE } from "../ersatzTun.js";
+import { ersatzAuftraege, ersatzAnkuendigen, ersatzAbsagen, ankuendigungSatz, eiltSatz, eiltGlocken, ersatzEiltMelden, eiltLesen } from "../sofortStufe.js";
+import { berlinMs, schichtBeginn, einspruchStundenFuer } from "../frist.js"; import { eiltAus } from "../eilt.js"; import { ErsatzEiltBild } from "../ErsatzEilt.jsx";
+import { handFensterLeihen, leiheFuer, handLeihe } from "../../planspiel1215/host/plan1222/hand/leihe.js";
 import { SofortBild } from "../Sofort.jsx";
 
 afterEach(() => { wirkungKarteSetzen(null); _bancLaufLeeren(); _bancGestenLeeren(); vernetzungLeserKarteSetzen(null); });
@@ -87,23 +89,82 @@ describe("② l'exécuteur : la main du « Ja », ou rien", () => {
   });
 });
 
+describe("②b l'ordre attend que l'app tienne le plan (lot 6b)", () => {
+  const W = { tag: E.weekTag }, A = { tag: "14.12-20.12.26" }, fuer = vi.fn((w) => Object.assign(() => ({ erlaubt: true }), { woche: w.tag }));
+  const F = { stammdaten: STANDW.sd, weeks: [A, W], week: A, antraege: [], updateWeek: () => {}, darf: Object.assign(() => ({ erlaubt: true }), { fuer }), ziel: vi.fn() }, da = { tippt: async () => false };
+  it("lot 6c : n'importe quel écran ; la fenêtre est celle de la semaine de l'ordre, l'écran de la personne ne bouge pas", () => {
+    const f = leiheFuer(E.weekTag, F);
+    expect(f.week).toBe(W); expect(f.darf.woche).toBe(E.weekTag); expect(f.ziel).toBe(null); expect(F.week).toBe(A); expect(F.ziel).not.toHaveBeenCalled();
+    expect(leiheFuer(A.tag, F).darf).toBe(F.darf);   // la semaine affichée garde son jugement
+  });
+  it("pas tout lu : rien n'est prêté", () => {
+    for (const f of [null, { ...F, stammdaten: { mitarbeiter: [] } }, { ...F, stammdaten: null }, { ...F, weeks: [A] }, { ...F, antraege: null }, { ...F, darf: null }, { ...F, darf: () => {} }, { ...F, updateWeek: null }]) expect(leiheFuer(E.weekTag, f)).toBe(null);
+  });
+  it("clé éteinte ou coque partie : rien n'est gardé", () => {
+    handFensterLeihen(F, () => false); expect(handLeihe()).toBe(null);
+    handFensterLeihen(F, () => true); expect(handLeihe()).toBe(F); handFensterLeihen(null, () => true); expect(handLeihe()).toBe(null);
+    handFensterLeihen(F, () => { throw new Error("Karte"); }); expect(handLeihe()).toBe(null);
+  });
+  it("quelqu'un tape dans cette semaine : l'ordre attend", async () => {
+    try {
+      expect(await ersatzBereit(E, { ...da, leihe: () => F })).toBe(true);
+      expect(await ersatzBereit(E, { tippt: async () => true, leihe: () => F, los: async () => {} })).toBe(false);
+      expect(await ersatzBereit({}, { ...da, leihe: () => F, los: async () => {} })).toBe(false);
+    } finally { _bancWeckerLeeren(); }
+  });
+  it("le plan arrive après : les ordres échus repartent tout de suite, une seule fois", async () => {
+    vi.useFakeTimers();
+    try {
+      let f = null; const los = vi.fn(async () => {}), porten = { ...da, leihe: () => f, los };
+      expect(await ersatzBereit(E, porten)).toBe(false); expect(await ersatzBereit(E, porten)).toBe(false);
+      await vi.advanceTimersByTimeAsync(WECKER_MS * 3); expect(los).not.toHaveBeenCalled();
+      f = F; await vi.advanceTimersByTimeAsync(WECKER_MS * 5); expect(los).toHaveBeenCalledTimes(1);
+    } finally { _bancWeckerLeeren(); vi.useRealTimers(); }
+  });
+  const lauf = async (bereit) => {
+    vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
+    const ausfuehren = vi.fn(async () => ({ ketteId: "k-1" })), erledigt = vi.fn(async (p) => ({ status: p.p_ok ? "ausgefuehrt" : "fehler" }));
+    gesteRegistrieren({ id: "t.bereit", text: "Probe", entwurf: () => ({}), ausfuehren, rueckgaengig: async () => {}, bereit });
+    return { r: await auftragAusfuehren({ id: "a1", geste: "t.bereit", status: "faellig", entwurf: E }, {}, { erledigt, lesen: async () => [] }), ausfuehren, erledigt };
+  };
+  it("pas prêt, ou la question échoue : rien n'est fait, rien n'est marqué, l'ordre reste « faellig »", async () => {
+    for (const b of [() => false, async () => { throw new Error("weg"); }]) {
+      const { r, ausfuehren, erledigt } = await lauf(b);
+      expect(r).toMatchObject({ lief: false, grund: "nicht_bereit" }); expect(ausfuehren).not.toHaveBeenCalled(); expect(erledigt).not.toHaveBeenCalled();
+    }
+  });
+  it("prêt : exécuté et marqué", async () => {
+    const { r, ausfuehren, erledigt } = await lauf(async () => true);
+    expect(r.lief).toBe(true); expect(ausfuehren).toHaveBeenCalledTimes(1); expect(erledigt.mock.calls[0][0].p_ok).toBe(true);
+  });
+});
+
 describe("③ la porte commune", () => {
   const F = { id: "1", geste: "t.ersatz", ablauf: "D1.app.ersatzKette", stufe: 4, status: "faellig", entwurf: E };
-  const S = () => ({ erledigt: vi.fn(async (a) => ({ ...F, status: a.p_ok ? "ausgefuehrt" : "fehler", ergebnis: a.p_ergebnis })), rueckgaengig: vi.fn(async () => ({ ...F, status: "rueckgaengig" })) });
+  const S = () => ({ reservieren: vi.fn(async () => ({ reserviert: true, marke: "m1" })), abschliessen: vi.fn(async (a) => ({ ...F, status: a.p_ok ? "ausgefuehrt" : "fehler", ergebnis: a.p_ergebnis })), erledigt: vi.fn(), rueckgaengig: vi.fn(async () => ({ ...F, status: "rueckgaengig" })) });
   const mit = (H) => { vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
-    gesteRegistrieren({ ...ERSATZ_GESTE, id: "t.ersatz", darf: () => true, ausfuehren: (e) => ersatzTun(e, { hand: H, stand: STANDW }), rueckgaengig: (e, c, r) => ersatzZurueck(e, r, { hand: H, stand: STANDW }) }); };
+    gesteRegistrieren({ ...ERSATZ_GESTE, id: "t.ersatz", darf: () => true, bereit: () => true, ausfuehren: (e) => ersatzTun(e, { hand: H, stand: STANDW }), rueckgaengig: (e, c, r) => ersatzZurueck(e, r, { hand: H, stand: STANDW }) }); };
   it("fait : l'ordre garde la chaîne, et le Rückgängig la retrouve", async () => {
     const H = hand(), s = S(); mit(H);
     expect((await auftragAusfuehren(F, {}, s)).lief).toBe(true);
-    expect(s.erledigt).toHaveBeenCalledWith({ p_id: "1", p_ok: true, p_ergebnis: { ketteId: "k-77" } });
+    expect(s.abschliessen).toHaveBeenCalledWith({ p_id: "1", p_marke: "m1", p_ok: true, p_ergebnis: { ketteId: "k-77" } });
     expect((await rueckgaengigMachen({ ...F, status: "ausgefuehrt", ergebnis: { ketteId: "k-77" } }, {}, s)).lief).toBe(true);
     expect(H.handZurueck).toHaveBeenCalledTimes(1);
   });
   it("semaine changée entre-temps : pas d'écriture, l'ordre porte la phrase fixe", async () => {
     const H = hand({ plan: STAND.veraltet }), s = S(); mit(H);
     expect(await auftragAusfuehren(F, {}, s)).toEqual({ lief: false, grund: "fehler", text: NICHT_GESCHRIEBEN.veraltet });
-    expect(s.erledigt).toHaveBeenCalledWith({ p_id: "1", p_ok: false, p_ergebnis: { fehler: "ausfuehren", text: NICHT_GESCHRIEBEN.veraltet } });
+    expect(s.abschliessen).toHaveBeenCalledWith({ p_id: "1", p_marke: "m1", p_ok: false, p_ergebnis: { fehler: "ausfuehren", text: NICHT_GESCHRIEBEN.veraltet } });
     expect(H.handAusfuehren).not.toHaveBeenCalled();
+  });
+  it("trois postes ouverts : un seul écrit ; sans réservation du serveur, personne", async () => {
+    const H = hand(); mit(H); let frei = true;
+    const s = { ...S(), reservieren: vi.fn(async () => (frei ? ((frei = false), { reserviert: true, marke: "m1" }) : { reserviert: false, grund: "laeuft" })) };
+    const r = await Promise.all([1, 2, 3].map(() => auftragAusfuehren(F, {}, s)));
+    expect(r.filter((x) => x.lief).length).toBe(1); expect(r.filter((x) => x.grund === "laeuft").length).toBe(2);
+    expect(H.handAusfuehren).toHaveBeenCalledTimes(1); expect(s.abschliessen).toHaveBeenCalledTimes(1);
+    const ohne = { ...S(), reservieren: undefined };
+    expect((await auftragAusfuehren(F, {}, ohne)).grund).toBe("vergeben"); expect(H.handAusfuehren).toHaveBeenCalledTimes(1);
   });
   it("une erreur quelconque d'un autre geste n'est jamais répétée", async () => {
     vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k));
@@ -113,15 +174,17 @@ describe("③ la porte commune", () => {
   });
 });
 
+const WOCHE = { tag: E.weekTag, monday: "2026-12-21", blocks: [{ days: [{}, { uhrzeit: "14:00-22:00" }] }, { days: [{}, { uhrzeit: "22:00-06:00" }, {}] }] };   // mardi 22.12.
+const ZEIT = { weeks: [WOCHE], jetzt: Date.parse("2026-12-21T06:00:00Z") };
 describe("④ le niveau est lu, jamais écrit", () => {
   const plan = { art: "person", id: "p1", option: { aktionen: [
     { art: "plan.ersatz", werte: { weekTag: E.weekTag, block: 0, tag: 1, pi: 2, abwesender: "Person eins", ersatz: "Person zwei", ersatzMaId: "p2" } },
     { art: "plan.ersatz", werte: { weekTag: E.weekTag, block: 1, tag: 1, pi: 0, abwesender: "Person eins", ersatz: "Person drei", ersatzMaId: "p3" } },
     { art: "plan.ersatz", werte: { weekTag: E.weekTag, block: 1, tag: 2, pi: 0, abwesender: "Person eins", ersatz: "Ohne Nummer" } },
     { art: "plan.senden", werte: { weekTag: E.weekTag } }] } };
-  const teile = ({ wirksam = 4, deckel = 4, geste = { ablauf: "D1.app.ersatzKette", schritt: "app.ersatzSchichtUebernehmen", ausfuehren() {}, rueckgaengig() {} }, status = "einspruch_frist" } = {}) => {
+  const teile = ({ wirksam = 4, deckel = 4, geste = { ablauf: "D1.app.ersatzKette", schritt: "app.ersatzSchichtUebernehmen", ausfuehren() {}, rueckgaengig() {} }, status = "einspruch_frist", offene = [] } = {}) => {
     const T = { laden: vi.fn(async () => {}), quellen: () => ({}), gesteVon: () => geste, gesteDeckel: () => deckel, stufeFuer: vi.fn(() => ({ wirksam })),
-      stufeHandeln: vi.fn(async (o) => ({ lief: true, stufe: 4, auftrag: { id: o.schluessel, status, einspruch_bis: "2026-12-24T21:30:00Z" } })), neinSagen: vi.fn(async () => ({ lief: true })) };
+      stufeHandeln: vi.fn(async (o) => ({ lief: true, stufe: 4, auftrag: { id: o.schluessel, status, einspruch_bis: "2026-12-24T21:30:00Z" } })), neinSagen: vi.fn(async () => ({ lief: true })), offene: vi.fn(async () => offene) };
     return { T, teile: async () => T };
   };
   it("un ordre par remplaçant connu par son numéro ; ni nom dans la clé ni dans le contexte", () => {
@@ -132,41 +195,41 @@ describe("④ le niveau est lu, jamais écrit", () => {
   });
   it("clé éteinte : rien n'est chargé", async () => {
     const { T, teile: t } = teile();
-    expect(await ersatzAnkuendigen(plan, { an: () => false, teile: t })).toEqual({ stufe: null, angekuendigt: [], grund: "aus" });
+    expect(await ersatzAnkuendigen(plan, { an: () => false, teile: t })).toEqual({ stufe: null, angekuendigt: [], eilt: [], grund: "aus" });
     expect(T.laden).not.toHaveBeenCalled();
   });
   for (const w of [0, 1, 2, 3]) it(`niveau réglé ${w} : aucun ordre, la carte d'aujourd'hui`, async () => {
     const { T, teile: t } = teile({ wirksam: w });
-    expect(await ersatzAnkuendigen(plan, { an: () => true, teile: t })).toEqual({ stufe: w, angekuendigt: [], grund: "stufe" });
+    expect(await ersatzAnkuendigen(plan, { an: () => true, teile: t })).toEqual({ stufe: w, angekuendigt: [], eilt: [], grund: "stufe" });
     expect(T.stufeHandeln).not.toHaveBeenCalled();
   });
   it("niveau réglé 4 mais geste sans exécuteur, ou plafond plus bas : aucun ordre", async () => {
     const a = teile({ geste: { ablauf: "x", schritt: "y" } });
     expect((await ersatzAnkuendigen(plan, { an: () => true, teile: a.teile })).grund).toBe("ohne_ausfuehrer");
     const b = teile({ deckel: 1 });
-    expect(await ersatzAnkuendigen(plan, { an: () => true, teile: b.teile })).toEqual({ stufe: 1, angekuendigt: [], grund: "stufe" });
+    expect(await ersatzAnkuendigen(plan, { an: () => true, teile: b.teile })).toEqual({ stufe: 1, angekuendigt: [], eilt: [], grund: "stufe" });
     expect(a.T.stufeHandeln).not.toHaveBeenCalled(); expect(b.T.stufeHandeln).not.toHaveBeenCalled();
   });
   it("niveau réglé 4 : un ordre annoncé par remplaçant, par la porte commune ; le niveau n'est écrit nulle part", async () => {
     const { T, teile: t } = teile();
-    const r = await ersatzAnkuendigen(plan, { an: () => true, teile: t });
+    const r = await ersatzAnkuendigen(plan, { an: () => true, teile: t, ...ZEIT });
     expect(r.stufe).toBe(4); expect(r.angekuendigt.length).toBe(2);
-    expect(T.stufeHandeln.mock.calls.map((c) => c[0])).toEqual(ersatzAuftraege(plan).map((x) => ({ geste: ERSATZ_GESTE_ID, ctx: x.ctx, schluessel: x.schluessel })));
-    expect(Object.keys(T).sort()).toEqual(["gesteDeckel", "gesteVon", "laden", "neinSagen", "quellen", "stufeFuer", "stufeHandeln"]);
+    expect(T.stufeHandeln.mock.calls.map((c) => c[0])).toEqual(ersatzAuftraege(plan, ZEIT.weeks).map((x) => ({ geste: ERSATZ_GESTE_ID, ctx: x.ctx, schluessel: x.schluessel })));
+    expect(Object.keys(T).sort()).toEqual(["gesteDeckel", "gesteVon", "laden", "neinSagen", "offene", "quellen", "stufeFuer", "stufeHandeln"]);
   });
   it("le serveur refuse ou rend un autre état : rien n'est dit « angekündigt »", async () => {
     const { teile: t } = teile({ status: "wartet_ja" });
-    expect(await ersatzAnkuendigen(plan, { an: () => true, teile: t })).toEqual({ stufe: 4, angekuendigt: [], grund: "server" });
+    expect(await ersatzAnkuendigen(plan, { an: () => true, teile: t, ...ZEIT })).toEqual({ stufe: 4, angekuendigt: [], eilt: [], grund: "server" });
   });
   it("« Nicht einsetzen » : l'Einspruch sur chaque ordre", async () => {
-    const { T, teile: t } = teile(), r = await ersatzAnkuendigen(plan, { an: () => true, teile: t });
+    const { T, teile: t } = teile(), r = await ersatzAnkuendigen(plan, { an: () => true, teile: t, ...ZEIT });
     expect(await ersatzAbsagen(r.angekuendigt, { teile: t })).toBe(true); expect(T.neinSagen).toHaveBeenCalledTimes(2);
     T.neinSagen.mockResolvedValueOnce({ lief: false }); expect(await ersatzAbsagen(r.angekuendigt, { teile: t })).toBe(false);
   });
   it("la phrase de l'annonce : l'heure de Berlin, aucun nom", () => {
     const j = Date.parse("2026-12-24T19:00:00Z");
     expect(ankuendigungSatz([{ bis: "2026-12-24T21:30:00Z" }], j)).toBe("Angekündigt: Wily setzt den Ersatz heute um 22:30 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
-    expect(ankuendigungSatz([{ bis: "2026-12-25T07:00:00Z" }, { bis: "2026-12-25T09:00:00Z" }], j)).toBe("Angekündigt: Wily setzt die 2 Ersatzleute am 25.12. um 08:00 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
+    expect(ankuendigungSatz([{ bis: "2026-12-25T07:00:00Z" }, { bis: "2026-12-25T09:00:00Z" }], j)).toBe("Angekündigt: Wily setzt die 2 Ersatzleute am 25.12. um 08:00 Uhr und am 25.12. um 10:00 Uhr ein, wenn niemand widerspricht. Bis dahin geht keine Nachricht hinaus.");
     expect(ankuendigungSatz([], j)).toBe("");
   });
 });
@@ -180,5 +243,69 @@ describe("⑤ la carte", () => {
   it("annoncé : la phrase, « Nicht einsetzen », « Schließen » ; plus de « Übernehmen »", () => {
     const h = renderToStaticMarkup(<SofortBild sicht={sicht} onNehmen={() => {}} onSpaeter={() => {}} ankuendigung="Angekündigt: Wily setzt den Ersatz heute um 22:30 Uhr ein." onAbsagen={() => {}} />);
     expect(h).toMatch(/zwilling\.ersatzplan-angekuendigt/); expect(h).toMatch(/Nicht einsetzen/); expect(h).toMatch(/Schließen/); expect(h).not.toMatch(/ersatzplan-uebernehmen/);
+  });
+});
+
+describe("⑥ le délai suit le début de la Schicht (COORD, 24.12. 20:15)", () => {
+  const h = 3600000, B = berlinMs("2026-12-22", "14:00");
+  it("l'heure du plan se lit à Berlin, hiver comme été ; sans heure : le début du jour", () => {
+    expect(new Date(B).toISOString()).toBe("2026-12-22T13:00:00.000Z"); expect(new Date(berlinMs("2026-07-01", "06:00")).toISOString()).toBe("2026-07-01T04:00:00.000Z");
+    expect(schichtBeginn(WOCHE, E)).toEqual({ ms: B, mitUhr: true });
+    expect(schichtBeginn(WOCHE, { block: 0, tag: 0 })).toEqual({ ms: berlinMs("2026-12-21", "00:00"), mitUhr: false });
+    expect(schichtBeginn(WOCHE, { block: 7, tag: 1 })).toBe(null); expect(schichtBeginn(null, E)).toBe(null);
+  });
+  it("24 h au plus ; sinon fini au plus tard 2 h avant ; 1 h au moins ; sinon null", () => {
+    for (const [vor, soll] of [[72, 24], [26, 24], [25.99, 23], [10, 8], [3.5, 1], [3, 1], [2.99, null], [2, null], [0, null], [-5, null]]) {
+      const n = einspruchStundenFuer(B, B - vor * h); expect(n, `${vor} h`).toBe(soll); if (n) expect(B - vor * h + n * h).toBeLessThanOrEqual(B - 2 * h);
+    }
+    expect(einspruchStundenFuer(undefined, 0)).toBe(null); expect(einspruchStundenFuer(NaN, 0)).toBe(null);
+  });
+  const porte = (an) => { wirkungKarteSetzen(() => true); vernetzungLeserKarteSetzen(() => true); planRegistrieren(); return an; };
+  it("le geste donne ce délai au serveur, et le brouillon ne garde pas l'heure", () => {
+    porte(); const g = gesteVon(ERSATZ_GESTE_ID); expect(g.reservieren).toBe(true);
+    expect(g.einspruchFuer({ beginn: Date.now() + 5.5 * h })).toBe(3); expect(g.einspruchFuer({ beginn: Date.now() + 2.5 * h })).toBe(null); expect(g.einspruchFuer({})).toBe(null);
+    expect(g.entwurf({ ...E, beginn: B, mitUhr: true })).toEqual(E);
+  });
+  it("la porte commune : un délai trop court ne pose aucun ordre", async () => {
+    vernetzungLeserKarteSetzen((k) => [VERNETZUNG_SCHALTER, AUSFUEHRER_SCHALTER].includes(k)); let n = null;
+    gesteRegistrieren({ id: "t.frist", ablauf: "D1.app.ersatzKette", schritt: "s", text: "Probe", entwurf: () => ({}), ausfuehren: async () => {}, rueckgaengig: async () => {}, einspruchFuer: () => n });
+    const anlegen = vi.fn(async (a) => ({ id: "x", status: "einspruch_frist", p: a })), quellen = { ablauf: { "D1.app.ersatzKette": 4 }, standard: 1 };
+    const { stufeHandeln } = await import("../../../lib/vernetzung/ausfuehren.js"), { stufeFuer } = await import("../../../lib/vernetzung/stufe.js");
+    if (Number(stufeFuer({ ablauf: "D1.app.ersatzKette", schritt: "s" }, quellen).wirksam) !== 4) return expect.fail("la source du banc ne règle pas le niveau 4");
+    expect(await stufeHandeln({ geste: "t.frist", schluessel: "k" }, quellen, { anlegen })).toEqual({ lief: false, grund: "frist_zu_kurz", stufe: 4 }); expect(anlegen).not.toHaveBeenCalled();
+    n = 3; expect((await stufeHandeln({ geste: "t.frist", schluessel: "k" }, quellen, { anlegen })).lief).toBe(true); expect(anlegen.mock.calls[0][0].p_einspruch_stunden).toBe(3);
+  });
+  const plan = { art: "person", id: "p1", key: "person:p1", tag: "2026-12-22", bis: "2026-12-22", option: { aktionen: [
+    { art: "plan.ersatz", werte: { ...E, ersatz: "Person zwei" } }, { art: "plan.ersatz", werte: { weekTag: E.weekTag, block: 1, tag: 1, pi: 0, ersatzMaId: "p3" } }] } };
+  const T = (offene = [], wirksam = 4) => ({ laden: async () => {}, quellen: () => ({}), gesteVon: () => ({ ausfuehren() {}, rueckgaengig() {} }), gesteDeckel: () => 4, stufeFuer: () => ({ wirksam }), offene: vi.fn(async () => offene), stufeHandeln: vi.fn(async () => ({ lief: true, stufe: 4, auftrag: { status: "einspruch_frist", einspruch_bis: "2026-12-22T10:00:00Z" } })) });
+  const spaet = { an: () => true, weeks: [WOCHE], jetzt: B - 2.5 * h };
+  it("une Schicht trop proche : aucun ordre, tout le plan revient à la personne", async () => {
+    const t = T(), r = await ersatzAnkuendigen(plan, { ...spaet, teile: async () => t });
+    expect(r.grund).toBe("eilt"); expect(r.eilt.length).toBe(1); expect(r.angekuendigt).toEqual([]); expect(t.stufeHandeln).not.toHaveBeenCalled();
+  });
+  it("déjà annoncé à temps : l'annonce reste, sans cloche ni second ordre", async () => {
+    const t = T([{ schluessel: `ersatz:${E.weekTag}:0:1:2:p2`, einspruch_bis: "2026-12-22T11:00:00Z" }]), r = await ersatzAnkuendigen(plan, { ...spaet, teile: async () => t });
+    expect(r.eilt).toEqual([]); expect(r.angekuendigt.length).toBe(2); expect(t.stufeHandeln).toHaveBeenCalledTimes(1);
+  });
+  it("la phrase et la cloche : l'heure, aucun nom, une cloche par Schicht, toujours la même", async () => {
+    const e = ersatzAuftraege(plan, [WOCHE]).slice(0, 1);
+    expect(eiltSatz(e, spaet.jetzt)).toBe("Die Schicht beginnt heute um 14:00 Uhr. Für eine Einspruchsfrist ist es zu spät: Wily setzt hier niemanden allein ein. Bitte jetzt entscheiden.");
+    expect(eiltSatz(e, B + h)).toMatch(/^Die Schicht hat heute um 14:00 Uhr begonnen\. /); expect(eiltSatz([])).toBe("");
+    const [g] = eiltGlocken(e, spaet.jetzt, { lage: true }); expect(g).toMatchObject({ id: `ersatz-eilt:${E.weekTag}:0:1:2`, an: "dispo:einsatzleiter", prioritaet: "kritisch", ziel: { view: "lage" } });
+    expect(eiltGlocken(e, spaet.jetzt, { lage: false })[0].ziel).toEqual({ view: "plan", weekTag: E.weekTag, bi: 0 }); expect(JSON.stringify(g)).not.toMatch(/Person/);
+    const senden = vi.fn(async () => {}); await ersatzEiltMelden(e, { senden }); await ersatzEiltMelden([], { senden }); expect(senden).toHaveBeenCalledTimes(1);
+  });
+  it("la Lage : devant « Bei dir », la plus proche d'abord, seulement au niveau 4 et sans ordre en cours", async () => {
+    const schon = { gelesen: true, plaene: [plan], stand: { weeks: [WOCHE], ...STANDW } };
+    expect(eiltAus(schon, { jetzt: spaet.jetzt }).map((x) => x.eilt.length)).toEqual([1]); expect(eiltAus(schon, { jetzt: B - 40 * h })).toEqual([]); expect(eiltAus(null)).toEqual([]);
+    const l = await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T() }); expect(l.length).toBe(1); expect(l[0].wer).toBe("Person eins"); expect(l[0].satz).toMatch(/heute um 14:00 Uhr/);
+    expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([], 3) })).toEqual([]);
+    expect(await eiltLesen(schon, { jetzt: spaet.jetzt, teile: async () => T([{ schluessel: `ersatz:${E.weekTag}:0:1:2:p2` }]) })).toEqual([]);
+    const html = renderToStaticMarkup(<ErsatzEiltBild liste={l} onPlan={() => {}} />); expect(html).toMatch(/ersatz-eilt-uebernehmen/); expect(renderToStaticMarkup(<ErsatzEiltBild liste={[]} />)).toBe("");
+  });
+  it("aucun poste ouvert à temps : jamais écrit après le début de la Schicht", async () => {
+    const H = hand(), f = await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B + 1 }).catch((x) => x);
+    expect(f.message).toBe(NICHT_GESCHRIEBEN.begonnen); expect(H.handPlan).not.toHaveBeenCalled();
+    expect(await ersatzTun(E, { hand: H, stand: STANDW, woche: WOCHE, jetzt: B - h })).toEqual({ ketteId: "k-77" });
   });
 });

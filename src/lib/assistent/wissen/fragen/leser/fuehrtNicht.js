@@ -1,6 +1,13 @@
 // JOSAN · « Das führt die App nicht » (S1-FRAGEN, 24.12.2026) : koo-f7. Wer nach einer Angabe fragt, für die es kein Feld gibt, bekommt diesen Satz, nie eine Null und nie eine Antwort zu etwas anderem.
 // Jede Zeile ist im Code nachgesehen (kein Feld, keine Tabelle). Kommt das Feld dazu, wird die Zeile gelöscht und die Frage bekommt ihren Leser. PUR.
 import { satz, txt } from "../werkzeug.js";
+import { schalterAn } from "../../../../schalterKarte.js";
+import { kontoProfile } from "../../../../lohnKontoProfile.js";
+
+/** 24.12.2026 (lohn:pfaendung_1224) : la Pfändung existe. Où elle se saisit se dit à la Lohnbuchhaltung ; aux autres, seulement qui les voit. */
+const pfaendungSatz = (x) => (schalterAn("lohn:pfaendung_1224") !== true ? null : kontoProfile(x.drole).includes("lohn")
+  ? satz("Pfändungen stehen im Lohn unter „Abzüge“.", [], { grenze: "Dort trägst du den Betrag vom Steuerbüro ein und siehst, was noch offen ist." })
+  : satz("Pfändungen sieht nur die Lohnbuchhaltung.", [], { grenze: "Dazu sage ich hier nichts." }));
 
 /** Schlüssel → [der Satz, was es stattdessen gibt]. */
 export const FUEHRT_NICHT = Object.freeze({
@@ -34,6 +41,7 @@ export const FUEHRT_NICHT = Object.freeze({
   umsatzperson: ["Umsatz je Mitarbeiter rechnet die App nicht.", "Umsatz gibt es je Baustelle und je Kunde. Frag mich: „Welcher Kunde bringt am meisten Umsatz?“"],
   probezeit: ["Das Ende einer Probezeit führt die App nicht.", "Ich kenne den Tag des Eintritts. Frag mich: „Wer ist neu bei uns?“"],
   vertretung: ["Eine Vertretung für die Zeit einer Abwesenheit führt die App nicht.", "Ersatz für eine Schicht suche ich dir. Frag mich zum Beispiel: „Wer kann morgen für Max Muster einspringen?“"],
+  krankgrund: ["Warum jemand krank ist, sage ich nicht.", "Der Grund einer Krankmeldung gehört nur der Person. Frag mich „Wer fehlt heute?“, dann nenne ich dir die Tage ohne den Grund."],
   krankheit: ["Wie oft eine Person krank war, sage ich nicht.", "Wann jemand fehlt, kann ich dir sagen, ohne den Grund. Die Krankmeldungen stehen unter Abwesenheiten, für alle, die sie dort lesen dürfen."],
   nationalitaet: ["Die Nationalität führt die App nicht.", "In den Stammdaten gibt es dafür kein Feld. Welche Nachweise eingetragen sind, sage ich dir."],
   sprachen: ["Welche Sprachen jemand spricht, führt die App nicht.", "Dafür gibt es in den Stammdaten kein Feld."],
@@ -61,11 +69,14 @@ export const FUEHRT_NICHT = Object.freeze({
   maillauf: ["Eine Liste der verschickten E-Mails führt die App nicht.", "Verschickte Leistungsnachweise sage ich dir."],
   vertragma: ["Deinen Vertrag kann ich dir hier nicht zeigen.", "Frag im Büro danach. Deine Lohnabrechnungen findest du in deinem Bereich."],
   pause: ["Eine feste Uhrzeit für die Pause steht nicht im Plan.", "Beginn und Ende deiner Schicht sage ich dir. Die Pause regelt der Sakra auf der Baustelle."],
+  abfahrt: ["Wann jemand wirklich losgefahren ist, führt die App nicht.", "Die geplante Abfahrt jeder Fahrt sage ich dir. Wer sich vor Ort gemeldet hat, auch."],
+  frueher: ["Ob du früher gehen kannst, entscheidet die Einsatzleitung.", "Schreib ihr im Chat. Wann deine Schicht endet, sage ich dir."],
   wetter: ["Das Wetter lese ich nicht.", "Schau in deine Wetter-App. Baustelle und Uhrzeit sage ich dir."],
   naehe: ["Wer in der Nähe einer Person wohnt, sage ich nicht.", "Private Adressen nenne ich nicht. Passende Mitfahrten schlägt die Seite Fahrgemeinschaft vor."],
 });
 const antwort = (x) => {
   const k = (/^(?:⇢\S+\s+)?([a-z]+)/.exec(txt(x.f.text)) || [])[1], e = Object.hasOwn(FUEHRT_NICHT, k || "") ? FUEHRT_NICHT[k] : null;
+  const pf = k === "pfaendung" ? pfaendungSatz(x) : null; if (pf) return pf;
   return e ? satz(e[0], [], { grenze: e[1] }) : satz("Manches führt die App nicht, zum Beispiel Bankverbindungen oder Pfändungen.", [], { grenze: "Frag nach einer Sache, dann sage ich dir, ob es sie gibt." });
 };
 export const FUEHRT = {

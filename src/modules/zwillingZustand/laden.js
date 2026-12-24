@@ -6,7 +6,7 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
-import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, abgleichUngelesen, leseMarke, meldungLaeuft, meldungNachholen } from "./zustand.js"; import { aufLeseWiederDa, leseBremseAn } from "../../data/leseBremse.js";
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, abgleichUngelesen, leseMarke, meldungLaeuft, meldungNachholen, zustandStand } from "./zustand.js"; import { aufLeseWiederDa, leseBremseAn } from "../../data/leseBremse.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
 import { vorbereitenPlanen } from "../planspielFassung/vorbereiten/anstoss.js";
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { ersteDateiBeginnt, ersteDateiGefallen, ersteDateiGelesen } from "./ersteDatei1224.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
@@ -59,6 +59,19 @@ export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
   }, { liestNach: true });
 }
 
+/** 24.12 : le serveur n'a rien ajouté, rien fermé, et la file lue montre déjà ces constats mot pour mot : la relire n'apprendrait rien. À chaque ouverture, les
+ *  assistants redisent les constats de la veille ; chaque fois la file (et derrière elle « Mein Zwilling ») se relisait en entier. Au moindre doute : relire. */
+const HAELT_ER = new Set(["ic", "text", "ursache", "baustelle", "sid", "tag", "wochentag", "beginn", "ziel", "anker", "anzahl", "objekte", "person", "stand", "rolle", "typ", "modul", "funktion", "name", "nr", "vertretung", "stunden", "geschaetzt"]);   // la liste de zwilling_daten_filtern (20261213120000) : le reste n'est jamais dans la file
+export function schonInDerDatei(fakten, r, stand = zustandStand()) {
+  if (!r || r.neu !== 0 || r.geschlossen !== 0 || !stand || !Array.isArray(stand.roh)) return false;
+  const da = new Map(stand.roh.map((f) => [f.id, f])), tag = (x) => (x ? String(x).slice(0, 10) : null), meine = [...(stand.ich || []), ...(stand.vertreten || [])];
+  return fakten.every((k) => {
+    const f = da.get(`assistent:${k.id}`), d = (f && f.daten) || {};
+    if (!f) return meine.length > 0 && k.inhaber.length > 0 && !k.inhaber.some((p) => meine.includes(p));   // pour d'autres profils : le serveur ne me le montre pas, relu ou non
+    return f.titel === k.titel && tag(f.frist) === tag(k.frist) && f.schwere === k.schwere && Object.entries(k.daten || {}).every(([n, w]) => !HAELT_ER.has(n) || JSON.stringify(d[n] ?? null) === JSON.stringify(w ?? null));
+  });
+}
+
 /** Un assistant publie ses constats : [{ id, titel, frist?, schwere?, objekt_art?, objekt_ref?, regel?, inhaber?, daten? }].
  *  `name` = l'assistant (ex. ln_pruefscore). Jamais de montant : seuls les champs d'affichage passent (le serveur filtre). */
 export async function assistentMelden(name, konstate, { rpc = echtesRpc, an = zustandAn } = {}) {
@@ -69,7 +82,7 @@ export async function assistentMelden(name, konstate, { rpc = echtesRpc, an = zu
     schwere: k.schwere || "info", inhaber: Array.isArray(k.inhaber) ? k.inhaber : [], daten: k.daten || {},
     ...(GESCHUETZT.includes(k.regel) ? {} : { katalog_id: k.katalog_id || null }),
   }));
-  try { const r = await rpc("zwilling_fakten_melden", { p_quelle: "assistent", p_herkunft: [name], p_fakten: fakten }); if (rpc === echtesRpc) nachlesenFallsStill(); return r; } catch (e) { return fehler(e); }
+  try { const r = await rpc("zwilling_fakten_melden", { p_quelle: "assistent", p_herkunft: [name], p_fakten: fakten }); if (rpc === echtesRpc && !schonInDerDatei(fakten, r)) nachlesenFallsStill(); return r; } catch (e) { return fehler(e); }
 }
 
 /** Un événement du ch. 13 (krankmeldung, planaenderung, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf,

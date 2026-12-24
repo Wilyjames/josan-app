@@ -32,7 +32,7 @@ import { pilotUebersicht, wirtschaftsAlarme, ursachenAusVergleich, simulation,
 } from "../wirtschaft.js"; import { entscheidungFristPflichtAn } from "../wirtschaft.js";   /* ST-02 */ import { lohnPforteMarkiert } from "../firmenkosten.js";   // P038-1 : la porte de la paie marque ses Schichten
 // 03.09.2026 · K-1677 — le mot du régime vient du DOMICILE UNIQUE (logic.js),
 // pas d'une troisième copie recopiée d'un écran voisin.
-import { defizitAnalyse, periodenKey, periodenTitel, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT, periodenFenster } from "../logic.js"; import { anschlussRentab, zeileWieRentab, lohnAblageHinweis } from "../wirtschaftGleich1224.js";
+import { defizitAnalyse, periodenKey, periodenTitel, kraftstoffModusInfo, KRAFTSTOFF_MODUS_WORT, periodenFenster } from "../logic.js"; import { ZahlTuer } from "./ZahlAuf.jsx"; import { zahlZeigen } from "../zahlAuf1224.js"; import { SUMME, zahlOeffnetAn } from "../zahlTeile1224.js"; import { anschlussRentab, zeileWieRentab, lohnAblageHinweis } from "../wirtschaftGleich1224.js";
 import { notificationsRepository } from "../../notifications/repository.js"; import { alarmGlockenVormerken, alarmGlockenGeste, alarmLotWennGelesen } from "../alarmGlocken.js"; import { BEREICH_WORT, wortAus, entscheidungenLeerWort } from "../kostenKategorien.js"; import { erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, wirtschaftRegelnAusForm } from "../wirtschaft.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -436,8 +436,8 @@ export default function WirtschaftCockpit({ ctx }) { const pilotMarke = useWurze
             {/* E1 (24.12.2026) : der Anschluss an die Rentabilität, unter der Tabelle, außerhalb ihres Rollrahmens (am Telefon schnitt der Rahmen die letzte Zeile ab). */}
             {(() => { const a = anschlussRentab(res, pilot.rows); if (!a) return null; return (
               <p className="hint" role="note" data-anker="wirtschaft.cockpit.anschluss" style={{ margin: "var(--sp-2) 0 0" }}>
-                {tt("Baustellen zusammen")}: {tt("Kosten")} <b className="tnum">{euro(a.baustellen.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.baustellen.gewinn)}</b>.
-                {a.firma.betrag > 0 ? <>{" "}{tt("Dazu ohne Baustelle")}: <b className="tnum">{euro(a.firma.betrag)}</b>. {tt("Summe wie in der Rentabilität")}: {tt("Kosten")} <b className="tnum">{euro(a.firma.kosten)}</b>, {tt("Ergebnis mit Plan")} <b className="tnum">{euro(a.firma.gewinn)}</b>.</> : <>{" "}{tt("Das ist die Summe der Rentabilität.")}</>}
+                {tt("Baustellen zusammen")}: {tt("Kosten")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "kosten")}>{euro(a.baustellen.kosten)}</ZahlTuer></b>, {tt("Ergebnis mit Plan")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "gewinn")}>{euro(a.baustellen.gewinn)}</ZahlTuer></b>.
+                {a.firma.betrag > 0 ? <>{" "}{tt("Dazu ohne Baustelle")}: <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "kosten")}>{euro(a.firma.betrag)}</ZahlTuer></b>. {tt("Summe wie in der Rentabilität")}: {tt("Kosten")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "kosten")}>{euro(a.firma.kosten)}</ZahlTuer></b>, {tt("Ergebnis mit Plan")} <b className="tnum"><ZahlTuer an={zahlOeffnetAn()} tat={() => zahlZeigen(SUMME, "gewinn")}>{euro(a.firma.gewinn)}</ZahlTuer></b>.</> : <>{" "}{tt("Das ist die Summe der Rentabilität.")}</>}
                 {a.verwaltung > 0 ? <>{" "}{tt("Verwaltungspauschale, nur hier gerechnet")}: <b className="tnum">{euro(a.verwaltung)}</b>.</> : null}
                 {lohnAblageHinweis(rentab, berlinZeit) ? <span data-anker="wirtschaft.cockpit.lohn-ablage" style={{ display: "block" }}>ℹ {lohnAblageHinweis(rentab, berlinZeit)}</span> : null}
               </p>); })()}

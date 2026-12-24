@@ -69,6 +69,8 @@ function lohnZeile(profil, x) {
   const was = lohnSatz(x); if (was) return { was, unter: "Sonst verschiebt sich der Abschluss des Monats. Aus dem Prüfassistenten.", geste: "Punkte ansehen", ziel, eigen, punkte: x.punkte };
   return profil === "lohn" ? { was: `${monatWort(x.monat)}: ${x.geschlossen ? "Der Monat ist abgeschlossen" : "Nichts verhindert den Abschluss"}`, unter: "Aus dem Prüfassistenten.", geste: "Lohn öffnen", ziel, eigen, punkte: 0 } : null;
 }
+/** 24.12 : le calme après une relecture de la file avant de relire les ordres. */
+const GLEICH_DANACH_MS = 400;
 /** Une file plus vieille que cela dit son heure. */
 const ALT_MS = 6 * 60 * 1000;
 const GRUND = { nicht_offen: "Dieser Bildschirm ist für dein Profil nicht offen.", schon_da: "Du bist schon auf diesem Bildschirm." };
@@ -134,7 +136,7 @@ function useAuftraege(profil, porten, gelesenAm) {
   })), [porten]);
   useEffect(() => { da.current = true; Promise.resolve().then(() => { if (da.current) lesen(); }); return () => { da.current = false; }; }, [lesen]);
   // la coque relit la file au signal du serveur (canal « zwilling ») et toutes les 2 minutes : les ordres suivent, sans deuxième abonnement
-  useEffect(() => { const alt = vorher.current; vorher.current = gelesenAm; if (alt && gelesenAm && alt !== gelesenAm) lesen(); }, [gelesenAm, lesen]);
+  useEffect(() => { const alt = vorher.current; vorher.current = gelesenAm; if (!alt || !gelesenAm || alt === gelesenAm) return undefined; const t = setTimeout(() => { if (da.current) lesen(); }, GLEICH_DANACH_MS); return () => clearTimeout(t); }, [gelesenAm, lesen]);   // deux relectures de la file coup sur coup (deux publications au démarrage) : les ordres se relisent une fois, derrière la dernière
   const heute = berlinJetzt(porten.jetzt()).tag, leitung = !!(auf && auf.ich && auf.ich.leitung);
   const vorschlaege = useMemo(() => (!auf ? undefined : auf.server ? gruppenAusServer(ohneUnklare(auf), gesteVon, { profil, leitung, zustaendig: auf.zustaendig }) : auftraegeGruppieren(auf.auftraege, gesteVon)), [auf, profil, leitung]);
   const getan = useMemo(() => {

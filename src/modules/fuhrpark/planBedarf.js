@@ -22,6 +22,7 @@
 import { rueckholungOffen } from "./austrittRueckholung1223.js"; import { clean, gleicherName } from "../../lib/format.js";
 import { allEinsaetzeGemerkt as allEinsaetze } from "../../lib/woche.js";   // 23.12 : la semaine inchangée ne se redéplie plus (le calcul partait à chaque changement de semaine)
 import { dayDate, isoDay, isoWeek, revDate } from "../../lib/dates.js";
+import { ohneTuevDatumAn, OHNE_TUEV_DATUM_TEXT } from "../v2/ressourcen/ohneTuevDatum1224.js";
 import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, fahrzeugNutzungssperre, fuehrerscheinSperreFuerZeitraum, tuevInfo, fuehrerscheinStatus, fahrtenJeFahrzeug } from "./logic.js";
 import { fahrzeugEmpfehlung } from "./effizienz.js";
 import { sitzplaetze } from "../fahrgemeinschaft/logic.js";
@@ -120,7 +121,7 @@ export function fahrzeugVorschlaege({ bedarf, fahrzeuge = [], zuordnungen = [], 
   if (!bedarf) return [];
   const bisTag = new Date(`${bedarf.bis}T12:00:00`);
   const liste = fahrzeugEmpfehlung(fahrzeuge, { personen: bedarf.plaetzeNoetig || 1 }, {
-    sperreFn: (f) => (gesperrt(f) ? "gesperrt" : fahrzeugNutzungssperre(f, bisTag)),
+    sperreFn: (f) => (gesperrt(f) ? "gesperrt" : fahrzeugNutzungssperre(f, bisTag) || (ohneTuevDatumAn() && !clean(f.tuevBis) && !(bedarf.maId && f.mitarbeiterId === bedarf.maId) ? OHNE_TUEV_DATUM_TEXT : null)),   // fix:fahrzeug_ohne_tuev_datum_1224
     sitzeFn: plaetzeFuerTeam,
     frei: (f) => fahrzeugFrei({ fahrzeug: f, zuordnungen, von: bedarf.von, bis: bedarf.bis, maId: bedarf.maId }),
   });

@@ -6,7 +6,7 @@
 //  RIEN N'EST DEVINÉ : chaque mot doit être connu dans UNE langue (une idée ou un mot de remplissage). Un seul mot inconnu, un « ne … pas »,
 //  le nom d'un collègue : null, et la phrase suit le chemin d'hier. Un ordre ouvre seulement sa carte, qui attend le « Ja ».
 // ============================================================
-import { falten } from "./handelnSprachen.js"; import { MEHR } from "./maStimmeWorte1224.js"; import { TAG } from "./maStimmeTag1224.js";
+import { falten } from "./handelnSprachen.js"; import { MEHR } from "./maStimmeWorte1224.js"; import { TAG } from "./maStimmeTag1224.js"; import { verstehen, bestes, meinst, NICHTS } from "./maVerstehen1224.js";
 
 /** Idée → mots, écrits pliés (sans accent). « * » : la suite du mot est libre. Les groupes de mots passent avant les mots seuls. */
 const LEX = Object.freeze({
@@ -183,6 +183,8 @@ const MODAL = /\b(?:muss|mussen|soll|kann|darf|mochte|will|werde|wurde|hab|habe|
 export function brichtDeutsch(roh) {
   const t = flach(roh); return /^(?:wann|wo|wen|mit wem|bis wann|wie lange|was|was fur \S+|welche\S* \S+|wie viele?\S*(?: \S+)?|wieviel\S*(?: \S+)?) (?:ich|wir|mein\S*)\b/u.test(t) || /\bwer (?:arbeiten|fahren)\b|\bdu \S+en\b|\bvon baustelle\b|\bzu mein\b|^buro frag/u.test(t) || / und was noch$/u.test(t) || /\b(?:arbeiten|mitnehmen|anziehen|kommen|fahren|schlafen|machen|anfangen) (?:heute|morgen)$|\bholt mich ab (?:heute|morgen)$|^(?:ich|wir) (?:jetzt )?fertig\b|^mein \S+ (?:\S+ )?(?:noch )?fehlen$/u.test(t) || (/ bitte$/u.test(t) && !MODAL.test(t) && !/^(?:sag|frag|meld|bestatig|zeig|schick|gib)/u.test(t)) || (/\b(?:ich|wir|i) (?:\S+ ){0,3}?(?:arbeiten|arbeit|kommen|fahren|schlafen|bestatigen|brauchen|wollen|haben|anrufen|machen|anfangen|gehen|schicken)\b/u.test(t) && !MODAL.test(t.split(/\b(?:ich|wir|i)\b/u)[0]) && !/\b(?:ich|wir) (?:muss|mussen|soll|kann|darf|mochte|will|werde|hab|habe|bin|sind)\b/u.test(t) && !/^wir\b/u.test(t));
 }
+/** Ein Satz, den die App schon versteht, bleibt ihr Satz, wenn er Deutsch ist. */
+const ideenVielDeutsch = (roh) => { const b = bestes(roh); return !b || b.l === "de"; };
 const FREMD = ["fr", "en", "tr", "pl", "ro"];
 /** MA-3 (24.12) : les annonces de la journée, la phrase ENTIÈRE seulement (un mot de plus : l'autre chemin). La carte et son « Ja » suivent. */
 const GANZ = new Map(Object.entries({
@@ -192,8 +194,11 @@ const GANZ = new Map(Object.entries({
 }).flatMap(([satz, l]) => l.split("|").map((x) => [x, satz])));
 const JETZT = /(?:^(?:ok|okay|bonjour|hello|hi|merhaba|czesc|salut|buna)\s+)|(?:\s+(?:maintenant|now|simdi|teraz|juz|acum|deja|already|jetzt))$/gu;
 /** Une phrase du Mitarbeiter → la phrase allemande que Wily connaît, ou null. `kennt` : l'app comprend déjà la phrase telle quelle (l'allemand seulement). */
-export function maStimme(roh, { kennt = () => false } = {}) {
+/** Was jemand MELDET, geht vor der Frage, die dieselben Worte trägt : « heute Bauch schlecht, bleibe im Bett » fragt nicht nach dem Hotel. */
+const MELDUNG = /^(?:Ich bin krank|Es gab einen Unfall|Es ist nichts|Das (?:Gerät|Auto) ist|Ich komme .*später|Ich habe .*gearbeitet|Trag |Ich brauche einen Vorschuss von|Uns fehlt|Arbeiten wir bei Regen|Wie viel Nachtzuschlag)/u;
+export { meinst };
+export function maStimme(roh, { kennt = () => false, befehl = kennt } = {}) {
   const ganz = GANZ.get(flach(roh).replace(JETZT, "").trim()); if (ganz && !/\?\s*$/u.test(String(roh))) return ganz;
   const de = ideen(roh, "de"); if (de) { const s = brichtDeutsch(roh) || de.da.has("ABEND") || de.da.has("ZUSAGE") || (de.da.has("ENDE") && de.da.has("WANN") && !/^wann (?:hab|habe|mach|mache) ich\b/u.test(flach(roh))) || ["NIMM", "ADRESSE", "ORT", "UNTERWEGS"].some((k) => de.da.has(k)) || (de.da.has("KRANK") && de.da.has("NKOMM")) || (de.da.has("SCHICHT") && de.da.has("KOMM") && de.da.has("OK")) || (de.da.has("JA") && /^(?:ich|mach)\b/u.test(flach(roh))) || !kennt(roh) ? satzAus(de) || spaet(roh, "de") : null; if (s || kennt(roh)) return s && flach(s) !== flach(roh) ? s : null; }
-  for (const l of FREMD) { const x = ideen(roh, l), s = (x && satzAus(x)) || spaet(roh, l); if (s) return s; } return null;
+  for (const l of FREMD) { const x = ideen(roh, l), s = (x && satzAus(x)) || spaet(roh, l); if (s) return s; } const v = verstehen(roh); return !(kennt(roh) && ideenVielDeutsch(roh)) || brichtDeutsch(roh) || (v && !befehl(roh) && MELDUNG.test(v)) || (v === NICHTS && ["UNFALL", "SPAET"].some((k) => bestes(roh).da.has(k))) ? v : null;
 }

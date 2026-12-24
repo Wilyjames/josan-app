@@ -1,8 +1,8 @@
 /* 24.12.2026 · CSS-BUERO (ordre du Chef, 17:33 : seulement des écrans premium, clé allumée).
    Anträge au bureau : la ligne d'une demande garde sa largeur, ses boutons restent à droite, et ce que le geste provoque passe dessous, sur toute la largeur.
-   Avant, la suite prenait la place du nom : une colonne de 136 px sur 560 de haut, et l'aperçu écrasé à 2 px. La liste est entière, sans boîte qui défile. */
+   Avant, la suite prenait la place du nom : une colonne de 136 px sur 560 de haut, et l'aperçu écrasé à 2 px. La boîte qui défile reste celle du 22.12. */
 @media screen and (min-width: 641px) {
-  .rf-komm-antr.rf-komm-antr .sec-b:has(> .antrag-row) { max-height: none; padding-block: 4px 12px; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .rf-komm-antr.rf-komm-antr .sec-b:has(> .antrag-row) { padding-block: 4px 12px; }
   .rf-komm-antr.rf-komm-antr .antrag-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto auto auto auto; align-items: start; gap: 12px 0; padding: 16px 0; }
   .rf-komm-antr.rf-komm-antr .antrag-row > .antrag-ic { grid-row: 1; }
   .rf-komm-antr.rf-komm-antr .antrag-row > .antrag-body { grid-column: 2; grid-row: 1; padding-inline: 12px 8px; min-width: 0; }

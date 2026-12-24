@@ -41,6 +41,10 @@ function rendern(karte) {
   catch (e) { return `FEHLER ${(e && e.message) || e}`; }
 }
 
+// 24.12. (MA-TELEFON) : une règle CSS du Terrain, voulue, vraie sans clé (Stand et Herkunft en texte calme). Elle est retirée telle quelle ; le reste est toujours à l'octet.
+const TERRAIN_STIL = fs.readFileSync(path.join(__dirname, "../terrain/stil.js"), "utf8").split("\n"), RUHIG = TERRAIN_STIL.findIndex((z) => z.startsWith("/* 24.12. (MA-TELEFON) : Stand und Herkunft"));
+const ohneMaTelefon = (html) => html.replace(`${TERRAIN_STIL[RUHIG]}\n${TERRAIN_STIL[RUHIG + 1]}\n`, "");
+
 describe("fix:wochenplan_v2_unten_1220", () => {
   if (process.env.WP_REFERENZ === "1") {
     const ref = {};
@@ -57,7 +61,7 @@ describe("fix:wochenplan_v2_unten_1220", () => {
     it(`① AUS = octet · carte ${kn} · clé ${wn}`, () => {
       const html = rendern(w === undefined ? { ...karte } : { ...karte, [SCHALTER]: w });
       expect(html.startsWith("FEHLER"), html.slice(0, 200)).toBe(false);
-      expect(sha(html)).toBe(REFS.ref[kn]);
+      expect(sha(ohneMaTelefon(html))).toBe(REFS.ref[kn]);
     });
   }
   for (const [kn, karte] of Object.entries(KARTEN)) {

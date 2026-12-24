@@ -91,7 +91,10 @@ function tagIso(zeit, welt, jetzt) {
     const f = (y) => `${y}-${p(z.datum.monat)}-${p(z.datum.tag)}`;
     return z.datum.jahr ? f(z.datum.jahr) : f(j) >= heute ? f(j) : f(j + 1);
   }
-  if (Number.isInteger(z.wochentag)) { const w = wocheFinden(welt, z, jetzt); return w ? isoDay(dayDate(w.monday, z.wochentag)) : null; }
+  if (Number.isInteger(z.wochentag)) {
+    const w = wocheFinden(welt, z, jetzt); if (!w) return null; const iso = isoDay(dayDate(w.monday, z.wochentag));   // examen de Z0 : « am Mittwoch », dit un jeudi, vise le mercredi qui vient, jamais celui qui est passé
+    if (iso >= berlinTag(jetzt) || z.kw != null || z.naechsteWoche) return iso; const d = wocheFinden(welt, { ...z, naechsteWoche: true }, jetzt); return d ? isoDay(dayDate(d.monday, z.wochentag)) : null;
+  }
   return null;
 }
 

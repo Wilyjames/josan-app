@@ -298,7 +298,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/erfahrung/repository.js:167"
+      "clefQuelle": "src/lib/erfahrung/repository.js:171"
      },
      {
       "was": "état final",
@@ -335,7 +335,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:167"
+      "clefQuelle": "src/lib/erfahrung/repository.js:171"
      },
      "endzustand": "state:lehren porte les deux leçons, celle du premier onglet et celle du second : la porte relit la liste fraîche à la reprise et y ajoute sa leçon, rien n'est perdu"
     }
@@ -826,7 +826,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Lehre ist schon geschlossen.",
-      "quelle": "src/lib/erfahrung/lehren.js:101"
+      "quelle": "src/lib/erfahrung/lehren.js:102"
      },
      "gelesen": "un seul événement geschlossen, une seule ligne lehre_geschlossen et une seule cloche (id stable avec le rang)"
     },
@@ -1003,13 +1003,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Lehre ist schon geschlossen.",
-    "quelle": "src/lib/erfahrung/lehren.js:101",
+    "quelle": "src/lib/erfahrung/lehren.js:102",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/erfahrung/repository.js:199"
+      "clefQuelle": "src/lib/erfahrung/repository.js:204"
      },
      {
       "was": "état final",
@@ -1043,12 +1043,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lehre ist schon geschlossen.",
-     "quelle": "src/lib/erfahrung/lehren.js:101",
+     "quelle": "src/lib/erfahrung/lehren.js:102",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:199"
+      "clefQuelle": "src/lib/erfahrung/repository.js:204"
      },
      "endzustand": "la leçon porte un seul événement geschlossen, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà close et refuse"
     }
@@ -4204,7 +4204,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
-      "quelle": "src/lib/erfahrung/lehren.js:102"
+      "quelle": "src/lib/erfahrung/lehren.js:103"
      },
      "gelesen": "un seul événement wiedergeoeffnet, une seule ligne lehre_wiedergeoeffnet et une seule cloche (id stable avec le rang)"
     },
@@ -4392,13 +4392,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
-    "quelle": "src/lib/erfahrung/lehren.js:102",
+    "quelle": "src/lib/erfahrung/lehren.js:103",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:lehren",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/lib/erfahrung/repository.js:229"
+      "clefQuelle": "src/lib/erfahrung/repository.js:235"
      },
      {
       "was": "état final",
@@ -4432,12 +4432,12 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Lehre ist nicht geschlossen — es gibt nichts wieder zu öffnen.",
-     "quelle": "src/lib/erfahrung/lehren.js:102",
+     "quelle": "src/lib/erfahrung/lehren.js:103",
      "kollision": {
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:lehren",
-      "clefQuelle": "src/lib/erfahrung/repository.js:229"
+      "clefQuelle": "src/lib/erfahrung/repository.js:235"
      },
      "endzustand": "la leçon porte un seul événement wiedergeoeffnet, celui du premier onglet ; la seconde écriture, rejouée sur l'état frais, voit la leçon déjà active et refuse"
     }

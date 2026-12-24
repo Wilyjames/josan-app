@@ -186,9 +186,17 @@ export function falteAnmelden(f) {
   return () => { register.delete(f); };
 }
 
+let letzterAnker = null;
+/** Z0 24.12 : l'ancre demandée il y a moins d'une minute, pour une page qui se lit encore quand le saut passe. Une fois ; seulement les ancres de cette page (`vor`). */
+export function ankerErwartet(vor, jetzt = Date.now()) {
+  const l = letzterAnker; if (!l || !vor || !l.a.startsWith(vor)) return null;
+  letzterAnker = null; return jetzt - l.ms >= 0 && jetzt - l.ms < 60000 ? l.a : null;
+}
+
 /** Ouvre chaque bloc replié qui contient l'ancre ; rend le nombre de blocs ouverts. Jamais d'exception. */
 export function faltenOeffnenFuer(anker) {
   const a = String(anker || "").trim();
+  if (a) letzterAnker = { a, ms: Date.now() };
   if (!a || !register.size) return 0;
   let n = 0;
   for (const f of [...register]) {

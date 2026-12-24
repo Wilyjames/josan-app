@@ -58,7 +58,7 @@ const VORRANG = 3000;   // l'objet lui-même peut arriver après les autres lign
 export function stelleVon(doc, such) {
   const q = (x) => `"${String(x).replace(/["\\]/g, "\\$&")}"`;   // Urlaub und Krankmeldung (App.jsx) tragen ihre Nummer in data-id
   for (const k of such) for (const el of doc.querySelectorAll([`[data-such-key=${q(k)}]`, `[data-anker=${q(k)}]`, ...(/^antrag:/.test(k) ? [`.antrag-row[data-id=${q(k.slice(7))}]`] : [])].join(","))) {
-    const zu = zuSehen(el) ? [] : zugeklappt(el); if (!zu.length && !zuSehen(el)) continue;
+    const da = zuSehen(el) || (!!el.matches && el.matches("input, textarea") && el.getClientRects().length > 0), zu = da ? [] : zugeklappt(el); if (!zu.length && !da) continue;   // ein Feld im geöffneten Kasten : am Telefon liegt er über der Seite
     for (const d of zu) d.open = true; return el.closest("[data-such-key], .antrag-row") || el;
   }
   return null;
@@ -103,7 +103,7 @@ export function zeigen(mote, { fenster = globalThis.window, anker = false, stell
     if (!neu && sonst.length && t - t0 >= VORRANG) { neu = stelleVon(doc, sonst); if (neu) rang = mote.length; }
     if (!neu) return;
     const r = neu.getBoundingClientRect(), h = fenster.innerHeight; if (neu === el && r.top >= 0 && r.top < h * .8) return;
-    if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); } el = neu;
+    if (neu !== el) { seit = t; neu.setAttribute("data-suchziel", "an"); fenster.setTimeout(() => neu.removeAttribute("data-suchziel"), 2600); if (rang === -1 && neu.matches && neu.matches("input, textarea")) try { neu.focus({ preventScroll: true }); } catch { /* gesperrt */ } } el = neu;   // die Sache ist ein Feld : der Cursor steht darin
     // plus haute que son cadre (une liste qui défile dans sa carte) : par le haut, le nom d'abord, avec un peu d'air
     const hoch = r.height > Math.min(h, rahmenHoehe(neu)) * .8; if (hoch && !parseFloat(fenster.getComputedStyle(neu).scrollMarginTop)) { neu.style.scrollMarginTop = "1rem"; fenster.setTimeout(() => { neu.style.scrollMarginTop = ""; }, 2600); }
     neu.scrollIntoView({ block: hoch ? "start" : "center", behavior: "instant" });
