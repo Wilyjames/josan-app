@@ -62,7 +62,17 @@ const STUNDEN = window.STUNDEN = (() => {
   const abJetzt = w => { const z = R.ziel('woche'); return z && z.gelesen ? rechne(z, []).off : offenPlan(w); };
   /* „Jede Baustelle der Woche“: offen ist hier dasselbe wie oben im Streifen, je Baustelle. Fehlt nur das Fahrzeug, ist die Baustelle auch offen, nie „geht“. T fehlt (das Ziel rechnet noch): nur, was der Wochenplan führt, und kein „geht“. */
   const jeBau = (T, bau) => { const m = new Map(); if (T) for (const q of T.l) { const e = m.get(q.bn) || { off: 0, fz: 0 }; e.off += q.off; if (q.art === 'fahrzeug') e.fz += q.off; m.set(q.bn, e); } return bau.map(b => ({ ...b, plan: b.off, off: T ? (m.get(b.bn) || { off: 0 }).off : b.off, fz: (m.get(b.bn) || { fz: 0 }).fz, da: !!T })).sort((a, b) => b.off - a.off || (a.bn < b.bn ? -1 : 1)); };
-  return { gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, tat, plan, abJetzt, offenPlan, herkunft, genommen, hm };
+  /* Schichten ohne Person UND ohne Funktion: Der Rechenkern kennt keinen Platz, den er besetzen könnte, und zählt für sie 0 Stunden. Ohne diese Liste hieß es „nichts offen“, während niemand hinfährt (24.12.2026).
+     Dieselbe Regel und dieselben Worte wie im Wochenplan der App (lib/planung/wochenVorschlag.js, schichtenOhneFunktion). Stornierte stehen nicht in der Welt des Rechenkerns. ziel = ein Ziel mit seinen Schichten (ids) ; ohne: die ganze Woche. */
+  function ohneFn(ziel) {
+    const W = ZUSATZ.kern.welt || {}, da = new Set(L((W.personal || {}).zuteilungen).map(q => q.engagementId)), ids = ziel && ziel.id !== 'woche' && ziel.ids ? new Set(ziel.ids) : null, eo = ZUSATZ.kern.eo || {};
+    const l = L(W.engagements).filter(e => String(e.engagementId).startsWith(ZUSATZ.kern.wk + '|') && !L(e.posten).length && !da.has(e.engagementId) && e.segment && e.segment.bis > JZ() && (!ids || ids.has(e.engagementId))).sort((a, b) => a.segment.von - b.segment.von)
+      .map(e => ({ id: e.engagementId, bn: e.baustelle, d: eo[e.engagementId] == null ? -1 : eo[e.engagementId], von: e.segment.von, bis: e.segment.bis, min: RECHNER.arbeitAb(e.segment.von, e.segment.bis, e.segment.von) }));
+    const n = l.length, sch = n === 1 ? '1 Schicht' : n + ' Schichten'; return { n, l, min: l.reduce((a, q) => a + q.min, 0), was: n ? sch + ' ohne Person und ohne Funktion' : '', satz: n ? `Nicht mitgerechnet: ${sch} ohne Person und ohne Funktion.` : '' };
+  }
+  /* unter dem Satz einer Ansicht: was fehlt, wo zuerst, und was zu tun ist */
+  const ohneFnT = ziel => { const q = ohneFn(ziel), e = q.l[0]; return e ? ` <span class="hinw" data-ohnefn="${q.n}">${ico('warn')}<span><b>${q.satz}</b> ${q.n > 1 ? 'Zuerst ' : ''}„${e.bn || 'Baustelle ohne Namen'}“, ${zeitW(e.von, e.bis)}. Erst die Funktion eintragen, dann rechnet der Zwilling sie mit. Dran: Einsatzleitung.${e.d >= 0 ? ` <button class="mini" data-ziel="${e.d}">Schicht ansehen${ico('next')}</button>` : ''}</span></span>` : ''; };
+  return { ohneFn, ohneFnT, gefahr, danachT, jeBau, rechne, streifen, liste, volet, restT, vorbei, tat, plan, abJetzt, offenPlan, herkunft, genommen, hm };
 })();
 /* für die Abnahme (abnahme/test-20-kosten.mjs): Hilfen, die sonst nicht sichtbar sind */
 Object.assign(window, { A5K: { rat, puffer: FPUFFER, ziele: ZIELE } });
