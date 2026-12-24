@@ -25,12 +25,13 @@ import { koordinationRepository } from "../../koordination/repository.js";
 import { lnRepository } from "../../ln/repository.js";
 import { lnDeckungAus, vorschlaegeAus } from "../../kennzahlenSchirm/quellen1221.jsx";
 import { nichtkonformitaetenRepository as REGISTER, NK_QK } from "../../../lib/audit/nichtkonformitaeten.js";
-import { kennzahlZeile, parcoursKennzahlen, qmZeitraum } from "../parcours.js";
+import { auditMappeRepository, AUDIT_MAPPE_KEY } from "../../../data/repositories/auditMappe.js";
+import { kennzahlZeile, paketLaeufeAus, parcoursKennzahlen, qmZeitraum } from "../parcours.js";
 
 /** Nur, was gelesen ist, und nur der Zeitraum der Karte : der Tag der Schicht, der Tag der Entscheidung. */
-export function kennzahlenMehr({ ln = null, vorschlaege = null, zeitraum = null } = {}) {
+export function kennzahlenMehr({ ln = null, vorschlaege = null, mappen = null, zeitraum = null } = {}) {
   const drin = (t) => { const d = String(t || "").slice(0, 10); return !zeitraum || (d >= (zeitraum.von || "") && d <= (zeitraum.bis || "9999")); };
-  return { ...(Array.isArray(ln) ? { lnDeckung: ln.filter((x) => drin(x.festgestelltAm)) } : {}), ...(Array.isArray(vorschlaege) ? { vorschlaege: vorschlaege.filter((x) => !x.zeit || drin(berlinTag(x.zeit))) } : {}) };
+  return { ...(Array.isArray(ln) ? { lnDeckung: ln.filter((x) => drin(x.festgestelltAm)) } : {}), ...(Array.isArray(vorschlaege) ? { vorschlaege: vorschlaege.filter((x) => !x.zeit || drin(berlinTag(x.zeit))) } : {}), ...(Array.isArray(mappen) ? { paketLaeufe: paketLaeufeAus(mappen, zeitraum) } : {}) };
 }
 
 /** Les mesures du moteur. `bericht` : la sortie de `auditKennzahlen`. */
@@ -70,7 +71,8 @@ export default function AuditKennzahlenKarte({ jetzt = null }) {
   // N6 24.12 : Leistungsnachweise und vertagte oder abgelehnte Vorschläge stehen in der App ; die Karte holt sie selbst, zweimal wenn nötig.
   const qLn = useQuery({ queryKey: ["ln", "qm-kennzahlen"], staleTime: 60000, queryFn: () => selbstLesen(async () => { const x = await lnRepository.list(); return leseFehlerFuer("state:ln") ? null : lnDeckungAus(x); }) });
   const qKo = useQuery({ queryKey: ["koordination", "qm-kennzahlen"], staleTime: 60000, queryFn: () => selbstLesen(async () => vorschlaegeAus(await koordinationRepository.uebersicht({ drole: "qm", akteur: null }))) });
-  const mehr = useMemo(() => kennzahlenMehr({ ln: qLn.data && qLn.data.wert, vorschlaege: qKo.data && qKo.data.wert, zeitraum }), [qLn.data, qKo.data, zeitraum]);
+  const qMa = useQuery({ queryKey: ["audit", "qm-kennzahlen-mappen"], staleTime: 60000, queryFn: () => selbstLesen(async () => { const x = await auditMappeRepository.liste(); return leseFehlerFuer(AUDIT_MAPPE_KEY) ? null : x; }) });
+  const mehr = useMemo(() => kennzahlenMehr({ mappen: qMa.data && qMa.data.wert, ln: qLn.data && qLn.data.wert, vorschlaege: qKo.data && qKo.data.wert, zeitraum }), [qLn.data, qKo.data, qMa.data, zeitraum]);
   const bericht = useMemo(() => parcoursKennzahlen({ nks, zeitraum, jetzt, mehr, ziel: { art: "qm", id: "qm-uebersicht", bezeichnung: "QM-Übersicht" } }),
     [nks, zeitraum, jetzt, mehr]);
   return (
@@ -81,7 +83,7 @@ export default function AuditKennzahlenKarte({ jetzt = null }) {
       {frage.data === undefined && !frage.isError
         ? <p className="qmu-leer" data-anker="qm.kennzahlen.laedt">{tt("Wird geladen …")}</p>
         : null}
-      <KennzahlenListe bericht={bericht} art="qmu" gesucht={qLn.isLoading || qKo.isLoading ? "laedt" : true} />
+      <KennzahlenListe bericht={bericht} art="qmu" gesucht={qLn.isLoading || qKo.isLoading || qMa.isLoading ? "laedt" : true} />
     </section>
   );
 }

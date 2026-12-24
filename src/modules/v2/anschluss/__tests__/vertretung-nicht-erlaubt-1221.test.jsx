@@ -157,6 +157,13 @@ const MEHR_1223 = {
   "src/modules/v2/ansicht/quellenUnten1221.jsx": /const zeile = |<summary |setZ\(\(alt\)/,
   "src/modules/v2/ansicht/quellenUnten1221Schalter.js": /Le compte des puces|querySelectorAll|schalterKarte\.js/,
 };
+// START-APP-TEILE (24.12.) : `fehlerAus` et ses textes vivent dans fehlerAus.js, mot pour mot. On les remet à leur place : le reste du fichier est jugé comme avant.
+function mitFehlerAus(roh) {
+  const f = fs.readFileSync(path.join(WURZEL, "src/modules/tagesbericht/fehlerAus.js"), "utf8"), a = f.indexOf("export const KONFLIKT_CODE"), b = f.indexOf("/** Un refus du serveur"), texte = f.slice(a, b), fn = f.slice(b, f.indexOf("export { GELESEN_NICHT"));
+  const gn = 'const GESPEICHERT_NICHT = "Nicht gespeichert — bitte erneut versuchen.";\n', von = roh.indexOf('import { fehlerAus, GELESEN_NICHT'), bis = roh.indexOf(gn) + gn.length + 1; expect(a > 0 && b > a && von > 0 && bis > von).toBe(true);
+  return (roh.slice(0, von) + texte.replace("const KONFLIKT_TEXT", () => gn + "const KONFLIKT_TEXT") + roh.slice(bis)).replace("/** Un appel au serveur. Chaque méthode", (m) => fn + m)
+    .replace("import { rpcPanne } from", "import { istNetzAusfall, rpcPanne } from").replace('import { vorabGesperrt, refusMerken', (m) => "import { schalterAn } from \"../../lib/schalterKarte.js\";   // M9 (02.12) netz-cockpit-1202 r3 : les deux 55000 du réseau seulement sous netz:cockpit_1202 (hier : sans)\n" + m);
+}
 describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", () => {
   it.each(HOSTS)("%s", (p) => {
     let alt;
@@ -164,7 +171,7 @@ describe("⑥ hôtes : lignes changées en place, aucune ajoutée ni retirée", 
     // C2-PROFILE13 (23.12.) : tagesbericht_team n'est plus demandée par qui n'est pas « leitung » — complément NOMMÉ, à l'octet, une fois au plus.
     const P13_NEU = 'vorabRpc("tagesbericht_team", REGEL.LEITUNG, () => supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis })));   // C2-PROFILE13 (23.12.) : tagesbericht_konto = « leitung » ; le QM (tagesbericht_stand) recevait 403';
     const P13_ALT = 'supabase.rpc("tagesbericht_team", { p_von: von, p_bis: bis }));';
-    const heute = fs.readFileSync(path.join(WURZEL, p), "utf8");
+    const roh = fs.readFileSync(path.join(WURZEL, p), "utf8"), heute = p.endsWith("tagesbericht/repository.js") ? mitFehlerAus(roh) : roh;
     expect(heute.split(P13_NEU).length - 1).toBe(p.endsWith("tagesbericht/repository.js") ? 1 : 0);
     // MA-3 (24.12., 1a034909105) : serveur en panne = rien n'est jugé. Deux lignes NOMMÉES, à l'octet, une fois chacune.
     const PANNE = p.endsWith("tagesbericht/repository.js") ? [['import { istNetzAusfall, rpcPanne } from', 'import { istNetzAusfall } from'],

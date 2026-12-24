@@ -391,7 +391,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
       <Sec n="💶" t={`Automatische Vorschläge 1:1 — bestätigen (${vorschlaege.length})`}
         sub="Aus dem Rechnungsausgang automatisch erkannt (A-Nr. / Kunde). Bestätigen setzt die Rechnungs-Nr. am Kasten und das Häkchen „RE“ (Rechnung) auf der Baustelle — oder korrigieren.">
         {vorschlaege.length ? vorschlaege.map((e) => (
-          <div key={e.key} className="rg-card vorschlag">
+          <div key={e.key} className="rg-card vorschlag" data-such-key={"rechnung:" + clean(e.vorschlag.nr)}>
             <div className="rg-h">
               <b className="rg-t"><LnIkon name="baustelle" />{e.title}</b>
               <span className="wchip blue">{e.vorschlag.konfidenz === "hoch" ? tt("A-Nr. exakt") : tt("Kunde/Name")}</span>

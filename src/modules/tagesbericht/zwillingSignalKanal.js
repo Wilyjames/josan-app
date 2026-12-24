@@ -11,7 +11,7 @@
 import { schalterAn } from "../../lib/schalterKarte.js";
 import { DEMO } from "../../lib/storage.js";
 import { tagesberichtNetzAn } from "./schalter.js";
-import { fehlerAus } from "./repository.js";
+import { fehlerAus } from "./fehlerAus.js";
 
 export const SIGNAL_KANAL_SCHALTER = "netz:signal_kanal_1204";
 /** Vrai seulement si `tagesbericht:netz` ET `netz:signal_kanal_1204` disent « an » ; toute erreur = AUS. */

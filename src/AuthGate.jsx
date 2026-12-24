@@ -53,7 +53,7 @@ import { anmeldeWartefrist, anmeldeStilleAusgang, anmeldeStilleFehler } from "./
 import { imLeerlauf } from "./lib/imLeerlauf.js";
 import { abmeldeGrundNehmen, abmeldeGrundSetzen } from "./lib/abmeldeGrund.js"; import { sitzungStartTor } from "./lib/sitzungStartTor.js"; import { kopfBasisVergessen } from "./lib/dokument/kopfBasisGeraet.js"; import { alleEntwuerfeLoeschen } from "./modules/tagesbericht/entwurfAblage.js";   /* Tagesbericht A10 (TB.2 N2, A4) : les brouillons locaux du Tagesbericht partent au seul départ VOULU (signOut, clic sur Abmelden) ; une session expirée (SIGNED_OUT subi, 401) les garde */
 import { maStartVorladen } from "./lib/maStartVorladen.js"; import { maStartCodeVorladen as maStartCodeVorladenBeimToken } from "./lib/maStartVorladen.js"; import { letzteRolleLesen } from "./lib/letzteRolle.js"; import { rechteWecken } from "./lib/rechteSpeicher.js";
-import { geraetHaeltText } from "./lib/geraetHaelt1223.js"; import { oeffnungVorab } from "./lib/oeffnungVorab.js"; import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
+import { geraetHaeltText } from "./lib/geraetHaelt1223.js"; import { oeffnungVorab } from "./lib/oeffnungVorab.js"; import { MA_SCHLANK_AN, maSchlankFuer, vorladenZiel, weltGewaehlt, letzteRolleMerken, schaleNehmen } from "./lib/maSchlank.js"; const faulVorladen = () => { import("./lib/faulVorladen.js").then((m) => m.faulVorladen(), () => {}); };   // LENTEUR B-1 : chargé à la demande — un import statique ferait entrer les 14 écrans dans l'enveloppe du démarrage (chunk-plan HÜLLE → geteilt)
 
 /** 24.09.2026 (chaine push) : le push n est en jeu que dans un build qui porte
  *  une cle VAPID, dans un navigateur qui a un service worker. */
@@ -106,7 +106,7 @@ let maVorgeladen = false;
 let appBereit = false;
 const maVorladen = () => { if (maVorgeladen) return; maVorgeladen = true; import("./ma/MaSchlank.jsx").catch(() => {}); unterwegs(App.vorladen().then(() => { appBereit = true; }, () => {})); };
 /** Nach dem Profil : die Rolle merken ; bei AN den richtigen Einstieg vorladen. */
-const maSchlankNachProfil = (role) => { letzteRolleMerken(role); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
+const maSchlankNachProfil = (role) => { letzteRolleMerken(role); weltGewaehlt(null); if (MA_SCHLANK_AN) (maSchlankFuer(role) ? maVorladen : appVorladen)(); };
 
 // 26.10.2026 — la maison ne parle plus qu'allemand : plus de choix de langue ici
 // (ni `langueInitiale`, ni sélecteur). La clé d'appareil `LOGIN_SPRACHE_KEY` reste
@@ -1161,8 +1161,8 @@ export default function AuthGate() {
 
         <form data-anker="mitarbeiter-connexion" onSubmit={login} className="jg-in3" style={formStyle}>
           <div className="jg-tabs">
-            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} data-welt="mitarbeiter" aria-pressed={mode === "mitarbeiter"} onClick={() => { setMode("mitarbeiter"); setErr(""); }}>{tt("Mitarbeiter")}</button>
-            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} data-welt="disposition" aria-pressed={mode === "disposition"} onClick={() => { setMode("disposition"); setErr(""); }}>{tt("Disposition")}</button>
+            <button type="button" className={"jg-tab" + (mode === "mitarbeiter" ? " on" : "")} data-welt="mitarbeiter" aria-pressed={mode === "mitarbeiter"} onClick={() => { setMode("mitarbeiter"); setErr(""); weltGewaehlt("mitarbeiter"); appVorladen(); }}>{tt("Mitarbeiter")}</button>
+            <button type="button" className={"jg-tab" + (mode === "disposition" ? " on" : "")} data-welt="disposition" aria-pressed={mode === "disposition"} onClick={() => { setMode("disposition"); setErr(""); weltGewaehlt("disposition"); appVorladen(); }}>{tt("Disposition")}</button>
           </div>
           {/* 04.09.2026, règle (3) : les deux champs de l'écran d'accueil n'avaient
               QUE leur placeholder pour se nommer. Aucune reprise visuelle. */}
