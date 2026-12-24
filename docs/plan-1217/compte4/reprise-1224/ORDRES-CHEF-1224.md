@@ -113,3 +113,9 @@ La liste qu'il a lue et acceptée, neuf points, et rien de plus :
 8. Teamleiter : voir combien de décisions attendent la Geschäftsführung, et leur titre ; jamais le contenu de la paie.
 9. Statistiker : voir les prix du Mietmaterial.
 Reste fermé : Stundensätze pour l'Einsatzleitung. Les autres droits ne bougent pas.
+
+## 24.12.2026, vers 18:20, le Chef à A4 (dans sa fenêtre, ses mots exacts), en réponse à trois questions
+1. Le champ « Lieferant (Tankstelle) » : « le champ dois contenir le nom de la personne pour que ca se zuordnen automatiquement au virement fait dans lexoffice ».
+2. Le premier vrai envoi à Lexoffice : « au prealable le ticket doit etre rogner et il doit avoir une verification que le beleg n est pas deja dans lexoffice..si le beleg n y est pas ..l envoie doit se faire.. ».
+3. Le Kommentar d'au moins 10 signes facultatif (proposition d'A4) : « on suit taproposition ».
+Fait : c4/lexoffice-regeln-1224, 3d7a915379f, migration 20261224009800 ; en production depuis 18:41 (COORD).
