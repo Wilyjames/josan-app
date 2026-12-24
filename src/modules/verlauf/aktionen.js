@@ -78,7 +78,8 @@ export const AKTION_LABEL = {
   // après le oui de l'Einsatzleitung (`lib/assistent/geste.js`).
   assistent_anfrage_gesendet: "Assistent: Verfügbarkeit angefragt", assistent_auftrag_zurueckgenommen: "Assistent: Auftrag zurückgenommen",   // S2-HANDELN (23.12)
   aufgabe_organisation_zurueckgezogen: "Organisation der Aufgabe zurückgezogen",
-  aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben",
+  aufgabe_pruefung_aufgehoben: "Prüfung der Aufgabe aufgehoben", aufgabe_zurueckgestellt: "Aufgabe zurückgestellt (Rückgängig)", ziel_zurueckgestellt: "Ziel zurückgestellt (Rückgängig)", bericht_zurueckgestellt: "Bericht zurückgestellt (Rückgängig)", entscheidung_zurueckgestellt: "Entscheidung zurückgestellt (Rückgängig)",   // JUMEAU-2 24.12 : koordination/rueckweg1224.js
+  bestaetigung_zurueckgestellt: "Bestätigung der Woche zurückgestellt (Rückgängig)", whatsapp_rueckmeldung_zurueckgestellt: "Rückmeldung gilt wieder (Rückgängig)", planungs_fall_wieder_offen: "Planungsfall wieder offen", fall_antwort_wiederhergestellt: "Antwort im Steuerfall gilt wieder", nachtrag_zurueckgestellt: "Nachtrag einen Schritt zurück (Rückgängig)", plan_konflikt_wieder_offen: "Gleichzeitige Planänderung wieder offen",
   backup_wiederherstellung_rueckgaengig: "Wiederherstellung rückgängig gemacht",
   // 16.09.2026 — le catalogue des fonctions se règle dans les Stammdaten ;
   // une fonction qui entre ou sort du catalogue est un acte d'exploitation.
