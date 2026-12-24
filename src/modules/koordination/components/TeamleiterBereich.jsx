@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -395,7 +395,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
   //  et l'ancre du registre au lieu d'une vue écrite en dur. Ce qu'il perd :
   //  le droit de dire « alles im grünen Bereich » quand une source s'est tue.
   // ============================================================
-  const effektPlan = useEffektPlan(); const radar = useMemo(() => radarNachEffekt(radarSicht(akteur, welt), effektPlan), [akteur, welt, effektPlan]);
+  const effektPlan = useEffektPlan(); const radar = useMemo(() => radarNachEffekt(radarSicht(akteur, welt), effektPlan), [akteur, welt, effektPlan]); const aufschuebe = ko ? ko.entscheidungAufschuebe : null, minuten = lohnMinuten(welt), geteilt = ohneVertagte(radar.fakten, aufschuebe, new Date().toISOString()), radarZeilen = zeilenVon(geteilt.dran);   // S5 (24.12) : ce qui est vertagt est à part, comme dans le Kompass ; le nombre dit des lignes, le même partout
   const lage = anfragenLage({ gelesen: kz.anfragenGelesen, laedt: kz.anfragenLaedt, kraftstoffOffen: kz.kraftstoffOffen, lnOffen: kz.lnOffen }); const anfragenAlleBeantwortet = lage === "beantwortet";
 
   return (
@@ -455,7 +455,7 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
 
       <section className="sec" data-anker={D4_ANKER.koordination}>
         <div className="sec-h"><span className="sec-n">{secIkone("🚨")}</span>
-          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gesamt})</span>
+          <span className="sec-t">{tt("ESKALATIONEN & RADAR")} ({radar.gelesen ? radarZeilen.length : tt("nicht gemessen")})</span>
           {istErreichbar("entscheidungen") &&
             <div className="sec-act no-print">
               <button className="btn-ghost sm" onClick={() => goto("entscheidungen")}
@@ -475,15 +475,15 @@ function KoordCockpit({ ko, kz, welt, istErreichbar, goto, toast, akteur, person
               fait. */}
           <EntscheidungsSicht
             gelesen={radar.gelesen}
-            fakten={radar.fakten}
-            stumm={radar.stumm}
+            fakten={geteilt.dran}
+            stumm={radar.stumm} minuten={minuten}
             profil={akteur}
             istErreichbar={istErreichbar}
             onOeffnen={(view) => goto(view)}
             listenKlasse="kf-liste esk-liste"
             ankerBasis={D4_ANKER.koordination}
             leerText="Keine Eskalation — alles im grünen Bereich."
-          />
+          /> {geteilt.vertagt.length ? <FaelleBox anzahl={geteilt.vertagt.length} wort={geteilt.vertagt.length === 1 ? "vertagte Entscheidung" : "vertagte Entscheidungen"} label="Vertagt" anker={`${D4_ANKER.koordination}-vertagt`}>{() => <EntscheidungsSicht fakten={geteilt.vertagt} minuten={minuten} profil={akteur} istErreichbar={istErreichbar} onOeffnen={(view) => goto(view)} />}</FaelleBox> : null}
         </div>
       </section>
 
@@ -1651,7 +1651,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                             ? tt("Die Fakten dieser Abteilung aus der Warteschlange zeigen.")
                             : tt("Für diese Abteilung wartet kein gemessener Fakt.")}
                           onClick={(ev) => { ev.stopPropagation(); setFileRolle(fileRolle === r ? "" : r); }}>
-                          {fakten.length}
+                          {zeilenVon(fakten).length}
                         </button>
                       );
                     })()
@@ -1675,7 +1675,7 @@ export function UeberwachungTab({ ko, toast, akteur = "teamleiter",
                   <EntscheidungsSicht
                     gelesen
                     fakten={gewaehlt.fakten}
-                    stumm={gewaehlt.stumm}
+                    stumm={gewaehlt.stumm} minuten={lohnMinuten(welt)}
                     profil={akteur}
                     istErreichbar={istErreichbar}
                     onOeffnen={typeof goto === "function" ? (view) => goto(view) : null}

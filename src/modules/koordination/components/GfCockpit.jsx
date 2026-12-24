@@ -35,7 +35,7 @@ import { useKoordination } from "../hooks.js"; import { schalterAn } from "../..
 import Kompass from "../../../components/Kompass.jsx"; import { UnfallAlarm } from "../../zwillingRegler/verhalten/AlarmZwilling.jsx"; import { SicherheitsAlarm } from "../../verwaltung/autopilot/SicherheitsAlarm.jsx"; import { BerichteZwillingPanel } from "../../zwillingRegler/verhalten/LeitungZwilling.jsx";   /* Z1 F5b (13.12) : Berichte und Kette der Stunde, Schalter zwilling:modul_verhalten_1213 (AUS : rien) */
 import { kompassFuerProfil } from "../../../lib/kompass.js";
 // 29.09.2026 · D4 — LE MORGEN-DIGEST DEVIENT UNE VUE DE LA FILE UNIQUE.
-import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
+import { kompassZahl } from "../../../lib/entscheidungZeilen.js";
 // 30.09.2026 · D5 — la file unique sous son propre nom (vue « entscheidungen »).
 import Entscheidungsfeld from "./Entscheidungsfeld.jsx"; import { EntscheidungenNeu, entscheidungenNeuAn } from "../../zwillingNeu/entscheidung/tor.jsx"; import GfAufgabenblick from "./GfAufgabenblick.jsx"; import GfKontrolle from "./GfKontrolle.jsx"; import { gfProfilV2An, gfReiterAktiv } from "../gfKontrolle.js"; import GfReiter from "./GfReiter.jsx"; import { useWiederkehrMelden } from "../wiederkehrMelden1223.js"; import { entscheidungenFuer } from "../../../lib/entscheidungen.js";   // gf38 L3-L4 (13.11) : vues gfaufgaben/gfkontrolle, montées seulement si read_from["gf:profil_v2"]="an"
 import {
@@ -435,7 +435,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
   // MANQUER : un banc qui rend ce cockpit pour mesurer autre chose n'a pas à
   // fabriquer un monde. Absent, la file n'est pas « vide », elle est NON LUE,
   // et le digest l'écrit au lieu d'annoncer le calme plat.
-  welt = null, istErreichbar = () => true, periode = null, onPeriode = null }) {   // GF-06 : la période choisie (`{ periode, anker }`) et son setter ; absents = l'année en cours, comme avant
+  welt = null, periode = null, onPeriode = null }) {   // GF-06 : la période choisie (`{ periode, anker }`) et son setter ; absents = l'année en cours, comme avant
   const k = zahlen.kennzahlen;
   // ------------------------------------------------------------
   //  BUGS-947 S140-6 (suite) — ET L'ECRAN LE DIT. Le drapeau
@@ -550,7 +550,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")} ({digest.fakten.length + digest.ausserhalb.length})</span></div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")} {digest.ausserhalb.length ? ` (${digest.ausserhalb.length})` : ""}</span></div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
@@ -589,21 +589,21 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
             );
           })()}
 
-          {/* LES FAITS DE LA FILE — le même rendu, les mêmes identifiants et
-              les mêmes ancres que le radar du Teamleiter. */}
-          <EntscheidungsSicht
-            gelesen={digest.gelesen}
-            fakten={digest.fakten}
-            stumm={digest.stumm}
-            profil={akteur}
-            istErreichbar={istErreichbar}
-            onOeffnen={(view) => oeffne(view)}
-            listenKlasse="kf-liste esk-liste"
-            ankerBasis={D4_ANKER.digest}
-            kompakt
-            leerText="Nichts Dringendes — ruhiger Start."
-          />
-
+          {/* S5 (24.12.2026) — LA LISTE UNE SEULE FOIS PAR PAGE.
+              Les faits de la file se lisaient deux fois ici : dans le Kompass,
+              en haut, et une seconde fois dans ce Digest (214 000 px de haut
+              au téléphone, mesuré en production). Le Kompass les garde, avec
+              leurs gestes. Le Digest garde « Heute zuerst » et ce qui est hors
+              file, et ramène à la liste avec le même nombre de lignes. */}
+          {kompassZahl(kompass) ? (
+            <button type="button" className="btn-ghost sm no-print" data-anker={`${D4_ANKER.digest}-zur-liste`}
+              onClick={(ev) => {
+                const ziel = ev.currentTarget.closest(".ko-gfcockpit")?.querySelector('[data-anker="kompass-gfcockpit"]');
+                if (ziel) ziel.scrollIntoView({ block: "start" });
+              }}>
+              {kompassZahl(kompass)} {tt(kompassZahl(kompass) === 1 ? "offene Entscheidung" : "offene Entscheidungen")}: {tt("zur Liste")}
+            </button>
+          ) : null}
           {/* CE QUE LA FILE NE PORTE PAS — et qui ne disparaît pas pour
               autant. Quatre lignes, sous leur propre titre, nommées hors file
               dans `DIGEST_AUSSERHALB` (sichten.js). */}
