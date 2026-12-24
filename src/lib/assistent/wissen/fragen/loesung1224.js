@@ -11,6 +11,7 @@
 // ============================================================
 import { ansichtenVon, darfSchreiben } from "../../../roles.js";
 import { LOESUNG_SCHALTER, loesungAn } from "./loesungSchalter1224.js";
+import { loesenFuer } from "./loesen1224.js";
 import { SCHIRM_NAME } from "../../katalogOrdre1224.js";
 import { FOLGEN, FOLGEN_STADT, wasJetzt } from "./folgen.js";
 
@@ -61,6 +62,9 @@ const AUFGABE_TEXT = Object.freeze({ "plan-f6": "Ersatz für die offenen Posten 
 const ersterSatz = (s) => txt((/^(.+?[.!])(?=\s|$)/u.exec(txt(s)) || [])[1] || s).replace(/[.!]+$/u, "");
 /** « Bei der Person anfordern » → « … anfordern (Thema) » : le sujet vient de la question, jamais d'une ligne. */
 const aufgabeText = (id, e, titel) => { const t = ersterSatz(e.tun); return AUFGABE_TEXT[id] || (titel && !t.toLowerCase().includes(titel.toLowerCase()) ? `${titel} – ${t}` : t); };
+/** La même chose, demandée : « Bitte erinnern oder anrufen (Schicht-Bestätigungen) ». Un nom garde sa majuscule (« Bitte Ersatz suchen »). */
+const KLEIN = /^(?:D(?:en|ie|er|as|em)|Beim?|Mit|Vor|Für|Über|Einen?|Jeden?|\p{L}+(?:en|ern|eln))(?=\s|,|:|$)/u;
+const bitteText = (id, e, titel) => { const t = AUFGABE_TEXT[id] || ersterSatz(e.tun), k = KLEIN.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; return `Bitte ${k}${AUFGABE_TEXT[id] || !titel || t.toLowerCase().includes(titel.toLowerCase()) ? "" : ` (${titel})`}`; };
 
 /** Les questions dont l'ordre écrit à des personnes. */
 const RAPPEL = new Set(["plan-f4", "pers-f1", "ln-f1", "lohn-f4", "fuel-f2", "lohn-f7", "fz-f2", "kom-f3", "mat-f2"]);
@@ -108,12 +112,16 @@ function darfDirekt(d, k) {
  * @param o.titel le nom de la question (« TÜV fällig ») ; o.morgen « TT.MM.JJJJ » : la tâche d'un autre service demande un jour (koordination/logic.js#fristPflichtFuerAuftrag), la carte le montre et il se change ; o.tag : le jour demandé (sinon aujourd'hui)
  * @returns null | { wer: "", frage, text, satz, sofort?, ziel?, worte? } : la forme de `nachfrage` (formulierung.js), que « Ja » et « Mach das » lisent déjà
  */
-export function loesungFuer(id, antwort, { kontext = null, titel = "", morgen = "", tag = "" } = {}) {
+function eigene(id, antwort, { kontext = null, titel = "", morgen = "", tag = "" } = {}) {
   const e = FOLGEN[id] || FOLGEN_STADT[id], k = kontext || {}; if (!e || !k.drole || !loesungAn() || !wasJetzt(id, antwort, k.drole).length || (antwort.zeilen || []).some((z) => z && z.tun)) return null;
   const d = DIREKT[id], direkt = d && darfDirekt(d, k) ? d.tun(antwort, { tag, drole: k.drole }) : null; if (direkt) return { wer: "", ...(RAPPEL.has(id) ? alsRappel(id, direkt, antwort) : direkt) };
   const an = e.dran && e.dran !== k.drole ? AN[e.dran] : null; if (!an) return oeffnen(id, antwort, k);
   const was = aufgabeText(id, e, titel); const menue = sichtVon(k.drole);
   // qui ne donne pas de tâche (QM), ou quand la Geschäftsführung décide : on demande, on n'ordonne pas
-  if (e.dran === "chefin" || k.drole === "qm" || !menue.includes("todos") || !morgen) { const bitte = `Bitte ${was.charAt(0).toLowerCase()}${was.slice(1)}`; return { wer: "", frage: `Soll ich ${an[1]} fragen: „${bitte}“?`, text: `Ja, ${an[1]} fragen`, satz: `Frag ${an[1]}: ${bitte}`, sofort: true }; }
+  if (e.dran === "chefin" || k.drole === "qm" || !menue.includes("todos") || !morgen) { const bitte = bitteText(id, e, titel); return { wer: "", frage: `Soll ich ${an[1]} fragen: „${bitte}“?`, text: `Ja, ${an[1]} fragen`, satz: `Frag ${an[1]}: ${bitte}`, sofort: true }; }
   return { wer: "", frage: `Soll ich ${an[0]} die Aufgabe geben: „${was}“, bis ${morgen}?`, text: `Ja, Aufgabe an ${an[1]}`, satz: `Weise ${an[0]} eine Aufgabe zu: ${was}, bis ${morgen}`, sofort: true };
+}
+/** La même, avec `loesen` quand le registre commun a ses boutons pour ces lignes (loesen1224.js) : l'écran montre alors ceux-là, les mêmes que dans la ville et sur la Lage ; `text` et `satz` restent le secours. */
+export function loesungFuer(id, antwort, o = {}) {
+  const r = eigene(id, antwort, o); if (!r) return null; const loesen = loesenFuer(id, antwort, o.kontext); return loesen ? { ...r, loesen } : r;
 }
