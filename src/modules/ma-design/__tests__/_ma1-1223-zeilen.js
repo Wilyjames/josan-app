@@ -2,6 +2,7 @@
 // « Alles unterschrieben » sans document) et celles que SRV1 a changées dans les fichiers de Team (refus vorab, 15930535216).
 // Référence exacte : toute AUTRE ligne changée doit toujours porter la clé du lot dossier-audit.
 export const MA1_HEUTE_ZEILEN = Object.freeze([
+  "    : leer(ms.dokumente && ms.dokumente.gemessen === false ? \"Die Dokumente dieser Schicht wurden nicht gelesen.\" : \"Für diese Schicht liegt kein Dokument vor.\"); }",   // MA-1 24.12 : documents pas lus
   "  const wocheKarte = q && !(ungewiss && !V.woche) ? <WocheKarte tage={V.woche || (naechsteWoche ? wocheMoSo(q.data, name, morgen, meId).map((t) => ({ ...t, heute: false })) : wocheMoSo(q.data, name, zeit, meId))}",   // MA-1 24.12 : plan pas lu
   "    : ungewiss && !V.heute ? <PlanFehlt meId={meId} jetzt={zeit} /> : <HeldFrei jetzt={zeit} naechste={naechste} onPlan={onPlan}",   // MA-1 24.12 : plan pas lu
   "  const weitere = <WeitereSchichtenKarte liste={ohneHomonymSchichten(weitereSchichten(mappeH, ms), q && q.data, name, meId)} />;",   // Z5 24.12 : Schicht d'un jour d'absence
@@ -152,5 +153,10 @@ export const MA1_HEUTE_PAARE = Object.freeze([
   [
     "  /* josan:zwilling_eins_1223 : « Morgen » dès 16 h, sous la Schicht ; AUS : null */ const morgenKarte = abend ? abend({ gelesen: !!gelesen && Array.isArray(alle), anzahl: Array.isArray(alle) ? alle.length : null }) : null; const held = v2TerrainHeld(stand || morgenKarte || krankT.darunter ? <>{heldKern}{krankT.darunter}{morgenKarte}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même\n",
     "  const held = v2TerrainHeld(stand ? <>{heldKern}{stand}</> : heldKern, { q, name, meId, zeit, onPlan, nurLesen, antraege: antraegeH, bestaetigung: MA_BESTAETIGUNG });   // V2-TERRAIN (18.12) : concept:v2_ecran_terrain_1217 — AN : « Was sich für dich geändert hat » sous l'en-tête ; AUS : `held` lui-même\n"
+  ],
+  // 24.12 : les documents pas lus ne sont pas « kein Dokument »
+  [
+    "    : leer(ms.dokumente && ms.dokumente.gemessen === false ? \"Die Dokumente dieser Schicht wurden nicht gelesen.\" : \"Für diese Schicht liegt kein Dokument vor.\"); }\n",
+    "    : leer(\"Für diese Schicht liegt kein Dokument vor.\"); }\n"
   ]
 ]);
