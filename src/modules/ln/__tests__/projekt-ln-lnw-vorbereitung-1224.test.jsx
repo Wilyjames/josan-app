@@ -37,6 +37,12 @@ describe("LNW-Vorbereitung : les LN préparés des quatre projets", () => {
     expect(projektVorbereitet([mit[0], { ...mit[0], id: "ln-0b", vorgaenger: "ln-0", version: 2 }]).map((x) => x.id)).toEqual(["ln-0b"]);
     for (const zustand of ["gesendet", "archiviert"]) expect(projektVorbereitet([{ ...mit[0], zustand }])).toEqual([]);
   });
+  it("dit ce qui reste vide ; un numéro tiré, ou connu du projet, n'est plus annoncé", () => {
+    const zu = [SAKRA, { feld: "b1_lnNr", label: "Blatt 1 · Leistungsnachweis - Nr.:", pflicht: false }, { feld: "b1_projektNr", label: "Blatt 1 · Projekt-Nr.:", pflicht: false }];
+    expect(projektVorbereitet([{ ...mit[0], lnNummer: "", zuErgaenzen: zu }])[0].offen).toEqual(["Leistungsnachweis-Nr.", "Projekt-Nr."]);
+    expect(projektVorbereitet([{ ...mit[0], zuErgaenzen: zu }], [{ id: projektId(PROJEKTE[0].pnr), titel: "x", pnr: "x" }])[0].offen).toEqual([]);
+    expect(html([{ ...mit[0], lnNummer: "", zuErgaenzen: zu }])).toContain("Noch leer (hält nichts auf): Leistungsnachweis-Nr. · Projekt-Nr.");
+  });
   it("sans nom de Baustelle : le titre du projet, jamais la clé du Kasten ; rien de préparé : pas de carte vide", () => {
     const p = PROJEKTE[0];
     expect(projektVorbereitet([{ ...mit[0], felder: null }], [{ id: projektId(p.pnr), titel: titelVon(p) }])[0].baustelle).toBe(titelVon(p));
