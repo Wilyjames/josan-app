@@ -74,7 +74,7 @@ function ZielWahl({ r, setZiel, heute, adresse = null }) {
         <div key={f} className="zp-gruppe" role="group" aria-label={`${tt("Funktion")} ${f}`} data-ziel-funktion={f}><span><b>{zahl(f)}</b> × {f}</span>
           <span className="v2e-wahl"><button type="button" disabled={zahl(f) < 1} title={zahl(f) < 1 ? tt("Niemand mehr zum Abziehen.") : undefined} onClick={() => posten(f, -1)}>{tt("eine weniger")}</button><button type="button" onClick={() => posten(f, 1)}>{tt("eine mehr")}</button></span></div>
       ))}
-      {k.annahmen.map((a) => <p key={a.feld} className="v2e-leise" data-annahme={a.feld}>{tt(a.text)}</p>)}
+      {k.annahmen.filter((a) => !a.gelernt).map((a) => <p key={a.feld} className="v2e-leise" data-annahme={a.feld}>{tt(a.text)}</p>)}
     </div>
   );
 }
@@ -157,6 +157,7 @@ function Karte({ stand, heute, rolle, zielVon, onUebernehmen, onWocheLaden, tuer
           ) : (
             <>
               {r.satz ? <p className="v2e-satz" data-ziel-satz="">{tt(r.satz)}</p> : null}
+              {k && k.gelernt && k.gelernt.length ? <div className="zp-gelernt" data-gelernt-zeilen="">{k.gelernt.map((g) => <p key={g.feld} data-gelernt-zeile={g.feld}>{tt(g.text)}</p>)}</div> : null}
               {plaene.length || !r.fertig ? (
                 <div className="zp-drei" data-plaene={plaene.length}>
                   {plaene.map((p) => <Plan key={p.buchstabe} p={p} a={plaene[0]} namen={namen} gewaehlt={wahl === p.buchstabe} onWahl={(b) => setWahl((w) => (w === b ? null : b))} />)}
