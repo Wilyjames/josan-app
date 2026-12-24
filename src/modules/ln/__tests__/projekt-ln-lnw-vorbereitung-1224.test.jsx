@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import PflichtListe from "../components/PflichtListe.jsx";
 import { D_FREIGABE, letzteFreigabe } from "../../../lib/dokument/objekt.js";
-import { pflichtListe, projektVorbereitet } from "../pflichtListe.js";
+import { pflichtListe, projektVorbereitet, wocheIndexFuer } from "../pflichtListe.js";
 import { PROJEKTE, projektId, titelVon } from "../../../../scripts/daten/offenbach-projekte-anlegen.mjs";
 
 const SAKRA = { feld: "sakra", label: "Sakra", pflicht: true, grund: "" };
@@ -15,7 +15,7 @@ const ln = (p, i, x = {}) => ({ id: `ln-${i}`, wurzel: `ln-${i}`, version: 1, vo
   zeitraum: { von: "2026-12-07", bis: "2026-12-13" }, felder: { baustelle: { wert: p.name }, auftraggeber: { wert: "Kunde Übung" } }, zuErgaenzen: [SAKRA], ...x });
 const mit = PROJEKTE.map((p, i) => ln(p, i, { lnProjekt: projektId(p.pnr), lnNummer: `F-2026-000${i + 1}` }));
 const ohne = PROJEKTE.map((p, i) => ln(p, i));
-const html = (dokumente) => renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(PflichtListe, { dokumente })));
+const html = (dokumente) => renderToStaticMarkup(createElement(QueryClientProvider, { client: new QueryClient() }, createElement(PflichtListe, { dokumente, onZumPlan: () => {} })));
 const NAMEN = ["Kaiserlei", "Ledermuseum", "Marktplatz", "Mühlberg"];
 
 describe("LNW-Vorbereitung : les LN préparés des quatre projets", () => {
@@ -32,9 +32,24 @@ describe("LNW-Vorbereitung : les LN préparés des quatre projets", () => {
     expect(pflichtListe(ohne).gruppen.map((g) => g.kasten)).toEqual(NAMEN);
     expect(projektVorbereitet(ohne)).toEqual([]);
   });
-  it("un vrai manque : dans la liste des manques seule ; remplacé, envoyé ou archivé : nulle part", () => {
-    const d = { ...mit[0], zuErgaenzen: [SAKRA, { feld: "bestellnummer", label: "Bestellnummer", pflicht: true, grund: "" }] };
-    expect(projektVorbereitet([d])).toEqual([]); expect(pflichtListe([d]).dokumente).toBe(1);
+  it("les quatre cas de la production : trois sans heure (un aussi sans Funktionscode), un prêt ; quatre lignes, chacune avec son manque, une seule fois", () => {
+    const zeit = (i) => ({ feld: `zeit_e${i}`, label: `Arbeitszeit — P-Person ${i}, 14.12.2026`, pflicht: true, grund: "Im Wochenplan ist für diese Schicht keine Uhrzeit eingetragen." });
+    const vier = mit.map((d, i) => ({ ...d, zuErgaenzen: i === 3 ? [SAKRA] : [zeit(i), ...(i === 0 ? [{ feld: "funktion_275", label: "Funktionscode 275 → infrago", pflicht: true, grund: "" }] : [])] }));
+    const l = projektVorbereitet(vier);
+    expect(l.map((d) => [d.baustelle, d.zustand])).toEqual([["Kaiserlei", "vorbereitet"], ["Ledermuseum", "vorbereitet"], ["Marktplatz", "entwurf"], ["Mühlberg", "vorbereitet"]]);
+    expect(l.slice(0, 3).map((d) => d.pflicht.map((x) => x.art))).toEqual([["zeit"], ["zeit"], []]);
+    expect(l[3].pflicht.map((x) => x.art).sort()).toEqual(["funktion", "zeit"]);
+    const h = html(vier);
+    expect(h).toContain("PROJEKTE (4)"); expect(h).toContain("PFLICHTANGABEN NACHTRAGEN (0)");
+    expect((h.match(/Vorbereitet · zu ergänzen/g) || []).length).toBe(3); expect((h.match(/Vorbereitet · zur Unterschrift/g) || []).length).toBe(1);
+    expect((h.match(/Uhrzeit der Schicht im Wochenplan eintragen/g) || []).length).toBe(3); expect((h.match(/→ Wochenplan/g) || []).length).toBe(3);
+  });
+  it("« → Wochenplan » ouvre la semaine du LN, pas celle qu'on regarde", () => {
+    const weeks = [{ tag: "07.12-13.12.26" }, { tag: "14.12-20.12.26" }, { tag: "28.12-03.01.27" }];
+    expect(wocheIndexFuer(weeks, "2026-12-20", 9)).toBe(1); expect(wocheIndexFuer(weeks, "2027-01-02", 9)).toBe(2);
+    expect(wocheIndexFuer(weeks, "2026-11-02", 9)).toBe(9); expect(wocheIndexFuer(weeks, null, 9)).toBe(9);
+  });
+  it("remplacé, envoyé ou archivé : nulle part", () => {
     expect(projektVorbereitet([mit[0], { ...mit[0], id: "ln-0b", vorgaenger: "ln-0", version: 2 }]).map((x) => x.id)).toEqual(["ln-0b"]);
     for (const zustand of ["gesendet", "archiviert"]) expect(projektVorbereitet([{ ...mit[0], zustand }])).toEqual([]);
   });
