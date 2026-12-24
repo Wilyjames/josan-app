@@ -89,13 +89,15 @@ const NEIN = /^(?:nein|nein danke|nee|nö|lass(?: es)?|nicht nötig|abbrechen|st
 
 const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { frage: "Wen meinst du? Sag bitte Vor- und Nachnamen.", ...(q ? { tag: undefined } : {}) });
 
-const DU_FORM = { ist: "bist", wird: "wirst", muss: "musst", kann: "kannst", soll: "sollst", darf: "darfst", will: "willst", mag: "magst", "weiß": "weißt", hat: "hast" };
+const DU_FORM = { ist: "bist", wird: "wirst", muss: "musst", kann: "kannst", soll: "sollst", darf: "darfst", "möchte": "möchtest", will: "willst", mag: "magst", "weiß": "weißt", hat: "hast" };
 /** Das Verb der dritten Person in der zweiten ; `""` : kein Verb der Einzahl (dann bleibt der Satz). */
 const duForm = (v) => { const k = klein(v); return DU_FORM[k] || (/(?:[sßzx]t)$/u.test(k) ? k : /\p{L}{2}t$/u.test(k) ? `${k.slice(0, -1)}st` : ""); };
 /** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
 export function ausNebensatz(s, { anPerson = false } = {}) {
+  const nach = /^(dass\s+[^,]+),\s+((?:weil|denn|wenn|damit|sonst|sobald|bevor|falls|obwohl)\s+.+)$/iu.exec(txt(s)); if (nach) return `${ausNebensatz(nach[1], { anPerson })}, ${nach[2]}`;   // le verbe de la première phrase, jamais celui de la raison qui suit
   const b = /^dass\s+(sein|seine|ihr|ihre|der|die|das|dein|deine|unser|unsere)\s+(\p{Lu}\S*)\s+(.+?)\s+(\p{Ll}+)$/u.exec(txt(s).replace(/[.!]+$/u, ""));   // « dass sein Lohn freigegeben ist » → « Dein Lohn ist freigegeben » : on écrit à cette personne
   if (b) return `${{ sein: "dein", seine: "deine", ihr: "dein", ihre: "deine" }[b[1]] || b[1]} ${b[2]} ${b[4]} ${b[3]}`;
+  const soll = anPerson ? /^(?:er|sie)\s+(soll|muss|kann|darf|möchte|braucht)\s+(.+)$/iu.exec(txt(s)) : null; if (soll) return `du ${duForm(soll[1])} ${soll[2]}`;   // « sag dem Linus er soll mich anrufen » → « Du sollst mich anrufen »
   const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); if (!m) return txt(s).replace(/^dass\s+/iu, "");
   const du = anPerson && /^(?:er|sie)$/iu.test(m[1]) ? duForm(m[3]) : "";   // « dass er am Freitag ausziehen muss » → « Du musst am Freitag ausziehen » : man schreibt dieser Person
   const tr = du && /^(mit|ab|an|auf|aus|ein|vor|zurück|los|weg|nach|teil|vorbei|hin|her)(\p{Ll}{4,})$/u.exec(du);   // « dass sie ihre Schuhe mitbringt » → « du bringst deine Schuhe mit »
@@ -106,6 +108,8 @@ export function ausNebensatz(s, { anPerson = false } = {}) {
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
   if (!SCHREIB.test(q) || /:\s*\S/u.test(q) || istLohnOrdre(q) || istHausOrdre(q)) return null;
+  if (/^(?:bitte\s+)?gib\b/iu.test(q) && !/\b(?:bescheid|nachricht|info|rückmeldung|antwort|durch)\b|\bweiter\s*,?\s+dass\b/iu.test(q)) return null;   // examen de Z0 : « Gib den Urlaub von X frei », « Gib X die Rechte » n'est jamais une nouvelle à X
+  if (/^(?:bitte\s+)?schick\S*\b.*\b(?:zurück|in\s+rente|nach\s+hause)\b/iu.test(q) && !/nachricht/iu.test(q)) return null;
   const { iso } = tagIm(q, jetzt), k = q.replace(SCHREIB, "").trim();
   if (TRUPP.test(k.split(/\s+/).slice(0, 4).join(" "))) {
     const O = ortImSatz(q, orteAm(welt, iso)); if (O.mehrere) return wahl("Welches Team meinst du?", O.mehrere, (o) => `${q} in ${o}`);
