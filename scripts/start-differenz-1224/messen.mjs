@@ -35,10 +35,12 @@ const db = await weltHolen(); { const w = (await db.query("select value from pub
 const zert = fs.mkdtempSync(path.join(os.tmpdir(), "start-z-")); execFileSync("openssl", ["req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "2", "-subj", "/CN=bank.supabase.co", "-addext", "subjectAltName=DNS:bank.supabase.co", "-keyout", `${zert}/k`, "-out", `${zert}/c`], { stdio: "ignore" });
 const rest = new PgRest(db, new Map(KONTEN.map((k) => [k.email, k])));
 const CORS = { "access-control-allow-origin": "*", "access-control-allow-headers": "*, authorization, apikey, content-type, prefer, x-client-info, range, accept-profile, content-profile, x-supabase-api-version, if-none-match, range-unit", "access-control-allow-methods": "*", "access-control-expose-headers": "*" };
+let rufe = [];   // les demandes à la base, pour --rufe : ce qui est relu
 const api = https.createServer({ key: fs.readFileSync(`${zert}/k`), cert: fs.readFileSync(`${zert}/c`) }, async (q, a) => {
   if (!netz) return q.socket.destroy(); if (q.method === "OPTIONS") { a.writeHead(200, CORS); return a.end(); }
   const teile = []; try { for await (const t of q) teile.push(t); } catch { return; } const body = teile.length ? Buffer.concat(teile).toString("utf8") : null; offen++; letzte = Date.now();
   if (frein) await warte(RTT); let x; try { x = await rest.behandeln({ method: q.method, url: "https://bank.supabase.co" + q.url, headers: q.headers, body }); } catch (e) { x = { status: 500, body: JSON.stringify({ message: String(e).slice(0, 200) }) }; }
+  rufe.push({ t: Date.now(), was: `${q.method} ${decodeURIComponent(q.url)}${body && q.method !== "GET" ? " " + body.slice(0, 400) : ""}`, n: String(x.body || "").length, s: x.status });
   offen--; letzte = Date.now(); a.writeHead(x.status, { "content-type": "application/json", ...(x.headers || {}), ...CORS }); a.end(x.body || "");
 });
 fs.rmSync(zert, { recursive: true }); await new Promise((r) => api.listen(0, "127.0.0.1", r));
@@ -61,7 +63,7 @@ if (!hat("leer")) {
   await page.goto(APP + "/", { waitUntil: "domcontentloaded" }); await anmelden(page); await page.waitForSelector("nav", { timeout: 60000 }); await still(60000, 11000);   // la réserve part 8 s après le démarrage
   aus.vorher = { dateien: (await cacheListe(page)).length, ...(await lage(page)) }; await page.close(); live = NEU;
 }
-frein = true; liste = []; worte.length = 0; page = await ctx.newPage(); if (CPU > 1) await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: CPU });
+frein = !hat("rufe"); rufe = []; liste = []; worte.length = 0; page = await ctx.newPage(); if (CPU > 1) await (await ctx.newCDPSession(page)).send("Emulation.setCPUThrottlingRate", { rate: CPU });
 const t0 = Date.now(), soll = marke(NEU); let ersteApp = null, neueApp = null; await page.goto(APP + "/", { waitUntil: "commit" }); if (hat("leer")) { await anmelden(page); aus.angemeldetS = (Date.now() - t0) / 1000; }
 while (Date.now() - t0 < 240000) { const l = await lage(page); if (l.da && l.text > 200) { ersteApp ??= Date.now() - t0; if (l.bau === soll) { neueApp = Date.now() - t0; break; } } await warte(150); }
 const summe = (bis) => { const l = liste.filter((x) => x.t <= bis); return { mb: +(l.reduce((s, x) => s + x.n, 0) / 1e6).toFixed(2), dateien: l.length, differenzen: l.filter((x) => x.d).length }; };
@@ -69,4 +71,6 @@ aus.ersteAppS = ersteApp && ersteApp / 1000; aus.neueAppS = neueApp && neueApp /
 aus.motor = liste.filter((x) => /motor-/.test(x.p)).map((x) => `${x.p.slice(8)} ${Math.round(x.n / 1000)}`); aus.groesste = liste.sort((a, b) => b.n - a.n).slice(0, 8).map((x) => `${x.p.slice(8)} ${Math.round(x.n / 1000)}${x.d ? " (différence)" : ""}`);
 if (hat("bild")) await page.screenshot({ path: arg("bild") });
 if (hat("ohne-netz")) { await page.close(); netz = false; for (const s of offeneNetz) s.destroy(); page = await ctx.newPage(); await page.goto(APP + "/", { waitUntil: "commit" }).catch((e) => { aus.ohneNetzFehler = String(e).slice(0, 120); }); for (let i = 0; i < 100; i++) { const l = await lage(page); if (l.da && l.text > 200) { aus.ohneNetz = l.bau === soll ? "Version B öffnet" : "öffnet " + l.bau; break; } await warte(200); } aus.ohneNetz ??= "ÖFFNET NICHT"; }
+if (hat("rufe")) { const m = new Map(); for (const x of rufe) { const e = m.get(x.was) || { mal: 0, n: 0, wann: [] }; e.mal++; e.n += x.n; e.wann.push(+((x.t - t0) / 1000).toFixed(1)); m.set(x.was, e); }
+  aus.rufe = { zahl: rufe.length, kb: Math.round(rufe.reduce((s, x) => s + x.n, 0) / 1000), verschieden: m.size, alle: [...m].sort((a, b) => b[1].n - a[1].n).map(([w, e]) => `${e.mal}× ${Math.round(e.n / 1000)} KB [${e.wann.slice(0, 6)}] ${w.slice(0, 330)}`) }; }
 if (hat("liste")) aus.liste = liste.sort((a, b) => a.t - b.t).map((x) => `${((x.t - t0) / 1000).toFixed(1)} ${x.p} ${Math.round(x.n / 1000)}`); aus.worte = worte; aus.fehler = fehler; console.log(JSON.stringify(aus, null, 1)); await browser.close(); process.exit(0);
