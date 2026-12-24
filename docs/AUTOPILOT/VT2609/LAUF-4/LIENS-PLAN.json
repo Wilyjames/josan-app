@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T02:07:04.829Z",
+ "erzeugtAm": "2026-12-24T02:23:55.507Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -224417,10 +224417,10 @@
     "ereignisEinmal",
     "ficheEreignis",
     "frei",
+    "hinMelden",
     "logEreignis",
     "n3Emittieren",
-    "neueMitarbeiterFiche",
-    "sperre.halten"
+    "neueMitarbeiterFiche"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },
