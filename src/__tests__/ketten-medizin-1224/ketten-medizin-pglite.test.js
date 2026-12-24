@@ -28,6 +28,8 @@ const zaehlen = async () => { const r = await db.exec(ZAEHLEN); return r.find((x
 
 beforeAll(async () => {
   db = (await weltBauen({ lesetuer: LESETUER_STAGING })).db; await db.exec(ZURUECK); await db.exec(ZURUECK);
+  const da = (await q("select value from public.app_state where key = 'state:verwaltung'"))[0], v = JSON.parse((da && da.value) || "{}");
+  await setze("state:verwaltung", { ...v, dokumentTypen: [...(v.dokumentTypen || []), { id: "dt-g25x", name: "SiPo-Schein", kategorie: "qualifikation" }, { id: "dt-stufe-ae", name: "Tragetest Stufe Ä", kategorie: "medizinisch" }] });
   await setze("state:ketten", BESTAND); await setze("state:koordination", AUFG);
   for (const k of BESTAND) await q("insert into public.planung_kv_eintraege (quelle, teil, eintrag_id, daten) values ('state:ketten', '', $1, $2::jsonb) on conflict (quelle, teil, eintrag_id) do update set daten = excluded.daten", [k.id, J(k)]);
 }, 600000);
@@ -82,21 +84,23 @@ describe("state:ketten ohne medizinischen Namen", () => {
   it("die Wache stört nichts : leere, kaputte und andere Werte gehen wortgleich durch", async () => {
     for (const v of ["[]", "null", "{nachweisLaeuftAb", '{"nachweisLaeuftAb":1}', '[{"kontext":null},7]', J([BESTAND[3], BESTAND[4]])]) { await setze("state:ketten", v); expect((await q("select value v from public.app_state where key = 'state:ketten'"))[0].v).toBe(v); }
   });
-  it("die Kategorie des Typs entscheidet, nicht das Wort ; das Wort nur bei unbekanntem Typ", async () => {
+  it("die Kategorie des Typs entscheidet, nicht das Wort ; ein unbekannter Typ heißt « Dokument » mit Datum", async () => {
     const da = (await q("select value from public.app_state where key = 'state:verwaltung'"))[0], alt = (da && da.value) || "{}", v = JSON.parse(alt);
     const T = [["dt-licht", "Lichtbild", "sonstiges"], ["dt-bank", "Bankverbindung", "sonstiges"], ["dt-hoch", "Hochspannung Zulassung", "qualifikation"], ["dt-blut", "Blutgruppenkarte", "sonstiges"], ["dt-stufe", "Nachweis Stufe 2", "medizinisch"], ["dt-leer", "Ausweis X", ""]];
     await setze("state:verwaltung", { ...v, dokumentTypen: [...(v.dokumentTypen || []), ...T.map(([id, name, kategorie]) => ({ id, name, kategorie }))], maDokumente: [...(v.maDokumente || []), { id: "md-77", typId: "dt-stufe", mitarbeiterId: "p1" }, { id: "md-78", typId: "dt-licht", mitarbeiterId: "p1" }] });
     const K = [...T.map(([id, n]) => kette("erneuerung_nachweis", `dokument:person-p1:${id}`, n)), kette("erneuerung_nachweis", "p1|dokument|md-77", "Nachweis Stufe 2 (alt)"), kette("erneuerung_nachweis", "p1|dokument|md-78", "Lichtbild (alt)"),
-      kette("erneuerung_nachweis", "p1|dokument|Lichtbild", "Lichtbild"), kette("erneuerung_nachweis", "p1|dokument|weg", "Bahnarzt-Untersuchung"), kette("erneuerung_nachweis", "p1|dokument|weg2", "SiPo-Schein")];
-    const soll = ["Lichtbild", "Bankverbindung", "Hochspannung Zulassung", "Blutgruppenkarte", "Pflichtnachweis", "Pflichtnachweis", "Pflichtnachweis", "Lichtbild (alt)", "Lichtbild", "Pflichtnachweis", "SiPo-Schein"];
+      kette("erneuerung_nachweis", "p1|dokument|Lichtbild", "Lichtbild"), kette("erneuerung_nachweis", "p1|dokument|weg", "Bahnarzt-Untersuchung"), kette("erneuerung_nachweis", "p1|dokument|weg2", "Ersthelfer")];
+    const soll = ["Lichtbild", "Bankverbindung", "Hochspannung Zulassung", "Blutgruppenkarte", "Pflichtnachweis", "Pflichtnachweis", "Pflichtnachweis", "Lichtbild (alt)", "Lichtbild", "Pflichtnachweis", "Dokument"];
     await setze("state:ketten", K); const l = await lies("state:ketten"); expect(l.map((k) => k.kontext.name)).toEqual(soll); l.forEach((k, i) => expect(k.kontext.frist).toBe(soll[i] === "Pflichtnachweis" ? null : "2026-12-02"));
     await db.exec("set session_replication_role = replica"); await setze("state:ketten", K); await db.exec("set session_replication_role = origin");   // an der Wache vorbei
-    expect((await q("select public.ketten_medizin_bereinigen(true) r"))[0].r).toMatchObject({ namen: 4, kennungen: 4 }); const b = await lies("state:ketten"); expect(b.map((k) => k.kontext.name)).toEqual(soll);
-    b.forEach((k, i) => expect(k.id === K[i].id, k.id).toBe(soll[i] !== "Pflichtnachweis"));
+    expect((await q("select public.ketten_medizin_bereinigen(true) r"))[0].r).toMatchObject({ namen: 5, kennungen: 5 }); const b = await lies("state:ketten"); expect(b.map((k) => k.kontext.name)).toEqual(soll);
+    b.forEach((k, i) => expect(k.id === K[i].id, k.id).toBe(!["Pflichtnachweis", "Dokument"].includes(soll[i])));
+    await setze("state:ketten", b); expect(await lies("state:ketten")).toEqual(b);   // zweimal schreiben ändert nichts
+    await q("select public.ketten_medizin_zuruecksetzen(true)"); expect((await lies("state:ketten")).at(-1)).toEqual(K.at(-1)); await setze("state:ketten", b);
     await setze("state:verwaltung", alt);
   });
   it("dieselbe Erkennung und derselbe Abdruck wie die App", async () => {
-    for (const n of ["Bahnarzt-Untersuchung", "G25", "Tragetest Stufe 2", "SiPo-Schein", "Führerschein", "Aufenthaltstitel", "ÄRZTLICHES Attest", "Erste Hilfe", "", "AU"]) expect((await q("select public.ketten_medizin_geheim($1) r", [n]))[0].r, n).toBe(geheim(n));
+    for (const n of ["Bahnarzt-Untersuchung", "G25", "Tragetest Stufe 2", "SiPo-Schein", "Führerschein", "Aufenthaltstitel", "ÄRZTLICHES Attest", "Erste Hilfe", "", "AU"]) expect((await q("select public.ketten_medizin_geheim($1) r", [n]))[0].r, n).toBe(geheim(n, false));
     for (const n of ["", "dokument:person-p1:dt-g25", "p2|madokument|prüfung äöüß €", "x".repeat(300)]) expect((await q("select public.ketten_kurz_hash($1) r", [n]))[0].r).toBe(kurzHash(n));
   });
   it("nach der Umkehr geht das Zurück noch ; die Kopie geht nach 30 Tagen, dann nimmt die Umkehr alles weg, zweimal", async () => {
