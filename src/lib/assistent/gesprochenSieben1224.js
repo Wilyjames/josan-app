@@ -37,7 +37,7 @@ export function woerterKlar(text, namen = []) {
 const PROFIL = Object.freeze({ fuhrpark: "fz", material: "mat", unterkunft: "unt", fahrgemeinschaft: "fg", kraftstoff: "fuel", qm: "qm", projektmanager: "pro" });
 export const istSieben = (drole) => Object.hasOwn(PROFIL, String(drole || ""));
 /** Ce qui est à un autre bureau : la phrase reste telle quelle. */
-const ANDERES = /\b(?:urlaub\w*|resturlaub|lohn(?!t)\w*|gehalt|schicht\w*|leistungsnachweis\w*|lns?|rechnung\w*|aufgaben?|schulung\w*|unterweisung\w*|wochenbericht\w*|bericht\w*|planbar|spesen|krankmeldung\w*|psa|wochenziel\w*|ruhezeit\w*|uberstunden|stundenzettel|zertifikat\w*|nachweise?|vorschuss\w*|stundens[aä]\w*|unterlagen|dokumente?|geburtstag\w*|telefon\w*|handynummer)\b/;
+const ANDERES = /\b(?:datev\w*|urlaub\w*|resturlaub|lohn(?!t)\w*|gehalt|schicht\w*|leistungsnachweis\w*|lns?|rechnung\w*|aufgaben?|schulung\w*|unterweisung\w*|wochenbericht\w*|bericht\w*|planbar|spesen|krankmeldung\w*|psa|wochenziel\w*|ruhezeit\w*|uberstunden|stundenzettel|zertifikat\w*|nachweise?|vorschuss\w*|stundens[aä]\w*|unterlagen|dokumente?|geburtstag\w*|telefon\w*|handynummer)\b/;
 const AUTO = "(?:autos?|wagen|bus|busse|fahrzeuge?|transporter|sprinter|kombi|pkw|flotte|fuhrpark)", AUTO_RE = new RegExp(`\\b${AUTO}\\b`), HAUS = "(?:haus|hauser|hausern|pension|hotels?|wohnung|wohnungen|unterkunft|unterkunfte|zimmer|bett|betten|apartment)";
 const SAMMEL = "(?:material|sachen|zeug|gerate|artikel|alles|der|das lager|lager|leute|mitarbeiter|kollegen|personen|stunden|bestand|schichten|auftrage|ruckgaben?|meldungen|positionen|ausgaben)\\b";
 const r = (id, re, x = {}) => ({ id, re: new RegExp(re), ...x });
@@ -79,12 +79,12 @@ const REGELN = Object.freeze({
     r("mat-f11", "\\b(?:gestern|letzte woche|letzten monat|diesen monat|vorgestern)\\b.*\\b(?:raus|rausgegeben|ausgegeben|rausgegangen|raus gegeben|verteilt)\\b|\\b(?:rausgegeben|ausgegeben|rausgegangen|verteilt)\\b|\\b(?:ging|gingen|war|waren)\\b.*\\braus\\b"),
     r("mat-f1", "\\bmuss\\b.*\\b(?:raus|hinaus|mit|geladen werden)\\b|\\b(?:geht|gehen)\\b.*\\b(?:raus|hinaus)\\b|\\b(?:lieferung|lieferungen|liefern|ausliefern)\\b|\\brausgeschickt\\b|\\bwas geht\\b.*\\b(?:an|nach|zum|zur|in|auf)\\b|\\bwas (?:brauchen|braucht)\\b.*\\b(?:die|am|auf|in|bei)\\b"),
     r("mat-f3", "\\bfehl(?:t|en|ende\\w*)\\b|\\breicht (?:das|unser|es)\\b|\\bhat .*\\balles$"),
-    r("mat-f12", `^(?:wo|auf welcher baustelle|an welcher baustelle)(?: \\w+)? (?:ist|sind|liegt|liegen|steht|stehen|steckt)(?: gerade| denn| noch)*(?: das| die| der| den| unser| unsere)? (?!${SAMMEL})(.+)$`, { name: 1 }),
+    r("mat-f12", `^(?:wo|auf welcher baustelle|an welcher baustelle)(?: \\w+)? (?:ist|sind|liegt|liegen|steht|stehen|steckt)(?: gerade| denn| noch)*(?: das| die| der| den| unser| unsere)? (?!${SAMMEL}|(?:die |den |der |unsere? )?baustellen?\\b)(.+)$`, { name: 1 }),
     r("mat-f9", `^(?:wie viele?|haben wir|habe ich|sind|ist|gibt es|reicht|reichen)(?: noch| genug| stuck| rollen| meter| wir| haben)* (?!${SAMMEL})(.+?)(?: (?:noch|da|haben|wir|sind|gibt|es|im|auf|lager|ubrig|ist|genug|jetzt|gerade))+$`, { name: 1, nicht: /\b(?:raus|draussen|zuruck|unterwegs|baustellen?)\b/ }),
     r("mat-f9", `^(?!${SAMMEL}|bestand|(?:der|den|das|unser|unseren) (?:bestand|vorrat)|zeig)(.+?) (?:bestand|wie viel|vorrat|menge)$`, { name: 1 }), r("mat-f9", `^(?:bestand|anzahl|menge|wie viele?|vorrat)(?: von| an)? (?!${SAMMEL})(.+)$`, { name: 1 }),
     r("mat-f10", "\\blagerbestand\\b|\\binventar\\b|\\bim lager\\b|\\bbestand\\b|\\bauf lager\\b", { vor: true }),
     r("mat-f4", "^was hat\\b.*|^welche (?:sachen|gerate) hat\\b|\\b(?:sachen|material|zeug|gerate) von (?!uns)\\w+", { nurWenn: (t, da) => da.person }),
-    r("mat-f4", "^(?:wer hat|bei wem (?:ist|liegt|sind))(?: gerade| noch| denn)* (?:das |die |den |der |ein |eine |einen )?(?!sachen|sein|seine|das letzte|letzte|was|etwas|zeug|material|kein|nicht|auto|wagen|fahrzeug|bus|am |die meisten|das meiste|noch|gestern|heute|morgen|geburtstag|alles|zuletzt)(.+)$", { name: 1, vor: true }),
+    r("mat-f4", "^(?:wer hat|bei wem (?:ist|liegt|sind))(?: gerade| noch| denn)* (?:das |die |den |der |ein |eine |einen )?(?!sachen|sein|seine|das letzte|letzte|was|etwas|zeug|material|kein|nicht|auto|wagen|fahrzeug|bus|am |die meisten|das meiste|noch|gestern|heute|morgen|geburtstag|alles|zuletzt)(.+)$", { name: 1 }),
   ],
   unterkunft: [
     r("unt-f13", "\\bvermieter(?:in|s)?\\b(?!.*\\bschuld)|\\bwem gehort\\b", { nicht: /\b(?:schulden|zahlen|bezahlt)\b/, vor: true }),
