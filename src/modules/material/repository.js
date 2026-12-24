@@ -606,7 +606,7 @@ const kv = {
   /** LE CHEMIN DE RETOUR (clause 232). Un signalement posé par erreur se
    *  RETIRE avec son motif ; il ne s'efface pas. La ligne reste lisible, et
    *  la file cesse de produire le fait au tour suivant. */
-  async nichtErhaltenZuruecknehmen(id, grund, wer = null, { rolle = null } = {}) {
+  async nichtErhaltenZuruecknehmen(id, grund, wer = null, { rolle = null, nurOffen = false } = {}) {
     if (!clean(grund)) throw new Error(NICHT_ERHALTEN_FEHLER.OHNE_GRUND);
     const S = norm(await sGet(MATERIAL_KEY, null));
     const liste = Array.isArray(S.nichtErhalten) ? S.nichtErhalten : [];
@@ -629,7 +629,7 @@ const kv = {
     if (!alt) throw new Error("Meldung nicht gefunden");
     // IDEMPOTENCE — un second retrait n'écrit rien et ne ment pas : il rend la
     // ligne telle qu'elle est déjà.
-    if (alt.zurueckgezogen === true) return meldungLesen(alt);
+    if (alt.zurueckgezogen === true) return meldungLesen(alt); if (nurOffen && meldungStand(alt, S.bewegungen, { inventar: S.inventar, now: new Date() }) !== NICHT_ERHALTEN_STAND.OFFEN) throw new Error(NICHT_ERHALTEN_FEHLER.SCHON_DA);   // MA-3 24.12 : le Mitarbeiter ne reprend que ce que le Lager n'a pas encore remis
     const ts = new Date().toISOString();
     const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
     const neu = meldungLesen({ ...alt, zurueckgezogen: true,
