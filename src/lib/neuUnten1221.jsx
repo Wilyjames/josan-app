@@ -18,7 +18,6 @@
 // ============================================================
 import { schalterAn } from "./schalterKarte.js"; import { infoUnten } from "./infoUnten1223.jsx"; import { platzStil } from "./platzStil1223.jsx";
 
-import { stammWieVorherAn } from "../modules/stammdaten/stammWieVorher1224.js";
 export const NEU_UNTEN = "css:neu_unten_1221";
 export const neuUntenAn = () => { try { return schalterAn(NEU_UNTEN) === true; } catch { return false; } };
 
@@ -60,8 +59,7 @@ const LAGE_ORIGIN = A("lage.kopf", "entlasten.gruss", "zwilling.leitstand", "sta
 export function neuUntenCss() {
   const z = [];
   z.push(`${C}{display:flex;flex-direction:column}`);
-  const pnv = A("stammdaten.planung_nach_vertrag");   // stammdaten:wie_vorher_1224 (24.12) : un réglage avec son « Speichern », il reste en haut
-  z.push(`${C}>:is(${(stammWieVorherAn() ? OBEN_NEU.filter((x) => x !== pnv) : OBEN_NEU).join(",")}){order:1}`);
+  z.push(`${C}>:is(${OBEN_NEU.join(",")}){order:1}`);
   z.push(`${C}>${JOSAN_ENDE}{order:2}`);
   for (const [karte, knopf] of ARBEIT_OBEN) z.push(`${C}>${A(karte)}:has(${A(knopf)}){order:0}`);
   for (const [box, neu, spalte] of INNEN) {

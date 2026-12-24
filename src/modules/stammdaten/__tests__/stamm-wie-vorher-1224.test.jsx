@@ -1,4 +1,4 @@
-// stammdaten:wie_vorher_1224 — AUS : la section telle quelle ; AN : en bas, fermée, entière ; « Planung nach Vertrag » de nouveau en haut ; la colonne du nom.
+// stammdaten:wie_vorher_1224 — AUS : la section telle quelle ; AN : en bas, fermée, entière ; « Planung nach Vertrag » reste en bas, à sa place du 22.12. ; la colonne du nom.
 import { afterEach, expect, it } from "vitest";
 import { renderToStaticMarkup as html } from "react-dom/server";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
@@ -21,9 +21,9 @@ it("AN : une ligne fermée, le titre et tout le contenu y sont", () => {
   karte({ [STAMM_WIE_VORHER]: "an" }); const h = zeigen();
   expect(h).toMatch(/^<details class="gu" data-anker="stammdaten\.was_fehlt_abschnitt">/); expect(h).toContain("Einstellungen: Was fehlt"); expect(h).toContain("<p>Inhalt</p>");
 });
-it("AN : « Planung nach Vertrag » n'est plus descendue ; le reste de css:neu_unten_1221 ne bouge pas", () => {
+it("AN : « Planung nach Vertrag » garde sa place du 22.12. (COORD4, 24.12.) ; css:neu_unten_1221 ne bouge pas", () => {
   const aus = neuUntenCss(); karte({ [STAMM_WIE_VORHER]: "an" });
-  expect(neuUntenCss()).toBe(aus.replace(',[data-anker="stammdaten.planung_nach_vertrag"]', ""));
+  expect(neuUntenCss()).toBe(aus);
 });
 it("la colonne du nom : 28 signes, plus large seulement pour un nom plus long, jamais au téléphone", () => {
   expect(NAME_WIE_VORHER_CSS).toMatch(/^@media\(min-width:621px\)/); expect(NAME_WIE_VORHER_CSS).toContain("min-width:max(28ch,100%)"); expect(NAME_WIE_VORHER_CSS).toContain("field-sizing:content");
