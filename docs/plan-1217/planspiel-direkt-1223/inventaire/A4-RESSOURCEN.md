@@ -415,3 +415,24 @@ Image : `a4/platz-drei-360.jpg` (Material avant et après, Kraftstoff, Ja, über
 Tous les écrans du Chef parcourus avec cette seule lecture en panne. **Trouvés 14 · réparés 12 · restants 2** (paie, pour Z4 : Postfach « Keine Mitarbeiter-Akte », Lohn « ohne Satz » 0,00 €).
 - Wochenplan (3 phrases), Bilanz, WhatsApp, Unbestätigt, Anträge, Notation, Josan (2), Verwaltung (2 : le choix de la personne, les Kosten). L'écran dit « Name nicht gelesen ».
 - Une liste vide sans panne déclarée compte aussi comme non lue.
+
+## Lot 19 — Ouvrir une page écrit quelque chose (24.12., c4/oeffnen-schreibt-1224 @ 90ed6f06a2f, base c4/h98-essai-1224 @ b57a84fab94)
+
+Banc : Chefin ouvre l'accueil, la Lage, la Rentabilität et le Plan sans rien toucher ; une source illisible à la fois ; on compare les magasins et les faits du serveur.
+
+**Ce que l'ouverture écrit quand tout est lu** : conf2 et planungsfaelle (une personne absente encore « bestätigt »), verwaltung (types de document standard), notifv2, smart-bilanz (photo de la semaine), lohnkosten (dépôt pour la Statistik), anschlaege, fahrgemeinschaften et leurs problèmes ; et par les portes du Zwilling : faits, préavis, semaine close, prévision, photographie du jour, Ausfall, Aufträge du catalogue.
+
+| Trouvé | Avant | Après |
+|---|---|---|
+| Semaine en cours illisible : le serveur ferme des faits vrais, pour tous | 2 fermés (« LN fehlt », « Abwesenheit ungeklärt ») | 0 |
+| Anträge illisibles : idem | 1 fermé | 0 |
+| Photo de la semaine (Lage) prise avec une lecture tombée ; elle ne se refait jamais | prise | elle attend |
+| Photo de la semaine, même sans panne : prise pendant que la liste se remplit | 48 sujets sur 113 | 113 sur 113 (10 s sans changement) |
+| Prévision de la semaine suivante, semaine close, photographie du jour (écrites une seule fois) | écrites | elles attendent |
+| Lohnkosten déposées pour la Statistik avec une semaine manquante | pas de garde | rien n'est déposé, l'écran dit « Nicht abgelegt » ; aucun calcul touché |
+
+**Déjà protégé** : Verwaltung (`h3SicherGelesen`), semaines du Leitstand, Fahrgemeinschaft, Material, Unterkunft (lot 17).
+**Pas encore regardé** : les autres profils, et les cloches (notifv2) source par source.
+**Une règle pour tous** : `nichtAllesGeladen()` (lib/planUngelesen.js) avant toute écriture qui ferme, fige ou photographie ; dans un écran, `useAllesGelesen()` (lib/quellenGelesen1223.js), qui repart 5 s après le retour.
+
+Boutons (chasse « un bouton refuse après le clic ») : unterkunft, material, kraftstoff, fuhrpark, verwaltung parcourus, 0 refus vrai.
