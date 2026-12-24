@@ -11,9 +11,9 @@ export const zeitText = (t) => { const ms = typeof t === "number" ? t : Date.par
 export const profilJetzt = () => { const a = verlaufAkteur(); return (a && a.drole) || null; };
 /** L'app ne prête son plan à la feuille « Übernehmen » que dans la vue « Mein digitaler Zwilling » (App.jsx, handFensterMelden). */
 export const imMeinZwilling = (w = globalThis.window) => { try { return /^\/mein_zwilling(\/|$)/.test(w.location.pathname) && !!handFenster(); } catch { return false; } };
-/** Ailleurs : le chemin de la page pleine du Planspiel (geste/vertrag.js). Le choix est déposé, « Mein digitaler Zwilling » s'ouvre et le prend UNE fois. false : rien n'est déposé. */
+/** Ailleurs : le chemin de la page pleine du Planspiel (geste/vertrag.js). Le choix est déposé, « Mein digitaler Zwilling » s'ouvre et le prend UNE fois ; la feuille fermée, l'app revient où la personne était. false : rien n'est déposé. */
 export function uebergeben(geste, w = window, jetzt = Date.now()) {
-  try { w.sessionStorage.setItem(ABLAGE, JSON.stringify({ am: jetzt, geste })); w.history.pushState(w.history.state, "", "/mein_zwilling"); w.dispatchEvent(new w.PopStateEvent("popstate", { state: null })); return true; }
+  try { w.sessionStorage.setItem(ABLAGE, JSON.stringify({ am: jetzt, geste, zurueck: (w.location && w.location.pathname) || null })); w.history.pushState(w.history.state, "", "/mein_zwilling"); w.dispatchEvent(new w.PopStateEvent("popstate", { state: null })); return true; }
   catch { try { w.sessionStorage.removeItem(ABLAGE); } catch { /* pas de mémoire : rien n'y est */ } return false; }
 }
 /** Un lien du Planspiel → l'endroit exact de l'app ; un Kasten du Wochenplan s'ouvre dans sa semaine. */
