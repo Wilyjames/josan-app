@@ -68,7 +68,10 @@ let hinterRf;       // ①c Recht → read_from-Schlüssel (Form T12, erste Anwe
 let rfSchluessel;   // ①c alle read_from-Schlüssel, die als erste Anweisung einer Funktion stehen
 let rfSaat;         // ①c Schlüssel → AN in der Saat ?
 let rfAnGemessen;   // ①c Messung über die Sonderrechte des Codes, alle read_from-Schalter AN
-const { SONDERRECHTE, SERVER_GEPRUEFT, ohneServerpruefung, rechteKatalog } = KATALOG;
+const { SONDERRECHTE_HINTER_SCHALTER, SERVER_GEPRUEFT, ohneServerpruefung, rechteKatalog } = KATALOG;
+// RECHTE-1223 : les droits planspiel.* vivent hors de SONDERRECHTE (au catalogue sous read_from["planspiel:rechte_1223"] seulement), mais le
+// serveur les juge (planspiel_darf_fuer) et SERVER_GEPRUEFT les nomme : ils sont mesurés comme les autres.
+const SONDERRECHTE = Object.freeze([...KATALOG.SONDERRECHTE, ...SONDERRECHTE_HINTER_SCHALTER.filter((s) => s.recht.startsWith("planspiel."))]);
 const WENN_SCHARF = KATALOG.SERVER_GEPRUEFT_WENN_SCHARF || {};
 
 // Türen, die diese Fixture scharf stellt — Standard keine, wie die Saat.
@@ -77,7 +80,7 @@ const SCHARF_IN_FIXTURE = Object.freeze([]);
 // Erste Anweisung `if not [public.]c15_tuer_zu('<tür>') then return …; end if;`
 const TUER_ZUERST = /^\s*(?:declare\b(?:(?!\bbegin\b)[\s\S])*?)?\bbegin\s+if\s+not\s+(?:public\.)?c15_tuer_zu\(\s*'([a-z0-9_]+)'\s*\)\s+then\s+return\b[^;]*;(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;   // M9 (01.12) t12-imbrique : declare sans « begin » — la garde d'un bloc imbriqué ne compte plus (hier : declare\b[\s\S]*? franchissait le premier begin)
 // ①c Erste Anweisung = die Garde der Form T12 (nur diese genaue Form ; A.mig …w1ht ①)
-const T12_ZUERST = /^\s*(?:declare\b(?:(?!\bbegin\b)[\s\S])*?)?\bbegin\s+if\s+not\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s*=\s*'an'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*false\s*\)\s+then\s+(?:return\b[^;]*|raise\s+exception\b[^;]*);(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;   // 30.11 (triage, décision M3) : la garde T12 sous forme « raise exception » (plus stricte que return, ex. urlaub_hausfeiertage_lesen 20261128420000 l.39-42) est reconnue   // M9 (01.12) t12-imbrique : declare sans « begin » — la garde d'un bloc imbriqué ne compte plus (hier : declare\b[\s\S]*? franchissait le premier begin)
+const T12_ZUERST = /^\s*(?:declare\b(?:(?!\bbegin\b)[\s\S])*?)?\bbegin\s+if\s+not\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s*=\s*'an'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*false\s*\)(?:\s+or\s+public\.app_state_ma_sitzung\(\))?\s+then\s+(?:return\b[^;]*|raise\s+exception\b[^;]*);(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;   // 30.11 (triage, décision M3) : la garde T12 sous forme « raise exception » (plus stricte que return, ex. urlaub_hausfeiertage_lesen 20261128420000 l.39-42) est reconnue   // M9 (01.12) t12-imbrique : declare sans « begin » — la garde d'un bloc imbriqué ne compte plus (hier : declare\b[\s\S]*? franchissait le premier begin)
 // M9 (01.12) : la MÊME garde écrite « if coalesce((select c.value ->> '<clé>' from public.app_config c where c.key = 'read_from'), '') <> 'an' then raise|return » (NULL → '' ≠ 'an' : AUS, exactement comme T12) est reconnue — gespraech_termin_ma_anlegen (20261130170300, c828bf7a3c) et gespraech_termin_2_garde (20261130235100, 410b388165) appellent c15_e21_typ_recht derrière elle (hier : non reconnue, leurs droits antrag_krank/_urlaub/_sonstige comptés « prüft OHNE Tür ni clé »)
 const T12_LEER_ZUERST = /^\s*(?:declare\b(?:(?!\bbegin\b)[\s\S])*?)?\bbegin\s+if\s+coalesce\(\s*\(\s*select\s+c\.value\s*->>\s*'([^']+)'\s+from\s+public\.app_config\s+c\s+where\s+c\.key\s*=\s*'read_from'\s*\)\s*,\s*''\s*\)\s*<>\s*'an'\s+then\s+(?:return\b[^;]*|raise\s+exception\b[^;]*);(?:\s*--[^\n]*)?\s*end\s+if\s*;/i;   // M9 (01.12) t12-imbrique : declare sans « begin » — la garde d'un bloc imbriqué ne compte plus (hier : declare\b[\s\S]*? franchissait le premier begin)
 // M9 (01.12) : la FORME CANONIQUE des migrations neuves (doctrine M3 01.12), sans alias :
@@ -117,8 +120,13 @@ beforeAll(async () => {
      
       einstieg: f.offen || f.trig || ruf(f.proname).test(pols) }));
   rfSchluessel = [...new Set(funcs.map((f) => f.rf).filter(Boolean))].sort();
-  const rfLesen = async () => new Map(await Promise.all(rfSchluessel.map(async (k) => [k,
-    (await db.query(`select coalesce((select c.value ->> $1 = 'an' from public.app_config c where c.key = 'read_from'), false) a`, [k])).rows[0].a === true])));
+  // ①d 24.12 (20261224003400) : une ligne app_state_teilrecht de forme « schalter » dont la règle « aus » est « gleich » ne laisse rien passer
+  // de plus tant que read_from[<clé>] n'est pas "ein" : son droit est derrière ce Schalter, comme pour ①c. Toute autre forme compte toujours.
+  const ZEILE_HINTER = `x.regel ->> 'form' = 'schalter' and x.regel -> 'aus' ->> 'form' = 'gleich'`;
+  const zeilenSchalter = (await db.query(`select distinct x.regel ->> 'schalter' k from public.app_state_teilrecht x where ${ZEILE_HINTER}`)).rows.map((r) => r.k);
+  const rfAlle = [...new Set([...rfSchluessel, ...zeilenSchalter])].sort();
+  const rfLesen = async () => new Map(await Promise.all(rfAlle.map(async (k) => [k,
+    (await db.query(`select coalesce((select c.value ->> $1 = $2 from public.app_config c where c.key = 'read_from'), false) a`, [k, zeilenSchalter.includes(k) ? "ein" : "an"])).rows[0].a === true])));
   rfSaat = await rfLesen();
   const tabs = (await db.query(`select table_name from information_schema.tables where table_schema = 'public'
       and table_name in ('app_state_lesematrix', 'app_state_schreibmatrix', 'app_state_eigen_spec', 'app_state_teilrecht')`)).rows
@@ -159,11 +167,17 @@ beforeAll(async () => {
       const pol = (await db.query(`select count(*)::int n from pg_policies
           where position($1 in coalesce(qual, '') || ' ' || coalesce(with_check, '')) > 0`, [lit])).rows[0].n;
       let mt = 0;
-      for (const tb of tabs) mt += (await db.query(`select count(*)::int n from public.${tb} x where position($1 in x::text) > 0`, [recht])).rows[0].n;
+      const zu = [];   // ①d les Schalter AUS qui retiennent une ligne de ce droit
+      for (const tb of tabs) {
+        if (tb !== "app_state_teilrecht") { mt += (await db.query(`select count(*)::int n from public.${tb} x where position($1 in x::text) > 0`, [recht])).rows[0].n; continue; }
+        for (const z of (await db.query(`select case when ${ZEILE_HINTER} then x.regel ->> 'schalter' end k from public.${tb} x where position($1 in x::text) > 0`, [recht])).rows) {
+          if (z.k == null || rfStand.get(z.k) === true) mt += 1; else zu.push(z.k);
+        }
+      }
       const ed = new RegExp(`(rechtFuer|p_recht:)\\s*\\(?\\s*"${recht.replace(/\./g, "\\.")}"`).test(edge);
       if (fn + pol + mt > 0 || ed) g.add(recht);
-      else if (treffer.length) {
-        const tu = [...new Set(treffer.flatMap((x) => x.tueren))].sort(), rk = [...new Set(treffer.flatMap((x) => x.rf))].sort();
+      else if (treffer.length || zu.length) {
+        const tu = [...new Set(treffer.flatMap((x) => x.tueren))].sort(), rk = [...new Set([...treffer.flatMap((x) => x.rf), ...zu])].sort();
         if (tu.length || !rk.length) hinter.set(recht, tu);   // C15-Türen : wie bisher (ohne Tür und ohne Schalter → ② sagt es)
         if (rk.length) hinterR.set(recht, rk);                // ①c read_from-Schalter
       }
@@ -171,7 +185,7 @@ beforeAll(async () => {
     return { gemessen: g, hinter, hinterRf: hinterR };
   };
   ({ gemessen, hinter: hinterSchalter, hinterRf } = await messen(tafel, SONDERRECHTE.map((s) => s.recht)));
-  rfAnGemessen = (await messen(tafel, SONDERRECHTE.map((s) => s.recht), new Map(rfSchluessel.map((k) => [k, true])))).gemessen;   // ①c
+  rfAnGemessen = (await messen(tafel, SONDERRECHTE.map((s) => s.recht), new Map(rfAlle.map((k) => [k, true])))).gemessen;   // ①c
 
   // ①b · SCHARF. Kandidaten: jedes Sonderrecht des Katalogs (Code und Server-Tabelle).
   kandidaten = [...new Set([...SONDERRECHTE.map((s) => s.recht),
@@ -230,6 +244,11 @@ describe("C15 · E21 · ①c read_from-Schalter der Form T12 (E7 432980, OUI M4,
   const PRUEF = "if coalesce(public.hat_recht('sonder.z'), false) then return new; end if;\n";
   it("nur die genaue Garde als ERSTE Anweisung zählt (Mutanten : ohne Garde, Garde nach dem hat_recht, andere Form)", () => {
     expect((KOPF + GARDE + PRUEF + "end").match(T12_ZUERST)?.[1]).toBe("x:y");
+    // 24.12 : verlauf_antrag_motiv_typen (20261223520100) sort aussi pour la session Mitarbeiter ; un « or » de plus n'affaiblit pas la garde
+    const ODER = GARDE.replace("false) then", "false)\n     or public.app_state_ma_sitzung() then");
+    expect((KOPF + ODER + PRUEF + "end").match(T12_ZUERST)?.[1]).toBe("x:y");
+    expect(KOPF + ODER.replace("or public.app_state_ma_sitzung()", "and public.app_state_ma_sitzung()") + PRUEF + "end", "« and » : la garde ne tient plus").not.toMatch(T12_ZUERST);
+    expect(KOPF + ODER.replace("app_state_ma_sitzung", "andere") + PRUEF + "end", "autre fonction, non admise").not.toMatch(T12_ZUERST);
     expect(KOPF + PRUEF + "end", "ohne Garde").not.toMatch(T12_ZUERST);
     expect(KOPF + PRUEF + GARDE + "end", "Garde NACH dem hat_recht").not.toMatch(T12_ZUERST);
     expect(KOPF + GARDE.replace("= 'an'", "= 'ein'") + PRUEF + "end", "andere Form").not.toMatch(T12_ZUERST);
@@ -289,6 +308,12 @@ describe("C15 · E21 · ①c read_from-Schalter der Form T12 (E7 432980, OUI M4,
     expect(rfSaat.get("notation:note_korrigieren_server")).toBe(false);
     expect(gemessen.has("sonder.note_korrigieren")).toBe(false);
     expect(SERVER_GEPRUEFT.includes("sonder.note_korrigieren")).toBe(false);
+  });
+  it("003400 : sonder.kontrolle_vorbereiten ne tient qu'à une ligne « schalter » (dokumente:kontrolle_vorbereiten), Saat AUS — NICHT in SERVER_GEPRUEFT", () => {
+    expect(hinterRf.get("sonder.kontrolle_vorbereiten")).toEqual(["dokumente:kontrolle_vorbereiten"]);
+    expect(rfSaat.get("dokumente:kontrolle_vorbereiten")).toBe(false);
+    expect(rfAnGemessen.has("sonder.kontrolle_vorbereiten")).toBe(true);
+    expect(SERVER_GEPRUEFT.includes("sonder.kontrolle_vorbereiten")).toBe(false);
   });
   it("jedes Recht hinter einem read_from-Schalter : Schalter in der Saat AUS, nicht in SERVER_GEPRUEFT, mit dem Schalter AN gemessen", () => {
     for (const [recht, keys] of hinterRf) {

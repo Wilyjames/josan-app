@@ -31,6 +31,7 @@ export const ZP_CSS = ".zp .zp-kopf{display:flex;flex-wrap:wrap;align-items:base
   + ".zp .v2e-karte>details>summary{font-size:var(--fs-sm);font-weight:600}"
   + ".zp .zp-vor,.zp .zp-getan{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border:1px solid var(--akzent-tx);border-radius:.875rem;background:var(--flaeche)}.zp .zp-vor>p,.zp .zp-getan>p{margin:0}"
   + ".zp .zp-vor .zp-zeilen,.zp .zp-getan .zp-zeilen{max-width:34rem}.zp .zp-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}.zp .zp-fehler{color:var(--st-gefahr);font-size:var(--fs-sm);font-weight:600}"
+  + ".zp .zp-gelernt{display:flex;flex-direction:column;gap:.25rem;padding:.625rem .875rem;border-left:.1875rem solid var(--akzent-tx);border-radius:.375rem;background:color-mix(in oklab,var(--akzent) 10%,var(--flaeche))}.zp .zp-gelernt p{margin:0;font-size:var(--fs-sm);line-height:1.45}"
   + "@media(prefers-reduced-motion:reduce){.zp .zp-plan{transition:none}}";
 
 /** Les noms de la liste déjà chargée : identifiant → nom. Absent : la fonction seule (« eine Person »). */

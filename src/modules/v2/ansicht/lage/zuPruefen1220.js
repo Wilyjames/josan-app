@@ -17,7 +17,7 @@ export const V2_LAGE_ZU_PRUEFEN = "fix:v2_lage_zu_pruefen_1220";
 export const zuPruefenAn = () => { try { return schalterAn(V2_LAGE_ZU_PRUEFEN) === true; } catch { return false; } };
 
 export const DIENST_GRUPPEN = Object.freeze([
-  { key: "blockiert", stand: "verhindert", text: "blockiert" },
+  { key: "blockiert", stand: "verhindert", text: "nicht möglich" },
   { key: "zu_pruefen", stand: "zu_pruefen", text: "zu prüfen" },
   { key: "fragil", stand: "fragil", text: "fragil" },
   { key: "bereit", stand: "bereit", text: "bereit" },

@@ -40,3 +40,30 @@ export function antragGenehmigt(stand, id) {
 export function ohneAbwesenheitSchritt(g) {
   return g && Array.isArray(g.offen) ? { ...g, offen: g.offen.filter((x) => !(x && /^Zuerst die Abwesenheit/.test(String(x.text || "")))) } : g;
 }
+
+/**
+ * « An die Einsatzleitung geben » : le profil qui voit la suite n'écrit pas au plan (Fuhrpark, Unterkunft …). La solution du moteur part
+ * comme Aufgabe à la Einsatzleitung, par le chemin des Aufgaben de l'app (ses règles et ses droits jugent, rien n'est changé ici).
+ * @param o.sicht  la ligne (sicht.js) ; o.plan : ses pas (besterPlan/sicht.js) ; o.fall : le geste en clair ; o.wer : { name, drole }
+ * @returns Promise<{ ok: true, id } | { ok: false, grund }>
+ */
+export function aufgabeAus({ sicht, plan, fall = "", wer = {}, schluessel = "", frist = "" }) {
+  const t = (x) => (x == null ? "" : String(x)).trim(), zeilen = Array.isArray(plan && plan.zeilen) ? plan.zeilen : [];
+  if (!sicht || !sicht.loesung || !sicht.loesung.da || !t(plan && plan.titel)) return null;
+  let h = 0; for (const c of `${schluessel}|${plan.titel}`) h = (h * 31 + c.charCodeAt(0)) | 0;
+  return { clientRequestId: `folgen-${(h >>> 0).toString(36)}`, besitzerRolle: "einsatzleiter", titel: `Ersatz: ${t(plan.titel)}`.slice(0, 120), prioritaet: "wichtig", deadline: /^\d{4}-\d{2}-\d{2}$/.test(frist) ? frist : null, quelle: "zugewiesen",
+    zugewiesenVon: t(wer.name), gesetztVon: t(wer.drole),
+    beschreibung: ["Aus dem Digitalen Zwilling.", [t(fall), t(sicht.satz)].filter(Boolean).join(": "), ...zeilen.map((z) => `- ${[[z.tag, z.zeit].filter(Boolean).join(" · "), z.ort, `${t(z.wer)} ${(z.tut || []).join(" · ")}`.trim()].filter(Boolean).join(" · ")}`)].filter(Boolean).join("\n") };
+}
+/** La Frist est-elle exigée pour cette Aufgabe ? La MÊME fonction que la porte des Aufgaben (K23.9) — rien n'est recopié ici. */
+export async function fristNoetig(aufgabe, pflicht = null) {
+  if (!aufgabe || aufgabe.deadline) return false;
+  try { return !!(pflicht || (await import("../koordination/logic.js")).fristPflichtFuerAuftrag)(aufgabe); } catch { return false; }
+}
+export async function anEinsatzleitung(aufgabe, repo = null) {
+  if (!aufgabe) return { ok: false, grund: "Hier gibt es keinen Vorschlag zum Weitergeben." };
+  try {
+    const K = repo || (await import("../koordination/repository.js")).koordinationRepository, r = await K.todoSpeichern(aufgabe);
+    return r && r.id ? { ok: true, id: r.id } : { ok: false, grund: "Die Aufgabe ist nicht angelegt." };
+  } catch (e) { return { ok: false, grund: e && e.message ? e.message : String(e) }; }
+}
