@@ -15,7 +15,7 @@ export const BERICHT_VERTRAG = "zwilling-bericht-1224/1";
 const n = (k, eins, viele) => `${k} ${k === 1 ? eins : viele}`;
 
 function zeile(s) {
-  return { id: s.id, von: s.von, um: s.zeit == null ? "" : `${uhrDe(s.zeit)} Uhr`, name: s.name || "Ablauf ohne Namen", was: [s.was, s.schritt].filter(Boolean).join(" · "),
+  return { id: s.id, von: s.von, um: s.zeit == null ? "" : `${uhrDe(s.zeit)} Uhr`, name: s.name || "Ablauf ohne Namen", was: [s.was === "Auftrag" ? "" : s.was, s.schritt].filter(Boolean).join(" · "),   // « Auftrag » seul ne dit rien
     art: s.art === "getan" ? (s.nachJa ? "nachJa" : "allein") : s.art === "wartet" ? "angekuendigt" : s.art === "korrigiert" ? "zurueck" : "fehler",
     ergebnis: s.art === "getan" && s.ergebnis ? s.ergebnis.wort : s.grund || "", geprueft: !!(s.ergebnis && s.ergebnis.geprueft), bis: s.art === "wartet" && s.bis != null ? `${uhrDe(s.bis)} Uhr` : "" };
 }
