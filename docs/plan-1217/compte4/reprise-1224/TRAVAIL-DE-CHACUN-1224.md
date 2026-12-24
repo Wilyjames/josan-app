@@ -36,3 +36,9 @@
 
 ## Numéros de migration, une seule vérité
 010000 Z1 posée · 010100 Z1 (oeffnung_teil) · 010200 MA-3 · 010400, 010500 Z0 (droits 6, 7) · 010600 Z0 posée · 010700 A4 posée · 010800, 010900 Z1 · 011000 A1 · 011100 SMART-3 · 011200 Z1 · 011300 A4 · 011400 MA-3 (réserve) · 011500 JUMEAU-2 (messung_leer, PAS 010700) · 011600 Z3. **Prochain libre : 20261224011700.**
+
+## État des trains (COORD, 19:56)
+- Train 31 : en production, avec le correctif de la Tagesübersicht (zug31d, 19:54, STARTET SAUBER, 0 erreur). Neuf clés allumées en production à 19:54.
+- Train 32 : tête 4d0c1e368fd (c4/zug32-stand-1915), migrations 009400, 009600, 009700 posées test et production ; en route vers le test puis la production depuis 19:55.
+- Train 33 : c4/zug33-stand-1950 @ f5be323d906. Dedans : 708af430855, 9e6135515037, d683d258215, b9584893ae0, cfb31282786, 0ce7ef8a715, b5c0bb2f440, 3694021a392, bfdf7b4de9c, 4354c6fbc7f, df04992dab1, 7fc4163f524, 7e17228612e, d7bb1d1d2c1, f9b1fca45af, 0e2795239f9, f54daa022a9. Attendus : SMART-3 (008800), A5, S1, LOTS-VILLE, K7 (011700), MAQUETTE « Start ». Essais en cours.
+- Numéro de migration suivant : 20261224011800.
