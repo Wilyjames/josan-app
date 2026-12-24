@@ -78,7 +78,7 @@ describe("audit2 perf P3 — le ménage du cache ne retire plus les fichiers du 
   });
   it("le câblage : sw.js porte le marqueur, le ménage passe la liste, et un fichier /assets/ en cache n'est jamais réécrit", () => {
     expect(SW).toContain("const BUILD_ASSETS = " + MARKE_BUILD + ";");
-    expect(SW).toMatch(/zuVielAssets\(eintraege\.map\(\(r\) => r\.url\), MAX_ASSETS, BUILD_ASSETS\)/);
+    expect(SW).toMatch(/zuVielAssets\(eintraege\.map\(\(r\) => r\.url\), MAX_ASSETS, BUILD_ASSETS, deltaVorlagen/);
     const zweig = SW.match(/if \(istGehasht && !teilAnfrage\) \{[\s\S]*?\n {2}\}/);
     expect(zweig && zweig[0]).toMatch(/if \(r && !\(istSkript && \/text\\\/html\/i\.test\(typ\)\)\) return r;/);
   });
