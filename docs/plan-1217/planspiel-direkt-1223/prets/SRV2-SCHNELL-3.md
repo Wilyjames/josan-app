@@ -313,7 +313,7 @@ Aucun droit ne change, aucune clé neuve, chaque migration a son inverse. Les qu
 
 **Épreuves :** deux bancs neufs verts. 670000 : chaque compte, chaque clé du magasin sauf `state:dokumente`, même réponse ; le banc devient rouge quand on retire la garde des écritures. 671000 : semaines passées, courante, futures, envoyées par nom ou par numéro, étiquettes impossibles, clé allumée et éteinte.
 **Bancs voisins (sans navigateur), sur `c4/h98-erste-oeffnung-1224` :** 275 fichiers, 3 050 épreuves. 10 rouges dans 11 fichiers ou préparations ; les mêmes, mot pour mot, sur la base sans mes migrations. Un seul venait de moi : `b6-woche-gesendet…` ⑤, qui rejouait un vieux texte par-dessus 671000 ; sa chaîne rejoue maintenant 671000 aussi, vert (5/5).
-**Sur la nouvelle tête** (`c4/h98-ma-schnell-1224`, parti de `c4/h98-naechste-1224` @ 97c5790ee50) : NEUVE_TETE_ICI
+**Sur la nouvelle tête** (`c4/h98-ma-schnell-1224`, parti de `c4/h98-naechste-1224` @ 97c5790ee50) : 350 fichiers voisins, 3 793 essais, 3 657 verts, 11 rouges. Huit fichiers rouges le sont aussi sur la base. Les trois autres : `wache1-jede-tabelle` (cause 20261224000500, corrigée dans `c4/h98-prod-gleich-1224`), `stamm-oeffnen-browser` (demande un vrai navigateur et une construction de l'app, pas joué ici), `spiegel-inkrementell-pglite` (une mesure de durée, rejouée seule : résultat pas encore connu).
 
 ## 14. La production comparée au dépôt (empreintes de COORD2)
 
@@ -406,3 +406,26 @@ Les deux paquets et `GET planspiel_fassung` n'étaient pas dans le premier relev
 - **Production :** `prets/SRV2-SCHNELL-sonde-lesen.sql`, en transaction « read only » : la base refuse toute écriture. Les demandes qui écrivent (`zwilling_fakten_lesen`, `zwilling_messung_lesen`) n'y sont pas.
 - **Staging seulement :** `prets/SRV2-SCHNELL-sonde-ville.sql`, l'ouverture entière.
 Ma première version voulait jouer l'ouverture entière en production et l'annuler à la fin : contraire à la règle « nos essais n'écrivent jamais dans la vraie base ». COORD4 l'a arrêtée, elle n'y a pas tourné.
+
+## 20. La sonde de lecture en production (24.12., second passage) : les vrais temps, demande par demande
+Toute l'ouverture : **2 828 ms** au serveur. Les plus lourdes : `planspiel_lese_sicht_1223` 388 ms, `netz_zwilling_verlauf` 240, `tagesbericht_team` 183, `plan_wochen_lesen` 144 + 139 + 33, `planspiel_zeit_lesen_1223` 134, `planspiel_kom_lesen` 120.
+- **`verlauf_seite_brut` est saine :** 9 à 21 ms par appel. **`kv_zeilen_lesen` aussi :** moins de 15 ms par clé, sauf `state:dokumente` 68 (2,7 Mo), `state:msgs` 38 (1,6 Mo), `state:fuelreq` et `state:zeitbefunde` 18. Leur grand total de la journée vient du nombre d'appels.
+- **`plan_wochen_lesen` :** réécriture essayée, aucun gain, abandonnée. L'app la demande trois fois avec des semaines qui se recouvrent (3 dans 15 dans 26) : 316 ms et 3,8 Mo au lieu de 139 ms et 1,7 Mo. Transmis à Z1.
+- **`planspiel_kom_lesen` :** laissée, cause de production inconnue, environ 10 ms à gagner sur la base locale.
+- Le temps propre par fonction n'est pas lisible en production (réglage refusé).
+
+## 21. Quatre lectures de plus — `c4/h98-schnell-3-1224` @ 020280a3279, ÉCRITES, NON POSÉES
+Toujours le même défaut : la même question de droit posée à chaque ligne. Temps mesurés sur la base locale, remplie de données inventées.
+| Migration | Quoi | Avant → après | En production aujourd'hui |
+|---|---|---|---|
+| 20261224001200 (après 1100) | Droits de la Ville : une clé visible est « offen », sa valeur n'est plus lue | 65 → 48 ms | 388 ms avec 1100 ou avant, selon l'heure du relevé |
+| 20261224001400 | `tagesbericht_team` : le droit demandé une fois par personne, plus par jour écrit (334 → 16 fois) | 68 → 10 ms | 183 ms |
+| 20261224001500 | `planspiel_zeit_lesen_1223` : le droit sur les demandes de plein demandé une fois, plus 1 500 fois | environ 400 → 49 ms | 134 ms |
+| 20261224001600 | `zwilling_stufe5_lesen` : le seuil cherché seulement pour les lignes du catalogue qui ont une ancre | environ 45 → 25 ms | 78 ms |
+**Droits :** aucun changé. 1500 ajoute `planspiel_zeit_tank_1224()` : mêmes conditions que la table (`app_state_lesbar('state:fuelreq')` et `konto_gueltig()`), fermée à anon ; le banc compare, compte par compte, sa réponse à la lecture directe de la table. La règle d'accès de la table ne bouge pas.
+**Preuve :** 126 réponses comparées (16 rôles, un compte inconnu, personne), 0 différence ; `drei-lesungen-1224.test.js` 3/3 ; dossier `srv2-schnell2-1223` 43/43. Voisins (139 fichiers) : pas encore joués.
+
+## 22. Les index et la tâche sans fichier — `c4/h98-prod-gleich-1224` @ 6d0b072a6cd
+**20261224001300** : 12 index en double que la production n'a plus, et la tâche `zwilling-vertretung-rechte-1223`. Rien à poser en production.
+**Voisins :** première moitié, 87 fichiers, 903 essais, 6 rouges. Cinq venaient de l'arbre d'essai sans `docs/` : rejoués verts. Le sixième est le balayage `garde-ausfuehrung` : `planspiel_gedaechtnis_zahlen` et `planspiel_regler_zahlen`, déjà sur la tête commune, n'y sont pas inscrites. Seconde moitié en attente.
+**Constat, à décider :** en production `zwilling_auftrag_ja` regarde si le Ja est tombé avant de vérifier le droit. Un compte sans droit qui connaît l'identifiant reçoit alors PT409 au lieu de 42501 ; il ne peut rien valider. Texte de la production gardé tel quel.

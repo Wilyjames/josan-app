@@ -52,10 +52,16 @@ Branches `c4/app-srv-schnell-1223` (1 à 17, en production) et `c4/app-srv-schne
 | 46 | Première ouverture de la Ville : catalogue rapporté 1,19 Mo | 667000 et `teileVorab.js` | 1 190 → 4 ko quand l'appareil les a | 667000 en production ; l'écran chez Z1 |
 | 47 | App du Mitarbeiter : 452 fois « qui es-tu ? » | 670000 | voir 48 | posée dans les deux bases (COORD4) |
 | 48 | App du Mitarbeiter : chaque semaine calculée deux fois | 671000 | avec 670000 : 418 → 130 ms | posée dans les deux bases (COORD4) : 380 à 530 → 83 à 141 ms |
-| 49 | Relais des mails : 8 Mo de fiches ouverts à chaque passage | 20261224001000 | 76 → 18 ms | FAIT au banc ; à poser |
-| 50 | Où passe le temps AUJOURD'HUI en production | `prets/SRV2-SCHNELL-jour.sql` | | ATTEND COORD2 |
+| 49 | Relais des mails : 8 Mo de fiches ouverts à chaque passage | 20261224001000 | 76 → 18 ms | FAIT, en production : 99 → 26 ms (COORD4) |
+| 50 | Où passe le temps AUJOURD'HUI en production | `prets/SRV2-SCHNELL-jour.sql` | | FAIT, fiche sections 19 et 20 |
 | 51 | 30 fonctions de la production absentes d'une base neuve | 13 fichiers, `c4/h98-prod-gleich-1224` | 4 811 empreintes égales, plus rien ne manque | FAIT au banc ; rien à poser en production |
-| 52 | Colonnes, contraintes, index : pareils ? | `prets/SRV2-SCHNELL-empreintes-tables.sql` | | ATTEND COORD2 |
-| 53 | Ouverture de la Ville : `planspiel_lese_sicht_1223` juge 2 001 lignes du Verlauf pour dire « offen » | 20261224001100, `c4/h98-schnell-3-1224` | environ 100 → 65 ms (Geschäftsführung), 15 profils × 634 tables : même réponse | FAIT au banc ; à poser |
+| 52 | Colonnes, contraintes, index : pareils ? | `prets/SRV2-SCHNELL-empreintes-tables.sql` | | FAIT : écarts expliqués, 20261224001300 pour les index |
+| 53 | Ouverture de la Ville : `planspiel_lese_sicht_1223` juge 2 001 lignes du Verlauf pour dire « offen » | 20261224001100, `c4/h98-schnell-3-1224` | environ 100 → 65 ms (Geschäftsführung), 15 profils × 634 tables : même réponse | FAIT, en production depuis 06:37 : 934 → 870 ms (COORD4) |
+| 54 | Droits de la Ville : la valeur de 91 clés lue pour dire « offen » | 20261224001200, après 1100 | 65 → 48 ms | FAIT au banc ; voisins en attente |
+| 55 | `tagesbericht_team` : le droit demandé pour chaque jour écrit | 20261224001400 | 68 → 10 ms | FAIT au banc ; voisins en attente |
+| 56 | `planspiel_zeit_lesen_1223` : le droit demandé pour chaque demande de plein | 20261224001500 | environ 400 → 49 ms | FAIT au banc ; voisins en attente |
+| 57 | `zwilling_stufe5_lesen` : seuil cherché pour tout le catalogue | 20261224001600 | environ 45 → 25 ms | FAIT au banc ; voisins en attente |
+| 58 | `plan_wochen_lesen` demandé trois fois, semaines qui se recouvrent | côté app | 316 → 139 ms possibles | CHEZ Z1 |
+| 59 | `zwilling_auftrag_ja` : état lu avant le droit (PT409 au lieu de 42501) | | | À DÉCIDER par COORD4 |
 
 **Vérifié, pas un défaut :** au banc, un Mitarbeiter recevait `state:dokumente` en entier. Cela vient du monde inventé, où les portes (`app_state_c15_schalter`) sont ouvertes. Portes fermées : aucun document. La lecture pour COORD2 demande maintenant l'état des portes en production.
