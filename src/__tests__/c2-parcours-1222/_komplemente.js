@@ -414,6 +414,9 @@ export const A5_APP = Object.freeze([
 export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" zahl={zahlOderStrich(euro(lohnS),\"app:stammdaten\")}><div className=\"geld-banner", " zahl={euro(lohnS)}><div className=\"geld-banner"]),
   Object.freeze(["{tt(\"h geplant · Lohn ≈\")} <b>{zahlOderStrich(euro(lohnS),\"app:stammdaten\")}</b>{ohneSatz&&!namenUngelesen()?<span", "{tt(\"h geplant · Lohn ≈\")} <b>{euro(lohnS)}</b>{ohneSatz?<span"]),
+  // S5 (24.12) : les heures de la ligne du mois, pour Koordination et gfcockpit
+  Object.freeze([" lohnStunden={props.lohnIstAbweichung} goto={go}/>}", " goto={go}/>}"]),
+  Object.freeze(["={props.lohnAbrechnungUngesehen} lohnStunden={props.lohnIstAbweichung}", "={props.lohnAbrechnungUngesehen}"]),
   // S5 (24.12) : l'écran Lohn-Monat s'ouvre sur le mois de la ligne (lohnMonatWunsch ; personne ne l'a posé : comme hier)
   Object.freeze([" import { lohnMonatWunsch } from \"../modules/lohn/monatWunsch1223.js\"; function ft3()", " function ft3()"]),
   Object.freeze(["const c=lohnMonatWunsch()||ft3Monat(ft3())", "const c=ft3Monat(ft3())"]),

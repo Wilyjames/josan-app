@@ -2,7 +2,7 @@
 import { describe, expect, it } from "vitest";
 import { kompassZahl, lohnMinuten, zeilenVon, LOHN_SATZ } from "../entscheidungZeilen.js";
 import { kompassFuerProfil, ohneVertagte } from "../kompass.js";
-import { josanZahl } from "../smart/beifahrer.js";
+import { josanZahl } from "../smart/beifahrer.js"; import { zeilenStunden } from "../../components/zeilenWorte.js";
 import { radarSicht } from "../../modules/koordination/sichten.js";
 import { wasLiegtBei } from "../../modules/zwillingNeu/kern/liste.js"; import { zahlenVon } from "../../modules/zwillingNeu/kern/bestand.js";
 
@@ -17,14 +17,16 @@ describe("eine Zeile je Monat", () => {
     expect(z.map((x) => [x.monat || null, x.gruppe ? x.anzahl : 1]).sort()).toEqual([["2026-10", 10], ["2026-11", 3], [null, 1]].sort());
     expect(z.find((x) => x.monat).text).toBe(LOHN_SATZ);
   });
-  it("les heures en plus et en moins ; un cas sans mesure : pas de total", () => {
-    expect(z.find((x) => x.monat === "2026-10").stunden).toEqual({ mehr: 240, weniger: 120 });
+  it("les heures en plus et en moins ; un cas sans mesure : le total dit combien il en a lu", () => {
+    expect(z.find((x) => x.monat === "2026-10").stunden).toEqual({ mehr: 240, weniger: 120, von: 10 });
     expect(zeilenVon(f, null).find((x) => x.monat === "2026-10").stunden).toBe(null);
-    expect(zeilenVon(f, lohnMinuten({ lohnIstAbweichung: welt.lohnIstAbweichung.slice(1) })).find((x) => x.monat === "2026-10").stunden).toBe(null);
+    expect(zeilenVon(f, lohnMinuten({ lohnIstAbweichung: welt.lohnIstAbweichung.slice(1) })).find((x) => x.monat === "2026-10").stunden).toEqual({ mehr: 210, weniger: 120, von: 9 });
+    expect(lohnMinuten({ lohnStunden: welt.lohnIstAbweichung })).toEqual(lohnMinuten(welt)); expect(lohnMinuten({})).toBe(null);
+    const o = z.find((x) => x.monat === "2026-10"); expect(zeilenStunden(o)).toBe("Mehr: 4 Std. · Weniger: 2 Std."); expect(zeilenStunden({ ...o, stunden: { ...o.stunden, von: 9 } })).toContain("(Stunden für 9 von 10 gelesen)"); expect(zeilenStunden({ ...o, stunden: null })).toBe("Stunden: nicht gelesen");
   });
   it("deux personnes sur la même Schicht : un cas, leurs heures ajoutées", () => {
     const w = { lohnIstAbweichung: [{ sid: "a", tag: "2026-10-01", minuten: 30 }, { sid: "a", tag: "2026-10-01", minuten: 60 }, { sid: "b", tag: "2026-10-02", minuten: -30 }] };
-    expect(zeilenVon(radarSicht("lohn", w).fakten, lohnMinuten(w)).find((x) => x.monat).stunden).toEqual({ mehr: 90, weniger: 30 });
+    expect(zeilenVon(radarSicht("lohn", w).fakten, lohnMinuten(w)).find((x) => x.monat).stunden).toEqual({ mehr: 90, weniger: 30, von: 2 });
   });
   it("aucun cas ne se perd", () => expect(alleIds(z)).toEqual(f.map((e) => e.id).sort()));
 });
