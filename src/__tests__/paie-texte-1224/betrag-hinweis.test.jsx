@@ -40,5 +40,10 @@ describe("bandeau des montants", () => {
     for (const p of ["qm", "einsatzleiter"]) for (const s of ["lohnauto", null]) expect(h(p, s), p).toContain(LOHN_BETRAG_HINWEIS);
     for (const p of ["lohn", "master"]) expect(h(p), p).toBe("");
   });
+  it("« Lohnabrechnungen » ne montre que des fichiers : le bandeau n'y promet aucun montant ; qui ne les voit nulle part garde l'ancienne phrase", () => {
+    expect(h("teamleiter", "abrechnungen")).toBe("");
+    expect(h("qm", "abrechnungen")).toContain(LOHN_BETRAG_HINWEIS);
+    expect(fs.readFileSync("src/legacy/App.jsx", "utf8")).toContain('{view==="lohn"&&<><LohnBetragHinweis drole={drole} schirm="abrechnungen"/>');
+  });
   it("l'app dit au bandeau quel écran il précède", () => expect(fs.readFileSync("src/legacy/App.jsx", "utf8")).toContain('{view==="lohnauto"&&<><LohnBetragHinweis drole={drole} schirm="lohnauto"/>'));
 });

@@ -29,6 +29,7 @@ function zeigtBetraege(drole, schirm) {
 export default function LohnBetragHinweis({ drole, schirm = null }) {
   if (hatRecht("lohn.betraege_lesen", drole) && hatRecht("lohn.select", drole)) return null;
   const zeigt = zeigtBetraege(drole, schirm);
+  if (schirm === "abrechnungen" && zeigt !== "nein") return null;   // « Lohnabrechnungen » : des fichiers, aucun montant ; la phrase « zeigt dir die Beträge » y serait fausse
   return (
     <div className="hint rf-lohn-betrag-hinweis" role="note" data-anker="lohn.betrag_hinweis" style={{ marginBottom: 10 }}>
       {zeigt === "nein" ? <>🔒 {tt(LOHN_BETRAG_HINWEIS)}</> : <>{tt("Diese Ansicht zeigt dir die Beträge je Person.")}{zeigt === "ohne_buero" ? ` ${tt("In der Liste unter „Büro“ steht dafür ein Strich.")}` : ""}</>}

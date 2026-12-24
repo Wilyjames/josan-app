@@ -5867,7 +5867,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
             saetzeCent={props.saetzeCent} klaerungen={zbKlaerungen}
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
-        {view==="lohn"&&<><LohnBetragHinweis drole={drole}/><LohnView {...props}/></>}
+        {view==="lohn"&&<><LohnBetragHinweis drole={drole} schirm="abrechnungen"/><LohnView {...props}/></>}
         {/* 12.10.2026 · M6 — LE FIL DE KLÄRUNG S'OUVRE PAR LA MÊME PORTE.
             Le Lohn-Monat voit les Klärungen d'une case depuis ce jour ; il
             doit pouvoir aller au fil, comme le volet « Zeiterfassung » de
