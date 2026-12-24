@@ -42,3 +42,15 @@
 - **Ne pas allumer : cela ne ferait rien.** Le côté serveur est là (tables en production, 44 essais verts sur le train 34), mais le côté app (`src/lib/feldMerge.js`) a été retiré le 11.11. (d1098b19e07) et n'est pas revenu.
 - Raison du retrait : deux tables n'avaient pas leur classe dans `tabellen_klassen`. Ce n'était pas un défaut du lot.
 - Pour le finir : reprendre l'app de 7748421ce03, donner la classe aux deux tables, brancher l'avis à l'écran (jamais fait).
+
+## 7. Suite, 24.12., 21:20
+Selon COORD : les trois clés du point 1 sont allumées depuis le train 32 ; `lohn:nachtrag_vma_1224` et `lohn:verlauf_nachtrag_1224` s'allument avec le 34.
+
+| Clé | Ce qui est réglé | Ce qui manque encore |
+|---|---|---|
+| `statistik:kosten_eintragen_1224` | les deux nombres sont égaux (0065147e024, images 28, 37, 40) | OUI de MA-TELEFON et CSS-BUERO, demandé |
+| `zwilling:buero_frage_1224` | refait à 21:10 (c0cdfb976ac) | OUI demandé ; ce sha en ligne ; migration 20261224012900 |
+| `ma:plan_geoeffnet_1224` | image de la ville : `bilder-J1-NG/handy-geoeffnet.png` | OUI demandé |
+| `material:verlust_lohnabzug_1224` | — | image, OUI, migration 20261224011300 |
+| `zwilling:ein_gedaechtnis_1224` | images de la Lage et de Wily faites, mais sans la mise en page de l'app | images dans l'app montée et dans la ville, OUI |
+| `kraftstoff:alarm_server` | — | reste éteinte, mise en ligne refusée |
