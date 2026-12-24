@@ -195,7 +195,7 @@
    ]
   },
   "src/lib/ketten/erneuerung.js": {
-   "lignes": 197,
+   "lignes": 216,
    "tranches": [
     [
      1,
@@ -204,8 +204,8 @@
     ],
     [
      110,
-     197,
-     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe."
+     216,
+     "erneuerungVorschlaege(welt): liest Fristen nachweisLaeuftAb/fahrzeugTuevLaeuftAb/fuehrerscheinLaeuftAb/materialRueckgabeUeberfaellig, Horizont 30 Tage fest (kein Regler), betroffene Schichten -> zusaetzlich ersatz_schichten; liefert nur Vorschlaege (gestartet:false), Oeffnen nur per kettenRepository.vorbereiten durch Menschen. erneuerungVorschlaegeFuer filtert nach Profil/darfOeffnen (Matrix kette). Ereignis Frist erkannt nur bei Anzeige der Vorschau, kein Cron, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1330,12 +1330,12 @@
    ]
   },
   "src/modules/ketten/components/ErneuerungVorschlaege.jsx": {
-   "lignes": 68,
+   "lignes": 88,
    "tranches": [
     [
      1,
-     68,
-     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     88,
+     "Rendert lage.fristKetten (lib/ketten/erneuerung.js erneuerungVorschlaege): je Frist (Nachweis, TUEV, Fuehrerschein, Material) Name, Frist, betroffene Schichten, Schrittkette der vorgeschlagenen Kette und AufgabenKetteBlock nur wenn k.oeffnen (sonst Hinweis EL/TL/GF). Ereignis Fristablauf wird als Vorschlag angezeigt (Stufe 2 Vorschlagen faktisch fest), nichts wird geschrieben, kein Regler gelesen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -3855,12 +3855,12 @@
     [
      1,
      50,
-     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "Aufgabe-Zeile des Kompass: Status nach Schwere, Meta (Baustelle, Tag, Person), Chips fuer fehlenden Verantwortlichen/Frist/Abschluss, vertagt/abgelehnt (Pflicht bleibt), Knoepfe Oeffnen (onGehZu), Vertagen, Mit Grund ablehnen — Callbacks vom Aufrufer, hier keine eigene Schreibung. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
      51,
      105,
-     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     "KompassPremium: Entscheidungs-Warteschlange des Profils (lib/kompass.js), Zahl offener Entscheidungen, Luecken-Kacheln, Liste, vertagte eingeklappt, stumme Regeln als nicht gemessen, Aufschuebe ungelesen. Reine Anzeige; Schreibgesten Vertagen/Ablehnen gehoeren dem Aufrufer, keine Stufe. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -6200,12 +6200,12 @@
    ]
   },
   "src/modules/zwillingRegler/verhalten/GfKette.jsx": {
-   "lignes": 22,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     22,
-     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste."
+     23,
+     "GfKette: unter modul_verhalten und leitstandAn und nur für chefin/master montiert den Leitstand (Kette der 7 Glieder, Ausnahmen, Soll) im Zahlen-Cockpit mit Kompass-Aufgaben, darf=true, Navigation onGehZu — keine neue Schreibgeste. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7330,17 +7330,17 @@
    ]
   },
   "src/modules/zwillingZustand/laden.js": {
-   "lignes": 109,
+   "lignes": 122,
    "tranches": [
     [
      1,
-     69,
-     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — zwilling_fakten_lesen nur mit Büro-Profil (vorabGesperrt). Nur Lesen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     73,
+     "Warteschlange lesen und melden (zwilling:ein_zustand_1213): echtesRpc via supabase.rpc; zustandLesen ruft RPC zwilling_fakten_lesen und setzt den Zustand; zustandNeuLesen bündelt; assistentMelden schreibt per RPC zwilling_fakten_melden (p_quelle assistent, Name-Regex, katalog_id ausser bei GESCHUETZT-Regeln). Profil = angemeldeter Nutzer, Recht prüft der Server. · Nachgelesen 18.12 (Diff seit cc7daa157e): FIX-SERVEUR 16.12 B1 — zwilling_fakten_lesen nur mit Büro-Profil (vorabGesperrt). Nur Lesen. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     70,
-     109,
-     "ereignisMelden ruft RPC zwilling_ereignis_melden (art, objekt_art, objekt_ref, titel, frist) und liest neu; ausfallMelden ruft RPC zwilling_ausfall_melden (gehashte Schicht, Tag, handelt einsatzleiter); useZwillingZustand liest beim Mount, alle 2 min, bei Sichtbarkeit und bei Broadcast-Signal, setzt das Tor (q2An: nach zwilling_fakten_melden neu lesen) und lädt die Ausfall-Brücke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     74,
+     122,
+     "ereignisMelden ruft RPC zwilling_ereignis_melden (art, objekt_art, objekt_ref, titel, frist) und liest neu; ausfallMelden ruft RPC zwilling_ausfall_melden (gehashte Schicht, Tag, handelt einsatzleiter); useZwillingZustand liest beim Mount, alle 2 min, bei Sichtbarkeit und bei Broadcast-Signal, setzt das Tor (q2An: nach zwilling_fakten_melden neu lesen) und lädt die Ausfall-Brücke. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7405,7 +7405,7 @@
    ]
   },
   "src/modules/zwillingZustand/zustand.js": {
-   "lignes": 256,
+   "lignes": 265,
    "tranches": [
     [
      1,
@@ -7419,8 +7419,8 @@
     ],
     [
      125,
-     256,
-     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     265,
+     "Veröffentlichung höchstens einmal je Minute und nur bei geänderter Messung: zustandBeobachten plant, zustandJetztMelden ruft über das Tor RPC zwilling_fakten_melden (p_quelle kompass). Läuft im Browser des angemeldeten Nutzers, kein Server-Cron; ohne geöffnete App keine Messung. · Neu verankert 23.12 (Diff seit 69ab2b97ac7): nur die Zeilen neu verankert ; der Inhalt der Aenderung ist hier nicht gelesen · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 24131e62ddf) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 009d681dbea) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7575,7 +7575,7 @@
     [
      1,
      124,
-     "Edge-Funktion kartenlink: löst Karten-Kurzlinks eines Schicht-Treffpunkts zu {lat, lon} auf; CORS-Whitelist; Drossel 30/10 min über edge_drossel_zaehlen; JWT und aktives Profil nötig; Grössengrenze 1024 Byte (413); ruft kurzLinkAufloesen. Schreibt nichts, kein Zwilling-Ablauf, keine Stufe."
+     "Edge-Funktion kartenlink: löst Karten-Kurzlinks eines Schicht-Treffpunkts zu {lat, lon} auf; CORS-Whitelist; Drossel 30/10 min über edge_drossel_zaehlen; JWT und aktives Profil nötig; Grössengrenze 1024 Byte (413); ruft kurzLinkAufloesen. Schreibt nichts, kein Zwilling-Ablauf, keine Stufe. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7585,7 +7585,7 @@
     [
      1,
      112,
-     "Regeln kartenlink (reines JS): MAX_SPRUENGE 5, ZEIT_MS 4000, nur https Start-Hosts maps.app.goo.gl/goo.gl, jeder Sprung nur Google-Hosts; punktAusZielUrl liest !3d/!4d, Query-Parameter oder @lat,lon, consent continue; kurzLinkAufloesen folgt Weiterleitungen manuell ohne Inhalt; anfrageUrlLesen mit Grenze. Kein offener Proxy, keine Schreibung."
+     "Regeln kartenlink (reines JS): MAX_SPRUENGE 5, ZEIT_MS 4000, nur https Start-Hosts maps.app.goo.gl/goo.gl, jeder Sprung nur Google-Hosts; punktAusZielUrl liest !3d/!4d, Query-Parameter oder @lat,lon, consent continue; kurzLinkAufloesen folgt Weiterleitungen manuell ohne Inhalt; anfrageUrlLesen mit Grenze. Kein offener Proxy, keine Schreibung. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -297,46 +297,46 @@
    ]
   },
   "src/modules/statistik/wirtschaft.js": {
-   "lignes": 1536,
+   "lignes": 1534,
    "tranches": [
     [
      1,
+     298,
+     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
+     299,
+     299,
+     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
      300,
-     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     301,
-     301,
-     "Logique PURE du concept Wirtschaftlichkeit : kostenId (identité économique), doppelVerdacht (même identité, même source sous deux catégories, même montant/mois/Baustelle, saisie manuelle double), WIRTSCHAFT_REGELN_STANDARD, baustellenStatus (marge + Prognose + qualité + Lohn vorläufig), projektZeitraeume, prognoseRechnen symétrique ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     302,
-     601,
+     599,
      "ursachenAnalyse, simulation (rend un calcul, n'écrit rien), datenQualitaet, ENTSCHEIDUNG_STATUS/entscheidungFehler (Frist obligatoire sous statistik.entscheidung_frist_pflicht), wirkungBewerten, pilotUebersicht, wirtschaftsAlarme (alertes prêtes pour une cloche émise ailleurs), verwaltungsPauschale, betragPosten/betragSumme/herkunft, début d'erloesStufen ; pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     602,
-     701,
+     600,
+     699,
      "ursachenAnalyse, simulation (rend un calcul, n'écrit rien), datenQualitaet, ENTSCHEIDUNG_STATUS/entscheidungFehler (Frist obligatoire sous statistik.entscheidung_frist_pflicht), wirkungBewerten, pilotUebersicht, wirtschaftsAlarme (alertes prêtes pour une cloche émise ailleurs), verwaltungsPauschale, betragPosten/betragSumme/herkunft, début d'erloesStufen ; pur. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     702,
-     1001,
+     700,
+     999,
      "erloesStufen (fakturiert / eingegangen / erbracht, storniert listé), LUECKE_ARTEN/vollstaendigkeit (verrou du mot Defizit), defizitUrteil, reihen/kostenBewegungen (séries KW/mois, null jamais 0), budgetAbweichung (budget de projet vs Ist du groupe), vergleichsReferenz (dénominateur déclaré), beitragsRangliste (pas de double compte) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1002,
-     1119,
+     1000,
+     1117,
      "erloesStufen (fakturiert / eingegangen / erbracht, storniert listé), LUECKE_ARTEN/vollstaendigkeit (verrou du mot Defizit), defizitUrteil, reihen/kostenBewegungen (séries KW/mois, null jamais 0), budgetAbweichung (budget de projet vs Ist du groupe), vergleichsReferenz (dénominateur déclaré), beitragsRangliste (pas de double compte) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1120,
-     1419,
+     1118,
+     1417,
      "szenarioSchritt/szenarioRechnen (simulateur qui déclare schreibt:false), ursacheArt, befundFehler et aufgabeAusBefund (forme la tâche pour koordinationRepository.todoSpeichern, écriture faite ailleurs), abschlussBild, erloesStufenJeBaustelle, rechnungsAnteil, erloesBewegungen (clé statistik:eingang_gedeckelt), lueckenJeBaustelle, DEFIZIT_SEL, einsatzKennzahlenJeBaustelle, erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, formulaire des règles ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     1420,
-     1536,
+     1418,
+     1534,
      "szenarioSchritt/szenarioRechnen (simulateur qui déclare schreibt:false), ursacheArt, befundFehler et aufgabeAusBefund (forme la tâche pour koordinationRepository.todoSpeichern, écriture faite ailleurs), abschlussBild, erloesStufenJeBaustelle, rechnungsAnteil, erloesBewegungen (clé statistik:eingang_gedeckelt), lueckenJeBaustelle, DEFIZIT_SEL, einsatzKennzahlenJeBaustelle, erloesOffenJeBaustelle, hatEchteVerwaltungInPeriode, formulaire des règles ; pur. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ]
    ]

@@ -19306,7 +19306,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:386",
-      "clefQuelle": "src/modules/material/repository.js:1909"
+      "clefQuelle": "src/modules/material/repository.js:1908"
      },
      {
       "was": "état final",
@@ -19343,7 +19343,7 @@
       "quelle": "src/supabase.js:386",
       "reprise": "src/lib/storage.js:1594",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1909"
+      "clefQuelle": "src/modules/material/repository.js:1908"
      },
      "endzustand": "les deux Rückgaben sont en Prüfung (un article chacune) ; la seconde écriture, rejouée sur l'état frais, ajoute la sienne à la liste du premier appel"
     }
@@ -25024,7 +25024,8 @@
      "zeile": "src/modules/smart/dossierRepository.js:137",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
-     "attenduFehlt": "idempotenz"
+     "gelesen": "rejouée sur la même file, la porte relit les dossiers, ne trouve plus rien à constater (geaendert faux) et rend la liste : aucune écriture, aucune ligne de Verlauf",
+     "quelle": "src/modules/smart/dossierRepository.js:131"
     },
     {
      "porte": "dossierRepository.abgleichen",
@@ -55039,7 +55040,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Grund der Korrektur ist Pflicht",
-    "quelle": "src/modules/material/repository.js:2316"
+    "quelle": "src/modules/material/repository.js:2315"
    },
    "lesen": [
     {
@@ -55061,7 +55062,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Der Grund der Korrektur ist Pflicht",
-     "quelle": "src/modules/material/repository.js:2316"
+     "quelle": "src/modules/material/repository.js:2315"
     }
    ],
    "deckt": [

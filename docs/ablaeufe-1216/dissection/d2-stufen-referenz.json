@@ -253,7 +253,7 @@
    },
    {
     "lot": "ln2",
-    "text": "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:306) : automatique, indépendant du curseur « leistung »."
+    "text": "Le numéro de LN Büro est tiré sans humain à la naissance d'un LN par planFolger (src/lib/dokument/planFolger.js:310) : automatique, indépendant du curseur « leistung »."
    },
    {
     "lot": "ln2",

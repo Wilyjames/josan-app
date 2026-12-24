@@ -6,8 +6,9 @@
 // ============================================================
 import { useEffect, useSyncExternalStore } from "react";
 import { zwillingEchtzeit } from "./echtzeit.js"; import { faktenFuer } from "./abweichungTitel.js";   // HF1 ligne 11
-import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, leseMarke, meldungLaeuft } from "./zustand.js";
+import { zustandAn, zustandSetzen, zustandAbonnieren, zustandVersion, zustandTorSetzen, GESCHUETZT, abgleichGelesen, abgleichUngelesen, leseMarke, meldungLaeuft } from "./zustand.js";
 import { vorabGesperrt, refusMerken, zwillingBuero } from "../zwillingRegler/freigabe1216.js";   // FIX-SERVEUR 16.12 B1 : zwilling:freigabe_vorab_1216 (AUS : jamais gesperrt)
+import { vorbereitenPlanen } from "../planspielFassung/vorbereiten/anstoss.js";
 import { ausfallBrueckeLaden } from "./ausfall.js"; import { ersteDateiBeginnt, ersteDateiGefallen, ersteDateiGelesen } from "./ersteDatei1224.js"; import { q2An } from "../zwillingRegler/q2/schalter.js";   // aucun effet au chargement : le pont ne se pose que dans useZwillingZustand, clé AN
 
 export const LESEN_MS = 2 * 60 * 1000;
@@ -18,6 +19,9 @@ async function echtesRpc(name, args) {
   if (error) throw error;
   return data;
 }
+// 24.12 : une demande qui ne répond jamais bloquait toutes les suivantes. Passé ce délai elle compte comme tombée ; sa réponse tardive, si elle vient, est encore prise.
+export const ANTWORT_MS = 25 * 1000;
+const mitFrist = (p, dann) => { let uhr; return Promise.race([p, new Promise((ok, nein) => { uhr = setTimeout(() => dann(ok, nein), ANTWORT_MS); })]).finally(() => clearTimeout(uhr)); };
 const fehler = (e) => ({ fehler: true, code: String((e && e.code) || "") });
 
 export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
@@ -26,14 +30,14 @@ export async function zustandLesen({ rpc = echtesRpc, an = zustandAn } = {}) {
   let d; if (rpc === echtesRpc) begonnen += 1; ersteDateiBeginnt();
   try { d = await rpc("zwilling_fakten_lesen", {}); } catch (e) { ersteDateiGefallen(e && e.code); refusMerken("zwilling_fakten_lesen", {}, e && e.code); return null; }
   if (!d || !Array.isArray(d.fakten)) { ersteDateiGefallen(); return null; }
-  const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: faktenFuer(ich, d.fakten), ich, gelesenAm: d.gelesen_am || null, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [] };
+  const ich = Array.isArray(d.ich) ? d.ich : [], s = { fakten: festeReihe(faktenFuer(ich, d.fakten)), ich, gelesenAm: d.gelesen_am || null, vertreten: Array.isArray(d.vertreten) ? d.vertreten : [] };
   zustandSetzen(s); ersteDateiGelesen();
   return s;
 }
 
 let laufend = null;
 export function zustandNeuLesen(opt) {
-  if (!laufend) laufend = zustandLesen(opt).finally(() => { laufend = null; });
+  if (!laufend) laufend = mitFrist(zustandLesen(opt), (ok) => ok(null)).finally(() => { laufend = null; });
   return laufend;
 }
 // Z4 23.12.2026 — UN CONSTAT D'ASSISTANT REVIENT TOUJOURS À L'ÉCRAN. Il ne passe pas par `nachMelden` : seul le signal du serveur le faisait relire. Sans
@@ -49,8 +53,8 @@ export function nachlesenFallsStill({ stand = () => begonnen, lies = zustandNeuL
 export function nachMelden({ rpc = echtesRpc, ...o } = {}) {
   return Object.assign(async (n, a) => {
     const fertig = n === "zwilling_fakten_melden" ? meldungLaeuft() : null; let r;
-    try { r = await rpc(n, a); } finally { if (fertig) fertig(); }
-    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); }); }).catch(() => {});
+    try { r = await (fertig ? mitFrist(rpc(n, a), (_, nein) => nein(new Error("keine Antwort"))) : rpc(n, a)); } finally { if (fertig) fertig(); }
+    if (fertig) Promise.resolve(laufend).then(() => { const marke = leseMarke(); return zustandNeuLesen({ rpc, ...o }).then((s) => { if (s) abgleichGelesen(marke); else abgleichUngelesen(marke); }); }).catch(() => {});
     return r;
   }, { liestNach: true });
 }
@@ -105,5 +109,14 @@ export function useZwillingZustand() {
     Promise.resolve().then(() => ausfallBrueckeLaden()).catch(() => { /* la file reste lisible sans le pont */ });   // rouge-t3 : import statique (un morceau de 1,5 Ko de plus dépassait MAX_ASSETS 140 de public/sw.js, le build échouait)   // correctif 13.12 : l'Ausfall sans motif
     return () => { aus = true; clearInterval(t); echt(); zustandTorSetzen(null); if (typeof document !== "undefined") document.removeEventListener("visibilitychange", sicht); };
   }, [an]);
+  useEffect(() => vorbereitenPlanen(), []);   // Z1 24.12 : le premier Öffnen prêt d'avance (planspiel:vorbereiten_1224 ; AUS : rien)
   return useSyncExternalStore(zustandAbonnieren, zustandVersion, zustandVersion);
+}
+
+/** K7 (24.12.2026) : le serveur range par Frist, puis par début ; à égalité (des faits publiés ensemble) son ordre changeait d'une lecture à l'autre,
+ *  et le premier cas de la Koordination avec lui. Seules ces égalités-là se rangent ici, par numéro ; le reste garde l'ordre du serveur. */
+export function festeReihe(fakten) {
+  const aus = [], gleich = (a, b) => !!a && !!b && !!a.erste_am && a.erste_am === b.erste_am && (a.frist || null) === (b.frist || null), nr = (x) => String((x && x.id) || "");
+  for (let i = 0, j; i < fakten.length; i = j) { j = i + 1; while (j < fakten.length && gleich(fakten[i], fakten[j])) j++; aus.push(...fakten.slice(i, j).sort((a, b) => (nr(a) < nr(b) ? -1 : nr(a) > nr(b) ? 1 : 0))); }
+  return aus.some((x, i) => x !== fakten[i]) ? aus : fakten;
 }

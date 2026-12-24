@@ -392,6 +392,10 @@ export const Z4_HEUTE_APP = Object.freeze([
 ]);
 /** Z4 : la première écriture (b414d6a07cd), seulement pour lire chaque commit à part. */
 const Z4_HEUTE_ERST = Object.freeze([Object.freeze(["zeilen:nextShifts(data,name,new Date(new Date().setHours(0,0,0,0))).slice(0,15)", "zeilen:nextShifts(data,name).slice(0,15)"])]);
+// Z5 : à retirer AVANT A1_APP, dont la paire porte la ligne d'import entière d'ErsatzSuchenLinks.
+const ERSATZ_OBEN_ERST = Object.freeze([
+  Object.freeze([",{ErsatzOben} from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";", " from \"../modules/abwesenheit/components/ErsatzSuchenLinks.jsx\";"]),
+]);
 // Z5 (23.12, c4/ma-geht-1223) : la bande des Schichten d'une personne partie (stammdaten:austritt_schichten_1223, AUS : null) ; bancs austritt-plan-1223.
 export const Z5_AUS_APP = Object.freeze([
   Object.freeze(["heuteQuellen={{antraege,data,me,", "heuteQuellen={{data,me,"]),   // Z5 (23.12) : Heute relit une absence confirmée tout de suite
@@ -443,10 +447,11 @@ export const A4_UNGELESEN_APP = Object.freeze([
   Object.freeze([" import { lohnMonatWunsch } from \"../modules/lohn/monatWunsch1223.js\"; function ft3()", " function ft3()"]),
   Object.freeze(["const c=lohnMonatWunsch()||ft3Monat(ft3())", "const c=ft3Monat(ft3())"]),
   Object.freeze(["{fail>0&&!run&&!namenUngelesen()&&<div", "{fail>0&&!run&&<div"]),
-  Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { nichtAllesGeladen } from \"../lib/planUngelesen.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
+  Object.freeze(["import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\"; import { offeneWocheMelden } from \"../lib/offeneWoche1224.js\"; import { fehlerzustandAn } from", "import { fehlerzustandAn } from"]),
   // une lecture tombée : pas de photo de la semaine non plus (elle ne se refait jamais) ; banc a4-oeffnen-schreibt-1224
   Object.freeze(["const ruhe=setTimeout(()=>{if(nichtAllesGeladen())return;bilanzGefragt.current=schluessel;   // A4 24.12 : la file grandit encore à l'ouverture (30, 48 puis 59 sujets) ; la photo attend 10 s sans changement", "bilanzGefragt.current=schluessel;"]),
   Object.freeze(["},10000);return()=>clearTimeout(ruhe);", ""]),
+  Object.freeze(["offeneWocheMelden(week,data&&data.weeks,weekIndexForDate(data,today0()));", ""]),   // feuilleter le plan ne ferme plus de faits au serveur
 ]);
 /** La ligne des Kosten porte A1 (stunden-ausfall) puis A4 : la paire d'A1 qui rend « h geplant · Lohn ≈ » se retire d'abord, sinon celle d'A4 ne se trouve pas (réunion f133cf8e3bd). */
 const A1_VOR_UNGELESEN = A1_APP.filter(([neu]) => neu.includes("wochenplan.stunden-ausfall"));
@@ -659,6 +664,11 @@ const MA3_SUITE = Object.freeze({
 /** Z5 · le nouveau Mitarbeiter (23.12.) : paires exactes [aujourd'hui, avant] ; au plus une fois. */
 export const Z5_NEUER_MA = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
+    // C4-ABNAHME-2 (24.12, ma:start_ohne_akte_1224, AUS : le texte d'avant) : sans fiche dès la connexion, quoi faire et son mot de passe
+    Object.freeze(["const StartOhneAkte=faul(()=>import(\"../modules/ma-profil/StartOhneAkte.jsx\"),{still:true});", ""]),
+    Object.freeze([".ziel===\"verweigert\";const maStartHilfe=maOhneAkte&&account.role===\"mitarbeiter\"&&!demoOn&&authSchalterAn(\"ma:start_ohne_akte_1224\");   // 24.12.2026 : quoi faire, et son mot de passe ; AUS : le texte d'avant", ".ziel===\"verweigert\";"]),
+    Object.freeze([":maStartHilfe?tt(\"Deine Akte fehlt noch.\"):tt(\"Kein Mitarbeiter-Datensatz\")", ":tt(\"Kein Mitarbeiter-Datensatz\")"]),
+    Object.freeze([":maStartHilfe?<><div style={{fontSize:\"var(--fs-lg)\"}}>{tt(\"Bitte melde dich im Büro.\")}</div><StartOhneAkte email={account.email||\"\"}/></>:<div style", ":<div style"]),
     // Z5 (23.12, ketten:ersatz_plan_senden_1223, AUS : rien) : de quoi envoyer son plan au remplaçant
     Object.freeze([" senden={nurLesen?null:{wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,setMsgs,setWaState,waState,statusMap:best.statusMap,...(mae?{freigabenStand:vw.urlaubFreigabenStand}:{})}}", ""]),
     // Z5 (23.12, planung:absage_im_plan_1223, AUS : rien) : la case et la question du Wochenplan lisent « Kann nicht »
@@ -752,7 +762,6 @@ const K11_RECHNEN_APP = Object.freeze([
 /** MA-3 (23.12) : ce qui n'est pas lu ne s'affiche plus « 0 » ni « keine » — paires [neu, alt] mot pour mot. */
 export const MA3_QUELLE = Object.freeze({
   "src/legacy/App.jsx": Object.freeze([
-    Object.freeze([" import { namenUngelesen } from \"../modules/verwaltung/nameUngelesen1223.js\";", ""]),   // A4 24.12 : l'import seul, déplacé par une réunion
     Object.freeze([", QUELLE, nichtAllesGeladen, LUECKE_TEXT", ""]),
     Object.freeze(["u,q", "u"]),
     Object.freeze(["(v,q", "(v"]),
@@ -826,7 +835,7 @@ export function vorParcours(pfad, quelle, { p7 = true, ohnePlanen = false, liste
     if (n !== 1) throw new Error(`NON PROUVÉ : ${pfad} : complément trouvé ${n} fois : ${neu.slice(0, 80)}`);
     s = s.replace(neu, () => alt);
   }
-  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
+  for (const [neu, alt] of pfad === "src/legacy/App.jsx" ? [...ERSATZ_OBEN_ERST, ...A4_UNGELESEN_APP, ...C2_JAHRESWECHSEL_APP, ...BAUSTELLE_GANZ_APP, ...SPERRE_APP, ...A4_APP, ...A6_APP, ...A6_ERST, ...A1_VOR_UNGELESEN, ...A4_UNGELESEN_APP, ...A1_APP, ...MA_APP, ...LN_APP, ...Z5_AUS_APP, ...Z5_AUS_ERST, ...Z4_HEUTE_APP, ...Z4_HEUTE_ERST, ...Z3_KRAFT_APP, ...A5_APP, ...A5_ERST, ...A2_APP, ...A3_APP, ...MA3_APP, ...ROLLEN16_APP, ...K11_APP, ...NEXT_APP] : []) {
     const n = s.split(neu).length - 1;
     if (n > 1) throw new Error(`NON PROUVÉ : ${pfad} : complément A1 trouvé ${n} fois : ${neu.slice(0, 80)}`);
     if (n === 1) s = s.replace(neu, () => alt);

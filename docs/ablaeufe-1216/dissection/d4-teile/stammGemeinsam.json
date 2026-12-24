@@ -42,7 +42,7 @@
    ]
   },
   "src/modules/gemeinsam/JosanWahl.jsx": {
-   "lignes": 258,
+   "lignes": 261,
    "tranches": [
     [
      1,
@@ -51,8 +51,8 @@
     ],
     [
      136,
-     258,
-     "waehlen() émet onChange({target:{value}}) seulement si la valeur change ; clavier (flèches, Entrée, Échap, première lettre), clic à côté ferme ; feuille en portail. Composant d'affichage : l'écriture éventuelle est dans le onChange de l'appelant."
+     261,
+     "waehlen() émet onChange({target:{value}}) seulement si la valeur change ; clavier (flèches, Entrée, Échap, première lettre), clic à côté ferme ; feuille en portail. Composant d'affichage : l'écriture éventuelle est dans le onChange de l'appelant. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -807,7 +807,7 @@
     [
      1,
      47,
-     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici."
+     "Sprungleiste des Stammdaten (scrollIntoView vers les sections) et ligne « Sie können hier ändern / Nur lesen » (stammRechteZeile) ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 0e1404840f1) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c7af9f9dafa) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

@@ -80,12 +80,12 @@ import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten
 // routine que l'écran (LnwTab) appelle aussi : une seule fassung, plus deux
 // chemins qui se remplaçaient l'un l'autre à chaque passage. Les helpers qui
 // vivaient ici y ont déménagé ; ils restent exportés d'ici, à l'identique.
-import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; import { lnNummerNachzugNoetig } from "./lnNummerNachzug.js"; import { lnAuditFixAn } from "../../modules/ln/auditFix1208.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../../modules/ln/lnNummerBruecke.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassung, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
+import { bueroErzwingtVorbereitung, lnProjektBueroAn } from "../../modules/ln/projektBuero.js"; import { lnNummerNachzugNoetig } from "./lnNummerNachzug.js"; import { lnAuditFixAn } from "../../modules/ln/auditFix1208.js"; import { lnNummerFuerGeburt, lnNummerJahr, lnNummerNachGeburt } from "../../modules/ln/lnNummerBruecke.js"; /* OF-1 (03.12, ln:projekt_buero_1203, AUS) */ import { lnwPlanFassungSchritte, kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP } from "../lnwPlanEingaben.js";
 export { kundeFuerPlan, einsaetzeIso, PLANFOLGER_OFFEN, PLANFOLGER_STANDARD_TYP };
 import { planStaendeDerGruppe } from "./nachfuehrung.js";
 import { letzterStand } from "../lnwStand.js";
 import { einmalJeTab } from "./einmalJeTab.js";
-import { isoDay } from "../dates.js"; import { kurzAtmen } from "../leerlauf.js";
+import { isoDay } from "../dates.js"; import { kurzAtmen } from "../leerlauf.js"; import { durchziehen } from "../inSchritten1223.js";
 import { sKopf, sGetViele, DEMO, istTeamModus } from "../storage.js";
 import { lnwAbwesenheitQuelleSetzen } from "../lnwPlanEingaben.js";
 import { hatRecht, rechteGeladen, rechteAbonnieren } from "../rechte.js";
@@ -128,7 +128,9 @@ export const PLANFOLGER_PAUSE_MS = 2000;
 /** Ce que le plan DÉRIVE pour une grappe, sans rien écrire : les brouillons
  *  du Leistungsnachweis (un par période) et de la Checkliste, ou la raison
  *  pour laquelle il n'y en a pas. Pur : un banc le mesure sans magasin. */
-export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l'Akte de la grappe, quand le passage la connaît (défaut : null, comme avant)
+export function planAbleiten(data, gruppe, opt) { return durchziehen(planAbleitenSchritte(data, gruppe, opt)); }
+/** Dieselbe Ableitung in Schritten (24.12.) : eine große Baustelle hielt den Bildschirm beim Start bis 0,8 s an (langsames Telefon). */
+export function* planAbleitenSchritte(data, gruppe, { akte = null } = {}) {   // HF14 : l'Akte de la grappe, quand le passage la connaît (défaut : null, comme avant)
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : [];
   const out = { ln: [], checkliste: null, checklisten: [], uebersprungen: [], offen: [], vorgabe: null };
   if (!gruppe) return out;
@@ -143,7 +145,7 @@ export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l
   //      matériel du Kasten, Sakra du jour, quantités déclarées, numéros du
   //      Kasten, Personalnummern, en-tête (S055-5 compris). Avant, ce chemin
   //      rangeait un LN sans eux, et les deux fassungen se remplaçaient.
-  const fassung = lnwPlanFassung(data, gruppe);
+  yield; const fassung = yield* lnwPlanFassungSchritte(data, gruppe); yield;
   const g = fassung.grundlage;
   out.vorgabe = g ? g.kp.vorgabe : null;
   out.offen = g ? g.offen.map((o) => o.feld) : [];
@@ -160,7 +162,7 @@ export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l
     for (const p of lnZeitraumPerioden({ tage, einstellung: lnz }) || []) {
       const teil = postfachDerGruppe(weeks, { ...gruppe, zeitraum: zeitraumWaehlen(p.von, p.bis) });
       const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte, sammelAnr: true }) : null;
-      if (e) out.checklisten.push(e);
+      if (e) out.checklisten.push(e); yield;
     }
     out.checkliste = out.checklisten[0] || null;
     return out;
@@ -175,7 +177,7 @@ export function planAbleiten(data, gruppe, { akte = null } = {}) {   // HF14 : l
     for (const anr of anrs) {
       const teil = postfachDerGruppe(weeks, { ...gruppe, nurAnr: anr });
       const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte }) : null;
-      if (e) out.checklisten.push(e);
+      if (e) out.checklisten.push(e); yield;
     }
     if (!out.checklisten.length) out.uebersprungen.push("checkliste_anr_" + anrs.length);
   }
@@ -211,6 +213,8 @@ export async function planFolgerAufKommando({ schalter = null } = {}) {
   try { const { schalterAn } = await import("../../data/backendFlag.js"); return !!schalterAn(SCHALTER_AUF_KOMMANDO) || await schalterKarteFehlt(); }
   catch { return false; }
 }
+/** planAbleiten, die Hand zwischendurch frei : das gleiche Ergebnis wie an einem Stück. */
+async function ableiten(...a) { const g = planAbleitenSchritte(...a); for (;;) { const r = g.next(); if (r.done) return r.value; await kurzAtmen(); } }
 async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass = null, aufKommando = null, akteMitCheckliste = null, akten = null, freigabe = null, nurGruppe = null, nachKommando = null, bueroProjekte = undefined } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
     checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
@@ -301,7 +305,7 @@ async function planFolgenDurchgang(data, { ablage, von = "Disposition", anlass =
   const akteAn = typeof akteMitCheckliste === "boolean" ? akteMitCheckliste : await akteMitChecklisteAn(); let aktenTuer = null, aktenRegister, registerGelesen = false;   /* HF14 (17.11.2026) · dokument:akte_mit_checkliste — UNE lecture du registre par passage ; une Akte qui manque est ouverte par la porte existante (même numérotation, même droit, même trace) ; sous « auf Kommando » rien n'est ouvert ; ambiguë, refusée ou illisible : la Checkliste naît comme avant et le bilan le dit. */ const akteDerGrappe = async (gruppe) => { const was = gruppe.baustelle || "?"; try { if (!aktenTuer) aktenTuer = akten || await aktenStandard(); if (!registerGelesen) { try { aktenRegister = await aktenTuer.lesen(); registerGelesen = true; } catch (e) { bilanz.akte.offen.push(`${was}: Register nicht lesbar (${String((e && e.message) || e)})`); return null; } } const da = aktenTuer.finden(aktenRegister, gruppe); if (da && da.nummer) { bilanz.akte.uebernommen += 1; return da.nummer; } if (nurAufKommando) return null; const k = gruppenKaesten(weeks, gruppe)[0]; const r = await aktenTuer.konsolidieren({ gruppe, kunde: String((k && k.kasten && k.kasten.kunde) || "").trim(), grund: AKTE_MIT_CHECKLISTE_GRUND }); if (r && r.mehrdeutig && r.mehrdeutig.length) { bilanz.akte.offen.push(`${was}: mehrdeutig (${r.mehrdeutig.join(", ")})`); return null; } if (!r || !r.eintrag || !r.eintrag.nummer) { bilanz.akte.offen.push(`${was}: keine Akte möglich (weder Name noch A-Nr. noch Projekt-Nr.)`); return null; } if (r.neu) bilanz.akte.angelegt.push(r.eintrag.nummer); else bilanz.akte.uebernommen += 1; registerGelesen = false; return r.eintrag.nummer; } catch (e) { bilanz.akte.offen.push(`${was}: ${String((e && e.message) || e)}`); return null; } };
   let dokListeC25 = null; const bueroWahlDerGrappe = async (keys) => { const ids = new Set((Array.isArray(data && data.bueroProjekte) ? data.bueroProjekte : []).filter((p) => p && !p.archiviert && String(p.ln_modus || "").trim() === "infrago_buero").map((p) => String(p.id || "").trim()).filter(Boolean)); const k = new Set((keys || []).map((x) => String(x || "").trim()).filter(Boolean)); if (!ids.size || !k.size || typeof ablage.liste !== "function") return null; if (dokListeC25 === null) { try { const l = await ablage.liste(); dokListeC25 = Array.isArray(l) ? l : []; } catch { dokListeC25 = []; } } const gefunden = new Set(dokListeC25.filter((d) => d && String(d.vorlage || "").startsWith("LNW-") && d.zustand !== "archiviert" && d.zustand !== "abgelehnt" && (k.has(String(d.baustelle || "").trim()) || (Array.isArray(d.baustellen) && d.baustellen.some((b) => k.has(String(b || "").trim()))))).map((d) => String(d.lnProjekt || "").trim()).filter((id) => ids.has(id))); return gefunden.size === 1 ? [...gefunden][0] : null; }; for (const gruppe of checklisteGrappen({ weeks })) { await kurzAtmen();   // M3 AUDIT C25 : une lecture au plus par passage, et seulement devant une ambiguïté   // PERF 03.11 : entre deux grappes, la main revient à l'écran (une macro-tâche dès qu'un morceau dépasse 12 ms)
     if (nurGruppe && gruppenSchluessel(gruppe) !== nurGruppe) continue; gruppeJetzt = gruppenSchluessel(gruppe); bilanz.grappen += 1;   // 17.11 : le clic ne rejoue que SA grappe
-    let ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe); if (akteAn && !haltNachKommando && ab.checklisten.some((e) => !e.akte)) { const nr = await akteDerGrappe(gruppe); if (nr) ab = planAbleiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe, { akte: nr }); } if (lnAuditFixAn() && ab.uebersprungen.includes("lnw_mehrere_buero_projekte")) { const wahl = await bueroWahlDerGrappe(ab.baustellen); if (wahl) { const akteJetzt = (ab.checklisten.find((e) => e && e.akte) || {}).akte || null; ab = planAbleiten({ ...(lnArtKarte ? { ...data, lnArtKarte } : data), bueroProjektId: wahl }, gruppe, { akte: akteJetzt }); } }   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht ; HF14 : la Checkliste naît avec l'Akte de sa grappe ; 17.11 : sous dokument:nachfuehren_auf_kommando, l'Akte n'est reprise qu'au clic   // M3 AUDIT C25 : plusieurs projets Büro que la règle (projektBuero.js#bueroProjektEindeutig) ne départage pas — le choix du LN-Manager, posé sur un LN de la grappe (lnProjekt), est repris ; sinon rien ne naît et le bilan le dit
+    let ab = await ableiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe); if (akteAn && !haltNachKommando && ab.checklisten.some((e) => !e.akte)) { const nr = await akteDerGrappe(gruppe); if (nr) ab = await ableiten(lnArtKarte ? { ...data, lnArtKarte } : data, gruppe, { akte: nr }); } if (lnAuditFixAn() && ab.uebersprungen.includes("lnw_mehrere_buero_projekte")) { const wahl = await bueroWahlDerGrappe(ab.baustellen); if (wahl) { const akteJetzt = (ab.checklisten.find((e) => e && e.akte) || {}).akte || null; ab = await ableiten({ ...(lnArtKarte ? { ...data, lnArtKarte } : data), bueroProjektId: wahl }, gruppe, { akte: akteJetzt }); } }   // HOTFIX LN-PAPIER (AN) : le choix du LN-Manager par Schicht ; HF14 : la Checkliste naît avec l'Akte de sa grappe ; 17.11 : sous dokument:nachfuehren_auf_kommando, l'Akte n'est reprise qu'au clic   // M3 AUDIT C25 : plusieurs projets Büro que la règle (projektBuero.js#bueroProjektEindeutig) ne départage pas — le choix du LN-Manager, posé sur un LN de la grappe (lnProjekt), est repris ; sinon rien ne naît et le bilan le dit
     const planStaende = planStaendeDerGruppe(weeks, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
     if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);

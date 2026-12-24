@@ -116,7 +116,7 @@ const zustandTuev = (o) => (o.bedingungen || []).map((b) => ({ titel: b.name, zu
 function ausDrei({ aus, fall, FW, WO, BAU, VORSCHLAG, HEUTEROT, LAGE, ZT, heute, min, eng, beginn }) {
   const { WK, bauId, ablaufKat, ablaufMod, kandidaten, vl, ge, std, kombi, wannSg: wann, kernR, startF: start, ohneO, optVon, folgenVon, fakten, maMap } = FW
   const pid = (id) => { const x = String(id).replace(/^mitarbeiter:/, ''); return maMap.has(x) ? x : null }, eid = (oid) => WK + '|' + oid.replace('schicht:', '').replace('-', '|'), morgen = plusTage(heute, 1), sonntag = sonntagVon(morgen)
-  const haus = (d, name) => { const o = BAU[d] && BAU[d].m && BAU[d].m.objekte; if (!o) throw new Error(`${name}: nicht gelesen`); return o }, L = () => haus('mitarbeiter', 'Mitarbeiter')
+  const haus = (d, name) => { const o = BAU[d] && BAU[d].m && BAU[d].m.objekte; if (!o) throw new Error(`${name}: ${BAU[d] && BAU[d].art === 'verweigert' ? 'für dein Profil nicht sichtbar' : 'nicht gelesen'}`); return o }, L = () => haus('mitarbeiter', 'Mitarbeiter')
   // 3 · Zusage abgelehnt
   fall('Zusage abgelehnt', function* () {
   const alleAb = absagen(L(), WK, eng, ZT.tagVon, min).filter((x) => pid(x.o.id)), ab = alleAb[0]

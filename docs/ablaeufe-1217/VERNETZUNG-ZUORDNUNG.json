@@ -21288,7 +21288,7 @@
    "fall": "nie_gelesen",
    "regler": "Autonomie-Stufe der Ereignis-Abläufe (ausfall, neuer_auftrag, baustellenende, aufnahme, nachweis_ablauf, ln_abgelehnt, planaenderung)",
    "brancher": "Client meldet nur das Ereignis; die Stufe muss im Server-Ablauf gelesen werden und Schritt 2–4 (Vorschlag, nach Ja, selbst) auslösen.",
-   "beleg": "src/modules/zwillingZustand/laden.js:73",
+   "beleg": "src/modules/zwillingZustand/laden.js:77",
    "domaene": "netz",
    "lot": "V6.netz.3",
    "gruppe": "zwillingZustand"
@@ -41241,7 +41241,7 @@
     "src/modules/planspiel1215/host/spielNachtrag1222.gen.json",
     "src/modules/planspiel1215/lesen/fiche.gen.json",
     "src/modules/planspiel1215/lesen/innen/zuordnung.gen.json",
-    "src/modules/tagesbericht/netzVorschlaege.js",
+    "src/modules/tagesbericht/ereignisText1224.js",
     "src/modules/tagesbericht/profilVerteilungV2.json",
     "src/modules/zwillingRegler/anker.js",
     "supabase/migrations/20261202000480_netz_schutz_erweitert.sql",

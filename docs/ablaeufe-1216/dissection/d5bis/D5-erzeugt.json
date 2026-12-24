@@ -1132,8 +1132,8 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:25",
-    "src/modules/zwillingZustand/laden.js:27"
+    "src/modules/zwillingZustand/laden.js:29",
+    "src/modules/zwillingZustand/laden.js:31"
    ]
   },
   {
@@ -1170,7 +1170,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:68"
+    "src/modules/zwillingZustand/laden.js:72"
    ]
   },
   {
@@ -1242,7 +1242,7 @@
    "notiz": null,
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:76"
+    "src/modules/zwillingZustand/laden.js:80"
    ]
   },
   {
@@ -1267,7 +1267,7 @@
    "notiz": "Garde serveur « Nur wer den Plan führt » : relue sur le message d'erreur, ligne exacte à recouper.",
    "aktiv": true,
    "wo": [
-    "src/modules/zwillingZustand/laden.js:87"
+    "src/modules/zwillingZustand/laden.js:91"
    ]
   },
   {

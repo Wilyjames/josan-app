@@ -44,6 +44,8 @@ describe('faelle_a', () => {
     const w = faelleWelt('2026-12-23'); w.werte.BAU.fuhrpark = { m: null }; const r = await faelleLauf(w)
     expect(r.FAELLE_A.map((x) => x.sorteId)).toEqual(['niemand', 'posten', 'abgesagt', 'zusage']); expect(r.nichtGelesen).toEqual([{ sorte: 'TÜV abgelaufen', grund: 'Fuhrpark: nicht gelesen' }])
     expect((await faelleLauf(faelleWelt('2026-12-23'))).nichtGelesen).toEqual([])
+    // 24.12. : ein Haus, das die Rechte schließen, ist keine gefallene Lesung
+    const z = faelleWelt('2026-12-23'); z.werte.BAU.fuhrpark = { art: 'verweigert', m: null }; expect((await faelleLauf(z)).nichtGelesen).toEqual([{ sorte: 'TÜV abgelaufen', grund: 'Fuhrpark: für dein Profil nicht sichtbar' }])
   })
   it('ein Fahrzeug-Punkt von heute geht vor dem Vorschlag der Woche; ohne beides kein Fall', async () => {
     const w = faelleWelt('2026-12-23'); w.werte.VORSCHLAG = { optionen: [{ schritte: [{ schichtId: `${w.wk}|4|4`, fahrzeugId: 'f1' }] }] }

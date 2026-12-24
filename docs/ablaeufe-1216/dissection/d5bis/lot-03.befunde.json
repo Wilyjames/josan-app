@@ -612,7 +612,7 @@
    "ereignis": {
     "art": "frist_cron",
     "text_de": "Ablaufende Frist eines Nachweises, TUEV, Fuehrerscheins oder Materials mit betroffenen Schichten (erneuerungVorschlaege in lib/ketten/erneuerung.js, nicht in diesem Lot)",
-    "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:42"
+    "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68"
    },
    "erkennung": {
     "heute": "lage.fristKetten (berechnet ausserhalb dieses Lots), angezeigt in ErneuerungVorschlaege.jsx:28",
@@ -631,8 +631,8 @@
      "schreibt": "Kettenregister; Aufgaben *_erneuern und *_einsaetze_sichern",
      "profil": "Einsatzleitung, Teamleiter, Geschaeftsfuehrung (k.oeffnen, sonst nur lesen)",
      "auch": [],
-     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:57",
-     "schirm": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:58",
+     "rechtZeile": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
+     "schirm": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80",
      "stufen": {
       "1": "Frist und betroffene Schichten werden in der Lage gezeigt.",
       "2": "Die passende Kette wird mit ihren Schritten vorgeschlagen.",
@@ -641,8 +641,8 @@
       "5": "Regler ohne Wirkung: kein Lernen."
      },
      "ausfuehrung": {
-      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:42",
-      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:51",
+      "1": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
+      "2": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:68",
       "3": "src/modules/ketten/components/ErsatzKetteHost.jsx:270",
       "4": null,
       "5": null
@@ -650,7 +650,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:57"
+      "beleg": "src/modules/ketten/components/ErneuerungVorschlaege.jsx:80"
      },
      "schutz": "S5.ketten.eigenesJa"
     }

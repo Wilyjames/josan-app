@@ -201,6 +201,8 @@ html[data-maapp] .frage-bg .m-actions .btn-ghost{background:var(--flaeche);borde
 html[data-maapp] .frage-bg .m-actions .btn-prim{border:0;background:var(--akzent);color:var(--auf-akzent)}
 html[data-maapp] .frage-bg .m-actions .btn-prim[style*="background"]{background:var(--st-gefahr) !important;color:var(--flaeche)}
 html[data-maapp] .frage-bg .m-actions .btn-prim:disabled{opacity:.45}
+/* MA-TELEFON 24.12 : clavier ouvert, il reste 440 px — les deux boutons côte à côte, le champ du motif garde la place */
+@media (max-width:1023px) and (max-height:520px){html[data-maapp] .frage-bg .frage-box .modal-h{padding-block:var(--sp-2) 0}html[data-maapp] .frage-bg .frage-box .m-actions{flex-flow:row nowrap;padding-block:var(--sp-2)}html[data-maapp] .frage-bg .frage-box .m-actions>button{width:auto;min-width:0;flex:1 1 0}}
 @media (min-width:1024px){html[data-maapp] .frage-bg{align-items:center}html[data-maapp] .frage-bg .frage-box{width:calc(var(--sp-7) * 10.8);border-radius:var(--sp-5)}}
 
 /* FIX-TANK 08.11 (inventaire n°17) — les toasts (.app-bg>.toasts, hors de .maapp) tombaient SUR la barre d'onglets palette : la règle

@@ -249,7 +249,7 @@
       "declencheur": "evenement:plan geschrieben (planGeschriebenAbonnieren l.1368) ou chargement",
       "suivants": [],
       "profil": "einsatzleiter",
-      "droit": "src/lib/dokument/planFolger.js:423 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
+      "droit": "src/lib/dokument/planFolger.js:427 (darfPlanFolgen → dateien) ; src/lib/roles.js:1338 (dateien)",
       "peutAussi": ["master", "chefin", "teamleiter", "lnb", "kraftstoff", "fuhrpark", "verwaltung", "lohn"],
       "signaux": [],
       "doutes": "Écriture automatique sans clic, toast « Aus dem Wochenplan abgeleitet » seulement. Tourne pour tout profil Dispo ayant dateien, pas seulement l'auteur du plan."

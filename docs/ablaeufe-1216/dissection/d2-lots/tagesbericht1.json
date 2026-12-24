@@ -782,7 +782,7 @@
     "regel": {
      "akteur": "autopilot",
      "liest": [
-      "src/modules/tagesbericht/netzVorschlaege.js:332 (propositions du Netz)",
+      "src/modules/tagesbericht/netzVorschlaege.js:318 (propositions du Netz)",
       "supabase/migrations/20261125270000_tagesbericht_ablauf.sql:171 (modèles existants)"
      ],
      "schwelle": "une même suite de tâches de fonctions observée ≥ 3 fois sans modèle → brouillon de modèle proposé ; jamais d'étape vers une fonction de paie (P5)",
@@ -813,7 +813,7 @@
     "src/modules/tagesbericht/ablaufRepository.js:143",
     "src/modules/tagesbericht/ablaufRepository.js:145",
     "src/modules/tagesbericht/components/AblaufVerwaltung.jsx:157",
-    "src/modules/tagesbericht/netzVorschlaege.js:332"
+    "src/modules/tagesbericht/netzVorschlaege.js:318"
    ],
    "ecrit": [
     {
@@ -877,7 +877,7 @@
    "stufen": {
     "1": {
      "tut": "la proposition de départ apparaît (NetzVorschlaege), la Leitung clique",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "2": {
      "tut": "proposition avec délai d'Einspruch (einspruch_stunden)",
@@ -885,7 +885,7 @@
     },
     "3": {
      "tut": "le moteur démarre après le Ja (« Annehmen »)",
-     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:332"
+     "pfad": "src/modules/tagesbericht/netzVorschlaege.js:318"
     },
     "4": {
      "tut": "le moteur démarre seul (starten:vorschlag)",
@@ -1632,7 +1632,7 @@
    ],
    "autres_lieux": [
     "src/modules/tagesbericht/components/NetzLeitung.jsx:56",
-    "src/modules/tagesbericht/netzVorschlaege.js:524",
+    "src/modules/tagesbericht/netzVorschlaege.js:510",
     "supabase/migrations/20261202000310_netz_perf_lesen.sql:567"
    ],
    "ecrit": [
@@ -1715,7 +1715,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:267"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:458",
+    "src/modules/tagesbericht/netzVorschlaege.js:444",
     "supabase/migrations/20261205101100_netz_steuerung_zurueck_garde_bis.sql:23",
     "src/modules/tagesbericht/components/NetzPauseFragtKarte.jsx:66"
    ],
@@ -1791,7 +1791,7 @@
     "src/modules/tagesbericht/components/NetzCockpit.jsx:285"
    ],
    "autres_lieux": [
-    "src/modules/tagesbericht/netzVorschlaege.js:463",
+    "src/modules/tagesbericht/netzVorschlaege.js:449",
     "supabase/migrations/20261202000800_netz_echt_fortsetzen.sql:122"
    ],
    "ecrit": [

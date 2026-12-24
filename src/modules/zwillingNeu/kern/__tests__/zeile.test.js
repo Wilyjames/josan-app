@@ -36,7 +36,10 @@ describe("eine Zeile je Sache", () => {
   });
   it("44 bis 56 px, fünf Zeilen, dann alle; nichts Erklärendes auf der Seite", async () => {
     expect(C.grund || "").toBe(""); expect(p.fehler).toEqual([]);
-    const hoch = () => p.$$eval(".zn-zeile", (l) => l.map((x) => x.getBoundingClientRect().height)); const h = await hoch(); expect(h).toHaveLength(5); for (const x of h) { expect(x).toBeGreaterThanOrEqual(44); expect(x).toBeLessThanOrEqual(56); }
+    const hoch = () => p.$$eval(".zn-zeile", (l) => l.map((x) => x.getBoundingClientRect().height)); const h = await hoch(); expect(h).toHaveLength(5); for (const x of h) expect(x).toBeGreaterThanOrEqual(44);
+    // au téléphone rien ne se coupe (COORD2, 24.12.) : une ligne qui tient reste entre 44 et 56 px, un titre ou un lieu trop long prend une ligne de plus
+    const zeilen = await p.$$eval(".zn-zeile", (l) => l.map((x) => { const u = (e) => { const r = document.createRange(); r.selectNodeContents(e); return new Set([...r.getClientRects()].map((q) => Math.round(q.bottom / 8))).size > 1; }, t = x.querySelector("strong"), k = x.querySelector("small"); return { h: x.getBoundingClientRect().height, um: u(t) || (!!k && u(k)), ganz: [t, k].every((e) => !e || e.scrollWidth <= e.clientWidth + 1) }; }));
+    for (const z of zeilen) { expect(z.ganz).toBe(true); expect(z.h).toBeLessThanOrEqual(z.um ? 76 : 56); }
     // der Tag ist immer ganz zu lesen, der Knopf hat eine Zeile
     expect(await p.$$eval(".zn-zeile small b", (l) => l.map((b) => { const r = b.getBoundingClientRect(), z = b.closest("button").getBoundingClientRect(); return b.textContent === "Sa 26.12." && b.scrollWidth <= Math.ceil(r.width) + 1 && r.right <= z.right + 1; }))).toEqual(Array(5).fill(true));
     for (const x of await p.$$eval(".zn-zeile>.zn-knopf", (l) => l.map((k) => k.getBoundingClientRect().height))) expect(x).toBeLessThanOrEqual(46);

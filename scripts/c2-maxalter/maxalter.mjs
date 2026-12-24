@@ -27,7 +27,7 @@ const karteOrt = (muss) => `src/lib/echtzeitKarte.js:${readFileSync(new URL("../
 // Les preuves : chaque fichier:ligne doit contenir `muss` (vérifié à chaque génération et à chaque --check).
 export const BELEGE = Object.freeze({
   regelkreis: { ort: "src/modules/zwillingRegler/conceptReste/frische.js:22", muss: "REGELKREIS_FRISCH_MIN = 30", sagt: "la file se relit toutes les minutes ; au-delà de 30 Min. l'Ist n'est plus sûr" },
-  frisch24: { ort: "src/modules/zwillingRegler/stundenKette.js:115", muss: "FRISCH_STUNDEN = 24", sagt: "Q1 #66 : une valeur est « veraltet » après 24 Std." },
+  frisch24: { ort: "src/modules/zwillingRegler/stundenKette.js:117", muss: "FRISCH_STUNDEN = 24", sagt: "Q1 #66 : une valeur est « veraltet » après 24 Std." },
   horizont24: { ort: "src/modules/v2/zeit/zeitachse.js:28", muss: 'key: "24h", bis: TAG', sagt: "horizon « 24h » : genau je Zeitfenster" },
   horizont7: { ort: "src/modules/v2/zeit/zeitachse.js:29", muss: 'key: "7t", bis: 7 * TAG', sagt: "horizon « 7t » : ganzer Plan" },
   konzept24: { ort: "docs/v2-1216/concept/JOSAN-Jumeau-numerique-V2.md:932", muss: "| Prochaines 24 h |", sagt: "concept 13.1 : départs, confirmations, ressources retenues, délais de secours" },
