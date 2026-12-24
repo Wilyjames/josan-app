@@ -1,0 +1,76 @@
+/* JUMEAU-1 · 24.12.2026 · Die ruhige Stadt am Schreibtisch (Auftrag des Chefs von 14:32, ZWILLING-RUHE-1224.md ; Schalter zwilling:ruhe_1224).
+   Jede Regel beginnt mit html.ruhe : ohne den Schalter ändert diese Datei nichts. Das Telefon steht in stil-zz4-telefon.css (MA-TELEFON), darum hier alles ab 951 px.
+   Nichts wird entfernt : was hier ruht, kommt beim Zeigen, beim Fokus, beim Wählen oder im Menü « Mehr » wieder. */
+/* Was nur am Schreibtisch steht, ist darunter aus */
+html.ruhe #rahmen>.ruhe-leiste,html.ruhe #rechts .ruhe-gl{display:none}
+@media(min-width:951px){
+/* 1 · Die neun Fragen : eine flache Zeile, ein Punkt und ein Wort. Zahl und Satz kommen beim Zeigen, beim Fokus und bei der gewählten Frage. */
+html.ruhe #rahmen:not(.voll){--mvb:41px}
+html.ruhe #rahmen:not(.voll)>#motoren{display:flex;overflow:visible;padding-right:calc(clamp(220px,21vw,320px) + var(--a4)*2)}
+html.ruhe #motoren{justify-content:flex-start;gap:var(--a1);padding:0 var(--a3)}
+html.ruhe #motoren button{flex:0 0 auto;width:auto;min-width:0;height:40px;flex-direction:row;align-items:center;gap:var(--a2);padding:0 var(--a3);overflow:visible}
+html.ruhe #motoren button+button:before{display:none}
+html.ruhe #motoren button+button:before{top:var(--a2);bottom:var(--a2)}
+html.ruhe #motoren .mvn{flex:0 1 auto;min-width:0}
+html.ruhe #motoren .mvn b{font-size:13px;line-height:18px;font-weight:500;color:var(--txt2);white-space:nowrap}
+html.ruhe #motoren button:hover .mvn b,html.ruhe #motoren button:focus-visible .mvn b,html.ruhe #motoren button[aria-current] .mvn b{color:var(--txt)}
+html.ruhe #motoren .mvs{display:none}
+html.ruhe #motoren button[data-z=ruft]:not([aria-current]):after{display:none}
+html.ruhe #rahmen>#motoren button>.mvz,html.ruhe #rahmen>#motoren button>.mvt{display:none;position:absolute;left:var(--a1);z-index:30;width:232px;box-sizing:border-box;margin:0;background:var(--p2);color:var(--txt2);text-align:left;white-space:normal;pointer-events:none}
+html.ruhe #rahmen>#motoren button>.mvz{top:calc(100% + 6px);height:38px;padding:var(--a3) var(--a3) 0;border-radius:var(--r2) var(--r2) 0 0;box-shadow:var(--licht)}
+html.ruhe #rahmen>#motoren button>.mvt{top:calc(100% + 44px);padding:2px var(--a3) var(--a3);border-radius:0 0 var(--r2) var(--r2);box-shadow:0 18px 28px -14px #000a;font-size:12.5px;line-height:18px;overflow:visible;-webkit-line-clamp:unset}
+html.ruhe #rahmen>#motoren button:hover>.mvz,html.ruhe #rahmen>#motoren button:hover>.mvt,html.ruhe #rahmen>#motoren button:focus-visible>.mvz,html.ruhe #rahmen>#motoren button:focus-visible>.mvt{display:block}
+/* 2 · Die Namen auf der Stadt : dein Platz, der Weg des Falls und was hängt behalten ihren Namen ; die anderen Orte sind leuchtende Punkte, der Name kommt beim Zeigen und beim Fokus. Die Bahnhöfe behalten ihre Nummer. */
+html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible) .n{display:none}
+html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
+html.ruhe #schilder .s.neb:not(:hover):not(:focus-visible):not([data-ort^="g"])>*{display:none}
+html.ruhe #schilder .s.neb:hover,html.ruhe #schilder .s.neb:focus-visible{z-index:40}
+html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible) .n{display:none}
+html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible):not([data-ort^="g"]){width:12px;height:12px;min-width:0;padding:0;border-radius:50%;background:var(--t,var(--txt3));box-shadow:0 0 0 3px #06101a99,0 0 10px var(--t,transparent);opacity:.72}
+html.ruhe #schilder .s.ruhe-pt:not(:hover):not(:focus-visible):not([data-ort^="g"])>*{display:none}
+html.ruhe #schilder .s.ruhe-pt:hover,html.ruhe #schilder .s.ruhe-pt:focus-visible{z-index:40}
+/* 3 · Eine Zahl, ein Platz : in « Jetzt » stehen die drei Werte rechts in der Tafel, links oben ruhen sie. Die Legende wohnt in « Ebenen ». */
+html.ruhe #rahmen:has(#modi [data-do="modus:0"].an) #werte{display:none}
+html.ruhe #legL{display:none}
+html.ruhe #meldung{display:none}
+/* 4 · Vergrößern, Ebenen, Vollbild : eine kleine stehende Gruppe am rechten Rand */
+html.ruhe #werkzeug{left:auto;right:var(--a4);top:var(--a4);flex-direction:column;align-items:stretch;gap:2px;padding:var(--a1);width:auto}
+html.ruhe #werkzeug .wt{width:36px;padding:0;justify-content:center;font-size:0;gap:0}
+html.ruhe #werkzeug>*{margin:0}
+html.ruhe #werkzeug>[data-do="suche"],html.ruhe #werkzeug>[data-do="glocke"]{display:none}
+html.ruhe #werkzeug>i{display:none}
+/* Die Einladung « Neu hier? » steht links neben der stehenden Gruppe, nicht darauf */
+html.ruhe #rahmen:not(.voll) #rgEin{right:calc(var(--a4) + 56px);top:var(--a4)}
+html.ruhe #rahmen.voll #rgEin{right:calc(var(--a4) + 56px)}
+/* Kopf : eine Leiste zum Suchen und Fragen, die Glocke, « Mehr ». Tour und Legende ruhen in « Mehr ». « n Änderungen ansehen » steht an der Glocke. */
+html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk{display:none}
+html.ruhe #rahmen>.ruhe-leiste{display:flex;align-items:center;z-index:6}
+html.ruhe #rahmen:not(.voll)>.ruhe-leiste{grid-column:2;grid-row:2;justify-self:end;align-self:center;margin-right:var(--a4)}
+html.ruhe #rahmen.voll>.ruhe-leiste{position:absolute;right:var(--a4);top:calc(var(--mvk) + 4px);z-index:13}
+html.ruhe .ruhe-such{display:flex;align-items:center;gap:var(--a2);width:clamp(220px,21vw,320px);height:32px;padding:0 var(--a2) 0 var(--a3);border:1px solid var(--haar);border-radius:var(--r2);background:#ffffff08;color:var(--txt2);font-size:13px;font-weight:400;text-align:left}
+html.ruhe .ruhe-such:hover{background:#ffffff10;color:var(--txt)}
+html.ruhe .ruhe-such span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.ruhe .ruhe-such kbd{flex:none;min-width:20px;padding:1px 6px;border:1px solid var(--haar);border-radius:6px;font:inherit;font-size:12px;line-height:16px;text-align:center;color:var(--txt3)}
+html.ruhe #rechts .ruhe-gl{display:inline-flex;position:relative}
+html.ruhe #rechts .ruhe-gl b{position:absolute;top:2px;right:0;min-width:16px;height:16px;padding:0 4px;box-sizing:border-box;border-radius:8px;background:var(--gelb,#f2c14e);color:#06101a;font-size:11px;line-height:16px;font-weight:700;text-align:center}
+html.ruhe #rechts .ruhe-gl b:empty{display:none}
+html.ruhe #zband .dwas{display:none}
+/* 5 · Die Zeitlinie : fein. Die Marken kommen beim Zeigen, beim Fokus und im Verlauf. */
+html.ruhe #rahmen:not(.voll) #zeit{left:var(--a4);right:var(--a4);bottom:var(--a2);padding:var(--a1) var(--a2);border-color:transparent;background:linear-gradient(#06101a00,#06101acc 55%);box-shadow:none;backdrop-filter:none}
+html.ruhe #rahmen:not(.voll) #zeit #los{width:36px;height:36px}
+html.ruhe #rahmen:not(.voll) #zeit .uhr b{font-size:18px;line-height:22px}
+html.ruhe #rahmen:not(:has(#modi [data-do="modus:1"].an)) #zeit:not(:hover):not(:focus-within) .marken button:not(.an){opacity:0}
+html.ruhe #zeit .marken button{transition:opacity var(--ruhig)}
+/* 6 · Die Tafel rechts : ein Satz, der Balken, der dringendste Fall mit seinem Grund, dann zwei Fälle auf je einer Zeile. Der Rest liegt hinter « Alle Fälle » (ruhe.js setzt data-ruhe-liste="alle" auf body). */
+html.ruhe #tafelR .uebkopf .uebeins{display:none}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs~.uebs{display:none}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+5){display:none}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(n+3) small{display:none}
+html.ruhe body:not([data-ruhe-liste=alle]) #tafelR .uebt:has(.uebf) .uebs>.liste:nth-child(2) small:not(.uebwa){display:none}
+html.ruhe #tafelR .ruhe-alle{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:var(--a2);padding:0 var(--a2);border:0;border-radius:var(--r1);background:none;color:var(--txt2);font:inherit;font-size:13px;cursor:pointer}
+html.ruhe #tafelR .ruhe-alle:hover{background:var(--hauch);color:var(--txt)}
+/* Kopf : Tour und Legende ruhen im Menü « Mehr » ; Mitteilungen ebenso (sie stehen auch über der Karte, wenn es Neues gibt) */
+html.ruhe #rechts>[data-do="tour"]:not(.an),html.ruhe #rechts>.legk,html.ruhe #werkzeug>[data-do="glocke"]{display:none}
+}
+@media(min-width:951px) and (max-width:1320px){html.ruhe #rahmen>.ruhe-leiste .ruhe-such{width:36px;padding:0;justify-content:center}html.ruhe #rahmen>.ruhe-leiste .ruhe-such :is(span,kbd){display:none}html.ruhe #rahmen:not(.voll)>#motoren{padding-right:calc(36px + var(--a4)*2);overflow-x:auto}}
+@media(min-width:951px) and (prefers-reduced-motion:reduce){html.ruhe #zeit .marken button{transition:none}}

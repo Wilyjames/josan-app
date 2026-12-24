@@ -15,6 +15,7 @@ echt.js
 klar.js
 lage.js
 teile/a1-grund.js
+ruhe-grund.js
 stand.js
 teile/a2-szene.js
 teile/a3-karte.js
@@ -113,6 +114,7 @@ teile/e1-direkt.js
 weg.js
 haus-takt.js
 motoren-wissen.js
+ruhe.js
 motoren-vorn.js
 empfohlen.js
 eine-antwort.js
@@ -131,6 +133,7 @@ von-der-app.js
 auffaellig.js
 bisherige.js
 kurz.js
+ruhe-telefon.js
 blatt.js
 drehen.js
 rundgang.js

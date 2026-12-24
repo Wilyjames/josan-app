@@ -1,0 +1,49 @@
+/* JUMEAU-1 · 24.12.2026 · Die ruhige Stadt (Auftrag des Chefs von 14:32, ZWILLING-RUHE-1224.md).
+   Diese Datei ist der einzige Schalter : Ist zwilling:ruhe_1224 an (die App schickt ZUSATZ.ruhe === true), trägt <html> die Klasse « ruhe »
+   und <body> die Entfernung data-ruhe = blick | fokus | tiefe. Ohne den Schalter tut sie nichts. Namen mit MA-TELEFON vereinbart :
+   #ruheSuche (die eine Leiste « Suchen oder Josan fragen »), #ruheMehr (das Menü « Mehr »), #tafelR mit data-hoehe am Telefon.
+   Nichts wird entfernt : Was ruht, bleibt im Dokument und kommt mit einem Klick wieder. */
+(() => {
+  if (!RUHE.an) return;   /* ruhe-grund.js */
+  const B = document.body;
+  /* Die Entfernung : blick beim Öffnen, fokus bei einem Ort, einem Fall oder einer Frage, tiefe bei Gründen, Quellen und Listen */
+  const entfernung = () => { const t = document.getElementById('tafelR'), m = t ? t.dataset.m || 'j' : 'j', mot = document.querySelector('#motoren button[aria-current]'); return B.dataset.ruheListe === 'alle' || (t && t.querySelector('.t-tief,[data-tief]')) ? 'tiefe' : mot || m !== 'j' ? 'fokus' : 'blick'; };
+  const setzen = () => { const e = entfernung(); if (B.dataset.ruhe !== e) B.dataset.ruhe = e; };
+  /* « Alle n Fälle » : Die Tafel zeigt den dringendsten Fall und zwei weitere. Der Knopf öffnet die ganze Liste, ein zweiter Klick schließt sie wieder. */
+  const alleKnopf = () => {
+    if (RUHE.tel()) return;   /* am Telefon zeigt die dritte Höhe des Blatts alles */
+    const t = document.getElementById('tafelR'); if (!t) return;
+    const teil = [...t.querySelectorAll('.uebt')].find(x => x.querySelector('.uebf')); if (!teil || teil.querySelector('.ruhe-alle')) return;
+    const n = teil.querySelectorAll('.uebf').length; if (n <= 3) return;
+    const k = document.createElement('button'); k.type = 'button'; k.className = 'ruhe-alle'; k.dataset.ruheAlle = '';
+    const offen = B.dataset.ruheListe === 'alle'; k.setAttribute('aria-expanded', offen ? 'true' : 'false');
+    k.innerHTML = `<span>${offen ? 'Nur die dringendsten zeigen' : 'Alle ' + n + ' Fälle'}</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${offen ? 'M5 15L12 8 19 15' : 'M9 5L16 12 9 19'}"></path></svg>`;
+    teil.appendChild(k);
+  };
+  document.addEventListener('click', e => { const k = e.target && e.target.closest ? e.target.closest('[data-ruhe-alle]') : null; if (!k) return; if (B.dataset.ruheListe === 'alle') delete B.dataset.ruheListe; else B.dataset.ruheListe = 'alle'; k.remove(); alleKnopf(); setzen(); });
+  let wartet = false; const nach = () => { if (wartet) return; wartet = true; requestAnimationFrame(() => { wartet = false; alleKnopf(); setzen(); }); };
+  new MutationObserver(nach).observe(document.getElementById('rahmen') || B, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current', 'data-m'] });
+  nach();
+  RUHE.setzen = setzen;
+  /* ---------- Schreibtisch, Auftrag der Koordination von 14:57 ---------- */
+  /* Die Schilder : « Person bereit? », « Fahrzeug bereit? », « Getankt? », die Organe (« Hände », « Vorschläge » …) und die Namen der Bahnhöfe stehen nur da,
+     wenn sie den Fall gerade aufhalten (rot, oder Schichten warten dort). Sonst bleibt ihr Punkt (die Nummer beim Bahnhof) ; der Name kommt beim Zeigen und beim Fokus.
+     Der gewählte Ort und das Ziel (.h) und dein Platz (.ich) behalten ihren Namen immer. Wer in « Ebenen » selbst etwas anhakt, bekommt alle Namen. */
+  let selbst = 0; document.addEventListener('change', e => { if (/^(namen|alle|bruecken|kette)$/.test((e.target.dataset || {}).eb || '')) selbst = e.target.checked ? 1 : 0; }, true);
+  const ruhen = () => { if (RUHE.tel() || selbst || S.tour || S.zoom >= 1.38) return; const rot = String(C.rot).toLowerCase();
+    document.querySelectorAll('#schilder button.s').forEach(b => { const k = b.dataset.ort || '', art = /^g\d$/.test(k) ? 'g' : k.startsWith('bed.') ? 'b' : b.classList.contains('organ') || /^(zw|org)\./.test(k) ? 'o' : ''; if (!art || b.classList.contains('h') || b.classList.contains('ich')) return;
+      const haelt = (b.style.getPropertyValue('--t') || '').trim().toLowerCase() === rot || (art === 'b' && /wartet|warten/.test(b.title)); if (!haelt) b.classList.add('ruhe-pt'); }); };
+  { const alt = schilder; schilder = (...a) => { const o = alt(...a); try { ruhen(); } catch (e) { console.warn('ruhe', e); } return o; }; }
+  /* Die eine Leiste « Suchen oder Josan fragen » (Taste « / ») steht rechts in der Zeile der neun Fragen, die jetzt links eng stehen ; die Glocke im Kopf, wo « Geführte Tour » und die Legende standen (beide ruhen in « Mehr »).
+     Die Glocke trägt « n Änderungen » : Gibt es Neues, öffnet sie « Was sich geändert hat » (dwas), sonst die Mitteilungen (glocke). */
+  const neues = () => { const d = document.querySelector('#zband .dwas'); return d ? (d.textContent.match(/\d+/) || ['•'])[0] : ''; };
+  const glocke = () => { const g = document.getElementById('ruheGlocke'); if (!g) return; const n = neues(); if (g.dataset.neu === n) return; g.dataset.neu = n; g.setAttribute('aria-label', n ? (n === '•' ? 'Neues ansehen' : n + ' Änderungen ansehen') : 'Mitteilungen'); g.title = g.getAttribute('aria-label'); g.querySelector('b').textContent = n; };
+  const kopfTeil = () => { const r = document.getElementById('rechts'), R = document.getElementById('rahmen'); if (!r || !R) return;
+    if (!document.getElementById('ruheLeiste')) R.insertAdjacentHTML('beforeend', `<div class="ruhe-leiste" id="ruheLeiste" role="search"><button type="button" class="ruhe-such" data-do="suche" aria-keyshortcuts="/" title="Suchen oder Josan fragen (Taste /)">${ico('search')}<span>Suchen oder Josan fragen</span><kbd aria-hidden="true">/</kbd></button></div>`);
+    if (!document.getElementById('ruheGlocke')) r.insertAdjacentHTML('afterbegin', `<button type="button" class="rund ruhe-gl" id="ruheGlocke" data-do="ruheGlocke" data-neu="">${ico('bell')}<b></b></button>`); glocke(); };
+  ACT.ruheGlocke = () => act(document.querySelector('#zband .dwas') ? 'dwas' : 'glocke');
+  { const alt = kopf; kopf = (...a) => { const o = alt(...a); kopfTeil(); return o; }; }
+  new MutationObserver(() => requestAnimationFrame(glocke)).observe(document.getElementById('zband') || B, { childList: true, subtree: true });
+  document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; const f = document.getElementById('fenster'); if (f && f.open) return; e.preventDefault(); act('suche'); });
+  kopf();
+})();
