@@ -1,56 +1,53 @@
 # Le compte des clés depuis le 17.12. · état du 24.12.2026 (LOTS-RESTES)
 
-**La preuve, une ligne par clé** : `COMPTE-CLES-1224.tsv`, 954 lignes (production, code en ligne ou non, BON, qui la joue, fiche, date).
-Carte de la production lue le 24.12. à 04:59, version **140ac79f4ff** (c2/h101-1224 ; elle a remplacé 46493e3064f). Prochaine : c4/h98-naechste-1224 @ 97c5790ee50. Tête B : c4/next-tout-1223 @ f218b7757c6.
-Depuis le premier compte (03:52) : ma:start_ohne_akte_1224 est allumée, deux clés neuves, et sept BON ou corrections de COORD4 (05:12 et 05:20).
+**La preuve, une ligne par clé** : `COMPTE-CLES-1224.tsv`, 956 lignes (production, code en ligne ou non, BON, qui la joue, fiche, date).
+Carte de la production lue le 24.12. à 05:26, version **8e8b22d0e34** (c2/h102-1224). Prochaine : c4/h98-naechste-1224 @ cd722aa4e0a. Tête B : c4/next-tout-1223 @ b9dbc30d6a8.
+Depuis le compte de 05:20 : trois clés allumées (perf:ma_heute_sofort_1223, ma:entwurf_bleibt_1224, fix:frist_kunde_1222), cinq BON de COORD4 et K7 (05:44 à 05:50), deux clés neuves.
 
 | Où elles en sont | Nombre |
 |---|---|
-| **Allumées en production** | 874 |
-| À allumer | **12** |
-| À jouer d'abord | **9** |
+| **Allumées en production** | 877 |
+| À allumer | **13** |
+| À jouer d'abord | **6** |
 | Interdites par le Chef, ou droits | **11**, plus les 14 et 7 plus anciennes (liste 3) |
 | Un mot du Chef à demander | 2, plus 1 ancienne |
 | Attendent un autre travail | 2 |
 | En marche quand elles sont absentes | 6 |
 | Réglées à la construction de l'app | 6 |
 | Seulement en cas de panne | 2 |
-| Remplacées ou abandonnées | 4 |
+| Remplacées ou abandonnées | 5 |
 | Des noms, pas des interrupteurs | 26 |
 
 ## 1. À allumer
 
 | Clé | Où est son code | BON | Quand |
 |---|---|---|---|
-| `lohn:vorschuss_neue_faelligkeit_1223` | en ligne | A6, 300 mois | **maintenant** : son code est en ligne |
-| `perf:ma_heute_sofort_1223` | en ligne | K7 | **maintenant** : son code est en ligne |
+| `fix:adressen_server_1224` | en ligne | K7 (COORD4, 05:20) | avec la version suivante |
+| `fix:tank_adressen_bekannt_1224` | prochaine | COORD4, 05:44 | avec la version suivante |
 | `fix:team_chats_zahl_1224` | prochaine | K7 | avec la version suivante |
-| `ma:entwurf_bleibt_1224` | en ligne | COORD4, 05:12 | avec la version suivante |
+| `lohn:vorschuss_neue_faelligkeit_1223` | en ligne | A6, 300 mois | avec la version suivante |
 | `ma:krank_heute_1223` | en ligne | K7, MA-RECETTE | avec la version suivante |
-| `fix:frist_kunde_1222` | prochaine | K7 | version suivante, **puis** la migration 20261224000200 |
-| `fix:adressen_server_1224` | en ligne | K7 | version suivante, **puis** la migration 20261224000500 |
+| `ma:schrift_folgt_1224` | en ligne | K7, 05:50 | avec la version suivante |
+| `planspiel:vorbereiten_1224` | en ligne | K7 et RECETTE (COORD4, 05:44) | avec la version suivante |
+| `urlaub:vertrag_am_1224` | prochaine | COORD4, 05:44 ; voir sous la liste | avec la version suivante |
 | `ln:kopf_alle_baustellen_1223` | tête B | K7 | avec la tête B |
 | `ma:platz_1223` | tête B | MA-RECETTE | avec la tête B |
 | `perf:geraete_versetzt_1223` | tête B | K7 | avec la tête B |
 | `ressourcen:platz_1223` | tête B | A6, à 360 seulement | avec la tête B |
 | `zwilling:rechte_geliehen_1223` | tête B | K7 (avec d87ecf7f6e2) | avec la tête B |
 
-Aucune des migrations 20261224000200 et 000500 n'est posée. `ma:krank_heute_1223` et `ma:entwurf_bleibt_1224` : la clé existe en production, mais pas leur dernière correction, donc pas avant la version suivante. `perf:start_lesen_1223` (question de COORD4, 05:12) : **allumée**.
-**Attention** : la version suivante ne doit pas être 87c0118d07a ni 97c5790ee50 telles quelles (un lookbehind dans einBlock.js) ; corrigé dans c4/h98-nachtjobs-1224 @ 0eea2e37543.
+La migration 20261224000500 (fix:adressen_server_1224) est posée. **`urlaub:vertrag_am_1224` : deux avis contraires**, à trancher avant de l'allumer : COORD4 dit BON (05:44 et 05:58), TETE-B-1224.md dit « le Chef lit d'abord : cela touche des jours de congé ».
 
 ## 2. À jouer, une par une, dans cet ordre
 
 |  | Clé | Où est son code | Ce qui manque | Qui |
 |---|---|---|---|---|
-| 1 | `ma:schrift_folgt_1224` | en ligne | aucun mot trouvé | K7 |
-| 2 | `netz:lese_bremse_1224` | prochaine | après une panne, le retour prend 50 s chez le Mitarbeiter (K7) | MA-3 corrige, K7 rejoue |
-| 3 | `seite:ein_block_1224` | prochaine | deux petits défauts, et un lookbehind corrigé dans 0eea2e37543 | A1 corrige, RECETTE rejoue |
-| 4 | `planspiel:vorbereiten_1224` | en ligne | première ouverture de la ville | RECETTE |
-| 5 | `planspiel:neuer_auftrag_1223` | en ligne | BON de LOTS-VILLE, avec la page neuve (tête B) ; un second regard | RECETTE |
-| 6 | `fix:tank_adressen_bekannt_1224` | prochaine | la recette n'a pas encore répondu | RECETTE |
-| 7 | `zwilling:kontingent_einmal_1223` | tête B | vue par son auteur seulement | RECETTE |
-| 8 | `urlaub:vertrag_am_1224` | prochaine | change le compte de congés de l'année en cours, aucun montant du mois | A6, puis un second regard |
-| 9 | `vernetzung:wirkung_lohn_1217` | en ligne | contrôle à quatre yeux si la page se ferme après le Ja | Z4 |
+| 1 | `netz:lese_bremse_1224` | prochaine | après une panne, le retour prend 50 s chez le Mitarbeiter (K7) | MA-3 corrige, K7 rejoue |
+| 2 | `seite:ein_block_1224` | en ligne | les avertissements TÜV et Krank du Wochenplan y sont trop cachés (COORD4, 05:58) | A1 corrige, RECETTE rejoue |
+| 3 | `fix:karte_ruhig_1224` | prochaine | aucun essai par un second regard trouvé (Z5 l'a écrite) | K7 ou RECETTE |
+| 4 | `planspiel:neuer_auftrag_1223` | en ligne | BON de LOTS-VILLE, avec la page neuve (tête B) ; un second regard | RECETTE |
+| 5 | `zwilling:kontingent_einmal_1223` | tête B | vue par son auteur seulement | RECETTE |
+| 6 | `vernetzung:wirkung_lohn_1217` | en ligne | contrôle à quatre yeux si la page se ferme après le Ja | Z4 |
 
 ## 3. Interdites par le Chef
 
@@ -73,9 +70,9 @@ Aucune des migrations 20261224000200 et 000500 n'est posée. `ma:krank_heute_122
 
 ## 4. Allumées, mais sans trace de relecture
 
-Sur les 874 allumées : 85 avec un avis écrit (BON, ou relue par K7 ou A6), 221 relues avant la pose (RELU-OK, CONTROLE-OK), **568 sans ligne qui les nomme avec un avis**. Cela ne dit pas qu'elles sont fausses : beaucoup ont été jugées par lot, sans le nom de la clé. La plupart datent du 18 au 20.12.
-**Les 62 plus neuves (23 et 24.12.)**, à regarder d'abord, après la liste 2 :
-`abwesenheit:abgleich_server_1223` · `abwesenheit:aenderung_glocke_1223` · `app:installieren_menue_1223` · `arbeitsunfall:baustelle_heute_1223` · `einstellungen:was_fehlt_1223` · `fix:403_cockpit_1223` · `fix:aufgabe_wer_kann_1223` · `fix:feld_cursor_1223` · `fix:haus_finanzen_zahlung_1223` · `fix:hausregeln_wirken_1223` · `fix:kette_ln_schirm_1223` · `fix:klartext_1223` · `fix:plan_funkloch_1223` · `fix:profilziel_wirkt_1223` · `fix:sitzung_haengt_1223` · `fix:stufe_loesen_1223` · `fix:v2_fahrzeug_kette_1223` · `fix:vernetzung_einmal_1223` · `glocke:alle_profile_1223` · `glocke:weg_ehrlich_1223` · `ketten:ersatz_ruhe_1223` · `ln:lage_zuerst_1223` · `ln:mail_ersatz_lnb_1223` · `ma:netz_stumm_1223` · `perf:app_start_spaeter_1223` · `perf:ma_vorlesen_1223` · `perf:start_motoren_1223` · `planspiel:alles_lesen_1223` · `planspiel:app_ruht_1223` · `planspiel:fassung_alle_profile_1223` · `planspiel:fassung_antwort_1223` · `planspiel:fassung_einstellen_1223` · `planspiel:fassung_geste_1223` · `planspiel:fassung_projekt_1223` · `planspiel:josan_antwort_1223` · `planspiel:prognose_datiert_1223` · `planspiel:rechte_1223` · `planspiel:vorlesen_1223` · `planung:absage_im_plan_1223` · `planung:zutun_vorbei_1223` · `projekte:abruf_rechnung_vorschlag_1223` · `projekte:stammdaten_bearbeiten_1223` · `ressourcen:zuweisen_ab_heute_1223` · `rollen:vertretung_menue_1223` · `stammdaten:adress_vorschlag_1223` · `stammdaten:liste_einlesen_1223` · `standardwerte:rechnen_1223` · `start_wiederholt_1223` · `unterkunft:nachfassen_nach_recht_1223` · `vernetzung:server_lauf_1223` · `zuordnung:suchen_server_1223` · `zwilling:auftrag_klartext_1223` · `zwilling:ersatz_person_1223` · `zwilling:fenster_server_1223` · `zwilling:meldungen_ablegen_1223` · `zwilling:plafonds_1223` · `zwilling:selbst_aufraeumen_1223` · `zwilling:signal_fristen_1223` · `zwilling:unfall_alarm_1223` · `zwilling:vertretung_lauf_1223` · `zwilling:vorschlag_ja_1223` · `zwilling:warum_stau_1223`
+Sur les 877 allumées : 96 avec un avis écrit (BON, ou relue par K7 ou A6), 221 relues avant la pose (RELU-OK, CONTROLE-OK), **560 sans ligne qui les nomme avec un avis**. Cela ne dit pas qu'elles sont fausses : beaucoup ont été jugées par lot, sans le nom de la clé. La plupart datent du 18 au 20.12.
+**Les 54 plus neuves (23 et 24.12.)**, à regarder d'abord, après la liste 2 :
+`abwesenheit:aenderung_glocke_1223` · `app:installieren_menue_1223` · `arbeitsunfall:baustelle_heute_1223` · `einstellungen:was_fehlt_1223` · `fix:403_cockpit_1223` · `fix:aufgabe_wer_kann_1223` · `fix:feld_cursor_1223` · `fix:haus_finanzen_zahlung_1223` · `fix:hausregeln_wirken_1223` · `fix:kette_ln_schirm_1223` · `fix:klartext_1223` · `fix:plan_funkloch_1223` · `fix:profilziel_wirkt_1223` · `fix:sitzung_haengt_1223` · `fix:stufe_loesen_1223` · `fix:v2_fahrzeug_kette_1223` · `fix:vernetzung_einmal_1223` · `glocke:alle_profile_1223` · `glocke:weg_ehrlich_1223` · `ketten:ersatz_ruhe_1223` · `ln:lage_zuerst_1223` · `ln:mail_ersatz_lnb_1223` · `ma:netz_stumm_1223` · `perf:app_start_spaeter_1223` · `perf:ma_vorlesen_1223` · `perf:start_motoren_1223` · `planspiel:alles_lesen_1223` · `planspiel:app_ruht_1223` · `planspiel:fassung_alle_profile_1223` · `planspiel:fassung_antwort_1223` · `planspiel:fassung_einstellen_1223` · `planspiel:fassung_geste_1223` · `planspiel:fassung_projekt_1223` · `planspiel:josan_antwort_1223` · `planspiel:prognose_datiert_1223` · `planspiel:rechte_1223` · `planspiel:vorlesen_1223` · `planung:absage_im_plan_1223` · `planung:zutun_vorbei_1223` · `projekte:abruf_rechnung_vorschlag_1223` · `projekte:stammdaten_bearbeiten_1223` · `ressourcen:zuweisen_ab_heute_1223` · `rollen:vertretung_menue_1223` · `stammdaten:adress_vorschlag_1223` · `stammdaten:liste_einlesen_1223` · `standardwerte:rechnen_1223` · `start_wiederholt_1223` · `unterkunft:nachfassen_nach_recht_1223` · `zuordnung:suchen_server_1223` · `zwilling:auftrag_klartext_1223` · `zwilling:ersatz_person_1223` · `zwilling:signal_fristen_1223` · `zwilling:unfall_alarm_1223` · `zwilling:warum_stau_1223`
 En premier, celles où le serveur agit seul : `vernetzung:server_lauf_1223`, `abwesenheit:abgleich_server_1223`, `zwilling:vorschlag_ja_1223`, `zwilling:vertretung_lauf_1223`, `zwilling:selbst_aufraeumen_1223`, `zwilling:unfall_alarm_1223`.
 
 **Allumées sans code** (sans effet, on peut les laisser) : `fix:feld_cursor_1223`, `planspiel:stunden_gewinn_1222`, `fix:planspiel_demo_netzverlauf_1219`, `start_wiederholt_1223`.

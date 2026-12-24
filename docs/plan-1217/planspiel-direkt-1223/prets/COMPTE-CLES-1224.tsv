@@ -1,15 +1,15 @@
 clé	production	code	sorte	BON	qui	mot	fiche	depuis
-abwesenheit:abgleich_server_1223	an	en ligne	ALLUMEE	—	—	—	abwesenheit-abgleich-server-1223.md	2026-12-23
+abwesenheit:abgleich_server_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:40	—	—	abwesenheit-abgleich-server-1223.md	2026-12-23
 abwesenheit:aenderung_glocke_1223	an	en ligne	ALLUMEE	—	—	—	abwesenheit-aenderung-glocke-1223.md	2026-12-23
-antraege:ersatz_oben_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:39, K7:380, COORD4:25	—	—	antraege-ersatz-oben-1223.md	2026-12-23
+antraege:ersatz_oben_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:51, K7:380, COORD4:49	—	—	antraege-ersatz-oben-1223.md	2026-12-23
 app:installieren_menue_1223	an	en ligne	ALLUMEE	—	—	—	app-installieren-menue-1223.md	2026-12-23
 arbeitsunfall:baustelle_heute_1223	an	en ligne	ALLUMEE	—	—	—	arbeitsunfall-baustelle-heute-1223.md	2026-12-23
-arbeitsunfall:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:16, COORD2:376, CLES-ETEINTES-C4-1223:66	—	—	arbeitsunfall-lage-zuerst-1223.md	2026-12-23
+arbeitsunfall:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:16, COORD2:397, CLES-ETEINTES-C4-1223:66	—	—	arbeitsunfall-lage-zuerst-1223.md	2026-12-23
 audit:mappe_pdf	an	en ligne	ALLUMEE	—	—	—	audit-mappe-pdf.md	2026-12-19
 auth:einladung_tokenhash_1218	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 autopilot:terrain_1214	an	en ligne	ALLUMEE	—	—	—	autopilot-terrain-1214.md	2026-12-19
 backfill:nur_leere	an	en ligne	ALLUMEE	—	—	—	backfill-nur-leere.md	2026-12-19
-baustelle:karte_1223	an	en ligne	ALLUMEE	TOTAL-APP-1223:252, COORD4:88	—	—	baustelle-karte-1223.md	2026-12-23
+baustelle:karte_1223	an	en ligne	ALLUMEE	TOTAL-APP-1223:252, COORD4:112	—	—	baustelle-karte-1223.md	2026-12-23
 bestaetigung:erinnerung_ep_server	absente	en ligne	MARCHE	—	—	absente = en marche ; seul « aus » arrête	bestaetigung-erinnerung-ep-server.md	2026-12-19
 bestaetigung:erinnerung_server	an	en ligne	ALLUMEE	—	—	—	bestaetigung-erinnerung-server.md	2026-12-19
 c15:e23	an	en ligne	ALLUMEE	—	—	—	c15-e23.md	2026-12-19
@@ -156,7 +156,7 @@ concept:v2_lektion_schwelle_1220	an	en ligne	ALLUMEE	—	—	—	concept-v2-lekt
 concept:v2_lernen_1219	an	en ligne	ALLUMEE	—	—	—	concept-v2-lernen-1219.md	2026-12-19
 concept:v2_lernen_ecran_1219	an	en ligne	ALLUMEE	—	—	—	concept-v2-lernen-ecran-1219.md	2026-12-19
 concept:v2_lernen_ln_1220	an	en ligne	ALLUMEE	—	—	—	concept-v2-lernen-ln-1220.md	2026-12-20
-concept:v2_lesejournal_1222	an	en ligne	ALLUMEE	COORD4:18	—	—	concept-v2-lesejournal-1222.md	2026-12-22
+concept:v2_lesejournal_1222	an	en ligne	ALLUMEE	COORD4:42	—	—	concept-v2-lesejournal-1222.md	2026-12-22
 concept:v2_libellen_1218	an	en ligne	ALLUMEE	—	—	—	concept-v2-libellen-1218.md	2026-12-18
 concept:v2_liste_karte_1219	an	en ligne	ALLUMEE	—	—	—	concept-v2-liste-karte-1219.md	2026-12-18
 concept:v2_ln_ruecklauf_1219	an	en ligne	ALLUMEE	relu : MESSAGES-C3:344	—	—	concept-v2-ln-ruecklauf-1219.md	2026-12-19
@@ -274,7 +274,7 @@ concept:v2_zwilling_reel_1219	an	en ligne	ALLUMEE	relu : PRETS:92	—	—	concep
 concept:v2_zwilling_suite_1218	an	en ligne	ALLUMEE	—	—	—	concept-v2-zwilling-suite-1218.md	2026-12-18
 concept:vernetzung_1217	an	en ligne	ALLUMEE	—	—	—	concept-vernetzung-1217.md	2026-12-17
 controlling:info_standard_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-C4-1223:19	—	—	controlling-info-standard-1223.md	2026-12-23
-css:info_unten_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:43, K7:380, COORD4:46	—	—	css-info-unten-1223.md	2026-12-23
+css:info_unten_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:55, K7:380, COORD4:70	—	—	css-info-unten-1223.md	2026-12-23
 css:neu_unten_1221	an	en ligne	ALLUMEE	relu : PRETS:738	—	—	css-neu-unten-1221.md	2026-12-21
 css:v2_feinschliff_1219	an	en ligne	ALLUMEE	relu : PRETS:109, ORDRES-C3:380	—	—	css-v2-feinschliff-1219.md	2026-12-19
 css:v2_kraftstoff_1222	an	en ligne	ALLUMEE	relu : PRETS:768	—	—	css-v2-kraftstoff-1222.md	2026-12-22
@@ -292,7 +292,7 @@ css:v2_quellen_unten_1221	an	en ligne	ALLUMEE	relu : PRETS:708	—	—	css-v2-qu
 css:v2_reiter_ohne_emoji_1222	an	en ligne	ALLUMEE	relu : PRETS:808	—	—	css-v2-reiter-ohne-emoji-1222.md	2026-12-22
 css:v2_titel_normal_1222	an	en ligne	ALLUMEE	relu : PRETS:789	—	—	css-v2-titel-normal-1222.md	2026-12-22
 css:v2_titel_normal_ma_1222	an	en ligne	ALLUMEE	relu : PRETS:815	—	—	css-v2-titel-normal-ma-1222.md	2026-12-22
-css:v2_ueberschriften_1222	an	en ligne	ALLUMEE	COORD2:376	—	—	css-v2-ueberschriften-1222.md	2026-12-23
+css:v2_ueberschriften_1222	an	en ligne	ALLUMEE	COORD2:397	—	—	css-v2-ueberschriften-1222.md	2026-12-23
 css:v2_unterkunft_1222	an	en ligne	ALLUMEE	relu : PRETS:773	—	—	css-v2-unterkunft-1222.md	2026-12-22
 css:v2_vergleich_selbst_pilot_1221	an	en ligne	ALLUMEE	relu : REMISE-CSS-V2:14	—	—	css-v2-vergleich-selbst-pilot-1221.md	2026-12-21
 css:v2_wochenplan_terrain_ergebnis_1221	an	en ligne	ALLUMEE	—	—	—	css-v2-wochenplan-terrain-ergebnis-1221.md	2026-12-21
@@ -303,18 +303,18 @@ dokumente:blob	nachzug	en ligne	ALLUMEE	—	—	réglage à plusieurs valeurs, e
 dokumente:fristen_server	absente	en ligne	MARCHE	—	—	absente = en marche ; seul « aus » arrête	dokumente-fristen-server.md	2026-12-19
 dokumente:ma_direkt	an	en ligne	ALLUMEE	—	—	—	dokumente-ma-direkt.md	2026-12-19
 durchfuehrung:abschluss_eine_frage_1223	an	en ligne	ALLUMEE	DECISIONS-1223:89	—	—	durchfuehrung-abschluss-eine-frage-1223.md	2026-12-23
-durchfuehrung:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:12, COORD4:244, CLES-ETEINTES-C4-1223:17	—	—	durchfuehrung-lage-zuerst-1223.md	2026-12-23
+durchfuehrung:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:12, COORD4:268, CLES-ETEINTES-C4-1223:17	—	—	durchfuehrung-lage-zuerst-1223.md	2026-12-23
 durchfuehrung:masse_ohne_abwesende_1223	an	en ligne	ALLUMEE	DECISIONS-1223:80	—	—	durchfuehrung-masse-ohne-abwesende-1223.md	2026-12-23
 einstellungen:was_fehlt_1223	an	en ligne	ALLUMEE	—	—	—	einstellungen-was-fehlt-1223.md	2026-12-23
-fahrgemeinschaft:fahrer_abwesend_1223	an	en ligne	ALLUMEE	Z5-KRANK-MORGEN:37, COORD4:724, CLES-ETEINTES-C4-1223:96	—	—	fahrgemeinschaft-fahrer-abwesend-1223.md	2026-12-23
-fahrgemeinschaft:handfahrten_heute_1223	an	en ligne	ALLUMEE	Z5-KRANK-MORGEN:38, COORD4:433, CLES-ETEINTES-C4-1223:97	—	—	fahrgemeinschaft-handfahrten-heute-1223.md	2026-12-23
+fahrgemeinschaft:fahrer_abwesend_1223	an	en ligne	ALLUMEE	Z5-KRANK-MORGEN:37, COORD4:748, CLES-ETEINTES-C4-1223:96	—	—	fahrgemeinschaft-fahrer-abwesend-1223.md	2026-12-23
+fahrgemeinschaft:handfahrten_heute_1223	an	en ligne	ALLUMEE	Z5-KRANK-MORGEN:38, COORD4:457, CLES-ETEINTES-C4-1223:97	—	—	fahrgemeinschaft-handfahrten-heute-1223.md	2026-12-23
 fehler:klartext_breit	an	en ligne	ALLUMEE	—	—	—	fehler-klartext-breit.md	2026-12-19
 fehler:leere_liste_erneut_laden	an	en ligne	ALLUMEE	—	—	—	fehler-leere-liste-erneut-laden.md	2026-12-19
 fehler:lesefehler_kanal	an	en ligne	ALLUMEE	—	—	—	fehler-lesefehler-kanal.md	2026-12-19
 fix:403_cockpit_1223	an	en ligne	ALLUMEE	—	—	—	fix-403-cockpit-1223.md	2026-12-23
 fix:403_rest_1218	an	en ligne	ALLUMEE	—	—	—	fix-403-rest-1218.md	2026-12-19
 fix:abwesenheit_fremd_maid_1218	an	en ligne	ALLUMEE	—	—	—	fix-abwesenheit-fremd-maid-1218.md	2026-12-18
-fix:adressen_server_1224	absente	en ligne	ALLUMER	K7	COORD2	mig5	fix-adressen-server-1224.md	2026-12-24
+fix:adressen_server_1224	absente	en ligne	ALLUMER	K7 (COORD4, 05:20)	COORD2	suite	fix-adressen-server-1224.md	2026-12-24
 fix:assistent_ma_abwesend_1219	an	en ligne	ALLUMEE	—	—	—	fix-assistent-ma-abwesend-1219.md	2026-12-19
 fix:audit_kennzahlen_quellen_1221	an	en ligne	ALLUMEE	—	—	—	fix-audit-kennzahlen-quellen-1221.md	2026-12-22
 fix:aufgabe_wer_kann_1223	an	en ligne	ALLUMEE	—	—	—	fix-aufgabe-wer-kann-1223.md	2026-12-23
@@ -340,13 +340,15 @@ fix:exklusiv_ressource_1219	an	en ligne	ALLUMEE	—	—	—	fix-exklusiv-ressour
 fix:feld_cursor_1223	an	non	ALLUMEE	—	—	—	sans fiche	—
 fix:fragilitaet_doppel_1219	an	en ligne	ALLUMEE	relu : MESSAGES-C3:442	—	—	fix-fragilitaet-doppel-1219.md	2026-12-19
 fix:frist_entfernen_1222	an	en ligne	ALLUMEE	relu : PRETS:869	—	—	fix-frist-entfernen-1222.md	2026-12-22
-fix:frist_kunde_1222	absente	prochaine	ALLUMER	K7	COORD2	mig2	fix-frist-kunde-1222.md	2026-12-24
+fix:frist_kunde_1222	an	en ligne	ALLUMEE	K7	—	—	fix-frist-kunde-1222.md	2026-12-24
 fix:fuhrpark_gleichzeitig_1218	an	en ligne	ALLUMEE	—	—	—	fix-fuhrpark-gleichzeitig-1218.md	2026-12-18
 fix:gf_cockpit_schnell_1220	an	en ligne	ALLUMEE	relu : PRETS:1626	—	—	fix-gf-cockpit-schnell-1220.md	2026-12-20
 fix:haus_finanzen_zahlung_1223	an	en ligne	ALLUMEE	—	—	—	fix-haus-finanzen-zahlung-1223.md	2026-12-23
 fix:hausregeln_wirken_1223	an	en ligne	ALLUMEE	—	—	—	fix-hausregeln-wirken-1223.md	2026-12-23
 fix:homonyme_1222	an	en ligne	ALLUMEE	relu : PRETS:885	—	—	fix-homonyme-1222.md	2026-12-22
 fix:innen_real_1220	an	en ligne	ALLUMEE	relu : PRETS:1583	—	—	fix-innen-real-1220.md	2026-12-21
+fix:josan_planbar_frage_1224	absente	prochaine	REMPLACEE	—	—	sans effet : josan:zwilling_eins_1223, allumée, fait la même chose	fix-josan-planbar-frage-1224.md	2026-12-24
+fix:karte_ruhig_1224	absente	prochaine	JOUER	—	K7 ou RECETTE	aucun essai par un second regard trouvé (Z5 l'a écrite)	fix-karte-ruhig-1224.md	2026-12-24
 fix:kein_falsches_gruen_1219	an	en ligne	ALLUMEE	—	—	—	fix-kein-falsches-gruen-1219.md	2026-12-19
 fix:keine_quelle_1221	an	en ligne	ALLUMEE	relu : PROMPT-REPRISE-COORD2:445, PRETS:810	—	—	fix-keine-quelle-1221.md	2026-12-22
 fix:kette_ln_schirm_1223	an	en ligne	ALLUMEE	—	—	—	fix-kette-ln-schirm-1223.md	2026-12-23
@@ -367,10 +369,10 @@ fix:ma_suche_ersatz_1218	absente	en ligne	PANNE	—	—	seulement en cas de pann
 fix:material_gsmr_1218	an	en ligne	ALLUMEE	—	—	—	fix-material-gsmr-1218.md	2026-12-18
 fix:n91_euro_1219	an	en ligne	ALLUMEE	relu : MESSAGES-C3:623	—	—	fix-n91-euro-1219.md	2026-12-19
 fix:n91_euro_texte_1220	an	en ligne	ALLUMEE	—	—	—	fix-n91-euro-texte-1220.md	2026-12-20
-fix:nachtrag_quelle_1223	an	en ligne	ALLUMEE	COORD2:376, DECISIONS-1223:112	—	—	fix-nachtrag-quelle-1223.md	2026-12-23
+fix:nachtrag_quelle_1223	an	en ligne	ALLUMEE	COORD2:397, DECISIONS-1223:112	—	—	fix-nachtrag-quelle-1223.md	2026-12-23
 fix:naechte_voll_1222	an	en ligne	ALLUMEE	relu : PRETS:882	—	—	fix-naechte-voll-1222.md	2026-12-22
 fix:namen_ohne_id_1219	an	en ligne	ALLUMEE	—	—	—	fix-namen-ohne-id-1219.md	2026-12-19
-fix:netz_schritt_eins_1223	an	en ligne	ALLUMEE	COORD2:376, Z5-MENUE-ZAHLEN:36, COORD4:36	—	—	fix-netz-schritt-eins-1223.md	2026-12-23
+fix:netz_schritt_eins_1223	an	en ligne	ALLUMEE	COORD2:397, Z5-MENUE-ZAHLEN:36, COORD4:60	—	—	fix-netz-schritt-eins-1223.md	2026-12-23
 fix:neue_baustelle_ruhe_1222	an	en ligne	ALLUMEE	relu : PRETS:885	—	—	fix-neue-baustelle-ruhe-1222.md	2026-12-22
 fix:neue_baustelle_verfuegbarkeit_1222	an	en ligne	ALLUMEE	relu : PRETS:885	—	—	fix-neue-baustelle-verfuegbarkeit-1222.md	2026-12-22
 fix:null_statt_0_1218	an	en ligne	ALLUMEE	—	—	—	fix-null-statt-0-1218.md	2026-12-19
@@ -478,10 +480,10 @@ fix:statistik_motiv_1222	an	en ligne	ALLUMEE	relu : PRETS:1775, C2-ROUGES-SUITE:
 fix:stufe_loesen_1223	an	en ligne	ALLUMEE	—	—	—	fix-stufe-loesen-1223.md	2026-12-23
 fix:szenarien_ausfall_fahrt_1222	an	en ligne	ALLUMEE	—	—	—	fix-szenarien-ausfall-fahrt-1222.md	2026-12-22
 fix:szenarien_ausfall_fenster_1222	an	en ligne	ALLUMEE	relu : PRETS:783	—	—	fix-szenarien-ausfall-fenster-1222.md	2026-12-22
-fix:tank_adressen_bekannt_1224	absente	prochaine	JOUER	—	RECETTE	la recette n'a pas encore répondu	fix-tank-adressen-bekannt-1224.md	2026-12-24
+fix:tank_adressen_bekannt_1224	absente	prochaine	ALLUMER	COORD4, 05:44	COORD2	suite	fix-tank-adressen-bekannt-1224.md	2026-12-24
 fix:team_chats_zahl_1224	absente	prochaine	ALLUMER	K7	COORD2	suite	fix-team-chats-zahl-1224.md	2026-12-24
 fix:traeger_profil_1217	an	en ligne	ALLUMEE	—	—	—	fix-traeger-profil-1217.md	2026-12-17
-fix:ueberholt_neu_lesen_1223	an	en ligne	ALLUMEE	COORD2:376, CLES-ETEINTES-C4-1223:65	—	—	fix-ueberholt-neu-lesen-1223.md	2026-12-23
+fix:ueberholt_neu_lesen_1223	an	en ligne	ALLUMEE	COORD2:397, CLES-ETEINTES-C4-1223:65	—	—	fix-ueberholt-neu-lesen-1223.md	2026-12-23
 fix:unterkunft_lesen_1217	an	en ligne	ALLUMEE	—	—	—	fix-unterkunft-lesen-1217.md	2026-12-17
 fix:v2_a53_rueckweg_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-a53-rueckweg-1219.md	2026-12-19
 fix:v2_antwort_woche_1220	an	en ligne	ALLUMEE	relu : PRETS:1334	—	—	fix-v2-antwort-woche-1220.md	2026-12-20
@@ -504,7 +506,7 @@ fix:v2_fahrzeug_plaetze_1222	an	en ligne	ALLUMEE	relu : PRETS:910	—	—	fix-v2
 fix:v2_fermeture_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-fermeture-1219.md	2026-12-19
 fix:v2_geld_sicht_1218	an	en ligne	ALLUMEE	—	—	—	fix-v2-geld-sicht-1218.md	2026-12-18
 fix:v2_glossar_leer_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-glossar-leer-1219.md	2026-12-19
-fix:v2_graph_uk_id_1219	an	en ligne	ALLUMEE	COORD2:376	—	—	fix-v2-graph-uk-id-1219.md	2026-12-23
+fix:v2_graph_uk_id_1219	an	en ligne	ALLUMEE	COORD2:397	—	—	fix-v2-graph-uk-id-1219.md	2026-12-23
 fix:v2_inverse_sicht_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-inverse-sicht-1219.md	2026-12-19
 fix:v2_ja_veraltet_1220	an	en ligne	ALLUMEE	relu : PRETS:1403	—	—	fix-v2-ja-veraltet-1220.md	2026-12-20
 fix:v2_lage_drei_gesten_1220	an	en ligne	ALLUMEE	—	—	—	fix-v2-lage-drei-gesten-1220.md	2026-12-20
@@ -549,7 +551,7 @@ fix:v2_tafel_quellen_frische_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-tafel-q
 fix:v2_tafel_verlust_quelle_1221	an	en ligne	ALLUMEE	—	—	—	fix-v2-tafel-verlust-quelle-1221.md	2026-12-22
 fix:v2_teilbar_regel_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-teilbar-regel-1219.md	2026-12-19
 fix:v2_texte_1220	an	en ligne	ALLUMEE	relu : PRETS:1357	—	—	fix-v2-texte-1220.md	2026-12-20
-fix:v2_tuev_je_tag_1223	an	en ligne	ALLUMEE	COORD2:376, CLES-ETEINTES-C4-1223:32	—	—	fix-v2-tuev-je-tag-1223.md	2026-12-23
+fix:v2_tuev_je_tag_1223	an	en ligne	ALLUMEE	COORD2:397, CLES-ETEINTES-C4-1223:32	—	—	fix-v2-tuev-je-tag-1223.md	2026-12-23
 fix:v2_ueberwachung_datum_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-ueberwachung-datum-1219.md	2026-12-19
 fix:v2_ueberwachung_namen_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-ueberwachung-namen-1219.md	2026-12-19
 fix:v2_vergleich_nicht_gelesen_1219	an	en ligne	ALLUMEE	—	—	—	fix-v2-vergleich-nicht-gelesen-1219.md	2026-12-19
@@ -566,7 +568,7 @@ fix:vernetzung_rueckgaengig_1218	an	en ligne	ALLUMEE	—	—	—	fix-vernetzung-
 fix:vertretung_ende_1219	an	en ligne	ALLUMEE	—	—	—	fix-vertretung-ende-1219.md	2026-12-19
 fix:vertretung_recht_1217	an	en ligne	ALLUMEE	—	—	—	fix-vertretung-recht-1217.md	2026-12-17
 fix:vertretung_vorschlag_1217	an	en ligne	ALLUMEE	—	—	—	fix-vertretung-vorschlag-1217.md	2026-12-17
-fix:vorwarnung_eine_zeile_1223	an	en ligne	ALLUMEE	COORD2:376	—	—	fix-vorwarnung-eine-zeile-1223.md	2026-12-23
+fix:vorwarnung_eine_zeile_1223	an	en ligne	ALLUMEE	COORD2:397	—	—	fix-vorwarnung-eine-zeile-1223.md	2026-12-23
 fix:wochenplan_assistent_oben_1220	an	en ligne	ALLUMEE	relu : PRETS:1579	—	—	fix-wochenplan-assistent-oben-1220.md	2026-12-21
 fix:wochenplan_gleichzeitig_1218	an	en ligne	ALLUMEE	—	—	—	fix-wochenplan-gleichzeitig-1218.md	2026-12-18
 fix:wochenplan_v2_unten_1220	an	en ligne	ALLUMEE	relu : PRETS:1394	—	—	fix-wochenplan-v2-unten-1220.md	2026-12-20
@@ -574,8 +576,8 @@ fix:zeit_berlin_ma_1218	an	en ligne	ALLUMEE	—	—	—	fix-zeit-berlin-ma-1218.
 fix:ziele_soll_1219	an	en ligne	ALLUMEE	—	—	—	fix-ziele-soll-1219.md	2026-12-19
 fix:zielsuche_satz_1222	an	en ligne	ALLUMEE	—	—	—	fix-zielsuche-satz-1222.md	2026-12-22
 glocke:alle_profile_1223	an	en ligne	ALLUMEE	—	—	—	glocke-alle-profile-1223.md	2026-12-23
-glocke:erledigt_sieben_1223	an	en ligne	ALLUMEE	COORD2:376, CLES-ETEINTES-C4-1223:24	—	—	glocke-erledigt-sieben-1223.md	2026-12-23
-glocke:info_standard_1223	an	en ligne	ALLUMEE	COORD2:376, DECISIONS-1223:89, CLES-ETEINTES-C4-1223:23	—	—	glocke-info-standard-1223.md	2026-12-23
+glocke:erledigt_sieben_1223	an	en ligne	ALLUMEE	COORD2:397, CLES-ETEINTES-C4-1223:24	—	—	glocke-erledigt-sieben-1223.md	2026-12-23
+glocke:info_standard_1223	an	en ligne	ALLUMEE	COORD2:397, DECISIONS-1223:89, CLES-ETEINTES-C4-1223:23	—	—	glocke-info-standard-1223.md	2026-12-23
 glocke:ma_nachricht_buero_1223	an	en ligne	ALLUMEE	DECISIONS-1223:80	—	—	glocke-ma-nachricht-buero-1223.md	2026-12-23
 glocke:weg_ehrlich_1223	an	en ligne	ALLUMEE	—	—	—	glocke-weg-ehrlich-1223.md	2026-12-23
 hotfix:alt_weg_1217	an	en ligne	ALLUMEE	—	—	—	hotfix-alt-weg-1217.md	2026-12-17
@@ -591,23 +593,23 @@ hotfix:wahre_worte_1216	an	en ligne	ALLUMEE	—	—	—	hotfix-wahre-worte-1216.
 josan:auftraege_katalog_1219	an	en ligne	ALLUMEE	relu : MESSAGES-C3:247	—	—	josan-auftraege-katalog-1219.md	2026-12-19
 josan:lese_stufen_1223	absente	en ligne	NOM	—	—	pas un interrupteur : nom dans un essai, un script, un commentaire ou sur l'appareil	sans fiche	—
 josan:oeffnung_buendel_1223	an	en ligne	ALLUMEE	K7 : sans défaut vu (CLES-ETEINTES-1223, § 0 A)	—	—	josan-oeffnung-buendel-1223.md	2026-12-23
-josan:zwilling_eins_1223	an	en ligne	ALLUMEE	MA-TOTAL-1223:15, COORD2:350, C4-ABNAHME-2-SMART:136	—	—	josan-zwilling-eins-1223.md	2026-12-23
+josan:zwilling_eins_1223	an	en ligne	ALLUMEE	MA-TOTAL-1223:15, COORD2:371, C4-ABNAHME-2-SMART:136	—	—	josan-zwilling-eins-1223.md	2026-12-23
 josan:zwilling_katalog_1223	absente	en ligne	NOM	—	—	pas un interrupteur : nom dans un essai, un script, un commentaire ou sur l'appareil	sans fiche	—
-ketten:ersatz_plan_senden_1223	an	en ligne	ALLUMEE	Z5-KRANK-MORGEN:36, COORD2:381, COORD4:487	—	—	ketten-ersatz-plan-senden-1223.md	2026-12-23
+ketten:ersatz_plan_senden_1223	an	en ligne	ALLUMEE	Z5-KRANK-MORGEN:36, COORD2:402, COORD4:511	—	—	ketten-ersatz-plan-senden-1223.md	2026-12-23
 ketten:ersatz_ruhe_1223	an	en ligne	ALLUMEE	—	—	—	ketten-ersatz-ruhe-1223.md	2026-12-23
-komm:ohne_antwort_1223	an	en ligne	ALLUMEE	COORD2:376, DECISIONS-1223:98, CLES-ETEINTES-C4-1223:25	—	—	komm-ohne-antwort-1223.md	2026-12-23
-koordination:wiederkehr_melden_1223	an	en ligne	ALLUMEE	TOTAL-APP-1223:250, CLES-ETEINTES-1223:41, COORD4:88	—	—	koordination-wiederkehr-melden-1223.md	2026-12-24
+komm:ohne_antwort_1223	an	en ligne	ALLUMEE	COORD2:397, DECISIONS-1223:98, CLES-ETEINTES-C4-1223:25	—	—	komm-ohne-antwort-1223.md	2026-12-23
+koordination:wiederkehr_melden_1223	an	en ligne	ALLUMEE	TOTAL-APP-1223:250, CLES-ETEINTES-1223:53, COORD4:112	—	—	koordination-wiederkehr-melden-1223.md	2026-12-24
 kraftstoff:beleg_nur_eigene	an	en ligne	ALLUMEE	—	—	—	kraftstoff-beleg-nur-eigene.md	2026-12-19
 kraftstoff:beleg_teilannahme_1128	an	en ligne	ALLUMEE	—	—	—	kraftstoff-beleg-teilannahme-1128.md	2026-12-19
 kv.spiegel_fehler_alarm	ein	non	ALLUMEE	—	—	réglage à plusieurs valeurs, en marche	kv-spiegel-fehler-alarm.md	2026-12-19
 lage:baustelle_oeffnet_karte_1223	an	en ligne	ALLUMEE	DECISIONS-1223:80	—	—	lage-baustelle-oeffnet-karte-1223.md	2026-12-23
-ln:box_datei_zuerst_1223	an	en ligne	ALLUMEE	COORD2:376	—	—	ln-box-datei-zuerst-1223.md	2026-12-23
+ln:box_datei_zuerst_1223	an	en ligne	ALLUMEE	COORD2:397	—	—	ln-box-datei-zuerst-1223.md	2026-12-23
 ln:kopf_alle_baustellen_1223	absente	tête B	ALLUMER	K7	COORD2	code dans la tête B seulement	ln-kopf-alle-baustellen-1223.md	2026-12-23
 ln:lage_zuerst_1223	an	en ligne	ALLUMEE	—	—	—	ln-lage-zuerst-1223.md	2026-12-23
-ln:mail_einzeln_1223	an	en ligne	ALLUMEE	COORD2:376	—	—	ln-mail-einzeln-1223.md	2026-12-23
+ln:mail_einzeln_1223	an	en ligne	ALLUMEE	COORD2:397	—	—	ln-mail-einzeln-1223.md	2026-12-23
 ln:mail_ersatz_lnb_1223	an	en ligne	ALLUMEE	—	—	—	ln-mail-ersatz-lnb-1223.md	2026-12-23
-ln:monat_je_blatt_1223	an	en ligne	ALLUMEE	COORD2:376	—	—	ln-monat-je-blatt-1223.md	2026-12-23
-ln:postfach_je_baustelle_1223	an	en ligne	ALLUMEE	COORD2:376, DECISIONS-1223:107, CLES-ETEINTES-C4-1223:27	—	—	ln-postfach-je-baustelle-1223.md	2026-12-23
+ln:monat_je_blatt_1223	an	en ligne	ALLUMEE	COORD2:397	—	—	ln-monat-je-blatt-1223.md	2026-12-23
+ln:postfach_je_baustelle_1223	an	en ligne	ALLUMEE	COORD2:397, DECISIONS-1223:107, CLES-ETEINTES-C4-1223:27	—	—	ln-postfach-je-baustelle-1223.md	2026-12-23
 ln:unterschrift_server	absente	en ligne	MARCHE	—	—	absente = en marche ; seul « aus » arrête	ln-unterschrift-server.md	2026-12-19
 lohn:austritt_abwesenheit_1223	an	en ligne	ALLUMEE	A6 : avis oui (A6-CLES-PAIE-1223)	—	—	lohn-austritt-abwesenheit-1223.md	2026-12-23
 lohn:buero_kondition_monat_1223	an	en ligne	ALLUMEE	A6 : avis oui (A6-CLES-PAIE-1223)	—	—	lohn-buero-kondition-monat-1223.md	2026-12-23
@@ -617,14 +619,14 @@ lohn:nachweis_buero_euro_1223	an	en ligne	ALLUMEE	A6 : avis oui (A6-CLES-PAIE-12
 lohn:vertrag_ab_datum_1223	an	en ligne	ALLUMEE	A6, 300 mois : juste	—	—	lohn-vertrag-ab-datum-1223.md	2026-12-23
 lohn:vertrag_anteilig_1223	absente	en ligne	CHEF	—	le Chef	change un montant de paie	lohn-vertrag-anteilig-1223.md	2026-12-23
 lohn:vorschuss_grenze_monat_1223	an	en ligne	ALLUMEE	A6 : avis oui (A6-CLES-PAIE-1223)	—	—	lohn-vorschuss-grenze-monat-1223.md	2026-12-23
-lohn:vorschuss_neue_faelligkeit_1223	absente	en ligne	ALLUMER	A6, 300 mois	COORD2	jetzt	lohn-vorschuss-neue-faelligkeit-1223.md	2026-12-23
-ma:entwurf_bleibt_1224	absente	en ligne	ALLUMER	COORD4, 05:12	COORD2	suite	ma-entwurf-bleibt-1224.md	2026-12-24
+lohn:vorschuss_neue_faelligkeit_1223	absente	en ligne	ALLUMER	A6, 300 mois	COORD2	suite	lohn-vorschuss-neue-faelligkeit-1223.md	2026-12-23
+ma:entwurf_bleibt_1224	an	en ligne	ALLUMEE	COORD4, 05:12	—	—	ma-entwurf-bleibt-1224.md	2026-12-24
 ma:heute_block_1219	an	en ligne	ALLUMEE	—	—	—	ma-heute-block-1219.md	2026-12-19
 ma:krank_heute_1223	absente	en ligne	ALLUMER	K7, MA-RECETTE	COORD2	suite	ma-krank-heute-1223.md	2026-12-23
 ma:netz_stumm_1223	an	en ligne	ALLUMEE	—	—	—	ma-netz-stumm-1223.md	2026-12-23
 ma:platz_1223	absente	tête B	ALLUMER	MA-RECETTE	COORD2	code dans la tête B seulement	ma-platz-1223.md	2026-12-23
-ma:profil_ohne_akte_1223	an	en ligne	ALLUMEE	C4-ABNAHME-2-REPRIS-23:38, COORD4:25	—	—	ma-profil-ohne-akte-1223.md	2026-12-23
-ma:schrift_folgt_1224	absente	en ligne	JOUER	—	K7	aucun mot trouvé	ma-schrift-folgt-1224.md	2026-12-24
+ma:profil_ohne_akte_1223	an	en ligne	ALLUMEE	C4-ABNAHME-2-REPRIS-23:38, COORD4:49	—	—	ma-profil-ohne-akte-1223.md	2026-12-23
+ma:schrift_folgt_1224	absente	en ligne	ALLUMER	K7, 05:50	COORD2	suite	ma-schrift-folgt-1224.md	2026-12-24
 ma:sicht_nur_ich_1219	an	en ligne	ALLUMEE	—	—	—	ma-sicht-nur-ich-1219.md	2026-12-19
 ma:start_ohne_akte_1224	an	en ligne	ALLUMEE	MA-RECETTE	—	—	ma-start-ohne-akte-1224.md	2026-12-24
 ma:wa_ohne_verbergen	an	en ligne	ALLUMEE	—	—	—	ma-wa-ohne-verbergen.md	2026-12-19
@@ -639,12 +641,12 @@ netz:leitung_bildschirm_1201	an	en ligne	ALLUMEE	—	—	—	netz-leitung-bildsc
 netz:lese_bremse_1224	absente	prochaine	JOUER	—	MA-3 corrige, K7 rejoue	après une panne, le retour prend 50 s chez le Mitarbeiter (K7)	netz-lese-bremse-1224.md	2026-12-24
 netz:material_lage_1204	an	en ligne	ALLUMEE	—	—	—	netz-material-lage-1204.md	2026-12-19
 netz:schutz_liste_1202	an	en ligne	ALLUMEE	—	—	—	netz-schutz-liste-1202.md	2026-12-19
-netz:wieder_lesen_1223	an	en ligne	ALLUMEE	COORD4:882	—	—	netz-wieder-lesen-1223.md	2026-12-23
+netz:wieder_lesen_1223	an	en ligne	ALLUMEE	COORD4:906	—	—	netz-wieder-lesen-1223.md	2026-12-23
 notation:dispo_ohne_stellungnahme	an	en ligne	ALLUMEE	—	—	—	notation-dispo-ohne-stellungnahme.md	2026-12-19
 notation:vorschlag_null_weglassen	an	en ligne	ALLUMEE	—	—	—	notation-vorschlag-null-weglassen.md	2026-12-19
 perf:abwesenheit_einmal_1222	an	en ligne	ALLUMEE	relu : PRETS:833	—	—	perf-abwesenheit-einmal-1222.md	2026-12-22
 perf:app_start_spaeter_1223	an	en ligne	ALLUMEE	—	—	—	perf-app-start-spaeter-1223.md	2026-12-23
-perf:app_tempo_1223	an	en ligne	ALLUMEE	COORD4:36	—	—	perf-app-tempo-1223.md	2026-12-23
+perf:app_tempo_1223	an	en ligne	ALLUMEE	COORD4:60	—	—	perf-app-tempo-1223.md	2026-12-23
 perf:autopilot_heute_1221	an	en ligne	ALLUMEE	relu : PRETS:772	—	—	perf-autopilot-heute-1221.md	2026-12-22
 perf:brotli_1221	absente	en ligne	CONSTRUCTION	—	COORD2	se règle à la construction de l'app, la base ne la montre pas	perf-brotli-1221.md	2026-12-22
 perf:css_datei_1223	absente	en ligne	CONSTRUCTION	—	COORD2	se règle à la construction de l'app, la base ne la montre pas	perf-css-datei-1223.md	2026-12-24
@@ -654,11 +656,11 @@ perf:dokumente_archiv_hinten_1216	an	en ligne	ALLUMEE	—	—	—	perf-dokumente
 perf:geraete_versetzt_1223	absente	tête B	ALLUMER	K7	COORD2	code dans la tête B seulement	perf-geraete-versetzt-1223.md	2026-12-23
 perf:huelle_ohne_pont_1219	absente	en ligne	REMPLACEE	—	—	remplacée ou abandonnée	sans fiche	—
 perf:lauf_worker_1218	an	en ligne	ALLUMEE	—	—	—	perf-lauf-worker-1218.md	2026-12-18
-perf:ma_heute_sofort_1223	absente	en ligne	ALLUMER	K7	COORD2	jetzt	perf-ma-heute-sofort-1223.md	2026-12-24
+perf:ma_heute_sofort_1223	an	en ligne	ALLUMEE	K7	—	—	perf-ma-heute-sofort-1223.md	2026-12-24
 perf:ma_leicht_1223	absente	en ligne	CONSTRUCTION	—	COORD2	se règle à la construction de l'app, la base ne la montre pas	perf-ma-leicht-1223.md	2026-12-23
 perf:ma_vorlesen_1223	an	en ligne	ALLUMEE	—	—	—	perf-ma-vorlesen-1223.md	2026-12-23
 perf:mz_schnell_1218	an	en ligne	ALLUMEE	—	—	—	perf-mz-schnell-1218.md	2026-12-19
-perf:nav_sofort_1223	an	en ligne	ALLUMEE	COORD2:649	—	—	perf-nav-sofort-1223.md	2026-12-23
+perf:nav_sofort_1223	an	en ligne	ALLUMEE	COORD2:670	—	—	perf-nav-sofort-1223.md	2026-12-23
 perf:netz_schutz_wort_1222	an	en ligne	ALLUMEE	relu : PRETS:824	—	—	perf-netz-schutz-wort-1222.md	2026-12-22
 perf:netz_wort_memo_1221	an	en ligne	ALLUMEE	relu : PRETS:759	—	—	perf-netz-wort-memo-1221.md	2026-12-22
 perf:plan_wochen_lesen_1222	an	en ligne	ALLUMEE	relu : PRETS:786	—	—	perf-plan-wochen-lesen-1222.md	2026-12-22
@@ -669,11 +671,11 @@ perf:planspiel_saeubern_spaet_1219	an	en ligne	ALLUMEE	relu : MESSAGES-C3:647	�
 perf:planspiel_schnell_1222	an	en ligne	ALLUMEE	relu : PRETS:911	—	—	perf-planspiel-schnell-1222.md	2026-12-22
 perf:planspiel_vorladen_1219	an	en ligne	ALLUMEE	—	—	—	perf-planspiel-vorladen-1219.md	2026-12-19
 perf:schluessel_einmal_1222	an	en ligne	ALLUMEE	relu : PRETS:848	—	—	perf-schluessel-einmal-1222.md	2026-12-22
-perf:start_lesen_1223	an	en ligne	ALLUMEE	COORD4:16	—	—	perf-start-lesen-1223.md	2026-12-23
+perf:start_lesen_1223	an	en ligne	ALLUMEE	COORD4:40	—	—	perf-start-lesen-1223.md	2026-12-23
 perf:start_motoren_1223	an	en ligne	ALLUMEE	—	—	—	perf-start-motoren-1223.md	2026-12-23
 perf:start_schlank_1218	an	en ligne	ALLUMEE	—	—	—	perf-start-schlank-1218.md	2026-12-18
 perf:vendor_export_1216	absente	en ligne	CONSTRUCTION	—	COORD2	se règle à la construction de l'app, la base ne la montre pas	perf-vendor-export-1216.md	2026-12-17
-perf:wochen_nachlesen_1223	an	en ligne	ALLUMEE	COORD2:376	—	—	perf-wochen-nachlesen-1223.md	2026-12-23
+perf:wochen_nachlesen_1223	an	en ligne	ALLUMEE	COORD2:397	—	—	perf-wochen-nachlesen-1223.md	2026-12-23
 perf:wochenplan_impakt_1216	an	en ligne	ALLUMEE	—	—	—	perf-wochenplan-impakt-1216.md	2026-12-17
 perf:zwilling_autonomie_lesen_1222	an	en ligne	ALLUMEE	relu : PRETS:804	—	—	perf-zwilling-autonomie-lesen-1222.md	2026-12-22
 perf:zwilling_eine_hand_lesen_1222	an	en ligne	ALLUMEE	relu : PRETS:809	—	—	perf-zwilling-eine-hand-lesen-1222.md	2026-12-22
@@ -681,7 +683,7 @@ perf:zwilling_regler_lesen_1222	an	en ligne	ALLUMEE	relu : PRETS:785	—	—	per
 perf:zwilling_satz_1221	an	en ligne	ALLUMEE	relu : PRETS:747	—	—	perf-zwilling-satz-1221.md	2026-12-22
 perf:zwilling_schnell_1216	an	en ligne	ALLUMEE	—	—	—	perf-zwilling-schnell-1216.md	2026-12-17
 perf:zwilling_stufe5_1222	an	en ligne	ALLUMEE	relu : PRETS:845	—	—	perf-zwilling-stufe5-1222.md	2026-12-22
-personal:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:11, COORD4:244, DECISIONS-1223:107	—	—	personal-lage-zuerst-1223.md	2026-12-23
+personal:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:11, COORD4:268, DECISIONS-1223:107	—	—	personal-lage-zuerst-1223.md	2026-12-23
 planspiel:ablaeufe_takt_1221	an	en ligne	ALLUMEE	relu : PRETS:1768	—	—	planspiel-ablaeufe-takt-1221.md	2026-12-21
 planspiel:ablauf_innen_1218	an	en ligne	ALLUMEE	—	—	—	planspiel-ablauf-innen-1218.md	2026-12-18
 planspiel:alles_lesen_1223	an	en ligne	ALLUMEE	—	—	—	planspiel-alles-lesen-1223.md	2026-12-23
@@ -702,7 +704,7 @@ planspiel:fassung_direkt_1223	absente	en ligne	NOM	—	—	pas un interrupteur :
 planspiel:fassung_einstellen_1223	an	en ligne	ALLUMEE	—	—	—	planspiel-fassung-einstellen-1223.md	2026-12-23
 planspiel:fassung_geste_1223	an	en ligne	ALLUMEE	—	—	—	planspiel-fassung-geste-1223.md	2026-12-23
 planspiel:fassung_projekt_1223	an	en ligne	ALLUMEE	—	—	—	planspiel-fassung-projekt-1223.md	2026-12-23
-planspiel:fassung_stopp_1223	an	en ligne	ALLUMEE	COORD2:376	—	—	planspiel-fassung-stopp-1223.md	2026-12-23
+planspiel:fassung_stopp_1223	an	en ligne	ALLUMEE	COORD2:397	—	—	planspiel-fassung-stopp-1223.md	2026-12-23
 planspiel:fiche_sechs_gesten_1222	an	en ligne	ALLUMEE	K7 : sans effet en production (ancienne ville ou remplacée)	—	—	planspiel-fiche-sechs-gesten-1222.md	2026-12-22
 planspiel:fiche_vertrag_1221	an	en ligne	ALLUMEE	relu : PRETS:1468	—	—	planspiel-fiche-vertrag-1221.md	2026-12-21
 planspiel:gruppen_namen_1222	an	en ligne	ALLUMEE	relu : PRETS:899, C2-CSS-RESSOURCEN:80	—	—	planspiel-gruppen-namen-1222.md	2026-12-22
@@ -733,7 +735,7 @@ planspiel:jumeau_live_1218	an	en ligne	ALLUMEE	relu : PRETS:918	—	—	planspie
 planspiel:karte_fuenf_fragen_1222	an	en ligne	ALLUMEE	—	—	—	planspiel-karte-fuenf-fragen-1222.md	2026-12-22
 planspiel:karte_josan_frage_1222	an	en ligne	ALLUMEE	—	—	—	planspiel-karte-josan-frage-1222.md	2026-12-22
 planspiel:katalog_1217_1218	an	en ligne	ALLUMEE	—	—	—	planspiel-katalog-1217-1218.md	2026-12-19
-planspiel:konzept_auftrag_daten_1222	an	en ligne	ALLUMEE	COORD4:18	—	—	planspiel-konzept-auftrag-daten-1222.md	2026-12-22
+planspiel:konzept_auftrag_daten_1222	an	en ligne	ALLUMEE	COORD4:42	—	—	planspiel-konzept-auftrag-daten-1222.md	2026-12-22
 planspiel:konzept_engagement_1221	an	en ligne	ALLUMEE	—	—	—	planspiel-konzept-engagement-1221.md	2026-12-21
 planspiel:konzept_entscheidung_1221	an	en ligne	ALLUMEE	relu : REMISE-PS-KONZEPT-ENTSCHEIDUNG:16	—	—	planspiel-konzept-entscheidung-1221.md	2026-12-21
 planspiel:konzept_inverse_1221	an	en ligne	ALLUMEE	relu : REMISE-PS-KONZEPT-KRISE:16, PRETS:742	—	—	planspiel-konzept-inverse-1221.md	2026-12-21
@@ -803,7 +805,7 @@ planspiel:ville_propagation_1222	an	en ligne	ALLUMEE	—	—	—	planspiel-ville
 planspiel:ville_terrain_1222	an	en ligne	ALLUMEE	—	—	—	planspiel-ville-terrain-1222.md	2026-12-22
 planspiel:ville_terrain_namen_1222	an	en ligne	ALLUMEE	K7 : sans effet en production (ancienne ville ou remplacée)	—	—	planspiel-ville-terrain-namen-1222.md	2026-12-22
 planspiel:ville_uploads_1222	an	en ligne	ALLUMEE	—	—	—	planspiel-ville-uploads-1222.md	2026-12-22
-planspiel:vorbereiten_1224	absente	en ligne	JOUER	—	RECETTE	première ouverture de la ville	planspiel-vorbereiten-1224.md	2026-12-24
+planspiel:vorbereiten_1224	absente	en ligne	ALLUMER	K7 et RECETTE (COORD4, 05:44)	COORD2	suite	planspiel-vorbereiten-1224.md	2026-12-24
 planspiel:vorlesen_1223	an	en ligne	ALLUMEE	—	—	—	planspiel-vorlesen-1223.md	2026-12-23
 planspiel:wenn_eins_1222	an	en ligne	ALLUMEE	K7 : sans effet en production (ancienne ville ou remplacée)	—	—	planspiel-wenn-eins-1222.md	2026-12-22
 planspiel:wenn_eins_montag_1222	an	en ligne	ALLUMEE	relu : PRETS:857	—	—	planspiel-wenn-eins-montag-1222.md	2026-12-22
@@ -821,12 +823,12 @@ planung:nur_schreiben_plan	an	en ligne	ALLUMEE	—	—	—	planung-nur-schreiben
 planung:zutun_vorbei_1223	an	en ligne	ALLUMEE	—	—	—	planung-zutun-vorbei-1223.md	2026-12-23
 pose:c2_draehte_ja_1221	absente	en ligne	NOM	—	—	pas un interrupteur : nom dans un essai, un script, un commentaire ou sur l'appareil	sans fiche	—
 projekte:abruf_rechnung_vorschlag_1223	an	en ligne	ALLUMEE	—	—	—	projekte-abruf-rechnung-vorschlag-1223.md	2026-12-23
-projekte:info_standard_1223	an	en ligne	ALLUMEE	COORD4:198, DECISIONS-1223:112, CLES-ETEINTES-C4-1223:20	—	—	projekte-info-standard-1223.md	2026-12-23
+projekte:info_standard_1223	an	en ligne	ALLUMEE	COORD4:222, DECISIONS-1223:112, CLES-ETEINTES-C4-1223:20	—	—	projekte-info-standard-1223.md	2026-12-23
 projekte:ist_korrektur_perioden	an	en ligne	ALLUMEE	—	—	—	projekte-ist-korrektur-perioden.md	2026-12-19
-projekte:nachtrag_gruppe_1223	an	en ligne	ALLUMEE	COORD2:376, DECISIONS-1223:112, CLES-ETEINTES-C4-1223:21	—	—	projekte-nachtrag-gruppe-1223.md	2026-12-23
-projekte:nachtrag_spur_1223	an	en ligne	ALLUMEE	COORD4:198	—	—	projekte-nachtrag-spur-1223.md	2026-12-24
+projekte:nachtrag_gruppe_1223	an	en ligne	ALLUMEE	COORD2:397, DECISIONS-1223:112, CLES-ETEINTES-C4-1223:21	—	—	projekte-nachtrag-gruppe-1223.md	2026-12-23
+projekte:nachtrag_spur_1223	an	en ligne	ALLUMEE	COORD4:222	—	—	projekte-nachtrag-spur-1223.md	2026-12-24
 projekte:nachtrag_storno	an	en ligne	ALLUMEE	—	—	—	projekte-nachtrag-storno.md	2026-12-19
-projekte:plan_ab_morgen_1223	an	en ligne	ALLUMEE	COORD4:198	—	—	projekte-plan-ab-morgen-1223.md	2026-12-24
+projekte:plan_ab_morgen_1223	an	en ligne	ALLUMEE	COORD4:222	—	—	projekte-plan-ab-morgen-1223.md	2026-12-24
 projekte:stammdaten_bearbeiten_1223	an	en ligne	ALLUMEE	—	—	—	projekte-stammdaten-bearbeiten-1223.md	2026-12-23
 projektierung:abgleich_melden	an	en ligne	ALLUMEE	—	—	—	projektierung-abgleich-melden.md	2026-12-19
 projektierung:besetzung_vorschlag	an	en ligne	ALLUMEE	—	—	—	projektierung-besetzung-vorschlag.md	2026-12-19
@@ -842,13 +844,13 @@ projektierung:schichten_serie	an	en ligne	ALLUMEE	—	—	—	projektierung-schi
 projektierung:unterschriften	an	en ligne	ALLUMEE	—	—	—	projektierung-unterschriften.md	2026-12-19
 push:abo_erinnerung	absente	en ligne	MARCHE	—	—	absente = en marche ; seul « aus » arrête	push-abo-erinnerung.md	2026-12-19
 pwa:neuladen_nur_fremder_build	an	en ligne	ALLUMEE	—	—	—	pwa-neuladen-nur-fremder-build.md	2026-12-19
-qm:lage_zuerst_1223	an	en ligne	ALLUMEE	REUNION-H97:106, RECETTE-30-CLES-1223:15, COORD4:244	—	—	qm-lage-zuerst-1223.md	2026-12-23
-ressourcen:info_1223	an	en ligne	ALLUMEE	COORD2:376, A4-RESSOURCEN:50, COORD4:182	—	—	ressourcen-info-1223.md	2026-12-23
+qm:lage_zuerst_1223	an	en ligne	ALLUMEE	REUNION-H97:106, RECETTE-30-CLES-1223:15, COORD4:268	—	—	qm-lage-zuerst-1223.md	2026-12-23
+ressourcen:info_1223	an	en ligne	ALLUMEE	COORD2:397, A4-RESSOURCEN:50, COORD4:206	—	—	ressourcen-info-1223.md	2026-12-23
 ressourcen:platz_1223	absente	tête B	ALLUMER	A6, à 360 seulement	COORD2	code dans la tête B seulement	ressourcen-platz-1223.md	2026-12-23
 ressourcen:zuweisen_ab_heute_1223	an	en ligne	ALLUMEE	—	—	—	ressourcen-zuweisen-ab-heute-1223.md	2026-12-23
 rollen:vertretung_menue_1223	an	en ligne	ALLUMEE	—	—	—	rollen-vertretung-menue-1223.md	2026-12-23
 schicht:nach_versand_streng	an	en ligne	ALLUMEE	—	—	—	schicht-nach-versand-streng.md	2026-12-19
-seite:ein_block_1224	absente	prochaine	JOUER	—	A1 corrige, RECETTE rejoue	deux petits défauts, et un lookbehind corrigé dans 0eea2e37543	seite-ein-block-1224.md	2026-12-24
+seite:ein_block_1224	absente	en ligne	JOUER	—	A1 corrige, RECETTE rejoue	les avertissements TÜV et Krank du Wochenplan y sont trop cachés (COORD4, 05:58)	seite-ein-block-1224.md	2026-12-24
 sicherheit:eine_hand_beweis_1217	an	en ligne	ALLUMEE	—	—	—	sicherheit-eine-hand-beweis-1217.md	2026-12-17
 sicherheit:f2b_nur_service_1217	an	en ligne	ALLUMEE	—	—	—	sicherheit-f2b-nur-service-1217.md	2026-12-17
 sicherheit:krank_datum_1217	an	en ligne	ALLUMEE	—	—	—	sicherheit-krank-datum-1217.md	2026-12-17
@@ -856,14 +858,14 @@ sicherheit:sperre_folgt_1217	an	en ligne	ALLUMEE	—	—	—	sicherheit-sperre-f
 sicherung:ohne_dateien_1223	absente	en ligne	ATTEND	—	SRV2	après une sauvegarde de nuit vérifiée	sicherung-ohne-dateien-1223.md	2026-12-23
 signale:ein_name_1223	an	en ligne	ALLUMEE	K7 : sans défaut vu (CLES-ETEINTES-1223, § 0 A)	—	—	sans fiche	—
 stammdaten:adress_vorschlag_1223	an	en ligne	ALLUMEE	—	—	—	stammdaten-adress-vorschlag-1223.md	2026-12-23
-stammdaten:austritt_schichten_1223	an	en ligne	ALLUMEE	COORD2:458, COORD4:740	—	—	stammdaten-austritt-schichten-1223.md	2026-12-23
+stammdaten:austritt_schichten_1223	an	en ligne	ALLUMEE	COORD2:479, COORD4:764	—	—	stammdaten-austritt-schichten-1223.md	2026-12-23
 stammdaten:liste_einlesen_1223	an	en ligne	ALLUMEE	—	—	—	stammdaten-liste-einlesen-1223.md	2026-12-23
 stammdaten:ma_anlage_1218	an	en ligne	ALLUMEE	—	—	—	stammdaten-ma-anlage-1218.md	2026-12-18
 standardwerte:rechnen_1223	an	en ligne	ALLUMEE	—	—	—	standardwerte-rechnen-1223.md	2026-12-23
 start_wiederholt_1223	an	non	ALLUMEE	—	—	—	start-wiederholt-1223.md	2026-12-23
 statistik:alarm_glocken_raeumen_1121	an	en ligne	ALLUMEE	—	—	—	statistik-alarm-glocken-raeumen-1121.md	2026-12-19
 suche:info_standard_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-C4-1223:29	—	—	suche-info-standard-1223.md	2026-12-23
-suche:tippfehler_1223	an	en ligne	ALLUMEE	COORD2:376, DECISIONS-1223:89, CLES-ETEINTES-C4-1223:28	—	—	suche-tippfehler-1223.md	2026-12-23
+suche:tippfehler_1223	an	en ligne	ALLUMEE	COORD2:397, DECISIONS-1223:89, CLES-ETEINTES-C4-1223:28	—	—	suche-tippfehler-1223.md	2026-12-23
 tagesbericht:auto_erinnerung_1128	an	en ligne	ALLUMEE	—	—	—	tagesbericht-auto-erinnerung-1128.md	2026-12-19
 tagesbericht:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:14	—	—	tagesbericht-lage-zuerst-1223.md	2026-12-23
 tagesbericht:status_allein_1128	an	en ligne	ALLUMEE	—	—	—	tagesbericht-status-allein-1128.md	2026-12-19
@@ -881,7 +883,7 @@ unterkunft:zahlung_monat_fallback	an	en ligne	ALLUMEE	—	—	—	unterkunft-zah
 unterweisung:fristen_server	absente	en ligne	MARCHE	—	—	absente = en marche ; seul « aus » arrête	unterweisung-fristen-server.md	2026-12-19
 urlaub:dezember_korrektur_1223	an	en ligne	ALLUMEE	A6 : avis oui (A6-CLES-PAIE-1223)	—	—	sans fiche	—
 urlaub:uebertrag_minus_1223	an	en ligne	ALLUMEE	A6 : avis oui (A6-CLES-PAIE-1223)	—	—	sans fiche	—
-urlaub:vertrag_am_1224	absente	prochaine	JOUER	—	A6, puis un second regard	change le compte de congés de l'année en cours, aucun montant du mois	urlaub-vertrag-am-1224.md	2026-12-24
+urlaub:vertrag_am_1224	absente	prochaine	ALLUMER	COORD4, 05:44 ; voir sous la liste	COORD2	suite	urlaub-vertrag-am-1224.md	2026-12-24
 urlaub:volles_jahr_1223	an	en ligne	ALLUMEE	A6 : avis oui (A6-CLES-PAIE-1223)	—	—	sans fiche	—
 v2:lage_umfang_1218	absente	en ligne	NOM	—	—	pas un interrupteur : nom dans un essai, un script, un commentaire ou sur l'appareil	sans fiche	—
 v2:outbox_idb	absente	en ligne	NOM	—	—	pas un interrupteur : nom dans un essai, un script, un commentaire ou sur l'appareil	v2-outbox-idb.md	2026-12-19
@@ -916,7 +918,7 @@ vernetzung:luecken_terrain_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 vernetzung:luecken_verw_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 vernetzung:pont_1218	an	en ligne	ALLUMEE	—	—	—	vernetzung-pont-1218.md	2026-12-18
 vernetzung:schutz_regler_1217	an	en ligne	ALLUMEE	—	—	—	vernetzung-schutz-regler-1217.md	2026-12-17
-vernetzung:server_lauf_1223	an	en ligne	ALLUMEE	—	—	—	vernetzung-server-lauf-1223.md	2026-12-23
+vernetzung:server_lauf_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:43	—	—	vernetzung-server-lauf-1223.md	2026-12-23
 vernetzung:wirkung_geld_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 vernetzung:wirkung_komm_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 vernetzung:wirkung_ln_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
@@ -929,7 +931,7 @@ vernetzung:wirkung_res_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 vernetzung:wirkung_terrain_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 vernetzung:wirkung_verw_1217	an	en ligne	ALLUMEE	—	—	—	sans fiche	—
 versions_tout:gezielt	an	en ligne	ALLUMEE	—	—	—	versions-tout-gezielt.md	2026-12-19
-zeiterfassung:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:13, COORD4:244, DECISIONS-1223:107	—	—	zeiterfassung-lage-zuerst-1223.md	2026-12-23
+zeiterfassung:lage_zuerst_1223	an	en ligne	ALLUMEE	RECETTE-30-CLES-1223:13, COORD4:268, DECISIONS-1223:107	—	—	zeiterfassung-lage-zuerst-1223.md	2026-12-23
 zuordnung:suchen_server_1223	an	en ligne	ALLUMEE	—	—	—	zuordnung-suchen-server-1223.md	2026-12-23
 zwilling:auftrag_klartext_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-auftrag-klartext-1223.md	2026-12-23
 zwilling:aussetzen_1222	absente	en ligne	INTERDITE	—	—	règle de prudence, retirée du code	sans fiche	—
@@ -938,18 +940,18 @@ zwilling:einheitlich_ensemble_1217	an	en ligne	ALLUMEE	—	—	—	zwilling-einh
 zwilling:entscheidungen_einsatzleitung_1223	absente	en ligne	INTERDITE	—	—	droits	zwilling-entscheidungen-einsatzleitung-1223.md	2026-12-23
 zwilling:ersatz_person_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-ersatz-person-1223.md	2026-12-23
 zwilling:farbe_premium_1213	an	en ligne	ALLUMEE	—	—	—	zwilling-farbe-premium-1213.md	2026-12-19
-zwilling:fenster_server_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-fenster-server-1223.md	2026-12-23
+zwilling:fenster_server_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:43	—	—	zwilling-fenster-server-1223.md	2026-12-23
 zwilling:ja_nur_zustaendige_1223	absente	en ligne	INTERDITE	—	—	droits	zwilling-ja-nur-zustaendige-1223.md	2026-12-23
 zwilling:kontingent_einmal_1223	absente	tête B	JOUER	—	RECETTE	vue par son auteur seulement	zwilling-kontingent-einmal-1223.md	2026-12-23
 zwilling:lohn_kette_1223	an	en ligne	ALLUMEE	TOTAL-APP-1223:17	—	—	zwilling-lohn-kette-1223.md	2026-12-23
-zwilling:meldungen_ablegen_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-meldungen-ablegen-1223.md	2026-12-23
-zwilling:nach_planspiel_1223	an	en ligne	ALLUMEE	DEMANDES-CHEF-1223:41, MA-TOTAL-1223:14, COORD2:373	—	—	zwilling-nach-planspiel-1223.md	2026-12-23
-zwilling:plafonds_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-plafonds-1223.md	2026-12-23
+zwilling:meldungen_ablegen_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:41	—	—	zwilling-meldungen-ablegen-1223.md	2026-12-23
+zwilling:nach_planspiel_1223	an	en ligne	ALLUMEE	DEMANDES-CHEF-1223:41, MA-TOTAL-1223:14, COORD2:394	—	—	zwilling-nach-planspiel-1223.md	2026-12-23
+zwilling:plafonds_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:43	—	—	zwilling-plafonds-1223.md	2026-12-23
 zwilling:rechte_geliehen_1223	absente	tête B	ALLUMER	K7 (avec d87ecf7f6e2)	COORD2	code dans la tête B seulement	zwilling-rechte-geliehen-1223.md	2026-12-23
-zwilling:selbst_aufraeumen_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-selbst-aufraeumen-1223.md	2026-12-23
+zwilling:selbst_aufraeumen_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:43	—	—	zwilling-selbst-aufraeumen-1223.md	2026-12-23
 zwilling:signal_fristen_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-signal-fristen-1223.md	2026-12-23
 zwilling:unfall_alarm_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-unfall-alarm-1223.md	2026-12-23
-zwilling:vertretung_lauf_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-vertretung-lauf-1223.md	2026-12-23
-zwilling:vorschlag_ja_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-vorschlag-ja-1223.md	2026-12-23
+zwilling:vertretung_lauf_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:43	—	—	zwilling-vertretung-lauf-1223.md	2026-12-23
+zwilling:vorschlag_ja_1223	an	en ligne	ALLUMEE	CLES-ETEINTES-1223:42	—	—	zwilling-vorschlag-ja-1223.md	2026-12-23
 zwilling:warum_stau_1223	an	en ligne	ALLUMEE	—	—	—	zwilling-warum-stau-1223.md	2026-12-23
-zwilling:wege_folge_1223	an	en ligne	ALLUMEE	COORD4:18	—	—	zwilling-wege-folge-1223.md	2026-12-23
+zwilling:wege_folge_1223	an	en ligne	ALLUMEE	COORD4:42	—	—	zwilling-wege-folge-1223.md	2026-12-23
