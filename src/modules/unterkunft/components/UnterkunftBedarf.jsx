@@ -105,7 +105,7 @@ function AnfragenListe({ weeks = [], unterkuenfte = [], mitarbeiter = [], bauste
           {n > gezeigt.length ? `${tt("Alle")} ${zahlDe(n)} ${tt("im Bedarf öffnen")} →` : `${tt("Im Bedarf bearbeiten")} →`}</button></div>}
         </>)}
     </section>);
-  return jePerson ? <GanzUnten anker="unterkunft.je-person" titel="Eingeplant, noch ohne Unterkunft" satz={`${zahlDe(personen)} ${tt(personen === 1 ? "Person" : "Personen")}, die erste Nacht zuerst`}>{liste1223}</GanzUnten> : liste1223;
+  return jePerson ? <GanzUnten anker="unterkunft.je-person" titel="Eingeplant, noch ohne Unterkunft" satz={`${zahlDe(personen)} ${tt(personen === 1 ? "Person" : "Personen")}, die erste Nacht zuerst`} zahl={1} zuerst={`${zahlDe(personen)} ${tt(personen === 1 ? "Person ist" : "Personen sind")} eingeplant und noch ohne Unterkunft`}>{liste1223}</GanzUnten> : liste1223;
 }
 
 function HausVorschlaege({ g, unterkuenfte, zuordnungen, gewaehlt, darf, zuweisen, laeuft }) {

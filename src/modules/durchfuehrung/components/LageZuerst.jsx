@@ -11,7 +11,7 @@ export default function LageZuerst({ lage, darf = false, busy = false, onListe, 
     else if (f.tun.art === "alle") onAlle(f); else if (f.tun.art === "praesenz") onPraesenz(f); else onListe(f);
   };
   return (
-    <GanzUnten anker="df.lage-zuerst" satz={lage.satz}>
+    <GanzUnten anker="df.lage-zuerst" satz={lage.satz} zahl={lage.faelle.length} zuerst={lage.faelle[0] && alsPunkt(lage.faelle[0], {}).was}>
         <p data-testid="df-lage-satz"><b>{tt(lage.satz)}</b></p>
         {lage.faelle.length > 0 && <InfoListe punkte={lage.faelle.map((f) => alsPunkt(f, { darf: !busy && (darf || f.tun.art === "liste") }))} oeffnen={tu} />}
     </GanzUnten>);

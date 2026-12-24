@@ -16,7 +16,8 @@ Le téléphone ferme une app en arrière-plan sans prévenir : un appel, l'appar
 - La photo, un choix fait dans une liste et un Ja / Nein reviennent aussi (au plus 12 photos ou 40 Mo par champ). Une photo que le téléphone n'a plus : la ligne demande de la choisir de nouveau.
 - Rien ne part tout seul : la photo de profil, un Nachweis à compléter et les photos d'une discussion, envoyés dès le choix, ne sont pas gardés.
 - Envoyée ou fermée exprès : le brouillon et ses photos s'effacent. Une photo retirée à la main ne revient pas.
-- Un seul compte par appareil : un autre compte s'annonce, le brouillon ne se lit plus et la première saisie le remplace. Après trois jours, il ne se lit plus.
+- Un seul compte par appareil : un autre compte se connecte, tout s'efface aussitôt. Après trois jours, le texte et les photos s'effacent aussi.
+- « Abmelden » : le texte et les photos quittent l'appareil, avec les autres copies du compte. Une session qui tombe seule n'efface rien.
 
 ## Ce que la clé ne garde pas
 
