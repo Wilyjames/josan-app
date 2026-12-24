@@ -34,3 +34,4 @@ src/modules/lohn/vertragAbDatum.js
 src/modules/lohn/vertragAbFrage.js
 src/modules/lohn/zeilenLauf1223.js
 src/modules/lohn/krankTagBoden1224.js
+src/modules/lohn/klaerungPerson.js

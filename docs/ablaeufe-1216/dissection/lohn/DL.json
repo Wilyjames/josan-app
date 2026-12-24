@@ -305,7 +305,8 @@
   "src/modules/lohn/zeilenLauf1223.js",
   "src/modules/lohn/auszahlung1224.js",
   "src/modules/lohn/tagBezahlt1224.js",
-  "src/modules/lohn/krankTagBoden1224.js"
+  "src/modules/lohn/krankTagBoden1224.js",
+  "src/modules/lohn/klaerungPerson.js"
  ],
  "stufen": [
   {
@@ -340,8 +341,8 @@
    7,
    8
   ],
-  "fichiers": 304,
-  "lignes": 55777
+  "fichiers": 305,
+  "lignes": 55829
  },
  "gestes": [
   {

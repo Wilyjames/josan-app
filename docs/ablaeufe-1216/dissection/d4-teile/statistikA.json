@@ -347,7 +347,7 @@
     [
      66,
      170,
-     "firmenSeaue (l.67) : plancher Mindestlohn, absences payées par fiche (firmenFichenGleichName sous lohn:gruppe_maid_1122), coût Büro avec borne du fixe (fixAbMonat), AZK des mois clos ; mitFirmenKosten ajoute les seaux au total de l'entreprise sans toucher aux lignes de chantier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "firmenSeaue (l.67) : plancher Mindestlohn, absences payées par fiche (firmenFichenGleichName sous lohn:gruppe_maid_1122), coût Büro avec borne du fixe (fixAbMonat), AZK des mois clos ; mitFirmenKosten ajoute les seaux au total de l'entreprise sans toucher aux lignes de chantier. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 47a26844469) ; le contenu du changement n'est pas relu ici."
     ],
     [
      171,
@@ -357,12 +357,12 @@
    ]
   },
   "src/modules/statistik/firmenkostenGruppe.js": {
-   "lignes": 33,
+   "lignes": 34,
    "tranches": [
     [
      1,
-     33,
-     "Sous lohn:gruppe_maid_1122, firmenFichenGleichName rend une entrée par fiche quand un nom est porté par plusieurs fiches (lohnGruppeResolver, lohnStamm), et firmenQuellenDerFiche trie Anträge/Einsätze par fiche ; sinon null. Pur, aucune écriture."
+     34,
+     "Sous lohn:gruppe_maid_1122, firmenFichenGleichName rend une entrée par fiche quand un nom est porté par plusieurs fiches (lohnGruppeResolver, lohnStamm), et firmenQuellenDerFiche trie Anträge/Einsätze par fiche ; sinon null. Pur, aucune écriture. · Lignes réancrées le 23.12 (diff depuis 47a26844469) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
