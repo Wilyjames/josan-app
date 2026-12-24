@@ -162,8 +162,8 @@ export function fahrzeugBedarf({ data, montage = [], mitarbeiter = [], fahrzeuge
       if (t.datum >= urteilVon) for (const m of t.motive) motive.add(m);
     }
     const fs = b.maId ? (fuehrerscheine || {})[b.maId] : null;
-    if (b.bekannt) for (const t of b.tage) if (fuehrerscheinSperreFuerZeitraum(fs || null, `${t.datum}T00:00:00`, `${t.datum}T23:59:59`)) t.motive.push("fuehrerschein");
-    if (b.bekannt && fuehrerscheinSperreFuerZeitraum(fs || null, `${urteilVon}T00:00:00`, `${bis}T23:59:59`)) motive.add("fuehrerschein");
+    if (b.bekannt) for (const t of b.tage) if (fuehrerscheinSperreFuerZeitraum(fs || null, `${t.datum}T12:00:00`, `${t.datum}T12:00:00`)) t.motive.push("fuehrerschein");   // midi (24.12) : hors de l'heure de Berlin, minuit tombait au jour d'après et un permis valable ce jour-là paraissait expiré
+    if (b.bekannt && fuehrerscheinSperreFuerZeitraum(fs || null, `${urteilVon}T12:00:00`, `${bis}T12:00:00`)) motive.add("fuehrerschein");
     const reihe = Object.keys(BEDARF_MOTIVE).filter((m) => motive.has(m));
     const eintrag = {
       montag: b.montag, kw: isoWeek(new Date(`${b.montag}T12:00:00`)), maId: b.maId, name: b.name,
