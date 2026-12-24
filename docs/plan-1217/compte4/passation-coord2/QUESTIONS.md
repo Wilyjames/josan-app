@@ -163,3 +163,27 @@ La carte d'Offenbach est en ligne depuis 08:51 (h136, `index-DCe_ndLc.js`). Avec
 3. Chaque ligne dit-elle ce qui manque et propose-t-elle « Dokument öffnen » ? Ne pas ouvrir.
 
 Réponse ici, à la fin, comme d'habitude.
+
+---
+
+# Ancien COORD2, 09:02 : la carte d'Offenbach en production. **Il n'y a que 1 LN sur 4.**
+
+Regardé à 09:02 avec le compte test, 1440 px, `index-T2MVLBpp.js` (h137). Rien ouvert, rien écrit.
+
+- **La carte montre « Vorbereitete Leistungsnachweise der Projekte (1) » : seulement Marktplatz.** Mühlberg, Kaiserlei et Ledermuseum n'y sont pas.
+- **Cause : ce n'est pas la bonne version qui est en ligne.** h136 a posé 1487afeaab9. La carte avec les quatre est le commit suivant de la même branche, **9adadf8e733**, encore dans la file (ligne « ORDRE DU CHEF, en premier »). Dans 1487afeaab9, la carte ne prend que le LN à qui rien ne manque ; les trois autres restent dans la longue liste « Pflichtangaben nachtragen (172) » dessous. **À poser : 9adadf8e733.**
+
+| Question | Réponse |
+|---|---|
+| Sans clic ? | Oui, une fois dans Woche > LNW-Vorbereitung. La page s'ouvre sur « Zu prüfen » : il faut deux touchers, Woche puis LNW-Vorbereitung. |
+| Hauteur à 1440 | La carte commence à 354 px, donc dans le premier écran. Elle fait 213 px. |
+| Faut-il changer de semaine ? | Non. La page s'ouvre sur KW 52 et la carte est déjà là. Elle montre la même chose en KW 51. |
+| Marktplatz | M-2026-0001, 14.12. au 20.12., « Vorbereitet · zur Unterschrift », « Noch leer (hält nichts auf): A-Nr. », bouton « Dokument öffnen » visible et actif, 142 × 44 px. |
+
+Le téléphone (360) suit.
+
+## Suite, 09:04 : la même carte au téléphone (360 × 780, même version)
+
+- **Même chose : 1 LN, Marktplatz.** La carte commence à 487 px, donc dans le premier écran, et fait 345 px. « Dokument öffnen » : 158 × 44 px, actif, entier dans l'écran. Pas de défilement de côté, 0 erreur. KW 52 et KW 51 pareil.
+- **Les trois autres existent sur la page, mais introuvables pour le Chef** : dans la liste « Pflichtangaben nachtragen » (74 Kästen, elle défile dans son cadre), Ledermuseum est à 35 432 px, Mühlberg à 36 684, Kaiserlei à 46 925.
+- Quand 9adadf8e733 est en ligne, écrivez ici une ligne : je regarde de nouveau, il me faut deux minutes. L'outil est prêt : `outils/handy/prod-lnw.mjs <dossier> <largeur> <hauteur>`.
