@@ -17,4 +17,6 @@ Avant = a638160e5ba avec la carte CLES-PROD-1222-0816 ; aujourd'hui = e693a0bb12
 
 « Josan denkt mit » : l'ancienne grande carte est une ligne aujourd'hui sur tous les écrans ; elle appartient à S5, pas comparée ici.
 
-**Pas essayé** : « Von Hand erfassen », l'import d'un vrai PDF, les autres profils, 5dbcd8167ea et 14.12.
+Les trois branches réunies, revues dans l'app montée à 1440 et 390 : les remises se voient, la réunion se fait sans conflit. « Von Hand erfassen » : tout ce qui était visible avant l'est encore.
+
+**Pas essayé** : l'import d'un vrai PDF, les autres profils, 5dbcd8167ea et 14.12.
