@@ -1,0 +1,5 @@
+S=/tmp/claude-0/s/496676542068/scratchpad; cd $S/zw3; export TMPDIR=$S/mtmp BANK_TMP=$S/mbank
+n=$1; export ORTE="$(cat $S/inv/$n.orte)"
+[ "$2" = nurjetzt ] || KARTE=$S/karte-vor.tsv node $S/zv/inv.mjs $S/dvor $S/inv/$n-vor.json $S/inv/$n-vor > $S/inv/$n-vor.log 2>&1 &
+KARTE=$S/karte172.tsv node $S/zv/inv.mjs $S/d172 $S/inv/$n-neu.json $S/inv/$n-neu > $S/inv/$n-neu.log 2>&1 &
+wait; touch $S/inv/$n.ok

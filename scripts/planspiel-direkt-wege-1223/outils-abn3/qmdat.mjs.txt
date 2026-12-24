@@ -1,0 +1,6 @@
+const [, , dist, png, ...orte] = process.argv; const bank = await (await import(process.cwd() + "/scripts/planspiel-abnahme-1222/bank.mjs")).bankStarten({ karte: process.env.KARTE, dist });
+const s = await bank.sitzung({ drole: "qm", breite: 1440, hoehe: 1000, planspiel: false }); await s.ruhig(20000);
+for (const o of orte) { await s.geh(o); await s.page.waitForTimeout(3500);
+ const t = await s.page.evaluate(() => [...document.querySelectorAll('[data-anfrage]')].map((e) => e.innerText.replace(/\s+/g, " ").slice(0, 200)));
+ console.log(o, s.page.url().replace(/^https?:\/\/[^/]*/, ""), JSON.stringify(t)); await s.page.screenshot({ path: png + o.replace(/\W/g, "_") + ".png" }); }
+await bank.zu(); process.exit(0);

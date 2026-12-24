@@ -1,0 +1,3 @@
+Z.auf = async (d, o = {}) => { const s = await bank.sitzung({ drole: d, breite: 1440, hoehe: 1000, planspiel: false, ...o }); await s.ruhig(20000); return s; };
+Z.t = (s, sel = "main") => s.page.evaluate((x) => [...document.querySelectorAll(x)].map((e) => e.innerText).join("\n"), sel);
+Z.k = async (s, sel, txt, n = 0) => { const l = s.page.locator(sel).filter(txt ? { hasText: txt } : {}).nth(n); if (!(await l.count())) return "kein " + (txt || sel); if (await l.isDisabled().catch(() => false)) return "gesperrt: " + (await l.getAttribute("title")); await l.scrollIntoViewIfNeeded(); await l.click({ timeout: 8000 }); await s.page.waitForTimeout(700); return "ok"; };

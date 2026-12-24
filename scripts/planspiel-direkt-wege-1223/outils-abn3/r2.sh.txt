@@ -1,0 +1,2 @@
+# r.sh : liest den Schnipsel von stdin, wartet bis 112 s
+R=/tmp/claude-0/s/496676542068/scratchpad/repl2; n=$(( $(ls $R/in-*.js 2>/dev/null | wc -l) + 1 )); cat > $R/tmp.js; mv $R/tmp.js $R/in-$n.js; for i in $(seq 1 220); do [ -f $R/out-$n.txt ] && break; sleep 0.5; done; [ -f $R/out-$n.txt ] && cat $R/out-$n.txt || echo "läuft noch: out-$n"

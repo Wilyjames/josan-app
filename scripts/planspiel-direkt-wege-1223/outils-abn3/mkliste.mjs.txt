@@ -1,0 +1,6 @@
+import { createRequire } from "node:module"; const X = createRequire(process.cwd() + "/package.json")("xlsx");
+const wb = X.utils.book_new(), add = (n, k, zeilen) => X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([["", n], [], [], [], [], k, k.map((x, i) => (i ? null : "Bsp.")), ...zeilen]), n);
+add("Fahrzeuge", ["Nr.", "Kennzeichen", "Fahrzeug", "TÜV gültig bis", "Versicherungsnummer", "Versicherung läuft wirklich bis", "Bemerkung", "Kennung der App"], [
+ [1, "XX-UE 101", "Kastenwagen 2", "18.12.2028", "ÜB-1", "31.12.2027", "", "pa-fz-2"], [2, "XX-UE 102", "Kombi 3", "01.02.2020", null, null, "", "pa-fz-3"], [3, "XX-UE 999", "Fremd", "18.12.2028", null, null, "", "gibt-es-nicht"], [4, "XX-UE 100", "", "unbekannt", null, null, "", "pa-fz-1"]]);
+add("Nachweise", ["Nr.", "Mitarbeiter", "Nachweis", "Antwort", "Neu gültig bis", "Bemerkung", "Kennung der App"], []);
+X.writeFile(wb, process.argv[2]);

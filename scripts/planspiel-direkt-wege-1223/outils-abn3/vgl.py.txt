@@ -1,0 +1,23 @@
+import json,sys,re
+S="/tmp/claude-0/s/496676542068/scratchpad/inv/"
+n=sys.argv[1];A=json.load(open(S+n+"-vor.json"));B=json.load(open(S+n+"-neu.json"))
+no=lambda t:re.sub(r"[\d.,:]+","#",t).strip().lower()
+for k in A:
+    if k.endswith("fehler"):
+        if A[k] or B.get(k): print("!!",k,"VOR",A[k][-2:],"NEU",(B.get(k)or[])[-2:]);
+        continue
+    a=A[k];b=B.get(k)
+    if not b: print("====",k,"FEHLT GANZ");continue
+    da={no(x[0]):x for x in b["da"]};zu={no(x[0]) for x in b["zu"]};alt=" ".join(no(x[0]) for x in b["da"])
+    print("====",k,"Höhe",a["hoehe"],"→",b["hoehe"],a["url"],b["url"],a["klick"],b["klick"])
+    seen=set()
+    for t,y,art,an in a["da"]:
+        m=no(t)
+        if m in seen: continue
+        seen.add(m)
+        if m in da:
+            if da[m][1]-y>350: print(f"   TIEFER {y}→{da[m][1]} {art} {t[:90]}")
+        elif m in zu: print(f"   ZU     {y} {art} [{an}] {t[:110]}")
+        elif m not in alt: print(f"   WEG    {y} {art} [{an}] {t[:130]}")
+    f=[x for x in a["anker"] if x not in b["anker"]]
+    if f: print("   ANKER WEG:"," ".join(f)[:600])
