@@ -97,6 +97,15 @@ Regardé en images dans l'app montée, données inventées. Images : captures/pr
 | Bestätigungen | idem @ 2c1f8c97e03 | non | pastilles éparpillées, filtres et boutons en escalier | refait |
 | Leistungsnachweise | idem @ 6f7e05d71e7 | **oui** | un bouton plus petit que les autres | refait |
 | Lage | idem @ d95c706dbf3 | non | valeurs sur quatre lignes, flèches de semaine l'une sous l'autre, boutons sur deux lignes, ombre grise au bas des listes | refait |
+| Material (Planung, Lager) | idem @ 250996c0e33 | non | quantité et stock hors de l'écran, il fallait glisser | refait : le tableau reste, la quantité est visible |
+| Dokumente (Übersicht) | idem @ ecf14fee724 | non | 19 colonnes, 5 679 px de large | refait : le tableau reste, 2 450 px ; il glisse encore |
+| Statistik Monat | idem @ a290031e7d6 | non | « Ist Std. » coupé | refait : quatre colonnes dans l'écran |
+| Statistik Zuordnung, Rentabilität | idem @ 2f0c21ab31d | non | boutons en escalier, « Marge » décalée | refait |
+| Unterkunft | idem @ 4167f8c8a65 | non | filtres en escalier | refait |
+| Fuhrpark (Zuordnung, Postfach) | idem @ a796ca34183 | non | lignes « Vorschlag » vides, boutons décalés | refait |
+| Schulungen | idem @ 4092de5390c | non | pastilles sur deux lignes | refait |
+| Wily | idem @ d1b1b125a2e | non | bande de texte coupé sous le champ | refait |
+| Projektierung (liste), Zwilling-Steuerung, Fahrgemeinschaft, Kosten, Kfz-Kosten, Fahrten, Ereignisse | 236dc4d49ac | oui | rien de coupé, rien sous 44 px (« Warum? » a une zone de toucher de 44 px) | — |
 | Anträge, les trois boutons | idem @ 7bb97b90ebf | non | escalier | refait |
 | Lexoffice au téléphone (Kraftstoff) et retenue côté Lohn | A4, 5abc9276a4e | **OUI**, 390 clair et sombre, joué ici sur le simulateur | | peut partir |
 | Papierkorb Material, sombre | JUMEAU-3, 01cfdea65bd | **OUI**, 390 sombre, photographié ici | | peut partir |
