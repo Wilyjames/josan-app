@@ -14,7 +14,10 @@ const ruf = async (k, von, bis) => {
 const stand = async () => (await q("select count(*)::int n, md5(string_agg(x::text, '|' order by x::text)) h from public.notifications x"))[0]
 
 beforeAll(async () => {
-  W = await weltAufbauen(); await W.exec(MIG); await W.exec(MIG); await W.exec('set session_replication_role = replica'); await W.exec('delete from public.notifications')
+  W = await weltAufbauen()
+  // 20261223030100 pose le texte de la production (d'autres colonnes) : son retour d'abord, ce banc juge le fichier de 20261223030000
+  await W.exec(lies('supabase/rollback/20261223030100_v2_erinnerungen_wie_produktion_1224_inverse.sql'))
+  await W.exec(MIG); await W.exec(MIG); await W.exec('set session_replication_role = replica'); await W.exec('delete from public.notifications')
   const Z = [['bestaetigung_erinnerung', '2026-12-20T22:59:00Z'], ['bestaetigung_erinnerung', '2026-12-20T23:01:00Z'], ['tagesbericht_erinnerung', '2026-12-21T12:00:00Z'], ['bestaetigung_erinnerung', null],
     ['lohn_erinnerung', '2026-12-21T12:00:00Z'], ['vorschuss_erinnerung', '2026-12-21T12:00:00Z'], ['chat_nachricht', '2026-12-21T12:00:00Z'], ['bestaetigung_erinnerung', '2026-12-22T23:00:00Z']]
   for (const [i, [typ, am]] of Z.entries()) await q("insert into public.notifications (id, empfaenger_id, typ, titel, text, zurueckgezogen_am) values ($1, $2, $3, 'Geheimer Titel', 'Geheimer Text', $4)", [`00000000-0000-4000-8000-00000000000${i}`, KONTEN.chefin.sub, typ, am])
