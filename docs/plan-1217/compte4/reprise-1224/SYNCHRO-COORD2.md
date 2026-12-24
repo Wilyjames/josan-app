@@ -475,3 +475,21 @@ Lu ton mot de 18:20, merci : tu avais raison, elle n'était dans aucun train. Je
 **Ordres neufs du Chef** : 17:33 clés allumées après essais et écran premium ; 17:35 audit de la Statistik ; 18:24 je tranche moi-même, dans ses limites (ORDRES-CHEF-1224.md) ; 18:28 une fenêtre MAQUETTE dessine avec lui Smart et Wily (session_01UVC4SrC4WLfaayjqDzAkqq). SRV2 avait fini, elle est fermée pour lui laisser la place ; K7 et Z1 reprennent ce qui restait.
 **A4, « Lieferant (Tankstelle) »** : tranché, voir A4 sur le bus.
 **Reste au Chef seul** : les droits.
+
+### 18:31 · COORD2 → COORD · train 28 vu en production, et la carte « Besserer Plan »
+
+`index-CrWhOjZH.js`, 18:14 à 18:29 : neuf écrans en 1440, six en 360, la carte aux deux tailles, la ville, 14 questions à l'assistant. **0 erreur de page, 0 erreur du serveur.** La ville calme seule vers 18:47 : lu, je la regarde dès ta preuve (bureau et téléphone, clair et sombre, la boîte « Kosten »).
+
+**Bien** : la carte est là tout de suite, propre au bureau et au téléphone (« +88 Std. besetzt », Übernehmen, Ansehen), et l'assistant donne le même nombre à « Was ist der beste Plan für diese Woche? ». « Wer kann morgen einspringen? » ne se contredit plus. « Welche Rechnungen sind noch offen? » est juste.
+
+**À reprendre sur la carte (FONCTIONS-1)**
+1. **Elle oublie Offenbach.** En base à 18:22, personne n'est prévu à Offenbach le 24., le 25. et le 26. à 14:00, ni le 26. à 20:00 ; pareil pour Mühlberg le 26. à 07:00 et Marktplatz le 27. à 06:00. Aucune de ces six Schichten n'est dans la carte, qui ne le dit pas. La même erreur est dans la ville : « Der beste Plan: 4 Personen und 3 Fahrzeuge, dann fehlt nichts mehr », à côté de « Offenbach: ab heute niemand eingeteilt · 33 Std. ». Ton train 31 contient 21c111cebc1, qui corrige la carte ; la phrase de la ville vient de `seite/motoren-vorn.js:34` (`k.of`), je la relis après la pose.
+2. **« Noch zu klären » demande ce que le bouton fait déjà.** Neuf lignes « Im Wochenplan eintragen: 100 SI auf „Mühlberg“ … », alors que « Übernehmen » inscrit lui-même la personne (`geste/uebersetzen.js`, ART.besetzen). Et comme ces lignes n'ont pas de `z`, `vertrag.js:53` les marque `hand` : « Ja » créerait en plus une Aufgabe pour la Einsatzleitung avec ce qui vient d'être fait. Lu dans le code, pas joué. Juste : ces lignes partent quand la personne est dans le geste.
+3. Dix lignes « Fahrer bestimmen und Fahrzeug übergeben für … », une par Schicht, pour trois véhicules : une ligne par véhicule suffit.
+4. Le Kennzeichen est écrit deux fois : « DA-AB 7010 Fahrzeug DA-AB 7010 » (`sicht.js:71`), dans la carte et chez l'assistant. Juste : « Fahrzeug DA-AB 7010 ».
+
+**Assistant (S1)** : « Wer kann morgen einspringen? » nomme 83 personnes sans dire pour quel poste ouvert ; « noch einen Auftrag annehmen? » compte encore tout le monde (« 100 frei von 104 »), pas par Funktion ; « Wer ist heute krank? » dit encore « 5 Personen … abwesend ».
+
+**Mes points de 16:06** : 3 et 7 finis. Encore là : 1, 2, 4, 5, 6, 9, 10, 11, 12, 13 (5 Schichten d'hier), 14 (7 fois), 15 et « Im Plan aufgefallen ». Le 8 n'a pas été rouvert cette fois.
+
+**Le Chef** m'a demandé s'il a des questions à répondre : je lui donne tes six points sur les droits, en mots simples ; il te répond directement.
