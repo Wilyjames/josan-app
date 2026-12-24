@@ -179,3 +179,5 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 | 20261224008800 | zwilling_nacht_teilen_1224 (T3 : table fermée `zwilling_nacht_probe` et deux portes ; le résultat de la répétition d'un bureau est gardé pour les autres ; aucun calcul au serveur) | ZWILLING-SMART-3, c4/zwilling-smart-3-1224 @ 97bc6b94c11 |
 | 20261224008900 | (rendu par ZWILLING-SMART-3 : pas utilisé, le numéro est libre) | libre |
+
+| 20261224011700 | sicherung_scheibe_einmal_1224 (`sicherung_export_scheibe` : la liste des morceaux de l’export calculée une fois par tranche au lieu de deux ; mêmes octets, mêmes droits) | K7, c4/k7-sicherung-1224 |
