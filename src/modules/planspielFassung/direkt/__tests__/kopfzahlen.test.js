@@ -22,11 +22,12 @@ const F = [
 const z = kopfZahlen({ schichten: W, faelle: F, heute: H, uhr: '14:00' }), std = (l) => Math.round(l.reduce((n, x) => n + x.std, 0) * 10) / 10, einmal = (l) => expect(new Set(l.map((x) => x.id)).size).toBe(l.length)
 describe('planspielFassung · direkt · Kopfzahlen (G11)', () => {
   it('Lücke: vorbei und kommt getrennt, jede Schicht einmal, Zahl = Liste', () => {
-    const { luecke: l } = z; expect(l.vorbei).toMatchObject({ std: 8 + 0 + 0 }); expect(l.vorbei.l.map((x) => x.id)).toEqual(['b']); expect(l.kommt.l.map((x) => [x.id, x.std, x.grund])).toEqual([['d', 8, 'niemand'], ['e', 8, 'zusage'], ['f', 8, 'person'], ['g', 8, 'person'], ['h', 0, 'zusage']])
-    expect(l.kommt.std).toBe(std(l.kommt.l)); expect(l.offen).toBe(l.vorbei.std + l.kommt.std); einmal([...l.vorbei.l, ...l.kommt.l]); expect(l).toMatchObject({ woche: 72, schichten: 9, ohneDauer: 1 })
+    const { luecke: l } = z; expect(l.vorbei).toMatchObject({ std: 8 + 0 + 0 }); expect(l.vorbei.l.map((x) => x.id)).toEqual(['b']); expect(l.kommt.l.map((x) => [x.id, x.std, x.grund])).toEqual([['d', 8, 'niemand'], ['f', 8, 'person'], ['g', 8, 'person']])
+    expect(l.zusage.l.map((x) => [x.id, x.std, x.grund])).toEqual([['e', 8, 'zusage'], ['h', 0, 'zusage']]); expect(l.zusage.std).toBe(8)
+    expect(l.kommt.std).toBe(std(l.kommt.l)); expect(l.offen).toBe(l.vorbei.std + l.kommt.std); einmal([...l.vorbei.l, ...l.kommt.l, ...l.zusage.l]); expect(l).toMatchObject({ woche: 72, schichten: 9, ohneDauer: 1 })
   })
   it('möglich: der beste Weg je Schicht, nie zweimal, nie mehr als offen ist; ohne Rechnung steht es für sich', () => {
-    const { luecke: l } = z; expect(l.kommt.l.map((x) => x.moeglich)).toEqual([1.5, null, 0, 8, null]); expect(l.moeglich).toBe(9.5); expect(l.netto).toBe(9.5 - 32); expect(l.nichtGerechnet).toEqual({ std: 8, n: 2 })
+    const { luecke: l } = z; expect(l.kommt.l.map((x) => x.moeglich)).toEqual([1.5, 0, 8]); expect(l.moeglich).toBe(9.5); expect(l.netto).toBe(9.5 - 24); expect(l.nichtGerechnet).toEqual({ std: 0, n: 0 })
   })
   it('Hauptblockade: die meisten Stunden, die frei werden, wenn nur dieser Grund wegfällt', () => {
     expect(z.blockaden.map((b) => [b.grund, b.frei, b.betroffen, b.schichten])).toEqual([['niemand', 8, 8, 1], ['person', 8, 16, 2], ['zusage', 8, 16, 3]].sort((a, b) => b[1] - a[1] || b[2] - a[2])); expect(z.blockade).toMatchObject({ grund: 'person', wer: 'verwaltung' }); for (const b of z.blockaden) { expect(b.betroffen).toBe(std(b.l)); expect(b.frei).toBe(std(b.l.filter((x) => x.allein))); expect(b.wer).toBe(GRUND[b.grund][1]) }
@@ -47,11 +48,15 @@ describe('planspielFassung · direkt · Kopfzahlen (G11)', () => {
     const p = kopfZahlen({ schichten: [S('x', '2026-12-21', { stunden: 22.5, getan: { ja: 15, nein: 0 } }), S('y', '2026-12-22', { stunden: 22.5, getan: { ja: 7.5, nein: 7.5 } })], faelle: [], heute: H, uhr: '14:00' }).planIst
     expect(p).toMatchObject({ plan: 45, ist: 22.5, ausgefallen: 7.5, unbekannt: 15, schichten: 2 }); expect(p.plan).toBe(std(p.l)); for (const a of ['ist', 'ausgefallen', 'unbekannt']) expect(p[a]).toBe(std(p.l.filter((q) => q.art === a)))
   })
-  it('Fälle nicht gelesen: nichts Erfundenes, die Lücke bleibt', () => { const o = kopfZahlen({ schichten: W, faelle: null, heute: H, uhr: '14:00' }); expect([o.dringend, o.luecke.moeglich, o.luecke.netto, o.luecke.nichtGerechnet]).toEqual([null, null, null, null]); expect(o.ng).toEqual(['Fälle nicht gelesen']); expect(o.luecke.kommt.std).toBe(32) })
+  it('vorbei und zum Teil geleistet: offen ist nur der Rest; ohne Zusage zählt nie als offen (JUMEAU-1, 24.12.)', () => {
+    const l = kopfZahlen({ schichten: [S('x', '2026-12-21', { stunden: 22.5, sperre: ['fahrzeug'], getan: { ja: 15, nein: 0 } }), S('y', '2026-12-21', { stunden: 22.5, sperre: ['person'], getan: { ja: 22.5, nein: 0 } }), S('v', '2026-12-22', { stunden: 15, zusage: 'offen', ohneJa: 7.5, getan: { ja: 7.5, nein: 0 } })], faelle: [], heute: H, uhr: '14:00' }).luecke
+    expect(l.vorbei).toMatchObject({ std: 7.5, l: [{ id: 'x', std: 7.5 }] }); expect([l.kommt.std, l.zusage.std, l.offen]).toEqual([0, 0, 7.5])
+  })
+  it('Fälle nicht gelesen: nichts Erfundenes, die Lücke bleibt', () => { const o = kopfZahlen({ schichten: W, faelle: null, heute: H, uhr: '14:00' }); expect([o.dringend, o.luecke.moeglich, o.luecke.netto, o.luecke.nichtGerechnet]).toEqual([null, null, null, null]); expect(o.ng).toEqual(['Fälle nicht gelesen']); expect(o.luecke.kommt.std).toBe(24) })
   it('eine Quelle nicht gelesen: „mindestens“, mit ihrem Namen; keine falsche Ruhe', () => {
     const zu = [['person', 'Person'], ['fahrzeug', 'Fahrzeug']], q = (l) => kopfZahlen({ schichten: l, faelle: [], heute: H, uhr: '14:00' }).luecke
     const l = q([S('i', '2026-12-25', { ungelesen: zu }), S('k', '2026-12-25', { ungelesen: [zu[1]], zusage: 'offen', ohneJa: 3 }), S('d', H, { plan: 'nein', ungelesen: zu }), S('a', '2026-12-21', { ungelesen: zu })])
-    expect(l.ng).toEqual([{ id: 'person', name: 'Person', schichten: 1, std: 8 }, { id: 'fahrzeug', name: 'Fahrzeug', schichten: 2, std: 13 }]); expect(l.kommt.std).toBe(11); expect(q([S('i', '2026-12-25')])).not.toHaveProperty('ng')
+    expect(l.ng).toEqual([{ id: 'person', name: 'Person', schichten: 1, std: 8 }, { id: 'fahrzeug', name: 'Fahrzeug', schichten: 2, std: 13 }]); expect([l.kommt.std, l.zusage.std]).toEqual([8, 3]); expect(q([S('i', '2026-12-25')])).not.toHaveProperty('ng')
     const o = { id: 's', name: 'T', stunden: 8, weg: [], zeit: '07:00–15:00 Uhr', bedingungen: [{ id: 'person', titel: 'Person', zustand: 'offen', text: 'nicht gelesen: Nachweise' }, { id: 'fahrt', titel: 'Fahrt', zustand: 'offen', text: 'noch offen' }, { id: 'system', titel: 'System', zustand: 'offen', text: 'nicht gelesen' }] }
     expect(schichtenSchmal([o], { tagVon: () => H, ohneJa: () => 0 })[0].ungelesen).toEqual([['person', 'Person']])
   })
@@ -62,6 +67,6 @@ describe('planspielFassung · direkt · Kopfzahlen (G11)', () => {
   })
   it('D2.kz: Schicht → Ding, Baustelle → Platz, Fall → Platz in f; Text sicher; ohne Woche null', () => {
     const KENN = Object.fromEntries(W.map((x, i) => [x.id, [['wochenplan', 0, 50 + i], ['einsatzleitung', 1, i]]])), D1 = { bs: [{ n: 'Testdorf' }, { n: 'Nord' }], ma: [], o: [], bahn: [[], [], [[], [], []]], h: {} }, B = { D1, KENN, mitarbeiter: [], heute: H, kw: 'KW 52', jetzt: Date.UTC(2026, 11, 23, 13), FAELLE: F.map((f) => ({ ...f, objekte: f.objekte || [] })) }
-    const { kz } = restForm({ ...B, STUNDE: { schichten: W, bahnhoefe: [], wochen: [] } }); expect(kz.stand).toEqual([H, '14:00']); expect(kz.luecke.kommt.l.map((x) => x.d)).toEqual([3, 4, 5, 6, 7]); expect(kz.blockaden[kz.blockade].wer).toBe('vw'); expect(kz.dringend.l[0]).toMatchObject({ b: 0, wer: 'el', faelle: [0, 1] }); expect(kz.dringend.l[3].name).toBe('Tankbeleg &lt;fehlt&gt;'); expect(kz.planIst.je.map((x) => x.b).sort()).toEqual([0, 1]); expect(JSON.stringify(kz)).not.toContain('"id"'); expect(restForm(B).kz).toBe(null)
+    const { kz } = restForm({ ...B, STUNDE: { schichten: W, bahnhoefe: [], wochen: [] } }); expect(kz.stand).toEqual([H, '14:00']); expect([kz.luecke.kommt, kz.luecke.zusage].map((q) => q.l.map((x) => x.d))).toEqual([[3, 5, 6], [4, 7]]); expect(kz.blockaden[kz.blockade].wer).toBe('vw'); expect(kz.dringend.l[0]).toMatchObject({ b: 0, wer: 'el', faelle: [0, 1] }); expect(kz.dringend.l[3].name).toBe('Tankbeleg &lt;fehlt&gt;'); expect(kz.planIst.je.map((x) => x.b).sort()).toEqual([0, 1]); expect(JSON.stringify(kz)).not.toContain('"id"'); expect(restForm(B).kz).toBe(null)
   })
 })

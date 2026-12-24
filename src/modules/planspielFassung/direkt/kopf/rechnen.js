@@ -44,8 +44,10 @@ export function kopfZahlen({ schichten, faelle = null, heute, uhr }) {
     const team = runde((s.stunden || 0) + (s.leer || 0))
     return { id: s.id, baustelle: s.baustelle, tag: s.tag, von: s.von, bis: s.bis, zeit, beginn: von ?? min(s.tag, '00:00'), grund, gruende, durch: s.durch, ungelesen: L(s.ungelesen), ohneDauer: s.stunden == null, ganz: s.stunden || 0, team, getan: s.getan || null, std: !grund ? 0 : gruende.length === 1 && grund === 'zusage' ? Math.min(s.ohneJa, s.stunden || 0) : team }
   })
-  // Vorbei und geleistet ist nicht offen, auch wenn die Zusage nie kam
-  const offen = S.filter((s) => s.grund && !(s.zeit === 'vorbei' && s.durch === 'ja')).sort((a, b) => a.beginn - b.beginn || (a.id < b.id ? -1 : 1)), vorbei = offen.filter((s) => s.zeit === 'vorbei'), kommt = offen.filter((s) => s.zeit !== 'vorbei')
+  // Vorbei und geleistet ist nicht offen, auch wenn die Zusage nie kam ; ist ein Teil des Teams eingetragen, ist nur der Rest offen
+  // JUMEAU-1 24.12. : « offen » veut dire la même chose dans toute la ville. Une équipe complète à qui il ne manque que la Zusage n'est pas « offen » : elle a son nombre à elle (`zusage`), comme « ohne Zusage » dans Jetzt et « zu bestätigen » dans les moteurs.
+  const alleOffen = S.filter((s) => s.grund && !(s.zeit === 'vorbei' && s.durch === 'ja')).map((s) => (s.zeit === 'vorbei' && s.getan && s.getan.ja ? { ...s, std: runde(Math.min(s.std, Math.max(0, s.team - s.getan.ja))) } : s)).sort((a, b) => a.beginn - b.beginn || (a.id < b.id ? -1 : 1))
+  const nurZusage = (s) => s.gruende.length === 1 && s.grund === 'zusage', haelt = alleOffen.filter((s) => s.zeit !== 'vorbei'), offen = alleOffen.filter((s) => !nurZusage(s)), vorbei = offen.filter((s) => s.zeit === 'vorbei' && (s.std > 0 || s.ohneDauer)), kommt = offen.filter((s) => s.zeit !== 'vorbei'), wartet = haelt.filter(nurZusage)
 
   // ── 1 · die Lücke, netto: was offen ist, minus was nach der Rechnung der Fälle noch möglich ist ──
   const moegl = new Map(), gerechnet = new Set()
@@ -61,12 +63,12 @@ export function kopfZahlen({ schichten, faelle = null, heute, uhr }) {
   const ngJe = new Map(); for (const s of S) if (s.zeit !== 'vorbei' && s.std < s.ganz) for (const [id, name] of s.ungelesen) { const x = ngJe.get(id) || ngJe.set(id, { id, name, schichten: 0, std: 0 }).get(id); x.schichten += 1; x.std += s.ganz - s.std }
   const ng = [...ngJe.values()].map((x) => ({ ...x, std: runde(x.std) })).sort((a, b) => FOLGE.indexOf(a.id) - FOLGE.indexOf(b.id))
   const luecke = { ...(ng.length ? { ng } : {}), offen: runde(kommtStd + summe(vorbei.map((s) => zeile(s)))), woche: runde(S.reduce((n, s) => n + s.team, 0)), schichten: S.length, ohneDauer: S.filter((s) => s.ohneDauer).length,
-    kommt: { std: kommtStd, l: kl }, vorbei: { std: summe(vorbei.map((s) => zeile(s))), l: vorbei.map((s) => zeile(s)) },
+    kommt: { std: kommtStd, l: kl }, vorbei: { std: summe(vorbei.map((s) => zeile(s))), l: vorbei.map((s) => zeile(s)) }, zusage: { std: summe(wartet.map((s) => zeile(s))), l: wartet.map((s) => zeile(s)) },
     moeglich: mStd, netto: mStd == null ? null : runde(mStd - kommtStd), nichtGerechnet: ohneR ? { std: summe(ohneR), n: ohneR.length } : null }
 
   // ── 2 · die Hauptblockade: welcher Grund macht, wenn er weg ist, die meisten Stunden frei ──
   const alle = FOLGE.map((k) => {
-    const da = kommt.filter((s) => s.gruende.includes(k)), nur = da.filter((s) => s.gruende.length === 1), [name, wer, hilft] = GRUND[k]
+    const da = haelt.filter((s) => s.gruende.includes(k)), nur = da.filter((s) => s.gruende.length === 1), [name, wer, hilft] = GRUND[k]
     return { grund: k, name, wer, hilft, frei: summe(nur), betroffen: summe(da), schichten: da.length, l: da.map((s) => ({ ...zeile(s), allein: s.gruende.length === 1 })), ab: da.length ? [da[0].tag, da[0].von] : null }
   }).filter((x) => x.schichten).sort((a, b) => b.frei - a.frei || b.betroffen - a.betroffen)
 
@@ -74,8 +76,8 @@ export function kopfZahlen({ schichten, faelle = null, heute, uhr }) {
   let dringend = null
   if (F) {
     const je = new Map(), fallVon = new Map(); for (const f of F) for (const id of [f.objekt, ...L(f.objekte)]) if (id) fallVon.set(id, [...(fallVon.get(id) || []), f])
-    for (const s of kommt) if (s.tag <= heute) { const k = s.baustelle + '\n' + s.grund, x = je.get(k) || je.set(k, { art: 'schicht', baustelle: s.baustelle, grund: s.grund, name: GRUND[s.grund][0], wer: GRUND[s.grund][1], stufe: s.zeit === 'laeuft' ? 'jetzt' : 'heute', frist: [s.tag, s.von], schichten: [], faelle: [] }).get(k); x.schichten.push(zeile(s)); for (const f of fallVon.get(s.id) || []) if (!x.faelle.includes(f.id)) x.faelle.push(f.id) }
-    const l = [...je.values()].map((x) => ({ ...x, std: summe(x.schichten) })), drin = new Set(l.flatMap((x) => x.schichten.map((s) => s.id))), offenId = new Set(offen.map((s) => s.id))
+    for (const s of haelt) if (s.tag <= heute) { const k = s.baustelle + '\n' + s.grund, x = je.get(k) || je.set(k, { art: 'schicht', baustelle: s.baustelle, grund: s.grund, name: GRUND[s.grund][0], wer: GRUND[s.grund][1], stufe: s.zeit === 'laeuft' ? 'jetzt' : 'heute', frist: [s.tag, s.von], schichten: [], faelle: [] }).get(k); x.schichten.push(zeile(s)); for (const f of fallVon.get(s.id) || []) if (!x.faelle.includes(f.id)) x.faelle.push(f.id) }
+    const l = [...je.values()].map((x) => ({ ...x, std: summe(x.schichten) })), drin = new Set(l.flatMap((x) => x.schichten.map((s) => s.id))), offenId = new Set(alleOffen.map((s) => s.id))
     for (const f of F) {
       const q = fristVon(f.frist), ids = [f.objekt, ...L(f.objekte)].filter(Boolean), off = ids.filter((id) => offenId.has(id)); if (!q || q[0] > heute) continue
       if (off.some((id) => drin.has(id))) continue   // dieselbe Schicht steht schon oben: kein zweites Mal
