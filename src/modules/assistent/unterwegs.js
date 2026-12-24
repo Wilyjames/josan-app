@@ -9,7 +9,7 @@
 //  droit et son « Ja ». Le motif d'une absence ne se répète jamais à un tiers. Pas lu se dit. Un nom double se demande.
 // ============================================================
 import { endeInsBild } from "./insBild.js";
-import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js";
+import { kontoHandelnAn } from "./handelnKonto.js"; import { unterwegsMa } from "./unterwegsMa.js"; import { unfallGemeldet } from "./unterwegsUnfall.js"; import { unterwegsBaustelle } from "./unterwegsBaustelle.js";
 import { personenImSatz, teamAmTag } from "./handelnEmpfaenger.js";
 import { txt, klein, tagLesen, maVon, orteIm, darf, TAGWORT } from "./handelnBueroHilfe.js";
 import { ansichtenVon } from "../../lib/roles.js"; import { fahrzeugeImSatz } from "../../lib/assistent/fahrzeugImSatz.js"; import { ressourcenOrdre } from "./handelnRessourcen.js";
@@ -89,7 +89,7 @@ const vermehrt = (p, q) => F(`Mehrere Personen heißen ${p.mehrdeutig[0]}.`, { f
 
 /** « dass wir eine Stunde später kommen » → « Wir kommen eine Stunde später ». Seulement derrière un pronom ; sinon la phrase reste. */
 export function ausNebensatz(s) {
-  const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); return m ? `${m[1]} ${m[3]} ${m[2]}` : txt(s).replace(/^dass\s+/iu, "");
+  const m = /^dass\s+(ich|wir|er|sie|es|du|ihr)\s+(.+?)\s+(\p{Ll}+)$/iu.exec(txt(s).replace(/[.!]+$/u, "")); const v = m && /^(an|ab|auf|aus|los|ein|mit|zurück)((?:fang|fahr|komm|hol|geh|hör|leg|bring|bau|räum)\p{Ll}+)$/u.exec(m[3]); return v ? `${m[1]} ${v[2]} ${m[2]} ${v[1]}` : m ? `${m[1]} ${m[3]} ${m[2]}` : txt(s).replace(/^dass\s+/iu, "");
 }
 /** Une nouvelle dictée sans deux-points : à qui, puis quoi. */
 function nachricht(q, { welt, jetzt }) {
@@ -181,12 +181,12 @@ function meinEinsatz(q, { welt, kontext, jetzt }) {
 }
 
 /** La réponse à la question que Josan vient de poser : oui, non, un des choix, ou la suite demandée. */
-function antwortDarauf(q, faden) {
+function antwortDarauf(q, faden, z = {}) {
   const x = (faden || []).at(-1), k = txt(q).replace(/[.!]+$/u, ""), ja = JA.test(k), nein = NEIN.test(k); if (!x || (x.f && x.f.kurz === undefined && !x.befehl && x.f.art !== "refus")) return null;
   if (x.befehl && x.stand === "offen") { if (nein) return { nein: x }; if (!ja) return null; const zu = !x.befehl.auftrag || x.befehl.blockiert, w = (x.befehl.pruefungen || []).find((p) => p && p.stand === "verweigert"); return zu ? { f: F(w ? satzende(w.text) : "Das ist noch nicht bereit. Es ist nichts passiert.") } : { ja: x }; }
   const f = x.f || {}, v = f.vorschlaege || []; if (ja && f.art === "refus") return { relais: x }; if (!f.kurz) return null;
   if (ja && v.length && /^Ja\b/u.test(v[0].text)) return { satz: v[0].frage }; const nv = nein && v.find((c) => /^Nein\b/u.test(c.text)); if (nv) return { satz: nv.frage }; if (nein && f.art === "praezisierung") return { f: F("Gut, ich mache nichts.") };
-  if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q)) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
+  if (f.weiter && !FRAGT.test(q) && !SCHREIB.test(q) && (/^Schick\b/u.test(txt(f.weiter)) || !lesen(q, z))) return { satz: `${f.weiter}${f.weiter.endsWith(": ") ? satzende(q) : txt(q)}`, nochmal: true };
   const worte = W(k).trim(), treffer = v.filter((c) => W(c.text).includes(` ${worte} `) || klein(c.text).split(/\s+/)[0] === worte.split(" ")[0]); return worte && worte.split(" ").length <= 4 && treffer.length === 1 ? { satz: treffer[0].frage } : null;
 }
 
@@ -198,13 +198,15 @@ function antwortDarauf(q, faden) {
 export function unterwegs(roh, o = {}, folge = false) {
   if (!kontoHandelnAn() || !o.kontext) return null; const q = txt(roh), z = { jetzt: new Date(), ...o }, buero = !!o.kontext.drole; if (!q || q.length > 400) return null;
   const ordre = buero && ressourcenOrdre(q, z.welt, z.kontext), offen = (z.faden || []).at(-1), schreibt = !!(offen && offen.f && /^Schick\b/u.test(txt(offen.f.weiter)));   // « Gib Max den Bus 6 » est un ordre, sauf quand Josan vient de demander le texte d'une nouvelle
-  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
+  if (ordre && !schreibt) return null; const a = folge ? null : antwortDarauf(q, z.faden, z); if (a && a.nochmal) { const b = lesen(a.satz, z); return b || { satz: a.satz }; } if (a) return a;
   return buero ? lesen(q, z) : unterwegsMa(q, z);   // MA-1 24.12 : die App des Mitarbeiters
 }
+const HILFEN = (z) => ({ F, tagIm, tagWort, orteAm, ortImSatz, zumPlan: (weekTag) => nurSichtbar([zuPlan(weekTag)], z.kontext), kennt: (wer, welt) => { const p = personenImSatz(wer, maVon(welt)); return p.personen.length + p.mehrdeutig.length > 0; },
+  anTeam: (q, ort, iso) => { const k = txt(q).replace(SCHREIB, "").replace(/^\s*(?:bitte\s+|mal\s+)*(?:(?:dem|der|den|unserem?r?|meinem?r?|meinen|unseren)\s+)?(?:allen?|team|kolonne|mannschaft|truppe?|leuten|jungs|kollegen)\b/iu, ""), b = brief(`dem Team von ${ort} am ${anzeigeTag(iso)}`, `dem Team in ${ort}`, k); return b.satz && !/^\s*(?:die|den|das)\s+\S+[.!]*$/iu.test(k) ? b.satz : `Schick der Kolonne in ${ort} eine Nachricht`; } });
 function lesen(q, z) {
   if (/:\s*\S/u.test(q) && (SCHREIB.test(q) || /^(?:bitte\s+)?(?:weise|erteile|erinner|frag)/iu.test(q))) return null;   // une phrase déjà complète : Josan la prépare telle quelle
   const uf = SCHREIB.test(q) ? null : unfallGemeldet(q, z); if (uf) return { f: F(uf.kopf, uf) };   // MA-1 24.12 : zuerst helfen
-  for (const f of [anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return null;
+  for (const f of [anruf, nachricht, ersatz, defekt, fehlt, verspaetet, urlaub, meinEinsatz]) { const r = f(q, z); if (r) return r; } return unterwegsBaustelle(q, z, HILFEN(z));
 }
 
 // ---- la voix ----------------------------------------------------------------

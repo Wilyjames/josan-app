@@ -47,3 +47,4 @@ Module : `src/modules/assistent/unterwegsMa.js`, appelé par `unterwegs.js` quan
 - Une question que Josan sait déjà lire garde son chemin. « Wer fehlt heute? » : l'absence d'un collègue ne se montre pas ici.
 - Au téléphone, une réponse courte commence sous l'entête ; avant, son début était caché.
 - 24.12.2026 (MA-1) : « Es hat einen Unfall gegeben », au bureau. Josan dit d’abord 112, puis propose de prévenir la Verwaltung (et le Fuhrpark si un véhicule est nommé) ; rien ne part avant le « Ja », ni nom ni blessure dans la tâche (`unterwegsUnfall.js`).
+- 24.12.2026 (MA-1) : ce que le Teamleiter dit du chantier (`unterwegsBaustelle.js`) : fini, il manque des gens, du matériel, du Diesel, « Sag allen Bescheid », « Wann fangen wir morgen an? ». « Meld … krank » n’ouvre plus la Krankmeldung de celui qui parle. Une réponse courte, une question, rien avant le « Ja ».
