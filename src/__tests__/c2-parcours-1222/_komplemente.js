@@ -479,6 +479,8 @@ export const A2_APP = Object.freeze([
 export const RESTES_APP = Object.freeze([
   // LOTS-RESTES (23.12) : une source pas lue dit « – » ou « nicht gelesen », jamais 0 (A3, 5fc134cab03 ; sans clé)
   Object.freeze(["\"; import { antwortenUngelesen } from \"../lib/antwortenUngelesen.js\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, titelOhneNull, oderLuecke", "\"; import { fehlerKlartext } from \"../lib/fehlerKlartext.js\"; import { LeerOderFehler, LeseFehlerHinweis } from \"../components/LeseFehler.jsx\"; import { leseFehlerRelesenSetzen } from \"../lib/leseFehler.js\"; import PlanUngelesenBand from \"../components/PlanUngelesenBand.jsx\"; import { heuteZeigenSetzen, keineWocheText, planWochenFehlen, wocheNichtGelesen, WOCHE_NICHT_GELADEN_TEXT, leerSatz, zahlOderStrich, oderLuecke"]),
+  // 24.12 (ordre du Chef, LN préparés des projets) : « → Wochenplan » ouvre la semaine du LN ; « Kundenstammdaten öffnen » de la même carte marche aussi
+  Object.freeze([" goto={(v,z)=>{if(typeof z===\"number\"){setWi(z);return go(v);}return go(v,z);}} week={week}", " week={week}"]),
   Object.freeze(["t\">{ttSatz(titelOhneNull(t))}</span>", "t\">{ttSatz(t)}</span>"]),
   Object.freeze(["me=\"kl\">{tt(titelOhneNull(l,q))}", "me=\"kl\">{tt(l)}"]),
   Object.freeze(["     {week&&!antwortenUngelesen()&&<Ring pct={c", "     {week&&<Ring pct={c"]),
