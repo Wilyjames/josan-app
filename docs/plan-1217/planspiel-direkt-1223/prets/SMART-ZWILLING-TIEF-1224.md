@@ -87,6 +87,8 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 - 24.12., 19:40 · Lot 4, la voix : la réponse finit par sa question ; `satzende` ne met plus « ?. ». App @ 8b3f376af29.
 - 24.12., 20:20 · « Mach weiter » : app @ 8ab5e8eb558. La barre de la ville (« Suchen oder Josan fragen », écrit et micro du téléphone) passe déjà par `JOSAN.schicken` → la même lecture : rien à changer dans les fichiers de JUMEAU-1. Dans l'app montée : « Zeig mir » a ouvert la ville (le champ de l'assistant a disparu ; pas encore d'image).
 - Reste : « Mach das » vu jusqu'à la carte « Ja » dans l'app montée (le banc lit les cas une fois sur deux) ; essai à voix réelle (aucun micro ici) ; jugement des images par CSS-BUERO et MA-TELEFON ; accord de S1, A5 et JUMEAU-1 sur les lignes touchées chez eux.
+- 24.12., 20:40 · Wily commence par le premier cas de la page ; « Mach das » partout où UN ordre est proposé, aussi tapé dans la ville ; véhicule seul ; T2 lot 4 (« … genehmige? ») : app @ 1630bc1248f, page @ 301f2225ede.
+- 24.12., 21:15 · « Mach das » après « Was wäre, wenn … ausfällt? » ; « Mach das » sans rien à faire se dit ; plus de « 0 Std. » : app @ 9123c76a810. Reste : véhicule seul et ordre d'un autre domaine à voir dans l'app montée ; voix réelle.
 
 
 ### T2 · ZWILLING-SMART-2

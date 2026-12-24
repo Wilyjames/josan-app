@@ -1,0 +1,55 @@
+# Clés qui peuvent s'allumer maintenant · K7, 24.12.2026 (liste PARTIELLE)
+
+**État (COORD)** : toutes les clés du § 1 sont déjà « an » dans la carte de production de 18:00, ou ont été allumées à 18:11 et 19:54. Cette page dit ce qui a été joué, elle n'est plus une liste à faire.
+
+Banc : app montée (build de `build-schalter.json`), base PGlite inventée, clés lues à 11:48, 1440 et 390, clé éteinte puis allumée. Rien allumé nulle part, aucune vraie base.
+Code : `c4/zug28-stand-1708` (fcc2b395fd8) ; branche `c4/k7-cles-1224` @ 65eebb07d61 (seuls changements : liste CSS critique et son outil de relevé).
+Images : `bilder-CLES-K7/<nom>-off|on-1440|390.jpg`. Essais existants : 1 487 verts sur 1 488 ; le rouge (`dossier-warum-1219` ④, fichiers épinglés : `AssistentFrageSpaet.jsx`) ne vient pas d'une clé ni de ma branche.
+
+## 1. PEUT S'ALLUMER (jouées à l'écran, sans défaut bloquant, aucune erreur console relevée)
+
+| Clé | Lot | Essai joué | Image |
+|---|---|---|---|
+| `fix:urlaub_nachholen_1224` | h167 | Genehmigen pendant que `state:verwaltung` ne se lit pas : éteinte « NICHT abgezogen », jamais décompté ; allumée « wird nachgeholt », décompté seul au retour | `urlaub_nachholen` |
+| `stammdaten:wie_vorher_1224` | h135 | les deux cartes tout en bas, fermées sur une ligne. **Seulement avec `seite:ein_block_1224` éteinte** (voir § 4) : allumée, elle les enferme dans « Hier wartet » | `wie_vorher` |
+| `zwilling:schwellen_admin_1224` | h187 | Administrator, Selbstständigkeit, « Experte » ouvert : la carte avec 10 / 30 / 5 ; rien enregistré au banc. **Migration 20261224003800 d'abord.** Petit reste : « ab 5 Fälle » au lieu de « Fällen » (un essai fige ce texte, non touché) | `schwellen_admin` |
+| `antraege:krank_zuerst_1224` (avec `antraege:ersatz_oben_1223`) | A1 | Krank d'aujourd'hui : « Ersatz suchen » dans « Jetzt erledigen », bandeau en haut des Anträge | `krank_zuerst-lage`, `krank_zuerst-antraege` |
+| `ketten:naechster_schritt_1224` | A1 | Ersatz choisi, deux « Ja » : la carte du prochain pas reste en haut (« Ja, ausführen », puis « Plan senden an … ») | `ketten`, `ketten-gewaehlt` |
+| `planung:bester_plan_vor_senden_1224` | FONCTIONS-1 | Wochenplan : « +22,5 Std. besetzt … Übernehmen · Ansehen ». « Übernehmen » non pressé par moi | `bester_plan` |
+| `zwilling:folgen_vor_geste_1224` | ZWILLING-SMART-2 | Anträge, avant « Genehmigen » : « 22,5 Std. offen … Beste Lösung … ». « Übernehmen » non pressé par moi | `folgen_vor_geste` |
+| `zwilling:neue_baustelle_termin_1224` | JUMEAU-3 | Zwilling-Steuerung › Vergleich : carte « Ab wann geht ein ganzes Team? » (propose aujourd'hui, 24.12., comme premier jour) | `neue_baustelle_termin` |
+| `zwilling:ziel_alle_quellen_1224` | JUMEAU-3 | « Alle Quellen gelesen » au lieu de « nicht gelesen » | `ziel_alle_quellen` |
+| `zwilling:ziel_mittel_suche_1224` (après la précédente) | JUMEAU-3 | « Mit diesem Team » sous chaque variante, option Langzeitmiete | `ziel_mittel_suche` |
+| `zwilling:ziel_mittel_stunden_1224` (après les deux) | JUMEAU-3 | 576 → 504 Std., « 72 Std. nicht mitgezählt » | `ziel_mittel_stunden` |
+| `zwilling:ziel_fahrer_zuerst_1224` (après les deux premières) | JUMEAU-3 | aucune différence à l'écran sur ce monde (attendu par sa fiche), rien de cassé | `ziel_fahrer_zuerst` |
+
+Déjà allumées à la construction : `perf:brotli_1221`, `perf:ma_leicht_1223`.
+
+## 2. PRÊTE SOUS CONDITION (pas à allumer sans décision)
+
+| Clé | Constat |
+|---|---|
+| `perf:css_kritisch_1221` (build) | Le défaut « Profil wählen » est corrigé. Écrans de démarrage : 0 différence à 320, 390, 412, 1440. Premières pages des 15 profils : 30 rouges avant ma liste, 0 après (390, 1440 ; aussi 768 et sombre en échantillon). **Mais elle désactive `perf:css_datei_1223`, allumée** (le code les exclut), et la vitesse n'a pas été remesurée entre les deux. Fusionner `c4/k7-cles-1224` d'abord ; toute retouche de `styles.js` demande `css-kritisch.mjs --erneuern`. Images `css_kritisch-wahl` |
+
+## 3. NON JOUÉES À L'ÉCRAN (essais existants verts, sauf mention) : PAS dans la liste
+
+`lohn:wieder_offen_zeigen_1224` (A6) · `kraftstoff:nicht_durchgefuehrt_lesen_1224` (A6 ; le rouge ci-dessus est dans ses essais) · `tank:beleg_ausgang_1224` (MA-3) · `abwesenheit:nach_maid_1224` (h199, migration 003500) · `urlaub:einheit_jahreswechsel_1224`, `urlaub:prorata_fiche_1224`, `urlaub:rueckgabe_einheit_1224`, `urlaub:uebertrag_halbtag_1224` (h200 ; changent des soldes en jours, avant le 31.12.) · `josan:namen_1224`, `josan:stadt_bereit_1224`, `josan:stimme_geraet_1224`, `josan:wily_stimme_1224` · `server:selbstheilung_1224` (migration 005700) · `zwilling:ruhe_1224`, `zwilling:wege_messen_1224` · `perf:huelle_leitstand_1123` (build ; sa fiche dit « aus »)
+Code absent de cette branche, aucun essai lancé : `planspiel:bisher_orte_1224` (`c4/ruhe-app-1224` et autres), `lohn:ablage_monat_1224` (`c4/lohn-ablage-monat-1224`).
+
+## 4. Réglé, relu à 18:00
+
+Les cinq clés que ce paragraphe signalait sont absentes de la carte de production de 18:00, donc éteintes (relu par COORD). Rien à faire. La table de 11:48 que j'avais était dépassée.
+
+## 5. EXCLUES
+
+| Clés | Raison |
+|---|---|
+| `concept:v2_events_factures_1219` | aucun écran ne l'importe (vérifié) : rien à voir ; fiche « aus, décision du Chef » |
+| `lohn:krank_tag_antwort_1224`, `zeitbefund:abrechnung_*` (3), `lohn:nachtrag_ausgleich_1224`, `lohn:schon_ausgezahlt_frage_1224`, `lohn:abzug_erstattung_1224`, `kraftstoff:teil_rueckforderung_1224`, `lohn:vertrag_anteilig_1223`, `vernetzung:wirkung_lohn_1217` | montants de paie ou remboursements |
+| `notifications:purge_gelesen_1216`, `verlauf:personendaten_ohne_wert_1223` | effacement de données |
+| `fix:rollen_recht_1219`, `zwilling:ja_nur_zustaendige_1223`, `planspiel:rechte_pult_1223`, `planspiel:personalkosten_summe_1223`, `rechte:gesundheit_lesen_katalog_1122`, `ln:sakra_aendern` | droits |
+| Les 14 du Chef (dont `autopilot:geld_1214`, jamais), `concept:v2_erstes_bild_1219`, `nav:*_1223`, `planung:vertrag_kontingent_sperre_1119`, celles qui dépendent de `arbzg_streng`, les 5 éteintes du 24.12. au matin | refus du Chef |
+| `gf:profil_v2`, `zeit:zf_mineurs`, `auth:ma_sitzung_id`, `kvs:lohnsaetze` | verrouillées dans le code |
+| `sicherung:ohne_dateien_1223`, `dateien:zeiger_1223` | attendent une sauvegarde de nuit vérifiée (SRV2) |
+| `smart.kein_modell`, `planspiel:direkt_vorrat_aus_1223`, `fix:ma_suche_ersatz_1218` | interrupteurs de panne |
+| `kraftstoff:alarm_server` | traitée par quelqu'un d'autre |

@@ -178,3 +178,7 @@ Le téléphone du Mitarbeiter, 360 × 780. Avant = base 3ad4ba9ac80, après = `c
 | 160 | Team, fil ouvert, clavier ouvert : l'en-tête sortait de l'écran | fait pour tous les fils de Team, 390 clair et 360 sombre, même branche ; clavier simulé, pas un vrai téléphone |
 | 161 | Profils du bureau autres que la Geschäftsführung | douze profils regardés à 390 clair ; pas regardés en sombre |
 | 162 | Compte rendu de l'autopilote (`zwilling:autopilot_bericht_1224`) : titres du code, phrase de cinq lignes | corrections données à SMART-3, à revoir |
+| 163 | Treize profils du bureau en sombre, à 390 : images regardées, contraste mesuré sur les écrans de la Geschäftsführung en clair et sombre | fait, reste corrigé, c4/ma-profile-telefon-1224 @ ee7addf63e2 |
+| 164 | Kraftstoff « Tag » illisible en sombre ; date coupée dans Anfragen ; phrase qui dépasse dans Rentabilität ; point sans icône dans Anträge | fait, même branche |
+| 165 | Wochenplan au téléphone : pastille « Kein Vertrag hinterlegt » étirée, personnes d'une Schicht sans séparation | fait, c4/ma-wochenplan-telefon-1224 @ 1b0d6870bc0 |
+| 166 | Quatre clés de K7 jugées au téléphone (deux photographiées ici, clé allumée) : quatre oui | fait, PREMIUM-PRUEFUNG-1224.md |
