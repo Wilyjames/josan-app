@@ -112,10 +112,10 @@ async function urlaubLesen(o) {
   const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return { halt: "Die Anträge sind nicht gelesen." }; const p = person(o); if (p.halt) return p;
   const [{ antragWartetAufEntscheidung }, { antragInKraft }] = await Promise.all([import("../antraege/logic.js"), import("../zeitbefund/adapter.js")]);
   const l = roh.filter((a) => a && a.typ === "urlaub" && !a.deletedAt && antragWartetAufEntscheidung(a.status) && a.von && (!p.person || klein(a.name) === klein(p.person.name))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
-  if (!l.length) return { halt: p.person ? `Von ${p.person.name} wartet kein Urlaubsantrag auf eine Entscheidung.` : "Kein Urlaubsantrag wartet auf eine Entscheidung." }; const a = l[0]; const v = { von: txt(a.von).slice(0, 10), bis: txt(a.bis || a.von).slice(0, 10) };
+  if (!l.length) return { halt: "Kein Urlaubsantrag wartet auf eine Entscheidung." }; const a = l[0]; const v = { von: txt(a.von).slice(0, 10), bis: txt(a.bis || a.von).slice(0, 10) };
   // Qui manque en même temps : le nombre et les noms, jamais le motif d'une absence.
   const auch = [...new Set(roh.filter((x) => x && !x.deletedAt && antragInKraft(x) && ["urlaub", "krank", "abwesend"].includes(x.typ) && klein(x.name) !== klein(a.name) && txt(x.von).slice(0, 10) <= v.bis && txt(x.bis || x.von).slice(0, 10) >= v.von).map((x) => txt(x.name)))];
-  return { zeilen: [["Offen", String(l.length)], ["Nächster von", txt(a.name)], ["Zeitraum", spanne(v)], schichtZeile(schichten(o, a.name, v.von, v.bis)), ["Gleichzeitig abwesend", auch.length ? kurz(auch) : "niemand"]], schritt: oeffnen("urlaubverw", /^(?:bitte\s+)?lehn/iu.test(o.satz) ? "Die Urlaubsanträge öffnen; ablehnen tust du dort" : "Die Urlaubsanträge öffnen; genehmigen tust du dort") };
+  return { zeilen: [["Offen", String(l.length)], ["Nächster von", txt(a.name)], ["Zeitraum", spanne(v)], schichtZeile(schichten(o, a.name, v.von, v.bis)), ["Gleichzeitig abwesend", auch.length ? kurz(auch) : "niemand"]], schritt: oeffnen("urlaubverw", "Die Urlaubsanträge öffnen; genehmigen tust du dort") };
 }
 async function krankLesen(o) {
   const p = person(o); if (p.halt) return p; const v = periodeLesen(o.satz, o.jetzt); const zeilen = [...(p.person ? [["Person", p.person.name]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
@@ -129,24 +129,6 @@ async function materialLesen(o) {
   return { zeilen: [["Offen", String(l.length)], ["Älteste", [m.menge ? `${m.menge} ×` : "", txt(m.artikel)].filter(Boolean).join(" ")], ["Für", [txt(m.person), txt(m.baustelle), m.datum ? anzeigeTag(txt(m.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")], ...(m.gemeldetAm ? [["Gemeldet am", anzeigeTag(berlinTag(new Date(m.gemeldetAm)))]] : [])], schritt: oeffnen("material", "Das Material öffnen und die Meldung dort bearbeiten") };
 }
 
-/** Qui manque ces jours-là : les noms, jamais le motif. */
-const auchWeg = async (roh, name, v) => { const { antragInKraft } = await import("../zeitbefund/adapter.js"); return [...new Set(roh.filter((x) => x && !x.deletedAt && antragInKraft(x) && ["urlaub", "krank", "abwesend"].includes(x.typ) && klein(x.name) !== klein(name) && txt(x.von).slice(0, 10) <= v.bis && txt(x.bis || x.von).slice(0, 10) >= v.von).map((x) => txt(x.name)))]; };
-/** « Trag für Max Muster Urlaub vom 04.01. bis 08.01. ein » : la personne, les jours, ce qui reste à couvrir ; l'écran écrit. */
-async function urlaubEintragenLesen(o) {
-  const p = person(o); if (p.halt) return p; const v = periodeLesen(o.satz, o.jetzt); const zeilen = [...(p.person ? [["Person", p.person.name]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
-  if (!p.person || !v) return { halt: "Josan braucht die Person und den Zeitraum. Zum Beispiel: Trag für Max Muster Urlaub ein, vom 04.01. bis 08.01.", zeilen };
-  const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return { halt: "Die Anträge sind nicht gelesen.", zeilen }; const auch = await auchWeg(roh, p.person.name, v);
-  return { zeilen: [...zeilen, schichtZeile(schichten(o, p.person.name, v.von, v.bis)), ["Gleichzeitig abwesend", auch.length ? kurz(auch) : "niemand"]], schritt: oeffnen("abwesenheiten", "Die Abwesenheiten öffnen; eintragen tust du dort") };
-}
-/** « Storniere den Urlaub von Max Muster » : son congé accordé, encore à venir ou en cours. */
-async function urlaubStornoLesen(o) {
-  const p = person(o); if (p.halt) return p; if (!p.person) return { halt: "Josan braucht die Person. Zum Beispiel: Storniere den Urlaub von Max Muster" };
-  const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return { halt: "Die Anträge sind nicht gelesen." }; const { antragInKraft } = await import("../zeitbefund/adapter.js"); const heute = berlinTag(o.jetzt);
-  const l = roh.filter((a) => a && a.typ === "urlaub" && !a.deletedAt && antragInKraft(a) && klein(a.name) === klein(p.person.name) && txt(a.bis || a.von).slice(0, 10) >= heute).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
-  if (!l.length) return { halt: `Für ${p.person.name} ist ab heute kein genehmigter Urlaub eingetragen.` };
-  return { zeilen: [["Person", p.person.name], ["Genehmigter Urlaub", kurz(l.map((a) => spanne({ von: txt(a.von).slice(0, 10), bis: txt(a.bis || a.von).slice(0, 10) })))]], schritt: oeffnen("urlaubverw", "Die Urlaubsanträge öffnen; stornieren tust du dort") };
-}
-
 const ZEIGEN = STUFE.ZEIGEN;
 export const GESTEN_MEHR = Object.freeze([
   { id: "protokoll", titel: "Protokoll anfordern", auftrag: "erinnern", ansichten: ["fzprotokoll"], recht: ["fuhrpark"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*protokoll/iu, lesen: protokollLesen },
@@ -156,10 +138,8 @@ export const GESTEN_MEHR = Object.freeze([
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, lesen: terminLesen },
   { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, lesen: abweichungLesen },
   { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\btankanfrage/iu, lesen: tankLesen },
-  { id: "urlaub", titel: "Urlaub vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["urlaubverw"], recht: ["antraege", "verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:bereite|genehmig\S*|bewillig\S*|bestätig\S*|lehn\S*|entscheide)\b.*\burlaub/iu, lesen: urlaubLesen },
-  { id: "urlaubstorno", titel: "Urlaub stornieren", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["urlaubverw"], recht: ["antraege", "verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:stornier\S*|widerruf\S*|lösch\S*|streich\S*|nimm)\b.*\burlaub(?!s?(?:tag|konto|anspruch|art|liste))/iu, lesen: urlaubStornoLesen },
-  { id: "urlaubeintragen", titel: "Urlaub eintragen", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["abwesenheiten"], recht: ["abwesenheit", "antraege"], alle: true, re: /^(?:bitte\s+)?(?:trag\S*|erfass\S*|gib|beantrag\S*|buch\S*)\b.*\burlaub(?!s?(?:tag|konto|anspruch|art|liste))/iu, lesen: urlaubEintragenLesen },
-  { id: "krank", titel: "Krankmeldung vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["abwesenheiten"], recht: ["abwesenheit", "antraege"], re: /^(?:bitte\s+)?(?:trag|erfass)\S*\b.*\b(?:krankmeldung|krank\b(?=.*\bein\b))/iu, lesen: krankLesen },
+  { id: "urlaub", titel: "Urlaub vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["urlaubverw"], recht: ["antraege", "verwaltung"], re: /^(?:bitte\s+)?bereite\b.*\burlaub/iu, lesen: urlaubLesen },
+  { id: "krank", titel: "Krankmeldung vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["abwesenheiten"], recht: ["abwesenheit", "antraege"], re: /^(?:bitte\s+)?(?:trag|erfass)\S*\b.*\bkrankmeldung/iu, lesen: krankLesen },
   { id: "nichterhalten", titel: "Meldung zum Material vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: materialLesen },
 ]);
 export const LESEN_MEHR = Object.freeze({

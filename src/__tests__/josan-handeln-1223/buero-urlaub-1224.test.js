@@ -38,7 +38,7 @@ const sag = (satz, o = {}) => karte(alsBefehl(satz) || satz, { lesen, ...o });
 
 it("Genehmige, Lehne ab, Kannst du … genehmigen : der offene Antrag der Person, dann ihr Schirm", async () => {
   for (const [satz, wort] of [["Genehmige den Urlaub von Max Muster", "genehmigen tust du dort"], ["Bitte genehmige den Urlaubsantrag von Max Muster", "genehmigen tust du dort"], ["Kannst du den Urlaub von Max Muster genehmigen?", "genehmigen tust du dort"], ["Lehne den Urlaub von Max Muster ab", "ablehnen tust du dort"], ["Kannst du den Urlaub von Max Muster ablehnen?", "ablehnen tust du dort"]]) {
-    const b = await sag(satz); expect(b.buero.id, satz).toBe("urlaub"); expect(b.blockiert, satz).toBe(false); expect(b.auftrag.stufe).toBe("zeigen");
+    const b = await sag(satz); expect(b.buero.id, satz).toBe("urlaub_entscheiden"); expect(b.blockiert, satz).toBe(false); expect(b.auftrag.stufe).toBe("zeigen");
     expect(b.entwurf.zeilen).toEqual([["Offen", "1"], ["Nächster von", "Max Muster"], ["Zeitraum", "28.12.2026 bis 30.12.2026"], ["Schichten in dieser Zeit", "1: 28.12.2026, Hanau"], ["Gleichzeitig abwesend", "Erika Beispiel · Stefan Probe"]]);
     expect(b.auftrag.schritte[0].text, satz).toContain(wort); expect(JSON.stringify(b)).not.toMatch(/krank/i); expect((await ja(b)).ok).toBe(true); expect(geoeffnet.at(-1).view).toBe("urlaubverw");
   }
@@ -50,14 +50,15 @@ it("kein Antrag, ein fremder Name, nicht gelesen : gesagt, nie der Antrag einer 
   expect(grund(await sag("Genehmige den Urlaub von Max Muster", { lesen: { antraege: async () => null } }))).toContain("nicht gelesen");
 });
 it("Storniere : der genehmigte Urlaub ab heute, nie ein vergangener", async () => {
-  for (const s of ["Storniere den Urlaub von Erika Beispiel", "Lösche den Urlaub von Erika Beispiel", "Kannst du den Urlaub von Erika Beispiel stornieren?"]) { const b = await sag(s); expect(b.buero.id, s).toBe("urlaubstorno"); expect(b.entwurf.zeilen).toEqual([["Person", "Erika Beispiel"], ["Genehmigter Urlaub", "29.12.2026 bis 31.12.2026"]]); expect((await ja(b)).ok).toBe(true); expect(geoeffnet.at(-1).view).toBe("urlaubverw"); }
+  for (const s of ["Storniere den Urlaub von Erika Beispiel", "Lösche den Urlaub von Erika Beispiel", "Kannst du den Urlaub von Erika Beispiel stornieren?"]) { const b = await sag(s); expect(b.buero.id, s).toBe("urlaub_stornieren"); expect(b.entwurf.zeilen).toEqual([["Person", "Erika Beispiel"], ["Genehmigter Urlaub", "29.12.2026 bis 31.12.2026"]]); expect((await ja(b)).ok).toBe(true); expect(geoeffnet.at(-1).view).toBe("urlaubverw"); }
   expect(grund(await sag("Storniere den Urlaub von Max Muster"))).toContain("kein genehmigter Urlaub"); expect(grund(await sag("Storniere den Urlaub"))).toContain("braucht die Person");
 });
 it("Trag Urlaub ein, melde krank : Person, Tage und Schichten, dann der Schirm", async () => {
-  const b = await sag("Trag für Max Muster Urlaub vom 28.12. bis 30.12. ein"); expect(b.buero.id).toBe("urlaubeintragen"); expect(b.entwurf.zeilen).toEqual([["Person", "Max Muster"], ["Zeitraum", "28.12.2026 bis 30.12.2026"], ["Schichten in dieser Zeit", "1: 28.12.2026, Hanau"], ["Gleichzeitig abwesend", "Erika Beispiel · Stefan Probe"]]); expect((await ja(b)).ok).toBe(true); expect(geoeffnet.at(-1).view).toBe("abwesenheiten");
+  const b = await sag("Trag für Max Muster Urlaub vom 28.12. bis 30.12. ein"); expect(b.buero.id).toBe("urlaub_eintragen"); expect(b.entwurf.zeilen).toEqual([["Person", "Max Muster"], ["Zeitraum", "28.12.2026 bis 30.12.2026"], ["Schichten in dieser Zeit", "1: 28.12.2026, Hanau"], ["Gleichzeitig abwesend", "Erika Beispiel · Stefan Probe"]]); expect((await ja(b)).ok).toBe(true); expect(geoeffnet.at(-1).view).toBe("abwesenheiten");
   expect(grund(await sag("Trag für Max Muster Urlaub ein"))).toContain("den Zeitraum");
-  for (const s of ["Trag Max Muster ab morgen krank ein", "Melde Max Muster heute krank"]) { const k = await sag(s); expect(k.buero.id, s).toBe("krank"); expect(k.entwurf.zeilen[0]).toEqual(["Person", "Max Muster"]); }
+  for (const s of ["Trag Max Muster ab morgen krank ein", "Melde Max Muster heute krank"]) { const k = await sag(s); expect(k.buero.id, s).toMatch(/^krank/); expect(k.entwurf.zeilen[0]).toEqual(["Person", "Max Muster"]); }
 });
+it("eine Aufgabe, die Urlaub heißt, bleibt eine Aufgabe ; die Karte des Katalogs bleibt", () => { const w = (s) => bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }).buero.id; expect(w("Lehn die Aufgabe „Urlaub planen“ ab: keine Zeit")).toBe("ablehnen"); expect(w("Bereite die Genehmigung eines Urlaubs vor.")).toBe("urlaub"); expect(w("Trag eine Krankmeldung für Max Muster ein, von heute bis Freitag")).toBe("krank"); });
 it("ohne den Schirm kein Auftrag ; mein eigener Urlaub und andere Sätze bleiben, wie sie waren ; Schalter aus : nichts", async () => {
   const K = { drole: "material", person: { name: "X" } }; for (const s of ["Genehmige den Urlaub von Max Muster", "Storniere den Urlaub von Erika Beispiel", "Trag für Max Muster Urlaub vom 28.12. bis 30.12. ein"]) { const b = await sag(s, { kontext: K }); expect(b.blockiert, s).toBe(true); expect(JSON.stringify(b.entwurf), s).not.toMatch(/28\.12|29\.12/); }
   for (const s of ["Trag die Urlaubstage von Max Muster ein", "Lösche die Urlaubsliste"]) expect(bueroBefehl(s, { welt: WELT, kontext: M, jetzt: JETZT }), s).toBeNull();
