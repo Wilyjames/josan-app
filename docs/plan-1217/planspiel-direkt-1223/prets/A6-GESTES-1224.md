@@ -39,6 +39,21 @@ Branche `c4/a6-gesten-h98-1224` @ 4bf06ac42cbf21964e2dbc5b269467fd3eb35f5d, base
 | Kostenposition de la Verwaltung | une | une |
 | Ausgabe déposée avec photo | une ; sans photo, le bouton est fermé | rien n'est écrit tant que la photo n'est pas partie, puis une |
 
-Lus dans le code seulement. Lohnabzug d'un Strafzettel : une seule proposition possible par Ereignis, la seconde est refusée. Clef unique du début à la fin : Schaden du Mitarbeiter, PSA-Ausgabe, Arbeitsunfall, Tankbeleg et Leistungsnachweis du Postfach, documents du véhicule. La photo du Postfach n'a pas de clef d'envoi : au pire un fichier en trop, jamais une ligne double.
+Cliqués ensuite, une seule écriture au double clic et avec une réponse perdue : Schaden du Mitarbeiter (téléphone, avec photo) et Lohnabzug d'un Strafzettel (une proposition, une cloche au Lohn). Tankbeleg et Leistungsnachweis du Postfach : une écriture avec une réponse perdue ; le même fichier redonné n'en ajoute pas.
+Lus dans le code seulement : PSA-Ausgabe, Arbeitsunfall, documents du véhicule. La photo du Postfach n'a pas de clef d'envoi : au pire un fichier en trop, jamais une ligne double.
 Essais : 6 neufs verts ; Material 2 099 verts ; 148 fichiers voisins verts, dont `ma-04`, d'abord rouge sur l'ordre d'un champ, corrigé dans mon code et rejoué. Grande série complète : pas jouée.
-Reste possible : si le premier envoi tourne encore au serveur quand le second part, le Verlust peut encore doubler. Il faudrait que la porte SQL `material_verlust_nachtraeglich` connaisse la clef.
+Le cas restant (second envoi parti pendant que le premier tourne encore) est fermé par la migration ci-dessous.
+
+## Migration 20261223550001 : une clef par envoi du Verlust (PAS POSÉE)
+Branche `c4/a6-verlust-tuer-1224` @ 5d173a6df87, base `c4/h98-essai-1224` @ c0149f8d123. Inverse : `supabase/rollback/20261223550001_material_verlust_einmal_1223_inverse.sql` (l'ancien corps, mot pour mot).
+La porte, sous son verrou, rend la perte déjà écrite pour une clef connue. Mêmes droits, mêmes refus ; sans clef, rien ne change ; une perte stornée ne compte plus. Banc sous RLS : 6 sur 6, retour et repose compris. À poser avec le client de 4bf06ac42cb, qui envoie la clef.
+
+## Relecture d'A5, « la Freigabe attend les absences » (f90d62cd3c7) : BON avec un complément
+- Lecture en cours : lu dans le code, juste ; pas rejoué à l'écran.
+- **Lecture tombée (503) : la Freigabe passait.** L'export refusait, mais « Lohn freigeben » enregistrait 782 € alors que les 4 jours de Krank n'étaient pas lus. Ici le montant était le même ; ailleurs il peut être faux.
+- Corrigé : `c4/a6-freigabe-gefallen-1224` @ 140ef68bf8d, base `c4/lohn-rouges-1224` @ 7f0d7d63c9c. Freigabe seule et « Alle prüfbaren » refusent avec le message de l'export ; les absences lues, elles passent comme avant. Rejoué à l'écran dans les deux cas.
+- Lohn : 3 663 essais verts ; 10 fichiers PGlite rouges, tous à cause de 658000 (dessous).
+- Le message dit « Export, Abzug und Abschluss gesperrt » ; il ne nomme pas la Freigabe.
+
+## 20261223658000 (Compte 2) échoue dans l'ordre des numéros
+Elle change `planspiel_rechte_wache` et `planspiel_freigabe_setzen`, créées par 661000 et 661100. Effet : l'app de test ne se monte plus sur h98 c0149f8d123, et les bancs qui jouent toutes les migrations tombent. Il lui faut un numéro après 661100.
