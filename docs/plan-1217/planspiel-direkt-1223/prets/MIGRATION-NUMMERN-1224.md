@@ -185,3 +185,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224010800 | schutz_abdruck_schluessel_1224 (verdicts gardés : l'empreinte ne prend que les clés lues) | Z1, donné par COORD |
 | 20261224010900 | oeffnung_wochen_kopie_1224 (`oeffnung_buendel_lesen` : la copie d'une semaine égale au plan ne voyage plus) | Z1, donné par COORD |
 | 20261224011200 | oeffnung_kleine_teile_1224 (n3_traeger_ohne_recht, zwilling_vertreten_von) | Z1, donné par COORD |
+| 20261224011800 | lectures lentes de la production sans lot, premier paquet | Z1, donné par COORD |
