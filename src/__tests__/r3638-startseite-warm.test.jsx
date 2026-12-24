@@ -200,7 +200,7 @@ describe("⑦ Zeilen neutral", () => {
   it("App.jsx 22520, styles.js 21440, roles.js 1901", () => {
     const z = (f) => lies(f).split("\n").length - 1;
     // RETRAIT DES GARDES (21.12.2026, ordre du Chef) : épinglage du nombre de lignes retiré.
-    expect(z("styles.js")).toBe(21441); // rouges-1202 : + l'import de MOBIL-A (30.11, f0c191eabd) ; styles.js non touché
+    expect(z("styles.js")).toBe(21440); // 24.12. (7406a8a8ab6) : une ligne de moins
     expect(z("lib/roles.js")).toBe(1901);
   });
 });

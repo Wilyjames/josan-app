@@ -7,7 +7,7 @@
 //  et de quoi la vérifier — jamais un chiffre corrigé en douce.
 // ============================================================
 import { clean, euro, gleicherName } from "../../lib/format.js"; import { lohnMineurAn, LOHN_MINEURS } from "../../lib/lohnMineurs.js"; import { krankTagAn, krankRestZeile } from "../../lib/krankTagAntwort1224.js";
-import { berlinTag, berlinDatum } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
+import { berlinTag, berlinDatum, anzeigeTag } from "../../lib/dates.js"; import { vertragMitVolumen } from "../../lib/vertrag.js"; import { schalterAn as paSchalterAn } from "../../data/backendFlag.js"; export const PRUEF_VERTRAG_VOLUMEN_SCHALTER = "lohn:pruef_vertrag_volumen"; const paSchalter = (k) => { try { return paSchalterAn(k) === true; } catch { return false; } };   /* Z2 (c-lohn1, 11.11) : AUS */
 // BEFUND LNS-006 : « quelle catégorie de temps est une ABSENCE » se lit au
 // catalogue (lib/funktionen.js), jamais par une liste de libellés recopiée ici.
 import { zeitKategorie } from "../../lib/funktionen.js";
@@ -421,7 +421,7 @@ const schichtZahl = (n) => `${n} ${n === 1 ? "Schicht" : "Schichten"}`; export f
         // c'est le Zusatz de S08 : la ligne doit nommer SON homme (05.09).
         { view: "loehne", name: clean(z.name) });
   }
-  const rang = { hoch: 0, mittel: 1, niedrig: 2 }; for (const x of (zeilen && zeilen.abgelehntMitIst) || []) out.push({ maId: x.maId || null, name: clean(x.name), typ: "abgelehnt_mit_istzeit", schwere: "mittel", text: x.stand === "geaendert" ? `${x.datum}: Schicht geändert, aber Istzeit freigegeben — bitte bestätigen` : `${x.datum}: Schicht abgelehnt, aber Istzeit freigegeben — bitte entscheiden`, ziel: x.weekTag ? { view: "unbest", weekTag: x.weekTag } : { view: "unbest" } });   // 17.11 (M6) : die Ablehnung gewinnt, der Lohn entscheidet
+  const rang = { hoch: 0, mittel: 1, niedrig: 2 }; for (const x of (zeilen && zeilen.abgelehntMitIst) || []) out.push({ maId: x.maId || null, name: clean(x.name), typ: "abgelehnt_mit_istzeit", schwere: "mittel", text: x.stand === "geaendert" ? `${anzeigeTag(x.datum)}: Schicht geändert, aber Istzeit freigegeben — bitte bestätigen` : `${anzeigeTag(x.datum)}: Schicht abgelehnt, aber Istzeit freigegeben — bitte entscheiden`, ziel: x.weekTag ? { view: "unbest", weekTag: x.weekTag } : { view: "unbest" } });   // 17.11 (M6) : die Ablehnung gewinnt, der Lohn entscheidet
   return out.sort((a, b) => (rang[a.schwere] - rang[b.schwere])
     || String(a.name).localeCompare(String(b.name), "de"));
 }
