@@ -48,8 +48,7 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import "./erfahrungWahl.c
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { telHref } from "../../../lib/kontakt.js"; import { berlinTag } from "../../../lib/dates.js";   // mod-erfahrung 2 : der Tag der Firma (Berlin), nicht der UTC-Tag
-import { verlaufAkteur } from "../../../lib/verlauf.js";
-import { darfLehre, nurEigeneLehren } from "../../../lib/erfahrung/lehrenEigen1224.js";
+import { verlaufAkteur } from "../../../lib/verlauf.js"; import { darfLehre, nurEigeneLehren } from "../../../lib/erfahrung/lehrenEigen1224.js";
 import { darfSchreiben as darfBereich, schreibRechteAktuell, istProfil } from "../../../lib/roles.js";
 import { aktionLabel } from "../../verlauf/aktionen.js";
 import {
