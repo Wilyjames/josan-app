@@ -2,6 +2,18 @@
 
 Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le Zwilling calcule beaucoup et Josan sait beaucoup, mais il faut aller chercher l'un dans la ville et l'autre dans sa bulle. But : une seule tête, présente partout, qui prévoit, prépare, agit après « Ja », et apprend.
 
+## Le concept accepté par le Chef (24.12., 16:05 : « Je suis d'accord pour le concept. On y va. »)
+**Le Zwilling dirige, et il est partout.**
+1. Dans chaque écran, pas seulement dans la ville : Wochenplan, Urlaub, Fuhrpark, Lohn, Unterkunft montrent ce que le Zwilling a déjà calculé. La ville sert à voir et à comprendre.
+2. Il travaille avant toi : la nuit il simule demain et la semaine, le matin la solution est prête.
+3. Des solutions complètes, pas des alertes : « 2 Schichten offen. Marco et Ali können. Auto, Bett und Nachweise sind geprüft. Ja? »
+4. Un seul « Ja » règle toute la chaîne (plan, message, véhicule, lit, matériel, LN), un seul « Rückgängig » la défait.
+5. Un but, trois plans complets, un choix, il exécute.
+6. Sa liberté, domaine par domaine : il propose, il demande, ou il fait seul et rend compte. Le Chef seul change ce réglage. Lexoffice toujours manuel.
+7. Meilleur chaque semaine : prévu contre réel, ce qu'il a appris se lit et se corrige.
+**Réussi quand** : le matin, les problèmes du jour ont déjà leur solution ; un malade, et la solution complète s'affiche tout de suite ; une phrase à Josan, c'est fait partout après « Ja » ; le même chiffre partout ; personne ne cherche où cliquer.
+**Premier travail : les moteurs existent mais sont enfermés dans la ville. Les sortir et les brancher partout.**
+
 ## Ce qui existe déjà : s'en servir, ne rien doubler
 - Moteurs du Zwilling : `src/modules/planspielFassung/direkt/teile/` (motoren, folgen, machbarkeit, wege, stunde, kosten, autopilot, gedächtnis), page `c4/seite-1223` (KOMB « Der beste Plan », RE.ziel, R.woche, NEHMEN, ANFAHRT, KOSTEN).
 - Josan : `src/lib/assistent/`, `src/modules/assistent/` (questions, Aufträge, carte « Ja », Rückgängig), pont `src/modules/planspielFassung/josan/`.
