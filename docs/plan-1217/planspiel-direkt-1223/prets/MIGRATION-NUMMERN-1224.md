@@ -109,3 +109,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224007200 | wily_name_1224 (S5 : l'assistant s'appelle Wily dans les textes du serveur : cloches, droits, catalogues ; inverse) |
 
 **Prochain libre : 20261224007300**
+
+| 20261224007300 | geld_stufe1_behalten_1224 (`netz_zwilling_verlauf` : les gestes d'argent du catalogue jugés une fois, pas à chaque lecture) | SRV2 |
+
+**Prochain libre : 20261224007400**
