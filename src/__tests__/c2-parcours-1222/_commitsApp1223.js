@@ -346,4 +346,5 @@ export const FUSIONEN_MAHEUTE_1223 = Object.freeze([
   "c0b9ca8b8e32cfd93ae7f07c6316145c9119250b",   // réunion de h98-konto, version de production (23.12, 23:06)
   "8f798c3edf1879d17291668b8bd945df00c90b55",   // Wily : « Welche Kosten fehlen? » öffnet den Artikel (24.12, zug33)
   "320f8a6a065f99a01e575003cc3d4a3e003684c7",   // ZWILLING-SMART-2 (24.12, lot 21) : zwei Orte zur selben Zeit, rot in der Tagesübersicht (clé wochenplan:zwei_orte_1224, éteinte)
+  "f6ba96074dc534b899c3e18fbefc1d6b91b3c4de",   // ZWILLING-SMART-2 (24.12, lot 21b) : le même import, posé à un endroit où les couches d'avant se relisent
 ]);
