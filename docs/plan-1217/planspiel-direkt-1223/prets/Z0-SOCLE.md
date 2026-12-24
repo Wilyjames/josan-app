@@ -260,3 +260,11 @@ Contient h98-konto @ f9fe83f0c0d. En plus : droit médical lu à un seul endroit
 Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination » qui suit l'état commun ; « Führerschein ungültig · zu erledigen bis 04.01. » ; « Fehlende Rechnungen, nicht gelesen » dans « Nach Thema » ; un poste qui ne lit pas le médical ne note pas le catalogue des types.
 - **Tests** : 3797 verts, 3 rouges et un fichier qui ne se charge pas, tous aussi rouges sur h98-konto ; ensuite, zwillingNeu 432 verts et le paquet de Nachweise 52 verts.
 - **Pas fait** : suite entière, Safari, vrai téléphone, vraie base.
+
+## 24.12, c4/h98-cockpit-1224 @ e52f9ff0868561c88614d3677a86d8c404b456e7 (base c4/h98-konto-1223, aucune clé, aucune migration)
+- Pastille « Cockpit » : elle suit l'état commun sans changer de page. Elle compte la Lage seule ; la liste de Koordination dit maintenant « N davon in der Lage, M in anderen Bereichen ». Les deux nombres ne sont pas égaux, ils sont expliqués.
+- « Person in Regel » (Einsatzleitung) : plus de « ohne Bezug zu einer Schicht ». La variante « 15 Std. im Plan blockiert » n'a pas été reproduite.
+- Mein Zwilling à 360 px : lignes de la liste 56 px au plus ; lignes fermées 44 à 48 px (avant : 56 à 60).
+- « Mehr zu dieser Seite » : mesuré chez 13 profils, chacun seul sur une base neuve. Caché : « Fehlende Rechnungen » (profils sans l'écran des LN) et, chez Material qui remplace le Fuhrpark, « TÜV abgelaufen » et « Panne oder Schaden ». Un sujet pas lu a sa ligne dans « Nach Thema », la ligne fermée dit « 5 Themen · 2 nicht gelesen », et celle du bas nomme la chose quand il n'y en a qu'une.
+- Tests : 2968 verts sur 152 fichiers. Suite entière, Safari, vrai téléphone, vraie base : pas faits.
+- 8d12b2aede8 (branche c4/h98-pflichtausnahme-1224, locale ; poussé sur c4/h98-zeile-1223) : gardé, pas à réunir (20261223674000 annulée).

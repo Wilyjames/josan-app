@@ -1,3 +1,13 @@
+# S2-HANDELN, lot 23 : LA page unique, sur l'app avec la production (24.12.2026)
+
+**À prendre : `c4/seite-eins-1224` @ `76f942813e795000ae10399451aea58fe4547254`** (remplace 587e22c7b08 du lot 22). C'est c4/h98-essai-1224 @ b57a84fab94 (production ffbd151726d comprise) + 021448cf4da (le Fuhrpark toujours nommé) + la page bâtie avec ce moteur. Source : `c4/s2-seite-eins-1223` @ `3dda4480cecdb252cd5d6e938b2b969783fbb588` (c4/seite-1223 @ 886997220fb + ce lot). Aucune migration de ce lot, aucune clé allumée.
+
+- Essai dans l'app montée : 360, 768, 1440, clair et sombre, trois profils : **166 sur 166**. Bancs de la page et du nom : 1 642 essais verts.
+- `node scripts/name-zwilling.mjs .` : **0**. Dans la page, « Leitwerk » ne nomme plus que la page Tagesberichte/Team. Réparé : dans « Alles finden », ce mot menait encore à la maison du Zwilling, il mène maintenant aux Berichte ; test-52-name le garde (8 sur 8 à 360 et 1440).
+- Reste : série complète des épreuves de la page (LOTS-VILLE la joue), vrai téléphone, suite entière du dépôt.
+
+---
+
 # S2-HANDELN, lot 22 : la page unique essayée dans l'app (24.12.2026)
 
 **À prendre : `c4/s2-seite-app-1223` @ `587e22c7b083ea4c9b8b825bc129d9b45e63fc01`** (c4/seite-app-1223 @ 021448cf4da + la page). Source de la page : `c4/s2-seite-eins-1223` @ `85fa07bd4c205b12eebbecd638e622a38d60468e` (c4/seite-1223 @ 57feb7512a3 + mes corrections). Aucune migration, aucune clé allumée.

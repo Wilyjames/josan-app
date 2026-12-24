@@ -70,6 +70,13 @@ UTC : 391 fichiers du domaine visés, 3 070 cas verts, 0 rouge. Quelques fichier
 
 **Captures :** `docs/plan-1217/compte4/captures/a1/` sur la branche de code (lot 1 ; rien de neuf pour le lot 2). **Retour :** revenir au commit d'avant ; les clés éteintes rendent les anciennes listes. Une ligne de matériel déjà enregistrée avec le champ de plus reste lisible par l'ancien code (place ignorée).
 
+
+## 24.12, 02:40 · Carte de la Baustelle en bas, ordre des migrations, faux « LN fehlt »
+- **c4/h98-baustelle-unten-1224** (base c4/h98-essai-1224 @ c0149f8d123). `baustelle:karte_1223` : dernière du Kasten, fermée sur une ligne (46 px), vue à 1440 et 390. À allumer après la mise en ligne.
+- Même branche, 7f84aa0c7b8 : **une base neuve se reconstruit à nouveau**. 20261223658000 joue après 661000 et 661100, comme en production ; aucun SQL changé.
+- **c4/h98-ln-fehlt-mig-1224** @ 36fe7043d77 : 20261223500000 + inverse. Ferme une vieille ligne « LN fehlt » seulement si chaque Schicht du Kasten jusqu'à aujourd'hui a son LN. À poser APRÈS c289cf04a39. ABNAHME-3 la joue.
+- En cours : **c4/h98-ein-block-1224**, clé neuve `seite:ein_block_1224` (AUS) : un seul bloc fermé au bas de chaque page.
+
 ## 24.12., 01:25 · C2-UEBUNG, O1 et O4 à O7
 
 O1 et O4 : dans c4/h98-essai-1224. **O5, O6, O7 : `c4/a1-o567-1224` @ 78c33127d4c**, posé sur 9ed1a0987f6, un commit par défaut, aucune clé, aucune migration.
