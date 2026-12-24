@@ -8,8 +8,9 @@ import { satz, zahlWort, zeitraum, wochenIn, inZeit, istOrt, istPerson, tagWort,
 const FG = { view: "fahrgemeinschaft" };
 /** Sans jour dit : demain, comme la question du catalogue. */
 const tagDer = (x) => (x.f.zeit.genannt === "tag" ? x.f.zeit.tag : plusTage(x.heute, 1));
-const tageDer = (x) => { if (x.f.zeit.genannt !== "woche") return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
-const wort = (x) => (x.f.zeit.genannt === "woche" ? zeitraum(x.f).wort : tagWort(tagDer(x)));
+const mehrere = (x) => x.f.zeit.genannt === "woche" || x.f.zeit.genannt === "spanne";
+const tageDer = (x) => { if (!mehrere(x)) return [tagDer(x)]; const z = zeitraum(x.f), t = []; for (let d = z.von; d <= z.bis; d = plusTage(d, 1)) if (d >= x.heute || z.bis < x.heute) t.push(d); return t; };
+const wort = (x) => (mehrere(x) ? zeitraum(x.f).wort : tagWort(tagDer(x)));
 /** Derselbe Fahrer, derselbe Tag, dieselbe Baustelle, dieselbe Abfahrt : une seule Fahrt, même si elle est dans les deux registres (MA-2 : 6 pour 3). Une heure vide d'un côté : la même. */
 const wer = (f) => txt(f.fahrerId) || txt(f.fahrerName).toLowerCase(), ort = (f) => txt(f.baustelle || f.zielOrt).toLowerCase();
 const dieselbe = (a, b) => !!wer(a) && (wer(a) === wer(b) || (!!txt(a.fahrerName) && txt(a.fahrerName).toLowerCase() === txt(b.fahrerName).toLowerCase())) && ort(a) === ort(b) && (!txt(a.abfahrtZeit) || !txt(b.abfahrtZeit) || txt(a.abfahrtZeit) === txt(b.abfahrtZeit));
@@ -22,7 +23,7 @@ export const FAHRT = {
     leser(x) {
       const l = tageDer(x).flatMap((t) => fahrten(x, t)).filter((f) => istOrt(x, f.baustelle) && (istPerson(x, f.fahrerName, f.fahrerId) || liste(f.mitfahrer).some((m) => istPerson(x, m.name, m.maId)))).sort((a, b) => txt(a.datum).localeCompare(txt(b.datum)) || txt(a.abfahrtZeit).localeCompare(txt(b.abfahrtZeit)));
       if (!l.length) return satz(`${wort(x)}: Es ist keine Fahrt eingetragen${x.f.person ? ` für ${x.f.person}` : ""}.`, [], { ziel: FG });
-      const mehr = x.f.zeit.genannt === "woche";
+      const mehr = mehrere(x);
       if (x.f.person && l.length === 1) {   // « Wann muss X morgen los? », « Wer holt X ab? » : la phrase d'abord
         const f = l[0], selbst = istPerson(x, f.fahrerName, f.fahrerId), um = txt(f.abfahrtZeit) ? `um ${txt(f.abfahrtZeit)} Uhr` : "ohne eingetragene Uhrzeit";
         return satz(`${tagWort(f.datum)}: ${x.f.person} fährt ${um}${selbst ? "" : ` mit ${txt(f.fahrerName) || "einem offenen Fahrer"}`} nach ${txt(f.baustelle) || txt(f.zielOrt)}.`,

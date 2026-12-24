@@ -126,11 +126,25 @@ const RE = {
   gestern: /\b(gestern|hier|yesterday|dun|dunden|wczoraj|ieri)\b/,
   tage: /\b(\d{1,3})\s*(?:tag|tage|tagen|jours?|days?|gun|dni|zile)\b/,
 };
+/** Les jours de fête qui ne bougent pas, et les périodes de tous les jours : « an Weihnachten » était lu comme aujourd'hui. Mois, jour, nombre de jours. */
+const FEST = [
+  [/\b(heilig(?:er |en )?abend|weihnachtsabend|reveillon de noel|christmas eve|wigili\w*|noel arifesi|ajunul craciunului)\b/, 12, 24, 1],
+  [/\bzwischen den jahren\b/, 12, 27, 5],
+  [/\b(silvester|sylvester|saint sylvestre|st sylvestre|new year ?s eve|sylwest\w*|yilbasi gecesi|revelion)\b/, 12, 31, 1],
+  [/\b(neujahr|jour de l ?an|nouvel an|new year|nowy rok|nowym roku|yilbasi|anul nou)\b/, 1, 1, 1],
+  [/\b(weihnachten|weihnachtstage?n?|weihnachtsfeiertage?n?|noel|christmas|xmas|boze narodzenie|swieta|swietach|craciun)\b/, 12, 25, 2],
+  [/\b(tag der arbeit|erste[nr]? mai)\b/, 5, 1, 1],
+  [/\btag der (deutschen )?einheit\b/, 10, 3, 1],
+];
+/** Aussi des prénoms : « Arbeitet Noel morgen? ». */
+const FESTNAME = /^(noel|silvester|sylvester|craciun)$/;
+const WOCHENENDE = /\b(wochenende|week[- ]?end|hafta sonu|weekend\w*)\b/;
 /** Une phrase au passé (allemand) : son jour de la semaine est derrière nous. */
 const VORBEI = /\b(letzte[nrs]?|vergangene[nrs]?) (montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonnabend|sonntag)\b|\b(war|waren|hatte|hatten)\b|\b(hat|haben|ist|sind)\b.*\b(gearbeitet|gefahren|gefehlt|ausgefallen|gekommen|gewesen|abgesagt)\b/;
 const montagVon = (iso) => { const d = mittag(iso); return berlinTagPlus(iso, -((d.getDay() + 6) % 7)); };
 const wocheAus = (montag) => { const d = mittag(montag); return { montag, sonntag: berlinTagPlus(montag, 6), kw: isoWeek(d), jahr: isoJahr(d) }; };
 /** L'année non dite : celle qui met le jour le plus près d'aujourd'hui ; la réponse écrit toujours la date entière. */
+const dmj = (iso) => iso.split("-").reverse().join(".");
 function naheJahr(monat, tag, heute) {
   const j = +heute.slice(0, 4), z = (x) => String(x).padStart(2, "0");
   return [j - 1, j, j + 1].map((y) => `${y}-${z(monat)}-${z(tag)}`).sort((a, b) => Math.abs(mittag(a) - mittag(heute)) - Math.abs(mittag(b) - mittag(heute)))[0];
@@ -156,7 +170,12 @@ export function zeitLesen(text, jetzt) {
   else if (RE.letzte.test(n)) { z.woche = wocheAus(berlinTagPlus(z.woche.montag, -7)); z.genannt = "woche"; }
   else if (kw != null) { z.woche = wocheAus(kwMontag(kw, jahr ? +jahr : null, heute)); z.genannt = "woche"; }
   else if (RE.diese.test(n)) z.genannt = "woche";
-  if (d) setzeTag(d.jahr ? `${d.jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : naheJahr(d.monat, d.tag, heute));
+  const fest = d ? null : FEST.find(([re]) => re.test(n.replace(/['’]/g, " "))), setzeSpanne = (von, tage, wort) => { const bis = berlinTagPlus(von, tage - 1); setzeTag(von); z.tag = null; z.genannt = "spanne"; z.spanne = { von, bis, wort: `${wort} (${dmj(von)} ${tage === 2 ? "und" : "bis"} ${dmj(bis)})` }; };
+  if (fest) { const von = naheJahr(fest[1], fest[2], heute); if (fest[3] === 1) setzeTag(von); else setzeSpanne(von, fest[3], fest[3] === 2 ? "Weihnachten" : "Zwischen den Jahren"); }
+  else if (!d && WOCHENENDE.test(n) && !Number.isInteger(g.wochentag)) {
+    let sa = berlinTagPlus(z.woche.montag, 5); if (z.genannt !== "woche") { if (/\b(nachste[ns]?|kommende[ns]?|prochain|next)\b/.test(n)) sa = berlinTagPlus(sa, 7); else if (/\b(letzte[ns]?|vergangene[ns]?|dernier|last)\b/.test(n) || (VORBEI.test(n) && sa > heute)) sa = berlinTagPlus(sa, -7); }
+    setzeSpanne(sa, 2, "Wochenende");
+  } else if (d) setzeTag(d.jahr ? `${d.jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}` : naheJahr(d.monat, d.tag, heute));
   else if (RE.gestern.test(n)) setzeTag(berlinTagPlus(heute, -1));
   else if (relativesDatum(text, jetzt)) setzeTag(relativesDatum(text, jetzt));
   else if (Number.isInteger(g.wochentag)) {
@@ -194,7 +213,7 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
   if (!wort && !marke && (istAuftrag(text) || waereWenn(text))) return null;
   // « Hat Jan … » : à la place d'un nom, « Jan » n'est pas janvier. Les noms de la maison dits en entier non plus (« Jan Probe »).
   const nn = new Set(namen || []); const voll = nameFinden(alleWorte, woerter.personen, { teil: false }); if (voll) voll.worte.forEach((w) => nn.add(w));
-  const zeit = zeitLesen(nn.size ? String(text).replace(/[\p{L}]+/gu, (m) => (nn.has(flach(m)) && monatVon(flach(m)) ? " " : m)) : text, jetzt);
+  const zeit = zeitLesen(nn.size ? String(text).replace(/[\p{L}]+/gu, (m) => (nn.has(flach(m)) && (monatVon(flach(m)) || FESTNAME.test(flach(m))) ? " " : m)) : text, jetzt);
   const f = { zeit, person: null, baustelle: null, kunde: null, fahrzeug: null, artikel: null, haus: null, auftrag: null, offen: null, verstanden: [], text: String(text) };
   const nr = /\ba[- ]?(\d{3,6})\b/i.exec(String(text)); if (nr) { f.auftrag = `A-${nr[1]}`; f.verstanden.push({ feld: "auftrag", wert: f.auftrag, text: nr[0] }); }
   let rest = [...alleWorte]; const weg = new Set(); let idee;
@@ -241,6 +260,6 @@ export function erkennen(roh, { woerter = {}, jetzt = null, ma = false, vorher =
     const da = ideen(alleWorte), art = KOSTENART.find(([k]) => da.has(k));
     f.kostenart = art ? art[1] : (f.suite && vorher.kostenart) || null; if (art) f.verstanden.push({ feld: "kostenart", wert: art[1], text: alleWorte.find((w) => ideen([w]).has(art[0])) || art[1] });
   }
-  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || w.monat, text: ma && HEUTE_UND_MORGEN.test(flach(text)) ? "heute und morgen" : w.genannt === "tag" ? w.tag : w.genannt === "woche" ? `KW ${w.woche.kw}` : `${MONATE[+w.monat.slice(5, 7) - 1]} ${w.monat.slice(0, 4)}` }); }
+  if (f.zeit.genannt && !f.suite) { const w = f.zeit; f.verstanden.push({ feld: "zeit", wert: w.tag || (w.spanne && w.spanne.von) || w.monat, text: ma && HEUTE_UND_MORGEN.test(flach(text)) ? "heute und morgen" : w.genannt === "tag" ? w.tag : w.genannt === "spanne" ? w.spanne.wort : w.genannt === "woche" ? `KW ${w.woche.kw}` : `${MONATE[+w.monat.slice(5, 7) - 1]} ${w.monat.slice(0, 4)}` }); }
   return { id: idee.id, ...f };
 }

@@ -32,7 +32,7 @@
 //     comme pour un geste à la main ; si elle échoue, la porte le DIT
 //     (`glocke: false`), elle ne l'avale pas.
 // ============================================================
-import { clean } from "../format.js";
+import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
 import { dayDate, isoDay, berlinTag, monthKey, monthLabel } from "../dates.js"; import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 import { funktionsCode } from "../funktionen.js";
 import { niemandVorOrt } from "../woche.js";
@@ -252,7 +252,7 @@ export function planSchreibenTuer(h = {}) {
     //  SIM5 X04 — un jour d'un mois centralement clos ne reçoit personne : la
     //  même autorité que le Wochenplan, et son mot (App.jsx:7634).
     const zuM = await ersterGesperrterMonat([monthKey(r.datum)], h.istGeschlossen);
-    if (zuM) wirf(R("monat_geschlossen", `${monthLabel(zuM)} — Monat abgeschlossen: keine Änderung mehr möglich.`));
+    if (zuM) wirf(R("monat_geschlossen", monatSatz(`${monthLabel(zuM)} — Monat abgeschlossen: keine Änderung mehr möglich.`)));
 
     //  L'écriture : par `updateWeek`, et rien que la cellule jugée. Le
     //  mutateur revérifie que la ligne est toujours libre (le plan a pu

@@ -38,7 +38,7 @@ export const zaehlen = (l, von) => { const m = new Map(); for (const x of l) { c
 
 /** La période de la question : le jour dit, sinon la semaine ou le mois dit, sinon `sonst` (« tag », « woche », « monat »). */
 export function zeitraum(f, sonst = "woche") {
-  const z = f.zeit, art = z.genannt || sonst;
+  const z = f.zeit, art = z.genannt || sonst; if (art === "spanne") return { art, ...z.spanne };
   if (art === "tag") { const t = z.tag || z.heute; return { art, von: t, bis: t, wort: tagWort(t) }; }
   if (art === "monat") { const [j, m] = z.monat.split("-").map(Number), n = new Date(j, m, 0, 12).getDate(); return { art, von: `${z.monat}-01`, bis: `${z.monat}-${n}`, wort: monatWort(z.monat) }; }
   return { art: "woche", von: z.woche.montag, bis: z.woche.sonntag, wort: wocheWort(z.woche) };

@@ -12,9 +12,10 @@ import { funktionsLabel } from "../funktionen.js";
 import { gleicherName } from "../format.js";
 import { nameFinden, teile, zeitLesen } from "./wissen/fragen/erkennen.js";
 
-const FUER = /\bf(?:ü|u|ue)r\s+(.+?)\s+(?:einspringen|einspringt|springen|springt|aushelfen|arbeiten|übernehmen)\b|\bspringt\b.*?\bf(?:ü|u|ue)r\s+(.+?)\s+ein\b|\bersatz\s+f(?:ü|u|ue)r\s+(.+?)[?!.\s]*$/i;
+const FUER = /\bf(?:ü|u|ue)r\s+(.+?)\s+(?:einspringen|einspringt|springen|springt|aushelfen|arbeiten|übernehmen)\b|\bspringt\b.*?\bf(?:ü|u|ue)r\s+(.+?)\s+ein\b|\bersatz\s+f(?:ü|u|ue)r\s+(.+?)[?!.\s]*$|\bkann\s+(.+?)\s+(?:ersetzen|vertreten)\b/i;
 const WENN = /^(was (?:passiert|geschieht|ist|wäre),? wenn )(.+?)( (?:ausfällt|fehlt|krank wird|krank ist|nicht kommt)[?!.\s]*)$/i;
 const ANREDE = new Set(["der", "die", "den", "das", "herr", "herrn", "frau", "kollege", "kollegen", "kollegin"]);
+const TAG = new Set(["heute", "morgen", "ubermorgen"]);   // le jour se lit à part (zeitLesen)
 const tt = (iso) => iso.split("-").reverse().join(".");
 
 /** @param weeks les semaines du plan, lues ; @param personen les noms de la maison. La phrase telle quelle si elle ne nomme pas une personne seule. */
@@ -22,7 +23,7 @@ export function einspringenFuer(text, { weeks = null, personen = [], jetzt = nul
   const wenn = WENN.exec(String(text || ""));   // « wenn Falk ausfällt » : le nom entier, sinon un autre calcul répond, sur une autre période
   if (wenn) { const w = teile(wenn[2]).filter((x) => !ANREDE.has(x)), p = nameFinden(w, personen); return p && p.wert && w.every((x) => p.worte.includes(x)) ? `${wenn[1]}${p.wert}${wenn[3]}` : text; }
   const m = FUER.exec(String(text || "")); if (!m || !Array.isArray(weeks)) return text;
-  const worte = teile(m[1] || m[2] || m[3]).filter((w) => !ANREDE.has(w)), p = nameFinden(worte, personen); if (!p || !p.wert || !worte.every((w) => p.worte.includes(w))) return text;   // « für Bahnhof Muster » nennt einen Ort, nicht Max Muster
+  const worte = teile(m[1] || m[2] || m[3] || m[4]).filter((w) => !ANREDE.has(w) && !TAG.has(w)), p = nameFinden(worte, personen); if (!p || !p.wert || !worte.every((w) => p.worte.includes(w))) return text;   // « für Bahnhof Muster » nennt einen Ort, nicht Max Muster
   const z = zeitLesen(text, jetzt), alle = `Was passiert, wenn ${p.wert} ausfällt?`; if (z.genannt !== "tag") return alle;
   const l = weeks.flatMap((w) => weekEinsaetze(w).filter((e) => e && geplanteSchicht(e) && gleicherName(e.name, p.wert) && isoDay(dayDate(w.monday, e.tag)) === z.tag));
   if (!l.length) return `Hat ${p.wert} am ${tt(z.tag)} Schicht?`;
