@@ -89,6 +89,7 @@ describe("clé planung:zutun_vorbei_1223", () => {
     F._readFromFuerBank({ [ZUTUN_VORBEI]: "aus" }); expect(zuTunVorbeiAn()).toBe(false);
     F._readFromFuerBank({ [ZUTUN_VORBEI]: "an" }); expect(zuTunVorbeiAn()).toBe(true);
     expect(fs.existsSync("docs/schalter/planung-zutun-vorbei-1223.md")).toBe(true);
+    expect(fs.readFileSync("src/modules/einsatzsteuerung/components/PlanungsPanel.jsx", "utf8")).toContain('<details open className="pa2-vorbei"');   // Chef, 24.12. : chaque jour se voit, comme avant
   });
 });
 
