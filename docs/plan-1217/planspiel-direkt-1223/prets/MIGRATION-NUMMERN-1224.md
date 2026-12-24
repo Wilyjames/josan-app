@@ -152,4 +152,4 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 
 **Prochain libre : 20261224008600**
 
-**Donnés par COORD, 18:01** : 008400 JUMEAU-1 · 008500 SRV2 (textes Wily) · 008600, 008700 ZWILLING-SMART-4 · 008800, 008900 ZWILLING-SMART-3 · 009000 Z4 (Lexoffice jamais automatique) · 009100 Z1 · 009200, 009300 Z2 (somme du Lohn pour la Statistik) · 009400, 009500 MA-1. **Prochain libre : 20261224009600**
+**Donnés par COORD, 18:01** : 008400 K7 (alarme carburant) · 009600 JUMEAU-1 · 008500 SRV2 (textes Wily) · 008600, 008700 ZWILLING-SMART-4 · 008800, 008900 ZWILLING-SMART-3 · 009000 Z4 (Lexoffice jamais automatique) · 009100 Z1 · 009200, 009300 Z2 (somme du Lohn pour la Statistik) · 009400, 009500 MA-1. **Prochain libre : 20261224009700**
