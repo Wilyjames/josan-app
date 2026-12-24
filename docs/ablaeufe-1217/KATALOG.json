@@ -25624,26 +25624,26 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Der Prüfassistent-Schirm des Lohn-Monats wird geöffnet; erst dann werden die Anomalien berechnet und gemeldet.",
-    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+    "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
    },
    "schritte": [
     {
      "geste": "lohn.anomalienErkennen",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "beleg": "src/modules/lohn/pruefassistent.js:200"
     },
     {
      "geste": "lohn.beifahrerKopf",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:108",
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:109",
      "beleg": "src/modules/lohn/pruefassistent.js:590"
     },
     {
      "geste": "lohn.pruefungMelden",
      "profil": "lohn",
-     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:136",
-     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:108"
+     "ecran": "src/modules/lohn/components/PruefassistentPanel.jsx:137",
+     "beleg": "src/modules/lohn/components/PruefassistentPanel.jsx:109"
     }
    ],
    "endSignal": {
@@ -25967,19 +25967,19 @@
    "ereignis": {
     "art": "eingabe",
     "was": "Manueller Lauf (kein Aufrufer außerhalb der Tests gefunden).",
-    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:61"
+    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:62"
    },
    "schritte": [
     {
      "geste": "lohn.vertragVerlaufNachtragen",
      "profil": "lohn",
      "ecran": null,
-     "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:71"
+     "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:72"
     }
    ],
    "endSignal": {
     "was": "Verlauf vertragsverlauf_nachgetragen",
-    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:75"
+    "beleg": "src/modules/lohn/vertragVerlaufNachtrag.js:76"
    },
    "weiter": [],
    "suite_hors": [],

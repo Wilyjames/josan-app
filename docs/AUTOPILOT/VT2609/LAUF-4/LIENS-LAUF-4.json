@@ -1,6 +1,6 @@
 {
   "format": "liens-lauf-4/2",
-  "erzeugtAm": "2026-12-24T07:12:14.842Z",
+  "erzeugtAm": "2026-12-24T07:43:50.650Z",
   "quellen": {
    "konzept": "docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-4-2026-10-11.md §3 bis, point 1 ; Wortlaut 539 à 546",
    "relevé": "scripts/v10/lauf4/liens.mjs",
@@ -130371,7 +130371,7 @@
     {"modul":"lohn","fonction":"_roh.aufheben","datei":"src/modules/lohn/sonderfall.js","zeile":123,"profile":["master","gf","teamleiter","einsatzleiter","lohn","verwaltung","material","fuhrpark","kraftstoff","unterkunft","fahrgemeinschaft","statistiker","lnb","projektmanager","qm"],"weg":"aufruf","via":["src/lib/lohnsaetze.js#stammdatenLesen"]},
     {"modul":"lohn","fonction":"stammdatenRueckpruefen","datei":"src/modules/lohn/stammdatenRueckleser.js","zeile":14,"profile":[],"weg":"aufruf","via":["src/modules/lohn/mindestGrund.js#mindestStammdatenLesen"]},
     {"modul":"lohn","fonction":"geprueftSchreiben","datei":"src/modules/lohn/stammdatenRueckleser.js","zeile":30,"profile":[],"weg":"aufruf","via":["src/modules/lohn/mindestGrund.js#mindestStammdatenLesen","src/modules/lohn/stammdatenRueckleser.js#stammdatenRueckpruefen"]},
-    {"modul":"lohn","fonction":"vertragVerlaufNachtragen","datei":"src/modules/lohn/vertragVerlaufNachtrag.js","zeile":61,"profile":[],"weg":"aufruf","via":["src/lib/lohnsaetze.js#stammdatenLesen"]},
+    {"modul":"lohn","fonction":"vertragVerlaufNachtragen","datei":"src/modules/lohn/vertragVerlaufNachtrag.js","zeile":62,"profile":[],"weg":"aufruf","via":["src/lib/lohnsaetze.js#stammdatenLesen"]},
     {"modul":"ma-design","ecran":"MaHeute","datei":"src/modules/ma-design/MaHeute.jsx","zeile":435,"profile":[],"weg":"props","via":["src/modules/chat/repository.js#autorNamen","chatRepository.nachrichten","src/modules/ma-design/neuInTeamDaten.js#useNeuInTeamDaten","MaHeute#neuInTeam"]},
     {"modul":"ma-design","ecran":"MaHeuteMitTeam","datei":"src/modules/ma-design/MaHeuteTor.jsx","zeile":33,"profile":[],"weg":"aufruf","via":["src/modules/chat/repository.js#autorNamen","chatRepository.nachrichten","src/modules/ma-design/neuInTeamDaten.js#useNeuInTeamDaten"]},
     {"modul":"ma-design","fonction":"useNeuInTeamDaten","datei":"src/modules/ma-design/neuInTeamDaten.js","zeile":21,"profile":[],"weg":"aufruf","via":["src/modules/chat/repository.js#autorNamen","chatRepository.nachrichten"]},
@@ -131382,7 +131382,7 @@
     {"modul":"lohn","fonction":"_roh.umhaengen","datei":"src/modules/lohn/sonderfallNamen.js","zeile":77,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"lohn","fonction":"_roh.entscheiden","datei":"src/modules/lohn/urlaubKuerzungRepository.js","zeile":42,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"lohn","fonction":"_roh.zuruecknehmen","datei":"src/modules/lohn/urlaubKuerzungRepository.js","zeile":65,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
-    {"modul":"lohn","fonction":"vertragVerlaufNachtragen","datei":"src/modules/lohn/vertragVerlaufNachtrag.js","zeile":61,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
+    {"modul":"lohn","fonction":"vertragVerlaufNachtragen","datei":"src/modules/lohn/vertragVerlaufNachtrag.js","zeile":62,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"ma-profil","ecran":"ProfilMaquette","datei":"src/modules/ma-profil/ProfilMaquette.jsx","zeile":223,"profile":["master","gf","teamleiter","lnb","qm"],"weg":"aufruf","via":["src/modules/notifications/push.js#inhaberLesen","src/modules/notifications/push.js#pushAbgleich","src/modules/notifications/push.js#getPushStatus"]},
     {"modul":"ma-profil","fonction":"profilWarten","datei":"src/modules/ma-profil/profilWarten.js","zeile":12,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet"]},
     {"modul":"ma-profil","fonction":"profilFotoSetzen","datei":"src/modules/ma-profil/profilWarten.js","zeile":20,"profile":[],"weg":"aufruf","via":["src/lib/outboxIdb.js#outboxIdbAn","src/lib/storage.js#sSet","src/modules/ma-profil/profilWarten.js#profilWarten"],"als":"profilWarten.sendenOderWarten"},

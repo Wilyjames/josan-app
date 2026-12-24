@@ -336,7 +336,7 @@
     [
      1,
      50,
-     "Nur-Lese-Hinweis im Lohn-Monat: Krank ab der 7. Woche (krankAbSiebterWoche, keine automatische Kuerzung) und anteilige Urlaubskuerzung wegen unbezahlter Abwesenheit; unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung zum Vorschlag (UrlaubKuerzungEntscheidung) nur fuer den entscheidenden Profil (darfKuerzungEntscheiden). Heute Stufe 1/2 (informieren/vorschlagen), nie automatisch."
+     "Nur-Lese-Hinweis im Lohn-Monat: Krank ab der 7. Woche (krankAbSiebterWoche, keine automatische Kuerzung) und anteilige Urlaubskuerzung wegen unbezahlter Abwesenheit; unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung zum Vorschlag (UrlaubKuerzungEntscheidung) nur fuer den entscheidenden Profil (darfKuerzungEntscheiden). Heute Stufe 1/2 (informieren/vorschlagen), nie automatisch. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

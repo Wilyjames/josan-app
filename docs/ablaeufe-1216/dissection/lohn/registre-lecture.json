@@ -553,17 +553,17 @@
     [
      1,
      35,
-     "Kopfkommentar QCM B5 (Krank ab 7. Woche Warnung ohne Kürzung, Urlaubskürzung anteilig bei unbezahlter Abwesenheit); Importe; Schalter lohn:urlaub_kuerzung_ausblenden mit Leser; mitKrankKetteSd, Schalter lohn:krank_kette_feiertag_1117 und krankKetteFrei (Feiertage schneiden Kette nicht); Hilfen tagMs/isoVon/R2."
+     "Kopfkommentar QCM B5 (Krank ab 7. Woche Warnung ohne Kürzung, Urlaubskürzung anteilig bei unbezahlter Abwesenheit); Importe; Schalter lohn:urlaub_kuerzung_ausblenden mit Leser; mitKrankKetteSd, Schalter lohn:krank_kette_feiertag_1117 und krankKetteFrei (Feiertage schneiden Kette nicht); Hilfen tagMs/isoVon/R2. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      36,
      78,
-     "schliesstAn (Wochenende/Feiertag verbindet), krankKetten je Person, krankAbSiebterWoche: liefert Personen, deren durchgehende Krankheit im Monat die 7. Woche (>42 Tage) erreicht; reine Erkennung (Ereignis Fristablauf EFZG), nur Hinweis an die Paie, keine Kürzung, kein Schreiben."
+     "schliesstAn (Wochenende/Feiertag verbindet), krankKetten je Person, krankAbSiebterWoche: liefert Personen, deren durchgehende Krankheit im Monat die 7. Woche (>42 Tage) erreicht; reine Erkennung (Ereignis Fristablauf EFZG), nur Hinweis an die Paie, keine Kürzung, kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      79,
      101,
-     "werktage, urlaubKuerzungUnbezahlt: anteilige Kürzung des Jahresanspruchs nach Werktagen unbezahlter Abwesenheit, auf Hundertstel gerundet; nur Anzeige, nie ins Konto geschrieben; Regler ohne Wirkung auf Autonomie."
+     "werktage, urlaubKuerzungUnbezahlt: anteilige Kürzung des Jahresanspruchs nach Werktagen unbezahlter Abwesenheit, auf Hundertstel gerundet; nur Anzeige, nie ins Konto geschrieben; Regler ohne Wirkung auf Autonomie. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1168,7 +1168,7 @@
     [
      1,
      50,
-     "Nur-Lese-Hinweis im Lohn-Monat: Krank ab der 7. Woche (krankAbSiebterWoche, keine automatische Kuerzung) und anteilige Urlaubskuerzung wegen unbezahlter Abwesenheit; unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung zum Vorschlag (UrlaubKuerzungEntscheidung) nur fuer den entscheidenden Profil (darfKuerzungEntscheiden). Heute Stufe 1/2 (informieren/vorschlagen), nie automatisch."
+     "Nur-Lese-Hinweis im Lohn-Monat: Krank ab der 7. Woche (krankAbSiebterWoche, keine automatische Kuerzung) und anteilige Urlaubskuerzung wegen unbezahlter Abwesenheit; unter lohn:urlaub_kuerzung_entscheidung wird die Kuerzung zum Vorschlag (UrlaubKuerzungEntscheidung) nur fuer den entscheidenden Profil (darfKuerzungEntscheiden). Heute Stufe 1/2 (informieren/vorschlagen), nie automatisch. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -1973,22 +1973,22 @@
    ]
   },
   "src/modules/lohn/components/PruefassistentPanel.jsx": {
-   "lignes": 386,
+   "lignes": 387,
    "tranches": [
     [
      1,
-     131,
-     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     132,
+     "Prüfassistent: lohnZeilenAus (Vorschüsse, Kraftstoff, statusMap), lohnAnomalien mit heute, lohnSimulation, vormonatVergleich, lohnBlocker (schwere + ohne Satz), pruefPunkte; useLohnPruefMelden(punkte, monat) (Z.101) meldet unter zwilling:lohn_pruefung_1213 nur Ursachen-Typ und Rollen als Sinn lohn_pruefung an die Zwillings-Warteschlange = einziges Zwillings-Signal dieses Lots (Stufe 1 Informieren). beifahrerKopf mit Abschluss-Stand, pruefGedaechtnis aus Vormonaten. Kein Schreiben. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     132,
-     237,
+     133,
+     238,
      "Kopf: geschlossen / abschlussbereit / n schwere Punkte; Satz des Assistenten (nicht abschließbar → nur erzwungen Trotzdem schließen); Kacheln Brutto, Stunden, Null-Euro-Schicht, Vorschüsse/Kraftstoff offen, Auszahlung, Vormonat, Ausfall; Hinweise Konstat offen/unbestätigt/zwei Richter; Gruppen nach Ursache mit Zuständig-Rollen und Sprung onZiel. Nur Anzeige, nichts wird automatisch geändert (Z.148). · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     238,
-     386,
-     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici."
+     239,
+     387,
+     "Nach Person: Null-Euro-Schichten zuerst mit Sprung zu Stundenlöhne, Anomalien je Person mit Sprung, Erklärung des Betrags (Durchschnittssatz), Gedächtnis wiederholter Punkte (3 Monate), gemischte Monate Büro/Baustelle. Nur Lesen, kein Schreiben; Abschluss bleibt Klick des Lohns. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -2928,7 +2928,7 @@
     [
      57,
      186,
-     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "lohnZeilenAus: reiner Adapter vom Lohnergebnis zur §8.2-Zeile; filtert Vorschüsse nach Name/maId und (unter lohn:pruef_vorschuss_faellig) nach Fälligkeit (Z.83), Kraftstoffabzüge null=ungelesen (Z.95-98), Schichten mit Berliner Tag, durchgefuehrt/bestaetigt, abwesendTage aus katTage (Z.151-155), vertragStunden unter Schalter (Z.159), vorschussOffen über vorschussRest (Z.167), vertragFehlt; schreibt nichts, kein Ereignis, Lesestufe 1. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
      187,
@@ -3318,16 +3318,16 @@
    ]
   },
   "src/modules/lohn/vertragVerlaufNachtrag.js": {
-   "lignes": 78,
+   "lignes": 79,
    "tranches": [
     [
      1,
-     54,
-     "Rekonstruktion des Vertragsverlaufs aus Journaleinträgen vertragsart_geaendert: vertragVerlaufAusJournal spielt je Fiche die Ereignisse über vertragWechsel nach, nur kohärente Ketten gehen in den plan, sonst konflikte – rein."
+     55,
+     "Rekonstruktion des Vertragsverlaufs aus Journaleinträgen vertragsart_geaendert: vertragVerlaufAusJournal spielt je Fiche die Ereignisse über vertragWechsel nach, nur kohärente Ketten gehen in den plan, sonst konflikte – rein. · Lignes réancrées le 23.12 (diff depuis 01479186572) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     55,
-     78,
+     56,
+     79,
      "vertragVerlaufAnwenden (rein) und vertragVerlaufNachtragen: ohne anwenden nur Plan; mit anwenden nur unter Schalter lohn:vertrag_verlauf_nachtrag (Z.64), Recht stammGruppeDarf('lohn'), Schreibung app:stammdaten über stammdatenSchreiben in sSeriell (Z.71), Verlauf vertragsverlauf_nachgetragen; manueller Einmal-Lauf, kein Ereignis-Auslöser."
     ]
    ]
