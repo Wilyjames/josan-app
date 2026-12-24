@@ -95,3 +95,7 @@ Prendre le prochain numéro libre, écrire sa ligne, pousser. Un numéro donné 
 | 20261224006800 | eskalation_profilname_1224 (la cloche « Aufgabe eskaliert » nomme le profil, plus son code) | JUMEAU-2 |
 
 **Prochain libre : 20261224006900**
+
+| 20261224006900 | oeffnung_buendel_zeilen_1224 (`oeffnung_buendel_lesen` : le paquet d'ouverture livre les lignes, chaque clé une fois) | Z1 |
+
+**Prochain libre : 20261224007000**
