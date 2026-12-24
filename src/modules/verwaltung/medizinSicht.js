@@ -28,7 +28,7 @@
 // ============================================================
 import { hatRecht } from "../../lib/rechte.js";
 import { istMedizinisch, DOKUMENT_KATEGORIEN } from "./logic.js";
-import { MEDIZIN_MASKE_TEXT } from "./medizinmaske.js"; import { merkeOriginal } from "./medizinOriginal.js";   // AV-08
+import { MEDIZIN_MASKE_TEXT } from "./medizinmaske.js"; import { merkeOriginal } from "./medizinOriginal.js"; import { istPflichtAusnahmeTyp } from "./pflichtAusnahme.js";   // AV-08
 import { schalterAn } from "../../lib/schalterKarte.js";   // VW-04 (train 41) : lecteur pur de la carte read_from
 
 //  14.11.2026 · TRAIN 41 · VW-04 (M2.a2-droits ; couvre B14 du 42, décision M4 17:32Z) — repris de feat/qcm-pa1 @9642d99804 (K09.15b) SOUS INTERRUPTEUR :
@@ -56,7 +56,7 @@ export function typenMaskiert(typen) {
   let aus = CACHE.get(typen);
   if (!aus) {
     aus = typen.map((t) => (t && sensibel(t.kategorie)
-      ? merkeOriginal({ ...t, name: MEDIZIN_MASKE_TEXT, maskiert: true }, t) : t));
+      ? merkeOriginal({ ...t, name: MEDIZIN_MASKE_TEXT, maskiert: true, ...(istPflichtAusnahmeTyp(t) ? { pflichtAusnahme: true } : {}) }, t) : t));
     CACHE.set(typen, aus);
   }
   return aus;

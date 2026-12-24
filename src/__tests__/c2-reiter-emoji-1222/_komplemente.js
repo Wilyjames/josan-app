@@ -154,8 +154,12 @@ const ohneMenueZeile = (t, pfad) => {
 // M2 · 23.12.2026 (C4-ABNAHME-3) — DEUX compléments de App.jsx : le radar « nicht planbar » se recompte quand la réponse médicale du
 // serveur arrive (avant, il gardait « tout le monde »). Les deux, chacun UNE fois, ou aucun ; sinon lève.
 export const MEDIZIN_APP = Object.freeze([
-  [" import { medizinStand } from \"../modules/verwaltung/medizinUrteil.js\";", ""],
+  [" import { medizinStand, sichereGruende } from \"../modules/verwaltung/medizinUrteil.js\";", ""],
   ["data.weeks,props.qualis,medizinStand()],{wer:drole});", "data.weeks,props.qualis],{wer:drole});"],
+  // 24.12.2026 (COORD4) : « pas de réponse » n'est pas un conflit du Wochenplan
+  ["},[openBi,week,planKontext,medizinStand()]);", "},[openBi,week,planKontext]);"],
+  ["return u.erlaubt?null:sperrText(sichereGruende(u.gruende),tt,dateLabel)||null;})(),", "return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);})(),"],
+  ["return u.erlaubt?null:sperrText(sichereGruende(u.gruende),tt,dateLabel)||null;}}", "return u.erlaubt?null:sperrText(u.gruende,tt,dateLabel);}}"],
 ].map((p) => Object.freeze(p)));
 const ohneMedizin = (t, pfad) => {
   const n = MEDIZIN_APP.map(([neu]) => t.split(neu).length - 1);
