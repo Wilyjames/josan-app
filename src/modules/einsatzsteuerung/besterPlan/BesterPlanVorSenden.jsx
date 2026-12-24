@@ -11,23 +11,40 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
+import LinienIcon from "../../gemeinsam/LinienIcon.jsx";
 import { imLeerlauf } from "../../../lib/imLeerlauf.js";
 import { montagVon } from "../../zwillingRegler/verhalten/planZwilling.js";
 import { besterPlanVorSendenAn } from "./schalter.js";
 import { besterPlanSicht, gesteAus, namenAus, fahrzeugeAus } from "./sicht.js";
 
-const CSS = `.bpvs-liste{margin:0 0 8px;padding:10px 14px;border:1px solid var(--linie-weich);border-radius:12px;background:var(--flaeche);min-width:0}
-.bpvs-liste ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+// Habillage (MA-TELEFON, 24.12., « des écrans premium seulement ») : une carte de la maison ; on lit d'abord ce qui change, puis on accepte ; un seul bouton plein.
+const CSS = `.bpvs{margin:0 0 12px;padding:14px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh);min-width:0}
+.bpvs[data-art=bester]{display:flex;align-items:center;gap:8px;padding:10px 16px;box-shadow:none;font-size:var(--fs-sm)}
+.bpvs[data-art=bester] svg{flex:none;color:var(--akzent-tx)}
+.bpvs-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.bpvs-satz{flex:1 1 18rem;min-width:0;overflow-wrap:anywhere}
+.bpvs-art{display:block;font-size:var(--fs-xs);font-weight:700;color:var(--akzent-tx)}
+.bpvs-zahl{display:block;margin-top:2px;font-size:var(--fs-lg);font-weight:700;line-height:1.25}
+.bpvs-was{display:block;margin-top:2px;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted)}
+.bpvs-tun{display:flex;flex-wrap:wrap;gap:8px}
+.bpvs-tun button{min-height:40px;margin:0;justify-content:center;white-space:nowrap}
+.bpvs-liste{margin-top:12px;border-top:1px solid var(--linie-weich);min-width:0}
+.bpvs-liste ul{margin:0;padding:0;list-style:none;max-height:26rem;overflow-y:auto}
 .bpvs-liste li{min-width:0}
-.bpvs-liste label{display:flex;gap:8px;align-items:flex-start;min-height:28px;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
-.bpvs-liste input{flex:none;margin-top:3px;width:16px;height:16px}
-.bpvs-liste .bpvs-aus{color:var(--tx-muted);text-decoration:line-through}
-.bpvs-liste .bpvs-offen{display:block;color:var(--tx-muted);font-size:var(--fs-xs)}
-.bpvs-liste h4{margin:10px 0 4px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--tx-muted)}
-.bpvs-liste p{margin:0;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere}
-.bpvs .bpvs-satz{flex:1 1 16rem;min-width:0;overflow-wrap:anywhere;color:var(--tinte)}
-.bpvs .linkbtn{min-height:28px}
-@media (max-width:620px){.bpvs .linkbtn{min-height:44px;padding:0 10px}.bpvs-liste label{min-height:44px;align-items:center}.bpvs-liste input{width:20px;height:20px;margin-top:0}}`;
+.bpvs-liste li+li{border-top:1px solid var(--linie-weich)}
+.bpvs-liste label{display:flex;gap:12px;align-items:flex-start;min-height:44px;margin:0;padding:10px 0;font-size:var(--fs-sm);font-weight:400;line-height:1.4;color:var(--tinte);overflow-wrap:anywhere;cursor:pointer}
+.bpvs-liste label>input[type=checkbox]{flex:none;width:20px;height:20px;min-width:0;min-height:0;align-self:flex-start;margin:1px 0 0;accent-color:var(--akzent)}
+.bpvs-liste label>span{min-width:0}
+.bpvs-liste b{font-weight:650}
+.bpvs-liste small{display:block;font-size:var(--fs-sm);color:var(--tx-muted)}
+.bpvs-liste .bpvs-aus>span{opacity:.6;text-decoration:line-through}
+.bpvs-liste .bpvs-offen{color:var(--akzent-tx)}
+.bpvs-liste h4{margin:0;padding:12px 0 4px;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm);font-weight:700;color:var(--tinte)}
+.bpvs-liste .bpvs-tun{margin-top:14px}
+.bpvs-liste p{margin:0;padding:2px 0;font-size:var(--fs-sm);line-height:1.4;color:var(--tx-muted);overflow-wrap:anywhere}
+@media (max-width:620px){.bpvs{padding:14px}.bpvs-kopf{display:contents}.bpvs-satz{display:block}.bpvs-tun{margin-top:14px}.bpvs-tun button{flex:1 1 7rem;min-height:44px;padding-inline:8px}.bpvs-tun .btn-prim{flex-basis:100%}.bpvs-liste ul{max-height:none;overflow:visible}.bpvs-liste .bpvs-tun{position:sticky;bottom:calc(-1 * var(--sp-4));margin:12px -14px -14px;padding:10px 14px 14px;border-top:1px solid var(--linie-weich);border-radius:0 0 14px 14px;background:var(--flaeche)}}`;
+/** « 200 HELFER auf „Ort“, Fr 25.12.2026, 07:00–15:00 Uhr » : die Arbeit in der ersten Zeile, Tag und Uhrzeit in der zweiten. */
+const geteilt = (t) => { const m = /^(.*?“),\s*(.+)$/.exec(t); return m ? [m[1], m[2]] : [t, ""]; };
 
 /** Le lundi (JJJJ-MM-TT) du jour de Berlin. */
 export function montagHeute(jetzt = Date.now()) {
@@ -60,11 +77,12 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
   }, [dieseWoche, week, rechnen, jetzt]);
   const sicht = useMemo(() => (erg && erg.V ? besterPlanSicht(erg.V, { name: namenAus(erg.stand), fahrzeug: fahrzeugeAus(erg.stand), titelVon: erg.titelVon || ((o) => o.titel) }) : null), [erg]);
   if (!dieseWoche || !sicht) return null;
-  if (sicht.art === "bester") return (
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="bester" role="status">
-      <span className="fns bpvs-satz">✓ {tt(sicht.satz)}</span>
-    </div>);
-  const [kopf, ...rest] = sicht.satz.split(": ");
+  if (sicht.art === "bester") return (<>
+    <style>{CSS}</style>
+    <div className="bpvs no-print" data-anker="plan.bester-plan" data-art="bester" role="status">
+      <LinienIcon name="check" size={18} /><span>{tt(sicht.satz)}</span>
+    </div>
+  </>);
   const nehmen = async () => {
     const geste = gesteAus(erg.V, sicht, { aus, ruf: `bester-plan-${Date.now()}`, stand: new Date().toISOString().slice(0, 16) });
     if (!geste) { setAuf(true); toast(tt("Diesen Plan kann die App nicht selbst eintragen. Die Schritte stehen unter „Ansehen“."), "err"); return; }
@@ -75,22 +93,33 @@ export default function BesterPlanVorSenden({ week, darf, onSoSenden = null, toa
   };
   const um = (nr) => setAus((a) => { const n = new Set(a); if (n.has(nr)) n.delete(nr); else n.add(nr); return n; });
   const alleAus = sicht.schritte.length > 0 && sicht.schritte.every((s) => aus.has(s.nr));
+  const tun = <div className="bpvs-tun">
+    <button type="button" className="btn-prim" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={nehmen}>{tt("Übernehmen")}</button>
+    <button type="button" className="btn-ghost" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={() => setAuf(!auf)}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
+    {onSoSenden && <button type="button" className="btn-ghost" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
+  </div>;
   return (<>
     <style>{CSS}</style>
-    <div className="geld-banner no-print reihe bpvs" data-anker="plan.bester-plan" data-art="besser" role="status">
-      <span className="fns bpvs-satz"><b>💡 {tt(kopf)}:</b> {tt(rest.join(": "))}</span>
-      <button type="button" className="linkbtn" aria-expanded={auf} data-geste="bester-plan-ansehen" onClick={() => setAuf(!auf)}>{auf ? tt("Schließen") : tt("Ansehen")}</button>
-      <button type="button" className="linkbtn" data-geste="bester-plan-uebernehmen" disabled={alleAus} onClick={nehmen}>{tt("Übernehmen")}</button>
-      {onSoSenden && <button type="button" className="linkbtn" data-geste="bester-plan-so-senden" onClick={onSoSenden}>{tt("So senden")}</button>}
-    </div>
-    {auf && <div className="bpvs-liste no-print" data-anker="plan.bester-plan-schritte">
-      <ul>{sicht.schritte.map((s) => (
-        <li key={s.nr}><label className={aus.has(s.nr) ? "bpvs-aus" : undefined}>
-          <input type="checkbox" checked={!aus.has(s.nr)} onChange={() => um(s.nr)} />
-          <span>{s.fahrzeugId ? <><b>{s.fahrzeug || tt("Fahrzeug")}: </b>{tt(s.text)}{s.person ? <> · {tt("Fahrer")}: {s.person}</> : null}</> : <>{s.person ? <b>{s.person}: </b> : null}{tt(s.text)}</>}
-            {s.offen.length > 0 && <span className="bpvs-offen">{tt("Noch zu bestätigen")}: {s.offen.map((t) => tt(t)).join(" · ")}</span>}</span>
-        </label></li>))}</ul>
-      {sicht.fehlt.length > 0 && <><h4>{tt("Fehlt noch")}</h4>{sicht.fehlt.map((h, i) => <p key={i}>{tt(h.text)}</p>)}</>}
-    </div>}
+    <section className="bpvs no-print" data-anker="plan.bester-plan" data-art="besser" aria-label={tt("Besserer Plan möglich")}>
+      <div className="bpvs-kopf">
+        <div className="bpvs-satz" role="status">
+          <span className="bpvs-art">{tt("Besserer Plan möglich")}</span>
+          <span className="bpvs-zahl">{sicht.gerettet} {tt("mehr besetzt")}</span>
+          {sicht.titel ? <span className="bpvs-was">{tt(sicht.titel)}</span> : null}
+        </div>
+        {auf ? null : tun}
+      </div>
+      {auf && <div className="bpvs-liste" data-anker="plan.bester-plan-schritte">
+        <ul>{sicht.schritte.map((s) => { const [was, wann] = geteilt(tt(s.text)); return (
+          <li key={s.nr}><label className={aus.has(s.nr) ? "bpvs-aus" : undefined}>
+            <input type="checkbox" checked={!aus.has(s.nr)} onChange={() => um(s.nr)} />
+            <span>{s.fahrzeugId ? <b>{s.fahrzeug || tt("Fahrzeug")}: </b> : s.person ? <b>{s.person}: </b> : null}{was}
+              {wann || (s.fahrzeugId && s.person) ? <small>{[wann, s.fahrzeugId && s.person ? `${tt("Fahrer")}: ${s.person}` : ""].filter(Boolean).join(" · ")}</small> : null}
+              {s.offen.length > 0 && <small className="bpvs-offen">{tt("Noch zu bestätigen")}: {s.offen.map((t) => tt(t)).join(" · ")}</small>}</span>
+          </label></li>); })}</ul>
+        {sicht.fehlt.length > 0 && <><h4>{tt("Fehlt noch")}</h4>{sicht.fehlt.map((h, i) => <p key={i}>{tt(h.text)}</p>)}</>}
+        {tun}
+      </div>}
+    </section>
   </>);
 }
