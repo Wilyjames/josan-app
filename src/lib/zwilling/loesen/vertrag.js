@@ -86,8 +86,8 @@ export function dingRein(d) {
 }
 export const dingeRein = (l) => { const m = new Map(); for (const d of Array.isArray(l) ? l.slice(0, MAX_DINGE) : []) { const r = dingRein(d); if (r && !m.has(r.id)) m.set(r.id, r); } return [...m.values()]; };
 export const ids = (dinge) => (dinge || []).map((d) => d.id);
-/** Combien de personnes derrière ces choses (id d'abord, sinon le nom) ; 0 : on ne sait pas, le bouton compte alors les choses. */
-export const personenZahl = (dinge) => new Set((dinge || []).flatMap((d) => (d.leute && d.leute.length ? d.leute : d.namen || []))).size;
+/** Combien de personnes derrière ces choses (id d'abord, sinon le nom) ; 0 : on ne sait pas, le bouton compte alors les choses. UNE chose sans personne connue suffit : « 4 Personen » écrivait à 8 (appuyé le 25.12). */
+export const personenZahl = (dinge) => { const l = (dinge || []).map((d) => (d.leute && d.leute.length ? d.leute : d.namen || [])); return l.every((x) => x.length) ? new Set(l.flat()).size : 0; };
 export const viele = (n, ein, mehr) => `${n.toLocaleString("de-DE")} ${n === 1 ? ein : mehr}`;
 export const uhr = (d = new Date()) => d.toLocaleTimeString("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" });
 /** Rien n'est écrit, et chaque chose dit pourquoi. */

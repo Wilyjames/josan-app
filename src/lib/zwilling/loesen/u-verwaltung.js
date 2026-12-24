@@ -32,7 +32,8 @@ const ist = (...a) => (d) => { const x = verwDing(d); return !!x && a.includes(x
 const NACHWEIS = (d) => VORBOTE(d) || ist("dokument", "person", "schicht", "stueck", "alle")(d), EINZELN = (d) => VORBOTE(d) || ist("dokument", "stueck")(d), ANTRAG = ist("abwesenheit", "antrag");
 /** Eine Meldung über Anträge, ohne den Antrag selbst. */
 const MELDUNG = (d) => !ANTRAG(d) && !NACHWEIS(d) && (/abwesenheit_offen|tausch_offen|antrag_offen/u.test(d.id) || (/abwesenheit|urlaub|krankmeldung|schichttausch|tauschantrag/iu.test(txt(d.name)) && !/tank|kraftstoff/iu.test(txt(d.name))));
-const leute = (n, dinge) => personenZahl(dinge) || n, erst = (dinge) => txt(((dinge[0] || {}).namen || [])[0]);
+/** Die Person steht an der Zeile oder in ihrer Kennung ; fehlt sie bei einer einzigen, sagt der Knopf keine Personenzahl (0). */
+const leute = (n, dinge) => personenZahl(dinge.map((d) => (d.leute && d.leute.length ? d : (verwDing(d) || {}).person ? { leute: [verwDing(d).person] } : {}))), erst = (dinge) => txt(((dinge[0] || {}).namen || [])[0]);
 const AN = { recht: ["abwesenheit", "antraege"] };
 
 const antraege = (u) => [
@@ -48,8 +49,8 @@ const antraege = (u) => [
 /** Fehlende und ablaufende Papiere ; bei « Frist kommt erst » dieselben Knöpfe, bevor die Frist da ist. */
 const nachweise = (u) => { const VW = { ursache: u, recht: ["verwaltung"] }; return [
   { ...VW, id: `${u}-anfordern`, haupt: true, einzeln: true, passt: u === "nachweis" ? NACHWEIS : EINZELN, porte: VERW_TUER.ANFORDERN,
-    knopf: (n, dinge) => { const p = leute(n, dinge); return p === 1 ? (n === 1 && !erst(dinge) ? "Nachweis anfordern" : `${erst(dinge) || "1 Person"} den Nachweis anfordern`) : `${p} Personen den neuen Nachweis anfordern`; },
-    wirkung: (n, dinge) => (leute(n, dinge) === 1 ? "Die Person bekommt eine Nachricht aufs Telefon und lädt den neuen Nachweis in ihrer Personalakte hoch." : "Jede Person bekommt eine einzige Nachricht aufs Telefon, in der alle ihre fehlenden Nachweise stehen.") },
+    knopf: (n, dinge) => { const p = leute(n, dinge); return p === 0 ? (n === 1 ? "Nachweis anfordern" : `${n} Nachweise anfordern`) : p === 1 ? (n === 1 && !erst(dinge) ? "Nachweis anfordern" : `${erst(dinge) || "1 Person"} den Nachweis anfordern`) : `${p} Personen den neuen Nachweis anfordern`; },
+    wirkung: (n, dinge) => (leute(n, dinge) === 1 || (n === 1 && !leute(n, dinge)) ? "Die Person bekommt eine Nachricht aufs Telefon und lädt den neuen Nachweis in ihrer Personalakte hoch." : "Jede Person bekommt eine einzige Nachricht aufs Telefon, in der alle ihre fehlenden Nachweise stehen.") },
   { ...VW, id: `${u}-datum`, haupt: false, einzeln: true, nurEinzeln: true, passt: EINZELN, porte: VERW_TUER.DATUM, eingabe: { art: "tag", wort: "Neu gültig bis" }, knopf: () => "Neues Datum eintragen", wirkung: () => "Der neue Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft." },
   { ...VW, id: `${u}-stueck-datum`, haupt: false, einzeln: true, nurEinzeln: true, passt: ist("person"), porte: VERW_TUER.DATUM, eingabe: [{ id: "stueck", art: "wahl", wort: "Nachweis", quelle: VERW_TUER.STUECKE }, { id: "tag", art: "tag", wort: "Neu gültig bis" }], knopf: () => "Neues Datum eintragen", wirkung: () => "Der gewählte Nachweis ist mit diesem Datum eingetragen, noch ohne Datei und noch nicht geprüft.",
     args: (dinge, { eingabe = {} } = {}) => ({ dinge: dinge.map((d) => d.id), stueck: txt(eingabe && eingabe.stueck), eingabe: txt(eingabe && eingabe.tag) }) },

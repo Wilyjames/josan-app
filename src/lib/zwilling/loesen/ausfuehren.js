@@ -8,14 +8,9 @@ import { dingeRein, felder, ids, nichts, uhr } from "./vertrag.js";
 import { schreibRechteAktuell } from "../../roles.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
 
-let LADER = {}; try { LADER = import.meta.glob("./u-*-tueren.js"); } catch { /* sans Vite : tuerenSetzen */ }
 let TUEREN = null;
-/** Toutes les portes, chargées au premier appui. Un fichier cassé n'arrête pas les autres ; un échec de réseau n'est pas gardé. */
-async function tueren() {
-  if (TUEREN) return TUEREN; const aus = {}; let ganz = true;
-  await Promise.all(Object.entries(LADER).map(async ([k, f]) => { try { Object.assign(aus, (await f()).TUEREN || {}); } catch (e) { ganz = false; console.warn("[zwilling-loesen]", k, e && e.message); } }));
-  if (ganz) TUEREN = aus; return aus;
-}
+/** Toutes les portes, chargées au premier appui, en un seul morceau (tueren.js) ; un échec de réseau n'est pas gardé. */
+async function tueren() { if (TUEREN) return TUEREN; try { TUEREN = (await import("./tueren.js")).ALLE_TUEREN; return TUEREN; } catch (e) { console.warn("[zwilling-loesen]", e && e.message); return {}; } }
 /** Pour les bancs. */
 export const tuerenSetzen = (t) => { TUEREN = t; };
 
