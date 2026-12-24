@@ -74,6 +74,7 @@ function zuletzt(faden, welt) {
 }
 const ichBin = (p, kontext) => { const k = kontext && kontext.person; return !!k && ((p.maId && txt(k.maId) === p.maId) || klein(k.name) === klein(p.name)); };
 
+const GEZAEHLT = /\b(?:wie\s*oft|wie\s*viele?|wieviele?|wie\s*lange?|dies(?:es)?\s+jahr|letztes\s+jahr|insgesamt)\b/iu;   // « linus wie oft krank dies jahr » : eine Frage, keine Meldung (MA-1)
 const FRAGT = /\?\s*$|^(?:wer|wie|was|wann|wo|warum|welche\S*|gibt|hat|haben|ist|sind|kann|können|darf)\b/iu;
 const FEHLT_JETZT = /\b(?:krank|krankgemeldet|krankgeschrieben|fällt\b.*\baus|ausgefallen|kommt\b.*\b(?:heute |morgen )?nicht|nicht\s+gekommen|nicht\s+(?:da|aufgetaucht|erschienen))\b/iu;
 const SPRINGT = /\b(?:einspringen|ersetzen|vertreten|vertretung|ersatz|springt\b.*\bein)\b|\sübernehmen\b/iu;
@@ -154,7 +155,7 @@ function verspaetet(q, { welt, jetzt }) {
 }
 
 function fehlt(q, { welt, kontext, jetzt }) {
-  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q) || (SELBST.test(q) && traegtEin(kontext))) return null;
+  if (!FEHLT_JETZT.test(q) || FRAGT.test(q) || GEZAEHLT.test(q) || /^(?:bitte\s+)?melde\b/iu.test(q) || (SELBST.test(q) && traegtEin(kontext))) return null;
   const p = personenImSatz(q, maVon(welt)); if (p.mehrdeutig.length && !p.personen.length) return { f: vermehrt(p) };
   if (p.personen.length !== 1 || ichBin(p.personen[0], kontext)) return null;
   const x = p.personen[0], heute = berlinTag(jetzt), { iso } = tagIm(ohneNamen(q, [x]), jetzt), t = tagWort(iso, heute), E = schichtenAm(welt, x, iso), A = abwesendHeute(welt, x, iso);

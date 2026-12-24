@@ -15,7 +15,7 @@ const LANGE = [...GENAU].filter(([w, i]) => w.length >= 6 && !i.includes("fuell"
 
 const KENNZEICHEN = /(?:^|\s)[A-ZÄÖÜa-zäöü]{1,3}-[a-z]{1,2}[ -]?\d{1,4}\b/iu;
 /** Was im Satz auseinander steht : « läuft … aus », « kam … rein ». */
-const TRENNEN = [[/\bl(?:ä|ae|a)uf(?:t|en)\b(.{0,50}?)\s(?:aus|ab)(?=\s*(?:$|[?!.,]))/iu, "auslaufen$1"], [/\b(?:kam|kamen)\b(.{0,40}?)\s(?:rein|herein)(?=\s*(?:$|[?!.,]))/iu, "reinkam$1"], [/\b(?:zieht|ziehen)\b(.{0,40}?)\saus(?=\s*(?:$|[?!.,]))/iu, "auszug$1"], [/\bflatterband\b/giu, "Absperrband"], [/\bflex\b/giu, "Winkelschleifer"]];
+const TRENNEN = [[/\b(?:geht|gehts)\b(.{0,30}?)\slos(?=\s*(?:$|[?!.,]))/iu, "losgeht$1"], [/\bf(?:a|ä|ae)ng(?:t|en)\b(.{0,40}?)\san(?=\s*(?:$|[?!.,]))/iu, "anfangen$1"], [/\bl(?:ä|ae|a)uf(?:t|en)\b(.{0,50}?)\s(?:aus|ab)(?=\s*(?:$|[?!.,]))/iu, "auslaufen$1"], [/\b(?:kam|kamen)\b(.{0,40}?)\s(?:rein|herein)(?=\s*(?:$|[?!.,]))/iu, "reinkam$1"], [/\b(?:zieht|ziehen)\b(.{0,40}?)\saus(?=\s*(?:$|[?!.,]))/iu, "auszug$1"], [/\bflatterband\b/giu, "Absperrband"], [/\bflex\b/giu, "Winkelschleifer"]];
 const zusammen = (s) => TRENNEN.reduce((t, [re, neu]) => t.replace(re, neu), String(s));
 /** Die Ideen eines Satzes. `fremd` : Wörter, die niemand kennt. */
 export function ideen(text, woerter = null) {
@@ -23,7 +23,9 @@ export function ideen(text, woerter = null) {
   const teil = (namen) => new Set((namen || []).flatMap((n) => flachSatz(n).split(" ")).filter((x) => x.length > 2 && !/^\d+$/.test(x) && !/^(?:bahnhof|strecke|tunnel|gmbh|station)$/.test(x)));
   const leute = teil(woerter && woerter.personen), orte = teil(woerter && woerter.baustellen), kunden = teil(woerter && woerter.kunden), kfz = KENNZEICHEN.test(String(text));
   const ort = (x) => orte.has(x) || (x.length > 5 && [...orte].some((o) => fastGleich(x, o))), mensch = (x) => leute.has(x) || (x.length > 4 && x.endsWith("s") && leute.has(x.slice(0, -1)));
+  const ganze = [...((woerter && woerter.baustellen) || []).map((n) => [flachSatz(n).split(" "), "ORT"]), ...((woerter && woerter.personen) || []).flatMap((n) => { const k = flachSatz(n).split(" "); return [[k, "PERSON"], [[...k].reverse(), "PERSON"]]; })].filter(([k]) => k.length > 1);   // « Gleis Beispiel » ist die Baustelle, nicht Ben Beispiel
   for (let i = 0; i < w.length;) {
+    const voll = ganze.find(([k]) => k.every((t, j) => w[i + j] === t)); if (voll) { nimm([voll[1]], i); i += voll[0].length; continue; }
     const x = w[i], m = (MEHR.get(x) || []).find(([k]) => k.every((t, j) => w[i + j] === t)); if (m) { nimm([m[1]], i); i += m[0].length; continue; }
     if (mensch(x)) nimm(["PERSON"], i); else if (ort(x)) nimm(["ORT"], i); else if (kunden.has(x)) nimm(["KUNDNAME"], i); else if (GENAU.has(x)) { nimm(GENAU.get(x), i); if (ZEIT.test(x)) zeit = true; } else if (ZEIT.test(x)) zeit = true;
     else { const a = ANFANG.find(([s]) => x.startsWith(s) && (s.length > 3 || x.length <= s.length + 3)) || ENDUNG.find(([s]) => x.endsWith(s)) || (x.length >= 6 ? LANGE.find(([s]) => s[0] === x[0] && fastGleich(x, s)) || ANFANG.find(([s]) => s.length >= 7 && s[0] === x[0] && fastGleich(x.slice(0, s.length), s)) : null);
@@ -38,21 +40,23 @@ const alle = null;
 /** « ! » : diese Regel geht vor den Lesern von gestern, die am selben Wort hängen blieben (« Geld » beim Tanken, « Woche » beim Plan). Alle anderen lesen nur, was sonst niemand versteht.
  *  [Frage, nötig (« A/B » : eins davon), erlaubt, nur für, dazu]. Was fast jede Frage begleitet (WER, VIEL, WANN …), ist immer erlaubt ; PERSON, ORT, KUNDNAME nur, wo die Antwort sie liest. */
 const REGELN = [
+  ["!wi-f13", "KUNDE GELDW MEIST", "", ["chefin"]], ["!lohn-f17", "STDSATZ PERSON", "GELDW LOHN", alle, "stundensatz"], ["!koo-f7", "KRANK VIEL PERSON", "STD", alle, "krankheit"], ["!koo-f7", "LN STD PLAN", "BAUST AENDER ARBEIT", alle, "lnstunden"], ["!koo-f7", "BAUST AUDIT LANGST/FEHL", "", ["qm", "chefin", "master"], "kontrolle"], ["!qm-f13", "AUDIT ABWEICH", "OFFEN LETZT"], ["!nb-f7", "SPRIT FEHL SCHICHT", "TANKBEL", ["kraftstoff", "chefin", "master"]],
+  ["nb-f2", "ANFANG WANN", "SCHICHT ORT ARBEIT BAUST"], ["sys-f3", "RECHTE PERSON", ""], ["plan-f2", "SIPO/FUNKT FREIW", "LEUTE NACHT"], ["pers-f3", "PERSON SAKRA/SIPO/FUNKT", "ARBEIT NACHWEIS"], ["plan-f1", "ORT WER", "ARBEIT NACHT SCHICHT"], ["mat-f9", "ART", "VIEL FEHL BESTAND LAGER", ["material"]], ["pro-f6", "BAUST ENDE", "BALD"], ["pers-f9", "LEUTE ANGESTELLT VIEL", ""],
   // Geld
   ["!wi-f10", "UNBEZAHLT", "RECHN KUNDE KUNDNAME GELDW SCHULD FAELLIG OFFEN BEZAHLT"], ["!wi-f10", "RECHN OFFEN/FAELLIG/BEZAHLT", "KUNDE KUNDNAME GELDW POSTEN"], ["!wi-f10", "KUNDNAME BEZAHLT", "RECHN GELDW KUNDE"], ["wi-f10", "KUNDE GELDW FAELLIG/OFFEN", "SCHULD"], ["wi-f10", "FAELLIG", "", ["lnb"]],
   ["wi-f14", "RECHN LANGST", "OFFEN KUNDE"], ["wi-f11", "BAUST RECHN FEHL", "KUNDE"], ["wi-f13", "KUNDE UMSATZ/GELDW MEIST", ""], ["!wi-f3", "VERGL SPRIT", "KOST"], ["wi-f12", "KOST VERGL", "AUTO"], ["koo-f7", "PRUEFT MAT/ART", "FAELLIG NAECHST", alle, "geraetepruefung"],
   ["!wi-f8", "UMSATZ", "GELDW VIEL KUNDNAME ORT BAUST PROJ RECHN"], ["wi-f2", "MARGE SCHLECHT/WARUM", "PROJ BAUST ORT"], ["wi-f1", "MARGE", "PROJ BAUST ORT GELDW"], ["wi-f2", "PROJ/BAUST SCHLECHT", "GELDW MARGE"],
-  ["wi-f4", "KOST ZUORDN", "BAUST"], ["wi-f5", "KOST AUFFAELL", ""], ["wi-f15", "KOST ORT", "BAUST GELDW"], ["!wi-f15", "BAUST GELDW/KOST MEIST", "KOST GELDW"], ["wi-f9", "KOST", "GELDW MEIST", ["chefin", "master", "statistiker"]], ["wi-f16", "KOST FEHL", ""], ["wi-f6", "STD KUNDE/KUNDNAME", "BAUST"],
+  ["wi-f4", "KOST ZUORDN", "BAUST"], ["wi-f5", "KOST AUFFAELL", ""], ["wi-f15", "KOST ORT", "BAUST GELDW"], ["!wi-f15", "BAUST GELDW/KOST MEIST", "KOST GELDW", alle, "teuerste"], ["wi-f9", "KOST", "GELDW MEIST", ["chefin", "master", "statistiker"]], ["wi-f16", "KOST FEHL", ""], ["wi-f6", "STD KUNDE/KUNDNAME", "BAUST"],
   // Lohn
   ["lohn-f17", "STDSATZ FEHL", "LEUTE"], ["lohn-f14", "LOHN PERSON", "GELDW KOST"], ["lohn-f20", "LOHN AUSGEB/RAUS/FEHL", "LEUTE"], ["lohn-f16", "LOHN FREIGEB", "OFFEN LEUTE"], ["lohn-f13", "WARUM LOHN", "PERSON GELDW AENDER"],
-  ["lohn-f10", "DATEV", "RAUS FERTIG LOHN DOK NEU"], ["lohn-f15", "VORSCHUSS", "PERSON OFFEN GELDW FEHL LEUTE"], ["lohn-f19", "SPESEN", "KOST GELDW"], ["lohn-f8", "UEBER", "LEUTE MEIST PERSON STD"], ["lohn-f5", "ZUSCHLAG", "PERSON NACHT FERTIG AUFFAELL"], ["lohn-f21", "ZUSCHLAG WER", "LEUTE NACHT FEIERTAG AUSGEB"], ["!lohn-f22", "FEIERTAG ARBEIT", "WER LEUTE"],
+  ["lohn-f10", "DATEV", "RAUS FERTIG LOHN DOK NEU"], ["lohn-f15", "VORSCHUSS", "PERSON OFFEN GELDW FEHL LEUTE"], ["lohn-f19", "SPESEN", "KOST GELDW PERSON"], ["lohn-f8", "UEBER", "LEUTE MEIST PERSON STD"], ["lohn-f5", "ZUSCHLAG", "PERSON NACHT FERTIG AUFFAELL"], ["lohn-f21", "ZUSCHLAG WER", "LEUTE NACHT FEIERTAG AUSGEB"], ["!lohn-f22", "FEIERTAG ARBEIT", "WER LEUTE"],
   ["lohn-f4", "ISTZEIT", "FEHL OFFEN LEUTE STD"], ["lohn-f4", "STD FEHL WER", "LEUTE ISTZEIT"], ["lohn-f18", "STD REKLA", "OFFEN LEUTE"], ["lohn-f11", "LN FEHL LEUTE", ""], ["lohn-f12", "LOHN OFFEN", "FEHL", ["lohn"]], ["lohn-f2", "LOHN FERTIG", "OFFEN"], ["lohn-f1", "LOHN AUFFAELL", ""],
   // Leute
   ["!pers-f20", "UNBEZFREI", "LEUTE WER URLAUB"], ["!pers-f19", "KRANK VIEL", "LEUTE PERSON STD MEIST"], ["!pers-f19", "KRANK MEIST/VERGL", "LEUTE STD"], ["!pers-f22", "AU FEHL", "LEUTE KRANK"], ["pers-f5", "RESTURL", "PERSON LEUTE URLAUB UEBRIG"], ["pers-f5", "URLAUB UEBRIG", "PERSON LEUTE"],
   ["pers-f6", "ANTRAG OFFEN/NEU/FREIGEB", "URLAUB LEUTE OFFEN PERSON"], ["pers-f6", "URLAUB FREIGEB/OFFEN", "ANTRAG LEUTE PERSON AUSGEB"], ["plan-f8", "URLAUB", "LEUTE WEG FREIW GENEHM KRANK PERSON"], ["plan-f8", "KRANK", "LEUTE WEG URLAUB PERSON FEHL"], ["plan-f8", "WEG", "LEUTE FEHL ZUVIEL"],
   ["pers-f16", "GEBURT", "LEUTE PERSON BALD NAECHST"], ["pers-f11", "TELNR PERSON", ""], ["pers-f15", "SEIT PERSON", "ARBEIT"], ["pers-f21", "AUSTRITT", "LEUTE"], ["pers-f10", "NEU LEUTE", "ANGESTELLT"], ["pers-f9", "ANGESTELLT", "LEUTE VERTRAG"], ["pers-f18", "VERTRAG FEHL/UNTERS", "LEUTE"], ["pers-f23", "FOTO FEHL", "LEUTE"],
   ["pers-f12", "EH", "NACHWEIS LEUTE ABLAUF"], ["pers-f2", "PLANBAR", "LEUTE"], ["pers-f3", "PLANBAR PERSON", "FEHL"], ["pers-f3", "PERSON NACHWEIS FEHL/ABLAUF", "ARBEIT FEHL SAKRA SIPO"], ["pers-f1", "NACHWEIS ABLAUF/BALD/FAELLIG/NAECHST", "LEUTE SAKRA SIPO ABLAUF BALD ENDE"], ["pers-f8", "UNTERW ENDE/ABLAUF/NAECHST", "LEUTE"], ["pers-f4", "UNTERW", "FEHL LEUTE ORT BAUST OFFEN WEG"],
-  ["pers-f14", "SAKRA/SIPO/FUNKT VIEL", "LEUTE"], ["!pers-f14", "SAKRA/SIPO/FUNKT ARBEIT WER", "LEUTE"], ["!pers-f17", "PSA", "AUSGEB FEHL LEUTE"], ["pers-f7", "PSA KOST", "GELDW"],
+  ["pers-f14", "SAKRA/SIPO/FUNKT VIEL", "LEUTE"], ["!pers-f14", "SAKRA/SIPO/FUNKT ARBEIT WER", "LEUTE"], ["!pers-f17", "PSA", "AUSGEB FEHL LEUTE PERSON"], ["pers-f7", "PSA KOST", "GELDW"],
   // Plan
   ["plan-f23", "SAKRA FREIW", "LEUTE"], ["plan-f20", "SAKRA FEHL", "SCHICHT BAUST"], ["plan-f2", "FREIW WER", "LEUTE ARBEIT"], ["plan-f2", "FREIW LEUTE", "ARBEIT"], ["plan-f17", "FREIW PERSON", ""], ["plan-f29", "GENUG LEUTE/SAKRA/SIPO", "PLAN ARBEIT"], ["plan-f5", "RUHE", "LEUTE FEHL PERSON"], ["plan-f30", "ZUVIEL ARBEIT", "LEUTE STD"],
   ["plan-f21", "DOPPELT SCHICHT/ARBEIT", "LEUTE"], ["plan-f4", "BEST", "SCHICHT PLAN LEUTE FEHL"], ["plan-f24", "PLAN RAUS", "FERTIG LEUTE"], ["plan-f10", "PLAN AENDER", ""], ["plan-f28", "PLAN FERTIG", "WOCHE"], ["plan-f6", "POSTEN OFFEN/FEHL/FREIW", "BAUST SCHICHT PLAN FEHL ARBEIT ORT"], ["!plan-f6", "WO FEHL LEUTE/WER", "BAUST"], ["plan-f26", "PROZENT POSTEN", "ARBEIT"],
@@ -77,7 +81,7 @@ const REGELN = [
   ["koo-f1", "AUFG MEIN", "OFFEN FAELLIG WICHTIG"], ["koo-f3", "AUFG FAELLIG", "OFFEN"], ["koo-f3", "FAELLIG", ""], ["koo-f3", "WICHTIG", "LAGE"], ["koo-f4", "ENTSCH", "OFFEN MEIN"], ["koo-f6", "ZIEL", "STAND"], ["koo-f5", "AUFG MEIST/ZUVIEL WER", "LEUTE"], ["sys-f4", "ONLINE", "WER LEUTE SYSTEM"], ["sys-f2", "AENDER", "LAGE"], ["dok-f7", "HOCHGEL", "DOK NEU"], ["dok-f6", "DOK ZUORDN", ""],
 ].map(([id, noetig, darf, nur = alle, dazu = ""]) => { const n = noetig.split(" ").map((x) => x.split("/")); return { id: id.replace("!", ""), stark: id[0] === "!", n, darf: new Set([...n.flat(), ...darf.split(" "), "WER", "VIEL", "WANN", "BRAUCH", "MEIN", "LAGE", "STAND", "SEIT"]), nur, dazu }; });
 /** Diese Ideen darf nie jemand übergehen : fehlt die Regel dafür, liest hier niemand. */
-const LEICHT = new Set(["WO", "GELDW", "LEUTE", "BAUST", "NEU", "FERTIG", "AUSGEB", "NAECHST", "FAEHRT", "ARBEIT", "SYSTEM", "UEBRIG", "ABLAUF"]);
+const LEICHT = new Set(["WO", "GELDW", "LEUTE", "NEU", "FERTIG", "AUSGEB", "NAECHST", "FAEHRT", "ARBEIT", "SYSTEM", "UEBRIG", "ABLAUF"]);
 /** « der linus », « dem kombi 4 » : der Artikel gehört nicht zum Namen. Und die Wörter aus dem Dialekt stehen danach so da, wie sie die Leser kennen. */
 export const ohneArtikel = (text, woerter = null) => { const l = new Set(((woerter && woerter.personen) || []).flatMap((n) => flachSatz(n).split(" ")).filter((x) => x.length > 2)); return String(text).replace(/(^|\s)(?:der|die|dem|den|da|dr|vom|beim)\s+([\p{L}-]{3,})/giu, (alles, vor, wort) => (l.has(flachSatz(wort)) || l.has(flachSatz(wort).replace(/s$/, "")) ? `${vor}${/^vom$/i.test(alles.trim().split(/\s/)[0]) ? "von " : ""}${wort}` : alles)); };
 
@@ -97,6 +101,7 @@ function ziel(roh, x, drole, woerter, nurStark = false) {
     const extra = da.filter((k) => !r.darf.has(k) && !doppelt(k)); if (extra.some((k) => !LEICHT.has(k))) continue; const kosten = extra.length + x.fremd.length * 1.5;
     if (kosten > (da.length > 2 ? 1.5 : da.length > 1 ? 1 : 0)) continue; const wert = r.n.length * 2 - kosten; if (!best || wert > best.wert) best = { id: r.id, wert, dazu: r.dazu, stark: r.stark };
   }
+  if (best && best.id === "koo-f7" && (best.stark || !nurStark)) return `⇢koo-f7 ${best.dazu}`;   // was die App nicht führt : der Name ändert nichts daran
   return best && (best.stark || !nurStark) ? `⇢${best.id} ${best.dazu ? `${best.dazu} ` : ""}${ohneArtikel(zusammen(roh), woerter)}` : null;
 }
 
