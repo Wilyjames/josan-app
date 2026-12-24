@@ -26,4 +26,9 @@ describe("was schon steht, ist fertig", () => {
   it("ohne diese Prüfung (erste Liste, andere Bildschirme): wie bisher", async () => {
     const x = welt(); expect((await handPlan([BES], { porten: x.p })).schritte[0].stand).not.toBe("erledigt"); expect(handSchonFertig(await handPlan([BES], { porten: x.p }))).toBe(null);
   });
+  it("das Netz fällt beim Senden: „wartet auf Netz“, nie „Gesendet an …“", async () => {
+    const x = welt({ wartet: true }), e = await handAusfuehren(await handPlan([SEND], { porten: x.p }), { ja: true, porten: x.p });
+    expect(e.schritte[0]).toMatchObject({ stand: "wartet", grund: expect.stringContaining("Noch nicht gesendet") }); expect(e.stand).toBe("teilweise");
+    const y = welt(); expect((await handAusfuehren(await handPlan([SEND], { porten: y.p }), { ja: true, porten: y.p })).schritte[0]).toMatchObject({ stand: "erledigt", grund: "Gesendet an 2 von 2." });
+  });
 });
