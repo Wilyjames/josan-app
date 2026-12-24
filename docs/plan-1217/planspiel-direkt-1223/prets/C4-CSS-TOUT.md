@@ -106,3 +106,11 @@ Réuni avec la tête A du moment (6e32ec8f7d1). Tests avant cette réunion : 589
 ## Vérification de l'en-tête, du menu et de la barre, pour la tête B
 
 `c4/css-spruenge-tel-1223` @ 368bde905dc remplace 0c89e7e142f. Une règle à moi touchait l'en-tête du Mitarbeiter : le nom de la salutation pouvait passer à la ligne sans que le bouton « Antrag » soit là. Elle est retirée, l'en-tête est celui d'app-gesamt et de h98. Le reste du lot ne touche ni l'en-tête ni la barre ; au menu, il retire seulement les deux lignes de l'essai refusé.
+
+## 24.12., nuit : départ calme de « Heute », et les textes longs dans la tête A
+
+- Tête A : `c4/h98-css-inhalt-1223` @ 35f6cf5a591 (remplace 6e32ec8f7d1 ; contient c4/h98-essai-1224 @ 9ed1a0987f6 ; se réunit sans conflit avec h98-essai-1224 @ c0149f8d123 et h98-konto-1223 @ 7b6a26c8463).
+- Tête B : `c4/css-spruenge-tel-1223` @ 3c6d20e3a64 (remplace 368bde905dc).
+- Départ (les deux têtes) : dans l'app Mitarbeiter, le thème du téléphone est posé avant le premier dessin, avec la dernière réponse connue de la clé `hotfix:telefon_premium_1215` gardée sur l'appareil, sinon « an » comme en production. « aus » ramène l'ancien thème dès que la carte arrive. Saut de « Heute » à 390 : 0,26 → 0,07. Bureau et connexion inchangés, en-tête inchangé. Avant, la clé n'était relue qu'à 4 s : le défaut pouvait donc aussi revenir aux ouvertures suivantes sur un réseau lent.
+- Dans la tête A en plus : longs noms entiers (Team, Plan, Stunden, Postfach, Zwilling), boutons à 44. Image `inventaire/css-1223/ma-360-tete-a.jpg`. Le reste des feuilles du bureau vient de CSS-BUERO (`c4/h98-css-inhalt-buero-1224`).
+- Tests tête A : 7375 verts, 2 rouges ; l'un réparé (`forme-css`), l'autre déjà rouge sans ce lot (`tutorial-seiten-auf-jedem-schirm`). `band-handeln-1213` rouge aussi sans ce lot. Suite entière pas faite.
