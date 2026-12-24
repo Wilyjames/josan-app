@@ -54,7 +54,7 @@ export function mitRecht({ ding, stamm, konten, rollen, tag }) {
   const punkt = (k) => (vertritt(k.id) ? 0 : 4) + (["master", "teamleiter"].includes(k.drole) ? 2 : 0) + (rollen.includes(k.drole) ? 0 : 1);
   return L(konten).filter((k) => k.id !== ding.konto && txt(k.name) && profileVon(k).some((p) => rollen.includes(p)) && !(profileVon(k).includes("chefin") && !profileVon(k).includes("master")) && !hat(k.id))
     .sort((a, b) => punkt(a) - punkt(b) || last(a.id) - last(b.id) || a.name.localeCompare(b.name, "de"))
-    .map((k) => ({ id: k.id, name: txt(k.name), grund: vertritt(k.id) ? "vertritt sie schon" : `${DROLE_LABEL[profileVon(k).find((p) => rollen.includes(p))] || "Büro"}, ${viele(last(k.id), "Funktion", "Funktionen")}` }));
+    .map((k) => ({ id: k.id, name: txt(k.name).includes("@") ? `${DROLE_LABEL[k.drole] || "Büro"} (ohne Namen)` : txt(k.name), grund: vertritt(k.id) ? "vertritt sie schon" : `${DROLE_LABEL[profileVon(k).find((p) => rollen.includes(p))] || "Büro"}, ${viele(last(k.id), "Funktion", "Funktionen")}` }));
 }
 async function rechtLage(H, wer) { const [stamm, t, R] = await Promise.all([H.stamm(), H.traeger(), H.rechte()]); return stamm && t && R.rechteGeladen() ? { stamm, konten: t.konten, R, tag: berlinTag(wer.jetzt) } : null; }
 async function uebergeben({ dinge, an }, wer, H) {
@@ -152,7 +152,7 @@ async function zustaendig({ dinge, wer: an, namen: worte = {} }, wer, H) {
   const t = await H.traeger().catch(() => null), leute = t ? [...je.keys()].flatMap((p) => traegerNamen(t, p)) : [], ps = [...je.keys()], r = fertig({ getan, nicht }, ps.length === 1 ? `${DROLE_LABEL[ps[0]] || "Die Abteilung"} ist zuständig` : `An ${ps.length} Abteilungen gegeben`, wer, { namen: leute, zurueck: aufgaben.length === je.size ? { porte: "bueroAufgabenZurueck", args: { aufgaben } } : null });
   return { ...r, text: r.text + (getan.length ? spaet(alle) : "") };
 }
-const traegerNamen = (t, p) => { const x = L(t.profile).find((y) => y.profil === p); return L(x && x.konten).map((id) => txt((L(t.konten).find((k) => k.id === id) || {}).name)).filter(Boolean); };
+const traegerNamen = (t, p) => { const x = L(t.profile).find((y) => y.profil === p); return L(x && x.konten).map((id) => txt((L(t.konten).find((k) => k.id === id) || {}).name)).filter((n) => n && !n.includes("@")); };   // ein Konto ohne Namen trägt am Server seine E-Mail: die zeigen wir hier nicht
 
 const alle = { bueroAufgabeUebergeben: uebergeben, bueroUebergabeZurueck: uebergabeZurueck, bueroRechtGeben: rechtGeben, bueroRechtZurueck: rechtZurueck, bueroEinladen: einladen, bueroDoppeltSchliessen: doppeltSchliessen, bueroAkteVerbinden: akteVerbinden, bueroZugangSperren: sperren, bueroZugangOeffnen: oeffnen, bueroZustaendig: zustaendig, bueroAufgabenZurueck: aufgabenZurueck,
   /** Die Wahlen: [[Wert, Wort, Grund?]] */

@@ -15,6 +15,12 @@ export function werDa(antwort, bild) {
   const weg = new Set(L(bild && bild.weg)), profile = L(antwort && antwort.profile), da = new Set(profile.filter((p) => p.profil !== "lohn" && L(p.konten).some((k) => !weg.has(k.id))).map((p) => p.profil));
   const betroffen = [...new Set(L(bild && bild.ohneEmpfaenger).flatMap((z) => L(z.profile)))]; return [...new Set([...betroffen.map((p) => VERTRETUNG_VORSCHLAG[p]), "teamleiter", "chefin", ...profile.map((p) => p.profil)])].filter((p) => p && p !== "master" && da.has(p));
 }
+/** Was gerade gegeben ist, steht unter « Übernommen », und die Zahlen sagen dasselbe. Pur. */
+export function bildMitGegeben(b, getan) {
+  const je = new Map(L(getan).flatMap((g) => g.getan.map((id) => [id, g]))), neu = b.ohneEmpfaenger.filter((z) => je.has(z.id)); if (!neu.length) return b;
+  const ohneEmpfaenger = b.ohneEmpfaenger.filter((z) => !je.has(z.id)), uebernommen = [...neu.map((z) => { const { grund: _g, ...r } = z, g = je.get(z.id); return { ...r, anProfil: g.an, durch: g.namen, gegeben: g.text }; }), ...b.uebernommen];
+  return { ...b, ohneEmpfaenger, uebernommen, ersteFrist: ohneEmpfaenger.map((z) => z.frist).filter(Boolean).sort()[0] || null, text: `${b.faellig.length} fällig · ${uebernommen.length} übernommen · ${b.kapazitaet.length} Kapazität offen · ${ohneEmpfaenger.length} ohne Empfänger.` };
+}
 export const dingVon = (z) => ({ id: z.id, name: titelKlar(z.titel) });
 const PORTEN = { tun: async (dinge, an) => (await import("../../../../lib/zwilling/loesen/ausfuehren.js")).ausfuehren({ ursache: "niemand", loesung: "niemand-wahl", dinge, eingabe: an }), zurueck: async (z, getan) => (await import("../../../../lib/zwilling/loesen/ausfuehren.js")).zuruecknehmen(z, getan) };
 
@@ -41,9 +47,9 @@ export function BueroGeben1224({ g, profilName, haupt = false }) {
     </div>
   );
 }
-/** Sur une ligne « Ohne Empfänger » : son propre bouton, ou ce qui est fait. */
+/** Sur une ligne « Ohne Empfänger » : son propre bouton. */
 export function BueroPunktKnopf({ g, zeilen, profilName }) {
-  if (!g || !g.wahl.length) return null; const ids = new Set(zeilen.map((z) => z.id)), offen = g.offen.filter((z) => ids.has(z.id)), an = g.wahl[0], k = `punkt|${zeilen[0].id}`; if (!offen.length) { const x = g.getan.find((y) => y.getan.some((id) => ids.has(id))); return x ? <span className="bn-wer" data-punkt-stand="">{x.text}</span> : null; }
+  if (!g || !g.wahl.length) return null; const ids = new Set(zeilen.map((z) => z.id)), offen = g.offen.filter((z) => ids.has(z.id)), an = g.wahl[0], k = `punkt|${zeilen[0].id}`; if (!offen.length) return null;
   return <button type="button" className="v2e-knopf bn-klein" data-geste="v2-buero-punkt-geben" disabled={!!g.laeuft} onClick={() => g.tun(k, offen, an)}>{tt(g.laeuft === k ? "Wird gespeichert …" : `An ${profilName(an)} geben`)}</button>;
 }
 const A = ".v2e [data-buero-neu]";
@@ -53,12 +59,13 @@ ${A} .bn-geben p{margin:0;overflow-wrap:anywhere}
 ${A} .bn-wege{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 ${A} :is(.bn-geben .v2e-knopf,.bn-klein){min-height:2.25rem;border-radius:.5rem;font-size:var(--fs-md);font-weight:600}
 ${A} .bn-geben .v2e-knopf[data-haupt]{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
-${A} .bn-wege .jw{width:auto;min-width:14rem}
+${A} .bn-wege .jw.jw.jw.jw{flex:none;width:13.75rem;min-height:2.25rem;height:2.25rem;padding-block:0;border-radius:.5rem;font-size:var(--fs-md)}
+${A} .bn-wege .jw.jw.jw>.jw-knopf{min-height:0;height:100%;padding-block:0}
 ${A} .bn-geben .bn-v{display:flex;align-items:center;justify-content:space-between;gap:1rem}
 ${A} .bn-geben .bn-v .v2e-knopf{flex:none;white-space:nowrap;hyphens:manual}
 ${A} .bn-klein{margin-top:.375rem}
 ${A} [data-anker="v2.buero.unterschied"]{border:0;border-top:1px solid var(--linie-weich);border-radius:0;background:none;box-shadow:none;padding:.75rem 0 0}
 ${A} [data-buero-text]{hyphens:manual;-webkit-hyphens:manual}
-@container v2e (max-width:33.99rem){${A} .bn-wege{flex-direction:column;align-items:stretch}${A} .bn-geben .bn-v{flex-direction:column;align-items:stretch;gap:.625rem}${A} :is(.bn-geben .v2e-knopf,.bn-klein){height:auto;min-height:2.75rem;padding-block:.5rem}
+@container v2e (max-width:33.99rem){${A} .bn-wege{flex-direction:column;align-items:stretch}${A} .bn-wege .jw.jw.jw.jw{width:100%;height:auto;min-height:2.75rem;padding-block:0}${A} .bn-wege .jw.jw.jw>.jw-knopf{height:auto;min-height:2.75rem}${A} .bn-geben .bn-v{flex-direction:column;align-items:stretch;gap:.625rem}${A} :is(.bn-geben .v2e-knopf,.bn-klein){height:auto;min-height:2.75rem;padding-block:.5rem}
 ${A} .bn-konten{display:grid}${A} .bn-konten button{display:flex;align-items:center;justify-content:space-between;gap:.75rem;height:auto;min-height:2.75rem;padding-block:.5rem;text-align:left}}
 `;

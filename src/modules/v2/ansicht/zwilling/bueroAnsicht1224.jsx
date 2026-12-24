@@ -41,7 +41,7 @@ function Spalte({ titel, zeilen, anker, profilName, fristText, durch = false, zu
       <h3>{tt(titel)}{zeilen.length ? ` · ${zeilen.length}` : ""}</h3>
       {zeilen.length ? zeigt.map((z) => (
         <div key={z.id} className="bn-punkt"><b>{z.anzahl > 1 ? `${z.anzahl} × ` : ""}{z.titel}</b>
-          <span className="bn-wer">{z.anzahl > 1 && z.frist ? `${tt("ab")} ` : ""}<span className="bn-frist">{tt(fristText(z.frist))}</span> · {durch && z.durch ? `${tt(profilName(z.anProfil))}: ${z.durch.join(", ")}`.replace(/: —(?:, —)*$/, "") : z.grund ? tt(z.grund) : z.profile.map((p) => tt(profilName(p))).join(", ")}{zusatz ? ` · ${tt(zeitBis && zeitBis(z) ? zeitText(zeitBis(z), fristText) : zusatz)}` : ""}</span>{geben ? <BueroPunktKnopf g={geben} zeilen={z.dinge || [z]} profilName={profilName} /> : null}</div>
+          <span className="bn-wer">{z.anzahl > 1 && z.frist ? `${tt("ab")} ` : ""}<span className="bn-frist">{tt(fristText(z.frist))}</span> · {durch && z.durch ? `${tt(profilName(z.anProfil))}: ${z.durch.join(", ")}`.replace(/: (?:—(?:, —)*)?$/, "") : z.grund ? tt(z.grund) : z.profile.map((p) => tt(profilName(p))).join(", ")}{zusatz ? ` · ${tt(zeitBis && zeitBis(z) ? zeitText(zeitBis(z), fristText) : zusatz)}` : ""}</span>{geben ? <BueroPunktKnopf g={geben} zeilen={z.dinge || [z]} profilName={profilName} /> : null}</div>
       )) : <p>{tt("keine")}</p>}
       {an && reihen.length > KURZ ? <button type="button" className="bn-mehr" data-geste="v2-buero-mehr" aria-expanded={alle} onClick={() => setAlle(!alle)}>{alle ? tt("Weniger zeigen") : `${reihen.length - KURZ} ${tt("weitere zeigen")}`}</button> : null}
     </div>
