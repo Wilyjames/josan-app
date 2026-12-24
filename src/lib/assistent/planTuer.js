@@ -34,9 +34,9 @@
 // ============================================================
 import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
 import { anzeigeTag, dayDate, isoDay, berlinTag, monthKey, monthLabel } from "../dates.js"; import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
-import { funktionsCode } from "../funktionen.js";
+import { funktionsCode, funktionsLabel } from "../funktionen.js"; import { schalterAn } from "../schalterKarte.js";
 import { niemandVorOrt } from "../woche.js";
-import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
+import { zellenEntscheidung, maSuchen, leereZelle, leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
 import { schichtZuweisungNotif } from "../../modules/notifications/ereignisse.js";
 import { istRaus, rausVorbereiten, rausSchreiben } from "./planRaus1224.js"; import { istTausch, planTauschVorbereiten, tauschSchreiben } from "./planTausch.js"; import { PLANUNG_IST_STILL } from "../../modules/einsatzsteuerung/planStille.js"; import { planBestaetigungFuer, bildschirmZurueck } from "../../modules/assistent/planBestaetigt.js"; import { updaterZeuge, PLAN_UPDATER_REFUS } from "../../modules/assistent/planUpdaterWarten.js";   // AUDIT-2 S1 · n°1021 (même ligne : ce fichier est cité par numéro de ligne)
@@ -58,6 +58,7 @@ export const PLAN_REFUS = Object.freeze({
   keine_schicht: R("keine_schicht", "An diesem Tag gibt es auf dieser Baustelle keine Schicht; ein neuer Kasten wird nicht angelegt."),
   mehrere_schichten: R("mehrere_schichten", "Mehrere Schichten passen; bitte genauer sagen, welche."),
   keine_zeile: R("keine_zeile", "Keine freie Zeile mit dieser Funktion in der Schicht; neue Zeilen legt Wily nicht an."),
+  funktion_fehlt: R("funktion_fehlt", "Als was? In der Schicht ist keine Zeile frei. Nenn die Funktion, dann legt Wily eine neue an."),
   mehrere_zeilen: R("mehrere_zeilen", "Mehrere freie Zeilen passen; bitte die Funktion nennen."),
   doppelt: R("doppelt", "Die Person ist an diesem Tag schon eingeplant."),
   tuer_verweigert: R("tuer_verweigert", "Die Prüfung der Einplanung lässt diese Person nicht zu."),
@@ -66,6 +67,10 @@ export const PLAN_REFUS = Object.freeze({
   zeile_belegt: R("zeile_belegt", "Die Zeile ist seitdem belegt; es wurde nichts geschrieben."),
 });
 
+/** Clé `josan:zwilling_eins_1223` ; éteinte : la porte d'hier, seulement les lignes déjà libres. */
+export const zeileNeuAn = () => { try { return schalterAn("josan:zwilling_eins_1223") === true; } catch { return false; } };
+/** La semaine avec cette ligne de plus (copie) : pour les contrôles qui lisent la cellule, avant le « Ja ». */
+export const wocheMitZeile = (w, r) => (!r || !r.neueZeile ? w : { ...w, blocks: w.blocks.map((b, i) => (i !== r.bi ? b : { ...b, pers: [...(b.pers || []), { perDay: leereZeile().perDay.map((c, d) => (d === r.tag ? { ...c, funktion: r.funktion } : c)) }] })) });
 /** Le code d'action de la trace : celui que le plan à la main écrit déjà. */
 export const PLAN_AKTION = "schicht_zugewiesen";
 /** Celui qui signe la trace ; la personne qui a dit oui est dans le détail. */
@@ -138,7 +143,7 @@ const gleicheFunktion = (a, b) => {
  *              zweitfunktion, patch, vorher, baustelle, weekTag }`
  *           ou `{ ok: false, refus: { code, text }, gruende? }`.
  */
-export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, darf, jetzt } = {}) {
+export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, darf, jetzt, zeileNeu = false } = {}) {
   const a = args && typeof args === "object" ? args : {};
   if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer); if (istTausch(a)) return planTauschVorbereiten({ weeks, args: a, stammdaten, darf }); if (istRaus(a)) return rausVorbereiten({ weeks, args: a, stammdaten, darf, einplanen: planSchichtVorbereiten, jetzt });   // S2 23.12 : « Tausche A und B » (josan:zwilling_eins_1223)
   if (clean(a.was) !== "plane") return nein(PLAN_REFUS.nur_plane);
@@ -183,9 +188,14 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
   });
   const fn = clean(a.funktion);
   const kandidaten = fn ? frei.filter((x) => gleicheFunktion(x.z.funktion, fn)) : frei;
-  if (!kandidaten.length) return nein(PLAN_REFUS.keine_zeile);
+  //  S2 24.12 (ordre du Chef : Wily fait TOUS les ordres) — sans fonction dite, celle de la personne ; sans ligne libre, une ligne de plus, comme à la main.
+  const eigene = zeileNeu ? funktionsCode(fn || ma.funktion || [].concat(ma.funktionen || []).flatMap((x) => String(x || "").split(/[,;]/u))[0]) : null;
+  if (zeileNeu && kandidaten.length > 1 && eigene) { const l = kandidaten.filter((x) => gleicheFunktion(x.z.funktion, eigene)); if (l.length) kandidaten.splice(0, kandidaten.length, l[0]); }
+  if (!kandidaten.length && !zeileNeu) return nein(PLAN_REFUS.keine_zeile);
   if (kandidaten.length > 1) return nein(PLAN_REFUS.mehrere_zeilen);
-  const { pi, z: zelle } = kandidaten[0];
+  if (!kandidaten.length && !eigene) return nein(PLAN_REFUS.funktion_fehlt);
+  const neueZeile = !kandidaten.length;
+  const { pi, z: zelle } = neueZeile ? { pi: (b.pers || []).length, z: { ...leereZelle(), funktion: funktionsLabel(eigene) } } : kandidaten[0];
 
   const datum = dayDate(week.monday, t.tag);
   const funktion = clean(zelle.funktion);
@@ -215,10 +225,10 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
   return {
     ok: true, wi: t.wi, bi, pi, tag: t.tag, datum, iso: t.iso,
     name: ma.name, maId: clean(ma.id), funktion, zweitfunktion,
-    patch: e.patch, vorher: zelle.gemeldet || null,
+    patch: neueZeile ? { funktion, ...e.patch } : e.patch, vorher: zelle.gemeldet || null, ...(neueZeile ? { neueZeile } : {}),
     // Wortlaut 456 ④ : ce que la cellule portait AVANT, champ par champ du
     // patch, pour que le retour en arrière remette exactement cela.
-    vorherFelder: Object.fromEntries(Object.keys(e.patch || {}).map((k) => [k, zelle[k] == null ? "" : zelle[k]])),
+    vorherFelder: { ...Object.fromEntries(Object.keys(e.patch || {}).map((k) => [k, zelle[k] == null ? "" : zelle[k]])), ...(neueZeile ? { funktion: "" } : {}) },
     baustelle: titel, weekTag: week.tag,
   };
 }
@@ -248,7 +258,7 @@ export function planSchreibenTuer(h = {}) {
     const r = planSchichtVorbereiten({
       weeks: h.weeks ? h.weeks() : [], anzeige: h.anzeige ? h.anzeige() : 0,
       args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf,
-      jetzt: h.jetzt ? h.jetzt() : undefined,
+      jetzt: h.jetzt ? h.jetzt() : undefined, zeileNeu: zeileNeuAn(),
     });
     if (!r.ok) wirf(r.refus);
     //  SIM5 X04 — un jour d'un mois centralement clos ne reçoit personne : la
@@ -272,7 +282,9 @@ export function planSchreibenTuer(h = {}) {
     const zeuge = updaterZeuge();   // 22.11 · josan:plan_updater_warten_1122 — React peut appeler l'updater au rendu suivant
     h.updateWeek(r.wi, (w) => {
       zeuge.lief();
-      const z = (((w.blocks || [])[r.bi] || {}).pers || [])[r.pi];
+      const kasten = (w.blocks || [])[r.bi];
+      if (r.neueZeile) { if (!kasten || (kasten.pers || []).length !== r.pi) return; kasten.pers = [...(kasten.pers || []), leereZeile()]; }
+      const z = ((kasten || {}).pers || [])[r.pi];
       const cell = z && z.perDay ? z.perDay[r.tag] : null;
       if (!cell || clean(cell.gemeldet) || clean(cell.abgerechnet)) return;
       davor = Object.keys(r.patch || {}).map((k) => [k, Object.prototype.hasOwnProperty.call(cell, k), cell[k]]);   // n°1021 : l'état EXACT (un champ absent reste absent)
