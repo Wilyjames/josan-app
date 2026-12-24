@@ -15,8 +15,6 @@ import { weltAufbauen, KONTEN, DROLES } from "../m2-s-droits/_welt.js";
 
 const MIG = "20261218560000_fix_403_rest.sql";
 const INV = "20261218560000_fix_403_rest_inverse.sql";
-// 24.12. : deux migrations plus récentes avaient effacé la greffe de deux fonctions ; 666000 la remet devant le chemin rapide.
-const MIG2 = "20261223666000_zwilling_403_wieder_leer_1224.sql", INV2 = "20261223666000_zwilling_403_wieder_leer_1224_inverse.sql";
 const lies = (p) => fs.readFileSync(path.join(process.cwd(), p), "utf8");
 const KLE = "fix:403_rest_1218";
 
@@ -87,14 +85,14 @@ async function anzahlFunktionen(db) {
 describe("ROUGES 403 · 560000 — neuf lectures : forme vide au lieu de 42501, sous la clé", () => {
   let db, vorher, defsVorher, nVorher, aus, an, defsNach, nNach;
   beforeAll(async () => {
-    db = await weltAufbauen({ ohne: [MIG, MIG2] });
+    db = await weltAufbauen({ ohne: [MIG] });
     const { schalterAn } = await import("../../../scripts/c2-403/scan.mjs");
     await schalterAn(db, process.cwd());   // comme le scan : toutes les clés lues par une migration « an » (sinon 55000 avant la garde)
     await schalter(db, "aus");
     vorher = await alleMessen(db);
     defsVorher = await defs(db);
     nVorher = await anzahlFunktionen(db);
-    await db.exec(lies(`supabase/migrations/${MIG}`)); await db.exec(lies(`supabase/migrations/${MIG2}`));
+    await db.exec(lies(`supabase/migrations/${MIG}`));
     defsNach = await defs(db);
     nNach = await anzahlFunktionen(db);
     aus = await alleMessen(db);
@@ -134,16 +132,16 @@ describe("ROUGES 403 · 560000 — neuf lectures : forme vide au lieu de 42501, 
       expect(defsNach[sig].acl, sig).toBe(defsVorher[sig].acl);
     }
     expect(nNach).toBe(nVorher);
-    await db.exec(lies(`supabase/migrations/${MIG}`)); await db.exec(lies(`supabase/migrations/${MIG2}`));
+    await db.exec(lies(`supabase/migrations/${MIG}`));
     expect(await defs(db)).toEqual(defsNach);
   });
 
   it("⑤ l'inverse rend chaque définition à l'octet, rejouable ; la migration se repose ensuite", async () => {
-    await db.exec(lies(`supabase/rollback/${INV2}`)); await db.exec(lies(`supabase/rollback/${INV}`));
+    await db.exec(lies(`supabase/rollback/${INV}`));
     expect(await defs(db)).toEqual(defsVorher);
-    await db.exec(lies(`supabase/rollback/${INV2}`)); await db.exec(lies(`supabase/rollback/${INV}`));
+    await db.exec(lies(`supabase/rollback/${INV}`));
     expect(await defs(db)).toEqual(defsVorher);
-    await db.exec(lies(`supabase/migrations/${MIG}`)); await db.exec(lies(`supabase/migrations/${MIG2}`));
+    await db.exec(lies(`supabase/migrations/${MIG}`));
     expect(await defs(db)).toEqual(defsNach);
   });
 });
