@@ -112,11 +112,16 @@ describe("chaque section porte son corps", () => {
         // est UNE ligne repliable, pas une section à corps : sa ligne porte son propre padding. Le motif
         // exact d'avant ne le voyait pas (classes en plus) ; il est vu désormais, et exempté par son nom.
         if (aKlasse(s.klassen, "an-kompakt")) continue;
+        // 24.12. : SecFalte (gemeinsam/SecFalte.jsx) reçoit son corps de l'appelant ; c'est donc chez l'appelant qu'il se vérifie, juste dessous.
+        if (rel === "modules/gemeinsam/SecFalte.jsx" && /\{children\}/.test(s.block)) continue;
         // une section qui ne contient QUE son en-tête est un bandeau, pas
         // une section à corps : il n'y a rien à faire respirer.
         const nurKopf = s.block.replace(/<div className="(?:[^"]*\s)?sec-h(?:\s[^"]*)?"[\s\S]*?<\/div>\s*<\/section>/, "");
         if (!/<(div|table|section|ul|p|span|button)/.test(nurKopf)) continue;
         fehlend.push(`${rel}:${s.zeile} — ${s.titel || "(sans titre)"}`);
+      }
+      for (const teil of src.split(/<SecFalte\b/).slice(1)) {
+        if (!/className="(?:[^"]*\s)?sec-b(?:\s[^"]*)?"/.test(teil.split("</SecFalte>")[0])) fehlend.push(`${rel} — SecFalte ohne sec-b`);
       }
     }
     expect(fehlend,

@@ -6,7 +6,7 @@
 //  geste ou pas du tout, le serveur confirme avant qu'on dise « fait », la trace porte celui qui a dit oui, aucune cloche avant « Plan
 //  senden ». Une ligne dont « abgerechnet als » nomme quelqu'un d'autre ne se touche pas (clause 436).
 // ============================================================
-import { clean } from "../format.js";
+import { clean } from "../format.js"; import { monatSatz } from "../monatUngelesen1224.js";
 import { isoDay, dayDate, monthKey, monthLabel } from "../dates.js";
 import { ersterGesperrterMonat } from "../bugs947/monatsgarde.js";
 import { niemandVorOrt } from "../woche.js";
@@ -111,7 +111,7 @@ function tuerPruefen(h, von) {
 }
 async function monatPruefen(h, datum) {
   const zu = await ersterGesperrterMonat([monthKey(datum)], h.istGeschlossen);
-  if (zu) wirf(R("monat_geschlossen", `${monthLabel(zu)} — Monat abgeschlossen: keine Änderung mehr möglich.`));
+  if (zu) wirf(R("monat_geschlossen", monatSatz(`${monthLabel(zu)} — Monat abgeschlossen: keine Änderung mehr möglich.`)));
 }
 async function spuren(h, r, von, zurueck) {
   let ok = true;

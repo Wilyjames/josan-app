@@ -34,7 +34,7 @@
 //  ligne de `app_config`, qui n'est pas la même chose.
 //  Le banc qui le tient : src/__tests__/lauf4/t10-lohn-miroir-und-migrationsordnung.test.js ①②.
 // ============================================================
-import { freigabeWartetMerken } from "./freigabeWartet.js";
+import { freigabeWartetMerken } from "./freigabeWartet.js"; import { monatSatz } from "../../lib/monatUngelesen1224.js";
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js"; import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
@@ -479,7 +479,7 @@ export const istLohnfreigabeMonatZu = (e) => { for (let x = e, i = 0; x && i < 4
   if (!clean(monat)) return null;
   const zu = await abschlussRepository.istGeschlossen(clean(monat));
   return zu
-    ? `${tt("Der Monat")} ${clean(monat)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`
+    ? monatSatz(`${tt("Der Monat")} ${clean(monat)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`)
     : null;
 };
 
@@ -877,7 +877,7 @@ const _lohnRepositoryRoh = {
       ? geschlosseneFuerBueroMa(await abschlussRepository.list(), await sGet("state:bueroabschluss", {}), neu.mitarbeiterId) : null;
     // ② la date d'effet ne se pose pas dans un mois déjà arrêté.
     const zu = bueroZu ? (bueroZu.includes(konditionMonat(neu.gueltigAb))
-      ? `${tt("Der Monat")} ${konditionMonat(neu.gueltigAb)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}` : null)
+      ? monatSatz(`${tt("Der Monat")} ${konditionMonat(neu.gueltigAb)} ${tt("ist geschlossen.")} ${tt("Monat wieder öffnen")}`) : null)
       : await monatZu(konditionMonat(neu.gueltigAb));
     if (zu) throw new Error(zu);
     const alle = await _lohnRepositoryRoh.konditionen();

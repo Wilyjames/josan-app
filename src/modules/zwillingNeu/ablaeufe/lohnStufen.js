@@ -1,10 +1,11 @@
 // ZWILLING-LOHN 1223 (Z4, constat de RECETTE du 24.12) — LES CINQ ABLÄUFE DE PAIE ONT-ILS UNE STUFE ? Sans réglage, le serveur compte 1 (« nur melden ») et refuse
 //  l'ordre que l'app prépare : hier rien ne le disait. La paie n'a pas de Bereich dans la Zwilling-Steuerung ; le réglage se fait donc ici, par la porte qui existe
-//  (zwilling_ablauf_stufe_setzen : Geschäftsführung seule, jugé au serveur, au plus 3 pour la paie).
+//  (zwilling_ablauf_stufe_setzen, jugé au serveur, au plus 3 pour la paie). QUI : sous planspiel:rechte_1223 (allumée en production) l'Administrator seul ; clé éteinte, la Geschäftsführung.
 import { useCallback, useEffect, useState } from "react";
 import { gesteVon } from "../../../lib/vernetzung/gesten.js";
 import { wirkungAn, wirkungLaden } from "../../../lib/vernetzung/lauf.js";
 import { ablaufStufen, ablaufStufenLaden } from "../../../lib/vernetzung/leser.js";
+import { planspielRechteAn, tiefDarf } from "../../../lib/planspielRecht1223.js";
 import { darfLohn, LOHN_FAELLE } from "../../../lib/vernetzung/wirkung/paieMonat1223.js";
 
 export const LOHN_STUFE = 3;   // « nach Ja » : le plafond de la paie
@@ -21,11 +22,15 @@ export async function lohnStufenFehlen({ stufen = ablaufStufen, laden = ablaufSt
   await laden(); const neu = stufen();   // pas lus, ou réglés depuis sur un autre poste
   return neu ? ohne(neu) : null;
 }
-const FEHLER = Object.freeze({ "42501": "Nur die Geschäftsführung stellt das ein.", "55000": "Diese Einstellung ist am Server gerade ausgeschaltet.", "0A000": "Der Lohn ist am Server noch nicht für den Zwilling freigegeben." });
+/** Qui règle, et ce qu'on dit aux autres : la même question que le serveur (planspiel_tief_garde). */
+export const stufenDarf = (profil) => tiefDarf(profil === "chefin");
+export const stufenWer = () => (planspielRechteAn() ? "Der Administrator stellt das hier im Lohn-Monat ein." : "Die Geschäftsführung stellt das hier im Lohn-Monat ein.");
+const nurWer = () => (planspielRechteAn() ? "Nur der Administrator stellt das ein." : "Nur die Geschäftsführung stellt das ein.");
+const FEHLER = Object.freeze({ "55000": "Diese Einstellung ist am Server gerade ausgeschaltet.", "0A000": "Der Lohn ist am Server noch nicht für den Zwilling freigegeben." });
 /** Le geste d'une personne. → { ok, text } ; s'arrête au premier refus et le dit, avec ce qui est déjà réglé. */
 export async function lohnStufenSetzen(liste, porten) {
   let n = 0;
-  for (const x of liste) { const r = await porten.ablauf({ ablauf: x.ablauf, stufe: LOHN_STUFE, grund: STUFEN_GRUND }); if (!r || r.fehler) { if (n) await porten.fertig(); return { ok: false, text: `${FEHLER[r && r.code] || "Nicht gespeichert. Bitte noch einmal versuchen."}${n ? ` ${n} von ${liste.length} sind eingestellt.` : ""}` }; } n += 1; }
+  for (const x of liste) { const r = await porten.ablauf({ ablauf: x.ablauf, stufe: LOHN_STUFE, grund: STUFEN_GRUND }); if (!r || r.fehler) { if (n) await porten.fertig(); return { ok: false, text: `${(r && r.code === "42501" ? nurWer() : FEHLER[r && r.code]) || "Nicht gespeichert. Bitte noch einmal versuchen."}${n ? ` ${n} von ${liste.length} sind eingestellt.` : ""}` }; } n += 1; }
   await porten.fertig(); return { ok: true, text: "Eingestellt. Der Zwilling legt die ersten Aufträge in den nächsten Minuten hier vor. Ausgeführt wird nur nach Ja." };
 }
 const PORTEN = async () => (await import("../../zwillingRegler/vernetzung/pultPorten.js")).pultPorten();

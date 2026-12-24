@@ -50,7 +50,7 @@ export function startWacheEntscheid({ bootSichtbar = false, durchNotausgang = fa
  *  Posé à la main, comme public/boot-wache.js, et retiré dès que l'écran de
  *  démarrage s'en va. Rend la fonction qui le retire. */
 export function hilfeZeigen(doc, { onAbmelden = null, takt = 1000 } = {}) {
-  if (!doc || !doc.body || doc.querySelector("[data-anker='start.wache']")) return () => {};
+  if (!doc || !doc.body || doc.querySelector("[data-anker='start.wache']") || kopieDa(doc)) return () => {};   // MA-3 24.12 : son plan gardé est à l'écran, l'app attend le serveur ; « Neu laden » vient avec la LadeWache
   const box = doc.createElement("div");
   box.setAttribute("role", "alert");
   box.setAttribute("data-anker", "start.wache");
@@ -96,3 +96,6 @@ export function bootSichtbar(doc = typeof document !== "undefined" ? document : 
   if (!doc || typeof doc.querySelector !== "function") return false;
   return !!(doc.querySelector(".boot .boot-c") || doc.querySelector("#boot0"));
 }
+
+/** La copie du plan (components/StartLetzterPlan.jsx) est-elle à l'écran ? */
+function kopieDa(doc) { try { const e = doc.querySelector("[data-anker='start.letzter-plan']"); return !!(e && e.nodeType === 1); } catch { return false; } }

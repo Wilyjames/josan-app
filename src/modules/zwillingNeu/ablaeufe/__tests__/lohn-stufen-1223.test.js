@@ -5,7 +5,9 @@ vi.mock("../../../../lib/vernetzung/lauf.js", () => ({ wirkungAn: () => R.an, wi
 vi.mock("../../../../lib/vernetzung/gesten.js", () => ({ gesteVon: (g) => ({ ablauf: `A.${g}` }) }));
 vi.mock("../../../../lib/vernetzung/leser.js", () => ({ ablaufStufen: () => R.st, ablaufStufenLaden: async () => { R.geladen += 1; if (R.nachher) R.st = R.nachher; } }));
 vi.mock("../../../../lib/vernetzung/wirkung/paieMonat1223.js", () => ({ darfLohn: () => R.darf, LOHN_FAELLE: { kraftstoff: "k", fuhrpark: "f", vorschuss: "v", klaerung: "l", freigabe: "g", abschluss: "a", datev: "d" } }));
-import { lohnStufenFehlen, lohnStufenSetzen, LOHN_STUFE } from "../lohnStufen.js";
+const P = vi.hoisted(() => ({ rechte: false, profil: "lohn" }));
+vi.mock("../../../../lib/planspielRecht1223.js", () => ({ planspielRechteAn: () => P.rechte, tiefDarf: (gestern) => (P.rechte ? P.profil === "master" : gestern) }));
+import { lohnStufenFehlen, lohnStufenSetzen, LOHN_STUFE, stufenDarf, stufenWer } from "../lohnStufen.js";
 const alle = (stufe) => Object.fromEntries(["k", "f", "v", "l", "g"].map((x) => [`A.${x}`, { stufe, quelle: "eigen" }]));
 beforeEach(() => Object.assign(R, { an: true, darf: true, st: null, geladen: 0, nachher: null }));
 
@@ -14,6 +16,12 @@ describe("die Stufen der fünf Lohn-Abläufe", () => {
   it("eingestellt, auch bewusst niedrig : nichts zu sagen, keine zweite Lesung", async () => { for (const s of [3, 1, 0]) { R.st = alle(s); expect(await lohnStufenFehlen()).toEqual([]); } expect(R.geladen).toBe(0); });
   it("auf einem anderen Gerät eingestellt : neu gelesen ; nicht lesbar : null, nicht « fehlt »", async () => { R.st = {}; R.nachher = alle(3); expect(await lohnStufenFehlen()).toEqual([]); R.st = null; R.nachher = null; expect(await lohnStufenFehlen()).toBe(null); });
   it("Schalter aus oder ohne Beträge je Person : nichts", async () => { R.st = {}; R.an = false; expect(await lohnStufenFehlen()).toEqual([]); R.an = true; R.darf = false; expect(await lohnStufenFehlen()).toEqual([]); });
+  it("wer einstellt : mit planspiel:rechte_1223 der Administrator, ohne die Geschäftsführung ; Knopf, Satz und Nein sagen dasselbe", async () => {
+    const nein = { ablauf: async () => ({ fehler: true, code: "42501" }), fertig: async () => {} }, darf = (p) => { P.profil = p; return stufenDarf(p); };
+    expect(["master", "chefin", "lohn"].map(darf)).toEqual([false, true, false]); expect(stufenWer()).toMatch(/^Die Geschäftsführung/); expect((await lohnStufenSetzen([{ ablauf: "A.k" }], nein)).text).toBe("Nur die Geschäftsführung stellt das ein.");
+    P.rechte = true;
+    try { expect(["master", "chefin", "lohn"].map(darf)).toEqual([true, false, false]); expect(stufenWer()).toMatch(/^Der Administrator/); expect((await lohnStufenSetzen([{ ablauf: "A.k" }], nein)).text).toBe("Nur der Administrator stellt das ein."); } finally { P.rechte = false; }
+  });
   it("setzt höchstens « nach Ja » ; ein Nein des Servers wird gesagt, mit dem, was schon gilt", async () => {
     const l = [{ ablauf: "A.k", name: "x" }, { ablauf: "A.f", name: "y" }], p = { ablauf: vi.fn(async () => ({ stufe: 3 })), fertig: vi.fn(async () => {}) };
     expect(await lohnStufenSetzen(l, p)).toMatchObject({ ok: true }); expect(p.ablauf.mock.calls.map(([x]) => [x.ablauf, x.stufe])).toEqual([["A.k", 3], ["A.f", 3]]); expect(LOHN_STUFE).toBe(3); expect(p.fertig).toHaveBeenCalledTimes(1);

@@ -9,7 +9,7 @@
 export const ECHTZEIT_KARTE = {
   "app:aufgabenfilter": [["koordination"]],
   "app:berichtleser": [["koordination"],["nichtkonformitaeten"],["tagesbericht"]],
-  "app:stammdaten": [["abschluss"],["anschlaege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
+  "app:stammdaten": [["abschluss"],["anschlaege"],["antraege"],["bestaetigung"],["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"],["dateien"],["datencenter"],["durchfuehrung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["ln"],["lohn"],["lohnkosten"],["planungsfaelle"],["projekte"],["sonstige_antraege"],["statistik"],["unbestaetigt"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "app:uk-bedarf:geo-extern": [["unterkunft"]],
   "backup:excel-import:latest": [["projekte"]],
   "chat:abteilung_gesten_eigene": [["chat"],["chat-abt-buero"],["chat-abt-ma"],["chat-unread"]],
@@ -275,7 +275,7 @@ export const ECHTZEIT_KARTE = {
   "state:unterkunft_zuordnungen": [["abschluss"],["chat-unread"],["datencenter"],["dokumente"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["kraftstoff"],["lohn"],["lohnkosten"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "state:urlaubkuerzung": [["lohn"]],
   "state:verf": [["abschluss"],["bestaetigung"],["fahrgemeinschaft"],["planungsfaelle"],["unbestaetigt"],["unterkunft"]],
-  "state:verwaltung": [["abschluss"],["antraege"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["lohn"],["lohnkosten"],["nachweis"],["planungsfaelle"],["projekte"],["projektierung"],["qualis"],["sonstige_antraege"],["statistik"],["verwaltung"],["zwilling-ma"]],
+  "state:verwaltung": [["abschluss"],["antraege"],["dateien"],["datencenter"],["durchfuehrung"],["einsatzsteuerung"],["erloeszuordnung"],["fahrgemeinschaft"],["fuhrpark"],["ketten"],["kraftstoff"],["lohn"],["lohnkosten"],["nachweis"],["planungsfaelle"],["projekte"],["projektierung"],["qualis"],["sonstige_antraege"],["statistik"],["unterkunft"],["verwaltung"],["zwilling-ma"]],
   "state:wa": [["bestaetigung"],["durchfuehrung"],["einsatzsteuerung"],["ketten"],["planungsfaelle"],["projekte"],["projektierung"],["unbestaetigt"],["zeitbefund"]],
   "state:wa_ohne": [["durchfuehrung"],["einsatzsteuerung"],["ketten"],["projekte"],["projektierung"]],
   "state:warueck": [["abschluss"],["bestaetigung"],["einsatzsteuerung"],["ketten"],["kraftstoff"],["lohn"],["nachweis"],["planungsfaelle"],["sonstige_antraege"],["unbestaetigt"],["verwaltung"]],

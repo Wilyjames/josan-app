@@ -29,7 +29,7 @@ afterEach(() => { schalterLeserSetzen(null); _readFromFuerBank(null); W.gefallen
 const P = () => { const r = (n, v, ms) => () => warte(`porte ${n}`, v, ms); return { historieLesen: r("historie", { zeilen: W.daten.historie.zeilen }), historieSpanne: r("historie", { zeilen: W.daten.historie.zeilen }), fristenWirksam: r("fristen", { fristen: [] }, 300), ersatzOffen: r("ersatz", [], 300), vorausblickFakten: r("vorausblick", { regeln: [] }, 300), vorwarnungMelden: () => {} }; };
 const lauf = async (mit, profil = "chefin") => {
   schalterLeserSetzen(() => K); _readFromFuerBank(K); LOG.length = 0; const t0 = Date.now(), frueh = [];
-  const r = await leitstandLesen(HEUTE, { porten: P(), profil, messungLeser: () => warte("messung", { ok: 1 }, 200), ...(mit ? { kette: (d) => frueh.push({ d, ms: Date.now() - t0, log: [...LOG] }) } : {}) });
+  const r = await leitstandLesen(HEUTE, { porten: P(), profil, messungLeser: () => warte("messung", { ok: 1 }, 200), ...(mit === 'bild' ? { bild: (d) => frueh.push({ d, ms: Date.now() - t0 }) } : mit ? { kette: (d) => frueh.push({ d, ms: Date.now() - t0, log: [...LOG] }) } : {}) });
   return { r, frueh, ms: Date.now() - t0, log: [...LOG] };
 };
 const html = (d) => renderToStaticMarkup(<LeitstandPremiumAnsicht teil="oben" daten={d} faelle={W0.faelle} heute={HEUTE} jetzt={JETZT} />), still = (r) => JSON.parse(JSON.stringify({ ...r, stand: "Z" }));
@@ -47,6 +47,15 @@ describe("die Kette zuerst", () => {
   it("fehlt eine ihrer Quellen, zeigt sie nichts Vorläufiges: Leistungsnachweise, Freigaben, Soll", async () => {
     for (const k of ["state:ln", "state:ist"]) { W.gefallen.add(k); expect((await lauf(true)).frueh, k).toHaveLength(0); W.gefallen.clear(); }
     W.soll = { fehler: true, code: "" }; expect((await lauf(true)).frueh).toHaveLength(0);
+  }, 60000);
+  it("Z1 24.12: das erste Bild der Stadt kommt vor dem Rest, mit denselben Wochen und Leistungsnachweisen ; das Ergebnis am Ende ist dasselbe ; fehlt eine Quelle, kommt nichts Vorläufiges", async () => {
+    // die Leitung braucht dazu die Fehler der App (quellen.diagnose) ; in dieser Welt sind sie nicht gelesen: nichts Vorläufiges
+    expect((await lauf("bild", "chefin")).frueh.map((x) => x.d)).toEqual([null]);
+    for (const p of ["einsatzleiter", "qm"]) {
+      const ohne = await lauf(false, p), mit = await lauf("bild", p); expect(mit.frueh).toHaveLength(1); const d = mit.frueh[0].d; expect(mit.frueh[0].ms).toBeLessThan(mit.ms - 100); expect(still(mit.r)).toEqual(still(ohne.r));
+      for (const f of ["weeks", "lnState"]) expect(JSON.parse(JSON.stringify(d[f]))).toEqual(JSON.parse(JSON.stringify(mit.r[f]))); expect(d.wahr.durch).toEqual(mit.r.wahr.durch);
+    }
+    W.gefallen.add("state:ln"); expect((await lauf("bild", "qm")).frueh.map((x) => x.d)).toEqual([null]);
   }, 60000);
   it("eine Woche, die der Index nicht kennt, zählt nicht ; ohne Index gibt es keine Wochen", async () => {
     const erst = [], tag = W.daten.weeks.map((w) => w.tag), sp = { von: "2026-06-15", bis: "2027-02-08", nahVon: "2026-12-07", nahBis: "2027-01-11" }, o = { pause: async () => {} };
