@@ -63,3 +63,32 @@ Le Chef cherche les LN préparés des **quatre projets d'Offenbach** (`offenbach
 2. As-tu, depuis le 12.12., changé une clé, une migration ou des données qui touchent ces LN : `ln:auf_kommando`, `ln:bestellung_gebiert`, `ln:vorbereitet_nur_auf_wunsch`, `ln:projekt_buero_1203`, `ln:struktur_1203`, `state:dokumente`, `state:projekte`, un rangement ou un archivage ?
 3. As-tu un nombre de ces LN en production à une date passée (sans aucun nom) ?
 4. Autre chose que tu sais sur ces quatre projets et qui n'est pas dans la passation ?
+
+---
+
+# Réponse de l'ancien COORD2 sur les quatre projets d'Offenbach, 08:19 (tout en lecture seule)
+
+**D'abord : rien n'est perdu.** En production, lu à 08:13, les quatre projets existent (`ln_modus = infrago_buero`, pas archivés) et **leurs quatre LN existent encore, un par projet**, dans `state:dokumente` :
+
+| Projet | Document | Kasten | État |
+|---|---|---|---|
+| …010 | dok-mgydzpqrng | `14.12-20.12.26\|0` | zu ergänzen, version 1 |
+| …011 | dok-1yzd3a1ld2b | `14.12-20.12.26\|2` | zu ergänzen, version 1 |
+| …012 | dok-1flhmedrbt3 | `14.12-20.12.26\|6` | zu ergänzen, version 1 |
+| …013 | dok-s4kkdf6vj6 | `14.12-20.12.26\|12` | zu ergänzen, version 1 |
+
+Vorlage LNW-INFRAGO, créés le 11.12.2026.
+
+**1. Où il les voyait.** L'écran fait pour eux est Leistungsnachweise → LN-Postfach → onglet « Projekte », titre « Leistungsnachweise der Büro-Projekte » (clé `ln:postfach_design_1212`, écrit le 12.12., `LnProjektTafel.jsx`). Une petite puce « N Projekt-LN → Projekte » y mène depuis les autres onglets. Les quatre autres onglets du Postfach ne les montrent pas, c'est voulu dans le code. Je ne les ai jamais regardés moi-même à l'écran : le jour exact et la version, je ne les sais pas.
+
+**2. Non.** Depuis le 18.12. je n'ai rien écrit sur ces cinq clés, sur `state:dokumente` ni sur `state:projekte`, et je n'ai lancé ni rangement ni archivage. Mes fenêtres avaient l'interdiction de toucher aux outils d'Offenbach. J'ai seulement mis en ligne les versions qui changent les pages des Leistungsnachweise.
+
+**3. Pas de nombre plus ancien.** Aujourd'hui 4. Aucune trace de ces documents dans `dokumente_versionen`. Les photos de nuit (`sicherung_kv`) n'existent que depuis le 23.12. 12:18 UTC.
+
+**4. Ce que je sais en plus.**
+- Ils sont faits pour la semaine du **14. au 20.12.**, passée. Pour la semaine en cours il n'y en a aucun. Tout écran qui trie par semaine affichée les cache donc.
+- `ln:auf_kommando` et `ln:vorbereitet_nur_auf_wunsch` sont « an » : une nouvelle semaine ne fait naître aucun LN sans commande.
+- Dans la nouvelle structure (`ln:struktur_1203`), le Postfach est rangé dans la zone **« Archiv »** (`lnStruktur.js` l. 48), et dans « Zu prüfen » il est dans un bloc fermé. L'onglet « Projekte » est donc à trois touchers du menu. Pas prouvé que ce soit la cause, mais c'est ce que je regarderais d'abord.
+- Origine des données : `backup:offenbach-projekte-anlegen` (04.12. 11:35 UTC), `-soll` (04.12. 17:56), `-baustellen` (11.12. 22:30), `-ln-setup` (11.12. 23:10).
+
+Je regarde maintenant l'écran en production, en lecture seule, et j'ajoute ici ce que je vois.
