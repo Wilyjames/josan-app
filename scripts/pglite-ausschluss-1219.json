@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1822,
+ "anzahl": 1823,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -13,6 +13,7 @@
   "src/__tests__/a-mig-1115/material-spur-pglite.test.js",
   "src/__tests__/a-mig-1115/p89-sicht-pro-zelle-pglite.test.js",
   "src/__tests__/a-mig-1115/sicherung-teile-pglite.test.js",
+  "src/__tests__/a1-ln-fehlt-1224/falsche-schliessen-pglite.test.js",
   "src/__tests__/a2-sql-1113/arbzg-brutto-abgelehnt.rouge.test.js",
   "src/__tests__/a2-sql-fix-1113/buero-alter-monat-pglite.test.js",
   "src/__tests__/a2-sql-fix-1113/smart-relais-zweitprofile-pglite.test.js",
@@ -1435,6 +1436,7 @@
   "src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-stopp-haelt-1223-pglite.test.js",
+  "src/__tests__/zwilling-tag-vorbei-1224/tag-vorbei-pglite.test.js",
   "src/components/__tests__/hf4-p068-azk-an.test.js",
   "src/components/__tests__/r9-hf4-zahlfeld-paie.test.js",
   "src/lib/__tests__/alt-weg-1217-pglite.test.js",

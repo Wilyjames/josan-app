@@ -96,7 +96,7 @@ function AaMenue() {
   );
 }
 
-export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false, weiter = null, onAufgaben = null }) {
+export default function PersonLeser({ profil, personen = [], namen = {}, onWahl, datum = null, ansicht = null, laden = false, fehler = null, weiter = null, onAufgaben = null }) {
   const [eigen, setEigen] = useState(null);
   const telefon = useTelefon(designAn());
   const gesteuert = profil !== undefined;
@@ -117,7 +117,7 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
       <section className="tb-lz" data-gewaehlt={gewaehlt ? "ja" : undefined}
         aria-label={gewaehlt ? tt("Tagesbericht lesen") : tt("Person wählen")} data-anker={gewaehlt ? "tagesbericht.leser" : "tagesbericht.leser.wahl"}>
         <nav className="tb-lz-liste" aria-label={tt("Person wählen")}>
-          <p className="tb-lz-frage">{laden ? tt("Personen werden geladen …") : liste.length ? tt(wahlFrage()) : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
+          <p className="tb-lz-frage">{laden ? tt("Personen werden geladen …") : liste.length ? tt(wahlFrage()) : fehler ? String(fehler) : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
           {liste.length ? (
             <ul className="tb-lz-personen">
               {liste.map((p) => {
@@ -203,7 +203,7 @@ export default function PersonLeser({ profil, personen = [], namen = {}, onWahl,
 
   return (
     <section className="tb-personen" aria-label={tt("Person wählen")} data-anker="tagesbericht.leser.wahl">
-      <p className="tb-hinweis">{laden ? tt("Personen werden geladen …") : liste.length ? tt(wahlFrage()) : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
+      <p className="tb-hinweis">{laden ? tt("Personen werden geladen …") : liste.length ? tt(wahlFrage()) : fehler ? String(fehler) : tt("Keine Personen mit Tagesbericht in diesem Zeitraum.")}</p>
       {liste.map((p) => {
         const name = personAnzeige(p, namen);
         return (

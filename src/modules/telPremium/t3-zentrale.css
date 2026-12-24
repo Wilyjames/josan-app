@@ -485,7 +485,7 @@
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td) { min-width: 8rem; }
   html[data-tel-premium] body:not(:has(.maapp)) [data-anker="auditmappe.zustaendigkeit.tabelle"] :is(th, td):last-child { min-width: 40rem; }
   /* rangées : la flèche reste à droite du titre, l'état garde sa largeur */
-  html[data-tel-premium] body:not(:has(.maapp)) .koo-betraege .kf-lt-b > b { font-size: 1.125rem; white-space: nowrap; }
+  html[data-tel-premium] body:not(:has(.maapp)) .koo-betraege .kf-lt-b > b { font-size: var(--fs-lg); white-space: nowrap; }
   html[data-tel-premium] body:not(:has(.maapp)) .pjp-kopf { flex-wrap: nowrap; }
   html[data-tel-premium] body:not(:has(.maapp)) .pjp-kopf > .pjp-titelblock { flex: 1 1 0; min-width: 0; }
   html[data-tel-premium] body:not(:has(.maapp)) .pjp-zahl > .pjp-zahl-w { white-space: normal; }

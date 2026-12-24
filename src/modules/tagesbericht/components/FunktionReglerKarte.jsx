@@ -152,7 +152,7 @@ export default function FunktionReglerKarte({ modelle = [], funktionen = [], lau
         <div style={S.block} data-fregler-offen="">
           {liest ? <p className="tb-hinweis" style={S.muted} data-fregler-liest="">{tt("Wird gelesen …")}</p> : null}
           {last === null && !liest ? <p className="tb-hinweis" style={S.muted} data-fregler-nicht-gelesen="last">{tt("Gespeicherte Höchstlast")}: {tt(WW.nicht_gelesen)} — {tt("Durchspielen geht, Übernehmen nicht.")}</p> : null}
-          {!aktiveF.length ? <p className="tb-hinweis" style={S.muted} data-fregler-leer="">{tt("Keine Funktion vorhanden.")}</p> : (
+          {!aktiveF.length ? <p className="tb-hinweis" style={S.muted} data-fregler-leer="">{tt(zuordnungen === null ? "Die Funktionen sind nicht gelesen." : "Keine Funktion vorhanden.")}</p> : (
             <div style={S.form} data-fregler-form="">
               {feld("Welche Funktion?", (
                 <JosanWahl className="tb-feld-text" name={`${basis}-funktion`} value={fid} onChange={(e) => { setEin((x) => ({ ...x, funktion: e.target.value, last: "", haupt: BESETZUNG_WIE, vertretung: BESETZUNG_WIE })); setErgebnis(null); setMeldung(null); }} data-fregler-feld="funktion">
