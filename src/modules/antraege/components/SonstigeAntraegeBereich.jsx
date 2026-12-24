@@ -4,7 +4,7 @@
 //    teamleiter voient tout). genehmigen/ablehnen + Dokumentation.
 //    + Protocole des Check-ins (Pünktlichkeit → Note objective).
 // ============================================================
-import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
+import { bezug } from "../../gemeinsam/barrierefrei.js"; import { useEffect, useMemo, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx"; import SucheKopf from "../../suche/SucheKopf.jsx"; import { zuSchirm } from "../../suche/ziel.js"; import { antragSuchQuellen, antragSchluessel } from "../sucheQuellen.js";   /* SUCHE-MODULE L5 */
 import { tt } from "../../../i18n.js"; import { namenUngelesen } from "../../verwaltung/nameUngelesen1223.js"; import DatumZeitFeld from "../../../components/DatumZeitFeld.jsx";   // N4 (13.12, app-A MOYEN) : plus de datetime-local natif
 import { dateLabel, berlinZeit } from "../../../lib/dates.js"; import { useTauschAutoUmsetzen } from "../../autopilotPlanung/tauschAuto.js";   // AUTO-PLAN lot 2 (14.12) : autopilot:plan_1214 + zwilling:autopilot_1214 (AUS : rien)
 import { euro, clean } from "../../../lib/format.js";
@@ -559,9 +559,9 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
 
       <StatusHeute mitarbeiter={mitarbeiter} drole={drole} /><AltTauschVorschuss drole={drole} />
 
-      <section className="sec">
-        <div className="sec-h"><span className="sec-n">{secIkone("🟢")}</span>
-          <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({saGefallen && !checkins.length ? "—" : checkins.length})</span></div>
+      <SecFalte
+        kopf={<><span className="sec-n">{secIkone("🟢")}</span>
+          <span className="sec-t">{tt("CHECK-IN-PROTOKOLL")} ({saGefallen && !checkins.length ? "—" : checkins.length})</span></>}>
         <div className="sec-b">
           <div className="hint">{tt("„Ich bin vor Ort“ der Mitarbeiter — die Pünktlichkeit fließt in die objektive Note ein.")}</div>
           {!checkins.length && <div className="hint" style={{ marginTop: "var(--sp-2)" }}>{saGefallen ? tt("Check-ins nicht gelesen.") : tt("Noch keine Check-ins.")}</div>}
@@ -590,7 +590,7 @@ export default function SonstigeAntraegeBereich({ drole = "einsatzleiter", toast
             })}
           </div>
         </div>
-      </section>
+      </SecFalte>
     </div>
   );
 }

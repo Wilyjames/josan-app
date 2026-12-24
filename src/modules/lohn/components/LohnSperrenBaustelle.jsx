@@ -8,7 +8,7 @@
 //  Liste (../lohnSperrenBaustelle.js) trägt nur Namen und Gründe. Nicht
 //  gelesen heißt « nicht gelesen », nie « keine Sperre ».
 // ============================================================
-import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx";
+import { useMemo } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import SecFalte from "../../gemeinsam/SecFalte.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { hatRecht } from "../../../lib/rechte.js";
@@ -26,9 +26,9 @@ export default function LohnSperrenBaustelle({ week = null, bi = null, sd = null
   }, [darf, week, bi, sd, vwQ.data]);
   if (!darf || !week) return null;
   return (
-    <section className="sec" data-testid="lohnsperren-baustelle" data-anker="postfach.lohnsperren">
-      <div className="sec-h"><span className="sec-n">{secIkone("🔒")}</span><span className="sec-t">{tt("Lohnsperren dieser Baustelle")}</span>
-        {liste && <span className="sec-act"><span className="wchip slate">{liste.length}</span></span>}</div>
+    <SecFalte data-testid="lohnsperren-baustelle" data-anker="postfach.lohnsperren" offen={!!vwQ.isError || !!(liste && liste.length)}
+      kopf={<><span className="sec-n">{secIkone("🔒")}</span><span className="sec-t">{tt("Lohnsperren dieser Baustelle")}</span>
+        {liste && <span className="sec-act"><span className="wchip slate">{liste.length}</span></span>}</>}>
       <div className="sec-sub">{tt("Wessen Lohn-Freigabe gesperrt ist und warum — ohne Beträge.")}</div>
       <div className="sec-b">
         {vwQ.isError ? <div className="hint">{tt("Nachweise nicht lesbar — die Sperren können hier nicht gezeigt werden.")}</div>
@@ -40,5 +40,5 @@ export default function LohnSperrenBaustelle({ week = null, bi = null, sd = null
                   <span className="grow fns">{x.gruende.join(" · ")}</span>
                 </div>))}
       </div>
-    </section>);
+    </SecFalte>);
 }

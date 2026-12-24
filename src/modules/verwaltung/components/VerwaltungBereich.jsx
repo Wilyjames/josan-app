@@ -745,11 +745,13 @@ export function DokumentTypen({ vw, toast, einstellungen = null, akteur, rolle =
   return (
     <SecFalte
       kopf={<><span className="sec-n">{secIkone("🗂️")}</span>
-        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={zahlOderStrich(vw.dokumentTypen.length, QUELLE.personal)} quelle={VERWALTUNG_KEY} />)</span></>}
+        <span className="sec-t">{tt("DOKUMENTTYPEN — REGISTER")} (<GeleseneZahl n={zahlOderStrich(vw.dokumentTypen.length, QUELLE.personal)} quelle={VERWALTUNG_KEY} />)</span>
+      </>}
       akt={!form && !wacheFehler && <button className="btn-ghost sm no-print" style={{ margin: "0 12px" }}
           onClick={() => setForm({ name: "", kategorie: "schein", pflicht: false,
             voraussetzungFuerFunktionen: [],
-            warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}>
+            warnungTage: warnungTageText(null) })}>＋ {tt("Typ")}</button>}
+      >
       <div className="sec-b">{wacheFehler && <div className="hint orange" role="status" data-testid="verwaltung-schreibwache-refus">🔒 {wacheFehler}</div>}
         <div className="hint">{tt("Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier.")}{" "}
           {regel === "auch_fehlend"

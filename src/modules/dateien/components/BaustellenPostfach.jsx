@@ -546,7 +546,7 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
   ].filter(Boolean);
 
   return (
-    <Sec ic="➕" t="DOKUMENT HINZUFÜGEN"
+    <Sec ic="➕" t="DOKUMENT HINZUFÜGEN" falte
       sub={hinzufuegenSatz(modi.map(([v]) => v), tt)}>{/* 023-F4 (train) et REV 13 (ba-06) : la phrase ne promet que ce qui est offert — hinzufuegenSatz */}
       {/* Choix du type */}
       <div className="seg" style={{ marginBottom: 10 }}>
