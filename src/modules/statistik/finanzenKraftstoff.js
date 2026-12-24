@@ -93,3 +93,7 @@ export function ohneEinsatzEinbuchen(m, fuE, schluessel, zr) {
   }
   return m;
 }
+
+/** 24.12.2026 — dieselbe Zeile für die Reihen « Monat für Monat » und « je Woche » : was in der Periode `zr` keinem
+ *  Einsatz gehört. Ohne sie stand im selben Monat oben ein anderer Kraftstoff als in der Reihe. */
+export const ohneEinsatzSumme = (fuE, zr) => ((fuE && fuE.ohneEinsatz) || []).reduce((s, p) => (imZeitraum(p.datum, zr) ? s + p.betrag : s), 0);
