@@ -45,7 +45,8 @@ describe("Rechnungsregister ist leer", () => {
   });
   it("le Planspiel dit la même cause, même si d'anciens faits sont encore ouverts", () => {
     const fakten = (ids) => ids.map((id) => ({ id: `kompass:rechnung_fehlt:${id}`, daten: { ursache: id === "register-leer" ? "U" : "alt", objekte: [], baustelle: "Abzweig" } }));
-    const fall = (ids) => rechnung({ K: { BAU: {} }, FW: { fakten: () => fakten(ids), startF: () => null, WK: "KW", de: (x) => x, iso: (x) => x }, H: { nachFrist: (l) => l, faktTag: () => null, gemeldet: () => null } });
+    const rest = (o) => new Proxy(o, { get: (t, k) => (k in t ? t[k] : () => null) });
+    const fall = (ids) => rechnung({ K: { BAU: {} }, FW: rest({ fakten: () => fakten(ids), startF: () => null, WK: "KW", de: (x) => x, iso: (x) => x }), H: rest({ nachFrist: (l) => l, faktTag: () => null, gemeldet: () => null, seitWann: () => null }) });
     expect(fall(["14.12-20.12.26|0", "register-leer"])).toMatchObject({ titel: "Rechnungsregister ist leer", was: "U", eintraege: [] });
     expect(fall(["14.12-20.12.26|0"]).titel).toBe("Für 1 Baustellen-Woche fehlt die Rechnung");
   });

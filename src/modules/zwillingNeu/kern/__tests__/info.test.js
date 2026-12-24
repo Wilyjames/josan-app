@@ -26,8 +26,8 @@ describe("les sept réponses", () => {
   });
   it("un préavis réuni avec sa chose ne fait pas une deuxième chose : carte et thème disent le même nombre", () => {
     const n = [1, 2, 3], faelle = [...n.map((i) => f("pflicht_vor_einsatz", { id: `pflicht_vor_einsatz:${i}`, baustelle: `Probe ${i}`, tag: tag(0) })), ...n.slice(0, 2).map((i) => f("frist_droht", { id: `frist_droht:${i}`, text: "Frist heute: x", frist: tag(0), quelle: { regel: "pflicht_vor_einsatz", id: `pflicht_vor_einsatz:${i}` } }))];
-    const l = wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle } } } }), k = l.karten.find((e) => /^Pflichten/.test(e.was));
+    const l = wasLiegtBei({ profil: "chefin", jetzt, teile: { FILES: { chefin: { faelle } } } }), k = l.karten.find((e) => /Nachweise fehlen/.test(e.was));
     const g = (e) => punktVon({ id: "x", was: "x", ...e }, jetzt).gruppe; expect([g({ tag: tag(-3) }), g({}), g({ dringend: true }), g({ tag: tag(2) }), g({ tag: tag(20) })]).toEqual(["heute", "spaeter", "heute", "woche", "spaeter"]);
-    expect(l.zahlen.offen).toBe(5); expect(k.was).toBe("Pflichten vor dem Einsatz: 3"); expect(l.gruppen.find((g) => g.regel === "pflicht_vor_einsatz").anzahl).toBe(3); expect(punktVon(k, jetzt)).toMatchObject({ anzahl: 3 });
+    expect(l.zahlen.offen).toBe(5); expect(k.was).toBe("3 Nachweise fehlen für heute"); expect(l.gruppen.find((g) => g.regel === "pflicht_vor_einsatz").anzahl).toBe(3); expect(punktVon(k, jetzt)).toMatchObject({ anzahl: 3 });
   });
 });

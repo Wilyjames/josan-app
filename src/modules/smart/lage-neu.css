@@ -64,7 +64,7 @@
 .lgn-falte{border:1px solid var(--zn-linie);border-radius:.75rem;background:var(--zn-flaeche);padding:0 .75rem;min-width:0}
 .lgn-falte>summary{display:flex;align-items:center;min-height:2.75rem;font-size:var(--fs-md);font-weight:600;color:var(--zn-tinte);cursor:pointer}
 .lgn-falte[open]{padding-bottom:.75rem}
-.lgn-hilfe{margin:0 0 .5rem;font-size:var(--fs-lg);line-height:1.4;color:var(--zn-tinte)}
+.lgn-smart{margin:0 0 .5rem;font-size:var(--fs-md);line-height:1.4;color:var(--zn-tinte)}.lgn-smart b{font-size:var(--fs-3xl);font-weight:800;font-variant-numeric:tabular-nums}.lgn-hilfe{margin:0 0 .5rem;font-size:var(--fs-lg);line-height:1.4;color:var(--zn-tinte)}
 .lgn-zahlen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:0 0 .5rem}
 .lgn-zahlen>div{padding:.5rem .625rem;border-radius:.5rem;background:var(--zn-kasten)}
 .lgn-zahlen dt{font-size:var(--fs-md);color:var(--zn-leise)}.lgn-zahlen dd{margin:0;font-size:var(--fs-xl);font-weight:680;color:var(--zn-tinte)}
@@ -93,3 +93,11 @@
 .lgn-ursache>.iz-antworten{padding:.625rem 0 .375rem;border-top:1px solid var(--zn-linie)}
 /* l'ancienne Lage dans la neuve : la place du bouton J est déjà réservée par la page */
 .zn.lgn .lage.sx.start-seite{padding-right:0;padding-bottom:0}
+/* Zugänge und Server (Administrator) : chaque ligne porte son geste ; au téléphone, une longue liste reste dans sa boîte */
+.lgn-admin-z{--t:var(--zn-leise);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.375rem .75rem;align-items:center;min-height:2.75rem;padding:.625rem .75rem;border-inline-start:.25rem solid var(--t)}
+.lgn-admin-z[data-ton=rot]{--t:var(--zn-rot)}.lgn-admin-z[data-ton=gelb]{--t:var(--zn-gelb)}.lgn-admin-z[data-ton=gut]{--t:var(--zn-mint)}
+.lgn-admin-z b{display:block;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.lgn-admin-z small{display:block;font-size:var(--fs-md);color:var(--zn-leise);overflow-wrap:anywhere}
+.lgn-admin-z>div{display:flex;flex-direction:column;align-items:flex-end;gap:.25rem;max-width:22rem}
+.lgn-admin-z p{margin:0;font-size:var(--fs-md);overflow-wrap:anywhere}.lgn-admin-z p[data-ton=rot]{color:var(--zn-rot)}
+@container zn (max-width:44rem){.lgn-block[data-anker="lage.admin"] .lgn-block-kopf{height:auto;min-height:4.25rem;padding-block:.25rem}.lgn-admin{max-height:26rem;overflow-y:auto;overscroll-behavior:contain}.lgn-admin>li{flex:none}.lgn-admin-z{grid-template-columns:minmax(0,1fr)}.lgn-admin-z>div{flex-flow:row wrap;justify-content:flex-start;max-width:100%}}

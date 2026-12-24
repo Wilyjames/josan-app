@@ -18,7 +18,7 @@ import { tagesStand, anwesenZeile, anwesenDerSchicht, anwesenMerken, anwesenGeme
 import { beiDirRechnen } from "../../modules/zwillingMa/beiDir1222.js";
 import { nachtLaeuft, laeuftWort, rechtsErste } from "../../modules/maDesign2/plan/vorbei.js"; import { praesenz } from "../../modules/maDesign2/plan/planGesten.js";
 import { offeneAndereWochen } from "../../modules/maDesign2/plan/andereWochen.js";
-import { abgelehnteSchichten } from "../../lib/smart/lageMitarbeiter.js";
+import { abgelehnteSchichten, lageMitarbeiter } from "../../lib/smart/lageMitarbeiter.js";
 import { beifahrerMitarbeiter, BEIFAHRER_TEXT } from "../../lib/smart/beifahrerMitarbeiter.js";
 import { ABLAUF_STAND } from "../../lib/vorschauAblauf.js";
 import { treffpunktOhneWort } from "../../lib/treffpunkt.js";
@@ -90,6 +90,11 @@ describe("② ③ refusé n'attend plus ; les semaines suivantes sont nommées",
     setBestaetigungsTor({ conf: {}, conf2: nein, ab: "2026-08-04" });
     expect(abgelehnteSchichten(DATA, naechsteSchichtenVon(DATA, "Anna Probe", "a", JETZT)).size).toBe(1);
     expect(f(0)).toMatchObject([{ wi: 1, kw: 53, n: 1 }]);
+  });
+  it("la liste que lit Josan : une Schicht refusée n'est plus « Deine Zusage fehlt » (Z3, 24.12)", () => {
+    const f = (conf2) => { setBestaetigungsTor({ conf: {}, conf2, ab: "2026-08-04" }); return lageMitarbeiter({ data: DATA, person: { name: "Anna Probe", maId: "a" }, jetzt: JETZT }).schichten.map((x) => [x.tag, x.unbestaetigt]); };
+    expect(f({})).toContainEqual(["2026-12-28", true]);
+    expect(f(nein)).toContainEqual(["2026-12-28", false]); expect(f(nein)).toContainEqual(["2026-12-29", true]);
   });
   it("porte non chargée : aucun refus inventé ; plan non lu : aucune ligne", () => {
     setBestaetigungsTor(null);
