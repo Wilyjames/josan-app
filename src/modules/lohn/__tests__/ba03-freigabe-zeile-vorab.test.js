@@ -65,7 +65,7 @@ describe("Konditionen (Gültig ab) : Speichern / Zurücknehmen lisent le mois cl
     expect(REPO).toContain("await monatZu(konditionMonat(neu.gueltigAb));");
     expect(REPO).toContain("const zu = await monatZu(konditionMonat(alt.gueltigAb));");
     expect(KG).toContain("const zuText = (g) => { const m = konditionMonat(g); return m && zuStand[m] ? lohnMonatZuText(m) : \"\"; };");
-    expect(KG).toContain("disabled={!darf || !!fehler || laeuft || !!zuText(entwurf && entwurf.gueltigAb)} title={knopfGrund}");
+    expect(KG).toContain("disabled={!darf || !!fehler || gefallen || laeuft || !!zuText(entwurf && entwurf.gueltigAb)} title={knopfGrund}");
     expect(KG).toContain("disabled={!darf || laeuft || !!zuText(v.gueltigAb)}");
   });
 });

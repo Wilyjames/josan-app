@@ -11,7 +11,7 @@ describe("rien de replié dans la Lage", () => {
     expect(ort.every((x) => x > 0)).toBe(true); expect([...ort].sort((x, y) => x - y)).toEqual(ort);
     expect(s).not.toContain("Alle Zahlen und Ansichten");   // plus de clic en trop
   });
-  it("les Fristen montrent leurs Ketten, ouvertes", () => { expect(lies("src/modules/ketten/components/ErneuerungVorschlaege.jsx")).toContain("<details open>"); });
+  it("une Frist montre ses Ketten sans clic ; plusieurs réunies tiennent sur une ligne", () => { expect(lies("src/modules/ketten/components/ErneuerungVorschlaege.jsx")).toContain("<details open={g.fristen.length === 1}>"); });
   it("l'ordre du 22.12. vaut aussi pour le bas de la page (lage.rest) : l'information tout en bas, « Mehr » en dernier, le travail du jour d'abord", () => {
     const rest = /lage\.rest/, css = neuUntenCss().split("\n"), info = css.find((z) => z.includes("v2.lage.voll"));
     expect(info).toMatch(rest); expect(info).toContain("{order:2}"); expect(css.find((z) => z.includes("start.mehr") && z.includes("order:3"))).toMatch(rest);

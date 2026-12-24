@@ -25,8 +25,7 @@ import DatevPnrUebernahme from "./DatevPnrUebernahme.jsx"; import { VERTRAG_ZIEL
 
 const zahl = (x) => String(x).replace(".", ",");
 const datum = (iso) => (iso ? iso.split("-").reverse().join(".") : "");
-/** A6 23.12 : am Telefon ist jede Zeile eine Karte (24 Personen = 11 000 px vor den Stundenlöhnen). Dort zuerst fünf, oder nur die oben gewählte Person ; ein Tipp zeigt alle. */
-const TELEFON_ZEILEN = 5, amTelefon = () => typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(max-width: 640px)").matches === true;
+/** 24.12. (Chef : « tu me les remets ») : alle Zeilen, auch am Telefon ; die Liste rollt dort in ihrer Box. Nur eine gezielt geöffnete Person steht zuerst allein, ein Tipp zeigt alle. */
 const obenFehlt = (maId, s, ab) => { const n = Number(String(s).replace(",", ".")); return !maId ? "Mitarbeiter wählen" : !(n > 0) || n > 168 ? (String(s).trim() === "" ? "Stunden pro Woche eintragen" : "Stunden pro Woche zwischen 0 und 168") : !ab ? "„gültig ab“ angeben" : ""; };   // hf-vws-zeile-1120 : ce qui manque à la saisie du haut (mêmes conditions que le bouton)
 /** La personne qu'un autre écran a demandée (suche/ziel.js), prise une fois. Deux personnes du même nom sans numéro : aucune, on ne devine pas. */
 const zielMa = (l) => { const z = zielNehmen(VERTRAG_ZIEL); if (!z) return ""; const id = l.find((m) => m.id === z.schluessel); if (id) return id.id; const n = l.filter((m) => m.name === z.schluessel); return n.length === 1 ? n[0].id : ""; };
@@ -34,8 +33,8 @@ export default function VertragsWochenstunden({ sd, setStammdaten, gesperrt = fa
   const mitarbeiter = (sd && sd.mitarbeiter) || [];
   const [maId, setMaId] = useState(() => zielMa(mitarbeiter));   // « Vertragsstunden eintragen » : la personne du cas est déjà choisie, seule sa ligne est ouverte
   const [stunden, setStunden] = useState("");
-  const [ab, setAb] = useState(heuteIso()); const [alleZeigen, setAlleZeigen] = useState(() => !maId && !amTelefon()), [ziel] = useState(maId);
-  const gezeigt = alleZeigen ? mitarbeiter : maId ? mitarbeiter.filter((m) => m.id === maId) : mitarbeiter.slice(0, TELEFON_ZEILEN);
+  const [ab, setAb] = useState(heuteIso()); const [alleZeigen, setAlleZeigen] = useState(() => !maId), [ziel] = useState(maId);
+  const gezeigt = alleZeigen ? mitarbeiter : mitarbeiter.filter((m) => m.id === maId);
   const heute = heuteIso(); const vwsAn = vwsZeileAn(); const obenMa = mitarbeiter.find((m) => m.id === maId); const fehltOben = obenFehlt(maId, stunden, ab);   // n°114 : aucune lecture de plus sous AUS ne change le rendu
   const setzen = (id, tag, h) => {
     if (gesperrt) return;

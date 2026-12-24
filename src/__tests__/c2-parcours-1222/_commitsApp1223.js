@@ -3,8 +3,12 @@
 // la garde vérifie que MaHeute.jsx est intact ; l'état FINAL d'App.jsx, lui, est prouvé à l'octet contre la production h90 et h88 par les listes fermées
 // (titel-normal-ma-1222, reiter-ohne-emoji-1222, komplemente-1222). Un commit absent d'ici reste rouge.
 export const COMMITS_APP_1223 = Object.freeze([
+  "c8eec8514081417d9afdc065afe1bfcb818c12e4",   // A1 24.12 : une page s'ouvre en haut ; Krank pour aujourd'hui en premier (antraege:krank_zuerst_1224) ; le nombre du menu au bloc unique
   "7fa9d81f4d54a30b469496f65350860a45950a6f",   // Z5 : Urlaub refait au retour du serveur (fix:urlaub_nachholen_1224)
   "99fb017ae8b7e0c1191ad2545e7937fb968c955c",   // Z4 (24.12) : Material au téléphone, les deux tables comme le 22.12. (18 paires de moins dans A6_APP)
+  "fc5dfa953e684e46c51ce3a480c6861d1a1025d5",   // Z2 (24.12) : Kosten & Erlöse nennt eine nicht gelesene Kostenquelle (Z2_ZAHLEN_APP)
+  "5302d5ca5ecceb868263790ed431d0198668973a",   // Z2 (24.12) : les entrées du Kraftstoff de Kosten & Erlöse, comme la Statistik (Z2_ZAHLEN_APP)
+  "98a4c36e1a82d59dd4447f6e3000a4ab3384148f",   // Z2 (24.12) : Kosten & Erlöse und Rentabilität, gleiche Zahlen (Z2_ZAHLEN_APP) ; aucune ligne ajoutée
   "8601d7a4ec7bc5b9c81acccbb7befe0b38b72bc1",   // A5 : « Fertig » seulement quand le serveur l'a
   "bc23edd9bd7713fde093db6148b2a20acd49b278",   // Krank heute, K3 (MaHeute.jsx) : la Schicht de nuit en cours garde l'en-tête et son Feierabend
   "4e27cdbde20f32d3359367b30e8850eb3702b3b7",   // ma:start_ohne_akte_1224 (éteinte) : un Mitarbeiter sans Akte lit ce qu'il a à faire
