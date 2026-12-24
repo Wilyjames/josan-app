@@ -38,7 +38,7 @@ describe("onTeam(arg) → le fil du service dans Team", () => {
   });
   it("TeamMaB1 : startAbteilung ouvre le fil (abteilungKonvId, comme zurAbteilung) et n'est consommé qu'une fois", () => {
     expect(TEAM).toMatch(/const startKonv = startAbteilung && startAbteilung\.id \? abteilungKonvId\(startAbteilung\.id, name\) : null;/);
-    expect(TEAM).toMatch(/useState\(\(\) => \(startKonv \? "fil" : "list"\)\)/);
+    expect(TEAM).toMatch(/useState\(\(\) => \(startKonv \? "fil" : wilyAn && startAbteilung && startAbteilung\.wily \? "wily" : "list"\)\)/);   // 24.12 (team:wily_faden_1224) : le rond de Wily ouvre son chat ; clé éteinte, la liste, comme avant
     expect(TEAM).toMatch(/startKonv \? \{ art: "abteilung", konvId: startKonv/);
     expect(TEAM).toMatch(/if \(startAbteilung && onStartGenutzt\) onStartGenutzt\(\);/);
   });

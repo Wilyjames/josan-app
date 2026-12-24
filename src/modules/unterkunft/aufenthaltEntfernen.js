@@ -32,7 +32,7 @@ const _roh = {
     const u = alt.find((x) => x && x.id === id);
     const b = u && (u.belegungen || []).find((x) => x && x.id === belegungId);
     if (!b) return null;   // déjà retiré : un rejeu n'écrit rien
-    if (!aufenthaltKuenftig(b, heute))
+    if (!b.still && !aufenthaltKuenftig(b, heute))   // T4 24.12 : réservé, jamais annoncé → personne n'y a dormi sur ordre, il se reprend aussi le jour même
       throw new Error("Der Aufenthalt hat schon begonnen — Auszug setzen statt entfernen.");
     const neu = { ...u, belegungen: u.belegungen.filter((x) => x.id !== belegungId) };
     await sSet(UNTERKUNFT_KEY, { ...s, unterkuenfte: alt.map((x) => (x.id === id ? neu : x)) });

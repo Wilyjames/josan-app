@@ -7,7 +7,7 @@
 // ============================================================
 import { isoWoche, plusTage } from "../v2/kern/index.js";
 import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js";
-import { montagVon } from "./uebernehmen.js";
+import { montagVon } from "./montag.js";
 
 const txt = (v) => (v == null ? "" : String(v)).trim(), L = (x) => (Array.isArray(x) ? x : []);
 /** La valeur la plus fréquente ; à égalité, la plus grande (on ne propose pas moins que ce qui a été demandé). */

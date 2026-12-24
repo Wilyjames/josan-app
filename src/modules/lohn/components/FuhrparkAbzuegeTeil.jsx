@@ -67,7 +67,7 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
         {q.isLoading && <div className="skel-karte" aria-busy="true"><div className="skel skel-z lang" /><div className="skel skel-z mittel" /></div>}
         {!q.isLoading && (q.isError || d.materialUngelesen) && <div className="hint rot" role="alert" data-testid="lohn-abzuege-fuhrpark-lesefehler">{tt(q.isError ? "Fuhrpark-Abzüge nicht geladen — Seite neu laden." : "Vorschläge des Materials nicht gelesen — Seite neu laden.")}</div>}{/* M3 08.12 (audit Lohn n°13) : la lecture tombée se dit */}{!q.isLoading && !q.isError && !d.materialUngelesen && !d.offen.length && <div className="hint lohn-leer">{tt("Kein Abzug vorgeschlagen.")}</div>}
         {d.offen.map((v) => (
-          <div key={v.id} className="kf-item orange" data-testid="fuhrpark-abzug-offen" data-id={v.id}>
+          <div key={v.id} className="kf-item orange" style={{ marginTop: "0.6rem" }} data-testid="fuhrpark-abzug-offen" data-id={v.id}>
             <div className="kf-item-h">
               <b className="kf-item-t">{tt(ABZUG_ARTEN[v.art] || "Abzug")} · {v.maName || v.maId}</b>
               <span className="grow" />
@@ -83,7 +83,7 @@ export default function FuhrparkAbzuegeTeil({ monat = null, bearbeiter, toast, d
           </div>
         ))}
         {entschiedenMonat.map((x) => (
-          <div key={x.id} className={"kf-item " + (x.status === "bestaetigt" ? "blau" : "grau")} data-testid="fuhrpark-abzug-entschieden">
+          <div key={x.id} className={"kf-item " + (x.status === "bestaetigt" ? "blau" : "grau")} style={{ marginTop: "0.6rem" }} data-testid="fuhrpark-abzug-entschieden">
             <div className="kf-item-h"><b className="kf-item-t">{tt(ABZUG_ARTEN[x.art] || "Abzug")} · {x.maName || x.maId}</b><span className="grow" />
               <span className="kf-chip grau">{x.status === "bestaetigt" ? `✓ ${tt("abgezogen")} · ${auditFix1208An() ? monatText(x.monat) : x.monat}` : `✕ ${tt("abgelehnt")}`}</span>
               <span className="kf-chip blau">{euro(x.betrag)}</span></div>

@@ -1980,7 +1980,7 @@
     [
      1,
      98,
-     "Lese-Hook-Bausteine: ausQuery (TanStack→Lesung), netzLesen prüft für MA zuerst state:koordination/state:ketten (null=nicht lesbar) und ruft ablaufGesten.meine, traegerAusPlan (Funktionen mit Träger), wocheVon. Importiert weekEinsaetze aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Keine Schreibaufrufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "Lese-Hook-Bausteine: ausQuery (TanStack→Lesung), netzLesen prüft für MA zuerst state:koordination/state:ketten (null=nicht lesbar) und ruft ablaufGesten.meine, traegerAusPlan (Funktionen mit Träger), wocheVon. Importiert weekEinsaetze aus lib/woche.js (Lohn-Sperrbereich, nicht geöffnet). Keine Schreibaufrufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
     ],
     [
      99,
@@ -1990,7 +1990,7 @@
     [
      153,
      293,
-     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     "useMemo baut je Bereich eine Lesung: Schichten (weekEinsaetze), Anträge, Zeiten (Ist fehlt 14 Tage), LN (lnEintraege), Kraftstoff inkl. Lohnabzüge des MA, Fuhrpark (Bußgeld nur Büro), Material, Unterkunft mit Kaution, Netz, Glocken, Dokumente aus Cache; Büro: Konten, Stammdaten, Abläufe, Monate, Träger. maAusStamm nach ID. Schreibt nichts, keine Stufe. · Nachgelesen 19.12d (Diff seit 884df560b8): I156/I157c ma:sicht_nur_ich_1219 (AUS : rien) : vue MA, une ligne n'est la mienne que par l'id (meineId), jamais par le nom ; eigeneEinsaetze/eigeneUnterkuenfte. Lecture seule. · Lignes réancrées le 23.12 (diff depuis 8264e5fe3b5) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis b4a8e0a9749) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -7610,22 +7610,22 @@
    ]
   },
   "supabase/functions/ks-schaetz-waechter/index.ts": {
-   "lignes": 62,
+   "lignes": 146,
    "tranches": [
     [
      1,
-     62,
-     "Edge-Funktion ks-schaetz-waechter (Glocke 'Kraftstoff über der Wochenschätzung' serverseitig): nur Aufruf mit Service-Key (sonst 401), keine Uhr/kein Cron (Etappe 6 nicht begonnen); db-Zugriffe app_state, kv_tabellen_lesen, fahrzeuge; waechterLauf mit schaetzLauf und Schreibung über RPC ks_schaetz_glocken_fuehren; Profil system."
+     146,
+     "Edge-Funktion ks-schaetz-waechter (Glocke 'Kraftstoff über der Wochenschätzung' serverseitig): nur Aufruf mit Service-Key (sonst 401), keine Uhr/kein Cron (Etappe 6 nicht begonnen); db-Zugriffe app_state, kv_tabellen_lesen, fahrzeuge; waechterLauf mit schaetzLauf und Schreibung über RPC ks_schaetz_glocken_fuehren; Profil system. · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
   "supabase/functions/ks-schaetz-waechter/kern.js": {
-   "lignes": 50,
+   "lignes": 94,
    "tranches": [
     [
      1,
-     50,
-     "Kern des Wächters: Schalter read_from['kraftstoff:alarm_server'] zuerst gelesen, AUS = nichts gelesen/geschrieben ({aus:true}); unter AN Quellen bauen, Schalter-Leser auf die gelesene Karte setzen, lauf (schaetzLauf) und bei bereit fuehren (RPC) einmal; fehlt eine Quelle, keine Schreibung; berlinTag. Kein Autonomie-Niveau, nur An/Aus-Schalter."
+     94,
+     "Kern des Wächters: Schalter read_from['kraftstoff:alarm_server'] zuerst gelesen, AUS = nichts gelesen/geschrieben ({aus:true}); unter AN Quellen bauen, Schalter-Leser auf die gelesene Karte setzen, lauf (schaetzLauf) und bei bereit fuehren (RPC) einmal; fehlt eine Quelle, keine Schreibung; berlinTag. Kein Autonomie-Niveau, nur An/Aus-Schalter. · Lignes réancrées le 23.12 (diff depuis 18c36c0219bf4834566dcd93cb66bc62a2d34234) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

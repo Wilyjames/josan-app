@@ -11,12 +11,12 @@
 //      4 audit.parcoursKorrekturZuweisen  → audit.korrekturZuweisen  ≤ 3 : la personne responsable n'est pas lue aux
 //                                                                     Stammdaten (le brouillon dit « Bauleitung der Baustelle »,
 //                                                                     jamais un nom) ; Rückgängig = massnahmeZurueckziehen
-//      5 audit.parcoursKorrekturErledigt  → audit.korrekturErledigt  ≤ 3 : pas de retour (« fehlt » dans la dissection)
+//      5 audit.parcoursKorrekturErledigt  → audit.korrekturErledigt  ≤ 4 : Rückgängig = korrekturMeldungZuruecknehmen (24.12)
 //      6 audit.parcoursWirksamkeit        → audit.wirksamkeit        ≤ 2 : la preuve d'efficacité reste au QM
 //      7 audit.mappeZurueckziehen         → audit.mappeZurueckziehen ≤ 3 : stufe 4 = aucun ; Rückgängig = wiederherstellen
 //    D4.audit.qmNachfassen
-//      1 audit.qmNachfassen               → qm.nachfassen            ≤ 3 : la relance reste « nach Ja » (pas de Rückgängig :
-//                                                                     une cloche partie ne se reprend pas)
+//      1 audit.qmNachfassen               → qm.nachfassen            ≤ 4 : Rückgängig = nachfassenZuruecknehmen, la cloche
+//                                                                     s'éteint (24.12) ; le niveau réglé reste la prudence
 //  Lacunes : calculées sur ce que la Mappe PORTE (constats à la main, Gleis), sans recharger les sources de la semaine
 //  (mappeQuellenLaden, trop lourd pour un passage) : un maillon « nicht gemessen » n'est jamais pris pour « fehlt ».
 //  Nachfassen : la file des Tankanfragen (même lecture que la Bilanz, kraftstoffRepository.leitstand). Les Urlaubsanträge
@@ -30,6 +30,7 @@ import { nachfassenRepository, nachfassGlockeLaeuten } from "../../../modules/au
 import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js";
 import { antwortLage } from "../../antwortzeit.js";
 import { berlinTag } from "../../dates.js";
+import { nkRueckweg, nachfassenRueckweg } from "../../../modules/audit/rueckweg1224.js"; import { wer } from "../wer.js"; import { packen, auspacken, geschrieben } from "../../rueckweg.js";   // A1 24.12 : les retours
 
 const txt = (v) => (v == null ? "" : String(v).trim());
 const liste = (v) => (Array.isArray(v) ? v : []);
@@ -75,9 +76,11 @@ export const VERW_AUDIT_GESTEN = Object.freeze([
   { id: "audit.korrekturErledigt", ablauf: "D4.audit.auditMappeVorbereiten", schritt: "audit.parcoursKorrekturErledigt", text: "Korrektur als erledigt melden (Nachweis in der Kette vorhanden)",
     entwurf: (c) => ({ nk: c.nk, massnahme: c.massnahme }),
     ausfuehren: async (e) => {
-      pruefen(await register.korrekturMelden({ id: e.nk, massnahmeId: e.massnahme, text: "Vom Zwilling gemeldet: Nachweis in der Kette vorhanden" }));
-      return { nk: e.nk };
-    } },
+      const r = pruefen(await register.korrekturMelden({ id: e.nk, massnahmeId: e.massnahme, text: "Vom Zwilling gemeldet: Nachweis in der Kette vorhanden" }));
+      const m = liste(r.nichtkonformitaet && r.nichtkonformitaet.massnahmen).find((x) => x && x.id === e.massnahme);
+      return { nk: e.nk, am: (m && m.gemeldetAm) || null };
+    },
+    rueckgaengig: async (e, ctx, erg) => { await nkRueckweg.korrekturMeldungZuruecknehmen({ id: e.nk, massnahmeId: e.massnahme, am: geschrieben(erg, "am"), akteur: wer(ctx), grund: "Rückgängig: vom Zwilling gemeldete Korrektur ist wieder offen" }); } },
   { id: "audit.wirksamkeit", ablauf: "D4.audit.auditMappeVorbereiten", schritt: "audit.parcoursWirksamkeit", text: "Wirksamkeit der Korrektur festhalten",
     entwurf: (c) => ({ nk: c.nk }), deckel: 2, deckelGrund: "Der Nachweis der Wirksamkeit bleibt beim QM" },
   { id: "audit.mappeZurueckziehen", ablauf: "D4.audit.auditMappeVorbereiten", schritt: "audit.mappeZurueckziehen", text: "Audit-Mappe zurückziehen (Zeitraum vorbei, seither unverändert)",
@@ -90,10 +93,13 @@ export const VERW_AUDIT_GESTEN = Object.freeze([
   { id: "qm.nachfassen", ablauf: "D4.audit.qmNachfassen", schritt: "audit.qmNachfassen", text: "Bei einer überfälligen Tankanfrage nachfassen",
     entwurf: (c) => ({ art: "tankanfrage", refId: c.refId, werkstunden: c.werkstunden, stufe: c.stufe }),
     ausfuehren: async (e) => {
+      const vor = txt(((await nachfassenRepository.regardJe(e.art)) || {})[e.refId]);
       const r = await nachfassenRepository.nachfassen({ art: e.art, refId: e.refId, werkstunden: e.werkstunden });
       const gelaeutet = await nachfassGlockeLaeuten(r);
-      return { refId: e.refId, wiederholung: !!(r && r.wiederholung), gelaeutet: !!gelaeutet };
-    } },
+      return { refId: e.refId, wiederholung: !!(r && r.wiederholung), gelaeutet: !!gelaeutet, am: r && !r.wiederholung ? txt(r.nachgefasstAm) || null : null,
+        vorher: r && r.vorherNummer && vor ? packen({ ts: vor, nummer: r.vorherNummer }) : null };
+    },
+    rueckgaengig: async (e, ctx, erg) => { await nachfassenRueckweg.nachfassenZuruecknehmen({ art: e.art, refId: e.refId, am: geschrieben(erg, "am"), vorher: auspacken(erg.vorher), akteur: wer(ctx), grund: "Rückgängig: Nachfassen des Zwillings zurückgenommen" }); } },
 ]);
 
 export const VERW_AUDIT_AUSLOESER = Object.freeze([

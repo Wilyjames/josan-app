@@ -4,7 +4,7 @@
 //  · une source refusée, tombée ou absente ne donne RIEN (la condition reste « nicht gelesen »), jamais 0 ;
 //  · un cas trouvé n'entre que chez un profil qui atteint son écran ; les autres savent seulement qu'il y en a (« offen »).
 // LECTURE SEULE : rien n'est publié au serveur.
-import { frisch } from '../teile/graph.js'
+import { frisch } from './frisch.js'
 const obj = (v) => !!v && typeof v === 'object'
 /** Les règles, et la source de la file (lib/entscheidungen.js) que chacune lit. */
 export const NACHMESSEN = Object.freeze({ einweisung_fehlt: 'einweisungFehlt', fahrt_nach_planaenderung: 'fahrtNachPlanaenderung', unterkunft_fehlt: 'unterkunftFehlt' })

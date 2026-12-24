@@ -18,7 +18,7 @@ import { stundenlohnWartend, stundenlohnWartendAbo, STUNDENLOHN_WARTET_TEXT } fr
 export default function StundenlohnFeld({ maId, feld, value, ...rest }) {
   const w = useSyncExternalStore(stundenlohnWartendAbo, () => stundenlohnWartend(maId, feld), () => stundenlohnWartend(maId, feld));
   return createElement(Fragment, null,
-    createElement(TarifFeld, { ...rest, value: w ? w.wert : value }),
+    createElement(TarifFeld, { ...rest, "data-lohnfeld": `${maId}:${feld}`, value: w ? w.wert : value }),
     w && w.ohneNetz
       ? createElement("span", { className: "fns", role: "status", "data-testid": "stundenlohn-wartet" }, "⏳ " + tt(STUNDENLOHN_WARTET_TEXT))
       : null);
