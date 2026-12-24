@@ -4,6 +4,7 @@ import { anzeigeTag, berlinTag } from "../../lib/dates.js";
 import { sonstigeSatz } from "../ma-design/infoSatz.js";
 import { antraegeVon, statusInfo, typInfo } from "./logic.js";
 
+export const RUECKFRAGE_AN_DICH = "Rückfrage — wartet auf dich";
 const KLASSE = { gruen: "genehmigt", rot: "abgelehnt" };   // les pastilles de la liste d'à côté (st-chip), même couleur par sens
 const person = (mitarbeiter, id) => ((mitarbeiter || []).find((m) => m && m.id === id) || {}).name || "";
 /** Le jour de BERLIN de la demande : envoyée à 0 h 30, elle est d'aujourd'hui, pas d'hier (UTC). */
@@ -24,6 +25,6 @@ export function sonstigeKurz(antraege, meId, mitarbeiter = []) {
       bereich: "tausch", info: "Bis zu deiner Antwort bleibt die Schicht bei " + (a.name || "deinem Kollegen") + ".", knopf: "Antworten", klasse: "eingereicht", wort: "wartet auf dich", status: a.status }));
   const meine = antraegeVon(antraege, meId).map((a) => { const t = typInfo(a.typ), s = statusInfo(a.status);
     return { id: a.id, ic: t.ic, titel: t.label, detail: [a.betrag != null ? euro(a.betrag) : "", antragWorum(a, mitarbeiter)].filter(Boolean).join(" · "),
-      info: sonstigeSatz(a, { kollege: person(mitarbeiter, a.zielMitarbeiterId) }), bereich: a.typ === "vorschuss" ? "vorschuss" : "tausch", knopf: "Ansehen", frage: a.status === "rueckfrage" ? a : null, klasse: KLASSE[s.farbe] || "eingereicht", wort: s.label, status: s.key }; });
+      info: sonstigeSatz(a, { kollege: person(mitarbeiter, a.zielMitarbeiterId) }), bereich: a.typ === "vorschuss" ? "vorschuss" : "tausch", knopf: "Ansehen", frage: a.status === "rueckfrage" ? a : null, klasse: KLASSE[s.farbe] || "eingereicht", wort: s.key === "rueckfrage" ? RUECKFRAGE_AN_DICH : s.label, status: s.key }; });
   return [...anMich, ...meine];
 }

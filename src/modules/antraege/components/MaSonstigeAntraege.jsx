@@ -7,7 +7,7 @@ import { useEffect, useMemo, useRef, useState } from "react"; import { secIkone 
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { prepFile, anhangOderOhneNetz } from "../../../lib/files.js";
-import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import RueckfrageAntworten from "./RueckfrageAntworten.jsx";
+import { wartetInSchlange, WARTET_TEXT } from "../../../lib/ehrlicheRueckmeldung.js"; import { SONSTIGE_KEY } from "../repository.js"; import WartetAufNetz from "../../../components/WartetAufNetz.jsx"; import RueckfrageAntworten from "./RueckfrageAntworten.jsx"; import { RUECKFRAGE_AN_DICH } from "../sonstigeKurz.js";
 // TERRAIN Tausch (M1.ba-04, 12.11.2026) — SANS RÉSEAU, L'ÉCRAN DIT CE QUI S'EST PASSÉ. Le dépôt et le « ja » du collègue partent en
 // file (storage n°404) : l'écran disait « gesendet ». Et un document joint sans réseau faisait jeter `saveFile` (n°416) : message
 // brut, demande NON déposée. Règle K1-OFFLINE : la demande part sans le document, et l'écran le dit.
@@ -543,7 +543,7 @@ export default function MaSonstigeAntraege({ me, mitarbeiter = [], week, weeks =
                         « orange ») : une recette qui la lisait ne pouvait pas
                         les séparer. `data-status` porte la clé, jamais le mot
                         traduit — aucun changement visuel. */}
-                    <WartetAufNetz schluessel={SONSTIGE_KEY} liste="antraege" id={a.id} klasse="kf-chip orange"><span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.label)}</span></WartetAufNetz></div>
+                    <WartetAufNetz schluessel={SONSTIGE_KEY} liste="antraege" id={a.id} klasse="kf-chip orange"><span className={"kf-chip " + st.farbe} data-status={st.key}>{tt(st.key === "rueckfrage" ? RUECKFRAGE_AN_DICH : st.label)}</span></WartetAufNetz></div>
                   {antragWorum(a, mitarbeiter) && <div className="kf-item-z" data-testid="antrag-worum"><span>{antragWorum(a, mitarbeiter)}</span></div>}{/* MA-3 (23.12) : quelle Schicht, avec qui, demandé quand */}
                   {a.grund && <div className="kf-item-g">{a.grund}</div>}{a.typ === "vorschuss" && vorschussAbzugText(a) && <div className="kf-item-g" data-testid="ma-vorschuss-abzug">✂ {vorschussAbzugText(a, new Date(), tt)}</div>}{/* M1.ba-01 (12.11) : ce qui est retenu, et quand le reste est dû (antraege/logic.js vorschussAbzugText) */}
                   {a.bearbeitungNotiz && <div className="kf-item-g">{a.status === "rueckfrage" ? <b>{tt("Rückfrage")}: </b> : "📝 "}{a.bearbeitungNotiz}</div>}<RueckfrageAntworten antrag={a} onAntworten={onAntworten} nurLesen={nurLesen} />

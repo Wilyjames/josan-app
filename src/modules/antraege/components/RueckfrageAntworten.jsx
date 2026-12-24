@@ -4,11 +4,12 @@
 // Disposition pour un Tausch (App.jsx, `antworten`). Rien ne s'écrit ici : le statut reste au bureau, le serveur ne le laisse pas au Mitarbeiter.
 import { tt } from "../../../i18n.js";
 
-export default function RueckfrageAntworten({ antrag, onAntworten = null, nurLesen = false }) {
+export default function RueckfrageAntworten({ antrag, onAntworten = null, nurLesen = false, kurz = false }) {
   if (!antrag || antrag.status !== "rueckfrage" || !onAntworten) return null;
+  const wem = tt(antrag.typ === "vorschuss" ? "Der Lohnbuchhaltung antworten" : "Der Disposition antworten");
   return (
     <div className="kf-lt-akt no-print">
       <button type="button" className="btn-prim sm" data-anker="ma-rueckfrage-antworten" disabled={nurLesen} title={nurLesen ? tt("In der Ansicht nur lesen") : undefined}
-        onClick={() => onAntworten(antrag)}>💬 {tt(antrag.typ === "vorschuss" ? "Der Lohnbuchhaltung antworten" : "Der Disposition antworten")}</button>
+        aria-label={wem} onClick={() => onAntworten(antrag)}>💬 {kurz ? tt("Antworten") : wem}</button>
     </div>);
 }

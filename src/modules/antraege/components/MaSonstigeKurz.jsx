@@ -21,7 +21,7 @@ export default function MaSonstigeKurz({ me, mitarbeiter = [], onOeffnen, onAntw
       {zeilen.map((z) => (
         <div key={z.id} className="antr-item">
           <span className="antrag-ic sm">{z.ic}</span>
-          <div className="grow"><b>{tt(z.titel)}</b><span className="antr-detail">{z.detail}</span>{z.info && <div className="hint" data-anker="ma-antrag-info"><WartetAufNetz schluessel="state:sonstige_antraege" id={z.id} liste="antraege" klasse="" wort={NOCH_AUF_TELEFON}>{tt(z.info)}</WartetAufNetz></div>}<RueckfrageAntworten antrag={z.frage} onAntworten={onAntworten} nurLesen={nurLesen} /></div>
+          <div className="grow"><b>{tt(z.titel)}</b><span className="antr-detail">{z.detail}</span>{z.info && <div className="hint" data-anker="ma-antrag-info"><WartetAufNetz schluessel="state:sonstige_antraege" id={z.id} liste="antraege" klasse="" wort={NOCH_AUF_TELEFON}>{tt(z.info)}</WartetAufNetz></div>}<RueckfrageAntworten kurz antrag={z.frage} onAntworten={onAntworten} nurLesen={nurLesen} /></div>
           <button type="button" className="btn-ghost sm" data-anker="ma-antrag-bereich-oeffnen" aria-label={`${tt(z.titel)}: ${tt(z.knopf)}`} onClick={() => onOeffnen(z.bereich)}>{tt(z.knopf)}</button>
           <WartetAufNetz schluessel="state:sonstige_antraege" id={z.id} liste="antraege"><span className={"st-chip " + z.klasse} data-status={z.status}>{tt(z.wort)}</span></WartetAufNetz>
         </div>))}
