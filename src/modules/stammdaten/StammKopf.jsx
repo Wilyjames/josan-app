@@ -6,7 +6,7 @@ import { useRef } from "react"; import { useStammFalten, hinMelden } from "./Sta
 import "./stammZiele.css";   // M3.css-cibles (12.11.2026, wagon W5b-cibles-modules)
 
 export default function StammKopf({ darf, sd = null, tt = (s) => s }) {
-  const nav = useRef(null), falten = useStammFalten(nav), ohneTyp = kundenOhneTyp(sd);
+  const nav = useRef(null), ohneTyp = kundenOhneTyp(sd), falten = useStammFalten(nav, ohneTyp.length);
   // Nur Ziele zeigen, die für diese Rolle gerendert werden: Der Abschnitt
   // „Schreibrechte“ erscheint nur mit dem Recht, Rechte zu ändern.
   const da = STAMM_SPRUENGE.map((s) => s.sprung).filter((s) => s !== "rechte" || (darf && darf.rechte));
