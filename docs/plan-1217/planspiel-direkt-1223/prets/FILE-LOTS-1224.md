@@ -139,3 +139,5 @@ Forme : `sha | branche | ce que le Chef verra, une phrase | migration (dossier) 
 | 10:04 | 2cb1d990d49 | h176 = paie d7450a53be7, clés éteintes. h168 (5d337c8940a) : test seulement, production refusée par Cloudflare à 10:06, à reposer en premier |
 | 11:36 | clés | `kraftstoff:alarm_server` retirée en test et en production : l'écran pose de nouveau la cloche « Kraftstoff über der Wochenschätzung ». Retour : la remettre « an ». `unterkunft:nachfassen_nach_recht_1223` = an en test, comme en production |
 | 11:36 | serveur | fonction `kartenlink` du 24.12. posée en production (v7 → v8) : nom neutre vers les services de cartes |
+| 11:44 | e18f6c14060 | h168b-1224 = Fuhrpark: « Vorschlag übernehmen » steht wieder unter der Liste, wie am 22.12. @ 5d337c8940a |
+| 11:50 | b75b82c8091 | h182-1224 = Lohn: abgerechnete Stunden, zwei Grenzfälle @ 285419308ed |
