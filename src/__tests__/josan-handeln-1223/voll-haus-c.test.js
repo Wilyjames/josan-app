@@ -12,7 +12,7 @@ const { siebenOrdre } = await import("../../modules/assistent/siebenOrdre1224.js
 const { fahrgemeinschaftenRepository, fahrgemeinschaftRepository } = await import("../../modules/fahrgemeinschaft/repository.js");
 const { versatzIm, monatIm } = await import("../../modules/assistent/voll1224/haus-a5c.js");
 
-const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toISOString().slice(0, 10); const de = (iso) => iso.split("-").reverse().join(".");
+const JETZT = new Date(); const T = (n) => new Date(JETZT.getTime() + n * 864e5).toLocaleDateString("sv-SE", { timeZone: "Europe/Berlin" }); const de = (iso) => iso.split("-").reverse().join(".");
 const TAG = T(9), TAG2 = T(10); const MA = [["m1", "Max Muster"], ["m2", "Erika Beispiel"], ["m3", "Stefan Probe"], ["m4", "Alba Entwurf"]].map(([id, name]) => ({ id, name }));
 const WELT = { wissen: {}, file: {}, data: { stammdaten: { mitarbeiter: MA, kunden: [], baustellenAdr: { Hanau: "Bahnhof 1, 63450 Hanau" } }, weeks: [{ tag: "KWx", monday: TAG, blocks: [{ titles: Array(7).fill("Hanau"), days: Array(7).fill({}), pers: [] }, { titles: Array(7).fill("Fulda"), days: Array(7).fill({}), pers: [] }] }] } };
 const K = (drole) => ({ drole, person: { name: "Mia Master" } }), UK = K("unterkunft"), FG = K("fahrgemeinschaft");

@@ -225,7 +225,7 @@ function anders(k, q, { welt, kontext, jetzt, faden }) {
 }
 const WELT = /^(?:wie ?viele einwohner hat .+|was ist die hauptstadt (?:von|der|des) .+|wie (?:heißt|lautet) die hauptstadt (?:von|der|des) .+|wie (?:hoch|tief|groß|lang|alt) ist (?:der|die|das) (?:mond|sonne|erde|eiffelturm|zugspitze|mount everest|rhein|main|bundeskanzler\S*|weltall)|wer (?:hat|erfand) .+ erfunden|wer ist (?:der |die )?(?:bundes\S+|papst|präsident\S*|könig\S*) ?.*|wie (?:hat|haben|spielt|spielen) .+ (?:gespielt|bundesliga)|wie steht (?:der dax|der euro|die aktie .+))$/u;
 export function alltag(roh, o = {}) {
-  const q = txt(roh), z = { jetzt: new Date(), ...o }, k = kern(q); if (!k || q.length > 160) return null; const buero = !!(z.kontext && z.kontext.drole);
+  const q = txt(roh), z = { jetzt: new Date(), ...o }, k = kern(q); if (!k || q.length > 160) return null; const buero = !!(z.kontext && z.kontext.drole); if (!buero && /\bwecker\b|^weck mich\b/u.test(k) && !/\b(?:in|für)\b/u.test(k)) return null;   // den Mitarbeiter weckt sein Telefon (« Wecker laden », voll1224/ma6.js), keine Nachricht in der App
   if (buero && HEUTE_TUN.test(k)) return { satz: "Was muss ich heute tun?" };
   const davor = (z.faden || []).at(-1); if (HILF.test(k)) return { satz: "Was kannst du alles?" };
   if (UNKLAR.test(k)) return davor && davor.f && davor.f.art === "antwort" ? { satz: "Warum?" } : { satz: "Was kannst du alles?" };
