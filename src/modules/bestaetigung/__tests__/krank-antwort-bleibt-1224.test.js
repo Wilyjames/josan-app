@@ -9,8 +9,13 @@ import { lohnEntscheidSetzen } from "../../../lib/lohnEntscheide1111.js";
 import { KRANK_TAG_SCHALTER } from "../../../lib/krankTagAntwort1224.js";
 import { durchfuehrungRepository } from "../../durchfuehrung/repository.js";
 import { _resetDemo } from "../../notifications/repository.js";
+import { rechteDienst } from "../../../lib/dienste.js";
+import { DROLE_ORDER } from "../../../lib/roles.js";
 import { bestaetigungRepository, rueckRepository } from "../repository.js";
 import { sKey, schnappschuss } from "../logic.js";
+import { arbeitsliste } from "../../durchfuehrung/logic.js";
+import { antwortBestaetigt, mitAntwortBestaetigen } from "../../durchfuehrung/krankBestaetigt1224.js";
+import { krankTagFolge, krankTagFrage } from "../../durchfuehrung/components/KrankAmTag.jsx";
 const { MEM, setDemo, sGet } = speicher;
 const NAME = "Person Eins (erfunden)", ID = "ma-eins", TAG = "02.11-08.11.26", JETZT = new Date("2026-11-20T09:00:00.000Z"), TAGE = [0, 1, 2];
 const week = (() => { const b = emptyBlock(); b.titles[0] = "Bst Fiktiv"; const p = { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) };
@@ -34,5 +39,24 @@ describe("ouvrir le Wochenplan après la réponse", () => {
   it("les réponses ne se lisent pas : rien n'est touché", async () => { await dreiAntworten(); kaputt.key = "state:durchfuehrung"; expect((await abgleich()).faelle).toEqual([]); expect(await stand()).toEqual(["bestaetigt", "bestaetigt", "bestaetigt"]); });
   it("la réponse est retirée (« nicht durchgeführt ») : la Schicht n'est plus protégée, elle ne compte plus dans la paie", async () => { await antworte(0, { tagAntwort: "gearbeitet" }); await antworte(0, { status: "nicht_durchgefuehrt", grundId: "krank" });
     expect(meine().find((e) => e.tag === 0).wirk.lohn).toBe(false); });
+  it("le Wochenplan d'abord, la réponse ensuite : la ligne dit que la Schicht est payée dès qu'elle est confirmée", async () => {
+    const folge = async () => { const state = await sGet("state:durchfuehrung", {}), l = arbeitsliste(week, state, JETZT, meine()), z = l.find((x) => x.schichtKey === key(0)); return krankTagFolge(krankTagFrage(z, { state, week, antrag: { typ: "krank" }, ist: {}, liste: l })); };
+    await abgleich(); await bestaetigungRepository.list(TAG); await antworte(0, { tagAntwort: "gearbeitet" }); expect(await folge()).toContain("Wird bezahlt, sobald die Einsatzleitung die Schicht bestätigt");
+    const e = meine().find((x) => sKey(x) === key(0)); await bestaetigungRepository.antwort({ tag: TAG, name: NAME, maId: ID, schichtKey: key(0), status: "bestaetigt", grund: null, snap: schnappschuss(e, week.monday), quelle: "app" });
+    await bestaetigungRepository.list(TAG); expect(await folge()).toContain("Bezahlt wird die Schicht"); });
   it("clé éteinte : comme hier, les trois basculent", async () => { await dreiAntworten(); lohnEntscheidSetzen(KRANK_TAG_SCHALTER, false); await abgleich(); expect(await stand()).toEqual(["pendeln", "pendeln", "pendeln"]); });
+});
+
+describe("la réponse confirme aussi la Schicht (ABNAHME-2)", () => {
+  const vorher = async () => { await abgleich(); await bestaetigungRepository.list(TAG); }, zeile = (d) => meine().find((x) => sKey(x) === key(d));
+  const sag = async (d, tagAntwort, mehr = {}) => { const z = zeile(d); await antworte(d, { tagAntwort }); const r = await mitAntwortBestaetigen({ week, z, tagAntwort, st: "pendeln", drole: "einsatzleiter", akteur: "Eva Leitung", ...mehr }); await bestaetigungRepository.list(TAG); return r; };
+  const eintrag = async (d) => Object.values(await sGet("state:conf2", {}))[0].schichten[key(d)];
+  it("l'Einsatzleitung répond : la Schicht est confirmée à son nom, payée, et le reste au Wochenplan suivant", async () => { await vorher(); expect(zeile(0).unbestaetigt).toBe(true);
+    expect(await sag(0, "gearbeitet")).toBe(true); expect(await sag(1, "frueher_weg")).toBe(true); expect(zeile(0).unbestaetigt).toBeFalsy(); expect(zeile(0).wirk.lohn).toBe(true);
+    expect(await eintrag(0)).toMatchObject({ st: "bestaetigt", stellvertretend: true, erfasst_von: "Eva Leitung", quelle: "manuell", grund: "Krankmeldung am selben Tag: hat gearbeitet" }); await abgleich(); expect(await stand()).toEqual(["bestaetigt", "bestaetigt", "pendeln"]); });
+  it("sans le droit de confirmer : rien, la phrase reste ; avec le droit réglé dans Stammdaten : confirmée", async () => { await vorher(); const ohne = DROLE_ORDER.find((d) => !rechteDienst.darf("bestaetigung", d, null)); expect(ohne).toBeTruthy();
+    expect(await sag(0, "gearbeitet", { drole: ohne })).toBe(false); expect((await stand())[0]).toBe("pendeln"); expect(await sag(0, "gearbeitet", { drole: ohne, schreibRechte: { bestaetigung: [ohne] } })).toBe(true); });
+  it("rien à confirmer : déjà confirmée, refusée par la personne, réponse retirée, clé éteinte", async () => { expect(await sag(0, "gearbeitet")).toBe(false); await vorher(); expect(await sag(1, "gearbeitet", { st: "abgelehnt" })).toBe(false); expect(await sag(1, "")).toBe(false);
+    lohnEntscheidSetzen(KRANK_TAG_SCHALTER, false); expect(antwortBestaetigt(zeile(1), { st: "pendeln", drole: "einsatzleiter" })).toBe(false); });
+  it("mois clos : la commande refuse, comme dans Bestätigungen", async () => { await vorher(); await speicher.sSet("state:monatsabschluss", { "2026-11": { status: "geschlossen" } }); const z = zeile(2); await expect(mitAntwortBestaetigen({ week, z, tagAntwort: "gearbeitet", st: "pendeln", drole: "einsatzleiter", akteur: "Eva Leitung" })).rejects.toThrow(/abgeschlossen/); expect((await stand())[2]).toBe("pendeln"); });
 });

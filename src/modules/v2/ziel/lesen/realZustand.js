@@ -52,9 +52,10 @@ function funktionenAusPlan(ressourcen, zuteilungen, horizont) {
  * @param o.fremdPreise   { code: € je Schicht } lu d'une demande Machbarkeit ; null = non lu
  * @param o.echt          { antraege, qualis, schulungen, richter, abdeckungAn, serverSperreAn } : les sources et les juges sans paie de
  *                        l'appelant (KRISE-RESERVE, fix:krise_reserve_echt_1222) ; null = comme hier (registre et absences non lus)
+ * @param o.mittelQuellen { Fahrzeuge, Unterkunft, Material: "gelesen"|"nicht gelesen" } : l'état vrai lu par le moteur (ansicht/inverse/alleQuellen1224.js) ; null = comme hier
  * @param o.mitRichter    false : pas de juge R-B (mesure du moteur seul)
  */
-export function realZustand({ wochen = [], stammdaten = null, verf = null, von = "", bis = "", fremdPreise = null, mitRichter = true, echt = null } = {}) {
+export function realZustand({ wochen = [], stammdaten = null, verf = null, von = "", bis = "", fremdPreise = null, mitRichter = true, echt = null, mittelQuellen = null } = {}) {
   const weeks = (Array.isArray(wochen) ? wochen : []).map(wocheEntpacken).filter(Boolean);
   const pe = personalEingabeAusApp({ weeks: weeks.length ? weeks : null, sd: stammdaten, verf, von, bis, ...(echt || {}) });
   const bedarfe = pe.bedarfe.filter((b) => b.posten.some((p) => p.anzahl > 0));
@@ -81,7 +82,8 @@ export function realZustand({ wochen = [], stammdaten = null, verf = null, von =
           kosten: { betrag: preis, quelle: preis == null ? "auftrag.fremdPreise (nicht erfasst)" : "auftrag.fremdPreise" } } });
     });
   }
-  const quellen = { ...pe.quellen, "Funktionen aus dem Plan": weeks.length ? "gelesen" : "nicht gelesen", Fahrzeuge: "nicht gelesen", Unterkunft: "nicht gelesen", Material: "nicht gelesen" };
+  const quellen = { ...pe.quellen, "Funktionen aus dem Plan": weeks.length ? "gelesen" : "nicht gelesen", Fahrzeuge: "nicht gelesen", Unterkunft: "nicht gelesen", Material: "nicht gelesen",
+    ...(mittelQuellen && typeof mittelQuellen === "object" ? mittelQuellen : {}) };   // JUMEAU-3 24.12 (zwilling:ziel_alle_quellen_1224 ; AUS : null, les trois « nicht gelesen » d'hier)
   const regeln = { ruheMinuten: RUHE_MINUTEN };
   // R-B ne juge que les postes OUVERTS (les postes tenus restent à leur personne, planFest) et les personnes qui ont la
   // fonction (16.4 : ne recalculer que ce qui peut changer)

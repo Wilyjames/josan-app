@@ -177,7 +177,7 @@ export const vorMonat = (mk) => {
  *  vrai signe « − » (U+2212) : deux caractères pour la même idée, côte à
  *  côte. On aligne tout sur le signe typographique, celui qu'attend un
  *  document allemand. */
-const minus = (s) => String(s).replace("-", "−");
+const minus = (s) => String(s).replace("-", "−"); export const abzugWort = (v) => `${+v < 0 ? "+" : ""}${minus(eur(-(+v || 0)))}`;   // 24.12 : ce qui est rendu (« zu viel abgezogen ») porte un +, comme dans le PDF
 function ladeCsv(name, text) {
   const blob = new Blob([csvMitBom(name, text)], { type: "text/csv;charset=utf-8" });
   // MOBIL-B (30.11.2026) : le MÊME Blob, livré par la porte de sortie commune
@@ -1297,7 +1297,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
                     <td className="r tnum" data-lbl={tt("Grundlohn")}><b>{summeBlind ? tt(NICHT_GELESEN) : eur(summeGezeigt.grund)}</b></td>
                     <td className="r tnum" data-lbl={tt("Zuschläge")}><b>{summeGezeigt.zuschlagSum ? eur(summeGezeigt.zuschlagSum) : "–"}</b></td>
                     <td className="r tnum" data-lbl={tt("Brutto €")}><b>{summeBlind ? tt(NICHT_GELESEN) : eur(summeGezeigt.bruttoGerundet != null ? summeGezeigt.bruttoGerundet : summeGezeigt.brutto)}</b></td>
-                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{summeGezeigt.abzuege ? minus(eur(-summeGezeigt.abzuege)) : "–"}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{summeGezeigt.abzuege ? abzugWort(summeGezeigt.abzuege) : "–"}</b></td>
                     <td className={"r tnum" + (summeGezeigt.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
                       <b>{summeBlind ? tt(NICHT_GELESEN) : minus(eur(summeGezeigt.auszahlung))}</b></td><td />
                   </tr>{bruttoHinweisAn() && <tr><td colSpan={20} className="hint" data-testid="lohn-brutto-hinweis">{tt(LOHN_BRUTTO_HINWEIS)}</td></tr>}{/* P24 (K18.25) : ligne fixe sous la somme, AUS = rien */}
@@ -1366,7 +1366,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
         {/* n°113 : ce qui a été coupé sur CE mois, et ce qu'il reste à virer.
             Un versement négatif veut dire qu'on a retenu plus que le mois ne
             produit — il se montre en rouge au lieu d'être arrondi à zéro. */}
-        <td className="r tnum" data-lbl={tt("Abzüge")}>{A.abzuege ? minus(eur(-A.abzuege)) : "–"}
+        <td className="r tnum" data-lbl={tt("Abzüge")}>{A.abzuege ? abzugWort(A.abzuege) : "–"}
           {/* 05.09.2026 · S52 — DEUX RETENUES SE LISENT COMME DEUX RETENUES.
               « −12,57 € et −15,80 €, jamais −28,37 € en une » : le total reste
               en tête (c'est lui qui descend l'Auszahlung), et chaque décision
@@ -1377,7 +1377,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
             && <div className="hint" style={{ fontWeight: 400, marginTop: 2 }}>
               {A.abzugPositionen.map((p, i) => (
                 <div key={i} title={p.bezeichnung || ""}>
-                  {minus(eur(-(+p.betrag || 0)))} · {p.bezeichnung || tt("Abzug")}
+                  {abzugWort(p.betrag)} · {p.bezeichnung || tt("Abzug")}
                 </div>))}
             </div>}
         </td>
@@ -1853,7 +1853,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                       <td className="r tnum" data-lbl={tt("Abw. bez.")}>{g.katBetrag ? eur(g.katBetrag) : "–"}</td>
                       {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}>{+g.mindest > 0 ? eur(g.mindest) : "–"}</td>}
                       {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}>{+g.azkAuszahlung ? minus(eur(g.azkAuszahlung)) : "–"}</td>}{agVerlauf && <td className="r tnum" data-testid="lohn-verlauf-ausgleich" data-lbl={tt("Ausgleich Vormonat")}>{+g.ausgleich ? minus(eur(g.ausgleich)) : "–"}</td>}<td className="r tnum b" data-lbl={tt("Brutto €")}>{eur(g.brutto)}</td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}>{+g.vma ? eur(g.vma) : "–"}</td>}
-                      <td className="r tnum" data-lbl={tt("Abzüge")}>{g.abzuege ? minus(eur(-g.abzuege)) : "–"}</td>
+                      <td className="r tnum" data-lbl={tt("Abzüge")}>{g.abzuege ? abzugWort(g.abzuege) : "–"}</td>
                       {/* Un versement NÉGATIF est arithmétiquement juste et
                           pratiquement impossible : on a retenu plus que le
                           mois ne produit. Il ne se présente donc pas comme un
@@ -1879,7 +1879,7 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
                     <td className="r tnum" data-lbl={tt("Abw. bez.")}><b>{verlauf.summe.katBetrag ? eur(verlauf.summe.katBetrag) : "–"}</b></td>
                     {miVerlauf && <td className="r tnum" data-lbl={tt("Aufstockung 8 h")}><b>{eur(verlauf.summe.mindest || 0)}</b></td>}
                     {azkVerlauf && <td className="r tnum" data-lbl={tt("AZK-Geld")}><b>{minus(eur(verlauf.summe.azkAuszahlung || 0))}</b></td>}{agVerlauf && <td className="r tnum" data-lbl={tt("Ausgleich Vormonat")}><b>{minus(eur(verlauf.summe.ausgleich || 0))}</b></td>}<td className="r tnum" data-lbl={tt("Brutto €")}><b>{eur(verlauf.summe.brutto)}</b></td>{vmaVerlauf && <td className="r tnum" data-lbl={tt("VMA")}><b>{eur(verlauf.summe.vma || 0)}</b></td>}
-                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{verlauf.summe.abzuege ? minus(eur(-verlauf.summe.abzuege)) : "–"}</b></td>
+                    <td className="r tnum" data-lbl={tt("Abzüge")}><b>{verlauf.summe.abzuege ? abzugWort(verlauf.summe.abzuege) : "–"}</b></td>
                     <td className={"r tnum" + (verlauf.summe.auszahlung < 0 ? " red" : "")} data-lbl={tt("Auszahlung €")}>
                       <b>{minus(eur(verlauf.summe.auszahlung))}</b></td>
                     {periode === "woche" && <td />}

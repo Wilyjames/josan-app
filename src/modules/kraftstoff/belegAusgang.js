@@ -20,6 +20,7 @@ import { aufLeseWiederDa } from "../../data/leseBremse.js";
 export const BELEG_AUSGANG = "tank:beleg_ausgang_1224";
 export const AUSGANG_KEY = "v2:beleg-ausgang";
 export const BELEG_BLEIBT_TEXT = "Dein Beleg ist auf dem Telefon gespeichert. Er wird automatisch gesendet, sobald der Server antwortet.";
+export const ANFRAGE_BLEIBT_TEXT = "Deine Anfrage ist auf dem Telefon gespeichert. Sie wird automatisch gesendet, sobald der Server antwortet.";
 export const FOTO_WEG_TEXT = "Das Foto ist nicht mehr auf dem Telefon.";
 export const NOCHMAL_MS = 30000, LEGEN_MS = 4000;
 export function belegAusgangAn() { try { return schalterWertGemerkt(BELEG_AUSGANG) === "an"; } catch { return false; } }
@@ -45,12 +46,12 @@ function meine() { const k = kontoAktuell(); return k ? Object.entries(alle()).f
 /** Garde la photo et la saisie. Rend vrai seulement si TOUT est écrit : sinon l'écran marche comme avant. */
 export async function belegLegen({ schluessel, art, maId, args, fotos, jetzt = Date.now() }) {
   const konto = kontoAktuell(), l = lager();
-  if (!belegAusgangAn() || !konto || !l || !schluessel || !(fotos || []).length) return false;
+  if (!belegAusgangAn() || !konto || !l || !schluessel || (art !== "anfrage" && !(fotos || []).length)) return false;
   let uhr;
   try {
     await Promise.race([l.set(schluessel, { args, fotos }), new Promise((_, nein) => { uhr = setTimeout(() => nein(new Error("Ablage antwortet nicht")), LEGEN_MS); })]);
-    const e = { ...alle() }; for (const [k, v] of Object.entries(e)) if (v && v.refus && v.konto === konto && v.transaktionId === args.transaktionId) { delete e[k]; l.del(k).catch(() => {}); }
-    laufend.add(schluessel); schreiben({ ...e, [schluessel]: { konto, t: jetzt, art, maId: maId || null, transaktionId: args.transaktionId, betrag: args.belegBetrag } });
+    const e = { ...alle() }; for (const [k, v] of Object.entries(e)) if (v && v.refus && v.konto === konto && (art === "anfrage" ? v.art === art : v.transaktionId === args.transaktionId)) { delete e[k]; l.del(k).catch(() => {}); }
+    laufend.add(schluessel); schreiben({ ...e, [schluessel]: { konto, t: jetzt, art, maId: maId || null, transaktionId: args.transaktionId, betrag: args.belegBetrag, ...(art === "anfrage" ? { anfrage: args } : {}) } });
     return true;
   } catch { laufend.delete(schluessel); l.del(schluessel).catch(() => {}); return false; } finally { clearTimeout(uhr); }
 }
@@ -70,9 +71,10 @@ export function belegWartenLassen(schluessel) { laufend.delete(schluessel); meld
 /** Le serveur n'a rien jugé (panne, réseau, verrou ou Anfrage pas lus) : attendre. Tout le reste est une réponse. */
 export function belegSollWarten(err) {
   if (!err) return false;
-  if (err.monatUngelesen || err.sperreUnbekannt || istServerPanne(err)) return true;
+  if (err.wartet || err.monatUngelesen || err.sperreUnbekannt || istServerPanne(err)) return true;
   const text = String(err.message || err);
   if (/Transaktion nicht gefunden|^Kollision \(veraltet\)|Kein Beleg zu dieser/.test(text)) return !!leseFehlerFuer("state:fuelreq");
+  if (/^Erst bestätigen/.test(text)) return !!leseFehlerFuer("state:conf") || !!leseFehlerFuer("state:conf2");   // die Bestätigungen sind nicht gelesen
   if (/^Monat .*abgeschlossen/.test(text)) return !!leseFehlerFuer("state:monatsabschluss");
   if (typeof navigator !== "undefined" && navigator && navigator.onLine === false) return /fetch|netz|network|load failed|verbindung/i.test(text) || err.code === "datei_ohne_netz";
   return istNetzAusfall(err);
@@ -119,11 +121,17 @@ export function ausgangVerbinden(fn) {
 /** Texte stable pour `useSyncExternalStore` : mes envois qui attendent ou refusés. */
 export function ausgangText() { const m = belegAusgangAn() ? meine().filter(([k]) => !laufend.has(k)) : []; return m.length ? JSON.stringify(m) : ""; }
 
+/** MA-1 24.12 : la demande elle-même (« Neue Anfrage », « Notfall-Tankung »), pendant une panne. Encore ici : elle attend ; refusée au moment de partir : le motif. */
+function anfrageImAusgang(k, v) {
+  return { ...v.anfrage, id: "ausgang-" + k, imAusgang: true, createdAt: new Date(v.t).toISOString(),
+    ...(v.refus ? { status: "abgelehnt", ablehnungsgrund: `${v.refus.replace(/[.\s]+$/, "")}. Deine Anfrage ist nicht angekommen` } : { status: "eingereicht", offlineWartend: true }) };
+}
 /** L'Anfrage dit ce qui est vrai : Beleg encore sur le téléphone, ou refusé au moment de partir. Le serveur a déjà le Beleg : rien. */
 export function ausgangMarkieren(anfragen, text) {
   if (!text) return anfragen;
-  const je = new Map(); for (const [k, v] of JSON.parse(text)) je.set(v.transaktionId, { k, ...v });
-  return (anfragen || []).map((a) => {
+  const je = new Map(), neu = [], da = new Set((anfragen || []).map((a) => a && a.clientRequestId).filter(Boolean));
+  for (const [k, v] of JSON.parse(text)) { if (v.art !== "anfrage") je.set(v.transaktionId, { k, ...v }); else if (!da.has(v.anfrage.clientRequestId)) neu.unshift(anfrageImAusgang(k, v)); }
+  return [...neu, ...(anfragen || [])].map((a) => {
     const v = a && a.transaktion && je.get(a.transaktion.id); if (!v) return a;
     if (v.refus) return { ...a, belegAbgewiesen: /^Monat .*abgeschlossen/.test(v.refus) ? "Der Monat ist schon abgeschlossen" : v.refus };
     if (v.art === "nach") return { ...a, belegWartet: true };
