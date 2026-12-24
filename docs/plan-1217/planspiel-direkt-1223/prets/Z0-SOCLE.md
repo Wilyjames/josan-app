@@ -288,3 +288,14 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Pas un filtre de lecture comme 672000 : l'app relit et réécrit la ligne entière, un nom masqué à la lecture serait réécrit comme vrai.
 - Limites : le Verlauf garde les anciens identifiants (pas les noms) ; l'identifiant est une empreinte courte, pas un secret.
 - Tests : 14 nouveaux verts ; 4985 verts autour ; 3 rouges déjà rouges sur la base. Banc (clés de production) : chefin ouvre la chaîne d'une pièce médicale, le serveur ne renvoie que l'identifiant neutre. Pas fait : suite entière, Safari, vrai téléphone, vraie base.
+
+## 24.12 · c4/h98-kette-medizin-1224 @ faf5ea930de : la copie et le retour
+- 20261224000400 garde chaque nom remplacé (nettoyage ou vieille app) dans `ketten_medizin_kopie_1224`, fermée à tous les comptes. `ketten_medizin_zuruecksetzen()` compte, `(true)` remet noms, échéances et identifiants sans perdre ce qui est arrivé depuis. Effacé après 30 jours par la tâche de nuit `ketten-medizin-kopie-weg`.
+- Tant que la garde est posée, l'écriture suivante remplace de nouveau les noms. Pour un vrai retour : jouer l'inverse, puis remettre. L'inverse garde la copie tant qu'elle a des lignes.
+
+## 24.12 · Nombres production / tête B (46493e3064f contre c4/next-tout-1223 @ c7af9f9dafa, clés de production, monde inventé, 1440)
+- Menu : mêmes nombres à la Geschäftsführung et à la Verwaltung. 38/41 et 8/10 : photo prise avant la fin du recompte (Z2 le confirme).
+- Seul écart : Verwaltung & System 6 → 5. Une « Vertretung ohne Recht » se tait par 20261223307000, voulu : l'horloge donne déjà ce droit ce jour-là.
+- Bouton J : il compte des lignes, dans les deux versions. Einsatzleitung 47 cas en 16 lignes (32 cas dans une ligne) ; QM 74 cas en 31 lignes (32 et 13). Chaque cas une seule fois, aucun perdu.
+- À regarder : pendant 40 à 60 s au banc, le bouton J et l'Einsatzleitung disent « 1 offene Entscheidung » avant 16. Un nombre pas fini se montre comme un vrai nombre. Pareil en production.
+- La tête B n'a pas encore 083db383495 (Wochenplan, 51 → 8 Konflikte) ni la correction « Neuer Auftrag : neu seit » de la production.
