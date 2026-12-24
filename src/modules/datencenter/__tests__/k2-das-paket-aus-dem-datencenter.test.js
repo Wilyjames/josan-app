@@ -32,7 +32,7 @@ import { verlaufListe, setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { nachweisPaketVorbereiten, erwartungenFuer } from "../nachweisPaketVorbereiten.js";
 import { lnPostfachRepository } from "../../ln/postfachRepository.js";
 import { schichtenAusWochen } from "../../ln/postfachRadar.js";
-import { DECKUNG } from "../../../lib/dokument/deckung.js";
+import { DECKUNG } from "../../../lib/dokument/deckung.js"; import { medizinProfilSetzen, medizinZuruecksetzen } from "../../verwaltung/medizinUrteil.js";
 import { LNW_VORLAGE_ID } from "../../../lib/lnwVordruck.js";
 import { LNW_INFRAGO } from "../../../lib/kunden.js";
 import { D_ANGENOMMEN } from "../../../lib/dokument/objekt.js";
@@ -109,6 +109,12 @@ describe("CHAÎNE · le paquet du Datencenter et sa couverture", () => {
     expect(r.deckung.ergebnis).toBe(DECKUNG.TEILWEISE);
     expect(r.deckung.fehlend.map((f) => f.datum)).toEqual(["2026-09-30"]);
     expect(r.manifest.luecken.some((l) => l.code === "anforderung_offen")).toBe(true);
+  });
+
+  it("23.12.2026 : un poste qui ne lit pas le médical ne note pas le catalogue (il peut recevoir un nom neutre) ; celui qui le lit, oui", async () => {
+    await sSet("state:dokumente", [LN]);
+    const eins = async (p) => { medizinProfilSetzen(p); const r = await nachweisPaketVorbereiten({ ziele: ZIELE, zeitraum: ZEITRAUM, weeks: WEEKS, drole: p, jetzt: JETZT }); return r.katalogBeobachtet; };
+    try { expect(await eins("teamleiter")).toMatchObject({ geaendert: false, grund: "nicht_notiert" }); expect((await eins("verwaltung")).grund).not.toBe("nicht_notiert"); } finally { medizinZuruecksetzen(); }
   });
 
   it("aucune Schicht confirmée : la couverture n'est PAS mesurée, et le paquet le dit toujours", async () => {

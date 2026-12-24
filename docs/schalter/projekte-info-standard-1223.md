@@ -28,3 +28,5 @@ update public.app_config set value = value || '{"projekte:info_standard_1223": "
 Retirer l'entrée : les écrans d'hier reviennent au prochain chargement.
 
 Banc : `src/modules/projekte/__tests__/info-standard-1223.test.jsx`, `src/modules/projektierung/__tests__`.
+
+**Place (Chef, 23.12, 23:05 : « ganz unten »)** : la carte est tout en bas de la page, après tout le reste, fermée sur une ligne ; un clic l'ouvre. La carte « Zwilling · Projekte » et « Heute zu tun » restent à leur place. Le reste de la page est celui d'aujourd'hui (`src/modules/gemeinsam/GanzUnten.jsx`). Ceci remplace ce qui est dit plus haut sur la place.

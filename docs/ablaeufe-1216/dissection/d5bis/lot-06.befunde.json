@@ -646,7 +646,7 @@
    },
    "signal": {
     "name": "vorausblick.ablauf.treffer",
-    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:89"
+    "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:90"
    },
    "schritte": [
     {
@@ -669,7 +669,7 @@
       "5": "Regler ohne Wirkung: kein Lernen"
      },
      "ausfuehrung": {
-      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:93",
+      "1": "src/modules/zwillingRegler/q2/bandPrognose.js:94",
       "2": null,
       "3": null,
       "4": null,
@@ -971,7 +971,7 @@
    "id": "nachweis_ablauf",
    "urteil": "ersetzt",
    "durch": "D5.vorausblick.nachweisVorEinsatz",
-   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:86"
+   "beleg": "src/modules/zwillingRegler/q2/bandPrognose.js:87"
   },
   {
    "id": "nachtrag",

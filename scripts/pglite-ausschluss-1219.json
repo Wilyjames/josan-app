@@ -1,7 +1,7 @@
 {
  "regel": "n°46 / n°48 — NON PROUVÉ (PGlite) : hors suite par défaut, la garde les refuse si on les lance",
  "quelle": "docs/c3/garde-pglite-1219-bancs.txt",
- "anzahl": 1822,
+ "anzahl": 1821,
  "pfade": [
   "scripts/c2-403/__tests__/c2-403-c2.test.mjs",
   "scripts/c2-403/__tests__/c2-403-erschoepft.test.mjs",
@@ -1430,7 +1430,6 @@
   "src/__tests__/zwei-tabs-c1/selbst-stopp-zwei-tabs.test.js",
   "src/__tests__/zwilling-medizin-filter-1223/falsch-fehlt-pglite.test.js",
   "src/__tests__/zwilling-medizin-filter-1223/filter-pglite.test.js",
-  "src/__tests__/zwilling-medizin-filter-1223/typ-name-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-direkt-1223-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-einmal-1223-pglite.test.js",
   "src/__tests__/zwilling-schirm-1223/zwilling-schirm-1223-pglite.test.js",

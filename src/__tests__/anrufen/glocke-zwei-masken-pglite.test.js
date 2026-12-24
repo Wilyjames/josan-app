@@ -26,6 +26,7 @@ import { KONTEN, als, DF_ALLE } from "../droits-fuites/_basis.js";
 const MIG = path.join(RACINE, "supabase", "migrations");
 const A140200 = "20261106140200_anrufen_glocke_melder_vom_server.sql";
 const Z140300 = "20261106140300_glocke_meldungen_zwei_masken.sql";
+const A5_540200 = "20261223540200_eskalation_dokument_nennt_1223.sql";   // 23.12.2026 : redéfinit glocke_meldungen (les deux masques compris) ; elle demande droits-fuites, donc elle serait rejouée APRÈS 120500 et le constat ne se mesurerait plus — hors de ce monde, comme 140300 ; son banc : a5-mitteilungen/eskalation-dokument-nennt-pglite
 const ROLLBACK_140300 = fs.readFileSync(path.join(RACINE, "docs", "AUTOPILOT", "VT2609", "LAUF-4", "POSE-GLOCKE-140300", "rollback-140300.sql"), "utf8");
 //  Le retour arrière de droits-fuites pour CETTE fonction (082aefc7d, en-tête de 120500 l.100) :
 //  « 140300 posée ? la défaire d'abord » (⑩ de 120500 rejoué), puis glocke_meldungen de 20261106140200.
@@ -60,7 +61,7 @@ beforeAll(async () => {
   const L = migrationsListe();
   for (const f of DF_ALLE.concat([A140200, Z140300])) expect(L.map((x) => path.basename(x)), `l'arbre fusionné porte ${f}`).toContain(f);
   const nom = (x) => path.basename(x);
-  const avant = L.filter((x) => !DF_ALLE.includes(nom(x)) && nom(x) !== Z140300);
+  const avant = L.filter((x) => !DF_ALLE.includes(nom(x)) && nom(x) !== Z140300 && nom(x) !== A5_540200);
   const nachDf = []; for (const f of avant) { await db.exec("begin"); try { await spielen(db, f); await db.exec("commit"); } catch { await db.exec("rollback"); nachDf.push(f); } }   // … 140200 (train 22) ; INVENTAIRE ZÉRO (A.t32, décision A.chef-train) : une migration qui dépend de DF (ex. 304200 → verlauf_med_verdeckt) n'y tient pas encore : annulée entière, rejouée APRÈS DF
   for (const f of DF_ALLE) await spielen(db, L.find((x) => nom(x) === f)); for (const f of nachDf) await spielen(db, f);   // droits-fuites, puis ce qui en dépend, dans l'ordre des numéros (sans filet : doit passer)
   await db.exec(fs.readFileSync(SEED, "utf8"));
