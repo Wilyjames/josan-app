@@ -52,7 +52,9 @@ const hoertSprache = (s) => { if (SPRACHEN.includes(s)) return true; try { retur
 export const sicherVerstanden = (t, sprache) => (!maStimme(t) ? 0 : ideen(t, sprache) ? 2 : 1);
 /** Der gehörte Satz einer anderen Sprache : Ziffern, wo Josan Ziffern liest ; versteht Wily den Satz nur in Wörtern, bleiben die Wörter. */
 export function textDerSprache(roh, sprache) {
-  const t = String(roh || "").replace(/i\u0307/g, "i").replace(/\s+/g, " ").trim(), z = zahlenSchreiben(t, sprache), x = z !== t && sicherVerstanden(z, sprache) < sicherVerstanden(t, sprache) ? t : z;
+  let t = String(roh || "").replace(/i\u0307/g, "i").replace(/\s+/g, " ").trim();
+  if (sprache === "fr") t = t.replace(/(^| )(?:mes|mais) (?:épices|épis|épi|et pays)(?= |$)/gi, "$1mes EPI").replace(/(^| )suis of(?= |$)/gi, "$1suis off");   // « EPI » und « off » kennt das französische Modell nicht
+  const z = zahlenSchreiben(t, sprache), x = z !== t && sicherVerstanden(z, sprache) < sicherVerstanden(t, sprache) ? t : z;
   return x ? x[0].toLocaleUpperCase(sprache) + x.slice(1) : "";
 }
 /** Stille nach dem Start, ohne ein einziges Wort : dann « no-speech ». */

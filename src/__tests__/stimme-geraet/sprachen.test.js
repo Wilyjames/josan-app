@@ -25,6 +25,7 @@ describe("Zahlen, Uhrzeiten, Tage", () => {
   };
   for (const [l, paare] of Object.entries(gut)) it(l, () => { for (const [a, b] of paare) expect(zahlenSchreiben(a, l)).toBe(b); });
   it("Deutsch bleibt, wie es ist", () => expect(zahlenSchreiben("von sieben bis drei", "de")).toBe("von sieben bis drei"));
+  it("Französisch : « EPI » und « off », die das Modell nicht kennt", () => { expect(textDerSprache("mais épices sont arrivés", "fr")).toBe("Mes EPI sont arrivés"); expect(textDerSprache("quand est-ce que je suis of", "fr")).toBe("Quand est-ce que je suis off"); expect(textDerSprache("les épices", "fr")).toBe("Les épices"); });
   it("was Wily nur in Wörtern versteht, bleibt in Wörtern", () => { expect(textDerSprache("i'll be ten minutes late", "en")).toMatch(/^I'll be (ten|10) minutes late$/); expect(textDerSprache("i\u0307zin almak istiyorum", "tr")).toBe("İzin almak istiyorum"); });
 });
 
