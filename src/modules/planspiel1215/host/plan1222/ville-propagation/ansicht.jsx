@@ -2,13 +2,13 @@
 //  PLANSPIEL 1222 · VILLE-PROPAGATION — ce qu'on lit à côté de la carte. Le dessin principal reste la VILLE : toucher un incident
 //  allume ses traits. Ici : le dossier touché (ses causes, ses Schichten, qui est touché, quand c'est fini), jamais un nom.
 // ============================================================
-import { lazy, Suspense } from "react";
+import { Suspense } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { stundenText, wannText } from "./modell.js";
 import { WEGE, PROFIL_NAME } from "./orte.js";
 import { KETTEN } from "./ketten.js";
 
 const n = (x, eins, viele) => `${x} ${x === 1 ? eins : viele}`;
-const HandGesten = lazy(() => import("../hand/HandGesten.jsx"));
+const HandGesten = faul(() => import("../hand/HandGesten.jsx"), { still: true });
 const ROLLE = { handelt: "handelt", reagiert: "wird informiert", prueft: "prüft mit" };
 const STAND = { neu: "noch nicht gelesen", gelesen: "gelesen", uebernommen: "übernommen", ausgefuehrt: "ausgeführt", ergebnis_geprueft: "Ergebnis geprüft" };
 

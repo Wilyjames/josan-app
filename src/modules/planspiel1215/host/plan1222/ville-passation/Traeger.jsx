@@ -1,11 +1,11 @@
 // PLANSPIEL 1222 · ville-passation (K5) — « Wer trägt es jetzt » : deux bureaux, les dossiers posés sur celui qui les porte. Un dossier
 // n'est dessiné qu'une fois, donc sur un seul bureau. Et la porte rouge « Eilt » : droit à la direction, par la main existante.
-import { Suspense, lazy, useState } from "react";
+import { Suspense, useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { Kiste, Mensch, P, poly } from "./bau.jsx";
 import { NG, datumText } from "./modell.js";
 import { eilAktion } from "./traeger.js";
 
-const Uebernehmen = lazy(() => import("../hand/HandUebernehmen.jsx"));
+const Uebernehmen = faul(() => import("../hand/HandUebernehmen.jsx"), { still: true });
 const FACH = 6;
 function Tisch({ x, da, offen, fertig, titel }) {
   const rand = da ? "#C9B8FF" : "#3B5A70";

@@ -1,12 +1,12 @@
 // PLANSPIEL 1222 · ville-passation (K5) — l'étage « Was hat es gebracht » : une décision suivie de la prévision jusqu'à l'euro, sept pièces
 // dessinées à la suite (audit AU-8.7). Une porte fermée = ce qui manque. Le reste d'une décision à moitié faite se reprend ici, par la
 // main existante, qui relit tout et refuse ce qui est déjà fait (AU-8.5).
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react"; import { faul } from "../../../../../components/FaulerBildschirm.jsx";
 import { Huelle, Kiste, Mensch, P, blatt } from "./bau.jsx";
 import { NG } from "./modell.js";
 import { faelleAus } from "./wirkung.js";
 
-const Gesten = lazy(() => import("../hand/HandGesten.jsx"));
+const Gesten = faul(() => import("../hand/HandGesten.jsx"), { still: true });
 const FARBE = { fertig: "#7FF0CC", hier: "#C9B8FF", offen: "#5B7588", fehlt: "#FFD08A", ungelesen: "#5B7588" };
 const WORT = { fertig: "belegt", hier: "wartet auf Antwort", offen: "kommt danach", fehlt: "fehlt", ungelesen: NG };
 /** Le meuble dit la pièce : tableau de prévision, dossier remis, réponse, lit de contrôle, chantier, preuve, caisse. */
