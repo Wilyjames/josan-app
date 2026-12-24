@@ -34,7 +34,7 @@ describe("Smart bei Josan : jede Funktion hat ihren Satz", () => {
     ["Hat der Fuhrpark schon geantwortet?", "sm-f5", "Fuhrpark hat noch nicht geantwortet."],
     ["Ist die KI an?", "sm-f6", "Die KI ist an", "nie aus der KI"],
     ["Schalte die KI aus", "sm-f6", "schalte ich per Satz nicht um"],
-    ["Was ist heute erledigt worden?", "sm-f8", "Heute hat Josan 1 Auftrag für dich ausgeführt.", "Erledigt: Alle erinnern", "Wartet auf dein Ja: Audit-Probe"],
+    ["Was ist heute erledigt worden?", "sm-f8", "Heute hat Wily 1 Auftrag für dich ausgeführt.", "Erledigt: Alle erinnern", "Wartet auf dein Ja: Audit-Probe"],
     ["Welche Aufträge warten auf mein Ja?", "sm-f8", "1 Auftrag wartet auf dein Ja."],
     ["Was bedeutet Sakra?", "sm-f9", "Sakra:"],
     ["Zeig mir alles zu Bahnhof Muster", "sm-f10", "Bahnhof Muster:", "Kunde: Muster AG"],

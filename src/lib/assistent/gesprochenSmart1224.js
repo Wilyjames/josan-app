@@ -33,7 +33,7 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   // Radar und Audit-Probe
   B(`(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:den|unseren)(?: compliance)?[ -]?radar|wie steht(?: der| unser)(?: compliance)?[ -]?radar|wie (?:gut )?sind wir(?: für ein audit| für das audit)? (?:gedeckt|abgedeckt|vorbereitet)`, "Welche Audit-Proben gibt es"),
   // Bilanz
-  B(`hilft josan(?: uns)?(?: wirklich| überhaupt| etwas)?|was bringt(?: uns)? josan(?: uns)?(?: wirklich)?|(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? die bilanz(?: von josan| der woche)?|was hat josan(?: schon| bisher| uns)* (?:gebracht|geholfen|genützt)`, Z("wi-f7", "")),
+  B(`hilft (?:josan|wily|willy)(?: uns)?(?: wirklich| überhaupt| etwas)?|was bringt(?: uns)? (?:josan|wily|willy)(?: uns)?(?: wirklich)?|(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? die bilanz(?: von josan| von wily| der woche)?|was hat (?:josan|wily|willy)(?: schon| bisher| uns)* (?:gebracht|geholfen|genützt)`, Z("wi-f7", "")),
   // Vorschau
   B(`was kommt(?: in der)? (nächsten?|kommenden?) woche(?: alles)? auf (?:mich|uns) zu|was erwartet (?:mich|uns)(?: in der)? (nächsten?|kommenden?) woche|was droht(?: mir| uns)?(?: in der)? (nächsten?|kommenden?) woche`, "Was droht nächste Woche"),
   B(`welche (?:risiken|gefahren|probleme) (?:siehst du|kommen auf uns zu|drohen)(?: gerade| diese woche| heute)*|was kann(?: diese woche| heute)? (?:schiefgehen|schief gehen)|wo(?:vor)? (?:muss|sollte) ich(?: diese woche| heute)? (?:aufpassen|mich hüten)`, "Was droht diese Woche"),
@@ -42,14 +42,14 @@ export const smartSaetze = ({ B: b, P: p, Z }, B = ganz(b), P = ganz(p)) => [
   // Verbunden
   B(`(?:zeig|zeige|sag)(?: mir)?(?: bitte)? alles (?:zu|über|von) (.+)|was hängt(?: alles)? (?:mit|an) (.+?) (?:zusammen|dran)|was ist(?: alles)? mit (.+?) verbunden|was gehört(?: alles)? zu (.+)`, Z("sm-f10", "〔$1$2$3$4〕")),
   // Auftragsbuch
-  B(`was (?:ist|wurde)(?: heute)?(?: schon| alles)* erledigt(?: worden)?(?: heute)?|was hast du(?: heute)?(?: schon| alles)*(?: für mich)?(?: heute)? (?:erledigt|getan|gemacht|ausgeführt)|was hat josan(?: heute)?(?: schon| alles)*(?: für mich)? (?:erledigt|getan|gemacht|ausgeführt)`, Z("sm-f8", "")),
+  B(`was (?:ist|wurde)(?: heute)?(?: schon| alles)* erledigt(?: worden)?(?: heute)?|was hast du(?: heute)?(?: schon| alles)*(?: für mich)?(?: heute)? (?:erledigt|getan|gemacht|ausgeführt)|was hat (?:josan|wily|willy)(?: heute)?(?: schon| alles)*(?: für mich)? (?:erledigt|getan|gemacht|ausgeführt)`, Z("sm-f8", "")),
   B(`welche aufträge (?:sind|warten)(?: noch| gerade)*(?: offen| auf mein ja| auf mich)|was wartet(?: noch)? auf mein ja|(?:zeig|zeige|öffne|offene)(?: mir)?(?: bitte)? (?:das|mein) auftragsbuch`, Z("sm-f8", "offen")),
   // Fachbegriff : nur ein Wort aus dem Glossar, sonst antworten die Handbücher wie bisher
   [...B(`was (?:bedeutet|heißt)(?: das wort| die abkürzung| der begriff| eine?| der| die| das)? (.+?)(?: genau| eigentlich)?|was ist eine? (.+?)(?: genau| eigentlich)?`, Z("sm-f9", "$1$2")), imGlossar],
   // Ziele, Aufschub, Plan, Hilfe
   B(`welche ziele (?:sind|liegen|stehen)(?: gerade| diese woche| noch)* (?:unter soll|offen|nicht erreicht|in gefahr|verfehlt|rot)|wo (?:liegen|sind|stehen) wir unter soll|welche ziele haben wir(?: diese woche)?(?: noch)?(?: nicht)?(?: erreicht)?`, Z("koo-f6", "")),
   B(`(?:verschieb|verschiebe|leg|lege)(?: bitte)? (?:die|das|den) (?:erste|oberste|dringendste|nächste|letzte)[nrs]? (?:sache|punkt|fall|eintrag|hinweis)(?: in der lage)? auf (?:morgen|später|übermorgen|nächste woche)`, Z("sm-f7", "spaeter")),
-  B(`was kann ich(?: dich| hier| josan)?(?: alles)? fragen|was (?:darf|soll) ich dich fragen|wobei (?:kannst|hilfst) du(?: mir)?(?: helfen)?|wozu bist du(?: da| gut)`, "Was kannst du für mich tun"),
+  B(`was kann ich(?: dich| hier| josan| wily)?(?: alles)? fragen|was (?:darf|soll) ich dich fragen|wobei (?:kannst|hilfst) du(?: mir)?(?: helfen)?|wozu bist du(?: da| gut)`, "Was kannst du für mich tun"),
 ];
 /** Mitarbeiter : was es auf seinem Telefon von Smart gibt. */
 export const smartMa = ({ B: b, Z }, B = ganz(b)) => [

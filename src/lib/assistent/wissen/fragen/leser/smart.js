@@ -51,19 +51,19 @@ export const SMART = {
     },
   },
   "sm-f3": {
-    titel: "Daueraufträge", quelle: "Daueraufträge von Josan", ansicht: "assistent", braucht: ["smartDauer"],
+    titel: "Daueraufträge", quelle: "Daueraufträge von Wily", ansicht: "assistent", braucht: ["smartDauer"],
     leser(x) {
       const L = dauerauftraegeLage(x.q.smartDauer.liste, { jetzt: x.jetzt }), weg = art(x) === "beenden";
       if (!L) return nichtGelesen("Daueraufträge", "Die Liste der Daueraufträge konnte gerade nicht gelesen werden.");
       const dran = new Set(L.faellig.map((f) => f.auftrag && f.auftrag.id)), pause = L.jeStand.pausiert || 0;
-      const grenze = `${pause ? `${zahlWort(pause, "Dauerauftrag ist", "Daueraufträge sind")} angehalten. ` : ""}${weg ? WO.dauerloeschen.slice(0, 2).join(" ") : "Einen neuen legst du so an: „Jeden Montag um 8 Uhr: Zeig mir die offenen Posten“. Josan bereitet ihn vor, ausgeführt wird erst nach deinem Ja."}${x.q.smartDauer.geraet ? " Die Liste liegt auf diesem Gerät." : ""}`;
+      const grenze = `${pause ? `${zahlWort(pause, "Dauerauftrag ist", "Daueraufträge sind")} angehalten. ` : ""}${weg ? WO.dauerloeschen.slice(0, 2).join(" ") : "Einen neuen legst du so an: „Jeden Montag um 8 Uhr: Zeig mir die offenen Posten“. Wily bereitet ihn vor, ausgeführt wird erst nach deinem Ja."}${x.q.smartDauer.geraet ? " Die Liste liegt auf diesem Gerät." : ""}`;
       if (!L.aktiv.length) return satz("Es läuft kein Dauerauftrag.", [], { grenze });
       return satz(`${zahlWort(L.aktiv.length, "Dauerauftrag läuft", "Daueraufträge laufen")}${dran.size ? `, ${dran.size === 1 ? "einer ist" : `${dran.size} sind`} jetzt fällig` : ""}.`,
         L.aktiv.map((a) => ({ text: `${rhythmus(a.rhythmus)}: ${txt(a.satz)}${dran.has(a.id) ? " (jetzt fällig)" : a.naechster ? `, das nächste Mal am ${zeitpunkt(a.naechster)}` : ""}` })), { max: 10, grenze });
     },
   },
   "sm-f4": {
-    titel: "Gedächtnis von Josan", quelle: "Verlauf, Favoriten und Erinnerungen von Josan", ansicht: "assistent", braucht: ["smartGedaechtnis"],
+    titel: "Gedächtnis von Wily", quelle: "Verlauf, Favoriten und Erinnerungen von Wily", ansicht: "assistent", braucht: ["smartGedaechtnis"],
     leser(x) {
       const G = x.q.smartGedaechtnis, was = art(x);
       if (was === "zuletzt") {
@@ -72,7 +72,7 @@ export const SMART = {
         if (!l.length) return satz("In deinem Verlauf steht noch keine Frage.", [], { grenze: "Der Verlauf behält deine Fragen 90 Tage." });
         return satz(`Zuletzt hast du gefragt: „${txt(l[0].text)}“${l[0].zeit ? ` (${zeitpunkt(l[0].zeit)})` : ""}.`, l.slice(1, 8).map((e) => ({ text: `${tagVon(e.zeit) === x.heute ? "heute" : datum(tagVon(e.zeit))}: ${txt(e.text)}` })), { grenze: "Alle Fragen stehen unter „Verlauf“ auf diesem Bildschirm." });
       }
-      if (!Array.isArray(G.favoriten) || !Array.isArray(G.wachen)) return nichtGelesen("Gedächtnis von Josan", "Favoriten und Erinnerungen konnten gerade nicht gelesen werden.");
+      if (!Array.isArray(G.favoriten) || !Array.isArray(G.wachen)) return nichtGelesen("Gedächtnis von Wily", "Favoriten und Erinnerungen konnten gerade nicht gelesen werden.");
       const w = G.wachen.filter((e) => e && e.stand === "offen"), n = G.favoriten.length + w.length;
       if (!n) return satz("Ich habe mir für dich noch nichts gemerkt.", [], { grenze: "Sag zum Beispiel: „Sag mir Bescheid, wenn ein Leistungsnachweis eintrifft“. Eine Frage merkst du dir mit dem Stern im Verlauf." });
       return satz(`Ich habe mir ${zahlWort(n, "Sache", "Sachen")} für dich gemerkt.`, [...w.map((e) => ({ text: `Ich achte darauf: ${txt(e.text) || txt(e.art)}` })), ...G.favoriten.map((t) => ({ text: `Favorit: ${txt(t)}` }))], { max: 12, grenze: `${Array.isArray(G.verlauf) ? `Im Verlauf ${G.verlauf.length === 1 ? "steht 1 Frage" : `stehen ${G.verlauf.length} Fragen`}. ` : ""}Über Personen merke ich mir nichts außerhalb der App.` });
@@ -98,7 +98,7 @@ export const SMART = {
     },
   },
   "sm-f6": {
-    titel: "KI von Josan", quelle: "Schalter der KI", ansicht: "assistent", braucht: ["smartKi"],
+    titel: "KI von Wily", quelle: "Schalter der KI", ansicht: "assistent", braucht: ["smartKi"],
     leser(x) {
       const K = x.q.smartKi, will = art(x) === "schalten";
       const grenze = `${will ? `${WO.kischalten[0]} ` : ""}${K.darf ? "Du darfst den Schalter bedienen: Er steht in der Lage." : "Den Schalter bedienen nur die Profile, denen die Administration das Recht gegeben hat."} Ohne KI verstehe ich die Sätze, die ich kenne; die Antwort kommt immer aus den Daten der App, nie aus der KI.`;
@@ -106,14 +106,14 @@ export const SMART = {
     },
   },
   "sm-f8": {
-    titel: "Aufträge an Josan", quelle: "Auftragsbuch von Josan", ansicht: "assistent", braucht: ["smartAuftraege"],
+    titel: "Aufträge an Wily", quelle: "Auftragsbuch von Wily", ansicht: "assistent", braucht: ["smartAuftraege"],
     leser(x) {
-      const l = x.q.smartAuftraege.liste; if (!Array.isArray(l)) return nichtGelesen("Aufträge an Josan", "Das Auftragsbuch konnte gerade nicht gelesen werden.");
+      const l = x.q.smartAuftraege.liste; if (!Array.isArray(l)) return nichtGelesen("Aufträge an Wily", "Das Auftragsbuch konnte gerade nicht gelesen werden.");
       const tag = (a) => tagVon(a.geaendert || a.zeit), heute = l.filter((a) => a && a.stand === "erledigt" && a.stufe !== "zeigen" && tag(a) === x.heute), offen = l.filter((a) => a && a.stand === "offen"), nurOffen = art(x) === "offen";
       const zo = offen.map((a) => ({ text: `Wartet auf dein Ja: ${txt(a.titel)}${a.zeit ? ` (seit ${datum(tagVon(a.zeit))})` : ""}` })), ze = heute.map((a) => ({ text: `Erledigt: ${txt(a.titel)}` }));
-      const grenze = "Das sind die Aufträge, die du Josan gegeben hast. Was andere heute in der App erledigt haben, steht im Verlauf der Firma.";
+      const grenze = "Das sind die Aufträge, die du Wily gegeben hast. Was andere heute in der App erledigt haben, steht im Verlauf der Firma.";
       if (nurOffen) return satz(offen.length ? `${zahlWort(offen.length, "Auftrag wartet", "Aufträge warten")} auf dein Ja.` : "Kein Auftrag wartet auf dein Ja.", zo, { max: 8, grenze });
-      return satz(heute.length ? `Heute hat Josan ${zahlWort(heute.length, "Auftrag", "Aufträge")} für dich ausgeführt.` : "Heute hat Josan noch keinen Auftrag für dich ausgeführt.", [...ze, ...zo], { max: 10, grenze: `${offen.length && !heute.length ? "" : ""}${grenze}` });
+      return satz(heute.length ? `Heute hat Wily ${zahlWort(heute.length, "Auftrag", "Aufträge")} für dich ausgeführt.` : "Heute hat Wily noch keinen Auftrag für dich ausgeführt.", [...ze, ...zo], { max: 10, grenze: `${offen.length && !heute.length ? "" : ""}${grenze}` });
     },
   },
   "sm-f9": {   // dasselbe Glossar wie auf dem Telefon (ma-f9) ; die Regel lässt nur Wörter durch, die darin stehen
@@ -141,7 +141,7 @@ export const SMART = {
     },
   },
   "sm-f7": {
-    titel: "Das tut Josan per Satz noch nicht", quelle: "Smart", ansicht: "assistent", braucht: [],
+    titel: "Das tut Wily per Satz noch nicht", quelle: "Smart", ansicht: "assistent", braucht: [],
     leser(x) {
       const e = Object.hasOwn(WO, art(x)) ? WO[art(x)] : null; if (!e) return rueckfrage("Was soll ich für dich tun?", ["Was liegt bei mir?", "Welche Dossiers sind offen?", "Welche Daueraufträge laufen?"]);
       return art(x) === "herkunft" ? { gemessen: true, rueckfrage: true, kopf: e[0], zeilen: [{ text: "Wie viele Posten sind offen?" }, { text: "Wie viele Leistungsnachweise fehlen?" }], grenze: e[1] } : { gemessen: true, leer: true, kopf: e[0], zeilen: [], grenze: e[1], ...(e[2] && (e[2] !== WB || x.drole === "master") ? { ziel: e[2], titel: e[3] } : {}) };
