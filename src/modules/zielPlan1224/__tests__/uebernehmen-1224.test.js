@@ -15,13 +15,13 @@ const R6 = dreiPlaene(STAND, { heute: W.von, ziel: { baustelle: "Baustelle X", a
 const WOCHE = STAND.weeks.find((w) => wocheEntpacken(w) && String(w.monday || w.tag).includes("2026-11-30")) || STAND.weeks[1];
 
 /** Un dépôt du plan en mémoire, avec la forme de data/repositories/planung.js. */
-function fauxRepo(woche, { geschlossen = null } = {}) {
+function fauxRepo(woche, { geschlossen = null, personenHaus = undefined } = {}) {
   const lager = { woche: JSON.parse(JSON.stringify(wocheEntpacken(woche))), schreibungen: 0, verlauf: [], nachgelesen: [] };
   const repo = async () => ({
     readWeek: async () => JSON.parse(JSON.stringify(lager.woche)),
     writeWeekZusammengefuehrt: async (tag, _, { ausServer }) => { const x = ausServer(JSON.parse(JSON.stringify(lager.woche))); if (!x) return { gespeichert: false }; lager.woche = x; lager.schreibungen += 1; return { gespeichert: true, woche: JSON.parse(JSON.stringify(x)) }; },
   });
-  return { lager, tueren: zielPlanTueren({ repo, verlauf: async (e) => { lager.verlauf.push(e); }, monatZu: async () => geschlossen, nachlesen: (t) => lager.nachgelesen.push(t) }) };
+  return { lager, tueren: zielPlanTueren({ repo, verlauf: async (e) => { lager.verlauf.push(e); }, monatZu: async () => geschlossen, nachlesen: (t) => lager.nachgelesen.push(t), ...(personenHaus ? { personenHaus } : {}) }) };
 }
 
 describe("avant le oui : ce que la carte montre", () => {
@@ -116,5 +116,27 @@ describe("un Ja, un Rückgängig", () => {
     const r2 = dreiPlaene(danach, { heute: W.von, ziel: { baustelle: "Baustelle Z", anzahl: 3, montag: MONTAG }, rolle: "chefin" });
     const belegt = new Set(R.plaene[1].zuteilungen.map((z) => `${z.ressourceId}|${z.engagementId}`));
     for (const p of r2.plaene) for (const z of p.zuteilungen) expect(belegt.has(`${z.ressourceId}|${z.engagementId}`)).toBe(false);
+  });
+});
+
+describe("« Rückgängig » après « Plan senden »", () => {
+  const lauf = async ({ gesendet, sagte = () => false, wirft = null }) => {
+    const gesagt = [], a = auftragAus(R.plaene[0], R, STAND);
+    const x = fauxRepo(WOCHE, { personenHaus: async () => ({ zugesagt: async () => { if (wirft === "lesen") throw new Error("weg"); return sagte; }, sagen: async (z) => { if (wirft === "sagen") throw new Error("weg"); gesagt.push(...z); } }) });
+    const r = await x.tueren[ZP_TUER.NEHMEN](a.args); if (gesendet) x.lager.woche.blocks[r.neu].days[0].gesendet = { "testperson": { am: "2026-11-28" } };
+    return { z: await x.tueren[ZP_TUER.ZURUECK]({ weekTag: a.args.weekTag, baustelle: "Baustelle X", ergebnis: r }), gesagt, r, a, blocks: x.lager.woche.blocks };
+  };
+  it("pas encore envoyé : personne n'est lu ni prévenu", async () => {
+    const { z, gesagt } = await lauf({ gesendet: false, wirft: "lesen" }); expect(z).toEqual({ ok: true }); expect(gesagt).toEqual([]);
+  });
+  it("envoyé : chaque place est annoncée à la porte, avec qui avait confirmé ; l'écran dit combien l'apprennent", async () => {
+    const { z, gesagt, r, a } = await lauf({ gesendet: true, sagte: (q) => q.pi === 0 && q.tag === 0 });
+    expect(gesagt).toHaveLength(a.args.zeilen.length * a.args.tage.length); expect(gesagt.filter((q) => q.zugesagt)).toEqual([{ maId: a.args.zeilen[0].perDay[0].maId, weekTag: a.args.weekTag, block: r.neu, tag: 0, pi: 0, baustelle: "Baustelle X", zugesagt: true }]);
+    const n = new Set(gesagt.map((q) => q.maId)).size - 1;
+    expect(z.hinweis).toBe(`Der Plan war schon gesendet. 1 Person mit Zusage hat die Nachricht bekommen, dass der Einsatz entfällt. ${n} Personen ohne Zusage bekommen keine eigene Nachricht: Die Schicht steht nicht mehr in ihrem Plan.`);
+  });
+  it("les confirmations ne se lisent pas : rien ne bouge ; l'avis ne part pas : c'est dit", async () => {
+    const x = await lauf({ gesendet: true, wirft: "lesen" }); expect(x.z.ok).toBe(false); expect(x.z.refus.text).toMatch(/Zusagen sind gerade nicht lesbar/); expect(x.blocks[x.r.neu]).toBeTruthy();
+    const y = await lauf({ gesendet: true, wirft: "sagen" }); expect(y.z.ok).toBe(true); expect(y.z.hinweis).toMatch(/nicht bestätigt: Sag es ihnen bitte selbst/);
   });
 });

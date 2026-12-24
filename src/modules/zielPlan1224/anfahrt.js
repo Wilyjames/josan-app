@@ -25,7 +25,7 @@ export function anfahrtDesPlans(tage, entf) {
   if (!je.size) return { gelesen: true, km: null, weiteste: null, einsaetze: 0, ohne: 0, text: "keine eigene Person im Plan" };
   if (!mit) return { gelesen: true, km: null, weiteste: null, einsaetze, ohne: ohneP.length, grund, text: String(grund).replace(/\.$/, "") };
   return { gelesen: true, km, weiteste, einsaetze, ohne: ohneP.length, grund,
-    text: `${zahl(km)} km in der Woche · weiteste ${zahl(weiteste)} km${ohneP.length ? ` · ${ohneP.length} ohne Strecke` : ""}` };
+    text: `${zahl(km)}\u00a0km in der Woche · weiteste ${zahl(weiteste)}\u00a0km${ohneP.length ? ` · ${ohneP.length} ohne Strecke` : ""}` };
 }
 
 /** L'adresse du chantier : celle dite avec le but, sinon celle d'un Kasten qui porte déjà ce chantier dans les semaines lues. */

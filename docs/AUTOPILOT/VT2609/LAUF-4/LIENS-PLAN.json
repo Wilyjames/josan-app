@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-12-24T20:55:14.588Z",
+ "erzeugtAm": "2026-12-24T21:17:25.326Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -28,16 +28,16 @@
   ]
  },
  "summe": {
-  "liens": 10261,
+  "liens": 10290,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 8135,
   "gestesPorteurs": 6102,
   "liensOuverts": 10261,
-  "liensFermes": 1023,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 622,
+  "liensFermes": 1027,
+  "liensSansGeste": 29,
+  "portesSansGeste": 3,
+  "portesEcriture": 625,
   "chaines": 17,
   "portesCiteesInconnues": 55,
   "lectures": 14208,
@@ -108176,6 +108176,8 @@
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:notifv2",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:notifv2",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:notifv2",
+      "lien:materialAbzugTuer.vorschlagen>kv:state:notifv2",
+      "lien:materialAbzugTuer.zurueckziehen>kv:state:notifv2",
       "lien:materialRepository.annahmeKorrigieren>kv:state:notifv2",
       "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
       "lien:materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -108280,6 +108282,7 @@
       "lien:unterkunftRepository.loeschen>kv:state:notifv2",
       "lien:unterkunftRepository.mitarbeiterEntfernt>kv:state:notifv2",
       "lien:unterkunftRepository.nachfassBestaetigen>kv:state:notifv2",
+      "lien:unterkunftRepository.stilleMelden>kv:state:notifv2",
       "lien:unterkunftRepository.tagSetzen>kv:state:notifv2",
       "lien:unterkunftVertragRepository.beenden>kv:state:notifv2",
       "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
@@ -108516,6 +108519,8 @@
       "lien:maNachtraeglichRepository.anfrageKorrigieren>kv:state:notifv2",
       "lien:maNachtraeglichRepository.anfrageZurueckziehen>kv:state:notifv2",
       "lien:maNachtraeglichRepository.belegVerlustMelden>kv:state:notifv2",
+      "lien:materialAbzugTuer.vorschlagen>kv:state:notifv2",
+      "lien:materialAbzugTuer.zurueckziehen>kv:state:notifv2",
       "lien:materialRepository.annahmeKorrigieren>kv:state:notifv2",
       "lien:materialRepository.ausgabeStornieren>kv:state:notifv2",
       "lien:materialRepository.bewegungBuchen>kv:state:notifv2",
@@ -108617,6 +108622,7 @@
       "lien:unterkunftRepository.loeschen>kv:state:notifv2",
       "lien:unterkunftRepository.mitarbeiterEntfernt>kv:state:notifv2",
       "lien:unterkunftRepository.nachfassBestaetigen>kv:state:notifv2",
+      "lien:unterkunftRepository.stilleMelden>kv:state:notifv2",
       "lien:unterkunftRepository.tagSetzen>kv:state:notifv2",
       "lien:unterkunftVertragRepository.beenden>kv:state:notifv2",
       "lien:unterkunftVertragRepository.stornieren>kv:state:notifv2",
@@ -108972,6 +108978,7 @@
       "lien:unterkunftRepository.loeschen>kv:state:unterkunft",
       "lien:unterkunftRepository.mitarbeiterEntfernt>kv:state:unterkunft",
       "lien:unterkunftRepository.nachfassBestaetigen>kv:state:unterkunft",
+      "lien:unterkunftRepository.stilleMelden>kv:state:unterkunft",
       "lien:unterkunftRepository.tagSetzen>kv:state:unterkunft",
       "lien:unterkunftRepository.zahlungErfassen>kv:state:unterkunft",
       "lien:unterkunftRepository.zahlungLoeschen>kv:state:unterkunft",
@@ -113350,6 +113357,8 @@
     "maNachtraeglichRepository.anfrageZurueckziehen>kv:state:notifv2",
     "maNachtraeglichRepository.belegVerlustMelden>kv:state:fuelreq",
     "maNachtraeglichRepository.belegVerlustMelden>kv:state:notifv2",
+    "materialAbzugTuer.vorschlagen>kv:state:notifv2",
+    "materialAbzugTuer.zurueckziehen>kv:state:notifv2",
     "materialRepository.annahmeKorrigieren>kv:state:material",
     "materialRepository.annahmeKorrigieren>kv:state:notifv2",
     "materialRepository.ausgabeStornieren>kv:state:material",
@@ -113610,6 +113619,8 @@
     "unterkunftRepository.mitarbeiterEntfernt>kv:state:unterkunft",
     "unterkunftRepository.nachfassBestaetigen>kv:state:notifv2",
     "unterkunftRepository.nachfassBestaetigen>kv:state:unterkunft",
+    "unterkunftRepository.stilleMelden>kv:state:notifv2",
+    "unterkunftRepository.stilleMelden>kv:state:unterkunft",
     "unterkunftRepository.tagSetzen>kv:state:notifv2",
     "unterkunftRepository.tagSetzen>kv:state:unterkunft",
     "unterkunftRepository.zahlungErfassen>kv:state:unterkunft",
@@ -194136,7 +194147,83 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "materialAbzugTuer.vorschlagen",
+   "modul": "material",
+   "datei": "src/modules/material/verlustLohnabzug1224.js",
+   "zeile": 76,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/material/components/VerlustLohnabzug.jsx",
+     "zeile": 56,
+     "ecran": "VerlustLohnabzug",
+     "ansichten": [],
+     "ancres": []
+    }
+   ],
+   "liens": [
+    "materialAbzugTuer.vorschlagen>kv:state:notifv2",
+    "materialAbzugTuer.vorschlagen>lokal:josan.glocke.rueckzug",
+    "materialAbzugTuer.vorschlagen>lokal:josan.glocke.warteschlange",
+    "materialAbzugTuer.vorschlagen>lokal:v2:boot_auto_neu_laden",
+    "materialAbzugTuer.vorschlagen>lokal:v2:schalter_gemerkt",
+    "materialAbzugTuer.vorschlagen>tabelle:notifications"
+   ]
+  },
+  {
+   "porte": "materialAbzugTuer.zurueckziehen",
+   "modul": "material",
+   "datei": "src/modules/material/verlustLohnabzug1224.js",
+   "zeile": 93,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/material/components/VerlustLohnabzug.jsx",
+     "zeile": 60,
+     "ecran": "VerlustLohnabzug",
+     "ansichten": [],
+     "ancres": []
+    }
+   ],
+   "liens": [
+    "materialAbzugTuer.zurueckziehen>kv:state:notifv2",
+    "materialAbzugTuer.zurueckziehen>lokal:josan.glocke.rueckzug",
+    "materialAbzugTuer.zurueckziehen>lokal:josan.glocke.warteschlange",
+    "materialAbzugTuer.zurueckziehen>lokal:v2:boot_auto_neu_laden",
+    "materialAbzugTuer.zurueckziehen>lokal:v2:schalter_gemerkt"
+   ]
+  },
+  {
+   "porte": "unterkunftRepository.stilleMelden",
+   "modul": "unterkunft",
+   "datei": "src/modules/unterkunft/repository.js",
+   "zeile": 344,
+   "profile": [],
+   "motif": "aucun écran ne l'appelle, d'après la carte des références : du code mort, ou un appel par un nom calculé que la carte ne voit pas",
+   "liens": [
+    "unterkunftRepository.stilleMelden>kv:state:eventlog",
+    "unterkunftRepository.stilleMelden>kv:state:eventlog_stand",
+    "unterkunftRepository.stilleMelden>kv:state:notifv2",
+    "unterkunftRepository.stilleMelden>kv:state:unterkunft",
+    "unterkunftRepository.stilleMelden>lokal:josan.glocke.rueckzug",
+    "unterkunftRepository.stilleMelden>lokal:josan.glocke.warteschlange",
+    "unterkunftRepository.stilleMelden>tabelle:app_config",
+    "unterkunftRepository.stilleMelden>tabelle:app_state",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_eigen_spec",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen_stand",
+    "unterkunftRepository.stilleMelden>tabelle:event_log",
+    "unterkunftRepository.stilleMelden>tabelle:kv_dateien_stand",
+    "unterkunftRepository.stilleMelden>tabelle:papierkorb",
+    "unterkunftRepository.stilleMelden>tabelle:rechte_katalog",
+    "unterkunftRepository.stilleMelden>tabelle:role_permissions",
+    "unterkunftRepository.stilleMelden>tabelle:tagesbericht_netz_vorschlaege",
+    "unterkunftRepository.stilleMelden>tabelle:zwilling_fakten"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -198684,6 +198771,7 @@
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:tagesbericht_netz_vorschlaege",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:zwilling_fakten",
+    "materialAbzugTuer.vorschlagen>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:app_config",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:app_state_eigen_spec",
@@ -200639,6 +200727,18 @@
     "unterkunftRepository.nachfassBestaetigen>tabelle:role_permissions",
     "unterkunftRepository.nachfassBestaetigen>tabelle:tagesbericht_netz_vorschlaege",
     "unterkunftRepository.nachfassBestaetigen>tabelle:zwilling_fakten",
+    "unterkunftRepository.stilleMelden>tabelle:app_config",
+    "unterkunftRepository.stilleMelden>tabelle:app_state",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_eigen_spec",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen_stand",
+    "unterkunftRepository.stilleMelden>tabelle:event_log",
+    "unterkunftRepository.stilleMelden>tabelle:kv_dateien_stand",
+    "unterkunftRepository.stilleMelden>tabelle:papierkorb",
+    "unterkunftRepository.stilleMelden>tabelle:rechte_katalog",
+    "unterkunftRepository.stilleMelden>tabelle:role_permissions",
+    "unterkunftRepository.stilleMelden>tabelle:tagesbericht_netz_vorschlaege",
+    "unterkunftRepository.stilleMelden>tabelle:zwilling_fakten",
     "unterkunftRepository.tagSetzen>tabelle:app_config",
     "unterkunftRepository.tagSetzen>tabelle:app_state",
     "unterkunftRepository.tagSetzen>tabelle:app_state_eigen_spec",
@@ -202221,7 +202321,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:319",
     "src/modules/notifications/repository.js:1657",
-    "src/modules/notifications/repository.js:2114"
+    "src/modules/notifications/repository.js:2155"
    ],
    "appelleRpc": [
     "push_geraet_austragen"
@@ -206148,6 +206248,7 @@
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:tagesbericht_netz_vorschlaege",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:zwilling_fakten",
+    "materialAbzugTuer.vorschlagen>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:app_config",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:app_state_eigen_spec",
@@ -208102,6 +208203,18 @@
     "unterkunftRepository.nachfassBestaetigen>tabelle:role_permissions",
     "unterkunftRepository.nachfassBestaetigen>tabelle:tagesbericht_netz_vorschlaege",
     "unterkunftRepository.nachfassBestaetigen>tabelle:zwilling_fakten",
+    "unterkunftRepository.stilleMelden>tabelle:app_config",
+    "unterkunftRepository.stilleMelden>tabelle:app_state",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_eigen_spec",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen_stand",
+    "unterkunftRepository.stilleMelden>tabelle:event_log",
+    "unterkunftRepository.stilleMelden>tabelle:kv_dateien_stand",
+    "unterkunftRepository.stilleMelden>tabelle:papierkorb",
+    "unterkunftRepository.stilleMelden>tabelle:rechte_katalog",
+    "unterkunftRepository.stilleMelden>tabelle:role_permissions",
+    "unterkunftRepository.stilleMelden>tabelle:tagesbericht_netz_vorschlaege",
+    "unterkunftRepository.stilleMelden>tabelle:zwilling_fakten",
     "unterkunftRepository.tagSetzen>tabelle:app_config",
     "unterkunftRepository.tagSetzen>tabelle:app_state",
     "unterkunftRepository.tagSetzen>tabelle:app_state_eigen_spec",
@@ -209266,7 +209379,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:323",
     "src/modules/notifications/repository.js:1639",
-    "src/modules/notifications/repository.js:2116"
+    "src/modules/notifications/repository.js:2157"
    ],
    "appelleRpc": [
     "push_geraet_eintragen"
@@ -213192,6 +213305,7 @@
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:tagesbericht_netz_vorschlaege",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:zwilling_fakten",
+    "materialAbzugTuer.vorschlagen>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:app_config",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:app_state_eigen_spec",
@@ -215146,6 +215260,18 @@
     "unterkunftRepository.nachfassBestaetigen>tabelle:role_permissions",
     "unterkunftRepository.nachfassBestaetigen>tabelle:tagesbericht_netz_vorschlaege",
     "unterkunftRepository.nachfassBestaetigen>tabelle:zwilling_fakten",
+    "unterkunftRepository.stilleMelden>tabelle:app_config",
+    "unterkunftRepository.stilleMelden>tabelle:app_state",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_eigen_spec",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen_stand",
+    "unterkunftRepository.stilleMelden>tabelle:event_log",
+    "unterkunftRepository.stilleMelden>tabelle:kv_dateien_stand",
+    "unterkunftRepository.stilleMelden>tabelle:papierkorb",
+    "unterkunftRepository.stilleMelden>tabelle:rechte_katalog",
+    "unterkunftRepository.stilleMelden>tabelle:role_permissions",
+    "unterkunftRepository.stilleMelden>tabelle:tagesbericht_netz_vorschlaege",
+    "unterkunftRepository.stilleMelden>tabelle:zwilling_fakten",
     "unterkunftRepository.tagSetzen>tabelle:app_config",
     "unterkunftRepository.tagSetzen>tabelle:app_state",
     "unterkunftRepository.tagSetzen>tabelle:app_state_eigen_spec",
@@ -216273,7 +216399,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:330",
     "src/modules/notifications/repository.js:1685",
-    "src/modules/notifications/repository.js:2118"
+    "src/modules/notifications/repository.js:2159"
    ],
    "appelleRpc": [
     "push_probe_anfordern"
@@ -216572,6 +216698,7 @@
     "maNachtraeglichRepository.anfrageKorrigieren>tabelle:notifications",
     "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:notifications",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:notifications",
+    "materialAbzugTuer.vorschlagen>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>tabelle:notifications",
     "materialRepository.bewegungLoeschen>tabelle:notifications",
@@ -216819,7 +216946,7 @@
    ],
    "gestesCompte": 5,
    "definiEn": [
-    "src/modules/notifications/repository.js:2071"
+    "src/modules/notifications/repository.js:2112"
    ],
    "parCeQuElleAppelle": [
     "hinfaelligeMeldungIds"
@@ -216841,7 +216968,7 @@
    "definiEn": [
     "src/modules/notifications/repository.js:316",
     "src/modules/notifications/repository.js:1649",
-    "src/modules/notifications/repository.js:2113"
+    "src/modules/notifications/repository.js:2154"
    ],
    "appelleRpc": [
     "glocke_lesestand"
@@ -217148,6 +217275,7 @@
     "maNachtraeglichRepository.anfrageKorrigieren>tabelle:notifications",
     "maNachtraeglichRepository.anfrageZurueckziehen>tabelle:notifications",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:notifications",
+    "materialAbzugTuer.vorschlagen>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:notifications",
     "materialRepository.bewegungBuchen>tabelle:notifications",
     "materialRepository.bewegungLoeschen>tabelle:notifications",
@@ -221644,6 +221772,7 @@
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:role_permissions",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:tagesbericht_netz_vorschlaege",
     "maNachtraeglichRepository.belegVerlustMelden>tabelle:zwilling_fakten",
+    "materialAbzugTuer.vorschlagen>tabelle:notifications",
     "materialRepository.annahmeKorrigieren>tabelle:app_config",
     "materialRepository.annahmeKorrigieren>tabelle:app_state",
     "materialRepository.annahmeKorrigieren>tabelle:app_state_eigen_spec",
@@ -223601,6 +223730,18 @@
     "unterkunftRepository.nachfassBestaetigen>tabelle:role_permissions",
     "unterkunftRepository.nachfassBestaetigen>tabelle:tagesbericht_netz_vorschlaege",
     "unterkunftRepository.nachfassBestaetigen>tabelle:zwilling_fakten",
+    "unterkunftRepository.stilleMelden>tabelle:app_config",
+    "unterkunftRepository.stilleMelden>tabelle:app_state",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_eigen_spec",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen",
+    "unterkunftRepository.stilleMelden>tabelle:app_state_ma_zellen_stand",
+    "unterkunftRepository.stilleMelden>tabelle:event_log",
+    "unterkunftRepository.stilleMelden>tabelle:kv_dateien_stand",
+    "unterkunftRepository.stilleMelden>tabelle:papierkorb",
+    "unterkunftRepository.stilleMelden>tabelle:rechte_katalog",
+    "unterkunftRepository.stilleMelden>tabelle:role_permissions",
+    "unterkunftRepository.stilleMelden>tabelle:tagesbericht_netz_vorschlaege",
+    "unterkunftRepository.stilleMelden>tabelle:zwilling_fakten",
     "unterkunftRepository.tagSetzen>tabelle:app_config",
     "unterkunftRepository.tagSetzen>tabelle:app_state",
     "unterkunftRepository.tagSetzen>tabelle:app_state_eigen_spec",

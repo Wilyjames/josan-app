@@ -233,7 +233,7 @@ export function unterwegs(roh, o = {}, folge = false) {
 }
 /** ZWILLING-SMART-1 24.12 : « Mach das » alors que rien n'attend. Vu dans l'app montée : Wily répondait « Diese Frage kenne ich nicht » et ses neuf questions. Il dit maintenant pourquoi il ne fait rien ; rien ne part. */
 const MACH = /^(?:(?:ja|ok|okay) )?(?:mach(?: das| es)?|ausführen)(?: bitte)?$/iu;
-function nichtsBereit(q, faden) {
+export function nichtsBereit(q, faden) {
   if (!MACH.test(txt(q).replace(/[.!]+$/u, "").replace(/\s*,\s*/gu, " "))) return null;
   const f = ((faden || []).at(-1) || {}).f || {}, namen = (f.gesten || []).filter((g) => g && g.art === "auftrag").map((g) => txt(g.label || g.text)).filter(Boolean);
   if (/…$/u.test(txt(((f.saetze || [])[0] || {}).text))) return { f: F("Ich rechne noch. Warte bitte, bis meine Antwort da ist.") };

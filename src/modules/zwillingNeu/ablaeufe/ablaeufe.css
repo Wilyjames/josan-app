@@ -84,3 +84,16 @@ button.abn-kasten{cursor:pointer}
 .abn-fragen>div{display:grid;grid-template-columns:3.5rem minmax(0,1fr);column-gap:.5rem}
 .abn-fragen dt{color:var(--zn-leise)}
 .abn-fragen dd{margin:0;overflow-wrap:anywhere}
+/* « + Neu » : les Bereiche côte à côte, les étapes à cocher */
+.abn-bereiche{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:.5rem}
+.abn-bereiche .abn-kasten{height:100%;gap:.125rem}
+.abn-wahlschritte{display:flex;flex-direction:column}
+.abn-wahlschritte>li+li{border-top:1px solid var(--zn-linie)}
+.abn-wahlschritte :is(label,li>span){display:flex;align-items:center;gap:.75rem;min-height:2.75rem;padding-block:.375rem}
+.abn-wahlschritte label{cursor:pointer}
+.abn-wahlschritte span{flex:1 1 0;min-width:0;display:block}
+.abn-wahlschritte b{font-weight:560;overflow-wrap:anywhere}
+.abn-wahlschritte small{display:block}
+.abn-wahlschritte input{flex:none;width:1.25rem;height:1.25rem;accent-color:var(--zn-mint)}
+.abn-frist{display:flex;align-items:center;gap:.5rem}
+.abn-frist .abn-feld{width:3.5rem;text-align:center}

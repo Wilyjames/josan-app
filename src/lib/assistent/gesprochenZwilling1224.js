@@ -3,6 +3,9 @@
 const ZW = "(?:der |mein |unser )?(?:digitaler? )?(?:zwilling|jumeau)";
 /** « Was soll ich bei „Schicht ohne Besetzung“ tun? » : die Frage nach EINER Sache der Liste. In den Anführungszeichen steht ihr Titel : ein Wort daraus (« Schicht », « fällt aus ») ist keine Meldung. */
 export const SACHE_FRAGE = /^\s*was (?:soll|muss|kann) ich (?:bei|mit) [„"»“].+[“"«”„] (?:tun|machen)\s*[?.!]*\s*$/iu;
+/** COORD 24.12., 20:26 : « was muss ich freigeben » und « welche Abläufe hängen » haben bei manchen Profilen schon ihre eigene Liste (Belege, Prozessketten). Die kommt zuerst ;
+ *  was beim Zwilling dazu wartet, steht darunter in einer Zeile (wissen/fragen/index.js). Wer « mein Ja » oder den Zwilling nennt, meint den Zwilling. → "zw-f1" | "zw-f4" | null */
+export const zwillingDazu = (text) => { const t = String(text == null ? "" : text); if (/\bmein ja\b|zwilling|zustimmung|jumeau/i.test(t)) return null; return /^\s*was (?:muss|soll) ich\b.*(?:freigeben|genehmigen|bestätigen)/iu.test(t) ? "zw-f1" : /\babl(?:äu|au|aeu)f(?:e|en)?\b.*\b(?:häng|haeng|hang|steh|stock|verzug|blockiert|weiter)|\bhängt\b.*\babl(?:au|äu)f/iu.test(t) ? "zw-f4" : null; };
 export const zwillingSaetze = ({ B: b, Z }, B = (q, ...r) => b(`(?:${q})`, ...r)) => [
   B("was wartet(?: gerade| noch| heute| alles)*(?: auf)? (?:mein ja|meine zustimmung|meine freigabe)|(?:worauf|wozu) fehlt(?: noch)? mein ja|wo fehlt(?: noch)? mein ja|was (?:muss|soll) ich(?: heute| noch)? (?:freigeben|genehmigen|bestätigen)", Z("zw-f1", "")),
   B(`was hat ${ZW}(?: heute)?(?: schon| alles)*(?: für mich)?(?: heute)? (?:getan|gemacht|erledigt|ausgeführt)`, Z("zw-f2", "")),

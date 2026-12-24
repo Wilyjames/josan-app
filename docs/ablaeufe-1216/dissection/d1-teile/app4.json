@@ -1245,18 +1245,18 @@
     "unterkunft.problemErledigen"
    ],
    "profil": "mitarbeiter",
-   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; porte src/modules/unterkunft/repository.js:2580",
+   "droit": "src/lib/roles.js:780 (maAnsichtSchreibrecht — le Mitarbeiter pour lui-même, jamais en vue empruntée ; garde App.jsx:19573 nurLesen) ; porte src/modules/unterkunft/repository.js:2592",
    "peutAussi": [],
    "signaux": [
     {
      "type": "cloche",
-     "ou": "src/modules/unterkunft/repository.js:2589",
+     "ou": "src/modules/unterkunft/repository.js:2601",
      "quoi": "an dispo:unterkunft, verwaltung, einsatzleiter (unterkunft_problem)",
      "devrait": false
     },
     {
      "type": "verlauf",
-     "ou": "src/modules/unterkunft/repository.js:2584",
+     "ou": "src/modules/unterkunft/repository.js:2596",
      "quoi": "logEreignis unterkunft/problem_gemeldet",
      "devrait": false
     }
