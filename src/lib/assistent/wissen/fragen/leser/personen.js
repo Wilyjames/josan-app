@@ -73,10 +73,12 @@ export const PERSONEN = {
   "pers-f2": {
     titel: "Nicht planbar", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
-      const { liste: l, offen } = sperren(x);
-      if (!l.length) return satz(offen ? "Ob alle planbar sind, kann ich nicht sagen." : "Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK, ...OFFEN(offen) });
-      return satz(`${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
-        l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...OFFEN(offen) });
+      // Z0 24.12 : « Wer ist nächsten Monat nicht planbar? » gab den Stand von heute unter « Januar 2027 ». Ein genannter Zeitraum in der Zukunft : der Stand an seinem letzten Tag, was bis dahin abläuft zählt mit.
+      const z = x.f.zeit && x.f.zeit.genannt ? zeitraum(x.f, "monat") : null, spaeter = z && z.bis > x.heute ? z : null;
+      const { liste: l, offen } = spaeter ? gesperrte(x.q.verwaltung, aktive(x), new Date(`${spaeter.bis}T12:00:00`), x.sd.einstellungen || null) : sperren(x), vor = spaeter ? `${spaeter.wort}: ` : "", dann = spaeter ? { grenze: `Gerechnet für den ${datum(spaeter.bis)}: Nachweise, die bis dahin ablaufen, zählen mit.${offen ? ` ${nachweiseOffenText()}.` : ""}` } : OFFEN(offen);
+      if (!l.length) return satz(offen ? `${vor}Ob alle planbar sind, kann ich nicht sagen.` : `${vor}Alle aktiven Mitarbeiter sind planbar.`, [], { ziel: DOK, ...dann });
+      return satz(`${vor}${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
+        l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...dann });
     },
   },
   "pers-f3": {
