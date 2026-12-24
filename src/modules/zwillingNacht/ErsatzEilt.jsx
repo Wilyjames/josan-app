@@ -6,11 +6,12 @@
 import { useState, useSyncExternalStore } from "react";
 import { tt } from "../../i18n.js";
 import LinienIcon from "../gemeinsam/LinienIcon.jsx";
-import { eiltStand, eiltAbonnieren } from "./eilt.js";
+import { eiltStand, eiltAbonnieren, eiltGetanMelden } from "./eilt.js";
 import { eiltEinsetzen, eiltZuruecknehmen } from "./eiltTun.js";
 
 const CSS = `.zee{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:12px 0 0;padding:12px 16px;border:1px solid var(--linie-weich);border-radius:14px;background:var(--flaeche);color:var(--tinte);min-width:0}
 .zee>svg{flex:none;color:var(--zn-rot)}
+.zee[data-stand=getan]>svg{color:var(--zn-mint)}
 .zee p{flex:1 1 16rem;min-width:0;margin:0;font-size:var(--fs-md);line-height:1.4;overflow-wrap:anywhere}
 .zee b{display:block;font-weight:700}
 .zee .zee-tun{display:flex;flex-wrap:wrap;gap:8px;flex:none}
@@ -25,7 +26,7 @@ export function ErsatzEiltBild({ liste, onPlan, onTun = null, onZurueck = null, 
   const offen = [...liste.filter((x) => !weg.has(x.key)), ...alle.filter((l) => l.stand === "zurueck" && !da.has(l.x.key)).map((l) => l.x)];   // repris : la Schicht est de nouveau ouverte, la carte revient tout de suite
   if (!offen.length && !fertig.length) return null;
   return (<><style>{CSS}</style>{fertig.map(({ x, fehler }) => (
-    <section key={x.key} className="zee no-print" data-anker="lage.ersatz-eilt-getan" aria-label={tt("Ersatz eingesetzt")}>
+    <section key={x.key} className="zee no-print" data-stand="getan" data-anker="lage.ersatz-eilt-getan" aria-label={tt("Ersatz eingesetzt")}>
       <LinienIcon name="check" size={20} />
       <p role="status"><b>{tt("Ersatz eingesetzt")}: {x.wer}</b>{(x.ersatz || []).map((z) => <span key={z} className="zee-wer">{tt(z)}</span>)}
         {tt("Noch weiß es niemand: Bitte im Wochenplan „Plan senden“.")}{fehler ? <span className="zee-fehl" role="alert">{tt(fehler)}</span> : null}</p>
@@ -49,9 +50,9 @@ export default function ErsatzEilt() {
   const [lauf, setLauf] = useState({}), setze = (x, o) => setLauf((a) => ({ ...a, [x.key]: { ...a[x.key], x, ...o } }));
   const tun = async (x) => {
     setze(x, { stand: "laeuft", fehler: "" }); const r = await eiltEinsetzen(x);
-    setze(x, { stand: r.erg.length ? "getan" : "", erg: r.erg, fehler: r.fehler });
+    setze(x, { stand: r.erg.length ? "getan" : "", erg: r.erg, fehler: r.fehler }); if (r.erg.length) eiltGetanMelden();
   };
-  const zurueck = async (x) => { const r = await eiltZuruecknehmen(lauf[x.key].erg); setze(x, r.rest.length ? { erg: r.rest, fehler: r.fehler } : { stand: "zurueck", erg: [], fehler: "" }); };
+  const zurueck = async (x) => { const r = await eiltZuruecknehmen(lauf[x.key].erg); setze(x, r.rest.length ? { erg: r.rest, fehler: r.fehler } : { stand: "zurueck", erg: [], fehler: "" }); eiltGetanMelden(); };
   const senden = () => { import("../planspielFassung/direkt/gesten/anschluss.js").then((m) => m.gesteOeffnen({ pfad: "/plan" }, window, () => null)).catch((e) => console.warn("[ersatz] Wochenplan nicht geöffnet", e)); };
   return <ErsatzEiltBild liste={liste} onPlan={auf} onTun={tun} onZurueck={zurueck} onSenden={senden} lauf={lauf} />;
 }

@@ -1,4 +1,4 @@
-// A1 + SMART-4 (24.12.2026) — die Lehre am Ort, rein: auch der Worker der drei Pläne liest sie (kein Speicher, keine Sitzung hier).
+// A1 (24.12.2026, Schlüssel erfahrung:lehre_wirkt_1224), herausgelöst von ZWILLING-SMART-4 — die Lehre einer Baustelle, REIN: kein Speicher, kein Bildschirm (auch der Worker zielPlan1224/dreiPlaene.worker.js liest das).
 import { lehreFuerVorschlag } from "../../lib/erfahrung/lehreWirkt1224.js";
 import { baustellenDerWoche } from "./lageQuellen.js";
 

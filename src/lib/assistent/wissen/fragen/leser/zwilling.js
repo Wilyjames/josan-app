@@ -57,7 +57,7 @@ export const ZWILLING = {
     titel: "Was der Zwilling heute getan hat", quelle: "Aufträge des Zwillings", ansicht: "assistent", braucht: ["zwTag"],
     leser(x) {
       const T = x.q.zwTag; if (!T) return nichtGelesen("Was der Zwilling heute getan hat", "Was heute erledigt wurde, konnte gerade nicht gelesen werden.", MEIN);
-      const h = T.heute, ziel = liste(x.menu).includes(HEUTE.view) ? HEUTE : MEIN, ansehen = { ...ziel, wort: "Ansehen" }, fuer = T.ganz ? "" : " für dich", nachJa = h.nachJa ? `${h.allein} allein, ${h.nachJa} nach einem Ja` : "alle allein";
+      const h = T.heute, ziel = T.ganz ? HEUTE : MEIN, ansehen = { ...ziel, wort: "Ansehen" }, fuer = T.ganz ? "" : " für dich", nachJa = h.nachJa ? `${h.allein} allein, ${h.nachJa} nach einem Ja` : "alle allein";
       const grenze = [h.zurueck ? `${zahlWort(h.zurueck, "Schritt wurde", "Schritte wurden")} zurückgenommen.` : "", h.fehler ? `${zahlWort(h.fehler, "Schritt hat", "Schritte haben")} nicht geklappt.` : "", T.gekuerzt ? "Die ältesten Aufträge sind nicht gelesen, es können mehr sein." : "", T.ganz ? "Schritte der Lohnabrechnung zählen hier nicht mit." : ""].filter(Boolean).join(" ");
       return satz(h.zahl ? `Heute hat der Zwilling ${zahlWort(h.zahl, "Schritt", "Schritte")}${fuer} erledigt${h.zahl > 1 || h.nachJa ? `: ${h.zahl === 1 ? "nach einem Ja" : nachJa}` : ""}.` : `Heute hat der Zwilling${fuer} noch nichts erledigt.`,
         h.sorten.map((g) => ({ text: `${g.thema}: ${g.anzahl}${personenWort(g)}`, ziel })), { ziel: ansehen, max: 12, ...(grenze ? { grenze } : {}) });
@@ -70,7 +70,7 @@ export const ZWILLING = {
       const n = T.nacht, halt = n.angehalten == null ? "Ob ein Bereich angehalten ist, ist nicht gelesen." : n.angehalten ? `${zahlWort(n.angehalten, "Schritt ist", "Schritte sind")} angehalten und ${n.angehalten === 1 ? "läuft" : "laufen"} nicht.` : "";
       const grenze = [n.zahl ? `Gezählt ist, was bis ${n.bis} Uhr von selbst läuft.` : "", halt, T.gekuerzt ? "Die ältesten Aufträge sind nicht gelesen, es können mehr sein." : ""].filter(Boolean).join(" ");
       return { ...satz(n.zahl ? `Heute Nacht macht der Zwilling ${zahlWort(n.zahl, "Schritt", "Schritte")} allein${n.personen ? `, bei ${zahlWort(n.personen, "Person", "Personen")}` : ""}.` : "Heute Nacht macht der Zwilling nichts allein.",
-        n.sorten.map((g) => ({ text: `${g.thema}: ${g.anzahl}${personenWort(g)}${g.ab ? `, ab ${uhrTag(g.ab)}` : ", als Nächstes"}${NACHFASSEN[g.geste] ? `. ${NACHFASSEN[g.geste]}` : ""}`, ziel: MEIN, ...(g.ids.length ? { tun: { text: "Stoppen", frage: `Stoppe „${g.thema}“ vom Zwilling heute Nacht`, sofort: true } } : {}) })), { ziel: { ...MEIN, wort: "Ansehen" }, max: 12, ...(grenze ? { grenze } : {}) }),
+        n.sorten.map((g) => ({ text: `${g.thema}: ${g.anzahl}${personenWort(g)}${g.ab ? `, ab ${uhrTag(g.ab)}` : ", als Nächstes"}${NACHFASSEN[g.geste] ? `${g.ab ? "" : "."} ${NACHFASSEN[g.geste]}` : ""}`, ziel: MEIN, ...(g.ids.length ? { tun: { text: "Stoppen", frage: `Stoppe „${g.thema}“ vom Zwilling heute Nacht`, sofort: true } } : {}) })), { ziel: { ...MEIN, wort: "Ansehen" }, max: 12, ...(grenze ? { grenze } : {}) }),
         ...(n.sorten.filter((g) => g.ids.length).length > 1 ? { nachfrage: { frage: "Soll davon heute Nacht nichts laufen?", text: "Alles davon stoppen", satz: "Stoppe, was der Zwilling heute Nacht allein macht", sofort: true } } : {}) };
     },
   },
