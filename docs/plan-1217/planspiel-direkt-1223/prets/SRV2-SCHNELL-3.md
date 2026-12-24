@@ -447,3 +447,21 @@ Toujours le même défaut : la même question de droit posée à chaque ligne. T
 
 ## 25. La base du dépôt contre la photo de la production
 Le banc m02 compte 1 876 écarts : `manifest-produktion.json` est ancien. Une relecture en lecture seule (COORD2, `scripts/db-manifest.mjs`) est nécessaire. Aucun écart n'a été ajouté aux exceptions.
+
+## 26. Ce que les migrations ont vraiment gagné (24.12., posées à 08:30)
+Mesuré sur MA base inventée, pas en production : médianes en ms, avant et après en alternance, réponses identiques. D'autres essais tournaient sur la machine ; un écart de quelques ms ne dit rien.
+| Migration | Direction | Einsatzleiter |
+|---|---|---|
+| 1100 | 107 → 60 | 91 → 85 |
+| 1200 | 64 → 46 | 102 → 114 : aucun gain |
+| 1400 | 51 → 9 | refusé avant comme après |
+| 1500 | 337 → 36 | 30 → 29 : aucun gain |
+| 1600 | 31 → 16 | 38 → 16 |
+
+## 27. Les 3,4 s de `planspiel_lese_sicht_1223` (relevé de COORD2 : 120 tables, 90 clés)
+**Cause pas encore trouvée.** Avec la liste que l'app envoie (111 tables, 91 clés), la base inventée répond en 75 ms à chaud et 211 ms au premier appel.
+Suspect, pas prouvé : des tables que l'app ne demande jamais, dont la règle est posée ligne par ligne : `kraftstoff_kv_eintraege` 250 à 410 ms, `chat_kv_nachrichten` 50 à 90, `app_state` 30 à 55, `app_state_signal` 45.
+Demandé à COORD2 : sa liste exacte, et la sonde en lecture seule `SRV2-SCHNELL-sonde-sicht.sql`.
+
+## 28. « Rückgängig » effaçait un objectif standard — `c4/lot-regler-zurueck-1224` @ 6a2d26dbae1
+Les objectifs posés par la migration 20261223150300 étaient lus comme « pas de valeur ». « Rückgängig » les effaçait donc, et le 95 % général ne pouvait pas être repris. Sept fichiers d'essais, 91 verts, dont un essai neuf : 95 → 90 → Rückgängig → 95.
