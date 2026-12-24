@@ -1900,7 +1900,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
     ligne 2 = Profil wechseln | Abmelden côte à côte (Abmelden pleine largeur
     quand le compte n'a qu'un profil). */
  .side-foot{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(194,154,75,.14);margin:0;flex:0 0 auto}
- .side-foot .role-chip,.side-foot .mode-pill{display:none!important}
+ .side-foot .role-chip,.side-foot .mode-pill{display:none}
  .side-foot .ui-tgl{display:flex!important;gap:6px;grid-column:1/-1;margin:0}
  /* 29.09.2026 — LA LOI DU POUCE, ECART 1 DU SWEEP DU 29.09. Ces deux
     boutons de taille de police fournissaient 1 452 des 3 056 cibles
@@ -4204,7 +4204,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
       offerts par le pied du tiroir ☰ (thème, langue, mot de passe)
       disparaissent, le titre garde la place (ellipsis). -- */
 @media(max-width:640px){
-  .m-dup{display:none!important}
+  .m-dup{display:none}
   .mainbar{padding:10px 13px;row-gap:6px}
   .mainbar-tools{gap:6px}
   /* ligne 1 : ☰ + titre + outils ; ligne 2 : sélecteur de semaine plein large */

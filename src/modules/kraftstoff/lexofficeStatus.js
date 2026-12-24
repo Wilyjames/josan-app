@@ -171,6 +171,13 @@ export function erneutMoeglich(fehler) {
 export function erneutFreigebbar(z) {
   return !!z && !z.zurueckgezogen_am && !imBail(z) && (z.status === "trocken" || (z.status === "aufgegeben" && erneutMoeglich(z.letzter_fehler)));
 }
+/** 24.12 (20261224013600) : abandonné pendant le contrôle, pour une cause que la re-Freigabe ne reprend pas. La ligne redevient « bereit »,
+ *  rien ne part. Miroir de kraftstoff_lexoffice_wieder_bereit ; « suche:mehrdeutig » (plusieurs Belege là-bas) reste à voir dans Lexoffice. */
+export function wiederBereitMoeglich(z) {
+  const f = String((z && z.letzter_fehler) || "");
+  return !!z && z.status === "aufgegeben" && !z.zurueckgezogen_am && !z.lexoffice_voucher_id && !imBail(z) && !erneutMoeglich(f)
+    && /^suche:(umfang$|antwort$|4[0-9][0-9]:)/.test(f);
+}
 /** Le nom par défaut, dans l'ordre du serveur (kraftstoff_lexoffice_name, D7) : Anfrage.name → fiche Mitarbeiter → maName. */
 export function lexofficeName(a, mitarbeiter = []) {
   const s = (x) => (typeof x === "string" ? x.trim() : "");
@@ -208,6 +215,22 @@ export async function lexofficeErneutFreigeben(belegId, teilId = null, { bezeich
     if (alt) {
       const k = new Map(stand.karte);
       k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: data.status, letzter_fehler: null } : z)));
+      stand = { ...stand, karte: k };
+    }
+  }
+  return data;
+}
+
+/** « Wieder bereit machen » : la ligne attend de nouveau la Freigabe ; aucun envoi. */
+export async function lexofficeWiederBereit(belegId, teilId = null) {
+  const { supabase } = await import("../../supabase.js");
+  const { data, error } = await supabase.rpc("kraftstoff_lexoffice_wieder_bereit", { p_beleg_id: belegId, p_teil_id: teilId });
+  if (error) throw new Error(error.message || "Nicht möglich");
+  if (stand && data && data.status) {
+    const alt = stand.karte.get(belegId);
+    if (alt) {
+      const k = new Map(stand.karte);
+      k.set(belegId, alt.map((z) => ((z.teil_id || null) === (teilId || null) ? { ...z, status: data.status, letzter_fehler: null, versuche: 0 } : z)));
       stand = { ...stand, karte: k };
     }
   }
