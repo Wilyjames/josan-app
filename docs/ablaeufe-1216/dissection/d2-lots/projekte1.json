@@ -87,7 +87,7 @@
     [
      603,
      902,
-     "Rendu : Schichten (60 lignes max, coupe dite), documents ordonnés KW/Typ avec ouverture, Kontrollen, LN (komplett/ohneLn/ohneRe), Material, Offene Entscheidungen, Audit-Probe (tableau + Mängel), chaîne KETTE_AUDIT_PROBE (AufgabenKetteBlock, chaque étape attend son Ja), Verbunden, Abschluss (ErsatzKetteHost KETTE_BAUSTELLENENDE), chaîne KETTE_NEUER_AUFTRAG + VorplanNeueBaustelle (clé zwilling:concept_reste_1213), boutons Checkliste / Kontrolle vorbereiten. Aucune écriture directe : les écritures sont dans les chaînes (lots ketten) ; les Ketten sont des Abläufe à Ja par étape, aucun niveau lu ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Rendu : Schichten (60 lignes max, coupe dite), documents ordonnés KW/Typ avec ouverture, Kontrollen, LN (komplett/ohneLn/ohneRe), Material, Offene Entscheidungen, Audit-Probe (tableau + Mängel), chaîne KETTE_AUDIT_PROBE (AufgabenKetteBlock, chaque étape attend son Ja), Verbunden, Abschluss (ErsatzKetteHost KETTE_BAUSTELLENENDE), chaîne KETTE_NEUER_AUFTRAG + VorplanNeueBaustelle (clé zwilling:concept_reste_1213), boutons Checkliste / Kontrolle vorbereiten. Aucune écriture directe : les écritures sont dans les chaînes (lots ketten) ; les Ketten sont des Abläufe à Ja par étape, aucun niveau lu ici. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      903,
@@ -357,7 +357,7 @@
     [
      1,
      150,
-     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     "Imports (lnVersand, Doku, Tracker, Machbarkeit, LvLose, NachtragModell, ProjektLnModus, behinderungKandidaten, commande befehlNachtragEinreichen), BudgetBalken (pourcentage non plafonné, ohnePreis), IstKopf (Ist korrigiert), ZahlBlock, MetaZahl ; début du composant ProjekteBereich(data, drole, akteur…). Écran du Projektmanager (n°108). Aucune écriture dans cette tranche. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      151,
@@ -382,7 +382,7 @@
     [
      710,
      860,
-     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
+     "Kennzahlen (Budget, Soll, Ist, Abweichung, Verbraucht, Rest), budgetWarnung (pilotage, sans proposer d'avenant), Forecast (projektForecast : Restbudget, möglich bis, Budget überschritten) ; MachbarkeitPanel et LvLosePanel (darf=projekte, darfNachtrag=nachtrag, darfLeitung=istAdmin → sonder.vollzugriff master/chefin src/lib/roles.js:832) avec modellExtras (PDF, abgerechnet, Bearbeiten, Zahlung, Nachweis) ; ProjektDokumentation sous clé. Baustellen du projet : retrait (zuordnungEntfernen), Vorschläge « nichts geschieht automatisch » (l.809) → uebernehmen, rattachement à la main (sollSetzen). SOLL : Budget, Personal, Anforderungen au blur (sollSetzen). · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      861,

@@ -97,6 +97,7 @@ src/modules/ln/components/LnwVorbereitung.jsx
 src/modules/ln/components/NachtraegeAbrechenbar.jsx
 src/modules/ln/components/PflichtListe.jsx
 src/modules/ln/components/PflichtOffen.jsx
+src/modules/ln/components/PlanAbgleich.jsx
 src/modules/ln/components/RechnungAbgleich.jsx
 src/modules/ln/components/SakraKanal.jsx
 src/modules/ln/components/SakraLnBereich.jsx
@@ -193,6 +194,7 @@ src/modules/ln/sucheQuellen.js
 src/modules/ln/unterschriftAnfordern.js
 src/modules/ln/useBueroProjekte.js
 src/modules/ln/useLnDossiers.js
+src/modules/ln/usePlanAbgleich.js
 src/modules/ln/useRechnregEineQuelle1213.js
 src/modules/ln/useVorbereitetZahl.js
 src/modules/ln/vorabUrteil.js
@@ -241,6 +243,7 @@ src/modules/projekte/components/ProjektAuftrag.jsx
 src/modules/projekte/components/ProjektDokuModul.jsx
 src/modules/projekte/components/ProjektDokumentation.jsx
 src/modules/projekte/components/ProjektFacette.jsx
+src/modules/projekte/components/ProjektLnListe.jsx
 src/modules/projekte/components/ProjektLnModus.jsx
 src/modules/projekte/components/ProjektSpur1223.jsx
 src/modules/projekte/components/ProjektStammdaten.jsx
@@ -270,6 +273,7 @@ src/modules/projekte/kandidatenGruppen.js
 src/modules/projekte/kontrolleEntwurf.js
 src/modules/projekte/kontrolleErfassungSpeichern.js
 src/modules/projekte/lage1223.js
+src/modules/projekte/lnDesProjekts.js
 src/modules/projekte/lnStandMassgeblich.js
 src/modules/projekte/lnVersand/LnVersandBadge.jsx
 src/modules/projekte/lnVersand/LnVersandLage.jsx

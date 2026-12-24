@@ -882,7 +882,7 @@
    ]
   },
   "src/modules/smart/components/JosanBand.jsx": {
-   "lignes": 183,
+   "lignes": 193,
    "tranches": [
     [
      1,
@@ -896,8 +896,8 @@
     ],
     [
      105,
-     183,
-     "JosanBand : mode kompakt une ligne (plan MA) dépliable, « noch nicht gelesen » dit quand la file n'est pas lue, null sur l'écran Kompass ou s'il n'y a rien ; renvoi « Lage öffnen » si quelque chose attend ailleurs. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici."
+     193,
+     "JosanBand : mode kompakt une ligne (plan MA) dépliable, « noch nicht gelesen » dit quand la file n'est pas lue, null sur l'écran Kompass ou s'il n'y a rien ; renvoi « Lage öffnen » si quelque chose attend ailleurs. Aucune écriture. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis fbac7ba922f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

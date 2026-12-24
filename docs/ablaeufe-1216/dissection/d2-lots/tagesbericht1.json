@@ -712,12 +712,12 @@
    ]
   },
   "src/modules/tagesbericht/ruhigeSignale1223.jsx": {
-   "lignes": 17,
+   "lignes": 23,
    "tranches": [
     [
      1,
-     17,
-     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture."
+     23,
+     "Neuf, lu en entier le 23.12 : clé perf:app_tempo_1223 : enveloppe de « Mein Zwilling » qui redessine quand le Worker a compté ; une clé éteinte : l'écran seul ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

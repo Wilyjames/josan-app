@@ -312,7 +312,7 @@
     [
      1,
      300,
-     "Écran LN-Management (lnb ; ouvert par roles.js:356 « ln ») : imports, QuelleChip, ContactActions ; état des onglets (ln:ordre_reiter, ln:struktur_1203), lnFehltGesamt toutes semaines (n°110b), useLnManagement (hooks.js hors lot) qui porte TOUS les gestes ; mois clos des boxes (useGeschlosseneMonate), lnPapierAn + lecture state:ln ; droits : darfSchreiben('ln') l.207, zeigLn/zeigDateien (ln:ordre_profil), darfEntscheidungZurueck = lnEntscheider l.210 ; dateiLoeschenFragen (frage danger + motif) → mgmt.dateiLoeschen ; états Klärung ; lectures klaerungRepository.liste (l.265) et projekteRepository.liste (l.276) via useQuery ; offeneAnfrage(box) via lnAnfrageNochOffen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     "Écran LN-Management (lnb ; ouvert par roles.js:356 « ln ») : imports, QuelleChip, ContactActions ; état des onglets (ln:ordre_reiter, ln:struktur_1203), lnFehltGesamt toutes semaines (n°110b), useLnManagement (hooks.js hors lot) qui porte TOUS les gestes ; mois clos des boxes (useGeschlosseneMonate), lnPapierAn + lecture state:ln ; droits : darfSchreiben('ln') l.207, zeigLn/zeigDateien (ln:ordre_profil), darfEntscheidungZurueck = lnEntscheider l.210 ; dateiLoeschenFragen (frage danger + motif) → mgmt.dateiLoeschen ; états Klärung ; lectures klaerungRepository.liste (l.265) et projekteRepository.liste (l.276) via useQuery ; offeneAnfrage(box) via lnAnfrageNochOffen. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -322,7 +322,7 @@
     [
      601,
      900,
-     "Suite du rendu : MaAnfragen, KPI, SucheKopf, LnBereiche ou LnStrukturReiter, bandeau d'onglets (ar, zeitraum, offen, praesenz, rechnung, tankbelege, lnw, postfach, kanal, qualitaet, dateien, verlauf, dossier, klassisch), bouton « Fehlende anmahnen » (l.657) ; LnZentrale avec BoxCard/EintragCard ; LnStrukturSicht ; file des boxes ; PflichtListe + LnwTab (darfSchreiben dateien) ; LnPostfach ; file par jour + Klärungen tardives ; Präsenz (PraesenzKontrolle + Zeiterfassung sicht ln) ; Rechnung : RechnungsausgangImport (module lohn, sous ln:offenbach_signal_1208 — paie, non ouvert), NachtraegeAbrechenbar, RechnungAbgleich, ErloesSchirm ; TankbelegZuordnung ; Sakra-Kanal renvoyé vers Team ; Sakra-Qualität ; Dateien. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici."
+     "Suite du rendu : MaAnfragen, KPI, SucheKopf, LnBereiche ou LnStrukturReiter, bandeau d'onglets (ar, zeitraum, offen, praesenz, rechnung, tankbelege, lnw, postfach, kanal, qualitaet, dateien, verlauf, dossier, klassisch), bouton « Fehlende anmahnen » (l.657) ; LnZentrale avec BoxCard/EintragCard ; LnStrukturSicht ; file des boxes ; PflichtListe + LnwTab (darfSchreiben dateien) ; LnPostfach ; file par jour + Klärungen tardives ; Präsenz (PraesenzKontrolle + Zeiterfassung sicht ln) ; Rechnung : RechnungsausgangImport (module lohn, sous ln:offenbach_signal_1208 — paie, non ouvert), NachtraegeAbrechenbar, RechnungAbgleich, ErloesSchirm ; TankbelegZuordnung ; Sakra-Kanal renvoyé vers Team ; Sakra-Qualität ; Dateien. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      901,
@@ -372,7 +372,7 @@
     [
      1,
      300,
-     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "LN-Postfach (Wortlaut 266) : trois lectures Zu tun / Nach Zeitraum / Deckung (+ Eingang, Projekte sous ln:postfach_design_1212) ; droits geste par geste postfachRechte (postfachFile.js:383, domaine dateien, + ln sous ln:ordre_entscheid) et archivRecht (ln:audit_fix_1208) ; lectures dokumenteListeAbfrage, lnPostfachRepository.list/stand (l.175-176), registerRepository.zeiger (l.177) ; postfachRechnen ; useAssistentMelden('ln_postfach_radar') l.235 annonce au Zwilling les prestations confirmées sans LN (événement détecté, sous zwilling:ein_zustand_1213) ; filtres, postfachAufgaben (file unique, priorités), tri par période, deck de la vue. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis f407fe438af) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ],
     [
      301,
@@ -402,7 +402,7 @@
     [
      1,
      132,
-     "Onglet « Projekte » du Postfach (ln:postfach_design_1212) : LN des projets Büro groupés par projet (Projekt-Nr, série, Kunde, sites, comptes par zustand) puis par KW, archivés repliés ; Reihen ouvre la carte complète du Postfach (detail). Lecture pure (projektGruppen, projektZustand). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Onglet « Projekte » du Postfach (ln:postfach_design_1212) : LN des projets Büro groupés par projet (Projekt-Nr, série, Kunde, sites, comptes par zustand) puis par KW, archivés repliés ; Reihen ouvre la carte complète du Postfach (detail). Lecture pure (projektGruppen, projektZustand). · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -452,7 +452,7 @@
     [
      1,
      233,
-     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici."
+     "Les quatre sous-onglets de ln:struktur_1203 (pruefen, fehlend, re, entscheidungen) : range les MÊMES cartes (karte/boxKarte de la vue) — file « Zu prüfen » par Baustelle → jour (zuPruefenFile), envois MA, retours signés, Eingang du Postfach replié et lu à l'ouverture, Klärungen tardives, « Womit anfangen » ; « Fehlend » : boxes sans LN avec jours en puces et bouton « Fehlende anmahnen » (onAnmahnen, grisé sans droit) ; « RE setzen » ; « Entscheidungen » ; ErledigtHuelle pour ce qui est réglé ; KontaktZu. Aucune écriture propre ; « jamais Nichts zu prüfen » tant que le Postfach n'est pas lu. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7358dd1e55a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -542,12 +542,12 @@
    ]
   },
   "src/modules/ln/components/PflichtListe.jsx": {
-   "lignes": 133,
+   "lignes": 139,
    "tranches": [
     [
      1,
-     133,
-     "« Pflichtangaben nachtragen » (ln:pflicht_liste) : liste des documents « zu ergänzen » par Kasten (pflichtListe.js), filtre par art, gestes de navigation (Dokument öffnen, → Kundenstammdaten, → Wochenplan) ; sous ln:pflicht_liste_typ + darfBetriebsregeln, confirmation du LNW-Typ d'un Kunde en deux temps → kundenTypSetzen puis setStammdaten (écriture de l'hôte, non vue par l'extracteur) ; toast. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici."
+     139,
+     "« Pflichtangaben nachtragen » (ln:pflicht_liste) : liste des documents « zu ergänzen » par Kasten (pflichtListe.js), filtre par art, gestes de navigation (Dokument öffnen, → Kundenstammdaten, → Wochenplan) ; sous ln:pflicht_liste_typ + darfBetriebsregeln, confirmation du LNW-Typ d'un Kunde en deux temps → kundenTypSetzen puis setStammdaten (écriture de l'hôte, non vue par l'extracteur) ; toast. · Lignes réancrées le 23.12 (diff depuis 89bb7a03d2e) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis a43c46f7c4f) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -602,12 +602,12 @@
    ]
   },
   "src/modules/ln/components/SakraLnSuivi.jsx": {
-   "lignes": 133,
+   "lignes": 130,
    "tranches": [
     [
      1,
-     133,
-     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     130,
+     "Suivi v2 des LN du Mitarbeiter (ui:ma_ln_suivi_v2) : hero avec tuiles (zu tun, in Prüfung, akzeptiert, nicht möglich), cartes par statut avec Zeitraum modifiable, hochladen / neu hochladen / entfernen (callbacks de SakraLnBereich), listes erledigt et nicht möglich, règles. Pur affichage, aucune écriture neuve. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

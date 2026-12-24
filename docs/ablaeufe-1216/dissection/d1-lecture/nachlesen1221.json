@@ -152,7 +152,7 @@
     [
      1,
      12,
-     "Neuf, lu en entier le 23.12 : la seule clé planung:zutun_vorbei_1223 (AUS), lecture fermée en erreur ; aucune écriture."
+     "Neuf, lu en entier le 23.12 : la seule clé planung:zutun_vorbei_1223 (AUS), lecture fermée en erreur ; aucune écriture. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -337,12 +337,12 @@
    ]
   },
   "src/modules/ma-design/infoSatz.js": {
-   "lignes": 97,
+   "lignes": 101,
    "tranches": [
     [
      1,
-     97,
-     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     101,
+     "Neuf, lu en entier le 23.12 : une phrase sous chaque demande du Mitarbeiter : depuis quand, chez qui, ce qui vaut sans réponse ; un champ absent se dit ou se tait, aucun montant calculé ; pur. · Lignes réancrées le 23.12 (diff depuis 2a344601f4a) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -432,7 +432,7 @@
     [
      1,
      23,
-     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici."
+     "Neuf, lu en entier le 23.12 : une absence, une ligne ; les jours dans l'ordre ; « Alle n als entschieden markieren » seulement avec le droit (darf), par onAlle de l'écran ; chaque Tag reste dans le dépli avec son bouton ; aucune écriture ici. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -557,12 +557,12 @@
    ]
   },
   "src/modules/ma-design/PlatzZu.jsx": {
-   "lignes": 14,
+   "lignes": 15,
    "tranches": [
     [
      1,
-     14,
-     "Neuf, lu en entier le 24.12 : un bloc fermé (details) de ma:platz_1223 ; affichage seul."
+     15,
+     "Neuf, lu en entier le 24.12 : un bloc fermé (details) de ma:platz_1223 ; affichage seul. · Lignes réancrées le 23.12 (diff depuis 30ace104fe7) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -693,6 +693,16 @@
      1,
      31,
      "Neuf, lu en entier le 24.12 (abwesenheit:nach_maid_1224, livrée AUS) : une absence appartient au numéro de la personne ; il faut deux numéros connus, sinon le nom décide comme hier ; un numéro n'est repris d'un nom que si une seule fiche le porte. Lit seulement, n'écrit rien. Éteinte : la lecture d'hier telle quelle. Pas de défaut trouvé."
+    ]
+   ]
+  },
+  "src/modules/abwesenheit/urlaubNachholen1224.js": {
+   "lignes": 85,
+   "tranches": [
+    [
+     1,
+     85,
+     "Neuf, lu en entier le 24.12 (fix:urlaub_nachholen_1224, livrée AUS) : un Urlaub accordé, annulé ou raccourci pendant une lecture tombée est noté par compte sur l'appareil et refait une fois, par les mêmes portes (wirkung.js), quand le serveur répond ; l'état du serveur décide ; la note part avant le geste, gebuchteAntraege refuse le doublon. Aucun calcul propre. Pas de défaut trouvé."
     ]
    ]
   }

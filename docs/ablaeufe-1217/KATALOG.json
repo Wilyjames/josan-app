@@ -141,12 +141,12 @@
      "geste": "abwesenheit.entscheidMaBenachrichtigen",
      "profil": "verwaltung",
      "ecran": "keine (Folge)",
-     "beleg": "src/modules/abwesenheit/wirkung.js:270"
+     "beleg": "src/modules/abwesenheit/wirkung.js:278"
     }
    ],
    "endSignal": {
     "was": "nachricht Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
-    "beleg": "src/modules/abwesenheit/wirkung.js:270",
+    "beleg": "src/modules/abwesenheit/wirkung.js:278",
     "abgeleitet": "signal du dernier geste"
    },
    "weiter": [
@@ -18541,7 +18541,7 @@
    "ereignis": {
     "art": "signal",
     "was": "Antrag nachmeldung/reklamation passé à genehmigt",
-    "beleg": "src/modules/abwesenheit/wirkung.js:315"
+    "beleg": "src/modules/abwesenheit/wirkung.js:323"
    },
    "schritte": [
     {

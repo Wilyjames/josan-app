@@ -41,6 +41,7 @@ src/modules/abwesenheit/rueckzugGlocke.js
 src/modules/abwesenheit/sucheQuellen.js
 src/modules/abwesenheit/urlaubFeiertageQuelle.js
 src/modules/abwesenheit/urlaubGenehmigung.js
+src/modules/abwesenheit/urlaubNachholen1224.js
 src/modules/abwesenheit/useAbwesenheitsPruefer.js
 src/modules/abwesenheit/useBerlinTag.js
 src/modules/abwesenheit/useIstFuerUrlaub.js

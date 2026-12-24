@@ -3579,7 +3579,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message + cloche antrag_entschieden au Mitarbeiter",
      "devrait": false
     },
@@ -3641,7 +3641,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message au Mitarbeiter (statut)",
      "devrait": false
     }
@@ -3700,7 +3700,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     },
@@ -3760,7 +3760,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "message + cloche au Mitarbeiter",
      "devrait": false
     }
@@ -3861,7 +3861,7 @@
     },
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "Nachricht an den Mitarbeiter mit der Begründung",
      "devrait": false
     },
@@ -14972,7 +14972,7 @@
    "appels": [
     "src/modules/abwesenheit/wirkung.js:91",
     "src/modules/abwesenheit/wirkung.js:105",
-    "src/modules/abwesenheit/wirkung.js:301"
+    "src/modules/abwesenheit/wirkung.js:309"
    ],
    "ecrit": [
     {
@@ -15012,8 +15012,8 @@
    "id": "abwesenheit.krankGenehmigtMelden",
    "titre_de": "Genehmigte Krankmeldung melden (Krank im Urlaub, betroffene Schichten)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:303",
-    "src/modules/abwesenheit/wirkung.js:304"
+    "src/modules/abwesenheit/wirkung.js:311",
+    "src/modules/abwesenheit/wirkung.js:312"
    ],
    "ecrit": [
     {
@@ -15056,7 +15056,7 @@
    "id": "abwesenheit.krankZurueckMelden",
    "titre_de": "Zurückgenommene Krankmeldung melden — wieder verfügbar",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:307"
+    "src/modules/abwesenheit/wirkung.js:315"
    ],
    "ecrit": [
     {
@@ -15091,7 +15091,7 @@
    "titre_de": "Urlaubstage aufs Konto zurückbuchen (Storno / Ablehnung nach Genehmigung)",
    "appels": [
     "src/modules/abwesenheit/wirkung.js:192",
-    "src/modules/abwesenheit/wirkung.js:309"
+    "src/modules/abwesenheit/wirkung.js:317"
    ],
    "ecrit": [
     {
@@ -15124,8 +15124,8 @@
    "id": "abwesenheit.entscheidMaBenachrichtigen",
    "titre_de": "Mitarbeiter über die Entscheidung benachrichtigen (Chat + Glocke)",
    "appels": [
-    "src/modules/abwesenheit/wirkung.js:270",
-    "src/modules/abwesenheit/wirkung.js:325"
+    "src/modules/abwesenheit/wirkung.js:278",
+    "src/modules/abwesenheit/wirkung.js:333"
    ],
    "ecrit": [
     {
@@ -15137,7 +15137,7 @@
      "cible": "notificationsRepository.sende"
     }
    ],
-   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:322)",
+   "ecran": "keine (Folge, src/modules/abwesenheit/wirkung.js:330)",
    "bouton": null,
    "declencheur": "geste:abwesenheit.entscheidTor",
    "suivants": [
@@ -15156,13 +15156,13 @@
    "signaux": [
     {
      "type": "nachricht",
-     "ou": "src/modules/abwesenheit/wirkung.js:270",
+     "ou": "src/modules/abwesenheit/wirkung.js:278",
      "quoi": "Nachricht in state:msgs « ✅/✕ Urlaub — genehmigt/abgelehnt … » (id abw:<id>:<status>)",
      "devrait": false
     },
     {
      "type": "notification",
-     "ou": "src/modules/abwesenheit/wirkung.js:332",
+     "ou": "src/modules/abwesenheit/wirkung.js:340",
      "quoi": "ma:<id> « antrag_entschieden » (nur herkunft entscheidung)",
      "devrait": false
     }
@@ -15175,7 +15175,7 @@
    "appels": [
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:26",
     "src/modules/abwesenheit/zeitMeldungFolgeTor.js:27",
-    "src/modules/abwesenheit/wirkung.js:320"
+    "src/modules/abwesenheit/wirkung.js:328"
    ],
    "ecrit": [
     {
