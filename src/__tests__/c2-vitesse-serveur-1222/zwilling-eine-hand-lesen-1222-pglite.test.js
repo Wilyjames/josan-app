@@ -120,7 +120,9 @@ describe("perf:zwilling_eine_hand_lesen_1222", () => {
 
   it("② clé AN plus rapide (zwilling_eine_hand_lesen, Chefin, médiane de 5)", async () => {
     const zeit = async (o) => { await karte(o); await lesen(); const t = []; for (let i = 0; i < 5; i++) t.push((await lesen()).ms); return Math.round(t.sort((a, b) => a - b)[2]); };
-    const m = { aus: await zeit({ [NEU]: "aus" }), an: await zeit({ [NEU]: "an" }), tz: process.env.TZ || "" };
+    // comme en production : perf:zwilling_stufe5_1222 allumée (relevé COMPTE-CLES-1224) ; sans elle, zwilling_katalog_satz_1221 cherche un seuil pour chaque ligne du catalogue et mange le gain
+    const SATZ = { "perf:zwilling_stufe5_1222": "an" };
+    const m = { aus: await zeit({ ...SATZ, [NEU]: "aus" }), an: await zeit({ ...SATZ, [NEU]: "an" }), tz: process.env.TZ || "" };
     if (process.env.C2_VITESSE_MESSUNG) fs.writeFileSync(process.env.C2_VITESSE_MESSUNG, J(m));
     expect(m.an).toBeLessThan(m.aus);
   }, 900000);

@@ -67,7 +67,7 @@ const zaehler = async () => ({ ev: (await eins("select count(*)::int n from publ
 const da = async (f) => (await eins(`select to_regprocedure('public.${f}')::text p`)).p !== null;
 
 beforeAll(async () => {
-  db = await weltAufbauen({ ohne: [...TB, MIG] });
+  db = await weltAufbauen({ ohne: ["20261223638000_dossier_lohn_einmal_1223.sql", "20261223668000_vertretungsplan_ein_gang_1224.sql", ...TB, MIG] });
   for (const f of DAVOR) await spielen(db, f);
   for (const k of Object.values(K)) {
     await db.query("insert into auth.users (id, email) values ($1, $2)", [k.sub, k.email]);

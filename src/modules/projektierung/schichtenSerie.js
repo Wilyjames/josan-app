@@ -14,7 +14,7 @@
 //  a déjà une Schicht, ou quand sa semaine n'existe pas (encore) au Wochenplan
 //  — il reste affiché, avec sa raison.
 //  La présélection suit le plan : « täglich / jeweils … » de tel jour à tel
-//  jour coche ces jours-là (« werktags » : sans le dimanche) ; sinon rien n'est coché d'avance.
+//  jour coche ces jours-là (« werktags » : sans le dimanche ni les jours fériés légaux du Bundesland de la Baustelle) ; sinon rien n'est coché d'avance.
 //
 //  Pur : aucune écriture ici. L'écran passe chaque mutateur à `updateWeek`.
 //  Banc : __tests__/schichtenSerie.test.js
@@ -22,7 +22,7 @@
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { tagPlus } from "./meldungen.js";
 import { abgleichKw } from "./besetzungAbgleich.js";
-import { inGeltung, kastenAusPlan } from "./wochenplan.js";
+import { inGeltung, kastenAusPlan } from "./wochenplan.js"; import { keinWerktag } from "./werktag1224.js";
 
 /** Au plus tant de jours offerts d'un coup : la liste reste lisible sur un téléphone. */
 export const SERIE_MAX_TAGE = 62;
@@ -48,11 +48,12 @@ function wocheVon(weeks, datum) {
  * @param {object} [p.zeiten]  `arbeitszeiten(modell)` : les fenêtres de l'Abschnitt 1.4
  * @param {string} p.heute     jour ISO (Berlin)
  * @param {Array}  p.weeks     `data.weeks`
+ * @param {object} [p.stammdaten], @param {string[]} [p.namen]  la Baustelle et son Land (« werktags »)
  * @param {Iterable<string>} [p.belegt]  les jours où une Schicht cite déjà ce plan
  * @returns {{von:string|null, bis:string|null, gekuerzt:boolean, quelle:"arbeitszeit"|"gueltigkeit"|null,
  *            tage:Array<{datum:string, wt:number, kw:number, weekTag:string|null, tag:number|null, grund:string|null, vorwahl:boolean}>}}
  */
-export function serieTage({ soll, zeiten = null, heute, weeks = [], belegt = [] } = {}) {
+export function serieTage({ soll, zeiten = null, heute, weeks = [], belegt = [], stammdaten = null, namen = [] } = {}) {
   const leer = { von: null, bis: null, gekuerzt: false, quelle: null, tage: [] };
   const g = soll && soll.geltung;
   if (!g || !istTag(g.von) || !istTag(g.bis) || !istTag(heute)) return leer;
@@ -73,9 +74,11 @@ export function serieTage({ soll, zeiten = null, heute, weeks = [], belegt = [] 
     if (tage.length >= SERIE_MAX_TAGE) { gekuerzt = true; break; }
     const ort = wocheVon(weeks, datum);
     const grund = schon.has(datum) ? SERIE_GRUND.SCHON : !ort ? SERIE_GRUND.WOCHE : !inGeltung(g, datum, uhrzeit) ? SERIE_GRUND.GELTUNG : null;
+    const frei = keinWerktag(datum, { stammdaten, namen });
     tage.push({
       datum, wt: wochentag(datum), kw: abgleichKw(datum), weekTag: ort ? ort.weekTag : null, tag: ort ? ort.tag : null, grund,
-      vorwahl: !grund && taeglich.some((f) => datum >= f.vonTag && datum <= f.bisTag && !(f.werktags && wochentag(datum) === 6)),
+      vorwahl: !grund && taeglich.some((f) => datum >= f.vonTag && datum <= f.bisTag && !(f.werktags && frei)),
+      ...(frei && frei.grund === "feiertag" ? { feiertag: true, land: frei.land } : {}),
     });
   }
   return { von, bis, gekuerzt, quelle: ausPlan ? "arbeitszeit" : "gueltigkeit", tage };
