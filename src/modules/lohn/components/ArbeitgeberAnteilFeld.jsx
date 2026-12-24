@@ -22,7 +22,7 @@ export default function ArbeitgeberAnteilFeld({ sd, setStammdaten, journal = nul
         </label>
       </div>
       <div className="hint" style={{ marginTop: 4 }}>
-        {tt("Nur für Kosten, Gewinn und Marge in der Statistik: jeder Lohn zählt dort mit diesem Aufschlag. Die Lohnabrechnung, die Nachweise und DATEV ändern sich nicht.")} {tt("Aktuell")}: <b data-testid="lohn-arbeitgeber-aktuell">{!gilt ? tt("nicht enthalten") : gilt.eigen ? `${de(gilt.prozent)} %` : `${de(gilt.prozent)} %, ${tt("gesetzlicher Satz {jahr}, ohne Umlagen und Berufsgenossenschaft").replace("{jahr}", gilt.jahr)}`}</b>{standard ? <> {tt("Leeres Feld: der gesetzliche Satz. 0: nicht enthalten.")}</> : null}
+        {tt("Nur für Kosten, Gewinn und Marge in der Statistik: jeder Lohn zählt dort mit diesem Aufschlag. Die Lohnabrechnung, die Nachweise und DATEV ändern sich nicht.")} {tt("Aktuell")}: <b data-testid="lohn-arbeitgeber-aktuell">{!gilt ? tt("nicht enthalten") : gilt.eigen ? `${de(gilt.prozent)} %` : `${de(gilt.prozent)} %, ${tt("gesetzlicher Satz {jahr}, ohne Umlagen und Berufsgenossenschaft").replace("{jahr}", gilt.jahr)}`}</b>{standard ? <>. {tt("Leeres Feld: der gesetzliche Satz. 0: nicht enthalten.")}</> : null}
       </div>
     </div>
   );
