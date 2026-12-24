@@ -29296,7 +29296,7 @@
    "quelle": "D2",
    "id": "D2.anschlaege1.9",
    "was": "seuils écrits en série (sSeriell) pour ne pas écraser une écriture concurrente",
-   "beleg": "src/modules/dokumentation/repository.js:977",
+   "beleg": "src/modules/dokumentation/repository.js:976",
    "art": "grenze",
    "standard": "heute (valeur du code citée)",
    "paie": false,

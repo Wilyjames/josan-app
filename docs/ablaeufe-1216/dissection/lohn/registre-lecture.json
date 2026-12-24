@@ -3428,46 +3428,46 @@
    ]
   },
   "src/modules/statistik/lohnkosten.js": {
-   "lignes": 586,
+   "lignes": 583,
    "tranches": [
     [
      1,
+     93,
+     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici."
+    ],
+    [
      94,
-     "Kopf Transport der Lohnkosten je Baustelle ohne Namen/Sätze; Schlüssel state:lohnkosten (fällt unter lohn.select), normLohnkosten verwirft alles außer Cent-Summen und _ts. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     167,
+     "A17-Seaux #ohneBaustelle: (bezahlte Abwesenheit, Mindestlohn-Aufstockung) werden mittransportiert; seaueVon, istSeau, agregatVon (Baustelle → Cent, Seaux ohne Null), gleich (ohne _ts) – reine Funktionen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     95,
-     170,
-     "A17-Seaux #ohneBaustelle: (bezahlte Abwesenheit, Mindestlohn-Aufstockung) werden mittransportiert; seaueVon, istSeau, agregatVon (Baustelle → Cent, Seaux ohne Null), gleich (ohne _ts) – reine Funktionen. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
+     168,
+     206,
+     "hinterlegen: wartet nachLadefenster (erster Geste), schreibt state:lohnkosten nur bei Änderung mit ohneGeste (Z.185), Verlauf statistik/lohnkosten_hinterlegt ohne Beträge; lohnkostenRepository mit torWache('lohnkosten_ablage') still (Recht schreiben.lohnkosten_ablage: master/chefin/lohn) – Ereignis Bildschirm-Öffnung, kein Mensch-Geste. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2b194632c88) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     171,
-     209,
-     "hinterlegen: wartet nachLadefenster (erster Geste), schreibt state:lohnkosten nur bei Änderung mit ohneGeste (Z.185), Verlauf statistik/lohnkosten_hinterlegt ohne Beträge; lohnkostenRepository mit torWache('lohnkosten_ablage') still (Recht schreiben.lohnkosten_ablage: master/chefin/lohn) – Ereignis Bildschirm-Öffnung, kein Mensch-Geste. · Lignes réancrées le 23.12 (diff depuis 7b6a26c8463) ; le contenu du changement n'est pas relu ici."
-    ],
-    [
-     210,
-     277,
+     207,
+     274,
      "lohnkostenAblegen: höchstens ein Versuch je Periode/Hash, Im-Flug-Dedupe, im Team-Modus Warten auf Rechte (20 s), abgelehnter Dépôt in sessionStorage gesperrt bis Stand-/Rechtewechsel; liefert {geschrieben, fehler} statt zu werfen – automatische Schreibung Stufe 4 hart verdrahtet."
     ],
     [
-     278,
-     367,
+     275,
+     364,
      "mitLohnkosten: setzt bei Lesern ohne Sätze die abgelegte Summe ein, rechnet Kosten/Gewinn/Marge/Defizit/erloesFehlt/Kleine-Gruppe neu, markiert fehlende Zeilen unter statistik:teil_ablage_ehrlich_1122, Seaux nur in die Firmensumme – reine Rechnung."
     ],
     [
-     368,
-     428,
+     365,
+     425,
      "ST-12 Schalter statistik:lohnkosten_server (nur Team-Modus): serverMonate, serverZeilenAgregat, lohnkostenLaden ruft RPC lohnkosten_je_baustelle je Monat und ersetzt die Ablage; Serverfehler werden geworfen – Lesung. · Lignes réancrées le 23.12 (diff depuis c042aeabde0) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     429,
-     545,
+     426,
+     542,
      "T41/A4 Schalter abschluss:lohnkosten_beim_abschluss (AUS): lohnkostenBeimAbschluss legt bei Monatsabschluss Monat und Jahr über lohnkostenAblegen ab (Z.472-486), abschlussPerioden, kategorienSpanne, abschlussAgregat (kein Teil-Aggregat), abschlussRechnerFuer berechnet Rentabilität mit buildGeld und lohnPforte – Folgeablauf des Monatsabschlusses, Profil lohn."
     ],
     [
-     546,
-     586,
+     543,
+     583,
      "G15 Teil-Ablage ehrlich: Schalter statistik:teil_ablage_ehrlich_1122, lohnkostenFehlenAusSumme nimmt Zeilen ohne Lohnkosten aus Gewinn/Marge-Summen (idempotent) – reine Anzeige-Korrektur."
     ]
    ]

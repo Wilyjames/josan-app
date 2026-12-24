@@ -17342,7 +17342,7 @@
        "art": "verlauf",
        "typ": "dokumentation_erstellt (unveraendert si même empreinte) + dokumentation_archiviert (l.1231)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1329"
+       "beleg": "src/modules/dokumentation/repository.js:1328"
       },
       {
        "art": "toast",
@@ -17389,7 +17389,7 @@
      "gesteId": "dokumentation.senden",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:199",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:194",
-     "rechtZeile": "src/modules/dokumentation/repository.js:1367",
+     "rechtZeile": "src/modules/dokumentation/repository.js:1366",
      "ausloeser": {
       "art": "klick"
      },
@@ -17398,13 +17398,13 @@
        "art": "cloche",
        "typ": "« Dokumentation <Abteilung> — <Zeitraum> » au destinataire choisi (info), la pièce s'ouvre au Datencenter",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1445"
+       "beleg": "src/modules/dokumentation/repository.js:1444"
       },
       {
        "art": "verlauf",
        "typ": "dokumentation_gesendet",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:1458"
+       "beleg": "src/modules/dokumentation/repository.js:1457"
       }
      ],
      "quelle": "D2"
@@ -17433,7 +17433,7 @@
      "gesteId": "dokumentation.schwellenSpeichern",
      "geste": "src/modules/dokumentation/components/DokumentationBereich.jsx:242",
      "schirm": "src/modules/dokumentation/components/DokumentationBereich.jsx:238",
-     "rechtZeile": "src/modules/dokumentation/repository.js:967",
+     "rechtZeile": "src/modules/dokumentation/repository.js:966",
      "ausloeser": {
       "art": "klick"
      },
@@ -17442,7 +17442,7 @@
        "art": "verlauf",
        "typ": "dokumentation_regeln_geaendert (vorher/nachher)",
        "an": [],
-       "beleg": "src/modules/dokumentation/repository.js:986"
+       "beleg": "src/modules/dokumentation/repository.js:985"
       }
      ],
      "quelle": "D2"

@@ -1394,7 +1394,7 @@
     "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:262 (Hash-/Rechte-/Sperr-Prüfung)",
+    "heute": "src/modules/statistik/lohnkosten.js:259 (Hash-/Rechte-/Sperr-Prüfung)",
     "fehlt_de": null
    },
    "signal": {
@@ -1406,14 +1406,14 @@
      "nr": 1,
      "geste": "statistik.lohnkostenHinterlegen",
      "titel_de": "Aggregat (Cent je Baustelle + Seaux) nur bei Änderung in state:lohnkosten schreiben, Verlauf ohne Beträge",
-     "beleg": "src/modules/statistik/lohnkosten.js:188",
+     "beleg": "src/modules/statistik/lohnkosten.js:185",
      "schreibt": "KV state:lohnkosten + Verlauf statistik/lohnkosten_hinterlegt",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/statistik/lohnkosten.js:208",
+     "rechtZeile": "src/modules/statistik/lohnkosten.js:205",
      "schirm": "src/modules/statistik/components/StatistikBereich.jsx:371",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Fakt.",
@@ -1426,20 +1426,20 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/statistik/lohnkosten.js:225",
+      "4": "src/modules/statistik/lohnkosten.js:222",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/statistik/lohnkosten.js:208"
+      "beleg": "src/modules/statistik/lohnkosten.js:205"
      },
      "schutz": "S-lohnkosten-geste"
     }
    ],
    "endSignal": {
     "name": "Verlauf lohnkosten_hinterlegt",
-    "beleg": "src/modules/statistik/lohnkosten.js:197"
+    "beleg": "src/modules/statistik/lohnkosten.js:194"
    },
    "weiter": [],
    "weiter_soll": [],
@@ -1458,7 +1458,7 @@
     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:478",
+    "heute": "src/modules/statistik/lohnkosten.js:475",
     "fehlt_de": null
    },
    "signal": {
@@ -1470,14 +1470,14 @@
      "nr": 1,
      "geste": "statistik.lohnkostenBeimAbschluss",
      "titel_de": "Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen",
-     "beleg": "src/modules/statistik/lohnkosten.js:487",
+     "beleg": "src/modules/statistik/lohnkosten.js:484",
      "schreibt": "KV state:lohnkosten + Verlauf",
      "profil": "lohn",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/statistik/lohnkosten.js:208",
+     "rechtZeile": "src/modules/statistik/lohnkosten.js:205",
      "schirm": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehler nur als Toast an den Schließenden.",
@@ -1490,13 +1490,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/statistik/lohnkosten.js:487",
+      "4": "src/modules/statistik/lohnkosten.js:484",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/statistik/lohnkosten.js:479"
+      "beleg": "src/modules/statistik/lohnkosten.js:476"
      },
      "schutz": "S-lohnkosten-geste"
     }
@@ -1618,7 +1618,7 @@
    "art": "garde_geste",
    "deckel": 4,
    "beleg": "src/modules/statistik/lohnkosten.js:182",
-   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:265).",
+   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:262).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja."
   }
  ],
@@ -1627,19 +1627,19 @@
    "quelle": "D4",
    "eintrag": "lohnkostenAblegen (Dépôt des Lohnkosten-Aggregats beim Öffnen der Statistik), StatistikBereich.jsx:371",
    "ablauf": "DL.statistik.lohnkostenAblegen",
-   "beleg": "src/modules/statistik/lohnkosten.js:225"
+   "beleg": "src/modules/statistik/lohnkosten.js:222"
   },
   {
    "quelle": "D4",
    "eintrag": "lohnkostenBeimAbschluss (Foto der Lohnkosten unter abschluss:lohnkosten_beim_abschluss), MonatsAbschluss.jsx:208",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:478"
+   "beleg": "src/modules/statistik/lohnkosten.js:475"
   },
   {
    "quelle": "D4",
    "eintrag": "D4.abschluss.monatSchliessen → lohnkostenBeimAbschluss (auto, Kette der Schließung)",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:487"
+   "beleg": "src/modules/statistik/lohnkosten.js:484"
   },
   {
    "quelle": "D4",
@@ -1817,17 +1817,17 @@
   },
   {
    "id": "statistik.lohnkostenHinterlegen",
-   "beleg": "src/modules/statistik/lohnkosten.js:188",
+   "beleg": "src/modules/statistik/lohnkosten.js:185",
    "schreibt": "state:lohnkosten + Verlauf",
    "profil": "lohn",
-   "rechtZeile": "src/modules/statistik/lohnkosten.js:208"
+   "rechtZeile": "src/modules/statistik/lohnkosten.js:205"
   },
   {
    "id": "statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:487",
+   "beleg": "src/modules/statistik/lohnkosten.js:484",
    "schreibt": "state:lohnkosten (über lohnkostenAblegen)",
    "profil": "lohn",
-   "rechtZeile": "src/modules/statistik/lohnkosten.js:208"
+   "rechtZeile": "src/modules/statistik/lohnkosten.js:205"
   },
   {
    "id": "zwillingZustand.lohnPruefMelden",

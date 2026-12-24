@@ -304,7 +304,7 @@
    7
   ],
   "fichiers": 268,
-  "lignes": 54089
+  "lignes": 54086
  },
  "gestes": [
   {
@@ -1916,7 +1916,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/statistik/lohnkosten.js:208",
+   "recht": "src/modules/statistik/lohnkosten.js:205",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1924,7 +1924,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/statistik/lohnkosten.js:188"
+    "src/modules/statistik/lohnkosten.js:185"
    ]
   },
   {
@@ -1934,7 +1934,7 @@
    "ecran": null,
    "ausloeser": "lecture",
    "profil": "lohn",
-   "recht": "src/modules/statistik/lohnkosten.js:208",
+   "recht": "src/modules/statistik/lohnkosten.js:205",
    "peutAussi": [],
    "folge": [],
    "signale": [],
@@ -1942,7 +1942,7 @@
    "notiz": "D5bis, Lot 5",
    "aktiv": true,
    "wo": [
-    "src/modules/statistik/lohnkosten.js:487"
+    "src/modules/statistik/lohnkosten.js:484"
    ]
   },
   {
@@ -3471,7 +3471,7 @@
    "id": "statistik.lohnkostenLesen",
    "titel": "Summe je Baustelle (Cent) lesen, keine Person, kein Satz",
    "schreibt": "nichts (Lesen)",
-   "ecran": "src/modules/statistik/lohnkosten.js:421",
+   "ecran": "src/modules/statistik/lohnkosten.js:418",
    "ausloeser": "lecture",
    "profil": "statistiker",
    "recht": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:57",
@@ -11491,7 +11491,7 @@
     "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:262 (Hash-/Rechte-/Sperr-Prüfung)",
+    "heute": "src/modules/statistik/lohnkosten.js:259 (Hash-/Rechte-/Sperr-Prüfung)",
     "fehlt_de": null
    },
    "signal": {
@@ -11500,7 +11500,7 @@
    },
    "endSignal": {
     "name": "Verlauf lohnkosten_hinterlegt",
-    "beleg": "src/modules/statistik/lohnkosten.js:197"
+    "beleg": "src/modules/statistik/lohnkosten.js:194"
    },
    "schritte": [
     {
@@ -11509,13 +11509,13 @@
      "ecran": "src/modules/statistik/components/StatistikBereich.jsx:371",
      "nr": 1,
      "titel_de": "Aggregat (Cent je Baustelle + Seaux) nur bei Änderung in state:lohnkosten schreiben, Verlauf ohne Beträge",
-     "beleg": "src/modules/statistik/lohnkosten.js:188",
+     "beleg": "src/modules/statistik/lohnkosten.js:185",
      "schreibt": "KV state:lohnkosten + Verlauf statistik/lohnkosten_hinterlegt",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/statistik/lohnkosten.js:208",
+     "rechtZeile": "src/modules/statistik/lohnkosten.js:205",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -11527,13 +11527,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/statistik/lohnkosten.js:225",
+      "4": "src/modules/statistik/lohnkosten.js:222",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/statistik/lohnkosten.js:208"
+      "beleg": "src/modules/statistik/lohnkosten.js:205"
      },
      "schutz": "S-lohnkosten-geste"
     }
@@ -11562,7 +11562,7 @@
     "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208"
    },
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:478",
+    "heute": "src/modules/statistik/lohnkosten.js:475",
     "fehlt_de": null
    },
    "signal": {
@@ -11580,13 +11580,13 @@
      "ecran": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
      "nr": 1,
      "titel_de": "Rentabilität rechnen, Aggregat bilden, über lohnkostenAblegen Monat und Jahr ablegen",
-     "beleg": "src/modules/statistik/lohnkosten.js:487",
+     "beleg": "src/modules/statistik/lohnkosten.js:484",
      "schreibt": "KV state:lohnkosten + Verlauf",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/statistik/lohnkosten.js:208",
+     "rechtZeile": "src/modules/statistik/lohnkosten.js:205",
      "stufen": {
       "1": "Regler ohne Wirkung: Fehler nur als Toast an den Schließenden.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -11598,13 +11598,13 @@
       "1": null,
       "2": null,
       "3": null,
-      "4": "src/modules/statistik/lohnkosten.js:487",
+      "4": "src/modules/statistik/lohnkosten.js:484",
       "5": null
      },
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/statistik/lohnkosten.js:479"
+      "beleg": "src/modules/statistik/lohnkosten.js:476"
      },
      "schutz": "S-lohnkosten-geste"
     }
@@ -11638,7 +11638,7 @@
    "ereignis": {
     "art": "app_eingabe",
     "text_de": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-    "beleg": "src/modules/statistik/lohnkosten.js:421"
+    "beleg": "src/modules/statistik/lohnkosten.js:418"
    },
    "erkennung": {
     "heute": "RPC lohnkosten_je_baustelle supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:35 hinter Schalter statistik:lohnkosten_server supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48",
@@ -11656,7 +11656,7 @@
     {
      "geste": "statistik.lohnkostenLesen",
      "profil": "statistiker",
-     "ecran": "src/modules/statistik/lohnkosten.js:421",
+     "ecran": "src/modules/statistik/lohnkosten.js:418",
      "nr": 1,
      "titel_de": "Summe je Baustelle (Cent) lesen, keine Person, kein Satz",
      "beleg": "supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:79",
@@ -12972,7 +12972,7 @@
    "text_de": "Ein Profil mit Lohnsätzen öffnet die Rentabilität; der Dépôt läuft ohne Geste nach dem Ladefenster.",
    "beleg": "src/modules/statistik/components/StatistikBereich.jsx:371",
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:262 (Hash-/Rechte-/Sperr-Prüfung)",
+    "heute": "src/modules/statistik/lohnkosten.js:259 (Hash-/Rechte-/Sperr-Prüfung)",
     "fehlt_de": null
    },
    "signal": {
@@ -12986,7 +12986,7 @@
    "text_de": "Folge der Monatsschließung im MonatsAbschluss (Schalter abschluss:lohnkosten_beim_abschluss, AUS).",
    "beleg": "src/modules/abschluss/components/MonatsAbschluss.jsx:208",
    "erkennung": {
-    "heute": "src/modules/statistik/lohnkosten.js:478",
+    "heute": "src/modules/statistik/lohnkosten.js:475",
     "fehlt_de": null
    },
    "signal": {
@@ -12998,7 +12998,7 @@
    "ablauf": "DL.statistik.lohnkostenJeBaustelle",
    "art": "app_eingabe",
    "text_de": "Statistik-Schirm fragt fuer einen Monat die Lohnkosten je Baustelle ab (Foto state:lohnkosten wurde vorher beim Abschluss/Oeffnen abgelegt)",
-   "beleg": "src/modules/statistik/lohnkosten.js:421",
+   "beleg": "src/modules/statistik/lohnkosten.js:418",
    "erkennung": {
     "heute": "RPC lohnkosten_je_baustelle supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:35 hinter Schalter statistik:lohnkosten_server supabase/migrations/20261113433299_t41_st12_lohnkosten_je_baustelle.sql:48",
     "fehlt_de": "Kein Ereignis 'Foto abgelegt'; ein Zwilling koennte nach Monatsabschluss die Baustellen-Kosten melden"
@@ -13870,7 +13870,7 @@
    "art": "garde_geste",
    "deckel": 4,
    "beleg": "src/modules/statistik/lohnkosten.js:182",
-   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:265).",
+   "text_de": "Der automatische Dépôt state:lohnkosten wartet auf erste Geste/Ladefenster (nachLadefenster) und schreibt mit ohneGeste:true, im Team-Modus erst nach gelesenen Rechten; ein abgelehnter Dépôt wird bis Stand-/Rechtewechsel gesperrt (src/modules/statistik/lohnkosten.js:262).",
    "als_regler_de": "Regler ‚Lohnkosten automatisch ablegen‘ mit Standard 4 (heute); 1 = nur Hinweis ‚Aggregat veraltet‘, 3 = Ablegen nach Ja.",
    "lot": 5
   },
@@ -14408,21 +14408,21 @@
    "quelle": "D4",
    "eintrag": "lohnkostenAblegen (Dépôt des Lohnkosten-Aggregats beim Öffnen der Statistik), StatistikBereich.jsx:371",
    "ablauf": "DL.statistik.lohnkostenAblegen",
-   "beleg": "src/modules/statistik/lohnkosten.js:225",
+   "beleg": "src/modules/statistik/lohnkosten.js:222",
    "lot": 5
   },
   {
    "quelle": "D4",
    "eintrag": "lohnkostenBeimAbschluss (Foto der Lohnkosten unter abschluss:lohnkosten_beim_abschluss), MonatsAbschluss.jsx:208",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:478",
+   "beleg": "src/modules/statistik/lohnkosten.js:475",
    "lot": 5
   },
   {
    "quelle": "D4",
    "eintrag": "D4.abschluss.monatSchliessen → lohnkostenBeimAbschluss (auto, Kette der Schließung)",
    "ablauf": "DL.statistik.lohnkostenBeimAbschluss",
-   "beleg": "src/modules/statistik/lohnkosten.js:487",
+   "beleg": "src/modules/statistik/lohnkosten.js:484",
    "lot": 5
   },
   {
