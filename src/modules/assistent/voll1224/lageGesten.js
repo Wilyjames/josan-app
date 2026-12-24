@@ -8,20 +8,24 @@ import { lageListe } from "../../smart/lageListe.js"; import { geraeteSpeicher }
 export const LAGE_TUER = Object.freeze({ SPAETER: "lageSpaeter" });
 const LEER = /^(?:der|die|das|den|dem|des|ein|eine|einen|zu|zum|zur|für|über|von|vom|mit|bei|auf|und|oder|bitte|sache|punkt|fall|zeile|lage|dossier|später|noch|nicht|ist|sind)$/u;
 const worte = (s) => klein(s).split(/[^\p{L}\p{N}]+/u).filter((w) => w.length >= 3 && !LEER.test(w));
-const zeile = (e) => [txt(e.was), txt(e.wo), txt(e.wann)].filter(Boolean).join(" · ");
+const zeile = (e) => { const wer = txt(e.wer) || txt(e.person); return [txt(e.was), txt(e.kurz), wer !== txt(e.wo) ? wer : "", txt(e.wo), txt(e.wann)].filter(Boolean).join(" · "); };
 
 /** La liste de la Lage de ce profil, ou `null` quand elle n'est pas lue. */
 export function lageJetzt(drole, { liste = null } = {}) {
   try { const l = liste || lageListe({ drole, speicher: geraeteSpeicher() }); return l && l.gelesen ? [...(l.eintraege || []), ...(l.danach || [])].filter((e) => e && txt(e.id)) : null; } catch { return null; }
 }
 /** La chose dite : celle dont le plus de mots sont dans la phrase. `{ eintrag }`, `{ mehrere }` ou `{ keine }`. */
-export function lageWahl(rest, eintraege) {
+const NUMMER = /[\s,]*\b(?:nummer|nr\.?)\s*(\d{1,2})\b/iu;
+export function lageWahl(roh, eintraege) {
+  const nr = NUMMER.exec(txt(roh)), rest = txt(roh).replace(NUMMER, ""), r = ohneNummer(rest, eintraege), x = nr && r.mehrere ? r.mehrere[Number(nr[1]) - 1] : null;   // le numéro compte dans la liste que Wily vient de montrer pour les mêmes mots
+  return x ? { eintrag: x } : { ...r, rest: rest.replace(/^[\s,:]+|[\s,:]+$/gu, "") };
+}
+function ohneNummer(rest, eintraege) {
   const w = worte(rest); if (!w.length) return eintraege.length === 1 ? { eintrag: eintraege[0] } : { mehrere: eintraege };
-  const p = eintraege.map((e) => { const t = klein(`${zeile(e)} ${txt(e.person)} ${txt(e.geste)}`); return { e, n: w.filter((x) => t.includes(x)).length }; }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
+  const p = eintraege.map((e) => { const t = klein(`${zeile(e)} ${txt(e.geste)}`); return { e, n: w.filter((x) => t.includes(x)).length }; }).filter((x) => x.n > 0).sort((a, b) => b.n - a.n);
   if (!p.length) return { keine: true }; const beste = p.filter((x) => x.n === p[0].n); return beste.length === 1 ? { eintrag: beste[0].e } : { mehrere: beste.map((x) => x.e) };
 }
-const auswahl = (l, bsp) => `${l.slice(0, 5).map((e, i) => `${i + 1}. ${zeile(e)}`).join(" ")}${l.length > 5 ? ` und ${l.length - 5} weitere.` : ""} Sag zum Beispiel: ${bsp(l[0])}`;
-const kurzWort = (e) => txt(e.wo) || txt(e.was).split(/\s+/u).slice(0, 3).join(" ");
+const auswahl = (l, bsp) => `${l.slice(0, 5).map((e, i) => `${i + 1}. ${zeile(e)}`).join(" ")}${l.length > 5 ? ` und ${l.length - 5} weitere.` : ""} Sag zum Beispiel: ${bsp}`;
 
 // ---- 1. le Dossier d'une chose : il s'ouvre, comme au clic --------------------------------------------------------
 const DOSSIER = /^(?:bitte\s+)?(?:(?:leg|erstell|eröffne|öffne|mach|zeig)\S*\s+(?:mir\s+)?(?:(?:ein|das|den)\s+)?dossier\b(?:\s+an\b)?\s*(?:(?:für|zu|zum|zur|über|von)\s+)?(.*?)(?:\s+an)?|mach\S*\s+(?:daraus|aus\s+(.+?))\s+ein\s+dossier)[.!]*$/iu;
@@ -32,9 +36,9 @@ export function dossierKurz(q, kontext, o = {}) {
   const m = DOSSIER.exec(txt(q)); if (!m || !kontext || !kontext.drole || kontext.drole === "mitarbeiter") return null;
   const alle = lageJetzt(kontext.drole, o), l = alle && alle.filter(mitDossier); if (!l) return { frage: "Die Lage ist gerade nicht gelesen. Öffne sie einmal, dann lege ich das Dossier an." };
   if (!l.length) return { frage: "In deiner Lage steht gerade nichts, was ein Dossier haben kann. Ein Dossier gehört zu einer Meldung aus der Lage." };
-  const bsp = (e) => `Leg ein Dossier an zu ${kurzWort(e)}`, r = lageWahl(m[1] || m[2] || "", l);
+  const bsp = (w) => `Leg ein Dossier an zu ${w ? `${w}, ` : ""}Nummer 1`, r = lageWahl(m[1] || m[2] || "", l);
   if (r.eintrag) return { oeffne: { dossierId: txt((r.eintrag.ids || [])[0]) || txt(r.eintrag.id) }, eintrag: r.eintrag };
-  return { frage: r.keine ? `Dazu steht nichts in deiner Lage. Dort steht: ${auswahl(l, bsp)}` : `Zu welcher Sache? ${auswahl(r.mehrere, bsp)}` };
+  return { frage: r.keine ? `Dazu steht nichts in deiner Lage. Dort steht: ${auswahl(l, bsp(""))}` : `Zu welcher Sache? ${auswahl(r.mehrere, bsp(r.rest))}` };
 }
 
 // ---- 2. « Später » : la chose revient demain matin --------------------------------------------------------------
@@ -42,8 +46,8 @@ const SPAETER = /^(?:bitte\s+)?(?:später\s*[:,]?\s+(.+?)|vertag\S*\s+(.+?)(?:\s
 async function spaeterLesen(o) {
   const m = SPAETER.exec(o.satz), drole = o.kontext && o.kontext.drole; const l = lageJetzt(drole, o.lage ? { liste: o.lage } : {});
   if (!l) return { halt: "Die Lage ist gerade nicht gelesen. Es wird nichts verschoben." }; if (!l.length) return { halt: "In deiner Lage steht gerade nichts." };
-  const bsp = (e) => `Später: ${kurzWort(e)}`, r = lageWahl(m[1] || m[2] || m[3] || "", l);
-  if (!r.eintrag) return { halt: r.keine ? `Dazu steht nichts in deiner Lage. Dort steht: ${auswahl(l, bsp)}` : `Welche Sache soll warten? ${auswahl(r.mehrere, bsp)}` };
+  const bsp = (w) => `Später: ${w ? `${w}, ` : ""}Nummer 1`, r = lageWahl(m[1] || m[2] || m[3] || "", l);
+  if (!r.eintrag) return { halt: r.keine ? `Dazu steht nichts in deiner Lage. Dort steht: ${auswahl(l, bsp(""))}` : `Welche Sache soll warten? ${auswahl(r.mehrere, bsp(r.rest))}` };
   const e = r.eintrag, f = (e.spaeter || []).filter((x) => x && txt(x.id)); if (!f.length) return { halt: "Diese Sache lässt sich nicht verschieben.", zeilen: [["Sache", zeile(e)]] };
   return { zeilen: [["Sache", zeile(e)], ["Kommt wieder", "morgen früh, oder sofort, wenn sich etwas ändert"]], offen: ["Die Sache bleibt offen. Sie verschwindet nur bis morgen aus deiner Lage."],
     schritt: { porte: LAGE_TUER.SPAETER, args: { fakten: f, wer: txt(o.kontext.person && o.kontext.person.name) || drole }, text: "Die Sache bis morgen früh aus der Lage nehmen" } };
