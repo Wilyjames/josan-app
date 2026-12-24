@@ -58,12 +58,11 @@
  "regeln_zahl": 1704,
  "behalten": 1965,
  "css_zeichen": 243245,
- "voll_zeichen": 3424830,
+ "voll_zeichen": 3424865,
  "dateien": [
   "src/modules/tagesbericht/konstanten.js",
   "src/modules/tagesbericht/schrift.js",
   "src/styles.js",
-  "src/styles/assistentModul.js",
   "src/styles/baustellenChat.js",
   "src/styles/blattFuss1224.js",
   "src/styles/breiteFein.js",
@@ -91,6 +90,7 @@
   "src/styles/modulPremium.js",
   "src/styles/projektFormat.js",
   "src/styles/qualitaet.js",
+  "src/styles/refonte/assistentModul.js",
   "src/styles/refonte/assistenz.js",
   "src/styles/refonte/basis.js",
   "src/styles/refonte/controlling.js",
@@ -138,7 +138,7 @@
   "src/styles/wochenplan.js",
   "src/styles/zentraleV2.js"
  ],
- "hash": "73c1e50e6e16e7a8a54531251bb557da",
+ "hash": "dad7beed36056013c007ceb0defa2434",
  "jetons": [
   "C",
   "FONT_MONO",

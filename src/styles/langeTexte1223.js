@@ -162,7 +162,7 @@ export const LANGE_TEXTE_1223_CSS = `
 .shell .content [data-kf-lx="1212"]:not(#kfl) .kflx-kachel[data-leer] .kflx-kachel-n{color:var(--tx-muted)}
 @media (max-width:40rem){
  .shell .content [data-tel-filter]>.tel-filter-knopf.tel-filter-knopf{display:flex;align-items:center;justify-content:space-between;order:1;flex:1 1 100%;width:100%;min-height:var(--tap,44px);margin:0}
- .shell .content [data-tel-filter]>.tel-filter-knopf::after{content:"";width:.5rem;height:.5rem;margin-right:.25rem;border-right:2px solid var(--tx-muted);border-bottom:2px solid var(--tx-muted);transform:rotate(45deg)}
+ .shell .content [data-tel-filter]>.tel-filter-knopf::after{content:"";width:.5rem;height:.5rem;margin-right:.25rem;color:var(--tx-muted);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
  .shell .content [data-tel-filter]>.tel-filter-knopf[aria-expanded="true"]::after{transform:rotate(225deg)}
  .shell .content [data-tel-filter]>*{order:2}
  body .kf-lt-akt.kf-lt-akt:has(>.btn-prim+.btn-ghost)>:is(.btn-prim,.btn-ghost){flex:1 1 auto;margin:0;justify-content:center;text-align:center}
