@@ -44,6 +44,8 @@ Différence des plans : chaque plan dit en une ligne ce qui le distingue (person
 
 Le calcul hors de l'écran (`hintergrund.js`, `dreiPlaene.worker.js`) : les trois plans se cherchent dans un Worker, à la page comme chez Wily ; l'écran reste vivant. Un but changé ferme le calcul d'avant. Sans Worker ou en panne : le même calcul dans la page. Le droit aux montants est jugé par la page, et le Worker masque avant de rendre. Preuve : `hintergrund-1224.test.js` (même résultat à l'octet, dans un vrai Chromium ; un seul fichier, jamais l'app entière).
 
+Chez Wily : « Mach mir einen Plan für 30 Mann in <Ort> » (semaine facultative : la semaine prise est dite), « Baustelle X, 12 Leute, KW 2 », puis « Nimm Plan B », « Mach es rückgängig ». Les trois plans sont trois lignes calmes : le nom, les heures, la différence ; ce qui est pareil partout est dit une fois. Preuve : `wily-1224.test.js` et le parcours dans l'app montée `scripts/planspiel-direkt-1223/ziel-wily-1224.mjs` (1440 et 390), qui a trouvé un vrai défaut : les boutons « Nimm Plan … » étaient emballés deux fois et faisaient tomber le bloc de Wily.
+
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
