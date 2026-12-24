@@ -1,4 +1,4 @@
-# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 585, via une aide : 1314, via un processus ou un import calculé : 36
+# bancs qui chargent @electric-sql/pglite (noms seulement) — direct : 585, via une aide : 1316, via un processus ou un import calculé : 36
 # LIMITE : détection statique ; un chemin calculé à l'exécution (concaténation, boucle, lecture, argument) n'est pas vu — filet : la garde n°46 (refus résolution + lecture)
 ## direct
 src/__tests__/a-mig-1111/schicht-nach-versand-streng-pglite.test.js
@@ -900,6 +900,7 @@ src/__tests__/josan-handeln-1223/wachen-fakten-pglite.test.js
 src/__tests__/josan-handeln-1223/wachen-pglite.test.js
 src/__tests__/jumeau-nr-filter-1217/jumeau-nr-filter-1217-pglite.test.js
 src/__tests__/jumeau2-1224/fakt-katalogzeile-pglite.test.js
+src/__tests__/jumeau2-1224/komm-rueckweg-pglite.test.js
 src/__tests__/jumeau2-1224/schritt-an-traeger.test.js
 src/__tests__/jumeau2-1224/schritt-teile.test.js
 src/__tests__/jumeau3-papierkorb-1224/fuhrpark-papierkorb-server-pglite.test.js
@@ -1302,6 +1303,7 @@ src/__tests__/serveur-1224/schutz-abdruck-pglite.test.js
 src/__tests__/serveur-1224/verlauf-direkt-pglite.test.js
 src/__tests__/serveur-1224/verlauf-fenster-pglite.test.js
 src/__tests__/serveur-1224/zeilen-neu-pglite.test.js
+src/__tests__/serveur-1224/zwilling-erinnern-pglite.test.js
 src/__tests__/serveur-rapide-1011/glocke-meldungen-paritaet-pglite.test.js
 src/__tests__/serveur-rapide-1011/team-lesen-seit-pglite.test.js
 src/__tests__/sim5-korrektur-perf/app-state-key-pattern-idx-pglite.test.js
