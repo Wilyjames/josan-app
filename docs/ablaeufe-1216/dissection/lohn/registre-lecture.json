@@ -2068,7 +2068,7 @@
    ]
   },
   "src/modules/lohn/components/LohnBereich.jsx": {
-   "lignes": 2850,
+   "lignes": 2851,
    "tranches": [
     [
      1,
@@ -2207,8 +2207,8 @@
     ],
     [
      2761,
-     2850,
-     "Prefetch, useLohnStatusMap, Einsätze mit lohnZaehltMarkiert, fremde Bestätigungen; Skelett beim Laden; zielOeffnen (lohnSeg + Name oder Host-Ziel), lohnkostenRechnen für den Abschluss; Reiterleiste (Postfach unter postfach:lohn, Einstellungen unter lohn:einstellungen); Segmente MonatTab, VerlaufTab, NachweisTab im StammdatenSchreiben-Provider, Büro mit Verbandbuch (Schalter Arbeitsunfall, Z.2826), RechnungsausgangImport, BueroTab, LohnabzuegeTab, LohnPostfach, KlaerungTab, KonditionenTab, LohnEinstellungen, AzkEinstellungen, AzkModusJeMa. Kein eigener Zwillings-Regler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici."
+     2851,
+     "Prefetch, useLohnStatusMap, Einsätze mit lohnZaehltMarkiert, fremde Bestätigungen; Skelett beim Laden; zielOeffnen (lohnSeg + Name oder Host-Ziel), lohnkostenRechnen für den Abschluss; Reiterleiste (Postfach unter postfach:lohn, Einstellungen unter lohn:einstellungen); Segmente MonatTab, VerlaufTab, NachweisTab im StammdatenSchreiben-Provider, Büro mit Verbandbuch (Schalter Arbeitsunfall, Z.2826), RechnungsausgangImport, BueroTab, LohnabzuegeTab, LohnPostfach, KlaerungTab, KonditionenTab, LohnEinstellungen, AzkEinstellungen, AzkModusJeMa. Kein eigener Zwillings-Regler. · Lignes réancrées le 23.12 (diff depuis 597fdd950ec) ; le contenu du changement n'est pas relu ici. · Lignes réancrées le 23.12 (diff depuis 2e084c327d2) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : sous planenSmartAn, les Tankbelege manquants du mois (useTankbelege, belegeImMonat ; pas lus = null) entrent dans abschlussPruefung ; gruende (befund.fuerEinsatz, seulement si Ist et Zeitbefunde sont bien lus) et nachweise (nachweiseVorbereiten1224, chargé à la demande) passent à l'onglet du mois ; pas de Nachweise tant qu'une Abzugs-Sperre ou satzWeg tient."
     ]
    ]
   },
@@ -3403,7 +3403,7 @@
    ]
   },
   "src/modules/statistik/lohnPforte.js": {
-   "lignes": 53,
+   "lignes": 59,
    "tranches": [
     [
      1,
@@ -3412,8 +3412,8 @@
     ],
     [
      31,
-     53,
-     "lohnQuellenLesen (außerhalb React): liest state:ist, anwesen, durchfuehrung, antraege, conf, conf2, Zeitbefunde und lohnRepository.konfig, baut befund und lohnZaehlt (Ist gilt bestätigt unter lohn:ist_gilt_bestaetigt_1117); Lesefehler → null – nur Lesung."
+     59,
+     "lohnQuellenLesen (außerhalb React): liest state:ist, anwesen, durchfuehrung, antraege, conf, conf2, Zeitbefunde und lohnRepository.konfig, baut befund und lohnZaehlt (Ist gilt bestätigt unter lohn:ist_gilt_bestaetigt_1117); Lesefehler → null – nur Lesung. 24.12 (Z5) : la Pforte reçoit les absences (useAbwesende1224 : Anträge et urlaubFreigaben) et porte ohneAbwesende : qui est absent et payé comme absent ne compte pas comme Einsatz ; absences pas lues : le calcul d'avant. Hors React, state:verwaltung est lu en plus. Lecture seule."
     ]
    ]
   },
@@ -5373,7 +5373,7 @@
    ]
   },
   "src/modules/lohn/kette1223/kette.js": {
-   "lignes": 220,
+   "lignes": 221,
    "tranches": [
     [
      1,
@@ -5387,13 +5387,13 @@
     ],
     [
      111,
-     220,
-     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : neuPruefen et wiederOffen (lohn:wieder_offen_zeigen_1224) : une étape faite avant une réouverture reste faite, mais dit « neu prüfen » jusqu'à un export plus récent. Pur."
+     221,
+     "JE freigabe (Sperrgründe, zurückgenommen, veraltet, bereit), abschluss, datev, abrechnung; lohnKette(): Stand je Schritt, blockiert, aktuell. Schreibt nichts. · Lignes réancrées le 23.12 (diff depuis 1623d667666) ; le contenu du changement n'est pas relu ici. 24.12 (Z5) : neuPruefen et wiederOffen (lohn:wieder_offen_zeigen_1224) : une étape faite avant une réouverture reste faite, mais dit « neu prüfen » jusqu'à un export plus récent. Pur. 24.12 (Z5) : l'étape abschluss ajoute la raison des Tankbelege manquants quand la Prüfung en compte (punkt « belege »). Pur."
     ]
    ]
   },
   "src/modules/lohn/kette1223/lesen.js": {
-   "lignes": 115,
+   "lignes": 117,
    "tranches": [
     [
      1,
@@ -5402,8 +5402,8 @@
     ],
     [
      59,
-     115,
-     "Rechnet den Monat in Etappen (lohnMonatArgumente, mitAbzuegen), Sperren, Auffälligkeiten, Abschlussprüfung, AZK, Vormonat; am Ende ohneBetraege. Schreibt nichts."
+     117,
+     "Rechnet den Monat in Etappen (lohnMonatArgumente, mitAbzuegen), Sperren, Auffälligkeiten, Abschlussprüfung, AZK, Vormonat; am Ende ohneBetraege. Schreibt nichts. 24.12 (Z5) : les Tankbelege manquants jusqu'au mois (kraftstoffRepository.leitstand, belegeFehlenBis), même interrupteur que l'écran ; state:fuelreq mal lu : pas comptés, rien d'inventé. Lecture seule."
     ]
    ]
   },

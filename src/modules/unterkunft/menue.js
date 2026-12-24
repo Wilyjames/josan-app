@@ -39,7 +39,7 @@
 // ============================================================
 import { clean } from "../../lib/format.js";
 import { isoDay, dayDate } from "../../lib/dates.js";
-import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
+import { baustellenAdresse } from "../../lib/baustellen-adresse.js"; import { wocheAbHeute } from "../../lib/wocheAbHeute1224.js";
 import { maHausStatus, maUnterkunftAm } from "./logic.js"; import { niemandVorOrt } from "../../lib/woche.js";
 
 /** Les verdicts de `maHausStatus` qui FONT un cas pour le menu. Jumeaux du
@@ -75,11 +75,11 @@ function adresseDesEinsatzes(week, einsatz, baustellenAdr) {
  *  seule lecture dans l'application.
  */
 export function unterkunftFehltListe({ week, einsaetze, unterkuenfte,
-  baustellenAdr = null, regeln = null, startVon } = {}) {
+  baustellenAdr = null, regeln = null, startVon, heute } = {}) {
   if (!week || !Array.isArray(einsaetze) || !Array.isArray(unterkuenfte)
     || typeof startVon !== "function") return undefined;
 
-  const faelle = new Map();
+  const faelle = new Map(), ab = wocheAbHeute(week.monday, heute);
   let unklar = 0;
   for (const e of einsaetze) {
     if (!e) continue;
@@ -92,7 +92,7 @@ export function unterkunftFehltListe({ week, einsaetze, unterkuenfte,
     // chaîne vide à une date (le défaut de `abwesenheitOffen`, 01.10).
     const tag = dayDate(week.monday, e.tag);
     if (!tag) { unklar += 1; continue; }
-    const datum = isoDay(tag);
+    const datum = isoDay(tag); if (datum < ab) continue;   // 24.12.2026 : la nuit passée ne se loge plus
     const bName = clean(e.baustelle);
     const wer = clean(e.maId) && maUnterkunftAm(unterkuenfte, clean(e.maId), datum) ? clean(e.maId) : nmw;   // MOD-1111 : le lit par l'id s'il y est, sinon par le NOM
     const stand = maHausStatus({

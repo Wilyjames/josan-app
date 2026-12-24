@@ -239,6 +239,32 @@ function restAus(lokal, beruehrt, server) {
   return Object.keys(r).length ? r : null;
 }
 
+// Z3 24.12 — L'ENREGISTREMENT EST ARRIVÉ, SA RÉPONSE S'EST PERDUE. L'envoi suivant portait encore l'ancienne version : le serveur
+// répondait « ein anderes Gerät », et le texte tapé depuis quittait le champ. Chaque envoi sans réponse reste noté (`unklar`,
+// aussi dans le brouillon) : si le serveur porte exactement ce que cet appareil a envoyé, c'est sa propre écriture, on continue.
+const UNKLAR_MAX = 6;
+const feldWert = (e, k) => {
+  if (k === "status") return e.status || "";
+  if (k === "zeit") return `${e.von || ""}|${e.bis || ""}`;
+  if (k === "geplant") return (leerZuNull(e.geplant) || "").trim();
+  const i = k.lastIndexOf(":");
+  return (leerZuNull(((e.eintraege || {})[k.slice(0, i)] || {})[k.slice(i + 1)]) || "").trim();
+};
+const eigenesEcho = (unklar, server) => (Array.isArray(unklar) ? unklar : []).some((u) => u && u.entwurf && Array.isArray(u.beruehrt) && u.beruehrt.length > 0
+  && u.beruehrt.every((k) => feldWert(u.entwurf, k) === feldWert(server, k)));
+/** Le serveur relu, plus les champs touchés ici ; `offen` : reste-t-il quelque chose à envoyer ? */
+function aufEcho(lokal, beruehrt, server) {
+  const neu = { ...server, eintraege: { ...server.eintraege } };
+  for (const k of beruehrt) {
+    if (k === "status") neu.status = lokal.status;
+    else if (k === "zeit") { neu.von = lokal.von; neu.bis = lokal.bis; }
+    else if (k === "geplant") neu.geplant = lokal.geplant;
+    else { const i = k.lastIndexOf(":"), id = k.slice(0, i), f = k.slice(i + 1); neu.eintraege[id] = { ...Object.fromEntries(FELD_KEYS.map((x) => [x, ""])), ...neu.eintraege[id], [f]: ((lokal.eintraege || {})[id] || {})[f] || "" }; }
+  }
+  const offen = beruehrt.filter((k) => feldWert(lokal, k) !== feldWert(server, k));
+  return { entwurf: neu, offen };
+}
+
 /** Design n° 13 · R1 k97p : les choix encore OUVERTS gardés dans le brouillon (`offen`, { ziel: wert }), relus tels quels
  *  (statut, heure, Geplant du jour (kompakt), champ d'une tâche du jour) ; toute autre forme : rien. */
 function offenPruefen(o) {
@@ -284,6 +310,10 @@ function startAus(serverTag, serverVersion, schluessel, mitAblage, mitTag = fals
   if ((roh.version == null ? null : roh.version) === serverVersion) {
     if (mitOffen && roh.sauber === true) return { ...nur, rest: offen };      // enregistré ; seuls des choix restent ouverts
     return { entwurf: lokal, dirty: true, beruehrt, rest: offen };
+  }
+  if (eigenesEcho(roh.unklar, server)) {   // Z3 24.12 : la page rouverte retrouve sa propre écriture
+    const e = aufEcho(lokal, beruehrt, server);
+    return e.offen.length ? { entwurf: e.entwurf, dirty: true, beruehrt: e.offen, rest: offen } : { ...nur, rest: offen };
   }
   return { ...nur, rest: restVereint(restAus(lokal, beruehrt, server), offen) };
 }
@@ -494,7 +524,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     box.current = { entwurf: start.entwurf, version: serverVersion, serverVersion, datum, schluessel, dirty: start.dirty, beruehrt: new Set(start.beruehrt),
       offen: start.rest,
       geschrieben: geschriebenAus(serverTag), serverTag,
-      laeuft: false, nochmal: false, konflikt: false, timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null, fertig: false,
+      laeuft: false, nochmal: false, konflikt: false, unklar: [], timer: null, letztes: "", speichern: null, planen: null, aufsetzen: null, fertig: false,
       markenOffen: {}, markenSenden: null };
   }
 
@@ -520,12 +550,16 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     const gesendet = z.entwurf, tagDatum = z.datum;
     const tag = voraus ? { status: gesendet.status || null, von: null, bis: null, eintraege: [] } : pTagAus(gesendet, themaIds, z.geschrieben);
     z.laeuft = true;
+    const versuch = { entwurf: gesendet, beruehrt: [...z.beruehrt] };
+    z.unklar = [...(z.unklar || []), versuch].slice(-UNKLAR_MAX); ablegen();   // la page peut se fermer avant la réponse
     setStand("speichert");
     let res, err;
     try { res = await schreib({ datum: tagDatum, tag, version: z.version }); } catch (e) { err = e; }
     z.laeuft = false;
     if (z.datum !== tagDatum) return;                           // le jour a changé entre-temps
     const out = ergebnisLesen(res, err);
+    if (out.tag) z.unklar = [];
+    else if (out.code && !out.ohneNetz && !err) z.unklar = z.unklar.filter((u) => u !== versuch);   // refusé : pas écrit
     if (!out.tag) {
       z.nochmal = false;
       if (out.code === KONFLIKT) {
@@ -583,6 +617,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     const z = box.current;
     if (nurLesen) return;
     ablageSchreiben(z.schluessel, { version: z.version, entwurf: z.entwurf, beruehrt: [...z.beruehrt], am: Date.now(),
+      ...(z.unklar && z.unklar.length ? { unklar: z.unklar } : {}),
       ...(offenMerken && z.offen ? { offen: z.offen, ...(sauber || {}) } : {}) });
   };
 
@@ -600,9 +635,18 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     const z = box.current;
     const st = z.serverTag;
     const server = entwurfAus(st, kompakt);
-    const neuRest = restAus(z.entwurf, [...z.beruehrt], server);
     if (z.timer) { clearTimeout(z.timer); z.timer = null; }
-    Object.assign(z, { version: z.serverVersion, dirty: false, beruehrt: new Set(), konflikt: false, nochmal: false, letztes: "",
+    if (eigenesEcho(z.unklar, server)) {   // Z3 24.12 : notre propre écriture, dont la réponse s'était perdue
+      const e = aufEcho(z.entwurf, [...z.beruehrt], server), offen = e.offen.length > 0;
+      Object.assign(z, { version: z.serverVersion, dirty: offen, beruehrt: new Set(e.offen), konflikt: false, nochmal: false, unklar: [],
+        entwurf: e.entwurf, geschrieben: geschriebenAus(st) });
+      setEntwurf(e.entwurf); setFehler(null); setNachgetragen(!!(st && st.nachgetragen)); setGespeichertUm(uhrzeit(st && st.geaendert_am));
+      if (offen) { ablegen(); setStand("ungespeichert"); planen(); }
+      else { if (offenMerken && z.offen) ablegen({ sauber: true }); else ablageLoeschen(z.schluessel); setStand("gespeichert"); }
+      return;
+    }
+    const neuRest = restAus(z.entwurf, [...z.beruehrt], server);
+    Object.assign(z, { version: z.serverVersion, dirty: false, beruehrt: new Set(), konflikt: false, nochmal: false, letztes: "", unklar: [],
       entwurf: server, geschrieben: geschriebenAus(st) });
     setEntwurf(server);
     if (neuRest) z.offen = { ...(z.offen || {}), ...neuRest };
@@ -651,7 +695,7 @@ export default function TagEditor({ bericht, datum, nurLesen: nurLesenProp = fal
     if (!tagWechsel) { aufsetzen(); return; }                  // B2 (a) : la relecture n'efface jamais la frappe
     const neu = startAus(serverTag, serverVersion, schluessel, !nurLesen, kompakt, offenMerken);
     Object.assign(z, { datum, schluessel, version: serverVersion, dirty: neu.dirty, beruehrt: new Set(neu.beruehrt),
-      konflikt: false, nochmal: false, letztes: "", entwurf: neu.entwurf, geschrieben: geschriebenAus(serverTag) });
+      konflikt: false, nochmal: false, letztes: "", unklar: [], entwurf: neu.entwurf, geschrieben: geschriebenAus(serverTag) });
     z.offen = neu.rest;
     setEntwurf(z.entwurf);
     setRest(neu.rest);
