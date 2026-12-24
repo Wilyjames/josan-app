@@ -5,7 +5,7 @@ import { clean, euro } from "./format.js";
 import { revDate, dayDate, isoDay, tagStart, tagEnde } from "./dates.js";
 import { lohnVoll, maByName, vmaRegelAm, vmaTagesSatz, mitUezTagesVorlauf, istEinsatz, konstatOffen } from "./lohn.js"; import { vmaVertragErlaubt } from "./vertrag.js";
 import { allEinsaetze, weekEinsaetze, allEinsaetzeGemerkt } from "./woche.js"; import { weekEinsaetzeGemerkt } from "./weekEinsaetzeCache.js";   /* 23.12 : `planGemerkt` (geldGeteilt1223.js) : les semaines inchangées ne se redéplient pas */ import { lohnMineurAn, LOHN_MINEURS } from "./lohnMineurs.js";   // D1 (13.11) : lohn:uez_je_tag, AUS par défaut
-import { distanceKm } from "./geo.js"; import { durchziehen } from "./inSchritten1223.js";
+import { doppelzeilenVon } from "../modules/lohn/doppelzeile.js"; import { distanceKm } from "./geo.js"; import { durchziehen } from "./inSchritten1223.js";
 // R08 (02.09.2026, agents) : la SEULE porte autorisée vers une adresse de
 // chantier — elle rend "" quand l'adresse manque, jamais le nom du chantier.
 import { baustellenAdresse } from "./baustellen-adresse.js"; import { normFunktion } from "./funktionen.js"; import { fuelVerbrauch, fuelZielMitTreffpunkt, FLOTTE_FUELWK_SCHALTER } from "./fuelwkTreffpunkt.js"; import { schalterAn as fuelwkSchalterAn } from "./schalterKarte.js";   // KS-12 · F-01/F-02 (AUS flotte:fuelwk_treffpunkt) ; lecteur pur T40 B, pas backendFlag
@@ -542,7 +542,8 @@ export function buildGeld(data,fin,opts){return durchziehen(buildGeldSchritte(da
   // zaehltMit / « nur bestätigt ») met à 0 l'euro d'une Schicht que la paie ne
   // paie pas — elle reste un Einsatz (Tage, Erlös). Sans eux : comme avant.
   const istVon=(O.befund&&typeof O.befund.istFuer==="function")?(e)=>O.befund.istFuer(e):(e)=>istMap[e.id];
-  const lohnZaehlt=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null;
+  const tuer=typeof O.lohnZaehlt==="function"?O.lohnZaehlt:null,zweite=doppelzeilenVon(all,e=>e.wirk.lohn&&(!tuer||tuer(e,istVon(e))));   // 24.12 : eine Person, zwei Zeilen desselben Kastens = einmal bezahlt, wie im Lohn-Monat (lohnZaehltMarkiert)
+  const lohnZaehlt=zweite.size?(e,i)=>!zweite.has(e.id)&&(!tuer||tuer(e,i)):tuer;
   //  (aligné sur L-M7, coord/paie-reelle : une Schicht non comptée n'a ni minutes ni taux → pas de plancher 8 h)
   yield;const uezV=new Map();if(O.uezJeTag!=null?O.uezJeTag===true:lohnMineurAn(LOHN_MINEURS.UEZ_JE_TAG))mitUezTagesVorlauf(all.filter(e=>e&&e.id!=null&&!(lohnZaehlt&&!lohnZaehlt(e,istVon(e)))&&!konstatOffen(e,istVon(e),e.date)),e=>istEinsatz(e,istVon(e),e.date).e.net).forEach(x=>{if(x&&x.uezVorlaufMin>0)uezV.set(x.id,x.uezVorlaufMin);}); /* m6 (07.11, coord/lohn-mineurs ; D1 13.11 : sous lohn:uez_je_tag seulement) : l'ÜZ se juge PAR JOUR, comme la paie — le Vorlauf des Einsätze payés du même jour. */ yield;let nr50=0;for(const e of all){if(++nr50%50===0)yield;const istRec=istVon(e);if(lohnZaehlt&&!lohnZaehlt(e,istRec)){lohnNicht.add(e.id);lohnBy[e.id]=0;zuBy[e.id]=0;netBy[e.id]=0;lohnTeileBy[e.id]={grund:0,zu:[],vma:0,vmaLohnart:null};continue;}
     const L=lohnVoll(sd,uezV.has(e.id)?{...e,uezVorlaufMin:uezV.get(e.id)}:e,e.date,istRec);lohnBy[e.id]=L.total;zuBy[e.id]=L.zu.sum;netBy[e.id]=L.net;rateBy[e.id]=L.rate;
