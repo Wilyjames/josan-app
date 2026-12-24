@@ -42,6 +42,7 @@ export const QUELLEN = {
     const heute = berlinTag(new Date()), z = f.zeit, von = z.genannt === "tag" ? z.tag : z.genannt === "woche" ? z.woche.montag : f.verlaufSeit || berlinTagPlus(heute, -1);
     const l = await verlaufListe(null, { von, bis: heute }); if (!Array.isArray(l) || l.unvollstaendig) return null;
     if (ctx && ctx.drole === "verwaltung") { const { imBereichVerwaltung, eintragFuerVerwaltung } = await import("../../../../lib/assistent/wissen/verlaufVerwaltung1224.js"); return l.filter(imBereichVerwaltung).map(eintragFuerVerwaltung); }   // Recht 6 : was nicht ihr Bereich ist, kommt gar nicht erst an
-    return l.filter((e) => e && e.domaene !== "lohn").map((e) => ({ ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "", akteur: typeof e.akteur === "string" ? e.akteur : (e.akteur && e.akteur.name) || "" }));
+    const r = (e) => O(typeof e.ref === "object" ? e.ref : null);
+    return l.filter((e) => e && e.domaene !== "lohn").map((e) => ({ maId: String(r(e).mitarbeiterId || r(e).maId || ""), maName: String(r(e).maName || (r(e).mitarbeiterId || r(e).maId || r(e).typ ? r(e).name : "") || ""), ts: e.ts || "", domaene: e.domaene || "", aktion: e.aktion || "", ref: typeof e.ref === "string" ? e.ref : "", akteur: typeof e.akteur === "string" ? e.akteur : (e.akteur && e.akteur.name) || "" }));
   },
 };

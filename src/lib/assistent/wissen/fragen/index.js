@@ -139,11 +139,11 @@ function zurPerson(a, wer, nachPerson) {
 
 /** La réponse d'une question déjà comprise (le catalogue et le jumeau l'appellent aussi avec leurs propres cases). */
 export function frageAntworten(f0, kontext, welt, jetzt = new Date()) {
-  const f = f0.id === "dok-f3" && kontext && kontext.drole === "verwaltung" && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
+  const f = f0.id === "dok-f3" && kontext && (kontext.drole === "verwaltung" || /^verlauf\b/.test(f0.text || "")) && f0.zeit && !f0.zeit.genannt && f0.zeit.heute ? { ...f0, verlaufSeit: plusTage(f0.zeit.heute, -30) } : f0;   // Recht 6 : ohne genannte Zeit die letzten 30 Tage, nicht nur gestern (A6)
   const L = LESER[f.id], k = KATALOG.get(f.id);
   const kopf = { erkannt: true, spracheDerFrage: "de", frage: `wissen:frage_${f.id}`, parameter: { katalog: f.id }, fehlend: [], praezisierung: null, refus: null, antwort: null,
     verstanden: f.verstanden, frageStand: standVon(f) };
-  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
+  if (!darfFrage(f.id, kontext)) return { ...kopf, refus: { code: "kein_recht", ...(L.darf || L.ansichtFrei || L.auchFrei ? { nur: BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })) } : {}), text: `„${L.titel}“ gehört nicht zu deinem Bereich. ${sehenKann(BUERO_PROFILE.filter((p) => darfFrage(f.id, { drole: p })), kontext && kontext.drole, f.id)}` } };
   const huelle = (a, stand) => ({ ...kopf, antwort: { art: "wissen", domain: zielFuerId(f.id) || `frage_${f.id}`, katalog: f.id, titel: L.titel, quelle: `${L.quelle}${stand ? `, gelesen ${zeitpunkt(stand)}` : ""}`, ...a } });
   if (f.offen && !(L.zuZweit && L.zuZweit.test(f.text))) return huelle({ gemessen: true, rueckfrage: true, kopf: f.offen.feld === "person" ? "Das passt auf mehrere Personen. Wen meinst du?" : "Das passt auf mehrere Baustellen. Welche meinst du?", zeilen: f.offen.namen.slice(0, 8).map((n) => ({ text: n, ...(f.roh && f.offen.worte ? { ersetzen: mitName(f.roh, f.offen.worte, n) } : {}) })) });
   const ms = jetzt.getTime(), q = {}, fehlt = [], tot = [], U = welt.ungelesen || null; let stand = null;   // U (S1 24.12) : ce que l'app tient sans l'avoir lu ; absent : comme avant

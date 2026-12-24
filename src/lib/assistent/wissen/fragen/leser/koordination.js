@@ -67,12 +67,14 @@ export const KOORDINATION = {
     },
   },
   "koo-f4": {
-    titel: "Wartet auf die Geschäftsführung", quelle: "Entscheidungsliste, soweit auf diesem Gerät gemessen", braucht: ["file"], gern: ["gfWartet"], gernNur: { gfWartet: ["teamleiter"] }, ansichtFrei: ["teamleiter"],   // Chef 24.12., 18:44, Recht 8
+    titel: "Wartet auf die Geschäftsführung", quelle: "Entscheidungsliste, soweit auf diesem Gerät gemessen", braucht: ["file"], gern: ["gfWartet"], gernNur: { gfWartet: ["teamleiter", "chefin", "master", "qm"] }, ansichtFrei: ["teamleiter"],   // Chef 24.12., 18:44, Recht 8
     leser(x) {
       // RECHT 8 : der Teamleiter hat die Ansicht « Entscheidungen » nicht. Er bekommt die Zahl und die Titel, vom Server begrenzt (nie Lohn, nie Gesundheit, kein Inhalt) ; nicht gelesen : gesagt, keine Null.
-      if (x.drole === "teamleiter") {
-        const g = x.q.gfWartet, zielT = { view: "koord" }; if (!Array.isArray(g)) return nichtGelesen(this.titel, "Die Liste der Geschäftsführung ist gerade nicht gelesen. Das ist keine Null.", zielT);
-        const n = g.reduce((s, z) => s + z.anzahl, 0), grenzeT = "Du siehst die Zahl und den Titel. Den Inhalt, Lohn und Gesundheit sieht nur die Geschäftsführung.";
+      // Z0 24.12 : dieselbe Zahl für jeden, der sie sehen darf. « In meiner Liste » bleibt die eigene Liste.
+      const tl = x.drole === "teamleiter", alleGleich = ["chefin", "master", "qm"].includes(x.drole) && Array.isArray(x.q.gfWartet) && /gesch(?:ä|ae)ftsf|chefin|leitung/i.test(txt(x.f.roh));
+      if (tl || alleGleich) {
+        const g = x.q.gfWartet, zielT = { view: tl ? "koord" : "entscheidungen" }; if (!Array.isArray(g)) return nichtGelesen(this.titel, "Die Liste der Geschäftsführung ist gerade nicht gelesen. Das ist keine Null.", zielT);
+        const n = g.reduce((s, z) => s + z.anzahl, 0), grenzeT = tl || x.drole === "qm" ? "Du siehst die Zahl und den Titel. Den Inhalt, Lohn und Gesundheit sieht nur die Geschäftsführung." : "Lohn und Gesundheit sind hier nicht mitgezählt.";
         if (!n) return satz("Auf die Geschäftsführung wartet gerade keine Entscheidung.", [], { ziel: zielT, grenze: grenzeT });
         return satz(`${zahlWort(n, "Entscheidung wartet", "Entscheidungen warten")} auf die Geschäftsführung.`, g.map((z) => ({ text: `${z.titel}${z.anzahl > 1 ? ` (${z.anzahl})` : ""}${datum(z.frist) ? `, Frist ${datum(z.frist)}` : ""}`, ziel: zielT })), { ziel: zielT, grenze: grenzeT });
       }

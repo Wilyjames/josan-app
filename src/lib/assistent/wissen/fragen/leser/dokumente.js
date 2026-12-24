@@ -98,13 +98,17 @@ export const DOKUMENTE = {
   "dok-f3": {
     titel: "Änderungen", quelle: "Verlauf", braucht: ["verlauf"], ansichtFrei: ["verwaltung"],   // Chef 24.12., 18:44, Recht 6 : die Verwaltung sieht die Änderungen IHRES Bereichs und den Verlauf einer Person darin ; nie Lohn, nie Gesundheit (der Filter unten)
     leser(x) {
-      const vw = x.drole === "verwaltung", ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : vw ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }, thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
-      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
+      const vw = x.drole === "verwaltung", ueber = !vw && !!x.f.person && /^verlauf\b/.test(txt(x.f.text)), ziel = { view: vw ? "dokumente" : "verlauf" }, g = x.f.zeit.genannt, z = g ? zeitraum(x.f) : vw || ueber ? { von: plusTage(x.heute, -30), bis: x.heute, wort: "Letzte 30 Tage" } : { von: plusTage(x.heute, -1), bis: plusTage(x.heute, -1), wort: datum(plusTage(x.heute, -1)) }, thema = vw ? VW_THEMA.find(([re]) => re.test(txt(x.f.roh))) : null;
+      const l = liste(x.q.verlauf).filter((e) => inZeit(tagVon(e.ts), z) && (vw ? imBereichVerwaltung(e) && (!x.f.person || gleicherName(txt(e.akteur), x.f.person) || betrifft(x, e, x.f.person)) && (!thema || thema[0].test(`${txt(e.domaene)} ${txt(e.aktion)} ${txt(e.art)}`)) : ueber ? betrifft(x, e, x.f.person) || gleicherName(txt(e.akteur), x.f.person) : !x.f.person || gleicherName(txt(e.akteur), x.f.person))).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), wer = einmal(l.map((e) => e.akteur));
       if (vw) {
         const zu = `${thema ? `, ${thema[1]}` : ""}${x.f.person ? ` zu ${x.f.person}` : ""}`;
         const grenze = "Nur dein Bereich: Personal, Dokumente, Schulungen, Urlaub, Kosten, PSA, Unterkunft. Lohn und Gesundheit nenne ich hier nicht.";
         if (!l.length) return satz(`${z.wort}: In deinem Bereich steht keine Änderung${zu} im Verlauf.`, [], { ziel, grenze });
         return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")} in deinem Bereich${zu}.`, l.map((e) => ({ text: vwZeile(x, e), ziel })), { ziel, grenze });
+      }
+      if (ueber) {   // Z0 24.12 : « Verlauf von … » : was diese Person betrifft oder was sie selbst getan hat
+        const grenze = "Änderungen am Lohn nenne ich hier nicht."; if (!l.length) return satz(`${z.wort}: Zu ${x.f.person} steht keine Änderung im Verlauf.`, [], { ziel, grenze });
+        return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")} zu ${x.f.person}.`, l.map((e) => ({ text: vwZeile(x, e), ziel })), { ziel, grenze });
       }
       if (!l.length) return satz(`${z.wort}: Im Verlauf steht keine Änderung${x.f.person ? ` von ${x.f.person}` : ""}.`, [], { ziel });
       return satz(`${z.wort}: ${zahlWort(l.length, "Änderung", "Änderungen")}${wer.length ? ` von ${wer.length <= 3 ? wer.join(", ") : `${wer.length} Personen`}` : ""}.`, l.map((e) => ({ text: verlaufZeile(e), ziel })), { ziel, grenze: "Änderungen am Lohn nenne ich hier nicht." });
@@ -115,9 +119,10 @@ export const DOKUMENTE = {
     leser(x) {
       const q = x.q.meinVerlauf, z = zeitraum(x.f, "tag"), ziel = x.menu.includes("verlauf") ? { view: "verlauf" } : undefined;
       if (q.ohneNamen) return { ...satz("Dein Konto hat keinen eigenen Namen. Deshalb kann ich deine Einträge nicht von anderen trennen.", [], { ziel }), gemessen: false };
-      const l = liste(q.liste).filter((e) => inZeit(tagVon(e.ts), z)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = `Gezählt ist, was du in der App gespeichert hast. Nur Angesehenes steht hier nicht, Änderungen am Lohn nenne ich nicht.${q.gleich ? " Noch jemand im Büro heißt so wie du: Seine Einträge können dabei sein." : ""}`;
+      const l = liste(q.liste).filter((e) => inZeit(tagVon(e.ts), z)).sort((a, b) => txt(b.ts).localeCompare(txt(a.ts))), grenze = `Gezählt ist, was du in der App gespeichert hast. Nur Angesehenes steht hier nicht, Änderungen am Lohn nenne ich nicht. Was die App dabei selbst mitschreibt, zählt mit.${q.gleich ? " Noch jemand im Büro heißt so wie du: Seine Einträge können dabei sein." : ""}`;
       if (!l.length) return satz(`${z.wort}: Von dir steht nichts im Verlauf.`, [], { ziel, grenze });
-      return satz(`${z.wort}: Du hast ${zahlWort(l.length, "Änderung", "Änderungen")} gemacht.`, l.map((e) => ({ text: verlaufZeile({ ...e, ref: KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : e.ref, akteur: "" }), ziel })), { ziel, grenze });
+      const gleiche = [...l.reduce((m, e) => { const k = `${e.aktion}|${e.ref}`, d = m.get(k); if (d) d.n += 1; else m.set(k, { ...e, n: 1 }); return m; }, new Map()).values()];   // dieselbe Sache mehrmals : eine Zeile, die letzte Uhrzeit
+      return satz(`${z.wort}: Du hast ${zahlWort(l.length, "Änderung", "Änderungen")} gemacht.`, gleiche.map((e) => ({ text: `${verlaufZeile({ ...e, ref: KENNUNG.test(txt(e.ref)) && !/^kw ?\d+$/i.test(txt(e.ref)) ? "" : e.ref, akteur: "" })}${e.n > 1 ? `, ${e.n} Mal` : ""}`, ziel })), { ziel, grenze });
     },
   },
   "dok-f4": {
