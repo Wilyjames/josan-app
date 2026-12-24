@@ -143,7 +143,7 @@ export const mehrFragen = ({ B, P, Z, ZEIT, LEUTE, HAUS, FUNKTION, FU = FUNKTION
   B(`was (?:muss|soll|wird)${ZEIT}(?: noch)? fertig(?: werden| sein)?${ZEIT}`, Z("pro-f6", "projekt endet$1$2"), PM),
   B("(?:was hat|hat)(?: der| ein) kunde(?: zuletzt| etwas| was| noch)* (?:geschrieben|gesagt|geantwortet)|(?:gibt es )?(?:neue )?(?:post|nachrichten|e-?mails?) vom kunden", Z("koo-f7", "kundenpost")),
   B(`(?=.*\\b(?:betra|sipla|sicherungsplan)\\b)(?:wo|welche[rs]?|gibt es|haben wir|ist|hat|fehlt|zeig)(?: .*?)? (?:betra|sipla|sicherungsplan)(?: (?:für|von|auf|in|bei) (.+?))?${ZEIT}(?: schon| da| eingetragen| haben wir| gibt es| steht im plan)*`, Z("pro-f13", "$1$2")),
-  B(`(?:sind|gibt es|haben wir|welche|wann (?:sind|ist))(?: .*?)? ?sperr(?:pausen?|ungen|zeiten)\\b.*`, Z("pro-f13", "sperr")),
+  B(`((?:sind|gibt es|haben wir|welche|wann (?:sind|ist))(?: .*?)? ?sperr(?:pausen?|ungen|zeiten)\\b.*)`, Z("pro-f13", "sperr $1")),   // S1 24.12 : der Satz bleibt dabei, damit Baustelle und Zeit gelesen werden
   B("welche[s]? projekte? (?:hat|haben|sind|ist) (?:keinen?|ohne) (?:verantwortlichen?|projektleiter|leiter|chef|bauleiter)|wer (?:leitet|ist verantwortlich für|ist der leiter von)(?: das| dem)? (?:projekt.*)", Z("koo-f7", "projektleiter")),
   // Qualität
   B("(?:welche|was ist die) (?:abweichung|abweichungen)(?: ist| sind)?(?: am| die)? (?:ältesten?|längsten offen|längsten)(?: offen)?|was ist die älteste abweichung", Z("qm-f14", "älteste")),

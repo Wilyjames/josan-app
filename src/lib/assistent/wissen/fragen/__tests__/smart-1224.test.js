@@ -87,3 +87,11 @@ describe("Vier Antworten aus der Runde in der Produktion (COORD2, 24.12.)", () =
     const f = frag("einsatzleiter", "Für welche Posten kann heute jemand einspringen"); expect(id(f)).toBe("plan-f32"); expect(text(f)).toContain("Kein Posten ist ohne Person.");
   });
 });
+
+describe("Sperrpausen : wirklich gelesen, nicht nur ein anderer Satz (N1)", () => {
+  it("steht eine in den Angaben am Tag, wird sie genannt ; sonst : keine eingetragen, mit der Zahl der gelesenen Tage", () => {
+    expect(text(frag("projektmanager", "Welche Sperrpausen haben wir?"))).toMatch(/Bei keiner Baustelle ist eine Sperrpause eingetragen\.\n.*\d+ Tage von Baustellen gelesen/);
+    const w = welt(); for (const k of w.data.weeks) for (const b of k.blocks) (b.days || []).forEach((d, i) => { if (d && (b.titles || [])[i] === "Bahnhof Muster") d.z = { ...(d.z || {}), hinweise: [{ text: "Sperrpause 01:10 bis 03:40, Gleis 2" }] }; });
+    const a = text(frag("projektmanager", "Welche Sperrpausen haben wir diese Woche?", w)); expect(a).toContain("steht eine Sperrpause in den Angaben"); expect(a).toContain("(Hinweis): Sperrpause 01:10 bis 03:40, Gleis 2");
+  });
+});
