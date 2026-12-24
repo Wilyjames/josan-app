@@ -15,6 +15,7 @@ const REGELN = Object.freeze([
   [/^(fuhrpark-|n3-fz-|signale-v2-fuhrpark)/, "Fristen der Fahrzeuge und Führerscheine werden nicht gemeldet."],
   [/^material-bestand$/, "Knapper Bestand wird nicht gemeldet."],
   [/^material-miete-ende$/, "Das Ende einer Miete wird nicht gemeldet."],
+  [/^ks-schaetz-waechter$/, "Zu viel Kraftstoff in der Woche wird nur gemeldet, wenn jemand die App öffnet."],
   [/^psa-ausgabe-erinnern$/, "Niemand wird erinnert, die Schutzausrüstung zu unterschreiben."],
   [/^unterkunft-/, "Fristen für Miete und Vertrag werden nicht gemeldet."],
   [/^l2-fristen-glocken$/, "Fristen für Rückgabe, Kaution und Stellungnahme werden nicht gemeldet."],
