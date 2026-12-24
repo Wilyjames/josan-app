@@ -60,7 +60,7 @@ export default function LeitstandPremium({ s }) {
   const option = (a, o, i) => {
     const anker = REGEL_ANKER[a.regel];
     if (anker && a.erste && a.erste.id != null && !lesbarAn()) { try { P.autonomieMelden(anker.id, String(a.erste.id), i === 0 ? "ausgefuehrt" : "korrigiert"); } catch { /* la mesure n'empêche jamais le geste */ } }
-    if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null, ...(o.fall ? { fall: o.fall } : {}) });
+    if (onGehZu) onGehZu({ view: o.view, anker: o.anker || null, ...(i === 0 && a.erste ? { fall: a.erste } : {}) });
   };
   const gewListe = Object.entries(gewichte).map(([p, g]) => ({ p, ...g })).filter((g) => g.gewicht > 0).sort((a, b) => b.gewicht - a.gewicht);
   const bedOffen = bed.filter((b) => b.faelle);

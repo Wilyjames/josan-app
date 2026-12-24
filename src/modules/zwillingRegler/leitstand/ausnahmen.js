@@ -77,7 +77,7 @@ export function ausnahmen(faelle = [], { einsaetze = [], katalogProfile = null, 
     .slice(0, Math.max(0, max))
     .map((g) => {
       const eigen = OPTIONEN[g.regel] || (q1KonzeptAn() ? Q1_OPTIONEN[g.regel] : null) || [];
-      const erste = { text: "Jetzt lösen", view: g.erste.aktion.view, anker: g.erste.aktion.anker || null, fall: g.erste };   // FONCTIONS-1 24.12 : « Jetzt lösen » öffnet den ersten Fall selbst (smart/fallOeffnen1224.js)
+      const erste = { text: "Jetzt lösen", view: g.erste.aktion.view, anker: g.erste.aktion.anker || null };
       const weitere = eigen.filter(([, v]) => v !== erste.view || eigen.length === 1).map(([text, view]) => ({ text: wahreOption(text), view, anker: null }));   // FIX-COHÉRENCE 16.12 (hotfix:wahre_worte_1216) : le mot vrai ; AUS : tel quel
       const optionen = [erste, ...weitere].slice(0, 3);
       if (optionen.length < 2) optionen.push({ text: "In die Aufgabenliste", view: "todosall", anker: null });
