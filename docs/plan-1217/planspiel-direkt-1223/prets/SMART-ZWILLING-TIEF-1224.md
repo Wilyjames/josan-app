@@ -182,6 +182,14 @@ Le Chef n'est pas satisfait : « On peut faire plus que ça. » Aujourd'hui, le 
 | 5 | Un seul compte rendu : « Das hat der Zwilling heute allein erledigt », dans la liste commune, pour chaque profil ce qui le concerne, avec Rückgängig là où il existe. Tout ce qui est fait seul y est, quel que soit le moteur |
 | 6 | Le plan B suit le niveau réglé : 3 = carte « Ja » ; 4 = annoncé, puis fait, puis rendu compte. Niveau lu, jamais écrit |
 | 7 | Les pas prêts mais jamais lancés : la liste au Chef, avec pour chacun ce qui le lancerait ; rien n'est branché sans son mot |
+
+**Lot 5 · prêt le 24.12. à 18:29, pas en ligne** — branche `c4/zwilling-smart-3-1224`, sha 033529f5762, clé `zwilling:autopilot_bericht_1224` (éteinte), fiche `docs/schalter/zwilling-autopilot-bericht-1224.md`.
+- Lage, sous la ligne des Ersatzpläne : « Der Zwilling hat heute 3 Schritte allein erledigt. 1 weiterer nach einem Ja. 1 ist angekündigt, Einspruch ist noch möglich. 1 wurde zurückgenommen. 1 ist nicht gelungen. » « Ansehen » : chaque pas avec son heure et son résultat relu, l'annoncé d'abord avec l'heure de fin de l'Einspruch ; « Zur Steuerung » ouvre la Zwilling-Steuerung, où Rückgängig existe déjà.
+- Un seul compte : les traces de la ville (`ville-autopilot/spuren.js spurenVon`) par ses portes (`MOTOR_LESER`). Un essai tient l'égalité des nombres. Moteur du Netz et ordres des domaines sont dans la même liste.
+- Par profil : les ordres pour le Büro ; le Verlauf du Netz pour la Leitung seulement, et la ligne dit ce qui n'est pas lu. Lohn n'est jamais nommé.
+- Coût mesuré au banc (monde inventé, PGlite) : `zwilling_auftraege_lesen` 5 à 9 ms ; `netz_zwilling_verlauf` 170 à 440 ms, pour la Leitung seulement, une fois à l'ouverture de la Lage, après l'affichage. Aucune écriture.
+- Essais : 13 neufs ; avec les voisins (Lage, traces de la ville, registres des clés) 89 fichiers, 1244 verts. Images : `bilder-ZWILLING-SMART-3/{1440,390}-{hell,dunkel}-bericht-{zu,offen}.png`.
+- Pas fait : Rückgängig directement dans la ligne (il reste dans la Steuerung, un clic) ; les journaux hors de ces deux portes (mails classés, cartes des domaines) ne sont pas encore dans ce compte ; le profil hors Leitung n'a pas été joué dans l'app montée, seulement en essai.
 ### T4 et T6 · ZWILLING-SMART-4
 État des lieux (24.12., lu dans `c4/zug27-stand-1702` avec `c4/jumeau3-ziel-fahrer-zuerst-1224` @ 885c2de8a43 réunie ; rien d'allumé). Branche `c4/zwilling-smart-4-1224`. Clés : `zwilling:ziel_drei_plaene_1224` (T4), `zwilling:ein_gedaechtnis_1224` (T6).
 
