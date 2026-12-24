@@ -1,6 +1,6 @@
 // ============================================================
 //  DER ZWILLING LÖST · KRAFTSTOFF, FUHRPARK, MATERIAL, DIE TÜREN (A4, 24.12.2026) — jede liest frisch, geht dann durch die Tür, die Wily und der Schirm schon haben, und sagt zu jedem Ding, was nicht ging.
-//  Ein Ding wird zu einem Schritt { porte, args } ; `rsZurueck` nimmt genau diese Schritte zurück, in umgekehrter Reihenfolge. Was sich nicht zurücknehmen lässt, bietet es nicht an.
+//  Ein Ding wird zu einem Schritt { porte, args } ; `rsZurueck` nimmt genau diese Schritte zurück, in umgekehrter Reihenfolge. Was sich nicht zurücknehmen lässt (`fest`), bietet es nicht an : eine angenommene Rückgabe wäre danach abgelehnt, nicht wieder offen.
 //  An Lexoffice geht von hier nichts.
 // ============================================================
 import { berlinTag, berlinTagPlus, anzeigeTag, dayDate } from "../../dates.js"; import { niemandVorOrt, weekEinsaetze } from "../../woche.js";
@@ -163,7 +163,7 @@ export const TUEREN = {
   rsMeldungWeg: lauf(async (id) => { const x = await meldung(id, await material()); return x.grund || { porte: "rsMeldungZurueck", fest: true, args: { id: x.roh.id || x.roh.schluessel, grund: "Material ist angekommen" } }; }, (n) => `${viele(n, "Meldung", "Meldungen")} zurückgenommen`),
   rsZurueckfordern: (a, wer) => schreiben(a, wer, async (id) => { const x = await draussen(id); if (x.grund) return x; const l = x.bei.filter((t) => t.id); return l.length ? { leute: l.map((t) => ({ maId: t.id, name: t.name, was: `${mal(t.menge, x.a)}${t.ort ? ` (${t.ort})` : ""}` })) } : { grund: "Bei dieser Ausgabe steht keine Person mit Konto." }; }, { art: "zwilling-rueckgabe", titel: "Material bitte zurückbringen", text: (p) => `Bitte bring zurück oder melde die Rückgabe in der App:\n${p.was.slice(0, 12).map((x) => `• ${x}`).join("\n")}`, ziel: { tab: "antr", bereich: "material" } }, nPersonen),
   rsRueckgabeBuchen: lauf(zurueckBuchen, (n) => `${viele(n, "Rückgabe", "Rückgaben")} gebucht`), rsVerloren: lauf(verloren, () => "Verlust gebucht"),
-  rsRueckgabeAnnehmen: lauf(async (id) => { const x = await rueckgabe(id); return x.grund || { porte: "rueckgabeAnnehmen", wer: txt(x.r.maName), args: { id: x.r.id, stand: `${x.r.status}|${x.r.menge}|${x.r.artikelId}` } }; }, (n) => `${viele(n, "Rückgabe", "Rückgaben")} angenommen`),
+  rsRueckgabeAnnehmen: lauf(async (id) => { const x = await rueckgabe(id); return x.grund || { porte: "rueckgabeAnnehmen", fest: true, wer: txt(x.r.maName), args: { id: x.r.id, stand: `${x.r.status}|${x.r.menge}|${x.r.artikelId}` } }; }, (n) => `${viele(n, "Rückgabe", "Rückgaben")} angenommen`),
   rsRueckgabeAblehnen: lauf(async (id, { eingabe }) => { const x = await rueckgabe(id); return x.grund || { porte: "rsRueckNein", fest: true, wer: txt(x.r.maName), args: { id: x.r.id, grund: txt(eingabe) } }; }, (n) => `${viele(n, "Rückgabe", "Rückgaben")} abgelehnt`),
   rsMieteZurueck: lauf(mieteZurueck, (n) => `${viele(n, "Miete", "Mieten")} beendet`), rsMieteBis: lauf(mieteBis, () => "Neuer Rückgabetag eingetragen"),
   rsRepariert: lauf(defekt("repariert", "Repariert und geprüft"), (n) => `${viele(n, "Artikel", "Artikel")} wieder verfügbar`), rsAusbuchen: lauf(defekt("verschrottet", "Nicht mehr zu reparieren"), (n) => `${viele(n, "Artikel", "Artikel")} ausgebucht`),

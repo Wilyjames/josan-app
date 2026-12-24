@@ -25,13 +25,17 @@ export const hausSaetze = ({ B, P, Z, ZEIT }) => [
   B(`(?:zeig|zeige|nenn|nenne)(?: mir)?(?: bitte)?(?: die| unsere)? belegung(?:en)?(?: der unterkünfte| der häuser)?${ZEIT}`, Z("unt-f12", "$1"), ["unterkunft"]),
   P(`(?:bis wann|wie lange noch) (?:wohnt|bleibt|schläft|ist) (.+?)(?: noch| dort| da| in der unterkunft| im haus)*`, Z("unt-f3", "bis 〔$1〕"), 1),
   P(`wann (?:muss|soll) (.+?) (?:ausziehen|raus|aus der unterkunft)`, Z("unt-f3", "bis 〔$1〕"), 1),
+  B(`(?:wer|welche (?:leute|personen|mitarbeiter)) (?:kommt|kommen|zieht|ziehen|reist|reisen)${ZEIT} (?:neu(?: dazu| an| rein)?|dazu|an)${ZEIT}`, Z("unt-f8", "einzug$1$2"), ["unterkunft"]),   // « Wer kommt nächste Woche neu? » : im Profil Unterkunft sind das die Einzüge
   // Fahrgemeinschaft
   B(`wer (?:ist|sind|fährt|macht|spielt)${ZEIT}(?: der| die| den)? fahrer${ZEIT}`, Z("fg-f1", "$1$2")),
-  B(`wer sitzt(?!.* am (?:meisten|häufigsten))${ZEIT} am steuer${ZEIT}`, Z("fg-f1", "$1$2")),
+  B(`wie komm(?:e|) ich${ZEIT} (?:zur|auf die|zu meiner|auf meine|zu der|an die) (?:baustelle|arbeit|schicht)${ZEIT}`, "Mit wem fahre ich$1$2", ["fahrgemeinschaft"]),   // « Wie komme ich morgen zur Baustelle? » : die Fahrten, nicht das Handbuch
+  B(`wann (?:fahre|muss|soll) ich${ZEIT} los(?:fahren)?${ZEIT}`, "Mit wem fahre ich$1$2", ["fahrgemeinschaft"]),
+  B(`wer sitzt(?! am (?:meisten|häufigsten|öftesten|wenigsten))${ZEIT} am steuer${ZEIT}`, Z("fg-f1", "$1$2")),
+  B(`(?:gibt es|haben wir|sind|welche)${ZEIT}(?: noch)? ?(?:fahrten|autos|fahrgemeinschaften|eine fahrt|ein auto)${ZEIT} (?:ohne|haben keinen|hat keinen) fahrer${ZEIT}`, Z("fg-f1", "ohnefahrer$1$2$3")),
+  B(`(?:welche[rs]?|bei welche[rm]) (?:fahrt|auto|fahrgemeinschaft) fehlt${ZEIT}(?: noch)? (?:der|ein) fahrer${ZEIT}`, Z("fg-f1", "ohnefahrer$1$2")),
   B(`(?:welches|welche|ist ein|sind)(?: von den)? (?:auto|autos|wagen|fahrt|fahrten)${ZEIT} (?:ist |sind )?(?:überfüllt|zu voll|überbelegt|überladen)${ZEIT}`, Z("fg-f5", "voll$1$2")),
   B(`(?:sitzen|sind)${ZEIT} zu viele(?: leute| personen)? (?:in einem|im) (?:auto|wagen|bus)${ZEIT}`, Z("fg-f5", "voll$1$2")),
   B(`welche (?:fahrten|fahrgemeinschaften|autos) (?:passen|stimmen)${ZEIT} nicht(?: mehr)?(?: zum| mit dem) plan(?: überein)?${ZEIT}`, Z("fg-f3", "$1$2")),
-  B(`wie viele (?:autos|fahrzeuge|wagen) (?:brauchen|benötigen) wir${ZEIT}(?: noch)?${ZEIT}`, Z("fg-f9", "$1$2")),
   P(`(?:wann|um wie viel uhr) (?:fährt|startet|geht)(?: das| der)? (?:auto|wagen|bus|fahrgemeinschaft|fahrt) (?:von|mit) (.+?)${ZEIT}(?: los| ab)?${ZEIT}`, Z("fg-f1", "〔$1〕$2$3"), 1),
   P(`(?:wie viele(?: leute| personen)?|wer) (?:sitzen|sitzt|fahren|fährt|sind|ist)${ZEIT} (?:im|in dem|bei) (?:auto|wagen|bus)? ?(?:von|mit) (.+?)${ZEIT}(?: mit)?`, Z("fg-f1", "〔$2〕$1$3"), 2),
   P(`(?:wo|wann|um wie viel uhr) (?:wird|steigt) (.+?)${ZEIT} (?:abgeholt|ein|zu)${ZEIT}`, Z("fg-f1", "〔$1〕$2$3"), 1),

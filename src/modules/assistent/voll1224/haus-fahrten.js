@@ -32,7 +32,7 @@ async function planFrisch(wochen) {
 /** Jour → étiquette de sa semaine, pour les semaines chargées. */
 const tageDer = (weeks) => { const m = new Map(); for (const w of weeks || []) for (let t = 0; t < 7; t += 1) { const d = dayDate(w && w.monday, t); if (d) m.set(berlinTag(d), w.tag); } return m; };
 /** Les Schichten d'un jour, comme l'écran les lit ; un absent n'est pas prévu (`ohneAbwesende`). */
-async function eintraegeAm(weeks, tag) {
+export async function eintraegeAm(weeks, tag) {
   const { ohneAbwesende } = await import("../../fahrgemeinschaft/fahrerAbwesend1223.js"); const l = [];
   for (const w of weeks || []) for (const e of weekEinsaetze(w)) {
     const d = dayDate(w.monday, e.tag); if (!d || berlinTag(d) !== tag || !txt(e.name)) continue;

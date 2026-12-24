@@ -75,6 +75,16 @@ const _roh = {
     return neu;
   },
 
+  /** Reprendre une saisie qui n'a encore rien retenu (« Rückgängig » de Wily). Un mois déjà retenu ou clos : elle se termine avec un mois de fin, elle ne disparaît pas. */
+  async eintragZuruecknehmen({ id, drole }) {
+    recht(drole);
+    const S = await lesen(), p = S.pfaendungen.find((x) => x.id === id); if (!p) throw new Error("Pfändung nicht gefunden");
+    if (Object.values(p.gebucht || {}).some((x) => +x > 0)) throw new Error("Diese Pfändung hat schon einen Monat gezählt. Bitte ein Ende eintragen.");
+    await offen(p.von);
+    await sSet(PFAENDUNG_KEY, { ...S, pfaendungen: S.pfaendungen.filter((x) => x.id !== id) });
+    await still(logEreignis({ domaene: "lohn", aktion: "lohnpfaendung_geaendert", ref: id, details: { zurueckgenommen: true } }));
+  },
+
   /** Le montant du Steuerberater pour UN mois ouvert ; `null` : de nouveau le montant normal. */
   async monatSetzen({ id, monat, betrag, drole }) {
     recht(drole);

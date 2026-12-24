@@ -104,6 +104,7 @@ const letzter = (wer) => LETZTE.filter((x) => x.wer === klein(wer)).at(-1) || nu
 function zeigen(x, weeks) {
   const e = x.ergebnis; const uhr = ["Eingetragen um", new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(new Date(x.um))];
   if (x.porte === PL_TUER.SCHICHT) return { text: `Die ${SPUREN[x.args.spur].name} für ${x.args.baustelle} wieder entfernen`, zeilen: [["Was", `${SPUREN[x.args.spur].name} angelegt`], ["Baustelle", x.args.baustelle], uhr] };
+  if (e.art === "entfernt") { const x2 = e.entfernt || {}, t = (x2.plaetze || []).map((p) => anzeigeTag(p.iso)).join(", "); return { text: `${txt(e.person)} am ${t} wieder in den Plan eintragen`, zeilen: [["Was", "Aus dem Plan genommen"], ["Person", txt(e.person)], ["Tag", t], uhr] }; }
   if (e.art === "raus") { const q = e.raus; return { text: `${q.person} am ${anzeigeTag(q.iso)} wieder nach ${q.seiten[0].baustelle} einplanen`, zeilen: [["Was", q.seiten.length > 1 ? "Versetzt" : "Aus dem Plan genommen"], ["Person", q.person], ["Tag", anzeigeTag(q.iso)], uhr] }; }
   if (e.art === "ordre") { const t = (e.ordre || {}).text || "Letzte Änderung im Plan"; return { text: `Zurücknehmen: ${t}`, zeilen: [["Was", t], uhr] }; }
   if (e.art === "tausch") { const t = e.tausch || {}; const n = (t.seiten || []).map((s) => txt(s.name)).join(" und "); return { text: `Den Tausch von ${n} zurücknehmen`, zeilen: [["Was", "Tausch"], ["Personen", n], uhr] }; }
