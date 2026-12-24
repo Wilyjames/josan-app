@@ -104,7 +104,7 @@ function Smart(ctx) {
   if (!nacht && !karten.length && !tore.length && !gelernt) return <Abschnitt titel={tt("Smart")}><p data-anker="wily.smart.leer">{tt(laedt ? "Wird gerechnet …" : "Gerade ist kein Vorschlag offen.")}</p></Abschnitt>;
   const zuGelernt = gelernt ? { tat: tt("Das habe ich gelernt"), onTat: () => um("gelernt") } : {};
   return (
-    <div data-anker="wily.smart" data-laedt={laedt ? "" : undefined}>
+    <div data-anker="wily.smart" data-laedt={laedt ? "" : undefined} data-allein={karten.length === 1 && tore.length === 1 ? "" : undefined}>
       {nacht ? <Nacht ctx={ctx} karte={nacht} roh={teile.plan && teile.plan.wert ? teile.plan.wert.roh : null} auf={pasAuf} setAuf={setPasAuf} /> : null}
       {karten.length || gelernt ? (
         <Abschnitt titel={tt(karten.length ? (nacht ? "Auch bereit" : "Bereit") : "Smart")} {...zuGelernt}>

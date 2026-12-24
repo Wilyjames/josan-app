@@ -12,6 +12,7 @@
 import { createElement, useEffect, useState } from "react";
 import { faul } from "../../components/FaulerBildschirm.jsx";
 import LadeWache from "../../components/LadeWache.jsx";
+import { ortAusAdresse } from "../../lib/navigation/adresse.js";
 import { TOR } from "../../lib/oeffnungVorab.js";
 import { startAnsicht } from "../../lib/roles.js";
 import { aufAkteur } from "../../lib/verlauf.js";
@@ -28,14 +29,16 @@ let bereit = false, laeuft = null;
 const bereiten = (Feld) => laeuft || (laeuft = Promise.all([Plattform.vorladen(), Feld && Feld.vorladen ? Feld.vorladen() : null])
   .then(() => { bereit = true; }, () => { laeuft = null; }));
 
-/** L'app s'ouvre sur un lien (Mail, Glocke) : « Start », page d'accueil, n'est monté qu'un instant avant la page demandée — rien ne part pour lui,
- *  et sa nuit ne se montre pas. */
-const HEIM = /^\/(assistent\/?)?$/, KURZ = 150;
-let link = typeof location === "object" && !HEIM.test(location.pathname);
+/** L'app s'ouvre sur un lien (« Link kopieren » et la ville : `/?ort=…` ; un code QR : `?mat=`, `?fz=`) : « Start », page d'accueil, n'est monté qu'un instant
+ *  avant la page demandée — rien ne part pour lui, et sa nuit ne se montre pas. Un chemin seul n'est pas un lien : au démarrage il redevient l'accueil
+ *  (lib/startAnsicht.js) ; l'adresse se lit donc au premier dessin, après lui, jamais au chargement de ce fichier. */
+const KURZ = 150;
+const anderswo = (ort) => { try { const q = new URLSearchParams(ort.search || ""), a = ortAusAdresse(ort); return q.has("mat") || q.has("fz") || (!!a && a.view !== "assistent"); } catch { return false; } };
+let link = null;
 
 function WilyAn({ Feld, ...props }) {
   const [da, sag] = useState(() => bereit || !!props.startText);   // une question apportée d'ailleurs : la conversation, sans la scène
-  const [nurKurz, bleibt] = useState(() => link && wilyStartseiteAn());
+  const [nurKurz, bleibt] = useState(() => { if (link === null) link = wilyStartseiteAn() && anderswo(globalThis.location); return link; });
   useEffect(() => {
     link = false; if (!nurKurz) return undefined;
     const uhr = setTimeout(() => bleibt(false), KURZ); return () => clearTimeout(uhr);
@@ -50,14 +53,14 @@ export function WilyTor({ Feld, ...props }) {
 }
 
 /** « Start » est la première page de l'app (josan:wily_startseite_1224) : le cadre et le champ partent dès que la personne et les clés sont
- *  lues, pendant que l'app attend encore ses données. Un compte sans profil de bureau, une autre page d'arrivée, une clé éteinte : rien. */
-export function wilyStartVorab(Feld, { karte = () => import("../../data/backendFlag.js").then((m) => m.appConfigAbwarten()), poste = () => TOR.drole, akteur = aufAkteur, ort = () => location.pathname, los = () => bereiten(Feld) } = {}) {
+ *  lues, pendant que l'app attend encore ses données. Un compte sans profil de bureau, un lien vers une autre page, une clé éteinte : rien. */
+export function wilyStartVorab(Feld, { karte = () => import("../../data/backendFlag.js").then((m) => m.appConfigAbwarten()), poste = () => TOR.drole, akteur = aufAkteur, ort = () => location, los = () => bereiten(Feld) } = {}) {
   let getan = false;
   const pruefen = async (drole) => {
     if (!drole || getan) return false;
     try {
       await karte();
-      if (getan || !wilyStartseiteAn() || startAnsicht(drole) !== "assistent" || !HEIM.test(ort())) return false;
+      if (getan || !wilyStartseiteAn() || startAnsicht(drole) !== "assistent" || anderswo(ort())) return false;
       getan = true; await los(); return true;
     } catch { return false; }
   };

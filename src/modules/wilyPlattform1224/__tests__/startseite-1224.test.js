@@ -6,13 +6,15 @@
 //  ⑤ le choix personnel « direkt auf den Plan » passe avant ;
 //  ⑥ le code de « Start » part avant l'écran, une fois, et seulement si cette ouverture mène à « Start » ;
 //  ⑦ tant que le code n'est pas là : la nuit et ses places vides, sans un nombre ni un bouton ; une question apportée ouvre la conversation.
-//  ⑧ l'app ouverte sur un lien (Mail, Glocke) : sa page, sans un éclair de nuit ni un téléchargement pour « Start ».
+//  ⑧ l'app ouverte sur un lien (« Link kopieren », la ville, un code QR) : sa page, sans un éclair de nuit ni un téléchargement pour « Start » ;
+//    un chemin seul n'est pas un lien, il redevient l'accueil au démarrage (ordre du propriétaire du 05.11, lib/startAnsicht.js).
 // ============================================================
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ALLE_PROFILE, KEIN_PROFIL, LAGE_ANSICHT, ansichtenVon, setRollenSchalter, startAnsicht } from "../../../lib/roles.js";
 import { schalterLeserSetzen } from "../../../lib/schalterKarte.js";
+import { linkAdresse } from "../../../lib/navigation/adresse.js";
 import { startAnsichtMitWahl, startWahlAnsicht, PLAN_ANSICHT } from "../../schale/startWahl.js";
 import { qcmP1SchirmSetzen } from "../../schale/qcmP1Schirm.js";
 import { WILY_PLATTFORM_SCHALTER, WILY_STARTSEITE_SCHALTER, wilyStartseiteAn } from "../schalter.js";
@@ -56,8 +58,9 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     expect(startAnsichtMitWahl("einsatzleiter", null)).toBe("assistent");
   });
 
+  const ORT = (adresse) => { const u = new URL(adresse, "https://app.beispiel.invalid"); return { origin: u.origin, pathname: u.pathname, search: u.search, hash: u.hash }; };
   const VORAB = (o = {}) => { const hoerer = []; const los = vi.fn(async () => {}); const karte = vi.fn(async () => {});
-    return { hoerer, los, karte, opt: { karte, los, akteur: (f) => { hoerer.push(f); return () => {}; }, poste: () => "chefin", ort: () => "/", ...o } }; };
+    return { hoerer, los, karte, opt: { karte, los, akteur: (f) => { hoerer.push(f); return () => {}; }, poste: () => "chefin", ort: () => ORT("/"), ...o } }; };
   const ruhe = () => new Promise((r) => { setTimeout(r, 0); });
 
   it("⑥ le code part dès que la personne et les clés sont lues, une seule fois", async () => {
@@ -71,10 +74,10 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
   it("⑥ une clé éteinte, le téléphone d'un Mitarbeiter, une autre adresse, une carte illisible : rien n'est téléchargé", async () => {
     KARTE({ [WILY_PLATTFORM_SCHALTER]: "an" }); let v = VORAB(); expect(await wilyStartVorab(null, v.opt)).toBe(false); expect(v.los).not.toHaveBeenCalled();
     KARTE(BEIDE);
-    for (const o of [{ poste: () => "" }, { ort: () => "/plan" }, { ort: () => "/lage" }, { karte: async () => { throw new Error("hors ligne"); } }]) {
+    for (const o of [{ poste: () => "" }, { ort: () => ORT(linkAdresse("/plan/kw52-2026")) }, { ort: () => ORT("/plan/kw52-2026") }, { ort: () => ORT("/?mat=x") }, { karte: async () => { throw new Error("hors ligne"); } }]) {
       v = VORAB(o); expect(await wilyStartVorab(null, v.opt)).toBe(false); expect(v.los).not.toHaveBeenCalled();
     }
-    v = VORAB({ ort: () => "/assistent" }); expect(await wilyStartVorab(null, v.opt)).toBe(true);
+    for (const a of ["/assistent", linkAdresse("/assistent"), "/?notif=n1"]) { v = VORAB({ ort: () => ORT(a) }); expect(await wilyStartVorab(null, v.opt), a).toBe(true); }
   });
 
   it("⑦ l'attente : la nuit, le champ et trois places, aucun nombre, aucun bouton ; une question apportée n'attend pas la scène", () => {
@@ -85,13 +88,14 @@ describe("« Start » de Wily, page d'accueil du bureau", () => {
     expect(renderToStaticMarkup(createElement(WilyTor, { Feld, startText: "Wer fehlt morgen?" }))).not.toContain("wily.warten");
   });
 
-  it("⑧ un lien ouvre sa page : « Start », monté un instant avant elle, ne montre rien ; ouvert sur sa propre adresse, ou clé d'accueil éteinte, la nuit est là tout de suite", async () => {
+  it("⑧ un lien ouvre sa page : « Start », monté un instant avant elle, ne montre rien ; un simple rechargement, la cloche, son propre lien, ou la clé d'accueil éteinte : la nuit est là tout de suite", async () => {
     const Feld = () => createElement("p", null, "Feld");
-    const auf = async (pathname, k) => { vi.resetModules(); vi.stubGlobal("location", { pathname }); const { WilyTor: T } = await import("../index.js");
+    const auf = async (adresse, k, vorher = adresse) => { vi.resetModules(); vi.stubGlobal("location", ORT(vorher)); const { WilyTor: T } = await import("../index.js"); vi.stubGlobal("location", ORT(adresse));
       (await import("../../../lib/schalterKarte.js")).schalterLeserSetzen(() => k); return renderToStaticMarkup(createElement(T, { Feld })); };
-    expect(await auf("/plan", BEIDE)).toBe("");
-    for (const p of ["/", "/assistent", "/assistent/"]) expect(await auf(p, BEIDE), p).toContain("wily.warten");
-    expect(await auf("/plan", { [WILY_PLATTFORM_SCHALTER]: "an" })).toContain("wily.warten");
-    expect(await auf("/plan", {})).toContain("Feld");
+    for (const a of [linkAdresse("/plan/kw52-2026"), linkAdresse("/mein_zwilling"), "/?mat=x&unit=2", "/?fz=y", "/mein_zwilling"]) expect(await auf(a, BEIDE), a).toBe("");   // la dernière : l'app s'est mise à jour seule, le Planspiel ouvert
+    for (const a of ["/", "/assistent", "/assistent/", linkAdresse("/assistent"), "/?notif=n1", "/?ort=//fremd.invalid"]) expect(await auf(a, BEIDE), a).toContain("wily.warten");
+    expect(await auf("/", BEIDE, "/plan/kw52-2026")).toContain("wily.warten");   // rechargé sur le plan : le chemin est redevenu l'accueil avant le premier dessin
+    expect(await auf(linkAdresse("/plan"), { [WILY_PLATTFORM_SCHALTER]: "an" })).toContain("wily.warten");
+    expect(await auf(linkAdresse("/plan"), {})).toContain("Feld");
   });
 });
