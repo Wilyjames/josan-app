@@ -157,12 +157,32 @@ export function namenRichten(text, woerter = {}) {
     const kand = alle.map((x) => ({ x, c: x.ziffer ? nummer(x) : x.w.length > 1 && darf(x) ? Math.min(...x.ganz.map((y) => naehesteZu(g, y))) : 9 })).filter((k) => k.c < 9); if (!kand.length) continue;
     const { l } = wahl(kand); if (l.length === 1) nehmen(i, n, l[0].x); else fragen(i, n, l, false);
   }
+  // 2b · Le nom entier, dit d'un trait et rendu en morceaux, parfois avec des mots de tous les jours (« Arvid brach fällt », « als attest man », « Falk die … »). Un morceau est
+  //      déjà un mot sûr de cette personne et d'elle seule : tout est pris. Sinon rien n'est choisi, le nom est à toucher. Jamais pour un nom écrit en autant de mots qu'il en a : c'est quelqu'un d'autre.
+  const leute = alle.filter((x) => x.feld === "person" && x.w.length > 1), traeger = (s) => leute.filter((x) => x.w.some((w) => w.s === s)), stuecke = [];
+  for (let n = Math.min(4, T.length); n >= 2 && leute.length; n--) for (let i = 0; i + n <= T.length; i++) {
+    if (!frei(i, n) || !dicht(i, n) || /,/.test(roh.slice(T[i].i, T[i + n - 1].e))) continue;
+    const teile = T.slice(i, i + n); if (teile.some((t) => t.z !== null || TAGE.test(t.f) || monatVon(t.f))) continue;
+    const g = fund(i, n).k; if (g.length < 7) continue;
+    const an = [teile[0], teile[n - 1]].map((t) => ({ t, l: traeger(t.s) })).find((o) => o.l.length === 1 && !geschuetzt(o.t.f)), wen = an ? an.l : leute;
+    for (const x of wen) {
+      const k = x.ganz[0].k; const wort = n <= x.w.length; if (k.length < (wort ? 10 : 7)) continue;   // so viele Wörter wie der Name : nur, wenn es sich fast gleich anhört, und dann nur als Vorschlag
+      const max = wort ? 1 : Math.floor(an ? 0.63 * (k.length - an.t.k.length) : 0.2 * Math.max(k.length, g.length)); if (max < 1) continue;   // autour d'un mot sûr : ce qui manque au nom doit vraiment y être, au moins à moitié
+      const c = fehler(g, k, max); if (c <= max) stuecke.push({ i, n, x, sicher: !!an && !wort, c, r: c / Math.max(k.length, g.length) });
+    }
+  }
+  stuecke.sort((a, b) => a.r - b.r || a.n - b.n);
+  for (const f of stuecke) {
+    if (!frei(f.i, f.n)) continue; const l = stuecke.filter((o) => o.i === f.i && o.n === f.n && o.c === f.c);
+    if (f.sicher) nehmen(f.i, f.n, f.x); else if (l.length <= 3) fragen(f.i, f.n, l, false);
+  }
   // 3 · Une partie du nom : le prénom seul, le nom de famille seul, le mot porteur d'un lieu ; aussi coupée en deux (« Schwarz mann »).
   const paar = (i) => { const g = fund(i, 2).s; return alle.some((x) => x.paar.some((w) => w.s === g)); };   // « Karl Heinz » pour « Karl-Heinz Groß »
+  const ganzesWort = (i) => { const g = fund(i, 2).s; return g.length > 6 && alle.some((x) => x.w.some((w) => w.s === g)); };   // « probe heim » pour « Probeheim », même si quelqu'un s'appelle « Probe »
   const bekannt = (s) => alle.some((x) => x.w.some((w) => w.s === s));
   for (const n of [2, 1]) for (let i = 0; i + n <= T.length; i++) {
     if (!frei(i, n) || !dicht(i, n) || (n === 2 && /,/.test(roh.slice(T[i].e, T[i + 1].i)))) continue; const vor = i ? T[i - 1].f : "", nah = PERSON_VOR.has(vor) || ORT_VOR.has(vor) || HAUS_VOR.has(vor);
-    if (n === 2 ? T.slice(i, i + 2).some((t) => (bekannt(t.s) && !paar(i)) || (t.s.length < 3 && (ALLTAG.has(t.f) || TEXTE.has(t.f) || /\d/.test(t.s))) || TAGE.test(t.f) || monatVon(t.f)) : ALLGEMEIN.has(T[i].f) || (schutz[i] && !(T[i].gross && PERSON_VOR.has(vor) && !fachWort(T[i].f) && !TAGE.test(T[i].f) && !monatVon(T[i].f)))) continue;
+    if (n === 2 ? T.slice(i, i + 2).some((t) => (bekannt(t.s) && !paar(i) && !ganzesWort(i)) || (t.s.length < 3 && (ALLTAG.has(t.f) || TEXTE.has(t.f) || /\d/.test(t.s))) || TAGE.test(t.f) || monatVon(t.f)) : ALLGEMEIN.has(T[i].f) || (schutz[i] && !(T[i].gross && PERSON_VOR.has(vor) && !fachWort(T[i].f) && !TAGE.test(T[i].f) && !monatVon(T[i].f)))) continue;
     let kand = [], s = "";   // « Müllers Stunden » : sans le s du génitif quand c'est plus proche
     for (const gen of [false, true]) {
       if (gen && !/s$/i.test(T[i + n - 1].roh)) break; const g = fund(i, n, gen); if (g.s.length < 3) break;
