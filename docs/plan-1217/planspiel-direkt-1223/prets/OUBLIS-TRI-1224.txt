@@ -74,3 +74,43 @@ e3a244494f6|ATTEND LE CHEF : migration 20261224001700, droits (SRV2)
 6dd19e09d4d|CONTENU
 76b6f2d80bf|CONTENU
 576d29c5e80|PAS FINI : brouillon de COORD4, à ne pas poser
+autopilot:geld_1214|interdit : le Chef l'a éteinte après Lexoffice (14.12.) ; ne jamais allumer
+autopilot:kommunikation_1214|pas un interrupteur (valeur ou famille de noms) : rien à allumer
+autopilot:planung_1214|pas un interrupteur : rien à allumer
+concept:geplant_im_band_1214|une fiche seule, plus rien ne lit la clé
+concept:v2_erstes_bild_1219|interdit : remettrait la page d'accueil refusée par le Chef
+concept:v2_events_factures_1219|attend le Chef (argent) ; aucun écran ne la lit
+css:info_unten_1223|allumée par COORD2 après essai à l'écran (CLES-ETEINTES-1223) ; COORD vérifie dans la base
+fix:ma_suche_ersatz_1218|seulement en cas de panne
+fix:rollen_recht_1219|attend le Chef : change qui a le droit
+hotfix:entlasten_1215|interdit : page d'accueil refusée par le Chef, éteinte pour toujours
+josan:lese_stufen_1223|pas un interrupteur : nom de mémoire sur l'appareil
+josan:zahl_ganz_1224|sans raison écrite trouvée : à demander à la fenêtre qui l'a posée
+josan:zwilling_katalog_1223|pas un interrupteur : nom de mémoire sur l'appareil
+ln:box_datei_zuerst_1223|sans raison écrite claire (« an » proposé) : à vérifier dans la base puis allumer ou dire pourquoi
+lohn:vertrag_anteilig_1223|attend le Chef (paie)
+ma:platz_1223|éteinte à 09:21 ; rallumer change la place au téléphone : au Chef
+nav:audit_probe_1223|interdit : ordre du Chef 23.12. 19:18, la navigation reste comme elle était
+nav:mitte_je_profil_1223|interdit : ordre du Chef 23.12., change la navigation
+netz:qe_saisie_1202|interdit pour l'instant : « laisse les 14 clés éteintes » (Chef, 22.12. 08:06)
+netz:testmodus_1201|interdit : mode test, « laisse les 14 clés éteintes » (Chef, 22.12.)
+notifications:purge_gelesen_1216|attend le Chef : efface à 90 jours, sa règle est six mois
+perf:brotli_1221|réglage de construction, pas la base ; tenu par COORD
+perf:css_datei_1223|réglage de construction : allumé à la construction
+perf:css_entfalten_1223|réglage de construction : allumé à la construction
+perf:css_kritisch_1221|réglage de construction, pas la base ; tenu par COORD
+perf:ma_leicht_1223|réglage de construction : allumé à la construction
+perf:vendor_export_1216|réglage de construction : allumé à la construction
+planspiel:direkt_vorrat_aus_1223|seulement en cas de panne
+planspiel:innen_1218|pas un interrupteur
+planspiel:rechte_pult_1223|attend le Chef : change qui règle dans la ville
+pose:c2_draehte_ja_1221|pas un interrupteur
+projekte:nachtrag_teilbetrag_1204|une fiche seule, plus rien ne lit la clé
+ressourcen:platz_1223|éteinte à 09:21 ; « Einstellungen — Verbrauch » resterait comme le 22.12.
+seite:ein_block_1224|interdit : éteinte sur ordre du Chef (08:10, « tu tranches »), bloc unique refusé ce matin-là
+verlauf:personendaten_ohne_wert_1223|attend le Chef (données de personnes) ; à l'essai en staging
+vernetzung:wirkung_lohn_1217|les niveaux sont posés par l'administrateur dans l'app, pas en base
+zwilling:entscheidungen_einsatzleitung_1223|attend le Chef : élargit ce qu'un profil voit
+zwilling:ja_nur_zustaendige_1223|attend le Chef : retire Ja/Nein à des profils (droit)
+zwilling:material_klassement_1213|une fiche seule, plus rien ne lit la clé
+zwilling:zustand_1213|pas un interrupteur
