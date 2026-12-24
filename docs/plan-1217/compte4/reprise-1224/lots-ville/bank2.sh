@@ -1,6 +1,6 @@
 #!/bin/bash
 # bank.sh <arbre> <étiquette> <chemins…> : 4 morceaux en parallèle, un ouvrier chacun
-cd $1; L=/tmp/claude-0/s/727889997307/scratchpad/$2; shift 2
+cd $1; L=/tmp/claude-0/s/414782769455/scratchpad/$2; shift 2
 for i in 1 2; do npx vitest run --shard=$i/2 --maxWorkers=1 --reporter=json --outputFile=$L.$i.json "$@" > $L.$i.log 2>&1 & done; wait
 python3 - $L <<'P'
 import json,sys

@@ -2,12 +2,14 @@
 
 **Mission** : réunir la ville (« Digitaler Zwilling ») et tous ses lots pour la production. Page = source ; app = page construite + écrans. COORD2 seule met en ligne. Aucun lot ne doit se perdre.
 
-## Reprise, 24.12., 12:00 (plus neuf que tout ce qui suit)
-- Page `c4/seite-1223` @ **eee393f** : prévision et précision dès la première semaine mesurée, avec le nombre de semaines et de cas ; « Gelernt » n'attend plus 13 semaines ni 100 réponses.
-- App `c4/seite-app-1223` @ **7f21d381e0** : h176 (2cb1d990d49) réunie, un conflit dans un registre généré, refait ; page eee393f construite. **Ce lot emporte cddc6a537dd** (prévision, déjà dans la file) : la page construite embarque ce calcul.
-- Épreuves de la page touchées : 07, 13, 21 vertes à 390 ; 13 verte à 1440.
-- En cours : construction de l'app, endroits de l'ancienne ville, huit essais, vitest, série de la page. **Pas encore à poser.**
-- Pour Z3 : le sha avec `fall` et `weg` dans « uebernehmen » est maintenant 7f21d381e0.
+## Reprise, 24.12., 12:42 (plus neuf que tout ce qui suit)
+- Page `c4/seite-1223` @ **4132b56358** : prévision dès la première semaine (eee393f), plus les sept commits de JUMEAU-1 (J1-01, 02, 03, 04, 08, 09). Un conflit (motoren-wissen.js) : « Angehalten » et la phrase « seit wann » de JUMEAU-1 gardés tous les deux.
+- App `c4/seite-app-1223` @ **2c7981f0549** : zug3-stand-1214 réuni (contient h198, zug1, zug2, cddc6a537dd), page construite, `pflichtAusnahme` dans le moteur, aucun lookbehind.
+- « Ergebnis » et « Vergleich » : le lieu se redessine et oublie le bouton pressé ; l'app le presse de nouveau (`einstieg/bisher.js`).
+- Sur la tête d'avant (h182b, eee393f), tout vert : lohn 90, ziel 34, qm 84, qmgesten 48, qmbogen 38, leiste, josan 22, auftrag 14, ganz 166 ; « même chiffre partout » 16 sur 16 (le banc ne savait pas lire un filtre dans du JSON : réparé).
+- En cours sur 2c7981f0549 : construction, dix essais, vitest, série de la page à 390 et 1440. **Pas encore à poser.**
+- Lot à part `c4/fahrer-abwesend-1224` @ 45e7d226d67 (h198 réunie) : un absent n'est plus « Fahrer » ; Verbandbuch sans droit « nicht sichtbar ». Vitest en cours.
+- Pour Z3 : `fall` et `weg` dans « uebernehmen » sont dans 2c7981f0549.
 
 ## Où tout est (poussé)
 | Quoi | Branche | sha |
