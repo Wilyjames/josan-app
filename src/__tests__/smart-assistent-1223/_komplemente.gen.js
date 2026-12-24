@@ -1,5 +1,5 @@
 // ERZEUGT von scripts/smart-assistent-1223/komplemente.mjs — nicht von Hand ändern.
-// AssistentFrage.jsx, 23.12.2026: 44 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
+// AssistentFrage.jsx, 23.12.2026: 45 Paare [heute, vorher], in dieser Reihenfolge, jedes genau einmal.
 export const ASSISTENT_FRAGE = Object.freeze([
   Object.freeze(["bueroBefehl, bueroLesen, mitBueroTueren } from \"../handelnBuero.js\"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from \"../../smart/relaisRepository.js\"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from \"../handelnKonto.js\"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from \"../handelnEmpfaenger.js\"; import { KONTO_EREIGNIS } from \"../../smart/auftragRepository.js\"; import { verwaisteLaeufeSchliessen } from \"../../../lib/assistent/auftragLauf.js\";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */",
     "relaisStellen } from \"../../smart/relaisRepository.js\";"]),
