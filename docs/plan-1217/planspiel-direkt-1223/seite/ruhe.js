@@ -45,7 +45,9 @@
     if (!document.getElementById('ruheLeiste')) R.insertAdjacentHTML('beforeend', `<div class="ruhe-leiste" id="ruheLeiste" role="search"><button type="button" class="ruhe-such" data-do="suche" aria-keyshortcuts="/" title="Suchen oder Josan fragen (Taste /)">${ico('search')}<span>Suchen oder Josan fragen</span><kbd aria-hidden="true">/</kbd></button></div>`);
     if (!document.getElementById('ruheGlocke')) r.insertAdjacentHTML('afterbegin', `<button type="button" class="rund ruhe-gl" id="ruheGlocke" data-do="ruheGlocke" data-neu="">${ico('bell')}<b></b></button>`); glocke(); };
   ACT.ruheGlocke = () => act(document.querySelector('#zband .dwas') ? 'dwas' : 'glocke');
-  { const alt = kopf; kopf = (...a) => { const o = alt(...a); kopfTeil(); return o; }; }
+  /* Die Legende wohnt in « Ebenen » : unter den Haken der Karte, mit demselben Befehl wie bisher (legende). */
+  const legendeIn = () => { const k = document.querySelector('#ebenen .ebk'); if (k && !k.querySelector('[data-do="legende"]')) k.insertAdjacentHTML('beforeend', `<button type="button" data-do="legende">${ico('info')}Legende: Farben und Zeichen</button>`); };
+  { const alt = kopf; kopf = (...a) => { const o = alt(...a); kopfTeil(); legendeIn(); return o; }; }
   new MutationObserver(() => requestAnimationFrame(glocke)).observe(document.getElementById('zband') || B, { childList: true, subtree: true });
   document.addEventListener('keydown', e => { if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target; if (t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable)) return; const f = document.getElementById('fenster'); if (f && f.open) return; e.preventDefault(); act('suche'); });
   /* ---------- Auftrag der Koordination von 15:08 ---------- */

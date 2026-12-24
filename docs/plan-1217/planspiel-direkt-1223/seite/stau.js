@@ -41,6 +41,7 @@ const STAU = (() => {
     pruefen: ['Wartet auf eine Prüfung', 'fehlt eine Prüfung', 'Ansehen, dann annehmen oder zurückgeben.'],
     beleg: ['Tankbeleg fehlt', 'fehlt ein Tankbeleg', 'An den Tankbeleg erinnern.'],
     rechnung: ['Rechnung fehlt', 'fehlt eine Rechnung', 'Die Rechnung schreiben oder ihre Nummer eintragen.'],
+    zahlung: ['Zahlung offen', 'ist eine Rechnung noch nicht bezahlt', 'Die Rechnung im Rechnungsausgang öffnen und beim Kunden nachfassen.'],
     zuordnung: ['Kosten ohne Baustelle', 'gehören Kosten noch zu keiner Baustelle', 'Den Vorschlag annehmen oder eine Baustelle wählen.'],
     projekt: ['Auftrag oder Projekt fehlt', 'fehlt ein Auftrag oder ein Projekt', 'Die Stunden einem Projekt zuordnen oder einen Nachtrag schreiben.'],
     adresse: ['Adresse fehlt', 'fehlt eine Adresse', 'Die Adresse ergänzen. Erst dann ist klar, ob ein Bett nötig ist.'],
@@ -85,6 +86,7 @@ const STAU = (() => {
     ['aufenthalt', (o, t) => /Aufenthalt zu bestätigen/.test(t)],
     ['fahrt', (o, t) => /Mitfahrt ist nicht eingetragen|Personen? ohne Fahrt/.test(t)],
     ['abwesend', (o, t) => /Abwesenheit .*nicht geklärt|Abwesenheit ungeklärt/.test(t)],
+    ['zahlung', o => o.a === 'blatt' && /^Rechnung\b/.test(o.n || '') && /€ offen/.test(o.g || '')],   // vor „ln“: Eine gestellte Rechnung ist auch ein Blatt ; ihr fehlt kein Leistungsnachweis, ihr fehlt das Geld (Audit A4, 24.12.)
     ['zuordnung', o => o.a === 'rechnung'],
     ['nachricht', (o, t) => /[Nn]och nicht gelesen|geschrieben, das Büro noch nicht/.test(t)],
     ['bericht', (o, t) => o.a === 'mappe' && /Offen am|Tage? offen|früheren Wochen offen/.test(t)],
@@ -162,7 +164,7 @@ const STAU = (() => {
   /** „Dran: Fuhrpark“, „Dran: du“, „Niemand ist genannt“ */
   const dran = o => (o.v ? 'Dran: ' + (o.v === 'Du' ? 'du' : o.v) : /[Bb]raucht deine? /.test(o.g || '') ? 'Dran: du' : 'Niemand ist genannt');
   /* ---------- Was wird gezählt? „8 stehen still“ sagt nicht, wovon. Einerlei: „8 Schichten stehen still“ ; gemischt: „8 stehen still“ und klein darunter „6 Schichten, 2 Fahrzeuge“ ---------- */
-  const NACHU = { lohn: 'Schritt|Schritte', ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', rechnung: 'Abrechnung|Abrechnungen' },
+  const NACHU = { lohn: 'Schritt|Schritte', ln: 'Leistungsnachweis|Leistungsnachweise', bericht: 'Tagesbericht|Tagesberichte', abweichung: 'Abweichung|Abweichungen', unfall: 'Unfall|Unfälle', zuordnung: 'Kostenposten|Kostenposten', zahlung: 'Rechnung|Rechnungen', rechnung: 'Abrechnung|Abrechnungen' },
     NACHA = { schicht: 'Schicht|Schichten', mensch: 'Person|Personen', helm: 'Person|Personen', schlaf: 'Person|Personen', wagen: 'Fahrzeug|Fahrzeuge', bus: 'Fahrzeug|Fahrzeuge', bau: 'Baustelle|Baustellen', beleg: 'Tankanfrage|Tankanfragen', brief: 'Anfrage|Anfragen', mappe: 'Dokument|Dokumente', ausweis: 'Dokument|Dokumente', paket: 'Artikel|Artikel', funk: 'Funkgerät|Funkgeräte', uhr: 'Ablauf|Abläufe', signal: 'Signal|Signale', plan: 'Projekt|Projekte', bett: 'Bett|Betten' };
   const dingW = d => { const o = OBJ[d], q = von(d); return (/^(blatt|mappe|rechnung)$/.test(o.a) && q && NACHU[q.u]) || (/^Abwesenheit/.test(o.n || '') && 'Abwesenheit|Abwesenheiten') || (o.a === 'blatt' && /Nachweis/.test((o.q && o.q[0]) || '') && NACHU.ln) || NACHA[o.a] || 'Sache|Sachen'; };
   /** { ein: „Schichten“ oder '' (gemischt), teile: „6 Schichten, 2 Fahrzeuge“ oder '' (einerlei) } */
