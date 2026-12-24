@@ -324,3 +324,28 @@ Contient M2 + M4 et h98-konto @ 951edcbcf66. En plus : pastille « Koordination 
 - Tests : 1 066 + 2 626 verts, 0 rouge, retour de la migration compris. Pas essayé dans le navigateur.
 
 - **07:55, remplace la ligne « migration changée en place » ci-dessus** : 20261224000400 est rendue comme elle est posée. Mes changements sont dans 20261224003100 (+ inverse). Branche réunie avec b57acb64781 : 7dddbe4a723. 800 essais verts. Le job `ketten-medizin-kopie-weg` est posé : le passer de SERVER_JOBS_NOCH_NICHT à SERVER_JOBS reste à faire.
+
+## 24.12., 09:40 : trois lots et l'inventaire
+
+- 2cf5c6d0ef9613bb50535ac1d8e3f0d769494f74 · l'Administrator retrouve Einstellen, Motor et Ketten · clé — · migration —
+- 91dc750c0a2697b8aab8ff7ac688e3a45ffc8de8 · « Deine Schritte nach Profil », en bas, fermée · clé — · migration —
+- ad84d4dd2aed4dca1bdabdddd9fe16d5c2ca91a2 · la ligne « Echt · Echte Daten · Stand » au téléphone · clé — · migration —
+- Inventaire des 16 profils : `ECRANS-Z0.md`.
+
+**Preuve du Steuerpult, app montée, 1440, avant et après :**
+- Administrator : 0 → 148 boutons de Stufe et 59 boutons du Motor. Réglé la Planung de 4 à 2, puis Rückgängig : le serveur de banc a accepté les deux. Netz et Ketten : boutons vus, pas enregistrés.
+- Geschäftsführung : 79 boutons avant et après, dont les 10 du Stopp. Elle ne perd rien ; la phrase devient « Nur ansehen. Freigeben kann der Administrator. »
+- Les 13 autres profils du bureau : 55 boutons avant et après. Seule la même phrase change. Mitarbeiter : pas de Steuerpult, comme avant.
+- Tests voisins : 5 fichiers rouges. Quatre le sont aussi sur la production seule (ablaeufe-v2-1216, signale, dossier-warum-1219, mz-1218) ; le cinquième (pruefen) est vert rejoué seul.
+- Lot « Schritte » : 3 rouges dans des fichiers qui lisent App.jsx et les migrations, que ce lot ne touche pas (non rejoués sur la production seule). `meine-schritte-v2-1215` dépasse 20 secondes dans ma machine ; avec plus de temps, 10 sur 10, comme la production.
+
+**Pour le Chef : ce que `planspiel:rechte_pult_1223` changerait en plus, si on l'allumait un jour**
+1. Lire : les réglages, l'autonomie et les Abläufe seraient demandés pour tout le bureau. Aujourd'hui : Geschäftsführung et Administrator.
+2. Soll et moteurs dans l'onglet « Einstellen » : les boutons partiraient de la Geschäftsführung et iraient à l'Administrator seul.
+3. « Wieder starten » : seulement l'Administrator. Aujourd'hui, le bouton est chez la Geschäftsführung.
+4. Anhalten (Stopp) : l'Administrator pourrait arrêter, en plus de la Geschäftsführung.
+5. Fristen, Vertretungen, Zuständigkeiten : l'Einsatzleitung pourrait les régler, en plus de la Geschäftsführung et de l'Administrator.
+6. Szenarien et Probe : ouverts à qui a le droit de simuler (Administrator, Geschäftsführung, Einsatzleitung).
+7. Une seule phrase quand le droit manque : « Nur ansehen. Freigeben kann der Administrator. »
+
+Elle reste éteinte. Le serveur vérifie toujours lui-même, clé allumée ou non.
