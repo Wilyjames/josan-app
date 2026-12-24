@@ -72,6 +72,6 @@ Compte AZK reporté au 01.01. : juste pour tous.
 - `verwaltung:ad4_urlaub_anteilig` doit rester à **« ein »**. Avec « an », la personne partie le 31.12. reçoit 24 jours neufs.
 - L'Urlaubsabgeltung d'une personne partie n'est pas calculée : l'app sonne seulement « Urlaubsabgeltung prüfen ».
 
-## 6. Une question pour le Chef
+## 6. AZK pendant le mois : tranché par COORD
 
-Dès le 2 janvier, l'app propose déjà de vider le compte AZK des personnes en Urlaub ou malades (+240 € chacune), parce que le mois commence sous le Soll. En fin de mois, le chiffre redevient juste. **Recommandation : ne rien proposer tant que le mois court.** Rien n'a été changé.
+Dès le 2 janvier, l'app proposait de vider le compte AZK des personnes en Urlaub ou malades (+240 € chacune). Elle ne propose maintenant plus rien tant que le mois court : clé `lohn:azk_abbau_monatsende_1224`.

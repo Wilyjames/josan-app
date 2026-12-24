@@ -369,3 +369,10 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 - Il n'y a pas de compte « Vorarbeiter » dans l'app : un Vorarbeiter ouvre l'app du Mitarbeiter ou celle d'un profil du bureau.
 - Bureau sur téléphone, données lues à l'ouverture : Teamleiter 3,6 → 2,5 Mo, direction 4,3 → 3,4 Mo. L'écran est là en 1,4 à 1,9 s, comme avant.
 - 7290720f655 : les données de l'ouverture ne sont plus lues deux fois. Restent en double : `zwilling_schirm_mein_lesen` (3 à 4 fois) et `zwilling_fakten_lesen` (3 fois), chez LOTS-RESTES.
+
+**Z1 · le téléphone du Mitarbeiter, suite (24.12., 21:30)** — `c4/z1-telefon-start-1224` @ 98e4a0496ab. App seule, clé `perf:ma_vorlesen_1223` déjà allumée.
+- Correction : ma mesure de 20:40 servait les demandes une par une ; la vraie base les sert ensemble. Remesuré avec un serveur parallèle.
+- Le téléphone relançait déjà ses lectures du démarrage précédent, mais 24 sur 40, et seulement après la carte des clés (84 Ko). Maintenant toutes, dès la session.
+- Données du jour lues, médiane de six ouvertures : bonne 4G **1,5 → 0,38 s**, mauvais réseau **3,4 → 0,61 s**. Plan visible : 0,77 s inchangé en 4G, 1,3 → 0,76 s en mauvais réseau.
+- La photo et les fils de Chat des Einsätze se lisent après, exprès (fin vers 2 à 3 s).
+- Limites : le canal du direct se branche sans délai au banc, donc en vrai un à deux allers-retours de plus ; la toute première ouverture d'un appareil est comme hier ; pas essayé sur un vrai téléphone.
