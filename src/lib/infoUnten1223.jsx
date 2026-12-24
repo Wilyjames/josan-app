@@ -3,11 +3,13 @@
 //  informatifs doivent être en bas. » (prets/CHEF-1940-LAGE-PLATZ.md). Ici le grand écran, dès 1024.
 //  Le travail d'abord, l'information après lui : Wochenplan (le tableau suit la barre, « Plan senden » et le filtre), Rentabilität
 //  (le tableau des Baustellen, ses notes après lui), Wirtschaft, Kosten & Erlöse, Baustellen-Postfach (la carte du Zwilling passe après l'écran).
-//  La carte du Zwilling (aussi « jetzt erinnern » de WhatsApp) dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
-//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Lohn-Monat et Stammdaten d'abord, le réglage ou le
+//  La carte du Zwilling dès 768 : elle arrivait en retard et poussait l'écran ; elle passe après.
+//  Lohn & Gehalt, Verwaltung & System, dès 1024 : Stammdaten d'abord, le réglage ou le
 //  bilan après ; dans Lohn (automatisch) le Prüfassistent garde sa place et défile dans 24rem, le mois commence dessous. Stundenlöhne garde son ordre (ses textes disent « oben »,
 //  « unten ») : seulement le lien. Speicher ne change pas : sa carte avertit
 //  avant « Dateien freigeben », qui efface pour de bon. Aucun calcul touché.
+//  24.12.2026, Chef : « tu me les remets dans tous les modules » : la question à Josan, la matrice des distances et tout bandeau à boutons du
+//  Wochenplan, « Lohnkosten für die Statistik » de Lohn-Monat et « jetzt erinnern » de WhatsApp sont de nouveau à leur place d'avant.
 //  Méthode de css:neu_unten_1221 : CSS `order` seulement, DOM, lecture, clavier et impression inchangés ; rien n'est retiré ni caché.
 //  Une ligne « Weiter unten » au-dessus du tableau mène à ce qui est descendu : un clic, rien ne se perd.
 //  Reste en haut : le Planungsassistent, OUVERT comme avant le 23.12, au-dessus du tableau (Chef, 24.12 : « remets le planning assistant
@@ -24,13 +26,13 @@ export const INFO_UNTEN = "css:info_unten_1223";
 export const infoUntenAn = () => { try { return schalterAn(INFO_UNTEN) === true; } catch { return false; } };
 
 const P = '.content .dispo-plan[data-anker="plan"]', Z = '[data-anker^="zwilling."]', S = ".kf-lt.stk", N = `:is(${S}+${S},${S}+.iu-ort+${S})`;
-const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach,.rf-komm-wa';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
-const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"])';
+const KARTE = '[data-anker="statistik.wirtschaft"],.co-finanzen,.rf-dispo-postfach';   // la carte du Zwilling arrive en retard, en tête : elle poussait l'écran
+const BANNER = '.geld-banner:not(.gb-fokus,[style*="dashed"],[data-anker="plan.senden-zeile"],:has(button,input,.jw))';
 
 const NOTIZ = '.hint:not([role="alert"],.err,:has(button))';   // une note, pas un avertissement : « … nicht in der Datei » reste sous les boutons DATEV
 
 export const infoUntenCss = () => `@media screen and (min-width:1024px){
-${P}>:is(${BANNER},.dist-korr,.card.ja,.v2e,.skel-lade){order:2}
+${P}>:is(${BANNER},.v2e){order:2}
 ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anker="autopilot.planung"]){order:3}
 .content:has(>${N}){display:flex;flex-direction:column}
 .content>${S}:has(+${S},+.iu-ort+${S}){order:1}
@@ -41,8 +43,6 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 @media screen and (min-width:1024px){
 .content .fg-bereich{display:flex;flex-direction:column}
 .content .fg-bereich>.v2e{order:1}
-.content:has(>[data-anker="lohnmonat"]){display:flex;flex-direction:column}
-.content:has(>[data-anker="lohnmonat"])>:is([data-anker="lohn.lohnkosten-ablage"],.skel-lade){order:1;margin-block:var(--sp-4)}
 .content:has(>.stamm-schirm){display:flex;flex-direction:column}
 .content:has(>.stamm-schirm)>[data-anker="stammdaten.arbzg_regelung"]{order:1;margin-top:var(--sp-4)}
 .rf-lohn-monat>.lohn-pruef>.sec-b{max-height:24rem;overflow-y:auto;scrollbar-gutter:stable}}
@@ -58,8 +58,7 @@ ${P}>:is([data-anker="zwilling.woche"],[data-anker="zwilling.impakt"],[data-anke
 /** Les écrans dont le travail est loin sous l'information : [devant quoi la ligne se pose, ce qui est descendu]. */
 export const ORTE = [
   [".content>.dispo-plan>.fsearch", [
-    ["Planungsqualität", ".dispo-plan>.geld-banner.reihe:has(+#geo-lauf)"],
-    ["Kosten", ".dispo-plan>.geld-banner:not(.reihe)"], ["Frage an Josan", ".dispo-plan>.card.ja"]]],
+    ["Kosten", ".dispo-plan>.geld-banner:not(.reihe,:has(button,input,.jw))"]]],
   [`.content>${S}+${S},.content>${S}+.iu-ort+${S}`, [
     ["Alarme", `.content>${S} .sec:has([data-anker="statistiker-alarme"])`], ["Baustellen-Pilotage", `.content>${S} .sec:has([data-baustelle])`], ["Hinweise", `.content>${S}+.iu-ort+${S}>.sec>.sec-b>.st-period~${NOTIZ}`]]],
   ['.content>div>[data-anker="lohn-zustaendig-loehne"]+.sec,.content>div>[data-anker="lohn-zustaendig-loehne"]+.iu-ort+.sec', [
