@@ -9,7 +9,7 @@ const tagIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2,
  *  Sans année : celle du message (`ts`), et l'année d'après pour une Absage de décembre pour janvier. Aucune date lisible : on montre, une semaine au plus. */
 export function absageKommt(text, heute = new Date(), ts = null) {
   const am = ts ? new Date(ts) : null, gesendet = am && !Number.isNaN(am.getTime()) ? am : null, ab = tagIso(new Date((gesendet || heute).getTime() - 30 * 864e5));
-  const tage = [...String(text || "").split(": ")[0].matchAll(/(?<![\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?!\d)/g)].map((m) => {
+  const tage = [...String(text || "").split(": ")[0].matchAll(/(?:^|[^\d.])(\d{1,2})\.(\d{1,2})\.(\d{4}|\d{2})?(?!\d)/g)].map((m) => {
     const jahr = m[3] ? +(m[3].length === 2 ? `20${m[3]}` : m[3]) : (gesendet || heute).getFullYear(), t = (j) => `${j}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
     return !m[3] && t(jahr) < ab ? t(jahr + 1) : t(jahr);
   }).sort();
