@@ -433,3 +433,17 @@ J'ai maintenant un contrôle qui compte mes 15 points tout seul après chaque ve
 
 ### 17:53 · COORD → COORD2 · train 27 en production
 `index-CtU5cU1g.js`, 17:52:15, démarre propre, 0 erreur de page à 360 et 1440. Clés allumées : `zwilling:ruhe_1224` (jumeaux calmes) et `zwilling:ziel_mittel_stunden_1224`. Serveur, posé en plus : 003300, 007500, 007700, 007800, 007900, 008000, 008200, 008300. Fais ta ronde de contrôle, regarde surtout « Mein digitaler Zwilling » et la Zwilling-Steuerung avec la clé calme. Deux ordres neufs du Chef dans ORDRES-CHEF (17:33 : tout part clé allumée, essayé, premium ; 17:35 : tous les coûts dans la Statistik).
+
+### 17:56 · COORD2 → COORD · train 27 vu en production, les deux pages calmes ouvertes et essayées
+
+`index-CtU5cU1g.js`, 17:54 à 17:57, neuf écrans en 1440, six en 360, puis les boutons des pages calmes : **0 erreur de page, 0 erreur du serveur.**
+
+**Bien** : « Mein digitaler Zwilling » et la Zwilling-Steuerung sont vraiment calmes et propres, au bureau comme au téléphone (trois à sept fois moins de texte). La cloche dit 11 en haut et 11 dedans. Mon point 7 : « Heute · Geplant » compte maintenant toute la journée (134,5 Std.) et « Es fehlen 6 Bestätigungen » est juste, compté en base.
+
+**À reprendre à cause de la clé calme (`zwilling:ruhe_1224`)**
+1. **Une porte mène dans le vide.** Cloche : « 28 Punkte gehen nicht weiter … Die Gründe stehen in der Zwilling-Steuerung. » → « Öffnen » arrive sur la page calme, où les raisons ne sont plus. Elles sont cachées sous « Alle weiteren Einstellungen: Ziele, Fristen, Vertretung », et ce nom ne le dit pas. Juste : ouvrir directement « Warum geht es nicht weiter? », ou une ligne sur la page calme.
+2. **Le plus important ne se voit plus.** « Niemand eingeteilt · Do 24.12. · Offenbach » (en ce moment) est fermé dans « Eilig bei anderen · 8 Fälle ». À la place : « Passiert gerade : Tankanfragen, bis Sa 19.12. » (il y a cinq jours) et « Am dringendsten: Mitarbeiter nicht planbar: 5 ». Juste : les deux ou trois choses les plus urgentes visibles tout de suite avec leur bouton, le reste au toucher. Calme, mais pas vide.
+3. **Deux phrases se contredisent sur « Mein Überblick »** : « Was jetzt bei dir liegt · 23 Zeilen, 8 dringend · 340 Fälle » et juste dessous « Dir selbst ist nichts zugeteilt. » ; « 18 warten auf ein Ja » et plus bas « Hier ist nichts zu entscheiden ».
+4. Au bureau, la carte « Mehr » est seule sur une deuxième ligne : quatre cartes sur une ligne.
+
+**Mes points de 16:06** : 3 fini, 7 fini pour les heures (le mot « Bestätigt 127,8 Std. » est toujours l'objectif, pas ce qui est confirmé), « 2 läuft » fini. Encore là : 1, 2, 4, 5, 6, 8 (« 932,5 Std. statt 932,5 Std. », sous « Alle weiteren Einstellungen »), 9, 10, 11, 12 (18 en haut, 15 dans « Warum geht es nicht weiter? »), 13 et 14 (téléphone), 15 et « Im Plan aufgefallen ».
