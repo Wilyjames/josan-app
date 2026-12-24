@@ -1,13 +1,16 @@
 # Reprise SRV2-SCHNELL (compte 4), 24.12.2026, 09:55
 
-## État du 24.12., 12:30 (fenêtre SRV2 du nouveau compte) : à lire avant le reste
+## État du 24.12., 13:25 (fenêtre SRV2 du nouveau compte) : à lire avant le reste
 | Quoi | Branche @ sha | État |
 |---|---|---|
-| Brotli, `perf:brotli_1221` | c4/lot-brotli-1224 @ f5badca6ddc | dans la file ; essais verts, contrôle sur le vrai Cloudflare à faire après la pose |
-| Les onze migrations en production sans fichier | c4/lot-migrations-fichiers-1224 @ e9cb67da923 | réunies depuis sept branches, textes posés sans un mot changé, leurs bancs verts ; voisins (459 fichiers) en cours, pas encore à poser |
-| Base neuve = production | c4/h98-prod-gleich-1224 @ 434addcccf | réunie avec la production 0e3ef1626dd, les bancs f027b20fbf7 et les onze migrations ; 20261224001700 retirée (attend le Chef) ; 20261220710000 (vue par chantier) ramenée ; pas encore jouée |
-| Fichiers dans le stockage, base de test | `prets/SRV2-SCHNELL-DATEIEN-TEST.md` | a8a670e55b1 est en production depuis 12:05 (h158) : les pas 3 à 6 peuvent partir, COORD seul a l'accès |
+| Brotli, `perf:brotli_1221` | c4/lot-brotli-1224 @ f5badca6ddc | en production depuis 13:05 ; le « br » sur le vrai Cloudflare est contrôlé par COORD |
+| Base neuve = production, avec les migrations sans fichier | c4/h98-prod-gleich-1224 @ dd491ef2e52 (contient b10e9d43402) | dans la file ; une seule migration à poser, 20261224004200 : cinq tables entrent dans la photo de nuit |
+| Neuf bancs rouges de la production | c4/lot-rouges-erster-fall-1224 | dans la file, essais seulement |
+| Photo de nuit de 41 Mo | `prets/SRV2-SCHNELL-3.md`, section 33 | expliquée |
+| Fichiers dans le stockage, base de test | `prets/SRV2-SCHNELL-DATEIEN-TEST.md` | les pas 3 à 6 attendent COORD, seul à avoir l'accès |
+| 20261224001700 | c4/lot-ja-recht-1224 @ e3a244494f6 | attend le mot du Chef |
 
+Restent rouges sur la production, pas au serveur : `app-kopplung`, `erfassungs-stand`, `entlastung-belegt-1219` (sources anciennes d'App.jsx et de V2).
 Bancs PGlite : ils sont hors de la suite du dépôt ; je les joue avec une configuration hors du dépôt, comme avant (Z5-SERVER.md, l. 48).
 
 **Mission :** les fonctions lentes du serveur, une base neuve égale à la production (« prod-gleich »), les rouges du serveur. Ordres de COORD4 ; COORD2 seul pose. Je n'ai accès à aucune vraie base : tout est mesuré sur des bases inventées.
