@@ -6,6 +6,10 @@ export const COMMITS_APP_1223 = Object.freeze([
   "a2294ffdf4105cc129be1c0b16f4c9d3bfd6d1cb",   // A6, lu le 24.12 : les jours rendus dans l'unité du compte (urlaub:rueckgabe_einheit_1224, éteinte) ; un paramètre
   "bd7b5aff86fdbd73fb97f551be00ca031d64afa0",   // A6, lu le 24.12 : en janvier, le téléphone lit le droit de l'année montrée ; deux valeurs
   "4b7a5e816991bc9406f25457428958a7e372e32e",   // A6, lu le 24.12 : la garde des jours déjà posés compare le maId ; trois appels
+  "1134f00b5c0b9147e642c7187db3c0fc0005ea4c",   // lu le 24.12 (Z5) : Lohn-Monat au téléphone, de nouveau un tableau ; deux classes de moins, aucun montant
+  "168c4e86904076ac9a0714c80b56ac17f3c2f64e",   // lu le 24.12 (Z5) : le bloc unique ne reçoit plus « Josan denkt mit » ; un import et une valeur de moins
+  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
+  "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
   "0910c2000a1cb4bd92eafc748ab21a53ba9b05a1",   // A6, lu le 24.12 : l'absence se lit au numéro de la personne (abwesenheit:nach_maid_1224, éteinte) ; un import et deux appels
   "2514f7a68e5d2b3c5f0f80c386b0ecd466516aa2",   // Z4 : le Lohn-Monat s'ouvre sur le volet Zeiterfassung quand la feuille y envoie
   "dda8e8a7bc6308465d7c57a83f55d44cfc8b64a5",   // MA-TELEFON (24.12) : « 📎 AU » seulement pour une Krankmeldung ; une ligne changée, aucune ajoutée
@@ -209,12 +213,13 @@ export const COMMITS_APP_1223 = Object.freeze([
   "c4ce5e52bb8ae359a8896dd3f693d307ad6e2cca",   // A1 : un bloc en bas
   "d5e31e009216376dc1a9f9088d60d39ab81a429e",   // A1 : la ligne des alarmes du Wochenplan
   "6f4dc249b40daf9cc75bd29f8bb4215ff34ebc5e",   // MA-1, 24.12. : Heute, l'ordre du 22.12. ; « Als Nächstes » et « Morgen » après « Noch offen » (App.jsx unberührt)
-  "2ffbceb2f191cb675ca84ed030e580c26ccb143c",   // A4 24.12 : « Auto · Kraftstoff » ouvert au téléphone (falte={false}), aucune ligne neuve
-  "d708c3b2daeb8064f701bea5b4df03cb411c0cd5",   // Z2 24.12 : « Material im Einsatz » ouvert au téléphone (falte={false}), aucune ligne neuve
 ]);
 /** Les fusions où App.jsx était en conflit, résolues à la main. */
 // Un commit à UN parent va dans la liste du dessus ; ici, seulement une fusion (deux parents).
 export const FUSIONEN_APP_1223 = Object.freeze([
+  "432711226217dc475840af679e79f48348e5bb74",   // lu le 24.12 (Z5) : krankZuerst d'un côté, falte={false} de l'autre ; aucune ligne neuve
+  "3391edd44b14c0fe942bca8bf1deb5152790feab",   // lu le 24.12 (Z5) : l'appel de GfAbteilungLeiste, les valeurs des deux côtés
+  "ef9dc22138646184eb426cf980cf7a694857e0c9",   // lu le 24.12 (Z5) : une ligne, falte={false} (Anträge ouverts) ; rien d'autre
   "6691e3435016df152641e335680fba9d12cd9b8a",   // A6, lu le 24.12 : réunion de h104 : chaque ligne vient d'un des deux côtés, aucune ligne neuve
   "eaaa3caa7dced378184ab92e5c592199f56ee7ea",   // Z5 : Urlaub refait au retour du serveur, sur e95490ce4d8 (un import, un appel)
   "01236ac376e9b40cb939a51e239cf6ec4c3cb371",   // Réunion c4/h98-naechste-1224 (435d4fb582e) ; relu : les gestes des deux côtés, aucune ligne écrite à la main
