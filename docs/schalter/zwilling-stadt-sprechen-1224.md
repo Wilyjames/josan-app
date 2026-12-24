@@ -19,7 +19,7 @@ Module : `src/modules/planspielFassung/stadtSprechen/schalter.js`.
 
 - « Mach weiter » (aussi « Weiter », « Und dann? », « Die nächste Schicht ») dans les dix minutes après la réponse : la Schicht en danger suivante de la même question, une seule carte, « Das ist Schicht 2 von 3. », sa proposition ; avec « zeig mir », la ville va à ce cas. La liste finie : « Das waren alle 3 Schichten in Gefahr … ». Sans réponse avant, ou pour une phrase que Josan lisait déjà : rien ne change.
 
-- « Was passiert, wenn ich den Urlaub von <Name> genehmige? » : le même calcul que « wenn <Name> ausfällt » ; rien n'est genehmigt.
+- « Was passiert, wenn ich den Urlaub von <Name> genehmige? » : la phrase même de la carte avant le geste (`zwillingFolgen/`), sur les dates de l'Antrag ouvert. Plusieurs Anträge : Wily demande lequel. Aucun : il le dit. Rien n'est genehmigt.
 
 ## Ce que la clé ne change pas
 
