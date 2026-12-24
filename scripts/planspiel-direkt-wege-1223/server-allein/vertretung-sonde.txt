@@ -1,0 +1,33 @@
+import { it, expect, beforeAll, afterAll } from "vitest";
+import { weltAufbauen, als, code, KONTEN } from "../m2-s-droits/_welt.js";
+let W; const q = async (s, p) => (await W.query(s, p)).rows; const id = (w) => KONTEN[w].sub; const o = [];
+const schalter = (x) => q("insert into public.app_config (key, value) values ('read_from', $1::jsonb) on conflict (key) do update set value = public.app_config.value || excluded.value", [JSON.stringify(x)]);
+const weg = (w, von = 0, bis = 3) => q("insert into public.tagesbericht_fenster (id, quelle, profil_id, von, bis) values (gen_random_uuid(), 'selbst', $1, (now() at time zone 'Europe/Berlin')::date + $2::int, (now() at time zone 'Europe/Berlin')::date + $3::int)", [id(w), von, bis]);
+const up = (w, typ, titel, text, quelle, an = null) => q("select public.notification_upsert($1,$2,'wichtig',$3,$4,'{\"view\":\"x\"}'::jsonb,$5) i", [id(w), typ, titel, text, quelle]).then(async (r) => { await q("update public.notifications set an=$2 where id=$1", [r[0].i, an || `dispo:${w}`]); return r[0].i; });
+const post = (w) => q("select titel, text, quelle_id, gelesen_am is not null gelesen, zurueckgezogen_am is not null weg from public.notifications where empfaenger_id=$1 and quelle_id like 'vertretung:%' order by titel", [id(w)]);
+const tick = async (h = 0) => (await q("select public.zwilling_vertretung_ticken(now() + make_interval(hours => $1)) r", [h]))[0].r;
+beforeAll(async () => { W = await weltAufbauen(); await q("alter table auth.users add column if not exists last_sign_in_at timestamptz"); await q("update auth.users set last_sign_in_at = now()");
+  await schalter({ "ma:arbeitsunfall": "an", "fix:nur_hauptprofil_1213": "an", "zwilling:nur_hauptprofil_1213": "an", "zwilling:katalog_verteilung_1213": "an", "zwilling:vertretung_lauf_1223": "an", "zwilling:unfall_alarm_1223": "an" });
+  await q("insert into public.zwilling_vertretung (profil, vertretung) values ('verwaltung','qm'),('chefin','teamleiter') on conflict (profil) do update set vertretung = excluded.vertretung"); }, 1_800_000);
+afterAll(async () => { (await import("node:fs")).default.writeFileSync("/tmp/claude-0/s/496676542068/scratchpad/sonde-v.txt", o.join("\n")); if (W) await W.close(); });
+it("Sonde", async () => {
+  await up("verwaltung", "frist_dokument", "Betriebsärztliche Untersuchung läuft ab: Anna Muster", "Fällig am 02.01.2027", "s1");
+  await up("verwaltung", "qualifikation_frist", "Eignungsuntersuchung G25 abgelaufen", "Anna Muster", "s2");
+  await up("verwaltung", "antrag_neu", "Neuer Antrag: Mutterschutz", "Anna Muster, schwanger", "s3");
+  await up("verwaltung", "antrag_neu", "Neuer Antrag: Auszahlung", "Anna Muster, 300 EUR", "s4");
+  await up("verwaltung", "aufgabe", "Abwesenheit von Anna Muster prüfen", "ab 02.01.2027", "s5");
+  await up("verwaltung", "aufgabe", "AU-Bescheinigung fehlt noch", "Anna Muster", "s6");
+  await up("verwaltung", "aufgabe", "Tankbeleg prüfen", "1 offen", "ok");
+  await up("verwaltung", "aufgabe", "Blutspende im Betrieb, Kurierfahrt", "", "ok2");
+  await weg("verwaltung"); o.push("tick " + JSON.stringify(await tick())); for (const x of await post("qm")) o.push("QM: " + x.titel + " | " + x.text);
+  // die alte Glocke wächst: gleiche quelle, neuer Text ; und klingelt nach dem Lesen neu
+  await q("update public.notifications set gelesen_am = now() where empfaenger_id=$1 and titel='Tankbeleg prüfen'", [id("qm")]);
+  await up("verwaltung", "aufgabe", "Tankbeleg prüfen", "5 offen, zwei ohne Foto", "ok"); o.push("original jetzt: " + JSON.stringify(await q("select text, gelesen_am from public.notifications where empfaenger_id=$1 and quelle_id='ok'", [id("verwaltung")])));
+  o.push("tick " + JSON.stringify(await tick(1))); o.push("QM nach Wachsen: " + JSON.stringify((await post("qm")).filter((x) => /Tank/.test(x.titel))));
+  // halber Weg: keine Geschäftsführung mit Konto -> Alarm
+  const melde = (n) => als(W, "ma", () => W.query("select public.arbeitsunfall_melden($1, $2, $3, 'Text', 'Knie', 'Z', true, true, null) r", [`00000000-0000-4000-8000-0000000000${n}`, new Date(Date.now() - 6e5).toISOString(), "Bahnhof Probe"]));
+  const al = async () => (await q("select p.drole, n.titel from public.notifications n left join public.profiles p on p.id=n.empfaenger_id where n.quelle_id like 'unfall-alarm:%'").catch(() => q("select empfaenger_id::text drole, titel from public.notifications where quelle_id like 'unfall-alarm:%'")));
+  await melde(21); o.push("Alarm normal: " + JSON.stringify(await al())); await q("delete from public.notifications where quelle_id like 'unfall-alarm:%'");
+  for (const w of ["chefin", "teamleiter", "einsatzleiter", "master"]) if (KONTEN[w]) await weg(w); await melde(22); o.push("alle Leitung weg: " + JSON.stringify(await al())); await q("delete from public.notifications where quelle_id like 'unfall-alarm:%'");
+  await q("update public.profiles set aktiv=false where id=$1", [id("chefin")]); await q("update public.tagesbericht_fenster set archiviert_am=now()"); await melde(23).then(() => al()).then((r) => o.push("GF inaktiv: " + JSON.stringify(r)), (e) => o.push("Fehler " + e.message));
+}, 900000);

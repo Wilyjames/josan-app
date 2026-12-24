@@ -1,0 +1,3 @@
+for (const x of await q("select p.drole, n.an, n.typ, n.quelle_id, left(n.text,90) t, n.created_at, n.absender_id is not null abs, (select drole from public.profiles where id=n.absender_id) von from public.notifications n left join public.profiles p on p.id=n.empfaenger_id where n.text like '%·%KANMED%abgelaufen%' and n.quelle_id not like 'vertretung%' order by 1 limit 12")) log(x);
+log(await q("select p.drole d, n.an, count(*)::int n from public.notifications n left join public.profiles p on p.id=n.empfaenger_id where n.text like '%KANMED%' group by 1,2"));
+log("KV", ((await G("state:notifv2")) || []).filter((x) => /KANMED/.test(JSON.stringify(x))).slice(0, 3).map((x) => ({ an: x.an, id: x.id, t: x.text })));

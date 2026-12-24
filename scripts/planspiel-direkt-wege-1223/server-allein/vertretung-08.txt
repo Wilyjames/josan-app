@@ -1,0 +1,2 @@
+for (const x of await q("select proname, prosrc from pg_proc where proname in ('glocke_empfaenger')")) log(x.proname, x.prosrc);
+log(await q("select public.glocke_empfaenger('dispo:verwaltung') r").catch((e) => e.message)); log(await q("select id, drole from public.profiles where drole in ('qm','verwaltung')")); log(await q("select * from public.profil_zusatz limit 3").catch((e) => e.message));

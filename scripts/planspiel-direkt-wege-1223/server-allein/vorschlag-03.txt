@@ -1,0 +1,1 @@
+const c = Z.C; const t = await Z.t(c); log(c.page.url(), t.length, t.slice(0, 1800).replace(/\n+/g, " | ")); log(await c.page.evaluate(() => [...document.querySelectorAll("main [data-anker]")].map((e) => e.dataset.anker).slice(0, 40).join(" "))); await c.page.screenshot({ path: R + "/a1.png", fullPage: true });

@@ -1,0 +1,1 @@
+const c = Z.C; for (const g of ["vorschlag:st.feldAendern","vorschlag:st.wochenkontingent","einspruch_frist:vw.nachweisAblauf.dokumentAnfordern","vorschlag:nk.bewerten"]) { const x = await Z.auf2(g); log(g, (await x.allInnerTexts()).join().replace(/\n+/g, " | ").slice(0, 330)); }
