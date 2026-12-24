@@ -8,6 +8,9 @@ import { berechnetNeu, gemerkt } from '../../zwillingNeu/kern/faelle.js'
 import { werVon } from '../../zwillingNeu/kern/konto.js'
 import { wortVon } from '../../zwillingNeu/kern/worte.js'
 import { themaForm } from './thema.js'
+import { bestandVon } from '../../smart/lageStand.js'
+import { einfachSatz } from '../../../components/zeilenWorte.js'
+import { zwillingEinsAn } from './schalter.js'
 import { rechtOderStandard } from '../../../lib/rechteSpeicher.js'
 import { bisKopf } from '../../zwillingNeu/kern/zeit.js'
 import { abgleichStand, zustandAbonnieren } from '../../zwillingZustand/zustand.js'
@@ -33,7 +36,10 @@ export function liegtForm(l) {
   // le nombre est celui de la Lage (le bouton y mène) ; « von dir » : ce que ce profil porte (meins), le reste, il le voit seulement
   const n = l.eintraege.length, fremd = l.eintraege.filter((e) => e.meins === false).length, wessen = !fremd ? (n === 1 ? 'von dir' : 'alle von dir') : fremd === n ? 'keine von dir, du siehst sie nur' : `${n - fremd} von dir, ${fremd} bei anderen im Betrieb`, dringend = l.eintraege.filter((e) => e.dringend).length, vorn = L(l.vorn).length ? l.vorn : l.eintraege.slice(0, ZEIGEN), lohn = (l.zahlen || {}).lohn, rest = n - vorn.length
   const nochAb = nochOffen(l)
-  const kopf = n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
+  // Z0 24.12 (COORD) : dieselbe Phrase wie im Kopf von « Mein digitaler Zwilling » und in der Lage, mit den Zahlen der Lage (Zeilen), dann wie viele davon von dir sind
+  const best = zwillingEinsAn() && !nochAb ? bestandVon(l) : null, einfach = n && best && best.offen ? einfachSatz(best) : '', zeilen = L(l.karten).length ? l.karten : l.eintraege, mein = einfach ? Math.min(best.offen, zeilen.filter((e) => e.meins !== false).length) : 0
+  const vonDir = !einfach ? '' : !fremd || mein === best.offen ? 'Alle sind von dir.' : mein === 0 ? 'Keine davon ist von dir, du siehst sie nur.' : mein === 1 ? 'Eine davon ist von dir.' : `${mein} davon sind von dir.`
+  const kopf = einfach ? `${einfach} ${vonDir}` : n ? `${nochAb ? 'Noch nicht alles gelesen. Bisher in deiner Lage:' : 'In deiner Lage:'} ${Z(n, 'Sache', 'Sachen')}, ${wessen}${dringend ? `, ${dringend} dringend` : ''}.` : (l.zahlen || {}).offen == null ? 'Was bei dir liegt, ist gerade nicht gelesen.' : nochAb ? 'Noch nicht alles gelesen. Bisher liegt nichts bei dir.' : 'Bei dir liegt gerade nichts.'
   return { sprache: 'de', art: 'antwort', saetze: [
     { text: kopf, kopf: true }, ...vorn.map((e) => ({ text: '', block: n && fremd === n ? 'zwilling_sieht' : 'zwilling_liegt', karte: karte(e) })),
     ...[l.hinweis, rest > 0 ? `${Z(rest, 'weitere Sache steht', 'weitere Sachen stehen')} in deiner Liste.` : '', lohn ? `Dazu ${Z(lohn, 'Punkt', 'Punkte')} aus dem Lohn. Dazu sagt Wily hier nichts.` : '', L(l.andere).length ? `Eilig bei anderen: ${l.andere.length}. Zuerst: ${punkt(l.andere[0].was)}` : '', L(l.vertagt).length ? `Auf später gelegt: ${l.vertagt.length}.` : '',
