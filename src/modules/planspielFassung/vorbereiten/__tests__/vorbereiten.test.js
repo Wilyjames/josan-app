@@ -45,6 +45,10 @@ describe('der Anstoß', () => {
     const a = o({ an: () => false }); expect(await vorbereiten(a)).toBe(false); expect(a.liste).not.toHaveBeenCalled()
     const b = o(); expect(await vorbereiten(b)).toBe(true); expect(await vorbereiten(b)).toBe(false); expect(b.liste).toHaveBeenCalledTimes(1); expect(b.stadt).toHaveBeenCalledTimes(1); expect(b.liste.mock.invocationCallOrder[0]).toBeLessThan(b.stadt.mock.invocationCallOrder[0])
   })
+  it('ein Mitarbeiter (kein Profil im Büro) oder ein Profil ohne Stadt: Schluss, bevor etwas geladen wird', async () => {
+    for (const x of [{ profil: () => null }, { profil: () => '' }, { wer: () => null }]) { const darf = vi.fn(async () => true), a = o({ ...x, darf }); expect(await vorbereiten(a)).toBe(false); expect(darf).not.toHaveBeenCalled(); expect(a.liste).not.toHaveBeenCalled(); expect(a.stadt).not.toHaveBeenCalled() }
+    const b = o({ wer: () => 'm', profil: () => 'mitarbeiter', darf: async () => false }); expect(await vorbereiten(b)).toBe(false); expect(b.liste).not.toHaveBeenCalled(); expect(b.stadt).not.toHaveBeenCalled()
+  })
   it('die Liste fällt: die Stadt kommt trotzdem ; das Konto wechselt: Schluss', async () => {
     const leise = vi.spyOn(console, 'warn').mockImplementation(() => {}), a = o({ liste: async () => { throw new Error('x') } }); await vorbereiten(a); expect(a.stadt).toHaveBeenCalled(); leise.mockRestore()
     let w = 'k'; const b = o({ profil: () => 'qm', wer: () => w, liste: async () => { w = 'z' } }); expect(await vorbereiten(b)).toBe(false); expect(b.stadt).not.toHaveBeenCalled()
