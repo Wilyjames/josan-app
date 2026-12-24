@@ -192,7 +192,9 @@ ${R} .datum-feld .datum-anzeige{right:28px}
 @media (max-width:40rem){
 /* l'écart des cartes vient de la colonne (gap) : il ne compte plus deux fois ; les boutons d'une carte de liste suivent la carte et ne se collent plus sur son texte */
 .rf-personal-dok>.kf-lt>.sec:not(:last-child),.rf-personal-dok .vw-grid2>.sec{margin-bottom:0}
-.kf-liste>.kf-item .aktionen-unten{position:static;z-index:auto;background:none}}
+.kf-liste>.kf-item .aktionen-unten{position:static;z-index:auto;background:none}
+/* Übersicht : un nom de document sur trois lignes grandit avec son texte, il ne passe plus sur le suivant */
+.shell .content .rf-personal-dok .tbl.tbl-karten .vw-ma-zeile>td{height:auto;min-height:var(--tap)}}
 /* 24.12 · C4, tablette : « Öffnen » et la corbeille tombaient tantôt à gauche, tantôt à droite selon la longueur du nom ; ils ont leur ligne, au même endroit pour chaque pièce. */
 @media(min-width:641px) and (max-width:1100px){.rf-personal-med .kf-item-h>.grow{flex:1 0 100%;height:0}}
 `;
