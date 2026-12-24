@@ -31,3 +31,7 @@ it("« ich komme » mit « nicht », « später » oder « aber » bestätigt ni
   for (const q of ["Schicht ist ok, ich komme nicht", "Schicht ist ok, ich komme später", "Schicht ist ok, aber ich komme später", "Ja, ich komme, aber erst um 9", "Ja, ich komme morgen nicht", "Ich komme, aber nicht morgen", "Die Schicht geht klar, aber ich komme später", "le poste est ok mais je viens plus tard", "the shift is ok but I'm coming later", "the shift is ok I'm not coming", "vardiya tamam ama gelmiyorum", "vardiya tamam geç kalacağım", "zmiana ok ale nie przyjdę", "tura este ok dar nu vin"])
     expect([q, lauf(q).ziel === "g:ma_ja" || (maGeste(q) || {}).id === "ma_ja" || /Bestätige/u.test(maStimme(q) || "")]).toEqual([q, false]);
 });
+it("welche Schutzkleidung brauche ich : die Liste der Schicht ; « ich brauche einen Helm » ist keine Frage danach", () => {
+  for (const [q, de] of [["what safety gear do i need tomorrow", "Welche PSA brauche ich morgen?"], ["hangi iş kıyafeti lazım", "Welche PSA brauche ich?"], ["quels vêtements de sécurité il me faut", "Welche PSA brauche ich?"]]) { expect([q, maStimme(q)]).toEqual([q, de]); expect(lauf(q).ziel).toBe("ma-f29"); }
+  for (const q of ["i need a helmet", "ich brauche helm", "j'ai besoin d'un casque"]) expect(maStimme(q) || "").not.toMatch(/Welche PSA/u);
+});

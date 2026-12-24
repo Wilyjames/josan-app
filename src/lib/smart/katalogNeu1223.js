@@ -150,6 +150,7 @@ export const FRAGEN_NEU = Object.freeze([
   E("ma-f26", "mitarbeiter", "Wurde mein Antrag genehmigt?", null),
   E("ma-f27", "mitarbeiter", "Ist mein Tankgeld genehmigt?", null),
   E("ma-f28", "mitarbeiter", "Wann ist meine nächste Schulung?", null),
+  E("ma-f29", "mitarbeiter", "Welche PSA brauche ich?", null),
   E("ma-f17", "mitarbeiter", "Mit wem arbeite ich?", null),
   E("ma-f18", "mitarbeiter", "Welches Auto habe ich?", null),
   E("ma-f19", "mitarbeiter", "Wann habe ich wieder frei?", null),
