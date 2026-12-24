@@ -211,7 +211,8 @@ async function lnwRangen() {
   return d.dokument;
 }
 
-afterEach(() => { vi.unstubAllGlobals(); vi.resetModules(); Q.antworten.clear(); Q.ansicht = null; });
+// 24.12 : le Verlauf s'écrit sans qu'on l'attende (ohneWarten) ; le faux navigateur ne part qu'une fois ces écritures posées, sinon « window is not defined » après coup.
+afterEach(async () => { await vi.dynamicImportSettled(); for (let i = 0; i < 20; i++) await new Promise((r) => setTimeout(r, 0)); vi.unstubAllGlobals(); vi.resetModules(); Q.antworten.clear(); Q.ansicht = null; });
 
 // ============================================================
 describe("CHAÎNE · la branche DOKUMENT : la Checkliste se signe zone par zone", () => {
