@@ -114,6 +114,9 @@ export const PAARE_C_BOX = Object.freeze([
 ]);
 // C4 (23.12.2026) : « Keine Woche vorhanden. » seulement si le plan est lu (planUngelesen.js). Paires exactes [aujourd'hui, avant].
 const C4_NULL_1223 = [
+  // 24.12.2026 (ordre du Chef) : la carte des LN préparés des projets ; « → Wochenplan » ouvre la semaine du LN (projekt-ln-lnw-vorbereitung-1224.test.jsx)
+  ["? (k, von) => props.goto(\"plan\", wocheIndexFuer(data.weeks, von, wi)) : undefined} stammdaten", "? () => props.goto(\"plan\", wi) : undefined} stammdaten"],
+  ["import { pflichtListeAn, pflichtTypAn, wocheIndexFuer }", "import { pflichtListeAn, pflichtTypAn }"],
   // 24.12.2026 (ordre du Chef) : l'onglet « Vorbereitete LN der Projekte » (vorbereitete-ln-projekte-1224.test.jsx)
   ["tfach from \"./LnPostfach.jsx\"; import { useVorbereitetZahl } from \"../useVorbereitetZahl.js\"; import { lnPostfachDesign1212An } from \"../lnPostfachDesign1212.js\";",
     "tfach from \"./LnPostfach.jsx\";"],
