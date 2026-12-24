@@ -23,8 +23,13 @@ import { sucheFuer } from "../v2/ansicht/haus/hausSchalter.js";
 import { betraegeDarf, betragRolle } from "../v2/ansicht/inverse/reelSchalter.js";
 import { mittelImHorizont, echtMitAllem, fahrerVorzug } from "../v2/ansicht/inverse/alleQuellen1224.js";
 import { echteQuellen } from "../v2/ansicht/inverse/kriseReserve1222.js";
-import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js";
+<<<<<<< HEAD
+import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js"; import { montagVon } from "./montag.js"; import { wocheEntpacken } from "../v2/ziel/lesen/wocheEntpacken.js"; import { hypothesenMitLehre } from "../../lib/erfahrung/lehreWirkt1224.js"; import { lehreAmOrt } from "../erfahrung/lehrenVorschlag1224.js";
 import { anfahrtDesPlans } from "./anfahrt.js";
+=======
+import { gebrauchtAus, hypothesenLernen } from "./gebraucht.js";
+import { anfahrtDesPlans } from "./anfahrt.js"; import { uhrVon } from "./uhr.js";
+>>>>>>> dadcde91c333dba5bb308171240fc5e95ab6da8f
 import { haeufigsteSchicht } from "../v2/ansicht/inverse/neueBaustelleTermin1224.js";
 import { gesamtRechnen } from "../v2/anschluss/gesamtEcht.js";
 import { plusTage, berlinTeile, schichtSegment, isoWoche, istIsoTag, dauer, stundenText } from "../v2/kern/index.js";
@@ -158,14 +163,15 @@ export function mittelZeilen(je, quellen, schichten) {
  */
 export function dreiPlaene(stand, o = {}) { let r = null; for (const x of dreiPlaeneSchritte(stand, o)) r = x; return r; }
 
-/** L'heure de Berlin, si `heute` est bien aujourd'hui ; un autre jour (essai, reprise) n'a pas d'heure. */
-const uhrVon = (heute) => { const t = Object.fromEntries(new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value])); return `${t.year}-${t.month}-${t.day}` === heute ? `${t.hour}:${t.minute}` : null; };
-
 /**
  * Le même calcul, pas à pas : rend un résultat après chaque plan trouvé (`fertig: false`), puis le résultat entier (`fertig: true`).
  * L'écran en fait un pas par tour : le plan A se voit pendant que B et C se cherchent. Mêmes entrées, même dernier résultat que `dreiPlaene`.
  */
-export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null } = {}) {
+<<<<<<< HEAD
+export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, lehren = null } = {}) {
+=======
+export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), ziel = {}, rolle = null, suche = sucheFuer(), rechnen = gesamtRechnen, mittelAn = () => true, lernen = lernenAn(), anfahrt = null, darfBetraege = betraegeDarf } = {}) {
+>>>>>>> dadcde91c333dba5bb308171240fc5e95ab6da8f
   const ende1 = (x) => Object.freeze({ ...x, fertig: true });
   if (!stand || !Array.isArray(stand.weeks) || !stand.weeks.length) return yield ende1({ gelesen: false, grund: NICHT_GELADEN, schreibt: false });
   const z = ziel || {}, baustelle = txt(z.baustelle) || "Neue Baustelle";
@@ -188,8 +194,11 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   const uhr = /^\d{2}:\d{2}$/;
   // T6 : ce que le chantier a vraiment demandé la dernière fois corrige les hypothèses (jamais ce que la personne a dit elle-même)
   const zeitGesagt = uhr.test(txt(z.von)) && uhr.test(txt(z.bis)), tageGesagt = liste(z.tage).length > 0, teamGesagt = liste(z.posten).length > 0;
-  const L = hypothesenLernen(lernen ? gebrauchtAus(stand.weeks, baustelle, heute) : null, { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, tage: tageGesagt, zeit: zeitGesagt },
+  const gelesen0 = hypothesenLernen(lernen ? gebrauchtAus(stand.weeks, baustelle, heute) : null, { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, tage: tageGesagt, zeit: zeitGesagt },
     plan: { personen: muster ? muster.posten.reduce((n, p) => n + p.anzahl, 0) : null, tage: [0, 1, 2, 3, 4], von: muster ? muster.von : null, bis: muster ? muster.bis : null } });
+  // A1 (erfahrung:lehre_wirkt_1224) : une leçon écrite pour ce Kunde passe avant ce qui a tourné, jamais avant ce que la personne vient de dire ; sans `lehren` : rien
+  const L = lehren && lehren.length ? hypothesenMitLehre(gelesen0, lehreAmOrt(lehren, [...stand.weeks].map(wocheEntpacken).filter(Boolean).sort((a, b) => txt(montagVon(b)).localeCompare(txt(montagVon(a)))), baustelle, { tage: tageGesagt ? liste(z.tage) : null }),
+    { gesagt: { personen: teamGesagt ? liste(z.posten).reduce((n, p) => n + (Math.trunc(Number(p && p.anzahl)) || 0), 0) : z.anzahl != null ? Number(z.anzahl) : null, zeit: zeitGesagt } }) : gelesen0;
   const lern = (feld) => L.gelernt.find((x) => x.feld === feld && x.gilt);
   const sVon = zeitGesagt ? txt(z.von) : lern("zeit") ? L.von : uhr.test(txt(z.von)) ? txt(z.von) : muster ? muster.von : null, sBis = zeitGesagt ? txt(z.bis) : lern("zeit") ? L.bis : uhr.test(txt(z.bis)) ? txt(z.bis) : muster ? muster.bis : null;
   if (!sVon || !sBis) return yield ende1({ gelesen: true, schreibt: false, kopie: true, plaene: [], woche: { montag: wo.montag, kw, jahr: wo.jahr, text: wocheText }, satz: "Keine Schichtzeit: im geladenen Plan steht keine Schicht, sag die Uhrzeit dazu." });
@@ -253,7 +262,7 @@ export function* dreiPlaeneSchritte(stand, { heute, uhrJetzt = uhrVon(heute), zi
   // 5. chaque plan, complet
   const rid = new Map(zustand.ressourcen.map((r) => [r.id, r])), gefragt = neu.reduce((s, e) => s + serviceMinuten(e), 0);
   const planBauen = (k, i) => {
-    const sicht = betraegeFuer(k.roh, { rolle, darf: betraegeDarf }), v = k.v, vSicht = (sicht && sicht[v.key]) || v;
+    const sicht = betraegeFuer(k.roh, { rolle, darf: darfBetraege }), v = k.v, vSicht = (sicht && sicht[v.key]) || v;
     const ab = new Set(v.abgedeckt), zt = v.zuteilungen.filter((x) => istNeu(x.engagementId)), alle = [...rz.zustand.bestehend, ...zt];
     const je = mittelDesPlans(mittel, neu, v, rechnen);
     const tage = neu.map((e) => {

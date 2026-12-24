@@ -31,22 +31,22 @@
    ]
   },
   "src/lib/erfahrung/lehren.js": {
-   "lignes": 303,
+   "lignes": 304,
    "tranches": [
     [
      1,
-     113,
-     "Reine Lehre-Logik (kein I/O): Schluessel state:lehren, Bereich erfahrung, drei Vorbereitungs-Bildschirme ln/unterkunft/material, Geltung nur kunde/art/funktion/material/unterkunft; Personenwoerter (mitarbeiter, name, personalnummer ...) werden abgewiesen. LEHRE_AKTIONEN kontakt_unterschrift/ankunft_pruefen/materialbedarf_pruefen alle schreibt:false - eine Lehre loest keine Schreibgeste aus (Schutz: keine automatische Entscheidung ueber Personen). Refus-Texte deutsch."
+     114,
+     "Reine Lehre-Logik (kein I/O): Schluessel state:lehren, Bereich erfahrung, drei Vorbereitungs-Bildschirme ln/unterkunft/material, Geltung nur kunde/art/funktion/material/unterkunft; Personenwoerter (mitarbeiter, name, personalnummer ...) werden abgewiesen. LEHRE_AKTIONEN kontakt_unterschrift/ankunft_pruefen/materialbedarf_pruefen alle schreibt:false - eine Lehre loest keine Schreibgeste aus (Schutz: keine automatische Entscheidung ueber Personen). Refus-Texte deutsch. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     114,
-     230,
+     115,
+     231,
      "gleicheGeltung per slug, empreinte FNV-1a fuer deterministische lehreId (lehre:<bereich>:<hash>), normGeltung/normQuelle (verlaufIds, dokumente, faelle), lehrePruefen prueft Text<=1000, Bereich, Geltungsfelder, Aktion im richtigen Bereich, Quelle Pflicht. Zustand aktiv/geschlossen wird aus Ereignissen nach rang abgeleitet; naechsterRang."
     ],
     [
-     231,
-     303,
-     "normLehre/lehreGelesen normalisieren ohne Ergaenzung; lehrenFuer(lehren,bereich,kontext) sortiert Lehren in treffen/unklar/geschlossen nach Geltungsvergleich, null wenn Speicher nicht gelesen. Kein Ereignis, kein Signal, keine Autonomiestufe: Lehren werden nur angezeigt, nie automatisch angewandt (Stufe 5 Lernt selbst hat hier keinen Anschluss)."
+     232,
+     304,
+     "normLehre/lehreGelesen normalisieren ohne Ergaenzung; lehrenFuer(lehren,bereich,kontext) sortiert Lehren in treffen/unklar/geschlossen nach Geltungsvergleich, null wenn Speicher nicht gelesen. Kein Ereignis, kein Signal, keine Autonomiestufe: Lehren werden nur angezeigt, nie automatisch angewandt (Stufe 5 Lernt selbst hat hier keinen Anschluss). · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },
@@ -71,22 +71,22 @@
    ]
   },
   "src/lib/erfahrung/repository.js": {
-   "lignes": 250,
+   "lignes": 257,
    "tranches": [
     [
      1,
-     107,
-     "Schreibtuer der Lehren (state:lehren, KV) mit torWache(erfahrung): Profil laut roles.js:1740 master/chefin/teamleiter. handelnde trennt Person und Rolle; spure schreibt Verlauf domaene erfahrung best-effort; invalidiere Query-Keys lehren/erfahrung; glocke sendet Notification an dispo:<autorRolle> (lehre_geschlossen/lehre_wiedergeoeffnet), nur fuer bekannte Profile."
+     109,
+     "Schreibtuer der Lehren (state:lehren, KV) mit torWache(erfahrung): Profil laut roles.js:1740 master/chefin/teamleiter. handelnde trennt Person und Rolle; spure schreibt Verlauf domaene erfahrung best-effort; invalidiere Query-Keys lehren/erfahrung; glocke sendet Notification an dispo:<autorRolle> (lehre_geschlossen/lehre_wiedergeoeffnet), nur fuer bekannte Profile. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     108,
-     175,
-     "liste/holen lesen state:lehren (null bei nicht frisch gelesen). lehreSchreiben: lehrePruefen vorher, Refus speicher_stumm bei gescheiterter Lesung (Schutz gegen Ueberschreiben mit leerer Liste), deterministische ID -> zweiter Klick unveraendert, sSet state:lehren, Verlauf lehre_festgehalten. Ereignis: App-Eingabe Lehre festhalten (ErfahrungAbschnitt.jsx), keine Autonomiestufe."
+     110,
+     179,
+     "liste/holen lesen state:lehren (null bei nicht frisch gelesen). lehreSchreiben: lehrePruefen vorher, Refus speicher_stumm bei gescheiterter Lesung (Schutz gegen Ueberschreiben mit leerer Liste), deterministische ID -> zweiter Klick unveraendert, sSet state:lehren, Verlauf lehre_festgehalten. Ereignis: App-Eingabe Lehre festhalten (ErfahrungAbschnitt.jsx), keine Autonomiestufe. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ],
     [
-     176,
-     250,
-     "lehreSchliessen/lehreWiederoeffnen: Grund Pflicht, speicher_stumm, Ereignis mit rang angehaengt, sSet state:lehren, Verlauf lehre_geschlossen/lehre_wiedergeoeffnet, Glocke. Export lehrenRepository via seriellesRepository mit nurLesen liste/holen und wache torWache(erfahrung). Rein menschliche Geste, kein Zwilling, kein Regler."
+     180,
+     257,
+     "lehreSchliessen/lehreWiederoeffnen: Grund Pflicht, speicher_stumm, Ereignis mit rang angehaengt, sSet state:lehren, Verlauf lehre_geschlossen/lehre_wiedergeoeffnet, Glocke. Export lehrenRepository via seriellesRepository mit nurLesen liste/holen und wache torWache(erfahrung). Rein menschliche Geste, kein Zwilling, kein Regler. · Lignes réancrées le 23.12 (diff depuis 2dc26d91df3) ; le contenu du changement n'est pas relu ici."
     ]
    ]
   },

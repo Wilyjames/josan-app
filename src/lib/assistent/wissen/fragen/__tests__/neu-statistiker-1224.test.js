@@ -20,7 +20,7 @@ describe("Statistik", () => {
   it("nie ein Satz je Stunde ; nicht gelesen ist nie 0 € ; fremder Bereich : kein Recht", () => {
     for (const t of ["Was kostet uns eine Stunde?", "Was kostet eine Arbeitsstunde?"]) expect(text(frag("chefin", t))).not.toMatch(/€/);
     for (const [t, q] of [["Welcher Monat war der beste?", "wirtschaftKosten"], ["Wie entwickelt sich der Kraftstoff?", "wirtschaftKosten"], ["Welcher Kunde zahlt am besten?", "wirtschaftBild"]]) { const a = frag("statistiker", t, mit(q, null)).antwort; expect(a.gemessen, t).toBe(false); expect(a.kopf, t).not.toMatch(/0,00/); }
-    const v = frag("statistiker", "Welcher Kunde zahlt am besten?", mit("wirtschaftBild", { verborgen: true })); expect(text(v)).toContain("für dein Profil verborgen"); expect(text(v)).not.toMatch(/\d €/);
+    const v = frag("statistiker", "Welcher Kunde zahlt am besten?", mit("wirtschaftBild", { verborgen: true })); expect(text(v)).toContain("für dein Profil verborgen"); expect(v.refus.nur).toEqual(["master", "chefin"]); expect(text(v)).toContain("Geschäftsführung"); expect(text(v)).not.toMatch(/\d €/);
     const e = frag("lnb", "Welcher Kunde bringt am meisten Umsatz?"); expect(id(e)).toBe("wi-f13"); expect(e.refus.code).toBe("kein_recht");
   });
 });
