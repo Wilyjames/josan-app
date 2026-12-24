@@ -31,7 +31,7 @@ import { unterkunftRepository, unterkunftVertragRepository } from "../unterkunft
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { notificationsRepository, notifKey } from "../notifications/repository.js";
 import { DOKUMENTE_QK } from "../../lib/dokument/ablage.js";
-import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { vormonat } from "./lohnEigen.js"; import { istPerson } from "./kette.js"; import { eigeneEinsaetze, eigeneUnterkuenfte, meineId, nurIchAn } from "../maHeute/nurIch1219.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
+import { leseFehlerFuer } from "../../lib/leseFehler.js"; import { vormonat } from "./lohnEigen.js"; import { istPerson } from "./kette.js"; import { eigeneEinsaetze, eigeneUnterkuenfte, meineId, nurIchAn } from "../maHeute/nurIch1219.js"; import { ohneStille } from "../unterkunft/stilleSicht.js";   // I156 (ma:sicht_nur_ich_1219, AUS : rien)
 
 const fehlerText = (e) => String((e && e.message) || e || "Lesefehler");
 /** Lesung d'une requête TanStack : en cours → undefined (pas lue), échec → ok:false, sinon ok:true. */
@@ -240,7 +240,7 @@ export function useZwillingQuellen({ sicht = "ma", ma, daten, konten = undefined
     });
     // ---- Unterkunft (la Belegung du jour, comme l'Einsatztabelle la pose ; la Kaution du contrat, au bureau)
     q.unterkunft = ausQuery(ukQ, (l) => {
-      const t = maUnterkunftAm(nurIch ? eigeneUnterkuenfte(Array.isArray(l) ? l : [], maId, true) : Array.isArray(l) ? l : [], maId || name, heute);
+      const t = maUnterkunftAm(nurIch ? eigeneUnterkuenfte(Array.isArray(l) ? l : [], maId, true) : ohneStille(Array.isArray(l) ? l : []), maId || name, heute);
       const out = { zuweisung: t ? { name: t.unterkunft.name || t.unterkunft.bezeichnung || "", von: t.belegung.von, bis: t.belegung.bis || "" } : null };
       if (buero && t) {
         const v = ukvQ.isSuccess && Array.isArray(ukvQ.data) ? ukvQ.data.find((x) => x && x.unterkunftId === t.unterkunft.id && !x.beendet) : undefined;

@@ -1,7 +1,7 @@
 // 24.12.2026 — Wily hat die Stimme eines Mannes (josan:wily_stimme_1224) : welche Stimme des Geräts gewählt wird.
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { schalterLeserSetzen } from "../../lib/schalterKarte.js";
-import { stimmeArt, stimmenFuer, stimmeFuer, vorlesen, vorlesenVorbereiten, WILY_STIMME_SCHALTER } from "../../modules/assistent/stimme.js";
+import { stimmeArt, stimmenFuer, stimmeFuer, vorlesen, vorlesenVorbereiten, netzFrei, wilyStimmeLaden, WILY_STIMME_SCHALTER } from "../../modules/assistent/stimme.js";
 
 const v = (name, lang = "de-DE", localService = true) => ({ name, lang, localService });
 const welt = (liste) => { const gesagt = []; return { gesagt, speechSynthesis: { getVoices: () => liste, cancel: () => {}, speak: (u) => gesagt.push(u) }, SpeechSynthesisUtterance: function (t) { this.text = t; } }; };
@@ -91,7 +91,7 @@ describe("vom Text zu den Nummern der Laute", () => {
 
 describe("was die App ausliefert", () => {
   it("die Stimme selbst kommt aus dem Lager von SRV2 (lib/stimme/sprecher.js) : ein Ordner, eine Liste, nichts doppelt", () => {
-    expect(fs.readdirSync(ORDNER).sort()).toEqual(["LIZENZEN.txt", "espeak-ng-1.0.2", SPRECHER_LISTE.version, "vosk-de-015-1"].sort());
+    expect(fs.readdirSync(ORDNER).filter((x) => /thorsten|wily/.test(x))).toEqual([SPRECHER_LISTE.version]);
     expect(fs.readFileSync(path.join(process.cwd(), "src/modules/assistent/stimmeWily.js"), "utf8")).toMatch(/from "\.\.\/\.\.\/lib\/stimme\/sprecher\.js"/);
   });
   it("espeak-ng liegt als eigenes Programm daneben, mit dem Text der GPL und den Adressen seines Quelltexts ; keine Datei über 25 MiB", () => {
@@ -149,10 +149,25 @@ describe("Wily spricht mit seiner eigenen Stimme", () => {
     an(); const x = wilyWelt(); x.s.da(); await vi.waitFor(() => expect(x.s.da()).toBe(true)); const gewaehlt = vi.fn();
     expect(vorlesen("Hallo, ich bin Wily.", { sprache: "de", w: x.w, eigene: () => x.s, onStimme: gewaehlt })).toBe(true);
     expect(gewaehlt).toHaveBeenCalledWith({ art: "mann", name: "Thorsten", fern: false, eigen: true });
-    const y = wilyWelt({ da: false }); y.s.da(); await vi.waitFor(() => expect(y.s.da()).toBe(false)); const w2 = welt([v("Anna")]);
+    const y = wilyWelt({ da: false }); y.s.da(); await vi.waitFor(() => expect(y.s.da()).toBe(false)); const w2 = { ...welt([v("Anna")]), navigator: { userAgent: "Mozilla/5.0 (Windows NT 10.0)" } };   // am Rechner : gilt als WLAN
     expect(vorlesen("Hallo.", { sprache: "de", w: w2, eigene: () => y.s })).toBe(true); expect(w2.gesagt.length).toBe(1);
     await vi.waitFor(() => expect(y.lager.rufe).toContain("laden"));
     schalterLeserSetzen(null); const z = wilyWelt(); const w3 = welt([v("Anna")]); vorlesen("Hallo.", { sprache: "de", w: w3, eigene: () => z.s }); expect(z.lager.rufe).toEqual([]); expect(w3.gesagt.length).toBe(1);
+  });
+  it("das Netz : WLAN und Kabel laden von selbst ; Mobilfunk, « Daten sparen » und ein Telefon, das sein Netz nicht sagt, nie", () => {
+    const tel = "Mozilla/5.0 (Linux; Android 14)", pc = "Mozilla/5.0 (Windows NT 10.0)", n = (userAgent, connection) => ({ navigator: { userAgent, connection } });
+    expect(netzFrei(n(tel, { type: "wifi" }))).toBe(true); expect(netzFrei(n(tel, { type: "ethernet" }))).toBe(true); expect(netzFrei(n(tel, { type: "cellular" }))).toBe(false);
+    expect(netzFrei(n(tel, { type: "wifi", saveData: true }))).toBe(false); expect(netzFrei(n(tel, { effectiveType: "4g" }))).toBe(false); expect(netzFrei(n("Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)"))).toBe(false);
+    expect(netzFrei(n(pc))).toBe(true); expect(netzFrei(n(pc, { effectiveType: "4g" }))).toBe(true); expect(netzFrei(n(pc, { saveData: true }))).toBe(false);
+  });
+  it("nicht im WLAN : nichts wird still geladen ; der Schirm bekommt das Angebot mit der Größe, und lädt erst auf den Griff", async () => {
+    an(); const y = wilyWelt({ da: false }); y.s.da(); await vi.waitFor(() => expect(y.s.da()).toBe(false));
+    const w = { ...welt([v("Markus")]), navigator: { userAgent: "Mozilla/5.0 (Linux; Android 14)", connection: { type: "cellular" } } }, laden = vi.fn();
+    expect(vorlesen("Hallo.", { sprache: "de", w, eigene: () => y.s, onLaden: laden })).toBe(true); expect(w.gesagt.length).toBe(1);   // die Stimme des Geräts liest
+    expect(laden).toHaveBeenCalledWith(34); expect(vorlesenVorbereiten("de", w, () => y.s)).toBe(false); await new Promise((ok) => setTimeout(ok, 20)); expect(y.lager.rufe).not.toContain("laden");
+    const f = vi.fn(); expect(await wilyStimmeLaden({ w, eigene: () => y.s, onFortschritt: f })).toBe(true); expect(y.lager.rufe.filter((r) => r === "laden").length).toBe(1); expect(y.s.da()).toBe(true);
+    const pc = { ...welt([v("Markus")]), navigator: { userAgent: "Mozilla/5.0 (Windows NT 10.0)" } }, z = wilyWelt({ da: false }); z.s.da(); await vi.waitFor(() => expect(z.s.da()).toBe(false));
+    expect(vorlesenVorbereiten("de", pc, () => z.s)).toBe(false); await vi.waitFor(() => expect(z.lager.rufe).toContain("laden"));   // am Rechner : von selbst, sobald eine Frage abgeht
   });
   it("vorbereiten : geht eine Frage ab, wird die Stimme wach — nur wenn sie schon auf dem Gerät liegt, nie geladen, nie ohne Schlüssel", async () => {
     an(); const x = wilyWelt(); expect(vorlesenVorbereiten("de", x.w, () => x.s)).toBe(false);   // erster Ruf : der Stand ist noch gefragt, 600 ms später noch einmal

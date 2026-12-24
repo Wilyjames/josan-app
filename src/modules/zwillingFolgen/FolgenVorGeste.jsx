@@ -55,6 +55,7 @@ const CSS = `.zfg{flex:1 1 100%;width:100%;box-sizing:border-box;margin:8px 0;pa
 .zfg-blatt::backdrop{background:rgb(4 12 20 / .5)}
 .zfg-blatt>header{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;margin:0 -16px;padding:12px 8px 8px 16px;border-bottom:1px solid var(--linie-weich);background:var(--flaeche)}
 .zfg-blatt>header .zfg-satz{gap:2px 10px}
+.zfg-blatt>header>.zfg-zu:not(#zfg){flex:none}
 .zfg-zu{flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--tx-body);font-size:var(--fs-xl);line-height:1}
 .zfg-blatt .zfg-auf{margin:0;border:0}
 .zfg-blatt .zfg-auf>.zfg-tun{position:sticky;bottom:calc(-1 * max(12px,env(safe-area-inset-bottom)));margin:8px -16px 0;padding:10px 16px 12px;border-top:1px solid var(--linie-weich);background:var(--flaeche)}`;

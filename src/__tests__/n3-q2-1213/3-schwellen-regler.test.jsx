@@ -97,8 +97,15 @@ describe("③ droits, trop peu, écartées", () => {
     expect(html).not.toContain("schwelle-verwerfen");
     expect(html).toContain("Nur ansehen");
   });
-  it("trop peu de données partout : aucune proposition, la raison dite", async () => {
+  it("deux semaines suffisent (24.12.2026, plus de minimum de 4) : la proposition est là et dit ses deux semaines", async () => {
     const z = ziel({ wochen: [80, 70] });
+    const peu = { ...z, ist: { ...z.ist, schritte: z.ist.schritte.map((x) => ({ ...x, anzahl: 3, spaet: 0 })) } };
+    const { html } = await karte({ ...REGLER, [KEY]: "an" }, { details: [peu] });
+    expect((html.match(/data-vorschlag=/g) || []).length).toBe(1);
+    expect(html).toContain("Die 2 besten von 2 gemessenen Wochen");
+  });
+  it("trop peu de données partout : aucune proposition, la raison dite", async () => {
+    const z = ziel({ wochen: [] });
     const peu = { ...z, ist: { ...z.ist, schritte: z.ist.schritte.map((x) => ({ ...x, anzahl: 3, spaet: 0 })) } };
     const { html } = await karte({ ...REGLER, [KEY]: "an" }, { details: [peu] });
     expect(html).not.toContain("data-vorschlag=");

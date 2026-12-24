@@ -15,8 +15,8 @@ import { mehrleistungGlocke } from "../../projekte/nachtragTerrain.js";
 const NOW = new Date("2026-12-23T09:30:00Z"), W = "21.12-27.12.26", ziel = { weekTag: W, block: 0, tag: 3 };
 const karte = (n) => Object.fromEntries(reich({ created_at: "2026-12-23T04:12:00Z", id: "x", ...n }, { now: NOW }).karte);
 const alle = readdirSync("src", { recursive: true }).map(String).filter((f) => /\.jsx?$/.test(f) && !/__tests__|infoSorten1223|[\\/]demo[\\/]|planspiel1215/.test(f)).map((f) => readFileSync("src/" + f, "utf8")).join("\n");
-
-it("chaque sorte décrite est une vraie sorte de l'app", () => { expect(Object.keys(SORTEN).filter((k) => !alle.includes(`"${k}"`))).toEqual([]); });
+const server = readFileSync("supabase/migrations/20261224009400_wily_abend_schicht_1224.sql", "utf8");   // MA-1 24.12 : la sorte que seul le serveur envoie
+it("chaque sorte décrite est une vraie sorte de l'app", () => { expect(Object.keys(SORTEN).filter((k) => !alle.includes(`"${k}"`) && !server.includes(`'${k}'`))).toEqual([]); });
 it("aucun mot vide, aucun point final, aucune phrase au-delà de la ligne", () => {
   for (const [k, so] of Object.entries(SORTEN)) for (const x of [so, so.ma || {}, ...Object.values(so.an || {}), ...(so.je || []).map((z) => z[1])]) for (const f of ["folge", "tun", "woher"]) if (x[f]) {
     expect(x[f], k).not.toMatch(/^(Problem|Hinweis|prüfen|offen|blockiert|Details|Sonstiges)$/i); expect(x[f], k).not.toMatch(/[.!]$/); expect(x[f].length, k).toBeLessThan(75); }
@@ -51,7 +51,7 @@ it("lot 20 : une sorte à plusieurs sens ne parle que si le titre de la vraie cl
   expect(s("krank_im_urlaub", "Krank", an, "Mara Muster: 2 Tage (01.12. – 02.12.). Ohne AU zählen sie weiter als Urlaub").tun).toBe("AU anfordern"); expect(s("krank_im_urlaub", "Krank", an, "AU liegt vor — die Tage gehen zurück.").tun).toBeUndefined();
 });
 it("lot 20 : chaque mot attendu dans un titre (`je`) est vraiment écrit par la fabrique de cette sorte", () => {
-  const worte = { fuhrpark_lohnabzug: ["Lohnabzug prüfen", "vorgeschlagen`"], kraftstoff_lohnabzug: ["Lohnabzug prüfen", 'vorgeschlagen"'], fz_panne: ['"Panne gemeldet"'], fz_protokoll: ["`Fahrzeug und Schlüssel zurückholen"], lohn_klaerung: ["Ist-Zeit nach Monatsabschluss", "Lohn-Klärung: ", "Entscheidung zurückgenommen"], statistik_entscheidung: ["`Entscheidung nötig"],
+  const worte = { fuhrpark_lohnabzug: [", verlorenes Material: ", "`${ABZUG_ARTEN[ART]}: Abzug vom Lohn vorgeschlagen`", 'const KEY = "state:material", ART = "material_verlust"', "Lohnabzug prüfen", "vorgeschlagen`"], kraftstoff_lohnabzug: ["Lohnabzug prüfen", 'vorgeschlagen"'], fz_panne: ['"Panne gemeldet"'], fz_protokoll: ["`Fahrzeug und Schlüssel zurückholen"], lohn_klaerung: ["Ist-Zeit nach Monatsabschluss", "Lohn-Klärung: ", "Entscheidung zurückgenommen"], statistik_entscheidung: ["`Entscheidung nötig"],
     nichtkonformitaet: ['"Deine Erklärung ist gefragt"', '"Wirksamkeit prüfen"', '"Maßnahme nicht wirksam"'], krank_im_urlaub: ['"Ohne AU '] };
   expect(Object.keys(worte).sort()).toEqual(Object.keys(SORTEN).filter((k) => SORTEN[k].je).sort());
   for (const [typ, ww] of Object.entries(worte)) { expect(ww.length, typ).toBe(SORTEN[typ].je.length); const texte = QUELLEN.map((f) => readFileSync("src/" + f, "utf8")).filter((x) => x.includes(`"${typ}"`)).join("\n"); for (const w of ww) expect(texte, `${typ} · ${w}`).toContain(w); }

@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../../i18n.js";
 import { tagText } from "./modell.js";
+import { DROLE_LABEL } from "../../../../lib/roles.js";
 import { bueroPorten, bueroFehlerText, bueroKonten, bueroBild } from "./echt.js";
 import { v2AuditZwillingAn } from "./schalter.js";
 import { bueroKonto, nichtBueroFehler } from "./bueroTor.js";   // C2-403-C2 : garde client (AUDIT-403-C2)
@@ -24,6 +25,7 @@ async function rpcLesen(name, args) {
   return data;
 }
 
+const profilName = (p) => DROLE_LABEL[p] || p;   // JUMEAU-3 24.12 : le nom du profil comme partout dans l'app, plus son code
 const fristText = (iso) => (iso ? tagText(String(iso).slice(0, 10)) : "ohne Frist");
 
 function BueroListe({ titel, zeilen, anker, mitDurch = false }) {
@@ -32,7 +34,7 @@ function BueroListe({ titel, zeilen, anker, mitDurch = false }) {
       <h3>{tt(titel)} · {zeilen.length}</h3>
       {zeilen.length ? zeilen.map((z) => (
         <div key={z.id} className="v2z-zeile"><span><b>{z.titel}</b> · {tt(fristText(z.frist))}</span>
-          <span className="v2e-leise">{mitDurch && z.durch ? `${tt(z.anProfil)}: ${z.durch.join(", ")}` : z.grund ? tt(z.grund) : z.profile.join(", ")}</span></div>
+          <span className="v2e-leise">{mitDurch && z.durch ? `${tt(profilName(z.anProfil))}: ${z.durch.join(", ")}` : z.grund ? tt(z.grund) : z.profile.map((p) => tt(profilName(p))).join(", ")}</span></div>
       )) : <p className="v2e-leise">{tt("keine")}</p>}
     </div>
   );
@@ -41,7 +43,13 @@ function BueroListe({ titel, zeilen, anker, mitDurch = false }) {
 // Audit §09/§10 · 10.7 (clé concept:v2_audit_zwilling_1218) : l'heure de la lecture et « Erneut lesen » si elle a échoué.
 const uhrBerlin = (d) => new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", hour: "2-digit", minute: "2-digit" }).format(d);
 
-export function BueroEcht({ porten = null }) {
+/** JUMEAU-3 24.12 (concept 11.2) : les autres comptes de la même personne manquent avec elle — dit en une phrase, sous le choix. Pur. */
+export function BueroMit1224({ mit = null }) {
+  if (!mit || !mit.length) return null;
+  return <p className="v2e-leise" data-mit-person-satz="">{tt(mit.length === 1 ? "Dieselbe Person hat noch ein Konto, es fehlt mit" : `Dieselbe Person hat noch ${mit.length} Konten, sie fehlen mit`)}: <b>{mit.map((k) => k.name).join(", ")}</b></p>;
+}
+
+export function BueroEcht({ porten = null, Ansicht = null }) {
   const P = useMemo(() => porten || bueroPorten(rpcLesen), [porten]);
   const [antwort, setAntwort] = useState(null);
   const [weg, setWeg] = useState([]);
@@ -59,6 +67,8 @@ export function BueroEcht({ porten = null }) {
     {!audit && kont ? <div className="v2e-reihe"><button type="button" className="v2e-knopf" data-geste="v2-buero-nochmal" onClick={nochmal}>{tt("Erneut lesen")}</button></div> : null}</div>;
   const konten = bueroKonten(antwort);
   const b = bueroBild(antwort, weg);
+  if (typeof Ansicht === "function") return <Ansicht konten={konten} bild={b} weg={weg} setWeg={setWeg} um={um} erneut={audit || kont ? nochmal : null} profilName={profilName} fristText={fristText}
+    fuss={kont ? <><BueroUnterschied u={paar.alt ? bueroUnterschied(paar.alt, paar.neu, weg) : null} /><Fachleute id="buero" schluessel={zwillingSchluessel()} gelesen={um} objekte={bueroObjekte(antwort)} /></> : null} />;   // zwilling:buero_frage_1224
   return (
     <div className="v2e-karte" data-anker="v2.szenarien.buero">
       <h3>{tt("Wer fehlt im Büro?")}</h3>
@@ -68,9 +78,10 @@ export function BueroEcht({ porten = null }) {
       <div className="v2e-wahl" role="group" aria-label={tt("Wer fehlt")}>
         {konten.map((k) => <button key={k.id} type="button" aria-pressed={weg.includes(k.id)} data-konto={k.id} onClick={() => setWeg(weg.includes(k.id) ? weg.filter((x) => x !== k.id) : [...weg, k.id])}>{k.name}</button>)}
       </div>
+      <BueroMit1224 mit={b.mitPerson} />
       {weg.length ? <>
         <p data-buero-text=""><b>{tt(b.text)}</b></p>
-        {b.ersteFrist ? <p className="v2e-leise" data-erste-frist="">{tt("Erste Frist ohne Empfänger")}: <b>{tt(fristText(b.ersteFrist))}</b></p> : null}
+        {b.ersteFrist ? <p className="v2e-leise" data-erste-frist="">{tt("Erste Frist ohne Empfänger")}: <b>{tt(fristText(b.ersteFrist))}</b></p> : null}{b.risiko && b.risiko.liste === "kapazitaet" ? <p className="v2e-leise" data-risiko-frist="">{tt("Erste Frist in Gefahr")}: <b>{tt(fristText(b.risiko.frist))}</b> · {tt("die Vertretung ist da, ihre Kapazität ist nicht gemessen")}</p> : null}
         <div className="v2z-vier">
           <BueroListe titel="Fällig" zeilen={b.faellig} anker="faellig" />
           <BueroListe titel="Übernommen" zeilen={b.uebernommen} anker="uebernommen" mitDurch />

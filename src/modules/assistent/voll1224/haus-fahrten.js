@@ -4,7 +4,7 @@
 import { urteil, ANTWORT_FEHLT } from "../../../lib/assistent/antwortFehlt.js"; import { spurJetzt } from "../../../lib/antwortSpur.js";
 import { anzeigeTag, berlinTag, berlinTagPlus, dayDate } from "../../../lib/dates.js";
 import { weekEinsaetze } from "../../../lib/woche.js"; import { gleicherName, slug } from "../../../lib/format.js";
-import { txt, klein, nein, RUECKNAHME, stand, orteIm, maVon, sdVon, periodeLesen } from "../handelnBueroHilfe.js";
+import { txt, klein, nein, RUECKNAHME, stand, maVon, sdVon, periodeLesen, orteImSatz } from "../handelnBueroHilfe.js";
 import { kurz, spanne, profil, leuteIm, fremdesWort } from "./haus-hilfe.js";
 
 export const FG_TUER = Object.freeze({ PLANEN: "fahrtenPlanen", ANPASSEN: "fahrtenAnpassen" });
@@ -71,7 +71,7 @@ function ohneAuto(l) {
   return [...m.values()];
 }
 /** Les jours, chantiers et personnes dits. */
-function rahmen(o) { const orte = orteIm(o.welt).filter((x) => klein(o.satz).includes(klein(x))); return { orte, ...leuteIm(o.satz, o, orte), wann: periodeLesen(o.satz, o.jetzt) }; }
+function rahmen(o) { const orte = orteImSatz(o.satz, o.welt); return { orte, ...leuteIm(o.satz, o, orte), wann: periodeLesen(o.satz, o.jetzt) }; }
 const wochenVon = (o) => { const w = ((o.welt || {}).data || {}).weeks; return Array.isArray(w) ? w : null; };
 async function zieleIm(o, orte, ab, bis) {
   const { baustellenMitBedarf } = await import("../../fahrgemeinschaft/logic.js"); const weeks = wochenVon(o); const da = tageDer(weeks); const l = [];
@@ -174,6 +174,17 @@ export const FG_GESTEN = Object.freeze([
   { id: "fg_pruefen", titel: "Fahrten dem Plan anpassen", ...FG, re: /^(?:bitte\s+)?(?:(?:prüf|kontrollier|korrigier|aktualisier|pass|gleich)\S*|bring)\s+.*\b(?:fahrten|fahrt|fahrgemeinschaft(?:en)?|autos)\b/iu, passt: (s) => KEINE_FRAGE(s) && !/\b(?:tank|beleg|kraftstoff|rechnung|kosten|unterkunft)/iu.test(s), lesen: pruefenLesen },
 ]);
 export const FG_LESEN = Object.freeze({ fahrtWelt });
+/**
+ * Ce que la porte `fahrtenPlanen` attend pour proposer (jamais confirmer) les trajets d'un chantier : le même calcul, la même marque.
+ * Pour « Ein Ziel, drei Pläne » (zielPlan1224/fahrten.js). Sans `weeks` : le plan est relu au serveur. `betten` : des séjours pas encore écrits.
+ * → null : pas lu ; sinon { ziele, autos, ohne: [phrases] }
+ */
+export async function vorschlaegeFuer({ weekTag, baustelle, tage, weeks = null, stamm = null, betten = null }) {
+  const plan = weeks ? { weeks, stamm: stamm || {} } : await planFrisch([weekTag]).catch(() => null); const W0 = await fahrtWelt(); if (!plan || !W0) return null;
+  const W = betten ? { ...W0, haeuser: W0.haeuser.map((u) => { const l = betten.filter((b) => u && b.unterkunftId === u.id); return l.length ? { ...u, belegungen: [...(u.belegungen || []), ...l.flatMap((b) => b.leute.map((p) => ({ maId: p.maId, name: p.name, von: b.zeit.von, bis: b.zeit.bis })))] } : u; }) } : W0;
+  const alle = await rechnen({ ...plan, W, ziele: tage.map((tag) => ({ tag, weekTag, baustelle })) }); const mit = alle.filter((x) => x.r.vorschlaege.length);
+  return { ziele: mit.map((x) => ({ tag: x.tag, weekTag, baustelle: x.baustelle, marke: marke(x), ids: x.r.vorschlaege.map(idVon) })), autos: mit.reduce((n, x) => n + x.r.vorschlaege.length, 0), ohne: ohneAuto(alle) };
+}
 
 export function fgTueren() {
   const fg = () => import("../../fahrgemeinschaft/repository.js"); const wochen = (l) => [...new Set(l.map((z) => z.weekTag))]; const NOCHMAL = "Es wird nichts geschrieben: bitte noch einmal fragen.";

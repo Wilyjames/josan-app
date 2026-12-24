@@ -15,7 +15,7 @@ import { DROLE_LABEL } from "../../../lib/roles.js";
 import { gliedText } from "../etape4/profilRegelkreis.js";
 import { REGEL_ANKER } from "../anker.js"; import { lesbarAn } from "../../../lib/hotfixLesbar1215.js"; import { lageSichtErlaubt } from "../../smart/lageTuer.js";   // C2-ROLLEN16 (23.12) : ouvrir seulement un écran du menu
 import { verteilungStand, katalogProfileFuerRegel, katalogGibt } from "../stand.js";
-import { profilZieleVoll } from "./ziele.js";
+import { profilZieleVoll } from "./ziele.js"; import { ohneZahlWort } from "../messung/ziele.js";
 import { ketteVoll, sollJeGliederVoll, anteileAusHistorie, profilSollAusGesamt } from "./kette.js"; import { ordnungGrund } from "./ordnungRegel1220.js";   // ordnungGrund : lot 9 n°105 (concept:v2_ordnung_regel_1220, AUS : jamais appelé)
 import { schalterAn as schalterAnOrdnung } from "../../../lib/schalterKarte.js";
 const rotDatumOrdnung = () => { try { return schalterAnOrdnung("fix:v2_rot_datum_1220") === true; } catch { return false; } };   // lot 9 : le rouge seulement avec une date (concept 6.5)
@@ -102,7 +102,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
     onGehZu({ view: a.aktion.view, anker: a.aktion.anker || null, ...(a.fall ? { fall: a.fall } : {}) });
   } : undefined);
   const gesten = (x) => (x.gesten && x.gesten.length ? <MessungGesten gesten={x.gesten} onNeu={onMessungNeu} onGehZu={onGehZu} /> : null);   // MESURE : seulement sous la clé (x.gesten n'existe pas AUS)
-  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} gesten={gesten} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : "", Array.isArray(x.hebel) ? (x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.")) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
+  if (premiumUeberallAn()) return <ProfilZieleVollPremium drole={drole} r={r} geh={geh} gesten={gesten} meta={(x) => [x.schwelle ? `${tt("Frist")}: ${schwelleText(x.schwelle)}${x.schwelle.quelle === "leitung" ? ` (${tt("von der Leitung")})` : ""}` : "", x.imTakt ? `${x.imTakt} ${tt("im Takt")}` : "", x.unbekannt ? `${x.unbekannt} ${tt("ohne Datum")}` : "", x.grund ? tt(x.grund) : "", Array.isArray(x.hebel) ? (x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Dieses Ziel wird nur gemessen, hier gibt es keine Handlung dazu.")) : ""].filter(Boolean).join(" · ")} />;   // Z1 D1 : zwilling:premium_ueberall_1213 — AUS : la suite, d'hier
   return (
     <div className="tb-modul zpv" data-design="ja" data-anker="zwilling.regelkreis" data-voll="" data-profil={drole}>
       <style>{CSS}</style>
@@ -120,7 +120,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
           </div>
           <div className="zpv-last" data-anker="zwilling.regelkreis.last">
             {!r.gelesen ? <><strong>—</strong><span>{tt("noch nicht gemessen")}</span></>
-              : r.stunden == null && !offen ? (chiffres1216An() && r.ziele.some((x) => x.stand === "nicht_gemessen") ? <><strong>—</strong><span>{tt("nicht gemessen")}</span></> : <><strong>{h(0)}</strong><span>{tt("nichts überfällig")}</span></>)   /* FIX-CHIFFRES 16.12 G5 (hotfix:chiffres_1216) ; AUS : comme hier */
+              : r.stunden == null && !offen ? (chiffres1216An() && ohneZahlWort(r.ziele) ? <><strong>—</strong><span>{tt(ohneZahlWort(r.ziele))}</span></> : <><strong>{h(0)}</strong><span>{tt("nichts überfällig")}</span></>)   /* FIX-CHIFFRES 16.12 G5 (hotfix:chiffres_1216) ; AUS : comme hier */
               : r.stunden != null ? <><strong data-ton={r.stunden > 0 ? "gefahr" : undefined}>{r.stundenArt === "geschaetzt" ? "≈ " : ""}{h(r.stunden)}</strong><span>{tt("überfällig an deinem Glied")}{r.stundenArt === "plan" ? ` · ${tt("aus dem Plan")}` : r.stundenArt === "geschaetzt" ? ` · ${tt("geschätzt")}` : ""}</span></>
                 : <><strong>{offen}</strong><span>{tt(offen === 1 ? "Ziel mit Abweichung" : "Ziele mit Abweichung")}</span></>}
           </div>
@@ -144,7 +144,7 @@ export function ProfilZieleVollAnsicht({ drole, r, onGehZu = null, porten = null
                       {x.vorbehalt && x.stand !== "nicht_messbar" ? `${x.schwelle || x.imTakt || x.grund ? " · " : ""}${tt(x.vorbehalt)}` : ""}
                     </small>
                   ) : null}
-                  {Array.isArray(x.hebel) ? <small data-hebel={x.hebel.length ? "" : "fehlt"}>{x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Kein Hebel im Katalog — dieses Ziel wird nicht geregelt.")}</small> : null}{/* Q1 #22 : AUS → rien */}
+                  {Array.isArray(x.hebel) ? <small data-hebel={x.hebel.length ? "" : "fehlt"}>{x.hebel.length ? `${tt("Hebel")}: ${x.hebel.slice(0, 2).map((t) => tt(t.text)).join(" · ")}` : tt("Dieses Ziel wird nur gemessen, hier gibt es keine Handlung dazu.")}</small> : null}{/* Q1 #22 : AUS → rien */}
                   {gesten(x)}
                 </li>
               ))}

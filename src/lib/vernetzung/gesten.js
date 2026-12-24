@@ -31,8 +31,8 @@ export function gesteRegistrieren(g) {
   const deckel = Number.isInteger(g.deckel) && g.deckel >= 0 && g.deckel <= 4 ? g.deckel : null;
   const f = Object.freeze({ id: txt(g.id), ablauf: txt(g.ablauf) || null, schritt: txt(g.schritt) || null, text: txt(g.text),
     entwurf: g.entwurf, ausfuehren: g.ausfuehren || null, rueckgaengig: g.rueckgaengig || null, einspruchStunden: h,
-    deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null,
-    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(typeof g.worauf === "function" ? { worauf: g.worauf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}) });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
+    deckel, deckelGrund: deckel != null ? txt(g.deckelGrund) || null : null, deckelFuer: g.deckelFuer || null, ...(g.deckelFuer && txt(g.deckelFuerGrund) ? { deckelFuerGrund: txt(g.deckelFuerGrund) } : {}),
+    ...(typeof g.darf === "function" ? { darf: g.darf } : {}), ...(typeof g.vorJa === "function" ? { vorJa: g.vorJa } : {}), ...(typeof g.worauf === "function" ? { worauf: g.worauf } : {}), ...(g.reservieren === true ? { reservieren: true } : {}), ...(g.wiederholbar === true ? { wiederholbar: true } : {}), ...(g.vierAugen === true ? { vierAugen: true } : {}), ...(typeof g.sammelSchluessel === "function" && typeof g.sammelAusfuehren === "function" ? { sammelSchluessel: g.sammelSchluessel, sammelAusfuehren: g.sammelAusfuehren } : {}) /* sammeln.js : mehrere Aufträge, ein Geste */ });   // P3 (23.12) : le droit de la session ; jamais sans réservation ; rejouable sans second effet (ausfuehren.js)
   registre.set(f.id, f);
   return f;
 }
@@ -53,10 +53,10 @@ export function gesteDeckel(g, ctx = undefined) {
   }
   return d;
 }
-/** La phrase du plafond d'un geste (allemand), ou "". */
-export function gesteGrenzeText(g) {
+/** La phrase du plafond d'un geste (allemand), ou "". Avec `ctx` (le brouillon d'un ordre) : aussi celle de `deckelFuerGrund`, quand ce fait-là plafonne plus bas. */
+export function gesteGrenzeText(g, ctx = undefined) {
   if (g && g.deckel != null && g.deckelGrund) return `${g.deckelGrund}: höchstens Stufe ${g.deckel}`;
-  const d = gesteDeckel(g);
+  const d = gesteDeckel(g); if (ctx !== undefined && g && g.deckelFuerGrund && gesteDeckel(g, ctx) < d) return `${g.deckelFuerGrund}: höchstens Stufe ${gesteDeckel(g, ctx)}`;   // 24.12. : la raison d'un plafond qui dépend du fait (`deckelFuer`), pour CE fait
   return d === 2 ? GESTE_TEXT.ohneAusfuehrer : d === 3 ? GESTE_TEXT.ohneRueckweg : "";
 }
 let hebung = null;

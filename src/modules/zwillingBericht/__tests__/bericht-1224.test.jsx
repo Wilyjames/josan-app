@@ -6,6 +6,7 @@ import { spurenVon, amTag } from "../../planspiel1215/host/plan1222/ville-autopi
 import { tagIso } from "../../planspiel1215/host/plan1222/motor/_form.js";
 import { berichtVon, berichtSatz, berichtSicht } from "../bericht.js";
 import { berichtLesen } from "../lesen.js";
+import { NICHT_GESCHRIEBEN } from "../../zwillingNacht/ersatzTun.js";
 import { autopilotBerichtAn, autopilotBerichtSetzen, AUTOPILOT_BERICHT_SCHALTER } from "../schalter.js";
 import BerichtZeile, { BerichtBild } from "../BerichtZeile.jsx";
 
@@ -88,5 +89,20 @@ describe("T5 · la clé et l'écran", () => {
     expect(auf).toContain('data-geste="autopilot-bericht-steuerung"'); expect(auf).not.toMatch(/GEHEIM/);
     expect(renderToStaticMarkup(<BerichtBild sicht={sicht} auf onAuf={() => {}} />)).not.toContain("autopilot-bericht-steuerung");
   });
+  it("sans l'écran Zwilling-Steuerung dans son menu : ni bouton, ni phrase qui y renvoie", () => {
+    const auf = renderToStaticMarkup(<BerichtBild sicht={berichtSicht(b())} auf onAuf={() => {}} onSteuerung={null} />);
+    expect(auf).not.toContain("Zur Steuerung"); expect(auf).not.toContain("in der Zwilling-Steuerung");
+  });
   it("rien lu : rien à l'écran", () => { expect(renderToStaticMarkup(<BerichtBild sicht={null} />)).toBe(""); });
+});
+
+describe("T5 lot 6 · un ordre non écrit dit pourquoi, par une phrase fixe seulement", () => {
+  const A = (id, ergebnis) => ({ id, geste: "pl.app.ersatzKette.ersatzSchichtUebernehmen", ablauf: "D1.app.ersatzKette", schritt: "app.ersatzSchichtUebernehmen", stufe: 4, status: "fehler", erstellt_am: new Date(vor(60)).toISOString(), ausgefuehrt_am: new Date(vor(5)).toISOString(), ergebnis });
+  it("la phrase fixe est répétée ; un autre texte ne l'est jamais", () => {
+    const q = { ...probe(), auftraege: [A("n1", { fehler: "ausfuehren", text: NICHT_GESCHRIEBEN.veraltet }), A("n2", { fehler: "ausfuehren", text: "Person eins ist krank, 120 Euro" })] };
+    const x = berichtVon(q, { jetzt: JETZT }), z = (id) => x.fehler.find((f) => f.id === `auftrag:${id}`);
+    expect(z("n1").ergebnis).toBe(NICHT_GESCHRIEBEN.veraltet);
+    expect(z("n2").ergebnis).not.toMatch(/Person|Euro/); expect(z("n2").ergebnis).toBeTruthy();
+    expect(JSON.stringify(berichtSicht(x))).not.toMatch(/Person eins|120 Euro/);
+  });
 });

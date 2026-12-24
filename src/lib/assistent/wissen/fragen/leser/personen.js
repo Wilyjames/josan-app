@@ -79,10 +79,18 @@ export const PERSONEN = {
   "pers-f2": {
     titel: "Nicht planbar", quelle: "Verwaltung (Pflicht-Nachweise je Funktion)", braucht: ["verwaltung", "stammdaten"],
     leser(x) {
-      const { liste: l, offen } = sperren(x);
-      if (!l.length) return satz(offen ? "Ob alle planbar sind, kann ich nicht sagen." : "Alle aktiven Mitarbeiter sind planbar.", [], { ziel: DOK, ...OFFEN(offen) });
-      return satz(`${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
-        l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...OFFEN(offen) });
+      // Z0 24.12 : « Wer ist nächsten Monat nicht planbar? » gab den Stand von heute unter « Januar 2027 ». Ein genannter Zeitraum in der Zukunft : der Stand an seinem letzten Tag, was bis dahin abläuft zählt mit.
+      const z = x.f.zeit && x.f.zeit.genannt ? zeitraum(x.f, "monat") : null, spaeter = z && z.bis > x.heute ? z : null;
+      const { liste: l, offen } = spaeter ? gesperrte(x.q.verwaltung, aktive(x), new Date(`${spaeter.bis}T12:00:00`), x.sd.einstellungen || null) : sperren(x), vor = spaeter ? `${spaeter.wort}: ` : "", dann = spaeter ? { grenze: `Gerechnet für den ${datum(spaeter.bis)}: Nachweise, die bis dahin ablaufen, zählen mit.${offen ? ` ${nachweiseOffenText()}.` : ""}` } : OFFEN(offen);
+      if (/^dokumente personal\b/.test(txt(x.f.text))) {   // Recht 6 (Chef 24.12., 18:44) : « Welche Dokumente fehlen? » der Verwaltung ; ein Gesundheits-Nachweis heißt hier nur « Pflichtnachweis », ohne Datum
+        const wen = x.f.person || "", eine = wen ? l.filter((p) => gleicherName(p.name, wen)) : l;
+        if (wen) return satz(eine.length ? `${wen}: Es fehlt ein Pflicht-Nachweis oder er ist abgelaufen.` : offen ? `Ob bei ${wen} ein Pflicht-Nachweis fehlt, kann ich nicht sagen.` : `Bei ${wen} fehlt kein Pflicht-Nachweis.`, eine.flatMap((p) => gruendeFuer("", x.q.verwaltung, p.gruende)).map((text) => ({ text, ziel: DOK })), { ziel: DOK, grenze: [offen ? `${nachweiseOffenText()}.` : "", "Lohn und Gesundheit nenne ich hier nicht."].filter(Boolean).join(" ") });
+        const z = l.map((p) => ({ text: `${p.name}: ${gruendeFuer("", x.q.verwaltung, p.gruende).join(", ")}`, ziel: DOK })), grenze = [offen ? `${nachweiseOffenText()}.` : "", "Gezählt sind die Pflicht-Nachweise je Funktion. Lohn und Gesundheit nenne ich hier nicht."].filter(Boolean).join(" ");
+        return satz(l.length ? `Beim Personal fehlt bei ${zahlWort(l.length, "Person", "Personen")} ein Pflicht-Nachweis oder er ist abgelaufen.` : offen ? "Ob beim Personal ein Pflicht-Nachweis fehlt, kann ich nicht sagen." : "Beim Personal fehlt kein Pflicht-Nachweis.", z, { ziel: DOK, grenze });
+      }
+      if (!l.length) return satz(offen ? `${vor}Ob alle planbar sind, kann ich nicht sagen.` : `${vor}Alle aktiven Mitarbeiter sind planbar.`, [], { ziel: DOK, ...dann });
+      return satz(`${vor}${zahlWort(l.length, "Person ist", "Personen sind")} nicht oder nur teilweise planbar.`,
+        l.map((p) => ({ text: `${p.name}${nurAls(p)}: ${gruende(x, p.gruende).join(", ")}`, ziel: DOK })), { ziel: DOK, ...dann });
     },
   },
   "pers-f3": {
@@ -211,6 +219,10 @@ export const PERSONEN = {
       if (!Array.isArray(x.q.verwaltung.schulungen)) return leerImFeld("Es ist noch keine Schulung eingetragen.", SCHULUNG);
       const alle = schulungenAngereichert(x.q.verwaltung.schulungen.filter(lebt), x.leute, x.jetzt).filter((s) => !x.f.person || (s.maName && istPerson(x, s.maName, s.mitarbeiterId)));
       const ende = (s) => txt(s.bis || s.bisDatum || s.von || s.datum).slice(0, 10);
+      if (x.f.zeit.genannt) {   // « Welche Schulungen sind im Januar? » : was den genannten Zeitraum berührt
+        const z = zeitraum(x.f), anf = (s) => txt(s.von || s.datum || s.bis || s.bisDatum).slice(0, 10), l = alle.filter((s) => anf(s) && anf(s) <= z.bis && ende(s) >= z.von).sort((a, b) => anf(a).localeCompare(anf(b)));
+        return satz(l.length ? `${z.wort}: ${zahlWort(l.length, "Schulung ist", "Schulungen sind")} eingetragen.` : `${z.wort}: Keine Schulung ist eingetragen.`, l.map((s) => ({ text: `${txt(s.thema)}, ${s.mitarbeiterId ? s.maName : "alle"}: ${anf(s) === ende(s) ? datum(anf(s)) : `${datum(anf(s))} bis ${datum(ende(s))}`}`, ziel: SCHULUNG })), { ziel: SCHULUNG });
+      }
       const laufend = alle.filter((s) => ende(s) >= x.heute).sort((a, b) => ende(a).localeCompare(ende(b)));
       const gueltig = alle.filter((s) => s.ablaufAm && ende(s) < x.heute).sort((a, b) => txt(a.ablaufAm).localeCompare(txt(b.ablaufAm)));
       const wer = (s) => (s.mitarbeiterId ? s.maName : "alle");

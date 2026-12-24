@@ -10,7 +10,7 @@ import { STUFE } from "../../lib/assistent/auftraege.js"; import { mitQuelle } f
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { anzeigeTag, berlinTag, dayDate, isoDay } from "../../lib/dates.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
-import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, orteIm, periodeLesen, nachrichten, stand } from "./handelnBueroHilfe.js";
+import { txt, klein, rufNeu, homonym, nein, RUECKNAHME, sdVon, maVon, periodeLesen, nachrichten, stand, orteImSatz } from "./handelnBueroHilfe.js";
 
 export const MEHR_TUER = Object.freeze({ DOKUMENT: "dokumentAnfordern", ABLEHNEN: "aufgabeAblehnen", TERMIN: "werkstattTermin", ABWEICHUNG: "abweichungErfassen" });
 export const MEHR_ZURUECK = Object.freeze({ dokumentAnfordern: "dokumentAnfordernZurueck", aufgabeAblehnen: "aufgabeAblehnenZurueck", werkstattTermin: "werkstattTerminWeg" });
@@ -27,13 +27,22 @@ const kurz = (l, n = 5) => (l.length > n ? `${l.slice(0, n).join(" · ")} · und
 function typIm(satz, typen) {
   const s = ` ${klein(satz).replace(/[^\p{L}\d]+/gu, " ")} `; const n = (t) => ` ${klein(t.name).replace(/[^\p{L}\d]+/gu, " ").trim()} `; const da = typen.filter((t) => t && txt(t.name));
   const ganz = da.filter((t) => s.includes(n(t))).sort((a, b) => b.name.length - a.name.length)[0]; if (ganz) return ganz;
-  const l = da.filter((t) => n(t).trim().split(" ").some((w) => w.length >= 5 && s.includes(` ${w} `) && da.filter((x) => n(x).includes(` ${w} `)).length === 1)); return l.length === 1 ? l[0] : null;
+  const l = da.filter((t) => n(t).trim().split(" ").some((w) => w.length >= 5 && s.includes(` ${w} `) && da.filter((x) => n(x).includes(` ${w} `)).length === 1)); if (l.length === 1) return l[0];
+  // Z0 24.12 : « Cleos Ausweis » : le mot court qui finit le nom d'UN seul type (« Ausweis » → « Personalausweis ») ; deux types possibles : rien n'est deviné.
+  const kurz = typenMitEnde(satz, typen); return kurz.length === 1 ? kurz[0] : null;
+}
+/** Les types dont le nom finit par un mot de la phrase (« Ausweis » → Personalausweis, Dienstausweis). Plusieurs : Wily demande lequel. */
+function typenMitEnde(satz, typen) {
+  const worte = klein(satz).replace(/[^\p{L}\d]+/gu, " ").trim().split(" ").filter((w) => w.length >= 6), da = (typen || []).filter((t) => t && txt(t.name));
+  return [...new Set(worte.flatMap((w) => da.filter((t) => klein(t.name).replace(/[^\p{L}\d]+/gu, " ").trim().split(" ").some((x) => x !== w && x.endsWith(w)))))];
 }
 async function dokumentLesen(o) {
   const v = wissen(o, "r_verwaltung"); if (!v || !Array.isArray(v.maDokumente) || !Array.isArray(v.dokumentTypen)) return { halt: "Die Dokumente sind nicht gelesen. Es wird nichts gesendet." };
   const { laeuftAbListe } = await import("../verwaltung/logic.js"); const p = person(o); if (p.halt) return p;
   const ab = laeuftAbListe(v.maDokumente, v.dokumentTypen, maVon(o.welt), o.jetzt).filter((d) => !d.maFehlt && d.kategorie !== "medizinisch" && (!p.person || txt(d.mitarbeiterId) === p.person.maId));
   const lage = (d) => `${d.typName}, ${d.status === "abgelaufen" ? "abgelaufen seit" : "läuft ab am"} ${anzeigeTag(d.ablaufAm)}`; const typ = typIm(o.satz, v.dokumentTypen);
+  const viele = typ ? [] : typenMitEnde(o.satz, v.dokumentTypen); if (p.person && viele.length > 1) return { halt: `Welches Dokument von ${p.person.name}? ${viele.map((t) => t.name).join(", ")}. Sag zum Beispiel: Fordere den ${viele[0].name} von ${p.person.name} an`, zeilen: [["An", p.person.name]] };
+  const wort = typ || viele.length ? null : /\b(\p{L}*(?:ausweis|bescheinigung|zeugnis))(?:e|es|en|se|ses)?\b/iu.exec(o.satz); if (p.person && wort) return { halt: `„${wort[1]}“ steht nicht bei den Dokumenten. Welches meinst du? Sag zum Beispiel: Fordere ${v.dokumentTypen[0] ? v.dokumentTypen[0].name : "den Personalausweis"} von ${p.person.name} an`, zeilen: [["An", p.person.name], ["Dokumente", kurz(v.dokumentTypen.filter((t) => t && !t.deletedAt && t.kategorie !== "medizinisch").map((t) => t.name))]] };
   if (!p.person || (!typ && ab.length !== 1)) return { halt: "Wily braucht eine Person und ein Dokument. Zum Beispiel: Fordere den Personalausweis von Max Muster an", zeilen: ab.length ? [["Abgelaufen oder bald fällig", kurz(ab.map((d) => `${txt(d.maName)}: ${lage(d)}`))]] : [] };
   const t = typ || v.dokumentTypen.find((x) => x.id === ab[0].typId); const hat = v.maDokumente.filter((d) => d && !d.deletedAt && txt(d.mitarbeiterId) === p.person.maId && d.typId === t.id); const eins = ab.find((d) => d.typId === t.id);
   const zeilen = [["An", p.person.name], ["Dokument", t.name], ["Stand", eins ? lage(eins).slice(t.name.length + 2) : hat.length ? "liegt vor und ist gültig" : "fehlt"]];
@@ -87,7 +96,7 @@ async function protokollLesen(o) {
 
 // ---- 5. un écart sur un chantier -----------------------------------------------------
 async function abweichungLesen(o) {
-  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const orte = orteIm(o.welt).filter((x) => klein(kopf).includes(klein(x))); const ort = orte[0] || null;
+  const i = o.satz.search(/:\s/u); const kopf = i > 0 ? o.satz.slice(0, i) : o.satz; const text = i > 0 ? txt(o.satz.slice(i + 1)) : ""; const orte = orteImSatz(kopf, o.welt); const ort = orte[0] || null;
   if (!ort || !text) return { halt: "Wily braucht die Baustelle und was passiert ist. Zum Beispiel: Erfass eine Abweichung zu Hanau: Absperrung fehlte am Zugang", zeilen: ort ? [["Baustelle", ort]] : [] };
   const titel = text.length > 90 ? `${text.slice(0, 87).replace(/\s+\S*$/u, "")} …` : text;
   return { zeilen: [["Baustelle", ort], ["Abweichung", text]], offen: ["Einmal erfasst, bleibt sie im Register und wird dort geschlossen: das lässt sich nicht zurücknehmen."],
@@ -108,20 +117,6 @@ async function tankLesen(o) {
   return { zeilen: [["Offen", String(l.length)], ["Älteste von", name(a) || "ohne Namen"], ["Eingereicht am", a.createdAt ? anzeigeTag(berlinTag(new Date(a.createdAt))) : "nicht eingetragen"], ...(s.baustelle ? [["Fahrt zu", [txt(s.baustelle), s.datum ? anzeigeTag(txt(s.datum).slice(0, 10)) : ""].filter(Boolean).join(", ")]] : []), ["Vorschlag", a.betragVorschlag == null ? "ohne Betrag" : euro(a.betragVorschlag)], ...(grund ? [["Dein Grund", grund]] : [])],
     schritt: oeffnen("fuel", "Die Tankanfragen öffnen; entscheiden tust du dort") };
 }
-async function urlaubLesen(o) {
-  const roh = await o.lesen.antraege(); if (!Array.isArray(roh)) return { halt: "Die Anträge sind nicht gelesen." }; const p = person(o); if (p.halt) return p;
-  const [{ antragWartetAufEntscheidung }, { antragInKraft }] = await Promise.all([import("../antraege/logic.js"), import("../zeitbefund/adapter.js")]);
-  const l = roh.filter((a) => a && a.typ === "urlaub" && !a.deletedAt && antragWartetAufEntscheidung(a.status) && a.von && (!p.person || klein(a.name) === klein(p.person.name))).sort((a, b) => txt(a.von).localeCompare(txt(b.von)));
-  if (!l.length) return { halt: "Kein Urlaubsantrag wartet auf eine Entscheidung." }; const a = l[0]; const v = { von: txt(a.von).slice(0, 10), bis: txt(a.bis || a.von).slice(0, 10) };
-  // Qui manque en même temps : le nombre et les noms, jamais le motif d'une absence.
-  const auch = [...new Set(roh.filter((x) => x && !x.deletedAt && antragInKraft(x) && ["urlaub", "krank", "abwesend"].includes(x.typ) && klein(x.name) !== klein(a.name) && txt(x.von).slice(0, 10) <= v.bis && txt(x.bis || x.von).slice(0, 10) >= v.von).map((x) => txt(x.name)))];
-  return { zeilen: [["Offen", String(l.length)], ["Nächster von", txt(a.name)], ["Zeitraum", spanne(v)], schichtZeile(schichten(o, a.name, v.von, v.bis)), ["Gleichzeitig abwesend", auch.length ? kurz(auch) : "niemand"]], schritt: oeffnen("urlaubverw", "Die Urlaubsanträge öffnen; genehmigen tust du dort") };
-}
-async function krankLesen(o) {
-  const p = person(o); if (p.halt) return p; const v = periodeLesen(o.satz, o.jetzt); const zeilen = [...(p.person ? [["Person", p.person.name]] : []), ...(v ? [["Zeitraum", spanne(v)]] : [])];
-  if (!p.person || !v) return { halt: "Wily braucht die Person und den Zeitraum. Zum Beispiel: Trag eine Krankmeldung für Max Muster ein, von heute bis Freitag", zeilen };
-  return { zeilen: [...zeilen, schichtZeile(schichten(o, p.person.name, v.von, v.bis))], schritt: oeffnen("abwesenheiten", "Die Abwesenheiten öffnen; eintragen tust du dort") };
-}
 
 const ZEIGEN = STUFE.ZEIGEN;
 export const GESTEN_MEHR = Object.freeze([
@@ -129,13 +124,11 @@ export const GESTEN_MEHR = Object.freeze([
   { id: "tank_entscheiden", titel: "Tankanfrage entscheiden", auftrag: "aufgabe-zuweisen", ansichten: ["fuel"], recht: ["kraftstoff"], re: TANK_ENTSCHEIDEN, passt: tankEntscheiden, lesen: tankEntscheidenLesen },
   { id: "protokoll", titel: "Protokoll anfordern", auftrag: "erinnern", ansichten: ["fzprotokoll"], recht: ["fuhrpark"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b.*protokoll/iu, lesen: protokollLesen },
   { id: "dokument", titel: "Dokument anfordern", auftrag: "erinnern", ansichten: ["dokumente"], recht: ["verwaltung"], alle: true, re: /^(?:bitte\s+)?(?:fordere|mahne)\b/iu,
-    passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && typIm(s, v.dokumentTypen))); }, lesen: dokumentLesen },
+    passt: (s, welt) => { const v = welt && welt.wissen && welt.wissen.r_verwaltung; return !/\balle[nrs]?\b|\bleistungsnachweis|\blns?\b|\bunterschrift/iu.test(s) && (/\b(?:dokumente?s?|unterlagen?|nachweise?|\p{L}*ausweis(?:e|es)?|\p{L}*bescheinigung(?:en)?|\p{L}*zeugnis(?:se|ses)?)\b/iu.test(s) || !!(v && Array.isArray(v.dokumentTypen) && (typIm(s, v.dokumentTypen) || typenMitEnde(s, v.dokumentTypen).length))); }, lesen: mitQuelle("r_verwaltung", dokumentLesen) },   // Z0 24.12 : « Cleos Ausweis » ; ordre du Chef 16:19 : la source pas encore chargée se lit ici
   { id: "ablehnen", titel: "Aufgabe ablehnen", auftrag: "aufgabe-zuweisen", ansichten: ["todos"], re: /^(?:bitte\s+)?lehn\S*\s+(?:die\s+|eine\s+)?aufgabe\b/iu, lesen: ablehnenLesen },
   { id: "termin", titel: "Werkstatt-Termin anlegen", auftrag: "fahrzeug-zuweisen", ansichten: ["fzwartung"], recht: ["fuhrpark"], re: /^(?:bitte\s+)?(?:leg|trag|mach|plan|bring)\S*\b.*(?:werkstatt|wartung|inspektion|\btüv)/iu, lesen: terminLesen },
   { id: "abweichung", titel: "Abweichung erfassen", auftrag: "aufgabe-zuweisen", ansichten: ["abweichungen"], recht: ["nichtkonformitaet_melden"], re: /^(?:bitte\s+)?(?:erfass|meld|trag|leg)\S*\b.*\babweichung/iu, lesen: abweichungLesen },
-  { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\btankanfrage/iu, lesen: mitQuelle("r_kraftstoff", tankLesen) },
-  { id: "urlaub", titel: "Urlaub vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["urlaubverw"], recht: ["antraege", "verwaltung"], re: /^(?:bitte\s+)?bereite\b.*\burlaub/iu, lesen: urlaubLesen },
-  { id: "krank", titel: "Krankmeldung vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["abwesenheiten"], recht: ["abwesenheit", "antraege"], re: /^(?:bitte\s+)?(?:trag|erfass)\S*\b.*\bkrankmeldung/iu, lesen: krankLesen },
+  { id: "tank", titel: "Tankanfrage vorbereiten", stufe: ZEIGEN, auftrag: "oeffnen", ansichten: ["fuel"], recht: ["kraftstoff"], re: /^(?:bitte\s+)?bereite\b.*\b(?:tank)?anfrage/iu, passt: (s, welt, k) => /tankanfrage/iu.test(s) || (!!k && k.drole === "kraftstoff" && /\bentscheidung\b/iu.test(s)), lesen: mitQuelle("r_kraftstoff", tankLesen) },
   { id: "nichterhalten", titel: "Meldung zum Material erledigen", auftrag: "aufgabe-zuweisen", ansichten: ["material"], recht: ["material"], re: /^(?:bitte\s+)?bearbeite\b.*\bmeldung\b.*\bmaterial/iu, lesen: nichtErhalten },
 ]);
 export const LESEN_MEHR = Object.freeze({

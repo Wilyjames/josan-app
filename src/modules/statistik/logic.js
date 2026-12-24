@@ -29,7 +29,7 @@
 import { clean } from "../../lib/format.js"; import { istKleineGruppe } from "./lohnSichtbarkeit.js";   // QCM LOS-R1 C7
 // 05.09.2026 · DÉCISION 4 — le numéro de la ligne de Grundlohn vient du moteur
 // d'argent, jamais d'un littéral recopié ici (SINGLE_SOURCE).
-import { LOHNART_GRUNDLOHN, geldLinie, lohnSchalterAn, RENTABILITAET_WIE_PAIE } from "../../lib/lohn.js";   // D14 ⑩ : clé lohn:rentabilitaet_wie_paie (AUS = Rentabilität d'avant)
+import { lohnAufCentAn, linienInCent, aufteilen } from "./lohnAufCent1224.js"; import { LOHNART_GRUNDLOHN, geldLinie, lohnSchalterAn, RENTABILITAET_WIE_PAIE } from "../../lib/lohn.js";   // D14 ⑩ : clé lohn:rentabilitaet_wie_paie (AUS = Rentabilität d'avant)
 // BEFUND LNS-005 : le numéro du VMA vient de la table des Lohnarten de la
 // maison — cette porte le LIT, elle ne le décide pas (n°292).
 import { VMA_LOHNART } from "../../lib/lohnarten.js";
@@ -754,11 +754,12 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
   //  même une fois par mois, jamais par Schicht — la règle ne dépend pas de la
   //  bonne volonté de l'appelant.
   // ------------------------------------------------------------
+  const jePerson = lohnAufCentAn() && lohnSchalterAn(RENTABILITAET_WIE_PAIE) ? new Map() : null; let person = "";   // statistik:lohn_auf_cent_1224
   const lohnLinie = (row, monat, lohnart, eur, tag = "") => {
     const v = +eur;
     if (!Number.isFinite(v) || !v) return;
     const k = `${monat}|${lohnart}`;
-    row._lohnLinien.set(k, (row._lohnLinien.get(k) || 0) + v);
+    row._lohnLinien.set(k, (row._lohnLinien.get(k) || 0) + v); if (jePerson) { const m = jePerson.get(k) || new Map(); jePerson.set(k, m); m.set(person, (m.get(person) || 0) + v); }
     // R3.4 S1 : le JOUR de chaque euro de la ligne, pour la série mensuelle.
     if (!row._lohnTage) row._lohnTage = new Map();
     if (!row._lohnTage.has(k)) row._lohnTage.set(k, new Map());
@@ -776,7 +777,7 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     if (!row.anr && e.anr) row.anr = e.anr;
     const lohnMonat = lohnMonatVon(e.date);
     const eTag = tagIsoVon(e.date);
-    const teile = lohnTeile && lohnTeile[e.id];
+    const teile = lohnTeile && lohnTeile[e.id]; person = String(e.maId || clean(e.name).toLowerCase() || e.id);
     if (teile) {
       lohnLinie(row, lohnMonat, LOHNART_GRUNDLOHN, teile.grund, eTag);
       for (const z of (teile.zu || [])) lohnLinie(row, lohnMonat, z.lohnart || LOHNART_GRUNDLOHN, z.eur, eTag);
@@ -810,16 +811,17 @@ export function baustellenBasis({ einsaetze = [], lohnBy = {}, fuelBy = {}, erlo
     }
   }
   // Décision 4 : l'arrondi tombe ICI, une fois par ligne (mois, Lohnart).
+  const inCent = jePerson ? linienInCent([...bs.values()], jePerson) : null;
   for (const row of bs.values()) {
     row.tage = row._tage.size;
     let lohnCt = 0;
-    const wiePaie = lohnSchalterAn(RENTABILITAET_WIE_PAIE); for (const eur of row._lohnLinien.values()) lohnCt += ct(wiePaie ? geldLinie(eur) : eur);   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
-    row.lohnCt = lohnCt;   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? ct(geldLinie(v)) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
+    const wiePaie = lohnSchalterAn(RENTABILITAET_WIE_PAIE); if (inCent) for (const c of inCent.get(row).values()) lohnCt += c; else for (const eur of row._lohnLinien.values()) lohnCt += ct(wiePaie ? geldLinie(eur) : eur);   // audit-1111 ⑩ (terrain ba-07 F8) : l'arrondi de la PAIE (geldLinie, lib/lohn.js) — 213,525 → 213,53 comme le Brutto, jamais 213,52
+    row.lohnCt = lohnCt;   if (wiePaie) row.lohnVmaCt = [...row._lohnLinien.entries()].reduce((a, [k, v]) => a + (row._vmaLa && row._vmaLa.has(k.split("|")[1]) ? (inCent ? inCent.get(row).get(k) || 0 : ct(geldLinie(v))) : 0), 0);   // audit-1111 ⑩ : la part VMA de `lohnCt`
     // R3.4 S1 : chaque ligne (mois, Lohnart) se rend à ses jours au centime —
     // la somme des jours vaut `ct(ligne)`, donc Σ jours = `lohnCt`.
-    for (const jt of (row._lohnTage || new Map()).values()) {
+    for (const [k, jt] of row._lohnTage || new Map()) {
       const tage = [...jt.keys()];
-      groessteResteCt(tage.map((t) => jt.get(t))).forEach((c, i) => tagBuchen(row, tage[i], c));
+      (inCent ? aufteilen(tage.map((t) => jt.get(t)), inCent.get(row).get(k) || 0) : groessteResteCt(tage.map((t) => jt.get(t)))).forEach((c, i) => tagBuchen(row, tage[i], c));
     }
   }
   // BEFUND LNS-001 : et l'Erlös se répartit AU CENTIME, une seule fois.
@@ -1068,10 +1070,10 @@ export const KFZ_KATEGORIEN = ["steuern", "leasing", "kfz", "fuhrpark"];
  *  Unfall, Wartung et l'art « reparatur » du ledger en « frei · Kfz-Reparatur ». C'est une
  *  dépense du PARC : le poste Kfz la porte, comme avant F1-4 (le Wortlaut F1-4 ne parle que
  *  de la famille, jamais de vider la colonne Kfz). */
-export const KFZ_FREI = "Kfz-Reparatur";
+export const KFZ_FREI = "Kfz-Reparatur", KFZ_BUSSGELD = "Bußgeld";   // 24.12.2026 : das Bußgeld bleibt beim Posten Kfz, unter seinem Namen
 export function defizitPosten(kategorie, kategorieFrei = null) {
   const k = clean(kategorie);
-  if (k === "frei" && clean(kategorieFrei) === KFZ_FREI) return "kfz";
+  if (k === "frei" && [KFZ_FREI, KFZ_BUSSGELD].includes(clean(kategorieFrei))) return "kfz";
   if (k === "material") return "material";
   if (k === "kraftstoff") return "kraftstoff";
   if (k === "unterkunft") return "unterkunft";
@@ -1144,7 +1146,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
     // BRUT. Les pourcentages n'existent JAMAIS sans lui (repository, écran et
     // `ausVerwaltung` écrivent les deux champs ensemble) ; « aufteilen » réglé au
     // niveau d'une CATÉGORIE n'a donc aucun pourcentage à appliquer.
-    if (kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {
+    if (!(eff.status === "manuell" && eff.baustelle) && kp.verteilungsregel === "aufteilen" && Array.isArray(kp.aufteilung) && kp.aufteilung.some((a) => clean(a && a.baustelle))) {   // 24.12.2026 : eine Baustelle, die das Controlling von Hand gewählt hat, geht vor der Aufteilung
       const teile = kp.aufteilung.filter((a) => clean(a && a.baustelle));
       // 02.09.2026, agents — « Une ventilation à 0 % verse la totalité au dernier
       // chantier, en silence » (étalon n°274) : `|| 100` remplaçait un total NUL
@@ -1258,7 +1260,7 @@ export function verteileKostenPositionen({ bs, kostenPositionen = [], decisions 
 /** A6 (23.12.2026) : die Quelle in Worten, nie der Schlüssel aus dem Code (« [material_ausgabe] »). */
 export const KOSTEN_QUELLE_WORT = { material_ausgabe: "Material-Ausgabe", material_defekt: "Material-Defekt", material_miete: "Mietmaterial", material_verlust: "Material-Verlust", material_verlust_nachtraeglich: "Material-Verlust, später festgestellt", material_repariert: "Material repariert",
   kraftstoff_anfrage: "Kraftstoff-Anfrage", kraftstoff_belegdifferenz: "Belegdifferenz Kraftstoff", kraftstoff_postfach: "Kraftstoff-Postfach", kraftstoff_rueckzahlung: "Kraftstoff-Rückzahlung",
-  fuhrpark_ereignis: "Fuhrpark-Ereignis", fuhrpark_kosten: "Fuhrpark-Kosten", fuhrpark_versicherung: "Kfz-Versicherung", unterkunft: "Unterkunft", schulung: "Schulung" };
+  material_lohnabzug: "Material, vom Lohn einbehalten", fuhrpark_ereignis: "Fuhrpark-Ereignis", fuhrpark_kosten: "Fuhrpark-Kosten", fuhrpark_versicherung: "Kfz-Versicherung", unterkunft: "Unterkunft", unterkunft_kaution: "Kaution einbehalten", schulung: "Schulung", finanzen_ausgabe: "Finanzen, Ausgaben" };
 export const kostenQuelleWort = (q) => { const k = clean(q); return KOSTEN_QUELLE_WORT[k] || (/^[a-z]+(?:_[a-z]+)*$/.test(k) ? k.split("_").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("-") : k); };   // S2 : une quelle inconnue se lit aussi en mots
 export function kostenPositionLabel(kp) {
   if (!kp) return "—";
@@ -1790,7 +1792,7 @@ const CSV_LOHN_SEAUE = new Set(["mindest", "kategorien", "buero", "azk"]);   // 
 const CSV_SEAU_WORT = {
   kategorien: "Bezahlte Abwesenheiten (ohne Baustelle)", mindest: "Mindestlohn-Aufstockung (ohne Baustelle)",
   buero: "Büro-Lohn (ohne Baustelle)", gemeinkosten: "Gemeinkosten / Leerstand (ohne Baustelle)",
-  offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Abbau bezahlt (abgeschlossene Monate, Grundlohn, ohne Baustelle)",
+  offen: "Nicht zugeordnet / ohne aktive Baustelle", azk: "AZK-Geld (abgeschlossene Monate, Grundlohn, ohne Baustelle)",
 };
 /** R3.3 — les seaux « ohne Baustelle » comme LIGNES d'export, aux colonnes de
  *  la Rentabilität : la Summe les contient, les lignes doivent les porter

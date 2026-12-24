@@ -64,7 +64,8 @@ export function personenImSatz(satz, mitarbeiter) {
     }
   }
   for (const w of new Set(rest.trim().split(" ").filter((x) => x.length >= 3))) {
-    const wer = liste.filter((m) => worte(m.name).includes(w));
+    let wer = liste.filter((m) => worte(m.name).includes(w));
+    if (!wer.length && w.length >= 4 && w.endsWith("s")) wer = liste.filter((m) => worte(m.name).includes(w.slice(0, -1)));   // Z0 24.12 : le génitif, « Cleos Ausweis », « Brunos Betrag »
     if (wer.length === 1) dazu(wer[0]); else if (wer.length > 1) mehrdeutig.push(gross(w));
   }
   return { personen: aus, mehrdeutig: [...new Set(mehrdeutig)] };
@@ -193,7 +194,7 @@ async function lesenUndBauen(befehl, { welt = null, kontext = null, tueren = nul
   if (g.art === GRUPPE.TAUSCH) {
     // Un profil qui n'écrit pas dans le plan l'apprend avant le « Ja » (avant : le « Ja » s'offrait, puis « Der Server hat nicht geantwortet »).
     const darfPlan = !(kontext && kontext.drole) || (() => { try { return darfSchreiben("plan", kontext.drole, kontext.schreibRechte || undefined); } catch { return false; } })();
-    if (!darfPlan) return { ...befehl, blockiert: true, entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] };
+    if (!darfPlan) { const { weitergeben, PLAN_GESTE } = await import("./voll1224/werMacht.js"), satz = txt((befehl.lesart && befehl.lesart.roh) || g.satz), antwort = satz ? weitergeben(PLAN_GESTE, { satz, kontext, jetzt }) : null; return { ...befehl, blockiert: true, ...(antwort ? { antwort } : {}), entwurf: befehl.entwurf, pruefungen: [{ art: "tausch", stand: "verweigert", text: "Das gehört nicht zu deinem Bereich: dein Profil schreibt nicht in den Plan." }] }; }
     return (await import("./handelnTausch.js")).tauschLesen(befehl, { welt });
   }
   const autonomie = (befehl.pruefungen || []).filter((p) => p && p.art === "autonomie");

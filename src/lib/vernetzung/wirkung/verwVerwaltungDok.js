@@ -19,6 +19,8 @@
 // ============================================================
 import { verwaltungRepository as vw } from "../../../modules/verwaltung/repository.js";
 import { warnStufe, dokumentFehler, dokumentPruefung, istMedizinisch } from "../../../modules/verwaltung/logic.js";
+import { schonAngefordert } from "../../../modules/verwaltung/anforderungSammeln.js";
+import { serverTyp } from "../../../modules/verwaltung/medizinUrteil.js";
 import { ficheAktiv } from "../../../modules/stammdaten/ficheLuecken.js";
 import { notificationsRepository } from "../../../modules/notifications/repository.js";
 import { verlaufAkteur } from "../../akteurKarte.js";
@@ -33,6 +35,10 @@ function pruefen(r) { if (r && r.refus) throw new Error(r.refus.code || "refus")
 const lesen = (cache) => einmal(cache, "verwaltung", () => vw.uebersicht());
 const lebend = (x) => x && !x.deletedAt && !x.geloescht;
 export const TYP_PURGE_TAGE = 90;
+// 24.12. : « sans document » n'est pas « inutilisé ». Un type qui porte une règle pour une fonction (Voraussetzung, « sperrt auch, wenn es fehlt », Hinweis) sert
+// justement quand le papier manque ; et les pièces d'un type médical (ou sans catégorie) ne sont pas dans la lecture : on ne peut pas dire qu'il n'en a pas.
+const REGELN = ["voraussetzungFuerFunktionen", "fehltSperrtFuerFunktionen", "hinweisFuerFunktionen"];
+export const typOhneRegel = (t) => !!t && !t.pflicht && !serverTyp(t) && !REGELN.some((k) => liste(t[k]).length > 0);
 const tagMinus = (tag, n) => { const d = new Date(`${tag}T12:00:00Z`); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
 
 const A = (x) => `D4.verwaltung.${x}`;
@@ -75,7 +81,10 @@ const TYP_PURGE_REGISTER = { id: "vw.dokumentRegister.dokumentTypEndgueltigLoesc
 
 const ANFORDERN = { id: "vw.nachweisAblauf.dokumentAnfordern", ablauf: A("nachweisAblauf"), schritt: "verwaltung.dokumentAnfordern", text: "Ablaufendes Dokument beim Mitarbeiter anfordern",
   entwurf: (c) => ({ ma: c.ma, typ: c.typ, dok: c.dok, stufe: c.stufe }),
-  ausfuehren: async (e) => { pruefen(await vw.dokumentAnfordern({ mitarbeiterId: e.ma, typId: e.typ, dokumentId: e.dok, notiz: "" })); return { ma: e.ma, typ: e.typ }; } };
+  ausfuehren: async (e) => { pruefen(await vw.dokumentAnfordern({ mitarbeiterId: e.ma, typId: e.typ, dokumentId: e.dok, notiz: "" })); return { ma: e.ma, typ: e.typ }; },
+  // une seule cloche par personne et par passage, avec la liste (24.12., COORD2 : jusqu'à 8 pour une personne)
+  sammelSchluessel: (e) => txt(e.ma) || null,
+  sammelAusfuehren: async (l) => (await vw.dokumenteAnfordern({ mitarbeiterId: l[0].ma, stuecke: l.map((e) => ({ typId: e.typ, dokumentId: e.dok })) })).map((r, i) => (r instanceof Error ? r : { ma: l[i].ma, typ: l[i].typ })) };
 const PRUEFEN = { id: "vw.nachweisAblauf.dokumentPruefen", ablauf: A("nachweisAblauf"), schritt: "verwaltung.dokumentPruefen", text: "Neues Dokument ohne Auffälligkeit als geprüft markieren",
   entwurf: (c) => ({ dok: c.dok }),
   ausfuehren: async (e) => { pruefen(await vw.dokumentPruefen({ id: e.dok, status: "geprueft", akteur: null, notiz: "Ohne Auffälligkeit (Vorschlag des Zwillings)" })); return { dok: e.dok }; } };
@@ -157,7 +166,7 @@ export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([
     const typen = new Map(liste(S.dokumentTypen).filter(lebend).map((t) => [t.id, t]));
     const m = await einmal(cache, "vw:angefordert", () => notificationsRepository.meldungenVomTyp(["dokument_angefordert"]));
     if (!Array.isArray(m)) return [];
-    const offen = new Set(m.map((x) => txt(x && x.id)));
+    const offen = schonAngefordert(m);
     const docs = liste(S.maDokumente).filter((d) => lebend(d) && txt(d.id) && aktiv.has(txt(d.mitarbeiterId)) && typen.has(d.typId));
     const neueste = new Map();
     for (const d of docs) { const k = `${d.mitarbeiterId}|${d.typId}`; const a = neueste.get(k); if (!a || txt(d.ablaufAm) > txt(a.ablaufAm)) neueste.set(k, d); }
@@ -165,7 +174,7 @@ export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([
     for (const d of neueste.values()) {
       const t = typen.get(d.typId);
       const s = warnStufe(d.ablaufAm, t.warnungTage, jetzt);
-      if (s == null || offen.has(`dokument-angefordert:${d.mitarbeiterId}:${d.typId}`)) continue;
+      if (s == null || offen.has(`${d.mitarbeiterId}:${d.typId}`)) continue;
       out.push({ schluessel: `vw.dokumentAnfordern:${d.id}:${s}`, ctx: { ma: txt(d.mitarbeiterId), typ: txt(d.typId), dok: txt(d.id), stufe: String(s) } });
     }
     return out;
@@ -192,14 +201,14 @@ export const VERW_VERWALTUNG_DOK_AUSLOESER = Object.freeze([
   { id: "vw.dokumentTypen.dokumentTypLoeschen", geste: "vw.dokumentTypen.dokumentTypLoeschen", async finden(cache) {
     const S = await lesen(cache); if (!S) return [];
     const benutzt = new Set(liste(S.maDokumente).filter(lebend).map((d) => d.typId));
-    return liste(S.dokumentTypen).filter((t) => lebend(t) && txt(t.id) && !t.pflicht && !benutzt.has(t.id))
+    return liste(S.dokumentTypen).filter((t) => lebend(t) && txt(t.id) && typOhneRegel(t) && !benutzt.has(t.id))
       .map((t) => ({ schluessel: `vw.dokumentTypLoeschen:${t.id}`, ctx: { typ: txt(t.id) } }));
   } },
   { id: "vw.dokumentTypen.dokumentTypEndgueltigLoeschen", geste: "vw.dokumentTypen.dokumentTypEndgueltigLoeschen", async finden(cache, jetzt = new Date()) {
     const S = await lesen(cache); if (!S) return [];
     const grenze = tagMinus(berlinTag(jetzt), TYP_PURGE_TAGE);
     const benutzt = new Set(liste(S.maDokumente).map((d) => d && d.typId));
-    return liste(S.dokumentTypenPapierkorb).filter((t) => t && txt(t.id) && txt(t.deletedAt) && berlinTag(t.deletedAt) < grenze && !benutzt.has(t.id))
+    return liste(S.dokumentTypenPapierkorb).filter((t) => t && txt(t.id) && !serverTyp(t) && txt(t.deletedAt) && berlinTag(t.deletedAt) < grenze && !benutzt.has(t.id))
       .map((t) => ({ schluessel: `vw.dokumentTypEndgueltigLoeschen:${t.id}`, ctx: { typ: txt(t.id), seit: berlinTag(t.deletedAt) } }));
   } },
 ]);

@@ -304,7 +304,7 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
       return wurzel(
         <>
           {hinweise}
-          <FokusRuhe anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} titel={tt(ruheTitel(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}
+          <FokusRuhe anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} titel={tt(ruheTitel(ohneFunktion ? "Heute keine Funktion" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}
             satz={tt(ruheSatz(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam), nurTitelAnzahl))} zusatz={quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null} />
           {neben}{vertretungLeer}
         </>,
@@ -314,9 +314,9 @@ export default function MeinZwillingFokus({ daten = null, fehlerKnoten = null, h
     return wurzel(
       <>
         {hinweise}
-        <section className="tb-mzf-ruhe" data-anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} aria-label={tt(ruheTitel(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}>
+        <section className="tb-mzf-ruhe" data-anker={ohneFunktion ? "mein-zwilling.leer" : "mein-zwilling.ruhe"} aria-label={tt(ruheTitel(ohneFunktion ? "Heute keine Funktion" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}>
           <span className="tb-mzf-ruhe-ikon"><StartIcon name="kreishaken" groesse={30} /></span>
-          <div><h3>{tt(ruheTitel(ohneFunktion ? "Heute nichts für dich" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}</h3><p>{tt(ruheSatz(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam), nurTitelAnzahl))}</p>
+          <div><h3>{tt(ruheTitel(ohneFunktion ? "Heute keine Funktion" : mzRuheTitel(MZF_RUHE_TITEL, gemeinsam), nurTitelAnzahl))}</h3><p>{tt(ruheSatz(ohneFunktion ? leerText : mzRuheSatz(MZF_RUHE_SATZ, gemeinsam), nurTitelAnzahl))}</p>
             {quittiert ? <p className="tb-mzf-meta">{quittiert} {tt("Auftrag/Aufträge übernommen")}</p> : null}</div>
         </section>
         {neben}{vertretungLeer}

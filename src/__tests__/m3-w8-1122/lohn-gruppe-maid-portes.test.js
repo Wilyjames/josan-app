@@ -152,7 +152,7 @@ describe("⑤ monde SANS homonyme : AUS = AN, à l'octet", () => {
   });
 });
 // Relevée sur la base m8/pile-2130-t2a-1122 @ b325e7ead2 (AUS), AVANT le correctif.
-const EMPREINTE_BASE = { karte: "b9e856b8a52acd2b894b0d4f03d3b114", res: "e4a7ba313296621b867a88652dd7b623", azk: "6835b4c5ed9238689450d1ba67f5dc62", aus: "bcbe1af03bcaf06064f65a68af94f1c3", photo: "2db8397180471ff3b0ad8ba4ecfa0197" };
+const EMPREINTE_BASE = { karte: "b9e856b8a52acd2b894b0d4f03d3b114", res: "e4a7ba313296621b867a88652dd7b623", azk: "6835b4c5ed9238689450d1ba67f5dc62", aus: "bcbe1af03bcaf06064f65a68af94f1c3", photo: "40ed4ac866b5024bebcf4f4b5101f730" };   // 24.12.2026 (Z4, ec896fa09c8) : la photo garde aussi le VMA de chaque personne (champ `vma` en plus) ; catégories, paie, AZK et Ausgleich inchangés, à l octet
 
 // ⑥ lnAbgleichVergleich (affichage « vorher/nachher », scripts/daten/cmp-paie-nov.mjs) : une ligne par FICHE.
 import { lnAbgleichVergleich } from "../../modules/lohn/lnAbgleichVergleich.js";

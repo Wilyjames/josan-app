@@ -34,7 +34,9 @@ const ECHT = Object.freeze({
     const { conceptPlanHolen, conceptPlanCache } = await import("../conceptReste/laden.js");
     const c = conceptPlanCache();
     const d = c && Array.isArray(c.weeks) ? c : await conceptPlanHolen(heute);
-    return d && Array.isArray(d.weeks) ? d.weeks : null;
+    if (!d || !Array.isArray(d.weeks)) return null;
+    // S5 24.12 : krank ou en congé accordé = pas « bestätigt », comme dans la Lage (397,5 ici, 375 là-bas pour la même semaine) ; lecture tombée : la semaine telle quelle
+    try { const [m, { sGet }] = await Promise.all([import("../../abwesenheit/ketteAbwesend1224.js"), import("../../../lib/storage.js")]); return m.wochenMitAbwesenden(d.weeks, await m.abwesendeLesen(sGet)); } catch { return d.weeks; }
   },
   async netz() {
     const [{ ablaufRepository, ablaufGesten }, { tagesberichtRepository, istFehler }] = await Promise.all([import("../../tagesbericht/ablaufRepository.js"), import("../../tagesbericht/repository.js")]);

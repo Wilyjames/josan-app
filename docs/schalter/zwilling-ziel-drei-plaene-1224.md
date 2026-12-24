@@ -26,9 +26,25 @@ Lot 3 : un « Ja », un « Rückgängig » (`uebernehmen.js`). « Plan B überne
 
 Lot 4 : Wily (`wily.js`). « Baustelle X, 12 Leute, KW 2 » dit ou écrit à Wily : la même fonction `dreiPlaene` répond par trois phrases (A, B, C) et trois réponses à toucher « Nimm Plan A/B/C ». « Nimm Plan B » montre la carte de ce qui sera écrit ; le « Ja » de Wily passe par la même porte que la page (`zielPlanUebernehmen`), son « Rückgängig » par la même porte de retour. Trois lignes ajoutées dans `assistent/voll1224/haus.js` et `lib/assistent/widerruf1224/haus.js`. Les moteurs ne sont chargés qu'à la demande.
 
+Lot 6 (T6) : la trace du « Ja » au Verlauf porte aussi `geplant` (par jour, les identifiants posés, aucun nom), pour le prévu → réel de `zwilling:ein_gedaechtnis_1224`.
+
+La semaine du but se charge toute seule (`wocheLaden.js`) : si elle n'est pas en mémoire, la page la relit elle-même par la porte du plan (lecture seule), sans bouton. Semaine jamais créée : dit (« … noch nicht angelegt »), rien n'est inventé ; lecture tombée : dit, avec « Noch einmal ».
+
+Anfahrt (`anfahrt.js`) : chaque plan porte la route de ses personnes jusqu'au chantier (« 351 km in der Woche · weiteste 90 km · 2 ohne Strecke »), avec la lecture de distance du Wochenplan (`planenSmart/planung/saetze.js#entfernung` sur `state:distanzmatrix`), remise par l'hôte : aucun second calcul. L'adresse du chantier vient du but (« Ziel ändern ») ou d'un Kasten qui porte déjà ce chantier. Route pas calculée, adresse absente, matrice pas lue : dit, jamais zéro.
+
+Matériel dans le même « Ja » (décision COORD 24.12, b) : si le chantier a déjà tourné, ce qu'il a porté alors (par article, la quantité la plus fréquente par jour, jamais un destinataire) est écrit dans le Kasten lui-même (`mat`), par la même écriture ; le même « Rückgängig » enlève tout. L'empreinte du Kasten porte le matériel : modifié entre-temps, le retour refuse au lieu d'effacer en silence. Chantier neuf : rien n'est inventé.
+
+Lit réservé en silence (décision COORD 24.12, c) : `unterkunftBelegen` accepte `still` ; le séjour est écrit et compté, aucune cloche ne part, et les écrans de la personne ne le montrent pas encore (`unterkunft/stilleBetten.js`). « Plan senden » l'annonce à qui vient de recevoir son plan (clé allumée ; éteinte : rien n'est lu). Repris avant l'envoi : la personne n'en sait rien. Si l'annonce est refusée, l'écran nomme les personnes. Avant d'éteindre la clé, envoyer les plans déjà pris : sinon leurs lits restent muets. Preuve : `unterkunft/__tests__/stille-betten-1224.test.js`.
+
+Les lits dans le même « Ja » (`betten.js`) : qui a besoin d'un lit vient de la règle de la maison Unterkunft (`ukBedarf`) ; la maison proche avec de la place vient de `haeuserInDerNaehe` ; une maison « loin ou inconnue » n'est jamais prise. La carte montre les maisons avant le oui. Un refus reprend tout en ordre inverse et l'écran nomme le pas (« Unterkunft: … »). « Rückgängig » rend les lits puis le Kasten ; si le Kasten a changé, rien ne bouge. Le même chemin sert la page et Wily. L'adresse du chantier, si elle est connue, entre dans le Kasten. Preuve : `zielPlan1224/__tests__/betten-1224.test.js`.
+
+Les trajets dans le même « Ja » (`fahrten.js`) : seulement des Vorschläge, par la porte existante `fahrtenPlanen` (`fest: false`), calculés après les lits. Aucune personne n'est prévenue ; le bureau Fahrgemeinschaft les voit et les confirme. Un refus reprend trajets, lits et Kasten, et l'écran dit « Fahrten: … ». Ordre du « Ja » : Kasten et matériel, lits, trajets ; « Rückgängig » dans l'ordre inverse. Preuve : `zielPlan1224/__tests__/fahrten-1224.test.js` (vraies portes).
+
+Différence des plans : chaque plan dit en une ligne ce qui le distingue (personne, véhicule, euros selon le droit, sinon route), par `src/lib/planUnterschied1224.js`, la même fonction que « Der beste Plan » de la ville.
+
 ## Ce qui ne change pas
 
-Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). La Anfahrt n'est pas encore comptée (dit dans `grenzen`).
+Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
 
 ## Essais
 

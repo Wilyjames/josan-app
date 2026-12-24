@@ -17,6 +17,7 @@ export const quellen = () => ({
   maAntraege: [{ id: "u1", typ: "urlaub", status: "genehmigt", von: "2026-12-28", bis: "2026-12-30", erstellt: "2026-12-01T08:00:00Z" }, { id: "k1", typ: "krank", status: "eingereicht", von: "2026-12-14", bis: "2026-12-15", erstellt: "2026-12-14T05:00:00Z" }],
   maSchulungen: [{ id: "s1", thema: "Unterweisung Gleis", ort: "Büro", von: "2027-01-11", bis: "2027-01-12" }, { id: "s2", thema: "Erste Hilfe", ort: "", von: "2026-05-04", bis: "" }],
   maLn: { "KW50|0|0": { st: "geprueft" }, "KW50|0|1": { st: "abgelehnt" }, "KW51|0|0": { st: "hochgeladen" } },
+  maPsaSoll: { psa: null },
   maBelege: [
     { id: "t1", datum: "2026-12-14", ort: "Bahnhof Muster", besonderheit: false, fehlt: true, moeglich: true },
     { id: "t2", datum: "2026-12-17", ort: "Gleis Beispiel", besonderheit: false, fehlt: false, moeglich: true },

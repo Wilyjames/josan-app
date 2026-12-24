@@ -47,9 +47,9 @@ export const BLOCK_TITEL = Object.freeze({
   auffaellig: "Auffällige Werte",
   schritte: "Schritte",
   beispiele: "Beispiele",   // JOSAN VOLL (Z1, 13.12.2026) : « Was kannst du? »
-  was_jetzt: "Was jetzt?", zwilling_faelle: "Das kommt zuerst", zwilling_fall: "Der Fall", zwilling_wege: "Mögliche Wege", zwilling_ersatz: "Wer in Frage kommt, wie im Planungsassistenten", zwilling_schichten: "Diese Schichten werden offen", zwilling_offen: "Der offene Fall im Digitalen Zwilling", zwilling_entschieden: "Entschieden", zwilling_liegt: "Was jetzt bei dir liegt", zwilling_sieht: "Was im Betrieb offen ist", zwilling_thema: "In deiner Lage",   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223)
+  was_jetzt: "Was jetzt?", zwilling_faelle: "Das kommt zuerst", zwilling_fall: "Der Fall", zwilling_wege: "Mögliche Wege", zwilling_ersatz: "Wer in Frage kommt, wie im Planungsassistenten", zwilling_schichten_schon: "Schon offen, trifft es auch", zwilling_schichten: "Diese Schichten werden offen", zwilling_offen: "Der offene Fall im Digitalen Zwilling", zwilling_entschieden: "Entschieden", zwilling_liegt: "Was jetzt bei dir liegt", zwilling_sieht: "Was im Betrieb offen ist", zwilling_thema: "In deiner Lage", zwilling_warum: "Warum das hier steht",   // EIN KOPF (S7-EINS, josan:zwilling_eins_1223)
   bester_plan_funktion: "Funktion fehlt", bester_plan_klaeren: "Noch zu klären",   // part P (24.12.) : le meilleur plan de la semaine, dit par Josan (einsatzsteuerung/besterPlan/josan.js)
-  fakten: "Fakten",
+  fakten: "Fakten", leicht: "",   // MA-1 24.12 (leicht1224.js) : ohne Überschrift
 });
 
 /** Combien de cartes ou de noms un bloc montre avant de se déplier. */
@@ -83,7 +83,7 @@ export function gliedern(f) {
     const id = txt(s.block) || "fakten";
     let b = nachId.get(id);
     if (!b) {
-      b = { id, titel: BLOCK_TITEL[id] || BLOCK_TITEL.fakten, zahl: 0, karten: [], liste: [], saetze: [], quellen: [] };
+      b = { id, titel: BLOCK_TITEL[id] ?? BLOCK_TITEL.fakten, zahl: 0, karten: [], liste: [], saetze: [], quellen: [] };
       nachId.set(id, b); bloecke.push(b);
     }
     if (s.karte) { b.karten.push(s.karte); if (id !== "was_jetzt") b.zahl += 1; }

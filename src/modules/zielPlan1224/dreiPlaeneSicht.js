@@ -2,6 +2,7 @@
 //  ZIEL → PLAN · zielPlan1224/dreiPlaeneSicht.js (ZWILLING-SMART-4, 24.12.2026) — la feuille et les petites lectures de la page
 //  « Ein Ziel, drei Pläne » (DreiPlaene1224.jsx). PUR. Tailles en rem (1px pour les traits seulement).
 // ============================================================
+import { planUnterschiede } from "../../lib/planUnterschied1224.js";
 const txt = (v) => (v == null ? "" : String(v)).trim();
 
 export const ZP_CSS = ".zp .zp-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .75rem}.zp .zp-kopf h3{margin:0}"
@@ -14,7 +15,7 @@ export const ZP_CSS = ".zp .zp-kopf{display:flex;flex-wrap:wrap;align-items:base
   + ".zp .zp-plan[data-gewaehlt] .zp-buchstabe{background:var(--akzent-tx);color:var(--flaeche)}"
   + ".zp .zp-titel{display:flex;flex-direction:column;min-width:0}.zp .zp-titel b{font-size:var(--fs-md);line-height:1.25}.zp .zp-titel small{font-size:var(--fs-xs);color:var(--tx-muted);line-height:1.35;overflow-wrap:anywhere}"
   + ".zp .zp-zahl{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);font-variant-numeric:tabular-nums}.zp .zp-zahl b{display:block;font-size:var(--fs-xl,1.5rem);line-height:1.15;font-weight:750;color:var(--tinte);letter-spacing:-.01em}"
-  + ".zp .zp-zeilen{display:grid;gap:0;margin:0}.zp .zp-zeilen>div{display:flex;justify-content:space-between;gap:.75rem;padding:.4375rem 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm)}"
+  + ".zp .zp-anders{margin:0;font-size:var(--fs-sm);line-height:1.4;overflow-wrap:anywhere}.zp .zp-zeilen{display:grid;gap:0;margin:0}.zp .zp-zeilen>div{display:flex;justify-content:space-between;gap:.75rem;padding:.4375rem 0;border-top:1px solid var(--linie-weich);font-size:var(--fs-sm)}"
   + ".zp .zp-zeilen dt{color:var(--tx-muted);flex:none}.zp .zp-zeilen dd{margin:0;text-align:right;min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}"
   + ".zp .zp-zeilen dd[data-zustand=zu_bestaetigen]{color:var(--st-warn)}.zp .zp-zeilen dd[data-zustand=nicht_moeglich]{color:var(--st-gefahr)}.zp .zp-zeilen dd[data-zustand=bereit]{color:var(--st-ok)}"
   + ".zp .zp-plan details{border-top:1px solid var(--linie-weich);padding-top:0}.zp .zp-plan summary{font-size:var(--fs-sm);font-weight:600}"
@@ -31,6 +32,7 @@ export const ZP_CSS = ".zp .zp-kopf{display:flex;flex-wrap:wrap;align-items:base
   + ".zp .v2e-karte>details>summary{font-size:var(--fs-sm);font-weight:600}"
   + ".zp .zp-vor,.zp .zp-getan{display:flex;flex-direction:column;gap:.5rem;padding:1rem;border:1px solid var(--akzent-tx);border-radius:.875rem;background:var(--flaeche)}.zp .zp-vor>p,.zp .zp-getan>p{margin:0}"
   + ".zp .zp-vor .zp-zeilen,.zp .zp-getan .zp-zeilen{max-width:34rem}.zp .zp-knoepfe{display:flex;flex-wrap:wrap;gap:.5rem}.zp .zp-fehler{color:var(--st-gefahr);font-size:var(--fs-sm);font-weight:600}"
+  + ".zp .zp-gelernt{display:flex;flex-direction:column;gap:.25rem;padding:.625rem .875rem;border-left:.1875rem solid var(--akzent-tx);border-radius:.375rem;background:color-mix(in oklab,var(--akzent) 10%,var(--flaeche))}.zp .zp-gelernt p{margin:0;font-size:var(--fs-sm);line-height:1.45}"
   + "@media(prefers-reduced-motion:reduce){.zp .zp-plan{transition:none}}";
 
 /** Les noms de la liste déjà chargée : identifiant → nom. Absent : la fonction seule (« eine Person »). */
@@ -42,9 +44,13 @@ export function namenAus(sd) {
 
 /** La ligne « Nachweise » d'un plan. */
 export const nachweisText = (p, t = (x) => x) => (p.nachweisOffen ? `${p.nachweisOffen} ${t("zu bestätigen")}` : t("alle gültig"));
-/** Combien de personnes d'un plan ne sont pas dans le plan A (ce qui change vraiment d'un plan à l'autre). */
-export function andereAls(p, a) {
-  if (!p || !a || p === a) return null;
-  const inA = new Set(a.zuteilungen.map((z) => z.ressourceId)), eigene = new Set(p.zuteilungen.filter((z) => !txt(z.ressourceId).startsWith("extern:")).map((z) => z.ressourceId));
-  return [...eigene].filter((id) => !inA.has(id)).length;
+const EXTERN = "extern:";
+/** Un plan du bureau dans la forme de la comparaison commune (lib/planUnterschied1224.js) : rien n'est recalculé. */
+export function planFuerVergleich(p, namen) {
+  const a = p.anfahrt, ganz = !!(a && a.gelesen && a.km != null && !a.ohne);
+  return { minuten: p.minuten, eur: null, km: ganz ? a.km : null, wegMin: null, geschaetzt: false,
+    schichten: p.tage.filter((t) => t.besetzt).map((t) => ({ id: t.tag, wo: `${txt(t.name).slice(0, 2)} ${txt(t.datum).slice(0, 6)}`, fahrzeug: null, sonst: "",
+      personen: t.personen.map((x) => (x.extern ? { id: EXTERN, name: "Verstärkung von außen", rolle: x.rolle } : { id: x.id, name: namen.get(x.id) || "eine Person", rolle: x.rolle })) })) };
 }
+/** Une ligne par plan : SA différence. Avant que deux plans soient là, il n'y a rien à comparer. */
+export const unterschiedZeilen = (plaene, namen) => planUnterschiede(plaene.map((p) => planFuerVergleich(p, namen)), { namen: plaene.map((p) => `Plan ${p.buchstabe}`) });

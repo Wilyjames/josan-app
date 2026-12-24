@@ -52,17 +52,25 @@ export const TEXT_NACH_W4 = Object.freeze({
   "sonder.verdienst_eigen": { label: "Eigenen Verdienst in € sehen (Mitarbeiter-App)",
     erklaerung: "Der Mitarbeiter sieht in seiner App die Euro-Beträge seines eigenen Verdienstes.",
     migration: "20261113432540_m2_verdienst_eigen_ohne_wirkung.sql" },
+  // 24.12.2026 : der Assistent heisst Wily (Auftrag des Chefs, 16:21) ; nur die Wörter, die Migration ändert dieselben Zeilen.
+  "sonder.josan_bilanz": { label: "Josan-Bilanz sehen und anlegen",
+    erklaerung: "Sieht in der Lage die Bilanz „Was hat Josan verhindert?“ und legt Momentaufnahmen an.",
+    migration: "20261224007200_wily_name_1224.sql" },
+  "ansicht.assistent": { label: "Menü: Josan-Assistent", erklaerung: "Sieht den Menüpunkt „Josan-Assistent“ und kann die Seite öffnen.",
+    migration: "20261224007200_wily_name_1224.sql" },
 });
 const w4Text = (e) => (TEXT_NACH_W4[e.recht] ? { ...e, label: TEXT_NACH_W4[e.recht].label, erklaerung: TEXT_NACH_W4[e.recht].erklaerung } : e);
 const w4Stand = (e) => w4Text(STANDARD_NACH_W4[e.recht] ? { ...e, standard: w4StandardVon(e.recht, e.standard) } : e);
 /** Les textes d'après la W4 dont la migration manque, ne nomme pas le droit ou ne porte pas le texte du code. */
 export function textNachW4Fehlt(katalog = rechteKatalog()) {
-  return Object.entries(TEXT_NACH_W4).filter(([r, { migration }]) => {
+  return Object.entries(TEXT_NACH_W4).filter(([r, { migration, label, erklaerung }]) => {
     const f = path.join(process.cwd(), "supabase", "migrations", migration);
     const e = katalog.find((x) => x.recht === r);
     if (!e || !fs.existsSync(f)) return true;
     const sql = fs.readFileSync(f, "utf8");
-    return !sql.includes("'" + r + "'") || !sql.includes("'" + e.label.replace(/'/g, "''") + "'") || !sql.includes("'" + e.erklaerung.replace(/'/g, "''") + "'");
+    // Die Migration nennt das Recht, oder sie tauscht genau die zwei Texte der W4 gegen die neuen (20261224007200).
+    const hat = (s) => sql.includes("'" + s.replace(/'/g, "''") + "'"), genannt = hat(r) || (hat(label) && hat(erklaerung));
+    return !genannt || !sql.includes("'" + e.label.replace(/'/g, "''") + "'") || !sql.includes("'" + e.erklaerung.replace(/'/g, "''") + "'");
   }).map(([r]) => r);
 }
 /** Die Nachträge, deren Migration fehlt oder das Recht nicht nennt. */

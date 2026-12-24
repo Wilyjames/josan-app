@@ -21,8 +21,8 @@ const saat = async (db) => {
   await setz(`foto:${a.id}`, "data:image/png;base64,iVBORw0KGgo="); await setz(`foto:${b.id}`, "data:image/png;base64,iVBORw0KGgo=");
   await db.query("insert into public.psa_ausgaben (mitarbeiter_id, artikel_name, menge) values ($1,'Warnweste (Übung)',1),($2,'Helm (Übung)',1)", [a.id, b.id]);
   const an = await hol("state:antraege", []); an.push({ id: "wu1", typ: "urlaub", name: c.name, maId: c.id, von: inT(60), bis: inT(62), status: "abgelehnt", erstellt: `${inT(-9)}T08:00:00Z`, ablehnGrund: "GEHEIMER-GRUND" });
-  const [,,,, e, f, g, h] = L; Object.assign(S, { e, f, g, h }); for (const [id, m, von] of [["wo1", e, 100], ["wo2", f, 110], ["wo3", g, 120]]) an.push({ id, typ: "urlaub", name: m.name, maId: m.id, von: inT(von), bis: inT(von + 1), status: "eingereicht", erstellt: `${inT(-1)}T08:00:00Z` });
-  await setz("state:antraege", an);
+  const [,,,, e, f, g, h, i1, i2] = L; Object.assign(S, { e, f, g, h, i1, i2 }); for (const [id, m, von] of [["wo1", e, 100], ["wo2", f, 110], ["wo3", g, 120]]) an.push({ id, typ: "urlaub", name: m.name, maId: m.id, von: inT(von), bis: inT(von + 1), status: "eingereicht", erstellt: `${inT(-1)}T08:00:00Z` });
+  an.push({ id: "wo0", typ: "urlaub", name: c.name, maId: c.id, von: inT(1), bis: inT(1), status: "eingereicht", erstellt: `${inT(-2)}T08:00:00Z` }); await setz("state:antraege", an);
   return "Personal-Welt gesetzt";
 };
 const bank = await bankStarten({ karte: process.env.KARTE, an: ["josan:zwilling_eins_1223", "psa:ausgabe_signatur_1130"], welt: saat }), aus = [];
@@ -41,6 +41,11 @@ const freitag = (() => { const w = new Date(`${heute}T12:00:00Z`).getUTCDay(); r
 const J = [
   [`Trag ${n(d)} von heute bis Freitag krank ein`, async () => (await hol("state:antraege", [])).some((x) => x.typ === "krank" && x.maId === d.id && x.von === heute && x.bis === freitag), [n(d), de(freitag)]],
   [`Trag für ${n(c)} Urlaub ein vom ${de(inT(90))} bis ${de(inT(91))}`, async () => (await hol("state:antraege", [])).some((x) => x.typ === "urlaub" && x.maId === c.id && x.von === inT(90) && x.bis === inT(91)), [n(c), de(inT(90))]],
+  [`Trag eine Krankmeldung für ${n(S.i1)} ein, vom ${de(inT(20))} bis ${de(inT(22))}`, async () => (await hol("state:antraege", [])).some((x) => x.typ === "krank" && x.maId === S.i1.id && x.von === inT(20) && x.bis === inT(22)), [n(S.i1), de(inT(22))]],
+  [`Trag eine Krankmeldung für ${n(S.i2)} ein, vom ${de(inT(3)).slice(0, 6)} bis ${de(inT(5)).slice(0, 6)}`, async () => (await hol("state:antraege", [])).some((x) => x.typ === "krank" && x.maId === S.i2.id && x.von === inT(3) && x.bis === inT(5)), [n(S.i2), de(inT(5))]],
+  [`Trag Urlaub für ${n(S.i1)} ein, vom ${de(inT(130))} bis ${de(inT(133))}`, async () => (await hol("state:antraege", [])).some((x) => x.typ === "urlaub" && x.maId === S.i1.id && x.von === inT(130) && x.bis === inT(133)), [n(S.i1), de(inT(133))]],
+  [`Urlaub für ${n(S.i2)} vom ${de(inT(140))} bis ${de(inT(141))}`, async () => (await hol("state:antraege", [])).some((x) => x.typ === "urlaub" && x.maId === S.i2.id && x.von === inT(140) && x.bis === inT(141)), [n(S.i2), de(inT(141))]],
+  ["Bereite die Genehmigung eines Urlaubs vor.", async () => (await hol("state:antraege", [])).find((x) => x.id === "wo0").status === "genehmigt", [n(c), de(inT(1))]],
   [`Genehmige den Urlaub von ${n(e)}`, async () => (await hol("state:antraege", [])).find((x) => x.id === "wo1").status === "genehmigt", [n(e), de(inT(100))]],
   [`Lehne den Urlaub von ${n(f)} ab: zu wenig Leute`, async () => (await hol("state:antraege", [])).find((x) => x.id === "wo2").status === "abgelehnt", [n(f), "Zu wenig Leute"]],
   [`Genehmige alle offenen Urlaubsanträge von ${n(g)}`, async () => (await hol("state:antraege", [])).find((x) => x.id === "wo3").status === "genehmigt", [n(g)]],
@@ -58,5 +63,7 @@ for (const [q, da, soll] of J) { const vor = await da(), feld = s.page.locator('
   const kam = await ja.waitFor({ timeout: 15000 }).then(() => true, () => false), ms = Date.now() - t0, r = kam ? await karte.innerText() : (await seite()).slice(-1200); if (kam && process.env.BILD) await karte.screenshot({ path: process.env.BILD.replace(".png", `-${J.findIndex((x) => x[0] === q)}.png`) });
   if (kam) await ja.click(); let nach = false; for (let i = 0; i < 40 && !nach; i++) { await s.page.waitForTimeout(250); nach = await da(); } await s.page.waitForTimeout(600);
   melde(`${q} → Ja`, kam && !vor && nach && soll.every((t) => W(r).includes(W(t))), `Karte: ${r} | vorher ${vor}, nachher ${nach}`, ms); }
+// Danach gefragt : die Antwort ist schon der neue Stand, ohne den Schirm neu zu laden
+await s.page.waitForTimeout(3500); for (const [q, soll, nie] of [[`Wie ist die Telefonnummer von ${n(h)}?`, ["491702222222"], []], ["Wer fehlt heute?", [n(d)], []]]) { const { r, ms } = await frag(q); melde(`${q} (nach dem Auftrag)`, soll.every((t) => W(r).includes(W(t))) && !nie.some((t) => r.includes(t)), r, ms); }
 if (process.env.BILD) await s.page.screenshot({ path: process.env.BILD });
 console.log(`${aus.filter((x) => x.gut).length} von ${aus.length} wahr ; http ≥ 400: ${s.http4.length}`, s.http4.slice(0, 5)); if (process.argv[2]) fs.writeFileSync(process.argv[2], JSON.stringify(aus, null, 1)); await s.zu(); await bank.zu(); process.exit(schlecht ? 1 : 0);

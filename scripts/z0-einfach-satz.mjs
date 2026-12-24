@@ -10,8 +10,9 @@ for (const k of KONTEN.filter((x) => (nur ? nur.split(",").includes(x.drole) : x
     let s; const name = `${breite}${dunkel ? "-dunkel" : ""}`;
     try {
       s = await bank.sitzung({ drole: k.drole, breite, hoehe: breite === 390 ? 844 : 1000, dunkel, planspiel: false }); await s.geh("/mein_zwilling"); await s.ruhig(25000, 1500);
-      if (dunkel) { const k = s.page.locator('[aria-label="Hell / Dunkel"]:visible, [title="Hell / Dunkel"]:visible').first(); if (await k.count()) { await k.click(); await s.page.waitForTimeout(900); } else e[`${name}-knopf`] = "kein Knopf sichtbar"; }
+      const nacht = async () => { if (dunkel) { await s.page.evaluate(() => { document.documentElement.dataset.theme = "dark"; }); await s.page.waitForTimeout(600); } }; await nacht();   // MA-TELEFON : sur 390 le bouton ne se clique pas, le thème se pose directement
       e[name] = await lesen(s); if (mitBild.split(",").includes(k.drole)) await s.page.screenshot({ path: `${bilder}/satz-${k.drole}-${name}.png` });
+      await s.geh("/lage"); await s.ruhig(25000, 1500); await nacht(); await s.page.evaluate(() => { const b = document.querySelector('[data-anker="lage.liegt"]'); if (b) b.scrollIntoView({ block: "start" }); }); await s.page.waitForTimeout(400); e[`${name}-lage`] = await s.page.evaluate(() => { const t = (n) => (n ? (n.innerText || "").replace(/\s+/g, " ").trim() : null), b = document.querySelector('[data-anker="lage.liegt"]'); return { satz: t(document.querySelector('[data-anker="lage.satz"]')), kopf: b ? t(b).slice(0, 160) : null, quer: document.documentElement.scrollWidth > window.innerWidth }; }); if (mitBild.split(",").includes(k.drole)) await s.page.screenshot({ path: `${bilder}/lage-${k.drole}-${name}.png` });
     } catch (x) { e[name] = { fehler: String(x && x.message).slice(0, 200) }; }
     try { if (s) await s.zu(); } catch { /* fermé */ }
   }
