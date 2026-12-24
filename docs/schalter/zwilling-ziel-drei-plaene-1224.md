@@ -42,6 +42,8 @@ Les trajets dans le même « Ja » (`fahrten.js`) : seulement des Vorschläge, p
 
 Différence des plans : chaque plan dit en une ligne ce qui le distingue (personne, véhicule, euros selon le droit, sinon route), par `src/lib/planUnterschied1224.js`, la même fonction que « Der beste Plan » de la ville.
 
+Le calcul hors de l'écran (`hintergrund.js`, `dreiPlaene.worker.js`) : les trois plans se cherchent dans un Worker, à la page comme chez Wily ; l'écran reste vivant. Un but changé ferme le calcul d'avant. Sans Worker ou en panne : le même calcul dans la page. Le droit aux montants est jugé par la page, et le Worker masque avant de rendre. Preuve : `hintergrund-1224.test.js` (même résultat à l'octet, dans un vrai Chromium ; un seul fichier, jamais l'app entière).
+
 ## Ce qui ne change pas
 
 Rien n'est écrit sans « Ja ». Aucun nom ne sort du calcul (la page lit les noms dans la liste déjà chargée). L'Anfahrt est une distance (aller simple), pas encore un coût ni un temps.
