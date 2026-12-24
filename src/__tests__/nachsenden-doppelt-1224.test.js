@@ -1,6 +1,6 @@
 // MA-3 24.12.2026 (F2) — deux appareils, un geste. Règle : lib/nachsendenDoppelt1224.js.
 import { describe, expect, it } from "vitest";
-import { befundeFusion, glockenOhne, nachsendenDoppelt, zellenFusion, zusagenFusion } from "../lib/nachsendenDoppelt1224.js";
+import { lnFusion, befundeFusion, glockenOhne, nachsendenDoppelt, zellenFusion, zusagenFusion } from "../lib/nachsendenDoppelt1224.js";
 
 let ein = true; const an = () => ein;
 const krank = (id, mehr = {}) => ({ id, typ: "krank", von: "2027-02-08", bis: "2027-02-09", maId: "m1", name: "Erika Muster", status: "eingereicht", erstellt: "2027-02-07T0" + id.length + ":00:00Z", ...mehr });
@@ -108,4 +108,26 @@ it("Zeitbefund zur Ist-Zeit: gleich bis auf die Uhrzeit, der spätere; eine Korr
   expect(befundeFusion(b, { ...b, ...e("5") }, { ...b, ...e("4"), z: 1 }).wert).toEqual({ ...b, ...e("5"), z: 1 });
   expect(befundeFusion(b, { ...b, ...e("5") }, { ...b, ...e("4", { korrekturen: [{ von: 1 }] }) })).toBe(null);
   expect(befundeFusion(b, e("5"), b)).toBe(null);
+});
+
+describe("Leistungsnachweis, je Schicht", () => {
+  const K = "21.12-27.12.26|1|1", ln = (fileId, ts, mehr = {}) => ({ [K]: { st: "hochgeladen", quelle: "mitarbeiter", wer: "Erika Muster", fileId, fname: fileId + ".pdf", ts, ...mehr } });
+  const b = { [K]: { st: "abgelehnt", ts: "0" }, x: { st: "geprueft" } }, f = (m, s) => lnFusion(b, { ...b, ...m }, { ...b, ...s });
+  it("zweimal selbst geschickt: der spätere gilt, ganz, mit Spur und Satz", () => {
+    const alt = f(ln("a", "3"), ln("b", "4")), neu = f(ln("a", "5"), ln("b", "4"));
+    expect([alt.wert[K], alt.konflikte[0].gewinner, alt.still]).toEqual([ln("b", "4")[K], "server", false]);
+    expect([neu.wert[K], neu.konflikte[0].gewinner, neu.still]).toEqual([ln("a", "5")[K], "meins", false]);
+    expect(f(ln("a", "5"), ln("b", "4", { wer: "Kai Muster" })).still).toBe(true);
+  });
+  it("vom Büro angenommen bleibt; der abgelehnte alte wird vom neuen ersetzt; ein Zweifel bleibt einer", () => {
+    expect(f(ln("a", "5"), ln("b", "4", { st: "geprueft" })).wert[K].fileId).toBe("b");
+    expect(lnFusion({}, ln("a", "3"), ln("b", "4", { st: "abgelehnt" })).wert[K].fileId).toBe("a");
+    expect(lnFusion({}, ln("a", "3"), ln("b", "4", { st: "abgelehnt", anzahlAblehnungen: 2 })).wert[K].anzahlAblehnungen).toBe(2);
+    expect(f(ln("a", "5", { baustelle: "Musterstadt" }), ln("b", "4", { baustelle: "Beispielhausen" }))).toBe(null);
+    expect(f(ln("a", "5"), ln("b", "4", { quelle: "management" }))).toBe(null);
+    expect(lnFusion(b, ln("a", "5"), b)).toBe(null);
+  });
+  it("sonst hat niemand etwas geschickt: er geht raus, der Rest bleibt", () => {
+    expect(f(ln("a", "3"), { y: { st: "geprueft" } })).toEqual({ wert: { ...b, y: { st: "geprueft" }, ...ln("a", "3") }, konflikte: [], weg: [], still: true });
+  });
 });
