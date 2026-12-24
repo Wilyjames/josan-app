@@ -277,3 +277,15 @@ Tous justes, base relue après chaque « Ja » :
 - « Melde mich für morgen krank », puis « nein, am Montag » : la carte passe au 28.12.
 - « Lade meinen Tankbeleg hoch: 40 € » : après « Ja », « Foto auswählen », et le Beleg est au serveur.
 - Le même, réseau coupé pendant l'envoi : Josan dit « Noch nicht auf dem Server », et le Beleg part seul, une fois.
+
+## Lot 18 : Stunden et Anwesenheit sans réseau (24.12.)
+`c4/ma3-stunden-zwei-1224` @ 35a9aa8dd5a9409cea4c81ecd901b5e9d1f4d8c7, sur zug31, clé `ma:zwei_geraete_1224`, aucune migration.
+
+Avant : un Mitarbeiter entre ses heures sans réseau ; pendant ce temps un collègue entre les siennes. Au retour du réseau, sa saisie restait bloquée sur le téléphone, pour toujours. Pareil avec deux téléphones.
+Maintenant, vu dans l'app à 360, monde inventé :
+- un collègue a écrit entre-temps : les deux saisies sont au serveur ;
+- le premier téléphone, plus ancien, revient après le second : la saisie la plus récente reste ;
+- le premier téléphone est le plus récent : sa saisie remplace l'ancienne, et l'app dit « Alles gesendet. Du hattest zweimal eingetragen, es gilt deine neuere Eingabe. »
+- en cas de doute (pas d'heure de saisie), rien n'est remplacé : la saisie reste en attente, comme avant.
+
+Essais : 21 pour la règle, 156 fichiers du magasin. Deux rouges (`praefixliste`) sont aussi sur zug31 sans ce lot. La grande série n'a pas été jouée pour ce lot.

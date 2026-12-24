@@ -14,7 +14,7 @@
 - a5e2dcb8d58ae624bd81fcf42ffca58a8a95711d, c4/ma3-bautagebuch-zwei-1224 : Bautagebuch sur deux téléphones. Même clé.
 
 ## Prochain pas exact
-Ma liste est vide : F2 est fini, les ordres de S2 sont rejoués et justes. J'attends un verdict de pose ou un nouveau travail.
+En cours (24.12, 18:15) : Leistungsnachweis envoyé sans réseau (aujourd'hui refusé et perdu), puis Material, puis N7 : tous les gestes du Mitarbeiter par Wily.
 
 ## Pièges
 - La photo en attente dans `josan-dateien` (lib/files.js) porte maintenant son compte (5a88c66025b).

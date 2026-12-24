@@ -136,7 +136,7 @@ Droits : empreinte des droits, tables et politiques identique avant, après et a
 - **`waechter_uhr_ticken`** : 519 ms, une fois par passage de l'horloge, soit environ 0,17 % d'un cœur. Déjà corrigée le 23.12. ; rien à refaire.
 - 24 décembre : jour calme. La lecture de lundi 11 h dira si cela tient avec du monde.
 
-**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Détail : MA-3-SACHEN.md, lots 16 et 17.
+**MA-3 · F2, app du Mitarbeiter (24.12, 17:50)** — app montée à 360, 1,5 Mbit/s et 300 ms, coupure au milieu, app fermée et rouverte, deux appareils. Lot `c4/ma3-netz-mitte-1224` @ 355ec52ffa6, clé `ma:zwei_geraete_1224` : plus rien en double entre deux appareils, plus de Zusage bloquée, « Alles gesendet » quand c'est vrai. Le Bautagebuch écrit sur deux appareils : `c4/ma3-bautagebuch-zwei-1224` @ a5e2dcb8d58, les deux restent. Stunden et Anwesenheit : `c4/ma3-stunden-zwei-1224` @ 35a9aa8dd5a. Leistungsnachweis sans réseau : encore perdu, correction en cours. Détail : MA-3-SACHEN.md, lots 16 à 18.
 
 ## Contrôles officiels de la base (lus le 24.12. à 15:05, production)
 Sécurité : 649/649 tables fermées par RLS. Restent :
