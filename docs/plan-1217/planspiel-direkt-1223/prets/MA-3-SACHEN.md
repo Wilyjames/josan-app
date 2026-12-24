@@ -255,7 +255,8 @@ Base c4/zug11-stand-1336, monde inventé, phrases tapées dans l'app : un Sakra 
 Joué après correction : Bestätigen, Feierabend, Krank, Urlaub, Tankbeleg et Bautagebuch avec photo, message, Anwesenheit du Team ; app fermée puis rouverte, et deux appareils. Tout est arrivé une fois. Schicht starten : vu sur le bâti d'avant.
 - « Hat gearbeitet » et « Tagesbericht » sont des écrans du bureau (Z3). Au téléphone j'ai joué « Präsenz deines Teams melden » et le Bautagebuch.
 - Un message tapé deux fois reste deux messages.
-- Pas joué : 390, et la clé éteinte à l'écran (seulement par essai).
+- 390, clé allumée, clair et sombre : huit gestes, avec deux appareils et avec l'app fermée puis rouverte, tout arrive une fois. Images : bilder-ma3/01-leiste-390.jpg, 02-anmeldung-390.jpg. L'app du Mitarbeiter n'a pas de version sombre : les deux images sont pareilles.
+- Pas joué : la clé éteinte à l'écran (seulement par essai).
 
 **Trouvé, pas dans ce lot :** deux Bautagebuch différents de la même Schicht sur deux appareils. Le plus ancien, parti après la coupure, remplace le texte et la photo du second sans un mot. Corrigé dans un lot à part, `c4/ma3-bautagebuch-zwei-1224`.
 
