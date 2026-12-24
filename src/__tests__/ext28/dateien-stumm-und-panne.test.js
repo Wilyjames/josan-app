@@ -11,8 +11,9 @@ const { dateienAnbinden } = await import("../../lib/dateienSpeicher.js");
 const { saveFile, _dateiWarteschlangeSetzen } = await import("../../lib/files.js");
 const LN = { name: "ln.pdf", type: "application/pdf", data: "data:application/pdf;base64,AAAA" };
 let panne, uploads;
+const ECHT = setTimeout;   // la vraie montre, prise avant les fausses
 // WebCrypto répond hors des microtâches : on laisse passer un vrai tour à chaque seconde simulée
-const vergehen = async (s) => { for (let i = 0; i < s; i++) { for (let j = 0; j < 3; j++) await new Promise((r) => setImmediate(r)); await vi.advanceTimersByTimeAsync(1000); } };
+const vergehen = async (s) => { for (let i = 0; i < s; i++) { await new Promise((r) => ECHT(r, 5)); await vi.advanceTimersByTimeAsync(1000); } };
 beforeEach(() => { vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] }); panne = 0; uploads = 0; basis = {}; wartend = new Map();
   magasin = { get: async (k) => (k in basis ? { value: basis[k], version: 1 } : null), getViele: async () => ({}), set: async (k, v) => { if (panne) throw Object.assign(new Error("<html>"), { status: panne }); basis[k] = v; return { version: 1 }; } };
   dateienAnbinden(magasin, { modus: () => "dual", onlineQuelle: null, localStorage: null, warn: () => {}, stand: async () => ({}), bucket: () => ({ upload: () => { uploads += 1; return new Promise(() => {}); } }) });
