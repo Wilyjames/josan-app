@@ -581,7 +581,7 @@ import { seedeDemoLnKlaerung, klaerungRepository, KLAERUNG_QK } from "../modules
 // 04.09.2026 — S20 : l'Ist-Zeit d'un mois CLOS ne s'écrit plus en silence ;
 // elle ouvre un cas de Klärung chez la paie (voir `saveIst`, MaPlan).
 import { lohnKlaerungRepository } from "../modules/lohn/klaerung.js"; /* eslint-disable-line no-unused-vars -- T36 : aussi importé par modules/ma/MaPlan.jsx */
-import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { LohnJeEinsatz, LohnAusAblage, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from "../modules/statistik/finanzSumme1224.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js"; import { letzteBegonneneWochen } from "../modules/statistik/trendWochen.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
+import { seedeDemoStatistik } from "../modules/statistik/repository.js"; import { useFirmenErgebnisse } from "../modules/statistik/useFirmenErgebnisse.js"; import ZahlTeile, { Zahl, ZahlTeileZeile } from "../modules/statistik/components/ZahlAuf.jsx"; import { useZahlAuf } from "../modules/statistik/zahlAuf1224.js"; import { SUMME as ZS } from "../modules/statistik/zahlTeile1224.js"; import { finanzenTeile, planTeile, bilanzListen, monatSorten, zeilenWort, LISTE as ZL, REST as ZR } from "../modules/statistik/einsatzTeile1224.js"; import { useStatistik } from "../modules/statistik/hooks.js"; import { kraftstoffJeEinsatz, ohneEinsatzEinbuchen, ohneEinsatzSumme, OHNE_EINSATZ } from "../modules/statistik/finanzenKraftstoff.js"; import { LohnJeEinsatz, LohnAusAblage, NichtGelesen, OhneLohnsatz, PauschalenNichtImGewinn } from "../modules/statistik/components/FinanzHinweise.jsx"; import { LOHN_JE_EINSATZ, nichtGelesenText, useSummeEhrlich } from "../modules/statistik/finanzSumme1224.js"; import { periodeSchreiben } from "../modules/statistik/logic.js"; import { gfCockpitPeriodeAn } from "../modules/koordination/gfPeriode.js"; import { istStundenJeMitarbeiter, istVonQuelle } from "../modules/statistik/istStunden.js"; import { monatIstAn } from "../modules/statistik/monatIst.js"; import { letzteBegonneneWochen } from "../modules/statistik/trendWochen.js";   /* R17 : l'Ist dans Monat & Statistik (clé AUS) */   // GF-06 (gf:cockpit_periode) : la Wochen-Übersicht ouvre la Statistik sur le Quartal
 import { seedeDemoLohn } from "../modules/lohn/repository.js";
 import { seedeDemoKoordination } from "../modules/koordination/repository.js"; import KoordinationWaechter from "../modules/koordination/components/KoordinationWaechter.jsx";
 import StellungnahmeBanner from "../modules/notation/components/StellungnahmeBanner.jsx"; import { seedeDemoNotation } from "../modules/notation/repository.js"; import { useNotation } from "../modules/notation/hooks.js"; import { hinweiseFuerPersonen, hatOffeneStellungnahme, verursacherFuerBaustelle } from "../modules/notation/logic.js";
@@ -912,8 +912,8 @@ function StammTextFeld({wert="",anzeigen=(v)=>String(v??""),normalisieren=(v)=>v
 // s'ouvrir. `Kpi` n'acceptait aucun clic : le chiffre « 7 offene Anträge »
 // restait un chiffre. `onOpen` est facultatif — une KPI sans destination reste
 // exactement ce qu'elle était (pas de curseur menteur, pas de rôle ARIA vide).
-const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("color","light-dark(#000,#fff)")?f:`light-dark(${f},color-mix(in srgb,${f} 45%,white))`);function Kpi({l,v,c,ic,onOpen,zu,q}){
-  const auf=onOpen?{className:"kpi klickbar",role:"button",tabIndex:0,title:tt("Öffnen"),
+const kvFarbe=(f)=>(typeof CSS!=="undefined"&&CSS&&CSS.supports&&!CSS.supports("color","light-dark(#000,#fff)")?f:`light-dark(${f},color-mix(in srgb,${f} 45%,white))`);function Kpi({l,v,c,ic,onOpen,zu,q,offen}){
+  const auf=onOpen?{className:"kpi klickbar",role:"button",tabIndex:0,"aria-expanded":offen,title:tt("Öffnen"),
     onClick:onOpen,onKeyDown:(ev)=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();onOpen();}}}
     :{className:"kpi"};
   return(<div {...auf}><div className="ka" style={{background:c||C.ink}}/>
@@ -5730,7 +5730,7 @@ useEffect(()=>{verbundenHostSetzen({file:menueWelt,dossierAkte,weeks:data.weeks,
           josanBandZahl={bandUnten&&josanBeifahrer&&josanBeifahrer.gelesen&&josanBeifahrer.saetze?(josanBeifahrer.saetze.length+(josanBeifahrer.weitere||0))||null:null}/>}
         {view==="quartal"&&<><ZwVh.PeriodeZwilling weeks={data.weeks} art="quartal" oeffnen={(e)=>{const i=(data.weeks||[]).findIndex((w)=>w&&w.tag===e.weekTag);if(i>=0)setWi(i);go("plan");}}/><QuartalView data={data} zurQuartalsbilanz={gfCockpitPeriodeAn()&&allow.includes("rentab")?()=>{periodeSchreiben((()=>{try{return sessionStorage;}catch{return null;}})(),"quartal");go("rentab");}:null} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek&&darfSchreiben("plan",drole,(data.stammdaten&&data.stammdaten.schreibrechte)||null)?(mon)=>{props.addWeek(mon);go("plan");}:null}/></>}
-        {view==="bilanz"&&<ZwVh.BilanzZwilling drole={drole} weeks={data.weeks} welt={menueWelt} akten={bilanzAkten}/>}{view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen} lnState={props.lnState} antraege={props.antraege}/>:<KeineWoche go={go}/>)}
+        {view==="bilanz"&&<ZwVh.BilanzZwilling drole={drole} weeks={data.weeks} welt={menueWelt} akten={bilanzAkten}/>}{view==="bilanz"&&(week?<Bilanz goto={go} week={week} sd={data.stammdaten} drole={drole} anfragen={bilanzLt.anfragen} lnState={props.lnState} antraege={props.antraege}/>:<KeineWoche go={go}/>)}
         {view==="fuel"&&<KraftstoffFuelView {...props} week={week} drole={drole}/>}
         {view==="material"&&<MaterialView {...props} week={week} drole={drole}
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
@@ -12331,7 +12331,7 @@ function PlanEdit({data,week,wi,updateWeek,wocheFertig=null,addWeek,copyWeek,hin
 }
 
 // ---------- BILANZ (9 Blöcke) ----------
-function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
+function Bilanz({week,sd,drole,anfragen,lnState,antraege,goto}){
   // 03.09 : le repli d'un profil absent de la table était `BILANZ_SECS.master`
   // — les neuf blocs, dont l'argent du 04. Le découpage se demande maintenant
   // à roles.js, qui ne donne RIEN à un nom que la matrice ignore (Q06/Q41).
@@ -12351,17 +12351,17 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
   // Les jours : un Schicht STORNIERT sort des listes (n°55 : l'Ausfall reste
   // dû — il doit son LN et sa Rechnung, il reste donc listé).
   const BD=useMemo(()=>blockDays(week).filter(x=>clean(x.status)!=="Storniert"),[week]);const lnDokQ=useQuery({...dokumenteListeAbfrage(),enabled:showSec("07")});const ohneLnListe=BD.filter(x=>!lnTagGedeckt(lnState,week.tag,x.block,x.tag,{planX:x.ln,dokumente:lnDokQ.data||null,sid:sidFuer((((week.blocks||[])[x.block]||{}).days||[])[x.tag]?.sid,week.tag,x.block,x.tag)}));const ohneLnTage=ohneLnListe.length;   // P032-4 (11.11, Wortlaut 516) : la Dokumentenablage, pour qu'un LN né du document couvre son jour · P032-4 tuile : ohneLnTage = les jours de la section 07, la tuile « ohne LN » dit ce même nombre
-  const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));
+  const maxFn=Math.max(1,...Object.values(S.perFn).map(x=>x.net));const za=useZahlAuf(),zl=useMemo(()=>bilanzListen({week,E:EB,ohneLn:ohneLnListe,alle:weekEinsaetze(week).filter(geplanteSchicht),abwesend:abwP0,abgelehnt:abgB}),[week,EB,ohneLnTage,abwP0,abgB]),zp={za,drole,goto,fest:true,rechne:(a,darf)=>planTeile(a,darf,{...zl,weeks:[week],schluessel:namensSchluessel,wortVon:(k,l)=>k.startsWith("ma:")?(l[0]||{}).name||"":k.slice(k.indexOf(":")+1)})},zk=(s,k,da)=>za.an&&da?{onOpen:()=>za.um(k,s,"kacheln"),offen:!!(za.auf&&za.auf.z==="kacheln"&&za.auf.k===k&&za.auf.s===s)}:{};
   return(<div className="wb-bilanz" data-anker="bilanz.schirm">
     {showSec("01")&&<Sec n="01" t="WOCHENÜBERSICHT"><div className="kpis big">
-      <Kpi l="Baustellen-Tage" v={S.bstTage} q={QUELLE.plan}/><Kpi l={`${tt("Schichten")} ${tt("geplant")} · ${SZ.bestaetigt} ${tt("bestätigt")}`} v={S.schichten} q={QUELLE.plan}/>
-      <Kpi l={`${tt("Netto-Stunden")} ${tt("geplant")} · ${fmtH(SZ.nettoBestaetigt)} ${tt("bestätigt")}`} v={fmtH(S.net)} c={C.prim} q={QUELLE.plan}/><Kpi l="Mitarbeiter" v={S.maCount} q={QUELLE.plan}/>
-      <Kpi l="Erfolgreich" v={S.status["Erfolgreich"]||0} c={C.green}/><Kpi l="Kritisch" v={S.kritisch} c={S.kritisch?C.red:C.slate}/>
-      <Kpi l="ohne LN" v={ohneLnTage} c={ohneLnTage?C.amber:C.slate} zu={lnTageSatz(ohneLnListe,week,lnState)}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red}/>}{abwesendN>0&&<Kpi l="Abwesend (nicht gezählt)" v={abwesendN} c={C.amber}/>}</div></Sec>}
+      <Kpi l="Baustellen-Tage" v={S.bstTage} q={QUELLE.plan} {...zk("n","tage",S.bstTage)}/><Kpi l={`${tt("Schichten")} ${tt("geplant")} · ${SZ.bestaetigt} ${tt("bestätigt")}`} v={S.schichten} q={QUELLE.plan} {...zk("n","alle",S.schichten)}/>
+      <Kpi l={`${tt("Netto-Stunden")} ${tt("geplant")} · ${fmtH(SZ.nettoBestaetigt)} ${tt("bestätigt")}`} v={fmtH(S.net)} c={C.prim} q={QUELLE.plan} {...zk("h","alle",S.net)}/><Kpi l="Mitarbeiter" v={S.maCount} q={QUELLE.plan} {...zk("personen","alle",S.maCount)}/>
+      <Kpi l="Erfolgreich" v={S.status["Erfolgreich"]||0} c={C.green} {...zk("n","erfolgreich",S.status["Erfolgreich"])}/><Kpi l="Kritisch" v={S.kritisch} c={S.kritisch?C.red:C.slate} {...zk("n","kritisch",S.kritisch)}/>
+      <Kpi l="ohne LN" v={ohneLnTage} c={ohneLnTage?C.amber:C.slate} zu={lnTageSatz(ohneLnListe,week,lnState)} {...zk("n","ohneLn",ohneLnTage)}/><Kpi l="Doppel (Gemeldet)" v={S.doppel.length} c={S.doppel.length?C.amber:C.slate} {...zk("n","doppel",S.doppel.length)}/>{abgelehntN>0&&<Kpi l="Abgelehnt (nicht gezählt)" v={abgelehntN} c={C.red} {...zk("n","abgelehnt",true)}/>}{abwesendN>0&&<Kpi l="Abwesend (nicht gezählt)" v={abwesendN} c={C.amber} {...zk("n","abwesend",true)}/>}</div><ZahlTeile {...zp} k="alle" z="kacheln"/></Sec>}
     {showSec("02")&&<Sec n="02" t="STUNDEN PRO FUNKTION">{Object.entries(S.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
       <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
         <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
-        <span className="bv">{fmtH(v.net)} · {v.count}{tt("×")}</span></div>))}
+        <span className="bv"><Zahl za={za} k={"fn:"+fn} s="h" leer={!v.net}>{fmtH(v.net)}</Zahl> · {v.count}{tt("×")}</span></div>)).flatMap((x,i)=>[x,<ZahlTeile key={"zt"+i} {...zp} k={"fn:"+x.key}/>])}
       {!Object.keys(S.perFn).length&&<Empty schalterQuelle="plan:week:*">{tt("Keine Einsätze.")}</Empty>}</Sec>}
     {showSec("03")&&<Sec n="03" t="MITARBEITER DER WOCHE (ABGERECHNET ALS)"
       sub={'Name = Spalte "Abgerechnet als" — leer bedeutet: wie gemeldet. Nur die Doppelschicht-Tabelle (09) läuft über "Gemeldet als".'}>
@@ -12372,8 +12372,8 @@ function Bilanz({week,sd,drole,anfragen,lnState,antraege}){
       <div className="table-scroll ts-karten"><table className="tbl tbl-karten">
       <thead><tr><th>{tt("Mitarbeiter")}</th><th>{tt("Funktionen")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto Std.")}</th></tr></thead>
       <tbody>{Object.entries(S.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
-        <tr key={n}><td className="b" data-lbl={tt("Mitarbeiter")}>{v.name||n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
-        <td className="r" data-lbl={tt("Einsätze")}>{v.count}</td><td className="r pet" data-lbl={tt("Netto Std.")}>{fmtH(v.net)}</td></tr>))}</tbody></table></div></Sec>}
+        <React.Fragment key={n}><tr><td className="b" data-lbl={tt("Mitarbeiter")}>{v.name||n}</td><td className="fns" data-lbl={tt("Funktionen")}>{[...v.fns].join(", ")}</td>
+        <td className="r" data-lbl={tt("Einsätze")}><Zahl za={za} k={"ma:"+n} s="n">{v.count}</Zahl></td><td className="r pet" data-lbl={tt("Netto Std.")}><Zahl za={za} k={"ma:"+n} s="h" leer={!v.net}>{fmtH(v.net)}</Zahl></td></tr><ZahlTeileZeile spalten={4} {...zp} k={"ma:"+n}/></React.Fragment>))}</tbody></table></div></Sec>}
     {showSec("04")&&(bilanz04OhneBerechtigung(drole)?<Sec n="04" t="AUTO · KRAFTSTOFF"><Empty>{tt(BILANZ04_HINWEIS)}</Empty></Sec>:<FuelSec week={week} sd={sd} anfragen={anfragen}/>)}   {/* C15 E23 (K1E-03) : Schalter read_from["c15:e23"], Standard AUS */}
     {showSec("05")&&<Sec n="05" t="ALLE EINSÄTZE PRO TAG (ABGERECHNET ALS)"><ByDay items={EB} render={(e,i)=>(
       <div key={i} className="drow"><span className="b w150">{e.name}</span><span className="tagfn">{funktionAnzeige(e.funktion,e.zweitfunktion)}</span>
@@ -12578,7 +12578,7 @@ function MonatView({data,drole,toast,goto,
     return{perMA,perFn,perB,status,net,kritisch,autoN,doppel,count:list.length,
       maN:Object.keys(perMA).length};},[list,sd]); const istH=useMemo(()=>monatIstAn()?istStundenJeMitarbeiter(list,istVonQuelle(befund,ist)):null,[list,ist,befund]);   // R17 : le module de la prod, la même liste que le plan
   const mi=months.indexOf(mk); const kannLohn=!!goto&&ansichtenVon(drole).includes("lohnauto");   // n°5 : aucun montant ici, donc plus de garde LOHN_JE_PERSON à tenir ; la tuile « Lohnsumme » mène au Lohn à qui l'a
-  const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));
+  const maxFn=Math.max(1,...Object.values(agg.perFn).map(x=>x.net));const za=useZahlAuf(),zp={za,drole,goto,fest:true,rechne:(a,darf)=>planTeile(a,darf,{liste:list,weeks:data.weeks,schluessel:namensSchluessel,sorten:monatSorten(list),wortVon:(k,l)=>k.startsWith("ma:")?(l[0]||{}).name||"":k.slice(k.indexOf(":")+1)})},zk=(s,k="alle",da=true)=>za.an&&da?{onOpen:()=>za.um(k,s,"kacheln"),offen:!!(za.auf&&za.auf.z==="kacheln"&&za.auf.k===k&&za.auf.s===s)}:{};
   return(<div className="co-monat">
     <div className="plan-toolbar">
       <div className="seg2">
@@ -12613,33 +12613,33 @@ function MonatView({data,drole,toast,goto,
       :<><div className="mp"><span className="mp-l">{tt("Gesamt — alle geladenen Wochen")}</span></div>{gfCockpitPeriodeAn()&&quartalLabel(data)&&<span className="fns" data-anker="monat.gesamt-zeitraum">{quartalLabel(data)}</span>}</>}
     </div>
     <MonatInfo zeitraum={mode==="quartal"?tt("Alle geladenen Wochen"):monthLabel(mk)} liste={list} plan={mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)} agg={agg} istVon={monatIstAn()?istVonQuelle(befund,ist):null} drole={drole} goto={goto} lohn={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):null}><div className="kpis big">
-      <Kpi l={(n=>n>0?`${tt("Einsätze")} (+${n} ${tt("noch nicht konstatiert")})`:"Einsätze")((mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)).filter(e=>!e.wirk.zaehlt).length)} v={agg.count} c={C.prim}/>
-      <Kpi l="Netto-Stunden" v={fmtH(agg.net)} c={C.prim}/>
+      <Kpi l={(n=>n>0?`${tt("Einsätze")} (+${n} ${tt("noch nicht konstatiert")})`:"Einsätze")((mode==="quartal"?monatsQuelle:monatsQuelle.filter(e=>monthKey(e.date)===mk)).filter(e=>!e.wirk.zaehlt).length)} v={agg.count} c={C.prim} {...zk("n","alle",agg.count)}/>
+      <Kpi l="Netto-Stunden" v={fmtH(agg.net)} c={C.prim} {...zk("h","alle",agg.net)}/>
       <span data-testid="monat-lohn-im-lohn" style={{display:"contents"}}><Kpi l="Lohnsumme" v={kannLohn?tt("im Lohn →"):tt("im Lohn")} c={C.primDeep} ic={I.wallet} onOpen={kannLohn?()=>goto("lohnauto",{tab:"monat",monat:mk}):undefined}/></span>
-      <Kpi l="Aktive Mitarbeiter" v={agg.maN}/>
-      <Kpi l="Erfolgreich" v={agg.status["Erfolgreich"]||0} c={C.green}/>
-      <Kpi l="Kritisch" v={agg.kritisch} c={agg.kritisch?C.red:C.slate}/>
-      <Kpi l="Auto-Einsätze" v={agg.autoN}/>
-      <Kpi l="Doppel (Gemeldet)" v={agg.doppel} c={agg.doppel?C.amber:C.slate}/>
-    </div></MonatInfo>
+      <Kpi l="Aktive Mitarbeiter" v={agg.maN} {...zk("personen","alle",agg.maN)}/>
+      <Kpi l="Erfolgreich" v={agg.status["Erfolgreich"]||0} c={C.green} {...zk("n","status:Erfolgreich",agg.status["Erfolgreich"])}/>
+      <Kpi l="Kritisch" v={agg.kritisch} c={agg.kritisch?C.red:C.slate} {...zk("n","kritisch",agg.kritisch)}/>
+      <Kpi l="Auto-Einsätze" v={agg.autoN} {...zk("n","auto",agg.autoN)}/>
+      <Kpi l="Doppel (Gemeldet)" v={agg.doppel} c={agg.doppel?C.amber:C.slate} {...zk("n","doppel",agg.doppel)}/>
+    </div><ZahlTeile {...zp} k="alle" z="kacheln"/></MonatInfo>
     <div className="cock-cols">
       <Sec n="MA" t={`Mitarbeiter (${agg.maN}) — Stunden`}>
         <div className="table-scroll"><table className={istH?"tbl monat-ist":"tbl"}>
           <thead><tr><th>{tt("Mitarbeiter")}</th><th className="r">{tt("Einsätze")}</th><th className="r">{tt("Netto Std.")}</th>{istH&&<th className="r">{tt("Ist Std.")}</th>}</tr></thead>
           <tbody>{Object.entries(agg.perMA).sort((a,b)=>b[1].net-a[1].net).map(([n,v])=>(
-            <tr key={n}><td className="b">{v.name||n}</td><td className="r">{v.count}</td>
-              <td className="r pet">{fmtH(v.net)}</td>{istH&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}{istH.perMA[n]&&istH.perMA[n].ohneIst>0&&<small className="muted" style={{display:"block"}}>{istH.perMA[n].mitIst} {tt("von")} {v.count} {tt("erfasst")}</small>}</td>}</tr>))}</tbody></table></div>
+            <React.Fragment key={n}><tr><td className="b">{v.name||n}</td><td className="r"><Zahl za={za} k={"ma:"+n} s="n">{v.count}</Zahl></td>
+              <td className="r pet"><Zahl za={za} k={"ma:"+n} s="h" leer={!v.net}>{fmtH(v.net)}</Zahl></td>{istH&&<td className="r" data-anker="monat.ist-h">{istH.perMA[n]?fmtH(istH.perMA[n].ist):"—"}{istH.perMA[n]&&istH.perMA[n].ohneIst>0&&<small className="muted" style={{display:"block"}}>{istH.perMA[n].mitIst} {tt("von")} {v.count} {tt("erfasst")}</small>}</td>}</tr><ZahlTeileZeile spalten={istH?4:3} {...zp} k={"ma:"+n}/></React.Fragment>))}</tbody></table></div>
         <div className="hint" style={{marginTop:8}}>{tt("Stunden aus dem Plan. Verdienst und Lohnsumme berechnet nur der Lohn (automatisch).")}{istH&&istH.ohneIst>0&&<> <b>{tt("Ist Std.")}</b>: {istH.ohneIst} {tt("von")} {agg.count} {tt("Einsätzen haben noch keine bestätigte Ist-Zeit; sie zählen bis dahin mit dem Plan.")}</>}</div>
       </Sec>
       <div>
         <Sec n="FN" t="FUNKTIONEN">{Object.entries(agg.perFn).sort((a,b)=>b[1].net-a[1].net).map(([fn,v])=>(
           <div key={fn} className="bar"><span className="bl">{fn}{isSakraFn(fn)&&" ⭐"}</span>
             <div className="bt"><div className="bf" style={{width:`${v.net/maxFn*100}%`,background:C.prim}}/></div>
-            <span className="bv">{fmtH(v.net)}</span></div>))}
+            <span className="bv"><Zahl za={za} k={"fn:"+fn} s="h" leer={!v.net}>{fmtH(v.net)}</Zahl></span></div>)).flatMap((x,i)=>[x,<ZahlTeile key={"zt"+i} {...zp} k={"fn:"+x.key}/>])}
           {!Object.keys(agg.perFn).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="BST" t="TOP BAUSTELLEN">{Object.entries(agg.perB).sort((a,b)=>b[1].net-a[1].net).slice(0,8).map(([b,v])=>(
           <div key={b} className="drow"><span className="grow b">{b}</span>
-            <span className="mono">{v.count} {tt(v.count===1?"Einsatz":"Einsätze")}</span><span className="pet mono">{fmtH(v.net)}</span></div>))}
+            <span className="mono">{v.count} {tt(v.count===1?"Einsatz":"Einsätze")}</span><span className="pet mono"><Zahl za={za} k={"bst:"+b} s="h" leer={!v.net}>{fmtH(v.net)}</Zahl></span></div>)).flatMap((x,i)=>[x,<ZahlTeile key={"zt"+i} {...zp} k={"bst:"+x.key}/>])}
           {!Object.keys(agg.perB).length&&<Empty>{tt("Keine Daten.")}</Empty>}</Sec>
         <Sec n="ST" t="STATUS">{Object.entries(agg.status).map(([s,n])=>(
           <span key={s} className={"st-big "+(s==="Erfolgreich"?"g":s==="Problem"?"a":s==="Ausfallschicht"?"r":"n")}>{tt(s)}: <b>{n}</b></span>))}
@@ -17183,7 +17183,7 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     byKunde=ohneEinsatzEinbuchen(agg(e=>e.kunde||"— ohne Kunde —"),fuE,()=>OHNE_EINSATZ,zrK);
   const sum=Object.values(byTag).reduce((s,o)=>({ein:s.ein+o.ein,lohn:s.lohn+o.lohn,fuel:s.fuel+o.fuel,aus:s.aus+o.aus,h:s.h+o.h}),{ein:0,lohn:0,fuel:0,aus:0,h:0});
   const finPerioden=useMemo(()=>{const wk=data.weeks.find(w=>w.tag===selW);return mode==="monat"?(selM?[{periode:"monat",anker:selM+"-15"},{periode:"monat",anker:vorMonatSchluessel(selM)+"-15"}]:[]):[{periode:"woche",anker:isoDay((wk&&revDate(wk.monday))||new Date())}];},[mode,selM,selW,data.weeks]);const erg=useFirmenErgebnisse({data,fin,fuelwk,rechnreg,ist,perioden:finPerioden,befund});const R0=erg&&erg[0]&&erg[0].res,R1=erg&&erg[1]&&erg[1].res;const SE=useSummeEhrlich(R0,fuelwk,stK),SV=(R1&&R1.summe)||null,SZ=(R0&&R0.zeilen)||[];   // n°6 : le Gewinn de la période et du mois précédent, tels que la Statistik les calcule
-  const label=mode==="monat"?monthLabel(selM):("Woche "+selW);
+  const label=mode==="monat"?monthLabel(selM):("Woche "+selW);const za=useZahlAuf(),zfQ={res:R0&&SE?{...R0,summe:SE}:R0,geld:G,weeks:data.weeks,alleKosten:stK&&stK.alleKosten,periode:(finPerioden[0]||{}).periode,anker:(finPerioden[0]||{}).anker,jePerson:siehtLohnJePerson(drole),agregatTs:erg&&erg[0]&&erg[0].ausAgregat?erg[0].agregatTs||null:null},zf={za,drole,goto,fest:true,q:zfQ,rechne:(a,darf)=>finanzenTeile(a,darf,{q:zfQ,G,pe,alle:G.valid,fuE,kostZ,zr:zrK,wortVon:(k)=>zeilenWort(k,{tagWort:(t)=>dateLabel(revDate(t))||t,monatWort:monthLabel})})},zk=(s,k=ZS)=>za.an?{onOpen:()=>za.um(k,s,"kacheln"),offen:!!(za.auf&&za.auf.z==="kacheln"&&za.auf.s===s)}:{};   /* Z2 24.12 : chaque nombre ouvre ses parts (einsatzTeile1224.js) */
   // Monats-Serie (für Trend & Vorjahr)
   const proMonat=useMemo(()=>{const m={};
     G.valid.forEach(e=>{const k=monthKey(e.date);const o=m[k]=m[k]||{ein:0,lohn:0,fuel:0,h:0};
@@ -17360,8 +17360,8 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
           <Kpi l="Baustellen in der Periode" v={new Set(rowsB.map(r=>clean(r.title).toLowerCase())).size} c={C.prim}/>
           <Kpi l="Wocheneinsätze mit Zahlungseingang" v={rowsB.length-offenB.length} c={C.green}/>
           <Kpi l="Wocheneinsätze ohne Zahlungseingang" v={offenB.length} c={offenB.length?C.amber:C.green}/>
-          <Kpi l="Eingegangen (netto)" v={euro(sum.ein)} c={C.green}/>
-        </div></EingangInfo>
+          <Kpi l="Eingegangen (netto)" v={euro(sum.ein)} c={C.green} {...(sum.ein?zk("ein",ZL):{})}/>
+        </div><ZahlTeile {...zf} k={ZL} z="kacheln"/></EingangInfo>
         {/* ------------------------------------------------------------
             12.08 · DEFAUT n°83 — LA FACTURE QUI NE TROUVAIT PAS SON CHANTIER
             DISPARAISSAIT SANS UN MOT.
@@ -17425,22 +17425,22 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
               <span className="fns">{r.wtag} · {dateLabel(r.von)}–{dateLabel(r.bis)} · {[...r.kunden].join(", ")||"—"} · {anrArr.join(", ")||tt("ohne A-Nr.")} · {stunden(r.net/60)}</span>
               <span className="grow"/>
               <span className={"wchip "+(r.ein>0?"green":"amber")}>
-                {r.ein>0?`⬇ ${euro(r.ein)}`:tt("noch nichts eingegangen")}</span>
+                {r.ein>0?<Zahl za={za} k={`kasten:${r.wi}|${r.bi}`} s="ein">{`⬇ ${euro(r.ein)}`}</Zahl>:tt("noch nichts eingegangen")}</span>
               {zurStatistik&&<button className="linkbtn" data-testid="bst-renta-statistik"
                 onClick={zurStatistik}>{tt("Kosten & Gewinn")}
                 {" → "}{tt("Statistik")}</button>}
             </div>
-            {(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
+            <ZahlTeile {...zf} k={`kasten:${r.wi}|${r.bi}`}/>{(kastenStorno||manuStorno.length>0)&&<div className="bst-storno">
               ⚠ {kastenStorno
                 ?`Rechnung ${kastenNr} ist im Rechnungsausgang STORNIERT (${kastenStorno.status}) — sie darf dieser Baustelle nicht mehr zugeordnet sein. Bitte Rechnungs-Nr. ändern oder entfernen.`
                 :`${manuStorno.length} manuell erfasste Rechnung(en) sind inzwischen storniert (${manuStorno.map(m=>m.nr).join(", ")}) — bitte prüfen und ändern.`}</div>}
             <div className="table-scroll" style={{margin:"4px 0 2px"}}><table className="tbl bst-days">
               <thead><tr><th>{tt("Tag")}</th><th className="r">⬇ {tt("Eingegangen")}</th></tr></thead>
               <tbody>{Object.entries(tage).sort((x,y)=>x[0].localeCompare(y[0])).map(([k,T])=>{const dd=revDate(k);
-                return(<tr key={k}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):k}</td>
-                  <td className="r">{T.ein?euro(T.ein):"–"}</td>
+                const zk1=`kasten:${r.wi}|${r.bi}|${k}`;return(<React.Fragment key={k}><tr><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):k}</td>
+                  <td className="r">{T.ein?<Zahl za={za} k={zk1} s="ein">{euro(T.ein)}</Zahl>:"–"}</td>
                   {/* n°6 : Lohn, Kraftstoff, Pauschalen et +/− se lisent dans la Statistik */}
-                  </tr>);})}
+                  </tr><ZahlTeileZeile spalten={2} {...zf} k={zk1}/></React.Fragment>);})}
               </tbody></table></div>
             <div className="bst-r" data-anker="statistiker-finanzen-rechnung" data-id={r.wi+"_"+r.bi}>
               <span className="fns b">{tt("1 · Automatisch:")}</span>
@@ -17496,14 +17496,14 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       </>);})()}
     {tab==="blick"&&<>
     <div className="kpis big">
-      <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green}/>
-      <Kpi l={(pe.some(e=>e.date>today0())?"GEWINN MIT PLAN ":"GEWINN ")+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined}/>
-      <Kpi l="Marge" v={SE&&SE.marge!=null?prozent(SE.marge):"–"} c={SE&&SE.gewinn<0?C.red:C.green}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber}/>}
-      <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"}/>
-      <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):SE&&(SE.ohne||[]).includes("kraftstoff")?tt("nicht gelesen"):"–"} c={C.amber}/>
-      <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac}/>
-      <Kpi l="Netto-Stunden" v={stunden(sum.h)}/>
-    </div>{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker="finanzen.ohne-lohnsatz"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}
+      <Kpi l={"Eingegangen (netto) "+label} v={euro(sum.ein)} c={C.green} {...(sum.ein?zk("ein",ZL):{})}/>
+      <Kpi l={(pe.some(e=>e.date>today0())?"GEWINN MIT PLAN ":"GEWINN ")+label} v={SE?euro(SE.gewinn):(erg&&erg[0]&&erg[0].lohnFehlt?tt("Lohn noch nicht berechnet"):tt("nicht gemessen"))} c={SE&&SE.gewinn<0?C.red:C.green} onOpen={kannStatistik?()=>goto("rentab"):undefined} {...(SE?zk("gewinn"):{})}/>
+      <Kpi l="Marge" v={SE&&SE.marge!=null?prozent(SE.marge):"–"} c={SE&&SE.gewinn<0?C.red:C.green} {...(SE&&SE.marge!=null?zk("marge"):{})}/>{SE&&SE.zuKassieren!=null&&<Kpi l={"Noch zu kassieren "+label} v={euro(SE.zuKassieren)} c={C.amber} {...(SE.zuKassieren?zk("zuKassieren"):{})}/>}
+      <Kpi l="Lohn" v={SE?euro(SE.lohn):"–"} {...(SE&&SE.lohn?zk("lohn"):{})}/>
+      <Kpi l="Kraftstoff" v={SE&&SE.kraftstoff?euro(SE.kraftstoff):SE&&(SE.ohne||[]).includes("kraftstoff")?tt("nicht gelesen"):"–"} c={C.amber} {...(SE&&SE.kraftstoff?zk("kraftstoff"):{})}/>
+      <Kpi l="Übrige Kosten (Statistik)" v={SE?euro(Math.round((SE.kosten-SE.lohn-SE.kraftstoff)*100)/100):"–"} c={C.lilac} {...(SE?zk(ZR):{})}/>
+      <Kpi l="Netto-Stunden" v={stunden(sum.h)} {...(sum.h?zk("h",ZL):{})}/>
+    </div><ZahlTeile {...zf} k={ZS} z="kacheln"/>{SE&&<><NichtGelesen von={SE}/><OhneLohnsatz zahl={erg&&erg[0]&&erg[0].ohneSatz} anker="finanzen.ohne-lohnsatz"/><PauschalenNichtImGewinn betrag={sum.aus+orphan}/></>}
     {radar.length>0&&<Sec n="!" t="Abweichungs-Radar">
       {radar.map((r,i)=><div key={i} className="warnrow" style={{borderLeftColor:r.c}}>{r.t}</div>)}</Sec>}
     <Sec n="↗" t="Eingegangen je Woche" sub="Jede Markierung = eine geladene Woche, eingegangene Beträge (netto). Der Gewinn je Woche steht im Cockpit und in der Statistik.">
@@ -17518,10 +17518,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Tag")}</th><th className="r">Std.</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th><th className="r">{tt("Ausg./Pausch.")}</th></tr></thead>
         <tbody>{Object.entries(byTag).sort((a,b)=>a[0].localeCompare(b[0])).map(([d,o])=>{const dd=revDate(d);
-          return(<tr key={d}><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):d}</td>
-            <td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(o.ein)}</td><td className="r">{euro(o.lohn)}</td>
-            <td className="r">{o.fuel?euro(o.fuel):"–"}</td><td className="r">{o.aus?euro(o.aus):"–"}</td>
-            </tr>);})}
+          const zt=(s,v,leer)=><Zahl za={za} k={"tag:"+d} s={s} leer={leer}>{v}</Zahl>;return(<React.Fragment key={d}><tr><td className="b">{dd?dd.toLocaleDateString(activeLocale(),{weekday:"short",day:"2-digit",month:"2-digit"}):d}</td>
+            <td className="r">{zt("h",stunden(o.h).replace(/ h$/,""),!o.h)}</td><td className="r">{zt("ein",euro(o.ein),!o.ein)}</td><td className="r">{zt("lohn",euro(o.lohn),!o.lohn)}</td>
+            <td className="r">{o.fuel?zt("fuel",euro(o.fuel)):"–"}</td><td className="r">{o.aus?zt("aus",euro(o.aus)):"–"}</td>
+            </tr><ZahlTeileZeile spalten={6} {...zf} k={"tag:"+d}/></React.Fragment>);})}
         {orphan>0&&<tr><td colSpan="5" className="fns">{tt("nicht zuordenbare Ausgaben")}</td><td className="r">{euro(orphan)}</td></tr>}
         </tbody></table></div>
       <LohnAusAblage an={!!(SE&&erg&&erg[0]&&erg[0].ausAgregat)} lohn={SE?SE.lohn:null} anker="finanzen.lohn-aus-ablage"/>{SE&&SE.lohn-sum.lohn>0.005&&!(erg&&erg[0]&&erg[0].ausAgregat)&&<div className="hint" data-anker="finanzen.lohn-ohne-einsatz">{tt("Die Tabelle zeigt den Lohn je Einsatz. Oben kommt dazu, was zu keinem Einsatz gehört (z. B. Mindestlohn-Aufstockung):")} {euro(SE.lohn-sum.lohn)}</div>}{!pe.length&&<Empty>{tt("Keine Einsätze im Zeitraum.")}</Empty>}</Sec>
@@ -17531,10 +17531,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
       <div className="table-scroll"><table className="tbl">
         <thead><tr><th>{tt("Monat")}</th><th className="r">{tt("Netto-h")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Lohn")}</th><th className="r">{tt("Kraftstoff")}</th></tr></thead>
         <tbody>{Object.entries(proMonat).sort((a,b)=>a[0].localeCompare(b[0])).map(([mk,o])=>(
-          <tr key={mk} className={mk===selM?"lm-row":""}><td className="b">{monthLabel(mk)}</td>
-            <td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{euro(o.ein)}</td>
-            <td className="r">{euro(o.lohn)}</td><td className="r">{o.fuel?euro(o.fuel):"–"}</td>
-            </tr>))}
+          <React.Fragment key={mk}><tr className={mk===selM?"lm-row":""}><td className="b">{monthLabel(mk)}</td>
+            <td className="r"><Zahl za={za} k={"monat:"+mk} s="h" leer={!o.h}>{stunden(o.h).replace(/ h$/,"")}</Zahl></td><td className="r"><Zahl za={za} k={"monat:"+mk} s="ein" leer={!o.ein}>{euro(o.ein)}</Zahl></td>
+            <td className="r"><Zahl za={za} k={"monat:"+mk} s="lohn" leer={!o.lohn}>{euro(o.lohn)}</Zahl></td><td className="r">{o.fuel?<Zahl za={za} k={"monat:"+mk} s="fuel">{euro(o.fuel)}</Zahl>:"–"}</td>
+            </tr><ZahlTeileZeile spalten={5} {...zf} k={"monat:"+mk}/></React.Fragment>))}
         </tbody></table></div><LohnAusAblage an={!!(SE&&erg&&erg[0]&&erg[0].ausAgregat)} lohn={SE?SE.lohn:null} anker="finanzen.lohn-aus-ablage-zeit"/><LohnJeEinsatz anker="finanzen.lohn-je-monat" rest={mode==="monat"&&SE&&!(erg&&erg[0]&&erg[0].ausAgregat)?SE.lohn-sum.lohn:0} label={label}/>
       {vorjahr&&<div className="hint">{tt("Vorjahresmonat (")}{monthLabel(selM).split(" ")[0]} {+selM.slice(0,4)-1}): {euro(vorjahr.ein)} {tt("eingegangen ·")} {vorjahr.n} {tt("Rechnungen →")} {sum.ein>=vorjahr.ein?"▲":"▼"} {euro(Math.abs(sum.ein-vorjahr.ein))}.</div>}
     </Sec>
@@ -17547,17 +17547,17 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <Sec n="FN" t={`Selbstkosten je Funktion · ${label.toUpperCase()}`}
       sub={`Selbstkosten €/h = (Lohn + Kraftstoff + Pauschalen + Ausgaben) ÷ Stunden — automatisch. Ziel = Selbstkosten + ${+F.margeZiel||0} % (Marge-Ziel im Tab ${FIX4()?"Stammdaten":"Daten"}).`}>
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Funktion")}</th><th className="r">Std.</th><th className="r">{tt("Selbst €/Std. → Ziel")}</th></tr></thead>
-        <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<tr key={k}><td className="b">{k}</td><td className="r">{stunden(o.h).replace(/ h$/,"")}</td><td className="r">{o.ohne>0&&!(o.lohn>0)?tt("nicht berechenbar — Lohn fehlt"):<>{euro(s)} → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className="muted" style={{display:"block"}}>{tt("Lohn fehlt für")} {stunden(o.ohne)}</small>}</>}</td></tr>);})}</tbody></table></div></Sec>
+        <tbody>{Object.entries(byFn).sort((a,b)=>b[1].h-a[1].h).map(([k,o])=>{const s=o.h>0?(o.lohn+o.fuel+o.aus)/o.h:0;return(<React.Fragment key={k}><tr><td className="b">{k}</td><td className="r"><Zahl za={za} k={"fn:"+k} s="h" leer={!o.h}>{stunden(o.h).replace(/ h$/,"")}</Zahl></td><td className="r">{o.ohne>0&&!(o.lohn>0)?tt("nicht berechenbar — Lohn fehlt"):<><Zahl za={za} k={"fn:"+k} s="selbst" leer={!s}>{euro(s)}</Zahl> → {euro(s*(1+(+F.margeZiel||0)/100))}{o.ohne>0&&<small className="muted" style={{display:"block"}}>{tt("Lohn fehlt für")} {stunden(o.ohne)}</small>}</>}</td></tr><ZahlTeileZeile spalten={3} {...zf} k={"fn:"+k}/></React.Fragment>);})}</tbody></table></div></Sec>
     <Sec n="KD" t={`Pro Kunde · ${label.toUpperCase()}`} sub="Kunde je Einsatztag aus dem Wochenplan. Anteil = Abhängigkeit vom Kunden.">
       <div className="table-scroll"><table className="tbl"><thead><tr><th>{tt("Kunde")}</th><th className="r">{tt("Eingegangen")}</th><th className="r">{tt("Anteil")}</th></tr></thead>
-        <tbody>{Object.entries(byKunde).sort((a,b)=>b[1].ein-a[1].ein).map(([k,o])=>(<tr key={k}><td className="b">{k}</td><td className="r">{euro(o.ein)}</td><td className="r">{sum.ein>0?Math.round(o.ein/sum.ein*100)+" %":"–"}</td></tr>))}</tbody></table></div></Sec>
+        <tbody>{Object.entries(byKunde).sort((a,b)=>b[1].ein-a[1].ein).map(([k,o])=>(<React.Fragment key={k}><tr><td className="b">{k}</td><td className="r"><Zahl za={za} k={"kunde:"+k} s="ein" leer={!o.ein}>{euro(o.ein)}</Zahl></td><td className="r">{sum.ein>0?Math.round(o.ein/sum.ein*100)+" %":"–"}</td></tr><ZahlTeileZeile spalten={3} {...zf} k={"kunde:"+k}/></React.Fragment>))}</tbody></table></div></Sec>
     {/* n°6 : les tables Gewinn par Baustelle et par Mitarbeiter sont parties — la Statistik et le Lohn les rendent. */}
     <Sec n="✕" t={`Was kosten die Status? · ${label.toUpperCase()}`}>
       {(()=>{const bez=G.all.filter(e=>e.date&&e.status==="Ausfallschicht bezahlt"&&(mode==="monat"?monthKey(e.date)===selM:data.weeks[e.wi]?.tag===selW));
         const storno=G.all.filter(e=>e.date&&(e.status==="Storniert"||e.status==="Ausfallschicht unbezahlt")&&(mode==="monat"?monthKey(e.date)===selM:data.weeks[e.wi]?.tag===selW));
         const bezEur=bez.reduce((s,e)=>s+(G.lohnBy[e.id]||0),0);
         return(<div>
-          <div className="drow"><span className="grow b">{tt("Bezahlte Ausfälle")}</span><span>{bez.length} {tt("Einsätze")}</span><span className="b">{euro(bezEur)}</span></div>
+          <div className="drow"><span className="grow b">{tt("Bezahlte Ausfälle")}</span><span>{bez.length} {tt("Einsätze")}</span><span className="b"><Zahl za={za} k={ZL} z="ausfall" s="lohn" leer={!bezEur}>{euro(bezEur)}</Zahl></span></div><ZahlTeile {...zf} k={ZL} z="ausfall" name={tt("Bezahlte Ausfälle")} rechne={(a,darf)=>finanzenTeile(a,darf,{q:zfQ,G,status:bez})}/>
           <div className="drow"><span className="grow b">{tt("Storniert / unbezahlt (entgangene Arbeit)")}</span><span>{storno.length} {tt("Einsätze")}</span><span className="fns">{fmtH(storno.reduce((s,e)=>s+e.net,0))} h</span></div>
         </div>);})()}</Sec>
     </>}
