@@ -187,7 +187,7 @@ describe("oeffnung_buendel_lesen", () => {
   it("andere Sitzung : nichts daraus", async () => { client(); offen(); buendelHolen(sb, () => true); await app(sb.rest, S4 + "in.(state:conf)", { authorization: "Bearer b" }); expect(rufe.length).toBe(2); });
   it(`zu langsam (${BUENDEL_MS} ms) : keiner wartet länger`, async () => { client({ haengt: true }); offen(); buendelHolen(sb, () => true); const t = Date.now(); await app(sb.rest, S4 + "in.(state:conf)"); expect(Date.now() - t).toBeLessThan(BUENDEL_MS + 1500); expect(rufe.length).toBe(2); los(); }, 20000);
   it("die Liste : was der Server erlaubt, höchstens 40 Teile und 60 Schlüssel ; die Wochen der ersten Ladung", () => {
-    const sql = readFileSync("supabase/migrations/20261223632000_oeffnung_buendel_lesen_1223.sql", "utf8"), l = buendelRufe(Date.parse("2026-12-23T12:00:00Z"));
+    const sql = readFileSync("supabase/migrations/20261224006900_oeffnung_buendel_zeilen_1224.sql", "utf8"), l = buendelRufe(Date.parse("2026-12-23T12:00:00Z"));
     expect(l.length).toBeLessThan(41); for (const r of l) { expect(sql).toContain(`f = '${r.f}'`); expect((r.k || []).length).toBeLessThan(61); }
     expect(l.at(-1)).toEqual({ f: "wochen", von: "2026-04-26", bis: "2028-02-17" });
     const k = BUENDEL_RUFE.filter((r) => r.f === "app_state").flatMap((r) => r.k); expect(new Set(k).size).toBe(k.length);
