@@ -79,6 +79,7 @@ export default function ErloesMehrfach({ schichten = [], zuordnung = {}, rechnre
     </span>;
   };
   return <div data-anker="erloes-mehrfach">
+    {schichten.length > 4 && <div className="fns" data-anker="erloes-mehrfach.anzahl"><b>{schichten.length}</b> {tt("Schichten")}</div>}
     <div className="table-scroll ts-karten" style={schichten.length > 4 ? undefined : GANZ}><table className="tbl tbl-karten">
       <thead><tr>
         <th>{tt("Tag")}</th><th>{tt("Baustelle")}</th><th>{tt("A-Nr.")}</th>
