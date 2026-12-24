@@ -9,6 +9,7 @@ import { kurz } from "./merken.js";
 
 const L = (v) => (Array.isArray(v) ? v : []), txt = (v) => (v == null ? "" : String(v)).trim();
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
+export const AUSSER_BETRIEB = Object.freeze(["werkstatt", "stillgelegt"]);
 
 /**
  * Une absence accordée → la panne à jouer : { art: "person", id, tag, bis } | null.
@@ -28,10 +29,17 @@ export function panneAusAbwesenheit(a, stand, heute) {
 /**
  * L'état SANS l'absence de cette personne dans la fenêtre de la panne. Quand l'absence est déjà dans l'état, le moteur compte ses heures
  * comme déjà ouvertes : la panne « n'ouvre plus rien » et aucun plan ne sort. Le plan se calcule donc sur l'état d'avant l'absence, exactement
- * celui que la nuit a joué. Rien d'autre n'est retiré ; une panne qui n'est pas une personne rend l'état tel quel.
+ * celui que la nuit a joué. Rien d'autre n'est retiré.
+ * Un véhicule : même constat (statut « werkstatt » ou « stillgelegt » déjà dans l'état) ; dans la copie il redevient « verfuegbar ». C'est une
+ * hypothèse dite : le statut d'avant n'est pas gardé par l'app. Une maison rend l'état tel quel.
  */
 export function standOhne(stand, panne) {
-  if (!stand || !panne || panne.art !== "person") return stand;
+  if (!stand || !panne) return stand;
+  if (panne.art === "fahrzeug") {
+    const fz = L(stand.fuhrpark && stand.fuhrpark.fahrzeuge), i = fz.findIndex((f) => f && String(f.id) === panne.id && AUSSER_BETRIEB.includes(f.status));
+    return i < 0 ? stand : { ...stand, fuhrpark: { ...stand.fuhrpark, fahrzeuge: fz.map((f, k) => (k === i ? { ...f, status: "verfuegbar" } : f)) } };
+  }
+  if (panne.art !== "person") return stand;
   const p = L(stand.sd && stand.sd.mitarbeiter).find((x) => x && String(x.id) === panne.id), name = p ? txt(p.name) : "", bis = panne.bis || panne.tag;
   const seine = (a) => txt(a.maId) === panne.id || txt(a.mitarbeiterId) === panne.id || (!txt(a.maId) && !txt(a.mitarbeiterId) && !!name && txt(a.name) === name);
   const trifft = (a) => { const v = txt(a.von), b = ISO.test(txt(a.bis)) ? txt(a.bis) : v; return ISO.test(v) && v <= bis && b >= panne.tag; };

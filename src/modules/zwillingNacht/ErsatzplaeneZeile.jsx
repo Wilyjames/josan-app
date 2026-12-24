@@ -132,7 +132,7 @@ export default function ErsatzplaeneZeile({ jetzt = null, holen = null, darf = n
     (async () => { try { const f = holenSchon || (await import("./rechnen.js")).schonHolen, r = await f(jetzt == null ? {} : { jetzt }); if (lebt && r && r.gelesen) setSc(r); } catch (e) { console.warn("[nacht-probe] Schon ausgefallen nicht gerechnet", e); } })();
     return () => { lebt = false; };
   }, [mitSchon, da, holenSchon, jetzt]);
-  const schon = useMemo(() => (sc ? schonSicht(sc, { name: namenAus(sc.stand) }) : null), [sc]);
+  const schon = useMemo(() => (sc ? schonSicht(sc, { name: namenAus(sc.stand), fahrzeug: fahrzeugeAus(sc.stand) }) : null), [sc]);
   const onPlan = (panne) => { (zeigen ? Promise.resolve(zeigen) : import("./sofortZeigen.jsx").then((m) => m.sofortZeigen))
     .then((f) => f({ panne })).catch((e) => console.warn("[nacht-probe] Ersatzplan nicht gezeigt", e)); };
   const woche = useMemo(() => (wo ? wocheSicht(wo.woche, { name: namenAus(wo.stand), fahrzeug: fahrzeugeAus(wo.stand), haus: haeuserAus(wo.stand) }) : null), [wo]);
