@@ -12,7 +12,7 @@ import { schalterAn } from "../../data/backendFlag.js";
 import { clean, euro, prozent } from "../../lib/format.js";
 import { anzeigeTag, isoDay } from "../../lib/dates.js";
 import { inPeriode } from "./logic.js";
-import { ohneAus, ohneText } from "./quellenGelesen1224.js"; import { rechnungsAnteil, wirtschaftRegelnMitStandard } from "./wirtschaft.js";
+import { fehltWeil, ohneAus, ohneText } from "./quellenGelesen1224.js"; import { rechnungsAnteil, wirtschaftRegelnMitStandard } from "./wirtschaft.js";
 
 export const CONTROLLING_INFO_SCHALTER = "controlling:info_standard_1223";
 export const controllingInfoAn = () => { try { return schalterAn(CONTROLLING_INFO_SCHALTER); } catch { return false; } };
@@ -148,7 +148,7 @@ export function wirtschaftLage({ rows = [], schichten = new Map(), heute, zeitra
     satz: !n ? `${zeitraum}: keine Baustelle mit Schichten oder Kosten.`
       : `${zeitraum}: ${plus} von ${zahl(n, "Baustelle", "Baustellen")} im Plus, ${minus} im Minus, ${ohneRg} ohne Rechnung. Ergebnis zusammen ${euro(R2(rows.reduce((s, r) => s + (+r.gewinn || 0), 0)))}${ohne ? ` (${ohne})` : ""}.`,
     stand: !n ? "" : g.length ? `Mit ${zahl(g.length, "geplanten Schicht", "geplanten Schichten")} bis ${anzeigeTag(letzte)}; bis heute geleistet: ${alleS.length - g.length} von ${alleS.length}.` : `Alle ${alleS.length} Schichten sind bis heute geleistet.`,
-    luecke: [ohne ? `Kosten, Ergebnis und Prognose sind ${ohne} gerechnet: diese Quelle ist nicht gelesen, sie ist nicht 0 €.` : "", entscheidungenGelesen ? "" : "Die Entscheidungen sind nicht gelesen: ob zu einer roten Baustelle schon entschieden ist, steht hier nicht."].filter(Boolean).join(" ") };
+    luecke: [ohne ? `Kosten, Ergebnis und Prognose sind ${ohne} gerechnet: ${fehltWeil(ohneAus(rows))}.` : "", entscheidungenGelesen ? "" : "Die Entscheidungen sind nicht gelesen: ob zu einer roten Baustelle schon entschieden ist, steht hier nicht."].filter(Boolean).join(" ") };
 }
 
 /** Für das Cockpit : fällt die Lesart, bleibt die Alarmliste wie bisher stehen, die Seite fällt nie mit. */
