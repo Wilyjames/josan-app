@@ -9,7 +9,7 @@ import { SIGNALE, signalVon, neuVon } from "./signalPlan.js";
 import { WEITERE, familienName, einordnung } from "./signalStandard.js";
 
 /** Les noms trop techniques du plan des signaux, en mots simples. */
-export const EINFACH = Object.freeze({ kv_spiegel_fehler: "Fehler beim Speichern", v2_pilot_anhalten: "Probelauf der Planung angehalten", netz_motor: "Erinnerung", push_fehlt: "Benachrichtigungen nicht eingerichtet",
+export const EINFACH = Object.freeze({ kv_spiegel_fehler: "Fehler beim Speichern", sicherung_nacht: "Sicherung der Nacht", v2_pilot_anhalten: "Probelauf der Planung angehalten", netz_motor: "Erinnerung", push_fehlt: "Benachrichtigungen nicht eingerichtet",
   quelle_veraltet: "Angaben veraltet", traeger_ohne_recht: "Zuständige Person ohne Recht", kette_woche_offen: "Abschluss der Woche offen", assistent_relais: "Weitergegebene Frage" });
 
 const eigen = (typ) => (Object.prototype.hasOwnProperty.call(WEITERE, typ) ? WEITERE[typ] : null);

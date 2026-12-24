@@ -70,6 +70,7 @@ const RUHE_CSS = ".v2e .v2r-drei{display:grid;gap:.625rem;margin:0}.v2e .v2r-dre
   + ".v2r-alle>summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .75rem;min-height:2.75rem;padding:.625rem .25rem;cursor:pointer;font-size:var(--fs-md);font-weight:600;list-style:none}"
   + ".v2r-alle>summary::-webkit-details-marker{display:none}.v2r-alle>summary::before{content:\"\";align-self:center;flex:none;width:.375rem;height:.375rem;border:solid currentColor;border-width:0 .09375rem .09375rem 0;transform:rotate(-45deg);transition:transform .18s;opacity:.7}"
   + ".v2r-alle[open]>summary::before{transform:rotate(45deg)}.v2r-alle>summary>small{font-size:var(--fs-sm);font-weight:400;opacity:.75}.v2r-alle>summary:focus-visible{outline:.125rem solid currentColor;outline-offset:.125rem;border-radius:.5rem}"
+  + ".v2r-alle .v2e .v2e-karte[data-varianten] .v2e-satz{font-size:var(--fs-md);font-weight:500;line-height:1.5;letter-spacing:0}"   // la décision est dans la carte du haut : la longue phrase n'a plus à crier
   + "@container (max-width:34rem){.v2e .v2r-drei>div{grid-template-columns:minmax(0,1fr)}}@media(max-width:34rem){.v2e .v2r-drei>div{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.v2r-alle>summary::before{transition:none}}";
 
 function Ruhe({ kinder }) {
