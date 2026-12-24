@@ -140,7 +140,10 @@ Les noms sont le vrai trou : un sur deux raté par tous. Un rapprochement grossi
 |---|---|---|
 | Moteur sur l'appareil pour la question de Josan, allemand, bureau et téléphone | écrit, clé `josan:stimme_geraet_1224` éteinte, à poser | 7f9f00cbd69, `c4/fonctions-2-stimme-geraet-1224` |
 | Question dite au faux micro de Chromium → posée → réponse de Josan | prouvé à 1440 et 390 dans l'app montée ; aucune demande hors de la maison | images `compte4/captures/fonctions-2/voix-1-josan-*.jpg` |
-| Noms rapprochés de nos listes | pas branché : attend `namen1224.js` de Z4 | — |
+| Un seul modèle : le micro appelle le modèle gardé de SRV2 (`lib/stimme/geraet.js`) | écrit, à poser | ed0e357146e, `c4/fonctions-2-stimme-einig-1224` |
+| Noms rapprochés de nos listes | prouvé au faux micro avec `josan:namen_1224` (Z4, à la porte de la question) : « musterstadt güterbahnhof » → « Musterstadt Gbf », « brach fällt » → « Arvid Brachfeld ». Pas rattrapé : « albert test man » (Wily propose alors « Alba Testmann » à toucher) | ed0e357146e |
+| Liste de mots donnée à Vosk | mesuré, écarté : il refuse tout nom absent de son dictionnaire ; avec la liste exacte des 177 mots des 40 phrases, 9 phrases justes au lieu de 16 | `fonctions2-outils/voix/vosk_g.py` |
+| Ordres longs à la voix (« Plane Arvid Brachfeld am Montag von sechs bis vierzehn Uhr … ein ») | encore mal entendus une fois sur deux (« Plan a wie … ») : limite du petit modèle | — |
 | Même moteur pour les dictées du Tagesbericht et du Chat | pas fait | — |
 | fr, en, tr, pl, ro | pas fait : la dictée du navigateur reste pour ces langues | — |
 | Whisper small comme deuxième moteur au bureau | pas fait | — |
