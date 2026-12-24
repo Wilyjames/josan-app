@@ -550,7 +550,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       {/* Digest matinal (bonus) */}
       <section className="sec" data-anker={D4_ANKER.digest}>
         <div className="sec-h"><span className="sec-n">{secIkone("🌅")}</span>
-          <span className="sec-t">{tt("MORGEN-DIGEST")}</span>{/* Z5 24.12 : pas de nombre sans nom ici ; la phrase dit « Zeilen · Fälle », et le reste porte le sien plus bas */}</div>
+          <span className="sec-t">{tt("MORGEN-DIGEST")}</span>{/* Z5 24.12 : pas de nombre sans nom ici ; la phrase dit les lignes et les cas, et le reste porte le sien plus bas */}</div>
         <div className="sec-b">
           {(() => {
             const jetzt = new Date();
