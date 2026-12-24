@@ -131,6 +131,16 @@ async function rechnenJetzt(ereignisse, { jetzt = Date.now(), standVon = null, w
   if (!r) { await new Promise((ok) => setTimeout(ok, 0)); r = SK.rechnen(EIN, ev); }   // pas de Worker : dans la page, comme le Zwilling
   return { r, stand, titelVon: MO.optionsTitel };
 }
+/** « Material ausgeben » : l'état que l'app a lu (stock, mouvements, semaines — celle du jour visé comprise) et ses outils, passés au juge (material.js). Pas lu : null. */
+export async function materialRechnen(ausgabe, { standVon = null, werkzeugeVon = null, fernLaden = null, jetzt = Date.now() } = {}) {
+  const [AS, ZF, WT, MA] = await Promise.all([import("../v2/anschluss/appStand.js"), import("../../lib/v2Zufuhr.js"), import("../v2/anschluss/werkzeugTor.js"), import("./material.js")]);
+  if (!standVon) { await wocheHolen(() => { const x = AS.appStand(); return !!(x && Array.isArray(x.weeks)); }); try { await ZF.v2ZusatzLaden({ an: () => true, sofort: true }); } catch (e) { console.warn("[folgen] Zusatz nicht gelesen", e); } }
+  const roh = standVon ? standVon() : AS.appStand();
+  if (!roh || !Array.isArray(roh.weeks)) return null;
+  const weit = standVon && !fernLaden ? roh : await mitFernenWochen(roh, [{ datum: ausgabe && ausgabe.datum }], { laden: fernLaden, heute: new Date(jetzt) });
+  if (!weit) return null;
+  return MA.ausgabeSicht({ material: weit.material || null, weeks: weit.weeks, werkzeuge: werkzeugeVon ? werkzeugeVon() : WT.v2Werkzeuge(), ausgabe });
+}
 /** Le prix d'une nuit de la maison (standardwerte), ou null : pas lu, pas réglé, clé éteinte. Jamais 0. */
 export async function bettJeNacht() {
   try { const S = await import("../standardwerte/repository.js"), s = await S.standardLaden(); const w = s && s.nacht ? Number(s.nacht.wert) : NaN; return Number.isFinite(w) && w > 0 ? w : null; } catch { return null; }
