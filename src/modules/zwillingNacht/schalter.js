@@ -14,3 +14,13 @@ export function nachtProbeAn() {
 }
 /** Banc seulement : true / false force la clé, null rend la main à la carte. */
 export function nachtProbeSetzen(an) { forciert = an == null ? null : !!an; }
+
+// LOT 3 : la semaine. CLÉ NEUVE, ÉTEINTE : zwilling:nacht_woche_1224. Ne compte que si la clé du jour est AN aussi.
+export const NACHT_WOCHE_SCHALTER = "zwilling:nacht_woche_1224";
+let wocheForciert = null;
+export function nachtWocheAn() {
+  if (!nachtProbeAn()) return false;
+  if (wocheForciert !== null) return wocheForciert;
+  try { return schalterAn(NACHT_WOCHE_SCHALTER) === true; } catch { return false; }
+}
+export function nachtWocheSetzen(an) { wocheForciert = an == null ? null : !!an; }
