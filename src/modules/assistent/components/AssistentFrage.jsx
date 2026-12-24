@@ -28,7 +28,7 @@
 import { useEffect, useInsertionEffect, useRef, useState } from "react"; import { zieleStilEinsetzen } from "../../smart/zieleStil.js";   /* 12.11 : cibles ≥ 44 px en tactile (smart.ziele_44, AUS : rien) */ import { usePasstPlatzhalter } from "../../../lib/feldPassung.js"; import { useWissenQuellen } from "../wissen/useWissenQuellen.js"; import { wissenAn } from "../../../lib/assistent/wissen/vertrag.js";   // JOSAN VOLL (Z1, 13.12.2026)
 import { bueroBefehl, bueroLesen, mitBueroTueren } from "../handelnBuero.js"; import { relaisStellen, josanRelaisAn, josanRelaisStellen } from "../../smart/relaisRepository.js"; import { mitKontoTueren, dauerBefehl, wacheBefehl, dauerKonto, laufNehmen, laufMelden, mussEinmal, kontoHandelnAn, istEntwurfZeile, gegenAuftrag, willZurueck, laufIdNeu, NICHTS_ZURUECK } from "../handelnKonto.js"; import { empfaengerBefehl, satzDeutsch, empfaengerLesen, mitEmpfaengerTueren } from "../handelnEmpfaenger.js"; import { KONTO_EREIGNIS } from "../../smart/auftragRepository.js"; import { verwaisteLaeufeSchliessen } from "../../../lib/assistent/auftragLauf.js";   /* JOSAN HANDELN (josan:zwilling_eins_1223 ; AUS : l écran d hier) */ import KiSchalter from "../../smart/components/KiSchalter.jsx";   // SMART CH4 (12.11) ; KiSchalter : SMART bouton « Assistent KI » (train 37, même ligne : ce fichier est cité par numéro, liens ⑦) — smart.ki_knopf + sonder.josan_ki ; AUS : rien
 import { tt, ttFor, activeLocale } from "../../../i18n.js"; import { anzeigeTag } from "../../../lib/dates.js";   // AUD-D19-G1-008 (04.11.2026)
-import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { schriftlich } from "../../../lib/assistent/gesprochen.js"; import { nurFrage } from "../../../lib/assistent/wissen/planbar1224.js"; import { alsBefehl } from "../../../lib/assistent/hoeflich1224.js"; import { katalogOrdre, katalogSchirm, schirmAuf } from "../../../lib/assistent/katalogOrdre1224.js"; import { platzhalterFrageId } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
+import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage, woerterDerWelt } from "../../../lib/assistent/faktenraum.js"; import { schriftlich } from "../../../lib/assistent/gesprochen.js"; import { nurFrage } from "../../../lib/assistent/wissen/planbar1224.js"; import { alsBefehl } from "../../../lib/assistent/hoeflich1224.js"; import { katalogOrdre, katalogSchirm, schirmAuf } from "../../../lib/assistent/katalogOrdre1224.js"; import { platzhalterFrageId, beispielSatz } from "../platzhalter.js";   // BA-07 F2 (ligne existante)
 // Wortlaut 456 ④ et Wortlaut 455 lot C (08.10.2026) — les ordres appelés
 // depuis l'écran, leur retour en arrière, et l'onglet « Heute ».
 import { lernenAn, lernenLesen, lernenMerken, lernenZuruecksetzen, beispieleOrdnen, weniger as lernenWeniger, LERNEN_SCHWELLE } from "../lernenRepository.js";   // SMART JA8 (12.11) : Josan apprend des refus (josan.lernen ; AUS : rien)
@@ -64,7 +64,7 @@ import {
   urteilFuer,
 } from "../../../lib/assistent/rueckmeldung.js";
 import AuftraegeListe from "./AuftraegeListe.jsx";
-import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx";
+import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx"; import JosanHoert from "./JosanHoert.jsx";
 import { geraeteSpeicher } from "../../smart/speicher.js";   // SMART CH3 (12.11) : un seul stockage pour la coque et l'assistant
 import { fuersOhr, gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js"; import AntwortPremium from "../antwortPremium/AntwortPremium.jsx"; import { mitwachsen, unterwegs, kurzGesagt, ergebnisGesagt, fertigGelesen } from "../unterwegs.js"; import { weltMitPlan, zwillingFragt, zwillingWaermen, zwillingAntwort, zwillingOeffnen, WARTET } from "../../planspielFassung/josan/kopf.js"; /* EIN KOPF (S7-EINS, josan:zwilling_eins_1223 ; AUS : null, rien) */ import { reiterUmbruch } from "../antwortPremium/AntwortBreit.jsx";   // D16 (Z1, 13.12.2026) : la réponse en carte à chiffres, josan:antwort_premium_1213 (AUS = Antwort tel quel)
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
@@ -757,7 +757,7 @@ export default function AssistentFrage({
   const listeRoh = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
   const liste = beispieleOrdnen(listeRoh, lernStand);   // SMART JA8 : une famille refusée 3× passe en fin ; sans stand (AUS), la liste elle-même
   const wenigerHier = lernenWeniger(lernStand).filter((id) => liste.includes(id) && FRAGEN[id]);
-  const phId = platzhalterFrageId(liste, kontext && kontext.drole); const platzhalter = phId ? tt(FRAGEN[phId].beispiel) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
+  const phId = platzhalterFrageId(liste, kontext && kontext.drole); const platzhalter = phId ? tt(beispielSatz(phId, weltBasis)) : tt("Frag mich etwas …"); const [eingabeFeld, eingabePh, eingabeTitel] = usePasstPlatzhalter(platzhalter, tt("Frag mich etwas …")); // r363.6 (O1) : im schmalen Feld die Kurzform
   const name = vorname(kontext && kontext.person && kontext.person.name);
 
   return (
@@ -946,8 +946,8 @@ export default function AssistentFrage({
         gross ? (
           <div className="ja-chips ja-beispiele" data-anker="assistent.beispiele">
             {liste.filter((id) => FRAGEN[id]).map((id) => (
-              <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(FRAGEN[id].beispiel))}>
-                {tt(FRAGEN[id].beispiel)}
+              <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(beispielSatz(id, weltBasis)))}>
+                {tt(beispielSatz(id, weltBasis))}
               </button>
             ))}
           </div>
@@ -966,14 +966,14 @@ export default function AssistentFrage({
           {tt("Weniger davon, weil du")} {LERNEN_SCHWELLE}× {tt("Nein gesagt hast")}:{" "}
           {wenigerHier.map((id) => (
             <span key={id} data-familie={id}>
-              {tt(FRAGEN[id].beispiel)}{" "}
+              {tt(beispielSatz(id, weltBasis))}{" "}
               <button type="button" className="ja-btn" data-anker="assistent.lernen.rueckgaengig" onClick={() => lernenRueckgaengig(id)}>{tt("Rückgängig")}</button>{" "}
             </span>
           ))}
         </p>
       ) : null}
 
-      <div className="ja-eingabe">
+      <div className="ja-eingabe"><JosanHoert an={hoert} text={text} frage={gross || !letzte ? null : letzte.id} />
         <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe" onFocus={() => zwillingWaermen(kontext)}
           value={text} placeholder={hoert ? tt("Ich höre zu …") : eingabePh} ref={eingabeFeld} title={hoert ? undefined : eingabeTitel}
           aria-label={tt("Frage an Josan")}

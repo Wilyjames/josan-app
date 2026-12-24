@@ -37,6 +37,8 @@
 //  Banc Chromium (?demo=ma 360×780 et 412×915, ?demo=dispo .mobbar) : src/__tests__/hf-unten/
 // ============================================================
 
+import { JOSAN_UNTEN_CSS } from "./josanUntenCss.js";
+
 /** En dessous, ce n'est pas un clavier (barre d'adresse qui se replie, arrondis). */
 export const TASTATUR_SCHWELLE = 80;
 
@@ -164,7 +166,7 @@ export function tastaturInstallieren(win = typeof window !== "undefined" ? windo
     if (INSTALLIERT.has(win)) return INSTALLIERT.get(win);
     const html = doc.documentElement;
     if (!doc.getElementById("tastatur-rand")) {
-      const st = doc.createElement("style"); st.id = "tastatur-rand"; st.textContent = TASTATUR_CSS + BLATT_ENDE_CSS + UNTEN_CSS;
+      const st = doc.createElement("style"); st.id = "tastatur-rand"; st.textContent = TASTATUR_CSS + BLATT_ENDE_CSS + JOSAN_UNTEN_CSS + UNTEN_CSS;
       (doc.head || html).appendChild(st);
     }
     let zuletzt = "", rahmen = 0;
