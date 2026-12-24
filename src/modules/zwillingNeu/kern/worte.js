@@ -109,7 +109,7 @@ export const wortZu = (f, regel = f.regel) => (RADAR[regel] && (f.baustelle || f
 export const SORTE = Object.freeze({
   "Zusage fehlt": ["schicht_unbestaetigt", true], "Leistungsnachweis fehlt": ["ln_fehlt", true], "Leistungsnachweis zu prüfen": ["ln_ruecklauf_zu_pruefen", true], "Rechnung fehlt": ["rechnung_fehlt", true],
   "Tankbeleg fehlt": ["beleg_fehlt", true], "Tankanfrage offen": ["kraftstoff_offen", true], "Antrag offen": ["abwesenheit_offen", true], "Dokument-Auffälligkeit": ["dokument_auffaelligkeit", true],
-  "Schicht nicht beendet": ["schicht_offen", true], Planänderung: ["planaenderung", true], "Rolle ohne Recht": ["traeger_ohne_recht", true], Lohn: ["lohn_ist_abweichung", true],
+  "Schicht nicht beendet": ["schicht_offen", true], Planänderung: ["planaenderung", true], "Rolle ohne Recht": ["traeger_ohne_recht", true], Lohn: ["lohn_ist_abweichung", true], "Neuer Auftrag": ["neuer_auftrag", true],
   "TÜV abgelaufen": ["fahrzeug_tuev_laeuft_ab", false], "Fahrzeug benötigt": ["fahrzeug_bedarf", false], "Pflicht vor dem Einsatz": ["pflicht_vor_einsatz", false], "Nachweis abgelaufen": ["nachweis_laeuft_ab", false],
   "Material nicht bereit": ["material_nicht_bereit", false], Unterkunft: ["unterkunft_fehlt", false], "Stunden ohne LV-Position": ["stunden_ohne_lv", false], "Aufgabe überfällig": ["aufgabe_ueberfaellig", false], "Panne oder Schaden": ["panne", false],
 });
@@ -119,5 +119,5 @@ const el = ["einsatzleiter"], fp = ["fuhrpark"], vw = ["verwaltung"], lnb = ["ln
 export const SORTE_BEI = Object.freeze({
   "Niemand eingeteilt": el, "Stelle unbesetzt": el, "Zusage fehlt": el, "Zusage abgelehnt": el, "Absage gemeldet": el, "Schicht nicht beendet": el, Planänderung: el, "Kein passendes Fahrzeug": fp, "Fahrzeug benötigt": fp, "TÜV abgelaufen": fp, "Panne oder Schaden": [...fp, ...el],
   "Pflicht vor dem Einsatz": vw, "Nachweis abgelaufen": vw, "Antrag offen": vw, "Dokument-Auffälligkeit": [...vw, "qm"], "Leistungsnachweis fehlt": lnb, "Leistungsnachweis zu prüfen": lnb, "Rechnung fehlt": [...lnb, ...vw], "Tankbeleg fehlt": kr, "Tankanfrage offen": kr,
-  Unterkunft: ["unterkunft"], "Material nicht bereit": ["material"], "Stunden ohne LV-Position": ["projektmanager"], "Aufgabe überfällig": ["teamleiter"], "Rolle ohne Recht": ["master"], Lohn: ["lohn"],
+  Unterkunft: ["unterkunft"], "Material nicht bereit": ["material"], "Stunden ohne LV-Position": ["projektmanager"], "Aufgabe überfällig": ["teamleiter"], "Rolle ohne Recht": ["master"], Lohn: ["lohn"], "Neuer Auftrag": ["projektmanager"],
 });

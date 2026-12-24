@@ -12,5 +12,9 @@ describe("Lage : die Zeile einer Baustelle", () => {
     K.an = true; expect(baustelleZiel(h, { id: "2" })).toEqual({ view: "plan", weekTag: "21.12-27.12.26", bi: 2 }); expect(baustelleZiel(h, { id: "0" }).bi).toBe(0);
     for (const [a, b] of [[h, { id: "gestern:2" }], [{ wocheTag: null }, { id: "2" }], [null, { id: "2" }], [h, null]]) expect(baustelleZiel(a, b)).toBeNull();
   });
-  it("die Schale reicht die Karte an das Tor der App weiter", () => expect(readFileSync("src/legacy/App.jsx", "utf8")).toContain("onGehZu={(z)=>z.bi!=null?oeffneZiel(z):go(z.view,"));
+  it("die Schale reicht die Karte an das Tor der App weiter, in der alten und in der neuen Lage", () => {   // f73658eae6d : un seul geste, `lageGeh`, pour les deux
+    const app = readFileSync("src/legacy/App.jsx", "utf8");
+    expect(app).toContain("lageGeh=(z)=>z.bi!=null||(lageNeu&&z.unteransicht)?oeffneZiel(z):go(z.view,");
+    expect(app.split("onGehZu={lageGeh}").length - 1).toBe(2);
+  });
 });

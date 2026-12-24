@@ -135,6 +135,7 @@ describe("perf:netz_schutz_wort_1222", () => {
     await entscheid(false); const K = { ...KARTEN.ohne_echt_alles };
     await karte({ ...K, [NEU]: "an" }); await leeren(); const alt = await urteile();
     await q("update public.netz_wort_memo_1221 set v3 = 'faux' where zweifel is null");
+    await q("delete from public.netz_schutz_urteile_1223");   // SRV2 636000 : le verdict gardé d'une demande à l'autre est vidé, pour que la mémoire des mots soit relue
     expect(await urteile()).toMatch(/faux/);   // la mémoire est bien lue : sans changement de code, l'erreur posée se voit
     const src = (await q("select pg_get_functiondef('public.netz_schutz_wortliste(text)'::regprocedure) d"))[0].d;
     const neu = src.replace("(kunde|auftraggeber|", "(regal putzen|kunde|auftraggeber|"); expect(neu).not.toBe(src);

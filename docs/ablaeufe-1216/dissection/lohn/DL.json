@@ -304,7 +304,7 @@
    7
   ],
   "fichiers": 268,
-  "lignes": 54062
+  "lignes": 54083
  },
  "gestes": [
   {
@@ -9709,7 +9709,7 @@
    },
    "endSignal": {
     "name": "Verlauf lohn_sonderfall_aufgehoben",
-    "beleg": "src/modules/lohn/sonderfall.js:130"
+    "beleg": "src/modules/lohn/sonderfall.js:131"
    },
    "schritte": [
     {
@@ -9718,13 +9718,13 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "Schlüssel löschen, Motor-Flag, Verlauf – ohne Glocke an MA",
-     "beleg": "src/modules/lohn/sonderfall.js:127",
+     "beleg": "src/modules/lohn/sonderfall.js:128",
      "schreibt": "KV state:lohnsonderfall + Verlauf lohn_sonderfall_aufgehoben",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:144",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Hinweis, auch nicht an den Mitarbeiter (Asymmetrie zu setzen).",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -9742,7 +9742,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sonderfall.js:115"
+      "beleg": "src/modules/lohn/sonderfall.js:116"
      },
      "schutz": "S-monat-zu"
     }
@@ -9752,7 +9752,7 @@
    "weiter_soll": [
     {
      "nach": "Glocke an MA",
-     "anschluss_de": "Wie beim Setzen (sonderfall.js:101) den Mitarbeiter informieren."
+     "anschluss_de": "Wie beim Setzen (sonderfall.js:102) den Mitarbeiter informieren."
     }
    ],
    "von": [],
@@ -9783,7 +9783,7 @@
    },
    "endSignal": {
     "name": "Glocke lohn_sonderfall",
-    "beleg": "src/modules/lohn/sonderfall.js:101"
+    "beleg": "src/modules/lohn/sonderfall.js:102"
    },
    "schritte": [
     {
@@ -9792,13 +9792,13 @@
      "ecran": null,
      "nr": 1,
      "titel_de": "state:lohnsonderfall schreiben, Motor-Flag, Verlauf, Glocke an MA (nur mit maId)",
-     "beleg": "src/modules/lohn/sonderfall.js:83",
+     "beleg": "src/modules/lohn/sonderfall.js:84",
      "schreibt": "KV state:lohnsonderfall + Verlauf lohn_sonderfall_gesetzt + Glocke ma:<id>",
      "auch": [
       "chefin",
       "master"
      ],
-     "rechtZeile": "src/modules/lohn/sonderfall.js:144",
+     "rechtZeile": "src/modules/lohn/sonderfall.js:145",
      "stufen": {
       "1": "Regler ohne Wirkung: kein Zwilling-Fakt.",
       "2": "Regler ohne Wirkung: kein Vorschlag.",
@@ -9816,7 +9816,7 @@
      "regler": {
       "wo": "keiner",
       "ebene": "keine",
-      "beleg": "src/modules/lohn/sonderfall.js:72"
+      "beleg": "src/modules/lohn/sonderfall.js:73"
      },
      "schutz": "S-monat-zu"
     }
@@ -13184,7 +13184,7 @@
   {
    "ablauf": "DL.lohn.sonderfallAufheben",
    "titel_de": "Sonderfall eines Tages aufheben (Grund Pflicht)",
-   "anschluss_de": "Glocke an MA: Wie beim Setzen (sonderfall.js:101) den Mitarbeiter informieren."
+   "anschluss_de": "Glocke an MA: Wie beim Setzen (sonderfall.js:102) den Mitarbeiter informieren."
   },
   {
    "ablauf": "DL.lohn.sonderfallSetzen",
@@ -13825,7 +13825,7 @@
    "art": "lohn_0",
    "deckel": 0,
    "beleg": "src/modules/lohn/repository.js:477",
-   "text_de": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:76), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen.",
+   "text_de": "monatZu (abschlussRepository.istGeschlossen) sperrt Freigabe (src/modules/lohn/repository.js:588), Rücknahme (src/modules/lohn/repository.js:662), VMA (src/modules/lohn/repository.js:759), Kondition (src/modules/lohn/repository.js:881), Sonderfall (sonderfall.js:77), Urlaubskürzung (urlaubKuerzungRepository.js:28) und Zuschlagssätze (zuschlagSaetze.js:150) – für jeden, auch den Menschen.",
    "als_regler_de": "Kein Autonomieregler: bleibt Deckel 0 für Zwilling und Mensch; einziger Ausweg ‚Monat wieder öffnen‘ (Menschengeste).",
    "lot": 5
   },
@@ -14955,7 +14955,7 @@
   },
   {
    "lot": 5,
-   "text": "sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:101, urlaubKuerzungRepository.js:51)."
+   "text": "sonderfall.aufheben und urlaubKuerzung.zuruecknehmen senden keine Glocke an den Mitarbeiter, ihre Gegenstücke schon (sonderfall.js:102, urlaubKuerzungRepository.js:51)."
   },
   {
    "lot": 5,
