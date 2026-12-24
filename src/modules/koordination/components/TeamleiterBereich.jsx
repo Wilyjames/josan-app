@@ -11,7 +11,7 @@
 //    · ziele         — Tages-/Wochenziele (« erreicht ? ») + anlegen
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
-import { nichtAllesGeladen, oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
+import { nichtAllesGeladen, oderLuecke, zahlOderStrich, QUELLE } from "../../../lib/planUngelesen.js"; import { useMemo, useRef, useState, useSyncExternalStore } from "react"; import { secIkone } from "../../gemeinsam/SecIkone.jsx"; import FilterSuche from "../../suche/FilterSuche.jsx";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx"; import { KoordZwillingPanel } from "../../zwillingRegler/verhalten/QmZwilling.jsx";   /* Z1 F5b (13.12) : clé zwilling:modul_verhalten_1213 (AUS : rien) */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js"; import ZieleZwillingPanel from "../../zwillingRegler/verhalten/ZieleZwilling.jsx";
@@ -29,7 +29,7 @@ import { useKoordination } from "../hooks.js";
 // une seconde liste d'alarmes : il rend les faits de `lib/entscheidungen.js`,
 // avec leur identifiant, leur cause, leur preuve et leur ancre.
 import EntscheidungsSicht from "./EntscheidungsSicht.jsx";
-import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { faelleZahl, lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
+import { weltFuerKoordination, radarSicht, abteilungsSicht, D4_ANKER } from "../sichten.js"; import { faelleZahl, lohnMinuten, zeilenVon } from "../../../lib/entscheidungZeilen.js"; import { ohneVertagte } from "../../../lib/kompass.js"; import { weltDesSchirms } from "../../../lib/entscheidungen.js"; import { useLnMenueQuellen } from "../../ln/postfachLage.js"; import { zustandAbonnieren, zustandVersionMenue } from "../../zwillingZustand/zustand.js"; import FaelleBox from "../../../components/FaelleBox.jsx"; import { zeilenFaelle } from "../../../components/zeilenWorte.js"; import { useEffektPlan, radarNachEffekt } from "../../zwillingRegler/conceptReste/listen.js";   // Z1 C16 (13.12) : tri par effet sous zwilling:concept_reste_1213 — AUS : la liste d'hier
 import { useLeitstand } from "../../kraftstoff/hooks.js";
 // 29.09.2026 · D4 — LE ZÉRO QUI MENTAIT. Ce cockpit passait
 // `bestaetigungOffen: 0` en dur à `eskalationen` (l.297 d'hier) : la ligne
@@ -1819,7 +1819,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   const nkOffen = useMemo(
     () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
     [nkQ.data]);
-  const welt = useMemo(() => weltFuerKoordination({
+  const lnMenue = useLnMenueQuellen({ week, lnState }), stand = useSyncExternalStore(zustandAbonnieren, zustandVersionMenue, zustandVersionMenue), welt = useMemo(() => weltDesSchirms(weltFuerKoordination({ ...lnMenue,   // S5 24.12 : « LN fehlt » wie im Menü und in der GF (dieselbe Abfrage, aus dem Speicher)
     jetzt: new Date().toISOString(),
     // LES DÉCISIONS NOMMÉES FERMENT LEUR ENTRÉE, ET RIEN D'AUTRE NE LA FERME
     // (`lib/entscheidungen.js`). Sans ce registre, un fait tranché hier avec
@@ -1836,7 +1836,7 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     todosBlockiert: kz.todosBlockiert, nachweisLaeuftAb: kz.nachweisLaeuftAb, pflichtVorEinsatz: kz.pflichtVorEinsatz,   // P016-F2
     nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
     nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined, nkBewertungOffen: nkOffen ? nkOffen.bewertungOffen : undefined, lohnStunden,   // QCM E4 · S5 24.12 : les heures de la ligne du mois
-  }), [kz, ko.laedt, ko.entscheidungen, nkOffen, lohnStunden]);
+  }), stand), [stand, kz, lnMenue, ko.laedt, ko.entscheidungen, nkOffen, lohnStunden]);
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {

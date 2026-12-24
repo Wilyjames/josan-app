@@ -55,7 +55,7 @@ describe("le même nombre partout", () => {
     }
     expect(kompassZahl(kompassFuerProfil("chefin", null))).toBe(null); expect(kompassFaelle(kompassFuerProfil("chefin", null))).toBe(null);
     expect(faelleZahl([{ id: "a", anzahl: 7 }, { id: "b" }, { id: "c", nichtGemessen: true }])).toBe(8);   // Wortlaut 294 : une source qui rend « 7 » fait sept cas
-    expect([zeilenFaelle(5, 298), zeilenFaelle(1, 1), zeilenFaelle(0, 0)]).toEqual(["5 Zeilen · 298 Fälle", "1 Zeile · 1 Fall", "0"]);
+    expect([zeilenFaelle(5, 298), zeilenFaelle(1, 1), zeilenFaelle(0, 0), zeilenFaelle(38, 178, 18)]).toEqual(["5 Zeilen · 298 Fälle", "1 Zeile · 1 Fall", "0", "38 Zeilen, 18 dringend · 178 Fälle"]);
   });
   it("ce qui est vertagt sort des deux de la même façon", () => {
     const f = radarSicht("chefin", welt).fakten, a = [{ id: f[0].id, art: "vertagt", grund: "nächste Woche", bis: "2027-01-05", zeit: "2026-12-23T08:00:00Z", wer: "x" }], jetzt = "2026-12-24T08:00:00Z";
