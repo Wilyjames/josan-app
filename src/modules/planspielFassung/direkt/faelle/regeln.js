@@ -87,8 +87,8 @@ export const plusTage = (tag, n) => new Date(Date.parse(tag + 'T12:00:00Z') + n 
 export const sonntagVon = (tag) => plusTage(tag, (7 - new Date(tag + 'T12:00:00Z').getUTCDay()) % 7)
 const vonDe = (d) => d.split('.').reverse().join('-')
 const nachStunden = (a, b) => (b.stunden || 0) - (a.stunden || 0) || String(a.id).localeCompare(String(b.id))
-/** Les personnes qui n'ont pas répondu au plan, celles qui ont le plus de Stunden d'abord. */
-export const zusagenOffen = (objekte) => objekte.filter((x) => x.stufe === 'bestaetigung' && x.zustand === 'offen').sort(nachStunden)
+/** Les personnes qui n'ont pas répondu au plan (une Schicht à venir attend, si la maison le dit : `antwortFehlt` ; qui a refusé a répondu), celles qui ont le plus de Stunden d'abord. */
+export const zusagenOffen = (objekte) => objekte.filter((x) => x.stufe === 'bestaetigung' && x.zustand === 'offen' && !(Array.isArray(x.antwortFehlt) && !x.antwortFehlt.length)).sort(nachStunden)
 /**
  * Les personnes qui ont REFUSÉ une Schicht à venir. « blockiert » ne suffit pas : une absence bloque aussi. Le refus et ses jours sont dits par la
  * condition « Bestätigt: abgelehnt am … » de la maison Mitarbeiter. laeufe : les jours refusés, réunis en suites [von, bis].
