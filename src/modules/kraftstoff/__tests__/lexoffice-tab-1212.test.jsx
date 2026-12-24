@@ -161,6 +161,12 @@ const PAARE = {
     ["    {!onLexoffice && lexofficeStatusAn() && lexofficeSchonDaAn()", "    {lexofficeStatusAn() && lexofficeSchonDaAn()"],
   ] },
   "../components/LexofficeStatus.jsx": { md5: "d4882953315ff0bd0ea38d88dcc4056d", paare: [
+    // A4 24.12 (COORD4) : le refus du serveur, avec sa raison, reste écrit dans la feuille d'envoi — cinq compléments nommés, le contrôle strict inchangé.
+    ["strengGesperrt, STRENG_OHNE_GRUND, STRENG_NICHT_MOEGLICH }", "strengGesperrt }"],
+    ["setBusy(true); if (vs) setAblehnung(null);   // 24.12 : le refus écrit dans la feuille tient jusqu'à cet essai-ci", "setBusy(true);"],
+    [', grund: p.grund || (p.text === STRENG_NICHT_MOEGLICH ? STRENG_OHNE_GRUND : "") });', " });"],
+    ['      if (vs) setAblehnung({ teil: z.teil_id || null, text: "Nicht gesendet.", grund: String((e && e.message) || "") });   // 24.12 : écrit dans la feuille\n', ""],
+    [" abgelehnt={ablehnung && (ablehnung.teil || null) === (zeilen[blatt.i].teil_id || null) ? ablehnung : null}", ""],
     // 24.12 (le Chef : rogner jusqu'à l'envoi) : le bouton du rognage dans le formulaire et la feuille d'envoi, retiré d'abord.
     ['import { BelegZuschnittDialog, ZuschnittKnopf } from "./BelegZuschnitt.jsx";', 'import { BelegZuschnittDialog } from "./BelegZuschnitt.jsx";'],
     ["<LexofficeVorschauBlatt key={blatt.i} toast={toast}", "<LexofficeVorschauBlatt key={blatt.i}"],
