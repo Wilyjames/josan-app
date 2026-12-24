@@ -127,6 +127,7 @@ function Auftraege({ auftraege, onAssistent }) {
 const tagVon = (plan, jetzt) => { try { const p = plan && plan(); return p && Array.isArray(p.weeks) && p.weeks.length ? dispoHeute({ weeks: p.weeks, antraege: p.antraege, jetzt }) : null; } catch { return null; } };
 const hatAnker = (a) => { try { return !!document.querySelector(`[data-anker="${CSS.escape(a)}"]`); } catch { return true; } };
 
+const ALLES_MS = 1500;   // mesuré (téléphone, processeur ×4) : à 400 ms, le haut venait ≈ 0,6 s plus tard
 /** Un bloc fermé, sur une ligne de hauteur fixe ; ouvert, son contenu, sur place (monté seulement là). `laedt` : une petite marque à droite, sa place est toujours gardée. */
 function Block({ anker, knopf = undefined, titel, rot = false, laedt = null, auf, setAuf, children }) {
   return (
@@ -160,8 +161,11 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
   // Une tuile ou un lien va à un endroit rangé dans « Mehr zur Lage » : le bloc s'ouvre d'abord, puis l'endroit vient sous les yeux dès qu'il est là.
   useEffect(() => { let ziel = ""; return falteAnmelden({
     enthaelt: (a) => { ziel = a; return a === "lage.liegt" || (/^(zwilling|lage|start|v2)\./.test(a) && !hatAnker(a)); },
-    oeffnen: () => { if (ziel === "lage.liegt") { setAuf(true); return; } setMehr(true); setZahlen(true); zeigen([], { stelle: ziel }); },
+    oeffnen: () => { if (ziel === "lage.liegt") { setAuf(true); return; } if (!/^(zwilling|start|v2)\./.test(ziel)) setMehr(true); setZahlen(true); zeigen([], { stelle: ziel }); },
   }); }, []);
+  // Ordre du Chef, 24.12. : rien de replié. Son ordre de 19:40 reste (en haut la Kette, les tuiles et « Bei dir », l'information en bas) ; tout le reste est de nouveau visible dessous, sans clic.
+  // Dessiné juste après le haut : le téléphone montre d'abord la Kette. Le neuf (« Mehr zur Lage ») n'est qu'information : il reste fermé, tout en bas.
+  useEffect(() => { const t = setTimeout(() => setZahlen(true), ALLES_MS); return () => clearTimeout(t); }, []);
   return (
     <Zn data-anker="lage.neu" className="zn lgn">
       <LageGruss jetzt={zeit} name={name} />
@@ -172,6 +176,7 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
           : da ? <ZnListe eintraege={alle ? karten : l.vorn} vorn={Infinity} gesamt={!alle && karten.length > l.vorn.length ? l.eintraege.length : 0} onAlle={() => setAlle(true)} oeffnen={oeffnen} />
             : <p className="zn-hinweis" data-leer="">{tt(l.nichtGelesen.length ? "Soweit gelesen, liegt nichts bei dir." : leerSatz("Bei dir liegt gerade nichts."))}</p>}
       </Block>
+      {alt ? <div className="lgn-alles" data-anker="lage.alles">{zahlen ? alt("rest") : null}</div> : null}
       <Block anker="lage.mehr" titel={<b>{tt("Mehr zur Lage")}</b>} auf={mehr} setAuf={setMehr}>
         <div className="lgn-raster">
           <div className="lgn-spalte">
@@ -196,10 +201,6 @@ export default function LageNeu({ liste, jetzt, name = "", auftraege, lektionen,
             {messung}
           </div>
         </div>
-        {alt ? <div className="lgn-alt" data-anker="lage.alles">
-          <ZnKnopf aria-expanded={zahlen} onClick={() => setZahlen((x) => !x)}>{tt(zahlen ? "Weniger zeigen" : "Alle Zahlen und Ansichten")}</ZnKnopf>
-        </div> : null}
-        {alt && zahlen ? alt("rest") : null}
       </Block>
     </Zn>
   );

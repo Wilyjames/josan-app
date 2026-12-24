@@ -115,9 +115,9 @@ describe("Mein digitaler Zwilling, neu (Z1)", () => {
     expect(mal(false, "chefin")).toBe(gestern); expect(mal(true, "mitarbeiter")).toBe(gestern); expect(mal(true, null)).toBe(gestern);
     expect(mal(false, "chefin", { eingebettet: true })).toBe(renderToStaticMarkup(<Alt eingebettet />));
   });
-  it("in der Lage: die kleine Karte, ohne zweite Liste; Zahlen der Aufträge und ein Knopf zur Seite", () => {
+  it("in der Lage: der Block von früher (Signale, Vertretung), darunter die kleine Karte auf einer geschlossenen Zeile, ohne zweite Liste; Zahlen der Aufträge und ein Knopf zur Seite", () => {
     const Alt = vi.fn(() => <i>alt</i>), W = mitZwillingNeu(Alt, { an: () => true, akteur: () => ({ drole: "chefin" }), porten: { jetzt: () => BEISPIEL_JETZT, stand: () => null, abonnieren: () => () => {} } });
-    const h = renderToStaticMarkup(<W eingebettet />); expect(h).toContain("mein-zwilling-karte"); expect(h).not.toContain("Was jetzt bei dir liegt"); expect(Alt).not.toHaveBeenCalled();
+    const h = renderToStaticMarkup(<W eingebettet />); expect(h).toContain("mein-zwilling-karte"); expect(h).not.toContain("Was jetzt bei dir liegt"); expect(h.indexOf("<i>alt</i>")).toBeGreaterThan(-1); expect(h.indexOf("<i>alt</i>")).toBeLessThan(h.indexOf("mein-zwilling-karte")); expect(h).toMatch(/<details[^>]*lage\.zwilling-karte/); expect(h).not.toMatch(/<details[^>]* open/); expect(Alt.mock.calls[0][0]).toMatchObject({ eingebettet: true });
     const g = (status, anzahl, meins = true) => ({ status, anzahl, meins }), k = (p) => renderToStaticMarkup(<MeinZwillingKarte getan={GETAN} vorschlaege={{ mindestens: false, gruppen: [g("wartet_ja", 1), g("vorschlag", 30), g("vorschlag", 9, false)] }} {...p} />);
     expect(k()).toContain("1 Auftrag wartet auf ein Ja · 30 Vorschläge sind noch offen"); expect(k({ vorschlaege: null })).toContain("Nicht gelesen: Aufträge des Zwillings"); expect(k({ vorschlaege: null, getan: null }).match(/Nicht gelesen/g)).toHaveLength(1);
   });
