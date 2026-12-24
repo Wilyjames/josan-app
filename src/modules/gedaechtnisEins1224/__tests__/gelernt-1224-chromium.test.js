@@ -14,6 +14,7 @@ import { _readFromFuerBank } from "src/data/backendFlag.js";
 import { schalterLeserSetzen } from "src/lib/schalterKarte.js";
 import { gedaechtnisLeserNeu } from "src/lib/gedaechtnisEins1224/lesen.js";
 import { Gelernt } from "src/modules/gedaechtnisEins1224/Gelernt1224.jsx";
+import { GelerntTuer } from "src/modules/gedaechtnisEins1224/GelerntTuer.jsx";
 const D1 = { bs: [{ n: "Baustelle 01" }, { n: "Baustelle 02" }] };
 const GED = { g: { bs: [[0, 10, 3], [1, 8, 2]], nacht: [6, 2], tag: [20, 1], mehrfachZahl: 2, mv: 12, sp: 5 } };
 const ENT = { tage: 14, absagen8: 6, gruende: [["anfahrt", "Anfahrt", 4], ["nacht", "keine Nachtschicht", 2]], wahlen: [
@@ -34,7 +35,7 @@ window.__welt = (karte, { darf = true, stadt = true, faellt = false } = {}) => {
     lehreOeffnen: async (a) => { z.zu.push(a); return { art: "wiedergeoeffnet" }; }, wilyZurueck: async (a) => { z.zu.push(a); z.wily = []; return []; } });
   if (window.__root) window.__root.unmount();
   window.__root = createRoot(document.getElementById("wurzel"));
-  window.__root.render(h(Gelernt, { profil: "chefin", drole: "chefin", leser }));
+  window.__root.render(h(window.__tuer ? GelerntTuer : Gelernt, { profil: "chefin", drole: "chefin", leser }));
 };
 `;
 const SCHRIFT = "html,body{margin:0;font-family:var(--jf);background:var(--grund)}#wurzel{padding:1rem;max-width:56rem;margin:0 auto}";
@@ -110,6 +111,25 @@ describe("zwilling:ein_gedaechtnis_1224 · « Das habe ich gelernt » · Chromiu
       .toEqual(["3 Sachen gelernt.", ["erfahrung", "wily"], ["wily_zuruecksetzen"]]);
     await ctx.close();
   }, 120000);
+
+  it("la porte : une ligne, le même nombre que la page ; un toucher ouvre, un second referme ; après une correction la ligne suit", async (t) => {
+    if (!c.browser) return t.skip(c.grund);
+    for (const [breite, dunkel] of [[1440, false], [390, true]]) {
+      const ctx = await c.browser.newContext({ viewport: { width: breite, height: 844 }, deviceScaleFactor: ZIEL ? 2 : 1, reducedMotion: "reduce" }), page = await ctx.newPage();
+      await page.setContent(`<!doctype html><html lang="de" data-theme="${dunkel ? "dark" : "light"}"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}\n${SCHRIFT}</style></head><body><div id="wurzel"></div></body></html>`);
+      await page.addScriptTag({ content: skript });
+      await page.evaluate((k) => { window.__tuer = true; window.__welt(k, {}); }, AN);
+      await page.waitForSelector("[data-tuer-satz]", { timeout: 60000 });
+      expect(await page.evaluate(() => [document.querySelector("[data-tuer-satz]").textContent, document.querySelectorAll("[data-gelernt]").length, document.querySelector(".gl-tuer>button").getBoundingClientRect().height >= 44])).toEqual(["12 Sachen gelernt.", 0, true]);
+      await bild(page, `tuer-${breite}-${dunkel ? "dunkel" : "hell"}`);
+      await page.click(".gl-tuer>button"); await page.waitForSelector("[data-zahl]");
+      expect(await page.evaluate(() => [document.querySelector("[data-zahl]").textContent, window.__z.lesungen])).toEqual(["12", 1]);
+      await page.click('[data-eintrag="lehre:l1"] [data-korr]'); await page.fill("[data-grund]", "gilt nicht mehr"); await page.click("[data-ja]"); await page.waitForSelector("[data-ok]");
+      await page.click(".gl-tuer>button");
+      await page.waitForFunction(() => !document.querySelector("[data-gelernt]") && document.querySelector("[data-tuer-satz]").textContent === "11 Sachen gelernt.", null, { timeout: 20000 });
+      await ctx.close();
+    }
+  }, 180000);
 
   it("la ville tombe : dit dans la phrase, le reste se lit", async (t) => {
     if (!c.browser) return t.skip(c.grund);
