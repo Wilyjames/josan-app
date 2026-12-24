@@ -12,7 +12,7 @@
 // ============================================================
 import { dateiWarteIdb } from "../../lib/dateiWarteIdb.js";
 import { kontoAktuell } from "../../lib/storage.js";
-import { schalterAn } from "../../lib/schalterKarte.js";
+import { schalterWertGemerkt } from "../../lib/schalterKarte.js";
 import { leseFehlerFuer } from "../../lib/leseFehler.js";
 import { istNetzAusfall, istServerPanne } from "../../lib/netzAusfall.js";
 import { aufLeseWiederDa } from "../../data/leseBremse.js";
@@ -22,7 +22,7 @@ export const AUSGANG_KEY = "v2:beleg-ausgang";
 export const BELEG_BLEIBT_TEXT = "Dein Beleg ist auf dem Telefon gespeichert. Er wird automatisch gesendet, sobald der Server antwortet.";
 export const FOTO_WEG_TEXT = "Das Foto ist nicht mehr auf dem Telefon.";
 export const NOCHMAL_MS = 30000, LEGEN_MS = 4000;
-export function belegAusgangAn() { try { return schalterAn(BELEG_AUSGANG) === true; } catch { return false; } }
+export function belegAusgangAn() { try { return schalterWertGemerkt(BELEG_AUSGANG) === "an"; } catch { return false; } }
 
 let tor; const lager = () => { if (tor === undefined) tor = dateiWarteIdb(undefined, "josan-beleg"); return tor; };
 /** Pour les bancs. */
