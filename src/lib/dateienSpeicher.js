@@ -152,12 +152,12 @@ export function dateienAnbinden(speicher, {
   // EXT-28 : le mode se demande PAR CLÉ (`modus(key)` → celui de sa famille) ;
   // un `modus` qui ignore la clé garde un seul mode pour tous, comme avant.
   const m = (key) => { try { const w = modus(key); return DATEIEN_MODI.includes(w) ? w : "kv"; } catch { return "kv"; } };
-  const zaehler = { ausBucket: 0, ausKv: 0, cacheTreffer: 0, signiert: 0, signierRunden: 0, abgelegt: 0, ablageFehler: 0, nachgeholt: 0, stumm: 0 };
+  const zaehler = { ausBucket: 0, ausKv: 0, cacheTreffer: 0, signiert: 0, signierRunden: 0, abgelegt: 0, ablageFehler: 0, nachgeholt: 0 };
   const urlCache = new Map();          // key → { url, bis, sha } (sha : l'empreinte pour laquelle l'URL vaut ; S1, urlsFuer)
   const inhaltCache = new Map();       // sha256 → texte (ordre d'insertion = LRU)
   let cacheBytes = 0;
   let stummBis = 0;                    // le stockage s'est tu : jusque-là, tout se lit au KV
-  const stummMerken = (e) => { if (e && e.stumm) { stummBis = jetzt() + RUHE_NACH_STUMM_MS; zaehler.stumm += 1; } };
+  const stummMerken = (e) => { if (e && e.stumm) { stummBis = jetzt() + RUHE_NACH_STUMM_MS; zaehler.stumm = (zaehler.stumm || 0) + 1;   /* erst nach einem Schweigen im Stand : sonst bleibt er, wie er war */ } };
   const nachholen = new Set(lokalLesen(ls));
 
   const merken = (sha, text) => {

@@ -57,7 +57,7 @@ describe("lecture : stockage muet", () => {
   it("le stockage répond : rien ne va à la base, aucune montre ne reste", async () => {
     const { s, ruf } = welt(); const r = await s.getViele(Object.keys(SORTEN));
     for (const [k, v] of Object.entries(SORTEN)) expect(r[k].value, k).toBe(v);
-    expect(ruf.kv).toBe(0); expect(s.dateienStatus()).toMatchObject({ ausBucket: 5, ausKv: 0, stumm: 0 }); expect(vi.getTimerCount()).toBe(0);
+    expect(ruf.kv).toBe(0); expect(s.dateienStatus()).toMatchObject({ ausBucket: 5, ausKv: 0 }); expect(s.dateienStatus()).not.toHaveProperty("stumm"); expect(vi.getTimerCount()).toBe(0);
   });
 });
 
