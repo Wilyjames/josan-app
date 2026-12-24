@@ -287,3 +287,8 @@ F2, panne franche (503), réponse perdue, réseau muet ou lent (12 s), session e
 | Einsatzleiter, lignes redemandées | 14 demandes, 770 Ko | 6 demandes, 26 Ko |
 
 - Suite : `app_state` par lot redonne aussi des clés inchangées (`state:durchfuehrung`, `state:anwesen`) ; la lecture d'une seule clé a sa garde, pas la lecture par lot.
+
+**K7 · S3, suite (24.12)** — `c4/k7-csp-1224` @ e0eff7a9b7c, base `c2/zug20-stand-1508`.
+- App du téléphone : la CSP du web est posée dans `index.html` au moment de `npx cap sync` / `copy` (crochet `capacitor:copy:before`). Le web ne change pas. Au banc (Chromium) : l'app démarre, l'écran de connexion est là, un code glissé dans la page est refusé.
+- **Avant de publier l'app** : essai sur un vrai iPhone et un Android (connexion, photo, export PDF, notifications). Sur un très vieil Android (WebView), Capacitor glisse son pont en script dans la page : la CSP le bloquerait.
+- Série complète de S3 finie : les échecs restants sont tous aussi rouges sur la base : `agenten-app-kraftstoff`, `design.schrift-einheitlich`, `k436-gemeldet`, `t36/e1-stammdaten`, `app2-c2-montage`, `c2-quellen`, `ma-optionen-1219`, `dokumente-telefon-1224`, `hint-rot-latent-chromium`. Pour les fenêtres qui les tiennent (COORD).
