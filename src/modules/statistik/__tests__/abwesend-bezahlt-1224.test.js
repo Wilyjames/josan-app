@@ -33,6 +33,9 @@ describe("abwesend und als abwesend bezahlt", () => {
     expect(namen(rechne(u, { heute: "2026-12-01" }))).toEqual(["Adel Muster", "Mini Muster"]); expect(namen(rechne(u, { heute: "2026-12-01", freigaben: { u1: { antragId: "u1", status: "abgelehnt" } } }))).toHaveLength(3);
     expect(namen(rechne(u))).toHaveLength(3);   // jour passé, Schicht payée : la paie paie la Schicht et pas l'Urlaub
   });
+  it("un profil qui lit « abwesend » à la place de « krank » (motif tu par le serveur) voit les mêmes chiffres", () => {
+    for (const status of ["genehmigt", "eingereicht"]) { const G = rechne([krank("a", "Adel Muster", { status })]), S = rechne([krank("a", "Adel Muster", { status, typ: "abwesend" })]); expect(namen(S)).toEqual(namen(G)); expect(S.erloes).toEqual(G.erloes); expect(namen(S)).toHaveLength(2); }
+  });
   it("aucun montant de paie ne change", () => { const G = rechne(null), l = () => berechneLohnMonat({ einsaetze: G.all.map((e) => ({ ...e })), sd: SD, konfig: {}, ist: {}, monat: "2026-12" }).summe.brutto, a = l(); rechne([krank("a", "Adel Muster")]); expect(l()).toBe(a); });
   it("sans aucun collègue pour porter la recette, l'Einsatz reste compté", () => {
     const e = { id: "x", net: 60, weekTag: "K", block: 0, baustelle: "H", wirk: { zaehlt: true } }, r = ohneAbwesendBezahlte({ all: [e], valid: [e], erloes: { x: 10 }, erloesQuellen: {}, weg: new Set(["x"]) }); expect(r.valid).toEqual([e]);

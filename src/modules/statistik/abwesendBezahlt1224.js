@@ -14,8 +14,10 @@ import { kategorienAusDaten } from "../lohn/nachweis.js";
 const ART = new Set(["Krank", "Urlaub"]);
 
 /** { antraege, freigaben ({ antragId: … } ou null), heute } → ({ einsaetze (avec `date`), sd, ist, befund, lohnZaehlt }) → Set des ids à ne pas compter. */
-export function abwesendBezahltVon({ antraege = [], freigaben = null, heute = undefined } = {}) {
-  if (!Array.isArray(antraege) || !antraege.length) return null;
+export function abwesendBezahltVon({ antraege: gelesen = [], freigaben = null, heute = undefined } = {}) {
+  if (!Array.isArray(gelesen) || !gelesen.length) return null;
+  // Un profil sans la vue Anträge (Statistik) reçoit « abwesend » à la place de « krank » : le serveur tait le motif. La règle est la même, donc le même chiffre pour tous ; le mot ne sort pas d'ici.
+  const antraege = gelesen.map((a) => (a && a.typ === "abwesend" ? { ...a, typ: "krank" } : a));
   const abwesend = abwesenheitsPruefer({ antraege, freigaben });
   return ({ einsaetze = [], sd = null, ist = {}, befund = null, lohnZaehlt = null }) => {
     const weg = new Set(), istVon = befund && typeof befund.istFuer === "function" ? (e) => befund.istFuer(e) : (e) => (ist || {})[e.id], gruppen = new Map();
