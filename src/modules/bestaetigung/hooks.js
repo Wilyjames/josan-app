@@ -11,7 +11,7 @@
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { queryClient } from "../../data/queryClient.js";
+import { queryClient } from "../../data/queryClient.js"; import { zusagenMelden } from "../../components/loesen/zusagenStand.js";
 import { bestaetigungRepository, rueckRepository, CONF_KEY, CONF2_KEY } from "./repository.js"; import { useLeseFehler } from "../../lib/leseFehlerHook.js"; import { antwortenUngelesen } from "../../lib/antwortenUngelesen.js";
 // §14.1 — l'écran n'écrit plus : il COMMANDE. Les règles (qui a le droit,
 // ce que le métier interdit, ce que l'acte entraîne, ce qu'il faut
@@ -203,7 +203,7 @@ export function useUnbestaetigt(week, { waState } = {}) {
     [week, gilt, q.data, waState, best.minute, antritt]   // rev 11.11 (D4) : « überfällig », tri et badge suivent l'heure (battement d'une minute)
   );
 
-  return useMemo(() => {
+  const stand = useMemo(() => {
     const refresh = () => Promise.all([   // SIM5 (revue O4 ⑥) : attendable — le bouton ne se rouvre qu'après la relecture
       queryClient.invalidateQueries({ queryKey: ["unbestaetigt", tag || "?"] }),
       queryClient.invalidateQueries({ queryKey: ["bestaetigung", tag || "?"] }),
@@ -225,4 +225,6 @@ export function useUnbestaetigt(week, { waState } = {}) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [tag, zeilen, antritt, q.data, q.isLoading, best.laedt, best.statusMap, gilt, ungelesen]);
+  useEffect(() => { zusagenMelden(tag, stand.laedt || !q.isSuccess ? null : stand); }, [tag, stand, q.isSuccess]);   // CONTENU 25.12 : « Offene Zusagen: 2 » nennt den Knöpfen des Zwillings genau diese Personen
+  return stand;
 }
