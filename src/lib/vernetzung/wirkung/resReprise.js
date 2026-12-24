@@ -48,10 +48,30 @@ const drei = (entwurf, ausfuehren) => ({ entwurf, deckel: 3, deckelGrund: UNWIDE
 const feld = (c) => ({ id: txt(c.id), feld: txt(c.feld), wert: c.wert == null ? "" : String(c.wert) });
 const patch = (e) => { if (!e.feld) throw new Error("Feld fehlt"); return { [e.feld]: e.wert }; };
 const paar = (entwurf, hin, zurueck) => ({ entwurf, ausfuehren: hin, rueckgaengig: zurueck });
+/**
+ * JUMEAU-3 (24.12.2026, famille B du relevé des plafonds ; répartition de COORD) — UN CHAMP CHANGÉ, AVEC SON RETOUR.
+ * La valeur d'avant est lue juste avant d'écrire et gardée dans le résultat de l'ordre ; « Rückgängig » la remet telle quelle (même type),
+ * par la même porte. Avec ce retour le geste n'a plus de plafond écrit : il monte à ce que le code permet (4). Le niveau RÉGLÉ ne change pas.
+ * Quand la valeur d'avant n'est pas une valeur simple (champ absent, objet) : « Rückgängig » le dit et n'écrit rien.
+ * `vorher(e)` → l'objet d'avant (ou null) ; `schreiben(e, patch, ctx)` → l'écriture par la porte existante.
+ */
+const EINFACH = (v) => v === null || ["string", "number", "boolean"].includes(typeof v);
+export const OHNE_VORWERT = "Der Wert von vorher ist nicht bekannt: nichts zurückgenommen.";
+const feldMitRueck = (vorher, schreiben) => ({ entwurf: feld,
+  ausfuehren: async (e, ctx) => {
+    const p = patch(e), alt = await vorher(e), da = !!alt && Object.prototype.hasOwnProperty.call(alt, e.feld) && EINFACH(alt[e.feld]);
+    await schreiben(e, p, ctx);
+    return { id: e.id, feld: e.feld, vorherDa: da, ...(da ? { vorher: alt[e.feld] } : {}) };
+  },
+  rueckgaengig: async (e, ctx, erg) => {
+    if (!erg || erg.vorherDa !== true || erg.feld !== e.feld) throw new Error(OHNE_VORWERT);
+    await schreiben(e, { [e.feld]: erg.vorher }, ctx);
+  } });
+const ausListe = (repo) => async (e) => (await repo.liste()).find((x) => x && txt(x.id) === e.id) || null;
 
 export const RES_REPRISE = Object.freeze({
   // ================= Fahrgemeinschaft =================
-  "rs.fahrgemeinschaft.ablauf.einstellungen.setzen": drei(feld, async (e, ctx) => { await fgRegelnRepository.setzen(patch(e), wer(ctx)); return { feld: e.feld }; }),
+  "rs.fahrgemeinschaft.ablauf.einstellungen.setzen": feldMitRueck(() => fgRegelnRepository.lesen(), (e, p, ctx) => fgRegelnRepository.setzen(p, wer(ctx))),
   "rs.fahrgemeinschaft.ablauf.fahrerAusfall.fahrgemeinschaft.fahrerAusgefallen": nur(G.VOR_ORT),
   "rs.fahrgemeinschaft.ablauf.fahrerAusfall.fahrgemeinschaft.fahrerZurueck": nur(G.VOR_ORT),
   "rs.fahrgemeinschaft.ablauf.fahrten.anlegen": nur(G.OBJEKT, 2),
@@ -61,14 +81,14 @@ export const RES_REPRISE = Object.freeze({
   "rs.fahrgemeinschaft.ablauf.fahrten.aussteigen": paar((c) => ({ id: txt(c.id), maId: txt(c.maId), name: txt(c.name), rolle: r0(c) }),
     async (e, ctx) => { await fahrgemeinschaftRepository.aussteigen(e.id, e.maId || e.name, wer(ctx), { rolle: e.rolle }); return { id: e.id }; },
     async (e, ctx) => { await fahrgemeinschaftRepository.einsteigen(e.id, { maId: e.maId, name: e.name, rolle: e.rolle }, wer(ctx)); }),
-  "rs.fahrgemeinschaft.ablauf.fahrten.fahrgemeinschaft.aendern": drei(feld, async (e, ctx) => { await fahrgemeinschaftRepository.aendern(e.id, patch(e), wer(ctx)); return { id: e.id }; }),
+  "rs.fahrgemeinschaft.ablauf.fahrten.fahrgemeinschaft.aendern": feldMitRueck(ausListe(fahrgemeinschaftRepository), (e, p, ctx) => fahrgemeinschaftRepository.aendern(e.id, p, wer(ctx))),
   "rs.fahrgemeinschaft.ablauf.fahrten.loeschen": paar((c) => ({ id: txt(c.id), rolle: r0(c) }),
     async (e, ctx) => { await fahrgemeinschaftRepository.loeschen(e.id, wer(ctx), grundVon(ctx), { rolle: e.rolle }); return { id: e.id }; },
     async (e, ctx) => { await fahrgemeinschaftRepository.wiederherstellen(e.id, wer(ctx), RUECK, { rolle: e.rolle }); }),
   "rs.fahrgemeinschaft.ablauf.fahrten.wiederherstellen": paar((c) => ({ id: txt(c.id), rolle: r0(c) }),
     async (e, ctx) => { await fahrgemeinschaftRepository.wiederherstellen(e.id, wer(ctx), grundVon(ctx), { rolle: e.rolle }); return { id: e.id }; },
     async (e, ctx) => { await fahrgemeinschaftRepository.loeschen(e.id, wer(ctx), RUECK, { rolle: e.rolle }); }),
-  "rs.fahrgemeinschaft.ablauf.pflege.fahrgemeinschaften.aendern": drei(feld, async (e, ctx) => { await fahrgemeinschaftenRepository.aendern(e.id, patch(e), wer(ctx)); return { id: e.id }; }),
+  "rs.fahrgemeinschaft.ablauf.pflege.fahrgemeinschaften.aendern": feldMitRueck(ausListe(fahrgemeinschaftenRepository), (e, p, ctx) => fahrgemeinschaftenRepository.aendern(e.id, p, wer(ctx))),
   "rs.fahrgemeinschaft.ablauf.pflege.durchgefuehrtSetzen": nur(G.VOR_ORT),
   "rs.fahrgemeinschaft.ablauf.probleme.melden": nur(G.INHALT, 2),
   "rs.fahrgemeinschaft.ablauf.probleme.geklaert": paar((c) => ({ id: txt(c.id) }),
@@ -199,8 +219,8 @@ export const RES_REPRISE = Object.freeze({
   "rs.unterkunft.ablauf.belegung.freigeben": drei((c) => ({ id: txt(c.id), belegungId: txt(c.belegungId), bis: txt(c.bis) }),
     async (e, ctx) => { await unterkunftRepository.freigeben(e.id, e.belegungId, e.bis, wer(ctx)); return { id: e.id }; }),
   "rs.unterkunft.ablauf.demo.demoSeeden": nur(G.DEMO),
-  "rs.unterkunft.ablauf.einstellungen.unterkunftRegeln.setzen": drei(feld, async (e, ctx) => { await unterkunftRegelnRepository.setzen(patch(e), wer(ctx)); return { feld: e.feld }; }),
-  "rs.unterkunft.ablauf.einstellungen.parameterSetzen": drei(feld, async (e, ctx) => { await unterkunftEntscheidungRegelnRepository.parameterSetzen(patch(e), wer(ctx)); return { feld: e.feld }; }),
+  "rs.unterkunft.ablauf.einstellungen.unterkunftRegeln.setzen": feldMitRueck(() => unterkunftRegelnRepository.lesen(), (e, p, ctx) => unterkunftRegelnRepository.setzen(p, wer(ctx))),
+  "rs.unterkunft.ablauf.einstellungen.parameterSetzen": feldMitRueck(() => unterkunftEntscheidungRegelnRepository.lesen(), (e, p, ctx) => unterkunftEntscheidungRegelnRepository.parameterSetzen(p, wer(ctx))),
   "rs.unterkunft.ablauf.entscheidung.kandidatHinzufuegen": nur(G.OBJEKT, 2),
   "rs.unterkunft.ablauf.entscheidung.entscheidungFesthalten": nur(G.OBJEKT, 2),
   "rs.unterkunft.ablauf.entscheidung.schrittSetzen": drei((c) => ({ id: txt(c.id), schritt: txt(c.schritt) }),
@@ -208,7 +228,7 @@ export const RES_REPRISE = Object.freeze({
   "rs.unterkunft.ablauf.entscheidung.unterkunftZuordnung.anlegen": nur(G.OBJEKT, 2),
   "rs.unterkunft.ablauf.entscheidung.rueckblickSetzen": nur(G.INHALT, 2),
   "rs.unterkunft.ablauf.haus.unterkunftMitVertragAnlegen": nur(G.OBJEKT, 2),
-  "rs.unterkunft.ablauf.haus.unterkunft.aendern": drei(feld, async (e, ctx) => { await unterkunftRepository.aendern(e.id, patch(e), wer(ctx)); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.haus.unterkunft.aendern": feldMitRueck(ausListe(unterkunftRepository), (e, p, ctx) => unterkunftRepository.aendern(e.id, p, wer(ctx))),
   "rs.unterkunft.ablauf.haus.unterkunft.loeschen": drei((c) => ({ id: txt(c.id) }), async (e, ctx) => { await unterkunftRepository.loeschen(e.id, wer(ctx), grundVon(ctx)); return { id: e.id }; }),
   "rs.unterkunft.ablauf.kautionSchluessel.kautionBuchen": nur(G.KONTO),
   "rs.unterkunft.ablauf.kautionSchluessel.schluesselAusgeben": nur(G.VOR_ORT),
@@ -233,7 +253,7 @@ export const RES_REPRISE = Object.freeze({
   "rs.unterkunft.ablauf.wochenplanBedarf.elMarkeSchalten": nur(G.DIALOG),
   "rs.unterkunft.ablauf.wochenplanBedarf.sucheBeauftragen": nur(G.OBJEKT, 2),
   "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.anlegen": nur(G.OBJEKT, 2),
-  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.aendern": drei(feld, async (e, ctx) => { await unterkunftZuordnungRepository.aendern(e.id, patch(e), wer(ctx)); return { id: e.id }; }),
+  "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.aendern": feldMitRueck(ausListe(unterkunftZuordnungRepository), (e, p, ctx) => unterkunftZuordnungRepository.aendern(e.id, p, wer(ctx))),
   "rs.unterkunft.ablauf.zuordnung.unterkunftZuordnung.beenden": paar((c) => ({ id: txt(c.id), bis: txt(c.bis) }),
     async (e, ctx) => { await unterkunftZuordnungRepository.beenden(e.id, e.bis, wer(ctx), grundVon(ctx)); return { id: e.id }; },
     async (e, ctx) => { await unterkunftZuordnungRepository.wiederOeffnen(e.id, RUECK, wer(ctx)); }),

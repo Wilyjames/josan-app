@@ -2999,7 +2999,7 @@
   },
   "fahrgemeinschaft.ablauf.einstellungen": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 1,
    "paie": false
   },
@@ -3023,7 +3023,7 @@
   },
   "fahrgemeinschaft.ablauf.pflege": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -3337,7 +3337,7 @@
   },
   "unterkunft.ablauf.einstellungen": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 2,
    "paie": false
   },
@@ -3349,7 +3349,7 @@
   },
   "unterkunft.ablauf.haus": {
    "domaene": "res",
-   "deckel": 3,
+   "deckel": 4,
    "gesten": 3,
    "paie": false
   },
